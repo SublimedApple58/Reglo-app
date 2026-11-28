@@ -1,12 +1,18 @@
 const findFirst = jest.fn();
 const updateMany = jest.fn();
 const releaseEmailIfOrphaned = jest.fn();
+const stepMode = jest.fn();
 
 jest.mock("@/db/prisma", () => ({
   prisma: { user: { findFirst: (...a: unknown[]) => findFirst(...a), updateMany: (...a: unknown[]) => updateMany(...a) } },
 }));
 jest.mock("@/lib/account-deletion", () => ({
   releaseEmailIfOrphaned: (...a: unknown[]) => releaseEmailIfOrphaned(...a),
+}));
+
+jest.mock("@/lib/autoscuole/student-availability-store", () => ({
+  getStudentAvailabilityStepMode: (...a: unknown[]) => stepMode(...a),
+  getStudentMinRangeMinutes: async () => 60,
 }));
 
 import {
@@ -33,6 +39,7 @@ beforeEach(() => {
   findFirst.mockReset();
   updateMany.mockReset();
   releaseEmailIfOrphaned.mockReset().mockResolvedValue(true);
+  stepMode.mockReset().mockResolvedValue("optional");
 });
 
 describe("permesso di attivazione", () => {
@@ -88,6 +95,24 @@ describe("startFirstAccess", () => {
       companyName: "Autoscuola Ricca",
     });
     if (res.ok) expect(readActivationToken(res.activationToken)).toBe("user-1");
+  });
+
+  // REG-819: quello che serve all'app per decidere il passo Disponibilità.
+  it.each([
+    ["required", { required: true, due: true }],
+    ["optional", { required: false, due: true }],
+    ["none", { required: false, due: false }],
+  ] as const)("disponibilità: step %s", async (mode, expected) => {
+    stepMode.mockResolvedValue(mode);
+    findFirst.mockResolvedValue({
+      id: "user-1",
+      name: "Giulia Ferraris",
+      companyMembers: [
+        { companyId: "c1", userId: "user-1", studentPhase: "PRATICA", activeLicensePathId: null, company: { name: "Autoscuola Ricca" } },
+      ],
+    });
+    const res = await startFirstAccess("333 123 4567");
+    expect(res.ok && res.availability).toMatchObject({ ...expected, rules: { minDurationMinutes: 60 } });
   });
 
   it("numero sconosciuto o non valido: nessun dettaglio", async () => {

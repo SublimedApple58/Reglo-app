@@ -89,6 +89,7 @@ L'app nuova costruisce un solo percorso a passi (registrazione, Primo accesso, o
 
 - `POST /api/mobile/auth/student-register/check` (`{ schoolCode }`) e `POST /api/mobile/auth/first-access/start`: la risposta ha in più `availability: { required, bands, rules }`, cioè quello che serve allo step Disponibilità prima del login. `required` = l'allievo parte (registrazione: `signupStartsInDrivingPhase`) o è già (Primo accesso: `getStudentAvailabilityStepMode`) in fase guide.
 - `POST /api/mobile/auth/student-register` accetta anche `birthDate` (`YYYY-MM-DD`, 14–100 anni), `licenseCategory` + `transmission` (scritti con `updateOpenPath` nella stessa transazione, solo se l'autoscuola lascia la scelta: `signupLicenseChoice`), `availability` (`{ ranges }` o `{ days }`) e `availabilityLater` («Configura in seguito»: scrive il rinvio, ignorato se si parte dalle guide). Un errore sulle disponibilità non blocca la registrazione: quello che manca lo richiede `onboarding` in `/me`.
+- Solo `first-access/start`: `availability.due` (task D). `false` = l'allievo non deve indicarle (le ha già scritte l'autoscuola dal web, oppure non fa più guide: step `none`), e l'app salta il passo senza sovrascrivere niente. Assente sui server vecchi = da chiedere.
 - `POST /api/mobile/auth/first-access/complete` accetta `availabilityLater`: scrive il rinvio se lo step è rimandabile, così dopo l'ingresso non ricompare subito.
 - Test: `tests/unit/autoscuole/signup-flow.test.ts`.
 

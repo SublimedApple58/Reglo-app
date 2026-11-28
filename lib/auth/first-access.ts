@@ -96,8 +96,13 @@ export type FirstAccessStart =
       lastName: string;
       phone: string;
       companyName: string | null;
-      /** REG-819: lo step Disponibilità del percorso unico (fasce, regole, obbligatorio in fase guide). */
-      availability: PreLoginAvailability;
+      /**
+       * REG-819: lo step Disponibilità del percorso unico (fasce, regole,
+       * obbligatorio in fase guide). `due: false` = l'allievo non deve
+       * indicarle (le ha già scritte l'autoscuola, o non fa più guide): l'app
+       * salta il passo.
+       */
+      availability: PreLoginAvailability & { due: boolean };
     }
   | { ok: false };
 
@@ -131,6 +136,7 @@ export async function startFirstAccess(rawPhone: string): Promise<FirstAccessSta
   // obbligatorie (fase guide). Senza iscrizione o in errore: rimandabili, e
   // se servono le richiede l'onboarding dopo l'ingresso.
   let required = false;
+  let due = true;
   let minDurationMinutes: number = STUDENT_RANGE_RULES.stepMinutes;
   if (member) {
     try {
@@ -139,6 +145,7 @@ export async function startFirstAccess(rawPhone: string): Promise<FirstAccessSta
         getStudentMinRangeMinutes(member.companyId),
       ]);
       required = mode === "required";
+      due = mode !== "none";
       minDurationMinutes = min;
     } catch (error) {
       console.error("[first-access] availability mode", error);
@@ -151,7 +158,7 @@ export async function startFirstAccess(rawPhone: string): Promise<FirstAccessSta
     ...splitName(user.name),
     phone: loginPhone,
     companyName: member?.company.name ?? null,
-    availability: preLoginAvailability(required, minDurationMinutes),
+    availability: { ...preLoginAvailability(required, minDurationMinutes), due },
   };
 }
 
