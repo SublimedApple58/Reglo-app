@@ -13,6 +13,13 @@ import { resolveSignupInviteCode } from "@/lib/autoscuole/signup-invite";
 import { validateStudentPhone } from "@/lib/autoscuole/student-onboarding";
 import { clientIp, hitRateLimit } from "@/lib/auth/rate-limit";
 import { decideSignupPhase } from "@/lib/autoscuole/signup-start-phase";
+import { signupLicenseChoice } from "@/lib/autoscuole/signup-flow";
+import { updateOpenPath } from "@/lib/autoscuole/license-path-writes";
+import {
+  resolveStudentAvailabilityInput,
+  saveStudentAvailability,
+  snoozeStudentAvailability,
+} from "@/lib/autoscuole/student-availability-store";
 
 export async function POST(request: Request) {
   try {
@@ -135,6 +142,8 @@ export async function POST(request: Request) {
           // REG-802: la registrazione chiede già nome, email e cellulare, quindi
           // il profilo è completo: niente «primo accesso normale» dopo.
           profileCompletedAt: new Date(),
+          // REG-819: la data di nascita arriva dal percorso unico dell'app nuova.
+          ...(parsed.birthDate ? { birthDate: new Date(`${parsed.birthDate}T00:00:00.000Z`) } : {}),
           ...whatsAppConsentFields(parsed.whatsappConsent, "app_registrazione"),
         },
       });
@@ -183,8 +192,30 @@ export async function POST(request: Request) {
         },
       });
 
-      return { user };
+      // REG-819: patente e cambio scelti nel percorso unico, dalla stessa
+      // porta di `PATCH /api/autoscuole/me/license-path` (percorso aperto +
+      // specchio sull'allievo). Solo se l'autoscuola lascia la scelta.
+      const license = signupLicenseChoice(limits, parsed);
+      if (license) {
+        await updateOpenPath(tx, { companyId: company.id, studentId: user.id, ...license });
+      }
+
+      return { user, studentPhase: decision.studentPhase };
     });
+
+    // REG-819: disponibilità (o «Configura in seguito») dal percorso unico.
+    // Come nel Primo accesso un errore qui non blocca la registrazione: quello
+    // che manca lo richiede l'onboarding al primo `/me`.
+    try {
+      if (parsed.availability) {
+        const resolved = await resolveStudentAvailabilityInput(company.id, parsed.availability);
+        if (resolved.ok) await saveStudentAvailability(company.id, result.user.id, resolved.ranges);
+      } else if (parsed.availabilityLater && result.studentPhase !== "PRATICA") {
+        await snoozeStudentAvailability(company.id, result.user.id);
+      }
+    } catch (error) {
+      console.error("[student-register] availability", error);
+    }
 
     const tokenRes = await issueMobileToken({
       userId: result.user.id,

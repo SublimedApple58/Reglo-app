@@ -10,8 +10,10 @@ import { clientIp, hitRateLimit } from "@/lib/auth/rate-limit";
 import { buildMobileAuthPayload } from "@/lib/mobile-auth-payload";
 import { firstAccessCompleteSchema } from "@/lib/validators";
 import {
+  getStudentAvailabilityStepMode,
   resolveStudentAvailabilityInput,
   saveStudentAvailability,
+  snoozeStudentAvailability,
 } from "@/lib/autoscuole/student-availability-store";
 
 /** «Primo accesso», ultimo passo: salva i dati, attiva l'account e apre la sessione. */
@@ -37,7 +39,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const { activationToken: _token, availability, ...details } = parsed.data;
+  const { activationToken: _token, availability, availabilityLater, ...details } = parsed.data;
   const result = await completeFirstAccess(userId, details);
   if (!result.ok) {
     return NextResponse.json({ success: false, message: result.message }, { status: 409 });
@@ -48,7 +50,7 @@ export async function POST(request: Request) {
   // REG-802: le disponibilità dello step prima del riepilogo, nell'autoscuola
   // dell'allievo. Un errore qui non blocca l'attivazione: senza disponibilità
   // l'app le richiede con l'onboarding al primo `/me`.
-  if (user && availability) {
+  if (user && (availability || availabilityLater)) {
     const member = await prisma.companyMember.findFirst({
       where: {
         userId,
@@ -56,12 +58,23 @@ export async function POST(request: Request) {
         ...(user.activeCompanyId ? { companyId: user.activeCompanyId } : {}),
       },
       orderBy: { createdAt: "asc" },
-      select: { companyId: true },
+      select: {
+        companyId: true,
+        userId: true,
+        studentPhase: true,
+        activeLicensePathId: true,
+        availabilityPromptSnoozedUntil: true,
+      },
     });
     if (member) {
       try {
-        const resolved = await resolveStudentAvailabilityInput(member.companyId, availability);
-        if (resolved.ok) await saveStudentAvailability(member.companyId, userId, resolved.ranges);
+        if (availability) {
+          const resolved = await resolveStudentAvailabilityInput(member.companyId, availability);
+          if (resolved.ok) await saveStudentAvailability(member.companyId, userId, resolved.ranges);
+        } else if ((await getStudentAvailabilityStepMode(member)) === "optional") {
+          // REG-819: «Configura in seguito». In fase guide non si rimanda.
+          await snoozeStudentAvailability(member.companyId, userId);
+        }
       } catch (error) {
         console.error("[first-access] availability", error);
       }

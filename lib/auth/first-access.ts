@@ -21,6 +21,12 @@ import { prisma } from "@/db/prisma";
 import { releaseEmailIfOrphaned } from "@/lib/account-deletion";
 import { hash } from "@/lib/encrypt";
 import { normalizeLoginPhone } from "@/lib/users/login-phone";
+import { preLoginAvailability, type PreLoginAvailability } from "@/lib/autoscuole/signup-flow";
+import { STUDENT_RANGE_RULES } from "@/lib/autoscuole/student-availability";
+import {
+  getStudentAvailabilityStepMode,
+  getStudentMinRangeMinutes,
+} from "@/lib/autoscuole/student-availability-store";
 
 /** Il permesso dura il tempo di compilare l'onboarding con calma. */
 export const ACTIVATION_TOKEN_TTL_MS = 30 * 60 * 1000;
@@ -90,6 +96,8 @@ export type FirstAccessStart =
       lastName: string;
       phone: string;
       companyName: string | null;
+      /** REG-819: lo step Disponibilità del percorso unico (fasce, regole, obbligatorio in fase guide). */
+      availability: PreLoginAvailability;
     }
   | { ok: false };
 
@@ -105,19 +113,45 @@ export async function startFirstAccess(rawPhone: string): Promise<FirstAccessSta
       name: true,
       companyMembers: {
         where: { autoscuolaRole: "STUDENT" },
-        select: { company: { select: { name: true } } },
+        select: {
+          companyId: true,
+          userId: true,
+          studentPhase: true,
+          activeLicensePathId: true,
+          company: { select: { name: true } },
+        },
         take: 1,
       },
     },
   });
   if (!user) return { ok: false };
 
+  const member = user.companyMembers[0];
+  // REG-819: prima del login l'app deve sapere se le disponibilità sono
+  // obbligatorie (fase guide). Senza iscrizione o in errore: rimandabili, e
+  // se servono le richiede l'onboarding dopo l'ingresso.
+  let required = false;
+  let minDurationMinutes: number = STUDENT_RANGE_RULES.stepMinutes;
+  if (member) {
+    try {
+      const [mode, min] = await Promise.all([
+        getStudentAvailabilityStepMode({ ...member, availabilityPromptSnoozedUntil: null }),
+        getStudentMinRangeMinutes(member.companyId),
+      ]);
+      required = mode === "required";
+      minDurationMinutes = min;
+    } catch (error) {
+      console.error("[first-access] availability mode", error);
+    }
+  }
+
   return {
     ok: true,
     activationToken: createActivationToken(user.id),
     ...splitName(user.name),
     phone: loginPhone,
-    companyName: user.companyMembers[0]?.company.name ?? null,
+    companyName: member?.company.name ?? null,
+    availability: preLoginAvailability(required, minDurationMinutes),
   };
 }
 

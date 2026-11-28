@@ -7,6 +7,8 @@ import { buildSignupInstructor } from "@/lib/autoscuole/signup-instructor";
 import { resolveSignupInviteCode } from "@/lib/autoscuole/signup-invite";
 import { isEntryClosedByMaintenance, MAINTENANCE_PUBLIC_MESSAGE } from "@/lib/maintenance";
 import { getSignedAssetUrl } from "@/lib/storage/r2";
+import { preLoginAvailability, signupStartsInDrivingPhase } from "@/lib/autoscuole/signup-flow";
+import { studentMinRangeMinutesFromLimits } from "@/lib/autoscuole/student-availability-store";
 
 /**
  * REG-812 — controlli della registrazione a passi dell'app, PRIMA di creare
@@ -104,6 +106,12 @@ export async function POST(request: Request) {
       locationName: location?.name ?? null,
       // REG-424: con la patente fissa l'allievo non la sceglie.
       asksLicensePath: limits?.licensePathMode !== "fixed_default",
+      // REG-819: lo step Disponibilità del percorso unico, prima che esista
+      // l'account: fasce, regole e se è obbligatorio (si parte dalle guide).
+      availability: preLoginAvailability(
+        signupStartsInDrivingPhase(limits),
+        studentMinRangeMinutesFromLimits(limits),
+      ),
     },
   });
 }

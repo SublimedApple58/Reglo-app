@@ -23,6 +23,18 @@ export const signUpFormSchema = z
     path: ['confirmPassword'],
   });
 
+// Data di nascita `YYYY-MM-DD`, fra 14 e 100 anni (Primo accesso e, dal REG-819, registrazione).
+const isAdultishBirthDate = (value: string) => {
+  const date = new Date(`${value}T00:00:00.000Z`);
+  if (Number.isNaN(date.valueOf())) return false;
+  const years = (Date.now() - date.valueOf()) / (365.25 * 24 * 3600 * 1000);
+  return years >= 14 && years <= 100;
+};
+const birthDateSchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Data di nascita non valida')
+  .refine(isAdultishBirthDate, 'Controlla la data di nascita');
+
 // Schema for student self-registration via school code
 export const studentRegisterSchema = z
   .object({
@@ -36,6 +48,15 @@ export const studentRegisterSchema = z
     // REG-500: consenso agli avvisi di servizio su WhatsApp, dato in
     // registrazione. Le app precedenti non lo mandano: resta implicito.
     whatsappConsent: z.boolean().optional(),
+    // REG-819 — percorso unico: l'app nuova manda tutto in un colpo solo.
+    // Facoltativi: le app precedenti non li mandano e completano dopo, con
+    // l'onboarding deciso da `/api/mobile/me`.
+    birthDate: birthDateSchema.optional(),
+    licenseCategory: z.string().trim().min(1).optional(),
+    transmission: z.string().trim().min(1).optional(),
+    availability: studentAvailabilityInputSchema.optional(),
+    /** «Configura in seguito» sulle disponibilità (ignorato in fase guide). */
+    availabilityLater: z.boolean().optional(),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: 'Le due password non coincidono.',
@@ -89,12 +110,6 @@ export const mobilePasswordResetConfirmSchema = z
   });
 
 // «Primo accesso» dell'allievo creato col telefono (lib/auth/first-access.ts).
-const isAdultishBirthDate = (value: string) => {
-  const date = new Date(`${value}T00:00:00.000Z`);
-  if (Number.isNaN(date.valueOf())) return false;
-  const years = (Date.now() - date.valueOf()) / (365.25 * 24 * 3600 * 1000);
-  return years >= 14 && years <= 100;
-};
 
 export const firstAccessCompleteSchema = z.object({
   activationToken: z.string().min(10),
@@ -102,14 +117,14 @@ export const firstAccessCompleteSchema = z.object({
   lastName: z.string().trim().min(1, 'Scrivi il tuo cognome'),
   email: z.string().trim().email("Controlla l'email: non sembra valida"),
   password: z.string().min(6, 'La password deve avere almeno 6 caratteri'),
-  birthDate: z
-    .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Data di nascita non valida')
-    .refine(isAdultishBirthDate, 'Controlla la data di nascita'),
+  birthDate: birthDateSchema,
   // REG-802: disponibilità a fasce scelte nello step prima del riepilogo.
   // Facoltative: le app senza lo step non le mandano.
   // REG-813: fasce (`days`) oppure orari precisi (`ranges`).
   availability: studentAvailabilityInputSchema.optional(),
+  // REG-819: «Configura in seguito» scrive il rinvio, così dopo l'ingresso lo
+  // step non ricompare subito (ignorato in fase guide).
+  availabilityLater: z.boolean().optional(),
 });
 
 // Schema for updating the user profile

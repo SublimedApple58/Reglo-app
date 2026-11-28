@@ -63,14 +63,17 @@ export const weeklyRowHasRanges = (row: WeeklyRowFromDb | null | undefined): boo
   return allRangesOf(record).some((r) => r.endMinutes > r.startMinutes);
 };
 
+/** Come `getStudentMinRangeMinutes`, per chi ha già letto i limiti dell'autoscuola. */
+export const studentMinRangeMinutesFromLimits = (limits: Record<string, unknown> | null | undefined): number =>
+  Math.max(STUDENT_RANGE_RULES.stepMinutes, normalizeBookingSlotDurations(limits?.bookingSlotDurations)[0]);
+
 /** Guida più breve prenotabile nell'autoscuola: sotto non ha senso dirsi liberi. */
 export async function getStudentMinRangeMinutes(companyId: string): Promise<number> {
   const service = await prisma.companyService.findFirst({
     where: { companyId, serviceKey: "AUTOSCUOLE" },
     select: { limits: true },
   });
-  const limits = (service?.limits ?? {}) as Record<string, unknown>;
-  return Math.max(STUDENT_RANGE_RULES.stepMinutes, normalizeBookingSlotDurations(limits.bookingSlotDurations)[0]);
+  return studentMinRangeMinutesFromLimits((service?.limits ?? {}) as Record<string, unknown>);
 }
 
 /** Fasce o intervalli mandati dall'app → intervalli canonici per questa autoscuola. */
