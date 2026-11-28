@@ -124,15 +124,18 @@ export const rowToBandsByDay = (row: WeeklyAvailabilityRow | null | undefined): 
 
 /**
  * REG-813 — oltre alle tre fasce rapide l'allievo può indicare «un orario
- * preciso»: fino a due intervalli al giorno, a passi di 30 minuti, fra le 6 e
- * le 22. In `rangesByDay` finiscono comunque minuti: le fasce sono solo una
+ * preciso»: a passi di 30 minuti, fra le 6 e le 22. Dal REG-819 gli intervalli
+ * distinti in un giorno sono fino a QUATTRO (erano due): con la settimana a
+ * riquadri si sommano fasce e più orari precisi (mattina + 14–15 + 16–17 +
+ * sera). Il limite viaggia nella risposta (`rules.maxPerDay`): le app lo
+ * leggono da lì. In `rangesByDay` finiscono comunque minuti: le fasce sono solo una
  * scorciatoia dell'interfaccia (Pomeriggio = 13–18).
  */
 export const STUDENT_RANGE_RULES = {
   minMinutes: 6 * 60,
   maxMinutes: 22 * 60,
   stepMinutes: 30,
-  maxPerDay: 2,
+  maxPerDay: 4,
 } as const;
 
 /** Giorno ("0"=Dom … "6"=Sab) → intervalli in minuti, ordinati e non sovrapposti. */
@@ -176,7 +179,7 @@ const mergeRanges = (ranges: ReadonlyArray<{ startMinutes: number; endMinutes: n
  * ai limiti, fusi se si toccano o si sovrappongono; via quelli più corti della
  * guida più breve (`minDurationMinutes`). Indulgente apposta: le righe vecchie
  * con orari fuori passo che l'app rimanda senza toccarle non devono bloccare
- * il salvataggio. L'unico errore è avere più di due intervalli in un giorno.
+ * il salvataggio. L'unico errore è avere più di `maxPerDay` intervalli distinti in un giorno.
  */
 export const normalizeRangesByDay = (
   input: StudentAvailabilityInput["ranges"],
@@ -192,7 +195,7 @@ export const normalizeRangesByDay = (
       (list ?? []).map((r) => ({ startMinutes: snap(r.startMinutes), endMinutes: snap(r.endMinutes) })),
     ).filter((r) => r.endMinutes - r.startMinutes >= minDurationMinutes);
     if (merged.length > maxPerDay) {
-      return { ok: false, message: "Puoi indicare al massimo due orari al giorno." };
+      return { ok: false, message: `Puoi indicare al massimo ${maxPerDay} orari diversi al giorno.` };
     }
     if (merged.length) out[k] = merged;
   }

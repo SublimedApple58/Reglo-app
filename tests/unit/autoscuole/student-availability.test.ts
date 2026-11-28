@@ -164,8 +164,10 @@ describe("REG-813 — orari precisi", () => {
     expect(res).toEqual({ ok: true, ranges: {} });
   });
 
-  it("più di due orari in un giorno: errore", () => {
-    const res = normalizeRangesByDay({ "1": [r(h(8), h(9)), r(h(10), h(11)), r(h(12), h(13))] });
+  it("REG-819: fino a quattro orari distinti in un giorno, il quinto è un errore", () => {
+    const four = [r(h(8), h(13)), r(h(14), h(15)), r(h(16), h(17)), r(h(18), h(21))];
+    expect(normalizeRangesByDay({ "1": four })).toEqual({ ok: true, ranges: { "1": four } });
+    const res = normalizeRangesByDay({ "1": [r(h(6), h(7)), ...four] });
     expect(res.ok).toBe(false);
   });
 
