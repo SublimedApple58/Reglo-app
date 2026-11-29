@@ -1,0 +1,105 @@
+# Piano 011 — Road per le guide di gruppo (REG-801)
+
+> **Approvato da Tiziano il 29/11/2026 con tre decisioni** (vedi «Decisioni»). In corso: nessun sotto-task ancora implementato.
+> Worktree: web `reglo-worktrees/reg-801`, mobile `reglo-mobile-worktrees/reg-801`, branch `feat/reg-801-road-gruppo`.
+
+## Decisioni di Tiziano (29/11/2026)
+
+1. **Niente convoglio.** La posizione dei partecipanti in moto e l'avviso «si è staccato» escono dallo scope. Il telefono dell'allievo non viene mai tracciato. Nessun interruttore nuovo.
+2. **Gruppi auto: «chi guida adesso».** Gli allievi si alternano al volante della stessa auto; a guida finita ognuno vede **solo i tratti in cui guidava lui**.
+3. **Gruppi moto in Birilli: Road senza mappa.** In piazzale niente mappa: solo segnalazioni e pagellino per allievo, con un'interfaccia pensata apposta («Piazzale»). In Strada resta la mappa.
+
+## Da dove si parte
+
+- Oggi Road esclude i gruppi in modo esplicito (`isRoadEligibleLesson`) e ha una sessione per guida (`RoadSession.appointmentId` unico).
+- Una guida di gruppo è un contenitore più una riga-posto per allievo. Presenze, nota e pagellino sono già per posto, quindi per allievo.
+- **Gruppo auto**: una sola auto, gli allievi si alternano alla guida, l'istruttore è a bordo. Il GPS del telefono vale per tutti. Serve sapere chi guida adesso.
+- **Gruppo moto su strada**: ogni allievo sulla sua moto, l'istruttore nell'auto al seguito. GPS, km e traccia sono dell'auto al seguito (come REG-753).
+- **Gruppo moto in piazzale (Birilli)**: nessun percorso da registrare.
+- Il precedente più vicino è Road Exam: una sessione per più righe, ancorata a una di esse, con `mode` e `startedById`.
+
+## Le tre forme di una Road di gruppo
+
+| Forma | Quando | Mappa e GPS | Per allievo |
+|---|---|---|---|
+| **Auto** | gruppo `standard` | sì | turni «Alla guida», segnalazioni, tratti dei suoi turni, pagellino |
+| **Moto · Strada** | gruppo `moto`, tipo `strada` | sì (auto al seguito, grafica REG-753) | segnalazioni, traccia dell'uscita, pagellino |
+| **Moto · Piazzale** | gruppo `moto`, tipo `birilli` | **no** (GPS spento) | segnalazioni e pagellino |
+
+Gruppo moto senza tipo: il foglio di avvio chiede «Strada» o «Piazzale» e lo salva sul contenitore (`motoLessonType`). La domanda «Vuoi passarla a Strada?» di REG-753 nei gruppi non serve: il tipo decide l'interfaccia.
+
+## 1. Fisso o configurabile
+
+**Fisso.** Con Road e guide di gruppo accesi c'è e basta, come Road libero e REG-753. Nessuna impostazione nuova. Cosa vede l'allievo a guida finita resta sotto «Mostra note e percorsi nell'app allievi» (`studentNotesEnabled`).
+
+## 2. Chi vede cosa
+
+| Chi | Durante | Dopo |
+|---|---|---|
+| **Istruttore, app** | Una sola sessione per l'uscita. Testata «Gruppo · 3 allievi». Auto: «Alla guida: Luca», con cambio turno. «Segnala» chiede prima l'allievo, poi il tipo. Piazzale: schermata a persone, senza mappa. | Riepilogo a persone: per ognuno km (dove ha senso), segnalazioni, pagellino e nota. Ripasso un allievo alla volta. |
+| **Allievo, app** | Niente. Mai nomi o errori degli altri. | Nel dettaglio della sua guida di gruppo «Il tuo percorso» con solo le sue segnalazioni. Auto: i tratti dei suoi turni. Moto · Strada: la traccia dell'uscita. Piazzale: solo segnalazioni e pagellino, senza mappa. |
+| **Titolare, web** | «Dal vivo»: un mezzo per gruppo («Marco · Gruppo 3»); i gruppi in piazzale stanno in lista senza mezzo sulla mappa. «Oggi» include i gruppi. | «Storico»: una riga per uscita. Dettaglio con selettore a tab sottolineate «Tutti · Luca · Marta» (piazzale: senza mappa). Tab Road della scheda allievo e punti critici contano le segnalazioni dell'allievo giusto. |
+| **Titolare, app** | Il titolare-istruttore usa Road come un istruttore. Il titolare puro resta com'è oggi (Road dal vivo solo sul web). | «Road di <allievo>» include le uscite di gruppo, senza schermate nuove. |
+
+## 3. Piattaforme
+
+- **Backend**: migrazione solo additiva e un ritocco al job di manutenzione, quindi `migrate` e `trigger:deploy:prod` al rilascio.
+  - `RoadSession.mode = "group"`, `groupLessonId`, `surface` (`road` | `yard`);
+  - `RoadMarker.studentId`;
+  - tabella dei turni (`RoadSessionTurn`: allievo, inizio, fine);
+  - il job chiude le sessioni di gruppo dimenticate; la tabella nuova si cancella con la sessione (retention 12 mesi).
+- **Web**: Dal vivo, Oggi, Storico, dettaglio, scheda allievo.
+- **Mobile istruttore** (iOS e Android) e **mobile allievo** (solo lettura a guida finita).
+- **Build nativa**: nessuna. Solo OTA su runtime 2.4.2, come REG-753.
+
+## 4. Cosa si riusa
+
+- **Tutto il motore**: tracking, code offline, uploader, calamita OSM, traccia pulita, chiusura senza rete, notte, suoni, Road ridotta.
+- **Da Road Exam**: sessione su più righe, `startedById`, ripresa se già avviata.
+- **Da REG-753**: quadrante «Cruscotto», moto 3D dall'alto, riga «Al seguito in <auto>».
+- **Dai gruppi**: presenze (`setGroupLessonSeatOutcome`), nota e pagellino per posto, roster, anonimato degli altri partecipanti.
+- **Fogli e viste**: «Segnala», foglio «Segnalazione», «Tutte le segnalazioni», ripasso, `RoadRouteMap`, dettaglio web, `alignLessonEndToRoad` (applicato a contenitore e posti).
+- **Asset**: auto e moto 3D, `persone.png`, avatar con foto ci sono già. Per il Piazzale potrebbero servire simboli 3D degli esercizi (vedi sotto): prima si controlla la web app, poi si generano con la pipeline §0.9.
+- **Fuori dalla prima versione**: giro della prossima guida e avvisi dei punti critici in gruppo.
+
+## 5. Piazzale (moto in Birilli)
+
+- GPS spento: niente traccia, niente km, niente calamita. Sessione con `surface = "yard"`.
+- Le segnalazioni portano la posizione del piazzale (un solo fix all'avvio, o la sede) e **non entrano nei punti critici né nel giro**.
+- Le voci stradali (stop, precedenza, semaforo…) in piazzale non servono. Proposta, da confermare alle anteprime: lista base fissa degli esercizi (slalom, otto, frenata, equilibrio a bassa velocità, partenza e arresto, altro) più le voci personalizzate dell'autoscuola. `RoadMarker.kind` = `yard:<chiave>`.
+- Interfaccia: una riga per allievo, tocco sull'allievo → esercizi con «Fatto bene / Da migliorare»; pagellino dell'allievo a un tocco. Una sola CTA: «Termina guida».
+- Riepilogo, dettaglio web e vista allievo: stessi blocchi senza mappa.
+
+## 6. Casi limite
+
+- **Assenti**: all'avvio un foglio «Chi c'è?» con tutti presenti di default. Presente porta il posto a `checked_in`, assente a `no_show`. Gli assenti non compaiono in «Segnala» e non hanno resoconto. Si corregge anche a guida in corso.
+- **Chi finisce prima**: «Ha finito» sul singolo chiude il suo resoconto a quell'ora e lo toglie da «Segnala». La sessione continua. «Termina guida» chiude tutti i presenti come `completed`.
+- **Chi arriva tardi o viene aggiunto dopo**: entra dal roster, il suo resoconto parte da lì.
+- **Gruppo vuoto**: niente Road.
+- **Più istruttori sullo stesso gruppo**: una sola sessione, la avvia il primo. Il collega vede «Road avviata da Marco» e non ne apre una seconda.
+- **Segnalazione senza allievo**: non ammessa. In auto il default è chi guida, in moto l'ultimo scelto.
+- **Auto, nessuno «alla guida»** (inizio, cambio in corso): il tratto non è di nessuno; le segnalazioni chiedono l'allievo.
+- **Allievo senza app**: nessun impatto, l'app dell'allievo serve solo per rileggere.
+
+## 7. Sotto-task
+
+Ogni sotto-task con interfaccia parte da anteprime ritagliate (HIRO_SHOT in `/tmp/hiro-anteprime/reg-801/`) da approvare prima del codice. Niente push né ship su staging senza ok.
+
+| # | Sotto-task | Punti | Stato |
+|---|---|---|---|
+| 1 | Backend: sessione di gruppo (migrazione, idoneità, avvio e ripresa, presenze all'avvio, `surface`, fine con agenda allineata) | 3 | da fare |
+| 2 | Backend: segnalazioni per allievo, turni, voci del piazzale, dettaglio filtrato per allievo, punti critici sull'allievo giusto | 3 | da fare |
+| 3 | App istruttore: ingresso dal blocco gruppo e dall'invito, foglio «Chi c'è?», scelta Strada/Piazzale se manca il tipo | 2 | da fare |
+| 4 | App istruttore: dal vivo con mappa (testata gruppo, «Alla guida» e cambio turno, «Segnala» con scelta allievo, «Ha finito») | 3 | da fare |
+| 5 | App istruttore: dal vivo «Piazzale» senza mappa | 3 | da fare |
+| 6 | App istruttore: riepilogo a persone, pagellino e ripasso per allievo (anche senza mappa) | 3 | da fare |
+| 7 | App allievo: «Il tuo percorso» nel dettaglio della guida di gruppo | 2 | da fare |
+| 8 | Web: gruppi in Dal vivo, Oggi, Storico | 2 | da fare |
+| 9 | Web: dettaglio con selettore allievo (anche senza mappa) e tab Road della scheda allievo | 3 | da fare |
+| 10 | Doc, prova su strada e in piazzale, rilascio | 1 | da fare |
+
+**Totale 25 punti** (bozza: 33, di cui 11 del convoglio tolti; +3 per il Piazzale).
+
+## Registro
+
+- 29/11/2026 — bozza in `/tmp/hiro-anteprime/reg-801/piano.md`; decisioni di Tiziano; piano salvato qui.
