@@ -1,6 +1,6 @@
 # Piano 011 — Road per le guide di gruppo (REG-801)
 
-> **Approvato da Tiziano il 29/11/2026 con tre decisioni** (vedi «Decisioni»). In corso: nessun sotto-task ancora implementato.
+> **Approvato da Tiziano il 29/11/2026 con tre decisioni** (vedi «Decisioni»). In corso: backend fatto (sotto-task 1 e 2, solo sul branch, migrazione applicata al solo DB dev); app e web aspettano le anteprime.
 > Worktree: web `reglo-worktrees/reg-801`, mobile `reglo-mobile-worktrees/reg-801`, branch `feat/reg-801-road-gruppo`.
 
 ## Decisioni di Tiziano (29/11/2026)
@@ -87,8 +87,8 @@ Ogni sotto-task con interfaccia parte da anteprime ritagliate (HIRO_SHOT in `/tm
 
 | # | Sotto-task | Punti | Stato |
 |---|---|---|---|
-| 1 | Backend: sessione di gruppo (migrazione, idoneità, avvio e ripresa, presenze all'avvio, `surface`, fine con agenda allineata) | 3 | da fare |
-| 2 | Backend: segnalazioni per allievo, turni, voci del piazzale, dettaglio filtrato per allievo, punti critici sull'allievo giusto | 3 | da fare |
+| 1 | Backend: sessione di gruppo (migrazione, idoneità, avvio e ripresa, presenze all'avvio, `surface`, fine con agenda allineata) | 3 | fatto 29/11 (solo branch) |
+| 2 | Backend: segnalazioni per allievo, turni, voci del piazzale, dettaglio filtrato per allievo, punti critici sull'allievo giusto | 3 | fatto 29/11 (solo branch) |
 | 3 | App istruttore: ingresso dal blocco gruppo e dall'invito, foglio «Chi c'è?», scelta Strada/Piazzale se manca il tipo | 2 | da fare |
 | 4 | App istruttore: dal vivo con mappa (testata gruppo, «Alla guida» e cambio turno, «Segnala» con scelta allievo, «Ha finito») | 3 | da fare |
 | 5 | App istruttore: dal vivo «Piazzale» senza mappa | 3 | da fare |
@@ -103,3 +103,4 @@ Ogni sotto-task con interfaccia parte da anteprime ritagliate (HIRO_SHOT in `/tm
 ## Registro
 
 - 29/11/2026 — bozza in `/tmp/hiro-anteprime/reg-801/piano.md`; decisioni di Tiziano; piano salvato qui.
+- 29/11/2026 — sotto-task 1 e 2 (backend). Migrazione `20261129120000_road_group` applicata a mano sul DB dev (drift di altri: mai `migrate dev`); staging e prod no. Il job Trigger non è stato toccato: nessun `trigger:deploy` per questo backend. Aggiunte al piano: il posto-àncora è il posto con l'id più piccolo fra i presenti; «assente» a guida in corso solo se l'allievo non ha segnalazioni; la tabella `RoadSessionParticipant` tiene chi c'era (le presenze restano sullo stato del posto). Contratto API in `docs/features/reglo-road.md`.

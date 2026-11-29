@@ -45,7 +45,15 @@ function retentionStart(now: Date) {
 
 async function loadStudentMarkers(companyId: string, studentId: string, now: Date): Promise<HotspotMarker[]> {
   const rows = await prisma.roadMarker.findMany({
-    where: { companyId, sentiment: "bad", recordedAt: { gte: retentionStart(now) }, session: { studentId } },
+    where: {
+      companyId,
+      sentiment: "bad",
+      recordedAt: { gte: retentionStart(now) },
+      // REG-801: nelle guide di gruppo l'allievo è sulla segnalazione; quelle del
+      // piazzale (moto in Birilli) non sono punti della strada.
+      OR: [{ studentId }, { studentId: null, session: { studentId } }],
+      session: { surface: { not: "yard" } },
+    },
     orderBy: { recordedAt: "desc" },
     take: MAX_STUDENT_MARKERS,
     select: {
@@ -75,7 +83,13 @@ async function loadStudentMarkers(companyId: string, studentId: string, now: Dat
  */
 async function loadLastSessionId(companyId: string, studentId: string, now: Date): Promise<string | null> {
   const row = await prisma.roadSession.findFirst({
-    where: { companyId, studentId, status: { not: "active" }, startedAt: { gte: retentionStart(now) } },
+    where: {
+      companyId,
+      // REG-801: anche l'ultima uscita di gruppo su strada a cui ha partecipato.
+      OR: [{ studentId }, { surface: { not: "yard" }, participants: { some: { studentId } } }],
+      status: { not: "active" },
+      startedAt: { gte: retentionStart(now) },
+    },
     orderBy: { startedAt: "desc" },
     select: { id: true },
   });

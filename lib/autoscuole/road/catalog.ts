@@ -22,6 +22,22 @@ export const ROAD_BASE_MARKERS = [
   { key: "altro", label: "Altro" },
 ] as const;
 
+/**
+ * REG-801 «Piazzale» (gruppi moto in Birilli): in piazzale le voci stradali non
+ * servono, si segnano gli esercizi. `kind = "yard:<chiave>"`. Lista proposta nel
+ * piano 011, da confermare con Tiziano alle anteprime.
+ */
+export const ROAD_YARD_MARKERS = [
+  { key: "slalom", label: "Slalom" },
+  { key: "otto", label: "Otto" },
+  { key: "frenata", label: "Frenata" },
+  { key: "equilibrio", label: "Equilibrio a bassa velocità" },
+  { key: "partenza", label: "Partenza e arresto" },
+  { key: "altro", label: "Altro" },
+] as const;
+export const YARD_KIND_PREFIX = "yard:";
+export const isYardKind = (kind: string) => kind.startsWith(YARD_KIND_PREFIX);
+
 export type RoadBaseMarkerKey = (typeof ROAD_BASE_MARKERS)[number]["key"];
 export type RoadCustomMarker = { id: string; label: string };
 
@@ -56,6 +72,9 @@ export function resolveMarkerLabel(
 ): string | null {
   if (BASE_KEYS.has(kind)) {
     return ROAD_BASE_MARKERS.find((m) => m.key === kind)!.label;
+  }
+  if (isYardKind(kind)) {
+    return ROAD_YARD_MARKERS.find((m) => m.key === kind.slice(YARD_KIND_PREFIX.length))?.label ?? null;
   }
   if (kind.startsWith(CUSTOM_KIND_PREFIX)) {
     const id = kind.slice(CUSTOM_KIND_PREFIX.length);

@@ -67,14 +67,12 @@ const markerWhere = (companyId: string, f: CleanHotspotFilters): Prisma.RoadMark
   sentiment: "bad",
   recordedAt: { gte: f.from, lt: f.to },
   ...(f.kind ? { kind: f.kind } : {}),
-  ...(f.instructorId || f.license
-    ? {
-        session: {
-          ...(f.instructorId ? { instructorId: f.instructorId } : {}),
-          ...(f.license ? { appointment: { vehicle: { licenseCategory: f.license } } } : {}),
-        },
-      }
-    : {}),
+  session: {
+    // REG-801: le segnalazioni del piazzale (moto in Birilli) non sono punti della strada.
+    surface: { not: "yard" },
+    ...(f.instructorId ? { instructorId: f.instructorId } : {}),
+    ...(f.license ? { appointment: { vehicle: { licenseCategory: f.license } } } : {}),
+  },
 });
 
 async function loadMarkers(companyId: string, f: CleanHotspotFilters) {
@@ -93,6 +91,7 @@ async function loadMarkers(companyId: string, f: CleanHotspotFilters) {
       recordedAt: true,
       extentM: true,
       extent: true,
+      studentId: true,
       session: { select: { studentId: true } },
     },
   });
@@ -100,7 +99,8 @@ async function loadMarkers(companyId: string, f: CleanHotspotFilters) {
     (r): HotspotMarker => ({
       id: r.id,
       sessionId: r.sessionId,
-      studentId: r.session.studentId,
+      // REG-801: nelle guide di gruppo l'allievo è sulla segnalazione, non sulla sessione.
+      studentId: r.studentId ?? r.session.studentId,
       kind: r.kind,
       label: r.label,
       lat: r.lat,
@@ -233,6 +233,7 @@ export async function getRoadHotspotDetail(key: string, input: HotspotFilters) {
         id: true,
         startedAt: true,
         instructorId: true,
+        mode: true,
         appointment: {
           select: {
             student: { select: { id: true, name: true } },
@@ -249,13 +250,23 @@ export async function getRoadHotspotDetail(key: string, input: HotspotFilters) {
       if (m.recordedAt > cur.lastAt) cur.lastAt = m.recordedAt;
       perSession.set(m.sessionId, cur);
     }
+    // REG-801: gli errori si contano per l'allievo della segnalazione (in una
+    // guida di gruppo sono di allievi diversi nella stessa sessione).
+    const visibleIds = new Set(visible.map((s) => s.id));
+    const groupIds = new Set(visible.filter((s) => s.mode === "group").map((s) => s.id));
+    const names = new Map<string, string>();
+    for (const s of visible) if (s.appointment.student && !groupIds.has(s.id)) names.set(s.appointment.student.id, s.appointment.student.name);
+    const missing = [...new Set(inside.filter((m) => visibleIds.has(m.sessionId) && m.studentId && !names.has(m.studentId)).map((m) => m.studentId!))];
+    if (missing.length) {
+      const users = await prisma.user.findMany({ where: { id: { in: missing } }, select: { id: true, name: true } });
+      for (const u of users) names.set(u.id, u.name);
+    }
     const studentErrors = new Map<string, { id: string; name: string; errors: number }>();
-    for (const s of visible) {
-      const st = s.appointment.student;
-      if (!st) continue;
-      const cur = studentErrors.get(st.id) ?? { id: st.id, name: st.name, errors: 0 };
-      cur.errors += perSession.get(s.id)?.errors ?? 0;
-      studentErrors.set(st.id, cur);
+    for (const m of inside) {
+      if (!visibleIds.has(m.sessionId) || !m.studentId) continue;
+      const cur = studentErrors.get(m.studentId) ?? { id: m.studentId, name: names.get(m.studentId) ?? "Allievo", errors: 0 };
+      cur.errors++;
+      studentErrors.set(m.studentId, cur);
     }
 
     return ok<RoadHotspotDetailDTO>({
@@ -264,7 +275,8 @@ export async function getRoadHotspotDetail(key: string, input: HotspotFilters) {
         .map((s) => ({
           id: s.id,
           startedAt: s.startedAt.toISOString(),
-          student: s.appointment.student,
+          // In una guida di gruppo non c'è un allievo solo (stanno in `students`).
+          student: groupIds.has(s.id) ? null : s.appointment.student,
           instructor: s.appointment.instructor,
           errors: perSession.get(s.id)?.errors ?? 0,
           lastAt: (perSession.get(s.id)?.lastAt ?? s.startedAt).toISOString(),

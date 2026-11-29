@@ -1,7 +1,7 @@
 import { Prisma } from "@prisma/client";
 
 import { resolveCarColor } from "@/lib/autoscuole/road/car-colors";
-import { normalizeSentiment } from "@/lib/autoscuole/road/catalog";
+import { isYardKind, normalizeSentiment, ROAD_YARD_MARKERS } from "@/lib/autoscuole/road/catalog";
 import { HISTORY_SESSIONS, historyLine } from "@/lib/autoscuole/road/history-line";
 import { prisma } from "@/db/prisma";
 import { requireServiceAccess } from "@/lib/service-access";
@@ -42,6 +42,15 @@ import { EXAM_ROUTE_MAX_WAYPOINTS, pathLengthMeters, simplifyPath, type LatLng }
 import { waypointsFromTrack } from "@/lib/autoscuole/road/snap";
 import { markerExtent, normalizeExtentM, storedExtent } from "@/lib/autoscuole/road/marker-extent";
 import {
+  alignGroupLessonToRoad,
+  findEligibleGroupLesson,
+  finishGroupSession,
+  groupLessonDTO,
+  loadGroupInfo,
+  loadGroupRoster,
+} from "@/lib/autoscuole/road/group-data";
+import { roadSurface, studentShare, type TrackPoint } from "@/lib/autoscuole/road/road-group";
+import {
   canStartRoadExam,
   examAnchorRow,
   examRouteName,
@@ -58,9 +67,12 @@ import {
  *
  * Regole:
  * - tutto spento se `limits.roadEnabled !== true` (si accende dal backoffice);
- * - solo guide singole: niente gruppi né esami. Le moto singole (REG-753) sì,
- *   con l'istruttore nell'auto al seguito; una moto «birilli» resta idonea:
- *   all'avvio l'app propone di passarla a «strada» (PATCH della guida), facoltativo;
+ * - guide singole: niente esami. Le moto singole (REG-753) sì, con l'istruttore
+ *   nell'auto al seguito; una moto «birilli» resta idonea: all'avvio l'app
+ *   propone di passarla a «strada» (PATCH della guida), facoltativo;
+ * - guide di gruppo (REG-801): una sessione per uscita (`mode = "group"`), si
+ *   avvia da `group-service.ts`; qui passano punti, segnalazioni per allievo,
+ *   fine guida e letture;
  * - «Termina guida» chiude la sessione e segna SUBITO la guida `completed`;
  * - l'allievo vede percorso e segnalazioni solo con `studentNotesEnabled`.
  */
@@ -207,6 +219,8 @@ const sessionSelect = {
   planReached: true,
   mode: true,
   examiners: true,
+  groupLessonId: true,
+  surface: true,
 } satisfies Prisma.RoadSessionSelect;
 type SessionRow = Prisma.RoadSessionGetPayload<{ select: typeof sessionSelect }>;
 
@@ -238,8 +252,12 @@ function sessionDTO(s: SessionRow, lessonStartsAt: Date) {
     // REG-699: rientro stimato dal telefono (solo con il giro, solo a guida in corso).
     etaAt: s.status === "active" ? (s.lastEtaAt?.toISOString() ?? null) : null,
     // R4: "exam" = Road Exam (solo tracciato, senza allievo).
+    // REG-801: "group" = Road di gruppo (una sessione per uscita, vedi `lesson.group`).
     mode: roadSessionMode(s.mode),
     examiners: s.examiners,
+    groupLessonId: s.groupLessonId,
+    // REG-801: "yard" = piazzale (moto in Birilli): niente mappa né GPS.
+    surface: roadSurface(s.surface),
   };
 }
 
@@ -263,15 +281,28 @@ async function examLessonInfo(anchor: { id: string; companyId: string; startsAt:
 }
 
 async function sessionLessonDTO(
-  mode: string,
+  s: Pick<SessionRow, "id" | "mode" | "groupLessonId" | "surface">,
   a: AppointmentRow,
   startedAt: Date | null,
   limits: Record<string, unknown>,
   live: boolean,
 ) {
   const base = live ? liveLessonDTO(a, startedAt, roadEarlyKeepsDuration(limits)) : lessonDTO(a);
-  if (roadSessionMode(mode) !== "exam") return base;
-  return { ...base, student: null, exam: await examLessonInfo(a) };
+  const mode = roadSessionMode(s.mode);
+  if (mode === "exam") return { ...base, student: null, exam: await examLessonInfo(a) };
+  // REG-801: in un'uscita di gruppo la «guida» è il gruppo, non il posto-àncora:
+  // niente allievo singolo; tipo moto e auto al seguito sono del contenitore.
+  if (mode === "group") {
+    const group = await loadGroupInfo(s.id, s.groupLessonId, s.surface);
+    return {
+      ...base,
+      student: null,
+      motoLessonType: group?.info.motoLessonType ?? base.motoLessonType,
+      followVehicle: group?.followVehicle ?? base.followVehicle,
+      group: group?.info ?? null,
+    };
+  }
+  return base;
 }
 
 function markerDTO(m: {
@@ -286,6 +317,7 @@ function markerDTO(m: {
   sentiment: string | null;
   extentM: number | null;
   extent: unknown;
+  studentId: string | null;
   recordedAt: Date;
 }) {
   const extentM = normalizeExtentM(m.extentM);
@@ -303,6 +335,8 @@ function markerDTO(m: {
     // metri; `extent` è il tratto calcolato a guida finita (null finché non c'è).
     extentM,
     extent: extentM ? storedExtent(m.extent) : null,
+    // REG-801: l'allievo della segnalazione (guide di gruppo: uno dei partecipanti).
+    studentId: m.studentId,
     recordedAt: m.recordedAt.toISOString(),
   };
 }
@@ -318,8 +352,51 @@ const markerSelect = {
   sentiment: true,
   extentM: true,
   extent: true,
+  studentId: true,
   recordedAt: true,
 } as const;
+
+/**
+ * REG-801: a chi va una segnalazione e con quali voci.
+ * - guida singola: l'allievo della sessione; le voci del piazzale non valgono;
+ * - guida di gruppo: `studentId` è obbligatorio e dev'essere un partecipante;
+ * - piazzale: valgono gli esercizi (`yard:*`) e le voci dell'autoscuola, non quelle
+ *   stradali; la posizione è quella del piazzale (luogo della guida o sede), 0/0
+ *   se non c'è: non serve a niente, le segnalazioni del piazzale non vanno sulla mappa.
+ */
+async function markerTarget(
+  session: { id: string; mode: string; surface: string; studentId: string | null; groupLessonId: string | null; companyId: string },
+  input: { studentId?: unknown; kind: string },
+): Promise<{ studentId: string | null; yard: boolean } | { error: Result<never> }> {
+  const yard = roadSurface(session.surface) === "yard";
+  if (yard ? !isYardKind(input.kind) && !input.kind.startsWith("custom:") : isYardKind(input.kind)) {
+    return { error: fail("Tipo di segnalazione sconosciuto.") };
+  }
+  if (roadSessionMode(session.mode) !== "group") return { studentId: session.studentId, yard };
+  if (typeof input.studentId !== "string" || !input.studentId) {
+    return { error: fail("Scegli l'allievo della segnalazione.", "STUDENT_REQUIRED") };
+  }
+  const part = await prisma.roadSessionParticipant.findFirst({
+    where: { sessionId: session.id, studentId: input.studentId },
+    select: { id: true },
+  });
+  if (!part) return { error: fail("Questo allievo non è presente in questa guida.", "NOT_PRESENT") };
+  return { studentId: input.studentId, yard };
+}
+
+async function yardPosition(companyId: string, groupLessonId: string | null) {
+  const num = (v: unknown) => (v == null ? null : Number(v));
+  const g = groupLessonId
+    ? await prisma.autoscuolaGroupLesson.findUnique({
+        where: { id: groupLessonId },
+        select: { location: { select: { latitude: true, longitude: true } } },
+      })
+    : null;
+  const here = { lat: num(g?.location?.latitude), lng: num(g?.location?.longitude) };
+  if (here.lat != null && here.lng != null && Number.isFinite(here.lat) && Number.isFinite(here.lng)) return here as { lat: number; lng: number };
+  const hq = await roadHeadquarters(companyId).catch(() => null);
+  return hq ? { lat: hq.lat, lng: hq.lng } : { lat: 0, lng: 0 };
+}
 
 /**
  * R7: ricalcola (e salva) i tratti delle segnalazioni «zona» di una guida finita
@@ -416,11 +493,12 @@ export async function getRoadState() {
       // Road libero: c'è sempre quando Road è acceso (niente impostazione a parte).
       // Il campo resta per le app 2.4.0 che lo leggono ancora.
       freeStartEnabled: ctx.roadEnabled,
-      catalog: { base: ROAD_BASE_MARKERS, custom: ctx.customMarkers },
+      // `yard`: gli esercizi del piazzale (REG-801, gruppi moto in Birilli; `kind = "yard:<key>"`).
+      catalog: { base: ROAD_BASE_MARKERS, custom: ctx.customMarkers, yard: ROAD_YARD_MARKERS },
       // REG-648: «Proponi il giro» e «Avvisi delle tappe», accesi di default.
       ...planSettings(ctx.limits),
     };
-    if (!ctx.roadEnabled) return ok({ ...base, activeSession: null, eligibleLesson: null });
+    if (!ctx.roadEnabled) return ok({ ...base, activeSession: null, eligibleLesson: null, eligibleGroupLesson: null });
 
     const instructorId = await ownInstructorId(ctx);
     // R4: un Road Exam avviato da me (anche da titolare senza scheda istruttore).
@@ -436,10 +514,10 @@ export async function getRoadState() {
     const activeSession = active
       ? {
           ...sessionDTO(active, active.appointment.startsAt),
-          lesson: await sessionLessonDTO(active.mode, active.appointment, active.startedAt, ctx.limits, true),
+          lesson: await sessionLessonDTO(active, active.appointment, active.startedAt, ctx.limits, true),
         }
       : null;
-    if (!instructorId) return ok({ ...base, activeSession, eligibleLesson: null });
+    if (!instructorId) return ok({ ...base, activeSession, eligibleLesson: null, eligibleGroupLesson: null });
 
     const now = new Date();
     const opensFrom = new Date(now.getTime() + ROAD_ENTRY_OPENS_MIN * 60 * 1000);
@@ -456,10 +534,27 @@ export async function getRoadState() {
     });
     const eligible = candidates.find((a) => isRoadEligibleLesson(a) && lessonEnd(a) > now) ?? null;
 
+    // REG-801: la guida di gruppo di adesso (sua o da collega). Campo a parte:
+    // le app che non la conoscono continuano a vedere solo le guide singole.
+    const group = await findEligibleGroupLesson({
+      companyId: ctx.companyId,
+      instructorId,
+      userId: ctx.membership.userId,
+      now,
+      opensMin: ROAD_ENTRY_OPENS_MIN,
+    });
+
     return ok({
       ...base,
       activeSession,
       eligibleLesson: eligible ? lessonDTO(eligible) : null,
+      eligibleGroupLesson: group
+        ? {
+            ...groupLessonDTO(group.row, resolveCarColor(group.row.vehicle?.color, group.row.instructor?.color)),
+            // Già avviata da un collega: «Road avviata da Marco», niente seconda sessione.
+            session: group.session,
+          }
+        : null,
     });
   } catch (error) {
     return fail(formatError(error));
@@ -706,6 +801,8 @@ export async function addRoadMarker(
     sentiment?: string | null;
     /** R7: lunghezza del tratto (50 | 100 | 200); assente/null = punto. */
     extentM?: number | null;
+    /** REG-801: l'allievo della segnalazione; obbligatorio nelle guide di gruppo. */
+    studentId?: string | null;
     recordedAt?: string;
   },
 ) {
@@ -724,9 +821,6 @@ export async function addRoadMarker(
     }
     const clientId = typeof input?.clientId === "string" ? input.clientId.trim().slice(0, 64) : "";
     if (!clientId) return fail("Segnalazione non valida.");
-    const lat = Number(input?.lat);
-    const lng = Number(input?.lng);
-    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return fail("Posizione non valida.");
     const kind = typeof input?.kind === "string" ? input.kind.trim() : "";
     const label = resolveMarkerLabel(kind, ctx.customMarkers, input?.label);
     if (!label) return fail("Tipo di segnalazione sconosciuto.");
@@ -734,6 +828,15 @@ export async function addRoadMarker(
 
     const existing = await prisma.roadMarker.findUnique({ where: { clientId }, select: markerSelect });
     if (existing) return ok(markerDTO(existing));
+
+    const target = await markerTarget(session, { studentId: input?.studentId, kind });
+    if ("error" in target) return target.error;
+    let lat = Number(input?.lat);
+    let lng = Number(input?.lng);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+      if (!target.yard) return fail("Posizione non valida.");
+      ({ lat, lng } = await yardPosition(ctx.companyId, session.groupLessonId));
+    }
 
     const marker = await prisma.roadMarker.create({
       data: {
@@ -747,7 +850,9 @@ export async function addRoadMarker(
         lng,
         street: typeof input?.street === "string" ? input.street.trim().slice(0, 120) || null : null,
         sentiment: normalizeSentiment(input?.sentiment),
-        extentM: normalizeExtentM(input?.extentM),
+        // In piazzale non c'è una strada percorsa: niente «zona».
+        extentM: target.yard ? null : normalizeExtentM(input?.extentM),
+        studentId: target.studentId,
         recordedAt: Number.isNaN(recordedAt.getTime()) ? new Date() : recordedAt,
       },
       select: markerSelect,
@@ -813,6 +918,8 @@ export async function updateRoadMarker(
     kind?: string;
     /** R7: 50 | 100 | 200, null = torna punto. */
     extentM?: number | null;
+    /** REG-801: guide di gruppo, la segnalazione passa a un altro partecipante. */
+    studentId?: string;
   },
 ) {
   try {
@@ -820,6 +927,14 @@ export async function updateRoadMarker(
     const loaded = await loadOwnSession(ctx, sessionId);
     if ("error" in loaded) return loaded.error!;
     const data: Prisma.RoadMarkerUpdateInput = {};
+    if (input?.studentId != null && roadSessionMode(loaded.session.mode) === "group") {
+      const part = await prisma.roadSessionParticipant.findFirst({
+        where: { sessionId, studentId: String(input.studentId) },
+        select: { studentId: true },
+      });
+      if (!part) return fail("Questo allievo non è presente in questa guida.", "NOT_PRESENT");
+      data.studentId = part.studentId;
+    }
     if (input && "sentiment" in input) data.sentiment = normalizeSentiment(input.sentiment);
     if (input && "note" in input) {
       data.note = typeof input.note === "string" && input.note.trim() ? input.note.trim().slice(0, 500) : null;
@@ -827,7 +942,10 @@ export async function updateRoadMarker(
     if (input?.kind != null) {
       const kind = typeof input.kind === "string" ? input.kind.trim() : "";
       const label = resolveMarkerLabel(kind, ctx.customMarkers, null);
-      if (!label) return fail("Tipo di segnalazione sconosciuto.");
+      const yard = roadSurface(loaded.session.surface) === "yard";
+      if (!label || (yard ? !isYardKind(kind) && !kind.startsWith("custom:") : isYardKind(kind))) {
+        return fail("Tipo di segnalazione sconosciuto.");
+      }
       data.kind = kind;
       data.label = label;
     }
@@ -871,7 +989,7 @@ export async function updateRoadMarker(
       await saveMarkerExtents(sessionId, marker.id);
       updated = (await prisma.roadMarker.findUnique({ where: { id: marker.id }, select: markerSelect })) ?? updated;
     }
-    if (data.lat != null || data.kind != null || data.sentiment !== undefined || "extentM" in data) {
+    if (data.lat != null || data.kind != null || data.sentiment !== undefined || "extentM" in data || data.studentId != null) {
       invalidateRoadHotspots(ctx.companyId);
     }
     return ok(markerDTO(updated));
@@ -908,6 +1026,8 @@ export async function addRoadHotspotCheck(
     if ("error" in loaded) return loaded.error!;
     const { session } = loaded;
     if (roadSessionMode(session.mode) === "exam") return fail("In Road Exam non si fanno ripassi.", "EXAM_MODE");
+    // REG-801: nei gruppi niente giro né avvisi dei punti critici (prima versione), quindi niente ripassi.
+    if (roadSessionMode(session.mode) === "group") return fail("Nelle guide di gruppo non si fanno ripassi.", "GROUP_MODE");
     if (session.status !== "active") {
       const closedAt = session.endedAt?.getTime() ?? 0;
       if (Date.now() - closedAt > 2 * 60 * 60 * 1000) return fail("La guida è chiusa.", "SESSION_CLOSED");
@@ -1008,6 +1128,29 @@ export async function endRoadSession(sessionId: string, input: { endedAt?: unkno
       );
       return getRoadSessionDetail(sessionId);
     }
+    // REG-801: uscita di gruppo. Tutti i presenti completati, turni chiusi,
+    // contenitore e posti sull'orario reale. In piazzale niente traccia.
+    if (roadSessionMode(session.mode) === "group" && (session.status === "active" || queuedClose)) {
+      const endedAt = resolveEndedAt(input.endedAt, session.startedAt);
+      await finalizeRoadSession(prisma, sessionId, "completed", endedAt);
+      await finishGroupSession(prisma, sessionId, endedAt, ROAD_ELIGIBLE_STATUSES);
+      if (session.groupLessonId) {
+        await alignGroupLessonToRoad(prisma, {
+          groupLessonId: session.groupLessonId,
+          anchorAppointmentId: session.appointmentId,
+          endedAt,
+          startedAt: session.startedAt,
+          keepDuration: roadEarlyKeepsDuration(ctx.limits),
+        });
+      }
+      // I posti cambiano stato comunque: l'agenda va sempre rinfrescata.
+      await invalidateLessonAgenda(ctx.companyId);
+      if (roadSurface(session.surface) !== "yard") {
+        await saveRoadCleanTrack(prisma, sessionId).catch((e) => console.warn("[road] cleanTrack", e));
+        await saveMarkerExtents(sessionId).catch((e) => console.warn("[road] markerExtents", e));
+      }
+      return getRoadSessionDetail(sessionId);
+    }
     if (session.status === "active" || queuedClose) {
       const endedAt = resolveEndedAt(input.endedAt, session.startedAt);
       await finalizeRoadSession(prisma, sessionId, "completed", endedAt);
@@ -1086,10 +1229,14 @@ async function buildDetail(sessionId: string, companyId: string) {
   });
   if (!s) return null;
   const clean = await readCleanTrack(sessionId, s.status);
+  // REG-801: in un'uscita di gruppo, chi c'era (e chi no) e i turni al volante.
+  const roster =
+    roadSessionMode(s.mode) === "group" && s.groupLessonId ? await loadGroupRoster(sessionId, s.groupLessonId) : null;
   return {
     // REG-713: i km sono quelli salvati sulla sessione (gli stessi di storico e liste).
     ...sessionDTO(s, s.appointment.startsAt),
-    lesson: await sessionLessonDTO(s.mode, s.appointment, s.startedAt, {}, false),
+    lesson: await sessionLessonDTO(s, s.appointment, s.startedAt, {}, false),
+    ...(roster ? { participants: roster.participants, turns: roster.turns } : {}),
     // R7: guida finita senza tratto salvato (chiusa dal job, segnalazione in coda
     // arrivata dopo): il tratto si ricava al volo dalla traccia, senza scrivere.
     markers: s.markers.map((m) => {
@@ -1151,10 +1298,69 @@ export async function getRoadSessionDetail(sessionId: string) {
     }
     const detail = await buildDetail(sessionId, ctx.companyId);
     if (!detail) return fail("Sessione Road non trovata.", "NOT_FOUND");
+    // REG-801: nei gruppi il pagellino è per allievo (sul suo posto), non della sessione.
+    if (detail.mode === "group") return ok({ ...(await withParticipantEvaluations(detail)), evaluation: null });
     return ok({ ...detail, evaluation: await evaluationSummary(detail.appointmentId) });
   } catch (error) {
     return fail(formatError(error));
   }
+}
+
+type Detail = NonNullable<Awaited<ReturnType<typeof buildDetail>>>;
+
+/** REG-801: il pagellino di ogni partecipante, letto dal suo posto. */
+async function withParticipantEvaluations<T extends Detail>(detail: T) {
+  if (!detail.participants) return detail;
+  const participants = await Promise.all(
+    detail.participants.map(async (p) => ({ ...p, evaluation: await evaluationSummary(p.appointmentId) })),
+  );
+  return { ...detail, participants };
+}
+
+/**
+ * REG-801: il resoconto di UN allievo dentro un'uscita di gruppo (decisione 2 di
+ * Tiziano): le sue segnalazioni e, in auto, solo i tratti in cui guidava lui; in
+ * moto su strada la traccia dell'uscita finché c'era; in piazzale niente traccia.
+ * Degli altri non resta niente: né nomi, né segnalazioni, né turni.
+ * `track` = i suoi tratti uno dopo l'altro; `segments` = gli stessi, separati
+ * (da disegnare staccati).
+ */
+function studentDetail(detail: Detail, studentId: string) {
+  const me = detail.participants?.find((p) => p.studentId === studentId);
+  if (!me || !me.joinedAt) return null;
+  const sessionEnd = detail.endedAt ? new Date(detail.endedAt) : new Date();
+  const share = studentShare({
+    surface: detail.surface,
+    track: detail.track as TrackPoint[],
+    turns: (detail.turns ?? []).map((t) => ({
+      studentId: t.studentId,
+      startedAt: new Date(t.startedAt),
+      endedAt: t.endedAt ? new Date(t.endedAt) : null,
+    })),
+    studentId,
+    joinedAt: new Date(me.joinedAt),
+    leftAt: me.leftAt ? new Date(me.leftAt) : null,
+    sessionEnd,
+  });
+  const from = share.segments[0]?.[0]?.[2] ?? null;
+  const to = share.segments.at(-1)?.at(-1)?.[2] ?? null;
+  return {
+    ...detail,
+    // I numeri sono i suoi: km e minuti dei suoi tratti (in piazzale solo i minuti).
+    distanceMeters: share.distanceMeters,
+    durationSec: share.durationSec,
+    lesson: { ...detail.lesson, student: { id: me.studentId, name: me.name }, vehicle: me.vehicle ?? detail.lesson.vehicle },
+    markers: detail.markers.filter((m) => m.studentId === studentId),
+    hotspotChecks: [],
+    track: share.segments.flat(),
+    segments: share.segments,
+    // Le soste contano solo se cadono in un suo tratto.
+    stops: from != null && to != null ? detail.stops.filter((x) => x.endMs >= from && x.startMs <= to) : [],
+    participants: [me],
+    turns: (detail.turns ?? []).filter((t) => t.studentId === studentId),
+    plan: null,
+    planReached: null,
+  };
 }
 
 /** Solo i lotti nuovi dopo `afterSeq` (la mappa web li aggiunge al percorso). */
@@ -1187,6 +1393,31 @@ export async function getRoadForAppointment(appointmentId: string) {
   try {
     const ctx = await roadContext();
     if (!ctx.roadEnabled) return ok(null);
+    // REG-801: il posto di una guida di gruppo. La sessione è dell'uscita intera:
+    // da qui si legge solo la parte di quell'allievo (vale anche per il posto-àncora).
+    const seat = await prisma.roadSessionParticipant.findFirst({
+      where: { appointmentId, companyId: ctx.companyId },
+      select: { studentId: true, session: { select: { id: true, instructorId: true, status: true } } },
+    });
+    if (seat) {
+      const student = isStudent(ctx.membership.autoscuolaRole) && ctx.membership.role !== "admin";
+      if (student) {
+        if (seat.studentId !== ctx.membership.userId) return fail("Non autorizzato.", "FORBIDDEN");
+        if (!ctx.studentRoadVisible) return ok(null);
+        if (seat.session.status === "active") return ok(null); // l'allievo la vede a guida finita
+      } else if (!canSeeAll(ctx)) {
+        const mine = await ownInstructorId(ctx);
+        if (!mine || mine !== seat.session.instructorId) return fail("Non autorizzato.", "FORBIDDEN");
+      }
+      const full = await buildDetail(seat.session.id, ctx.companyId);
+      const own = full ? studentDetail(full, seat.studentId) : null;
+      if (!own) return ok(null);
+      if (student) {
+        if (own.lesson.instructor) own.lesson.instructor.phone = null;
+        return ok(own);
+      }
+      return ok({ ...own, evaluation: await evaluationSummary(appointmentId) });
+    }
     const session = await prisma.roadSession.findFirst({
       where: { appointmentId, companyId: ctx.companyId },
       select: { id: true, studentId: true, instructorId: true, status: true },
@@ -1260,9 +1491,11 @@ export async function getRoadForStudent(studentId: string) {
       select: { ...sessionSelect, appointment: { select: { startsAt: true } } },
     });
     const counts = await markerCounts(sessions.map((x) => x.id));
-    const evaluations = await evaluationProgress(ctx, sessions.map((x) => x.appointmentId));
+    // REG-801: le uscite di gruppo a cui ha partecipato, con i SUOI numeri.
+    const shares = await groupSharesForStudent(ctx.companyId, studentId, instructorId);
+    const evaluations = await evaluationProgress(ctx, [...sessions.map((x) => x.appointmentId), ...shares.map((x) => x.appointmentId)]);
     const thumbs = await sessionThumbs(sessions.map((x) => x.id));
-    const items = await Promise.all(
+    const single = await Promise.all(
       sessions.map(async (x) => ({
         ...sessionDTO(x, x.appointment.startsAt),
         ...markerSummary(counts, x.id),
@@ -1271,6 +1504,13 @@ export async function getRoadForStudent(studentId: string) {
         evaluation: evaluations ? { done: evaluations.done.get(x.appointmentId) ?? 0, total: evaluations.total } : null,
       })),
     );
+    const items = [
+      ...single,
+      ...shares.map((x) => ({
+        ...x,
+        evaluation: evaluations ? { done: evaluations.done.get(x.appointmentId) ?? 0, total: evaluations.total } : null,
+      })),
+    ].sort((a, b) => b.startedAt.localeCompare(a.startedAt));
     // Briefing per voce (tab Road «Parti con»): sulle guide di tutta
     // l'autoscuola, perché serve anche a chi porta l'allievo la prima volta.
     const briefing = (await loadBriefings(ctx.companyId, [studentId])).get(studentId) ?? null;
@@ -1282,6 +1522,68 @@ export async function getRoadForStudent(studentId: string) {
   } catch (error) {
     return fail(formatError(error));
   }
+}
+
+const GROUP_SHARES_MAX = 40;
+
+/**
+ * REG-801: le uscite di gruppo chiuse di un allievo, nella forma delle guide
+ * singole ma con la SUA parte: `appointmentId` = il suo posto (chi apre il
+ * dettaglio da lì legge solo lui), km e minuti dei suoi tratti, le sue
+ * segnalazioni, la miniatura dei suoi tratti.
+ */
+async function groupSharesForStudent(companyId: string, studentId: string, instructorId?: string) {
+  const rows = await prisma.roadSessionParticipant.findMany({
+    where: {
+      companyId,
+      studentId,
+      session: { status: { not: "active" }, mode: "group", ...(instructorId ? { instructorId } : {}) },
+    },
+    orderBy: { joinedAt: "desc" },
+    take: GROUP_SHARES_MAX,
+    select: {
+      appointmentId: true,
+      joinedAt: true,
+      leftAt: true,
+      session: {
+        select: {
+          ...sessionSelect,
+          appointment: { select: { startsAt: true } },
+          turns: { select: { studentId: true, startedAt: true, endedAt: true } },
+          markers: { where: { studentId }, orderBy: { recordedAt: "asc" }, select: { kind: true, sentiment: true } },
+        },
+      },
+    },
+  });
+  return Promise.all(
+    rows.map(async (r) => {
+      const s = r.session;
+      const surface = roadSurface(s.surface);
+      const track = surface === "yard" ? [] : (await readCleanTrack(s.id, s.status)).path;
+      const share = studentShare({
+        surface,
+        track,
+        turns: s.turns,
+        studentId,
+        joinedAt: r.joinedAt,
+        leftAt: r.leftAt,
+        sessionEnd: s.endedAt ?? new Date(),
+      });
+      const good = s.markers.filter((m) => normalizeSentiment(m.sentiment) === "good").length;
+      const bad = s.markers.filter((m) => normalizeSentiment(m.sentiment) === "bad").length;
+      return {
+        ...sessionDTO(s, s.appointment.startsAt),
+        appointmentId: r.appointmentId,
+        distanceMeters: share.distanceMeters,
+        durationSec: share.durationSec,
+        markerCount: s.markers.length,
+        markerKinds: s.markers.map((m) => m.kind),
+        markerGood: good,
+        markerBad: bad,
+        thumb: thumbPath(share.segments.flat()),
+      };
+    }),
+  );
 }
 
 /**
@@ -1473,7 +1775,7 @@ export async function getRoadLive() {
       places: locations.filter((l) => !l.isDefault).map((l) => ({ id: l.id, ...pin(l) })),
       sessions: await Promise.all(active.map(async (s) => ({
         ...sessionDTO(s, s.appointment.startsAt),
-        lesson: await sessionLessonDTO(s.mode, s.appointment, s.startedAt, {}, false),
+        lesson: await sessionLessonDTO(s, s.appointment, s.startedAt, {}, false),
         ...markerSummary(counts, s.id),
         recentMarkers: recent.filter((m) => m.sessionId === s.id).slice(0, 3).map(markerDTO),
       }))),
@@ -1550,7 +1852,7 @@ export async function getRoadHistory(input: {
     return ok({
       items: await Promise.all(page.map(async (s) => ({
         ...sessionDTO(s, s.appointment.startsAt),
-        lesson: await sessionLessonDTO(s.mode, s.appointment, s.startedAt, {}, false),
+        lesson: await sessionLessonDTO(s, s.appointment, s.startedAt, {}, false),
         ...markerSummary(counts, s.id),
       }))),
       nextCursor: rows.length > take ? page[page.length - 1].id : null,
@@ -2025,8 +2327,9 @@ async function roadTabExtras(
   const last = mySessions[0];
   if (
     last?.endedAt &&
-    // R4: Road Exam non ha pagellino.
-    roadSessionMode(last.mode) !== "exam" &&
+    // R4: Road Exam non ha pagellino. REG-801: nei gruppi il pagellino è per
+    // allievo e si chiude dal riepilogo, non da questo promemoria.
+    roadSessionMode(last.mode) === "lesson" &&
     ctx.limits.evaluationSheetEnabled === true &&
     now.getTime() - last.endedAt.getTime() <= TO_CLOSE_HOURS * 60 * 60 * 1000 &&
     last.appointment.status !== "cancelled"
@@ -2048,7 +2351,7 @@ async function roadTabExtras(
     mySessions.map(async (s) => ({
       ...sessionDTO(s, s.appointment.startsAt),
       ...markerSummary(sessionCounts, s.id),
-      lesson: await sessionLessonDTO(s.mode, s.appointment, s.startedAt, {}, false),
+      lesson: await sessionLessonDTO(s, s.appointment, s.startedAt, {}, false),
       thumb: thumbs.get(s.id) ?? [],
     })),
   );
@@ -2164,7 +2467,7 @@ export async function startRoadExamSession(input: { appointmentIds?: unknown }) 
       if (detail) {
         return ok({
           ...sessionDTO(detail, detail.appointment.startsAt),
-          lesson: await sessionLessonDTO(detail.mode, detail.appointment, detail.startedAt, ctx.limits, true),
+          lesson: await sessionLessonDTO(detail, detail.appointment, detail.startedAt, ctx.limits, true),
           resumed: true,
         });
       }
@@ -2201,7 +2504,7 @@ export async function startRoadExamSession(input: { appointmentIds?: unknown }) 
     });
     return ok({
       ...sessionDTO(created, created.appointment.startsAt),
-      lesson: await sessionLessonDTO(created.mode, created.appointment, created.startedAt, ctx.limits, true),
+      lesson: await sessionLessonDTO(created, created.appointment, created.startedAt, ctx.limits, true),
       resumed: false,
     });
   } catch (error) {

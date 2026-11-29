@@ -165,7 +165,7 @@ Follow-up UI di REG-419/420, **due comportamenti distinti** nella lista mobile "
 - `dialogs/GroupLessonManageDialog.tsx` — manage existing lessons (roster add/remove, **per-participant note editor** (textarea → `updateAutoscuolaAppointmentDetails`), invite, edit time/instructor/vehicle, cancel). Opened from the teal group-lesson card / placeholder card.
 
 ## Behaviour notes
-- Capacity is fixed at 3 in the mobile create flow (the field exists on the model for flexibility).
+- Capacity: libera 1–12 su web e mobile (vedi «Capienza libera», 2026-07-06; la nota «fissa a 3 su mobile» era superata).
 - No `trigger:deploy` is required unless an invite-expiry cron is added (v1 = passive expiry checked at respond/list time via `expiresAt`). The empty-slot notification cron is unrelated.
 
 ## Participation behaviour (decided 2026-06-10, implemented)
@@ -176,6 +176,9 @@ Follow-up UI di REG-419/420, **due comportamenti distinti** nella lista mobile "
 
 ## Open items / decisions pending from product owner
 - Mobile instructor agenda (hour-grid + day-detail) collapses participants into one card per lesson and surfaces empty lessons via the shared bootstrap `gl-empty:` rows (counted as 0). Both `weeklyAgenda.ts` and `IstruttoreHomeScreen` `timelineItems` exclude `gl-empty:`-id rows from the participant count.
+
+## Reglo Road sulle guide di gruppo (REG-801, backend 29/11/2026)
+Una sessione Road per uscita (`RoadSession.groupLessonId`), avviata dall'istruttore della guida o da un collega. All'avvio le presenze si scrivono sui posti (presenti `checked_in`, assenti `no_show`, pagamenti non toccati: stessa semantica di `setGroupLessonSeatOutcome`); «Termina guida» porta i presenti a `completed` e riallinea **contenitore e posti** all'orario reale. Un gruppo moto senza tipo riceve `motoLessonType` dalla scelta Strada/Piazzale fatta all'avvio. Segnalazioni, pagellino e resoconto sono per posto. Dettagli: [reglo-road.md](reglo-road.md) › «Road per le guide di gruppo».
 
 ## Connected features
 - `vehicles.md` (license categories → invitee filtering), booking/slot-matcher (overlap), `notifications.md` (the `group_lesson_invite` kind), payments (the "da pagare" surfacing), mobile `group-lessons`.

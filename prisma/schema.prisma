@@ -721,6 +721,8 @@ model AutoscuolaAppointment {
   paymentEvents            AutoscuolaAppointmentPaymentEvent[]
   /// REG-638 Reglo Road: sessione GPS della guida (una sola per guida).
   roadSession              RoadSession?
+  /// REG-801: il posto in una Road di gruppo (la sessione è una per uscita).
+  roadParticipation        RoadSessionParticipant?
   /// REG-668: il giro modificato dall'istruttore per questa guida.
   roadLessonPlan           RoadLessonPlan?
   messageLogs              AutoscuolaMessageLog[]
@@ -1394,6 +1396,8 @@ model AutoscuolaGroupLesson {
   fleetVehicles AutoscuolaGroupLessonVehicle[]
   /// Istruttori aggiuntivi (REG-585). Il principale resta `instructorId`.
   coInstructors AutoscuolaGroupLessonInstructor[]
+  /// REG-801: la sessione Road dell'uscita (una sola).
+  roadSession   RoadSession?
 
   @@index([companyId])
   @@index([companyId, startsAt])
@@ -2681,7 +2685,8 @@ model RoadSession {
   /// REG-665: traccia pulita e agganciata alla strada + soste, calcolata una
   /// volta a fine guida (o alla prima lettura). Vedi lib/autoscuole/road/clean-track.ts.
   cleanTrack     Json?
-  /// R4 Road Exam: "lesson" (default) | "exam". In un esame `studentId` è null,
+  /// "lesson" (default) | "exam" | "group" (REG-801, vedi `groupLessonId`).
+  /// R4 Road Exam: in un esame `studentId` è null,
   /// `appointmentId` è una riga dell'esame (quella con l'id più piccolo) e si
   /// registra solo il tracciato (niente segnalazioni né pagellino).
   mode           String    @default("lesson")
@@ -2689,14 +2694,25 @@ model RoadSession {
   examiners      String[]  @default([])
   /// R4: chi ha avviato la sessione (il titolare può non essere istruttore).
   startedById    String?   @db.Uuid
+  /// REG-801 Road di gruppo (`mode = "group"`): la guida di gruppo dell'uscita.
+  /// Una sola sessione per guida di gruppo; `appointmentId` è il posto-àncora
+  /// (id più piccolo fra i presenti), `studentId` è null. Regole in
+  /// lib/autoscuole/road/road-group.ts.
+  groupLessonId  String?   @unique @db.Uuid
+  /// REG-801: "road" (default: mappa e GPS) | "yard" (piazzale, moto in Birilli:
+  /// niente GPS né traccia, solo segnalazioni e pagellino per allievo).
+  surface        String    @default("road")
   createdAt      DateTime  @default(now()) @db.Timestamp(6)
   updatedAt      DateTime  @default(now()) @updatedAt @db.Timestamp(6)
 
-  company       Company               @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  appointment   AutoscuolaAppointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  company       Company                  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  appointment   AutoscuolaAppointment    @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  groupLesson   AutoscuolaGroupLesson?   @relation(fields: [groupLessonId], references: [id], onDelete: SetNull)
   batches       RoadPointBatch[]
   markers       RoadMarker[]
   hotspotChecks RoadHotspotCheck[]
+  participants  RoadSessionParticipant[]
+  turns         RoadSessionTurn[]
 
   @@index([companyId, status])
   @@index([companyId, startedAt])
@@ -2777,6 +2793,10 @@ model RoadMarker {
   /// R7: il tratto ([lat, lng][]) ricavato dalla traccia della guida a guida finita
   /// (null = non ancora calcolato, o la segnalazione è lontana dalla strada percorsa).
   extent     Json?
+  /// REG-801: l'allievo a cui va la segnalazione. Nelle guide di gruppo è
+  /// obbligatorio (un partecipante); nelle singole è l'allievo della sessione
+  /// (null sulle segnalazioni nate prima: lì vale `RoadSession.studentId`).
+  studentId  String?  @db.Uuid
   recordedAt DateTime @db.Timestamp(6)
   createdAt  DateTime @default(now()) @db.Timestamp(6)
 
@@ -2784,6 +2804,45 @@ model RoadMarker {
 
   @@index([sessionId, recordedAt])
   @@index([companyId, kind])
+  @@index([companyId, studentId, recordedAt])
+}
+
+/// REG-801 Road di gruppo: chi partecipa all'uscita. Una riga per posto presente
+/// (`appointmentId` = il posto dell'allievo, unico: un posto sta in una sola
+/// sessione). `leftAt` = «Ha finito» prima degli altri (null = fino alla fine).
+/// La presenza resta sullo `status` del posto. Si cancella con la sessione.
+model RoadSessionParticipant {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  sessionId     String    @db.Uuid
+  companyId     String    @db.Uuid
+  appointmentId String    @unique @db.Uuid
+  studentId     String    @db.Uuid
+  joinedAt      DateTime  @db.Timestamp(6)
+  leftAt        DateTime? @db.Timestamp(6)
+  createdAt     DateTime  @default(now()) @db.Timestamp(6)
+
+  session     RoadSession           @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  appointment AutoscuolaAppointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@index([companyId, studentId, joinedAt])
+}
+
+/// REG-801 Road di gruppo in auto: «chi guida adesso». Un turno per ogni tratto
+/// al volante; `endedAt` null = turno aperto (a guida finita vale la fine della
+/// sessione). L'allievo dopo vede solo i tratti dei suoi turni. Si cancella con
+/// la sessione.
+model RoadSessionTurn {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  sessionId String    @db.Uuid
+  studentId String    @db.Uuid
+  startedAt DateTime  @db.Timestamp(6)
+  endedAt   DateTime? @db.Timestamp(6)
+  createdAt DateTime  @default(now()) @db.Timestamp(6)
+
+  session RoadSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, startedAt])
 }
 
 /// Ripasso su un punto critico dell'allievo (REG-677): passando sul punto

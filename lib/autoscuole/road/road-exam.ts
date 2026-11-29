@@ -13,9 +13,11 @@ import type { LatLng } from "@/lib/autoscuole/road/exam-routes";
  *   esaminatore li assegna il titolare a mano.
  */
 
-export type RoadSessionMode = "lesson" | "exam";
-export const ROAD_SESSION_MODES: readonly RoadSessionMode[] = ["lesson", "exam"];
-export const roadSessionMode = (v: unknown): RoadSessionMode => (v === "exam" ? "exam" : "lesson");
+/** "group" = Road di gruppo (REG-801, regole in `road-group.ts`). */
+export type RoadSessionMode = "lesson" | "exam" | "group";
+export const ROAD_SESSION_MODES: readonly RoadSessionMode[] = ["lesson", "exam", "group"];
+export const roadSessionMode = (v: unknown): RoadSessionMode =>
+  v === "exam" ? "exam" : v === "group" ? "group" : "lesson";
 
 export type ExamRouteOrigin = "drawn" | "exam";
 export const examRouteOrigin = (v: unknown): ExamRouteOrigin => (v === "exam" ? "exam" : "drawn");
