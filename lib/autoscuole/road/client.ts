@@ -22,7 +22,40 @@ export type RoadLesson = {
   motoLessonType?: string | null;
   /** Chiave variante colore dell'auto 3D (vedi car-colors.ts). */
   carColor: CarColorKey;
+  /** R4 Road Exam: l'esame intero (in esame `student` è null). */
+  exam?: { studentCount?: number | null } | null;
+  /** REG-801: l'uscita di gruppo (in gruppo `student` è null). */
+  group?: RoadGroupInfo | null;
 };
+
+/** REG-801: guida di gruppo in Road. `surface: "yard"` = piazzale (moto in Birilli), senza mappa. */
+export type RoadGroupInfo = {
+  groupLessonId: string;
+  kind: "standard" | "moto";
+  motoLessonType: string | null;
+  surface: "road" | "yard";
+  capacity: number;
+  participantCount: number;
+  /** Gli allievi dell'uscita (in «Oggi», prima di partire: gli iscritti). */
+  names?: string[];
+  /** Chi guida adesso (gruppi auto, a guida in corso). */
+  driver?: { studentId: string; name: string } | null;
+};
+
+export type RoadGroupAttendance = "present" | "absent" | "left";
+
+export type RoadParticipant = {
+  appointmentId: string;
+  studentId: string;
+  name: string;
+  attendance: RoadGroupAttendance;
+  joinedAt: string | null;
+  leftAt: string | null;
+  vehicle: { id: string; name: string; plate: string | null; licenseCategory?: string; color?: string | null } | null;
+  evaluation?: RoadEvaluation | null;
+};
+
+export type RoadTurn = { id: string; studentId: string; startedAt: string; endedAt: string | null };
 
 export type RoadSessionStatus = "active" | "completed" | "abandoned";
 
@@ -48,6 +81,10 @@ export type RoadSession = {
   planReached?: PlanReached | null;
   /** REG-699: rientro stimato dal telefono (solo con il giro, solo a guida in corso). */
   etaAt?: string | null;
+  /** "group" = guida di gruppo (REG-801). */
+  mode?: "lesson" | "exam" | "group";
+  surface?: "road" | "yard";
+  groupLessonId?: string | null;
 };
 
 export type RoadMarker = {
@@ -65,6 +102,8 @@ export type RoadMarker = {
   extentM?: number | null;
   /** R7: il tratto [lat, lng][] (null = non calcolato o lontano dalla traccia: si mostra il punto). */
   extent?: Array<[number, number]> | null;
+  /** REG-801: nei gruppi, l'allievo della segnalazione. */
+  studentId?: string | null;
   recordedAt: string;
 };
 
@@ -90,7 +129,13 @@ export type RoadLive = {
 
 /** Percorso Road di una guida nel dettaglio allievo (`GET /road/students/[id]`). */
 export type RoadStudentItem = RoadSession &
-  RoadMarkerSummary & { thumb: Array<[number, number]> };
+  RoadMarkerSummary & {
+    thumb: Array<[number, number]>;
+    /** REG-801: uscita di gruppo, la parte di questo allievo (il dettaglio si apre su di lui). */
+    who?: string;
+    /** REG-801: i suoi tratti, staccati (fra un turno e l'altro non si disegna niente). */
+    thumbParts?: Array<Array<[number, number]>>;
+  };
 
 /** Punto dove l'allievo sbaglia più volte (REG-660, `loadStudentHotspots`). */
 export type RoadStudentHotspot = {
@@ -144,6 +189,10 @@ export type RoadDetail = RoadSession & {
   /** REG-665: soste di almeno 5 minuti (sempre presenti dal backend nuovo). */
   stops?: RoadStop[];
   evaluation?: RoadEvaluation | null;
+  /** REG-801: gruppo, una riga per allievo (presenze, pagellino). */
+  participants?: RoadParticipant[];
+  /** REG-801: gruppo auto, i turni alla guida. */
+  turns?: RoadTurn[];
 };
 
 export type RoadStop = { lat: number; lng: number; startMs: number; endMs: number; minutes: number };

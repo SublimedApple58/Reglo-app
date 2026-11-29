@@ -94,6 +94,25 @@ export function formatPlate(plate: string | null | undefined) {
 
 export const firstName = (name: string | null | undefined) => (name ?? "").trim().split(/\s+/)[0] ?? "";
 
+/** «Luca, Marta e Giulia» (solo i nomi di battesimo). */
+export function namesLine(names: readonly (string | null | undefined)[] | null | undefined) {
+  const f = (names ?? []).map(firstName).filter(Boolean);
+  if (f.length <= 1) return f[0] ?? "";
+  return `${f.slice(0, -1).join(", ")} e ${f[f.length - 1]}`;
+}
+
+export const allieviLabel = (n: number) => (n === 1 ? "1 allievo" : `${n} allievi`);
+
+/**
+ * REG-801 — seconda riga di una guida di gruppo nelle liste: chi guida adesso
+ * (a guida in corso, in auto), altrimenti i nomi; in piazzale lo dice.
+ */
+export function groupLine(group: { surface?: string; names?: string[]; driver?: { name: string } | null; participantCount?: number }) {
+  const who = namesLine(group.names) || allieviLabel(group.participantCount ?? 0);
+  if (group.driver) return `Alla guida ${firstName(group.driver.name)} · ${allieviLabel(group.names?.length ?? group.participantCount ?? 0)}`;
+  return group.surface === "yard" ? `In piazzale · ${who}` : who;
+}
+
 /** «Marco · Giulia B.» — etichetta dell'auto sulla mappa. */
 export function carLabel(instructor: string | null | undefined, student: string | null | undefined) {
   const s = (student ?? "").trim().split(/\s+/).filter(Boolean);
@@ -391,7 +410,18 @@ export function RoadMapFallback({ failed }: { failed: boolean }) {
 }
 
 /** Nome di una guida Road; R4: una sessione Road Exam non ha un allievo («Esame · 3 allievi»). */
-export function roadSessionName(lesson: { student?: { name?: string | null } | null; exam?: { studentCount?: number | null } | null } | null | undefined) {
+export function roadSessionName(
+  lesson:
+    | {
+        student?: { name?: string | null } | null;
+        exam?: { studentCount?: number | null } | null;
+        group?: { kind?: string; participantCount?: number } | null;
+      }
+    | null
+    | undefined,
+) {
+  // REG-801: una guida di gruppo non ha UN allievo.
+  if (lesson?.group) return lesson.group.kind === "moto" ? "Guida di gruppo moto" : "Guida di gruppo";
   if (lesson?.exam) {
     const n = lesson.exam.studentCount ?? 0;
     return n === 1 ? "Esame · 1 allievo" : n > 1 ? `Esame · ${n} allievi` : "Esame di guida";

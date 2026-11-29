@@ -65,10 +65,12 @@ export function currentUrl() {
 }
 
 /** Link al dettaglio guida che ricorda da dove si parte. */
-export function sessionHref(locale: string, sessionId: string, from: RoadFrom, back?: string | null) {
+export function sessionHref(locale: string, sessionId: string, from: RoadFrom, back?: string | null, who?: string | null) {
   const q = new URLSearchParams({ from });
   const b = back ?? currentUrl();
   if (b) q.set("back", b);
+  // REG-801: guida di gruppo aperta dalla scheda di un allievo = già su di lui.
+  if (who) q.set("who", who);
   return `${roadBase(locale)}/${encodeURIComponent(sessionId)}?${q}`;
 }
 

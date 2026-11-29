@@ -393,10 +393,13 @@ function AssignExaminers({
 /** Miniatura della forma del percorso (proiezione locale, senza mappa). Usata anche dalla tab Road dell'allievo. */
 export function RouteThumb({
   path,
+  parts,
   muted,
   width: W = 56,
   height: H = 42,
 }: {
+  /** REG-801: tratti staccati (ognuno riparte da capo); `path` resta l'insieme, per le misure. */
+  parts?: Array<Array<[number, number]>>;
   path: Array<[number, number]>;
   muted?: boolean;
   width?: number;
@@ -412,8 +415,14 @@ export function RouteThumb({
     const s = Math.min((W - pad * 2) / (maxX - minX || 1), (H - pad * 2) / (maxY - minY || 1));
     const ox = (W - (maxX - minX) * s) / 2;
     const oy = (H - (maxY - minY) * s) / 2;
+    const starts = new Set<number>();
+    let n = 0;
+    for (const g of parts ?? []) {
+      starts.add(n);
+      n += g.length;
+    }
     d = xs
-      .map((x, i) => `${i ? "L" : "M"}${(ox + (x - minX) * s).toFixed(1)},${(oy + (ys[i] - minY) * s).toFixed(1)}`)
+      .map((x, i) => `${i && !starts.has(i) ? "L" : "M"}${(ox + (x - minX) * s).toFixed(1)},${(oy + (ys[i] - minY) * s).toFixed(1)}`)
       .join("");
   }
   return (

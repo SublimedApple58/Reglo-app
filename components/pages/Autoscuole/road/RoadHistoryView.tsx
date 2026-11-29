@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import {
   Car3D,
   durationMin,
+  groupLine,
   hhmm,
   initials,
   instructorTint,
@@ -188,14 +189,16 @@ export function RoadHistoryView({ onOpen }: { onOpen: (sessionId: string, list: 
                   {roadSessionName(s.lesson)}
                 </div>
                 <div className="mt-px truncate text-[13.5px] text-[#444444]">
-                  {[`con ${s.lesson.instructor?.name ?? "istruttore"}`, s.lesson.vehicle?.name].filter(Boolean).join(" · ")}
+                  {[`con ${s.lesson.instructor?.name ?? "istruttore"}`, s.lesson.group ? groupLine(s.lesson.group) : s.lesson.vehicle?.name]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </div>
                 {/* A 390 px data, km e segnalazioni vanno in una riga sotto il nome. */}
                 <div className="mt-1 flex min-w-0 items-center gap-2 text-[13px] tabular-nums text-[#6a6a6a] md:hidden">
                   <span className="shrink-0">
                     {shortDay(s.startedAt)} · {hhmm(s.startedAt)}
                   </span>
-                  <b className="shrink-0 font-semibold text-[#111111]">{km(s.distanceMeters)} km</b>
+                  {s.surface === "yard" ? null : <b className="shrink-0 font-semibold text-[#111111]">{km(s.distanceMeters)} km</b>}
                   <span className="min-w-0 truncate">
                     <MarkerPill count={s.markerCount} kinds={s.markerKinds} good={s.markerGood} bad={s.markerBad} />
                   </span>
@@ -203,7 +206,9 @@ export function RoadHistoryView({ onOpen }: { onOpen: (sessionId: string, list: 
               </div>
               <div className="hidden items-center justify-end gap-3 md:flex">
                 <span className="text-[13px] tabular-nums text-[#6a6a6a]">{durationMin(s.durationSec)} min</span>
-                <span className="text-sm font-semibold tabular-nums text-[#111111]">{km(s.distanceMeters)} km</span>
+                {s.surface === "yard" ? null : (
+                  <span className="text-sm font-semibold tabular-nums text-[#111111]">{km(s.distanceMeters)} km</span>
+                )}
                 <MarkerPill count={s.markerCount} kinds={s.markerKinds} good={s.markerGood} bad={s.markerBad} />
               </div>
               <ChevronRight className="size-4 text-[#b0b0b0]" strokeWidth={2} />

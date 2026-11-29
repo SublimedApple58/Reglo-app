@@ -10,7 +10,7 @@ import type { Marker as MlMarker } from "maplibre-gl";
 
 import { companyAtom } from "@/atoms/company.store";
 import { getServiceLimits } from "@/lib/services";
-import { roadApi, type RoadDetail, type RoadHotspot } from "@/lib/autoscuole/road/client";
+import { roadApi, type RoadDetail, type RoadHotspot, type RoadParticipant, type RoadTurn } from "@/lib/autoscuole/road/client";
 import { parseRoadCustomMarkers } from "@/lib/autoscuole/road/catalog";
 import { RoadMarkerEditor } from "./RoadMarkerEditor";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { nearestIndex } from "@/lib/autoscuole/road/exam-route-editor";
 import { pathLengthMeters, type LatLng } from "@/lib/autoscuole/road/exam-routes";
+import { studentShare, type TrackPoint } from "@/lib/autoscuole/road/road-group";
 import { roadCarImages, roadMarkerSymbol } from "@/lib/autoscuole/road/symbols";
 import { cn } from "@/lib/utils";
 import {
@@ -47,6 +48,7 @@ import {
   RoadMapFallback,
   RoadMarkerStyles,
   RoadStatusChip,
+  allieviLabel,
   romeYmd,
   SentimentCounts,
   SymbolTile,
@@ -133,6 +135,47 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
   }, [sessionId]);
   const editing = detail?.markers.find((m) => m.id === editingId) ?? null;
 
+  // ── REG-801: guida di gruppo. Selettore «Tutti · Luca · Marta»: con un allievo
+  // scelto si vedono solo i suoi tratti (pieni sopra l'uscita in chiaro), le sue
+  // segnalazioni, i suoi numeri e il suo pagellino. Tutto dal dettaglio già caricato.
+  const [who, setWho] = React.useState<string | null>(() => searchParams.get("who"));
+  const isGroup = detail?.mode === "group";
+  const yard = detail?.surface === "yard";
+  const people = React.useMemo(
+    () => (detail?.participants ?? []).filter((p) => p.attendance !== "absent"),
+    [detail?.participants],
+  );
+  const absent = React.useMemo(
+    () => (detail?.participants ?? []).filter((p) => p.attendance === "absent"),
+    [detail?.participants],
+  );
+  const sel = isGroup ? people.find((p) => p.studentId === who) ?? null : null;
+  const share = React.useMemo(() => {
+    if (!detail || !sel || !sel.joinedAt) return null;
+    return studentShare({
+      surface: detail.surface === "yard" ? "yard" : "road",
+      track: detail.track as TrackPoint[],
+      turns: (detail.turns ?? []).map((t) => ({
+        studentId: t.studentId,
+        startedAt: new Date(t.startedAt),
+        endedAt: t.endedAt ? new Date(t.endedAt) : null,
+      })),
+      studentId: sel.studentId,
+      joinedAt: new Date(sel.joinedAt),
+      leftAt: sel.leftAt ? new Date(sel.leftAt) : null,
+      sessionEnd: detail.endedAt ? new Date(detail.endedAt) : new Date(),
+    });
+  }, [detail, sel]);
+  const shown = React.useMemo(
+    () => (detail ? (sel ? detail.markers.filter((m) => m.studentId === sel.studentId) : detail.markers) : []),
+    [detail, sel],
+  );
+  const nameOf = React.useCallback(
+    (studentId: string | null | undefined) => (studentId ? (detail?.participants ?? []).find((p) => p.studentId === studentId)?.name ?? null : null),
+    [detail?.participants],
+  );
+  const segCountRef = React.useRef(0);
+
   const active = detail?.status === "active";
   React.useEffect(() => {
     let alive = true;
@@ -176,18 +219,24 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
     setDetail(null);
     setError(null);
     setTrim(null);
+    setWho(null);
   }, [sessionId]);
 
   React.useEffect(() => {
     if (!handle || !detail) return;
     const { map } = handle;
     const coords = detail.track.map((p) => toLngLat([p[0], p[1]]));
-    if (coords.length >= 2) upsertRoute(map, "road-detail", coords, { width: 6, color: "#111111", opacity: 1 });
+    // REG-801: con un allievo scelto l'uscita resta in chiaro e i suoi tratti sono pieni.
+    const segs = share ? share.segments.map((g) => g.map((p) => toLngLat([p[0], p[1]]))) : [];
+    if (coords.length >= 2) upsertRoute(map, "road-detail", coords, { width: 6, color: share ? "#c3bcae" : "#111111", opacity: 1 });
+    segs.forEach((g, i) => upsertRoute(map, `road-seg-${i}`, g, { width: 6, color: "#111111", opacity: 1 }));
+    for (let i = segs.length; i < segCountRef.current; i++) removeRoute(map, `road-seg-${i}`);
+    segCountRef.current = segs.length;
     // R7: i tratti delle segnalazioni «zona» sopra la linea.
     upsertExtents(
       map,
       "road-extents",
-      detail.markers.filter((m) => m.extent && m.extent.length >= 2).map((m) => m.extent!.map((p) => toLngLat(p))),
+      shown.filter((m) => m.extent && m.extent.length >= 2).map((m) => m.extent!.map((p) => toLngLat(p))),
     );
 
     markersRef.current.forEach((m) => m.remove());
@@ -206,7 +255,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
         ),
       );
     }
-    detail.markers.forEach((m, i) => {
+    shown.forEach((m, i) => {
       const el = htmlElement(
         `<div><div class="road-num"><b>${i + 1}</b><div class="road-sg ${m.sentiment ?? ""}" title="${escapeHtml(m.label)}"><img src="${roadMarkerSymbol(m.kind)}" alt=""></div></div></div>`,
       );
@@ -237,7 +286,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
       if (b) map.fitBounds(b, { padding: 60, duration: 0, maxZoom: 16 });
       else if (pts.length === 1) map.jumpTo({ center: pts[0], zoom: 15 });
     }
-  }, [handle, detail]);
+  }, [handle, detail, share, shown]);
 
   React.useEffect(() => () => markersRef.current.forEach((m) => m.remove()), []);
 
@@ -346,7 +395,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
     router.push(`${base}/percorsi/nuovo?${q}`);
   };
 
-  const studentId = detail?.lesson.student?.id ?? null;
+  const studentId = detail?.lesson.student?.id ?? sel?.studentId ?? null;
   const backLabel =
     from === "student" ? detail?.lesson.student?.name ?? "Allievo" : ROAD_VIEW_LABEL[from];
   const backHref =
@@ -364,15 +413,23 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
   }
 
   const lesson = detail?.lesson;
-  const student = roadSessionName(lesson);
+  const sessionName = roadSessionName(lesson);
+  // Nei gruppi «l'allievo» dei link (scheda, tutte le sue guide) è quello scelto.
+  const student = sel?.name ?? sessionName;
   const instructor = lesson?.instructor?.name ?? "istruttore";
   const endIso = detail ? detail.endedAt ?? null : null;
   const minutes = detail
-    ? detail.status === "active"
-      ? minutesBetween(detail.startedAt, Date.now())
-      : durationMin(detail.durationSec)
+    ? share
+      ? durationMin(share.durationSec)
+      : detail.status === "active"
+        ? minutesBetween(detail.startedAt, Date.now())
+        : durationMin(detail.durationSec)
     : 0;
-  const vehicle = lesson?.vehicle ? [lesson.vehicle.name, formatPlate(lesson.vehicle.plate)].filter(Boolean).join(" ") : null;
+  const meters = share ? share.distanceMeters : detail?.distanceMeters ?? 0;
+  const evaluation = isGroup ? sel?.evaluation ?? null : detail?.evaluation ?? null;
+  // Gruppo moto: ogni allievo ha la sua moto, niente veicolo in testata (c'è l'auto al seguito, se prenotata).
+  const headVehicle = lesson?.group?.kind === "moto" ? lesson.followVehicle ?? null : lesson?.vehicle ?? null;
+  const vehicle = headVehicle ? [headVehicle.name, formatPlate(headVehicle.plate)].filter(Boolean).join(" ") : null;
 
   return (
     <div className="w-full lg:-mt-2.5" data-testid="road-detail">
@@ -409,7 +466,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
           <h1 className="text-[25px] font-semibold leading-tight tracking-[-0.6px] text-[#111111] sm:text-[28px]">
             {detail ? (
               <>
-                {studentId ? (
+                {studentId && !isGroup ? (
                   <Link
                     href={studentHref(locale, studentId)}
                     onClick={rememberPrev}
@@ -419,7 +476,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
                     {student}
                   </Link>
                 ) : (
-                  student
+                  sessionName
                 )}{" "}
                 <span className="block text-[18px] font-medium text-[#6a6a6a] sm:inline sm:text-[28px]">
                   con{" "}
@@ -449,6 +506,8 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
                   longDay(detail.startedAt),
                   `${hhmm(detail.startedAt)} – ${endIso ? hhmm(endIso) : "in corso"}`,
                   vehicle,
+                  isGroup ? allieviLabel(people.length) : null,
+                  yard ? "in piazzale" : null,
                 ]
                   .filter(Boolean)
                   .join(" · ")}
@@ -507,8 +566,22 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
         ) : null}
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_420px]">
-        <div className={cn(ROAD_MAP_BOX_CLASS, "h-[340px] sm:h-[480px] lg:h-[calc(100vh-260px)] lg:min-h-[520px]")}>
+      {isGroup && people.length ? (
+        <div
+          role="tablist"
+          aria-label="Allievo"
+          data-testid="road-detail-who"
+          className="-mx-4 mb-4 flex gap-6 overflow-x-auto border-b border-[#ebebeb] px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
+        >
+          <WhoTab label="Tutti" on={!sel} onClick={() => setWho(null)} />
+          {people.map((p) => (
+            <WhoTab key={p.studentId} label={firstName(p.name)} on={sel?.studentId === p.studentId} onClick={() => setWho(p.studentId)} />
+          ))}
+        </div>
+      ) : null}
+
+      <div className={cn("grid gap-5", yard ? "max-w-[720px]" : "lg:grid-cols-[minmax(0,1fr)_420px]")}>
+        <div className={cn(ROAD_MAP_BOX_CLASS, "h-[340px] sm:h-[480px] lg:h-[calc(100vh-260px)] lg:min-h-[520px]", yard && "hidden")}>
           <div className="absolute inset-0">
           {/* MapLibre mette position:relative sul contenitore: niente absolute qui */}
           <div ref={containerRef} className="h-full w-full" />
@@ -578,19 +651,31 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
 
         <div className="grid content-start gap-3.5 leading-[1.25]">
           <div className="rounded-[22px] border border-[#ebebeb] px-5 py-[18px]">
-            <div className="grid grid-cols-3">
-              <Big value={detail ? km(detail.distanceMeters) : "–"} unit="km" label="Percorsi" />
-              <Big value={detail ? String(minutes) : "–"} unit="min" label="Di guida" divided />
-              <Big value={detail ? String(detail.markers.length) : "–"} label="Segnalazioni" divided />
+            <div className={cn("grid", yard ? "grid-cols-2" : "grid-cols-3")}>
+              {yard ? null : <Big value={detail ? km(meters) : "–"} unit="km" label="Percorsi" />}
+              <Big value={detail ? String(minutes) : "–"} unit="min" label={yard ? "In piazzale" : sel ? "Alla guida" : "Di guida"} divided={!yard} />
+              <Big value={detail ? String(shown.length) : "–"} label="Segnalazioni" divided />
             </div>
             {detail ? (
               <SentimentCounts
                 className="mt-3"
-                good={detail.markers.filter((m) => m.sentiment === "good").length}
-                bad={detail.markers.filter((m) => m.sentiment === "bad").length}
+                good={shown.filter((m) => m.sentiment === "good").length}
+                bad={shown.filter((m) => m.sentiment === "bad").length}
               />
             ) : null}
           </div>
+
+          {isGroup && detail ? (
+            <GroupPeopleBlock
+              people={people}
+              absent={absent}
+              turns={detail.turns ?? []}
+              markers={detail.markers}
+              sel={sel?.studentId ?? null}
+              endedAt={detail.endedAt}
+              onPick={setWho}
+            />
+          ) : null}
 
           {detail?.plan?.stops.length ? (
             <RoadPlanBlock
@@ -606,10 +691,12 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
               Segnalazioni <span className="text-[13px] font-medium text-[#6a6a6a]">in ordine di tempo</span>
             </h4>
             <div className="mt-1.5">
-              {detail && detail.markers.length === 0 ? (
-                <p className="py-2.5 text-[13.5px] text-[#6a6a6a]">Nessuna segnalazione in questa guida.</p>
+              {detail && shown.length === 0 ? (
+                <p className="py-2.5 text-[13.5px] text-[#6a6a6a]">
+                  {sel ? `Nessuna segnalazione per ${firstName(sel.name)}.` : "Nessuna segnalazione in questa guida."}
+                </p>
               ) : null}
-              {detail?.markers.map((m, i) => (
+              {shown.map((m, i) => (
                 <div
                   key={m.id}
                   className={cn(
@@ -624,7 +711,15 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
                   <div className="min-w-0">
                     <b className="block text-[14.5px] font-medium text-[#111111]">{m.label}</b>
                     <span className="text-[13px] text-[#6a6a6a]">
-                      {[m.extentM ? `Tratto ${m.extentM} m` : null, m.street, m.note ? `«${m.note}»` : null].filter(Boolean).join(" · ")}
+                      {[
+                        // Nei gruppi, con «Tutti», di chi è la segnalazione.
+                        isGroup && !sel ? firstName(nameOf(m.studentId)) || null : null,
+                        m.extentM ? `Tratto ${m.extentM} m` : null,
+                        yard ? null : m.street,
+                        m.note ? `«${m.note}»` : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
                       <MarkerPlaceLinks
                         hotspot={m.sentiment === "good" ? null : hotspots.find(m)}
                         number={hotspots.number}
@@ -672,18 +767,19 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
 
           {detail?.hotspotChecks?.length ? <RoadHotspotChecksBlock checks={detail.hotspotChecks} /> : null}
 
+          {isGroup && !sel ? null : (
           <div className="rounded-[22px] border border-[#ebebeb] px-5 py-[18px]">
             <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#111111]">
-              Pagellino
-              {detail?.evaluation ? (
+              {sel ? `Pagellino di ${firstName(sel.name)}` : "Pagellino"}
+              {evaluation ? (
                 <span className="text-[13px] font-medium text-[#6a6a6a]">
-                  compilato da {firstName(lesson?.instructor?.name) || "istruttore"} · {hhmm(detail.evaluation.updatedAt)}
+                  compilato da {firstName(lesson?.instructor?.name) || "istruttore"} · {hhmm(evaluation.updatedAt)}
                 </span>
               ) : null}
             </h4>
-            {detail?.evaluation ? (
+            {evaluation ? (
               <div className="mt-3 grid gap-2">
-                {detail.evaluation.items.map((it) => (
+                {evaluation.items.map((it) => (
                   <div key={it.label} className="flex items-center justify-between gap-3 text-sm text-[#333333]">
                     <span className="min-w-0 truncate">{it.label}</span>
                     {it.notApplicable || it.score == null ? (
@@ -708,6 +804,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
               <p className="mt-2 text-[13.5px] text-[#6a6a6a]">Pagellino non compilato</p>
             ) : null}
           </div>
+          )}
 
           {studentId ? (
             <Link
@@ -727,12 +824,114 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
                 <circle cx="12" cy="12" r="9" />
                 <path d="M12 8v5M12 16h.01" />
               </svg>
-              {studentSees
-                ? `${firstName(student)} vede percorso e segnalazioni nella sua app (Impostazioni › App allievi).`
-                : `${firstName(student)} non vede percorso e segnalazioni: si attiva da Impostazioni › App allievi.`}
+              {isGroup
+                ? studentSees
+                  ? "Ogni allievo vede nella sua app solo i suoi tratti e le sue segnalazioni (Impostazioni › App allievi)."
+                  : "Gli allievi non vedono percorso e segnalazioni: si attiva da Impostazioni › App allievi."
+                : studentSees
+                  ? `${firstName(student)} vede percorso e segnalazioni nella sua app (Impostazioni › App allievi).`
+                  : `${firstName(student)} non vede percorso e segnalazioni: si attiva da Impostazioni › App allievi.`}
             </div>
           ) : null}
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** REG-801: tab sottolineata del selettore allievo. */
+function WhoTab({ label, on, onClick }: { label: string; on: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={on}
+      onClick={onClick}
+      data-testid="road-detail-who-tab"
+      className={cn(
+        "-mb-px h-11 shrink-0 cursor-pointer border-b-2 text-[15px] transition-colors duration-200",
+        on ? "border-[#111111] font-semibold text-[#111111]" : "border-transparent font-medium text-[#6a6a6a] hover:text-[#111111]",
+      )}
+    >
+      {label}
+    </button>
+  );
+}
+
+/**
+ * REG-801 — gli allievi dell'uscita: per ognuno i minuti alla guida (o in
+ * piazzale), le sue segnalazioni e il pagellino. Un clic lo sceglie nel
+ * selettore. Gli assenti in fondo, in grigio.
+ */
+function GroupPeopleBlock({
+  people,
+  absent,
+  turns,
+  markers,
+  sel,
+  endedAt,
+  onPick,
+}: {
+  people: RoadParticipant[];
+  absent: RoadParticipant[];
+  turns: RoadTurn[];
+  markers: RoadDetail["markers"];
+  sel: string | null;
+  endedAt: string | null;
+  onPick: (studentId: string | null) => void;
+}) {
+  const end = endedAt ? new Date(endedAt).getTime() : Date.now();
+  const drove = (studentId: string) =>
+    Math.round(
+      turns
+        .filter((t) => t.studentId === studentId)
+        .reduce((a, t) => a + Math.max(0, (t.endedAt ? new Date(t.endedAt).getTime() : end) - new Date(t.startedAt).getTime()), 0) / 60000,
+    );
+  return (
+    <div className="rounded-[22px] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-detail-people">
+      <h4 className="text-[15.5px] font-semibold text-[#111111]">Gli allievi</h4>
+      <div className="mt-1.5">
+        {people.map((p, i) => {
+          const mine = markers.filter((m) => m.studentId === p.studentId);
+          const bad = mine.filter((m) => m.sentiment === "bad").length;
+          const min = drove(p.studentId);
+          const done = p.evaluation ? p.evaluation.items.filter((it) => it.score != null || it.notApplicable).length : 0;
+          const line = [
+            turns.length ? (min ? `${min} min alla guida` : "non ha guidato") : null,
+            mine.length ? (mine.length === 1 ? "1 segnalazione" : `${mine.length} segnalazioni`) : "nessuna segnalazione",
+            bad ? `${bad} da migliorare` : null,
+            p.evaluation ? (done ? `pagellino ${done} su ${p.evaluation.items.length}` : "pagellino da compilare") : null,
+            p.attendance === "left" && p.leftAt && (!endedAt || p.leftAt < endedAt) ? `ha finito alle ${hhmm(p.leftAt)}` : null,
+          ]
+            .filter(Boolean)
+            .join(" · ");
+          const on = sel === p.studentId;
+          return (
+            <button
+              key={p.studentId}
+              type="button"
+              onClick={() => onPick(on ? null : p.studentId)}
+              aria-pressed={on}
+              data-testid="road-detail-person"
+              className={cn(
+                "grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_16px] items-center gap-3 py-2.5 text-left transition-colors duration-200 hover:bg-[#fafafa]",
+                i > 0 && "border-t border-[#f2f2f2]",
+              )}
+            >
+              <span className="min-w-0">
+                <b className={cn("block truncate text-[14.5px] text-[#111111]", on ? "font-semibold" : "font-medium")}>{p.name}</b>
+                <span className="block truncate text-[13px] tabular-nums text-[#6a6a6a]">{line}</span>
+              </span>
+              <ChevronRight className={cn("size-4", on ? "text-[#111111]" : "text-[#b0b0b0]")} strokeWidth={2} />
+            </button>
+          );
+        })}
+        {absent.map((p) => (
+          <div key={p.studentId} className="border-t border-[#f2f2f2] py-2.5">
+            <b className="block truncate text-[14.5px] font-medium text-[#8e8e8e]">{p.name}</b>
+            <span className="block text-[13px] text-[#8e8e8e]">Assente</span>
+          </div>
+        ))}
       </div>
     </div>
   );

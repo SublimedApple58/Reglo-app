@@ -9,12 +9,14 @@ import { roadApi, type RoadTodayItem } from "@/lib/autoscuole/road/client";
 import { cn } from "@/lib/utils";
 import {
   Car3D,
+  groupLine,
   hhmm,
   initials,
   instructorTint,
   km,
   MarkerPill,
   RoadStatusChip,
+  roadSessionName,
   romeYmd,
   type RoadStatusKind,
 } from "./road-ui";
@@ -68,7 +70,7 @@ export function RoadTodayView({ onOpen }: { onOpen: (sessionId: string, list: st
     <div className="leading-[1.25]" data-testid="road-today">
       {items && items.length ? (
         <p className="pb-3 text-[13.5px] tabular-nums text-[#6a6a6a]">
-          {items.length === 1 ? "1 guida singola in auto" : `${items.length} guide singole in auto`}
+          {items.length === 1 ? "1 guida" : `${items.length} guide`}
           {done ? ` · ${done} registrate con Road` : ""}
         </p>
       ) : null}
@@ -83,10 +85,9 @@ export function RoadTodayView({ onOpen }: { onOpen: (sessionId: string, list: st
       {error && !items ? <p className="px-1.5 pb-3 text-[13.5px] text-[#6a6a6a]">{error}</p> : null}
       {items && items.length === 0 ? (
         <div className="max-w-[520px] py-6" data-testid="road-today-empty">
-          <b className="block text-[16px] font-semibold text-[#111111]">Oggi non ci sono guide singole in auto</b>
+          <b className="block text-[16px] font-semibold text-[#111111]">Oggi non ci sono guide</b>
           <p className="mt-1 text-[14px] leading-[1.5] text-[#6a6a6a]">
-            Qui compaiono le guide in auto di oggi, con lo stato di Road di ciascuna. Le guide di gruppo, in moto e gli
-            esami non passano da Road.
+            Qui compaiono le guide di oggi, singole e di gruppo, con lo stato di Road di ciascuna.
           </p>
           <Link
             href={agendaHref}
@@ -121,11 +122,16 @@ export function RoadTodayView({ onOpen }: { onOpen: (sessionId: string, list: st
                 <Car3D color={it.carColor} tint={tint} label={initials(it.instructor?.name)} />
                 <div className="min-w-0">
                   <div className="truncate text-[15px] font-semibold tracking-[-0.2px] text-[#111111]">
-                    {it.student?.name ?? "Allievo"}
+                    {it.group ? roadSessionName(it) : it.student?.name ?? "Allievo"}
                   </div>
                   <div className="mt-px truncate text-[13.5px] text-[#444444]">
                     {[`con ${it.instructor?.name ?? "istruttore"}`, it.vehicle?.name].filter(Boolean).join(" · ")}
                   </div>
+                  {it.group ? (
+                    <div className="mt-px truncate text-[13px] text-[#6a6a6a]" data-testid="road-today-group">
+                      {groupLine(it.group)}
+                    </div>
+                  ) : null}
                 </div>
                 <div className="hidden md:block">
                   <RoadStatusChip kind={status} />

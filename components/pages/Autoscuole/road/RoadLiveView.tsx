@@ -24,6 +24,7 @@ import {
 import {
   Car3D,
   carLabel,
+  groupLine,
   hhmm,
   initials,
   instructorTint,
@@ -255,7 +256,10 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
       const at = carPosition(s, tracks.get(s.id), snapRef.current.line(s.id));
       if (!at) continue;
       const tint = instructorTint(s.lesson.instructor);
-      const label = carLabel(s.lesson.instructor?.name, s.lesson.student?.name);
+      // REG-801: un mezzo per gruppo, «Chiara · Gruppo 3» (in auto col nome di chi guida).
+      const label = s.lesson.group
+        ? carLabel(s.lesson.instructor?.name, s.lesson.group.driver?.name ?? `Gruppo ${s.lesson.group.participantCount}`)
+        : carLabel(s.lesson.instructor?.name, s.lesson.student?.name);
       const selected = s.id === selectedId;
       let car = carsRef.current.get(s.id);
       if (!car) {
@@ -410,8 +414,8 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
                       <div className="truncate text-[15px] font-semibold tracking-[-0.2px] text-[#111111]">
                         {s.lesson.instructor?.name ?? "Istruttore"}
                       </div>
-                      <div className="mt-px truncate text-[13.5px] text-[#444444]">
-                        con {s.lesson.student?.name ?? "allievo"}
+                      <div className="mt-px truncate text-[13.5px] text-[#444444]" data-testid="road-live-who">
+                        {s.lesson.group ? groupLine(s.lesson.group) : `con ${s.lesson.student?.name ?? "allievo"}`}
                       </div>
                       {lost ? (
                         // al posto della via e mai troncato: è l'informazione che conta
@@ -559,6 +563,11 @@ function SelectedCard({
           .filter(Boolean)
           .join(" · ")}
       </div>
+      {s.lesson.group ? (
+        <div className="mt-1 text-[13.5px] font-medium text-[#111111]" data-testid="road-live-card-group">
+          {groupLine(s.lesson.group)}
+        </div>
+      ) : null}
       <RoadLiveReturn s={s} now={now} className="mt-1 text-[13.5px]" />
       <div className="mt-3.5 grid grid-cols-3 border-y border-[#ebebeb] py-3">
         <Stat value={`${km(s.distanceMeters)} km`} label="percorsi" />

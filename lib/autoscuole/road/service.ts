@@ -46,6 +46,8 @@ import {
   findEligibleGroupLesson,
   finishGroupSession,
   groupLessonDTO,
+  groupLessonSelect,
+  groupSeats,
   loadGroupInfo,
   loadGroupRoster,
 } from "@/lib/autoscuole/road/group-data";
@@ -1349,7 +1351,15 @@ function studentDetail(detail: Detail, studentId: string) {
     // I numeri sono i suoi: km e minuti dei suoi tratti (in piazzale solo i minuti).
     distanceMeters: share.distanceMeters,
     durationSec: share.durationSec,
-    lesson: { ...detail.lesson, student: { id: me.studentId, name: me.name }, vehicle: me.vehicle ?? detail.lesson.vehicle },
+    lesson: {
+      ...detail.lesson,
+      student: { id: me.studentId, name: me.name },
+      vehicle: me.vehicle ?? detail.lesson.vehicle,
+      // Degli altri niente: né i nomi né chi guida adesso.
+      ...("group" in detail.lesson && detail.lesson.group
+        ? { group: { ...detail.lesson.group, names: [me.name], driver: null } }
+        : {}),
+    },
     markers: detail.markers.filter((m) => m.studentId === studentId),
     hotspotChecks: [],
     track: share.segments.flat(),
@@ -1574,6 +1584,8 @@ async function groupSharesForStudent(companyId: string, studentId: string, instr
       return {
         ...sessionDTO(s, s.appointment.startsAt),
         appointmentId: r.appointmentId,
+        // Il dettaglio della guida di gruppo si apre già su di lui.
+        who: studentId,
         distanceMeters: share.distanceMeters,
         durationSec: share.durationSec,
         markerCount: s.markers.length,
@@ -1581,6 +1593,8 @@ async function groupSharesForStudent(companyId: string, studentId: string, instr
         markerGood: good,
         markerBad: bad,
         thumb: thumbPath(share.segments.flat()),
+        // I suoi tratti separati: fra un turno e l'altro non si disegna niente.
+        thumbParts: share.segments.map((g) => thumbPath(g)),
       };
     }),
   );
@@ -1803,15 +1817,52 @@ export async function getRoadToday() {
       select: { ...appointmentSelect, roadSession: { select: sessionSelect } },
     });
     const lessons = rows.filter(isRoadEligibleLesson);
-    const counts = await markerCounts(lessons.map((r) => r.roadSession?.id).filter(Boolean) as string[]);
-    return ok(
-      lessons.map((r) => ({
-        ...lessonDTO(r),
-        road: r.roadSession
-          ? { ...sessionDTO(r.roadSession, r.startsAt), ...markerSummary(counts, r.roadSession.id) }
-          : null,
-      })),
+    // REG-801: le guide di gruppo di oggi, una riga per uscita.
+    const groups = await prisma.autoscuolaGroupLesson.findMany({
+      where: { companyId: ctx.companyId, startsAt: { gte: start, lt: end }, status: { not: "cancelled" } },
+      orderBy: { startsAt: "asc" },
+      select: { ...groupLessonSelect, roadSession: { select: sessionSelect } },
+    });
+    const counts = await markerCounts(
+      [...lessons.map((r) => r.roadSession?.id), ...groups.map((g) => g.roadSession?.id)].filter(Boolean) as string[],
     );
+    const single = lessons.map((r) => ({
+      ...lessonDTO(r),
+      road: r.roadSession
+        ? { ...sessionDTO(r.roadSession, r.startsAt), ...markerSummary(counts, r.roadSession.id) }
+        : null,
+    }));
+    const grouped = groups
+      .filter((g) => groupSeats(g).length > 0)
+      .map((g) => {
+        const dto = groupLessonDTO(g, resolveCarColor(g.vehicle?.color, g.instructor?.color));
+        return {
+          appointmentId: dto.seats[0].appointmentId,
+          startsAt: dto.startsAt,
+          endsAt: dto.endsAt,
+          status: g.status,
+          student: null,
+          instructor: dto.instructor,
+          vehicle: dto.vehicle,
+          followVehicle: dto.followVehicle,
+          motoLessonType: g.motoLessonType,
+          carColor: dto.carColor,
+          group: {
+            groupLessonId: dto.groupLessonId,
+            kind: dto.kind,
+            motoLessonType: dto.motoLessonType,
+            surface: g.roadSession ? roadSurface(g.roadSession.surface) : dto.surface,
+            capacity: dto.capacity,
+            participantCount: dto.participantCount,
+            names: dto.seats.map((x) => x.name),
+            driver: null,
+          },
+          road: g.roadSession
+            ? { ...sessionDTO(g.roadSession, g.startsAt), ...markerSummary(counts, g.roadSession.id) }
+            : null,
+        };
+      });
+    return ok([...single, ...grouped].sort((a, b) => a.startsAt.localeCompare(b.startsAt)));
   } catch (error) {
     return fail(formatError(error));
   }
@@ -1834,7 +1885,10 @@ export async function getRoadHistory(input: {
       companyId: ctx.companyId,
       status: { not: "active" },
       ...(input.instructorId ? { instructorId: input.instructorId } : {}),
-      ...(input.studentId ? { studentId: input.studentId } : {}),
+      // REG-801: l'allievo c'è anche nelle uscite di gruppo a cui ha partecipato.
+      ...(input.studentId
+        ? { OR: [{ studentId: input.studentId }, { participants: { some: { studentId: input.studentId } } }] }
+        : {}),
       startedAt: {
         ...(input.from ? { gte: new Date(input.from) } : {}),
         ...(input.to ? { lt: new Date(input.to) } : {}),

@@ -70,7 +70,7 @@ export function useStudentRoad(studentId: string | null, enabled: boolean) {
 function useOpenSessionHref() {
   const locale = useLocale();
   return (item: RoadStudentItem, all: RoadStudentItem[]) => ({
-    href: sessionHref(locale, item.id, "student", currentUrl()),
+    href: sessionHref(locale, item.id, "student", currentUrl(), item.who ?? null),
     onClick: () => {
       rememberList(all.map((x) => x.id));
       rememberPrev();
@@ -236,16 +236,19 @@ export function StudentRoadTab({
               data-testid="student-road-session"
               className="grid grid-cols-[64px_minmax(0,1fr)_auto_14px] items-center gap-3.5 border-b border-[#f0f0f0] py-3 transition-colors duration-200 hover:bg-[#fafafa]"
             >
-              <RouteThumb path={it.thumb} width={64} height={48} />
+              <RouteThumb path={it.thumb} parts={it.thumbParts} width={64} height={48} />
               <span className="min-w-0">
                 <b className="block truncate text-[14.5px] font-semibold text-[#111111]">{longDay(it.startedAt)}</b>
                 <span className="block truncate text-[13px] tabular-nums text-[#6a6a6a]">
                   {hhmm(it.startedAt)}
                   {it.plan ? " · col giro" : ""}
+                  {it.mode === "group" ? (it.surface === "yard" ? " · di gruppo, in piazzale" : " · di gruppo") : ""}
                 </span>
               </span>
               <span className="text-right text-[13px] tabular-nums text-[#6a6a6a]">
-                <b className="block text-[14.5px] font-semibold text-[#111111]">{km(it.distanceMeters)} km</b>
+                <b className="block text-[14.5px] font-semibold text-[#111111]">
+                  {it.surface === "yard" ? `${Math.round(it.durationSec / 60)} min` : `${km(it.distanceMeters)} km`}
+                </b>
                 {it.markerBad ? `${it.markerBad} da migliorare` : "nessun errore"}
               </span>
               <ChevronRight className="size-3.5 text-[#b0b0b0]" strokeWidth={2.2} />
@@ -271,6 +274,12 @@ export function StudentRoadTab({
  * isolata lontana (GPS impazzito, prova fuori zona) si disegna lo stesso ma
  * non allarga la vista a mezza Italia.
  */
+/** Linea in evidenza al passaggio: in un'uscita di gruppo il tratto più lungo dell'allievo. */
+function hoverLine(item: RoadStudentItem) {
+  if (!item.thumbParts?.length) return item.thumb;
+  return item.thumbParts.reduce((a, b) => (b.length > a.length ? b : a));
+}
+
 function framedTracks(items: RoadStudentItem[]) {
   const centers = items.map((it) => {
     const n = it.thumb.length;
@@ -364,7 +373,10 @@ function AllRoutesMap({
       .map((it, i) => ({
         type: "Feature" as const,
         properties: { id: it.id, age: n > 1 ? i / (n - 1) : 0, color: routeColor(i) },
-        geometry: { type: "LineString" as const, coordinates: it.thumb.map((p) => toLngLat(p)) },
+        // REG-801: uscita di gruppo = solo i suoi tratti, staccati.
+        geometry: it.thumbParts?.length
+          ? { type: "MultiLineString" as const, coordinates: it.thumbParts.map((g) => g.map((p) => toLngLat(p))) }
+          : { type: "LineString" as const, coordinates: it.thumb.map((p) => toLngLat(p)) },
       }))
       .reverse();
     const data = { type: "FeatureCollection" as const, features };
@@ -426,7 +438,7 @@ function AllRoutesMap({
     }
     map.setPaintProperty(ALL_ROUTES, "line-opacity", 0.16);
     map.setPaintProperty(`${ALL_ROUTES}-c`, "line-opacity", 0.12);
-    upsertRoute(map, ALL_ROUTES_HOVER, item.thumb.map((p) => toLngLat(p)), {
+    upsertRoute(map, ALL_ROUTES_HOVER, hoverLine(item).map((p) => toLngLat(p)), {
       width: 5.5,
       color: colorById.get(item.id) ?? "#111111",
       opacity: 1,

@@ -71,7 +71,8 @@ const seatDTO = (s: SeatRow) => ({
         plate: s.vehicle.plate,
         licenseCategory: s.vehicle.licenseCategory,
         // Variante colore già risolta (es. «rosso»): la moto 3D dell'allievo in piazzale.
-        color: resolveCarColor(s.vehicle.color),
+        // Null senza colore sul veicolo: allora l'app ne dà una a ogni allievo, sempre la stessa.
+        color: s.vehicle.color ? resolveCarColor(s.vehicle.color) : null,
       }
     : null,
 });
@@ -100,7 +101,7 @@ export type GroupInfoDTO = ReturnType<typeof groupInfoDTO>;
  */
 export async function loadGroupInfo(sessionId: string, groupLessonId: string | null, surface: unknown) {
   if (!groupLessonId) return null;
-  const [g, count] = await Promise.all([
+  const [g, parts, openTurn] = await Promise.all([
     prisma.autoscuolaGroupLesson.findUnique({
       where: { id: groupLessonId },
       select: {
@@ -111,10 +112,30 @@ export async function loadGroupInfo(sessionId: string, groupLessonId: string | n
         followVehicle: { select: { id: true, name: true, plate: true } },
       },
     }),
-    prisma.roadSessionParticipant.count({ where: { sessionId } }),
+    prisma.roadSessionParticipant.findMany({
+      where: { sessionId },
+      orderBy: { joinedAt: "asc" },
+      select: { studentId: true, appointment: { select: { student: { select: { name: true } } } } },
+    }),
+    prisma.roadSessionTurn.findFirst({
+      where: { sessionId, endedAt: null },
+      orderBy: { startedAt: "desc" },
+      select: { studentId: true },
+    }),
   ]);
   if (!g) return null;
-  return { info: groupInfoDTO(g, surface, count), followVehicle: g.followVehicle };
+  const nameOf = (studentId: string) =>
+    parts.find((p) => p.studentId === studentId)?.appointment.student?.name ?? "Allievo";
+  return {
+    info: {
+      ...groupInfoDTO(g, surface, parts.length),
+      // Per le liste del titolare (Dal vivo, Oggi, Storico): chi c'è e chi guida adesso.
+      // Mai all'allievo: `studentDetail` li toglie.
+      names: parts.map((p) => nameOf(p.studentId)),
+      driver: openTurn ? { studentId: openTurn.studentId, name: nameOf(openTurn.studentId) } : null,
+    },
+    followVehicle: g.followVehicle,
+  };
 }
 
 export type GroupParticipantDTO = {
