@@ -340,8 +340,12 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
     const w = map.getContainer().clientWidth;
     const h = map.getContainer().clientHeight;
     const outside = p.x < 40 || p.x > w - 40 || p.y < 40 || p.y > h - 40;
-    // la card (330×~400 in alto a destra) la coprirebbe
-    const underCard = p.x > w - 370 && p.y < 420;
+    // La card (330×~400 in alto a destra) coprirebbe l'auto o la sua etichetta:
+    // l'etichetta è centrata sull'auto e larga fino a ~240 px («Chiara · Bruno N.»),
+    // quindi conta mezza etichetta oltre il bordo sinistro della card (REG-801).
+    const CARD_LEFT = 18 + 330;
+    const LABEL_HALF = 120;
+    const underCard = p.x + LABEL_HALF > w - CARD_LEFT - 12 && p.y < 440;
     if (outside || underCard) {
       map.easeTo({ center: car.pos, offset: [-170, 60], duration: 600, essential: true });
     }
