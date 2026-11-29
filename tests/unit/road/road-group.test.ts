@@ -1,6 +1,7 @@
 import { isYardKind, resolveMarkerLabel, ROAD_YARD_MARKERS } from "@/lib/autoscuole/road/catalog";
 import { roadSessionMode } from "@/lib/autoscuole/road/road-exam";
 import {
+  outingShare,
   canRunRoadGroup,
   planDriverSwitch,
   planGroupAttendance,
@@ -185,5 +186,29 @@ describe("REG-801 Piazzale — voci delle segnalazioni", () => {
     expect(resolveMarkerLabel("yard:impennata", [], "Impennata")).toBeNull();
     expect(resolveMarkerLabel("stop", [])).toBe("Stop");
     expect(resolveMarkerLabel("custom:ab", [{ id: "ab", label: "Casco" }])).toBe("Casco");
+  });
+});
+
+describe("REG-801 — l'uscita vista dall'allievo (striscia dei turni)", () => {
+  const turns = [
+    { studentId: "s1", startedAt: at(0), endedAt: at(15) },
+    { studentId: "s2", startedAt: at(15), endedAt: at(45) },
+    { studentId: "s1", startedAt: at(45), endedAt: null },
+  ];
+  it("i suoi turni come frazioni della durata dell'uscita", () => {
+    const o = outingShare({ turns, studentId: "s1", startedAt: at(0), sessionEnd: at(60), leftAt: null });
+    expect(o.durationSec).toBe(3600);
+    expect(o.mine).toEqual([
+      [0, 0.25],
+      [0.75, 1],
+    ]);
+  });
+  it("«Ha finito» chiude il turno aperto prima della fine", () => {
+    const o = outingShare({ turns, studentId: "s1", startedAt: at(0), sessionEnd: at(60), leftAt: at(51) });
+    expect(o.mine[1]).toEqual([0.75, 0.85]);
+  });
+  it("senza turni (moto, piazzale) la striscia non c'è", () => {
+    const o = outingShare({ turns: [], studentId: "s1", startedAt: at(0), sessionEnd: at(60), leftAt: null });
+    expect(o).toEqual({ durationSec: 3600, mine: [] });
   });
 });

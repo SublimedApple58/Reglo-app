@@ -51,7 +51,7 @@ import {
   loadGroupInfo,
   loadGroupRoster,
 } from "@/lib/autoscuole/road/group-data";
-import { roadSurface, studentShare, type TrackPoint } from "@/lib/autoscuole/road/road-group";
+import { outingShare, roadSurface, studentShare, type TrackPoint } from "@/lib/autoscuole/road/road-group";
 import {
   canStartRoadExam,
   examAnchorRow,
@@ -1331,14 +1331,15 @@ function studentDetail(detail: Detail, studentId: string) {
   const me = detail.participants?.find((p) => p.studentId === studentId);
   if (!me || !me.joinedAt) return null;
   const sessionEnd = detail.endedAt ? new Date(detail.endedAt) : new Date();
+  const turnsOf = (detail.turns ?? []).map((t) => ({
+    studentId: t.studentId,
+    startedAt: new Date(t.startedAt),
+    endedAt: t.endedAt ? new Date(t.endedAt) : null,
+  }));
   const share = studentShare({
     surface: detail.surface,
     track: detail.track as TrackPoint[],
-    turns: (detail.turns ?? []).map((t) => ({
-      studentId: t.studentId,
-      startedAt: new Date(t.startedAt),
-      endedAt: t.endedAt ? new Date(t.endedAt) : null,
-    })),
+    turns: turnsOf,
     studentId,
     joinedAt: new Date(me.joinedAt),
     leftAt: me.leftAt ? new Date(me.leftAt) : null,
@@ -1368,6 +1369,20 @@ function studentDetail(detail: Detail, studentId: string) {
     stops: from != null && to != null ? detail.stops.filter((x) => x.endMs >= from && x.startMs <= to) : [],
     participants: [me],
     turns: (detail.turns ?? []).filter((t) => t.studentId === studentId),
+    // Tiziano 29/11: che era una guida di gruppo si deve vedere. Dell'uscita
+    // intera restano solo cose senza nome: il giro (in grigio sotto i suoi
+    // tratti), quanto è durata, in quanti erano e dove cadono i suoi turni.
+    outing: {
+      track: detail.surface === "yard" ? [] : detail.track.map((p) => [p[0], p[1]] as [number, number]),
+      present: (detail.participants ?? []).filter((p) => p.joinedAt).length,
+      ...outingShare({
+        turns: turnsOf,
+        studentId,
+        startedAt: new Date(detail.startedAt),
+        sessionEnd,
+        leftAt: me.leftAt ? new Date(me.leftAt) : null,
+      }),
+    },
     plan: null,
     planReached: null,
   };

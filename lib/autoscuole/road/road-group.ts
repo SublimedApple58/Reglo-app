@@ -166,6 +166,33 @@ export function studentShare(input: {
   };
 }
 
+/**
+ * REG-801 (Tiziano 29/11): l'uscita intera vista dall'allievo, senza nessuno
+ * dentro. `mine` = i suoi tratti come frazioni 0–1 della durata dell'uscita
+ * (la striscia dei turni); vuoto quando non ci sono turni (moto, piazzale):
+ * lì ha guidato per tutto il tempo e la striscia non dice niente.
+ */
+export function outingShare(input: {
+  turns: readonly Pick<RoadTurn, "studentId" | "startedAt" | "endedAt">[];
+  studentId: string;
+  startedAt: Date;
+  sessionEnd: Date;
+  leftAt: Date | null;
+}) {
+  const from = input.startedAt.getTime();
+  const to = input.sessionEnd.getTime();
+  const total = Math.max(0, to - from);
+  const until = input.leftAt && input.leftAt < input.sessionEnd ? input.leftAt : input.sessionEnd;
+  const clamp = (v: number) => Math.min(1, Math.max(0, Math.round(((v - from) / total) * 1000) / 1000));
+  const mine =
+    total > 0 && input.turns.length > 0
+      ? turnIntervals(input.turns, input.studentId, until)
+          .map(([a, b]) => [clamp(a), clamp(b)] as [number, number])
+          .filter(([a, b]) => b > a)
+      : [];
+  return { durationSec: Math.round(total / 1000), mine };
+}
+
 export type GroupAttendance = "present" | "absent" | "left";
 
 /**
