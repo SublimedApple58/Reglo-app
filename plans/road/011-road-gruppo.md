@@ -213,3 +213,8 @@ Server del worktree web su `:3801` (`NEXTAUTH_URL=http://127.0.0.1:3801 DOTENV_C
 - QA senza design: typecheck, lint e test verdi su entrambi i worktree.
 
 **Resta**: ok sulle anteprime qui sopra; `01-invito` ancora senza ok esplicito; prove sul simulatore del gruppo auto con mappa lato istruttore, «Dove guidate oggi?», Piazzale di notte, Android; rilascio (merge origin/staging, staging, QA, prod con `migrate:prod` e OTA) solo con l'ok; pulizia dei dati dev di `created.log` (ora anche due guide di gruppo future e una singola di allievo17) solo dopo gli ok. Non provati nell'app: gruppo moto come prossima guida in home (moto 3D nella card) e mappa a tutto schermo col giro grigio.
+
+## Stato al 30/11/2026, ore 00:00
+
+**Approvate**: auto 3D nuova nel web, `01-invito` (oltre a quanto sopra). **Non approvata**: app allievo giro 1 («troppo poco diverse dalle singole»).
+**Giro 2 fatto (in attesa dell'ok)**, mobile `HEAD` del branch: persone al posto dell'auto a destra (grappolo `GroupCluster` in card e righe, pila `GroupDots` in «Fatte» e nel foglio), istruttore davanti, «Guida di gruppo» in testa alla card, auto senza colore bianca anche nella card. Anteprime affiancate alla singola in `/tmp/hiro-anteprime/reg-801/app3/` (h1, h2, h3, a1, a2). Dati dev in più (in `created.log`): guida singola 4b62be1a del 30/11 08:00, annullata dopo la cattura.
