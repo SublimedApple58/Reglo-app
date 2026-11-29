@@ -298,7 +298,7 @@ export default function VehiclesTab({
             >
               <span className="relative size-[46px] shrink-0">
                 <Image
-                  src="/images/settings/veicolo-nuovo.png"
+                  src="/images/road/cars/auto-34-rosso.png"
                   alt=""
                   width={46}
                   height={46}

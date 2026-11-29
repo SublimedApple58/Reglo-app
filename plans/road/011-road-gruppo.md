@@ -201,3 +201,15 @@ Mie, mostrate nelle anteprime e ancora da confermare:
 ### Come rifare le catture
 
 Server del worktree web su `:3801` (`NEXTAUTH_URL=http://127.0.0.1:3801 DOTENV_CONFIG_PATH=.env.dev …`); app: `/tmp/reg801-build.sh` (bundle del branch nella `.app` Release del simulatore «Orari iPhone (Claude)» `877DB2C0`, API su `:3801`), flussi Maestro in `/tmp/reg801-maestro/`; per le viste dell'allievo accendere prima `studentNotesEnabled` (`node notes.mjs on`, poi `off`); per l'istruttore spostare `activeCompanyId` su Autoscuola Reglo e rimetterlo. Dati di prova: `seedA.mjs` (gruppo auto), `seedB.mjs` (piazzale), `mkYard.mjs` (gruppo moto da avviare dall'app).
+
+
+## Stato al 29/11/2026, ore 23:40
+
+**Approvate da Tiziano**: tutte le anteprime web (w1–w7, m1–m5), il piazzale istruttore (09, 10, 15), la tavola delle icone degli esercizi (16), l'allievo in piazzale (a3).
+
+**Fatto stasera (in attesa dell'ok)**
+- App allievo, guida di gruppo più evidente con compagni ANONIMI (alternativa A scelta da Tiziano): pila di cerchi `GroupDots` (lui nero con le iniziali, compagni grigi) in card della home, «Prossime guide», «In programma», «Fatte» e nel foglio; in «Il tuo percorso» giro dell'uscita in grigio sotto i suoi tratti, striscia dei turni, «63 min · su 95 alla guida». Backend: `outing` nella risposta dell'allievo (`outingShare`). Commit web `3b20a4e`, mobile `087b4e8`. Anteprime in `/tmp/hiro-anteprime/reg-801/app2/` (a1, a2, a3, h1, h2, h3).
+- Web: l'auto 3D di 3/4 vecchia sostituita con quella nuova della mobile (10 tinte, colore del veicolo) ovunque: Road (Dal vivo «In sede» e card in giro), campo Colore del veicolo, dialogo e riga «Nuovo veicolo» (via `veicolo-nuovo.png`). Anteprime in `/tmp/hiro-anteprime/reg-801/web2/` (c1, c2).
+- QA senza design: typecheck, lint e test verdi su entrambi i worktree.
+
+**Resta**: ok sulle anteprime qui sopra; `01-invito` ancora senza ok esplicito; prove sul simulatore del gruppo auto con mappa lato istruttore, «Dove guidate oggi?», Piazzale di notte, Android; rilascio (merge origin/staging, staging, QA, prod con `migrate:prod` e OTA) solo con l'ok; pulizia dei dati dev di `created.log` (ora anche due guide di gruppo future e una singola di allievo17) solo dopo gli ok. Non provati nell'app: gruppo moto come prossima guida in home (moto 3D nella card) e mappa a tutto schermo col giro grigio.

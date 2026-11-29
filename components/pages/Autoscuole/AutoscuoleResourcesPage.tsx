@@ -2699,7 +2699,7 @@ export function AutoscuoleResourcesPage({
           <DialogContent className="max-w-[480px] gap-0 rounded-[20px] p-7 pb-6">
             <div className="mb-[22px] flex flex-col items-center px-2 text-center">
               <Image
-                src="/images/settings/veicolo-nuovo.png"
+                src="/images/road/cars/auto-34-rosso.png"
                 alt=""
                 width={118}
                 height={118}
