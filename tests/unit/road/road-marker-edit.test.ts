@@ -1,6 +1,11 @@
 import { streetFromAddress } from "@/lib/places/nearby-address";
 import { streetAt } from "@/lib/autoscuole/road/street-at";
 
+// Niente Redis vero nei test unitari: con `.env.dev` caricato, `streetAt`
+// leggeva la cache condivisa e il caso «errore di Places» trovava la «Via Po»
+// che il caso successivo ci aveva scritto in un giro precedente (REG-816).
+jest.mock("@/lib/cache/redis", () => ({ getRedis: () => null }));
+
 describe("Road novembre R3 — via di una segnalazione spostata", () => {
   it("prende solo il nome della via dall'indirizzo", () => {
     expect(streetFromAddress("Via Roma, 42, 20123 Milano MI, Italia")).toBe("Via Roma");
