@@ -1,3 +1,4 @@
+import { resolveCarColor } from "@/lib/autoscuole/road/car-colors";
 import type { Prisma, PrismaClient } from "@prisma/client";
 
 import { prisma } from "@/db/prisma";
@@ -26,7 +27,7 @@ export const groupSeatSelect = {
   status: true,
   studentId: true,
   student: { select: { id: true, name: true } },
-  vehicle: { select: { id: true, name: true, plate: true, licenseCategory: true } },
+  vehicle: { select: { id: true, name: true, plate: true, licenseCategory: true, color: true } },
 } satisfies Prisma.AutoscuolaAppointmentSelect;
 type SeatRow = Prisma.AutoscuolaAppointmentGetPayload<{ select: typeof groupSeatSelect }>;
 
@@ -64,7 +65,14 @@ const seatDTO = (s: SeatRow) => ({
   status: s.status,
   // Gruppi moto: la moto dell'allievo (null = a rotazione). Gruppi auto: l'auto di tutti.
   vehicle: s.vehicle
-    ? { id: s.vehicle.id, name: s.vehicle.name, plate: s.vehicle.plate, licenseCategory: s.vehicle.licenseCategory }
+    ? {
+        id: s.vehicle.id,
+        name: s.vehicle.name,
+        plate: s.vehicle.plate,
+        licenseCategory: s.vehicle.licenseCategory,
+        // Variante colore già risolta (es. «rosso»): la moto 3D dell'allievo in piazzale.
+        color: resolveCarColor(s.vehicle.color),
+      }
     : null,
 });
 export type GroupSeatDTO = ReturnType<typeof seatDTO>;
