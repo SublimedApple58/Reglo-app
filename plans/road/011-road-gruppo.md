@@ -104,3 +104,34 @@ Ogni sotto-task con interfaccia parte da anteprime ritagliate (HIRO_SHOT in `/tm
 
 - 29/11/2026 — bozza in `/tmp/hiro-anteprime/reg-801/piano.md`; decisioni di Tiziano; piano salvato qui.
 - 29/11/2026 — sotto-task 1 e 2 (backend). Migrazione `20261129120000_road_group` applicata a mano sul DB dev (drift di altri: mai `migrate dev`); staging e prod no. Il job Trigger non è stato toccato: nessun `trigger:deploy` per questo backend. Aggiunte al piano: il posto-àncora è il posto con l'id più piccolo fra i presenti; «assente» a guida in corso solo se l'allievo non ha segnalazioni; la tabella `RoadSessionParticipant` tiene chi c'era (le presenze restano sullo stato del posto). Contratto API in `docs/features/reglo-road.md`.
+
+## Decisioni anteprime 29/11
+
+Anteprime dei sotto-task 3–6 (app istruttore): 15 schermate come prototipo HTML fedele (misure, testi, ombre clay dal codice vero). Copia stabile in `reglo-mobile/plans/road/reg-801/` (worktree mobile `reglo-mobile-worktrees/reg-801`): `scatti/`, `proto/`, `icone/`, `README.md`. Originali in `/tmp/hiro-anteprime/reg-801/` (un riavvio li cancella).
+
+**Risposte di Tiziano**
+- Schermate **02–08 e 11–14 approvate**: Strada/Piazzale, «Chi c'è?», dal vivo gruppo auto (testata gruppo in alto, «Alla guida» nel pannello), «Chi guida adesso?», «Il gruppo» con menu nativo «Ha finito» ed «È qui», «Segnala» con scelta dell'allievo, toast con il nome, riepilogo a persone, resoconto dell'allievo, ripasso per allievo, pagellino per allievo.
+- **01 (invito)**: via le tre righe di testo e la nota in fondo. Restano titolo, card della guida e le due CTA.
+- **Regola generale: nessuna riga esplicativa né etichetta superflua, in nessuna schermata.** Le note vanno tolte anche da 02 («Lo ricordiamo sulla guida…») e 03 («Togli la spunta a chi manca…»).
+- **Piazzale (09, 10, 15)**: senza mappa va bene, ma la prima versione era asettica. Deve avere vita come Road: hero vero (illustrazione 3D clay del piazzale con birilli e moto, stile delle icone approvate, sfondo bianco), gerarchia a 3 livelli, gli allievi con la loro **moto 3D colorata** al posto delle iniziali, un tocco memorabile ma non pacchiano. «Termina guida» resta **bianca**.
+- **Esercizi del piazzale: lista confermata** (slalom, otto, frenata, equilibrio, partenza e arresto, altro). «Altro» riusa `assets/road/f-alt`.
+- **Soggetti delle icone approvati**: equilibrio = sassi impilati; partenza/arresto = due bandierine incrociate, una verde e una rossa.
+
+**Scelte di progetto mostrate e passate con le schermate approvate**
+- Due ingressi in guida: la testata apre «Il gruppo» (presenze, «Ha finito», pagellino, nota); il volto nel pannello apre «Chi guida adesso?». Nel pannello di gruppo niente tasto Note (sta nel menu dell'allievo): restano pagellino, aspetto, riduci.
+- «Ha finito» in un menu nativo iOS sulla riga dell'allievo.
+- Riepilogo: una sola CTA che dice il prossimo passo («Ripassa con Luca», poi il successivo, poi «Fine»).
+- Griglia degli esercizi a 3 colonne (in «Segnala» restano 4).
+- Piazzale v2 (da rivedere con gli asset veri): hero in alto, titolo «Piazzale» + «Fine HH:MM» e minuti grandi a destra, lista con moto colorata, modello della moto e conteggi (pallino rosso/verde + numero); foglio dell'allievo con la sua moto in testata, senza riga d'aiuto.
+
+**Stato degli asset (niente è ancora in `assets/` dell'app)**
+- Icone in `plans/road/reg-801/icone/`: **slalom, otto (rifatta), frenata = definitive**; **equilibrio e partenza = vecchie, da rigenerare** con `prompt-equilibrio.txt` e `prompt-partenza.txt` (già con i soggetti approvati).
+- **Hero del piazzale: non ancora generato** (`prompt-hero.txt`, terza reference `ref3-moto.png`). Nelle anteprime c'è un hero provvisorio composto in CSS con oggetti già approvati.
+- Moto 3D colorate: `plans/road/reg-801/proto/moto/`, ricavate dalla rossa con `proto/moto_colori.py` (solo carrozzeria). Nell'app servirà uno script gemello di `scripts/moto-colori.py` per i 10 colori del veicolo.
+- **Gemini**: quota dell'account esaurita il 29/11 fino alle 21:13; restano 3 generazioni (hero, equilibrio, partenza/arresto). Metodo: design-system §0.9, una immagine per chat, stop e chat nuova oltre 2 minuti; a fine generazione chiudere le chat di Gemini e le finestre aperte.
+
+**Prossimi passi decisi da Tiziano**
+1. Implementare nel codice vero i sotto-task 3–6 per le schermate approvate e la struttura del Piazzale con asset provvisori pronti da sostituire. Test unitari, typecheck, commit sul branch, niente push. Simulatore solo se serve, uno solo, spento alla fine.
+2. Poi le tre generazioni su Gemini, asset nel codice, e anteprime 09, 10, 15 + tavola icone **dall'app vera** con HIRO_SHOT.
+
+**Stato del codice al 29/11 sera**: backend fatto e committato sul worktree web (`cff6ab0`, niente push; migrazione solo sul DB dev), contratto API in `docs/features/reglo-road.md` › «Road per le guide di gruppo». Worktree mobile: nessun codice ancora, solo questa cartella di anteprime.
