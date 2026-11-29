@@ -453,6 +453,19 @@ Su scelta di Tiziano le auto Road (`public/images/road/cars/`), la stella
 dei PNG mobile; il resto della tabella (calendario, campanella, sede,
 malattia, aeroplanino, emblema Road) va dal web al mobile.
 
+### Asset da tenere allineati fra web e mobile
+
+Sono COPIE: cambiando un file da una parte va ricopiato dall'altra nello stesso commit di lavoro (il 29/11/2026 le auto di 3/4 del web erano rimaste alla versione vecchia per un mese). Sul web c'è un solo file per immagine, uguale al `@3x` della mobile.
+
+| Cosa | Mobile (origine) | Web (copia) |
+|---|---|---|
+| Auto di 3/4, 10 tinte | `assets/road/cars/auto-34-<tinta>@3x.png` | `public/images/road/cars/auto-34-<tinta>.png` |
+| Auto dall'alto, 10 tinte | `assets/road/cars/auto-su-<tinta>@3x.png` | `public/images/road/cars/auto-su-<tinta>.png` |
+| Esercizi del piazzale (REG-801) | `assets/road/yard/yard-<nome>@3x.png` | `public/images/road/yard-<nome>.png` |
+| Stella, razzo | vedi §0.9 della mobile | `public/images/menu/feedback-mid.png`, `dai-un-boost.png` |
+
+Le chiavi delle tinte (`lib/autoscuole/road/car-colors.ts` ↔ `src/road/markerArt.ts`) sono contratto: un veicolo senza colore è bianco da entrambe le parti. Controllo rapido: `md5` del file web = `md5` del `@3x` mobile (verificato il 30/11/2026 per auto ed esercizi). Le icone delle segnalazioni (`f-*`, `s-*`) hanno invece file diversi sulle due piattaforme: non sono in questa tabella.
+
 ## 10. Mapping Mobile ↔ Web
 
 > **I token NON sono più allineati.** Il passaggio a bianco/nero del 2026-09-17

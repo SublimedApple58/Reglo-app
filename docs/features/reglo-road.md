@@ -365,7 +365,7 @@ Piano e decisioni di Tiziano: `plans/road/011-road-gruppo.md`. **Niente convogli
 - **Fuori dalla prima versione**: giro, avvisi e ripassi dei punti critici in gruppo (`POST …/hotspot-checks` → `GROUP_MODE`); promemoria pagellino `toClose` (solo guide singole); `Dal vivo` / `Oggi` / `Storico` web mostrano già la sessione di gruppo con `lesson.group`, ma la grafica è il sotto-task 8.
 - **Provato** (29/11, API su DB dev, «Autoscuola Reglo», dati di prova rimossi): gruppo auto con assente, ripresa, turni Alice → Bruno → Alice (2 tratti + 1, km divisi), arrivo in ritardo, «Ha finito», fine con orari allineati; gruppo moto senza tipo → `SURFACE_REQUIRED` → piazzale (tipo salvato `birilli`), esercizi senza posizione, voce stradale rifiutata, cambio allievo di una segnalazione.
 
-### Road di gruppo sul web (REG-801, sotto-task 8-9, 29/11/2026 — non rilasciato)
+### Road di gruppo sul web (REG-801, sotto-task 8-9, 29/11/2026 — approvato, in staging dal 30/11; prod da fare)
 
 - **Backend per le liste**: `lesson.group` porta anche `names` (gli allievi dell'uscita) e `driver` (chi guida adesso, turno aperto). Mai all'allievo: `studentDetail` lascia solo il suo nome e toglie `driver`. `GET /road/today` include le guide di gruppo di oggi (una riga per uscita, `student: null`, `group` con gli iscritti). `GET /road/history?studentId=` trova anche le uscite di gruppo a cui l'allievo ha partecipato. Gli elementi di gruppo di `GET /road/students/[id]` hanno `who` = l'allievo. Il posto porta `vehicle.color` (variante già risolta, null senza colore sul veicolo).
 - **Dal vivo** (`RoadLiveView`): un mezzo per gruppo, etichetta «Chiara · Bruno N.» (chi guida) o «Chiara · Gruppo 3»; nella lista «Alla guida Bruno» (senza turno aperto: i nomi). Un'uscita in piazzale non ha posizione: resta nella lista («In piazzale · …»), non sulla mappa.
@@ -375,5 +375,5 @@ Piano e decisioni di Tiziano: `plans/road/011-road-gruppo.md`. **Niente convogli
 - **Scheda allievo › Road** (`StudentRoad`): le uscite di gruppo stanno fra le «Ultime guide» con i SUOI numeri («di gruppo» / «di gruppo, in piazzale») e aprono il dettaglio già su di lui.
 - **Simboli**: `roadMarkerSymbol("yard:<chiave>")` → `public/images/road/yard-*.png` (copie delle icone dell'app; equilibrio e partenza provvisorie).
 
-### L'uscita di gruppo vista dall'allievo (REG-801, 29/11, da approvare)
+### L'uscita di gruppo vista dall'allievo (REG-801, approvato il 30/11, in staging; prod da fare)
 `GET /road/appointments/:posto` per l'allievo aggiunge `outing`: il giro intero dell'uscita senza tempi (`track`, vuoto in piazzale), `present` (in quanti erano), `durationSec` e `mine` (i suoi turni come frazioni 0–1 della durata, `outingShare` in `road-group.ts`; vuoto senza turni). Nessun nome, nessuna segnalazione e nessun turno degli altri: la regola dei posti anonimi resta.

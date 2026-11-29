@@ -221,3 +221,10 @@ Nei gruppi **moto** lo staff può cambiare la moto di ogni partecipante (prima v
 - **Web**: `components/pages/Autoscuole/dialogs/GroupMotoPicker.tsx` — `GroupMotoTrigger` (la riga arancio sotto il nome diventa un trigger Radix `DropdownMenu`; grigio con icona ↻ se a rotazione) e `GroupMotoSwapConfirm` (conferma dentro la riga, CTA «Scambia» / «Conferma» near-black, avviso arancio quando l'altro passa a rotazione); copy in `describeMotoSwap`. Montati in `GroupLessonManageDialog` (stato `motoSwap`, `saveMoto` → `reload(true)`).
 - **e2e**: `tests/e2e/reg636-moto-partecipanti.auth.spec.ts` (fixture dev «Reglo E2E»: Elena A2, Gino A2, Dario A1; Honda CB A2, Yamaha MT-07 A2, Aprilia RS A1).
 - **Mobile**: vedi `reglo-mobile/docs/features/group-lessons.md` (chip moto + picker `select-options` + `Alert` nativo; titolare in modalità titolare apre il roster in sola modalità moto).
+
+## Regola: per l'allievo i compagni sono anonimi
+
+Un allievo non riceve mai l'identità degli altri iscritti a una guida di gruppo. Punti in cui la regola è applicata (da rispettare in ogni endpoint nuovo letto dall'app allievo):
+- `getGroupLesson` (`lib/actions/autoscuole.actions.ts`): per chi non è staff i posti degli altri tornano mascherati (`appointmentId`/`studentId` = `""`, `studentName: null`); un allievo non iscritto riceve «non trovata».
+- Lista guide (`getAutoscuolaAppointmentsFiltered`): solo il conteggio `groupLessonFilled`.
+- Road (`studentDetail` in `lib/autoscuole/road/service.ts`, REG-801): al posto di un allievo va solo la sua parte; dell'uscita restano dati senza nome in `outing` (giro, durata, `present`, i suoi turni in frazioni). Niente nomi, segnalazioni o turni altrui, né `lesson.group.names`/`driver`.
