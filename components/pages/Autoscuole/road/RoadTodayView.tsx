@@ -111,7 +111,7 @@ export function RoadTodayView({ onOpen }: { onOpen: (sessionId: string, list: st
                 {...(clickable ? { type: "button" as const, onClick: () => onOpen(it.road!.id, ids) } : {})}
                 data-testid="road-today-row"
                 className={cn(
-                  "grid grid-cols-[48px_64px_minmax(0,1fr)] items-center gap-3 border-b border-[#f0f0f0] py-3.5 pl-1 pr-1 text-left md:grid-cols-[80px_64px_minmax(0,1fr)_150px_140px_20px] md:gap-4 md:rounded-[16px] md:border-b-0 md:py-3 md:pl-2.5 md:pr-3.5",
+                  "grid grid-cols-[48px_64px_minmax(0,1fr)] items-center gap-3 border-b border-[#f0f0f0] py-3.5 pl-1 pr-1 text-left md:grid-cols-[80px_64px_minmax(0,1fr)_150px_auto_20px] md:gap-4 md:rounded-[16px] md:border-b-0 md:py-3 md:pl-2.5 md:pr-3.5",
                   clickable ? "cursor-pointer transition-colors hover:bg-[#fafafa]" : "",
                 )}
               >
@@ -136,15 +136,18 @@ export function RoadTodayView({ onOpen }: { onOpen: (sessionId: string, list: st
                 <div className="hidden md:block">
                   <RoadStatusChip kind={status} />
                 </div>
-                <div className="col-start-3 -mt-1 flex min-w-0 items-center gap-3 md:col-start-auto md:mt-0 md:justify-end">
+                <div className="col-start-3 -mt-1 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 md:col-start-auto md:mt-0 md:flex-nowrap md:justify-end">
                   <span className="md:hidden">
                     <RoadStatusChip kind={status} />
                   </span>
                   {it.road ? (
                     <>
-                      <span className="text-sm font-semibold tabular-nums text-[#111111]">
-                        {km(it.road.distanceMeters)} km
-                      </span>
+                      {/* REG-801: in piazzale non ci sono km. */}
+                      {it.road.surface === "yard" ? null : (
+                        <span className="shrink-0 whitespace-nowrap text-sm font-semibold tabular-nums text-[#111111]">
+                          {km(it.road.distanceMeters)} km
+                        </span>
+                      )}
                       <MarkerPill count={it.road.markerCount} kinds={it.road.markerKinds} good={it.road.markerGood} bad={it.road.markerBad} />
                     </>
                   ) : null}

@@ -109,7 +109,7 @@ export const allieviLabel = (n: number) => (n === 1 ? "1 allievo" : `${n} alliev
  */
 export function groupLine(group: { surface?: string; names?: string[]; driver?: { name: string } | null; participantCount?: number }) {
   const who = namesLine(group.names) || allieviLabel(group.participantCount ?? 0);
-  if (group.driver) return `Alla guida ${firstName(group.driver.name)} · ${allieviLabel(group.names?.length ?? group.participantCount ?? 0)}`;
+  if (group.driver) return `Alla guida ${firstName(group.driver.name)}`;
   return group.surface === "yard" ? `In piazzale · ${who}` : who;
 }
 

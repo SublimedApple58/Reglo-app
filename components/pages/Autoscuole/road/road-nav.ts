@@ -21,7 +21,7 @@ export type RoadFrom = RoadView | "student";
 
 export const ROAD_VIEWS: Array<{ value: RoadView; label: string; subtitle: string }> = [
   { value: "live", label: "Dal vivo", subtitle: "Le auto in guida adesso" },
-  { value: "today", label: "Oggi", subtitle: "Le guide in auto di oggi" },
+  { value: "today", label: "Oggi", subtitle: "Le guide di oggi" },
   { value: "history", label: "Storico", subtitle: "Le guide registrate, dalla più recente" },
   { value: "hotspots", label: "Punti critici", subtitle: "Dove gli allievi sbagliano più spesso" },
   { value: "routes", label: "Percorsi d'esame", subtitle: "I giri che la Motorizzazione fa fare all'esame" },
