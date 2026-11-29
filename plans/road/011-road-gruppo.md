@@ -135,3 +135,69 @@ Anteprime dei sotto-task 3–6 (app istruttore): 15 schermate come prototipo HTM
 2. Poi le tre generazioni su Gemini, asset nel codice, e anteprime 09, 10, 15 + tavola icone **dall'app vera** con HIRO_SHOT.
 
 **Stato del codice al 29/11 sera**: backend fatto e committato sul worktree web (`cff6ab0`, niente push; migrazione solo sul DB dev), contratto API in `docs/features/reglo-road.md` › «Road per le guide di gruppo». Worktree mobile: nessun codice ancora, solo questa cartella di anteprime.
+
+## Stato al 29/11/2026, ore 21:30 (prima della compattazione)
+
+Branch `feat/reg-801-road-gruppo` su entrambi i repo, **niente push, niente staging**. Web: worktree `reglo-worktrees/reg-801` (da `origin/staging`). Mobile: `reglo-mobile-worktrees/reg-801` (da `origin/master`). Migrazione `20261129120000_road_group` applicata **solo al DB dev**.
+
+### Sotto-task
+
+| # | Cosa | Stato | Commit |
+|---|---|---|---|
+| 1 | Backend: sessione di gruppo, presenze, fine con agenda allineata | fatto, provato via API | web `cff6ab0` |
+| 2 | Backend: segnalazioni per allievo, turni, dettaglio per allievo, piazzale | fatto, provato via API | web `cff6ab0`, `f51d256` (colore del veicolo nel posto) |
+| 3 | App istruttore: invito, «Dove guidate oggi?», «Chi c'è?», «Entra in Road» dal foglio del gruppo | fatto; invito e «Chi c'è?» provati nell'app vera; «Dove guidate oggi?» NON provato | mobile `a09fbd0` |
+| 4 | App istruttore: dal vivo con mappa (testata gruppo, «Chi guida adesso?», «Il gruppo», «Segnala» con allievo) | fatto; **NON provato sul simulatore** (solo typecheck e test) | mobile `a09fbd0` |
+| 5 | App istruttore: Piazzale (dal vivo senza mappa, foglio dell'allievo) | fatto, provato nell'app vera (segnalazioni, conteggi, toast, «Termina») | mobile `a09fbd0`, `30cb87b` (hero e icone) |
+| 6 | App istruttore: riepilogo a persone, resoconto, ripasso e pagellino per allievo | fatto; riepilogo del piazzale provato nell'app vera; resoconto, ripasso, pagellino per allievo e riepilogo auto NON provati | mobile `a09fbd0` |
+| 7 | App allievo: «Il tuo percorso» nella guida di gruppo (solo i suoi tratti; piazzale senza mappa) | fatto, provato nell'app vera (auto e piazzale); **in attesa dell'ok** | mobile `92dbb15`, `5ac3e5b` |
+| 8 | Web: gruppi in Dal vivo, Oggi, Storico | fatto, visto con Playwright; **in attesa dell'ok** | web `025e9a8`, `808721b`, `694af11` |
+| 9 | Web: dettaglio con selettore allievo, tab Road della scheda allievo | fatto, visto con Playwright; **in attesa dell'ok** | web `025e9a8`, `61f8a43` (icone piazzale) |
+| 10 | Doc finale, QA, rilascio | **da fare** | — |
+
+Test: mobile `npm run test:road` (22 verdi, `tests/road/group.test.ts`), typecheck pulito; web `tests/unit/road` verdi, tsc ed eslint puliti. Le doc dei due repo sono già aggiornate per 1–9 (`docs/features/reglo-road.md` web e mobile, `group-lessons.md`, `student-tabs.md`, INDEX, impact-map).
+
+### Anteprime in attesa dell'ok di Tiziano
+
+Tutte dal vero. App in `/tmp/hiro-anteprime/reg-801/app/` (copia stabile degli scatti dell'app in `reglo-mobile/plans/road/reg-801/scatti/`), web in `/tmp/hiro-anteprime/reg-801/web/` (solo in /tmp: un riavvio le cancella, si rifanno con `backups/reg-801/tmp-reg801-shots.mjs`).
+
+- **App istruttore**: `01-invito.png`, `09-piazzale.png`, `10-piazzale-allievo.png`, `15-riepilogo-piazzale.png`, `16-tavola-icone.png` (ritaglio della 10: slalom, otto, frenata, equilibrio = sassi impilati, partenza e arresto = bandierine verde e rossa, altro).
+- **App allievo**: `a1-lista.png` (lista «Fatte» con la moto 3D), `a2-il-tuo-percorso.png` (gruppo auto: solo i suoi due tratti), `a3-il-tuo-piazzale.png` (piazzale con l'hero vero, «Guida di gruppo moto»).
+- **Web 1440 px**: `w1-dal-vivo`, `w2-oggi`, `w3-storico`, `w4-dettaglio-tutti`, `w5-dettaglio-allievo`, `w6-dettaglio-piazzale`, `w7-scheda-allievo-road`.
+- **Web 390 px**: `m1-dal-vivo-390`, `m2-oggi-390`, `m3-storico-390`, `m4-dettaglio-allievo-390`, `m5-dettaglio-piazzale-390`.
+
+Limiti delle anteprime: nelle catture web la risposta di `/road/headquarters` è simulata (l'autoscuola di prova non ha l'indirizzo della sede e il dialogo copriva tutto); il pagellino non compare perché è spento nell'autoscuola di prova; il Piazzale è stato catturato in «Giorno» (di sera parte in notte: la versione notturna con l'hero vero non è stata catturata, l'hero scontornato è stato controllato su nero).
+
+### Decisioni di design del 29/11
+
+Di Tiziano:
+- Niente convoglio; gruppi auto con «chi guida adesso», l'allievo vede solo i suoi tratti; moto in Birilli = Piazzale senza mappa.
+- Nessuna riga esplicativa né etichetta superflua; invito con solo titolo, card e due CTA; note tolte da 02 e 03.
+- Piazzale con hero vero, moto 3D colorata per allievo, «Termina guida» bianca; lista esercizi confermata; soggetti: sassi impilati (equilibrio), bandierine verde e rossa (partenza e arresto).
+- Ok alle cinque scelte: toast «Segnato: Stop · Luca» (forma neutra), niente riga «In nero i tratti…» nel resoconto, menu «⋯» = foglio azioni di sistema (niente build, tutto OTA), toast con «Annulla» in piazzale, conferma su «Ha finito».
+- Web: nel Dal vivo l'auto scelta e la sua etichetta restano fuori dalla card.
+- App allievo: «Guida di gruppo moto» nel sottotitolo e moto 3D nella lista «Fatte» per le guide moto.
+
+Mie, mostrate nelle anteprime e ancora da confermare:
+- App allievo: titolo «Il tuo percorso» sopra la mappa solo nelle guide di gruppo; in piazzale hero + «N min in piazzale · da ripassare · fatti bene».
+- Web: selettore a tab sottolineate «Tutti · <allievo>» (`?who=`), card «Gli allievi», uscita in chiaro e tratti dell'allievo in nero; in piazzale niente mappa e niente km; riga del Dal vivo «Alla guida Bruno»; «Oggi» con singole e gruppi insieme.
+- Hero del piazzale scontornato (va anche sul nero della notte); in mancanza dell'immagine resta la scena composta a mano.
+
+### Asset
+
+- Generati su Gemini il 29/11 alle 21:15–21:21, tutti al primo tentativo: hero del piazzale (6 birilli invece di 5), equilibrio, partenza e arresto. Originali e prompt in `reglo-mobile/plans/road/reg-801/icone/`; nell'app `assets/road/yard/`, sul web `public/images/road/yard-*.png`.
+- **Ancora provvisorie**: le moto di 3/4 colorate degli allievi (`assets/road/motos34/`, 7 tinte su 10 ricolorate dalla rossa).
+
+### Cosa resta
+
+1. **Ok di Tiziano** sulle anteprime qui sopra (e le eventuali correzioni).
+2. **Sotto-task 10**: provare sul simulatore il gruppo auto con la mappa (sotto-task 4 e 6: testata, «Chi guida adesso?», «Segnala» con allievo, riepilogo a persone, resoconto, ripasso, pagellino per allievo) e «Dove guidate oggi?»; Piazzale di notte; Android; doc finale; `merge origin/staging` nel branch, staging, QA; rilascio (`migrate:prod`, nessun job Trigger toccato, OTA). Tutto solo con l'ok.
+3. **Pulizia dei dati dev, solo DOPO gli ok** (servono per rifare le catture). Elenco in `~/Developer/reglo/backups/reg-801/created.log`, script nella stessa cartella:
+   - cancellare le quattro guide di gruppo di prova con le loro sessioni Road (`403b4b7e…`, `2add6f93…`, `a00e9320…`, `e0fd143a…`);
+   - `allievo17`: rimettere `groupLessonsOptIn` a false e togliere la disponibilità «Sono libero sempre» messa dall'onboarding;
+   - `e2e-grp-elena`: rimettere `password` e `phone` a NULL e togliere quanto scritto dall'onboarding (disponibilità, eventuali flag).
+   - Già rimessi a posto: `studentNotesEnabled` dell'autoscuola di prova (false) e `activeCompanyId` di `istruttore@reglo.it` (Reglo E2E).
+
+### Come rifare le catture
+
+Server del worktree web su `:3801` (`NEXTAUTH_URL=http://127.0.0.1:3801 DOTENV_CONFIG_PATH=.env.dev …`); app: `/tmp/reg801-build.sh` (bundle del branch nella `.app` Release del simulatore «Orari iPhone (Claude)» `877DB2C0`, API su `:3801`), flussi Maestro in `/tmp/reg801-maestro/`; per le viste dell'allievo accendere prima `studentNotesEnabled` (`node notes.mjs on`, poi `off`); per l'istruttore spostare `activeCompanyId` su Autoscuola Reglo e rimetterlo. Dati di prova: `seedA.mjs` (gruppo auto), `seedB.mjs` (piazzale), `mkYard.mjs` (gruppo moto da avviare dall'app).
