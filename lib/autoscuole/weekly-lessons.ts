@@ -1,6 +1,6 @@
 import { prisma as defaultPrisma } from "@/db/prisma";
 
-import { lessonMinutes } from "./weekly-limit";
+import { exceedsWeeklyLimit, lessonMinutes, type WeeklyLimit } from "./weekly-limit";
 
 /**
  * REG-781 — il conteggio settimanale delle guide di un allievo, in un posto
@@ -87,6 +87,76 @@ export async function countStudentWeeklyLessons({
   let minutes = 0;
   for (const row of rows) minutes += lessonMinutes(row.startsAt, row.endsAt);
   return { lessons: rows.length, minutes };
+}
+
+/** «YYYY-MM-DD» del lunedì (UTC) della settimana di `date`: la chiave di una settimana. */
+export function weekKeyUtc(date: Date): string {
+  return weekBoundsUtc(date).weekStart.toISOString().slice(0, 10);
+}
+
+export type WeeklyUsage = { lessons: number; minutes: number };
+
+/**
+ * Quanto ha già prenotato l'allievo in ogni settimana tra `from` e `to`
+ * (settimane intere, lunedì–lunedì UTC), con le stesse regole di
+ * `countStudentWeeklyLessons`. Solo le settimane con almeno una guida.
+ * Serve al calendario dell'app per spegnere i giorni delle settimane piene.
+ */
+export async function studentWeeklyUsageByWeek({
+  companyId,
+  studentId,
+  from,
+  to,
+  includeGroupLessons = true,
+  client = defaultPrisma,
+}: {
+  companyId: string;
+  studentId: string;
+  from: Date;
+  to: Date;
+  includeGroupLessons?: boolean;
+  client?: WeeklyLessonsClient;
+}): Promise<Record<string, WeeklyUsage>> {
+  const rows = await client.autoscuolaAppointment.findMany({
+    where: {
+      companyId,
+      studentId,
+      status: { notIn: ["cancelled"] },
+      startsAt: { gte: weekBoundsUtc(from).weekStart, lt: weekBoundsUtc(to).weekEnd },
+      ...(includeGroupLessons ? {} : { groupLessonId: null }),
+      NOT: { type: { equals: EXAM_TYPE, mode: "insensitive" } },
+    },
+    select: { startsAt: true, endsAt: true },
+  });
+  const byWeek: Record<string, WeeklyUsage> = {};
+  for (const row of rows) {
+    const key = weekKeyUtc(row.startsAt);
+    const usage = (byWeek[key] ??= { lessons: 0, minutes: 0 });
+    usage.lessons += 1;
+    usage.minutes += lessonMinutes(row.startsAt, row.endsAt);
+  }
+  return byWeek;
+}
+
+/**
+ * Il limite e le settimane già occupate, per l'app: `full` = non ci sta più
+ * nemmeno la guida più corta (`adding`), cioè il server rifiuterebbe.
+ */
+export function weeklyLimitWeeks(
+  limit: WeeklyLimit,
+  usageByWeek: Record<string, WeeklyUsage>,
+  adding: WeeklyUsage,
+): {
+  unit: WeeklyLimit["unit"];
+  lessons: number;
+  minutes: number;
+  weeks: Record<string, WeeklyUsage & { full: boolean }>;
+} {
+  const weeks: Record<string, WeeklyUsage & { full: boolean }> = {};
+  for (const [key, usage] of Object.entries(usageByWeek)) {
+    weeks[key] = { ...usage, full: exceedsWeeklyLimit(limit, usage, adding) };
+  }
+  return { unit: limit.unit, lessons: limit.lessons, minutes: limit.minutes, weeks };
 }
 
 export * from "./weekly-limit";

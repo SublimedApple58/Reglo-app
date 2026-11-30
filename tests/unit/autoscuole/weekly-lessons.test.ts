@@ -1,7 +1,10 @@
 import {
   countStudentWeeklyLessons,
   countsTowardWeeklyLimit,
+  studentWeeklyUsageByWeek,
   weekBoundsUtc,
+  weekKeyUtc,
+  weeklyLimitWeeks,
   weeklyLimitCountsGroupLessons,
 } from "@/lib/autoscuole/weekly-lessons";
 
@@ -109,5 +112,56 @@ describe("countStudentWeeklyLessons", () => {
       client,
     });
     expect(findMany.mock.calls[0][0].where.id).toEqual({ not: "a1" });
+  });
+});
+
+/** Settimane piene per il calendario dell'app (date-availability). */
+describe("studentWeeklyUsageByWeek + weeklyLimitWeeks", () => {
+  const rows = [
+    { startsAt: new Date("2026-11-30T09:00:00Z"), endsAt: new Date("2026-11-30T10:00:00Z") }, // lun, già fatta
+    { startsAt: new Date("2026-12-02T09:45:00Z"), endsAt: new Date("2026-12-02T10:45:00Z") }, // mer
+    { startsAt: new Date("2026-12-09T09:00:00Z"), endsAt: null }, // settimana dopo, senza fine = 60 min
+  ];
+  const client = { autoscuolaAppointment: { findMany: jest.fn().mockResolvedValue(rows) } } as never;
+
+  it("la chiave della settimana è il lunedì UTC", () => {
+    expect(weekKeyUtc(new Date("2026-12-06T22:00:00Z"))).toBe("2026-11-30");
+    expect(weekKeyUtc(new Date("2026-12-07T00:00:00Z"))).toBe("2026-12-07");
+  });
+
+  it("raggruppa per settimana e chiede settimane intere", async () => {
+    const usage = await studentWeeklyUsageByWeek({
+      companyId: "c1",
+      studentId: "s1",
+      from: new Date("2026-12-02T23:00:00Z"),
+      to: new Date("2026-12-20T12:00:00Z"),
+      client,
+    });
+    expect(usage).toEqual({
+      "2026-11-30": { lessons: 2, minutes: 120 },
+      "2026-12-07": { lessons: 1, minutes: 60 },
+    });
+    const where = (client as { autoscuolaAppointment: { findMany: jest.Mock } }).autoscuolaAppointment.findMany.mock
+      .calls[0][0].where;
+    expect(where.startsAt.gte.toISOString()).toBe("2026-11-30T00:00:00.000Z");
+    expect(where.startsAt.lt.toISOString()).toBe("2026-12-21T00:00:00.000Z");
+    expect(where.status).toEqual({ notIn: ["cancelled"] });
+  });
+
+  it("a guide: piena quando una in più supera il limite", () => {
+    const out = weeklyLimitWeeks(
+      { unit: "lessons", lessons: 2, minutes: 240 },
+      { "2026-11-30": { lessons: 2, minutes: 120 }, "2026-12-07": { lessons: 1, minutes: 60 } },
+      { lessons: 1, minutes: 30 },
+    );
+    expect(out.weeks["2026-11-30"].full).toBe(true);
+    expect(out.weeks["2026-12-07"].full).toBe(false);
+    expect(out).toMatchObject({ unit: "lessons", lessons: 2 });
+  });
+
+  it("a ore: piena quando non ci sta nemmeno la guida più corta", () => {
+    const usage = { "2026-11-30": { lessons: 2, minutes: 120 } };
+    expect(weeklyLimitWeeks({ unit: "minutes", lessons: 2, minutes: 150 }, usage, { lessons: 1, minutes: 30 }).weeks["2026-11-30"].full).toBe(false);
+    expect(weeklyLimitWeeks({ unit: "minutes", lessons: 2, minutes: 140 }, usage, { lessons: 1, minutes: 30 }).weeks["2026-11-30"].full).toBe(true);
   });
 });

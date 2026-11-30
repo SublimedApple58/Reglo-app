@@ -5,8 +5,10 @@ import {
   exceedsWeeklyLimit,
   formatWeeklyLimit,
   lessonMinutes,
+  studentWeeklyUsageByWeek,
   weeklyLimitCountsGroupLessons,
   weeklyLimitFrom,
+  weeklyLimitWeeks,
 } from "@/lib/autoscuole/weekly-lessons";
 import {
   applyRangeLocations,
@@ -4257,7 +4259,52 @@ export async function getDateAvailabilityMap(
       dateParts = addDaysToDateParts(dateParts, 1);
     }
 
-    const dateMapResult = { dates: result, instructorsByDate, holidays: Array.from(holidaySet) };
+    // Limite settimanale: quanto ha già prenotato l'allievo in ogni settimana
+    // dell'intervallo, così l'app spegne i giorni delle settimane piene invece
+    // di far arrivare l'allievo al rifiuto della conferma. Stesse esenzioni
+    // della prenotazione (allievo esente, priorità esame).
+    let weeklyLimit: ReturnType<typeof weeklyLimitWeeks> | undefined;
+    if (
+      clusterSettings.weeklyBookingLimitEnabled &&
+      typeof clusterSettings.weeklyBookingLimit === "number" &&
+      clusterSettings.weeklyBookingLimit >= 1
+    ) {
+      const limitMember = await prisma.companyMember.findFirst({
+        where: { companyId: membership.companyId, userId: payload.studentId },
+        select: { weeklyBookingLimitExempt: true },
+      });
+      let bypass = limitMember?.weeklyBookingLimitExempt === true;
+      if (!bypass && serviceLimits.examPriorityEnabled === true) {
+        const daysBeforeExam =
+          typeof serviceLimits.examPriorityDaysBeforeExam === "number" &&
+          serviceLimits.examPriorityDaysBeforeExam >= 1
+            ? serviceLimits.examPriorityDaysBeforeExam
+            : 14;
+        const { hasExamPriority } = await import("@/lib/autoscuole/exam-priority");
+        bypass = await hasExamPriority(membership.companyId, payload.studentId, daysBeforeExam);
+      }
+      if (!bypass) {
+        const usageByWeek = await studentWeeklyUsageByWeek({
+          companyId: membership.companyId,
+          studentId: payload.studentId,
+          from: rangeStart,
+          to: new Date(Date.UTC(toParts.year, toParts.month - 1, toParts.day, 12)),
+          includeGroupLessons: weeklyLimitCountsGroupLessons(serviceLimits),
+        });
+        const durations = clusterSettings.bookingSlotDurations;
+        weeklyLimit = weeklyLimitWeeks(weeklyLimitFrom(clusterSettings), usageByWeek, {
+          lessons: 1,
+          minutes: durations.length ? Math.min(...durations) : 60,
+        });
+      }
+    }
+
+    const dateMapResult = {
+      dates: result,
+      instructorsByDate,
+      holidays: Array.from(holidaySet),
+      ...(weeklyLimit ? { weeklyLimit } : {}),
+    };
     await writeAutoscuoleCache(dateMapCacheKey, dateMapResult, 60); // 60s TTL
     return {
       success: true,
