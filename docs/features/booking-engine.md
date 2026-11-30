@@ -62,6 +62,7 @@ reali). Ora tutti e tre passano da `lib/autoscuole/slot-assignment.ts`:
   - `countStudentWeeklyLessons` restituisce `{ lessons, minutes }`; i minuti sono pronti per il limite a ore.
   - `weekBoundsUtc` calcola la settimana, da lunedì 00:00 UTC.
   - `countsTowardWeeklyLimit` dice se un appuntamento conta.
+  - **Settimane piene per l'app (30/11/2026)**: `getDateAvailabilityMap` (`GET /api/autoscuole/date-availability`) aggiunge il campo facoltativo `weeklyLimit: { unit, lessons, minutes, weeks: { "<lunedì YYYY-MM-DD>": { lessons, minutes, full } } }` quando il limite vale per l'allievo (stesse esenzioni della prenotazione: allievo esente, priorità esame). `full` = non ci sta nemmeno la guida più corta. Lo calcolano `studentWeeklyUsageByWeek` + `weeklyLimitWeeks`; l'app allievo spegne i giorni di quelle settimane (`reglo-mobile/docs/features/feedback.md`). Le app vecchie ignorano il campo.
   - La usano tutti i punti che controllano il limite: prenotazione da app, opzioni di prenotazione, creazione dall'ufficio o dall'istruttore, guide in serie, spostamento, scambio.
   - **Gli esami non contano mai**, e prenotare un esame non fa scattare il limite.
   - I posti nelle guide di gruppo contano come una guida finché l'autoscuola non spegne «Le guide di gruppo contano» (Limiti, sotto il limite settimanale). La chiave è `weeklyLimitCountsGroupLessons` in `CompanyService.limits`, **default true**, senza migrazione. Non si può sovrascrivere per cluster.
