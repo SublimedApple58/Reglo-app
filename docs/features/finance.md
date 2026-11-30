@@ -2,7 +2,10 @@
 
 I conti **di Reglo** (non delle autoscuole): entrate, uscite, spese fisse,
 previsioni, IVA da mettere da parte, vendite. Sezione `/backoffice/finanza`,
-voce «Finanza» nell'header tra KPI e Assistenza. Protetta dal layout del
+**spenta dal 2026-11-30** (richiesta di Gabriele, ok di Tiziano): niente voce
+nell'header e ogni indirizzo sotto `/backoffice/finanza` rimanda alla home del
+backoffice (`SECTION_OFF` nel layout della sezione). Codice, azioni e dati
+restano: per riaccenderla, flag a `false` e voce di nuovo in `BackofficeHeader.tsx`. Protetta dal layout del
 backoffice (`requireGlobalAdmin`, vedi [backoffice-access.md](backoffice-access.md)).
 
 Si costruisce a fasi (analisi approvata da Tiziano il 2026-10-22):

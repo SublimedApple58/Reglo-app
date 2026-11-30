@@ -1,7 +1,10 @@
 # Backoffice — Round pre-seed
 
 L'outreach agli investitori del pre-seed da 1 M€. Sezione `/backoffice/round`,
-voce «Round» nell'header dopo Finanza. Solo backoffice: dati riservati.
+**spenta dal 2026-11-30** (richiesta di Gabriele, ok di Tiziano): niente voce
+nell'header e ogni indirizzo sotto `/backoffice/round` rimanda alla home del
+backoffice (`SECTION_OFF` nel layout della sezione). Codice, azioni e dati
+restano: per riaccenderla, flag a `false` e voce di nuovo in `BackofficeHeader.tsx`. Solo backoffice: dati riservati.
 
 Analisi e piano approvati da Tiziano il 2026-10-25. Decisioni:
 - **Le «ondate» non esistono**: niente colonna, filtro o etichetta. L'import

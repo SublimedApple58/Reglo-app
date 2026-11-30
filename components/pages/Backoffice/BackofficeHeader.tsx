@@ -17,8 +17,9 @@ import { cn } from "@/lib/utils";
 const NAV_ITEMS = [
   { href: "/backoffice", label: "Autoscuole" },
   { href: "/backoffice/kpi", label: "KPI" },
-  { href: "/backoffice/finanza", label: "Finanza" },
-  { href: "/backoffice/round", label: "Round" },
+  // «Finanza» (REG-413) e «Round» sono spente, non cancellate: niente voce qui
+  // e i loro layout rimandano alla home del backoffice (`SECTION_OFF`). Codice,
+  // azioni e dati restano: per riaccenderle rimetti le due voci e spegni il flag.
   { href: "/backoffice/support", label: "Assistenza" },
   { href: "/backoffice/feedback", label: "Feedback" },
 ] as const;
