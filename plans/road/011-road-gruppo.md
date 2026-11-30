@@ -218,3 +218,11 @@ Server del worktree web su `:3801` (`NEXTAUTH_URL=http://127.0.0.1:3801 DOTENV_C
 
 **Approvate**: auto 3D nuova nel web, `01-invito` (oltre a quanto sopra). **Non approvata**: app allievo giro 1 («troppo poco diverse dalle singole»).
 **Giro 2 fatto (in attesa dell'ok)**, mobile `HEAD` del branch: persone al posto dell'auto a destra (grappolo `GroupCluster` in card e righe, pila `GroupDots` in «Fatte» e nel foglio), istruttore davanti, «Guida di gruppo» in testa alla card, auto senza colore bianca anche nella card. Anteprime affiancate alla singola in `/tmp/hiro-anteprime/reg-801/app3/` (h1, h2, h3, a1, a2). Dati dev in più (in `created.log`): guida singola 4b62be1a del 30/11 08:00, annullata dopo la cattura.
+
+## Stato al 30/11/2026, ore 00:50 — WEB IN STAGING
+
+- **Tutte le anteprime approvate** da Tiziano (web, app istruttore, app allievo giro 2, auto 3D nuova).
+- **Dati di prova dev puliti** (`backups/reg-801/cleanup.sql`, copie in `pre-clean-*.json`): verificato 0 righe rimaste.
+- **Staging**: `origin/staging` = `d890aa0` (fast-forward dal branch, già allineato a `origin/staging`), migrazione `20261129120000_road_group` applicata sul DB di staging, deploy pronto. Verifica in sola lettura: `/road/state` con `eligibleGroupLesson` e catalogo del piazzale, storico/oggi/dal vivo/dettaglio 200, pagine Road e Veicoli senza errori con l'auto nuova.
+- **Da fare, solo con l'ok di Tiziano**: QA su staging (elenco nel messaggio di consegna), poi prod: merge → `main`, `pnpm migrate:prod`, nessun job Trigger.dev cambiato; **OTA mobile solo DOPO** backend e migrazione in prod (doppia, runtime 2.4.0 e 2.4.2, `npx patch-package` prima). Mobile fermo al branch locale (`c144e97`), nessun push.
+- Non ancora provati nell'app: gruppo auto con mappa lato istruttore («Chi guida adesso?», «Il gruppo», segnala con allievo), riepilogo auto, «Dove guidate oggi?», Piazzale di notte, Android, gruppo moto come prossima guida dell'allievo.
