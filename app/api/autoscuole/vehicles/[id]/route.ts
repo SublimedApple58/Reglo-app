@@ -3,6 +3,7 @@ import {
   updateAutoscuolaVehicle,
   deactivateAutoscuolaVehicle,
 } from "@/lib/actions/autoscuole.actions";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 export async function PATCH(
   request: Request,
@@ -11,7 +12,7 @@ export async function PATCH(
   const { id } = await params;
   const payload = await request.json();
   const res = await updateAutoscuolaVehicle({ vehicleId: id, ...payload });
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }
 
 export async function DELETE(
@@ -20,5 +21,5 @@ export async function DELETE(
 ) {
   const { id } = await params;
   const res = await deactivateAutoscuolaVehicle(id);
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

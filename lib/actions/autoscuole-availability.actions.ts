@@ -162,6 +162,7 @@ import {
   buildSlotAssignmentContext,
   resolveSlotAssignmentForStudent,
 } from "@/lib/autoscuole/slot-assignment";
+import { ROLE_FORBIDDEN_MESSAGE, isStaffMember } from "@/lib/autoscuole/access";
 
 const slotSchema = z.object({
   ownerType: z.enum(["student", "instructor", "vehicle"]),
@@ -1524,6 +1525,10 @@ export async function getWeeklyAvailabilityOverrides(
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
     const payload = getOverridesSchema.parse(input);
+    // REG-822: eccezioni di istruttori e veicoli, le legge solo lo staff.
+    if (!isStaffMember(membership)) {
+      return { success: false as const, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const companyId = membership.companyId;
 
     const where: Record<string, unknown> = {
@@ -1713,6 +1718,10 @@ export async function getDailyAvailabilityOverrides(
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
     const payload = getDailyOverridesSchema.parse(input);
+    // REG-822: eccezioni di istruttori e veicoli, le legge solo lo staff.
+    if (!isStaffMember(membership)) {
+      return { success: false as const, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const companyId = membership.companyId;
 
     const where: Record<string, unknown> = {
@@ -5992,6 +6001,10 @@ export async function getGroupLessonInvites(
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
     const payload = getGroupLessonInvitesSchema.parse(input);
+    // REG-822: un allievo vede solo i propri inviti.
+    if (membership.userId !== payload.studentId && !isStaffMember(membership)) {
+      return { success: false as const, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const companyId = membership.companyId;
     const now = new Date();
     const limit = payload.limit ?? 5;
@@ -6536,6 +6549,9 @@ const getPublishedWeeksSchema = z.object({
 export async function getInstructorPublishedWeeks(input: z.infer<typeof getPublishedWeeksSchema>) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false as const, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const payload = getPublishedWeeksSchema.parse(input);
     const companyId = membership.companyId;
 

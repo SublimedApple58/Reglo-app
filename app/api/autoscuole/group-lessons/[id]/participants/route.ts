@@ -3,6 +3,7 @@ import {
   addGroupLessonParticipant,
   removeGroupLessonParticipant,
 } from "@/lib/actions/autoscuole.actions";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 export async function POST(
   request: Request,
@@ -14,7 +15,7 @@ export async function POST(
     groupLessonId: id,
     studentId: payload.studentId,
   });
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }
 
 export async function DELETE(
@@ -27,5 +28,5 @@ export async function DELETE(
     groupLessonId: id,
     studentId: searchParams.get("studentId") ?? "",
   });
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

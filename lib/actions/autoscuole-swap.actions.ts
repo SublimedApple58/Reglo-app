@@ -62,6 +62,7 @@ import {
 import { hasExamPriority } from "@/lib/autoscuole/exam-priority";
 import { BOOKING_SOURCE } from "@/lib/autoscuole/booking-source";
 import { isInstructor, isOwner } from "@/lib/autoscuole/roles";
+import { ROLE_FORBIDDEN_MESSAGE, isStudentMember } from "@/lib/autoscuole/access";
 
 const AUTOSCUOLA_TIMEZONE = "Europe/Rome";
 
@@ -165,23 +166,23 @@ const createSwapOfferSchema = z.object({
 });
 
 const getSwapOffersSchema = z.object({
-  studentId: z.string().uuid(),
+  studentId: z.string().nullish(),
   limit: z.number().int().min(1).max(20).optional(),
 });
 
 const respondSwapOfferSchema = z.object({
   offerId: z.string().uuid(),
-  studentId: z.string().uuid(),
+  studentId: z.string().nullish(),
   response: z.enum(["accept", "decline"]),
 });
 
 const getMySwapOffersSchema = z.object({
-  studentId: z.string().uuid(),
+  studentId: z.string().nullish(),
 });
 
 const cancelSwapOfferSchema = z.object({
   offerId: z.string().uuid(),
-  studentId: z.string().uuid(),
+  studentId: z.string().nullish(),
 });
 
 // ── createSwapOffer ─────────────────────────────────────────────────────
@@ -468,6 +469,12 @@ export async function getSwapOffers(
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
     const payload = getSwapOffersSchema.parse(input);
+    // REG-822: lo scambio è dell'allievo che chiama. L'id arriva dalla
+    // sessione; quello mandato dal client (`payload`) non viene letto.
+    if (!isStudentMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
+    const studentId = membership.userId;
     const now = new Date();
     const limit = payload.limit ?? 5;
 
@@ -475,7 +482,7 @@ export async function getSwapOffers(
       where: {
         companyId: membership.companyId,
         autoscuolaRole: "STUDENT",
-        userId: payload.studentId,
+        userId: studentId,
       },
       select: { userId: true },
     });
@@ -485,7 +492,7 @@ export async function getSwapOffers(
 
     // If student is in a cluster, only see offers from same cluster
     const viewerMember = await prisma.companyMember.findFirst({
-      where: { companyId: membership.companyId, userId: payload.studentId, autoscuolaRole: "STUDENT" },
+      where: { companyId: membership.companyId, userId: studentId, autoscuolaRole: "STUDENT" },
       select: {
         assignedInstructorId: true,
         assignedInstructor: { select: { autonomousMode: true } },
@@ -528,8 +535,8 @@ export async function getSwapOffers(
         status: "broadcasted",
         expiresAt: { gt: now },
         requestingStudentId: clusterStudentIds
-          ? { not: payload.studentId, in: clusterStudentIds }
-          : { not: payload.studentId },
+          ? { not: studentId, in: clusterStudentIds }
+          : { not: studentId },
         appointment: {
           startsAt: { gt: now },
           status: { in: ["scheduled", "confirmed"] },
@@ -549,7 +556,7 @@ export async function getSwapOffers(
         },
         requestingStudent: { select: { name: true } },
         responses: {
-          where: { studentId: payload.studentId },
+          where: { studentId },
           select: { id: true },
         },
       },
@@ -569,7 +576,7 @@ export async function getSwapOffers(
     const studentAppointments = await prisma.autoscuolaAppointment.findMany({
       where: {
         companyId: membership.companyId,
-        studentId: payload.studentId,
+        studentId,
         status: { not: "cancelled" },
         startsAt: { gte: new Date(now.getTime() - 24 * 60 * 60 * 1000) },
       },
@@ -579,12 +586,12 @@ export async function getSwapOffers(
     // REG-705d: solo gli scambi nei luoghi dell'allievo.
     const viewerLocationCtx = await loadLocationAssignmentContext({
       companyId: membership.companyId,
-      studentIds: [payload.studentId],
+      studentIds: [studentId],
       instructorIds: [],
       rangeStart: now,
       rangeEnd: now,
     });
-    const viewerScope = viewerLocationCtx.students.get(payload.studentId)?.scope ?? null;
+    const viewerScope = viewerLocationCtx.students.get(studentId)?.scope ?? null;
 
     const visible = offers
       .filter((offer) => !offer.responses.length)
@@ -644,12 +651,18 @@ export async function respondSwapOffer(
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
     const payload = respondSwapOfferSchema.parse(input);
+    // REG-822: lo scambio è dell'allievo che chiama. L'id arriva dalla
+    // sessione; quello mandato dal client (`payload`) non viene letto.
+    if (!isStudentMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
+    const studentId = membership.userId;
 
     const student = await prisma.companyMember.findFirst({
       where: {
         companyId: membership.companyId,
         autoscuolaRole: "STUDENT",
-        userId: payload.studentId,
+        userId: studentId,
       },
       select: { userId: true },
     });
@@ -692,7 +705,7 @@ export async function respondSwapOffer(
     if (payload.response === "accept") {
       const acceptLocationCtx = await loadLocationAssignmentContext({
         companyId: membership.companyId,
-        studentIds: [payload.studentId],
+        studentIds: [studentId],
         instructorIds: [],
         rangeStart: offer.appointment.startsAt,
         rangeEnd: offer.appointment.startsAt,
@@ -700,7 +713,7 @@ export async function respondSwapOffer(
       if (
         acceptLocationCtx.enabled &&
         !studentCanTakeLocation(
-          acceptLocationCtx.students.get(payload.studentId)?.scope,
+          acceptLocationCtx.students.get(studentId)?.scope,
           offer.appointment.locationId,
           acceptLocationCtx.defaultLocationId,
         )
@@ -712,7 +725,7 @@ export async function respondSwapOffer(
     // Cluster validation: if accepting student is in a cluster, the offer must be from the same cluster
     if (payload.response === "accept") {
       const acceptingMember = await prisma.companyMember.findFirst({
-        where: { companyId: membership.companyId, userId: payload.studentId, autoscuolaRole: "STUDENT" },
+        where: { companyId: membership.companyId, userId: studentId, autoscuolaRole: "STUDENT" },
         select: {
           assignedInstructorId: true,
           assignedInstructor: { select: { autonomousMode: true } },
@@ -776,7 +789,7 @@ export async function respondSwapOffer(
         const limits = (svc?.limits ?? {}) as Record<string, unknown>;
         const effective = await resolveEffectiveBookingSettings(
           membership.companyId,
-          payload.studentId,
+          studentId,
           buildCompanyBookingDefaults(limits),
         );
         if (
@@ -792,7 +805,7 @@ export async function respondSwapOffer(
                 : 14;
             bypass = await hasExamPriority(
               membership.companyId,
-              payload.studentId,
+              studentId,
               daysBeforeExam,
             );
           }
@@ -800,7 +813,7 @@ export async function respondSwapOffer(
             // Guide di guida della settimana della guida scambiata, REG-781.
             const usage = await countStudentWeeklyLessons({
               companyId: membership.companyId,
-              studentId: payload.studentId,
+              studentId,
               at: offer.appointment.startsAt,
               excludeAppointmentId: offer.appointmentId,
               includeGroupLessons: weeklyLimitCountsGroupLessons(limits),
@@ -829,7 +842,7 @@ export async function respondSwapOffer(
       const payConfig = await getAutoscuolaPaymentConfig({ companyId: membership.companyId });
       const check = await checkLessonCredits({
         companyId: membership.companyId,
-        studentId: payload.studentId,
+        studentId,
         cost: creditCost(payConfig.lessonCreditUnit, offer.appointment.startsAt, offer.appointment.endsAt),
       });
       if (!check.enough) {
@@ -846,7 +859,7 @@ export async function respondSwapOffer(
       await prisma.autoscuolaSwapResponse.create({
         data: {
           offerId: offer.id,
-          studentId: payload.studentId,
+          studentId,
           status: "declined",
           respondedAt: new Date(),
         },
@@ -869,7 +882,7 @@ export async function respondSwapOffer(
       await tx.autoscuolaSwapResponse.create({
         data: {
           offerId: offer.id,
-          studentId: payload.studentId,
+          studentId,
           status: "accepted",
           respondedAt: new Date(),
         },
@@ -879,7 +892,7 @@ export async function respondSwapOffer(
       const newStudentCase = await tx.autoscuolaCase.findFirst({
         where: {
           companyId: membership.companyId,
-          studentId: payload.studentId,
+          studentId,
           status: { in: ["active", "in_progress", "pending"] },
         },
         select: { id: true },
@@ -890,7 +903,7 @@ export async function respondSwapOffer(
       const updatedAppointment = await tx.autoscuolaAppointment.update({
         where: { id: offer.appointmentId },
         data: {
-          studentId: payload.studentId,
+          studentId,
           caseId: newStudentCase?.id ?? null,
           bookingSource: BOOKING_SOURCE.swap,
         },
@@ -920,7 +933,7 @@ export async function respondSwapOffer(
         const consumed = await consumeLessonCreditIfAvailable({
           prisma: tx as never,
           companyId: membership.companyId,
-          studentId: payload.studentId,
+          studentId,
           cost,
           unit: lessonCreditUnit,
           reason: "swap_consume",
@@ -943,7 +956,7 @@ export async function respondSwapOffer(
     const oldStudentName = offer.appointment.student?.name ?? "Allievo";
     const newStudentName = (
       await prisma.user.findFirst({
-        where: { id: payload.studentId },
+        where: { id: studentId },
         select: { name: true },
       })
     )?.name ?? "Allievo";
@@ -1005,7 +1018,7 @@ export async function respondSwapOffer(
 // ── getMyAcceptedSwaps ──────────────────────────────────────────────────
 
 const getMyAcceptedSwapsSchema = z.object({
-  studentId: z.string().uuid(),
+  studentId: z.string().nullish(),
 });
 
 export async function getMyAcceptedSwaps(
@@ -1014,11 +1027,17 @@ export async function getMyAcceptedSwaps(
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
     const payload = getMyAcceptedSwapsSchema.parse(input);
+    // REG-822: lo scambio è dell'allievo che chiama. L'id arriva dalla
+    // sessione; quello mandato dal client (`payload`) non viene letto.
+    if (!isStudentMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
+    const studentId = membership.userId;
 
     const offers = await prisma.autoscuolaSwapOffer.findMany({
       where: {
         companyId: membership.companyId,
-        requestingStudentId: payload.studentId,
+        requestingStudentId: studentId,
         status: "accepted",
       },
       include: {
@@ -1066,13 +1085,19 @@ export async function getMySwapOffers(
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
     const payload = getMySwapOffersSchema.parse(input);
+    // REG-822: lo scambio è dell'allievo che chiama. L'id arriva dalla
+    // sessione; quello mandato dal client (`payload`) non viene letto.
+    if (!isStudentMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
+    const studentId = membership.userId;
     const now = new Date();
 
     const student = await prisma.companyMember.findFirst({
       where: {
         companyId: membership.companyId,
         autoscuolaRole: "STUDENT",
-        userId: payload.studentId,
+        userId: studentId,
       },
       select: { userId: true },
     });
@@ -1083,7 +1108,7 @@ export async function getMySwapOffers(
     const offers = await prisma.autoscuolaSwapOffer.findMany({
       where: {
         companyId: membership.companyId,
-        requestingStudentId: payload.studentId,
+        requestingStudentId: studentId,
         status: "broadcasted",
         expiresAt: { gt: now },
         appointment: {
@@ -1138,6 +1163,12 @@ export async function cancelSwapOffer(
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
     const payload = cancelSwapOfferSchema.parse(input);
+    // REG-822: lo scambio è dell'allievo che chiama. L'id arriva dalla
+    // sessione; quello mandato dal client (`payload`) non viene letto.
+    if (!isStudentMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
+    const studentId = membership.userId;
 
     const offer = await prisma.autoscuolaSwapOffer.findFirst({
       where: { id: payload.offerId, companyId: membership.companyId },
@@ -1147,7 +1178,7 @@ export async function cancelSwapOffer(
     if (!offer) {
       return { success: false, message: "Richiesta non trovata." };
     }
-    if (offer.requestingStudentId !== payload.studentId) {
+    if (offer.requestingStudentId !== studentId) {
       return { success: false, message: "Non sei il titolare di questa richiesta." };
     }
     if (offer.status !== "broadcasted") {

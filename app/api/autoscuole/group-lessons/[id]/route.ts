@@ -4,6 +4,7 @@ import {
   getGroupLesson,
   updateGroupLesson,
 } from "@/lib/actions/autoscuole.actions";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 export async function GET(
   _request: Request,
@@ -11,7 +12,7 @@ export async function GET(
 ) {
   const { id } = await params;
   const res = await getGroupLesson(id);
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }
 
 export async function PATCH(
@@ -21,7 +22,7 @@ export async function PATCH(
   const { id } = await params;
   const payload = await request.json().catch(() => ({}));
   const res = await updateGroupLesson({ ...payload, groupLessonId: id });
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }
 
 export async function DELETE(
@@ -30,5 +31,5 @@ export async function DELETE(
 ) {
   const { id } = await params;
   const res = await cancelGroupLesson(id);
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

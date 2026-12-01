@@ -11,6 +11,7 @@ import {
   invalidateAutoscuoleCache,
 } from "@/lib/autoscuole/cache";
 import { isInstructor, isOwner } from "@/lib/autoscuole/roles";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 const createExamSchema = z.object({
   studentIds: z.array(z.string().uuid()),
@@ -205,7 +206,7 @@ export async function POST(request: Request) {
 
     // OWNER/admin: use the existing action
     const result = await createExamEvent(payload);
-    return NextResponse.json(result, { status: result.success ? 200 : 400 });
+    return NextResponse.json(result, { status: actionHttpStatus(result) });
   } catch (error) {
     return NextResponse.json(
       { success: false, message: formatError(error) },
@@ -252,16 +253,16 @@ export async function PATCH(request: Request) {
     // aggiunge o toglie un collega), senza si sta spostando l'orario.
     if (body && typeof body === "object" && "coInstructorIds" in body) {
       const result = await updateExamInstructor(updateExamInstructorSchema.parse(body));
-      return NextResponse.json(result, { status: result.success ? 200 : 400 });
+      return NextResponse.json(result, { status: actionHttpStatus(result) });
     }
     // REG-640: senza orario né accompagnatori è la modifica di note/esaminatori.
     if (body && typeof body === "object" && !("startsAt" in body)) {
       const result = await updateExamDetails(updateExamDetailsSchema.parse(body));
-      return NextResponse.json(result, { status: result.success ? 200 : 400 });
+      return NextResponse.json(result, { status: actionHttpStatus(result) });
     }
     const payload = updateExamTimeSchema.parse(body);
     const result = await updateExamTime(payload);
-    return NextResponse.json(result, { status: result.success ? 200 : 400 });
+    return NextResponse.json(result, { status: actionHttpStatus(result) });
   } catch (error) {
     return NextResponse.json(
       { success: false, message: formatError(error) },

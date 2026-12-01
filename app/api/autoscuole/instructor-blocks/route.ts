@@ -3,10 +3,18 @@ import { prisma } from "@/db/prisma";
 import { requireServiceAccess } from "@/lib/service-access";
 import { createInstructorBlock } from "@/lib/actions/autoscuole.actions";
 import { formatError } from "@/lib/utils";
+import { ROLE_FORBIDDEN_MESSAGE, actionHttpStatus, isStaffMember } from "@/lib/autoscuole/access";
 
 export async function GET(request: Request) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    // REG-822: malattie e ferie degli istruttori, col motivo: solo staff.
+    if (!isStaffMember(membership)) {
+      return NextResponse.json(
+        { success: false, message: ROLE_FORBIDDEN_MESSAGE },
+        { status: 403 },
+      );
+    }
     const { searchParams } = new URL(request.url);
     const instructorId = searchParams.get("instructorId");
     const from = searchParams.get("from");
@@ -42,5 +50,5 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const payload = await request.json();
   const res = await createInstructorBlock(payload);
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

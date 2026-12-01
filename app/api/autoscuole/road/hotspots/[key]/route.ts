@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getRoadHotspotDetail } from "@/lib/autoscuole/road/hotspots-service";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 export async function GET(request: Request, { params }: { params: Promise<{ key: string }> }) {
   const { key } = await params;
@@ -11,5 +12,5 @@ export async function GET(request: Request, { params }: { params: Promise<{ key:
     license: q.get("license"),
     kind: q.get("kind"),
   });
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

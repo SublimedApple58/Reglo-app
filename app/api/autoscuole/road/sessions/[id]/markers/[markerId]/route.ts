@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { removeRoadMarker, updateRoadMarker } from "@/lib/autoscuole/road/service";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 /** REG-638: «Annulla» una segnalazione (per id o clientId). */
 export async function DELETE(
@@ -8,7 +9,7 @@ export async function DELETE(
 ) {
   const { id, markerId } = await params;
   const res = await removeRoadMarker(id, markerId);
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }
 
 /** REG-696 + Road novembre R3/R7: modificare una segnalazione (giudizio, tipo, nota, posizione, punto/zona), sempre. */
@@ -19,5 +20,5 @@ export async function PATCH(
   const { id, markerId } = await params;
   const body = await request.json().catch(() => null);
   const res = await updateRoadMarker(id, markerId, body ?? {});
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

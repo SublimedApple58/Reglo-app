@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { checkStudentSlotCancellation } from "@/lib/actions/autoscuole.actions";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 /**
  * GET /api/autoscuole/slot-cancellation-check?studentId=…&startsAt=…
@@ -17,5 +18,5 @@ export async function GET(request: Request) {
   const startsAt = searchParams.get("startsAt") ?? "";
 
   const res = await checkStudentSlotCancellation({ studentId, startsAt });
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

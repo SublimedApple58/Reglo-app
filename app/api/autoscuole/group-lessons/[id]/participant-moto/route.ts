@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { setGroupLessonParticipantMoto } from "@/lib/actions/autoscuole.actions";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 /**
  * REG-636 — change one participant's moto in a moto group lesson (mobile).
@@ -21,5 +22,5 @@ export async function POST(
     swapWithAppointmentId: payload?.swapWithAppointmentId ?? null,
   });
 
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

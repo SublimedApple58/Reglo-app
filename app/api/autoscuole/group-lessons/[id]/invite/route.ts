@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { inviteToGroupLesson } from "@/lib/actions/autoscuole-availability.actions";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 export async function POST(
   request: Request,
@@ -11,5 +12,5 @@ export async function POST(
     groupLessonId: id,
     expiresInHours: payload?.expiresInHours,
   });
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

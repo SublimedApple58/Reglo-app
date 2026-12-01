@@ -1,5 +1,6 @@
 import { getAutoscuolaPaymentsAppointmentsAction } from "@/lib/actions/autoscuole.actions";
 import { withPerfJson } from "@/lib/perf";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 export async function GET(request: Request) {
   return withPerfJson("/api/autoscuole/payments/appointments", async ({ measure }) => {
@@ -27,7 +28,7 @@ export async function GET(request: Request) {
     );
 
     return {
-      status: res.success ? 200 : 400,
+      status: actionHttpStatus(res),
       body: res,
     };
   });

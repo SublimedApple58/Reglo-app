@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { listEligibleGroupLessonInvitees } from "@/lib/actions/autoscuole.actions";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 export async function GET(
   _request: Request,
@@ -7,5 +8,5 @@ export async function GET(
 ) {
   const { id } = await params;
   const res = await listEligibleGroupLessonInvitees(id);
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

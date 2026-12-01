@@ -2,6 +2,7 @@ import { prisma } from "@/db/prisma";
 import { formatError } from "@/lib/utils";
 import { AUTOSCUOLE_CACHE_SEGMENTS, invalidateAutoscuoleCache } from "@/lib/autoscuole/cache";
 import { canSeeAll, roadContext } from "@/lib/autoscuole/road/service";
+import { isStudentMember } from "@/lib/autoscuole/access";
 import {
   EXAM_ROUTE_MAX_WAYPOINTS,
   parseExamRouteInput,
@@ -125,6 +126,8 @@ function routeDTO(r: RouteRow): RoadExamRouteDTO {
 async function loadCtx(write: boolean) {
   const ctx = await roadContext();
   if (!ctx.roadEnabled) return { error: fail("Reglo Road non è attivo.", "ROAD_DISABLED") };
+  // REG-822: i percorsi d'esame li leggono titolare e istruttori, non gli allievi.
+  if (isStudentMember(ctx.membership)) return { error: fail("Non autorizzato.", "FORBIDDEN") };
   if (write && !canSeeAll(ctx)) return { error: fail("Solo il titolare può modificare i percorsi d'esame.", "FORBIDDEN") };
   return { ctx };
 }

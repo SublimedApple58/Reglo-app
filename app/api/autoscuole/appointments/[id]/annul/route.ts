@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { annulAutoscuolaAppointment } from "@/lib/actions/autoscuole.actions";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 /**
  * "Annulla guida" per lo staff dal mobile (REG-587) — stesso percorso del web:
@@ -19,5 +20,5 @@ export async function POST(
     fault: body?.fault,
     lateOutcome: body?.lateOutcome,
   });
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

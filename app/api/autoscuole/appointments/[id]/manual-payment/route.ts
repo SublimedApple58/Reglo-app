@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { setManualPaymentStatus } from "@/lib/actions/autoscuole.actions";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 /**
  * REG-450 — tracciamento pagamento manuale di una guida, per l'app mobile.
@@ -22,5 +23,5 @@ export async function PATCH(
     appointmentId: id,
     status: payload?.status ?? null,
   });
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

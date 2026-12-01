@@ -163,13 +163,6 @@ export async function signUpUser(prevState: unknown, formData: FormData) {
 }
 
 // Get user by the ID
-export async function getUserById(userId: string) {
-  const user = await prisma.user.findFirst({
-    where: { id: userId },
-  });
-  if (!user) throw new Error('User not found');
-  return user;
-}
 
 // Update the user profile
 /** Profilo dell'utente loggato (per la pane "Informazioni aziendali" e simili). */
@@ -372,41 +365,6 @@ export async function getCompanyUsers({
   };
 }
 
-export async function getAllUsers({
-  limit = PAGE_SIZE,
-  page,
-  query = '',
-}: {
-  limit?: number;
-  page: number;
-  query?: string;
-}): Promise<PaginatedUsers<User>> {
-  const queryFilter: Prisma.UserWhereInput =
-    query && query !== 'all'
-      ? {
-          name: {
-            contains: query,
-            mode: 'insensitive',
-          } as Prisma.StringFilter,
-        }
-      : {};
-
-  const data = await prisma.user.findMany({
-    where: {
-      ...queryFilter,
-    },
-    orderBy: { createdAt: 'desc' },
-    take: limit,
-    skip: (page - 1) * limit,
-  });
-
-  const dataCount = await prisma.user.count();
-
-  return {
-    data,
-    totalPages: Math.ceil(dataCount / limit),
-  };
-}
 
 // Delete a user
 export async function deleteUser(id: string) {

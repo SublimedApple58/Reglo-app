@@ -19,6 +19,7 @@ import {
 } from "@/lib/autoscuole/locations";
 import { LICENSE_CATEGORIES, TRANSMISSIONS } from "@/lib/autoscuole/license";
 import { coverPhotoUrl } from "@/lib/autoscuole/location-cover";
+import { ROLE_FORBIDDEN_MESSAGE, isStaffMember } from "@/lib/autoscuole/access";
 
 /**
  * Tipi di patente serviti dal luogo (REG-409). Lista chiusa: il picker mostra
@@ -94,6 +95,9 @@ export async function getAutoscuolaLocations() {
 export async function createAutoscuolaLocation(input: z.infer<typeof createSchema>) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const parsed = createSchema.parse(input);
     const location = await createLocation({
       companyId: membership.companyId,

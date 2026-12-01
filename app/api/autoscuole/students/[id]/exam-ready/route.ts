@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { setStudentExamReady } from "@/lib/actions/autoscuole.actions";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 // PATCH /api/autoscuole/students/:id/exam-ready  { ready: boolean }
 // Toggle "Pronto per l'esame" da mobile (istruttore) — permessi enforced dentro
@@ -14,5 +15,5 @@ export async function PATCH(
     studentId: id,
     ready: Boolean(payload.ready),
   });
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

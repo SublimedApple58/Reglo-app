@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { checkAutoscuolaAppointmentBatch } from "@/lib/actions/autoscuole.actions";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 /**
  * Prova a vuoto della prenotazione multipla per l'app istruttore (REG-615).
@@ -22,5 +23,5 @@ export async function POST(request: Request) {
     extraMotoVehicleIds: payload.extraMotoVehicleIds ?? undefined,
     entries: payload.entries,
   });
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

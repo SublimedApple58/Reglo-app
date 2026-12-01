@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { updateAutoscuolaAppointmentDetails } from "@/lib/actions/autoscuole.actions";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 export async function PATCH(
   request: Request,
@@ -23,5 +24,5 @@ export async function PATCH(
     // REG-753: Road passa una guida moto «birilli» a «strada» prima di partire.
     motoLessonType: payload.motoLessonType,
   });
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

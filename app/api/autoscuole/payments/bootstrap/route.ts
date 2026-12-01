@@ -14,6 +14,7 @@ import { getAutoscuolaStripeConnectStatus } from "@/lib/autoscuole/stripe-connec
 import { prisma } from "@/db/prisma";
 import { withPerfJson } from "@/lib/perf";
 import { requireServiceAccess } from "@/lib/service-access";
+import { ROLE_FORBIDDEN_MESSAGE, isStaffMember } from "@/lib/autoscuole/access";
 
 const PAYMENTS_BOOTSTRAP_TTL_SECONDS = 20;
 
@@ -29,6 +30,14 @@ export async function GET(request: Request) {
     const cursor = searchParams.get("cursor");
 
     const { membership } = await measure("context", () => requireServiceAccess("AUTOSCUOLE"));
+    // REG-822: incassi e pagamenti della scuola non sono per gli allievi.
+    if (!isStaffMember(membership)) {
+      return {
+        status: 403,
+        companyId: membership.companyId,
+        body: { success: false, message: ROLE_FORBIDDEN_MESSAGE },
+      };
+    }
     const companyId = membership.companyId;
     const cacheKey = await measure("cache_key", () =>
       buildAutoscuoleCacheKey({

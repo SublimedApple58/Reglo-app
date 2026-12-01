@@ -4,6 +4,7 @@ import { z } from "zod";
 import { prisma } from "@/db/prisma";
 import { formatError } from "@/lib/utils";
 import { requireServiceAccess } from "@/lib/service-access";
+import { ROLE_FORBIDDEN_MESSAGE, isOwnerMember, isStaffMember } from "@/lib/autoscuole/access";
 
 const updateTemplateSchema = z.object({
   id: z.string().uuid(),
@@ -206,6 +207,9 @@ const ensureDefaults = async (companyId: string) => {
 export async function getAutoscuolaCommunications() {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     await ensureDefaults(membership.companyId);
 
     const [templates, rules] = await Promise.all([
@@ -244,6 +248,9 @@ export async function updateAutoscuolaTemplate(
 ) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isOwnerMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const payload = updateTemplateSchema.parse(input);
 
     const template = await prisma.autoscuolaMessageTemplate.update({
@@ -265,6 +272,9 @@ export async function updateAutoscuolaRule(
 ) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isOwnerMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const payload = updateRuleSchema.parse(input);
 
     const rule = await prisma.autoscuolaMessageRule.update({
@@ -299,6 +309,9 @@ export async function createAutoscuolaRule(
 ) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isOwnerMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const payload = createRuleSchema.parse(input);
 
     const name = (() => {
@@ -344,6 +357,9 @@ export async function createAutoscuolaRule(
 export async function deleteAutoscuolaRule(id: string) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isOwnerMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
 
     const rule = await prisma.autoscuolaMessageRule.findFirst({
       where: { id, companyId: membership.companyId },

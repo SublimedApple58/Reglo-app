@@ -233,6 +233,7 @@ import {
   isMandatoryLessonDuration,
   mandatoryHoursProgress,
 } from "@/lib/autoscuole/mandatory-lessons";
+import { ROLE_FORBIDDEN_MESSAGE, isOwnerMember, isStaffMember } from "@/lib/autoscuole/access";
 
 const createStudentSchema = z.object({
   firstName: z.string().min(1),
@@ -1206,6 +1207,9 @@ async function lessonCreditsGate({
 export async function getAutoscuolaOverview() {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const companyId = membership.companyId;
     const now = new Date();
     const inSevenDays = new Date(now);
@@ -1374,8 +1378,16 @@ export async function getAutoscuolaAgendaBootstrapAction(input: {
   limit?: number | null;
 }, options?: { companyId?: string }) {
   try {
-    const companyId =
-      options?.companyId ?? (await requireServiceAccess("AUTOSCUOLE")).membership.companyId;
+    // REG-822: `options.companyId` arriva solo da codice server già autorizzato
+    // (rotta bootstrap, KPI). Chiamata diretta come server action = solo staff.
+    let companyId = options?.companyId;
+    if (!companyId) {
+      const { membership } = await requireServiceAccess("AUTOSCUOLE");
+      if (!isStaffMember(membership)) {
+        return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+      }
+      companyId = membership.companyId;
+    }
     const from = toValidDate(input.from);
     const to = toValidDate(input.to);
     if (!from || !to || to <= from) {
@@ -1938,6 +1950,9 @@ export async function getInstructorAvailabilityForAgenda(input: {
 }> {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const companyId = membership.companyId;
 
     const fromDate = toValidDate(input.from);
@@ -2066,6 +2081,9 @@ export async function getInstructorAvailabilityForAgenda(input: {
 export async function getAutoscuolaDeadlines() {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const companyId = membership.companyId;
     const now = new Date();
     const soonThreshold = new Date(now);
@@ -2133,8 +2151,13 @@ export async function getAutoscuolaStudents(search?: string) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
     const companyId = membership.companyId;
+    // REG-822: l'app allievo chiama questa rotta solo per ritrovare il proprio
+    // profilo. Un allievo riceve quindi la sua riga e basta (stessa forma),
+    // mai l'elenco della scuola con email, telefoni e numeri di patente.
     const members = await prisma.companyMember.findMany({
-      where: buildStudentSearchWhere(companyId, search),
+      where: isStaffMember(membership)
+        ? buildStudentSearchWhere(companyId, search)
+        : { companyId, autoscuolaRole: "STUDENT" as const, userId: membership.userId },
       include: {
         user: { select: STUDENT_USER_SELECT },
         // Luogo di default (REG-392): mostrato nel dettaglio allievo mobile e
@@ -2419,6 +2442,9 @@ const buildDrivingRegisterData = ({
 export async function getAutoscuolaStudentsWithProgress(search?: string) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const companyId = membership.companyId;
     const members = await prisma.companyMember.findMany({
       where: buildStudentSearchWhere(companyId, search),
@@ -2628,6 +2654,9 @@ export async function sendBroadcastPush(input: {
 }) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isOwnerMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const where: Record<string, unknown> = { companyId: membership.companyId };
     if (input.role) where.autoscuolaRole = input.role;
     const members = await prisma.companyMember.findMany({
@@ -2653,6 +2682,9 @@ export async function sendBroadcastPush(input: {
 export async function clearPushDevices() {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isOwnerMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const userIds = (await prisma.companyMember.findMany({
       where: { companyId: membership.companyId },
       select: { userId: true },
@@ -2669,6 +2701,9 @@ export async function clearPushDevices() {
 export async function sendTestPushToStudent(studentId: string) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isOwnerMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const student = await prisma.companyMember.findFirst({
       where: { companyId: membership.companyId, userId: studentId },
       include: { user: { select: { name: true } } },
@@ -2981,6 +3016,9 @@ export async function getAutoscuolaStudentDrivingRegister(studentId: string) {
 export async function getAutoscuolaStudentLessonCredits(studentId: string) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const companyId = membership.companyId;
 
     const studentMembership = await prisma.companyMember.findFirst({
@@ -3126,6 +3164,9 @@ export async function importAutoscuolaStudents(input: z.infer<typeof importStude
 export async function getAutoscuolaCases() {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const companyId = membership.companyId;
 
     const cases = await prisma.autoscuolaCase.findMany({
@@ -3159,6 +3200,9 @@ export async function getAutoscuolaCases() {
 export async function createAutoscuolaCase(input: z.infer<typeof createCaseSchema>) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const companyId = membership.companyId;
     const payload = createCaseSchema.parse(input);
     const studentMember = await prisma.companyMember.findFirst({
@@ -3590,6 +3634,9 @@ export async function getAutoscuolaLatestStudentAppointmentNote(input: {
 }) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const companyId = membership.companyId;
     const studentId = (input.studentId ?? "").trim();
     if (!studentId) {
@@ -6121,6 +6168,9 @@ export async function rescheduleAutoscuolaAppointment(
 export async function getAutoscuolaPaymentsOverviewAction() {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const data = await getAutoscuolaPaymentsOverview({
       companyId: membership.companyId,
     });
@@ -6137,6 +6187,9 @@ export async function getAutoscuolaPaymentsAppointmentsAction(input?: {
 }) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const data = await getAutoscuolaPaymentsAppointments({
       companyId: membership.companyId,
       limit: input?.limit ?? 100,
@@ -6152,6 +6205,9 @@ export async function getAutoscuolaPaymentsAppointmentsAction(input?: {
 export async function getAutoscuolaPaymentAppointmentLogsAction(appointmentId: string) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const data = await getAutoscuolaPaymentAppointmentLogs({
       companyId: membership.companyId,
       appointmentId,
@@ -6217,6 +6273,9 @@ export async function updateAutoscuolaAppointmentStatus(
 ) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const payload = updateAppointmentStatusSchema.parse(input);
     const nextStatus = normalizeStatus(payload.status);
 
@@ -7516,6 +7575,20 @@ export async function getAutoscuolaInstructors() {
       withInviteCode: isAvailabilityManager(membership),
     });
 
+    // REG-822: all'allievo serve l'elenco solo per scegliere l'istruttore in
+    // prenotazione. Riceve nome e stato, non telefono, impostazioni e conteggi.
+    if (!isStaffMember(membership)) {
+      return {
+        success: true,
+        data: instructors.map((instructor) => ({
+          ...instructor,
+          phone: null,
+          settings: null,
+          _count: { assignedStudents: 0 },
+        })),
+      };
+    }
+
     return { success: true, data: instructors };
   } catch (error) {
     return { success: false, message: formatError(error) };
@@ -7525,6 +7598,9 @@ export async function getAutoscuolaInstructors() {
 export async function getAutoscuolaInstructorsDashboard() {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const companyId = membership.companyId;
     const now = new Date();
     const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -7605,6 +7681,9 @@ export async function createAutoscuolaInstructor(
 ) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isOwnerMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const companyId = membership.companyId;
     const payload = createInstructorSchema.parse(input);
 
@@ -7663,6 +7742,9 @@ export async function createAutoscuolaInstructor(
 export async function getAutoscuolaVehicles() {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const vehicles = await listAutoscuolaVehiclesReadOnly(membership.companyId);
 
     // Flatten pool membership into a plain id list for the client contract.
@@ -7761,6 +7843,9 @@ export async function createAutoscuolaVehicle(
 ) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const companyId = membership.companyId;
     const payload = createVehicleSchema.parse(input);
 
@@ -8183,6 +8268,9 @@ export async function updateAutoscuolaCaseStatus(
 ) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const payload = updateCaseStatusSchema.parse(input);
 
     const updated = await prisma.autoscuolaCase.update({
@@ -8229,6 +8317,9 @@ export async function updateAutoscuolaCaseStatus(
 export async function getVoiceCallbackTasks(status?: "pending" | "done" | "all") {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const companyId = membership.companyId;
     const statusFilter =
       !status || status === "all"
@@ -8290,6 +8381,9 @@ export async function getVoiceCallbackTasks(status?: "pending" | "done" | "all")
 export async function markVoiceCallbackTaskDone(taskId: string) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     await prisma.autoscuolaVoiceCallbackTask.updateMany({
       where: { id: taskId, companyId: membership.companyId },
       data: { status: "done" },
@@ -8305,6 +8399,9 @@ export async function markVoiceCallbackTaskDone(taskId: string) {
 export async function getAutoscuolaInstructorWeeklyAvailabilities() {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false as const, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const availabilities = await prisma.autoscuolaWeeklyAvailability.findMany({
       where: {
         companyId: membership.companyId,
@@ -8532,6 +8629,9 @@ export async function deleteAutoscuolaInstructorWeeklyAvailability(instructorId:
 export async function getAutoscuolaVehicleWeeklyAvailabilities() {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false as const, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const availabilities = await prisma.autoscuolaWeeklyAvailability.findMany({
       where: {
         companyId: membership.companyId,
@@ -8700,6 +8800,9 @@ export async function deleteAutoscuolaVehicleWeeklyAvailability(vehicleId: strin
 export async function getAutoscuolaStudentsList() {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false as const, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const members = await prisma.companyMember.findMany({
       where: { companyId: membership.companyId, role: { not: "admin" } },
       select: { user: { select: { id: true, name: true, email: true } } },
@@ -8732,6 +8835,9 @@ export async function generateTestPaymentReceipt(
 ) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isOwnerMember(membership)) {
+      return { success: false as const, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const payload = generateTestPaymentReceiptSchema.parse(input);
     const companyId = membership.companyId;
 
@@ -8805,7 +8911,10 @@ export async function generateTestPaymentReceipt(
 
 export async function getCompanyInviteCode() {
   try {
-    const { activeCompanyId } = await requireServiceAccess("AUTOSCUOLE");
+    const { activeCompanyId, membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false as const, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const company = await prisma.company.findUnique({
       where: { id: activeCompanyId },
       select: { inviteCode: true },
@@ -9186,6 +9295,9 @@ export async function deleteInstructorBlock(blockId: string) {
 export async function listInstructorSickLeaves(instructorId: string) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false as const, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const twoWeeksAgo = new Date();
     twoWeeksAgo.setDate(twoWeeksAgo.getDate() - 14);
     const blocks = await prisma.autoscuolaInstructorBlock.findMany({
@@ -9230,6 +9342,9 @@ export async function deleteInstructorSickLeave(blockIds: string[]) {
 export async function listInstructorFerie(instructorId: string) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false as const, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const twoWeeksAgo = new Date();
     twoWeeksAgo.setDate(twoWeeksAgo.getDate() - 14);
     const blocks = await prisma.autoscuolaInstructorBlock.findMany({
@@ -12120,6 +12235,9 @@ export async function getGroupLessonsForAgenda(input?: {
 }) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false as const, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const companyId = membership.companyId;
     const from = input?.from ? new Date(input.from) : null;
     const to = input?.to ? new Date(input.to) : null;
@@ -12919,6 +13037,9 @@ export async function updateGroupLesson(
 export async function listEligibleGroupLessonInvitees(groupLessonId: string) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false as const, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const companyId = membership.companyId;
 
     const gl = await prisma.autoscuolaGroupLesson.findFirst({
@@ -13411,6 +13532,9 @@ export async function coverAppointmentWithLessonCredit(input: { appointmentId: s
 export async function getPaymentMode() {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const config = await getAutoscuolaPaymentConfig({
       companyId: membership.companyId,
     });
@@ -13434,6 +13558,9 @@ export async function getPaymentMode() {
 export async function getLateCancellations() {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const companyId = membership.companyId;
 
     const cancellations = await prisma.$queryRaw<
@@ -13718,6 +13845,9 @@ export async function resolveLateCancellation(
 export async function getStudentsCompletedDrivingMinutes() {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const companyId = membership.companyId;
 
     // Get all completed (non-cancelled) appointments for this company

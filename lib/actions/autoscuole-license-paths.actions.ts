@@ -5,6 +5,7 @@ import { z } from "zod";
 import { prisma } from "@/db/prisma";
 import { formatError } from "@/lib/utils";
 import { requireServiceAccess } from "@/lib/service-access";
+import { ROLE_FORBIDDEN_MESSAGE, isStaffMember } from "@/lib/autoscuole/access";
 import { isOwner } from "@/lib/autoscuole/roles";
 import { LICENSE_CATEGORIES, TRANSMISSIONS } from "@/lib/autoscuole/license";
 import { pathNoun } from "@/lib/autoscuole/license-paths";
@@ -49,6 +50,10 @@ export async function getStudentLicensePaths(input: { studentId: string }) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
     const studentId = z.string().uuid().parse(input.studentId);
+    // REG-822: lo staff legge i percorsi di tutti, l'allievo solo i propri.
+    if (!isStaffMember(membership) && studentId !== membership.userId) {
+      return { success: false as const, message: ROLE_FORBIDDEN_MESSAGE };
+    }
 
     const paths = await getStudentPaths(prisma, {
       companyId: membership.companyId,

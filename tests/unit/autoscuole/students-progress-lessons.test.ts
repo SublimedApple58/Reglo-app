@@ -60,7 +60,7 @@ jest.mock("@/lib/utils", () => ({
   cn: () => "",
 }));
 jest.mock("@/lib/service-access", () => ({
-  requireServiceAccess: jest.fn(async () => ({ membership: { companyId: COMPANY } })),
+  requireServiceAccess: jest.fn(async () => ({ membership: { companyId: COMPANY, role: "admin", autoscuolaRole: "OWNER" } })),
 }));
 jest.mock("@/lib/autoscuole/cached-service", () => ({
   getCachedCompanyServiceLimits: jest.fn(async () => ({})),

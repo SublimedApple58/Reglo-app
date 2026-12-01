@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { setExamOutcome } from "@/lib/actions/autoscuole.actions";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 /**
  * Esito esame dall'app istruttore (REG-513, fase mobile).
@@ -32,5 +33,5 @@ export async function POST(
           ? null
           : undefined,
   });
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

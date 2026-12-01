@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { rescheduleAutoscuolaAppointment } from "@/lib/actions/autoscuole.actions";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 const bodySchema = z.object({
   startsAt: z.string().min(1),
@@ -36,5 +37,5 @@ export async function PATCH(
     endsAt: payload.endsAt ?? undefined,
   });
 
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

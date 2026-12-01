@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { setStudentDefaultLocation } from "@/lib/actions/autoscuole.actions";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 // PATCH /api/autoscuole/students/:id/default-location  { locationId: string | null }
 // Imposta (o azzera con null) il luogo di default dell'allievo da mobile
@@ -13,5 +14,5 @@ export async function PATCH(
   const locationId =
     typeof payload.locationId === "string" ? payload.locationId : null;
   const res = await setStudentDefaultLocation({ studentId: id, locationId });
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

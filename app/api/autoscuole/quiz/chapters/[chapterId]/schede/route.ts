@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getChapterSchede } from "@/lib/actions/autoscuole-quiz.actions";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 export async function GET(
   _request: Request,
@@ -7,5 +8,5 @@ export async function GET(
 ) {
   const { chapterId } = await params;
   const res = await getChapterSchede(chapterId);
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

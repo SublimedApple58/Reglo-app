@@ -24,7 +24,7 @@ jest.mock("@/lib/autoscuole/cache", () => ({
 
 jest.mock("@/lib/service-access", () => ({
   requireServiceAccess: jest.fn().mockResolvedValue({
-    membership: { companyId: "company_test" },
+    membership: { companyId: "company_test", role: "admin", autoscuolaRole: "OWNER" },
   }),
 }));
 
@@ -74,10 +74,26 @@ jest.mock("@/db/prisma", () => ({
 }));
 
 import { GET } from "@/app/api/autoscuole/payments/bootstrap/route";
+import { requireServiceAccess } from "@/lib/service-access";
 
 describe("GET /api/autoscuole/payments/bootstrap", () => {
   beforeEach(() => {
     cacheStore.clear();
+  });
+
+  it("rifiuta un allievo con 403 e non legge né la cache né i pagamenti (REG-822)", async () => {
+    (requireServiceAccess as jest.Mock).mockResolvedValueOnce({
+      membership: { companyId: "company_test", role: "member", autoscuolaRole: "STUDENT" },
+    });
+    const response = await GET(
+      new Request("https://reglo.test/api/autoscuole/payments/bootstrap?limit=20"),
+    );
+    const payload = (await response.json()) as { success: boolean; data?: unknown };
+
+    expect(response.status).toBe(403);
+    expect(payload.success).toBe(false);
+    expect(payload.data).toBeUndefined();
+    expect(cacheStore.size).toBe(0);
   });
 
   it("returns bootstrap payload and then serves cache on repeated request", async () => {

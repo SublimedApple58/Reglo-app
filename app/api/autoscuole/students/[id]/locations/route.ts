@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { setStudentLocations } from "@/lib/actions/autoscuole-student-locations.actions";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 // PUT /api/autoscuole/students/:id/locations  { locationIds: string[] }
 // Sostituisce i luoghi dell'allievo da mobile (istruttore/titolare); lista
@@ -20,5 +21,5 @@ export async function PUT(
     );
   }
   const res = await setStudentLocations({ studentId: id, locationIds });
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

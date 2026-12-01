@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getRoadHistory } from "@/lib/autoscuole/road/service";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 export async function GET(request: Request) {
   const q = new URL(request.url).searchParams;
@@ -11,5 +12,5 @@ export async function GET(request: Request) {
     cursor: q.get("cursor"),
     limit: Number(q.get("limit") ?? 30),
   });
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createAutoscuolaAppointmentBatch } from "@/lib/actions/autoscuole.actions";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 export async function POST(request: Request) {
   const payload = await request.json();
@@ -20,5 +21,5 @@ export async function POST(request: Request) {
     // REG-784: ha confermato di prenotare per un allievo senza crediti.
     confirmLessonCredits: payload.confirmLessonCredits === true,
   });
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

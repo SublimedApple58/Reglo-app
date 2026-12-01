@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { checkInstructorAvailability } from "@/lib/actions/autoscuole.actions";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 /**
  * GET /api/autoscuole/instructor-availability
@@ -27,5 +28,5 @@ export async function GET(request: Request) {
     endsAt,
     excludeAppointmentId,
   });
-  return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  return NextResponse.json(res, { status: actionHttpStatus(res) });
 }

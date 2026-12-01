@@ -5,6 +5,7 @@ import { formatError } from "@/lib/utils";
 import { requireServiceAccess } from "@/lib/service-access";
 import { ensureLocationInviteCode } from "@/lib/autoscuole/invite-codes";
 import { getLocationAvailabilityState } from "@/lib/autoscuole/member-locations";
+import { ROLE_FORBIDDEN_MESSAGE, isStaffMember } from "@/lib/autoscuole/access";
 
 // ---------------------------------------------------------------------------
 // Codici di invito per luogo (REG-706)
@@ -25,7 +26,10 @@ export type LocationInviteCode = {
 
 export async function getLocationInviteCodes() {
   try {
-    const { activeCompanyId } = await requireServiceAccess("AUTOSCUOLE");
+    const { activeCompanyId, membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false as const, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const state = await getLocationAvailabilityState(activeCompanyId);
     if (!state.enabled) {
       return { success: true as const, data: { enabled: false, locations: [] as LocationInviteCode[] } };

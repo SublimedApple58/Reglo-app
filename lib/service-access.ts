@@ -1,5 +1,6 @@
 import { getActiveCompanyContext } from "@/lib/company-context";
 import { prisma } from "@/db/prisma";
+import { ROLE_FORBIDDEN_MESSAGE, isStudentMember } from "@/lib/autoscuole/access";
 import {
   affiliateConsorzioId,
   isConsortium,
@@ -33,6 +34,11 @@ export async function requireConsortium() {
   if (!isConsortium(normalizeCompanyServices(context.company.services))) {
     throw new Error("NOT_A_CONSORTIUM");
   }
+  // REG-822: anche un consorzio ha allievi fra i membri. Le action del
+  // consorzio (scuole, prezzi, fatturazione) non sono mai per loro.
+  if (isStudentMember(context.membership)) {
+    throw new Error(ROLE_FORBIDDEN_MESSAGE);
+  }
   return context;
 }
 
@@ -52,6 +58,10 @@ export async function requireConsortium() {
  */
 export async function requireAffiliateSchool() {
   const context = await getActiveCompanyContext();
+  // REG-822: la vista della consorziata è dello staff, mai di un allievo.
+  if (isStudentMember(context.membership)) {
+    throw new Error(ROLE_FORBIDDEN_MESSAGE);
+  }
   const services = normalizeCompanyServices(context.company.services);
   const consorzioCompanyId = affiliateConsorzioId(services);
   if (!consorzioCompanyId) {

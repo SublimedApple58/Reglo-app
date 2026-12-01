@@ -117,6 +117,7 @@ import {
   parseBookingGovernanceFromLimits,
   parseAppBookingActorsByPath,
 } from "@/lib/autoscuole/booking-governance";
+import { ROLE_FORBIDDEN_MESSAGE, isStaffMember } from "@/lib/autoscuole/access";
 
 const DEFAULT_AVAILABILITY_WEEKS = 4;
 const REMINDER_MINUTES = [120, 60, 30, 20, 15] as const;
@@ -1286,6 +1287,21 @@ export async function getAutoscuolaSettings() {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
     const data = await getAutoscuolaSettingsForCompany(membership.companyId);
 
+    // REG-822: l'app allievo legge le impostazioni per sapere cosa mostrare
+    // (scambi, durate, penali). I dati interni dell'autoscuola non le servono.
+    if (!isStaffMember(membership)) {
+      return {
+        success: true,
+        data: {
+          ...data,
+          stripeConnectedAccountId: null,
+          ficVatTypeId: null,
+          ficPaymentMethodId: null,
+          studentWelcomeWhatsappTemplate: null,
+        },
+      };
+    }
+
     return {
       success: true,
       data,
@@ -1340,6 +1356,9 @@ export async function getWhatsAppWelcomeContext() {
 export async function getChannelReachAction() {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false as const, message: ROLE_FORBIDDEN_MESSAGE };
+    }
     const [reach, { isWhatsAppEnabledForCompany }] = await Promise.all([
       getChannelReach(membership.companyId),
       import("@/lib/autoscuole/whatsapp-sender"),

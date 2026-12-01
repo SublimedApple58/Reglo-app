@@ -68,3 +68,7 @@ Add the check here if full gate coverage is required. See [booking-engine.md](bo
 - **Notifications** — push to both students (swap_offer, swap_accepted)
 - **Cache** — invalidates PAYMENTS
 - **Mobile** — `SwapOffersScreen` (peers + "Le tue richieste" sections), home swap marker + revoke via `lesson-detail`, `NotificationOverlay`
+
+## Chi è l'allievo (REG-822, 1/12/2026)
+
+Le action `getSwapOffers`, `respondSwapOffer`, `getMySwapOffers`, `getMyAcceptedSwaps` e `cancelSwapOffer` prendono l'allievo da `membership.userId`. Lo `studentId` che arriva dal client resta nello schema (le app già installate lo mandano) ma non viene letto; chi non è allievo riceve 403. Prima un allievo poteva rispondere o annullare a nome di un altro. Vedi [api-permissions.md](api-permissions.md).

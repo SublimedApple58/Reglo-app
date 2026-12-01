@@ -3,6 +3,7 @@ import { getInstructorAvailabilityForAgenda } from "@/lib/actions/autoscuole.act
 import { isOwner } from "@/lib/autoscuole/roles";
 import { requireServiceAccess } from "@/lib/service-access";
 import { formatError } from "@/lib/utils";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 const YMD = /^\d{4}-\d{2}-\d{2}$/;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -45,7 +46,7 @@ export async function GET(request: Request) {
     }
 
     const res = await getInstructorAvailabilityForAgenda({ from, to });
-    return NextResponse.json(res, { status: res.success ? 200 : 400 });
+    return NextResponse.json(res, { status: actionHttpStatus(res) });
   } catch (error) {
     return NextResponse.json(
       { success: false, message: formatError(error) },
