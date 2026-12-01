@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { formatError } from "@/lib/utils";
+import { actionHttpStatus } from "@/lib/autoscuole/access";
 import {
   getInstructorPublishedWeeks,
   publishInstructorWeek,
@@ -15,7 +16,7 @@ export async function GET(request: Request) {
       to: searchParams.get("to") ?? undefined,
     });
     if (!result.success) {
-      return NextResponse.json({ success: false, message: result.message }, { status: 400 });
+      return NextResponse.json({ success: false, message: result.message }, { status: actionHttpStatus(result) });
     }
     return NextResponse.json({ success: true, data: result.data });
   } catch (error) {
@@ -28,7 +29,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const result = await publishInstructorWeek(body);
     if (!result.success) {
-      return NextResponse.json({ success: false, message: result.message }, { status: 400 });
+      return NextResponse.json({ success: false, message: result.message }, { status: actionHttpStatus(result) });
     }
     return NextResponse.json({ success: true, data: result.data });
   } catch (error) {
@@ -41,7 +42,7 @@ export async function DELETE(request: Request) {
     const body = await request.json();
     const result = await unpublishInstructorWeek(body);
     if (!result.success) {
-      return NextResponse.json({ success: false, message: result.message }, { status: 400 });
+      return NextResponse.json({ success: false, message: result.message }, { status: actionHttpStatus(result) });
     }
     return NextResponse.json({ success: true });
   } catch (error) {

@@ -20,6 +20,10 @@ Le rotte sottili usano `actionHttpStatus(res)` al posto di
 `res.success ? 200 : 400`: un rifiuto per ruolo esce come 403. L'app mobile
 tratta in modo speciale solo il 401.
 
+**Eccezione: le rotte `road/*` restano a 200/400.** La coda di caricamento di
+Road nell'app (`src/road/uploader.ts`) scarta un'operazione rifiutata solo se
+il server risponde 400: con un 403 la ritenterebbe all'infinito.
+
 ## Regole
 
 - **Nuova action o rotta dello staff**: subito dopo `requireServiceAccess`,

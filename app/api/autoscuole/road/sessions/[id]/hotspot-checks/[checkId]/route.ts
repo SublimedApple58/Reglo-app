@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { removeRoadHotspotCheck } from "@/lib/autoscuole/road/service";
-import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 /** REG-677: «Annulla» un ripasso (per id o clientId). */
 export async function DELETE(
@@ -9,5 +8,5 @@ export async function DELETE(
 ) {
   const { id, checkId } = await params;
   const res = await removeRoadHotspotCheck(id, checkId);
-  return NextResponse.json(res, { status: actionHttpStatus(res) });
+  return NextResponse.json(res, { status: res.success ? 200 : 400 });
 }

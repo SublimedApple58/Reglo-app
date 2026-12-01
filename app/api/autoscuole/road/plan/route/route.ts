@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { getRoadPlanRoute } from "@/lib/autoscuole/road/plan-service";
-import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 /**
  * REG-648 + REG-653: la linea suggerita sulle strade vere, chiusa in sede.
@@ -11,5 +10,5 @@ import { actionHttpStatus } from "@/lib/autoscuole/access";
 export async function POST(request: Request) {
   const payload = await request.json().catch(() => ({}));
   const res = await getRoadPlanRoute(payload);
-  return NextResponse.json(res, { status: actionHttpStatus(res) });
+  return NextResponse.json(res, { status: res.success ? 200 : 400 });
 }

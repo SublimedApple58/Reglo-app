@@ -28,6 +28,10 @@ export const isStudentMember = (m: RoleMember): boolean =>
 /**
  * Stato HTTP per le rotte sottili che girano il risultato di una action:
  * 403 quando la action ha rifiutato per ruolo, altrimenti 200/400 come prima.
+ *
+ * NON usarla nelle rotte `road/*`: la coda di caricamento dell'app
+ * (`reglo-mobile/src/road/uploader.ts`) scarta un'operazione solo se il server
+ * risponde 400; con un 403 la ritenterebbe all'infinito.
  */
 export const actionHttpStatus = (res: { success: boolean; message?: string | null }): number =>
   res.success ? 200 : res.message === ROLE_FORBIDDEN_MESSAGE ? 403 : 400;
