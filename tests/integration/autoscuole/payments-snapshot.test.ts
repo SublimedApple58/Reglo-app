@@ -30,6 +30,14 @@ jest.mock("@/lib/autoscuole/push", () => ({
   sendAutoscuolaPushToUsers: jest.fn().mockResolvedValue(undefined),
 }));
 
+// REG-773: prima di avvisare l'allievo, `notifyAutoscuolaUser` chiede al DB se
+// l'autoscuola è in manutenzione (prisma di default, non quello iniettato).
+// Qui nessuna manutenzione: l'avviso parte e si arriva all'errore atteso.
+jest.mock("@/lib/autoscuole/maintenance-gate", () => ({
+  isAudienceSilenced: jest.fn().mockResolvedValue(false),
+  filterUsersReachableDuringMaintenance: jest.fn(async (_companyId: string, userIds: string[]) => userIds),
+}));
+
 import { Prisma } from "@prisma/client";
 import { prepareAppointmentPaymentSnapshot } from "@/lib/autoscuole/payments";
 import { createPrismaMock } from "@/tests/helpers/db";
