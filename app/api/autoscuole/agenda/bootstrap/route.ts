@@ -7,7 +7,7 @@ import {
 } from "@/lib/autoscuole/cache";
 import { getAutoscuolaAgendaBootstrapAction } from "@/lib/actions/autoscuole.actions";
 import { withOfficeNotes } from "@/lib/autoscuole/cancelled-lesson-blocks";
-import { isOwner } from "@/lib/autoscuole/roles";
+import { isOwner, isStudent } from "@/lib/autoscuole/roles";
 import { withPerfJson } from "@/lib/perf";
 import { requireServiceAccess } from "@/lib/service-access";
 
@@ -33,6 +33,15 @@ export async function GET(request: Request) {
         : undefined;
 
     const { membership } = await measure("context", () => requireServiceAccess("AUTOSCUOLE"));
+    // REG-821: l'agenda di tutta la scuola (guide, allievi con email e
+    // telefono) è dello staff. L'app allievo non la chiama mai.
+    if (isStudent(membership.autoscuolaRole)) {
+      return {
+        status: 403,
+        companyId: membership.companyId,
+        body: { success: false, message: "Operazione non consentita." },
+      };
+    }
     const officeNotes =
       searchParams.get("officeNotes") === "1" &&
       (isOwner(membership.autoscuolaRole) || membership.role === "admin");

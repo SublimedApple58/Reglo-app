@@ -255,3 +255,5 @@ manovre, urbano, extraurbano, notturna, autostrada, parcheggio, altro
 - **Communications** — case status notifications, auto-checkin/auto-complete via background job
 - **Booking Engine** — booking creates appointments via slot matcher
 - **Penalties** — late cancellation triggers penalty charge
+
+- **Bootstrap agenda e guide fuori disponibilità solo allo staff (REG-821, 1/12/2026)**: `GET /api/autoscuole/agenda/bootstrap` e `GET /api/autoscuole/appointments/out-of-availability` controllavano solo l'appartenenza all'autoscuola (`requireServiceAccess`), non il ruolo: un allievo autenticato riceveva le guide di tutta la scuola e l'elenco allievi con email e telefono. Ora rispondono 403 a `STUDENT` (anche l'azione `getOutOfAvailabilityAppointments`). Regola: `requireServiceAccess` non basta per una rotta dello staff, serve anche il controllo su `membership.autoscuolaRole`. Test: `tests/integration/api/autoscuole-agenda-bootstrap.test.ts`.

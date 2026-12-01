@@ -6182,6 +6182,10 @@ export async function getOutOfAvailabilityAppointments(
 ) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    // REG-821: mai a un allievo (dati di tutta la scuola).
+    if (isStudent(membership.autoscuolaRole)) {
+      return { success: false as const, message: "Operazione non consentita." };
+    }
     const payload = getOutOfAvailabilitySchema.parse(input ?? {});
     const companyId = membership.companyId;
 
