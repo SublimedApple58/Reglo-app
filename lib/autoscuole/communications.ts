@@ -34,6 +34,7 @@ import {
   bookableLicenseKeysAtSlot,
   type FollowCarRules,
 } from "@/lib/autoscuole/follow-car";
+import { isQualificationCategory, vehicleServesLicense } from "@/lib/autoscuole/license";
 
 type PrismaClientLike = typeof defaultPrisma;
 
@@ -1808,6 +1809,14 @@ export const processEmptySlotNotifications = async ({
       vehicleKeys === null
         ? candidates
         : candidates.filter((c) => {
+            // Qualificazioni (CQC, ADR): il cambio non conta e il mezzo è un
+            // camion o un autobus, mai un veicolo omonimo (REG-768).
+            if (isQualificationCategory(c.licenseCategory)) {
+              return [...vehicleKeys].some((key) => {
+                const [licenseCategory, transmission] = key.split("|");
+                return vehicleServesLicense({ licenseCategory, transmission }, c);
+              });
+            }
             if (!c.licenseCategory || !c.transmission) return true;
             return vehicleKeys.has(licenseKey(c.licenseCategory, c.transmission));
           });

@@ -896,7 +896,7 @@ export function StudentSearchSelect({
                       )}
                     </span>
                     {s.licenseCategory ? (
-                      <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-foreground/70">
+                      <span className="shrink-0 text-[12px] font-medium text-[#929292]">
                         {licenseCategoryShort(s.licenseCategory)}
                       </span>
                     ) : null}

@@ -428,19 +428,32 @@ export function licenseCategoryEligible(
   return false;
 }
 
+/** CQC merci, CQC persone, ADR: qualificazioni, non patenti. */
+export function isQualificationCategory(value: unknown): boolean {
+  return typeof value === "string" && value in QUALIFICATION_BASE_VEHICLES;
+}
+
 /**
  * True when a vehicle's (category, transmission) serves a student's pursued
- * license. Category uses the moto hierarchy (`licenseCategoryEligible`);
- * transmission must still match exactly. Null/absent on either side is treated
- * permissively (no constraint) so incomplete data never blocks a booking; in
- * practice both are always set.
+ * license. Category uses the hierarchies of `licenseCategoryEligible`;
+ * transmission must match exactly — **tranne che per le qualificazioni**
+ * (REG-768). Sulla patente il cambio conta perché l'esame su un automatico dà
+ * una patente limitata; CQC e ADR si aggiungono a una patente che l'allievo ha
+ * già e non hanno un «cambio»: il valore salvato sull'allievo è solo il default
+ * del modulo («manuale») e non deve nascondergli i camion automatici.
+ *
+ * Null/absent on either side is treated permissively (no constraint) so
+ * incomplete data never blocks a booking; in practice both are always set.
  */
 export function vehicleServesLicense(
   vehicle: { licenseCategory?: string | null; transmission?: string | null },
   student: { licenseCategory?: string | null; transmission?: string | null },
 ): boolean {
-  if (!student.licenseCategory || !student.transmission) return true;
-  if (!vehicle.licenseCategory || !vehicle.transmission) return true;
+  if (!student.licenseCategory || !vehicle.licenseCategory) return true;
+  if (isQualificationCategory(student.licenseCategory)) {
+    return licenseCategoryEligible(vehicle.licenseCategory, student.licenseCategory);
+  }
+  if (!student.transmission || !vehicle.transmission) return true;
   if (vehicle.transmission !== student.transmission) return false;
   return licenseCategoryEligible(vehicle.licenseCategory, student.licenseCategory);
 }

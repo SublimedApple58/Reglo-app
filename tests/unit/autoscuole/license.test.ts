@@ -283,3 +283,43 @@ describe("nomi delle due CQC (REG-766)", () => {
     expect(LICENSE_CATEGORY_LABELS.CQCP).toBe("CQC persone (autobus)");
   });
 });
+
+// REG-768: CQC e ADR si aggiungono a una patente che l'allievo ha già. Il
+// cambio salvato sull'allievo è solo il default del modulo e non deve
+// nascondergli un mezzo. In prod (1/12/2026) il consorzio ha 11 allievi CQC
+// merci «automatico» e un C1 manuale che nessuno di loro poteva prenotare.
+describe("vehicleServesLicense: sulle qualificazioni il cambio non conta", () => {
+  const truckAuto = { licenseCategory: "C", transmission: "automatic" };
+  const truckManual = { licenseCategory: "C1", transmission: "manual" };
+  const busAuto = { licenseCategory: "D", transmission: "automatic" };
+
+  it.each(["manual", "automatic"])("CQC merci %s vede camion manuali e automatici", (t) => {
+    const student = { licenseCategory: "CQC", transmission: t };
+    expect(vehicleServesLicense(truckAuto, student)).toBe(true);
+    expect(vehicleServesLicense(truckManual, student)).toBe(true);
+  });
+
+  it("CQC persone e ADR: stesso discorso, ognuna sui suoi mezzi", () => {
+    expect(vehicleServesLicense(busAuto, { licenseCategory: "CQCP", transmission: "manual" })).toBe(true);
+    expect(vehicleServesLicense(truckAuto, { licenseCategory: "ADR", transmission: "manual" })).toBe(true);
+  });
+
+  it("la categoria continua a contare: niente autobus per la CQC merci", () => {
+    expect(vehicleServesLicense(busAuto, { licenseCategory: "CQC", transmission: "automatic" })).toBe(false);
+    expect(vehicleServesLicense(truckAuto, { licenseCategory: "CQCP", transmission: "automatic" })).toBe(false);
+    // Anche senza cambio sull'allievo.
+    expect(vehicleServesLicense(busAuto, { licenseCategory: "CQC", transmission: null })).toBe(false);
+  });
+
+  it("per le patenti il cambio resta vincolante", () => {
+    expect(vehicleServesLicense(truckAuto, { licenseCategory: "C", transmission: "manual" })).toBe(false);
+    expect(vehicleServesLicense(truckAuto, { licenseCategory: "CE", transmission: "manual" })).toBe(false);
+    expect(vehicleServesLicense(truckAuto, { licenseCategory: "C", transmission: "automatic" })).toBe(true);
+    expect(
+      vehicleServesLicense(
+        { licenseCategory: "B", transmission: "automatic" },
+        { licenseCategory: "B", transmission: "manual" },
+      ),
+    ).toBe(false);
+  });
+});

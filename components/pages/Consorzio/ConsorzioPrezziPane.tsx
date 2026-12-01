@@ -437,12 +437,6 @@ export function ConsorzioPrezziPane() {
           guide, anche per le patenti a percorso.
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2.5 py-3">
-          <span
-            className="flex h-[30px] min-w-[54px] shrink-0 items-center justify-center rounded-[9px] px-2.5 text-[12px] font-bold tracking-[0.2px]"
-            style={{ background: "#F0E9FF", border: "1px solid #E2D6FB", color: "#5B3FB0" }}
-          >
-            Esame
-          </span>
           <div className="min-w-[180px] flex-1">
             <div className="text-[15px] font-semibold text-[#222222]">Tariffa esame</div>
             <div className="text-sm font-medium text-[#929292]">
@@ -492,12 +486,9 @@ export function ConsorzioPrezziPane() {
                 data-testid={`tariff-row-${category}`}
                 className="flex flex-wrap items-center gap-x-4 gap-y-2.5 py-3"
               >
-                <span
-                  className="flex h-[30px] min-w-[54px] shrink-0 items-center justify-center rounded-[9px] px-2.5 text-[13px] font-bold"
-                  style={{ background: "#F0F0F0", border: "1px solid #DEDEDE", color: "#111111" }}
-                >
-                  {/* Le due CQC hanno la stessa sigla nel riquadro: le
-                      distingue il titolo accanto («Qualificazione persone»). */}
+                {/* Sigla in testo, senza riquadro (REG-768). Le due CQC hanno
+                    la stessa sigla: le distingue il titolo accanto. */}
+                <span className="w-[46px] shrink-0 text-[15px] font-semibold tabular-nums text-[#222222]">
                   {category === "CQCP" ? "CQC" : category}
                 </span>
                 <div className="min-w-[180px] flex-1">

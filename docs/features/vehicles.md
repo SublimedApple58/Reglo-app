@@ -114,9 +114,12 @@ Second brick of the Vehicles module. Each vehicle serves **one** license categor
 > «CQC persone» dentro le frasi). Il mobile ha lo stesso specchio in
 > `src/utils/license.ts`.
 >
-> ⚠️ `vehicleServesLicense` confronta ancora il cambio anche sulle
-> qualificazioni: un allievo CQC registrato «manuale» non vede i camion
-> automatici. Si sistema dalla scheda allievo; il codice non è cambiato.
+> **Cambio e qualificazioni (REG-768, 2026-12-01).** `vehicleServesLicense`
+> non confronta più il cambio quando l'allievo segue una qualificazione
+> (`isQualificationCategory`: CQC merci, CQC persone, ADR): conta solo il
+> mezzo (camion o autobus). Per le patenti il cambio resta vincolante. Stessa
+> regola nel mobile (`vehicleServesStudent`) e nel filtro dell'avviso «posti
+> liberi domani» (`lib/autoscuole/communications.ts`).
 
 - **Taxonomy**: `lib/autoscuole/license.ts` — `LICENSE_CATEGORIES = ['B','BE','AMQ','B1','C','CE','D','DE','AM','A1','A2','A']`, `TRANSMISSIONS = ['manual','automatic']`, IT labels (BE "auto + rimorchio", C "camion", CE "camion + rimorchio", D "autobus", DE "autobus + rimorchio"), and `vehicleServesLicense(vehicle, student)` (moto hierarchy + trailer hierarchy; null on either side is permissive). Zod enums + all web/mobile pickers derive from this list. New non-moto categories fall in the "Auto" bucket of every Auto/Moto mode split (`isMotoLicenseCategory` is an explicit A-family list).
 - **Data model**:

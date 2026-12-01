@@ -1,6 +1,5 @@
 import {
   matchesPhaseFilter,
-  STUDENT_PHASE_PILL_TONE,
   studentPhaseLabel,
 } from "@/components/pages/Consorzio/student-phase";
 import type { ConsorzioStudentPhase } from "@/lib/actions/consorzio.actions";
@@ -35,10 +34,9 @@ describe("matchesPhaseFilter", () => {
 });
 
 describe("presentazione della fase", () => {
-  it("ogni fase ha un'etichetta e un tono, nessuna riga resta muta", () => {
+  it("ogni fase ha un'etichetta, nessuna riga resta muta", () => {
     for (const phase of ALL_PHASES) {
       expect(studentPhaseLabel(phase)).toBeTruthy();
-      expect(STUDENT_PHASE_PILL_TONE[phase]).toBeTruthy();
     }
   });
 
