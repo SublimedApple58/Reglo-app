@@ -16,6 +16,10 @@ const LOGIN_TIMEOUT_MS = 30_000;
  * l'autoscuola da aprire»: entra nella prima, come farebbe chiunque.
  */
 async function enterSchoolIfAsked(page: Page) {
+  // Con E2E_COMPANY_ID l'autoscuola la sceglie l'header `x-reglo-company-id`
+  // a ogni richiesta: non si tocca il selettore, che salverebbe l'autoscuola
+  // attiva di un account condiviso (docs/STAGING.md).
+  if (process.env.E2E_COMPANY_ID) return;
   const enter = page.getByRole("button", { name: "Entra nell'autoscuola" }).first();
   const asked = await enter
     .waitFor({ state: "visible", timeout: 5_000 })
@@ -118,7 +122,8 @@ test.describe("Autoscuole smoke", () => {
     await enterSchoolIfAsked(page);
 
     await page.goto("/it/user/autoscuole?tab=students");
-    await expect(page.getByTestId("autoscuole-students-page")).toBeVisible({ timeout: 60000 });
+    await expect(page.getByTestId("autoscuole-students-page").first()).toBeVisible({ timeout: 60000 });
+    await expect(page.getByTestId("autoscuole-students-page")).toHaveCount(1, { timeout: 30000 });
 
     // Tab a pillola Pratica visibile con conteggio
     await expect(page.getByRole("tab", { name: /Pratica/ })).toBeVisible({ timeout: 30000 });
@@ -131,7 +136,7 @@ test.describe("Autoscuole smoke", () => {
       await expect(panel).toBeVisible();
       await expect(panel.getByText("Contatti e accesso")).toBeVisible({ timeout: 20000 });
       // Tab Guide del panel
-      await panel.getByText("Guide", { exact: true }).click();
+      await panel.getByRole("tab", { name: "Guide", exact: true }).click();
       await page.keyboard.press("Escape");
       await expect(panel).not.toBeVisible();
     }
@@ -180,7 +185,8 @@ test.describe("Autoscuole smoke", () => {
       await firstDetail.click();
       const panel = page.getByTestId("user-detail-panel");
       await expect(panel).toBeVisible();
-      await expect(panel.getByText("Contatti e accesso")).toBeVisible({ timeout: 20000 });
+      // La scheda utente apre su «Anagrafica» (o «Invito in attesa» per chi non ha ancora accettato).
+      await expect(panel.getByText(/^(Anagrafica|Invito in attesa)$/).first()).toBeVisible({ timeout: 20000 });
       await page.keyboard.press("Escape");
       await expect(panel).not.toBeVisible();
     }
@@ -201,7 +207,8 @@ test.describe("Autoscuole smoke", () => {
 
     // Area personale: overlay + navigazione pane
     await page.goto("/it/user/autoscuole/area-personale");
-    await expect(page.getByTestId("autoscuole-area-personale-page")).toBeVisible({ timeout: 60000 });
+    await expect(page.getByTestId("autoscuole-area-personale-page").first()).toBeVisible({ timeout: 60000 });
+    await expect(page.getByTestId("autoscuole-area-personale-page")).toHaveCount(1, { timeout: 30000 });
     await page.getByRole("button", { name: "Contratto e fattura" }).click();
     // Indipendente dai dati: la sezione Fatture c'è sia vuota che popolata.
     await expect(page.getByRole("heading", { name: "Contratto e fattura" })).toBeVisible();
@@ -209,7 +216,8 @@ test.describe("Autoscuole smoke", () => {
 
     // Centro assistenza (mock): chat con messaggio di benvenuto
     await page.goto("/it/user/autoscuole/assistenza");
-    await expect(page.getByTestId("autoscuole-assistenza-page")).toBeVisible({ timeout: 60000 });
+    await expect(page.getByTestId("autoscuole-assistenza-page").first()).toBeVisible({ timeout: 60000 });
+    await expect(page.getByTestId("autoscuole-assistenza-page")).toHaveCount(1, { timeout: 30000 });
     await expect(page.getByText("Ciao! Qui parli direttamente").first()).toBeVisible();
   });
 
@@ -227,10 +235,12 @@ test.describe("Autoscuole smoke", () => {
     await enterSchoolIfAsked(page);
 
     await page.goto("/it/user/autoscuole/voice");
-    await expect(page.getByTestId("autoscuole-voice-page")).toBeVisible({ timeout: 60000 });
+    await expect(page.getByTestId("autoscuole-voice-page").first()).toBeVisible({ timeout: 60000 });
+    await expect(page.getByTestId("autoscuole-voice-page")).toHaveCount(1, { timeout: 30000 });
 
     // La feature può essere attiva o meno sull'ambiente target
-    const featureOff = page.getByText("Segretaria AI non attiva");
+    // Spenta: la pagina invita ad attivarla («Richiedi attivazione»).
+    const featureOff = page.getByRole("button", { name: "Richiedi attivazione" });
     const callbacks = page.getByText("Chiamate in sospeso");
     await expect(featureOff.or(callbacks).first()).toBeVisible({ timeout: 60000 });
 
