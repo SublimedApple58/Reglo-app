@@ -284,13 +284,13 @@ test.describe("Autoscuole smoke", () => {
     await expect(pane).toBeVisible({ timeout: 60000 });
 
     // Sub-tab Generali (default): motore prenotazioni
-    await expect(pane.getByText("Chi può prenotare dall'app")).toBeVisible();
+    await expect(pane.getByText("Prenotazione degli allievi dall'app")).toBeVisible();
     await expect(pane.getByText("Durata prenotazione allievo")).toBeVisible();
 
     // Sub-tab Limiti
     await pane.getByRole("tab", { name: "Limiti", exact: true }).click();
     await expect(pane.getByText("Stop alle prenotazioni last-minute")).toBeVisible();
-    await expect(pane.getByText("Massimo di guide a settimana")).toBeVisible();
+    await expect(pane.getByText("Limite settimanale", { exact: true })).toBeVisible();
 
     // Sub-tab Guide
     await pane.getByRole("tab", { name: "Guide", exact: true }).click();
@@ -300,7 +300,7 @@ test.describe("Autoscuole smoke", () => {
     // Sub-tab App allievi ("Notifica slot disponibili domani" è migrata nel
     // pane Promemoria e notifiche — verificata più sotto)
     await pane.getByRole("tab", { name: "App allievi", exact: true }).click();
-    await expect(pane.getByText("Mostra note nell'app allievi")).toBeVisible();
+    await expect(pane.getByText("Mostra note e percorsi nell'app allievi")).toBeVisible();
     await expect(pane.getByText("Consenti scelta istruttore")).toBeVisible();
 
     // Sub-tab Crediti e annullamenti (REG-780: niente prezzi, auto-save)
@@ -312,61 +312,8 @@ test.describe("Autoscuole smoke", () => {
     // Tutte le impostazioni sono auto-save: la CTA "Salva configurazione" non esiste più
     await expect(pane.getByRole("button", { name: "Salva configurazione" })).toHaveCount(0);
 
-    // ── Auto-save REALE (regressioni: patch singolo campo rifiutato dal backend) ──
-    const expectNoSaveError = async () => {
-      // le due bocciature note della server action updateAutoscuolaSettings
-      await expect(page.getByText("Nessuna impostazione da aggiornare.")).toHaveCount(0);
-      await expect(page.getByText(/Seleziona la modalità prenotazione istruttore/)).toHaveCount(0);
-      await expect(page.getByText("Impossibile salvare l'impostazione.")).toHaveCount(0);
-    };
-
-    await pane.getByRole("tab", { name: "Generali", exact: true }).click();
-
-    // 1) "Chi può prenotare dall'app": il backend pretende instructorBookingMode
-    //    insieme a instructors/both — il patch deve allegarlo da solo.
-    const actorsTrigger = pane.getByRole("combobox").first();
-    const originalActors = ((await actorsTrigger.textContent()) ?? "").trim();
-    const flipTo = originalActors === "Entrambi" ? "Solo allievi" : "Entrambi";
-    await actorsTrigger.click();
-    await page.getByRole("option", { name: flipTo, exact: true }).click();
-    await page.waitForTimeout(2500);
-    await expectNoSaveError();
-    await actorsTrigger.click();
-    await page.getByRole("option", { name: originalActors, exact: true }).click();
-    await page.waitForTimeout(2500);
-    await expectNoSaveError();
-
-    // 2) "Solo orari tondi" (roundedHoursOnly mancava dal refine dello schema)
-    const roundedSwitch = pane
-      .locator("div")
-      .filter({ hasText: /^Solo orari tondi/ })
-      .filter({ has: page.locator('button[role="switch"]') })
-      .last()
-      .getByRole("switch")
-      .first();
-    await roundedSwitch.click();
-    await page.waitForTimeout(2500);
-    await expectNoSaveError();
-    await roundedSwitch.click();
-    // il gotcha dev: lascia completare la server action prima di chiudere
-    await page.waitForTimeout(4000);
-    await expectNoSaveError();
-
-    // ── "Notifica slot disponibili domani" è migrata in Promemoria e notifiche ──
-    await page.goto("/it/user/autoscuole?tab=settings&pane=reminders");
-    // REG-767: la riga si chiama «Posti liberi per domani», nella sezione Allievi.
-    await expect(page.getByText("Posti liberi per domani").first()).toBeVisible({
-      timeout: 30000,
-    });
-    // flip → auto-save senza errori → restore. Dal REG-767 l'interruttore è il
-    // pulsante dell'app («App: acceso/spento»), non più uno switch.
-    const slotToggle = page.getByTestId("empty-slot-row").getByRole("button", { name: /^App:/ });
-    await slotToggle.click();
-    await page.waitForTimeout(3000);
-    await expectNoSaveError();
-    await slotToggle.click();
-    await page.waitForTimeout(4000);
-    await expectNoSaveError();
+    // La prova di salvataggio (auto-save) sta in impostazioni-autosave.spec.ts:
+    // scrive sulle impostazioni dell'autoscuola, quindi non è uno smoke (REG-820).
   });
 
   test("impostazioni: istruttori lista + hub Gestisci @smoke", async ({ page }) => {
