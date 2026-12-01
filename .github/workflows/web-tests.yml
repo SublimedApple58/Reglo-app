@@ -66,6 +66,9 @@ jobs:
       E2E_BASE_URL: ${{ secrets.E2E_BASE_URL }}
       E2E_USER_EMAIL: ${{ secrets.E2E_USER_EMAIL }}
       E2E_USER_PASSWORD: ${{ secrets.E2E_USER_PASSWORD }}
+      # Il titolare di staging è in due autoscuole: «Autoscuola Reglo» si sceglie
+      # con l'header, mai cambiando quella attiva (docs/STAGING.md).
+      E2E_COMPANY_ID: 655e408a-72f4-4595-839b-9b92b1170d9e
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

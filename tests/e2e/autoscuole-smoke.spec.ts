@@ -6,6 +6,11 @@ const userPassword = process.env.E2E_USER_PASSWORD;
 
 const missingCredentials = !userEmail || !userPassword;
 
+// Quanto si aspetta di uscire dalla pagina di login dopo «Accedi». Con
+// credenziali sbagliate non si esce mai: 30 s bastano a un login vero e non
+// tengono fermo il job (REG-820: erano 90 s × 7 test × 2 tentativi, oltre 20 min).
+const LOGIN_TIMEOUT_MS = 30_000;
+
 /**
  * Un titolare con più autoscuole (su staging) dopo il login atterra su «Scegli
  * l'autoscuola da aprire»: entra nella prima, come farebbe chiunque.
@@ -23,6 +28,10 @@ async function enterSchoolIfAsked(page: Page) {
 }
 
 test.describe("Autoscuole smoke", () => {
+  // In serie: ogni test rifà il login, quindi se il primo non entra gli altri
+  // non possono passare. Così si fermano subito invece di scadere uno a uno.
+  test.describe.configure({ mode: "serial" });
+
   test.skip(
     missingCredentials,
     "E2E_USER_EMAIL/E2E_USER_PASSWORD non configurati per smoke test.",
@@ -79,7 +88,7 @@ test.describe("Autoscuole smoke", () => {
     await emailInput.first().fill(userEmail!);
     await passwordInput.first().fill(userPassword!);
     await page.getByRole("button", { name: /accedi|sign in|login/i }).first().click();
-    await page.waitForURL((url) => !url.pathname.includes("sign-in"), { timeout: 90_000 });
+    await page.waitForURL((url) => !url.pathname.includes("sign-in"), { timeout: LOGIN_TIMEOUT_MS });
     await enterSchoolIfAsked(page);
 
     // Redesign 2026-07: la Dashboard è stata ritirata — la landing è l'Agenda.
@@ -105,7 +114,7 @@ test.describe("Autoscuole smoke", () => {
     await emailInput.first().fill(userEmail!);
     await passwordInput.first().fill(userPassword!);
     await page.getByRole("button", { name: /accedi|sign in|login/i }).first().click();
-    await page.waitForURL((url) => !url.pathname.includes("sign-in"), { timeout: 90_000 });
+    await page.waitForURL((url) => !url.pathname.includes("sign-in"), { timeout: LOGIN_TIMEOUT_MS });
     await enterSchoolIfAsked(page);
 
     await page.goto("/it/user/autoscuole?tab=students");
@@ -146,7 +155,7 @@ test.describe("Autoscuole smoke", () => {
     await emailInput.first().fill(userEmail!);
     await passwordInput.first().fill(userPassword!);
     await page.getByRole("button", { name: /accedi|sign in|login/i }).first().click();
-    await page.waitForURL((url) => !url.pathname.includes("sign-in"), { timeout: 90_000 });
+    await page.waitForURL((url) => !url.pathname.includes("sign-in"), { timeout: LOGIN_TIMEOUT_MS });
     await enterSchoolIfAsked(page);
 
     await page.goto("/it/admin/users");
@@ -187,7 +196,7 @@ test.describe("Autoscuole smoke", () => {
     await emailInput.first().fill(userEmail!);
     await passwordInput.first().fill(userPassword!);
     await page.getByRole("button", { name: /accedi|sign in|login/i }).first().click();
-    await page.waitForURL((url) => !url.pathname.includes("sign-in"), { timeout: 90_000 });
+    await page.waitForURL((url) => !url.pathname.includes("sign-in"), { timeout: LOGIN_TIMEOUT_MS });
     await enterSchoolIfAsked(page);
 
     // Area personale: overlay + navigazione pane
@@ -214,7 +223,7 @@ test.describe("Autoscuole smoke", () => {
     await emailInput.first().fill(userEmail!);
     await passwordInput.first().fill(userPassword!);
     await page.getByRole("button", { name: /accedi|sign in|login/i }).first().click();
-    await page.waitForURL((url) => !url.pathname.includes("sign-in"), { timeout: 90_000 });
+    await page.waitForURL((url) => !url.pathname.includes("sign-in"), { timeout: LOGIN_TIMEOUT_MS });
     await enterSchoolIfAsked(page);
 
     await page.goto("/it/user/autoscuole/voice");
@@ -256,7 +265,7 @@ test.describe("Autoscuole smoke", () => {
     await emailInput.first().fill(userEmail!);
     await passwordInput.first().fill(userPassword!);
     await page.getByRole("button", { name: /accedi|sign in|login/i }).first().click();
-    await page.waitForURL((url) => !url.pathname.includes("sign-in"), { timeout: 90_000 });
+    await page.waitForURL((url) => !url.pathname.includes("sign-in"), { timeout: LOGIN_TIMEOUT_MS });
     await enterSchoolIfAsked(page);
 
     // Il vecchio deep-link pane=students deve atterrare sul pane unificato
@@ -360,7 +369,7 @@ test.describe("Autoscuole smoke", () => {
     await emailInput.first().fill(userEmail!);
     await passwordInput.first().fill(userPassword!);
     await page.getByRole("button", { name: /accedi|sign in|login/i }).first().click();
-    await page.waitForURL((url) => !url.pathname.includes("sign-in"), { timeout: 90_000 });
+    await page.waitForURL((url) => !url.pathname.includes("sign-in"), { timeout: LOGIN_TIMEOUT_MS });
     await enterSchoolIfAsked(page);
 
     await page.goto("/it/user/autoscuole?tab=settings&pane=instructors");
