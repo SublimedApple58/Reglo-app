@@ -10,7 +10,7 @@ on:
 
 jobs:
   smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       E2E_BASE_URL: https://staging.reglo.it
       # Lets the test reach the protection-gated staging deployment.
