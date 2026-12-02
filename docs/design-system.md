@@ -276,8 +276,14 @@ piatta**: primitivi in `components/pages/Autoscuole/student-detail-sheet.tsx`.
 
 Regole: ogni azione è una riga o un `Button` (mai link sottolineati sparsi);
 gli stati sono testo grigio, non pillole; niente colori d'accento (anche
-l'esame prenotato è una card bianca). `Pill` e `inlineLinkClass` restano solo
-nelle schede Guide/Note/Costi, che si allineano quando vengono ridisegnate.
+l'esame prenotato è una card bianca). Dal REG-823 anche l'elenco guide è senza pillole
+(`student-lessons-ui.tsx`: `LessonRow`, `LessonFilters`, `LessonMonth`,
+`LessonSection`, `LessonKeyRow`, `LessonScore`, `Fold`): stato e pagamento sono
+due righe di testo a destra (nero solo ciò che è da incassare), i filtri una
+riga di testo coi contatori, le scelte dentro la guida un elenco con la spunta.
+Capsule da 34px (`lessonCapsuleClass`, o `<Button size="bare">` con
+`!shadow-clay-raise-sm`). `Pill` e `inlineLinkClass` restano solo nella scheda
+Costi del consorzio.
 
 ## 5. Ombre
 

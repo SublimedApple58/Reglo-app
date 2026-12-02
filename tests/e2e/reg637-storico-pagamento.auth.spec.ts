@@ -110,7 +110,8 @@ test("web: riga «chi e quando» sotto l'etichetta + storico", async ({ page }) 
 
   // Persistenza: ricaricando la pagina lo storico viene dal server.
   await openChiara(page);
-  const reloaded = lessonRow(page, "06 ott");
+  const reloaded = lessonRow(page, "10-06");
+  await openRow(reloaded);
   await expect(reloaded.getByTestId("lesson-payment-trail")).toContainText("Segnata da pagare");
   await reloaded.getByTestId("lesson-payment-history-trigger").click();
   const pop = page.getByTestId("lesson-payment-history");

@@ -63,7 +63,7 @@ Il web `EditAppointmentDialog` ora ha gli stessi controlli della "Gestisci guida
 
 ## Modifica dettagli guida dallo storico allievo (2026-07-16)
 Oltre che dal blocco agenda / foglio "Gestisci guida", **tipo guida + valutazione + note** di una guida si modificano ora anche dalla **sezione Allievi → dettaglio → storico guide**, sia web che mobile — stesso canale `updateAutoscuolaAppointmentDetails` (`lessonTypes`/`lessonType`, `rating`, `notes`; si inviano solo i campi cambiati). Permessi: owner tutte le guide, istruttore solo le proprie (guardia BE "Puoi modificare solo le tue guide"), allievo mai (REG-796: «Operazione non consentita» prima di cercare la guida). La valutazione è mostrata/editabile solo su guide **effettuate** (`checked_in`/`completed`/`no_show`); il tipo non compare per esami/guide di gruppo.
-- **Web**: editor inline nel tab **Note** del pannello allievo (`AutoscuoleStudentsPage`, `renderPanelNotes`): chip tipo + stelle + textarea.
+- **Web**: dal REG-823 dentro la guida aperta della tab **Guide** (`AutoscuoleStudentsPage`, `renderPanelLessons`): la nota con «Modifica»/«Salva», e due righe a scelta che salvano subito, «Presenza» (Presente / Assente) e «Tipo di guida» (più voci, l'ultima non si toglie). Prima era un riquadro unico nel tab Note.
 - **Durata nello storico (REG-760, 20/11/2026)**: le righe della scheda allievo (tab Guide e Note) e degli ex allievi mostrano «09:00 – 10:00 · 1 h» con `formatLessonDuration` (`lib/autoscuole/lesson-duration.ts`: «45 min», «1 h», «1 h 30»). La durata viene da `endsAt − startsAt`; `getAutoscuolaStudentDrivingRegister` (`buildDrivingRegisterData`) aggiunge `durationKnown` (false senza `endsAt`, es. esame da fissare) perché `durationMinutes` lì ha un minimo di 30. Gemella mobile: `formatLessonDuration` in `reglo-mobile/src/utils/date.ts`.
 - **Mobile**: la riga dello storico (`StudentNotesDetailScreen`) apre il foglio `manage-lesson-details` (seed minimale su `manageLessonStore`), registrato anche nello stack `notes`. Vedi `reglo-mobile/docs/features/notes.md`.
 
@@ -117,7 +117,7 @@ Fa **sparire** una guida dallo storico allievo e dall'agenda, senza toccare pena
 
 ### Ordine dello storico guide (REG-584, 2026-10-01)
 Lo storico del dettaglio allievo è **cronologico, le guide più recenti in cima**, e l'ordine è lo stesso nei due tab che lo mostrano:
-- **Web** (`AutoscuoleStudentsPage.tsx`): helper condiviso `byMostRecentFirst` usato sia da `renderPanelLessons` (tab "Guide") sia da `renderPanelNotes` (tab "Note"). Il server (`getAutoscuolaStudentDrivingRegister` + `buildDrivingRegisterData`) ordina già per `startsAt desc`: il sort client è esplicito perché il tab "Guide" prima **portava in testa le guide da pagare**, cosa che spezzava la sequenza delle date ed era un doppione del filtro "Da pagare".
+- **Web** (`AutoscuoleStudentsPage.tsx`): helper condiviso `byMostRecentFirst` usato da `renderPanelLessons` (tab "Guide"; fino al REG-823 anche dal tab "Note", ora assorbito). Il server (`getAutoscuolaStudentDrivingRegister` + `buildDrivingRegisterData`) ordina già per `startsAt desc`: il sort client è esplicito perché il tab "Guide" prima **portava in testa le guide da pagare**, cosa che spezzava la sequenza delle date ed era un doppione del filtro "Da pagare".
 - **Mobile**: `StudentNotesDetailScreen` (storico) e `StudentMyNotesScreen` (note dell'allievo) ordinavano già `startsAt desc` — non toccati.
 - Se aggiungi un terzo criterio di ordinamento (priorità, non pagate, ecc.), mettilo in un **filtro**, non nel sort: la lista deve restare leggibile come una sequenza di date.
 
@@ -132,6 +132,17 @@ Lo storico del dettaglio allievo è **cronologico, le guide più recenti in cima
 
 ### Ore istruttore
 `getInstructorDrivingHours`/`getInstructorDrivingHoursRange` contano solo status `completed`/`checked_in`/`no_show`. Quindi: annullo futuro (`cancelled`) e rimozione `keepInHours=false` (`cancelled`) escono dalle ore; rimozione `keepInHours=true` (stato invariato) **resta** nelle ore. Vedi `features/instructor-hours.md`.
+
+## Una sola tab «Guide» nel dettaglio allievo (REG-823, 2026-12-02)
+
+Le tab Guide, Note e Road del drawer allievo sono diventate una (`renderPanelLessons`), anteprima approvata v3:
+
+- **In cima** la card Road compatta (`StudentRoadCard`: mappa piccola, tre numeri, andamento, «Dove sbaglia» in una riga) che si apre sulla mappa grande di tutti i percorsi (clic su un percorso = quella guida in Road), sull'elenco dei punti critici e su «Tutte le guide in Road». Senza guide in Road, un vuoto illustrato. Sotto, il pagellino come livello attuale (`PagellinoCard`), una riga che si apre sulle voci.
+- **Elenco** raggruppato per mese (`groupByMonth`), filtri in una riga di testo (`LessonFilters`), righe `LessonRow`: giorno, orario, istruttore · veicolo · tipo, una terza riga grigia con ciò che c'è dentro (km, errori, pagellino, esito esame, preavviso), miniatura del percorso nel colore della mappa d'insieme, a destra pagamento e stato in testo. «Segna pagata» e «Registra esito» restano anche a riga chiusa.
+- **Guida aperta** (una alla volta): percorso Road (`LessonRoadSection`, il tracciato completo si carica all'apertura), nota, pagellino della guida, Presenza, Tipo di guida, Pagamento con storico (`LessonPaymentTrail`), «Annulla guida» / «Rimuovi dallo storico».
+- Niente pillole: `Pill`, `ExamOutcomePill` e i link sottolineati sono usciti da questi tre elenchi. Le stesse righe nel drawer del consorzio (`ConsorzioStudentDrawer.tsx`) e nella scheda degli ex allievi (`FormerStudents.tsx`).
+- Tolti perché doppioni dell'elenco: «Ultime guide» e la lista sotto la mappa d'insieme. Il contatore «Note (n)» sulla tab non c'è più.
+- Test: `tests/unit/autoscuole/student-lessons-ui.test.ts`; e2e `reg637-storico-pagamento` (riga aperta, `data-date`) e `reg716-road-nav` (`pane=lessons`).
 
 ## Prenotazione multipla anche da web (REG-590, 2026-10-02)
 
