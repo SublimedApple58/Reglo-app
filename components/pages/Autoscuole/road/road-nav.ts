@@ -50,7 +50,7 @@ export function roadViewHref(locale: string, view: RoadView, params?: Record<str
 }
 
 /** Scheda allievo aperta (REG-720), di default sulla tab Road. */
-export function studentHref(locale: string, studentId: string, pane: "road" | "summary" = "road") {
+export function studentHref(locale: string, studentId: string, pane: "lessons" | "summary" = "lessons") {
   return `/${locale}/user/autoscuole?tab=students&student=${encodeURIComponent(studentId)}&pane=${pane}`;
 }
 

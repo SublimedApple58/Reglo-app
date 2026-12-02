@@ -6,7 +6,7 @@ import { NEWS_SEEN_KEYS } from "./news-seen";
  * - tab di sezione nell'URL, con i percorsi d'esame dentro Road;
  * - dal dettaglio guida un solo ritorno («‹ Storico»), che riporta ai filtri;
  * - su/giù tra le guide della lista;
- * - scheda allievo con URL (`?student=&pane=road`) e tab «Road»;
+ * - scheda allievo con URL (`?student=&pane=lessons`) e Road dentro la tab «Guide» (REG-823);
  * - Storico a 390 px: il nome dell'allievo resta visibile.
  * Servono le guide Road della demo (vedi docs/STAGING.md › Reglo Road su staging).
  */
@@ -49,7 +49,7 @@ test("dettaglio: ritorno ai filtri dello Storico e su/giù", async ({ page }) =>
   await expect(page).toHaveURL(/view=history&days=all/);
 });
 
-test("scheda allievo con URL e tab Road", async ({ page }) => {
+test("scheda allievo con URL e Road nella tab Guide", async ({ page }) => {
   await page.goto("/it/user/autoscuole/road?view=history&days=all");
   const row = page.getByTestId("road-history-row").first();
   const has = await row.waitFor({ timeout: 60_000 }).then(() => true, () => false);
@@ -58,17 +58,21 @@ test("scheda allievo con URL e tab Road", async ({ page }) => {
   const student = page.getByTestId("road-detail-student");
   await expect(student).toBeVisible({ timeout: 60_000 });
   await student.click();
-  await expect(page).toHaveURL(/tab=students&student=[^&]+&pane=road/, { timeout: 60_000 });
-  const tab = page.getByTestId("student-road-tab");
-  await expect(tab).toBeVisible({ timeout: 60_000 });
-  await expect(tab).toContainText("Ultime guide", { timeout: 60_000 });
+  // REG-823: Road vive nella tab «Guide» (card in cima + percorso nella guida aperta).
+  await expect(page).toHaveURL(/tab=students&student=[^&]+&pane=lessons/, { timeout: 60_000 });
+  const card = page.getByTestId("student-road-card");
+  await expect(card).toBeVisible({ timeout: 60_000 });
+  await expect(card).toContainText("in Road", { timeout: 60_000 });
+  await page.getByTestId("student-road-toggle").click();
+  await expect(page.getByTestId("student-road-all")).toBeVisible();
 
-  // Dalla scheda al dettaglio e ritorno: «‹ <allievo>» riapre la scheda sulla tab Road.
-  await page.getByTestId("student-road-session").first().click();
+  // Dalla guida aperta al dettaglio e ritorno: «‹ <allievo>» riapre la scheda sulla tab Guide.
+  await page.getByTestId("student-lesson-row").filter({ hasText: " km" }).first().getByTestId("lesson-row-toggle").click();
+  await page.getByTestId("lesson-road-open").click();
   await expect(page).toHaveURL(/from=student/);
   await page.getByTestId("road-back").click();
-  await expect(page).toHaveURL(/pane=road/, { timeout: 60_000 });
-  await expect(page.getByTestId("student-road-tab")).toBeVisible({ timeout: 60_000 });
+  await expect(page).toHaveURL(/pane=lessons/, { timeout: 60_000 });
+  await expect(page.getByTestId("student-road-card")).toBeVisible({ timeout: 60_000 });
 });
 
 test.describe("390 px", () => {

@@ -10,6 +10,7 @@ import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { sectionLabelClass } from "@/components/pages/Autoscuole/student-detail-ui";
 import { setManualPaymentStatus } from "@/lib/actions/autoscuole.actions";
 import { LessonPaymentTrail } from "./LessonPaymentTrail";
+import { LessonFilters, LessonKeyRow, LessonMonth, LessonRow, groupByMonth } from "./student-lessons-ui";
 import {
   assignFormerStudentName,
   getAutoscuolaFormerStudentDetail,
@@ -231,13 +232,17 @@ const TYPE_LABELS: Record<string, string> = {
   parcheggio: "Parcheggio",
 };
 
-function LessonRow({
+function FormerLessonRow({
   lesson,
   saving,
+  open,
+  onToggle,
   onSetPaid,
 }: {
   lesson: FormerStudentLesson;
   saving: boolean;
+  open: boolean;
+  onToggle: () => void;
   onSetPaid: (lesson: FormerStudentLesson, status: "paid" | "unpaid") => void;
 }) {
   const start = new Date(lesson.startsAt);
@@ -249,69 +254,99 @@ function LessonRow({
   const penalty = ["cancelled", "no_show"].includes(lesson.status) && lesson.lateCancellationAction === "charged";
   const paid = lesson.manualPaymentStatus === "paid";
   const type = lesson.isGroup ? "Guida di gruppo" : TYPE_LABELS[lesson.types[0] ?? lesson.type] ?? lesson.type;
+  const kind = penalty ? "Penale annullamento" : type === "Guida" ? null : type;
+  const status = STATUS_LABELS[lesson.status] ?? lesson.status;
+  const canMarkPaid = lesson.unpaid && !automatic;
+  // REG-823: il pagamento a parole, nero solo quando c'è da incassare.
+  const payment = canMarkPaid
+    ? "Da pagare"
+    : lesson.unpaid && automatic
+      ? "Pagamento automatico"
+      : paid
+        ? "Pagata"
+        : lesson.creditApplied
+          ? "Coperta da credito"
+          : null;
+  const capsule = "h-[34px] px-[15px] text-[13.5px] !shadow-clay-raise-sm";
   return (
-    <div data-testid="former-lesson-row" className="flex gap-4 border-b border-[#f2f2f2] py-4">
-      <div className="min-w-[56px] pt-0.5 text-[12px] font-medium text-[#929292]">
-        {start.toLocaleDateString("it-IT", { day: "2-digit", month: "short" })}
-        <span className="block text-[11px] text-[#b0b0b0]">{start.getFullYear()}</span>
-      </div>
-      <div className="min-w-0 flex-1">
-        <div className="mb-1 flex flex-wrap items-center gap-2">
-          <span className="text-sm font-semibold text-foreground">
-            {time(start)} – {time(end)}
-            {minutes > 0 ? (
-              <span className="font-normal text-[#6a6a6a]">
-                {" · "}
-                {formatLessonDuration(minutes)}
-              </span>
-            ) : null}
-          </span>
-          <span className="rounded-[4px] bg-[#f2f2f2] px-2 py-0.5 text-[12px] font-semibold text-[#3f3f3f]">
-            {penalty ? "Penale annullamento" : type}
-          </span>
-        </div>
-        <p className="text-[13px] font-medium text-[#6a6a6a]">
-          {STATUS_LABELS[lesson.status] ?? lesson.status} · {lesson.instructorName || "Istruttore n/d"}
-          {lesson.vehicleName ? ` · ${lesson.vehicleName}` : ""}
-        </p>
-        <LessonPaymentTrail
-          history={lesson.paymentHistory}
-          manualPaymentStatus={lesson.manualPaymentStatus}
-          creditApplied={lesson.creditApplied}
-          lessonLabel={`${start.toLocaleDateString("it-IT", { weekday: "short", day: "numeric", month: "short", year: "numeric" })} · ${time(start)}`}
-        />
-      </div>
-      <div className="flex shrink-0 flex-col items-end gap-1 text-right">
-        {lesson.unpaid && !automatic && (
-          <button
-            type="button"
+    <LessonRow
+      testId="former-lesson-row"
+      startsAt={start}
+      off={["cancelled", "no_show"].includes(lesson.status)}
+      title={
+        <>
+          {time(start)}
+          {minutes > 0 ? (
+            <>
+              {" – "}
+              {time(end)}
+              <span className="font-normal text-[#6a6a6a]"> · {formatLessonDuration(minutes)}</span>
+            </>
+          ) : null}
+        </>
+      }
+      subtitle={[lesson.instructorName || "Istruttore n/d", lesson.vehicleName, kind].filter(Boolean).join(" · ")}
+      statusTop={payment ?? status}
+      statusTopQuiet={!canMarkPaid}
+      statusBottom={payment ? status : null}
+      open={open}
+      onToggle={payment ? onToggle : undefined}
+      action={
+        canMarkPaid ? (
+          <Button
+            variant="outline"
+            size="bare"
+            className={capsule}
             data-testid="former-mark-paid"
-            disabled={saving}
+            loading={saving}
             onClick={() => onSetPaid(lesson, "paid")}
-            className="cursor-pointer rounded-full bg-[#222222] px-3 py-[5px] text-[12px] font-semibold text-white transition-colors hover:bg-black disabled:cursor-default disabled:opacity-50"
           >
-            {saving ? <LoadingDots className="min-h-4" /> : "Segna pagata"}
-          </button>
-        )}
-        {lesson.unpaid && automatic && (
-          <span className="text-[12px] font-medium text-[#929292]">Pagamento automatico</span>
-        )}
-        {paid && (
-          <span className="flex items-center gap-2 text-[12px] font-semibold text-[#1a7f50]">
-            <Check className="size-3.5" strokeWidth={2.4} />
-            Pagata
-            <button
-              type="button"
-              disabled={saving}
-              onClick={() => onSetPaid(lesson, "unpaid")}
-              className="cursor-pointer font-medium text-[#929292] underline-offset-2 hover:text-foreground hover:underline disabled:opacity-50"
-            >
-              annulla
-            </button>
-          </span>
-        )}
-      </div>
-    </div>
+            Segna pagata
+          </Button>
+        ) : null
+      }
+    >
+      {payment
+        ? () => (
+        <>
+          <LessonKeyRow first label="Pagamento" value={payment} strong={canMarkPaid} />
+          <div className="-mt-2 pb-1 empty:hidden">
+            <LessonPaymentTrail
+              history={lesson.paymentHistory}
+              manualPaymentStatus={lesson.manualPaymentStatus}
+              creditApplied={lesson.creditApplied}
+              lessonLabel={`${start.toLocaleDateString("it-IT", { weekday: "short", day: "numeric", month: "short", year: "numeric" })} · ${time(start)}`}
+            />
+          </div>
+          {canMarkPaid || paid ? (
+            <div className="pt-2">
+              {canMarkPaid ? (
+                <Button
+                  size="bare"
+                  className="h-[34px] px-[15px] text-[13.5px]"
+                  loading={saving}
+                  onClick={() => onSetPaid(lesson, "paid")}
+                >
+                  Segna pagata
+                </Button>
+              ) : (
+                <Button
+                  variant="outline"
+                  size="bare"
+                  className={capsule}
+                  data-testid="former-mark-unpaid"
+                  loading={saving}
+                  onClick={() => onSetPaid(lesson, "unpaid")}
+                >
+                  Segna da pagare
+                </Button>
+              )}
+            </div>
+          ) : null}
+        </>
+          )
+        : null}
+    </LessonRow>
   );
 }
 
@@ -419,6 +454,7 @@ export function FormerStudentPanel({
   const [loading, setLoading] = React.useState(false);
   const [filter, setFilter] = React.useState<"unpaid" | "all">("all");
   const [savingId, setSavingId] = React.useState<string | null>(null);
+  const [openLessonId, setOpenLessonId] = React.useState<string | null>(null);
   const [editingName, setEditingName] = React.useState(false);
 
   // onClose/toast cambiano a ogni render del genitore: tenuti in ref, così il
@@ -575,39 +611,34 @@ export function FormerStudentPanel({
 
           {/* Storico guide */}
           <section>
-            <div className="mb-2 flex items-center justify-between">
-              <p className={cn(sectionLabelClass, "mb-0")}>Storico guide</p>
-              <div className="flex gap-1.5">
-                {(
-                  [
-                    { key: "unpaid" as const, label: "Da pagare", count: detail.unpaidCount },
-                    { key: "all" as const, label: "Tutte", count: detail.lessons.length },
-                  ]
-                ).map((f) => (
-                  <button
-                    key={f.key}
-                    type="button"
-                    onClick={() => setFilter(f.key)}
-                    className={cn(
-                      "flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] transition-colors",
-                      filter === f.key
-                        ? "bg-[#222222] font-semibold text-white"
-                        : "border border-[#dddddd] font-medium text-foreground hover:bg-[#f7f7f7]",
-                    )}
-                  >
-                    {f.label}
-                    <span className={cn("tabular-nums", filter === f.key ? "text-white/70" : "text-[#929292]")}>{f.count}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
+            <p className={cn(sectionLabelClass, "mb-3")}>Storico guide</p>
+            <LessonFilters
+              value={filter}
+              onChange={setFilter}
+              options={[
+                { value: "unpaid" as const, label: "Da pagare", count: detail.unpaidCount },
+                { value: "all" as const, label: "Tutte", count: detail.lessons.length },
+              ]}
+            />
             {lessons.length === 0 ? (
               <p className="pt-8 text-center text-[13px] font-medium text-[#929292]">
                 {filter === "unpaid" ? "Nessuna guida da pagare." : "Nessuna guida in archivio."}
               </p>
             ) : (
-              lessons.map((lesson) => (
-                <LessonRow key={lesson.id} lesson={lesson} saving={savingId === lesson.id} onSetPaid={setPaid} />
+              groupByMonth(lessons, (l) => l.startsAt).map((group) => (
+                <React.Fragment key={group.key}>
+                  <LessonMonth>{group.label}</LessonMonth>
+                  {group.rows.map((lesson) => (
+                    <FormerLessonRow
+                      key={lesson.id}
+                      lesson={lesson}
+                      saving={savingId === lesson.id}
+                      open={openLessonId === lesson.id}
+                      onToggle={() => setOpenLessonId((cur) => (cur === lesson.id ? null : lesson.id))}
+                      onSetPaid={setPaid}
+                    />
+                  ))}
+                </React.Fragment>
               ))
             )}
           </section>

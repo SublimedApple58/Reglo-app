@@ -13,14 +13,19 @@ import {
 } from "@/components/pages/Consorzio/student-phase";
 import {
   ExamOutcomePanel,
-  ExamOutcomePill,
   type ExamOutcomeRow,
 } from "@/components/pages/Autoscuole/ExamOutcomePanel";
-import { asExamOutcome } from "@/lib/autoscuole/exam-outcome";
+import { EXAM_OUTCOME_LABELS, asExamOutcome } from "@/lib/autoscuole/exam-outcome";
+import { formatLessonDuration } from "@/lib/autoscuole/lesson-duration";
 import {
-  Pill,
+  LessonMonth,
+  LessonRow,
+  groupByMonth,
+  lessonCapsuleClass,
+  lessonGhostClass,
+} from "@/components/pages/Autoscuole/student-lessons-ui";
+import {
   StudentAvatar,
-  inlineLinkClass,
   sectionLabelClass,
   splitFullName,
 } from "@/components/pages/Autoscuole/student-detail-ui";
@@ -82,22 +87,6 @@ const formatHours = (minutes: number): string => {
   if (minutes === 0) return "0";
   const hours = minutes / 60;
   return Number.isInteger(hours) ? `${hours}h` : `${hours.toFixed(1).replace(".", ",")}h`;
-};
-
-const formatLessonWhen = (iso: string): string => {
-  const date = new Date(iso);
-  const day = date.toLocaleDateString("it-IT", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "Europe/Rome",
-  });
-  const time = date.toLocaleTimeString("it-IT", {
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: "Europe/Rome",
-  });
-  return `${day} · ${time}`;
 };
 
 const formatMoney = (value: number): string =>
@@ -424,7 +413,7 @@ export function ConsorzioStudentDrawer({
         </p>
         <button
           type="button"
-          className={inlineLinkClass}
+          className={cn(lessonGhostClass, "-mr-2.5 text-[#111111]")}
           onClick={() =>
             setLessonsPathChoice(
               filteredPath ? ALL_LESSON_PATHS : thisPath?.id ?? ALL_LESSON_PATHS,
@@ -454,69 +443,68 @@ export function ConsorzioStudentDrawer({
     return (
       <div>
         {banner}
-        {rows.map((row) => (
-          <div
-            key={row.appointmentId}
-            data-testid={`student-lesson-${row.kind}`}
-            className="flex items-center justify-between gap-4 border-b border-[#f2f2f2] py-3.5 last:border-b-0"
-          >
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                {row.kind === "exam" && (
-                  <span
-                    className="inline-flex rounded-[6px] px-[7px] py-[3px] text-[11px] font-bold"
-                    style={{ background: "#F0E9FF", color: "#5B3FB0" }}
-                  >
-                    Esame
-                  </span>
-                )}
-                {row.kind === "exam" && <ExamOutcomePill outcome={row.outcome} />}
-                {row.kind === "exam" &&
-                  !asExamOutcome(row.outcome) &&
-                  new Date(row.startsAt).getTime() <= Date.now() && (
-                    <button
-                      type="button"
-                      className={inlineLinkClass}
-                      onClick={() => setOutcomeExamId(row.appointmentId)}
-                    >
-                      Registra esito
-                    </button>
-                  )}
-                {row.kind === "guide" && row.absence && (
-                  <span
-                    className="inline-flex rounded-[6px] px-[7px] py-[3px] text-[11px] font-bold"
-                    style={{ background: "#FDECEC", color: "#B3494F" }}
-                  >
-                    Assenza
-                  </span>
-                )}
-                <p className="text-sm font-semibold text-foreground">
-                  {formatLessonWhen(row.startsAt)}
-                </p>
-              </div>
-              <p className="mt-0.5 truncate text-[12.5px] font-medium text-[#929292]">
-                {[row.vehicleName, row.instructorName].filter(Boolean).join(" · ") || "—"}
-              </p>
-            </div>
-            <div className="flex shrink-0 items-center gap-3">
-              <span className="text-[13px] font-semibold tabular-nums text-foreground">
-                {row.kind === "exam"
-                  ? formatMoney(row.price)
-                  : row.absence
-                    ? "—"
-                    : formatHours(row.durationMinutes)}
-              </span>
-              {row.kind === "exam" ? (
-                <Pill tone={row.settled ? "green" : "amber"}>
-                  {row.settled ? "Saldato" : "Da saldare"}
-                </Pill>
-              ) : (
-                <Pill tone={row.certified ? "green" : "amber"}>
-                  {row.certified ? "Certificata" : "Da certificare"}
-                </Pill>
-              )}
-            </div>
-          </div>
+        {groupByMonth(rows, (row) => row.startsAt).map((group, index) => (
+          <React.Fragment key={group.key}>
+            <LessonMonth first={index === 0}>{group.label}</LessonMonth>
+            {group.rows.map((row) => {
+              const start = new Date(row.startsAt);
+              const time = (d: Date) =>
+                d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
+              if (row.kind === "exam") {
+                const outcome = asExamOutcome(row.outcome);
+                const canRecord = !outcome && start.getTime() <= Date.now();
+                return (
+                  <LessonRow
+                    key={row.appointmentId}
+                    testId="student-lesson-exam"
+                    startsAt={start}
+                    title={time(start)}
+                    subtitle={["Esame", row.vehicleName, row.instructorName].filter(Boolean).join(" · ")}
+                    meta={outcome ? EXAM_OUTCOME_LABELS[outcome] : null}
+                    statusTop={row.settled ? "Saldato" : "Da saldare"}
+                    statusTopQuiet={row.settled}
+                    statusBottom={formatMoney(row.price)}
+                    action={
+                      canRecord ? (
+                        <button
+                          type="button"
+                          className={lessonCapsuleClass}
+                          onClick={() => setOutcomeExamId(row.appointmentId)}
+                        >
+                          Registra esito
+                        </button>
+                      ) : null
+                    }
+                  />
+                );
+              }
+              const end = new Date(start.getTime() + row.durationMinutes * 60000);
+              return (
+                <LessonRow
+                  key={row.appointmentId}
+                  testId="student-lesson-guide"
+                  startsAt={start}
+                  off={row.absence}
+                  title={
+                    <>
+                      {time(start)}
+                      {row.durationMinutes > 0 ? (
+                        <>
+                          {" – "}
+                          {time(end)}
+                          <span className="font-normal text-[#6a6a6a]"> · {formatLessonDuration(row.durationMinutes)}</span>
+                        </>
+                      ) : null}
+                    </>
+                  }
+                  subtitle={[row.vehicleName, row.instructorName].filter(Boolean).join(" · ") || "—"}
+                  statusTop={row.absence ? "Assenza" : row.certified ? "Certificata" : "Da certificare"}
+                  statusTopQuiet={!row.absence && row.certified}
+                  statusBottom={row.absence ? "—" : formatHours(row.durationMinutes)}
+                />
+              );
+            })}
+          </React.Fragment>
         ))}
       </div>
     );

@@ -395,6 +395,7 @@ export function RouteThumb({
   path,
   parts,
   muted,
+  color,
   width: W = 56,
   height: H = 42,
 }: {
@@ -402,6 +403,8 @@ export function RouteThumb({
   parts?: Array<Array<[number, number]>>;
   path: Array<[number, number]>;
   muted?: boolean;
+  /** REG-823: il colore della guida nella scheda allievo (lo stesso della mappa d'insieme). */
+  color?: string;
   width?: number;
   height?: number;
 }) {
@@ -428,7 +431,7 @@ export function RouteThumb({
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="shrink-0 rounded-xl bg-[#F4F1EA]" aria-hidden>
       {d ? (
-        <path d={d} fill="none" stroke={muted ? "#9a9a9a" : "#111111"} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={d} fill="none" stroke={muted ? "#9a9a9a" : color ?? "#111111"} strokeWidth={color ? 2.4 : 2.2} strokeLinecap="round" strokeLinejoin="round" />
       ) : (
         <path d="M14 30c6-12 14 2 20-8s8-6 8-6" fill="none" stroke="#c9c2b3" strokeWidth={2.2} strokeDasharray="3 4" strokeLinecap="round" />
       )}

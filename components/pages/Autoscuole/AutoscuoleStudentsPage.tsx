@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowDownAZ, Ban, Camera, ChevronDown, ChevronLeft, ChevronRight, KeyRound, Lock, LockOpen, MapPin, Ticket, UserPlus, UserRoundPlus, Users, X } from "lucide-react";
+import { ArrowDownAZ, Ban, Camera, Check, ChevronDown, ChevronLeft, ChevronRight, KeyRound, Lock, LockOpen, MapPin, Ticket, UserPlus, UserRoundPlus, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { SELECTABLE_CARD, SELECTABLE_CARD_OFF, SELECTABLE_CARD_ON } from "@/components/ui/proto-styles";
@@ -110,10 +110,9 @@ import { useUserPhotoUrl, invalidateUserPhoto } from "@/components/ui/user-photo
 import { ChangeStudentPhaseDialog } from "@/components/pages/Autoscuole/dialogs/ChangeStudentPhaseDialog";
 import {
   ExamOutcomePanel,
-  ExamOutcomePill,
   type ExamOutcomeRow,
 } from "@/components/pages/Autoscuole/ExamOutcomePanel";
-import { asExamOutcome, canRecordExamOutcome } from "@/lib/autoscuole/exam-outcome";
+import { EXAM_OUTCOME_LABELS, asExamOutcome, canRecordExamOutcome } from "@/lib/autoscuole/exam-outcome";
 import { EditStudentLicenseDialog } from "@/components/pages/Autoscuole/dialogs/EditStudentLicenseDialog";
 import { StartNewLicensePathDialog } from "@/components/pages/Autoscuole/dialogs/StartNewLicensePathDialog";
 import {
@@ -180,7 +179,21 @@ import { formatLessonDuration } from "@/lib/autoscuole/lesson-duration";
 import { useAtomValue as useAtomValueRoad } from "jotai";
 import { companyAtom as companyAtomRoad } from "@/atoms/company.store";
 import { isRoadEnabled } from "@/lib/services";
-import { StudentRoadLine, StudentRoadTab, useStudentRoad } from "./road/StudentRoad";
+import { LessonRoadSection, StudentRoadCard, useStudentRoad } from "./road/StudentRoad";
+import { RouteThumb } from "./road/RoadExamRoutesSection";
+import { km as roadKm } from "./road/road-ui";
+import {
+  Fold,
+  FoldChevron,
+  LessonFilters,
+  LessonKeyRow,
+  LessonMonth,
+  LessonRow,
+  LessonScore,
+  LessonSection,
+  groupByMonth,
+  lessonGhostClass,
+} from "./student-lessons-ui";
 import { formatCreditDelta, formatCredits, type LessonCreditUnit } from "@/lib/autoscuole/lesson-credit-unit";
 import { lessonMinutes, parseHoursInput } from "@/lib/autoscuole/weekly-limit";
 import { usePathname as useRoadPathname, useRouter as useRoadRouter, useSearchParams as useRoadSearchParams } from "next/navigation";
@@ -192,7 +205,6 @@ import {
   Pill,
   StudentAvatar,
   avatarColor,
-  inlineLinkClass,
   initialsOf,
   sectionLabelClass,
   type PillTone,
@@ -298,12 +310,10 @@ type ExtendedSummary = {
 };
 
 /**
- * Media del pagellino su TUTTE le guide dell'allievo, in cima al tab Note.
- * È il riassunto della lista che sta sotto: stessa tab, stessi dati, nessuna
- * chiamata in più (i punteggi arrivano col registro guide).
- *
- * Barre e non stelline: una media come 4,2 con le stelline si potrebbe
- * disegnare solo con mezze stelle finte.
+ * Il pagellino come LIVELLO dell'allievo (Road novembre R2): per ogni voce
+ * l'ultimo voto dato, con la data. REG-823: una riga in cima alla tab «Guide»
+ * (media e voce da allenare) che si apre sulle voci, barre nere; quelle mai
+ * valutate restano in fondo, in grigio.
  */
 const LEVEL_MONTHS = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
 /** «oggi», «ieri», «3 nov» (+ anno se non è quest'anno). */
@@ -318,17 +328,16 @@ function levelDate(iso: string | null) {
   return `${d.getDate()} ${LEVEL_MONTHS[d.getMonth()]}${d.getFullYear() !== now.getFullYear() ? ` ${d.getFullYear()}` : ""}`;
 }
 
-/**
- * Road novembre R2 (Tiziano 10/11/2026): il pagellino come LIVELLO — per ogni
- * voce l'ultimo voto dato, con la data; al posto della media su tutte le guide.
- * Le voci del pagellino mai valutate restano in fondo, in grigio.
- */
-function EvaluationLevels({
+function PagellinoCard({
   levels,
   sheetItems,
+  open,
+  onToggle,
 }: {
   levels: StudentEvaluationLevels;
   sheetItems: ReadonlyArray<{ id: string; label: string; scaleMax: number }>;
+  open: boolean;
+  onToggle: () => void;
 }) {
   const fmt = (n: number) => n.toFixed(1).replace(".", ",");
   const rated = new Set(levels.items.map((i) => i.itemId));
@@ -337,142 +346,82 @@ function EvaluationLevels({
     ...levels.items.map((item) => ({ key: item.itemId, label: item.label, archived: item.archived, item })),
     ...never.map((i) => ({ key: i.id, label: i.label, archived: false, item: null })),
   ];
+  const counted = sheetItems.length
+    ? `${levels.items.filter((i) => !i.archived).length} voci su ${sheetItems.length} valutate`
+    : `${levels.items.length} voci valutate`;
   return (
-    <div className="mb-6">
-      <p className={sectionLabelClass}>Pagellino · livello attuale (l&apos;ultimo voto di ogni voce)</p>
-      <div className="rounded-[14px] border border-[#ececec] bg-white px-4 pb-3 pt-3.5">
-        <div className="mb-3 flex items-baseline justify-between gap-3">
-          <span className="text-[20px] font-bold leading-none tracking-[-0.4px] text-[#111111]">
-            {levels.average != null ? (
-              <>
-                {fmt(levels.average)}
-                <span className="text-[13px] font-semibold text-[#929292]">/{levels.scaleMax}</span>
-              </>
-            ) : (
-              <span className="text-[13px] font-semibold text-[#929292]">Scale diverse: livello per voce</span>
-            )}
-          </span>
-          <span className="text-[11.5px] font-semibold text-[#929292]">
-            {sheetItems.length
-              ? `${levels.items.filter((i) => !i.archived).length} voci su ${sheetItems.length} valutate`
-              : `${levels.items.length} voci valutate`}
-          </span>
-        </div>
-        {rows.map((row, i) => (
-          <div key={row.key} className={cn("flex items-center gap-3 py-[7px]", i > 0 && "border-t border-[#f6f6f8]")}>
-            <span
-              className={cn(
-                "w-[168px] shrink-0 text-[12.5px] font-medium",
-                row.item ? "text-[#111111]" : "text-[#a3a3ad]",
-              )}
-            >
-              {row.label}
-              {row.archived ? <span className="font-normal text-[#a3a3ad]"> (non più in uso)</span> : null}
-            </span>
-            <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#f2f2f4]">
-              {row.item ? (
-                <span
-                  className="block h-full rounded-full bg-[#facc15]"
-                  style={{ width: `${(row.item.score / row.item.scaleMax) * 100}%` }}
-                />
-              ) : null}
-            </span>
-            <span className="w-[34px] text-right text-[12.5px] font-bold text-[#111111]">
-              {row.item ? `${row.item.score}/${row.item.scaleMax}` : "—"}
-            </span>
-            <span className="w-[78px] text-right text-[11.5px] font-medium text-[#929292]">
-              {row.item ? levelDate(row.item.lastAt) : "mai valutata"}
-            </span>
-          </div>
-        ))}
-        {levels.weakest ? (
-          <p className="mt-2.5 border-t border-[#f6f6f8] pt-2 text-[11.5px] font-medium text-[#929292]">
-            Da allenare: <span className="font-semibold text-[#111111]">{levels.weakest.label}</span> (
-            {levels.weakest.score}/{levels.weakest.scaleMax})
-          </p>
-        ) : null}
-      </div>
-    </div>
-  );
-}
-
-/**
- * Pagellino di una guida nello storico (REG-443): chip riassuntiva che espande
- * l'elenco completo delle voci in sola lettura. Le guide precedenti alla
- * feature non hanno punteggi → non mostra nulla, lo storico resta com'era.
- */
-function EvaluationRecap({
-  lessonId,
-  rows,
-  open,
-  onToggle,
-}: {
-  lessonId: string;
-  rows?: Array<{
-    itemId: string;
-    label: string;
-    scaleMax: number;
-    score: number | null;
-    notApplicable?: boolean;
-  }>;
-  open: boolean;
-  onToggle: (lessonId: string) => void;
-}) {
-  const list = rows ?? [];
-  const summary = evaluationSummary(list);
-  if (!summary) return null;
-  const label = evaluationSummaryLabel(summary);
-  return (
-    <div className="mb-2">
+    <section className="mt-3 rounded-[20px] bg-[#f7f7f7]" data-testid="student-pagellino">
       <button
         type="button"
-        onClick={() => onToggle(lessonId)}
+        onClick={onToggle}
         aria-expanded={open}
-        className="flex cursor-pointer items-center gap-1.5 rounded-full border border-[#ececec] bg-[#fbfbfc] px-2.5 py-1 text-[12px] font-semibold text-[#6a6a6a] transition-colors hover:border-[#dcdcdc] hover:text-foreground"
+        data-testid="student-pagellino-toggle"
+        className="grid w-full cursor-pointer grid-cols-[36px_minmax(0,1fr)_auto_18px] items-center gap-3 px-4 py-3 text-left"
       >
-        <span className="text-yellow-400">★</span>
-        Pagellino
-        <span className="font-medium text-[#929292]">{label}</span>
-        <ChevronDown className={cn("size-3.5 transition-transform", open && "rotate-180")} strokeWidth={2.2} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/menu/feedback-mid.png" alt="" className="size-9 object-contain" />
+        <span className="min-w-0">
+          <b className="block text-[16px] font-semibold text-[#111111]">Pagellino</b>
+          <span className="mt-px block truncate text-[13px] text-[#6a6a6a]">
+            {levels.weakest
+              ? `Da allenare: ${levels.weakest.label}`
+              : levels.average == null
+                ? "Scale diverse: livello per voce"
+                : counted}
+          </span>
+        </span>
+        {levels.average != null ? (
+          <span className="text-[20px] font-semibold tracking-[-0.6px] tabular-nums text-[#111111]">
+            {fmt(levels.average)}
+            <small className="ml-0.5 text-[13px] font-medium tracking-normal text-[#6a6a6a]">/{levels.scaleMax}</small>
+          </span>
+        ) : (
+          <span />
+        )}
+        <FoldChevron open={open} />
       </button>
-      {open && (
-        <div className="mt-1.5 rounded-[10px] border border-[#ececec] bg-white px-3">
-          {list.map((row, i) => (
+      <Fold open={open}>
+        <div className="grid grid-cols-2 gap-x-7 px-[18px] pb-3 tabular-nums">
+          {rows.map((row) => (
             <div
-              key={row.itemId}
-              className={cn(
-                "flex items-center justify-between gap-3 py-2",
-                i > 0 && "border-t border-[#f4f4f6]",
-              )}
+              key={row.key}
+              className="grid grid-cols-[minmax(0,1fr)_auto_30px] items-center gap-x-2 gap-y-1.5 py-[9px]"
+              data-testid="student-pagellino-row"
             >
               <span
-                className={cn(
-                  "text-[12.5px] font-medium",
-                  row.notApplicable ? "text-[#a3a3ad]" : "text-foreground",
-                )}
+                className={cn("truncate text-[13.5px] font-medium", row.item ? "text-[#111111]" : "text-[#a8a8a8]")}
+                title={row.archived ? `${row.label} (non più in uso)` : undefined}
               >
                 {row.label}
+                {row.archived ? <span className="font-normal text-[#a8a8a8]"> (non più in uso)</span> : null}
               </span>
-              {/* Voce esclusa da questa guida: si mostra lo stesso, così si
-                  distingue "non si applicava" da "dimenticata". */}
-              {row.notApplicable || row.score == null ? (
-                <span className="shrink-0 text-[11.5px] font-medium text-[#a3a3ad]">
-                  — non valutabile
-                </span>
-              ) : (
-                <span className="flex shrink-0 items-center gap-0.5 text-[11px]">
-                  {Array.from({ length: row.scaleMax }, (_, j) => (
-                    <span key={j} className={j < row.score! ? "text-yellow-400" : "text-gray-200"}>
-                      ★
-                    </span>
-                  ))}
-                </span>
-              )}
+              <span className="text-[12px] text-[#929292]">
+                {row.item ? levelDate(row.item.lastAt) : "mai valutata"}
+              </span>
+              <span
+                className={cn(
+                  "text-right text-[13.5px]",
+                  row.item ? "font-semibold text-[#111111]" : "font-medium text-[#a8a8a8]",
+                )}
+              >
+                {row.item ? `${row.item.score}/${row.item.scaleMax}` : "—"}
+              </span>
+              <span className="col-span-3 h-[5px] overflow-hidden rounded-full bg-[#e6e6e6]">
+                {row.item ? (
+                  <span
+                    className="block h-full rounded-full bg-[#1e1e1e]"
+                    style={{ width: `${(row.item.score / row.item.scaleMax) * 100}%` }}
+                  />
+                ) : null}
+              </span>
             </div>
           ))}
+          {levels.weakest && levels.average != null ? (
+            <p className="col-span-2 pt-1 text-[12px] text-[#929292]">{counted}</p>
+          ) : null}
         </div>
-      )}
-    </div>
+      </Fold>
+    </section>
   );
 }
 
@@ -836,9 +785,6 @@ function daysReadyLabel(examReadyAt?: string | null): string | null {
 const listButtonClass =
   "cursor-pointer select-none whitespace-nowrap rounded-[8px] border border-[#dddddd] bg-white px-3.5 py-[7px] text-[13px] font-medium text-[#222222] transition-colors hover:border-[#cdcdcd] hover:bg-[#f2f2f2] disabled:cursor-default disabled:opacity-50";
 
-const redLinkClass =
-  "cursor-pointer text-[12px] font-medium text-[#dc2626] hover:underline disabled:cursor-default disabled:opacity-50";
-
 /**
  * Storico guide: sempre cronologico, le più recenti in cima (REG-584).
  * Vale sia per il tab "Guide" sia per il tab "Note": sono due viste dello
@@ -997,12 +943,12 @@ function TablePager({
 /** "ex" = ex allievi (REG-629): non è una fase, ma vive accanto alle fasi. */
 type PhaseTab = "attesa" | "teoria" | "pratica" | "patentati" | "ex";
 /** Tab del drawer allievo. "quiz" = REG-445. */
-/** REG-716: link della tab «Note» in nero (accanto a Road niente blu). */
-const noteLinkClass =
-  "cursor-pointer text-[13px] font-semibold text-[#111111] underline decoration-[#c8c8c8] underline-offset-[3px] transition-colors hover:decoration-[#111111] disabled:opacity-60";
-
-type DrawerTab = "summary" | "quiz" | "lessons" | "notes" | "road";
-const DRAWER_TABS: DrawerTab[] = ["summary", "quiz", "lessons", "notes", "road"];
+/** REG-823: Note e Road non sono più tab, vivono dentro «Guide». */
+type DrawerTab = "summary" | "quiz" | "lessons";
+const DRAWER_TABS: DrawerTab[] = ["summary", "quiz", "lessons"];
+/** I link vecchi (`pane=notes`, `pane=road`) aprono la tab che li ha assorbiti. */
+const drawerTabFromUrl = (pane: string | null): DrawerTab | undefined =>
+  pane === "notes" || pane === "road" ? "lessons" : DRAWER_TABS.find((t) => t === pane);
 type PraticaSubTab = "lista" | "cancellazioni";
 
 const PHASE_SUBTITLES: Record<PhaseTab, string> = {
@@ -1205,12 +1151,12 @@ export function AutoscuoleStudentsPage({
 
   // Panel tabs
   const [drawerTab, setDrawerTab] = React.useState<DrawerTab>("summary");
-  // REG-638 / REG-720: Road nella scheda allievo (tab «Road» + riga in «Note»).
+  // REG-823: Road nella scheda allievo vive dentro la tab «Guide».
   const companyForRoad = useAtomValueRoad(companyAtomRoad);
   const roadEnabled = isRoadEnabled(companyForRoad?.services ?? null);
   const studentRoad = useStudentRoad(
     selectedStudentId,
-    roadEnabled && !affiliate && (drawerTab === "notes" || drawerTab === "road"),
+    roadEnabled && !affiliate && drawerTab === "lessons",
   );
   // Situazione quiz (REG-445): caricata pigramente all'apertura del tab "Quiz",
   // così il dettaglio di un allievo in PRATICA non paga una query che non guarda.
@@ -1244,10 +1190,19 @@ export function AutoscuoleStudentsPage({
   // valutazione e note insieme.
   const [editingNoteId, setEditingNoteId] = React.useState<string | null>(null);
   const [noteDraft, setNoteDraft] = React.useState("");
-  const [typesDraft, setTypesDraft] = React.useState<string[]>([]);
   // Pagellino (REG-443): riga dello storico espansa per consultare tutte le
   // voci. Una sola alla volta, come il resto della lista.
-  const [openEvalLessonId, setOpenEvalLessonId] = React.useState<string | null>(null);
+  // REG-823: una sola guida aperta alla volta (una sola mappa viva).
+  const [openLessonId, setOpenLessonId] = React.useState<string | null>(null);
+  const [pagellinoOpen, setPagellinoOpen] = React.useState(false);
+  /** La scelta aperta dentro la guida: presenza o tipo. */
+  const [lessonChoice, setLessonChoice] = React.useState<{ id: string; kind: "outcome" | "types" } | null>(null);
+  React.useEffect(() => {
+    setOpenLessonId(null);
+    setPagellinoOpen(false);
+    setLessonChoice(null);
+    setEditingNoteId(null);
+  }, [selectedStudentId]);
   // Esame di cui si sta registrando l'esito: la modalina è la stessa dell'agenda.
   const [outcomeLessonId, setOutcomeLessonId] = React.useState<string | null>(null);
   /**
@@ -1265,7 +1220,6 @@ export function AutoscuoleStudentsPage({
       new Date(l.startsAt).getTime() > new Date(latest.startsAt).getTime() ? l : latest,
     ).id;
   }, [register]);
-  const [esitoDraft, setEsitoDraft] = React.useState<Outcome>(null);
   const [noteSaving, setNoteSaving] = React.useState<string | null>(null);
 
   // Quiz seats context (banner + AWAITING grant button)
@@ -1692,12 +1646,6 @@ export function AutoscuoleStudentsPage({
   // REG-802: disponibilità dell'allievo aperto (sezione in sola lettura).
   const staffAvailability = useStudentAvailabilityForStaff(selectedStudentId);
 
-  // Tab Road: l'istruttore di ogni guida, per l'elenco sotto «Tutti i percorsi».
-  const instructorByLesson = React.useMemo(
-    () => new Map((register?.lessons ?? []).map((l) => [l.id, l.instructorName])),
-    [register],
-  );
-
   const loadRegister = React.useCallback(
     async (studentId: string) => {
       const requestId = registerRequestRef.current + 1;
@@ -1818,82 +1766,71 @@ export function AutoscuoleStudentsPage({
     rating?: number | null;
     status?: string | null;
   };
+  const patchLesson = (lessonId: string, patch: Partial<LessonEntry>) =>
+    setRegister((prev) =>
+      prev
+        ? { ...prev, lessons: prev.lessons.map((l) => (l.id === lessonId ? { ...l, ...patch } : l)) }
+        : prev,
+    );
   const startEditNote = (lesson: EditableLesson) => {
     setNoteDraft(lesson.notes ?? "");
-    setTypesDraft(lessonInitialTypes(lesson));
-    setEsitoDraft(outcomeFromStatus(lesson.status));
     setEditingNoteId(lesson.id);
   };
-  const toggleTypeDraft = (t: string) =>
-    setTypesDraft((prev) => (prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]));
+  /** La nota della guida (REG-823: tipo e presenza hanno la loro riga e si salvano da sé). */
   const saveNote = async (lesson: EditableLesson) => {
     if (noteSaving) return;
-    const currentOutcome = outcomeFromStatus(lesson.status);
-    const esitoChanged = esitoDraft !== currentOutcome;
-
-    const payload: Parameters<typeof updateAutoscuolaAppointmentDetails>[0] = { appointmentId: lesson.id };
-    const initialTypes = lessonInitialTypes(lesson);
-    const typesChanged =
-      JSON.stringify([...typesDraft].sort()) !== JSON.stringify([...initialTypes].sort());
-    if (typesDraft.length && typesChanged) {
-      payload.lessonTypes = typesDraft;
-      payload.lessonType = typesDraft[0];
-    }
     const trimmed = noteDraft.trim();
-    if (trimmed !== (lesson.notes ?? "").trim()) payload.notes = trimmed;
-    const hasDetails = Object.keys(payload).length > 1;
-
-    if (!esitoChanged && !hasDetails) {
+    if (trimmed === (lesson.notes ?? "").trim()) {
       setEditingNoteId(null); // niente da salvare
       return;
     }
-
     setNoteSaving(lesson.id);
-    // 1. Esito PRIMA dei dettagli, così la valutazione supera il controllo di
-    // stato del BE (rating solo su guide effettuate). Il BE fa past→completed e
-    // il riaccredito su no_show.
-    let newStatus = lesson.status ?? null;
-    if (esitoChanged && esitoDraft) {
-      const stRes = await updateAutoscuolaAppointmentStatus({ appointmentId: lesson.id, status: esitoDraft });
-      if (!stRes.success) {
-        setNoteSaving(null);
-        toast.error({ description: stRes.message ?? "Impossibile aggiornare l'esito." });
-        return;
-      }
-      newStatus = esitoDraft;
-    }
-    // 2. Dettagli (tipo/valutazione/note).
-    if (hasDetails) {
-      const res = await updateAutoscuolaAppointmentDetails(payload);
-      if (!res.success) {
-        setNoteSaving(null);
-        toast.error({ description: res.message ?? "Impossibile salvare i dettagli." });
-        return;
-      }
-    }
+    const res = await updateAutoscuolaAppointmentDetails({ appointmentId: lesson.id, notes: trimmed });
     setNoteSaving(null);
-    setRegister((prev) =>
-      prev
-        ? {
-            ...prev,
-            lessons: prev.lessons.map((l) =>
-              l.id === lesson.id
-                ? {
-                    ...l,
-                    status: newStatus ?? l.status,
-                    notes: payload.notes !== undefined ? payload.notes || null : l.notes,
-                    rating: payload.rating !== undefined ? payload.rating : l.rating,
-                    ...(payload.lessonTypes
-                      ? { types: payload.lessonTypes, type: payload.lessonTypes[0] }
-                      : {}),
-                  }
-                : l,
-            ),
-          }
-        : prev,
-    );
+    if (!res.success) {
+      toast.error({ description: res.message ?? "Impossibile salvare i dettagli." });
+      return;
+    }
+    patchLesson(lesson.id, { notes: trimmed || null });
     setEditingNoteId(null);
     toast.success({ description: "Dettagli salvati." });
+  };
+  /** Presente / Assente: il BE fa past→completed e il riaccredito su no_show. */
+  const saveLessonOutcome = async (lesson: EditableLesson, outcome: "checked_in" | "no_show") => {
+    if (noteSaving) return;
+    if (outcomeFromStatus(lesson.status) === outcome) {
+      setLessonChoice(null);
+      return;
+    }
+    setNoteSaving(lesson.id);
+    const res = await updateAutoscuolaAppointmentStatus({ appointmentId: lesson.id, status: outcome });
+    setNoteSaving(null);
+    if (!res.success) {
+      toast.error({ description: res.message ?? "Impossibile aggiornare l'esito." });
+      return;
+    }
+    patchLesson(lesson.id, { status: outcome });
+    setLessonChoice(null);
+    toast.success({ description: "Dettagli salvati." });
+  };
+  /** Tipo di guida effettuata: più voci; l'ultima rimasta non si toglie (il BE vuole almeno un tipo). */
+  const toggleLessonType = async (lesson: EditableLesson, type: string) => {
+    if (noteSaving) return;
+    const current = lessonInitialTypes(lesson);
+    const next = current.includes(type) ? current.filter((t) => t !== type) : [...current, type];
+    if (!next.length) return;
+    setNoteSaving(lesson.id);
+    const res = await updateAutoscuolaAppointmentDetails({
+      appointmentId: lesson.id,
+      lessonTypes: next,
+      lessonType: next[0],
+    });
+    setNoteSaving(null);
+    if (!res.success) {
+      toast.error({ description: res.message ?? "Impossibile salvare i dettagli." });
+      return;
+    }
+    patchLesson(lesson.id, { types: next, type: next[0] });
   };
 
   /**
@@ -1969,7 +1906,7 @@ export function AutoscuoleStudentsPage({
   React.useEffect(() => {
     if (urlStudent && urlStudent !== selectedStudentId) {
       openStudentDetail(urlStudent);
-      const pane = DRAWER_TABS.find((t) => t === urlPane);
+      const pane = drawerTabFromUrl(urlPane);
       if (pane) setDrawerTab(pane);
     } else if (!urlStudent && selectedStudentId) {
       closeStudentDetail();
@@ -2079,16 +2016,9 @@ export function AutoscuoleStudentsPage({
       { key: "summary", label: "Riepilogo" },
       { key: "quiz", label: "Quiz" },
     ];
-    if (!beforeDriving) {
-      const notesCount = register
-        ? register.lessons.filter((lesson) => lesson.notes?.trim()).length
-        : 0;
-      tabs.push({ key: "lessons", label: "Guide" });
-      tabs.push({ key: "notes", label: notesCount ? `Note (${notesCount})` : "Note" });
-      if (roadEnabled) tabs.push({ key: "road", label: "Road" });
-    }
+    if (!beforeDriving) tabs.push({ key: "lessons", label: "Guide" });
     return tabs;
-  }, [affiliate, register, roadEnabled]);
+  }, [affiliate, register]);
 
   // La fase può cambiare col drawer aperto: se il tab attivo sparisce, torna al
   // riepilogo invece di mostrare un pannello vuoto.
@@ -3560,9 +3490,7 @@ export function AutoscuoleStudentsPage({
 
   const renderPanelLessons = () => {
     if (!register) return null;
-    // REG-584: ordine cronologico puro. Prima le guide da pagare venivano
-    // portate in testa: con il filtro "Da pagare" qui accanto era un doppione e
-    // spezzava la sequenza delle date, che è il modo in cui si legge lo storico.
+    // REG-584: ordine cronologico puro, le più recenti in cima.
     const sortedLessons = [...register.lessons].sort(byMostRecentFirst);
     if (!sortedLessons.length) {
       return (
@@ -3571,13 +3499,16 @@ export function AutoscuoleStudentsPage({
         </div>
       );
     }
+    const studentFullName = [register.student?.firstName, register.student?.lastName].filter(Boolean).join(" ");
+    const levels = studentEvaluationLevels(sortedLessons, evalSheetItems);
+    const roadItems = studentRoad.data?.items ?? [];
 
     // ── Filtri client-side (criteri logici sulle guide già caricate) ──
     const nowMs = Date.now();
     // "Da pagare" = solo guide EFFETTUATE non pagate (o annullate con penale non
     // pagata). NON le future programmate (anche se marcate da pagare) e NON quelle
     // coperte da credito (già saldate col pacchetto crediti → mostrano "Coperta da
-    // credito", non devono rientrare qui). Stessa definizione usata dal tag/bottone.
+    // credito", non devono rientrare qui). Stessa definizione usata dal bottone.
     // Predicato condiviso con il blocco per debito (REG-634).
     const lessonUnpaid = (l: LessonEntry) => isLessonUnpaid(l, manualMode);
     const predicates: Record<LessonFilter, (l: LessonEntry) => boolean> = {
@@ -3587,7 +3518,7 @@ export function AutoscuoleStudentsPage({
       completed: (l) => ["completed", "checked_in"].includes(l.status),
       cancelled: (l) => ["cancelled", "no_show"].includes(l.status),
     };
-    // "Da pagare" ha senso solo in modalità pagamento manuale (come i badge).
+    // "Da pagare" ha senso solo in modalità pagamento manuale.
     const filterDefs: Array<{ value: LessonFilter; label: string }> = [
       { value: "all", label: "Tutte" },
       { value: "upcoming", label: "Future" },
@@ -3606,18 +3537,494 @@ export function AutoscuoleStudentsPage({
       ? licensePaths.find((p) => p.id === lessonsPathFilter) ?? null
       : null;
     // Il banner compare SOLO con piu' di un percorso: e' l'unico caso in cui
-    // «quali guide sto guardando» sia una domanda vera. Con un percorso solo
-    // non c'e' banner, non c'e' pulsante e non c'e' filtro.
+    // «quali guide sto guardando» sia una domanda vera.
     const showPathBanner = licensePaths.length > 1;
+    const capsule = "h-[34px] px-[15px] text-[13.5px] !shadow-clay-raise-sm";
+
+    const renderLesson = (lesson: LessonEntry) => {
+      const isCompleted = lesson.status === "completed";
+      const isCheckedIn = lesson.status === "checked_in";
+      const isCancelled = lesson.status === "cancelled";
+      const isNoShow = lesson.status === "no_show";
+      const creditsActiveNotRequired = paymentMode?.credits && !paymentMode?.creditsRequired;
+      const creditsActiveRequired = paymentMode?.credits && paymentMode?.creditsRequired;
+      const showPaymentToggle =
+        manualMode &&
+        !creditsActiveRequired &&
+        (creditsActiveNotRequired
+          ? (isCompleted || isCheckedIn)
+          : (isCompleted || isCheckedIn || lesson.manualPaymentStatus === "unpaid"));
+      const isPenaltyCharged =
+        (isCancelled || isNoShow) &&
+        lesson.lateCancellationAction === "charged" &&
+        lesson.manualPaymentStatus === "unpaid";
+      const isPenaltyPaid =
+        (isCancelled || isNoShow) &&
+        lesson.lateCancellationAction === "charged" &&
+        lesson.manualPaymentStatus === "paid";
+      const startDate = lesson.startsAt instanceof Date ? lesson.startsAt : new Date(lesson.startsAt);
+      const endDate = new Date(startDate.getTime() + lesson.durationMinutes * 60000);
+      const isExam = lesson.type === "esame";
+      // Esami e guide di gruppo hanno flussi dedicati; le già-rimosse sono escluse.
+      const canModify =
+        !isExam && !lesson.group && lesson.cancellationKind !== "record_cleanup";
+      const isFutureActive =
+        ["scheduled", "confirmed"].includes(lesson.status) &&
+        startDate.getTime() > Date.now();
+      const buildDialogTarget = (isPast: boolean): CancelDialogTarget => ({
+        appointmentId: lesson.id,
+        studentName: register?.student?.firstName ?? null,
+        startsAt: startDate,
+        endsAt: endDate,
+        isPast,
+        creditApplied: lesson.creditApplied,
+        paymentRequired: lesson.paymentRequired,
+        penaltyCutoffAt: lesson.penaltyCutoffAt ? new Date(lesson.penaltyCutoffAt) : null,
+        countsInHours: ["completed", "checked_in", "no_show"].includes(lesson.status),
+      });
+      // Preavviso dato per gli annullamenti dell'allievo (manual_cancel).
+      const cancelledDate = lesson.cancelledAt
+        ? lesson.cancelledAt instanceof Date
+          ? lesson.cancelledAt
+          : new Date(lesson.cancelledAt)
+        : null;
+      const cutoffDate = lesson.penaltyCutoffAt
+        ? lesson.penaltyCutoffAt instanceof Date
+          ? lesson.penaltyCutoffAt
+          : new Date(lesson.penaltyCutoffAt)
+        : null;
+      const noticeLabel =
+        lesson.cancellationKind === "manual_cancel" && cancelledDate
+          ? formatNoticeGiven(startDate, cancelledDate)
+          : null;
+      const isLateCancellation =
+        noticeLabel != null &&
+        cancelledDate != null &&
+        cutoffDate != null &&
+        cancelledDate.getTime() > cutoffDate.getTime();
+
+      // Il pagamento a parole: nero solo quando c'è qualcosa da incassare.
+      const payment: { label: string; due: boolean } | null =
+        isPenaltyCharged && !lesson.creditApplied
+          ? { label: "Da pagare", due: true }
+          : isPenaltyPaid
+            ? { label: "Pagata", due: false }
+            : lesson.creditApplied
+              ? { label: "Coperta da credito", due: false }
+              : manualMode && lesson.manualPaymentStatus === "paid"
+                ? { label: "Pagata", due: false }
+                : manualMode && (isCompleted || isCheckedIn)
+                  ? { label: "Da pagare", due: true }
+                  : null;
+      const canTogglePayment =
+        (showPaymentToggle || isPenaltyCharged || isPenaltyPaid) && !lesson.creditApplied;
+      const canMarkPaid = canTogglePayment && lesson.manualPaymentStatus !== "paid";
+      const canCoverWithCredit =
+        canMarkPaid &&
+        !isExam &&
+        (credits?.availableCredits ?? 0) >= (credits?.unit === "minutes" ? Math.max(1, lesson.durationMinutes) : 1);
+      const statusLabel = isFutureActive ? "In programma" : formatStatus(lesson.status);
+
+      const lessonStatus = (lesson.status ?? "").toLowerCase();
+      // Esito impostabile su guide non annullate/proposte già iniziate (mirror
+      // del "correctable"): permette di segnare effettuata e quindi valutare.
+      // NON sulle guide di gruppo: la presenza lì è di gruppo (tutti insieme,
+      // markGroupLessonAllPresent), non per-partecipante — e il type
+      // "group_lesson" non è un tipo guida valido per il check-in.
+      const canSetOutcome =
+        lessonStatus !== "cancelled" &&
+        lessonStatus !== "proposal" &&
+        !lesson.group &&
+        !isExam &&
+        startDate.getTime() - 10 * 60 * 1000 <= Date.now();
+      const canEditTypes = !lesson.group && !isExam;
+      const examOutcome = isExam ? asExamOutcome(lesson.examOutcome) : null;
+      const canRecordOutcome =
+        isExam &&
+        !examOutcome &&
+        canRecordExamOutcome({
+          type: lesson.type,
+          status: lesson.status,
+          studentId: register?.student?.id ?? null,
+          startsAt: startDate,
+        });
+      const licenseNumber =
+        lesson.id === latestIdoneoLessonId && register?.licenseNumber ? register.licenseNumber : null;
+
+      const road = studentRoad.byLesson.get(lesson.id) ?? null;
+      const roadColor = studentRoad.colorByLesson.get(lesson.id) ?? "#111111";
+      const evaluation = evaluationSummary(lesson.evaluations ?? []);
+      const evaluationLabel = evaluationSummaryLabel(evaluation);
+      const types = (lesson.types?.length ? lesson.types : [lesson.type]).filter((t: string) => t && t !== "guida");
+      const kind = lesson.group
+        ? `${lesson.group.kind === "moto" ? "Gruppo moto" : "Guida di gruppo"} ${lesson.group.filled}/${lesson.group.capacity}`
+        : types.map(formatLessonType).join(", ");
+      const subtitle = [lesson.instructorName || "Istruttore n/d", lesson.vehicleName || "Veicolo n/d", kind]
+        .filter(Boolean)
+        .join(" · ");
+      // Terza riga: cosa c'è dentro, senza doverla aprire.
+      const meta = [
+        examOutcome ? EXAM_OUTCOME_LABELS[examOutcome] : null,
+        licenseNumber ? `Patente ${licenseNumber}` : null,
+        noticeLabel ? `Preavviso di ${noticeLabel}${isLateCancellation ? ", tardiva" : ""}` : null,
+        road
+          ? road.surface === "yard"
+            ? `${Math.round(road.durationSec / 60)} min in piazzale`
+            : `${roadKm(road.distanceMeters)} km`
+          : null,
+        road ? (road.markerBad ? `${road.markerBad} da migliorare` : "nessun errore") : null,
+        evaluationLabel ? evaluationLabel.replace("/", " su ") : null,
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      const open = openLessonId === lesson.id;
+      const saving = paymentSaving === lesson.id;
+      const detailSaving = noteSaving === lesson.id;
+      const hasNote = !!lesson.notes?.trim();
+      const editingNote = editingNoteId === lesson.id;
+      const outcome = outcomeFromStatus(lesson.status);
+      const currentTypes = lessonInitialTypes(lesson);
+
+      return (
+        <LessonRow
+          key={lesson.id}
+          testId="student-lesson-row"
+          startsAt={startDate}
+          off={isCancelled || isNoShow}
+          title={
+            <>
+              {startDate.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}
+              {lesson.durationKnown ? (
+                <>
+                  {" – "}
+                  {endDate.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}
+                  <span className="font-normal text-[#6a6a6a]"> · {formatLessonDuration(lesson.durationMinutes)}</span>
+                </>
+              ) : null}
+            </>
+          }
+          subtitle={subtitle}
+          meta={meta || null}
+          thumb={
+            road && road.thumb.length >= 2 ? (
+              <RouteThumb path={road.thumb} parts={road.thumbParts} color={roadColor} width={60} height={45} />
+            ) : null
+          }
+          statusTop={payment ? payment.label : statusLabel}
+          statusTopQuiet={!payment?.due}
+          statusBottom={payment ? statusLabel : null}
+          open={open}
+          onToggle={() => {
+            setOpenLessonId(open ? null : lesson.id);
+            setEditingNoteId(null);
+            setLessonChoice(null);
+          }}
+          action={
+            canMarkPaid ? (
+              <Button
+                variant="outline"
+                size="bare"
+                className={capsule}
+                loading={saving}
+                data-testid="lesson-mark-paid"
+                onClick={() => void handleSetManualPayment(lesson.id, "paid")}
+              >
+                Segna pagata
+              </Button>
+            ) : canRecordOutcome ? (
+              <Button
+                variant="outline"
+                size="bare"
+                className={capsule}
+                onClick={() => setOutcomeLessonId(lesson.id)}
+              >
+                Registra esito
+              </Button>
+            ) : null
+          }
+        >
+          {() => (
+            <>
+              {/* Il percorso in alto, prima della nota. */}
+              {road && selectedStudentId ? (
+                <LessonRoadSection item={road} all={roadItems} color={roadColor} studentId={selectedStudentId} />
+              ) : null}
+
+              <LessonSection
+                first={!road}
+                title="Nota"
+                testId="lesson-note"
+                right={
+                  editingNote ? null : (
+                    <button type="button" className={cn(lessonGhostClass, "-mr-2.5")} onClick={() => startEditNote(lesson)}>
+                      {hasNote ? "Modifica" : "Aggiungi"}
+                    </button>
+                  )
+                }
+              >
+                {editingNote ? (
+                  <>
+                    <textarea
+                      autoFocus
+                      value={noteDraft}
+                      onChange={(e) => setNoteDraft(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Escape") setEditingNoteId(null);
+                      }}
+                      placeholder="Aggiungi note operative o osservazioni."
+                      disabled={detailSaving}
+                      rows={3}
+                      className="w-full resize-none rounded-[14px] border-0 bg-white px-3 py-2 text-[14.5px] leading-relaxed text-foreground shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus disabled:opacity-60"
+                    />
+                    <div className="mt-2.5 flex items-center gap-2.5">
+                      <Button
+                        size="bare"
+                        className="h-[34px] px-[15px] text-[13.5px]"
+                        loading={detailSaving}
+                        onClick={() => void saveNote(lesson)}
+                      >
+                        Salva
+                      </Button>
+                      <button
+                        type="button"
+                        className={lessonGhostClass}
+                        disabled={detailSaving}
+                        onClick={() => setEditingNoteId(null)}
+                      >
+                        Annulla
+                      </button>
+                    </div>
+                  </>
+                ) : hasNote ? (
+                  <p className="whitespace-pre-line text-[14.5px] leading-[1.5] text-[#222222]">{lesson.notes?.trim()}</p>
+                ) : null}
+              </LessonSection>
+
+              {lesson.evaluations?.length ? (
+                <LessonSection
+                  title="Pagellino"
+                  right={evaluationLabel ? evaluationLabel.replace("/", " su ") : undefined}
+                  testId="lesson-evaluation"
+                >
+                  {lesson.evaluations.map((row) => (
+                    <LessonScore
+                      key={row.itemId}
+                      label={
+                        row.notApplicable || row.score == null ? `${row.label} · non valutabile` : row.label
+                      }
+                      score={row.notApplicable ? null : row.score}
+                      scaleMax={row.scaleMax}
+                    />
+                  ))}
+                </LessonSection>
+              ) : lesson.rating != null ? (
+                // Voto storico a stellina singola: solo sulle guide senza pagellino.
+                <LessonSection title="Valutazione">
+                  <LessonScore label="Voto della guida" score={lesson.rating} scaleMax={5} />
+                </LessonSection>
+              ) : null}
+
+              {canSetOutcome || canEditTypes || payment || canTogglePayment || isExam ? (
+                <LessonSection>
+                  {(() => {
+                    const rows: React.ReactNode[] = [];
+                    if (isExam) {
+                      rows.push(
+                        <LessonKeyRow
+                          key="exam"
+                          first={!rows.length}
+                          label="Esito"
+                          strong={Boolean(examOutcome)}
+                          value={examOutcome ? EXAM_OUTCOME_LABELS[examOutcome] : "Da registrare"}
+                          onClick={canRecordOutcome ? () => setOutcomeLessonId(lesson.id) : undefined}
+                          open={false}
+                        />,
+                      );
+                      if (licenseNumber) {
+                        rows.push(
+                          <LessonKeyRow key="license" label="Patente" value={licenseNumber} strong />,
+                        );
+                      }
+                    }
+                    if (canSetOutcome) {
+                      const choiceOpen = lessonChoice?.id === lesson.id && lessonChoice.kind === "outcome";
+                      rows.push(
+                        <React.Fragment key="outcome">
+                          <LessonKeyRow
+                            first={!rows.length}
+                            label="Presenza"
+                            strong={Boolean(outcome)}
+                            value={outcome === "checked_in" ? "Presente" : outcome === "no_show" ? "Assente" : "Da segnare"}
+                            open={choiceOpen}
+                            disabled={detailSaving}
+                            testId="lesson-outcome"
+                            onClick={() => setLessonChoice(choiceOpen ? null : { id: lesson.id, kind: "outcome" })}
+                          />
+                          <Fold open={choiceOpen}>
+                            <div className="pb-2">
+                              {(
+                                [
+                                  { value: "checked_in", label: "Presente" },
+                                  { value: "no_show", label: "Assente" },
+                                ] as const
+                              ).map((option) => (
+                                <button
+                                  key={option.value}
+                                  type="button"
+                                  role="radio"
+                                  aria-checked={outcome === option.value}
+                                  disabled={detailSaving}
+                                  data-testid={`lesson-outcome-${option.value}`}
+                                  onClick={() => void saveLessonOutcome(lesson, option.value)}
+                                  className="flex w-full cursor-pointer items-center justify-between rounded-[10px] px-3 py-2.5 text-left text-[14px] text-[#111111] transition-colors duration-200 ease-out hover:bg-[#f7f7f7] disabled:cursor-default disabled:opacity-60"
+                                >
+                                  {option.label}
+                                  {outcome === option.value ? <Check className="size-4" strokeWidth={2.4} /> : null}
+                                </button>
+                              ))}
+                            </div>
+                          </Fold>
+                        </React.Fragment>,
+                      );
+                    }
+                    if (canEditTypes) {
+                      const choiceOpen = lessonChoice?.id === lesson.id && lessonChoice.kind === "types";
+                      rows.push(
+                        <React.Fragment key="types">
+                          <LessonKeyRow
+                            first={!rows.length}
+                            label="Tipo di guida"
+                            value={currentTypes.length ? currentTypes.map(formatLessonType).join(", ") : formatLessonType(lesson.type)}
+                            open={choiceOpen}
+                            disabled={detailSaving}
+                            testId="lesson-types"
+                            onClick={() => setLessonChoice(choiceOpen ? null : { id: lesson.id, kind: "types" })}
+                          />
+                          <Fold open={choiceOpen}>
+                            <div className="grid grid-cols-2 gap-x-2 pb-2">
+                              {EDITABLE_LESSON_TYPES.map((t) => {
+                                const active = currentTypes.includes(t);
+                                return (
+                                  <button
+                                    key={t}
+                                    type="button"
+                                    role="checkbox"
+                                    aria-checked={active}
+                                    disabled={detailSaving}
+                                    onClick={() => void toggleLessonType(lesson, t)}
+                                    className="flex cursor-pointer items-center justify-between rounded-[10px] px-3 py-2.5 text-left text-[14px] text-[#111111] transition-colors duration-200 ease-out hover:bg-[#f7f7f7] disabled:cursor-default disabled:opacity-60"
+                                  >
+                                    {formatLessonType(t)}
+                                    {active ? <Check className="size-4" strokeWidth={2.4} /> : null}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </Fold>
+                        </React.Fragment>,
+                      );
+                    }
+                    if (payment || canTogglePayment) {
+                      rows.push(
+                        <React.Fragment key="payment">
+                          <LessonKeyRow
+                            first={!rows.length}
+                            label="Pagamento"
+                            strong={Boolean(payment?.due)}
+                            value={payment?.label ?? "Non richiesto"}
+                            testId="lesson-payment"
+                          />
+                          <div className="-mt-2 pb-1 empty:hidden">
+                            <LessonPaymentTrail
+                              history={lesson.paymentHistory}
+                              manualPaymentStatus={lesson.manualPaymentStatus}
+                              creditApplied={lesson.creditApplied}
+                              lessonLabel={`${startDate.toLocaleDateString("it-IT", { weekday: "short", day: "numeric", month: "short" })} · ${startDate.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}`}
+                            />
+                          </div>
+                          {canTogglePayment ? (
+                            <div className="flex flex-wrap items-center gap-2.5 pb-3.5 pt-2">
+                              {canMarkPaid ? (
+                                <Button
+                                  size="bare"
+                                  className="h-[34px] px-[15px] text-[13.5px]"
+                                  loading={saving}
+                                  onClick={() => void handleSetManualPayment(lesson.id, "paid")}
+                                >
+                                  Segna pagata
+                                </Button>
+                              ) : (
+                                <Button
+                                  variant="outline"
+                                  size="bare"
+                                  className={capsule}
+                                  loading={saving}
+                                  onClick={() => void handleSetManualPayment(lesson.id, "unpaid")}
+                                >
+                                  Segna da pagare
+                                </Button>
+                              )}
+                              {canCoverWithCredit ? (
+                                <Button
+                                  variant="outline"
+                                  size="bare"
+                                  className={capsule}
+                                  disabled={saving}
+                                  onClick={() => void handleCoverWithCredit(lesson.id)}
+                                >
+                                  Copri con credito
+                                </Button>
+                              ) : null}
+                            </div>
+                          ) : null}
+                        </React.Fragment>,
+                      );
+                    }
+                    return rows;
+                  })()}
+                </LessonSection>
+              ) : null}
+
+              {canModify ? (
+                <div className="mt-1.5 border-t border-[#f2f2f2] pt-3.5">
+                  <Button
+                    variant="destructive"
+                    size="bare"
+                    className={capsule}
+                    disabled={cancelBusy}
+                    data-testid={isFutureActive ? "lesson-cancel" : "lesson-remove"}
+                    onClick={() => setDialogTarget(buildDialogTarget(!isFutureActive))}
+                  >
+                    {isFutureActive ? "Annulla guida" : "Rimuovi dallo storico"}
+                  </Button>
+                </div>
+              ) : null}
+            </>
+          )}
+        </LessonRow>
+      );
+    };
 
     return (
-      <div>
+      <div data-testid="student-lessons-panel">
+        {roadEnabled && !affiliate && selectedStudentId ? (
+          <StudentRoadCard studentId={selectedStudentId} studentName={studentFullName} data={studentRoad.data} />
+        ) : null}
+        {levels ? (
+          <PagellinoCard
+            levels={levels}
+            sheetItems={evalSheetItems}
+            open={pagellinoOpen}
+            onToggle={() => setPagellinoOpen((v) => !v)}
+          />
+        ) : null}
+
         {showPathBanner && (
           <div
             data-testid="lessons-path-banner"
-            className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-[12px] bg-[#f7f7f7] px-4 py-3"
+            className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-[14px] bg-[#f7f7f7] px-4 py-2.5"
           >
-            <p className="text-[13px] font-medium text-foreground">
+            <p className="text-[13.5px] text-[#111111]">
               {filteredPath ? (
                 <>
                   Solo le guide del percorso{" "}
@@ -3631,7 +4038,7 @@ export function AutoscuoleStudentsPage({
             </p>
             <button
               type="button"
-              className={inlineLinkClass}
+              className={cn(lessonGhostClass, "-mr-2.5 text-[#111111]")}
               onClick={() =>
                 setLessonsPathChoice(
                   filteredPath
@@ -3646,17 +4053,16 @@ export function AutoscuoleStudentsPage({
             </button>
           </div>
         )}
-        <div className="mb-4 flex justify-center overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <SegmentedControl
-            value={activeFilter}
-            onChange={setLessonFilter}
-            options={filterDefs.map((f) => ({
-              value: f.value,
-              label: f.label,
-              count: pathFiltered.filter(predicates[f.value]).length,
-            }))}
-          />
-        </div>
+        <LessonFilters
+          className="pt-6"
+          value={activeFilter}
+          onChange={setLessonFilter}
+          options={filterDefs.map((f) => ({
+            value: f.value,
+            label: f.label,
+            count: pathFiltered.filter(predicates[f.value]).length,
+          }))}
+        />
         {filteredLessons.length === 0 ? (
           <div className="pt-8 text-center">
             <p className="text-[13px] font-medium text-[#929292]">
@@ -3666,203 +4072,12 @@ export function AutoscuoleStudentsPage({
             </p>
           </div>
         ) : (
-          filteredLessons.map((lesson) => {
-          const isCompleted = lesson.status === "completed";
-          const isCheckedIn = lesson.status === "checked_in";
-          const isCancelled = lesson.status === "cancelled";
-          const isNoShow = lesson.status === "no_show";
-          const creditsActiveNotRequired = paymentMode?.credits && !paymentMode?.creditsRequired;
-          const creditsActiveRequired = paymentMode?.credits && paymentMode?.creditsRequired;
-          const showPaymentToggle =
-            manualMode &&
-            !creditsActiveRequired &&
-            (creditsActiveNotRequired
-              ? (isCompleted || isCheckedIn)
-              : (isCompleted || isCheckedIn || lesson.manualPaymentStatus === "unpaid"));
-          const isPenaltyCharged =
-            (isCancelled || isNoShow) &&
-            lesson.lateCancellationAction === "charged" &&
-            lesson.manualPaymentStatus === "unpaid";
-          const isPenaltyPaid =
-            (isCancelled || isNoShow) &&
-            lesson.lateCancellationAction === "charged" &&
-            lesson.manualPaymentStatus === "paid";
-          const startDate = lesson.startsAt instanceof Date ? lesson.startsAt : new Date(lesson.startsAt);
-          const endDate = new Date(startDate.getTime() + lesson.durationMinutes * 60000);
-          const isExam = lesson.type === "esame";
-          // Esami e guide di gruppo hanno flussi dedicati; le già-rimosse sono escluse.
-          const canModify =
-            !isExam && !lesson.group && lesson.cancellationKind !== "record_cleanup";
-          const isFutureActive =
-            ["scheduled", "confirmed"].includes(lesson.status) &&
-            startDate.getTime() > Date.now();
-          const buildDialogTarget = (isPast: boolean): CancelDialogTarget => ({
-            appointmentId: lesson.id,
-            studentName: register?.student?.firstName ?? null,
-            startsAt: startDate,
-            endsAt: endDate,
-            isPast,
-            creditApplied: lesson.creditApplied,
-            paymentRequired: lesson.paymentRequired,
-            penaltyCutoffAt: lesson.penaltyCutoffAt ? new Date(lesson.penaltyCutoffAt) : null,
-            countsInHours: ["completed", "checked_in", "no_show"].includes(lesson.status),
-          });
-          // Preavviso dato per gli annullamenti dell'allievo (manual_cancel).
-          const cancelledDate = lesson.cancelledAt
-            ? lesson.cancelledAt instanceof Date
-              ? lesson.cancelledAt
-              : new Date(lesson.cancelledAt)
-            : null;
-          const cutoffDate = lesson.penaltyCutoffAt
-            ? lesson.penaltyCutoffAt instanceof Date
-              ? lesson.penaltyCutoffAt
-              : new Date(lesson.penaltyCutoffAt)
-            : null;
-          const noticeLabel =
-            lesson.cancellationKind === "manual_cancel" && cancelledDate
-              ? formatNoticeGiven(startDate, cancelledDate)
-              : null;
-          const isLateCancellation =
-            noticeLabel != null &&
-            cancelledDate != null &&
-            cutoffDate != null &&
-            cancelledDate.getTime() > cutoffDate.getTime();
-
-          return (
-            <div key={lesson.id} data-testid="student-lesson-row" className="flex gap-4 border-b border-[#f2f2f2] py-4">
-              <div className="min-w-[56px] pt-0.5 text-[12px] font-medium text-[#929292]">
-                {startDate.toLocaleDateString("it-IT", { day: "2-digit", month: "short" })}
-              </div>
-              <div className="flex-1">
-                <div className="mb-1 flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-semibold text-foreground">
-                    {startDate.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}
-                    {" – "}
-                    {endDate.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}
-                    {lesson.durationKnown ? (
-                      <span className="font-normal text-[#6a6a6a]">
-                        {" · "}
-                        {formatLessonDuration(lesson.durationMinutes)}
-                      </span>
-                    ) : null}
-                  </span>
-                  {lesson.group ? (
-                    <span
-                      className={cn(
-                        "inline-flex items-center gap-1 rounded-[4px] px-2 py-0.5 text-[12px] font-semibold",
-                        lesson.group.kind === "moto"
-                          ? "bg-[#FFF4EA] text-[#C2410C]"
-                          : "bg-[#ECFDF5] text-[#0f766e]",
-                      )}
-                    >
-                      <Users className="size-3" strokeWidth={2.2} />
-                      {lesson.group.kind === "moto" ? "Gruppo moto" : "Guida di gruppo"} ·{" "}
-                      {lesson.group.filled}/{lesson.group.capacity}
-                    </span>
-                  ) : (
-                    (lesson.types?.length ? lesson.types : [lesson.type]).map((t: string, i: number) => (
-                      <span
-                        key={i}
-                        className={cn(
-                          "rounded-[4px] px-2 py-0.5 text-[12px] font-semibold",
-                          isExam ? "bg-[#f3e8ff] text-[#7c3aed]" : "bg-[#f2f2f2] text-[#222222]",
-                        )}
-                      >
-                        {formatLessonType(t)}
-                      </span>
-                    ))
-                  )}
-                </div>
-                <p className="mb-2 text-[13px] font-medium text-[#6a6a6a]">
-                  {lesson.instructorName || "Istruttore n/d"} · {lesson.vehicleName || "Veicolo n/d"}
-                </p>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <Pill tone={isCompleted || isCheckedIn ? "green" : isCancelled || isNoShow ? "red" : "gray"}>
-                    {formatStatus(lesson.status)}
-                  </Pill>
-                  {noticeLabel && <Pill tone="gray">Preavviso: {noticeLabel}</Pill>}
-                  {isLateCancellation && <Pill tone="amber">Tardiva</Pill>}
-                  {isPenaltyCharged && !lesson.creditApplied && (
-                    <Pill tone="amber">Da pagare</Pill>
-                  )}
-                  {isPenaltyCharged && lesson.creditApplied && (
-                    <Pill tone="violet">Coperta da credito</Pill>
-                  )}
-                  {isPenaltyPaid && <Pill tone="green">Pagata</Pill>}
-                  {!isPenaltyCharged && !isPenaltyPaid && lesson.creditApplied && (
-                    <Pill tone="violet">Coperta da credito</Pill>
-                  )}
-                  {!isPenaltyCharged && !isPenaltyPaid && !lesson.creditApplied && lesson.manualPaymentStatus === "paid" && manualMode && (
-                    <Pill tone="green">Pagata</Pill>
-                  )}
-                  {!isPenaltyCharged && !isPenaltyPaid && !lesson.creditApplied && manualMode && (isCompleted || isCheckedIn) && lesson.manualPaymentStatus !== "paid" && (
-                    <Pill tone="amber">Da pagare</Pill>
-                  )}
-                  {(showPaymentToggle || isPenaltyCharged || isPenaltyPaid) && !lesson.creditApplied && (
-                    <>
-                      {lesson.manualPaymentStatus !== "paid" && (
-                        <button
-                          type="button"
-                          className={cn(inlineLinkClass, "ml-1")}
-                          disabled={paymentSaving === lesson.id}
-                          onClick={() => void handleSetManualPayment(lesson.id, "paid")}
-                        >
-                          {paymentSaving === lesson.id ? "Salvo…" : "Segna pagata"}
-                        </button>
-                      )}
-                      {lesson.manualPaymentStatus !== "paid" && !isExam && (credits?.availableCredits ?? 0) >= (credits?.unit === "minutes" ? Math.max(1, lesson.durationMinutes) : 1) && (
-                        <button
-                          type="button"
-                          className={cn(inlineLinkClass, "ml-1")}
-                          disabled={paymentSaving === lesson.id}
-                          onClick={() => void handleCoverWithCredit(lesson.id)}
-                        >
-                          {paymentSaving === lesson.id ? "Salvo…" : "Copri con credito"}
-                        </button>
-                      )}
-                      {lesson.manualPaymentStatus === "paid" && (
-                        <button
-                          type="button"
-                          className={cn(inlineLinkClass, "ml-1")}
-                          disabled={paymentSaving === lesson.id}
-                          onClick={() => void handleSetManualPayment(lesson.id, "unpaid")}
-                        >
-                          {paymentSaving === lesson.id ? "Salvo…" : "Segna da pagare"}
-                        </button>
-                      )}
-                    </>
-                  )}
-                  {canModify && isFutureActive && (
-                    <button
-                      type="button"
-                      className={cn(redLinkClass, "ml-1")}
-                      disabled={cancelBusy}
-                      onClick={() => setDialogTarget(buildDialogTarget(false))}
-                    >
-                      Annulla
-                    </button>
-                  )}
-                  {canModify && !isFutureActive && (
-                    <button
-                      type="button"
-                      className={cn(redLinkClass, "ml-1")}
-                      disabled={cancelBusy}
-                      onClick={() => setDialogTarget(buildDialogTarget(true))}
-                    >
-                      Rimuovi
-                    </button>
-                  )}
-                </div>
-                <LessonPaymentTrail
-                  history={lesson.paymentHistory}
-                  manualPaymentStatus={lesson.manualPaymentStatus}
-                  creditApplied={lesson.creditApplied}
-                  lessonLabel={`${startDate.toLocaleDateString("it-IT", { weekday: "short", day: "numeric", month: "short" })} · ${startDate.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}`}
-                />
-              </div>
-            </div>
-          );
-          })
+          groupByMonth(filteredLessons, (l) => l.startsAt).map((group) => (
+            <React.Fragment key={group.key}>
+              <LessonMonth>{group.label}</LessonMonth>
+              {group.rows.map(renderLesson)}
+            </React.Fragment>
+          ))
         )}
         <CancelAppointmentDialog
           target={dialogTarget}
@@ -3873,234 +4088,6 @@ export function AutoscuoleStudentsPage({
           onAnnul={(opts) => void handleAnnul(opts)}
           onRemove={(opts) => void handleRemove(opts)}
         />
-      </div>
-    );
-  };
-
-  const renderPanelNotes = () => {
-    if (!register) return null;
-    if (!register.lessons.length) {
-      return (
-        <div className="pt-8 text-center">
-          <p className="text-[13px] font-medium text-[#929292]">Nessuna guida registrata.</p>
-        </div>
-      );
-    }
-    // Stesso ordine del tab "Guide": più recenti in cima (REG-584).
-    const orderedLessons = [...register.lessons].sort(byMostRecentFirst);
-    const levels = studentEvaluationLevels(orderedLessons, evalSheetItems);
-    return (
-      <div>
-        {levels ? <EvaluationLevels levels={levels} sheetItems={evalSheetItems} /> : null}
-        {levels ? <p className={sectionLabelClass}>Guida per guida</p> : null}
-        {orderedLessons.map((lesson) => {
-          const hasNote = !!lesson.notes?.trim();
-          const isExam = lesson.type === "esame";
-          const startDate = lesson.startsAt instanceof Date ? lesson.startsAt : new Date(lesson.startsAt);
-          const endDate = new Date(startDate.getTime() + lesson.durationMinutes * 60000);
-          const lessonStatus = (lesson.status ?? "").toLowerCase();
-          // Esito impostabile su guide non annullate/proposte già iniziate (mirror
-          // del "correctable"): permette di segnare effettuata e quindi valutare.
-          // NON sulle guide di gruppo: la presenza lì è di gruppo (tutti insieme,
-          // markGroupLessonAllPresent), non per-partecipante — e il type
-          // "group_lesson" non è un tipo guida valido per il check-in.
-          const canSetOutcome =
-            lessonStatus !== "cancelled" &&
-            lessonStatus !== "proposal" &&
-            !lesson.group &&
-            !isExam &&
-            startDate.getTime() - 10 * 60 * 1000 <= Date.now();
-          return (
-            <div key={lesson.id} className="flex gap-4 border-b border-[#f2f2f2] py-4">
-              <div className="min-w-[56px] pt-0.5 text-[12px] font-medium text-[#929292]">
-                {startDate.toLocaleDateString("it-IT", { day: "2-digit", month: "short" })}
-              </div>
-              <div className="flex-1">
-                <div className="mb-1 flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-semibold text-foreground">
-                    {startDate.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}
-                    {" – "}
-                    {endDate.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}
-                    {lesson.durationKnown ? (
-                      <span className="font-normal text-[#6a6a6a]">
-                        {" · "}
-                        {formatLessonDuration(lesson.durationMinutes)}
-                      </span>
-                    ) : null}
-                  </span>
-                  {lesson.group ? (
-                    <span
-                      className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#6a6a6a]"
-                    >
-                      <Users className="size-3" strokeWidth={2.2} />
-                      {lesson.group.kind === "moto" ? "Gruppo moto" : "Guida di gruppo"} ·{" "}
-                      {lesson.group.filled}/{lesson.group.capacity}
-                    </span>
-                  ) : (
-                    (lesson.types?.length ? lesson.types : [lesson.type]).map((t: string, i: number) => (
-                      <span
-                        key={i}
-                        // REG-716: tipo guida come testo, niente tag colorati.
-                        className={cn("text-[12.5px]", isExam ? "font-semibold text-[#111111]" : "font-medium text-[#6a6a6a]")}
-                      >
-                        {formatLessonType(t)}
-                      </span>
-                    ))
-                  )}
-                  {isExam && <ExamOutcomePill outcome={lesson.examOutcome} />}
-                  {isExam && !asExamOutcome(lesson.examOutcome) &&
-                    canRecordExamOutcome({
-                      type: lesson.type,
-                      status: lesson.status,
-                      studentId: register?.student?.id ?? null,
-                      startsAt: startDate,
-                    }) && (
-                      <button
-                        type="button"
-                        onClick={() => setOutcomeLessonId(lesson.id)}
-                        className="cursor-pointer text-[12.5px] font-semibold text-[#111111] underline decoration-[#c8c8c8] underline-offset-[3px] hover:decoration-[#111111]"
-                      >
-                        Registra esito
-                      </button>
-                    )}
-                  {/* Stellina storica: solo sulle guide che NON hanno il pagellino,
-                      altrimenti sarebbe un secondo voto accanto alla chip. */}
-                  {lesson.rating != null && !lesson.evaluations?.length && (
-                    <span className="ml-auto flex items-center gap-0.5 text-[10px]">
-                      {Array.from({ length: 5 }, (_, i) => (
-                        <span key={i} className={i < lesson.rating! ? "text-yellow-400" : "text-gray-200"}>★</span>
-                      ))}
-                    </span>
-                  )}
-                </div>
-                <p className="mb-1.5 text-[13px] font-medium text-[#6a6a6a]">
-                  {lesson.instructorName || "Istruttore n/d"} · {lesson.vehicleName || "Veicolo n/d"}
-                </p>
-                {lesson.id === latestIdoneoLessonId && register?.licenseNumber ? (
-                  <p className="mb-1.5 text-[13px] font-medium text-[#929292]">
-                    Patente{" "}
-                    <span className="font-semibold tabular-nums text-foreground">
-                      {register.licenseNumber}
-                    </span>
-                  </p>
-                ) : null}
-                <EvaluationRecap
-                  lessonId={lesson.id}
-                  rows={lesson.evaluations}
-                  open={openEvalLessonId === lesson.id}
-                  onToggle={(id) => setOpenEvalLessonId((cur) => (cur === id ? null : id))}
-                />
-                {editingNoteId === lesson.id ? (
-                  <div className="rounded-xl border border-[#ececec] bg-[#fafafa] p-3">
-                    {!lesson.group && !isExam ? (
-                      <>
-                        <p className="mb-1.5 text-[12px] font-medium text-[#929292]">Tipo di guida</p>
-                        <div className="mb-3 flex flex-wrap gap-1.5">
-                          {EDITABLE_LESSON_TYPES.map((t) => {
-                            const active = typesDraft.includes(t);
-                            return (
-                              <button
-                                key={t}
-                                type="button"
-                                onClick={() => toggleTypeDraft(t)}
-                                className={cn(
-                                  "cursor-pointer rounded-full px-3 py-1 text-[12.5px] font-medium transition-colors",
-                                  active
-                                    ? "bg-[#111111] text-white"
-                                    : "bg-white text-[#6a6a6a] ring-1 ring-[#e2e2e6] hover:bg-[#f2f2f4]",
-                                )}
-                              >
-                                {formatLessonType(t)}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </>
-                    ) : null}
-                    {canSetOutcome ? (
-                      <>
-                        <p className="mb-1.5 text-[12px] font-medium text-[#929292]">Esito</p>
-                        <div className="mb-3 grid grid-cols-2 gap-1.5 rounded-full bg-white p-[3px] shadow-clay-sink">
-                          <button
-                            type="button"
-                            onClick={() => setEsitoDraft(esitoDraft === "checked_in" ? null : "checked_in")}
-                            className={cn(
-                              "cursor-pointer rounded-full py-2 text-[13px] font-semibold transition-colors duration-200 ease-out",
-                              esitoDraft === "checked_in" ? "bg-[#1e1e1e] text-white shadow-clay-ink-sm" : "text-[#6a6a6a] hover:bg-[#f2f2f2]",
-                            )}
-                          >
-                            Presente
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setEsitoDraft(esitoDraft === "no_show" ? null : "no_show")}
-                            className={cn(
-                              "cursor-pointer rounded-full py-2 text-[13px] font-semibold transition-colors duration-200 ease-out",
-                              esitoDraft === "no_show" ? "bg-[#1e1e1e] text-white shadow-clay-ink-sm" : "text-[#6a6a6a] hover:bg-[#f2f2f2]",
-                            )}
-                          >
-                            Assente
-                          </button>
-                        </div>
-                      </>
-                    ) : null}
-                    {/* La valutazione a stellina singola non si compila più: al suo
-                        posto c'è il pagellino, che l'istruttore riempie dall'app.
-                        I voti già dati restano leggibili sopra, in sola lettura. */}
-                    <p className="mb-1 text-[12px] font-medium text-[#929292]">Note</p>
-                    <textarea
-                      autoFocus
-                      value={noteDraft}
-                      onChange={(e) => setNoteDraft(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Escape") setEditingNoteId(null);
-                      }}
-                      placeholder="Aggiungi note operative o osservazioni."
-                      disabled={noteSaving === lesson.id}
-                      rows={3}
-                      className="w-full resize-none rounded-[14px] border-0 bg-white px-3 py-2 text-[13px] leading-relaxed text-foreground shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus disabled:opacity-60"
-                    />
-                    <div className="mt-2 flex items-center gap-3">
-                      <button type="button" className={noteLinkClass} disabled={noteSaving === lesson.id} onClick={() => void saveNote(lesson)}>
-                        {noteSaving === lesson.id ? "Salvo…" : "Salva"}
-                      </button>
-                      <button
-                        type="button"
-                        className="text-[13px] font-medium text-[#929292] hover:text-foreground disabled:opacity-60"
-                        disabled={noteSaving === lesson.id}
-                        onClick={() => setEditingNoteId(null)}
-                      >
-                        Annulla
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="flex items-start gap-2">
-                    <p
-                      className={cn(
-                        "flex-1 text-[13px] leading-relaxed",
-                        hasNote ? "font-medium text-foreground" : "font-medium italic text-[#929292]",
-                      )}
-                    >
-                      {lesson.notes?.trim() || "Nessuna nota"}
-                    </p>
-                    <button
-                      type="button"
-                      className={cn(noteLinkClass, "shrink-0")}
-                      onClick={() => startEditNote(lesson)}
-                    >
-                      {hasNote ? "Modifica" : "Aggiungi"}
-                    </button>
-                  </div>
-                )}
-                {/* REG-720: il percorso Road della guida, una riga che apre il dettaglio in Road. */}
-                {studentRoad.byLesson.get(lesson.id) ? (
-                  <StudentRoadLine item={studentRoad.byLesson.get(lesson.id)!} all={studentRoad.data?.items ?? []} />
-                ) : null}
-              </div>
-            </div>
-          );
-        })}
       </div>
     );
   };
@@ -4882,15 +4869,6 @@ export function AutoscuoleStudentsPage({
                 />
               )}
               {drawerTab === "lessons" && renderPanelLessons()}
-              {drawerTab === "notes" && renderPanelNotes()}
-              {drawerTab === "road" && selectedStudentId ? (
-                <StudentRoadTab
-                  studentId={selectedStudentId}
-                  studentName={[register.student?.firstName, register.student?.lastName].filter(Boolean).join(" ")}
-                  data={studentRoad.data}
-                  instructorByLesson={instructorByLesson}
-                />
-              ) : null}
             </>
           ) : (
             <p className="text-sm text-muted-foreground">

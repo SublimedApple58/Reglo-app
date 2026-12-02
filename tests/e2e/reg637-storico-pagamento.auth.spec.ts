@@ -60,19 +60,27 @@ async function openChiara(page: Page) {
   await expect(page.getByTestId("student-lesson-row").first()).toBeVisible({ timeout: 30_000 });
 }
 
-const lessonRow = (page: Page, day: string) =>
-  page.getByTestId("student-lesson-row").filter({ hasText: day });
+// REG-823: la riga mostra solo il giorno (il mese è il titolo del gruppo); la
+// data intera sta in `data-date`. Il «chi e quando» è dentro la riga aperta.
+const lessonRow = (page: Page, monthDay: string) =>
+  page.locator(`[data-testid="student-lesson-row"][data-date$="-${monthDay}"]`);
+const openRow = async (row: ReturnType<typeof lessonRow>) => {
+  const toggle = row.getByTestId("lesson-row-toggle");
+  if ((await toggle.getAttribute("aria-expanded")) !== "true") await toggle.click();
+};
 
 test("web: riga «chi e quando» sotto l'etichetta + storico", async ({ page }) => {
   await openChiara(page);
 
   // Segnata pagata prima di REG-637: solo l'etichetta, nessuna riga.
-  const legacy = lessonRow(page, "13 ott");
-  await expect(legacy.getByText("Pagata", { exact: true })).toBeVisible();
+  const legacy = lessonRow(page, "10-13");
+  await expect(legacy.getByTestId("lesson-status-top")).toHaveText("Pagata");
+  await openRow(legacy);
   await expect(legacy.getByTestId("lesson-payment-trail")).toHaveCount(0);
 
   // Coperta da credito: lo storico arriva dal ledger, già oggi.
-  const covered = lessonRow(page, "20 ott");
+  const covered = lessonRow(page, "10-20");
+  await openRow(covered);
   const coveredTrail = covered.getByTestId("lesson-payment-trail");
   await expect(coveredTrail).toContainText("Coperta da credito");
   await expect(coveredTrail).toContainText("Titolare E2E");
@@ -80,9 +88,10 @@ test("web: riga «chi e quando» sotto l'etichetta + storico", async ({ page }) 
   await expect(covered.getByTestId("lesson-payment-history-trigger")).toHaveCount(0);
 
   // Gesto 1: segna pagata → riga col nome di chi l'ha fatto, niente storico.
-  const row = lessonRow(page, "06 ott");
+  const row = lessonRow(page, "10-06");
+  await openRow(row);
   await expect(row.getByTestId("lesson-payment-trail")).toHaveCount(0);
-  await row.getByRole("button", { name: "Segna pagata" }).click();
+  await row.getByRole("button", { name: "Segna pagata" }).first().click();
   const trail = row.getByTestId("lesson-payment-trail");
   await expect(trail).toContainText("Segnata pagata");
   await expect(trail).toContainText("Titolare E2E");
