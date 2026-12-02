@@ -220,7 +220,8 @@ export function FormerStudentsRows({
 /* ── Scheda ex allievo ───────────────────────────────────────────────── */
 
 const STATUS_LABELS: Record<string, string> = {
-  completed: "Completata",
+  // REG-824: una guida fatta dice la presenza, come nella scheda allievo.
+  completed: "Presente",
   checked_in: "Presente",
   no_show: "Assente",
   scheduled: "Programmata",

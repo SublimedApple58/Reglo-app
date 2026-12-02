@@ -3638,7 +3638,10 @@ export function AutoscuoleStudentsPage({
         ? "Presenza da segnare"
         : isFutureActive
           ? "In programma"
-          : formatStatus(lesson.status);
+          : // Guida fatta: a destra la presenza, come nel selettore dentro (non «Completata»).
+            outcome === "checked_in"
+            ? "Presente"
+            : formatStatus(lesson.status);
       const examOutcome = isExam ? asExamOutcome(lesson.examOutcome) : null;
       const canRecordOutcome =
         isExam &&
