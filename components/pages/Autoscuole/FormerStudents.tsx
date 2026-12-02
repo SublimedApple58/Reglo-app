@@ -9,8 +9,16 @@ import { LoadingDots } from "@/components/ui/loading-dots";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { sectionLabelClass } from "@/components/pages/Autoscuole/student-detail-ui";
 import { setManualPaymentStatus } from "@/lib/actions/autoscuole.actions";
-import { LessonPaymentTrail } from "./LessonPaymentTrail";
-import { LessonFilters, LessonKeyRow, LessonMonth, LessonRow, groupByMonth } from "./student-lessons-ui";
+import { PaymentHistoryLink, paymentTrailSummary } from "./LessonPaymentTrail";
+import {
+  LessonFilters,
+  LessonMonth,
+  LessonPayment,
+  LessonRow,
+  groupByMonth,
+  lessonCtaSizeClass,
+  lessonMinorLinkClass,
+} from "./student-lessons-ui";
 import {
   assignFormerStudentName,
   getAutoscuolaFormerStudentDetail,
@@ -219,6 +227,7 @@ const STATUS_LABELS: Record<string, string> = {
   confirmed: "Programmata",
   cancelled: "Annullata",
   proposal: "Proposta",
+  pending_review: "Presenza da segnare",
 };
 
 const TYPE_LABELS: Record<string, string> = {
@@ -267,7 +276,20 @@ function FormerLessonRow({
         : lesson.creditApplied
           ? "Coperta da credito"
           : null;
-  const capsule = "h-[34px] px-[15px] text-[13.5px] !shadow-clay-raise-sm";
+  const lessonLabel = `${start.toLocaleDateString("it-IT", { weekday: "short", day: "numeric", month: "short", year: "numeric" })} · ${time(start)}`;
+  // REG-824: riga chiusa in sola lettura, il pagamento si gestisce da aperta.
+  const trail = paymentTrailSummary(lesson.paymentHistory, {
+    manualPaymentStatus: lesson.manualPaymentStatus,
+    creditApplied: lesson.creditApplied,
+  });
+  const settled = paid ? "Pagata" : lesson.creditApplied && !canMarkPaid ? "Coperta da credito" : null;
+  const trailText = trail?.current
+    ? settled
+      ? trail.actorName
+        ? `da ${trail.actorName}`
+        : null
+      : `${trail.label} il ${trail.day}${trail.actorName ? ` da ${trail.actorName}` : ""}`
+    : null;
   return (
     <LessonRow
       testId="former-lesson-row"
@@ -291,59 +313,52 @@ function FormerLessonRow({
       statusBottom={payment ? status : null}
       open={open}
       onToggle={payment ? onToggle : undefined}
-      action={
-        canMarkPaid ? (
-          <Button
-            variant="outline"
-            size="bare"
-            className={capsule}
-            data-testid="former-mark-paid"
-            loading={saving}
-            onClick={() => onSetPaid(lesson, "paid")}
-          >
-            Segna pagata
-          </Button>
-        ) : null
-      }
     >
       {payment
         ? () => (
-        <>
-          <LessonKeyRow first label="Pagamento" value={payment} strong={canMarkPaid} />
-          <div className="-mt-2 pb-1 empty:hidden">
-            <LessonPaymentTrail
-              history={lesson.paymentHistory}
-              manualPaymentStatus={lesson.manualPaymentStatus}
-              creditApplied={lesson.creditApplied}
-              lessonLabel={`${start.toLocaleDateString("it-IT", { weekday: "short", day: "numeric", month: "short", year: "numeric" })} · ${time(start)}`}
+            <LessonPayment
+              first
+              settled={settled}
+              when={settled && trail?.current ? `il ${trail.day}` : null}
+              whenTitle={settled && trail?.current ? `${trail.day}, ${trail.time}` : undefined}
+              note={payment}
+              cta={
+                canMarkPaid ? (
+                  <Button
+                    size="bare"
+                    className={lessonCtaSizeClass}
+                    data-testid="former-mark-paid"
+                    loading={saving}
+                    onClick={() => onSetPaid(lesson, "paid")}
+                  >
+                    Segna pagata
+                  </Button>
+                ) : null
+              }
+              trail={trailText}
+              history={
+                (lesson.paymentHistory?.length ?? 0) >= 2 ? (
+                  <PaymentHistoryLink
+                    history={lesson.paymentHistory}
+                    lessonLabel={lessonLabel}
+                    className={lessonMinorLinkClass}
+                  />
+                ) : null
+              }
+              undo={
+                paid ? (
+                  <button
+                    type="button"
+                    className={lessonMinorLinkClass}
+                    data-testid="former-mark-unpaid"
+                    disabled={saving}
+                    onClick={() => onSetPaid(lesson, "unpaid")}
+                  >
+                    Segna da pagare
+                  </button>
+                ) : null
+              }
             />
-          </div>
-          {canMarkPaid || paid ? (
-            <div className="pt-2">
-              {canMarkPaid ? (
-                <Button
-                  size="bare"
-                  className="h-[34px] px-[15px] text-[13.5px]"
-                  loading={saving}
-                  onClick={() => onSetPaid(lesson, "paid")}
-                >
-                  Segna pagata
-                </Button>
-              ) : (
-                <Button
-                  variant="outline"
-                  size="bare"
-                  className={capsule}
-                  data-testid="former-mark-unpaid"
-                  loading={saving}
-                  onClick={() => onSetPaid(lesson, "unpaid")}
-                >
-                  Segna da pagare
-                </Button>
-              )}
-            </div>
-          ) : null}
-        </>
           )
         : null}
     </LessonRow>

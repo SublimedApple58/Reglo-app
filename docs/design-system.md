@@ -280,9 +280,15 @@ l'esame prenotato è una card bianca). Dal REG-823 anche l'elenco guide è senza
 (`student-lessons-ui.tsx`: `LessonRow`, `LessonFilters`, `LessonMonth`,
 `LessonSection`, `LessonKeyRow`, `LessonScore`, `Fold`): stato e pagamento sono
 due righe di testo a destra (nero solo ciò che è da incassare), i filtri una
-riga di testo coi contatori, le scelte dentro la guida un elenco con la spunta.
-Capsule da 34px (`lessonCapsuleClass`, o `<Button size="bare">` con
-`!shadow-clay-raise-sm`). `Pill` e `inlineLinkClass` restano solo nella scheda
+riga di testo coi contatori. Dal REG-824 la riga chiusa è in sola lettura e i
+controlli stanno nella guida aperta: `LessonField` (riga da 68px con filo),
+`LessonPresence` (selettore incassato 236×42, raggio 13, cursore raggio 10 con
+tinta tenue: verde `#e6f4ea`/`#1c6a3b`, rosa `#fbe9e8`/`#a5322b`),
+`LessonPayment` (CTA nera `<Button size="bare">` con `lessonCtaSizeClass`, 38px;
+azione secondaria `lessonQuietActionClass`; link piccoli `lessonMinorLinkClass`),
+`LessonNote` (campo `#f6f6f6`, raggio 14), `LessonCheck` (casella 18px, raggio 6),
+`lessonDangerLinkClass` (link rosso `#b3261e`). Capsule da 34px
+(`lessonCapsuleClass`) restano per i bottoni secondari fuori dalle righe. `Pill` e `inlineLinkClass` restano solo nella scheda
 Costi del consorzio.
 
 ## 5. Ombre

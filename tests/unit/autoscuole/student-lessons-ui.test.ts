@@ -6,6 +6,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import {
   LessonFilters,
+  LessonPayment,
+  LessonPresence,
   LessonRow,
   groupByMonth,
 } from "@/components/pages/Autoscuole/student-lessons-ui";
@@ -76,12 +78,11 @@ describe("LessonRow", () => {
     expect(open).toContain("DENTRO");
   });
 
-  it("l'azione rapida («Segna pagata») si vede solo a riga chiusa", () => {
-    const action = React.createElement("button", null, "Segna pagata");
-    expect(render({ action })).toContain("Segna pagata");
-    expect(render({ action, open: true, onToggle: () => undefined, children: () => null })).not.toContain(
-      "Segna pagata",
-    );
+  it("«Presenza da segnare» sulla seconda riga è una cosa da fare: nera (REG-824)", () => {
+    const todo = render({ statusTop: "Da pagare", statusBottom: "Presenza da segnare", statusBottomStrong: true });
+    expect(todo).toMatch(/text-\[#111111\][^>]*data-testid="lesson-status-bottom">Presenza da segnare/);
+    const quiet = render({ statusTop: "Pagata", statusTopQuiet: true, statusBottom: "Presente" });
+    expect(quiet).toMatch(/text-\[#8a8a8a\][^>]*data-testid="lesson-status-bottom">Presente/);
   });
 
   it("una guida che non c'è stata ha l'orario barrato", () => {
@@ -105,5 +106,54 @@ describe("LessonFilters", () => {
     expect(html).toMatch(/aria-selected="false"[^>]*data-testid="lesson-filter-all"/);
     expect(html).toContain(">7<");
     expect(html).toContain(">3<");
+  });
+});
+
+/** REG-824 — i controlli dentro la guida aperta. */
+describe("LessonPresence", () => {
+  const render = (value: "checked_in" | "no_show" | null) =>
+    renderToStaticMarkup(React.createElement(LessonPresence, { value, onChange: () => undefined }));
+
+  it("senza esito nessuna delle due è scelta", () => {
+    const html = render(null);
+    expect(html.match(/aria-checked="false"/g)).toHaveLength(2);
+    expect(html).toContain("opacity-0");
+  });
+
+  it("segna la scelta e sposta il cursore su Assente", () => {
+    expect(render("checked_in")).toMatch(/aria-checked="true"[^>]*data-testid="lesson-outcome-checked_in"/);
+    const absent = render("no_show");
+    expect(absent).toMatch(/aria-checked="true"[^>]*data-testid="lesson-outcome-no_show"/);
+    expect(absent).toContain("translate-x-full");
+  });
+});
+
+describe("LessonPayment", () => {
+  const cta = React.createElement("button", null, "Segna pagata");
+  const undo = React.createElement("button", null, "Segna da pagare");
+
+  it("da pagare: la CTA e l'azione secondaria, senza riga sotto", () => {
+    const html = renderToStaticMarkup(
+      React.createElement(LessonPayment, { cta, quietAction: React.createElement("button", null, "Copri con credito") }),
+    );
+    expect(html).toContain("Segna pagata");
+    expect(html).toContain("Copri con credito");
+    expect(html).not.toContain("lesson-payment-trail");
+  });
+
+  it("pagata: lo stato con la data al posto della CTA, e sotto chi e «Segna da pagare»", () => {
+    const html = renderToStaticMarkup(
+      React.createElement(LessonPayment, { settled: "Pagata", when: "il 14 nov", cta, trail: "da Mario Rossi", undo }),
+    );
+    expect(html).toContain("Pagata");
+    expect(html).toContain("il 14 nov");
+    expect(html).not.toContain("Segna pagata");
+    expect(html).toContain("da Mario Rossi");
+    expect(html).toContain("Segna da pagare");
+  });
+
+  it("l'importo compare solo se c'è", () => {
+    expect(renderToStaticMarkup(React.createElement(LessonPayment, { cta }))).not.toContain("€");
+    expect(renderToStaticMarkup(React.createElement(LessonPayment, { cta, amount: "45,00 €" }))).toContain("45,00 €");
   });
 });

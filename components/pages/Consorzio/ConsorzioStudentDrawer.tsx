@@ -18,10 +18,11 @@ import {
 import { EXAM_OUTCOME_LABELS, asExamOutcome } from "@/lib/autoscuole/exam-outcome";
 import { formatLessonDuration } from "@/lib/autoscuole/lesson-duration";
 import {
+  LessonField,
   LessonMonth,
   LessonRow,
   groupByMonth,
-  lessonCapsuleClass,
+  lessonCtaSizeClass,
   lessonGhostClass,
 } from "@/components/pages/Autoscuole/student-lessons-ui";
 import {
@@ -157,6 +158,8 @@ export function ConsorzioStudentDrawer({
   // Esame di cui si sta registrando l'esito: stessa modalina di agenda e
   // dettaglio allievo delle autoscuole.
   const [outcomeExamId, setOutcomeExamId] = React.useState<string | null>(null);
+  // REG-824: la riga chiusa è in sola lettura, «Registra esito» sta dentro quella aperta.
+  const [openExamId, setOpenExamId] = React.useState<string | null>(null);
   const [editingPhone, setEditingPhone] = React.useState(false);
   const [phoneDraft, setPhoneDraft] = React.useState("");
   const [phoneSaving, setPhoneSaving] = React.useState(false);
@@ -464,18 +467,28 @@ export function ConsorzioStudentDrawer({
                     statusTop={row.settled ? "Saldato" : "Da saldare"}
                     statusTopQuiet={row.settled}
                     statusBottom={formatMoney(row.price)}
-                    action={
-                      canRecord ? (
-                        <button
-                          type="button"
-                          className={lessonCapsuleClass}
-                          onClick={() => setOutcomeExamId(row.appointmentId)}
-                        >
-                          Registra esito
-                        </button>
-                      ) : null
+                    open={openExamId === row.appointmentId}
+                    onToggle={
+                      canRecord
+                        ? () => setOpenExamId((id) => (id === row.appointmentId ? null : row.appointmentId))
+                        : undefined
                     }
-                  />
+                  >
+                    {canRecord
+                      ? () => (
+                          <LessonField first label="Esito" caption="Da registrare">
+                            <Button
+                              size="bare"
+                              className={lessonCtaSizeClass}
+                              data-testid="exam-record-outcome"
+                              onClick={() => setOutcomeExamId(row.appointmentId)}
+                            >
+                              Registra esito
+                            </Button>
+                          </LessonField>
+                        )
+                      : null}
+                  </LessonRow>
                 );
               }
               const end = new Date(start.getTime() + row.durationMinutes * 60000);

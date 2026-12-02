@@ -158,11 +158,10 @@ test("scheda ex allievo: sola lettura, pagamento registrabile", async ({ page })
   await shot(page, "02-scheda-ex-allievo", await panelClip(page));
 
   // Registra il pagamento della penale: il saldo scende di una guida.
-  await panel
-    .getByTestId("former-lesson-row")
-    .filter({ hasText: "Penale annullamento" })
-    .getByTestId("former-mark-paid")
-    .click();
+  // REG-824: la riga chiusa è in sola lettura, «Segna pagata» sta in quella aperta.
+  const penalty = panel.getByTestId("former-lesson-row").filter({ hasText: "Penale annullamento" });
+  await penalty.getByTestId("lesson-row-toggle").click();
+  await penalty.getByTestId("former-mark-paid").click();
   await expect(panel.getByTestId("former-panel-balance")).toContainText("2 guide", { timeout: 30_000 });
   await expect(panel.getByTestId("former-lesson-row")).toHaveCount(2);
   await panel.getByRole("button", { name: /Tutte/ }).click();

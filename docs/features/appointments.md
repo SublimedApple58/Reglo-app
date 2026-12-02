@@ -63,7 +63,7 @@ Il web `EditAppointmentDialog` ora ha gli stessi controlli della "Gestisci guida
 
 ## Modifica dettagli guida dallo storico allievo (2026-07-16)
 Oltre che dal blocco agenda / foglio "Gestisci guida", **tipo guida + valutazione + note** di una guida si modificano ora anche dalla **sezione Allievi → dettaglio → storico guide**, sia web che mobile — stesso canale `updateAutoscuolaAppointmentDetails` (`lessonTypes`/`lessonType`, `rating`, `notes`; si inviano solo i campi cambiati). Permessi: owner tutte le guide, istruttore solo le proprie (guardia BE "Puoi modificare solo le tue guide"), allievo mai (REG-796: «Operazione non consentita» prima di cercare la guida). La valutazione è mostrata/editabile solo su guide **effettuate** (`checked_in`/`completed`/`no_show`); il tipo non compare per esami/guide di gruppo.
-- **Web**: dal REG-823 dentro la guida aperta della tab **Guide** (`AutoscuoleStudentsPage`, `renderPanelLessons`): la nota con «Modifica»/«Salva», e due righe a scelta che salvano subito, «Presenza» (Presente / Assente) e «Tipo di guida» (più voci, l'ultima non si toglie). Prima era un riquadro unico nel tab Note.
+- **Web**: dentro la guida aperta della tab **Guide** (`AutoscuoleStudentsPage`, `renderPanelLessons`). Dal REG-824: «Presenza» è un selettore Presente / Assente che salva al clic (`LessonPresence`), la nota è un campo sempre pronto che si salva uscendo o con ⌘/Ctrl+Invio (`LessonNote`, Esc rimette il testo salvato), «Tipo di guida» sono caselle che salvano al clic (più voci, l'ultima non si toglie). Fino al REG-823 era un riquadro unico nel tab Note.
 - **Durata nello storico (REG-760, 20/11/2026)**: le righe della scheda allievo (tab Guide e Note) e degli ex allievi mostrano «09:00 – 10:00 · 1 h» con `formatLessonDuration` (`lib/autoscuole/lesson-duration.ts`: «45 min», «1 h», «1 h 30»). La durata viene da `endsAt − startsAt`; `getAutoscuolaStudentDrivingRegister` (`buildDrivingRegisterData`) aggiunge `durationKnown` (false senza `endsAt`, es. esame da fissare) perché `durationMinutes` lì ha un minimo di 30. Gemella mobile: `formatLessonDuration` in `reglo-mobile/src/utils/date.ts`.
 - **Mobile**: la riga dello storico (`StudentNotesDetailScreen`) apre il foglio `manage-lesson-details` (seed minimale su `manageLessonStore`), registrato anche nello stack `notes`. Vedi `reglo-mobile/docs/features/notes.md`.
 
@@ -143,6 +143,16 @@ Le tab Guide, Note e Road del drawer allievo sono diventate una (`renderPanelLes
 - Niente pillole: `Pill`, `ExamOutcomePill` e i link sottolineati sono usciti da questi tre elenchi. Le stesse righe nel drawer del consorzio (`ConsorzioStudentDrawer.tsx`) e nella scheda degli ex allievi (`FormerStudents.tsx`).
 - Tolti perché doppioni dell'elenco: «Ultime guide» e la lista sotto la mappa d'insieme. Il contatore «Note (n)» sulla tab non c'è più.
 - Test: `tests/unit/autoscuole/student-lessons-ui.test.ts`; e2e `reg637-storico-pagamento` (riga aperta, `data-date`) e `reg716-road-nav` (`pane=lessons`).
+
+### Rifinitura di righe e azioni (REG-824, 2026-12-02)
+
+Anteprima approvata a5-A. Vale per i tre elenchi (scheda allievo, consorzio, ex allievi).
+
+- **Riga chiusa in sola lettura**: nessun bottone (`LessonRow` non ha più `action`). A destra due righe di testo, nere solo se c'è da fare: «Da pagare» sopra, «Presenza da segnare» sotto (`statusBottomStrong`). «Presenza da segnare» sostituisce lo stato `pending_review`, che prima usciva non tradotto, e vale anche per una guida finita senza esito. «Istruttore · veicolo · tipo» sta su una riga e si tronca.
+- **Guida aperta**, nell'ordine: percorso Road e pagellino (come prima), poi le righe `LessonField` separate da un filo: «Presenza» (`LessonPresence`: selettore incassato, cursore verde tenue su Presente e rosa tenue su Assente), «Pagamento» (`LessonPayment`), poi nota, tipo di guida (caselle quadrate arrotondate `LessonCheck`, piccole) e il link rosso «Rimuovi dallo storico» / «Annulla guida».
+- **Pagamento**: da pagare = «Copri con credito» in grigio + CTA nera «Segna pagata»; chiuso = «✓ Pagata il 14 nov» (ora completa nel `title`), e sotto chi l'ha segnata, «Storico» (solo con almeno 2 eventi) e «Segna da pagare». I dati vengono da `paymentTrailSummary` / `PaymentHistoryLink` (`LessonPaymentTrail.tsx`). **Importo**: il prezzo della guida non arriva alla scheda; compare solo l'importo della penale (`penaltyAmount`) sulle penali.
+- **Consorzio**: «Registra esito» dell'esame sta dentro la riga aperta (riga «Esito · Da registrare» + CTA). **Ex allievi**: stessa riga «Pagamento».
+- Testid: `lesson-outcome-checked_in|no_show`, `lesson-mark-paid`, `lesson-mark-unpaid`, `lesson-cover-credit`, `lesson-payment`, `lesson-payment-state`, `lesson-payment-trail`, `lesson-note`, `lesson-types`, `lesson-remove|lesson-cancel`, `former-mark-paid|unpaid`, `exam-record-outcome`.
 
 ## Prenotazione multipla anche da web (REG-590, 2026-10-02)
 

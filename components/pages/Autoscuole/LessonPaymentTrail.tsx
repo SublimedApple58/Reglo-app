@@ -3,19 +3,19 @@
 import * as React from "react";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { motion } from "motion/react";
-import { History, X } from "lucide-react";
+import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { PaymentHistoryEvent, PaymentHistoryKind } from "@/lib/autoscuole/payment-history";
 
 /**
- * REG-637 — "quando e da chi" sotto le etichette pagamento di una guida, nel
- * tab Guide del dettaglio allievo.
+ * REG-637 — "quando e da chi" sullo stato pagamento di una guida, nel tab
+ * Guide del dettaglio allievo. Dal REG-824 la riga la disegna `LessonPayment`
+ * (student-lessons-ui): qui restano i dati e lo storico.
  *
- * - Una riga discreta con l'ultimo gesto: «Segnata pagata · 12 ott, 18:40 ·
- *   Mario Rossi». Compare solo se racconta lo stato ATTUALE: se dopo l'ultimo
- *   gesto la guida è cambiata da sola (annullo, penale) la riga tacerebbe il
- *   vero e la nascondiamo.
- * - Con almeno 2 eventi, «Storico» apre la timeline completa.
+ * - `paymentTrailSummary`: l'ultimo gesto («Segnata pagata», quando, chi) e se
+ *   racconta lo stato ATTUALE: se dopo l'ultimo gesto la guida è cambiata da
+ *   sola (annullo, penale) la riga tacerebbe il vero e va nascosta.
+ * - `PaymentHistoryLink`: con almeno 2 eventi, «Storico» apre la timeline.
  * - Guide senza storico (segnate prima di REG-637): niente, come prima.
  */
 
@@ -75,52 +75,47 @@ export const lastEventMatchesState = (
   }
 };
 
-export function LessonPaymentTrail({
-  history,
-  manualPaymentStatus,
-  creditApplied,
-  lessonLabel,
-}: {
-  history: PaymentHistoryEvent[] | undefined;
-  manualPaymentStatus: string | null;
-  creditApplied: boolean;
-  /** Es. «mar 17 set · 16:00», sottotitolo dello storico. */
-  lessonLabel: string;
-}) {
+/**
+ * REG-824 — l'ultimo gesto a parole, per la riga «Pagamento» della guida
+ * aperta. `current` = racconta lo stato attuale (vedi lastEventMatchesState).
+ */
+export function paymentTrailSummary(
+  history: PaymentHistoryEvent[] | undefined,
+  state: { manualPaymentStatus: string | null; creditApplied: boolean },
+) {
   if (!history?.length) return null;
   const last = history[0];
-  const showLine = lastEventMatchesState(last, { manualPaymentStatus, creditApplied });
-  const showHistory = history.length >= 2;
-  if (!showLine && !showHistory) return null;
-
   const thisYear = romeYear(new Date());
   const when = formatWhen(last.at, romeYear(new Date(last.at)) !== thisYear);
+  return {
+    kind: last.kind,
+    label: KIND_LABEL[last.kind],
+    day: when.day,
+    time: when.time,
+    actorName: last.actorName ?? null,
+    current: lastEventMatchesState(last, state),
+    count: history.length,
+  };
+}
 
+/** «Storico» come link di testo: apre la timeline completa (solo con almeno 2 eventi). */
+export function PaymentHistoryLink({
+  history,
+  lessonLabel,
+  className,
+}: {
+  history: PaymentHistoryEvent[] | undefined;
+  lessonLabel: string;
+  className?: string;
+}) {
+  if (!history || history.length < 2) return null;
   return (
-    <div
-      className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] leading-[18px] text-[#6a6a6a]"
-      data-testid="lesson-payment-trail"
-    >
-      {showLine && (
-        <span className="inline-flex min-w-0 items-center gap-1.5">
-          <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", KIND_DOT[last.kind])} />
-          <span className="font-medium text-[#222222]">{KIND_LABEL[last.kind]}</span>
-          <span aria-hidden className="text-[#c4c4c4]">·</span>
-          <span className="tabular-nums">
-            {when.day}, {when.time}
-          </span>
-          {last.actorName && (
-            <>
-              <span aria-hidden className="text-[#c4c4c4]">·</span>
-              <span className="truncate">{last.actorName}</span>
-            </>
-          )}
-        </span>
-      )}
-      {showHistory && (
-        <PaymentHistoryPopover history={history} lessonLabel={lessonLabel} thisYear={thisYear} />
-      )}
-    </div>
+    <PaymentHistoryPopover
+      history={history}
+      lessonLabel={lessonLabel}
+      thisYear={romeYear(new Date())}
+      plainClassName={className}
+    />
   );
 }
 
@@ -128,32 +123,26 @@ function PaymentHistoryPopover({
   history,
   lessonLabel,
   thisYear,
+  plainClassName,
 }: {
   history: PaymentHistoryEvent[];
   lessonLabel: string;
   thisYear: string;
+  /** Classe del link di solo testo che apre lo storico. */
+  plainClassName?: string;
 }) {
   const [open, setOpen] = React.useState(false);
   return (
     <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
       <PopoverPrimitive.Trigger asChild>
-        <button
-          type="button"
-          data-testid="lesson-payment-history-trigger"
-          className={cn(
-            "group inline-flex cursor-pointer items-center gap-1 rounded-full px-1.5 py-0.5 -mx-1.5 font-medium text-[#222222] transition-colors hover:bg-[#f2f2f2]",
-            open && "bg-[#f2f2f2]",
-          )}
-        >
-          <History className="size-3 text-[#8a8a8a] transition-colors group-hover:text-[#222222]" strokeWidth={2.3} aria-hidden />
+        <button type="button" data-testid="lesson-payment-history-trigger" className={plainClassName}>
           Storico
-          <span className="tabular-nums text-[#8a8a8a]">{history.length}</span>
         </button>
       </PopoverPrimitive.Trigger>
       <PopoverPrimitive.Portal>
         <PopoverPrimitive.Content
           side="bottom"
-          align="start"
+          align="end"
           sideOffset={8}
           collisionPadding={12}
           data-testid="lesson-payment-history"

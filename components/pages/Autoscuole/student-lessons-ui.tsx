@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ChevronDown } from "lucide-react";
+import { Check, ChevronDown, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -57,9 +57,9 @@ export function FoldChevron({ open, className }: { open: boolean; className?: st
       aria-hidden
       strokeWidth={2.2}
       className={cn(
-        "size-[18px] shrink-0 transition-transform duration-[260ms]",
+        "size-[18px] shrink-0 transition-[transform,color] duration-[260ms]",
         EASE_CSS,
-        open ? "rotate-180 text-[#111111]" : "text-[#b0b0b0]",
+        open ? "rotate-180 text-[#111111]" : "text-[#9a9a9a]",
         className,
       )}
     />
@@ -158,10 +158,10 @@ export function LessonMonth({ first, children }: { first?: boolean; children: Re
 }
 
 /**
- * Una guida nell'elenco. Chiusa: giorno, orario, chi e con cosa, una terza riga
- * grigia (`meta`), la miniatura del percorso, e a destra due righe di testo
- * (sopra il pagamento, sotto lo stato). `action` è il bottone che resta fuori
- * anche a riga chiusa («Segna pagata»). Con `children` la riga si apre.
+ * Una guida nell'elenco. Chiusa è SOLO lettura (REG-824): giorno, orario, chi e
+ * con cosa su una riga sola, una terza riga grigia (`meta`), la miniatura del
+ * percorso e a destra due righe di testo (sopra il pagamento, sotto lo stato),
+ * nere quando c'è qualcosa da fare. Ogni azione sta dentro la riga aperta.
  */
 export function LessonRow({
   startsAt,
@@ -172,10 +172,10 @@ export function LessonRow({
   statusTop,
   statusTopQuiet,
   statusBottom,
+  statusBottomStrong,
   off,
   open = false,
   onToggle,
-  action,
   children,
   testId,
 }: {
@@ -188,11 +188,12 @@ export function LessonRow({
   /** Il testo in alto a destra è un'informazione (grigia), non una cosa da fare (nera). */
   statusTopQuiet?: boolean;
   statusBottom?: React.ReactNode;
+  /** La seconda riga è una cosa da fare («Presenza da segnare»): nera. */
+  statusBottomStrong?: boolean;
   /** Guida che non c'è stata (annullata, assenza): orario barrato e giorno grigio. */
   off?: boolean;
   open?: boolean;
   onToggle?: () => void;
-  action?: React.ReactNode;
   /** Il contenuto della riga aperta: una funzione, così esiste solo mentre serve (una mappa alla volta). */
   children?: (() => React.ReactNode) | null;
   testId?: string;
@@ -213,57 +214,72 @@ export function LessonRow({
       <span className="block tabular-nums">
         <b
           className={cn(
-            "block text-[22px] font-semibold leading-none tracking-[-0.5px]",
+            "block text-[22px] font-semibold leading-none tracking-[-0.2px]",
             off ? "text-[#a3a3a3]" : "text-[#111111]",
           )}
         >
           {d.getDate()}
         </b>
-        <span className="mt-1 block text-[12.5px] text-[#929292]">{DAYS[d.getDay()]}</span>
+        <span className="mt-1.5 block text-[12.5px] leading-none text-[#8a8a8a]">{DAYS[d.getDay()]}</span>
       </span>
       <span className="block min-w-0">
         <span
           className={cn(
-            "block whitespace-nowrap text-[15.5px] font-semibold tracking-[-0.1px] tabular-nums",
+            "block whitespace-nowrap text-[15.5px] font-semibold tabular-nums",
             off ? "text-[#a3a3a3] line-through decoration-[#cfcfcf]" : "text-[#111111]",
           )}
         >
           {title}
         </span>
-        {subtitle ? <span className="mt-[3px] block text-[13.5px] leading-[1.35] text-[#6a6a6a]">{subtitle}</span> : null}
+        {subtitle ? (
+          <span className="mt-[5px] block truncate text-[13.5px] text-[#6a6a6a]" data-testid="lesson-subtitle">
+            {subtitle}
+          </span>
+        ) : null}
         {meta ? (
-          <span className="mt-1.5 block truncate text-[12.5px] tabular-nums text-[#929292]" data-testid="lesson-meta">
+          <span className="mt-1 block truncate text-[12.5px] tabular-nums text-[#929292]" data-testid="lesson-meta">
             {meta}
           </span>
         ) : null}
       </span>
-      <span className="block">{thumb}</span>
-      <span className="block text-right">
-        {statusTop ? (
-          <b
-            className={cn(
-              "block whitespace-nowrap text-[13.5px]",
-              statusTopQuiet ? "font-medium text-[#6a6a6a]" : "font-semibold text-[#111111]",
-            )}
-            data-testid="lesson-status-top"
-          >
-            {statusTop}
-          </b>
-        ) : null}
-        {statusBottom ? (
-          <span className="mt-[3px] block text-[13px] tabular-nums text-[#6a6a6a]" data-testid="lesson-status-bottom">
-            {statusBottom}
-          </span>
-        ) : null}
+      <span className="flex items-center gap-3.5">
+        {thumb}
+        <span className="block whitespace-nowrap text-right">
+          {statusTop ? (
+            <span
+              className={cn(
+                "block text-[14.5px]",
+                statusTopQuiet ? "font-medium text-[#6a6a6a]" : "font-semibold text-[#111111]",
+              )}
+              data-testid="lesson-status-top"
+            >
+              {statusTop}
+            </span>
+          ) : null}
+          {statusBottom ? (
+            <span
+              className={cn(
+                "mt-[5px] block text-[13px] tabular-nums",
+                statusBottomStrong ? "font-medium text-[#111111]" : "text-[#8a8a8a]",
+              )}
+              data-testid="lesson-status-bottom"
+            >
+              {statusBottom}
+            </span>
+          ) : null}
+        </span>
+        {onToggle ? <FoldChevron open={open} className="size-4" /> : null}
       </span>
-      {onToggle ? <FoldChevron open={open} className="mt-px" /> : <span />}
     </>
   );
-  const rowClass =
-    "grid w-full grid-cols-[46px_minmax(0,1fr)_60px_134px_18px] items-start gap-3 py-4 text-left";
+  const rowClass = cn(
+    "grid w-full grid-cols-[46px_minmax(0,1fr)_auto] items-center gap-3.5 pt-[18px] text-left transition-[padding] duration-[260ms]",
+    EASE_CSS,
+    open ? "pb-2.5" : "pb-[18px]",
+  );
   return (
     <div
-      className="border-b border-[#efefef]"
+      className="border-b border-[#ececec]"
       data-testid={testId}
       // La data intera per chi cerca la riga (test, automazioni): a schermo c'è solo il giorno.
       data-date={`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`}
@@ -281,14 +297,9 @@ export function LessonRow({
       ) : (
         <div className={rowClass}>{body}</div>
       )}
-      {action && !open ? (
-        <div className={cn("pointer-events-none mb-3.5 mr-[30px] flex justify-end", meta ? "-mt-[30px]" : "-mt-1")}>
-          <span className="pointer-events-auto flex items-center gap-2">{action}</span>
-        </div>
-      ) : null}
       {children ? (
         <Fold open={open}>
-          <div className="pb-6 pl-[58px] pt-0.5">{open || shown ? children() : null}</div>
+          <div className="pb-[22px] pl-[60px]">{open || shown ? children() : null}</div>
         </Fold>
       ) : null}
     </div>
@@ -402,5 +413,299 @@ export function LessonKeyRow({
     <div className={cls} data-testid={testId}>
       {body}
     </div>
+  );
+}
+
+/* ───────────── REG-824 — i controlli dentro la guida aperta ───────────── */
+
+/** Link rosso di solo testo: l'azione che toglie («Rimuovi dallo storico», «Annulla guida»). */
+export const lessonDangerLinkClass =
+  "cursor-pointer text-[13.5px] font-semibold text-[#b3261e] transition-opacity duration-200 ease-out hover:opacity-70 disabled:cursor-default disabled:opacity-50";
+
+/** Azione secondaria di solo testo accanto alla CTA («Copri con credito»). */
+export const lessonQuietActionClass =
+  "inline-flex h-[38px] shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full px-3 text-[13.5px] font-semibold text-[#6a6a6a] transition-colors duration-200 ease-out hover:text-[#111111] disabled:cursor-default disabled:opacity-50";
+
+/** Link piccolo grigio della riga sotto il pagamento («Storico», «Segna da pagare»). */
+export const lessonMinorLinkClass =
+  "cursor-pointer whitespace-nowrap text-[13px] font-semibold text-[#6a6a6a] transition-colors duration-200 ease-out hover:text-[#111111] disabled:cursor-default disabled:opacity-50";
+
+/** La CTA nera della guida aperta: misure da passare al `Button` di base. */
+export const lessonCtaSizeClass = "h-[38px] px-[18px] text-[14px]";
+
+/**
+ * Una riga della guida aperta: a sinistra etichetta (e una riga grigia sotto),
+ * a destra il controllo. Alta 68px, separata da un filo.
+ */
+export function LessonField({
+  label,
+  caption,
+  first,
+  children,
+  testId,
+}: {
+  label: React.ReactNode;
+  caption?: React.ReactNode;
+  first?: boolean;
+  children?: React.ReactNode;
+  testId?: string;
+}) {
+  return (
+    <div
+      className={cn("flex min-h-[68px] items-center justify-between gap-4", !first && "border-t border-[#eeeeee]")}
+      data-testid={testId}
+    >
+      <div className="min-w-0">
+        <div className="text-[14.5px] font-semibold text-[#111111]">{label}</div>
+        {caption ? <div className="mt-[3px] text-[13px] tabular-nums text-[#8a8a8a]">{caption}</div> : null}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+export type LessonPresenceValue = "checked_in" | "no_show" | null;
+
+const PRESENCE_OPTIONS = [
+  { value: "checked_in", label: "Presente", Icon: Check, on: "text-[#1c6a3b]" },
+  { value: "no_show", label: "Assente", Icon: X, on: "text-[#a5322b]" },
+] as const;
+
+/**
+ * Presente / Assente: un selettore incassato con il cursore che scorre e prende
+ * una tinta tenue (verde, rosa). Senza scelta il cursore non c'è.
+ */
+export function LessonPresence({
+  value,
+  onChange,
+  disabled,
+}: {
+  value: LessonPresenceValue;
+  onChange: (value: "checked_in" | "no_show") => void;
+  disabled?: boolean;
+}) {
+  return (
+    <div
+      role="radiogroup"
+      aria-label="Presenza"
+      data-testid="lesson-outcome"
+      className="relative grid h-[42px] w-[236px] shrink-0 grid-cols-2 rounded-[13px] bg-[#f3f3f3] p-[3px] shadow-[inset_0_1px_2px_rgba(0,0,0,0.07),inset_0_0_0_1px_rgba(0,0,0,0.025)]"
+    >
+      <span
+        aria-hidden
+        className={cn(
+          "absolute left-[3px] top-[3px] h-9 w-[calc(50%-3px)] rounded-[10px] shadow-[0_1px_2px_rgba(0,0,0,0.08),0_4px_10px_-4px_rgba(0,0,0,0.14),inset_0_0_0_1px_rgba(0,0,0,0.03)] transition-[transform,background-color,opacity] duration-[260ms]",
+          EASE_CSS,
+          value === "checked_in"
+            ? "bg-[#e6f4ea] opacity-100"
+            : value === "no_show"
+              ? "translate-x-full bg-[#fbe9e8] opacity-100"
+              : "bg-white opacity-0",
+        )}
+      />
+      {PRESENCE_OPTIONS.map(({ value: option, label, Icon, on }) => {
+        const active = value === option;
+        return (
+          <button
+            key={option}
+            type="button"
+            role="radio"
+            aria-checked={active}
+            disabled={disabled}
+            data-testid={`lesson-outcome-${option}`}
+            onClick={() => onChange(option)}
+            className={cn(
+              "relative z-[1] flex cursor-pointer items-center justify-center gap-[7px] text-[14px] transition-colors duration-[220ms] ease-out disabled:cursor-default",
+              active
+                ? cn("font-semibold", on)
+                : value
+                  ? "font-medium text-[#6a6a6a] hover:text-[#111111]"
+                  : "font-medium text-[#333333] hover:text-[#111111]",
+            )}
+          >
+            <Icon
+              aria-hidden
+              strokeWidth={2.4}
+              className={cn(
+                "size-[15px] transition-opacity duration-[220ms] ease-out",
+                active ? "opacity-100" : value ? "opacity-55" : "opacity-70",
+              )}
+            />
+            {label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Una scelta con la casella quadrata arrotondata (i tipi di guida): piccola, di terzo livello. */
+export function LessonCheck({
+  checked,
+  onClick,
+  disabled,
+  children,
+  testId,
+}: {
+  checked: boolean;
+  onClick: () => void;
+  disabled?: boolean;
+  children: React.ReactNode;
+  testId?: string;
+}) {
+  return (
+    <button
+      type="button"
+      role="checkbox"
+      aria-checked={checked}
+      disabled={disabled}
+      data-testid={testId}
+      onClick={onClick}
+      className={cn(
+        "inline-flex cursor-pointer items-center gap-2 py-1.5 text-[13.5px] transition-colors duration-200 ease-out disabled:cursor-default",
+        checked ? "font-medium text-[#111111]" : "text-[#6a6a6a] hover:text-[#111111]",
+      )}
+    >
+      <span
+        aria-hidden
+        className={cn(
+          "grid size-[18px] shrink-0 place-items-center rounded-[6px] border-[1.5px] transition-colors duration-[220ms] ease-out",
+          checked ? "border-[#111111] bg-[#111111]" : "border-[#c4c4c4] bg-white",
+        )}
+      >
+        <Check
+          strokeWidth={3.6}
+          className={cn(
+            "size-[11px] text-white transition-[opacity,transform] duration-[220ms]",
+            EASE_CSS,
+            checked ? "scale-100 opacity-100" : "scale-75 opacity-0",
+          )}
+        />
+      </span>
+      {children}
+    </button>
+  );
+}
+
+/**
+ * La nota della guida: un campo sempre pronto, che si salva da sé quando si
+ * esce (o con ⌘/Ctrl+Invio). Esc rimette il testo salvato.
+ */
+export function LessonNote({
+  value,
+  onSave,
+  disabled,
+}: {
+  value: string;
+  onSave: (text: string) => void;
+  disabled?: boolean;
+}) {
+  const [draft, setDraft] = React.useState(value);
+  React.useEffect(() => setDraft(value), [value]);
+  return (
+    <div className="pt-5" data-testid="lesson-note">
+      <div className="text-[14.5px] font-semibold text-[#111111]">Nota</div>
+      <textarea
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+        onBlur={() => {
+          if (draft.trim() !== value.trim()) onSave(draft);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            setDraft(value);
+            e.currentTarget.blur();
+          } else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+            e.currentTarget.blur();
+          }
+        }}
+        placeholder="Scrivi una nota"
+        disabled={disabled}
+        rows={2}
+        className="mt-2.5 block min-h-[72px] w-full resize-none rounded-[14px] border-0 bg-[#f6f6f6] px-4 py-3.5 text-[14.5px] leading-[1.45] text-[#111111] outline-none transition-[background-color,box-shadow] duration-200 ease-out [field-sizing:content] placeholder:text-[#9a9a9a] focus:bg-white focus:shadow-[inset_0_0_0_1.5px_#111111] disabled:opacity-70"
+      />
+    </div>
+  );
+}
+
+/**
+ * La riga «Pagamento» della guida aperta. Da pagare: a destra «Copri con
+ * credito» in grigio e la CTA nera «Segna pagata». Pagata: «✓ Pagata il …» e,
+ * sotto, chi l'ha segnata con «Storico» e «Segna da pagare».
+ */
+export function LessonPayment({
+  first,
+  amount,
+  settled,
+  when,
+  whenTitle,
+  note,
+  cta,
+  quietAction,
+  trail,
+  history,
+  undo,
+}: {
+  first?: boolean;
+  /** L'importo, solo se la scheda lo conosce. */
+  amount?: React.ReactNode;
+  /** Lo stato chiuso da mostrare a destra («Pagata», «Coperta da credito»); null = c'è da incassare. */
+  settled?: string | null;
+  /** «il 14 nov», accanto allo stato chiuso. */
+  when?: string | null;
+  /** Data e ora intere, al passaggio del mouse sullo stato chiuso. */
+  whenTitle?: string;
+  /** Testo grigio a destra quando non c'è né stato chiuso né CTA («Pagamento automatico»). */
+  note?: React.ReactNode;
+  /** La CTA nera («Segna pagata»). */
+  cta?: React.ReactNode;
+  /** L'azione secondaria accanto alla CTA («Copri con credito»). */
+  quietAction?: React.ReactNode;
+  /** Riga sotto, a sinistra: chi ha fatto l'ultimo gesto. */
+  trail?: React.ReactNode;
+  /** Riga sotto, a destra: «Storico». */
+  history?: React.ReactNode;
+  /** Riga sotto, a destra: «Segna da pagare». */
+  undo?: React.ReactNode;
+}) {
+  const minor = trail || history || undo;
+  return (
+    <>
+      <LessonField first={first} label="Pagamento" caption={amount} testId="lesson-payment">
+        {settled ? (
+          <div
+            key="settled"
+            className="flex items-center gap-[7px] whitespace-nowrap text-[14.5px] font-medium text-[#111111] duration-[260ms] animate-in fade-in-0 slide-in-from-bottom-1"
+            data-testid="lesson-payment-state"
+            title={whenTitle}
+          >
+            <Check aria-hidden strokeWidth={2.4} className="size-[15px]" />
+            {settled}
+            {when ? <span className="font-normal text-[#8a8a8a]">{when}</span> : null}
+          </div>
+        ) : cta || quietAction ? (
+          <div className="flex shrink-0 items-center gap-1.5">
+            {quietAction}
+            {cta}
+          </div>
+        ) : note ? (
+          <div className="whitespace-nowrap text-[14.5px] text-[#6a6a6a]" data-testid="lesson-payment-state">
+            {note}
+          </div>
+        ) : null}
+      </LessonField>
+      {minor ? (
+        <div
+          className="-mt-1.5 flex items-center justify-between gap-4 pb-3.5 text-[13px] text-[#8a8a8a]"
+          data-testid="lesson-payment-trail"
+        >
+          <div className="min-w-0 truncate">{trail}</div>
+          <div className="flex shrink-0 items-center gap-[18px]">
+            {history}
+            {undo}
+          </div>
+        </div>
+      ) : null}
+    </>
   );
 }

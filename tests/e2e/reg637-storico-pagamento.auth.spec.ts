@@ -12,7 +12,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
  * dal titolare (storico letto dal ledger crediti, senza migrazione dati).
  *
  * Web: il titolare segna pagata e poi da pagare dal tab Guide → riga sotto
- * l'etichetta + «Storico 2» con la timeline. App: l'istruttore riceve lo
+ * l'etichetta + «Storico» con la timeline. App: l'istruttore riceve lo
  * storico dalla lista guide dell'allieva e il suo gesto torna col suo nome;
  * l'allieva non lo riceve mai. Shot ritagliati in /tmp/hiro-anteprime/reg-637.
  */
@@ -76,35 +76,41 @@ test("web: riga «chi e quando» sotto l'etichetta + storico", async ({ page }) 
   const legacy = lessonRow(page, "10-13");
   await expect(legacy.getByTestId("lesson-status-top")).toHaveText("Pagata");
   await openRow(legacy);
-  await expect(legacy.getByTestId("lesson-payment-trail")).toHaveCount(0);
+  // Nessun «chi e quando»: lo stato senza data, e sotto solo «Segna da pagare».
+  await expect(legacy.getByTestId("lesson-payment-state")).toHaveText("Pagata");
+  await expect(legacy.getByTestId("lesson-payment-trail")).toHaveText("Segna da pagare");
 
   // Coperta da credito: lo storico arriva dal ledger, già oggi.
   const covered = lessonRow(page, "10-20");
   await openRow(covered);
-  const coveredTrail = covered.getByTestId("lesson-payment-trail");
-  await expect(coveredTrail).toContainText("Coperta da credito");
-  await expect(coveredTrail).toContainText("Titolare E2E");
-  await expect(coveredTrail).toContainText("20 ott, 19:42");
+  // REG-824: lo stato con la data sta nella riga «Pagamento», sotto chi l'ha fatto.
+  const coveredState = covered.getByTestId("lesson-payment-state");
+  await expect(coveredState).toContainText("Coperta da credito");
+  await expect(coveredState).toContainText("il 20 ott");
+  await expect(coveredState).toHaveAttribute("title", /19:42/);
+  await expect(covered.getByTestId("lesson-payment-trail")).toContainText("Titolare E2E");
   await expect(covered.getByTestId("lesson-payment-history-trigger")).toHaveCount(0);
 
   // Gesto 1: segna pagata → riga col nome di chi l'ha fatto, niente storico.
   const row = lessonRow(page, "10-06");
   await openRow(row);
   await expect(row.getByTestId("lesson-payment-trail")).toHaveCount(0);
-  await row.getByRole("button", { name: "Segna pagata" }).first().click();
+  // REG-824: la riga chiusa è in sola lettura, «Segna pagata» sta in quella aperta.
+  await row.getByTestId("lesson-mark-paid").click();
   const trail = row.getByTestId("lesson-payment-trail");
-  await expect(trail).toContainText("Segnata pagata");
+  await expect(row.getByTestId("lesson-payment-state")).toContainText("Pagata");
+  await expect(row.getByTestId("lesson-status-top")).toHaveText("Pagata");
   await expect(trail).toContainText("Titolare E2E");
   await expect(row.getByTestId("lesson-payment-history-trigger")).toHaveCount(0);
   await page.waitForTimeout(400);
   await shot(page, "web-01-riga-pagata", row, 12);
 
   // Gesto 2: torna da pagare → la riga lo dice, e compare «Storico 2».
-  await row.getByRole("button", { name: "Segna da pagare" }).click();
+  await row.getByTestId("lesson-mark-unpaid").click();
   await expect(trail).toContainText("Segnata da pagare");
+  await expect(row.getByTestId("lesson-mark-paid")).toBeVisible();
   const trigger = row.getByTestId("lesson-payment-history-trigger");
-  await expect(trigger).toContainText("Storico");
-  await expect(trigger).toContainText("2");
+  await expect(trigger).toHaveText("Storico");
   await page.waitForTimeout(400);
   await shot(page, "web-02-riga-storico", row, 12);
 
