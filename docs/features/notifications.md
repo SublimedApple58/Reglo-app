@@ -108,6 +108,7 @@ l'inbox mobile ricostruisce il sottotitolo da lì, non dal testo del push.
 | `exam_scheduled` | `AutoscuolaAppointment` `type='esame'` futuri con `createdAt >= since` (REG-604) |
 | `appointment_created` | `AutoscuolaAppointment` `creationNotice='sent'`, `createdAt >= since`, raggruppate come la coda (REG-758). **Solo se il client manda `?supports=appointment_created`** |
 | `student_booked` | Istruttore: `AutoscuolaAppointment` sue con `bookingSource` in `student_self`/`slot_fill`/`group_lesson`, non annullate né proposte, `createdAt >= since`, solo se la riga è accesa (REG-742). Id `student_booked_{appointmentId}`, lo stesso della push. **Solo se il client manda `?supports=student_booked`** |
+| `lesson_edited_by_colleague` | Istruttore: righe `AutoscuolaAppointmentColleagueEdit` con `instructorId` = lui negli ultimi giorni (REG-830). Id `lesson_edited_by_colleague_<editId>`, lo stesso della push. Solo per le app che lo dichiarano in `?supports=` |
 
 ## Web settings (pane "Promemoria e notifiche")
 
@@ -150,6 +151,7 @@ Comportamento e chiavi dei limits invariati rispetto a prima del redesign.
 | `appointment_created` | Student | `creationNotice='sent'`, id stabile `created_{prima guida}` — vedi [appointment-creation-notice.md](appointment-creation-notice.md) |
 | `exam_ready_nudge` | Owner (OWNER + INSTRUCTOR_OWNER) | `getExamReadyNudgeForCompany()`, id stabile `exam_ready_nudge_{companyId}` |
 | `student_booked` | Instructor (della guida) | guide prese dall'allievo dopo `since`, id stabile `student_booked_{appointmentId}`; `data`: `appointmentId`, `startsAt`, `studentId`, `studentName`, `isGroupLesson` (REG-742) |
+| `lesson_edited_by_colleague` | Instructor (della guida) | un altro istruttore ha salvato il foglio di una sua guida (REG-830). Solo App, nessuna riga nelle impostazioni (`channels: ["push"]`). Mai quando salva il titolare o il titolare-istruttore |
 
 ## Connected features
 - **ALL features** — every feature sends push
