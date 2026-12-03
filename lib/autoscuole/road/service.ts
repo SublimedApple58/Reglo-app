@@ -953,6 +953,9 @@ export async function addRoadMarker(
       const at = passageTimeMs(path, lat, lng);
       recordedAt = at != null ? new Date(at) : session.endedAt ?? now;
     }
+    // Aggiunta a mano senza via (web): la cerca il server, come per «Sposta».
+    let street = typeof input?.street === "string" ? input.street.trim().slice(0, 120) || null : null;
+    if (manual && closed && !street && !target.yard) street = await streetAt(lat, lng);
     const stamp = manual && closed ? editStamp(ctx, session, loaded.foreign, now) : null;
 
     const marker = await prisma.roadMarker.create({
@@ -965,7 +968,7 @@ export async function addRoadMarker(
         note: typeof input?.note === "string" && input.note.trim() ? input.note.trim().slice(0, 500) : null,
         lat,
         lng,
-        street: typeof input?.street === "string" ? input.street.trim().slice(0, 120) || null : null,
+        street,
         sentiment: normalizeSentiment(input?.sentiment),
         // In piazzale non c'è una strada percorsa: niente «zona».
         extentM: target.yard ? null : normalizeExtentM(input?.extentM),
@@ -1583,6 +1586,7 @@ export async function getRoadForAppointment(appointmentId: string) {
       select: { id: true, studentId: true, instructorId: true, status: true },
     });
     if (!session) return ok(null);
+    let otherInstructor = false;
 
     if (isStudent(ctx.membership.autoscuolaRole) && ctx.membership.role !== "admin") {
       if (session.studentId !== ctx.membership.userId) return fail("Non autorizzato.", "FORBIDDEN");
@@ -1601,9 +1605,17 @@ export async function getRoadForAppointment(appointmentId: string) {
       if (!mine || (mine !== session.instructorId && session.status === "active")) {
         return fail("Non autorizzato.", "FORBIDDEN");
       }
+      otherInstructor = mine !== session.instructorId;
     }
     const detail = await buildDetail(session.id, ctx.companyId);
-    return ok(detail ? { ...detail, evaluation: await evaluationSummary(appointmentId) } : null);
+    if (!detail) return ok(null);
+    return ok({
+      ...detail,
+      evaluation: await evaluationSummary(appointmentId),
+      // REG-832: a guida finita le segnalazioni si correggono (non in Road Exam).
+      // `otherInstructor` = serve l'avviso «Guida di <nome>» prima di toccarle.
+      edit: { allowed: detail.status !== "active" && detail.mode === "lesson", otherInstructor },
+    });
   } catch (error) {
     return fail(formatError(error));
   }
