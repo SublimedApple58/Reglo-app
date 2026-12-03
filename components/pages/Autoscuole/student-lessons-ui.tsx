@@ -295,7 +295,8 @@ export function LessonRow({
   );
   return (
     <div
-      className="border-b border-[#ececec]"
+      // Il filo separa una guida dalla successiva: sotto l'ultima dell'elenco non serve (REG-833).
+      className="border-b border-[#ececec] last:border-b-0"
       data-testid={testId}
       // La data intera per chi cerca la riga (test, automazioni): a schermo c'è solo il giorno.
       data-date={`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`}
