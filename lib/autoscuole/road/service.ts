@@ -2292,7 +2292,10 @@ async function recentSessionsWithTrack(companyId: string, instructorId: string) 
         surface: "road",
         pointCount: { gte: 2 },
       },
-      orderBy: { startedAt: "desc" },
+      // La riga mostra l'orario della guida in agenda: si ordina su quello
+      // (un esame registrato prima del suo orario finiva sotto guide più
+      // vecchie); a parità, l'avvio di Road.
+      orderBy: [{ appointment: { startsAt: "desc" } }, { startedAt: "desc" }],
       skip: round * BATCH,
       take: BATCH,
       select: { ...sessionSelect, appointment: { select: appointmentSelect } },
