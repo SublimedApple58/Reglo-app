@@ -6,6 +6,7 @@ import {
   snapPath,
   storedCleanTrack,
   thinForSnap,
+  thumbHasTrack,
   type FetchSnap,
   type TrackPoint,
 } from "@/lib/autoscuole/road/clean-track";
@@ -151,5 +152,21 @@ describe("REG-713: lettura senza ricalcolo", () => {
     expect(storedCleanTrack(t)).toBe(t);
     expect(storedCleanTrack(null)).toBeNull();
     expect(storedCleanTrack({ ...t, v: 0 })).toBeNull();
+  });
+});
+
+describe("thumbHasTrack (REG-829)", () => {
+  it("senza punti o con un punto solo non è un percorso", () => {
+    expect(thumbHasTrack([])).toBe(false);
+    expect(thumbHasTrack([[45.07, 7.68]])).toBe(false);
+  });
+
+  it("punti fermi nello stesso posto non sono un percorso", () => {
+    expect(thumbHasTrack([[45.07, 7.68], [45.07001, 7.68001], [45.07002, 7.68]])).toBe(false);
+  });
+
+  it("una cinquantina di metri in una direzione basta", () => {
+    expect(thumbHasTrack([[45.07, 7.68], [45.0706, 7.68]])).toBe(true);
+    expect(thumbHasTrack([[45.07, 7.68], [45.07, 7.6806]])).toBe(true);
   });
 });

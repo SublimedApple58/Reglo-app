@@ -378,3 +378,7 @@ Piano e decisioni di Tiziano: `plans/road/011-road-gruppo.md`. **Niente convogli
 
 ### L'uscita di gruppo vista dall'allievo (REG-801, approvato il 30/11, in staging; prod da fare)
 `GET /road/appointments/:posto` per l'allievo aggiunge `outing`: il giro intero dell'uscita senza tempi (`track`, vuoto in piazzale), `present` (in quanti erano), `durationSec` e `mine` (i suoi turni come frazioni 0–1 della durata, `outingShare` in `road-group.ts`; vuoto senza turni). Nessun nome, nessuna segnalazione e nessun turno degli altri: la regola dei posti anonimi resta.
+
+## REG-829 — «Le tue ultime guide» solo con un percorso (03/12/2026)
+
+Tab Road dell'app istruttore, `recentSessions` di `GET /road/free-options` (`roadTabExtras`): entravano anche le sessioni Road avviate e chiuse senza tracciato (telefono fermo, GPS spento: 0 km), cioè guide di fatto senza Road. Ora la lista la costruisce `recentSessionsWithTrack` (`lib/autoscuole/road/service.ts`): solo sessioni su strada con un percorso, secondo `thumbHasTrack` di `clean-track.ts` (almeno 2 punti e un'ampiezza di ~50 m, la stessa regola di `trackRegion` nell'app). Il filtro sta nel backend, così le righe restano 5 e vale per le app già installate. La query scarta `pointCount < 2` e il piazzale, poi si legge a blocchi di 15 finché ci sono 5 righe buone (al massimo 4 blocchi). `toClose` (promemoria pagellino) guarda l'ultima guida CON percorso: l'app lo mostra solo se la trova fra le ultime guide. Test: `tests/unit/road/road-clean-track.test.ts`.

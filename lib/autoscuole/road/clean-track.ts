@@ -338,6 +338,21 @@ export function thumbPath(path: TrackPoint[], max = 60): Array<[number, number]>
   });
 }
 
+/** Sotto questa ampiezza (≈ 50 m) non è un percorso: è un punto. Stessa soglia della app (`trackRegion`). */
+const MIN_TRACK_SPAN_DEG = 0.0005;
+
+/**
+ * «C'è un percorso»: almeno due punti e un'ampiezza di una cinquantina di
+ * metri. Regola unica con la app (miniature e storico guide, REG-826).
+ */
+export function thumbHasTrack(thumb: Array<[number, number]>): boolean {
+  if (thumb.length < 2) return false;
+  const lats = thumb.map((p) => p[0]);
+  const lngs = thumb.map((p) => p[1]);
+  const span = Math.max(Math.max(...lats) - Math.min(...lats), Math.max(...lngs) - Math.min(...lngs));
+  return span >= MIN_TRACK_SPAN_DEG;
+}
+
 function round6(n: number) {
   return Math.round(n * 1e6) / 1e6;
 }

@@ -22,6 +22,7 @@ import {
   CLEAN_TRACK_VERSION,
   cleanTrackPoints,
   storedCleanTrack,
+  thumbHasTrack,
   thumbPath,
   type CleanTrack,
 } from "@/lib/autoscuole/road/clean-track";
@@ -2270,6 +2271,43 @@ async function loadBriefings(companyId: string, studentIds: string[]) {
 }
 
 /**
+ * «Le tue ultime guide» (REG-829): solo guide con un percorso Road registrato.
+ * Una sessione avviata e chiusa senza tracciato (telefono fermo, GPS spento,
+ * piazzale) non è una guida Road da rivedere. Si filtra QUI e non nella app,
+ * così le righe restano `RECENT_SESSIONS` e vale anche per le app già
+ * installate. La query scarta le sessioni senza punti; la regola vera è
+ * `thumbHasTrack` sulla miniatura (la stessa della app), quindi si legge a
+ * blocchi finché le righe bastano.
+ */
+async function recentSessionsWithTrack(companyId: string, instructorId: string) {
+  const BATCH = RECENT_SESSIONS * 3;
+  const MAX_ROUNDS = 4;
+  const out = [];
+  for (let round = 0; round < MAX_ROUNDS && out.length < RECENT_SESSIONS; round++) {
+    const rows = await prisma.roadSession.findMany({
+      where: {
+        companyId,
+        instructorId,
+        status: { not: "active" },
+        surface: "road",
+        pointCount: { gte: 2 },
+      },
+      orderBy: { startedAt: "desc" },
+      skip: round * BATCH,
+      take: BATCH,
+      select: { ...sessionSelect, appointment: { select: appointmentSelect } },
+    });
+    const thumbs = await sessionThumbs(rows.map((r) => r.id));
+    for (const r of rows) {
+      const thumb = thumbs.get(r.id) ?? [];
+      if (thumbHasTrack(thumb)) out.push({ ...r, thumb });
+    }
+    if (rows.length < BATCH) break;
+  }
+  return out.slice(0, RECENT_SESSIONS);
+}
+
+/**
  * Il resto della tab Road: allievi suggeriti col motivo (ordine deciso da
  * Tiziano: guida in agenda, esame vicino, fermo da più tempo, chi guidi più
  * spesso), briefing, ultima guida da chiudere col pagellino, ultime guide,
@@ -2298,12 +2336,7 @@ async function roadTabExtras(
       },
       _count: { _all: true },
     }),
-    prisma.roadSession.findMany({
-      where: { companyId: ctx.companyId, instructorId, status: { not: "active" } },
-      orderBy: { startedAt: "desc" },
-      take: RECENT_SESSIONS,
-      select: { ...sessionSelect, appointment: { select: appointmentSelect } },
-    }),
+    recentSessionsWithTrack(ctx.companyId, instructorId),
     prisma.autoscuolaLocation.findFirst({
       where: { companyId: ctx.companyId, isDefault: true, archivedAt: null, latitude: { not: null }, longitude: { not: null } },
       select: { name: true, latitude: true, longitude: true },
@@ -2393,6 +2426,7 @@ async function roadTabExtras(
   // le voci non toccate restano «non valutate» di proposito (REG-727), quindi
   // «tutte le voci» lo faceva richiedere di nuovo alla guida dopo.
   let toClose = null;
+  // REG-829: l'ultima CON percorso (la app la cerca fra le ultime guide).
   const last = mySessions[0];
   if (
     last?.endedAt &&
@@ -2415,13 +2449,12 @@ async function roadTabExtras(
   }
 
   const sessionCounts = await markerCounts(mySessions.map((s) => s.id));
-  const thumbs = await sessionThumbs(mySessions.map((s) => s.id));
   const recentSessions = await Promise.all(
     mySessions.map(async (s) => ({
       ...sessionDTO(s, s.appointment.startsAt),
       ...markerSummary(sessionCounts, s.id),
       lesson: await sessionLessonDTO(s, s.appointment, s.startedAt, {}, false),
-      thumb: thumbs.get(s.id) ?? [],
+      thumb: s.thumb,
     })),
   );
 
