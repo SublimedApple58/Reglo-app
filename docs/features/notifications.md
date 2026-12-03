@@ -151,7 +151,7 @@ Comportamento e chiavi dei limits invariati rispetto a prima del redesign.
 | `appointment_created` | Student | `creationNotice='sent'`, id stabile `created_{prima guida}` — vedi [appointment-creation-notice.md](appointment-creation-notice.md) |
 | `exam_ready_nudge` | Owner (OWNER + INSTRUCTOR_OWNER) | `getExamReadyNudgeForCompany()`, id stabile `exam_ready_nudge_{companyId}` |
 | `student_booked` | Instructor (della guida) | guide prese dall'allievo dopo `since`, id stabile `student_booked_{appointmentId}`; `data`: `appointmentId`, `startsAt`, `studentId`, `studentName`, `isGroupLesson` (REG-742) |
-| `lesson_edited_by_colleague` | Instructor (della guida) | un altro istruttore ha salvato il foglio di una sua guida (REG-830). Solo App, nessuna riga nelle impostazioni (`channels: ["push"]`). Mai quando salva il titolare o il titolare-istruttore |
+| `lesson_edited_by_colleague` | Instructor (della guida) | un altro istruttore ha salvato il foglio di una sua guida (REG-830). Dal REG-832 anche quando ne modifica le segnalazioni Road a guida finita (`fields: ["road"]`, al massimo una ogni 30 minuti). Solo App, nessuna riga nelle impostazioni (`channels: ["push"]`). Mai quando salva il titolare o il titolare-istruttore |
 
 ## Connected features
 - **ALL features** — every feature sends push

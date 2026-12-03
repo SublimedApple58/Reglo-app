@@ -41,7 +41,9 @@ import {
 } from "@/lib/autoscuole/road/lesson-plan";
 import { EXAM_ROUTE_MAX_WAYPOINTS, pathLengthMeters, simplifyPath, type LatLng } from "@/lib/autoscuole/road/exam-routes";
 import { waypointsFromTrack } from "@/lib/autoscuole/road/snap";
-import { markerExtent, normalizeExtentM, storedExtent } from "@/lib/autoscuole/road/marker-extent";
+import { markerExtent, normalizeExtentM, passageTimeMs, storedExtent } from "@/lib/autoscuole/road/marker-extent";
+import { staffDisplayNames } from "@/lib/autoscuole/staff-display-name";
+import { OTHER_INSTRUCTOR_CONFIRM_CODE } from "@/lib/autoscuole/lesson-sheet-text";
 import {
   alignGroupLessonToRoad,
   findEligibleGroupLesson,
@@ -322,7 +324,10 @@ function markerDTO(m: {
   extent: unknown;
   studentId: string | null;
   recordedAt: Date;
-}) {
+  createdAt: Date;
+  editedByUserId: string | null;
+  editedAt: Date | null;
+}, names?: Map<string, string>) {
   const extentM = normalizeExtentM(m.extentM);
   return {
     id: m.id,
@@ -341,8 +346,21 @@ function markerDTO(m: {
     // REG-801: l'allievo della segnalazione (guide di gruppo: uno dei partecipanti).
     studentId: m.studentId,
     recordedAt: m.recordedAt.toISOString(),
+    // REG-832: «Modificata da Nome · data» (o «Aggiunta da …» se è nata a guida
+    // finita). Null = com'è nata in guida. All'allievo non arriva mai.
+    edited: m.editedAt
+      ? {
+          by: (m.editedByUserId && names?.get(m.editedByUserId)) || null,
+          at: m.editedAt.toISOString(),
+          added: Math.abs(m.editedAt.getTime() - m.createdAt.getTime()) < 1000,
+        }
+      : null,
   };
 }
+/** REG-832: i nomi di chi ha modificato queste segnalazioni (profilo istruttore, poi account). */
+const markerEditNames = (companyId: string, markers: Array<{ editedByUserId: string | null }>) =>
+  staffDisplayNames(companyId, markers.map((m) => m.editedByUserId));
+
 const markerSelect = {
   id: true,
   clientId: true,
@@ -357,6 +375,9 @@ const markerSelect = {
   extent: true,
   studentId: true,
   recordedAt: true,
+  createdAt: true,
+  editedByUserId: true,
+  editedAt: true,
 } as const;
 
 /**
@@ -471,7 +492,18 @@ const hotspotCheckSelect = {
  * Sessione dell'istruttore: deve essere sua (istruttore della guida) e attiva
  * per le scritture. Gli admin passano sempre (debug/assistenza).
  */
-async function loadOwnSession(ctx: RoadCtx, sessionId: string) {
+async function loadOwnSession(
+  ctx: RoadCtx,
+  sessionId: string,
+  /**
+   * REG-832: a guida finita un istruttore può leggere (`read`) e, con la
+   * conferma esplicita dell'app (`confirm`), modificare le segnalazioni della
+   * guida di un collega. Senza conferma la risposta porta
+   * `OTHER_INSTRUCTOR_CONFIRM` e il nome dell'istruttore, come nel foglio guida
+   * (REG-830). Senza `colleague` resta il rifiuto di sempre.
+   */
+  colleague?: { read?: boolean; confirm?: boolean },
+) {
   const session = await prisma.roadSession.findFirst({
     where: { id: sessionId, companyId: ctx.companyId },
     select: { ...sessionSelect, instructorId: true, studentId: true, companyId: true, startedById: true },
@@ -479,11 +511,75 @@ async function loadOwnSession(ctx: RoadCtx, sessionId: string) {
   if (!session) return { error: fail("Sessione Road non trovata.", "NOT_FOUND") };
   // R4: chi ha avviato Road Exam (anche un titolare senza scheda istruttore).
   const startedByMe = session.startedById != null && session.startedById === ctx.membership.userId;
-  if (!canSeeAll(ctx) && !startedByMe) {
-    const mine = await ownInstructorId(ctx);
-    if (!mine || mine !== session.instructorId) return { error: fail("Questa guida non è tua.", "FORBIDDEN") };
+  const mine = await ownInstructorId(ctx);
+  /** La guida non è di chi scrive (titolare compreso): serve per «Modificata da». */
+  const foreign = !startedByMe && (!mine || mine !== session.instructorId);
+  if (!canSeeAll(ctx) && foreign) {
+    if (!mine || !colleague || session.status === "active") return { error: fail("Questa guida non è tua.", "FORBIDDEN") };
+    if (!colleague.read && !colleague.confirm) {
+      const row = session.instructorId
+        ? await prisma.autoscuolaInstructor.findUnique({ where: { id: session.instructorId }, select: { name: true } })
+        : null;
+      return {
+        error: {
+          success: false as const,
+          message: "Questa guida non l'hai fatta tu. Vuoi modificarla lo stesso?",
+          code: OTHER_INSTRUCTOR_CONFIRM_CODE,
+          instructorName: row?.name ?? null,
+        } as Result<never> & { instructorName: string | null },
+      };
+    }
+    return { session, other: true, foreign };
   }
-  return { session };
+  return { session, other: false, foreign };
+}
+
+/** REG-832: una modifica «a posteriori» lascia la firma: guida non mia, o chiusa da più di 2 ore. */
+const LATE_EDIT_MS = 2 * 60 * 60 * 1000;
+function editStamp(ctx: RoadCtx, session: { status: string; endedAt: Date | null }, foreign: boolean, now = new Date()) {
+  if (session.status === "active") return null;
+  const late = now.getTime() - (session.endedAt?.getTime() ?? 0) > LATE_EDIT_MS;
+  return foreign || late ? { editedByUserId: ctx.membership.userId, editedAt: now } : null;
+}
+
+/**
+ * REG-832: un collega ha toccato le segnalazioni di una guida non sua. Le
+ * modifiche si salvano una alla volta: l'avviso è uno solo per mezz'ora (stessa
+ * guida, stesso collega). Le uscite di gruppo restano senza avviso.
+ */
+const ROAD_EDIT_NOTICE_GAP_MS = 30 * 60 * 1000;
+async function noteColleagueRoadEdit(
+  ctx: RoadCtx,
+  session: { appointmentId: string; instructorId: string | null; groupLessonId: string | null },
+) {
+  try {
+    if (!session.instructorId || session.groupLessonId) return;
+    const recent = await prisma.autoscuolaAppointmentColleagueEdit.findFirst({
+      where: {
+        appointmentId: session.appointmentId,
+        actorUserId: ctx.membership.userId,
+        fields: { has: "road" },
+        createdAt: { gte: new Date(Date.now() - ROAD_EDIT_NOTICE_GAP_MS) },
+      },
+      select: { id: true },
+    });
+    if (recent) return;
+    const edit = await prisma.autoscuolaAppointmentColleagueEdit.create({
+      data: {
+        companyId: ctx.companyId,
+        appointmentId: session.appointmentId,
+        instructorId: session.instructorId,
+        actorUserId: ctx.membership.userId,
+        fields: ["road"],
+      },
+      select: { id: true },
+    });
+    // Import dinamico: `lesson-sheet-save` si porta dietro le azioni dell'agenda.
+    const { scheduleColleagueEditNotice } = await import("@/lib/autoscuole/lesson-sheet-save");
+    scheduleColleagueEditNotice(edit.id);
+  } catch (error) {
+    console.warn("[REG-832] avviso al collega non registrato", error);
+  }
 }
 
 // ─── catalogo + stato per la mobile ─────────────────────────────────────────
@@ -807,18 +903,25 @@ export async function addRoadMarker(
     /** REG-801: l'allievo della segnalazione; obbligatorio nelle guide di gruppo. */
     studentId?: string | null;
     recordedAt?: string;
+    /** REG-832: aggiunta a mano a guida finita (mirino sulla mappa), senza limite di tempo. */
+    manual?: boolean;
+    /** REG-832: conferma dell'avviso «Guida di <nome>» (guida di un collega). */
+    confirmOtherInstructor?: boolean;
   },
 ) {
   try {
     const ctx = await roadContext();
-    const loaded = await loadOwnSession(ctx, sessionId);
+    const manual = input?.manual === true;
+    const loaded = await loadOwnSession(ctx, sessionId, manual ? { confirm: input?.confirmOtherInstructor === true } : undefined);
     if ("error" in loaded) return loaded.error!;
     const { session } = loaded;
     // R4: Road Exam registra solo il tracciato.
     if (roadSessionMode(session.mode) === "exam") return fail("In Road Exam non si fanno segnalazioni.", "EXAM_MODE");
     // Una segnalazione in coda offline può arrivare dopo «Termina guida»:
-    // la accettiamo fino a 2 ore dopo la chiusura.
-    if (session.status !== "active") {
+    // la accettiamo fino a 2 ore dopo la chiusura. Quella aggiunta a mano
+    // (REG-832) vale sempre, ma solo a guida finita.
+    const closed = session.status !== "active";
+    if (closed && !manual) {
       const closedAt = session.endedAt?.getTime() ?? 0;
       if (Date.now() - closedAt > 2 * 60 * 60 * 1000) return fail("La guida è chiusa.", "SESSION_CLOSED");
     }
@@ -827,10 +930,10 @@ export async function addRoadMarker(
     const kind = typeof input?.kind === "string" ? input.kind.trim() : "";
     const label = resolveMarkerLabel(kind, ctx.customMarkers, input?.label);
     if (!label) return fail("Tipo di segnalazione sconosciuto.");
-    const recordedAt = input?.recordedAt ? new Date(input.recordedAt) : new Date();
+    let recordedAt = input?.recordedAt ? new Date(input.recordedAt) : new Date();
 
     const existing = await prisma.roadMarker.findUnique({ where: { clientId }, select: markerSelect });
-    if (existing) return ok(markerDTO(existing));
+    if (existing) return ok(markerDTO(existing, await markerEditNames(ctx.companyId, [existing])));
 
     const target = await markerTarget(session, { studentId: input?.studentId, kind });
     if ("error" in target) return target.error;
@@ -840,6 +943,17 @@ export async function addRoadMarker(
       if (!target.yard) return fail("Posizione non valida.");
       ({ lat, lng } = await yardPosition(ctx.companyId, session.groupLessonId));
     }
+    // REG-832: aggiunta a guida finita. L'ora è quella del passaggio più vicino
+    // sul percorso (ripasso e tratti si ordinano per ora); senza percorso con
+    // le ore vale la fine della guida.
+    const now = new Date();
+    if (manual && closed) {
+      if (Math.abs(lat) > 90 || Math.abs(lng) > 180) return fail("Posizione non valida.");
+      const path = target.yard ? [] : (await readCleanTrack(sessionId, session.status)).path;
+      const at = passageTimeMs(path, lat, lng);
+      recordedAt = at != null ? new Date(at) : session.endedAt ?? now;
+    }
+    const stamp = manual && closed ? editStamp(ctx, session, loaded.foreign, now) : null;
 
     const marker = await prisma.roadMarker.create({
       data: {
@@ -857,17 +971,21 @@ export async function addRoadMarker(
         extentM: target.yard ? null : normalizeExtentM(input?.extentM),
         studentId: target.studentId,
         recordedAt: Number.isNaN(recordedAt.getTime()) ? new Date() : recordedAt,
+        // `createdAt` = `editedAt`: è così che si riconosce «Aggiunta da …».
+        ...(stamp ? { ...stamp, createdAt: now } : {}),
       },
       select: markerSelect,
     });
     invalidateRoadHotspots(ctx.companyId);
+    if (loaded.other) await noteColleagueRoadEdit(ctx, session);
+    const names = await markerEditNames(ctx.companyId, [marker]);
     // R7: zona arrivata dalla coda offline a guida già finita: il tratto subito.
     if (marker.extentM != null && session.status !== "active") {
       await saveMarkerExtents(sessionId, marker.id).catch((e) => console.warn("[road] markerExtents", e));
       const fresh = await prisma.roadMarker.findUnique({ where: { id: marker.id }, select: markerSelect });
-      if (fresh) return ok(markerDTO(fresh));
+      if (fresh) return ok(markerDTO(fresh, names));
     }
-    return ok(markerDTO(marker));
+    return ok(markerDTO(marker, names));
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
       const again = await prisma.roadMarker.findUnique({ where: { clientId: input.clientId }, select: markerSelect });
@@ -878,10 +996,14 @@ export async function addRoadMarker(
 }
 
 /** «Annulla» dopo una segnalazione: si cancella per id o per clientId. */
-export async function removeRoadMarker(sessionId: string, markerIdOrClientId: string) {
+export async function removeRoadMarker(
+  sessionId: string,
+  markerIdOrClientId: string,
+  opts?: { confirmOtherInstructor?: boolean },
+) {
   try {
     const ctx = await roadContext();
-    const loaded = await loadOwnSession(ctx, sessionId);
+    const loaded = await loadOwnSession(ctx, sessionId, { confirm: opts?.confirmOtherInstructor === true });
     if ("error" in loaded) return loaded.error!;
     const isUuid = /^[0-9a-f-]{36}$/i.test(markerIdOrClientId);
     const { count } = await prisma.roadMarker.deleteMany({
@@ -891,6 +1013,7 @@ export async function removeRoadMarker(sessionId: string, markerIdOrClientId: st
       },
     });
     if (count) invalidateRoadHotspots(ctx.companyId);
+    if (count && loaded.other) await noteColleagueRoadEdit(ctx, loaded.session);
     return ok({ removed: true });
   } catch (error) {
     return fail(formatError(error));
@@ -923,11 +1046,13 @@ export async function updateRoadMarker(
     extentM?: number | null;
     /** REG-801: guide di gruppo, la segnalazione passa a un altro partecipante. */
     studentId?: string;
+    /** REG-832: conferma dell'avviso «Guida di <nome>» (guida di un collega). */
+    confirmOtherInstructor?: boolean;
   },
 ) {
   try {
     const ctx = await roadContext();
-    const loaded = await loadOwnSession(ctx, sessionId);
+    const loaded = await loadOwnSession(ctx, sessionId, { confirm: input?.confirmOtherInstructor === true });
     if ("error" in loaded) return loaded.error!;
     const data: Prisma.RoadMarkerUpdateInput = {};
     if (input?.studentId != null && roadSessionMode(loaded.session.mode) === "group") {
@@ -987,6 +1112,9 @@ export async function updateRoadMarker(
     }
     // Posizione cambiata: il tratto va ricalcolato (a guida finita, qui sotto).
     if (data.lat != null) data.extent = Prisma.DbNull;
+    // REG-832: la firma di chi modifica a guida finita (solo se cambia qualcosa).
+    const stamp = Object.keys(data).length ? editStamp(ctx, loaded.session, loaded.foreign) : null;
+    if (stamp) Object.assign(data, stamp);
     let updated = await prisma.roadMarker.update({ where: { id: marker.id }, data, select: markerSelect });
     if (updated.extentM != null && updated.extent == null && loaded.session.status !== "active") {
       await saveMarkerExtents(sessionId, marker.id);
@@ -995,7 +1123,8 @@ export async function updateRoadMarker(
     if (data.lat != null || data.kind != null || data.sentiment !== undefined || "extentM" in data || data.studentId != null) {
       invalidateRoadHotspots(ctx.companyId);
     }
-    return ok(markerDTO(updated));
+    if (loaded.other && Object.keys(data).length) await noteColleagueRoadEdit(ctx, loaded.session);
+    return ok(markerDTO(updated, await markerEditNames(ctx.companyId, [updated])));
   } catch (error) {
     return fail(formatError(error));
   }
@@ -1232,6 +1361,7 @@ async function buildDetail(sessionId: string, companyId: string) {
   });
   if (!s) return null;
   const clean = await readCleanTrack(sessionId, s.status);
+  const editNames = await markerEditNames(companyId, s.markers);
   // REG-801: in un'uscita di gruppo, chi c'era (e chi no) e i turni al volante.
   const roster =
     roadSessionMode(s.mode) === "group" && s.groupLessonId ? await loadGroupRoster(sessionId, s.groupLessonId) : null;
@@ -1243,7 +1373,7 @@ async function buildDetail(sessionId: string, companyId: string) {
     // R7: guida finita senza tratto salvato (chiusa dal job, segnalazione in coda
     // arrivata dopo): il tratto si ricava al volo dalla traccia, senza scrivere.
     markers: s.markers.map((m) => {
-      const dto = markerDTO(m);
+      const dto = markerDTO(m, editNames);
       if (dto.extentM && !dto.extent && s.status !== "active") {
         return { ...dto, extent: markerExtent(clean.path, { lat: m.lat, lng: m.lng, recordedAtMs: m.recordedAt.getTime(), extentM: dto.extentM }) };
       }
@@ -1296,7 +1426,8 @@ export async function getRoadSessionDetail(sessionId: string) {
   try {
     const ctx = await roadContext();
     if (!canSeeAll(ctx)) {
-      const loaded = await loadOwnSession(ctx, sessionId);
+      // REG-832: a guida finita anche quella di un collega (in sola lettura qui).
+      const loaded = await loadOwnSession(ctx, sessionId, { read: true });
       if ("error" in loaded) return loaded.error!;
     }
     const detail = await buildDetail(sessionId, ctx.companyId);
@@ -1432,15 +1563,18 @@ export async function getRoadForAppointment(appointmentId: string) {
         if (!ctx.studentRoadVisible) return ok(null);
         if (seat.session.status === "active") return ok(null); // l'allievo la vede a guida finita
       } else if (!canSeeAll(ctx)) {
+        // REG-832: a guida finita un istruttore vede anche quella di un collega.
         const mine = await ownInstructorId(ctx);
-        if (!mine || mine !== seat.session.instructorId) return fail("Non autorizzato.", "FORBIDDEN");
+        if (!mine || (mine !== seat.session.instructorId && seat.session.status === "active")) {
+          return fail("Non autorizzato.", "FORBIDDEN");
+        }
       }
       const full = await buildDetail(seat.session.id, ctx.companyId);
       const own = full ? studentDetail(full, seat.studentId) : null;
       if (!own) return ok(null);
       if (student) {
         if (own.lesson.instructor) own.lesson.instructor.phone = null;
-        return ok(own);
+        return ok(withoutMarkerEdits(own));
       }
       return ok({ ...own, evaluation: await evaluationSummary(appointmentId) });
     }
@@ -1458,11 +1592,15 @@ export async function getRoadForAppointment(appointmentId: string) {
       // Il telefono dell'istruttore serve solo al «Chiama» del titolare in web.
       if (detail?.lesson.instructor) detail.lesson.instructor.phone = null;
       // Il giro non lo vede l'allievo (piano 003): i motivi parlano dei suoi errori e di quelli degli altri.
-      return ok(detail ? { ...detail, plan: null, planReached: null } : null);
+      return ok(detail ? { ...withoutMarkerEdits(detail), plan: null, planReached: null } : null);
     }
     if (!canSeeAll(ctx)) {
+      // REG-832: a guida finita un istruttore vede anche quella di un collega
+      // (e la può correggere, con l'avviso: vedi `loadOwnSession`).
       const mine = await ownInstructorId(ctx);
-      if (!mine || mine !== session.instructorId) return fail("Non autorizzato.", "FORBIDDEN");
+      if (!mine || (mine !== session.instructorId && session.status === "active")) {
+        return fail("Non autorizzato.", "FORBIDDEN");
+      }
     }
     const detail = await buildDetail(session.id, ctx.companyId);
     return ok(detail ? { ...detail, evaluation: await evaluationSummary(appointmentId) } : null);
@@ -1471,6 +1609,11 @@ export async function getRoadForAppointment(appointmentId: string) {
   }
 }
 
+
+/** REG-832: chi ha modificato una segnalazione non riguarda l'allievo. */
+function withoutMarkerEdits<T extends { markers: Array<{ edited: unknown }> }>(detail: T): T {
+  return { ...detail, markers: detail.markers.map((m) => ({ ...m, edited: null })) };
+}
 
 /**
  * Pagellino per guida: voci valutate (o «non applicabile») su voci attive.
@@ -1495,7 +1638,8 @@ async function evaluationProgress(ctx: RoadCtx, appointmentIds: string[]) {
 /**
  * Percorsi Road delle guide di un allievo (dettaglio allievo web, storico guide
  * nell'app istruttore): per guida km, minuti, segnalazioni e una miniatura.
- * Titolare: tutte. Istruttore: solo le sue, come `getRoadForAppointment`.
+ * Titolare e istruttori: tutte le guide finite dell'allievo, anche dei colleghi
+ * (REG-832: come briefing, punti critici e storico in guida).
  */
 export async function getRoadForStudent(studentId: string) {
   try {
@@ -1504,14 +1648,10 @@ export async function getRoadForStudent(studentId: string) {
     if (isStudent(ctx.membership.autoscuolaRole) && ctx.membership.role !== "admin") {
       return fail("Non autorizzato.", "FORBIDDEN");
     }
-    let instructorId: string | undefined;
-    if (!canSeeAll(ctx)) {
-      const mine = await ownInstructorId(ctx);
-      if (!mine) return fail("Non autorizzato.", "FORBIDDEN");
-      instructorId = mine;
-    }
+    if (!canSeeAll(ctx) && !(await ownInstructorId(ctx))) return fail("Non autorizzato.", "FORBIDDEN");
+    const instructorId: string | undefined = undefined;
     const sessions = await prisma.roadSession.findMany({
-      where: { companyId: ctx.companyId, studentId, status: { not: "active" }, ...(instructorId ? { instructorId } : {}) },
+      where: { companyId: ctx.companyId, studentId, status: { not: "active" } },
       orderBy: { startedAt: "desc" },
       take: 100,
       select: { ...sessionSelect, appointment: { select: { startsAt: true } } },
@@ -1807,7 +1947,7 @@ export async function getRoadLive() {
         ...sessionDTO(s, s.appointment.startsAt),
         lesson: await sessionLessonDTO(s, s.appointment, s.startedAt, {}, false),
         ...markerSummary(counts, s.id),
-        recentMarkers: recent.filter((m) => m.sessionId === s.id).slice(0, 3).map(markerDTO),
+        recentMarkers: recent.filter((m) => m.sessionId === s.id).slice(0, 3).map((m) => markerDTO(m)),
       }))),
       atBase,
     });

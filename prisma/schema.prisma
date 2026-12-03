@@ -2832,6 +2832,10 @@ model RoadMarker {
   studentId  String?  @db.Uuid
   recordedAt DateTime @db.Timestamp(6)
   createdAt  DateTime @default(now()) @db.Timestamp(6)
+  /// REG-832: chi l'ha modificata (o aggiunta) a guida finita, e quando. Null =
+  /// com'è nata in guida. `editedAt` = `createdAt` vuol dire «aggiunta dopo».
+  editedByUserId String?   @db.Uuid
+  editedAt       DateTime? @db.Timestamp(6)
 
   session RoadSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
 

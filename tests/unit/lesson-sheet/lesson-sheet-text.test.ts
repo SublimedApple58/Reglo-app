@@ -34,4 +34,10 @@ describe("lessonEditedText (REG-830)", () => {
       lessonEditedText({ ...base, fields: ["types", "notes", "presence"], presence: "checked_in" }).body,
     ).toBe("Chiara Marino ha cambiato presenza, nota e tipo di guida della guida di gio 5 nov, 02:31.");
   });
+
+  it("REG-832: segnalazioni Road modificate da un collega", () => {
+    expect(lessonEditedText({ ...base, fields: ["road"], presence: null }).body).toBe(
+      "Chiara Marino ha modificato le segnalazioni della guida di gio 5 nov, 02:31.",
+    );
+  });
 });

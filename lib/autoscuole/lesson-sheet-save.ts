@@ -241,7 +241,7 @@ export async function notifyColleagueEdit(editId: string): Promise<void> {
   }
 }
 
-function scheduleColleagueEditNotice(editId: string): void {
+export function scheduleColleagueEditNotice(editId: string): void {
   try {
     after(() => notifyColleagueEdit(editId));
   } catch {

@@ -92,6 +92,29 @@ export function anchorAlong(
   return along != null && off <= ANCHOR_MAX_M ? along : null;
 }
 
+/**
+ * REG-832: l'ora di una segnalazione aggiunta a guida finita = quando l'auto è
+ * passata più vicino a quel punto (interpolata sul segmento). Su una strada
+ * fatta due volte vale il primo passaggio. Null se la traccia non ha le ore o
+ * ha meno di due punti: allora decide chi chiama (fine della guida).
+ */
+export function passageTimeMs(path: readonly PathPoint[], lat: number, lng: number): number | null {
+  if (path.length < 2 || !path.every((p) => typeof p[2] === "number")) return null;
+  let best: number | null = null;
+  let off = Infinity;
+  for (let i = 0; i < path.length - 1; i++) {
+    const p = project(path, i, lat, lng);
+    // «<» stretto: a parità di distanza resta il primo passaggio.
+    if (p.off < off - 0.5) {
+      off = p.off;
+      const a = path[i][2] as number;
+      const b = path[i + 1][2] as number;
+      best = Math.round(a + p.t * (b - a));
+    }
+  }
+  return best;
+}
+
 function pointAt(path: readonly PathPoint[], cum: number[], d: number): [number, number] {
   const total = cum[cum.length - 1];
   const x = Math.max(0, Math.min(total, d));

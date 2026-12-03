@@ -10,7 +10,8 @@ export const LESSON_EDITED_KIND = "lesson_edited_by_colleague";
 /** Risposta del salvataggio quando serve la conferma «non l'hai fatta tu». */
 export const OTHER_INSTRUCTOR_CONFIRM_CODE = "OTHER_INSTRUCTOR_CONFIRM";
 
-export const LESSON_EDIT_FIELDS = ["presence", "payment", "evaluation", "notes", "types"] as const;
+/** `road` (REG-832): le segnalazioni Road della guida, modificate a guida finita. */
+export const LESSON_EDIT_FIELDS = ["presence", "payment", "evaluation", "notes", "types", "road"] as const;
 export type LessonEditField = (typeof LESSON_EDIT_FIELDS)[number];
 
 const FIELD_WORD: Record<LessonEditField, string> = {
@@ -19,6 +20,7 @@ const FIELD_WORD: Record<LessonEditField, string> = {
   evaluation: "pagellino",
   notes: "nota",
   types: "tipo di guida",
+  road: "segnalazioni",
 };
 
 /** «presenza», «presenza e pagamento», «presenza, pagamento e nota». */
@@ -48,6 +50,9 @@ export function lessonEditedText(input: {
     }
     if (only === "evaluation") {
       return { title, body: `${input.actorName} ha compilato il pagellino della guida di ${when}.` };
+    }
+    if (only === "road") {
+      return { title, body: `${input.actorName} ha modificato le segnalazioni della guida di ${when}.` };
     }
   }
   const what = joinWords(fields.map((f) => FIELD_WORD[f]));

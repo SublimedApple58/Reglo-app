@@ -3,11 +3,13 @@ import { removeRoadMarker, updateRoadMarker } from "@/lib/autoscuole/road/servic
 
 /** REG-638: «Annulla» una segnalazione (per id o clientId). */
 export async function DELETE(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ id: string; markerId: string }> },
 ) {
   const { id, markerId } = await params;
-  const res = await removeRoadMarker(id, markerId);
+  // REG-832: conferma dell'avviso «Guida di <nome>» (guida di un collega).
+  const confirm = new URL(request.url).searchParams.get("confirmOtherInstructor") === "1";
+  const res = await removeRoadMarker(id, markerId, { confirmOtherInstructor: confirm });
   return NextResponse.json(res, { status: res.success ? 200 : 400 });
 }
 
