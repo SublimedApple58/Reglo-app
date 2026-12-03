@@ -108,6 +108,9 @@ const lessonWhenLabel = (iso: string): string => {
 /**
  * Un elenco a righe del passo 2 (REG-835): titolo, righe col filetto sopra,
  * niente riquadri. La gerarchia la danno il peso del testo e il grigio.
+ *
+ * `pt-2` e non `mt-2`: il margine si fonderebbe con i 16px di `space-y-4` del
+ * contenitore e lo stacco resterebbe 16 invece dei 24 dell'anteprima approvata.
  */
 function Section({
   title,
@@ -119,7 +122,7 @@ function Section({
   hint?: string;
 }) {
   return (
-    <section className="mt-2 duration-200 ease-out animate-in fade-in slide-in-from-bottom-1">
+    <section className="pt-2 duration-200 ease-out animate-in fade-in slide-in-from-bottom-1">
       <h3 className="pb-2.5 text-[13px] font-semibold leading-none">{title}</h3>
       {rows.map((row) => (
         <div
