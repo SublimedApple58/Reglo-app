@@ -2429,8 +2429,15 @@ async function roadTabExtras(
   // le voci non toccate restano «non valutate» di proposito (REG-727), quindi
   // «tutte le voci» lo faceva richiedere di nuovo alla guida dopo.
   let toClose = null;
-  // REG-829: l'ultima CON percorso (la app la cerca fra le ultime guide).
-  const last = mySessions[0];
+  // REG-829: il promemoria vale anche per una guida chiusa SENZA percorso
+  // (Tiziano 3/12): si guarda l'ultima sessione in assoluto, non la lista
+  // filtrata, e si manda la sessione dentro `toClose` (la app non la trova
+  // più fra le ultime guide).
+  const last = await prisma.roadSession.findFirst({
+    where: { companyId: ctx.companyId, instructorId, status: { not: "active" } },
+    orderBy: { startedAt: "desc" },
+    select: { ...sessionSelect, appointment: { select: appointmentSelect } },
+  });
   if (
     last?.endedAt &&
     // R4: Road Exam non ha pagellino. REG-801: nei gruppi il pagellino è per
@@ -2447,7 +2454,19 @@ async function roadTabExtras(
       }),
     ]);
     if (total > 0 && scored === 0) {
-      toClose = { sessionId: last.id, appointmentId: last.appointmentId, evalTotal: total, evalDone: scored };
+      const [counts, thumbs] = await Promise.all([markerCounts([last.id]), sessionThumbs([last.id])]);
+      toClose = {
+        sessionId: last.id,
+        appointmentId: last.appointmentId,
+        evalTotal: total,
+        evalDone: scored,
+        session: {
+          ...sessionDTO(last, last.appointment.startsAt),
+          ...markerSummary(counts, last.id),
+          lesson: await sessionLessonDTO(last, last.appointment, last.startedAt, {}, false),
+          thumb: thumbs.get(last.id) ?? [],
+        },
+      };
     }
   }
 
