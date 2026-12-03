@@ -2735,6 +2735,12 @@ model RoadSession {
   /// REG-801: "road" (default: mappa e GPS) | "yard" (piazzale, moto in Birilli:
   /// niente GPS né traccia, solo segnalazioni e pagellino per allievo).
   surface        String    @default("road")
+  /// REG-836: la sessione si chiude da sola a fine prevista + 15 min
+  /// (`lib/autoscuole/road/auto-end.ts`). Qui la scadenza spostata da
+  /// «Continua 15 min»; null = quella calcolata. Esami esclusi.
+  autoEndAt      DateTime? @db.Timestamp(6)
+  /// REG-836: chiusa da sola alla scadenza (non da «Termina guida»).
+  autoClosed     Boolean   @default(false)
   createdAt      DateTime  @default(now()) @db.Timestamp(6)
   updatedAt      DateTime  @default(now()) @updatedAt @db.Timestamp(6)
 

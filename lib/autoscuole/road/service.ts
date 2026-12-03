@@ -16,6 +16,13 @@ import {
   type RoadCustomMarker,
 } from "@/lib/autoscuole/road/catalog";
 import { alignLessonEndToRoad, roadDriveEnd, roadEarlyKeepsDuration } from "@/lib/autoscuole/road/lesson-end";
+import {
+  extendRoadAutoEnd,
+  ROAD_OPEN_LESSON_STATUSES,
+  roadAutoEndAt,
+  roadAutoEnds,
+  splitPointsAt,
+} from "@/lib/autoscuole/road/auto-end";
 import { drivingSeconds, resolveEndedAt, sanitizePoints, trackDistanceMeters, type RoadPoint } from "@/lib/autoscuole/road/geo";
 import {
   buildCleanTrack,
@@ -26,7 +33,13 @@ import {
   thumbPath,
   type CleanTrack,
 } from "@/lib/autoscuole/road/clean-track";
-import { finalizeRoadSession, loadRoadTrack, saveRoadCleanTrack } from "@/lib/autoscuole/road/maintenance";
+import {
+  autoCloseRoadSession,
+  finalizeRoadSession,
+  loadRoadTrack,
+  ROAD_ORPHAN_AFTER_MIN,
+  saveRoadCleanTrack,
+} from "@/lib/autoscuole/road/maintenance";
 import { BOOKING_SOURCE } from "@/lib/autoscuole/booking-source";
 import { isBookingBlockActive } from "@/lib/autoscuole/booking-block";
 import { AUTOSCUOLE_CACHE_SEGMENTS, invalidateAutoscuoleCache } from "@/lib/autoscuole/cache";
@@ -89,7 +102,7 @@ const fail = (message: string, code?: string): Result<never> => ({ success: fals
 const MOTO_CATEGORIES = new Set(["AM", "A1", "A2", "A"]);
 /** L'invito a entrare in Road si apre 15 minuti prima dell'inizio. */
 export const ROAD_ENTRY_OPENS_MIN = 15;
-export const ROAD_ELIGIBLE_STATUSES = ["scheduled", "confirmed", "checked_in"];
+export const ROAD_ELIGIBLE_STATUSES = ROAD_OPEN_LESSON_STATUSES;
 const MAX_POINTS_PER_BATCH = 600;
 
 // ─── contesto ────────────────────────────────────────────────────────────────
@@ -198,9 +211,17 @@ function lessonDTO(a: AppointmentRow) {
  * prenotata» e avvio in anticipo è inizio anticipato + durata; altrimenti è
  * `endsAt`. Le app che non lo leggono restano sulla fine prenotata.
  */
-function liveLessonDTO(a: AppointmentRow, startedAt: Date | null, keepDuration: boolean) {
+function liveLessonDTO(
+  a: AppointmentRow,
+  startedAt: Date | null,
+  keepDuration: boolean,
+  /** REG-836: la sessione, per l'ora in cui si chiude da sola (`roadAutoEndAt`; assente negli esami). */
+  session?: { mode: string; autoEndAt: Date | null },
+) {
   const dto = lessonDTO(a);
-  return { ...dto, roadEndsAt: roadDriveEnd(a.startsAt, lessonEnd(a), startedAt, keepDuration).toISOString() };
+  const roadEndsAt = roadDriveEnd(a.startsAt, lessonEnd(a), startedAt, keepDuration).toISOString();
+  if (!session || !startedAt || !roadAutoEnds(session.mode)) return { ...dto, roadEndsAt };
+  return { ...dto, roadEndsAt, roadAutoEndAt: roadAutoEndAt({ startedAt, autoEndAt: session.autoEndAt }, a).toISOString() };
 }
 
 const sessionSelect = {
@@ -226,6 +247,8 @@ const sessionSelect = {
   examiners: true,
   groupLessonId: true,
   surface: true,
+  autoEndAt: true,
+  autoClosed: true,
 } satisfies Prisma.RoadSessionSelect;
 type SessionRow = Prisma.RoadSessionGetPayload<{ select: typeof sessionSelect }>;
 
@@ -263,6 +286,8 @@ function sessionDTO(s: SessionRow, lessonStartsAt: Date) {
     groupLessonId: s.groupLessonId,
     // REG-801: "yard" = piazzale (moto in Birilli): niente mappa né GPS.
     surface: roadSurface(s.surface),
+    // REG-836: chiusa da sola alla scadenza («Chiusa da sola alle …» nel riepilogo).
+    autoClosed: s.autoClosed,
   };
 }
 
@@ -286,13 +311,13 @@ async function examLessonInfo(anchor: { id: string; companyId: string; startsAt:
 }
 
 async function sessionLessonDTO(
-  s: Pick<SessionRow, "id" | "mode" | "groupLessonId" | "surface">,
+  s: Pick<SessionRow, "id" | "mode" | "groupLessonId" | "surface" | "autoEndAt">,
   a: AppointmentRow,
   startedAt: Date | null,
   limits: Record<string, unknown>,
   live: boolean,
 ) {
-  const base = live ? liveLessonDTO(a, startedAt, roadEarlyKeepsDuration(limits)) : lessonDTO(a);
+  const base = live ? liveLessonDTO(a, startedAt, roadEarlyKeepsDuration(limits), s) : lessonDTO(a);
   const mode = roadSessionMode(s.mode);
   if (mode === "exam") return { ...base, student: null, exam: await examLessonInfo(a) };
   // REG-801: in un'uscita di gruppo la «guida» è il gruppo, non il posto-àncora:
@@ -601,7 +626,7 @@ export async function getRoadState() {
 
     const instructorId = await ownInstructorId(ctx);
     // R4: un Road Exam avviato da me (anche da titolare senza scheda istruttore).
-    const active = await prisma.roadSession.findFirst({
+    let active = await prisma.roadSession.findFirst({
       where: {
         companyId: ctx.companyId,
         status: "active",
@@ -610,6 +635,9 @@ export async function getRoadState() {
       orderBy: { startedAt: "desc" },
       select: { ...sessionSelect, appointment: { select: appointmentSelect } },
     });
+    // REG-836: scadenza passata (telefono rimasto senza rete, app riaperta dopo):
+    // la guida si chiude qui, senza aspettare il job.
+    if (active && (await autoEndIfDue(active, active.appointment, ctx.companyId))) active = null;
     const activeSession = active
       ? {
           ...sessionDTO(active, active.appointment.startsAt),
@@ -691,7 +719,12 @@ export async function startRoadSession(input: { appointmentId: string; plan?: un
     if (appointment.roadSession) {
       return ok({
         ...sessionDTO(appointment.roadSession, appointment.startsAt),
-        lesson: liveLessonDTO(appointment, appointment.roadSession.startedAt, roadEarlyKeepsDuration(ctx.limits)),
+        lesson: liveLessonDTO(
+          appointment,
+          appointment.roadSession.startedAt,
+          roadEarlyKeepsDuration(ctx.limits),
+          appointment.roadSession,
+        ),
         resumed: true,
       });
     }
@@ -742,7 +775,7 @@ export async function startRoadSession(input: { appointmentId: string; plan?: un
     });
     return ok({
       ...sessionDTO(created, appointment.startsAt),
-      lesson: liveLessonDTO(appointment, created.startedAt, roadEarlyKeepsDuration(ctx.limits)),
+      lesson: liveLessonDTO(appointment, created.startedAt, roadEarlyKeepsDuration(ctx.limits), created),
       resumed: false,
     });
   } catch (error) {
@@ -776,8 +809,27 @@ export async function appendRoadPoints(
 
     const seq = Number(input?.seq);
     if (!Number.isInteger(seq) || seq < 0) return fail("Lotto non valido.");
-    const points = sanitizePoints(input?.points).slice(0, MAX_POINTS_PER_BATCH);
-    if (!points.length) return ok({ accepted: true, duplicate: false });
+    const sent = sanitizePoints(input?.points).slice(0, MAX_POINTS_PER_BATCH);
+
+    // REG-836: oltre la scadenza la guida si chiude da sola. I punti fino alla
+    // scadenza si salvano; se ce n'erano anche dopo la risposta è
+    // `accepted: false` e il telefono spegne il GPS (lo fanno anche le app
+    // vecchie). Conta l'orologio del server: un telefono con l'ora avanti non
+    // chiude la guida prima.
+    const deadline = await sessionAutoEnd(session);
+    const due = deadline != null && Date.now() >= deadline.getTime();
+    const cut = due ? splitPointsAt(sent, deadline) : { keep: sent, over: false };
+    const points = cut.keep;
+    const closeIfDue = async () => {
+      if (!due) return;
+      if (await autoCloseRoadSession(prisma, session, deadline)) await afterAutoClose(session, ctx.companyId);
+    };
+    const answer = (duplicate: boolean) =>
+      cut.over ? ok({ accepted: false, reason: "AUTO_ENDED" as const }) : ok({ accepted: true, duplicate });
+    if (!points.length) {
+      await closeIfDue();
+      return answer(false);
+    }
 
     try {
       await prisma.roadPointBatch.create({
@@ -785,7 +837,8 @@ export async function appendRoadPoints(
       });
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
-        return ok({ accepted: true, duplicate: true }); // rimandato dopo un timeout
+        await closeIfDue();
+        return answer(true); // rimandato dopo un timeout
       }
       throw error;
     }
@@ -824,7 +877,80 @@ export async function appendRoadPoints(
           : {}),
       },
     });
-    return ok({ accepted: true, duplicate: false });
+    await closeIfDue();
+    return answer(false);
+  } catch (error) {
+    return fail(formatError(error));
+  }
+}
+
+/** REG-836: quando la sessione attiva si chiude da sola; null = mai (esami). */
+async function sessionAutoEnd(session: { appointmentId: string; mode: string; startedAt: Date; autoEndAt: Date | null }) {
+  if (!roadAutoEnds(session.mode)) return null;
+  const a = await prisma.autoscuolaAppointment.findUnique({
+    where: { id: session.appointmentId },
+    select: { startsAt: true, endsAt: true },
+  });
+  return a ? roadAutoEndAt(session, a) : null;
+}
+
+/**
+ * REG-836: dopo una chiusura automatica fatta qui (non dal job). L'agenda NON
+ * cambia orario (resta la fine prenotata) ma la guida è diventata completata:
+ * va rinfrescata. Traccia pulita subito senza aggancio (lo fa il job), tappe
+ * del giro e tratti delle segnalazioni come a «Termina».
+ */
+async function afterAutoClose(session: { id: string; mode: string; surface: string }, companyId: string) {
+  await invalidateLessonAgenda(companyId).catch((e) => console.warn("[road] agenda", e));
+  if (roadSurface(session.surface) === "yard") return;
+  if (roadSessionMode(session.mode) === "lesson") {
+    await savePlanReached(session.id, companyId).catch((e) => console.warn("[road] planReached", e));
+  }
+  await saveRoadCleanTrack(prisma, session.id, { snap: false }).catch((e) => console.warn("[road] cleanTrack", e));
+  await saveMarkerExtents(session.id).catch((e) => console.warn("[road] markerExtents", e));
+}
+
+/** REG-836: la sessione attiva oltre la scadenza si chiude adesso. Torna `true` se non è più attiva. */
+async function autoEndIfDue(
+  session: { id: string; appointmentId: string; mode: string; surface: string; startedAt: Date; autoEndAt: Date | null },
+  appointment: { startsAt: Date; endsAt: Date | null },
+  companyId: string,
+) {
+  if (!roadAutoEnds(session.mode)) return false;
+  const deadline = roadAutoEndAt(session, appointment);
+  if (Date.now() < deadline.getTime()) return false;
+  if (await autoCloseRoadSession(prisma, session, deadline)) await afterAutoClose(session, companyId);
+  return true;
+}
+
+/**
+ * REG-836 «Continua 15 min»: sposta di 15 minuti l'ora in cui la guida si
+ * chiude da sola. Conta solo negli ultimi 20 minuti prima della scadenza (un
+ * doppio tocco non la sposta due volte); a scadenza passata la guida è chiusa.
+ */
+export async function extendRoadSession(sessionId: string) {
+  try {
+    const ctx = await roadContext();
+    const loaded = await loadOwnSession(ctx, sessionId);
+    if ("error" in loaded) return loaded.error!;
+    const { session } = loaded;
+    if (session.status !== "active") return fail("La guida è chiusa.", "SESSION_CLOSED");
+    const current = await sessionAutoEnd(session);
+    if (!current) return fail("Road Exam non si chiude da solo.", "EXAM_MODE");
+    const next = extendRoadAutoEnd(current, new Date());
+    if (next.outcome === "closed") {
+      if (await autoCloseRoadSession(prisma, session, current)) await afterAutoClose(session, ctx.companyId);
+      return fail("La guida è chiusa.", "SESSION_CLOSED");
+    }
+    if (next.outcome === "extended") {
+      // Solo se è ancora attiva: una chiusura arrivata nel frattempo vince.
+      const won = await prisma.roadSession.updateMany({
+        where: { id: sessionId, status: "active" },
+        data: { autoEndAt: next.autoEndAt },
+      });
+      if (!won.count) return fail("La guida è chiusa.", "SESSION_CLOSED");
+    }
+    return ok({ roadAutoEndAt: next.autoEndAt.toISOString(), extended: next.outcome === "extended" });
   } catch (error) {
     return fail(formatError(error));
   }
@@ -841,21 +967,39 @@ const LATE_POINTS_MS = 2 * 60 * 60 * 1000;
  * l'ultimo punto arrivato.
  */
 async function appendLatePoints(
-  session: { id: string; status: string; startedAt: Date; endedAt: Date | null; lastPointAt: Date | null },
+  session: {
+    id: string;
+    appointmentId: string;
+    mode: string;
+    status: string;
+    startedAt: Date;
+    endedAt: Date | null;
+    lastPointAt: Date | null;
+    autoEndAt: Date | null;
+    autoClosed: boolean;
+  },
   companyId: string,
   input: { seq: number; points: unknown },
 ) {
   const seq = Number(input?.seq);
   if (!Number.isInteger(seq) || seq < 0) return fail("Lotto non valido.");
-  const points = sanitizePoints(input?.points).slice(0, MAX_POINTS_PER_BATCH);
-  if (!points.length) return ok({ accepted: true, duplicate: false });
+  const sent = sanitizePoints(input?.points).slice(0, MAX_POINTS_PER_BATCH);
+  // REG-836: una guida chiusa da sola o abbandonata non si allunga più coi punti
+  // del rientro (prima la fine seguiva l'ultimo punto e la finestra delle 2 ore
+  // scorreva in avanti: il GPS non si spegneva mai). I punti oltre il limite
+  // si scartano e la risposta `accepted: false` spegne il GPS del telefono.
+  const cutoff = await latePointsCutoff(session);
+  const cut = cutoff ? splitPointsAt(sent, cutoff) : { keep: sent, over: false };
+  const points = cut.keep;
+  const closed = () => ok({ accepted: false, reason: "SESSION_CLOSED" as const });
+  if (!points.length) return cut.over ? closed() : ok({ accepted: true, duplicate: false });
   try {
     await prisma.roadPointBatch.create({
       data: { sessionId: session.id, seq, points: points as unknown as Prisma.InputJsonValue },
     });
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
-      return ok({ accepted: true, duplicate: true });
+      return cut.over ? closed() : ok({ accepted: true, duplicate: true });
     }
     throw error;
   }
@@ -881,7 +1025,39 @@ async function appendLatePoints(
   if (session.status === "completed") {
     await savePlanReached(session.id, companyId).catch((e) => console.warn("[road] planReached (late)", e));
   }
-  return ok({ accepted: true, duplicate: false, late: true });
+  return cut.over ? closed() : ok({ accepted: true, duplicate: false, late: true });
+}
+
+/** Chiusura a fine + 30 min degli esami (`ROAD_ORPHAN_AFTER_MIN` del job). */
+const ORPHAN_AFTER_MS = ROAD_ORPHAN_AFTER_MIN * 60 * 1000;
+
+/**
+ * REG-836: fino a che ora valgono i punti arrivati dopo la chiusura.
+ * - chiusa da sola: fino alla sua fine (la scadenza);
+ * - abbandonata: fino a quando si sarebbe chiusa da sola (o, per gli esami, a
+ *   fine + 30 min), mai prima della fine già registrata;
+ * - chiusa con «Termina»: nessun limite (il GPS è già spento, REG-691).
+ */
+async function latePointsCutoff(session: {
+  appointmentId: string;
+  mode: string;
+  status: string;
+  startedAt: Date;
+  endedAt: Date | null;
+  autoEndAt: Date | null;
+  autoClosed: boolean;
+}): Promise<Date | null> {
+  if (session.autoClosed) return session.endedAt;
+  if (session.status !== "abandoned") return null;
+  const a = await prisma.autoscuolaAppointment.findUnique({
+    where: { id: session.appointmentId },
+    select: { startsAt: true, endsAt: true },
+  });
+  if (!a) return session.endedAt;
+  const horizon = roadAutoEnds(session.mode)
+    ? roadAutoEndAt(session, a).getTime()
+    : lessonEnd(a).getTime() + ORPHAN_AFTER_MS;
+  return new Date(Math.max(horizon, session.endedAt?.getTime() ?? 0));
 }
 
 // ─── segnalazioni ───────────────────────────────────────────────────────────
@@ -1244,18 +1420,40 @@ const loadTrack = (sessionId: string) => loadRoadTrack(prisma, sessionId);
  * essere stata chiusa come abbandonata dal job: torna completata con l'ora del
  * telefono). Già completata = si restituisce il dettaglio (idempotente).
  */
-export async function endRoadSession(sessionId: string, input: { endedAt?: unknown } = {}) {
+export async function endRoadSession(sessionId: string, input: { endedAt?: unknown; auto?: unknown } = {}) {
   try {
     const ctx = await roadContext();
     const loaded = await loadOwnSession(ctx, sessionId);
     if ("error" in loaded) return loaded.error!;
     const { session } = loaded;
 
-    const queuedClose = session.status === "abandoned" && input.endedAt != null;
+    // REG-836: il telefono ha chiuso da solo alla scadenza (`auto`). Vale come la
+    // chiusura automatica del server: completata, agenda sulla fine prenotata.
+    // Già chiusa (dal lotto di punti, dal job) = si restituisce il dettaglio.
+    if (input.auto === true && roadAutoEnds(session.mode)) {
+      if (session.status === "active") {
+        const deadline = (await sessionAutoEnd(session)) ?? new Date();
+        const told = resolveEndedAt(input.endedAt, session.startedAt);
+        const endedAt = told < deadline ? told : deadline;
+        if (await autoCloseRoadSession(prisma, session, endedAt)) await afterAutoClose(session, ctx.companyId);
+      }
+      return getRoadSessionDetail(sessionId);
+    }
+
+    // «Termina» toccato davvero (anche arrivato dopo dalla coda offline) vince
+    // su una chiusura automatica o da abbandonata: la guida torna chiusa a mano,
+    // con l'ora del telefono, mai oltre la fine già registrata dalla scadenza.
+    const reclose = session.autoClosed && session.status === "completed" && input.endedAt != null;
+    const queuedClose = (session.status === "abandoned" || reclose) && input.endedAt != null;
+    const manualEnd = () => {
+      const told = resolveEndedAt(input.endedAt, session.startedAt);
+      return reclose && session.endedAt && told > session.endedAt ? session.endedAt : told;
+    };
+    if (reclose) await prisma.roadSession.update({ where: { id: sessionId }, data: { autoClosed: false } });
     // R4: Road Exam non tocca l'agenda (niente «completata», niente orari): chiude,
     // pulisce la traccia e la salva come percorso d'esame dei suoi esaminatori.
     if (roadSessionMode(session.mode) === "exam" && (session.status === "active" || queuedClose)) {
-      const endedAt = resolveEndedAt(input.endedAt, session.startedAt);
+      const endedAt = manualEnd();
       await finalizeRoadSession(prisma, sessionId, "completed", endedAt);
       await saveRoadCleanTrack(prisma, sessionId).catch((e) => console.warn("[road] cleanTrack", e));
       await saveExamRouteFromSession(sessionId, ctx.companyId, ctx.membership.userId).catch((e) =>
@@ -1266,7 +1464,7 @@ export async function endRoadSession(sessionId: string, input: { endedAt?: unkno
     // REG-801: uscita di gruppo. Tutti i presenti completati, turni chiusi,
     // contenitore e posti sull'orario reale. In piazzale niente traccia.
     if (roadSessionMode(session.mode) === "group" && (session.status === "active" || queuedClose)) {
-      const endedAt = resolveEndedAt(input.endedAt, session.startedAt);
+      const endedAt = manualEnd();
       await finalizeRoadSession(prisma, sessionId, "completed", endedAt);
       await finishGroupSession(prisma, sessionId, endedAt, ROAD_ELIGIBLE_STATUSES);
       if (session.groupLessonId) {
@@ -1287,7 +1485,7 @@ export async function endRoadSession(sessionId: string, input: { endedAt?: unkno
       return getRoadSessionDetail(sessionId);
     }
     if (session.status === "active" || queuedClose) {
-      const endedAt = resolveEndedAt(input.endedAt, session.startedAt);
+      const endedAt = manualEnd();
       await finalizeRoadSession(prisma, sessionId, "completed", endedAt);
       // Decisione di prodotto: «Termina guida» = guida completata subito.
       await prisma.autoscuolaAppointment.updateMany({
@@ -1371,7 +1569,14 @@ async function buildDetail(sessionId: string, companyId: string) {
   return {
     // REG-713: i km sono quelli salvati sulla sessione (gli stessi di storico e liste).
     ...sessionDTO(s, s.appointment.startsAt),
-    lesson: await sessionLessonDTO(s, s.appointment, s.startedAt, {}, false),
+    lesson: {
+      ...(await sessionLessonDTO(s, s.appointment, s.startedAt, {}, false)),
+      // REG-836: le uscite di gruppo partono con questo dettaglio: a guida in
+      // corso porta l'ora in cui si chiude da sola.
+      ...(s.status === "active" && roadAutoEnds(s.mode)
+        ? { roadAutoEndAt: roadAutoEndAt(s, s.appointment).toISOString() }
+        : {}),
+    },
     ...(roster ? { participants: roster.participants, turns: roster.turns } : {}),
     // R7: guida finita senza tratto salvato (chiusa dal job, segnalazione in coda
     // arrivata dopo): il tratto si ricava al volo dalla traccia, senza scrivere.

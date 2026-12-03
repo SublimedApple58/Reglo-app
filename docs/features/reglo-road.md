@@ -12,7 +12,7 @@ Piano e decisioni di prodotto: `plans/road/001-reglo-road.md`. Anteprime approva
 - **«Termina guida»** = sessione chiusa **e guida `completed` subito**.
 - **Allievo**: vede percorso e segnalazioni (a guida finita) solo se è attivo `limits.studentNotesEnabled` («Mostra note e percorsi nell'app allievi»).
 - **Segnalazioni**: lista base uguale per tutti (`ROAD_BASE_MARKERS` in `lib/autoscuole/road/catalog.ts`) + voci custom per autoscuola in `limits.roadCustomMarkers` = `[{ id, label }]` (max 12, label max 40), modificabili dal titolare via `updateAutoscuolaSettings` (`roadCustomMarkers`). Nel DB `RoadMarker.kind` = chiave base o `custom:<id>`, e `label` è la copia del nome (lo storico non cambia se la voce viene rinominata/tolta).
-- **Privacy**: GPS acceso solo a sessione attiva; sessioni dimenticate aperte chiuse come `abandoned` a fine guida + 30 min; percorsi e segnalazioni cancellati dopo **12 mesi**. Tutto nel job Trigger `autoscuole-road-maintenance` (ogni 15 min).
+- **Privacy**: GPS acceso solo a sessione attiva; guide singole e di gruppo si chiudono da sole a fine prevista + 15 min (REG-836, sezione in fondo); Road Exam dimenticato aperto chiuso come `abandoned` a fine + 30 min; percorsi e segnalazioni cancellati dopo **12 mesi**. Tutto nel job Trigger `autoscuole-road-maintenance` (ogni 15 min).
 - **Pagellino**: indipendente da Road. Nel riepilogo compare `evaluation` (voci e punteggi) se esiste; da Road si apre il pagellino esistente.
 
 ## Modello dati (migrazione `20261030120000_reglo_road`, solo additiva)
@@ -61,6 +61,7 @@ Tipi:
 - `lib/autoscuole/road/service.ts` — tutta la logica delle route (auth, regole).
   ⚠️ Si porta dietro l'autenticazione (`requireServiceAccess` → `@/auth` → `next-auth`): ogni modulo che la importa (`hotspots-service`, `lesson-plan-service`, `plan-service`) non si carica in uno script fuori da Next senza dirottare `next-auth`. Come fare: `docs/STAGING.md` › Reglo Road › «Script che chiamano i service Road».
 - `lib/autoscuole/road/maintenance.ts` — chiusura sessioni orfane + retention (prisma iniettato, usato dal job).
+- `lib/autoscuole/road/auto-end.ts` — REG-836: regole pure della chiusura automatica (fine prevista, scadenza, «Continua», taglio dei punti).
 - `trigger/autoscuole-road-maintenance.ts` — job ogni 15 min (va in prod con `pnpm trigger:deploy:prod`, **dopo** `migrate:prod`).
 - `app/api/autoscuole/road/**` — route sottili.
 - Backoffice: card «Reglo Road» in `components/pages/Backoffice/BackofficeCompaniesPage.tsx`.
@@ -393,3 +394,33 @@ Decisioni di Tiziano (3/12): a guida finita le segnalazioni si aggiungono, si sp
 - **Firma** (migrazione `20261203170000_reg832_road_marker_edit`, additiva): `RoadMarker.editedByUserId` / `editedAt`, scritte quando la guida è chiusa **e** chi modifica non è l'istruttore della guida, oppure sono passate più di 2 ore dalla fine (le correzioni fatte subito nel riepilogo non lasciano firma). `Marker.edited = { by, at, added } | null`: `added` = nata a guida finita («Aggiunta da …»), `by` = nome del profilo istruttore (`staffDisplayNames`). All'allievo arriva sempre `null`. Un'eliminazione non lascia traccia sulla guida (resta solo la notifica al collega).
 - **Per l'app**: `GET /road/appointments/[id]` (staff, guida singola) porta `edit: { allowed, otherInstructor }`: `allowed` = guida finita e non Road Exam; `otherInstructor` = serve l'avviso prima di toccare le segnalazioni. Un'aggiunta a mano senza `street` la prende da Places, come «Sposta».
 - Test: `tests/unit/road/road-marker-passage.test.ts`, `tests/unit/lesson-sheet/lesson-sheet-text.test.ts`.
+
+## REG-836 — Road si chiude da sola (3/12/2026)
+
+Segnalazione Robatto: il GPS aveva registrato anche il rientro a casa dell'istruttrice. Prima il GPS si spegneva solo con «Termina guida»; il job chiudeva come `abandoned` a fine + 30 min ma il telefono non lo veniva a sapere, e i punti «in ritardo» spostavano la fine in avanti senza limite (una sessione del 28/11 è finita 2 h 36 min dopo la fine prenotata).
+
+Decisioni di Tiziano:
+- la sessione si chiude a **fine prevista + 15 minuti**; fine prevista = la più tarda tra la fine prenotata e l'avvio reale + la durata prenotata (una guida partita in ritardo non viene tagliata);
+- «Continua 15 min» sposta la scadenza di 15 minuti;
+- **in agenda resta la fine prenotata**: la chiusura automatica non chiama `alignLessonEndToRoad`;
+- vale per guide singole e di gruppo (anche in piazzale); **esami esclusi**.
+
+Come funziona:
+- **Dati** (migrazione `20261203210000_reg836_road_auto_end`, solo additiva): `RoadSession.autoEndAt` (scadenza spostata da «Continua», null = quella calcolata) e `RoadSession.autoClosed`.
+- **Regole pure** in `lib/autoscuole/road/auto-end.ts`: `roadExpectedEnd`, `roadAutoEndAt`, `extendRoadAutoEnd`, `splitPointsAt`, `roadAutoEnds`.
+- **Chiusura** = `autoCloseRoadSession` (`maintenance.ts`): sessione `completed` con `autoClosed: true` e `endedAt` = la scadenza, guida `completed` (nei gruppi `finishGroupSession`: presenti completati, turni chiusi), orari dell'agenda intatti. La chiude chi arriva prima:
+  1. `appendRoadPoints`: al primo lotto dopo la scadenza (orologio del server) salva i punti fino alla scadenza e chiude. Se nel lotto c'erano punti oltre, risponde `{ accepted: false, reason: "AUTO_ENDED" }`: il telefono spegne il GPS (le app già installate lo fanno da sempre per `accepted: false`);
+  2. `getRoadState`: all'apertura dell'app la sessione scaduta si chiude e `activeSession` torna `null`;
+  3. `POST /road/sessions/[id]/end { endedAt, auto: true }`: il telefono ha chiuso da solo (anche dalla coda offline);
+  4. il job `autoscuole-road-maintenance` (rete di sicurezza: telefono spento o senza rete), che poi rinfresca l'agenda delle autoscuole toccate.
+- **Punti dopo la chiusura** (`appendLatePoints` + `latePointsCutoff`): per una sessione chiusa da sola valgono solo i punti fino alla sua fine; per una `abandoned` fino a quando si sarebbe chiusa da sola (esami: fine + 30 min). Oltre: scartati e `accepted: false`. Le sessioni chiuse con «Termina» restano come prima (REG-691).
+- **«Termina» vince**: una chiusura a mano arrivata dopo (coda offline, REG-714) su una sessione chiusa da sola la riporta «chiusa a mano» con l'ora del telefono (mai oltre la scadenza) e allinea l'agenda come sempre.
+- **Per l'app**: `lesson.roadAutoEndAt` (ISO) in `/road/state`, avvio, ripresa e nel dettaglio di una sessione attiva (le uscite di gruppo partono da lì); assente negli esami. `autoClosed` su ogni sessione («Chiusa da sola alle …»).
+
+| Metodo | Path | Chi | Cosa |
+|---|---|---|---|
+| POST | `/road/sessions/[id]/extend` | istruttore della guida | «Continua 15 min». Risponde `{ roadAutoEndAt, extended }`. Conta solo negli ultimi 20 minuti prima della scadenza (un doppio tocco non la sposta due volte: `extended: false`); a scadenza passata `SESSION_CLOSED`; in Road Exam `EXAM_MODE`. |
+
+Rilascio: la migrazione prima del codice; il job va in produzione con `pnpm trigger:deploy:prod` **subito dopo** il deploy web. Finché gira il job vecchio, una guida partita tardi o prolungata con «Continua» oltre fine prenotata + 30 min verrebbe ancora chiusa come `abandoned` (i suoi punti restano accettati fino alla scadenza nuova e «Termina» la completa).
+
+Test: `tests/unit/road/road-auto-end.test.ts` (regole e job), `tests/unit/road/road-auto-end-service.test.ts` (lotti, punti in ritardo, «Continua», chiusura dal telefono).

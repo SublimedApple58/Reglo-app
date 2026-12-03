@@ -200,22 +200,8 @@ type Db = Pick<
   "autoscuolaAppointment" | "autoscuolaInstructorBlock" | "autoscuolaGroupLesson" | "roadSessionParticipant" | "roadSessionTurn"
 >;
 
-/**
- * «Termina guida» di un'uscita di gruppo: chi è ancora dentro esce adesso, il
- * turno aperto si chiude, i posti presenti diventano `completed` (come le guide
- * singole: «Termina» = guida completata subito; gli assenti restano `no_show`).
- */
-export async function finishGroupSession(db: Db, sessionId: string, endedAt: Date, eligibleStatuses: readonly string[]) {
-  const participants = await db.roadSessionParticipant.findMany({ where: { sessionId }, select: { appointmentId: true } });
-  await db.roadSessionParticipant.updateMany({ where: { sessionId, leftAt: null }, data: { leftAt: endedAt } });
-  await db.roadSessionTurn.updateMany({ where: { sessionId, endedAt: null }, data: { endedAt } });
-  if (participants.length) {
-    await db.autoscuolaAppointment.updateMany({
-      where: { id: { in: participants.map((p) => p.appointmentId) }, status: { in: [...eligibleStatuses] } },
-      data: { status: "completed" },
-    });
-  }
-}
+// «Termina guida» di un'uscita di gruppo: vive in `maintenance.ts` (la usa anche il job, REG-836).
+export { finishGroupSession } from "@/lib/autoscuole/road/maintenance";
 
 /**
  * REG-723 per i gruppi: l'agenda segue l'orario reale. Si allinea il

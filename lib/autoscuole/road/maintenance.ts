@@ -2,6 +2,8 @@ import type { Prisma, PrismaClient } from "@prisma/client";
 
 import { buildCleanTrack, CLEAN_TRACK_VERSION, type CleanTrack } from "@/lib/autoscuole/road/clean-track";
 import { drivingSeconds, trackDistanceMeters, type RoadPoint } from "@/lib/autoscuole/road/geo";
+import { ROAD_OPEN_LESSON_STATUSES, roadAutoEndAt, roadAutoEnds } from "@/lib/autoscuole/road/auto-end";
+import { roadSessionMode } from "@/lib/autoscuole/road/road-exam";
 
 /**
  * REG-638 Reglo Road — manutenzione, usata dal job Trigger
@@ -102,14 +104,95 @@ export async function runRoadCleanTracks(db: Db & Pick<PrismaClient, "$queryRaw"
   return { cleanTracks: rows.length, snapped };
 }
 
-/** Sessioni dimenticate aperte → abbandonate; oltre 12 mesi → cancellate. */
-export async function runRoadMaintenance(db: Db, now = new Date()) {
+type CloseDb = Db & Pick<PrismaClient, "autoscuolaAppointment" | "roadSessionParticipant" | "roadSessionTurn">;
+
+/**
+ * «Termina guida» di un'uscita di gruppo: chi è ancora dentro esce adesso, il
+ * turno aperto si chiude, i posti presenti diventano `completed` (come le guide
+ * singole: «Termina» = guida completata subito; gli assenti restano `no_show`).
+ */
+export async function finishGroupSession(
+  db: Pick<PrismaClient, "autoscuolaAppointment" | "roadSessionParticipant" | "roadSessionTurn">,
+  sessionId: string,
+  endedAt: Date,
+  eligibleStatuses: readonly string[],
+) {
+  const participants = await db.roadSessionParticipant.findMany({ where: { sessionId }, select: { appointmentId: true } });
+  await db.roadSessionParticipant.updateMany({ where: { sessionId, leftAt: null }, data: { leftAt: endedAt } });
+  await db.roadSessionTurn.updateMany({ where: { sessionId, endedAt: null }, data: { endedAt } });
+  if (participants.length) {
+    await db.autoscuolaAppointment.updateMany({
+      where: { id: { in: participants.map((p) => p.appointmentId) }, status: { in: [...eligibleStatuses] } },
+      data: { status: "completed" },
+    });
+  }
+}
+
+/**
+ * REG-836: la sessione si chiude da sola alla scadenza. Come «Termina guida»
+ * (sessione e guida `completed`, nei gruppi i presenti completati e i turni
+ * chiusi) ma **l'agenda non si tocca**: resta la fine prenotata. Torna `false`
+ * se nel frattempo l'ha chiusa qualcun altro («Termina», un altro lotto).
+ */
+export async function autoCloseRoadSession(
+  db: CloseDb,
+  session: { id: string; appointmentId: string; mode: string },
+  endedAt: Date,
+): Promise<boolean> {
+  const won = await db.roadSession.updateMany({
+    where: { id: session.id, status: "active" },
+    data: { status: "completed", endedAt, autoClosed: true },
+  });
+  if (!won.count) return false;
+  await finalizeRoadSession(db, session.id, "completed", endedAt);
+  if (roadSessionMode(session.mode) === "group") {
+    await finishGroupSession(db, session.id, endedAt, ROAD_OPEN_LESSON_STATUSES);
+  } else {
+    await db.autoscuolaAppointment.updateMany({
+      where: { id: session.appointmentId, status: { in: ROAD_OPEN_LESSON_STATUSES } },
+      data: { status: "completed" },
+    });
+  }
+  return true;
+}
+
+/**
+ * Sessioni rimaste aperte e percorsi vecchi.
+ * - REG-836, guide singole e di gruppo: oltre la scadenza (fine prevista + 15
+ *   min, o quella spostata da «Continua») si chiudono da sole. È la rete di
+ *   sicurezza per il telefono spento o senza rete: di norma chiude prima il
+ *   lotto di punti o `/road/state`.
+ * - Esami: come prima, `abandoned` a fine + 30 min.
+ * - Oltre 12 mesi: cancellate.
+ * `companies` = autoscuole con guide appena completate (agenda da rinfrescare).
+ */
+export async function runRoadMaintenance(db: CloseDb, now = new Date()) {
   const stale = await db.roadSession.findMany({
     where: { status: "active" },
-    select: { id: true, startedAt: true, lastPointAt: true, appointment: { select: { startsAt: true, endsAt: true } } },
+    select: {
+      id: true,
+      companyId: true,
+      appointmentId: true,
+      mode: true,
+      startedAt: true,
+      autoEndAt: true,
+      lastPointAt: true,
+      appointment: { select: { startsAt: true, endsAt: true } },
+    },
   });
   let closed = 0;
+  let autoClosed = 0;
+  const companies = new Set<string>();
   for (const s of stale) {
+    if (roadAutoEnds(s.mode)) {
+      const deadline = roadAutoEndAt(s, s.appointment);
+      if (now.getTime() < deadline.getTime()) continue;
+      if (await autoCloseRoadSession(db, s, deadline)) {
+        autoClosed++;
+        companies.add(s.companyId);
+      }
+      continue;
+    }
     const end = lessonEnd(s.appointment);
     if (now.getTime() < end.getTime() + ROAD_ORPHAN_AFTER_MIN * 60 * 1000) continue;
     const endedAt = s.lastPointAt && s.lastPointAt > s.startedAt ? s.lastPointAt : end;
@@ -119,5 +202,5 @@ export async function runRoadMaintenance(db: Db, now = new Date()) {
   const cutoff = new Date(now);
   cutoff.setMonth(cutoff.getMonth() - ROAD_RETENTION_MONTHS);
   const purged = await db.roadSession.deleteMany({ where: { startedAt: { lt: cutoff } } });
-  return { closed, purged: purged.count };
+  return { closed, autoClosed, purged: purged.count, companies: [...companies] };
 }
