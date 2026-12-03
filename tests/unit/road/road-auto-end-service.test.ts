@@ -226,6 +226,13 @@ describe("REG-836 «Continua 15 min»", () => {
     expect(again).toMatchObject({ success: true, data: { roadAutoEndAt: at("20:37").toISOString(), extended: false } });
   });
 
+  it("dalla card di fine orario (20:00, scadenza a 22 minuti): con `from` si sposta, il doppio tocco no", async () => {
+    now("20:00");
+    const from = at("20:22").toISOString();
+    expect(await extendRoadSession("s1", { from })).toMatchObject({ data: { roadAutoEndAt: at("20:37").toISOString(), extended: true } });
+    expect(await extendRoadSession("s1", { from })).toMatchObject({ data: { roadAutoEndAt: at("20:37").toISOString(), extended: false } });
+  });
+
   it("a scadenza passata la guida è chiusa", async () => {
     now("20:30");
     const res = await extendRoadSession("s1");

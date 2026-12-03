@@ -19,7 +19,7 @@ import { roadSessionMode } from "@/lib/autoscuole/road/road-exam";
 
 export const ROAD_AUTO_END_MARGIN_MIN = 15;
 export const ROAD_AUTO_END_EXTEND_MIN = 15;
-/** «Continua» conta solo da 20 minuti prima della scadenza: un doppio tocco non la sposta due volte. */
+/** Senza `from` (vedi `extendRoadAutoEnd`) «Continua» conta solo da 20 minuti prima della scadenza. */
 export const ROAD_AUTO_END_EXTEND_WINDOW_MIN = 20;
 /** Un «Continua» partito un attimo prima della scadenza vale ancora. */
 export const ROAD_AUTO_END_GRACE_MS = 60_000;
@@ -50,13 +50,20 @@ export function roadAutoEndAt(session: { startedAt: Date; autoEndAt?: Date | nul
 }
 
 /**
- * «Continua 15 min». `closed` = scadenza già passata (la guida si chiude);
- * `unchanged` = mancano più di 20 minuti (tocco ripetuto o richiesta rimandata).
+ * «Continua 15 min». `closed` = scadenza già passata (la guida si chiude).
+ * `unchanged` = richiesta ripetuta: l'app manda la scadenza che vedeva (`from`)
+ * e, se nel frattempo è già stata spostata, non si sposta due volte. Senza
+ * `from` conta solo negli ultimi 20 minuti prima della scadenza.
  */
-export function extendRoadAutoEnd(current: Date, now: Date): { autoEndAt: Date; outcome: "extended" | "unchanged" | "closed" } {
+export function extendRoadAutoEnd(
+  current: Date,
+  now: Date,
+  from?: Date | null,
+): { autoEndAt: Date; outcome: "extended" | "unchanged" | "closed" } {
   const left = current.getTime() - now.getTime();
   if (left < -ROAD_AUTO_END_GRACE_MS) return { autoEndAt: current, outcome: "closed" };
-  if (left > ROAD_AUTO_END_EXTEND_WINDOW_MIN * MIN) return { autoEndAt: current, outcome: "unchanged" };
+  const repeated = from ? from.getTime() !== current.getTime() : left > ROAD_AUTO_END_EXTEND_WINDOW_MIN * MIN;
+  if (repeated) return { autoEndAt: current, outcome: "unchanged" };
   return { autoEndAt: new Date(current.getTime() + ROAD_AUTO_END_EXTEND_MIN * MIN), outcome: "extended" };
 }
 

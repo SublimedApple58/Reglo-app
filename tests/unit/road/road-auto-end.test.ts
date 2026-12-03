@@ -60,6 +60,12 @@ describe("REG-836 «Continua 15 min»", () => {
     expect(extendRoadAutoEnd(at("20:30"), at("20:25"))).toEqual({ autoEndAt: at("20:45"), outcome: "extended" });
   });
 
+  it("con `from`: vale anche lontano dalla scadenza (guida partita tardi), ma una sola volta", () => {
+    // Guida 19:00–20:00 partita alle 19:07: a fine orario (20:00) la scadenza è 20:22, a 22 minuti.
+    expect(extendRoadAutoEnd(at("20:22"), at("20:00"), at("20:22"))).toEqual({ autoEndAt: at("20:37"), outcome: "extended" });
+    expect(extendRoadAutoEnd(at("20:37"), at("20:00"), at("20:22"))).toEqual({ autoEndAt: at("20:37"), outcome: "unchanged" });
+  });
+
   it("partita un attimo prima della scadenza vale ancora, oltre il minuto no", () => {
     expect(extendRoadAutoEnd(at("20:15"), new Date(at("20:15").getTime() + 30_000)).outcome).toBe("extended");
     expect(extendRoadAutoEnd(at("20:15"), at("20:17"))).toEqual({ autoEndAt: at("20:15"), outcome: "closed" });

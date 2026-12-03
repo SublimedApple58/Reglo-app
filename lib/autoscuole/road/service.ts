@@ -925,10 +925,11 @@ async function autoEndIfDue(
 
 /**
  * REG-836 «Continua 15 min»: sposta di 15 minuti l'ora in cui la guida si
- * chiude da sola. Conta solo negli ultimi 20 minuti prima della scadenza (un
- * doppio tocco non la sposta due volte); a scadenza passata la guida è chiusa.
+ * chiude da sola. L'app manda `from`, la scadenza che mostrava: se è già
+ * cambiata non si sposta due volte (senza `from`: solo negli ultimi 20 minuti).
+ * A scadenza passata la guida è chiusa.
  */
-export async function extendRoadSession(sessionId: string) {
+export async function extendRoadSession(sessionId: string, input: { from?: unknown } = {}) {
   try {
     const ctx = await roadContext();
     const loaded = await loadOwnSession(ctx, sessionId);
@@ -937,7 +938,9 @@ export async function extendRoadSession(sessionId: string) {
     if (session.status !== "active") return fail("La guida è chiusa.", "SESSION_CLOSED");
     const current = await sessionAutoEnd(session);
     if (!current) return fail("Road Exam non si chiude da solo.", "EXAM_MODE");
-    const next = extendRoadAutoEnd(current, new Date());
+    // `from` = la scadenza che l'app mostrava al tocco: una richiesta ripetuta non la sposta due volte.
+    const fromMs = typeof input?.from === "string" ? Date.parse(input.from) : NaN;
+    const next = extendRoadAutoEnd(current, new Date(), Number.isFinite(fromMs) ? new Date(fromMs) : null);
     if (next.outcome === "closed") {
       if (await autoCloseRoadSession(prisma, session, current)) await afterAutoClose(session, ctx.companyId);
       return fail("La guida è chiusa.", "SESSION_CLOSED");

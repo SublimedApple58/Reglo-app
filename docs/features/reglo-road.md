@@ -419,7 +419,7 @@ Come funziona:
 
 | Metodo | Path | Chi | Cosa |
 |---|---|---|---|
-| POST | `/road/sessions/[id]/extend` | istruttore della guida | «Continua 15 min». Risponde `{ roadAutoEndAt, extended }`. Conta solo negli ultimi 20 minuti prima della scadenza (un doppio tocco non la sposta due volte: `extended: false`); a scadenza passata `SESSION_CLOSED`; in Road Exam `EXAM_MODE`. |
+| POST | `/road/sessions/[id]/extend` | istruttore della guida | «Continua 15 min». Body `{ from }` = la scadenza che l'app mostrava: se è già cambiata non si sposta due volte (`extended: false`; senza `from` conta solo negli ultimi 20 minuti). Risponde `{ roadAutoEndAt, extended }`; a scadenza passata `SESSION_CLOSED`; in Road Exam `EXAM_MODE`. |
 
 Rilascio: la migrazione prima del codice; il job va in produzione con `pnpm trigger:deploy:prod` **subito dopo** il deploy web. Finché gira il job vecchio, una guida partita tardi o prolungata con «Continua» oltre fine prenotata + 30 min verrebbe ancora chiusa come `abandoned` (i suoi punti restano accettati fino alla scadenza nuova e «Termina» la completa).
 
