@@ -231,3 +231,37 @@ export function pathForDate<T extends LicensePathLike>(
   }
   return current ?? oldestFirst[0] ?? null;
 }
+
+/**
+ * Cosa si azzera sull'allievo quando parte un percorso nuovo (REG-835).
+ *
+ * Un percorso nuovo riparte dalle condizioni di un allievo appena iscritto: le
+ * concessioni fatte sul percorso di prima non valgono per il successivo. Il caso
+ * che l'ha fatto emergere (Robatto, 3/12/2026): un allievo passato da moto ad
+ * auto si e' iscritto da solo a una guida di gruppo, perche' l'abilitazione ai
+ * gruppi era rimasta accesa dal percorso moto.
+ *
+ * **Crediti e pagamenti non stanno qui**: il portafoglio e' uno solo per persona
+ * (decisione di prodotto dell'8/10/2026, confermata il 3/12/2026). Nemmeno il
+ * blocco prenotazioni: e' una sanzione, non una concessione.
+ *
+ * Funzione pura di proposito: e' l'elenco che il dialogo mostra prima della
+ * conferma e che `startNewLicensePath` scrive, e deve restare uno solo.
+ */
+export function newPathMemberReset(params: {
+  startPhase: "PRATICA" | "TEORIA";
+  at: Date;
+}) {
+  return {
+    studentPhase: params.startPhase,
+    phaseClassifiedAt: params.at,
+    // Si riferiva all'esame del percorso appena chiuso.
+    examReady: false,
+    examReadyAt: null,
+    examReadyBy: null,
+    groupLessonsOptIn: false,
+    assignedInstructorId: null,
+    weeklyBookingLimitExempt: false,
+    examPriorityOverride: null,
+  } as const;
+}

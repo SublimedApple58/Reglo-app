@@ -9,6 +9,7 @@ import {
   pathLabel,
   currentPath,
   lessonsPathFilterId,
+  newPathMemberReset,
   licensesObtainedBeforeCurrent,
   ALL_LESSON_PATHS,
 } from "@/lib/autoscuole/license-paths";
@@ -389,5 +390,43 @@ describe("licensesObtainedBeforeCurrent", () => {
     const out = licensesObtainedBeforeCurrent([a2SenzaData, bAttiva]);
     expect(out.map((p) => p.licenseCategory)).toEqual(["A2"]);
     expect(out[0].closedAt).toBe("2026-09-11T09:47:44.000Z");
+  });
+});
+
+describe("newPathMemberReset (REG-835)", () => {
+  const at = new Date("2026-12-03T18:00:00.000Z");
+
+  it("spegne le concessioni fatte sul percorso di prima", () => {
+    const reset = newPathMemberReset({ startPhase: "PRATICA", at });
+    expect(reset.groupLessonsOptIn).toBe(false);
+    expect(reset.assignedInstructorId).toBeNull();
+    expect(reset.weeklyBookingLimitExempt).toBe(false);
+    expect(reset.examPriorityOverride).toBeNull();
+  });
+
+  it("azzera «pronto per l'esame» e riclassifica la fase", () => {
+    const reset = newPathMemberReset({ startPhase: "TEORIA", at });
+    expect(reset.studentPhase).toBe("TEORIA");
+    expect(reset.phaseClassifiedAt).toBe(at);
+    expect(reset.examReady).toBe(false);
+    expect(reset.examReadyAt).toBeNull();
+    expect(reset.examReadyBy).toBeNull();
+  });
+
+  it("non tocca crediti, pagamenti, blocco prenotazioni ne' lo specchio del percorso", () => {
+    const campi = Object.keys(newPathMemberReset({ startPhase: "PRATICA", at }));
+    expect(campi.sort()).toEqual(
+      [
+        "assignedInstructorId",
+        "examPriorityOverride",
+        "examReady",
+        "examReadyAt",
+        "examReadyBy",
+        "groupLessonsOptIn",
+        "phaseClassifiedAt",
+        "studentPhase",
+        "weeklyBookingLimitExempt",
+      ].sort(),
+    );
   });
 });

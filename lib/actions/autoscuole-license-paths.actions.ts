@@ -8,7 +8,7 @@ import { requireServiceAccess } from "@/lib/service-access";
 import { ROLE_FORBIDDEN_MESSAGE, isStaffMember } from "@/lib/autoscuole/access";
 import { isOwner } from "@/lib/autoscuole/roles";
 import { LICENSE_CATEGORIES, TRANSMISSIONS } from "@/lib/autoscuole/license";
-import { pathNoun } from "@/lib/autoscuole/license-paths";
+import { newPathMemberReset, pathNoun } from "@/lib/autoscuole/license-paths";
 import {
   AUTOSCUOLE_CACHE_SEGMENTS,
   invalidateAutoscuoleCache,
@@ -109,7 +109,10 @@ const startNewLicensePathSchema = z.object({
  *     inizio del percorso in corso);
  *   - crediti e pagamenti **restano dell'allievo**: il portafoglio e' uno solo
  *     per persona, non per percorso (decisione di prodotto, 08/10/2026);
- *   - `examReady` si azzera, perche' si riferiva all'esame di prima.
+ *   - `examReady` si azzera, perche' si riferiva all'esame di prima;
+ *   - abilitazione alle guide di gruppo, istruttore assegnato, esenzione dal
+ *     limite settimanale e priorita' esame **si azzerano** (REG-835): erano
+ *     concessioni fatte sul percorso di prima.
  */
 export async function startNewLicensePath(
   input: z.infer<typeof startNewLicensePathSchema>,
@@ -188,14 +191,9 @@ export async function startNewLicensePath(
           userId: payload.studentId,
           autoscuolaRole: "STUDENT",
         },
-        data: {
-          studentPhase: payload.next.startPhase,
-          phaseClassifiedAt: now,
-          // Si riferiva all'esame del percorso appena chiuso.
-          examReady: false,
-          examReadyAt: null,
-          examReadyBy: null,
-        },
+        // REG-835: il percorso nuovo riparte dalle condizioni di un allievo
+        // appena iscritto. L'elenco sta in `newPathMemberReset`.
+        data: newPathMemberReset({ startPhase: payload.next.startPhase, at: now }),
       });
       return { closed, opened };
     });
