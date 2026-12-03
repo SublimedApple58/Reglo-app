@@ -333,7 +333,8 @@ export function LessonGroupLine({ label, seats }: { label: string; seats?: strin
         <Users aria-hidden strokeWidth={2} className="mr-[7px] inline-block size-[15px] align-[-2px]" />
         {label}
       </span>
-      {seats ? <span className="whitespace-nowrap font-normal tabular-nums text-[#6a6a6a]"> · {seats}</span> : null}
+      {/* Lo spazio sta FUORI dai due blocchi: è l'unico punto in cui la riga può andare a capo. */}
+      {seats ? <> <span className="whitespace-nowrap font-normal tabular-nums text-[#6a6a6a]">· {seats}</span></> : null}
     </span>
   );
 }
