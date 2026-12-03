@@ -329,10 +329,14 @@ const updateAppointmentStatusSchema = z.object({
   status: z.enum(ALLOWED_STATUS_TRANSITIONS),
   lessonType: z.string().min(1).optional(),
   lessonTypes: z.array(z.string()).optional(),
+  /** REG-830: l'istruttore ha confermato «questa guida non l'hai fatta tu». */
+  confirmOtherInstructor: z.boolean().optional(),
 });
 
 const updateAppointmentDetailsSchema = z.object({
   appointmentId: z.string().uuid(),
+  /** REG-830: come sopra; su una guida altrui valgono solo nota, tipo e pagellino. */
+  confirmOtherInstructor: z.boolean().optional(),
   lessonType: z.string().optional(),
   lessonTypes: z.array(z.string()).optional(),
   rating: z.number().int().min(1).max(5).nullable().optional(),
@@ -3567,6 +3571,8 @@ export async function getAutoscuolaAppointmentsFiltered(input?: {
         // REG-589: stessa forma del ramo light e della bootstrap, cosi' chi
         // legge da qui non si ritrova il campo mancante senza accorgersene.
         coInstructors: { select: { instructor: { select: { id: true, name: true } } } },
+        // REG-830: chi ha segnato la presenza (riga sotto «Presenza» nell'app).
+        outcomeBy: { select: { name: true } },
         vehicle: true,
         location: true,
         // Pagellino (REG-443): lo storico guide lato scuola (app istruttore)
@@ -6344,7 +6350,10 @@ export async function updateAutoscuolaAppointmentStatus(
       const involved =
         appointment.instructorId === ownInstructor.id ||
         appointment.coInstructors.some((c) => c.instructorId === ownInstructor.id);
-      if (!involved) {
+      // REG-830: la guida di un collega si può aggiornare, ma solo con la
+      // conferma esplicita (l'avviso dell'app). Le app senza l'aggiornamento
+      // non la mandano e ricevono il rifiuto di sempre.
+      if (!involved && !payload.confirmOtherInstructor) {
         return {
           success: false,
           message: "Puoi aggiornare solo le tue guide.",
@@ -6418,6 +6427,8 @@ export async function updateAutoscuolaAppointmentStatus(
       cancelledByUserId?: string | null;
       cancellationKind?: string | null;
       cancellationReason?: string | null;
+      outcomeByUserId?: string | null;
+      outcomeAt?: Date | null;
     } = {
       status: nextStatus,
     };
@@ -6506,6 +6517,18 @@ export async function updateAutoscuolaAppointmentStatus(
       const endTime = appointment.endsAt ?? new Date(appointment.startsAt.getTime() + 60 * 60 * 1000);
       if (new Date() >= endTime) {
         updateData.status = "completed";
+      }
+    }
+
+    // REG-830: chi ha segnato presente/assente e quando (riga sotto «Presenza»).
+    // Solo quando l'esito cambia davvero: un doppio tocco non riscrive l'autore.
+    if (nextStatus === "checked_in" || nextStatus === "no_show") {
+      const wasPresent = currentStatus === "checked_in" || currentStatus === "completed";
+      const outcomeChanged =
+        nextStatus === "no_show" ? currentStatus !== "no_show" : !wasPresent;
+      if (outcomeChanged || !appointment.outcomeByUserId) {
+        updateData.outcomeByUserId = membership.userId;
+        updateData.outcomeAt = new Date();
       }
     }
 
@@ -6643,10 +6666,28 @@ export async function updateAutoscuolaAppointmentDetails(
       }
 
       if (appointment.instructorId !== ownInstructor.id) {
-        return {
-          success: false,
-          message: "Puoi modificare solo le tue guide.",
-        };
+        // REG-830: con la conferma dell'app la guida di un collega si può
+        // modificare, ma solo nei campi del foglio guida.
+        if (!payload.confirmOtherInstructor) {
+          return {
+            success: false,
+            message: "Puoi modificare solo le tue guide.",
+          };
+        }
+        const beyondSheet =
+          payload.locationId !== undefined ||
+          payload.vehicleId !== undefined ||
+          payload.followVehicleId !== undefined ||
+          payload.extraMotoVehicleIds !== undefined ||
+          payload.instructorId !== undefined ||
+          payload.durationMin !== undefined ||
+          payload.motoLessonType !== undefined;
+        if (beyondSheet) {
+          return {
+            success: false,
+            message: "Sulla guida di un collega puoi cambiare solo nota, tipo e pagellino.",
+          };
+        }
       }
 
       const appointmentStatus = normalizeStatus(appointment.status);

@@ -120,6 +120,8 @@ model User {
   autoscuolaLessonCreditLedgerActor    AutoscuolaStudentLessonCreditLedger[]  @relation("AutoscuolaCreditLedgerActor")
   autoscuolaCreditUnitSwitches         AutoscuolaCreditUnitSwitch[]           @relation("AutoscuolaCreditUnitSwitchActor")
   autoscuolaPaymentEventsActor         AutoscuolaAppointmentPaymentEvent[]    @relation("AutoscuolaPaymentEventActor")
+  autoscuolaAppointmentOutcomes        AutoscuolaAppointment[]                @relation("AutoscuolaAppointmentOutcomeBy")
+  autoscuolaColleagueEditsActor        AutoscuolaAppointmentColleagueEdit[]   @relation("AutoscuolaColleagueEditActor")
   autoscuolaAppointmentPayments        AutoscuolaAppointmentPayment[]
   autoscuolaMessageLogs                AutoscuolaMessageLog[]
   autoscuolaWeeklyAbsences             AutoscuolaStudentWeeklyAbsence[]
@@ -266,6 +268,7 @@ model Company {
   autoscuolaCreditUnitSwitches         AutoscuolaCreditUnitSwitch[]
   autoscuolaLessonCreditLedger         AutoscuolaStudentLessonCreditLedger[]
   autoscuolaPaymentEvents              AutoscuolaAppointmentPaymentEvent[]
+  autoscuolaColleagueEdits             AutoscuolaAppointmentColleagueEdit[]
   roadSessions                         RoadSession[]
   roadLessonPlans                      RoadLessonPlan[]
   roadExamRoutes                       RoadExamRoute[]
@@ -690,6 +693,10 @@ model AutoscuolaAppointment {
   examOutcome                  String?
   examOutcomeAt                DateTime? @db.Timestamp(6)
   examOutcomeByUserId          String?   @db.Uuid
+  /// REG-830: chi ha segnato presente/assente e quando (riga sotto «Presenza»
+  /// nel foglio guida dell'app). Null sulle guide segnate prima o in automatico.
+  outcomeByUserId              String?   @db.Uuid
+  outcomeAt                    DateTime? @db.Timestamp(6)
   /// REG-640: esaminatori dell'esame (type = "esame"), nomi liberi di persone
   /// ESTERNE all'autoscuola — non istruttori, quindi niente relazione. Di solito
   /// uno. Come `notes`, replicati su ogni riga dello stesso esame (una riga per
@@ -719,6 +726,8 @@ model AutoscuolaAppointment {
   creditLedger             AutoscuolaStudentLessonCreditLedger[]
   /// REG-637: storico dei gesti manuali sullo stato pagamento.
   paymentEvents            AutoscuolaAppointmentPaymentEvent[]
+  outcomeBy                User?                     @relation("AutoscuolaAppointmentOutcomeBy", fields: [outcomeByUserId], references: [id], onDelete: SetNull)
+  colleagueEdits           AutoscuolaAppointmentColleagueEdit[]
   /// REG-638 Reglo Road: sessione GPS della guida (una sola per guida).
   roadSession              RoadSession?
   /// REG-801: il posto in una Road di gruppo (la sessione è una per uscita).
@@ -1620,6 +1629,30 @@ model AutoscuolaAppointmentPaymentEvent {
 
   @@index([appointmentId, createdAt])
   @@index([companyId])
+}
+
+/// REG-830: un istruttore ha salvato il foglio di una guida NON sua. Una riga
+/// per salvataggio: è la fonte dell'avviso all'istruttore della guida (push e
+/// recupero dell'elenco notifiche) e resta come traccia di chi ha toccato cosa.
+model AutoscuolaAppointmentColleagueEdit {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId     String   @db.Uuid
+  appointmentId String   @db.Uuid
+  /// L'istruttore della guida al momento della modifica (chi riceve l'avviso).
+  instructorId  String   @db.Uuid
+  actorUserId   String?  @db.Uuid
+  /// Cosa è cambiato: "presence" | "payment" | "evaluation" | "notes" | "types".
+  fields        String[]
+  /// Per il testo dell'avviso quando cambia solo la presenza: "checked_in" | "no_show".
+  presence      String?
+  createdAt     DateTime @default(now()) @db.Timestamp(6)
+
+  company     Company               @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  appointment AutoscuolaAppointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  actor       User?                 @relation("AutoscuolaColleagueEditActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([companyId, instructorId, createdAt])
+  @@index([appointmentId])
 }
 
 model AutoscuolaAppointmentPayment {

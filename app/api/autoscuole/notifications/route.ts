@@ -14,6 +14,7 @@ import {
   STUDENT_BOOKED_SOURCES,
   studentBookedNoticeOn,
 } from "@/lib/autoscuole/student-booking-notice";
+import { LESSON_EDITED_KIND } from "@/lib/autoscuole/lesson-sheet-text";
 
 /**
  * Server-side notification aggregator.
@@ -543,6 +544,45 @@ export async function GET(request: Request) {
                 isGroupLesson: Boolean(appt.groupLessonId),
               },
               createdAt: appt.createdAt.toISOString(),
+            });
+          }
+        }
+
+        // REG-830: un collega ha salvato una mia guida. Una riga per
+        // salvataggio; l'id è lo stesso della push (`editId`).
+        if (supportedKinds.has(LESSON_EDITED_KIND)) {
+          const edits = await prisma.autoscuolaAppointmentColleagueEdit.findMany({
+            where: { companyId, instructorId: instructor.id, createdAt: { gte: since } },
+            select: {
+              id: true,
+              fields: true,
+              presence: true,
+              actorUserId: true,
+              createdAt: true,
+              actor: { select: { name: true } },
+              appointment: {
+                select: { id: true, startsAt: true, student: { select: { id: true, name: true } } },
+              },
+            },
+            orderBy: { createdAt: "desc" },
+            take: limit,
+          });
+          for (const edit of edits) {
+            if (edit.actorUserId === userId) continue;
+            notifications.push({
+              id: `${LESSON_EDITED_KIND}_${edit.id}`,
+              kind: LESSON_EDITED_KIND,
+              data: {
+                editId: edit.id,
+                appointmentId: edit.appointment.id,
+                startsAt: edit.appointment.startsAt.toISOString(),
+                studentId: edit.appointment.student?.id ?? null,
+                studentName: edit.appointment.student?.name?.trim() || "un allievo",
+                actorName: edit.actor?.name?.trim() || "Un collega",
+                fields: edit.fields,
+                presence: edit.presence,
+              },
+              createdAt: edit.createdAt.toISOString(),
             });
           }
         }
