@@ -60,6 +60,7 @@ import {
   getAutoscuolaStudentLessonCredits,
   getAutoscuolaStudentsWithProgress,
   getAutoscuolaInstructors,
+  getAutoscuolaVehicles,
   assignStudentToInstructor,
   getCompanyInviteCode,
   getPaymentMode,
@@ -193,16 +194,20 @@ import {
   LessonNote,
   LessonPayment,
   LessonPresence,
+  LessonGroupLine,
   LessonRow,
   LessonScore,
   LessonSection,
   groupByMonth,
+  lessonCapsuleClass,
   lessonCtaSizeClass,
   lessonDangerLinkClass,
   lessonGhostClass,
   lessonMinorLinkClass,
   lessonQuietActionClass,
 } from "./student-lessons-ui";
+import { StudentGroupLesson } from "./student-group-lesson";
+import { GroupLessonManageDialog } from "./dialogs/GroupLessonManageDialog";
 import { formatCreditDelta, formatCredits, type LessonCreditUnit } from "@/lib/autoscuole/lesson-credit-unit";
 import { lessonMinutes, parseHoursInput } from "@/lib/autoscuole/weekly-limit";
 import { usePathname as useRoadPathname, useRouter as useRoadRouter, useSearchParams as useRoadSearchParams } from "next/navigation";
@@ -462,7 +467,7 @@ type LessonEntry = {
   notes: string | null;
   createdAt: string | Date | null;
   /** Set when this lesson was a group lesson: seats filled / capacity + kind. */
-  group: { filled: number; capacity: number; kind: string } | null;
+  group: { id?: string; filled: number; capacity: number; kind: string } | null;
   /**
    * Pagellino della guida (REG-443): una riga per voce valutata. Vuoto sulle
    * guide precedenti alla feature — lì resta la sola stellina complessiva.
@@ -1203,6 +1208,11 @@ export function AutoscuoleStudentsPage({
   // voci. Una sola alla volta, come il resto della lista.
   // REG-823: una sola guida aperta alla volta (una sola mappa viva).
   const [openLessonId, setOpenLessonId] = React.useState<string | null>(null);
+  // REG-833 — «Gestisci il gruppo» dalla guida aperta: la stessa finestra dell'agenda.
+  const [manageGroupLessonId, setManageGroupLessonId] = React.useState<string | null>(null);
+  const [groupRefreshKey, setGroupRefreshKey] = React.useState(0);
+  const [vehiclesEnabledGlobal, setVehiclesEnabledGlobal] = React.useState(false);
+  const [groupVehicleOptions, setGroupVehicleOptions] = React.useState<Array<{ id: string; name: string }>>([]);
   const [pagellinoOpen, setPagellinoOpen] = React.useState(false);
   /** La scelta aperta dentro la guida: presenza o tipo. */
   React.useEffect(() => {
@@ -1691,6 +1701,31 @@ export function AutoscuoleStudentsPage({
     },
     [affiliate, toast],
   );
+
+  // REG-833 — i veicoli servono solo alla finestra «Gestisci il gruppo»: si leggono alla prima apertura.
+  const groupVehiclesLoadedRef = React.useRef(false);
+  React.useEffect(() => {
+    if (!manageGroupLessonId || !vehiclesEnabledGlobal || groupVehiclesLoadedRef.current) return;
+    groupVehiclesLoadedRef.current = true;
+    getAutoscuolaVehicles().then((res) => {
+      if (res.success && Array.isArray(res.data)) {
+        setGroupVehicleOptions(
+          (res.data as Array<{ id: string; name?: string | null; status?: string }>)
+            .filter((v) => v.status === "active")
+            .map((v) => ({ id: v.id, name: v.name ?? "Veicolo" })),
+        );
+      }
+    });
+  }, [manageGroupLessonId, vehiclesEnabledGlobal]);
+
+  /** REG-833 — rilegge il registro senza svuotare la scheda (dopo «Gestisci il gruppo»). */
+  const refreshRegisterQuietly = React.useCallback(async (studentId: string) => {
+    const requestId = registerRequestRef.current + 1;
+    registerRequestRef.current = requestId;
+    const res = await getAutoscuolaStudentDrivingRegister(studentId);
+    if (requestId !== registerRequestRef.current) return;
+    if (res.success && res.data) setRegister(res.data as StudentRegister);
+  }, []);
 
   const loadCredits = React.useCallback(
     async (studentId: string) => {
@@ -2492,6 +2527,7 @@ export function AutoscuoleStudentsPage({
         setWeeklyLimitActive(res.data.weeklyBookingLimitEnabled ?? false);
         setExamPriorityEnabledGlobal(res.data.examPriorityEnabled ?? false);
         setGroupLessonsEnabledGlobal(res.data.groupLessonsEnabled === true);
+        setVehiclesEnabledGlobal(res.data.vehiclesEnabled === true);
         setAvailabilityByLocationStored(res.data.availabilityByLocation === true);
         setLicenseDefaults({
           licenseCategory: res.data.defaultLicenseCategory ?? "B",
@@ -3614,6 +3650,8 @@ export function AutoscuoleStudentsPage({
       const canCoverWithCredit =
         canMarkPaid &&
         !isExam &&
+        // I posti di gruppo non usano mai crediti (regola delle guide di gruppo).
+        !lesson.group &&
         (credits?.availableCredits ?? 0) >= (credits?.unit === "minutes" ? Math.max(1, lesson.durationMinutes) : 1);
 
       const lessonStatus = (lesson.status ?? "").toLowerCase();
@@ -3631,8 +3669,14 @@ export function AutoscuoleStudentsPage({
       const canEditTypes = !lesson.group && !isExam;
       const outcome = outcomeFromStatus(lesson.status);
       // REG-824: una guida finita senza esito è una cosa da fare, in nero.
+      // REG-833: vale anche per i posti di gruppo (prima restava «Programmato»).
+      const groupAwaitsPresence =
+        Boolean(lesson.group) &&
+        ["scheduled", "confirmed"].includes(lessonStatus) &&
+        endDate.getTime() <= Date.now();
       const needsPresence =
         lessonStatus === "pending_review" ||
+        groupAwaitsPresence ||
         (canSetOutcome && !outcome && endDate.getTime() <= Date.now());
       const statusLabel = needsPresence
         ? "Presenza da segnare"
@@ -3660,10 +3704,13 @@ export function AutoscuoleStudentsPage({
       const evaluation = evaluationSummary(lesson.evaluations ?? []);
       const evaluationLabel = evaluationSummaryLabel(evaluation);
       const types = (lesson.types?.length ? lesson.types : [lesson.type]).filter((t: string) => t && t !== "guida");
-      const kind = lesson.group
-        ? `${lesson.group.kind === "moto" ? "Gruppo moto" : "Guida di gruppo"} ${lesson.group.filled}/${lesson.group.capacity}`
-        : types.map(formatLessonType).join(", ");
-      const subtitle = [lesson.instructorName || "Istruttore n/d", lesson.vehicleName || "Veicolo n/d", kind]
+      // REG-833: il gruppo ha una riga sua (`LessonGroupLine`); sotto restano chi e con cosa.
+      const kind = lesson.group ? "" : types.map(formatLessonType).join(", ");
+      const subtitle = (
+        lesson.group
+          ? [lesson.instructorName, lesson.vehicleName]
+          : [lesson.instructorName || "Istruttore n/d", lesson.vehicleName || "Veicolo n/d", kind]
+      )
         .filter(Boolean)
         .join(" · ");
       // Terza riga: cosa c'è dentro, senza doverla aprire.
@@ -3705,6 +3752,8 @@ export function AutoscuoleStudentsPage({
           ? new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" }).format(lesson.penaltyAmount)
           : null;
       const hasTop = Boolean(road) || Boolean(lesson.evaluations?.length) || lesson.rating != null;
+      // Un posto annullato non è più nel gruppo: resta riconoscibile, ma dentro non c'è il gruppo da consultare.
+      const groupId = isCancelled ? null : lesson.group?.id ?? null;
 
       return (
         <LessonRow
@@ -3724,7 +3773,15 @@ export function AutoscuoleStudentsPage({
               ) : null}
             </>
           }
-          subtitle={subtitle}
+          lead={
+            lesson.group ? (
+              <LessonGroupLine
+                label={lesson.group.kind === "moto" ? "Gruppo moto" : "Guida di gruppo"}
+                seats={isCancelled ? null : `${lesson.group.filled} su ${lesson.group.capacity}`}
+              />
+            ) : null
+          }
+          subtitle={subtitle || null}
           meta={meta || null}
           thumb={
             road && road.thumb.length >= 2 ? (
@@ -3863,8 +3920,29 @@ export function AutoscuoleStudentsPage({
                   </LessonSection>
                 ) : null}
 
+                {/* REG-833: chi c'era nel gruppo, istruttori e veicolo, presenza di questo allievo. */}
+                {groupId && lesson.group && selectedStudentId ? (
+                  <StudentGroupLesson
+                    groupLessonId={groupId}
+                    appointmentId={lesson.id}
+                    studentId={selectedStudentId}
+                    filled={lesson.group.filled}
+                    capacity={lesson.group.capacity}
+                    first={!hasTop}
+                    refreshKey={groupRefreshKey}
+                    onOpenStudent={openStudentDetail}
+                    onOutcomeSaved={(status) => {
+                      patchLesson(lesson.id, { status });
+                      toast.success({ description: "Dettagli salvati." });
+                    }}
+                    onError={(message) => toast.error({ description: message })}
+                  />
+                ) : null}
+
                 {fields.length ? (
-                  <div className={cn(hasTop && "mt-4")}>{fields.map((field, index) => field(index === 0 && !hasTop))}</div>
+                  <div className={cn(hasTop && !groupId && "mt-4")}>
+                    {fields.map((field, index) => field(index === 0 && !hasTop && !groupId))}
+                  </div>
                 ) : null}
 
                 <div className={cn(fields.length && "border-t border-[#eeeeee]")}>
@@ -3890,6 +3968,19 @@ export function AutoscuoleStudentsPage({
                         </LessonCheck>
                       ))}
                     </div>
+                  </div>
+                ) : null}
+
+                {groupId ? (
+                  <div className="pt-[18px]">
+                    <button
+                      type="button"
+                      className={lessonCapsuleClass}
+                      data-testid="lesson-manage-group"
+                      onClick={() => setManageGroupLessonId(groupId)}
+                    >
+                      Gestisci il gruppo
+                    </button>
                   </div>
                 ) : null}
 
@@ -3987,6 +4078,20 @@ export function AutoscuoleStudentsPage({
             </React.Fragment>
           ))
         )}
+        <GroupLessonManageDialog
+          open={manageGroupLessonId !== null}
+          onOpenChange={(next) => {
+            if (!next) setManageGroupLessonId(null);
+          }}
+          groupLessonId={manageGroupLessonId}
+          instructors={[...instructorMap].map(([id, name]) => ({ id, name }))}
+          vehicles={groupVehicleOptions}
+          vehiclesEnabled={vehiclesEnabledGlobal}
+          onChanged={() => {
+            setGroupRefreshKey((k) => k + 1);
+            if (selectedStudentId) void refreshRegisterQuietly(selectedStudentId);
+          }}
+        />
         <CancelAppointmentDialog
           target={dialogTarget}
           busy={cancelBusy}

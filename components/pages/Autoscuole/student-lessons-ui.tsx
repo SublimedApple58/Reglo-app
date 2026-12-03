@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, ChevronDown, X } from "lucide-react";
+import { Check, ChevronDown, Users, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -166,6 +166,7 @@ export function LessonMonth({ first, children }: { first?: boolean; children: Re
 export function LessonRow({
   startsAt,
   title,
+  lead,
   subtitle,
   meta,
   thumb,
@@ -181,6 +182,8 @@ export function LessonRow({
 }: {
   startsAt: string | Date;
   title: React.ReactNode;
+  /** REG-833: la riga che dice di che guida si tratta (`LessonGroupLine`); con lei il sottotitolo scende di un livello. */
+  lead?: React.ReactNode;
   subtitle?: React.ReactNode;
   meta?: React.ReactNode;
   thumb?: React.ReactNode;
@@ -231,13 +234,26 @@ export function LessonRow({
         >
           {title}
         </span>
+        {lead}
+        {/* REG-833: mai tagliato, il testo lungo va a capo. */}
         {subtitle ? (
-          <span className="mt-[5px] block truncate text-[13.5px] text-[#6a6a6a]" data-testid="lesson-subtitle">
+          <span
+            className={cn(
+              "block text-pretty",
+              lead
+                ? "mt-[3px] text-[13px] leading-[1.4] text-[#8a8a8a]"
+                : "mt-[5px] text-[13.5px] leading-[1.35] text-[#6a6a6a]",
+            )}
+            data-testid="lesson-subtitle"
+          >
             {subtitle}
           </span>
         ) : null}
         {meta ? (
-          <span className="mt-1 block truncate text-[12.5px] tabular-nums text-[#929292]" data-testid="lesson-meta">
+          <span
+            className="mt-1 block text-pretty text-[12.5px] leading-[1.35] tabular-nums text-[#929292]"
+            data-testid="lesson-meta"
+          >
             {meta}
           </span>
         ) : null}
@@ -279,7 +295,8 @@ export function LessonRow({
   );
   return (
     <div
-      className="border-b border-[#ececec]"
+      // Il filo separa una guida dalla successiva: sotto l'ultima dell'elenco non serve (REG-833).
+      className="border-b border-[#ececec] last:border-b-0"
       data-testid={testId}
       // La data intera per chi cerca la riga (test, automazioni): a schermo c'è solo il giorno.
       data-date={`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`}
@@ -299,9 +316,125 @@ export function LessonRow({
       )}
       {children ? (
         <Fold open={open}>
-          <div className="pb-[22px] pl-[60px]">{open || shown ? children() : null}</div>
+          <div className="pb-[22px] pl-[60px] max-sm:pl-0">{open || shown ? children() : null}</div>
         </Fold>
       ) : null}
+    </div>
+  );
+}
+
+/**
+ * REG-833 — la riga che fa riconoscere una guida di gruppo nell'elenco: glifo e
+ * nome in nero (secondo livello), i posti in grigio. Niente pillole.
+ */
+export function LessonGroupLine({ label, seats }: { label: string; seats?: string | null }) {
+  return (
+    <span className="mt-1.5 block text-[13.5px] font-medium leading-[1.3] text-[#111111]" data-testid="lesson-group-line">
+      <span className="whitespace-nowrap">
+        <Users aria-hidden strokeWidth={2} className="mr-[7px] inline-block size-[15px] align-[-2px]" />
+        {label}
+      </span>
+      {/* Lo spazio sta FUORI dai due blocchi: è l'unico punto in cui la riga può andare a capo. */}
+      {seats ? <> <span className="whitespace-nowrap font-normal tabular-nums text-[#6a6a6a]">· {seats}</span></> : null}
+    </span>
+  );
+}
+
+/** Le iniziali di un nome, per il dischetto di un posto. */
+export const seatInitials = (name: string | null | undefined) =>
+  (name ?? "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]!.toUpperCase())
+    .join("");
+
+/**
+ * REG-833 — un posto della guida di gruppo: dischetto con le iniziali, nome (e
+ * sotto la moto), a destra la presenza in testo. `me` = l'allievo della scheda,
+ * in nero; `onClick` apre la scheda di un compagno; senza `name` è un posto libero.
+ */
+export function LessonSeat({
+  name,
+  detail,
+  right,
+  rightStrong,
+  me,
+  free,
+  onClick,
+  testId,
+}: {
+  name: React.ReactNode;
+  detail?: React.ReactNode;
+  right?: React.ReactNode;
+  /** Il testo a destra è una cosa da fare («Da segnare»): nero. */
+  rightStrong?: boolean;
+  me?: boolean;
+  free?: boolean;
+  onClick?: () => void;
+  testId?: string;
+}) {
+  const initials = typeof name === "string" ? seatInitials(name) : "";
+  const nameClass = cn(
+    "text-left text-[14.5px] leading-[1.3]",
+    free ? "text-[#8a8a8a]" : me ? "font-semibold text-[#111111]" : "text-[#111111]",
+  );
+  return (
+    <div
+      className="grid grid-cols-[30px_minmax(0,1fr)_auto] items-center gap-3 border-t border-[#f2f2f2] py-[9px] first:border-t-0"
+      data-testid={testId}
+    >
+      <span
+        aria-hidden
+        className={cn(
+          "grid size-[30px] place-items-center rounded-full text-[11.5px] font-semibold",
+          free
+            ? "bg-white shadow-[inset_0_0_0_1.5px_#dcdcdc]"
+            : me
+              ? "bg-[#1e1e1e] text-white"
+              : "bg-[#f1f1f1] text-[#4a4a4a]",
+        )}
+      >
+        {free ? null : initials}
+      </span>
+      <span className="min-w-0">
+        {onClick ? (
+          <button
+            type="button"
+            onClick={onClick}
+            className={cn(nameClass, "block cursor-pointer transition-colors duration-200 ease-out hover:text-[#6a6a6a]")}
+          >
+            {name}
+          </button>
+        ) : (
+          <span className={cn(nameClass, "block")}>{name}</span>
+        )}
+        {detail ? <span className="mt-0.5 block text-[12.5px] text-[#8a8a8a]">{detail}</span> : null}
+      </span>
+      <span
+        className={cn(
+          "whitespace-nowrap text-[13.5px]",
+          rightStrong ? "font-medium text-[#111111]" : "text-[#6a6a6a]",
+        )}
+      >
+        {right}
+      </span>
+    </div>
+  );
+}
+
+/** REG-833 — riga «etichetta — valore» di sola lettura (istruttore, veicolo): il valore va a capo, non si taglia. */
+export function LessonInfoRow({ label, value, first }: { label: React.ReactNode; value: React.ReactNode; first?: boolean }) {
+  return (
+    <div
+      className={cn(
+        "grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-[18px] py-[13px] text-[14.5px] text-[#111111]",
+        !first && "border-t border-[#f2f2f2]",
+      )}
+    >
+      <span>{label}</span>
+      <span className="text-balance text-right leading-[1.35] text-[#6a6a6a]">{value}</span>
     </div>
   );
 }
@@ -489,7 +622,7 @@ export function LessonPresence({
       role="radiogroup"
       aria-label="Presenza"
       data-testid="lesson-outcome"
-      className="relative grid h-[42px] w-[236px] shrink-0 grid-cols-2 rounded-[13px] bg-[#f3f3f3] p-[3px] shadow-[inset_0_1px_2px_rgba(0,0,0,0.07),inset_0_0_0_1px_rgba(0,0,0,0.025)]"
+      className="relative grid h-[42px] w-[236px] shrink-0 grid-cols-2 max-sm:w-[190px] rounded-[13px] bg-[#f3f3f3] p-[3px] shadow-[inset_0_1px_2px_rgba(0,0,0,0.07),inset_0_0_0_1px_rgba(0,0,0,0.025)]"
     >
       <span
         aria-hidden
