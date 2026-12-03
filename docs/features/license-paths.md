@@ -63,7 +63,7 @@ un percorso e il successivo: così la risposta esiste sempre ed è una sola.
 |------|------|
 | Modulo puro (stati, etichette, `pathForDate`, `isQualification`) | `lib/autoscuole/license-paths.ts` |
 | **Scritture — punto unico** | `lib/autoscuole/license-path-writes.ts` |
-| Action (storico + avvio nuovo percorso) | `lib/actions/autoscuole-license-paths.actions.ts` |
+| Action (storico + avvio nuovo percorso + anteprima del dialogo, REG-835) | `lib/actions/autoscuole-license-paths.actions.ts` |
 | Dialogo web | `components/pages/Autoscuole/dialogs/StartNewLicensePathDialog.tsx` |
 | Drawer allievo | `components/pages/Autoscuole/AutoscuoleStudentsPage.tsx` |
 | Drawer consorzio | `components/pages/Consorzio/ConsorzioStudentDrawer.tsx` |
@@ -100,6 +100,38 @@ Due gesti distinti, ed è la distinzione che prima non c'era:
 - **Avvia nuovo percorso** (`startNewLicensePath`) — chiude quello in corso
   (`obtained` o `abandoned`, col numero di patente se si conosce) e ne apre uno
   nuovo, azzerando `examReady` e riportando la fase a PRATICA o TEORIA.
+
+### Cosa si azzera con un percorso nuovo (REG-835)
+
+Un percorso nuovo riparte dalle condizioni di un allievo appena iscritto.
+L'elenco sta in **un posto solo**, `newPathMemberReset()` in
+`lib/autoscuole/license-paths.ts` (puro, coperto dai test), e
+`startNewLicensePath` lo scrive nella stessa transazione del percorso:
+
+| Si azzera | Campo |
+|---|---|
+| Abilitazione alle guide di gruppo | `groupLessonsOptIn` → `false` |
+| Istruttore assegnato | `assignedInstructorId` → `null` |
+| Esenzione dal limite settimanale | `weeklyBookingLimitExempt` → `false` |
+| Priorità esame (forzata sì o no) | `examPriorityOverride` → `null` |
+| «Pronto per l'esame» | `examReady*` |
+
+**Restano**: crediti e pagamenti (portafoglio unico per persona, decisione
+dell'8/10/2026 confermata il 3/12/2026), lo storico di guide e valutazioni, il
+blocco prenotazioni (è una sanzione, non una concessione), i luoghi. Le **guide
+future già prenotate non vengono annullate**.
+
+Il dialogo lo dice prima della conferma: al passo 2 tre elenchi a righe — «Si
+azzera» (solo le voci oggi accese, col valore di oggi), «Resta», «Guide già
+prenotate» (data, ora e tipo; restano in agenda). I dati arrivano da
+`getNewLicensePathPreview` (sola lettura, titolare/admin).
+
+«Modifica percorso» **non** azzera niente: è una correzione.
+
+> Perché: Robatto, 3/12/2026. Un allievo passato da A1 a B il 25/11 si è
+> iscritto da solo a una guida di gruppo auto, perché l'abilitazione ai gruppi
+> era rimasta accesa dal percorso moto. Il filtro per patente dei gruppi moto
+> funzionava; sui gruppi auto conta solo l'abilitazione.
 
 Ripartire da TEORIA richiede la fase attiva in autoscuola **e** un posto quiz:
 il posto è a vita, quindi chi l'ha già avuto passa; a chi non l'ha mai avuto la
@@ -187,6 +219,10 @@ qui (il mobile non ne ha).
 
 ## Connessioni
 
+- → **Guide di gruppo**: `startNewLicensePath` spegne `groupLessonsOptIn`
+  (REG-835); va riacceso a mano sul percorso nuovo. Vedi `group-lessons.md`.
+- → **Exam priority / limite settimanale / istruttore assegnato**: azzerati
+  dallo stesso reset.
 - → **Student Phase**: `startNewLicensePath` riporta la fase a PRATICA/TEORIA e
   azzera `examReady`. Vedi `student-phase.md`.
 - → **Esito esame**: un **idoneo** ora chiude il percorso, non solo la fase.

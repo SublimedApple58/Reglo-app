@@ -23,7 +23,11 @@ import { Label } from "@/components/ui/label";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { cn } from "@/lib/utils";
 import { LicenseCategorySelectItems } from "../LicenseCategorySelectItems";
-import { startNewLicensePath } from "@/lib/actions/autoscuole-license-paths.actions";
+import {
+  getNewLicensePathPreview,
+  startNewLicensePath,
+  type NewLicensePathPreviewDto,
+} from "@/lib/actions/autoscuole-license-paths.actions";
 import {
   TRANSMISSIONS,
   TRANSMISSION_LABELS,
@@ -73,6 +77,67 @@ const dateLabel = (iso: string): string => {
   if (Number.isNaN(d.getTime())) return "";
   return d.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
 };
+
+const UPCOMING_KIND_LABELS: Record<NewLicensePathPreviewDto["upcoming"][number]["kind"], string> = {
+  single: "Guida singola",
+  group: "Guida di gruppo",
+  group_moto: "Guida di gruppo moto",
+  exam: "Esame",
+};
+
+/** «Lun 7 dic · 18:00», sempre nell'ora italiana. */
+const lessonWhenLabel = (iso: string): string => {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const day = d
+    .toLocaleDateString("it-IT", {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      timeZone: "Europe/Rome",
+    })
+    .replace(/\./g, "");
+  const time = d.toLocaleTimeString("it-IT", {
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Europe/Rome",
+  });
+  return `${day.charAt(0).toUpperCase()}${day.slice(1)} · ${time}`;
+};
+
+/**
+ * Un elenco a righe del passo 2 (REG-835): titolo, righe col filetto sopra,
+ * niente riquadri. La gerarchia la danno il peso del testo e il grigio.
+ */
+function Section({
+  title,
+  rows,
+  hint,
+}: {
+  title: string;
+  rows: Array<{ key: string; label: string; value: string }>;
+  hint?: string;
+}) {
+  return (
+    <section className="mt-2 duration-200 ease-out animate-in fade-in slide-in-from-bottom-1">
+      <h3 className="pb-2.5 text-[13px] font-semibold leading-none">{title}</h3>
+      {rows.map((row) => (
+        <div
+          key={row.key}
+          className="flex items-baseline justify-between gap-4 border-t border-[#ebebeb] py-[11px] text-sm leading-[1.3]"
+        >
+          <span className="font-medium">{row.label}</span>
+          <span className="text-right text-[#6a6a6a]">{row.value}</span>
+        </div>
+      ))}
+      {hint && (
+        <p className="border-t border-[#ebebeb] pt-2.5 text-[12.5px] leading-normal text-[#6a6a6a]">
+          {hint}
+        </p>
+      )}
+    </section>
+  );
+}
 
 /** Scelta singola a riquadro: stessa forma nei due passi. */
 function Choice({
@@ -135,6 +200,22 @@ export function StartNewLicensePathDialog({
   const [transmission, setTransmission] = React.useState<string>("manual");
   const [startPhase, setStartPhase] = React.useState<StartPhase>("PRATICA");
   const [saving, setSaving] = React.useState(false);
+  const [preview, setPreview] = React.useState<NewLicensePathPreviewDto | null>(null);
+
+  // REG-835: cosa si azzera e quali guide restano in agenda. Si legge all'apertura,
+  // cosi' al passo 2 e' gia' li'. Se la lettura fallisce il dialogo funziona lo
+  // stesso: mancano solo i due elenchi che dipendono dai dati dell'allievo.
+  React.useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+    setPreview(null);
+    void getNewLicensePathPreview({ studentId }).then((res) => {
+      if (!cancelled && res.success) setPreview(res.data);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, studentId]);
 
   React.useEffect(() => {
     if (!open) return;
@@ -148,6 +229,57 @@ export function StartNewLicensePathDialog({
 
   const currentLabel = currentPath ? pathLabel(currentPath) : null;
   const nuovaQualifica = isQualification(licenseCategory);
+
+  const resetRows = React.useMemo(() => {
+    if (!preview) return [];
+    const c = preview.current;
+    const rows: Array<{ key: string; label: string; value: string }> = [];
+    if (c.groupLessonsOptIn) {
+      rows.push({ key: "groups", label: "Guide di gruppo", value: "Oggi abilitato" });
+    }
+    if (c.assignedInstructorName) {
+      rows.push({
+        key: "instructor",
+        label: "Istruttore assegnato",
+        value: `Oggi ${c.assignedInstructorName}`,
+      });
+    }
+    if (c.weeklyBookingLimitExempt) {
+      rows.push({ key: "weekly", label: "Limite settimanale", value: "Oggi esente" });
+    }
+    if (c.examPriorityOverride !== null) {
+      rows.push({
+        key: "priority",
+        label: "Priorità esame",
+        value: c.examPriorityOverride ? "Oggi attiva" : "Oggi esclusa",
+      });
+    }
+    if (c.examReady) {
+      rows.push({ key: "ready", label: "Pronto per l'esame", value: "Oggi sì" });
+    }
+    return rows;
+  }, [preview]);
+
+  const keptRows = [
+    { key: "wallet", label: "Crediti e pagamenti", value: "Dell'allievo" },
+    ...(currentPath
+      ? [
+          {
+            key: "history",
+            label: currentPath.licenseCategory
+              ? `Guide e valutazioni ${licenseCategoryShort(currentPath.licenseCategory)}`
+              : "Guide e valutazioni",
+            value: "Nello storico, l'obbligo riparte da 0/6",
+          },
+        ]
+      : []),
+  ];
+
+  const upcomingRows = (preview?.upcoming ?? []).map((lesson) => ({
+    key: lesson.id,
+    label: lessonWhenLabel(lesson.startsAt),
+    value: UPCOMING_KIND_LABELS[lesson.kind],
+  }));
 
   const handleSubmit = async () => {
     setSaving(true);
@@ -183,7 +315,7 @@ export function StartNewLicensePathDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent overlayClassName="z-[250]" className="z-[250] sm:max-w-md">
+      <DialogContent overlayClassName="z-[250]" className="z-[250] max-h-[calc(100dvh-32px)] overflow-y-auto sm:max-w-md">
         {/* Indicatore di avanzamento: un processo a piu' passi deve dire a che
             punto si e', altrimenti il primo passo sembra l'unico. */}
         <div
@@ -352,22 +484,21 @@ export function StartNewLicensePathDialog({
                 </div>
               )}
 
-              {/* La prima domanda che fa chi sta in segreteria. Scritta qui
-                  invece che lasciata scoprire dopo. */}
-              <div className="rounded-[12px] bg-[#f7f7f7] p-4">
-                <p className="mb-1.5 text-[12.5px] font-semibold">Cosa si porta dietro</p>
-                <p className="text-[12px] leading-[1.55] text-[#6a6a6a]">
-                  Le <strong>guide e le valutazioni</strong>
-                  {currentPath?.licenseCategory ? ` della ${licenseCategoryShort(currentPath.licenseCategory)}` : ""}{" "}
-                  restano nello storico e non contano per il nuovo percorso — l&apos;obbligo
-                  riparte da 0/6. <strong>Crediti e pagamenti</strong> restano
-                  dell&apos;allievo, il portafoglio è uno solo. «Pronto per l&apos;esame» si
-                  azzera.
-                </p>
-              </div>
+              {/* REG-835 — la prima domanda che fa chi sta in segreteria, scritta
+                  qui invece che lasciata scoprire dopo: cosa si azzera (solo le
+                  voci oggi accese), cosa resta, e le guide gia' in agenda. */}
+              {resetRows.length > 0 && <Section title="Si azzera" rows={resetRows} />}
+              <Section title="Resta" rows={keptRows} />
+              {upcomingRows.length > 0 && (
+                <Section
+                  title="Guide già prenotate"
+                  rows={upcomingRows}
+                  hint="Restano in agenda. Se non servono più, annullale da lì."
+                />
+              )}
             </div>
 
-            <DialogFooter className="justify-between gap-2 sm:justify-between">
+            <DialogFooter className="mt-1 justify-between gap-2 sm:justify-between">
               <Button
                 type="button"
                 variant="outline"

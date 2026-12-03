@@ -80,6 +80,106 @@ export async function getStudentLicensePaths(input: { studentId: string }) {
   }
 }
 
+export type NewLicensePathPreviewDto = {
+  /// Lo stato di oggi delle cose che `newPathMemberReset` azzera: il dialogo
+  /// mostra solo quelle davvero accese.
+  current: {
+    groupLessonsOptIn: boolean;
+    assignedInstructorName: string | null;
+    weeklyBookingLimitExempt: boolean;
+    examPriorityOverride: boolean | null;
+    examReady: boolean;
+  };
+  /// Le guide future gia' in agenda: restano dove sono, la segreteria deve
+  /// vederle prima di confermare.
+  upcoming: Array<{
+    id: string;
+    startsAt: string;
+    kind: "single" | "group" | "group_moto" | "exam";
+  }>;
+};
+
+/// Stati di una guida che occupa ancora un posto in agenda.
+const UPCOMING_STATUSES = ["scheduled", "confirmed", "proposal", "checked_in"];
+
+/**
+ * Quel che serve al dialogo «Nuovo percorso» prima della conferma (REG-835):
+ * cosa sta per azzerarsi e quali guide future restano in agenda. Sola lettura.
+ */
+export async function getNewLicensePathPreview(input: { studentId: string }) {
+  try {
+    const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!canManageStudents(membership)) {
+      return { success: false as const, message: "Operazione non consentita." };
+    }
+    const studentId = z.string().uuid().parse(input.studentId);
+
+    const [member, appointments] = await Promise.all([
+      prisma.companyMember.findFirst({
+        where: {
+          companyId: membership.companyId,
+          userId: studentId,
+          autoscuolaRole: "STUDENT",
+        },
+        select: {
+          groupLessonsOptIn: true,
+          weeklyBookingLimitExempt: true,
+          examPriorityOverride: true,
+          examReady: true,
+          assignedInstructor: { select: { name: true } },
+        },
+      }),
+      prisma.autoscuolaAppointment.findMany({
+        where: {
+          companyId: membership.companyId,
+          studentId,
+          startsAt: { gt: new Date() },
+          status: { in: UPCOMING_STATUSES },
+        },
+        select: {
+          id: true,
+          startsAt: true,
+          type: true,
+          groupLesson: { select: { kind: true } },
+        },
+        orderBy: { startsAt: "asc" },
+        take: 20,
+      }),
+    ]);
+    if (!member) {
+      return {
+        success: false as const,
+        message: "Allievo non valido per questa company.",
+      };
+    }
+
+    const data: NewLicensePathPreviewDto = {
+      current: {
+        groupLessonsOptIn: member.groupLessonsOptIn,
+        assignedInstructorName: member.assignedInstructor?.name ?? null,
+        weeklyBookingLimitExempt: member.weeklyBookingLimitExempt,
+        examPriorityOverride: member.examPriorityOverride,
+        examReady: member.examReady,
+      },
+      upcoming: appointments.map((a) => ({
+        id: a.id,
+        startsAt: a.startsAt.toISOString(),
+        kind:
+          a.type === "esame"
+            ? "exam"
+            : a.groupLesson
+              ? a.groupLesson.kind === "moto"
+                ? "group_moto"
+                : "group"
+              : "single",
+      })),
+    };
+    return { success: true as const, data };
+  } catch (error) {
+    return { success: false as const, message: formatError(error) };
+  }
+}
+
 const startNewLicensePathSchema = z.object({
   studentId: z.string().uuid(),
   closing: z.object({

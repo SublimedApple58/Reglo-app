@@ -181,6 +181,9 @@ Follow-up UI di REG-419/420, **due comportamenti distinti** nella lista mobile "
 - **Payment (decision A)**: reuse the **same normal-lesson cancellation + late-cancellation logic** — early cancel = seat freed, no charge; late cancel / removal = stays "da pagare" and surfaces in the *cancellazioni tardive* inbox (owner charges/dismisses). The old "always zero the charge" behaviour of `removeGroupLessonParticipant` is gone.
   - **L'addebito di una cancellazione tardiva su un posto di gruppo non usa mai crediti** (dal 2026-11-14): `applyLessonCreditToExistingAppointment` (`lib/autoscuole/payments.ts`) esclude `group_lesson` come gli esami. «Addebita» nell'inbox lascia quindi il posto «da pagare», anche con crediti attivi ma non obbligatori (es. Robatto), invece di scalare un credito all'allievo. Test: `tests/unit/autoscuole/apply-lesson-credit.test.ts`.
 
+## Abilitazione e cambio di percorso (REG-835)
+`groupLessonsOptIn` è una concessione fatta **sul percorso in corso**: «Avvia nuovo percorso» (`startNewLicensePath`) la spegne insieme a istruttore assegnato, esenzione dal limite settimanale e priorità esame (`newPathMemberReset`, vedi `license-paths.md`). Sul percorso nuovo la segreteria la riaccende quando vuole. I posti di gruppo **già prenotati** non vengono toccati: il dialogo li elenca prima della conferma. Motivo: sui gruppi `standard` l'unico cancello per l'auto-iscrizione è l'abilitazione (più il veicolo compatibile), quindi un ex allievo moto ripartito in B poteva iscriversi a un gruppo auto senza che nessuno glielo avesse concesso (Robatto, 3/12/2026).
+
 ## Open items / decisions pending from product owner
 - Mobile instructor agenda (hour-grid + day-detail) collapses participants into one card per lesson and surfaces empty lessons via the shared bootstrap `gl-empty:` rows (counted as 0). Both `weeklyAgenda.ts` and `IstruttoreHomeScreen` `timelineItems` exclude `gl-empty:`-id rows from the participant count.
 
