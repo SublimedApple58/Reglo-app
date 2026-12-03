@@ -268,6 +268,8 @@ Gemello mobile: `reglo-mobile/src/utils/mandatoryLessons.ts` (usato da
 ## Lesson types
 manovre, urbano, extraurbano, notturna, autostrada, parcheggio, altro
 
+**Il tipo non è mai obbligatorio** (REG-831, 3/12/2026), nemmeno con la policy guide attiva: creare una guida (singola, multipla, avvio da Road) e segnare la presenza funzionano anche senza tipo; la guida resta `guida`. Se il tipo c'è si controlla come sempre (tipo valido, finestre orarie, tipi compatibili con la copertura).
+
 ## Connected features
 - **Payments** — cancel refunds credits, confirm consumes credits, settlement charges Stripe
 - **Repositioning** — cancel queues auto-reposition

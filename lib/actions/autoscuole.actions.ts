@@ -4089,13 +4089,8 @@ export async function createAutoscuolaAppointment(
       }
     }
 
-    if (lessonPolicy.lessonPolicyEnabled && !requestedType && !requestedTypes.length) {
-      return {
-        success: false,
-        message: "Con policy attiva devi selezionare il tipo guida.",
-      };
-    }
-
+    // REG-831: il tipo di guida non è mai obbligatorio, nemmeno con la policy
+    // attiva. Se c'è si controlla, se manca la guida resta «guida».
     if (requestedType && !isLessonAllowedType(requestedType)) {
       return {
         success: false,
@@ -4814,9 +4809,7 @@ export async function createAutoscuolaAppointmentBatch(
     // l'allievo che si prenota da sé (REG-499).
 
     // Lesson type validation
-    if (lessonPolicy.lessonPolicyEnabled && !requestedType && !requestedTypes.length) {
-      return { success: false, message: "Con policy attiva devi selezionare il tipo guida." };
-    }
+    // REG-831: il tipo non è mai obbligatorio; si controlla solo se c'è.
     if (requestedType && !isLessonAllowedType(requestedType)) {
       return { success: false, message: "Tipo guida non valido." };
     }
@@ -6456,30 +6449,26 @@ export async function updateAutoscuolaAppointmentStatus(
     };
 
     if (nextStatus === "checked_in") {
+      // REG-831: il tipo non è mai obbligatorio. Se l'istruttore non lo manda
+      // la guida tiene quello che ha; se lo manda si controlla come sempre.
       const types = resolveTypes();
-      const resolvedLessonType = types[0] || appointmentLessonType;
-      if (!resolvedLessonType || !LESSON_TYPE_SET.has(resolvedLessonType)) {
-        return {
-          success: false,
-          message: "Seleziona un tipo guida valido.",
-        };
-      }
-      for (const t of (types.length ? types : [resolvedLessonType])) {
-        if (!LESSON_TYPE_SET.has(t)) {
-          return { success: false, message: "Uno o più tipi guida non validi." };
+      if (types.length) {
+        for (const t of types) {
+          if (!LESSON_TYPE_SET.has(t)) {
+            return { success: false, message: "Uno o più tipi guida non validi." };
+          }
+          if (!isInstructorTypeAllowed(t)) {
+            return {
+              success: false,
+              message: `Seleziona un tipo guida compatibile (${formatLessonTypesList(
+                compatibleMissingTypes,
+              )}).`,
+            };
+          }
         }
-        if (!isInstructorTypeAllowed(t)) {
-          return {
-            success: false,
-            message: `Seleziona un tipo guida compatibile (${formatLessonTypesList(
-              compatibleMissingTypes,
-            )}).`,
-          };
-        }
+        updateData.type = types[0];
+        updateData.types = types;
       }
-      const finalTypes = types.length ? types : [resolvedLessonType];
-      updateData.type = finalTypes[0];
-      updateData.types = finalTypes;
     } else if (nextStatus === "no_show") {
       const types = resolveTypes();
       if (types.length) {
