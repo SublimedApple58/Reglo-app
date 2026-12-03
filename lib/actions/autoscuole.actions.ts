@@ -3000,7 +3000,11 @@ export async function getAutoscuolaStudentDrivingRegister(studentId: string) {
             examOutcome: raw?.examOutcome ?? null,
             notes: raw?.notes ?? null,
             createdAt: raw?.createdAt ?? null,
-            group: raw?.groupLessonId ? registerGlInfo.get(raw.groupLessonId) ?? null : null,
+            // REG-833: con l'id del gruppo la scheda allievo può aprirne il dettaglio.
+            group: (() => {
+              const info = raw?.groupLessonId ? registerGlInfo.get(raw.groupLessonId) : null;
+              return info && raw?.groupLessonId ? { ...info, id: raw.groupLessonId } : null;
+            })(),
             paymentHistory: paymentHistories.get(lesson.id) ?? [],
             evaluations: (raw?.evaluations ?? []).map((e) => ({
               itemId: e.item.id,
@@ -12437,10 +12441,24 @@ export async function getGroupLesson(groupLessonId: string) {
       }
     }
 
+    // REG-833 — chi può segnare le presenze, con la stessa regola di
+    // `setGroupLessonSeatOutcome`: titolare/admin sempre, l'istruttore solo sulle
+    // guide sue o di cui è collega. Così l'interfaccia non propone ciò che il
+    // server rifiuterebbe.
+    let canEditAttendance = isStaff;
+    if (isStaff && isInstructor(membership.autoscuolaRole) && membership.role !== "admin") {
+      const ownInstructorId = await resolveOwnInstructorId(membership.companyId, membership.userId);
+      canEditAttendance =
+        !!ownInstructorId &&
+        (l.instructorId === ownInstructorId ||
+          l.coInstructors.some((row) => row.instructor.id === ownInstructorId));
+    }
+
     return {
       success: true as const,
       data: {
         id: l.id,
+        canEditAttendance,
         startsAt: l.startsAt.toISOString(),
         endsAt: l.endsAt ? l.endsAt.toISOString() : null,
         capacity: l.capacity,
