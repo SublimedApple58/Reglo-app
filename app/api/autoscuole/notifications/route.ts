@@ -15,6 +15,7 @@ import {
   studentBookedNoticeOn,
 } from "@/lib/autoscuole/student-booking-notice";
 import { LESSON_EDITED_KIND } from "@/lib/autoscuole/lesson-sheet-text";
+import { staffDisplayNames } from "@/lib/autoscuole/staff-display-name";
 
 /**
  * Server-side notification aggregator.
@@ -559,7 +560,6 @@ export async function GET(request: Request) {
               presence: true,
               actorUserId: true,
               createdAt: true,
-              actor: { select: { name: true } },
               appointment: {
                 select: { id: true, startsAt: true, student: { select: { id: true, name: true } } },
               },
@@ -567,6 +567,7 @@ export async function GET(request: Request) {
             orderBy: { createdAt: "desc" },
             take: limit,
           });
+          const actorNames = await staffDisplayNames(companyId, edits.map((e) => e.actorUserId));
           for (const edit of edits) {
             if (edit.actorUserId === userId) continue;
             notifications.push({
@@ -578,7 +579,7 @@ export async function GET(request: Request) {
                 startsAt: edit.appointment.startsAt.toISOString(),
                 studentId: edit.appointment.student?.id ?? null,
                 studentName: edit.appointment.student?.name?.trim() || "un allievo",
-                actorName: edit.actor?.name?.trim() || "Un collega",
+                actorName: (edit.actorUserId && actorNames.get(edit.actorUserId)) || "Un collega",
                 fields: edit.fields,
                 presence: edit.presence,
               },

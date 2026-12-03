@@ -20,6 +20,7 @@ import { prisma } from "@/db/prisma";
 import { requireServiceAccess } from "@/lib/service-access";
 import { isInstructor } from "@/lib/autoscuole/roles";
 import { notifyAutoscuolaUser } from "@/lib/autoscuole/notify";
+import { staffDisplayNames } from "@/lib/autoscuole/staff-display-name";
 import {
   setManualPaymentStatus,
   updateAutoscuolaAppointmentDetails,
@@ -172,10 +173,12 @@ export async function saveLessonSheet(input: LessonSheetSaveInput) {
       types: true,
       manualPaymentStatus: true,
       outcomeAt: true,
-      outcomeBy: { select: { name: true } },
+      outcomeByUserId: true,
     },
   });
-  return { success: true as const, data: { ...fresh, saved, paymentEvent } };
+  const names = await staffDisplayNames(membership.companyId, [fresh?.outcomeByUserId]);
+  const outcomeBy = fresh?.outcomeByUserId ? { name: names.get(fresh.outcomeByUserId) ?? null } : null;
+  return { success: true as const, data: { ...fresh, outcomeBy, saved, paymentEvent } };
 }
 
 /** Push all'istruttore della guida. Non lancia mai: il salvataggio è già fatto. */
@@ -190,7 +193,6 @@ export async function notifyColleagueEdit(editId: string): Promise<void> {
         presence: true,
         actorUserId: true,
         createdAt: true,
-        actor: { select: { name: true } },
         appointment: {
           select: {
             id: true,
@@ -203,7 +205,8 @@ export async function notifyColleagueEdit(editId: string): Promise<void> {
     });
     const recipient = edit?.appointment.instructor?.userId;
     if (!edit || !recipient || recipient === edit.actorUserId) return;
-    const actorName = edit.actor?.name?.trim() || "Un collega";
+    const names = await staffDisplayNames(edit.companyId, [edit.actorUserId]);
+    const actorName = (edit.actorUserId && names.get(edit.actorUserId)) || "Un collega";
     const studentName = edit.appointment.student?.name?.trim() || "un allievo";
     const text = lessonEditedText({
       actorName,

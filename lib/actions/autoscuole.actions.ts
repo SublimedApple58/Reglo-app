@@ -20,6 +20,7 @@ import { displayEmail } from "@/lib/users/placeholder-email";
 
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/db/prisma";
+import { staffDisplayNames } from "@/lib/autoscuole/staff-display-name";
 import { sendDynamicEmail } from "@/email";
 import { formatError } from "@/lib/utils";
 import { clampEvaluationScore } from "@/lib/autoscuole/evaluation-sheet";
@@ -3571,8 +3572,6 @@ export async function getAutoscuolaAppointmentsFiltered(input?: {
         // REG-589: stessa forma del ramo light e della bootstrap, cosi' chi
         // legge da qui non si ritrova il campo mancante senza accorgersene.
         coInstructors: { select: { instructor: { select: { id: true, name: true } } } },
-        // REG-830: chi ha segnato la presenza (riga sotto «Presenza» nell'app).
-        outcomeBy: { select: { name: true } },
         vehicle: true,
         location: true,
         // Pagellino (REG-443): lo storico guide lato scuola (app istruttore)
@@ -3600,6 +3599,11 @@ export async function getAutoscuolaAppointmentsFiltered(input?: {
       input?.studentId && !callerIsStudent
         ? await loadPaymentHistories(companyId, appointments.map((a) => a.id))
         : null;
+    // REG-830: chi ha segnato la presenza (riga sotto «Presenza» nell'app), col
+    // nome da istruttore. Solo allo staff, come lo storico pagamenti.
+    const outcomeNames = callerIsStudent
+      ? null
+      : await staffDisplayNames(companyId, appointments.map((a) => a.outcomeByUserId));
     return {
       success: true,
       data: appointments.map((item) => {
@@ -3608,6 +3612,10 @@ export async function getAutoscuolaAppointmentsFiltered(input?: {
         return {
           ...rest,
           ...(paymentHistories ? { paymentHistory: paymentHistories.get(item.id) ?? [] } : {}),
+          outcomeBy:
+            outcomeNames && item.outcomeByUserId
+              ? { name: outcomeNames.get(item.outcomeByUserId) ?? null }
+              : null,
           // Appiattito a [{id, name}] come negli altri rami.
           coInstructors: (coInstructors ?? []).map((row) => row.instructor),
           student: mapCaseStudent(item.student),
