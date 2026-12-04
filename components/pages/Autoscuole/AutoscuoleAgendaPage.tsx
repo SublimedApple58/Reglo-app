@@ -554,7 +554,14 @@ const ghostTint = (durMin: number) => ({
 const BASE_PIXELS_PER_MINUTE = 1.2;
 const PIXELS_PER_MINUTE = BASE_PIXELS_PER_MINUTE;
 // Limiti dello zoom verticale dell'agenda (moltiplicatore della densità base).
-const AGENDA_ZOOM_MIN = 0.7;
+// REG-764: minimo sceso da 70% a 40% (0.7 → 0.55 → 0.4).
+const AGENDA_ZOOM_MIN = 0.4;
+// Sotto questa altezza in un blocco guida entra una riga sola: resta il nome,
+// il resto si nasconde invece di uscire tagliato a metà.
+const AGENDA_TINY_BLOCK_PX = 25;
+// A schermo intero testo e larghezza colonne seguono lo zoom, ma non sotto il
+// vecchio minimo: più giù le scritte non si leggono.
+const AGENDA_FS_SCALE_MIN = 0.7;
 const AGENDA_ZOOM_MAX = 2.2;
 const AGENDA_ZOOM_STEP = 0.15;
 const clampAgendaZoom = (z: number) =>
@@ -1189,7 +1196,7 @@ export function AutoscuoleAgendaPage({
     ? "agenda-grid-zoom"
     : "rounded-[14px] border border-[#dddddd]";
   const agendaFrameStyle: React.CSSProperties | undefined = isAgendaFullscreen
-    ? ({ "--agenda-fs-scale": String(agendaZoomFactor) } as React.CSSProperties)
+    ? ({ "--agenda-fs-scale": String(Math.max(AGENDA_FS_SCALE_MIN, agendaZoomFactor)) } as React.CSSProperties)
     : undefined;
   // Larghezza colonne in fullscreen: ogni colonna ha una larghezza minima comoda
   // (base 180px) che scala con lo zoom. Quando le colonne eccedono lo schermo parte
@@ -1199,7 +1206,7 @@ export function AutoscuoleAgendaPage({
   // Su telefono (sotto md) vale lo stesso principio: colonne di almeno 128px
   // e scroll orizzontale DENTRO la griglia, invece di 10 colonne da 30px con i
   // nomi troncati (design-system §8b).
-  const fsColMin = isAgendaFullscreen ? Math.round(90 * agendaZoom) : isNarrowViewport ? 128 : 0;
+  const fsColMin = isAgendaFullscreen ? Math.round(90 * Math.max(AGENDA_FS_SCALE_MIN, agendaZoom)) : isNarrowViewport ? 128 : 0;
   const fsCols = (n: number) =>
     isAgendaFullscreen || isNarrowViewport
       ? `56px repeat(${n}, minmax(${fsColMin}px, 1fr))`
@@ -5309,6 +5316,7 @@ export function AutoscuoleAgendaPage({
                           // nel tooltip e nel popover.
                           const sharedWithInstr = sharedWithNames(item, instr.instructorId);
                           const isCompact = height <= 40;
+                          const isTinyInstr = height < AGENDA_TINY_BLOCK_PX;
                           const licenseTag = licenseTagFor(item);
                           const vehicleLabelInstr = showVehicleOnBlocks ? agendaVehicleLabel(item) : null;
                           // Moto lesson type: individual lessons carry it on the
@@ -5365,13 +5373,13 @@ export function AutoscuoleAgendaPage({
                                     if (hasNotesInstr) setHoveredNoteId((c) => (c === item.id ? null : c));
                                   }}
                                 >
-                                  <div className={cn("flex h-full flex-col overflow-hidden rounded-[8px] p-1", isCompact ? "p-0.5" : "")}>
+                                  <div className={cn("flex h-full flex-col overflow-hidden rounded-[8px] p-1", isCompact ? "p-0.5" : "", isTinyInstr ? "justify-center py-0 [&>*:not([data-agenda-name])]:hidden" : "")}>
                                     {consortiumStatusLabel(item.status, statusMeta) ? (
                                       <div className="truncate text-[8px] font-bold uppercase tracking-[0.06em] opacity-80">
                                         {consortiumStatusLabel(item.status, statusMeta)}
                                       </div>
                                     ) : null}
-                                    <div className={cn("flex min-w-0 items-center gap-0.5 font-bold text-[10px]", isExamInstr ? "text-violet-800" : isGroupLessonInstr ? glTintInstr.name : "")}>
+                                    <div data-agenda-name className={cn("flex min-w-0 items-center gap-0.5 font-bold text-[10px]", isExamInstr ? "text-violet-800" : isGroupLessonInstr ? glTintInstr.name : "")}>
                                       {sharedWithInstr.length ? <Link2 className="size-2.5 shrink-0" strokeWidth={2.6} aria-hidden /> : null}
                                       <span className="truncate">{isExamInstr ? "🎓 " : ""}{isGroupLessonInstr ? item.student.firstName : formatStudentNameShort(item.student, studentNameOrder)}</span>
                                     </div>
@@ -5897,6 +5905,7 @@ export function AutoscuoleAgendaPage({
                       const isExamDay = item.type === "esame";
                       const isGroupLessonDay = item.type === "group_lesson";
                       const isCompact = height <= 56;
+                      const isTinyDay = height < AGENDA_TINY_BLOCK_PX;
                       const licenseTag = licenseTagFor(item);
                       // In vista "colonne per Veicolo" il mezzo è già l'intestazione.
                       const vehicleLabelDay = showVehicleOnBlocks && !columnsByVehicle ? agendaVehicleLabel(item) : null;
@@ -5942,7 +5951,7 @@ export function AutoscuoleAgendaPage({
                               type="button"
                               className={cn(
                                 "agenda-card group absolute left-1 right-1 z-10 box-border flex flex-col rounded-[10px] text-left text-[11px] transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:z-30",
-                                isCompact ? "p-1.5" : "p-2",
+                                isTinyDay ? "px-1.5 py-0" : isCompact ? "p-1.5" : "p-2",
                                 isPendingAction ? "pointer-events-none opacity-75" : "",
                                 dayCardClass,
                               )}
@@ -5961,7 +5970,7 @@ export function AutoscuoleAgendaPage({
                                 if (hasNotesDay) setHoveredNoteId((c) => (c === item.id ? null : c));
                               }}
                             >
-                              <div className={cn("flex h-full flex-col overflow-hidden", isCompact ? "gap-0.5" : "gap-1")}>
+                              <div className={cn("flex h-full flex-col overflow-hidden", isCompact ? "gap-0.5" : "gap-1", isTinyDay ? "justify-center [&>*:not(:first-child)]:hidden" : "")}>
                               {isPendingAction ? (
                                 <>
                                   <div className="flex items-center justify-between gap-2">
@@ -5978,7 +5987,7 @@ export function AutoscuoleAgendaPage({
                                     </div>
                                     <Badge
                                       variant="secondary"
-                                      className={cn("shrink-0 font-medium", isExamDay ? "border-violet-200 bg-violet-200/60 text-violet-700" : isGroupLessonDay ? glTintDay.badge : "border-border bg-white text-foreground/80", isCompact ? "px-1.5 py-0 text-[9px]" : "px-2 py-0.5 text-[10px]")}
+                                      className={cn("shrink-0 font-medium", isExamDay ? "border-violet-200 bg-violet-200/60 text-violet-700" : isGroupLessonDay ? glTintDay.badge : "border-border bg-white text-foreground/80", isCompact ? "px-1.5 py-0 text-[9px]" : "px-2 py-0.5 text-[10px]", isTinyDay ? "leading-none" : "")}
                                     >
                                       {isExamDay ? "Esame" : isGroupLessonDay ? glTintDay.label : statusMeta.shortLabel}
                                     </Badge>
