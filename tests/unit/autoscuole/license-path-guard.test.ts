@@ -47,6 +47,10 @@ const AMMESSI: Record<string, string> = {
   "scripts/seed-reg802.ts":
     "fixture solo-dev del REG-802 (onboarding allievo): crea da zero membro E riga del " +
     "percorso con gli stessi valori, non modifica un percorso esistente",
+  "scripts/reg837-prova.ts":
+    "prova solo dev/staging del REG-837 su un'autoscuola usa-e-getta: crea membro E riga del " +
+    "percorso con gli stessi valori e, per simulare il cambio di percorso, chiude il vecchio e " +
+    "apre il nuovo aggiornando lo specchio nello stesso passo; alla fine cancella tutto",
 };
 
 const SORGENTI = ["lib", "app", "scripts"];
