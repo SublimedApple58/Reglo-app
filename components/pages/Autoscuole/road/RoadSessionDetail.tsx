@@ -16,6 +16,7 @@ import { RoadMarkerEditor } from "./RoadMarkerEditor";
 import { RoadAddButton, RoadAddKindPanel, RoadAddWhere, RoadMarkerAddStyles, type RoadAddPoint } from "./RoadMarkerAdd";
 import { RoadColleagueCancelled, useRoadColleagueConfirm } from "./road-colleague";
 import { ANCHOR_MAX_M, passageNear } from "@/lib/autoscuole/road/marker-extent";
+import { streetFromMarkers } from "@/lib/autoscuole/road/marker-street";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import {
   DropdownMenu,
@@ -342,6 +343,8 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
     if (!handle || !detail || !whereStep) return;
     const { map } = handle;
     const track = detail.track;
+    // Le vie che la guida ha già (quelle delle righe): bastano quasi sempre.
+    const known = detail.markers.map((m) => ({ lat: m.lat, lng: m.lng, street: m.street, recordedAtMs: Date.parse(m.recordedAt) }));
     let seq = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let abort: AbortController | null = null;
@@ -350,10 +353,11 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
       const near = passageNear(track, c.lat, c.lng);
       const on = near != null && near.off <= ANCHOR_MAX_M;
       const mine = ++seq;
-      setAim((prev) => ({ lat: c.lat, lng: c.lng, atMs: on ? near!.ms : null, street: on ? prev?.street ?? null : null }));
+      const local = on ? streetFromMarkers(known, { lat: c.lat, lng: c.lng, atMs: near!.ms }) : null;
+      setAim((prev) => ({ lat: c.lat, lng: c.lng, atMs: on ? near!.ms : null, street: on ? local ?? prev?.street ?? null : null }));
       clearTimeout(timer);
       abort?.abort();
-      if (!on) return;
+      if (!on || local) return;
       timer = setTimeout(() => {
         abort = new AbortController();
         roadApi

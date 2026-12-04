@@ -55,6 +55,7 @@ import {
 import { EXAM_ROUTE_MAX_WAYPOINTS, pathLengthMeters, simplifyPath, type LatLng } from "@/lib/autoscuole/road/exam-routes";
 import { waypointsFromTrack } from "@/lib/autoscuole/road/snap";
 import { markerExtent, normalizeExtentM, passageTimeMs, storedExtent } from "@/lib/autoscuole/road/marker-extent";
+import { NEAR_M, streetFromMarkers } from "@/lib/autoscuole/road/marker-street";
 import { staffDisplayNames } from "@/lib/autoscuole/staff-display-name";
 import { OTHER_INSTRUCTOR_CONFIRM_CODE } from "@/lib/autoscuole/lesson-sheet-text";
 import {
@@ -1066,9 +1067,31 @@ async function latePointsCutoff(session: {
 // ─── segnalazioni ───────────────────────────────────────────────────────────
 
 /**
- * REG-834: la via sotto il mirino di «Aggiungi segnalazione» (web). Stessa
- * fonte e stessa cache di `streetAt` usata al salvataggio, così la via che si
- * legge mentre si sceglie il punto è quella che resta sulla segnalazione.
+ * REG-834: la via di un punto dalle segnalazioni dell'autoscuola lì attorno
+ * (entro `NEAR_M`), cioè quella che il telefono aveva preso sul posto. Niente
+ * chiamate esterne: una query sul DB.
+ */
+async function markerStreetAround(companyId: string, lat: number, lng: number) {
+  const dLat = (NEAR_M * 1.5) / 111_320;
+  const dLng = dLat / Math.max(0.2, Math.cos((lat * Math.PI) / 180));
+  const rows = await prisma.roadMarker.findMany({
+    where: {
+      companyId,
+      street: { not: null },
+      lat: { gte: lat - dLat, lte: lat + dLat },
+      lng: { gte: lng - dLng, lte: lng + dLng },
+    },
+    select: { lat: true, lng: true, street: true },
+    take: 50,
+  });
+  return streetFromMarkers(rows, { lat, lng });
+}
+
+/**
+ * REG-834: la via sotto il mirino di «Aggiungi segnalazione» (web), quando
+ * le segnalazioni della guida non la danno già (lo guarda il browser): prima
+ * le segnalazioni dell'autoscuola lì attorno, poi Places (`streetAt`, stessa
+ * cache del salvataggio).
  */
 export async function getRoadStreetAt(lat: unknown, lng: unknown) {
   try {
@@ -1081,7 +1104,7 @@ export async function getRoadStreetAt(lat: unknown, lng: unknown) {
     if (!Number.isFinite(la) || !Number.isFinite(ln) || Math.abs(la) > 90 || Math.abs(ln) > 180) {
       return fail("Posizione non valida.");
     }
-    return ok({ street: await streetAt(la, ln) });
+    return ok({ street: (await markerStreetAround(ctx.companyId, la, ln)) ?? (await streetAt(la, ln)) });
   } catch (error) {
     return fail(formatError(error));
   }
@@ -1156,7 +1179,9 @@ export async function addRoadMarker(
     }
     // Aggiunta a mano senza via (web): la cerca il server, come per «Sposta».
     let street = typeof input?.street === "string" ? input.street.trim().slice(0, 120) || null : null;
-    if (manual && closed && !street && !target.yard) street = await streetAt(lat, lng);
+    if (manual && closed && !street && !target.yard) {
+      street = (await markerStreetAround(ctx.companyId, lat, lng)) ?? (await streetAt(lat, lng));
+    }
     const stamp = manual && closed ? editStamp(ctx, session, loaded.foreign, now) : null;
 
     const marker = await prisma.roadMarker.create({
