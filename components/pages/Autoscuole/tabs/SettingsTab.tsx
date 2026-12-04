@@ -199,8 +199,6 @@ export type SettingsTabProps = {
   // "Prenotazioni e allievi > App allievi" il 2026-07-12)
   emptySlotNotificationEnabled: boolean;
   setEmptySlotNotificationEnabled: React.Dispatch<React.SetStateAction<boolean>>;
-  emptySlotNotificationTarget: "all" | "availability_matching";
-  setEmptySlotNotificationTarget: (v: "all" | "availability_matching") => void;
   emptySlotNotificationTimes: string[];
   setEmptySlotNotificationTimes: React.Dispatch<React.SetStateAction<string[]>>;
   // Policy
@@ -328,15 +326,11 @@ function PolicySwitch({
 function EmptySlotNotificationSection({
   enabled,
   setEnabled,
-  target,
-  setTarget,
   times,
   setTimes,
 }: {
   enabled: boolean;
   setEnabled: React.Dispatch<React.SetStateAction<boolean>>;
-  target: "all" | "availability_matching";
-  setTarget: (v: "all" | "availability_matching") => void;
   times: string[];
   setTimes: React.Dispatch<React.SetStateAction<string[]>>;
 }) {
@@ -363,28 +357,11 @@ function EmptySlotNotificationSection({
         subtitle="Gli allievi idonei riceveranno la notifica a breve."
         blend
       />
-      {/* REG-772: due etichette sole, valori come testo allineati alla colonna
-          dei canali; orari senza campo né pillola, «Aggiungi» al posto del +. */}
+      {/* REG-772: valori come testo allineati alla colonna dei canali; orari
+          senza campo né pillola, «Aggiungi» al posto del +. REG-837: via «A chi»,
+          l'avviso va sempre a tutti gli allievi idonei. */}
       <SettingsReveal open={enabled}>
         <div className="mt-2">
-          <SettingsDetailRow label="A chi">
-            <Select
-              value={target}
-              onValueChange={(value) => setTarget(value as "all" | "availability_matching")}
-            >
-              <SelectTrigger
-                aria-label="A chi"
-                className="h-8 w-auto justify-start gap-1.5 border-0 bg-transparent p-0 text-sm font-semibold text-[#222222] shadow-none focus:ring-0 focus-visible:underline [&>svg]:size-[15px] [&>svg]:text-[#929292] [&>svg]:opacity-100"
-              >
-                <SelectValue placeholder="Destinatari" />
-              </SelectTrigger>
-              <SelectContent align="end">
-                <SelectItem value="availability_matching">Chi è disponibile a quell&apos;ora</SelectItem>
-                <SelectItem value="all">Tutti gli allievi</SelectItem>
-              </SelectContent>
-            </Select>
-          </SettingsDetailRow>
-
           <SettingsDetailRow label="Orari" testId="empty-slot-times">
             {/* Si tocca un orario per cambiarlo («Togli» nel pannello, se ne
                 resta più d'uno). Il backend accetta solo mezz'ore 08:00–22:00. */}
@@ -496,8 +473,6 @@ function SettingsTab({
   updateReminderSettings,
   emptySlotNotificationEnabled,
   setEmptySlotNotificationEnabled,
-  emptySlotNotificationTarget,
-  setEmptySlotNotificationTarget,
   emptySlotNotificationTimes,
   setEmptySlotNotificationTimes,
   lessonPolicyEnabled,
@@ -725,8 +700,6 @@ function SettingsTab({
                 <EmptySlotNotificationSection
                   enabled={emptySlotNotificationEnabled}
                   setEnabled={setEmptySlotNotificationEnabled}
-                  target={emptySlotNotificationTarget}
-                  setTarget={setEmptySlotNotificationTarget}
                   times={emptySlotNotificationTimes}
                   setTimes={setEmptySlotNotificationTimes}
                 />

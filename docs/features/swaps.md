@@ -72,3 +72,6 @@ Add the check here if full gate coverage is required. See [booking-engine.md](bo
 ## Chi è l'allievo (REG-822, 1/12/2026)
 
 Le action `getSwapOffers`, `respondSwapOffer`, `getMySwapOffers`, `getMyAcceptedSwaps` e `cancelSwapOffer` prendono l'allievo da `membership.userId`. Lo `studentId` che arriva dal client resta nello schema (le app già installate lo mandano) ma non viene letto; chi non è allievo riceve 403. Prima un allievo poteva rispondere o annullare a nome di un altro. Vedi [api-permissions.md](api-permissions.md).
+
+## REG-837 — a chi arriva la proposta (4/12/2026)
+La proposta di scambio va a **tutti** gli allievi idonei (patente e mezzo, luogo, gruppo, policy del canale), senza guardare le disponibilità che hanno indicato. Si toglie soltanto, sempre, chi ha già una guida in quell'orario. L'impostazione «Modalità notifica» (`swapNotifyMode`) è stata tolta dal web e non si legge più; il valore resta nei dati.

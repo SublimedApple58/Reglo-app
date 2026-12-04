@@ -128,8 +128,6 @@ export type BookingsTabProps = {
   // Guide
   swapEnabled: boolean;
   setSwapEnabled: React.Dispatch<React.SetStateAction<boolean>>;
-  swapNotifyMode: "all" | "available_only";
-  setSwapNotifyMode: (v: "all" | "available_only") => void;
   studentCancellationEnabled: boolean;
   setStudentCancellationEnabled: React.Dispatch<React.SetStateAction<boolean>>;
   autoCheckinEnabled: boolean;
@@ -823,8 +821,6 @@ export default function BookingsTab({
   setRestrictedTimeRangeEnd,
   swapEnabled,
   setSwapEnabled,
-  swapNotifyMode,
-  setSwapNotifyMode,
   studentCancellationEnabled,
   setStudentCancellationEnabled,
   autoCheckinEnabled,
@@ -1222,19 +1218,6 @@ export default function BookingsTab({
             checked={swapEnabled}
             onToggle={() => setSwapEnabled((prev) => !prev)}
           />
-          {swapEnabled && (
-            <FieldBlock label="Modalità notifica">
-              <Select value={swapNotifyMode} onValueChange={(value) => setSwapNotifyMode(value as "all" | "available_only")}>
-                <SelectTrigger className={cn(SELECT_TRIGGER_CLASS, "w-[320px]")}>
-                  <SelectValue placeholder="Modalità" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="available_only">Solo allievi disponibili nello slot</SelectItem>
-                  <SelectItem value="all">Tutti gli allievi</SelectItem>
-                </SelectContent>
-              </Select>
-            </FieldBlock>
-          )}
         </div>
 
         <div className="py-6">
