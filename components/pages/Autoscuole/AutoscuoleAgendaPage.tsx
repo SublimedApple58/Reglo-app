@@ -5340,7 +5340,9 @@ export function AutoscuoleAgendaPage({
                           // Righe di nota che entrano nello spazio residuo del blocco
                           // (multi-riga fino a riempire; "…" solo su ciò che non ci sta).
                           const headerPxInstr = 14 + 11 + (!isCompact && licenseTag ? 12 : 0) + (!isCompact && vehicleLabelInstr ? 11 : 0) + (motoTypeLabelInstr ? 20 : 0) + 6;
-                          const noteFillLinesInstr = hasNotesInstr ? Math.max(1, Math.floor((height - headerPxInstr) / 10)) : 0;
+                          // REG-764: se non entra nemmeno una riga la nota non si mostra (resta
+                          // al passaggio del mouse): prima schiacciava la riga dell'orario.
+                          const noteFillLinesInstr = hasNotesInstr ? Math.max(0, Math.floor((height - headerPxInstr) / 10)) : 0;
                           const isPendingAction = pendingEventActionId === item.id;
                           const glTintInstr = groupLessonTint(item);
                           // Guide normali: colore da criterio (durata/patente) + overrides
@@ -5389,11 +5391,11 @@ export function AutoscuoleAgendaPage({
                                         {consortiumStatusLabel(item.status, statusMeta)}
                                       </div>
                                     ) : null}
-                                    <div data-agenda-name className={cn("flex min-w-0 items-center gap-0.5 font-bold text-[10px]", isExamInstr ? "text-violet-800" : isGroupLessonInstr ? glTintInstr.name : "")}>
+                                    <div data-agenda-name className={cn("flex min-w-0 shrink-0 items-center gap-0.5 font-bold text-[10px]", isExamInstr ? "text-violet-800" : isGroupLessonInstr ? glTintInstr.name : "")}>
                                       {sharedWithInstr.length ? <Link2 className="size-2.5 shrink-0" strokeWidth={2.6} aria-hidden /> : null}
                                       <span className="truncate">{isExamInstr ? "🎓 " : ""}{isGroupLessonInstr ? item.student.firstName : formatStudentNameShort(item.student, studentNameOrder)}</span>
                                     </div>
-                                    <div className={cn("text-[8px] truncate", isExamInstr ? "text-violet-600" : isGroupLessonInstr ? glTintInstr.time : "text-muted-foreground")}>{isExamInstr ? "Esame · " : isGroupLessonInstr ? `${glTintInstr.label} · ` : ""}{isRoadLesson(item) ? "Road · " : ""}{formatTimeRange(start, end)}{isCompact && licenseTag ? ` · ${licenseTag}` : ""}{isCompact && vehicleLabelInstr ? ` · ${vehicleLabelInstr}` : ""}</div>
+                                    <div className={cn("shrink-0 text-[8px] truncate", isExamInstr ? "text-violet-600" : isGroupLessonInstr ? glTintInstr.time : "text-muted-foreground")}>{isExamInstr ? "Esame · " : isGroupLessonInstr ? `${glTintInstr.label} · ` : ""}{isRoadLesson(item) ? "Road · " : ""}{formatTimeRange(start, end)}{isCompact && licenseTag ? ` · ${licenseTag}` : ""}{isCompact && vehicleLabelInstr ? ` · ${vehicleLabelInstr}` : ""}</div>
                                     {!isCompact && licenseTag ? (
                                       <div className={cn("text-[9px] font-semibold truncate", isExamInstr ? "text-violet-700" : "text-foreground/70")}>Patente {licenseTag}</div>
                                     ) : null}
@@ -5406,7 +5408,7 @@ export function AutoscuoleAgendaPage({
                                         <span className="truncate">{motoTypeLabelInstr}</span>
                                       </span>
                                     ) : null}
-                                    {hasNotesInstr ? (
+                                    {hasNotesInstr && noteFillLinesInstr > 0 ? (
                                       <div className="mt-0.5 whitespace-pre-wrap break-words text-[8px] font-medium leading-snug text-foreground/60 line-clamp-[var(--nl)]" style={{ ["--nl"]: noteFillLinesInstr } as React.CSSProperties}>{noteTextInstr}</div>
                                     ) : null}
                                   </div>
