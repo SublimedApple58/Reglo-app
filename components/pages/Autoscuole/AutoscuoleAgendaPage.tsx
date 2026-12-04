@@ -5918,10 +5918,6 @@ export function AutoscuoleAgendaPage({
                       const isGroupLessonDay = item.type === "group_lesson";
                       const isCompact = height <= 56;
                       const isTinyDay = height < AGENDA_TINY_BLOCK_PX;
-                      // REG-764: sotto i 36 px entra solo il nome; fino a 44 px nome e
-                      // orario con margine ridotto.
-                      const nameOnlyDay = height < 36;
-                      const tightPadDay = height < 44;
                       const licenseTag = licenseTagFor(item);
                       // In vista "colonne per Veicolo" il mezzo è già l'intestazione.
                       const vehicleLabelDay = showVehicleOnBlocks && !columnsByVehicle ? agendaVehicleLabel(item) : null;
@@ -5934,17 +5930,36 @@ export function AutoscuoleAgendaPage({
                       // (multi-riga fino a riempire; "…" solo su ciò che non ci sta).
                       // REG-585: i colleghi con cui questa guida è condivisa, visti
                       // da questa colonna (vuoto se non è condivisa). Va calcolato
-                      // prima di headerPxDay: la riga "con ..." mangia spazio alle note.
+                      // prima del conto delle righe: la riga "con ..." mangia spazio alle note.
                       const sharedWithDay = sharedWithNames(item, columnsByVehicle ? null : instr.id);
-                      const headerPxDay = 18 + 15 + (!isCompact && (licenseTag || vehicleLabelDay) ? 14 : 0) + (motoTypeLabelDay ? 18 : 0) + (sharedWithDay.length ? 14 : 0) + 22;
-                      // Blocco compatto: la nota entra solo se c'è posto per una riga
-                      // intera, altrimenti schiaccia l'orario (resta al passaggio del mouse).
-                      const compactHeaderPxDay = (tightPadDay ? 8 : 12) + 13 + 2 + 14 + (motoTypeLabelDay ? 20 : 0) + (sharedWithDay.length ? 17 : 0) + 2;
-                      const noteFillLinesDay = !hasNotesDay
-                        ? 0
-                        : isCompact
-                          ? Math.max(0, Math.floor((height - compactHeaderPxDay) / 14))
-                          : Math.max(1, Math.floor((height - headerPxDay) / 14));
+                      // REG-765: nel blocco si mostra solo ciò che ci sta, a righe
+                      // intere. Il nome c'è sempre; poi, in quest'ordine e finché
+                      // entrano: orario, patente/veicolo, colleghi, tipo moto, nota.
+                      // La prima che non entra chiude la fila (mai righe a metà). Le
+                      // altezze sono quelle delle righe qui sotto (leading-tight).
+                      const padYDay = isTinyDay ? 0 : height < 44 ? 6 : isCompact ? 12 : 16;
+                      const gapDay = isCompact ? 2 : 4;
+                      const availDay = height - padYDay + 0.5;
+                      let usedDay = isCompact ? 12.5 : 13.75;
+                      let rowsOpenDay = true;
+                      const takeRowDay = (wanted: boolean, rowPx: number) => {
+                        if (!wanted || !rowsOpenDay) return false;
+                        if (usedDay + gapDay + rowPx > availDay) {
+                          rowsOpenDay = false;
+                          return false;
+                        }
+                        usedDay += gapDay + rowPx;
+                        return true;
+                      };
+                      const showTimeDay = takeRowDay(true, 13.75);
+                      const wantsLicenseRowDay = !isCompact && Boolean(licenseTag || vehicleLabelDay);
+                      const showLicenseRowDay = takeRowDay(wantsLicenseRowDay, 12.5);
+                      const showSharedDay = takeRowDay(sharedWithDay.length > 0, 12.5);
+                      const showMotoDay = takeRowDay(Boolean(motoTypeLabelDay), 16);
+                      const noteFillLinesDay =
+                        hasNotesDay && rowsOpenDay ? Math.max(0, Math.floor((availDay - usedDay - gapDay) / 13.75)) : 0;
+                      // Patente e veicolo senza riga propria stanno su quella dell'orario.
+                      const licenseInlineDay = !showLicenseRowDay;
                       const isPendingAction = pendingEventActionId === item.id;
                       const glTintDay = groupLessonTint(item);
                       // Guide normali: colore da criterio (durata/patente) + overrides
@@ -5974,7 +5989,7 @@ export function AutoscuoleAgendaPage({
                               type="button"
                               className={cn(
                                 "agenda-card group absolute left-1 right-1 z-10 box-border flex flex-col rounded-[10px] text-left text-[11px] transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:z-30",
-                                isTinyDay ? "px-1.5 py-0" : tightPadDay ? "px-1.5 py-1" : isCompact ? "p-1.5" : "p-2",
+                                isTinyDay ? "px-1.5 py-0" : height < 44 ? "px-1.5 py-[3px]" : isCompact ? "p-1.5" : "p-2",
                                 isPendingAction ? "pointer-events-none opacity-75" : "",
                                 dayCardClass,
                               )}
@@ -5993,7 +6008,7 @@ export function AutoscuoleAgendaPage({
                                 if (hasNotesDay) setHoveredNoteId((c) => (c === item.id ? null : c));
                               }}
                             >
-                              <div className={cn("flex h-full flex-col overflow-hidden", isCompact ? "gap-0.5" : "gap-1", nameOnlyDay ? "justify-center [&>*:not(:first-child)]:hidden" : "")}>
+                              <div className={cn("flex h-full flex-col overflow-hidden", isCompact ? "gap-0.5" : "gap-1", !showTimeDay ? "justify-center" : "")}>
                               {isPendingAction ? (
                                 <>
                                   <div className="flex items-center justify-between gap-2">
@@ -6010,19 +6025,21 @@ export function AutoscuoleAgendaPage({
                                   <div className={cn("min-w-0 shrink-0 truncate whitespace-nowrap font-semibold leading-tight", isExamDay ? "text-violet-800" : isGroupLessonDay ? glTintDay.name : "text-foreground", isCompact ? "text-[10px]" : "text-[11px]")}>
                                     {isExamDay && !isCompact ? "🎓 " : ""}{formatStudentName(item.student, studentNameOrder)}
                                   </div>
-                                  <div className={cn("truncate whitespace-nowrap text-[11px]", isCompact ? "shrink-0 leading-tight" : "", isExamDay ? "text-violet-600" : isGroupLessonDay ? glTintDay.time : "text-muted-foreground")}>
+                                  {showTimeDay ? (
+                                  <div className={cn("shrink-0 truncate whitespace-nowrap text-[11px] leading-tight", isExamDay ? "text-violet-600" : isGroupLessonDay ? glTintDay.time : "text-muted-foreground")}>
                                     {isExamDay ? "Esame · " : isGroupLessonDay ? `${glTintDay.label} · ` : ""}
                                     {isRoadLesson(item) ? "Road · " : ""}
                                     {formatTimeRange(start, end)}
                                     {!isCompact ? ` · ${Math.round(diffMinutes(end, start))}m` : ""}
                                     {!isExamDay && !isGroupLessonDay ? ` · ${item.type}` : ""}
-                                    {isCompact && licenseTag ? ` · ${licenseTag}` : ""}
-                                    {isCompact && vehicleLabelDay ? ` · ${vehicleLabelDay}` : ""}
+                                    {licenseInlineDay && licenseTag ? ` · ${licenseTag}` : ""}
+                                    {licenseInlineDay && vehicleLabelDay ? ` · ${vehicleLabelDay}` : ""}
                                   </div>
+                                  ) : null}
                                   {/* Il blocco da un'ora non ha posto per una riga in più:
                                       il veicolo sta sulla riga della patente. */}
-                                  {!isCompact && (licenseTag || vehicleLabelDay) ? (
-                                    <div className={cn("truncate whitespace-nowrap text-[10px]", isExamDay ? "text-violet-700" : "text-foreground/70")}>
+                                  {showLicenseRowDay ? (
+                                    <div className={cn("shrink-0 truncate whitespace-nowrap text-[10px] leading-tight", isExamDay ? "text-violet-700" : "text-foreground/70")}>
                                       {licenseTag ? <span className="font-semibold">Patente {licenseTag}</span> : null}
                                       {licenseTag && vehicleLabelDay ? <span className="opacity-60"> · </span> : null}
                                       {vehicleLabelDay ? (
@@ -6033,22 +6050,22 @@ export function AutoscuoleAgendaPage({
                                     </div>
                                   ) : null}
                                   {/* REG-585: lo stesso blocco sta anche nella colonna dei colleghi. */}
-                                  {sharedWithDay.length ? (
-                                    <div className="flex min-w-0 items-center gap-1 text-[10px] font-medium text-foreground/70">
+                                  {showSharedDay ? (
+                                    <div className="flex min-w-0 shrink-0 items-center gap-1 text-[10px] font-medium leading-tight text-foreground/70">
                                       <Link2 className="size-3 shrink-0" strokeWidth={2.2} aria-hidden />
                                       <span className="truncate">
                                         {isCompact ? formatSharedWith(sharedWithDay) : `con ${formatSharedWith(sharedWithDay)}`}
                                       </span>
                                     </div>
                                   ) : null}
-                                  {motoTypeLabelDay ? (
-                                    <span className="mt-0.5 inline-flex max-w-full items-center gap-1 rounded-full bg-white/70 px-1.5 py-[1px] text-[9px] font-bold uppercase tracking-wide text-[#333333]">
+                                  {showMotoDay ? (
+                                    <span className="mt-0.5 inline-flex h-[14px] max-w-full shrink-0 items-center gap-1 self-start rounded-full bg-white/70 px-1.5 text-[9px] font-bold uppercase leading-none tracking-wide text-[#333333]">
                                       <MotoTypeIconDay className="size-3 shrink-0" strokeWidth={2.4} aria-hidden />
                                       <span className="truncate">{motoTypeLabelDay}</span>
                                     </span>
                                   ) : null}
                                   {hasNotesDay && noteFillLinesDay > 0 ? (
-                                    <div className="whitespace-pre-wrap break-words text-[10px] font-medium leading-snug text-foreground/65 line-clamp-[var(--nl)]" style={{ ["--nl"]: noteFillLinesDay } as React.CSSProperties}>{noteTextDay}</div>
+                                    <div className="shrink-0 whitespace-pre-wrap break-words text-[10px] font-medium leading-snug text-foreground/65 line-clamp-[var(--nl)]" style={{ ["--nl"]: noteFillLinesDay } as React.CSSProperties}>{noteTextDay}</div>
                                   ) : null}
                                 </>
                               )}
@@ -6261,12 +6278,30 @@ export function AutoscuoleAgendaPage({
                             <DropdownMenuTrigger asChild>
                               <button
                                 type="button"
-                                className="agenda-card absolute left-1 right-1 z-[8] flex flex-col justify-start overflow-hidden rounded-[10px] bg-[#F3F4F8] p-2 text-left text-[11px] transition hover:bg-[#E7E9F1]"
+                                className={cn(
+                                  "agenda-card absolute left-1 right-1 z-[8] flex flex-col overflow-hidden rounded-[10px] text-left text-[11px] leading-tight transition",
+                                  // REG-765: il blocco basso (la pausa di 15 minuti dopo una
+                                  // guida) restava un riquadro vuoto: il margine spingeva
+                                  // fuori il testo. Sotto i 44 px una riga sola, centrata.
+                                  height < 44 ? "justify-center px-2 py-0" : "justify-start p-2",
+                                  b.reason === "lesson_buffer" ? blockTint(b.reason).card : "bg-[#F3F4F8] hover:bg-[#E7E9F1]",
+                                )}
                                 style={{ top, height }}
                                 onClick={(e) => e.stopPropagation()}
                               >
-                                <span className="truncate font-semibold text-slate-700">{formatBlockReason(b.reason)}</span>
-                                <span className="truncate text-[10px] text-slate-500 block">{formatTimeRange(bStart, bEnd)}</span>
+                                {height < 44 ? (
+                                  height >= 14 ? (
+                                    <span className="truncate text-[10px] text-slate-500">
+                                      <span className="font-semibold text-slate-700">{formatBlockReason(b.reason)}</span>
+                                      {` · ${formatTimeRange(bStart, bEnd)}`}
+                                    </span>
+                                  ) : null
+                                ) : (
+                                  <>
+                                    <span className="truncate font-semibold text-slate-700">{formatBlockReason(b.reason)}</span>
+                                    <span className="block truncate text-[10px] text-slate-500">{formatTimeRange(bStart, bEnd)}</span>
+                                  </>
+                                )}
                               </button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="start" side="right" sideOffset={12} className="w-56 rounded-lg border border-border bg-white p-3 shadow-dropdown">
