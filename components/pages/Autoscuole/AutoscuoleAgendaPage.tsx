@@ -3882,6 +3882,16 @@ export function AutoscuoleAgendaPage({
   // In fullscreen sopra la griglia resta solo la toolbar (niente header app né
   // titolo), quindi recuperiamo lo spazio verticale liberato.
   const agendaGridHeight = isAgendaFullscreen ? "calc(100vh - 132px)" : "calc(100vh - 240px)";
+  // REG-764: con le righe basse l'ora corrente (rossa, sotto la sua linea) finiva
+  // sopra l'etichetta dell'ora successiva: quando si toccano, l'ora piena cede.
+  const hourUnderNowLabel = (hour: number, nowShown: boolean) => {
+    if (!nowShown) return false;
+    const n = new Date(nowTick);
+    const nowMins = n.getHours() * 60 + n.getMinutes() - DAY_START_HOUR * 60;
+    if (nowMins < 0 || nowMins > totalMinutes) return false;
+    const gap = ((hour - DAY_START_HOUR) * 60 - nowMins) * PIXELS_PER_MINUTE;
+    return gap > -6 && gap < 15;
+  };
   const hourMarks = Array.from(
     { length: DAY_END_HOUR - DAY_START_HOUR + 1 },
     (_, index) => DAY_START_HOUR + index,
@@ -5205,7 +5215,7 @@ export function AutoscuoleAgendaPage({
                 <div className="sticky left-0 z-40 border-r border-[#eeeeee] bg-[#fafafa]" style={{ height: calendarHeight }}>
                   {hourMarks.map((hour) => (
                     <div key={hour} className="absolute left-0 right-0 flex items-start" style={{ top: (hour - DAY_START_HOUR) * 60 * PIXELS_PER_MINUTE }}>
-                      <span className="w-full pr-2 text-right text-[11px] font-semibold leading-none text-[#525252]">{`${pad(hour)}:00`}</span>
+                      <span className={cn("w-full pr-2 text-right text-[11px] font-semibold leading-none text-[#525252]", hourUnderNowLabel(hour, true) && "invisible")}>{`${pad(hour)}:00`}</span>
                     </div>
                   ))}
                   {/* Now label */}
@@ -5791,7 +5801,7 @@ export function AutoscuoleAgendaPage({
                   className="absolute left-0 right-0 flex items-start"
                   style={{ top: (hour - DAY_START_HOUR) * 60 * PIXELS_PER_MINUTE }}
                 >
-                  <span className="w-full pr-2 text-right text-[11px] font-semibold leading-none text-[#525252]">
+                  <span className={cn("w-full pr-2 text-right text-[11px] font-semibold leading-none text-[#525252]", hourUnderNowLabel(hour, visibleDays.some((d) => d.getTime() === todayNormalized.getTime())) && "invisible")}>
                     {`${pad(hour)}:00`}
                   </span>
                 </div>
@@ -6163,7 +6173,7 @@ export function AutoscuoleAgendaPage({
                               setExamPanelStudentSearch("");
                             }}
                           >
-                            <div className="p-2">
+                            <div className={height < 36 ? "px-2 py-0.5" : "p-2"}>
                               <div className="flex items-center gap-1 text-[11px] font-bold text-violet-700">
                                 <GraduationCap className="size-3 shrink-0" /> Esame
                               </div>
