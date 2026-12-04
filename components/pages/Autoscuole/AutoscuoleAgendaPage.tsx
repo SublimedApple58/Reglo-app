@@ -6020,14 +6020,12 @@ export function AutoscuoleAgendaPage({
                               ) : (
                                 <>
                                   {/* REG-765: niente badge di stato nel blocco, il nome prende
-                                      tutta la riga. Esame e gruppo restano detti sulla riga
-                                      dell'orario, come nella vista settimana. */}
+                                      tutta la riga. Esame e gruppo si riconoscono dalla tinta. */}
                                   <div className={cn("min-w-0 shrink-0 truncate whitespace-nowrap font-semibold leading-tight", isExamDay ? "text-violet-800" : isGroupLessonDay ? glTintDay.name : "text-foreground", isCompact ? "text-[10px]" : "text-[11px]")}>
                                     {isExamDay && !isCompact ? "🎓 " : ""}{formatStudentName(item.student, studentNameOrder)}
                                   </div>
                                   {showTimeDay ? (
                                   <div className={cn("shrink-0 truncate whitespace-nowrap text-[11px] leading-tight", isExamDay ? "text-violet-600" : isGroupLessonDay ? glTintDay.time : "text-muted-foreground")}>
-                                    {isExamDay ? "Esame · " : isGroupLessonDay ? `${glTintDay.label} · ` : ""}
                                     {isRoadLesson(item) ? "Road · " : ""}
                                     {formatTimeRange(start, end)}
                                     {!isCompact ? ` · ${Math.round(diffMinutes(end, start))}m` : ""}
