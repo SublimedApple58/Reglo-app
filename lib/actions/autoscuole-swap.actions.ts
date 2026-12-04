@@ -5,11 +5,6 @@ import {
   studentCanTakeLocation,
 } from "@/lib/autoscuole/location-booking";
 import { OFFER_CHANNELS } from "@/lib/autoscuole/channel-cascade";
-import {
-  defaultToAvailabilityRecord,
-  isRecordCoveringMinutes,
-  type AvailabilityRecord,
-} from "@/lib/autoscuole/availability-record";
 import { z } from "zod";
 import { prisma } from "@/db/prisma";
 import {
@@ -106,34 +101,7 @@ const getZonedParts = (date: Date) => {
   };
 };
 
-const dayOfWeekFromDate = (date: Date) => {
-  const weekday = getZonedParts(date).weekday;
-  return WEEKDAY_TO_INDEX[weekday] ?? date.getUTCDay();
-};
-
-const minutesFromDate = (date: Date) => {
-  const parts = getZonedParts(date);
-  return parts.hour * 60 + parts.minute;
-};
-
 const SLOT_MINUTES = 30;
-
-const isAvailabilityCovering = (
-  availability: AvailabilityRecord | null | undefined,
-  startsAt: Date,
-  endsAt: Date | null,
-) => {
-  // REG-802: helper condiviso — legge `rangesByDay` e ricade sui campi piatti
-  // `startMinutes/endMinutes(2)` quando `ranges` è vuoto (la copia locale non lo faceva).
-  if (!availability) return false;
-  const endDate = endsAt ?? new Date(startsAt.getTime() + SLOT_MINUTES * 60 * 1000);
-  return isRecordCoveringMinutes(
-    availability,
-    dayOfWeekFromDate(startsAt),
-    minutesFromDate(startsAt),
-    minutesFromDate(endDate),
-  );
-};
 
 const hasAppointmentConflict = (
   appointments: Array<{ startsAt: Date; endsAt: Date | null }>,
@@ -350,30 +318,20 @@ export async function createSwapOffer(
       return { success: true, data: offer };
     }
 
+    // REG-837: lo scambio va a tutti gli allievi idonei, senza filtrare per le
+    // disponibilità che hanno indicato. «Solo ai disponibili» toglie soltanto
+    // chi ha già una guida in quell'orario.
     if (effectiveSettings.swapNotifyMode === "available_only") {
       const studentIds = eligibleStudents.map((s) => s.user.id);
-      const [availabilities, appointments_] = await Promise.all([
-        prisma.autoscuolaWeeklyAvailability.findMany({
-          where: {
-            companyId: membership.companyId,
-            ownerType: "student",
-            ownerId: { in: studentIds },
-          },
-        }),
-        prisma.autoscuolaAppointment.findMany({
-          where: {
-            companyId: membership.companyId,
-            studentId: { in: studentIds },
-            status: { not: "cancelled" },
-            startsAt: { gte: dayBounds.start, lt: dayBounds.end },
-          },
-          select: { studentId: true, startsAt: true, endsAt: true },
-        }),
-      ]);
-
-      const availabilityByStudent = new Map<string, AvailabilityRecord>(
-        availabilities.map((a) => [a.ownerId, defaultToAvailabilityRecord(a)]),
-      );
+      const appointments_ = await prisma.autoscuolaAppointment.findMany({
+        where: {
+          companyId: membership.companyId,
+          studentId: { in: studentIds },
+          status: { not: "cancelled" },
+          startsAt: { gte: dayBounds.start, lt: dayBounds.end },
+        },
+        select: { studentId: true, startsAt: true, endsAt: true },
+      });
       const appointmentsByStudent = new Map<string, Array<{ startsAt: Date; endsAt: Date | null }>>();
       for (const apt of appointments_) {
         if (!apt.studentId) continue; // studentless exam placeholder — not a swap candidate
@@ -383,10 +341,6 @@ export async function createSwapOffer(
       }
 
       eligibleStudents = eligibleStudents.filter((student) => {
-        const availability = availabilityByStudent.get(student.user.id);
-        if (!isAvailabilityCovering(availability, appointment.startsAt, appointment.endsAt)) {
-          return false;
-        }
         const booked = appointmentsByStudent.get(student.user.id) ?? [];
         return !hasAppointmentConflict(booked, appointment.startsAt, appointment.endsAt);
       });

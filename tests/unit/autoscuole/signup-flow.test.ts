@@ -1,5 +1,9 @@
+jest.mock("@/db/prisma", () => ({ prisma: {} }));
+jest.mock("@/lib/autoscuole/cached-service", () => ({ getCachedCompanyServiceLimits: jest.fn() }));
+
 import {
   preLoginAvailability,
+  signupAvailabilityDue,
   signupLicenseChoice,
   signupStartsInDrivingPhase,
 } from "@/lib/autoscuole/signup-flow";
@@ -111,5 +115,57 @@ describe("firstAccessCompleteSchema (REG-819)", () => {
   it("resta valido senza il campo nuovo e lo accetta quando c'è", () => {
     expect(firstAccessCompleteSchema.safeParse(base).success).toBe(true);
     expect(firstAccessCompleteSchema.safeParse({ ...base, availabilityLater: true }).success).toBe(true);
+  });
+});
+
+describe("signupAvailabilityDue (REG-837)", () => {
+  it("autoscuola aperta a tutti: si chiedono per ogni patente", () => {
+    const res = signupAvailabilityDue({});
+    expect(res.due).toBe(true);
+    expect(Object.values(res.byLicense).every(Boolean)).toBe(true);
+  });
+
+  it("prenotano solo gli istruttori: non si chiedono (né «disattiva» né «solo eccezioni»)", () => {
+    const closed = signupAvailabilityDue({
+      appBookingActors: "instructors",
+      studentBookingExceptions: { enabled: false },
+    });
+    expect(closed.due).toBe(false);
+    expect(Object.values(closed.byLicense).some(Boolean)).toBe(false);
+    const exceptions = signupAvailabilityDue({
+      appBookingActors: "instructors",
+      studentBookingExceptions: { enabled: true, slotFill: true, lastMinute: true, lastMinuteHours: 24 },
+    });
+    expect(exceptions.due).toBe(false);
+    // Mai salvate le eccezioni (default storico): comunque non prenota liberamente.
+    expect(signupAvailabilityDue({ appBookingActors: "instructors" }).due).toBe(false);
+  });
+
+  it("per percorso: solo le patenti del percorso che prenota", () => {
+    const limits = { appBookingActors: "instructors", appBookingActorsByPath: { moto: "students" } };
+    const res = signupAvailabilityDue(limits);
+    expect(res.byLicense.B).toBe(false);
+    expect(res.byLicense.A2).toBe(true);
+    expect(res.byLicense.AM).toBe(true);
+    // Scelta libera: prima della patente basta che una le chieda.
+    expect(res.due).toBe(true);
+  });
+
+  it("patente fissa: conta il percorso della patente dell'autoscuola", () => {
+    const limits = {
+      appBookingActors: "instructors",
+      appBookingActorsByPath: { moto: "students" },
+      licensePathMode: "fixed_default",
+    };
+    expect(signupAvailabilityDue({ ...limits, defaultLicenseCategory: "B" }).due).toBe(false);
+    expect(signupAvailabilityDue({ ...limits, defaultLicenseCategory: "A1" }).due).toBe(true);
+    expect(signupAvailabilityDue(limits).due).toBe(false); // default B
+  });
+
+  it("codice di un istruttore autonomo: il suo gruppo vince sull'autoscuola", () => {
+    expect(signupAvailabilityDue({}, { appBookingActors: "instructors" }).due).toBe(false);
+    expect(
+      signupAvailabilityDue({ appBookingActors: "instructors" }, { appBookingActors: "both" }).due,
+    ).toBe(true);
   });
 });

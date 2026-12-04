@@ -25,6 +25,8 @@ import {
 } from "@/lib/autoscuole/student-availability";
 import { normalizeBookingSlotDurations } from "@/lib/autoscuole/lesson-policy";
 import { buildOnboardingSteps, type StudentOnboarding } from "@/lib/autoscuole/student-onboarding";
+import { studentBooksFreely } from "@/lib/autoscuole/student-booking-policy";
+import { loadStudentBookingPolicies } from "@/lib/autoscuole/student-booking-policy-loader";
 import { isPlaceholderEmail } from "@/lib/users/placeholder-email";
 
 export type StudentAvailabilityPayload = {
@@ -159,15 +161,20 @@ export async function getStudentAvailabilityStepMode(
   },
   now: Date = new Date(),
 ): Promise<StudentAvailabilityStepMode> {
-  const [row, licensePathCount] = await Promise.all([
+  const [row, licensePathCount, policies] = await Promise.all([
     prisma.autoscuolaWeeklyAvailability.findFirst({
       where: { companyId: member.companyId, ownerType: "student", ownerId: member.userId },
     }),
     prisma.autoscuolaLicensePath.count({
       where: { companyId: member.companyId, studentId: member.userId },
     }),
+    // REG-837: si chiedono solo a chi prenota liberamente (percorso patente
+    // attivo + cascata gruppo autonomo → autoscuola).
+    loadStudentBookingPolicies(member.companyId, [member.userId]),
   ]);
+  const policy = policies.get(member.userId);
   return studentAvailabilityStepMode({
+    canBookFreely: policy ? studentBooksFreely(policy) : true,
     hasAvailability: weeklyRowHasRanges(row),
     studentPhase: member.studentPhase,
     activeLicensePathId: member.activeLicensePathId,

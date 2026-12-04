@@ -7,7 +7,12 @@ import { buildSignupInstructor } from "@/lib/autoscuole/signup-instructor";
 import { resolveSignupInviteCode } from "@/lib/autoscuole/signup-invite";
 import { isEntryClosedByMaintenance, MAINTENANCE_PUBLIC_MESSAGE } from "@/lib/maintenance";
 import { getSignedAssetUrl } from "@/lib/storage/r2";
-import { preLoginAvailability, signupStartsInDrivingPhase } from "@/lib/autoscuole/signup-flow";
+import {
+  preLoginAvailability,
+  signupAvailabilityDue,
+  signupStartsInDrivingPhase,
+} from "@/lib/autoscuole/signup-flow";
+import { parseInstructorSettings } from "@/lib/autoscuole/instructor-clusters";
 import { studentMinRangeMinutesFromLimits } from "@/lib/autoscuole/student-availability-store";
 
 /**
@@ -78,7 +83,14 @@ export async function POST(request: Request) {
     invite.assignedInstructorId
       ? prisma.autoscuolaInstructor.findUnique({
           where: { id: invite.assignedInstructorId },
-          select: { name: true, color: true, user: { select: { image: true, imageAvatar: true } } },
+          select: {
+            name: true,
+            color: true,
+            autonomousMode: true,
+            status: true,
+            settings: true,
+            user: { select: { image: true, imageAvatar: true } },
+          },
         })
       : null,
     invite.locationId
@@ -96,6 +108,14 @@ export async function POST(request: Request) {
   const instructorCard = await buildSignupInstructor(instructor, getSignedAssetUrl);
 
   const limits = (service.limits ?? null) as Record<string, unknown> | null;
+  // REG-837: le disponibilità si chiedono solo a chi prenoterà liberamente
+  // dall'app (per patente; il gruppo dell'istruttore del codice vince).
+  const availabilityDue = signupAvailabilityDue(
+    limits,
+    instructor && instructor.status !== "inactive" && instructor.autonomousMode
+      ? parseInstructorSettings(instructor.settings)
+      : null,
+  );
   return NextResponse.json({
     success: true,
     data: {
@@ -108,10 +128,17 @@ export async function POST(request: Request) {
       asksLicensePath: limits?.licensePathMode !== "fixed_default",
       // REG-819: lo step Disponibilità del percorso unico, prima che esista
       // l'account: fasce, regole e se è obbligatorio (si parte dalle guide).
-      availability: preLoginAvailability(
-        signupStartsInDrivingPhase(limits),
-        studentMinRangeMinutesFromLimits(limits),
-      ),
+      // REG-837: `due: false` = il passo si salta; `dueByLicense` vale dopo
+      // la scelta della patente. Le app precedenti ignorano i due campi e, non
+      // essendo più `required`, mostrano il passo rimandabile.
+      availability: {
+        ...preLoginAvailability(
+          signupStartsInDrivingPhase(limits) && availabilityDue.due,
+          studentMinRangeMinutesFromLimits(limits),
+        ),
+        due: availabilityDue.due,
+        dueByLicense: availabilityDue.byLicense,
+      },
     },
   });
 }
