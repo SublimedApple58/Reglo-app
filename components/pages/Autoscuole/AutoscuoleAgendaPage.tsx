@@ -5918,6 +5918,10 @@ export function AutoscuoleAgendaPage({
                       const isGroupLessonDay = item.type === "group_lesson";
                       const isCompact = height <= 56;
                       const isTinyDay = height < AGENDA_TINY_BLOCK_PX;
+                      // REG-764: sotto i 36 px entra solo il nome; fino a 44 px nome e
+                      // orario con margine ridotto.
+                      const nameOnlyDay = height < 36;
+                      const tightPadDay = height < 44;
                       const licenseTag = licenseTagFor(item);
                       // In vista "colonne per Veicolo" il mezzo è già l'intestazione.
                       const vehicleLabelDay = showVehicleOnBlocks && !columnsByVehicle ? agendaVehicleLabel(item) : null;
@@ -5933,7 +5937,14 @@ export function AutoscuoleAgendaPage({
                       // prima di headerPxDay: la riga "con ..." mangia spazio alle note.
                       const sharedWithDay = sharedWithNames(item, columnsByVehicle ? null : instr.id);
                       const headerPxDay = 18 + 15 + (!isCompact && (licenseTag || vehicleLabelDay) ? 14 : 0) + (motoTypeLabelDay ? 18 : 0) + (sharedWithDay.length ? 14 : 0) + 22;
-                      const noteFillLinesDay = hasNotesDay ? Math.max(1, Math.floor((height - headerPxDay) / 14)) : 0;
+                      // Blocco compatto: la nota entra solo se c'è posto per una riga
+                      // intera, altrimenti schiaccia l'orario (resta al passaggio del mouse).
+                      const compactHeaderPxDay = (tightPadDay ? 8 : 12) + 13 + 2 + 14 + (motoTypeLabelDay ? 20 : 0) + (sharedWithDay.length ? 17 : 0) + 2;
+                      const noteFillLinesDay = !hasNotesDay
+                        ? 0
+                        : isCompact
+                          ? Math.max(0, Math.floor((height - compactHeaderPxDay) / 14))
+                          : Math.max(1, Math.floor((height - headerPxDay) / 14));
                       const isPendingAction = pendingEventActionId === item.id;
                       const glTintDay = groupLessonTint(item);
                       // Guide normali: colore da criterio (durata/patente) + overrides
@@ -5963,7 +5974,7 @@ export function AutoscuoleAgendaPage({
                               type="button"
                               className={cn(
                                 "agenda-card group absolute left-1 right-1 z-10 box-border flex flex-col rounded-[10px] text-left text-[11px] transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:z-30",
-                                isTinyDay ? "px-1.5 py-0" : isCompact ? "p-1.5" : "p-2",
+                                isTinyDay ? "px-1.5 py-0" : tightPadDay ? "px-1.5 py-1" : isCompact ? "p-1.5" : "p-2",
                                 isPendingAction ? "pointer-events-none opacity-75" : "",
                                 dayCardClass,
                               )}
@@ -5982,7 +5993,7 @@ export function AutoscuoleAgendaPage({
                                 if (hasNotesDay) setHoveredNoteId((c) => (c === item.id ? null : c));
                               }}
                             >
-                              <div className={cn("flex h-full flex-col overflow-hidden", isCompact ? "gap-0.5" : "gap-1", isTinyDay ? "justify-center [&>*:not(:first-child)]:hidden" : "")}>
+                              <div className={cn("flex h-full flex-col overflow-hidden", isCompact ? "gap-0.5" : "gap-1", nameOnlyDay ? "justify-center [&>*:not(:first-child)]:hidden" : "")}>
                               {isPendingAction ? (
                                 <>
                                   <div className="flex items-center justify-between gap-2">
@@ -5999,7 +6010,7 @@ export function AutoscuoleAgendaPage({
                                   <div className={cn("min-w-0 shrink-0 truncate whitespace-nowrap font-semibold leading-tight", isExamDay ? "text-violet-800" : isGroupLessonDay ? glTintDay.name : "text-foreground", isCompact ? "text-[10px]" : "text-[11px]")}>
                                     {isExamDay && !isCompact ? "🎓 " : ""}{formatStudentName(item.student, studentNameOrder)}
                                   </div>
-                                  <div className={cn("truncate whitespace-nowrap text-[11px]", isExamDay ? "text-violet-600" : isGroupLessonDay ? glTintDay.time : "text-muted-foreground")}>
+                                  <div className={cn("truncate whitespace-nowrap text-[11px]", isCompact ? "shrink-0 leading-tight" : "", isExamDay ? "text-violet-600" : isGroupLessonDay ? glTintDay.time : "text-muted-foreground")}>
                                     {isExamDay ? "Esame · " : isGroupLessonDay ? `${glTintDay.label} · ` : ""}
                                     {isRoadLesson(item) ? "Road · " : ""}
                                     {formatTimeRange(start, end)}
@@ -6036,7 +6047,7 @@ export function AutoscuoleAgendaPage({
                                       <span className="truncate">{motoTypeLabelDay}</span>
                                     </span>
                                   ) : null}
-                                  {hasNotesDay ? (
+                                  {hasNotesDay && noteFillLinesDay > 0 ? (
                                     <div className="whitespace-pre-wrap break-words text-[10px] font-medium leading-snug text-foreground/65 line-clamp-[var(--nl)]" style={{ ["--nl"]: noteFillLinesDay } as React.CSSProperties}>{noteTextDay}</div>
                                   ) : null}
                                 </>
