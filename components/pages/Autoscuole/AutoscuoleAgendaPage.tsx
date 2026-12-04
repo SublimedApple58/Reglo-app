@@ -3882,6 +3882,16 @@ export function AutoscuoleAgendaPage({
   // In fullscreen sopra la griglia resta solo la toolbar (niente header app né
   // titolo), quindi recuperiamo lo spazio verticale liberato.
   const agendaGridHeight = isAgendaFullscreen ? "calc(100vh - 132px)" : "calc(100vh - 240px)";
+  // REG-764: con le righe basse l'ora corrente (rossa, sotto la sua linea) finiva
+  // sopra l'etichetta dell'ora successiva: quando si toccano, l'ora piena cede.
+  const hourUnderNowLabel = (hour: number, nowShown: boolean) => {
+    if (!nowShown) return false;
+    const n = new Date(nowTick);
+    const nowMins = n.getHours() * 60 + n.getMinutes() - DAY_START_HOUR * 60;
+    if (nowMins < 0 || nowMins > totalMinutes) return false;
+    const gap = ((hour - DAY_START_HOUR) * 60 - nowMins) * PIXELS_PER_MINUTE;
+    return gap > -6 && gap < 15;
+  };
   const hourMarks = Array.from(
     { length: DAY_END_HOUR - DAY_START_HOUR + 1 },
     (_, index) => DAY_START_HOUR + index,
@@ -5205,7 +5215,7 @@ export function AutoscuoleAgendaPage({
                 <div className="sticky left-0 z-40 border-r border-[#eeeeee] bg-[#fafafa]" style={{ height: calendarHeight }}>
                   {hourMarks.map((hour) => (
                     <div key={hour} className="absolute left-0 right-0 flex items-start" style={{ top: (hour - DAY_START_HOUR) * 60 * PIXELS_PER_MINUTE }}>
-                      <span className="w-full pr-2 text-right text-[11px] font-semibold leading-none text-[#525252]">{`${pad(hour)}:00`}</span>
+                      <span className={cn("w-full pr-2 text-right text-[11px] font-semibold leading-none text-[#525252]", hourUnderNowLabel(hour, true) && "invisible")}>{`${pad(hour)}:00`}</span>
                     </div>
                   ))}
                   {/* Now label */}
@@ -5330,7 +5340,9 @@ export function AutoscuoleAgendaPage({
                           // Righe di nota che entrano nello spazio residuo del blocco
                           // (multi-riga fino a riempire; "…" solo su ciò che non ci sta).
                           const headerPxInstr = 14 + 11 + (!isCompact && licenseTag ? 12 : 0) + (!isCompact && vehicleLabelInstr ? 11 : 0) + (motoTypeLabelInstr ? 20 : 0) + 6;
-                          const noteFillLinesInstr = hasNotesInstr ? Math.max(1, Math.floor((height - headerPxInstr) / 10)) : 0;
+                          // REG-764: se non entra nemmeno una riga la nota non si mostra (resta
+                          // al passaggio del mouse): prima schiacciava la riga dell'orario.
+                          const noteFillLinesInstr = hasNotesInstr ? Math.max(0, Math.floor((height - headerPxInstr) / 10)) : 0;
                           const isPendingAction = pendingEventActionId === item.id;
                           const glTintInstr = groupLessonTint(item);
                           // Guide normali: colore da criterio (durata/patente) + overrides
@@ -5379,11 +5391,11 @@ export function AutoscuoleAgendaPage({
                                         {consortiumStatusLabel(item.status, statusMeta)}
                                       </div>
                                     ) : null}
-                                    <div data-agenda-name className={cn("flex min-w-0 items-center gap-0.5 font-bold text-[10px]", isExamInstr ? "text-violet-800" : isGroupLessonInstr ? glTintInstr.name : "")}>
+                                    <div data-agenda-name className={cn("flex min-w-0 shrink-0 items-center gap-0.5 font-bold text-[10px]", isExamInstr ? "text-violet-800" : isGroupLessonInstr ? glTintInstr.name : "")}>
                                       {sharedWithInstr.length ? <Link2 className="size-2.5 shrink-0" strokeWidth={2.6} aria-hidden /> : null}
                                       <span className="truncate">{isExamInstr ? "🎓 " : ""}{isGroupLessonInstr ? item.student.firstName : formatStudentNameShort(item.student, studentNameOrder)}</span>
                                     </div>
-                                    <div className={cn("text-[8px] truncate", isExamInstr ? "text-violet-600" : isGroupLessonInstr ? glTintInstr.time : "text-muted-foreground")}>{isExamInstr ? "Esame · " : isGroupLessonInstr ? `${glTintInstr.label} · ` : ""}{isRoadLesson(item) ? "Road · " : ""}{formatTimeRange(start, end)}{isCompact && licenseTag ? ` · ${licenseTag}` : ""}{isCompact && vehicleLabelInstr ? ` · ${vehicleLabelInstr}` : ""}</div>
+                                    <div className={cn("shrink-0 text-[8px] truncate", isExamInstr ? "text-violet-600" : isGroupLessonInstr ? glTintInstr.time : "text-muted-foreground")}>{isExamInstr ? "Esame · " : isGroupLessonInstr ? `${glTintInstr.label} · ` : ""}{isRoadLesson(item) ? "Road · " : ""}{formatTimeRange(start, end)}{isCompact && licenseTag ? ` · ${licenseTag}` : ""}{isCompact && vehicleLabelInstr ? ` · ${vehicleLabelInstr}` : ""}</div>
                                     {!isCompact && licenseTag ? (
                                       <div className={cn("text-[9px] font-semibold truncate", isExamInstr ? "text-violet-700" : "text-foreground/70")}>Patente {licenseTag}</div>
                                     ) : null}
@@ -5396,7 +5408,7 @@ export function AutoscuoleAgendaPage({
                                         <span className="truncate">{motoTypeLabelInstr}</span>
                                       </span>
                                     ) : null}
-                                    {hasNotesInstr ? (
+                                    {hasNotesInstr && noteFillLinesInstr > 0 ? (
                                       <div className="mt-0.5 whitespace-pre-wrap break-words text-[8px] font-medium leading-snug text-foreground/60 line-clamp-[var(--nl)]" style={{ ["--nl"]: noteFillLinesInstr } as React.CSSProperties}>{noteTextInstr}</div>
                                     ) : null}
                                   </div>
@@ -5791,7 +5803,7 @@ export function AutoscuoleAgendaPage({
                   className="absolute left-0 right-0 flex items-start"
                   style={{ top: (hour - DAY_START_HOUR) * 60 * PIXELS_PER_MINUTE }}
                 >
-                  <span className="w-full pr-2 text-right text-[11px] font-semibold leading-none text-[#525252]">
+                  <span className={cn("w-full pr-2 text-right text-[11px] font-semibold leading-none text-[#525252]", hourUnderNowLabel(hour, visibleDays.some((d) => d.getTime() === todayNormalized.getTime())) && "invisible")}>
                     {`${pad(hour)}:00`}
                   </span>
                 </div>
@@ -5906,6 +5918,10 @@ export function AutoscuoleAgendaPage({
                       const isGroupLessonDay = item.type === "group_lesson";
                       const isCompact = height <= 56;
                       const isTinyDay = height < AGENDA_TINY_BLOCK_PX;
+                      // REG-764: sotto i 36 px entra solo il nome; fino a 44 px nome e
+                      // orario con margine ridotto.
+                      const nameOnlyDay = height < 36;
+                      const tightPadDay = height < 44;
                       const licenseTag = licenseTagFor(item);
                       // In vista "colonne per Veicolo" il mezzo è già l'intestazione.
                       const vehicleLabelDay = showVehicleOnBlocks && !columnsByVehicle ? agendaVehicleLabel(item) : null;
@@ -5921,7 +5937,14 @@ export function AutoscuoleAgendaPage({
                       // prima di headerPxDay: la riga "con ..." mangia spazio alle note.
                       const sharedWithDay = sharedWithNames(item, columnsByVehicle ? null : instr.id);
                       const headerPxDay = 18 + 15 + (!isCompact && (licenseTag || vehicleLabelDay) ? 14 : 0) + (motoTypeLabelDay ? 18 : 0) + (sharedWithDay.length ? 14 : 0) + 22;
-                      const noteFillLinesDay = hasNotesDay ? Math.max(1, Math.floor((height - headerPxDay) / 14)) : 0;
+                      // Blocco compatto: la nota entra solo se c'è posto per una riga
+                      // intera, altrimenti schiaccia l'orario (resta al passaggio del mouse).
+                      const compactHeaderPxDay = (tightPadDay ? 8 : 12) + 13 + 2 + 14 + (motoTypeLabelDay ? 20 : 0) + (sharedWithDay.length ? 17 : 0) + 2;
+                      const noteFillLinesDay = !hasNotesDay
+                        ? 0
+                        : isCompact
+                          ? Math.max(0, Math.floor((height - compactHeaderPxDay) / 14))
+                          : Math.max(1, Math.floor((height - headerPxDay) / 14));
                       const isPendingAction = pendingEventActionId === item.id;
                       const glTintDay = groupLessonTint(item);
                       // Guide normali: colore da criterio (durata/patente) + overrides
@@ -5951,7 +5974,7 @@ export function AutoscuoleAgendaPage({
                               type="button"
                               className={cn(
                                 "agenda-card group absolute left-1 right-1 z-10 box-border flex flex-col rounded-[10px] text-left text-[11px] transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:z-30",
-                                isTinyDay ? "px-1.5 py-0" : isCompact ? "p-1.5" : "p-2",
+                                isTinyDay ? "px-1.5 py-0" : tightPadDay ? "px-1.5 py-1" : isCompact ? "p-1.5" : "p-2",
                                 isPendingAction ? "pointer-events-none opacity-75" : "",
                                 dayCardClass,
                               )}
@@ -5970,7 +5993,7 @@ export function AutoscuoleAgendaPage({
                                 if (hasNotesDay) setHoveredNoteId((c) => (c === item.id ? null : c));
                               }}
                             >
-                              <div className={cn("flex h-full flex-col overflow-hidden", isCompact ? "gap-0.5" : "gap-1", isTinyDay ? "justify-center [&>*:not(:first-child)]:hidden" : "")}>
+                              <div className={cn("flex h-full flex-col overflow-hidden", isCompact ? "gap-0.5" : "gap-1", nameOnlyDay ? "justify-center [&>*:not(:first-child)]:hidden" : "")}>
                               {isPendingAction ? (
                                 <>
                                   <div className="flex items-center justify-between gap-2">
@@ -5981,18 +6004,14 @@ export function AutoscuoleAgendaPage({
                                 </>
                               ) : (
                                 <>
-                                  <div className="flex items-center justify-between gap-2">
-                                    <div className={cn("min-w-0 truncate whitespace-nowrap font-semibold leading-tight", isExamDay ? "text-violet-800" : isGroupLessonDay ? glTintDay.name : "text-foreground", isCompact ? "text-[10px]" : "text-[11px]")}>
-                                      {isExamDay && !isCompact ? "🎓 " : ""}{formatStudentName(item.student, studentNameOrder)}
-                                    </div>
-                                    <Badge
-                                      variant="secondary"
-                                      className={cn("shrink-0 font-medium", isExamDay ? "border-violet-200 bg-violet-200/60 text-violet-700" : isGroupLessonDay ? glTintDay.badge : "border-border bg-white text-foreground/80", isCompact ? "px-1.5 py-0 text-[9px]" : "px-2 py-0.5 text-[10px]", isTinyDay ? "leading-none" : "")}
-                                    >
-                                      {isExamDay ? "Esame" : isGroupLessonDay ? glTintDay.label : statusMeta.shortLabel}
-                                    </Badge>
+                                  {/* REG-765: niente badge di stato nel blocco, il nome prende
+                                      tutta la riga. Esame e gruppo restano detti sulla riga
+                                      dell'orario, come nella vista settimana. */}
+                                  <div className={cn("min-w-0 shrink-0 truncate whitespace-nowrap font-semibold leading-tight", isExamDay ? "text-violet-800" : isGroupLessonDay ? glTintDay.name : "text-foreground", isCompact ? "text-[10px]" : "text-[11px]")}>
+                                    {isExamDay && !isCompact ? "🎓 " : ""}{formatStudentName(item.student, studentNameOrder)}
                                   </div>
-                                  <div className={cn("truncate whitespace-nowrap text-[11px]", isExamDay ? "text-violet-600" : isGroupLessonDay ? glTintDay.time : "text-muted-foreground")}>
+                                  <div className={cn("truncate whitespace-nowrap text-[11px]", isCompact ? "shrink-0 leading-tight" : "", isExamDay ? "text-violet-600" : isGroupLessonDay ? glTintDay.time : "text-muted-foreground")}>
+                                    {isExamDay ? "Esame · " : isGroupLessonDay ? `${glTintDay.label} · ` : ""}
                                     {isRoadLesson(item) ? "Road · " : ""}
                                     {formatTimeRange(start, end)}
                                     {!isCompact ? ` · ${Math.round(diffMinutes(end, start))}m` : ""}
@@ -6028,7 +6047,7 @@ export function AutoscuoleAgendaPage({
                                       <span className="truncate">{motoTypeLabelDay}</span>
                                     </span>
                                   ) : null}
-                                  {hasNotesDay ? (
+                                  {hasNotesDay && noteFillLinesDay > 0 ? (
                                     <div className="whitespace-pre-wrap break-words text-[10px] font-medium leading-snug text-foreground/65 line-clamp-[var(--nl)]" style={{ ["--nl"]: noteFillLinesDay } as React.CSSProperties}>{noteTextDay}</div>
                                   ) : null}
                                 </>
@@ -6163,7 +6182,7 @@ export function AutoscuoleAgendaPage({
                               setExamPanelStudentSearch("");
                             }}
                           >
-                            <div className="p-2">
+                            <div className={height < 36 ? "px-2 py-0.5" : "p-2"}>
                               <div className="flex items-center gap-1 text-[11px] font-bold text-violet-700">
                                 <GraduationCap className="size-3 shrink-0" /> Esame
                               </div>
