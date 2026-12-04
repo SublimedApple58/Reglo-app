@@ -189,6 +189,15 @@ export const buildStudentBookingPolicy = (input: {
 };
 
 /**
+ * REG-837 — l'allievo prenota liberamente dall'app? Solo la modalità «open»:
+ * né «disattiva» né «solo eccezioni» (ultimo minuto compreso). Blocco e fase
+ * (`hold`) non contano: sono stati dell'allievo, non la scelta dell'autoscuola.
+ * È il criterio con cui si chiedono le disponibilità.
+ */
+export const studentBooksFreely = (policy: Pick<StudentBookingPolicy, "mode">): boolean =>
+  policy.mode === "open";
+
+/**
  * Può usare questo canale? Unica regola per destinatari delle notifiche e per
  * l'accettazione. Il blocco e la fase fermano tutto; gli scambi ignorano la
  * modalità (li governa `swapEnabled`, controllato a parte).

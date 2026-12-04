@@ -11,7 +11,21 @@ import {
   STUDENT_RANGE_RULES,
 } from "@/lib/autoscuole/student-availability";
 import { decideSignupPhase } from "@/lib/autoscuole/signup-start-phase";
-import { STUDENT_LICENSE_CATEGORIES, TRANSMISSIONS } from "@/lib/autoscuole/license";
+import {
+  licensePathBucket,
+  STUDENT_LICENSE_CATEGORIES,
+  TRANSMISSIONS,
+} from "@/lib/autoscuole/license";
+import { resolveAppBookingActorsForBucket } from "@/lib/autoscuole/booking-governance";
+import {
+  buildCompanyBookingDefaults,
+  type InstructorSettings,
+} from "@/lib/autoscuole/instructor-clusters";
+import {
+  buildStudentBookingPolicy,
+  resolveStudentBookingExceptionsForBucket,
+  studentBooksFreely,
+} from "@/lib/autoscuole/student-booking-policy";
 
 type LimitsLike = Record<string, unknown> | null | undefined;
 
@@ -42,6 +56,54 @@ export const preLoginAvailability = (required: boolean, minDurationMinutes: numb
  */
 export const signupStartsInDrivingPhase = (limits: LimitsLike): boolean =>
   decideSignupPhase(limits, 0).studentPhase === "PRATICA";
+
+/**
+ * REG-837 — a chi si registra le disponibilità vanno chieste? Solo se col suo
+ * percorso patente prenoterà liberamente dall'app (stessa regola e stessa
+ * cascata gruppo autonomo → autoscuola di `studentBookingPolicyForMember`).
+ *
+ * `cluster` = impostazioni del gruppo dell'istruttore del codice (null se il
+ * codice è dell'autoscuola o di un luogo, o l'istruttore non è autonomo).
+ *
+ * - `byLicense`: la risposta per ogni patente che l'allievo può scegliere
+ *   (l'app la legge dopo il passo «patente», senza conoscere i percorsi);
+ * - `due`: con la patente fissa (REG-424) vale quella dell'autoscuola; con la
+ *   scelta libera è vero se almeno una patente le chiede (prima della scelta).
+ */
+export const signupAvailabilityDue = (
+  limits: LimitsLike,
+  cluster: InstructorSettings | null = null,
+): { due: boolean; byLicense: Record<string, boolean> } => {
+  const defaults = buildCompanyBookingDefaults((limits ?? {}) as Record<string, unknown>);
+  const dueFor = (licenseCategory: string | null): boolean => {
+    const bucket = licensePathBucket(licenseCategory);
+    return studentBooksFreely(
+      buildStudentBookingPolicy({
+        appBookingActors: resolveAppBookingActorsForBucket({
+          bucket,
+          clusterDefault: cluster?.appBookingActors,
+          clusterByPath: cluster?.appBookingActorsByPath,
+          companyDefault: defaults.appBookingActors,
+          companyByPath: defaults.appBookingActorsByPath,
+        }),
+        exceptions: resolveStudentBookingExceptionsForBucket({
+          bucket,
+          clusterDefault: cluster?.studentBookingExceptions,
+          clusterByPath: cluster?.studentBookingExceptionsByPath,
+          companyDefault: defaults.studentBookingExceptions,
+          companyByPath: defaults.studentBookingExceptionsByPath,
+        }),
+      }),
+    );
+  };
+  const byLicense: Record<string, boolean> = {};
+  for (const category of STUDENT_LICENSE_CATEGORIES) byLicense[category] = dueFor(category);
+  const due =
+    limits?.licensePathMode === "fixed_default"
+      ? dueFor(typeof limits.defaultLicenseCategory === "string" ? limits.defaultLicenseCategory : "B")
+      : Object.values(byLicense).some(Boolean);
+  return { due, byLicense };
+};
 
 /**
  * Patente e cambio mandati con la registrazione: valgono solo se l'autoscuola

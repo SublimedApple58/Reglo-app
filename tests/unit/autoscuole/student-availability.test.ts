@@ -134,6 +134,19 @@ describe("modo dello step Disponibilità", () => {
   it("patentato: mai", () => {
     expect(studentAvailabilityStepMode({ ...base, studentPhase: "PATENTATO" })).toBe("none");
   });
+  it("REG-837 — chi non prenota liberamente dall'app non le deve indicare, in nessuna fase", () => {
+    expect(studentAvailabilityStepMode({ ...base, canBookFreely: false })).toBe("none");
+    expect(studentAvailabilityStepMode({ ...base, studentPhase: "TEORIA", canBookFreely: false })).toBe("none");
+    expect(studentAvailabilityStepMode({ ...base, studentPhase: "AWAITING", canBookFreely: false })).toBe("none");
+  });
+  it("REG-837 — chi prenota liberamente: come prima; il passo ricompare quando il percorso lo permette", () => {
+    expect(studentAvailabilityStepMode({ ...base, canBookFreely: true })).toBe("required");
+    expect(studentAvailabilityStepMode({ ...base, studentPhase: "TEORIA", canBookFreely: true })).toBe("optional");
+    // Un rinvio preso quando non poteva prenotare non lo esonera in fase guide.
+    expect(
+      studentAvailabilityStepMode({ ...base, canBookFreely: true, snoozedUntil: snoozeUntilFrom(now) }),
+    ).toBe("required");
+  });
 });
 
 describe("REG-813 — orari precisi", () => {
