@@ -19,6 +19,8 @@ import {
 import { LoadingDots } from "@/components/ui/loading-dots";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { hhmm, SymbolTile } from "./road-ui";
+import { roadEditSignature } from "./RoadMarkerAdd";
+import { RoadColleagueCancelled, type RoadColleagueWrite } from "./road-colleague";
 
 type Busy = null | "sentiment" | "kind" | "note" | "extent" | "remove";
 
@@ -29,6 +31,10 @@ type Busy = null | "sentiment" | "kind" | "note" | "extent" | "remove";
  * «Elimina». Ogni modifica si salva subito; la pagina ricarica il dettaglio
  * con `onChanged`. Titolare e istruttore della guida, senza limite di tempo
  * (il server rifiuta gli altri con un messaggio).
+ *
+ * REG-834: ogni scrittura passa da `write` (avviso «Guida di <nome>» sulle
+ * guide dei colleghi) e sopra i comandi c'è la firma «Modificata da / Aggiunta
+ * da Nome · data», come nell'app.
  */
 export function RoadMarkerEditor({
   sessionId,
@@ -38,6 +44,7 @@ export function RoadMarkerEditor({
   onMove,
   onClose,
   onChanged,
+  write,
 }: {
   sessionId: string;
   marker: RoadMarker;
@@ -46,6 +53,7 @@ export function RoadMarkerEditor({
   onMove: () => void;
   onClose: () => void;
   onChanged: () => Promise<void> | void;
+  write: RoadColleagueWrite;
 }) {
   const toast = useFeedbackToast();
   const [busy, setBusy] = React.useState<Busy>(null);
@@ -61,7 +69,9 @@ export function RoadMarkerEditor({
       await onChanged();
       return true;
     } catch (e) {
-      toast.error({ description: e instanceof Error ? e.message : "Segnalazione non modificata." });
+      if (!(e instanceof RoadColleagueCancelled)) {
+        toast.error({ description: e instanceof Error ? e.message : "Segnalazione non modificata." });
+      }
       return false;
     } finally {
       setBusy(null);
@@ -69,7 +79,11 @@ export function RoadMarkerEditor({
   };
 
   const patch = (what: Exclude<Busy, null>, body: Parameters<typeof roadApi.updateMarker>[2]) =>
-    run(what, () => roadApi.updateMarker(sessionId, marker.id, body));
+    run(what, () =>
+      write((confirm) =>
+        roadApi.updateMarker(sessionId, marker.id, { ...body, ...(confirm ? { confirmOtherInstructor: true } : {}) }),
+      ),
+    );
 
   const saveNote = () => {
     const next = note.trim() ? note.trim() : null;
@@ -82,6 +96,7 @@ export function RoadMarkerEditor({
     ...custom.map((c) => ({ value: `${CUSTOM_KIND_PREFIX}${c.id}`, label: c.label })),
   ];
   if (!kinds.some((k) => k.value === marker.kind)) kinds.push({ value: marker.kind, label: marker.label });
+  const signature = roadEditSignature(marker.edited);
 
   return (
     <div className="rounded-[22px] border border-[#ebebeb] p-[18px] er-panel-in" data-testid="road-marker-editor">
@@ -187,6 +202,12 @@ export function RoadMarkerEditor({
         })}
       </div>
 
+      {signature ? (
+        <p className="mt-3.5 text-[13px] text-[#6a6a6a]" data-testid="road-marker-signature">
+          {signature}
+        </p>
+      ) : null}
+
       <div className="mt-3.5 flex items-center justify-between gap-3">
         <button
           type="button"
@@ -221,7 +242,7 @@ export function RoadMarkerEditor({
             <AlertDialogCancel>Annulla</AlertDialogCancel>
             <AlertDialogAction
               onClick={async () => {
-                if (await run("remove", () => roadApi.removeMarker(sessionId, marker.id))) onClose();
+                if (await run("remove", () => write((confirm) => roadApi.removeMarker(sessionId, marker.id, confirm)))) onClose();
               }}
             >
               Elimina

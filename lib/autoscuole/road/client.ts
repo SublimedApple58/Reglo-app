@@ -105,6 +105,8 @@ export type RoadMarker = {
   /** REG-801: nei gruppi, l'allievo della segnalazione. */
   studentId?: string | null;
   recordedAt: string;
+  /** REG-832: firma «Modificata da / Aggiunta da Nome · data» (null = com'è nata in guida). */
+  edited?: { by: string | null; at: string; added: boolean } | null;
 };
 
 /** Punto del percorso: [lat, lng, tMs]. */
@@ -193,6 +195,12 @@ export type RoadDetail = RoadSession & {
   participants?: RoadParticipant[];
   /** REG-801: gruppo auto, i turni alla guida. */
   turns?: RoadTurn[];
+  /**
+   * REG-834: `allowed` = si possono aggiungere segnalazioni (guida singola
+   * finita, non Road Exam); `otherInstructor` = la guida è di un collega,
+   * prima di toccare le segnalazioni serve l'avviso.
+   */
+  edit?: { allowed: boolean; otherInstructor: boolean };
 };
 
 export type RoadStop = { lat: number; lng: number; startMs: number; endMs: number; minutes: number };
@@ -373,6 +381,27 @@ export const roadApi = {
     call<RoadStudentRoad>(`/students/${encodeURIComponent(studentId)}`, signal),
   session: (id: string, signal?: AbortSignal) =>
     call<RoadDetail>(`/sessions/${encodeURIComponent(id)}`, signal),
+  /** REG-834: la via sotto il mirino di «Aggiungi segnalazione». */
+  streetAt: (lat: number, lng: number, signal?: AbortSignal) =>
+    call<{ street: string | null }>(`/street?${query({ lat, lng })}`, signal),
+  /**
+   * REG-834: segnalazione aggiunta a guida finita (`manual`): il punto è quello
+   * del mirino, l'ora la dà il server dal passaggio più vicino sul percorso.
+   */
+  addMarker: (
+    sessionId: string,
+    body: {
+      clientId: string;
+      kind: string;
+      label: string;
+      lat: number;
+      lng: number;
+      street?: string | null;
+      sentiment: "good" | "bad";
+      manual: true;
+      confirmOtherInstructor?: boolean;
+    },
+  ) => call<RoadMarker>(`/sessions/${encodeURIComponent(sessionId)}/markers`, undefined, { method: "POST", body }),
   /** Road novembre R3: modifica di una segnalazione (titolare e istruttore della guida, sempre). */
   updateMarker: (
     sessionId: string,
@@ -384,16 +413,20 @@ export const roadApi = {
       lat?: number;
       lng?: number;
       extentM?: number | null;
+      /** REG-832: conferma dell'avviso «Guida di <nome>» (guida di un collega). */
+      confirmOtherInstructor?: boolean;
     },
   ) =>
     call<RoadMarker>(`/sessions/${encodeURIComponent(sessionId)}/markers/${encodeURIComponent(markerId)}`, undefined, {
       method: "PATCH",
       body,
     }),
-  removeMarker: (sessionId: string, markerId: string) =>
-    call<unknown>(`/sessions/${encodeURIComponent(sessionId)}/markers/${encodeURIComponent(markerId)}`, undefined, {
-      method: "DELETE",
-    }),
+  removeMarker: (sessionId: string, markerId: string, confirmOtherInstructor = false) =>
+    call<unknown>(
+      `/sessions/${encodeURIComponent(sessionId)}/markers/${encodeURIComponent(markerId)}${confirmOtherInstructor ? "?confirmOtherInstructor=1" : ""}`,
+      undefined,
+      { method: "DELETE" },
+    ),
   track: (id: string, afterSeq: number, signal?: AbortSignal) =>
     call<{ lastSeq: number; points: RoadTrackPoint[] }>(
       `/sessions/${encodeURIComponent(id)}/track?afterSeq=${afterSeq}`,

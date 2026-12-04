@@ -13,6 +13,9 @@ import { getServiceLimits } from "@/lib/services";
 import { roadApi, type RoadDetail, type RoadHotspot, type RoadParticipant, type RoadTurn } from "@/lib/autoscuole/road/client";
 import { parseRoadCustomMarkers } from "@/lib/autoscuole/road/catalog";
 import { RoadMarkerEditor } from "./RoadMarkerEditor";
+import { RoadAddButton, RoadAddKindPanel, RoadAddWhere, RoadMarkerAddStyles, type RoadAddPoint } from "./RoadMarkerAdd";
+import { RoadColleagueCancelled, useRoadColleagueConfirm } from "./road-colleague";
+import { ANCHOR_MAX_M, passageNear } from "@/lib/autoscuole/road/marker-extent";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import {
   DropdownMenu,
@@ -134,6 +137,17 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
     setDetail(d);
   }, [sessionId]);
   const editing = detail?.markers.find((m) => m.id === editingId) ?? null;
+
+  // REG-834: «Aggiungi segnalazione» a guida finita. `where` = mirino sulla
+  // mappa, `kind` = punto scelto, si sceglie il tipo nella colonna.
+  const [adding, setAdding] = React.useState<null | { step: "where" } | { step: "kind"; point: RoadAddPoint }>(null);
+  const [aim, setAim] = React.useState<{ lat: number; lng: number; atMs: number | null; street: string | null } | null>(null);
+  const colleague = useRoadColleagueConfirm({
+    sessionId,
+    other: detail?.edit?.otherInstructor === true,
+    instructorName: detail?.lesson.instructor?.name,
+  });
+  const writeMarker = colleague.write;
 
   // ── REG-801: guida di gruppo. Selettore «Tutti · Luca · Marta»: con un allievo
   // scelto si vedono solo i suoi tratti (pieni sopra l'uscita in chiaro), le sue
@@ -298,9 +312,16 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
     const onClick = async (e: { lngLat: { lat: number; lng: number } }) => {
       setMoving(false);
       try {
-        await roadApi.updateMarker(sessionId, editing.id, { lat: e.lngLat.lat, lng: e.lngLat.lng });
+        await writeMarker((confirm) =>
+          roadApi.updateMarker(sessionId, editing.id, {
+            lat: e.lngLat.lat,
+            lng: e.lngLat.lng,
+            ...(confirm ? { confirmOtherInstructor: true } : {}),
+          }),
+        );
         await reloadDetail();
       } catch (err) {
+        if (err instanceof RoadColleagueCancelled) return;
         feedback.error({ description: err instanceof Error ? err.message : "Segnalazione non spostata." });
       }
     };
@@ -312,7 +333,84 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
       canvas.style.cursor = "";
       window.removeEventListener("keydown", onKey);
     };
-  }, [handle, moving, editing, sessionId, reloadDetail, feedback]);
+  }, [handle, moving, editing, sessionId, reloadDetail, feedback, writeMarker]);
+
+  // ── REG-834: il mirino. Si muove la mappa: al centro l'ora del passaggio più
+  // vicino sul percorso (la stessa che userà il server) e la via.
+  const whereStep = adding?.step === "where";
+  React.useEffect(() => {
+    if (!handle || !detail || !whereStep) return;
+    const { map } = handle;
+    const track = detail.track;
+    let seq = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let abort: AbortController | null = null;
+    const read = () => {
+      const c = map.getCenter();
+      const near = passageNear(track, c.lat, c.lng);
+      const on = near != null && near.off <= ANCHOR_MAX_M;
+      const mine = ++seq;
+      setAim((prev) => ({ lat: c.lat, lng: c.lng, atMs: on ? near!.ms : null, street: on ? prev?.street ?? null : null }));
+      clearTimeout(timer);
+      abort?.abort();
+      if (!on) return;
+      timer = setTimeout(() => {
+        abort = new AbortController();
+        roadApi
+          .streetAt(c.lat, c.lng, abort.signal)
+          .then((r) => mine === seq && setAim((prev) => (prev ? { ...prev, street: r.street } : prev)))
+          .catch(() => undefined);
+      }, 250);
+    };
+    // Si parte dal punto del percorso più vicino a quello che si sta guardando.
+    const c = map.getCenter();
+    let best = track[Math.floor(track.length / 2)];
+    let bestD = Infinity;
+    for (const p of track) {
+      const d = (p[0] - c.lat) ** 2 + (p[1] - c.lng) ** 2;
+      if (d < bestD) {
+        bestD = d;
+        best = p;
+      }
+    }
+    if (best) {
+      map.easeTo({ center: [best[1], best[0]], zoom: Math.max(map.getZoom(), 16), duration: 260, essential: true });
+    }
+    read();
+    map.on("moveend", read);
+    const onKey = (ev: KeyboardEvent) => ev.key === "Escape" && setAdding(null);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      map.off("moveend", read);
+      window.removeEventListener("keydown", onKey);
+      clearTimeout(timer);
+      abort?.abort();
+      setAim(null);
+    };
+    // Il mirino parte una volta per aggiunta: un nuovo `detail` non lo sposta.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [handle, whereStep]);
+
+  // Passo «cosa»: sulla mappa resta il punto scelto.
+  const addPoint = adding?.step === "kind" ? adding.point : null;
+  React.useEffect(() => {
+    if (!handle || !addPoint) return;
+    const pin = addHtmlMarker(handle, toLngLat(addPoint), htmlElement(`<div><div class="road-add-pin"></div></div>`));
+    return () => {
+      pin.remove();
+    };
+  }, [handle, addPoint]);
+
+  const startAdd = () =>
+    colleague.guard(() => {
+      setMoving(false);
+      setEditingId(null);
+      setAdding({ step: "where" });
+    });
+  const placeHere = () => {
+    if (!aim || aim.atMs == null) return;
+    setAdding({ step: "kind", point: { lat: aim.lat, lng: aim.lng, street: aim.street, atMs: aim.atMs } });
+  };
 
   // ── «Usa come percorso d'esame» (REG-645): due maniglie scorrono sul tracciato ──
   const trimming = trim != null;
@@ -434,6 +532,8 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
   return (
     <div className="w-full lg:-mt-2.5" data-testid="road-detail">
       <RoadMarkerStyles />
+      <RoadMarkerAddStyles />
+      {colleague.dialog}
       <style>{`
 .road-trim-h{width:0;height:0;cursor:grab}
 .road-trim-h b{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid #111;box-shadow:0 2px 8px rgba(0,0,0,.28);transition:transform 200ms ${EASE}}
@@ -602,6 +702,14 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
               </button>
             </div>
           ) : null}
+          {whereStep && handle ? (
+            <RoadAddWhere
+              street={aim?.street ?? null}
+              atMs={aim?.atMs ?? null}
+              onCancel={() => setAdding(null)}
+              onPlace={placeHere}
+            />
+          ) : null}
           {handle ? (
             <div className={trimming ? "max-sm:hidden" : undefined}>
               <ZoomControls onIn={() => handle.map.zoomIn()} onOut={() => handle.map.zoomOut()} />
@@ -734,7 +842,12 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
                     aria-expanded={editingId === m.id}
                     onClick={() => {
                       setMoving(false);
-                      setEditingId((cur) => (cur === m.id ? null : m.id));
+                      if (editingId === m.id) return setEditingId(null);
+                      // REG-834: la guida di un collega chiede conferma prima di aprire la modifica.
+                      colleague.guard(() => {
+                        setAdding(null);
+                        setEditingId(m.id);
+                      });
                     }}
                     className={cn(
                       "grid size-[30px] cursor-pointer place-items-center rounded-full text-[#6a6a6a] transition-colors duration-200 hover:bg-[#f2f2f2] hover:text-[#111111]",
@@ -747,7 +860,25 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
                 </div>
               ))}
             </div>
+            {detail?.edit?.allowed ? <RoadAddButton disabled={adding != null} onClick={startAdd} /> : null}
           </div>
+
+          {adding?.step === "kind" && detail ? (
+            <RoadAddKindPanel
+              key={`${adding.point.lat},${adding.point.lng}`}
+              sessionId={detail.id}
+              point={adding.point}
+              custom={customMarkers}
+              write={colleague.write}
+              onClose={() => setAdding(null)}
+              onAdded={async (marker) => {
+                await reloadDetail();
+                setAdding(null);
+                // La segnalazione nuova si apre: nota e tratto si mettono da qui.
+                setEditingId(marker.id);
+              }}
+            />
+          ) : null}
 
           {editing && detail ? (
             <RoadMarkerEditor
@@ -762,6 +893,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
                 setEditingId(null);
               }}
               onChanged={reloadDetail}
+              write={colleague.write}
             />
           ) : null}
 

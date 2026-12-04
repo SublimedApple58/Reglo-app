@@ -1,4 +1,4 @@
-import { passageTimeMs } from "@/lib/autoscuole/road/marker-extent";
+import { ANCHOR_MAX_M, passageNear, passageTimeMs } from "@/lib/autoscuole/road/marker-extent";
 
 // Strada dritta verso est: un punto ogni ~10 m, uno al secondo.
 const LAT = 42.66;
@@ -29,5 +29,25 @@ describe("REG-832 — ora di una segnalazione aggiunta a guida finita", () => {
     expect(passageTimeMs([[LAT, 13.7]], LAT, 13.7)).toBeNull();
     expect(passageTimeMs([[LAT, 13.7], [LAT, 13.701]], LAT, 13.7)).toBeNull();
     expect(passageTimeMs([], LAT, 13.7)).toBeNull();
+  });
+});
+
+describe("REG-834 — il mirino del web: ora e distanza dal percorso", () => {
+  it("dà la stessa ora del server e la distanza dalla strada fatta", () => {
+    const path = line(60, 1_000_000);
+    const side = LAT + 30 / 111_320; // 30 m a nord
+    const near = passageNear(path, side, 13.7 + 12 * STEP)!;
+    expect(near.ms).toBe(passageTimeMs(path, side, 13.7 + 12 * STEP));
+    expect(near.off).toBeGreaterThan(28);
+    expect(near.off).toBeLessThan(ANCHOR_MAX_M);
+  });
+
+  it("lontano dal percorso la distanza supera la soglia", () => {
+    const far = LAT + 120 / 111_320;
+    expect(passageNear(line(60), far, 13.7 + 12 * STEP)!.off).toBeGreaterThan(ANCHOR_MAX_M);
+  });
+
+  it("senza ore non c'è un passaggio", () => {
+    expect(passageNear([[LAT, 13.7], [LAT, 13.701]], LAT, 13.7)).toBeNull();
   });
 });

@@ -1065,6 +1065,28 @@ async function latePointsCutoff(session: {
 
 // ─── segnalazioni ───────────────────────────────────────────────────────────
 
+/**
+ * REG-834: la via sotto il mirino di «Aggiungi segnalazione» (web). Stessa
+ * fonte e stessa cache di `streetAt` usata al salvataggio, così la via che si
+ * legge mentre si sceglie il punto è quella che resta sulla segnalazione.
+ */
+export async function getRoadStreetAt(lat: unknown, lng: unknown) {
+  try {
+    const ctx = await roadContext();
+    if (isStudent(ctx.membership.autoscuolaRole) && ctx.membership.role !== "admin") {
+      return fail("Non autorizzato.", "FORBIDDEN");
+    }
+    const la = Number(lat);
+    const ln = Number(lng);
+    if (!Number.isFinite(la) || !Number.isFinite(ln) || Math.abs(la) > 90 || Math.abs(ln) > 180) {
+      return fail("Posizione non valida.");
+    }
+    return ok({ street: await streetAt(la, ln) });
+  } catch (error) {
+    return fail(formatError(error));
+  }
+}
+
 export async function addRoadMarker(
   sessionId: string,
   input: {
@@ -1636,16 +1658,22 @@ async function sessionThumbs(ids: string[]): Promise<Map<string, Array<[number, 
 export async function getRoadSessionDetail(sessionId: string) {
   try {
     const ctx = await roadContext();
+    let otherInstructor = false;
     if (!canSeeAll(ctx)) {
       // REG-832: a guida finita anche quella di un collega (in sola lettura qui).
       const loaded = await loadOwnSession(ctx, sessionId, { read: true });
       if ("error" in loaded) return loaded.error!;
+      otherInstructor = loaded.other;
     }
     const detail = await buildDetail(sessionId, ctx.companyId);
     if (!detail) return fail("Sessione Road non trovata.", "NOT_FOUND");
+    // REG-834: come per l'app (`getRoadForAppointment`). `allowed` = si possono
+    // aggiungere segnalazioni (guida singola finita, non Road Exam);
+    // `otherInstructor` = prima di toccarle serve l'avviso «Guida di <nome>».
+    const edit = { allowed: detail.status !== "active" && detail.mode === "lesson", otherInstructor };
     // REG-801: nei gruppi il pagellino è per allievo (sul suo posto), non della sessione.
-    if (detail.mode === "group") return ok({ ...(await withParticipantEvaluations(detail)), evaluation: null });
-    return ok({ ...detail, evaluation: await evaluationSummary(detail.appointmentId) });
+    if (detail.mode === "group") return ok({ ...(await withParticipantEvaluations(detail)), evaluation: null, edit });
+    return ok({ ...detail, evaluation: await evaluationSummary(detail.appointmentId), edit });
   } catch (error) {
     return fail(formatError(error));
   }
