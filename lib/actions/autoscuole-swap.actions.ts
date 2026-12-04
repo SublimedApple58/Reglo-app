@@ -319,9 +319,10 @@ export async function createSwapOffer(
     }
 
     // REG-837: lo scambio va a tutti gli allievi idonei, senza filtrare per le
-    // disponibilità che hanno indicato. «Solo ai disponibili» toglie soltanto
-    // chi ha già una guida in quell'orario.
-    if (effectiveSettings.swapNotifyMode === "available_only") {
+    // disponibilità che hanno indicato e senza opzione («Modalità notifica» è
+    // stata tolta; `swapNotifyMode` resta nei dati ma non si legge più). Si
+    // toglie solo chi ha già una guida in quell'orario: non potrebbe accettare.
+    {
       const studentIds = eligibleStudents.map((s) => s.user.id);
       const appointments_ = await prisma.autoscuolaAppointment.findMany({
         where: {

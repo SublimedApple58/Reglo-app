@@ -569,7 +569,6 @@ export function AutoscuoleResourcesPage({
   const [nationalHolidaysEnabled, setNationalHolidaysEnabled] = React.useState(false);
   const [nationalHolidaysDisabled, setNationalHolidaysDisabled] = React.useState<string[]>([]);
   const [swapEnabled, setSwapEnabled] = React.useState(false);
-  const [swapNotifyMode, setSwapNotifyMode] = React.useState<"all" | "available_only">("available_only");
   const [studentCancellationEnabled, setStudentCancellationEnabled] = React.useState(true);
   const [bookingCutoffEnabled, setBookingCutoffEnabled] = React.useState(false);
   const [bookingCutoffTime, setBookingCutoffTime] = React.useState<string>("18:00");
@@ -592,7 +591,6 @@ export function AutoscuoleResourcesPage({
   const [restrictedTimeRangeStart, setRestrictedTimeRangeStart] = React.useState("08:00");
   const [restrictedTimeRangeEnd, setRestrictedTimeRangeEnd] = React.useState("13:00");
   const [emptySlotNotificationEnabled, setEmptySlotNotificationEnabled] = React.useState(false);
-  const [emptySlotNotificationTarget, setEmptySlotNotificationTarget] = React.useState<"all" | "availability_matching">("availability_matching");
   const [emptySlotNotificationTimes, setEmptySlotNotificationTimes] = React.useState<string[]>(["18:00"]);
   const [instructorPreferenceEnabled, setInstructorPreferenceEnabled] = React.useState(false);
   const [studentNotesEnabled, setStudentNotesEnabled] = React.useState(false);
@@ -854,7 +852,6 @@ export function AutoscuoleResourcesPage({
     setNationalHolidaysEnabled(res.data.nationalHolidaysEnabled ?? false);
     setNationalHolidaysDisabled(res.data.nationalHolidaysDisabled ?? []);
     setSwapEnabled(res.data.swapEnabled ?? false);
-    setSwapNotifyMode(res.data.swapNotifyMode ?? "available_only");
     setStudentCancellationEnabled(res.data.studentCancellationEnabled !== false);
     setBookingCutoffEnabled(res.data.bookingCutoffEnabled ?? false);
     setBookingCutoffTime(res.data.bookingCutoffTime ?? "18:00");
@@ -875,7 +872,6 @@ export function AutoscuoleResourcesPage({
     setRestrictedTimeRangeStart(res.data.restrictedTimeRangeStart ?? "08:00");
     setRestrictedTimeRangeEnd(res.data.restrictedTimeRangeEnd ?? "13:00");
     setEmptySlotNotificationEnabled(res.data.emptySlotNotificationEnabled ?? false);
-    setEmptySlotNotificationTarget(res.data.emptySlotNotificationTarget ?? "availability_matching");
     setEmptySlotNotificationTimes(res.data.emptySlotNotificationTimes ?? ["18:00"]);
     setInstructorPreferenceEnabled(res.data.instructorPreferenceEnabled ?? false);
     setStudentNotesEnabled(res.data.studentNotesEnabled ?? false);
@@ -1146,9 +1142,6 @@ export function AutoscuoleResourcesPage({
 
   // Guide
   const saveSwapEnabled = persistField(swapEnabled, setSwapEnabled, (v) => ({ swapEnabled: v }));
-  const saveSwapNotifyMode = persistField(swapNotifyMode, setSwapNotifyMode, (v) => ({
-    swapNotifyMode: v,
-  }));
   const saveStudentCancellationEnabled = persistField(
     studentCancellationEnabled,
     setStudentCancellationEnabled,
@@ -1179,11 +1172,6 @@ export function AutoscuoleResourcesPage({
     emptySlotNotificationEnabled,
     setEmptySlotNotificationEnabled,
     (v) => ({ emptySlotNotificationEnabled: v }),
-  );
-  const saveEmptySlotNotificationTarget = persistField(
-    emptySlotNotificationTarget,
-    setEmptySlotNotificationTarget,
-    (v) => ({ emptySlotNotificationTarget: v }),
   );
   const saveEmptySlotNotificationTimes = persistField(
     emptySlotNotificationTimes,
@@ -2420,8 +2408,6 @@ export function AutoscuoleResourcesPage({
             updateReminderSettings={updateReminderSettings}
             emptySlotNotificationEnabled={emptySlotNotificationEnabled}
             setEmptySlotNotificationEnabled={saveEmptySlotNotificationEnabled}
-            emptySlotNotificationTarget={emptySlotNotificationTarget}
-            setEmptySlotNotificationTarget={(v) => saveEmptySlotNotificationTarget(v as "all" | "availability_matching")}
             emptySlotNotificationTimes={emptySlotNotificationTimes}
             setEmptySlotNotificationTimes={saveEmptySlotNotificationTimes}
             lessonPolicyEnabled={lessonPolicyEnabled}
@@ -2619,8 +2605,6 @@ export function AutoscuoleResourcesPage({
             setRestrictedTimeRangeEnd={saveRestrictedTimeRangeEnd}
             swapEnabled={swapEnabled}
             setSwapEnabled={saveSwapEnabled}
-            swapNotifyMode={swapNotifyMode}
-            setSwapNotifyMode={(v) => saveSwapNotifyMode(v as "all" | "available_only")}
             studentCancellationEnabled={studentCancellationEnabled}
             setStudentCancellationEnabled={saveStudentCancellationEnabled}
             autoCheckinEnabled={autoCheckinEnabled}

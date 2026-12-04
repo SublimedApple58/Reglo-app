@@ -1986,6 +1986,8 @@ type TriState = "default" | "on" | "off";
 const triOf = (v: unknown): TriState => (typeof v === "boolean" ? (v ? "on" : "off") : "default");
 const triToBool = (v: TriState): boolean | undefined => (v === "default" ? undefined : v === "on");
 
+/** Le righe che, accese, hanno altro da scegliere sotto (le altre non lasciano spazio vuoto). */
+const GOV_DETAIL_KEYS = new Set(["cutoff", "limite", "notifiche", "fascia"]);
 const GOV_ROWS: Array<{ key: string; settingKey: string; title: string; sub: string }> = [
   { key: "scambio", settingKey: "swapEnabled", title: "Scambio guide", sub: "Scambio o spostamento di guide tra slot" },
   { key: "annullamento", settingKey: "studentCancellationEnabled", title: "Annullamento guide allievi", sub: "Gli allievi possono annullare le guide" },
@@ -2462,22 +2464,8 @@ function AutonomaTab({
                     onChange={(v) => saveTri(g.settingKey, v)}
                   />
                 </div>
-                {tri === "on" && (
+                {tri === "on" && GOV_DETAIL_KEYS.has(g.key) && (
                   <div className="-mt-0.5 pb-[18px] pt-1">
-                    {g.key === "scambio" && (
-                      <div>
-                        <div className={LBL}>Notifica scambio</div>
-                        <OptField
-                          value={(settings.swapNotifyMode as string) ?? "default"}
-                          onChange={(v) => saveSetting("swapNotifyMode", v === "default" ? undefined : v)}
-                          options={[
-                            { v: "default", l: "Default autoscuola" },
-                            { v: "all", l: "Tutti gli allievi" },
-                            { v: "available_only", l: "Solo disponibili" },
-                          ]}
-                        />
-                      </div>
-                    )}
                     {g.key === "cutoff" && (
                       <div>
                         <div className={LBL}>Orario limite</div>
@@ -2560,18 +2548,6 @@ function AutonomaTab({
                     {g.key === "notifiche" && (
                       <>
                         <div>
-                          <div className={LBL}>Destinatari</div>
-                          <OptField
-                            value={(settings.emptySlotNotificationTarget as string) ?? "default"}
-                            onChange={(v) => saveSetting("emptySlotNotificationTarget", v === "default" ? undefined : v)}
-                            options={[
-                              { v: "default", l: "Default autoscuola" },
-                              { v: "all", l: "Tutti gli allievi" },
-                              { v: "availability_matching", l: "Solo con disponibilità" },
-                            ]}
-                          />
-                        </div>
-                        <div className="mt-4">
                           <div className={LBL}>Orari notifica</div>
                           <div className="flex flex-wrap gap-2">
                             {NOTIF_TIMES.map((t) => (
