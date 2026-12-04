@@ -289,6 +289,12 @@ export const isInDrivingPhase = (m: {
  * Chi ha già una riga di disponibilità (anche legacy) non viene fermato: le ha
  * già date. Chi ha rimandato non lo rivede fino a `snoozedUntil`, a meno che
  * nel frattempo non sia entrato in fase guide (lì il rinvio non vale).
+ *
+ * REG-837: le disponibilità si chiedono solo a chi prenota liberamente
+ * dall'app (`canBookFreely`: modalità «open» del suo percorso patente, vedi
+ * `studentBooksFreely`). Dove prenota l'autoscuola, o l'allievo solo nei casi
+ * speciali, lo step non c'è in nessuna fase. Si ricalcola a ogni `/me`: se il
+ * percorso o l'impostazione cambiano, ricompare alla prossima apertura.
  */
 export const studentAvailabilityStepMode = (input: {
   hasAvailability: boolean;
@@ -297,8 +303,11 @@ export const studentAvailabilityStepMode = (input: {
   licensePathCount: number;
   snoozedUntil: Date | null | undefined;
   now: Date;
+  /** Assente = sì (chi chiama senza saperlo mantiene la regola di prima). */
+  canBookFreely?: boolean;
 }): StudentAvailabilityStepMode => {
   if (input.hasAvailability) return "none";
+  if (input.canBookFreely === false) return "none";
   const driving = isInDrivingPhase(input);
   if (driving === null) return "none";
   if (driving) return "required";

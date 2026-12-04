@@ -1760,7 +1760,6 @@ export const processEmptySlotNotifications = async ({
     // finestra arriva dentro domani; «disattiva», bloccati, non in pratica → no.
     const candidates: {
       userId: string;
-      target: "all" | "availability_matching";
       licenseCategory: string | null;
       transmission: string | null;
       lastMinuteHours: number | null;
@@ -1777,7 +1776,6 @@ export const processEmptySlotNotifications = async ({
       if (until && until.getTime() <= rangeStart.getTime()) continue;
       candidates.push({
         userId: m.userId,
-        target: eff.emptySlotNotificationTarget,
         licenseCategory: m.licenseCategory,
         transmission: m.transmission,
         lastMinuteHours: until ? policy.exceptions.lastMinuteHours : null,
@@ -1822,21 +1820,9 @@ export const processEmptySlotNotifications = async ({
           });
     if (!eligibleCandidates.length) continue;
 
-    // Apply per-student target: "availability_matching" requires the student to
-    // be available tomorrow; "all" is included unconditionally.
-    const matchingIds = eligibleCandidates.filter((c) => c.target === "availability_matching").map((c) => c.userId);
-    let targetUserIds: string[] = eligibleCandidates.filter((c) => c.target === "all").map((c) => c.userId);
-    if (matchingIds.length) {
-      const studentAvailabilities = await prisma.autoscuolaWeeklyAvailability.findMany({
-        where: { companyId, ownerType: "student", ownerId: { in: matchingIds } },
-      });
-      const availableTomorrow = new Set<string>();
-      for (const avail of studentAvailabilities) {
-        const record = emptySlotDefaultToRecord(avail as { daysOfWeek: number[]; startMinutes: number; endMinutes: number; startMinutes2?: number | null; endMinutes2?: number | null; ranges?: unknown });
-        if (record.daysOfWeek.includes(tomorrowDow)) availableTomorrow.add(avail.ownerId);
-      }
-      targetUserIds = [...targetUserIds, ...matchingIds.filter((id) => availableTomorrow.has(id))];
-    }
+    // REG-837: l'avviso va a tutti gli allievi idonei, senza filtrare per le
+    // disponibilità indicate (`emptySlotNotificationTarget` non filtra più).
+    let targetUserIds: string[] = eligibleCandidates.map((c) => c.userId);
 
     if (!targetUserIds.length) continue;
 

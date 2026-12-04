@@ -4,7 +4,7 @@
 
 ## Cosa fa
 - L'allievo indica, **giorno per giorno** (lun–dom), tre fasce fisse: **Mattina 8–13, Pomeriggio 13–18, Sera 18–21** («posso venerdì pomeriggio e lunedì sera»). Prima l'app permetteva una fascia sola uguale per tutti i giorni.
-- **Non sono vincoli** per l'allievo: dall'app prenota qualunque orario libero (`selectedStartsAt` salta le sue disponibilità). Decidono però chi riceve «Si è liberato un posto», le offerte della lista d'attesa, gli scambi `available_only`, i posti liberi di domani (`availability_matching`) e cosa propone `slot-matcher` all'istruttore. **Senza disponibilità l'allievo non riceve nessuno di questi avvisi**: per questo l'app le chiede con un onboarding.
+- **Non sono vincoli** per l'allievo: dall'app prenota qualunque orario libero (`selectedStartsAt` salta le sue disponibilità). Servono alla fascia prioritaria del motore e a `slot-matcher`. Dal REG-837 (4/12) **non filtrano più** chi riceve «Si è liberato un posto», gli scambi e i posti liberi di domani (vedi in fondo), e si chiedono solo a chi prenota liberamente dall'app.
 - Istruttore e titolare le **vedono in sola lettura** (app e web) da `availability/default` (`scheduleByDay`).
 
 ## Modello
@@ -101,3 +101,21 @@ L'app sostituisce la scelta guidata con **la settimana a riquadri** (7 giorni ×
 - **Retrocompatibile**: le app già in giro leggono `rules.maxPerDay` dalla risposta; un giorno con tre o quattro orari salvato dall'app nuova lo mostrano come «un orario preciso» con più rotelle. `days` (le fasce per le app fino al REG-802) non cambia.
 - Web: il drawer allievo (`StudentAvailabilitySection`) elenca già tutti gli orari del giorno («8–13, 15–17, 18–21»).
 - **Ordine di rilascio**: prima il backend, poi l'app. Con il backend vecchio (limite 2) l'app nuova rispetta il `maxPerDay` che riceve e avvisa («Al massimo 2 orari diversi nello stesso giorno»).
+
+## REG-837 — si chiedono solo a chi prenota liberamente dall'app (4/12/2026)
+
+Regola di Tiziano: le disponibilità non si chiedono all'allievo che non prenota in autonomia.
+
+| «Chi prenota dall'app» per il percorso attivo dell'allievo | Step Disponibilità |
+|---|---|
+| allievi / entrambi (modalità `open`) | come prima (tabella «fase guide» sopra) |
+| solo istruttori, «Disattiva» (`closed`) | **nessuno**, in ogni fase |
+| solo istruttori, «Solo eccezioni» (`exceptions`: slot liberato, posti di gruppo, ultimo minuto) | **nessuno**, in ogni fase |
+
+- Il criterio è `studentBooksFreely(policy)` (`student-booking-policy.ts`): solo la modalità `open`. La policy è quella di `studentBookingPolicyForMember` (percorso patente attivo = `licenseCategory`, cascata gruppo autonomo → autoscuola). Blocco e fase (`hold`) non contano.
+- `studentAvailabilityStepMode` ha l'input `canBookFreely` (assente = sì); `getStudentAvailabilityStepMode` lo calcola con `loadStudentBookingPolicies`. Da lì si allineano tutti gli ingressi: `onboarding.steps` di `/api/mobile/me`, `POST me/onboarding`, `me/availability/snooze`, `first-access/start` (`due: false`) e `first-access/complete`.
+- **Cambio di percorso o di impostazione**: niente stato salvato, `/me` ricalcola ogni volta. Se l'allievo passa a un percorso che prenota (nuovo percorso patente, o il titolare cambia «Chi prenota»), lo step ricompare alla prossima apertura dell'app, bloccante in fase guide. Nessuna notifica. Chi le ha già date non viene mai fermato; Profilo › Disponibilità resta per tutti.
+- **Registrazione** (`student-register/check`): `availability` ha in più `due` e `dueByLicense` (una voce per ogni patente che l'allievo può scegliere), calcolati da `signupAvailabilityDue(limits, gruppo dell'istruttore del codice)` in `signup-flow.ts`. `required` è vero solo se si parte dalle guide **e** `due`. L'app nuova salta il passo; le app precedenti ignorano i campi e lo mostrano rimandabile.
+- **Casi speciali senza filtro sulle disponibilità** (stessa decisione): «Si è liberato un posto» (`broadcastWaitlistOffer`, `getWaitlistOffers`, `respondWaitlistOffer`), scambi (`autoscuole-swap.actions.ts`) e posti liberi di domani (`communications.ts`) vanno a **tutti** gli allievi idonei. Restano gli altri filtri (policy del canale, patente e mezzo, luogo, guida già presente in quell'orario). Vale anche per le autoscuole aperte a tutti. Conseguenze sulle impostazioni: `emptySlotNotificationTarget` non filtra più; `swapNotifyMode: "available_only"` toglie solo chi ha già una guida in quell'orario.
+- Le disponibilità dell'allievo servono ancora a: fascia prioritaria del motore di prenotazione, `slot-matcher` (`instructor-bookings/suggest`), lettura di istruttore e titolare.
+- Test: `student-availability.test.ts` (blocco REG-837), `signup-flow.test.ts` (`signupAvailabilityDue`).

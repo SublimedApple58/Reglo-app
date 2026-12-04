@@ -4448,7 +4448,9 @@ export async function respondWaitlistOffer(input: z.infer<typeof respondOfferSch
       }
     }
 
-    const [student, existingResponse, studentAvailabilityRaw, autoscuolaService] = await Promise.all([
+    // REG-837: lo slot liberato è di tutti gli allievi idonei, senza guardare
+    // le disponibilità che hanno indicato.
+    const [student, existingResponse, autoscuolaService] = await Promise.all([
       ensureStudentMembership(membership.companyId, payload.studentId),
       prisma.autoscuolaWaitlistResponse.findFirst({
         where: {
@@ -4456,19 +4458,11 @@ export async function respondWaitlistOffer(input: z.infer<typeof respondOfferSch
           studentId: payload.studentId,
         },
       }),
-      prisma.autoscuolaWeeklyAvailability.findFirst({
-        where: {
-          companyId: membership.companyId,
-          ownerType: "student",
-          ownerId: payload.studentId,
-        },
-      }),
       prisma.companyService.findFirst({
         where: { companyId: membership.companyId, serviceKey: "AUTOSCUOLE" },
         select: { limits: true },
       }),
     ]);
-    const studentAvailability = studentAvailabilityRaw ? defaultToAvailabilityRecord(studentAvailabilityRaw) : null;
     const lessonPolicy = parseLessonPolicyFromLimits(
       (autoscuolaService?.limits ?? {}) as Record<string, unknown>,
     );
@@ -4526,16 +4520,6 @@ export async function respondWaitlistOffer(input: z.infer<typeof respondOfferSch
 
     if (offer.slot.status !== "open") {
       return { success: false, message: "Slot non disponibile." };
-    }
-
-    if (
-      !isAvailabilityCovering(
-        studentAvailability,
-        offer.slot.startsAt,
-        offer.slot.endsAt,
-      )
-    ) {
-      return { success: false, message: "Non sei disponibile in questa fascia oraria." };
     }
 
     if (
@@ -4805,14 +4789,8 @@ export async function getWaitlistOffers(input: z.infer<typeof getWaitlistOffersS
       return { success: true, data: [] };
     }
 
-    const [studentAvailabilityRaw, offers, appointments, autoscuolaService] = await Promise.all([
-      prisma.autoscuolaWeeklyAvailability.findFirst({
-        where: {
-          companyId: membership.companyId,
-          ownerType: "student",
-          ownerId: payload.studentId,
-        },
-      }),
+    // REG-837: le offerte si vedono senza guardare le disponibilità indicate.
+    const [offers, appointments, autoscuolaService] = await Promise.all([
       prisma.autoscuolaWaitlistOffer.findMany({
         where: {
           companyId: membership.companyId,
@@ -4871,11 +4849,6 @@ export async function getWaitlistOffers(input: z.infer<typeof getWaitlistOffersS
         };
     const missingRequiredTypes = studentCoverage.missingRequiredTypes;
 
-    const studentAvailability = studentAvailabilityRaw ? defaultToAvailabilityRecord(studentAvailabilityRaw) : null;
-    if (!studentAvailability) {
-      return { success: true, data: [] };
-    }
-
     // Assignment gate: hide offers the engine couldn't actually pair for THIS
     // student (license+transmission, pool/exclusive, follow car, real busy
     // intervals) — mirrors the accept path so a visible offer is bookable.
@@ -4908,13 +4881,6 @@ export async function getWaitlistOffers(input: z.infer<typeof getWaitlistOffersS
 
     const visible = offers
       .filter((offer) => !offer.responses.length)
-      .filter((offer) =>
-        isAvailabilityCovering(
-          studentAvailability,
-          offer.slot.startsAt,
-          offer.slot.endsAt,
-        ),
-      )
       .filter(
         (offer) =>
           !hasAppointmentConflict(
@@ -5028,14 +4994,9 @@ export async function broadcastWaitlistOffer({
   if (!students.length) return offer;
 
   const studentIds = students.map((student) => student.user.id);
-  const [availabilities, appointments, service] = await Promise.all([
-    prisma.autoscuolaWeeklyAvailability.findMany({
-      where: {
-        companyId,
-        ownerType: "student",
-        ownerId: { in: studentIds },
-      },
-    }),
+  // REG-837: l'offerta va a TUTTI gli allievi idonei, senza filtrare per le
+  // disponibilità che hanno indicato.
+  const [appointments, service] = await Promise.all([
     prisma.autoscuolaAppointment.findMany({
       where: {
         companyId,
@@ -5055,9 +5016,6 @@ export async function broadcastWaitlistOffer({
     }),
   ]);
 
-  const availabilityByStudent = new Map<string, AvailabilityRecord>(
-    availabilities.map((availability) => [availability.ownerId, defaultToAvailabilityRecord(availability)]),
-  );
   const appointmentsByStudent = new Map<
     string,
     Array<{ startsAt: Date; endsAt: Date | null }>
@@ -5088,10 +5046,6 @@ export async function broadcastWaitlistOffer({
 
   const availableStudents = students.filter((student) => {
     if (!slotFillAllowed.has(student.user.id)) return false;
-    const availability = availabilityByStudent.get(student.user.id);
-    if (!isAvailabilityCovering(availability, slot.startsAt, slot.endsAt)) {
-      return false;
-    }
     const booked = appointmentsByStudent.get(student.user.id) ?? [];
     if (hasAppointmentConflict(booked, slot.startsAt, slot.endsAt)) return false;
     return (
