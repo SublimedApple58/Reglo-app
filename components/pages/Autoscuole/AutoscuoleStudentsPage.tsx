@@ -165,6 +165,12 @@ import {
 import { useAtomValue } from "jotai";
 import { companyAtom } from "@/atoms/company.store";
 import {
+  LEGACY_STUDENT_FILTERS_KEY,
+  parseStudentFilters,
+  pruneStudentAttributeFilters,
+  studentFiltersKey,
+} from "@/lib/autoscuole/student-filters";
+import {
   StudentAddedWelcomeStep,
   StudentWhatsAppButton,
 } from "@/components/pages/Autoscuole/StudentWhatsAppButton";
@@ -238,42 +244,8 @@ type StudentProfile = {
   activatedAt?: string | null;
 };
 
-/** Filtri della lista allievi (REG-469), ricordati come quelli dell'agenda. */
-const STUDENT_FILTERS_KEY = "reglo-students-filters";
-
+/** Valore «Senza luogo» / «Senza istruttore» dei filtri (REG-469). */
 const NO_VALUE = "__none__";
-
-type PersistedStudentFilters = {
-  license: string[];
-  transmission: string[];
-  location: string[];
-  instructor: string[];
-};
-
-const EMPTY_STUDENT_FILTERS: PersistedStudentFilters = {
-  license: [],
-  transmission: [],
-  location: [],
-  instructor: [],
-};
-
-function readStudentFilters(): PersistedStudentFilters {
-  if (typeof window === "undefined") return EMPTY_STUDENT_FILTERS;
-  try {
-    const raw = window.localStorage.getItem(STUDENT_FILTERS_KEY);
-    if (!raw) return EMPTY_STUDENT_FILTERS;
-    const parsed = JSON.parse(raw) as Partial<PersistedStudentFilters>;
-    const list = (v: unknown) => (Array.isArray(v) ? (v as string[]) : []);
-    return {
-      license: list(parsed.license),
-      transmission: list(parsed.transmission),
-      location: list(parsed.location),
-      instructor: list(parsed.instructor),
-    };
-  } catch {
-    return EMPTY_STUDENT_FILTERS;
-  }
-}
 
 type Student = StudentProfile & {
   bookingBlocked?: boolean;
@@ -897,7 +869,16 @@ const getTheoryCountdown = (theoryExamAt: string | null | undefined) => {
 const unpaidDotColor = (manualUnpaid: number) =>
   manualUnpaid >= 5 ? "#EF4444" : manualUnpaid >= 2 ? "#F59E0B" : manualUnpaid >= 1 ? "#FACC15" : "#22C55E";
 
-function EmptyList({ title = "Nessun risultato", subtitle = "Nessun allievo trovato" }: { title?: string; subtitle?: string }) {
+function EmptyList({
+  title = "Nessun risultato",
+  subtitle = "Nessun allievo trovato",
+  onClearFilters,
+}: {
+  title?: string;
+  subtitle?: string;
+  /** REG-841 — la lista è vuota per i filtri: si tolgono da qui. */
+  onClearFilters?: () => void;
+}) {
   return (
     <div className="flex min-h-[280px] flex-col items-center justify-center border-t border-[#ebebeb] text-center">
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none" className="mb-3">
@@ -906,6 +887,11 @@ function EmptyList({ title = "Nessun risultato", subtitle = "Nessun allievo trov
       </svg>
       <p className="mb-1 text-sm font-semibold text-foreground">{title}</p>
       <p className="text-[13px] font-medium text-[#929292]">{subtitle}</p>
+      {onClearFilters ? (
+        <Button type="button" variant="outline" size="sm" className="mt-4" onClick={onClearFilters}>
+          Rimuovi filtri
+        </Button>
+      ) : null}
     </div>
   );
 }
@@ -1005,20 +991,35 @@ export function AutoscuoleStudentsPage({
   const [locationFilter, setLocationFilter] = React.useState<string[]>([]);
   const [studentInstructorFilter, setStudentInstructorFilter] = React.useState<string[]>([]);
 
-  // I filtri salvati si leggono dopo il mount: sul server localStorage non
-  // esiste, e leggerlo nello stato iniziale farebbe divergere l'HTML.
+  // I filtri salvati si leggono dopo il mount (sul server localStorage non
+  // esiste) e sono per autoscuola (REG-841): `filtersCompanyId` dice di quale
+  // autoscuola sono quelli in stato, e finché non coincide non si scrive niente,
+  // così cambiando autoscuola non si copiano i filtri dell'una nell'altra.
+  const filtersCompanyIdCurrent = useAtomValue(companyAtom)?.id ?? null;
+  const [filtersCompanyId, setFiltersCompanyId] = React.useState<string | null>(null);
   React.useEffect(() => {
-    const saved = readStudentFilters();
+    if (!filtersCompanyIdCurrent) return;
+    let saved = parseStudentFilters(null);
+    try {
+      window.localStorage.removeItem(LEGACY_STUDENT_FILTERS_KEY);
+      saved = parseStudentFilters(
+        window.localStorage.getItem(studentFiltersKey(filtersCompanyIdCurrent)),
+      );
+    } catch {
+      /* localStorage non disponibile: nessun filtro */
+    }
     setLicenseFilter(saved.license);
     setTransmissionFilter(saved.transmission);
     setLocationFilter(saved.location);
     setStudentInstructorFilter(saved.instructor);
-  }, []);
+    setFiltersCompanyId(filtersCompanyIdCurrent);
+  }, [filtersCompanyIdCurrent]);
 
   React.useEffect(() => {
+    if (!filtersCompanyId || filtersCompanyId !== filtersCompanyIdCurrent) return;
     try {
       window.localStorage.setItem(
-        STUDENT_FILTERS_KEY,
+        studentFiltersKey(filtersCompanyId),
         JSON.stringify({
           license: licenseFilter,
           transmission: transmissionFilter,
@@ -1029,13 +1030,26 @@ export function AutoscuoleStudentsPage({
     } catch {
       /* localStorage non disponibile: ignora */
     }
-  }, [licenseFilter, transmissionFilter, locationFilter, studentInstructorFilter]);
+  }, [
+    filtersCompanyId,
+    filtersCompanyIdCurrent,
+    licenseFilter,
+    transmissionFilter,
+    locationFilter,
+    studentInstructorFilter,
+  ]);
   // Ordinamento lista allievi: "recent" (ordine server, default) o "name" (A-Z
   // dentro ogni fase). Client-side: la lista è già tutta in memoria.
   const [sortMode, setSortMode] = React.useState<"recent" | "name">("recent");
   // Filtro "solo pronti all'esame" nella lista pratica (chicca titolare).
   const [praticaOnlyReady, setPraticaOnlyReady] = React.useState(false);
   const [students, setStudents] = React.useState<Student[]>([]);
+  // REG-841 — di quale autoscuola è la lista in `students`, e se è intera (senza
+  // ricerca): solo su quella si può dire «questa patente non ce l'ha nessuno».
+  const [studentsScope, setStudentsScope] = React.useState<{
+    companyId: string;
+    complete: boolean;
+  } | null>(null);
   // Copia stabile della lista: la scheda della vista ridotta si compone da qui
   // (vedi loadRegister) senza rendere `loadRegister` dipendente dallo stato.
   const studentsRef = React.useRef<Student[]>([]);
@@ -1393,6 +1407,36 @@ export function AutoscuoleStudentsPage({
     }
   }, [locations, instructorMap]);
 
+  // REG-841 — all'apertura toglie anche patente e cambio che nessun allievo
+  // dell'autoscuola ha (es. «0 di 27 allievi» per un filtro rimasto salvato).
+  // Una volta per autoscuola, sulla prima lista intera: dopo, le opzioni del
+  // dialog vengono già dagli allievi e un valore fantasma non si può scegliere.
+  const prunedFiltersCompanyRef = React.useRef<string | null>(null);
+  React.useEffect(() => {
+    if (!filtersCompanyId || !studentsScope?.complete) return;
+    if (studentsScope.companyId !== filtersCompanyId) return;
+    if (prunedFiltersCompanyRef.current === filtersCompanyId) return;
+    prunedFiltersCompanyRef.current = filtersCompanyId;
+    const current = {
+      license: licenseFilter,
+      transmission: transmissionFilter,
+      location: locationFilter,
+      instructor: studentInstructorFilter,
+    };
+    const pruned = pruneStudentAttributeFilters(current, students);
+    if (pruned === current) return;
+    setLicenseFilter(pruned.license);
+    setTransmissionFilter(pruned.transmission);
+  }, [
+    filtersCompanyId,
+    studentsScope,
+    students,
+    licenseFilter,
+    transmissionFilter,
+    locationFilter,
+    studentInstructorFilter,
+  ]);
+
   const applyStudentFilter = React.useCallback((kind: string, value: string[]) => {
     if (kind === "license") setLicenseFilter(value);
     else if (kind === "transmission") setTransmissionFilter(value);
@@ -1422,6 +1466,13 @@ export function AutoscuoleStudentsPage({
     setLocationFilter([]);
     setStudentInstructorFilter([]);
   }, []);
+
+  /** Lista vuota: il testo giusto e, se sono i filtri a svuotarla (non la
+   *  ricerca), il pulsante per toglierli (REG-841). */
+  const emptyListProps = (whenEmpty: string) => ({
+    subtitle: emptyListSubtitle(whenEmpty),
+    onClearFilters: !debouncedSearch && filtersActive ? clearStudentFilters : undefined,
+  });
 
   /**
    * Allievi che passano i filtri. Sta **prima** del raggruppamento per fase,
@@ -1629,6 +1680,7 @@ export function AutoscuoleStudentsPage({
       );
     }
     setStudents(rows);
+    setStudentsScope({ companyId: company.id, complete: !debouncedSearch.trim() });
     setLoading(false);
     setSearching(false);
   }, [affiliate, company, debouncedSearch, toast]);
@@ -2725,7 +2777,7 @@ export function AutoscuoleStudentsPage({
   const renderAttesaRows = () => {
     const list = studentsByPhase.awaiting;
     if (list.length === 0) {
-      return <EmptyList subtitle={emptyListSubtitle("Nessun allievo in attesa di attivazione")} />;
+      return <EmptyList {...emptyListProps("Nessun allievo in attesa di attivazione")} />;
     }
     const visible = pageSlice(list, pages.attesa);
     const noSeatsLeft = quizCtx !== null && quizCtx.available <= 0;
@@ -2763,7 +2815,7 @@ export function AutoscuoleStudentsPage({
   const renderTeoriaRows = () => {
     const list = selectableList;
     if (list.length === 0) {
-      return <EmptyList subtitle={emptyListSubtitle("Nessun allievo in fase teoria")} />;
+      return <EmptyList {...emptyListProps("Nessun allievo in fase teoria")} />;
     }
     const visible = pageSlice(list, pages.teoria);
     return (
@@ -2812,7 +2864,7 @@ export function AutoscuoleStudentsPage({
   const renderPraticaRows = () => {
     const allPratica = studentsByPhase.pratica;
     if (allPratica.length === 0) {
-      return <EmptyList subtitle={emptyListSubtitle("Nessun allievo in fase pratica")} />;
+      return <EmptyList {...emptyListProps("Nessun allievo in fase pratica")} />;
     }
     const readyCount = allPratica.filter((s) => s.examReady).length;
     const list = selectableList;
@@ -2901,7 +2953,7 @@ export function AutoscuoleStudentsPage({
   const renderPatentatiRows = () => {
     const list = selectableList;
     if (list.length === 0) {
-      return <EmptyList subtitle="Nessun allievo patentato" />;
+      return <EmptyList {...emptyListProps("Nessun allievo patentato")} />;
     }
     const visible = pageSlice(list, pages.patentati);
     return (

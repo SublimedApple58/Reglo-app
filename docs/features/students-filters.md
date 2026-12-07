@@ -41,13 +41,35 @@ vuote distinguono "non c'è nessuno" da "l'hai nascosto tu"
 
 ## Persistenza
 
-`localStorage["reglo-students-filters"]`, come l'agenda
-(`reglo-agenda-filters`). Si legge **dopo il mount**, non nello stato iniziale:
-sul server `localStorage` non esiste e leggerlo lì farebbe divergere l'HTML.
+`localStorage["reglo-students-filters:<companyId>"]` — **per autoscuola**
+(REG-841, 2026-12-07). La vecchia chiave globale `reglo-students-filters` si
+cancella alla prima apertura e non si legge più: un filtro scelto in
+un'autoscuola restava acceso nelle altre. Chiave, lettura e pulizia stanno in
+`lib/autoscuole/student-filters.ts` (test in
+`tests/unit/autoscuole/student-filters.test.ts`).
 
-Un `useEffect` toglie gli id che non esistono più (luogo archiviato, istruttore
-rimosso, cambio autoscuola): un filtro fantasma svuoterebbe la lista senza che
-si capisca perché.
+Si legge **dopo il mount**, non nello stato iniziale: sul server `localStorage`
+non esiste e leggerlo lì farebbe divergere l'HTML. `filtersCompanyId` dice di
+quale autoscuola sono i filtri in stato; finché non coincide con l'autoscuola
+attiva non si scrive niente (cambiando autoscuola non si copiano i filtri).
+
+Pulizia all'apertura (un filtro fantasma svuoterebbe la lista senza che si
+capisca perché — il 7/12 «0 di 27 allievi» in prod per un filtro patente/cambio
+rimasto salvato):
+- luoghi e istruttori: via gli id che non esistono più (luogo archiviato,
+  istruttore rimosso);
+- patente e cambio (REG-841): via i valori che nessun allievo dell'autoscuola
+  ha. Una volta per autoscuola, sulla prima lista **intera** (`studentsScope.complete`,
+  cioè caricata senza ricerca: la ricerca è lato server e su una lista parziale
+  toglierebbe filtri validi).
+
+## Lista vuota per i filtri
+
+Se la lista di un tab è vuota con un filtro attivo (e senza ricerca), sotto
+«Nessun allievo con questi filtri» c'è il pulsante **«Rimuovi filtri»**
+(`Button variant="outline" size="sm"`, come «Apri in agenda»), che azzera tutti
+i filtri. Vale per Attesa, Teoria, Pratica e Percorso completato
+(`emptyListProps`).
 
 ## Lista scrollabile nel dialog (REG-549, 2026-10-02)
 
