@@ -16,8 +16,9 @@ import { openPath, pathForDate, type LicensePathLike } from "@/lib/autoscuole/li
  * 2. **Quali guide sono «obbligatorie»** (`mandatoryLessonIds`) — flag
  *    `mandatoryLesson` delle guide in agenda, che l'app mostra come
  *    «Obbligatoria». Una guida lo è se, prima di lei, l'allievo non ha ancora
- *    le ore dell'obbligo nel percorso in corso, contando le guide fatte e in
- *    programma (fuori annullate e assenze). Fino al REG-838 erano «le prime 6
+ *    le ore dell'obbligo nel percorso in corso, contando le guide completate e
+ *    quelle in programma non ancora finite (fuori annullate, assenze e guide
+ *    passate senza esito). Fino al REG-838 erano «le prime 6
  *    guide da 60 minuti esatti»: due mezz'ore non venivano riconosciute.
  *
  * Gemello mobile: `reglo-mobile/src/utils/mandatoryLessons.ts` (solo
@@ -115,26 +116,44 @@ export const studentDrivingProgress = (
   };
 };
 
-/** Stati che non consumano ore dell'obbligo: annullata e assente. */
+/** Stati che non consumano mai ore dell'obbligo: annullata e assente. */
 const NOT_COUNTING_STATUSES = new Set(["cancelled", "no_show"]);
+
+/**
+ * Una guida consuma ore dell'obbligo se è **completata**, oppure se è ancora
+ * **in programma**: non finita (future o in corso), non annullata né assente.
+ * Le guide passate rimaste senza esito («Presenza da segnare») restano fuori
+ * finché qualcuno non le segna (decisione di Tiziano, REG-838): altrimenti
+ * cinque guide dimenticate di giugno toglierebbero «Obbligatoria» alle guide
+ * di oggi.
+ */
+const countsTowardHours = (
+  guide: TimedLesson & { status: string | null },
+  now: Date,
+): boolean => {
+  const status = (guide.status ?? "").trim().toLowerCase();
+  if (status === "completed") return true;
+  if (NOT_COUNTING_STATUSES.has(status)) return false;
+  const end = guide.endsAt ?? guide.startsAt;
+  return end.getTime() > now.getTime();
+};
 
 /**
  * Quali guide di UN allievo sono «obbligatorie» (flag `mandatoryLesson`).
  *
- * Si scorrono in ordine di data le guide del percorso in corso, fatte e in
- * programma (fuori annullate e assenze; gli esami li toglie il chiamante). Una
- * guida è obbligatoria se i minuti delle guide prima di lei, portati a mezz'ore
- * come nel contatore, non arrivano ancora all'obbligo. Così 12 mezz'ore sono
- * tutte obbligatorie, e la tredicesima no.
+ * Si scorrono in ordine di data le guide del percorso in corso che consumano
+ * ore (`countsTowardHours`: completate e in programma; gli esami li toglie il
+ * chiamante). Una guida è obbligatoria se i minuti delle guide prima di lei,
+ * portati a mezz'ore come nel contatore, non arrivano ancora all'obbligo. Così
+ * 12 mezz'ore sono tutte obbligatorie, e la tredicesima no.
  */
 export const mandatoryLessonIds = (
   guides: Array<TimedLesson & { id: string; status: string | null }>,
   paths: ProgressPath[],
   requiredMinutes: number = REQUIRED_DRIVING_MINUTES,
+  now: Date = new Date(),
 ): Set<string> => {
-  const counting = guides.filter(
-    (g) => !NOT_COUNTING_STATUSES.has((g.status ?? "").trim().toLowerCase()),
-  );
+  const counting = guides.filter((g) => countsTowardHours(g, now));
   const ordered = inOpenPath(counting, paths).sort(
     (a, b) => a.startsAt.getTime() - b.startsAt.getTime() || a.id.localeCompare(b.id),
   );

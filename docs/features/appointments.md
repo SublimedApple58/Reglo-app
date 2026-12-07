@@ -244,9 +244,12 @@ storia). Ogni guida vale i suoi minuti, il totale va a mezz'ore con 5' di toller
     per le app già installate, nessuno li usa per l'obbligo.
 - **«Obbligatoria»** — flag `mandatoryLesson` di ogni guida in agenda
   (`buildAppointmentGridFlags` → `mandatoryLessonIds`; in `getAutoscuolaAppointmentsFiltered` e nel
-  bootstrap agenda). Si scorrono in ordine di data le guide del percorso in corso, **fatte e in
-  programma** (fuori annullate, assenze ed esami; i posti di gruppo contano i loro minuti come nel
-  contatore): una guida è obbligatoria se i minuti prima di lei, a mezz'ore, non arrivano ancora
+  bootstrap agenda). Si scorrono in ordine di data le guide del percorso in corso che consumano ore:
+  le **completate** e quelle **in programma non ancora finite** (future o in corso). Restano fuori
+  annullate, assenze, esami e le **guide passate senza esito** («Presenza da segnare»: contano solo
+  quando qualcuno le segna; decisione di Tiziano 7/12, altrimenti guide dimenticate a giugno
+  toglievano «Obbligatoria» a quelle di oggi). I posti di gruppo contano i loro minuti come nel
+  contatore. Una guida è obbligatoria se i minuti prima di lei, a mezz'ore, non arrivano ancora
   all'obbligo. Così 12 mezz'ore sono tutte obbligatorie e la tredicesima no. L'app la mostra come
   «Obbligatoria» nel foglio guida e nella lista delle guide sovrapposte, **leggendo solo il flag**.
   Il web oggi non la mostra; i colori dei blocchi in agenda seguono «Aspetto agenda» (REG-403/639),

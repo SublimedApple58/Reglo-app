@@ -76,31 +76,39 @@ const guide = (
 const day = (i: number) => `2026-11-${String(1 + i).padStart(2, "0")}T09:00:00Z`;
 const series = (minutes: number[], status = "scheduled") =>
   minutes.map((m, i) => guide(`g${i + 1}`, day(i), m, status));
+// Le guide «in programma» qui sopra (novembre) sono future rispetto a questo
+// istante: senza, sarebbero guide passate senza esito e non conterebbero.
+const BEFORE_ALL = at("2026-10-15T00:00:00Z");
+const flagIds = (
+  guides: Parameters<typeof mandatoryLessonIds>[0],
+  paths: Parameters<typeof mandatoryLessonIds>[1] = [],
+  now: Date = BEFORE_ALL,
+) => mandatoryLessonIds(guides, paths, REQUIRED_DRIVING_MINUTES, now);
 
 describe("guide obbligatorie — quali guide (REG-838)", () => {
   it("due guide da 30' sono riconosciute (prima no)", () => {
-    expect([...mandatoryLessonIds(series([30, 30]), [])]).toEqual(["g1", "g2"]);
+    expect([...flagIds(series([30, 30]), [])]).toEqual(["g1", "g2"]);
   });
 
   it("12 mezz'ore sono tutte obbligatorie, la tredicesima no", () => {
-    const ids = mandatoryLessonIds(series(Array(13).fill(30)), []);
+    const ids = flagIds(series(Array(13).fill(30)), []);
     expect(ids.size).toBe(12);
     expect(ids.has("g13")).toBe(false);
   });
 
   it("6 guide da 60' esatte: obbligatorie, la settima no", () => {
-    const ids = mandatoryLessonIds(series(Array(7).fill(60)), []);
+    const ids = flagIds(series(Array(7).fill(60)), []);
     expect(ids.size).toBe(6);
     expect(ids.has("g7")).toBe(false);
   });
 
   it("le guide da 90' contano i loro minuti: 4 obbligatorie, la quinta no", () => {
-    const ids = mandatoryLessonIds(series([90, 90, 90, 90, 90]), []);
+    const ids = flagIds(series([90, 90, 90, 90, 90]), []);
     expect([...ids]).toEqual(["g1", "g2", "g3", "g4"]);
   });
 
   it("guide Road da 55': sei fanno 6 ore come nel contatore (tolleranza 5')", () => {
-    const ids = mandatoryLessonIds(series(Array(8).fill(55)), []);
+    const ids = flagIds(series(Array(8).fill(55)), []);
     // 6 × 55' = 330' → nel contatore 5,5 h: la settima serve ancora.
     expect(ids.size).toBe(7);
     expect(ids.has("g8")).toBe(false);
@@ -113,7 +121,7 @@ describe("guide obbligatorie — quali guide (REG-838)", () => {
       ...series(Array(6).fill(60)),
       guide("dopo", day(20), 60),
     ];
-    const ids = mandatoryLessonIds(guides, []);
+    const ids = flagIds(guides, []);
     expect(ids.has("a")).toBe(false);
     expect(ids.has("b")).toBe(false);
     expect(ids.size).toBe(6);
@@ -126,7 +134,7 @@ describe("guide obbligatorie — quali guide (REG-838)", () => {
       ...series(Array(6).fill(60), "completed"),
     ];
     // Le sei fatte (novembre) riempiono l'obbligo: la futura non è obbligatoria.
-    expect(mandatoryLessonIds(guides, []).has("futura")).toBe(false);
+    expect(flagIds(guides, [], at("2026-12-07T12:00:00Z")).has("futura")).toBe(false);
   });
 
   it("conta solo il percorso in corso: con la seconda patente l'obbligo riparte", () => {
@@ -140,10 +148,47 @@ describe("guide obbligatorie — quali guide (REG-838)", () => {
       ),
       ...series([60, 60]),
     ];
-    const ids = mandatoryLessonIds(guides, paths);
+    const ids = flagIds(guides, paths);
     expect([...ids].sort()).toEqual(["g1", "g2"]);
   });
+
+  it("le guide passate senza esito («Presenza da segnare») non contano", () => {
+    const now = at("2026-12-07T12:00:00Z");
+    const guides = [
+      // Cinque guide di giugno mai segnate: 5 ore che non devono pesare.
+      ...[0, 1, 2, 3, 4].map((i) => guide(`dimenticata${i}`, `2026-06-0${i + 1}T09:00:00Z`, 60)),
+      guide("fatta", "2026-11-20T09:00:00Z", 60, "completed"),
+      guide("domani", "2026-12-08T09:00:00Z", 30),
+    ];
+    const flagged = flagIds(guides, [], now);
+    expect(flagged.has("domani")).toBe(true);
+    expect(flagged.has("fatta")).toBe(true);
+    expect([...flagged].some((id) => id.startsWith("dimenticata"))).toBe(false);
+  });
+
+  it("appena segnata «Presente», la guida passata torna a contare", () => {
+    const now = at("2026-12-07T12:00:00Z");
+    const done = Array.from({ length: 6 }, (_, i) =>
+      guide(`f${i}`, `2026-06-0${i + 1}T09:00:00Z`, 60, "completed"),
+    );
+    expect(flagIds([...done, guide("domani", "2026-12-08T09:00:00Z", 30)], [], now).has("domani")).toBe(false);
+  });
+
+  it("la guida in corso conta (non è ancora finita)", () => {
+    const now = at("2026-12-07T09:30:00Z");
+    const guides = [
+      ...Array.from({ length: 5 }, (_, i) =>
+        guide(`f${i}`, `2026-11-0${i + 1}T09:00:00Z`, 60, "completed"),
+      ),
+      guide("in-corso", "2026-12-07T09:00:00Z", 60, "checked_in"),
+      guide("dopo", "2026-12-09T09:00:00Z", 60),
+    ];
+    const flagged = flagIds(guides, [], now);
+    expect(flagged.has("in-corso")).toBe(true);
+    expect(flagged.has("dopo")).toBe(false);
+  });
 });
+
 
 describe("avanzamento dell'obbligo (scheda web e API app, REG-838)", () => {
   it("minuti a mezz'ore e campi storici a conteggio", () => {
