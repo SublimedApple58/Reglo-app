@@ -1,38 +1,32 @@
+import { openPath, pathForDate, type LicensePathLike } from "@/lib/autoscuole/license-paths";
+
 /**
- * Guide obbligatorie: quante sono e quali guide ci entrano.
+ * Guide obbligatorie: quante ore servono e quali guide ci entrano.
  *
- * Due regole diverse, per due domande diverse:
+ * Una sola regola, a MINUTI (REG-838, dicembre 2026): l'obbligo è di
+ * `REQUIRED_DRIVING_HOURS` ore guidate nel percorso in corso. Ogni guida vale i
+ * suoi minuti; il totale si mostra a mezz'ore (`creditedMinutes`). Quando le
+ * obbligatorie passeranno a 8 ore si cambia `REQUIRED_DRIVING_HOURS`.
  *
- * 1. **Quanto manca all'obbligo** (contatore della scheda e della lista Allievi
- *    web) — dal 2026-11-06 si contano le **ore guidate**, non le guide. Prima
- *    contavano solo le guide da esattamente 60 minuti: un allievo con quattro
- *    guide da mezz'ora restava a 0/6, e una guida Road (che dal REG-723 prende
- *    la fine reale, es. 55' o 65') non contava più (segnalazione Ricca). Ora
- *    ogni guida completata vale i suoi minuti; il totale si mostra a mezz'ore
- *    (`creditedMinutes`). La soglia è una sola costante: quando le obbligatorie
- *    passeranno a 8 ore si cambia `REQUIRED_DRIVING_HOURS`.
+ * Due domande, stessa regola:
  *
- * 2. **Quali guide colorare in agenda come obbligatorie** (`mandatoryLesson`
- *    di `buildAppointmentGridFlags`) — resta il criterio del 2026-06-12: le
- *    prime 6 guide da esattamente 60 minuti (`isMandatoryLessonDuration`).
+ * 1. **Quanto manca all'obbligo** (`studentDrivingProgress`) — contatore della
+ *    lista e della scheda allievo, web e app. Contano le guide **completate**
+ *    del percorso in corso (dal 2026-11-06; prima solo le guide da 60' esatti).
+ * 2. **Quali guide sono «obbligatorie»** (`mandatoryLessonIds`) — flag
+ *    `mandatoryLesson` delle guide in agenda, che l'app mostra come
+ *    «Obbligatoria». Una guida lo è se, prima di lei, l'allievo non ha ancora
+ *    le ore dell'obbligo nel percorso in corso, contando le guide fatte e in
+ *    programma (fuori annullate e assenze). Fino al REG-838 erano «le prime 6
+ *    guide da 60 minuti esatti»: due mezz'ore non venivano riconosciute.
  *
- * Gemello mobile: `reglo-mobile/src/utils/mandatoryLessons.ts` (oggi ancora col
- * criterio dei 60 minuti anche per il contatore).
+ * Gemello mobile: `reglo-mobile/src/utils/mandatoryLessons.ts` (solo
+ * formattazione e il conto dei percorsi chiusi: i numeri del percorso in corso
+ * l'app li legge dall'API).
  */
 
+/** Campi storici del riepilogo (`requiredLessons`): restano per le app già installate. */
 export const REQUIRED_LESSONS_COUNT = 6;
-
-export const MANDATORY_LESSON_MINUTES = 60;
-
-const MANDATORY_LESSON_MS = MANDATORY_LESSON_MINUTES * 60 * 1000;
-
-/** True se la guida dura esattamente 60 minuti (colori dell'agenda). */
-export const isMandatoryLessonDuration = (lesson: {
-  startsAt: Date;
-  endsAt: Date | null;
-}): boolean =>
-  lesson.endsAt != null &&
-  lesson.endsAt.getTime() - lesson.startsAt.getTime() === MANDATORY_LESSON_MS;
 
 /** Ore di guida obbligatorie. Quando diventano 8, si cambia qui. */
 export const REQUIRED_DRIVING_HOURS = 6;
@@ -82,4 +76,74 @@ export const mandatoryHoursProgress = (
     remainingMinutes: Math.max(0, requiredMinutes - completedMinutes),
     isCompleted: completedMinutes >= requiredMinutes,
   };
+};
+
+type ProgressPath = LicensePathLike & { id: string };
+
+type TimedLesson = { startsAt: Date; endsAt: Date | null };
+
+/** Le guide del percorso in corso; senza percorso aperto, tutte (come prima del REG-458). */
+const inOpenPath = <T extends { startsAt: Date }>(lessons: T[], paths: ProgressPath[]): T[] => {
+  const active = openPath(paths);
+  if (!active) return lessons;
+  return lessons.filter((lesson) => pathForDate(paths, lesson.startsAt)?.id === active.id);
+};
+
+export type StudentDrivingProgress = MandatoryHoursProgress & {
+  /** Guide completate nel percorso (qualunque durata): informativo. */
+  completedLessons: number;
+  /** Campi storici a conteggio, per le app già installate. */
+  requiredLessons: number;
+  remaining: number;
+};
+
+/**
+ * Avanzamento dell'obbligo di un allievo: le guide **completate** (già filtrate
+ * dal chiamante: niente esami) del percorso in corso, a minuti. Unica fonte per
+ * la scheda e la lista Allievi web e per l'API letta dall'app.
+ */
+export const studentDrivingProgress = (
+  completedLessons: TimedLesson[],
+  paths: ProgressPath[],
+): StudentDrivingProgress => {
+  const pathLessons = inOpenPath(completedLessons, paths);
+  return {
+    ...mandatoryHoursProgress(pathLessons),
+    completedLessons: pathLessons.length,
+    requiredLessons: REQUIRED_LESSONS_COUNT,
+    remaining: Math.max(0, REQUIRED_LESSONS_COUNT - pathLessons.length),
+  };
+};
+
+/** Stati che non consumano ore dell'obbligo: annullata e assente. */
+const NOT_COUNTING_STATUSES = new Set(["cancelled", "no_show"]);
+
+/**
+ * Quali guide di UN allievo sono «obbligatorie» (flag `mandatoryLesson`).
+ *
+ * Si scorrono in ordine di data le guide del percorso in corso, fatte e in
+ * programma (fuori annullate e assenze; gli esami li toglie il chiamante). Una
+ * guida è obbligatoria se i minuti delle guide prima di lei, portati a mezz'ore
+ * come nel contatore, non arrivano ancora all'obbligo. Così 12 mezz'ore sono
+ * tutte obbligatorie, e la tredicesima no.
+ */
+export const mandatoryLessonIds = (
+  guides: Array<TimedLesson & { id: string; status: string | null }>,
+  paths: ProgressPath[],
+  requiredMinutes: number = REQUIRED_DRIVING_MINUTES,
+): Set<string> => {
+  const counting = guides.filter(
+    (g) => !NOT_COUNTING_STATUSES.has((g.status ?? "").trim().toLowerCase()),
+  );
+  const ordered = inOpenPath(counting, paths).sort(
+    (a, b) => a.startsAt.getTime() - b.startsAt.getTime() || a.id.localeCompare(b.id),
+  );
+  const ids = new Set<string>();
+  let minutesBefore = 0;
+  for (const guide of ordered) {
+    if (creditedMinutes(minutesBefore) >= requiredMinutes) break;
+    ids.add(guide.id);
+    minutesBefore += lessonMinutes(guide);
+  }
+  return ids;
 };

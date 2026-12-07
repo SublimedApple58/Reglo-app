@@ -1,11 +1,11 @@
 import {
-  MANDATORY_LESSON_MINUTES,
   REQUIRED_DRIVING_MINUTES,
   REQUIRED_LESSONS_COUNT,
   creditedMinutes,
-  isMandatoryLessonDuration,
   lessonMinutes,
   mandatoryHoursProgress,
+  mandatoryLessonIds,
+  studentDrivingProgress,
 } from "@/lib/autoscuole/mandatory-lessons";
 
 const at = (iso: string) => new Date(iso);
@@ -18,30 +18,6 @@ const lesson = (startIso: string, minutes: number | null) => ({
 });
 const lessons = (...minutes: Array<number | null>) =>
   minutes.map((m, i) => lesson(`2026-09-${String(10 + i).padStart(2, "0")}T09:00:00Z`, m));
-
-describe("guide obbligatorie — colori agenda (prime 6 da 60')", () => {
-  it("l'obbligo agenda è di 6 guide da 60 minuti", () => {
-    expect(REQUIRED_LESSONS_COUNT).toBe(6);
-    expect(MANDATORY_LESSON_MINUTES).toBe(60);
-  });
-
-  it("conta la guida da esattamente 60 minuti", () => {
-    expect(isMandatoryLessonDuration(lesson("2026-09-18T09:00:00Z", 60))).toBe(true);
-  });
-
-  it("NON conta le altre durate né la guida senza fine", () => {
-    for (const minutes of [30, 45, 59, 61, 90]) {
-      expect(isMandatoryLessonDuration(lesson("2026-09-18T09:00:00Z", minutes))).toBe(false);
-    }
-    expect(isMandatoryLessonDuration(lesson("2026-09-18T09:00:00Z", null))).toBe(false);
-  });
-
-  it("regge il cambio d'ora legale: conta i millisecondi, non l'ora del giorno", () => {
-    const startsAt = new Date("2025-10-26T00:30:00Z");
-    const endsAt = new Date(startsAt.getTime() + 60 * 60 * 1000);
-    expect(isMandatoryLessonDuration({ startsAt, endsAt })).toBe(true);
-  });
-});
 
 describe("guide obbligatorie — contatore a ore (segnalazione Ricca)", () => {
   it("la soglia è di 6 ore", () => {
@@ -86,5 +62,110 @@ describe("guide obbligatorie — contatore a ore (segnalazione Ricca)", () => {
   it("ignora guide senza fine o con fine prima dell'inizio", () => {
     expect(lessonMinutes(lesson("2026-09-18T09:00:00Z", null))).toBe(0);
     expect(lessonMinutes(lesson("2026-09-18T09:00:00Z", -60))).toBe(0);
+  });
+});
+
+// REG-838 — la scritta «Obbligatoria» (flag `mandatoryLesson`) segue la stessa
+// regola a minuti del contatore.
+const guide = (
+  id: string,
+  startIso: string,
+  minutes: number | null,
+  status = "scheduled",
+) => ({ id, status, ...lesson(startIso, minutes) });
+const day = (i: number) => `2026-11-${String(1 + i).padStart(2, "0")}T09:00:00Z`;
+const series = (minutes: number[], status = "scheduled") =>
+  minutes.map((m, i) => guide(`g${i + 1}`, day(i), m, status));
+
+describe("guide obbligatorie — quali guide (REG-838)", () => {
+  it("due guide da 30' sono riconosciute (prima no)", () => {
+    expect([...mandatoryLessonIds(series([30, 30]), [])]).toEqual(["g1", "g2"]);
+  });
+
+  it("12 mezz'ore sono tutte obbligatorie, la tredicesima no", () => {
+    const ids = mandatoryLessonIds(series(Array(13).fill(30)), []);
+    expect(ids.size).toBe(12);
+    expect(ids.has("g13")).toBe(false);
+  });
+
+  it("6 guide da 60' esatte: obbligatorie, la settima no", () => {
+    const ids = mandatoryLessonIds(series(Array(7).fill(60)), []);
+    expect(ids.size).toBe(6);
+    expect(ids.has("g7")).toBe(false);
+  });
+
+  it("le guide da 90' contano i loro minuti: 4 obbligatorie, la quinta no", () => {
+    const ids = mandatoryLessonIds(series([90, 90, 90, 90, 90]), []);
+    expect([...ids]).toEqual(["g1", "g2", "g3", "g4"]);
+  });
+
+  it("guide Road da 55': sei fanno 6 ore come nel contatore (tolleranza 5')", () => {
+    const ids = mandatoryLessonIds(series(Array(8).fill(55)), []);
+    // 6 × 55' = 330' → nel contatore 5,5 h: la settima serve ancora.
+    expect(ids.size).toBe(7);
+    expect(ids.has("g8")).toBe(false);
+  });
+
+  it("annullate e assenze non consumano ore e non sono obbligatorie", () => {
+    const guides = [
+      guide("a", day(0), 60, "cancelled"),
+      guide("b", day(1), 60, "no_show"),
+      ...series(Array(6).fill(60)),
+      guide("dopo", day(20), 60),
+    ];
+    const ids = mandatoryLessonIds(guides, []);
+    expect(ids.has("a")).toBe(false);
+    expect(ids.has("b")).toBe(false);
+    expect(ids.size).toBe(6);
+    expect(ids.has("dopo")).toBe(false);
+  });
+
+  it("contano fatte e in programma, in ordine di data", () => {
+    const guides = [
+      guide("futura", "2026-12-20T09:00:00Z", 60),
+      ...series(Array(6).fill(60), "completed"),
+    ];
+    // Le sei fatte (novembre) riempiono l'obbligo: la futura non è obbligatoria.
+    expect(mandatoryLessonIds(guides, []).has("futura")).toBe(false);
+  });
+
+  it("conta solo il percorso in corso: con la seconda patente l'obbligo riparte", () => {
+    const paths = [
+      { id: "B", status: "obtained", startedAt: at("2026-01-01T00:00:00Z") },
+      { id: "A", status: "active", startedAt: at("2026-10-31T00:00:00Z") },
+    ];
+    const guides = [
+      ...Array.from({ length: 6 }, (_, i) =>
+        guide(`vecchia${i}`, `2026-03-${String(10 + i)}T09:00:00Z`, 60, "completed"),
+      ),
+      ...series([60, 60]),
+    ];
+    const ids = mandatoryLessonIds(guides, paths);
+    expect([...ids].sort()).toEqual(["g1", "g2"]);
+  });
+});
+
+describe("avanzamento dell'obbligo (scheda web e API app, REG-838)", () => {
+  it("minuti a mezz'ore e campi storici a conteggio", () => {
+    expect(studentDrivingProgress(lessons(30, 30, 60), [])).toEqual({
+      completedMinutes: 120,
+      requiredMinutes: REQUIRED_DRIVING_MINUTES,
+      remainingMinutes: 240,
+      isCompleted: false,
+      completedLessons: 3,
+      requiredLessons: REQUIRED_LESSONS_COUNT,
+      remaining: 3,
+    });
+  });
+
+  it("conta solo il percorso in corso", () => {
+    const paths = [
+      { id: "B", status: "obtained", startedAt: at("2026-01-01T00:00:00Z") },
+      { id: "A", status: "active", startedAt: at("2026-09-12T00:00:00Z") },
+    ];
+    // lessons() parte dal 10/09: le prime due cadono nel percorso B.
+    const progress = studentDrivingProgress(lessons(60, 60, 30, 30), paths);
+    expect(progress.completedMinutes).toBe(60);
+    expect(progress.completedLessons).toBe(2);
   });
 });

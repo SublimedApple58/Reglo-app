@@ -224,24 +224,40 @@ Nella multipla moto l'auto al seguito era **una sola per tutte le date**: bastav
 - `createExamEvent()`, `addExamStudent()`, `removeExamStudent()`, `cancelExamEvent()`
 - **Esaminatori e note dell'esame (REG-640, richiesta Solferino)**: colonna `AutoscuolaAppointment.examiners String[] @default([])` (migrazione `20261112090000_exam_examiners`, additiva) — nomi liberi di persone **esterne** (motorizzazione), non istruttori, quindi niente relazione. Come `notes`, replicati su **ogni riga** dell'esame. Regole in `lib/autoscuole/exam-examiners.ts` (`normalizeExaminers`: spazi, vuoti e doppioni via, max 5 da 80 caratteri). Si scrivono in creazione (`createExamEvent`, `addExamStudent`, `POST /api/autoscuole/exam` → `materializeExamSlot({ examiners })`; se il campo **manca** la riga nuova eredita quelli dell'esame, così un allievo aggiunto da un client vecchio non nasce senza) e si modificano con **`updateExamDetails({ appointmentIds, notes?, examiners? })`** (ex `updateExamNotes`; campo assente = invariato), esposta al mobile come `PATCH /api/autoscuole/exam` senza `startsAt`/`coInstructorIds`. Suggerimenti: `listExamExaminerSuggestions()` / `GET /api/autoscuole/exam/examiners` (nomi già usati dall'autoscuola, il più recente prima). Viaggiano nel bootstrap agenda (`examiners: true`). Web: `components/pages/Autoscuole/ExaminersField.tsx` (righe di nome con X, «Aggiungi esaminatore», suggerimenti in linea) in «Nuovo esame» e nel pannello esame, prima degli allievi. Note: sul web esistevano già sia in creazione sia nel pannello.
 - **Esami senza allievi (2026-07-16)**: un esame si può ora creare **senza selezionare allievi** (le autoscuole spesso non sanno subito chi parteciperà). Non esiste un'entità "esame": è un gruppo di righe `AutoscuolaAppointment` (una per allievo) con `type="esame"`. Per rappresentare un esame vuoto la colonna `AutoscuolaAppointment.studentId` è ora **nullable** (SOLO per gli esami: un esame vuoto = **1 riga segnaposto** con `studentId=null`; ogni altro tipo ha sempre uno studentId — invariante a livello applicativo). Tutte le vie di creazione (`createExamEvent`, `addExamStudent`, API route istruttori `POST /api/autoscuole/exam`, e il mobile che ri-chiama `createExam` sullo stesso slot) passano per l'helper condiviso **`materializeExamSlot()`**: 0 allievi → crea/mantiene 1 segnaposto; aggiungere il **primo** allievo **converte** il segnaposto (niente riga fantasma), gli altri ottengono righe proprie. Identità slot = `(companyId, "esame", startsAt, endsAt, instructorId)`. Il serializer (`mapCaseStudent`) mappa la riga senza allievo su uno **student sintetico** `{ id: "exam-empty[:apptId]", firstName: "Esame" }` così il client non dereferenzia mai `student` null; l'agenda web (`AutoscuoleAgendaPage`, helper `isExamPlaceholder`) e mobile (`weeklyAgenda.isExamPlaceholder`, `exam-manage`, `WeeklyLiveCard`, `WeeklyAgendaView`) escludono i segnaposto da conteggi/liste e mostrano "vuoto"/"Nessun allievo". La rimozione mantiene il guard "non puoi togliere l'ultimo allievo — usa Annulla esame" (si torna a vuoto solo cancellando l'esame). Migrazione: `20260716163809_exam_student_nullable` (solo `DROP NOT NULL`).
-### Contatore obbligo guide (ore) e colori agenda
+### Ore obbligatorie: contatore e «Obbligatoria» (una sola regola a minuti, REG-838)
 
-Le regole stanno in **`lib/autoscuole/mandatory-lessons.ts`**:
+Le regole stanno in **`lib/autoscuole/mandatory-lessons.ts`**. Dal **REG-838 (dicembre 2026)**
+c'è una regola sola, a minuti: l'obbligo è di `REQUIRED_DRIVING_HOURS` ore (6; quando diventano 8
+si cambia la costante) guidate nel **percorso in corso** (REG-458; senza percorso aperto tutta la
+storia). Ogni guida vale i suoi minuti, il totale va a mezz'ore con 5' di tolleranza
+(`creditedMinutes`: un'ora Road da 55' vale un'ora). `endsAt` nullo non conta.
 
-- **Contatore web (scheda e lista Allievi)** — `summary` di `getAutoscuolaStudentDrivingRegister`
-  e `getAutoscuolaStudentsWithProgress`. Dal **2026-11-06** (segnalazione Ricca) conta le **ore
-  guidate**: tutte le guide completate del percorso in corso, qualunque durata, sommate e portate a
-  mezz'ore con 5' di tolleranza (`mandatoryHoursProgress`, `creditedMinutes`). Campi
-  `completedMinutes` / `requiredMinutes` / `remainingMinutes`; la UI mostra «2,5/6 h». Soglia =
-  `REQUIRED_DRIVING_HOURS` (6; quando diventano 8 si cambia la costante). Prima contavano solo le
-  guide da 60' esatti: chi faceva mezz'ore restava a 0/6 e le guide Road (fine reale dal REG-723,
-  es. 55'/65') non contavano.
-- **Colori agenda** — `buildAppointmentGridFlags` → flag `mandatoryLesson`: restano le prime 6
-  guide da **esattamente** 60 minuti (`isMandatoryLessonDuration`, criterio 2026-06-12).
+- **Contatore** — `studentDrivingProgress(guideCompletate, percorsi)`: solo guide **completate**
+  (niente esami). Alimenta:
+  - il `summary` di `getAutoscuolaStudentDrivingRegister` e `getAutoscuolaStudentsWithProgress`
+    (scheda e lista Allievi web, «2,5/6 h»);
+  - **`GET /api/autoscuole/students/driving-progress`** (`getStudentsDrivingProgress`, staff;
+    `?studentId=` per un solo allievo), letto dall'app istruttore (lista Allievi, scheda allievo).
+    Risposta: `{ [studentId]: { completedMinutes, requiredMinutes, remainingMinutes, isCompleted,
+    completedLessons, requiredLessons, remaining } }`; chi non ha guide completate non c'è (= 0).
+  - Campi storici `completedLessons` / `requiredLessons` (6) / `remaining` a conteggio: restano
+    per le app già installate, nessuno li usa per l'obbligo.
+- **«Obbligatoria»** — flag `mandatoryLesson` di ogni guida in agenda
+  (`buildAppointmentGridFlags` → `mandatoryLessonIds`; in `getAutoscuolaAppointmentsFiltered` e nel
+  bootstrap agenda). Si scorrono in ordine di data le guide del percorso in corso, **fatte e in
+  programma** (fuori annullate, assenze ed esami; i posti di gruppo contano i loro minuti come nel
+  contatore): una guida è obbligatoria se i minuti prima di lei, a mezz'ore, non arrivano ancora
+  all'obbligo. Così 12 mezz'ore sono tutte obbligatorie e la tredicesima no. L'app la mostra come
+  «Obbligatoria» nel foglio guida e nella lista delle guide sovrapposte, **leggendo solo il flag**.
+  Il web oggi non la mostra; i colori dei blocchi in agenda seguono «Aspetto agenda» (REG-403/639),
+  non questo flag.
 
-`endsAt` nullo non conta (altrove vale 30 minuti, `computeAppointmentEnd`). Il gemello mobile
-(`reglo-mobile/src/utils/mandatoryLessons.ts`, contatore di `InstructorNotesScreen`) è ancora col
-criterio dei 60'.
+Storia: fino al 2026-11-06 il contatore contava le guide da 60' esatti (chi faceva mezz'ore
+restava a 0/6, segnalazione Ricca); fino al REG-838 il flag erano «le prime 6 guide da 60' esatti»
+e l'app scriveva «Obbligatoria» con una regola sua (meno di **8** ore di vita, guida di almeno 60',
+da `/api/autoscuole/students/completed-hours`), e contava l'obbligo sul telefono (ultime 500 guide
+dell'autoscuola, guide in corso comprese). `/completed-hours` resta, con la stessa forma: minuti
+grezzi al volante per il foglio Road «Con chi guidi?» e per le app installate prima del REG-838.
 
 **Lista Allievi (REG-635, 2026-10-26).** La lista legge solo le guide che possono
 contare (`status = "completed"` e `endsAt` non nullo) di tutti gli allievi mostrati, senza
@@ -254,10 +270,11 @@ lista (`take: 500` sui membri, i più recenti).
 `byLessonType` ("Tipi guida completati") continua invece a contare **tutte** le guide
 completate: è un riepilogo dei tipi svolti, non dell'obbligo.
 
-Gemello mobile: `reglo-mobile/src/utils/mandatoryLessons.ts` (usato da
-`StudentNotesDetailScreen` e `InstructorNotesScreen`) — da cambiare insieme.
+Gemello mobile: `reglo-mobile/src/utils/mandatoryLessons.ts` — solo formattazione e il conto dei
+percorsi chiusi nella scheda allievo (il server non li restituisce), con la stessa regola: da
+cambiare insieme.
 
-- `getAutoscuolaAppointmentsFiltered()` — lista agenda (light/full); annota ogni guida con `mandatoryLesson` (prime 6 guide individuali **da esattamente 60 minuti** non annullate dell'allievo, `REQUIRED_LESSONS_COUNT`; guide di altra durata non sono obbligatorie e non consumano slot — criterio 2026-06-12, ora in `lib/autoscuole/mandatory-lessons.ts`) ed `examNextDay` (esame il giorno dopo, da `case.drivingExamAt` o appuntamento esame) via `buildAppointmentGridFlags` — usati dai colori della vista griglia mobile
+- `getAutoscuolaAppointmentsFiltered()` — lista agenda (light/full); annota ogni guida con `mandatoryLesson` (dentro le ore dell'obbligo del percorso in corso, regola a minuti del REG-838: vedi «Ore obbligatorie» sopra) ed `examNextDay` (esame il giorno dopo, da `case.drivingExamAt` o appuntamento esame) via `buildAppointmentGridFlags` — `mandatoryLesson` lo legge l'app per «Obbligatoria» (non più per i colori, che seguono «Aspetto agenda»), `examNextDay` i colori della vista griglia mobile
 - `setExamPriorityOverride()` — manual exam priority toggle
 - `getLateCancellations()`, `resolveLateCancellation()` — late cancel management
 - **Cancellazioni staff dall'agenda web**: dal redesign 2026-07-20 il popover evento ha **un solo CTA** ("Annulla guida" / "Rimuovi dallo storico") che apre `CancelAppointmentDialog`. I vecchi due bottoni "Annulla"/"Cancella" e "Elimina definitivamente" sono stati rimossi dal web. Le action `cancelAutoscuolaAppointment` (`manual_cancel`), `deleteAutoscuolaAppointment` → `operationallyCancelAppointment` (`operational_cancel`) e `permanentlyCancelAutoscuolaAppointment` (`permanent_cancel`) restano SOLO per il mobile (e il trigger owner-notifications sull'annullo allievo). Limiti noti del permanent: nessun guard ruolo/proprietà, slot non liberati, penale non azzerata. Vedi la sezione "Redesign cancellazioni" sopra.

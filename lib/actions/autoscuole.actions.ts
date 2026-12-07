@@ -230,9 +230,9 @@ import {
   parseLessonPolicyFromLimits,
 } from "@/lib/autoscuole/lesson-policy";
 import {
-  REQUIRED_LESSONS_COUNT,
-  isMandatoryLessonDuration,
-  mandatoryHoursProgress,
+  mandatoryLessonIds,
+  studentDrivingProgress,
+  type StudentDrivingProgress,
 } from "@/lib/autoscuole/mandatory-lessons";
 import { ROLE_FORBIDDEN_MESSAGE, isOwnerMember, isStaffMember } from "@/lib/autoscuole/access";
 
@@ -2360,24 +2360,13 @@ const buildDrivingRegisterData = ({
     .map(([type, count]) => ({ type, count }))
     .sort((a, b) => b.count - a.count || a.type.localeCompare(b.type));
 
-  // Obbligo: dal 2026-11-06 si contano le ORE guidate (tutte le guide
-  // completate, qualunque durata), a mezz'ore — vedi `mandatory-lessons.ts`.
-  // Prima contavano solo le guide da 60 minuti esatti: mezz'ore e guide Road
-  // allineate all'orario reale restavano fuori (segnalazione Ricca).
-  // `byLessonType` qui sopra resta un riepilogo dei tipi svolti.
-  //
-  // REG-458 — e contano solo quelle del percorso IN CORSO. Prima si contava
-  // tutta la vita dell'allievo in autoscuola: chi apriva un secondo percorso se
-  // lo trovava gia' a "Obbligo completato" il primo giorno. Senza percorso
-  // aperto (allievo patentato, o nato prima che il percorso esistesse) resta il
-  // conteggio di sempre.
-  const activePath = openPath(paths);
-  const pathLessons = activePath
-    ? completedLessons.filter(
-        (lesson) => pathForDate(paths, lesson.startsAt)?.id === activePath.id,
-      )
-    : completedLessons;
-  const progress = mandatoryHoursProgress(pathLessons);
+  // Obbligo: ORE guidate (tutte le guide completate, qualunque durata) del
+  // percorso IN CORSO (REG-458), a mezz'ore — regola unica in
+  // `mandatory-lessons.ts`, la stessa che l'app legge da
+  // `/api/autoscuole/students/driving-progress` (REG-838). Senza percorso
+  // aperto resta il conteggio di sempre. `byLessonType` qui sopra resta un
+  // riepilogo dei tipi svolti.
+  const progress = studentDrivingProgress(completedLessons, paths);
 
   return {
     activeCase: activeCase
@@ -2402,17 +2391,9 @@ const buildDrivingRegisterData = ({
         obtainedAt: p.obtainedAt ? p.obtainedAt.toISOString() : null,
         licenseNumber: p.licenseNumber,
       })),
-    summary: {
-      // Guide completate nel percorso (qualunque durata): informativo.
-      completedLessons: pathLessons.length,
-      requiredLessons: REQUIRED_LESSONS_COUNT,
-      remaining: Math.max(0, REQUIRED_LESSONS_COUNT - pathLessons.length),
-      isCompleted: progress.isCompleted,
-      // L'obbligo vero, in minuti a mezz'ore: è quello che mostra il web.
-      completedMinutes: progress.completedMinutes,
-      requiredMinutes: progress.requiredMinutes,
-      remainingMinutes: progress.remainingMinutes,
-    },
+    // L'obbligo vero è in minuti a mezz'ore; `completedLessons` /
+    // `requiredLessons` / `remaining` sono i campi storici a conteggio.
+    summary: progress,
     byLessonType,
     lessons: drivingLessons.map((lesson) => {
       const end = computeAppointmentEnd({
@@ -3270,12 +3251,14 @@ const nextDayKey = (key: string) => {
 };
 
 /**
- * Per-appointment flags for the mobile agenda grid colors:
- *   - `mandatoryLesson`: the guide is among the student's first
- *     REQUIRED_LESSONS_COUNT (6) individual 60-MINUTE driving lessons
- *     (chronological, non-cancelled, group lessons and exams excluded).
- *     Guides of other durations are not mandatory lessons at all: they don't
- *     get the flag AND don't consume one of the 6 slots (criterio 2026-06-12).
+ * Per-appointment flags for the agenda:
+ *   - `mandatoryLesson`: the guide is within the student's mandatory driving
+ *     HOURS (REG-838): walking the student's guides of the CURRENT license path
+ *     chronologically (done + scheduled; cancelled, no-show and exams out), a
+ *     guide is mandatory while the minutes before it have not yet reached
+ *     `REQUIRED_DRIVING_HOURS`. Same rule as the student counter
+ *     (`mandatoryLessonIds` in `mandatory-lessons.ts`). The app shows it as
+ *     «Obbligatoria»; until REG-838 it was «the first 6 guides of exactly 60'».
  *   - `examNextDay`: the student has a driving exam the calendar day after
  *     this lesson (from `AutoscuolaCase.drivingExamAt` OR an exam-type
  *     appointment) — these guides are highlighted red in the grid.
@@ -3299,19 +3282,23 @@ const buildAppointmentGridFlags = async (
     ...new Set(guides.map((a) => a.studentId).filter((id): id is string => id != null)),
   ];
 
-  const [allGuides, cases, examAppointments] = await Promise.all([
-    // All individual guides of the involved students, to rank each lesson in
-    // the student's chronological history (first 6 = mandatory).
+  const [allGuides, paths, cases, examAppointments] = await Promise.all([
+    // All the guides of the involved students (group seats included: their
+    // minutes count toward the hours, as in the counter), to walk each
+    // student's history chronologically.
     prisma.autoscuolaAppointment.findMany({
       where: {
         companyId,
         studentId: { in: studentIds },
         type: { not: "esame" },
-        groupLessonId: null,
-        status: { not: "cancelled" },
+        status: { notIn: ["cancelled", "no_show"] },
       },
-      select: { id: true, studentId: true, startsAt: true, endsAt: true },
-      orderBy: { startsAt: "asc" },
+      select: { id: true, studentId: true, status: true, startsAt: true, endsAt: true },
+    }),
+    // REG-458: the hours are per license path (the one in progress).
+    prisma.autoscuolaLicensePath.findMany({
+      where: { companyId, studentId: { in: studentIds } },
+      select: { id: true, studentId: true, status: true, startedAt: true },
     }),
     prisma.autoscuolaCase.findMany({
       where: { companyId, studentId: { in: studentIds }, drivingExamAt: { not: null } },
@@ -3328,17 +3315,24 @@ const buildAppointmentGridFlags = async (
     }),
   ]);
 
-  // First-6 set per student (ids — robust against equal timestamps).
-  // Only EXACTLY-60-minute guides are eligible: shorter/longer guides are not
-  // mandatory lessons and don't consume one of the 6 slots either.
-  const mandatoryIds = new Set<string>();
-  const perStudentCount = new Map<string, number>();
+  const guidesByStudent = new Map<string, typeof allGuides>();
   for (const g of allGuides) {
     if (!g.studentId) continue; // studentless exam placeholder (not a guide)
-    if (!isMandatoryLessonDuration(g)) continue;
-    const n = perStudentCount.get(g.studentId) ?? 0;
-    if (n < REQUIRED_LESSONS_COUNT) mandatoryIds.add(g.id);
-    perStudentCount.set(g.studentId, n + 1);
+    const list = guidesByStudent.get(g.studentId) ?? [];
+    list.push(g);
+    guidesByStudent.set(g.studentId, list);
+  }
+  const pathsByStudent = new Map<string, typeof paths>();
+  for (const p of paths) {
+    const list = pathsByStudent.get(p.studentId) ?? [];
+    list.push(p);
+    pathsByStudent.set(p.studentId, list);
+  }
+  const mandatoryIds = new Set<string>();
+  for (const [studentId, list] of guidesByStudent) {
+    for (const id of mandatoryLessonIds(list, pathsByStudent.get(studentId) ?? [])) {
+      mandatoryIds.add(id);
+    }
   }
 
   // Exam day keys per student (case date + exam appointments).
@@ -13898,6 +13892,72 @@ export async function resolveLateCancellation(
   }
 }
 
+/**
+ * Avanzamento dell'obbligo guide di ogni allievo dell'autoscuola (REG-838), per
+ * l'app istruttore: lista allievi e scheda allievo. Stessa regola della scheda
+ * web (`studentDrivingProgress`: guide completate del percorso in corso, a
+ * mezz'ore), così web e app danno lo stesso numero. Contiene anche i campi
+ * storici a conteggio (`completedLessons` / `requiredLessons`). Con
+ * `studentId` legge solo quell'allievo (scheda allievo dell'app).
+ */
+export async function getStudentsDrivingProgress(studentId?: string | null) {
+  try {
+    const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
+    const companyId = membership.companyId;
+
+    const [lessons, paths] = await Promise.all([
+      // Solo ciò che può contare: guide completate con una fine registrata.
+      prisma.autoscuolaAppointment.findMany({
+        where: {
+          companyId,
+          studentId: studentId ? studentId : { not: null },
+          status: "completed",
+          endsAt: { not: null },
+          type: { not: "esame" },
+        },
+        select: { studentId: true, startsAt: true, endsAt: true },
+      }),
+      prisma.autoscuolaLicensePath.findMany({
+        where: { companyId, ...(studentId ? { studentId } : {}) },
+        select: { id: true, studentId: true, status: true, startedAt: true },
+      }),
+    ]);
+
+    const lessonsByStudent = new Map<string, Array<{ startsAt: Date; endsAt: Date | null }>>();
+    for (const lesson of lessons) {
+      if (!lesson.studentId) continue;
+      const list = lessonsByStudent.get(lesson.studentId) ?? [];
+      list.push(lesson);
+      lessonsByStudent.set(lesson.studentId, list);
+    }
+    const pathsByStudent = new Map<string, typeof paths>();
+    for (const path of paths) {
+      const list = pathsByStudent.get(path.studentId) ?? [];
+      list.push(path);
+      pathsByStudent.set(path.studentId, list);
+    }
+
+    // Solo gli allievi con almeno una guida: chi manca è a 0 (l'app lo sa).
+    const data: Record<string, StudentDrivingProgress> = {};
+    for (const [studentId, list] of lessonsByStudent) {
+      data[studentId] = studentDrivingProgress(list, pathsByStudent.get(studentId) ?? []);
+    }
+    return { success: true, data };
+  } catch (error) {
+    return { success: false, message: formatError(error) };
+  }
+}
+
+/**
+ * Minuti grezzi al volante per allievo (tutta la storia, guide in corso
+ * comprese). NON è l'obbligo: lo leggono il foglio Road «Con chi guidi?» (ore
+ * al volante) e, solo nelle app installate prima del REG-838, la scritta
+ * «Obbligatoria». L'obbligo è `getStudentsDrivingProgress` + flag
+ * `mandatoryLesson`. Non toccare la forma della risposta.
+ */
 export async function getStudentsCompletedDrivingMinutes() {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
