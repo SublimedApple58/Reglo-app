@@ -109,6 +109,16 @@ export type ServiceLimits = {
    */
   roadEnabled?: boolean;
   /**
+   * Reglo Gestionale (REG-961) — fascicolo digitale, cassa e fatture,
+   * Motorizzazione (plans/gestionale/002 e 003). Si accende SOLO dal
+   * backoffice, nasce spento per tutte: vale solo `=== true`. Finché è spento
+   * l'autoscuola non vede e non riceve niente di nuovo (nessuna route, nessun
+   * file diverso). Pensato per poter funzionare anche da solo: non dipende da
+   * Road, Aula, Segretaria o dal resto della suite.
+   * Vedi docs/features/gestionale-module.md.
+   */
+  gestionaleEnabled?: boolean;
+  /**
    * Modalità "solo Segretaria": la company ha attivato SOLO il modulo
    * segreteria vocale AI, non l'intera suite autoscuole. Quando true la web
    * app mostra unicamente l'area Segretaria + le sue impostazioni (niente
@@ -237,6 +247,18 @@ export const isRoadEnabled = (
   !isSecretaryOnly(services) &&
   !isConsortium(services) &&
   !isAffiliateWithoutReglo(services);
+
+/**
+ * true se la company ha acceso il modulo Reglo Gestionale (REG-961) dal
+ * backoffice. Vale solo `=== true`; mai per un consorzio, che non è
+ * un'autoscuola. Non guarda lo stato del servizio né gli altri moduli: il
+ * gestionale deve poter vivere da solo.
+ */
+export const isGestionaleEnabled = (
+  services: CompanyServiceInfo[] | null | undefined,
+): boolean =>
+  getServiceLimits(services, "AUTOSCUOLE").gestionaleEnabled === true &&
+  !isConsortium(services);
 
 /**
  * Id della company CONSORZIO a cui questa autoscuola è collegata, oppure null.

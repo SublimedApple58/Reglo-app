@@ -4,6 +4,7 @@ import { ROLE_FORBIDDEN_MESSAGE, isStudentMember } from "@/lib/autoscuole/access
 import {
   affiliateConsorzioId,
   isConsortium,
+  isGestionaleEnabled,
   isServiceActive,
   normalizeCompanyServices,
   type ServiceKey,
@@ -120,4 +121,22 @@ export async function requireAutoscuoleOrAffiliate() {
   }
 
   throw new Error("SERVICE_NOT_ACTIVE");
+}
+
+export const GESTIONALE_NOT_ACTIVE = "GESTIONALE_NOT_ACTIVE";
+
+/**
+ * Guardia di tutto ciò che appartiene al modulo Reglo Gestionale (REG-961):
+ * fascicolo, cassa, Motorizzazione, elenco comuni. Prima riga di ogni route o
+ * action del gestionale. Ogni membro dell'autoscuola, allievi compresi (il
+ * fascicolo lo compila l'allievo); i controlli di ruolo restano alle singole
+ * route. Non richiede il servizio AUTOSCUOLE attivo: il gestionale deve
+ * poter funzionare anche da solo.
+ */
+export async function requireGestionaleAccess() {
+  const context = await getActiveCompanyContext();
+  if (!isGestionaleEnabled(normalizeCompanyServices(context.company.services))) {
+    throw new Error(GESTIONALE_NOT_ACTIVE);
+  }
+  return context;
 }

@@ -1,0 +1,35 @@
+# Modulo «Reglo Gestionale» (REG-961)
+
+Interruttore generale del gestionale: fascicolo digitale (Fase 1), cassa e fatture (Fase 2), pratiche con la Motorizzazione (Fase 3). Piani in `~/Developer/reglo/plans/gestionale/` (002, 003, 005).
+
+**Regola (Tiziano, 8/12/2026): il gestionale non deve toccare l'esperienza attuale delle autoscuole.** Finché il modulo è spento l'autoscuola usa Reglo esattamente come oggi: nessuna sezione, nessuna route che risponde, nessuna notifica, nessun file scaricato diverso.
+
+## Come funziona
+
+- Flag `CompanyService.limits.gestionaleEnabled` del servizio AUTOSCUOLE (stesso pattern di `roadEnabled`). Nessuna migrazione: `limits` è JSON.
+- **Si accende solo dal backoffice interno**: `/backoffice` › Autoscuole › «Gestisci» › card «Reglo Gestionale» › «Modulo attivo», poi «Salva modifiche». Le impostazioni della web app lo leggono soltanto.
+- **Nasce spento per tutte.** Vale solo `=== true`; mai per un consorzio.
+- **Standalone**: `isGestionaleEnabled` non guarda lo stato del servizio né gli altri moduli (Road, Aula, Segretaria). Una vista «solo gestionale» (come «solo Segretaria») non esiste ancora: si farà quando servirà.
+- **Sotto-moduli** (002): «Fascicolo digitale» (F1.1) e «Cassa e fatture» (F2.1) esistono solo col Gestionale acceso.
+
+## File
+
+| File | Ruolo |
+|---|---|
+| `lib/services.ts` | `gestionaleEnabled` in `ServiceLimits`, `isGestionaleEnabled(services)` |
+| `lib/service-access.ts` | `requireGestionaleAccess()`: prima riga di ogni route o action del gestionale (errore `GESTIONALE_NOT_ACTIVE`). Ogni membro dell'autoscuola, allievi compresi; i ruoli li controlla la singola route |
+| `components/pages/Backoffice/BackofficeGestionaleCard.tsx` | Card dell'interruttore nel drawer dell'autoscuola (stesso schema di «Reglo Road») |
+| `components/pages/Backoffice/BackofficeCompaniesPage.tsx` | Monta la card sotto «Reglo Road» |
+| `tests/unit/services/gestionale-module.test.ts` | Spento di default, solo `true`, standalone, mai per i consorzi |
+
+## Cosa c'è già dietro il modulo
+
+| Cosa | Col modulo spento | Col modulo acceso |
+|---|---|---|
+| Variante «Portale» di foto e firma (REG-843, [student-photo-signature.md](student-photo-signature.md)) | File identico a prima: 72 dpi, obiettivo firma 35 KB | Limiti ufficiali Appendice B, 200 dpi, firma ≤ 20 KB. Pixel identici nei due casi |
+| `/api/geo/*` elenco comuni e stati esteri (REG-879, [elenco-comuni.md](elenco-comuni.md)) | 403 «Modulo Gestionale non attivo» | Risponde |
+| Specifiche Motorizzazione (REG-878, [motorizzazione.md](motorizzazione.md)) | Solo file nel repo, nessun codice le esegue | Idem |
+
+## Regola per i task nuovi
+
+Ogni route, action, job, notifica o sezione del gestionale controlla il modulo: `requireGestionaleAccess()` lato server, `isGestionaleEnabled()` per mostrare o nascondere interfaccia e per i job (che girano per tutte le autoscuole e devono saltare quelle col modulo spento). Se un cambiamento tocca qualcosa che le autoscuole usano già (come la variante Portale), il comportamento vecchio resta per chi ha il modulo spento.

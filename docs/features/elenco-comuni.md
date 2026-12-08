@@ -17,10 +17,11 @@ Un solo elenco, con ricerca, per scegliere un luogo **senza testo libero**: luog
 | `lib/geo/italian-places.ts` | `searchComuni`, `getComune`, `listProvince`, `getProvincia`, `searchStatiEsteri`, `getStatoEstero`, `normalizePlaceText` |
 | `app/api/geo/comuni/route.ts` | `GET ?q=&uso=nascita\|residenza&data=AAAA-MM-GG` → `{ comuni }`; `GET ?catastale=&data=` → `{ comune }` |
 | `app/api/geo/stati-esteri/route.ts` | `GET ?q=&uso=` → `{ stati }`; `GET ?codice=Z…` → `{ stato }` |
+| `lib/geo/route-guard.ts` | Guardia comune: 403 a modulo Gestionale spento, 401 senza accesso |
 | `app/api/geo/province/route.ts` | `GET` → `{ province: [{ sigla, nome, regione }] }` |
 | `tests/unit/geo/italian-places.test.ts`, `tests/integration/api/geo-places.test.ts` | Casi veri (Rossano → Corigliano-Rossano, Camairago MI → LO → Castelgerundo, Abano → Abano Terme, Bozen) |
 
-Le route chiedono `requireServiceAccess("AUTOSCUOLE")`: ogni membro dell'autoscuola, allievi compresi, da web (sessione) o app (bearer). Il middleware non tocca `/api`.
+Le route passano da `guardGeoRoute()` (`lib/geo/route-guard.ts`) → `requireGestionaleAccess()`: solo col **modulo Gestionale acceso** (REG-961, [gestionale-module.md](gestionale-module.md)), altrimenti 403; senza sessione o token 401. Ogni membro dell'autoscuola, allievi compresi, da web (sessione) o app (bearer). Il middleware non tocca `/api`.
 
 ## Ricerca
 
