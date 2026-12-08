@@ -121,12 +121,13 @@ import {
   updateOpenPath,
 } from "@/lib/autoscuole/license-path-writes";
 import {
-  CASE_STATUSES,
   F1_CASE_STATUSES,
   findCurrentCase,
-  isOpenCaseStatus,
+  isCaseStatus,
+  pickActiveCase,
   pickCurrentCase,
 } from "@/lib/autoscuole/cases";
+import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
 import {
   licensesObtainedBeforeCurrent,
   openPath,
@@ -257,9 +258,9 @@ const createStudentSchema = z.object({
 const createCaseSchema = z.object({
   studentId: z.string().uuid(),
   category: z.string().optional(),
-  // REG-847: da qui si scrivono solo gli stati del fascicolo; gli altri sono
-  // della Motorizzazione (F3).
-  status: z.enum(F1_CASE_STATUSES).optional(),
+  // REG-847, modulo «Gestionale» acceso: solo gli stati del fascicolo
+  // (`F1_CASE_STATUSES`), controllati in `createAutoscuolaCase`.
+  status: z.string().optional(),
   theoryExamAt: z.string().optional(),
   drivingExamAt: z.string().optional(),
   pinkSheetExpiresAt: z.string().optional(),
@@ -303,7 +304,8 @@ const createAppointmentSchema = z.object({
 
 const updateCaseStatusSchema = z.object({
   caseId: z.string().uuid(),
-  status: z.enum(CASE_STATUSES),
+  // REG-847, modulo acceso: solo gli stati di `CASE_STATUSES` (controllo nell'azione).
+  status: z.string().min(1),
 });
 
 const cancelAppointmentSchema = z.object({
@@ -2328,11 +2330,12 @@ const buildDrivingRegisterData = ({
   /** REG-458 — i percorsi patente dell'allievo. Vuoto = comportamento storico. */
   paths?: DrivingRegisterPathRow[];
 }) => {
-  // REG-847: la pratica del percorso aperto; senza, l'ultima pratica aperta.
-  const openPathId = paths.find((p) => p.status === "active")?.id ?? null;
-  const currentCase = pickCurrentCase(cases, openPathId);
-  const activeCase =
-    currentCase && isOpenCaseStatus(currentCase.status) ? currentCase : null;
+  // REG-847: la pratica del percorso aperto; senza pratiche collegate (modulo
+  // «Gestionale» spento) la regola di prima: l'ultima pratica aperta.
+  const activeCase = pickActiveCase(
+    cases,
+    paths.find((p) => p.status === "active")?.id ?? null,
+  );
 
   const drivingLessons = [...lessons]
     .filter((lesson) => isDrivingLessonType(lesson.type))
@@ -3225,29 +3228,55 @@ export async function createAutoscuolaCase(input: z.infer<typeof createCaseSchem
       return { success: false, message: "Allievo non valido per questa company." };
     }
 
-    // REG-847: una pratica per percorso. Si prende (o nasce) quella del
-    // percorso aperto e ci si scrivono i dati passati.
-    const newCase = await prisma.$transaction(async (tx) => {
-      const path = await ensureActivePath(tx, {
-        companyId,
-        studentId: payload.studentId,
-      });
-      return tx.autoscuolaCase.update({
-        where: { licensePathId: path.id },
-        data: {
-          ...(payload.category !== undefined ? { category: payload.category || null } : {}),
-          ...(payload.status ? { status: payload.status } : {}),
-          ...(payload.theoryExamAt ? { theoryExamAt: new Date(payload.theoryExamAt) } : {}),
-          ...(payload.drivingExamAt ? { drivingExamAt: new Date(payload.drivingExamAt) } : {}),
-          ...(payload.pinkSheetExpiresAt
-            ? { pinkSheetExpiresAt: new Date(payload.pinkSheetExpiresAt) }
-            : {}),
-          ...(payload.medicalExpiresAt
-            ? { medicalExpiresAt: new Date(payload.medicalExpiresAt) }
-            : {}),
-        },
-      });
-    });
+    // REG-847, modulo «Gestionale» acceso: una pratica per percorso. Si prende
+    // (o nasce) quella del percorso aperto e ci si scrivono i dati passati.
+    // A modulo spento: come sempre, una riga nuova.
+    const gestionale = await isGestionaleEnabled(companyId);
+    if (
+      gestionale &&
+      payload.status &&
+      !(F1_CASE_STATUSES as readonly string[]).includes(payload.status)
+    ) {
+      return { success: false, message: "Stato pratica non valido." };
+    }
+    const newCase = gestionale
+      ? await prisma.$transaction(async (tx) => {
+          const path = await ensureActivePath(tx, {
+            companyId,
+            studentId: payload.studentId,
+          });
+          return tx.autoscuolaCase.update({
+            where: { licensePathId: path.id },
+            data: {
+              ...(payload.category !== undefined ? { category: payload.category || null } : {}),
+              ...(payload.status ? { status: payload.status } : {}),
+              ...(payload.theoryExamAt ? { theoryExamAt: new Date(payload.theoryExamAt) } : {}),
+              ...(payload.drivingExamAt ? { drivingExamAt: new Date(payload.drivingExamAt) } : {}),
+              ...(payload.pinkSheetExpiresAt
+                ? { pinkSheetExpiresAt: new Date(payload.pinkSheetExpiresAt) }
+                : {}),
+              ...(payload.medicalExpiresAt
+                ? { medicalExpiresAt: new Date(payload.medicalExpiresAt) }
+                : {}),
+            },
+          });
+        })
+      : await prisma.autoscuolaCase.create({
+          data: {
+            companyId,
+            studentId: payload.studentId,
+            category: payload.category ?? null,
+            status: payload.status ?? "iscritto",
+            theoryExamAt: payload.theoryExamAt ? new Date(payload.theoryExamAt) : null,
+            drivingExamAt: payload.drivingExamAt ? new Date(payload.drivingExamAt) : null,
+            pinkSheetExpiresAt: payload.pinkSheetExpiresAt
+              ? new Date(payload.pinkSheetExpiresAt)
+              : null,
+            medicalExpiresAt: payload.medicalExpiresAt
+              ? new Date(payload.medicalExpiresAt)
+              : null,
+          },
+        });
 
     return { success: true, data: newCase };
   } catch (error) {
@@ -8333,6 +8362,12 @@ export async function updateAutoscuolaCaseStatus(
       return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
     }
     const payload = updateCaseStatusSchema.parse(input);
+    if (
+      !isCaseStatus(payload.status) &&
+      (await isGestionaleEnabled(membership.companyId))
+    ) {
+      return { success: false, message: "Stato pratica non valido." };
+    }
 
     const updated = await prisma.autoscuolaCase.update({
       where: { id: payload.caseId, companyId: membership.companyId },
@@ -9844,15 +9879,21 @@ export async function updateStudentPhase(
     });
 
     if (payload.theoryExamDate !== undefined) {
-      // REG-847: la pratica del percorso aperto. Se l'allievo non ne ha
-      // ancora una (prima di REG-847 la data si perdeva in silenzio), nasce
-      // con il percorso — ma mai per un patentato, che non ha un percorso aperto.
+      // REG-847: la pratica del percorso aperto (senza pratiche collegate,
+      // cioe' a modulo «Gestionale» spento: la creata per ultima, come prima).
+      // Solo a modulo acceso, se l'allievo non ne ha nessuna nasce con il
+      // percorso — mai per un patentato, che non ha un percorso aperto.
       let latestCase = await findCurrentCase(
         prisma,
         { companyId: membership.companyId, studentId: payload.studentId },
         { id: true },
       );
-      if (!latestCase && payload.theoryExamDate && payload.phase !== "PATENTATO") {
+      if (
+        !latestCase &&
+        payload.theoryExamDate &&
+        payload.phase !== "PATENTATO" &&
+        (await isGestionaleEnabled(membership.companyId))
+      ) {
         latestCase = await prisma.$transaction(async (tx) => {
           const path = await ensureActivePath(tx, {
             companyId: membership.companyId,

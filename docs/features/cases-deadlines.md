@@ -7,23 +7,32 @@
 > Riferimenti: `plans/gestionale/002-fase1-fase2-analisi-prodotto.md` §8.2 e
 > `plans/gestionale/003-integrazione-motorizzazione-progetto.md` §2.3.
 >
+> ⚠️ **Solo con il modulo «Gestionale» acceso** (`limits.gestionaleEnabled`,
+> REG-961; helper `lib/autoscuole/gestionale.ts`). Regola dell'8/12/2026: **a
+> modulo spento niente cambia** — pratiche «iscritto» scollegate dal percorso,
+> nessuna pratica nuova col percorso, lettori che danno la stessa riga di prima.
+>
 > Le pagine web **Pratiche** e **Scadenze** restano spente (`notFound()`); la
 > scheda pratica nuova arriva con T-1.25 (+ blocco Motorizzazione, 003 #18).
 
-## Regole
-- **Una pratica per percorso** (`licensePathId` unico). Nasce con il percorso e si
-  chiude con lui: lo fa `lib/autoscuole/license-path-writes.ts`
-  (`ensureActivePath`, `openNewPath` → `ensureCaseForPath`; `closeActivePath` →
-  `closeCaseForPath`). Chi apre o chiude un percorso non deve ricordarsene.
+## Regole (modulo acceso)
+- **Una pratica per percorso** (`licensePathId` unico). Nasce e si chiude col
+  percorso: `lib/autoscuole/license-path-writes.ts` chiama `syncCaseWithPath`
+  dopo ogni scrittura, che a modulo spento non fa niente.
+- **All'accensione del modulo** si convertono le pratiche dell'autoscuola:
+  `convertCompanyCases` (`lib/autoscuole/case-conversion.ts`), da REG-961 o a mano
+  con `scripts/gestionale/reg847-converti-pratiche.ts --company <id> [--apply]`.
 - Un percorso aperto che trova una pratica **scollegata** dello stesso allievo se
-  la prende (le date d'esame scritte lì restano).
-- La **pratica corrente** = quella del percorso aperto, altrimenti la più recente:
-  `findCurrentCase` (una query) o `pickCurrentCase` (su righe già caricate).
-- `category` è storico: la categoria vera è quella del percorso (aggiornata anche
-  da `updateOpenPath`).
-- Le guide **non** si legano alla pratica (`AutoscuolaAppointment.caseId` resta
-  null; lo scambio guide lo azzera). Le ore e i tipi svolti si contano per allievo
-  / percorso, mai per `caseId`.
+  la prende (diventa `incomplete`; le date d'esame restano).
+- Scelta della pratica nei lettori — **uguale a prima quando nessuna pratica è
+  collegata**, cioè sempre a modulo spento:
+  - `findCurrentCase` / `pickCurrentCase` (date d'esame): pratica del percorso
+    aperto, altrimenti la creata per ultima;
+  - `pickActiveCase` (registro guide, lesson policy): pratica del percorso aperto
+    se non chiusa, altrimenti l'aperta aggiornata per ultima.
+- `category` è storico: la categoria vera è quella del percorso.
+- Le guide **non** si legano alla pratica (`caseId` sempre null). A modulo acceso la
+  lesson policy non filtra più per `caseId`; a modulo spento sì, come prima.
 
 ## Stati (`status`)
 `incomplete` → `ready` → `sending` → `sent` → `to_fix` / `payment_retry` / `blocked` → `pink_sheet` → `closed`
@@ -46,33 +55,32 @@
 | Motorizzazione | `practiceType`, `ministryVariant`, `ministryStatus`, `marcaOperativa`, `ministryProtocol`, `paymentCode`, `sentDataHash`, `lastErrorCode`, `lastErrorMessage`, `attempts`, `submittedByUserId` (→ `User`), `submittedAt`, `lastSyncedAt` | F3 |
 
 ## Migrazione `20261208230000_reg847_autoscuola_case`
-Additiva. Poi converte i dati (passi rieseguibili):
-1. per ogni allievo il percorso corrente (aperto, altrimenti l'ultimo chiuso) si
-   prende la pratica più recente, e ne eredita la categoria se mancava;
-2. stati storici → `closed` se il percorso è chiuso o se è un doppione, altrimenti
-   `incomplete`;
-3. ogni percorso senza pratica ne riceve una (`incomplete` se aperto, `closed` se no).
-Restano scollegate solo le pratiche di allievi senza percorso (56 in prod l'8/12) e
-i doppioni.
+Solo DDL additivo (colonne, indice unico su `licensePathId`, indice
+`companyId,status`, FK verso percorso e `User`). Nessuna riga toccata. La
+conversione è per autoscuola (vedi sopra): in prova su dev, l'autoscuola di test
+passa da 2 pratiche «iscritto» a 2 `closed` + 11 `incomplete`, e una seconda
+esecuzione non cambia niente.
 
 ## Lettori
 - `app/api/autoscuole/me/route.ts` — date d'esame dalla pratica corrente.
-- `app/api/mobile/auth/student-register/route.ts` — non crea più la pratica a mano:
-  `ensureActivePath` / `updateOpenPath` creano percorso + pratica.
-- `lib/autoscuole/lesson-policy.ts` — pratica corrente; tipi di guida svolti per
-  allievo (prima filtrava per `caseId`, che non è mai valorizzato).
+- `app/api/mobile/auth/student-register/route.ts` — crea la pratica «iscritto»
+  come sempre; a modulo acceso anche il percorso aperto, che se la prende.
+- `lib/autoscuole/lesson-policy.ts` — `pickActiveCase`; filtro per `caseId` solo a
+  modulo spento (come prima).
 - `lib/autoscuole/exam-priority.ts`, `theory-reminders.ts` — leggono le date su
   tutte le pratiche: invariati.
 - `lib/autoscuole/communications.ts` (`processAutoscuolaCaseDeadlines`) — invariato.
 - `lib/actions/autoscuole.actions.ts` — `buildDrivingRegisterData` (pratica attiva
   = quella del percorso aperto), lista e dettaglio allievo (`theoryExamAt` dalla
-  pratica corrente), cambio fase (data esame teoria sulla pratica corrente,
-  creata col percorso se mancava), `createAutoscuolaCase` (pratica del percorso
-  aperto), `getAutoscuolaDeadlines`.
+  pratica corrente), cambio fase (data esame teoria sulla pratica corrente; a
+  modulo acceso creata col percorso se mancava), `createAutoscuolaCase` e
+  `updateAutoscuolaCaseStatus` (a modulo acceso: pratica del percorso aperto e solo
+  stati nuovi; a modulo spento come prima), `getAutoscuolaDeadlines`.
 - `lib/actions/autoscuole-swap.actions.ts` — `caseId: null` sulla guida ceduta.
 
 ## Key files
-- `lib/autoscuole/case-status.ts`, `lib/autoscuole/cases.ts`
+- `lib/autoscuole/gestionale.ts` (interruttore), `case-status.ts`, `cases.ts`,
+  `case-conversion.ts`, `scripts/gestionale/reg847-converti-pratiche.ts`
 - `lib/autoscuole/license-path-writes.ts`
 - `lib/actions/autoscuole.actions.ts`, `lib/autoscuole/communications.ts`
 - `components/pages/Autoscuole/AutoscuoleCasesPage.tsx` (spenta, non importata),

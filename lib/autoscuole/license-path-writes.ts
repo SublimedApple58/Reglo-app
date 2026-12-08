@@ -2,7 +2,7 @@ import type { AutoscuolaLicensePath, Prisma } from "@prisma/client";
 
 import { prisma } from "@/db/prisma";
 
-import { closeCaseForPath, ensureCaseForPath } from "./cases";
+import { syncCaseWithPath } from "./cases";
 import { asLicensePathStatus, type LicensePathStatus } from "./license-paths";
 
 /**
@@ -20,7 +20,8 @@ import { asLicensePathStatus, type LicensePathStatus } from "./license-paths";
  * impedisce che qualcun altro scriva quei campi per conto suo.
  *
  * REG-847: qui nasce e si chiude anche la **pratica** (`AutoscuolaCase`), una
- * per percorso. Chi apre o chiude un percorso passa da qui e se la ritrova.
+ * per percorso — solo con il modulo «Gestionale» acceso (`syncCaseWithPath`).
+ * A modulo spento queste funzioni fanno esattamente quello che facevano prima.
  */
 
 type Db = Prisma.TransactionClient | typeof prisma;
@@ -117,7 +118,7 @@ export async function ensureActivePath(
     select: PATH_SELECT,
   });
   if (existing) {
-    await ensureCaseForPath(tx, existing);
+    await syncCaseWithPath(tx, existing);
     return existing;
   }
 
@@ -146,7 +147,7 @@ export async function ensureActivePath(
     select: PATH_SELECT,
   });
   await syncMemberMirror(tx, params);
-  await ensureCaseForPath(tx, created);
+  await syncCaseWithPath(tx, created);
   return created;
 }
 
@@ -202,7 +203,7 @@ export async function closeActivePath(
     companyId: params.companyId,
     studentId: params.studentId,
   });
-  await closeCaseForPath(tx, closed.id);
+  await syncCaseWithPath(tx, closed);
   return closed;
 }
 
@@ -236,7 +237,7 @@ export async function openNewPath(
     companyId: params.companyId,
     studentId: params.studentId,
   });
-  await ensureCaseForPath(tx, created);
+  await syncCaseWithPath(tx, created);
   return created;
 }
 
@@ -266,10 +267,6 @@ export async function updateOpenPath(
     companyId: params.companyId,
     studentId: params.studentId,
   });
-  // La categoria storica sulla pratica segue il percorso.
-  await tx.autoscuolaCase.updateMany({
-    where: { licensePathId: updated.id },
-    data: { category: updated.licenseCategory },
-  });
+  await syncCaseWithPath(tx, updated);
   return updated;
 }
