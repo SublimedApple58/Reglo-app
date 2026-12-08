@@ -13,6 +13,8 @@ import { signIn } from "@/auth";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 import { signImpersonationGrant } from "@/lib/impersonation-grant";
 import { normalizeCompanyServices, type ServiceKey } from "@/lib/services";
+import { isGestionaleEnabledInLimits } from "@/lib/autoscuole/gestionale";
+import { convertCompanyCases } from "@/lib/autoscuole/case-conversion";
 import { getTwilioClient, VOICE_WEBHOOK_BASE_URL } from "@/lib/twilio";
 import { telnyxFetch, TELNYX_WEBHOOK_BASE_URL } from "@/lib/telnyx";
 import { getBackofficeIdentity } from "@/lib/backoffice-auth";
@@ -152,6 +154,18 @@ export async function updateCompanyService(input: z.infer<typeof updateCompanySe
         companyId: payload.companyId,
         segments: [AUTOSCUOLE_CACHE_SEGMENTS.SETTINGS],
       });
+
+      // REG-847: modulo «Gestionale» acceso → pratiche dell'autoscuola
+      // convertite (collegate ai percorsi, stati nuovi). Idempotente: gira a
+      // ogni salvataggio col modulo acceso, cosi' copre anche chi l'aveva
+      // acceso prima del rilascio. Se fallisce, risalvare la riprova.
+      const saved = await prisma.companyService.findFirst({
+        where: { companyId: payload.companyId, serviceKey: "AUTOSCUOLE" },
+        select: { limits: true },
+      });
+      if (isGestionaleEnabledInLimits(saved?.limits as Record<string, unknown> | null)) {
+        await convertCompanyCases(prisma, payload.companyId);
+      }
     }
 
     return { success: true };

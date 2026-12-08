@@ -1,6 +1,9 @@
 /**
  * REG-847 — conversione delle pratiche (`AutoscuolaCase`) di UNA autoscuola,
- * da fare quando le si accende il modulo «Gestionale» (REG-961).
+ * Di solito non serve: la lancia da sé il backoffice a ogni salvataggio col
+ * modulo «Gestionale» acceso (`updateCompanyService`). Serve al rilascio di
+ * REG-847 per chi aveva gia' il modulo acceso: in prod «Autoscuola Reglo»
+ * (2473cba9-6b1a-4d53-a856-edf029a2ff49), dopo `pnpm migrate:prod`.
  *
  * A modulo spento la pratica resta com'era (righe «iscritto» scollegate dal
  * percorso): questa conversione le collega ai percorsi, porta gli stati a quelli
@@ -34,7 +37,9 @@ async function main() {
   });
   if (!service) throw new Error("Autoscuola non trovata.");
   const limits = (service.limits ?? {}) as Record<string, unknown>;
-  if (limits.gestionaleEnabled !== true) {
+  // Stessa regola di `isGestionaleEnabled` (lib/services.ts): solo `=== true`,
+  // mai per un consorzio.
+  if (limits.gestionaleEnabled !== true || limits.accountKind === "consorzio") {
     throw new Error(`Modulo «Gestionale» spento per ${service.company.name}: niente da fare.`);
   }
 

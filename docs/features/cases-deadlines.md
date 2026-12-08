@@ -20,8 +20,10 @@
   percorso: `lib/autoscuole/license-path-writes.ts` chiama `syncCaseWithPath`
   dopo ogni scrittura, che a modulo spento non fa niente.
 - **All'accensione del modulo** si convertono le pratiche dell'autoscuola:
-  `convertCompanyCases` (`lib/autoscuole/case-conversion.ts`), da REG-961 o a mano
-  con `scripts/gestionale/reg847-converti-pratiche.ts --company <id> [--apply]`.
+  `convertCompanyCases` (`lib/autoscuole/case-conversion.ts`). La lancia da sé il
+  backoffice (`updateCompanyService`) a ogni salvataggio col modulo acceso:
+  idempotente, e se fallisce il salvataggio lo dice e risalvare la riprova. A mano:
+  `scripts/gestionale/reg847-converti-pratiche.ts --company <id> [--apply]`.
 - Un percorso aperto che trova una pratica **scollegata** dello stesso allievo se
   la prende (diventa `incomplete`; le date d'esame restano).
 - Scelta della pratica nei lettori — **uguale a prima quando nessuna pratica è
@@ -94,3 +96,11 @@ esecuzione non cambia niente.
   le sue tabelle puntano ad `AutoscuolaCase`.
 - **Communications** — promemoria scadenze (foglio rosa, certificato medico).
 - **Fasi allievo** — il cambio fase scrive `theoryExamAt`.
+
+## Rilascio di REG-847
+1. `pnpm migrate:<ambiente>` (solo DDL, nessuna riga toccata).
+2. Per le autoscuole che avevano **già** il modulo acceso prima del rilascio (in
+   prod «Autoscuola Reglo», `2473cba9-6b1a-4d53-a856-edf029a2ff49`, acceso l'8/12):
+   `DOTENV_CONFIG_PATH=.env.prod NODE_OPTIONS=--require=dotenv/config npx tsx
+   scripts/gestionale/reg847-converti-pratiche.ts --company <id>` (prova a secco),
+   poi con `--apply`. In alternativa basta risalvare la scheda dal backoffice.

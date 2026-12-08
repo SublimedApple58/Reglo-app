@@ -1,21 +1,20 @@
 import { getCachedCompanyServiceLimits } from "@/lib/autoscuole/cached-service";
+import { isGestionaleEnabled as isGestionaleEnabledForServices, type ServiceLimits } from "@/lib/services";
 
 /**
- * Il modulo «Gestionale» (fascicolo, pratica, Motorizzazione, cassa) è acceso
- * per questa autoscuola? Regola di Tiziano (8/12/2026): **a modulo spento niente
- * cambia** rispetto a oggi. Ogni comportamento nuovo del gestionale passa da qui.
- *
- * L'interruttore è `CompanyService(AUTOSCUOLE).limits.gestionaleEnabled`
- * (pattern di `roadEnabled`), acceso dal backoffice con REG-961. Spento di
- * default: manca o non è `true` = spento.
+ * Adattatori dell'interruttore del modulo «Gestionale» (REG-961,
+ * `isGestionaleEnabled` in `lib/services.ts`: unica regola, qui non si duplica)
+ * per i punti che hanno in mano solo i `limits` o solo il `companyId`.
+ * Regola dell'8/12/2026: a modulo spento niente cambia rispetto a oggi.
  */
-export const GESTIONALE_LIMITS_KEY = "gestionaleEnabled" as const;
-
 export const isGestionaleEnabledInLimits = (
   limits: Record<string, unknown> | null | undefined,
-): boolean => limits?.[GESTIONALE_LIMITS_KEY] === true;
+): boolean =>
+  isGestionaleEnabledForServices([
+    { key: "AUTOSCUOLE", status: "active", limits: (limits ?? null) as ServiceLimits | null },
+  ]);
 
-/** Letto dalla cache delle impostazioni (5 min, stessa di prenotazioni e slot). */
+/** Dalla cache delle impostazioni (5 min, invalidata dal backoffice al salvataggio). */
 export async function isGestionaleEnabled(companyId: string): Promise<boolean> {
   const limits = await getCachedCompanyServiceLimits(companyId);
   return isGestionaleEnabledInLimits(limits);
