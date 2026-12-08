@@ -68,8 +68,9 @@ dice chi deve agire (allievo, genitore, segreteria).
 - **Motorizzazione (F3)** — 003 #13 la riusa per i controlli prima dell'invio.
 
 ## Il fascicolo nell'app (REG-862, REG-877)
-`GET /api/autoscuole/me/fascicolo` (solo allievi) → `{ enabled: false }` a modulo
-«Gestionale» spento; acceso → `buildAppDossier`
+`GET /api/autoscuole/me/fascicolo` (solo allievi, altri ruoli 403; senza login 401,
+manutenzione o servizio spento 400 col messaggio, errori inattesi 500 «Errore interno.»)
+→ `{ enabled: false }` a modulo «Gestionale» spento; acceso → `buildAppDossier`
 (`lib/autoscuole/student-checks/app-dossier.ts`, puro): le otto voci delle
 anteprime REG-844 (dati anagrafici, codice fiscale, documento con il permesso di
 soggiorno quando serve, residenza, foto e firma, certificato medico, contratto e

@@ -1,10 +1,27 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/db/prisma";
+import { ACTIVE_COMPANY_REQUIRED, NO_COMPANY_FOUND } from "@/lib/company-context";
+import { COMPANY_MAINTENANCE } from "@/lib/maintenance";
 import { findCurrentCase } from "@/lib/autoscuole/cases";
 import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
 import { buildAppDossier, romeDay } from "@/lib/autoscuole/student-checks/app-dossier";
 import { requireServiceAccess } from "@/lib/service-access";
 import { formatError } from "@/lib/utils";
+
+/** Senza sessione né token: 401, come le altre route dell'app. */
+const AUTH_ERRORS = new Set(["USER_NOT_AUTHENTICATED", NO_COMPANY_FOUND]);
+/**
+ * Richiesta non servibile così com'è: 400 col messaggio di sempre (l'app
+ * riconosce la manutenzione dal messaggio).
+ */
+const REQUEST_ERRORS = new Set([ACTIVE_COMPANY_REQUIRED, COMPANY_MAINTENANCE, "SERVICE_NOT_ACTIVE"]);
+
+function fascicoloErrorStatus(error: unknown): 400 | 401 | 500 {
+  if (!(error instanceof Error)) return 500;
+  if (AUTH_ERRORS.has(error.message)) return 401;
+  if (error.name === "ZodError" || REQUEST_ERRORS.has(error.message)) return 400;
+  return 500;
+}
 
 /**
  * REG-862 / REG-877 — il fascicolo dell'allievo per l'app: card «Il tuo
@@ -72,6 +89,11 @@ export async function GET() {
 
     return NextResponse.json({ success: true, data });
   } catch (error) {
-    return NextResponse.json({ success: false, message: formatError(error) }, { status: 400 });
+    const status = fascicoloErrorStatus(error);
+    if (status === 500) {
+      console.error("[fascicolo] errore inatteso", error);
+      return NextResponse.json({ success: false, message: "Errore interno." }, { status });
+    }
+    return NextResponse.json({ success: false, message: formatError(error) }, { status });
   }
 }
