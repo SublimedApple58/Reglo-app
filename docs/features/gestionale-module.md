@@ -33,3 +33,9 @@ Interruttore generale del gestionale: fascicolo digitale (Fase 1), cassa e fattu
 ## Regola per i task nuovi
 
 Ogni route, action, job, notifica o sezione del gestionale controlla il modulo: `requireGestionaleAccess()` lato server, `isGestionaleEnabled()` per mostrare o nascondere interfaccia e per i job (che girano per tutte le autoscuole e devono saltare quelle col modulo spento). Se un cambiamento tocca qualcosa che le autoscuole usano già (come la variante Portale), il comportamento vecchio resta per chi ha il modulo spento.
+
+## Pratica (REG-847)
+Al salvataggio dal backoffice con il modulo acceso, `updateCompanyService` lancia
+`convertCompanyCases` per l'autoscuola (idempotente): pratiche collegate ai
+percorsi e stati nuovi. Da lì la pratica nasce e si chiude col percorso. Vedi
+`cases-deadlines.md`.
