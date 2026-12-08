@@ -50,7 +50,12 @@ Accesso: `resolveStudentAccess`. L'allievo usa `me`; la segreteria legge e scriv
 - chiavi casuali `fascicolo/<autoscuola>/<allievo>/<uuid>.<ext>`;
 - **mai** l'URL pubblico `R2_PUBLIC_BASE_URL`, solo URL firmati.
 
-⚠️ Oggi il bucket R2 ha un dominio pubblico (`R2_PUBLIC_BASE_URL`): chi conoscesse una chiave potrebbe leggere il file. Le chiavi non escono mai dal server e non si possono indovinare (UUID), ma per i documenti d'identità serve un **bucket privato**. Basta crearlo e impostare `R2_DOCUMENTS_BUCKET` (con la CORS per il caricamento dal web): il codice lo usa da solo. **Da fare prima della produzione con allievi veri.**
+**Bucket privati (9/12/2026).** Sono stati creati `reglo-documents-staging` e `reglo-documents-prod`: senza dominio pubblico, con la CORS per PUT, GET e HEAD da `https://app.reglo.it` e `https://staging.reglo.it`. Su Vercel `R2_DOCUMENTS_BUCKET=reglo-documents-staging` è impostata **solo** sul custom environment `staging`. Il valore `reglo-documents-prod` per Production si imposta al rilascio. Finché manca, prod usa il bucket di sempre, che ha un dominio pubblico (`R2_PUBLIC_BASE_URL`) ed è condiviso tra staging e prod.
+
+Prova su staging del 9/12 con un file finto, poi cancellato:
+- il PUT firmato carica nel bucket nuovo e non in quello di sempre;
+- il dominio pubblico risponde 404, senza firma 400, con l'URL firmato 200;
+- un PUT di dimensione diversa da quella firmata viene rifiutato (403).
 
 File delle route:
 - `app/api/students/[studentUserId]/documents/route.ts`
