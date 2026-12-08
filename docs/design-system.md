@@ -8,9 +8,10 @@
 ## 0. Regole comuni a tutte le piattaforme Reglo
 
 > **Blocco condiviso.** Queste regole sono identiche nei design system di
-> tutte le repo Reglo (web app `reglo/`, app `reglo-mobile/`, CRM
-> `reglo-crm/`, sito `reglo-landing/`, sempre in `docs/design-system.md`).
-> Se ne cambi una, aggiornala in tutti e quattro i file nello stesso giro.
+> tutte le repo Reglo: `docs/design-system.md` della web app `reglo/` e
+> dell'app `reglo-mobile/`, `docs/regole-ui.md` del CRM `reglo-crm/` e del
+> sito `reglo-landing/`. Se ne cambi una, aggiornala in tutti e quattro i file
+> nello stesso giro.
 > Dove una regola più vecchia di questo documento dice altro, vince questo
 > blocco.
 
