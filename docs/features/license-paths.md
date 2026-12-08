@@ -229,6 +229,8 @@ qui (il mobile non ne ha).
   Vedi `exam-outcome.md`.
 - → **Vehicles / License**: lo specchio alimenta `vehicleServesLicense` e tutto
   l'abbinamento. Vedi `vehicles.md`.
-- → **Cases & Deadlines**: `AutoscuolaCase` è **deprecato** e resta dov'è. Non è
-  il percorso. Vedi `cases-deadlines.md`.
+- → **Cases & Deadlines**: dal REG-847 ogni percorso ha **una pratica**
+  (`AutoscuolaCase.licensePathId`). `ensureActivePath` / `openNewPath` la creano,
+  `closeActivePath` la chiude, `updateOpenPath` ne allinea la categoria. Vedi
+  `cases-deadlines.md`.
 - → **Consorzio**: la scala C → CE → CQC diventa nativa. Vedi `consorzio.md`.

@@ -2,6 +2,7 @@ import type { AutoscuolaLicensePath, Prisma } from "@prisma/client";
 
 import { prisma } from "@/db/prisma";
 
+import { closeCaseForPath, ensureCaseForPath } from "./cases";
 import { asLicensePathStatus, type LicensePathStatus } from "./license-paths";
 
 /**
@@ -17,6 +18,9 @@ import { asLicensePathStatus, type LicensePathStatus } from "./license-paths";
  * `setExamOutcome`, che vive altrove e deve poter chiudere un percorso dentro la
  * propria sequenza di scritture. `tests/unit/autoscuole/license-path-guard.test.ts`
  * impedisce che qualcun altro scriva quei campi per conto suo.
+ *
+ * REG-847: qui nasce e si chiude anche la **pratica** (`AutoscuolaCase`), una
+ * per percorso. Chi apre o chiude un percorso passa da qui e se la ritrova.
  */
 
 type Db = Prisma.TransactionClient | typeof prisma;
@@ -112,7 +116,10 @@ export async function ensureActivePath(
     where: { ...params, status: "active" },
     select: PATH_SELECT,
   });
-  if (existing) return existing;
+  if (existing) {
+    await ensureCaseForPath(tx, existing);
+    return existing;
+  }
 
   const member = await tx.companyMember.findUnique({
     where: { companyId_userId: { companyId: params.companyId, userId: params.studentId } },
@@ -139,6 +146,7 @@ export async function ensureActivePath(
     select: PATH_SELECT,
   });
   await syncMemberMirror(tx, params);
+  await ensureCaseForPath(tx, created);
   return created;
 }
 
@@ -194,6 +202,7 @@ export async function closeActivePath(
     companyId: params.companyId,
     studentId: params.studentId,
   });
+  await closeCaseForPath(tx, closed.id);
   return closed;
 }
 
@@ -227,6 +236,7 @@ export async function openNewPath(
     companyId: params.companyId,
     studentId: params.studentId,
   });
+  await ensureCaseForPath(tx, created);
   return created;
 }
 
@@ -255,6 +265,11 @@ export async function updateOpenPath(
   await syncMemberMirror(tx, {
     companyId: params.companyId,
     studentId: params.studentId,
+  });
+  // La categoria storica sulla pratica segue il percorso.
+  await tx.autoscuolaCase.updateMany({
+    where: { licensePathId: updated.id },
+    data: { category: updated.licenseCategory },
   });
   return updated;
 }

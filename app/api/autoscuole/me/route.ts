@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/db/prisma";
+import { findCurrentCase } from "@/lib/autoscuole/cases";
 import { getCachedCompanyServiceLimits } from "@/lib/autoscuole/cached-service";
 import { requireServiceAccess } from "@/lib/service-access";
 import { formatError } from "@/lib/utils";
@@ -27,14 +28,13 @@ export async function GET() {
       // (5min TTL) — same limits object slots/booking already share — instead of
       // a raw companyService.findFirst on every /me call.
       getCachedCompanyServiceLimits(membership.companyId),
-      prisma.autoscuolaCase.findFirst({
-        where: {
-          companyId: membership.companyId,
-          studentId: membership.userId,
-        },
-        orderBy: { createdAt: "desc" },
-        select: { theoryExamAt: true, drivingExamAt: true },
-      }),
+      // REG-847: la pratica del percorso aperto (una per percorso), non la
+      // piu' recente in assoluto.
+      findCurrentCase(
+        prisma,
+        { companyId: membership.companyId, studentId: membership.userId },
+        { theoryExamAt: true, drivingExamAt: true },
+      ),
       // REG-458 — TUTTI i percorsi patente dell'allievo, non solo quelli
       // conseguiti. I conseguiti servono a non raccontargli che sta
       // ricominciando da capo; la lista intera serve a "Le tue guide", che

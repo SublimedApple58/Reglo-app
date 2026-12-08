@@ -843,23 +843,14 @@ export async function respondSwapOffer(
         },
       });
 
-      // Find new student's active case
-      const newStudentCase = await tx.autoscuolaCase.findFirst({
-        where: {
-          companyId: membership.companyId,
-          studentId,
-          status: { in: ["active", "in_progress", "pending"] },
-        },
-        select: { id: true },
-        orderBy: { updatedAt: "desc" },
-      });
-
       // Reassign appointment
       const updatedAppointment = await tx.autoscuolaAppointment.update({
         where: { id: offer.appointmentId },
         data: {
           studentId,
-          caseId: newStudentCase?.id ?? null,
+          // REG-847: le guide non sono legate alla pratica (nessuna lo e' mai
+          // stata); quella del vecchio allievo non deve passare al nuovo.
+          caseId: null,
           bookingSource: BOOKING_SOURCE.swap,
         },
       });

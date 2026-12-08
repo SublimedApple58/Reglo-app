@@ -104,6 +104,7 @@ model User {
   pushDevices                          MobilePushDevice[]
   autoscuolaInstructors                AutoscuolaInstructor[]
   autoscuolaCases                      AutoscuolaCase[]
+  autoscuolaCasesSubmitted             AutoscuolaCase[]                       @relation("AutoscuolaCaseSubmittedBy")
   autoscuolaLicensePaths               AutoscuolaLicensePath[]
   autoscuolaAppointments               AutoscuolaAppointment[]
   autoscuolaBookingRequests            AutoscuolaBookingRequest[]
@@ -519,38 +520,91 @@ model IntegrationConnection {
   @@index([provider])
 }
 
-/// DEPRECATO (REG-458). Nato come "pratica" dell'allievo, non e' mai stato
-/// adottato: in produzione 1071 righe su 1073 sono `category: null,
-/// status: "iscritto"` senza una sola scadenza valorizzata, e **nessun**
-/// appuntamento ha mai avuto `caseId` (0 su 13.610). Le pagine che lo
-/// governavano — Pratiche e Scadenze — sono spente (le route fanno `notFound()`).
-/// Il percorso patente vero e' `AutoscuolaLicensePath` qui sotto.
+/// La pratica dell'allievo (REG-847, gestionale T-1.5). **Una per percorso
+/// patente** (`licensePathId`, unico): F1 (fascicolo) e F3 (Motorizzazione) la
+/// condividono con gli stessi nomi — vedi plans/gestionale/002 §8.2 e 003 §2.3.
 ///
-/// Resta in piedi perche' sei punti vivi lo leggono ancora (`exam-priority.ts`,
-/// `theory-reminders.ts`, `lesson-policy.ts`, `processAutoscuolaCaseDeadlines`,
-/// `/api/autoscuole/me`, `student-register`) e perche' `theoryExamAt` e' l'unico
-/// posto dove sta la data dell'esame di teoria. Non aggiungerci niente.
+/// Nata come "pratica" e mai adottata (REG-458 l'aveva data per deprecata), e'
+/// stata riattivata. Le righe storiche `status = "iscritto"` sono diventate
+/// `incomplete` nella migrazione `reg847_autoscuola_case`; le pratiche nascono e
+/// si chiudono insieme al percorso in `lib/autoscuole/license-path-writes.ts`.
+///
+/// `status` = stato Reglo, unico per F1 e F3 (`lib/autoscuole/cases.ts`):
+/// incomplete → ready → sending → sent → to_fix / payment_retry / blocked →
+/// pink_sheet → closed. F1 porta incomplete ↔ ready, il resto lo fa F3. Lo stato
+/// grezzo del Ministero sta in `ministryStatus`.
+///
+/// `category` e' storico: la categoria vera e' quella del percorso collegato.
 model AutoscuolaCase {
   id                 String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   companyId          String    @db.Uuid
   studentId          String    @db.Uuid
+  /// Il percorso patente di cui questa e' la pratica. Null solo sulle righe
+  /// storiche che la migrazione non ha potuto abbinare (allievo senza percorso,
+  /// o seconda pratica dello stesso percorso).
+  licensePathId      String?   @unique @db.Uuid
   category           String?
-  status             String    @default("iscritto")
+  status             String    @default("incomplete")
   theoryExamAt       DateTime? @db.Timestamp(6)
   drivingExamAt      DateTime? @db.Timestamp(6)
   pinkSheetExpiresAt DateTime? @db.Timestamp(6)
   medicalExpiresAt   DateTime? @db.Timestamp(6)
-  createdAt          DateTime  @default(now()) @db.Timestamp(6)
-  updatedAt          DateTime  @updatedAt
+
+  // ── Iscrizione e fascicolo (F1) ──
+  /// Data di iscrizione al registro: scritta al «Dai il via» (F1.15).
+  enrolledAt      DateTime? @db.Timestamp(6)
+  /// Quando il fascicolo e' diventato completo (stato `ready`). Null se manca qualcosa.
+  readyAt         DateTime? @db.Timestamp(6)
+  /// Cosa manca e chi deve agire: `ReadinessIssue[]` di `lib/autoscuole/cases.ts`.
+  readinessIssues Json?
+
+  // ── Certificato medico (F1, dalla ricevuta del medico) ──
+  medicalProtocol     String?
+  medicalVisitAt      DateTime? @db.Timestamp(6)
+  /// `monocratic` (medico singolo) | `commission` (commissione medica locale).
+  medicalDoctorType   String?
+  /// Lenti e prescrizioni (codici/annotazioni), mai la diagnosi.
+  medicalRestrictions Json?
+
+  // ── Foglio rosa e tentativi (F3; a mano finche' F3 non e' attivo) ──
+  pinkSheetIssuedAt DateTime? @db.Timestamp(6)
+  pinkSheetStatino  String?
+  theoryAttempts    Int       @default(0)
+  drivingAttempts   Int       @default(0)
+
+  // ── Motorizzazione (F3) ──
+  /// Servizio del Ministero usato (richiesta esame, esercitazioni, certificato medico…).
+  practiceType      String?
+  ministryVariant   String?
+  /// Stato grezzo del Ministero (`ATTIVO`, `PAGAMENTO_DA_RIPETERE`…).
+  ministryStatus    String?
+  marcaOperativa    String?
+  ministryProtocol  String?
+  /// IUV o codice del credito usato per i diritti.
+  paymentCode       String?
+  /// Impronta dei dati inviati: un dato cambiato dopo l'invio si vede.
+  sentDataHash      String?
+  lastErrorCode     String?
+  lastErrorMessage  String?
+  attempts          Int       @default(0)
+  submittedByUserId String?   @db.Uuid
+  submittedAt       DateTime? @db.Timestamp(6)
+  lastSyncedAt      DateTime? @db.Timestamp(6)
+
+  createdAt DateTime @default(now()) @db.Timestamp(6)
+  updatedAt DateTime @updatedAt
 
   company      Company                 @relation(fields: [companyId], references: [id], onDelete: Cascade)
   student      User                    @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  licensePath  AutoscuolaLicensePath?  @relation(fields: [licensePathId], references: [id], onDelete: NoAction)
+  submittedBy  User?                   @relation("AutoscuolaCaseSubmittedBy", fields: [submittedByUserId], references: [id], onDelete: SetNull)
   appointments AutoscuolaAppointment[]
   paymentPlans AutoscuolaPaymentPlan[]
 
   @@index([companyId])
   @@index([studentId])
   @@index([status])
+  @@index([companyId, status])
   @@index([companyId, pinkSheetExpiresAt])
   @@index([companyId, medicalExpiresAt])
 }
@@ -612,6 +666,8 @@ model AutoscuolaLicensePath {
   company   Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
   student   User            @relation(fields: [studentId], references: [id], onDelete: Restrict)
   activeFor CompanyMember[] @relation("MemberActiveLicensePath")
+  /// REG-847 — la pratica di questo percorso (una sola).
+  case      AutoscuolaCase?
 
   @@index([companyId, studentId])
   @@index([companyId, studentId, status])

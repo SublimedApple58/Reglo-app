@@ -14,7 +14,7 @@ import { validateStudentPhone } from "@/lib/autoscuole/student-onboarding";
 import { clientIp, hitRateLimit } from "@/lib/auth/rate-limit";
 import { decideSignupPhase } from "@/lib/autoscuole/signup-start-phase";
 import { signupLicenseChoice } from "@/lib/autoscuole/signup-flow";
-import { updateOpenPath } from "@/lib/autoscuole/license-path-writes";
+import { ensureActivePath, updateOpenPath } from "@/lib/autoscuole/license-path-writes";
 import {
   resolveStudentAvailabilityInput,
   saveStudentAvailability,
@@ -184,20 +184,17 @@ export async function POST(request: Request) {
         });
       }
 
-      await tx.autoscuolaCase.create({
-        data: {
-          studentId: user.id,
-          companyId: company.id,
-          status: "iscritto",
-        },
-      });
-
       // REG-819: patente e cambio scelti nel percorso unico, dalla stessa
       // porta di `PATCH /api/autoscuole/me/license-path` (percorso aperto +
       // specchio sull'allievo). Solo se l'autoscuola lascia la scelta.
       const license = signupLicenseChoice(limits, parsed);
       if (license) {
         await updateOpenPath(tx, { companyId: company.id, studentId: user.id, ...license });
+      } else {
+        // REG-847: percorso aperto (dallo specchio appena scritto) e la sua
+        // pratica `incomplete`. Con la scelta della patente lo fa gia'
+        // `updateOpenPath`.
+        await ensureActivePath(tx, { companyId: company.id, studentId: user.id });
       }
 
       return { user, studentPhase: decision.studentPhase };
