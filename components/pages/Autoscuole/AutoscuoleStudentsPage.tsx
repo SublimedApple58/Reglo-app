@@ -425,6 +425,8 @@ type LessonEntry = {
   rating?: number | null;
   status: string;
   startsAt: string | Date;
+  /** REG-840: fine vera (per il debito a tempo, come `lessonMinutes` sul server). */
+  endsAt?: string | Date | null;
   durationMinutes: number;
   /** REG-760: false se la guida non ha un orario di fine (esame da fissare). */
   durationKnown?: boolean;
@@ -1161,7 +1163,10 @@ export function AutoscuoleStudentsPage({
   // guide della scheda, così resta giusto quando si segna una guida pagata.
   const registerUnpaid = React.useMemo(() => {
     const unpaid = (register?.lessons ?? []).filter((l) => isLessonUnpaid(l, manualMode));
-    return { count: unpaid.length, minutes: unpaid.reduce((sum, l) => sum + (l.durationMinutes || 60), 0) };
+    // Stessa durata del server (`lessonMinutes`): fine vera, 60 se manca.
+    const minutesOf = (l: LessonEntry) =>
+      l.endsAt && l.durationKnown !== false ? lessonMinutes(new Date(l.startsAt), new Date(l.endsAt)) : 60;
+    return { count: unpaid.length, minutes: unpaid.reduce((sum, l) => sum + minutesOf(l), 0) };
   }, [register?.lessons, manualMode]);
 
   // Instructor clusters
