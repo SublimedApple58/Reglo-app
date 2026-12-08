@@ -34,4 +34,27 @@ Impostazioni in `CompanyService.limits.gestionaleDocuments` (`{ medicalCertifica
 - `prisma/migrations/20261209110000_reg846_autoscuola_document/`
 - Test: `tests/unit/autoscuole/documents.test.ts`
 
-Nessuna route in questo task: caricamento ed elenco arrivano con REG-849, sempre dietro il modulo Gestionale.
+## API (REG-849, solo a modulo Gestionale acceso, altrimenti 403)
+
+Accesso: `resolveStudentAccess`. L'allievo usa `me`; la segreteria legge e scrive per gli allievi della sua autoscuola; gli istruttori solo leggono.
+
+| Route | Cosa fa |
+|---|---|
+| `GET /api/students/{me\|id}/documents` | voci richieste, stato, dati e immagini (URL firmati di 5 minuti) |
+| `POST /api/students/{me\|id}/documents/uploads` | `{ contentType, size }` → `{ key, uploadUrl, headers }`. Il telefono o il browser carica **direttamente su R2** con PUT, senza passare da Vercel (limite 4,5 MB). JPEG, PNG, HEIC, WebP o PDF fino a 10 MB; tipo e dimensione fissati nella firma; il link vale 10 minuti |
+| `PUT /api/students/{me\|id}/documents/<voce>` | voce = `identity`, `health_card`, `residence_permit`, `medical_receipt`, `guardian:identity`, `other:<chiave>`. Collega le immagini (`frontKey`, `backKey`: devono stare nella cartella dell'allievo ed essere già caricate, altrimenti 400 o 409), scrive i dati, `readData` della lettura sul telefono (REG-850) e `confirm`. Crea il documento se non c'è. Cambiare i dati senza `confirm` toglie la conferma |
+
+### File e privacy
+
+`lib/storage/document-files.ts`:
+- chiavi casuali `fascicolo/<autoscuola>/<allievo>/<uuid>.<ext>`;
+- **mai** l'URL pubblico `R2_PUBLIC_BASE_URL`, solo URL firmati.
+
+⚠️ Oggi il bucket R2 ha un dominio pubblico (`R2_PUBLIC_BASE_URL`): chi conoscesse una chiave potrebbe leggere il file. Le chiavi non escono mai dal server e non si possono indovinare (UUID), ma per i documenti d'identità serve un **bucket privato**. Basta crearlo e impostare `R2_DOCUMENTS_BUCKET` (con la CORS per il caricamento dal web): il codice lo usa da solo. **Da fare prima della produzione con allievi veri.**
+
+File delle route:
+- `app/api/students/[studentUserId]/documents/route.ts`
+- `.../documents/uploads/route.ts`
+- `.../documents/[requirement]/route.ts`
+- `lib/autoscuole/documents/service.ts` (`loadStudentDocuments`, `requirementsFor`)
+- Test: `tests/integration/api/student-documents.test.ts`

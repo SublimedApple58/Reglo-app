@@ -606,6 +606,8 @@ autoscuole-reminders.ts → communications.ts →
 ### Documenti del fascicolo (REG-846)
 - → **Controlli (REG-852)**: `toDossierDocument` per identità e permesso; `needsResidencePermit`, `isMinorOn`
 - ← **Caricamento documenti (REG-849)**, **lettura sul telefono (REG-850)** (`readData`), **genitore (REG-848)** (`holder = guardian`)
+- → **R2** (`lib/storage/document-files.ts`): URL firmati, mai `R2_PUBLIC_BASE_URL`; bucket privato con `R2_DOCUMENTS_BUCKET`
+- ← **App fascicolo (REG-853/854/857)** e **scheda Fascicolo web (REG-865)**: usano `/api/students/{me|id}/documents/**`
 - ← **Impostazioni «Iscrizione e documenti» (REG-863)**: scrivono `limits.gestionaleDocuments`
 - ← **Solleciti scadenze (REG-870)**: indice `companyId, expiresAt`
 
