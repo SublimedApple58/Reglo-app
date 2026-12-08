@@ -5,6 +5,72 @@
 
 ---
 
+## 0. Regole comuni a tutte le piattaforme Reglo
+
+> **Blocco condiviso.** Queste regole sono identiche nei design system di
+> tutte le repo Reglo (web app `reglo/`, app `reglo-mobile/`, CRM
+> `reglo-crm/`, sito `reglo-landing/`, sempre in `docs/design-system.md`).
+> Se ne cambi una, aggiornala in tutti e quattro i file nello stesso giro.
+> Dove una regola più vecchia di questo documento dice altro, vince questo
+> blocco.
+
+1. **Premium, mai «AI slop».** La qualità premium viene prima dell'aderenza
+   rigida al design system: se un componente esistente produce un risultato
+   mediocre, si migliora il componente, non si accetta il risultato.
+2. **Bianco e nero.** Sfondo bianco puro (al massimo un bianco appena caldo),
+   mai grigi o crema come fondo pagina. Testi e CTA neri. Il colore arriva solo
+   da icone 3D colorate e foto.
+3. **Niente blu né navy.** I blu scuri diventano nero, gli azzurri grigi
+   neutri. Restano solo le tinte già approvate dove portano un dato (es.
+   verde/rosa/giallo delle categorie in agenda, stati verde/rosso/ambra).
+4. **Niente pillole, tag, badge, eyebrow decorativi**, niente pallini colorati
+   con scritte maiuscole, niente chip messi a caso. L'informazione secondaria
+   va in righe discrete o nella gerarchia tipografica.
+5. **Niente scritte superflue**: niente sottotitoli, didascalie o righe di
+   servizio sopra o sotto gli elementi se non sono indispensabili.
+6. **Gerarchia a 3 livelli.** Livello 1: UNA sola cosa protagonista per
+   schermata, in una card grande, scelta con una scala di priorità. Livello 2:
+   al massimo 1–2 card piccole. Livello 3: solo righe, sezioni e tipografia.
+   Mai muri di card.
+7. **La «vita» si dosa per importanza.** Nessuna pagina asettica, ma più cura,
+   3D e vivacità alle schermate chiave, meno alle secondarie. Micro-copy
+   caldo, stati vuoti illustrati, piccoli momenti di gioia; mai pacchiano.
+8. **Animazioni: niente compare o sparisce di botto.** Ogni cambio di stato,
+   card, foglio, banner e lista è animato. Veloci e fluide: **200–300 ms**,
+   easing morbido, spring molto smorzate, **nessun overshoot o rimbalzo
+   visibile**. Mai animazioni lente.
+9. **«Riduci movimento» non spegne niente.** `prefers-reduced-motion` non deve
+   spegnere né ridurre animazioni e transizioni. Niente `useReducedMotion` per
+   decidere se animare, niente `MotionConfig reducedMotion="user"`, niente
+   media query `prefers-reduced-motion` che azzerano o accorciano le
+   animazioni.
+10. **Caricamenti**: skeleton sobri nello stile del prodotto ovunque ci siano
+    dati o immagini. Contenuti e foto entrano con una dissolvenza veloce.
+    Immagini in cache, con placeholder.
+11. **Raggio coerente di bottoni e CTA** in tutto il prodotto: nel dubbio, la
+    CTA più tonda che abbiamo (capsula).
+12. **Liste e selezioni pensate per numeri reali** (decine di allievi, tante
+    auto, migliaia di autoscuole): ricerca, suggeriti, sezioni. Mai chip o
+    segmenti che non scalano.
+13. **Mockup di dispositivi** nei materiali: realistici al 100% oppure niente
+    cornice. Mai mockup approssimativi.
+14. **Una correzione di UI è un principio**: si applica a tutto il prodotto
+    (pagine, flussi, dialog, drawer simili), non solo all'esempio segnalato.
+15. **L'anteprima di design approvata è la fonte di verità**: l'implementazione
+    è identica 1:1 (impaginazione, forme, ombre, spazi, proporzioni,
+    animazioni), tranne gli elementi finti del mockup (dati, status bar, testi
+    segnaposto).
+
+### 0.1 Regole della web app (valgono anche per CRM e sito)
+
+- **Responsive e curata anche da telefono**: ogni pagina si controlla a
+  **390 px** oltre che da desktop, in particolare il backoffice. Breakpoint,
+  pattern e checklist in §8b.
+- Le basi «clay leggero» del mobile sono già portate sui componenti condivisi
+  (§4b): una pagina nuova si compone con quelli, non con stili fatti a mano.
+
+---
+
 ## 1. Stack UI
 
 - **Radix UI** — headless primitives (Dialog, DropdownMenu, Select, AlertDialog, etc.)
@@ -163,7 +229,7 @@ Restano diversi **di proposito**:
 
 | Elemento | Forma | Perché |
 |---|---|---|
-| Chip durata, toggle-chip, segmented pill | `rounded-full` | sono scelte, non campi: la forma li distingue |
+| Chip durata, toggle-chip, segmented pill | `rounded-full` | sono scelte, non campi: la forma li distingue. Chip solo dove le voci sono poche e fisse (regola comune 12) |
 | Barre di ricerca a pillola (Consorzio, Backoffice, Studenti) | `rounded-full` / `[50px]` | pattern riconoscibile di filtro, non un campo di form |
 | Bottoni (tutte le varianti) | `rounded-full` | sono azioni: sempre a capsula (REG-774) |
 | Checkbox | `rounded-[6px]` | convenzione di piattaforma (REG-774) |
@@ -175,7 +241,7 @@ Restano diversi **di proposito**:
 > restano a 12px. Un giro li aveva portati a 14 e sono stati ripristinati il
 > 28/09/2026. `ProposeSlotDialog` invece **non** è Impostazioni — si apre
 > dall'agenda — e segue la regola dei campi.
-| `9999px` | pill | `rounded-pill` | Badge, chip |
+| `9999px` | pill | `rounded-pill` | Capsule di bottoni e segmentati (niente badge decorativi: regola comune 4) |
 | `35px` | card primary | `rounded-card-primary` | Card principali grandi |
 
 ---
@@ -316,8 +382,8 @@ CSS variables per animazioni in `globals.css`:
 | `--motion-micro` | 100ms | Press, color change |
 | `--motion-fast` | 160ms | Fade, toggle |
 | `--motion-base` | 220ms | Standard transition |
-| `--motion-emphasis` | 350ms | Entrata contenuto |
-| `--motion-dramatic` | 500ms | Prima apparizione |
+| `--motion-emphasis` | 350ms | ⚠️ oltre la fascia 200–300 ms: non usarla nel codice nuovo |
+| `--motion-dramatic` | 500ms | ⚠️ idem: solo per celebrazioni vere, mai per interfaccia |
 
 **Utility classes:**
 - `.reglo-interactive` — `transition: all var(--motion-base) ease-out`
@@ -326,6 +392,10 @@ CSS variables per animazioni in `globals.css`:
 - `.reglo-divider` — gradient divider da `transparent` via `border/70`
 
 **Easing:** `cubic-bezier(0.33, 1, 0.68, 1)` (ease-out standard per tutte le transizioni)
+
+**Durate (regola comune 8):** cambi di stato, entrate, dialog e pannelli in
+**200–300 ms** (`--motion-base`), micro-interazioni 100–160 ms, senza
+rimbalzo. Mai animazioni lente.
 
 **Regola web:** animare solo `transform` e `opacity` per GPU compositing. Mai `width`, `height`, `padding`, `margin`.
 
@@ -355,7 +425,7 @@ CSS variables per animazioni in `globals.css`:
 | Drawer | `drawer.tsx` | Bottom drawer (vaul) |
 | Select | `select.tsx` | Radix Select with trigger + content |
 | Input | `input.tsx` | Styled text input |
-| Badge | `badge.tsx` | CVA variants: default, secondary, destructive, outline |
+| Badge | `badge.tsx` | CVA variants: default, secondary, destructive, outline. ⚠️ Niente badge decorativi nel lavoro nuovo (regola comune 4): lo stato è testo |
 | Table | `table.tsx` | Data table primitives |
 | Sidebar | `sidebar.tsx` (21KB) | Complex sidebar with sections, collapsible |
 | Filters | `filters.tsx` | Filter bar for data views |
@@ -373,7 +443,7 @@ CSS variables per animazioni in `globals.css`:
 - `page-states.tsx` — empty, error, loading states
 - `page-skeleton.tsx` — full page skeleton
 - `reglo-mark.tsx` — brand mark component
-- `status-dot.tsx` — stato indicatore
+- `status-dot.tsx` — stato indicatore (⚠️ niente pallini colorati con scritte maiuscole: regola comune 4)
 
 ---
 
@@ -386,13 +456,13 @@ CSS variables per animazioni in `globals.css`:
 
 ---
 
-## 8b. Backoffice interno: responsive e mobile (REGOLA PERMANENTE, dal 2026-10-25)
+## 8b. Responsive e mobile (REGOLA PERMANENTE)
 
-**Ogni modifica o pagina nuova del backoffice interno di Reglo deve essere responsive e curata anche da telefono, non solo da desktop.** Su mobile deve sembrare un'app vera, non un sito rimpicciolito.
+**Ogni modifica o pagina nuova deve essere responsive e curata anche da telefono (controllo a 390 px), non solo da desktop**, in particolare il backoffice interno. Su mobile deve sembrare un'app vera, non un sito rimpicciolito.
 
-**Ambito:** `app/[locale]/backoffice/**`, `app/[locale]/backoffice-sign-in/**` e `components/pages/Backoffice/**`. La regola **non** si applica alla web app delle autoscuole (agenda, allievi, `Autoscuole*`).
+**Ambito:** tutta la web app (dal 2026-12-08, regola comune §0.1), con priorità al backoffice interno: `app/[locale]/backoffice/**`, `app/[locale]/backoffice-sign-in/**` e `components/pages/Backoffice/**`. Prima valeva solo per il backoffice.
 
-> Nota: il 25/10/2026 (commit `2e9fe67`) alcuni adattamenti mobile sono finiti anche fuori dal backoffice e restano in prod: `Dialog` di `components/ui/dialog.tsx` come sheet dal basso sotto 640px (classe `reglo-dialog` in `globals.css`), tab bar in basso di `AutoscuoleNav` sotto `md`, agenda in vista Giorno su telefono, lista Allievi a card. Sono comportamenti esistenti da conoscere, non un obbligo per la web app delle autoscuole.
+> Adattamenti mobile già in prod fuori dal backoffice (commit `2e9fe67`, 25/10/2026): `Dialog` di `components/ui/dialog.tsx` come sheet dal basso sotto 640px (classe `reglo-dialog` in `globals.css`), tab bar in basso di `AutoscuoleNav` sotto `md`, agenda in vista Giorno su telefono, lista Allievi a card. Sono il punto di partenza per il resto della web app.
 
 ### Breakpoint (Tailwind di default)
 
@@ -425,11 +495,11 @@ Si scrive **mobile-first**: classi base per il telefono, `md:`/`lg:` per allarga
 
 ### Prima di chiudere un lavoro di UI
 
-1. Playwright a **390px**, **768px** e **1280px** sulle pagine del backoffice toccate (anche dialog aperti). Login: admin QA su staging via `scripts/backoffice-admin.ts` (add/link, poi disable).
+1. Playwright a **390px**, **768px** e **1280px** sulle pagine toccate (anche dialog aperti). Login: admin QA su staging via `scripts/backoffice-admin.ts` (add/link, poi disable).
 2. `document.documentElement.scrollWidth === innerWidth` a 390px: **zero scroll orizzontale**.
 3. Nessuna etichetta troncata in modo da perdere significato (nomi allievi, tab, select).
 4. Target touch ≥ 44px, testo leggibile, dialog dentro lo schermo con il bottone principale raggiungibile.
-5. Screenshot a 390px in `/tmp/hiro-anteprime/<task>/` (HIRO_SHOT).
+5. Screenshot a 390px allegati al task.
 
 ---
 
@@ -443,7 +513,7 @@ Si scrive **mobile-first**: classi base per il telefono, `md:`/`lg:` per allarga
 - Usare CVA per varianti componente
 - Focus visible ring su tutti gli elementi interattivi (`.reglo-focus-ring`)
 - Transizioni via `transform` e `opacity` only
-- **Backoffice interno responsive**: ogni pagina/modifica di `/backoffice` curata anche a 390px (vedi §8b)
+- **Responsive**: ogni pagina/modifica curata anche a 390px, backoffice in particolare (vedi §8b)
 
 ### Da NON fare
 - **Non** hardcodare hex — usare CSS variables (`var(--primary)`) o Tailwind classes (`bg-primary`)
