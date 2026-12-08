@@ -142,6 +142,9 @@ model User {
   autoscuolaGroupLessonsCreated        AutoscuolaGroupLesson[]                @relation("GroupLessonCreatedBy")
   autoscuolaGroupLessonInviteResponses AutoscuolaGroupLessonInviteResponse[]
   autoscuolaDocuments                  AutoscuolaDocument[]
+  autoscuolaGuardians                  AutoscuolaStudentGuardian[]
+  autoscuolaSignatures                 AutoscuolaSignature[]
+  autoscuolaConsents                   AutoscuolaStudentConsent[]
   autoscuolaPaymentPlans               AutoscuolaPaymentPlan[]
   autoscuolaPaymentProfiles            AutoscuolaStudentPaymentProfile[]
   autoscuolaLessonCreditBalances       AutoscuolaStudentLessonCreditBalance[]
@@ -292,6 +295,10 @@ model Company {
   autoscuolaGroupLessons               AutoscuolaGroupLesson[]
   autoscuolaGroupLessonInvites         AutoscuolaGroupLessonInvite[]
   autoscuolaDocuments                  AutoscuolaDocument[]
+  autoscuolaGuardians                  AutoscuolaStudentGuardian[]
+  autoscuolaContractTemplates          AutoscuolaContractTemplate[]
+  autoscuolaSignatures                 AutoscuolaSignature[]
+  autoscuolaConsents                   AutoscuolaStudentConsent[]
   autoscuolaPaymentPlans               AutoscuolaPaymentPlan[]
   autoscuolaPaymentProfiles            AutoscuolaStudentPaymentProfile[]
   autoscuolaLessonCreditBalances       AutoscuolaStudentLessonCreditBalance[]
@@ -625,6 +632,7 @@ model AutoscuolaCase {
   createdAt DateTime @default(now()) @db.Timestamp(6)
   updatedAt DateTime @updatedAt
 
+  signatures   AutoscuolaSignature[]
   company      Company                 @relation(fields: [companyId], references: [id], onDelete: Cascade)
   student      User                    @relation(fields: [studentId], references: [id], onDelete: Restrict)
   licensePath  AutoscuolaLicensePath?  @relation(fields: [licensePathId], references: [id], onDelete: NoAction)
@@ -1592,9 +1600,12 @@ model AutoscuolaDocument {
   holder         String    @default("student")
   /// Documenti aggiuntivi: la voce dei «documenti richiesti» a cui risponde.
   requirementKey String?
+  /// Documento del genitore (`holder = guardian`, REG-848).
+  guardianId     String?   @db.Uuid
 
-  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  student User    @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  company  Company                    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  student  User                       @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  guardian AutoscuolaStudentGuardian? @relation(fields: [guardianId], references: [id], onDelete: SetNull)
 
   @@index([companyId])
   @@index([studentId])
@@ -3030,4 +3041,131 @@ model RoadHotspotCheck {
 
   @@index([sessionId, recordedAt])
   @@index([companyId, studentId, recordedAt])
+}
+
+/// Genitore (o tutore) di un allievo minorenne (REG-848, gestionale F1.9).
+/// Niente account: entra da un link (`linkTokenHash`, il token in chiaro non si
+/// salva mai) e compila dati, documento e firma (pagina REG-861).
+model AutoscuolaStudentGuardian {
+  id                    String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId             String    @db.Uuid
+  studentId             String    @db.Uuid
+  /// `parent` | `guardian` (tutore)
+  relationship          String    @default("parent")
+  firstName             String?
+  lastName              String?
+  taxCode               String?
+  sex                   String?
+  birthDate             DateTime? @db.Date
+  birthMunicipalityCode String?
+  birthProvince         String?
+  birthCountry          String?
+  birthForeignPlace     String?
+  citizenship           String?
+  /// Cellulare (E.164) a cui va il link e il codice di firma.
+  phone                 String?
+  email                 String?
+  /// `invited` | `completed`
+  status                String    @default("invited")
+  linkTokenHash         String?   @unique
+  linkExpiresAt         DateTime? @db.Timestamp(6)
+  invitedAt             DateTime? @db.Timestamp(6)
+  completedAt           DateTime? @db.Timestamp(6)
+  createdAt             DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt             DateTime  @updatedAt
+
+  company    Company                    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  student    User                       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  documents  AutoscuolaDocument[]
+  signatures AutoscuolaSignature[]
+  consents   AutoscuolaStudentConsent[]
+
+  @@unique([companyId, studentId])
+  @@index([studentId])
+}
+
+/// Testo del contratto e dell'informativa privacy dell'autoscuola, a versioni
+/// (REG-848, F1.10–F1.11). Una versione pubblicata non si modifica: se ne fa una nuova.
+model AutoscuolaContractTemplate {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId        String    @db.Uuid
+  /// `contract` | `privacy`
+  kind             String
+  version          Int
+  title            String
+  /// Testo (Markdown semplice).
+  body             String
+  /// Consensi facoltativi proposti con questa versione: `[{ key, label }]`.
+  optionalConsents Json?
+  publishedAt      DateTime? @db.Timestamp(6)
+  createdById      String?   @db.Uuid
+  createdAt        DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt        DateTime  @updatedAt
+
+  company    Company               @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  signatures AutoscuolaSignature[]
+
+  @@unique([companyId, kind, version])
+  @@index([companyId, kind, publishedAt])
+}
+
+/// Registro delle firme con codice SMS (REG-848, scelta 7.3): chi ha firmato
+/// cosa, quale versione, da quale telefono verificato, IP, ora e impronta del
+/// PDF firmato. Vale anche per la domanda TT 2112 (`subject = tt2112`, F1.19).
+model AutoscuolaSignature {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId       String   @db.Uuid
+  studentId       String   @db.Uuid
+  /// `student` | `guardian`
+  signerType      String
+  guardianId      String?  @db.Uuid
+  /// `contract` | `privacy` | `tt2112`
+  subject         String
+  templateId      String?  @db.Uuid
+  templateVersion Int?
+  /// Per la domanda TT 2112: la pratica.
+  caseId          String?  @db.Uuid
+  /// Telefono a cui è arrivato il codice (E.164).
+  phone           String
+  signedAt        DateTime @db.Timestamp(6)
+  ip              String?
+  userAgent       String?
+  /// PDF firmato su R2 e sua impronta SHA-256 (esadecimale).
+  pdfKey          String?
+  pdfSha256       String?
+  createdAt       DateTime @default(now()) @db.Timestamp(6)
+
+  company  Company                     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  student  User                        @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  guardian AutoscuolaStudentGuardian?  @relation(fields: [guardianId], references: [id], onDelete: SetNull)
+  template AutoscuolaContractTemplate? @relation(fields: [templateId], references: [id], onDelete: Restrict)
+  case     AutoscuolaCase?             @relation(fields: [caseId], references: [id], onDelete: SetNull)
+
+  @@index([companyId, studentId, subject])
+  @@index([caseId])
+}
+
+/// Consensi dell'allievo (o del genitore per lui): una riga per ogni scelta,
+/// così resta la storia (REG-848, F1.11). Lo stato di oggi è l'ultima riga per
+/// tipo (`currentConsents`).
+model AutoscuolaStudentConsent {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId     String   @db.Uuid
+  studentId     String   @db.Uuid
+  guardianId    String?  @db.Uuid
+  /// `privacy` (obbligatorio), `whatsapp`, `photo_social` o una chiave facoltativa dell'autoscuola.
+  kind          String
+  granted       Boolean
+  /// Versione dell'informativa a cui si riferisce.
+  policyVersion Int?
+  /// `app` | `guardian_page` | `school`
+  source        String
+  actorUserId   String?  @db.Uuid
+  createdAt     DateTime @default(now()) @db.Timestamp(6)
+
+  company  Company                    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  student  User                       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  guardian AutoscuolaStudentGuardian? @relation(fields: [guardianId], references: [id], onDelete: SetNull)
+
+  @@index([companyId, studentId, kind, createdAt])
 }

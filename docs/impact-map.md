@@ -596,6 +596,13 @@ autoscuole-reminders.ts → communications.ts →
 - ← **Fascicolo F1 (T-1.3/1.4/1.9, T-1.23, T-1.37)**: costruisce lo `StudentDossier` e mostra `issues` (`field` = link «Correggi»)
 - ← **Lettura documenti (REG-850)**: riusa `parseTaxCode`, `compareTaxCode`, `checkBirthPlace` e `CHECK_MESSAGES` (codici `mrz_*`, `tax_code_not_read`, `tax_code_differs_from_known`, `document_kind_mismatch`)
 
+### Genitore, contratto, firme, consensi (REG-848)
+- → **Documenti (REG-846)**: `AutoscuolaDocument.guardianId` per il documento del genitore
+- → **Pratica (REG-847)**: `AutoscuolaSignature.caseId` per la firma della domanda TT 2112
+- → **Controlli (REG-852)**: `guardian.status` nel `StudentDossier`
+- ← **Firma con codice (REG-859)**, **pagina del genitore (REG-861)**, **editor del contratto (REG-864)**, **app (REG-858/860)**
+- ↔ **Consenso WhatsApp (REG-500)**: `User.whatsappConsentAt` resta; l'allineamento coi consensi nuovi vale solo a modulo acceso
+
 ### Documenti del fascicolo (REG-846)
 - → **Controlli (REG-852)**: `toDossierDocument` per identità e permesso; `needsResidencePermit`, `isMinorOn`
 - ← **Caricamento documenti (REG-849)**, **lettura sul telefono (REG-850)** (`readData`), **genitore (REG-848)** (`holder = guardian`)
