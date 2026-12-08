@@ -594,6 +594,7 @@ autoscuole-reminders.ts → communications.ts →
 - → **Foto e firma Portale**: `checkPortalImage` (`lib/portal-image-specs.ts`)
 - ← **Motorizzazione (003 #13)**: riusa `evaluateDossier` e aggiunge solo i controlli d'invio
 - ← **Fascicolo F1 (T-1.3/1.4/1.9, T-1.23, T-1.37)**: costruisce lo `StudentDossier` e mostra `issues` (`field` = link «Correggi»)
+- ← **App allievo, «Il tuo fascicolo» (REG-862/877)**: `GET /api/autoscuole/me/fascicolo` → `buildAppDossier`; quando REG-845 e seguenti aggiungono anagrafica, documenti, genitore e contratto, vanno letti anche in questa route
 - ← **Lettura documenti (REG-850)**: riusa `parseTaxCode`, `compareTaxCode`, `checkBirthPlace` e `CHECK_MESSAGES` (codici `mrz_*`, `tax_code_not_read`, `tax_code_differs_from_known`, `document_kind_mismatch`)
 
 ### Certificato medico (REG-851)
