@@ -221,7 +221,7 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **Avatar utente**: la foto caricata da mobile scrive `User.image` → sostituisce l'avatar ovunque (web incluso)
 - → **Dettaglio allievo** (`AutoscuoleStudentsPage` drawer): sezione "Foto e firma" nel tab Riepilogo; download via `api/students/[studentUserId]/media/[kind]?variant=original|portale`
 - → **Mobile**: endpoint `api/mobile/profile/photo|signature` + campi `photoUrl`/`signatureUrl` in `/api/mobile/me` (tipi in `reglo-mobile/src/types/regloApi.ts`)
-- → **Specs portale**: costanti SOLO in `lib/portal-image-specs.ts` (valori cliente, imprecisi per definizione)
+- → **Specs portale**: costanti SOLO in `lib/portal-image-specs.ts` (limiti ufficiali Appendice B MIT, REG-843; li useranno anche i controlli d'invio Motorizzazione, plans/gestionale/003 §5.3)
 
 ### Pagina investor (link pubblico)
 - ← **Backoffice KPI**: stesso `computeKpis`; la proiezione verso l'esterno è in `lib/investor/investor-shape.ts` ed è **testata** perché non lasci passare nomi di autoscuole o metriche operative. Un KPI nuovo nel backoffice NON compare qui finché non lo si aggiunge a mano

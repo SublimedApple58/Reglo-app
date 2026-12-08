@@ -9,30 +9,42 @@ import {
 } from '@/lib/portal-image-specs';
 
 /**
- * Cerca la qualità JPEG più alta che sta sotto targetMaxKb.
- * Se già sotto targetMinKb alla qualità massima, si ferma subito.
+ * Cerca la qualità JPEG più alta che sta sotto targetMaxKb e scrive nel file
+ * i DPI della specifica (sharp altrimenti dichiara 72 dpi, e per chi legge i
+ * DPI la firma da 236 px risulterebbe larga 83 mm invece di 30).
+ * Se nemmeno alla qualità minima si sta sotto il massimo ufficiale
+ * (`limits.maxKb`) si lancia un errore: meglio nessun file che un file che
+ * il Portale scarterebbe.
  */
 const toJpegWithinTarget = async (
   pipeline: sharp.Sharp,
   spec: PortalImageSpec
 ) => {
-  const maxBytes = spec.targetMaxKb * 1024;
+  const targetBytes = spec.targetMaxKb * 1024;
+  const maxBytes = spec.limits.maxKb * 1024;
   const qualities = [92, 85, 78, 70, 60, 50, 40, 30];
 
-  let best: Buffer | null = null;
+  // Passaggio da PNG senza metadati: `withMetadata` (che serve per i DPI)
+  // copierebbe altrimenti l'EXIF dell'originale (GPS, modello del telefono).
+  const pixels = await pipeline.clone().png().toBuffer();
+
+  let smallest: Buffer | null = null;
   for (const quality of qualities) {
-    const buffer = await pipeline
-      .clone()
+    const buffer = await sharp(pixels)
+      .withMetadata({ density: spec.dpi })
       .jpeg({ quality, mozjpeg: true })
       .toBuffer();
-    best = buffer;
-    if (buffer.byteLength <= maxBytes) {
+    smallest = buffer;
+    if (buffer.byteLength <= targetBytes) {
       return buffer;
     }
   }
-  // Anche a qualità minima siamo sopra il target: restituiamo comunque
-  // il risultato più compresso (il target è indicativo, non un hard limit).
-  return best as Buffer;
+  if (smallest && smallest.byteLength <= maxBytes) {
+    return smallest;
+  }
+  throw new Error(
+    `Variante Portale oltre il limite di ${spec.limits.maxKb} KB anche alla qualità minima`
+  );
 };
 
 /** Foto profilo → variante portale: crop 33:40 centrato + resize + JPEG. */

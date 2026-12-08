@@ -14,7 +14,7 @@
 
 ## Specifiche portale (costanti modificabili)
 
-`lib/portal-image-specs.ts` — UNICA fonte: mm, dpi, formato, KB target (valori raccolti a voce dal cliente, potenzialmente da ritoccare). Px derivati da mm×dpi. Foto: 33×40mm @200dpi → 260×315 JPEG ≤~27KB. Firma: 30×6mm @200dpi → 236×47 JPEG ≤~35KB. `SIGNATURE_ORIGINAL_SCALE` = scala di rasterizzazione dell'originale firma.
+`lib/portal-image-specs.ts` — UNICA fonte: mm, dpi, formato, KB target e **limiti ufficiali** (Appendice B delle specifiche MIT v7.25, verificati il 08/12/2026, REG-843). Foto: 33×40mm @200dpi → 260×315 JPEG, obiettivo ≤27KB, massimo ufficiale 35KB, base/altezza 0,79–1. Firma: 30×6mm @200dpi → 236×47 JPEG, obiettivo ≤18KB, **massimo ufficiale 20KB**, altezza/base 0,18–0,22 (236×47 = 0,199). `checkPortalImage(spec, {bytes,width,height,dpi})` controlla un file contro i limiti (usato nei test; lo riuserà la Fase 1/F3 per i controlli d'invio). `SIGNATURE_ORIGINAL_SCALE` = scala di rasterizzazione dell'originale firma.
 
 ## File
 
@@ -35,7 +35,8 @@
 - `sharp` e `server-only` ora dipendenze dirette in `package.json`.
 - La firma NON viene inviata come immagine dal telefono: arrivano i tratti vettoriali e il server li rasterizza 1:1 (nessun modulo nativo mobile per lo screenshot del canvas).
 - La variante portale è generata **on-the-fly a ogni download** (nessuna cache R2): specs ritoccabili senza rigenerare nulla.
-- Il loop qualità JPEG sceglie la qualità più alta sotto `targetMaxKb`; il target è indicativo, non un hard limit.
+- Il loop qualità JPEG sceglie la qualità più alta sotto `targetMaxKb`; se nemmeno alla qualità minima si sta sotto `limits.maxKb` (ufficiale) lancia un errore invece di dare un file che il Portale scarterebbe (in pratica non succede: la firma pesa pochi KB).
+- Il JPEG dichiara **200 dpi** (prima usciva a 72 dpi, cioè una firma «larga 83 mm» per chi legge i DPI). Per scrivere i DPI senza copiare l'EXIF dell'originale (GPS, telefono) la pipeline passa da un PNG senza metadati.
 
 ## Foto negli avatar OVUNQUE (estensione 2026-08-04)
 
