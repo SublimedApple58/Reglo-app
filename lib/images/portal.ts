@@ -9,7 +9,17 @@ import {
 } from '@/lib/portal-image-specs';
 
 /**
- * Cerca la qualità JPEG più alta che sta sotto targetMaxKb e scrive nel file
+ * Due modalità (REG-961):
+ * - `official` (modulo Gestionale acceso): limiti ufficiali dell'Appendice B,
+ *   200 dpi dichiarati nel file, errore oltre il peso massimo (REG-843);
+ * - `legacy` (modulo spento, cioè tutte le autoscuole di oggi): esattamente il
+ *   file di prima di REG-843 (72 dpi, obiettivo di peso vecchio, nessun
+ *   errore). Stessi pixel in entrambe.
+ */
+export type PortalVariantMode = 'legacy' | 'official';
+
+/**
+ * Modalità `official`: cerca la qualità JPEG più alta che sta sotto targetMaxKb e scrive nel file
  * i DPI della specifica (sharp altrimenti dichiara 72 dpi, e per chi legge i
  * DPI la firma da 236 px risulterebbe larga 83 mm invece di 30).
  * Se nemmeno alla qualità minima si sta sotto il massimo ufficiale
@@ -18,8 +28,10 @@ import {
  */
 const toJpegWithinTarget = async (
   pipeline: sharp.Sharp,
-  spec: PortalImageSpec
+  spec: PortalImageSpec,
+  mode: PortalVariantMode
 ) => {
+  if (mode === 'legacy') return toJpegLegacy(pipeline, spec);
   const targetBytes = spec.targetMaxKb * 1024;
   const maxBytes = spec.limits.maxKb * 1024;
   const qualities = [92, 85, 78, 70, 60, 50, 40, 30];
@@ -47,19 +59,39 @@ const toJpegWithinTarget = async (
   );
 };
 
+/** Comportamento di prima di REG-843, invariato. */
+const toJpegLegacy = async (pipeline: sharp.Sharp, spec: PortalImageSpec) => {
+  const maxBytes = spec.legacyTargetMaxKb * 1024;
+  const qualities = [92, 85, 78, 70, 60, 50, 40, 30];
+  let best: Buffer | null = null;
+  for (const quality of qualities) {
+    const buffer = await pipeline.clone().jpeg({ quality, mozjpeg: true }).toBuffer();
+    best = buffer;
+    if (buffer.byteLength <= maxBytes) return buffer;
+  }
+  // Il target è indicativo: si restituisce comunque il più compresso.
+  return best as Buffer;
+};
+
 /** Foto profilo → variante portale: crop 33:40 centrato + resize + JPEG. */
-export const photoToPortalVariant = async (original: Buffer) => {
+export const photoToPortalVariant = async (
+  original: Buffer,
+  mode: PortalVariantMode
+) => {
   const { width, height } = specPixelSize(PORTAL_PHOTO_SPEC);
   const pipeline = sharp(original).rotate().resize(width, height, {
     fit: 'cover',
     position: 'centre',
   });
-  const buffer = await toJpegWithinTarget(pipeline, PORTAL_PHOTO_SPEC);
+  const buffer = await toJpegWithinTarget(pipeline, PORTAL_PHOTO_SPEC, mode);
   return { buffer, contentType: 'image/jpeg', extension: 'jpg' };
 };
 
 /** Firma → variante portale: appiattita su bianco, contain 30x6mm, JPEG. */
-export const signatureToPortalVariant = async (original: Buffer) => {
+export const signatureToPortalVariant = async (
+  original: Buffer,
+  mode: PortalVariantMode
+) => {
   const { width, height } = specPixelSize(PORTAL_SIGNATURE_SPEC);
   // trim() toglie i margini vuoti del pad prima di adattare alla striscia
   // (fallisce su immagini a tinta unita: in quel caso teniamo l'originale).
@@ -73,7 +105,7 @@ export const signatureToPortalVariant = async (original: Buffer) => {
       fit: 'contain',
       background: '#ffffff',
     });
-  const buffer = await toJpegWithinTarget(pipeline, PORTAL_SIGNATURE_SPEC);
+  const buffer = await toJpegWithinTarget(pipeline, PORTAL_SIGNATURE_SPEC, mode);
   return { buffer, contentType: 'image/jpeg', extension: 'jpg' };
 };
 

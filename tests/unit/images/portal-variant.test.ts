@@ -52,9 +52,9 @@ const noise = async (width: number, height: number) => {
     .toBuffer();
 };
 
-describe("varianti Portale generate (REG-843)", () => {
+describe("varianti Portale, modalità ufficiale col modulo Gestionale (REG-843, REG-961)", () => {
   it("la firma esce entro i limiti ufficiali, a 200 dpi", async () => {
-    const { buffer } = await signatureToPortalVariant(await noise(900, 300));
+    const { buffer } = await signatureToPortalVariant(await noise(900, 300), "official");
     const meta = await sharp(buffer).metadata();
     expect(meta.density).toBe(200);
     expect(
@@ -69,7 +69,7 @@ describe("varianti Portale generate (REG-843)", () => {
 
   it("la foto esce entro i limiti ufficiali, a 200 dpi e senza l'EXIF dell'originale", async () => {
     // Rumore puro: il caso peggiore per il peso.
-    const { buffer } = await photoToPortalVariant(await noise(1200, 1500));
+    const { buffer } = await photoToPortalVariant(await noise(1200, 1500), "official");
     const meta = await sharp(buffer).metadata();
     expect(meta.density).toBe(200);
     // sharp scrive un EXIF minimo suo (risoluzione, dimensioni): niente dell'originale.
@@ -82,5 +82,27 @@ describe("varianti Portale generate (REG-843)", () => {
         dpi: meta.density ?? 0,
       })
     ).toEqual([]);
+  });
+});
+
+describe("varianti Portale, modalità legacy a modulo Gestionale spento (REG-961)", () => {
+  it("il file resta quello di prima: 72 dpi, nessun EXIF aggiunto, stessi pixel", async () => {
+    const signature = await noise(900, 300);
+    const legacy = await signatureToPortalVariant(signature, "legacy");
+    const official = await signatureToPortalVariant(signature, "official");
+    const meta = await sharp(legacy.buffer).metadata();
+    expect(meta.density).toBe(72);
+    expect(meta.exif).toBeUndefined();
+    expect({ width: meta.width, height: meta.height }).toEqual(specPixelSize(PORTAL_SIGNATURE_SPEC));
+    const [a, b] = await Promise.all([
+      sharp(legacy.buffer).raw().toBuffer(),
+      sharp(official.buffer).raw().toBuffer(),
+    ]);
+    expect(a.equals(b)).toBe(true);
+  });
+
+  it("obiettivo di peso di prima: firma 35 KB, foto 27 KB", () => {
+    expect(PORTAL_SIGNATURE_SPEC.legacyTargetMaxKb).toBe(35);
+    expect(PORTAL_PHOTO_SPEC.legacyTargetMaxKb).toBe(27);
   });
 });

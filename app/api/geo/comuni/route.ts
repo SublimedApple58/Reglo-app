@@ -2,11 +2,12 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { getComune, searchComuni } from "@/lib/geo/italian-places";
-import { requireServiceAccess } from "@/lib/service-access";
+import { guardGeoRoute } from "@/lib/geo/route-guard";
 
 /**
  * REG-879 — ricerca nell'elenco ufficiale dei comuni (web e app, ogni membro
- * dell'autoscuola, allievi compresi: serve al fascicolo).
+ * dell'autoscuola, allievi compresi: serve al fascicolo). Solo a modulo
+ * Gestionale acceso (REG-961), altrimenti 403.
  *
  *   GET ?q=san donato mi&uso=residenza            → { comuni }  (solo comuni di oggi)
  *   GET ?q=rossano&uso=nascita&data=1995-04-12    → { comuni }  (anche soppressi, validi quel giorno, con «oggi»)
@@ -29,11 +30,8 @@ const querySchema = z.union([
 ]);
 
 export async function GET(request: Request) {
-  try {
-    await requireServiceAccess("AUTOSCUOLE");
-  } catch {
-    return NextResponse.json({ error: "Non autorizzato" }, { status: 401 });
-  }
+  const denied = await guardGeoRoute();
+  if (denied) return denied;
 
   const params = Object.fromEntries(new URL(request.url).searchParams);
   const parsed = querySchema.safeParse(params);

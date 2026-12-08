@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { getStatoEstero, searchStatiEsteri } from "@/lib/geo/italian-places";
-import { requireServiceAccess } from "@/lib/service-access";
+import { guardGeoRoute } from "@/lib/geo/route-guard";
 
 /**
  * REG-879 — ricerca negli stati esteri (codice Z dell'Agenzia delle Entrate).
@@ -23,11 +23,8 @@ const querySchema = z.union([
 ]);
 
 export async function GET(request: Request) {
-  try {
-    await requireServiceAccess("AUTOSCUOLE");
-  } catch {
-    return NextResponse.json({ error: "Non autorizzato" }, { status: 401 });
-  }
+  const denied = await guardGeoRoute();
+  if (denied) return denied;
 
   const params = Object.fromEntries(new URL(request.url).searchParams);
   const parsed = querySchema.safeParse(params);

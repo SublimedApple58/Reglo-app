@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/db/prisma';
 import { requireServiceAccess } from '@/lib/service-access';
+import { isGestionaleEnabled, normalizeCompanyServices } from '@/lib/services';
 import { isInstructor, isOwner } from '@/lib/autoscuole/roles';
 import { getR2Bucket, getR2Client } from '@/lib/storage/r2';
 import {
@@ -53,7 +54,7 @@ export async function GET(
       );
     }
 
-    const { membership } = await requireServiceAccess('AUTOSCUOLE');
+    const { membership, company } = await requireServiceAccess('AUTOSCUOLE');
     const isStaff =
       membership.role === 'admin' ||
       isOwner(membership.autoscuolaRole) ||
@@ -101,10 +102,15 @@ export async function GET(
     let extension: string;
 
     if (variant === 'portale') {
+      // REG-961: limiti ufficiali e 200 dpi (REG-843) solo col modulo
+      // Gestionale acceso; per tutte le altre il file resta quello di prima.
+      const mode = isGestionaleEnabled(normalizeCompanyServices(company.services))
+        ? 'official'
+        : 'legacy';
       const processed =
         kind === 'photo'
-          ? await photoToPortalVariant(original)
-          : await signatureToPortalVariant(original);
+          ? await photoToPortalVariant(original, mode)
+          : await signatureToPortalVariant(original, mode);
       body = processed.buffer;
       contentType = processed.contentType;
       extension = processed.extension;
