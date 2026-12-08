@@ -596,6 +596,12 @@ autoscuole-reminders.ts → communications.ts →
 - ← **Fascicolo F1 (T-1.3/1.4/1.9, T-1.23, T-1.37)**: costruisce lo `StudentDossier` e mostra `issues` (`field` = link «Correggi»)
 - ← **Lettura documenti (REG-850)**: riusa `parseTaxCode`, `compareTaxCode`, `checkBirthPlace` e `CHECK_MESSAGES` (codici `mrz_*`, `tax_code_not_read`, `tax_code_differs_from_known`, `document_kind_mismatch`)
 
+### Documenti del fascicolo (REG-846)
+- → **Controlli (REG-852)**: `toDossierDocument` per identità e permesso; `needsResidencePermit`, `isMinorOn`
+- ← **Caricamento documenti (REG-849)**, **lettura sul telefono (REG-850)** (`readData`), **genitore (REG-848)** (`holder = guardian`)
+- ← **Impostazioni «Iscrizione e documenti» (REG-863)**: scrivono `limits.gestionaleDocuments`
+- ← **Solleciti scadenze (REG-870)**: indice `companyId, expiresAt`
+
 ### Anagrafica del fascicolo (REG-845)
 - → **Elenco comuni (REG-879)**: comune di nascita alla data, residenza solo comuni di oggi, province ricavate
 - → **Controlli (REG-852)**: `parseTaxCode`, `evaluateDossier` per le voci anagrafiche

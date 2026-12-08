@@ -1557,22 +1557,49 @@ model AutoscuolaGroupLessonInviteResponse {
   @@index([studentId])
 }
 
+/// Documento del fascicolo (REG-846, gestionale T-1.4, 002 §8.1). Rimodellato
+/// solo con colonne nuove: `name`, `fileUrl` restano (mai usati prima).
+/// Logica e stati in `lib/autoscuole/documents`.
 model AutoscuolaDocument {
   id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   companyId String    @db.Uuid
   studentId String    @db.Uuid
+  /// Nome mostrato: per i documenti aggiuntivi è l'etichetta scelta dall'autoscuola.
   name      String
+  /// `missing` | `review` | `ok` | `expired` (calcolato da `documentStatus`).
   status    String    @default("missing")
   fileUrl   String?
   expiresAt DateTime? @db.Timestamp(6)
   createdAt DateTime  @default(now()) @db.Timestamp(6)
   updatedAt DateTime  @updatedAt
 
+  /// `identity` | `health_card` | `residence_permit` | `medical_receipt` | `other`
+  kind           String    @default("other")
+  /// Per `identity`: `identity_card` | `paper_identity_card` | `passport` | `driving_license`.
+  documentType   String?
+  number         String?
+  issuer         String?
+  issuedAt       DateTime? @db.Date
+  /// Chiavi R2 delle immagini (fronte e retro).
+  frontKey       String?
+  backKey        String?
+  /// Lettura sul telefono (REG-850): campi con affidabilità e controlli.
+  readData       Json?
+  readAt         DateTime? @db.Timestamp(6)
+  confirmedAt    DateTime? @db.Timestamp(6)
+  confirmedById  String?   @db.Uuid
+  /// Di chi è: `student` | `guardian` (il genitore dei minorenni, REG-848).
+  holder         String    @default("student")
+  /// Documenti aggiuntivi: la voce dei «documenti richiesti» a cui risponde.
+  requirementKey String?
+
   company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
   student User    @relation(fields: [studentId], references: [id], onDelete: Restrict)
 
   @@index([companyId])
   @@index([studentId])
+  @@index([companyId, studentId, kind])
+  @@index([companyId, expiresAt])
 }
 
 model AutoscuolaPaymentPlan {

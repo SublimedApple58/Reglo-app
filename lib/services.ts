@@ -119,6 +119,12 @@ export type ServiceLimits = {
    */
   gestionaleEnabled?: boolean;
   /**
+   * Documenti del fascicolo (REG-846): quando chiedere il certificato medico e
+   * i documenti aggiuntivi per patente. Letto da `documentSettings()` in
+   * `lib/autoscuole/documents`; vale solo col modulo Gestionale acceso.
+   */
+  gestionaleDocuments?: unknown;
+  /**
    * Modalità "solo Segretaria": la company ha attivato SOLO il modulo
    * segreteria vocale AI, non l'intera suite autoscuole. Quando true la web
    * app mostra unicamente l'area Segretaria + le sue impostazioni (niente
