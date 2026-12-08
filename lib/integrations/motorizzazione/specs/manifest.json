@@ -1,0 +1,3216 @@
+{
+  "source": {
+    "title": "MIT-EP06-MUT-RichiestaPatenti_SpecificheWebServices v1.1 (marzo 2023)",
+    "url": "https://www.mit.gov.it/nfsmitgov/files/media/documentazione/2023-03/MIT-EP06-MUT-RichiestaPatenti_SpecificheWebServices.1.1.docx",
+    "sha256": "faa04e904636c0067e55cc46cb474c223519ab70a8efc5a08fc6575f22ca4547"
+  },
+  "generatedBy": "scripts/motorizzazione/extract-wsdl.mjs",
+  "note": "L'indirizzo nei WSDL (addressInWsdl) è interno al Ministero: non usarlo mai per chiamare.",
+  "count": 200,
+  "identicalDuplicatesSkipped": 3,
+  "services": [
+    {
+      "path": "abilitazioniPrecedentiPossedute",
+      "file": "wsdl/abilitazioniPrecedentiPossedute.wsdl",
+      "sha256": "6ca7ce651e28c94b2db5863ed075f76ad9a3cfc6621a70f1ca2ffef7a0655887",
+      "embeddedAs": "oleObject272.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/abilitazioniPrecedentiPossedute/",
+      "operations": [
+        "abilitazioniPrecedentiPossedute"
+      ],
+      "requestElements": [
+        "abilitazioniPrecedentiPosseduteRequest"
+      ],
+      "responseElements": [
+        "abilitazioniPrecedentiPosseduteResponse"
+      ]
+    },
+    {
+      "path": "acquisizioneCMLSecondaFase",
+      "file": "wsdl/acquisizioneCMLSecondaFase.wsdl",
+      "sha256": "0adba4e642625b5c7d2ccf786856d4cb3e0fe7aac7f28e43ec84da1bf0c78efb",
+      "embeddedAs": "oleObject227.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/acquisizioneCMLSecondaFase/",
+      "operations": [
+        "acquisizioneCMLSecondaFase"
+      ],
+      "requestElements": [
+        "acquisizioneCMLSecondaFaseRequest"
+      ],
+      "responseElements": [
+        "acquisizioneCMLSecondaFaseResponse"
+      ]
+    },
+    {
+      "path": "acquisizioneCMLSecondaFaseRicl",
+      "file": "wsdl/acquisizioneCMLSecondaFaseRicl.wsdl",
+      "sha256": "fd4836cab3f3819f5096865b219842d00b52baf54b84f379324bea80a6d50f6b",
+      "embeddedAs": "oleObject234.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/acquisizioneCMLSecondaFaseRicl/",
+      "operations": [
+        "acquisizioneCMLSecondaFaseRicl"
+      ],
+      "requestElements": [
+        "acquisizioneCMLSecondaFaseRiclRequest"
+      ],
+      "responseElements": [
+        "acquisizioneCMLSecondaFaseRiclResponse"
+      ]
+    },
+    {
+      "path": "annullamentoPrenotazioneCqc",
+      "file": "wsdl/annullamentoPrenotazioneCqc.wsdl",
+      "sha256": "30bf825f3db67b88fd451f26e130d7f800fa7c595dca46adbc7b9b186dea4f9b",
+      "embeddedAs": "oleObject287.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/annullamentoPrenotazioneCqc/",
+      "operations": [
+        "annullamentoPrenotazioneCQC"
+      ],
+      "requestElements": [
+        "annullamentoPrenotazioneCQCRequest"
+      ],
+      "responseElements": [
+        "annullamentoPrenotazioneCQCResponse"
+      ]
+    },
+    {
+      "path": "annullamentoPrenotazioneCqcPagamentoDaRipetere",
+      "file": "wsdl/annullamentoPrenotazioneCqcPagamentoDaRipetere.wsdl",
+      "sha256": "7b9a542048e8364a5245e8fbe6b4147c805db5738e5241ef0ce2d4523a3fd4ec",
+      "embeddedAs": "oleObject289.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/annullamentoPrenotazioneCqcPagamentoDaRipetere/",
+      "operations": [
+        "annullamentoPrenotazioneCQCPagamentoDaRipetere"
+      ],
+      "requestElements": [
+        "annullamentoPrenotazioneCQCPagamentoDaRipetereRequest"
+      ],
+      "responseElements": [
+        "annullamentoPrenotazioneCQCPagamentoDaRipetereResponse"
+      ]
+    },
+    {
+      "path": "annullamentoPrenotazionePagamentoDaRipetere",
+      "file": "wsdl/annullamentoPrenotazionePagamentoDaRipetere.wsdl",
+      "sha256": "dc02333999d75c05f7b16f03c64855aadb24e3b014663d83aeffc52fc1ed9a88",
+      "embeddedAs": "oleObject32.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/annullamentoPrenotazionePagamentoDaRipetere/",
+      "operations": [
+        "annullamentoPrenotazionePagamentoDaRipetere"
+      ],
+      "requestElements": [
+        "annullamentoPrenotazionePagamentoDaRipetereRequest"
+      ],
+      "responseElements": [
+        "annullamentoPrenotazionePagamentoDaRipetereResponse"
+      ]
+    },
+    {
+      "path": "annullamentoPrenotazionePagata",
+      "file": "wsdl/annullamentoPrenotazionePagata.wsdl",
+      "sha256": "07be4ba8a675eaf8df8bbcdf19b87d7f8ed8b48a880d7ffdff9e192f2035b702",
+      "embeddedAs": "oleObject35.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/annullamentoPrenotazionePagata/",
+      "operations": [
+        "annullamentoPrenotazionePagata"
+      ],
+      "requestElements": [
+        "annullamentoPrenotazionePagataRequest"
+      ],
+      "responseElements": [
+        "annullamentoPrenotazionePagataResponse"
+      ]
+    },
+    {
+      "path": "annullamentoPrenotazionePatentiCqc",
+      "file": "wsdl/annullamentoPrenotazionePatentiCqc.wsdl",
+      "sha256": "07c8bb400bb8c1e21193b4303ebc26f52b920b8fbe6c43c4f55270338b5f1bc9",
+      "embeddedAs": "oleObject322.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/annullamentoPrenotazionePatentiCqc/",
+      "operations": [
+        "annullamentoPrenotazionePatentiCqc"
+      ],
+      "requestElements": [
+        "annullamentoPrenotazionePatentiCqcRequest"
+      ],
+      "responseElements": [
+        "annullamentoPrenotazionePatentiCqcResponse"
+      ]
+    },
+    {
+      "path": "annullamentoPrenotazionePatentiCqcPagamentoDaRipetere",
+      "file": "wsdl/annullamentoPrenotazionePatentiCqcPagamentoDaRipetere.wsdl",
+      "sha256": "88a40c7c8c8125ada28d848e39d911117e8807e385ba3c179d7952afae287fbe",
+      "embeddedAs": "oleObject324.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/annullamentoPrenotazionePatentiCqcPagamentoDaRipetere/",
+      "operations": [
+        "annullamentoPrenotazionePatentiCqcPagamentoDaRipetere"
+      ],
+      "requestElements": [
+        "annullamentoPrenotazionePatentiCqcPagamentoDaRipetereRequest"
+      ],
+      "responseElements": [
+        "annullamentoPrenotazionePatentiCqcPagamentoDaRipetereResponse"
+      ]
+    },
+    {
+      "path": "annullamentoRinnovo",
+      "file": "wsdl/annullamentoRinnovo.wsdl",
+      "sha256": "f6b86cd2879a56b746c7ba8afe37ef5618292006a150abe0ba07ae03f622b987",
+      "embeddedAs": "oleObject158.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/annullamentoRinnovo/",
+      "operations": [
+        "annullamentoRinnovo"
+      ],
+      "requestElements": [
+        "annullamentoRinnovoRequest"
+      ],
+      "responseElements": [
+        "annullamentoRinnovoResponse"
+      ]
+    },
+    {
+      "path": "annullamentoRinnovoPagamentoDaRipetere",
+      "file": "wsdl/annullamentoRinnovoPagamentoDaRipetere.wsdl",
+      "sha256": "43b38c0236b59913cb52ab2eda600d0dca2b4ff553212bd7a4312df12c1b90eb",
+      "embeddedAs": "oleObject268.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/annullamentoRinnovoPagamentoDaRipetere/",
+      "operations": [
+        "annullamentoRinnovoPagamentoDaRipetere"
+      ],
+      "requestElements": [
+        "annullamentoRinnovoPagamentoDaRipetereRequest"
+      ],
+      "responseElements": [
+        "annullamentoRinnovoPagamentoDaRipetereResponse"
+      ]
+    },
+    {
+      "path": "annullamentoRinnovoPagamentoDaRipetereAgenzia",
+      "file": "wsdl/annullamentoRinnovoPagamentoDaRipetereAgenzia.wsdl",
+      "sha256": "19ea47926cd0d1745fd5029eb30e588d350db269239fed5d7377c024a36816de",
+      "embeddedAs": "oleObject191.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/annullamentoRinnovoPagamentoDaRipetereAgenzia/",
+      "operations": [
+        "annullamentoRinnovoPagamentoDaRipetereAgenzia"
+      ],
+      "requestElements": [
+        "annullamentoRinnovoPagamentoDaRipetereAgenziaRequest"
+      ],
+      "responseElements": [
+        "annullamentoRinnovoPagamentoDaRipetereAgenziaResponse"
+      ]
+    },
+    {
+      "path": "annullamentoRinnovoPagamentoDaRipetereRicl",
+      "file": "wsdl/annullamentoRinnovoPagamentoDaRipetereRicl.wsdl",
+      "sha256": "06bf3c60b3bb7882bc66bb9b521b5c0e9d7a4d2ec3122879cd31f5a75c5fe019",
+      "embeddedAs": "oleObject269.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/annullamentoRinnovoPagamentoDaRipetereRicl/",
+      "operations": [
+        "annullamentoRinnovoPagamentoDaRipetereRicl"
+      ],
+      "requestElements": [
+        "annullamentoRinnovoPagamentoDaRipetereRiclRequest"
+      ],
+      "responseElements": [
+        "annullamentoRinnovoPagamentoDaRipetereRiclResponse"
+      ]
+    },
+    {
+      "path": "annullamentoRinnovoPagamentoDaRipetereSecondaFaseRicl",
+      "file": "wsdl/annullamentoRinnovoPagamentoDaRipetereSecondaFaseRicl.wsdl",
+      "sha256": "d8ddf5b6268a33879643733c3ccc59cbfd27578257aef047cd75f2f2224cc887",
+      "embeddedAs": "oleObject244.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/annullamentoRinnovoPagamentoDaRipetereSecondaFaseRicl/",
+      "operations": [
+        "annullamentoRinnovoPagamentoDaRipetereSecondaFaseRicl"
+      ],
+      "requestElements": [
+        "annullamentoRinnovoPagamentoDaRipetereSecondaFaseRiclRequest"
+      ],
+      "responseElements": [
+        "annullamentoRinnovoPagamentoDaRipetereSecondaFaseRiclResponse"
+      ]
+    },
+    {
+      "path": "annullamentoRinnovoPrimaFaseRicl",
+      "file": "wsdl/annullamentoRinnovoPrimaFaseRicl.wsdl",
+      "sha256": "d2d39e17c858c45f0edfbf608542b1b69e5b3f42f0ca1501ac21801cf72f4ae5",
+      "embeddedAs": "oleObject239.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/annullamentoRinnovoPrimaFaseRicl/",
+      "operations": [
+        "annullamentoRinnovoPrimaFaseRicl"
+      ],
+      "requestElements": [
+        "annullamentoRinnovoPrimaFaseRiclRequest"
+      ],
+      "responseElements": [
+        "annullamentoRinnovoPrimaFaseRiclResponse"
+      ]
+    },
+    {
+      "path": "annullamentoRinnovoPrimaSecondaFase",
+      "file": "wsdl/annullamentoRinnovoPrimaSecondaFase.wsdl",
+      "sha256": "7c6176541917631b7c335bd269b37599cb11929badfccd52665ef82f1a37709b",
+      "embeddedAs": "oleObject208.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/annullamentoRinnovoPrimaSecondaFase/",
+      "operations": [
+        "annullamentoRinnovoPrimaSecodaFase"
+      ],
+      "requestElements": [
+        "annullamentoRinnovoPrimaSecodaFaseRequest"
+      ],
+      "responseElements": [
+        "annullamentoRinnovoPrimaSecodaFaseResponse"
+      ]
+    },
+    {
+      "path": "annullamentoRinnovoSecondaFaseRicl",
+      "file": "wsdl/annullamentoRinnovoSecondaFaseRicl.wsdl",
+      "sha256": "8ba8f28e9e2a67c47123951d6ef3931910bcb59456e6df942971f8580ac085a1",
+      "embeddedAs": "oleObject242.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/annullamentoRinnovoSecondaFaseRicl/",
+      "operations": [
+        "annullamentoRinnovoSecondaFaseRicl"
+      ],
+      "requestElements": [
+        "annullamentoRinnovoSecondaFaseRiclRequest"
+      ],
+      "responseElements": [
+        "annullamentoRinnovoSecondaFaseRiclResponse"
+      ]
+    },
+    {
+      "path": "annullaRichiestaEsame",
+      "file": "wsdl/annullaRichiestaEsame.wsdl",
+      "sha256": "8d64f78ef39dda4bc22e7e99bcaea9010bfce66d7a3e45065eb82b95abf1b262",
+      "embeddedAs": "oleObject115.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/annullaRichiestaEsame/",
+      "operations": [
+        "annullaRichiestaEsame"
+      ],
+      "requestElements": [
+        "annullaRichiestaEsameRequest"
+      ],
+      "responseElements": [
+        "annullaRichiestaEsameResponse"
+      ]
+    },
+    {
+      "path": "annullaRichiestaEsamePagata",
+      "file": "wsdl/annullaRichiestaEsamePagata.wsdl",
+      "sha256": "20262d0f3bfcf52b638ebbaea52e4ee7a2c4a61a3b783d5b2a026e045d582ff8",
+      "embeddedAs": "oleObject113.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/annullaRichiestaEsamePagata/",
+      "operations": [
+        "annullaRichiestaEsamePagata"
+      ],
+      "requestElements": [
+        "annullaRichiestaEsamePagataRequest"
+      ],
+      "responseElements": [
+        "annullaRichiestaEsamePagataResponse"
+      ]
+    },
+    {
+      "path": "cancellazioneEsercitazioniGuida",
+      "file": "wsdl/cancellazioneEsercitazioniGuida.wsdl",
+      "sha256": "48f68cfd779de8e075020790b4379be161f81e1cc7f45f0dc7927b5d073e9a1c",
+      "embeddedAs": "oleObject347.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/cancellazioneEsercitazioniGuida/",
+      "operations": [
+        "cancellazioneEsercitazioniGuida"
+      ],
+      "requestElements": [
+        "cancellazioneEsercitazioniGuidaRequest"
+      ],
+      "responseElements": [
+        "cancellazioneEsercitazioniGuidaResponse"
+      ]
+    },
+    {
+      "path": "cancellazionePrenotazione",
+      "file": "wsdl/cancellazionePrenotazione.wsdl",
+      "sha256": "255a6d4da38e4354b3f19e748961faccec8313d9536ef1bd439f41dd4e8a48ef",
+      "embeddedAs": "oleObject2.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/cancellazionePrenotazione/",
+      "operations": [
+        "cancellazionePrenotazione"
+      ],
+      "requestElements": [
+        "cancellazionePrenotazioneRequest"
+      ],
+      "responseElements": [
+        "cancellazionePrenotazioneResponse"
+      ]
+    },
+    {
+      "path": "cancellazionePrenotazioneCQC",
+      "file": "wsdl/cancellazionePrenotazioneCQC.wsdl",
+      "sha256": "2c2281f968a777365663f209527c4f0f1ff4173072d4bc711a8b9f8ea31b348d",
+      "embeddedAs": "oleObject283.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/cancellazionePrenotazioneCQC/",
+      "operations": [
+        "cancellazionePrenotazioneCQC"
+      ],
+      "requestElements": [
+        "cancellazionePrenotazioneCQCRequest"
+      ],
+      "responseElements": [
+        "cancellazionePrenotazioneCQCResponse"
+      ]
+    },
+    {
+      "path": "cancellazioneRichiestaEsame",
+      "file": "wsdl/cancellazioneRichiestaEsame.wsdl",
+      "sha256": "3280965aa50158fc8398cf021993c2f395db52feeecf685ff1d8fde7a139cab3",
+      "embeddedAs": "oleObject129.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/cancellazioneRichiestaEsame/",
+      "operations": [
+        "cancellazioneRichiestaEsame"
+      ],
+      "requestElements": [
+        "cancellazioneRichiestaEsameRequest"
+      ],
+      "responseElements": [
+        "cancellazioneRichiestaEsameResponse"
+      ]
+    },
+    {
+      "path": "dettaglioCMLSecondaFase",
+      "file": "wsdl/dettaglioCMLSecondaFase.wsdl",
+      "sha256": "0c4bdbcccfacf120046544f5d44ce0c099b92e26097d48bcfe73f7b88c91f3ec",
+      "embeddedAs": "oleObject230.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/dettaglioCMLSecondaFase/",
+      "operations": [
+        "dettaglioCMLSecondaFase"
+      ],
+      "requestElements": [
+        "dettaglioCMLSecondaFaseRequest"
+      ],
+      "responseElements": [
+        "dettaglioCMLSecondaFaseResponse"
+      ]
+    },
+    {
+      "path": "dettaglioCMLSecondaFaseRicl",
+      "file": "wsdl/dettaglioCMLSecondaFaseRicl.wsdl",
+      "sha256": "02ce1c17ecc6d5acbce196c6fd577d4cace0a149ac5b7569e691fa9a6be67ec8",
+      "embeddedAs": "oleObject236.bin",
+      "addressInWsdl": "http://localhost:8080/PrenotaPatente-ws/services/dettaglioCMLSecondaFaseRicl/",
+      "operations": [
+        "dettaglioCMLSecondaFaseRicl"
+      ],
+      "requestElements": [
+        "dettaglioCMLSecondaFaseRiclRequest"
+      ],
+      "responseElements": [
+        "dettaglioCMLSecondaFaseRiclResponse"
+      ]
+    },
+    {
+      "path": "dettaglioEsercitazioniGuida",
+      "file": "wsdl/dettaglioEsercitazioniGuida.wsdl",
+      "sha256": "db0e70bd1b1667f835a1123b1ce43b36a9b243b0d9b0f140fedbceb5471dd3a2",
+      "embeddedAs": "oleObject342.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/dettaglioEsercitazioniGuida/",
+      "operations": [
+        "dettaglioEsercitazioneGuida"
+      ],
+      "requestElements": [
+        "dettaglioEsercitazioneGuidaRequest"
+      ],
+      "responseElements": [
+        "dettaglioEsercitazioneGuidaResponse"
+      ]
+    },
+    {
+      "path": "dettaglioMedicoSecondaFase",
+      "file": "wsdl/dettaglioMedicoSecondaFase.wsdl",
+      "sha256": "c9b169328b010f2274a4226a8d55fef24b4014f04f1a59cc421bbb7f62502e33",
+      "embeddedAs": "oleObject224.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/dettaglioMedicoSecondaFase/",
+      "operations": [
+        "dettaglioMedicoSecondaFase"
+      ],
+      "requestElements": [
+        "dettaglioMedicoSecondaFaseRequest"
+      ],
+      "responseElements": [
+        "dettaglioMedicoSecondaFaseResponse"
+      ]
+    },
+    {
+      "path": "dettaglioPrenotazioneConversione",
+      "file": "wsdl/dettaglioPrenotazioneConversione.wsdl",
+      "sha256": "16ca520650622d5d75dcaea3d8a8b37b4579aa1295a6d3360ba69bde3536de6f",
+      "embeddedAs": "oleObject6.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/dettaglioPrenotazioneConversione/",
+      "operations": [
+        "dettaglioPrenotazioneConversione"
+      ],
+      "requestElements": [
+        "dettaglioPrenotazioneConversioneRequest"
+      ],
+      "responseElements": [
+        "dettaglioPrenotazioneConversioneResponse"
+      ]
+    },
+    {
+      "path": "dettaglioPrenotazioneCQC",
+      "file": "wsdl/dettaglioPrenotazioneCQC.wsdl",
+      "sha256": "cb75ad2e2f58307a195730e9d1db558cdb8d90bfe4d4eaff2f90621a65ba5bca",
+      "embeddedAs": "oleObject280.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/dettaglioPrenotazioneCQC/",
+      "operations": [
+        "dettaglioPrenotazioneCQC"
+      ],
+      "requestElements": [
+        "dettaglioPrenotazioneCQCRequest"
+      ],
+      "responseElements": [
+        "dettaglioPrenotazioneCQCResponse"
+      ]
+    },
+    {
+      "path": "dettaglioPrenotazioneDuplicato",
+      "file": "wsdl/dettaglioPrenotazioneDuplicato.wsdl",
+      "sha256": "beffc1111e84fe5872333fa5255de103ffb676de8588ca3c1a1abf2798676cc4",
+      "embeddedAs": "oleObject8.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/dettaglioPrenotazioneDuplicato/",
+      "operations": [
+        "dettaglioPrenotazioneDuplicato"
+      ],
+      "requestElements": [
+        "dettaglioPrenotazioneDuplicatoRequest"
+      ],
+      "responseElements": [
+        "dettaglioPrenotazioneDuplicatoResponse"
+      ]
+    },
+    {
+      "path": "dettaglioPrenotazionePatentiCqc",
+      "file": "wsdl/dettaglioPrenotazionePatentiCqc.wsdl",
+      "sha256": "2658c002c034bda37a74efb2451d58ab83ae73b2c843fba1b14583f9e277de6f",
+      "embeddedAs": "oleObject318.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/dettaglioPrenotazionePatentiCqc/",
+      "operations": [
+        "dettaglioPrenotazionePatentiCqc"
+      ],
+      "requestElements": [
+        "dettaglioPrenotazionePatentiCqcRequest"
+      ],
+      "responseElements": [
+        "dettaglioPrenotazionePatentiCqcResponse"
+      ]
+    },
+    {
+      "path": "dettaglioPrimaFase",
+      "file": "wsdl/dettaglioPrimaFase.wsdl",
+      "sha256": "b9175d4fa3e6ee1c4d0cb2e4ef802aa14a111f15ca45475a52be5e6887dd10c8",
+      "embeddedAs": "oleObject202.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/dettaglioPrimaFase/",
+      "operations": [
+        "dettaglioPrimaFase"
+      ],
+      "requestElements": [
+        "dettaglioPrimaFaseRequest"
+      ],
+      "responseElements": [
+        "dettaglioPrimaFaseResponse"
+      ]
+    },
+    {
+      "path": "dettaglioPrimaFaseRicl",
+      "file": "wsdl/dettaglioPrimaFaseRicl.wsdl",
+      "sha256": "f13b734f98ec58131e761d43aea1b4a9722519370cdc54716c571a2e517b3918",
+      "embeddedAs": "oleObject204.bin",
+      "addressInWsdl": "http://localhost:8080/PrenotaPatente-ws/services/dettaglioPrimaFaseRicl/",
+      "operations": [
+        "dettaglioPrimaFaseRicl"
+      ],
+      "requestElements": [
+        "dettaglioPrimaFaseRiclRequest"
+      ],
+      "responseElements": [
+        "dettaglioPrimaFaseRiclResponse"
+      ]
+    },
+    {
+      "path": "dettaglioRichiestaEsame",
+      "file": "wsdl/dettaglioRichiestaEsame.wsdl",
+      "sha256": "cd4d7bd93ecd0bad9caac92f4617b66bf6143db3c06c5fb9bf9534926a73e36f",
+      "embeddedAs": "oleObject79.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/dettaglioRichiestaEsame/",
+      "operations": [
+        "dettaglioRichiestaEsame"
+      ],
+      "requestElements": [
+        "dettaglioRichiestaEsameRequest"
+      ],
+      "responseElements": [
+        "dettaglioRichiestaEsameResponse"
+      ]
+    },
+    {
+      "path": "dettaglioRinnovoPatente",
+      "file": "wsdl/dettaglioRinnovoPatente.wsdl",
+      "sha256": "ec7664807b70866e86edf705ac678729cf0dda75f3a72d88f9f8f42b36bf7fee",
+      "embeddedAs": "oleObject152.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/dettaglioRinnovoPatente/",
+      "operations": [
+        "dettaglioRinnovoPatente"
+      ],
+      "requestElements": [
+        "dettaglioRinnovoPatenteRequest"
+      ],
+      "responseElements": [
+        "dettaglioRinnovoPatenteResponse"
+      ]
+    },
+    {
+      "path": "dettaglioRinnovoPatenteMedico",
+      "file": "wsdl/dettaglioRinnovoPatenteMedico.wsdl",
+      "sha256": "b7e0ba4f90022f415457110a13556a071317f34cc376d5090b6cd8d0d6456100",
+      "embeddedAs": "oleObject166.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/dettaglioRinnovoPatenteMedico/",
+      "operations": [
+        "dettaglioRinnovoPatenteMedico"
+      ],
+      "requestElements": [
+        "dettaglioRinnovoPatenteMedicoRequest"
+      ],
+      "responseElements": [
+        "dettaglioRinnovoPatenteMedicoResponse"
+      ]
+    },
+    {
+      "path": "dettaglioStrutturaSecondaFase",
+      "file": "wsdl/dettaglioStrutturaSecondaFase.wsdl",
+      "sha256": "629262c8a3b18b16a05a7e181ce125042f0611c792ae09b36733b96e3c85ee49",
+      "embeddedAs": "oleObject226.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/dettaglioStrutturaSecondaFase/",
+      "operations": [
+        "dettaglioStrutturaSecondaFase"
+      ],
+      "requestElements": [
+        "dettaglioStrutturaSecondaFaseRequest"
+      ],
+      "responseElements": [
+        "dettaglioStrutturaSecondaFaseResponse"
+      ]
+    },
+    {
+      "path": "eliminaPrenotazioneCarrello",
+      "file": "wsdl/eliminaPrenotazioneCarrello.wsdl",
+      "sha256": "ed038de2cc8d36028f8045dc38608ba98ca9d43165efc4cfc72050747036dacc",
+      "embeddedAs": "oleObject43.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/eliminaPrenotazioneCarrello/",
+      "operations": [
+        "eliminaPrenotazioneCarrello"
+      ],
+      "requestElements": [
+        "eliminaPrenotazioneCarrelloRequest"
+      ],
+      "responseElements": [
+        "eliminaPrenotazioneCarrelloResponse"
+      ]
+    },
+    {
+      "path": "eliminaPrenotazionePatentiCqc",
+      "file": "wsdl/eliminaPrenotazionePatentiCqc.wsdl",
+      "sha256": "1955cddd19a876759dd85dbbf3ac79d2692139c47c081d4565c6929b3bc0f0d0",
+      "embeddedAs": "oleObject314.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/eliminaPrenotazionePatentiCqc/",
+      "operations": [
+        "eliminaPrenotazionePatentiCqc"
+      ],
+      "requestElements": [
+        "eliminaPrenotazionePatentiCqcRequest"
+      ],
+      "responseElements": [
+        "eliminaPrenotazionePatentiCqcResponse"
+      ]
+    },
+    {
+      "path": "eliminaRichiestaEsameCarrello",
+      "file": "wsdl/eliminaRichiestaEsameCarrello.wsdl",
+      "sha256": "3e5d7fe44f6d90d8d1b811838c9c1da37f7ab9e132bbc8809dcc0e9743b1c3ca",
+      "embeddedAs": "oleObject107.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/eliminaRichiestaEsameCarrello/",
+      "operations": [
+        "eliminaRichiestaEsameCarrello"
+      ],
+      "requestElements": [
+        "eliminaRichiestaEsameCarrelloRequest"
+      ],
+      "responseElements": [
+        "eliminaRichiestaEsameCarrelloResponse"
+      ]
+    },
+    {
+      "path": "facsimilePrenotazione",
+      "file": "wsdl/facsimilePrenotazione.wsdl",
+      "sha256": "7b4d1fdba86c553b3c95ca911a1390bed8d0065164c998014938ad96d2ccdd29",
+      "embeddedAs": "oleObject4.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/facsimilePrenotazione/",
+      "operations": [
+        "facsimilePrenotazione"
+      ],
+      "requestElements": [
+        "facsimilePrenotazioneRequest"
+      ],
+      "responseElements": [
+        "facsimilePrenotazioneResponse"
+      ]
+    },
+    {
+      "path": "facsimilePrenotazioneCQC",
+      "file": "wsdl/facsimilePrenotazioneCQC.wsdl",
+      "sha256": "39d4e6b4927ef8d23ae18e236247dfc8e182238c2b1ceebe63c1371d02755323",
+      "embeddedAs": "oleObject286.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/facsimilePrenotazioneCQC/",
+      "operations": [
+        "facsimilePrenotazioneCQC"
+      ],
+      "requestElements": [
+        "facsimilePrenotazioneCQCRequest"
+      ],
+      "responseElements": [
+        "facsimilePrenotazioneCQCResponse"
+      ]
+    },
+    {
+      "path": "facsimilePrenotazionePatentiCqc",
+      "file": "wsdl/facsimilePrenotazionePatentiCqc.wsdl",
+      "sha256": "1814ca03104a572ced97cf4ed8f40928f22049a3627facb5c098ff393ae82147",
+      "embeddedAs": "oleObject320.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/facsimilePrenotazionePatentiCqc/",
+      "operations": [
+        "facsimilePrenotazionePatentiCqc"
+      ],
+      "requestElements": [
+        "facsimilePrenotazionePatentiCqcRequest"
+      ],
+      "responseElements": [
+        "facsimilePrenotazionePatentiCqcResponse"
+      ]
+    },
+    {
+      "path": "facsimileRichiestaEsame",
+      "file": "wsdl/facsimileRichiestaEsame.wsdl",
+      "sha256": "11b3f0167b961d58a130e9b9b07ff05504de791f3f082b6910da28b905c67bf9",
+      "embeddedAs": "oleObject123.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/facsimileRichiestaEsame/",
+      "operations": [
+        "facsimileRichiestaEsame"
+      ],
+      "requestElements": [
+        "facsimileRichiestaEsameRequest"
+      ],
+      "responseElements": [
+        "facsimileRichiestaEsameResponse"
+      ]
+    },
+    {
+      "path": "gestioneCertificatoMedico/annullamentoCertificatoMedico",
+      "file": "wsdl/gestioneCertificatoMedico/annullamentoCertificatoMedico.wsdl",
+      "sha256": "8024e7ccdbe36997c020e4e8edc05d319d1c3838e95810c1c4f37905f7b3bc79",
+      "embeddedAs": "oleObject355.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/gestioneCertificatoMedico/annullamentoCertificatoMedico",
+      "operations": [
+        "annullamentoCertificatoMedico"
+      ],
+      "requestElements": [
+        "annullamentoCertificatoMedicoRequest"
+      ],
+      "responseElements": [
+        "annullamentoCertificatoMedicoResponse"
+      ]
+    },
+    {
+      "path": "gestioneCertificatoMedico/dettaglioCertificatoMedico",
+      "file": "wsdl/gestioneCertificatoMedico/dettaglioCertificatoMedico.wsdl",
+      "sha256": "876cd3b2fdfc1574f06b7ef0136110ee3630ae7b73220ac895828533aa2796b5",
+      "embeddedAs": "oleObject374.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/gestioneCertificatoMedico/dettaglioCertificatoMedico",
+      "operations": [
+        "dettaglioCertificatoMedico"
+      ],
+      "requestElements": [
+        "dettaglioCertificatoMedicoRequest"
+      ],
+      "responseElements": [
+        "dettaglioCertificatoMedicoResponse"
+      ]
+    },
+    {
+      "path": "gestioneCertificatoMedico/inserimentoCertificatoMedico",
+      "file": "wsdl/gestioneCertificatoMedico/inserimentoCertificatoMedico.wsdl",
+      "sha256": "f2d926b47661005508a2c8f55c12ce82132fb1a61a48b1dbbda5878c368637db",
+      "embeddedAs": "oleObject360.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/gestioneCertificatoMedico/inserimentoCertificatoMedico",
+      "operations": [
+        "inserimentoCertificatoMedico"
+      ],
+      "requestElements": [
+        "inserimentoCertificatoMedicoRequest"
+      ],
+      "responseElements": [
+        "inserimentoCertificatoMedicoResponse"
+      ]
+    },
+    {
+      "path": "gestioneCertificatoMedico/inserimentoPrimaFaseCertificatoMedico",
+      "file": "wsdl/gestioneCertificatoMedico/inserimentoPrimaFaseCertificatoMedico.wsdl",
+      "sha256": "2df40a7e2c12394286ed8b634389d0458f8c15142ffcff5b2fa523da4f7d4a14",
+      "embeddedAs": "oleObject362.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/gestioneCertificatoMedico/inserimentoPrimaFaseCertificatoMedico",
+      "operations": [
+        "inserimentoPrimaFaseCertificatoMedico"
+      ],
+      "requestElements": [
+        "inserimentoPrimaFaseCertificatoMedicoRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrimaFaseCertificatoMedicoResponse"
+      ]
+    },
+    {
+      "path": "gestioneCertificatoMedico/inserimentoPrimaFaseCertificatoMedicoAgenzia",
+      "file": "wsdl/gestioneCertificatoMedico/inserimentoPrimaFaseCertificatoMedicoAgenzia.wsdl",
+      "sha256": "cee279e613f855fc98abe3f49ff59510b221444f4fc3ffda3f8261e8806da36e",
+      "embeddedAs": "oleObject364.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/gestioneCertificatoMedico/inserimentoPrimaFaseCertificatoMedicoAgenzia",
+      "operations": [
+        "inserimentoPrimaFaseCertificatoMedicoAgenzia"
+      ],
+      "requestElements": [
+        "inserimentoPrimaFaseCertificatoMedicoAgenziaRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrimaFaseCertificatoMedicoAgenziaResponse"
+      ]
+    },
+    {
+      "path": "gestioneCertificatoMedico/inserimentoSecondaFaseCertificatoMedico",
+      "file": "wsdl/gestioneCertificatoMedico/inserimentoSecondaFaseCertificatoMedico.wsdl",
+      "sha256": "b464e5c63e8c75638b46c879a95217af1c920f0ee05ee74824b08448e5d599e9",
+      "embeddedAs": "oleObject366.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/gestioneCertificatoMedico/inserimentoSecondaFaseCertificatoMedico",
+      "operations": [
+        "inserimentoSecondaFaseCertificatoMedico"
+      ],
+      "requestElements": [
+        "inserimentoSecondaFaseCertificatoMedicoRequest"
+      ],
+      "responseElements": [
+        "inserimentoSecondaFaseCertificatoMedicoResponse"
+      ]
+    },
+    {
+      "path": "gestioneCertificatoMedico/modificaCertificatoMedico",
+      "file": "wsdl/gestioneCertificatoMedico/modificaCertificatoMedico.wsdl",
+      "sha256": "fb501bd245d720135ef5af50e87112d76233714b447e8044a4e1153a07d441fc",
+      "embeddedAs": "oleObject368.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/gestioneCertificatoMedico/modificaCertificatoMedico",
+      "operations": [
+        "modificaCertificatoMedico"
+      ],
+      "requestElements": [
+        "modificaCertificatoMedicoRequest"
+      ],
+      "responseElements": [
+        "modificaCertificatoMedicoResponse"
+      ]
+    },
+    {
+      "path": "gestioneCertificatoMedico/modificaFotoFirmaCertificatoMedico",
+      "file": "wsdl/gestioneCertificatoMedico/modificaFotoFirmaCertificatoMedico.wsdl",
+      "sha256": "431d7ee959191cf8aa28c21b55affb6f31fc57a82430a4fb59d7ea1dff3f7a82",
+      "embeddedAs": "oleObject372.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/gestioneCertificatoMedico/modificaFotoFirmaCertificatoMedico",
+      "operations": [
+        "modificaFotoFirmaCertificatoMedico"
+      ],
+      "requestElements": [
+        "modificaFotoFirmaCertificatoMedicoRequest"
+      ],
+      "responseElements": [
+        "modificaFotoFirmaCertificatoMedicoResponse"
+      ]
+    },
+    {
+      "path": "gestioneCertificatoMedico/modificaPrimaFaseCertificatoMedico",
+      "file": "wsdl/gestioneCertificatoMedico/modificaPrimaFaseCertificatoMedico.wsdl",
+      "sha256": "b5f9617fce6ac39bb2c7c33959988d591892fe49cfc49927966356456c0b4e1a",
+      "embeddedAs": "oleObject369.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/gestioneCertificatoMedico/modificaPrimaFaseCertificatoMedico",
+      "operations": [
+        "modificaPrimaFaseCertificatoMedico"
+      ],
+      "requestElements": [
+        "modificaPrimaFaseCertificatoMedicoRequest"
+      ],
+      "responseElements": [
+        "modificaPrimaFaseCertificatoMedicoResponse"
+      ]
+    },
+    {
+      "path": "gestioneCertificatoMedico/ricaricaAnagraficaCertificatoMedico",
+      "file": "wsdl/gestioneCertificatoMedico/ricaricaAnagraficaCertificatoMedico.wsdl",
+      "sha256": "ecdfdb4991e0ca7c5251734ce6d06fd702cb1078bf9a1073f78f617180f58a35",
+      "embeddedAs": "oleObject379.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/gestioneCertificatoMedico/ricaricaAnagraficaCertificatoMedico",
+      "operations": [
+        "ricaricaAnagraficaCertificatoMedico"
+      ],
+      "requestElements": [
+        "ricaricaAnagraficaCertificatoMedicoRequest"
+      ],
+      "responseElements": [
+        "ricaricaAnagraficaCertificatoMedicoResponse"
+      ]
+    },
+    {
+      "path": "gestioneCertificatoMedico/ricercaCertificatoMedicoAgenzia",
+      "file": "wsdl/gestioneCertificatoMedico/ricercaCertificatoMedicoAgenzia.wsdl",
+      "sha256": "4f608c31ba38e1725e2f7d8c30c5e45c1844959a538ae42899fb77b4a3ce7ec8",
+      "embeddedAs": "oleObject376.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/gestioneCertificatoMedico/ricercaCertificatoMedicoAgenzia",
+      "operations": [
+        "ricercaCertificatoMedicoAgenzia"
+      ],
+      "requestElements": [
+        "ricercaCertificatoMedicoAgenziaRequest"
+      ],
+      "responseElements": [
+        "ricercaCertificatoMedicoAgenziaResponse"
+      ]
+    },
+    {
+      "path": "gestioneCertificatoMedico/ritentaPagamentoCertificatoMedico",
+      "file": "wsdl/gestioneCertificatoMedico/ritentaPagamentoCertificatoMedico.wsdl",
+      "sha256": "77704d4659662c1809ee04c41efe8a3edd363bbfc0b8ba483c762d1e805fdbd7",
+      "embeddedAs": "oleObject358.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/gestioneCertificatoMedico/ritentaPagamentoCertificatoMedico",
+      "operations": [
+        "ritentaPagamentoCertificatoMedico"
+      ],
+      "requestElements": [
+        "ritentaPagamentoCertificatoMedicoRequest"
+      ],
+      "responseElements": [
+        "ritentaPagamentoCertificatoMedicoResponse"
+      ]
+    },
+    {
+      "path": "gestioneCertificatoMedico/stampaDocumentiSecondaFase",
+      "file": "wsdl/gestioneCertificatoMedico/stampaDocumentiSecondaFase.wsdl",
+      "sha256": "93bdc0bb5aac5f60a36184b5e678b84bb3f3e93c5efd0dd639a53acb20dc5651",
+      "embeddedAs": "oleObject354.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/gestioneCertificatoMedico/stampaDocumentiSecondaFase",
+      "operations": [
+        "stampaDocumentiSecondaFase"
+      ],
+      "requestElements": [
+        "stampaDocumentiSecondaFaseRequest"
+      ],
+      "responseElements": [
+        "stampaDocumentiSecondaFaseResponse"
+      ]
+    },
+    {
+      "path": "gestioneCertificatoMedico/stampaRicevutaPrimaFase",
+      "file": "wsdl/gestioneCertificatoMedico/stampaRicevutaPrimaFase.wsdl",
+      "sha256": "0f7ffb56fc3770269b59cc457e9f30f136c32eb56f509effe8dc2655db36c314",
+      "embeddedAs": "oleObject352.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/gestioneCertificatoMedico/stampaRicevutaPrimaFase",
+      "operations": [
+        "stampaRicevutaPrimaFase"
+      ],
+      "requestElements": [
+        "stampaRicevutaPrimaFaseRequest"
+      ],
+      "responseElements": [
+        "stampaRicevutaPrimaFaseResponse"
+      ]
+    },
+    {
+      "path": "gestioneCertificatoMedico/stampaTT2112CertificatoMedico",
+      "file": "wsdl/gestioneCertificatoMedico/stampaTT2112CertificatoMedico.wsdl",
+      "sha256": "6b22a7f0db8171da62a5bf7005fcc0f6b7c5e73f56de7e481cf07f73a9098741",
+      "embeddedAs": "oleObject378.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/gestioneCertificatoMedico/stampaTT2112CertificatoMedico",
+      "operations": [
+        "stampaTT2112CertificatoMedico"
+      ],
+      "requestElements": [
+        "stampaTT2112CertificatoMedicoRequest"
+      ],
+      "responseElements": [
+        "stampaTT2112CertificatoMedicoResponse"
+      ]
+    },
+    {
+      "path": "inserimentoEsercitazioniGuida",
+      "file": "wsdl/inserimentoEsercitazioniGuida.wsdl",
+      "sha256": "ada1ade4a159c56d3136ff2e4384735aafbb64f2e296e104b3e2618e9191cd48",
+      "embeddedAs": "oleObject346.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoEsercitazioniGuida/",
+      "operations": [
+        "inserimentoEsercitazioniGuida"
+      ],
+      "requestElements": [
+        "inserimentoEsercitazioniGuidaRequest"
+      ],
+      "responseElements": [
+        "inserimentoEsercitazioniGuidaResponse"
+      ]
+    },
+    {
+      "path": "inserimentoMedicoSecondaFase",
+      "file": "wsdl/inserimentoMedicoSecondaFase.wsdl",
+      "sha256": "b5f557560a8634ae09bb90378e75c18a6630a604c597a7225f96c4913a1602ed",
+      "embeddedAs": "oleObject216.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoMedicoSecondaFase/",
+      "operations": [
+        "inserimentoMedicoSecondaFase"
+      ],
+      "requestElements": [
+        "inserimentoMedicoSecondaFaseRequest"
+      ],
+      "responseElements": [
+        "inserimentoMedicoSecondaFaseResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrenotazioneCertificatoMedicoConversione",
+      "file": "wsdl/inserimentoPrenotazioneCertificatoMedicoConversione.wsdl",
+      "sha256": "924c2cdc151fdfbef14c7be6cc900d78ff0622ae4d70a2678d4e2a2b244c2d3a",
+      "embeddedAs": "oleObject55.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoPrenotazioneCertificatoMedicoConversione/",
+      "operations": [
+        "inserimentoPrenotazioneCertificatoMedicoConversione"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazioneCertificatoMedicoConversioneRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazioneCertificatoMedicoConversioneResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrenotazioneCertificatoMedicoConversioneBollettino",
+      "file": "wsdl/inserimentoPrenotazioneCertificatoMedicoConversioneBollettino.wsdl",
+      "sha256": "0814c0628f134a8e885bfdd8e3955f43aeab150424672ec2549969e91494f295",
+      "embeddedAs": "oleObject58.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoPrenotazioneCertificatoMedicoConversioneBollettino/",
+      "operations": [
+        "inserimentoPrenotazioneCertificatoMedicoConversioneBollettino"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazioneCertificatoMedicoConversioneBollettinoRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazioneCertificatoMedicoConversioneBollettinoResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrenotazioneCertificatoMedicoConversioneDecurtazione",
+      "file": "wsdl/inserimentoPrenotazioneCertificatoMedicoConversioneDecurtazione.wsdl",
+      "sha256": "febabca40fdc581142406522041b9561208cda27201b3b1a729cb798833a4061",
+      "embeddedAs": "oleObject59.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoPrenotazioneCertificatoMedicoConversioneDecurtazione/",
+      "operations": [
+        "inserimentoPrenotazioneCertificatoMedicoConversioneDecurtazione"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazioneCertificatoMedicoConversioneDecurtazioneRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazioneCertificatoMedicoConversioneDecurtazioneResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrenotazioneCertificatoMedicoConversionePagoPA",
+      "file": "wsdl/inserimentoPrenotazioneCertificatoMedicoConversionePagoPA.wsdl",
+      "sha256": "c64d945d7339d2a5fbab87fafe5715a6d701a528df8f95a9e2688e8d84cd17c4",
+      "embeddedAs": "oleObject61.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoPrenotazioneCertificatoMedicoConversionePagoPA/",
+      "operations": [
+        "inserimentoPrenotazioneCertificatoMedicoConversionePagoPA"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazioneCertificatoMedicoConversionePagoPARequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazioneCertificatoMedicoConversionePagoPAResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrenotazioneCertificatoMedicoDuplicato",
+      "file": "wsdl/inserimentoPrenotazioneCertificatoMedicoDuplicato.wsdl",
+      "sha256": "88e932e1f62e1bd498d3aff0a34cc4a393e4b9ecbcfa1164f8daddc1a16c6975",
+      "embeddedAs": "oleObject64.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoPrenotazioneCertificatoMedicoDuplicato/",
+      "operations": [
+        "inserimentoPrenotazioneCertificatoMedicoDuplicato"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazioneCertificatoMedicoDuplicatoRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazioneCertificatoMedicoDuplicatoResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrenotazioneCertificatoMedicoDuplicatoBollettino",
+      "file": "wsdl/inserimentoPrenotazioneCertificatoMedicoDuplicatoBollettino.wsdl",
+      "sha256": "5fe394b0a8e7f9426ef89352935c30c2a7c825cad372c5fe5331dd65cd83fa83",
+      "embeddedAs": "oleObject66.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoPrenotazioneCertificatoMedicoDuplicatoBollettino/",
+      "operations": [
+        "inserimentoPrenotazioneCertificatoMedicoDuplicatoBollettino"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazioneCertificatoMedicoDuplicatoBollettinoRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazioneCertificatoMedicoDuplicatoBollettinoResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrenotazioneCertificatoMedicoDuplicatoDecurtazione",
+      "file": "wsdl/inserimentoPrenotazioneCertificatoMedicoDuplicatoDecurtazione.wsdl",
+      "sha256": "394c1d46f41df044b7ddcab07b836cd3d1ba0222de581e9fe580f83458c18222",
+      "embeddedAs": "oleObject68.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoPrenotazioneCertificatoMedicoDuplicatoDecurtazione/",
+      "operations": [
+        "inserimentoPrenotazioneCertificatoMedicoDuplicatoDecurtazione"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazioneCertificatoMedicoDuplicatoDecurtazioneRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazioneCertificatoMedicoDuplicatoDecurtazioneResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrenotazioneCertificatoMedicoDuplicatoPagoPA",
+      "file": "wsdl/inserimentoPrenotazioneCertificatoMedicoDuplicatoPagoPA.wsdl",
+      "sha256": "b21a605cc9f5561868425ec285a61818d44ded595a51cb82c7edf24263d91d54",
+      "embeddedAs": "oleObject69.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoPrenotazioneCertificatoMedicoDuplicatoPagoPA/",
+      "operations": [
+        "inserimentoPrenotazioneCertificatoMedicoDuplicatoPagoPA"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazioneCertificatoMedicoDuplicatoPagoPARequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazioneCertificatoMedicoDuplicatoPagoPAResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrenotazioneConversione",
+      "file": "wsdl/inserimentoPrenotazioneConversione.wsdl",
+      "sha256": "569367ba408c54648775d361ceb01e198e3597b274995740aa8664c223a0d8f4",
+      "embeddedAs": "oleObject10.bin",
+      "addressInWsdl": "http://e-servizicoll.dtt.ilportaledellautomobilista.it:80/PrenotaPatente-ws/services/inserimentoPrenotazioneConversione/",
+      "operations": [
+        "inserimentoPrenotazioneConversione"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazioneConversioneRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazioneConversioneResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrenotazioneConversioneBollettino",
+      "file": "wsdl/inserimentoPrenotazioneConversioneBollettino.wsdl",
+      "sha256": "ac2092078d9db71a9bcfec837c011e3e03d35dec3c20cf01a6ea8ce4e1ed13fe",
+      "embeddedAs": "oleObject12.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/inserimentoPrenotazioneConversioneBollettino/",
+      "operations": [
+        "inserimentoPrenotazioneConversioneBollettino"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazioneConversioneBollettinoRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazioneConversioneBollettinoResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrenotazioneConversioneDecurtazione",
+      "file": "wsdl/inserimentoPrenotazioneConversioneDecurtazione.wsdl",
+      "sha256": "70e1cb07e50b7d0953046a035d884b74ed9cb42545168f03e3c15ac584db268f",
+      "embeddedAs": "oleObject14.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/inserimentoPrenotazioneConversioneDecurtazione/",
+      "operations": [
+        "inserimentoPrenotazioneConversioneDecurtazione"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazioneConversioneDecurtazioneRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazioneConversioneDecurtazioneResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrenotazioneConversionePagoPA",
+      "file": "wsdl/inserimentoPrenotazioneConversionePagoPA.wsdl",
+      "sha256": "024fdeba14d697a7e97a06779803efd73d841d13b959b1e97c931a39c60e6733",
+      "embeddedAs": "oleObject16.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/inserimentoPrenotazioneConversionePagoPA/",
+      "operations": [
+        "inserimentoPrenotazioneConversionePagoPA"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazioneConversionePagoPARequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazioneConversionePagoPAResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrenotazioneCQC",
+      "file": "wsdl/inserimentoPrenotazioneCQC.wsdl",
+      "sha256": "66509f7b2e2c22322be4864313e18407ceb5c7a13b600f8908503f03999c487f",
+      "embeddedAs": "oleObject273.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoPrenotazioneCQC/",
+      "operations": [
+        "inserimentoPrenotazioneCQC"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazioneCQCRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazioneCQCResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrenotazioneCqcBollettino",
+      "file": "wsdl/inserimentoPrenotazioneCqcBollettino.wsdl",
+      "sha256": "3795681965a28d54fcd920fd46fad0cc78a0091180df7d938f696575ed1f87ed",
+      "embeddedAs": "oleObject292.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoPrenotazioneCqcBollettino/",
+      "operations": [
+        "inserimentoPrenotazioneCQCBollettino"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazioneCQCBollettinoRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazioneCQCBollettinoResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrenotazioneCqcDecurtazione",
+      "file": "wsdl/inserimentoPrenotazioneCqcDecurtazione.wsdl",
+      "sha256": "cc44e84eb4b7ff7bb8cc023287daf595f721de8d18725a14a88fd907f3346bac",
+      "embeddedAs": "oleObject295.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoPrenotazioneCqcDecurtazione/",
+      "operations": [
+        "inserimentoPrenotazioneCQCDecurtazione"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazioneCQCDecurtazioneRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazioneCQCDecurtazioneResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrenotazioneCqcPagoPA",
+      "file": "wsdl/inserimentoPrenotazioneCqcPagoPA.wsdl",
+      "sha256": "0efe8adbea2e1418bbc39e0dd51f4b17ed8d7562750837a88aeec3d3fe13dc22",
+      "embeddedAs": "oleObject294.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoPrenotazioneCqcPagoPA/",
+      "operations": [
+        "inserimentoPrenotazioneCQCPagoPA"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazioneCQCPagoPARequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazioneCQCPagoPAResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrenotazioneDuplicato",
+      "file": "wsdl/inserimentoPrenotazioneDuplicato.wsdl",
+      "sha256": "876946bfd951b7d7e2540576675723b6d075b284b16a1df8001f7a681912df43",
+      "embeddedAs": "oleObject18.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/inserimentoPrenotazioneDuplicato/",
+      "operations": [
+        "inserimentoPrenotazioneDuplicato"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazioneDuplicatoRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazioneDuplicatoResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrenotazioneDuplicatoBollettino",
+      "file": "wsdl/inserimentoPrenotazioneDuplicatoBollettino.wsdl",
+      "sha256": "af2597df8de4f2376569792c935258d6bc37728f548b4127b8fa22cbbbe216b7",
+      "embeddedAs": "oleObject20.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/inserimentoPrenotazioneDuplicatoBollettino/",
+      "operations": [
+        "inserimentoPrenotazioneDuplicatoBollettino"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazioneDuplicatoBollettinoRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazioneDuplicatoBollettinoResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrenotazioneDuplicatoDecurtazione",
+      "file": "wsdl/inserimentoPrenotazioneDuplicatoDecurtazione.wsdl",
+      "sha256": "97377074b89366e75bc5b6c207f91030bc528bd7f2777f932080c55ff1f6a152",
+      "embeddedAs": "oleObject22.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/inserimentoPrenotazioneDuplicatoDecurtazione/",
+      "operations": [
+        "inserimentoPrenotazioneDuplicatoDecurtazione"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazioneDuplicatoDecurtazioneRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazioneDuplicatoDecurtazioneResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrenotazioneDuplicatoPagoPA",
+      "file": "wsdl/inserimentoPrenotazioneDuplicatoPagoPA.wsdl",
+      "sha256": "a8165c988cf3cecf5bed895beaab7bb05c1f90fa109a3f6665d35ed9c80c084c",
+      "embeddedAs": "oleObject24.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/inserimentoPrenotazioneDuplicatoPagoPA/",
+      "operations": [
+        "inserimentoPrenotazioneDuplicatoPagoPA"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazioneDuplicatoPagoPARequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazioneDuplicatoPagoPAResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrimaFase",
+      "file": "wsdl/inserimentoPrimaFase.wsdl",
+      "sha256": "72532dd060efd330b076f5a34da895a89e318bfebad5729d85180c2513308efd",
+      "embeddedAs": "oleObject194.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoPrimaFase/",
+      "operations": [
+        "inserimentoPrimaFase"
+      ],
+      "requestElements": [
+        "inserimentoPrimaFaseRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrimaFaseResponse"
+      ]
+    },
+    {
+      "path": "inserimentoPrimaFaseRicl",
+      "file": "wsdl/inserimentoPrimaFaseRicl.wsdl",
+      "sha256": "00e3c65c61fd5123c0e655daf44470f63730693100a63fb5dd104c03af853b41",
+      "embeddedAs": "oleObject196.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/inserimentoPrimaFaseRicl/",
+      "operations": [
+        "inserimentoPrimaFaseRicl"
+      ],
+      "requestElements": [
+        "inserimentoPrimaFaseRiclRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrimaFaseRiclResponse"
+      ]
+    },
+    {
+      "path": "inserimentoRichiestaEsame",
+      "file": "wsdl/inserimentoRichiestaEsame.wsdl",
+      "sha256": "32349fa606b0db57e767f912e5df26fd310e111da178350ff504ac94ca88d022",
+      "embeddedAs": "oleObject81.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoRichiestaEsame/",
+      "operations": [
+        "inserimentoRichiestaEsame"
+      ],
+      "requestElements": [
+        "inserimentoRichiestaEsameRequest"
+      ],
+      "responseElements": [
+        "inserimentoRichiestaEsameResponse"
+      ]
+    },
+    {
+      "path": "inserimentoRichiestaEsameBollettino",
+      "file": "wsdl/inserimentoRichiestaEsameBollettino.wsdl",
+      "sha256": "349ff59044b26569d8672d26b767e4244be8da0aba7f0a179c5fd75ce8b819af",
+      "embeddedAs": "oleObject85.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoRichiestaEsameBollettino/",
+      "operations": [
+        "inserimentoRichiestaEsameBollettino"
+      ],
+      "requestElements": [
+        "inserimentoRichiestaEsameBollettinoRequest"
+      ],
+      "responseElements": [
+        "inserimentoRichiestaEsameBollettinoResponse"
+      ]
+    },
+    {
+      "path": "inserimentoRichiestaEsameCertificatoMedico",
+      "file": "wsdl/inserimentoRichiestaEsameCertificatoMedico.wsdl",
+      "sha256": "73cbb91955de6e17976fcf8ef236daec6914c1ac99e6c9744258377ca4f23757",
+      "embeddedAs": "oleObject83.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoRichiestaEsameCertificatoMedico/",
+      "operations": [
+        "inserimentoRichiestaEsameCertificatoMedico"
+      ],
+      "requestElements": [
+        "inserimentoRichiestaEsameCertificatoMedicoRequest"
+      ],
+      "responseElements": [
+        "inserimentoRichiestaEsameCertificatoMedicoResponse"
+      ]
+    },
+    {
+      "path": "inserimentoRichiestaEsameCertificatoMedicoBollettino",
+      "file": "wsdl/inserimentoRichiestaEsameCertificatoMedicoBollettino.wsdl",
+      "sha256": "4aecda27306e5a606e14c6bce0c9e85aec4b1017c0d55756affb4f126b8b1d44",
+      "embeddedAs": "oleObject87.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoRichiestaEsameCertificatoMedicoBollettino/",
+      "operations": [
+        "inserimentoRichiestaEsameCertificatoMedicoBollettino"
+      ],
+      "requestElements": [
+        "inserimentoRichiestaEsameCertificatoMedicoBollettinoRequest"
+      ],
+      "responseElements": [
+        "inserimentoRichiestaEsameCertificatoMedicoBollettinoResponse"
+      ]
+    },
+    {
+      "path": "inserimentoRichiestaEsameCertificatoMedicoDecurtazione",
+      "file": "wsdl/inserimentoRichiestaEsameCertificatoMedicoDecurtazione.wsdl",
+      "sha256": "38d1f5de274cbe1774b73a4a618facd8570ae1c86e2acefdd1ca9a219f033c52",
+      "embeddedAs": "oleObject91.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoRichiestaEsameCertificatoMedicoDecurtazione/",
+      "operations": [
+        "inserimentoRichiestaEsameCertificatoMedicoDecurtazione"
+      ],
+      "requestElements": [
+        "inserimentoRichiestaEsameCertificatoMedicoDecurtazioneRequest"
+      ],
+      "responseElements": [
+        "inserimentoRichiestaEsameCertificatoMedicoDecurtazioneResponse"
+      ]
+    },
+    {
+      "path": "inserimentoRichiestaEsameCertificatoMedicoPagoPA",
+      "file": "wsdl/inserimentoRichiestaEsameCertificatoMedicoPagoPA.wsdl",
+      "sha256": "6d074644abc0664fec94444aca710f724bfa022aafecbf086ce17bd6b3fb807b",
+      "embeddedAs": "oleObject95.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoRichiestaEsameCertificatoMedicoPagoPA/",
+      "operations": [
+        "inserimentoRichiestaEsameCertificatoMedicoPagoPA"
+      ],
+      "requestElements": [
+        "inserimentoRichiestaEsameCertificatoMedicoPagoPARequest"
+      ],
+      "responseElements": [
+        "inserimentoRichiestaEsameCertificatoMedicoPagoPAResponse"
+      ]
+    },
+    {
+      "path": "inserimentoRichiestaEsameDecurtazione",
+      "file": "wsdl/inserimentoRichiestaEsameDecurtazione.wsdl",
+      "sha256": "eabcee264c04c4b357b27164d290374f4196fe837e73b62698e1cefb025a4119",
+      "embeddedAs": "oleObject89.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoRichiestaEsameDecurtazione/",
+      "operations": [
+        "inserimentoRichiestaEsameDecurtazione"
+      ],
+      "requestElements": [
+        "inserimentoRichiestaEsameDecurtazioneRequest"
+      ],
+      "responseElements": [
+        "inserimentoRichiestaEsameDecurtazioneResponse"
+      ]
+    },
+    {
+      "path": "inserimentoRichiestaEsamePagoPA",
+      "file": "wsdl/inserimentoRichiestaEsamePagoPA.wsdl",
+      "sha256": "232d344062e2bff451267375971cee92d4d719e96144eac23e6f76d493d5ef6b",
+      "embeddedAs": "oleObject93.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoRichiestaEsamePagoPA/",
+      "operations": [
+        "inserimentoRichiestaEsamePagoPA"
+      ],
+      "requestElements": [
+        "inserimentoRichiestaEsamePagoPARequest"
+      ],
+      "responseElements": [
+        "inserimentoRichiestaEsamePagoPAResponse"
+      ]
+    },
+    {
+      "path": "inserimentoRichiestaNonRinnovabile",
+      "file": "wsdl/inserimentoRichiestaNonRinnovabile.wsdl",
+      "sha256": "a4db17682128fea44b16f4c59e9fb043865d6a410c0ca0adee6b2e063939cc69",
+      "embeddedAs": "oleObject160.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoRichiestaNonRinnovabile/",
+      "operations": [
+        "inserimentoRichiestaNonRinnovabile"
+      ],
+      "requestElements": [
+        "inserimentoRichiestaNonRinnovabileRequest"
+      ],
+      "responseElements": [
+        "inserimentoRichiestaNonRinnovabileResponse"
+      ]
+    },
+    {
+      "path": "inserimentoRichiestaNonRinnovabilePrimaFase",
+      "file": "wsdl/inserimentoRichiestaNonRinnovabilePrimaFase.wsdl",
+      "sha256": "d0ae6d5bb8adc900103bd2b27f533ad0e9e9f4f6f5109cdff8a11e0d4c8ed97a",
+      "embeddedAs": "oleObject206.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoRichiestaNonRinnovabilePrimaFase/",
+      "operations": [
+        "inserimentoRichiestaNonRinnovabilePrimaFase"
+      ],
+      "requestElements": [
+        "inserimentoRichiestaNonRinnovabilePrimaFaseRequest"
+      ],
+      "responseElements": [
+        "inserimentoRichiestaNonRinnovabilePrimaFaseResponse"
+      ]
+    },
+    {
+      "path": "inserimentoRinnovo",
+      "file": "wsdl/inserimentoRinnovo.wsdl",
+      "sha256": "cfec7a882a9f0eef132b896785479f86aa705109d994e49aa89a69baf2f860da",
+      "embeddedAs": "oleObject144.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoRinnovo/",
+      "operations": [
+        "inserimentoRinnovo"
+      ],
+      "requestElements": [
+        "inserimentoRinnovoRequest"
+      ],
+      "responseElements": [
+        "inserimentoRinnovoResponse"
+      ]
+    },
+    {
+      "path": "inserimentoRinnovoDecurtazione",
+      "file": "wsdl/inserimentoRinnovoDecurtazione.wsdl",
+      "sha256": "df606a1110ab3652e4896bc7615c5c0cfe2d300f2b10df69c2eecd959670ae86",
+      "embeddedAs": "oleObject174.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoRinnovoDecurtazione/",
+      "operations": [
+        "inserimentoRinnovoDecurtazione"
+      ],
+      "requestElements": [
+        "inserimentoRinnovoDecurtazioneRequest"
+      ],
+      "responseElements": [
+        "inserimentoRinnovoDecurtazioneResponse"
+      ]
+    },
+    {
+      "path": "inserimentoRinnovoMedico",
+      "file": "wsdl/inserimentoRinnovoMedico.wsdl",
+      "sha256": "e4aa828ef668515f458be4d83533a615cb1db22da0679731bd9947fbd05fac67",
+      "embeddedAs": "oleObject162.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/inserimentoRinnovoMedico/",
+      "operations": [
+        "inserimentoRinnovoMedico"
+      ],
+      "requestElements": [
+        "inserimentoRinnovoMedicoRequest"
+      ],
+      "responseElements": [
+        "inserimentoRinnovoMedicoResponse"
+      ]
+    },
+    {
+      "path": "inserimentoRinnovoPagoPA",
+      "file": "wsdl/inserimentoRinnovoPagoPA.wsdl",
+      "sha256": "821352ed9e1f415064866ee40b9e8cf1287179abb13b3768a32282393894ce08",
+      "embeddedAs": "oleObject175.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoRinnovoPagoPA/",
+      "operations": [
+        "inserimentoRinnovoPagoPA"
+      ],
+      "requestElements": [
+        "inserimentoRinnovoPagoPARequest"
+      ],
+      "responseElements": [
+        "inserimentoRinnovoPagoPAResponse"
+      ]
+    },
+    {
+      "path": "inserimentoStrutturaSecondaFase",
+      "file": "wsdl/inserimentoStrutturaSecondaFase.wsdl",
+      "sha256": "316c9530e41cdeb36ebe42de5d4878a90818eef0ba4b3264eefd21b613ad5330",
+      "embeddedAs": "oleObject220.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/inserimentoStrutturaSecondaFase/",
+      "operations": [
+        "inserimentoStrutturaSecondaFase"
+      ],
+      "requestElements": [
+        "inserimentoStrutturaSecondaFaseRequest"
+      ],
+      "responseElements": [
+        "inserimentoStrutturaSecondaFaseResponse"
+      ]
+    },
+    {
+      "path": "inserisciPrenotazionePatentiCqc",
+      "file": "wsdl/inserisciPrenotazionePatentiCqc.wsdl",
+      "sha256": "d3f24a2a142854bf5559b0ca5a78beccebdebbab542be0edc94756ddc77176ad",
+      "embeddedAs": "oleObject308.bin",
+      "addressInWsdl": "http://ws-simot-be-coll.sidt.local:80/PrenotaPatente-ws/services/inserisciPrenotazionePatentiCqc/",
+      "operations": [
+        "inserisciPrenotazionePatentiCqc"
+      ],
+      "requestElements": [
+        "inserisciPrenotazionePatentiCqcRequest"
+      ],
+      "responseElements": [
+        "inserisciPrenotazionePatentiCqcResponse"
+      ]
+    },
+    {
+      "path": "inserisciPrenotazionePatentiCqcBollettino",
+      "file": "wsdl/inserisciPrenotazionePatentiCqcBollettino.wsdl",
+      "sha256": "434471db1f6ea4e58c59597fe7ab86df9f4a5fd63d1c909ec41eb91c41c0442e",
+      "embeddedAs": "oleObject326.bin",
+      "addressInWsdl": "http://ws-simot-be-coll.sidt.local:80/PrenotaPatente-ws/services/inserisciPrenotazionePatentiCqcBollettino/",
+      "operations": [
+        "inserimentoPrenotazionePatentiCqcBollettino"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazionePatentiCqcBollettinoRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazionePatentiCqcBollettinoResponse"
+      ]
+    },
+    {
+      "path": "inserisciPrenotazionePatentiCqcDecurtazione",
+      "file": "wsdl/inserisciPrenotazionePatentiCqcDecurtazione.wsdl",
+      "sha256": "48e2355048071e41801c15b2152ee850eeb4e533e86a96c6cc1b9790d62dc3bf",
+      "embeddedAs": "oleObject328.bin",
+      "addressInWsdl": "http://ws-simot-be-coll.sidt.local:80/PrenotaPatente-ws/services/inserisciPrenotazionePatentiCqcDecurtazione/",
+      "operations": [
+        "inserimentoPrenotazionePatentiCqcDecurtazione"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazionePatentiCqcDecurtazioneRequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazionePatentiCqcDecurtazioneResponse"
+      ]
+    },
+    {
+      "path": "inserisciPrenotazionePatentiCqcPagoPA",
+      "file": "wsdl/inserisciPrenotazionePatentiCqcPagoPA.wsdl",
+      "sha256": "ed212e649e88f2c88ebe2956816fc0323605fd505445cbad2c3b62354cea8682",
+      "embeddedAs": "oleObject330.bin",
+      "addressInWsdl": "http://ws-simot-be-coll.sidt.local:80/PrenotaPatente-ws/services/inserisciPrenotazionePatentiCqcPagoPA/",
+      "operations": [
+        "inserimentoPrenotazionePatentiCqcPagoPA"
+      ],
+      "requestElements": [
+        "inserimentoPrenotazionePatentiCqcPagoPARequest"
+      ],
+      "responseElements": [
+        "inserimentoPrenotazionePatentiCqcPagoPAResponse"
+      ]
+    },
+    {
+      "path": "modificaCMLFotoFirmaSecondaFase",
+      "file": "wsdl/modificaCMLFotoFirmaSecondaFase.wsdl",
+      "sha256": "9c941168dfbb1ac416f3f1d7174acdc8d404ac6ac8d10fe13212a1c8a39aefe0",
+      "embeddedAs": "oleObject258.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaCMLFotoFirmaSecondaFase/",
+      "operations": [
+        "modificaCMLSecondaFase",
+        "modificaCMLFotoFirmaSecondaFase"
+      ],
+      "requestElements": [
+        "modificaCMLFotoFirmaSecondaFaseRequest"
+      ],
+      "responseElements": [
+        "modificaCMLSecondaFaseResponse"
+      ]
+    },
+    {
+      "path": "modificaCMLSecondaFase",
+      "file": "wsdl/modificaCMLSecondaFase.wsdl",
+      "sha256": "8d0032eca80435b37c656db0cc698c077cfe43fef13af26dbf2e8ec303966e2a",
+      "embeddedAs": "oleObject232.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaCMLSecondaFase/",
+      "operations": [
+        "modificaCMLSecondaFase"
+      ],
+      "requestElements": [
+        "modificaCMLSecondaFaseRequest"
+      ],
+      "responseElements": [
+        "modificaCMLSecondaFaseResponse"
+      ]
+    },
+    {
+      "path": "modificaCMLSecondaFaseRicl",
+      "file": "wsdl/modificaCMLSecondaFaseRicl.wsdl",
+      "sha256": "e3f47048b138f0a4275bca273ed63211061ba9a54dfc92ceaf55def76e35874c",
+      "embeddedAs": "oleObject238.bin",
+      "addressInWsdl": "http://localhost:8080/PrenotaPatente-ws/services/modificaCMLSecondaFaseRicl/",
+      "operations": [
+        "modificaCMLSecondaFaseRicl"
+      ],
+      "requestElements": [
+        "modificaCMLSecondaFaseRiclRequest"
+      ],
+      "responseElements": [
+        "modificaCMLSecondaFaseRiclResponse"
+      ]
+    },
+    {
+      "path": "modificaEsercitazioniGuida",
+      "file": "wsdl/modificaEsercitazioniGuida.wsdl",
+      "sha256": "aafd215a5e4a05c246be808bcfc9075d7c347157eff59dd865df4b8a62056442",
+      "embeddedAs": "oleObject344.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaEsercitazioniGuida/",
+      "operations": [
+        "modificaEsercitazioniGuida"
+      ],
+      "requestElements": [
+        "modificaEsercitazioniGuidaRequest"
+      ],
+      "responseElements": [
+        "modificaEsercitazioniGuidaResponse"
+      ]
+    },
+    {
+      "path": "modificaFotoFirmaPrenotazioneConversione",
+      "file": "wsdl/modificaFotoFirmaPrenotazioneConversione.wsdl",
+      "sha256": "23c3ac2998c27ac8448ce59d4dd79d19345c1720f57ab1393ebfd8e7c39d5447",
+      "embeddedAs": "oleObject51.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaFotoFirmaPrenotazioneConversione/",
+      "operations": [
+        "modificaFotoFirmaPrenotazioneConversione",
+        "modificaFotoFirmaPrenotazione"
+      ],
+      "requestElements": [
+        "modificaFotoFirmaPrenotazioneRequest"
+      ],
+      "responseElements": [
+        "modificaFotoFirmaPrenotazioneConversioneResponse"
+      ]
+    },
+    {
+      "path": "modificaFotoFirmaPrenotazioneDuplicato",
+      "file": "wsdl/modificaFotoFirmaPrenotazioneDuplicato.wsdl",
+      "sha256": "b7374c6f34f1edc3576502d5d86b5e5fa316b038f67ea42d581defe3cd403a8a",
+      "embeddedAs": "oleObject54.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaFotoFirmaPrenotazioneDuplicato/",
+      "operations": [
+        "modificaFotoFirmaPrenotazioneDuplicato",
+        "modificaFotoFirmaPrenotazione"
+      ],
+      "requestElements": [
+        "modificaFotoFirmaPrenotazioneRequest"
+      ],
+      "responseElements": [
+        "modificaFotoFirmaPrenotazioneDuplicatoResponse"
+      ]
+    },
+    {
+      "path": "modificaFotoFirmaPrenotazionePatentiCqc",
+      "file": "wsdl/modificaFotoFirmaPrenotazionePatentiCqc.wsdl",
+      "sha256": "459836a778384e02c5ab8216a60a05710df3615b3a1ef249351435fb60921daa",
+      "embeddedAs": "oleObject312.bin",
+      "addressInWsdl": "http://ws-simot-be-coll.sidt.local:80/PrenotaPatente-ws/services/modificaFotoFirmaPrenotazionePatentiCqc/",
+      "operations": [
+        "modificaFotoFirmaPrenotazionePatentiCqc"
+      ],
+      "requestElements": [
+        "modificaFotoFirmaPrenotazionePatentiCqcRequest"
+      ],
+      "responseElements": [
+        "modificaFotoFirmaPrenotazionePatentiCqcResponse"
+      ]
+    },
+    {
+      "path": "modificaFotoFirmaPrimaFase",
+      "file": "wsdl/modificaFotoFirmaPrimaFase.wsdl",
+      "sha256": "f333a398e054b4955980fdb10c31fd458ba7fca0070cd361d868f6f6e182f6d6",
+      "embeddedAs": "oleObject264.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaFotoFirmaPrimaFase/",
+      "operations": [
+        "modificaFotoFirmaPrimaFase"
+      ],
+      "requestElements": [
+        "modificaFotoFirmaPrimaFaseRequest"
+      ],
+      "responseElements": [
+        "modificaFotoFirmaPrimaFaseResponse"
+      ]
+    },
+    {
+      "path": "modificaFotoFirmaRichiestaEsame",
+      "file": "wsdl/modificaFotoFirmaRichiestaEsame.wsdl",
+      "sha256": "2e188dd5cf9b5338915d70a1311392782512074b8381d17982b3aa76c124f054",
+      "embeddedAs": "oleObject101.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaFotoFirmaRichiestaEsame/",
+      "operations": [
+        "modificaFotoFirmaRichiestaEsame"
+      ],
+      "requestElements": [
+        "modificaFotoFirmaRichiestaEsameRequest"
+      ],
+      "responseElements": [
+        "modificaFotoFirmaRichiestaEsameResponse"
+      ]
+    },
+    {
+      "path": "modificaFotoPrenotazioneCQC",
+      "file": "wsdl/modificaFotoPrenotazioneCQC.wsdl",
+      "sha256": "74db0405f5d819e42463bab8c0467df09861b96ce96d20000589b129d2861ae5",
+      "embeddedAs": "oleObject278.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaFotoPrenotazioneCQC/",
+      "operations": [
+        "modificaFotoPrenotazioneCQC"
+      ],
+      "requestElements": [
+        "modificaFotoPrenotazioneCQCRequest"
+      ],
+      "responseElements": [
+        "modificaFotoPrenotazioneCQCResponse"
+      ]
+    },
+    {
+      "path": "modificaMedicoFotoFirmaSecondaFase",
+      "file": "wsdl/modificaMedicoFotoFirmaSecondaFase.wsdl",
+      "sha256": "82f36ff4d053683348ecb472a66e0785cad424cdcdd0cfc5fe44b9444351cc26",
+      "embeddedAs": "oleObject260.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaMedicoFotoFirmaSecondaFase/",
+      "operations": [
+        "modificaMedicoFotoFirmaSecondaFase"
+      ],
+      "requestElements": [
+        "modificaMedicoFotoFirmaSecondaFaseRequest"
+      ],
+      "responseElements": [
+        "modificaMedicoFotoFirmaSecondaFaseResponse"
+      ]
+    },
+    {
+      "path": "modificaMedicoSecondaFase",
+      "file": "wsdl/modificaMedicoSecondaFase.wsdl",
+      "sha256": "4adae283a43c2262f5ee030f92b450c3de03b4f918a4de05ace685c47ad4c4c1",
+      "embeddedAs": "oleObject218.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaMedicoSecondaFase/",
+      "operations": [
+        "modificaMedicoSecondaFase"
+      ],
+      "requestElements": [
+        "modificaMedicoSecondaFaseRequest"
+      ],
+      "responseElements": [
+        "modificaMedicoSecondaFaseResponse"
+      ]
+    },
+    {
+      "path": "modificaPrenotazioneCertificatoMedicoConversione",
+      "file": "wsdl/modificaPrenotazioneCertificatoMedicoConversione.wsdl",
+      "sha256": "d53a4db2a2b67097c1eca9a87627594a566bfde31594721a2218f3d1cf5616c1",
+      "embeddedAs": "oleObject72.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaPrenotazioneCertificatoMedicoConversione/",
+      "operations": [
+        "modificaPrenotazioneCertificatoMedicoConversione"
+      ],
+      "requestElements": [
+        "modificaPrenotazioneCertificatoMedicoConversioneRequest"
+      ],
+      "responseElements": [
+        "modificaPrenotazioneCertificatoMedicoConversioneResponse"
+      ]
+    },
+    {
+      "path": "modificaPrenotazioneCertificatoMedicoDuplicato",
+      "file": "wsdl/modificaPrenotazioneCertificatoMedicoDuplicato.wsdl",
+      "sha256": "1f88f2f0b63cf77f4e54435c0a59385ac4b85e26dae8716c78a86366d25ca28f",
+      "embeddedAs": "oleObject74.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaPrenotazioneCertificatoMedicoDuplicato/",
+      "operations": [
+        "modificaPrenotazioneCertificatoMedicoDuplicato"
+      ],
+      "requestElements": [
+        "modificaPrenotazioneCertificatoMedicoDuplicatoRequest"
+      ],
+      "responseElements": [
+        "modificaPrenotazioneCertificatoMedicoDuplicatoResponse"
+      ]
+    },
+    {
+      "path": "modificaPrenotazioneConversione",
+      "file": "wsdl/modificaPrenotazioneConversione.wsdl",
+      "sha256": "b9ee4f3bc9828437735c90e307ff436f887db5e6969a6b1f3121b28b5a8a9811",
+      "embeddedAs": "oleObject34.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/modificaPrenotazioneConversione/",
+      "operations": [
+        "modificaPrenotazioneConversione"
+      ],
+      "requestElements": [
+        "modificaPrenotazioneConversioneRequest"
+      ],
+      "responseElements": [
+        "modificaPrenotazioneConversioneResponse"
+      ]
+    },
+    {
+      "path": "modificaPrenotazioneCQC",
+      "file": "wsdl/modificaPrenotazioneCQC.wsdl",
+      "sha256": "0e16c433db4b900feeae5cc3bf0d77e910b511f2bf1f9bc901fc5d352087c3ff",
+      "embeddedAs": "oleObject276.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaPrenotazioneCQC/",
+      "operations": [
+        "modificaPrenotazioneCQC"
+      ],
+      "requestElements": [
+        "modificaPrenotazioneCQCRequest"
+      ],
+      "responseElements": [
+        "modificaPrenotazioneCQCResponse"
+      ]
+    },
+    {
+      "path": "modificaPrenotazioneDuplicato",
+      "file": "wsdl/modificaPrenotazioneDuplicato.wsdl",
+      "sha256": "71e79cb7264884e36a8f469191d563ca51e963d635b09954ecab8715ad54f1a5",
+      "embeddedAs": "oleObject37.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaPrenotazioneDuplicato/",
+      "operations": [
+        "modificaPrenotazioneDuplicato"
+      ],
+      "requestElements": [
+        "modificaPrenotazioneDuplicatoRequest"
+      ],
+      "responseElements": [
+        "modificaPrenotazioneDuplicatoResponse"
+      ]
+    },
+    {
+      "path": "modificaPrenotazionePatentiCqc",
+      "file": "wsdl/modificaPrenotazionePatentiCqc.wsdl",
+      "sha256": "9cf175165cafc9cafd87e741ff22f1ad97be4f85d0e44a52c0c014aa36296076",
+      "embeddedAs": "oleObject310.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaPrenotazionePatentiCqc/",
+      "operations": [
+        "modificaPrenotazionePatentiCqc"
+      ],
+      "requestElements": [
+        "modificaPrenotazionePatentiCqcRequest"
+      ],
+      "responseElements": [
+        "modificaPrenotazionePatentiCqcResponse"
+      ]
+    },
+    {
+      "path": "modificaPrimaFase",
+      "file": "wsdl/modificaPrimaFase.wsdl",
+      "sha256": "d77c74d04d7bbc008604bbed9785bd54c318667f3d682d83e423095849134fa5",
+      "embeddedAs": "oleObject197.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaPrimaFase/",
+      "operations": [
+        "modificaPrimaFase"
+      ],
+      "requestElements": [
+        "modificaPrimaFaseRequest"
+      ],
+      "responseElements": [
+        "modificaPrimaFaseResponse"
+      ]
+    },
+    {
+      "path": "modificaPrimaFaseRicl",
+      "file": "wsdl/modificaPrimaFaseRicl.wsdl",
+      "sha256": "9c9342d6bfa16485c60e9c06d65022529ec1b3b950f63317b454205e2592ed1a",
+      "embeddedAs": "oleObject200.bin",
+      "addressInWsdl": "http://localhost:8080/PrenotaPatente-ws/services/modificaPrimaFaseRicl/",
+      "operations": [
+        "modificaPrimaFaseRicl"
+      ],
+      "requestElements": [
+        "modificaPrimaFaseRiclRequest"
+      ],
+      "responseElements": [
+        "modificaPrimaFaseRiclResponse"
+      ]
+    },
+    {
+      "path": "modificaRichiestaEsame",
+      "file": "wsdl/modificaRichiestaEsame.wsdl",
+      "sha256": "16aaf32f46b2fd0891b99f9cf197270403ed4d49257c294c97c0f27509acb831",
+      "embeddedAs": "oleObject97.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaRichiestaEsame/",
+      "operations": [
+        "modificaRichiestaEsame"
+      ],
+      "requestElements": [
+        "modificaRichiestaEsameRequest"
+      ],
+      "responseElements": [
+        "modificaRichiestaEsameResponse"
+      ]
+    },
+    {
+      "path": "modificaRichiestaEsameCertificatoMedico",
+      "file": "wsdl/modificaRichiestaEsameCertificatoMedico.wsdl",
+      "sha256": "e5744d0726b475138c1a951783b0a2ab746f3274fd8bc32b90e38d36fbaf4c0b",
+      "embeddedAs": "oleObject99.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaRichiestaEsameCertificatoMedico/",
+      "operations": [
+        "modificaRichiestaEsameCertificatoMedico"
+      ],
+      "requestElements": [
+        "modificaRichiestaEsameCertificatoMedicoRequest"
+      ],
+      "responseElements": [
+        "modificaRichiestaEsameCertificatoMedicoResponse"
+      ]
+    },
+    {
+      "path": "modificaRichiestaEsameCiaUp",
+      "file": "wsdl/modificaRichiestaEsameCiaUp.wsdl",
+      "sha256": "4f2af1fd0032c84d41872a4cd90fccb3b0f6b08801b496d1e191f2e3ef98ae62",
+      "embeddedAs": "oleObject103.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaRichiestaEsameCiaUp/",
+      "operations": [
+        "modificaRichiestaEsameCiaUp"
+      ],
+      "requestElements": [
+        "modificaRichiestaEsameCiaUpRequest"
+      ],
+      "responseElements": [
+        "modificaRichiestaEsameCiaUpResponse"
+      ]
+    },
+    {
+      "path": "modificaRinnovo",
+      "file": "wsdl/modificaRinnovo.wsdl",
+      "sha256": "5246a0c00e2c2b0233e2845b9e9da5e94eff47910baed685751dea70de669c42",
+      "embeddedAs": "oleObject145.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaRinnovo/",
+      "operations": [
+        "modificaRinnovo"
+      ],
+      "requestElements": [
+        "modificaRinnovoRequest"
+      ],
+      "responseElements": [
+        "modificaRinnovoResponse"
+      ]
+    },
+    {
+      "path": "modificaRinnovoFotoFirma",
+      "file": "wsdl/modificaRinnovoFotoFirma.wsdl",
+      "sha256": "95344f8998da8f8b4f674e8adeef191f4bf078cdfef9bbea7e519d98a9af9372",
+      "embeddedAs": "oleObject182.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaRinnovoFotoFirma/",
+      "operations": [
+        "modificaRinnovoFotoFirma"
+      ],
+      "requestElements": [
+        "modificaRinnovoFotoFirmaRequest"
+      ],
+      "responseElements": [
+        "modificaRinnovoFotoFirmaResponse"
+      ]
+    },
+    {
+      "path": "modificaRinnovoMedico",
+      "file": "wsdl/modificaRinnovoMedico.wsdl",
+      "sha256": "68cbcbfa65082285960b5837be2978cf36c8d180e3e8127f4e046d3a70508f0d",
+      "embeddedAs": "oleObject164.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/modificaRinnovoMedico/",
+      "operations": [
+        "modificaRinnovoMedico"
+      ],
+      "requestElements": [
+        "modificaRinnovoMedicoRequest"
+      ],
+      "responseElements": [
+        "modificaRinnovoMedicoResponse"
+      ]
+    },
+    {
+      "path": "modificaRinnovoMedicoFotoFirma",
+      "file": "wsdl/modificaRinnovoMedicoFotoFirma.wsdl",
+      "sha256": "c21f544a2516df854d24bc6f49a9efa6e678aad45534a4fd2ceb2ac3967b6405",
+      "embeddedAs": "oleObject184.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaRinnovoMedicoFotoFirma/",
+      "operations": [
+        "modificaRinnovoMedicoFotoFirma"
+      ],
+      "requestElements": [
+        "modificaRinnovoMedicoFotoFirmaRequest"
+      ],
+      "responseElements": [
+        "modificaRinnovoMedicoFotoFirmaResponse"
+      ]
+    },
+    {
+      "path": "modificaStrutturaFotoFirmaSecondaFase",
+      "file": "wsdl/modificaStrutturaFotoFirmaSecondaFase.wsdl",
+      "sha256": "20a77e93489c86796bf1cf90c1f1b6269643fe7c53bfa0a8872de0b3d562d769",
+      "embeddedAs": "oleObject262.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaStrutturaFotoFirmaSecondaFase/",
+      "operations": [
+        "modificaStrutturaFotoFirmaSecondaFase"
+      ],
+      "requestElements": [
+        "modificaStrutturaFotoFirmaSecondaFaseRequest"
+      ],
+      "responseElements": [
+        "modificaStrutturaFotoFirmaSecondaFaseResponse"
+      ]
+    },
+    {
+      "path": "modificaStrutturaSecondaFase",
+      "file": "wsdl/modificaStrutturaSecondaFase.wsdl",
+      "sha256": "60e111944f49c694cbb3c9645adb9c512e1e1f50b2b9948d2ec628070a002165",
+      "embeddedAs": "oleObject222.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/modificaStrutturaSecondaFase/",
+      "operations": [
+        "modificaStrutturaSecondaFase"
+      ],
+      "requestElements": [
+        "modificaStrutturaSecondaFaseRequest"
+      ],
+      "responseElements": [
+        "modificaStrutturaSecondaFaseResponse"
+      ]
+    },
+    {
+      "path": "permessoProvvisorioGuida/annullamentoPermessoProvvisorio",
+      "file": "wsdl/permessoProvvisorioGuida/annullamentoPermessoProvvisorio.wsdl",
+      "sha256": "45a16ad7a22471b5f2df195ebd808dad32283ea48422abff32706d7cf50b6766",
+      "embeddedAs": "oleObject386.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/permessoProvvisorioGuida/annullamentoPermessoProvvisorio",
+      "operations": [
+        "annullamentoPermessoProvvisorio"
+      ],
+      "requestElements": [
+        "annullamentoPermessoProvvisorioRequest"
+      ],
+      "responseElements": [
+        "annullamentoPermessoProvvisorioResponse"
+      ]
+    },
+    {
+      "path": "permessoProvvisorioGuida/dettaglioPermessoProvvisorio",
+      "file": "wsdl/permessoProvvisorioGuida/dettaglioPermessoProvvisorio.wsdl",
+      "sha256": "5d2380c585a44b1ea7dbbb9e5661ebf0d9833f16a395e8ed3bb101286bd5b995",
+      "embeddedAs": "oleObject389.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/permessoProvvisorioGuida/dettaglioPermessoProvvisorio",
+      "operations": [
+        "dettaglioPermessoProvvisorio"
+      ],
+      "requestElements": [
+        "dettaglioPermessoProvvisorioRequest"
+      ],
+      "responseElements": [
+        "dettaglioPermessoProvvisorioResponse"
+      ]
+    },
+    {
+      "path": "permessoProvvisorioGuida/dettaglioPermessoProvvisorioCML",
+      "file": "wsdl/permessoProvvisorioGuida/dettaglioPermessoProvvisorioCML.wsdl",
+      "sha256": "348631a761cef2932c047e068ed5311958cb0856552423cdf7c9df25d820f29d",
+      "embeddedAs": "oleObject400.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/permessoProvvisorioGuida/dettaglioPermessoProvvisorioCML",
+      "operations": [
+        "dettaglioPermessoProvvisorioCML"
+      ],
+      "requestElements": [
+        "dettaglioPermessoProvvisorioCMLRequest"
+      ],
+      "responseElements": [
+        "dettaglioPermessoProvvisorioCMLResponse"
+      ]
+    },
+    {
+      "path": "permessoProvvisorioGuida/inserimentoPermessoProvvisorio",
+      "file": "wsdl/permessoProvvisorioGuida/inserimentoPermessoProvvisorio.wsdl",
+      "sha256": "d481c6c41c63ed4df203c2420474e7537b39a0cbf90f441467331ef57d588a83",
+      "embeddedAs": "oleObject382.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/permessoProvvisorioGuida/inserimentoPermessoProvvisorio",
+      "operations": [
+        "inserimentoPermessoProvvisorio"
+      ],
+      "requestElements": [
+        "inserimentoPermessoProvvisorioRequest"
+      ],
+      "responseElements": [
+        "inserimentoPermessoProvvisorioResponse"
+      ]
+    },
+    {
+      "path": "permessoProvvisorioGuida/inserimentoPermessoProvvisorioCML",
+      "file": "wsdl/permessoProvvisorioGuida/inserimentoPermessoProvvisorioCML.wsdl",
+      "sha256": "0186c0d2f3b9bf83904204f8b672ab61ba52b1511765aefdfeceac83c227dc0e",
+      "embeddedAs": "oleObject396.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/permessoProvvisorioGuida/inserimentoPermessoProvvisorioCML",
+      "operations": [
+        "inserimentoPermessoProvvisorioCML"
+      ],
+      "requestElements": [
+        "inserimentoPermessoProvvisorioCMLRequest"
+      ],
+      "responseElements": [
+        "inserimentoPermessoProvvisorioCMLResponse"
+      ]
+    },
+    {
+      "path": "permessoProvvisorioGuida/modificaPermessoProvvisorio",
+      "file": "wsdl/permessoProvvisorioGuida/modificaPermessoProvvisorio.wsdl",
+      "sha256": "03b874db110d46b9deddbc49e8672b2c83dd2f4f9db253d1d2e53bfb8adae2c7",
+      "embeddedAs": "oleObject383.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/permessoProvvisorioGuida/modificaPermessoProvvisorio",
+      "operations": [
+        "modificaPermessoProvvisorio"
+      ],
+      "requestElements": [
+        "modificaPermessoProvvisorioRequest"
+      ],
+      "responseElements": [
+        "modificaPermessoProvvisorioResponse"
+      ]
+    },
+    {
+      "path": "permessoProvvisorioGuida/modificaPermessoProvvisorioCML",
+      "file": "wsdl/permessoProvvisorioGuida/modificaPermessoProvvisorioCML.wsdl",
+      "sha256": "05e8074966b63d002537ba0535905f1831e08759e627bc5eba91fc863a12ee1b",
+      "embeddedAs": "oleObject397.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/permessoProvvisorioGuida/modificaPermessoProvvisorioCML",
+      "operations": [
+        "modificaPermessoProvvisorioCML"
+      ],
+      "requestElements": [
+        "modificaPermessoProvvisorioCMLRequest"
+      ],
+      "responseElements": [
+        "modificaPermessoProvvisorioCMLResponse"
+      ]
+    },
+    {
+      "path": "permessoProvvisorioGuida/ricercaElencoOstativi",
+      "file": "wsdl/permessoProvvisorioGuida/ricercaElencoOstativi.wsdl",
+      "sha256": "0a60e78519ec6e4a9a88473fc79f136ce7f9566ee325c37cb887c607605105ee",
+      "embeddedAs": "oleObject404.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/permessoProvvisorioGuida/ricercaElencoOstativi",
+      "operations": [
+        "ricercaOstativiPermessoProvvisorio"
+      ],
+      "requestElements": [
+        "ricercaOstativiPermessoProvvisorioRequest"
+      ],
+      "responseElements": [
+        "ricercaOstativiPermessoProvvisorioResponse"
+      ]
+    },
+    {
+      "path": "permessoProvvisorioGuida/ricercaPermessoProvvisorio",
+      "file": "wsdl/permessoProvvisorioGuida/ricercaPermessoProvvisorio.wsdl",
+      "sha256": "39b31f2c65217cd6f24aeec59b591b1262ea37e32346cee4521fb304e1248329",
+      "embeddedAs": "oleObject392.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/permessoProvvisorioGuida/ricercaPermessoProvvisorio",
+      "operations": [
+        "ricercaPermessoProvvisorio"
+      ],
+      "requestElements": [
+        "ricercaPermessoProvvisorioRequest"
+      ],
+      "responseElements": [
+        "ricercaPermessoProvvisorioResponse"
+      ]
+    },
+    {
+      "path": "permessoProvvisorioGuida/ritentaPagamentoPermessoProvvisorio",
+      "file": "wsdl/permessoProvvisorioGuida/ritentaPagamentoPermessoProvvisorio.wsdl",
+      "sha256": "d2abb00332615d5eae97c225b4754a7fcc8e9d73825b4f5bcdec04e304783cdc",
+      "embeddedAs": "oleObject388.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/permessoProvvisorioGuida/ritentaPagamentoPermessoProvvisorio",
+      "operations": [
+        "ritentaPagamentoPermessoProvvisorio"
+      ],
+      "requestElements": [
+        "ritentaPagamentoPermessoProvvisorioRequest"
+      ],
+      "responseElements": [
+        "ritentaPagamentoPermessoProvvisorioResponse"
+      ]
+    },
+    {
+      "path": "permessoProvvisorioGuida/stampaComunicazioneOstativi",
+      "file": "wsdl/permessoProvvisorioGuida/stampaComunicazioneOstativi.wsdl",
+      "sha256": "6358ccfb72495586b3ce25f3499fb7d4216838a6221d2ed1edb773576b61835c",
+      "embeddedAs": "oleObject401.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/permessoProvvisorioGuida/stampaComunicazioneOstativi",
+      "operations": [
+        "stampaComunicazioneOstativi"
+      ],
+      "requestElements": [
+        "stampaComunicazioneOstativiRequest"
+      ],
+      "responseElements": [
+        "stampaComunicazioneOstativiResponse"
+      ]
+    },
+    {
+      "path": "permessoProvvisorioGuida/stampaPermessoProvvisorio",
+      "file": "wsdl/permessoProvvisorioGuida/stampaPermessoProvvisorio.wsdl",
+      "sha256": "3cf2d209fb43772986449caaf18d844fd981e0ffdca7f955563bae633d35a3ee",
+      "embeddedAs": "oleObject394.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/permessoProvvisorioGuida/stampaPermessoProvvisorio",
+      "operations": [
+        "stampaPermessoProvvisorio"
+      ],
+      "requestElements": [
+        "stampaPermessoProvvisorioRequest"
+      ],
+      "responseElements": [
+        "stampaPermessoProvvisorioResponse"
+      ]
+    },
+    {
+      "path": "recuperoCreditoPrenotazioneCertificatoMedicoConversione",
+      "file": "wsdl/recuperoCreditoPrenotazioneCertificatoMedicoConversione.wsdl",
+      "sha256": "8fcf528372972bae2b4059134c6bacb776f3da54cbb3f4bcd005dd5fcc7c862a",
+      "embeddedAs": "oleObject75.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/recuperoCreditoPrenotazioneCertificatoMedicoConversione/",
+      "operations": [
+        "recuperoCreditoPrenotazioneCertificatoMedicoConversione"
+      ],
+      "requestElements": [
+        "recuperoCreditoPrenotazioneCertificatoMedicoConversioneRequest"
+      ],
+      "responseElements": [
+        "recuperoCreditoPrenotazioneCertificatoMedicoConversioneResponse"
+      ]
+    },
+    {
+      "path": "recuperoCreditoPrenotazioneCertificatoMedicoDuplicato",
+      "file": "wsdl/recuperoCreditoPrenotazioneCertificatoMedicoDuplicato.wsdl",
+      "sha256": "0f69777e137cfbadd7539fedb0e01548955fb4026c9e39536771385de53ce174",
+      "embeddedAs": "oleObject77.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/recuperoCreditoPrenotazioneCertificatoMedicoDuplicato/",
+      "operations": [
+        "recuperoCreditoPrenotazioneCertificatoMedicoDuplicato"
+      ],
+      "requestElements": [
+        "recuperoCreditoPrenotazioneCertificatoMedicoDuplicatoRequest"
+      ],
+      "responseElements": [
+        "recuperoCreditoPrenotazioneCertificatoMedicoDuplicatoResponse"
+      ]
+    },
+    {
+      "path": "recuperoCreditoPrenotazioneConversione",
+      "file": "wsdl/recuperoCreditoPrenotazioneConversione.wsdl",
+      "sha256": "4704643531f00d216a1309280b1f32b43f13136abed6b55b602ce0946a9473a3",
+      "embeddedAs": "oleObject45.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/recuperoCreditoPrenotazioneConversione/",
+      "operations": [
+        "recuperoCreditoPrenotazioneConversione"
+      ],
+      "requestElements": [
+        "recuperoCreditoPrenotazioneConversioneRequest"
+      ],
+      "responseElements": [
+        "recuperoCreditoPrenotazioneConversioneResponse"
+      ]
+    },
+    {
+      "path": "recuperoCreditoPrenotazioneCqc",
+      "file": "wsdl/recuperoCreditoPrenotazioneCqc.wsdl",
+      "sha256": "c7b81da4d688914cef6ead10aaa05fbe2f8afd8dac2b334463592e10a0f3d23d",
+      "embeddedAs": "oleObject306.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/recuperoCreditoPrenotazioneCqc/",
+      "operations": [
+        "recuperoCreditoPrenotazioneCQC"
+      ],
+      "requestElements": [
+        "recuperoCreditoPrenotazioneCQCRequest"
+      ],
+      "responseElements": [
+        "recuperoCreditoPrenotazioneCQCResponse"
+      ]
+    },
+    {
+      "path": "recuperoCreditoPrenotazioneDuplicato",
+      "file": "wsdl/recuperoCreditoPrenotazioneDuplicato.wsdl",
+      "sha256": "3cbb3ce0e1adcdd9c64f9d51fcca55fdd20bf985a1b5b34813ed388306555fae",
+      "embeddedAs": "oleObject47.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/recuperoCreditoPrenotazioneDuplicato/",
+      "operations": [
+        "recuperoCreditoPrenotazioneDuplicato"
+      ],
+      "requestElements": [
+        "recuperoCreditoPrenotazioneDuplicatoRequest"
+      ],
+      "responseElements": [
+        "recuperoCreditoPrenotazioneDuplicatoResponse"
+      ]
+    },
+    {
+      "path": "recuperoCreditoPrenotazionePatentiCqc",
+      "file": "wsdl/recuperoCreditoPrenotazionePatentiCqc.wsdl",
+      "sha256": "a35270d66fd5d09deaad7cd23c97044d10b48d7da5bc72653856c17354c7e56a",
+      "embeddedAs": "oleObject340.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/recuperoCreditoPrenotazionePatentiCqc/",
+      "operations": [
+        "recuperoCreditoPrenotazionePatentiCqc"
+      ],
+      "requestElements": [
+        "recuperoCreditoPrenotazionePatentiCqcRequest"
+      ],
+      "responseElements": [
+        "recuperoCreditoPrenotazionePatentiCqcResponse"
+      ]
+    },
+    {
+      "path": "recuperoCreditoRichiestaEsame",
+      "file": "wsdl/recuperoCreditoRichiestaEsame.wsdl",
+      "sha256": "89ba5bdc3addef3ec3515430eaaef8ad236a888af32ea106d31972695c98a160",
+      "embeddedAs": "oleObject117.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/recuperoCreditoRichiestaEsame/",
+      "operations": [
+        "recuperoCreditoRichiestaEsame"
+      ],
+      "requestElements": [
+        "recuperoCreditoRichiestaEsameRequest"
+      ],
+      "responseElements": [
+        "recuperoCreditoRichiestaEsameResponse"
+      ]
+    },
+    {
+      "path": "recuperoCreditoRichiestaEsameCertificatoMedico",
+      "file": "wsdl/recuperoCreditoRichiestaEsameCertificatoMedico.wsdl",
+      "sha256": "663e868e8452fe884b9109c92e74d77c95b5479726a9e80eb5aaefc9e846427e",
+      "embeddedAs": "oleObject119.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/recuperoCreditoRichiestaEsameCertificatoMedico/",
+      "operations": [
+        "recuperoCreditoRichiestaEsameCertificatoMedico"
+      ],
+      "requestElements": [
+        "recuperoCreditoRichiestaEsameCertificatoMedicoRequest"
+      ],
+      "responseElements": [
+        "recuperoCreditoRichiestaEsameCertificatoMedicoResponse"
+      ]
+    },
+    {
+      "path": "recuperoCreditoRinnovo",
+      "file": "wsdl/recuperoCreditoRinnovo.wsdl",
+      "sha256": "35ae1f85d2ea14a7d368d0f1290c1008ee011b282f333262c3655c165d3b8a1c",
+      "embeddedAs": "oleObject153.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/recuperoCreditoRinnovo/",
+      "operations": [
+        "recuperoCreditoRinnovo"
+      ],
+      "requestElements": [
+        "recuperoCreditoRinnovoRequest"
+      ],
+      "responseElements": [
+        "recuperoCreditoRinnovoResponse"
+      ]
+    },
+    {
+      "path": "recuperoCreditoRinnovoPrimaFase",
+      "file": "wsdl/recuperoCreditoRinnovoPrimaFase.wsdl",
+      "sha256": "416fccf414586a899dd384b1c4c653e059c04f101513c74998071a3935fa63a5",
+      "embeddedAs": "oleObject214.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/recuperoCreditoRinnovoPrimaFase/",
+      "operations": [
+        "recuperoCreditoRinnovoPrimaFase"
+      ],
+      "requestElements": [
+        "recuperoCreditoRinnovoPrimaFaseRequest"
+      ],
+      "responseElements": [
+        "recuperoCreditoRinnovoPrimaFaseResponse"
+      ]
+    },
+    {
+      "path": "ricercaFoglioRosaRistampa",
+      "file": "wsdl/ricercaFoglioRosaRistampa.wsdl",
+      "sha256": "45bd1b12226411875edd6d16e2760a4cc1ec65506b5a3b5b88edae4e6cc9085a",
+      "embeddedAs": "oleObject137.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ricercaFoglioRosaRistampa/",
+      "operations": [
+        "ricercaFoglioRosa"
+      ],
+      "requestElements": [
+        "ricercaFoglioRosaRequest"
+      ],
+      "responseElements": [
+        "ricercaFoglioRosaResponse"
+      ]
+    },
+    {
+      "path": "ricercaFoglioRosaStampa",
+      "file": "wsdl/ricercaFoglioRosaStampa.wsdl",
+      "sha256": "46447cb5ce839c141d9f98f3e78f73a905c9407bac900c3ae81e7359c0e4d751",
+      "embeddedAs": "oleObject133.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ricercaFoglioRosaStampa/",
+      "operations": [
+        "ricercaFoglioRosa"
+      ],
+      "requestElements": [
+        "ricercaFoglioRosaRequest"
+      ],
+      "responseElements": [
+        "ricercaFoglioRosaResponse"
+      ]
+    },
+    {
+      "path": "ricercaGestioneRinnovo",
+      "file": "wsdl/ricercaGestioneRinnovo.wsdl",
+      "sha256": "897f5dec94c1482ddbedac4c1dea83639e1368e04ae617c85a35c129783ddfed",
+      "embeddedAs": "oleObject148.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ricercaGestioneRinnovo/",
+      "operations": [
+        "ricercaGestioneRinnovo"
+      ],
+      "requestElements": [
+        "ricercaGestioneRinnovoRequest"
+      ],
+      "responseElements": [
+        "ricercaGestioneRinnovoResponse"
+      ]
+    },
+    {
+      "path": "ricercaGestioneRinnovoMedico",
+      "file": "wsdl/ricercaGestioneRinnovoMedico.wsdl",
+      "sha256": "b785ae6bee98b78fcb94b673c4ab21c872db43454964a935f26d545fafbb19fe",
+      "embeddedAs": "oleObject179.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ricercaGestioneRinnovoMedico/",
+      "operations": [
+        "ricercaGestioneRinnovoMedico"
+      ],
+      "requestElements": [
+        "ricercaGestioneRinnovoMedicoRequest"
+      ],
+      "responseElements": [
+        "ricercaGestioneRinnovoMedicoResponse"
+      ]
+    },
+    {
+      "path": "ricercaPrenotazione",
+      "file": "wsdl/ricercaPrenotazione.wsdl",
+      "sha256": "ed07854cbec1f6669819ea1d394c0851c9fd95e7cd528c5ddf4a83a83ad92e15",
+      "embeddedAs": "oleObject39.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ricercaPrenotazione/",
+      "operations": [
+        "ricercaPrenotazione"
+      ],
+      "requestElements": [
+        "ricercaPrenotazioneRequest"
+      ],
+      "responseElements": [
+        "ricercaPrenotazioneResponse"
+      ]
+    },
+    {
+      "path": "ricercaPrenotazioneCQC",
+      "file": "wsdl/ricercaPrenotazioneCQC.wsdl",
+      "sha256": "e5de70eb3d2c4b1b4bbf9092ba321e02232628a116e0b53f7d3e4c360e5dbf68",
+      "embeddedAs": "oleObject281.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ricercaPrenotazioneCQC/",
+      "operations": [
+        "ricercaPrenotazioneCQC"
+      ],
+      "requestElements": [
+        "ricercaPrenotazioneCQCRequest"
+      ],
+      "responseElements": [
+        "ricercaPrenotazioneCQCResponse"
+      ]
+    },
+    {
+      "path": "ricercaPrenotazionePatentiCqc",
+      "file": "wsdl/ricercaPrenotazionePatentiCqc.wsdl",
+      "sha256": "12da31c3c6c7a4680e99a2547bcb4c81b3ecd98bff120e2432e4506d48cf6194",
+      "embeddedAs": "oleObject316.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ricercaPrenotazionePatentiCqc/",
+      "operations": [
+        "ricercaPrenotazionePatentiCqc"
+      ],
+      "requestElements": [
+        "ricercaPrenotazionePatentiCqcRequest"
+      ],
+      "responseElements": [
+        "ricercaPrenotazionePatentiCqcResponse"
+      ]
+    },
+    {
+      "path": "ricercaPrenotazioneRecuperoCredito",
+      "file": "wsdl/ricercaPrenotazioneRecuperoCredito.wsdl",
+      "sha256": "a3c6b1e388796d91cffb167df53f4df9e6397f6822b74a8f23c06dc2b0f85946",
+      "embeddedAs": "oleObject41.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ricercaPrenotazioneRecuperoCredito/",
+      "operations": [
+        "ricercaPrenotazioneRecuperoCredito"
+      ],
+      "requestElements": [
+        "ricercaPrenotazioneRecuperoCreditoRequest"
+      ],
+      "responseElements": [
+        "ricercaPrenotazioneRecuperoCreditoResponse"
+      ]
+    },
+    {
+      "path": "ricercaRecuperoCredito",
+      "file": "wsdl/ricercaRecuperoCredito.wsdl",
+      "sha256": "efb27bd5bc51b63f2a3c962160cce3881c034d6fa2b95078e5f0a9b5cf582f59",
+      "embeddedAs": "oleObject150.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ricercaRecuperoCredito/",
+      "operations": [
+        "ricercaRecuperoCredito"
+      ],
+      "requestElements": [
+        "ricercaRecuperoCreditoRequest"
+      ],
+      "responseElements": [
+        "ricercaRecuperoCreditoResponse"
+      ]
+    },
+    {
+      "path": "ricercaRecuperoCreditoPrenotazioneCqc",
+      "file": "wsdl/ricercaRecuperoCreditoPrenotazioneCqc.wsdl",
+      "sha256": "9dbd9040b8be3444b70415072aedc894ea434b39cf2e9d516558cb54e0b1b6b7",
+      "embeddedAs": "oleObject304.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ricercaRecuperoCreditoPrenotazioneCqc/",
+      "operations": [
+        "ricercaRecuperoCreditoPrenotazioneCQC"
+      ],
+      "requestElements": [
+        "ricercaRecuperoCreditoPrenotazioneCQCRequest"
+      ],
+      "responseElements": [
+        "ricercaRecuperoCreditoPrenotazioneCQCResponse"
+      ]
+    },
+    {
+      "path": "ricercaRecuperoCreditoPrenotazionePatentiCqc",
+      "file": "wsdl/ricercaRecuperoCreditoPrenotazionePatentiCqc.wsdl",
+      "sha256": "5257c54bcbaf6326d059431ca2d45e7914146f5c231de2a21a5d8ddd53e821ec",
+      "embeddedAs": "oleObject337.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ricercaRecuperoCreditoPrenotazionePatentiCqc/",
+      "operations": [
+        "ricercaRecuperoCreditoPrenotazionePatentiCqc"
+      ],
+      "requestElements": [
+        "ricercaRecuperoCreditoPrenotazionePatentiCqcRequest"
+      ],
+      "responseElements": [
+        "ricercaRecuperoCreditoPrenotazionePatentiCqcResponse"
+      ]
+    },
+    {
+      "path": "ricercaRichiestaEsame",
+      "file": "wsdl/ricercaRichiestaEsame.wsdl",
+      "sha256": "21be6cf6235ab473cd3710bfc276360e81a4565f074f989d97659e652365d077",
+      "embeddedAs": "oleObject105.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ricercaRichiestaEsame/",
+      "operations": [
+        "ricercaRichiestaEsame"
+      ],
+      "requestElements": [
+        "ricercaRichiestaEsameRequest"
+      ],
+      "responseElements": [
+        "ricercaRichiestaEsameResponse"
+      ]
+    },
+    {
+      "path": "ricercaRichiestaEsameRecuperoCredito",
+      "file": "wsdl/ricercaRichiestaEsameRecuperoCredito.wsdl",
+      "sha256": "3301694e31025110fc5c9c1fe4acd0cf8111daae71b22d7ef23fb73a12fc3615",
+      "embeddedAs": "oleObject122.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ricercaRichiestaEsameRecuperoCredito/",
+      "operations": [
+        "ricercaRichiestaEsameRecuperoCredito"
+      ],
+      "requestElements": [
+        "ricercaRichiestaEsameRecuperoCreditoRequest"
+      ],
+      "responseElements": [
+        "ricercaRichiestaEsameRecuperoCreditoResponse"
+      ]
+    },
+    {
+      "path": "ricercaRinnovo",
+      "file": "wsdl/ricercaRinnovo.wsdl",
+      "sha256": "e90ef85a0eb49b92ed94b08386e11071a3e447ed9a54b84b613135854076b3ee",
+      "embeddedAs": "oleObject209.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ricercaRinnovo/",
+      "operations": [
+        "ricercaRinnovo"
+      ],
+      "requestElements": [
+        "ricercaRinnovoRequest"
+      ],
+      "responseElements": [
+        "ricercaRinnovoResponse"
+      ]
+    },
+    {
+      "path": "ristampaFoglioRosa",
+      "file": "wsdl/ristampaFoglioRosa.wsdl",
+      "sha256": "5db99c64ff64529eb724282f6bbdd8b2b171d71566b5e5eeca2cf0c82fd2ffb7",
+      "embeddedAs": "oleObject139.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ristampaFoglioRosa/",
+      "operations": [
+        "ristampaFoglioRosa"
+      ],
+      "requestElements": [
+        "ristampaFoglioRosaRequest"
+      ],
+      "responseElements": [
+        "ristampaFoglioRosaResponse"
+      ]
+    },
+    {
+      "path": "ritentaPagamento",
+      "file": "wsdl/ritentaPagamento.wsdl",
+      "sha256": "b2260642cfadcbe67cebaeff28415c31d267c8111826ad0bf208ecb4b4900331",
+      "embeddedAs": "oleObject266.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ritentaPagamento/",
+      "operations": [
+        "ritentaPagamento"
+      ],
+      "requestElements": [
+        "ritentaPagamentoRequest"
+      ],
+      "responseElements": [
+        "ritentaPagamentoResponse"
+      ]
+    },
+    {
+      "path": "ritentaPagamentoBollettini",
+      "file": "wsdl/ritentaPagamentoBollettini.wsdl",
+      "sha256": "ef15ae911764eb8b13248c02f96a1d233744b19cdcae91cd684ae8785f70f129",
+      "embeddedAs": "oleObject109.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ritentaPagamentoBollettini/",
+      "operations": [
+        "ritentaPagamentoBollettini"
+      ],
+      "requestElements": [
+        "ritentaPagamentoBollettiniRequest"
+      ],
+      "responseElements": [
+        "ritentaPagamentoBollettiniResponse"
+      ]
+    },
+    {
+      "path": "ritentaPagamentoBollettiniAgenzia",
+      "file": "wsdl/ritentaPagamentoBollettiniAgenzia.wsdl",
+      "sha256": "c98f8ac8d3cd4ab04c5f1a61acf50eb7cc03ed01b5cfdc53fc3804299ed329f6",
+      "embeddedAs": "oleObject185.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ritentaPagamentoBollettiniAgenzia/",
+      "operations": [
+        "ritentaPagamentoBollettiniAgenzia"
+      ],
+      "requestElements": [
+        "ritentaPagamentoBollettiniAgenziaRequest"
+      ],
+      "responseElements": [
+        "ritentaPagamentoBollettiniAgenziaResponse"
+      ]
+    },
+    {
+      "path": "ritentaPagamentoBollettiniPrenotazioneCqc",
+      "file": "wsdl/ritentaPagamentoBollettiniPrenotazioneCqc.wsdl",
+      "sha256": "5afdafd811725bbed8ba365f31ae461a347a3f4d21bddeb7a77f2f0996eca62b",
+      "embeddedAs": "oleObject298.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ritentaPagamentoBollettiniPrenotazioneCqc/",
+      "operations": [
+        "ritentaPagamentoBollettiniPrenotazioneCQC"
+      ],
+      "requestElements": [
+        "ritentaPagamentoBollettiniPrenotazioneCQCRequest"
+      ],
+      "responseElements": [
+        "ritentaPagamentoBollettiniPrenotazioneCQCResponse"
+      ]
+    },
+    {
+      "path": "ritentaPagamentoBollettiniPrenotazionePatentiCqc",
+      "file": "wsdl/ritentaPagamentoBollettiniPrenotazionePatentiCqc.wsdl",
+      "sha256": "fb071c13ea6ad7928e056593831636f5f42354ec412b7f6a488879815358b98d",
+      "embeddedAs": "oleObject332.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ritentaPagamentoBollettiniPrenotazionePatentiCqc/",
+      "operations": [
+        "ritentaPagamentoBollettiniPrenotazionePatentiCqc"
+      ],
+      "requestElements": [
+        "ritentaPagamentoBollettiniPrenotazionePatentiCqcRequest"
+      ],
+      "responseElements": [
+        "ritentaPagamentoBollettiniPrenotazionePatentiCqcResponse"
+      ]
+    },
+    {
+      "path": "ritentaPagamentoDecurtazioneAgenzia",
+      "file": "wsdl/ritentaPagamentoDecurtazioneAgenzia.wsdl",
+      "sha256": "8edeed349063d7af6607458cbcedf3cec67c8d029929b92acf1c680e9e5e9903",
+      "embeddedAs": "oleObject188.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ritentaPagamentoDecurtazioneAgenzia/",
+      "operations": [
+        "ritentaPagamentoDecurtazioneAgenzia"
+      ],
+      "requestElements": [
+        "ritentaPagamentoDecurtazioneAgenziaRequest"
+      ],
+      "responseElements": [
+        "ritentaPagamentoDecurtazioneAgenziaResponse"
+      ]
+    },
+    {
+      "path": "ritentaPagamentoDecurtazionePrenotazioneCqc",
+      "file": "wsdl/ritentaPagamentoDecurtazionePrenotazioneCqc.wsdl",
+      "sha256": "24ee47c31968cc4f982643895c627ae8b42243a12cea537729433601e98fe597",
+      "embeddedAs": "oleObject302.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ritentaPagamentoDecurtazionePrenotazioneCqc/",
+      "operations": [
+        "ritentaPagamentoDecurtazionePrenotazioneCQC"
+      ],
+      "requestElements": [
+        "ritentaPagamentoDecurtazionePrenotazioneCQCRequest"
+      ],
+      "responseElements": [
+        "ritentaPagamentoDecurtazionePrenotazioneCQCResponse"
+      ]
+    },
+    {
+      "path": "ritentaPagamentoDecurtazionePrenotazionePatentiCqc",
+      "file": "wsdl/ritentaPagamentoDecurtazionePrenotazionePatentiCqc.wsdl",
+      "sha256": "cf7b8ed30f945b7c005affa36fc6f98686fae97eeb1be751a9a5a1f23f7ff39b",
+      "embeddedAs": "oleObject333.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ritentaPagamentoDecurtazionePrenotazionePatentiCqc/",
+      "operations": [
+        "ritentaPagamentoDecurtazionePrenotazionePatentiCqc"
+      ],
+      "requestElements": [
+        "ritentaPagamentoDecurtazionePrenotazionePatentiCqcRequest"
+      ],
+      "responseElements": [
+        "ritentaPagamentoDecurtazionePrenotazionePatentiCqcResponse"
+      ]
+    },
+    {
+      "path": "ritentaPagamentoPagoPA",
+      "file": "wsdl/ritentaPagamentoPagoPA.wsdl",
+      "sha256": "cf7c4ec089866f95ef2f23f5c6004cd8ba6d203cbd02d7fced4b5d1b79795040",
+      "embeddedAs": "oleObject111.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ritentaPagamentoPagoPA/",
+      "operations": [
+        "ritentaPagamentoPagoPA"
+      ],
+      "requestElements": [
+        "ritentaPagamentoPagoPARequest"
+      ],
+      "responseElements": [
+        "ritentaPagamentoPagoPAResponse"
+      ]
+    },
+    {
+      "path": "ritentaPagamentoPagoPAAgenzia",
+      "file": "wsdl/ritentaPagamentoPagoPAAgenzia.wsdl",
+      "sha256": "3c5edb154a83b69710b14a790d502e142cb3b69209702d970f34070fc794a667",
+      "embeddedAs": "oleObject189.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ritentaPagamentoPagoPAAgenzia/",
+      "operations": [
+        "ritentaPagamentoPagoPAAgenzia"
+      ],
+      "requestElements": [
+        "ritentaPagamentoPagoPAAgenziaRequest"
+      ],
+      "responseElements": [
+        "ritentaPagamentoPagoPAAgenziaResponse"
+      ]
+    },
+    {
+      "path": "ritentaPagamentoPagoPAPrenotazioneCqc",
+      "file": "wsdl/ritentaPagamentoPagoPAPrenotazioneCqc.wsdl",
+      "sha256": "724168c2ea830d3a7ff55f9ea66eb78a773c570f7b8726386726802742e1a7de",
+      "embeddedAs": "oleObject299.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ritentaPagamentoPagoPAPrenotazioneCqc/",
+      "operations": [
+        "ritentaPagamentoPagoPAPrenotazioneCQC"
+      ],
+      "requestElements": [
+        "ritentaPagamentoPagoPAPrenotazioneCQCRequest"
+      ],
+      "responseElements": [
+        "ritentaPagamentoPagoPAPrenotazioneCQCResponse"
+      ]
+    },
+    {
+      "path": "ritentaPagamentoPagoPAPrenotazionePatentiCqc",
+      "file": "wsdl/ritentaPagamentoPagoPAPrenotazionePatentiCqc.wsdl",
+      "sha256": "4ba8b7c651643ccc8953d30aad8f25681cd561cb30ac6cc113b8769aa1fc3efa",
+      "embeddedAs": "oleObject335.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/ritentaPagamentoPagoPAPrenotazionePatentiCqc/",
+      "operations": [
+        "ritentaPagamentoPagoPAPrenotazionePatentiCqc"
+      ],
+      "requestElements": [
+        "ritentaPagamentoPagoPAPrenotazionePatentiCqcRequest"
+      ],
+      "responseElements": [
+        "ritentaPagamentoPagoPAPrenotazionePatentiCqcResponse"
+      ]
+    },
+    {
+      "path": "ritentaPagamentoPrenotazioneBollettino",
+      "file": "wsdl/ritentaPagamentoPrenotazioneBollettino.wsdl",
+      "sha256": "db3a4310d3af2d30bc103670b5fa8dee21e2cfe52635e6984069f2e3bcdfde1e",
+      "embeddedAs": "oleObject26.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/ritentaPagamentoPrenotazioneBollettino/",
+      "operations": [
+        "ritentaPagamentoPrenotazioneBollettino"
+      ],
+      "requestElements": [
+        "ritentaPagamentoPrenotazioneBollettinoRequest"
+      ],
+      "responseElements": [
+        "ritentaPagamentoPrenotazioneBollettinoResponse"
+      ]
+    },
+    {
+      "path": "ritentaPagamentoPrenotazioneDecurtazione",
+      "file": "wsdl/ritentaPagamentoPrenotazioneDecurtazione.wsdl",
+      "sha256": "5c20171c833a4edc11cfc4667bb65869445a76f843727027ea6fa5ff617ff042",
+      "embeddedAs": "oleObject28.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/ritentaPagamentoPrenotazioneDecurtazione/",
+      "operations": [
+        "ritentaPagamentoPrenotazioneDecurtazione"
+      ],
+      "requestElements": [
+        "ritentaPagamentoPrenotazioneDecurtazioneRequest"
+      ],
+      "responseElements": [
+        "ritentaPagamentoPrenotazioneDecurtazioneResponse"
+      ]
+    },
+    {
+      "path": "ritentaPagamentoPrenotazionePagoPA",
+      "file": "wsdl/ritentaPagamentoPrenotazionePagoPA.wsdl",
+      "sha256": "149f4781bd5c61efcfc2ef9ffe1277c7c5ec032e3ccae79e90fe94422bd792ce",
+      "embeddedAs": "oleObject30.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/ritentaPagamentoPrenotazionePagoPA/",
+      "operations": [
+        "ritentaPagamentoPrenotazionePagoPA"
+      ],
+      "requestElements": [
+        "ritentaPagamentoPrenotazionePagoPARequest"
+      ],
+      "responseElements": [
+        "ritentaPagamentoPrenotazionePagoPAResponse"
+      ]
+    },
+    {
+      "path": "ritentaPagamentoPrimaFaseRicl",
+      "file": "wsdl/ritentaPagamentoPrimaFaseRicl.wsdl",
+      "sha256": "7883969695c21abf4253b55a805e1dc33ef1d66eb0e8639d65e6237ce6ecf0cf",
+      "embeddedAs": "oleObject245.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/ritentaPagamentoPrimaFaseRicl/",
+      "operations": [
+        "ritentaPagamentoPrimaFaseRicl"
+      ],
+      "requestElements": [
+        "ritentaPagamentoPrimaFaseRiclRequest"
+      ],
+      "responseElements": [
+        "ritentaPagamentoPrimaFaseRiclResponse"
+      ]
+    },
+    {
+      "path": "ritentaPagamentoSecondaFaseRicl",
+      "file": "wsdl/ritentaPagamentoSecondaFaseRicl.wsdl",
+      "sha256": "1293f0534f58bc7bc76f4f2465c6014d9ce26cc4244e81728e3619c1c1bd3ed4",
+      "embeddedAs": "oleObject248.bin",
+      "addressInWsdl": "http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/ritentaPagamentoSecondaFaseRicl/",
+      "operations": [
+        "ritentaPagamentoSecondaFaseRicl"
+      ],
+      "requestElements": [
+        "ritentaPagamentoSecondaFaseRiclRequest"
+      ],
+      "responseElements": [
+        "ritentaPagamentoSecondaFaseRiclResponse"
+      ]
+    },
+    {
+      "path": "stampaAnteprimaPatenteSecondaFase",
+      "file": "wsdl/stampaAnteprimaPatenteSecondaFase.wsdl",
+      "sha256": "bd85be44584fd923af38975166d10aff6ef43be1b19ccfa91ed8af3b93bf66e9",
+      "embeddedAs": "oleObject254.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/stampaAnteprimaPatenteSecondaFase/",
+      "operations": [
+        "stampaAnteprimaPatenteSecondaFase"
+      ],
+      "requestElements": [
+        "stampaAnteprimaPatenteSecondaFaseRequest"
+      ],
+      "responseElements": [
+        "stampaAnteprimaPatenteSecondaFaseResponse"
+      ]
+    },
+    {
+      "path": "stampaAttestatoEsercitazioniGuida",
+      "file": "wsdl/stampaAttestatoEsercitazioniGuida.wsdl",
+      "sha256": "17c67ef13e0c9ed2b82cd5f126715719025043a93d24edb0b909d3ee5647e988",
+      "embeddedAs": "oleObject349.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/stampaAttestatoEsercitazioniGuida/",
+      "operations": [
+        "stampaAttestatoEsercitazioniGuida"
+      ],
+      "requestElements": [
+        "stampaAttestatoEsercitazioniGuidaRequest"
+      ],
+      "responseElements": [
+        "stampaAttestatoEsercitazioniGuidaResponse"
+      ]
+    },
+    {
+      "path": "stampaComunicazione",
+      "file": "wsdl/stampaComunicazione.wsdl",
+      "sha256": "9c19454f1a4b8d10c8a4bb7baf2a83bae2b828143021c21b62053c0de564778e",
+      "embeddedAs": "oleObject168.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/stampaComunicazione/",
+      "operations": [
+        "stampaComunicazione"
+      ],
+      "requestElements": [
+        "stampaComunicazioneRequest"
+      ],
+      "responseElements": [
+        "stampaComunicazioneResponse"
+      ]
+    },
+    {
+      "path": "stampaComunicazionePrimaFase",
+      "file": "wsdl/stampaComunicazionePrimaFase.wsdl",
+      "sha256": "41d70ac679f2356ccf2f3dd4cbd8a5fb767bd2c668938db87ea17ac823d7ea20",
+      "embeddedAs": "oleObject251.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/stampaComunicazionePrimaFase/",
+      "operations": [
+        "stampaComunicazionePrimaFase"
+      ],
+      "requestElements": [
+        "stampaComunicazionePrimaFaseRequest"
+      ],
+      "responseElements": [
+        "stampaComunicazionePrimaFaseResponse"
+      ]
+    },
+    {
+      "path": "stampaElencoRinnovo",
+      "file": "wsdl/stampaElencoRinnovo.wsdl",
+      "sha256": "13c0caca31a88dd30312bb0d638c7fc9c112fad35d8566d26d3b4a77569ed384",
+      "embeddedAs": "oleObject156.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/stampaElencoRinnovo/",
+      "operations": [
+        "stampaElencoRinnovo"
+      ],
+      "requestElements": [
+        "stampaElencoRinnovoRequest"
+      ],
+      "responseElements": [
+        "stampaElencoRinnovoResponse"
+      ]
+    },
+    {
+      "path": "stampaElencoRinnovoPrimaFase",
+      "file": "wsdl/stampaElencoRinnovoPrimaFase.wsdl",
+      "sha256": "40fd1e040bb71be888df5cba017be18336b80cb075ad6c13ef32b8c311f843db",
+      "embeddedAs": "oleObject212.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/stampaElencoRinnovoPrimaFase/",
+      "operations": [
+        "stampaElencoRinnovo"
+      ],
+      "requestElements": [
+        "stampaElencoRinnovoRequest"
+      ],
+      "responseElements": [
+        "stampaElencoRinnovoResponse"
+      ]
+    },
+    {
+      "path": "stampaFacsimile",
+      "file": "wsdl/stampaFacsimile.wsdl",
+      "sha256": "95925939d7ddec2573812d7e31af2c0cbb40025de5eaf690bf9d47f414952e28",
+      "embeddedAs": "oleObject170.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/stampaFacsimile/",
+      "operations": [
+        "stampaFacsimile"
+      ],
+      "requestElements": [
+        "stampaFacsimileRequest"
+      ],
+      "responseElements": [
+        "stampaFacsimileResponse"
+      ]
+    },
+    {
+      "path": "stampaFoglioRosa",
+      "file": "wsdl/stampaFoglioRosa.wsdl",
+      "sha256": "7c9c8d4b42c7da63a8d9860c07edb1b31e2225631261ce4cc21f4d185cd8afc1",
+      "embeddedAs": "oleObject136.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/stampaFoglioRosa/",
+      "operations": [
+        "stampaFoglioRosa"
+      ],
+      "requestElements": [
+        "stampaFoglioRosaRequest"
+      ],
+      "responseElements": [
+        "stampaFoglioRosaResponse"
+      ]
+    },
+    {
+      "path": "stampaModelloTT2112Prenotazione",
+      "file": "wsdl/stampaModelloTT2112Prenotazione.wsdl",
+      "sha256": "64c84ef69c16384f7d5a8387498e65e902ce909e5bd8ba1d9e0ef185eee1d887",
+      "embeddedAs": "oleObject49.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/stampaModelloTT2112Prenotazione/",
+      "operations": [
+        "stampaModelloTT2112Prenotazione"
+      ],
+      "requestElements": [
+        "stampaModelloTT2112PrenotazioneRequest"
+      ],
+      "responseElements": [
+        "stampaModelloTT2112PrenotazioneResponse"
+      ]
+    },
+    {
+      "path": "stampaModelloTT2112RichiestaEsame",
+      "file": "wsdl/stampaModelloTT2112RichiestaEsame.wsdl",
+      "sha256": "3c096f2f117da8058f9dfaf00408a3f1db439eac881c5cb3939b59d08573a8c3",
+      "embeddedAs": "oleObject126.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/stampaModelloTT2112RichiestaEsame/",
+      "operations": [
+        "stampaModelloTT2112RichiestaEsame"
+      ],
+      "requestElements": [
+        "stampaModelloTT2112RichiestaEsameRequest"
+      ],
+      "responseElements": [
+        "stampaModelloTT2112RichiestaEsameResponse"
+      ]
+    },
+    {
+      "path": "stampaRicevuta",
+      "file": "wsdl/stampaRicevuta.wsdl",
+      "sha256": "6676a13e96235ae6ae47546ef1ca4ca1e22f121e050060974b7ac13dcdd1f2eb",
+      "embeddedAs": "oleObject172.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/stampaRicevuta/",
+      "operations": [
+        "stampaRicevuta"
+      ],
+      "requestElements": [
+        "stampaRicevutaRequest"
+      ],
+      "responseElements": [
+        "stampaRicevutaResponse"
+      ]
+    },
+    {
+      "path": "stampaRicevutaCertificatoMedico",
+      "file": "wsdl/stampaRicevutaCertificatoMedico.wsdl",
+      "sha256": "389c462bc65b2936f6f2e9b3e14219798c6a9944790b25dab539d4cf296900f3",
+      "embeddedAs": "oleObject142.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/stampaRicevutaCertificatoMedico/",
+      "operations": [
+        "stampaRicevutaCertificatoMedico"
+      ],
+      "requestElements": [
+        "stampaRicevutaCertificatoMedicoRequest"
+      ],
+      "responseElements": [
+        "stampaRicevutaCertificatoMedicoResponse"
+      ]
+    },
+    {
+      "path": "stampaRicevutaSecondaFase",
+      "file": "wsdl/stampaRicevutaSecondaFase.wsdl",
+      "sha256": "3b78f9fb56350dea1a14a498ee2f31e52bf2d2607c37e44d57c1170804353257",
+      "embeddedAs": "oleObject250.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/stampaRicevutaSecondaFase/",
+      "operations": [
+        "stampaRicevutaSecondaFase"
+      ],
+      "requestElements": [
+        "stampaRicevutaSecondaFaseRequest"
+      ],
+      "responseElements": [
+        "stampaRicevutaSecondaFaseResponse"
+      ]
+    },
+    {
+      "path": "verificaAdattamenti",
+      "file": "wsdl/verificaAdattamenti.wsdl",
+      "sha256": "27c98664fde10eb1c2c7f79607a3ad99107eebde369d573e92708160ec0e075e",
+      "embeddedAs": "oleObject256.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/verificaAdattamenti/",
+      "operations": [
+        "verificaAdattamenti"
+      ],
+      "requestElements": [
+        "verificaAdattamentiRequest"
+      ],
+      "responseElements": [
+        "verificaAdattamentiResponse"
+      ]
+    },
+    {
+      "path": "visualizzaSaldoCrediti",
+      "file": "wsdl/visualizzaSaldoCrediti.wsdl",
+      "sha256": "4cd6fdeb6e74cad4ebd8cab0151e047229a57e60173aa42f8a7d625f78596c4b",
+      "embeddedAs": "oleObject177.bin",
+      "addressInWsdl": "http://ws-simot-be-prod.sidt.local:80/PrenotaPatente-ws/services/visualizzaSaldoCrediti/",
+      "operations": [
+        "visualizzaSaldoCrediti"
+      ],
+      "requestElements": [
+        "visualizzaSaldoCreditiRequest"
+      ],
+      "responseElements": [
+        "visualizzaSaldoCreditiResponse"
+      ]
+    }
+  ]
+}

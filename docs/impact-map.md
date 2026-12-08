@@ -223,6 +223,10 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **Mobile**: endpoint `api/mobile/profile/photo|signature` + campi `photoUrl`/`signatureUrl` in `/api/mobile/me` (tipi in `reglo-mobile/src/types/regloApi.ts`)
 - → **Specs portale**: costanti SOLO in `lib/portal-image-specs.ts` (limiti ufficiali Appendice B MIT, REG-843; li useranno anche i controlli d'invio Motorizzazione, plans/gestionale/003 §5.3)
 
+### Motorizzazione (REG-878, solo specifiche)
+- → **Foto e firma allievo**: i limiti dell'Appendice B stanno in `lib/portal-image-specs.ts`; i WSDL in `lib/integrations/motorizzazione/specs/` non hanno ancora codice che li usa
+- ← **Fase 1 gestionale** (`AutoscuolaCase`, anagrafica strutturata): i dati da mandare al Ministero (003 §2.3)
+
 ### Pagina investor (link pubblico)
 - ← **Backoffice KPI**: stesso `computeKpis`; la proiezione verso l'esterno è in `lib/investor/investor-shape.ts` ed è **testata** perché non lasci passare nomi di autoscuole o metriche operative. Un KPI nuovo nel backoffice NON compare qui finché non lo si aggiunge a mano
 - → **Middleware**: `/investor/` fra le `isPublicRoute` (protetta dal token, non dalla sessione)

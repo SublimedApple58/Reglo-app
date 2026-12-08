@@ -1,0 +1,1635 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions targetNamespace="http://www.dtt.it/xsd/PrenotaPatenteWS" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://www.dtt.it/xsd/PrenotaPatenteWS" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:sch="http://www.dtt.it/xsd/PrenotaPatenteWS">
+  <wsdl:types>
+    <schema attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.dtt.it/xsd/PrenotaPatenteWS" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:dtt="http://www.dtt.it/xsd/PrenotaPatenteWS">
+      <element name="inserimentoPrenotazioneDuplicatoResponse" type="dtt:DettaglioPrenotazioneDuplicatoOutputType">
+        <annotation>
+          <documentation>E' l'elemento radice del file XML; contiene tutti i dati
+				relativi alla richiesta della accettazione.</documentation>
+        </annotation>
+      </element>
+      <element name="inserimentoPrenotazioneDuplicatoRequest" type="dtt:InserimentoPrenotazioneDuplicatoInputType">
+        <annotation>
+          <documentation>E' l'elemento radice del file XML; contiene tutti i dati
+				relativi all'esito di una cancellazione.</documentation>
+        </annotation>
+      </element>
+      <complexType name="InserimentoPrenotazioneDuplicatoInputType">
+        <sequence>
+          <element name="login" type="dtt:LoginType"/>
+          <element name="inserimentoPrenotazioneDuplicatoType" type="dtt:InserimentoPrenotazioneDuplicatoType"/>
+        </sequence>
+      </complexType>
+      <complexType name="IdentificativoPrenotazioneType">
+        <sequence>
+          <element name="login" type="dtt:LoginType"/>
+          <element name="marcaOperativa" type="dtt:MarcaOperativaPrenotazioneType"/>
+        </sequence>
+      </complexType>
+      <complexType name="DettaglioPrenotazioneDuplicatoOutputType">
+        <annotation>
+          <documentation>E' l'elemento radice del file XML; contiene tutti i
+				dati
+				relativi all'esito di una cancellazione.</documentation>
+        </annotation>
+        <choice>
+          <sequence>
+            <element minOccurs="0" name="dettaglioPrenotazioneDuplicato" type="dtt:DettaglioPrenotazioneDuplicatoType"/>
+            <element maxOccurs="unbounded" minOccurs="0" name="messaggio" type="dtt:MessaggioType"/>
+          </sequence>
+          <element maxOccurs="unbounded" minOccurs="0" name="errore" type="dtt:ErrorType"/>
+        </choice>
+      </complexType>
+      <complexType name="DettaglioPrenotazioneConversioneType">
+        <sequence>
+          <element name="tipologiaPagamento" type="dtt:TipologiaPagamentoType"/>
+          <element minOccurs="0" name="codicePagamento" nillable="true" type="string"/>
+          <element minOccurs="0" name="marcaOperativa" nillable="true" type="dtt:MarcaOperativaPrenotazioneType"/>
+          <element minOccurs="0" name="protocolloRichiesta" nillable="true" type="dtt:ProtocolloRichiestaPrenotazioneType"/>
+          <element minOccurs="0" name="dataPresentazione" nillable="true" type="date"/>
+          <element minOccurs="0" name="statoPrenotazione" type="dtt:StatoPrenotazioneType"/>
+          <element minOccurs="0" name="dataVariazioneStato" type="date"/>
+          <element minOccurs="0" name="dataApprovazione" nillable="true" type="date"/>
+          <element minOccurs="0" name="dataInserimento" nillable="true" type="date"/>
+          <element name="ufficioOperativo" type="dtt:CharDue"/>
+          <element name="codiceOperatore" type="dtt:CharQuattro"/>
+          <element name="motivoRichiesta" type="dtt:MotivoRichiestaConversioneType"/>
+          <element name="datiAnagrafici" type="dtt:AnagraficaRichiedenteType"/>
+          <element name="datiResidenza" type="dtt:LuogoResidenzaType"/>
+          <element minOccurs="0" name="datiMedici" type="dtt:DatiMediciType"/>
+          <element minOccurs="0" name="protocolloCertificatoMedico" nillable="true" type="string"/>
+          <element minOccurs="0" name="esenteVisitaCML" nillable="true" type="dtt:SiNoType"/>
+          <element minOccurs="0" name="obbligoVisitaCML" nillable="true" type="dtt:SiNoType"/>
+          <element minOccurs="0" name="nuovaDataScadenza" type="date"/>
+          <element minOccurs="0" name="validitaPatenteRichiestaMM" nillable="true" type="integer"/>
+          <element minOccurs="0" name="validitaPatenteRichiestaAA" nillable="true" type="integer"/>
+          <element minOccurs="0" name="elencoPrescrizioniTecniche" nillable="true" type="dtt:ElencoPrescrizioniTecnicheType"/>
+          <element minOccurs="0" name="patenteItalianaPrecedente" nillable="true" type="dtt:PatenteItalianaType"/>
+          <element minOccurs="0" name="cqcPosseduta" nillable="true" type="string"/>
+          <element minOccurs="0" name="patenteEstera" nillable="true" type="dtt:PatenteEsteraType"/>
+          <element minOccurs="0" name="statoEsteroRilascio" nillable="true" type="string"/>
+          <element minOccurs="0" name="dataScadenzaPatDaConvertire" nillable="true" type="date"/>
+          <element minOccurs="0" name="abilitazioneVisitaMedica" nillable="true" type="dtt:AbilitazioneVisitaMedicaType"/>
+          <element minOccurs="0" name="noteAggiuntiveRichiesta" nillable="true" type="string"/>
+          <element name="datiAbilitazione" type="dtt:ElencoCategorieType"/>
+          <element minOccurs="0" name="elencoTarghePatenteSpeciale" nillable="true" type="dtt:ElencoTarghePatenteSpecialeType"/>
+          <element minOccurs="0" name="elencoAnomalie" nillable="true" type="dtt:ElencoAnomalieType"/>
+        </sequence>
+      </complexType>
+      <complexType name="DettaglioPrenotazioneDuplicatoType">
+        <sequence>
+          <element name="tipologiaPagamento" type="dtt:TipologiaPagamentoType"/>
+          <element minOccurs="0" name="codicePagamento" nillable="true" type="string"/>
+          <element minOccurs="0" name="marcaOperativa" nillable="true" type="dtt:MarcaOperativaPrenotazioneType"/>
+          <element minOccurs="0" name="protocolloRichiesta" nillable="true" type="dtt:ProtocolloRichiestaPrenotazioneType"/>
+          <element minOccurs="0" name="dataPresentazione" nillable="true" type="date"/>
+          <element minOccurs="0" name="statoPrenotazione" type="dtt:StatoPrenotazioneType"/>
+          <element minOccurs="0" name="dataVariazioneStato" nillable="true" type="date"/>
+          <element minOccurs="0" name="dataApprovazione" nillable="true" type="date"/>
+          <element minOccurs="0" name="dataInserimento" nillable="true" type="date"/>
+          <element name="ufficioOperativo" type="dtt:CharDue"/>
+          <element name="codiceOperatore" type="dtt:CharQuattro"/>
+          <element name="motivoRichiesta" type="dtt:MotivoRichiestaDuplicatoType"/>
+          <element minOccurs="0" name="tipoCQC" type="dtt:TipoCQCRichiestaType"/>
+          <element name="datiAnagrafici" type="dtt:AnagraficaRichiedenteType"/>
+          <element minOccurs="0" name="datiResidenza" nillable="true" type="dtt:LuogoResidenzaType"/>
+          <element name="datiRecapito" type="dtt:LuogoRecapitoPrenotazioneDuplicatoType"/>
+          <element minOccurs="0" name="datiMedici" type="dtt:DatiMediciType"/>
+          <element minOccurs="0" name="protocolloCertificatoMedico" nillable="true" type="string"/>
+          <element minOccurs="0" name="esenteVisitaCML" nillable="true" type="dtt:SiNoType"/>
+          <element minOccurs="0" name="obbligoVisitaCML" nillable="true" type="dtt:SiNoType"/>
+          <element minOccurs="0" name="nuovaDataScadenza" type="date"/>
+          <element minOccurs="0" name="elencoPrescrizioniTecniche" nillable="true" type="dtt:ElencoPrescrizioniTecnicheType"/>
+          <element name="patentePrecedente" type="dtt:PatenteItalianaType"/>
+          <element minOccurs="0" name="cqcPosseduta" nillable="true" type="string"/>
+          <element minOccurs="0" name="cqcItaliana" nillable="true" type="string"/>
+          <element minOccurs="0" name="abilitazioniPossedute" nillable="true" type="string"/>
+          <element minOccurs="0" name="abilitazioneVisitaMedica" nillable="true" type="dtt:AbilitazioneVisitaMedicaType"/>
+          <element minOccurs="0" name="noteAggiuntiveRichiesta" nillable="true" type="string"/>
+          <element name="datiAbilitazione" type="dtt:ElencoCategorieType"/>
+          <element minOccurs="0" name="elencoTarghePatenteSpeciale" nillable="true" type="dtt:ElencoTarghePatenteSpecialeType"/>
+          <element minOccurs="0" name="elencoAnomalie" nillable="true" type="dtt:ElencoAnomalieType"/>
+          <element minOccurs="0" name="datiCorso" nillable="true" type="dtt:DatiCorsoRinnovoType"/>
+          <element minOccurs="0" name="cqcItalianaPosseduta" nillable="true" type="dtt:CqcItalianaPosseduta"/>
+        </sequence>
+      </complexType>
+      <complexType name="InserimentoPrenotazioneConversioneType">
+        <sequence>
+          <element name="ufficioOperativo" type="dtt:CharDue"/>
+          <element name="codiceOperatore" type="dtt:CharQuattro"/>
+          <element name="motivoRichiesta" type="dtt:MotivoRichiestaConversioneType"/>
+          <element name="datiAnagrafici" type="dtt:AnagraficaRichiedenteType"/>
+          <element name="datiResidenza" type="dtt:LuogoResidenzaType"/>
+          <element minOccurs="0" name="datiMedici" type="dtt:DatiMediciType"/>
+          <element minOccurs="0" name="validitaPatenteRichiestaMM" type="integer"/>
+          <element minOccurs="0" name="validitaPatenteRichiestaAA" type="integer"/>
+          <element minOccurs="0" name="elencoPrescrizioniTecniche" type="dtt:ElencoPrescrizioniTecnicheType"/>
+          <element minOccurs="0" name="patenteItalianaPrecedente" type="dtt:PatenteItalianaType"/>
+          <element minOccurs="0" name="cqcPosseduta" nillable="true" type="string"/>
+          <element minOccurs="0" name="patenteEstera" type="dtt:PatenteEsteraType"/>
+          <element minOccurs="0" name="statoEsteroRilascio" type="string"/>
+          <element minOccurs="0" name="dataScadenzaPatDaConvertire" type="date"/>
+          <element minOccurs="0" name="datiAbilitazione" nillable="true" type="dtt:ElencoCategorieInputType"/>
+          <element minOccurs="0" name="elencoTarghePatenteSpeciale" nillable="true" type="dtt:ElencoTarghePatenteSpecialeType"/>
+        </sequence>
+      </complexType>
+      <complexType name="InserimentoPrenotazioneDuplicatoType">
+        <sequence>
+          <element name="ufficioOperativo" type="dtt:CharDue"/>
+          <element name="codiceOperatore" type="dtt:CharQuattro"/>
+          <element name="motivoRichiesta" type="dtt:MotivoRichiestaDuplicatoType"/>
+          <element minOccurs="0" name="tipoCQC" type="dtt:TipoCQCRichiestaType"/>
+          <element name="datiAnagrafici" type="dtt:AnagraficaCompattaType"/>
+          <element minOccurs="0" name="datiResidenza" nillable="true" type="dtt:LuogoResidenzaType"/>
+          <element name="datiRecapito" type="dtt:LuogoRecapitoPrenotazioneDuplicatoType"/>
+          <element minOccurs="0" name="datiMedici" type="dtt:DatiMediciType"/>
+          <element minOccurs="0" name="elencoPrescrizioniTecniche" type="dtt:ElencoPrescrizioniTecnicheType"/>
+          <element name="patentePrecedente" type="dtt:PatenteItalianaType"/>
+          <element minOccurs="0" name="cqcPosseduta" nillable="true" type="string"/>
+          <element minOccurs="0" name="datiAbilitazione" nillable="true" type="dtt:ElencoCategorieInputType"/>
+          <element minOccurs="0" name="elencoTarghePatenteSpeciale" nillable="true" type="dtt:ElencoTarghePatenteSpecialeType"/>
+          <element minOccurs="0" name="datiCorso" nillable="true" type="dtt:DatiCorsoRinnovoType"/>
+        </sequence>
+      </complexType>
+      <complexType name="DettaglioPrenotazioneConversioneOutputType">
+        <choice>
+          <sequence>
+            <element minOccurs="0" name="dettaglioPrenotazioneConversione" type="dtt:DettaglioPrenotazioneConversioneType"/>
+            <element maxOccurs="unbounded" minOccurs="0" name="messaggio" type="dtt:MessaggioType"/>
+          </sequence>
+          <element maxOccurs="unbounded" minOccurs="0" name="errore" type="dtt:ErrorType"/>
+        </choice>
+      </complexType>
+      <complexType name="RecuperoCreditoPrenotazioneDuplicatoType">
+        <sequence>
+          <element name="marcaOperativa" type="dtt:MarcaOperativaPrenotazioneType"/>
+          <element name="tipologiaPagamento" type="dtt:TipologiaPagamentoInserimentoType"/>
+          <element name="codicePagamento" type="string"/>
+          <element name="ufficioOperativo" type="dtt:CharDue"/>
+          <element name="codiceOperatore" type="dtt:CharQuattro"/>
+          <element name="motivoRichiesta" type="dtt:MotivoRichiestaDuplicatoType"/>
+          <element minOccurs="0" name="tipoCQC" type="dtt:TipoCQCRichiestaType"/>
+          <element name="datiAnagrafici" type="dtt:AnagraficaCompattaType"/>
+          <element minOccurs="0" name="datiResidenza" nillable="true" type="dtt:LuogoResidenzaType"/>
+          <element name="datiRecapito" type="dtt:LuogoRecapitoPrenotazioneDuplicatoType"/>
+          <element minOccurs="0" name="datiMedici" type="dtt:DatiMediciType"/>
+          <element minOccurs="0" name="elencoPrescrizioniTecniche" type="dtt:ElencoPrescrizioniTecnicheType"/>
+          <element name="patentePrecedente" type="dtt:PatenteItalianaType"/>
+          <element minOccurs="0" name="cqcPosseduta" nillable="true" type="string"/>
+          <element minOccurs="0" name="datiAbilitazione" nillable="true" type="dtt:ElencoCategorieInputType"/>
+          <element minOccurs="0" name="elencoTarghePatenteSpeciale" nillable="true" type="dtt:ElencoTarghePatenteSpecialeType"/>
+          <element minOccurs="0" name="datiCorso" nillable="true" type="dtt:DatiCorsoRinnovoType"/>
+        </sequence>
+      </complexType>
+      <complexType name="RecuperoCreditoPrenotazioneConversioneType">
+        <sequence>
+          <element name="marcaOperativa" type="dtt:MarcaOperativaPrenotazioneType"/>
+          <element name="tipologiaPagamento" type="dtt:TipologiaPagamentoInserimentoType"/>
+          <element name="codicePagamento" type="string"/>
+          <element name="ufficioOperativo" type="dtt:CharDue"/>
+          <element name="codiceOperatore" type="dtt:CharQuattro"/>
+          <element name="motivoRichiesta" type="dtt:MotivoRichiestaConversioneType"/>
+          <element name="datiAnagrafici" type="dtt:AnagraficaRichiedenteType"/>
+          <element name="datiResidenza" type="dtt:LuogoResidenzaType"/>
+          <element minOccurs="0" name="datiMedici" type="dtt:DatiMediciType"/>
+          <element minOccurs="0" name="validitaPatenteRichiestaMM" type="integer"/>
+          <element minOccurs="0" name="validitaPatenteRichiestaAA" type="integer"/>
+          <element minOccurs="0" name="elencoPrescrizioniTecniche" type="dtt:ElencoPrescrizioniTecnicheType"/>
+          <element minOccurs="0" name="patenteItalianaPrecedente" type="dtt:PatenteItalianaType"/>
+          <element minOccurs="0" name="cqcPosseduta" nillable="true" type="string"/>
+          <element minOccurs="0" name="patenteEstera" type="dtt:PatenteEsteraType"/>
+          <element minOccurs="0" name="statoEsteroRilascio" type="string"/>
+          <element minOccurs="0" name="dataScadenzaPatDaConvertire" type="date"/>
+          <element minOccurs="0" name="datiAbilitazione" nillable="true" type="dtt:ElencoCategorieInputType"/>
+          <element minOccurs="0" name="elencoTarghePatenteSpeciale" nillable="true" type="dtt:ElencoTarghePatenteSpecialeType"/>
+        </sequence>
+      </complexType>
+      <complexType name="LuogoRecapitoPrenotazioneDuplicatoType">
+        <sequence>
+          <element name="provincia" type="string"/>
+          <element name="comune" type="string"/>
+          <element name="toponimo" type="dtt:VarCharSei"/>
+          <element name="indirizzo" type="dtt:VarCharSessanta"/>
+          <element name="civico" type="dtt:VarCharSei"/>
+          <element name="cap" type="dtt:VarCharCinque"/>
+        </sequence>
+      </complexType>
+      <complexType name="DettaglioPrenotazioneOutputType">
+        <choice>
+          <element minOccurs="0" name="dettaglioConversione" type="dtt:DettaglioPrenotazioneConversioneType"/>
+          <element minOccurs="0" name="dettaglioDuplicato" type="dtt:DettaglioPrenotazioneDuplicatoType"/>
+        </choice>
+      </complexType>
+      <complexType name="InserimentoPrenotazioneCertificatoMedicoDuplicatoType">
+        <sequence>
+          <element name="cognome" type="dtt:VarCharTrentacinque"/>
+          <element name="protocolloCertificatoMedico" type="string"/>
+          <element name="ufficioOperativo" type="dtt:CharDue"/>
+          <element name="codiceOperatore" type="dtt:CharQuattro"/>
+          <element name="motivoRichiesta" type="dtt:MotivoRichiestaDuplicatoType"/>
+          <element minOccurs="0" name="tipoCQC" type="dtt:TipoCQCRichiestaType"/>
+          <element minOccurs="0" name="datiResidenza" nillable="true" type="dtt:LuogoResidenzaType"/>
+          <element name="datiRecapito" type="dtt:LuogoRecapitoPrenotazioneDuplicatoType"/>
+          <element minOccurs="0" name="cqcPosseduta" nillable="true" type="string"/>
+          <element minOccurs="0" name="datiAbilitazione" nillable="true" type="dtt:ElencoCategorieInputType"/>
+          <element minOccurs="0" name="elencoTarghePatenteSpeciale" nillable="true" type="dtt:ElencoTarghePatenteSpecialeType"/>
+          <element minOccurs="0" name="datiCorso" nillable="true" type="dtt:DatiCorsoRinnovoType"/>
+        </sequence>
+      </complexType>
+      <complexType name="InserimentoPrenotazioneCertificatoMedicoConversioneType">
+        <sequence>
+          <element name="cognome" type="dtt:VarCharTrentacinque"/>
+          <element name="protocolloCertificatoMedico" type="string"/>
+          <element name="ufficioOperativo" type="dtt:CharDue"/>
+          <element name="codiceOperatore" type="dtt:CharQuattro"/>
+          <element name="motivoRichiesta" type="dtt:MotivoRichiestaConversioneType"/>
+          <element minOccurs="0" name="datiResidenza" nillable="true" type="dtt:LuogoResidenzaType"/>
+          <element minOccurs="0" name="cqcPosseduta" nillable="true" type="string"/>
+          <element minOccurs="0" name="patenteEstera" type="dtt:PatenteEsteraType"/>
+          <element minOccurs="0" name="statoEsteroRilascio" type="string"/>
+          <element minOccurs="0" name="dataScadenzaPatDaConvertire" type="date"/>
+          <element name="datiAbilitazione" type="dtt:ElencoCategorieInputType"/>
+          <element minOccurs="0" name="elencoTarghePatenteSpeciale" nillable="true" type="dtt:ElencoTarghePatenteSpecialeType"/>
+        </sequence>
+      </complexType>
+      <complexType name="DatiPrenotazioneCertificatoMedicoConversioneType">
+        <sequence>
+          <element name="marcaOperativa" type="dtt:MarcaOperativaPrenotazioneType"/>
+          <element name="ufficioOperativo" type="dtt:CharDue"/>
+          <element name="codiceOperatore" type="dtt:CharQuattro"/>
+          <element name="motivoRichiesta" type="dtt:MotivoRichiestaConversioneType"/>
+          <element minOccurs="0" name="datiResidenza" nillable="true" type="dtt:LuogoResidenzaType"/>
+          <element minOccurs="0" name="cqcPosseduta" nillable="true" type="string"/>
+          <element minOccurs="0" name="dataScadenzaPatDaConvertire" type="date"/>
+          <element minOccurs="0" name="datiAbilitazione" type="dtt:ElencoCategorieInputType"/>
+          <element minOccurs="0" name="elencoTarghePatenteSpeciale" nillable="true" type="dtt:ElencoTarghePatenteSpecialeType"/>
+        </sequence>
+      </complexType>
+      <complexType name="DatiPrenotazioneCertificatoMedicoDuplicatoType">
+        <sequence>
+          <element name="marcaOperativa" type="dtt:MarcaOperativaPrenotazioneType"/>
+          <element name="ufficioOperativo" type="dtt:CharDue"/>
+          <element name="codiceOperatore" type="dtt:CharQuattro"/>
+          <element name="motivoRichiesta" type="dtt:MotivoRichiestaDuplicatoType"/>
+          <element minOccurs="0" name="tipoCQC" type="dtt:TipoCQCRichiestaType"/>
+          <element minOccurs="0" name="datiResidenza" nillable="true" type="dtt:LuogoResidenzaType"/>
+          <element name="datiRecapito" type="dtt:LuogoRecapitoPrenotazioneDuplicatoType"/>
+          <element minOccurs="0" name="cqcPosseduta" nillable="true" type="string"/>
+          <element minOccurs="0" name="datiAbilitazione" nillable="true" type="dtt:ElencoCategorieInputType"/>
+          <element minOccurs="0" name="elencoTarghePatenteSpeciale" nillable="true" type="dtt:ElencoTarghePatenteSpecialeType"/>
+          <element minOccurs="0" name="datiCorso" nillable="true" type="dtt:DatiCorsoRinnovoType"/>
+        </sequence>
+      </complexType>
+      <complexType name="RecuperoCreditoPrenotazioneCertificatoMedicoDuplicatoType">
+        <sequence>
+          <element name="marcaOperativa" type="dtt:MarcaOperativaPrenotazioneType"/>
+          <element name="tipologiaPagamento" type="dtt:TipologiaPagamentoInserimentoType"/>
+          <element name="codicePagamento" type="string"/>
+          <element name="ufficioOperativo" type="dtt:CharDue"/>
+          <element name="codiceOperatore" type="dtt:CharQuattro"/>
+          <element name="motivoRichiesta" type="dtt:MotivoRichiestaDuplicatoType"/>
+          <element minOccurs="0" name="tipoCQC" type="dtt:TipoCQCRichiestaType"/>
+          <element name="cognome" type="dtt:VarCharTrentacinque"/>
+          <element name="protocolloCertificatoMedico" type="string"/>
+          <element minOccurs="0" name="datiResidenza" nillable="true" type="dtt:LuogoResidenzaType"/>
+          <element name="datiRecapito" type="dtt:LuogoRecapitoPrenotazioneDuplicatoType"/>
+          <element minOccurs="0" name="cqcPosseduta" nillable="true" type="string"/>
+          <element name="datiAbilitazione" type="dtt:ElencoCategorieInputType"/>
+          <element minOccurs="0" name="elencoTarghePatenteSpeciale" nillable="true" type="dtt:ElencoTarghePatenteSpecialeType"/>
+          <element minOccurs="0" name="datiCorso" nillable="true" type="dtt:DatiCorsoRinnovoType"/>
+        </sequence>
+      </complexType>
+      <complexType name="RecuperoCreditoPrenotazioneCertificatoMedicoConversioneType">
+        <sequence>
+          <element name="marcaOperativa" type="dtt:MarcaOperativaPrenotazioneType"/>
+          <element name="tipologiaPagamento" type="dtt:TipologiaPagamentoInserimentoType"/>
+          <element name="codicePagamento" type="string"/>
+          <element name="ufficioOperativo" type="dtt:CharDue"/>
+          <element name="codiceOperatore" type="dtt:CharQuattro"/>
+          <element name="motivoRichiesta" type="dtt:MotivoRichiestaConversioneType"/>
+          <element name="cognome" type="dtt:VarCharTrentacinque"/>
+          <element name="protocolloCertificatoMedico" type="string"/>
+          <element minOccurs="0" name="datiResidenza" nillable="true" type="dtt:LuogoResidenzaType"/>
+          <element minOccurs="0" name="cqcPosseduta" nillable="true" type="string"/>
+          <element minOccurs="0" name="patenteEstera" type="dtt:PatenteEsteraType"/>
+          <element minOccurs="0" name="statoEsteroRilascio" type="string"/>
+          <element minOccurs="0" name="dataScadenzaPatDaConvertire" type="date"/>
+          <element name="datiAbilitazione" type="dtt:ElencoCategorieInputType"/>
+          <element minOccurs="0" name="elencoTarghePatenteSpeciale" nillable="true" type="dtt:ElencoTarghePatenteSpecialeType"/>
+        </sequence>
+      </complexType>
+      <simpleType name="MarcaOperativaPrenotazioneType">
+        <restriction base="string">
+          <length value="10"/>
+          <pattern value="([75]|[DA]){2}[A-Za-z][A-Za-z][0-9][0-9][0-9][0-9][0-9][0-9]"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="MotivoRichiestaConversioneType">
+        <restriction base="string">
+          <enumeration value="ESTERA"/>
+          <enumeration value="MILITARE"/>
+          <enumeration value="RICONOSCIMENTO_PATENTE_UE"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="MotivoRichiestaDuplicatoType">
+        <restriction base="string">
+          <enumeration value="DETERIORAMENTO"/>
+          <enumeration value="SMARRIMENTO"/>
+          <enumeration value="RICLASSIFICAZIONE"/>
+          <enumeration value="RINNOVO"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="ElencoMotivoRichiestaType">
+        <restriction base="string">
+          <enumeration value="ESTERA"/>
+          <enumeration value="MILITARE"/>
+          <enumeration value="DETERIORAMENTO"/>
+          <enumeration value="SMARRIMENTO"/>
+          <enumeration value="RICLASSIFICAZIONE"/>
+          <enumeration value="RINNOVO"/>
+          <enumeration value="RICONOSCIMENTO_PATENTE_UE"/>
+          <enumeration value="RINNOVO_PATENTE_CQC"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="StatoPrenotazioneType">
+        <restriction base="string">
+          <enumeration value="APPROVATA"/>
+          <enumeration value="RIVEDERE"/>
+          <enumeration value="INSERITA"/>
+          <enumeration value="RIFIUTATA"/>
+          <enumeration value="RILASCIATA"/>
+          <enumeration value="BLOCCATA DA RICHIESTA"/>
+          <enumeration value="BLOCCATA DA UP"/>
+          <enumeration value="CANCELLATA"/>
+          <enumeration value="PAGATA NON PRENOTABILE"/>
+          <enumeration value="DA PAGARE"/>
+          <enumeration value="ANNULLATO_AG-AU_CON_CREDITO"/>
+          <enumeration value="PAGAMENTO DA RIPETERE"/>
+          <enumeration value="BLOCCATA IRREVERSIBILE"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="PatenteEsteraType">
+        <restriction base="string">
+          <minLength value="1"/>
+          <maxLength value="25"/>
+          <whiteSpace value="collapse"/>
+        </restriction>
+      </simpleType>
+      <complexType name="ElencoAnomalieType">
+        <sequence>
+          <element maxOccurs="unbounded" minOccurs="0" name="anomalia" type="string"/>
+        </sequence>
+      </complexType>
+      <simpleType name="ProtocolloRichiestaPrenotazioneType">
+        <restriction base="string">
+          <length value="10"/>
+          <pattern value="DA[A-Za-z][A-Za-z][0-9][0-9][0-9][0-9][0-9][0-9]"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="TipoCQCRichiestaType">
+        <restriction base="string">
+          <enumeration value="MERCI"/>
+          <enumeration value="PERSONE"/>
+          <enumeration value="MERCI_E_PERSONE"/>
+        </restriction>
+      </simpleType>
+      <complexType name="DatiCorsoRinnovoType">
+        <sequence>
+          <element minOccurs="0" name="provincia" type="string"/>
+          <element minOccurs="0" name="data" type="date"/>
+          <element minOccurs="0" name="autoscuola" type="dtt:CharQuattro"/>
+          <element minOccurs="0" name="tipoCorso" nillable="true" type="dtt:TipoCorsoRinnovoType"/>
+        </sequence>
+      </complexType>
+      <simpleType name="TipoCorsoRinnovoType">
+        <restriction base="string">
+          <enumeration value="BREVE"/>
+          <enumeration value="LUNGO"/>
+          <enumeration value="PERIODICO"/>
+        </restriction>
+      </simpleType>
+      <complexType name="CqcItalianaPosseduta">
+        <sequence>
+          <element minOccurs="0" name="tipoCQCPosseduta" type="dtt:TipoCQCRichiestaType"/>
+          <element minOccurs="0" name="dataScadenzaCqcMerciPosseduta" type="date"/>
+          <element minOccurs="0" name="dataScadenzaCqcPersonePosseduta" type="date"/>
+          <element minOccurs="0" name="dataScadenzaUltimaCqcMerci" type="date"/>
+          <element minOccurs="0" name="dataScadenzaUltimaCqcPersone" type="date"/>
+        </sequence>
+      </complexType>
+      <complexType name="LoginType">
+        <annotation>
+          <documentation>Definisce le credenziali di login: il codice pin
+				utente
+				e la password.</documentation>
+        </annotation>
+        <sequence>
+          <element minOccurs="0" name="codicePin" type="dtt:VarCharOtto"/>
+        </sequence>
+      </complexType>
+      <complexType name="ErroreType">
+        <sequence>
+          <element minOccurs="0" name="codiceErrore" type="string"/>
+          <element minOccurs="0" name="descrizioneErrore" type="string"/>
+        </sequence>
+      </complexType>
+      <complexType name="MessaggioType">
+        <annotation>
+          <documentation>Definisce i messaggi di risposta.</documentation>
+        </annotation>
+        <sequence>
+          <element maxOccurs="unbounded" minOccurs="0" name="codiceMessaggio" type="string"/>
+          <element maxOccurs="unbounded" minOccurs="0" name="descrizioneMessaggio" type="string"/>
+        </sequence>
+      </complexType>
+      <complexType name="ErrorType">
+        <annotation>
+          <documentation>Definisce gli errori.</documentation>
+        </annotation>
+        <sequence>
+          <element maxOccurs="unbounded" minOccurs="0" name="codiceErrore" type="string"/>
+          <element maxOccurs="unbounded" minOccurs="0" name="descrizioneErrore" type="string"/>
+        </sequence>
+      </complexType>
+      <complexType name="LuogoResidenzaType">
+        <sequence>
+          <element name="provinciaResidenza" type="string"/>
+          <element name="comuneResidenza" type="string"/>
+          <element name="toponimoResidenza" type="dtt:VarCharSei"/>
+          <element name="indirizzoResidenza" type="dtt:VarCharTrentaquattro"/>
+          <element name="civicoResidenza" type="dtt:VarCharSei"/>
+          <element name="capResidenza" type="dtt:VarCharCinque"/>
+        </sequence>
+      </complexType>
+      <complexType name="LuogoNascitaType">
+        <choice>
+          <element name="luogoNascitaItaliano" type="dtt:LuogoNascitaItalianoType"/>
+          <element name="luogoNascitaEstero" type="dtt:LuogoNascitaEsteroType"/>
+        </choice>
+      </complexType>
+      <complexType name="LuogoNascitaRicercaType">
+        <choice>
+          <element name="luogoNascitaItaliano" type="dtt:LuogoNascitaItalianoType"/>
+          <element name="luogoNascitaEstero" type="dtt:LuogoNascitaEsteroRicercaType"/>
+        </choice>
+      </complexType>
+      <complexType name="LuogoNascitaItalianoType">
+        <sequence>
+          <element name="provinciaNascita" type="string"/>
+          <element name="comuneNascita" type="string"/>
+        </sequence>
+      </complexType>
+      <complexType name="LuogoNascitaEsteroType">
+        <sequence>
+          <element name="localitaEsteraNascita" type="dtt:VarCharVentidue"/>
+          <element name="statoEsteroNascita" type="string"/>
+        </sequence>
+      </complexType>
+      <complexType name="LuogoNascitaEsteroRicercaType">
+        <sequence>
+          <element name="statoEsteroNascita" type="string"/>
+        </sequence>
+      </complexType>
+      <complexType name="AnagraficaRichiedenteType">
+        <sequence>
+          <element minOccurs="0" name="nome" type="dtt:VarCharTrentacinqueMinLenghtZero"/>
+          <element name="cognome" type="dtt:VarCharTrentacinque"/>
+          <element minOccurs="0" name="tipoAnagraficaSpeciale" type="string"/>
+          <element name="dataNascita" type="date"/>
+          <element minOccurs="0" name="codiceFiscale" type="dtt:CharSedici"/>
+          <element minOccurs="0" name="foto" nillable="true" type="dtt:FileType"/>
+          <element minOccurs="0" name="codiceFotoDigitale" nillable="true" type="dtt:CharSei"/>
+          <element minOccurs="0" name="firma" nillable="true" type="dtt:FileType"/>
+          <element name="sesso" type="dtt:SessoType"/>
+          <element name="luogoNascita" type="dtt:LuogoNascitaType"/>
+        </sequence>
+      </complexType>
+      <complexType name="AnagraficaCompattaType">
+        <sequence>
+          <element minOccurs="0" name="nome" type="dtt:VarCharTrentacinqueMinLenghtZero"/>
+          <element name="cognome" type="dtt:VarCharTrentacinque"/>
+          <element minOccurs="0" name="tipoAnagraficaSpeciale" type="string"/>
+          <element minOccurs="0" name="foto" type="dtt:FileType"/>
+          <element minOccurs="0" name="codiceFotoDigitale" nillable="true" type="dtt:CharSei"/>
+          <element minOccurs="0" name="firma" type="dtt:FileType"/>
+        </sequence>
+      </complexType>
+      <complexType name="DatiAnagraficiRicercaType">
+        <annotation>
+          <documentation>Definisce i dati anagrafici da utilizzare nelle
+				ricerche
+				per anagrafica</documentation>
+        </annotation>
+        <sequence>
+          <element minOccurs="0" name="nome" type="dtt:VarCharTrentacinqueMinLenghtZero"/>
+          <element name="cognome" type="dtt:VarCharTrentacinque"/>
+          <element minOccurs="0" name="tipoAnagraficaSpeciale" type="string"/>
+          <element name="dataNascita" type="date"/>
+          <element name="luogoNascita" type="dtt:LuogoNascitaRicercaType"/>
+        </sequence>
+      </complexType>
+      <complexType name="PatenteItalianaType">
+        <sequence>
+          <element minOccurs="0" name="numeroPatente" nillable="true">
+            <simpleType>
+              <restriction base="string">
+                <minLength value="9"/>
+                <maxLength value="10"/>
+                <whiteSpace value="collapse"/>
+              </restriction>
+            </simpleType>
+          </element>
+        </sequence>
+      </complexType>
+      <simpleType name="MarcaOperativaType">
+        <annotation>
+          <documentation>Definisce in generale il formato di una marca
+				operativa.</documentation>
+        </annotation>
+        <restriction base="string">
+          <length value="10"/>
+          <pattern value="[0-9][0-9][A-Za-z][A-Za-z][A-Za-z_0-9][0-9][0-9][0-9][0-9][0-9]"/>
+        </restriction>
+      </simpleType>
+      <complexType name="TipoAnagraficaSpecialeType">
+        <sequence>
+          <element minOccurs="0" name="tipoAnagraficaSpeciale" type="string"/>
+        </sequence>
+      </complexType>
+      <complexType name="DatiBollettinoInserimentoType">
+        <sequence>
+          <element name="numeroContoCorrente" type="string"/>
+          <element name="codiceControllo" type="string"/>
+          <element name="quartoCampo" type="string"/>
+          <element minOccurs="0" name="timbro" type="dtt:TimbroType"/>
+        </sequence>
+      </complexType>
+      <complexType name="TimbroType">
+        <sequence>
+          <element name="frazionarioA" type="dtt:two_digits_type"/>
+          <element name="frazionarioB" type="dtt:three_digits_type"/>
+          <element name="sezione" type="dtt:two_digits_type"/>
+          <element name="progressivo" type="dtt:four_digits_type"/>
+          <element name="data" type="date"/>
+        </sequence>
+      </complexType>
+      <simpleType name="two_digits_type">
+        <restriction base="string">
+          <pattern value="\d{2}"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="three_digits_type">
+        <restriction base="string">
+          <pattern value="\d{3}"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="four_digits_type">
+        <restriction base="string">
+          <pattern value="\d{4}"/>
+        </restriction>
+      </simpleType>
+      <complexType name="DatiMediciType">
+        <sequence>
+          <element name="dataVisitaMedica" type="date"/>
+          <choice>
+            <element minOccurs="0" name="codiceIscrizioneAlboMedici" type="string"/>
+            <element minOccurs="0" name="codiceEnteSanitario" type="string"/>
+          </choice>
+        </sequence>
+      </complexType>
+      <simpleType name="SiNoType">
+        <annotation>
+          <documentation>Definisce la selezione dei valori S (si) e N (no).</documentation>
+        </annotation>
+        <restriction base="string">
+          <enumeration value="S"/>
+          <enumeration value="N"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="SessoType">
+        <restriction base="string">
+          <enumeration value="F"/>
+          <enumeration value="M"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="FileType">
+        <restriction base="base64Binary"/>
+      </simpleType>
+      <simpleType name="IndCategoriaAType">
+        <restriction base="string">
+          <enumeration value=""/>
+          <enumeration value="1"/>
+          <enumeration value="2"/>
+          <enumeration value="3"/>
+          <enumeration value="4"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="CambioManualeConvEsteraType">
+        <restriction base="string">
+          <enumeration value="B"/>
+          <enumeration value="C"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="CategoriaDisponibileType">
+        <restriction base="string">
+          <enumeration value=""/>
+          <enumeration value="AM = AM"/>
+          <enumeration value="AL = AMS"/>
+          <enumeration value="AS"/>
+          <enumeration value="A1 = A1"/>
+          <enumeration value="A2 = A2"/>
+          <enumeration value="A3 = A3"/>
+          <enumeration value="A4 = A4"/>
+          <enumeration value="B+ = B"/>
+          <enumeration value="B = B"/>
+          <enumeration value="BL = B1S"/>
+          <enumeration value="BE = B + BE"/>
+          <enumeration value="BS"/>
+          <enumeration value="B1 = B1"/>
+          <enumeration value="C = B + C"/>
+          <enumeration value="CE = B + BE + C + CE"/>
+          <enumeration value="CI = B + BE + C + C1E"/>
+          <enumeration value="CS"/>
+          <enumeration value="C1 = B + C1"/>
+          <enumeration value="CL = C1S"/>
+          <enumeration value="D = B + C + D"/>
+          <enumeration value="DE = B + BE + C + CE + D + DE"/>
+          <enumeration value="DI = B + BE + C + CE + D + D1E"/>
+          <enumeration value="DK = B + BE + C + D + DE"/>
+          <enumeration value="DS"/>
+          <enumeration value="DX = BS + DS"/>
+          <enumeration value="DW = B + D"/>
+          <enumeration value="DY = B + BE + D"/>
+          <enumeration value="DZ = B + BE + D + DE"/>
+          <enumeration value="D1 = B + C1 + D1"/>
+          <enumeration value="DL = D1S"/>
+          <enumeration value="D9 = B + D1"/>
+          <enumeration value="HE = B + BE + C1 + C1E"/>
+          <enumeration value="JE = B + BE + D1 +D1E"/>
+          <enumeration value="WE = B + BE + C + CE + D"/>
+          <enumeration value="XE = B + BE + C"/>
+          <enumeration value="YE = B + BE + C + D"/>
+          <enumeration value="ZE = B + BE + C1 + D1 + C1E + D1E"/>
+          <enumeration value="XI = B + BE + C1"/>
+          <enumeration value="YI = B + BE + C + D1"/>
+          <enumeration value="DM = B + BE + D1"/>
+          <enumeration value="WI = B + BE + C + CE + D1"/>
+          <enumeration value="DU = B + C + D1"/>
+          <enumeration value="DM = B + BE + D1"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="CategoriaRichiestaType">
+        <restriction base="string">
+          <enumeration value=""/>
+          <enumeration value="A1"/>
+          <enumeration value="AS"/>
+          <enumeration value="A2"/>
+          <enumeration value="A3"/>
+          <enumeration value="A4"/>
+          <enumeration value="AM"/>
+          <enumeration value="AL"/>
+          <enumeration value="B "/>
+          <enumeration value="BS"/>
+          <enumeration value="B+"/>
+          <enumeration value="B1"/>
+          <enumeration value="BL"/>
+          <enumeration value="BE"/>
+          <enumeration value="C "/>
+          <enumeration value="CS"/>
+          <enumeration value="C1"/>
+          <enumeration value="CL"/>
+          <enumeration value="CE"/>
+          <enumeration value="CI"/>
+          <enumeration value="D "/>
+          <enumeration value="DS"/>
+          <enumeration value="D1"/>
+          <enumeration value="DL"/>
+          <enumeration value="D9"/>
+          <enumeration value="DE"/>
+          <enumeration value="DI"/>
+          <enumeration value="DK"/>
+          <enumeration value="DW"/>
+          <enumeration value="DX"/>
+          <enumeration value="DY"/>
+          <enumeration value="DZ"/>
+          <enumeration value="HE"/>
+          <enumeration value="JE"/>
+          <enumeration value="WE"/>
+          <enumeration value="XE"/>
+          <enumeration value="YE"/>
+          <enumeration value="ZE"/>
+          <enumeration value="XI"/>
+          <enumeration value="YI"/>
+          <enumeration value="DM"/>
+          <enumeration value="WI"/>
+          <enumeration value="DU"/>
+        </restriction>
+      </simpleType>
+      <complexType name="ElencoPrescrizioniTecnicheType">
+        <sequence>
+          <element maxOccurs="8" minOccurs="0" name="PrescrizioniTecniche" type="dtt:PrescrizioniTecnicheType"/>
+        </sequence>
+      </complexType>
+      <complexType name="AnagraficaRichiedenteCQCType">
+        <sequence>
+          <element name="cognome" type="dtt:VarCharTrentacinque"/>
+          <element minOccurs="0" name="nome" type="dtt:VarCharTrentacinqueMinLenghtZero"/>
+          <element minOccurs="0" name="tipoAnagraficaSpeciale" type="string"/>
+          <element name="dataNascita" type="date"/>
+          <element name="sesso" type="dtt:SessoType"/>
+          <element minOccurs="0" name="codiceFiscale" type="dtt:CharSedici"/>
+          <element minOccurs="0" name="foto" type="dtt:FileType"/>
+        </sequence>
+      </complexType>
+      <complexType name="LuogoResidenzaEsteraType">
+        <sequence>
+          <element name="statoEsteroResidenza" type="string"/>
+          <element minOccurs="0" name="localitaEsteraResidenza" nillable="true" type="dtt:VarCharVentidue"/>
+          <element name="toponimoResidenza" type="dtt:VarCharSei"/>
+          <element name="indirizzoResidenza" type="dtt:VarCharTrentaquattro"/>
+          <element name="civicoResidenza" type="dtt:VarCharSei"/>
+        </sequence>
+      </complexType>
+      <complexType name="ElencoAbilitazioniPatenteType">
+        <sequence>
+          <element maxOccurs="8" minOccurs="0" name="AbilitazioniPatente" type="dtt:AbilitazioniPatenteType"/>
+        </sequence>
+      </complexType>
+      <complexType name="PatenteCognomeRicercaType">
+        <sequence>
+          <element name="patente" type="dtt:PatenteItalianaType"/>
+          <element name="cognome" type="dtt:VarCharTrentacinque"/>
+          <element minOccurs="0" name="tipoAnagraficaSpeciale" type="string"/>
+        </sequence>
+      </complexType>
+      <complexType name="PatenteCodiceFiscaleRicercaType">
+        <sequence>
+          <element name="patente" type="dtt:PatenteItalianaType"/>
+          <element name="codiceFiscale" type="dtt:CharSedici"/>
+        </sequence>
+      </complexType>
+      <complexType name="StatoDataInserimentoRicercaType">
+        <sequence>
+          <element name="stato" type="dtt:StatoRichiestaRinnovoType"/>
+          <element name="dataInserimentoDa" type="date"/>
+          <element name="dataInserimentoA" type="date"/>
+        </sequence>
+      </complexType>
+      <complexType name="StatoDataInserimentoRicercaMedicoType">
+        <sequence>
+          <element name="stato" type="dtt:StatoRichiestaRinnovoMedicoType"/>
+          <element name="dataInserimentoDa" type="date"/>
+          <element name="dataInserimentoA" type="date"/>
+        </sequence>
+      </complexType>
+      <complexType name="StatoDataInserimentoRicercaRinnovoType">
+        <sequence>
+          <element name="stato" type="dtt:StatoRichiestaRinnovoFLussoSpezzatoType"/>
+          <element name="dataInserimentoDa" type="date"/>
+          <element name="dataInserimentoA" type="date"/>
+        </sequence>
+      </complexType>
+      <complexType name="ElencoCategorieType">
+        <sequence>
+          <element minOccurs="0" name="categoriaAM" nillable="true" type="dtt:CategoriaType"/>
+          <element minOccurs="0" name="categoriaA1" nillable="true" type="dtt:CategoriaType"/>
+          <element minOccurs="0" name="categoriaA2" nillable="true" type="dtt:CategoriaType"/>
+          <element minOccurs="0" name="categoriaA" nillable="true" type="dtt:CategoriaType"/>
+          <element minOccurs="0" name="categoriaB1" nillable="true" type="dtt:CategoriaType"/>
+          <element minOccurs="0" name="categoriaB" nillable="true" type="dtt:CategoriaBType"/>
+          <element minOccurs="0" name="categoriaC1" nillable="true" type="dtt:CategoriaType"/>
+          <element minOccurs="0" name="categoriaC" nillable="true" type="dtt:CategoriaType"/>
+          <element minOccurs="0" name="categoriaD1" nillable="true" type="dtt:CategoriaType"/>
+          <element minOccurs="0" name="categoriaD" nillable="true" type="dtt:CategoriaType"/>
+          <element minOccurs="0" name="categoriaBE" nillable="true" type="dtt:CategoriaEType"/>
+          <element minOccurs="0" name="categoriaC1E" nillable="true" type="dtt:CategoriaEType"/>
+          <element minOccurs="0" name="categoriaCE" nillable="true" type="dtt:CategoriaEType"/>
+          <element minOccurs="0" name="categoriaD1E" nillable="true" type="dtt:CategoriaEType"/>
+          <element minOccurs="0" name="categoriaDE" nillable="true" type="dtt:CategoriaEType"/>
+        </sequence>
+      </complexType>
+      <complexType name="CategoriaType">
+        <sequence>
+          <element minOccurs="0" name="elencoAnnotazioni" nillable="true" type="dtt:ElencoAnnotazioniType"/>
+          <element minOccurs="0" name="dataAbilitazione" nillable="true" type="date"/>
+          <element name="indicatoreAbilitazione" type="dtt:IndicatoreAbilitazioneType"/>
+          <element minOccurs="0" name="indicatoreAbilitazione51" nillable="true" type="dtt:SiNoType"/>
+        </sequence>
+      </complexType>
+      <complexType name="ElencoAnnotazioniType">
+        <sequence>
+          <element maxOccurs="5" minOccurs="0" name="annotazione" nillable="true" type="dtt:AnnotazioniType"/>
+        </sequence>
+      </complexType>
+      <simpleType name="AnnotazioniType">
+        <restriction base="string">
+          <enumeration value=""/>
+          <enumeration value="05"/>
+          <enumeration value="78"/>
+          <enumeration value="80"/>
+          <enumeration value="81"/>
+          <enumeration value="97"/>
+          <enumeration value="101"/>
+          <enumeration value="102"/>
+          <enumeration value="103"/>
+          <enumeration value="104"/>
+          <enumeration value="105"/>
+          <enumeration value="106"/>
+          <enumeration value="108"/>
+          <enumeration value="109"/>
+          <enumeration value="7901"/>
+          <enumeration value="7902"/>
+          <enumeration value="7903"/>
+          <enumeration value="7904"/>
+          <enumeration value="7905"/>
+          <enumeration value="7906"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="IndicatoreAbilitazioneType">
+        <restriction base="string">
+          <enumeration value="POSSEDUTA"/>
+          <enumeration value="RICHIESTA"/>
+          <enumeration value="DA ELIMINARE"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="IndicatoreAbilitazioneRinnoviType">
+        <restriction base="string">
+          <enumeration value="POSSEDUTA"/>
+          <enumeration value="DA ELIMINARE"/>
+        </restriction>
+      </simpleType>
+      <complexType name="CategoriaEType">
+        <sequence>
+          <element minOccurs="0" name="elencoAnnotazioni" nillable="true" type="dtt:ElencoAnnotazioniEType"/>
+          <element minOccurs="0" name="dataAbilitazione" nillable="true" type="date"/>
+          <element name="indicatoreAbilitazione" type="dtt:IndicatoreAbilitazioneType"/>
+          <element minOccurs="0" name="indicatoreAbilitazione51" nillable="true" type="dtt:SiNoType"/>
+          <element minOccurs="0" name="indicatoreEsameTeoria" nillable="true" type="dtt:SiNoType"/>
+        </sequence>
+      </complexType>
+      <complexType name="ElencoAnnotazioniEType">
+        <sequence>
+          <element maxOccurs="5" minOccurs="0" name="annotazione" nillable="true" type="dtt:AnnotazioniEType"/>
+        </sequence>
+      </complexType>
+      <simpleType name="AnnotazioniEType">
+        <restriction base="string">
+          <enumeration value=""/>
+          <enumeration value="05"/>
+          <enumeration value="78"/>
+          <enumeration value="80"/>
+          <enumeration value="81"/>
+          <enumeration value="97"/>
+          <enumeration value="101"/>
+          <enumeration value="102"/>
+          <enumeration value="103"/>
+          <enumeration value="104"/>
+          <enumeration value="105"/>
+          <enumeration value="106"/>
+          <enumeration value="108"/>
+          <enumeration value="109"/>
+          <enumeration value="7901"/>
+          <enumeration value="7902"/>
+          <enumeration value="7903"/>
+          <enumeration value="7904"/>
+          <enumeration value="7905"/>
+          <enumeration value="7906"/>
+        </restriction>
+      </simpleType>
+      <complexType name="CategoriaBType">
+        <sequence>
+          <element minOccurs="0" name="elencoAnnotazioni" nillable="true" type="dtt:ElencoAnnotazioniBType"/>
+          <element minOccurs="0" name="dataAbilitazione" nillable="true" type="date"/>
+          <element name="indicatoreAbilitazione" type="dtt:IndicatoreAbilitazioneType"/>
+          <element minOccurs="0" name="indicatoreAbilitazione51" nillable="true" type="dtt:SiNoType"/>
+        </sequence>
+      </complexType>
+      <complexType name="ElencoAnnotazioniBType">
+        <sequence>
+          <element maxOccurs="5" minOccurs="0" name="annotazione" nillable="true" type="dtt:AnnotazioniBType"/>
+        </sequence>
+      </complexType>
+      <complexType name="ElencoCategorieInputType">
+        <sequence>
+          <element minOccurs="0" name="categoriaAM" nillable="true" type="dtt:CategoriaInputType"/>
+          <element minOccurs="0" name="categoriaA1" nillable="true" type="dtt:CategoriaInputType"/>
+          <element minOccurs="0" name="categoriaA2" nillable="true" type="dtt:CategoriaInputType"/>
+          <element minOccurs="0" name="categoriaA" nillable="true" type="dtt:CategoriaInputType"/>
+          <element minOccurs="0" name="categoriaB1" nillable="true" type="dtt:CategoriaInputType"/>
+          <element minOccurs="0" name="categoriaB" nillable="true" type="dtt:CategoriaBInputType"/>
+          <element minOccurs="0" name="categoriaC1" nillable="true" type="dtt:CategoriaInputType"/>
+          <element minOccurs="0" name="categoriaC" nillable="true" type="dtt:CategoriaInputType"/>
+          <element minOccurs="0" name="categoriaD1" nillable="true" type="dtt:CategoriaInputType"/>
+          <element minOccurs="0" name="categoriaD" nillable="true" type="dtt:CategoriaInputType"/>
+          <element minOccurs="0" name="categoriaBE" nillable="true" type="dtt:CategoriaEInputType"/>
+          <element minOccurs="0" name="categoriaC1E" nillable="true" type="dtt:CategoriaEInputType"/>
+          <element minOccurs="0" name="categoriaCE" nillable="true" type="dtt:CategoriaEInputType"/>
+          <element minOccurs="0" name="categoriaD1E" nillable="true" type="dtt:CategoriaEInputType"/>
+          <element minOccurs="0" name="categoriaDE" nillable="true" type="dtt:CategoriaEInputType"/>
+        </sequence>
+      </complexType>
+      <complexType name="CategoriaInputType">
+        <sequence>
+          <element minOccurs="0" name="elencoAnnotazioni" nillable="true" type="dtt:ElencoAnnotazioniType"/>
+          <element name="indicatoreAbilitazione" type="dtt:IndicatoreAbilitazioneType"/>
+          <element minOccurs="0" name="indicatoreAbilitazione51" nillable="true" type="dtt:SiNoType"/>
+        </sequence>
+      </complexType>
+      <complexType name="CategoriaBInputType">
+        <sequence>
+          <element minOccurs="0" name="elencoAnnotazioni" nillable="true" type="dtt:ElencoAnnotazioniBType"/>
+          <element name="indicatoreAbilitazione" type="dtt:IndicatoreAbilitazioneType"/>
+          <element minOccurs="0" name="indicatoreAbilitazione51" nillable="true" type="dtt:SiNoType"/>
+        </sequence>
+      </complexType>
+      <complexType name="CategoriaEInputType">
+        <sequence>
+          <element minOccurs="0" name="elencoAnnotazioni" nillable="true" type="dtt:ElencoAnnotazioniEType"/>
+          <element name="indicatoreAbilitazione" type="dtt:IndicatoreAbilitazioneType"/>
+          <element minOccurs="0" name="indicatoreAbilitazione51" nillable="true" type="dtt:SiNoType"/>
+          <element minOccurs="0" name="indicatoreEsameTeoria" nillable="true" type="dtt:SiNoType"/>
+        </sequence>
+      </complexType>
+      <simpleType name="AnnotazioniBType">
+        <restriction base="string">
+          <enumeration value=""/>
+          <enumeration value="05"/>
+          <enumeration value="78"/>
+          <enumeration value="80"/>
+          <enumeration value="81"/>
+          <enumeration value="96"/>
+          <enumeration value="97"/>
+          <enumeration value="101"/>
+          <enumeration value="102"/>
+          <enumeration value="103"/>
+          <enumeration value="104"/>
+          <enumeration value="105"/>
+          <enumeration value="106"/>
+          <enumeration value="108"/>
+          <enumeration value="109"/>
+          <enumeration value="110"/>
+          <enumeration value="111"/>
+          <enumeration value="7901"/>
+          <enumeration value="7902"/>
+          <enumeration value="7903"/>
+          <enumeration value="7904"/>
+          <enumeration value="7905"/>
+          <enumeration value="7906"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="CQCItalianaType">
+        <annotation>
+          <documentation>Definisce in generale il formato di una CQC Italiana.</documentation>
+        </annotation>
+        <restriction base="string">
+          <length value="10"/>
+          <pattern value="[A-Za-z][A-Za-z][Qq][0-9][0-9][0-9][0-9][0-9][0-9][A-Za-z]"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="AbilitazioniPatenteType">
+        <restriction base="string">
+          <enumeration value="C "/>
+          <enumeration value="CE"/>
+          <enumeration value="C1"/>
+          <enumeration value="D "/>
+          <enumeration value="DE"/>
+          <enumeration value="D1"/>
+          <enumeration value="C1E"/>
+          <enumeration value="D1E"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="PrescrizioniTecnicheType">
+        <restriction base="string">
+          <enumeration value=""/>
+          <enumeration value="0000 PRESCRIZIONE TECNICA NON CODIFICATA"/>
+          <enumeration value="0001 PRESCRIZIONE TECNICA NON PIU'IN USO"/>
+          <enumeration value="0100 CORREZIONE DELLA VISTA E/O PROTEZIONE DEGLI OCCHI"/>
+          <enumeration value="0101 OCCHIALI"/>
+          <enumeration value="0102 LENTI A CONTATTO"/>
+          <enumeration value="0103 LENTE PROTETTIVA"/>
+          <enumeration value="0104 LENTE OPACA"/>
+          <enumeration value="0105 OCCLUSORE OCULARE"/>
+          <enumeration value="0106 OCCHIALI O LENTI A CONTATTO"/>
+          <enumeration value="0107 AIUTO OTTICO SPECIFICO"/>
+          <enumeration value="0200 APPARECCHI ACUSTICI/AIUTO ALLA COMUNICAZIONE"/>
+          <enumeration value="0201 PROTESI UDITIVA AD UN ORECCHIO"/>
+          <enumeration value="0202 PROTESI UDITIVA AD ENTRAMBE LE ORECCHIE"/>
+          <enumeration value="0300 PROTESI/ORTOSI AGLI ARTI"/>
+          <enumeration value="0301 PROTESI/ORTOSI AD UN ARTO SUPERIORE"/>
+          <enumeration value="0302 PROTESI/ORTOSI AD UN ARTO INFERIORE"/>
+          <enumeration value="0501 GUIDA IN ORARIO DIURNO"/>
+          <enumeration value="0502 PERCORSO LIMITATO"/>
+          <enumeration value="0503 GUIDA SENZA PASSEGGERI"/>
+          <enumeration value="0504 VELOCITA' DI GUIDA LIMITATA"/>
+          <enumeration value="0505 GUIDA ACCOMPAGNATO DA TITOLARE DI PATENTE"/>
+          <enumeration value="0506 GUIDA SENZA RIMORCHIO"/>
+          <enumeration value="0507 GUIDA NON AUTORIZZATA IN AUTOSTRADA"/>
+          <enumeration value="0508 NIENTE ALCOOL"/>
+          <enumeration value="6100 GUIDA IN ORARIO DIURNO"/>
+          <enumeration value="6200 GUIDA ENTRO UN RAGGIO DI...KM DA RESIDENZA O CITTA'/REGIONE"/>
+          <enumeration value="6300 GUIDA SENZA PASSEGGERI"/>
+          <enumeration value="6400 VELOCITA' DI GUIDA LIMITATA A...KM/H"/>
+          <enumeration value="6500 GUIDA ACCOMPAGNATO DA TITOLARE DI PATENTE ALMENO EQUIVALENTE"/>
+          <enumeration value="6600 GUIDA SENZA RIMORCHIO"/>
+          <enumeration value="6700 GUIDA NON AUTORIZZATA IN AUTOSTRADA"/>
+          <enumeration value="6800 NIENTE ALCOOL"/>
+          <enumeration value="6900 NON UTILIZZARE"/>
+        </restriction>
+      </simpleType>
+      <complexType name="TarghePatenteSpecialeType">
+        <sequence>
+          <element name="tipoVeicolo" type="dtt:TipoVeicoloType"/>
+          <element name="targaVeicolo" type="string"/>
+          <element minOccurs="0" name="nazioneEstera" nillable="true" type="string"/>
+        </sequence>
+      </complexType>
+      <simpleType name="CharDue">
+        <annotation>
+          <documentation>Definisce i vincoli da rispettare per l'inserimento di
+				una stringa di 2 caratteri</documentation>
+        </annotation>
+        <restriction base="string">
+          <length value="2"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="CharQuattro">
+        <annotation>
+          <documentation>Definisce i vincoli da rispettare per l'inserimento di
+				una stringa di 4 caratteri</documentation>
+        </annotation>
+        <restriction base="string">
+          <length value="4"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="CharCinque">
+        <annotation>
+          <documentation>Definisce i vincoli da rispettare per l'inserimento di
+				una stringa di 5 caratteri</documentation>
+        </annotation>
+        <restriction base="string">
+          <length value="5"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="CharSei">
+        <annotation>
+          <documentation>Definisce i vincoli da rispettare per l'inserimento di
+				una stringa di 6 caratteri</documentation>
+        </annotation>
+        <restriction base="string">
+          <length value="6"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="CharOtto">
+        <annotation>
+          <documentation>Definisce i vincoli da rispettare per l'inserimento di
+				una stringa di 8 caratteri</documentation>
+        </annotation>
+        <restriction base="string">
+          <length value="8"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="CharDieci">
+        <annotation>
+          <documentation>Definisce i vincoli da rispettare per l'inserimento di
+				una stringa di 10 caratteri</documentation>
+        </annotation>
+        <restriction base="string">
+          <length value="10"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="CharSedici">
+        <annotation>
+          <documentation>Definisce i vincoli da rispettare per l'inserimento di
+				una stringa di 16 caratteri</documentation>
+        </annotation>
+        <restriction base="string">
+          <length value="16"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="CharDiciassette">
+        <annotation>
+          <documentation>Definisce i vincoli da rispettare per l'inserimento di
+				una stringa di 17 caratteri</documentation>
+        </annotation>
+        <restriction base="string">
+          <length value="17"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="CharQuattordici">
+        <annotation>
+          <documentation>Definisce i vincoli da rispettare per l'inserimento di
+				una stringa di 14 caratteri</documentation>
+        </annotation>
+        <restriction base="string">
+          <length value="14"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="VarCharOtto">
+        <restriction base="string">
+          <maxLength value="10"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="VarCharDieci">
+        <restriction base="string">
+          <maxLength value="10"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="VarCharDodici">
+        <restriction base="string">
+          <minLength value="1"/>
+          <maxLength value="12"/>
+          <whiteSpace value="collapse"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="VarCharVentidue">
+        <restriction base="string">
+          <minLength value="1"/>
+          <maxLength value="22"/>
+          <whiteSpace value="collapse"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="VarCharPatente">
+        <restriction base="string">
+          <minLength value="9"/>
+          <maxLength value="10"/>
+          <whiteSpace value="collapse"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="VarCharTrentaquattro">
+        <restriction base="string">
+          <minLength value="1"/>
+          <maxLength value="34"/>
+          <whiteSpace value="collapse"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="VarCharTrentacinque">
+        <restriction base="string">
+          <minLength value="1"/>
+          <maxLength value="35"/>
+          <whiteSpace value="collapse"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="VarCharTrentacinqueMinLenghtZero">
+        <restriction base="string">
+          <minLength value="0"/>
+          <maxLength value="35"/>
+          <whiteSpace value="collapse"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="VarCharTrenta">
+        <restriction base="string">
+          <minLength value="1"/>
+          <maxLength value="30"/>
+          <whiteSpace value="collapse"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="VarCharTre">
+        <restriction base="string">
+          <minLength value="1"/>
+          <maxLength value="3"/>
+          <whiteSpace value="collapse"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="VarCharQuattro">
+        <restriction base="string">
+          <minLength value="1"/>
+          <maxLength value="4"/>
+          <whiteSpace value="collapse"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="VarCharCinque">
+        <restriction base="string">
+          <minLength value="1"/>
+          <maxLength value="5"/>
+          <whiteSpace value="collapse"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="VarCharSei">
+        <restriction base="string">
+          <minLength value="1"/>
+          <maxLength value="6"/>
+          <whiteSpace value="collapse"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="TipologiaPagamentoType">
+        <restriction base="string">
+          <enumeration value="BOLLETTINO"/>
+          <enumeration value="CARRELLO"/>
+          <enumeration value="DECURTAZIONE CREDITO"/>
+          <enumeration value="NESSUN PAGAMENTO"/>
+          <enumeration value="PAGOPA"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="TipologiaPagamentoInserimentoType">
+        <restriction base="string">
+          <enumeration value="BOLLETTINO"/>
+          <enumeration value="CARRELLO"/>
+          <enumeration value="DECURTAZIONE CREDITO"/>
+          <enumeration value="PAGOPA"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="StatoPrenotazioneCommonType">
+        <restriction base="string">
+          <enumeration value="APPROVATA"/>
+          <enumeration value="RIVEDERE"/>
+          <enumeration value="INSERITA"/>
+          <enumeration value="RIFIUTATA"/>
+          <enumeration value="RILASCIATA"/>
+          <enumeration value="BLOCCATA DA RICHIESTA"/>
+          <enumeration value="BLOCCATA DA UP"/>
+          <enumeration value="CANCELLATA"/>
+          <enumeration value="PAGATA NON PRENOTABILE"/>
+          <enumeration value="DA PAGARE"/>
+          <enumeration value="PAGAMENTO DA RIPETERE"/>
+          <enumeration value="BLOCCATA IRREVERSIBILE"/>
+          <enumeration value="ANNULLATA AG-AU CON CREDITO"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="StatoRichiestaRinnovoType">
+        <restriction base="string">
+          <enumeration value="PRIMA FASE RINNOVO COMPLETATA"/>
+          <enumeration value="ATTIVO"/>
+          <enumeration value="ANNULLATO AG-AU CON CREDITO"/>
+          <enumeration value="NON RINNOVABILE"/>
+          <enumeration value="PAGAMENTO DA RIPETERE"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="MotivoRichiestaType">
+        <restriction base="string">
+          <enumeration value="RINNOVO"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="SiType">
+        <restriction base="string">
+          <enumeration value="S"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="TipoAccertamentoType">
+        <restriction base="string">
+          <enumeration value="MEDICO"/>
+          <enumeration value="CML"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="VarCharSessanta">
+        <restriction base="string">
+          <minLength value="1"/>
+          <maxLength value="60"/>
+          <whiteSpace value="collapse"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="StatoRichiestaRinnovoMedicoType">
+        <restriction base="string">
+          <enumeration value="ATTIVO"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="StatoRichiestaRinnovoFLussoSpezzatoType">
+        <restriction base="string">
+          <enumeration value="PRIMA FASE RINNOVO COMPLETATA"/>
+          <enumeration value="ATTIVO"/>
+          <enumeration value="ANNULLATO DA MEDICO CON CREDITO"/>
+          <enumeration value="NON RINNOVABILE"/>
+          <enumeration value="PAGAMENTO DA RIPETERE"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="ElencoMotivoRichiestaSaldoCreditiType">
+        <restriction base="string">
+          <enumeration value="CONVERSIONE ESTERA UE"/>
+          <enumeration value="CONVERSIONE ESTERA NON UE"/>
+          <enumeration value="CONVERSIONE MILITARE"/>
+          <enumeration value="DETERIORAMENTO"/>
+          <enumeration value="RICLASSIFICAZIONE"/>
+          <enumeration value="DUPLICATO PATENTE PER RITIRO ESTERO"/>
+          <enumeration value="RICONOSCIMENTO_PATENTE_UE"/>
+          <enumeration value="RINNOVO DOCUMENTO"/>
+          <enumeration value="SMARRIMENTO"/>
+          <enumeration value="RICHIESTA PER ESAME"/>
+          <enumeration value="DETERIORAMENTO CQC"/>
+          <enumeration value="EMISSIONE CQC PER TITOLO"/>
+          <enumeration value="ESAME CQC CON ATT PROVINCIALE"/>
+          <enumeration value="ESAMI CQC"/>
+          <enumeration value="RINNOVO DOCUMENTO CQC"/>
+          <enumeration value="ESAME GUIDA PATENTE"/>
+          <enumeration value="BOLLO"/>
+        </restriction>
+      </simpleType>
+      <complexType name="AnagraficaEsercitazioniGuidaType">
+        <sequence>
+          <element minOccurs="0" name="nome" type="dtt:VarCharTrentacinqueMinLenghtZero"/>
+          <element name="cognome" type="dtt:VarCharTrentacinque"/>
+          <element minOccurs="0" name="tipoAnagraficaSpeciale" type="string"/>
+          <element name="dataNascita" type="date"/>
+          <element name="sesso" type="dtt:SessoType"/>
+          <element minOccurs="0" name="codiceFiscale" type="dtt:CharSedici"/>
+          <element name="luogoNascita" type="dtt:LuogoNascitaType"/>
+        </sequence>
+      </complexType>
+      <complexType name="ElencoEsercitazioniGuidaType">
+        <sequence>
+          <element maxOccurs="12" minOccurs="0" name="Esercitazioni" type="dtt:EsercitazioniType"/>
+        </sequence>
+      </complexType>
+      <complexType name="EsercitazioniType">
+        <sequence>
+          <element name="tipoEsercitazione" type="dtt:TipoEsercitazioneType"/>
+          <element name="progressivoOra" type="dtt:TipoOraType"/>
+          <element name="codUffAutoscuola" type="string"/>
+          <element name="codAutoscuolaAgenzia" type="string"/>
+          <element name="targaVeicolo" type="dtt:VarCharOttoByte"/>
+          <element name="dataEsercitazione" type="date"/>
+          <element name="oraInizioEsercitazione" type="dtt:CharCinque"/>
+          <element name="durataEsercitazione" type="dtt:TipoDurataEsercitazioneType"/>
+          <element name="nomeIstruttore" type="string"/>
+          <element name="cognomeIstruttore" type="string"/>
+        </sequence>
+      </complexType>
+      <complexType name="ElencoEsercitazioniGuidaCancellazioneType">
+        <sequence>
+          <element maxOccurs="12" minOccurs="0" name="EsercitazioniCancellazione" type="dtt:EsercitazioniCancellazioneType"/>
+        </sequence>
+      </complexType>
+      <complexType name="EsercitazioniCancellazioneType">
+        <sequence>
+          <element name="tipoEsercitazione" type="dtt:TipoEsercitazioneType"/>
+          <element name="progressivoOra" type="dtt:TipoOraType"/>
+        </sequence>
+      </complexType>
+      <complexType name="ElencoTarghePatenteSpecialeType">
+        <sequence>
+          <element maxOccurs="3" minOccurs="0" name="TarghePatenteSpeciale" type="dtt:TarghePatenteSpecialeType"/>
+        </sequence>
+      </complexType>
+      <complexType name="ElencoCategorieRinnoviType">
+        <sequence>
+          <element minOccurs="0" name="categoriaAM" nillable="true" type="dtt:CategoriaRinnoviAType"/>
+          <element minOccurs="0" name="categoriaA1" nillable="true" type="dtt:CategoriaRinnoviAType"/>
+          <element minOccurs="0" name="categoriaA2" nillable="true" type="dtt:CategoriaRinnoviAType"/>
+          <element minOccurs="0" name="categoriaA" nillable="true" type="dtt:CategoriaRinnoviAType"/>
+          <element minOccurs="0" name="categoriaB1" nillable="true" type="dtt:CategoriaRinnoviType"/>
+          <element minOccurs="0" name="categoriaB" nillable="true" type="dtt:CategoriaRinnoviType"/>
+          <element minOccurs="0" name="categoriaC1" nillable="true" type="dtt:CategoriaRinnoviType"/>
+          <element minOccurs="0" name="categoriaC" nillable="true" type="dtt:CategoriaRinnoviType"/>
+          <element minOccurs="0" name="categoriaD1" nillable="true" type="dtt:CategoriaRinnoviType"/>
+          <element minOccurs="0" name="categoriaD" nillable="true" type="dtt:CategoriaRinnoviType"/>
+          <element minOccurs="0" name="categoriaBE" nillable="true" type="dtt:CategoriaERinnoviType"/>
+          <element minOccurs="0" name="categoriaC1E" nillable="true" type="dtt:CategoriaERinnoviType"/>
+          <element minOccurs="0" name="categoriaCE" nillable="true" type="dtt:CategoriaERinnoviType"/>
+          <element minOccurs="0" name="categoriaD1E" nillable="true" type="dtt:CategoriaERinnoviType"/>
+          <element minOccurs="0" name="categoriaDE" nillable="true" type="dtt:CategoriaERinnoviType"/>
+        </sequence>
+      </complexType>
+      <complexType name="CategoriaRinnoviType">
+        <sequence>
+          <element name="indicatoreAbilitazione" type="dtt:IndicatoreAbilitazioneRinnoviType"/>
+          <element minOccurs="0" name="elencoDispositivi" nillable="true" type="dtt:ElencoDispositiviType"/>
+          <element minOccurs="0" name="indicatoreAbilitazione51" nillable="true" type="dtt:SiNoType"/>
+        </sequence>
+      </complexType>
+      <complexType name="CategoriaERinnoviType">
+        <sequence>
+          <element name="indicatoreAbilitazione" type="dtt:IndicatoreAbilitazioneRinnoviType"/>
+          <element minOccurs="0" name="elencoDispositivi" nillable="true" type="dtt:ElencoDispositiviType"/>
+        </sequence>
+      </complexType>
+      <complexType name="ElencoDispositiviType">
+        <sequence>
+          <element maxOccurs="5" minOccurs="0" name="dispositivo" nillable="true" type="dtt:DispositiviType"/>
+        </sequence>
+      </complexType>
+      <simpleType name="DispositiviType">
+        <restriction base="string">
+          <enumeration value=""/>
+          <enumeration value="101"/>
+          <enumeration value="102"/>
+          <enumeration value="103"/>
+          <enumeration value="104"/>
+          <enumeration value="105"/>
+          <enumeration value="106"/>
+          <enumeration value="108"/>
+          <enumeration value="109"/>
+        </restriction>
+      </simpleType>
+      <complexType name="CategoriaRinnoviAType">
+        <sequence>
+          <element name="indicatoreAbilitazione" type="dtt:IndicatoreAbilitazioneRinnoviType"/>
+          <element minOccurs="0" name="elencoDispositivi" nillable="true" type="dtt:ElencoDispositiviAType"/>
+          <element minOccurs="0" name="indicatoreAbilitazione51" nillable="true" type="dtt:SiNoType"/>
+        </sequence>
+      </complexType>
+      <complexType name="ElencoDispositiviAType">
+        <sequence>
+          <element maxOccurs="5" minOccurs="0" name="dispositivo" nillable="true" type="dtt:DispositiviAType"/>
+        </sequence>
+      </complexType>
+      <simpleType name="DispositiviAType">
+        <restriction base="string">
+          <enumeration value=""/>
+          <enumeration value="101"/>
+          <enumeration value="102"/>
+          <enumeration value="103"/>
+          <enumeration value="104"/>
+          <enumeration value="105"/>
+          <enumeration value="106"/>
+          <enumeration value="108"/>
+          <enumeration value="109"/>
+          <enumeration value="7901"/>
+          <enumeration value="7902"/>
+          <enumeration value="7903"/>
+          <enumeration value="7904"/>
+          <enumeration value="7905"/>
+          <enumeration value="7906"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="TipoDocumentoRiconoscimentoType">
+        <restriction base="string">
+          <enumeration value=""/>
+          <enumeration value="CARTA_DI_IDENTITA'"/>
+          <enumeration value="PASSAPORTO"/>
+          <enumeration value="PATENTE_DI_GUIDA"/>
+          <enumeration value="MODELLI_AT/BT"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="NomeDocumentoType">
+        <restriction base="string">
+          <enumeration value="RELAZIONE"/>
+          <enumeration value="RICEVUTA"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="TipoEsercitazioneType">
+        <restriction base="string">
+          <enumeration value="A"/>
+          <enumeration value="B"/>
+          <enumeration value="C"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="TipoOraType">
+        <restriction base="string">
+          <enumeration value="1"/>
+          <enumeration value="2"/>
+          <enumeration value="3"/>
+          <enumeration value="4"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="VarCharOttoByte">
+        <restriction base="string">
+          <minLength value="7"/>
+          <maxLength value="8"/>
+          <whiteSpace value="collapse"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="TipoVeicoloType">
+        <restriction base="string">
+          <enumeration value="A"/>
+          <enumeration value="M"/>
+          <enumeration value="C"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="TipoDurataEsercitazioneType">
+        <restriction base="string">
+          <enumeration value="30"/>
+          <enumeration value="60"/>
+          <enumeration value="90"/>
+          <enumeration value="120"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="Decimal3-2">
+        <restriction base="decimal">
+          <minExclusive value="0"/>
+          <maxInclusive value="999"/>
+          <fractionDigits value="2"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="VarCharOttanta">
+        <restriction base="string">
+          <minLength value="1"/>
+          <maxLength value="80"/>
+          <whiteSpace value="collapse"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="CodiceCIAType">
+        <restriction base="string">
+          <length value="4"/>
+          <pattern value="[X][0-9][0-9][0-9]"/>
+        </restriction>
+      </simpleType>
+      <simpleType name="TipoPagamentoRichiestaCertificatoMedicoType">
+        <restriction base="string">
+          <enumeration value="BOLLETTINO"/>
+          <enumeration value="DECURTAZIONE"/>
+          <enumeration value="PAGOPA"/>
+        </restriction>
+      </simpleType>
+      <complexType name="LuogoRecapitoType">
+        <sequence>
+          <element name="provincia" type="string"/>
+          <element name="comune" type="string"/>
+          <element name="toponimo" type="dtt:VarCharSei"/>
+          <element name="indirizzo" type="dtt:VarCharSessanta"/>
+          <element name="civico" type="dtt:VarCharSei"/>
+          <element name="cap" type="dtt:VarCharCinque"/>
+        </sequence>
+      </complexType>
+      <complexType name="AbilitazioneVisitaMedicaType">
+        <sequence>
+          <element name="categoria" type="dtt:CategoriaVisitaMedicaType"/>
+          <element minOccurs="0" name="elencoAnnotazioni" nillable="true" type="dtt:ElencoAnnotazioniBCertificatoType"/>
+          <element minOccurs="0" name="abilDaEliminareAM" type="dtt:SiNoType"/>
+          <element minOccurs="0" name="abilDaEliminareA1-A2-A" type="dtt:SiNoType"/>
+        </sequence>
+      </complexType>
+      <simpleType name="CategoriaVisitaMedicaType">
+        <restriction base="string">
+          <enumeration value="AM"/>
+          <enumeration value="A1"/>
+          <enumeration value="A2"/>
+          <enumeration value="A"/>
+          <enumeration value="B1"/>
+          <enumeration value="B"/>
+          <enumeration value="C1"/>
+          <enumeration value="C"/>
+          <enumeration value="D1"/>
+          <enumeration value="D"/>
+          <enumeration value="BE"/>
+          <enumeration value="C1E"/>
+          <enumeration value="CE"/>
+          <enumeration value="D1E"/>
+          <enumeration value="DE"/>
+        </restriction>
+      </simpleType>
+      <complexType name="ElencoAnnotazioniBCertificatoType">
+        <sequence>
+          <element maxOccurs="5" minOccurs="0" name="annotazione" nillable="true" type="dtt:AnnotazioniBCertificatoType"/>
+        </sequence>
+      </complexType>
+      <simpleType name="AnnotazioniBCertificatoType">
+        <restriction base="string">
+          <enumeration value=""/>
+          <enumeration value="05"/>
+          <enumeration value="78"/>
+          <enumeration value="80"/>
+          <enumeration value="81"/>
+          <enumeration value="96"/>
+          <enumeration value="97"/>
+          <enumeration value="101"/>
+          <enumeration value="102"/>
+          <enumeration value="103"/>
+          <enumeration value="104"/>
+          <enumeration value="105"/>
+          <enumeration value="106"/>
+          <enumeration value="108"/>
+          <enumeration value="109"/>
+          <enumeration value="110"/>
+          <enumeration value="111"/>
+          <enumeration value="7901"/>
+          <enumeration value="7902"/>
+          <enumeration value="7903"/>
+          <enumeration value="7904"/>
+          <enumeration value="7905"/>
+          <enumeration value="7906"/>
+        </restriction>
+      </simpleType>
+      <complexType name="AbbinamentoManualeType">
+        <sequence>
+          <choice>
+            <element name="estremoPagamentoRichiesta" type="dtt:CharQuattordici"/>
+            <element name="codiceIuvRichiesta" type="dtt:CharDiciassette"/>
+          </choice>
+        </sequence>
+      </complexType>
+      <simpleType name="TipoPagamentoMediciType">
+        <restriction base="string">
+          <enumeration value="BOLLETTINO"/>
+          <enumeration value="PAGOPA"/>
+        </restriction>
+      </simpleType>
+    </schema>
+  </wsdl:types>
+  <wsdl:message name="inserimentoPrenotazioneDuplicatoResponse">
+    <wsdl:part element="tns:inserimentoPrenotazioneDuplicatoResponse" name="inserimentoPrenotazioneDuplicatoResponse"/>
+  </wsdl:message>
+  <wsdl:message name="inserimentoPrenotazioneDuplicatoRequest">
+    <wsdl:part element="tns:inserimentoPrenotazioneDuplicatoRequest" name="inserimentoPrenotazioneDuplicatoRequest"/>
+  </wsdl:message>
+  <wsdl:portType name="inserimentoPrenotazioneDuplicato">
+    <wsdl:operation name="inserimentoPrenotazioneDuplicato">
+      <wsdl:input message="tns:inserimentoPrenotazioneDuplicatoRequest" name="inserimentoPrenotazioneDuplicatoRequest"/>
+      <wsdl:output message="tns:inserimentoPrenotazioneDuplicatoResponse" name="inserimentoPrenotazioneDuplicatoResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="inserimentoPrenotazioneDuplicatoSoap11" type="tns:inserimentoPrenotazioneDuplicato">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="inserimentoPrenotazioneDuplicato">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="inserimentoPrenotazioneDuplicatoRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="inserimentoPrenotazioneDuplicatoResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="inserimentoPrenotazioneDuplicatoService">
+    <wsdl:port binding="tns:inserimentoPrenotazioneDuplicatoSoap11" name="inserimentoPrenotazioneDuplicatoSoap11">
+      <soap:address location="http://sviluppo.apps.dtt:8080/PrenotaPatente-ws/services/inserimentoPrenotazioneDuplicato/"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
