@@ -3230,7 +3230,9 @@ export function AutoscuoleStudentsPage({
                     description={
                       register.weeklyBookingLimitExempt
                         ? "Può prenotare oltre il limite"
-                        : "Conta nel limite di guide a settimana"
+                        : countUnit === "minutes"
+                          ? "Conta nel limite di ore a settimana"
+                          : "Conta nel limite di guide a settimana"
                     }
                     checked={Boolean(register.weeklyBookingLimitExempt)}
                     busy={exemptSaving}
