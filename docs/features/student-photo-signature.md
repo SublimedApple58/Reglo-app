@@ -36,6 +36,7 @@
 - La firma NON viene inviata come immagine dal telefono: arrivano i tratti vettoriali e il server li rasterizza 1:1 (nessun modulo nativo mobile per lo screenshot del canvas).
 - La variante portale è generata **on-the-fly a ogni download** (nessuna cache R2): specs ritoccabili senza rigenerare nulla.
 - Il loop qualità JPEG sceglie la qualità più alta sotto `targetMaxKb`; se nemmeno alla qualità minima si sta sotto `limits.maxKb` (ufficiale) lancia un errore invece di dare un file che il Portale scarterebbe (in pratica non succede: la firma pesa pochi KB).
+- **Due modalità (REG-961)**: la route di download sceglie `official` solo se l'autoscuola ha il **modulo Gestionale** acceso ([gestionale-module.md](gestionale-module.md)); per tutte le altre `legacy`, cioè il file esattamente come prima di REG-843 (72 dpi, obiettivo firma 35 KB = `legacyTargetMaxKb`, nessun errore). I pixel sono identici nelle due modalità. Quanto segue vale per `official`.
 - Il JPEG dichiara **200 dpi** (prima usciva a 72 dpi, cioè una firma «larga 83 mm» per chi legge i DPI). Per scrivere i DPI senza copiare l'EXIF dell'originale (GPS, telefono) la pipeline passa da un PNG senza metadati.
 
 ## Foto negli avatar OVUNQUE (estensione 2026-08-04)

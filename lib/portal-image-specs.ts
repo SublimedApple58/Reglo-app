@@ -22,6 +22,12 @@ export type PortalImageSpec = {
   format: 'jpeg';
   /** Peso a cui puntiamo: si cerca la qualità più alta sotto questa soglia */
   targetMaxKb: number;
+  /**
+   * Obiettivo di peso della modalità «legacy» (modulo Gestionale spento,
+   * REG-961): il valore di prima di REG-843, per non cambiare i file che le
+   * autoscuole scaricano oggi.
+   */
+  legacyTargetMaxKb: number;
   /** Limiti ufficiali dell'Appendice B, usati da `checkPortalImage` */
   limits: PortalImageLimits;
 };
@@ -42,6 +48,7 @@ export const PORTAL_PHOTO_SPEC: PortalImageSpec = {
   dpi: 200,
   format: 'jpeg',
   targetMaxKb: 27,
+  legacyTargetMaxKb: 27,
   limits: {
     maxKb: 35,
     minDpi: 200,
@@ -59,6 +66,7 @@ export const PORTAL_SIGNATURE_SPEC: PortalImageSpec = {
   // Margine sotto il massimo ufficiale di 20 KB (in pratica la firma pesa
   // pochi KB: 236×47 px).
   targetMaxKb: 18,
+  legacyTargetMaxKb: 35,
   limits: {
     maxKb: 20,
     minDpi: 200,

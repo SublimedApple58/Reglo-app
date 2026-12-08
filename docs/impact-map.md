@@ -223,6 +223,12 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **Mobile**: endpoint `api/mobile/profile/photo|signature` + campi `photoUrl`/`signatureUrl` in `/api/mobile/me` (tipi in `reglo-mobile/src/types/regloApi.ts`)
 - → **Specs portale**: costanti SOLO in `lib/portal-image-specs.ts` (limiti ufficiali Appendice B MIT, REG-843; li useranno anche i controlli d'invio Motorizzazione, plans/gestionale/003 §5.3)
 
+### Modulo «Reglo Gestionale» (REG-961)
+- → **Backoffice** (`BackofficeCompaniesPage` drawer): card «Reglo Gestionale», unico posto dove si accende
+- → **Foto e firma allievo**: variante Portale `official` (limiti ufficiali, 200 dpi) solo col modulo acceso, `legacy` (file di prima) per tutte le altre
+- → **Elenco comuni** (`/api/geo/*`): 403 a modulo spento
+- ← **Tutte le Fasi del gestionale** (fascicolo, cassa, Motorizzazione): ogni route/action/job parte da `requireGestionaleAccess()` / `isGestionaleEnabled()`
+
 ### Motorizzazione (REG-878, solo specifiche)
 - → **Foto e firma allievo**: i limiti dell'Appendice B stanno in `lib/portal-image-specs.ts`; i WSDL in `lib/integrations/motorizzazione/specs/` non hanno ancora codice che li usa
 - ← **Fase 1 gestionale** (`AutoscuolaCase`, anagrafica strutturata): i dati da mandare al Ministero (003 §2.3)
@@ -232,6 +238,7 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - ← **Controlli del fascicolo** (REG-852): coerenza del codice fiscale col luogo di nascita; stati esteri cessati = avviso
 - ← **Motorizzazione** (003 §5.3): comune e provincia dei dati inviati; formato atteso dal Ministero ancora da chiedere al CED
 - Dati statici generati da `scripts/geo/build-italian-places.mjs`: nessuna tabella nel DB
+- ← **Modulo Gestionale** (REG-961): le route rispondono solo col modulo acceso
 
 ### Pagina investor (link pubblico)
 - ← **Backoffice KPI**: stesso `computeKpis`; la proiezione verso l'esterno è in `lib/investor/investor-shape.ts` ed è **testata** perché non lasci passare nomi di autoscuole o metriche operative. Un KPI nuovo nel backoffice NON compare qui finché non lo si aggiunge a mano

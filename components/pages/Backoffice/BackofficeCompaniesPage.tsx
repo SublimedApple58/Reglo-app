@@ -72,6 +72,7 @@ import {
 } from "@/components/pages/Backoffice/BackofficeResolveTeoriaDeactivationDialog";
 import { BackofficeCompanyDocumentsDialog } from "@/components/pages/Backoffice/BackofficeCompanyDocumentsDialog";
 import { BackofficeCompanyPlanDialog } from "@/components/pages/Backoffice/BackofficeCompanyPlanDialog";
+import { BackofficeGestionaleCard } from "@/components/pages/Backoffice/BackofficeGestionaleCard";
 import {
   DEFAULT_SERVICE_LIMITS,
   affiliateConsorzioId,
@@ -185,6 +186,7 @@ function AutoscuolaDrawerContent({
   const signupStartPhase = resolveSignupStartPhase(limits as Record<string, unknown>);
   const aulaEnabled = Boolean(limits.aulaEnabled);
   const roadEnabled = limits.roadEnabled === true;
+  const gestionaleEnabled = limits.gestionaleEnabled === true;
   const secretaryOnly = Boolean(limits.secretaryOnly);
   const isConsortiumMode = limits.accountKind === "consorzio";
 
@@ -835,6 +837,12 @@ function AutoscuolaDrawerContent({
           />
         </label>
       </section>
+
+      {/* ── Reglo Gestionale (REG-961): fascicolo, cassa, Motorizzazione. Nasce spento ── */}
+      <BackofficeGestionaleCard
+        enabled={gestionaleEnabled}
+        onChange={(next) => setLimits((prev) => ({ ...prev, gestionaleEnabled: next }))}
+      />
 
       {/* ── Quiz Teoria — Gestione licenze (visibile solo se TEORIA è attiva) ── */}
       {teoriaEnabled && (

@@ -2,7 +2,7 @@
 
 Integrazione con i web service del CED della Motorizzazione per la pratica d'esame, il foglio rosa e le esercitazioni di guida. Progetto: `~/Developer/reglo/plans/gestionale/003-integrazione-motorizzazione-progetto.md` (fuori dal repo). Task su Linear nel progetto «Reglo gestionale» (Fase 3).
 
-**Stato (8/12/2026):** ci sono solo le specifiche ufficiali (REG-878). Nessun codice dell'app chiama ancora il Ministero. La documentazione completa della feature è il task REG-933.
+**Stato (8/12/2026):** ci sono solo le specifiche ufficiali (REG-878). Tutta l'integrazione starà sotto il modulo «Gestionale» (REG-961, [gestionale-module.md](gestionale-module.md)): ogni route, action e job partirà da `requireGestionaleAccess()` / `isGestionaleEnabled()`. Nessun codice dell'app chiama ancora il Ministero. La documentazione completa della feature è il task REG-933.
 
 ## File
 

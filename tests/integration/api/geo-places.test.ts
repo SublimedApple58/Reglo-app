@@ -1,20 +1,22 @@
 /**
  * REG-879: route di ricerca nell'elenco ufficiale di comuni, province e stati
- * esteri. Solo membri dell'autoscuola (anche allievi, da app).
+ * esteri. Solo membri dell'autoscuola (anche allievi, da app) e solo a modulo
+ * Gestionale acceso (REG-961).
  */
 jest.mock("@/lib/service-access", () => ({
-  requireServiceAccess: jest.fn(async () => ({ membership: { companyId: "c1", userId: "u1" } })),
+  GESTIONALE_NOT_ACTIVE: "GESTIONALE_NOT_ACTIVE",
+  requireGestionaleAccess: jest.fn(async () => ({ membership: { companyId: "c1", userId: "u1" } })),
 }));
 
 import { GET as getComuni } from "@/app/api/geo/comuni/route";
 import { GET as getProvince } from "@/app/api/geo/province/route";
 import { GET as getStati } from "@/app/api/geo/stati-esteri/route";
-import { requireServiceAccess } from "@/lib/service-access";
+import { requireGestionaleAccess } from "@/lib/service-access";
 
 const url = (path: string) => new Request(`https://reglo.test/api/geo/${path}`);
 
 beforeEach(() => {
-  jest.mocked(requireServiceAccess).mockClear();
+  jest.mocked(requireGestionaleAccess).mockClear();
 });
 
 describe("GET /api/geo/comuni", () => {
@@ -45,8 +47,20 @@ describe("GET /api/geo/comuni", () => {
   });
 
   it("senza accesso all'autoscuola risponde 401", async () => {
-    jest.mocked(requireServiceAccess).mockRejectedValueOnce(new Error("UNAUTHORIZED"));
+    jest.mocked(requireGestionaleAccess).mockRejectedValueOnce(new Error("UNAUTHORIZED"));
     expect((await getComuni(url("comuni?q=roma&uso=residenza"))).status).toBe(401);
+  });
+
+  it("a modulo Gestionale spento risponde 403 su tutte le route", async () => {
+    jest.mocked(requireGestionaleAccess).mockRejectedValue(new Error("GESTIONALE_NOT_ACTIVE"));
+    try {
+      expect((await getComuni(url("comuni?q=roma&uso=residenza"))).status).toBe(403);
+      expect((await getStati(url("stati-esteri?q=albania&uso=nascita"))).status).toBe(403);
+      expect((await getProvince()).status).toBe(403);
+    } finally {
+      jest.mocked(requireGestionaleAccess).mockReset();
+      jest.mocked(requireGestionaleAccess).mockResolvedValue({ membership: { companyId: "c1", userId: "u1" } } as never);
+    }
   });
 });
 
