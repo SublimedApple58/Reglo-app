@@ -597,6 +597,37 @@ autoscuole-reminders.ts → communications.ts →
 - ← **App allievo, «Il tuo fascicolo» (REG-862/877)**: `GET /api/autoscuole/me/fascicolo` → `buildAppDossier`; quando REG-845 e seguenti aggiungono anagrafica, documenti, genitore e contratto, vanno letti anche in questa route
 - ← **Lettura documenti (REG-850)**: riusa `parseTaxCode`, `compareTaxCode`, `checkBirthPlace` e `CHECK_MESSAGES` (codici `mrz_*`, `tax_code_not_read`, `tax_code_differs_from_known`, `document_kind_mismatch`)
 
+### Certificato medico (REG-851)
+- → **Pratica (REG-847)**: scrive `AutoscuolaCase.medical*` della pratica aperta; REG-962 scrive `medicalHistoryVerifiedAt/ById` (solo la segreteria, contenuto mai salvato)
+- → **Controlli (REG-852)**: voce `medical_certificate` (`MEDICAL_VISIT_VALIDITY_MONTHS`, `addMonths`)
+- → **Documenti (REG-846/849)**: la foto della ricevuta è il documento `medical_receipt`
+- ← **App (REG-857)**, **scheda Fascicolo web (REG-865)**, **solleciti scadenze (REG-870)** (`medicalExpiresAt`)
+- ← **Motorizzazione (F3)**: `ricercaCertificatoMedicoAgenzia` per cercare il protocollo; prima fase via WS (REG-964)
+
+### Genitore, contratto, firme, consensi (REG-848)
+- → **Documenti (REG-846)**: `AutoscuolaDocument.guardianId` per il documento del genitore
+- → **Pratica (REG-847)**: `AutoscuolaSignature.caseId` per la firma della domanda TT 2112
+- → **Controlli (REG-852)**: `guardian.status` nel `StudentDossier`
+- ← **Firma con codice (REG-859)**, **pagina del genitore (REG-861)**, **editor del contratto (REG-864)**, **app (REG-858/860)**
+- ↔ **Consenso WhatsApp (REG-500)**: `User.whatsappConsentAt` resta; l'allineamento coi consensi nuovi vale solo a modulo acceso
+
+### Documenti del fascicolo (REG-846)
+- → **Controlli (REG-852)**: `toDossierDocument` per identità e permesso; `needsResidencePermit`, `isMinorOn`
+- ← **Caricamento documenti (REG-849)**, **lettura sul telefono (REG-850)** (`readData`), **genitore (REG-848)** (`holder = guardian`)
+- → **R2** (`lib/storage/document-files.ts`): URL firmati, mai `R2_PUBLIC_BASE_URL`; bucket privato con `R2_DOCUMENTS_BUCKET`
+- ← **App fascicolo (REG-853/854/857)** e **scheda Fascicolo web (REG-865)**: usano `/api/students/{me|id}/documents/**`
+- ← **Impostazioni «Iscrizione e documenti» (REG-863)**: scrivono `limits.gestionaleDocuments`
+- ← **Solleciti scadenze (REG-870)**: indice `companyId, expiresAt`
+
+### Anagrafica del fascicolo (REG-845)
+- → **Elenco comuni (REG-879)**: comune di nascita alla data, residenza solo comuni di oggi, province ricavate
+- → **Controlli (REG-852)**: `parseTaxCode`, `evaluateDossier` per le voci anagrafiche
+- → **Modulo Gestionale (REG-961)**: `guardGestionaleRoute`, 403 a modulo spento
+- ← **App fascicolo** (REG-853/855) e **scheda Fascicolo web** (REG-865): leggono e scrivono qui
+- ← **Lettura documenti (REG-850)**: i campi letti (`DocumentReading.fields`) hanno gli stessi nomi
+- ← **Motorizzazione (003 #15)**: legge questi campi per la domanda
+- `User.name` e `User.address` non cambiano: chi non ha il modulo non vede niente di nuovo
+
 ### Lettura dei documenti senza AI (REG-850)
 - → **Controlli sui dati dell'allievo (REG-852)**: confronto codice fiscale ↔ MRZ/patente, luogo di nascita, scadenza
 - → **Elenco comuni (REG-879)**: comune o stato di nascita dal codice catastale del codice fiscale, alla data di nascita

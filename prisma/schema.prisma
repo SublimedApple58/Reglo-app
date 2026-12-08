@@ -92,6 +92,34 @@ model User {
   /// Quando l'utente ha completato e confermato i suoi dati al primo accesso.
   /// Null per gli account creati col telefono = onboarding da fare.
   profileCompletedAt                   DateTime?                              @db.Timestamp(6)
+  /// Anagrafica del fascicolo (REG-845, gestionale 002 §8.1). Tutto null finché
+  /// l'autoscuola non ha il modulo «Gestionale» e l'allievo non li inserisce:
+  /// `name` resta il nome mostrato ovunque. Limiti del Ministero in
+  /// `lib/autoscuole/personal-data`.
+  firstName                            String?
+  lastName                             String?
+  /// Codice fiscale, maiuscolo e senza spazi (con l'omocodia com'è scritto).
+  taxCode                              String?
+  /// `M` | `F`
+  sex                                  String?
+  /// Nati in Italia: codice catastale del comune (alla data di nascita) e sigla della provincia.
+  birthMunicipalityCode                String?
+  birthProvince                        String?
+  /// Nati all'estero: codice Z dello stato e località (testo libero, facoltativa).
+  birthCountry                         String?
+  birthForeignPlace                    String?
+  /// ISO 3166 alpha-3 (`ITA`).
+  citizenship                          String?
+  residenceProvince                    String?
+  /// Codice catastale di un comune di oggi.
+  residenceMunicipalityCode            String?
+  residenceStreetType                  String?
+  residenceStreet                      String?
+  residenceNumber                      String?
+  residencePostalCode                  String?
+  /// Quando l'allievo (o la segreteria) ha confermato l'anagrafica, e chi.
+  personalDataConfirmedAt              DateTime?                              @db.Timestamp(6)
+  personalDataConfirmedById            String?                                @db.Uuid
   createdAt                            DateTime                               @default(now()) @db.Timestamp(6)
   updatedAt                            DateTime                               @updatedAt
   account                              Account[]
@@ -114,6 +142,9 @@ model User {
   autoscuolaGroupLessonsCreated        AutoscuolaGroupLesson[]                @relation("GroupLessonCreatedBy")
   autoscuolaGroupLessonInviteResponses AutoscuolaGroupLessonInviteResponse[]
   autoscuolaDocuments                  AutoscuolaDocument[]
+  autoscuolaGuardians                  AutoscuolaStudentGuardian[]
+  autoscuolaSignatures                 AutoscuolaSignature[]
+  autoscuolaConsents                   AutoscuolaStudentConsent[]
   autoscuolaPaymentPlans               AutoscuolaPaymentPlan[]
   autoscuolaPaymentProfiles            AutoscuolaStudentPaymentProfile[]
   autoscuolaLessonCreditBalances       AutoscuolaStudentLessonCreditBalance[]
@@ -137,6 +168,7 @@ model User {
   autoscuolaFormerStudents             AutoscuolaFormerStudent[]
 
   @@index([phone])
+  @@index([taxCode], map: "user_tax_code_idx")
 }
 
 model Account {
@@ -263,6 +295,10 @@ model Company {
   autoscuolaGroupLessons               AutoscuolaGroupLesson[]
   autoscuolaGroupLessonInvites         AutoscuolaGroupLessonInvite[]
   autoscuolaDocuments                  AutoscuolaDocument[]
+  autoscuolaGuardians                  AutoscuolaStudentGuardian[]
+  autoscuolaContractTemplates          AutoscuolaContractTemplate[]
+  autoscuolaSignatures                 AutoscuolaSignature[]
+  autoscuolaConsents                   AutoscuolaStudentConsent[]
   autoscuolaPaymentPlans               AutoscuolaPaymentPlan[]
   autoscuolaPaymentProfiles            AutoscuolaStudentPaymentProfile[]
   autoscuolaLessonCreditBalances       AutoscuolaStudentLessonCreditBalance[]
@@ -561,12 +597,16 @@ model AutoscuolaCase {
   readinessIssues Json?
 
   // ── Certificato medico (F1, dalla ricevuta del medico) ──
-  medicalProtocol     String?
-  medicalVisitAt      DateTime? @db.Timestamp(6)
+  medicalProtocol            String?
+  medicalVisitAt             DateTime? @db.Timestamp(6)
   /// `monocratic` (medico singolo) | `commission` (commissione medica locale).
-  medicalDoctorType   String?
+  medicalDoctorType          String?
   /// Lenti e prescrizioni (codici/annotazioni), mai la diagnosi.
-  medicalRestrictions Json?
+  medicalRestrictions        Json?
+  /// Certificato anamnestico del medico curante (REG-962): la segreteria lo
+  /// guarda e mette la spunta. Il contenuto non si salva mai: solo quando e chi.
+  medicalHistoryVerifiedAt   DateTime? @db.Timestamp(6)
+  medicalHistoryVerifiedById String?   @db.Uuid
 
   // ── Foglio rosa e tentativi (F3; a mano finche' F3 non e' attivo) ──
   pinkSheetIssuedAt DateTime? @db.Timestamp(6)
@@ -596,6 +636,7 @@ model AutoscuolaCase {
   createdAt DateTime @default(now()) @db.Timestamp(6)
   updatedAt DateTime @updatedAt
 
+  signatures   AutoscuolaSignature[]
   company      Company                 @relation(fields: [companyId], references: [id], onDelete: Cascade)
   student      User                    @relation(fields: [studentId], references: [id], onDelete: Restrict)
   licensePath  AutoscuolaLicensePath?  @relation(fields: [licensePathId], references: [id], onDelete: NoAction)
@@ -1528,22 +1569,52 @@ model AutoscuolaGroupLessonInviteResponse {
   @@index([studentId])
 }
 
+/// Documento del fascicolo (REG-846, gestionale T-1.4, 002 §8.1). Rimodellato
+/// solo con colonne nuove: `name`, `fileUrl` restano (mai usati prima).
+/// Logica e stati in `lib/autoscuole/documents`.
 model AutoscuolaDocument {
   id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   companyId String    @db.Uuid
   studentId String    @db.Uuid
+  /// Nome mostrato: per i documenti aggiuntivi è l'etichetta scelta dall'autoscuola.
   name      String
+  /// `missing` | `review` | `ok` | `expired` (calcolato da `documentStatus`).
   status    String    @default("missing")
   fileUrl   String?
   expiresAt DateTime? @db.Timestamp(6)
   createdAt DateTime  @default(now()) @db.Timestamp(6)
   updatedAt DateTime  @updatedAt
 
-  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  student User    @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  /// `identity` | `health_card` | `residence_permit` | `medical_receipt` | `other`
+  kind           String    @default("other")
+  /// Per `identity`: `identity_card` | `paper_identity_card` | `passport` | `driving_license`.
+  documentType   String?
+  number         String?
+  issuer         String?
+  issuedAt       DateTime? @db.Date
+  /// Chiavi R2 delle immagini (fronte e retro).
+  frontKey       String?
+  backKey        String?
+  /// Lettura sul telefono (REG-850): campi con affidabilità e controlli.
+  readData       Json?
+  readAt         DateTime? @db.Timestamp(6)
+  confirmedAt    DateTime? @db.Timestamp(6)
+  confirmedById  String?   @db.Uuid
+  /// Di chi è: `student` | `guardian` (il genitore dei minorenni, REG-848).
+  holder         String    @default("student")
+  /// Documenti aggiuntivi: la voce dei «documenti richiesti» a cui risponde.
+  requirementKey String?
+  /// Documento del genitore (`holder = guardian`, REG-848).
+  guardianId     String?   @db.Uuid
+
+  company  Company                    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  student  User                       @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  guardian AutoscuolaStudentGuardian? @relation(fields: [guardianId], references: [id], onDelete: SetNull)
 
   @@index([companyId])
   @@index([studentId])
+  @@index([companyId, studentId, kind])
+  @@index([companyId, expiresAt])
 }
 
 model AutoscuolaPaymentPlan {
@@ -2974,4 +3045,131 @@ model RoadHotspotCheck {
 
   @@index([sessionId, recordedAt])
   @@index([companyId, studentId, recordedAt])
+}
+
+/// Genitore (o tutore) di un allievo minorenne (REG-848, gestionale F1.9).
+/// Niente account: entra da un link (`linkTokenHash`, il token in chiaro non si
+/// salva mai) e compila dati, documento e firma (pagina REG-861).
+model AutoscuolaStudentGuardian {
+  id                    String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId             String    @db.Uuid
+  studentId             String    @db.Uuid
+  /// `parent` | `guardian` (tutore)
+  relationship          String    @default("parent")
+  firstName             String?
+  lastName              String?
+  taxCode               String?
+  sex                   String?
+  birthDate             DateTime? @db.Date
+  birthMunicipalityCode String?
+  birthProvince         String?
+  birthCountry          String?
+  birthForeignPlace     String?
+  citizenship           String?
+  /// Cellulare (E.164) a cui va il link e il codice di firma.
+  phone                 String?
+  email                 String?
+  /// `invited` | `completed`
+  status                String    @default("invited")
+  linkTokenHash         String?   @unique
+  linkExpiresAt         DateTime? @db.Timestamp(6)
+  invitedAt             DateTime? @db.Timestamp(6)
+  completedAt           DateTime? @db.Timestamp(6)
+  createdAt             DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt             DateTime  @updatedAt
+
+  company    Company                    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  student    User                       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  documents  AutoscuolaDocument[]
+  signatures AutoscuolaSignature[]
+  consents   AutoscuolaStudentConsent[]
+
+  @@unique([companyId, studentId])
+  @@index([studentId])
+}
+
+/// Testo del contratto e dell'informativa privacy dell'autoscuola, a versioni
+/// (REG-848, F1.10–F1.11). Una versione pubblicata non si modifica: se ne fa una nuova.
+model AutoscuolaContractTemplate {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId        String    @db.Uuid
+  /// `contract` | `privacy`
+  kind             String
+  version          Int
+  title            String
+  /// Testo (Markdown semplice).
+  body             String
+  /// Consensi facoltativi proposti con questa versione: `[{ key, label }]`.
+  optionalConsents Json?
+  publishedAt      DateTime? @db.Timestamp(6)
+  createdById      String?   @db.Uuid
+  createdAt        DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt        DateTime  @updatedAt
+
+  company    Company               @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  signatures AutoscuolaSignature[]
+
+  @@unique([companyId, kind, version])
+  @@index([companyId, kind, publishedAt])
+}
+
+/// Registro delle firme con codice SMS (REG-848, scelta 7.3): chi ha firmato
+/// cosa, quale versione, da quale telefono verificato, IP, ora e impronta del
+/// PDF firmato. Vale anche per la domanda TT 2112 (`subject = tt2112`, F1.19).
+model AutoscuolaSignature {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId       String   @db.Uuid
+  studentId       String   @db.Uuid
+  /// `student` | `guardian`
+  signerType      String
+  guardianId      String?  @db.Uuid
+  /// `contract` | `privacy` | `tt2112`
+  subject         String
+  templateId      String?  @db.Uuid
+  templateVersion Int?
+  /// Per la domanda TT 2112: la pratica.
+  caseId          String?  @db.Uuid
+  /// Telefono a cui è arrivato il codice (E.164).
+  phone           String
+  signedAt        DateTime @db.Timestamp(6)
+  ip              String?
+  userAgent       String?
+  /// PDF firmato su R2 e sua impronta SHA-256 (esadecimale).
+  pdfKey          String?
+  pdfSha256       String?
+  createdAt       DateTime @default(now()) @db.Timestamp(6)
+
+  company  Company                     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  student  User                        @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  guardian AutoscuolaStudentGuardian?  @relation(fields: [guardianId], references: [id], onDelete: SetNull)
+  template AutoscuolaContractTemplate? @relation(fields: [templateId], references: [id], onDelete: Restrict)
+  case     AutoscuolaCase?             @relation(fields: [caseId], references: [id], onDelete: SetNull)
+
+  @@index([companyId, studentId, subject])
+  @@index([caseId])
+}
+
+/// Consensi dell'allievo (o del genitore per lui): una riga per ogni scelta,
+/// così resta la storia (REG-848, F1.11). Lo stato di oggi è l'ultima riga per
+/// tipo (`currentConsents`).
+model AutoscuolaStudentConsent {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId     String   @db.Uuid
+  studentId     String   @db.Uuid
+  guardianId    String?  @db.Uuid
+  /// `privacy` (obbligatorio), `whatsapp`, `photo_social` o una chiave facoltativa dell'autoscuola.
+  kind          String
+  granted       Boolean
+  /// Versione dell'informativa a cui si riferisce.
+  policyVersion Int?
+  /// `app` | `guardian_page` | `school`
+  source        String
+  actorUserId   String?  @db.Uuid
+  createdAt     DateTime @default(now()) @db.Timestamp(6)
+
+  company  Company                    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  student  User                       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  guardian AutoscuolaStudentGuardian? @relation(fields: [guardianId], references: [id], onDelete: SetNull)
+
+  @@index([companyId, studentId, kind, createdAt])
 }
