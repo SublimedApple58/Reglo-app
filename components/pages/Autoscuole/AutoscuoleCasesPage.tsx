@@ -1,10 +1,5 @@
 "use client";
 
-import {
-  CASE_STATUSES,
-  type CaseStatus,
-  type F1_CASE_STATUSES,
-} from "@/lib/autoscuole/case-status";
 import React from "react";
 import { Plus } from "lucide-react";
 
@@ -46,9 +41,15 @@ type CaseRow = {
   createdAt: string | Date;
 };
 
-// REG-847: stati della pratica riattivata. Pagina spenta (nessuno la importa):
-// resta compilabile finche' T-1.25 non porta la scheda pratica nuova.
-const STATUS_OPTIONS: readonly CaseStatus[] = CASE_STATUSES;
+const STATUS_OPTIONS = [
+  "iscritto",
+  "foglio_rosa",
+  "teoria_prenotata",
+  "teoria_superata",
+  "guida",
+  "esame_prenotato",
+  "esame_superato",
+];
 
 export function AutoscuoleCasesPage({
   tabs,
@@ -116,7 +117,7 @@ export function AutoscuoleCasesPage({
     const res = await createAutoscuolaCase({
       studentId: form.studentId,
       category: form.category || undefined,
-      status: (form.status || undefined) as (typeof F1_CASE_STATUSES)[number] | undefined,
+      status: form.status || undefined,
       pinkSheetExpiresAt: form.pinkSheetExpiresAt || undefined,
       medicalExpiresAt: form.medicalExpiresAt || undefined,
     });
@@ -192,7 +193,7 @@ export function AutoscuoleCasesPage({
                         onValueChange={async (value) => {
                           const res = await updateAutoscuolaCaseStatus({
                             caseId: item.id,
-                            status: value as CaseStatus,
+                            status: value,
                           });
                           if (!res.success) {
                             toast.error({

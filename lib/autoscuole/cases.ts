@@ -2,6 +2,9 @@ import type { Prisma } from "@prisma/client";
 
 import { prisma } from "@/db/prisma";
 
+import { isOpenCaseStatus } from "./case-status";
+import { isGestionaleEnabled } from "./gestionale";
+
 /**
  * La pratica dell'allievo (`AutoscuolaCase`, REG-847 — gestionale T-1.5).
  *
@@ -9,12 +12,15 @@ import { prisma } from "@/db/prisma";
  * fascicolo (F1: incomplete ↔ ready) e la Motorizzazione (F3: tutto il resto),
  * con gli stessi nomi: plans/gestionale/002 §8.2 e 003 §2.3.
  *
- * Nascita e chiusura seguono il percorso e passano da
- * `lib/autoscuole/license-path-writes.ts`: chi apre o chiude un percorso non
- * deve ricordarsi della pratica.
+ * **Modulo «Gestionale» spento = tutto come prima** (regola dell'8/12/2026):
+ * - la conversione delle pratiche di un'autoscuola (`convertCompanyCases`) si fa
+ *   solo quando il modulo si accende;
+ * - nascita e chiusura col percorso (`syncCaseWithPath`, chiamata da
+ *   `license-path-writes.ts`) non fanno niente a modulo spento;
+ * - i lettori scelgono la pratica con `findCurrentCase` / `pickCurrentCase` /
+ *   `pickActiveCase`, che senza pratiche collegate a un percorso — cioè sempre,
+ *   a modulo spento — danno esattamente la riga di prima.
  */
-
-import { isOpenCaseStatus } from "./case-status";
 
 export * from "./case-status";
 
@@ -25,34 +31,45 @@ type CaseRowLike = {
   status: string;
   licensePathId?: string | null;
   createdAt: Date;
-  updatedAt?: Date;
+  updatedAt: Date;
 };
 
+const caseOfPath = <T extends CaseRowLike>(cases: readonly T[], openPathId?: string | null) =>
+  openPathId ? (cases.find((c) => c.licensePathId === openPathId) ?? null) : null;
+
 /**
- * La pratica "corrente" tra quelle di un allievo, senza query: quella del
- * percorso aperto se c'e', altrimenti la pratica aperta aggiornata per ultima,
- * altrimenti la piu' recente. Serve ai lettori che caricano gia' le pratiche in
- * blocco (lista allievi, dettaglio allievo).
+ * La pratica corrente per le **date** (esame di teoria/guida): quella del
+ * percorso aperto, altrimenti la creata per ultima (la regola di prima).
  */
 export function pickCurrentCase<T extends CaseRowLike>(
   cases: readonly T[],
   openPathId?: string | null,
 ): T | null {
-  if (!cases.length) return null;
-  if (openPathId) {
-    const ofPath = cases.find((c) => c.licensePathId === openPathId);
-    if (ofPath) return ofPath;
-  }
-  const byRecent = [...cases].sort(
-    (a, b) =>
-      (b.updatedAt ?? b.createdAt).getTime() - (a.updatedAt ?? a.createdAt).getTime(),
-  );
-  return byRecent.find((c) => isOpenCaseStatus(c.status)) ?? byRecent[0] ?? null;
+  const ofPath = caseOfPath(cases, openPathId);
+  if (ofPath) return ofPath;
+  return [...cases].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0] ?? null;
 }
 
 /**
- * La pratica corrente dell'allievo, con una query: quella del percorso aperto,
- * altrimenti la piu' recente. Null se l'allievo non ne ha nessuna.
+ * La pratica **attiva** (registro guide): quella del percorso aperto se non è
+ * chiusa, altrimenti la regola di prima — la pratica aperta aggiornata per ultima.
+ */
+export function pickActiveCase<T extends CaseRowLike>(
+  cases: readonly T[],
+  openPathId?: string | null,
+): T | null {
+  const ofPath = caseOfPath(cases, openPathId);
+  if (ofPath) return isOpenCaseStatus(ofPath.status) ? ofPath : null;
+  return (
+    [...cases]
+      .filter((c) => isOpenCaseStatus(c.status))
+      .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())[0] ?? null
+  );
+}
+
+/**
+ * La pratica corrente dell'allievo, con una query (due se serve): quella del
+ * percorso aperto, altrimenti la creata per ultima (la regola di prima).
  */
 export async function findCurrentCase<S extends Prisma.AutoscuolaCaseSelect>(
   db: Db,
@@ -75,23 +92,26 @@ export async function findCurrentCase<S extends Prisma.AutoscuolaCaseSelect>(
   });
 }
 
+type PathLike = {
+  id: string;
+  companyId: string;
+  studentId: string;
+  licenseCategory: string | null;
+  status: string;
+};
+
 /**
  * La pratica di un percorso, creandola se manca. Idempotente: l'indice unico su
- * `licensePathId` garantisce che ce ne sia una sola.
+ * `licensePathId` garantisce che ce ne sia una sola. Non guarda il modulo: chi
+ * la chiama ha già deciso (vedi `syncCaseWithPath`).
  *
- * Un percorso nuovo che trova una pratica scollegata dello stesso allievo (righe
- * storiche, o la pratica creata da un flusso vecchio) se la prende invece di
- * crearne un'altra: le date d'esame scritte li' restano all'allievo.
+ * Un percorso aperto che trova una pratica scollegata dello stesso allievo
+ * (righe storiche) se la prende invece di crearne un'altra: le date d'esame
+ * scritte lì restano all'allievo.
  */
 export async function ensureCaseForPath(
   tx: Prisma.TransactionClient,
-  path: {
-    id: string;
-    companyId: string;
-    studentId: string;
-    licenseCategory: string | null;
-    status: string;
-  },
+  path: PathLike,
 ): Promise<{ id: string; status: string }> {
   const existing = await tx.autoscuolaCase.findUnique({
     where: { licensePathId: path.id },
@@ -116,7 +136,7 @@ export async function ensureCaseForPath(
   if (orphan) {
     return tx.autoscuolaCase.update({
       where: { id: orphan.id },
-      data: { licensePathId: path.id, category: path.licenseCategory },
+      data: { licensePathId: path.id, category: path.licenseCategory, status: "incomplete" },
       select: { id: true, status: true },
     });
   }
@@ -133,7 +153,7 @@ export async function ensureCaseForPath(
   });
 }
 
-/** Chiude la pratica di un percorso che si e' chiuso. Niente se non c'e'. */
+/** Chiude la pratica di un percorso che si è chiuso. Niente se non c'è. */
 export async function closeCaseForPath(
   tx: Prisma.TransactionClient,
   licensePathId: string,
@@ -143,3 +163,28 @@ export async function closeCaseForPath(
     data: { status: "closed" },
   });
 }
+
+/**
+ * Allinea la pratica al percorso appena scritto. **Solo a modulo acceso**: a
+ * modulo spento non fa niente, come prima di REG-847.
+ */
+export async function syncCaseWithPath(
+  tx: Prisma.TransactionClient,
+  path: PathLike,
+  options: { isGestionaleEnabled?: (companyId: string) => Promise<boolean> } = {},
+): Promise<void> {
+  const enabled = await (options.isGestionaleEnabled ?? isGestionaleEnabled)(path.companyId);
+  if (!enabled) return;
+  if (path.status === "active") {
+    await ensureCaseForPath(tx, path);
+    await tx.autoscuolaCase.updateMany({
+      where: { licensePathId: path.id },
+      data: { category: path.licenseCategory },
+    });
+  } else {
+    await ensureCaseForPath(tx, path);
+    await closeCaseForPath(tx, path.id);
+  }
+}
+
+export { convertCompanyCases } from "./case-conversion";

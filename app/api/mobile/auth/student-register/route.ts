@@ -15,6 +15,7 @@ import { clientIp, hitRateLimit } from "@/lib/auth/rate-limit";
 import { decideSignupPhase } from "@/lib/autoscuole/signup-start-phase";
 import { signupLicenseChoice } from "@/lib/autoscuole/signup-flow";
 import { ensureActivePath, updateOpenPath } from "@/lib/autoscuole/license-path-writes";
+import { isGestionaleEnabledInLimits } from "@/lib/autoscuole/gestionale";
 import {
   resolveStudentAvailabilityInput,
   saveStudentAvailability,
@@ -184,16 +185,27 @@ export async function POST(request: Request) {
         });
       }
 
+      // Come sempre: la pratica nasce con l'allievo. Con il modulo «Gestionale»
+      // acceso (REG-847) qui sotto si collega al percorso aperto e diventa
+      // `incomplete`; a modulo spento resta com'era.
+      await tx.autoscuolaCase.create({
+        data: {
+          studentId: user.id,
+          companyId: company.id,
+          status: "iscritto",
+        },
+      });
+
       // REG-819: patente e cambio scelti nel percorso unico, dalla stessa
       // porta di `PATCH /api/autoscuole/me/license-path` (percorso aperto +
       // specchio sull'allievo). Solo se l'autoscuola lascia la scelta.
       const license = signupLicenseChoice(limits, parsed);
       if (license) {
         await updateOpenPath(tx, { companyId: company.id, studentId: user.id, ...license });
-      } else {
-        // REG-847: percorso aperto (dallo specchio appena scritto) e la sua
-        // pratica `incomplete`. Con la scelta della patente lo fa gia'
-        // `updateOpenPath`.
+      } else if (isGestionaleEnabledInLimits(limits)) {
+        // REG-847, solo modulo acceso: percorso aperto (dallo specchio appena
+        // scritto) che si prende la pratica qui sopra. Con la scelta della
+        // patente lo fa gia' `updateOpenPath`.
         await ensureActivePath(tx, { companyId: company.id, studentId: user.id });
       }
 

@@ -340,7 +340,8 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **Avviso guida fissata (REG-758)**: la coda `creationNotice` si svuota nel job ogni minuto; ogni NUOVO punto di creazione guida non avviato dall'allievo deve chiamare `creationNoticeFor()` (vedi `features/appointment-creation-notice.md`). `notifyAutoscuolaUser` tace annullamento/spostamento/cambio luogo di una guida ancora in coda
 - → **Messaggio di benvenuto (REG-767)**: NON passa dalla cascata — è un link `wa.me` aperto da chi scrive. Testo in `limits.studentWelcomeWhatsappTemplate`, numero con `normalizeToE164`; tasto nella conferma di «Nuovo allievo»/«Aggiungi allievo» e nella scheda allievo (autoscuola e consorzio). Vedi `features/whatsapp-welcome.md`
 
-### Cases & Deadlines (pratica `AutoscuolaCase`, riattivata REG-847)
+### Cases & Deadlines (pratica `AutoscuolaCase`, riattivata REG-847 — solo modulo «Gestionale» acceso)
+- ← **Modulo Gestionale (REG-961)**: `limits.gestionaleEnabled` accende tutto; all'accensione va lanciata `convertCompanyCases` per l'autoscuola. Spento = comportamento di prima
 - ← **Percorsi patente**: una pratica per percorso (`licensePathId` unico); nasce e si chiude in `license-path-writes.ts`. Chi crea/chiude percorsi fuori da quel file salta la pratica
 - ← **Fascicolo / libreria controlli (REG-852, T-1.10)**: scrive `incomplete` ↔ `ready`, `readyAt`, `readinessIssues`
 - ← **Motorizzazione (F3)**: scrive i campi Motorizzazione e tutti gli stati dopo `ready`; le tabelle `Motorizzazione*` puntano qui
@@ -392,7 +393,7 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **Agenda**: `licenseTagFor` legge la patente del percorso **alla data della guida**; lo storico viaggia nel bootstrap **solo per chi ha più di un percorso** (percorso caldo).
 - ⚠️ **Le guide non hanno un `licensePathId`**, ed è deliberato: 13 punti creano appuntamenti e una colonna da allineare su tutti e 13 si disallinea in silenzio. Si usa `pathForDate()` — *l'ultimo percorso iniziato non dopo quella data*.
 - ⚠️ **L'indice unico parziale** «un solo percorso aperto» vive in SQL grezzo nella migrazione: Prisma non lo gestisce e va preservato a mano.
-- → **Cases & Deadlines**: dal REG-847 ogni percorso ha la sua pratica (`AutoscuolaCase.licensePathId`), creata/chiusa dalle scritture del percorso. Il percorso resta la fonte di categoria e cambio.
+- → **Cases & Deadlines**: dal REG-847, a modulo «Gestionale» acceso, ogni percorso ha la sua pratica (`AutoscuolaCase.licensePathId`), creata/chiusa dalle scritture del percorso (`syncCaseWithPath`). Il percorso resta la fonte di categoria e cambio.
 
 ### Student Phase + Quiz Seats
 - → **Booking Engine**: `ensureStudentCanBookFromApp` rifiuta se phase = AWAITING o TEORIA (messaggi distinti). Anche `getAllAvailableSlots` e `getDateAvailabilityMap` ereditano il blocco.
@@ -415,7 +416,7 @@ Each entry: **Feature** → list of features it connects to, with reason.
 
 ### Percorso patente — auto-selezione self-registered (REG-410)
 - **Nuovo campo** `CompanyMember.selfRegistered` (default false): `true` **solo** dal self sign-up mobile. Marca chi deve scegliersi il percorso patente al primo accesso.
-- → **Student Registration** (`student-register`): ora setta `selfRegistered:true` e **NON** semina più `licenseCategory`/`transmission` (nascono NULL). Il NULL + il flag pilotano il gate. Fase/seat invariati; dal REG-847 percorso + pratica nascono da `ensureActivePath` (o `updateOpenPath` se sceglie la patente).
+- → **Student Registration** (`student-register`): ora setta `selfRegistered:true` e **NON** semina più `licenseCategory`/`transmission` (nascono NULL). Il NULL + il flag pilotano il gate. Fase/seat/`AutoscuolaCase` invariati; a modulo «Gestionale» acceso (REG-847) nasce anche il percorso aperto, che si prende la pratica.
 - → **Student Phase**: ortogonale — il gate mobile precede la home per-fase (AWAITING/TEORIA/PRATICA). `GET /api/autoscuole/me` espone `needsLicensePath` (= `selfRegistered && !licenseCategory`).
 - → **Booking Engine / Availability (backstop server-side, fix 2026-08-28)**: `ensureStudentCanBookFromApp` blocca la prenotazione se `selfRegistered && !licenseCategory` in OGNI fase prenotabile (dopo AWAITING/TEORIA) → il gate mobile non è più l'unica difesa; avanzare la fase da web non bypassa. Chi tocca il guard deve preservare questo check.
 - → **Users Directory / creazione manuale** (`createCompanyUser`, inviti email): NON toccano `selfRegistered` → allievi manuali mai gated (licenza impostata dallo staff).

@@ -1,5 +1,6 @@
 import { prisma } from "@/db/prisma";
-import { findCurrentCase, isOpenCaseStatus } from "@/lib/autoscuole/cases";
+import { pickActiveCase } from "@/lib/autoscuole/cases";
+import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
 
 export const AUTOSCUOLA_TIMEZONE = "Europe/Rome";
 
@@ -321,21 +322,32 @@ export const getStudentLessonPolicyCoverage = async ({
     };
   }
 
-  // REG-847: la pratica corrente (quella del percorso aperto). Le guide NON si
-  // filtrano per `caseId`: nessuna guida e' mai stata legata a una pratica (0 su
-  // 13.610 in prod), e il filtro avrebbe azzerato le guide fatte di chiunque
-  // abbia una pratica, cioe' di tutti da quando ogni percorso ne ha una.
-  const activeCase = await findCurrentCase(
-    prisma,
-    { companyId, studentId },
-    { id: true, status: true },
-  );
+  // REG-847, modulo «Gestionale» acceso: la pratica del percorso aperto, e le
+  // guide NON si filtrano per `caseId` (nessuna guida e' mai legata a una
+  // pratica: il filtro azzererebbe le guide fatte di chi ha una pratica, cioe'
+  // di tutti). A modulo spento: la regola di prima, filtro compreso.
+  const gestionale = await isGestionaleEnabled(companyId);
+  const cases = await prisma.autoscuolaCase.findMany({
+    where: { companyId, studentId },
+    select: {
+      id: true,
+      status: true,
+      licensePathId: true,
+      createdAt: true,
+      updatedAt: true,
+      licensePath: { select: { status: true } },
+    },
+  });
+  const openPathId =
+    cases.find((c) => c.licensePath?.status === "active")?.licensePathId ?? null;
+  const activeCase = pickActiveCase(cases, openPathId);
 
   const completedLessons = await prisma.autoscuolaAppointment.findMany({
     where: {
       companyId,
       studentId,
       status: "completed",
+      ...(activeCase && !gestionale ? { caseId: activeCase.id } : {}),
     },
     select: {
       type: true,
@@ -360,7 +372,7 @@ export const getStudentLessonPolicyCoverage = async ({
   );
 
   return {
-    activeCaseId: activeCase && isOpenCaseStatus(activeCase.status) ? activeCase.id : null,
+    activeCaseId: activeCase?.id ?? null,
     completedTypes,
     missingRequiredTypes,
   };

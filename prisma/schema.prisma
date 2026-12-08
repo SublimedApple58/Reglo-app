@@ -525,9 +525,11 @@ model IntegrationConnection {
 /// condividono con gli stessi nomi — vedi plans/gestionale/002 §8.2 e 003 §2.3.
 ///
 /// Nata come "pratica" e mai adottata (REG-458 l'aveva data per deprecata), e'
-/// stata riattivata. Le righe storiche `status = "iscritto"` sono diventate
-/// `incomplete` nella migrazione `reg847_autoscuola_case`; le pratiche nascono e
-/// si chiudono insieme al percorso in `lib/autoscuole/license-path-writes.ts`.
+/// stata riattivata **solo per le autoscuole col modulo «Gestionale» acceso**
+/// (`limits.gestionaleEnabled`, REG-961): per loro `convertCompanyCases` converte
+/// le righe storiche («iscritto» → `incomplete`/`closed`) e la pratica nasce e si
+/// chiude col percorso (`license-path-writes.ts`). A modulo spento tutto resta
+/// com'era: righe «iscritto» scollegate dal percorso.
 ///
 /// `status` = stato Reglo, unico per F1 e F3 (`lib/autoscuole/cases.ts`):
 /// incomplete → ready → sending → sent → to_fix / payment_retry / blocked →
