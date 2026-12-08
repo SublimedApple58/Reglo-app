@@ -227,6 +227,12 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **Foto e firma allievo**: i limiti dell'Appendice B stanno in `lib/portal-image-specs.ts`; i WSDL in `lib/integrations/motorizzazione/specs/` non hanno ancora codice che li usa
 - ← **Fase 1 gestionale** (`AutoscuolaCase`, anagrafica strutturata): i dati da mandare al Ministero (003 §2.3)
 
+### Elenco comuni e stati esteri (REG-879)
+- ← **Fascicolo allievo (Fase 1 gestionale)**: luogo di nascita e residenza si scelgono da qui e si salvano come codice catastale / codice Z (REG-845 modello dati, REG-855 passo in app)
+- ← **Controlli del fascicolo** (REG-852): coerenza del codice fiscale col luogo di nascita; stati esteri cessati = avviso
+- ← **Motorizzazione** (003 §5.3): comune e provincia dei dati inviati; formato atteso dal Ministero ancora da chiedere al CED
+- Dati statici generati da `scripts/geo/build-italian-places.mjs`: nessuna tabella nel DB
+
 ### Pagina investor (link pubblico)
 - ← **Backoffice KPI**: stesso `computeKpis`; la proiezione verso l'esterno è in `lib/investor/investor-shape.ts` ed è **testata** perché non lasci passare nomi di autoscuole o metriche operative. Un KPI nuovo nel backoffice NON compare qui finché non lo si aggiunge a mano
 - → **Middleware**: `/investor/` fra le `isPublicRoute` (protetta dal token, non dalla sessione)

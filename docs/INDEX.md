@@ -20,6 +20,7 @@
 | Vehicles | [vehicles.md](features/vehicles.md) | `autoscuole.actions.ts` (vehicle CRUD), `fixed-vehicle.ts`, `slot-matcher.ts` |
 | Group lessons | [group-lessons.md](features/group-lessons.md) | `autoscuole.actions.ts` (group-lesson CRUD), `autoscuole-availability.actions.ts` (invites), `group-lessons/` API |
 | Motorizzazione: web service «Prenota Patente» (oggi solo le specifiche ufficiali, REG-878) | [motorizzazione.md](features/motorizzazione.md) | `lib/integrations/motorizzazione/specs/` (WSDL, `manifest.json`, README), `scripts/motorizzazione/extract-wsdl.mjs` |
+| Elenco ufficiale comuni, province e stati esteri + ricerca (luogo di nascita con comuni soppressi e «oggi», residenza solo comuni di oggi) (REG-879) | [elenco-comuni.md](features/elenco-comuni.md) | `lib/geo/italian-places.ts`, `lib/geo/data/italian-places.json`, `scripts/geo/build-italian-places.mjs`, `app/api/geo/{comuni,stati-esteri,province}/route.ts` |
 | Payments & Credits (crediti a guide o a minuti, REG-783) + «Le guide si contano», unità unica di crediti, limite settimanale e blocco (REG-840) | [payments.md](features/payments.md) | `payments.ts`, `lesson-credit-unit.ts` (`readCountUnit`, `formatUnpaid`), `autoscuole-credit-unit.actions.ts`, `settings/CountUnitSetting.tsx`, `stripe-connect.ts` |
 | Swaps | [swaps.md](features/swaps.md) | `autoscuole-swap.actions.ts` |
 | Holidays | [holidays.md](features/holidays.md) | `autoscuole-holidays.actions.ts` |
