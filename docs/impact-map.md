@@ -596,6 +596,15 @@ autoscuole-reminders.ts → communications.ts →
 - ← **Fascicolo F1 (T-1.3/1.4/1.9, T-1.23, T-1.37)**: costruisce lo `StudentDossier` e mostra `issues` (`field` = link «Correggi»)
 - ← **Lettura documenti (REG-850)**: riusa `parseTaxCode`, `compareTaxCode`, `checkBirthPlace` e `CHECK_MESSAGES` (codici `mrz_*`, `tax_code_not_read`, `tax_code_differs_from_known`, `document_kind_mismatch`)
 
+### Anagrafica del fascicolo (REG-845)
+- → **Elenco comuni (REG-879)**: comune di nascita alla data, residenza solo comuni di oggi, province ricavate
+- → **Controlli (REG-852)**: `parseTaxCode`, `evaluateDossier` per le voci anagrafiche
+- → **Modulo Gestionale (REG-961)**: `guardGestionaleRoute`, 403 a modulo spento
+- ← **App fascicolo** (REG-853/855) e **scheda Fascicolo web** (REG-865): leggono e scrivono qui
+- ← **Lettura documenti (REG-850)**: i campi letti (`DocumentReading.fields`) hanno gli stessi nomi
+- ← **Motorizzazione (003 #15)**: legge questi campi per la domanda
+- `User.name` e `User.address` non cambiano: chi non ha il modulo non vede niente di nuovo
+
 ### Lettura dei documenti senza AI (REG-850)
 - → **Controlli sui dati dell'allievo (REG-852)**: confronto codice fiscale ↔ MRZ/patente, luogo di nascita, scadenza
 - → **Elenco comuni (REG-879)**: comune o stato di nascita dal codice catastale del codice fiscale, alla data di nascita

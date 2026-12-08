@@ -92,6 +92,34 @@ model User {
   /// Quando l'utente ha completato e confermato i suoi dati al primo accesso.
   /// Null per gli account creati col telefono = onboarding da fare.
   profileCompletedAt                   DateTime?                              @db.Timestamp(6)
+  /// Anagrafica del fascicolo (REG-845, gestionale 002 §8.1). Tutto null finché
+  /// l'autoscuola non ha il modulo «Gestionale» e l'allievo non li inserisce:
+  /// `name` resta il nome mostrato ovunque. Limiti del Ministero in
+  /// `lib/autoscuole/personal-data`.
+  firstName                            String?
+  lastName                             String?
+  /// Codice fiscale, maiuscolo e senza spazi (con l'omocodia com'è scritto).
+  taxCode                              String?
+  /// `M` | `F`
+  sex                                  String?
+  /// Nati in Italia: codice catastale del comune (alla data di nascita) e sigla della provincia.
+  birthMunicipalityCode                String?
+  birthProvince                        String?
+  /// Nati all'estero: codice Z dello stato e località (testo libero, facoltativa).
+  birthCountry                         String?
+  birthForeignPlace                    String?
+  /// ISO 3166 alpha-3 (`ITA`).
+  citizenship                          String?
+  residenceProvince                    String?
+  /// Codice catastale di un comune di oggi.
+  residenceMunicipalityCode            String?
+  residenceStreetType                  String?
+  residenceStreet                      String?
+  residenceNumber                      String?
+  residencePostalCode                  String?
+  /// Quando l'allievo (o la segreteria) ha confermato l'anagrafica, e chi.
+  personalDataConfirmedAt              DateTime?                              @db.Timestamp(6)
+  personalDataConfirmedById            String?                                @db.Uuid
   createdAt                            DateTime                               @default(now()) @db.Timestamp(6)
   updatedAt                            DateTime                               @updatedAt
   account                              Account[]
@@ -137,6 +165,7 @@ model User {
   autoscuolaFormerStudents             AutoscuolaFormerStudent[]
 
   @@index([phone])
+  @@index([taxCode], map: "user_tax_code_idx")
 }
 
 model Account {
