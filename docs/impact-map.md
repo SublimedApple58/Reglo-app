@@ -596,6 +596,13 @@ autoscuole-reminders.ts → communications.ts →
 - ← **Fascicolo F1 (T-1.3/1.4/1.9, T-1.23, T-1.37)**: costruisce lo `StudentDossier` e mostra `issues` (`field` = link «Correggi»)
 - ← **Lettura documenti (REG-850)**: riusa `parseTaxCode`, `compareTaxCode`, `checkBirthPlace` e `CHECK_MESSAGES` (codici `mrz_*`, `tax_code_not_read`, `tax_code_differs_from_known`, `document_kind_mismatch`)
 
+### Certificato medico (REG-851)
+- → **Pratica (REG-847)**: scrive `AutoscuolaCase.medical*` della pratica aperta
+- → **Controlli (REG-852)**: voce `medical_certificate` (`MEDICAL_VISIT_VALIDITY_MONTHS`, `addMonths`)
+- → **Documenti (REG-846/849)**: la foto della ricevuta è il documento `medical_receipt`
+- ← **App (REG-857)**, **scheda Fascicolo web (REG-865)**, **solleciti scadenze (REG-870)** (`medicalExpiresAt`)
+- ← **Motorizzazione (F3)**: `ricercaCertificatoMedicoAgenzia` per cercare il protocollo; prima fase via WS (REG-964)
+
 ### Genitore, contratto, firme, consensi (REG-848)
 - → **Documenti (REG-846)**: `AutoscuolaDocument.guardianId` per il documento del genitore
 - → **Pratica (REG-847)**: `AutoscuolaSignature.caseId` per la firma della domanda TT 2112
