@@ -56,14 +56,8 @@ const CLOSED_STATUSES = new Set([
 export const isOpenCaseStatus = (status: string | null | undefined) =>
   !CLOSED_STATUSES.has((status ?? "").trim().toLowerCase());
 
-/** Cosa manca al fascicolo e chi deve agire (scritto dalla libreria di T-1.10). */
-export type ReadinessIssue = {
-  /** Codice stabile del controllo, es. `tax_code_mismatch`, `medical_expired`. */
-  code: string;
-  /** Il campo o la voce del fascicolo da correggere (destinazione del link «Correggi»). */
-  field?: string;
-  /** Chi deve agire. */
-  actor: "student" | "guardian" | "school";
-  /** Frase chiara, pronta da mostrare. */
-  message: string;
-};
+/**
+ * Cosa manca al fascicolo e chi deve agire (`AutoscuolaCase.readinessIssues`):
+ * lo scrive la libreria dei controlli (REG-852, `lib/autoscuole/student-checks`).
+ */
+export type { ReadinessIssueWithSeverity as ReadinessIssue } from "./student-checks/types";

@@ -579,3 +579,10 @@ autoscuole-reminders.ts → communications.ts →
 - → **Availability / Booking Engine**: nessuna modifica ai motori — la pausa è un normale blocco istruttore, quindi lista slot, mappa giorni, slot-matcher, waitlist e guard di creazione la vedono già
 - → **Instructor Absences**: stesso modello `AutoscuolaInstructorBlock`, `reason` diverso (`lesson_buffer` vs `sick_leave`/`ferie`/`theory_lesson`)
 - → **Cache**: il setting vive in `CompanyService.limits`, il salvataggio invalida AGENDA + SETTINGS
+
+### Controlli sui dati dell'allievo (REG-852, libreria comune)
+- → **Pratica (Cases & Deadlines)**: `applyCaseReadiness` scrive `incomplete` ↔ `ready`, `readyAt`, `readinessIssues` (solo modulo «Gestionale» acceso; stati F3 intatti)
+- → **Elenco comuni (REG-879)**: luogo di nascita alla data e residenza di oggi; stati e comuni cessati = avviso
+- → **Foto e firma Portale**: `checkPortalImage` (`lib/portal-image-specs.ts`)
+- ← **Motorizzazione (003 #13)**: riusa `evaluateDossier` e aggiunge solo i controlli d'invio
+- ← **Fascicolo F1 (T-1.3/1.4/1.9, T-1.23, T-1.37)**: costruisce lo `StudentDossier` e mostra `issues` (`field` = link «Correggi»)
