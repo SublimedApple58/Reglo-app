@@ -597,7 +597,7 @@ autoscuole-reminders.ts → communications.ts →
 - ← **Lettura documenti (REG-850)**: riusa `parseTaxCode`, `compareTaxCode`, `checkBirthPlace` e `CHECK_MESSAGES` (codici `mrz_*`, `tax_code_not_read`, `tax_code_differs_from_known`, `document_kind_mismatch`)
 
 ### Certificato medico (REG-851)
-- → **Pratica (REG-847)**: scrive `AutoscuolaCase.medical*` della pratica aperta
+- → **Pratica (REG-847)**: scrive `AutoscuolaCase.medical*` della pratica aperta; REG-962 scrive `medicalHistoryVerifiedAt/ById` (solo la segreteria, contenuto mai salvato)
 - → **Controlli (REG-852)**: voce `medical_certificate` (`MEDICAL_VISIT_VALIDITY_MONTHS`, `addMonths`)
 - → **Documenti (REG-846/849)**: la foto della ricevuta è il documento `medical_receipt`
 - ← **App (REG-857)**, **scheda Fascicolo web (REG-865)**, **solleciti scadenze (REG-870)** (`medicalExpiresAt`)

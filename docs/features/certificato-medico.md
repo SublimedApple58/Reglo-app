@@ -32,6 +32,9 @@ Allievo e segreteria scrivono, gli istruttori leggono (`resolveStudentAccess`).
 
 ## Collegati
 
-- REG-962: certificato anamnestico, verificato a mano dalla segreteria.
+- **REG-962, certificato anamnestico** del medico curante: la segreteria lo verifica a mano e mette la spunta. Sulla pratica restano solo `medicalHistoryVerifiedAt` e `medicalHistoryVerifiedById` (migrazione `20261209150000_reg962_medical_history`): **il contenuto non si salva mai**.
+  - `GET /api/students/{me|id}/medical-history`: per ogni pratica aperta, quando e da chi è stato verificato; lo vedono allievo, segreteria e istruttori.
+  - `PUT { caseId?, verified }`: solo la segreteria. Né l'allievo su di sé né l'istruttore possono metterla. Campi in più (es. note) danno 400.
+  - File: `app/api/students/[studentUserId]/medical-history/route.ts`, test `tests/integration/api/medical-history.test.ts`.
 - REG-963: visita medica in sede.
 - REG-964: prima fase del certificato dall'autoscuola, via web service.

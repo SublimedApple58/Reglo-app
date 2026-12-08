@@ -597,12 +597,16 @@ model AutoscuolaCase {
   readinessIssues Json?
 
   // ── Certificato medico (F1, dalla ricevuta del medico) ──
-  medicalProtocol     String?
-  medicalVisitAt      DateTime? @db.Timestamp(6)
+  medicalProtocol            String?
+  medicalVisitAt             DateTime? @db.Timestamp(6)
   /// `monocratic` (medico singolo) | `commission` (commissione medica locale).
-  medicalDoctorType   String?
+  medicalDoctorType          String?
   /// Lenti e prescrizioni (codici/annotazioni), mai la diagnosi.
-  medicalRestrictions Json?
+  medicalRestrictions        Json?
+  /// Certificato anamnestico del medico curante (REG-962): la segreteria lo
+  /// guarda e mette la spunta. Il contenuto non si salva mai: solo quando e chi.
+  medicalHistoryVerifiedAt   DateTime? @db.Timestamp(6)
+  medicalHistoryVerifiedById String?   @db.Uuid
 
   // ── Foglio rosa e tentativi (F3; a mano finche' F3 non e' attivo) ──
   pinkSheetIssuedAt DateTime? @db.Timestamp(6)
