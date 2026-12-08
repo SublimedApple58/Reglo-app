@@ -275,6 +275,12 @@ export const CHECK_MESSAGES: Record<string, (p: Record<string, string | number>)
   guardian_missing: () => "Sei minorenne: servono i dati di un genitore.",
   guardian_pending: () => "Il genitore deve ancora completare dati, documento e firma.",
   license_category_missing: () => "Manca la patente da prendere.",
+  // Lettura dei documenti sul telefono (REG-850).
+  mrz_not_found: () => "Non siamo riusciti a leggere le righe in fondo al documento: controlla i dati.",
+  mrz_check_failed: () => "Alcuni dati del documento non sono stati letti con certezza: controllali.",
+  document_kind_mismatch: () => "Il documento fotografato sembra di un altro tipo: controlla di aver scelto quello giusto.",
+  tax_code_not_read: () => "Non siamo riusciti a leggere il codice fiscale: scrivilo a mano.",
+  tax_code_differs_from_known: () => "Il codice fiscale del documento è diverso da quello già inserito.",
   age_below_category_minimum: (p) =>
     `Per la ${p.category} servono ${p.minAge} anni${p.exception ? ` (${p.exception})` : ""}: ora ne ha ${p.age}.`,
 };

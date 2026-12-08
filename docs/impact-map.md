@@ -227,6 +227,7 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **Backoffice** (`BackofficeCompaniesPage` drawer): card «Reglo Gestionale», unico posto dove si accende
 - → **Foto e firma allievo**: variante Portale `official` (limiti ufficiali, 200 dpi) solo col modulo acceso, `legacy` (file di prima) per tutte le altre
 - → **Elenco comuni** (`/api/geo/*`): 403 a modulo spento
+- → **Lettura documenti** (`/api/documents/read`, REG-850): 403 a modulo spento
 - ← **Tutte le Fasi del gestionale** (fascicolo, cassa, Motorizzazione): ogni route/action/job parte da `requireGestionaleAccess()` / `isGestionaleEnabled()`
 
 ### Motorizzazione (REG-878, solo specifiche)
@@ -593,3 +594,11 @@ autoscuole-reminders.ts → communications.ts →
 - → **Foto e firma Portale**: `checkPortalImage` (`lib/portal-image-specs.ts`)
 - ← **Motorizzazione (003 #13)**: riusa `evaluateDossier` e aggiunge solo i controlli d'invio
 - ← **Fascicolo F1 (T-1.3/1.4/1.9, T-1.23, T-1.37)**: costruisce lo `StudentDossier` e mostra `issues` (`field` = link «Correggi»)
+- ← **Lettura documenti (REG-850)**: riusa `parseTaxCode`, `compareTaxCode`, `checkBirthPlace` e `CHECK_MESSAGES` (codici `mrz_*`, `tax_code_not_read`, `tax_code_differs_from_known`, `document_kind_mismatch`)
+
+### Lettura dei documenti senza AI (REG-850)
+- → **Controlli sui dati dell'allievo (REG-852)**: confronto codice fiscale ↔ MRZ/patente, luogo di nascita, scadenza
+- → **Elenco comuni (REG-879)**: comune o stato di nascita dal codice catastale del codice fiscale, alla data di nascita
+- → **Modulo Gestionale (REG-961)**: `guardGestionaleRoute()` (anche `/api/geo/*` la usa ora), 403 a modulo spento
+- ← **App allievo (REG-853 tessera, REG-854 documento)**: scanner del telefono + OCR sul dispositivo, poi `POST /api/documents/read`; conferma dell'allievo (anteprime m04–m07)
+- ← **Pagina del genitore (REG-861)**: stessa API per il documento del genitore
