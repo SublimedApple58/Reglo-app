@@ -30,6 +30,7 @@ import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { LoadingDots } from "@/components/ui/loading-dots";
 import { SignupStartPhaseSection } from "@/components/pages/Autoscuole/settings/SignupStartPhaseSection";
 import PaymentsSettingsPane from "@/components/pages/Autoscuole/PaymentsSettingsPane";
+import { CountUnitSetting } from "@/components/pages/Autoscuole/settings/CountUnitSetting";
 import {
   LICENSE_PATH_BUCKETS as LICENSE_PATH_BUCKET_KEYS,
   LICENSE_PATH_BUCKET_CATEGORIES,
@@ -101,8 +102,9 @@ export type BookingsTabProps = {
   setWeeklyBookingLimitEnabled: React.Dispatch<React.SetStateAction<boolean>>;
   weeklyBookingLimit: number;
   setWeeklyBookingLimit: (v: number) => void;
-  weeklyBookingLimitUnit: WeeklyLimitUnit;
-  setWeeklyBookingLimitUnit: (v: WeeklyLimitUnit) => void;
+  /** REG-840: «Le guide si contano» (unità unica, si cambia col dialogo di passaggio). */
+  countUnit: WeeklyLimitUnit;
+  onCountUnitSwitched: (v: WeeklyLimitUnit) => void;
   weeklyBookingLimitMinutes: number;
   setWeeklyBookingLimitMinutes: (v: number) => void;
   weeklyLimitCountsGroupLessons: boolean;
@@ -111,6 +113,8 @@ export type BookingsTabProps = {
   setAutoBookingBlockEnabled: React.Dispatch<React.SetStateAction<boolean>>;
   autoBookingBlockThreshold: number;
   setAutoBookingBlockThreshold: (v: number) => void;
+  autoBookingBlockThresholdMinutes: number;
+  setAutoBookingBlockThresholdMinutes: (v: number) => void;
   examPriorityEnabled: boolean;
   setExamPriorityEnabled: React.Dispatch<React.SetStateAction<boolean>>;
   examPriorityDaysBeforeExam: number;
@@ -239,7 +243,15 @@ function NumberField({
 }
 
 /** REG-782: ore del limite settimanale («4», «4,5», «4:30») → minuti, commit su blur/Invio. */
-function HoursField({ value, onCommit }: { value: number; onCommit: (minutes: number) => void }) {
+function HoursField({
+  value,
+  onCommit,
+  testId = "weekly-limit-hours",
+}: {
+  value: number;
+  onCommit: (minutes: number) => void;
+  testId?: string;
+}) {
   const [draft, setDraft] = React.useState(minutesToHoursInput(value));
   React.useEffect(() => setDraft(minutesToHoursInput(value)), [value]);
   const commit = () => {
@@ -262,9 +274,37 @@ function HoursField({ value, onCommit }: { value: number; onCommit: (minutes: nu
       onKeyDown={(e) => {
         if (e.key === "Enter") (e.target as HTMLInputElement).blur();
       }}
-      data-testid="weekly-limit-hours"
+      data-testid={testId}
       className="w-[120px] rounded-[14px] border-0 bg-white px-3.5 py-[11px] text-sm font-medium text-foreground shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
     />
+  );
+}
+
+/** REG-840: il campo cambia con l'unità con una dissolvenza breve, senza salti. */
+function UnitSwap({ unit, children }: { unit: WeeklyLimitUnit; children: React.ReactNode }) {
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={unit}
+        initial={{ opacity: 0, y: 3 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -3 }}
+        transition={{ duration: 0.16, ease: [0.32, 0.72, 0, 1] }}
+      >
+        {children}
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
+/** REG-840: sotto il campo, in grigio, da dove viene l'unità (e le ore a parole). */
+function UnitHint({ unit, minutes }: { unit: WeeklyLimitUnit; minutes: number }) {
+  return (
+    <div className="mt-2 text-xs font-medium text-[#929292]">
+      {unit === "minutes"
+        ? `${formatDrivingMinutes(minutes)}. Conta la durata di ogni guida, come scelto in Generali.`
+        : "Ogni guida conta una, come scelto in Generali."}
+    </div>
   );
 }
 
@@ -795,8 +835,8 @@ export default function BookingsTab({
   setWeeklyBookingLimitEnabled,
   weeklyBookingLimit,
   setWeeklyBookingLimit,
-  weeklyBookingLimitUnit,
-  setWeeklyBookingLimitUnit,
+  countUnit,
+  onCountUnitSwitched,
   weeklyBookingLimitMinutes,
   setWeeklyBookingLimitMinutes,
   weeklyLimitCountsGroupLessons,
@@ -805,6 +845,8 @@ export default function BookingsTab({
   setAutoBookingBlockEnabled,
   autoBookingBlockThreshold,
   setAutoBookingBlockThreshold,
+  autoBookingBlockThresholdMinutes,
+  setAutoBookingBlockThresholdMinutes,
   examPriorityEnabled,
   setExamPriorityEnabled,
   examPriorityDaysBeforeExam,
@@ -856,6 +898,10 @@ export default function BookingsTab({
 
       {/* ══ GENERALI ══ */}
       <div className={cn("divide-y divide-[#ebebeb]", subTab !== "generali" && "hidden")}>
+        {/* REG-840: l'unità unica, letta da crediti, limite settimanale e blocco. */}
+        <div className="py-6">
+          <CountUnitSetting unit={countUnit} onSwitched={onCountUnitSwitched} />
+        </div>
         <div className="py-6">
           <StudentBookingField
             value={{
@@ -1050,43 +1096,24 @@ export default function BookingsTab({
           />
           {weeklyBookingLimitEnabled && (
             <>
-              {/* REG-782: lo stesso limite, a guide o a ore (minuti). */}
-              <FieldBlock label="Massimo per allievo">
-                <div className="flex items-center gap-3">
-                  {weeklyBookingLimitUnit === "minutes" ? (
+              {/* REG-782: lo stesso limite, a guide o a ore (minuti). REG-840:
+                  l'unità è quella di «Le guide si contano», in Generali; i due
+                  valori restano salvati. */}
+              <FieldBlock label={countUnit === "minutes" ? "Ore di guida per allievo" : "Guide per allievo"}>
+                <UnitSwap unit={countUnit}>
+                  {countUnit === "minutes" ? (
                     <HoursField value={weeklyBookingLimitMinutes} onCommit={setWeeklyBookingLimitMinutes} />
                   ) : (
                     <NumberField value={weeklyBookingLimit} min={1} max={50} onCommit={setWeeklyBookingLimit} />
                   )}
-                  <Select
-                    value={weeklyBookingLimitUnit}
-                    onValueChange={(v) => setWeeklyBookingLimitUnit(v as WeeklyLimitUnit)}
-                  >
-                    <SelectTrigger
-                      className={cn(SELECT_TRIGGER_CLASS, "w-[150px]")}
-                      data-testid="weekly-limit-unit"
-                    >
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="lessons">guide</SelectItem>
-                      <SelectItem value="minutes">ore</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                {weeklyBookingLimitUnit === "minutes" && (
-                  <div className="mt-2 text-xs font-medium text-[#929292]">
-                    {formatDrivingMinutes(weeklyBookingLimitMinutes)
-                      .replace(/ e (\d+)$/, " e $1 minuti")}
-                    . Conta la durata di ogni guida.
-                  </div>
-                )}
+                </UnitSwap>
+                <UnitHint unit={countUnit} minutes={weeklyBookingLimitMinutes} />
               </FieldBlock>
               <SettingRow
                 nested
                 title="Le guide di gruppo contano"
                 description={
-                  weeklyBookingLimitUnit === "minutes"
+                  countUnit === "minutes"
                     ? "Un posto in una guida di gruppo conta con la sua durata. Gli esami non contano mai."
                     : "Un posto in una guida di gruppo vale come una guida. Gli esami non contano mai."
                 }
@@ -1188,22 +1215,43 @@ export default function BookingsTab({
 
         <div className="py-6">
           <SettingRow
-            title="Blocca chi ha troppe guide da pagare"
+            title="Blocca chi ha troppo da pagare"
             titleExtra={
               <InfoTooltip text="Usa lo stesso blocco del blocco manuale. L'allievo viene sbloccato in automatico quando torna sotto soglia. Se lo sblocchi tu a mano, non verrà ribloccato per lo stesso debito residuo." />
             }
-            description="Quando un allievo supera il numero di guide da pagare non ancora saldate, le sue prenotazioni vengono bloccate automaticamente finché non salda."
+            description={
+              countUnit === "minutes"
+                ? "Quando un allievo arriva a queste ore di guida da pagare, le sue prenotazioni si bloccano finché non salda."
+                : "Quando un allievo arriva a queste guide da pagare, le sue prenotazioni si bloccano finché non salda."
+            }
             checked={autoBookingBlockEnabled}
             onToggle={() => setAutoBookingBlockEnabled((prev) => !prev)}
           />
           {autoBookingBlockEnabled && (
-            <FieldBlock label="Guide da pagare non saldate che fanno scattare il blocco">
-              <NumberField
-                value={autoBookingBlockThreshold}
-                min={1}
-                max={50}
-                onCommit={setAutoBookingBlockThreshold}
-              />
+            <FieldBlock
+              label={
+                countUnit === "minutes"
+                  ? "Ore da pagare che fanno scattare il blocco"
+                  : "Guide da pagare che fanno scattare il blocco"
+              }
+            >
+              <UnitSwap unit={countUnit}>
+                {countUnit === "minutes" ? (
+                  <HoursField
+                    value={autoBookingBlockThresholdMinutes}
+                    onCommit={setAutoBookingBlockThresholdMinutes}
+                    testId="unpaid-block-hours"
+                  />
+                ) : (
+                  <NumberField
+                    value={autoBookingBlockThreshold}
+                    min={1}
+                    max={50}
+                    onCommit={setAutoBookingBlockThreshold}
+                  />
+                )}
+              </UnitSwap>
+              <UnitHint unit={countUnit} minutes={autoBookingBlockThresholdMinutes} />
             </FieldBlock>
           )}
         </div>
@@ -1322,7 +1370,7 @@ export default function BookingsTab({
       {/* Ex pane "Fatturazione e pagamenti": self-contained, auto-save. */}
       {!consortium && (
         <div className={cn(subTab !== "crediti" && "hidden")}>
-          <PaymentsSettingsPane />
+          <PaymentsSettingsPane countUnit={countUnit} onOpenCountUnit={() => setSubTab("generali")} />
         </div>
       )}
 

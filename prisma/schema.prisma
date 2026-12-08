@@ -355,11 +355,11 @@ model CompanyService {
 }
 
 model CompanyMember {
-  companyId                 String                 @db.Uuid
-  userId                    String                 @db.Uuid
-  role                      String                 @default("member")
-  autoscuolaRole            AutoscuolaRole         @default(STUDENT)
-  studentPhase              AutoscuolaStudentPhase @default(PRATICA)
+  companyId                      String                 @db.Uuid
+  userId                         String                 @db.Uuid
+  role                           String                 @default("member")
+  autoscuolaRole                 AutoscuolaRole         @default(STUDENT)
+  studentPhase                   AutoscuolaStudentPhase @default(PRATICA)
   /// Numero della patente conseguita, inserito a mano quando si registra un
   /// esame come "idoneo" — oppure dall'anagrafica, per chi arriva già patentato
   /// (comunissimo in consorzio: la CQC si fa su chi ha la C da anni).
@@ -367,72 +367,75 @@ model CompanyMember {
   /// resta valido anche se quell'esame viene annullato o ripulito. Facoltativo
   /// anche per un idoneo: il numero spesso si conosce giorni dopo, e non deve
   /// impedire di registrare subito l'esito.
-  licenseNumber             String?
-  licenseObtainedAt         DateTime?              @db.Timestamp(6)
+  licenseNumber                  String?
+  licenseObtainedAt              DateTime?              @db.Timestamp(6)
   /// When the student was first granted a quiz license seat by the school owner.
   /// Null = never granted. Once set, the seat is "burnt" for life on this student
   /// (nominal license, non-reassignable). Drives the quiz tab visibility in mobile.
-  quizSeatGrantedAt         DateTime?
+  quizSeatGrantedAt              DateTime?
   /// When the student's phase was explicitly classified by the school owner
   /// (i.e. not the default migration value). Null = still "default migration"
   /// (drives the yellow "Conferma fase" badge in the titolare drawer).
-  phaseClassifiedAt         DateTime?
-  bookingBlocked            Boolean                @default(false)
+  phaseClassifiedAt              DateTime?
+  bookingBlocked                 Boolean                @default(false)
   /// Origin of an active booking block, so the unpaid-debt automation knows
   /// which blocks it owns. "manual" = set by the owner (automation never
   /// touches it); "unpaid_threshold" = set by the auto-block automation
   /// (auto-released when the student drops below the threshold). Null = not
   /// blocked, or a legacy manual block (treated as manual for safety).
   /// See lib/autoscuole/unpaid-auto-block.ts.
-  bookingBlockReason        String?
+  bookingBlockReason             String?
   /// Dismissal watermark for the unpaid-debt auto-block: when the owner manually
   /// unblocks a student, we store the unpaid-lesson count at that moment so the
   /// automation won't immediately re-block for the same residual debt. It
   /// re-blocks only if the debt later rises ABOVE this level, or drops below the
   /// threshold and climbs back up. Null = no active dismissal.
-  unpaidBlockClearedAtCount Int?
+  unpaidBlockClearedAtCount      Int?
+  /// REG-840: lo stesso watermark in minuti da pagare (autoscuola «a tempo").
+  /// Scritto sempre insieme a quello in guide: cambiare unità non riblocca.
+  unpaidBlockClearedAtMinutes    Int?
   /// Scadenza di un blocco prenotazioni MANUALE a tempo (REG-442): istante di
   /// fine della giornata scelta (Europe/Rome) oltre il quale il blocco decade da
   /// solo. Null = blocco indefinito (comportamento storico) oppure nessun blocco.
   /// Significativo solo con bookingBlockReason="manual": l'auto-block per debito
   /// non usa scadenze. Vedi lib/autoscuole/booking-block-expiry.ts.
-  bookingBlockUntil         DateTime?
-  weeklyBookingLimitExempt  Boolean                @default(false)
-  examPriorityOverride      Boolean?
-  assignedInstructorId      String?                @db.Uuid
+  bookingBlockUntil              DateTime?
+  weeklyBookingLimitExempt       Boolean                @default(false)
+  examPriorityOverride           Boolean?
+  assignedInstructorId           String?                @db.Uuid
   /// True when the student joined the autoscuola in autonomy via the mobile
   /// sign-up (POST /api/mobile/auth/student-register), as opposed to being added
   /// manually by staff. Self-registered students must pick their own license path
   /// at first access (REG-410): the mobile license-path gate shows while
   /// `selfRegistered && licenseCategory == null`. Default false = never gated
   /// (covers staff-created students and every pre-existing member).
-  selfRegistered            Boolean                @default(false)
+  selfRegistered                 Boolean                @default(false)
   /// License path the student is pursuing (PRATICA phase). Part of the Vehicles
   /// module: drives category-aware slot matching only when vehiclesEnabled.
   /// Null on non-student members. Values: B | AM | A1 | A2 | A (see lib/autoscuole/license.ts).
-  licenseCategory           String?
+  licenseCategory                String?
   /// Transmission of the pursued license: manual | automatic.
-  transmission              String?
+  transmission                   String?
   /// Whether this student may participate in group driving lessons (Guide di gruppo).
   /// Opt-in, default false. Only meaningful when limits.groupLessonsEnabled is on.
-  groupLessonsOptIn         Boolean                @default(false)
+  groupLessonsOptIn              Boolean                @default(false)
   /// Internal "pronto per l'esame" signal set by titolare (web) or istruttore
   /// (mobile) on PRATICA students. NON-binding: does not gate exam/lesson booking,
   /// never exposed to the student app. Only differentiates ready vs not-ready in
   /// the exam-creation pickers. Auto-cleared when the student leaves PRATICA.
-  examReady                 Boolean                @default(false)
+  examReady                      Boolean                @default(false)
   /// When examReady was last set to true (drives "pronto da N giorni"). Null when not ready.
-  examReadyAt               DateTime?
+  examReadyAt                    DateTime?
   /// User (titolare/istruttore) who marked the student ready. Null when not ready.
-  examReadyBy               String?                @db.Uuid
+  examReadyBy                    String?                @db.Uuid
   /// Default driving-lesson location for this student (REG-392). Set by
   /// instructor/owner from the student detail (web + mobile). When booking a
   /// lesson for this student, the location field pre-fills to this value. Null =
   /// no default → the form falls back to the company sede as before.
-  defaultLocationId         String?                @db.Uuid
+  defaultLocationId              String?                @db.Uuid
   /// Solo membri di una company consorzio: l'autoscuola consorziata di
   /// appartenenza dell'allievo. Null su tutte le autoscuole normali.
-  consorzioSchoolId         String?                @db.Uuid
+  consorzioSchoolId              String?                @db.Uuid
   /// Percorso patente **aperto** dell'allievo (REG-458). Null = nessun percorso in
   /// corso: o non e' ancora stato aperto, o l'ultimo si e' chiuso (patente presa o
   /// percorso abbandonato). I campi `licenseCategory`, `transmission`,
@@ -441,16 +444,16 @@ model CompanyMember {
   /// ~560 letture sparse per il prodotto di non cambiare di una riga.
   /// Chi scrive passa SEMPRE da `lib/actions/autoscuole-license-paths.actions.ts`,
   /// che aggiorna riga e specchio nella stessa transazione.
-  activeLicensePathId       String?                @db.Uuid
+  activeLicensePathId            String?                @db.Uuid
   /// REG-802: quando l'allievo ha confermato le sue disponibilità (fasce per
   /// giorno) dall'app. Null = mai confermate col modello nuovo (anche se ha una
   /// riga legacy). Le disponibilità stanno in `AutoscuolaWeeklyAvailability`.
-  availabilityConfirmedAt   DateTime?              @db.Timestamp(6)
+  availabilityConfirmedAt        DateTime?              @db.Timestamp(6)
   /// REG-802: «Configura in seguito» sullo step Disponibilità (solo chi non è
   /// ancora in fase guide). Fino a questa data lo step non si ripropone.
-  availabilityPromptSnoozedUntil DateTime?         @db.Timestamp(6)
-  createdAt                 DateTime               @default(now()) @db.Timestamp(6)
-  updatedAt                 DateTime               @updatedAt
+  availabilityPromptSnoozedUntil DateTime?              @db.Timestamp(6)
+  createdAt                      DateTime               @default(now()) @db.Timestamp(6)
+  updatedAt                      DateTime               @updatedAt
 
   company                  Company                         @relation(fields: [companyId], references: [id], onDelete: Cascade)
   user                     User                            @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -726,7 +729,7 @@ model AutoscuolaAppointment {
   creditLedger             AutoscuolaStudentLessonCreditLedger[]
   /// REG-637: storico dei gesti manuali sullo stato pagamento.
   paymentEvents            AutoscuolaAppointmentPaymentEvent[]
-  outcomeBy                User?                     @relation("AutoscuolaAppointmentOutcomeBy", fields: [outcomeByUserId], references: [id], onDelete: SetNull)
+  outcomeBy                User?                                 @relation("AutoscuolaAppointmentOutcomeBy", fields: [outcomeByUserId], references: [id], onDelete: SetNull)
   colleagueEdits           AutoscuolaAppointmentColleagueEdit[]
   /// REG-638 Reglo Road: sessione GPS della guida (una sola per guida).
   roadSession              RoadSession?
@@ -2812,32 +2815,32 @@ model RoadPointBatch {
 /// (es. "stop") oppure "custom:<id>"; `label` è la copia del nome al momento
 /// della segnalazione, così rinominare/togliere una voce custom non cambia lo storico.
 model RoadMarker {
-  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  sessionId  String   @db.Uuid
-  companyId  String   @db.Uuid
-  clientId   String   @unique
-  kind       String
-  label      String
-  note       String?
-  lat        Float
-  lng        Float
-  street     String?
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  sessionId      String    @db.Uuid
+  companyId      String    @db.Uuid
+  clientId       String    @unique
+  kind           String
+  label          String
+  note           String?
+  lat            Float
+  lng            Float
+  street         String?
   /// Segno della segnalazione: "good" (fatto bene) | "bad" (da migliorare).
   /// Null = segnalazioni nate prima del segno (neutre).
-  sentiment  String?
+  sentiment      String?
   /// Road novembre R7: «zona» = tratto della strada percorsa lungo 50 | 100 | 200 m,
   /// centrato sul punto (null = punto). Nei punti critici conta il centro (lat/lng).
   /// Regole in lib/autoscuole/road/marker-extent.ts.
-  extentM    Int?
+  extentM        Int?
   /// R7: il tratto ([lat, lng][]) ricavato dalla traccia della guida a guida finita
   /// (null = non ancora calcolato, o la segnalazione è lontana dalla strada percorsa).
-  extent     Json?
+  extent         Json?
   /// REG-801: l'allievo a cui va la segnalazione. Nelle guide di gruppo è
   /// obbligatorio (un partecipante); nelle singole è l'allievo della sessione
   /// (null sulle segnalazioni nate prima: lì vale `RoadSession.studentId`).
-  studentId  String?  @db.Uuid
-  recordedAt DateTime @db.Timestamp(6)
-  createdAt  DateTime @default(now()) @db.Timestamp(6)
+  studentId      String?   @db.Uuid
+  recordedAt     DateTime  @db.Timestamp(6)
+  createdAt      DateTime  @default(now()) @db.Timestamp(6)
   /// REG-832: chi l'ha modificata (o aggiunta) a guida finita, e quando. Null =
   /// com'è nata in guida. `editedAt` = `createdAt` vuol dire «aggiunta dopo».
   editedByUserId String?   @db.Uuid

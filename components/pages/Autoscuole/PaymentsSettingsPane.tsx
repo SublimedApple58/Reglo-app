@@ -20,7 +20,7 @@ import {
   SETTING_SELECT_TRIGGER_CLASS,
   SettingRow,
 } from "@/components/pages/Autoscuole/settings/SettingRow";
-import { CreditUnitSwitchDialog } from "@/components/pages/Autoscuole/settings/CreditUnitSwitchDialog";
+import { Button } from "@/components/ui/button";
 import type { LessonCreditUnit } from "@/lib/autoscuole/lesson-credit-unit";
 
 /**
@@ -50,16 +50,19 @@ type SettingsPatch = {
   penaltyCutoffHoursPreset?: (typeof CUTOFF_PRESETS)[number];
 };
 
-function PaymentsSettingsPane() {
+function PaymentsSettingsPane({
+  countUnit,
+  onOpenCountUnit,
+}: {
+  /** REG-840: «Le guide si contano», scelta in Generali. */
+  countUnit: LessonCreditUnit;
+  onOpenCountUnit: () => void;
+}) {
   const toast = useFeedbackToast();
   const [loaded, setLoaded] = React.useState(false);
   const [creditFlowEnabled, setCreditFlowEnabled] = React.useState(false);
   const [creditsRequired, setCreditsRequired] = React.useState(true);
   const [cutoffHours, setCutoffHours] = React.useState("24");
-  const [creditUnit, setCreditUnit] = React.useState<LessonCreditUnit>("lessons");
-  // Il dialogo tiene l'unità di arrivo anche mentre si chiude (niente titolo che cambia).
-  const [switchOpen, setSwitchOpen] = React.useState(false);
-  const [switchTo, setSwitchTo] = React.useState<LessonCreditUnit>("minutes");
 
   React.useEffect(() => {
     let active = true;
@@ -70,7 +73,6 @@ function PaymentsSettingsPane() {
         setCreditFlowEnabled(Boolean(res.data.lessonCreditFlowEnabled));
         setCreditsRequired(res.data.lessonCreditsRequired !== false);
         setCutoffHours(String(res.data.penaltyCutoffHoursPreset));
-        setCreditUnit(res.data.lessonCreditUnit);
       } else {
         toast.error({
           description: res.message ?? "Impossibile caricare crediti e annullamenti.",
@@ -130,36 +132,29 @@ function PaymentsSettingsPane() {
             onToggle={() => save({ lessonCreditsRequired: !creditsRequired })}
           />
         )}
+        {/* REG-840: «Un credito vale» non è più una scelta: i crediti seguono
+            «Le guide si contano», in Generali. Qui resta detto, con la strada
+            per cambiarlo. */}
         {creditFlowEnabled && (
           <div className="mt-5">
             <SettingRow
               stack
-              title="Un credito vale"
+              title={countUnit === "minutes" ? "I crediti si contano a tempo" : "I crediti si contano a guide"}
               description={
-                creditUnit === "minutes"
+                countUnit === "minutes"
                   ? "Ogni guida scala la sua durata: una da 30 minuti scala mezz'ora."
                   : "Ogni guida scala un credito, qualunque sia la durata."
               }
               control={
-                <Select
-                  value={creditUnit}
-                  onValueChange={(value) => {
-                    if (value === creditUnit) return;
-                    setSwitchTo(value as LessonCreditUnit);
-                    setSwitchOpen(true);
-                  }}
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full shrink-0 sm:w-auto"
+                  onClick={onOpenCountUnit}
+                  data-testid="lesson-credit-unit"
                 >
-                  <SelectTrigger
-                    className={cn(SETTING_SELECT_TRIGGER_CLASS, "w-full shrink-0 sm:w-[200px]")}
-                    data-testid="lesson-credit-unit"
-                  >
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="lessons">Una guida</SelectItem>
-                    <SelectItem value="minutes">Tempo di guida</SelectItem>
-                  </SelectContent>
-                </Select>
+                  Cambia in Generali
+                </Button>
               }
             />
           </div>
@@ -194,12 +189,6 @@ function PaymentsSettingsPane() {
           }
         />
       </div>
-      <CreditUnitSwitchDialog
-        open={switchOpen}
-        toUnit={switchTo}
-        onOpenChange={setSwitchOpen}
-        onSwitched={setCreditUnit}
-      />
     </div>
   );
 }

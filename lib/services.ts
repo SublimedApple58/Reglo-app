@@ -26,6 +26,8 @@ export type ServiceLimits = {
    * da pagare non saldate. Impostazione a livello di autoscuola. */
   autoBookingBlockEnabled?: boolean;
   autoBookingBlockThreshold?: number;
+  /** REG-840: soglia del blocco a tempo, in minuti. */
+  autoBookingBlockThresholdMinutes?: number;
   examPriorityEnabled?: boolean;
   examPriorityDaysBeforeExam?: number;
   examPriorityBlockNonExam?: boolean;

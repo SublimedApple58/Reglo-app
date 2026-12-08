@@ -3,9 +3,9 @@ import { normalizeBookingSlotDurations } from "@/lib/autoscuole/lesson-policy";
 import {
   DEFAULT_WEEKLY_LIMIT_MINUTES,
   parseWeeklyLimitMinutes,
-  parseWeeklyLimitUnit,
   type WeeklyLimitUnit,
 } from "@/lib/autoscuole/weekly-lessons";
+import { readCountUnit } from "@/lib/autoscuole/lesson-credit-unit";
 import type {
   AppBookingActors,
   AppBookingActorsByPath,
@@ -50,7 +50,10 @@ export type InstructorSettings = {
   // Limite settimanale
   weeklyBookingLimitEnabled?: boolean;
   weeklyBookingLimit?: number;
-  /** REG-782: limite a guide o a ore (minuti). */
+  /**
+   * REG-782: limite a guide o a ore. REG-840: ignorato, l'unità è quella
+   * dell'autoscuola; resta solo per leggere i JSON salvati prima.
+   */
   weeklyBookingLimitUnit?: WeeklyLimitUnit;
   weeklyBookingLimitMinutes?: number;
   // Notifiche slot vuoti
@@ -163,9 +166,8 @@ export function parseInstructorSettings(raw: unknown): InstructorSettings {
   if (typeof obj.weeklyBookingLimit === "number" && Number.isInteger(obj.weeklyBookingLimit) && obj.weeklyBookingLimit >= 1 && obj.weeklyBookingLimit <= 50) {
     result.weeklyBookingLimit = obj.weeklyBookingLimit;
   }
-  if (obj.weeklyBookingLimitUnit === "lessons" || obj.weeklyBookingLimitUnit === "minutes") {
-    result.weeklyBookingLimitUnit = obj.weeklyBookingLimitUnit;
-  }
+  // REG-840: `weeklyBookingLimitUnit` salvato sul cluster non si legge più:
+  // l'unità è quella dell'autoscuola.
   const clusterLimitMinutes = parseWeeklyLimitMinutes(obj.weeklyBookingLimitMinutes);
   if (clusterLimitMinutes !== null) result.weeklyBookingLimitMinutes = clusterLimitMinutes;
 
@@ -254,7 +256,9 @@ export function buildCompanyBookingDefaults(limits: Record<string, unknown>): Co
     bookingCutoffTime: typeof limits.bookingCutoffTime === "string" && BOOKING_CUTOFF_TIME_RE.test(limits.bookingCutoffTime) ? limits.bookingCutoffTime : "18:00",
     weeklyBookingLimitEnabled: limits.weeklyBookingLimitEnabled === true,
     weeklyBookingLimit: typeof limits.weeklyBookingLimit === "number" && limits.weeklyBookingLimit >= 1 ? limits.weeklyBookingLimit : 3,
-    weeklyBookingLimitUnit: parseWeeklyLimitUnit(limits.weeklyBookingLimitUnit),
+    // REG-840: l'unità del limite è quella unica dell'autoscuola («Le guide si
+    // contano»), non più una scelta del limite né del cluster.
+    weeklyBookingLimitUnit: readCountUnit(limits),
     weeklyBookingLimitMinutes: parseWeeklyLimitMinutes(limits.weeklyBookingLimitMinutes) ?? DEFAULT_WEEKLY_LIMIT_MINUTES,
     emptySlotNotificationEnabled: limits.emptySlotNotificationEnabled === true,
     emptySlotNotificationTarget: limits.emptySlotNotificationTarget === "availability_matching" ? "availability_matching" : "all",
@@ -401,7 +405,6 @@ export async function resolveEffectiveBookingSettings(
   if (settings.bookingCutoffTime !== undefined) base.bookingCutoffTime = settings.bookingCutoffTime;
   if (typeof settings.weeklyBookingLimitEnabled === "boolean") base.weeklyBookingLimitEnabled = settings.weeklyBookingLimitEnabled;
   if (settings.weeklyBookingLimit !== undefined) base.weeklyBookingLimit = settings.weeklyBookingLimit;
-  if (settings.weeklyBookingLimitUnit !== undefined) base.weeklyBookingLimitUnit = settings.weeklyBookingLimitUnit;
   if (settings.weeklyBookingLimitMinutes !== undefined) base.weeklyBookingLimitMinutes = settings.weeklyBookingLimitMinutes;
   if (typeof settings.emptySlotNotificationEnabled === "boolean") base.emptySlotNotificationEnabled = settings.emptySlotNotificationEnabled;
   if (settings.emptySlotNotificationTarget !== undefined) base.emptySlotNotificationTarget = settings.emptySlotNotificationTarget;
@@ -451,7 +454,6 @@ export async function resolveEffectiveSettingsForInstructor(
   if (settings.bookingCutoffTime !== undefined) result.bookingCutoffTime = settings.bookingCutoffTime;
   if (typeof settings.weeklyBookingLimitEnabled === "boolean") result.weeklyBookingLimitEnabled = settings.weeklyBookingLimitEnabled;
   if (settings.weeklyBookingLimit !== undefined) result.weeklyBookingLimit = settings.weeklyBookingLimit;
-  if (settings.weeklyBookingLimitUnit !== undefined) result.weeklyBookingLimitUnit = settings.weeklyBookingLimitUnit;
   if (settings.weeklyBookingLimitMinutes !== undefined) result.weeklyBookingLimitMinutes = settings.weeklyBookingLimitMinutes;
   if (typeof settings.emptySlotNotificationEnabled === "boolean") result.emptySlotNotificationEnabled = settings.emptySlotNotificationEnabled;
   if (settings.emptySlotNotificationTarget !== undefined) result.emptySlotNotificationTarget = settings.emptySlotNotificationTarget;

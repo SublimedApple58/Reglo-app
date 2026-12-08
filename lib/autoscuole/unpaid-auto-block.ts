@@ -1,5 +1,8 @@
 import { prisma } from "@/db/prisma";
+import { readCountUnit, type CountUnit, type UnpaidTotals } from "@/lib/autoscuole/lesson-credit-unit";
 import { getAutoscuolaPaymentConfig } from "@/lib/autoscuole/payments";
+import { parseBlockThresholdMinutes } from "@/lib/autoscuole/unpaid-block-threshold";
+import { lessonMinutes } from "@/lib/autoscuole/weekly-limit";
 import {
   isCompanyManualMode,
   isLessonUnpaid,
@@ -29,6 +32,15 @@ import {
  * sblocco. L'automatismo riblocca solo se il debito supera quel livello (nuovo
  * incremento) oppure se prima scende sotto soglia e poi risale (il watermark
  * viene azzerato quando si scende sotto soglia).
+ *
+ * REG-840 — guide o tempo. L'unità è quella unica dell'autoscuola
+ * («Le guide si contano», `limits.lessonCreditUnit`): a guide il debito è il
+ * numero di guide da pagare, a tempo la somma dei loro minuti. Si tengono due
+ * soglie (`autoBookingBlockThreshold` in guide, `autoBookingBlockThresholdMinutes`
+ * in minuti) e due watermark (`unpaidBlockClearedAtCount` e
+ * `unpaidBlockClearedAtMinutes`), scritti sempre insieme: cambiare unità non
+ * riblocca chi il titolare ha sbloccato a mano. Watermark solo in guide (sblocchi
+ * di prima di REG-840) a tempo: vale quello, finché non c'è quello in minuti.
  */
 
 export const DEFAULT_AUTO_BOOKING_BLOCK_ENABLED = false;
@@ -38,14 +50,22 @@ export type BookingBlockReason = "manual" | "unpaid_threshold";
 
 export type AutoBlockSettings = {
   enabled: boolean;
-  /** Numero di guide da pagare non saldate oltre il quale scatta il blocco. */
+  /** REG-840: unità dell'autoscuola. Assente = guide (chiamanti e test storici). */
+  unit?: CountUnit;
+  /** Guide da pagare non saldate che fanno scattare il blocco (le raggiunge). */
   threshold: number;
+  /** Lo stesso, a tempo: minuti da pagare. Assente = `threshold` × 60. */
+  thresholdMinutes?: number;
 };
+
+export type { UnpaidTotals };
 
 export type MemberBlockState = {
   bookingBlocked: boolean;
   bookingBlockReason: BookingBlockReason | null;
   unpaidBlockClearedAtCount: number | null;
+  /** REG-840: il debito in minuti al momento dello sblocco manuale. */
+  unpaidBlockClearedAtMinutes: number | null;
 };
 
 export type AutoBlockDecision =
@@ -62,8 +82,37 @@ export function readAutoBlockSettings(
     typeof rawThreshold === "number" && rawThreshold >= 1
       ? rawThreshold
       : DEFAULT_AUTO_BOOKING_BLOCK_THRESHOLD;
-  return { enabled, threshold };
+  return {
+    enabled,
+    unit: readCountUnit(limits),
+    threshold,
+    thresholdMinutes: parseBlockThresholdMinutes(limits?.autoBookingBlockThresholdMinutes) ?? threshold * 60,
+  };
 }
+
+const CLEARED: Pick<MemberBlockState, "unpaidBlockClearedAtCount" | "unpaidBlockClearedAtMinutes"> = {
+  unpaidBlockClearedAtCount: null,
+  unpaidBlockClearedAtMinutes: null,
+};
+
+const hasWatermark = (state: MemberBlockState) =>
+  state.unpaidBlockClearedAtCount != null || state.unpaidBlockClearedAtMinutes != null;
+
+/**
+ * Lo sblocco manuale vale ancora? Sì finché il debito non supera il livello a
+ * cui il titolare aveva sbloccato, nell'unità di adesso; se manca quel valore
+ * (sblocco di prima di REG-840), si usa l'altro.
+ */
+function withinManualUnlock(state: MemberBlockState, unpaid: UnpaidTotals, unit: CountUnit): boolean {
+  const byCount = state.unpaidBlockClearedAtCount != null ? unpaid.count <= state.unpaidBlockClearedAtCount : null;
+  const byMinutes =
+    state.unpaidBlockClearedAtMinutes != null ? unpaid.minutes <= state.unpaidBlockClearedAtMinutes : null;
+  return (unit === "minutes" ? byMinutes ?? byCount : byCount ?? byMinutes) ?? false;
+}
+
+/** Numero da solo = guide (chiamanti storici); i minuti contano solo a tempo. */
+const toTotals = (unpaid: number | UnpaidTotals): UnpaidTotals =>
+  typeof unpaid === "number" ? { count: unpaid, minutes: 0 } : unpaid;
 
 /**
  * Macchina a stati pura: dato lo stato corrente del membro, il numero attuale di
@@ -73,9 +122,11 @@ export function readAutoBlockSettings(
  */
 export function resolveUnpaidAutoBlock(
   state: MemberBlockState,
-  unpaidCount: number,
+  unpaidInput: number | UnpaidTotals,
   settings: AutoBlockSettings,
 ): AutoBlockDecision {
+  const unpaid = toTotals(unpaidInput);
+  const unit = settings.unit ?? "lessons";
   // Blocco manuale del titolare (o legacy: bloccato senza reason) → intoccabile.
   if (state.bookingBlockReason === "manual") return { changed: false };
   if (state.bookingBlocked && state.bookingBlockReason == null) {
@@ -90,21 +141,24 @@ export function resolveUnpaidAutoBlock(
         changed: true,
         bookingBlocked: false,
         bookingBlockReason: null,
-        unpaidBlockClearedAtCount: null,
+        ...CLEARED,
       };
     }
-    if (state.unpaidBlockClearedAtCount != null) {
+    if (hasWatermark(state)) {
       return {
         changed: true,
         bookingBlocked: state.bookingBlocked,
         bookingBlockReason: state.bookingBlockReason,
-        unpaidBlockClearedAtCount: null,
+        ...CLEARED,
       };
     }
     return { changed: false };
   }
 
-  const overThreshold = unpaidCount >= settings.threshold;
+  const overThreshold =
+    unit === "minutes"
+      ? unpaid.minutes >= (settings.thresholdMinutes ?? settings.threshold * 60)
+      : unpaid.count >= settings.threshold;
 
   // Già bloccato dall'automatismo per soglia.
   if (state.bookingBlockReason === "unpaid_threshold") {
@@ -114,7 +168,7 @@ export function resolveUnpaidAutoBlock(
         changed: true,
         bookingBlocked: false,
         bookingBlockReason: null,
-        unpaidBlockClearedAtCount: null,
+        ...CLEARED,
       };
     }
     return { changed: false };
@@ -123,12 +177,12 @@ export function resolveUnpaidAutoBlock(
   // Da qui in poi lo studente NON è bloccato (reason null, bookingBlocked false).
   if (!overThreshold) {
     // Sotto soglia: niente da bloccare e un eventuale watermark è ormai stantìo.
-    if (state.unpaidBlockClearedAtCount != null) {
+    if (hasWatermark(state)) {
       return {
         changed: true,
         bookingBlocked: false,
         bookingBlockReason: null,
-        unpaidBlockClearedAtCount: null,
+        ...CLEARED,
       };
     }
     return { changed: false };
@@ -136,10 +190,7 @@ export function resolveUnpaidAutoBlock(
 
   // Sopra soglia e non bloccato: rispetta lo sblocco manuale del titolare finché
   // il debito non supera il livello a cui aveva sbloccato.
-  if (
-    state.unpaidBlockClearedAtCount != null &&
-    unpaidCount <= state.unpaidBlockClearedAtCount
-  ) {
+  if (withinManualUnlock(state, unpaid, unit)) {
     return { changed: false };
   }
 
@@ -148,7 +199,7 @@ export function resolveUnpaidAutoBlock(
     changed: true,
     bookingBlocked: true,
     bookingBlockReason: "unpaid_threshold",
-    unpaidBlockClearedAtCount: null,
+    ...CLEARED,
   };
 }
 
@@ -156,13 +207,13 @@ export function resolveUnpaidAutoBlock(
 // dai client component: qui li ri-esportiamo per i chiamanti storici.
 export { isCompanyManualMode, isLessonUnpaid };
 
-/** Conta le guide non pagate non saldate di un singolo allievo. */
-export async function getStudentUnpaidLessonCount(
+/** Il debito di un singolo allievo: guide da pagare e loro minuti. */
+export async function getStudentUnpaidTotals(
   companyId: string,
   studentId: string,
-): Promise<number> {
-  const counts = await getStudentsUnpaidLessonCounts(companyId, [studentId]);
-  return counts.get(studentId) ?? 0;
+): Promise<UnpaidTotals> {
+  const totals = await getStudentsUnpaidTotals(companyId, [studentId]);
+  return totals.get(studentId) ?? { count: 0, minutes: 0 };
 }
 
 /**
@@ -174,12 +225,12 @@ export async function reconcileUnpaidAutoBlock(params: {
   companyId: string;
   userId: string;
   state: MemberBlockState;
-  unpaidCount: number;
+  unpaid: UnpaidTotals;
   settings: AutoBlockSettings;
 }): Promise<MemberBlockState> {
   const decision = resolveUnpaidAutoBlock(
     params.state,
-    params.unpaidCount,
+    params.unpaid,
     params.settings,
   );
   if (!decision.changed) return params.state;
@@ -187,6 +238,7 @@ export async function reconcileUnpaidAutoBlock(params: {
     bookingBlocked: decision.bookingBlocked,
     bookingBlockReason: decision.bookingBlockReason,
     unpaidBlockClearedAtCount: decision.unpaidBlockClearedAtCount,
+    unpaidBlockClearedAtMinutes: decision.unpaidBlockClearedAtMinutes,
   };
   await prisma.companyMember.updateMany({
     where: {
@@ -209,12 +261,12 @@ export async function reconcileUnpaidAutoBlock(params: {
  * caso e scendere il debito sotto soglia (REG-634). La regola finale resta
  * `isLessonUnpaid`, applicata riga per riga.
  */
-export async function getStudentsUnpaidLessonCounts(
+export async function getStudentsUnpaidTotals(
   companyId: string,
   studentIds: string[],
-): Promise<Map<string, number>> {
-  const counts = new Map<string, number>(studentIds.map((id) => [id, 0]));
-  if (!studentIds.length) return counts;
+): Promise<Map<string, UnpaidTotals>> {
+  const totals = new Map<string, UnpaidTotals>(studentIds.map((id) => [id, { count: 0, minutes: 0 }]));
+  if (!studentIds.length) return totals;
   const config = await getAutoscuolaPaymentConfig({ companyId });
   const manualMode = isCompanyManualMode(config);
   const lessons = await prisma.autoscuolaAppointment.findMany({
@@ -223,13 +275,16 @@ export async function getStudentsUnpaidLessonCounts(
       studentId: { in: studentIds },
       ...unpaidLessonCandidatesWhere(manualMode),
     },
-    select: { studentId: true, ...UNPAID_LESSON_SELECT },
+    select: { studentId: true, startsAt: true, endsAt: true, ...UNPAID_LESSON_SELECT },
   });
   for (const lesson of lessons) {
     if (!lesson.studentId) continue;
-    if (!counts.has(lesson.studentId)) continue;
+    const current = totals.get(lesson.studentId);
+    if (!current) continue;
     if (!isLessonUnpaid(lesson, manualMode)) continue;
-    counts.set(lesson.studentId, (counts.get(lesson.studentId) ?? 0) + 1);
+    current.count += 1;
+    current.minutes += lessonMinutes(lesson.startsAt, lesson.endsAt);
   }
-  return counts;
+  return totals;
 }
+

@@ -2,6 +2,11 @@
 
 /**
  * REG-783 — passaggio dei crediti guida da guide a minuti e viceversa.
+ * REG-840 — è il passaggio di «Le guide si contano» (a guide / a tempo),
+ * l'unità unica dell'autoscuola: oltre ai crediti la seguono il limite
+ * settimanale e il blocco per debiti, che però non si convertono (tengono
+ * entrambi i valori). Si può fare anche con i crediti spenti: i saldi rimasti
+ * si convertono lo stesso. L'anteprima dice come cambiano limite e soglia.
  *
  * Il titolare sceglie quanto vale una guida (e, verso le guide, cosa fare dei
  * minuti che avanzano), vede l'anteprima saldo per saldo e conferma. Il
@@ -33,6 +38,13 @@ import {
   type LessonCreditUnit,
 } from "@/lib/autoscuole/lesson-credit-unit";
 import { isOwner } from "@/lib/autoscuole/roles";
+import { parseBlockThresholdMinutes } from "@/lib/autoscuole/unpaid-block-threshold";
+import { formatLessonDuration } from "@/lib/autoscuole/lesson-duration";
+import {
+  DEFAULT_WEEKLY_LIMIT_MINUTES,
+  formatWeeklyLimit,
+  parseWeeklyLimitMinutes,
+} from "@/lib/autoscuole/weekly-limit";
 import { requireServiceAccess } from "@/lib/service-access";
 import { formatError } from "@/lib/utils";
 
@@ -65,8 +77,15 @@ export type CreditUnitSwitchPreview = {
   rows: CreditUnitSwitchRow[];
   /** Guide future già pagate a credito: restano pagate. */
   paidFutureLessons: number;
+  /** REG-840: limite settimanale acceso, prima e dopo («4 guide» → «2 h di guida»). */
+  weeklyLimit: { before: string; after: string } | null;
+  /** REG-840: blocco per debiti acceso, soglia prima e dopo. */
+  blockThreshold: { before: string; after: string } | null;
   fingerprint: string;
 };
+
+const thresholdWords = (unit: LessonCreditUnit, lessons: number, minutes: number) =>
+  unit === "minutes" ? `${formatLessonDuration(minutes)} da pagare` : `${lessons} ${lessons === 1 ? "guida" : "guide"} da pagare`;
 
 type Tx = Prisma.TransactionClient;
 
@@ -82,7 +101,8 @@ async function buildPreview(
     where: { companyId, serviceKey: "AUTOSCUOLE" },
     select: { limits: true },
   });
-  const fromUnit = parseLessonCreditUnit((service?.limits as Record<string, unknown> | null)?.lessonCreditUnit);
+  const limits = (service?.limits ?? {}) as Record<string, unknown>;
+  const fromUnit = parseLessonCreditUnit(limits.lessonCreditUnit);
   const [balances, paidFutureLessons] = await Promise.all([
     db.autoscuolaStudentLessonCreditBalance.findMany({
       where: { companyId, availableCredits: { not: 0 } },
@@ -131,6 +151,29 @@ async function buildPreview(
     )
     .digest("hex");
 
+  const limitLessons =
+    typeof limits.weeklyBookingLimit === "number" && limits.weeklyBookingLimit >= 1 ? limits.weeklyBookingLimit : 3;
+  const limitMinutes = parseWeeklyLimitMinutes(limits.weeklyBookingLimitMinutes) ?? DEFAULT_WEEKLY_LIMIT_MINUTES;
+  const weeklyLimit =
+    limits.weeklyBookingLimitEnabled === true
+      ? {
+          before: formatWeeklyLimit({ unit: fromUnit, lessons: limitLessons, minutes: limitMinutes }),
+          after: formatWeeklyLimit({ unit: input.toUnit, lessons: limitLessons, minutes: limitMinutes }),
+        }
+      : null;
+  const blockLessons =
+    typeof limits.autoBookingBlockThreshold === "number" && limits.autoBookingBlockThreshold >= 1
+      ? limits.autoBookingBlockThreshold
+      : 3;
+  const blockMinutes = parseBlockThresholdMinutes(limits.autoBookingBlockThresholdMinutes) ?? blockLessons * 60;
+  const blockThreshold =
+    limits.autoBookingBlockEnabled === true
+      ? {
+          before: thresholdWords(fromUnit, blockLessons, blockMinutes),
+          after: thresholdWords(input.toUnit, blockLessons, blockMinutes),
+        }
+      : null;
+
   return {
     fromUnit,
     toUnit: input.toUnit,
@@ -138,6 +181,8 @@ async function buildPreview(
     remainderPolicy: input.remainderPolicy,
     rows,
     paidFutureLessons,
+    weeklyLimit,
+    blockThreshold,
     fingerprint,
   };
 }
@@ -160,7 +205,7 @@ export async function previewLessonCreditUnitSwitch(input: z.input<typeof switch
 }
 
 const alreadyMessage = (unit: LessonCreditUnit) =>
-  unit === "minutes" ? "I crediti sono già a tempo." : "I crediti sono già a guide.";
+  unit === "minutes" ? "Le guide si contano già a tempo." : "Le guide si contano già a guide.";
 
 export async function switchLessonCreditUnit(input: z.input<typeof confirmInputSchema>) {
   try {
@@ -289,7 +334,7 @@ export async function switchLessonCreditUnit(input: z.input<typeof confirmInputS
     return {
       success: true as const,
       data: { unit: payload.toUnit, studentsCount: outcome.studentsCount },
-      message: payload.toUnit === "minutes" ? "Crediti passati alle ore." : "Crediti passati alle guide.",
+      message: payload.toUnit === "minutes" ? "Da ora le guide si contano a tempo." : "Da ora le guide si contano a guide.",
     };
   } catch (error) {
     return { success: false as const, message: formatError(error) };

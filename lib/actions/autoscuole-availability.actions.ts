@@ -107,7 +107,7 @@ import {
 import {
   readAutoBlockSettings,
   reconcileUnpaidAutoBlock,
-  getStudentUnpaidLessonCount,
+  getStudentUnpaidTotals,
 } from "@/lib/autoscuole/unpaid-auto-block";
 import {
   isBookingBlockActive,
@@ -673,6 +673,7 @@ const ensureStudentCanBookFromApp = async ({
         bookingBlockReason: true,
         bookingBlockUntil: true,
         unpaidBlockClearedAtCount: true,
+        unpaidBlockClearedAtMinutes: true,
         studentPhase: true,
         selfRegistered: true,
         licenseCategory: true,
@@ -700,7 +701,7 @@ const ensureStudentCanBookFromApp = async ({
   if (studentMembership) {
     const autoBlockSettings = readAutoBlockSettings(limits);
     if (autoBlockSettings.enabled) {
-      const unpaidCount = await getStudentUnpaidLessonCount(companyId, studentId);
+      const unpaid = await getStudentUnpaidTotals(companyId, studentId);
       const reconciled = await reconcileUnpaidAutoBlock({
         companyId,
         userId: studentId,
@@ -713,8 +714,9 @@ const ensureStudentCanBookFromApp = async ({
                 | "unpaid_threshold"
                 | null) ?? null,
           unpaidBlockClearedAtCount: studentMembership.unpaidBlockClearedAtCount ?? null,
+          unpaidBlockClearedAtMinutes: studentMembership.unpaidBlockClearedAtMinutes ?? null,
         },
-        unpaidCount,
+        unpaid,
         settings: autoBlockSettings,
       });
       bookingBlocked = reconciled.bookingBlocked;
@@ -2860,6 +2862,7 @@ export async function getBookingOptions(input: z.infer<typeof bookingOptionsSche
           bookingBlockReason: true,
           bookingBlockUntil: true,
           unpaidBlockClearedAtCount: true,
+          unpaidBlockClearedAtMinutes: true,
           studentPhase: true,
           selfRegistered: true,
         },
@@ -2889,10 +2892,13 @@ export async function getBookingOptions(input: z.infer<typeof bookingOptionsSche
       ? ((blockState?.bookingBlockReason as "manual" | "unpaid_threshold" | null) ?? "manual")
       : null;
     let unpaidLessonCount: number | null = null;
+    // REG-840: il debito anche in minuti e l'unità con cui l'app lo scrive.
+    let unpaidMinutes: number | null = null;
+    let unpaidUnit: "lessons" | "minutes" | null = null;
     if (blockState) {
       const autoBlockSettings = readAutoBlockSettings(limits);
       if (autoBlockSettings.enabled) {
-        const unpaidCount = await getStudentUnpaidLessonCount(
+        const unpaid = await getStudentUnpaidTotals(
           membership.companyId,
           payload.studentId,
         );
@@ -2909,15 +2915,19 @@ export async function getBookingOptions(input: z.infer<typeof bookingOptionsSche
                   | null) ?? null,
             unpaidBlockClearedAtCount:
               blockState.unpaidBlockClearedAtCount ?? null,
+            unpaidBlockClearedAtMinutes:
+              blockState.unpaidBlockClearedAtMinutes ?? null,
           },
-          unpaidCount,
+          unpaid,
           settings: autoBlockSettings,
         });
         bookingBlocked = reconciled.bookingBlocked;
         bookingBlockReason = reconciled.bookingBlocked
           ? (reconciled.bookingBlockReason as "manual" | "unpaid_threshold" | null) ?? "manual"
           : null;
-        unpaidLessonCount = unpaidCount;
+        unpaidLessonCount = unpaid.count;
+        unpaidMinutes = unpaid.minutes;
+        unpaidUnit = autoBlockSettings.unit ?? "lessons";
       }
     }
     const policy = parseLessonPolicyFromLimits(limits);
@@ -3103,7 +3113,11 @@ export async function getBookingOptions(input: z.infer<typeof bookingOptionsSche
         bookingBlocked,
         bookingBlockReason,
         // Solo con il blocco automatico per debito acceso (altrimenti null).
+        // `unpaidLessonCount` conta sempre le guide (app installate prima di
+        // REG-840); `unpaidMinutes` + `unpaidUnit` dicono come scriverlo.
         unpaidLessonCount,
+        unpaidMinutes,
+        unpaidUnit,
         // Prenotazione «solo eccezioni»: l'app NON decide da sola, mostra
         // questo. `mode` open/exceptions/closed; `hold` = motivo per cui ora non
         // può prenotare niente; `lastMinuteUntil` = fine della finestra «ultimo

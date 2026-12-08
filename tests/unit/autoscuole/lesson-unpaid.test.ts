@@ -49,6 +49,7 @@ describe("REG-634 — guide rimosse dallo storico e blocco per debito", () => {
       bookingBlocked: true,
       bookingBlockReason: "unpaid_threshold",
       unpaidBlockClearedAtCount: null,
+      unpaidBlockClearedAtMinutes: null,
     };
     const released = resolveUnpaidAutoBlock(autoBlocked, 4, ROBATTO);
     expect(released).toEqual({
@@ -56,12 +57,14 @@ describe("REG-634 — guide rimosse dallo storico e blocco per debito", () => {
       bookingBlocked: false,
       bookingBlockReason: null,
       unpaidBlockClearedAtCount: null,
+      unpaidBlockClearedAtMinutes: null,
     });
     // Il tentativo di prenotazione successivo ricalcola 4: niente nuovo blocco.
     const unblocked: MemberBlockState = {
       bookingBlocked: false,
       bookingBlockReason: null,
       unpaidBlockClearedAtCount: null,
+      unpaidBlockClearedAtMinutes: null,
     };
     expect(resolveUnpaidAutoBlock(unblocked, 4, ROBATTO)).toEqual({ changed: false });
   });

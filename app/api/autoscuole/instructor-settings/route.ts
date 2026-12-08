@@ -209,7 +209,8 @@ const patchSchema = z.object({
   bookingCutoffTime: z.string().regex(/^\d{2}:\d{2}$/).optional(),
   weeklyBookingLimitEnabled: z.boolean().optional(),
   weeklyBookingLimit: z.number().int().min(1).max(50).optional(),
-  // REG-782: limite a guide o a ore (minuti).
+  // REG-782: limite a guide o a ore. REG-840: l'unità è quella dell'autoscuola,
+  // si accetta (app installate) ma non si salva.
   weeklyBookingLimitUnit: z.enum(["lessons", "minutes"]).optional(),
   weeklyBookingLimitMinutes: z.number().int().min(30).max(3000).optional(),
   emptySlotNotificationEnabled: z.boolean().optional(),
@@ -265,7 +266,8 @@ export async function PATCH(request: Request) {
     const next: InstructorSettings = { ...current };
 
     // availabilityMode can be saved regardless of autonomousMode
-    const { assignStudentIds, availabilityMode, ...autonomousPayload } = payload;
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { assignStudentIds, availabilityMode, weeklyBookingLimitUnit: _unit, ...autonomousPayload } = payload;
     if (availabilityMode !== undefined) {
       next.availabilityMode = availabilityMode;
     }

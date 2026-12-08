@@ -1,11 +1,15 @@
 "use server";
 
 import {
+  AUTO_BOOKING_BLOCK_MINUTES_MAX,
+  AUTO_BOOKING_BLOCK_MINUTES_MIN,
+  parseBlockThresholdMinutes,
+} from "@/lib/autoscuole/unpaid-block-threshold";
+import {
   DEFAULT_WEEKLY_LIMIT_MINUTES,
   WEEKLY_LIMIT_MINUTES_MAX,
   WEEKLY_LIMIT_MINUTES_MIN,
   parseWeeklyLimitMinutes,
-  parseWeeklyLimitUnit,
   weeklyLimitCountsGroupLessons,
   type WeeklyLimitUnit,
 } from "@/lib/autoscuole/weekly-lessons";
@@ -31,7 +35,7 @@ import {
   type RoadCustomMarker,
 } from "@/lib/autoscuole/road/catalog";
 import { z } from "zod";
-import { parseLessonCreditUnit, type LessonCreditUnit } from "@/lib/autoscuole/lesson-credit-unit";
+import { parseLessonCreditUnit, readCountUnit, type LessonCreditUnit } from "@/lib/autoscuole/lesson-credit-unit";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/db/prisma";
 import { notifyStudentPhaseChange } from "@/lib/autoscuole/student-phase-notifications";
@@ -449,7 +453,9 @@ const autoscuolaSettingsPatchSchema = z
       .optional(),
     weeklyBookingLimitEnabled: z.boolean().optional(),
     weeklyBookingLimit: z.number().int().min(1).max(50).optional(),
-    // REG-782: limite a guide o a ore; in ore il valore è in minuti.
+    // REG-782: limite a guide o a ore; in ore il valore è in minuti. REG-840:
+    // l'unità è quella dell'autoscuola («Le guide si contano»): si accetta
+    // (client vecchi) ma non si salva.
     weeklyBookingLimitUnit: z.enum(["lessons", "minutes"]).optional(),
     weeklyBookingLimitMinutes: z
       .number()
@@ -461,6 +467,13 @@ const autoscuolaSettingsPatchSchema = z
     weeklyLimitCountsGroupLessons: z.boolean().optional(),
     autoBookingBlockEnabled: z.boolean().optional(),
     autoBookingBlockThreshold: z.number().int().min(1).max(50).optional(),
+    // REG-840: la stessa soglia a tempo, in minuti.
+    autoBookingBlockThresholdMinutes: z
+      .number()
+      .int()
+      .min(AUTO_BOOKING_BLOCK_MINUTES_MIN)
+      .max(AUTO_BOOKING_BLOCK_MINUTES_MAX)
+      .optional(),
     examPriorityEnabled: z.boolean().optional(),
     examPriorityDaysBeforeExam: z.number().int().min(1).max(60).optional(),
     examPriorityBlockNonExam: z.boolean().optional(),
@@ -711,7 +724,11 @@ export type AutoscuolaSettingsData = {
   autoPaymentsEnabled: boolean;
   lessonCreditFlowEnabled: boolean;
   lessonCreditsRequired: boolean;
-  /** REG-783: si cambia solo con `switchLessonCreditUnit`, mai da qui. */
+  /**
+   * REG-840: «Le guide si contano», l'unità unica dell'autoscuola (crediti,
+   * limite settimanale, blocco per debiti). Si cambia solo con
+   * `switchLessonCreditUnit`, mai da qui.
+   */
   lessonCreditUnit: LessonCreditUnit;
   lessonPrice30: number;
   lessonPrice60: number;
@@ -754,11 +771,14 @@ export type AutoscuolaSettingsData = {
   emptySlotNotificationTimes: string[];
   weeklyBookingLimitEnabled: boolean;
   weeklyBookingLimit: number;
+  /** REG-840: sempre uguale a `lessonCreditUnit` (campo tenuto per i client). */
   weeklyBookingLimitUnit: WeeklyLimitUnit;
   weeklyBookingLimitMinutes: number;
   weeklyLimitCountsGroupLessons: boolean;
   autoBookingBlockEnabled: boolean;
   autoBookingBlockThreshold: number;
+  /** REG-840: soglia del blocco a tempo, in minuti (default soglia in guide × 60). */
+  autoBookingBlockThresholdMinutes: number;
   examPriorityEnabled: boolean;
   examPriorityDaysBeforeExam: number;
   examPriorityBlockNonExam: boolean;
@@ -1183,12 +1203,14 @@ const resolveAutoscuolaSettingsData = async (
     emptySlotNotificationTimes,
     weeklyBookingLimitEnabled,
     weeklyBookingLimit,
-    weeklyBookingLimitUnit: parseWeeklyLimitUnit(limits.weeklyBookingLimitUnit),
+    weeklyBookingLimitUnit: readCountUnit(limits),
     weeklyBookingLimitMinutes:
       parseWeeklyLimitMinutes(limits.weeklyBookingLimitMinutes) ?? DEFAULT_WEEKLY_LIMIT_MINUTES,
     weeklyLimitCountsGroupLessons: weeklyLimitCountsGroupLessons(limits),
     autoBookingBlockEnabled,
     autoBookingBlockThreshold,
+    autoBookingBlockThresholdMinutes:
+      parseBlockThresholdMinutes(limits.autoBookingBlockThresholdMinutes) ?? autoBookingBlockThreshold * 60,
     examPriorityEnabled,
     examPriorityDaysBeforeExam,
     examPriorityBlockNonExam,
@@ -2029,8 +2051,6 @@ export async function updateAutoscuolaSettings(
       emptySlotNotificationTimes: nextEmptySlotNotificationTimes,
       weeklyBookingLimitEnabled: nextWeeklyBookingLimitEnabled,
       weeklyBookingLimit: nextWeeklyBookingLimit,
-      weeklyBookingLimitUnit:
-        payload.weeklyBookingLimitUnit ?? parseWeeklyLimitUnit(limits.weeklyBookingLimitUnit),
       weeklyBookingLimitMinutes:
         payload.weeklyBookingLimitMinutes ??
         parseWeeklyLimitMinutes(limits.weeklyBookingLimitMinutes) ??
@@ -2039,6 +2059,10 @@ export async function updateAutoscuolaSettings(
         payload.weeklyLimitCountsGroupLessons ?? weeklyLimitCountsGroupLessons(limits),
       autoBookingBlockEnabled: nextAutoBookingBlockEnabled,
       autoBookingBlockThreshold: nextAutoBookingBlockThreshold,
+      autoBookingBlockThresholdMinutes:
+        payload.autoBookingBlockThresholdMinutes ??
+        parseBlockThresholdMinutes(limits.autoBookingBlockThresholdMinutes) ??
+        nextAutoBookingBlockThreshold * 60,
       examPriorityEnabled: nextExamPriorityEnabled,
       examPriorityDaysBeforeExam:
         payload.examPriorityDaysBeforeExam ?? (typeof limits.examPriorityDaysBeforeExam === "number" ? limits.examPriorityDaysBeforeExam : 14),
@@ -2262,11 +2286,12 @@ export async function updateAutoscuolaSettings(
         emptySlotNotificationTimes: nextLimits.emptySlotNotificationTimes,
         weeklyBookingLimitEnabled: nextLimits.weeklyBookingLimitEnabled,
         weeklyBookingLimit: nextLimits.weeklyBookingLimit,
-        weeklyBookingLimitUnit: nextLimits.weeklyBookingLimitUnit,
+        weeklyBookingLimitUnit: readCountUnit(nextLimits),
         weeklyBookingLimitMinutes: nextLimits.weeklyBookingLimitMinutes,
         weeklyLimitCountsGroupLessons: nextLimits.weeklyLimitCountsGroupLessons,
         autoBookingBlockEnabled: nextLimits.autoBookingBlockEnabled,
         autoBookingBlockThreshold: nextLimits.autoBookingBlockThreshold,
+        autoBookingBlockThresholdMinutes: nextLimits.autoBookingBlockThresholdMinutes,
         examPriorityEnabled: nextLimits.examPriorityEnabled,
         examPriorityDaysBeforeExam: nextLimits.examPriorityDaysBeforeExam,
         examPriorityBlockNonExam: nextLimits.examPriorityBlockNonExam,

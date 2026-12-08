@@ -1,3 +1,5 @@
+import { formatLessonDuration } from "./lesson-duration";
+
 /**
  * REG-782 — il limite settimanale a guide o a ore, senza dipendenze dal DB:
  * lo usano sia il backend (via `weekly-lessons.ts`) sia la pagina Impostazioni.
@@ -57,16 +59,15 @@ export function exceedsWeeklyLimit(
     : usage.lessons + adding.lessons > limit.lessons;
 }
 
-/** «4 ore», «4 ore e 30», «45 minuti». */
+/**
+ * Minuti di guida a parole: «4 h», «4 h 30», «45 min» (REG-840, stesso formato
+ * di `formatLessonDuration` e dell'app, REG-839).
+ */
 export function formatDrivingMinutes(minutes: number): string {
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  if (h === 0) return `${m} minuti`;
-  const hours = h === 1 ? "1 ora" : `${h} ore`;
-  return m ? `${hours} e ${m}` : hours;
+  return formatLessonDuration(minutes);
 }
 
-/** Il limite a parole: «3 guide» oppure «4 ore e 30 di guida». */
+/** Il limite a parole: «3 guide» oppure «4 h 30 di guida». */
 export function formatWeeklyLimit(limit: WeeklyLimit): string {
   return limit.unit === "minutes"
     ? `${formatDrivingMinutes(limit.minutes)} di guida`

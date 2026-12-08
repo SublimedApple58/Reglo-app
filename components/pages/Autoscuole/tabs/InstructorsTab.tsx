@@ -2221,6 +2221,18 @@ function AutonomaTab({
   const [studentsLoaded, setStudentsLoaded] = React.useState(false);
   const [query, setQuery] = React.useState("");
   const [parcoOpen, setParcoOpen] = React.useState(false);
+  // REG-840: il limite del gruppo si conta nell'unità dell'autoscuola
+  // («Le guide si contano», Generali): un solo campo, quello giusto.
+  const [countUnit, setCountUnit] = React.useState<"lessons" | "minutes">("lessons");
+  React.useEffect(() => {
+    let alive = true;
+    void getAutoscuolaSettings().then((res) => {
+      if (alive && res.success && res.data) setCountUnit(res.data.lessonCreditUnit);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   React.useEffect(() => {
     let active = true;
@@ -2484,20 +2496,10 @@ function AutonomaTab({
                     )}
                     {g.key === "limite" && (
                       <>
-                        {/* REG-782: il limite del gruppo, a guide o a ore (minuti). */}
+                        {/* REG-782: il limite del gruppo, a guide o a ore. REG-840: si conta
+                            nell'unità dell'autoscuola, i due valori restano salvati. */}
+                        {countUnit === "lessons" ? (
                         <div>
-                          <div className={LBL}>Conta in</div>
-                          <OptField
-                            value={(settings.weeklyBookingLimitUnit as string) ?? "default"}
-                            onChange={(v) => saveSetting("weeklyBookingLimitUnit", v === "default" ? undefined : v)}
-                            options={[
-                              { v: "default", l: "Default autoscuola" },
-                              { v: "lessons", l: "Guide" },
-                              { v: "minutes", l: "Ore" },
-                            ]}
-                          />
-                        </div>
-                        <div className="mt-4">
                           <div className={LBL}>Max guide a settimana</div>
                           <input
                             type="number"
@@ -2517,7 +2519,8 @@ function AutonomaTab({
                             }}
                           />
                         </div>
-                        <div className="mt-4">
+                        ) : (
+                        <div>
                           <div className={LBL}>Max ore a settimana</div>
                           <input
                             type="text"
@@ -2543,6 +2546,7 @@ function AutonomaTab({
                             }}
                           />
                         </div>
+                        )}
                       </>
                     )}
                     {g.key === "notifiche" && (

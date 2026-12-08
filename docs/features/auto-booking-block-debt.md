@@ -1,5 +1,26 @@
 # Auto-block prenotazioni per debito allievo
 
+> **REG-840 (2026-12-08): a guide o a tempo.** Il debito si conta nell'unità
+> unica dell'autoscuola, «Le guide si contano» (`limits.lessonCreditUnit`,
+> Impostazioni → Prenotazioni e allievi → Generali): a guide è il numero di guide
+> da pagare, a tempo la somma dei loro minuti (`lessonMinutes`, 60 se manca la
+> fine). Il blocco scatta quando il debito **raggiunge** la soglia (`>=`).
+> - Due soglie, tutte e due salvate: `autoBookingBlockThreshold` (guide, 1–50) e
+>   `autoBookingBlockThresholdMinutes` (minuti, 30–3000, default guide × 60,
+>   `lib/autoscuole/unpaid-block-threshold.ts`). Il campo mostrato segue l'unità.
+> - Due watermark, scritti sempre insieme allo sblocco manuale:
+>   `unpaidBlockClearedAtCount` e `unpaidBlockClearedAtMinutes` (migrazione
+>   additiva `20261208120000_reg840_unpaid_block_minutes`). Cambiare unità non
+>   riblocca chi è stato sbloccato a mano. Watermark solo in guide (sblocchi di
+>   prima) con l'autoscuola a tempo: vale quello finché manca quello in minuti.
+> - Conteggio unico: `getStudentsUnpaidTotals` / `getStudentUnpaidTotals`
+>   (guide + minuti, stessa lettura di REG-634). Testi: `formatUnpaid` in
+>   `lesson-credit-unit.ts` («2 guide da pagare», «1 h 30 da pagare»).
+> - API `bookingOptions`: `unpaidLessonCount` resta (sempre guide, per le app
+>   installate) + `unpaidMinutes` + `unpaidUnit`. La lista Allievi espone
+>   `manualUnpaidLabel`; la scheda ricalcola il debito dalle guide (`registerUnpaid`).
+> - Titolo dell'impostazione: «Blocca chi ha troppo da pagare».
+
 Blocco automatico delle prenotazioni quando un allievo supera una soglia di
 **guide da pagare non ancora saldate**. Impostazione a livello di autoscuola,
 configurabile SOLO nel pane "Prenotazioni e allievi" → tab **Limiti**.

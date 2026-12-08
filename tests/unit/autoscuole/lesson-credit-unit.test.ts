@@ -6,6 +6,8 @@ import {
   formatRemainder,
   paidCredit,
   parseLessonCreditUnit,
+  readCountUnit,
+  formatUnpaid,
   parseRemainderPolicy,
   refundAmount,
   remainderPolicyExamples,
@@ -106,32 +108,46 @@ describe("testi", () => {
   it("saldo a parole", () => {
     expect(formatCredits("lessons", 1)).toBe("1 guida");
     expect(formatCredits("lessons", 3)).toBe("3 guide");
-    expect(formatCredits("minutes", 330)).toBe("5 ore e 30");
-    expect(formatCredits("minutes", 50)).toBe("50 minuti");
-    expect(formatCredits("minutes", 0)).toBe("0 ore");
+    expect(formatCredits("minutes", 330)).toBe("5 h 30");
+    expect(formatCredits("minutes", 50)).toBe("50 min");
+    expect(formatCredits("minutes", 0)).toBe("0 h");
   });
   it("movimenti col segno", () => {
-    expect(formatCreditDelta("minutes", 150)).toBe("+2 ore e 30");
-    expect(formatCreditDelta("minutes", -90)).toBe("−1 ora e 30");
+    expect(formatCreditDelta("minutes", 150)).toBe("+2 h 30");
+    expect(formatCreditDelta("minutes", -90)).toBe("−1 h 30");
     expect(formatCreditDelta("lessons", -1)).toBe("−1 guida");
   });
   it("resto", () => {
-    expect(formatRemainder(30)).toBe("30 minuti in più");
-    expect(formatRemainder(-15)).toBe("15 minuti persi");
+    expect(formatRemainder(30)).toBe("30 min in più");
+    expect(formatRemainder(-15)).toBe("15 min persi");
     expect(formatRemainder(0)).toBeNull();
+  });
+});
+
+describe("REG-840: unità unica e debito a parole", () => {
+  it("readCountUnit legge «Le guide si contano»", () => {
+    expect(readCountUnit({ lessonCreditUnit: "minutes" })).toBe("minutes");
+    expect(readCountUnit({})).toBe("lessons");
+    expect(readCountUnit(null)).toBe("lessons");
+  });
+  it("formatUnpaid", () => {
+    expect(formatUnpaid("lessons", { count: 1, minutes: 60 })).toBe("1 guida da pagare");
+    expect(formatUnpaid("lessons", { count: 2, minutes: 90 })).toBe("2 guide da pagare");
+    expect(formatUnpaid("minutes", { count: 2, minutes: 90 })).toBe("1 h 30 da pagare");
+    expect(formatUnpaid("minutes", { count: 3, minutes: 180 })).toBe("3 h da pagare");
   });
 });
 
 describe("remainderPolicyExamples (REG-788)", () => {
   it("guida da 1 ora: 2 ore e 20 e 2 ore e 40, a parole", () => {
     expect(remainderPolicyExamples(60)).toEqual([
-      { policy: "round", examples: ["2 ore e 20 → 2 guide", "2 ore e 40 → 3 guide"] },
-      { policy: "floor", examples: ["2 ore e 20 → 2 guide"] },
-      { policy: "ceil", examples: ["2 ore e 20 → 3 guide"] },
+      { policy: "round", examples: ["2 h 20 → 2 guide", "2 h 40 → 3 guide"] },
+      { policy: "floor", examples: ["2 h 20 → 2 guide"] },
+      { policy: "ceil", examples: ["2 h 20 → 3 guide"] },
     ]);
   });
   it("guida da 45 minuti: al più vicino scende sotto la mezza guida e sale sopra", () => {
     const [round] = remainderPolicyExamples(45);
-    expect(round.examples).toEqual(["1 ora e 45 → 2 guide", "2 ore → 3 guide"]);
+    expect(round.examples).toEqual(["1 h 45 → 2 guide", "2 h → 3 guide"]);
   });
 });

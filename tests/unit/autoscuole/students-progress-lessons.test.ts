@@ -52,6 +52,7 @@ const member = (userId: string, i: number) => ({
   bookingBlockReason: null,
   bookingBlockUntil: null,
   unpaidBlockClearedAtCount: null,
+  unpaidBlockClearedAtMinutes: null,
   user: { id: userId, name: userId, email: `${userId}@example.com`, phone: null, image: null },
 });
 
@@ -67,7 +68,7 @@ jest.mock("@/lib/autoscuole/cached-service", () => ({
 }));
 jest.mock("@/lib/autoscuole/unpaid-auto-block", () => ({
   readAutoBlockSettings: jest.fn(() => ({ enabled: false })),
-  getStudentsUnpaidLessonCounts: jest.fn(async () => new Map()),
+  getStudentsUnpaidTotals: jest.fn(async () => new Map()),
   reconcileUnpaidAutoBlock: jest.fn(async ({ state }: { state: unknown }) => state),
 }));
 

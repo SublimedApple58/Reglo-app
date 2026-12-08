@@ -31,6 +31,9 @@ import { cn } from "@/lib/utils";
  * scelte pronte e un esempio vero preso dall'anteprima dei saldi.
  * Alla conferma il server ricontrolla i saldi: se sono cambiati rimanda
  * l'anteprima nuova da riconfermare (logica di REG-783 invariata).
+ * REG-840 — è il cambio di «Le guide si contano»: vale anche per limite
+ * settimanale e blocco per debiti, che non si convertono (tengono i due valori)
+ * e l'anteprima mostra come cambiano. Si apre anche con i crediti spenti.
  */
 
 const PRESET_MINUTES = [45, 60, 90] as const;
@@ -45,7 +48,7 @@ const REVEAL = {
   transition: { duration: 0.26, ease: EASE },
 };
 
-const durationWords = (minutes: number) => (minutes === 90 ? "1 ora e mezza" : formatDrivingMinutes(minutes));
+const durationWords = (minutes: number) => formatDrivingMinutes(minutes);
 
 const REMAINDER_LABELS: Record<CreditRemainderPolicy, string> = {
   round: "Alla guida più vicina",
@@ -87,6 +90,20 @@ function ChoiceRow({
         )}
       />
     </button>
+  );
+}
+
+/** Un'impostazione che segue l'unità: com'è ora → come sarà (REG-840). */
+function SettingChange({ label, change }: { label: string; change: { before: string; after: string } }) {
+  return (
+    <div className="flex items-baseline gap-3 py-3">
+      <div className="min-w-0 flex-1 text-[15px] font-medium text-foreground">{label}</div>
+      <div className="whitespace-nowrap text-[15px] font-medium tabular-nums text-[#8a8a8a]">
+        {change.before}
+        <span className="px-1.5 text-[#b8b8b8]">→</span>
+        <span className="font-semibold text-foreground">{change.after}</span>
+      </div>
+    </div>
   );
 }
 
@@ -214,14 +231,25 @@ export function CreditUnitSwitchDialog({
       <DialogContent className="max-h-[92dvh] gap-0 overflow-y-auto" data-testid="credit-unit-switch-dialog">
         <div className="pr-11">
           <DialogTitle className="text-[21px] font-semibold leading-tight tracking-[-0.4px]">
-            {toMinutes ? "Conta i crediti in ore" : "Conta i crediti in guide"}
+            {toMinutes ? "Conta le guide a tempo" : "Conta le guide una per una"}
           </DialogTitle>
           <DialogDescription className="mt-2 text-[15px] font-medium leading-[1.45] text-[#5f5f5f]">
             {toMinutes
-              ? "Da ora ogni guida scala la sua durata: 30 minuti, 1 ora, 1 ora e mezza."
-              : "Da ora ogni guida scala una guida dal saldo, che duri mezz'ora o due ore."}
+              ? "Da ora ogni guida pesa la sua durata: nei crediti, nel limite settimanale e in quanto c'è da pagare."
+              : "Da ora ogni guida conta una, che duri mezz'ora o due ore: nei crediti, nel limite settimanale e in quanto c'è da pagare."}
           </DialogDescription>
         </div>
+
+        {preview && (preview.weeklyLimit || preview.blockThreshold) ? (
+          <div className="mt-5 divide-y divide-[#efefef]" data-testid="count-unit-settings-change">
+            {preview.weeklyLimit ? (
+              <SettingChange label="Limite settimanale" change={preview.weeklyLimit} />
+            ) : null}
+            {preview.blockThreshold ? (
+              <SettingChange label="Blocco prenotazioni" change={preview.blockThreshold} />
+            ) : null}
+          </div>
+        ) : null}
 
         {!preview ? (
           <div className="space-y-2.5 pt-6" aria-hidden>
@@ -368,7 +396,7 @@ export function CreditUnitSwitchDialog({
             onClick={() => void confirm()}
             data-testid="credit-unit-confirm"
           >
-            {toMinutes ? "Passa alle ore" : "Passa alle guide"}
+            {toMinutes ? "Passa a tempo" : "Passa a guide"}
           </Button>
         </div>
       </DialogContent>

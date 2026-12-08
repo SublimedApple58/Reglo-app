@@ -214,7 +214,12 @@ import {
 } from "./student-lessons-ui";
 import { StudentGroupLesson } from "./student-group-lesson";
 import { GroupLessonManageDialog } from "./dialogs/GroupLessonManageDialog";
-import { formatCreditDelta, formatCredits, type LessonCreditUnit } from "@/lib/autoscuole/lesson-credit-unit";
+import {
+  formatCreditDelta,
+  formatCredits,
+  formatUnpaid,
+  type LessonCreditUnit,
+} from "@/lib/autoscuole/lesson-credit-unit";
 import { lessonMinutes, parseHoursInput } from "@/lib/autoscuole/weekly-limit";
 import { usePathname as useRoadPathname, useRouter as useRoadRouter, useSearchParams as useRoadSearchParams } from "next/navigation";
 import {
@@ -267,6 +272,8 @@ type Student = StudentProfile & {
   /** REG-705: luoghi dove fa guida (vuoto = tutti). */
   locationIds?: string[];
   manualUnpaid?: number;
+  /** REG-840: «2 guide da pagare» / «1 h 30 da pagare», dal server. */
+  manualUnpaidLabel?: string;
   theoryExamAt?: string | null;
   activeCase: {
     id: string;
@@ -607,6 +614,8 @@ type PaymentModeState = {
   auto: boolean;
   credits: boolean;
   creditsRequired: boolean;
+  /** REG-840: «Le guide si contano», anche per il debito. */
+  countUnit: LessonCreditUnit;
 };
 
 const LESSON_TYPE_LABELS: Record<string, string> = {
@@ -1147,6 +1156,13 @@ export function AutoscuoleStudentsPage({
     (!paymentMode.auto && !paymentMode.credits) ||
     (paymentMode.credits && !paymentMode.creditsRequired)
   );
+  const countUnit: LessonCreditUnit = paymentMode?.countUnit ?? "lessons";
+  // REG-840: il debito dell'allievo aperto, anche in minuti. Si ricalcola dalle
+  // guide della scheda, così resta giusto quando si segna una guida pagata.
+  const registerUnpaid = React.useMemo(() => {
+    const unpaid = (register?.lessons ?? []).filter((l) => isLessonUnpaid(l, manualMode));
+    return { count: unpaid.length, minutes: unpaid.reduce((sum, l) => sum + (l.durationMinutes || 60), 0) };
+  }, [register?.lessons, manualMode]);
 
   // Instructor clusters
   const [instructorMap, setInstructorMap] = React.useState<Map<string, string>>(new Map());
@@ -2607,6 +2623,7 @@ export function AutoscuoleStudentsPage({
           auto: res.data.autoPaymentsEnabled,
           credits: res.data.lessonCreditFlowEnabled,
           creditsRequired: res.data.lessonCreditsRequired ?? true,
+          countUnit: res.data.lessonCreditUnit ?? "lessons",
         });
       }
     });
@@ -2744,7 +2761,7 @@ export function AutoscuoleStudentsPage({
           <span
             className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full ring-2 ring-white"
             style={{ backgroundColor: unpaidDotColor(student.manualUnpaid ?? 0) }}
-            title={`${student.manualUnpaid ?? 0} guide da pagare`}
+            title={student.manualUnpaidLabel ?? `${student.manualUnpaid ?? 0} guide da pagare`}
           />
         )}
       </div>
@@ -2995,7 +3012,7 @@ export function AutoscuoleStudentsPage({
       : register.bookingBlockUntil
         ? `Bloccate fino al ${blockUntilInstantToDateLabel(register.bookingBlockUntil)}, poi si riattivano da sole`
         : register.bookingBlockReason === "unpaid_threshold"
-          ? "Bloccate in automatico per guide da pagare"
+          ? `Bloccate in automatico: ${formatUnpaid(countUnit, registerUnpaid)}`
           : "Bloccate";
     const priorityMode =
       register.examPriorityOverride === null || register.examPriorityOverride === undefined
@@ -3167,9 +3184,11 @@ export function AutoscuoleStudentsPage({
                     label="Da pagare"
                     value={
                       <span className="text-foreground">
-                        {register.extendedSummary.manualUnpaid === 1
-                          ? "1 guida"
-                          : `${register.extendedSummary.manualUnpaid} guide`}
+                        {countUnit === "minutes"
+                          ? formatLessonDuration(registerUnpaid.minutes)
+                          : register.extendedSummary.manualUnpaid === 1
+                            ? "1 guida"
+                            : `${register.extendedSummary.manualUnpaid} guide`}
                       </span>
                     }
                   />

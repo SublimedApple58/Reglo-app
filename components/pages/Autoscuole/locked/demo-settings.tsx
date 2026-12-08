@@ -130,8 +130,8 @@ const BookingsLimiti = () => (
       />
     </Card>
     <Card
-      title="Blocca chi ha troppe guide da pagare"
-      note="Quando un allievo supera il numero di guide da pagare non ancora saldate, le sue prenotazioni vengono bloccate automaticamente finché non salda."
+      title="Blocca chi ha troppo da pagare"
+      note="Quando un allievo arriva a troppe guide o ore da pagare, le sue prenotazioni si bloccano finché non salda."
     />
   </div>
 );

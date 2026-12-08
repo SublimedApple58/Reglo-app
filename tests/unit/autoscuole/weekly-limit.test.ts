@@ -89,16 +89,16 @@ describe("ore scritte dal titolare", () => {
 });
 
 describe("testi", () => {
-  it("formatta ore e minuti", () => {
-    expect(formatDrivingMinutes(270)).toBe("4 ore e 30");
-    expect(formatDrivingMinutes(60)).toBe("1 ora");
-    expect(formatDrivingMinutes(45)).toBe("45 minuti");
+  it("formatta ore e minuti come l'app (REG-840)", () => {
+    expect(formatDrivingMinutes(270)).toBe("4 h 30");
+    expect(formatDrivingMinutes(60)).toBe("1 h");
+    expect(formatDrivingMinutes(45)).toBe("45 min");
   });
   it("limite e uso nell'unità giusta", () => {
     expect(formatWeeklyLimit(lessons3)).toBe("3 guide");
-    expect(formatWeeklyLimit(hours4h30)).toBe("4 ore e 30 di guida");
+    expect(formatWeeklyLimit(hours4h30)).toBe("4 h 30 di guida");
     expect(formatWeeklyUsage(lessons3, { lessons: 1, minutes: 60 })).toBe("1 guida");
-    expect(formatWeeklyUsage(hours4h30, { lessons: 2, minutes: 180 })).toBe("3 ore");
+    expect(formatWeeklyUsage(hours4h30, { lessons: 2, minutes: 180 })).toBe("3 h");
   });
   it("durata guida senza fine = 60 minuti", () => {
     const start = new Date("2026-11-24T08:00:00Z");

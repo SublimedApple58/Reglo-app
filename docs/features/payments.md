@@ -14,6 +14,19 @@ Lesson credit ledger, Stripe payment processing, payment plans, penalties, invoi
 >   - nell'app allievo «Addebitata» senza importo.
 > - La percentuale tornerà con i crediti a tempo (piano `plans/product/001-reg-779-guide-vs-tempo.md`, punto 5).
 
+> **REG-840 (2026-12-08): «Le guide si contano», un'unica scelta.** L'unità
+> (`limits.lessonCreditUnit`, nome storico) non è più dei soli crediti: è
+> l'impostazione generale «Le guide si contano: a guide / a tempo», sempre
+> visibile in Impostazioni → Prenotazioni e allievi → **Generali**
+> (`settings/CountUnitSetting.tsx`), anche a crediti spenti. La leggono crediti,
+> limite settimanale e blocco per debiti (`readCountUnit`). «Un credito vale» non
+> è più una scelta: in «Crediti e annullamenti» resta la riga in sola lettura
+> «I crediti si contano a tempo / a guide» con «Cambia in Generali». Il cambio
+> passa sempre da `switchLessonCreditUnit`: converte i saldi (anche quelli
+> rimasti a crediti spenti) e l'anteprima mostra come cambiano limite
+> settimanale e soglia del blocco, che non si convertono (tengono i due valori).
+> Testi dei saldi nel formato dell'app: «5 h 30», «−1 h 30», «0 h».
+
 > **REG-783 (2026-11-24): crediti a guide o a tempo (minuti).**
 > - L'autoscuola tiene i crediti in una sola unità, `limits.lessonCreditUnit` (`"lessons"` default | `"minutes"`). Non si cambia da `updateAutoscuolaSettings`: solo con `switchLessonCreditUnit` (`lib/actions/autoscuole-credit-unit.actions.ts`), dal dialogo `CreditUnitSwitchDialog` della riga «Un credito vale».
 > - Il passaggio è una transazione: blocca impostazioni e saldi (`FOR UPDATE`), confronta l'impronta dei saldi vista in anteprima (se è cambiata rimanda `PREVIEW_CHANGED` con l'anteprima nuova), converte ogni saldo con due movimenti `unit_conversion` (−prima nell'unità vecchia, +dopo nella nuova), scrive `AutoscuolaCreditUnitSwitch`. Verso le guide il resto lo sceglie il titolare (`floor`/`ceil`/`round`).
@@ -39,10 +52,11 @@ Lesson credit ledger, Stripe payment processing, payment plans, penalties, invoi
 - `lib/autoscuole/stripe-connect.ts` — instructor payout accounts
 - `lib/autoscuole/receipt.tsx` — PDF receipt generation via @react-pdf/renderer
 - `lib/integrations/fatture-in-cloud.ts` — Italian invoicing integration
-- `components/pages/Autoscuole/PaymentsSettingsPane.tsx` — sotto-scheda «Crediti e annullamenti» (Impostazioni → Prenotazioni e allievi), con «Un credito vale»
+- `components/pages/Autoscuole/PaymentsSettingsPane.tsx` — sotto-scheda «Crediti e annullamenti» (Impostazioni → Prenotazioni e allievi); dal REG-840 l'unità si legge e basta, si cambia in Generali
 - `components/pages/Autoscuole/settings/CreditUnitSwitchDialog.tsx` — dialogo di passaggio guide ↔ ore (REG-783; testi e UI rifatti in REG-788: una frase su cosa cambia da ora, domande con scelte pronte (45 min / 1 ora / 1 ora e mezza / Altro in minuti) e arrotondamento spiegato con esempi (`remainderPolicyExamples`) solo se qualche allievo ha crediti, esempio vero dei primi 3 saldi + «e altri N allievi»)
 - `lib/autoscuole/lesson-credit-unit.ts` — funzioni pure: costo, rimborso, conversione, testi (REG-783)
-- `lib/actions/autoscuole-credit-unit.actions.ts` — anteprima e passaggio di unità (REG-783)
+- `lib/actions/autoscuole-credit-unit.actions.ts` — anteprima e passaggio di unità (REG-783; REG-840: anteprima con limite settimanale e soglia del blocco)
+- `components/pages/Autoscuole/settings/CountUnitSetting.tsx` — riga «Le guide si contano» in Generali (REG-840)
 
 ## Key functions
 - Credits: `adjustStudentLessonCredits()`, `refundLessonCreditIfEligible()`, `getStudentLessonCredits()`, `applyLessonCreditToExistingAppointment()`

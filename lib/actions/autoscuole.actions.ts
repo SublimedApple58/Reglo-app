@@ -196,8 +196,10 @@ import {
 import {
   creditCost,
   formatCredits,
+  formatUnpaid,
   parseLessonCreditUnit,
   refundAmount,
+  type UnpaidTotals,
 } from "@/lib/autoscuole/lesson-credit-unit";
 import { generateAndUploadReceipt } from "@/lib/autoscuole/receipt";
 import {
@@ -205,7 +207,7 @@ import {
   isLessonUnpaid,
   readAutoBlockSettings,
   reconcileUnpaidAutoBlock,
-  getStudentsUnpaidLessonCounts,
+  getStudentsUnpaidTotals,
   type MemberBlockState,
 } from "@/lib/autoscuole/unpaid-auto-block";
 import {
@@ -2484,6 +2486,7 @@ export async function getAutoscuolaStudentsWithProgress(search?: string) {
           ? null
           : (m.bookingBlockReason as MemberBlockState["bookingBlockReason"]) ?? null,
         unpaidBlockClearedAtCount: m.unpaidBlockClearedAtCount ?? null,
+        unpaidBlockClearedAtMinutes: m.unpaidBlockClearedAtMinutes ?? null,
       });
       blockUntilMap.set(m.userId, expired ? null : m.bookingBlockUntil ?? null);
     }
@@ -2554,7 +2557,8 @@ export async function getAutoscuolaStudentsWithProgress(search?: string) {
     // Debito per allievo (REG-634): stesso conteggio della prenotazione da app
     // e dello sblocco, letto a parte e senza tetto. Prima si contava sulle
     // guide qui sopra, troncate a 5000 per tutta l'autoscuola senza ordine.
-    const unpaidCounts = await getStudentsUnpaidLessonCounts(companyId, studentIds);
+    const unpaidTotals = await getStudentsUnpaidTotals(companyId, studentIds);
+    const countUnit = autoBlockSettings.unit ?? "lessons";
 
     const casesByStudent = new Map<string, DrivingRegisterCaseRow[]>();
     for (const item of cases) {
@@ -2590,19 +2594,21 @@ export async function getAutoscuolaStudentsWithProgress(search?: string) {
           lessons: lessonsByStudent.get(student.id) ?? [],
           paths: pathsByStudent.get(student.id) ?? [],
         });
-        const manualUnpaid = unpaidCounts.get(student.id) ?? 0;
+        const unpaid: UnpaidTotals = unpaidTotals.get(student.id) ?? { count: 0, minutes: 0 };
+        const manualUnpaid = unpaid.count;
         // Riconcilia il blocco automatico per debito: usa il conteggio appena
         // calcolato (nessuna query extra) e persiste solo se lo stato cambia.
         const blockState = memberBlockStateMap.get(student.id) ?? {
           bookingBlocked: false,
           bookingBlockReason: null,
           unpaidBlockClearedAtCount: null,
+          unpaidBlockClearedAtMinutes: null,
         };
         const nextBlock = await reconcileUnpaidAutoBlock({
           companyId,
           userId: student.id,
           state: blockState,
-          unpaidCount: manualUnpaid,
+          unpaid,
           settings: autoBlockSettings,
         });
         const latestCase = studentCases
@@ -2622,6 +2628,8 @@ export async function getAutoscuolaStudentsWithProgress(search?: string) {
           licensePaths: register.licensePaths,
           summary: register.summary,
           manualUnpaid,
+          // REG-840: il debito a parole nell'unità dell'autoscuola.
+          manualUnpaidLabel: formatUnpaid(countUnit, unpaid),
           theoryExamAt: theoryExamAt ? theoryExamAt.toISOString() : null,
         };
       }),
@@ -2869,7 +2877,13 @@ export async function getAutoscuolaStudentDrivingRegister(studentId: string) {
     const manualMode = isCompanyManualMode(
       await getAutoscuolaPaymentConfig({ companyId }),
     );
-    const manualUnpaid = lessons.filter((l) => isLessonUnpaid(l, manualMode)).length;
+    const unpaidLessons = lessons.filter((l) => isLessonUnpaid(l, manualMode));
+    const manualUnpaid = unpaidLessons.length;
+    const unpaid: UnpaidTotals = {
+      count: manualUnpaid,
+      minutes: unpaidLessons.reduce((sum, l) => sum + lessonMinutes(l.startsAt, l.endsAt), 0),
+    };
+    const autoBlockSettings = readAutoBlockSettings(await getCachedCompanyServiceLimits(companyId));
 
     // Blocco manuale a tempo scaduto (REG-442) → rilascialo prima di passare la
     // parola all'automatismo per debito, che altrimenti vedrebbe ancora un
@@ -2890,9 +2904,10 @@ export async function getAutoscuolaStudentDrivingRegister(studentId: string) {
           : (studentMembership.bookingBlockReason as MemberBlockState["bookingBlockReason"]) ??
             null,
         unpaidBlockClearedAtCount: studentMembership.unpaidBlockClearedAtCount ?? null,
+        unpaidBlockClearedAtMinutes: studentMembership.unpaidBlockClearedAtMinutes ?? null,
       },
-      unpaidCount: manualUnpaid,
-      settings: readAutoBlockSettings(await getCachedCompanyServiceLimits(companyId)),
+      unpaid,
+      settings: autoBlockSettings,
     });
 
     const latestCaseTheoryExamAt = cases
@@ -9551,23 +9566,27 @@ async function applyStudentsBookingBlock(params: {
         bookingBlockReason: "manual",
         bookingBlockUntil: blockUntil,
         unpaidBlockClearedAtCount: null,
+        unpaidBlockClearedAtMinutes: null,
       },
     });
     return { ok: true, affected: studentIds.length, blockUntil };
   }
 
   // Sblocco: il watermark è per-allievo → conteggio batch (una sola lettura) e
-  // una updateMany per ogni valore distinto, invece di N update separate.
-  const counts = await getStudentsUnpaidLessonCounts(companyId, studentIds);
-  const byCount = new Map<number, string[]>();
+  // una updateMany per ogni coppia distinta (guide, minuti), invece di N update
+  // separate. REG-840: si salvano sempre tutte e due le unità, così cambiare
+  // «Le guide si contano» non riblocca chi è stato sbloccato a mano.
+  const totals = await getStudentsUnpaidTotals(companyId, studentIds);
+  const byTotals = new Map<string, { count: number; minutes: number; ids: string[] }>();
   for (const id of studentIds) {
-    const count = counts.get(id) ?? 0;
-    const bucket = byCount.get(count) ?? [];
-    bucket.push(id);
-    byCount.set(count, bucket);
+    const { count, minutes } = totals.get(id) ?? { count: 0, minutes: 0 };
+    const key = `${count}:${minutes}`;
+    const bucket = byTotals.get(key) ?? { count, minutes, ids: [] };
+    bucket.ids.push(id);
+    byTotals.set(key, bucket);
   }
   await prisma.$transaction(
-    [...byCount.entries()].map(([count, ids]) =>
+    [...byTotals.values()].map(({ count, minutes, ids }) =>
       prisma.companyMember.updateMany({
         where: { companyId, userId: { in: ids }, autoscuolaRole: "STUDENT" },
         data: {
@@ -9575,6 +9594,7 @@ async function applyStudentsBookingBlock(params: {
           bookingBlockReason: null,
           bookingBlockUntil: null,
           unpaidBlockClearedAtCount: count,
+          unpaidBlockClearedAtMinutes: minutes,
         },
       }),
     ),
@@ -13594,6 +13614,8 @@ export async function getPaymentMode() {
         autoPaymentsEnabled: config.enabled,
         lessonCreditFlowEnabled: config.lessonCreditFlowEnabled,
         lessonCreditsRequired: config.lessonCreditsRequired,
+        // REG-840: «Le guide si contano» (anche il debito: «3 h da pagare»).
+        lessonCreditUnit: config.lessonCreditUnit,
       },
     };
   } catch (error) {

@@ -12,21 +12,25 @@ const unblocked: MemberBlockState = {
   bookingBlocked: false,
   bookingBlockReason: null,
   unpaidBlockClearedAtCount: null,
+  unpaidBlockClearedAtMinutes: null,
 };
 const autoBlocked: MemberBlockState = {
   bookingBlocked: true,
   bookingBlockReason: "unpaid_threshold",
   unpaidBlockClearedAtCount: null,
+  unpaidBlockClearedAtMinutes: null,
 };
 const manualBlocked: MemberBlockState = {
   bookingBlocked: true,
   bookingBlockReason: "manual",
   unpaidBlockClearedAtCount: null,
+  unpaidBlockClearedAtMinutes: null,
 };
 const legacyBlocked: MemberBlockState = {
   bookingBlocked: true,
   bookingBlockReason: null,
   unpaidBlockClearedAtCount: null,
+  unpaidBlockClearedAtMinutes: null,
 };
 
 describe("resolveUnpaidAutoBlock", () => {
@@ -36,6 +40,7 @@ describe("resolveUnpaidAutoBlock", () => {
       bookingBlocked: true,
       bookingBlockReason: "unpaid_threshold",
       unpaidBlockClearedAtCount: null,
+      unpaidBlockClearedAtMinutes: null,
     });
   });
 
@@ -49,6 +54,7 @@ describe("resolveUnpaidAutoBlock", () => {
       bookingBlocked: false,
       bookingBlockReason: null,
       unpaidBlockClearedAtCount: null,
+      unpaidBlockClearedAtMinutes: null,
     });
   });
 
@@ -73,6 +79,7 @@ describe("resolveUnpaidAutoBlock", () => {
       bookingBlocked: false,
       bookingBlockReason: null,
       unpaidBlockClearedAtCount: 5,
+      unpaidBlockClearedAtMinutes: null,
     };
 
     it("does NOT re-block for the same residual debt", () => {
@@ -86,6 +93,7 @@ describe("resolveUnpaidAutoBlock", () => {
         bookingBlocked: true,
         bookingBlockReason: "unpaid_threshold",
         unpaidBlockClearedAtCount: null,
+        unpaidBlockClearedAtMinutes: null,
       });
     });
 
@@ -95,6 +103,7 @@ describe("resolveUnpaidAutoBlock", () => {
         bookingBlocked: false,
         bookingBlockReason: null,
         unpaidBlockClearedAtCount: null,
+        unpaidBlockClearedAtMinutes: null,
       });
     });
 
@@ -105,6 +114,7 @@ describe("resolveUnpaidAutoBlock", () => {
         bookingBlocked: true,
         bookingBlockReason: "unpaid_threshold",
         unpaidBlockClearedAtCount: null,
+        unpaidBlockClearedAtMinutes: null,
       });
     });
   });
@@ -116,13 +126,14 @@ describe("resolveUnpaidAutoBlock", () => {
         bookingBlocked: false,
         bookingBlockReason: null,
         unpaidBlockClearedAtCount: null,
+        unpaidBlockClearedAtMinutes: null,
       });
     });
 
     it("clears a leftover watermark on an unblocked student", () => {
       expect(
         resolveUnpaidAutoBlock(
-          { bookingBlocked: false, bookingBlockReason: null, unpaidBlockClearedAtCount: 5 },
+          { bookingBlocked: false, bookingBlockReason: null, unpaidBlockClearedAtCount: 5, unpaidBlockClearedAtMinutes: null },
           9,
           OFF,
         ),
@@ -131,6 +142,7 @@ describe("resolveUnpaidAutoBlock", () => {
         bookingBlocked: false,
         bookingBlockReason: null,
         unpaidBlockClearedAtCount: null,
+        unpaidBlockClearedAtMinutes: null,
       });
     });
 
@@ -142,20 +154,87 @@ describe("resolveUnpaidAutoBlock", () => {
 
 describe("readAutoBlockSettings", () => {
   it("defaults to disabled/threshold 3 when limits are empty", () => {
-    expect(readAutoBlockSettings({})).toEqual({ enabled: false, threshold: 3 });
-    expect(readAutoBlockSettings(null)).toEqual({ enabled: false, threshold: 3 });
+    const empty = { enabled: false, unit: "lessons", threshold: 3, thresholdMinutes: 180 };
+    expect(readAutoBlockSettings({})).toEqual(empty);
+    expect(readAutoBlockSettings(null)).toEqual(empty);
   });
 
   it("reads stored values", () => {
     expect(
       readAutoBlockSettings({ autoBookingBlockEnabled: true, autoBookingBlockThreshold: 5 }),
-    ).toEqual({ enabled: true, threshold: 5 });
+    ).toEqual({ enabled: true, unit: "lessons", threshold: 5, thresholdMinutes: 300 });
   });
 
   it("falls back to the default threshold for invalid values", () => {
     expect(
       readAutoBlockSettings({ autoBookingBlockEnabled: true, autoBookingBlockThreshold: 0 }),
-    ).toEqual({ enabled: true, threshold: 3 });
+    ).toEqual({ enabled: true, unit: "lessons", threshold: 3, thresholdMinutes: 180 });
+  });
+
+  it("REG-840: reads the single unit and the threshold in minutes", () => {
+    expect(
+      readAutoBlockSettings({
+        autoBookingBlockEnabled: true,
+        autoBookingBlockThreshold: 4,
+        autoBookingBlockThresholdMinutes: 150,
+        lessonCreditUnit: "minutes",
+      }),
+    ).toEqual({ enabled: true, unit: "minutes", threshold: 4, thresholdMinutes: 150 });
+    // Minuti fuori scala → guide × 60.
+    expect(
+      readAutoBlockSettings({ autoBookingBlockEnabled: true, autoBookingBlockThreshold: 2, autoBookingBlockThresholdMinutes: 10 })
+        .thresholdMinutes,
+    ).toBe(120);
+  });
+});
+
+describe("REG-840: blocco a tempo", () => {
+  const TIME = { enabled: true, unit: "minutes" as const, threshold: 3, thresholdMinutes: 180 };
+  const BLOCK = {
+    changed: true,
+    bookingBlocked: true,
+    bookingBlockReason: "unpaid_threshold",
+    unpaidBlockClearedAtCount: null,
+    unpaidBlockClearedAtMinutes: null,
+  };
+
+  it("blocks when the minutes reach the threshold, whatever the count", () => {
+    expect(resolveUnpaidAutoBlock(unblocked, { count: 2, minutes: 180 }, TIME)).toEqual(BLOCK);
+    expect(resolveUnpaidAutoBlock(unblocked, { count: 5, minutes: 150 }, TIME)).toEqual({ changed: false });
+  });
+
+  it("a guide il conteggio resta quello di sempre, i minuti non contano", () => {
+    expect(resolveUnpaidAutoBlock(unblocked, { count: 3, minutes: 90 }, ON)).toEqual(BLOCK);
+    expect(resolveUnpaidAutoBlock(unblocked, { count: 2, minutes: 600 }, ON)).toEqual({ changed: false });
+  });
+
+  it("respects a manual unlock in minutes until the debt grows", () => {
+    const unlocked: MemberBlockState = { ...unblocked, unpaidBlockClearedAtCount: 3, unpaidBlockClearedAtMinutes: 240 };
+    expect(resolveUnpaidAutoBlock(unlocked, { count: 4, minutes: 240 }, TIME)).toEqual({ changed: false });
+    expect(resolveUnpaidAutoBlock(unlocked, { count: 4, minutes: 270 }, TIME)).toEqual(BLOCK);
+  });
+
+  it("switching unit does not re-block a student unlocked by hand", () => {
+    const unlocked: MemberBlockState = { ...unblocked, unpaidBlockClearedAtCount: 3, unpaidBlockClearedAtMinutes: 240 };
+    expect(resolveUnpaidAutoBlock(unlocked, { count: 3, minutes: 240 }, ON)).toEqual({ changed: false });
+    expect(resolveUnpaidAutoBlock(unlocked, { count: 3, minutes: 240 }, TIME)).toEqual({ changed: false });
+  });
+
+  it("old unlock with only the count: a tempo vale quello finché manca il valore in minuti", () => {
+    const legacyUnlock: MemberBlockState = { ...unblocked, unpaidBlockClearedAtCount: 3, unpaidBlockClearedAtMinutes: null };
+    expect(resolveUnpaidAutoBlock(legacyUnlock, { count: 3, minutes: 400 }, TIME)).toEqual({ changed: false });
+    expect(resolveUnpaidAutoBlock(legacyUnlock, { count: 4, minutes: 400 }, TIME)).toEqual(BLOCK);
+  });
+
+  it("dropping below the threshold clears both watermarks", () => {
+    const unlocked: MemberBlockState = { ...unblocked, unpaidBlockClearedAtCount: 3, unpaidBlockClearedAtMinutes: 240 };
+    expect(resolveUnpaidAutoBlock(unlocked, { count: 1, minutes: 60 }, TIME)).toEqual({
+      changed: true,
+      bookingBlocked: false,
+      bookingBlockReason: null,
+      unpaidBlockClearedAtCount: null,
+      unpaidBlockClearedAtMinutes: null,
+    });
   });
 });
 

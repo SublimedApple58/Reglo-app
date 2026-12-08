@@ -448,7 +448,7 @@ export const LOCKED_PANE_CARDS: Record<string, LockedPaneCard> = {
             on={false}
           />
           <PreviewToggleRow
-            title="Blocca chi ha troppe guide da pagare"
+            title="Blocca chi ha troppo da pagare"
             note="Prenotazioni sospese finché non salda"
           />
         </ToggleList>

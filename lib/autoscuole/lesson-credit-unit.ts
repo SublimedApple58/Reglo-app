@@ -15,9 +15,33 @@
  * - guida pagata a minuti e resa dopo il ritorno a guide → 1 guida;
  * - stessa unità → quanto la guida aveva consumato davvero (`creditAmount`).
  */
+import { formatLessonDuration } from "./lesson-duration";
 import { formatDrivingMinutes, lessonMinutes } from "./weekly-limit";
 
 export type LessonCreditUnit = "lessons" | "minutes";
+
+/**
+ * REG-840 — «Le guide si contano: a guide / a tempo». Un'unica impostazione
+ * dell'autoscuola, salvata in `limits.lessonCreditUnit` (nome storico, di
+ * REG-783: rinominarla vorrebbe dire riscrivere i dati). La leggono crediti,
+ * limite settimanale e blocco per debiti. Si cambia solo con
+ * `switchLessonCreditUnit`, che converte i saldi crediti.
+ */
+export type CountUnit = LessonCreditUnit;
+
+/** L'unità dell'autoscuola dal JSON `limits`. Assente = guide. */
+export function readCountUnit(limits: Record<string, unknown> | null | undefined): CountUnit {
+  return parseLessonCreditUnit(limits?.lessonCreditUnit);
+}
+
+/** Il debito di un allievo, nelle due unità. */
+export type UnpaidTotals = { count: number; minutes: number };
+
+/** Il debito a parole: «2 guide da pagare», «1 h 30 da pagare». */
+export function formatUnpaid(unit: CountUnit, unpaid: UnpaidTotals): string {
+  if (unit === "minutes") return `${formatLessonDuration(unpaid.minutes)} da pagare`;
+  return `${unpaid.count} ${unpaid.count === 1 ? "guida" : "guide"} da pagare`;
+}
 
 export type CreditRemainderPolicy = "floor" | "ceil" | "round";
 
@@ -91,18 +115,18 @@ export function convertCreditBalance({
   return { amount: lessons, remainderMinutes: lessons * minutesPerLesson - amount };
 }
 
-/** Un saldo a parole: «3 guide», «1 guida», «5 ore e 30», «50 minuti», «0 ore». */
+/** Un saldo a parole: «3 guide», «1 guida», «5 h 30», «50 min», «0 h». */
 export function formatCredits(unit: LessonCreditUnit, amount: number): string {
-  if (unit === "minutes") return amount <= 0 ? "0 ore" : formatDrivingMinutes(amount);
+  if (unit === "minutes") return amount <= 0 ? "0 h" : formatDrivingMinutes(amount);
   return `${amount} ${amount === 1 ? "guida" : "guide"}`;
 }
 
-/** Un movimento a parole, col segno: «+2 ore e 30», «−1 guida». */
+/** Un movimento a parole, col segno: «+2 h 30», «−1 guida». */
 export function formatCreditDelta(unit: LessonCreditUnit, delta: number): string {
   return `${delta >= 0 ? "+" : "−"}${formatCredits(unit, Math.abs(delta))}`;
 }
 
-/** Il resto della conversione a parole: «30 minuti in più», «15 minuti persi». */
+/** Il resto della conversione a parole: «30 min in più», «15 min persi». */
 export function formatRemainder(remainderMinutes: number): string | null {
   if (!remainderMinutes) return null;
   const abs = formatDrivingMinutes(Math.abs(remainderMinutes));
@@ -113,7 +137,7 @@ const roundTo5 = (minutes: number) => Math.max(5, Math.round(minutes / 5) * 5);
 
 /**
  * REG-788: esempi concreti per spiegare cosa succede ai minuti che avanzano
- * passando a guide, senza termini tecnici: «2 ore e 20 → 2 guide».
+ * passando a guide, senza termini tecnici: «2 h 20 → 2 guide».
  * «Al più vicino» mostra un caso sotto e uno sopra la mezza guida.
  */
 export function remainderPolicyExamples(

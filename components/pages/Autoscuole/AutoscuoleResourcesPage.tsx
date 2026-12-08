@@ -579,10 +579,12 @@ export function AutoscuoleResourcesPage({
   // REG-781: i posti nelle guide di gruppo contano nel limite settimanale (default sì).
   const [weeklyLimitCountsGroupLessons, setWeeklyLimitCountsGroupLessons] = React.useState(true);
   // REG-782: limite a guide o a ore (minuti).
-  const [weeklyBookingLimitUnit, setWeeklyBookingLimitUnit] = React.useState<WeeklyLimitUnit>("lessons");
+  // REG-840: «Le guide si contano», l'unità unica (crediti, limite, blocco).
+  const [countUnit, setCountUnit] = React.useState<WeeklyLimitUnit>("lessons");
   const [weeklyBookingLimitMinutes, setWeeklyBookingLimitMinutes] = React.useState(240);
   const [autoBookingBlockEnabled, setAutoBookingBlockEnabled] = React.useState(false);
   const [autoBookingBlockThreshold, setAutoBookingBlockThreshold] = React.useState(3);
+  const [autoBookingBlockThresholdMinutes, setAutoBookingBlockThresholdMinutes] = React.useState(180);
   const [examPriorityEnabled, setExamPriorityEnabled] = React.useState(false);
   const [examPriorityDaysBeforeExam, setExamPriorityDaysBeforeExam] = React.useState(14);
   const [examPriorityBlockNonExam, setExamPriorityBlockNonExam] = React.useState(false);
@@ -860,10 +862,11 @@ export function AutoscuoleResourcesPage({
     setWeeklyBookingLimitEnabled(res.data.weeklyBookingLimitEnabled ?? false);
     setWeeklyBookingLimit(res.data.weeklyBookingLimit ?? 3);
     setWeeklyLimitCountsGroupLessons(res.data.weeklyLimitCountsGroupLessons !== false);
-    setWeeklyBookingLimitUnit(res.data.weeklyBookingLimitUnit ?? "lessons");
+    setCountUnit(res.data.lessonCreditUnit ?? "lessons");
     setWeeklyBookingLimitMinutes(res.data.weeklyBookingLimitMinutes ?? 240);
     setAutoBookingBlockEnabled(res.data.autoBookingBlockEnabled ?? false);
     setAutoBookingBlockThreshold(res.data.autoBookingBlockThreshold ?? 3);
+    setAutoBookingBlockThresholdMinutes(res.data.autoBookingBlockThresholdMinutes ?? 180);
     setExamPriorityEnabled(res.data.examPriorityEnabled ?? false);
     setExamPriorityDaysBeforeExam(res.data.examPriorityDaysBeforeExam ?? 14);
     setExamPriorityBlockNonExam(res.data.examPriorityBlockNonExam ?? false);
@@ -1081,11 +1084,6 @@ export function AutoscuoleResourcesPage({
   const saveWeeklyBookingLimit = persistField(weeklyBookingLimit, setWeeklyBookingLimit, (v) => ({
     weeklyBookingLimit: v,
   }));
-  const saveWeeklyBookingLimitUnit = persistField(
-    weeklyBookingLimitUnit,
-    setWeeklyBookingLimitUnit,
-    (v) => ({ weeklyBookingLimitUnit: v }),
-  );
   const saveWeeklyBookingLimitMinutes = persistField(
     weeklyBookingLimitMinutes,
     setWeeklyBookingLimitMinutes,
@@ -1105,6 +1103,11 @@ export function AutoscuoleResourcesPage({
     autoBookingBlockThreshold,
     setAutoBookingBlockThreshold,
     (v) => ({ autoBookingBlockThreshold: v }),
+  );
+  const saveAutoBookingBlockThresholdMinutes = persistField(
+    autoBookingBlockThresholdMinutes,
+    setAutoBookingBlockThresholdMinutes,
+    (v) => ({ autoBookingBlockThresholdMinutes: v }),
   );
   const saveExamPriorityEnabled = persistField(examPriorityEnabled, setExamPriorityEnabled, (v) => ({
     examPriorityEnabled: v,
@@ -2579,8 +2582,8 @@ export function AutoscuoleResourcesPage({
             setWeeklyBookingLimitEnabled={saveWeeklyBookingLimitEnabled}
             weeklyBookingLimit={weeklyBookingLimit}
             setWeeklyBookingLimit={saveWeeklyBookingLimit}
-            weeklyBookingLimitUnit={weeklyBookingLimitUnit}
-            setWeeklyBookingLimitUnit={saveWeeklyBookingLimitUnit}
+            countUnit={countUnit}
+            onCountUnitSwitched={setCountUnit}
             weeklyBookingLimitMinutes={weeklyBookingLimitMinutes}
             setWeeklyBookingLimitMinutes={saveWeeklyBookingLimitMinutes}
             weeklyLimitCountsGroupLessons={weeklyLimitCountsGroupLessons}
@@ -2589,6 +2592,8 @@ export function AutoscuoleResourcesPage({
             setAutoBookingBlockEnabled={saveAutoBookingBlockEnabled}
             autoBookingBlockThreshold={autoBookingBlockThreshold}
             setAutoBookingBlockThreshold={saveAutoBookingBlockThreshold}
+            autoBookingBlockThresholdMinutes={autoBookingBlockThresholdMinutes}
+            setAutoBookingBlockThresholdMinutes={saveAutoBookingBlockThresholdMinutes}
             examPriorityEnabled={examPriorityEnabled}
             setExamPriorityEnabled={saveExamPriorityEnabled}
             examPriorityDaysBeforeExam={examPriorityDaysBeforeExam}
