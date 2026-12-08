@@ -17,7 +17,7 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **Communications**: case status change triggers notifications
 - → **Booking Engine**: booking request creates appointments via slot matcher
 - → **Vehicles (M:N + auto al seguito, 2026-06-24)**: an appointment reserves **N vehicles** via the `AutoscuolaAppointmentVehicle` join (`role=primary|follow`); `vehicleId` stays = the primary. A moto lesson may add a follow car. Any busy-interval builder / conflict-check must read the join, not just `vehicleId` (`slot-matcher`, `autoscuole-availability.actions`, `createAutoscuolaAppointment`, `communications.freeSlotLicenseKeysTomorrow`). `updateAutoscuolaAppointmentDetails({vehicleId, followVehicleId})` reconciles the join. Swaps exclude follow-car lessons. See `features/vehicles.md`.
-- → **Cases & Deadlines**: appointments track lesson progress per case
+- → **Cases & Deadlines**: le guide NON sono legate alla pratica (`caseId` sempre null dal REG-847; lo scambio lo azzera). Progressi per allievo/percorso, mai per `caseId`
 - → **Penalties**: annullo tardivo → coda "Cancellazioni tardive". Dal redesign 2026-07-20 il titolare può decidere subito nel dialogo "Annulla guida" (`annulFutureAppointment`, `lateOutcome` penalize/waive/defer) oppure lasciare `defer` per il pannello. Il **preavviso** dell'allievo (`manual_cancel`) è ricalcolato e mostrato in modo permanente nel dettaglio allievo (Pill "Preavviso" + badge "Tardiva"). `resolveLateCancellation` ora restituisce davvero il credito su "dismiss"; CTA dinamici (`creditApplied` da `getLateCancellations`). Vedi `features/penalties.md`
 - → **Redesign cancellazioni / dialogo unico (`CancelAppointmentDialog`, 2026-07-20)**: due sole azioni web condivise agenda↔dettaglio allievo.
   - **"Annulla guida"** (future) → `annulAutoscuolaAppointment({appointmentId, lateOutcome})` → core `annulFutureAppointment` (`operational-cancellation.ts`): `manual_cancel`, libera slot, notifica; esito credito/penale per copertura (credit/money/none) × tempistica (`isLate` vs `penaltyCutoffAt`). Impatta **Payments** (refund credito o `waived`/`unpaid`) e **Penalties** (coda su `defer`). Owner/admin decidono l'esito; istruttore non-titolare → sempre `defer`.
@@ -340,9 +340,13 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **Avviso guida fissata (REG-758)**: la coda `creationNotice` si svuota nel job ogni minuto; ogni NUOVO punto di creazione guida non avviato dall'allievo deve chiamare `creationNoticeFor()` (vedi `features/appointment-creation-notice.md`). `notifyAutoscuolaUser` tace annullamento/spostamento/cambio luogo di una guida ancora in coda
 - → **Messaggio di benvenuto (REG-767)**: NON passa dalla cascata — è un link `wa.me` aperto da chi scrive. Testo in `limits.studentWelcomeWhatsappTemplate`, numero con `normalizeToE164`; tasto nella conferma di «Nuovo allievo»/«Aggiungi allievo» e nella scheda allievo (autoscuola e consorzio). Vedi `features/whatsapp-welcome.md`
 
-### Cases & Deadlines
-- → **Appointments**: appointments track lesson count per case
+### Cases & Deadlines (pratica `AutoscuolaCase`, riattivata REG-847)
+- ← **Percorsi patente**: una pratica per percorso (`licensePathId` unico); nasce e si chiude in `license-path-writes.ts`. Chi crea/chiude percorsi fuori da quel file salta la pratica
+- ← **Fascicolo / libreria controlli (REG-852, T-1.10)**: scrive `incomplete` ↔ `ready`, `readyAt`, `readinessIssues`
+- ← **Motorizzazione (F3)**: scrive i campi Motorizzazione e tutti gli stati dopo `ready`; le tabelle `Motorizzazione*` puntano qui
 - → **Communications**: deadline reminders (pink sheet, medical expiry)
+- → **Student phase / Theory reminders / Exam priority / `/api/autoscuole/me`**: leggono le date d'esame; la «pratica corrente» = `findCurrentCase` / `pickCurrentCase`
+- → **Lesson policy**: pratica corrente; tipi di guida svolti contati per allievo
 - → **Notifications**: push on case status change
 
 ### Repositioning (RIMOSSO 2026-06-09 — codice cancellato, vedi features/repositioning.md)
@@ -388,7 +392,7 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **Agenda**: `licenseTagFor` legge la patente del percorso **alla data della guida**; lo storico viaggia nel bootstrap **solo per chi ha più di un percorso** (percorso caldo).
 - ⚠️ **Le guide non hanno un `licensePathId`**, ed è deliberato: 13 punti creano appuntamenti e una colonna da allineare su tutti e 13 si disallinea in silenzio. Si usa `pathForDate()` — *l'ultimo percorso iniziato non dopo quella data*.
 - ⚠️ **L'indice unico parziale** «un solo percorso aperto» vive in SQL grezzo nella migrazione: Prisma non lo gestisce e va preservato a mano.
-- → **Cases & Deadlines**: `AutoscuolaCase` è **deprecato** (1071 righe su 1073 vuote, 0 appuntamenti collegati, Pratiche e Scadenze spente). Non toccarlo e non confonderlo col percorso.
+- → **Cases & Deadlines**: dal REG-847 ogni percorso ha la sua pratica (`AutoscuolaCase.licensePathId`), creata/chiusa dalle scritture del percorso. Il percorso resta la fonte di categoria e cambio.
 
 ### Student Phase + Quiz Seats
 - → **Booking Engine**: `ensureStudentCanBookFromApp` rifiuta se phase = AWAITING o TEORIA (messaggi distinti). Anche `getAllAvailableSlots` e `getDateAvailabilityMap` ereditano il blocco.
@@ -411,7 +415,7 @@ Each entry: **Feature** → list of features it connects to, with reason.
 
 ### Percorso patente — auto-selezione self-registered (REG-410)
 - **Nuovo campo** `CompanyMember.selfRegistered` (default false): `true` **solo** dal self sign-up mobile. Marca chi deve scegliersi il percorso patente al primo accesso.
-- → **Student Registration** (`student-register`): ora setta `selfRegistered:true` e **NON** semina più `licenseCategory`/`transmission` (nascono NULL). Il NULL + il flag pilotano il gate. Fase/seat/`AutoscuolaCase` invariati.
+- → **Student Registration** (`student-register`): ora setta `selfRegistered:true` e **NON** semina più `licenseCategory`/`transmission` (nascono NULL). Il NULL + il flag pilotano il gate. Fase/seat invariati; dal REG-847 percorso + pratica nascono da `ensureActivePath` (o `updateOpenPath` se sceglie la patente).
 - → **Student Phase**: ortogonale — il gate mobile precede la home per-fase (AWAITING/TEORIA/PRATICA). `GET /api/autoscuole/me` espone `needsLicensePath` (= `selfRegistered && !licenseCategory`).
 - → **Booking Engine / Availability (backstop server-side, fix 2026-08-28)**: `ensureStudentCanBookFromApp` blocca la prenotazione se `selfRegistered && !licenseCategory` in OGNI fase prenotabile (dopo AWAITING/TEORIA) → il gate mobile non è più l'unica difesa; avanzare la fase da web non bypassa. Chi tocca il guard deve preservare questo check.
 - → **Users Directory / creazione manuale** (`createCompanyUser`, inviti email): NON toccano `selfRegistered` → allievi manuali mai gated (licenza impostata dallo staff).

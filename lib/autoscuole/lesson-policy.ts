@@ -1,4 +1,5 @@
 import { prisma } from "@/db/prisma";
+import { findCurrentCase, isOpenCaseStatus } from "@/lib/autoscuole/cases";
 
 export const AUTOSCUOLA_TIMEZONE = "Europe/Rome";
 
@@ -133,18 +134,6 @@ export const isLessonPolicyType = (value: string | null | undefined): value is L
 export const isLessonAllowedType = (value: string | null | undefined) =>
   LESSON_ALL_ALLOWED_TYPE_SET.has(normalizeLessonType(value));
 
-const isActiveCaseStatus = (status: string | null | undefined) => {
-  const normalized = (status ?? "").trim().toLowerCase();
-  return ![
-    "archived",
-    "closed",
-    "chiusa",
-    "completed",
-    "completata",
-    "cancelled",
-    "annullata",
-  ].includes(normalized);
-};
 
 const isDrivingLessonType = (value: string | null | undefined) => {
   const normalized = normalizeLessonType(value);
@@ -332,26 +321,21 @@ export const getStudentLessonPolicyCoverage = async ({
     };
   }
 
-  const cases = await prisma.autoscuolaCase.findMany({
-    where: { companyId, studentId },
-    select: {
-      id: true,
-      status: true,
-      updatedAt: true,
-    },
-  });
-
-  const activeCase =
-    [...cases]
-      .filter((item) => isActiveCaseStatus(item.status))
-      .sort((left, right) => right.updatedAt.getTime() - left.updatedAt.getTime())[0] ?? null;
+  // REG-847: la pratica corrente (quella del percorso aperto). Le guide NON si
+  // filtrano per `caseId`: nessuna guida e' mai stata legata a una pratica (0 su
+  // 13.610 in prod), e il filtro avrebbe azzerato le guide fatte di chiunque
+  // abbia una pratica, cioe' di tutti da quando ogni percorso ne ha una.
+  const activeCase = await findCurrentCase(
+    prisma,
+    { companyId, studentId },
+    { id: true, status: true },
+  );
 
   const completedLessons = await prisma.autoscuolaAppointment.findMany({
     where: {
       companyId,
       studentId,
       status: "completed",
-      ...(activeCase ? { caseId: activeCase.id } : {}),
     },
     select: {
       type: true,
@@ -376,7 +360,7 @@ export const getStudentLessonPolicyCoverage = async ({
   );
 
   return {
-    activeCaseId: activeCase?.id ?? null,
+    activeCaseId: activeCase && isOpenCaseStatus(activeCase.status) ? activeCase.id : null,
     completedTypes,
     missingRequiredTypes,
   };

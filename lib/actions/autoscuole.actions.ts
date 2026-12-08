@@ -121,6 +121,13 @@ import {
   updateOpenPath,
 } from "@/lib/autoscuole/license-path-writes";
 import {
+  CASE_STATUSES,
+  F1_CASE_STATUSES,
+  findCurrentCase,
+  isOpenCaseStatus,
+  pickCurrentCase,
+} from "@/lib/autoscuole/cases";
+import {
   licensesObtainedBeforeCurrent,
   openPath,
   pathForDate,
@@ -250,7 +257,9 @@ const createStudentSchema = z.object({
 const createCaseSchema = z.object({
   studentId: z.string().uuid(),
   category: z.string().optional(),
-  status: z.string().optional(),
+  // REG-847: da qui si scrivono solo gli stati del fascicolo; gli altri sono
+  // della Motorizzazione (F3).
+  status: z.enum(F1_CASE_STATUSES).optional(),
   theoryExamAt: z.string().optional(),
   drivingExamAt: z.string().optional(),
   pinkSheetExpiresAt: z.string().optional(),
@@ -294,7 +303,7 @@ const createAppointmentSchema = z.object({
 
 const updateCaseStatusSchema = z.object({
   caseId: z.string().uuid(),
-  status: z.string().min(1),
+  status: z.enum(CASE_STATUSES),
 });
 
 const cancelAppointmentSchema = z.object({
@@ -597,19 +606,6 @@ const isDrivingLessonType = (value: string | null | undefined) => {
   const normalized = normalizeLessonType(value);
   if (!normalized) return false;
   return !DRIVING_LESSON_EXCLUDED_TYPES.has(normalized);
-};
-
-const isActiveCaseStatus = (status: string | null | undefined) => {
-  const normalized = normalizeStatus(status ?? "");
-  return ![
-    "archived",
-    "closed",
-    "chiusa",
-    "completed",
-    "completata",
-    "cancelled",
-    "annullata",
-  ].includes(normalized);
 };
 
 const computeAppointmentEnd = (appointment: {
@@ -2286,6 +2282,7 @@ export async function getAutoscuolaStudents(search?: string) {
 type DrivingRegisterCaseRow = {
   id: string;
   studentId: string;
+  licensePathId: string | null;
   status: string;
   category: string | null;
   createdAt: Date;
@@ -2331,10 +2328,11 @@ const buildDrivingRegisterData = ({
   /** REG-458 — i percorsi patente dell'allievo. Vuoto = comportamento storico. */
   paths?: DrivingRegisterPathRow[];
 }) => {
+  // REG-847: la pratica del percorso aperto; senza, l'ultima pratica aperta.
+  const openPathId = paths.find((p) => p.status === "active")?.id ?? null;
+  const currentCase = pickCurrentCase(cases, openPathId);
   const activeCase =
-    [...cases]
-      .filter((item) => isActiveCaseStatus(item.status))
-      .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())[0] ?? null;
+    currentCase && isOpenCaseStatus(currentCase.status) ? currentCase : null;
 
   const drivingLessons = [...lessons]
     .filter((lesson) => isDrivingLessonType(lesson.type))
@@ -2505,6 +2503,7 @@ export async function getAutoscuolaStudentsWithProgress(search?: string) {
         select: {
           id: true,
           studentId: true,
+          licensePathId: true,
           status: true,
           category: true,
           theoryExamAt: true,
@@ -2560,7 +2559,7 @@ export async function getAutoscuolaStudentsWithProgress(search?: string) {
     const unpaidTotals = await getStudentsUnpaidTotals(companyId, studentIds);
     const countUnit = autoBlockSettings.unit ?? "lessons";
 
-    const casesByStudent = new Map<string, DrivingRegisterCaseRow[]>();
+    const casesByStudent = new Map<string, (typeof cases)[number][]>();
     for (const item of cases) {
       const current = casesByStudent.get(item.studentId) ?? [];
       current.push(item);
@@ -2611,10 +2610,12 @@ export async function getAutoscuolaStudentsWithProgress(search?: string) {
           unpaid,
           settings: autoBlockSettings,
         });
-        const latestCase = studentCases
-          .slice()
-          .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0];
-        const theoryExamAt = (latestCase as { theoryExamAt?: Date | null } | undefined)?.theoryExamAt ?? null;
+        // REG-847: la data dell'esame di teoria e' quella della pratica corrente.
+        const theoryExamAt =
+          pickCurrentCase(
+            studentCases,
+            (pathsByStudent.get(student.id) ?? []).find((p) => p.status === "active")?.id,
+          )?.theoryExamAt ?? null;
         return {
           ...student,
           bookingBlocked: nextBlock.bookingBlocked,
@@ -2758,6 +2759,7 @@ export async function getAutoscuolaStudentDrivingRegister(studentId: string) {
         select: {
           id: true,
           studentId: true,
+          licensePathId: true,
           status: true,
           category: true,
           theoryExamAt: true,
@@ -2910,9 +2912,10 @@ export async function getAutoscuolaStudentDrivingRegister(studentId: string) {
       settings: autoBlockSettings,
     });
 
-    const latestCaseTheoryExamAt = cases
-      .slice()
-      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0]?.theoryExamAt ?? null;
+    // REG-847: la data dell'esame di teoria e' quella della pratica corrente.
+    const latestCaseTheoryExamAt =
+      pickCurrentCase(cases, licensePaths.find((p) => p.status === "active")?.id)
+        ?.theoryExamAt ?? null;
 
     return {
       success: true,
@@ -3222,21 +3225,28 @@ export async function createAutoscuolaCase(input: z.infer<typeof createCaseSchem
       return { success: false, message: "Allievo non valido per questa company." };
     }
 
-    const newCase = await prisma.autoscuolaCase.create({
-      data: {
+    // REG-847: una pratica per percorso. Si prende (o nasce) quella del
+    // percorso aperto e ci si scrivono i dati passati.
+    const newCase = await prisma.$transaction(async (tx) => {
+      const path = await ensureActivePath(tx, {
         companyId,
         studentId: payload.studentId,
-        category: payload.category ?? null,
-        status: payload.status ?? "iscritto",
-        theoryExamAt: payload.theoryExamAt ? new Date(payload.theoryExamAt) : null,
-        drivingExamAt: payload.drivingExamAt ? new Date(payload.drivingExamAt) : null,
-        pinkSheetExpiresAt: payload.pinkSheetExpiresAt
-          ? new Date(payload.pinkSheetExpiresAt)
-          : null,
-        medicalExpiresAt: payload.medicalExpiresAt
-          ? new Date(payload.medicalExpiresAt)
-          : null,
-      },
+      });
+      return tx.autoscuolaCase.update({
+        where: { licensePathId: path.id },
+        data: {
+          ...(payload.category !== undefined ? { category: payload.category || null } : {}),
+          ...(payload.status ? { status: payload.status } : {}),
+          ...(payload.theoryExamAt ? { theoryExamAt: new Date(payload.theoryExamAt) } : {}),
+          ...(payload.drivingExamAt ? { drivingExamAt: new Date(payload.drivingExamAt) } : {}),
+          ...(payload.pinkSheetExpiresAt
+            ? { pinkSheetExpiresAt: new Date(payload.pinkSheetExpiresAt) }
+            : {}),
+          ...(payload.medicalExpiresAt
+            ? { medicalExpiresAt: new Date(payload.medicalExpiresAt) }
+            : {}),
+        },
+      });
     });
 
     return { success: true, data: newCase };
@@ -9834,14 +9844,26 @@ export async function updateStudentPhase(
     });
 
     if (payload.theoryExamDate !== undefined) {
-      const latestCase = await prisma.autoscuolaCase.findFirst({
-        where: {
-          companyId: membership.companyId,
-          studentId: payload.studentId,
-        },
-        orderBy: { createdAt: "desc" },
-        select: { id: true },
-      });
+      // REG-847: la pratica del percorso aperto. Se l'allievo non ne ha
+      // ancora una (prima di REG-847 la data si perdeva in silenzio), nasce
+      // con il percorso — ma mai per un patentato, che non ha un percorso aperto.
+      let latestCase = await findCurrentCase(
+        prisma,
+        { companyId: membership.companyId, studentId: payload.studentId },
+        { id: true },
+      );
+      if (!latestCase && payload.theoryExamDate && payload.phase !== "PATENTATO") {
+        latestCase = await prisma.$transaction(async (tx) => {
+          const path = await ensureActivePath(tx, {
+            companyId: membership.companyId,
+            studentId: payload.studentId,
+          });
+          return tx.autoscuolaCase.findUnique({
+            where: { licensePathId: path.id },
+            select: { id: true },
+          });
+        });
+      }
       if (latestCase) {
         await prisma.autoscuolaCase.update({
           where: { id: latestCase.id },

@@ -42,7 +42,7 @@
 | Avviso «guida fissata» all'allievo (REG-758, coda raggruppata, kind `appointment_created`) | [appointment-creation-notice.md](features/appointment-creation-notice.md) | `creation-notice.ts`, `creation-notice-queue.ts`, `notify.ts`, `trigger/autoscuole-reminders.ts` |
 | «Messaggio di benvenuto» su WhatsApp (conferma dopo la creazione + scheda allievo), testo configurabile, link `wa.me` (REG-767) | [whatsapp-welcome.md](features/whatsapp-welcome.md) | `whatsapp-welcome.ts`, `StudentWhatsAppButton.tsx`, `WhatsAppWelcomeSection.tsx` |
 | Communications | [communications.md](features/communications.md) | `communications.ts`, `whatsapp-delivery.ts` (cancello unico), `whatsapp-sender.ts` (Telnyx), `whatsapp-templates.ts`, `whatsapp-consent.ts`, `delivery-log.ts` |
-| Cases & Deadlines | [cases-deadlines.md](features/cases-deadlines.md) | `autoscuole.actions.ts` |
+| Pratica dell'allievo `AutoscuolaCase` (una per percorso, stati F1/F3, campi Motorizzazione — REG-847) e scadenze | [cases-deadlines.md](features/cases-deadlines.md) | `lib/autoscuole/cases.ts`, `case-status.ts`, `license-path-writes.ts`, `autoscuole.actions.ts`, migration `20261208230000_reg847_autoscuola_case` |
 | Repositioning **(rimosso, solo storico)** | [repositioning.md](features/repositioning.md) | — (codice cancellato il 2026-06-09; oggi `operational-cancellation.ts`) |
 | Penalties | [penalties.md](features/penalties.md) | `payments.ts`, `communications.ts` |
 | Voice AI | [voice-ai.md](features/voice-ai.md) | `voice.ts`, `voice-webhook.ts` |
