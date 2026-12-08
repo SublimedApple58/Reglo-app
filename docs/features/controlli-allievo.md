@@ -66,3 +66,19 @@ dice chi deve agire (allievo, genitore, segreteria).
 - **Elenco comuni** (`elenco-comuni.md`, REG-879) — luogo di nascita e residenza.
 - **Foto e firma Portale** — `lib/portal-image-specs.ts`.
 - **Motorizzazione (F3)** — 003 #13 la riusa per i controlli prima dell'invio.
+
+## Il fascicolo nell'app (REG-862, REG-877)
+`GET /api/autoscuole/me/fascicolo` (solo allievi) → `{ enabled: false }` a modulo
+«Gestionale» spento; acceso → `buildAppDossier`
+(`lib/autoscuole/student-checks/app-dossier.ts`, puro): le otto voci delle
+anteprime REG-844 (dati anagrafici, codice fiscale, documento con il permesso di
+soggiorno quando serve, residenza, foto e firma, certificato medico, contratto e
+privacy, firma del genitore solo per i minorenni), ognuna con `state`
+(`done`/`todo`/`waiting`/`review`), riga di dettaglio, parola a destra, `fields`
+e `issues[].field` = destinazione dei link diretti dell'app
+(`/fascicolo/<voce>?campo=<field>`, REG-877). Oggi i dati arrivano da
+`User.birthDate`/`image`/`signatureKey` e dai campi `medical*` della pratica;
+anagrafica, documenti, genitore (REG-845 e seguenti) e contratto (REG-848, per
+ora sempre «Da firmare») si aggiungono nella route quando ci sono. Foto e firma
+contano se ci sono; la conformità al Portale arriva con le misure salvate
+(T-1.14). Solo lettura: non scrive la pratica.
