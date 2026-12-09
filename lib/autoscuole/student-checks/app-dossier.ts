@@ -77,6 +77,12 @@ export type AppDossierInput = {
   /** Contratto e informativa in vigore firmati e consensi obbligatori dati (REG-848). */
   contractSigned?: boolean;
   /**
+   * C'è un contratto pubblicato? Senza (REG-858, come la pagina del genitore)
+   * la voce aspetta l'autoscuola: «In preparazione», non blocca il ragazzo.
+   * Assente = come prima (si considera pubblicato).
+   */
+  contractPublished?: boolean;
+  /**
    * Voci con i dati ma ancora da guardare dalla segreteria (documento non
    * confermato, certificato anamnestico non ancora verificato, REG-962): da
    * «fatto» diventano «in verifica».
@@ -214,14 +220,15 @@ export function buildAppDossier(input: AppDossierInput): AppDossier {
     reviewValue(medical),
   );
 
+  const contractWaiting = !input.contractSigned && input.contractPublished === false;
   push(
     "contract",
-    input.contractSigned ? "done" : "todo",
-    input.contractSigned
+    input.contractSigned ? "done" : contractWaiting ? "waiting" : "todo",
+    input.contractSigned || contractWaiting
       ? []
       : [{ code: "contract_missing", severity: "error", field: "contract", message: "Contratto e privacy da firmare." }],
-    null,
-    input.contractSigned ? null : "Da firmare",
+    contractWaiting ? "L'autoscuola sta preparando il contratto" : null,
+    input.contractSigned ? null : contractWaiting ? "In preparazione" : "Da firmare",
   );
 
   if (minor) {

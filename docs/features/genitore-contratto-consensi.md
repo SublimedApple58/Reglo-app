@@ -63,3 +63,15 @@ Pagina aperta dal link, 1:1 con le anteprime approvate g01–g02 (`plans/gestion
 File: `lib/autoscuole/enrollment/guardian-page.ts` (logica pura), `lib/autoscuole/enrollment/guardian-page-service.ts` (DB, R2), `app/api/genitore/[token]/**`, `app/[locale]/genitore/[token]/{page,guardian-flow,parts,end-state,loading}.tsx`, `lib/autoscuole/student-checks/{dossier,load-app-dossier}.ts` (🟡 e «In verifica»). Test: `tests/unit/autoscuole/guardian-page.test.ts`, `student-checks.guardian-review.test.ts`.
 
 > Prove in locale con `.env.staging`: quel file non ha `R2_DOCUMENTS_BUCKET`, quindi le foto finiscono nel bucket generale (`reglo-assets`), non in quello privato di staging. Per le prove in locale aggiungere la variabile o cancellare i file dopo.
+
+## REG-858 — l'allievo firma contratto e privacy nell'app
+
+Decisione del 9/12, come per il genitore: **niente codice SMS**. L'allievo legge contratto e informativa in un foglio e firma con la casella di conferma.
+
+- `lib/autoscuole/enrollment/contract-templates.ts`: `loadPublishedContract` (ultime versioni pubblicate) e `contractView` (`{ pages, docs }`), condivisi con la pagina del genitore.
+- `lib/autoscuole/enrollment/student-contract-service.ts`: `studentContractState` e `signAsStudent`. Nel registro `AutoscuolaSignature`: `signerType student`, `method app_confirm`, versioni, `textSha256`, IP, user agent più il dispositivo mandato dall'app (`app: …`), ora. Consenso privacy con `source app`. Lucchetto di transazione sull'allievo: due tocchi = una firma.
+- `app/api/students/[studentUserId]/contract/route.ts`:
+  - GET → `{ contract | null, signed, signedAt, minor, guardian }`;
+  - POST `{ accept: true, device? }`: firma solo l'allievo stesso (403 alla segreteria), 409 `not_published` / `signed`.
+- **Minorenne**: firma la sua parte. «Contratto e privacy» conta **solo la firma dell'allievo**; quella del genitore è la voce «Firma del genitore». Se manca, il ragazzo non resta bloccato.
+- **Contratto non pubblicato**: la voce è `waiting` («In preparazione», «L'autoscuola sta preparando il contratto»), senza errori. Il passo dell'app lo dice e non propone la firma.

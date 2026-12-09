@@ -7,9 +7,9 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "@/db/prisma";
 import { romeToday } from "@/lib/autoscuole/document-reading";
 import { documentStatus } from "@/lib/autoscuole/documents";
-import { currentTemplate, hashGuardianToken, isGuardianLinkValid } from "@/lib/autoscuole/enrollment";
+import { hashGuardianToken, isGuardianLinkValid } from "@/lib/autoscuole/enrollment";
+import { contractView, loadPublishedContract, type ContractView } from "@/lib/autoscuole/enrollment/contract-templates";
 import {
-  contractPagesLabel,
   familyDossierComplete,
   GUARDIAN_DOCUMENT_TYPES,
   resumeStep,
@@ -137,20 +137,9 @@ export type GuardianPageState = {
   contract: GuardianContractView | null;
 };
 
-export type GuardianContractView = {
-  pages: string;
-  docs: { kind: "contract" | "privacy"; title: string; body: string }[];
-};
+export type GuardianContractView = ContractView;
 
-async function loadTemplates(companyId: string) {
-  const templates = await prisma.autoscuolaContractTemplate.findMany({
-    where: { companyId, kind: { in: ["contract", "privacy"] }, publishedAt: { not: null } },
-    select: { id: true, kind: true, version: true, title: true, body: true, publishedAt: true },
-  });
-  const contract = currentTemplate(templates, "contract");
-  const privacy = currentTemplate(templates, "privacy");
-  return { contract, privacy };
-}
+const loadTemplates = loadPublishedContract;
 
 const GUARDIAN_DOC_KIND = { kind: "identity", holder: "guardian", requirementKey: null } as const;
 
@@ -186,9 +175,6 @@ export async function guardianPageState(link: Extract<GuardianLink, { status: "o
   const dataDone = Boolean(g.firstName?.trim() && g.lastName?.trim() && g.taxCode?.trim());
   const documentDone = Boolean(doc?.frontKey && doc?.number);
   const { contract, privacy } = await loadTemplates(g.companyId);
-  const docs = [contract, privacy]
-    .filter((t): t is NonNullable<typeof t> => t !== null)
-    .map((t) => ({ kind: t.kind as "contract" | "privacy", title: t.title, body: t.body }));
   const [frontUrl, backUrl] = await Promise.all([
     doc?.frontKey ? presignDocumentView(doc.frontKey) : null,
     doc?.backKey ? presignDocumentView(doc.backKey) : null,
@@ -211,7 +197,7 @@ export async function guardianPageState(link: Extract<GuardianLink, { status: "o
           confirmed: Boolean(doc.confirmedAt),
         }
       : null,
-    contract: contract ? { pages: contractPagesLabel(docs.map((d) => d.body)), docs } : null,
+    contract: contractView({ contract, privacy }),
   };
 }
 

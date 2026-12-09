@@ -610,6 +610,7 @@ autoscuole-reminders.ts → communications.ts →
 - → **Controlli (REG-852)**: `guardian.status` nel `StudentDossier`
 - ← **Firma con codice (REG-859)**, **pagina del genitore (REG-861)**, **editor del contratto (REG-864)**, **app (REG-858/860)**
 - REG-860: route `…/guardian` e `…/guardian/link` preparano il **link stabile** (HMAC con `GUARDIAN_LINK_SECRET`/`NEXTAUTH_SECRET`) e il testo; lo condivide l'allievo dall'app (niente SMS). `middleware.ts` rende pubblica `/genitore/`. REG-861 (pagina) controlla link, modulo Gestionale ed età a ogni chiamata; usa i controlli del codice fiscale e dell'età di **Controlli allievo (REG-852)** e scrive firme e consenso; → **Controlli allievo**: `guardian_signature_review` (🟡) e «In verifica» nel fascicolo dell'app
+- REG-858: route `…/contract` (stato e firma dell'allievo, casella di conferma) con `contract-templates.ts` in comune con la pagina del genitore; → **Controlli allievo**: «Contratto e privacy» conta solo le firme `signerType student`, `waiting` senza contratto pubblicato
 - ↔ **Consenso WhatsApp (REG-500)**: `User.whatsappConsentAt` resta; l'allineamento coi consensi nuovi vale solo a modulo acceso
 
 ### Documenti del fascicolo (REG-846)

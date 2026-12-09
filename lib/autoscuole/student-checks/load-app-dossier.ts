@@ -112,10 +112,13 @@ export async function loadAppDossier(
   const privacy = currentTemplate(templates, "privacy");
   // Firma del genitore dal link: la segreteria la guarda una volta (documento accanto ai dati).
   const guardianReviewed = !signatures.some((s) => s.signerType === "guardian" && !s.reviewedAt);
+  // REG-858: «Contratto e privacy» è la firma dell'allievo (anche minorenne:
+  // firma la sua parte). Quella del genitore è la voce «Firma del genitore».
+  const ownSignatures = signatures.filter((s) => s.signerType === "student");
   const contractSigned =
     contract !== null &&
-    !needsSignature(signatures, "contract", contract) &&
-    !needsSignature(signatures, "privacy", privacy) &&
+    !needsSignature(ownSignatures, "contract", contract) &&
+    !needsSignature(ownSignatures, "privacy", privacy) &&
     missingRequiredConsents(currentConsents(consents), privacy?.version ?? null).length === 0;
 
   // Righe di dettaglio.
@@ -172,6 +175,7 @@ export async function loadAppDossier(
     identityDocumentLabel: identity?.documentType ? (DOCUMENT_TYPE_LABELS[identity.documentType] ?? null) : null,
     residenceLabel,
     contractSigned,
+    contractPublished: contract !== null,
     guardianName: guardian?.firstName ?? null,
     pendingReview: {
       identity_document: Boolean(

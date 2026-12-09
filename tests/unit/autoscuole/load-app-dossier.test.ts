@@ -56,7 +56,7 @@ const load = async (r: Rows) => {
 };
 
 it("senza dati: tutto da fare, contratto «Da firmare»", async () => {
-  const items = await load({});
+  const items = await load({ templates: [{ kind: "contract", version: 1, publishedAt: NOW }] });
   expect(Object.values(items).every((i) => i.state === "todo")).toBe(true);
   expect(items.contract.value).toBe("Da firmare");
 });
@@ -128,18 +128,25 @@ it("contratto e consensi: fatto solo con contratto e informativa in vigore firma
     { kind: "privacy", version: 1, publishedAt: NOW },
   ];
   const signed = [
-    { subject: "contract", templateVersion: 2 },
-    { subject: "privacy", templateVersion: 1 },
+    { subject: "contract", templateVersion: 2, signerType: "student" },
+    { subject: "privacy", templateVersion: 1, signerType: "student" },
   ];
   const privacy = [{ kind: "privacy", granted: true, policyVersion: 1, createdAt: NOW }];
   expect((await load({ templates, signatures: signed, consents: privacy })).contract.state).toBe("done");
   // Contratto firmato in una versione vecchia.
   expect(
-    (await load({ templates, signatures: [{ subject: "contract", templateVersion: 1 }, signed[1]], consents: privacy }))
+    (await load({ templates, signatures: [{ subject: "contract", templateVersion: 1, signerType: "student" }, signed[1]], consents: privacy }))
       .contract.state,
   ).toBe("todo");
   // Privacy non data.
   expect((await load({ templates, signatures: signed, consents: [] })).contract.state).toBe("todo");
-  // Nessun contratto pubblicato dall'autoscuola: resta da firmare.
-  expect((await load({ signatures: signed, consents: privacy })).contract.state).toBe("todo");
+  // REG-858: la firma del genitore non vale come quella dell'allievo (ha la sua voce).
+  const byGuardian = signed.map((x) => ({ ...x, signerType: "guardian", reviewedAt: NOW }));
+  expect((await load({ templates, signatures: byGuardian, consents: privacy })).contract.state).toBe("todo");
+  // Nessun contratto pubblicato dall'autoscuola: la voce aspetta, non blocca.
+  expect((await load({ signatures: signed, consents: privacy })).contract).toMatchObject({
+    state: "waiting",
+    value: "In preparazione",
+    issues: [],
+  });
 });
