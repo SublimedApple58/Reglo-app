@@ -42,3 +42,18 @@ Solo a modulo Gestionale acceso e solo per i minorenni (`isMinorOn` sulla data d
 - Il fascicolo dell'app mostra «Firma del genitore · In attesa / Link mandato a Marco» quando lo stato è `invited` (REG-862).
 
 File: `lib/autoscuole/enrollment/guardian.ts` (logica pura), `lib/autoscuole/enrollment/guardian-service.ts` (DB + invio), `app/api/students/[studentUserId]/guardian/route.ts`, `app/api/students/[studentUserId]/guardian/link/route.ts`, `app/[locale]/genitore/[token]/page.tsx`, `lib/sms/telnyx-sms.ts`. Test: `tests/unit/autoscuole/guardian.test.ts`.
+
+## REG-861 — pagina del genitore (prima parte: link, età, dati, documento)
+
+Pagina aperta dal link, 1:1 con le anteprime approvate g01–g02 (`plans/gestionale/anteprime-approvate/reg-844/genitore.html`). Pubblica, senza login: la protegge il token (se ne salva solo l'impronta). **Niente AI e niente lettura automatica** (scelta 7.7): il documento si fotografa e si scrive a mano.
+
+- **Accesso** (`resolveGuardianLink`, a ogni pagina e a ogni chiamata): link valido e non scaduto, **modulo Gestionale acceso** sull'autoscuola, firma non già fatta, **allievo ancora minorenne oggi** (`isMinorOn(…, romeToday())`). Altrimenti uno stato finale centrato (composto accanto a g04): «Link non valido», «La tua firma non serve più» (l'allievo ha compiuto 18 anni: firma lui, REG-858), «Hai già firmato». Le route rispondono 404 `state: invalid` o 409 `state: adult | completed` e la pagina passa a quello stato.
+- **Passi**: g01 arrivo → «I tuoi dati» (nome, cognome, codice fiscale; senza anteprima) → «Il tuo documento» (tipo con segmentato trascinabile Carta d'identità / Passaporto / Patente, foto fronte e retro, il passaporto solo la pagina con la foto, numero, scadenza; senza anteprima) → g02 «Sono giusti?» (sottotitolo «Controllali prima di firmare.», non «Li abbiamo letti»: niente si legge) → firma (**da fare**: per ora «Questo passo arriva a breve»).
+- **Ogni passo salva prima di andare avanti**: chi chiude e riapre il link riparte dal primo passo non fatto (`resumeStep`). Cambiare il documento toglie la conferma; «Sono giusti» la mette (`confirmedAt`, `confirmedById` null: l'ha confermato il genitore).
+- **Controlli** (`checkGuardianData`, `checkGuardianDocument`): codice fiscale con carattere di controllo e coerente con nome e cognome, genitore maggiorenne (data dal codice); data di nascita e sesso si salvano dal codice. Documento: foto (retro tranne il passaporto), numero di almeno 5 caratteri, non scaduto.
+- **Foto**: il browser le riduce (lato lungo 2000 px, JPEG) e le manda alla route, che controlla i primi byte e le scrive su R2 nella cartella privata del fascicolo dell'allievo (`documentKeyPrefix`). Così niente CORS sul bucket. Si vedono solo con URL firmati di 5 minuti.
+- **Route** (`app/api/genitore/[token]/…`, fuori dal middleware come tutte le `/api`): `GET` stato, `PUT dati`, `PUT documento` (`document` oppure `confirm`), `POST documento/foto`. Guardia comune in `guard.ts`.
+
+File: `lib/autoscuole/enrollment/guardian-page.ts` (logica pura), `lib/autoscuole/enrollment/guardian-page-service.ts` (DB, R2), `app/api/genitore/[token]/**`, `app/[locale]/genitore/[token]/{page,guardian-flow,parts,end-state,loading}.tsx`. Test: `tests/unit/autoscuole/guardian-page.test.ts`.
+
+> Prove in locale con `.env.staging`: quel file non ha `R2_DOCUMENTS_BUCKET`, quindi le foto finiscono nel bucket generale (`reglo-assets`), non in quello privato di staging. Per le prove in locale aggiungere la variabile o cancellare i file dopo.

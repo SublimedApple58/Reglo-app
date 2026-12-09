@@ -609,7 +609,7 @@ autoscuole-reminders.ts → communications.ts →
 - → **Pratica (REG-847)**: `AutoscuolaSignature.caseId` per la firma della domanda TT 2112
 - → **Controlli (REG-852)**: `guardian.status` nel `StudentDossier`
 - ← **Firma con codice (REG-859)**, **pagina del genitore (REG-861)**, **editor del contratto (REG-864)**, **app (REG-858/860)**
-- REG-860: route `…/guardian` e `…/guardian/link` → **SMS Telnyx** (`lib/sms/telnyx-sms.ts`, nome mittente, spento senza `TELNYX_SMS_SENDER`); stessa funzione per il codice di REG-859. `middleware.ts` rende pubblica `/genitore/`: la pagina di REG-861 prende il posto di quella provvisoria
+- REG-860: route `…/guardian` e `…/guardian/link` → **SMS Telnyx** (`lib/sms/telnyx-sms.ts`, nome mittente, spento senza `TELNYX_SMS_SENDER`); stessa funzione per il codice di REG-859. `middleware.ts` rende pubblica `/genitore/`: REG-861 (pagina vera) controlla link, modulo Gestionale ed età a ogni chiamata; usa i controlli del codice fiscale e dell'età di **Controlli allievo (REG-852)**
 - ↔ **Consenso WhatsApp (REG-500)**: `User.whatsappConsentAt` resta; l'allineamento coi consensi nuovi vale solo a modulo acceso
 
 ### Documenti del fascicolo (REG-846)
@@ -634,4 +634,4 @@ autoscuole-reminders.ts → communications.ts →
 - → **Elenco comuni (REG-879)**: comune o stato di nascita dal codice catastale del codice fiscale, alla data di nascita
 - → **Modulo Gestionale (REG-961)**: `guardGestionaleRoute()` (anche `/api/geo/*` la usa ora), 403 a modulo spento
 - ← **App allievo (REG-853 tessera, REG-854 documento)**: scanner del telefono + OCR sul dispositivo, poi `POST /api/documents/read`; conferma dell'allievo (anteprime m04–m07)
-- ← **Pagina del genitore (REG-861)**: stessa API per il documento del genitore
+- ← **Pagina del genitore (REG-861)**: non usa l'API con sessione; scrive il documento del genitore (`kind identity`, `holder guardian`) dalle sue route `app/api/genitore/[token]/**`, con `documentStatus` e la stessa cartella R2 (`documentKeyPrefix`)
