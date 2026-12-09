@@ -27,8 +27,10 @@ export default async function GuardianLinkPage({ params }: { params: Promise<{ l
         state={link.status}
         school={link.status === "invalid" ? null : link.school}
         student={link.status === "invalid" ? null : link.student}
+        parent={link.status === "invalid" ? null : link.parent}
+        complete={link.status === "completed" ? link.complete : undefined}
       />
     );
   }
-  return <GuardianFlow token={token} initial={await guardianPageState(link)} />;
+  return <GuardianFlow token={token} parent={link.parent} initial={await guardianPageState(link)} />;
 }

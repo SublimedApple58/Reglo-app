@@ -3117,27 +3117,35 @@ model AutoscuolaContractTemplate {
 /// cosa, quale versione, da quale telefono verificato, IP, ora e impronta del
 /// PDF firmato. Vale anche per la domanda TT 2112 (`subject = tt2112`, F1.19).
 model AutoscuolaSignature {
-  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  companyId       String   @db.Uuid
-  studentId       String   @db.Uuid
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId       String    @db.Uuid
+  studentId       String    @db.Uuid
   /// `student` | `guardian`
   signerType      String
-  guardianId      String?  @db.Uuid
+  guardianId      String?   @db.Uuid
   /// `contract` | `privacy` | `tt2112`
   subject         String
-  templateId      String?  @db.Uuid
+  templateId      String?   @db.Uuid
   templateVersion Int?
   /// Per la domanda TT 2112: la pratica.
-  caseId          String?  @db.Uuid
-  /// Telefono a cui è arrivato il codice (E.164).
-  phone           String
-  signedAt        DateTime @db.Timestamp(6)
+  caseId          String?   @db.Uuid
+  /// Telefono a cui è arrivato il codice (E.164). Null per `link_confirm`.
+  phone           String?
+  /// Come si è firmato: `sms_code` | `link_confirm` (genitore dal suo link
+  /// personale con la casella di conferma, REG-861, decisione del 9/12).
+  method          String    @default("sms_code")
+  /// SHA-256 del testo firmato (titoli e testi delle versioni in vigore).
+  textSha256      String?
+  /// Visto della segreteria (firma del genitore «da guardare»: documento accanto ai dati).
+  reviewedAt      DateTime? @db.Timestamp(6)
+  reviewedById    String?   @db.Uuid
+  signedAt        DateTime  @db.Timestamp(6)
   ip              String?
   userAgent       String?
   /// PDF firmato su R2 e sua impronta SHA-256 (esadecimale).
   pdfKey          String?
   pdfSha256       String?
-  createdAt       DateTime @default(now()) @db.Timestamp(6)
+  createdAt       DateTime  @default(now()) @db.Timestamp(6)
 
   company  Company                     @relation(fields: [companyId], references: [id], onDelete: Cascade)
   student  User                        @relation(fields: [studentId], references: [id], onDelete: Restrict)

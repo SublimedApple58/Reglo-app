@@ -93,7 +93,7 @@ export async function loadAppDossier(
     }),
     db.autoscuolaSignature.findMany({
       where: { companyId, studentId, subject: { in: ["contract", "privacy"] } },
-      select: { subject: true, templateVersion: true },
+      select: { subject: true, templateVersion: true, signerType: true, reviewedAt: true },
     }),
     db.autoscuolaStudentConsent.findMany({
       where: { companyId, studentId },
@@ -110,6 +110,8 @@ export async function loadAppDossier(
   // Contratto e consensi.
   const contract = currentTemplate(templates, "contract");
   const privacy = currentTemplate(templates, "privacy");
+  // Firma del genitore dal link: la segreteria la guarda una volta (documento accanto ai dati).
+  const guardianReviewed = !signatures.some((s) => s.signerType === "guardian" && !s.reviewedAt);
   const contractSigned =
     contract !== null &&
     !needsSignature(signatures, "contract", contract) &&
@@ -161,7 +163,7 @@ export async function loadAppDossier(
         : null,
       guardian:
         guardian && (guardian.status === "invited" || guardian.status === "completed")
-          ? { status: guardian.status }
+          ? { status: guardian.status, signatureReviewed: guardianReviewed }
           : null,
     },
     hasPhoto: Boolean(user?.image),
@@ -176,6 +178,8 @@ export async function loadAppDossier(
         (identity && !identity.confirmedAt) || (permit && !permit.confirmedAt),
       ),
       medical_certificate: medicalDone && !currentCase?.medicalHistoryVerifiedAt,
+      // Firma del genitore dal link: «In verifica» finché la segreteria non la guarda (REG-861).
+      guardian: guardian?.status === "completed" && !guardianReviewed,
     },
     today: romeDay(now),
   });

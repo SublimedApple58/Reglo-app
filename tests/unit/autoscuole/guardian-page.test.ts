@@ -5,9 +5,13 @@ import {
   birthDateFromTaxCode,
   checkGuardianData,
   checkGuardianDocument,
+  contractPagesLabel,
+  familyDossierComplete,
+  guardianConsentText,
   introText,
   longDate,
   resumeStep,
+  signedTextCanonical,
   stepBar,
 } from "@/lib/autoscuole/enrollment/guardian-page";
 import { taxCodeCheckChar } from "@/lib/autoscuole/student-checks";
@@ -106,5 +110,29 @@ describe("testi", () => {
   });
   it("data lunga", () => {
     expect(longDate("2029-03-03")).toBe("3 marzo 2029");
+  });
+});
+
+describe("firma (g03, g04)", () => {
+  it("casella di conferma della variante approvata", () => {
+    expect(guardianConsentText("Sara")).toBe(
+      "Sono il genitore (o il tutore) di Sara, ho letto il contratto e acconsento all'iscrizione.",
+    );
+  });
+  it("pagine del contratto", () => {
+    expect(contractPagesLabel(["breve"])).toBe("1 pagina");
+    expect(contractPagesLabel(["x".repeat(3000), "y".repeat(3000)])).toBe("3 pagine");
+  });
+  it("testo firmato: stesso risultato in qualunque ordine, cambia con la versione", () => {
+    const c = { kind: "contract", version: 2, title: "Contratto", body: "A" };
+    const p = { kind: "privacy", version: 1, title: "Privacy", body: "B" };
+    expect(signedTextCanonical([p, c])).toBe(signedTextCanonical([c, p]));
+    expect(signedTextCanonical([c, p])).not.toBe(signedTextCanonical([{ ...c, version: 3 }, p]));
+  });
+  it("g04 «completo» solo con tutte le voci fatte o in verifica", () => {
+    expect(familyDossierComplete([{ state: "done" }, { state: "review" }])).toBe(true);
+    expect(familyDossierComplete([{ state: "done" }, { state: "todo" }])).toBe(false);
+    expect(familyDossierComplete([{ state: "done" }, { state: "waiting" }])).toBe(false);
+    expect(familyDossierComplete([])).toBe(false);
   });
 });

@@ -213,6 +213,7 @@ function checkTaxCodeAndPlace(d: StudentDossier): { taxCode: CheckFinding[]; pla
 /** Chi deve agire, per codice. Di default l'allievo. */
 const ACTOR_BY_CODE: Record<string, CheckActor> = {
   guardian_pending: "guardian",
+  guardian_signature_review: "school",
   // Le 🟡 le guarda la segreteria; i dati che mancano li mette l'allievo.
   tax_code_surname_mismatch: "school",
   tax_code_name_mismatch: "school",
@@ -274,6 +275,7 @@ export const CHECK_MESSAGES: Record<string, (p: Record<string, string | number>)
   signature_not_compliant: () => "La firma non rispetta le misure del Portale.",
   guardian_missing: () => "Sei minorenne: servono i dati di un genitore.",
   guardian_pending: () => "Il genitore deve ancora completare dati, documento e firma.",
+  guardian_signature_review: () => "Il genitore ha firmato dal link: guarda il suo documento accanto ai dati.",
   license_category_missing: () => "Manca la patente da prendere.",
   // Lettura dei documenti sul telefono (REG-850).
   mrz_not_found: () => "Non siamo riusciti a leggere le righe in fondo al documento: controlla i dati.",
@@ -323,7 +325,9 @@ export function evaluateDossier(d: StudentDossier, options: EvaluateOptions): Do
         ? [{ code: "guardian_missing", severity: "error", field: "guardian" }]
         : d.guardian.status !== "completed"
           ? [{ code: "guardian_pending", severity: "error", field: "guardian" }]
-          : [],
+          : d.guardian.signatureReviewed === false
+            ? [{ code: "guardian_signature_review", severity: "review", field: "guardian" }]
+            : [],
     ]);
   }
   byItem.push([

@@ -85,8 +85,12 @@ export type StudentDossier = {
   } | null;
   photo?: PortalImageMeta | null;
   signature?: PortalImageMeta | null;
-  /** Il genitore (solo minorenni): `completed` = dati, documento e firma fatti. */
-  guardian?: { status: "invited" | "completed" } | null;
+  /**
+   * Il genitore (solo minorenni): `completed` = dati, documento e firma fatti.
+   * `signatureReviewed: false` = ha firmato dal link, la segreteria non l'ha
+   * ancora guardata (REG-861): 🟡 finché non la vede.
+   */
+  guardian?: { status: "invited" | "completed"; signatureReviewed?: boolean } | null;
   licenseCategory?: string | null;
 };
 

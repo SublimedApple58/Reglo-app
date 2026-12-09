@@ -182,3 +182,34 @@ export function longDate(iso: string): string {
   if (!m) return iso;
   return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
 }
+
+// ── Firma (REG-861, decisione del 9/12: niente codice, link personale + conferma) ──
+
+/** La casella di g03 (variante approvata il 9/12). */
+export const guardianConsentText = (student: string) =>
+  `Sono il genitore (o il tutore) di ${student}, ho letto il contratto e acconsento all'iscrizione.`;
+
+/** «3 pagine»: circa 2200 caratteri a pagina, almeno una. */
+export function contractPagesLabel(texts: readonly string[]): string {
+  const chars = texts.reduce((n, t) => n + t.length, 0);
+  const pages = Math.max(1, Math.ceil(chars / 2200));
+  return pages === 1 ? "1 pagina" : `${pages} pagine`;
+}
+
+/** Il testo firmato, in forma fissa: titolo, versione e testo di ogni documento, in ordine. */
+export function signedTextCanonical(
+  docs: readonly { kind: string; version: number; title: string; body: string }[],
+): string {
+  return JSON.stringify(
+    [...docs]
+      .sort((a, b) => a.kind.localeCompare(b.kind))
+      .map((d) => ({ kind: d.kind, version: d.version, title: d.title, body: d.body })),
+  );
+}
+
+/**
+ * Il fascicolo è «completo» per la famiglia quando ogni voce è fatta o è solo
+ * in verifica dalla segreteria (g04 «completo ed è arrivato all'autoscuola»).
+ */
+export const familyDossierComplete = (items: readonly { state: string }[]) =>
+  items.length > 0 && items.every((i) => i.state === "done" || i.state === "review");

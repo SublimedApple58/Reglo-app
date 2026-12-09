@@ -1,22 +1,26 @@
 import "server-only";
 
-import { randomUUID } from "crypto";
+import { createHash, randomUUID } from "crypto";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
 import type { Prisma } from "@prisma/client";
 
 import { prisma } from "@/db/prisma";
 import { romeToday } from "@/lib/autoscuole/document-reading";
 import { documentStatus } from "@/lib/autoscuole/documents";
-import { hashGuardianToken, isGuardianLinkValid } from "@/lib/autoscuole/enrollment";
+import { currentTemplate, hashGuardianToken, isGuardianLinkValid } from "@/lib/autoscuole/enrollment";
 import {
+  contractPagesLabel,
+  familyDossierComplete,
   GUARDIAN_DOCUMENT_TYPES,
   resumeStep,
+  signedTextCanonical,
   type GuardianDocumentInput,
   type GuardianDocumentType,
   type GuardianPageStep,
 } from "@/lib/autoscuole/enrollment/guardian-page";
 import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
 import { isMinorOn } from "@/lib/autoscuole/student-checks/age";
+import { loadAppDossier } from "@/lib/autoscuole/student-checks/load-app-dossier";
 import {
   documentFileExists,
   documentKeyPrefix,
@@ -52,7 +56,7 @@ type GuardianRecord = Prisma.AutoscuolaStudentGuardianGetPayload<{ select: typeo
 
 export type GuardianLink =
   | { status: "invalid" }
-  | { status: "completed"; school: string; parent: string | null; student: string }
+  | { status: "completed"; school: string; parent: string | null; student: string; complete: boolean }
   | { status: "adult"; school: string; parent: string | null; student: string }
   | {
       status: "open";
@@ -82,18 +86,30 @@ export async function resolveGuardianLink(token: string, now: Date = new Date())
     parent: guardian.firstName?.trim() || null,
     student: studentFirstName(guardian.student),
   };
-  if (guardian.status === "completed") return { status: "completed", ...base };
+  const member = await prisma.companyMember.findFirst({
+    where: { companyId: guardian.companyId, userId: guardian.studentId },
+    select: { licenseCategory: true },
+  });
+  const licenseCategory = member?.licenseCategory ?? null;
+  if (guardian.status === "completed") {
+    return { status: "completed", ...base, complete: await studentDossierComplete(guardian, licenseCategory) };
+  }
 
   const today = romeToday(now);
   const birthDay = guardian.student.birthDate?.toISOString().slice(0, 10) ?? null;
   // Compiuti i 18 anni la firma del genitore non serve più: firma l'allievo (REG-858).
   if (!birthDay || !isMinorOn(birthDay, today)) return { status: "adult", ...base };
 
-  const member = await prisma.companyMember.findFirst({
-    where: { companyId: guardian.companyId, userId: guardian.studentId },
-    select: { licenseCategory: true },
-  });
-  return { status: "open", ...base, guardian, licenseCategory: member?.licenseCategory ?? null, today };
+  return { status: "open", ...base, guardian, licenseCategory, today };
+}
+
+/** Il fascicolo dell'allievo è completo (o solo in verifica)? Decide il testo di g04. */
+async function studentDossierComplete(
+  g: { companyId: string; studentId: string },
+  licenseCategory: string | null,
+): Promise<boolean> {
+  const dossier = await loadAppDossier({ companyId: g.companyId, studentId: g.studentId, licenseCategory });
+  return familyDossierComplete(dossier.items);
 }
 
 // ── Stato per la pagina ─────────────────────────────────────────────────────
@@ -117,7 +133,24 @@ export type GuardianPageState = {
   step: GuardianPageStep;
   data: { firstName: string; lastName: string; taxCode: string };
   document: GuardianDocumentView | null;
+  /** Contratto e informativa in vigore; null finché l'autoscuola non pubblica il contratto. */
+  contract: GuardianContractView | null;
 };
+
+export type GuardianContractView = {
+  pages: string;
+  docs: { kind: "contract" | "privacy"; title: string; body: string }[];
+};
+
+async function loadTemplates(companyId: string) {
+  const templates = await prisma.autoscuolaContractTemplate.findMany({
+    where: { companyId, kind: { in: ["contract", "privacy"] }, publishedAt: { not: null } },
+    select: { id: true, kind: true, version: true, title: true, body: true, publishedAt: true },
+  });
+  const contract = currentTemplate(templates, "contract");
+  const privacy = currentTemplate(templates, "privacy");
+  return { contract, privacy };
+}
 
 const GUARDIAN_DOC_KIND = { kind: "identity", holder: "guardian", requirementKey: null } as const;
 
@@ -152,6 +185,10 @@ export async function guardianPageState(link: Extract<GuardianLink, { status: "o
   const doc = await loadGuardianDocument(g);
   const dataDone = Boolean(g.firstName?.trim() && g.lastName?.trim() && g.taxCode?.trim());
   const documentDone = Boolean(doc?.frontKey && doc?.number);
+  const { contract, privacy } = await loadTemplates(g.companyId);
+  const docs = [contract, privacy]
+    .filter((t): t is NonNullable<typeof t> => t !== null)
+    .map((t) => ({ kind: t.kind as "contract" | "privacy", title: t.title, body: t.body }));
   const [frontUrl, backUrl] = await Promise.all([
     doc?.frontKey ? presignDocumentView(doc.frontKey) : null,
     doc?.backKey ? presignDocumentView(doc.backKey) : null,
@@ -174,6 +211,7 @@ export async function guardianPageState(link: Extract<GuardianLink, { status: "o
           confirmed: Boolean(doc.confirmedAt),
         }
       : null,
+    contract: contract ? { pages: contractPagesLabel(docs.map((d) => d.body)), docs } : null,
   };
 }
 
@@ -270,4 +308,72 @@ export async function saveGuardianDocument(
     });
   }
   return { ok: true };
+}
+
+// ── Firma ───────────────────────────────────────────────────────────────────
+
+export type SignResult = { ok: true; complete: boolean } | { ok: false; status: number; error: string };
+
+/**
+ * Firma del genitore dal suo link (decisione del 9/12): niente codice, la
+ * casella di conferma. Nel registro: versioni firmate, impronta del testo, IP,
+ * browser e ora; consenso privacy; genitore `completed`. La segreteria la
+ * vede «da guardare» (`reviewedAt` null) finché non confronta documento e dati.
+ */
+export async function signAsGuardian(
+  link: Extract<GuardianLink, { status: "open" }>,
+  meta: { ip: string | null; userAgent: string | null; now?: Date },
+): Promise<SignResult> {
+  const g = link.guardian;
+  const doc = await loadGuardianDocument(g);
+  if (!(g.firstName && g.lastName && g.taxCode) || !doc?.confirmedAt) {
+    return { ok: false, status: 409, error: "Prima conferma i tuoi dati e il documento." };
+  }
+  const { contract, privacy } = await loadTemplates(g.companyId);
+  if (!contract) {
+    return { ok: false, status: 409, error: "L'autoscuola sta ancora preparando il contratto." };
+  }
+  const signed = [contract, privacy].filter((t): t is NonNullable<typeof t> => t !== null);
+  const textSha256 = createHash("sha256").update(signedTextCanonical(signed), "utf8").digest("hex");
+  const now = meta.now ?? new Date();
+
+  const done = await prisma.$transaction(async (tx) => {
+    // Una firma sola anche con due tocchi: passa solo chi trova il genitore non ancora firmato.
+    const claimed = await tx.autoscuolaStudentGuardian.updateMany({
+      where: { id: g.id, status: { not: "completed" } },
+      data: { status: "completed", completedAt: now },
+    });
+    if (claimed.count === 0) return false;
+    await tx.autoscuolaSignature.createMany({
+      data: signed.map((t) => ({
+        companyId: g.companyId,
+        studentId: g.studentId,
+        signerType: "guardian",
+        guardianId: g.id,
+        subject: t.kind,
+        templateId: t.id,
+        templateVersion: t.version,
+        phone: null,
+        method: "link_confirm",
+        textSha256,
+        signedAt: now,
+        ip: meta.ip,
+        userAgent: meta.userAgent?.slice(0, 500) ?? null,
+      })),
+    });
+    await tx.autoscuolaStudentConsent.create({
+      data: {
+        companyId: g.companyId,
+        studentId: g.studentId,
+        guardianId: g.id,
+        kind: "privacy",
+        granted: true,
+        policyVersion: privacy?.version ?? null,
+        source: "guardian_page",
+      },
+    });
+    return true;
+  });
+  if (!done) return { ok: false, status: 409, error: "Hai già firmato." };
+  return { ok: true, complete: await studentDossierComplete(g, link.licenseCategory) };
 }
