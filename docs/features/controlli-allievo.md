@@ -78,8 +78,11 @@ privacy, firma del genitore solo per i minorenni), ognuna con `state`
 (`done`/`todo`/`waiting`/`review`), riga di dettaglio, parola a destra, `fields`
 e `issues[].field` = destinazione dei link diretti dell'app
 (`/fascicolo/<voce>?campo=<field>`, REG-877). Oggi i dati arrivano da
-`User.birthDate`/`image`/`signatureKey` e dai campi `medical*` della pratica;
-anagrafica, documenti, genitore (REG-845 e seguenti) e contratto (REG-848, per
-ora sempre «Da firmare») si aggiungono nella route quando ci sono. Foto e firma
+`User` (anagrafica di REG-845: nome, cognome, codice fiscale, sesso, nascita,
+cittadinanza, residenza — dal 9/12/2026; più `image`/`signatureKey`) e dai campi
+`medical*` della pratica; documenti, genitore e contratto (REG-848, per ora
+sempre «Da firmare») si aggiungono nella route quando ci sono. «Dati anagrafici»
+chiede anche la cittadinanza: dopo la sola tessera (REG-853) resta da fare
+finché non arriva il passo della residenza (REG-855). Foto e firma
 contano se ci sono; la conformità al Portale arriva con le misure salvate
 (T-1.14). Solo lettura: non scrive la pratica.

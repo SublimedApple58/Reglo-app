@@ -4,6 +4,7 @@ import { ACTIVE_COMPANY_REQUIRED, NO_COMPANY_FOUND } from "@/lib/company-context
 import { COMPANY_MAINTENANCE } from "@/lib/maintenance";
 import { findCurrentCase } from "@/lib/autoscuole/cases";
 import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
+import { getComune } from "@/lib/geo/italian-places";
 import { buildAppDossier, romeDay } from "@/lib/autoscuole/student-checks/app-dossier";
 import { requireServiceAccess } from "@/lib/service-access";
 import { formatError } from "@/lib/utils";
@@ -50,7 +51,26 @@ export async function GET() {
     const [user, currentCase] = await Promise.all([
       prisma.user.findUnique({
         where: { id: membership.userId },
-        select: { name: true, birthDate: true, image: true, signatureKey: true },
+        select: {
+          name: true,
+          birthDate: true,
+          image: true,
+          signatureKey: true,
+          // Anagrafica del fascicolo (REG-845): la scrive l'allievo dai passi dell'app.
+          firstName: true,
+          lastName: true,
+          taxCode: true,
+          sex: true,
+          birthMunicipalityCode: true,
+          birthCountry: true,
+          citizenship: true,
+          residenceProvince: true,
+          residenceMunicipalityCode: true,
+          residenceStreetType: true,
+          residenceStreet: true,
+          residenceNumber: true,
+          residencePostalCode: true,
+        },
       }),
       findCurrentCase(
         prisma,
@@ -65,12 +85,31 @@ export async function GET() {
     ]);
 
     const doctorType = currentCase?.medicalDoctorType;
+    const fullName = [user?.firstName, user?.lastName].filter(Boolean).join(" ");
+    const residenceComune = user?.residenceMunicipalityCode ? getComune(user.residenceMunicipalityCode) : null;
+    const street = [user?.residenceStreetType, user?.residenceStreet, user?.residenceNumber].filter(Boolean).join(" ");
+    const residenceLabel =
+      [street, residenceComune ? `${residenceComune.nome}${residenceComune.provincia.sigla ? ` (${residenceComune.provincia.sigla})` : ""}` : null]
+        .filter(Boolean)
+        .join(", ") || null;
     const data = buildAppDossier({
       dossier: {
-        // Nome e cognome separati, codice fiscale, sesso, luogo, residenza,
-        // documenti e genitore arrivano con REG-845 e seguenti (T-1.3, T-1.4,
-        // T-1.6): fino ad allora quelle voci restano da fare.
+        // Anagrafica (REG-845). Documenti e genitore arrivano coi loro passi
+        // (T-1.4, T-1.6): fino ad allora quelle voci restano da fare.
+        firstName: user?.firstName ?? null,
+        lastName: user?.lastName ?? null,
+        taxCode: user?.taxCode ?? null,
+        sex: user?.sex === "M" || user?.sex === "F" ? user.sex : null,
         birthDate: user?.birthDate ? user.birthDate.toISOString().slice(0, 10) : null,
+        birthMunicipalityCode: user?.birthMunicipalityCode ?? null,
+        birthCountry: user?.birthCountry ?? null,
+        citizenship: user?.citizenship ?? null,
+        residenceProvince: user?.residenceProvince ?? null,
+        residenceMunicipalityCode: user?.residenceMunicipalityCode ?? null,
+        residenceStreetType: user?.residenceStreetType ?? null,
+        residenceStreet: user?.residenceStreet ?? null,
+        residenceNumber: user?.residenceNumber ?? null,
+        residencePostalCode: user?.residencePostalCode ?? null,
         licenseCategory: membership.licenseCategory ?? null,
         medical: currentCase
           ? {
@@ -83,7 +122,8 @@ export async function GET() {
       },
       hasPhoto: Boolean(user?.image),
       hasSignature: Boolean(user?.signatureKey),
-      displayName: user?.name && user.name !== "NO_NAME" ? user.name : null,
+      displayName: fullName || (user?.name && user.name !== "NO_NAME" ? user.name : null),
+      residenceLabel,
       today: romeDay(new Date()),
     });
 
