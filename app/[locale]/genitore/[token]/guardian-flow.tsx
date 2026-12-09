@@ -457,35 +457,57 @@ function MiniDoc() {
   );
 }
 
-/** Testo «Markdown semplice» del contratto: titoli (#), elenchi (-), paragrafi. */
+/** Testo «Markdown semplice» del contratto, riga per riga: titoli (#), elenchi (-), paragrafi. */
+type TextBlock = { kind: "h" | "p"; text: string } | { kind: "ul"; items: string[] };
+
+function parseContract(body: string): TextBlock[] {
+  const out: TextBlock[] = [];
+  let para: string[] = [];
+  const flush = () => {
+    if (para.length) out.push({ kind: "p", text: para.join(" ") });
+    para = [];
+  };
+  for (const raw of body.replace(/\r/g, "").split("\n")) {
+    const line = raw.trim();
+    if (!line) {
+      flush();
+    } else if (line.startsWith("#")) {
+      flush();
+      out.push({ kind: "h", text: line.replace(/^#+\s*/, "") });
+    } else if (/^[-*]\s/.test(line)) {
+      flush();
+      const last = out[out.length - 1];
+      const item = line.replace(/^[-*]\s/, "");
+      if (last?.kind === "ul") last.items.push(item);
+      else out.push({ kind: "ul", items: [item] });
+    } else {
+      para.push(line);
+    }
+  }
+  flush();
+  return out;
+}
+
 function ContractText({ body }: { body: string }) {
-  const blocks = body.replace(/\r/g, "").split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
   return (
     <>
-      {blocks.map((b, i) => {
-        if (b.startsWith("#")) {
-          return (
-            <h3 key={i} className="mt-5 text-[15.5px] font-semibold text-[#111111]">
-              {b.replace(/^#+\s*/, "")}
-            </h3>
-          );
-        }
-        const lines = b.split("\n");
-        if (lines.every((l) => /^[-*]\s/.test(l))) {
-          return (
-            <ul key={i} className="mt-2 list-disc space-y-1 pl-5">
-              {lines.map((l, j) => (
-                <li key={j}>{l.replace(/^[-*]\s/, "")}</li>
-              ))}
-            </ul>
-          );
-        }
-        return (
-          <p key={i} className="mt-2">
-            {b}
+      {parseContract(body).map((b, i) =>
+        b.kind === "h" ? (
+          <h3 key={i} className="mt-5 text-[15.5px] font-semibold text-[#111111]">
+            {b.text}
+          </h3>
+        ) : b.kind === "ul" ? (
+          <ul key={i} className="mt-2 list-disc space-y-1 pl-5">
+            {b.items.map((it, j) => (
+              <li key={j}>{it}</li>
+            ))}
+          </ul>
+        ) : (
+          <p key={i} className="mt-1.5">
+            {b.text}
           </p>
-        );
-      })}
+        ),
+      )}
     </>
   );
 }
@@ -533,8 +555,8 @@ function ContractSheet({ open, onClose, contract }: { open: boolean; onClose: ()
         </div>
         <div className="overflow-y-auto px-5 pb-[max(28px,env(safe-area-inset-bottom))] text-[15px] font-medium leading-[22px] text-[#222222]">
           {contract.docs.map((d) => (
-            <section key={d.kind} className="pt-3">
-              <h2 className="text-[17px] font-semibold text-[#111111]">{d.title}</h2>
+            <section key={d.kind} className="pt-4 first:pt-2">
+              <h2 className="text-[20px] font-semibold leading-[26px] tracking-[-0.3px] text-[#111111]">{d.title}</h2>
               <ContractText body={d.body} />
             </section>
           ))}
