@@ -34,6 +34,16 @@ describe("buildAppDossier (REG-862)", () => {
     expect(d.items.at(-1)).toMatchObject({ key: "guardian", state: "todo", title: "Firma del genitore" });
   });
 
+  it("compie 18 anni a metà (REG-860): dal compleanno la voce del genitore sparisce, anche se il link è partito", () => {
+    const invited = { birthDate: "2008-12-08", licenseCategory: "B", guardian: { status: "invited" as const } };
+    const theDayBefore = buildAppDossier({ ...base, today: "2026-12-07", dossier: invited });
+    expect(theDayBefore.items.some((i) => i.key === "guardian")).toBe(true);
+    expect(theDayBefore.total).toBe(8);
+    const birthday = buildAppDossier({ ...base, today: "2026-12-08", dossier: invited });
+    expect(birthday.items.some((i) => i.key === "guardian")).toBe(false);
+    expect(birthday.total).toBe(7);
+  });
+
   it("genitore invitato: «In attesa» con il nome", () => {
     const d = buildAppDossier({
       ...base,
