@@ -39,3 +39,7 @@ Al salvataggio dal backoffice con il modulo acceso, `updateCompanyService` lanci
 `convertCompanyCases` per l'autoscuola (idempotente): pratiche collegate ai
 percorsi e stati nuovi. Da lì la pratica nasce e si chiude col percorso. Vedi
 `cases-deadlines.md`.
+
+## Flusso unico di registrazione (10/12/2026)
+
+Con il modulo acceso la registrazione dell'app continua con i passi del fascicolo (vedi `reglo-mobile/docs/features/flusso-unico.md`). L'app lo sa prima che esista l'account: `POST /api/mobile/auth/student-register/check` risponde `gestionale: true|false` e `POST /api/mobile/auth/first-access/start` idem. A modulo spento (o con un'app precedente, che ignora il campo) il percorso è quello di sempre.

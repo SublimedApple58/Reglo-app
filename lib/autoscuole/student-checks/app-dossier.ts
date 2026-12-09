@@ -8,8 +8,9 @@
  * contratto e privacy, firma del genitore (solo minorenni). Le prime le
  * giudica `evaluateDossier` (REG-852); «Contratto e privacy» non è nella
  * libreria: è fatto quando contratto e informativa in vigore sono firmati e
- * i consensi obbligatori dati (REG-848, `contractSigned`). Foto e firma: per ora conta che ci siano; la conformità alle
- * misure del Portale arriva quando si salvano le misure (T-1.14).
+ * i consensi obbligatori dati (REG-848, `contractSigned`). Foto e firma: fatte quando ci sono; la foto (che è la
+ * fototessera) resta «In verifica» finché la segreteria non la guarda, e torna da fare se chiede di rifarla
+ * (flusso unico, 10/12/2026; rotta `photo-check`).
  */
 import { evaluateDossier, isMinorOn } from "./index";
 import type { CheckSeverity, DossierItem, ReadinessIssueWithSeverity, StudentDossier } from "./types";
@@ -88,6 +89,11 @@ export type AppDossierInput = {
    * «fatto» diventano «in verifica».
    */
   pendingReview?: Partial<Record<AppDossierItemKey, boolean>>;
+  /**
+   * La segreteria ha chiesto di rifare la foto (flusso unico, 10/12): la voce
+   * torna da fare finché l'allievo non ne carica un'altra.
+   */
+  photoRedoRequested?: boolean;
   /** Nome del genitore a cui è andato il link. */
   guardianName?: string | null;
   today: string;
@@ -205,6 +211,9 @@ export function buildAppDossier(input: AppDossierInput): AppDossier {
 
   const photoIssues: AppDossierIssue[] = [];
   if (!input.hasPhoto) photoIssues.push({ code: "photo_missing", severity: "error", field: "photo", message: "Manca la foto." });
+  else if (input.photoRedoRequested) {
+    photoIssues.push({ code: "photo_redo", severity: "error", field: "photo", message: "L'autoscuola ti chiede di rifare la foto." });
+  }
   if (!input.hasSignature) {
     photoIssues.push({ code: "signature_missing", severity: "error", field: "signature", message: "Manca la firma." });
   }

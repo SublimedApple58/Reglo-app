@@ -16,6 +16,7 @@
  */
 
 import crypto from "crypto";
+import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
 
 import { prisma } from "@/db/prisma";
 import { releaseEmailIfOrphaned } from "@/lib/account-deletion";
@@ -103,6 +104,8 @@ export type FirstAccessStart =
        * salta il passo.
        */
       availability: PreLoginAvailability & { due: boolean };
+      /** Modulo Gestionale acceso: dopo l'ingresso l'app continua con i passi del fascicolo. */
+      gestionale: boolean;
     }
   | { ok: false };
 
@@ -138,7 +141,11 @@ export async function startFirstAccess(rawPhone: string): Promise<FirstAccessSta
   let required = false;
   let due = true;
   let minDurationMinutes: number = STUDENT_RANGE_RULES.stepMinutes;
+  // Flusso unico (10/12): con il modulo Gestionale acceso, dopo il primo
+  // accesso l'app continua con i passi del fascicolo.
+  let gestionale = false;
   if (member) {
+    gestionale = await isGestionaleEnabled(member.companyId).catch(() => false);
     try {
       const [mode, min] = await Promise.all([
         getStudentAvailabilityStepMode({ ...member, availabilityPromptSnoozedUntil: null }),
@@ -159,6 +166,7 @@ export async function startFirstAccess(rawPhone: string): Promise<FirstAccessSta
     phone: loginPhone,
     companyName: member?.company.name ?? null,
     availability: { ...preLoginAvailability(required, minDurationMinutes), due },
+    gestionale,
   };
 }
 

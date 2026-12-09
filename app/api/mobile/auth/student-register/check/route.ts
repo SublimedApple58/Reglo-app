@@ -14,6 +14,7 @@ import {
 } from "@/lib/autoscuole/signup-flow";
 import { parseInstructorSettings } from "@/lib/autoscuole/instructor-clusters";
 import { studentMinRangeMinutesFromLimits } from "@/lib/autoscuole/student-availability-store";
+import { isGestionaleEnabledInLimits } from "@/lib/autoscuole/gestionale";
 
 /**
  * REG-812 — controlli della registrazione a passi dell'app, PRIMA di creare
@@ -126,6 +127,9 @@ export async function POST(request: Request) {
       locationName: location?.name ?? null,
       // REG-424: con la patente fissa l'allievo non la sceglie.
       asksLicensePath: limits?.licensePathMode !== "fixed_default",
+      // Flusso unico (10/12): con il modulo Gestionale acceso la registrazione
+      // continua con i passi del fascicolo. Le app precedenti ignorano il campo.
+      gestionale: isGestionaleEnabledInLimits(limits),
       // REG-819: lo step Disponibilità del percorso unico, prima che esista
       // l'account: fasce, regole e se è obbligatorio (si parte dalle guide).
       // REG-837: `due: false` = il passo si salta; `dueByLicense` vale dopo

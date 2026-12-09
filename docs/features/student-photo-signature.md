@@ -67,3 +67,13 @@ Gli originali restano intatti (richiesta esplicita, servono per i documenti), ma
 - **Storage R2**: `lib/storage/r2.ts` condiviso con avatar/logo/company-documents.
 - **Mobile**: tipi `UserPublic.photoUrl/signatureUrl`, `UploadMediaPayload`, `UploadSignatureInput` in `reglo-mobile/src/types/regloApi.ts`.
 - **Cancellazione account (REG-629)**: `deleteAndAnonymizeUserAccount` azzera `image` e `signatureKey` e cancella i due file da R2 (best-effort). Vedi [former-students.md](former-students.md).
+
+## Verifica della foto da parte della segreteria (flusso unico, 10/12/2026)
+
+La foto profilo dell'allievo **è la fototessera** (da lì si ritaglia la variante Portale): non se ne chiede una seconda. Se è adatta lo decide la segreteria guardandola, come il certificato anamnestico (REG-962). Niente AI, niente controlli sul telefono.
+
+- `CompanyMember.photoVerifiedKey` / `photoVerifiedAt` / `photoVerifiedById` / `photoRedoKey` (migrazione `20261210010000_flusso_unico_photo_check`, additiva). La spunta è legata all'immagine: vale solo se `photoVerifiedKey === User.image`; quando l'allievo (o lo staff) cambia foto torna «In verifica» da sola, senza azzerare niente nelle rotte di upload. Stessa regola per `photoRedoKey`.
+- `GET /api/students/{me|id}/photo-check` → `{ hasPhoto, status: "missing"|"review"|"verified"|"redo", verifiedAt, verifiedBy }`.
+- `PUT /api/students/{id}/photo-check` (solo segreteria): `{ verified: true }` foto adatta · `{ verified: false }` toglie la spunta · `{ redo: true }` chiede di rifarla. Senza foto: 409.
+- Fascicolo dell'app (`load-app-dossier.ts`, `app-dossier.ts`): «Foto e firma» è `review` («In verifica») finché la foto non è verificata; con `redo` torna `todo` con l'issue `photo_redo` (`field: "photo"`, «L'autoscuola ti chiede di rifare la foto.»).
+- **Da agganciare nella scheda «Fascicolo» web (REG-865)**: anteprima della foto con «Foto adatta» / «Chiedi di rifarla» che chiamano il `PUT` qui sopra.
