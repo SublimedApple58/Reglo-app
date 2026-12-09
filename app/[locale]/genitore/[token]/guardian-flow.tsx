@@ -17,6 +17,8 @@ import {
 } from "@/lib/autoscuole/enrollment/guardian-page";
 import type { GuardianContractView, GuardianPageState } from "@/lib/autoscuole/enrollment/guardian-page-service";
 
+import { DatePickerInput } from "@/components/ui/date-picker";
+
 import { Block, Button, DragSegmented, Field, inputClass, Main, Row, Rows, Shell, Title } from "./parts";
 import { DoneState, EndState } from "./end-state";
 
@@ -198,7 +200,7 @@ export function GuardianFlow({
           <Block>
             <div className="rounded-[18px] bg-white px-5 py-1.5 shadow-clay-raise">
               <Rows>
-                {["I tuoi dati", "Una foto del tuo documento", "La firma, con un codice via SMS"].map((label, i) => (
+                {["I tuoi dati", "Una foto del tuo documento", "La firma del contratto"].map((label, i) => (
                   <Row
                     key={label}
                     label={label}
@@ -328,13 +330,18 @@ export function GuardianFlow({
               />
             </Field>
             <Field label="Scade il" error={fieldError("expiresAt")}>
-              <input
-                type="date"
-                className={`${inputClass(!!fieldError("expiresAt"))} appearance-none`}
-                value={expiresAt}
-                onChange={(e) => setExpiresAt(e.target.value)}
-                data-testid="guardian-doc-expiry"
-              />
+              <div data-testid="guardian-doc-expiry">
+                <DatePickerInput
+                  value={expiresAt}
+                  onChange={(v) => {
+                    setExpiresAt(v);
+                    setError(null);
+                  }}
+                  placeholder="Scegli la data"
+                  minDate={new Date()}
+                  className={`rounded-[18px] text-[16px] ${fieldError("expiresAt") ? "shadow-[inset_0_0_0_1.5px_#d92d20]" : ""}`}
+                />
+              </div>
             </Field>
             {generalError ? <ErrorLine text={generalError} /> : null}
           </Block>

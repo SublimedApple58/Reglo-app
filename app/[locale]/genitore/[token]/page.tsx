@@ -6,9 +6,9 @@ import { EndState } from "./end-state";
 import { GuardianFlow } from "./guardian-flow";
 
 /**
- * REG-861 — pagina del genitore aperta dal link dell'SMS (REG-860): conferma i
+ * REG-861 — pagina del genitore aperta dal link che l'allievo gli condivide (REG-860): conferma i
  * suoi dati, fotografa il documento e lo scrive a mano (niente AI, scelta 7.7),
- * poi firma contratto e privacy con il codice. Pubblica (niente login): la
+ * poi firma contratto e privacy con la casella di conferma. Pubblica (niente login): la
  * protegge il token nell'URL, di cui il server tiene solo l'impronta. Vale solo
  * a modulo Gestionale acceso e finché l'allievo è minorenne.
  */
