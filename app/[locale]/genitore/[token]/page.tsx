@@ -40,7 +40,7 @@ export default async function GuardianLinkPage({ params }: { params: Promise<{ l
 
   return (
     <main className="flex min-h-svh flex-col bg-white text-[#222222]">
-      <header className="flex h-16 flex-none items-center px-5">
+      <header className="mx-auto flex h-16 w-full max-w-[480px] flex-none items-center px-5">
         {link ? <span className="text-[15px] font-semibold text-[#111111]">{link.school}</span> : null}
       </header>
       <section className="mx-auto w-full max-w-[480px] flex-1 px-5 pt-[26px]">
