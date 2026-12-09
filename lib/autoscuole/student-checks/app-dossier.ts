@@ -227,7 +227,7 @@ export function buildAppDossier(input: AppDossierInput): AppDossier {
     input.contractSigned || contractWaiting
       ? []
       : [{ code: "contract_missing", severity: "error", field: "contract", message: "Contratto e privacy da firmare." }],
-    contractWaiting ? "L'autoscuola sta preparando il contratto" : null,
+    null,
     input.contractSigned ? null : contractWaiting ? "In preparazione" : "Da firmare",
   );
 

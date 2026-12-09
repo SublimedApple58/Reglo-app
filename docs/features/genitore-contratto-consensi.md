@@ -74,4 +74,4 @@ Decisione del 9/12, come per il genitore: **niente codice SMS**. L'allievo legge
   - GET → `{ contract | null, signed, signedAt, minor, guardian }`;
   - POST `{ accept: true, device? }`: firma solo l'allievo stesso (403 alla segreteria), 409 `not_published` / `signed`.
 - **Minorenne**: firma la sua parte. «Contratto e privacy» conta **solo la firma dell'allievo**; quella del genitore è la voce «Firma del genitore». Se manca, il ragazzo non resta bloccato.
-- **Contratto non pubblicato**: la voce è `waiting` («In preparazione», «L'autoscuola sta preparando il contratto»), senza errori. Il passo dell'app lo dice e non propone la firma.
+- **Contratto non pubblicato**: la voce è `waiting` («In preparazione»), senza errori. Il passo dell'app lo dice e non propone la firma.
