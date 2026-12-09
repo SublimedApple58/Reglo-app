@@ -577,7 +577,11 @@ function ErrorLine({ text }: { text: string }) {
   return <p className="guardian-fade ml-[2px] text-[13px] font-medium text-[#d92d20]">{text}</p>;
 }
 
-/** Foto che entra con la dissolvenza appena caricata; skeleton finché non c'è. */
+/**
+ * Foto del documento che entra con la dissolvenza; skeleton finché non c'è.
+ * Intera e centrata sul fondo sfumato della card (`.docbig` dell'anteprima):
+ * mai tagliata né attaccata ai bordi, qualunque sia la sua forma.
+ */
 function FadeImage({ src }: { src: string }) {
   const [loaded, setLoaded] = React.useState(false);
   return (
@@ -588,7 +592,7 @@ function FadeImage({ src }: { src: string }) {
         src={src}
         alt=""
         onLoad={() => setLoaded(true)}
-        className="absolute inset-0 size-full object-cover"
+        className="absolute inset-0 size-full object-contain"
         style={{ opacity: loaded ? 1 : 0, transition: "opacity 240ms cubic-bezier(.33,1,.68,1)" }}
       />
     </>
