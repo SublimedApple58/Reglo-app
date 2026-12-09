@@ -2,7 +2,6 @@
  * REG-848 — genitore (link), contratto a versioni, firme, consensi.
  */
 import {
-  createGuardianLink,
   currentConsents,
   currentTemplate,
   hashGuardianToken,
@@ -12,25 +11,33 @@ import {
   needsSignature,
   nextTemplateVersion,
   pdfFingerprint,
+  stableGuardianLink,
 } from "@/lib/autoscuole/enrollment";
 
 const NOW = new Date("2026-12-09T10:00:00Z");
 
 describe("link del genitore", () => {
-  it("si salva solo l'impronta; il token vale 14 giorni", () => {
-    const link = createGuardianLink(NOW);
+  const input = { guardianId: "g-1", issuedAt: new Date("2026-12-01T09:00:00Z"), secret: "segreto" };
+
+  it("si salva solo l'impronta; il token vale 30 giorni", () => {
+    const link = stableGuardianLink(input, NOW);
     expect(link.hash).toBe(hashGuardianToken(link.token));
     expect(link.hash).not.toContain(link.token);
-    expect(link.expiresAt.toISOString()).toBe("2026-12-23T10:00:00.000Z");
+    expect(link.token).toMatch(/^[A-Za-z0-9_-]{43}$/);
+    expect(link.expiresAt.toISOString()).toBe("2027-01-08T10:00:00.000Z");
     const stored = { linkTokenHash: link.hash, linkExpiresAt: link.expiresAt };
     expect(isGuardianLinkValid(link.token, stored, NOW)).toBe(true);
     expect(isGuardianLinkValid("altro", stored, NOW)).toBe(false);
-    expect(isGuardianLinkValid(link.token, stored, new Date("2026-12-24T00:00:00Z"))).toBe(false);
+    expect(isGuardianLinkValid(link.token, stored, new Date("2027-01-09T00:00:00Z"))).toBe(false);
     expect(isGuardianLinkValid(link.token, { linkTokenHash: null, linkExpiresAt: null }, NOW)).toBe(false);
   });
 
-  it("due link non sono mai uguali", () => {
-    expect(createGuardianLink(NOW).token).not.toBe(createGuardianLink(NOW).token);
+  it("ricondiviso è lo stesso link; cambia con un altro genitore, un'altra emissione o un altro segreto", () => {
+    const token = stableGuardianLink(input, NOW).token;
+    expect(stableGuardianLink(input, new Date("2026-12-20T10:00:00Z")).token).toBe(token);
+    expect(stableGuardianLink({ ...input, guardianId: "g-2" }, NOW).token).not.toBe(token);
+    expect(stableGuardianLink({ ...input, issuedAt: NOW }, NOW).token).not.toBe(token);
+    expect(stableGuardianLink({ ...input, secret: "altro" }, NOW).token).not.toBe(token);
   });
 });
 

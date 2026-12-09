@@ -4,22 +4,42 @@
  * `AutoscuolaStudentGuardian`, `AutoscuolaContractTemplate`,
  * `AutoscuolaSignature`, `AutoscuolaStudentConsent`.
  *
- * Le route (pagina del genitore REG-861, firma con codice REG-859, editor del
+ * Le route (pagina del genitore REG-861, firma e registro REG-861, PDF REG-859, editor del
  * contratto REG-864) usano questi pezzi, sempre dietro il modulo Gestionale.
  */
-import { createHash, randomBytes, timingSafeEqual } from "crypto";
+import { createHash, createHmac, timingSafeEqual } from "crypto";
 
 // ── Link del genitore (senza account) ───────────────────────────────────────
 
-/** Il link del genitore vale 14 giorni; si può rimandare (nuovo token). */
-export const GUARDIAN_LINK_DAYS = 14;
+/**
+ * Il link del genitore vale 30 giorni (REG-860, 9/12: lo condivide l'allievo
+ * dall'app). «Condividi di nuovo» allunga la scadenza senza cambiare il link.
+ */
+export const GUARDIAN_LINK_DAYS = 30;
 
 /** SHA-256 esadecimale: si salva solo questo, mai il token in chiaro. */
 export const hashGuardianToken = (token: string) => createHash("sha256").update(token, "utf8").digest("hex");
 
-/** Nuovo token (256 bit, URL-safe) con la sua impronta e la scadenza. */
-export function createGuardianLink(now: Date = new Date()): { token: string; hash: string; expiresAt: Date } {
-  const token = randomBytes(32).toString("base64url");
+/**
+ * Segreto per i link del genitore: `GUARDIAN_LINK_SECRET` se c'è, altrimenti
+ * `NEXTAUTH_SECRET` (con un prefisso proprio nell'HMAC, quindi i due usi non si
+ * mescolano). Cambiare il segreto fa scadere tutti i link già condivisi.
+ */
+export const guardianLinkSecret = (env: NodeJS.ProcessEnv = process.env) =>
+  env.GUARDIAN_LINK_SECRET?.trim() || env.NEXTAUTH_SECRET?.trim() || null;
+
+/**
+ * Link stabile: lo stesso finché non cambia `issuedAt` (la riga del genitore
+ * più la data di emissione), così l'allievo può ricondividerlo e quello già
+ * mandato continua a valere. 256 bit, URL-safe; sul DB solo l'impronta.
+ */
+export function stableGuardianLink(
+  input: { guardianId: string; issuedAt: Date; secret: string },
+  now: Date = new Date(),
+): { token: string; hash: string; expiresAt: Date } {
+  const token = createHmac("sha256", input.secret)
+    .update(`reglo-guardian-link:v1:${input.guardianId}:${input.issuedAt.toISOString()}`)
+    .digest("base64url");
   return {
     token,
     hash: hashGuardianToken(token),

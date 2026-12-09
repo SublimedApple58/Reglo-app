@@ -53,7 +53,7 @@ describe("buildAppDossier (REG-862)", () => {
     expect(d.items.find((i) => i.key === "guardian")).toMatchObject({
       state: "waiting",
       value: "In attesa",
-      detail: "Link mandato a Marco",
+      detail: "In attesa della firma di Marco",
     });
   });
 

@@ -1,15 +1,19 @@
 import { NextResponse } from "next/server";
 
 import { guardianView } from "@/lib/autoscuole/enrollment/guardian";
-import { inviteGuardian, loadGuardianContext, smsOutcome } from "@/lib/autoscuole/enrollment/guardian-service";
+import {
+  GuardianLinkSecretMissing,
+  loadGuardianContext,
+  shareGuardianLink,
+} from "@/lib/autoscuole/enrollment/guardian-service";
 import { guardGestionaleRoute } from "@/lib/gestionale/route-guard";
 import { resolveStudentAccess } from "@/lib/gestionale/student-access";
 
 /**
- * REG-860 — «Rimanda il link»: link nuovo (quello vecchio smette di valere) e
- * SMS allo stesso numero. Al massimo uno al minuto (`resendAvailableAt`).
+ * REG-860 — «Condividi di nuovo»: lo stesso link (quello già mandato continua a
+ * valere), con la scadenza spostata a 30 giorni da oggi. Sempre disponibile.
  *
- *   POST → { guardian, delivery }
+ *   POST → { guardian, share: { url, text } }
  */
 export const dynamic = "force-dynamic";
 
@@ -25,30 +29,23 @@ export async function POST(_request: Request, { params }: Params) {
   const { companyId } = context.membership;
   const ctx = await loadGuardianContext(companyId, access.studentId);
   const current = ctx.guardian;
-  if (!ctx.minor || !current?.phone || !current.firstName || !current.lastName) {
+  if (!ctx.minor || !current?.firstName || !current.lastName) {
     return NextResponse.json({ error: "Prima indica il genitore.", code: "no_guardian" }, { status: 404 });
   }
   if (current.status === "completed") {
     return NextResponse.json({ error: "Il genitore ha già firmato.", code: "completed" }, { status: 409 });
   }
-  const view = guardianView(current);
-  if (view.resendAvailableAt) {
-    return NextResponse.json(
-      { error: "Il link è appena partito. Riprova tra un minuto.", code: "cooldown", resendAvailableAt: view.resendAvailableAt },
-      { status: 429 },
-    );
+  try {
+    const { guardian, share } = await shareGuardianLink({
+      companyId,
+      studentId: access.studentId,
+      schoolName: ctx.schoolName,
+    });
+    return NextResponse.json({ guardian: guardianView(guardian), share }, { headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    if (error instanceof GuardianLinkSecretMissing) {
+      return NextResponse.json({ error: "Non riusciamo a preparare il link. Riprova più tardi." }, { status: 503 });
+    }
+    throw error;
   }
-
-  const { guardian, sms } = await inviteGuardian({
-    companyId,
-    studentId: access.studentId,
-    firstName: current.firstName,
-    lastName: current.lastName,
-    phone: current.phone,
-    studentFirstName: ctx.studentFirstName,
-    schoolName: ctx.schoolName,
-  });
-  const outcome = smsOutcome(sms);
-  if (!outcome.ok) return NextResponse.json({ error: outcome.error, code: "sms" }, { status: outcome.status });
-  return NextResponse.json({ guardian: guardianView(guardian), delivery: outcome.delivery }, { headers: { "Cache-Control": "no-store" } });
 }

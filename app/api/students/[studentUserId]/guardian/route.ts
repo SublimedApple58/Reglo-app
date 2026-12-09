@@ -1,26 +1,24 @@
 import { NextResponse } from "next/server";
 
+import { guardianInputSchema, guardianView, splitFullName } from "@/lib/autoscuole/enrollment/guardian";
 import {
-  GUARDIAN_PHONE_ERRORS,
-  checkGuardianPhone,
-  guardianInputSchema,
-  guardianView,
-  splitFullName,
-} from "@/lib/autoscuole/enrollment/guardian";
-import { inviteGuardian, loadGuardianContext, smsOutcome } from "@/lib/autoscuole/enrollment/guardian-service";
+  GuardianLinkSecretMissing,
+  loadGuardianContext,
+  shareGuardianLink,
+} from "@/lib/autoscuole/enrollment/guardian-service";
 import { guardGestionaleRoute } from "@/lib/gestionale/route-guard";
 import { resolveStudentAccess } from "@/lib/gestionale/student-access";
 
 /**
- * REG-860 — genitore dei minorenni (decisione 7.6: link senza account).
- * Solo a modulo Gestionale acceso, solo se l'allievo è minorenne.
+ * REG-860 — genitore dei minorenni (decisione 7.6: link senza account). Il
+ * link lo manda l'allievo dall'app con la condivisione del telefono (9/12):
+ * il server lo prepara, niente SMS. Solo a modulo Gestionale acceso, solo se
+ * l'allievo è minorenne oggi.
  *
- *   GET → { required, guardian: { name, phone, status, invitedAt, linkExpiresAt, resendAvailableAt } | null }
- *   PUT { name, phone } → salva, crea un link nuovo (14 giorni) e lo manda per SMS.
+ *   GET → { required, guardian: { name, status, linkExpiresAt, completedAt } | null }
+ *   PUT { name } → salva il genitore e restituisce { guardian, share: { url, text } }.
  *
- * L'SMS va con il nome mittente di `lib/sms/telnyx-sms.ts`: se il mittente non
- * è configurato risponde 503 e niente dice «mandato». Su staging l'invio è
- * saltato (`delivery: "skipped"`). Rimandare il link: `POST …/guardian/link`.
+ * Il link è stabile: «Condividi di nuovo» (`POST …/guardian/link`) dà lo stesso.
  */
 export const dynamic = "force-dynamic";
 
@@ -58,28 +56,24 @@ export async function PUT(request: Request, { params }: Params) {
   if (ctx.guardian?.status === "completed") {
     return NextResponse.json({ error: "Il genitore ha già firmato.", code: "completed" }, { status: 409 });
   }
-
   const name = splitFullName(parsed.data.name);
   if (!name) {
     return NextResponse.json({ error: "Scrivi nome e cognome.", field: "name", code: "name" }, { status: 422 });
   }
-  const phone = checkGuardianPhone(parsed.data.phone, [ctx.student?.phone, ctx.student?.loginPhone]);
-  if (!phone.ok) {
-    return NextResponse.json(
-      { error: GUARDIAN_PHONE_ERRORS[phone.error], field: "phone", code: phone.error },
-      { status: 422 },
-    );
-  }
 
-  const { guardian, sms } = await inviteGuardian({
-    companyId,
-    studentId: access.studentId,
-    ...name,
-    phone: phone.e164,
-    studentFirstName: ctx.studentFirstName,
-    schoolName: ctx.schoolName,
-  });
-  const outcome = smsOutcome(sms);
-  if (!outcome.ok) return NextResponse.json({ error: outcome.error, code: "sms" }, { status: outcome.status });
-  return NextResponse.json({ guardian: guardianView(guardian), delivery: outcome.delivery }, { headers: noStore });
+  try {
+    const { guardian, share } = await shareGuardianLink({
+      companyId,
+      studentId: access.studentId,
+      name,
+      schoolName: ctx.schoolName,
+    });
+    return NextResponse.json({ guardian: guardianView(guardian), share }, { headers: noStore });
+  } catch (error) {
+    if (error instanceof GuardianLinkSecretMissing) {
+      console.error("[guardian] manca GUARDIAN_LINK_SECRET / NEXTAUTH_SECRET");
+      return NextResponse.json({ error: "Non riusciamo a preparare il link. Riprova più tardi." }, { status: 503 });
+    }
+    throw error;
+  }
 }

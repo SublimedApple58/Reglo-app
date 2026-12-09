@@ -3066,10 +3066,10 @@ model AutoscuolaStudentGuardian {
   birthCountry          String?
   birthForeignPlace     String?
   citizenship           String?
-  /// Cellulare (E.164) a cui va il link e il codice di firma.
+  /// Cellulare (E.164). Dal 9/12 non serve più: il link lo condivide l'allievo (REG-860).
   phone                 String?
   email                 String?
-  /// `pending` (SMS non partito) | `invited` | `completed`
+  /// `invited` (link pronto, in attesa della firma) | `completed`
   status                String    @default("invited")
   linkTokenHash         String?   @unique
   linkExpiresAt         DateTime? @db.Timestamp(6)

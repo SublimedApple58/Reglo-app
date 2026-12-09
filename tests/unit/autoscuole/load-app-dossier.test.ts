@@ -117,7 +117,7 @@ it("certificato medico: anamnestico da verificare = in verifica, verificato = fa
 it("genitore del minorenne: invitato «In attesa», completo fatto", async () => {
   const minor = { birthDate: new Date("2010-04-12T00:00:00.000Z") };
   let items = await load({ user: minor, guardian: { status: "invited", firstName: "Marco" } });
-  expect(items.guardian).toMatchObject({ state: "waiting", value: "In attesa", detail: "Link mandato a Marco" });
+  expect(items.guardian).toMatchObject({ state: "waiting", value: "In attesa", detail: "In attesa della firma di Marco" });
   items = await load({ user: minor, guardian: { status: "completed", firstName: "Marco" } });
   expect(items.guardian.state).toBe("done");
 });

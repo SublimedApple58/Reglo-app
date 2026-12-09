@@ -231,7 +231,7 @@ export function buildAppDossier(input: AppDossierInput): AppDossier {
       "guardian",
       guardianState,
       issuesFor(["guardian"]),
-      guardianState === "waiting" && input.guardianName ? `Link mandato a ${input.guardianName}` : null,
+      guardianState === "waiting" && input.guardianName ? `In attesa della firma di ${input.guardianName}` : null,
       guardianState === "waiting" ? "In attesa" : null,
     );
   }
