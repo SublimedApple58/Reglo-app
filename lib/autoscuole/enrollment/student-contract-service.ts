@@ -40,7 +40,7 @@ export type StudentContractState = {
 async function loadStudentSignatures(companyId: string, studentId: string) {
   return prisma.autoscuolaSignature.findMany({
     where: { companyId, studentId, signerType: "student", subject: { in: ["contract", "privacy"] } },
-    select: { subject: true, templateVersion: true, signedAt: true },
+    select: { subject: true, templateId: true, templateVersion: true, signedAt: true },
     orderBy: { signedAt: "desc" },
   });
 }
@@ -104,7 +104,7 @@ export async function signAsStudent(input: {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`reg858-sign:${studentId}`}))`;
     const existing = await tx.autoscuolaSignature.findMany({
       where: { companyId, studentId, signerType: "student", subject: { in: ["contract", "privacy"] } },
-      select: { subject: true, templateVersion: true },
+      select: { subject: true, templateId: true, templateVersion: true },
     });
     if (!needsSignature(existing, "contract", templates.contract) && !needsSignature(existing, "privacy", templates.privacy)) {
       return false;

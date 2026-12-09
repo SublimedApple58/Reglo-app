@@ -75,3 +75,9 @@ Decisione del 9/12, come per il genitore: **niente codice SMS**. L'allievo legge
   - POST `{ accept: true, device? }`: firma solo l'allievo stesso (403 alla segreteria), 409 `not_published` / `signed`.
 - **Minorenne**: firma la sua parte. «Contratto e privacy» conta **solo la firma dell'allievo**; quella del genitore è la voce «Firma del genitore». Se manca, il ragazzo non resta bloccato.
 - **Contratto non pubblicato**: la voce è `waiting` («In preparazione»), senza errori. Il passo dell'app lo dice e non propone la firma.
+
+## Testi base di Reglo (10/12, decisione di Tiziano)
+
+Contratto e informativa **base** di Reglo valgono per ogni autoscuola che non ha pubblicato testi suoi: `lib/autoscuole/enrollment/base-contract.ts` (`BASE_CONTRACT`, `BASE_PRIVACY`, `BASE_CONTRACT_VERSION = 1`, fonte `plans/gestionale/rilascio/*-base.md`). `loadPublishedContract` e il controllo del fascicolo (`load-app-dossier.ts`) usano `withBaseFallback` tipo per tipo: un testo pubblicato dall'autoscuola prende il posto di quello base. Quindi il contratto c'è sempre e «In preparazione» non compare più.
+
+Registro firme: una firma del testo base ha `templateId` null, `templateVersion` = versione base e `textSha256` del testo firmato; quella del testo dell'autoscuola ha il suo `templateId`. `needsSignature` confronta solo firme della stessa fonte (base con base, autoscuola con autoscuola): quando l'autoscuola pubblica il suo testo, chi aveva firmato il base deve rifirmare. Cambiare il testo base = alzare `BASE_CONTRACT_VERSION` (le impronte già registrate restano verificabili con la storia git). Nessuna modifica all'app.

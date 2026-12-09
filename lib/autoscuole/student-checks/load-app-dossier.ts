@@ -21,6 +21,7 @@ import type { Prisma } from "@prisma/client";
 
 import { prisma } from "@/db/prisma";
 import { findCurrentCase } from "@/lib/autoscuole/cases";
+import { withBaseFallback } from "@/lib/autoscuole/enrollment/base-contract";
 import { currentConsents, currentTemplate, missingRequiredConsents, needsSignature } from "@/lib/autoscuole/enrollment";
 import { getComune } from "@/lib/geo/italian-places";
 
@@ -89,11 +90,11 @@ export async function loadAppDossier(
     }),
     db.autoscuolaContractTemplate.findMany({
       where: { companyId, kind: { in: ["contract", "privacy"] }, publishedAt: { not: null } },
-      select: { kind: true, version: true, publishedAt: true },
+      select: { id: true, kind: true, version: true, publishedAt: true },
     }),
     db.autoscuolaSignature.findMany({
       where: { companyId, studentId, subject: { in: ["contract", "privacy"] } },
-      select: { subject: true, templateVersion: true, signerType: true, reviewedAt: true },
+      select: { subject: true, templateId: true, templateVersion: true, signerType: true, reviewedAt: true },
     }),
     db.autoscuolaStudentConsent.findMany({
       where: { companyId, studentId },
@@ -108,8 +109,9 @@ export async function loadAppDossier(
     d ? { number: d.number, expiresAt: isoDay(d.expiresAt) } : null;
 
   // Contratto e consensi.
-  const contract = currentTemplate(templates, "contract");
-  const privacy = currentTemplate(templates, "privacy");
+  // Senza testi dell'autoscuola valgono quelli base di Reglo (10/12).
+  const contract = withBaseFallback("contract", currentTemplate(templates, "contract"));
+  const privacy = withBaseFallback("privacy", currentTemplate(templates, "privacy"));
   // Firma del genitore dal link: la segreteria la guarda una volta (documento accanto ai dati).
   const guardianReviewed = !signatures.some((s) => s.signerType === "guardian" && !s.reviewedAt);
   // REG-858: «Contratto e privacy» è la firma dell'allievo (anche minorenne:

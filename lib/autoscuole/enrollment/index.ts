@@ -81,15 +81,19 @@ export const nextTemplateVersion = (templates: readonly { kind: string; version:
 
 /**
  * Va rifirmato? Sì se non ha mai firmato o ha firmato una versione più vecchia
- * di quella in vigore.
+ * di quella in vigore. Testo base di Reglo (`id` null) e testo dell'autoscuola
+ * hanno numerazioni separate: la firma del base non vale per un testo
+ * dell'autoscuola e viceversa (quando lo si sa: firme con `templateId`).
  */
 export function needsSignature(
-  signatures: readonly { subject: string; templateVersion: number | null }[],
+  signatures: readonly { subject: string; templateVersion: number | null; templateId?: string | null }[],
   kind: TemplateKind,
-  current: { version: number } | null,
+  current: { version: number; id?: string | null } | null,
 ): boolean {
   if (!current) return false;
-  return !signatures.some((s) => s.subject === kind && (s.templateVersion ?? 0) >= current.version);
+  const sameSource = (s: { templateId?: string | null }) =>
+    s.templateId === undefined || current.id === undefined || (s.templateId === null) === (current.id === null);
+  return !signatures.some((s) => s.subject === kind && sameSource(s) && (s.templateVersion ?? 0) >= current.version);
 }
 
 // ── Firme ───────────────────────────────────────────────────────────────────

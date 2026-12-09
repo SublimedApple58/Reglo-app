@@ -143,10 +143,21 @@ it("contratto e consensi: fatto solo con contratto e informativa in vigore firma
   // REG-858: la firma del genitore non vale come quella dell'allievo (ha la sua voce).
   const byGuardian = signed.map((x) => ({ ...x, signerType: "guardian", reviewedAt: NOW }));
   expect((await load({ templates, signatures: byGuardian, consents: privacy })).contract.state).toBe("todo");
-  // Nessun contratto pubblicato dall'autoscuola: la voce aspetta, non blocca.
-  expect((await load({ signatures: signed, consents: privacy })).contract).toMatchObject({
-    state: "waiting",
-    value: "In preparazione",
-    issues: [],
-  });
+  // Nessun contratto dell'autoscuola: valgono i testi base di Reglo (10/12), mai «In preparazione».
+  const baseSigned = [
+    { subject: "contract", templateId: null, templateVersion: 1, signerType: "student" },
+    { subject: "privacy", templateId: null, templateVersion: 1, signerType: "student" },
+  ];
+  expect((await load({ consents: privacy })).contract.state).toBe("todo");
+  expect((await load({ signatures: baseSigned, consents: privacy })).contract.state).toBe("done");
+  // Una firma di un testo dell'autoscuola non vale per il testo base…
+  const ownSigned = baseSigned.map((x) => ({ ...x, templateId: "t-own", templateVersion: 3 }));
+  expect((await load({ signatures: ownSigned, consents: privacy })).contract.state).toBe("todo");
+  // …e quando l'autoscuola pubblica il suo, la firma del base non basta più.
+  const ownTemplates = [
+    { id: "t-c", kind: "contract", version: 1, publishedAt: NOW },
+    { id: "t-p", kind: "privacy", version: 1, publishedAt: NOW },
+  ];
+  expect((await load({ templates: ownTemplates, signatures: baseSigned, consents: privacy })).contract.state).toBe("todo");
+  expect((await load({ templates: ownTemplates, signatures: ownSigned, consents: privacy })).contract.state).toBe("done");
 });
