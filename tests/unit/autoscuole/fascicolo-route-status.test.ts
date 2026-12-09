@@ -5,6 +5,7 @@
  */
 const mockRequireServiceAccess = jest.fn();
 const mockIsGestionaleEnabled = jest.fn();
+/** `loadAppDossier` (il fascicolo letto dal DB). */
 const mockFindUnique = jest.fn();
 
 jest.mock("next/server", () => ({
@@ -20,11 +21,8 @@ jest.mock("@/lib/company-context", () => ({
   NO_COMPANY_FOUND: "NO_COMPANY_FOUND",
 }));
 jest.mock("@/lib/maintenance", () => ({ COMPANY_MAINTENANCE: "COMPANY_MAINTENANCE" }));
-jest.mock("@/db/prisma", () => ({ prisma: { user: { findUnique: () => mockFindUnique() } } }));
-jest.mock("@/lib/autoscuole/cases", () => ({ findCurrentCase: async () => null }));
-jest.mock("@/lib/autoscuole/student-checks/app-dossier", () => ({
-  buildAppDossier: () => ({ enabled: true, done: 0, total: 0, complete: false, items: [] }),
-  romeDay: () => "2026-12-09",
+jest.mock("@/lib/autoscuole/student-checks/load-app-dossier", () => ({
+  loadAppDossier: () => mockFindUnique(),
 }));
 
 import { GET } from "@/app/api/autoscuole/me/fascicolo/route";
@@ -76,7 +74,7 @@ it("non allievo resta 403", async () => {
 it("allievo con modulo acceso risponde 200 col fascicolo", async () => {
   mockRequireServiceAccess.mockResolvedValue(student);
   mockIsGestionaleEnabled.mockResolvedValue(true);
-  mockFindUnique.mockResolvedValue({ name: "Mario", birthDate: null, image: null, signatureKey: null });
+  mockFindUnique.mockResolvedValue({ enabled: true, done: 0, total: 7, complete: false, items: [] });
   const res = await call();
   expect(res.status).toBe(200);
   expect(res.body).toMatchObject({ success: true, data: { enabled: true } });

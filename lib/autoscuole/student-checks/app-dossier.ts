@@ -7,8 +7,8 @@
  * soggiorno quando serve), residenza, foto e firma, certificato medico,
  * contratto e privacy, firma del genitore (solo minorenni). Le prime le
  * giudica `evaluateDossier` (REG-852); «Contratto e privacy» non è nella
- * libreria e qui resta sempre da firmare finché non arriva il modello vero
- * (REG-848). Foto e firma: per ora conta che ci siano; la conformità alle
+ * libreria: è fatto quando contratto e informativa in vigore sono firmati e
+ * i consensi obbligatori dati (REG-848, `contractSigned`). Foto e firma: per ora conta che ci siano; la conformità alle
  * misure del Portale arriva quando si salvano le misure (T-1.14).
  */
 import { evaluateDossier, isMinorOn } from "./index";
@@ -74,8 +74,14 @@ export type AppDossierInput = {
   identityDocumentLabel?: string | null;
   /** Indirizzo leggibile della residenza. */
   residenceLabel?: string | null;
-  /** Contratto e privacy firmati (REG-848; oggi sempre false). */
+  /** Contratto e informativa in vigore firmati e consensi obbligatori dati (REG-848). */
   contractSigned?: boolean;
+  /**
+   * Voci con i dati ma ancora da guardare dalla segreteria (documento non
+   * confermato, certificato anamnestico non ancora verificato, REG-962): da
+   * «fatto» diventano «in verifica».
+   */
+  pendingReview?: Partial<Record<AppDossierItemKey, boolean>>;
   /** Nome del genitore a cui è andato il link. */
   guardianName?: string | null;
   today: string;
@@ -228,6 +234,13 @@ export function buildAppDossier(input: AppDossierInput): AppDossier {
       guardianState === "waiting" && input.guardianName ? `Link mandato a ${input.guardianName}` : null,
       guardianState === "waiting" ? "In attesa" : null,
     );
+  }
+
+  for (const item of out) {
+    if (item.state === "done" && input.pendingReview?.[item.key]) {
+      item.state = "review";
+      item.value = "In verifica";
+    }
   }
 
   const done = out.filter((i) => i.state === "done").length;

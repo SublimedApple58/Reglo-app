@@ -77,12 +77,16 @@ soggiorno quando serve, residenza, foto e firma, certificato medico, contratto e
 privacy, firma del genitore solo per i minorenni), ognuna con `state`
 (`done`/`todo`/`waiting`/`review`), riga di dettaglio, parola a destra, `fields`
 e `issues[].field` = destinazione dei link diretti dell'app
-(`/fascicolo/<voce>?campo=<field>`, REG-877). Oggi i dati arrivano da
-`User` (anagrafica di REG-845: nome, cognome, codice fiscale, sesso, nascita,
-cittadinanza, residenza — dal 9/12/2026; più `image`/`signatureKey`) e dai campi
-`medical*` della pratica; documenti, genitore e contratto (REG-848, per ora
-sempre «Da firmare») si aggiungono nella route quando ci sono. «Dati anagrafici»
-chiede anche la cittadinanza: dopo la sola tessera (REG-853) resta da fare
-finché non arriva il passo della residenza (REG-855). Foto e firma
-contano se ci sono; la conformità al Portale arriva con le misure salvate
-(T-1.14). Solo lettura: non scrive la pratica.
+(`/fascicolo/<voce>?campo=<field>`, REG-877). I dati li legge
+`loadAppDossier` (`lib/autoscuole/student-checks/load-app-dossier.ts`, dal
+9/12/2026): TUTTE le voci che hanno già i dati sul server, così i passi
+dell'app non chiedono un ritocco ogni volta — anagrafica e residenza (`User`,
+REG-845); documento d'identità e permesso di soggiorno (`AutoscuolaDocument`
+dell'allievo, REG-846/849: non confermato = «In verifica»); foto e firma
+(presenza di `User.image`/`signatureKey`; le misure del Portale arrivano con
+T-1.14); certificato medico (pratica, REG-851) con l'anamnestico non ancora
+verificato dalla segreteria = «In verifica» (REG-962); genitore
+(`AutoscuolaStudentGuardian`, REG-848); contratto e consensi = contratto e
+informativa in vigore firmati (allievo o genitore) e privacy data (REG-848;
+senza un contratto pubblicato resta «Da firmare»). «Dati anagrafici» chiede
+anche la cittadinanza. Solo lettura: non scrive la pratica.

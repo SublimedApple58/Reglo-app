@@ -1,0 +1,145 @@
+/**
+ * `loadAppDossier` (REG-862): il fascicolo dell'app legge tutte le voci che
+ * hanno già i dati sul server — anagrafica, documento, foto e firma,
+ * certificato medico e anamnestico, genitore, contratto e consensi.
+ */
+jest.mock("@/db/prisma", () => ({ prisma: {} }));
+
+import { loadAppDossier } from "@/lib/autoscuole/student-checks/load-app-dossier";
+
+const NOW = new Date("2026-12-09T10:00:00.000Z");
+
+type Rows = {
+  user?: Record<string, unknown>;
+  caseRow?: Record<string, unknown> | null;
+  documents?: Record<string, unknown>[];
+  guardian?: Record<string, unknown> | null;
+  templates?: Record<string, unknown>[];
+  signatures?: Record<string, unknown>[];
+  consents?: Record<string, unknown>[];
+};
+
+const adultUser = {
+  name: "Sara Mancini",
+  birthDate: new Date("2000-03-15T00:00:00.000Z"),
+  image: null,
+  signatureKey: null,
+  firstName: null,
+  lastName: null,
+  taxCode: null,
+  sex: null,
+  birthMunicipalityCode: null,
+  birthCountry: null,
+  citizenship: null,
+  residenceProvince: null,
+  residenceMunicipalityCode: null,
+  residenceStreetType: null,
+  residenceStreet: null,
+  residenceNumber: null,
+  residencePostalCode: null,
+};
+
+const db = (r: Rows) =>
+  ({
+    user: { findUnique: async () => ({ ...adultUser, ...(r.user ?? {}) }) },
+    autoscuolaCase: { findFirst: async () => r.caseRow ?? null },
+    autoscuolaDocument: { findMany: async () => r.documents ?? [] },
+    autoscuolaStudentGuardian: { findUnique: async () => r.guardian ?? null },
+    autoscuolaContractTemplate: { findMany: async () => r.templates ?? [] },
+    autoscuolaSignature: { findMany: async () => r.signatures ?? [] },
+    autoscuolaStudentConsent: { findMany: async () => r.consents ?? [] },
+  }) as never;
+
+const load = async (r: Rows) => {
+  const d = await loadAppDossier({ companyId: "c1", studentId: "u1", licenseCategory: "B" }, db(r), NOW);
+  return Object.fromEntries(d.items.map((i) => [i.key, i]));
+};
+
+it("senza dati: tutto da fare, contratto «Da firmare»", async () => {
+  const items = await load({});
+  expect(Object.values(items).every((i) => i.state === "todo")).toBe(true);
+  expect(items.contract.value).toBe("Da firmare");
+});
+
+it("anagrafica, residenza, foto e firma", async () => {
+  const items = await load({
+    user: {
+      firstName: "Sara",
+      lastName: "Mancini",
+      taxCode: "MNCSRA00C55F205F",
+      sex: "F",
+      birthMunicipalityCode: "F205",
+      citizenship: "ITA",
+      residenceProvince: "MI",
+      residenceMunicipalityCode: "F205",
+      residenceStreetType: "Via",
+      residenceStreet: "Roma",
+      residenceNumber: "12",
+      residencePostalCode: "20121",
+      image: "https://x/p.jpg",
+      signatureKey: "sig.png",
+    },
+  });
+  expect(items.tax_code.state).toBe("done");
+  expect(items.personal_data).toMatchObject({ state: "done", detail: "Sara Mancini · 15 marzo 2000" });
+  expect(items.residence).toMatchObject({ state: "done", detail: "Via Roma 12, Milano (MI)" });
+  expect(items.photo_signature.state).toBe("done");
+});
+
+it("documento d'identità: confermato fatto, non confermato in verifica", async () => {
+  const doc = {
+    kind: "identity",
+    documentType: "identity_card",
+    number: "CA12345AB",
+    expiresAt: new Date("2031-04-12T00:00:00.000Z"),
+    updatedAt: NOW,
+  };
+  let items = await load({ documents: [{ ...doc, confirmedAt: NOW }] });
+  expect(items.identity_document).toMatchObject({ state: "done", detail: "Carta d'identità · scade nel 2031" });
+  items = await load({ documents: [{ ...doc, confirmedAt: null }] });
+  expect(items.identity_document).toMatchObject({ state: "review", value: "In verifica" });
+});
+
+it("certificato medico: anamnestico da verificare = in verifica, verificato = fatto", async () => {
+  const caseRow = {
+    medicalProtocol: "ABC123",
+    medicalVisitAt: new Date("2026-12-01T10:00:00.000Z"),
+    medicalDoctorType: "monocratic",
+    medicalExpiresAt: new Date("2027-03-01T10:00:00.000Z"),
+    medicalHistoryVerifiedAt: null,
+  };
+  let items = await load({ caseRow });
+  expect(items.medical_certificate).toMatchObject({ state: "review", value: "In verifica" });
+  items = await load({ caseRow: { ...caseRow, medicalHistoryVerifiedAt: NOW } });
+  expect(items.medical_certificate.state).toBe("done");
+});
+
+it("genitore del minorenne: invitato «In attesa», completo fatto", async () => {
+  const minor = { birthDate: new Date("2010-04-12T00:00:00.000Z") };
+  let items = await load({ user: minor, guardian: { status: "invited", firstName: "Marco" } });
+  expect(items.guardian).toMatchObject({ state: "waiting", value: "In attesa", detail: "Link mandato a Marco" });
+  items = await load({ user: minor, guardian: { status: "completed", firstName: "Marco" } });
+  expect(items.guardian.state).toBe("done");
+});
+
+it("contratto e consensi: fatto solo con contratto e informativa in vigore firmati e privacy data", async () => {
+  const templates = [
+    { kind: "contract", version: 2, publishedAt: NOW },
+    { kind: "privacy", version: 1, publishedAt: NOW },
+  ];
+  const signed = [
+    { subject: "contract", templateVersion: 2 },
+    { subject: "privacy", templateVersion: 1 },
+  ];
+  const privacy = [{ kind: "privacy", granted: true, policyVersion: 1, createdAt: NOW }];
+  expect((await load({ templates, signatures: signed, consents: privacy })).contract.state).toBe("done");
+  // Contratto firmato in una versione vecchia.
+  expect(
+    (await load({ templates, signatures: [{ subject: "contract", templateVersion: 1 }, signed[1]], consents: privacy }))
+      .contract.state,
+  ).toBe("todo");
+  // Privacy non data.
+  expect((await load({ templates, signatures: signed, consents: [] })).contract.state).toBe("todo");
+  // Nessun contratto pubblicato dall'autoscuola: resta da firmare.
+  expect((await load({ signatures: signed, consents: privacy })).contract.state).toBe("todo");
+});
