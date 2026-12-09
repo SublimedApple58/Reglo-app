@@ -3069,7 +3069,7 @@ model AutoscuolaStudentGuardian {
   /// Cellulare (E.164) a cui va il link e il codice di firma.
   phone                 String?
   email                 String?
-  /// `invited` | `completed`
+  /// `pending` (SMS non partito) | `invited` | `completed`
   status                String    @default("invited")
   linkTokenHash         String?   @unique
   linkExpiresAt         DateTime? @db.Timestamp(6)

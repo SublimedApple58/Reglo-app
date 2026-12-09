@@ -30,6 +30,12 @@ const isPublicRoute = (req: NextRequest) => {
     return true;
   }
 
+  // Pagina del genitore (REG-860/861): aperta dall'SMS, senza account; la
+  // protegge il token nell'URL.
+  if (normalizedPath.startsWith('/genitore/')) {
+    return true;
+  }
+
   // Pagina "Reglo in numeri": pubblica perché protetta dal token nell'URL
   // (32 byte random + noindex), non da una sessione.
   if (normalizedPath.startsWith('/investor/')) {
