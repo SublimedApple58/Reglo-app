@@ -17,7 +17,6 @@ type Rows = {
   templates?: Record<string, unknown>[];
   signatures?: Record<string, unknown>[];
   consents?: Record<string, unknown>[];
-  member?: Record<string, unknown> | null;
 };
 
 const adultUser = {
@@ -49,7 +48,6 @@ const db = (r: Rows) =>
     autoscuolaContractTemplate: { findMany: async () => r.templates ?? [] },
     autoscuolaSignature: { findMany: async () => r.signatures ?? [] },
     autoscuolaStudentConsent: { findMany: async () => r.consents ?? [] },
-    companyMember: { findUnique: async () => r.member ?? null },
   }) as never;
 
 const load = async (r: Rows) => {
@@ -85,24 +83,7 @@ it("anagrafica, residenza, foto e firma", async () => {
   expect(items.tax_code.state).toBe("done");
   expect(items.personal_data).toMatchObject({ state: "done", detail: "Sara Mancini · 15 marzo 2000" });
   expect(items.residence).toMatchObject({ state: "done", detail: "Via Roma 12, Milano (MI)" });
-  // La foto è la fototessera: «In verifica» finché la segreteria non la guarda (flusso unico, 10/12).
-  expect(items.photo_signature).toMatchObject({ state: "review", value: "In verifica" });
-});
-
-it("foto: verificata fatta, cambiata torna in verifica, da rifare torna da fare", async () => {
-  const user = { image: "users/u1/photo-a.jpg", signatureKey: "sig.png" };
-  const state = async (member: Record<string, unknown> | null) => (await load({ user, member })).photo_signature;
-  expect((await state({ photoVerifiedKey: "users/u1/photo-a.jpg", photoRedoKey: null })).state).toBe("done");
-  // La spunta era per un'altra immagine: l'allievo ha cambiato foto.
-  expect((await state({ photoVerifiedKey: "users/u1/photo-vecchia.jpg", photoRedoKey: null })).state).toBe("review");
-  const redo = await state({ photoVerifiedKey: null, photoRedoKey: "users/u1/photo-a.jpg" });
-  expect(redo.state).toBe("todo");
-  expect(redo.issues).toEqual([expect.objectContaining({ code: "photo_redo", field: "photo" })]);
-  // Rifatta: la richiesta era per l'immagine di prima.
-  expect((await state({ photoVerifiedKey: null, photoRedoKey: "users/u1/photo-vecchia.jpg" })).state).toBe("review");
-  // Senza firma resta da fare anche con la foto verificata.
-  const noSign = (await load({ user: { ...user, signatureKey: null }, member: { photoVerifiedKey: user.image, photoRedoKey: null } })).photo_signature;
-  expect(noSign.state).toBe("todo");
+  expect(items.photo_signature.state).toBe("done");
 });
 
 it("documento d'identità: confermato fatto, non confermato in verifica", async () => {

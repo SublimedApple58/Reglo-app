@@ -414,16 +414,6 @@ model CompanyMember {
   /// (i.e. not the default migration value). Null = still "default migration"
   /// (drives the yellow "Conferma fase" badge in the titolare drawer).
   phaseClassifiedAt              DateTime?
-  /// Foto dell'allievo (= fototessera) guardata dalla segreteria (flusso unico,
-  /// 10/12/2026; come il certificato anamnestico di REG-962). La spunta vale
-  /// per QUELLA immagine: `photoVerifiedKey` è la chiave R2 di `User.image`
-  /// verificata; se l'allievo cambia foto la spunta non vale più, senza dover
-  /// azzerare niente. `photoRedoKey` = l'immagine che la segreteria ha chiesto
-  /// di rifare.
-  photoVerifiedKey               String?
-  photoVerifiedAt                DateTime?              @db.Timestamp(6)
-  photoVerifiedById              String?                @db.Uuid
-  photoRedoKey                   String?
   bookingBlocked                 Boolean                @default(false)
   /// Origin of an active booking block, so the unpaid-debt automation knows
   /// which blocks it owns. "manual" = set by the owner (automation never

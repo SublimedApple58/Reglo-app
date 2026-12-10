@@ -45,7 +45,7 @@ export async function loadAppDossier(
   now: Date = new Date(),
 ): Promise<AppDossier> {
   const { companyId, studentId } = params;
-  const [user, currentCase, documents, guardian, templates, signatures, consents, member] = await Promise.all([
+  const [user, currentCase, documents, guardian, templates, signatures, consents] = await Promise.all([
     db.user.findUnique({
       where: { id: studentId },
       select: {
@@ -99,11 +99,6 @@ export async function loadAppDossier(
     db.autoscuolaStudentConsent.findMany({
       where: { companyId, studentId },
       select: { kind: true, granted: true, policyVersion: true, createdAt: true },
-    }),
-    // Foto guardata dalla segreteria (flusso unico, 10/12): vale per l'immagine verificata.
-    db.companyMember.findUnique({
-      where: { companyId_userId: { companyId, userId: studentId } },
-      select: { photoVerifiedKey: true, photoRedoKey: true },
     }),
   ]);
 
@@ -184,10 +179,7 @@ export async function loadAppDossier(
     contractSigned,
     contractPublished: contract !== null,
     guardianName: guardian?.firstName ?? null,
-    photoRedoRequested: Boolean(user?.image && member?.photoRedoKey === user.image),
     pendingReview: {
-      // Foto e firma: «In verifica» finché la segreteria non guarda la foto (10/12).
-      photo_signature: Boolean(user?.image && member?.photoVerifiedKey !== user.image),
       identity_document: Boolean(
         (identity && !identity.confirmedAt) || (permit && !permit.confirmedAt),
       ),
