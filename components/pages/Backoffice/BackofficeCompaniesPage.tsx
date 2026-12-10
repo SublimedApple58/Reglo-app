@@ -72,6 +72,7 @@ import {
 } from "@/components/pages/Backoffice/BackofficeResolveTeoriaDeactivationDialog";
 import { BackofficeCompanyDocumentsDialog } from "@/components/pages/Backoffice/BackofficeCompanyDocumentsDialog";
 import { BackofficeCompanyPlanDialog } from "@/components/pages/Backoffice/BackofficeCompanyPlanDialog";
+import type { BackofficeCompanyLimits } from "@/lib/backoffice/company-limits-schema";
 import { BackofficeGestionaleCard } from "@/components/pages/Backoffice/BackofficeGestionaleCard";
 import {
   DEFAULT_SERVICE_LIMITS,
@@ -323,13 +324,9 @@ function AutoscuolaDrawerContent({
       companyId,
       serviceKey: "AUTOSCUOLE",
       status,
-      // ServiceLimits values are JSON-friendly; the action's Zod schema accepts
-      // the same shape but typed as Record<string, primitive>. Cast to the
-      // expected loose record type.
-      limits: limitsToPersist as Record<
-        string,
-        string | number | boolean | null | string[] | number[] | Record<string, unknown>
-      >,
+      // ServiceLimits è JSON: lo schema dell'action accetta qualsiasi valore
+      // JSON e tipizza in modo stretto solo le chiavi governate dal backoffice.
+      limits: limitsToPersist as BackofficeCompanyLimits,
     });
     if (!res.success) {
       toast.error({ description: res.message ?? "Impossibile aggiornare." });

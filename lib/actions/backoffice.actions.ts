@@ -14,6 +14,7 @@ import { isRedirectError } from "next/dist/client/components/redirect-error";
 import { signImpersonationGrant } from "@/lib/impersonation-grant";
 import { normalizeCompanyServices, type ServiceKey } from "@/lib/services";
 import { isGestionaleEnabledInLimits } from "@/lib/autoscuole/gestionale";
+import { backofficeCompanyLimitsSchema } from "@/lib/backoffice/company-limits-schema";
 import { convertCompanyCases } from "@/lib/autoscuole/case-conversion";
 import { getTwilioClient, VOICE_WEBHOOK_BASE_URL } from "@/lib/twilio";
 import { telnyxFetch, TELNYX_WEBHOOK_BASE_URL } from "@/lib/telnyx";
@@ -28,20 +29,7 @@ const updateCompanyServiceSchema = z.object({
   companyId: z.string().min(1),
   serviceKey: z.enum(["AUTOSCUOLE"]),
   status: z.enum(["active", "disabled"]),
-  limits: z
-    .record(
-      z.string(),
-      z.union([
-        z.number(),
-        z.string(),
-        z.boolean(),
-        z.null(),
-        z.array(z.string()),
-        z.array(z.number()),
-        z.record(z.string(), z.any()),
-      ]),
-    )
-    .optional(),
+  limits: backofficeCompanyLimitsSchema.optional(),
 });
 
 const assignAutoscuolaVoiceLineSchema = z.object({
@@ -141,7 +129,7 @@ export async function updateCompanyService(input: z.infer<typeof updateCompanySe
           companyId: payload.companyId,
           serviceKey: payload.serviceKey as ServiceKey,
           status,
-          limits: payload.limits ?? {},
+          limits: (payload.limits ?? {}) as Prisma.InputJsonValue,
         },
       });
     }
