@@ -332,7 +332,8 @@ function EntryBody({
               Chiedi di rifare
             </Button>
           ) : null}
-          {entry.action && (entry.review === "todo" || editable.length > 0) ? (
+          {/* «Conferma» quando tocca alla segreteria; «Salva» compare solo se cambi qualcosa. */}
+          {entry.action && (entry.review === "todo" || dirty) ? (
             <Button
               type="button"
               size="bare"
@@ -683,6 +684,7 @@ function EntryMedia({ media }: { media: FascicoloMedia }) {
 /** L'immagine intera e centrata sul fondo sfumato, con lo skeleton finché carica. */
 function MediaFrame({ url, alt, className, fit }: { url: string; alt: string; className?: string; fit: "contain" | "cover" }) {
   const [loaded, setLoaded] = React.useState(false);
+  const [failed, setFailed] = React.useState(false);
   return (
     <div
       className={cn(
@@ -690,11 +692,18 @@ function MediaFrame({ url, alt, className, fit }: { url: string; alt: string; cl
         className,
       )}
     >
-      {!loaded ? <Skeleton className="absolute inset-0 rounded-none bg-black/[0.04]" /> : null}
+      {failed ? (
+        <p className="absolute inset-0 flex items-center justify-center px-6 text-center text-[14px] font-medium text-[#6a6a6a]">
+          L&apos;immagine non si apre. Riapri la finestra per riprovare.
+        </p>
+      ) : !loaded ? (
+        <Skeleton className="absolute inset-0 rounded-none bg-black/[0.04]" />
+      ) : null}
       <img
         src={url}
         alt={alt}
         onLoad={() => setLoaded(true)}
+        onError={() => setFailed(true)}
         className={cn(
           "absolute inset-0 size-full transition-opacity duration-[240ms]",
           FASCICOLO_EASE,
