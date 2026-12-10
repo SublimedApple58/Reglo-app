@@ -158,6 +158,8 @@ if (want("desktop") || only.size === 0 || [...only].some((n) => !["mobile"].incl
     await page.getByTestId("fascicolo-todo-ready").waitFor({ timeout: 90_000 });
     await page.getByTestId("fascicolo-todo-give-go").click();
     await page.getByTestId("give-go-dialog").waitFor();
+    // La scelta della fase compare quando le impostazioni dell'autoscuola sono arrivate.
+    await page.getByTestId("give-go-dialog").getByRole("tab", { name: "In attesa" }).waitFor({ timeout: 60_000 });
     await settle(page, 700);
     await shot(page.getByTestId("give-go-dialog"), "d10-dai-il-via-a-tutti");
     await page.keyboard.press("Escape");
