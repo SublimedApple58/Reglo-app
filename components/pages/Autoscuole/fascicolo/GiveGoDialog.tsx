@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { DragSegmented } from "@/components/ui/drag-segmented";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
+import { Skeleton } from "@/components/ui/skeleton";
 import { approveStudentsDossier } from "@/lib/actions/autoscuole-fascicolo.actions";
 import { joinList } from "@/lib/autoscuole/fascicolo/staff-view";
 import type { TodoPerson } from "@/lib/autoscuole/fascicolo/todo";
@@ -40,8 +41,11 @@ export function GiveGoDialog({
   open: boolean;
   onOpenChange: (open: boolean) => void;
   phasesEnabled: Array<"TEORIA" | "PRATICA">;
-  /** La fase dell'impostazione dell'autoscuola; `null` = «In attesa», si sceglie qui. */
-  forcedPhase: "TEORIA" | "PRATICA" | null;
+  /**
+   * La fase dell'impostazione dell'autoscuola; `null` = «In attesa», si sceglie
+   * qui; `undefined` = impostazioni non ancora lette: non si indovina, si aspetta.
+   */
+  forcedPhase: "TEORIA" | "PRATICA" | null | undefined;
   quizSeatsAvailable: number;
   /** Dopo il via: chi sta sopra rilegge elenco e conteggi. */
   onDone: (doneIds: string[]) => void;
@@ -63,13 +67,14 @@ export function GiveGoDialog({
     if (open) setPhase(initial);
   }, [open, initial]);
 
+  const settingsReady = forcedPhase !== undefined;
   const count = students.length;
   const seatsShort = phase === "TEORIA" && quizSeatsAvailable < count;
   const names = joinList(students.slice(0, 4).map((s) => s.name));
   const others = count - 4;
 
   const handleConfirm = async () => {
-    if (saving || seatsShort) return;
+    if (saving || seatsShort || !settingsReady) return;
     setSaving(true);
     const result = await approveStudentsDossier({ studentIds: students.map((s) => s.studentId), phase });
     setSaving(false);
@@ -113,7 +118,9 @@ export function GiveGoDialog({
             : `Approvi il fascicolo di ${others > 0 ? `${names} e altri ${others}` : names}: da adesso entrano nell'app.`}
         </p>
 
-        {forcedPhase ? (
+        {!settingsReady ? (
+          <Skeleton className="mt-[22px] h-11 w-full rounded-full" />
+        ) : forcedPhase ? (
           <p className="ml-0.5 mt-[18px] text-[14px] font-medium text-[#222222]" data-testid="give-go-forced">
             {count === 1 ? "Parte" : "Partono"} da {PHASE_LABELS[forcedPhase]}, come scelto nelle impostazioni.
           </p>
@@ -128,13 +135,13 @@ export function GiveGoDialog({
           </div>
         )}
 
-        {phase === "AWAITING" ? (
+        {settingsReady && phase === "AWAITING" ? (
           <p className="ml-0.5 mt-3 text-[13px] font-medium leading-[1.45] text-[#6a6a6a]">
             {count === 1 ? "Entra" : "Entrano"} nell&apos;app e {count === 1 ? "resta" : "restano"} «In attesa»: la fase la scegli dopo.
           </p>
         ) : null}
 
-        {phase === "TEORIA" ? (
+        {settingsReady && phase === "TEORIA" ? (
           <p className="ml-0.5 mt-3 text-[13px] font-medium leading-[1.45] text-[#6a6a6a]" data-testid="give-go-seats">
             {seatsShort
               ? `Servono ${count} licenze quiz e ne hai ${Math.max(0, quizSeatsAvailable)}. Aggiungi licenze, oppure scegli un'altra fase.`
@@ -153,7 +160,7 @@ export function GiveGoDialog({
             size="bare"
             className={fascicoloButtonClass}
             data-testid="give-go-confirm"
-            disabled={seatsShort}
+            disabled={seatsShort || !settingsReady}
             loading={saving}
             onClick={() => void handleConfirm()}
           >

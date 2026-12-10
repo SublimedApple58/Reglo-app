@@ -4946,12 +4946,15 @@ export function AutoscuoleStudentsPage({
           phasesEnabled={quizCtx?.phasesEnabled ?? ["PRATICA"]}
           // Stessa regola del server (`approvalPhaseFromSettings`): senza
           // Teoria si parte dal Foglio rosa; con «In attesa» si sceglie.
+          // Finché le impostazioni non sono arrivate non si indovina.
           forcedPhase={
-            !quizCtx || !quizCtx.phasesEnabled.includes("TEORIA")
-              ? "PRATICA"
-              : quizCtx.signupStartPhase === "AWAITING"
-                ? null
-                : quizCtx.signupStartPhase
+            !quizCtx
+              ? undefined
+              : !quizCtx.phasesEnabled.includes("TEORIA")
+                ? "PRATICA"
+                : quizCtx.signupStartPhase === "AWAITING"
+                  ? null
+                  : quizCtx.signupStartPhase
           }
           quizSeatsAvailable={quizCtx?.available ?? 0}
           onDone={(doneIds) => {
