@@ -64,6 +64,9 @@ export function FascicoloEntryDialog({
     if (entry) setShown(entry);
   }, [entry]);
 
+  // Voce di soli dati (anagrafica, residenza): una colonna, finestra stretta.
+  const compact = Boolean(shown && isDataOnly(shown));
+
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPortal>
@@ -72,7 +75,8 @@ export function FascicoloEntryDialog({
           data-testid="fascicolo-entry-dialog"
           aria-describedby={undefined}
           className={cn(
-            "reglo-dialog fixed left-[50%] top-[50%] z-[250] max-h-[calc(100dvh-24px)] w-[min(900px,calc(100vw-24px))] translate-x-[-50%] translate-y-[-50%] overflow-y-auto rounded-[18px] bg-white p-5 shadow-clay-overlay outline-none sm:max-h-[calc(100dvh-48px)] sm:w-[min(900px,calc(100vw-48px))] sm:p-7",
+            "reglo-dialog fixed left-[50%] top-[50%] z-[250] max-h-[calc(100dvh-24px)] translate-x-[-50%] translate-y-[-50%] overflow-y-auto rounded-[18px] bg-white p-5 shadow-clay-overlay outline-none sm:max-h-[calc(100dvh-48px)] sm:p-7",
+            compact ? "w-[min(520px,calc(100vw-24px))] sm:w-[min(520px,calc(100vw-48px))]" : "sm:w-[min(900px,calc(100vw-48px))]",
             "duration-[240ms] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-98 data-[state=open]:zoom-in-98 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%]",
             FASCICOLO_EASE,
           )}
@@ -96,6 +100,16 @@ export function FascicoloEntryDialog({
 /* ------------------------------------------------------------------ corpo */
 
 type Draft = { text: string; value: string | null };
+
+/** Voce senza immagini: solo campi da compilare. */
+const isDataOnly = (entry: FascicoloEntry) => entry.uploads.length === 0 && entry.media.kind === "none";
+
+/**
+ * Il piede con i bottoni. Sul telefono resta fisso in fondo alla finestra,
+ * sempre visibile mentre si scorre; da computer sta in fondo alla colonna.
+ */
+const footerClass =
+  "sticky bottom-[-20px] z-[2] -mx-5 -mb-5 mt-auto flex flex-wrap items-center justify-end gap-x-2.5 gap-y-2.5 bg-white px-5 pb-5 pt-3.5 before:pointer-events-none before:absolute before:inset-x-0 before:-top-5 before:h-5 before:bg-gradient-to-t before:from-white before:to-transparent sm:static sm:mx-0 sm:mb-0 sm:px-0 sm:pb-0 sm:pt-[22px] sm:before:hidden";
 
 const isEditable = (field: FascicoloField) => field.kind !== "static";
 
@@ -168,12 +182,14 @@ function EntryBody({
           continue;
         }
         next = parsed;
-      } else if (field.kind === "place") {
+      } else if (field.kind === "place" || field.kind === "country") {
         if (draft.text.trim() && !draft.value) {
-          errors[field.key] = "Scegli il comune dall'elenco.";
+          errors[field.key] = field.kind === "country" ? "Scegli lo stato dall'elenco." : "Scegli il comune dall'elenco.";
           continue;
         }
         next = draft.text.trim() ? draft.value : null;
+      } else if (field.kind === "choice") {
+        next = draft.value;
       } else {
         next = draft.text.trim() || null;
       }
@@ -208,8 +224,8 @@ function EntryBody({
   })();
 
   return (
-    <div className="grid gap-7 md:grid-cols-[1.15fr_1fr]">
-      {entry.uploads.length ? (
+    <div className={cn("grid gap-7", !isDataOnly(entry) && "md:grid-cols-[1.15fr_1fr]")}>
+      {isDataOnly(entry) ? null : entry.uploads.length ? (
         <UploadMedia
           shape={entry.key === "photo" ? "portrait" : "card"}
           slots={entry.uploads}
@@ -274,7 +290,7 @@ function EntryBody({
               transition={{ duration: 0.2, ease: [0.33, 1, 0.68, 1] }}
             >
         {editable.length ? (
-          <div className="mt-[22px] flex flex-col gap-3.5">
+          <div className="mt-[22px] grid grid-cols-6 gap-x-3 gap-y-3.5">
             {editable.map((field) => (
               <EntryField
                 key={field.key}
@@ -326,7 +342,9 @@ function EntryBody({
           </div>
         ) : null}
 
-        <div className="mt-auto flex flex-wrap items-center justify-end gap-x-2.5 gap-y-2.5 pt-[22px]">
+        {/* Il piede c'è solo se ha qualcosa da dire o da fare. */}
+        {(entry.doneLine && !dirty) || waitingRedo || entry.redoOptions.length > 0 || canConfirm ? (
+        <div className={footerClass}>
           {entry.doneLine && !dirty ? (
             <p data-testid="fascicolo-entry-done" className="mr-auto text-[13px] font-medium text-[#6a6a6a]">
               {entry.doneLine}
@@ -371,6 +389,7 @@ function EntryBody({
             </Button>
           ) : null}
         </div>
+        ) : null}
             </motion.div>
           )}
         </AnimatePresence>
@@ -460,7 +479,7 @@ function RedoPanel({
         className="w-full resize-none rounded-[18px] border-0 bg-white px-3.5 py-3 text-[15px] font-medium leading-[1.4] text-[#222222] shadow-clay-sink outline-none placeholder:text-[#b0b0b0] focus:shadow-clay-focus disabled:opacity-60"
       />
 
-      <div className="mt-auto flex flex-wrap items-center justify-end gap-2.5 pt-[22px]">
+      <div className={footerClass}>
         <Button type="button" variant="ghost" size="bare" className={fascicoloButtonClass} disabled={sending} onClick={onBack}>
           Indietro
         </Button>
@@ -502,13 +521,31 @@ function EntryField({
 }) {
   const id = React.useId();
   const hint = error ?? field.hint;
+  const span = { 2: "col-span-2", 3: "col-span-3", 4: "col-span-4", 6: "col-span-6" }[field.cols ?? 6];
   return (
-    <div>
-      <label htmlFor={id} className="mb-[7px] ml-0.5 block text-[14px] font-medium text-[#222222]">
+    <div className={cn("min-w-0", span)}>
+      <label htmlFor={id} className="mb-[7px] ml-0.5 block truncate text-[14px] font-medium text-[#222222]">
         {field.label}
       </label>
-      {field.kind === "place" ? (
-        <PlaceInput id={id} draft={draft} birthDate={birthDate} disabled={disabled} autoFocus={field.attention} invalid={Boolean(error)} onChange={onChange} />
+      {field.kind === "choice" ? (
+        <div className={cn(disabled && "pointer-events-none opacity-60")}>
+          <DragSegmented
+            value={draft.value}
+            onChange={(next) => onChange({ text: next, value: next })}
+            options={field.options ?? []}
+          />
+        </div>
+      ) : field.kind === "place" || field.kind === "country" ? (
+        <SuggestInput
+          id={id}
+          source={field.kind === "country" ? "country" : (field.placeUse ?? "nascita")}
+          draft={draft}
+          birthDate={birthDate}
+          disabled={disabled}
+          autoFocus={field.attention}
+          invalid={Boolean(error)}
+          onChange={onChange}
+        />
       ) : (
         <input
           id={id}
@@ -516,7 +553,7 @@ function EntryField({
           disabled={disabled}
           autoFocus={field.attention}
           inputMode={field.kind === "date" ? "numeric" : undefined}
-          placeholder={field.kind === "date" ? "gg/mm/aaaa" : undefined}
+          placeholder={field.kind === "date" ? "gg/mm/aaaa" : field.placeholder}
           autoComplete="off"
           spellCheck={false}
           aria-invalid={error ? true : undefined}
@@ -531,11 +568,47 @@ function EntryField({
   );
 }
 
-type ComuneOption = { catastale: string; nome: string; provincia: { sigla: string | null } };
+type SuggestOption = { value: string; label: string };
+type SuggestSource = "nascita" | "residenza" | "country";
 
-/** Comune di nascita dall'elenco ufficiale (REG-879): si scrive e si sceglie. */
-function PlaceInput({
+/** Le proposte dall'elenco ufficiale: comuni (di nascita o di residenza) oppure stati. */
+async function fetchSuggestions(
+  source: SuggestSource,
+  query: string,
+  birthDate: string | null,
+  signal: AbortSignal,
+): Promise<SuggestOption[]> {
+  if (source === "country") {
+    const params = new URLSearchParams({ q: query, uso: "residenza", limit: "6" });
+    const response = await fetch(`/api/geo/stati-esteri?${params}`, { signal });
+    const payload = response.ok ? ((await response.json()) as { stati?: Array<{ nome: string; iso3: string | null }> }) : {};
+    const states = (payload.stati ?? [])
+      .filter((stato): stato is { nome: string; iso3: string } => Boolean(stato.iso3))
+      .map((stato) => ({ value: stato.iso3, label: stato.nome }));
+    // L'Italia non è tra gli stati esteri: si aggiunge qui.
+    const italy = "italia".startsWith(query.toLowerCase()) ? [{ value: "ITA", label: "Italia" }] : [];
+    return [...italy, ...states].slice(0, 6);
+  }
+  const params = new URLSearchParams({ q: query, uso: source, limit: "6" });
+  if (source === "nascita" && birthDate) params.set("data", birthDate);
+  const response = await fetch(`/api/geo/comuni?${params}`, { signal });
+  if (!response.ok) return [];
+  const payload = (await response.json()) as {
+    comuni?: Array<{ catastale: string; nome: string; provincia: { sigla: string | null } }>;
+  };
+  return (payload.comuni ?? []).map((comune) => ({
+    value: comune.catastale,
+    label: `${comune.nome}${comune.provincia.sigla ? ` (${comune.provincia.sigla})` : ""}`,
+  }));
+}
+
+/**
+ * Campo «si scrive e si sceglie» dall'elenco ufficiale (REG-879): comune di
+ * nascita, comune di residenza, stato della cittadinanza (REG-965).
+ */
+function SuggestInput({
   id,
+  source,
   draft,
   birthDate,
   disabled,
@@ -544,6 +617,7 @@ function PlaceInput({
   onChange,
 }: {
   id: string;
+  source: SuggestSource;
   draft: Draft;
   birthDate: string | null;
   disabled: boolean;
@@ -551,7 +625,7 @@ function PlaceInput({
   invalid: boolean;
   onChange: (draft: Draft) => void;
 }) {
-  const [options, setOptions] = React.useState<ComuneOption[]>([]);
+  const [options, setOptions] = React.useState<SuggestOption[]>([]);
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState<string | null>(null);
 
@@ -563,12 +637,7 @@ function PlaceInput({
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
       try {
-        const params = new URLSearchParams({ q: query.trim(), uso: "nascita", limit: "6" });
-        if (birthDate) params.set("data", birthDate);
-        const response = await fetch(`/api/geo/comuni?${params}`, { signal: controller.signal });
-        if (!response.ok) return;
-        const payload = (await response.json()) as { comuni?: ComuneOption[] };
-        setOptions(payload.comuni ?? []);
+        setOptions(await fetchSuggestions(source, query.trim(), birthDate, controller.signal));
       } catch {
         // Richiesta superata da una più nuova: niente da mostrare.
       }
@@ -577,9 +646,8 @@ function PlaceInput({
       controller.abort();
       window.clearTimeout(timer);
     };
-  }, [query, birthDate]);
+  }, [query, birthDate, source]);
 
-  const label = (option: ComuneOption) => `${option.nome}${option.provincia.sigla ? ` (${option.provincia.sigla})` : ""}`;
   const visible = open && options.length > 0;
 
   return (
@@ -598,7 +666,7 @@ function PlaceInput({
         onFocus={() => setOpen(true)}
         onBlur={() => window.setTimeout(() => setOpen(false), 120)}
         onChange={(event) => {
-          // Scritto a mano non è ancora un comune: lo diventa quando lo si sceglie.
+          // Scritto a mano non è ancora una scelta: lo diventa quando si prende dall'elenco.
           onChange({ text: event.target.value, value: null });
           setQuery(event.target.value);
           setOpen(true);
@@ -616,20 +684,20 @@ function PlaceInput({
       >
         {options.map((option) => (
           <button
-            key={option.catastale}
+            key={option.value}
             type="button"
             role="option"
-            aria-selected={draft.value === option.catastale}
+            aria-selected={draft.value === option.value}
             // mousedown: prima che il campo perda il fuoco e chiuda l'elenco.
             onMouseDown={(event) => {
               event.preventDefault();
-              onChange({ text: label(option), value: option.catastale });
+              onChange({ text: option.label, value: option.value });
               setQuery(null);
               setOpen(false);
             }}
             className="flex min-h-[44px] w-full cursor-pointer items-center rounded-[12px] px-3 text-left text-[15px] font-medium text-[#222222] transition-colors duration-200 hover:bg-[#f5f5f5]"
           >
-            {label(option)}
+            {option.label}
           </button>
         ))}
       </div>

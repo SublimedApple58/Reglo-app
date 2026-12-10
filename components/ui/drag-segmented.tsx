@@ -15,7 +15,8 @@ export function DragSegmented<T extends string>({
   options,
   onChange,
 }: {
-  value: T;
+  /** Un valore che non è tra le opzioni (es. `null`) = niente ancora scelto: il cursore non c'è. */
+  value: T | null;
   options: { value: T; label: string }[];
   onChange: (v: T) => void;
 }) {
@@ -23,7 +24,9 @@ export function DragSegmented<T extends string>({
   const [drag, setDrag] = React.useState<number | null>(null);
   const start = React.useRef<{ x: number; moved: boolean } | null>(null);
   const n = options.length;
-  const index = Math.max(0, options.findIndex((o) => o.value === value));
+  const found = options.findIndex((o) => o.value === value);
+  const index = Math.max(0, found);
+  const empty = found < 0 && drag === null;
 
   const fraction = (clientX: number) => {
     const r = track.current!.getBoundingClientRect();
@@ -65,11 +68,12 @@ export function DragSegmented<T extends string>({
         style={{
           width: `calc((100% - 8px) / ${n})`,
           transform: `translateX(${pos * 100}%)`,
-          transition: drag === null ? `transform 250ms ${EASE}` : "none",
+          opacity: empty ? 0 : 1,
+          transition: drag === null ? `transform 250ms ${EASE}, opacity 200ms ${EASE}` : "none",
         }}
       />
       {options.map((o, i) => {
-        const on = Math.round(pos) === i;
+        const on = !empty && Math.round(pos) === i;
         return (
           <button
             key={o.value}

@@ -250,6 +250,17 @@ export const searchStatiEsteri = (query: string, options: SearchStatiOptions): S
     .map((hit) => statoFromRow(hit.item.row));
 };
 
+/** Il nome dello stato di una cittadinanza (codice ISO a tre lettere): «ITA» → «Italia». */
+export const citizenshipName = (iso3: string | null | undefined): string | null => {
+  const code = iso3?.trim().toUpperCase();
+  if (!code) return null;
+  if (code === "ITA") return "Italia";
+  const rows = data.stati.filter((r) => r[2] === code);
+  // Lo stato di oggi prima di quelli che non esistono più.
+  const row = rows.find((r) => r[4] === null) ?? rows[0];
+  return row ? row[1] : null;
+};
+
 export const getStatoEstero = (codice: string): StatoEstero | null => {
   const code = codice.trim().toUpperCase();
   const row = data.stati.find((r) => r[0] === code);

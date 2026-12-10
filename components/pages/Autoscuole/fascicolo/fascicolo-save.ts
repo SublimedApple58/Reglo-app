@@ -17,9 +17,17 @@ const PERSONAL_KEYS: Record<string, string> = {
   taxCode: "taxCode",
   firstName: "firstName",
   lastName: "lastName",
+  // REG-965: anagrafica e residenza compilate dalla segreteria.
+  sex: "sex",
+  citizenship: "citizenship",
+  residenceMunicipality: "residenceMunicipalityCode",
+  residencePostalCode: "residencePostalCode",
+  residenceStreetType: "residenceStreetType",
+  residenceStreet: "residenceStreet",
+  residenceNumber: "residenceNumber",
 };
 const DOCUMENT_KEYS: Record<string, string> = { number: "number", expiresAt: "expiresAt" };
-const MEDICAL_KEYS: Record<string, string> = { protocol: "protocol", visitAt: "visitAt" };
+const MEDICAL_KEYS: Record<string, string> = { protocol: "protocol", visitAt: "visitAt", doctorType: "doctorType" };
 
 async function send(method: "PUT" | "PATCH" | "DELETE", url: string, body?: Record<string, unknown>) {
   const response = await fetch(url, {
@@ -95,6 +103,13 @@ export async function saveFascicoloEntry(
   const document = pick("document", DOCUMENT_KEYS);
   const medical = pick("medical", MEDICAL_KEYS);
 
+  if (action.kind === "personal") {
+    // Solo i dati cambiati, senza «conferma»: i 🟡 del codice fiscale si
+    // confermano dalla tessera, con il documento accanto.
+    if (Object.keys(personal).length) await send("PATCH", `${base}/personal-data`, personal);
+    return;
+  }
+
   if (action.kind === "document") {
     if (action.withPersonalData) {
       await send("PATCH", `${base}/personal-data`, { ...personal, confirm: true });
@@ -112,7 +127,9 @@ export async function saveFascicoloEntry(
     if (action.receipt || keys.frontKey) {
       await send("PUT", `${base}/documents/medical_receipt`, { ...(keys.frontKey ? { frontKey: keys.frontKey } : {}), confirm: true });
     }
-    await send("PUT", `${base}/medical-history`, { caseId: action.caseId, verified: true });
+    // L'anamnestico si dà per visto solo quando il certificato c'è (ha il protocollo).
+    const protocol = "protocol" in changes ? changes.protocol : entry.fields.find((f) => f.key === "protocol")?.value;
+    if (protocol) await send("PUT", `${base}/medical-history`, { caseId: action.caseId, verified: true });
     return;
   }
 

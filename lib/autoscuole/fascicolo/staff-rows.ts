@@ -4,6 +4,7 @@ import type { Prisma } from "@prisma/client";
 
 import { prisma } from "@/db/prisma";
 import { romeToday } from "@/lib/autoscuole/document-reading";
+import { citizenshipName } from "@/lib/geo/italian-places";
 import {
   documentFor,
   documentRequirements,
@@ -314,6 +315,7 @@ export function assembleStaffFascicolo(
       awaitingGo: awaitsApproval(member),
     },
     personal: personalDataView(user, today),
+    citizenshipName: citizenshipName(user.citizenship),
     personalConfirmedBySchool: isConfirmedBySchool(user),
     documents,
     medical: currentCase

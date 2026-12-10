@@ -215,6 +215,55 @@ describe("fascicolo per la segreteria (REG-865)", () => {
       expect(bySchool.entries.photo.fields.map((f) => f.text)).toEqual(["Caricata dalla segreteria", "Caricata dalla segreteria"]);
     });
 
+    it("anagrafica e residenza: finestre di soli dati, aperte dalle righe", () => {
+      const view = buildStaffFascicolo(input());
+      expect(view.entries.personal).toMatchObject({ title: "Dati anagrafici", media: { kind: "none" }, action: { kind: "personal" }, uploads: [] });
+      expect(view.entries.personal.fields.map((f) => [f.key, f.kind])).toEqual([
+        ["firstName", "text"],
+        ["lastName", "text"],
+        ["sex", "choice"],
+        ["birthDate", "date"],
+        ["birthPlace", "place"],
+        ["taxCode", "text"],
+        ["citizenship", "country"],
+      ]);
+      expect(view.entries.residence.fields.map((f) => f.key)).toEqual([
+        "residenceMunicipality",
+        "residenceStreetType",
+        "residenceStreet",
+        "residenceNumber",
+        "residencePostalCode",
+      ]);
+      const rowEntry = (id: string) => view.sections.data.find((r) => r.id === id)?.entry;
+      expect([rowEntry("name"), rowEntry("taxCode"), rowEntry("birth"), rowEntry("residence")]).toEqual([
+        "personal",
+        "personal",
+        "personal",
+        "residence",
+      ]);
+      // Niente da «rifare» sui dati: si correggono e basta.
+      expect(view.entries.personal.redoOptions).toEqual([]);
+    });
+
+    it("certificato che manca: la voce si apre, con il medico da scegliere e la ricevuta da caricare", () => {
+      const base = input();
+      const view = buildStaffFascicolo({
+        ...base,
+        medical: { ...base.medical!, protocol: null, visitAt: null, doctorType: null, expiresAt: null, historyVerifiedAt: null, historyVerifiedBy: null },
+        documents: [...base.documents.filter((d) => d.requirement.key !== "medical_receipt"), doc("medical_receipt", "medical_receipt", "missing")],
+      });
+      expect(view.entries.medical).toMatchObject({ review: "none", action: { kind: "medical", receipt: false }, redoOptions: [] });
+      expect(view.entries.medical.fields.find((f) => f.key === "doctorType")).toMatchObject({
+        kind: "choice",
+        value: null,
+        options: [
+          { value: "monocratic", label: "Medico" },
+          { value: "commission", label: "Commissione medica" },
+        ],
+      });
+      expect(view.entries.medical.uploads).toEqual([{ slot: "front", label: "Ricevuta", cta: "Carica la ricevuta", url: null }]);
+    });
+
     it("tutto a posto solo senza voci da confermare, mancanti o rimandate", () => {
       expect(buildStaffFascicolo(input()).ready).toBe(true);
       expect(
@@ -239,7 +288,7 @@ describe("fascicolo per la segreteria (REG-865)", () => {
       const base = input({ medical: null, contract: { signedAt: null, docs: [] } });
       const view = buildStaffFascicolo({ ...base, student: { ...base.student, phase: "AWAITING" } });
       expect(view.lead).toMatchObject({ kind: "go", complete: false, title: "Luca aspetta il tuo via" });
-      expect(view.lead.text).toBe("Certificato medico, contratto e privacy: tocca a Luca. Il via si dà a fascicolo completo.");
+      expect(view.lead.text).toBe("Mancano: certificato medico, contratto e privacy. Il via si dà a fascicolo completo.");
       expect(view.ready).toBe(false);
     });
 

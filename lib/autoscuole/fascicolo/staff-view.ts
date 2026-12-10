@@ -27,8 +27,20 @@ export type FascicoloFieldTarget = "personal" | "document" | "medical";
 export type FascicoloField = {
   key: string;
   label: string;
-  /** `static` = si legge e basta (nessun campo che poi il server rifiuterebbe). */
-  kind: "text" | "date" | "place" | "static";
+  /**
+   * `static` = si legge e basta (nessun campo che poi il server rifiuterebbe);
+   * `place` = comune dall'elenco ufficiale; `country` = stato, per la
+   * cittadinanza; `choice` = una tra poche opzioni (segmentato).
+   */
+  kind: "text" | "date" | "place" | "country" | "choice" | "static";
+  /** Per `choice`: le opzioni. */
+  options?: Array<{ value: string; label: string }>;
+  /** Per `place`: comune di nascita (anche soppressi) o di residenza (solo di oggi). */
+  placeUse?: "nascita" | "residenza";
+  /** Testo d'esempio nel campo vuoto. */
+  placeholder?: string;
+  /** Quante colonne occupa su 6 (default 6: tutta la riga). */
+  cols?: 2 | 3 | 4 | 6;
   /** Il testo per chi legge. */
   text: string;
   /** Il valore da scrivere: testo, data `YYYY-MM-DD`, codice catastale del comune. */
@@ -61,6 +73,8 @@ export type FascicoloUpload = {
 
 /** Cosa scrive «Conferma». */
 export type FascicoloEntryAction =
+  /** Solo i dati dell'anagrafica o della residenza, scritti dalla segreteria (REG-965). */
+  | { kind: "personal" }
   | { kind: "document"; requirement: string; withPersonalData: boolean }
   | { kind: "medical"; caseId: string; receipt: boolean }
   | { kind: "photo" }
@@ -140,6 +154,8 @@ export type StaffFascicoloInput = {
   /** `awaitingGo`: aspetta l'approvazione (cancello chiuso, o «In attesa» mai passato dal cancello). */
   student: { id: string; name: string; firstName: string | null; phase: string | null; awaitingGo?: boolean };
   personal: PersonalDataView;
+  /** Il nome dello stato di cittadinanza («Italia», «Albania»), se si conosce. */
+  citizenshipName?: string | null;
   /** I dati anagrafici li ha confermati la segreteria (non l'allievo da sé). */
   personalConfirmedBySchool: boolean;
   documents: StudentDocumentItem[];
@@ -182,7 +198,7 @@ const IDENTITY_TYPE_LABELS: Record<string, string> = {
   driving_license: "Patente",
 };
 
-const DOCTOR_LABELS = { monocratic: "Medico", commission: "Commissione medica locale" } as const;
+const DOCTOR_LABELS = { monocratic: "Medico", commission: "Commissione medica" } as const;
 
 const LOW_CONFIDENCE_HINT = "Letto con poca sicurezza: controlla e conferma.";
 
@@ -260,13 +276,125 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
   const entries: Record<string, FascicoloEntry> = {};
   let reviews: string[] = [];
 
-  /* --- tessera sanitaria: è lì che si controllano nascita e codice fiscale */
   const health = docOf("health_card");
   const birthPlaceText = f.birthMunicipality
     ? `${f.birthMunicipality.name ?? f.birthMunicipality.code}${f.birthMunicipality.province ? ` (${f.birthMunicipality.province})` : ""}`
     : f.birthCountry
       ? [f.birthForeignPlace, f.birthCountry.name ?? f.birthCountry.code].filter(Boolean).join(", ")
       : "";
+
+  /* --- anagrafica e residenza: le compila anche la segreteria (REG-965) */
+  const residenceMunicipalityText = f.residence.municipality
+    ? `${f.residence.municipality.name ?? f.residence.municipality.code}${f.residence.municipality.province ? ` (${f.residence.municipality.province})` : ""}`
+    : "";
+  const dataEntry = (key: string, title: string, fields: FascicoloField[]): FascicoloEntry => ({
+    key,
+    title,
+    media: { kind: "none" },
+    fields,
+    note: null,
+    review: "none",
+    doneLine: null,
+    action: { kind: "personal" },
+    redoOptions: [],
+    redo: [],
+    uploads: [],
+  });
+  entries.personal = dataEntry("personal", "Dati anagrafici", [
+    { key: "firstName", label: "Nome", kind: "text", text: f.firstName ?? "", value: f.firstName, target: "personal", cols: 3 },
+    { key: "lastName", label: "Cognome", kind: "text", text: f.lastName ?? "", value: f.lastName, target: "personal", cols: 3 },
+    {
+      key: "sex",
+      label: "Sesso",
+      kind: "choice",
+      text: f.sex ?? "",
+      value: f.sex,
+      target: "personal",
+      options: [
+        { value: "F", label: "Femmina" },
+        { value: "M", label: "Maschio" },
+      ],
+    },
+    {
+      key: "birthDate",
+      label: "Data di nascita",
+      kind: "date",
+      text: f.birthDate ? shortDate(f.birthDate) : "",
+      value: f.birthDate,
+      target: "personal",
+      cols: 3,
+    },
+    {
+      key: "birthPlace",
+      label: "Luogo di nascita",
+      // Nati all'estero: stato e località li corregge l'allievo dall'app.
+      kind: f.birthCountry ? "static" : "place",
+      text: birthPlaceText,
+      value: f.birthMunicipality?.code ?? null,
+      target: "personal",
+      placeUse: "nascita",
+      cols: 3,
+    },
+    { key: "taxCode", label: "Codice fiscale", kind: "text", text: f.taxCode ?? "", value: f.taxCode, target: "personal" },
+    {
+      key: "citizenship",
+      label: "Cittadinanza",
+      kind: "country",
+      text: f.citizenship ? (input.citizenshipName ?? f.citizenship) : "",
+      value: f.citizenship,
+      target: "personal",
+    },
+  ]);
+  entries.residence = dataEntry("residence", "Residenza", [
+    {
+      key: "residenceMunicipality",
+      label: "Comune",
+      kind: "place",
+      text: residenceMunicipalityText,
+      value: f.residence.municipality?.code ?? null,
+      target: "personal",
+      placeUse: "residenza",
+    },
+    {
+      key: "residenceStreetType",
+      label: "Tipo",
+      kind: "text",
+      text: f.residence.streetType ?? "",
+      value: f.residence.streetType,
+      target: "personal",
+      placeholder: "Via, piazza…",
+      cols: 2,
+    },
+    {
+      key: "residenceStreet",
+      label: "Indirizzo",
+      kind: "text",
+      text: f.residence.street ?? "",
+      value: f.residence.street,
+      target: "personal",
+      cols: 4,
+    },
+    {
+      key: "residenceNumber",
+      label: "Civico",
+      kind: "text",
+      text: f.residence.number ?? "",
+      value: f.residence.number,
+      target: "personal",
+      cols: 3,
+    },
+    {
+      key: "residencePostalCode",
+      label: "CAP",
+      kind: "text",
+      text: f.residence.postalCode ?? "",
+      value: f.residence.postalCode,
+      target: "personal",
+      cols: 3,
+    },
+  ]);
+
+  /* --- tessera sanitaria: è lì che si controllano nascita e codice fiscale */
   if (health) {
     const attentionKey =
       dataIssues.map((i) => FIELD_OF_CODE[i.code]).find(Boolean) ??
@@ -387,7 +515,8 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
   const medicalDone = Boolean(medical?.protocol);
   const medicalExpired = Boolean(medical?.expiresAt && medical.expiresAt < today);
   const medicalNeeds = medicalDone && !medicalExpired && !medical?.historyVerifiedAt;
-  if (medical && (medicalDone || receipt?.document)) {
+  // Anche quando manca: la segreteria lo scrive da qui (REG-965).
+  if (medical) {
     entries.medical = {
       key: "medical",
       title: "Certificato medico",
@@ -402,9 +531,18 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
           value: medical.visitAt,
           target: "medical",
         },
-        ...(medical.doctorType
-          ? [{ key: "doctorType", label: "Visitato da", kind: "static" as const, text: DOCTOR_LABELS[medical.doctorType], value: null }]
-          : []),
+        {
+          key: "doctorType",
+          label: "Visitato da",
+          kind: "choice" as const,
+          text: medical.doctorType ?? "",
+          value: medical.doctorType,
+          target: "medical" as const,
+          options: [
+            { value: "monocratic", label: DOCTOR_LABELS.monocratic },
+            { value: "commission", label: DOCTOR_LABELS.commission },
+          ],
+        },
         ...(medical.expiresAt
           ? [{ key: "medicalExpiresAt", label: "Vale fino al", kind: "static" as const, text: italianDate(medical.expiresAt), value: null }]
           : []),
@@ -421,7 +559,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
       doneLine: medical.historyVerifiedAt
         ? `Verificato${medical.historyVerifiedBy ? ` da ${medical.historyVerifiedBy}` : ""} il ${dayLabel(medical.historyVerifiedAt, today)}`
         : null,
-      action: medicalDone && !medicalExpired ? { kind: "medical", caseId: medical.caseId, receipt: Boolean(receipt?.document) } : null,
+      action: { kind: "medical", caseId: medical.caseId, receipt: Boolean(receipt?.document) },
       redoOptions: [],
       redo: [],
       uploads: receipt
@@ -538,7 +676,10 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
   const redos = input.redos ?? [];
   const targetsOf = (key: string): string[] =>
     key === "medical"
-      ? ["medical_certificate"]
+      ? // Ciò che non è ancora stato scritto non si può «rifare».
+        medicalDone
+        ? ["medical_certificate"]
+        : []
       : key === "photo"
         ? [...(photo.present ? ["photo"] : []), ...(signature.present ? ["signature"] : [])]
         : key === "guardian" || key === "contract"
@@ -623,8 +764,8 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
   const born = f.sex === "F" ? "Nata" : f.sex === "M" ? "Nato" : "Nascita";
 
   const data: FascicoloRow[] = [
-    row("name", "Nome e cognome", null, fullName ? { value: fullName, strong: false } : missingValue()),
-    row("taxCode", "Codice fiscale", null, f.taxCode ? { value: f.taxCode, strong: false } : missingValue()),
+    row("name", "Nome e cognome", null, fullName ? { value: fullName, strong: false } : missingValue(), null, "personal"),
+    row("taxCode", "Codice fiscale", null, f.taxCode ? { value: f.taxCode, strong: false } : missingValue(), null, "personal"),
     row(
       "birth",
       f.birthDate ? (born === "Nascita" ? `Nascita, ${italianDate(f.birthDate)}` : `${born} il ${italianDate(f.birthDate)}`) : "Data e luogo di nascita",
@@ -636,8 +777,10 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
           : input.personalConfirmedBySchool || health?.status === "ok"
             ? { value: "Confermato", strong: false }
             : noValue,
+      null,
+      "personal",
     ),
-    row("residence", "Residenza", null, residenceText ? { value: residenceText, strong: false } : missingValue()),
+    row("residence", "Residenza", null, residenceText ? { value: residenceText, strong: false } : missingValue(), null, "residence"),
   ];
 
   const documentRow = (item: StudentDocumentItem, key: string, label: string, description: string | null): FascicoloRow =>
@@ -749,7 +892,10 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
     // Prima ciò che è stato rimandato, con il motivo; poi ciò che manca.
     if (sentBack.length) parts.push(`Chiesto il ${sentBack[0].requestedOn}. ${sentBack.map((r) => r.message).join(" ")}`);
     // Virgole e basta: alcune voci hanno già una «e» nel nome («Contratto e privacy»).
-    if (toDo.length) parts.push(`${sentBack.length ? "Manca anche: " : ""}${(sentBack.length ? lowerFirst : upperFirst)(toDo.map((i) => lowerFirst(i.title)).join(", "))}${sentBack.length ? "." : `: tocca a ${firstName}.`}`);
+    if (toDo.length) {
+      const head = sentBack.length ? "Manca anche" : toDo.length === 1 ? "Manca" : "Mancano";
+      parts.push(`${head}: ${toDo.map((i) => lowerFirst(i.title)).join(", ")}.`);
+    }
     if (waiting.some((i) => i.key === "guardian")) {
       parts.push(`Firma del genitore: aspettiamo ${guardian?.firstName || "il genitore"}.`);
     }
