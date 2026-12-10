@@ -21,6 +21,10 @@ jest.mock("@/lib/company-context", () => ({
   NO_COMPANY_FOUND: "NO_COMPANY_FOUND",
 }));
 jest.mock("@/lib/maintenance", () => ({ COMPANY_MAINTENANCE: "COMPANY_MAINTENANCE" }));
+// REG-866: la route legge il cancello dell'allievo accanto al fascicolo.
+jest.mock("@/db/prisma", () => ({
+  prisma: { companyMember: { findFirst: () => Promise.resolve({ dossierGate: "pending_review", dossierApprovedAt: null }) } },
+}));
 jest.mock("@/lib/autoscuole/student-checks/load-app-dossier", () => ({
   loadAppDossier: () => mockFindUnique(),
 }));
@@ -77,5 +81,5 @@ it("allievo con modulo acceso risponde 200 col fascicolo", async () => {
   mockFindUnique.mockResolvedValue({ enabled: true, done: 0, total: 7, complete: false, items: [] });
   const res = await call();
   expect(res.status).toBe(200);
-  expect(res.body).toMatchObject({ success: true, data: { enabled: true } });
+  expect(res.body).toMatchObject({ success: true, data: { enabled: true, gate: "pending_review", approvedAt: null } });
 });

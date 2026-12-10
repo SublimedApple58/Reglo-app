@@ -4,6 +4,8 @@ import { z } from "zod";
 
 import { prisma } from "@/db/prisma";
 import { updateStudentPhase } from "@/lib/actions/autoscuole.actions";
+import { approvalPhaseFromSettings, approveDossier, awaitsApproval } from "@/lib/autoscuole/fascicolo/gate";
+import { PUSH_ONLY, notifyAutoscuolaUser } from "@/lib/autoscuole/notify";
 import { isOwner } from "@/lib/autoscuole/roles";
 import { GESTIONALE_NOT_ACTIVE, requireGestionaleAccess } from "@/lib/service-access";
 import { formatError } from "@/lib/utils";
@@ -96,43 +98,67 @@ export async function reviewGuardianSignature(studentId: string) {
   }
 }
 
-const giveGoSchema = z.object({
+const approveSchema = z.object({
   studentIds: z.array(z.string().uuid()).min(1).max(200),
-  phase: z.enum(["TEORIA", "PRATICA"]),
+  /** Serve solo se l'impostazione dell'autoscuola è «In attesa»: lì sceglie la segreteria. */
+  phase: z.enum(["TEORIA", "PRATICA", "AWAITING"]).optional(),
 });
 
 /**
- * REG-866 — «Dai il via» a più allievi insieme. È il cambio fase di sempre
- * (`updateStudentPhase`: stessi controlli, stessa notifica all'allievo, stessa
- * data di iscrizione sulla pratica), un allievo alla volta. In Teoria usa una
- * licenza quiz a testa: chi resta senza licenza non passa e torna nell'elenco
- * di chi non è partito, con il motivo.
+ * REG-866 — «Dai il via»: approva il fascicolo e mette l'allievo nella sua
+ * fase, in un gesto, anche per più allievi insieme.
+ *
+ * La fase la decide l'impostazione «Chi si registra dall'app parte da»: Teoria
+ * o Foglio rosa → ci passano da soli; «In attesa» → vale quella scelta qui
+ * (`phase`), compreso lasciarli In attesa: approvati entrano comunque nell'app.
+ * Il passaggio di fase è quello di sempre (`updateStudentPhase`: stessi
+ * controlli, stessa notifica, una licenza quiz a testa per la Teoria). Chi non
+ * passa (es. licenze finite) resta com'era e torna nell'elenco con il motivo.
  */
-export async function giveStudentsGo(input: z.infer<typeof giveGoSchema>) {
+export async function approveStudentsDossier(input: z.infer<typeof approveSchema>) {
   try {
     const context = await schoolContext();
-    const payload = giveGoSchema.parse(input);
-    const awaiting = await prisma.companyMember.findMany({
-      where: {
-        companyId: context.membership.companyId,
-        userId: { in: payload.studentIds },
-        autoscuolaRole: "STUDENT",
-        studentPhase: "AWAITING",
-      },
-      select: { userId: true },
+    const payload = approveSchema.parse(input);
+    const companyId = context.membership.companyId;
+    const service = await prisma.companyService.findFirst({
+      where: { companyId, serviceKey: "AUTOSCUOLE" },
+      select: { limits: true },
+    });
+    const target = approvalPhaseFromSettings(service?.limits as Record<string, unknown> | null) ?? payload.phase;
+    if (!target) return { success: false as const, message: "Scegli da dove partono." };
+
+    const members = await prisma.companyMember.findMany({
+      where: { companyId, userId: { in: payload.studentIds }, autoscuolaRole: "STUDENT" },
+      select: { userId: true, studentPhase: true, dossierGate: true },
     });
     const done: string[] = [];
     const failed: Array<{ studentId: string; message: string }> = [];
-    for (const { userId } of awaiting) {
+    for (const member of members.filter(awaitsApproval)) {
+      if (target === "AWAITING" || member.studentPhase === target) {
+        // Approvato senza cambiare fase: entra nell'app, la fase si sceglie dopo.
+        await approveDossier(prisma, { companyId, studentId: member.userId, actorUserId: context.membership.userId });
+        await notifyAutoscuolaUser({
+          companyId,
+          kind: "fascicolo_approved",
+          audience: "student",
+          recipient: { userId: member.userId },
+          supports: PUSH_ONLY,
+          channels: PUSH_ONLY,
+          title: "Fascicolo approvato",
+          body: "L'autoscuola ha approvato il tuo fascicolo: puoi entrare nell'app.",
+        });
+        done.push(member.userId);
+        continue;
+      }
       const result = await updateStudentPhase({
-        studentId: userId,
-        phase: payload.phase,
-        ...(payload.phase === "TEORIA" ? { grantSeat: true } : {}),
+        studentId: member.userId,
+        phase: target,
+        ...(target === "TEORIA" ? { grantSeat: true } : {}),
       });
-      if (result.success) done.push(userId);
-      else failed.push({ studentId: userId, message: result.message ?? "Non siamo riusciti a dare il via." });
+      if (result.success) done.push(member.userId);
+      else failed.push({ studentId: member.userId, message: result.message ?? "Non siamo riusciti a dare il via." });
     }
-    return { success: true as const, data: { done, failed } };
+    return { success: true as const, data: { done, failed, phase: target } };
   } catch (error) {
     return failure(error);
   }

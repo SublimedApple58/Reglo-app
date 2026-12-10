@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { ACTIVE_COMPANY_REQUIRED, NO_COMPANY_FOUND } from "@/lib/company-context";
 import { COMPANY_MAINTENANCE } from "@/lib/maintenance";
+import { prisma } from "@/db/prisma";
+import { dossierGateOf } from "@/lib/autoscuole/fascicolo/gate";
 import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
 import { loadAppDossier } from "@/lib/autoscuole/student-checks/load-app-dossier";
 import { requireServiceAccess } from "@/lib/service-access";
@@ -46,11 +48,24 @@ export async function GET() {
       return NextResponse.json({ success: true, data: { enabled: false } });
     }
 
-    const data = await loadAppDossier({
-      companyId: membership.companyId,
-      studentId: membership.userId,
-      licenseCategory: membership.licenseCategory ?? null,
-    });
+    const [dossier, member] = await Promise.all([
+      loadAppDossier({
+        companyId: membership.companyId,
+        studentId: membership.userId,
+        licenseCategory: membership.licenseCategory ?? null,
+      }),
+      prisma.companyMember.findFirst({
+        where: { companyId: membership.companyId, userId: membership.userId },
+        select: { dossierGate: true, dossierApprovedAt: true },
+      }),
+    ]);
+    // REG-866: `pending_review` = la segreteria non ha ancora approvato il
+    // fascicolo, l'app non fa entrare nella home. Separato dalla fase.
+    const data = {
+      ...dossier,
+      gate: dossierGateOf(member),
+      approvedAt: member?.dossierApprovedAt?.toISOString() ?? null,
+    };
 
     return NextResponse.json({ success: true, data });
   } catch (error) {

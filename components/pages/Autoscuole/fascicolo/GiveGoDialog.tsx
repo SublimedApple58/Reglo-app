@@ -6,48 +6,62 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { DragSegmented } from "@/components/ui/drag-segmented";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { giveStudentsGo } from "@/lib/actions/autoscuole-fascicolo.actions";
+import { approveStudentsDossier } from "@/lib/actions/autoscuole-fascicolo.actions";
 import { joinList } from "@/lib/autoscuole/fascicolo/staff-view";
 import type { TodoPerson } from "@/lib/autoscuole/fascicolo/todo";
 
 import { fascicoloButtonClass } from "./fascicolo-ui";
 
-type GoPhase = "TEORIA" | "PRATICA";
+type GoPhase = "TEORIA" | "PRATICA" | "AWAITING";
+
+const PHASE_LABELS: Record<GoPhase, string> = { TEORIA: "Teoria", PRATICA: "Foglio rosa", AWAITING: "In attesa" };
 
 /**
- * REG-866 — «Dai il via» a più allievi insieme, da «Da fare oggi». È il cambio
- * fase di sempre fatto in blocco: l'allievo esce da «In attesa», riceve la
- * notifica e la pratica prende la data di iscrizione.
+ * REG-866 — «Dai il via»: approvare il fascicolo e dare il via sono un gesto
+ * solo, per un allievo o per più insieme. Da quel momento l'allievo entra
+ * nell'app (prima resta su «In attesa di conferma»).
  *
- * Con la teoria attiva si sceglie da dove partono. La Teoria usa una licenza
- * quiz a testa: se non bastano il bottone resta spento e lo dice, invece di
- * far partire solo qualcuno.
+ * La fase la decide l'impostazione «Chi si registra dall'app parte da»: se è
+ * Teoria o Foglio rosa (`forcedPhase`) ci passano da soli e qui non si sceglie
+ * niente; se è «In attesa» si sceglie qui, compreso lasciarli In attesa. La
+ * Teoria usa una licenza quiz a testa: se non bastano il bottone resta spento
+ * e lo dice, invece di far partire solo qualcuno.
  */
 export function GiveGoDialog({
   students,
   open,
   onOpenChange,
   phasesEnabled,
+  forcedPhase,
   quizSeatsAvailable,
   onDone,
 }: {
   students: TodoPerson[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  phasesEnabled: GoPhase[];
+  phasesEnabled: Array<"TEORIA" | "PRATICA">;
+  /** La fase dell'impostazione dell'autoscuola; `null` = «In attesa», si sceglie qui. */
+  forcedPhase: "TEORIA" | "PRATICA" | null;
   quizSeatsAvailable: number;
   /** Dopo il via: chi sta sopra rilegge elenco e conteggi. */
   onDone: (doneIds: string[]) => void;
 }) {
   const toast = useFeedbackToast();
-  const theory = phasesEnabled.includes("TEORIA");
-  const practice = phasesEnabled.includes("PRATICA") || !theory;
-  const [phase, setPhase] = React.useState<GoPhase>(theory ? "TEORIA" : "PRATICA");
+  const choices = React.useMemo<GoPhase[]>(
+    () => [
+      ...(phasesEnabled.includes("TEORIA") ? (["TEORIA"] as const) : []),
+      ...(phasesEnabled.includes("PRATICA") ? (["PRATICA"] as const) : []),
+      "AWAITING",
+    ],
+    [phasesEnabled],
+  );
+  const initial: GoPhase = forcedPhase ?? choices[0];
+  const [phase, setPhase] = React.useState<GoPhase>(initial);
   const [saving, setSaving] = React.useState(false);
 
   React.useEffect(() => {
-    if (open) setPhase(theory ? "TEORIA" : "PRATICA");
-  }, [open, theory]);
+    if (open) setPhase(initial);
+  }, [open, initial]);
 
   const count = students.length;
   const seatsShort = phase === "TEORIA" && quizSeatsAvailable < count;
@@ -57,7 +71,7 @@ export function GiveGoDialog({
   const handleConfirm = async () => {
     if (saving || seatsShort) return;
     setSaving(true);
-    const result = await giveStudentsGo({ studentIds: students.map((s) => s.studentId), phase });
+    const result = await approveStudentsDossier({ studentIds: students.map((s) => s.studentId), phase });
     setSaving(false);
     if (!result.success) {
       toast.error({ description: result.message });
@@ -72,7 +86,10 @@ export function GiveGoDialog({
     } else {
       toast.success({
         title: done.length === 1 ? "Via dato" : `Via dato a ${done.length} allievi`,
-        description: phase === "TEORIA" ? "Sono in Teoria." : "Sono in Pratica.",
+        description:
+          result.data.phase === "AWAITING"
+            ? "Fascicolo approvato: ora entra nell'app."
+            : `Fascicolo approvato, fase: ${PHASE_LABELS[result.data.phase]}.`,
       });
     }
     onDone(done);
@@ -92,28 +109,35 @@ export function GiveGoDialog({
         </DialogTitle>
         <p className="mt-2 text-[14px] font-medium leading-[1.45] text-[#6a6a6a]">
           {count === 1
-            ? "Esce da «In attesa» e parte con il suo percorso."
-            : `${others > 0 ? `${names} e altri ${others}` : names} escono da «In attesa» e partono con il loro percorso.`}
+            ? "Approvi il fascicolo: da adesso entra nell'app."
+            : `Approvi il fascicolo di ${others > 0 ? `${names} e altri ${others}` : names}: da adesso entrano nell'app.`}
         </p>
 
-        {theory && practice ? (
+        {forcedPhase ? (
+          <p className="ml-0.5 mt-[18px] text-[14px] font-medium text-[#222222]" data-testid="give-go-forced">
+            {count === 1 ? "Parte" : "Partono"} da {PHASE_LABELS[forcedPhase]}, come scelto nelle impostazioni.
+          </p>
+        ) : (
           <div className="mt-[22px]">
-            <p className="mb-[7px] ml-0.5 text-[14px] font-medium text-[#222222]">Da dove {count === 1 ? "parte" : "partono"}</p>
+            <p className="mb-[7px] ml-0.5 text-[14px] font-medium text-[#222222]">In che fase {count === 1 ? "lo metti" : "li metti"}</p>
             <DragSegmented<GoPhase>
               value={phase}
               onChange={setPhase}
-              options={[
-                { value: "TEORIA", label: "Teoria" },
-                { value: "PRATICA", label: "Pratica" },
-              ]}
+              options={choices.map((value) => ({ value, label: PHASE_LABELS[value] }))}
             />
           </div>
+        )}
+
+        {phase === "AWAITING" ? (
+          <p className="ml-0.5 mt-3 text-[13px] font-medium leading-[1.45] text-[#6a6a6a]">
+            {count === 1 ? "Entra" : "Entrano"} nell&apos;app e {count === 1 ? "resta" : "restano"} «In attesa»: la fase la scegli dopo.
+          </p>
         ) : null}
 
         {phase === "TEORIA" ? (
           <p className="ml-0.5 mt-3 text-[13px] font-medium leading-[1.45] text-[#6a6a6a]" data-testid="give-go-seats">
             {seatsShort
-              ? `Servono ${count} licenze quiz e ne hai ${Math.max(0, quizSeatsAvailable)}. Falli partire dalla Pratica oppure aggiungi licenze.`
+              ? `Servono ${count} licenze quiz e ne hai ${Math.max(0, quizSeatsAvailable)}. Aggiungi licenze, oppure scegli un'altra fase.`
               : count === 1
                 ? "Usa una licenza quiz."
                 : `Usano ${count} licenze quiz: ne hai ${quizSeatsAvailable}.`}

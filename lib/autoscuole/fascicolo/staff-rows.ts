@@ -23,6 +23,7 @@ import {
 } from "@/lib/autoscuole/student-checks/load-app-dossier";
 import { getServiceLimits, normalizeCompanyServices } from "@/lib/services";
 
+import { awaitsApproval } from "./gate";
 import { activeRedos, type RedoRow } from "./redo";
 import { redoContentOf } from "./redo-content";
 import { buildStaffFascicolo, type StaffFascicolo } from "./staff-view";
@@ -62,7 +63,7 @@ type DocumentRow = Prisma.AutoscuolaDocumentGetPayload<{ select: typeof document
 
 export type FascicoloStudentRows = {
   user: Prisma.UserGetPayload<{ select: typeof staffUserSelect }>;
-  member: { studentPhase: string; licenseCategory: string | null };
+  member: { studentPhase: string; licenseCategory: string | null; dossierGate: string | null };
   /** Categoria del percorso aperto: decide i documenti richiesti. */
   pathCategory: string | null;
   currentCase: Prisma.AutoscuolaCaseGetPayload<{ select: typeof caseSelect }> | null;
@@ -108,7 +109,7 @@ export async function fetchFascicoloRows(company: FascicoloCompany, studentIds?:
       autoscuolaRole: "STUDENT",
       ...(studentIds ? { userId: { in: studentIds } } : { studentPhase: { in: [...OPEN_PHASES] } }),
     },
-    select: { userId: true, studentPhase: true, licenseCategory: true },
+    select: { userId: true, studentPhase: true, licenseCategory: true, dossierGate: true },
   });
   const ids = members.map((m) => m.userId);
   const settings = documentSettings(
@@ -189,7 +190,7 @@ export async function fetchFascicoloRows(company: FascicoloCompany, studentIds?:
     const own = casesOf.get(member.userId) ?? [];
     students.set(member.userId, {
       user,
-      member: { studentPhase: member.studentPhase, licenseCategory: member.licenseCategory },
+      member: { studentPhase: member.studentPhase, licenseCategory: member.licenseCategory, dossierGate: member.dossierGate },
       pathCategory: pathsOf.get(member.userId)?.[0]?.licenseCategory ?? null,
       currentCase: own.find((c) => c.licensePath?.status === "active") ?? own[0] ?? null,
       documents: documentsOf.get(member.userId) ?? [],
@@ -297,7 +298,13 @@ export function assembleStaffFascicolo(
     [user.firstName, user.lastName].filter(Boolean).join(" ") || (user.name !== "NO_NAME" ? user.name : "Allievo");
 
   return buildStaffFascicolo({
-    student: { id: studentId, name: displayName, firstName: user.firstName, phase: member.studentPhase },
+    student: {
+      id: studentId,
+      name: displayName,
+      firstName: user.firstName,
+      phase: member.studentPhase,
+      awaitingGo: awaitsApproval(member),
+    },
     personal: personalDataView(user, today),
     personalConfirmedBySchool: isConfirmedBySchool(user),
     documents,

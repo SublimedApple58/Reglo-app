@@ -16,6 +16,7 @@ import { decideSignupPhase } from "@/lib/autoscuole/signup-start-phase";
 import { signupLicenseChoice } from "@/lib/autoscuole/signup-flow";
 import { ensureActivePath, updateOpenPath } from "@/lib/autoscuole/license-path-writes";
 import { isGestionaleEnabledInLimits } from "@/lib/autoscuole/gestionale";
+import { DOSSIER_GATE_PENDING } from "@/lib/autoscuole/fascicolo/gate";
 import {
   resolveStudentAvailabilityInput,
   saveStudentAvailability,
@@ -112,7 +113,13 @@ export async function POST(request: Request) {
         },
       });
       // REG-815: la fase di partenza la sceglie l'autoscuola (In attesa / Teoria / Foglio rosa).
-      const decision = decideSignupPhase(limits, seatsConsumed);
+      // REG-866: con il modulo Gestionale acceso chi si registra aspetta
+      // sempre l'approvazione del fascicolo, qualunque sia l'impostazione: la
+      // fase scelta dall'autoscuola si applica all'approvazione, non qui.
+      const gated = isGestionaleEnabledInLimits(limits);
+      const decision = gated
+        ? { studentPhase: "AWAITING" as const, grantSeat: false }
+        : decideSignupPhase(limits, seatsConsumed);
 
       // REG-424 — license path mode. "fixed_default": the school assigns the
       // license centrally, so seed the company default now (the mobile REG-410
@@ -163,6 +170,7 @@ export async function POST(request: Request) {
           ...(signupLocationId ? { defaultLocationId: signupLocationId } : {}),
           studentPhase: decision.studentPhase,
           quizSeatGrantedAt: decision.grantSeat ? new Date() : null,
+          ...(gated ? { dossierGate: DOSSIER_GATE_PENDING } : {}),
           // We classify the phase explicitly here (auto-assigned by the
           // system following titolare-configured rules), so the "Conferma
           // fase" badge in the titolare dashboard does NOT trigger.

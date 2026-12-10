@@ -113,7 +113,8 @@ export type StaffFascicolo = {
 };
 
 export type StaffFascicoloInput = {
-  student: { id: string; name: string; firstName: string | null; phase: string | null };
+  /** `awaitingGo`: aspetta l'approvazione (cancello chiuso, o «In attesa» mai passato dal cancello). */
+  student: { id: string; name: string; firstName: string | null; phase: string | null; awaitingGo?: boolean };
   personal: PersonalDataView;
   /** I dati anagrafici li ha confermati la segreteria (non l'allievo da sé). */
   personalConfirmedBySchool: boolean;
@@ -702,7 +703,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
     }
     return parts.join(" ");
   })();
-  const awaitingGo = input.student.phase === "AWAITING";
+  const awaitingGo = input.student.awaitingGo ?? input.student.phase === "AWAITING";
 
   let lead: FascicoloLead;
   if (reviews.length) {

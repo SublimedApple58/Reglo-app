@@ -1220,6 +1220,9 @@ export function AutoscuoleStudentsPage({
   const [todo, setTodo] = React.useState<FascicoloTodo | null>(null);
   const [todoError, setTodoError] = React.useState<string | null>(null);
   const [giveGoStudents, setGiveGoStudents] = React.useState<TodoPerson[] | null>(null);
+  // Dopo un via la scheda «Fascicolo» si rilegge anche se la fase non cambia
+  // (approvato e lasciato «In attesa»).
+  const [fascicoloTick, setFascicoloTick] = React.useState(0);
   // Una GET (non un'azione del server, che resterebbe in fila dietro alle
   // altre della pagina). Una lettura già partita non si scarta e non si
   // raddoppia: se nel frattempo qualcosa è cambiato (`again`), al suo ritorno
@@ -4941,8 +4944,18 @@ export function AutoscuoleStudentsPage({
             if (!next) setGiveGoStudents(null);
           }}
           phasesEnabled={quizCtx?.phasesEnabled ?? ["PRATICA"]}
+          // Stessa regola del server (`approvalPhaseFromSettings`): senza
+          // Teoria si parte dal Foglio rosa; con «In attesa» si sceglie.
+          forcedPhase={
+            !quizCtx || !quizCtx.phasesEnabled.includes("TEORIA")
+              ? "PRATICA"
+              : quizCtx.signupStartPhase === "AWAITING"
+                ? null
+                : quizCtx.signupStartPhase
+          }
           quizSeatsAvailable={quizCtx?.available ?? 0}
           onDone={(doneIds) => {
+            setFascicoloTick((tick) => tick + 1);
             void loadTodo();
             void load();
             void refreshQuizCtx();
@@ -5062,7 +5075,7 @@ export function AutoscuoleStudentsPage({
               {drawerTab === "fascicolo" && gestionaleEnabled && (
                 <StudentFascicoloTab
                   studentId={register.student.id}
-                  reloadKey={register.studentPhase}
+                  reloadKey={`${register.studentPhase}:${fascicoloTick}`}
                   onGiveGo={() =>
                     setGiveGoStudents([
                       {

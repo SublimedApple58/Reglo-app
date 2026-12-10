@@ -128,6 +128,7 @@ import {
   pickCurrentCase,
 } from "@/lib/autoscuole/cases";
 import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
+import { DOSSIER_GATE_PENDING, approveDossier } from "@/lib/autoscuole/fascicolo/gate";
 import {
   licensesObtainedBeforeCurrent,
   openPath,
@@ -9735,7 +9736,7 @@ export async function updateStudentPhase(
         userId: payload.studentId,
         autoscuolaRole: "STUDENT",
       },
-      select: { studentPhase: true, quizSeatGrantedAt: true },
+      select: { studentPhase: true, quizSeatGrantedAt: true, dossierGate: true },
     });
     if (!studentMember) {
       return { success: false, message: "Allievo non valido per questa company." };
@@ -9864,23 +9865,21 @@ export async function updateStudentPhase(
       },
     });
 
-    // REG-866 — «Dai il via»: uscendo da «In attesa» verso Teoria o Pratica la
-    // pratica prende la data di iscrizione al registro (`enrolledAt`), una
-    // volta sola. Solo a modulo «Gestionale» acceso: a modulo spento il cambio
-    // fase resta identico a prima.
+    // REG-866 — approvare il fascicolo e dare il via sono un gesto solo:
+    // portare fuori da «In attesa» un allievo (o cambiare fase a chi ha il
+    // cancello chiuso) lo approva e scrive la data di iscrizione sulla pratica.
+    // Solo a modulo «Gestionale» acceso: a modulo spento resta tutto com'era.
     if (
-      studentMember.studentPhase === "AWAITING" &&
-      (payload.phase === "TEORIA" || payload.phase === "PRATICA") &&
+      payload.phase !== "AWAITING" &&
+      (studentMember.studentPhase === "AWAITING" || studentMember.dossierGate === DOSSIER_GATE_PENDING) &&
       (await isGestionaleEnabled(membership.companyId))
     ) {
-      const enrolling = await findCurrentCase(
-        prisma,
-        { companyId: membership.companyId, studentId: payload.studentId },
-        { id: true, enrolledAt: true },
-      );
-      if (enrolling && !enrolling.enrolledAt) {
-        await prisma.autoscuolaCase.update({ where: { id: enrolling.id }, data: { enrolledAt: now } });
-      }
+      await approveDossier(prisma, {
+        companyId: membership.companyId,
+        studentId: payload.studentId,
+        actorUserId: membership.userId,
+        now,
+      });
     }
 
     // Celebratory push to the student when the owner moves them forward

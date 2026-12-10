@@ -352,6 +352,7 @@ async function seed() {
         gestionaleEnabled: true,
         phasesEnabled: ["TEORIA", "PRATICA"],
         quizSeats: 20,
+        signupStartPhase: "AWAITING",
         defaultLicenseCategory: "B",
         defaultTransmission: "manual",
       },
@@ -440,6 +441,8 @@ async function seed() {
         activeLicensePathId: path.id,
         selfRegistered: true,
         ...(s.phase === "TEORIA" ? { quizSeatGrantedAt: now } : {}),
+        // REG-866: registrato dall'app con il modulo acceso → aspetta l'approvazione.
+        ...(s.phase === "AWAITING" ? { dossierGate: "pending_review" } : {}),
         // Iscritti in giorni diversi: l'elenco ha un ordine stabile.
         createdAt: addDays(now, -index),
       },
