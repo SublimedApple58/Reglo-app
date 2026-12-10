@@ -90,3 +90,12 @@ verificato dalla segreteria = «In verifica» (REG-962); genitore
 informativa in vigore firmati (allievo o genitore) e privacy data (REG-848;
 senza un contratto pubblicato resta «Da firmare»). «Dati anagrafici» chiede
 anche la cittadinanza. Solo lettura: non scrive la pratica.
+
+Dal 10/12/2026 la risposta porta anche (dettagli e tabelle in
+[fascicolo-web.md](fascicolo-web.md), sezione «Contratto per l'app»):
+- `gate` e `approvedAt`: il cancello del fascicolo (REG-866);
+- `items[].redo` e la riga `issues` con `code: "redo_requested"`: le voci
+  rimandate dalla segreteria (REG-865);
+- `extraDocuments`: i documenti in più rimandati, con `complete` falso finché
+  uno è da ricaricare (REG-965);
+- foto «In verifica» finché la segreteria non la conferma (`photoVerifiedKey`).

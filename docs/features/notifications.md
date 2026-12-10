@@ -89,6 +89,7 @@ l'inbox mobile ricostruisce il sottotitolo da lì, non dal testo del push.
 - `communications.ts` — all reminders (appointment, morning, case deadline, payment)
 - `creation-notice-queue.ts` — «guida fissata» raggruppata (REG-758, via job `autoscuole-reminders`)
 - `exam-ready-nudge.ts` — nudge titolare `exam_ready_nudge` (cron lunedì 09:00 via `trigger/autoscuole-reminders.ts`)
+- `app/api/students/[studentUserId]/redo/[target]/route.ts` — `fascicolo_redo`; `autoscuole-fascicolo.actions.ts` (`approveStudentsDossier`) — `fascicolo_approved` (solo a modulo Gestionale acceso)
 - `student-booking-notice.ts` — «Nuova prenotazione» all'istruttore (REG-742), chiamato via `scheduleStudentBookingNotice()` (dentro `after()`) da `createBookingRequest`, `respondWaitlistOffer`, `respondGroupLessonInvite` (`autoscuole-availability.actions.ts`) e da `createAutoscuolaAppointment` quando prenota l'allievo
 
 ## Recovery queries (notification kind → DB query)
@@ -109,6 +110,8 @@ l'inbox mobile ricostruisce il sottotitolo da lì, non dal testo del push.
 | `appointment_created` | `AutoscuolaAppointment` `creationNotice='sent'`, `createdAt >= since`, raggruppate come la coda (REG-758). **Solo se il client manda `?supports=appointment_created`** |
 | `student_booked` | Istruttore: `AutoscuolaAppointment` sue con `bookingSource` in `student_self`/`slot_fill`/`group_lesson`, non annullate né proposte, `createdAt >= since`, solo se la riga è accesa (REG-742). Id `student_booked_{appointmentId}`, lo stesso della push. **Solo se il client manda `?supports=student_booked`** |
 | `lesson_edited_by_colleague` | Istruttore: righe `AutoscuolaAppointmentColleagueEdit` con `instructorId` = lui negli ultimi giorni (REG-830). Id `lesson_edited_by_colleague_<editId>`, lo stesso della push. Solo per le app che lo dichiarano in `?supports=` |
+| `fascicolo_redo` | Allievo: righe `AutoscuolaDossierRedo` non ritirate (`closedAt` null) con `requestedAt >= since` (REG-965). Id `fascicolo_redo_<redoId>`, lo stesso della push. **Solo con `?supports=fascicolo_redo` e modulo Gestionale acceso** |
+| `fascicolo_approved` | Allievo: `CompanyMember.dossierApprovedAt >= since` (REG-965). Id `fascicolo_approved_<companyId>`. Compare anche se l'approvazione è arrivata con un cambio fase. **Solo con `?supports=fascicolo_approved` e modulo Gestionale acceso** |
 
 ## Web settings (pane "Promemoria e notifiche")
 
@@ -152,7 +155,10 @@ Comportamento e chiavi dei limits invariati rispetto a prima del redesign.
 | `exam_ready_nudge` | Owner (OWNER + INSTRUCTOR_OWNER) | `getExamReadyNudgeForCompany()`, id stabile `exam_ready_nudge_{companyId}` |
 | `student_booked` | Instructor (della guida) | guide prese dall'allievo dopo `since`, id stabile `student_booked_{appointmentId}`; `data`: `appointmentId`, `startsAt`, `studentId`, `studentName`, `isGroupLesson` (REG-742) |
 | `lesson_edited_by_colleague` | Instructor (della guida) | un altro istruttore ha salvato il foglio di una sua guida (REG-830). Dal REG-832 anche quando ne modifica le segnalazioni Road a guida finita (`fields: ["road"]`, al massimo una ogni 30 minuti). Solo App, nessuna riga nelle impostazioni (`channels: ["push"]`). Mai quando salva il titolare o il titolare-istruttore |
+| `fascicolo_redo` | Student | la segreteria ha rimandato una voce del fascicolo («Una cosa da rifare», REG-865). Solo App, nessuna riga nelle impostazioni. `data`: `redoId`, `item`, `field`, `target`, `message`, `requestedAt` (`item` e `field` null per i documenti in più). Vedi [fascicolo-web.md](fascicolo-web.md) |
+| `fascicolo_approved` | Student | fascicolo approvato senza cambio fase («Fascicolo approvato», REG-866): l'app rilegge `gate` ed entra nella home. Solo App. `data`: `companyId`, `approvedAt` |
 
 ## Connected features
+- **Fascicolo web** — le due righe qui sopra le legge `lib/autoscuole/fascicolo/notifications.ts`
 - **ALL features** — every feature sends push
 - **Mobile** — NotificationOverlay, NotificationInboxScreen, notifications.ts types

@@ -114,6 +114,8 @@ Schema accetta `AWAITING | TEORIA | PRATICA | PATENTATO`. Validazione contro `li
 - `PRATICA` → richiede `'PRATICA' ∈ phasesEnabled`
 - `PATENTATO` → sempre permesso
 
+**Cancello del fascicolo (REG-866/965, solo a modulo «Gestionale» acceso).** Portare fuori da «In attesa» un allievo, o cambiare fase a chi ha `dossierGate = pending_review`, lo approva (`approveDossier`: cancello aperto, `enrolledAt` sulla pratica). Se il cancello è `pending_review`, la fase chiesta non è `AWAITING` e il fascicolo non è completo (`loadGoReadiness`), l'action **rifiuta** con «Il fascicolo non è completo: il via si dà quando è tutto a posto.» e non scrive niente. Chi ha `dossierGate` null non viene controllato. Vedi [fascicolo-web.md](fascicolo-web.md); test `tests/integration/autoscuole/reg965-go-refusal.test.ts`.
+
 Se transizione **verso** `AWAITING/TEORIA` e ci sono `AutoscuolaAppointment` futuri non cancellati per lo studente, **rifiuta** ("Cancellale prima di cambiare fase"). Set `phaseClassifiedAt = now`.
 
 ## Booking guard
@@ -148,6 +150,7 @@ Client mobile vecchi che non leggono i campi nuovi continuano a funzionare; il f
 ## Connessioni
 
 - → **Booking Engine**: `ensureStudentCanBookFromApp` blocca AWAITING + TEORIA.
+- ↔ **Fascicolo web (REG-866/965)**: «Dai il via» (`approveStudentsDossier`) chiama `updateStudentPhase`; a modulo «Gestionale» acceso chi si registra dall'app nasce `AWAITING` con il cancello chiuso e la fase di partenza si applica all'approvazione. Vedi [fascicolo-web.md](fascicolo-web.md).
 - → **Quiz Teoria**: il tab quiz mobile è visibile **solo** se `phase === TEORIA && hasQuizAccess`.
 - → **Cases & Deadlines**: riusa `AutoscuolaCase.theoryExamAt`.
 - → **Communications**: cron `autoscuole-reminders.ts` invariato.

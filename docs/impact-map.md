@@ -588,6 +588,19 @@ autoscuole-reminders.ts → communications.ts →
 - → **Instructor Absences**: stesso modello `AutoscuolaInstructorBlock`, `reason` diverso (`lesson_buffer` vs `sick_leave`/`ferie`/`theory_lesson`)
 - → **Cache**: il setting vive in `CompanyService.limits`, il salvataggio invalida AGENDA + SETTINGS
 
+### Fascicolo web della segreteria (REG-865/866/868/965)
+- → **Modulo Gestionale (REG-961)**: route con `guardGestionaleRoute`, action con `requireGestionaleAccess`; solo titolare e admin
+- → **Controlli allievo (REG-852)**: la vista (`buildStaffFascicolo`) parte da `evaluateDossier`; `ready` = niente da confermare, niente che manca, niente rimandato
+- → **Anagrafica (REG-845)**, **Documenti (REG-846/849)**, **Certificato medico (REG-851/962)**, **Foto e firma**: la finestra scrive dalle loro route, le stesse dell'app. In più `POST …/documents/uploads/file` (il file passa dal server: il bucket privato non ha il CORS aperto per il browser) e chi ha caricato (`frontUploadedById`, `photoUploadedById`, …)
+- → **Student phase** (`updateStudentPhase`): «Dai il via» e il cambio fase aprono il cancello (`approveDossier`). **A cancello chiuso e fascicolo incompleto il cambio fase è rifiutato** (`DOSSIER_NOT_READY_MESSAGE`); chi ha `dossierGate` null non è toccato; a modulo spento niente cambia
+- → **Pratica (REG-847)**: `AutoscuolaCase.enrolledAt` scritta all'approvazione
+- → **Primo accesso** (`api/mobile/auth/first-access/complete`): `applyFirstAccessGate` chiude il cancello a chi è creato dalla segreteria, se il fascicolo non è completo e tutto caricato da lei. Non blocca mai l'attivazione
+- → **Registrazione dall'app** (`student-register`): a modulo acceso nasce «In attesa» con `dossierGate = pending_review`
+- → **Notifications**: push `fascicolo_redo` e `fascicolo_approved`; recupero in `api/autoscuole/notifications` solo con `?supports=` e modulo acceso
+- → **App allievo** (`GET /api/autoscuole/me/fascicolo`): campi `gate`, `approvedAt`, `items[].redo`, `extraDocuments`. Se cambia la forma va aggiornato `reglo-mobile` (contratto in `fascicolo-web.md`)
+- ← **Lista allievi** (`AutoscuoleStudentsPage`): monta scheda, «Da fare oggi» e la finestra del via
+- ⚠️ `gate-phase.ts`, `staff-view.ts`, `todo.ts`, `redo.ts` sono puri e li importa anche il browser: niente import del server lì dentro (con `gate.ts` la pagina si rompe con «global is not defined»)
+
 ### Controlli sui dati dell'allievo (REG-852, libreria comune)
 - → **Pratica (Cases & Deadlines)**: `applyCaseReadiness` scrive `incomplete` ↔ `ready`, `readyAt`, `readinessIssues` (solo modulo «Gestionale» acceso; stati F3 intatti)
 - → **Elenco comuni (REG-879)**: luogo di nascita alla data e residenza di oggi; stati e comuni cessati = avviso
@@ -618,6 +631,7 @@ autoscuole-reminders.ts → communications.ts →
 - ← **Caricamento documenti (REG-849)**, **lettura sul telefono (REG-850)** (`readData`), **genitore (REG-848)** (`holder = guardian`)
 - → **R2** (`lib/storage/document-files.ts`): URL firmati, mai `R2_PUBLIC_BASE_URL`; bucket privato con `R2_DOCUMENTS_BUCKET`
 - ← **App fascicolo (REG-853/854/857)** e **scheda Fascicolo web (REG-865)**: usano `/api/students/{me|id}/documents/**`
+- ← **Fascicolo web (REG-965)**: caricamento dal browser (`…/documents/uploads/file`) e autore delle immagini (`frontUploadedById`, `backUploadedById`), letto dalla regola del «Primo accesso»
 - ← **Impostazioni «Iscrizione e documenti» (REG-863)**: scrivono `limits.gestionaleDocuments`
 - ← **Solleciti scadenze (REG-870)**: indice `companyId, expiresAt`
 

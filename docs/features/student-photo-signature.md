@@ -11,6 +11,9 @@
 
 - `User.image` (esistente, chiave R2): riusato come foto profilo — la foto caricata dall'allievo È l'avatar.
 - `User.signatureKey` (nuovo, chiave R2): PNG trasparente della firma. Migrazione `20260804090000_add_user_signature_key` (additiva).
+- Modulo «Gestionale» ([fascicolo-web.md](fascicolo-web.md)), migrazioni additive `20261210010000_reg865_photo_verified` e `20261210040000_reg965_uploaded_by`:
+  - `User.photoVerifiedKey` / `photoVerifiedAt` / `photoVerifiedById`: la foto è verificata dalla segreteria quando `photoVerifiedKey === User.image`. Una foto nuova ha una chiave nuova e torna «in verifica» da sola.
+  - `User.photoUploadedKey` / `photoUploadedById`, `User.signatureUploadedKey` / `signatureUploadedById`: chi ha caricato. L'autore vale solo se la chiave è quella di adesso. Li scrivono le due route dell'app (l'allievo) e la route web dello staff.
 
 ## Specifiche portale (costanti modificabili)
 
@@ -26,6 +29,7 @@
 | `app/api/mobile/profile/signature/route.ts` | POST JSON `{strokes,width,height,strokeWidth}` (Bearer mobile) → rasterizza server-side → R2 `users/{userId}/signature-*.png`, aggiorna `User.signatureKey` |
 | `app/api/mobile/me/route.ts` | Esteso: `user.photoUrl` + `user.signatureUrl` (signed URL) |
 | `app/api/students/[studentUserId]/media/[kind]/route.ts` | GET download web: `kind=photo\|signature`, `?variant=original\|portale`; auth sessione + staff della company attiva + allievo membro della stessa company; `Content-Disposition: attachment` |
+| `app/api/students/[studentUserId]/media/[kind]/route.ts` (POST) | Caricamento dello staff. Foto: come prima, in più scrive sempre autore e verifica (`photoUploaded*`, `photoVerified*`), che si leggono solo a modulo «Gestionale» acceso. Firma (REG-965): solo a modulo acceso (403 altrimenti), dalla finestra del fascicolo |
 | `lib/actions/student-media.actions.ts` | `getStudentMediaOverview(studentUserId)` → signed URL anteprime (stessa auth del download) |
 | `components/pages/Autoscuole/StudentMediaSection.tsx` | Sezione "Firma" del drawer (anteprima + link Originale/Portale); passa gli URL al parent via onLoaded |
 | `components/pages/Autoscuole/AutoscuoleStudentsPage.tsx` | Testata drawer: avatar 64px + bottone fotocamera (upload staff). REG-775: lo scarico della foto (Originale/Portale) sta in «Documenti» insieme alla firma, cioè `StudentMediaSection` nel Riepilogo |

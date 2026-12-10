@@ -1,0 +1,181 @@
+# Fascicolo web della segreteria (REG-865, REG-866, REG-868, REG-965)
+
+La scheda «Fascicolo» del dettaglio allievo, la lista «Da fare oggi», «Dai il via» (approvazione del fascicolo), «Chiedi di rifare» e, dal REG-965, il caricamento e la compilazione delle voci da parte della segreteria. Tutto dietro il modulo «Gestionale» ([gestionale-module.md](gestionale-module.md)): a modulo spento non c'è nessuna scheda, le route rispondono 403 e niente cambia. Solo titolare e admin.
+
+Piano e decisioni: `plans/gestionale/reg-865-965-fascicolo-web.md`.
+
+## Cosa vede la segreteria
+
+- **Scheda «Fascicolo»** (`StudentFascicoloTab`, dentro il dettaglio allievo di `AutoscuoleStudentsPage`): una card in alto che dice una cosa sola (cosa c'è da confermare, cosa manca, oppure «Fascicolo completo» con «Dai il via»), poi tre gruppi di righe in sola lettura: dati, documenti, firme. Una riga si apre in una finestra (`FascicoloEntryDialog`) con immagini e campi.
+- **«Da fare oggi»** (`FascicoloTodoList`, in cima alla lista allievi): da dare il via, via in sospeso, da guardare, in scadenza, rimandate all'allievo.
+- **«Dai il via»** (`GiveGoDialog`), anche per più allievi insieme.
+
+## Lettura: una GET, una vista pura
+
+| Cosa | Dove |
+|---|---|
+| `GET /api/students/{id}/fascicolo` → `{ fascicolo }` | `app/api/students/[studentUserId]/fascicolo/route.ts`. È una GET e non una server action: le action vanno in fila dietro a quelle della pagina, una GET parte subito |
+| `GET /api/autoscuole/fascicolo-todo` → la lista «Da fare oggi» | `app/api/autoscuole/fascicolo-todo/route.ts` |
+| Query (una decina, qualunque sia il numero di allievi) | `lib/autoscuole/fascicolo/staff-rows.ts` (`fetchFascicoloRows`, `assembleStaffFascicolo`) |
+| Immagini (URL firmati di 5 minuti) e nomi di chi ha confermato | `lib/autoscuole/fascicolo/load-staff-fascicolo.ts` (`loadStaffFascicolo`, `loadFascicoloTodo`, `loadGoReadiness`) |
+| Vista, **file puro** | `lib/autoscuole/fascicolo/staff-view.ts` (`buildStaffFascicolo` → `StaffFascicolo`) |
+| «Da fare oggi», **file puro** | `lib/autoscuole/fascicolo/todo.ts` (`buildFascicoloTodo`) |
+
+`StaffFascicolo` contiene: `lead` (la card), `sections` (le righe), `entries` (le finestre), `reviews` (da confermare, in ordine), `missing`, `sentBack`, `awaitingGo`, `studentPhase` e **`ready`**.
+
+**`ready` = fascicolo completo**: niente da confermare, niente che manca, niente rimandato. È l'unica regola che decide se il via si può dare: la usano la card, «Da fare oggi» e il server.
+
+Dal REG-965 ogni voce ha la sua finestra **anche quando manca** (prima esisteva solo se l'allievo l'aveva caricata), con:
+- `uploads`: gli spazi per le immagini (`slot`, `label`, `cta` «Carica» / «Sostituisci», `url`);
+- `fields`: i campi, di tipo `text | date | place | country | choice | static`, su una griglia a 6 colonne (`cols`);
+- voci di soli dati: `personal` («Dati anagrafici») e `residence` («Residenza»).
+
+Le parole della card per ciò che manca: «Manca: x.», «Mancano: x, y.», «Manca anche: …». A fascicolo incompleto la card chiude con «Il via si dà a fascicolo completo.».
+
+## Scritture
+
+La finestra non scrive niente finché non si preme «Salva» (`fascicolo-save.ts`). Le scritture passano dalle route che usa anche l'app:
+
+| Voce | Route |
+|---|---|
+| Dati anagrafici, residenza | `PATCH /api/students/{id}/personal-data` ([anagrafica-allievo.md](anagrafica-allievo.md)) |
+| Documenti (immagini, numero, scadenza, conferma) | `PUT /api/students/{id}/documents/<voce>` ([documenti-allievo.md](documenti-allievo.md)) |
+| Immagine di un documento **dal browser** (REG-965) | `POST /api/students/{id}/documents/uploads/file` |
+| Certificato medico e ricevuta | `PUT /api/students/{id}/medical-certificate`, `…/medical-history`, documento `medical_receipt` ([certificato-medico.md](certificato-medico.md)) |
+| Foto e firma (REG-965 anche la firma) | `POST /api/students/{id}/media/{photo\|signature}` ([student-photo-signature.md](student-photo-signature.md)) |
+| Foto guardata, firma del genitore guardata, via | `lib/actions/autoscuole-fascicolo.actions.ts` (`verifyStudentPhoto`, `reviewGuardianSignature`, `approveStudentsDossier`) |
+| «Chiedi di rifare» | `PUT` / `DELETE /api/students/{id}/redo/{target}` |
+
+### Caricamento dal browser (REG-965)
+
+L'app carica direttamente su R2 con l'URL firmato. Dal browser quel giro vorrebbe il CORS aperto sul bucket privato dei documenti, che resta chiuso: il file passa dal nostro server.
+
+- `fascicolo-upload.ts`: accetta JPEG, PNG e WebP; sopra 3 MB l'immagine viene ridotta nel browser a JPEG con lato massimo 2400 px (`prepareImage`).
+- `…/documents/uploads/file`: multipart, JPEG, PNG o WebP fino a 4 MB (limite del corpo su Vercel). Risponde `{ key }`; la chiave si collega al documento con la `PUT` di sempre.
+- **Non accetta PDF né HEIC.** Se serviranno va aperto un altro giro di caricamento.
+
+### Chi ha caricato
+
+Migrazione additiva `20261210040000_reg965_uploaded_by`:
+
+- `AutoscuolaDocument.frontUploadedById`, `backUploadedById`: scritti solo quando la chiave dell'immagine cambia davvero;
+- `User.photoUploadedKey` / `photoUploadedById`, `User.signatureUploadedKey` / `signatureUploadedById`: l'autore vale solo se la chiave salvata è quella di adesso (`image`, `signatureKey`). Caricata per un'altra strada = autore sconosciuto.
+
+Una foto caricata dalla segreteria è già verificata (`photoVerifiedKey`); nella scheda compare «Caricata dalla segreteria».
+
+## Il cancello e «Dai il via» (REG-866, REG-965)
+
+`lib/autoscuole/fascicolo/gate.ts`. Campi (migrazione `20261210030000_reg866_dossier_gate`): `CompanyMember.dossierGate` (`pending_review` | `approved` | null), `dossierApprovedAt`, `dossierApprovedById`; `AutoscuolaCase.enrolledAt` scritta all'approvazione.
+
+- Chi **si registra dall'app** nasce «In attesa» con il cancello chiuso, qualunque sia «Chi si registra dall'app parte da». L'app non lo fa entrare nella home finché la segreteria non approva.
+- Approvare e dare il via sono **un gesto solo**. L'impostazione decide la fase: Teoria o Foglio rosa → ci passa da solo; «In attesa» → la sceglie la segreteria (anche lasciarlo «In attesa»: approvato entra comunque nella home).
+- Chi non è mai passato dal cancello (`dossierGate` null) non viene mai bloccato dall'app.
+
+### Il via solo a fascicolo completo (REG-965)
+
+Decisione di Tiziano (10/12/2026): la segreteria non può approvare un fascicolo con voci da fare, da confermare o rimandate. Può però completarlo lei dal web.
+
+- **Pagina**: «Dai il via» è spento finché `ready` è falso; in «Da fare oggi» questi allievi stanno in «Via in sospeso» con «Mancano: …».
+- **Server**, due porte, tutte e due chiuse:
+  - `approveStudentsDossier`: chi non è completo torna in `failed` con `DOSSIER_NOT_READY_MESSAGE`, senza scrivere niente. In blocco passano solo i completi.
+  - `updateStudentPhase` (cambio fase dal Riepilogo): se il cancello è `pending_review` e la fase chiesta non è «In attesa», rifiuta con lo stesso messaggio.
+- **Non bloccato**: il cambio fase di chi ha `dossierGate` null (iscritto prima del modulo, o creato dalla segreteria e mai entrato). Per loro «Dai il via» dalla scheda resta comunque spento a fascicolo incompleto.
+- Chi ha già una fase (creato dalla segreteria) **la tiene** quando viene approvato (`keepsPhaseOnApproval`, in `gate-phase.ts`: file puro, lo importa anche il browser). Riceve la push `fascicolo_approved`, non un cambio fase.
+- **Contratto e firma del genitore contano per il via.** Senza contratto firmato il via resta spento. (Non contano invece per la regola del «Primo accesso», qui sotto: punto ancora da ridiscutere con Tiziano.)
+
+### «Primo accesso» nel cancello (REG-965)
+
+`lib/autoscuole/fascicolo/first-access-gate.ts`, chiamato da `POST /api/mobile/auth/first-access/complete` (dentro un try/catch: non blocca mai l'attivazione dell'account).
+
+L'allievo **creato dalla segreteria** entra subito nell'app solo se, al primo accesso, il fascicolo è completo e caricato tutto dalla segreteria. Altrimenti il cancello si chiude (`pending_review`) e aspetta la conferma come chi si registra.
+
+- Voci che contano (`FIRST_ACCESS_ITEMS`): dati anagrafici, codice fiscale, documento, residenza, foto e firma, certificato medico. Contratto e firma del genitore no.
+- Una voce «da guardare» conta come presente. Un'immagine di autore sconosciuto non conta come dell'allievo.
+- Si decide una volta sola: si scrive solo dove `dossierGate` è null.
+
+## «Chiedi di rifare» (REG-865)
+
+`lib/autoscuole/fascicolo/redo.ts` (puro), tabella `AutoscuolaDossierRedo` (migrazione `20261210020000_reg865_dossier_redo`).
+
+La segreteria rimanda indietro una voce con uno o più motivi rapidi e una nota. Una richiesta **non si chiude con una chiamata**: quando nasce si salva l'impronta del contenuto della voce (`snapshot`); finché il contenuto è quello la voce è «da rifare» e conta come mancante. Quando l'allievo la rifà con le API di sempre il contenuto cambia e la richiesta si chiude da sola: la voce torna «in verifica». Rimandare gli stessi identici dati non la chiude.
+
+Voci (`target`): `photo`, `signature`, `identity`, `residence_permit`, `health_card`, `medical_certificate`, `other:<chiave>`.
+
+`PUT /api/students/{id}/redo/{target}` con `{ reasons: string[], note?: string }` (0–5 motivi della voce, nota fino a 300 caratteri, almeno uno dei due):
+- 200 `{ redo: { target, reasons: [{ code, label }], note, message, requestedAt, requestedBy } }`;
+- 400 dati non validi · 403 non è la segreteria o modulo spento · 404 allievo o voce sconosciuta · 409 `nothing_to_redo` (l'allievo non ha ancora caricato quella voce);
+- rifarlo sulla stessa voce sostituisce la richiesta e rimanda la notifica.
+
+`DELETE` → `{ ok: true }`: la segreteria ci ha ripensato.
+
+Foto verificata (migrazione `20261210010000_reg865_photo_verified`): `User.photoVerifiedKey`, `photoVerifiedAt`, `photoVerifiedById`. La foto è verificata quando `photoVerifiedKey === User.image`: una foto nuova ha una chiave nuova e torna «in verifica» da sola.
+
+## Contratto per l'app
+
+`GET /api/autoscuole/me/fascicolo` (vedi [controlli-allievo.md](controlli-allievo.md)) risponde `{ enabled: false }` a modulo spento. Acceso:
+
+```json
+{ "enabled": true, "gate": "pending_review", "approvedAt": null, "done": 5, "total": 7, "complete": false, "items": [], "extraDocuments": [] }
+```
+
+- **`gate`**: `pending_review` = l'app tiene l'allievo su «In attesa di conferma»; `approved` = entra nella home. L'app guarda `gate`, non la fase.
+- **`items[].redo`**: lista delle richieste aperte sulla voce (`target`, `field`, `reasons`, `note`, `message`, `requestedAt`, `requestedBy`). Con una richiesta aperta la voce è `state: "todo"`, `value: "Da rifare"`, e c'è anche una riga in `issues` con `code: "redo_requested"` e il `field` da riaprire.
+- **`extraDocuments`** (REG-965): i documenti in più (`other:<chiave>`) rimandati indietro. `state: "todo"` = da ricaricare (con `redo`), `state: "review"` = ricaricato. Non sono voci del semaforo, ma `complete` è falso finché uno è `todo`.
+
+| `target` | voce dell'app (`key`) | `field` |
+|---|---|---|
+| `photo` | `photo_signature` | `photo` |
+| `signature` | `photo_signature` | `signature` |
+| `identity` | `identity_document` | `identityDocument` |
+| `residence_permit` | `identity_document` | `residencePermit` |
+| `health_card` | `tax_code` | `taxCode` |
+| `medical_certificate` | `medical_certificate` | `medicalCertificate` |
+| `other:<chiave>` | nessuna: sta in `extraDocuments` | — |
+
+Per rifare un documento l'app usa le route dei documenti: `GET /api/students/me/documents`, `POST …/documents/uploads`, `PUT …/documents/<voce>` (voce = `residence_permit` oppure `other%3A<chiave>`).
+
+### Notifiche
+
+| `kind` | Quando | `data` | Id nell'elenco |
+|---|---|---|---|
+| `fascicolo_redo` | la segreteria rimanda una voce | `{ redoId, item, field, target, message, requestedAt }` | `fascicolo_redo_<redoId>` |
+| `fascicolo_approved` | approvato senza cambio fase | `{ companyId, approvedAt }` | `fascicolo_approved_<companyId>` |
+
+Solo push. Il recupero nell'elenco dell'app (`GET /api/autoscuole/notifications`) le restituisce solo alle app che le dichiarano (`?supports=fascicolo_redo,fascicolo_approved`) e a modulo acceso: `lib/autoscuole/fascicolo/notifications.ts`. Una richiesta ritirata sparisce dall'elenco; una già rifatta resta. `fascicolo_approved` compare anche quando l'approvazione è arrivata con un cambio fase. Dettagli in [notifications.md](notifications.md).
+
+## File
+
+| File | Ruolo |
+|---|---|
+| `lib/autoscuole/fascicolo/staff-view.ts`, `todo.ts`, `redo.ts`, `redo-content.ts`, `gate-phase.ts` | Regole pure: vista, «Da fare oggi», richieste di rifare, impronta del contenuto, fase all'approvazione |
+| `lib/autoscuole/fascicolo/staff-rows.ts`, `load-staff-fascicolo.ts` | Letture |
+| `lib/autoscuole/fascicolo/gate.ts`, `first-access-gate.ts` | Cancello, approvazione, «Primo accesso» |
+| `lib/autoscuole/fascicolo/notifications.ts` | Recupero delle due push |
+| `lib/actions/autoscuole-fascicolo.actions.ts` | Foto guardata, firma del genitore guardata, via |
+| `app/api/students/[studentUserId]/fascicolo`, `redo/[target]`, `documents/uploads/file`, `media/[kind]` | Route |
+| `app/api/autoscuole/fascicolo-todo` | «Da fare oggi» |
+| `components/pages/Autoscuole/fascicolo/*` | `StudentFascicoloTab`, `FascicoloEntryDialog`, `FascicoloTodoList`, `GiveGoDialog`, `fascicolo-save.ts`, `fascicolo-upload.ts`, `fascicolo-ui.tsx` |
+| `components/ui/drag-segmented.tsx` | Segmented trascinabile; dal REG-965 accetta `value: null` (niente scelto) |
+
+## Regole di interfaccia
+
+- Righe in sola lettura; per cambiare un dato si apre la finestra.
+- Una sola cosa protagonista: la card in alto.
+- Niente scrive al tocco: le immagini scelte restano nel browser fino a «Salva».
+- A 390 px «Salva» sta in un piede fisso sempre visibile; il piede esiste solo quando ha qualcosa dentro.
+- Ciò che il server rifiuterebbe non si propone: «Dai il via» spento, «Chiedi di rifare» solo su voci che esistono.
+
+## Test
+
+- `tests/unit/autoscuole/fascicolo-staff.test.ts`: vista, `ready`, «Da fare oggi»
+- `tests/unit/autoscuole/fascicolo-gate.test.ts`, `fascicolo-first-access.test.ts`, `fascicolo-redo.test.ts`, `fascicolo-notifications.test.ts`, `fascicolo-route-status.test.ts`
+- `tests/integration/autoscuole/reg965-go-refusal.test.ts`: il server rifiuta il via a fascicolo incompleto, da «Dai il via» e dal cambio fase
+- `tests/integration/api/student-documents.test.ts`: chi ha caricato
+- Prove dal browser (non in CI): `scripts/gestionale/reg965-prova.mjs` (locale, scrive sui dati di prova di `reg865-dati-prova.ts`), `reg965-catture-staging.mjs`
+
+## Aperto
+
+- Contratto e firma del genitore: contano per il via ma non per la regola del «Primo accesso».
+- Caricamento dal web solo JPEG, PNG, WebP.
+- Il cambio fase dal Riepilogo viene rifiutato con il messaggio, ma il comando non è spento nella pagina.
+- «Primo accesso» e recupero delle notifiche non sono ancora stati provati da un'app vera.

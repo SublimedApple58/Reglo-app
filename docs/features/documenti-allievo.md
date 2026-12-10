@@ -43,6 +43,9 @@ Accesso: `resolveStudentAccess`. L'allievo usa `me`; la segreteria legge e scriv
 | `GET /api/students/{me\|id}/documents` | voci richieste, stato, dati e immagini (URL firmati di 5 minuti) |
 | `POST /api/students/{me\|id}/documents/uploads` | `{ contentType, size }` → `{ key, uploadUrl, headers }`. Il telefono o il browser carica **direttamente su R2** con PUT, senza passare da Vercel (limite 4,5 MB). JPEG, PNG, HEIC, WebP o PDF fino a 10 MB; tipo e dimensione fissati nella firma; il link vale 10 minuti |
 | `PUT /api/students/{me\|id}/documents/<voce>` | voce = `identity`, `health_card`, `residence_permit`, `medical_receipt`, `guardian:identity`, `other:<chiave>`. Collega le immagini (`frontKey`, `backKey`: devono stare nella cartella dell'allievo ed essere già caricate, altrimenti 400 o 409), scrive i dati, `readData` della lettura sul telefono (REG-850) e `confirm`. Crea il documento se non c'è. Cambiare i dati senza `confirm` toglie la conferma |
+| `POST /api/students/{me\|id}/documents/uploads/file` | REG-965, per il **browser**: multipart con `file` (JPEG, PNG o WebP fino a 4 MB) → `{ key }`. Il file passa dal server perché il bucket privato non apre il CORS al caricamento dal browser; la chiave si collega con la `PUT` qui sopra. Niente PDF né HEIC |
+
+**Chi ha caricato (REG-965).** `AutoscuolaDocument.frontUploadedById` e `backUploadedById` (migrazione additiva `20261210040000_reg965_uploaded_by`): la `PUT` li scrive solo quando la chiave dell'immagine cambia davvero, con l'utente che sta chiamando. Li legge la regola del «Primo accesso» ([fascicolo-web.md](fascicolo-web.md)).
 
 ### File e privacy
 
@@ -61,5 +64,6 @@ File delle route:
 - `app/api/students/[studentUserId]/documents/route.ts`
 - `.../documents/uploads/route.ts`
 - `.../documents/[requirement]/route.ts`
+- `.../documents/uploads/file/route.ts` (REG-965)
 - `lib/autoscuole/documents/service.ts` (`loadStudentDocuments`, `requirementsFor`)
 - Test: `tests/integration/api/student-documents.test.ts`

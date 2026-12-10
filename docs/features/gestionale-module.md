@@ -29,10 +29,18 @@ Interruttore generale del gestionale: fascicolo digitale (Fase 1), cassa e fattu
 | Variante «Portale» di foto e firma (REG-843, [student-photo-signature.md](student-photo-signature.md)) | File identico a prima: 72 dpi, obiettivo firma 35 KB | Limiti ufficiali Appendice B, 200 dpi, firma ≤ 20 KB. Pixel identici nei due casi |
 | `/api/geo/*` elenco comuni e stati esteri (REG-879, [elenco-comuni.md](elenco-comuni.md)) | 403 «Modulo Gestionale non attivo» | Risponde |
 | Specifiche Motorizzazione (REG-878, [motorizzazione.md](motorizzazione.md)) | Solo file nel repo, nessun codice le esegue | Idem |
+| Fascicolo web della segreteria (REG-865/866/868/965, [fascicolo-web.md](fascicolo-web.md)) | Nessuna scheda, route 403, registrazione e «Primo accesso» come sempre, cambio fase senza controlli in più | Scheda «Fascicolo», «Da fare oggi», cancello dell'app, via solo a fascicolo completo, «Primo accesso» nel cancello |
 
 ## Regola per i task nuovi
 
 Ogni route, action, job, notifica o sezione del gestionale controlla il modulo: `requireGestionaleAccess()` lato server, `isGestionaleEnabled()` per mostrare o nascondere interfaccia e per i job (che girano per tutte le autoscuole e devono saltare quelle col modulo spento). Se un cambiamento tocca qualcosa che le autoscuole usano già (come la variante Portale), il comportamento vecchio resta per chi ha il modulo spento.
+
+## Cosa cambia per un'autoscuola che ha già il modulo acceso (REG-965)
+
+- Un fascicolo con voci che mancano, da confermare o rimandate **non può più ricevere il via**: né dalla scheda, né in blocco, né col cambio fase dal Riepilogo (per chi ha il cancello chiuso).
+- Chi è creato dalla segreteria e fa il «Primo accesso» aspetta la conferma, a meno che il fascicolo sia completo e caricato tutto da lei.
+- Chi non è mai passato dal cancello (`dossierGate` null) continua a non essere bloccato.
+- Una foto caricata dalla segreteria è già verificata.
 
 ## Pratica (REG-847)
 Al salvataggio dal backoffice con il modulo acceso, `updateCompanyService` lancia
