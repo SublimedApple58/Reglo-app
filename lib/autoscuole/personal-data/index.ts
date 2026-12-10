@@ -211,6 +211,17 @@ export function resolvePersonalDataPatch(
   return { ok: true, update };
 }
 
+/**
+ * I dati sono stati confermati dalla segreteria (REG-865)? La conferma
+ * dell'allievo su di sé non conta: i 🟡 li toglie solo chi guarda la tessera.
+ */
+export const isConfirmedBySchool = (row: {
+  id: string;
+  personalDataConfirmedAt: Date | null;
+  personalDataConfirmedById: string | null;
+}) =>
+  Boolean(row.personalDataConfirmedAt && row.personalDataConfirmedById && row.personalDataConfirmedById !== row.id);
+
 /** Le colonne di `User` lette dalle route. */
 export const personalDataSelect = {
   id: true,

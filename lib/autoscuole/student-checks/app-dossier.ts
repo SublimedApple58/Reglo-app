@@ -11,6 +11,8 @@
  * i consensi obbligatori dati (REG-848, `contractSigned`). Foto e firma: per ora conta che ci siano; la conformità alle
  * misure del Portale arriva quando si salvano le misure (T-1.14).
  */
+import { redoAppTarget, type ActiveRedo, type RedoReason } from "@/lib/autoscuole/fascicolo/redo";
+
 import { evaluateDossier, isMinorOn } from "./index";
 import type { CheckSeverity, DossierItem, ReadinessIssueWithSeverity, StudentDossier } from "./types";
 
@@ -42,6 +44,21 @@ export type AppDossierIssue = {
   message: string;
 };
 
+/** Una voce rimandata indietro dalla segreteria («Chiedi di rifare», REG-865). */
+export type AppDossierRedo = {
+  /** La voce rimandata: `photo`, `signature`, `identity`, `residence_permit`, `health_card`, `medical_certificate`. */
+  target: string;
+  /** Il campo dell'app da riaprire. */
+  field: string;
+  reasons: RedoReason[];
+  note: string | null;
+  /** La frase pronta da mostrare. */
+  message: string;
+  requestedAt: string;
+  /** Nome di battesimo di chi l'ha chiesto. */
+  requestedBy: string | null;
+};
+
 export type AppDossierItem = {
   key: AppDossierItemKey;
   title: string;
@@ -53,6 +70,8 @@ export type AppDossierItem = {
   /** I campi della voce, nell'ordine in cui si compilano (REG-877). */
   fields: string[];
   issues: AppDossierIssue[];
+  /** Cose da rifare su questa voce; lista vuota se non ce ne sono. */
+  redo: AppDossierRedo[];
 };
 
 export type AppDossier = {
@@ -92,6 +111,11 @@ export type AppDossierInput = {
   guardianName?: string | null;
   today: string;
   confirmedCodes?: readonly string[];
+  /**
+   * Richieste «da rifare» ancora vive (REG-865): `open` = la voce conta come
+   * mancante; `resubmitted` = rifatta, la segreteria deve confermarla.
+   */
+  redos?: ReadonlyArray<ActiveRedo & { requestedBy?: string | null }>;
 };
 
 export const APP_DOSSIER_FIELDS: Record<AppDossierItemKey, string[]> = {
@@ -169,6 +193,7 @@ export function buildAppDossier(input: AppDossierInput): AppDossier {
       value,
       fields: APP_DOSSIER_FIELDS[key],
       issues,
+      redo: [],
     });
 
   const reviewValue = (state: AppDossierItemState) => (state === "review" ? "In verifica" : null);
@@ -248,6 +273,37 @@ export function buildAppDossier(input: AppDossierInput): AppDossier {
       item.state = "review";
       item.value = "In verifica";
     }
+  }
+
+  // «Chiedi di rifare» (REG-865). Rifatta dall'allievo: in verifica finché la
+  // segreteria non conferma. Ancora da rifare: come mancante, con il motivo.
+  for (const redo of input.redos ?? []) {
+    const target = redoAppTarget(redo.target);
+    const item = target ? out.find((i) => i.key === target.item) : null;
+    if (!target || !item) continue;
+    if (redo.state === "resubmitted") {
+      if (item.state === "done") {
+        item.state = "review";
+        item.value = "In verifica";
+      }
+      continue;
+    }
+    item.redo.push({
+      target: redo.target,
+      field: target.field,
+      reasons: redo.reasons,
+      note: redo.note,
+      message: redo.message,
+      requestedAt: redo.requestedAt.toISOString(),
+      requestedBy: redo.requestedBy ?? null,
+    });
+    item.issues.push({ code: "redo_requested", severity: "error", field: target.field, message: redo.message });
+  }
+  for (const item of out) {
+    if (!item.redo.length) continue;
+    item.state = "todo";
+    item.value = "Da rifare";
+    item.detail = null;
   }
 
   const done = out.filter((i) => i.state === "done").length;

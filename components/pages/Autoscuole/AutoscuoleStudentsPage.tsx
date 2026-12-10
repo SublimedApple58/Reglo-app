@@ -185,7 +185,12 @@ import { isLessonUnpaid } from "@/lib/autoscuole/lesson-unpaid";
 import { formatLessonDuration } from "@/lib/autoscuole/lesson-duration";
 import { useAtomValue as useAtomValueRoad } from "jotai";
 import { companyAtom as companyAtomRoad } from "@/atoms/company.store";
-import { isRoadEnabled } from "@/lib/services";
+import { isGestionaleEnabled, isRoadEnabled } from "@/lib/services";
+import { StudentFascicoloTab } from "./fascicolo/StudentFascicoloTab";
+import { FascicoloTodoList } from "./fascicolo/FascicoloTodoList";
+import { GiveGoDialog } from "./fascicolo/GiveGoDialog";
+import type { FascicoloTodo, TodoPerson } from "@/lib/autoscuole/fascicolo/todo";
+import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { LessonRoadSection, StudentRoadCard, useStudentRoad } from "./road/StudentRoad";
 import { RouteThumb } from "./road/RoadExamRoutesSection";
 import { km as roadKm } from "./road/road-ui";
@@ -957,8 +962,9 @@ function TablePager({
 type PhaseTab = "attesa" | "teoria" | "pratica" | "patentati" | "ex";
 /** Tab del drawer allievo. "quiz" = REG-445. */
 /** REG-823: Note e Road non sono più tab, vivono dentro «Guide». */
-type DrawerTab = "summary" | "quiz" | "lessons";
-const DRAWER_TABS: DrawerTab[] = ["summary", "quiz", "lessons"];
+/** "fascicolo" = REG-865, solo a modulo «Gestionale» acceso. */
+type DrawerTab = "summary" | "fascicolo" | "quiz" | "lessons";
+const DRAWER_TABS: DrawerTab[] = ["summary", "fascicolo", "quiz", "lessons"];
 /** I link vecchi (`pane=notes`, `pane=road`) aprono la tab che li ha assorbiti. */
 const drawerTabFromUrl = (pane: string | null): DrawerTab | undefined =>
   pane === "notes" || pane === "road" ? "lessons" : DRAWER_TABS.find((t) => t === pane);
@@ -1205,6 +1211,53 @@ export function AutoscuoleStudentsPage({
   // REG-823: Road nella scheda allievo vive dentro la tab «Guide».
   const companyForRoad = useAtomValueRoad(companyAtomRoad);
   const roadEnabled = isRoadEnabled(companyForRoad?.services ?? null);
+  // REG-865: fascicolo e «Da fare oggi» esistono solo a modulo «Gestionale»
+  // acceso. A modulo spento la pagina resta identica e non parte niente.
+  const gestionaleEnabled = isGestionaleEnabled(companyForRoad?.services ?? null) && !affiliate;
+  // REG-868: «Da fare oggi» è una scheda della pagina Allievi, non una voce
+  // della barra in alto. Il numero accanto arriva con la lista (una lettura).
+  const [listView, setListView] = React.useState<"all" | "todo">("all");
+  const [todo, setTodo] = React.useState<FascicoloTodo | null>(null);
+  const [todoError, setTodoError] = React.useState<string | null>(null);
+  const [giveGoStudents, setGiveGoStudents] = React.useState<TodoPerson[] | null>(null);
+  // Una GET (non un'azione del server, che resterebbe in fila dietro alle
+  // altre della pagina). Una lettura già partita non si scarta e non si
+  // raddoppia: se nel frattempo qualcosa è cambiato (`again`), al suo ritorno
+  // se ne fa un'altra, una sola.
+  const todoLoadRef = React.useRef<{ running: boolean; again: boolean }>({ running: false, again: false });
+  const loadTodo = React.useCallback(async () => {
+    if (!gestionaleEnabled) return;
+    const state = todoLoadRef.current;
+    if (state.running) {
+      state.again = true;
+      return;
+    }
+    state.running = true;
+    try {
+      do {
+        state.again = false;
+        let next: FascicoloTodo | null = null;
+        try {
+          const response = await fetch("/api/autoscuole/fascicolo-todo", { cache: "no-store" });
+          const payload = (await response.json().catch(() => null)) as { todo?: FascicoloTodo } | null;
+          if (response.ok && payload?.todo) next = payload.todo;
+        } catch {
+          // Rete caduta: sotto resta il messaggio con «Riprova».
+        }
+        if (next) {
+          setTodo(next);
+          setTodoError(null);
+        } else {
+          setTodoError("Non siamo riusciti a leggere le cose da fare.");
+        }
+      } while (state.again);
+    } finally {
+      state.running = false;
+    }
+  }, [gestionaleEnabled]);
+  React.useEffect(() => {
+    void loadTodo();
+  }, [loadTodo]);
   const studentRoad = useStudentRoad(
     selectedStudentId,
     roadEnabled && !affiliate && drawerTab === "lessons",
@@ -2113,13 +2166,12 @@ export function AutoscuoleStudentsPage({
     if (affiliate) return [{ key: "summary" as DrawerTab, label: "Riepilogo" }];
     const phase = register?.studentPhase ?? "PRATICA";
     const beforeDriving = phase === "AWAITING" || phase === "TEORIA";
-    const tabs: Array<{ key: DrawerTab; label: string }> = [
-      { key: "summary", label: "Riepilogo" },
-      { key: "quiz", label: "Quiz" },
-    ];
+    const tabs: Array<{ key: DrawerTab; label: string }> = [{ key: "summary", label: "Riepilogo" }];
+    if (gestionaleEnabled) tabs.push({ key: "fascicolo", label: "Fascicolo" });
+    tabs.push({ key: "quiz", label: "Quiz" });
     if (!beforeDriving) tabs.push({ key: "lessons", label: "Guide" });
     return tabs;
-  }, [affiliate, register]);
+  }, [affiliate, gestionaleEnabled, register]);
 
   // La fase può cambiare col drawer aperto: se il tab attivo sparisce, torna al
   // riepilogo invece di mostrare un pannello vuoto.
@@ -4195,7 +4247,7 @@ export function AutoscuoleStudentsPage({
         <div className="mx-auto max-w-7xl space-y-6">
           <PageHeader
             title="Allievi"
-            subtitle={[
+            subtitle={listView === "todo" && gestionaleEnabled ? undefined : [
               // Con i filtri attivi il totale da solo mentirebbe: la lista ne
               // mostra meno e il numero in testata direbbe un'altra cosa.
               phaseTab === "ex"
@@ -4209,7 +4261,41 @@ export function AutoscuoleStudentsPage({
             ]}
           />
 
-          {loading ? (
+          {gestionaleEnabled ? (
+            <UnderlineTabs
+              ariaLabel="Viste degli allievi"
+              testId="students-view-tabs"
+              className="!mt-1.5"
+              value={listView}
+              onChange={(next) => {
+                setListView(next);
+                // Già letta: si mostra subito e si aggiorna in silenzio.
+                if (next === "todo" && todo) void loadTodo();
+              }}
+              items={[
+                { key: "all" as const, label: "Tutti", testId: "students-view-all" },
+                {
+                  key: "todo" as const,
+                  label: todo && todo.count > 0 ? `Da fare oggi · ${todo.count}` : "Da fare oggi",
+                  testId: "students-view-todo",
+                },
+              ]}
+            />
+          ) : null}
+
+          {listView === "todo" && gestionaleEnabled ? (
+            <FascicoloTodoList
+              todo={todo}
+              error={todoError}
+              nameOrder={studentNameOrder}
+              onRetry={() => void loadTodo()}
+              onOpenStudent={(studentId) => {
+                openStudentDetail(studentId);
+                setDrawerTab("fascicolo");
+              }}
+              onGiveGo={setGiveGoStudents}
+            />
+          ) : loading ? (
             <StudentListSkeleton />
           ) : (
             <FadeIn className="space-y-6">
@@ -4847,6 +4933,27 @@ export function AutoscuoleStudentsPage({
         onChanged={() => void loadFormerStudents()}
       />
 
+      {gestionaleEnabled ? (
+        <GiveGoDialog
+          students={giveGoStudents ?? []}
+          open={giveGoStudents !== null}
+          onOpenChange={(next) => {
+            if (!next) setGiveGoStudents(null);
+          }}
+          phasesEnabled={quizCtx?.phasesEnabled ?? ["PRATICA"]}
+          quizSeatsAvailable={quizCtx?.available ?? 0}
+          onDone={(doneIds) => {
+            void loadTodo();
+            void load();
+            void refreshQuizCtx();
+            // Il via dato dalla scheda aperta: fase e schede si aggiornano lì.
+            if (selectedStudentId && doneIds.includes(selectedStudentId)) {
+              void refreshRegisterQuietly(selectedStudentId);
+            }
+          }}
+        />
+      ) : null}
+
       <DetailPanel
         open={panelOpen}
         onOpenChange={(next) => {
@@ -4952,6 +5059,23 @@ export function AutoscuoleStudentsPage({
           ) : register ? (
             <>
               {drawerTab === "summary" && renderPanelSummary()}
+              {drawerTab === "fascicolo" && gestionaleEnabled && (
+                <StudentFascicoloTab
+                  studentId={register.student.id}
+                  reloadKey={register.studentPhase}
+                  onGiveGo={() =>
+                    setGiveGoStudents([
+                      {
+                        studentId: register.student.id,
+                        name: formatStudentName(register.student, studentNameOrder),
+                        firstName: register.student.firstName,
+                        lastName: register.student.lastName,
+                      },
+                    ])
+                  }
+                  onChanged={() => void loadTodo()}
+                />
+              )}
               {drawerTab === "quiz" && (
                 <StudentQuizPanel
                   loading={quizDetailLoading}
@@ -4988,6 +5112,7 @@ export function AutoscuoleStudentsPage({
               : undefined
           }
           onSuccess={({ phase, theoryExamAt, grantedSeat }) => {
+            void loadTodo();
             setRegister((prev) =>
               prev
                 ? {

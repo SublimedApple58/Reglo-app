@@ -9864,6 +9864,25 @@ export async function updateStudentPhase(
       },
     });
 
+    // REG-866 — «Dai il via»: uscendo da «In attesa» verso Teoria o Pratica la
+    // pratica prende la data di iscrizione al registro (`enrolledAt`), una
+    // volta sola. Solo a modulo «Gestionale» acceso: a modulo spento il cambio
+    // fase resta identico a prima.
+    if (
+      studentMember.studentPhase === "AWAITING" &&
+      (payload.phase === "TEORIA" || payload.phase === "PRATICA") &&
+      (await isGestionaleEnabled(membership.companyId))
+    ) {
+      const enrolling = await findCurrentCase(
+        prisma,
+        { companyId: membership.companyId, studentId: payload.studentId },
+        { id: true, enrolledAt: true },
+      );
+      if (enrolling && !enrolling.enrolledAt) {
+        await prisma.autoscuolaCase.update({ where: { id: enrolling.id }, data: { enrolledAt: now } });
+      }
+    }
+
     // Celebratory push to the student when the owner moves them forward
     // along the journey. The helper itself filters out non-celebratory
     // transitions (e.g. regressions to AWAITING) — fire-and-forget.

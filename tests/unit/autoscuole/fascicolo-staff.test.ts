@@ -1,0 +1,358 @@
+import type { StudentDocumentItem } from "@/lib/autoscuole/documents/service";
+import { redoReasonsFor } from "@/lib/autoscuole/fascicolo/redo";
+import { buildStaffFascicolo, type StaffFascicoloInput } from "@/lib/autoscuole/fascicolo/staff-view";
+import { buildFascicoloTodo, expiryLabel, type FascicoloTodoStudent } from "@/lib/autoscuole/fascicolo/todo";
+import { personalDataView, type PersonalDataRow } from "@/lib/autoscuole/personal-data";
+import { buildAppDossier } from "@/lib/autoscuole/student-checks/app-dossier";
+
+const TODAY = "2026-12-10";
+
+// Luca Rossi, nato a Roma il 3/9/2004: codice fiscale coerente.
+const LUCA: PersonalDataRow = {
+  id: "stu-1",
+  name: "Luca Rossi",
+  birthDate: new Date("2004-09-03T00:00:00Z"),
+  firstName: "Luca",
+  lastName: "Rossi",
+  taxCode: "RSSLCU04P03H501F",
+  sex: "M",
+  birthMunicipalityCode: "H501",
+  birthProvince: "RM",
+  birthCountry: null,
+  birthForeignPlace: null,
+  citizenship: "ITA",
+  residenceProvince: "RM",
+  residenceMunicipalityCode: "H501",
+  residenceStreetType: "Via",
+  residenceStreet: "Appia Nuova",
+  residenceNumber: "231",
+  residencePostalCode: "00183",
+  personalDataConfirmedAt: null,
+  personalDataConfirmedById: null,
+};
+
+const doc = (
+  key: string,
+  kind: string,
+  status: StudentDocumentItem["status"],
+  over: Partial<NonNullable<StudentDocumentItem["document"]>> = {},
+): StudentDocumentItem => ({
+  requirement: { key, kind, holder: "student", label: key, required: true, twoSided: true } as StudentDocumentItem["requirement"],
+  status,
+  document:
+    status === "missing"
+      ? null
+      : {
+          id: `doc-${key}`,
+          documentType: kind === "identity" ? "identity_card" : null,
+          number: "CA12345AB",
+          issuer: null,
+          issuedAt: null,
+          expiresAt: "2032-09-03",
+          confirmedAt: status === "ok" ? "2026-12-09T10:00:00.000Z" : null,
+          readAt: null,
+          readData: null,
+          front: "https://example.test/front.jpg",
+          back: null,
+          ...over,
+        },
+});
+
+/** Un fascicolo completo e tutto confermato; ogni test cambia solo quello che serve. */
+function input(over: Partial<StaffFascicoloInput> = {}, row: PersonalDataRow = LUCA): StaffFascicoloInput {
+  const partial: Omit<StaffFascicoloInput, "dossier"> = {
+    student: { id: row.id, name: `${row.firstName} ${row.lastName}`, firstName: row.firstName, phase: "PRATICA" },
+    personal: personalDataView(row, TODAY),
+    personalConfirmedBySchool: false,
+    documents: [doc("identity", "identity", "ok"), doc("health_card", "health_card", "ok")],
+    medical: {
+      caseId: "case-1",
+      protocol: "2026/51977",
+      visitAt: "2026-12-05",
+      doctorType: "monocratic",
+      expiresAt: "2027-03-05",
+      restrictionCodes: [],
+      historyVerifiedAt: "2026-12-09",
+      historyVerifiedBy: "Anna",
+    },
+    photo: { url: null, present: true, verifiedAt: "2026-12-09", verifiedBy: "Anna" },
+    signature: { url: null, present: true },
+    contract: { signedAt: "2026-12-08", docs: [{ title: "Contratto", body: "…" }] },
+    guardian: null,
+    today: TODAY,
+    ...over,
+  };
+  const photoVerified = Boolean(partial.photo.verifiedAt);
+  const dossier =
+    over.dossier ??
+    buildAppDossier({
+      dossier: {
+        firstName: row.firstName,
+        lastName: row.lastName,
+        taxCode: row.taxCode,
+        sex: row.sex === "M" || row.sex === "F" ? row.sex : null,
+        birthDate: row.birthDate?.toISOString().slice(0, 10),
+        birthMunicipalityCode: row.birthMunicipalityCode,
+        citizenship: row.citizenship,
+        residenceProvince: row.residenceProvince,
+        residenceMunicipalityCode: row.residenceMunicipalityCode,
+        residenceStreetType: row.residenceStreetType,
+        residenceStreet: row.residenceStreet,
+        residenceNumber: row.residenceNumber,
+        residencePostalCode: row.residencePostalCode,
+        identityDocument: partial.documents.find((d) => d.requirement.key === "identity")?.document
+          ? { number: "CA12345AB", expiresAt: "2032-09-03" }
+          : null,
+        medical: partial.medical
+          ? { protocol: partial.medical.protocol, visitAt: partial.medical.visitAt, doctorType: partial.medical.doctorType, expiresAt: partial.medical.expiresAt }
+          : null,
+        licenseCategory: "B",
+      },
+      hasPhoto: partial.photo.present,
+      hasSignature: partial.signature.present,
+      displayName: partial.student.name,
+      contractSigned: Boolean(partial.contract.signedAt),
+      pendingReview: { photo_signature: partial.photo.present && !photoVerified },
+      redos: partial.redos,
+      today: TODAY,
+    });
+  return { ...partial, dossier };
+}
+
+describe("fascicolo per la segreteria (REG-865)", () => {
+  it("tutto a posto: «Fascicolo completo», niente da confermare", () => {
+    const view = buildStaffFascicolo(input());
+    expect(view.lead).toMatchObject({ kind: "complete", title: "Fascicolo completo" });
+    expect(view.reviews).toEqual([]);
+    expect(view.missing).toEqual([]);
+    expect(view.reviewSummary).toBeNull();
+    expect(view.sections.documents.map((r) => r.id)).toEqual(["identity", "health_card", "medical", "photo"]);
+    // Righe a posto: niente in nero.
+    expect([...view.sections.data, ...view.sections.documents, ...view.sections.signatures].some((r) => r.strong)).toBe(false);
+  });
+
+  it("codice fiscale che non torna col luogo: un dato da confermare sulla tessera", () => {
+    // Stesso allievo, ma nel codice c'è Milano (F205) invece di Roma.
+    const view = buildStaffFascicolo(input({}, { ...LUCA, taxCode: "RSSLCU04P03F205I" }));
+    expect(view.lead).toMatchObject({ kind: "review", title: "Un dato da confermare", cta: "Guarda la tessera", entry: "health_card" });
+    expect(view.sections.data.find((r) => r.id === "birth")).toMatchObject({ value: "Da confermare", strong: true });
+    const entry = view.entries.health_card;
+    expect(entry.review).toBe("todo");
+    expect(entry.fields.find((f) => f.attention)?.key).toBe("birthPlace");
+    expect(entry.action).toEqual({ kind: "document", requirement: "health_card", withPersonalData: true });
+  });
+
+  it("confermato dalla segreteria: il 🟡 non c'è più", () => {
+    const row = { ...LUCA, taxCode: "RSSLCU04P03F205I" };
+    const view = buildStaffFascicolo(input({ personalConfirmedBySchool: true }, row));
+    expect(view.reviews).not.toContain("health_card");
+    expect(view.sections.data.find((r) => r.id === "birth")?.value).toBe("Confermato");
+  });
+
+  it("foto da verificare: una voce da confermare, come il certificato", () => {
+    const view = buildStaffFascicolo(input({ photo: { url: null, present: true, verifiedAt: null, verifiedBy: null } }));
+    expect(view.reviews).toEqual(["photo"]);
+    expect(view.lead).toMatchObject({ kind: "review", title: "Foto da confermare", cta: "Guarda la foto" });
+    expect(view.sections.documents.find((r) => r.id === "photo")).toMatchObject({ value: "Da confermare", strong: true });
+    expect(view.entries.photo.action).toEqual({ kind: "photo" });
+  });
+
+  it("più voci: prima quelle da confermare, in ordine", () => {
+    const view = buildStaffFascicolo(
+      input({
+        documents: [doc("identity", "identity", "review"), doc("health_card", "health_card", "ok")],
+        photo: { url: null, present: true, verifiedAt: null, verifiedBy: null },
+      }),
+    );
+    expect(view.reviews).toEqual(["identity", "photo"]);
+    expect(view.lead).toMatchObject({ kind: "review", title: "2 voci da confermare", entry: "identity" });
+    expect(view.reviewSummary).toBe("Documento d'identità e foto da confermare");
+  });
+
+  describe("via all'account (REG-866)", () => {
+    it("in attesa e completo: manca solo il via", () => {
+      const base = input();
+      const view = buildStaffFascicolo({ ...base, student: { ...base.student, phase: "AWAITING" } });
+      expect(view.lead).toEqual({
+        kind: "go",
+        complete: true,
+        title: "Fascicolo completo",
+        text: "Dati e documenti controllati. Manca solo il tuo via.",
+      });
+    });
+
+    it("in attesa con qualcosa che manca: il via si può dare lo stesso, ma lo dice", () => {
+      const base = input({ medical: null, contract: { signedAt: null, docs: [] } });
+      const view = buildStaffFascicolo({ ...base, student: { ...base.student, phase: "AWAITING" } });
+      expect(view.lead).toMatchObject({ kind: "go", complete: false, title: "Luca aspetta il tuo via" });
+      expect(view.lead.text).toBe("Certificato medico, contratto e privacy: tocca a Luca. Puoi dare il via lo stesso.");
+    });
+
+    it("prima si conferma, poi si dà il via: con una voce da confermare la card è quella", () => {
+      const base = input({ photo: { url: null, present: true, verifiedAt: null, verifiedBy: null } });
+      const view = buildStaffFascicolo({ ...base, student: { ...base.student, phase: "AWAITING" } });
+      expect(view.lead.kind).toBe("review");
+    });
+  });
+
+  describe("«Chiedi di rifare»", () => {
+    const redo = {
+      target: "photo" as const,
+      reasons: redoReasonsFor("photo").slice(0, 1),
+      note: null,
+      message: "Foto da rifare: il viso non si vede bene.",
+      requestedAt: new Date("2026-12-10T08:00:00Z"),
+      requestedById: "staff-1",
+      requestedBy: "Anna",
+    };
+
+    it("ogni voce dice cosa si può rimandare, con i motivi adatti", () => {
+      const view = buildStaffFascicolo(input());
+      expect(view.entries.photo.redoOptions.map((o) => o.target)).toEqual(["photo", "signature"]);
+      expect(view.entries.identity.redoOptions[0].reasons).toEqual(redoReasonsFor("identity"));
+      expect(view.entries.medical.redoOptions.map((o) => o.target)).toEqual(["medical_certificate"]);
+      // Il contratto è firmato o no: non si rimanda.
+      expect(view.entries.contract.redoOptions).toEqual([]);
+    });
+
+    it("rimandata: si vede subito quando e perché, e che si aspetta l'allievo", () => {
+      const view = buildStaffFascicolo(input({ redos: [{ ...redo, state: "open" }] }));
+      // Né «Manca» né «Da confermare»: uno stato suo.
+      expect(view.sections.documents.find((r) => r.id === "photo")).toMatchObject({
+        description: "Chiesto di rifare il 10 dicembre. Foto da rifare: il viso non si vede bene.",
+        value: "In attesa di Luca",
+        strong: false,
+        sentBack: true,
+      });
+      expect(view.lead).toEqual({
+        kind: "waiting",
+        title: "In attesa di Luca",
+        text: "Chiesto il 10 dicembre. Foto da rifare: il viso non si vede bene.",
+      });
+      expect(view.sentBack).toEqual([
+        { target: "photo", message: "Foto da rifare: il viso non si vede bene.", requestedOn: "10 dicembre", requestedDay: "2026-12-10" },
+      ]);
+      expect(view.reviews).toEqual([]);
+    });
+
+    it("rimandata e manca dell'altro: prima il rimandato con il motivo, poi cosa manca", () => {
+      const view = buildStaffFascicolo(input({ medical: null, redos: [{ ...redo, state: "open" }] }));
+      expect(view.lead).toMatchObject({ kind: "waiting", title: "In attesa di Luca" });
+      expect(view.lead.text).toBe("Chiesto il 10 dicembre. Foto da rifare: il viso non si vede bene. Manca anche: certificato medico.");
+      expect(view.sections.documents.find((r) => r.id === "medical")).toMatchObject({ value: "Manca", strong: false });
+      expect(view.sections.documents.find((r) => r.id === "medical")?.sentBack).toBeUndefined();
+    });
+
+    it("rimandata: niente da confermare, e «Dai il via» avvisa", () => {
+      const base = input({ redos: [{ ...redo, state: "open" }] });
+      const view = buildStaffFascicolo({ ...base, student: { ...base.student, phase: "AWAITING" } });
+      expect(view.reviews).toEqual([]);
+      expect(view.entries.photo).toMatchObject({ review: "none", action: null });
+      expect(view.entries.photo.redo).toEqual([
+        { target: "photo", message: "Foto da rifare: il viso non si vede bene.", requestedOn: "10 dicembre", requestedBy: "Anna" },
+      ]);
+      // «Dai il via» avvisa: non è più un fascicolo completo.
+      expect(view.lead).toMatchObject({ kind: "go", complete: false });
+      expect(view.lead.text).toBe("Chiesto il 10 dicembre. Foto da rifare: il viso non si vede bene. Puoi dare il via lo stesso.");
+    });
+
+    it("rifatta dall'allievo: torna da confermare anche se era già confermata", () => {
+      const view = buildStaffFascicolo(
+        input({
+          documents: [doc("identity", "identity", "ok"), doc("health_card", "health_card", "ok")],
+          redos: [{ ...redo, target: "identity", state: "resubmitted" }],
+        }),
+      );
+      expect(view.reviews).toEqual(["identity"]);
+      expect(view.entries.identity.review).toBe("todo");
+      expect(view.sections.documents.find((r) => r.id === "identity")).toMatchObject({ value: "Da confermare", strong: true });
+    });
+  });
+});
+
+describe("«Da fare oggi» (REG-868)", () => {
+  const student = (over: Partial<FascicoloTodoStudent>, viewInput: StaffFascicoloInput = input()): FascicoloTodoStudent => ({
+    view: buildStaffFascicolo(viewInput),
+    firstName: "Luca",
+    lastName: "Rossi",
+    pinkSheetExpiresAt: null,
+    medicalExpiresAt: null,
+    documents: [],
+    ...over,
+  });
+  const now = new Date("2026-12-10T09:00:00Z");
+  const awaiting = (base = input()) => ({ ...base, student: { ...base.student, phase: "AWAITING" } });
+
+  it("scadenze: in nero ciò che stringe", () => {
+    expect(expiryLabel("2026-12-04", TODAY, true)).toEqual({ when: "Scaduta", strong: true });
+    expect(expiryLabel("2026-12-04", TODAY, false)).toEqual({ when: "Scaduto", strong: true });
+    expect(expiryLabel("2026-12-10", TODAY, false)).toEqual({ when: "Oggi", strong: true });
+    expect(expiryLabel("2026-12-19", TODAY, false)).toEqual({ when: "Tra 9 giorni", strong: true });
+    // A cavallo d'anno, ma vicina: l'anno non serve.
+    expect(expiryLabel("2027-01-20", TODAY, false)).toEqual({ when: "20 gennaio", strong: false });
+  });
+
+  it("tre gruppi: da dare il via, da guardare, in scadenza", () => {
+    const todo = buildFascicoloTodo(
+      [
+        student({}, awaiting()),
+        student({}, input({ photo: { url: null, present: true, verifiedAt: null, verifiedBy: null } })),
+        student({ medicalExpiresAt: "2026-12-19" }),
+        student({ pinkSheetExpiresAt: "2027-01-20", medicalExpiresAt: "2026-12-12" }),
+        student({ documents: [{ kind: "identity", documentType: "identity_card", expiresAt: "2026-12-04" }] }),
+      ],
+      now,
+    );
+    expect(todo.ready).toHaveLength(1);
+    expect(todo.toReview).toEqual([expect.objectContaining({ reason: "Foto da confermare" })]);
+    expect(todo.expiring.map((e) => [e.what, e.when, e.strong])).toEqual([
+      ["Carta d'identità", "Scaduta", true],
+      ["Certificato medico", "Tra 9 giorni", true],
+      // Con il foglio rosa già segnato il certificato non è più una cosa da fare.
+      ["Foglio rosa", "20 gennaio", false],
+    ]);
+    expect(todo.count).toBe(5);
+  });
+
+  it("chi aspetta il via ma ha qualcosa da confermare sta in «Da guardare», non fra i completi", () => {
+    const todo = buildFascicoloTodo(
+      [student({}, awaiting(input({ photo: { url: null, present: true, verifiedAt: null, verifiedBy: null } })))],
+      now,
+    );
+    expect(todo.ready).toEqual([]);
+    expect(todo.toReview).toHaveLength(1);
+  });
+
+  it("rimandate all'allievo: sezione a parte, fuori dal numero delle cose da fare", () => {
+    const redo = {
+      target: "photo" as const,
+      state: "open" as const,
+      reasons: redoReasonsFor("photo").slice(0, 1),
+      note: null,
+      message: "Foto da rifare: il viso non si vede bene.",
+      requestedAt: new Date("2026-12-07T08:00:00Z"),
+      requestedById: "staff-1",
+      requestedBy: "Anna",
+    };
+    const todo = buildFascicoloTodo([student({}, awaiting(input({ redos: [redo] })))], now);
+    expect(todo.sentBack).toEqual([
+      expect.objectContaining({ what: "Foto da rifare: il viso non si vede bene.", since: "Da 3 giorni" }),
+    ]);
+    // Non è fra i completi, non è da guardare, e non fa numero.
+    expect(todo.ready).toEqual([]);
+    expect(todo.toReview).toEqual([]);
+    expect(todo.count).toBe(0);
+  });
+
+  it("scadenze lontane o vecchie non sono «oggi»", () => {
+    const todo = buildFascicoloTodo(
+      [
+        student({ medicalExpiresAt: "2027-03-05" }),
+        student({ documents: [{ kind: "identity", documentType: "passport", expiresAt: "2026-06-01" }] }),
+      ],
+      now,
+    );
+    expect(todo.expiring).toEqual([]);
+    expect(todo.count).toBe(0);
+  });
+});

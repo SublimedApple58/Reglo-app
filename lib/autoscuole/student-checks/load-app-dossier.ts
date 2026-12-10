@@ -7,7 +7,8 @@
  * - documento d'identità e permesso di soggiorno: `AutoscuolaDocument` dell'allievo
  *   (REG-846/849); non confermato = «in verifica»;
  * - foto e firma: `User.image` / `User.signatureKey` (presenza; le misure del
- *   Portale arrivano con T-1.14);
+ *   Portale arrivano con T-1.14); foto non ancora guardata dalla segreteria
+ *   (`photoVerifiedKey` diverso da `image`, REG-865) = «in verifica»;
  * - certificato medico: la pratica (REG-851); anamnestico non ancora verificato
  *   dalla segreteria (REG-962) = «in verifica»;
  * - genitore: `AutoscuolaStudentGuardian` (REG-848);
@@ -23,9 +24,12 @@ import { prisma } from "@/db/prisma";
 import { findCurrentCase } from "@/lib/autoscuole/cases";
 import { withBaseFallback } from "@/lib/autoscuole/enrollment/base-contract";
 import { currentConsents, currentTemplate, missingRequiredConsents, needsSignature } from "@/lib/autoscuole/enrollment";
+import { activeRedos, type RedoRow } from "@/lib/autoscuole/fascicolo/redo";
+import { redoContentOf } from "@/lib/autoscuole/fascicolo/redo-content";
 import { getComune } from "@/lib/geo/italian-places";
 
 import { buildAppDossier, romeDay, type AppDossier } from "./app-dossier";
+import { DATA_REVIEW_CODES } from "./dossier";
 import type { DossierDocument } from "./types";
 
 type Db = Prisma.TransactionClient | typeof prisma;
@@ -39,35 +43,107 @@ const DOCUMENT_TYPE_LABELS: Record<string, string> = {
 
 const isoDay = (d: Date | null | undefined) => (d ? d.toISOString().slice(0, 10) : null);
 
+export const appDossierDocumentSelect = {
+  kind: true,
+  holder: true,
+  requirementKey: true,
+  documentType: true,
+  number: true,
+  expiresAt: true,
+  frontKey: true,
+  backKey: true,
+  confirmedAt: true,
+  confirmedById: true,
+  updatedAt: true,
+} as const;
+
+export const redoRowSelect = {
+  target: true,
+  reasons: true,
+  note: true,
+  snapshot: true,
+  requestedAt: true,
+  requestedById: true,
+  closedAt: true,
+} as const;
+
+/** «Anna Esposito» → «Anna». */
+export const firstNameOf = (name: string | null | undefined) =>
+  name && name !== "NO_NAME" ? name.trim().split(/\s+/)[0] : "";
+
+/** Le righe del DB da cui nasce il fascicolo di un allievo. */
+export const appDossierUserSelect = {
+  name: true,
+  birthDate: true,
+  image: true,
+  signatureKey: true,
+  photoVerifiedKey: true,
+  photoVerifiedAt: true,
+  personalDataConfirmedAt: true,
+  personalDataConfirmedById: true,
+  firstName: true,
+  lastName: true,
+  taxCode: true,
+  sex: true,
+  birthMunicipalityCode: true,
+  birthCountry: true,
+  citizenship: true,
+  residenceProvince: true,
+  residenceMunicipalityCode: true,
+  residenceStreetType: true,
+  residenceStreet: true,
+  residenceNumber: true,
+  residencePostalCode: true,
+} as const;
+
+export type AppDossierRows = {
+  user: Prisma.UserGetPayload<{ select: typeof appDossierUserSelect }> | null;
+  currentCase: {
+    medicalProtocol: string | null;
+    medicalVisitAt: Date | null;
+    medicalDoctorType: string | null;
+    medicalExpiresAt: Date | null;
+    medicalHistoryVerifiedAt: Date | null;
+  } | null;
+  /** I documenti DELL'ALLIEVO (non del genitore), dal più recente. */
+  documents: Array<{
+    kind: string;
+    holder: string;
+    requirementKey: string | null;
+    documentType: string | null;
+    number: string | null;
+    expiresAt: Date | null;
+    frontKey: string | null;
+    backKey: string | null;
+    confirmedAt: Date | null;
+    confirmedById: string | null;
+    updatedAt: Date;
+  }>;
+  guardian: { status: string; firstName: string | null } | null;
+  /** Contratto e informativa pubblicati dall'autoscuola. */
+  templates: Array<{ id: string; kind: string; version: number; publishedAt: Date | null }>;
+  signatures: Array<{
+    subject: string;
+    templateId: string | null;
+    templateVersion: number | null;
+    signerType: string;
+    reviewedAt: Date | null;
+  }>;
+  consents: Array<{ kind: string; granted: boolean; policyVersion: number | null; createdAt: Date }>;
+  /** Richieste «da rifare» non chiuse a mano (REG-865). */
+  redos?: RedoRow[];
+  /** Nome di battesimo di chi le ha chieste, per id. */
+  redoRequesters?: Record<string, string>;
+};
+
 export async function loadAppDossier(
   params: { companyId: string; studentId: string; licenseCategory: string | null },
   db: Db = prisma,
   now: Date = new Date(),
 ): Promise<AppDossier> {
   const { companyId, studentId } = params;
-  const [user, currentCase, documents, guardian, templates, signatures, consents] = await Promise.all([
-    db.user.findUnique({
-      where: { id: studentId },
-      select: {
-        name: true,
-        birthDate: true,
-        image: true,
-        signatureKey: true,
-        firstName: true,
-        lastName: true,
-        taxCode: true,
-        sex: true,
-        birthMunicipalityCode: true,
-        birthCountry: true,
-        citizenship: true,
-        residenceProvince: true,
-        residenceMunicipalityCode: true,
-        residenceStreetType: true,
-        residenceStreet: true,
-        residenceNumber: true,
-        residencePostalCode: true,
-      },
-    }),
+  const [user, currentCase, documents, guardian, templates, signatures, consents, redos] = await Promise.all([
+    db.user.findUnique({ where: { id: studentId }, select: appDossierUserSelect }),
     findCurrentCase(
       db,
       { companyId, studentId },
@@ -80,8 +156,8 @@ export async function loadAppDossier(
       },
     ),
     db.autoscuolaDocument.findMany({
-      where: { companyId, studentId, holder: "student", kind: { in: ["identity", "residence_permit"] } },
-      select: { kind: true, documentType: true, number: true, expiresAt: true, confirmedAt: true, updatedAt: true },
+      where: { companyId, studentId, holder: "student" },
+      select: appDossierDocumentSelect,
       orderBy: { updatedAt: "desc" },
     }),
     db.autoscuolaStudentGuardian.findUnique({
@@ -100,7 +176,44 @@ export async function loadAppDossier(
       where: { companyId, studentId },
       select: { kind: true, granted: true, policyVersion: true, createdAt: true },
     }),
+    db.autoscuolaDossierRedo.findMany({
+      where: { companyId, studentId, closedAt: null },
+      select: redoRowSelect,
+    }),
   ]);
+  const requesterIds = [...new Set(redos.map((r) => r.requestedById).filter((id): id is string => Boolean(id)))];
+  const requesters = requesterIds.length
+    ? await db.user.findMany({ where: { id: { in: requesterIds } }, select: { id: true, name: true } })
+    : [];
+  return appDossierFromRows(
+    {
+      user,
+      currentCase,
+      documents,
+      guardian,
+      templates,
+      signatures,
+      consents,
+      redos,
+      redoRequesters: Object.fromEntries(requesters.map((r) => [r.id, firstNameOf(r.name)])),
+    },
+    { studentId, licenseCategory: params.licenseCategory },
+    now,
+  );
+}
+
+/**
+ * Il fascicolo dalle righe già lette: una sola regola per l'app (un allievo
+ * alla volta) e per la segreteria, che in «Da fare oggi» legge tutti gli
+ * allievi con poche query (REG-868).
+ */
+export function appDossierFromRows(
+  rows: AppDossierRows,
+  params: { studentId: string; licenseCategory: string | null },
+  now: Date = new Date(),
+): AppDossier {
+  const { user, currentCase, documents, guardian, templates, signatures, consents } = rows;
+  const { studentId } = params;
 
   // Documenti: il più recente per tipo.
   const identity = documents.find((d) => d.kind === "identity") ?? null;
@@ -186,7 +299,23 @@ export async function loadAppDossier(
       medical_certificate: medicalDone && !currentCase?.medicalHistoryVerifiedAt,
       // Firma del genitore dal link: «In verifica» finché la segreteria non la guarda (REG-861).
       guardian: guardian?.status === "completed" && !guardianReviewed,
+      // Foto profilo: «In verifica» finché la segreteria non guarda QUELLA foto (REG-865).
+      photo_signature: Boolean(user?.image) && user?.photoVerifiedKey !== user?.image,
     },
+    // I 🟡 sull'anagrafica confermati dalla segreteria con la tessera accanto (REG-865).
+    confirmedCodes:
+      user?.personalDataConfirmedAt &&
+      user.personalDataConfirmedById &&
+      user.personalDataConfirmedById !== studentId
+        ? DATA_REVIEW_CODES
+        : [],
     today: romeDay(now),
+    redos: activeRedos(
+      rows.redos ?? [],
+      redoContentOf({ studentId, user, documents, currentCase }),
+    ).map((redo) => ({
+      ...redo,
+      requestedBy: (redo.requestedById && rows.redoRequesters?.[redo.requestedById]) || null,
+    })),
   });
 }

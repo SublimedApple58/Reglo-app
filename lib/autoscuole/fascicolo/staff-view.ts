@@ -1,0 +1,778 @@
+/**
+ * Il fascicolo di un allievo come lo vede la segreteria nella web app
+ * (REG-865; anteprime approvate REG-844, w01–w03). File puro: prende i dati
+ * già letti e decide cosa mostrare.
+ *
+ * Tre cose:
+ * - la card in alto, UNA sola protagonista, scelta con questa scala: prima ciò
+ *   che la segreteria deve confermare (🟡), poi il via all'account (REG-866),
+ *   poi ciò che manca, infine «Fascicolo completo»;
+ * - le righe delle sezioni Dati, Documenti e Firme (in nero solo ciò che deve
+ *   fare la segreteria);
+ * - le voci che si aprono nella finestra del documento: immagine accanto ai
+ *   dati, e «Conferma».
+ *
+ * «Invia alla Motorizzazione» non è qui: arriva con REG-916.
+ */
+import type { StudentDocumentItem } from "@/lib/autoscuole/documents/service";
+import type { PersonalDataView } from "@/lib/autoscuole/personal-data";
+import { italianDate, romeDay, type AppDossier } from "@/lib/autoscuole/student-checks/app-dossier";
+
+import { redoReasonsFor, redoTargetName, type ActiveRedo, type RedoReason, type RedoTarget } from "./redo";
+
+/* ------------------------------------------------------------------ tipi */
+
+export type FascicoloFieldTarget = "personal" | "document" | "medical";
+
+export type FascicoloField = {
+  key: string;
+  label: string;
+  /** `static` = si legge e basta (nessun campo che poi il server rifiuterebbe). */
+  kind: "text" | "date" | "place" | "static";
+  /** Il testo per chi legge. */
+  text: string;
+  /** Il valore da scrivere: testo, data `YYYY-MM-DD`, codice catastale del comune. */
+  value: string | null;
+  target?: FascicoloFieldTarget;
+  /** Il campo da guardare per primo, con la riga che dice perché. */
+  attention?: boolean;
+  hint?: string;
+};
+
+export type FascicoloMedia =
+  | { kind: "images"; shape: "card" | "portrait"; items: Array<{ url: string; label: string }> }
+  | { kind: "text"; docs: Array<{ title: string; body: string }> }
+  | { kind: "none" };
+
+/** Cosa scrive «Conferma». */
+export type FascicoloEntryAction =
+  | { kind: "document"; requirement: string; withPersonalData: boolean }
+  | { kind: "medical"; caseId: string; receipt: boolean }
+  | { kind: "photo" }
+  | { kind: "guardian" };
+
+export type FascicoloEntry = {
+  key: string;
+  title: string;
+  media: FascicoloMedia;
+  fields: FascicoloField[];
+  /** Riga sotto i campi. */
+  note: string | null;
+  /** `todo` = da confermare dalla segreteria, `done` = già confermato, `none` = niente da confermare. */
+  review: "todo" | "done" | "none";
+  /** «Confermato il 9 dicembre». */
+  doneLine: string | null;
+  action: FascicoloEntryAction | null;
+  /** Cosa si può chiedere di rifare da questa voce, con i motivi rapidi adatti. */
+  redoOptions: Array<{ target: string; name: string; reasons: RedoReason[] }>;
+  /** Richieste «da rifare» ancora aperte su questa voce: si aspetta l'allievo. */
+  redo: Array<{ target: string; message: string; requestedOn: string; requestedBy: string | null }>;
+};
+
+export type FascicoloRow = {
+  id: string;
+  label: string;
+  description: string | null;
+  value: string | null;
+  /** Valore in nero: tocca alla segreteria (o è scaduto). */
+  strong: boolean;
+  thumb: { url: string | null; shape: "card" | "round" } | null;
+  /** La voce che la riga apre. */
+  entry: string | null;
+  /**
+   * Rimandata all'allievo («Chiedi di rifare»): né mancante né da confermare.
+   * La riga dice quando e perché, e a destra «In attesa di …» con il suo segno.
+   */
+  sentBack?: boolean;
+};
+
+export type FascicoloLead =
+  | { kind: "review"; title: string; text: string; cta: string; entry: string }
+  /** Manca solo il via (REG-866). `complete: false` = si può dare lo stesso, ma manca qualcosa. */
+  | { kind: "go"; title: string; text: string; complete: boolean }
+  | { kind: "missing"; title: string; text: string }
+  /** Una o più voci rimandate all'allievo: si aspetta lui. */
+  | { kind: "waiting"; title: string; text: string }
+  | { kind: "complete"; title: string; text: string };
+
+export type StaffFascicolo = {
+  studentId: string;
+  studentName: string;
+  lead: FascicoloLead;
+  sections: { data: FascicoloRow[]; documents: FascicoloRow[]; signatures: FascicoloRow[] };
+  entries: Record<string, FascicoloEntry>;
+  /** Voci che la segreteria deve confermare, in ordine di priorità. */
+  reviews: string[];
+  /** Voci che mancano (tocca all'allievo o al genitore). */
+  missing: string[];
+  awaitingGo: boolean;
+  /** Una riga sola su cosa c'è da confermare, per «Da fare oggi». */
+  reviewSummary: string | null;
+  /** Voci rimandate all'allievo e ancora in attesa, dalla più vecchia. */
+  sentBack: Array<{ target: string; message: string; requestedOn: string; requestedDay: string }>;
+};
+
+export type StaffFascicoloInput = {
+  student: { id: string; name: string; firstName: string | null; phase: string | null };
+  personal: PersonalDataView;
+  /** I dati anagrafici li ha confermati la segreteria (non l'allievo da sé). */
+  personalConfirmedBySchool: boolean;
+  documents: StudentDocumentItem[];
+  medical: {
+    caseId: string;
+    protocol: string | null;
+    visitAt: string | null;
+    doctorType: "monocratic" | "commission" | null;
+    expiresAt: string | null;
+    restrictionCodes: string[];
+    historyVerifiedAt: string | null;
+    historyVerifiedBy: string | null;
+  } | null;
+  photo: { url: string | null; present: boolean; verifiedAt: string | null; verifiedBy: string | null };
+  signature: { url: string | null; present: boolean };
+  contract: { signedAt: string | null; docs: Array<{ title: string; body: string }> };
+  guardian: {
+    firstName: string | null;
+    lastName: string | null;
+    taxCode: string | null;
+    status: "invited" | "completed";
+    signedAt: string | null;
+    reviewedAt: string | null;
+    reviewedBy: string | null;
+  } | null;
+  dossier: AppDossier;
+  /** Richieste «da rifare» vive (`redo.ts`): aperte, oppure rifatte e da confermare. */
+  redos?: ReadonlyArray<ActiveRedo & { requestedBy?: string | null }>;
+  /** Oggi a Roma, `YYYY-MM-DD`. */
+  today: string;
+};
+
+/* ----------------------------------------------------------------- testi */
+
+const IDENTITY_TYPE_LABELS: Record<string, string> = {
+  identity_card: "Carta d'identità",
+  paper_identity_card: "Carta d'identità",
+  passport: "Passaporto",
+  driving_license: "Patente",
+};
+
+const DOCTOR_LABELS = { monocratic: "Medico", commission: "Commissione medica locale" } as const;
+
+const LOW_CONFIDENCE_HINT = "Letto con poca sicurezza: controlla e conferma.";
+
+/** `2031-04-12` → «12/04/2031». */
+export const shortDate = (iso: string) => {
+  const [y, m, d] = iso.slice(0, 10).split("-");
+  return `${d}/${m}/${y}`;
+};
+
+/** `2026-12-07` → «7 dicembre» (con l'anno se non è quello di oggi). */
+export const dayLabel = (iso: string, today: string) => {
+  const full = italianDate(iso.slice(0, 10));
+  return iso.slice(0, 4) === today.slice(0, 4) ? full.replace(/ \d{4}$/, "") : full;
+};
+
+/** «A», «A e B», «A, B e C». */
+export const joinList = (items: string[]) =>
+  items.length <= 1 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} e ${items[items.length - 1]}`;
+
+const lowerFirst = (s: string) => (s ? s[0].toLowerCase() + s.slice(1) : s);
+const upperFirst = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+
+/** L'affidabilità con cui il telefono ha letto un campo (REG-850), se c'è. */
+function readConfidence(readData: unknown, field: string): string | null {
+  if (!readData || typeof readData !== "object") return null;
+  const fields = (readData as { fields?: unknown }).fields;
+  if (!fields || typeof fields !== "object") return null;
+  const entry = (fields as Record<string, unknown>)[field];
+  if (!entry || typeof entry !== "object") return null;
+  const confidence = (entry as { confidence?: unknown }).confidence;
+  return typeof confidence === "string" ? confidence : null;
+}
+
+/** Il campo dell'anagrafica a cui si riferisce un 🟡 del codice fiscale. */
+const FIELD_OF_CODE: Record<string, string> = {
+  tax_code_place_mismatch: "birthPlace",
+  tax_code_birth_date_mismatch: "birthDate",
+  tax_code_surname_mismatch: "taxCode",
+  tax_code_name_mismatch: "taxCode",
+  tax_code_sex_mismatch: "taxCode",
+};
+
+const ENTRY_NAMES: Record<string, string> = {
+  health_card: "tessera sanitaria",
+  identity: "documento d'identità",
+  residence_permit: "permesso di soggiorno",
+  medical: "certificato medico",
+  photo: "foto",
+  guardian: "firma del genitore",
+};
+
+const ENTRY_CTA: Record<string, string> = {
+  health_card: "Guarda la tessera",
+  identity: "Guarda il documento",
+  residence_permit: "Guarda il permesso",
+  medical: "Guarda il certificato",
+  photo: "Guarda la foto",
+  guardian: "Guarda la firma",
+};
+
+/* ------------------------------------------------------------ costruzione */
+
+export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo {
+  const { personal, documents, medical, photo, signature, contract, guardian, dossier, today } = input;
+  const f = personal.fields;
+  const firstName = input.student.firstName || f.firstName || input.student.name.split(" ")[0] || "l'allievo";
+  const docOf = (key: string) => documents.find((d) => d.requirement.key === key) ?? null;
+
+  // I 🟡 dell'anagrafica (codice fiscale che non torna), finché la segreteria non li conferma.
+  const dataIssues = input.personalConfirmedBySchool
+    ? []
+    : personal.checks.flatMap((c) => c.issues.filter((i) => i.severity === "review"));
+  const dataReview = dataIssues.length > 0;
+
+  const entries: Record<string, FascicoloEntry> = {};
+  let reviews: string[] = [];
+
+  /* --- tessera sanitaria: è lì che si controllano nascita e codice fiscale */
+  const health = docOf("health_card");
+  const birthPlaceText = f.birthMunicipality
+    ? `${f.birthMunicipality.name ?? f.birthMunicipality.code}${f.birthMunicipality.province ? ` (${f.birthMunicipality.province})` : ""}`
+    : f.birthCountry
+      ? [f.birthForeignPlace, f.birthCountry.name ?? f.birthCountry.code].filter(Boolean).join(", ")
+      : "";
+  if (health?.document) {
+    const attentionKey =
+      dataIssues.map((i) => FIELD_OF_CODE[i.code]).find(Boolean) ??
+      (["birthPlace", "birthDate", "taxCode"] as const).find(
+        (key) => readConfidence(health.document?.readData, key) === "low",
+      ) ??
+      null;
+    const hintFor = (key: string) =>
+      attentionKey !== key
+        ? undefined
+        : (dataIssues.find((i) => FIELD_OF_CODE[i.code] === key)?.message ?? LOW_CONFIDENCE_HINT);
+    const needs = health.status === "review" || dataReview;
+    entries.health_card = {
+      key: "health_card",
+      title: "Tessera sanitaria",
+      media: images("card", health),
+      fields: [
+        {
+          key: "birthPlace",
+          label: "Luogo di nascita",
+          // Nati all'estero: stato e località li corregge l'allievo dall'app.
+          kind: f.birthCountry ? "static" : "place",
+          text: birthPlaceText,
+          value: f.birthMunicipality?.code ?? null,
+          target: "personal",
+          attention: attentionKey === "birthPlace",
+          hint: hintFor("birthPlace"),
+        },
+        {
+          key: "birthDate",
+          label: "Data di nascita",
+          kind: "date",
+          text: f.birthDate ? shortDate(f.birthDate) : "",
+          value: f.birthDate,
+          target: "personal",
+          attention: attentionKey === "birthDate",
+          hint: hintFor("birthDate"),
+        },
+        {
+          key: "taxCode",
+          label: "Codice fiscale",
+          kind: "text",
+          text: f.taxCode ?? "",
+          value: f.taxCode,
+          target: "personal",
+          attention: attentionKey === "taxCode",
+          hint: hintFor("taxCode"),
+        },
+      ],
+      note: null,
+      review: needs ? "todo" : health.status === "ok" ? "done" : "none",
+      doneLine: !needs && health.document.confirmedAt ? `Confermata il ${dayLabel(health.document.confirmedAt, today)}` : null,
+      action: { kind: "document", requirement: "health_card", withPersonalData: true },
+      redoOptions: [],
+      redo: [],
+    };
+    if (needs) reviews.push("health_card");
+  }
+
+  /* --- documento d'identità, permesso di soggiorno, documenti in più */
+  const identity = docOf("identity");
+  const identityTitle = identity?.document?.documentType
+    ? (IDENTITY_TYPE_LABELS[identity.document.documentType] ?? "Documento d'identità")
+    : "Documento d'identità";
+  const numberAndExpiry = (item: StudentDocumentItem): FascicoloField[] => [
+    {
+      key: "number",
+      label: "Numero",
+      kind: "text",
+      text: item.document?.number ?? "",
+      value: item.document?.number ?? null,
+      target: "document",
+      attention: readConfidence(item.document?.readData, "documentNumber") === "low",
+      hint: readConfidence(item.document?.readData, "documentNumber") === "low" ? LOW_CONFIDENCE_HINT : undefined,
+    },
+    {
+      key: "expiresAt",
+      label: "Scadenza",
+      kind: "date",
+      text: item.document?.expiresAt ? shortDate(item.document.expiresAt) : "",
+      value: item.document?.expiresAt ?? null,
+      target: "document",
+    },
+  ];
+  const documentEntry = (item: StudentDocumentItem, key: string, title: string, extra: FascicoloField[] = []) => {
+    if (!item.document) return;
+    entries[key] = {
+      key,
+      title,
+      media: images("card", item),
+      fields: [...extra, ...numberAndExpiry(item)],
+      note: item.status === "expired" ? "Il documento è scaduto: l'allievo deve caricarne uno nuovo." : null,
+      review: item.status === "review" ? "todo" : item.status === "ok" ? "done" : "none",
+      doneLine:
+        item.status === "ok" && item.document.confirmedAt
+          ? `Confermato il ${dayLabel(item.document.confirmedAt, today)}`
+          : null,
+      action: item.status === "expired" ? null : { kind: "document", requirement: item.requirement.key, withPersonalData: false },
+      redoOptions: [],
+      redo: [],
+    };
+    if (item.status === "review") reviews.push(key);
+  };
+  if (identity) {
+    documentEntry(identity, "identity", identityTitle, [
+      { key: "firstName", label: "Nome", kind: "text", text: f.firstName ?? "", value: f.firstName, target: "personal" },
+      { key: "lastName", label: "Cognome", kind: "text", text: f.lastName ?? "", value: f.lastName, target: "personal" },
+    ]);
+  }
+  const permit = docOf("residence_permit");
+  if (permit) documentEntry(permit, "residence_permit", "Permesso di soggiorno");
+
+  /* --- certificato medico: ricevuta accanto al protocollo, anamnestico verificato */
+  const receipt = docOf("medical_receipt");
+  const medicalDone = Boolean(medical?.protocol);
+  const medicalExpired = Boolean(medical?.expiresAt && medical.expiresAt < today);
+  const medicalNeeds = medicalDone && !medicalExpired && !medical?.historyVerifiedAt;
+  if (medical && (medicalDone || receipt?.document)) {
+    entries.medical = {
+      key: "medical",
+      title: "Certificato medico",
+      media: receipt ? images("card", receipt) : { kind: "none" },
+      fields: [
+        { key: "protocol", label: "Protocollo", kind: "text", text: medical.protocol ?? "", value: medical.protocol, target: "medical" },
+        {
+          key: "visitAt",
+          label: "Data della visita",
+          kind: "date",
+          text: medical.visitAt ? shortDate(medical.visitAt) : "",
+          value: medical.visitAt,
+          target: "medical",
+        },
+        ...(medical.doctorType
+          ? [{ key: "doctorType", label: "Visitato da", kind: "static" as const, text: DOCTOR_LABELS[medical.doctorType], value: null }]
+          : []),
+        ...(medical.expiresAt
+          ? [{ key: "medicalExpiresAt", label: "Vale fino al", kind: "static" as const, text: italianDate(medical.expiresAt), value: null }]
+          : []),
+        ...(medical.restrictionCodes.length
+          ? [{ key: "restrictions", label: "Prescrizioni", kind: "static" as const, text: medical.restrictionCodes.join(", "), value: null }]
+          : []),
+      ],
+      note: medicalExpired
+        ? "Il certificato è scaduto: serve una nuova visita."
+        : medicalNeeds
+          ? "Conferma quando hai visto il certificato anamnestico del medico curante."
+          : null,
+      review: medicalNeeds ? "todo" : medical.historyVerifiedAt ? "done" : "none",
+      doneLine: medical.historyVerifiedAt
+        ? `Verificato${medical.historyVerifiedBy ? ` da ${medical.historyVerifiedBy}` : ""} il ${dayLabel(medical.historyVerifiedAt, today)}`
+        : null,
+      action: medicalDone && !medicalExpired ? { kind: "medical", caseId: medical.caseId, receipt: Boolean(receipt?.document) } : null,
+      redoOptions: [],
+      redo: [],
+    };
+    if (medicalNeeds) reviews.push("medical");
+  }
+
+  /* --- foto profilo (da lì si ritaglia la fototessera) e firma */
+  const photoNeeds = photo.present && !photo.verifiedAt;
+  if (photo.present || signature.present) {
+    entries.photo = {
+      key: "photo",
+      title: "Foto e firma",
+      media: {
+        kind: "images",
+        shape: "portrait",
+        items: [
+          ...(photo.url ? [{ url: photo.url, label: "Foto" }] : []),
+          ...(signature.url ? [{ url: signature.url, label: "Firma" }] : []),
+        ],
+      },
+      fields: [
+        { key: "photoState", label: "Foto", kind: "static", text: photo.present ? "Caricata dall'allievo" : "Manca", value: null },
+        { key: "signatureState", label: "Firma", kind: "static", text: signature.present ? "Fatta sul telefono" : "Manca", value: null },
+      ],
+      note: photoNeeds ? "Da questa foto si ritaglia la fototessera: volto intero, di fronte, sfondo chiaro." : null,
+      review: photoNeeds ? "todo" : photo.verifiedAt ? "done" : "none",
+      doneLine: photo.verifiedAt
+        ? `Confermata${photo.verifiedBy ? ` da ${photo.verifiedBy}` : ""} il ${dayLabel(photo.verifiedAt, today)}`
+        : null,
+      action: photo.present ? { kind: "photo" } : null,
+      redoOptions: [],
+      redo: [],
+    };
+    if (photoNeeds) reviews.push("photo");
+  }
+
+  /* --- genitore: documento accanto ai suoi dati, firma da guardare */
+  const guardianName = guardian ? [guardian.firstName, guardian.lastName].filter(Boolean).join(" ") : "";
+  const guardianDoc = docOf("guardian:identity");
+  const guardianNeeds = guardian?.status === "completed" && !guardian.reviewedAt;
+  if (guardian?.status === "completed") {
+    entries.guardian = {
+      key: "guardian",
+      title: guardianName || "Genitore",
+      media: guardianDoc ? images("card", guardianDoc) : { kind: "none" },
+      fields: [
+        { key: "guardianName", label: "Nome e cognome", kind: "static", text: guardianName, value: null },
+        { key: "guardianTaxCode", label: "Codice fiscale", kind: "static", text: guardian.taxCode ?? "", value: null },
+        ...(guardianDoc?.document?.number
+          ? [{ key: "guardianDocNumber", label: "Documento", kind: "static" as const, text: guardianDoc.document.number, value: null }]
+          : []),
+        ...(guardianDoc?.document?.expiresAt
+          ? [{ key: "guardianDocExpiry", label: "Scadenza", kind: "static" as const, text: shortDate(guardianDoc.document.expiresAt), value: null }]
+          : []),
+      ],
+      note: guardianNeeds ? "Ha firmato dal link: controlla che il documento sia il suo." : null,
+      review: guardianNeeds ? "todo" : "done",
+      doneLine: guardian.reviewedAt
+        ? `Guardata${guardian.reviewedBy ? ` da ${guardian.reviewedBy}` : ""} il ${dayLabel(guardian.reviewedAt, today)}`
+        : null,
+      action: { kind: "guardian" },
+      redoOptions: [],
+      redo: [],
+    };
+    if (guardianNeeds) reviews.push("guardian");
+  }
+
+  /* --- contratto e privacy: il testo firmato accanto al registro */
+  if (contract.signedAt && contract.docs.length) {
+    entries.contract = {
+      key: "contract",
+      title: "Contratto e privacy",
+      media: { kind: "text", docs: contract.docs },
+      fields: [
+        { key: "signedBy", label: "Firmato da", kind: "static", text: input.student.name, value: null },
+        { key: "signedAt", label: "Quando", kind: "static", text: italianDate(contract.signedAt.slice(0, 10)), value: null },
+        { key: "signedHow", label: "Come", kind: "static", text: "Dall'app, con la casella di conferma", value: null },
+      ],
+      note: null,
+      review: "none",
+      doneLine: null,
+      action: null,
+      redoOptions: [],
+      redo: [],
+    };
+  }
+
+  /* --- documenti in più chiesti dall'autoscuola */
+  const extras = documents.filter((d) => d.requirement.key.startsWith("other:"));
+  for (const item of extras) documentEntry(item, item.requirement.key, item.requirement.label);
+
+  /* --- «Chiedi di rifare»: cosa si può rimandare da ogni voce e cosa è già stato rimandato */
+  const redos = input.redos ?? [];
+  const targetsOf = (key: string): string[] =>
+    key === "medical"
+      ? ["medical_certificate"]
+      : key === "photo"
+        ? [...(photo.present ? ["photo"] : []), ...(signature.present ? ["signature"] : [])]
+        : key === "guardian" || key === "contract"
+          ? []
+          : [key];
+  for (const entry of Object.values(entries)) {
+    const targets = targetsOf(entry.key);
+    entry.redoOptions = targets.map((target) => ({
+      target,
+      name: redoTargetName(target as RedoTarget, entry.title),
+      reasons: redoReasonsFor(target as RedoTarget),
+    }));
+    entry.redo = redos
+      .filter((r) => r.state === "open" && targets.includes(r.target))
+      .map((r) => ({
+        target: r.target,
+        message: r.message,
+        requestedOn: dayLabel(romeDay(r.requestedAt), today),
+        requestedBy: r.requestedBy ?? null,
+      }));
+    if (entry.redo.length) {
+      // Rimandata: tocca all'allievo, qui non c'è niente da confermare.
+      entry.review = "none";
+      entry.action = null;
+      entry.doneLine = null;
+      entry.note = null;
+      reviews = reviews.filter((key) => key !== entry.key);
+    } else if (entry.action && entry.review !== "todo" && redos.some((r) => r.state === "resubmitted" && targets.includes(r.target))) {
+      // Rifatta dall'allievo: torna da confermare, anche se era già confermata.
+      entry.review = "todo";
+      entry.doneLine = null;
+      reviews.push(entry.key);
+    }
+  }
+  const sentBack = redos
+    .filter((r) => r.state === "open")
+    .sort((x, y) => x.requestedAt.getTime() - y.requestedAt.getTime())
+    .map((r) => ({
+      target: r.target,
+      message: r.message,
+      requestedOn: dayLabel(romeDay(r.requestedAt), today),
+      requestedDay: romeDay(r.requestedAt),
+    }));
+
+  /**
+   * Il valore della riga segue la voce. Tre stati che non si confondono:
+   * «Manca» (grigio), «Da confermare» (nero, tocca alla segreteria) e la voce
+   * rimandata: quando e perché sotto il nome, «In attesa di …» a destra.
+   */
+  const followEntry = (item: FascicoloRow): FascicoloRow => {
+    const entry = item.entry ? entries[item.entry] : null;
+    if (!entry) return item;
+    if (entry.redo.length) {
+      return {
+        ...item,
+        description: `Chiesto di rifare il ${entry.redo[0].requestedOn}. ${entry.redo.map((r) => r.message).join(" ")}`,
+        value: `In attesa di ${firstName}`,
+        strong: false,
+        sentBack: true,
+      };
+    }
+    if (entry.review === "todo" && !item.strong) return { ...item, value: "Da confermare", strong: true };
+    return item;
+  };
+
+  /* ------------------------------------------------------------- righe */
+  const missingValue = (text = "Manca"): Pick<FascicoloRow, "value" | "strong"> => ({ value: text, strong: false });
+  const confirmValue = (text = "Da confermare"): Pick<FascicoloRow, "value" | "strong"> => ({ value: text, strong: true });
+  const noValue: Pick<FascicoloRow, "value" | "strong"> = { value: null, strong: false };
+
+  const fullName = [f.firstName, f.lastName].filter(Boolean).join(" ");
+  const residence = f.residence;
+  const residenceText = [
+    [residence.streetType, residence.street, residence.number].filter(Boolean).join(" "),
+    [residence.postalCode, residence.municipality?.name].filter(Boolean).join(" "),
+  ]
+    .filter(Boolean)
+    .join(", ");
+  const born = f.sex === "F" ? "Nata" : f.sex === "M" ? "Nato" : "Nascita";
+
+  const data: FascicoloRow[] = [
+    row("name", "Nome e cognome", null, fullName ? { value: fullName, strong: false } : missingValue()),
+    row("taxCode", "Codice fiscale", null, f.taxCode ? { value: f.taxCode, strong: false } : missingValue()),
+    row(
+      "birth",
+      f.birthDate ? (born === "Nascita" ? `Nascita, ${italianDate(f.birthDate)}` : `${born} il ${italianDate(f.birthDate)}`) : "Data e luogo di nascita",
+      birthPlaceText ? `a ${birthPlaceText}` : null,
+      !f.birthDate || !birthPlaceText
+        ? missingValue()
+        : dataReview
+          ? confirmValue()
+          : input.personalConfirmedBySchool || health?.status === "ok"
+            ? { value: "Confermato", strong: false }
+            : noValue,
+    ),
+    row("residence", "Residenza", null, residenceText ? { value: residenceText, strong: false } : missingValue()),
+  ];
+
+  const documentRow = (item: StudentDocumentItem, key: string, label: string, description: string | null): FascicoloRow =>
+    row(
+      key,
+      label,
+      description,
+      item.status === "missing"
+        ? missingValue()
+        : item.status === "expired"
+          ? { value: "Scaduto", strong: true }
+          : item.status === "review" || (key === "health_card" && dataReview)
+            ? confirmValue()
+            : noValue,
+      { url: item.document?.front ?? null, shape: "card" },
+      entries[key] ? key : null,
+    );
+  const expiryLine = (item: StudentDocumentItem) =>
+    [item.document?.number, item.document?.expiresAt ? `scade il ${shortDate(item.document.expiresAt)}` : null]
+      .filter(Boolean)
+      .join(" · ") || null;
+
+  const docRows: FascicoloRow[] = [];
+  if (identity) docRows.push(documentRow(identity, "identity", identityTitle, expiryLine(identity)));
+  if (health) {
+    docRows.push(
+      documentRow(
+        health,
+        "health_card",
+        "Tessera sanitaria",
+        health.document?.expiresAt ? `Scade il ${shortDate(health.document.expiresAt)}` : null,
+      ),
+    );
+  }
+  if (permit) docRows.push(documentRow(permit, "residence_permit", "Permesso di soggiorno", expiryLine(permit)));
+  docRows.push(
+    row(
+      "medical",
+      "Certificato medico",
+      medicalDone
+        ? [
+            `Protocollo ${medical!.protocol}`,
+            medical!.visitAt ? `visita del ${shortDate(medical!.visitAt).slice(0, 5)}` : null,
+            medical!.restrictionCodes.some((c) => c.startsWith("01")) ? "con lenti" : null,
+          ]
+            .filter(Boolean)
+            .join(" · ")
+        : null,
+      !medicalDone ? missingValue() : medicalExpired ? { value: "Scaduto", strong: true } : medicalNeeds ? confirmValue() : noValue,
+      { url: receipt?.document?.front ?? null, shape: "card" },
+      entries.medical ? "medical" : null,
+    ),
+  );
+  docRows.push(
+    row(
+      "photo",
+      "Foto e firma",
+      photo.present && signature.present ? (photo.verifiedAt ? "Foto confermata, firma fatta" : "Foto e firma caricate") : null,
+      !photo.present && !signature.present
+        ? missingValue("Mancano")
+        : !photo.present
+          ? missingValue("Manca la foto")
+          : photoNeeds
+            ? confirmValue()
+            : !signature.present
+              ? missingValue("Manca la firma")
+              : noValue,
+      { url: photo.url, shape: "round" },
+      entries.photo ? "photo" : null,
+    ),
+  );
+  for (const item of extras) docRows.push(documentRow(item, item.requirement.key, item.requirement.label, expiryLine(item)));
+
+  const signatures: FascicoloRow[] = [
+    row(
+      "contract",
+      "Contratto e privacy",
+      contract.signedAt ? `Firmato da ${firstName} il ${dayLabel(contract.signedAt, today)}` : null,
+      contract.signedAt ? noValue : missingValue("Da firmare"),
+      null,
+      entries.contract ? "contract" : null,
+    ),
+  ];
+  const guardianItem = dossier.items.find((i) => i.key === "guardian");
+  if (guardianItem || guardian) {
+    signatures.push(
+      row(
+        "guardian",
+        guardianName || "Genitore",
+        guardian?.status === "completed"
+          ? `Ha firmato${guardian.signedAt ? ` il ${dayLabel(guardian.signedAt, today)}` : ""} dal link`
+          : guardian
+            ? "Il link è partito, non ha ancora firmato"
+            : `${firstName} non l'ha ancora indicato`,
+        guardian?.status !== "completed" ? missingValue("In attesa") : guardianNeeds ? confirmValue("Da guardare") : noValue,
+        null,
+        entries.guardian ? "guardian" : null,
+      ),
+    );
+  }
+
+  /* ------------------------------------------------------ card in alto */
+  const todo = dossier.items.filter((i) => i.state === "todo");
+  const waiting = dossier.items.filter((i) => i.state === "waiting");
+  const missing = [...todo, ...waiting].map((i) => i.key);
+  const missingText = (() => {
+    const parts: string[] = [];
+    const toDo = todo.filter((i) => i.redo.length === 0);
+    // Prima ciò che è stato rimandato, con il motivo; poi ciò che manca.
+    if (sentBack.length) parts.push(`Chiesto il ${sentBack[0].requestedOn}. ${sentBack.map((r) => r.message).join(" ")}`);
+    // Virgole e basta: alcune voci hanno già una «e» nel nome («Contratto e privacy»).
+    if (toDo.length) parts.push(`${sentBack.length ? "Manca anche: " : ""}${(sentBack.length ? lowerFirst : upperFirst)(toDo.map((i) => lowerFirst(i.title)).join(", "))}${sentBack.length ? "." : `: tocca a ${firstName}.`}`);
+    if (waiting.some((i) => i.key === "guardian")) {
+      parts.push(`Firma del genitore: aspettiamo ${guardian?.firstName || "il genitore"}.`);
+    }
+    return parts.join(" ");
+  })();
+  const awaitingGo = input.student.phase === "AWAITING";
+
+  let lead: FascicoloLead;
+  if (reviews.length) {
+    const first = reviews[0];
+    const firstIsData = first === "health_card" && dataReview;
+    const single = reviews.length === 1;
+    lead = {
+      kind: "review",
+      title: single
+        ? firstIsData
+          ? "Un dato da confermare"
+          : `${upperFirst(ENTRY_NAMES[first] ?? "documento")} da confermare`
+        : `${reviews.length} voci da confermare`,
+      text: single
+        ? firstIsData
+          ? `${dataIssues[0].message}${missing.length ? "" : " Il resto è a posto."}`
+          : (entries[first].note ?? `${firstName} l'ha caricata dall'app: guardala accanto ai dati.`)
+        : `${upperFirst(joinList(reviews.map((key) => ENTRY_NAMES[key] ?? lowerFirst(entries[key].title))))}.`,
+      cta: ENTRY_CTA[first] ?? "Guarda il documento",
+      entry: first,
+    };
+  } else if (awaitingGo) {
+    lead = missing.length
+      ? { kind: "go", complete: false, title: `${firstName} aspetta il tuo via`, text: `${missingText} Puoi dare il via lo stesso.` }
+      : { kind: "go", complete: true, title: "Fascicolo completo", text: "Dati e documenti controllati. Manca solo il tuo via." };
+  } else if (sentBack.length) {
+    lead = { kind: "waiting", title: `In attesa di ${firstName}`, text: missingText };
+  } else if (missing.length) {
+    lead = {
+      kind: "missing",
+      title: missing.length === 1 ? "Manca una voce" : `Mancano ${missing.length} voci`,
+      text: missingText,
+    };
+  } else {
+    lead = { kind: "complete", title: "Fascicolo completo", text: "Dati e documenti controllati." };
+  }
+
+  return {
+    studentId: input.student.id,
+    studentName: input.student.name,
+    lead,
+    sections: { data, documents: docRows.map(followEntry), signatures: signatures.map(followEntry) },
+    entries,
+    reviews,
+    missing,
+    awaitingGo,
+    sentBack,
+    reviewSummary: !reviews.length
+      ? null
+      : reviews.length === 1 && reviews[0] === "health_card" && dataReview
+        ? dataIssues[0].message.replace(/\.$/, "")
+        : `${upperFirst(joinList(reviews.map((key) => ENTRY_NAMES[key] ?? lowerFirst(entries[key].title))))} da confermare`,
+  };
+}
+
+function images(shape: "card" | "portrait", item: StudentDocumentItem): FascicoloMedia {
+  const items = [
+    ...(item.document?.front ? [{ url: item.document.front, label: "Fronte" }] : []),
+    ...(item.document?.back ? [{ url: item.document.back, label: "Retro" }] : []),
+  ];
+  return items.length ? { kind: "images", shape, items } : { kind: "none" };
+}
+
+function row(
+  id: string,
+  label: string,
+  description: string | null,
+  state: Pick<FascicoloRow, "value" | "strong">,
+  thumb: FascicoloRow["thumb"] = null,
+  entry: string | null = null,
+): FascicoloRow {
+  return { id, label, description, value: state.value, strong: state.strong, thumb, entry };
+}

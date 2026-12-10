@@ -290,6 +290,19 @@ export const CHECK_MESSAGES: Record<string, (p: Record<string, string | number>)
 export const checkMessage = (f: CheckFinding) =>
   CHECK_MESSAGES[f.code]?.(f.params ?? {}) ?? f.code;
 
+/**
+ * I 🟡 sull'anagrafica: il codice fiscale che non torna con nome, cognome,
+ * data, sesso o luogo. Li conferma la segreteria guardando la tessera
+ * (REG-865): da confermati non fermano più.
+ */
+export const DATA_REVIEW_CODES = [
+  "tax_code_surname_mismatch",
+  "tax_code_name_mismatch",
+  "tax_code_birth_date_mismatch",
+  "tax_code_sex_mismatch",
+  "tax_code_place_mismatch",
+] as const;
+
 export type EvaluateOptions = {
   /** Oggi, `YYYY-MM-DD`, nel fuso di Roma. */
   today: string;

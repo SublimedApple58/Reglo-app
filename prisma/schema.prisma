@@ -120,6 +120,13 @@ model User {
   /// Quando l'allievo (o la segreteria) ha confermato l'anagrafica, e chi.
   personalDataConfirmedAt              DateTime?                              @db.Timestamp(6)
   personalDataConfirmedById            String?                                @db.Uuid
+  /// REG-865: la foto profilo guardata dalla segreteria (da lì si ritaglia la
+  /// fototessera). Vale solo per la foto che c'era in quel momento: è verificata
+  /// quando `photoVerifiedKey` è uguale a `image`, così una foto nuova torna da
+  /// guardare senza che chi la carica debba ricordarsi di azzerare niente.
+  photoVerifiedKey                     String?
+  photoVerifiedAt                      DateTime?                              @db.Timestamp(6)
+  photoVerifiedById                    String?                                @db.Uuid
   createdAt                            DateTime                               @default(now()) @db.Timestamp(6)
   updatedAt                            DateTime                               @updatedAt
   account                              Account[]
@@ -145,6 +152,7 @@ model User {
   autoscuolaGuardians                  AutoscuolaStudentGuardian[]
   autoscuolaSignatures                 AutoscuolaSignature[]
   autoscuolaConsents                   AutoscuolaStudentConsent[]
+  autoscuolaDossierRedos               AutoscuolaDossierRedo[]
   autoscuolaPaymentPlans               AutoscuolaPaymentPlan[]
   autoscuolaPaymentProfiles            AutoscuolaStudentPaymentProfile[]
   autoscuolaLessonCreditBalances       AutoscuolaStudentLessonCreditBalance[]
@@ -299,6 +307,7 @@ model Company {
   autoscuolaContractTemplates          AutoscuolaContractTemplate[]
   autoscuolaSignatures                 AutoscuolaSignature[]
   autoscuolaConsents                   AutoscuolaStudentConsent[]
+  autoscuolaDossierRedos               AutoscuolaDossierRedo[]
   autoscuolaPaymentPlans               AutoscuolaPaymentPlan[]
   autoscuolaPaymentProfiles            AutoscuolaStudentPaymentProfile[]
   autoscuolaLessonCreditBalances       AutoscuolaStudentLessonCreditBalance[]
@@ -3156,6 +3165,35 @@ model AutoscuolaSignature {
 
   @@index([companyId, studentId, subject])
   @@index([caseId])
+}
+
+/// REG-865 — una voce del fascicolo rimandata indietro dalla segreteria
+/// («Chiedi di rifare»): motivi rapidi, nota, quando e chi. Uguale per tutte le
+/// voci (foto, firma, documenti, certificato medico). Non si chiude con una
+/// chiamata: resta aperta finché il contenuto della voce è quello di
+/// `snapshot`; quando l'allievo la rifà il contenuto cambia e la voce torna da
+/// verificare. `closedAt` serve solo se la segreteria ci ripensa o ne fa
+/// un'altra sulla stessa voce.
+model AutoscuolaDossierRedo {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId     String    @db.Uuid
+  studentId     String    @db.Uuid
+  /// `photo` | `signature` | `identity` | `residence_permit` | `health_card` |
+  /// `medical_certificate` | `other:<chiave>` (`lib/autoscuole/fascicolo/redo.ts`).
+  target        String
+  /// Codici dei motivi rapidi scelti.
+  reasons       String[]
+  note          String?
+  /// Impronta del contenuto della voce al momento della richiesta.
+  snapshot      String
+  requestedById String?   @db.Uuid
+  requestedAt   DateTime  @default(now()) @db.Timestamp(6)
+  closedAt      DateTime? @db.Timestamp(6)
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  student User    @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, studentId, closedAt])
 }
 
 /// Consensi dell'allievo (o del genitore per lui): una riga per ogni scelta,

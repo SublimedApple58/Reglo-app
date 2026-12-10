@@ -57,7 +57,10 @@ export async function PATCH(request: Request, { params }: Params) {
     );
   }
 
-  const current = await prisma.user.findUnique({ where: { id: access.studentId }, select: { birthDate: true } });
+  const current = await prisma.user.findUnique({
+    where: { id: access.studentId },
+    select: { birthDate: true, personalDataConfirmedById: true },
+  });
   if (!current) return NextResponse.json({ error: "Allievo non trovato" }, { status: 404 });
 
   const resolved = resolvePersonalDataPatch(parsed.data, {
@@ -72,7 +75,16 @@ export async function PATCH(request: Request, { params }: Params) {
     );
   }
   if (Object.keys(resolved.update).length) {
-    await prisma.user.update({ where: { id: access.studentId }, data: resolved.update });
+    // REG-865: l'allievo cambia dati che la segreteria aveva confermato (i 🟡
+    // guardati con la tessera accanto) → quella conferma non vale più, vanno
+    // riguardati. Chi modifica dati confermati da sé resta com'era.
+    const confirmedBySomeoneElse =
+      current.personalDataConfirmedById !== null && current.personalDataConfirmedById !== context.membership.userId;
+    const unconfirm =
+      parsed.data.confirm !== true && access.isSelf && confirmedBySomeoneElse
+        ? { personalDataConfirmedAt: null, personalDataConfirmedById: null }
+        : {};
+    await prisma.user.update({ where: { id: access.studentId }, data: { ...resolved.update, ...unconfirm } });
   }
   return NextResponse.json(await load(access.studentId), { headers: { "Cache-Control": "no-store" } });
 }
