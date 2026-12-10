@@ -27,12 +27,21 @@ export const TODO_PINK_SHEET_DAYS = 60;
 export const TODO_EXPIRED_KEEP_DAYS = 60;
 
 /** `firstName` e `lastName` servono all'avatar e all'ordine dei nomi scelto dall'autoscuola. */
-export type TodoPerson = { studentId: string; name: string; firstName: string; lastName: string };
+export type TodoPerson = {
+  studentId: string;
+  name: string;
+  firstName: string;
+  lastName: string;
+  /** La fase di adesso: chi ne ha già una la tiene quando gli si dà il via (REG-965). */
+  phase?: string | null;
+};
 
 export type FascicoloTodo = {
   /** Il numero accanto a «Da fare oggi». */
   count: number;
   ready: TodoPerson[];
+  /** Aspettano il via ma il fascicolo non è completo: il via resta spento (REG-965). */
+  notReady: Array<TodoPerson & { what: string }>;
   toReview: Array<TodoPerson & { reason: string }>;
   expiring: Array<TodoPerson & { what: string; when: string; strong: boolean }>;
   /** Rimandate all'allievo: `what` = cosa e perché, `since` = «Oggi», «Ieri», «Da 3 giorni». */
@@ -71,9 +80,28 @@ export function expiryLabel(date: string, today: string, feminine: boolean): { w
   return { when: dayLabel(date, days < 300 ? date : today), strong: false };
 }
 
+const MISSING_NAMES: Record<string, string> = {
+  personal_data: "dati anagrafici",
+  tax_code: "codice fiscale",
+  identity_document: "documento d'identità",
+  residence: "residenza",
+  photo_signature: "foto e firma",
+  medical_certificate: "certificato medico",
+  contract: "contratto e privacy",
+  guardian: "firma del genitore",
+};
+
+/** «Mancano: documento d'identità, certificato medico» — perché il via è ancora spento. */
+function missingLine(view: StaffFascicolo): string {
+  const names = view.missing.map((key) => MISSING_NAMES[key]).filter(Boolean);
+  if (!names.length) return "Una voce rimandata all'allievo";
+  return `${names.length === 1 ? "Manca" : "Mancano"}: ${names.join(", ")}`;
+}
+
 export function buildFascicoloTodo(students: FascicoloTodoStudent[], now: Date = new Date()): FascicoloTodo {
   const today = romeDay(now);
   const ready: FascicoloTodo["ready"] = [];
+  const notReady: FascicoloTodo["notReady"] = [];
   const toReview: FascicoloTodo["toReview"] = [];
   const dated: Array<FascicoloTodo["expiring"][number] & { date: string }> = [];
   const waiting: Array<FascicoloTodo["sentBack"][number] & { day: string }> = [];
@@ -90,6 +118,7 @@ export function buildFascicoloTodo(students: FascicoloTodoStudent[], now: Date =
       name: student.view.studentName,
       firstName: student.firstName,
       lastName: student.lastName,
+      phase: student.view.studentPhase,
     };
     for (const redo of student.view.sentBack) {
       const days = daysBetween(redo.requestedDay, today);
@@ -102,6 +131,7 @@ export function buildFascicoloTodo(students: FascicoloTodoStudent[], now: Date =
     }
     if (student.view.reviewSummary) toReview.push({ ...person, reason: student.view.reviewSummary });
     else if (student.view.lead.kind === "go" && student.view.lead.complete) ready.push(person);
+    else if (student.view.lead.kind === "go") notReady.push({ ...person, what: missingLine(student.view) });
 
     const add = (what: string, date: string, feminine: boolean) =>
       dated.push({ ...person, what, date, ...expiryLabel(date, today, feminine) });
@@ -131,7 +161,8 @@ export function buildFascicoloTodo(students: FascicoloTodoStudent[], now: Date =
     .sort((a, b) => a.date.localeCompare(b.date) || byName(a, b))
     .map(({ date: _date, ...item }) => item);
   ready.sort(byName);
+  notReady.sort(byName);
   toReview.sort(byName);
   const sentBack = waiting.sort((a, b) => a.day.localeCompare(b.day) || byName(a, b)).map(({ day: _day, ...item }) => item);
-  return { count: ready.length + toReview.length + expiring.length, ready, toReview, expiring, sentBack };
+  return { count: ready.length + toReview.length + expiring.length, ready, notReady, toReview, expiring, sentBack };
 }

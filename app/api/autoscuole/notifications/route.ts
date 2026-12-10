@@ -16,6 +16,12 @@ import {
 } from "@/lib/autoscuole/student-booking-notice";
 import { LESSON_EDITED_KIND } from "@/lib/autoscuole/lesson-sheet-text";
 import { staffDisplayNames } from "@/lib/autoscuole/staff-display-name";
+import {
+  FASCICOLO_APPROVED_KIND,
+  FASCICOLO_REDO_KIND,
+  loadFascicoloNotifications,
+} from "@/lib/autoscuole/fascicolo/notifications";
+import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
 
 /**
  * Server-side notification aggregator.
@@ -372,6 +378,24 @@ export async function GET(request: Request) {
           },
           createdAt: exam.createdAt.toISOString(),
         });
+      }
+
+      // 7-bis. REG-965: le notifiche del fascicolo, solo per le app che le
+      // dichiarano (`?supports=fascicolo_redo,fascicolo_approved`) e solo a
+      // modulo Gestionale acceso. Gli id sono quelli delle push.
+      if (
+        (supportedKinds.has(FASCICOLO_REDO_KIND) || supportedKinds.has(FASCICOLO_APPROVED_KIND)) &&
+        (await isGestionaleEnabled(companyId))
+      ) {
+        notifications.push(
+          ...(await loadFascicoloNotifications({
+            companyId,
+            studentId: userId,
+            since,
+            limit,
+            kinds: supportedKinds,
+          })),
+        );
       }
 
       // 7-ter. REG-758: guide fissate dallo staff. Solo per le app che lo

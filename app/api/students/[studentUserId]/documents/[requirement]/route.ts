@@ -105,6 +105,14 @@ export async function PUT(request: Request, { params }: Params) {
       ? { readData: (body.readData ?? null) as Prisma.InputJsonValue, readAt: new Date() }
       : {}),
   };
+  // REG-965: chi ha caricato ogni immagine. Si scrive solo quando la chiave
+  // cambia davvero: salvare i dati senza toccare le immagini non cambia l'autore.
+  const uploader = (next: string | null | undefined, current: string | null | undefined) =>
+    next === undefined || next === (current ?? null) ? undefined : next ? context.membership.userId : null;
+  const authorship = {
+    frontUploadedById: uploader(body.frontKey, existing?.frontKey),
+    backUploadedById: uploader(body.backKey, existing?.backKey),
+  };
   const changed = Object.entries(data).some(([k, v]) => v !== undefined && k !== "readAt");
   const confirmation = body.confirm
     ? { confirmedAt: new Date(), confirmedById: context.membership.userId }
@@ -127,7 +135,7 @@ export async function PUT(request: Request, { params }: Params) {
   if (existing) {
     await prisma.autoscuolaDocument.update({
       where: { id: existing.id },
-      data: { ...data, ...confirmation, status, guardianId: guardianId ?? undefined },
+      data: { ...data, ...authorship, ...confirmation, status, guardianId: guardianId ?? undefined },
     });
   } else {
     await prisma.autoscuolaDocument.create({
@@ -140,6 +148,7 @@ export async function PUT(request: Request, { params }: Params) {
         requirementKey: requirement.requirementKey ?? null,
         guardianId,
         ...data,
+        ...authorship,
         ...confirmation,
         status,
       },

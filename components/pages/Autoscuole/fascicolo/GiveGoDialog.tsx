@@ -8,6 +8,7 @@ import { DragSegmented } from "@/components/ui/drag-segmented";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import { approveStudentsDossier } from "@/lib/actions/autoscuole-fascicolo.actions";
+import { keepsPhaseOnApproval } from "@/lib/autoscuole/fascicolo/gate-phase";
 import { joinList } from "@/lib/autoscuole/fascicolo/staff-view";
 import type { TodoPerson } from "@/lib/autoscuole/fascicolo/todo";
 
@@ -27,6 +28,9 @@ const PHASE_LABELS: Record<GoPhase, string> = { TEORIA: "Teoria", PRATICA: "Fogl
  * niente; se è «In attesa» si sceglie qui, compreso lasciarli In attesa. La
  * Teoria usa una licenza quiz a testa: se non bastano il bottone resta spento
  * e lo dice, invece di far partire solo qualcuno.
+ *
+ * REG-965 — chi ha già una fase (l'ha creato la segreteria e aspetta la
+ * conferma dopo il «Primo accesso») la tiene: per lui non si sceglie niente.
  */
 export function GiveGoDialog({
   students,
@@ -67,9 +71,13 @@ export function GiveGoDialog({
     if (open) setPhase(initial);
   }, [open, initial]);
 
-  const settingsReady = forcedPhase !== undefined;
   const count = students.length;
-  const seatsShort = phase === "TEORIA" && quizSeatsAvailable < count;
+  // Quanti sono ancora «In attesa»: solo per loro si sceglie (o si applica) la fase.
+  const starting = students.filter((s) => !keepsPhaseOnApproval({ studentPhase: s.phase ?? "AWAITING" })).length;
+  const keeping = count - starting;
+  const settingsReady = forcedPhase !== undefined || starting === 0;
+  const seatsShort = starting > 0 && phase === "TEORIA" && quizSeatsAvailable < starting;
+  const keptPhase = keeping === 1 ? students.find((s) => keepsPhaseOnApproval({ studentPhase: s.phase ?? "AWAITING" }))?.phase : null;
   const names = joinList(students.slice(0, 4).map((s) => s.name));
   const others = count - 4;
 
@@ -92,8 +100,10 @@ export function GiveGoDialog({
       toast.success({
         title: done.length === 1 ? "Via dato" : `Via dato a ${done.length} allievi`,
         description:
-          result.data.phase === "AWAITING"
-            ? "Fascicolo approvato: ora entra nell'app."
+          starting === 0 || !result.data.phase || result.data.phase === "AWAITING"
+            ? done.length === 1
+              ? "Fascicolo approvato: ora entra nell'app."
+              : "Fascicoli approvati: ora entrano nell'app."
             : `Fascicolo approvato, fase: ${PHASE_LABELS[result.data.phase]}.`,
       });
     }
@@ -118,15 +128,21 @@ export function GiveGoDialog({
             : `Approvi il fascicolo di ${others > 0 ? `${names} e altri ${others}` : names}: da adesso entrano nell'app.`}
         </p>
 
-        {!settingsReady ? (
+        {starting === 0 ? (
+          <p className="ml-0.5 mt-[18px] text-[14px] font-medium text-[#222222]" data-testid="give-go-keeps">
+            {count === 1
+              ? `Resta in ${PHASE_LABELS[(keptPhase as GoPhase) ?? "PRATICA"] ?? "fase"}.`
+              : "Restano nella fase che hanno."}
+          </p>
+        ) : !settingsReady ? (
           <Skeleton className="mt-[22px] h-11 w-full rounded-full" />
         ) : forcedPhase ? (
           <p className="ml-0.5 mt-[18px] text-[14px] font-medium text-[#222222]" data-testid="give-go-forced">
-            {count === 1 ? "Parte" : "Partono"} da {PHASE_LABELS[forcedPhase]}, come scelto nelle impostazioni.
+            {starting === 1 ? "Parte" : "Partono"} da {PHASE_LABELS[forcedPhase]}, come scelto nelle impostazioni.
           </p>
         ) : (
           <div className="mt-[22px]">
-            <p className="mb-[7px] ml-0.5 text-[14px] font-medium text-[#222222]">In che fase {count === 1 ? "lo metti" : "li metti"}</p>
+            <p className="mb-[7px] ml-0.5 text-[14px] font-medium text-[#222222]">In che fase {starting === 1 ? "lo metti" : "li metti"}</p>
             <DragSegmented<GoPhase>
               value={phase}
               onChange={setPhase}
@@ -135,19 +151,25 @@ export function GiveGoDialog({
           </div>
         )}
 
-        {settingsReady && phase === "AWAITING" ? (
+        {starting > 0 && keeping > 0 ? (
           <p className="ml-0.5 mt-3 text-[13px] font-medium leading-[1.45] text-[#6a6a6a]">
-            {count === 1 ? "Entra" : "Entrano"} nell&apos;app e {count === 1 ? "resta" : "restano"} «In attesa»: la fase la scegli dopo.
+            Chi ha già una fase la tiene.
           </p>
         ) : null}
 
-        {settingsReady && phase === "TEORIA" ? (
+        {starting > 0 && settingsReady && phase === "AWAITING" ? (
+          <p className="ml-0.5 mt-3 text-[13px] font-medium leading-[1.45] text-[#6a6a6a]">
+            {starting === 1 ? "Entra" : "Entrano"} nell&apos;app e {starting === 1 ? "resta" : "restano"} «In attesa»: la fase la scegli dopo.
+          </p>
+        ) : null}
+
+        {starting > 0 && settingsReady && phase === "TEORIA" ? (
           <p className="ml-0.5 mt-3 text-[13px] font-medium leading-[1.45] text-[#6a6a6a]" data-testid="give-go-seats">
             {seatsShort
-              ? `Servono ${count} licenze quiz e ne hai ${Math.max(0, quizSeatsAvailable)}. Aggiungi licenze, oppure scegli un'altra fase.`
-              : count === 1
+              ? `Servono ${starting} licenze quiz e ne hai ${Math.max(0, quizSeatsAvailable)}. Aggiungi licenze, oppure scegli un'altra fase.`
+              : starting === 1
                 ? "Usa una licenza quiz."
-                : `Usano ${count} licenze quiz: ne hai ${quizSeatsAvailable}.`}
+                : `Usano ${starting} licenze quiz: ne hai ${quizSeatsAvailable}.`}
           </p>
         ) : null}
 

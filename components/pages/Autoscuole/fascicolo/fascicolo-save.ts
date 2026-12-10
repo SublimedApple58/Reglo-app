@@ -1,6 +1,8 @@
 import { reviewGuardianSignature, verifyStudentPhoto } from "@/lib/actions/autoscuole-fascicolo.actions";
 import type { FascicoloEntry } from "@/lib/autoscuole/fascicolo/staff-view";
 
+import { prepareImage, type FascicoloFiles } from "./fascicolo-upload";
+
 /**
  * REG-865 — cosa scrive «Conferma» nella finestra del documento. Le scritture
  * passano dalle route del fascicolo che esistono già (stessi controlli
@@ -29,18 +31,57 @@ async function send(method: "PUT" | "PATCH" | "DELETE", url: string, body?: Reco
   throw new Error(payload?.error ?? "Non siamo riusciti a salvare. Riprova.");
 }
 
+const UPLOAD_FAILED = "Non siamo riusciti a caricare l'immagine. Riprova.";
+
+/** Manda un'immagine con un form; ritorna la risposta letta. */
+async function sendFile(url: string, file: File): Promise<Record<string, unknown>> {
+  const form = new FormData();
+  form.append("file", await prepareImage(file));
+  const response = await fetch(url, { method: "POST", body: form }).catch(() => null);
+  const payload = ((await response?.json().catch(() => null)) ?? {}) as Record<string, unknown>;
+  if (!response?.ok || payload.success === false) {
+    throw new Error((payload.error as string) || (payload.message as string) || UPLOAD_FAILED);
+  }
+  return payload;
+}
+
 /**
  * @param changes solo i campi cambiati: chiave del campo → valore nuovo
  *   (testo, data `YYYY-MM-DD`, codice catastale; `null` = svuotato).
+ * @param files le immagini scelte dalla segreteria (REG-965): partono qui,
+ *   prima dei dati, così un documento non resta mai scritto senza la sua immagine.
  */
 export async function saveFascicoloEntry(
   studentId: string,
   entry: FascicoloEntry,
   changes: Record<string, string | null>,
+  files: FascicoloFiles = {},
 ): Promise<void> {
-  const action = entry.action;
-  if (!action) return;
   const base = `/api/students/${studentId}`;
+
+  // Foto e firma: si scrivono da sole (la foto della segreteria è già guardata).
+  if (files.photo) await sendFile(`${base}/media/photo`, files.photo);
+  if (files.signature) await sendFile(`${base}/media/signature`, files.signature);
+  if (entry.key === "photo" && (files.photo || files.signature)) return;
+
+  // Fronte e retro: prima il file, poi la chiave insieme ai dati del documento.
+  const keys: Record<string, string> = {};
+  for (const slot of ["front", "back"] as const) {
+    const file = files[slot];
+    if (!file) continue;
+    const { key } = await sendFile(`${base}/documents/uploads/file`, file);
+    if (typeof key !== "string") throw new Error(UPLOAD_FAILED);
+    keys[`${slot}Key`] = key;
+  }
+
+  const action = entry.action;
+  if (!action) {
+    // Voce senza conferma (es. certificato ancora da scrivere): resta solo la ricevuta.
+    if (entry.key === "medical" && keys.frontKey) {
+      await send("PUT", `${base}/documents/medical_receipt`, { frontKey: keys.frontKey, confirm: true });
+    }
+    return;
+  }
 
   const pick = (target: "personal" | "document" | "medical", names: Record<string, string>) => {
     const out: Record<string, string | null> = {};
@@ -60,7 +101,7 @@ export async function saveFascicoloEntry(
     } else if (Object.keys(personal).length) {
       await send("PATCH", `${base}/personal-data`, personal);
     }
-    await send("PUT", `${base}/documents/${encodeURIComponent(action.requirement)}`, { ...document, confirm: true });
+    await send("PUT", `${base}/documents/${encodeURIComponent(action.requirement)}`, { ...document, ...keys, confirm: true });
     return;
   }
 
@@ -68,7 +109,9 @@ export async function saveFascicoloEntry(
     if (Object.keys(medical).length) {
       await send("PUT", `${base}/medical-certificate`, { caseId: action.caseId, ...medical });
     }
-    if (action.receipt) await send("PUT", `${base}/documents/medical_receipt`, { confirm: true });
+    if (action.receipt || keys.frontKey) {
+      await send("PUT", `${base}/documents/medical_receipt`, { ...(keys.frontKey ? { frontKey: keys.frontKey } : {}), confirm: true });
+    }
     await send("PUT", `${base}/medical-history`, { caseId: action.caseId, verified: true });
     return;
   }

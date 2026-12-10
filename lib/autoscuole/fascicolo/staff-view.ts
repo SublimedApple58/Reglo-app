@@ -44,6 +44,21 @@ export type FascicoloMedia =
   | { kind: "text"; docs: Array<{ title: string; body: string }> }
   | { kind: "none" };
 
+/**
+ * Un'immagine che la segreteria può caricare o sostituire dalla finestra
+ * (REG-965): fronte e retro di un documento, la foto, la firma.
+ */
+export type FascicoloUploadSlot = "front" | "back" | "photo" | "signature";
+export type FascicoloUpload = {
+  slot: FascicoloUploadSlot;
+  /** «Fronte», «Retro», «Foto», «Firma», «Ricevuta». */
+  label: string;
+  /** «Carica il fronte», «Carica la foto»… */
+  cta: string;
+  /** L'immagine di adesso, se c'è. */
+  url: string | null;
+};
+
 /** Cosa scrive «Conferma». */
 export type FascicoloEntryAction =
   | { kind: "document"; requirement: string; withPersonalData: boolean }
@@ -67,6 +82,8 @@ export type FascicoloEntry = {
   redoOptions: Array<{ target: string; name: string; reasons: RedoReason[] }>;
   /** Richieste «da rifare» ancora aperte su questa voce: si aspetta l'allievo. */
   redo: Array<{ target: string; message: string; requestedOn: string; requestedBy: string | null }>;
+  /** Le immagini che la segreteria può caricare o sostituire da qui; vuoto = nessuna. */
+  uploads: FascicoloUpload[];
 };
 
 export type FascicoloRow = {
@@ -88,7 +105,7 @@ export type FascicoloRow = {
 
 export type FascicoloLead =
   | { kind: "review"; title: string; text: string; cta: string; entry: string }
-  /** Manca solo il via (REG-866). `complete: false` = si può dare lo stesso, ma manca qualcosa. */
+  /** Aspetta il via (REG-866). `complete: false` = manca ancora qualcosa: il via resta spento (REG-965). */
   | { kind: "go"; title: string; text: string; complete: boolean }
   | { kind: "missing"; title: string; text: string }
   /** Una o più voci rimandate all'allievo: si aspetta lui. */
@@ -98,6 +115,8 @@ export type FascicoloLead =
 export type StaffFascicolo = {
   studentId: string;
   studentName: string;
+  /** La fase di adesso: chi ne ha già una la tiene quando gli si dà il via (REG-965). */
+  studentPhase: string | null;
   lead: FascicoloLead;
   sections: { data: FascicoloRow[]; documents: FascicoloRow[]; signatures: FascicoloRow[] };
   entries: Record<string, FascicoloEntry>;
@@ -106,6 +125,11 @@ export type StaffFascicolo = {
   /** Voci che mancano (tocca all'allievo o al genitore). */
   missing: string[];
   awaitingGo: boolean;
+  /**
+   * Tutto a posto: niente da confermare, niente che manca, niente rimandato.
+   * Solo così si può dare il via (decisione di Tiziano, 10/12/2026, REG-965).
+   */
+  ready: boolean;
   /** Una riga sola su cosa c'è da confermare, per «Da fare oggi». */
   reviewSummary: string | null;
   /** Voci rimandate all'allievo e ancora in attesa, dalla più vecchia. */
@@ -129,8 +153,9 @@ export type StaffFascicoloInput = {
     historyVerifiedAt: string | null;
     historyVerifiedBy: string | null;
   } | null;
-  photo: { url: string | null; present: boolean; verifiedAt: string | null; verifiedBy: string | null };
-  signature: { url: string | null; present: boolean };
+  /** `bySchool`: l'ha caricata la segreteria dal web (REG-965), non l'allievo dall'app. */
+  photo: { url: string | null; present: boolean; verifiedAt: string | null; verifiedBy: string | null; bySchool?: boolean };
+  signature: { url: string | null; present: boolean; bySchool?: boolean };
   contract: { signedAt: string | null; docs: Array<{ title: string; body: string }> };
   guardian: {
     firstName: string | null;
@@ -242,7 +267,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
     : f.birthCountry
       ? [f.birthForeignPlace, f.birthCountry.name ?? f.birthCountry.code].filter(Boolean).join(", ")
       : "";
-  if (health?.document) {
+  if (health) {
     const attentionKey =
       dataIssues.map((i) => FIELD_OF_CODE[i.code]).find(Boolean) ??
       (["birthPlace", "birthDate", "taxCode"] as const).find(
@@ -253,7 +278,8 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
       attentionKey !== key
         ? undefined
         : (dataIssues.find((i) => FIELD_OF_CODE[i.code] === key)?.message ?? LOW_CONFIDENCE_HINT);
-    const needs = health.status === "review" || dataReview;
+    // Senza la tessera non c'è niente da confermare: prima va caricata.
+    const needs = Boolean(health.document) && (health.status === "review" || dataReview);
     entries.health_card = {
       key: "health_card",
       title: "Tessera sanitaria",
@@ -293,10 +319,11 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
       ],
       note: null,
       review: needs ? "todo" : health.status === "ok" ? "done" : "none",
-      doneLine: !needs && health.document.confirmedAt ? `Confermata il ${dayLabel(health.document.confirmedAt, today)}` : null,
+      doneLine: !needs && health.document?.confirmedAt ? `Confermata il ${dayLabel(health.document.confirmedAt, today)}` : null,
       action: { kind: "document", requirement: "health_card", withPersonalData: true },
       redoOptions: [],
       redo: [],
+      uploads: documentUploads(health),
     };
     if (needs) reviews.push("health_card");
   }
@@ -327,21 +354,22 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
     },
   ];
   const documentEntry = (item: StudentDocumentItem, key: string, title: string, extra: FascicoloField[] = []) => {
-    if (!item.document) return;
+    // Anche quando manca: la segreteria lo carica da qui (REG-965).
     entries[key] = {
       key,
       title,
       media: images("card", item),
       fields: [...extra, ...numberAndExpiry(item)],
-      note: item.status === "expired" ? "Il documento è scaduto: l'allievo deve caricarne uno nuovo." : null,
+      note: item.status === "expired" ? "Il documento è scaduto: serve quello nuovo." : null,
       review: item.status === "review" ? "todo" : item.status === "ok" ? "done" : "none",
       doneLine:
-        item.status === "ok" && item.document.confirmedAt
+        item.status === "ok" && item.document?.confirmedAt
           ? `Confermato il ${dayLabel(item.document.confirmedAt, today)}`
           : null,
-      action: item.status === "expired" ? null : { kind: "document", requirement: item.requirement.key, withPersonalData: false },
+      action: { kind: "document", requirement: item.requirement.key, withPersonalData: false },
       redoOptions: [],
       redo: [],
+      uploads: documentUploads(item),
     };
     if (item.status === "review") reviews.push(key);
   };
@@ -396,13 +424,16 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
       action: medicalDone && !medicalExpired ? { kind: "medical", caseId: medical.caseId, receipt: Boolean(receipt?.document) } : null,
       redoOptions: [],
       redo: [],
+      uploads: receipt
+        ? [{ slot: "front", label: "Ricevuta", cta: "Carica la ricevuta", url: receipt.document?.front ?? null }]
+        : [],
     };
     if (medicalNeeds) reviews.push("medical");
   }
 
   /* --- foto profilo (da lì si ritaglia la fototessera) e firma */
   const photoNeeds = photo.present && !photo.verifiedAt;
-  if (photo.present || signature.present) {
+  {
     entries.photo = {
       key: "photo",
       title: "Foto e firma",
@@ -415,8 +446,20 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
         ],
       },
       fields: [
-        { key: "photoState", label: "Foto", kind: "static", text: photo.present ? "Caricata dall'allievo" : "Manca", value: null },
-        { key: "signatureState", label: "Firma", kind: "static", text: signature.present ? "Fatta sul telefono" : "Manca", value: null },
+        {
+          key: "photoState",
+          label: "Foto",
+          kind: "static",
+          text: !photo.present ? "Manca" : photo.bySchool ? "Caricata dalla segreteria" : "Caricata dall'allievo",
+          value: null,
+        },
+        {
+          key: "signatureState",
+          label: "Firma",
+          kind: "static",
+          text: !signature.present ? "Manca" : signature.bySchool ? "Caricata dalla segreteria" : "Fatta sul telefono",
+          value: null,
+        },
       ],
       note: photoNeeds ? "Da questa foto si ritaglia la fototessera: volto intero, di fronte, sfondo chiaro." : null,
       review: photoNeeds ? "todo" : photo.verifiedAt ? "done" : "none",
@@ -426,6 +469,10 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
       action: photo.present ? { kind: "photo" } : null,
       redoOptions: [],
       redo: [],
+      uploads: [
+        { slot: "photo", label: "Foto", cta: "Carica la foto", url: photo.url },
+        { slot: "signature", label: "Firma", cta: "Carica la firma", url: signature.url },
+      ],
     };
     if (photoNeeds) reviews.push("photo");
   }
@@ -457,6 +504,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
       action: { kind: "guardian" },
       redoOptions: [],
       redo: [],
+      uploads: [],
     };
     if (guardianNeeds) reviews.push("guardian");
   }
@@ -478,6 +526,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
       action: null,
       redoOptions: [],
       redo: [],
+      uploads: [],
     };
   }
 
@@ -494,7 +543,10 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
         ? [...(photo.present ? ["photo"] : []), ...(signature.present ? ["signature"] : [])]
         : key === "guardian" || key === "contract"
           ? []
-          : [key];
+          : // Ciò che non è ancora stato caricato non si può «rifare».
+            docOf(key)?.document
+            ? [key]
+            : [];
   for (const entry of Object.values(entries)) {
     const targets = targetsOf(entry.key);
     entry.redoOptions = targets.map((target) => ({
@@ -726,8 +778,8 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
       entry: first,
     };
   } else if (awaitingGo) {
-    lead = missing.length
-      ? { kind: "go", complete: false, title: `${firstName} aspetta il tuo via`, text: `${missingText} Puoi dare il via lo stesso.` }
+    lead = missing.length || sentBack.length
+      ? { kind: "go", complete: false, title: `${firstName} aspetta il tuo via`, text: `${missingText} Il via si dà a fascicolo completo.` }
       : { kind: "go", complete: true, title: "Fascicolo completo", text: "Dati e documenti controllati. Manca solo il tuo via." };
   } else if (sentBack.length) {
     lead = { kind: "waiting", title: `In attesa di ${firstName}`, text: missingText };
@@ -744,12 +796,14 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
   return {
     studentId: input.student.id,
     studentName: input.student.name,
+    studentPhase: input.student.phase,
     lead,
     sections: { data, documents: docRows.map(followEntry), signatures: signatures.map(followEntry) },
     entries,
     reviews,
     missing,
     awaitingGo,
+    ready: reviews.length === 0 && missing.length === 0 && sentBack.length === 0,
     sentBack,
     reviewSummary: !reviews.length
       ? null
@@ -757,6 +811,14 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
         ? dataIssues[0].message.replace(/\.$/, "")
         : `${upperFirst(joinList(reviews.map((key) => ENTRY_NAMES[key] ?? lowerFirst(entries[key].title))))} da confermare`,
   };
+}
+
+/** Fronte e retro: ciò che la segreteria può caricare o sostituire su un documento. */
+function documentUploads(item: StudentDocumentItem): FascicoloUpload[] {
+  return [
+    { slot: "front", label: "Fronte", cta: "Carica il fronte", url: item.document?.front ?? null },
+    { slot: "back", label: "Retro", cta: "Carica il retro", url: item.document?.back ?? null },
+  ];
 }
 
 function images(shape: "card" | "portrait", item: StudentDocumentItem): FascicoloMedia {

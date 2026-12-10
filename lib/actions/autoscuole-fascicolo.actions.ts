@@ -4,7 +4,14 @@ import { z } from "zod";
 
 import { prisma } from "@/db/prisma";
 import { updateStudentPhase } from "@/lib/actions/autoscuole.actions";
-import { approvalPhaseFromSettings, approveDossier, awaitsApproval } from "@/lib/autoscuole/fascicolo/gate";
+import {
+  DOSSIER_NOT_READY_MESSAGE,
+  approvalPhaseFromSettings,
+  approveDossier,
+  awaitsApproval,
+  keepsPhaseOnApproval,
+} from "@/lib/autoscuole/fascicolo/gate";
+import { loadGoReadiness } from "@/lib/autoscuole/fascicolo/load-staff-fascicolo";
 import { PUSH_ONLY, notifyAutoscuolaUser } from "@/lib/autoscuole/notify";
 import { isOwner } from "@/lib/autoscuole/roles";
 import { GESTIONALE_NOT_ACTIVE, requireGestionaleAccess } from "@/lib/service-access";
@@ -125,16 +132,31 @@ export async function approveStudentsDossier(input: z.infer<typeof approveSchema
       select: { limits: true },
     });
     const target = approvalPhaseFromSettings(service?.limits as Record<string, unknown> | null) ?? payload.phase;
-    if (!target) return { success: false as const, message: "Scegli da dove partono." };
 
-    const members = await prisma.companyMember.findMany({
-      where: { companyId, userId: { in: payload.studentIds }, autoscuolaRole: "STUDENT" },
-      select: { userId: true, studentPhase: true, dossierGate: true },
-    });
+    const members = (
+      await prisma.companyMember.findMany({
+        where: { companyId, userId: { in: payload.studentIds }, autoscuolaRole: "STUDENT" },
+        select: { userId: true, studentPhase: true, dossierGate: true },
+      })
+    ).filter(awaitsApproval);
+    // REG-965: chi ha già una fase (creato dalla segreteria, in attesa dopo il
+    // «Primo accesso») la tiene: si approva e basta. La fase si sceglie solo
+    // per chi è ancora «In attesa».
+    const needsPhase = members.some((member) => !keepsPhaseOnApproval(member));
+    if (needsPhase && !target) return { success: false as const, message: "Scegli da dove partono." };
+
     const done: string[] = [];
     const failed: Array<{ studentId: string; message: string }> = [];
-    for (const member of members.filter(awaitsApproval)) {
-      if (target === "AWAITING" || member.studentPhase === target) {
+    // REG-965: il via si dà solo a fascicolo completo (niente da confermare,
+    // niente che manca, niente rimandato). La pagina tiene già spento il
+    // bottone; qui lo si rifiuta comunque.
+    const readiness = await loadGoReadiness(context.company, members.map((member) => member.userId));
+    for (const member of members) {
+      if (!readiness.get(member.userId)) {
+        failed.push({ studentId: member.userId, message: DOSSIER_NOT_READY_MESSAGE });
+        continue;
+      }
+      if (keepsPhaseOnApproval(member) || target === "AWAITING" || member.studentPhase === target) {
         // Approvato senza cambiare fase: entra nell'app, la fase si sceglie dopo.
         await approveDossier(prisma, { companyId, studentId: member.userId, actorUserId: context.membership.userId });
         await notifyAutoscuolaUser({
@@ -146,10 +168,13 @@ export async function approveStudentsDossier(input: z.infer<typeof approveSchema
           channels: PUSH_ONLY,
           title: "Fascicolo approvato",
           body: "L'autoscuola ha approvato il tuo fascicolo: puoi entrare nell'app.",
+          // Per l'elenco notifiche dell'app (REG-965): id `fascicolo_approved_<companyId>`.
+          data: { companyId, approvedAt: new Date().toISOString() },
         });
         done.push(member.userId);
         continue;
       }
+      if (!target) continue;
       const result = await updateStudentPhase({
         studentId: member.userId,
         phase: target,
@@ -158,7 +183,7 @@ export async function approveStudentsDossier(input: z.infer<typeof approveSchema
       if (result.success) done.push(member.userId);
       else failed.push({ studentId: member.userId, message: result.message ?? "Non siamo riusciti a dare il via." });
     }
-    return { success: true as const, data: { done, failed, phase: target } };
+    return { success: true as const, data: { done, failed, phase: target ?? null } };
   } catch (error) {
     return failure(error);
   }

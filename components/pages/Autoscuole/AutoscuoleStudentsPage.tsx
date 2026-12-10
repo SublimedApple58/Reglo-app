@@ -5086,6 +5086,7 @@ export function AutoscuoleStudentsPage({
                         name: formatStudentName(register.student, studentNameOrder),
                         firstName: register.student.firstName,
                         lastName: register.student.lastName,
+                        phase: register.studentPhase ?? null,
                       },
                     ])
                   }

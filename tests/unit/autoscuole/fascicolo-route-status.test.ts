@@ -16,6 +16,7 @@ jest.mock("next/server", () => ({
 jest.mock("@/lib/utils", () => ({ formatError: (e: Error) => e.message }));
 jest.mock("@/lib/service-access", () => ({ requireServiceAccess: () => mockRequireServiceAccess() }));
 jest.mock("@/lib/autoscuole/gestionale", () => ({ isGestionaleEnabled: () => mockIsGestionaleEnabled() }));
+jest.mock("@/lib/autoscuole/cached-service", () => ({ getCachedCompanyServiceLimits: async () => ({}) }));
 jest.mock("@/lib/company-context", () => ({
   ACTIVE_COMPANY_REQUIRED: "ACTIVE_COMPANY_REQUIRED",
   NO_COMPANY_FOUND: "NO_COMPANY_FOUND",

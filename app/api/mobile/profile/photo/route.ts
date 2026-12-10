@@ -76,7 +76,8 @@ export async function POST(request: Request) {
 
     await prisma.user.update({
       where: { id: mobileToken.userId },
-      data: { image: key },
+      // REG-965: l'ha caricata l'allievo (o chi usa l'app per sé).
+      data: { image: key, photoUploadedKey: key, photoUploadedById: mobileToken.userId },
     });
     // Copia avatar 512 px accanto all'originale (che resta intatto).
     await saveAvatarVariant({ userId: mobileToken.userId, imageKey: key, original: buffer });

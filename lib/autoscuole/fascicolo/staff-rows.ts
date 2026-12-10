@@ -40,6 +40,11 @@ export type FascicoloCompany = { id: string; services: Parameters<typeof normali
 const staffUserSelect = {
   ...personalDataSelect,
   ...appDossierUserSelect,
+  // REG-965: chi ha caricato foto e firma.
+  photoUploadedKey: true,
+  photoUploadedById: true,
+  signatureUploadedKey: true,
+  signatureUploadedById: true,
   photoVerifiedAt: true,
   photoVerifiedById: true,
 } as const;
@@ -291,6 +296,9 @@ export function assembleStaffFascicolo(
   const guardianSignatures = rows.signatures.filter((s) => s.signerType === "guardian");
   const guardianReview = guardianSignatures.length && guardianSignatures.every((s) => s.reviewedAt) ? guardianSignatures[0] : null;
   const photoVerified = Boolean(user.image) && user.photoVerifiedKey === user.image;
+  // L'autore vale solo per la chiave di adesso, e «della segreteria» = non dell'allievo.
+  const bySchool = (key: string | null, uploadedKey: string | null, uploadedById: string | null) =>
+    Boolean(key) && uploadedKey === key && Boolean(uploadedById) && uploadedById !== studentId;
   const doctorType = currentCase?.medicalDoctorType;
   const studentSigned = rows.signatures.find((s) => s.signerType === "student" && s.subject === "contract");
   const contractDone = dossier.items.find((i) => i.key === "contract")?.state === "done";
@@ -325,8 +333,13 @@ export function assembleStaffFascicolo(
       present: Boolean(user.image),
       verifiedAt: photoVerified ? romeDay(user.photoVerifiedAt) : null,
       verifiedBy: photoVerified ? nameOf(user.photoVerifiedById) : null,
+      bySchool: bySchool(user.image, user.photoUploadedKey, user.photoUploadedById),
     },
-    signature: { url: user.signatureKey ? url(user.signatureKey) : null, present: Boolean(user.signatureKey) },
+    signature: {
+      url: user.signatureKey ? url(user.signatureKey) : null,
+      present: Boolean(user.signatureKey),
+      bySchool: bySchool(user.signatureKey, user.signatureUploadedKey, user.signatureUploadedById),
+    },
     contract: {
       // Fatta solo con contratto e informativa in vigore firmati dall'allievo (REG-858).
       signedAt: contractDone && studentSigned ? romeDay(studentSigned.signedAt) : null,

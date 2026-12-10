@@ -128,7 +128,7 @@ import {
   pickCurrentCase,
 } from "@/lib/autoscuole/cases";
 import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
-import { DOSSIER_GATE_PENDING, approveDossier } from "@/lib/autoscuole/fascicolo/gate";
+import { DOSSIER_GATE_PENDING, DOSSIER_NOT_READY_MESSAGE, approveDossier } from "@/lib/autoscuole/fascicolo/gate";
 import {
   licensesObtainedBeforeCurrent,
   openPath,
@@ -9724,7 +9724,7 @@ export async function updateStudentPhase(
   input: z.infer<typeof updateStudentPhaseSchema>,
 ) {
   try {
-    const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    const { membership, company } = await requireServiceAccess("AUTOSCUOLE");
     if (!canManageStudentCredits(membership)) {
       return { success: false, message: "Operazione non consentita." };
     }
@@ -9740,6 +9740,18 @@ export async function updateStudentPhase(
     });
     if (!studentMember) {
       return { success: false, message: "Allievo non valido per questa company." };
+    }
+
+    // REG-965 — chi ha il cancello chiuso riceve il via (e quindi una fase)
+    // solo a fascicolo completo. Solo a modulo «Gestionale» acceso.
+    if (
+      payload.phase !== "AWAITING" &&
+      studentMember.dossierGate === DOSSIER_GATE_PENDING &&
+      (await isGestionaleEnabled(membership.companyId))
+    ) {
+      const { loadGoReadiness } = await import("@/lib/autoscuole/fascicolo/load-staff-fascicolo");
+      const ready = (await loadGoReadiness(company, [payload.studentId])).get(payload.studentId);
+      if (!ready) return { success: false, message: DOSSIER_NOT_READY_MESSAGE };
     }
 
     // Validate the target phase against the autoscuola's active phases.

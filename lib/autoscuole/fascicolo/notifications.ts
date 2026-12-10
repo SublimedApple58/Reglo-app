@@ -1,0 +1,90 @@
+import type { Prisma } from "@prisma/client";
+
+import { prisma } from "@/db/prisma";
+import { getCachedCompanyServiceLimits } from "@/lib/autoscuole/cached-service";
+import { documentSettings } from "@/lib/autoscuole/documents";
+
+import { isRedoTarget, redoAppTarget, redoMessage, resolveRedoReasons } from "./redo";
+
+/**
+ * REG-965 — le push del fascicolo nell'elenco notifiche dell'app (recupero di
+ * `GET /api/autoscuole/notifications`). Una riga per ogni voce rimandata
+ * indietro e una per l'approvazione, con gli stessi id delle push:
+ *
+ *   fascicolo_redo_<redoId>          data: { redoId, target, item, field, message, requestedAt }
+ *   fascicolo_approved_<companyId>   data: { companyId, approvedAt }
+ *
+ * Le richieste ritirate dalla segreteria (`closedAt`) non compaiono. Quelle
+ * già rifatte dall'allievo restano: è una notizia arrivata, il tocco apre il
+ * fascicolo che dice com'è adesso.
+ */
+export const FASCICOLO_REDO_KIND = "fascicolo_redo";
+export const FASCICOLO_APPROVED_KIND = "fascicolo_approved";
+
+export type FascicoloNotification = {
+  id: string;
+  kind: string;
+  data: Record<string, unknown>;
+  createdAt: string;
+};
+
+type Db = Prisma.TransactionClient | typeof prisma;
+
+export async function loadFascicoloNotifications(
+  params: { companyId: string; studentId: string; since: Date; limit: number; kinds: ReadonlySet<string> },
+  db: Db = prisma,
+): Promise<FascicoloNotification[]> {
+  const { companyId, studentId, since, limit, kinds } = params;
+  const out: FascicoloNotification[] = [];
+
+  if (kinds.has(FASCICOLO_REDO_KIND)) {
+    const rows = await db.autoscuolaDossierRedo.findMany({
+      where: { companyId, studentId, closedAt: null, requestedAt: { gte: since } },
+      orderBy: { requestedAt: "desc" },
+      take: limit,
+      select: { id: true, target: true, reasons: true, note: true, requestedAt: true },
+    });
+    // I nomi dei documenti in più servono solo se ne è stato rimandato uno.
+    const labels = rows.some((row) => row.target.startsWith("other:"))
+      ? Object.fromEntries(
+          documentSettings(
+            ((await getCachedCompanyServiceLimits(companyId).catch(() => null)) as Record<string, unknown> | null)
+              ?.gestionaleDocuments,
+          ).extra.map((extra) => [`other:${extra.key}`, extra.label]),
+        )
+      : {};
+    for (const row of rows) {
+      if (!isRedoTarget(row.target)) continue;
+      const app = redoAppTarget(row.target);
+      out.push({
+        id: `${FASCICOLO_REDO_KIND}_${row.id}`,
+        kind: FASCICOLO_REDO_KIND,
+        data: {
+          redoId: row.id,
+          target: row.target,
+          item: app?.item ?? null,
+          field: app?.field ?? null,
+          message: redoMessage(row.target, resolveRedoReasons(row.target, row.reasons), row.note, labels[row.target] ?? null),
+          requestedAt: row.requestedAt.toISOString(),
+        },
+        createdAt: row.requestedAt.toISOString(),
+      });
+    }
+  }
+
+  if (kinds.has(FASCICOLO_APPROVED_KIND)) {
+    const member = await db.companyMember.findFirst({
+      where: { companyId, userId: studentId, autoscuolaRole: "STUDENT", dossierApprovedAt: { gte: since } },
+      select: { dossierApprovedAt: true },
+    });
+    if (member?.dossierApprovedAt) {
+      out.push({
+        id: `${FASCICOLO_APPROVED_KIND}_${companyId}`,
+        kind: FASCICOLO_APPROVED_KIND,
+        data: { companyId, approvedAt: member.dossierApprovedAt.toISOString() },
+        createdAt: member.dossierApprovedAt.toISOString(),
+      });
+    }
+  }
+  return out;
+}

@@ -74,12 +74,31 @@ export type AppDossierItem = {
   redo: AppDossierRedo[];
 };
 
+/**
+ * Un documento in più chiesto dall'autoscuola (`other:<chiave>`) che la
+ * segreteria ha rimandato indietro (REG-965). Non è una voce del semaforo: sta
+ * a parte, e l'app lo fa ricaricare con il suo passo.
+ */
+export type AppDossierExtraDocument = {
+  /** `other:<chiave>`: la stessa voce di `/api/students/me/documents/<voce>`. */
+  requirement: string;
+  /** Il nome scelto dall'autoscuola (es. «Patente B già posseduta»). */
+  label: string | null;
+  /** `todo` = da ricaricare; `review` = ricaricato, la segreteria lo sta guardando. */
+  state: "todo" | "review";
+  /** Perché va rifatto; `null` quando è già stato ricaricato. */
+  redo: AppDossierRedo | null;
+};
+
 export type AppDossier = {
   enabled: true;
   done: number;
   total: number;
+  /** Tutte le voci fatte e nessun documento in più ancora da ricaricare. */
   complete: boolean;
   items: AppDossierItem[];
+  /** Documenti in più rimandati indietro; lista vuota se non ce ne sono. */
+  extraDocuments: AppDossierExtraDocument[];
 };
 
 export type AppDossierInput = {
@@ -116,6 +135,8 @@ export type AppDossierInput = {
    * mancante; `resubmitted` = rifatta, la segreteria deve confermarla.
    */
   redos?: ReadonlyArray<ActiveRedo & { requestedBy?: string | null }>;
+  /** Nomi dei documenti in più, per chiave (`other:<chiave>`). */
+  extraLabels?: Record<string, string>;
 };
 
 export const APP_DOSSIER_FIELDS: Record<AppDossierItemKey, string[]> = {
@@ -277,7 +298,29 @@ export function buildAppDossier(input: AppDossierInput): AppDossier {
 
   // «Chiedi di rifare» (REG-865). Rifatta dall'allievo: in verifica finché la
   // segreteria non conferma. Ancora da rifare: come mancante, con il motivo.
+  const extraDocuments: AppDossierExtraDocument[] = [];
   for (const redo of input.redos ?? []) {
+    if (redo.target.startsWith("other:")) {
+      // Documento in più: non ha una voce nel semaforo, sta nel suo elenco.
+      extraDocuments.push({
+        requirement: redo.target,
+        label: input.extraLabels?.[redo.target] ?? null,
+        state: redo.state === "resubmitted" ? "review" : "todo",
+        redo:
+          redo.state === "resubmitted"
+            ? null
+            : {
+                target: redo.target,
+                field: redo.target,
+                reasons: redo.reasons,
+                note: redo.note,
+                message: redo.message,
+                requestedAt: redo.requestedAt.toISOString(),
+                requestedBy: redo.requestedBy ?? null,
+              },
+      });
+      continue;
+    }
     const target = redoAppTarget(redo.target);
     const item = target ? out.find((i) => i.key === target.item) : null;
     if (!target || !item) continue;
@@ -307,7 +350,14 @@ export function buildAppDossier(input: AppDossierInput): AppDossier {
   }
 
   const done = out.filter((i) => i.state === "done").length;
-  return { enabled: true, done, total: out.length, complete: done === out.length, items: out };
+  return {
+    enabled: true,
+    done,
+    total: out.length,
+    complete: done === out.length && !extraDocuments.some((doc) => doc.state === "todo"),
+    items: out,
+    extraDocuments,
+  };
 }
 
 /** Il giorno di calendario a Roma, `YYYY-MM-DD`. */

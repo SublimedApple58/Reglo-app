@@ -1,3 +1,4 @@
+import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -94,6 +95,8 @@ export async function PUT(request: Request, params: Params) {
   }
 
   const now = new Date();
+  // L'id si decide qui: è lo stesso nella push e nell'elenco notifiche dell'app.
+  const redoId = randomUUID();
   await prisma.$transaction([
     prisma.autoscuolaDossierRedo.updateMany({
       where: { companyId, studentId, target, closedAt: null },
@@ -101,6 +104,7 @@ export async function PUT(request: Request, params: Params) {
     }),
     prisma.autoscuolaDossierRedo.create({
       data: {
+        id: redoId,
         companyId,
         studentId,
         target,
@@ -127,7 +131,16 @@ export async function PUT(request: Request, params: Params) {
     channels: PUSH_ONLY,
     title: "Una cosa da rifare",
     body: message,
-    data: { item: app?.item ?? null, field: app?.field ?? null, target },
+    // `redoId` e `message` servono all'elenco notifiche dell'app (REG-965):
+    // stessa riga di `GET /api/autoscuole/notifications`, id `fascicolo_redo_<redoId>`.
+    data: {
+      redoId,
+      item: app?.item ?? null,
+      field: app?.field ?? null,
+      target,
+      message,
+      requestedAt: now.toISOString(),
+    },
   });
 
   const requester = await prisma.user.findUnique({ where: { id: context.membership.userId }, select: { name: true } });

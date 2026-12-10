@@ -18,8 +18,12 @@ import { resolveSignupStartPhase } from "@/lib/autoscuole/signup-start-phase";
  *   attesa).
  * - L'approvazione è registrata a parte dalla fase: approvato e lasciato «In
  *   attesa» entra comunque nella home.
- * - Chi non è mai passato dal cancello (iscritto prima del modulo, creato
- *   dalla segreteria) ha `dossierGate` null e non viene mai bloccato.
+ * - Chi non è mai passato dal cancello (iscritto prima del modulo) ha
+ *   `dossierGate` null e non viene mai bloccato.
+ * - Chi è creato dalla segreteria e fa il «Primo accesso» (REG-965) entra
+ *   subito solo se il fascicolo l'ha caricato tutto la segreteria; altrimenti
+ *   aspetta la conferma, tenendo la fase che gli ha dato la segreteria
+ *   (`first-access-gate.ts`).
  */
 export const DOSSIER_GATE_PENDING = "pending_review";
 export const DOSSIER_GATE_APPROVED = "approved";
@@ -32,6 +36,8 @@ export const dossierGateOf = (member: { dossierGate: string | null } | null | un
 /** Aspetta il via: cancello chiuso, oppure «In attesa» senza essere mai passato dal cancello. */
 export const awaitsApproval = (member: { dossierGate: string | null; studentPhase: string | null }) =>
   member.dossierGate === DOSSIER_GATE_PENDING || (member.dossierGate === null && member.studentPhase === "AWAITING");
+
+export { DOSSIER_NOT_READY_MESSAGE, keepsPhaseOnApproval } from "./gate-phase";
 
 export type ApprovalPhase = "TEORIA" | "PRATICA" | "AWAITING";
 

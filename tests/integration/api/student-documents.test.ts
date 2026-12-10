@@ -101,6 +101,30 @@ describe("documenti del fascicolo", () => {
     expect((await res.json()).item.status).toBe("expired");
   });
 
+  it("registra chi ha caricato fronte e retro; salvare i dati non cambia l'autore (REG-965)", async () => {
+    const SID = "22222222-2222-4222-8222-222222222222";
+    const file = (n: number) => `fascicolo/c1/${SID}/${n}23e4567-e89b-42d3-a456-426614174000.jpg`;
+    const ok = async (res: Response | Promise<Response>) => expect((await res).status).toBe(200);
+    // L'allievo carica il fronte.
+    Object.assign(membership, { userId: SID });
+    await ok(PUT(req("PUT", { frontKey: file(1), number: "CA12345AB", expiresAt: "2031-04-12" }), p("me", "identity")));
+    expect(docs[0]).toMatchObject({ frontUploadedById: SID });
+    expect(docs[0].backUploadedById ?? null).toBeNull();
+
+    // La segreteria aggiunge il retro e corregge il numero: il fronte resta dell'allievo.
+    Object.assign(membership, { userId: "own-1", autoscuolaRole: "OWNER" });
+    await ok(PUT(req("PUT", { backKey: file(2), number: "CA12345AC", confirm: true }), p(SID, "identity")));
+    expect(docs[0]).toMatchObject({ frontUploadedById: SID, backUploadedById: "own-1", confirmedById: "own-1" });
+
+    // Rimandare la stessa chiave non è un caricamento nuovo.
+    await ok(PUT(req("PUT", { frontKey: file(1), backKey: file(2) }), p(SID, "identity")));
+    expect(docs[0]).toMatchObject({ frontUploadedById: SID, backUploadedById: "own-1" });
+
+    // La segreteria sostituisce il fronte: ora è suo.
+    await ok(PUT(req("PUT", { frontKey: file(3), confirm: true }), p(SID, "identity")));
+    expect(docs[0]).toMatchObject({ frontKey: file(3), frontUploadedById: "own-1", backUploadedById: "own-1" });
+  });
+
   it("rifiuta file di altri, file non caricati, voci non richieste", async () => {
     expect((await PUT(req("PUT", { frontKey: "fascicolo/c1/altro/123e4567-e89b-42d3-a456-426614174000.jpg" }), p("me", "identity"))).status).toBe(400);
     jest.mocked(documentFileExists).mockResolvedValueOnce(false);

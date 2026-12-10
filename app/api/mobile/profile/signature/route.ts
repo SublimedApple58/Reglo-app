@@ -69,7 +69,8 @@ export async function POST(request: Request) {
 
     await prisma.user.update({
       where: { id: mobileToken.userId },
-      data: { signatureKey: key },
+      // REG-965: l'ha messa l'allievo dall'app.
+      data: { signatureKey: key, signatureUploadedKey: key, signatureUploadedById: mobileToken.userId },
     });
 
     const url = await getSignedAssetUrl(key);

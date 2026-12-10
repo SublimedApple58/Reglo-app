@@ -54,6 +54,25 @@ export async function loadStaffFascicolo(
 }
 
 /**
+ * REG-965 — chi ha il fascicolo tutto a posto e può ricevere il via: niente da
+ * confermare, niente che manca, niente rimandato. Stessa regola della scheda
+ * (`StaffFascicolo.ready`), letta per più allievi insieme e senza immagini.
+ */
+export async function loadGoReadiness(
+  company: FascicoloCompany,
+  studentIds: string[],
+  now: Date = new Date(),
+): Promise<Map<string, boolean>> {
+  const out = new Map<string, boolean>();
+  if (!studentIds.length) return out;
+  const bundle = await fetchFascicoloRows(company, studentIds);
+  for (const [studentId, rows] of bundle.students.entries()) {
+    out.set(studentId, assembleStaffFascicolo(studentId, rows, bundle, { now }).ready);
+  }
+  return out;
+}
+
+/**
  * REG-868 — «Da fare oggi»: tutti gli allievi in corso dell'autoscuola, letti
  * con le stesse query della scheda (una decina in tutto, qualunque sia il
  * numero di allievi), senza immagini.

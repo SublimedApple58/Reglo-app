@@ -64,12 +64,12 @@ export function FascicoloTodoList({
     return <TodoSkeleton />;
   }
 
-  const { ready, toReview, expiring, sentBack } = todo;
+  const { ready, notReady, toReview, expiring, sentBack } = todo;
   const nameOf = (person: TodoPerson) => formatStudentName(person, nameOrder) || person.name;
   const avatar = (person: TodoPerson) => (
     <StudentAvatar student={{ id: person.studentId, firstName: person.firstName, lastName: person.lastName }} size={40} nameOrder={nameOrder} />
   );
-  const empty = todo.count === 0 && sentBack.length === 0;
+  const empty = todo.count === 0 && sentBack.length === 0 && notReady.length === 0;
 
   return (
     <motion.div
@@ -203,6 +203,22 @@ export function FascicoloTodoList({
                 description={item.what}
                 value={item.when}
                 strong={item.strong}
+              />
+            ))}
+          </FascicoloSection>
+        ) : null}
+
+        {/* Aspettano il via, ma il fascicolo non è completo: qui il via non c'è.
+            Dalla riga si apre il fascicolo, dove la segreteria può completarlo (REG-965). */}
+        {notReady.length > 0 ? (
+          <FascicoloSection title="Via in sospeso" aside={notReady.length} testId="fascicolo-todo-not-ready">
+            {notReady.map((item) => (
+              <FascicoloRowItem
+                key={item.studentId}
+                leading={avatar(item)}
+                label={nameOf(item)}
+                description={item.what}
+                onClick={() => onOpenStudent(item.studentId)}
               />
             ))}
           </FascicoloSection>

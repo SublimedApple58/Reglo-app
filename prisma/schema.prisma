@@ -127,6 +127,13 @@ model User {
   photoVerifiedKey                     String?
   photoVerifiedAt                      DateTime?                              @db.Timestamp(6)
   photoVerifiedById                    String?                                @db.Uuid
+  /// REG-965: chi ha caricato la foto e la firma. Vale solo se la chiave è
+  /// quella di adesso (`photoUploadedKey` = `image`, `signatureUploadedKey` =
+  /// `signatureKey`): un caricamento fatto da un'altra strada non eredita l'autore.
+  photoUploadedKey                     String?
+  photoUploadedById                    String?                                @db.Uuid
+  signatureUploadedKey                 String?
+  signatureUploadedById                String?                                @db.Uuid
   createdAt                            DateTime                               @default(now()) @db.Timestamp(6)
   updatedAt                            DateTime                               @updatedAt
   account                              Account[]
@@ -1604,26 +1611,29 @@ model AutoscuolaDocument {
   updatedAt DateTime  @updatedAt
 
   /// `identity` | `health_card` | `residence_permit` | `medical_receipt` | `other`
-  kind           String    @default("other")
+  kind              String    @default("other")
   /// Per `identity`: `identity_card` | `paper_identity_card` | `passport` | `driving_license`.
-  documentType   String?
-  number         String?
-  issuer         String?
-  issuedAt       DateTime? @db.Date
+  documentType      String?
+  number            String?
+  issuer            String?
+  issuedAt          DateTime? @db.Date
   /// Chiavi R2 delle immagini (fronte e retro).
-  frontKey       String?
-  backKey        String?
+  frontKey          String?
+  backKey           String?
   /// Lettura sul telefono (REG-850): campi con affidabilità e controlli.
-  readData       Json?
-  readAt         DateTime? @db.Timestamp(6)
-  confirmedAt    DateTime? @db.Timestamp(6)
-  confirmedById  String?   @db.Uuid
+  readData          Json?
+  readAt            DateTime? @db.Timestamp(6)
+  confirmedAt       DateTime? @db.Timestamp(6)
+  confirmedById     String?   @db.Uuid
+  /// REG-965: chi ha caricato l'immagine di fronte e quella di retro (allievo o segreteria).
+  frontUploadedById String?   @db.Uuid
+  backUploadedById  String?   @db.Uuid
   /// Di chi è: `student` | `guardian` (il genitore dei minorenni, REG-848).
-  holder         String    @default("student")
+  holder            String    @default("student")
   /// Documenti aggiuntivi: la voce dei «documenti richiesti» a cui risponde.
-  requirementKey String?
+  requirementKey    String?
   /// Documento del genitore (`holder = guardian`, REG-848).
-  guardianId     String?   @db.Uuid
+  guardianId        String?   @db.Uuid
 
   company  Company                    @relation(fields: [companyId], references: [id], onDelete: Cascade)
   student  User                       @relation(fields: [studentId], references: [id], onDelete: Restrict)

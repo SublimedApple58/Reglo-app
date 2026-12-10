@@ -4,6 +4,7 @@
 
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { Plus } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
 import { Button } from "@/components/ui/button";
@@ -12,11 +13,18 @@ import { DialogOverlay, DialogPortal } from "@/components/ui/dialog";
 import { DragSegmented } from "@/components/ui/drag-segmented";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { FascicoloEntry, FascicoloField, FascicoloMedia } from "@/lib/autoscuole/fascicolo/staff-view";
+import type {
+  FascicoloEntry,
+  FascicoloField,
+  FascicoloMedia,
+  FascicoloUpload,
+  FascicoloUploadSlot,
+} from "@/lib/autoscuole/fascicolo/staff-view";
 import { cn } from "@/lib/utils";
 
 import { requestFascicoloRedo, saveFascicoloEntry, withdrawFascicoloRedo } from "./fascicolo-save";
-import { FASCICOLO_EASE, fascicoloButtonClass } from "./fascicolo-ui";
+import { FASCICOLO_EASE, fascicoloButtonClass, fascicoloRowButtonClass } from "./fascicolo-ui";
+import { UPLOAD_ACCEPT, uploadProblem, type FascicoloFiles } from "./fascicolo-upload";
 
 /**
  * REG-865 — la finestra del documento (anteprima w03): a sinistra l'immagine
@@ -30,6 +38,10 @@ import { FASCICOLO_EASE, fascicoloButtonClass } from "./fascicolo-ui";
  * «Chiedi di rifare» cambia solo la colonna di destra: l'immagine resta lì
  * accanto mentre si sceglie cosa non va (motivi rapidi adatti alla voce e una
  * nota). L'allievo riceve la notifica con il motivo.
+ *
+ * REG-965 — la segreteria carica o sostituisce le immagini da qui (fronte e
+ * retro, foto, firma): «Carica» dove manca, «Sostituisci» dove c'è. L'immagine
+ * scelta si vede subito ma parte solo con «Salva», insieme ai dati.
  */
 export function FascicoloEntryDialog({
   studentId,
@@ -60,7 +72,7 @@ export function FascicoloEntryDialog({
           data-testid="fascicolo-entry-dialog"
           aria-describedby={undefined}
           className={cn(
-            "reglo-dialog fixed left-[50%] top-[50%] z-[250] max-h-[calc(100dvh-48px)] w-[min(900px,calc(100vw-48px))] translate-x-[-50%] translate-y-[-50%] overflow-y-auto rounded-[18px] bg-white p-7 shadow-clay-overlay outline-none",
+            "reglo-dialog fixed left-[50%] top-[50%] z-[250] max-h-[calc(100dvh-24px)] w-[min(900px,calc(100vw-24px))] translate-x-[-50%] translate-y-[-50%] overflow-y-auto rounded-[18px] bg-white p-5 shadow-clay-overlay outline-none sm:max-h-[calc(100dvh-48px)] sm:w-[min(900px,calc(100vw-48px))] sm:p-7",
             "duration-[240ms] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-98 data-[state=open]:zoom-in-98 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%]",
             FASCICOLO_EASE,
           )}
@@ -118,6 +130,9 @@ function EntryBody({
   );
   const [invalid, setInvalid] = React.useState<Record<string, string>>({});
   const [saving, setSaving] = React.useState(false);
+  // Le immagini scelte: restano qui finché non si preme «Salva».
+  const [files, setFiles] = React.useState<FascicoloFiles>({});
+  const hasFiles = Object.keys(files).length > 0;
   const [mode, setMode] = React.useState<"data" | "redo">("data");
   const [withdrawing, setWithdrawing] = React.useState(false);
   const waitingRedo = entry.redo.length > 0;
@@ -168,16 +183,16 @@ function EntryBody({
     return Object.keys(errors).length ? null : changes;
   };
 
-  const dirty = editable.some((field) => drafts[field.key].text.trim() !== field.text.trim());
-  const canConfirm = entry.action !== null && (entry.review === "todo" || dirty);
+  const dirty = hasFiles || editable.some((field) => drafts[field.key].text.trim() !== field.text.trim());
+  const canConfirm = hasFiles || (entry.action !== null && (entry.review === "todo" || dirty));
 
   const handleConfirm = async () => {
-    if (!entry.action || saving) return;
+    if (!canConfirm || saving) return;
     const changes = collect();
     if (!changes) return;
     setSaving(true);
     try {
-      await saveFascicoloEntry(studentId, entry, changes);
+      await saveFascicoloEntry(studentId, entry, changes, files);
       onSaved();
       onClose();
     } catch (error) {
@@ -194,7 +209,17 @@ function EntryBody({
 
   return (
     <div className="grid gap-7 md:grid-cols-[1.15fr_1fr]">
-      <EntryMedia media={entry.media} />
+      {entry.uploads.length ? (
+        <UploadMedia
+          shape={entry.key === "photo" ? "portrait" : "card"}
+          slots={entry.uploads}
+          files={files}
+          disabled={saving || mode === "redo"}
+          onPick={(slot, file) => setFiles((prev) => ({ ...prev, [slot]: file }))}
+        />
+      ) : (
+        <EntryMedia media={entry.media} />
+      )}
 
       <div className="flex min-w-0 flex-col">
         <div className="flex items-start justify-between gap-4">
@@ -333,17 +358,16 @@ function EntryBody({
             </Button>
           ) : null}
           {/* «Conferma» quando tocca alla segreteria; «Salva» compare solo se cambi qualcosa. */}
-          {entry.action && (entry.review === "todo" || dirty) ? (
+          {canConfirm ? (
             <Button
               type="button"
               size="bare"
               className={fascicoloButtonClass}
               data-testid="fascicolo-entry-confirm"
-              disabled={!canConfirm}
               loading={saving}
               onClick={() => void handleConfirm()}
             >
-              {entry.review === "todo" ? "Conferma" : "Salva"}
+              {entry.review === "todo" && !hasFiles ? "Conferma" : "Salva"}
             </Button>
           ) : null}
         </div>
@@ -610,6 +634,274 @@ function PlaceInput({
         ))}
       </div>
     </div>
+  );
+}
+
+/* ------------------------------------------------------ carica e sostituisci */
+
+const FRAME_SURFACE = "rounded-[18px] bg-[linear-gradient(160deg,#F4F2ED,#E4DFD6)] shadow-clay-raise-sm";
+
+/**
+ * REG-965 — le immagini della voce con «Carica» dove mancano e «Sostituisci»
+ * dove ci sono. Si sceglie dal bottone o trascinando l'immagine sul riquadro.
+ * `card`: un riquadro e, sotto, fronte e retro; `portrait`: la foto e, sotto,
+ * la striscia della firma.
+ */
+function UploadMedia({
+  shape,
+  slots,
+  files,
+  disabled,
+  onPick,
+}: {
+  shape: "card" | "portrait";
+  slots: FascicoloUpload[];
+  files: FascicoloFiles;
+  disabled: boolean;
+  onPick: (slot: FascicoloUploadSlot, file: File) => void;
+}) {
+  const toast = useFeedbackToast();
+  const inputRef = React.useRef<HTMLInputElement>(null);
+  const pendingSlot = React.useRef<FascicoloUploadSlot | null>(null);
+  const [index, setIndex] = React.useState(0);
+
+  // L'immagine appena scelta si vede subito, dal file che è ancora nel browser.
+  const previews = React.useMemo(() => {
+    const out: Partial<Record<FascicoloUploadSlot, string>> = {};
+    for (const [slot, file] of Object.entries(files)) out[slot as FascicoloUploadSlot] = URL.createObjectURL(file);
+    return out;
+  }, [files]);
+  React.useEffect(() => () => Object.values(previews).forEach((url) => URL.revokeObjectURL(url)), [previews]);
+  const urlOf = (slot: FascicoloUpload) => previews[slot.slot] ?? slot.url;
+
+  const accept = (slot: FascicoloUploadSlot, file: File | null | undefined) => {
+    if (!file || disabled) return;
+    const problem = uploadProblem(file);
+    if (problem) {
+      toast.error({ description: problem });
+      return;
+    }
+    onPick(slot, file);
+  };
+  const choose = (slot: FascicoloUploadSlot) => {
+    if (disabled) return;
+    pendingSlot.current = slot;
+    inputRef.current?.click();
+  };
+
+  const input = (
+    <input
+      ref={inputRef}
+      type="file"
+      accept={UPLOAD_ACCEPT}
+      className="hidden"
+      tabIndex={-1}
+      aria-hidden
+      onChange={(event) => {
+        const file = event.target.files?.[0];
+        event.target.value = "";
+        if (pendingSlot.current) accept(pendingSlot.current, file);
+      }}
+    />
+  );
+  const replaceButton = (slot: FascicoloUpload, className?: string) => (
+    <Button
+      type="button"
+      variant="outline"
+      size="bare"
+      className={cn(fascicoloRowButtonClass, className)}
+      data-testid={`fascicolo-upload-replace-${slot.slot}`}
+      disabled={disabled}
+      onClick={() => choose(slot.slot)}
+    >
+      Sostituisci
+    </Button>
+  );
+
+  if (shape === "portrait") {
+    const photo = slots.find((s) => s.slot === "photo");
+    const signature = slots.find((s) => s.slot === "signature");
+    const photoUrl = photo ? urlOf(photo) : null;
+    const signatureUrl = signature ? urlOf(signature) : null;
+    return (
+      <div className="flex flex-col gap-3.5">
+        {input}
+        {photo ? (
+          photoUrl ? (
+            <DropZone className="relative" disabled={disabled} onFile={(file) => accept("photo", file)}>
+              <MediaFrame key={photoUrl} url={photoUrl} alt={photo.label} className="aspect-[1.586]" fit="contain" />
+              {/* La foto è in piedi dentro un riquadro largo: l'angolo è libero. */}
+              {replaceButton(photo, "absolute bottom-3 right-3")}
+            </DropZone>
+          ) : (
+            <EmptyFrame slot={photo} disabled={disabled} onChoose={() => choose("photo")} onFile={(file) => accept("photo", file)} />
+          )
+        ) : null}
+        {signature ? (
+          <DropZone
+            className="flex h-[92px] items-center gap-4 rounded-[18px] bg-white px-5 shadow-clay-sink"
+            disabled={disabled}
+            onFile={(file) => accept("signature", file)}
+          >
+            {signatureUrl ? (
+              <>
+                <div className="flex min-w-0 flex-1 items-center justify-center">
+                  <img key={signatureUrl} src={signatureUrl} alt={signature.label} className="max-h-[64px] max-w-full object-contain" />
+                </div>
+                {replaceButton(signature, "shrink-0")}
+              </>
+            ) : (
+              <Button
+                type="button"
+                variant="outline"
+                size="bare"
+                className={cn(fascicoloRowButtonClass, "mx-auto")}
+                data-testid="fascicolo-upload-add-signature"
+                disabled={disabled}
+                onClick={() => choose("signature")}
+              >
+                {signature.cta}
+              </Button>
+            )}
+          </DropZone>
+        ) : null}
+      </div>
+    );
+  }
+
+  const current = slots[Math.min(index, slots.length - 1)];
+  const currentUrl = urlOf(current);
+  return (
+    <div>
+      {input}
+      {currentUrl ? (
+        <DropZone disabled={disabled} onFile={(file) => accept(current.slot, file)}>
+          <MediaFrame key={currentUrl} url={currentUrl} alt={current.label} className="aspect-[1.586]" fit="contain" />
+        </DropZone>
+      ) : (
+        <EmptyFrame
+          key={current.slot}
+          slot={current}
+          disabled={disabled}
+          onChoose={() => choose(current.slot)}
+          onFile={(file) => accept(current.slot, file)}
+        />
+      )}
+      {/* Finché non c'è nessuna immagine basta il riquadro con «Carica». */}
+      {slots.some((slot) => urlOf(slot)) ? (
+        <div className="mt-3.5 flex min-h-[44px] items-center gap-2.5">
+          {slots.length > 1
+            ? slots.map((slot, i) => {
+                const url = urlOf(slot);
+                return (
+                  <button
+                    key={slot.slot}
+                    type="button"
+                    aria-label={url ? slot.label : slot.cta}
+                    aria-pressed={i === index}
+                    data-testid={`fascicolo-upload-slot-${slot.slot}`}
+                    onClick={() => {
+                      setIndex(i);
+                      // Il lato che manca: si sceglie subito l'immagine.
+                      if (!url) choose(slot.slot);
+                    }}
+                    className={cn(
+                      "flex h-11 w-[66px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-[10px] transition-[box-shadow,opacity] duration-200",
+                      FASCICOLO_EASE,
+                      url ? "bg-[linear-gradient(160deg,#F3F1EC,#E6E2DA)]" : "bg-white",
+                      i === index
+                        ? "shadow-[0_0_0_2px_#111111]"
+                        : url
+                          ? "opacity-70 shadow-[0_0_0_1px_rgba(0,0,0,0.06)] hover:opacity-100"
+                          : "shadow-clay-sink hover:opacity-80",
+                    )}
+                  >
+                    {url ? (
+                      <img src={url} alt="" className="size-full object-cover" />
+                    ) : (
+                      <Plus aria-hidden className="size-4 text-[#6a6a6a]" strokeWidth={2} />
+                    )}
+                  </button>
+                );
+              })
+            : null}
+          {currentUrl ? replaceButton(current, "ml-auto") : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** Riquadro su cui si può lasciare cadere un'immagine: il bordo nero dice «qui». */
+function DropZone({
+  children,
+  className,
+  disabled,
+  onFile,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  disabled: boolean;
+  onFile: (file: File | undefined) => void;
+}) {
+  const [over, setOver] = React.useState(false);
+  return (
+    <div
+      className={cn("relative", className)}
+      onDragOver={(event) => {
+        if (disabled) return;
+        event.preventDefault();
+        setOver(true);
+      }}
+      onDragLeave={() => setOver(false)}
+      onDrop={(event) => {
+        event.preventDefault();
+        setOver(false);
+        onFile(event.dataTransfer.files?.[0]);
+      }}
+    >
+      {children}
+      <span
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute inset-0 rounded-[18px] shadow-[inset_0_0_0_2px_#111111] transition-opacity duration-200",
+          FASCICOLO_EASE,
+          over ? "opacity-100" : "opacity-0",
+        )}
+      />
+    </div>
+  );
+}
+
+/** Il riquadro vuoto: un solo gesto, «Carica». */
+function EmptyFrame({
+  slot,
+  disabled,
+  onChoose,
+  onFile,
+}: {
+  slot: FascicoloUpload;
+  disabled: boolean;
+  onChoose: () => void;
+  onFile: (file: File | undefined) => void;
+}) {
+  return (
+    <DropZone disabled={disabled} onFile={onFile}>
+      <div className={cn("flex aspect-[1.586] flex-col items-center justify-center gap-3 px-6", FRAME_SURFACE)}>
+        <Button
+          type="button"
+          size="bare"
+          className={fascicoloButtonClass}
+          data-testid={`fascicolo-upload-add-${slot.slot}`}
+          disabled={disabled}
+          onClick={onChoose}
+        >
+          {slot.cta}
+        </Button>
+        {/* Trascinare è da computer: sul telefono la riga non serve. */}
+        <p className="hidden text-[13px] font-medium text-[#6a6a6a] md:block">oppure trascina qui l&apos;immagine</p>
+      </div>
+    </DropZone>
   );
 }
 

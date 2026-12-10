@@ -169,6 +169,60 @@ describe("fascicolo per la segreteria (REG-865)", () => {
     expect(view.reviewSummary).toBe("Documento d'identità e foto da confermare");
   });
 
+  describe("carica e sostituisci (REG-965)", () => {
+    it("documento che manca: la voce si apre lo stesso, con fronte e retro da caricare", () => {
+      const view = buildStaffFascicolo(
+        input({ documents: [doc("identity", "identity", "missing"), doc("health_card", "health_card", "ok")] }),
+      );
+      expect(view.entries.identity).toMatchObject({
+        review: "none",
+        action: { kind: "document", requirement: "identity", withPersonalData: false },
+        redoOptions: [],
+        uploads: [
+          { slot: "front", label: "Fronte", cta: "Carica il fronte", url: null },
+          { slot: "back", label: "Retro", cta: "Carica il retro", url: null },
+        ],
+      });
+      // La riga dice «Manca» e porta alla voce.
+      expect(view.sections.documents.find((r) => r.id === "identity")).toMatchObject({ value: "Manca", entry: "identity" });
+      expect(view.reviews).toEqual([]);
+    });
+
+    it("tessera che manca: niente da confermare finché non c'è", () => {
+      const view = buildStaffFascicolo(
+        input({ documents: [doc("identity", "identity", "ok"), doc("health_card", "health_card", "missing")] }),
+      );
+      expect(view.entries.health_card.review).toBe("none");
+      expect(view.reviews).not.toContain("health_card");
+    });
+
+    it("foto e firma: la voce c'è sempre, e dice chi le ha caricate", () => {
+      const none = buildStaffFascicolo(
+        input({ photo: { url: null, present: false, verifiedAt: null, verifiedBy: null }, signature: { url: null, present: false } }),
+      );
+      expect(none.entries.photo.uploads.map((u) => [u.slot, u.cta])).toEqual([
+        ["photo", "Carica la foto"],
+        ["signature", "Carica la firma"],
+      ]);
+      expect(none.entries.photo.action).toBeNull();
+
+      const bySchool = buildStaffFascicolo(
+        input({
+          photo: { url: "p", present: true, verifiedAt: "2026-12-10", verifiedBy: "Anna", bySchool: true },
+          signature: { url: "s", present: true, bySchool: true },
+        }),
+      );
+      expect(bySchool.entries.photo.fields.map((f) => f.text)).toEqual(["Caricata dalla segreteria", "Caricata dalla segreteria"]);
+    });
+
+    it("tutto a posto solo senza voci da confermare, mancanti o rimandate", () => {
+      expect(buildStaffFascicolo(input()).ready).toBe(true);
+      expect(
+        buildStaffFascicolo(input({ photo: { url: null, present: true, verifiedAt: null, verifiedBy: null } })).ready,
+      ).toBe(false);
+    });
+  });
+
   describe("via all'account (REG-866)", () => {
     it("in attesa e completo: manca solo il via", () => {
       const base = input();
@@ -181,11 +235,12 @@ describe("fascicolo per la segreteria (REG-865)", () => {
       });
     });
 
-    it("in attesa con qualcosa che manca: il via si può dare lo stesso, ma lo dice", () => {
+    it("in attesa con qualcosa che manca: il via resta spento e dice perché (REG-965)", () => {
       const base = input({ medical: null, contract: { signedAt: null, docs: [] } });
       const view = buildStaffFascicolo({ ...base, student: { ...base.student, phase: "AWAITING" } });
       expect(view.lead).toMatchObject({ kind: "go", complete: false, title: "Luca aspetta il tuo via" });
-      expect(view.lead.text).toBe("Certificato medico, contratto e privacy: tocca a Luca. Puoi dare il via lo stesso.");
+      expect(view.lead.text).toBe("Certificato medico, contratto e privacy: tocca a Luca. Il via si dà a fascicolo completo.");
+      expect(view.ready).toBe(false);
     });
 
     it("prima si conferma, poi si dà il via: con una voce da confermare la card è quella", () => {
@@ -243,7 +298,7 @@ describe("fascicolo per la segreteria (REG-865)", () => {
       expect(view.sections.documents.find((r) => r.id === "medical")?.sentBack).toBeUndefined();
     });
 
-    it("rimandata: niente da confermare, e «Dai il via» avvisa", () => {
+    it("rimandata: niente da confermare, e il via resta spento (REG-965)", () => {
       const base = input({ redos: [{ ...redo, state: "open" }] });
       const view = buildStaffFascicolo({ ...base, student: { ...base.student, phase: "AWAITING" } });
       expect(view.reviews).toEqual([]);
@@ -253,7 +308,8 @@ describe("fascicolo per la segreteria (REG-865)", () => {
       ]);
       // «Dai il via» avvisa: non è più un fascicolo completo.
       expect(view.lead).toMatchObject({ kind: "go", complete: false });
-      expect(view.lead.text).toBe("Chiesto il 10 dicembre. Foto da rifare: il viso non si vede bene. Puoi dare il via lo stesso.");
+      expect(view.lead.text).toBe("Chiesto il 10 dicembre. Foto da rifare: il viso non si vede bene. Il via si dà a fascicolo completo.");
+      expect(view.ready).toBe(false);
     });
 
     it("rifatta dall'allievo: torna da confermare anche se era già confermata", () => {

@@ -48,6 +48,8 @@ const db = (r: Rows) =>
     autoscuolaContractTemplate: { findMany: async () => r.templates ?? [] },
     autoscuolaSignature: { findMany: async () => r.signatures ?? [] },
     autoscuolaStudentConsent: { findMany: async () => r.consents ?? [] },
+    // «Chiedi di rifare» (REG-865): qui nessuna voce rimandata.
+    autoscuolaDossierRedo: { findMany: async () => [] },
   }) as never;
 
 const load = async (r: Rows) => {
@@ -83,7 +85,8 @@ it("anagrafica, residenza, foto e firma", async () => {
   expect(items.tax_code.state).toBe("done");
   expect(items.personal_data).toMatchObject({ state: "done", detail: "Sara Mancini · 15 marzo 2000" });
   expect(items.residence).toMatchObject({ state: "done", detail: "Via Roma 12, Milano (MI)" });
-  expect(items.photo_signature.state).toBe("done");
+  // Foto non ancora guardata dalla segreteria (REG-865): «in verifica».
+  expect(items.photo_signature).toMatchObject({ state: "review", value: "In verifica" });
 });
 
 it("documento d'identità: confermato fatto, non confermato in verifica", async () => {

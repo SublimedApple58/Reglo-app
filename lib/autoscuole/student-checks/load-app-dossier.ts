@@ -137,7 +137,13 @@ export type AppDossierRows = {
 };
 
 export async function loadAppDossier(
-  params: { companyId: string; studentId: string; licenseCategory: string | null },
+  params: {
+    companyId: string;
+    studentId: string;
+    licenseCategory: string | null;
+    /** Nomi dei documenti in più (`other:<chiave>` → nome), per le voci rimandate. */
+    extraLabels?: Record<string, string>;
+  },
   db: Db = prisma,
   now: Date = new Date(),
 ): Promise<AppDossier> {
@@ -197,7 +203,7 @@ export async function loadAppDossier(
       redos,
       redoRequesters: Object.fromEntries(requesters.map((r) => [r.id, firstNameOf(r.name)])),
     },
-    { studentId, licenseCategory: params.licenseCategory },
+    { studentId, licenseCategory: params.licenseCategory, extraLabels: params.extraLabels },
     now,
   );
 }
@@ -209,7 +215,7 @@ export async function loadAppDossier(
  */
 export function appDossierFromRows(
   rows: AppDossierRows,
-  params: { studentId: string; licenseCategory: string | null },
+  params: { studentId: string; licenseCategory: string | null; extraLabels?: Record<string, string> },
   now: Date = new Date(),
 ): AppDossier {
   const { user, currentCase, documents, guardian, templates, signatures, consents } = rows;
@@ -310,9 +316,11 @@ export function appDossierFromRows(
         ? DATA_REVIEW_CODES
         : [],
     today: romeDay(now),
+    extraLabels: params.extraLabels,
     redos: activeRedos(
       rows.redos ?? [],
       redoContentOf({ studentId, user, documents, currentCase }),
+      (target) => params.extraLabels?.[target] ?? null,
     ).map((redo) => ({
       ...redo,
       requestedBy: (redo.requestedById && rows.redoRequesters?.[redo.requestedById]) || null,

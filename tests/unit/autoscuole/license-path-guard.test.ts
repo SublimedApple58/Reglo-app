@@ -51,6 +51,10 @@ const AMMESSI: Record<string, string> = {
     "prova solo dev/staging del REG-837 su un'autoscuola usa-e-getta: crea membro E riga del " +
     "percorso con gli stessi valori e, per simulare il cambio di percorso, chiude il vecchio e " +
     "apre il nuovo aggiornando lo specchio nello stesso passo; alla fine cancella tutto",
+  "scripts/gestionale/reg865-dati-prova.ts":
+    "dati di prova solo-dev del fascicolo (REG-865) su un'autoscuola usa-e-getta: crea da zero " +
+    "membro E riga del percorso con gli stessi valori; in pulizia stacca lo specchio prima di " +
+    "cancellare i percorsi, poi cancella tutto",
 };
 
 const SORGENTI = ["lib", "app", "scripts"];

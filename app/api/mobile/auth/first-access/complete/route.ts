@@ -7,6 +7,7 @@ import {
   readActivationToken,
 } from "@/lib/auth/first-access";
 import { clientIp, hitRateLimit } from "@/lib/auth/rate-limit";
+import { applyFirstAccessGate } from "@/lib/autoscuole/fascicolo/first-access-gate";
 import { buildMobileAuthPayload } from "@/lib/mobile-auth-payload";
 import { firstAccessCompleteSchema } from "@/lib/validators";
 import {
@@ -43,6 +44,16 @@ export async function POST(request: Request) {
   const result = await completeFirstAccess(userId, details);
   if (!result.ok) {
     return NextResponse.json({ success: false, message: result.message }, { status: 409 });
+  }
+
+  // REG-965 (solo a modulo Gestionale acceso): chi è creato dalla segreteria
+  // entra subito solo se il fascicolo l'ha caricato tutto lei; altrimenti
+  // aspetta la conferma come chi si registra dall'app. Un errore qui non
+  // blocca l'attivazione.
+  try {
+    await applyFirstAccessGate(userId);
+  } catch (error) {
+    console.error("[first-access] cancello del fascicolo", error);
   }
 
   const user = await prisma.user.findUnique({ where: { id: userId } });

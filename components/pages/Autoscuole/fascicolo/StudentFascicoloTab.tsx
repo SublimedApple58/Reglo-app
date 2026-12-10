@@ -146,9 +146,10 @@ export function StudentFascicoloTab({
                 <Button
                   type="button"
                   size="bare"
-                  variant={lead.complete ? "default" : "outline"}
                   className={fascicoloButtonClass}
                   data-testid="fascicolo-give-go"
+                  // REG-965: il via si dà solo a fascicolo completo; il perché è nella riga sopra.
+                  disabled={!lead.complete}
                   onClick={onGiveGo}
                 >
                   Dai il via

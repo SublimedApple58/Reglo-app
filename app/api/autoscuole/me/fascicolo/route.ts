@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { ACTIVE_COMPANY_REQUIRED, NO_COMPANY_FOUND } from "@/lib/company-context";
 import { COMPANY_MAINTENANCE } from "@/lib/maintenance";
 import { prisma } from "@/db/prisma";
+import { getCachedCompanyServiceLimits } from "@/lib/autoscuole/cached-service";
+import { documentSettings } from "@/lib/autoscuole/documents";
 import { dossierGateOf } from "@/lib/autoscuole/fascicolo/gate";
 import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
 import { loadAppDossier } from "@/lib/autoscuole/student-checks/load-app-dossier";
@@ -47,12 +49,22 @@ export async function GET() {
     if (!(await isGestionaleEnabled(membership.companyId))) {
       return NextResponse.json({ success: true, data: { enabled: false } });
     }
+    // REG-965: i nomi dei documenti in più, per quelli rimandati indietro
+    // (dalla cache delle impostazioni: nessuna lettura in più).
+    const limits = await getCachedCompanyServiceLimits(membership.companyId).catch(() => null);
+    const extraLabels = Object.fromEntries(
+      documentSettings((limits as Record<string, unknown> | null)?.gestionaleDocuments).extra.map((extra) => [
+        `other:${extra.key}`,
+        extra.label,
+      ]),
+    );
 
     const [dossier, member] = await Promise.all([
       loadAppDossier({
         companyId: membership.companyId,
         studentId: membership.userId,
         licenseCategory: membership.licenseCategory ?? null,
+        extraLabels,
       }),
       prisma.companyMember.findFirst({
         where: { companyId: membership.companyId, userId: membership.userId },

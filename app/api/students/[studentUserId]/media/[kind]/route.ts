@@ -149,6 +149,10 @@ export async function GET(
 /**
  * Upload della foto profilo da parte dello staff, al posto dell'allievo.
  * Stessa semantica dell'upload mobile: originale salvato com'è su `User.image`.
+ *
+ * REG-965: anche la firma (la scansione di quella messa su carta), solo a
+ * modulo «Gestionale» acceso. Si registra chi ha caricato; la foto caricata
+ * dalla segreteria è già guardata, non torna «da verificare».
  */
 export async function POST(
   request: Request,
@@ -156,14 +160,23 @@ export async function POST(
 ) {
   try {
     const { studentUserId, kind } = await params;
-    if (kind !== 'photo') {
+    if (kind !== 'photo' && kind !== 'signature') {
       return NextResponse.json(
         { success: false, message: 'Upload non supportato per questo tipo.' },
         { status: 400 }
       );
     }
 
-    const { membership } = await requireServiceAccess('AUTOSCUOLE');
+    const { membership, company } = await requireServiceAccess('AUTOSCUOLE');
+    if (
+      kind === 'signature' &&
+      !isGestionaleEnabled(normalizeCompanyServices(company.services))
+    ) {
+      return NextResponse.json(
+        { success: false, message: 'Upload non supportato per questo tipo.' },
+        { status: 400 }
+      );
+    }
     const isStaff =
       membership.role === 'admin' ||
       isOwner(membership.autoscuolaRole) ||
@@ -211,7 +224,7 @@ export async function POST(
       );
     }
 
-    const key = `users/${studentUserId}/photo-${randomUUID()}.${extension}`;
+    const key = `users/${studentUserId}/${kind}-${randomUUID()}.${extension}`;
     const original = Buffer.from(await file.arrayBuffer());
     await getR2Client().send(
       new PutObjectCommand({
@@ -221,12 +234,30 @@ export async function POST(
         ContentType: file.type,
       })
     );
-    await prisma.user.update({
-      where: { id: studentUserId },
-      data: { image: key },
-    });
-    // Copia avatar 512 px accanto all'originale (che resta intatto).
-    await saveAvatarVariant({ userId: studentUserId, imageKey: key, original });
+    if (kind === 'signature') {
+      await prisma.user.update({
+        where: { id: studentUserId },
+        data: {
+          signatureKey: key,
+          signatureUploadedKey: key,
+          signatureUploadedById: membership.userId,
+        },
+      });
+    } else {
+      await prisma.user.update({
+        where: { id: studentUserId },
+        data: {
+          image: key,
+          photoUploadedKey: key,
+          photoUploadedById: membership.userId,
+          photoVerifiedKey: key,
+          photoVerifiedAt: new Date(),
+          photoVerifiedById: membership.userId,
+        },
+      });
+      // Copia avatar 512 px accanto all'originale (che resta intatto).
+      await saveAvatarVariant({ userId: studentUserId, imageKey: key, original });
+    }
 
     const url = await getSignedAssetUrl(key);
     return NextResponse.json({ success: true, data: { key, url } });
