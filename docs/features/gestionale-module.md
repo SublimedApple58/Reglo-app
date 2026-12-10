@@ -40,6 +40,15 @@ Al salvataggio dal backoffice con il modulo acceso, `updateCompanyService` lanci
 percorsi e stati nuovi. Da lì la pratica nasce e si chiude col percorso. Vedi
 `cases-deadlines.md`.
 
+## Salvataggio dei limits dal backoffice (fix 10/12/2026)
+«Salva modifiche» rimanda TUTTI i limits dell'autoscuola, anche quelli scritti
+altrove (es. `roadCustomMarkers`, array di oggetti dalle impostazioni Road).
+Lo schema sta in `lib/backoffice/company-limits-schema.ts`: qualsiasi valore JSON
+per le chiavi libere, tipi stretti per `gestionaleEnabled`, `roadEnabled`,
+`roadCustomMarkers`. Prima accettava solo array di stringhe/numeri e il
+salvataggio falliva con «Invalid input» sulle autoscuole con segnalazioni Road
+personalizzate. Test: `tests/unit/backoffice/company-limits-schema.test.ts`.
+
 ## Flusso unico di registrazione (10/12/2026)
 
 Con il modulo acceso la registrazione dell'app continua con i passi del fascicolo (vedi `reglo-mobile/docs/features/flusso-unico.md`). L'app lo sa prima che esista l'account: `POST /api/mobile/auth/student-register/check` risponde `gestionale: true|false` e `POST /api/mobile/auth/first-access/start` idem. A modulo spento (o con un'app precedente, che ignora il campo) il percorso è quello di sempre.
