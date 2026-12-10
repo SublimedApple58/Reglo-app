@@ -9,7 +9,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { FadeIn } from "@/components/ui/fade-in";
 import { WhatsAppGlyph } from "@/components/pages/Autoscuole/NeverAccessedNudge";
 import { inlineLinkClass } from "@/components/pages/Autoscuole/student-detail-ui";
-import { getWhatsAppWelcomeContext } from "@/lib/actions/autoscuole-settings.actions";
 import {
   WELCOME_SECTION_ANCHOR,
   buildWhatsAppLink,
@@ -32,8 +31,14 @@ export function invalidateWhatsAppWelcomeContext() {
 
 function loadContext(): Promise<WelcomeContext | null> {
   if (!contextPromise) {
-    contextPromise = getWhatsAppWelcomeContext()
-      .then((res) => (res.success ? res.data : null))
+    // GET, non azione del server: non resta in fila dietro alle azioni della
+    // pagina (il segnaposto sotto il nome restava grigio per secondi).
+    contextPromise = fetch("/api/autoscuole/whatsapp-welcome", { cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) return null;
+        const payload = (await response.json().catch(() => null)) as { context?: WelcomeContext } | null;
+        return payload?.context ?? null;
+      })
       .catch(() => null);
     // Un errore non resta in cache: alla prossima scheda si riprova.
     void contextPromise.then((value) => {
