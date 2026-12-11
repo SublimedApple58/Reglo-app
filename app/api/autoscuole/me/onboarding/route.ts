@@ -5,6 +5,7 @@ import { requireServiceAccess } from "@/lib/service-access";
 import { formatError } from "@/lib/utils";
 import { validateStudentPhone } from "@/lib/autoscuole/student-onboarding";
 import { syncInstructorName } from "@/lib/sync-instructor-name";
+import { userNameFields } from "@/lib/user-name";
 import { studentAvailabilityInputSchema } from "@/lib/autoscuole/student-availability";
 import {
   getStudentOnboarding,
@@ -76,7 +77,7 @@ export async function POST(request: Request) {
       await prisma.user.update({
         where: { id: membership.userId },
         data: {
-          ...(name ? { name } : {}),
+          ...(name && body.firstName && body.lastName ? userNameFields(body.firstName, body.lastName) : {}),
           ...(phone ? { phone } : {}),
           ...(profileStep ? { profileCompletedAt: new Date() } : {}),
         },

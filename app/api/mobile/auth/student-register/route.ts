@@ -4,6 +4,7 @@ import { isEntryClosedByMaintenance, MAINTENANCE_PUBLIC_MESSAGE } from "@/lib/ma
 import { toStoredPhone } from "@/lib/phone-e164";
 import { whatsAppConsentFields } from "@/lib/autoscuole/whatsapp-consent";
 import { studentRegisterSchema } from "@/lib/validators";
+import { userNameFieldsFromFull } from "@/lib/user-name";
 import { hash } from "@/lib/encrypt";
 import { releaseEmailIfOrphaned } from "@/lib/account-deletion";
 import { issueMobileToken } from "@/lib/mobile-auth";
@@ -141,7 +142,8 @@ export async function POST(request: Request) {
 
       const user = await tx.user.create({
         data: {
-          name: parsed.name,
+          // REG-966: due parole → anche nome e cognome; altrimenti solo `name`.
+          ...userNameFieldsFromFull(parsed.name),
           email: parsed.email.toLowerCase(),
           phone: toStoredPhone(parsed.phone),
           password: passwordHash,

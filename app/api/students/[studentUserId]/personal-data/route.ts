@@ -11,6 +11,7 @@ import {
 } from "@/lib/autoscuole/personal-data";
 import { guardGestionaleRoute } from "@/lib/gestionale/route-guard";
 import { resolveStudentAccess } from "@/lib/gestionale/student-access";
+import { syncDerivedUserName } from "@/lib/user-name";
 
 /**
  * REG-845 — anagrafica del fascicolo (002 §8.1). Solo a modulo Gestionale
@@ -85,6 +86,8 @@ export async function PATCH(request: Request, { params }: Params) {
         ? { personalDataConfirmedAt: null, personalDataConfirmedById: null }
         : {};
     await prisma.user.update({ where: { id: access.studentId }, data: { ...resolved.update, ...unconfirm } });
+    // REG-966: nome e cognome sono la fonte, `name` si ricava da qui.
+    if ("firstName" in resolved.update || "lastName" in resolved.update) await syncDerivedUserName(access.studentId);
   }
   return NextResponse.json(await load(access.studentId), { headers: { "Cache-Control": "no-store" } });
 }

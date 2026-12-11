@@ -13,6 +13,7 @@ import { prisma } from '@/db/prisma';
 import { toStoredPhone } from "@/lib/phone-e164";
 import { whatsAppConsentFields } from "@/lib/autoscuole/whatsapp-consent";
 import { syncInstructorName } from '../sync-instructor-name';
+import { userNameFieldsFromFull } from '../user-name';
 import { formatError } from '../utils';
 import { z } from 'zod';
 import { PAGE_SIZE } from '../constants';
@@ -197,7 +198,8 @@ export async function updateProfile(user: { name: string; email: string; phone?:
         id: currentUser.id,
       },
       data: {
-        name: user.name,
+        // REG-966: nome e cognome in un solo posto (lib/user-name.ts).
+        ...userNameFieldsFromFull(user.name),
         ...(user.phone !== undefined ? { phone: toStoredPhone(user.phone) } : {}),
       },
     });

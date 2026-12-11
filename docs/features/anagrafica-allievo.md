@@ -34,6 +34,18 @@ PATCH parziale (`personalDataPatchSchema`, `.strict()`): 400 se la forma non va,
 
 Accesso comune a tutti i dati del fascicolo: `lib/gestionale/student-access.ts` (`resolveStudentAccess`).
 
+## Nome e cognome: una sola fonte (REG-966)
+
+`firstName` + `lastName` sono la fonte del nome; `User.name` (letto ovunque) è **derivato** e si riscrive solo da `lib/user-name.ts`, insieme alla copia `AutoscuolaInstructor.name`:
+
+- `userNameFields(first, last)` → i tre campi insieme (primo accesso, onboarding, affiliati, profilo mobile);
+- `userNameFieldsFromFull(full)` → per chi manda il nome tutto insieme (registrazione, vecchie app, impostazioni web): due parole si separano, altrimenti solo `name` e nome/cognome vuoti;
+- `syncDerivedUserName(userId)` → dopo un `PATCH personal-data` che tocca nome o cognome; solo se ci sono entrambi.
+
+`PATCH /api/mobile/profile` accetta `firstName` + `lastName` (o il vecchio `name`). A modulo Gestionale acceso un nome **diverso** da quello salvato è rifiutato con 403 `name_locked` («Il nome lo cambia la segreteria»); lo stesso nome rimandato dalle vecchie app insieme al cellulare passa. `/api/mobile/me` e il login danno anche `firstName`/`lastName`.
+
+Allineamento dei dati esistenti: `scripts/reg-966-align-user-names.mjs` (anteprima di default, `--apply` scrive, `--restore <file>` torna indietro; backup in `~/Developer/reglo/backups/reg-966/`). Regole: nome e cognome presenti → `name` ricomposto; solo `name` di due parole → separato; il resto non si tocca.
+
 ## File
 
 - `lib/autoscuole/personal-data/index.ts`

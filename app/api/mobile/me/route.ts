@@ -117,6 +117,9 @@ export async function GET(request: Request) {
       user: {
         id: user.id,
         name: user.name,
+        // REG-966: nome e cognome separati (fonte del nome, lib/user-name.ts).
+        firstName: user.firstName ?? null,
+        lastName: user.lastName ?? null,
         email: user.email,
         phone: user.phone ?? null,
         role: user.role,

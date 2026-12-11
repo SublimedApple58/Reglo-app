@@ -96,6 +96,8 @@ export async function buildMobileAuthPayload(user: User) {
     user: {
       id: user.id,
       name: user.name,
+      firstName: user.firstName ?? null,
+      lastName: user.lastName ?? null,
       email: user.email,
       phone: user.phone ?? null,
       role: user.role,
