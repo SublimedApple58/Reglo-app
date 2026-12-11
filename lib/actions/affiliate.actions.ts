@@ -26,6 +26,7 @@ import { prisma } from "@/db/prisma";
 import { updateOpenPath } from "@/lib/autoscuole/license-path-writes";
 import { requireAffiliateSchool } from "@/lib/service-access";
 import { buildPlaceholderEmail, displayEmail } from "@/lib/users/placeholder-email";
+import { userNameFields } from "@/lib/user-name";
 import { isLicenseCategory, isTransmission } from "@/lib/autoscuole/license";
 import { parseConsorzioPricing } from "@/lib/consorzio/pricing";
 import { guideRequestLeadTimeError } from "@/lib/consorzio/guide-request-lead";
@@ -191,12 +192,12 @@ export async function createAffiliateStudent(input: z.infer<typeof createSchema>
         ? limits.defaultTransmission
         : "manual";
 
-    const name = `${payload.firstName} ${payload.lastName}`.replace(/\s+/g, " ").trim();
+    const names = userNameFields(payload.firstName, payload.lastName);
 
     const userId = await prisma.$transaction(async (tx) => {
       const user = await tx.user.create({
         data: {
-          name,
+          ...names,
           email: buildPlaceholderEmail(crypto.randomUUID()),
           password: null,
           phone: payload.phone,

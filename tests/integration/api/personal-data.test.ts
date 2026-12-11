@@ -36,6 +36,7 @@ jest.mock("@/db/prisma", () => ({
       update: jest.fn(async ({ data }: { data: Record<string, unknown> }) => Object.assign(user, data)),
     },
     companyMember: { findFirst: jest.fn(async () => ({ autoscuolaRole: "STUDENT" })) },
+    autoscuolaInstructor: { updateMany: jest.fn(async () => ({ count: 0 })) },
   },
 }));
 
@@ -71,6 +72,9 @@ describe("personal-data", () => {
       data: { firstName: "Sara", lastName: "Bianchi", residenceMunicipalityCode: "F205", residenceProvince: "MI", personalDataConfirmedById: "stud-1" },
     });
     expect((await res.json()).fields.residence.municipality).toEqual({ code: "F205", name: "Milano", province: "MI" });
+    // REG-966: `name` derivato da nome e cognome, copia dell'istruttore allineata.
+    expect(user.name).toBe("Sara Bianchi");
+    expect(prisma.autoscuolaInstructor.updateMany).toHaveBeenCalledWith({ where: { userId: "stud-1" }, data: { name: "Sara Bianchi" } });
   });
 
   it("dati non validi: 400; comune non valido: 422 con il messaggio", async () => {

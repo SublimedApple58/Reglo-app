@@ -21,6 +21,7 @@ import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
 import { prisma } from "@/db/prisma";
 import { releaseEmailIfOrphaned } from "@/lib/account-deletion";
 import { hash } from "@/lib/encrypt";
+import { userNameFields } from "@/lib/user-name";
 import { normalizeLoginPhone } from "@/lib/users/login-phone";
 import { preLoginAvailability, type PreLoginAvailability } from "@/lib/autoscuole/signup-flow";
 import { STUDENT_RANGE_RULES } from "@/lib/autoscuole/student-availability";
@@ -195,13 +196,13 @@ export async function completeFirstAccess(
   }
 
   const passwordHash = await hash(details.password);
-  const name = `${details.firstName.trim()} ${details.lastName.trim()}`;
+  const names = userNameFields(details.firstName, details.lastName);
 
   try {
     const result = await prisma.user.updateMany({
       where: { id: userId, password: null, profileCompletedAt: null, loginPhone: { not: null } },
       data: {
-        name,
+        ...names,
         email,
         password: passwordHash,
         birthDate: new Date(`${details.birthDate}T00:00:00.000Z`),
