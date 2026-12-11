@@ -79,6 +79,17 @@ export async function buildMobileAuthPayload(user: User) {
     instructorId = instructor.id;
   }
 
+  // La foto del profilo arriva già col login: prima c'era solo in `/me` e
+  // l'app restava col cerchio vuoto finché non lo rileggeva (REG-966).
+  let photoUrl: string | null = null;
+  if (user.image) {
+    try {
+      photoUrl = await getSignedAssetUrl(user.image);
+    } catch {
+      photoUrl = null;
+    }
+  }
+
   return {
     token: tokenRes.token,
     expiresAt: tokenRes.expiresAt,
@@ -88,6 +99,7 @@ export async function buildMobileAuthPayload(user: User) {
       email: user.email,
       phone: user.phone ?? null,
       role: user.role,
+      photoUrl,
     },
     activeCompanyId,
     autoscuolaRole: activeMembership?.autoscuolaRole ?? null,
