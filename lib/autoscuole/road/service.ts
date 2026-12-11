@@ -153,6 +153,17 @@ export function isRoadEligibleLesson(a: EligibilityInput) {
   return true;
 }
 
+/**
+ * Perché una guida non entra in Road, detto all'istruttore (auto e moto sono
+ * ammesse dal REG-753: il vecchio «solo in auto» confondeva, segnalazione
+ * Ricca 11/12/2026).
+ */
+export function roadNotEligibleMessage(a: Pick<EligibilityInput, "type" | "groupLessonId">) {
+  if (a.type === "esame") return "Per gli esami usa «Avvia Road Exam» dalla scheda dell'esame.";
+  if (a.groupLessonId || a.type === "group_lesson") return "Le guide di gruppo si avviano in Road dalla loro scheda.";
+  return "Road si avvia dalle guide singole con un allievo, in auto o in moto.";
+}
+
 const appointmentSelect = {
   id: true,
   companyId: true,
@@ -712,7 +723,7 @@ export async function startRoadSession(input: { appointmentId: string; plan?: un
       return fail("Puoi usare Road solo sulle tue guide.", "FORBIDDEN");
     }
     if (!isRoadEligibleLesson(appointment)) {
-      return fail("Road per ora funziona solo con le guide singole in auto.", "NOT_ELIGIBLE");
+      return fail(roadNotEligibleMessage(appointment), "NOT_ELIGIBLE");
     }
 
     // Ripresa (app chiusa e riaperta): stessa sessione, anche se già chiusa
@@ -2594,7 +2605,7 @@ export async function startFreeRoadSession(input: {
     if (!student) return fail("Allievo non trovato.", "NOT_FOUND");
     if (!vehicle) return fail("Veicolo non disponibile.", "NOT_FOUND");
     if (MOTO_CATEGORIES.has(vehicle.licenseCategory)) {
-      return fail("Road per ora funziona solo con le guide in auto.", "NOT_ELIGIBLE");
+      return fail("La guida libera in Road per ora si fa solo in auto: per la moto prenota la guida in agenda e avvia Road da lì.", "NOT_ELIGIBLE");
     }
     if (vehicle.assignedInstructorId && vehicle.assignedInstructorId !== instructorId) {
       return fail("Questo veicolo è riservato a un altro istruttore.", "VEHICLE_RESERVED");

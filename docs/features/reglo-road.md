@@ -23,7 +23,7 @@ Piano e decisioni di prodotto: `plans/road/001-reglo-road.md`. Anteprime approva
 I km si sommano a ogni lotto (fix con accuratezza > 50 m e salti > 180 km/h scartati) e si **ricalcolano da zero** alla chiusura, su tutto il percorso in ordine.
 
 ## API (`app/api/autoscuole/road/**`, Bearer mobile o cookie web)
-Tutte rispondono `{ success: true, data } | { success: false, message, code? }` (400 se errore). Codici: `ROAD_DISABLED`, `FORBIDDEN`, `NOT_FOUND`, `NOT_ELIGIBLE`, `TOO_EARLY`, `SESSION_CLOSED`.
+Tutte rispondono `{ success: true, data } | { success: false, message, code? }` (400 se errore). Codici: `ROAD_DISABLED`, `FORBIDDEN`, `NOT_FOUND`, `NOT_ELIGIBLE`, `TOO_EARLY`, `SESSION_CLOSED`. Il testo di `NOT_ELIGIBLE` all'avvio di una guida viene da `roadNotEligibleMessage` (esame → «Avvia Road Exam», gruppo → scheda del gruppo, altrimenti «guide singole con un allievo, in auto o in moto»); la guida libera in moto risponde «per ora solo in auto, prenotala in agenda» (segnalazione Ricca 11/12/2026: il vecchio «solo in auto» faceva credere che Road non andasse con le moto).
 
 | Metodo | Path | Chi | Cosa |
 |---|---|---|---|
