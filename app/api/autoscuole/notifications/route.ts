@@ -6,6 +6,7 @@ import { isInstructor, isOwner } from "@/lib/autoscuole/roles";
 import { vehicleServesLicense } from "@/lib/autoscuole/license";
 import { getExamReadyNudgeForCompany, EXAM_READY_NUDGE_KIND } from "@/lib/autoscuole/exam-ready-nudge";
 import { getWaitlistOffers } from "@/lib/actions/autoscuole-availability.actions";
+import { listSwapOffersVisibleTo } from "@/lib/autoscuole/swap-visibility";
 import { canStudentUseBookingChannel } from "@/lib/autoscuole/student-booking-policy";
 import { loadStudentBookingPolicies } from "@/lib/autoscuole/student-booking-policy-loader";
 import { groupCreationNoticeBatches } from "@/lib/autoscuole/creation-notice";
@@ -82,35 +83,29 @@ export async function GET(request: Request) {
         bookingPolicy ? canStudentUseBookingChannel(bookingPolicy, channel) : false;
 
       // 1. Active swap offers (broadcasted, not expired, not from this student)
-      const swapOffers = !canUse("swap") ? [] : await prisma.autoscuolaSwapOffer.findMany({
-        where: {
-          companyId,
-          status: "broadcasted",
-          expiresAt: { gt: new Date() },
-          requestingStudentId: { not: userId },
-          createdAt: { gte: since },
-        },
-        include: {
-          appointment: { select: { startsAt: true, endsAt: true, instructorId: true } },
-          requestingStudent: { select: { name: true } },
-        },
-        orderBy: { createdAt: "desc" },
-        take: limit,
-      });
+      // Solo le guide che l'allievo vede in «Prendi» e può davvero prendere
+      // (patente e veicolo, luogo, gruppo, nessuna sovrapposizione, non già
+      // rifiutate): stessa regola della lista, `listSwapOffersVisibleTo`.
+      // Prima qui arrivavano tutte le offerte aperte dell'autoscuola.
+      const swapOffers = !canUse("swap")
+        ? []
+        : (
+            await listSwapOffersVisibleTo({ companyId, studentId: userId, limit })
+          ).filter((offer) => new Date(offer.sentAt) >= since);
       for (const offer of swapOffers) {
         notifications.push({
           id: `swap_${offer.id}`,
           kind: "swap",
           data: {
             id: offer.id,
-            requestingStudentName: offer.requestingStudent?.name ?? "Un allievo",
+            requestingStudentName: offer.requestingStudentName ?? "Un allievo",
             appointment: {
-              startsAt: offer.appointment.startsAt.toISOString(),
-              endsAt: offer.appointment.endsAt?.toISOString() ?? null,
+              startsAt: offer.appointment.startsAt,
+              endsAt: offer.appointment.endsAt,
             },
-            expiresAt: offer.expiresAt.toISOString(),
+            expiresAt: offer.expiresAt,
           },
-          createdAt: offer.createdAt.toISOString(),
+          createdAt: offer.sentAt,
         });
       }
 

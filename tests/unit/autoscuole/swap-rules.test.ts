@@ -1,5 +1,6 @@
 import {
   appointmentSwapBlockReason,
+  INSTRUCTOR_SWAP_BLOCK_MESSAGES,
   SWAP_BLOCK_MESSAGES,
 } from "@/lib/autoscuole/swap-rules";
 
@@ -42,6 +43,14 @@ describe("appointmentSwapBlockReason", () => {
   it("has a user-facing message for every reason", () => {
     for (const reason of ["group_lesson", "exam", "follow_car"] as const) {
       expect(SWAP_BLOCK_MESSAGES[reason]).toBeTruthy();
+      expect(INSTRUCTOR_SWAP_BLOCK_MESSAGES[reason]).toBeTruthy();
+    }
+  });
+
+  it("speaks of «cedere» to the student, never «scambiare»", () => {
+    for (const message of Object.values(SWAP_BLOCK_MESSAGES)) {
+      expect(message).toMatch(/cedere/);
+      expect(message).not.toMatch(/scambi/);
     }
   });
 });

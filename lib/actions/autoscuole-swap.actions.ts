@@ -45,6 +45,7 @@ import { getAutoscuolaSettingsForCompany } from "@/lib/actions/autoscuole-settin
 import { vehicleServesLicense } from "@/lib/autoscuole/license";
 import {
   appointmentSwapBlockReason,
+  INSTRUCTOR_SWAP_BLOCK_MESSAGES,
   SWAP_BLOCK_MESSAGES,
 } from "@/lib/autoscuole/swap-rules";
 import { isBookingBlockActive } from "@/lib/autoscuole/booking-block";
@@ -58,19 +59,20 @@ import { hasExamPriority } from "@/lib/autoscuole/exam-priority";
 import { BOOKING_SOURCE } from "@/lib/autoscuole/booking-source";
 import { isInstructor, isOwner } from "@/lib/autoscuole/roles";
 import { ROLE_FORBIDDEN_MESSAGE, isStudentMember } from "@/lib/autoscuole/access";
+import { listSwapOffersVisibleTo } from "@/lib/autoscuole/swap-visibility";
+import {
+  formatSwapDay,
+  formatSwapTime,
+  SWAP_ERRORS,
+  swapAcceptedPushText,
+  swapInstructorPushText,
+  swapOfferPushText,
+  swapWeeklyLimitText,
+} from "@/lib/autoscuole/swap-texts";
 
 const AUTOSCUOLA_TIMEZONE = "Europe/Rome";
 
 
-const formatItalianDate = (date: Date) =>
-  date.toLocaleDateString("it-IT", { timeZone: AUTOSCUOLA_TIMEZONE });
-
-const formatItalianTime = (date: Date) =>
-  date.toLocaleTimeString("it-IT", {
-    timeZone: AUTOSCUOLA_TIMEZONE,
-    hour: "2-digit",
-    minute: "2-digit",
-  });
 
 // ── Helpers ──────────────────────────────────────────────────────────────
 
@@ -177,7 +179,7 @@ export async function createSwapOffer(
     const effectiveSettings = await resolveEffectiveBookingSettings(membership.companyId, membership.userId, companyDefaults);
 
     if (!effectiveSettings.swapEnabled) {
-      return { success: false, message: "Scambi tra allievi non abilitati." };
+      return { success: false, message: SWAP_ERRORS.disabled };
     }
 
     const appointment = await prisma.autoscuolaAppointment.findFirst({
@@ -211,10 +213,10 @@ export async function createSwapOffer(
       return { success: false, message: SWAP_BLOCK_MESSAGES[blockReason] };
     }
     if (appointment.studentId !== membership.userId) {
-      return { success: false, message: "Non sei il titolare di questa guida." };
+      return { success: false, message: SWAP_ERRORS.notOwner };
     }
     if (!["scheduled", "confirmed"].includes(appointment.status)) {
-      return { success: false, message: "La guida non è in uno stato valido per lo scambio." };
+      return { success: false, message: SWAP_ERRORS.invalidStatus };
     }
     if (appointment.startsAt.getTime() <= Date.now()) {
       return { success: false, message: "La guida è già passata o in corso." };
@@ -229,12 +231,12 @@ export async function createSwapOffer(
       },
     });
     if (existingOffer) {
-      return { success: false, message: "Esiste già una richiesta di scambio attiva per questa guida." };
+      return { success: false, message: SWAP_ERRORS.alreadyOffered };
     }
 
     const expiresAt = new Date(appointment.startsAt.getTime() - 60 * 60 * 1000);
     if (expiresAt.getTime() <= Date.now()) {
-      return { success: false, message: "Troppo tardi per richiedere uno scambio (meno di 1 ora alla guida)." };
+      return { success: false, message: SWAP_ERRORS.tooLate };
     }
 
     const offer = await prisma.autoscuolaSwapOffer.create({
@@ -257,6 +259,7 @@ export async function createSwapOffer(
       where: { companyId: membership.companyId, userId: membership.userId, autoscuolaRole: "STUDENT" },
       select: { assignedInstructorId: true, assignedInstructor: { select: { autonomousMode: true } } },
     });
+    const requesterInstructorId = requestingMember?.assignedInstructorId ?? null;
     const clusterInstructorId =
       requestingMember?.assignedInstructorId && requestingMember.assignedInstructor?.autonomousMode
         ? requestingMember.assignedInstructorId
@@ -273,6 +276,7 @@ export async function createSwapOffer(
         user: {
           select: { id: true, name: true, email: true, phone: true },
         },
+        assignedInstructor: { select: { autonomousMode: true } },
       },
     });
 
@@ -280,18 +284,27 @@ export async function createSwapOffer(
       return { success: true, data: offer };
     }
 
+    // Allievo in un gruppo autonomo: vede (e può prendere) solo le guide dei
+    // compagni del suo gruppo (`listSwapOffersVisibleTo`, respondSwapOffer).
+    // Prima la push gli arrivava lo stesso.
+    const reachable = students.filter(
+      (student) =>
+        !(student.assignedInstructorId && student.assignedInstructor?.autonomousMode) ||
+        student.assignedInstructorId === requesterInstructorId,
+    );
+
     // License gate (Vehicles module): only notify students whose pursued license
     // matches the offered slot's vehicle — others could never take it.
     const swapVehicle = appointment.vehicle;
     let eligibleStudents =
       settings.vehiclesEnabled && swapVehicle
-        ? students.filter((student) =>
+        ? reachable.filter((student) =>
             vehicleServesLicense(swapVehicle, {
               licenseCategory: student.licenseCategory,
               transmission: student.transmission,
             }),
           )
-        : students;
+        : reachable;
 
     // REG-705d: con la disponibilità per luogo, lo scambio va solo a chi ha il
     // luogo della guida (allievi senza luoghi: tutti).
@@ -381,10 +394,7 @@ export async function createSwapOffer(
   const channels = OFFER_CHANNELS;
 
     const requesterName = appointment.student?.name ?? "Un allievo";
-    const formattedDate = formatItalianDate(appointment.startsAt);
-    const formattedTime = formatItalianTime(appointment.startsAt);
-    const title = "🔁 Richiesta sostituzione";
-    const message = `${requesterName} sta cercando un sostituto per la guida di ${formattedDate} alle ${formattedTime}. Apri Reglo per accettare o rifiutare.`;
+    const { title, body: message } = swapOfferPushText(requesterName, appointment.startsAt);
 
     // REG-604: canali di `slotFillChannels`, invariati — `swap_offer` è
     // un'offerta, non un impegno preso, e ha la sua economia di canale.
@@ -445,152 +455,12 @@ export async function getSwapOffers(
       return { success: false, message: "Allievo non valido." };
     }
 
-    // If student is in a cluster, only see offers from same cluster
-    const viewerMember = await prisma.companyMember.findFirst({
-      where: { companyId: membership.companyId, userId: studentId, autoscuolaRole: "STUDENT" },
-      select: {
-        assignedInstructorId: true,
-        assignedInstructor: { select: { autonomousMode: true } },
-        licenseCategory: true,
-        transmission: true,
-        bookingBlocked: true,
-        bookingBlockUntil: true,
-      },
-    });
-
-    // Allievo con prenotazioni bloccate dal titolare: non può accettare scambi
-    // (vedi respondSwapOffer), quindi non gli mostriamo alcuna offerta. Un blocco
-    // a tempo scaduto (REG-442) non conta più: lo dice `isBookingBlockActive`.
-    if (viewerMember && isBookingBlockActive(viewerMember)) {
-      return { success: true, data: [] };
-    }
-
-    const viewerClusterInstructorId =
-      viewerMember?.assignedInstructorId && viewerMember.assignedInstructor?.autonomousMode
-        ? viewerMember.assignedInstructorId
-        : null;
-
-    // If locked to a cluster, only show offers from students in the same cluster
-    let clusterStudentIds: string[] | null = null;
-    if (viewerClusterInstructorId) {
-      const clusterMembers = await prisma.companyMember.findMany({
-        where: {
-          companyId: membership.companyId,
-          autoscuolaRole: "STUDENT",
-          assignedInstructorId: viewerClusterInstructorId,
-        },
-        select: { userId: true },
-      });
-      clusterStudentIds = clusterMembers.map((m) => m.userId);
-    }
-
-    const offers = await prisma.autoscuolaSwapOffer.findMany({
-      where: {
-        companyId: membership.companyId,
-        status: "broadcasted",
-        expiresAt: { gt: now },
-        requestingStudentId: clusterStudentIds
-          ? { not: studentId, in: clusterStudentIds }
-          : { not: studentId },
-        appointment: {
-          startsAt: { gt: now },
-          status: { in: ["scheduled", "confirmed"] },
-          // Group-lesson seats and exams are not swappable — hide any stale
-          // offer created before the createSwapOffer guard existed.
-          groupLessonId: null,
-          type: { notIn: ["group_lesson", "esame"] },
-        },
-      },
-      include: {
-        appointment: {
-          include: {
-            instructor: { select: { name: true } },
-            vehicle: { select: { name: true, licenseCategory: true, transmission: true } },
-            location: { select: { name: true } },
-          },
-        },
-        requestingStudent: { select: { name: true } },
-        responses: {
-          where: { studentId },
-          select: { id: true },
-        },
-      },
-      orderBy: { sentAt: "desc" },
-      take: limit * 3,
-    });
-
-    // License gate (Vehicles module): hide offers whose vehicle does not serve
-    // the viewer's pursued license — they could not actually take the slot.
-    const swapSettings = await getAutoscuolaSettingsForCompany(membership.companyId);
-    const viewerLicense = {
-      licenseCategory: viewerMember?.licenseCategory,
-      transmission: viewerMember?.transmission,
-    };
-
-    // Filter: not already responded, no conflicts
-    const studentAppointments = await prisma.autoscuolaAppointment.findMany({
-      where: {
-        companyId: membership.companyId,
-        studentId,
-        status: { not: "cancelled" },
-        startsAt: { gte: new Date(now.getTime() - 24 * 60 * 60 * 1000) },
-      },
-      select: { startsAt: true, endsAt: true },
-    });
-
-    // REG-705d: solo gli scambi nei luoghi dell'allievo.
-    const viewerLocationCtx = await loadLocationAssignmentContext({
+    const visible = await listSwapOffersVisibleTo({
       companyId: membership.companyId,
-      studentIds: [studentId],
-      instructorIds: [],
-      rangeStart: now,
-      rangeEnd: now,
+      studentId,
+      limit,
+      now,
     });
-    const viewerScope = viewerLocationCtx.students.get(studentId)?.scope ?? null;
-
-    const visible = offers
-      .filter((offer) => !offer.responses.length)
-      .filter(
-        (offer) =>
-          !viewerLocationCtx.enabled ||
-          studentCanTakeLocation(viewerScope, offer.appointment.locationId, viewerLocationCtx.defaultLocationId),
-      )
-      .filter(
-        (offer) =>
-          !hasAppointmentConflict(
-            studentAppointments,
-            offer.appointment.startsAt,
-            offer.appointment.endsAt,
-          ),
-      )
-      .filter(
-        (offer) =>
-          !swapSettings.vehiclesEnabled ||
-          !offer.appointment.vehicle ||
-          vehicleServesLicense(offer.appointment.vehicle, viewerLicense),
-      )
-      .slice(0, limit)
-      .map((offer) => ({
-        id: offer.id,
-        companyId: offer.companyId,
-        appointmentId: offer.appointmentId,
-        requestingStudentId: offer.requestingStudentId,
-        requestingStudentName: offer.requestingStudent.name,
-        status: offer.status,
-        sentAt: offer.sentAt.toISOString(),
-        expiresAt: offer.expiresAt.toISOString(),
-        appointment: {
-          startsAt: offer.appointment.startsAt.toISOString(),
-          endsAt: offer.appointment.endsAt?.toISOString() ?? null,
-          type: offer.appointment.type,
-          instructorName: offer.appointment.instructor?.name ?? null,
-          vehicleName: offer.appointment.vehicle?.name ?? null,
-          // REG-705e: luogo della guida ceduta (l'app lo mostra con la
-          // disponibilità per luogo accesa).
-          locationId: offer.appointment.locationId ?? null,
-          locationName: offer.appointment.location?.name ?? null,
-        },
-      }));
 
     return { success: true, data: visible };
   } catch (error) {
@@ -644,7 +514,7 @@ export async function respondSwapOffer(
     });
 
     if (!offer) {
-      return { success: false, message: "Offerta non trovata o scaduta." };
+      return { success: false, message: SWAP_ERRORS.notFound };
     }
 
     // Defense in depth: never let a swap move a group-lesson seat or an exam,
@@ -653,7 +523,7 @@ export async function respondSwapOffer(
       offer.appointment.groupLessonId ||
       ["group_lesson", "esame"].includes(offer.appointment.type)
     ) {
-      return { success: false, message: "Questa guida non è scambiabile." };
+      return { success: false, message: SWAP_ERRORS.notTakeable };
     }
 
     // REG-705d: chi accetta deve avere il luogo della guida.
@@ -673,7 +543,7 @@ export async function respondSwapOffer(
           acceptLocationCtx.defaultLocationId,
         )
       ) {
-        return { success: false, message: "Questa guida è in un luogo che non è tra i tuoi." };
+        return { success: false, message: SWAP_ERRORS.wrongLocation };
       }
     }
 
@@ -698,7 +568,7 @@ export async function respondSwapOffer(
       if (acceptingMember && isBookingBlockActive(acceptingMember)) {
         return {
           success: false,
-          message: "Le tue prenotazioni sono state bloccate: non puoi accettare scambi. Contatta la tua autoscuola.",
+          message: SWAP_ERRORS.blocked,
         };
       }
 
@@ -708,7 +578,7 @@ export async function respondSwapOffer(
           select: { assignedInstructorId: true },
         });
         if (offerCreatorMember?.assignedInstructorId !== acceptingMember.assignedInstructorId) {
-          return { success: false, message: "Non puoi accettare scambi da allievi di un altro gruppo." };
+          return { success: false, message: SWAP_ERRORS.otherGroup };
         }
       }
 
@@ -726,7 +596,7 @@ export async function respondSwapOffer(
       ) {
         return {
           success: false,
-          message: "Questo scambio usa un veicolo non compatibile con la tua patente.",
+          message: SWAP_ERRORS.wrongVehicle,
         };
       }
 
@@ -782,7 +652,7 @@ export async function respondSwapOffer(
             if (exceedsWeeklyLimit(limit, usage, adding)) {
               return {
                 success: false,
-                message: `Hai già ${formatWeeklyUsage(limit, usage)} in questa settimana: accettando questo scambio supereresti il limite di ${formatWeeklyLimit(limit)} a settimana.`,
+                message: swapWeeklyLimitText(formatWeeklyUsage(limit, usage), formatWeeklyLimit(limit)),
               };
             }
           }
@@ -830,7 +700,7 @@ export async function respondSwapOffer(
         data: { status: "accepted" },
       });
       if (updated.count === 0) {
-        throw new Error("Offerta già accettata da un altro allievo.");
+        throw new Error(SWAP_ERRORS.alreadyTaken);
       }
 
       // Create response
@@ -906,8 +776,8 @@ export async function respondSwapOffer(
         select: { name: true },
       })
     )?.name ?? "Allievo";
-    const formattedDate = formatItalianDate(offer.appointment.startsAt);
-    const formattedTime = formatItalianTime(offer.appointment.startsAt);
+    const acceptedText = swapAcceptedPushText(newStudentName, offer.appointment.startsAt);
+    const instructorText = swapInstructorPushText(newStudentName, oldStudentName, offer.appointment.startsAt);
 
     // Notify original student
     await notifyAutoscuolaUser({
@@ -916,13 +786,15 @@ export async function respondSwapOffer(
       audience: "student",
       recipient: { userId: offer.requestingStudentId },
       supports: PUSH_ONLY,
-      title: "🤝 Affare fatto!",
-      body: `${newStudentName} ti sostituirà per la guida di ${formattedDate} alle ${formattedTime}.`,
+      title: acceptedText.title,
+      body: acceptedText.body,
       appointmentId: offer.appointmentId,
       data: {
           acceptedByName: newStudentName,
-          appointmentDate: formattedDate,
-          appointmentTime: formattedTime,
+          // «mer 16 dic» + «16:00»; `startsAt` per le app che lo sanno leggere.
+          appointmentDate: formatSwapDay(offer.appointment.startsAt),
+          appointmentTime: formatSwapTime(offer.appointment.startsAt),
+          startsAt: offer.appointment.startsAt.toISOString(),
           instructorName: offer.appointment.instructor?.name ?? "",
           vehicleName: (await prisma.autoscuolaAppointment.findFirst({
             where: { id: offer.appointmentId },
@@ -940,8 +812,8 @@ export async function respondSwapOffer(
         audience: "instructor",
         recipient: { userId: offer.appointment.instructor.userId },
         supports: PUSH_ONLY,
-        title: "🔁 Sostituzione allievo",
-        body: `${newStudentName} ha sostituito ${oldStudentName} per la guida di ${formattedDate} alle ${formattedTime}.`,
+        title: instructorText.title,
+        body: instructorText.body,
         appointmentId: offer.appointmentId,
       });
     }
@@ -1006,8 +878,11 @@ export async function getMyAcceptedSwaps(
     const data = offers.map((offer) => ({
       id: offer.id,
       acceptedByName: offer.responses[0]?.student.name ?? "Un allievo",
-      appointmentDate: formatItalianDate(offer.appointment.startsAt),
-      appointmentTime: formatItalianTime(offer.appointment.startsAt),
+      // «mer 16 dic» + «16:00» (prima «16/12/2026»); `startsAt` in ISO perché
+      // l'app scriva la riga come le altre («mer 16 dic · 16:00»).
+      appointmentDate: formatSwapDay(offer.appointment.startsAt),
+      appointmentTime: formatSwapTime(offer.appointment.startsAt),
+      startsAt: offer.appointment.startsAt.toISOString(),
       instructorName: offer.appointment.instructor?.name ?? "",
       vehicleName: offer.appointment.vehicle?.name ?? "",
       appointmentType: offer.appointment.type,
@@ -1212,7 +1087,7 @@ export async function instructorSwapAppointments(
         hasFollowCar: apptB.appointmentVehicles.length > 0,
       });
     if (blockReason) {
-      return { success: false, message: SWAP_BLOCK_MESSAGES[blockReason] };
+      return { success: false, message: INSTRUCTOR_SWAP_BLOCK_MESSAGES[blockReason] };
     }
 
     // Exams are blocked above, so both appointments carry a real student.

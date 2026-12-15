@@ -22,7 +22,15 @@ export function appointmentSwapBlockReason(appt: {
   return null;
 }
 
+/** Per l'allievo in Passaguida: si cede, non si scambia. */
 export const SWAP_BLOCK_MESSAGES: Record<SwapBlockReason, string> = {
+  group_lesson: "I posti delle guide di gruppo non si possono cedere.",
+  exam: "Gli esami non si possono cedere.",
+  follow_car: "Le guide con auto al seguito non si possono cedere.",
+};
+
+/** Per lo staff che scambia le guide di due allievi (`instructorSwapAppointments`). */
+export const INSTRUCTOR_SWAP_BLOCK_MESSAGES: Record<SwapBlockReason, string> = {
   group_lesson: "I posti delle guide di gruppo non si possono scambiare.",
   exam: "Gli esami non si possono scambiare.",
   follow_car: "Le guide con auto al seguito non si possono scambiare.",
