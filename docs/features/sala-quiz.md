@@ -45,6 +45,8 @@ I quiz funzionano esattamente come nell'app, perché usano lo stesso servizio `l
 
 Se il banco quiz è vuoto (un DB senza `scripts/quiz-seed.ts` e `scripts/quiz-schede-seed.ts`), il servizio rifiuta l'avvio con «I quiz non sono ancora disponibili» (`QUIZ_NOT_AVAILABLE`) invece di creare una sessione a 0 domande. Vale per l'app, il web e la sala quiz. Le schede sono uniche per tutti: non dipendono né dall'autoscuola né dall'allievo.
 
+**Spiegazioni**: `hintParagraphs` (`components/sala-quiz/api.ts`) le rende come testo, mai HTML iniettato. `<br />` singolo = spazio, doppio = paragrafo; i blocchi (`<p>`, `<div>`, `<li>`…) vanno a capo come in `RenderHtml` dell'app, così le frasi non si attaccano; i tag in linea si tolgono. Il banco di oggi usa solo `<br />`. Test: `tests/unit/sala-quiz/hint-paragraphs.test.ts`.
+
 ## File
 
 | File | Cosa |
@@ -84,6 +86,20 @@ Tutte le altre letture filtrano già per `studentId`.
 ## Sviluppo
 
 `SALA_QUIZ_DEV_CODE=246810`, letto **solo** con `NODE_ENV=development` (`next dev`), fissa il codice per collegare una postazione. Serve a e2e e catture. In produzione è ignorato. Per il profilo nell'e2e: `E2E_SALA_QUIZ_CODE` = codice quiz di un allievo di prova con il posto quiz.
+
+### Prova in produzione senza lasciare dati
+
+In prod `SALA_QUIZ_DEV_CODE` non vale e collegare una postazione dalle Impostazioni lascerebbe righe dell'autoscuola. Per uno smoke:
+
+1. Sul DB prod (`DIRECT_URL` di `.env.prod`) inserisci un codice di collegamento che scade presto, per **Autoscuola Reglo** (`2473cba9-6b1a-4d53-a856-edf029a2ff49`):
+   `INSERT INTO "QuizStationPairingCode" ("companyId","codeHash","expiresAt") VALUES ('<companyId>', '<sha256 delle 6 cifre>', now() + interval '10 minutes') RETURNING id;`
+2. Playwright (`@playwright/test`, `channel: "chrome"`) su `https://app.reglo.it/it/sala-quiz`: scrivi le 6 cifre, `sala-pair`, poi solo prove **anonime** (esercitazione, `sala-answer-true`, `sala-next`). Mai collegare il profilo di un allievo vero.
+3. Pulizia, in una transazione:
+   `DELETE FROM "QuizSession" WHERE "studentId" IS NULL AND "stationId" IN (SELECT id FROM "QuizStation" WHERE "companyId"='<companyId>');`
+   `DELETE FROM "QuizStation" WHERE "companyId"='<companyId>';` (porta via sessioni e codici della postazione)
+   `DELETE FROM "QuizStationPairingCode" WHERE id='<id del passo 1>';`
+   Prima controlla che le postazioni dell'autoscuola siano solo quella di prova: quando la userà davvero, filtra per `id` della postazione invece che per `companyId`.
+4. Verifica: le tabelle nuove tornano come prima (conta `QuizStation`, `QuizStationSession`, `QuizSession` con `studentId` nullo).
 
 ## Collegamenti
 

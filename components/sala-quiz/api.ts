@@ -204,10 +204,13 @@ export const salaApi = {
 };
 
 /** Le spiegazioni ministeriali sono testo con qualche <br>: si rendono come
- *  testo (niente HTML iniettato), a paragrafi. */
+ *  testo (niente HTML iniettato), a paragrafi. Come nell'app (RenderHtml), i
+ *  blocchi (<p>, <div>, <li>…) vanno a capo: togliendo i tag senza staccarli
+ *  le frasi si attaccherebbero («margini.Va»). I tag in linea si tolgono. */
 export function hintParagraphs(html: string): string[] {
   const text = html
     .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/?(?:p|div|li|ul|ol|h[1-6]|blockquote|tr|table)\b[^>]*>/gi, "\n\n")
     .replace(/<[^>]+>/g, "")
     .replace(/&nbsp;/g, " ")
     .replace(/&amp;/g, "&")
@@ -217,6 +220,6 @@ export function hintParagraphs(html: string): string[] {
     .replace(/&quot;/g, '"');
   return text
     .split(/\n\s*\n/)
-    .map((p) => p.replace(/\s*\n\s*/g, " ").trim())
+    .map((p) => p.replace(/\s+/g, " ").trim())
     .filter(Boolean);
 }
