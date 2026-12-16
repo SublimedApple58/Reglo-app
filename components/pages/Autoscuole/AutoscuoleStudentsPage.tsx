@@ -5095,6 +5095,7 @@ export function AutoscuoleStudentsPage({
               )}
               {drawerTab === "quiz" && (
                 <StudentQuizPanel
+                  studentId={selectedStudentId}
                   loading={quizDetailLoading}
                   detail={quizDetail}
                   theoryPhaseEnabled={quizCtx === null ? null : theoryPhaseEnabled}

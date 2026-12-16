@@ -147,7 +147,6 @@
 .iconBtn:focus-visible,
 .rowcard:focus-visible,
 .row:focus-visible,
-.key:focus-visible,
 .ans:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
@@ -551,42 +550,6 @@
   cursor: text;
 }
 
-/* ── Tastierino ──────────────────────────────────────────────────────────── */
-
-.keys {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-.key {
-  height: 64px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-family: inherit;
-  font-weight: 400;
-  font-size: 26px;
-  line-height: 1;
-  letter-spacing: -0.3px;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-  transition:
-    background-color 160ms var(--ease),
-    transform 160ms var(--ease);
-}
-.key:hover {
-  background: var(--fill);
-}
-.key:active {
-  background: var(--fill-pressed);
-  transform: scale(0.96);
-}
-.key0 {
-  grid-column: 2;
-}
-
 /* ── Foglio (modale) ─────────────────────────────────────────────────────── */
 
 .scrim {
@@ -655,85 +618,12 @@
 .field input::placeholder {
   color: var(--ink3);
 }
-.phoneDisplay {
-  font-weight: 400;
-  font-size: 30px;
-  letter-spacing: -0.4px;
-  height: 64px;
-  display: flex;
-  align-items: center;
-  border-bottom: 2px solid var(--ink);
-  position: relative;
-}
-.phoneDisplay .ph {
-  color: var(--ink3);
-}
-.phonePrefix {
-  color: var(--ink2);
-  margin-right: 12px;
-}
-.phoneCaret {
-  width: 2px;
-  height: 32px;
-  background: var(--ink);
-  margin-left: 2px;
-  animation: caret 1s steps(1) infinite;
-}
-
 .errorText {
   color: var(--danger);
   font-size: 16px;
   line-height: 22px;
   margin-top: 14px;
   min-height: 22px;
-}
-
-/* ── Segmentato trascinabile ─────────────────────────────────────────────── */
-
-.seg {
-  position: relative;
-  display: inline-grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  height: 44px;
-  background: var(--fill);
-  border-radius: 999px;
-  padding: 4px;
-  touch-action: pan-y;
-  cursor: pointer;
-}
-.segThumb {
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 4px;
-  background: #fff;
-  border-radius: 999px;
-  box-shadow: var(--sh-thumb);
-  transition: transform 220ms var(--ease);
-  will-change: transform;
-}
-.segThumb.dragging {
-  transition: none;
-}
-.segItem {
-  position: relative;
-  z-index: 1;
-  padding: 0 22px;
-  display: grid;
-  place-items: center;
-  font-size: 15px;
-  color: var(--ink2);
-  border: 0;
-  background: transparent;
-  font-family: inherit;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color 200ms var(--ease);
-}
-.segItem.on {
-  color: var(--ink);
-  font-weight: 600;
 }
 
 /* ── Domanda ─────────────────────────────────────────────────────────────── */

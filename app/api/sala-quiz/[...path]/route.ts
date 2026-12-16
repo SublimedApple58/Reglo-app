@@ -7,13 +7,12 @@ import {
   describeStudent,
   endStudentSession,
   isSalaQuizAvailable,
+  loginWithQuizCode,
   pairStation,
-  requestLoginCode,
   requireStation,
   resolveActor,
   resolveStation,
   resolveStudentSession,
-  verifyLoginCode,
 } from "@/lib/sala-quiz/server";
 import {
   abandonQuiz,
@@ -127,21 +126,10 @@ export async function POST(request: Request, { params }: Ctx) {
       return ok(await pairStation(input.code, input.name ?? ""));
     }
 
-    if (route === "accesso/codice") {
+    if (route === "accesso") {
       const station = await requireStation();
-      const input = z.object({ identifier: z.string().trim().min(3).max(120) }).parse(await body(request));
-      return ok(await requestLoginCode(station, input.identifier));
-    }
-
-    if (route === "accesso/verifica") {
-      const station = await requireStation();
-      if (!(await hitRateLimit(`sala-quiz:verify:${station.id}`, 30, 15 * 60))) {
-        throw new SalaQuizError("RATE_LIMITED", "Troppi tentativi. Riprova fra qualche minuto.", 429);
-      }
-      const input = z
-        .object({ identifier: z.string().trim().min(3).max(120), code: z.string().max(20) })
-        .parse(await body(request));
-      return ok({ student: await verifyLoginCode(station, input.identifier, input.code) });
+      const input = z.object({ code: z.string().max(20) }).parse(await body(request));
+      return ok({ student: await loginWithQuizCode(station, input.code, clientIp(request)) });
     }
 
     if (route === "esci") {

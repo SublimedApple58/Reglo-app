@@ -7,6 +7,7 @@ import { isInstructor } from "@/lib/autoscuole/roles";
 import { resolveCoverPhotoUrls } from "@/lib/autoscuole/location-cover";
 import { describeMemberMaintenance } from "@/lib/maintenance";
 import { getStudentOnboarding } from "@/lib/autoscuole/student-availability-store";
+import { ensureQuizCode } from "@/lib/sala-quiz/quiz-code";
 
 export async function GET(request: Request) {
   const token = parseBearerToken(request.headers.get("authorization"));
@@ -94,6 +95,17 @@ export async function GET(request: Request) {
     return null;
   });
 
+  // REG-975: codice quiz personale per la sala quiz, solo per l'allievo con il
+  // posto quiz nell'autoscuola attiva (creato alla prima lettura). Le app vecchie
+  // ignorano il campo.
+  const quizCode =
+    user.activeCompanyId && activeMembership?.autoscuolaRole === "STUDENT"
+      ? await ensureQuizCode(user.activeCompanyId, user.id).catch((error) => {
+          console.error("[me] quizCode", error);
+          return null;
+        })
+      : null;
+
   let photoUrl: string | null = null;
   if (user.image) {
     try {
@@ -133,6 +145,7 @@ export async function GET(request: Request) {
       maintenance:
         companies.find((entry) => entry.id === user.activeCompanyId)?.maintenance ?? null,
       onboarding,
+      quizCode,
     },
   });
 }

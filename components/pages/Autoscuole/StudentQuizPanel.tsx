@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
 import { Pill, sectionLabelClass } from "./student-detail-ui";
+import { StudentSalaQuizSection } from "./StudentSalaQuizSection";
 
 /**
  * Tab "Quiz" del dettaglio allievo (REG-445 + REG-446).
@@ -201,7 +202,10 @@ export function StudentQuizPanel({
   loading,
   detail,
   theoryPhaseEnabled,
+  studentId,
 }: {
+  /** Per la sezione «Sala quiz» (solo titolare, REG-975). */
+  studentId?: string | null;
   loading: boolean;
   detail: StudentQuizDetail | null;
   /** `'TEORIA' ∈ limits.phasesEnabled` dell'autoscuola. `null` = contesto
@@ -250,14 +254,22 @@ export function StudentQuizPanel({
     );
   }
 
+  // Sala quiz (REG-975): codice quiz e schede, solo per il titolare.
+  const salaQuiz = studentId ? <StudentSalaQuizSection studentId={studentId} /> : null;
+
   // 3. Licenza assegnata ma allievo mai partito.
   if (detail.totalSessions === 0 && detail.coverage.attemptedCount === 0) {
     return (
-      <PlaceholderCard
-        icon={<BookOpen className="size-5 text-[#929292]" strokeWidth={1.7} />}
-        title="Nessun quiz svolto"
-        description="L'allievo ha la licenza quiz attiva ma non ha ancora svolto nessuna sessione dall'app. Appena inizia a esercitarsi troverai qui i suoi progressi."
-      />
+      <div className="-mt-2">
+        {salaQuiz}
+        <div className={salaQuiz ? "pt-7" : undefined}>
+          <PlaceholderCard
+            icon={<BookOpen className="size-5 text-[#929292]" strokeWidth={1.7} />}
+            title="Nessun quiz svolto"
+            description="L'allievo ha la licenza quiz attiva ma non ha ancora svolto nessuna sessione dall'app. Appena inizia a esercitarsi troverai qui i suoi progressi."
+          />
+        </div>
+      </div>
     );
   }
 
@@ -267,6 +279,7 @@ export function StudentQuizPanel({
 
   return (
     <div className="-mt-2">
+      {salaQuiz}
       {/* Prontezza esame */}
       <section className="border-b border-[#f2f2f2] py-7">
         <p className={cn(sectionLabelClass, "mb-3")}>Prontezza esame</p>

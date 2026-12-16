@@ -181,14 +181,8 @@ export const salaApi = {
       code,
       name,
     }),
-  requestCode: (identifier: string) =>
-    request<{ toApp: boolean; toEmail: boolean; destination: string | null; expiresInSec: number }>(
-      "POST",
-      "accesso/codice",
-      { identifier },
-    ),
-  verifyCode: (identifier: string, code: string) =>
-    request<{ student: SalaStudent }>("POST", "accesso/verifica", { identifier, code }),
+  /** Codice quiz personale (6 caratteri): l'allievo entra subito. */
+  link: (code: string) => request<{ student: SalaStudent }>("POST", "accesso", { code }),
   logout: () => request<{ ended: boolean }>("POST", "esci"),
 
   stats: () => request<StudentStats>("GET", "statistiche"),

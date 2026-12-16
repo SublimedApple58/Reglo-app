@@ -1,15 +1,11 @@
 import "server-only";
 
 import crypto from "crypto";
-import { after } from "next/server";
 import { cookies } from "next/headers";
 import { prisma } from "@/db/prisma";
-import { sendDynamicEmail } from "@/email";
-import { compare, hash } from "@/lib/encrypt";
-import { normalizeToE164 } from "@/lib/phone-e164";
-import { sendAutoscuolaPushToUsers } from "@/lib/autoscuole/push";
 import { findCurrentCase } from "@/lib/autoscuole/cases";
-import { isUndeliverableEmail } from "@/lib/users/placeholder-email";
+import { hitRateLimit, isRateLimited } from "@/lib/auth/rate-limit";
+import { normalizeQuizCode } from "@/lib/sala-quiz/quiz-code";
 import { getServiceLimits, normalizeCompanyServices, isServiceActive } from "@/lib/services";
 import type { QuizActor } from "@/lib/autoscuole/quiz-service";
 
@@ -31,12 +27,6 @@ const STATION_MAX_AGE_S = 365 * 24 * 60 * 60;
 export const STUDENT_IDLE_MS = 10 * 60 * 1000;
 export const STUDENT_MAX_MS = 4 * 60 * 60 * 1000;
 export const PAIRING_CODE_TTL_MS = 15 * 60 * 1000;
-export const LOGIN_CODE_TTL_MS = 5 * 60 * 1000;
-const LOGIN_CODE_MAX_ATTEMPTS = 5;
-const LOGIN_CODE_COOLDOWN_MS = 30 * 1000;
-const LOGIN_CODES_PER_STUDENT_WINDOW = 5;
-const LOGIN_CODES_PER_STATION_WINDOW = 20;
-const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const ACTIVITY_WRITE_THROTTLE_MS = 30 * 1000;
 const STATION_SEEN_THROTTLE_MS = 60 * 60 * 1000;
 
@@ -49,8 +39,7 @@ export class SalaQuizError extends Error {
       | "INVALID"
       | "RATE_LIMITED"
       | "NOT_FOUND"
-      | "NO_QUIZ"
-      | "NO_CHANNEL",
+      | "NO_QUIZ",
     message: string,
     public status = 400,
   ) {
@@ -63,8 +52,8 @@ const newToken = () => crypto.randomBytes(32).toString("hex");
 export const generateSixDigits = () => crypto.randomInt(0, 1_000_000).toString().padStart(6, "0");
 
 /**
- * Solo in sviluppo locale (`next dev`): con `SALA_QUIZ_DEV_CODE=123456` i codici
- * sono quello e non parte nessun invio. Serve a e2e e catture; in produzione
+ * Solo in sviluppo locale (`next dev`): con `SALA_QUIZ_DEV_CODE=123456` il
+ * codice per collegare una postazione è sempre quello. Serve a e2e e catture; in produzione
  * `NODE_ENV` è sempre «production» e la variabile è ignorata.
  */
 function devFixedCode(): string | null {
@@ -339,218 +328,48 @@ export async function describeStudent(companyId: string, studentId: string) {
   };
 }
 
-// ── Collegare il profilo: telefono (o email) + codice sul telefono ───────────
+// ── Collegare il profilo: codice quiz personale ─────────────────────────────
 
-function maskPhone(e164: string) {
-  const digits = e164.replace(/^\+39/, "").replace(/\D/g, "");
-  if (digits.length < 6) return "•••";
-  return `${digits.slice(0, 3)} ••• •• ${digits.slice(-2)}`;
-}
+/** Codici sbagliati ammessi ogni 15 minuti, per postazione e per IP. */
+const QUIZ_CODE_FAILS_PER_STATION = 10;
+const QUIZ_CODE_FAILS_PER_IP = 20;
+const QUIZ_CODE_WINDOW_S = 15 * 60;
 
-function maskEmail(email: string) {
-  const [local, domain] = email.split("@");
-  if (!domain) return "•••";
-  return `${local.slice(0, 1)}•••@${domain}`;
-}
-
-/** L'allievo di QUESTA autoscuola che corrisponde a «telefono o email». */
-async function findStudent(companyId: string, rawIdentifier: string) {
-  const identifier = rawIdentifier.trim();
-  if (identifier.includes("@")) {
-    const member = await prisma.companyMember.findFirst({
-      where: {
-        companyId,
-        autoscuolaRole: "STUDENT",
-        user: { email: { equals: identifier, mode: "insensitive" } },
-      },
-      select: {
-        quizSeatGrantedAt: true,
-        user: { select: { id: true, email: true, loginPhone: true, phone: true } },
-      },
-    });
-    return member ? { ...member, matched: "email" as const } : null;
+/**
+ * L'allievo scrive il suo codice quiz (6 caratteri, maiuscole e minuscole
+ * indifferenti) ed entra subito. Solo allievi di QUESTA autoscuola con il
+ * posto quiz. Contano solo i tentativi sbagliati: una sala piena di allievi
+ * che entrano non blocca la postazione.
+ */
+export async function loginWithQuizCode(station: ResolvedStation, rawCode: string, ip: string) {
+  const stationKey = `sala-quiz:code-fail:station:${station.id}`;
+  const ipKey = `sala-quiz:code-fail:ip:${ip}`;
+  if (
+    (await isRateLimited(stationKey, QUIZ_CODE_FAILS_PER_STATION)) ||
+    (await isRateLimited(ipKey, QUIZ_CODE_FAILS_PER_IP))
+  ) {
+    throw new SalaQuizError("RATE_LIMITED", "Troppi codici sbagliati. Riprova fra qualche minuto.", 429);
   }
 
-  const normalized = normalizeToE164(identifier);
-  if (!normalized.ok) return null;
-  const e164 = normalized.e164;
-  // `loginPhone` è unico ed E.164; `phone` è un recapito scritto in mille modi:
-  // si confronta normalizzato, fra gli allievi di questa autoscuola.
-  const members = await prisma.companyMember.findMany({
-    where: {
-      companyId,
-      autoscuolaRole: "STUDENT",
-      user: { OR: [{ loginPhone: e164 }, { phone: { not: null } }] },
-    },
-    select: {
-      quizSeatGrantedAt: true,
-      user: { select: { id: true, email: true, loginPhone: true, phone: true } },
-    },
-  });
-  const match =
-    members.find((m) => m.user.loginPhone === e164) ??
-    members.find((m) => {
-      const n = normalizeToE164(m.user.phone);
-      return n.ok && n.e164 === e164;
-    });
-  return match ? { ...match, matched: "phone" as const, e164 } : null;
-}
-
-export async function requestLoginCode(station: ResolvedStation, rawIdentifier: string) {
-  const student = await findStudent(station.companyId, rawIdentifier);
-  if (!student) {
-    throw new SalaQuizError(
-      "NOT_FOUND",
-      rawIdentifier.includes("@")
-        ? "Non troviamo un allievo con questa email."
-        : "Non troviamo un allievo con questo numero.",
-      404,
-    );
+  const code = normalizeQuizCode(rawCode);
+  const member = code
+    ? await prisma.companyMember.findUnique({
+        where: { companyId_quizCode: { companyId: station.companyId, quizCode: code } },
+        select: { userId: true, autoscuolaRole: true, quizSeatGrantedAt: true },
+      })
+    : null;
+  if (!member || member.autoscuolaRole !== "STUDENT") {
+    await hitRateLimit(stationKey, QUIZ_CODE_FAILS_PER_STATION, QUIZ_CODE_WINDOW_S);
+    await hitRateLimit(ipKey, QUIZ_CODE_FAILS_PER_IP, QUIZ_CODE_WINDOW_S);
+    throw new SalaQuizError("INVALID", "Codice non valido. Controllalo e riprova.");
   }
-  if (!student.quizSeatGrantedAt) {
+  if (!member.quizSeatGrantedAt) {
     throw new SalaQuizError(
       "NO_QUIZ",
       "Non hai ancora i quiz attivi: chiedi in segreteria. Intanto puoi allenarti senza collegarti.",
       403,
     );
   }
-
-  const studentId = student.user.id;
-  const now = Date.now();
-  const windowStart = new Date(now - LOGIN_WINDOW_MS);
-  const [recentForStudent, recentForStation] = await Promise.all([
-    prisma.quizStationLoginCode.findMany({
-      where: { studentId, createdAt: { gt: windowStart } },
-      orderBy: { createdAt: "desc" },
-      select: { createdAt: true },
-    }),
-    prisma.quizStationLoginCode.count({
-      where: { stationId: station.id, createdAt: { gt: windowStart } },
-    }),
-  ]);
-  if (
-    recentForStudent.length >= LOGIN_CODES_PER_STUDENT_WINDOW ||
-    recentForStation >= LOGIN_CODES_PER_STATION_WINDOW
-  ) {
-    throw new SalaQuizError(
-      "RATE_LIMITED",
-      "Troppi codici in poco tempo. Riprova fra qualche minuto.",
-      429,
-    );
-  }
-  if (recentForStudent[0] && now - recentForStudent[0].createdAt.getTime() < LOGIN_CODE_COOLDOWN_MS) {
-    const wait = Math.ceil(
-      (LOGIN_CODE_COOLDOWN_MS - (now - recentForStudent[0].createdAt.getTime())) / 1000,
-    );
-    throw new SalaQuizError("RATE_LIMITED", `Puoi chiedere un altro codice fra ${wait} secondi.`, 429);
-  }
-
-  const fixed = devFixedCode();
-  const code = fixed ?? generateSixDigits();
-  const expiresAt = new Date(now + LOGIN_CODE_TTL_MS);
-
-  // Solo l'ultimo codice vale.
-  await prisma.quizStationLoginCode.updateMany({
-    where: { stationId: station.id, studentId, usedAt: null },
-    data: { usedAt: new Date(now) },
-  });
-  await prisma.quizStationLoginCode.create({
-    data: { stationId: station.id, studentId, codeHash: await hash(code), expiresAt },
-  });
-
-  const email = isUndeliverableEmail(student.user.email) ? null : student.user.email;
-  let toApp = false;
-  if (!fixed) {
-    const push = await sendAutoscuolaPushToUsers({
-      companyId: station.companyId,
-      userIds: [studentId],
-      title: "Sala quiz",
-      body: `Il tuo codice è ${code.slice(0, 3)} ${code.slice(3)}. Scade fra 5 minuti.`,
-      // Niente `kind`: l'app mostra il banner e non apre niente al tocco.
-      data: {},
-    }).catch(() => null);
-    toApp = (push?.sent ?? 0) > 0;
-    if (email) {
-      after(async () => {
-        try {
-          await sendDynamicEmail({
-            to: email,
-            subject: `${code} è il tuo codice per la sala quiz`,
-            heading: "Collegati alla sala quiz",
-            body: `Inserisci questo codice sulla postazione «${station.name}» di ${station.company.name}:`,
-            highlight: { label: "Il tuo codice", value: code, mono: true },
-            bodyAfter: "Il codice scade fra 5 minuti.",
-            footerNote: "Se non sei tu alla postazione, ignora questa email: senza il codice nessuno entra nel tuo profilo.",
-          });
-        } catch (err) {
-          console.error("[sala-quiz] email non inviata", err);
-        }
-      });
-    }
-    if (!toApp && !email) {
-      throw new SalaQuizError(
-        "NO_CHANNEL",
-        "Non riusciamo a mandarti il codice: apri l'app Reglo sul telefono, attiva le notifiche e riprova.",
-        409,
-      );
-    }
-  } else {
-    toApp = true;
-  }
-
-  return {
-    toApp,
-    toEmail: Boolean(email) && !fixed,
-    destination:
-      student.matched === "phone" && "e164" in student
-        ? maskPhone(student.e164)
-        : email
-          ? maskEmail(email)
-          : null,
-    expiresInSec: Math.round(LOGIN_CODE_TTL_MS / 1000),
-  };
-}
-
-export async function verifyLoginCode(
-  station: ResolvedStation,
-  rawIdentifier: string,
-  rawCode: string,
-) {
-  const code = rawCode.replace(/\D/g, "");
-  const invalid = new SalaQuizError("INVALID", "Codice non valido o scaduto.");
-  if (code.length !== 6) throw invalid;
-  const student = await findStudent(station.companyId, rawIdentifier);
-  if (!student || !student.quizSeatGrantedAt) throw invalid;
-
-  const pending = await prisma.quizStationLoginCode.findFirst({
-    where: {
-      stationId: station.id,
-      studentId: student.user.id,
-      usedAt: null,
-      expiresAt: { gt: new Date() },
-    },
-    orderBy: { createdAt: "desc" },
-  });
-  if (!pending || pending.attempts >= LOGIN_CODE_MAX_ATTEMPTS) throw invalid;
-
-  const ok = await compare(code, pending.codeHash);
-  if (!ok) {
-    const attempts = pending.attempts + 1;
-    await prisma.quizStationLoginCode.update({
-      where: { id: pending.id },
-      data: {
-        attempts,
-        ...(attempts >= LOGIN_CODE_MAX_ATTEMPTS ? { usedAt: new Date() } : {}),
-      },
-    });
-    throw invalid;
-  }
-
-  const burned = await prisma.quizStationLoginCode.updateMany({
-    where: { id: pending.id, usedAt: null },
-    data: { usedAt: new Date() },
-  });
-  if (burned.count !== 1) throw invalid;
 
   // Una persona per postazione: chiude chi era rimasto collegato.
   await prisma.quizStationSession.updateMany({
@@ -563,7 +382,7 @@ export async function verifyLoginCode(
   await prisma.quizStationSession.create({
     data: {
       stationId: station.id,
-      studentId: student.user.id,
+      studentId: member.userId,
       tokenHash: sha256(token),
       lastActivityAt: new Date(now),
       expiresAt: new Date(now + STUDENT_MAX_MS),
@@ -571,5 +390,5 @@ export async function verifyLoginCode(
   });
   const jar = await cookies();
   jar.set(STUDENT_COOKIE, token, { ...cookieBase, maxAge: Math.round(STUDENT_MAX_MS / 1000) });
-  return describeStudent(station.companyId, student.user.id);
+  return describeStudent(station.companyId, member.userId);
 }

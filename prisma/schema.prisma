@@ -430,6 +430,9 @@ model CompanyMember {
   /// Null = never granted. Once set, the seat is "burnt" for life on this student
   /// (nominal license, non-reassignable). Drives the quiz tab visibility in mobile.
   quizSeatGrantedAt              DateTime?
+  /// REG-975: codice quiz personale per la sala quiz (6 caratteri senza 0/O/1/I/L), unico
+  /// nell'autoscuola. Creato alla prima lettura, rigenerabile dal titolare.
+  quizCode                       String?
   /// When the student's phase was explicitly classified by the school owner
   /// (i.e. not the default migration value). Null = still "default migration"
   /// (drives the yellow "Conferma fase" badge in the titolare drawer).
@@ -531,6 +534,7 @@ model CompanyMember {
   locations                CompanyMemberLocation[]
 
   @@id([companyId, userId])
+  @@unique([companyId, quizCode])
   @@index([userId])
   @@index([assignedInstructorId])
   @@index([companyId, studentPhase])

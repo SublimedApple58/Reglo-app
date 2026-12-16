@@ -24,6 +24,23 @@ export async function hitRateLimit(
   }
 }
 
+/**
+ * Il limite è già raggiunto? Legge il contatore di {@link hitRateLimit} senza
+ * incrementarlo: serve a contare solo i tentativi falliti (si controlla prima,
+ * si incrementa solo dopo un errore). Senza Redis risponde sempre «no».
+ */
+export async function isRateLimited(key: string, limit: number): Promise<boolean> {
+  const redis = getRedis();
+  if (!redis) return false;
+  try {
+    const count = Number((await redis.get(`ratelimit:${key}`)) ?? 0);
+    return count >= limit;
+  } catch (error) {
+    console.error("[rate-limit] redis non raggiungibile", error);
+    return false;
+  }
+}
+
 /** IP del client dietro Vercel (primo valore di x-forwarded-for). */
 export function clientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");

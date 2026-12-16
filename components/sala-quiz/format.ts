@@ -39,12 +39,4 @@ export const minutesText = (sec: number | null) => {
   return m > 0 ? `${m} min ${String(s).padStart(2, "0")} s` : `${s} s`;
 };
 
-/** 3471234567 → «347 123 4567» */
-export function formatPhone(digits: string) {
-  const d = digits.slice(0, 11);
-  if (d.length <= 3) return d;
-  if (d.length <= 6) return `${d.slice(0, 3)} ${d.slice(3)}`;
-  return `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}`;
-}
-
 export const truthLabel = (v: boolean) => (v ? "Vero" : "Falso");

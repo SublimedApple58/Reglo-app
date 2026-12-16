@@ -7,9 +7,10 @@ import { markNewsSeen } from "./news-seen";
  * 1. Il titolare, in Impostazioni › Sala quiz, crea il codice di collegamento.
  * 2. Un PC «nuovo» (contesto senza cookie) apre /sala-quiz e si collega col codice.
  * 3. In anonimo: esercitazione con la correzione, poi simulazione fino al risultato.
- * 4. Se c'è un allievo di prova (E2E_SALA_STUDENT = telefono o email, con i quiz
- *    attivi) e il dev server gira con SALA_QUIZ_DEV_CODE: collega il profilo,
- *    vede la sua home, esce.
+ * 4. Se c'è un allievo di prova con i quiz attivi (E2E_SALA_QUIZ_CODE = il suo
+ *    codice quiz, minuscolo per provare che maiuscole e minuscole non contano):
+ *    un codice sbagliato viene rifiutato, poi collega il profilo, vede la sua
+ *    home, esce.
  * 5. Il titolare scollega la postazione (niente postazioni di prova lasciate in giro).
  *
  * Serve l'autoscuola dell'e2e col modulo Teoria acceso.
@@ -82,20 +83,14 @@ test("sala quiz: collegamento, quiz in anonimo, profilo, uscita", async ({ page,
   await expect(pc.getByText("Senza profilo questo risultato non resta salvato.", { exact: false })).toBeVisible();
   await pc.getByTestId("sala-result-back").click();
 
-  // 4. profilo (solo con allievo di prova e codice fisso del dev server)
-  const student = process.env.E2E_SALA_STUDENT;
-  const devCode = process.env.SALA_QUIZ_DEV_CODE;
-  if (student && devCode) {
+  // 4. profilo col codice quiz personale (solo con un allievo di prova)
+  const quizCode = process.env.E2E_SALA_QUIZ_CODE;
+  if (quizCode) {
     await pc.getByTestId("sala-open-link").click();
-    if (student.includes("@")) {
-      await pc.getByRole("tab", { name: "Email" }).click();
-      await pc.getByLabel("La tua email").fill(student);
-    } else {
-      await pc.keyboard.type(student.replace(/\D/g, "").replace(/^39(?=3)/, ""));
-    }
-    await pc.getByTestId("sala-send-code").click();
-    await expect(pc.getByText("Controlla il telefono")).toBeVisible({ timeout: 30_000 });
-    await pc.keyboard.type(devCode);
+    await expect(pc.getByText("Collega il tuo profilo").last()).toBeVisible();
+    await pc.keyboard.type("ZZZZZZ");
+    await expect(pc.getByText("Codice non valido. Controllalo e riprova.")).toBeVisible({ timeout: 30_000 });
+    await pc.keyboard.type(quizCode.toLowerCase());
     await expect(pc.getByText(/^Ciao /)).toBeVisible({ timeout: 30_000 });
     await expect(pc.getByText("risposte giuste")).toBeVisible({ timeout: 30_000 });
     await pc.getByTestId("sala-logout").click();

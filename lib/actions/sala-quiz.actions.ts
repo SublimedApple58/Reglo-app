@@ -6,6 +6,7 @@ import { formatError } from "@/lib/utils";
 import { requireServiceAccess } from "@/lib/service-access";
 import { isOwner } from "@/lib/autoscuole/roles";
 import { createPairingCode, isSalaQuizAvailable } from "@/lib/sala-quiz/server";
+import { ensureQuizCode, regenerateQuizCode } from "@/lib/sala-quiz/quiz-code";
 
 // Impostazioni › Sala quiz (REG-975): il titolare collega le postazioni con un
 // codice a 6 cifre, le vede e le scollega. Vedi docs/features/sala-quiz.md.
@@ -16,6 +17,29 @@ async function requireOwner() {
     throw new Error("Operazione non consentita.");
   }
   return context;
+}
+
+/**
+ * Solo il titolare (`OWNER`): codice quiz e rigenerazione delle schede non li
+ * vedono né il titolare-istruttore né l'istruttore (scelta di Tiziano, 16/12/2026).
+ */
+async function requireTitolare() {
+  const context = await requireServiceAccess("AUTOSCUOLE");
+  if (context.membership.autoscuolaRole !== "OWNER") {
+    throw new Error("Operazione non consentita.");
+  }
+  return context;
+}
+
+const studentIdSchema = z.string().uuid();
+
+async function requireStudentOf(companyId: string, studentId: string) {
+  const member = await prisma.companyMember.findFirst({
+    where: { companyId, userId: studentId, autoscuolaRole: "STUDENT" },
+    select: { quizSeatGrantedAt: true },
+  });
+  if (!member) throw new Error("Allievo non trovato.");
+  return member;
 }
 
 export async function getSalaQuizSettings() {
@@ -93,6 +117,35 @@ export async function revokeSalaQuizStation(input: { stationId: string }) {
       data: { endedAt: now },
     });
     return { success: true as const, data: { stationId } };
+  } catch (error) {
+    return { success: false as const, message: formatError(error) };
+  }
+}
+
+// ── Tab Quiz dell'allievo: sezione «Sala quiz» (solo titolare) ──────────────
+
+/** Codice quiz dell'allievo (creato se manca). `code` null senza posto quiz. */
+export async function getStudentSalaQuiz(studentId: string) {
+  try {
+    const { membership } = await requireTitolare();
+    const id = studentIdSchema.parse(studentId);
+    await requireStudentOf(membership.companyId, id);
+    const code = await ensureQuizCode(membership.companyId, id);
+    return { success: true as const, data: { code } };
+  } catch (error) {
+    return { success: false as const, message: formatError(error) };
+  }
+}
+
+/** Codice nuovo: quello vecchio non vale più, chi era collegato in sala esce. */
+export async function regenerateStudentQuizCode(studentId: string) {
+  try {
+    const { membership } = await requireTitolare();
+    const id = studentIdSchema.parse(studentId);
+    const member = await requireStudentOf(membership.companyId, id);
+    if (!member.quizSeatGrantedAt) throw new Error("L'allievo non ha i quiz attivi.");
+    const code = await regenerateQuizCode(membership.companyId, id);
+    return { success: true as const, data: { code } };
   } catch (error) {
     return { success: false as const, message: formatError(error) };
   }

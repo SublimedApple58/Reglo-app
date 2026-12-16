@@ -126,7 +126,7 @@ export function IconButton({
   );
 }
 
-// ── Codice a 6 cifre ──────────────────────────────────────────────────────────
+// ── Codice a 6 caratteri ──────────────────────────────────────────────────────────
 
 /**
  * Sei caselle con il cursore che lampeggia. Sotto c'è un input vero, invisibile,
@@ -141,6 +141,7 @@ export function CodeBoxes({
   compact,
   autoFocus,
   label,
+  alphabet,
 }: {
   value: string;
   onChange: (v: string) => void;
@@ -149,6 +150,8 @@ export function CodeBoxes({
   compact?: boolean;
   autoFocus?: boolean;
   label: string;
+  /** Caratteri ammessi oltre alle cifre (es. il codice quiz): si scrivono in maiuscolo. */
+  alphabet?: string;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [focused, setFocused] = useState(false);
@@ -179,61 +182,26 @@ export function CodeBoxes({
       <input
         ref={inputRef}
         className={s.hiddenInput}
-        inputMode="numeric"
-        autoComplete="one-time-code"
+        inputMode={alphabet ? "text" : "numeric"}
+        autoComplete={alphabet ? "off" : "one-time-code"}
+        autoCapitalize={alphabet ? "characters" : undefined}
+        autoCorrect="off"
+        spellCheck={false}
         aria-label={label}
         value={value}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         onChange={(e) => {
-          const next = e.target.value.replace(/\D/g, "").slice(0, 6);
+          const raw = e.target.value;
+          const next = (
+            alphabet
+              ? [...raw.toUpperCase()].filter((ch) => alphabet.includes(ch)).join("")
+              : raw.replace(/\D/g, "")
+          ).slice(0, 6);
           onChange(next);
           if (next.length === 6) onComplete?.(next);
         }}
       />
-    </div>
-  );
-}
-
-// ── Tastierino ────────────────────────────────────────────────────────────────
-
-export function Keypad({
-  onDigit,
-  onDelete,
-}: {
-  onDigit: (d: string) => void;
-  onDelete: () => void;
-}) {
-  return (
-    <div className={s.keys}>
-      {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => (
-        <button
-          key={d}
-          type="button"
-          className={s.key}
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={() => onDigit(d)}
-        >
-          {d}
-        </button>
-      ))}
-      <button
-        type="button"
-        className={cx(s.key, s.key0)}
-        onMouseDown={(e) => e.preventDefault()}
-        onClick={() => onDigit("0")}
-      >
-        0
-      </button>
-      <button
-        type="button"
-        className={s.key}
-        aria-label="Cancella"
-        onMouseDown={(e) => e.preventDefault()}
-        onClick={onDelete}
-      >
-        <IconDelete />
-      </button>
     </div>
   );
 }
@@ -305,114 +273,6 @@ export function Sheet({
         </div>
       </div>
     </>
-  );
-}
-
-// ── Segmentato trascinabile (uno solo in tutta la sala) ───────────────────────
-
-export function Segmented<T extends string>({
-  options,
-  value,
-  onChange,
-  label,
-}: {
-  options: Array<{ value: T; label: string }>;
-  value: T;
-  onChange: (v: T) => void;
-  label: string;
-}) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [itemWidth, setItemWidth] = useState(0);
-  const [dragX, setDragX] = useState<number | null>(null);
-  const drag = useRef<{ startX: number; startOffset: number; moved: boolean } | null>(null);
-  const index = Math.max(
-    0,
-    options.findIndex((o) => o.value === value),
-  );
-
-  useLayoutEffect(() => {
-    const el = trackRef.current;
-    if (!el) return;
-    const measure = () => setItemWidth((el.clientWidth - 8) / options.length);
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [options.length]);
-
-  const max = itemWidth * (options.length - 1);
-  const offset = dragX ?? index * itemWidth;
-
-  const indexAt = useCallback(
-    (clientX: number) => {
-      const rect = trackRef.current!.getBoundingClientRect();
-      const i = Math.floor((clientX - rect.left - 4) / itemWidth);
-      return Math.min(options.length - 1, Math.max(0, i));
-    },
-    [itemWidth, options.length],
-  );
-
-  return (
-    <div
-      ref={trackRef}
-      className={s.seg}
-      role="tablist"
-      aria-label={label}
-      onPointerDown={(e) => {
-        if (!itemWidth) return;
-        trackRef.current?.setPointerCapture(e.pointerId);
-        drag.current = { startX: e.clientX, startOffset: index * itemWidth, moved: false };
-      }}
-      onPointerMove={(e) => {
-        const d = drag.current;
-        if (!d) return;
-        const dx = e.clientX - d.startX;
-        if (!d.moved && Math.abs(dx) < 4) return;
-        d.moved = true;
-        setDragX(Math.min(max, Math.max(0, d.startOffset + dx)));
-      }}
-      onPointerUp={(e) => {
-        const d = drag.current;
-        drag.current = null;
-        if (!d) return;
-        const next = d.moved
-          ? Math.round(Math.min(max, Math.max(0, d.startOffset + e.clientX - d.startX)) / itemWidth)
-          : indexAt(e.clientX);
-        setDragX(null);
-        if (options[next] && options[next].value !== value) onChange(options[next].value);
-      }}
-      onPointerCancel={() => {
-        drag.current = null;
-        setDragX(null);
-      }}
-    >
-      <span
-        className={cx(s.segThumb, dragX !== null && s.dragging)}
-        style={{ width: itemWidth || undefined, transform: `translateX(${offset}px)` }}
-      />
-      {options.map((o, i) => {
-        const on = dragX !== null ? Math.round(dragX / (itemWidth || 1)) === i : i === index;
-        return (
-          <button
-            key={o.value}
-            type="button"
-            role="tab"
-            aria-selected={o.value === value}
-            className={cx(s.segItem, on && s.on)}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowRight" && options[i + 1]) onChange(options[i + 1].value);
-              if (e.key === "ArrowLeft" && options[i - 1]) onChange(options[i - 1].value);
-            }}
-            onClick={(e) => {
-              // Il clic col mouse/dito lo gestisce il tracciato; qui solo tastiera.
-              if (e.detail === 0) onChange(o.value);
-            }}
-          >
-            {o.label}
-          </button>
-        );
-      })}
-    </div>
   );
 }
 
