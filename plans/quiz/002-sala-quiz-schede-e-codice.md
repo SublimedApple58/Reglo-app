@@ -59,7 +59,8 @@ Dopo la prova di Tiziano su staging (16/12/2026). Il mobile non si tocca: le mod
     - Icone degli argomenti dell'app (già sul web in `public/images/3d/chapters/`, identiche byte per byte) in home, «Da migliorare», titolo delle schede di un argomento, testata della domanda e «Per argomento» del risultato.
     - Verifica Playwright a 1440×900, 1366×768, 1280×720 e con spiegazione lunga: altezza della pagina = altezza della finestra in tutte le schermate.
   - **Produzione (16/12/2026, sera, ok di Tiziano)**: migrazioni `20261216010000`, `020000`, `030000` applicate su prod (restore point Neon 18:54 UTC); push `77e9b57e` su `main` (= staging), deploy Vercel Ready, app.reglo.it serve la build nuova. Banco già completo in prod (7165 domande, 457 spiegazioni, 312 schede standard): nessuna generazione. Smoke in prod con postazione temporanea su Autoscuola Reglo (home con 25 icone, esercitazione, spiegazione; pagina = finestra a 1366×768), poi tolti postazione, sessione e codice: tabelle nuove a zero.
-  - «margini.Va»: non c'è nei dati (né prod né staging) e la web app mette lo spazio al posto dei `<br />`; serve la cattura di dove l'ha visto.
+  - «margini.Va» (16/12/2026): veniva dal testo simulato a blocchi `<p>` della cattura sala-17, non dai dati (il banco usa solo `<br />`). Corretto lo stesso `hintParagraphs`: i blocchi vanno a capo come in `RenderHtml` dell'app (`d62377e4`, test unitario). Sul banco reale niente cambia, salvo gli spazi doppi in 63 spiegazioni. Staging e prod verificati sulla prima domanda di «Segnali di pericolo · Scheda 1», reale e simulata; dati di prova tolti. Main = staging = `d62377e4`. Metodo di prova in prod in `docs/features/sala-quiz.md`.
+  - Spiegazioni sbagliate nel banco (es. «(928)», spiegazione che non c'entra): task separato di Hiro, non toccate.
 - **In corso**: niente.
 - **Prossimo passo**: modifica mobile (codice quiz nel profilo dell'allievo) a parte, solo su richiesta.
 - **Decisioni** (16/12/2026):
