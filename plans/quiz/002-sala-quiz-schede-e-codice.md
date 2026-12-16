@@ -40,9 +40,17 @@ Dopo la prova di Tiziano su staging (16/12/2026). Il mobile non si tocca: le mod
 
 ## Stato
 
-- **Fatto**: ricognizione (16/12/2026).
-- **In corso**: piano in attesa di approvazione.
-- **Prossimo passo**: dopo l'ok e le scelte di Tiziano, fase 1.
+- **Fatto**:
+  - Ricognizione (16/12/2026).
+  - Fase 1 (16/12/2026):
+    - Banco caricato su staging con `scripts/quiz-seed.ts` e `scripts/quiz-schede-seed.ts`, lanciati dalla copia principale con `ts-node`, opzioni `module commonjs` e `moduleResolution node`. Su staging ora ci sono 7165 domande, 457 spiegazioni e 312 schede, come in prod.
+    - Tolta la scheda di «Demo Aula» creata dallo script (il capitolo resta con le sue 6 domande, senza schede) e le 2 sessioni vuote.
+    - `QUIZ_NOT_AVAILABLE` nel servizio (`c859bca4`).
+    - Push su staging `ad724e51`.
+    - Verifica Playwright su staging verde: 25 argomenti, 60 schede d'esame, «Inizia», esercitazione, 18 schede dell'argomento 1.
+    - Dati della verifica tolti. La postazione di Tiziano su staging è rimasta.
+- **In corso**: fase 2 (codice quiz personale).
+- **Prossimo passo**: fase 2: `CompanyMember.quizCode` creato su richiesta, accesso della postazione col codice, tab Quiz (solo titolare), `quizCode` in `/api/mobile/me`. Poi fase 3 senza fermarsi; prima di staging, catture ed elenco delle modifiche mobile.
 - **Decisioni** (16/12/2026):
   - «Demo Aula» su staging resta com'è (Hiro): niente schede per il capitolo 999.
   - Tiziano: «Rigenera le schede» e il codice quiz li vede **solo il titolare (OWNER)**, dalla web app; non il titolare-istruttore, non l'istruttore.
