@@ -277,7 +277,7 @@ export function LinkSheet({
       {step.name === "noQuiz" ? (
         <div className={s.fade} key="noquiz">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/sala-quiz/sede.png" alt="" width={96} height={96} />
+          <img src="/images/3d/barriera-3d.png" alt="" width={96} height={96} />
           <h2 className={s.title} style={{ marginTop: 16 }}>
             Non hai ancora i quiz attivi
           </h2>

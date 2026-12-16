@@ -43,7 +43,7 @@ I quiz funzionano esattamente come nell'app, perché usano lo stesso servizio `l
 | `app/[locale]/sala-quiz/page.tsx` | Pagina pubblica (noindex), fuori dal guscio della web app. `/sala-quiz` è in `publicRoutes` (`lib/constants/index.ts`). |
 | `components/sala-quiz/*` | La pagina. `SalaQuizApp.tsx` (schermate e inattività), `Pairing`, `Home` (anonima e dell'allievo), `LinkSheet`, `Quiz`, `Result`, `Schede`, `ui.tsx` (kit), `sala.module.css` (token), `api.ts`, `format.ts`. |
 | `components/pages/Autoscuole/SalaQuizSettingsPane.tsx` | Impostazioni › Sala quiz: indirizzo, «Collega una postazione», elenco con «Scollega». La voce compare solo con `isTheoryEnabled` (`lib/services.ts`). |
-| `public/images/sala-quiz/*` | Icone 3D (sede, telefono, trofeo, piantina, orologio), riusate dall'app. |
+| `public/images/sala-quiz/*` | Icone 3D (telefono, trofeo, piantina, orologio), riusate dall'app. Postazione: `chiave-3d.png`; «in pausa» e «quiz non attivi»: `barriera-3d.png` (niente blu, niente auto). |
 | `tests/e2e/sala-quiz.auth.spec.ts` | Giro essenziale: codice dalle impostazioni, collegamento del PC, quiz in anonimo, profilo (con `E2E_SALA_STUDENT` e `SALA_QUIZ_DEV_CODE`), uscita, «Scollega». |
 
 ## Modelli (migrazione `20261216010000_reg975_sala_quiz`, additiva)

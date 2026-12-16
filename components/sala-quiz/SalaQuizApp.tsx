@@ -259,7 +259,7 @@ export function SalaQuizApp() {
       <div className={s.root}>
         <TopBar />
         <Moment
-          icon="/images/sala-quiz/sede.png"
+          icon="/images/3d/barriera-3d.png"
           title="La sala quiz è in pausa"
           text="Chiedi in segreteria: torna disponibile appena l'autoscuola la riattiva."
         />

@@ -27,7 +27,7 @@ export function Pairing({ onPaired }: { onPaired: () => void }) {
   return (
     <main className={cx(s.moment, s.enter)} style={{ paddingTop: 80 }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/sala-quiz/sede.png" alt="" />
+      <img src="/images/3d/chiave-3d.png" alt="" />
       <h1 className={s.title} style={{ marginTop: 24 }}>
         Collega questa postazione
       </h1>
