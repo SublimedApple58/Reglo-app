@@ -12,6 +12,9 @@ import {
 import { Home, type HomeActions } from "./Home";
 import { LinkSheet } from "./LinkSheet";
 import { Pairing } from "./Pairing";
+import { Quiz } from "./Quiz";
+import { Result } from "./Result";
+import { Schede } from "./Schede";
 import { Bone, Button, Sheet, cx } from "./ui";
 import s from "./sala.module.css";
 
@@ -213,6 +216,20 @@ export function SalaQuizApp() {
       }),
   };
 
+  /** «Rifai» dal risultato: stessa cosa, di nuovo. */
+  const againFor = (v: Extract<View, { name: "result" }>): { label: string; run: () => void } => {
+    switch (v.kind) {
+      case "EXAM":
+        return { label: "Nuova simulazione", run: actions.startExam };
+      case "PRACTICE":
+        return { label: "Nuova esercitazione", run: actions.startPractice };
+      case "REVIEW":
+        return { label: "Ripassa ancora", run: actions.startReview };
+      default:
+        return { label: "Le altre schede", run: () => setView(v.from) };
+    }
+  };
+
   // ── Schermate ───────────────────────────────────────────────────────────────
 
   if (boot.name === "loading") {
@@ -273,6 +290,72 @@ export function SalaQuizApp() {
       ) : null}
 
       {view.name === "home" ? <Home key={student ? "in" : "out"} student={student} actions={actions} busyKey={busyKey} /> : null}
+
+      {view.name === "examSchede" || view.name === "chapter" ? (
+        <Schede
+          key={view.name === "chapter" ? view.chapterId : "exam"}
+          chapterId={view.name === "chapter" ? view.chapterId : null}
+          linked={Boolean(student)}
+          busyKey={busyKey}
+          onBack={goHome}
+          onError={onError}
+          onPracticeChapter={(chapterId, title) =>
+            void run(`chapter:${chapterId}`, async () =>
+              openQuiz("CHAPTER", await salaApi.start("CHAPTER", chapterId), title, view),
+            )
+          }
+          onOpen={(x, data) =>
+            void run(`scheda:${x.id}`, async () => {
+              if (view.name === "chapter") {
+                const started = await salaApi.startScheda(x.id);
+                openQuiz(
+                  "SCHEDA",
+                  started,
+                  `${data.chapter?.description ?? started.chapterDescription ?? "Argomento"} · Scheda ${x.schedaNumber}`,
+                  view,
+                );
+              } else {
+                openQuiz("SCHEDA_ESAME", await salaApi.startExamScheda(x.id), `Scheda d'esame ${x.schedaNumber}`, view);
+              }
+            })
+          }
+        />
+      ) : null}
+
+      {view.name === "quiz" ? (
+        <Quiz
+          key={view.started.sessionId}
+          kind={view.kind}
+          started={view.started}
+          title={view.title}
+          onError={onError}
+          onExit={() => {
+            setView(view.from);
+            window.scrollTo({ top: 0 });
+          }}
+          onDone={(sessionId) => {
+            setView({ name: "result", sessionId, kind: view.kind, title: view.title, from: view.from });
+            window.scrollTo({ top: 0 });
+          }}
+        />
+      ) : null}
+
+      {view.name === "result" ? (
+        <Result
+          key={view.sessionId}
+          sessionId={view.sessionId}
+          kind={view.kind}
+          linked={Boolean(student)}
+          againLabel={againFor(view).label}
+          onAgain={againFor(view).run}
+          onBack={() => {
+            setView(view.from.name === "home" ? { name: "home" } : view.from);
+            window.scrollTo({ top: 0 });
+          }}
+          onLink={() => setLinkOpen(true)}
+          onError={onError}
+        />
+      ) : null}
 
       {view.name === "bye" ? (
         <Moment
