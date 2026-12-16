@@ -16,6 +16,11 @@
  *   npx tsx scripts/quiz-theory/fetch-sources.ts --only reg-art-85
  *   npx tsx scripts/quiz-theory/fetch-sources.ts --reclean  # ripulisce gli snapshot salvati senza riscaricare
  *   DOTENV_CONFIG_PATH=.env.dev npx tsx scripts/quiz-theory/fetch-sources.ts --db  # poi carica in QuizTheorySource
+ *   npx tsx scripts/quiz-theory/fetch-sources.ts --add cds-art-149 CDS "D.Lgs. 285/1992 art. 149" "urn:nir:…~art149" 14
+ *                                            # aggiunge al catalogo e scarica quella sola fonte
+ *
+ * Più processi insieme (più sessioni): un lucchetto su file tiene le richieste
+ * a una ogni PAUSE_MS anche tra processi diversi, e serializza le modifiche al catalogo.
  */
 import 'dotenv/config';
 import { existsSync } from 'fs';
@@ -58,6 +63,37 @@ export type SourceSnapshot = {
 };
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+const LOCK_DIR = join(ROOT, '.fetch.lock');
+const LAST_FILE = join(ROOT, '.fetch.last');
+
+/** Lucchetto tra processi (mkdir è atomico): una richiesta alla volta, almeno PAUSE_MS tra due. */
+async function withFetchLock<T>(fn: () => Promise<T>): Promise<T> {
+  const { mkdir: mk, rm, stat } = await import('fs/promises');
+  for (;;) {
+    try {
+      await mk(LOCK_DIR);
+      break;
+    } catch {
+      // Lucchetto vecchio (processo morto): oltre 2 minuti si toglie.
+      const st = await stat(LOCK_DIR).catch(() => null);
+      if (st && Date.now() - st.mtimeMs > 120_000) await rm(LOCK_DIR, { recursive: true, force: true });
+      await sleep(500 + Math.random() * 1000);
+    }
+  }
+  try {
+    const last = existsSync(LAST_FILE) ? Number(await readFile(LAST_FILE, 'utf-8')) : 0;
+    const wait = last + PAUSE_MS - Date.now();
+    if (wait > 0) await sleep(wait);
+    try {
+      return await fn();
+    } finally {
+      await writeFile(LAST_FILE, String(Date.now()));
+    }
+  } finally {
+    await rm(LOCK_DIR, { recursive: true, force: true });
+  }
+}
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(name);
@@ -164,8 +200,32 @@ async function reclean() {
   console.log(`Snapshot ripuliti: ${changed} di ${files.length}`);
 }
 
+/** --add <slug> <kind> <ref> <urn|url> [capitoli separati da virgola] */
+async function addToCatalog(): Promise<string> {
+  const i = process.argv.indexOf('--add');
+  const [slug, kind, ref, where, chapters] = process.argv.slice(i + 1, i + 6);
+  if (!slug || !kind || !ref || !where) throw new Error('--add <slug> <kind> <ref> <urn|url> [capitoli]');
+  const entry: CatalogEntry = {
+    slug,
+    kind: kind as CatalogEntry['kind'],
+    ref,
+    ...(where.startsWith('http') ? { url: where } : { urn: where }),
+    chapters: (chapters ?? '').split(',').filter(Boolean).map(Number),
+  };
+  const path = join(ROOT, 'sources.catalog.json');
+  await withFetchLock(async () => {
+    const catalog = JSON.parse(await readFile(path, 'utf-8')) as CatalogEntry[];
+    if (catalog.some((e) => e.slug === slug)) return;
+    if (catalog.some((e) => e.ref === ref)) throw new Error(`ref già nel catalogo: ${ref}`);
+    catalog.push(entry);
+    await writeFile(path, `${JSON.stringify(catalog, null, 2)}\n`);
+  });
+  return slug;
+}
+
 async function main() {
   if (process.argv.includes('--db')) return loadToDb();
+  if (process.argv.includes('--add')) process.argv.push('--only', await addToCatalog());
   if (process.argv.includes('--reclean')) return reclean();
   const catalog = JSON.parse(await readFile(join(ROOT, 'sources.catalog.json'), 'utf-8')) as CatalogEntry[];
   await mkdir(SOURCES_DIR, { recursive: true });
@@ -175,12 +235,9 @@ async function main() {
     (e) => (!only || e.slug === only) && (refresh || !existsSync(join(SOURCES_DIR, `${e.slug}.json`))),
   );
   console.log(`Da scaricare: ${todo.length} di ${catalog.length}`);
-  let first = true;
   for (const e of todo) {
-    if (!first) await sleep(PAUSE_MS);
-    first = false;
     try {
-      const snap = await fetchOne(e);
+      const snap = await withFetchLock(() => fetchOne(e));
       await writeFile(join(SOURCES_DIR, `${e.slug}.json`), `${JSON.stringify(snap, null, 2)}\n`);
       console.log(`ok  ${e.slug}  ${snap.title}  (${snap.text.length} car., vigente al ${snap.vigenteAl})`);
     } catch (err) {
