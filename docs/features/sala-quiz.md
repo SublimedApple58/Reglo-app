@@ -54,7 +54,7 @@ Se il banco quiz è vuoto (un DB senza `scripts/quiz-seed.ts` e `scripts/quiz-sc
 | `components/pages/Autoscuole/StudentSalaQuizSection.tsx` | Tab Quiz dell'allievo › «Sala quiz»: codice quiz con «Nuovo codice» e schede con «Rigenera le schede». Compare solo al titolare. |
 | `app/[locale]/sala-quiz/page.tsx` | Pagina pubblica (noindex), fuori dal guscio della web app. `/sala-quiz` è in `publicRoutes` (`lib/constants/index.ts`). |
 | `components/sala-quiz/*` | La pagina. `SalaQuizApp.tsx` (schermate e inattività), `Pairing`, `Home` (anonima e dell'allievo), `LinkSheet`, `Quiz`, `Result`, `Schede`, `ui.tsx` (kit), `sala.module.css` (token), `api.ts`, `format.ts`. |
-| `components/pages/Autoscuole/SalaQuizSettingsPane.tsx` | Impostazioni › Sala quiz: indirizzo, «Collega una postazione», elenco con «Scollega», «Schede» con «Rigenera le schede» (solo `OWNER`). La voce compare solo con `isTheoryEnabled` (`lib/services.ts`). |
+| `components/pages/Autoscuole/SalaQuizSettingsPane.tsx` | Impostazioni › Sala quiz: indirizzo (senza «https://», «Copia» e «Apri», due righe con icona: F11 e chiusura dopo 3 minuti), «Collega una postazione», elenco con «Scollega», «Schede» con «Rigenera le schede» (solo `OWNER`). La voce compare solo con `isTheoryEnabled` (`lib/services.ts`). |
 | `public/images/sala-quiz/*` | Icone 3D (telefono, trofeo, piantina, orologio), riusate dall'app. Postazione: `chiave-3d.png`; «in pausa» e «quiz non attivi»: `barriera-3d.png` (niente blu, niente auto). |
 | `tests/e2e/sala-quiz.auth.spec.ts` | Giro essenziale: codice dalle impostazioni, collegamento del PC, quiz in anonimo, profilo (con `E2E_SALA_STUDENT` e `SALA_QUIZ_DEV_CODE`), uscita, «Scollega». |
 

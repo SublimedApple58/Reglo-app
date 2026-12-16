@@ -7,6 +7,7 @@ import {
   regenerateSalaQuizSchede,
   revokeSalaQuizStation,
 } from "@/lib/actions/sala-quiz.actions";
+import { IconClock, IconCopy, IconExternalLink, IconMaximize } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
@@ -94,6 +95,8 @@ export function SalaQuizSettingsPane() {
   }, [code, load]);
 
   const url = origin ? `${origin}/sala-quiz` : "";
+  // Senza «https://» e «www.»: si legge e si ricopia meglio.
+  const displayUrl = url.replace(/^https?:\/\/(www\.)?/, "");
 
   const newCode = async () => {
     setCreating(true);
@@ -138,35 +141,58 @@ export function SalaQuizSettingsPane() {
   return (
     <div className="-mt-7" data-testid="sala-quiz-settings-pane">
       <p className="max-w-[680px] text-[15px] leading-[1.5] text-[#6a6a6a]">
-        La pagina per i PC della tua sala quiz. Gli allievi si allenano anche senza account; se collegano il
-        loro profilo con il codice quiz personale, ritrovano tutto nell&apos;app. Il codice di ogni allievo è
-        nella sua scheda, tab Quiz.
+        I quiz della patente sui PC della tua sala. Gli allievi si allenano anche senza account, o collegano il
+        profilo con il codice quiz che trovi nella loro scheda, tab Quiz.
       </p>
 
       <div className="mt-[30px] text-base font-semibold text-[#222222]">Indirizzo</div>
-      <div className="mt-3.5 flex flex-col gap-3 rounded-[18px] border border-[#ebebeb] p-[18px] sm:flex-row sm:items-center">
-        <code className="min-w-0 flex-1 truncate font-sans text-[15px] text-[#222222]">
-          {url || <Skeleton className="h-5 w-56" />}
-        </code>
-        <Button
-          variant="secondary"
-          size="bare"
-          className="h-11 px-[18px] text-[14.5px]"
-          disabled={!url}
-          onClick={() => {
-            void navigator.clipboard?.writeText(url).then(
-              () => toast.success({ description: "Indirizzo copiato." }),
-              () => toast.error({ description: "Copia non riuscita: selezionalo a mano." }),
-            );
-          }}
-        >
-          Copia
-        </Button>
+      <div className="mt-3.5 rounded-[18px] border border-[#ebebeb]" data-testid="sala-quiz-address">
+        <div className="flex flex-col gap-4 p-[18px] sm:flex-row sm:items-center">
+          <div className="min-w-0 flex-1">
+            <div className="text-[13px] text-[#6a6a6a]">Apri questo indirizzo sul PC</div>
+            {url ? (
+              <div className="mt-1 truncate text-[20px] font-semibold tracking-[-0.01em] text-[#222222]">
+                {displayUrl}
+              </div>
+            ) : (
+              <Skeleton className="mt-2 h-6 w-60" />
+            )}
+          </div>
+          <div className="flex gap-2">
+            <Button
+              variant="secondary"
+              size="bare"
+              className="h-11 px-[18px] text-[14.5px]"
+              disabled={!url}
+              onClick={() => {
+                void navigator.clipboard?.writeText(url).then(
+                  () => toast.success({ description: "Indirizzo copiato." }),
+                  () => toast.error({ description: "Copia non riuscita: selezionalo a mano." }),
+                );
+              }}
+            >
+              <IconCopy size={17} stroke={1.6} />
+              Copia
+            </Button>
+            <Button variant="secondary" size="bare" className="h-11 px-[18px] text-[14.5px]" disabled={!url} asChild>
+              <a href={url || undefined} target="_blank" rel="noopener noreferrer">
+                <IconExternalLink size={17} stroke={1.6} />
+                Apri
+              </a>
+            </Button>
+          </div>
+        </div>
+        <ul className="space-y-2.5 border-t border-[#f2f2f2] px-[18px] py-4 text-[14px] text-[#6a6a6a]">
+          <li className="flex items-start gap-3">
+            <IconMaximize size={18} stroke={1.5} className="mt-px shrink-0 text-[#222222]" />
+            A schermo intero (F11): gli allievi vedono solo i quiz.
+          </li>
+          <li className="flex items-start gap-3">
+            <IconClock size={18} stroke={1.5} className="mt-px shrink-0 text-[#222222]" />
+            Dopo 3 minuti senza nessuno, il profilo collegato si chiude.
+          </li>
+        </ul>
       </div>
-      <p className="mt-3 max-w-[680px] text-[13px] leading-[1.5] text-[#6a6a6a]">
-        Sul PC apri l&apos;indirizzo a schermo intero (F11, o la modalità chiosco del browser): gli allievi vedono
-        solo i quiz. Dopo 3 minuti senza nessuno il profilo collegato si chiude da solo.
-      </p>
 
       <div className="mt-[30px] flex items-baseline justify-between text-base font-semibold text-[#222222]">
         Postazioni
