@@ -435,7 +435,9 @@ async function computeKpisFresh(
       }),
       prisma.quizSession.groupBy({
         by: ["companyId"],
-        where: { startedAt: inRange, ...notExcluded },
+        // Solo sessioni degli allievi: le anonime della sala quiz (REG-975)
+        // non dicono nulla sull'uso dell'app da parte degli allievi.
+        where: { startedAt: inRange, studentId: { not: null }, ...notExcluded },
         _count: { _all: true },
       }),
       prisma.autoscuolaVoiceCall.groupBy({

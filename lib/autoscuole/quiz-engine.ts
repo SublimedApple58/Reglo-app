@@ -9,17 +9,20 @@ function shuffle<T>(arr: T[]): T[] {
   return result;
 }
 
+/** `studentId` null = quiz anonimo della sala quiz (REG-975): nessuno storico da escludere. */
 export async function generateExamQuestions(
-  studentId: string,
+  studentId: string | null,
   companyId: string,
 ): Promise<string[]> {
   // Get question IDs from last 3 exam sessions to exclude
-  const recentSessions = await prisma.quizSession.findMany({
-    where: { studentId, companyId, mode: { in: ["EXAM", "PRACTICE"] } },
-    orderBy: { startedAt: "desc" },
-    take: 3,
-    select: { questionIds: true },
-  });
+  const recentSessions = studentId
+    ? await prisma.quizSession.findMany({
+        where: { studentId, companyId, mode: { in: ["EXAM", "PRACTICE"] } },
+        orderBy: { startedAt: "desc" },
+        take: 3,
+        select: { questionIds: true },
+      })
+    : [];
   const recentQuestionIds = new Set(recentSessions.flatMap((s) => s.questionIds));
 
   // Get all questions grouped by chapter
@@ -61,15 +64,17 @@ export async function generateExamQuestions(
 }
 
 export async function generateChapterQuestions(
-  studentId: string,
+  studentId: string | null,
   companyId: string,
   chapterId: string,
 ): Promise<string[]> {
-  // Get student stats for prioritization
-  const stats = await prisma.quizStudentQuestionStat.findMany({
-    where: { studentId, companyId },
-    select: { questionId: true, timesAnswered: true, timesCorrect: true },
-  });
+  // Get student stats for prioritization (anonimo: nessuna, tutte «mai viste»)
+  const stats = studentId
+    ? await prisma.quizStudentQuestionStat.findMany({
+        where: { studentId, companyId },
+        select: { questionId: true, timesAnswered: true, timesCorrect: true },
+      })
+    : [];
   const statMap = new Map(stats.map((s) => [s.questionId, s]));
 
   const questions = await prisma.quizQuestion.findMany({

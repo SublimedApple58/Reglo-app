@@ -176,6 +176,8 @@ model User {
   autoscuolaVoiceCallbackTasksStudent  AutoscuolaVoiceCallbackTask[]          @relation("AutoscuolaVoiceCallbackStudent")
   autoscuolaVoiceCallbackTasksAssignee AutoscuolaVoiceCallbackTask[]          @relation("AutoscuolaVoiceCallbackAssignee")
   quizSessions                         QuizSession[]
+  quizStationLoginCodes                QuizStationLoginCode[]                 @relation("QuizStationLoginCodeStudent")
+  quizStationSessions                  QuizStationSession[]                   @relation("QuizStationSessionStudent")
   autoscuolaLocationsCreated           AutoscuolaLocation[]                   @relation("AutoscuolaLocationCreatedBy")
   consorzioGuideRequests               ConsorzioGuideRequest[]                @relation("ConsorzioGuideRequestStudent")
   supportMessages                      SupportMessage[]
@@ -343,6 +345,8 @@ model Company {
   autoscuolaInstructorPublishedWeeks   AutoscuolaInstructorPublishedWeek[]
   autoscuolaNotifications              AutoscuolaNotification[]
   quizSessions                         QuizSession[]
+  quizStations                         QuizStation[]
+  quizStationPairingCodes              QuizStationPairingCode[]
   autoscuolaLocations                  AutoscuolaLocation[]
   supportThread                        SupportThread?
   productFeedback                      ProductFeedback[]
@@ -2002,7 +2006,11 @@ model QuizQuestion {
 model QuizSession {
   id             String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   companyId      String          @db.Uuid
-  studentId      String          @db.Uuid
+  /// null = quiz anonimo fatto dalla sala quiz (REG-975): non appartiene a
+  /// nessun allievo. Ogni statistica per allievo filtra su studentId.
+  studentId      String?         @db.Uuid
+  /// Postazione della sala quiz da cui è stata fatta la sessione (REG-975).
+  stationId      String?         @db.Uuid
   mode           QuizSessionMode
   chapterId      String?         @db.Uuid
   schedaId       String?         @db.Uuid
@@ -2019,7 +2027,8 @@ model QuizSession {
   updatedAt      DateTime        @updatedAt
 
   company Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  student User         @relation(fields: [studentId], references: [id])
+  student User?        @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  station QuizStation? @relation(fields: [stationId], references: [id], onDelete: SetNull)
   chapter QuizChapter? @relation(fields: [chapterId], references: [id])
   scheda  QuizScheda?  @relation(fields: [schedaId], references: [id])
   answers QuizAnswer[]
@@ -2028,6 +2037,85 @@ model QuizSession {
   @@index([companyId, studentId, mode])
   @@index([companyId, studentId, schedaId])
   @@index([studentId, status])
+  @@index([stationId])
+}
+
+/// REG-975 — Sala quiz: un PC dell'autoscuola legato per sempre all'autoscuola
+/// con un codice di collegamento. Il browser tiene solo il token (cookie
+/// httpOnly); qui c'è l'hash. `revokedAt` = scollegata dalle impostazioni.
+/// Vedi docs/features/sala-quiz.md.
+model QuizStation {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId   String    @db.Uuid
+  name        String
+  tokenHash   String    @unique
+  createdById String?   @db.Uuid
+  lastSeenAt  DateTime? @db.Timestamp(6)
+  revokedAt   DateTime? @db.Timestamp(6)
+  createdAt   DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt   DateTime  @updatedAt
+
+  company       Company                @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  quizSessions  QuizSession[]
+  studentLogins QuizStationSession[]
+  loginCodes    QuizStationLoginCode[]
+
+  @@index([companyId])
+}
+
+/// REG-975 — codice a 6 cifre per collegare una postazione, generato dalle
+/// impostazioni «Sala quiz»: monouso, 15 minuti.
+model QuizStationPairingCode {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId   String    @db.Uuid
+  codeHash    String    @unique
+  createdById String?   @db.Uuid
+  expiresAt   DateTime  @db.Timestamp(6)
+  usedAt      DateTime? @db.Timestamp(6)
+  createdAt   DateTime  @default(now()) @db.Timestamp(6)
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId])
+}
+
+/// REG-975 — codice a 6 cifre mandato all'app (e per email) dell'allievo che
+/// vuole collegare il profilo a una postazione: monouso, 5 minuti, 5 tentativi.
+model QuizStationLoginCode {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  stationId String    @db.Uuid
+  studentId String    @db.Uuid
+  codeHash  String
+  attempts  Int       @default(0)
+  expiresAt DateTime  @db.Timestamp(6)
+  usedAt    DateTime? @db.Timestamp(6)
+  createdAt DateTime  @default(now()) @db.Timestamp(6)
+
+  station QuizStation @relation(fields: [stationId], references: [id], onDelete: Cascade)
+  student User        @relation("QuizStationLoginCodeStudent", fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([stationId, createdAt])
+  @@index([studentId, createdAt])
+}
+
+/// REG-975 — allievo collegato a una postazione. Il token sta solo nel
+/// browser della postazione (hash qui) e apre SOLO le API dei quiz della sala.
+/// Scade per inattività (`lastActivityAt`) o comunque a `expiresAt`.
+model QuizStationSession {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  stationId      String    @db.Uuid
+  studentId      String    @db.Uuid
+  tokenHash      String    @unique
+  lastActivityAt DateTime  @default(now()) @db.Timestamp(6)
+  expiresAt      DateTime  @db.Timestamp(6)
+  endedAt        DateTime? @db.Timestamp(6)
+  createdAt      DateTime  @default(now()) @db.Timestamp(6)
+
+  station QuizStation @relation(fields: [stationId], references: [id], onDelete: Cascade)
+  student User        @relation("QuizStationSessionStudent", fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([stationId])
+  @@index([studentId])
 }
 
 model QuizAnswer {

@@ -63,8 +63,17 @@ Una pagina pubblica, isolata dal resto della web app, che trasforma un PC della 
 
 ## Stato
 
-- **Fatto**: ricognizione, piano (approvato da Hiro con aggiunte 4b e 9b; Fase 1 senza attesa, poi fasi di fila fino alla 7).
-- **In corso**: —
-- **Prossimo passo**: dopo l'ok, Fase 1: leggere per intero `reglo-mobile-worktrees/ui-v2/docs/design-system.md` + `src/theme/v2.ts` + componenti `src/components/v2/` e le 6 schermate quiz dell'app, poi scrivere le anteprime HTML.
-- **Decisioni**: collegamento profilo = telefono + codice a 6 cifre su notifica app + email (non password, QR via app rimandato perché richiede il mobile); codice postazione dedicato a 6 cifre generato dalle impostazioni (non il codice d'invito); nessun toggle, si accende collegando una postazione; logica quiz estratta in un servizio con attore (non bearer token dell'app: darebbe accesso a tutte le API); anonimi salvati come `QuizSession` senza allievo.
-- **File toccati**: `plans/quiz/001-quiz-web-sala.md`.
+- **Fatto**:
+  - Fase 1: anteprime HTML in `/tmp/hiro-anteprime/reg-975/anteprima-{a,b,c,d,e,e2,f}.png` (sorgente `work/anteprime.html`). Correzioni già fatte: barra a segmenti per la simulazione, riquadro immagine bianco con filo, niente etichetta sopra il titolo, «Simulazione superata» al posto di «Promossa», «Collega il tuo profilo» come riga-card nella home anonima, sede senza auto.
+  - Fase 2: `lib/autoscuole/quiz-service.ts` (attore), action come involucri, motore con allievo facoltativo, schema + migrazione `20261216010000_reg975_sala_quiz` applicata sul DB dev (db execute + resolve). Prova con token app su «Allievo 3» (Reglo srl, dev): capitoli, statistiche, schede, esercitazione, risposta, chiusura, risultato, ripasso, scheda d'esame → stesse forme di `regloApi.ts`.
+- **In corso**: Fase 3.
+- **Prossimo passo**: API `/api/sala-quiz/*` + `lib/sala-quiz/*` (postazione, codici, sessione allievo, cookie), invio codice push + email, action impostazioni.
+- **Decisioni**:
+  - Collegamento profilo = telefono + codice a 6 cifre su notifica app + email (no password, QR via app rimandato: richiede il mobile).
+  - Codice postazione dedicato a 6 cifre dalle impostazioni (non il codice d'invito); nessun toggle.
+  - Servizio con attore (non bearer token dell'app: aprirebbe tutte le API).
+  - Anonimi = `QuizSession` con `studentId` null + `stationId`; niente statistiche, niente cache toccata, niente ripresa delle schede.
+  - Schema in Fase 2 (serviva per compilare il servizio); `QuizSession.student` resta `onDelete: Restrict` come prima.
+  - KPI backoffice «Sessioni quiz avviate» conta solo le sessioni degli allievi; panoramica titolare filtra `studentId not null`; staff, statistiche, promemoria teoria già filtrano per allievo.
+  - Correzione di sicurezza: `getQuizSessionResult` ora controlla sempre la company (prima un titolare poteva leggere una sessione di un'altra autoscuola conoscendone l'id). `answerQuiz` rifiuta domande non della sessione. Al risultato si aggiunge `studentAnswer` nelle risposte sbagliate (campo in più, l'app lo ignora).
+- **File toccati**: `plans/quiz/001-quiz-web-sala.md`, `lib/autoscuole/quiz-service.ts`, `lib/autoscuole/quiz-engine.ts`, `lib/actions/autoscuole-quiz.actions.ts`, `lib/backoffice/kpi-compute.ts`, `prisma/schema.prisma`, `prisma/migrations/20261216010000_reg975_sala_quiz/`.
