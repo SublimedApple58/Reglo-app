@@ -193,9 +193,11 @@ Totale sviluppo **29 punti** (nessun sotto-task sopra 3). Mobile: piano a parte 
 
 ## Stato
 
-- **Fatto**: fase 1 (ricognizione, fonti, prodotto, modello dati, stima). Decisioni di Tiziano del 17/12 integrate nel piano (gate automatico al posto della revisione umana, personalizzazione per autoscuola, fasi da 10 a 12, 29 punti).
-- **In corso**: fase 2 (modello dati + import dei codici).
-- **Prossimo passo**: schema Prisma additivo (`QuizArgument`, `QuizTheoryTopic`, `QuizTheoryVersion`, `QuizTheorySource`, `QuizTheoryCompanyTopic`), migrazione scritta a mano e applicata al DB dev con `prisma db execute` + `migrate resolve --applied` (mai `migrate reset`), poi script di import dei 722 codici con i nomi provvisori dagli slug di ed0ardo.
+- **Fatto**:
+  - Fase 1 (ricognizione, fonti, prodotto, modello dati, stima). Decisioni di Tiziano del 17/12 integrate nel piano (gate automatico al posto della revisione umana, personalizzazione per autoscuola, fasi da 10 a 12, 29 punti).
+  - Fase 2: tabelle `QuizArgument`, `QuizTheoryTopic`, `QuizTheoryVersion`, `QuizTheorySource`, `QuizTheoryCompanyTopic` + 3 enum (migrazione `20261217010000_reg978_quiz_theory`, solo CREATE). Applicata al DB dev a mano (`db execute` + `migrate resolve --applied`). Import: **717 codici distinti, 722 coppie codice/capitolo** (5 coppie in più per i codici in più capitoli), 695 con nome provvisorio; i 27 senza nome (quasi tutti del capitolo 10) si nominano alla proposta dei temi. Schema Zod dei blocchi in `lib/autoscuole/quiz-theory-blocks.ts` (+ test).
+- **In corso**: niente (fine fase 2, in attesa del via).
+- **Prossimo passo**: fase 3, pipeline locale: (a) catalogo fonti con snapshot e hash (Normattiva per CdS e Regolamento, D.Lgs. 59/2011 all. II) per gli argomenti pilota 2, 11, 14; (b) proposta dei temi per capitolo dai nomi provvisori e dai testi delle domande; (c) bozza dei blocchi solo da fonti + domande. Prima di scaricare da Normattiva verificare termini d'uso e chiedere se va bene lo scraping del testo vigente.
 - **Decisioni**:
   - Le spiegazioni di terzi (`QuizHint`) non si usano nelle lezioni, né come fonte né come testo; restano dove sono oggi.
   - Temi legati ai codici ministeriali, non al testo delle domande: reggono un cambio di listato.
@@ -204,7 +206,7 @@ Totale sviluppo **29 punti** (nessun sotto-task sopra 3). Mobile: piano a parte 
   - Pubblicazione decisa dal gate automatico (verificatore indipendente 100% domande, citazioni trovate nello snapshot e che sostengono la regola, struttura); niente revisione umana obbligatoria.
   - Copie per autoscuola fuori dal gate (responsabilità dell'autoscuola); gli allievi dell'autoscuola vedono la sua versione ovunque.
   - Stato versione senza `IN_REVIEW`: `DRAFT | PUBLISHED | RETIRED`.
-- **File toccati**: `plans/quiz/004-teoria-lezioni.md`.
+- **File toccati**: `plans/quiz/004-teoria-lezioni.md`, `prisma/schema.prisma`, `prisma/migrations/20261217010000_reg978_quiz_theory/`, `scripts/quiz-arguments-import.ts` (`--dry-run`, `--raw-dir`), `lib/autoscuole/quiz-theory-blocks.ts`, `tests/unit/autoscuole/quiz-theory-blocks.test.ts`.
 - **Da sapere**:
   - Nella UI «Argomento» = `QuizChapter` (25). `argumentId` = codice ministeriale a 5 cifre (722 codici, senza tabella e senza nome; 4 codici in più capitoli, es. `01051`). Oggi lo usano solo `quiz-schede-seed.ts` e `quiz-schede-generator.ts`.
   - Dati grezzi del banco in `~/Developer/reglo/reglo/data/quiz-raw/` (non versionati: `avalla/src/services/{questions,hints,chapters}.json`, `avalla/private/fetch-*.js` = scraping da quizpatenteapp.com; `ed0ardo/quizPatenteB2023.json` = argomenti con nomi, licenza MIT, abbinabili per testo normalizzato della domanda: 694/722 codici). Il worktree non ha `data/`: leggerli dalla copia principale.
@@ -212,3 +214,5 @@ Totale sviluppo **29 punti** (nessun sotto-task sopra 3). Mobile: piano a parte 
   - Sala quiz: `components/sala-quiz/Home.tsx` (sezione «Argomenti»), API `app/api/sala-quiz/[...path]`, servizio `lib/autoscuole/quiz-service.ts`; l'attore ha sempre `companyId` (anche anonimo, dalla postazione).
   - `docs/features/quiz-theory.md` non spiega `argumentId` né l'origine del banco, e l'enum `mode` non ha SCHEDA/SCHEDA_ESAME: da aggiornare in fase 12.
   - Non toccare il worktree `reg-977` (altro terminale).
+  - Worktree: `.env.dev`/`.env.staging` sono symlink relativi a `../../reglo/`, `node_modules` installato con pnpm. Il DB dev ha in più la migrazione altrui `20260721120000_rinnovo_patenti`: `migrate dev` vorrebbe resettare, quindi sempre a mano.
+  - Import: `DOTENV_CONFIG_PATH=.env.dev npx tsx scripts/quiz-arguments-import.ts --raw-dir ../../reglo/data/quiz-raw` (da rilanciare su staging/prod al rilascio, dopo la migrazione).
