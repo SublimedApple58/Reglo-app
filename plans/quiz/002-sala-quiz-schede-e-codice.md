@@ -58,8 +58,10 @@ Dopo la prova di Tiziano su staging (16/12/2026). Il mobile non si tocca: le mod
     - Niente scroll della pagina in tutta la sala quiz: l'app sta in `100dvh`, testate e piedi fermi. La domanda si adatta all'altezza (immagine, testo e risposte misurati sul contenitore, `cqh`); una spiegazione lunga scorre solo nel suo riquadro. Nella domanda il piede c'è sempre (tranne all'esame), così «Avanti» non sposta niente. Elenchi più lunghi dello schermo (argomenti in home, 60 schede, correzioni del risultato) scorrono solo nella zona sotto la testata; nell'elenco schede titolo e comandi restano fermi.
     - Icone degli argomenti dell'app (già sul web in `public/images/3d/chapters/`, identiche byte per byte) in home, «Da migliorare», titolo delle schede di un argomento, testata della domanda e «Per argomento» del risultato.
     - Verifica Playwright a 1440×900, 1366×768, 1280×720 e con spiegazione lunga: altezza della pagina = altezza della finestra in tutte le schermate.
-- **In corso**: niente. Si aspetta la nuova prova di Tiziano su staging.
-- **Prossimo passo**: dopo l'ok di Tiziano, rilascio prod (solo su richiesta): merge su `main`, `pnpm migrate:prod`. Modifica mobile (codice quiz nel profilo) a parte.
+  - **Produzione (16/12/2026, sera, ok di Tiziano)**: migrazioni `20261216010000`, `020000`, `030000` applicate su prod (restore point Neon 18:54 UTC); push `77e9b57e` su `main` (= staging), deploy Vercel Ready, app.reglo.it serve la build nuova. Banco già completo in prod (7165 domande, 457 spiegazioni, 312 schede standard): nessuna generazione. Smoke in prod con postazione temporanea su Autoscuola Reglo (home con 25 icone, esercitazione, spiegazione; pagina = finestra a 1366×768), poi tolti postazione, sessione e codice: tabelle nuove a zero.
+  - «margini.Va»: non c'è nei dati (né prod né staging) e la web app mette lo spazio al posto dei `<br />`; serve la cattura di dove l'ha visto.
+- **In corso**: niente.
+- **Prossimo passo**: modifica mobile (codice quiz nel profilo dell'allievo) a parte, solo su richiesta.
 - **Decisioni** (16/12/2026):
   - «Demo Aula» su staging resta com'è (Hiro): niente schede per il capitolo 999.
   - Tiziano: «Rigenera le schede» e il codice quiz li vede **solo il titolare (OWNER)**, dalla web app; non il titolare-istruttore, non l'istruttore.
