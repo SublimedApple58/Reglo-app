@@ -31,6 +31,8 @@ I quiz funzionano esattamente come nell'app, perché usano lo stesso servizio `l
 - **SCHEDA**: correzione subito, 2 secondi prima di andare avanti, griglia libera, cronometro, si chiude alla 4ª sbagliata, si riprende da dov'eri (solo con il profilo).
 - **PRACTICE / CHAPTER / REVIEW**: correzione subito.
 
+Se il banco quiz è vuoto (un DB senza `scripts/quiz-seed.ts` e `scripts/quiz-schede-seed.ts`), il servizio rifiuta l'avvio con «I quiz non sono ancora disponibili» (`QUIZ_NOT_AVAILABLE`) invece di creare una sessione a 0 domande. Vale per l'app, il web e la sala quiz. Le schede sono uniche per tutti: non dipendono né dall'autoscuola né dall'allievo.
+
 ## File
 
 | File | Cosa |

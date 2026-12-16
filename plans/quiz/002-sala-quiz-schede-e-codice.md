@@ -1,0 +1,47 @@
+# REG-975 bis — Sala quiz: banco su staging, schede rigenerabili, codice quiz personale
+
+Dopo la prova di Tiziano su staging (16/12/2026). Il mobile non si tocca: le modifiche che servirebbero lì sono elencate a parte e le gira Hiro a un'altra chat.
+
+## Ricognizione
+
+- **Perché sulla postazione non funziona niente**: sul DB di staging il banco quiz non c'è. Contiene solo il capitolo «999 Demo Aula (V/F)» con 6 domande e 0 schede. Dev e produzione hanno 25 capitoli, 7165 domande e 312 schede (252 per argomento e 60 d'esame).
+  - Le due sessioni avviate dalla postazione su staging (simulazione ed esercitazione) hanno 0 domande.
+  - Il generatore pesca solo dai capitoli 1–25.
+- **L'ipotesi di Tiziano** («le schede le generiamo noi, per gli anonimi non esistono») è vera solo in parte:
+  - Oggi le schede **non** sono per allievo. Sono un unico insieme globale, uguale per tutti gli allievi e tutte le autoscuole, creato una volta da `scripts/quiz-schede-seed.ts` (tabella `QuizScheda`, senza autoscuola né allievo).
+  - App e postazione leggono le stesse schede, quindi anche l'anonimo le vede.
+  - Simulazione ed esercitazione non usano schede: pescano a caso dal banco, 2 domande per capitolo 1–10 e 1 da 10 capitoli fra l'11 e il 25.
+- **Gli argomenti** sono la stessa tabella `QuizChapter` che l'app mostra in «Libreria Argomenti» e nelle schede, con gli stessi endpoint. Su staging si vede «Demo Aula» perché c'è solo quello. Non c'è nessuna differenza di codice.
+- **Il difetto di codice vero**: con il banco vuoto il server crea sessioni a 0 domande e la pagina non reagisce.
+- **Le immagini delle domande** stanno nello stesso bucket R2 (`reglo-assets`) per dev, staging e prod: caricando il banco su staging funzionano subito.
+- **Identificativo dell'allievo**: oggi non ne esiste uno corto da riusare.
+  - `User.id` è un UUID di 36 caratteri.
+  - Il codice fiscale non sempre c'è ed è un dato personale.
+  - Il telefono è quello che usiamo adesso.
+- **Lato mobile**: il profilo dell'allievo è `src/screens/SettingsScreen.tsx` (tab «Profilo»). «Tu» oggi è la tab di istruttori e titolari (`MoreScreen.tsx`).
+
+## Fasi
+
+1. **Banco su staging e niente quiz vuoti**
+   - Caricare su staging capitoli, spiegazioni, domande e le 312 schede con gli script esistenti. Sono solo aggiunte.
+   - Il server rifiuta un quiz senza domande e la pagina mostra «I quiz non sono ancora disponibili».
+   - Togliere le 2 sessioni vuote di staging.
+2. **Codice quiz personale al posto del codice via SMS/email**
+   - Codice per allievo e per autoscuola, creato quando riceve il posto quiz, rigenerabile dal titolare.
+   - Postazione: un solo campo «Il tuo codice quiz».
+   - Tab Quiz dell'allievo sul web: il codice con «Nuovo codice».
+   - Via l'invio push/email.
+3. **Schede rigenerabili**
+   - Introdurre i «giri» di schede: il giro base di oggi, un giro per la sala quiz di ogni autoscuola, un giro per allievo.
+   - Pulsante in Impostazioni › Sala quiz e nel tab Quiz dell'allievo.
+4. **Verifica, catture, doc e staging**
+   - e2e aggiornato, catture con HIRO_SHOT, doc.
+   - merge di origin/staging, push su staging, migrazione, QA.
+
+## Stato
+
+- **Fatto**: ricognizione (16/12/2026).
+- **In corso**: piano in attesa di approvazione.
+- **Prossimo passo**: dopo l'ok e le scelte di Tiziano, fase 1.
+- **Decisioni**: vedi il piano dato in chat il 16/12. Le scelte aperte sono elencate lì.
+- **File toccati**: questo piano.

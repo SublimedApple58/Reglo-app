@@ -47,6 +47,8 @@ export const SCHEDA_MAX_ERRORS = 3;
 const CACHE_TTL = 3600;
 
 export const QUIZ_LINK_REQUIRED = "Collega il tuo profilo per usare questa funzione.";
+/** Banco quiz vuoto (es. un DB senza seed): mai una sessione a 0 domande. */
+export const QUIZ_NOT_AVAILABLE = "I quiz non sono ancora disponibili.";
 
 async function resolveImageUrl(imageKey: string | null): Promise<string | null> {
   if (!imageKey) return null;
@@ -231,6 +233,7 @@ export async function startQuiz(
       break;
     }
   }
+  if (questionIds.length === 0) throw new Error(QUIZ_NOT_AVAILABLE);
 
   const session = await prisma.quizSession.create({
     data: {
@@ -880,6 +883,8 @@ async function startSchedaCore(
   } else if (!scheda || scheda.type !== "EXAM") {
     throw new Error("Scheda d'esame non trovata.");
   }
+
+  if (scheda.questionIds.length === 0) throw new Error(QUIZ_NOT_AVAILABLE);
 
   const timeLimitSec = kind === "SCHEDA_ESAME" ? EXAM_TIME_LIMIT_SEC : null;
   const extra =
