@@ -57,9 +57,14 @@ Una tantum, con uno script locale (niente AI a runtime, niente costi per l'autos
 1. **Struttura**: per ogni capitolo, raggruppiamo i codici ministeriali in **temi** (uno o più codici affini per tema). Proposta automatica dai nomi provvisori e dai testi delle domande, poi corretta a mano. Ogni codice finisce in **esattamente un tema**.
 2. **Fonti per tema**: si associano gli articoli pertinenti (CdS, Regolamento con la figura, Allegato II) e se ne salva il testo vigente con data e indirizzo (Normattiva).
 3. **Bozza**: Claude scrive il tema **solo** a partire da quei testi di legge e dalle domande del tema (mai dalle spiegazioni di terzi), nel formato a blocchi brevi, con ogni regola legata alla sua fonte.
-4. **Controllo automatico**: un secondo passaggio risponde a **tutte** le domande del tema leggendo solo la lezione. Se sbaglia o «non si sa», la bozza torna indietro. Si salva il rapporto («142/142 domande coperte»).
-5. **Revisione umana**: un istruttore esperto legge, corregge e **pubblica**. Senza revisione niente è visibile.
-6. **Versioni**: ogni modifica è una versione nuova; resta chi l'ha generata, chi l'ha rivista e quando. Se cambia un articolo di legge o il listato, si sa quali temi rivedere.
+4. **Gate automatico (decisione 17/12: niente revisione umana obbligatoria, il gate È la pubblicazione)**. Una versione si pubblica da sola solo se passa **tutti** questi controlli; se ne manca uno resta **bozza** con il rapporto di cosa non va:
+   - **Copertura 100% con un passaggio indipendente**: un verificatore separato (altro modello, contesto nuovo, nessun accesso alle fonti, al prompt di scrittura né alle soluzioni) legge **solo** la lezione e risponde V/F a **tutte** le domande dei codici del tema. Deve rispondere giusto a tutte; un errore o un «non si capisce dalla lezione» = bocciato.
+   - **Ogni regola ha la sua fonte, verificata nel testo salvato**: ogni blocco `rule` ha un `sourceRef` con la citazione letterale (`quote`); il codice controlla che la citazione **compaia davvero** nel `textSnapshot` salvato di quella fonte (confronto normalizzato su spazi e apostrofi, controllo deterministico, niente AI). Citazione assente o fonte senza snapshot = bocciato.
+   - **La citazione sostiene la regola**: lo stesso verificatore indipendente dice, regola per regola, se la frase è sostenuta dalla citazione (sì/no). Un «no» = bocciato.
+   - **Struttura**: blocchi validi (Zod), ogni codice del capitolo in esattamente un tema, nessun tema senza domande, nessun testo copiato dalle `QuizHint` (controllo di somiglianza contro le spiegazioni del tema).
+   Il rapporto («142/142 domande, 18/18 citazioni trovate, 18/18 sostenute») si salva con la versione.
+5. **Backoffice per vedere e correggere (facoltativo)**: il team Reglo può leggere, correggere e ritirare; una correzione è una versione nuova che **ripassa il gate** prima di diventare visibile.
+6. **Versioni**: ogni modifica è una versione nuova, immutabile; resta chi o cosa l'ha generata, il rapporto del gate e la data. Se cambia un articolo di legge (hash dello snapshot diverso) o il listato, si sa quali temi rigenerare.
 
 ---
 
@@ -70,19 +75,30 @@ Una tantum, con uno script locale (niente AI a runtime, niente costi per l'autos
 - **Tema** (stima 300–450 in tutto, da 5 a 40 per argomento) = una pagina breve: cosa è, cosa dice la regola, punti chiave, «attenzione nei quiz», immagine del segnale, fonte. Ogni tema ha **«Fai i quiz di questo tema»** (le domande dei suoi codici).
 - Il codice ministeriale resta sotto, invisibile all'allievo: lega temi e domande.
 
-**Fisso o configurabile?** **Fisso e uguale per tutte le autoscuole**, curato da Reglo (come il banco quiz). Motivo: deve essere corretto e verificato, e un testo modificato da ogni autoscuola non lo è più. Chi vuole presentare a modo suo lo fa in **Reglo Aula**, che già permette di copiare e personalizzare le slide.
+**Base Reglo + versione dell'autoscuola (decisione 17/12).** Il contenuto base è di Reglo, uguale per tutti e pubblicato dal gate. Ogni autoscuola può **personalizzarlo per sé** da un'impostazione apposita della web app («Lezioni di teoria»):
+- **Copia su modifica**: finché l'autoscuola non tocca un tema, vede la base. Al primo «Salva» nasce la sua copia del tema (introduzione dell'argomento compresa), legata alla versione base da cui è partita.
+- **«Ripristina originale»**: cancella la copia, si torna alla base corrente.
+- **Avviso quando la base cambia**: se Reglo pubblica una versione base nuova di un tema personalizzato, nell'impostazione compare «L'originale Reglo di questo tema è cambiato il …», con il confronto affiancato (originale nuovo / la tua versione) e due scelte: «Usa il nuovo originale» (= ripristina) oppure «Tieni la mia» (la copia resta e l'avviso sparisce fino al prossimo cambio).
+- Si personalizzano solo i **blocchi** (testi, punti, ordine, togliere o aggiungere blocchi, immagini scelte tra quelle del banco e delle figure). Il legame tema ↔ codici ministeriali (e quindi «Fai i quiz di questo tema») **non** si cambia.
+- Le copie dell'autoscuola **non passano dal gate** (sono sotto la responsabilità dell'autoscuola, l'impostazione lo dice). Le fonti mostrate sono quelle dei blocchi `rule` rimasti invariati.
+- Chi può modificare: titolare (e chi gestisce le impostazioni dell'autoscuola). Gate del modulo: `isTheoryEnabled`.
+- **Gli allievi di quell'autoscuola vedono la versione personalizzata** ovunque: sala quiz (anche anonimi, la postazione appartiene all'autoscuola), app e Aula. Decisione: sì, come detto da Tiziano. Motivo: l'autoscuola deve poter insegnare con le sue parole a tutti i suoi allievi; una copia vista solo dallo staff non servirebbe a niente.
 
 **Dove sta nella sala quiz.** Argomento → pagina dell'argomento con due parti: **«Studia»** (lezione: temi in ordine) e **«Esercitati»** (le schede di oggi). Tema aperto → lettura → «Fai i quiz di questo tema» (correzione subito, come le schede). Dalla correzione di una domanda sbagliata: «Ripassa il tema» porta alla teoria giusta. Tutto senza scroll di pagina (regola «una sola altezza» della sala: scorre solo la zona del testo).
 
 **Chi la vede.**
 - **Allievo in sala quiz, anche anonimo**: legge tutto senza profilo (studiare non consuma posti). Con il profilo collegato, i quiz del tema finiscono nel suo storico.
 - **Allievo nell'app**: dopo il redesign v2, con le stesse API (`/api/autoscuole/quiz/teoria/...`). Fuori da questo piano, solo predisposto.
-- **Istruttore e titolare nella web app**: oggi la web app è solo per lo staff. Proposta: la teoria si consulta da Reglo Aula («Crea presentazione da questo argomento»); niente sezione di lettura a parte nella v1. Da decidere.
-- **Team Reglo (backoffice)**: generazione, revisione, pubblicazione.
+- **Istruttore e titolare nella web app** (deciso 17/12): **niente pagina «Teoria»**. Le lezioni si vedono da Reglo Aula («Crea presentazione da questo argomento», con la versione dell'autoscuola) e si modificano dall'impostazione «Lezioni di teoria».
+- **Team Reglo (backoffice)**: vedere stato e rapporti del gate, correggere, ritirare. Non obbligatorio.
 
-**Gate.** Come la sala quiz: modulo Teoria acceso (`isTheoryEnabled`). Nessun flag nuovo.
+**Gate del modulo.** Come la sala quiz: modulo Teoria acceso (`isTheoryEnabled`). Nessun flag nuovo.
 
-**Progressi di lettura.** «Letto» per tema solo per l'allievo con il profilo (proposta v2, tabella piccola). Nella v1 niente.
+**Progressi di lettura.** Dopo la v1 (deciso 17/12). Nella v1 niente.
+
+**Immagini.** Le nostre 413 GIF del banco e le figure del Regolamento (deciso 17/12). Il parere legale resta un punto aperto da chiudere prima del rilascio in prod, ma **non blocca lo sviluppo**.
+
+**Spiegazioni attuali (`QuizHint`).** Restano come sono dove si usano oggi; nelle lezioni non si usano (deciso 17/12).
 
 ---
 
@@ -105,15 +121,28 @@ QuizTheoryVersion       -- ogni versione di un tema, immutabile
   id, topicId, version Int
   blocks      Json      -- blocchi validati con Zod (sotto)
   sourceRefs  Json      -- [{ sourceId, ref: "art. 141 c. 2", quote? }]
-  checkReport Json      -- { covered: 142, total: 142, misses: [...] }
-  generatedBy String?   -- modello + versione del prompt
-  status      DRAFT | IN_REVIEW | PUBLISHED | RETIRED
-  reviewedById, reviewedAt, publishedAt, createdAt
+  checkReport Json?     -- rapporto del gate: { questions: {ok, total, misses}, quotes: {found, total}, support: {ok, total}, structure: [...] }
+  generatedBy String?   -- "pipeline:<modello>/<prompt v>" oppure "backoffice:<userId>"
+  verifiedBy  String?   -- modello del verificatore indipendente
+  status      DRAFT | PUBLISHED | RETIRED   -- PUBLISHED solo se il gate passa
+  publishedAt, createdAt
 
 QuizTheorySource        -- catalogo delle fonti
   id, kind (CDS | REGOLAMENTO | DLGS_59_2011 | MIT_CIRCOLARE | FIGURA)
   title, ref ("D.Lgs. 285/1992 art. 141"), url, textSnapshot Text, textHash, vigenteAl Date, fetchedAt
+
+QuizTheoryCompanyTopic  -- la copia personalizzata di un tema per un'autoscuola (copia su modifica)
+  id, companyId → Company, topicId → QuizTheoryTopic
+  blocks         Json   -- stessi blocchi, validati con lo stesso schema Zod
+  baseVersionId  Uuid → QuizTheoryVersion   -- versione base da cui è partita o che ha «tenuto»
+  updatedById, createdAt, updatedAt
+  @@unique([companyId, topicId])
+  -- «Ripristina originale» = delete della riga
+  -- avviso «l'originale è cambiato» = baseVersionId ≠ topic.publishedVersionId
+  -- «Tieni la mia» = baseVersionId := topic.publishedVersionId
 ```
+
+Risoluzione del contenuto (un solo punto nel servizio): per `(companyId, topic)` → copia dell'autoscuola se esiste, altrimenti la versione base pubblicata. Cache segment `QUIZ` per autoscuola, invalidata al salvataggio o al ripristino.
 
 **Blocchi del tema** (stessi tipi di Aula + tre nuovi, così diventano slide senza perdite):
 `heading`, `text` (paragrafi brevi, max ~400 caratteri), `bullets` (punti chiave, max 5), `image` (`imageKey` del banco o `r2Key` di una figura), `sign` (immagine + nome + figura del Regolamento), `rule` (una regola + il suo `sourceRef`), `quizTrap` («Attenzione: non è vero che…», presa dalle domande FALSE frequenti), `quizRef`.
@@ -132,37 +161,54 @@ API (servizio unico come il quiz, `lib/autoscuole/quiz-theory-service.ts`), stes
 | # | Fase | Punti |
 |---|---|---|
 | 1 | Ricognizione e piano di prodotto (questo documento) | — |
-| 2 | Modello dati + migrazione additiva + import dei 722 codici in `QuizArgument` con nomi provvisori | 2 |
-| 3 | Pipeline di generazione: fonti salvate, proposta dei temi, bozza, controllo con le domande (script locale, nessuna UI) | 3 |
-| 4 | Revisione in backoffice: elenco temi per stato, lettura con fonti e rapporto di controllo, modifica, «Pubblica» | 3 |
-| 5 | Contenuti, lotto 1: 2–3 argomenti pilota (es. 2 Segnali di pericolo, 11 Limiti di velocità, 14 Precedenza) fino alla pubblicazione | 2 |
-| 6 | Servizio teoria + API (sala quiz e mobile) + modalità quiz `TOPIC` | 2 |
-| 7 | Sala quiz: anteprime (argomento con «Studia / Esercitati», tema, quiz del tema, «Ripassa il tema» dalla correzione), poi codice | 3 + 3 |
-| 8 | Contenuti, lotti 2–5: gli altri argomenti, 5–6 per lotto, generazione + revisione | lavoro di contenuto, fuori punteggio |
-| 9 | Reglo Aula: «Crea presentazione da questo argomento» | 2 |
-| 10 | Doc (`docs/features/quiz-theory-lessons.md`, `sala-quiz.md`, INDEX, impact-map), e2e, rilascio | 1 |
+| 2 | Modello dati (comprese le copie per autoscuola) + migrazione additiva + import dei 722 codici in `QuizArgument` con nomi provvisori | 2 |
+| 3 | Pipeline di generazione: fonti salvate con snapshot e hash, proposta dei temi, bozza (script locale, nessuna UI) | 3 |
+| 4 | Gate automatico: verificatore indipendente sul 100% delle domande, citazioni trovate nello snapshot, citazione che sostiene la regola, struttura; pubblicazione automatica o bozza con rapporto | 3 |
+| 5 | Backoffice per vedere e correggere (facoltativo): temi per stato, rapporto del gate, fonti, correzione = versione nuova che ripassa il gate, ritiro | 2 |
+| 6 | Contenuti, lotto 1: argomenti pilota **2** (Segnali di pericolo), **11** (Limiti di velocità), **14** (Precedenza) fino alla pubblicazione dal gate | 2 |
+| 7 | Servizio teoria + API (sala quiz e mobile) + modalità quiz `TOPIC` + risoluzione base / versione dell'autoscuola | 3 |
+| 8 | Sala quiz: anteprime (argomento con «Studia / Esercitati», tema, quiz del tema, «Ripassa il tema» dalla correzione), poi codice | 3 + 3 |
+| 9 | Impostazione «Lezioni di teoria» per l'autoscuola: anteprime (elenco con originale/personalizzato, editor a blocchi con anteprima, «Ripristina originale», avviso e confronto quando la base cambia), poi codice | 2 + 3 |
+| 10 | Reglo Aula: «Crea presentazione da questo argomento» (con la versione dell'autoscuola) | 2 |
+| 11 | Contenuti, lotti 2–5: gli altri argomenti, 5–6 per lotto, generazione + gate | lavoro di contenuto, fuori punteggio |
+| 12 | Doc (`docs/features/quiz-theory-lessons.md`, `sala-quiz.md`, `quiz-theory.md`, INDEX, impact-map), e2e, rilascio (parere legale sulle immagini chiuso prima della prod) | 1 |
 
-Totale sviluppo **21 punti** (nessun sotto-task sopra 3). Mobile: piano a parte dopo il redesign v2, sulle API della fase 6.
+Totale sviluppo **29 punti** (nessun sotto-task sopra 3). Mobile: piano a parte dopo il redesign v2, sulle API della fase 7.
 
-## Decisioni da prendere (Tiziano)
+## Decisioni prese (17/12/2026)
 
-1. **Struttura**: argomento = lezione divisa in **temi** legati ai codici ministeriali (proposta), oppure una lezione per ognuno dei 722 codici?
-2. **Fisso per tutti** (proposta) o modificabile dall'autoscuola?
-3. **Chi rivede i contenuti** prima della pubblicazione (un istruttore di fiducia? tu?). Senza un revisore umano non si pubblica.
-4. **Spiegazioni attuali (`QuizHint`)**: sono testi di quizpatenteapp.com. Escluse dalle lezioni (proposta). Vuoi un task a parte per sostituirle nel tempo con il «perché» preso dai temi?
-5. **Immagini dei segnali**: le 413 GIF del banco + figure del Regolamento. Va bene chiedere un parere legale veloce prima del rilascio?
-6. **Staff nella web app**: basta Aula (proposta) o serve anche una pagina «Teoria» nella web app?
-7. **Progressi di lettura** per l'allievo con il profilo: v1 o dopo (proposta: dopo)?
-8. **Argomenti pilota** del lotto 1: vanno bene 2, 11, 14?
+1. **Struttura**: argomento = lezione divisa in **temi** legati ai codici ministeriali.
+2. **Niente revisione umana obbligatoria**: il gate automatico (§2 punto 4) decide la pubblicazione; se non passa resta bozza. Backoffice solo per vedere e correggere.
+3. **`QuizHint`**: restano come sono dove si usano oggi; nelle lezioni non si usano (né come fonte né come testo).
+4. **Staff**: niente pagina «Teoria» nella web app; si vede da Aula. Ogni autoscuola può **personalizzare** le lezioni dall'impostazione «Lezioni di teoria» (base Reglo + copia su modifica, «Ripristina originale», avviso quando la base cambia). **Gli allievi dell'autoscuola vedono la versione personalizzata** in sala quiz, app e Aula.
+5. **Pilota**: argomenti 2, 11 e 14.
+6. **Progressi di lettura**: dopo la v1.
+7. **Immagini**: le nostre GIF del banco e le figure del Regolamento. Parere legale = punto aperto, non blocca lo sviluppo.
+
+## Punti aperti (non bloccano)
+
+- Parere legale sulle immagini (prima del rilascio in prod).
+- Quale listato MIT è in uso agli esami (circolare 19281/2024 = listato nuovo, non confermato sul sito MIT).
+- Numero del decreto MIT sui programmi d'esame B (rimanda al D.Lgs. 59/2011 all. II lett. A): non trovato.
 
 ## Stato
 
-- **Fatto**: fase 1 (ricognizione, fonti, prodotto, modello dati, stima).
-- **In corso**: niente.
-- **Prossimo passo**: Tiziano risponde alle decisioni 1–8; poi fase 2 (schema Prisma + migrazione additiva sul DB dev, applicata a mano, mai `migrate reset`).
+- **Fatto**: fase 1 (ricognizione, fonti, prodotto, modello dati, stima). Decisioni di Tiziano del 17/12 integrate nel piano (gate automatico al posto della revisione umana, personalizzazione per autoscuola, fasi da 10 a 12, 29 punti).
+- **In corso**: fase 2 (modello dati + import dei codici).
+- **Prossimo passo**: schema Prisma additivo (`QuizArgument`, `QuizTheoryTopic`, `QuizTheoryVersion`, `QuizTheorySource`, `QuizTheoryCompanyTopic`), migrazione scritta a mano e applicata al DB dev con `prisma db execute` + `migrate resolve --applied` (mai `migrate reset`), poi script di import dei 722 codici con i nomi provvisori dagli slug di ed0ardo.
 - **Decisioni**:
-  - Le spiegazioni di terzi (`QuizHint`) non si usano come fonte (diritti).
+  - Le spiegazioni di terzi (`QuizHint`) non si usano nelle lezioni, né come fonte né come testo; restano dove sono oggi.
   - Temi legati ai codici ministeriali, non al testo delle domande: reggono un cambio di listato.
   - Blocchi compatibili con le slide di Aula: un contenuto, tre usi (sala, app, Aula).
-  - Nessuna AI a runtime: generazione una tantum con revisione umana e controllo sulle domande.
+  - Nessuna AI a runtime: generazione una tantum con script locale.
+  - Pubblicazione decisa dal gate automatico (verificatore indipendente 100% domande, citazioni trovate nello snapshot e che sostengono la regola, struttura); niente revisione umana obbligatoria.
+  - Copie per autoscuola fuori dal gate (responsabilità dell'autoscuola); gli allievi dell'autoscuola vedono la sua versione ovunque.
+  - Stato versione senza `IN_REVIEW`: `DRAFT | PUBLISHED | RETIRED`.
 - **File toccati**: `plans/quiz/004-teoria-lezioni.md`.
+- **Da sapere**:
+  - Nella UI «Argomento» = `QuizChapter` (25). `argumentId` = codice ministeriale a 5 cifre (722 codici, senza tabella e senza nome; 4 codici in più capitoli, es. `01051`). Oggi lo usano solo `quiz-schede-seed.ts` e `quiz-schede-generator.ts`.
+  - Dati grezzi del banco in `~/Developer/reglo/reglo/data/quiz-raw/` (non versionati: `avalla/src/services/{questions,hints,chapters}.json`, `avalla/private/fetch-*.js` = scraping da quizpatenteapp.com; `ed0ardo/quizPatenteB2023.json` = argomenti con nomi, licenza MIT, abbinabili per testo normalizzato della domanda: 694/722 codici). Il worktree non ha `data/`: leggerli dalla copia principale.
+  - Reglo Aula: blocchi slide in `lib/aula/slides.ts` (heading/text/image/bullets/quizRef).
+  - Sala quiz: `components/sala-quiz/Home.tsx` (sezione «Argomenti»), API `app/api/sala-quiz/[...path]`, servizio `lib/autoscuole/quiz-service.ts`; l'attore ha sempre `companyId` (anche anonimo, dalla postazione).
+  - `docs/features/quiz-theory.md` non spiega `argumentId` né l'origine del banco, e l'enum `mode` non ha SCHEDA/SCHEDA_ESAME: da aggiornare in fase 12.
+  - Non toccare il worktree `reg-977` (altro terminale).
