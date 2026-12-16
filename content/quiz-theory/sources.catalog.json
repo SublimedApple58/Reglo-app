@@ -300,5 +300,59 @@
       11,
       14
     ]
+  },
+  {
+    "slug": "cds-art-148",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 148",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art148",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "slug": "cds-art-158",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 158",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art158",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "slug": "reg-art-31",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 31",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art31",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "slug": "reg-art-81",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 81",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art81",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "slug": "reg-art-179",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 179",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art179",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "slug": "mit-dir-335-1993",
+    "kind": "MIT_CIRCOLARE",
+    "ref": "Direttiva Min. LL.PP. prot. 335 del 16/02/1993 (nebbia)",
+    "url": "https://www.mit.gov.it/node/2584",
+    "chapters": [
+      11
+    ]
   }
 ]

@@ -10,6 +10,10 @@ import { createHash } from 'crypto';
 /** Dicitura obbligatoria per i testi presi da Normattiva (note legali del portale). */
 export const NORMATTIVA_NOTICE = 'Testo non ufficiale, fonte Normattiva (www.normattiva.it). Riproduzione gratuita.';
 
+/** Dicitura per gli atti presi dal sito del MIT (direttive, circolari): fa fede la Gazzetta Ufficiale. */
+export const MIT_NOTICE =
+  'Testo dal sito del Ministero delle infrastrutture e dei trasporti (www.mit.gov.it); non ufficiale, fa fede la Gazzetta Ufficiale.';
+
 const ENTITIES: Record<string, string> = {
   amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
   agrave: 'à', aacute: 'á', egrave: 'è', eacute: 'é', igrave: 'ì', iacute: 'í',
@@ -132,6 +136,28 @@ function extractNormattivaAnnex(page: string): NormattivaArticle {
     vigenteAl: itDateToIso(page.match(/id="date1"[^>]*value="([^"]+)"/)?.[1]),
     inVigoreDal: null,
   };
+}
+
+/**
+ * Pagina di un atto sul sito del MIT (Drupal, `node/NNNN`): titolo, testo del
+ * campo «body» (senza l'etichetta «testo») e data di emissione.
+ */
+export function extractMitAct(page: string): { title: string; text: string; issuedAt: string | null } {
+  const title = htmlToText(page.match(/<h1 class="page-title">([\s\S]*?)<\/h1>/)?.[1] ?? '');
+  // Il campo «body» c'è anche nei blocchi di menu: si cerca solo dentro l'articolo dell'atto.
+  const article = page.search(/<article class="node\b/);
+  if (article < 0) throw new Error('Atto non trovato nella pagina MIT (manca <article class="node">)');
+  const offset = page.slice(article).search(/<div class="[^"]*\bfield--name-body\b[^"]*"[^>]*>/);
+  const bodyStart = offset < 0 ? -1 : article + offset;
+  if (bodyStart < 0) throw new Error('Testo non trovato nella pagina MIT (manca field--name-body)');
+  const rest = page.slice(bodyStart).replace(/^[^>]*>/, '');
+  const end = rest.search(/<div class="field field--name-field-/);
+  const text = htmlToText(end > 0 ? rest.slice(0, end) : rest)
+    .replace(/^testo\n/i, '')
+    .trim();
+  if (!text) throw new Error('Testo vuoto nella pagina MIT');
+  const issued = page.match(/field--name-field-data-emissione[\s\S]*?field__item">(\d{2})-(\d{2})-(\d{4})</);
+  return { title, text, issuedAt: issued ? `${issued[3]}-${issued[2]}-${issued[1]}` : null };
 }
 
 export function sha256(text: string): string {

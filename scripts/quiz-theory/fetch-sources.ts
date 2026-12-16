@@ -2,7 +2,8 @@
  * REG-978 — scarica da Normattiva il testo vigente degli articoli del catalogo
  * (content/quiz-theory/sources.catalog.json) e lo salva come snapshot in
  * content/quiz-theory/sources/<slug>.json, con URL, «vigente al», hash e la
- * dicitura «testo non ufficiale, fonte Normattiva».
+ * dicitura «testo non ufficiale, fonte Normattiva». Gli atti MIT (direttive,
+ * circolari) si leggono dalla pagina dell'atto su www.mit.gov.it (`url`).
  *
  * Regole d'uso (note legali Normattiva, lette il 17/12/2026): riproduzione
  * consentita citando la fonte e il carattere non autentico e gratuito.
@@ -20,7 +21,7 @@ import 'dotenv/config';
 import { existsSync } from 'fs';
 import { mkdir, readFile, readdir, writeFile } from 'fs/promises';
 import { join } from 'path';
-import { NORMATTIVA_NOTICE, cleanArticleText, extractNormattivaArticle, sha256, splitLeadingHeading } from '../../lib/autoscuole/quiz-theory-text';
+import { MIT_NOTICE, NORMATTIVA_NOTICE, cleanArticleText, extractMitAct, extractNormattivaArticle, sha256, splitLeadingHeading } from '../../lib/autoscuole/quiz-theory-text';
 
 const ROOT = join(__dirname, '../../content/quiz-theory');
 const SOURCES_DIR = join(ROOT, 'sources');
@@ -32,7 +33,10 @@ export type CatalogEntry = {
   kind: 'CDS' | 'REGOLAMENTO' | 'DLGS_59_2011' | 'MIT_CIRCOLARE' | 'FIGURA';
   /** es. "D.Lgs. 285/1992 art. 141" (unico) */
   ref: string;
-  urn: string;
+  /** Normattiva: URN dell'articolo. */
+  urn?: string;
+  /** In alternativa (atti MIT): pagina dell'atto su www.mit.gov.it. */
+  url?: string;
   /** Per un allegato: percorso `/atto/caricaArticolo?…` (serve la sessione dell'atto). */
   annexPath?: string;
   /** Argomenti in cui serve, solo per ordinare il lavoro. */
@@ -60,7 +64,29 @@ function arg(name: string): string | undefined {
   return i >= 0 ? process.argv[i + 1] : undefined;
 }
 
+async function fetchMit(entry: CatalogEntry & { url: string }): Promise<SourceSnapshot> {
+  const res = await fetch(entry.url, { headers: { 'User-Agent': USER_AGENT, 'Accept-Language': 'it' } });
+  if (!res.ok) throw new Error(`${entry.slug}: HTTP ${res.status}`);
+  const a = extractMitAct(await res.text());
+  return {
+    slug: entry.slug,
+    kind: entry.kind,
+    ref: entry.ref,
+    title: a.title ? `${entry.ref} — ${a.title}` : entry.ref,
+    url: entry.url,
+    // Atto non consolidato: vale com'è stato emesso, letto alla data del download.
+    vigenteAl: new Date().toISOString().slice(0, 10),
+    inVigoreDal: a.issuedAt,
+    fetchedAt: new Date().toISOString(),
+    notice: MIT_NOTICE,
+    textHash: sha256(a.text),
+    text: a.text,
+  };
+}
+
 async function fetchOne(entry: CatalogEntry): Promise<SourceSnapshot> {
+  if (entry.url) return fetchMit(entry as CatalogEntry & { url: string });
+  if (!entry.urn) throw new Error(`${entry.slug}: né urn né url`);
   const actUrl = `https://www.normattiva.it/uri-res/N2Ls?${entry.urn}`;
   const headers: Record<string, string> = { 'User-Agent': USER_AGENT, 'Accept-Language': 'it' };
   let url = actUrl;
