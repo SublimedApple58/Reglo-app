@@ -246,6 +246,22 @@ export const isConsortium = (
  * `=== true` e mai per consorzio / «solo Segretaria» / consorziata senza Reglo:
  * lì l'agenda delle guide in auto non c'è.
  */
+/**
+ * Modulo Teoria acceso (fase TEORIA fra quelle dell'autoscuola). Lo usa la
+ * sala quiz (REG-975): impostazioni e pagina esistono solo con la Teoria.
+ */
+export const isTheoryEnabled = (
+  services: CompanyServiceInfo[] | null | undefined,
+): boolean => {
+  const phases = getServiceLimits(services, "AUTOSCUOLE").phasesEnabled;
+  return (
+    Array.isArray(phases) &&
+    phases.includes("TEORIA") &&
+    !isSecretaryOnly(services) &&
+    !isAffiliateWithoutReglo(services)
+  );
+};
+
 export const isRoadEnabled = (
   services: CompanyServiceInfo[] | null | undefined,
 ): boolean =>

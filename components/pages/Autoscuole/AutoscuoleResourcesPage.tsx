@@ -18,12 +18,12 @@ import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useAtomValue } from "jotai";
-import { Plus, ChevronLeft, ChevronRight, Route, X, type LucideIcon } from "lucide-react";
+import { Plus, ChevronLeft, ChevronRight, Monitor, Route, X, type LucideIcon } from "lucide-react";
 
 import { companyAtom } from "@/atoms/company.store";
 import { LicenseCategorySelectItems } from "./LicenseCategorySelectItems";
 import {
-  isAffiliateWithoutReglo, isConsortium, isRoadEnabled, isSecretaryOnly } from "@/lib/services";
+  isAffiliateWithoutReglo, isConsortium, isRoadEnabled, isSecretaryOnly, isTheoryEnabled } from "@/lib/services";
 import { LockedSettingsPane } from "@/components/pages/Autoscuole/locked/LockedSettingsPane";
 
 import {
@@ -83,6 +83,7 @@ import { VoiceSettingsPane } from "./VoiceSettingsPane";
 import { AspettoSettingsPane } from "./AspettoSettingsPane";
 import { EvaluationSheetPane } from "./EvaluationSheetPane";
 import { RoadSettingsPane } from "./RoadSettingsPane";
+import { SalaQuizSettingsPane } from "./SalaQuizSettingsPane";
 import { BusinessInfoPane } from "./tabs/BusinessInfoPane";
 import {
   getAutoscuolaInstructors,
@@ -328,6 +329,7 @@ type ConfigPane =
   | "reminders"
   | "evaluation"
   | "road"
+  | "salaQuiz"
   | "instructors"
   | "vehicles"
   | "aspetto"
@@ -353,6 +355,8 @@ const CONFIG_PANE_GROUPS: Array<
     { key: "evaluation", label: "Pagellino", icon: StarProtoIcon },
     // REG-638: solo con il modulo Road acceso (filtrata in `paneGroups`).
     { key: "road", label: "Reglo Road", icon: Route },
+    // REG-975: solo con il modulo Teoria acceso (filtrata in `paneGroups`).
+    { key: "salaQuiz", label: "Sala quiz", icon: Monitor },
     { key: "reminders", label: "Promemoria e notifiche", icon: BellProtoIcon },
   ],
   [
@@ -431,6 +435,7 @@ const CONFIG_PANE_TITLES: Record<ConfigPane, string> = {
   policy: "Policy tipi guida",
   evaluation: "Pagellino",
   road: "Reglo Road",
+  salaQuiz: "Sala quiz",
   reminders: "Promemoria e notifiche",
   instructors: "Istruttori",
   vehicles: "Veicoli",
@@ -456,16 +461,19 @@ export function AutoscuoleResourcesPage({
   const consortium = isConsortium(company?.services ?? null);
   const affiliateReduced = isAffiliateWithoutReglo(company?.services ?? null);
   const roadEnabled = isRoadEnabled(company?.services ?? null);
+  const theoryEnabled = isTheoryEnabled(company?.services ?? null);
   const paneGroups = React.useMemo(() => {
     if (secretaryOnly) return [CONFIG_PANE_GROUPS[CONFIG_PANE_GROUPS.length - 1]];
-    const groups = roadEnabled
-      ? CONFIG_PANE_GROUPS
-      : CONFIG_PANE_GROUPS.map((group) => group.filter((p) => p.key !== "road"));
+    const groups = CONFIG_PANE_GROUPS.map((group) =>
+      group.filter(
+        (p) => (p.key !== "road" || roadEnabled) && (p.key !== "salaQuiz" || theoryEnabled),
+      ),
+    );
     if (!consortium) return groups;
     return groups.map((group, index) =>
       index === 0 ? [...group, CONSORZIO_BILLING_PANE] : group,
     );
-  }, [secretaryOnly, consortium, roadEnabled]);
+  }, [secretaryOnly, consortium, roadEnabled, theoryEnabled]);
   // REG-778: la sezione vive in `?pane=` (refresh e indietro del browser);
   // senza indicazioni si apre su "Informazioni aziendali".
   const urlPane = parseConfigPane(searchParams?.get("pane"));
@@ -2660,6 +2668,11 @@ export function AutoscuoleResourcesPage({
         {roadEnabled && (
           <KeepAlivePane active={configTab === "road"}>
             <RoadSettingsPane />
+          </KeepAlivePane>
+        )}
+        {theoryEnabled && (
+          <KeepAlivePane active={configTab === "salaQuiz"}>
+            <SalaQuizSettingsPane />
           </KeepAlivePane>
         )}
         <KeepAlivePane active={configTab === "voice"} eager={mountAllPanes}>
