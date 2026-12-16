@@ -82,6 +82,10 @@ function interleaveByArgument(
 
 // ── Seed chapter schede ──────────────────────────────────────────────────────
 
+// Schede STANDARD (setId null, uguali per tutti). I giri rigenerati dal titolare
+// (REG-975) li crea `lib/autoscuole/quiz-schede-generator.ts` con le stesse regole.
+// L'indice unico è (setId, type, chapterId, schedaNumber) NULLS NOT DISTINCT.
+
 async function seedChapterSchede() {
   const chapters = await prisma.quizChapter.findMany({
     orderBy: { chapterNumber: 'asc' },
@@ -119,7 +123,7 @@ async function seedChapterSchede() {
       await sql`
         INSERT INTO "QuizScheda" ("id", "type", "chapterId", "schedaNumber", "questionIds", "totalQuestions", "createdAt")
         VALUES (gen_random_uuid(), 'CHAPTER', ${chapter.id}::uuid, ${schedaNumber}, ${questionIds as any}::uuid[], ${questionIds.length}, NOW())
-        ON CONFLICT ("type", "chapterId", "schedaNumber") DO UPDATE SET
+        ON CONFLICT ("setId", "type", "chapterId", "schedaNumber") DO UPDATE SET
           "questionIds" = EXCLUDED."questionIds",
           "totalQuestions" = EXCLUDED."totalQuestions"
       `;
@@ -180,7 +184,7 @@ async function seedExamSchede() {
     // unique constraint with NULL doesn't match in Postgres ON CONFLICT
     const existing = await sql`
       SELECT id FROM "QuizScheda"
-      WHERE "type" = 'EXAM' AND "chapterId" IS NULL AND "schedaNumber" = ${schedaNumber}
+      WHERE "type" = 'EXAM' AND "chapterId" IS NULL AND "setId" IS NULL AND "schedaNumber" = ${schedaNumber}
       LIMIT 1
     `;
     if (existing.length > 0) {

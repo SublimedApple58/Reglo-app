@@ -31,6 +31,14 @@ I quiz funzionano esattamente come nell'app, perché usano lo stesso servizio `l
 - **SCHEDA**: correzione subito, 2 secondi prima di andare avanti, griglia libera, cronometro, si chiude alla 4ª sbagliata, si riprende da dov'eri (solo con il profilo).
 - **PRACTICE / CHAPTER / REVIEW**: correzione subito.
 
+**Schede rigenerabili** (giri, `QuizSchedaSet`): il titolare (`OWNER`, non il titolare-istruttore) rigenera in Impostazioni › Sala quiz › «Schede» quelle di chi usa la sala senza profilo, e nel tab Quiz dell'allievo › «Sala quiz» quelle del singolo allievo. Senza giro valgono le schede standard.
+
+- Giro nuovo = 312 schede con le regole di sempre e domande in ordine nuovo (`lib/autoscuole/quiz-schede-generator.ts`), scritte in una sola transazione col vecchio giro marcato `replacedAt`.
+- Schede già fatte: restano nello storico con le loro domande. Statistiche per domanda, «Ripassa i tuoi errori» e percentuali per argomento non cambiano. I contatori «fatte» ripartono dal giro nuovo.
+- Scheda **in corso** di un giro vecchio: resta al suo posto nell'elenco finché l'allievo non la finisce; il giro nuovo vale dalla scheda dopo (scelta di Tiziano).
+- App mobile: **nessuna modifica**. Legge le schede dagli stessi endpoint con la stessa forma; dopo una rigenerazione vede le schede nuove (id diversi) solo perché il titolare l'ha chiesto.
+- Un giro è di chi l'ha ricevuto: avviare una scheda di un giro altrui risponde «Scheda non trovata».
+
 Se il banco quiz è vuoto (un DB senza `scripts/quiz-seed.ts` e `scripts/quiz-schede-seed.ts`), il servizio rifiuta l'avvio con «I quiz non sono ancora disponibili» (`QUIZ_NOT_AVAILABLE`) invece di creare una sessione a 0 domande. Vale per l'app, il web e la sala quiz. Le schede sono uniche per tutti: non dipendono né dall'autoscuola né dall'allievo.
 
 ## File
@@ -42,11 +50,11 @@ Se il banco quiz è vuoto (un DB senza `scripts/quiz-seed.ts` e `scripts/quiz-sc
 | `lib/sala-quiz/server.ts` | Postazione e cookie, collegamento con codice, accesso col codice quiz (`loginWithQuizCode`), sessione dell'allievo, `isSalaQuizAvailable`, `resolveActor`. |
 | `lib/sala-quiz/quiz-code.ts` · `quiz-code-format.ts` | Codice quiz: creazione alla prima lettura (`ensureQuizCode`), `regenerateQuizCode`; formato e normalizzazione condivisi con le pagine. |
 | `app/api/sala-quiz/[...path]/route.ts` | API pubbliche protette dal cookie della postazione. Accesso: `stato`, `postazione/collega`, `accesso`, `esci`. Quiz: `capitoli`, `statistiche`, `argomenti`, `argomenti/:id/schede`, `schede-esame`, `sessioni`, `schede/:id/avvia`, `schede-esame/:id/avvia`, `sessioni/:id/(risposta\|chiudi\|abbandona)`, `sessioni/:id`. |
-| `lib/actions/sala-quiz.actions.ts` | Per il titolare: `getSalaQuizSettings`, `createSalaQuizPairingCode`, `revokeSalaQuizStation`. Solo `OWNER`: `getStudentSalaQuiz`, `regenerateStudentQuizCode`. |
-| `components/pages/Autoscuole/StudentSalaQuizSection.tsx` | Tab Quiz dell'allievo › «Sala quiz»: codice quiz con «Nuovo codice». Compare solo al titolare. |
+| `lib/actions/sala-quiz.actions.ts` | Per il titolare: `getSalaQuizSettings`, `createSalaQuizPairingCode`, `revokeSalaQuizStation`. Solo `OWNER`: `getStudentSalaQuiz`, `regenerateStudentQuizCode`, `regenerateStudentSchede`, `regenerateSalaQuizSchede`. |
+| `components/pages/Autoscuole/StudentSalaQuizSection.tsx` | Tab Quiz dell'allievo › «Sala quiz»: codice quiz con «Nuovo codice» e schede con «Rigenera le schede». Compare solo al titolare. |
 | `app/[locale]/sala-quiz/page.tsx` | Pagina pubblica (noindex), fuori dal guscio della web app. `/sala-quiz` è in `publicRoutes` (`lib/constants/index.ts`). |
 | `components/sala-quiz/*` | La pagina. `SalaQuizApp.tsx` (schermate e inattività), `Pairing`, `Home` (anonima e dell'allievo), `LinkSheet`, `Quiz`, `Result`, `Schede`, `ui.tsx` (kit), `sala.module.css` (token), `api.ts`, `format.ts`. |
-| `components/pages/Autoscuole/SalaQuizSettingsPane.tsx` | Impostazioni › Sala quiz: indirizzo, «Collega una postazione», elenco con «Scollega». La voce compare solo con `isTheoryEnabled` (`lib/services.ts`). |
+| `components/pages/Autoscuole/SalaQuizSettingsPane.tsx` | Impostazioni › Sala quiz: indirizzo, «Collega una postazione», elenco con «Scollega», «Schede» con «Rigenera le schede» (solo `OWNER`). La voce compare solo con `isTheoryEnabled` (`lib/services.ts`). |
 | `public/images/sala-quiz/*` | Icone 3D (telefono, trofeo, piantina, orologio), riusate dall'app. Postazione: `chiave-3d.png`; «in pausa» e «quiz non attivi»: `barriera-3d.png` (niente blu, niente auto). |
 | `tests/e2e/sala-quiz.auth.spec.ts` | Giro essenziale: codice dalle impostazioni, collegamento del PC, quiz in anonimo, profilo (con `E2E_SALA_STUDENT` e `SALA_QUIZ_DEV_CODE`), uscita, «Scollega». |
 
@@ -59,6 +67,7 @@ Se il banco quiz è vuoto (un DB senza `scripts/quiz-seed.ts` e `scripts/quiz-sc
 | `QuizStationPairingCode` | Codice di collegamento: `codeHash` sha256, `expiresAt`, `usedAt`. |
 | `QuizStationLoginCode` | Codice di accesso via push/email: **non più usato** dal 16/12/2026 (resta la tabella, vuota). |
 | `CompanyMember.quizCode` | Codice quiz personale (migrazione `20261216020000_reg975_quiz_code`, additiva). |
+| `QuizSchedaSet` + `QuizScheda.setId` | Giri di schede (migrazione `20261216030000_reg975_quiz_scheda_sets`): tabella e colonna nuove; i due indici unici delle schede sono ricreati allargati al giro (NULLS NOT DISTINCT), nessun dato toccato. |
 | `QuizStationSession` | Allievo collegato: `tokenHash`, `lastActivityAt`, `expiresAt`, `endedAt`. |
 
 Le sessioni anonime sono **escluse** dove si contano allievi:

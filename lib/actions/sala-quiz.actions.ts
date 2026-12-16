@@ -7,6 +7,8 @@ import { requireServiceAccess } from "@/lib/service-access";
 import { isOwner } from "@/lib/autoscuole/roles";
 import { createPairingCode, isSalaQuizAvailable } from "@/lib/sala-quiz/server";
 import { ensureQuizCode, regenerateQuizCode } from "@/lib/sala-quiz/quiz-code";
+import { createSchedaSet } from "@/lib/autoscuole/quiz-schede-generator";
+import { AUTOSCUOLE_CACHE_SEGMENTS, invalidateAutoscuoleCache } from "@/lib/autoscuole/cache";
 
 // Impostazioni › Sala quiz (REG-975): il titolare collega le postazioni con un
 // codice a 6 cifre, le vede e le scollega. Vedi docs/features/sala-quiz.md.
@@ -32,6 +34,15 @@ async function requireTitolare() {
 }
 
 const studentIdSchema = z.string().uuid();
+
+/** Giro di schede attivo (null = schede standard) e quando è stato creato. */
+async function activeSet(companyId: string, studentId: string | null) {
+  return prisma.quizSchedaSet.findFirst({
+    where: { companyId, studentId, replacedAt: null },
+    orderBy: { createdAt: "desc" },
+    select: { id: true, createdAt: true },
+  });
+}
 
 async function requireStudentOf(companyId: string, studentId: string) {
   const member = await prisma.companyMember.findFirst({
@@ -63,10 +74,14 @@ export async function getSalaQuizSettings() {
         _count: { select: { quizSessions: { where: { startedAt: { gt: weekAgo } } } } },
       },
     });
+    const set = await activeSet(membership.companyId, null);
     return {
       success: true as const,
       data: {
         available,
+        // Solo il titolare (OWNER) rigenera le schede della sala quiz.
+        canRegenerateSchede: membership.autoscuolaRole === "OWNER",
+        schedeRegeneratedAt: set?.createdAt.toISOString() ?? null,
         stations: stations.map((s) => ({
           id: s.id,
           name: s.name,
@@ -131,7 +146,8 @@ export async function getStudentSalaQuiz(studentId: string) {
     const id = studentIdSchema.parse(studentId);
     await requireStudentOf(membership.companyId, id);
     const code = await ensureQuizCode(membership.companyId, id);
-    return { success: true as const, data: { code } };
+    if (!code) return { success: true as const, data: { code, schede: null } };
+    return { success: true as const, data: { code, schede: await studentSchedeInfo(membership.companyId, id) } };
   } catch (error) {
     return { success: false as const, message: formatError(error) };
   }
@@ -146,6 +162,70 @@ export async function regenerateStudentQuizCode(studentId: string) {
     if (!member.quizSeatGrantedAt) throw new Error("L'allievo non ha i quiz attivi.");
     const code = await regenerateQuizCode(membership.companyId, id);
     return { success: true as const, data: { code } };
+  } catch (error) {
+    return { success: false as const, message: formatError(error) };
+  }
+}
+
+/** Schede dell'allievo: giro attivo, quante ne ha fatte (completate) e quante sono. */
+async function studentSchedeInfo(companyId: string, studentId: string) {
+  const set = await activeSet(companyId, studentId);
+  const setId = set?.id ?? null;
+  const [total, done] = await Promise.all([
+    prisma.quizScheda.count({ where: { setId, OR: [{ type: "EXAM" }, { type: "CHAPTER", chapter: { chapterNumber: { lte: 25 } } }] } }),
+    prisma.quizSession.findMany({
+      where: {
+        companyId,
+        studentId,
+        status: "completed",
+        mode: { in: ["SCHEDA", "SCHEDA_ESAME"] },
+        scheda: { is: { setId } },
+      },
+      distinct: ["schedaId"],
+      select: { schedaId: true },
+    }),
+  ]);
+  return { regeneratedAt: set?.createdAt.toISOString() ?? null, done: done.length, total };
+}
+
+// ── Rigenerare le schede (solo titolare) ─────────────────────────────────────
+
+/**
+ * Giro nuovo di schede per chi usa la sala quiz senza profilo. Le sessioni
+ * anonime già fatte tengono le loro schede (nessuno storico da perdere).
+ */
+export async function regenerateSalaQuizSchede() {
+  try {
+    const { membership } = await requireTitolare();
+    const set = await createSchedaSet({
+      companyId: membership.companyId,
+      studentId: null,
+      createdById: membership.userId,
+    });
+    return { success: true as const, data: { regeneratedAt: new Date().toISOString(), count: set.schedeCount } };
+  } catch (error) {
+    return { success: false as const, message: formatError(error) };
+  }
+}
+
+/**
+ * Giro nuovo di schede per l'allievo. Le schede fatte restano nello storico e
+ * le statistiche (per domanda) non cambiano; una scheda in corso la finisce,
+ * il giro nuovo vale dalla scheda dopo. L'app mobile non cambia: legge le
+ * schede dagli stessi endpoint.
+ */
+export async function regenerateStudentSchede(studentId: string) {
+  try {
+    const { membership } = await requireTitolare();
+    const id = studentIdSchema.parse(studentId);
+    const member = await requireStudentOf(membership.companyId, id);
+    if (!member.quizSeatGrantedAt) throw new Error("L'allievo non ha i quiz attivi.");
+    await createSchedaSet({ companyId: membership.companyId, studentId: id, createdById: membership.userId });
+    await invalidateAutoscuoleCache({
+      companyId: membership.companyId,
+      segments: [AUTOSCUOLE_CACHE_SEGMENTS.QUIZ],
+    });
+    return { success: true as const, data: { schede: await studentSchedeInfo(membership.companyId, id) } };
   } catch (error) {
     return { success: false as const, message: formatError(error) };
   }

@@ -4,6 +4,7 @@ import React from "react";
 import {
   createSalaQuizPairingCode,
   getSalaQuizSettings,
+  regenerateSalaQuizSchede,
   revokeSalaQuizStation,
 } from "@/lib/actions/sala-quiz.actions";
 import { Button } from "@/components/ui/button";
@@ -33,6 +34,15 @@ function seenLabel(iso: string | null) {
   return `Usata il ${fmt({ day: "numeric", month: "long" })}`;
 }
 
+/** «il 16 dicembre», «oggi», «ieri». */
+function dayLabel(iso: string) {
+  const day = (x: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(x);
+  const d = new Date(iso);
+  if (day(d) === day(new Date())) return "oggi";
+  if (day(d) === day(new Date(Date.now() - 86_400_000))) return "ieri";
+  return `il ${new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "long" }).format(d)}`;
+}
+
 /**
  * Impostazioni › Sala quiz (REG-975): la pagina pubblica per i PC della sala
  * quiz. Il titolare genera un codice a 6 cifre (15 minuti, una volta sola),
@@ -49,11 +59,17 @@ export function SalaQuizSettingsPane() {
   const [revoking, setRevoking] = React.useState<string | null>(null);
   const [now, setNow] = React.useState(() => Date.now());
   const [origin, setOrigin] = React.useState("");
+  const [schede, setSchede] = React.useState<{ canRegenerate: boolean; regeneratedAt: string | null } | null>(
+    null,
+  );
+  const [confirmSchede, setConfirmSchede] = React.useState(false);
+  const [regenerating, setRegenerating] = React.useState(false);
 
   const load = React.useCallback(async () => {
     const res = await getSalaQuizSettings();
     if (res.success) {
       setStations(res.data.stations);
+      setSchede({ canRegenerate: res.data.canRegenerateSchede, regeneratedAt: res.data.schedeRegeneratedAt });
       setError(null);
     } else setError(res.message ?? "Impossibile caricare le postazioni.");
   }, []);
@@ -104,13 +120,27 @@ export function SalaQuizSettingsPane() {
     toast.success({ description: "Postazione scollegata." });
   };
 
+  const regenerateSchede = async () => {
+    setRegenerating(true);
+    const res = await regenerateSalaQuizSchede();
+    setRegenerating(false);
+    setConfirmSchede(false);
+    if (!res.success) {
+      toast.error({ description: res.message ?? "Impossibile rigenerare le schede." });
+      return;
+    }
+    setSchede((x) => (x ? { ...x, regeneratedAt: res.data.regeneratedAt } : x));
+    toast.success({ description: "Schede rigenerate." });
+  };
+
   const left = code ? Math.max(0, Math.round((code.expiresAt - now) / 1000)) : 0;
 
   return (
     <div className="-mt-7" data-testid="sala-quiz-settings-pane">
       <p className="max-w-[680px] text-[15px] leading-[1.5] text-[#6a6a6a]">
         La pagina per i PC della tua sala quiz. Gli allievi si allenano anche senza account; se collegano il
-        loro profilo con il codice che arriva sul telefono, ritrovano tutto nell&apos;app.
+        loro profilo con il codice quiz personale, ritrovano tutto nell&apos;app. Il codice di ogni allievo è
+        nella sua scheda, tab Quiz.
       </p>
 
       <div className="mt-[30px] text-base font-semibold text-[#222222]">Indirizzo</div>
@@ -260,6 +290,61 @@ export function SalaQuizSettingsPane() {
       <p className="mt-3 max-w-[680px] text-[13px] leading-[1.5] text-[#6a6a6a]">
         Una postazione scollegata torna alla schermata del codice, e chi era collegato lì esce subito.
       </p>
+
+      {schede?.canRegenerate ? (
+        <>
+          <div className="mt-[30px] text-base font-semibold text-[#222222]">Schede</div>
+          <div
+            className="mt-3.5 flex flex-wrap items-center gap-x-3.5 gap-y-3 rounded-[18px] border border-[#ebebeb] p-[18px]"
+            data-testid="sala-quiz-schede"
+          >
+            <div className="min-w-0 flex-1">
+              <b className="block text-[15px] font-medium text-[#222222]">
+                {schede.regeneratedAt ? `Rigenerate ${dayLabel(schede.regeneratedAt)}` : "Schede standard"}
+              </b>
+              <span className="text-[13px] text-[#6a6a6a]">
+                Le usa chi si allena senza collegare il profilo.
+              </span>
+            </div>
+            {confirmSchede ? (
+              <div className="flex gap-2">
+                <Button
+                  variant="secondary"
+                  size="bare"
+                  className="h-10 px-4 text-[14px]"
+                  onClick={() => setConfirmSchede(false)}
+                >
+                  Annulla
+                </Button>
+                <Button
+                  size="bare"
+                  className="h-10 px-4 text-[14px]"
+                  loading={regenerating}
+                  onClick={() => void regenerateSchede()}
+                  data-testid="sala-quiz-schede-confirm"
+                >
+                  Rigenera
+                </Button>
+              </div>
+            ) : (
+              <Button
+                variant="secondary"
+                size="bare"
+                className="h-10 px-4 text-[14px]"
+                onClick={() => setConfirmSchede(true)}
+                data-testid="sala-quiz-schede-regenerate"
+              >
+                Rigenera le schede
+              </Button>
+            )}
+          </div>
+          <p className="mt-3 max-w-[680px] text-[13px] leading-[1.5] text-[#6a6a6a]">
+            {confirmSchede
+              ? "Le schede della sala quiz cambiano domande. Chi ha collegato il profilo continua con le sue."
+              : "Rigenerale ogni tanto, così chi viene spesso non impara le risposte a memoria."}
+          </p>
+        </>
+      ) : null}
     </div>
   );
 }

@@ -177,6 +177,7 @@ model User {
   autoscuolaVoiceCallbackTasksAssignee AutoscuolaVoiceCallbackTask[]          @relation("AutoscuolaVoiceCallbackAssignee")
   quizSessions                         QuizSession[]
   quizStationLoginCodes                QuizStationLoginCode[]                 @relation("QuizStationLoginCodeStudent")
+  quizSchedaSets                       QuizSchedaSet[]                        @relation("QuizSchedaSetStudent")
   quizStationSessions                  QuizStationSession[]                   @relation("QuizStationSessionStudent")
   autoscuolaLocationsCreated           AutoscuolaLocation[]                   @relation("AutoscuolaLocationCreatedBy")
   consorzioGuideRequests               ConsorzioGuideRequest[]                @relation("ConsorzioGuideRequestStudent")
@@ -346,6 +347,7 @@ model Company {
   autoscuolaNotifications              AutoscuolaNotification[]
   quizSessions                         QuizSession[]
   quizStations                         QuizStation[]
+  quizSchedaSets                       QuizSchedaSet[]
   quizStationPairingCodes              QuizStationPairingCode[]
   autoscuolaLocations                  AutoscuolaLocation[]
   supportThread                        SupportThread?
@@ -1968,12 +1970,38 @@ model QuizScheda {
   totalQuestions Int
   createdAt      DateTime @default(now()) @db.Timestamp(6)
 
-  chapter  QuizChapter?  @relation(fields: [chapterId], references: [id])
+  /// REG-975: giro di schede rigenerato (null = schede standard, uguali per tutti).
+  setId String? @db.Uuid
+
+  chapter  QuizChapter?   @relation(fields: [chapterId], references: [id])
+  set      QuizSchedaSet? @relation(fields: [setId], references: [id], onDelete: Cascade)
   sessions QuizSession[]
 
-  @@unique([type, chapterId, schedaNumber])
+  /// In SQL l'indice è NULLS NOT DISTINCT (le schede standard hanno setId null):
+  /// Prisma non sa esprimerlo, va preservato a mano. Idem l'indice parziale
+  /// "QuizScheda_exam_schedaNumber_key" su (setId, schedaNumber) WHERE type = 'EXAM'.
+  @@unique([setId, type, chapterId, schedaNumber])
   @@index([chapterId])
   @@index([type])
+  @@index([setId])
+}
+
+/// REG-975: un giro di schede rigenerato dal titolare. `studentId` null = le
+/// schede della sala quiz dell'autoscuola (chi non collega il profilo). Il giro
+/// attivo è l'ultimo con `replacedAt` null; senza giro valgono le schede standard.
+model QuizSchedaSet {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId   String    @db.Uuid
+  studentId   String?   @db.Uuid
+  createdById String?   @db.Uuid
+  createdAt   DateTime  @default(now()) @db.Timestamp(6)
+  replacedAt  DateTime? @db.Timestamp(6)
+
+  company Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  student User?        @relation("QuizSchedaSetStudent", fields: [studentId], references: [id], onDelete: Cascade)
+  schede  QuizScheda[]
+
+  @@index([companyId, studentId, replacedAt])
 }
 
 model QuizHint {

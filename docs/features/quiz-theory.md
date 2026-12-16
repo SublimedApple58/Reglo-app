@@ -39,6 +39,8 @@ Quiz ministeriali per la teoria della patente. Pool globale di domande condiviso
 | `lib/autoscuole/cache.ts` | `QUIZ` cache segment |
 | `app/api/autoscuole/quiz/**` | 8 API routes |
 | `scripts/quiz-seed.ts` | Seed 25 capitoli + 459 hints + 7165 domande |
+| `scripts/quiz-schede-seed.ts` | Schede **standard** (`setId` null, uguali per tutti): 252 per argomento + 60 d'esame. Indice unico `(setId, type, chapterId, schedaNumber)` NULLS NOT DISTINCT. Su un DB nuovo (es. staging, 16/12/2026): prima `quiz-seed.ts`, poi questo, entrambi con `ts-node --transpile-only -O '{"module":"commonjs","moduleResolution":"node"}'` e `DOTENV_CONFIG_PATH=.env.<ambiente>`. |
+| `lib/autoscuole/quiz-schede-generator.ts` | Giri di schede rigenerati dal titolare (REG-975, `QuizSchedaSet`): stesse regole dello script, seme = id del giro. Per un allievo, o per la sala quiz dell'autoscuola (`studentId` null). L'elenco schede (app, web, sala) legge il giro attivo, altrimenti le standard; una scheda in corso di un giro vecchio resta al suo posto finché non è finita. Statistiche per domanda e storico non cambiano. Vedi `sala-quiz.md`. |
 | `scripts/quiz-upload-images.ts` | Upload 413 immagini GIF su R2 |
 
 ### Web App

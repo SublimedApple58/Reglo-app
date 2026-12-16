@@ -130,6 +130,56 @@ async function loadOrderedQuestions(
   );
 }
 
+// ── Giri di schede (REG-975) ─────────────────────────────────────────────────
+
+/**
+ * Giro di schede attivo: quello dell'allievo, o della sala quiz della sua
+ * autoscuola per chi non ha collegato il profilo. `null` = schede standard.
+ */
+async function activeSchedaSetId(actor: QuizActor): Promise<string | null> {
+  const set = await prisma.quizSchedaSet.findFirst({
+    where: { companyId: actor.companyId, studentId: actor.studentId, replacedAt: null },
+    orderBy: { createdAt: "desc" },
+    select: { id: true },
+  });
+  return set?.id ?? null;
+}
+
+type SchedaLite = { id: string; schedaNumber: number; totalQuestions: number };
+
+/**
+ * Schede del giro attivo, ma se l'allievo ne ha una IN CORSO di un giro
+ * precedente con lo stesso numero, al suo posto resta quella: la finisce, e il
+ * giro nuovo vale dalla scheda dopo (scelta di Tiziano, 16/12/2026).
+ */
+async function schedeForActor<T extends SchedaLite>(
+  actor: QuizActor,
+  setId: string | null,
+  schede: T[],
+  where: { type: "CHAPTER" | "EXAM"; chapterId?: string },
+): Promise<Array<T | SchedaLite>> {
+  if (!actor.studentId || !setId) return schede;
+  const carried = await prisma.quizSession.findMany({
+    where: {
+      companyId: actor.companyId,
+      studentId: actor.studentId,
+      status: "in_progress",
+      mode: where.type === "CHAPTER" ? "SCHEDA" : "SCHEDA_ESAME",
+      scheda: {
+        is: {
+          type: where.type,
+          ...(where.chapterId ? { chapterId: where.chapterId } : {}),
+          OR: [{ setId: null }, { setId: { not: setId } }],
+        },
+      },
+    },
+    select: { scheda: { select: { id: true, schedaNumber: true, totalQuestions: true } } },
+  });
+  if (carried.length === 0) return schede;
+  const byNumber = new Map(carried.map((c) => [c.scheda!.schedaNumber, c.scheda!]));
+  return schede.map((sc) => byNumber.get(sc.schedaNumber) ?? sc);
+}
+
 // ── Capitoli ──────────────────────────────────────────────────────────────────
 
 export async function quizChapters(actor: QuizActor) {
@@ -752,9 +802,10 @@ function summarizeSchede(
 }
 
 export async function quizChaptersWithSchede(actor: QuizActor) {
+  const setId = await activeSchedaSetId(actor);
   const chapters = await prisma.quizChapter.findMany({
     orderBy: { chapterNumber: "asc" },
-    include: { schede: { where: { type: "CHAPTER" }, select: { id: true } } },
+    include: { schede: { where: { type: "CHAPTER", setId }, select: { id: true } } },
   });
 
   const completedSessions = actor.studentId
@@ -808,11 +859,13 @@ export async function quizChaptersWithSchede(actor: QuizActor) {
 }
 
 export async function quizChapterSchede(actor: QuizActor, chapterId: string) {
+  const setId = await activeSchedaSetId(actor);
   const chapter = await prisma.quizChapter.findUnique({
     where: { id: chapterId },
-    include: { schede: { where: { type: "CHAPTER" }, orderBy: { schedaNumber: "asc" } } },
+    include: { schede: { where: { type: "CHAPTER", setId }, orderBy: { schedaNumber: "asc" } } },
   });
   if (!chapter) throw new Error("Capitolo non trovato.");
+  const schede = await schedeForActor(actor, setId, chapter.schede, { type: "CHAPTER", chapterId });
 
   const sessions = actor.studentId
     ? await prisma.quizSession.findMany({
@@ -820,13 +873,13 @@ export async function quizChapterSchede(actor: QuizActor, chapterId: string) {
           companyId: actor.companyId,
           studentId: actor.studentId,
           mode: "SCHEDA",
-          schedaId: { in: chapter.schede.map((s) => s.id) },
+          schedaId: { in: schede.map((s) => s.id) },
         },
         orderBy: { startedAt: "desc" },
       })
     : [];
 
-  const { rows, summary } = summarizeSchede(chapter.schede, sessions);
+  const { rows, summary } = summarizeSchede(schede, sessions);
   return {
     chapter: {
       id: chapter.id,
@@ -839,10 +892,16 @@ export async function quizChapterSchede(actor: QuizActor, chapterId: string) {
 }
 
 export async function quizExamSchede(actor: QuizActor) {
-  const schede = await prisma.quizScheda.findMany({
-    where: { type: "EXAM" },
-    orderBy: { schedaNumber: "asc" },
-  });
+  const setId = await activeSchedaSetId(actor);
+  const schede = await schedeForActor(
+    actor,
+    setId,
+    await prisma.quizScheda.findMany({
+      where: { type: "EXAM", setId },
+      orderBy: { schedaNumber: "asc" },
+    }),
+    { type: "EXAM" },
+  );
 
   const sessions = actor.studentId
     ? await prisma.quizSession.findMany({
@@ -885,6 +944,16 @@ async function startSchedaCore(
   }
 
   if (scheda.questionIds.length === 0) throw new Error(QUIZ_NOT_AVAILABLE);
+  // Un giro rigenerato è di chi l'ha ricevuto: allievo, o sala quiz dell'autoscuola.
+  if (scheda.setId) {
+    const set = await prisma.quizSchedaSet.findUnique({
+      where: { id: scheda.setId },
+      select: { companyId: true, studentId: true },
+    });
+    if (!set || set.companyId !== actor.companyId || set.studentId !== actor.studentId) {
+      throw new Error(kind === "SCHEDA" ? "Scheda non trovata." : "Scheda d'esame non trovata.");
+    }
+  }
 
   const timeLimitSec = kind === "SCHEDA_ESAME" ? EXAM_TIME_LIMIT_SEC : null;
   const extra =
