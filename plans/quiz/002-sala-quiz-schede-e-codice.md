@@ -43,5 +43,11 @@ Dopo la prova di Tiziano su staging (16/12/2026). Il mobile non si tocca: le mod
 - **Fatto**: ricognizione (16/12/2026).
 - **In corso**: piano in attesa di approvazione.
 - **Prossimo passo**: dopo l'ok e le scelte di Tiziano, fase 1.
-- **Decisioni**: vedi il piano dato in chat il 16/12. Le scelte aperte sono elencate lì.
+- **Decisioni** (16/12/2026):
+  - «Demo Aula» su staging resta com'è (Hiro): niente schede per il capitolo 999.
+  - Tiziano: «Rigenera le schede» e il codice quiz li vede **solo il titolare (OWNER)**, dalla web app; non il titolare-istruttore, non l'istruttore.
+  - Tiziano: codice quiz di **6 caratteri, lettere e numeri**, senza ambigui (0/O, 1/I/L), indifferente a maiuscole e minuscole.
+  - Tiziano: rigenerando, la scheda **in corso si lascia finire**; il nuovo giro vale dalla scheda dopo.
+  - Hiro: i giri per allievo **non devono cambiare cosa vede oggi l'app mobile**; se lo cambiano, va detto prima.
+  - Prima di staging: catture HIRO_SHOT ritagliate ed elenco esatto delle modifiche mobile.
 - **File toccati**: questo piano.
