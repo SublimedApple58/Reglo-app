@@ -107,8 +107,11 @@ test("sala quiz: collegamento, quiz in anonimo, profilo, uscita", async ({ page,
     expect(quizCode).toMatch(/^[A-HJKMNP-Z2-9]{6}$/);
 
     await pc.getByTestId("sala-open-link").click();
+    const codeInput = pc.getByLabel("Il tuo codice quiz");
+    await codeInput.focus();
     await pc.keyboard.type("zzzzzz");
     await expect(pc.getByText("Codice non valido. Controllalo e riprova.")).toBeVisible({ timeout: 30_000 });
+    await codeInput.focus();
     await pc.keyboard.type(quizCode.toLowerCase());
     await expect(pc.getByText(/^Ciao /)).toBeVisible({ timeout: 30_000 });
 
