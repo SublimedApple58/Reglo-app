@@ -58,7 +58,8 @@ Quiz ministeriali per la teoria della patente. Pool globale di domande condiviso
 - Cap 1-10: 2 domande random ciascuno = 20
 - Cap 11-25: 10 capitoli random su 15, 1 domanda ciascuno = 10
 - Escludi domande delle ultime 3 sessioni EXAM/PRACTICE
-- Auto-fail se wrongCount > 3
+- Auto-fail se wrongCount > 3 (app). Nella sala quiz web niente auto-fail: `answerQuiz(..., { allowChange: true })` (REG-977)
+- Esito alla consegna (EXAM e SCHEDA_ESAME, `completeQuiz`): superato se `totalQuestions - correctCount <= 3`, cioè **le domande senza risposta contano come errori** (REG-977, 16/12/2026, web e app). `passed` è salvato sulla sessione e nessuno lo ricalcola: le sessioni chiuse prima non cambiano
 - Mobile: nessun feedback durante la sessione, risultati solo alla fine
 
 ### Practice (30 domande, no timer, no auto-fail)

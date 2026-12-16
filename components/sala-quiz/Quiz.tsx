@@ -8,15 +8,18 @@ import { Button, IconButton, IconX, Sheet, cx } from "./ui";
 import s from "./sala.module.css";
 
 // La domanda, come nell'app (reglo-mobile QuizSessionScreen):
-// - EXAM: in fila, niente correzione, 20 minuti, chiusa alla 4ª risposta sbagliata.
-// - SCHEDA_ESAME: come l'esame ma senza chiusura anticipata.
+// - EXAM e SCHEDA_ESAME (REG-977): come all'esame vero. Niente correzione,
+//   20 minuti, si va avanti e indietro (anche dalla griglia numerata), la
+//   risposta si cambia finché non si consegna; «Consegna» all'ultima domanda o
+//   a risposte complete, con conferma se ne mancano; a tempo scaduto si
+//   consegna da sé. L'esito (vuote = errori) arriva solo alla consegna. Qui
+//   l'esame si discosta dall'app, che va ancora in fila.
 // - SCHEDA: correzione subito, 2 s prima di andare avanti, griglia libera,
 //   cronometro, chiusa alla 4ª sbagliata, si riprende da dov'eri.
 // - PRACTICE / CHAPTER / REVIEW: correzione subito.
 
 const MAX_ERRORS = 3;
 const SCHEDA_COOLDOWN_MS = 2000;
-const EXAM_STEP_MS = 350;
 const AUTO_FAIL_PAUSE_MS = 1800;
 
 type Dot = null | boolean;
@@ -56,14 +59,17 @@ export function Quiz({
   });
   const [wrong, setWrong] = useState(started.wrongCount ?? 0);
   const [correct, setCorrect] = useState(started.correctCount ?? 0);
-  const [stepping, setStepping] = useState(false);
   const [cooldown, setCooldown] = useState(false);
   const [autoFailed, setAutoFailed] = useState(false);
   const [finishing, setFinishing] = useState(false);
   const [exitOpen, setExitOpen] = useState(false);
+  const [submitOpen, setSubmitOpen] = useState(false);
   const [timeLeft, setTimeLeft] = useState<number | null>(started.timeLimitSec);
   const [elapsed, setElapsed] = useState(0);
   const pending = useRef<Promise<unknown>[]>([]);
+  // All'esame le risposte partono una dopo l'altra: cambiando idea in fretta
+  // l'ultima scelta arriva per ultima e vince.
+  const chain = useRef<Promise<unknown>>(Promise.resolve());
   const done = useRef(false);
 
   const q = questions[index];
@@ -104,11 +110,27 @@ export function Quiz({
   }, [isScheda]);
 
   const respond = (value: boolean) => {
-    if (!q || answer !== null || stepping || autoFailed || finishing) return;
+    if (!q || autoFailed || finishing) return;
+    if (examLike) {
+      if (answer === value) return;
+      setChosen((c) => c.map((x, i) => (i === index ? value : x)));
+      setDots((d) => d.map((x, i) => (i === index ? true : x)));
+      const questionId = q.id;
+      const req = chain.current.then(() => salaApi.answer(started.sessionId, questionId, value));
+      chain.current = req.catch(() => null);
+      pending.current.push(
+        req.catch((e) => {
+          onError(e);
+          throw e;
+        }),
+      );
+      return;
+    }
+    if (answer !== null) return;
     const isCorrect = value === q.correctAnswer;
     const newWrong = wrong + (isCorrect ? 0 : 1);
     setChosen((c) => c.map((x, i) => (i === index ? value : x)));
-    setDots((d) => d.map((x, i) => (i === index ? (kind === "SCHEDA_ESAME" || kind === "EXAM" ? true : isCorrect) : x)));
+    setDots((d) => d.map((x, i) => (i === index ? isCorrect : x)));
     setWrong(newWrong);
     if (isCorrect) setCorrect((c) => c + 1);
 
@@ -118,20 +140,13 @@ export function Quiz({
     });
     pending.current.push(req);
 
-    if ((kind === "EXAM" || isScheda) && newWrong > MAX_ERRORS) {
+    if (isScheda && newWrong > MAX_ERRORS) {
       setAutoFailed(true);
       setTimeout(() => void finish(true), AUTO_FAIL_PAUSE_MS);
       return;
     }
 
-    if (examLike) {
-      setStepping(true);
-      setTimeout(() => {
-        setStepping(false);
-        if (index >= total - 1) void finish();
-        else setIndex(index + 1);
-      }, EXAM_STEP_MS);
-    } else if (isScheda) {
+    if (isScheda) {
       setCooldown(true);
       setTimeout(() => setCooldown(false), SCHEDA_COOLDOWN_MS);
     }
@@ -152,17 +167,35 @@ export function Quiz({
   };
 
   const goTo = (i: number) => {
-    if (!isScheda || cooldown || autoFailed || finishing) return;
+    if (!(isScheda || examLike) || cooldown || autoFailed || finishing) return;
+    if (i < 0 || i >= total) return;
     setIndex(i);
   };
 
   const lastStep = isScheda ? dots.every((d) => d !== null) : index >= total - 1;
 
-  // Tastiera: V / F (o frecce), Invio per andare avanti.
+  // Esame: «Consegna» all'ultima domanda o quando hai risposto a tutte.
+  const missing = examLike ? chosen.flatMap((c, i) => (c === null ? [i] : [])) : [];
+  const canSubmit = examLike && (index >= total - 1 || missing.length === 0);
+  const submit = () => {
+    if (finishing) return;
+    if (missing.length > 0) setSubmitOpen(true);
+    else void finish();
+  };
+
+  // Tastiera: V / F (o frecce), Invio per andare avanti. All'esame le frecce
+  // spostano fra le domande.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (exitOpen) return;
+      if (exitOpen || submitOpen) return;
       const k = e.key.toLowerCase();
+      if (examLike) {
+        if (k === "v") respond(true);
+        else if (k === "f") respond(false);
+        else if (e.key === "ArrowLeft") goTo(index - 1);
+        else if (e.key === "ArrowRight" || e.key === "Enter") goTo(index + 1);
+        return;
+      }
       if (k === "v" || e.key === "ArrowLeft") respond(true);
       else if (k === "f" || e.key === "ArrowRight") respond(false);
       else if (e.key === "Enter" && showFeedback) next();
@@ -206,33 +239,34 @@ export function Quiz({
         {timer}
       </header>
 
-      {examLike ? (
-        <div className={s.segbar} aria-hidden>
-          {questions.map((_, i) => (
-            <i key={i} className={cx(dots[i] !== null && s.done, i === index && s.cur)} />
-          ))}
-        </div>
-      ) : (
-        <div className={s.dots}>
-          {questions.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              tabIndex={isScheda ? 0 : -1}
-              aria-label={`Domanda ${i + 1}`}
-              className={cx(
-                s.dot,
-                s.num,
-                i === index ? s.cur : dots[i] === true ? s.ok : dots[i] === false ? s.ko : null,
-              )}
-              style={{ cursor: isScheda ? "pointer" : "default" }}
-              onClick={() => goTo(i)}
-            >
-              {i + 1}
-            </button>
-          ))}
-        </div>
-      )}
+      <div className={cx(s.dots, examLike && s.examDots)} data-testid="sala-grid">
+        {questions.map((_, i) => (
+          <button
+            key={i}
+            type="button"
+            tabIndex={isScheda || examLike ? 0 : -1}
+            aria-label={`Domanda ${i + 1}${examLike && chosen[i] !== null ? ", con risposta" : ""}`}
+            aria-current={i === index ? "step" : undefined}
+            className={cx(
+              s.dot,
+              s.num,
+              examLike
+                ? cx(s.examDot, chosen[i] !== null && s.answered, i === index && s.cur)
+                : i === index
+                  ? s.cur
+                  : dots[i] === true
+                    ? s.ok
+                    : dots[i] === false
+                      ? s.ko
+                      : null,
+            )}
+            style={{ cursor: isScheda || examLike ? "pointer" : "default" }}
+            onClick={() => goTo(i)}
+          >
+            {i + 1}
+          </button>
+        ))}
+      </div>
 
       <div className={s.qstage}>
       <main key={index} className={cx(s.qwrap, !q.imageUrl && s.noImage, s.fade)} data-testid="sala-question">
@@ -263,7 +297,7 @@ export function Quiz({
                   key={String(v)}
                   type="button"
                   className={cx(s.ans, state)}
-                  disabled={answer !== null || autoFailed || finishing}
+                  disabled={(!examLike && answer !== null) || autoFailed || finishing}
                   onClick={() => respond(v)}
                   data-testid={v ? "sala-answer-true" : "sala-answer-false"}
                 >
@@ -289,16 +323,50 @@ export function Quiz({
               <div className={s.hintTitle} style={{ color: "var(--danger)" }}>
                 Più di {MAX_ERRORS} errori
               </div>
-              <p>{kind === "EXAM" ? "All'esame la prova finirebbe qui." : "La scheda finisce qui."} Vediamo insieme le risposte.</p>
+              <p>La scheda finisce qui. Vediamo insieme le risposte.</p>
             </div>
           ) : null}
         </div>
       </main>
       </div>
 
-      {/* Il piede c'è sempre (tranne all'esame, che va avanti da solo): così la
-          domanda non cambia altezza quando compare «Avanti». */}
-      {!examLike ? (
+      {/* Il piede c'è sempre: così la domanda non cambia altezza quando
+          compare «Avanti». */}
+      {examLike ? (
+        <div className={s.bottombar}>
+          <Button
+            variant="secondary"
+            className={s.navBtn}
+            disabled={index === 0 || finishing}
+            onClick={() => goTo(index - 1)}
+            testId="sala-prev"
+          >
+            Indietro
+          </Button>
+          {index < total - 1 ? (
+            <Button
+              variant={canSubmit ? "secondary" : "primary"}
+              className={s.navBtn}
+              disabled={finishing}
+              onClick={() => goTo(index + 1)}
+              testId="sala-next"
+            >
+              Avanti
+            </Button>
+          ) : null}
+          {canSubmit ? (
+            <Button
+              variant="brand"
+              className={cx(s.navBtn, s.fade)}
+              busy={finishing}
+              onClick={submit}
+              testId="sala-submit"
+            >
+              Consegna
+            </Button>
+          ) : null}
+        </div>
+      ) : (
         <div className={cx(s.bottombar, !(showFeedback && !autoFailed) && s.bottombarIdle)}>
           {showFeedback && !autoFailed ? (
             <Button
@@ -313,7 +381,48 @@ export function Quiz({
             </Button>
           ) : null}
         </div>
-      ) : null}
+      )}
+
+      <Sheet open={submitOpen} label="Consegna" onClose={() => setSubmitOpen(false)}>
+        <h2 className={s.title}>
+          {missing.length === 1 ? "Manca 1 risposta" : `Mancano ${missing.length} risposte`}
+        </h2>
+        <p className={s.callout} style={{ marginTop: 8 }}>
+          Le domande senza risposta contano come errori. Tocca un numero per tornarci.
+        </p>
+        <div className={s.missingList}>
+          {missing.map((i) => (
+            <button
+              key={i}
+              type="button"
+              className={cx(s.dot, s.num, s.examDot)}
+              aria-label={`Torna alla domanda ${i + 1}`}
+              onClick={() => {
+                setSubmitOpen(false);
+                goTo(i);
+              }}
+            >
+              {i + 1}
+            </button>
+          ))}
+        </div>
+        <div style={{ display: "flex", gap: 12, marginTop: 32 }}>
+          <Button variant="secondary" block onClick={() => setSubmitOpen(false)}>
+            Torna alle domande
+          </Button>
+          <Button
+            block
+            busy={finishing}
+            onClick={() => {
+              setSubmitOpen(false);
+              void finish();
+            }}
+            testId="sala-submit-confirm"
+          >
+            Consegna
+          </Button>
+        </div>
+      </Sheet>
 
       <Sheet open={exitOpen} label="Esci dal quiz" onClose={() => setExitOpen(false)}>
         <h2 className={s.title}>Vuoi uscire dal quiz?</h2>

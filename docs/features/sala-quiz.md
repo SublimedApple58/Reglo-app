@@ -28,10 +28,11 @@ Piano e decisioni: `plans/quiz/001-quiz-web-sala.md`.
 
 **Icone degli argomenti**: le stesse dell'app (`quizChapterIconSrc`, `lib/autoscuole/quiz-chapter-icons.ts`), ovunque compare un argomento: elenchi della home, titolo delle schede di un argomento, testata della domanda, «Per argomento» del risultato.
 
-I quiz funzionano esattamente come nell'app, perché usano lo stesso servizio `lib/autoscuole/quiz-service.ts`:
+I quiz usano lo stesso servizio dell'app, `lib/autoscuole/quiz-service.ts`. Funzionano come nell'app, tranne l'esame:
 
-- **EXAM**: in fila, senza correzione, 20 minuti, si chiude alla 4ª risposta sbagliata.
-- **SCHEDA_ESAME**: come l'esame, senza chiusura anticipata.
+- **EXAM e SCHEDA_ESAME** (REG-977, 16/12/2026): come all'esame vero. Senza correzione, 20 minuti. Si va avanti e indietro («Indietro»/«Avanti», frecce ←/→, Invio = Avanti) e dalla griglia numerata. La risposta (V/F) si cambia finché non si consegna. «Consegna» compare all'ultima domanda o quando hai risposto a tutte. Se mancano risposte, un foglio le elenca («Mancano N risposte», i numeri riportano alla domanda). A tempo scaduto si consegna da sé. Nessuna chiusura alla 4ª sbagliata: l'esito arriva alla consegna, e le domande senza risposta contano come errori (anche nell'app). Griglia come le date del calendario Airbnb: con risposta = pieno `--ink` col numero bianco, senza = bianco col bordo tenue, corrente = bordo da 2px (con risposta: anello esterno distanziato).
+  - Backend: la rotta `sessioni/:id/risposta` passa `allowChange` ad `answerQuiz`. All'esame la risposta già data si **sovrascrive**: una riga `QuizAnswer` per domanda, giuste/sbagliate e `QuizStudentQuestionStat.timesCorrect` spostati per differenza, `timesAnswered` non ricontato. L'app non passa l'opzione e resta in fila con la chiusura alla 4ª.
+  - Le risposte partono una dopo l'altra (catena di promesse in `Quiz.tsx`), così l'ultima scelta vince; la consegna aspetta quelle in volo.
 - **SCHEDA**: correzione subito, 2 secondi prima di andare avanti, griglia libera, cronometro, si chiude alla 4ª sbagliata, si riprende da dov'eri (solo con il profilo).
 - **PRACTICE / CHAPTER / REVIEW**: correzione subito.
 

@@ -146,7 +146,13 @@ export async function POST(request: Request, { params }: Ctx) {
       case path[0] === "schede-esame" && path[2] === "avvia" && path.length === 3:
         return ok(await startExamScheda(actor, { schedaId: path[1] }));
       case path[0] === "sessioni" && path[2] === "risposta" && path.length === 3:
-        return ok(await answerQuiz(actor, { ...(await body(request)), sessionId: path[1] }));
+        return ok(
+          await answerQuiz(
+            actor,
+            { ...(await body(request)), sessionId: path[1] },
+            { allowChange: true },
+          ),
+        );
       case path[0] === "sessioni" && path[2] === "chiudi" && path.length === 3:
         return ok(await completeQuiz(actor, { sessionId: path[1] }));
       case path[0] === "sessioni" && path[2] === "abbandona" && path.length === 3:

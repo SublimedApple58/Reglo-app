@@ -343,6 +343,14 @@ export const submitQuizAnswerSchema = z.object({
 export async function answerQuiz(
   actor: QuizActor,
   input: z.infer<typeof submitQuizAnswerSchema>,
+  /**
+   * `allowChange` (solo sala quiz web, REG-977): all'esame (EXAM e
+   * SCHEDA_ESAME) la risposta a una domanda già data si sovrascrive, come
+   * all'esame vero finché non si consegna. Niente chiusura alla 4ª
+   * sbagliata: l'esito arriva alla consegna. L'app non lo passa e resta
+   * com'era.
+   */
+  opts: { allowChange?: boolean } = {},
 ) {
   const payload = submitQuizAnswerSchema.parse(input);
 
@@ -366,53 +374,94 @@ export async function answerQuiz(
   if (!question) throw new Error("Domanda non trovata.");
 
   const isCorrect = payload.answer === question.correctAnswer;
+  const changeable =
+    opts.allowChange === true && (session.mode === "EXAM" || session.mode === "SCHEDA_ESAME");
 
-  await prisma.quizAnswer.create({
-    data: {
-      sessionId: payload.sessionId,
-      questionId: payload.questionId,
-      studentAnswer: payload.answer,
-      isCorrect,
-    },
-  });
+  const previous = changeable
+    ? await prisma.quizAnswer.findFirst({
+        where: { sessionId: payload.sessionId, questionId: payload.questionId },
+        orderBy: { answeredAt: "desc" },
+      })
+    : null;
 
-  const updatedSession = await prisma.quizSession.update({
-    where: { id: payload.sessionId },
-    data: {
-      correctCount: { increment: isCorrect ? 1 : 0 },
-      wrongCount: { increment: isCorrect ? 0 : 1 },
-    },
-  });
+  let updatedSession = session;
+  if (previous) {
+    // Risposta cambiata (o ridata uguale): una riga sola per domanda, i
+    // conti si spostano solo se cambia l'esito.
+    const delta = previous.isCorrect === isCorrect ? 0 : isCorrect ? 1 : -1;
+    await prisma.quizAnswer.update({
+      where: { id: previous.id },
+      data: { studentAnswer: payload.answer, isCorrect, answeredAt: new Date() },
+    });
+    if (delta !== 0) {
+      updatedSession = await prisma.quizSession.update({
+        where: { id: payload.sessionId },
+        data: {
+          correctCount: { increment: delta },
+          wrongCount: { increment: -delta },
+        },
+      });
+      if (actor.studentId) {
+        // La domanda è già contata fra quelle risposte: cambia solo l'esito.
+        await prisma.quizStudentQuestionStat.updateMany({
+          where: {
+            companyId: actor.companyId,
+            studentId: actor.studentId,
+            questionId: payload.questionId,
+            ...(delta < 0 ? { timesCorrect: { gt: 0 } } : {}),
+          },
+          data: { timesCorrect: { increment: delta }, lastAnsweredAt: new Date() },
+        });
+      }
+    }
+  } else {
+    await prisma.quizAnswer.create({
+      data: {
+        sessionId: payload.sessionId,
+        questionId: payload.questionId,
+        studentAnswer: payload.answer,
+        isCorrect,
+      },
+    });
 
-  if (actor.studentId) {
-    await prisma.quizStudentQuestionStat.upsert({
-      where: {
-        companyId_studentId_questionId: {
+    updatedSession = await prisma.quizSession.update({
+      where: { id: payload.sessionId },
+      data: {
+        correctCount: { increment: isCorrect ? 1 : 0 },
+        wrongCount: { increment: isCorrect ? 0 : 1 },
+      },
+    });
+
+    if (actor.studentId) {
+      await prisma.quizStudentQuestionStat.upsert({
+        where: {
+          companyId_studentId_questionId: {
+            companyId: actor.companyId,
+            studentId: actor.studentId,
+            questionId: payload.questionId,
+          },
+        },
+        create: {
           companyId: actor.companyId,
           studentId: actor.studentId,
           questionId: payload.questionId,
+          timesAnswered: 1,
+          timesCorrect: isCorrect ? 1 : 0,
+          lastAnsweredAt: new Date(),
         },
-      },
-      create: {
-        companyId: actor.companyId,
-        studentId: actor.studentId,
-        questionId: payload.questionId,
-        timesAnswered: 1,
-        timesCorrect: isCorrect ? 1 : 0,
-        lastAnsweredAt: new Date(),
-      },
-      update: {
-        timesAnswered: { increment: 1 },
-        timesCorrect: { increment: isCorrect ? 1 : 0 },
-        lastAnsweredAt: new Date(),
-      },
-    });
+        update: {
+          timesAnswered: { increment: 1 },
+          timesCorrect: { increment: isCorrect ? 1 : 0 },
+          lastAnsweredAt: new Date(),
+        },
+      });
+    }
   }
 
   // Auto-fail exam/scheda if too many errors (NOT for SCHEDA_ESAME — continues until end)
   let sessionStatus: "in_progress" | "completed" | "auto_failed" = "in_progress";
   const shouldAutoFail =
-    (session.mode === "EXAM" && updatedSession.wrongCount > EXAM_MAX_ERRORS) ||
+    (!changeable && session.mode === "EXAM" && updatedSession.wrongCount > EXAM_MAX_ERRORS) ||
     (session.mode === "SCHEDA" && updatedSession.wrongCount > SCHEDA_MAX_ERRORS);
   if (shouldAutoFail) {
     await prisma.quizSession.update({
@@ -456,9 +505,12 @@ export async function completeQuiz(
     throw new Error("Sessione già completata.");
   }
 
+  // All'esame le domande senza risposta contano come errori (REG-977, web e
+  // app). Vale solo da qui in avanti: `passed` resta salvato sulla sessione e
+  // nessuno lo ricalcola, quindi le sessioni già chiuse non cambiano.
   const passed =
     session.mode === "EXAM" || session.mode === "SCHEDA_ESAME"
-      ? session.wrongCount <= EXAM_MAX_ERRORS
+      ? session.totalQuestions - session.correctCount <= EXAM_MAX_ERRORS
       : session.mode === "SCHEDA"
         ? session.wrongCount <= SCHEDA_MAX_ERRORS
         : null;

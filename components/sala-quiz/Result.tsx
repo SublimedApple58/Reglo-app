@@ -10,14 +10,19 @@ import s from "./sala.module.css";
 const graded = (kind: QuizKind) => kind === "EXAM" || kind === "SCHEDA_ESAME" || kind === "SCHEDA";
 
 function heading(kind: QuizKind, r: QuizResult) {
-  const errors = r.wrongCount === 1 ? "1 errore" : `${r.wrongCount} errori`;
+  // All'esame le domande senza risposta contano come errori (REG-977): si
+  // dicono a parte, così l'esito torna con i numeri.
+  const skipped = kind === "EXAM" || kind === "SCHEDA_ESAME" ? r.skippedCount : 0;
+  const errors =
+    (r.wrongCount === 1 ? "1 errore" : `${r.wrongCount} errori`) +
+    (skipped > 0 ? ` e ${skipped} senza risposta` : "");
   if (graded(kind) && r.passed !== null) {
     const what = kind === "SCHEDA" ? "Scheda" : kind === "SCHEDA_ESAME" ? "Scheda d'esame" : "Simulazione";
     if (r.passed) {
       return {
         title: `${what} superata`,
         text:
-          r.wrongCount === 0
+          r.wrongCount === 0 && skipped === 0
             ? "Nessun errore: all'esame sarebbe andata benissimo."
             : `${errors[0].toUpperCase()}${errors.slice(1)} su ${r.totalQuestions}: all'esame sarebbe andata bene.`,
         icon: "/images/sala-quiz/trofeo.png",
