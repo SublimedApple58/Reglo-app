@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { hintParagraphs, salaApi, type QuizResult } from "./api";
 import { minutesText, truthLabel } from "./format";
 import type { QuizKind } from "./SalaQuizApp";
-import { Bone, Button, ProgressBar, cascade, cx } from "./ui";
+import { Bone, Button, ChapterIcon, ProgressBar, cascade, cx } from "./ui";
 import s from "./sala.module.css";
 
 const graded = (kind: QuizKind) => kind === "EXAM" || kind === "SCHEDA_ESAME" || kind === "SCHEDA";
@@ -87,7 +87,7 @@ export function Result({
 
   if (!r) {
     return (
-      <main className={s.page} style={{ paddingTop: 48, paddingBottom: 140 }}>
+      <main className={s.screen} style={{ paddingTop: 48, paddingBottom: 48 }}>
         <Bone h={200} r={24} />
         <div className={s.resCols}>
           <div>
@@ -110,7 +110,7 @@ export function Result({
 
   return (
     <>
-      <main className={s.page} style={{ paddingTop: 48, paddingBottom: 140 }} data-testid="sala-result">
+      <main className={s.screen} style={{ paddingTop: 48, paddingBottom: 48 }} data-testid="sala-result">
         <section className={cx(s.hero, s.resHero, s.enter)} style={cascade(0)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={h.icon} alt="" />
@@ -191,6 +191,7 @@ export function Result({
             <div style={{ marginTop: 4 }}>
               {r.chaptersBreakdown.map((c) => (
                 <div key={c.chapterNumber} className={s.chap}>
+                  <ChapterIcon n={c.chapterNumber} size={28} />
                   <span className={s.chapD}>{c.description}</span>
                   <ProgressBar value={c.total ? (c.correct / c.total) * 100 : 0} />
                   <span className={cx(s.chapV, s.num)}>

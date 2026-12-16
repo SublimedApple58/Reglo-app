@@ -24,6 +24,10 @@ Piano e decisioni: `plans/quiz/001-quiz-web-sala.md`.
 | Inattività (pagina) | Fuori dai quiz, dopo 3 minuti senza tocchi compare «Sei ancora qui?» con 30 secondi, poi si esce. Durante un quiz non si interrompe niente. Se la sessione scade lo stesso, la pagina manda `x-sala-allievo: 1` e il server risponde `NOT_LINKED` invece di passare in silenzio all'anonimo. |
 | Postazione | Cookie httpOnly di 1 anno, rinnovato a ogni uso. Il codice di collegamento dura 15 minuti e si usa una volta sola. Ne vale uno alla volta per autoscuola. Max 10 tentativi ogni 15 minuti per IP. Il titolare la scollega dalle impostazioni, e chi era collegato lì esce subito. |
 
+**Una sola altezza** (Tiziano, 16/12/2026): la pagina non scorre mai. `.root` è alto `100dvh`; testate (`.top`, `.qbar`), avanzamento e piede (`.bottombar`) sono fermi. Nella domanda (`.qstage`, container `size`) immagine, testo e risposte si misurano sull'altezza che resta; una spiegazione lunga scorre solo nel suo riquadro. Gli elenchi più lunghi dello schermo scorrono solo nella zona `.screen` sotto la testata. Sotto 860 px (telefono) la domanda va in colonna e scorre la sua zona.
+
+**Icone degli argomenti**: le stesse dell'app (`quizChapterIconSrc`, `lib/autoscuole/quiz-chapter-icons.ts`), ovunque compare un argomento: elenchi della home, titolo delle schede di un argomento, testata della domanda, «Per argomento» del risultato.
+
 I quiz funzionano esattamente come nell'app, perché usano lo stesso servizio `lib/autoscuole/quiz-service.ts`:
 
 - **EXAM**: in fila, senza correzione, 20 minuti, si chiude alla 4ª risposta sbagliata.

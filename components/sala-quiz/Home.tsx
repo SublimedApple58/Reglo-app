@@ -7,6 +7,7 @@ import {
   type SalaStudent,
   type StudentStats,
 } from "./api";
+import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
 import { examSentence } from "./format";
 import { Bone, Button, ProgressBar, Row, RowCard, cascade, cx } from "./ui";
 import s from "./sala.module.css";
@@ -76,7 +77,7 @@ export function Home({
   const loading = topics === null || (linked && stats === null);
 
   return (
-    <main className={s.page} style={{ paddingTop: 48, paddingBottom: 72 }}>
+    <main className={s.screen} style={{ paddingTop: 48, paddingBottom: 72 }}>
       {linked ? (
         <LinkedHome student={student!} topics={topics} stats={stats} loading={loading} actions={actions} busyKey={busyKey} />
       ) : (
@@ -112,6 +113,7 @@ function TopicRows({
         <Row
           key={t.id}
           n={t.chapterNumber}
+          icon={quizChapterIconSrc(t.chapterNumber)}
           text={t.description}
           value={
             withProgress && t.completedSchede > 0
@@ -330,6 +332,7 @@ function LinkedHome({
               <Row
                 key={w.id}
                 n={w.chapterNumber}
+                icon={quizChapterIconSrc(w.chapterNumber)}
                 text={w.description}
                 value={`${w.correctRate}% giuste`}
                 onClick={() => actions.openChapter(w.id)}

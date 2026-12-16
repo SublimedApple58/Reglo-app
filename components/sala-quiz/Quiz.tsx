@@ -25,6 +25,7 @@ export function Quiz({
   kind,
   started,
   title,
+  icon,
   onExit,
   onDone,
   onError,
@@ -32,6 +33,8 @@ export function Quiz({
   kind: QuizKind;
   started: StartedQuiz;
   title: string;
+  /** Icona dell'argomento accanto al titolo (schede e domande di un argomento). */
+  icon?: string | null;
   onExit: () => void;
   onDone: (sessionId: string) => void;
   onError: (e: unknown) => void;
@@ -62,7 +65,6 @@ export function Quiz({
   const [elapsed, setElapsed] = useState(0);
   const pending = useRef<Promise<unknown>[]>([]);
   const done = useRef(false);
-  const scrollTop = () => window.scrollTo({ top: 0 });
 
   const q = questions[index];
   const answer = chosen[index];
@@ -127,10 +129,7 @@ export function Quiz({
       setTimeout(() => {
         setStepping(false);
         if (index >= total - 1) void finish();
-        else {
-          setIndex(index + 1);
-          scrollTop();
-        }
+        else setIndex(index + 1);
       }, EXAM_STEP_MS);
     } else if (isScheda) {
       setCooldown(true);
@@ -150,13 +149,11 @@ export function Quiz({
       if (index >= total - 1) return void finish();
       setIndex(index + 1);
     }
-    scrollTop();
   };
 
   const goTo = (i: number) => {
     if (!isScheda || cooldown || autoFailed || finishing) return;
     setIndex(i);
-    scrollTop();
   };
 
   const lastStep = isScheda ? dots.every((d) => d !== null) : index >= total - 1;
@@ -201,7 +198,11 @@ export function Quiz({
         <IconButton label="Esci dal quiz" onClick={() => setExitOpen(true)}>
           <IconX />
         </IconButton>
-        <div className={s.qbarCenter}>{title}</div>
+        <div className={s.qbarCenter}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {icon ? <img src={icon} alt="" /> : null}
+          <span>{title}</span>
+        </div>
         {timer}
       </header>
 
@@ -233,6 +234,7 @@ export function Quiz({
         </div>
       )}
 
+      <div className={s.qstage}>
       <main key={index} className={cx(s.qwrap, !q.imageUrl && s.noImage, s.fade)} data-testid="sala-question">
         {q.imageUrl ? (
           <div className={s.qimg}>
@@ -240,7 +242,7 @@ export function Quiz({
             <img src={q.imageUrl} alt="Figura della domanda" />
           </div>
         ) : null}
-        <div>
+        <div className={s.qbody}>
           <div className={cx(s.qnum, s.num)}>
             Domanda {index + 1} di {total}
           </div>
@@ -292,18 +294,24 @@ export function Quiz({
           ) : null}
         </div>
       </main>
+      </div>
 
-      {showFeedback && !autoFailed ? (
-        <div className={cx(s.bottombar, s.fade)}>
-          <Button
-            variant={lastStep ? "brand" : "primary"}
-            disabled={cooldown}
-            busy={finishing}
-            onClick={next}
-            testId="sala-next"
-          >
-            {lastStep ? "Vedi il risultato" : "Avanti"}
-          </Button>
+      {/* Il piede c'è sempre (tranne all'esame, che va avanti da solo): così la
+          domanda non cambia altezza quando compare «Avanti». */}
+      {!examLike ? (
+        <div className={cx(s.bottombar, !(showFeedback && !autoFailed) && s.bottombarIdle)}>
+          {showFeedback && !autoFailed ? (
+            <Button
+              className={s.fade}
+              variant={lastStep ? "brand" : "primary"}
+              disabled={cooldown}
+              busy={finishing}
+              onClick={next}
+              testId="sala-next"
+            >
+              {lastStep ? "Vedi il risultato" : "Avanti"}
+            </Button>
+          ) : null}
         </div>
       ) : null}
 

@@ -54,7 +54,11 @@ Dopo la prova di Tiziano su staging (16/12/2026). Il mobile non si tocca: le mod
   - Fase 4 sul dev: e2e `sala-quiz.auth.spec.ts` verde (codice quiz minuscolo, codice sbagliato, scheda in corso che resta «Da finire» dopo la rigenerazione); typecheck e lint ok. Catture in `/tmp/hiro-anteprime/reg-975/sala-10a…13`. Dati di prova del dev tolti, server spenti.
   - Sezione «Indirizzo» rifatta (indirizzo senza «https://», «Copia» e «Apri», due righe con icona), su richiesta di Tiziano.
   - Staging (16/12/2026): push `727a53cc`, migrazioni `20261216020000` e `20261216030000` applicate con `pnpm migrate:staging`, deploy Ready, e2e verde su staging.reglo.it. Allieva di prova «Giulia Marchetti» (Autoscuola Reglo, posto quiz) lasciata per Tiziano; dati della prova tolti.
-- **In corso**: niente. Si aspetta la prova di Tiziano su staging.
+  - Correzioni dopo la prova di Tiziano (16/12/2026, sera):
+    - Niente scroll della pagina in tutta la sala quiz: l'app sta in `100dvh`, testate e piedi fermi. La domanda si adatta all'altezza (immagine, testo e risposte misurati sul contenitore, `cqh`); una spiegazione lunga scorre solo nel suo riquadro. Nella domanda il piede c'è sempre (tranne all'esame), così «Avanti» non sposta niente. Elenchi più lunghi dello schermo (argomenti in home, 60 schede, correzioni del risultato) scorrono solo nella zona sotto la testata; nell'elenco schede titolo e comandi restano fermi.
+    - Icone degli argomenti dell'app (già sul web in `public/images/3d/chapters/`, identiche byte per byte) in home, «Da migliorare», titolo delle schede di un argomento, testata della domanda e «Per argomento» del risultato.
+    - Verifica Playwright a 1440×900, 1366×768, 1280×720 e con spiegazione lunga: altezza della pagina = altezza della finestra in tutte le schermate.
+- **In corso**: niente. Si aspetta la nuova prova di Tiziano su staging.
 - **Prossimo passo**: dopo l'ok di Tiziano, rilascio prod (solo su richiesta): merge su `main`, `pnpm migrate:prod`. Modifica mobile (codice quiz nel profilo) a parte.
 - **Decisioni** (16/12/2026):
   - «Demo Aula» su staging resta com'è (Hiro): niente schede per il capitolo 999.
@@ -63,4 +67,5 @@ Dopo la prova di Tiziano su staging (16/12/2026). Il mobile non si tocca: le mod
   - Tiziano: rigenerando, la scheda **in corso si lascia finire**; il nuovo giro vale dalla scheda dopo.
   - Hiro: i giri per allievo **non devono cambiare cosa vede oggi l'app mobile**; se lo cambiano, va detto prima.
   - Prima di staging: catture HIRO_SHOT ritagliate ed elenco esatto delle modifiche mobile.
+  - Tiziano: niente scroll della pagina in nessuna schermata della sala quiz. Dove un elenco non può stare (25 argomenti, 60 schede) scorre solo la zona del contenuto, sotto la testata ferma.
 - **File toccati**: questo piano; schema e due migrazioni; `lib/autoscuole/quiz-service.ts`, `quiz-schede-generator.ts`; `lib/sala-quiz/*`; `lib/actions/sala-quiz.actions.ts`; `lib/auth/rate-limit.ts`; `app/api/sala-quiz/[...path]/route.ts`, `app/api/mobile/me/route.ts`; `components/sala-quiz/*`; `StudentSalaQuizSection.tsx`, `StudentQuizPanel.tsx`, `SalaQuizSettingsPane.tsx`, `AutoscuoleStudentsPage.tsx`; `scripts/quiz-schede-seed.ts`; docs `sala-quiz.md`, `quiz-theory.md`; e2e.

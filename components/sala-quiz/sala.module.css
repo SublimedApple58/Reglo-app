@@ -27,7 +27,13 @@
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --gutter: 48px;
 
-  min-height: 100dvh;
+  /* Niente scroll della pagina (Tiziano, 16/12): l'app sta in una sola
+     altezza. Testate e piedi restano fermi; scorre solo, se serve, la zona
+     del contenuto (.screen) o il riquadro della spiegazione. */
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-geist-sans), "Figtree", system-ui, sans-serif;
@@ -48,9 +54,9 @@
 /* ── Testata ─────────────────────────────────────────────────────────────── */
 
 .top {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 20;
+  flex: none;
   height: 80px;
   display: flex;
   align-items: center;
@@ -287,6 +293,23 @@
   padding: 0 var(--gutter);
 }
 
+/* Zona del contenuto sotto la testata: prende l'altezza che resta e, se il
+   contenuto è più lungo (elenco argomenti, 60 schede, correzioni), scorre
+   solo lei. La barra di scorrimento sta al bordo della finestra. */
+.screen {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline: max(var(--gutter), calc((100% - 1104px) / 2));
+}
+.screenHead {
+  flex: none;
+  width: 100%;
+  padding-inline: max(var(--gutter), calc((100% - 1104px) / 2));
+}
+
 /* ── Card ────────────────────────────────────────────────────────────────── */
 
 .hero {
@@ -442,6 +465,10 @@
 }
 .row:active {
   opacity: 0.55;
+}
+.chapIcon {
+  flex: none;
+  object-fit: contain;
 }
 .rowN {
   width: 32px;
@@ -629,9 +656,9 @@
 /* ── Domanda ─────────────────────────────────────────────────────────────── */
 
 .qbar {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 20;
+  flex: none;
   height: 80px;
   display: flex;
   align-items: center;
@@ -642,12 +669,26 @@
 }
 .qbarCenter {
   flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   text-align: center;
   font-weight: 600;
   font-size: 18px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.qbarCenter > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.qbarCenter > img {
+  width: 28px;
+  height: 28px;
+  flex: none;
 }
 .timer {
   font-weight: 600;
@@ -668,6 +709,8 @@
 }
 
 .segbar {
+  flex: none;
+  width: 100%;
   display: flex;
   gap: 4px;
   max-width: 1104px;
@@ -690,6 +733,8 @@
 }
 
 .dots {
+  flex: none;
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
@@ -731,22 +776,32 @@
   font-weight: 600;
 }
 
+.qstage {
+  /* La domanda si adatta all'altezza che resta fra avanzamento e piede:
+     immagine, testo e risposte si misurano su questo contenitore (cqh). */
+  --pb: clamp(16px, 4cqh, 44px);
+  flex: 1 1 auto;
+  min-height: 0;
+  container-type: size;
+}
 .qwrap {
+  height: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 48px var(--gutter) 140px;
+  padding: var(--pb) var(--gutter);
   display: grid;
-  grid-template-columns: 400px 1fr;
-  gap: 64px;
-  align-items: start;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: clamp(32px, 4.5cqw, 64px);
 }
 .qwrap.noImage {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   max-width: 920px;
 }
 .qimg {
-  width: 400px;
-  height: 400px;
+  --side: min(400px, calc(100cqh - 2 * var(--pb)), 34cqw);
+  width: var(--side);
+  height: var(--side);
   border-radius: 20px;
   background: #fff;
   box-shadow: inset 0 0 0 1px var(--line);
@@ -755,30 +810,38 @@
   overflow: hidden;
 }
 .qimg img {
-  width: 300px;
-  height: 300px;
+  width: 75%;
+  height: 75%;
   object-fit: contain;
 }
+.qbody {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
 .qnum {
+  flex: none;
   font-size: 16px;
   color: var(--ink2);
-  margin-bottom: 16px;
+  margin-bottom: clamp(8px, 2cqh, 16px);
 }
 .qtext {
-  font-size: 34px;
-  line-height: 46px;
+  flex: none;
+  font-size: clamp(22px, 5cqh, 34px);
+  line-height: 1.35;
   letter-spacing: -0.6px;
   font-weight: 400;
   margin: 0;
 }
 .answers {
+  flex: none;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
-  margin-top: 48px;
+  margin-top: clamp(16px, 5cqh, 48px);
 }
 .ans {
-  height: 104px;
+  height: clamp(60px, 14cqh, 104px);
   border-radius: 16px;
   box-shadow: inset 0 0 0 1px var(--line-strong);
   display: flex;
@@ -833,6 +896,17 @@
   font-size: 17px;
   line-height: 25px;
 }
+/* Nella domanda la spiegazione prende lo spazio che resta: se è lunga scorre
+   solo il riquadro, mai la pagina. */
+.qbody .hint {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-top: clamp(12px, 3cqh, 24px);
+  font-size: clamp(15px, 2.6cqh, 17px);
+  line-height: 1.5;
+}
 .hint p {
   margin: 0;
 }
@@ -845,11 +919,10 @@
 }
 
 .bottombar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  position: relative;
   z-index: 20;
+  flex: none;
+  width: 100%;
   height: 96px;
   background: #fff;
   border-top: 1px solid var(--line);
@@ -858,6 +931,9 @@
   justify-content: flex-end;
   gap: 16px;
   padding: 0 var(--gutter);
+}
+.bottombarIdle {
+  border-top-color: transparent;
 }
 .bottombarLeft {
   margin-right: auto;
@@ -925,8 +1001,8 @@
 }
 .chap {
   display: grid;
-  grid-template-columns: 1fr 140px 56px;
-  gap: 20px;
+  grid-template-columns: 28px minmax(0, 1fr) 140px 56px;
+  gap: 16px;
   align-items: center;
   height: 64px;
   border-bottom: 1px solid var(--line);
@@ -997,15 +1073,19 @@
 /* ── Momenti a tutta pagina ──────────────────────────────────────────────── */
 
 .moment {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 96px var(--gutter) 64px;
+  padding: 32px var(--gutter) 48px;
 }
 .moment > img {
-  width: 156px;
-  height: 156px;
+  width: clamp(96px, 18vh, 156px);
+  height: clamp(96px, 18vh, 156px);
 }
 
 /* ── Skeleton ────────────────────────────────────────────────────────────── */
@@ -1030,22 +1110,6 @@
 @media (max-width: 1100px) {
   .root {
     --gutter: 32px;
-  }
-  .qwrap {
-    grid-template-columns: 320px 1fr;
-    gap: 40px;
-  }
-  .qimg {
-    width: 320px;
-    height: 320px;
-  }
-  .qimg img {
-    width: 240px;
-    height: 240px;
-  }
-  .qtext {
-    font-size: 30px;
-    line-height: 40px;
   }
   .heroProgressStats {
     padding: 0 28px;
@@ -1121,8 +1185,14 @@
   .rows {
     column-gap: 0;
   }
+  /* Telefono: la domanda in colonna non sta in un'altezza, scorre la zona. */
+  .qstage {
+    overflow-y: auto;
+  }
   .qwrap {
+    height: auto;
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
     padding-top: 24px;
     gap: 24px;
   }
@@ -1137,6 +1207,9 @@
   .qtext {
     font-size: 24px;
     line-height: 32px;
+  }
+  .qbody .hint {
+    overflow: visible;
   }
   .answers {
     margin-top: 28px;
@@ -1182,7 +1255,7 @@
     font-size: 17px;
   }
   .moment {
-    padding-top: 56px;
+    padding-top: 32px;
   }
 }
 

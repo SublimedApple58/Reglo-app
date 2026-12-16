@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { salaApi, type SchedaSummary, type SchedeResponse } from "./api";
 import { LoadingDots } from "@/components/ui/loading-dots";
-import { Bone, Button, IconBack, IconButton, cascade, cx } from "./ui";
+import { Bone, Button, ChapterIcon, IconBack, IconButton, cascade, cx } from "./ui";
 import s from "./sala.module.css";
 
 function statusLine(x: SchedaSummary, linked: boolean) {
@@ -35,7 +35,7 @@ export function Schede({
   busyKey: string | null;
   onBack: () => void;
   onOpen: (scheda: SchedaSummary, data: SchedeResponse) => void;
-  onPracticeChapter?: (chapterId: string, title: string) => void;
+  onPracticeChapter?: (chapterId: string, title: string, chapterNumber?: number) => void;
   onError: (e: unknown) => void;
 }) {
   const [data, setData] = useState<SchedeResponse | null>(null);
@@ -57,8 +57,13 @@ export function Schede({
         ? `${sum!.totalSchede} schede, nessuna ancora fatta.`
         : `${sum!.passedCount} superate su ${sum!.totalSchede}${sum!.failedCount ? `, ${sum!.failedCount} da rifare` : ""}.`;
 
+  const chapterNumber = data?.chapter?.chapterNumber;
+
+  // Titolo e comandi restano fermi; se le schede non stanno nell'altezza,
+  // scorre solo la griglia.
   return (
-    <main className={s.page} style={{ paddingTop: 40, paddingBottom: 72 }}>
+    <>
+    <div className={s.screenHead} style={{ paddingTop: 32, paddingBottom: 20 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
         <IconButton label="Indietro" onClick={onBack}>
           <IconBack />
@@ -68,8 +73,12 @@ export function Schede({
         <div style={{ minWidth: 0 }}>
           {data ? (
             <>
-              <h1 className={cx(s.largeTitle, s.enter)} style={cascade(0)}>
-                {title}
+              <h1
+                className={cx(s.largeTitle, s.enter)}
+                style={{ ...cascade(0), display: "flex", alignItems: "center", gap: 16 }}
+              >
+                {chapterNumber ? <ChapterIcon n={chapterNumber} size={48} /> : null}
+                <span style={{ minWidth: 0 }}>{title}</span>
               </h1>
               <p className={cx(s.callout, s.enter)} style={{ ...cascade(0), marginTop: 8 }}>
                 {sub}
@@ -86,14 +95,16 @@ export function Schede({
           <Button
             variant="secondary"
             busy={busyKey === `chapter:${chapterId}`}
-            onClick={() => onPracticeChapter(chapterId, title)}
+            onClick={() => onPracticeChapter(chapterId, title, chapterNumber)}
           >
             Domande a caso
           </Button>
         ) : null}
       </div>
+    </div>
 
-      <div className={s.schedeGrid}>
+    <main className={s.screen} style={{ paddingTop: 4, paddingBottom: 48 }}>
+      <div className={s.schedeGrid} style={{ marginTop: 0 }}>
         {!data
           ? Array.from({ length: 12 }).map((_, i) => <Bone key={i} h={128} r={20} />)
           : data.schede.map((x, i) => {
@@ -117,5 +128,6 @@ export function Schede({
             })}
       </div>
     </main>
+    </>
   );
 }

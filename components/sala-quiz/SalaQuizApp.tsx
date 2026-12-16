@@ -9,6 +9,7 @@ import {
   type SalaStudent,
   type StartedQuiz,
 } from "./api";
+import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
 import { Home, type HomeActions } from "./Home";
 import { LinkSheet } from "./LinkSheet";
 import { Pairing } from "./Pairing";
@@ -30,7 +31,7 @@ export type View =
   | { name: "home" }
   | { name: "examSchede" }
   | { name: "chapter"; chapterId: string }
-  | { name: "quiz"; kind: QuizKind; started: StartedQuiz; title: string; from: View }
+  | { name: "quiz"; kind: QuizKind; started: StartedQuiz; title: string; icon?: string | null; from: View }
   | { name: "result"; sessionId: string; kind: QuizKind; title: string; from: View }
   | { name: "bye"; firstName: string; reason: "logout" | "idle" };
 
@@ -75,7 +76,6 @@ export function SalaQuizApp() {
 
   const goHome = useCallback(() => {
     setView({ name: "home" });
-    window.scrollTo({ top: 0 });
   }, []);
 
   const onError = useCallback(
@@ -118,9 +118,9 @@ export function SalaQuizApp() {
   );
 
   const openQuiz = useCallback(
-    (kind: QuizKind, started: StartedQuiz, title: string, from: View) => {
-      setView({ name: "quiz", kind, started, title, from });
-      window.scrollTo({ top: 0 });
+    (kind: QuizKind, started: StartedQuiz, title: string, from: View, chapterNumber?: number | null) => {
+      const icon = chapterNumber ? quizChapterIconSrc(chapterNumber) : null;
+      setView({ name: "quiz", kind, started, title, icon, from });
     },
     [],
   );
@@ -212,6 +212,7 @@ export function SalaQuizApp() {
           started,
           `${chapter?.description ?? started.chapterDescription ?? "Argomento"} · Scheda ${pick.schedaNumber}`,
           { name: "home" },
+          chapter?.chapterNumber,
         );
       }),
   };
@@ -236,7 +237,7 @@ export function SalaQuizApp() {
     return (
       <div className={s.root}>
         <TopBar />
-        <main className={s.page} style={{ paddingTop: 48 }}>
+        <main className={s.screen} style={{ paddingTop: 48 }}>
           <Bone w={420} h={44} r={10} />
           <Bone w={560} h={20} r={6} style={{ marginTop: 14 }} />
           <Bone h={196} r={24} style={{ marginTop: 32 }} />
@@ -299,9 +300,9 @@ export function SalaQuizApp() {
           busyKey={busyKey}
           onBack={goHome}
           onError={onError}
-          onPracticeChapter={(chapterId, title) =>
+          onPracticeChapter={(chapterId, title, chapterNumber) =>
             void run(`chapter:${chapterId}`, async () =>
-              openQuiz("CHAPTER", await salaApi.start("CHAPTER", chapterId), title, view),
+              openQuiz("CHAPTER", await salaApi.start("CHAPTER", chapterId), title, view, chapterNumber),
             )
           }
           onOpen={(x, data) =>
@@ -313,6 +314,7 @@ export function SalaQuizApp() {
                   started,
                   `${data.chapter?.description ?? started.chapterDescription ?? "Argomento"} · Scheda ${x.schedaNumber}`,
                   view,
+                  data.chapter?.chapterNumber,
                 );
               } else {
                 openQuiz("SCHEDA_ESAME", await salaApi.startExamScheda(x.id), `Scheda d'esame ${x.schedaNumber}`, view);
@@ -328,15 +330,12 @@ export function SalaQuizApp() {
           kind={view.kind}
           started={view.started}
           title={view.title}
+          icon={view.icon}
           onError={onError}
-          onExit={() => {
-            setView(view.from);
-            window.scrollTo({ top: 0 });
-          }}
-          onDone={(sessionId) => {
-            setView({ name: "result", sessionId, kind: view.kind, title: view.title, from: view.from });
-            window.scrollTo({ top: 0 });
-          }}
+          onExit={() => setView(view.from)}
+          onDone={(sessionId) =>
+            setView({ name: "result", sessionId, kind: view.kind, title: view.title, from: view.from })
+          }
         />
       ) : null}
 
@@ -348,10 +347,7 @@ export function SalaQuizApp() {
           linked={Boolean(student)}
           againLabel={againFor(view).label}
           onAgain={againFor(view).run}
-          onBack={() => {
-            setView(view.from.name === "home" ? { name: "home" } : view.from);
-            window.scrollTo({ top: 0 });
-          }}
+          onBack={() => setView(view.from.name === "home" ? { name: "home" } : view.from)}
           onLink={() => setLinkOpen(true)}
           onError={onError}
         />

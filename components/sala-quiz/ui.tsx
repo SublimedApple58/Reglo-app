@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { LoadingDots } from "@/components/ui/loading-dots";
+import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
 import s from "./sala.module.css";
 
 // Kit UI della sala quiz (REG-975): DS v2 dell'app tradotto per il PC.
@@ -314,14 +315,34 @@ export function RowCard({
   );
 }
 
+/**
+ * Icona dell'argomento, la stessa dell'app (`quizChapterIconSrc`). Senza icona
+ * (capitoli fuori dai 25 ministeriali) resta il numero.
+ */
+export function ChapterIcon({ n, size = 40 }: { n: number; size?: number }) {
+  const src = quizChapterIconSrc(n);
+  if (!src) {
+    return (
+      <span className={cx(s.rowN, s.num)} style={{ width: size }}>
+        {n}
+      </span>
+    );
+  }
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className={s.chapIcon} src={src} alt="" width={size} height={size} />;
+}
+
 export function Row({
   n,
+  icon,
   text,
   value,
   valueInk,
   onClick,
 }: {
   n?: number | string;
+  /** Icona dell'argomento al posto del numero. */
+  icon?: string | null;
   text: string;
   value?: string;
   valueInk?: boolean;
@@ -329,7 +350,12 @@ export function Row({
 }) {
   return (
     <button type="button" className={s.row} onClick={onClick}>
-      {n !== undefined ? <span className={cx(s.rowN, s.num)}>{n}</span> : null}
+      {icon ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className={s.chapIcon} src={icon} alt="" width={40} height={40} />
+      ) : n !== undefined ? (
+        <span className={cx(s.rowN, s.num)}>{n}</span>
+      ) : null}
       <span className={s.rowD}>{text}</span>
       {value ? <span className={cx(s.rowV, valueInk && s.rowVInk, s.num)}>{value}</span> : null}
       <span className={s.chev}>
