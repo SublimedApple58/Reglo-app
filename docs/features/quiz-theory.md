@@ -12,7 +12,7 @@ Quiz ministeriali per la teoria della patente. Pool globale di domande condiviso
 
 ### Student tables (companyId + studentId)
 
-- **QuizSession** — una per tentativo (`mode` EXAM/PRACTICE/CHAPTER/REVIEW, `questionIds[]`, `status`, `correctCount`, `wrongCount`, `passed`, `timeLimitSec`)
+- **QuizSession** — una per tentativo (`mode` EXAM/PRACTICE/CHAPTER/REVIEW/SCHEDA/SCHEDA_ESAME, `questionIds[]`, `status`, `correctCount`, `wrongCount`, `passed`, `timeLimitSec`). Dal REG-975 `studentId` è facoltativo: null = sessione anonima della sala quiz (con `stationId`), da escludere dove si contano allievi. Vedi [sala-quiz.md](sala-quiz.md).
 - **QuizAnswer** — una per risposta (`sessionId` FK, `questionId` FK, `studentAnswer`, `isCorrect`)
 - **QuizStudentQuestionStat** — stats aggregate per domanda per studente (unique `[companyId, studentId, questionId]`)
 
@@ -33,7 +33,8 @@ Quiz ministeriali per la teoria della patente. Pool globale di domande condiviso
 | `prisma/schema.prisma` | 6 modelli + enum |
 | `lib/services.ts` | `quizEnabled` in ServiceLimits |
 | `lib/autoscuole/quiz-engine.ts` | Algoritmi generazione domande (exam, chapter, review) |
-| `lib/actions/autoscuole-quiz.actions.ts` | Server actions (getChapters, startSession, submitAnswer, complete, abandon, getResult, getStats, getStudentsOverview) |
+| `lib/autoscuole/quiz-service.ts` | **Servizio quiz unico** (REG-975) con un attore `{ companyId, studentId \| null, stationId }`: capitoli, avvio, risposta, chiusura, abbandono, risultato, statistiche, schede. Lo usano le action e le API della sala quiz. |
+| `lib/actions/autoscuole-quiz.actions.ts` | Server actions: involucri del servizio (getChapters, startSession, submitAnswer, complete, abandon, getResult, getStats, schede) + `getQuizStudentsOverview` e `getQuizStudentDetailForStaff` |
 | `lib/actions/autoscuole-settings.actions.ts` | `quizEnabled` toggle |
 | `lib/autoscuole/cache.ts` | `QUIZ` cache segment |
 | `app/api/autoscuole/quiz/**` | 8 API routes |
@@ -102,3 +103,4 @@ Media pesata:
 - **Cache**: `QUIZ` segment, invalidated on answer/complete
 - **Mobile**: QuizHomeScreen, QuizSessionScreen, QuizResultsScreen
 - **Backoffice**: toggle in company drawer
+- **Sala quiz (REG-975)**: pagina pubblica per i PC dell'autoscuola, stesso servizio quiz; sessioni anonime senza allievo. Vedi [sala-quiz.md](sala-quiz.md).

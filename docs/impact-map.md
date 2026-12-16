@@ -378,6 +378,7 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → Mostly self-contained (Twilio/Telnyx webhooks, knowledge base, call records)
 
 ### Quiz Teoria
+- → **Sala quiz (REG-975)**: `quiz-service.ts` è condiviso con la pagina pubblica dei PC; `QuizSession.studentId` può essere null (anonimo).
 - → **Settings**: posti quiz (`quizSeats`, `phasesEnabled`, `signupStartPhase` con ripiego su `autoAssignQuizOnSignup`) in CompanyService.limits. Il legacy `quizEnabled` è stato rimosso dal JSON in migration `20260514000001`.
 - → **Cache**: QUIZ segment, invalidated on answer/complete
 - → **Backoffice**: card "Quiz Teoria — Gestione licenze" + card "Fasi attive del percorso" (BackofficeCompaniesPage). Dialog di risoluzione `BackofficeResolveTeoriaDeactivationDialog` quando si disattiva TEORIA con allievi attivi.
@@ -385,6 +386,16 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **Student Phase**: la fase TEORIA è il contesto in cui il quiz ha senso. Il seat consumato a vita (`CompanyMember.quizSeatGrantedAt`) determina chi vede il quiz.
 - → **Situazione quiz nel dettaglio allievo (REG-445)**: `getQuizStudentDetailForStaff` legge (sola lettura) sessioni/stat/domande per il tab "Quiz" del drawer allievo web. Riusa la **stessa formula** di `readinessScore`/`examPassRate` di `getQuizStudentStats`: se cambia la formula va cambiata in entrambe.
 - → Self-contained: global question pool, student-scoped sessions/answers/stats
+
+### Sala quiz (REG-975)
+- ← **Quiz Teoria**: usa `lib/autoscuole/quiz-service.ts`, lo stesso servizio delle action. **Chi cambia le regole dei quiz le cambia anche qui**: un solo posto.
+- → **Quiz Teoria**: le sessioni anonime sono `QuizSession` con `studentId = null` (+ `stationId`). Ogni nuova lettura che conta allievi o sessioni deve filtrarle (`studentId: { not: null }`). Già fatto in `getQuizStudentsOverview` e nel KPI backoffice.
+- ← **Student Phase + Quiz Seats**: per collegarsi serve `quizSeatGrantedAt`. La sala non assegna posti. Esiste solo con `phasesEnabled` ⊇ `TEORIA` (`isTheoryEnabled`, `isSalaQuizAvailable`).
+- ← **Allievo col telefono**: l'allievo si trova per `loginPhone` (o `phone` normalizzato, o email).
+- → **Push**: codice di accesso con una push **senza `data.kind`** (solo banner nell'app). Se un giorno l'app reagisce alle push senza kind, va ricontrollato. → **Email**: stesso codice.
+- → **Impostazioni**: voce «Sala quiz» in `AutoscuoleResourcesPage.tsx` (pane `salaQuiz`).
+- → **Manutenzione**: con `maintenanceScope = EVERYONE` la sala mostra «in pausa».
+- → **Mobile**: nessuna modifica.
 
 ### Situazione quiz nel dettaglio allievo (REG-445 + REG-446)
 - ← **Quiz Teoria**: legge `QuizSession`, `QuizStudentQuestionStat`, `QuizQuestion`, `QuizChapter`. Nessuna scrittura, nessun modello nuovo, nessuna migrazione.
