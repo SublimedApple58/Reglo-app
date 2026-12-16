@@ -49,8 +49,11 @@ Dopo la prova di Tiziano su staging (16/12/2026). Il mobile non si tocca: le mod
     - Push su staging `ad724e51`.
     - Verifica Playwright su staging verde: 25 argomenti, 60 schede d'esame, «Inizia», esercitazione, 18 schede dell'argomento 1.
     - Dati della verifica tolti. La postazione di Tiziano su staging è rimasta.
-- **In corso**: fase 2 (codice quiz personale).
-- **Prossimo passo**: fase 2: `CompanyMember.quizCode` creato su richiesta, accesso della postazione col codice, tab Quiz (solo titolare), `quizCode` in `/api/mobile/me`. Poi fase 3 senza fermarsi; prima di staging, catture ed elenco delle modifiche mobile.
+  - Fase 2 (`03eb0cc6`): `CompanyMember.quizCode` (migrazione `20261216020000`, additiva, applicata a mano sul dev), accesso della postazione col codice (`POST accesso`, solo i tentativi sbagliati contano: 10 per postazione e 20 per IP ogni 15 minuti), sezione «Sala quiz» nel tab Quiz dell'allievo (solo OWNER), `quizCode` in `/api/mobile/me`. Via telefono, push ed email.
+  - Fase 3 (`06081add`): giri di schede `QuizSchedaSet` + `QuizScheda.setId` (migrazione `20261216030000`, applicata a mano sul dev). **Non solo additiva**: ricrea i due indici unici delle schede allargati al giro (NULLS NOT DISTINCT), senza toccare dati. «Rigenera le schede» in Impostazioni › Sala quiz e nel tab Quiz dell'allievo, solo OWNER. La scheda in corso resta finché non è finita. App mobile invariata.
+  - Fase 4 sul dev: e2e `sala-quiz.auth.spec.ts` verde (codice quiz minuscolo, codice sbagliato, scheda in corso che resta «Da finire» dopo la rigenerazione); typecheck e lint ok. Catture in `/tmp/hiro-anteprime/reg-975/sala-10a…13`. Dati di prova del dev tolti, server spenti.
+- **In corso**: niente. Si aspetta l'ok di Hiro alle catture e all'elenco mobile.
+- **Prossimo passo**: con l'ok: `git fetch && git merge origin/staging`, push su staging, `pnpm migrate:staging` (migrazioni `20261216020000` e `20261216030000`), e2e su staging con un allievo di prova (`E2E_SALA_STUDENT_ID`).
 - **Decisioni** (16/12/2026):
   - «Demo Aula» su staging resta com'è (Hiro): niente schede per il capitolo 999.
   - Tiziano: «Rigenera le schede» e il codice quiz li vede **solo il titolare (OWNER)**, dalla web app; non il titolare-istruttore, non l'istruttore.
@@ -58,4 +61,4 @@ Dopo la prova di Tiziano su staging (16/12/2026). Il mobile non si tocca: le mod
   - Tiziano: rigenerando, la scheda **in corso si lascia finire**; il nuovo giro vale dalla scheda dopo.
   - Hiro: i giri per allievo **non devono cambiare cosa vede oggi l'app mobile**; se lo cambiano, va detto prima.
   - Prima di staging: catture HIRO_SHOT ritagliate ed elenco esatto delle modifiche mobile.
-- **File toccati**: questo piano.
+- **File toccati**: questo piano; schema e due migrazioni; `lib/autoscuole/quiz-service.ts`, `quiz-schede-generator.ts`; `lib/sala-quiz/*`; `lib/actions/sala-quiz.actions.ts`; `lib/auth/rate-limit.ts`; `app/api/sala-quiz/[...path]/route.ts`, `app/api/mobile/me/route.ts`; `components/sala-quiz/*`; `StudentSalaQuizSection.tsx`, `StudentQuizPanel.tsx`, `SalaQuizSettingsPane.tsx`, `AutoscuoleStudentsPage.tsx`; `scripts/quiz-schede-seed.ts`; docs `sala-quiz.md`, `quiz-theory.md`; e2e.
