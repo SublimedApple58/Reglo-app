@@ -1,0 +1,83 @@
+{
+  "topicSlug": "limiti-per-strada",
+  "checkedAt": "2026-12-16T23:34:17.702Z",
+  "verifiedBy": "claude-sonnet-5-5 (verificatore indipendente, contesto nuovo, senza strumenti; due istanze separate: domande e citazioni)",
+  "passed": true,
+  "questions": {
+    "ok": 41,
+    "total": 41,
+    "misses": []
+  },
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 2,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 1",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true
+      },
+      {
+        "index": 4,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 3 lett. g",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true
+      },
+      {
+        "index": 6,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 1",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true
+      },
+      {
+        "index": 7,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 1",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true
+      },
+      {
+        "index": 9,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 1",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true
+      },
+      {
+        "index": 11,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 3 lett. a",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true
+      },
+      {
+        "index": 12,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 3 lett. c",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true
+      },
+      {
+        "index": 13,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 3 lett. d",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 8,
+    "total": 8,
+    "notSupported": []
+  },
+  "structure": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  }
+}

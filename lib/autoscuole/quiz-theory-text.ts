@@ -1,0 +1,163 @@
+/**
+ * REG-978 — testo delle fonti di legge delle lezioni di teoria.
+ *
+ * Funzioni pure, condivise tra la pipeline locale (scripts/quiz-theory/*) e
+ * il gate automatico: estrazione del testo di un articolo da una pagina
+ * Normattiva, hash dello snapshot e confronto normalizzato delle citazioni.
+ */
+import { createHash } from 'crypto';
+
+/** Dicitura obbligatoria per i testi presi da Normattiva (note legali del portale). */
+export const NORMATTIVA_NOTICE = 'Testo non ufficiale, fonte Normattiva (www.normattiva.it). Riproduzione gratuita.';
+
+const ENTITIES: Record<string, string> = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
+  agrave: 'à', aacute: 'á', egrave: 'è', eacute: 'é', igrave: 'ì', iacute: 'í',
+  ograve: 'ò', oacute: 'ó', ugrave: 'ù', uacute: 'ú',
+  Agrave: 'À', Egrave: 'È', Eacute: 'É', Igrave: 'Ì', Ograve: 'Ò', Ugrave: 'Ù',
+  laquo: '«', raquo: '»', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”',
+  ndash: '–', mdash: '—', deg: '°', euro: '€', middot: '·', hellip: '…',
+};
+
+export function decodeEntities(s: string): string {
+  return s
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&([a-zA-Z]+);/g, (m, name) => ENTITIES[name] ?? m);
+}
+
+export type NormattivaArticle = {
+  /** «Art. 141» */
+  number: string;
+  /** Rubrica, es. «Velocità» (vuota se l'atto non la mette nell'intestazione). */
+  heading: string;
+  /** Testo dell'articolo, un comma per riga, senza i segni (( )) delle modifiche. */
+  text: string;
+  /** «vigente al» scelto dal portale (gg/mm/aaaa → aaaa-mm-gg). */
+  vigenteAl: string | null;
+  /** «Testo in vigore dal» dell'articolo, se c'è. */
+  inVigoreDal: string | null;
+};
+
+function itDateToIso(d: string | undefined | null): string | null {
+  const m = d?.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : null;
+}
+
+function htmlToText(fragment: string): string {
+  return decodeEntities(
+    fragment
+      // Le modifiche (( … )) stanno in div in linea: non vanno a capo.
+      .replace(/<div class="ins-akn"[^>]*>([\s\S]*?)<\/div>/gi, '$1')
+      .replace(/<(br|\/div|\/p|\/li)\b[^>]*>/gi, '\n')
+      .replace(/<[^>]+>/g, ''),
+  )
+    .replace(/\(\(|\)\)/g, '')
+    .split('\n')
+    .map((l) => l.replace(/[ \t ]+/g, ' ').trim())
+    .filter(Boolean)
+    .join('\n');
+}
+
+/**
+ * Toglie dal testo dell'articolo le note redazionali di Normattiva: il blocco
+ * «AGGIORNAMENTO (n)» dopo la riga di trattini e i rimandi «(19) (29)» in fondo
+ * ai commi. Il testo normativo resta com'è.
+ */
+export function cleanArticleText(text: string): string {
+  return text
+    .split(/\n-{5,}\n/)[0]
+    .split('\n')
+    .map((l) => l.replace(/(\s*\(\(?\d{1,3}\)?\))+\s*$/, '').trim())
+    .filter((l) => l && !/^(\(\(?\d{1,3}\)?\)\s*)+$/.test(l))
+    .join('\n');
+}
+
+/**
+ * Regolamento: la rubrica è il testo tra parentesi in testa all'articolo, a
+ * volte su due righe («(Segnali di attraversamento tranviario,\n…)»).
+ */
+export function splitLeadingHeading(text: string): { heading: string; text: string } {
+  const m = text.match(/^\(([^()]{1,300})\)\n/);
+  if (!m) return { heading: '', text };
+  return { heading: m[1].replace(/\s*\n\s*/g, ' ').trim(), text: text.slice(m[0].length) };
+}
+
+/**
+ * Estrae l'articolo mostrato da una pagina «uri-res/N2Ls?urn:…~artN» di
+ * Normattiva. Regge le due impaginazioni viste: commi in `art-comma-div-akn`
+ * (Codice della Strada) e testo unico in `art-just-text-akn` (Regolamento).
+ */
+export function extractNormattivaArticle(page: string): NormattivaArticle {
+  if (!/<h2 class="article-num-akn"/.test(page) && /class="attachment-just-text"/.test(page)) {
+    return extractNormattivaAnnex(page);
+  }
+  const start = page.search(/<h2 class="article-num-akn"/);
+  if (start < 0) throw new Error('Articolo non trovato nella pagina (manca article-num-akn)');
+  const rest = page.slice(start);
+  const end = rest.search(/<div class="d-flex justify-content-between/);
+  const body = end > 0 ? rest.slice(0, end) : rest.slice(0, 200_000);
+
+  const number = htmlToText(body.match(/<h2 class="article-num-akn"[^>]*>([\s\S]*?)<\/h2>/)?.[1] ?? '');
+  const headingHtml = body.match(/<div class="article-heading-akn">([\s\S]*?)<\/div>/)?.[1];
+  const afterHeader = body
+    .replace(/<h2 class="article-num-akn"[^>]*>[\s\S]*?<\/h2>/, '')
+    .replace(/<div class="article-heading-akn">[\s\S]*?<\/div>/, '');
+  let text = htmlToText(afterHeader);
+  let heading = headingHtml ? htmlToText(headingHtml) : '';
+  if (!heading) ({ heading, text } = splitLeadingHeading(text));
+  text = cleanArticleText(text);
+  if (!text) throw new Error(`Testo vuoto per ${number}`);
+
+  const vigenteAl = itDateToIso(page.match(/id="date1"[^>]*value="([^"]+)"/)?.[1]);
+  const inVigoreDal = itDateToIso(
+    page.match(/Testo in vigore dal:<\/span>\s*<span[^>]*>([^<]+)</)?.[1],
+  );
+  return { number, heading, text, vigenteAl, inVigoreDal };
+}
+
+/** Allegato (es. D.Lgs. 59/2011 all. II): testo in `attachment-just-text`, note escluse. */
+function extractNormattivaAnnex(page: string): NormattivaArticle {
+  const start = page.search(/<span class="attachment-just-text">/);
+  const rest = page.slice(start);
+  const end = rest.search(/<div class="art_aggiornamento-akn">|<div class="d-flex justify-content-between/);
+  const lines = htmlToText(end > 0 ? rest.slice(0, end) : rest).split('\n');
+  const number = lines.shift() ?? '';
+  const text = cleanArticleText(lines.join('\n'));
+  if (!text) throw new Error(`Testo vuoto per ${number}`);
+  return {
+    number,
+    heading: '',
+    text,
+    vigenteAl: itDateToIso(page.match(/id="date1"[^>]*value="([^"]+)"/)?.[1]),
+    inVigoreDal: null,
+  };
+}
+
+export function sha256(text: string): string {
+  return createHash('sha256').update(text, 'utf8').digest('hex');
+}
+
+/**
+ * Normalizzazione per confrontare una citazione con lo snapshot: minuscole,
+ * apostrofi e virgolette unificati, accenti tolti, spazi compressi. Non toglie
+ * la punteggiatura: la citazione deve restare letterale.
+ */
+export function normalizeForQuote(s: string): string {
+  return s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[’‘`´]/g, "'")
+    .replace(/[“”«»]/g, '"')
+    .replace(/[–—]/g, '-')
+    .replace(/\s+/g, ' ')
+    .toLowerCase()
+    .trim();
+}
+
+/** La citazione compare letteralmente (a meno di spazi, accenti e apostrofi) nello snapshot? */
+export function quoteFoundIn(quote: string, snapshot: string): boolean {
+  const q = normalizeForQuote(quote).replace(/^[\s.,;:…"]+|[\s.,;:…"]+$/g, '');
+  if (q.length < 12) return false;
+  return normalizeForQuote(snapshot).includes(q);
+}

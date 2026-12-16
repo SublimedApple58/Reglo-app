@@ -1,0 +1,211 @@
+{
+  "model": "claude-sonnet-5-5 (verificatore indipendente, contesto nuovo, senza strumenti; due istanze separate: domande e citazioni)",
+  "answers": [
+    {
+      "id": 95002,
+      "answer": "V"
+    },
+    {
+      "id": 95003,
+      "answer": "V"
+    },
+    {
+      "id": 95004,
+      "answer": "V"
+    },
+    {
+      "id": 95005,
+      "answer": "V"
+    },
+    {
+      "id": 95006,
+      "answer": "V"
+    },
+    {
+      "id": 95007,
+      "answer": "V"
+    },
+    {
+      "id": 95008,
+      "answer": "V"
+    },
+    {
+      "id": 95009,
+      "answer": "V"
+    },
+    {
+      "id": 95010,
+      "answer": "V"
+    },
+    {
+      "id": 95011,
+      "answer": "V"
+    },
+    {
+      "id": 95012,
+      "answer": "V"
+    },
+    {
+      "id": 95013,
+      "answer": "V"
+    },
+    {
+      "id": 95014,
+      "answer": "V"
+    },
+    {
+      "id": 95015,
+      "answer": "V"
+    },
+    {
+      "id": 95016,
+      "answer": "F"
+    },
+    {
+      "id": 95017,
+      "answer": "F"
+    },
+    {
+      "id": 95018,
+      "answer": "F"
+    },
+    {
+      "id": 95019,
+      "answer": "F"
+    },
+    {
+      "id": 95020,
+      "answer": "F"
+    },
+    {
+      "id": 95021,
+      "answer": "F"
+    },
+    {
+      "id": 95022,
+      "answer": "F"
+    },
+    {
+      "id": 95023,
+      "answer": "F"
+    },
+    {
+      "id": 95024,
+      "answer": "F"
+    },
+    {
+      "id": 95025,
+      "answer": "F"
+    },
+    {
+      "id": 95026,
+      "answer": "F"
+    },
+    {
+      "id": 95027,
+      "answer": "F"
+    },
+    {
+      "id": 95028,
+      "answer": "F"
+    },
+    {
+      "id": 95029,
+      "answer": "V"
+    },
+    {
+      "id": 95030,
+      "answer": "V"
+    },
+    {
+      "id": 95071,
+      "answer": "V"
+    },
+    {
+      "id": 95072,
+      "answer": "V"
+    },
+    {
+      "id": 95073,
+      "answer": "V"
+    },
+    {
+      "id": 95074,
+      "answer": "V"
+    },
+    {
+      "id": 95075,
+      "answer": "V"
+    },
+    {
+      "id": 95076,
+      "answer": "V"
+    },
+    {
+      "id": 95077,
+      "answer": "V"
+    },
+    {
+      "id": 95078,
+      "answer": "V"
+    },
+    {
+      "id": 95079,
+      "answer": "V"
+    },
+    {
+      "id": 95080,
+      "answer": "F"
+    },
+    {
+      "id": 95081,
+      "answer": "F"
+    },
+    {
+      "id": 95082,
+      "answer": "F"
+    }
+  ],
+  "support": [
+    {
+      "index": 2,
+      "supported": true,
+      "note": "La citazione elenca esattamente i limiti per autostrade, extraurbane principali, secondarie e locali, e centri abitati."
+    },
+    {
+      "index": 4,
+      "supported": true,
+      "note": "La citazione riporta la categoria 3,5 t - 12 t con 80 km/h fuori dai centri abitati e 100 km/h in autostrada. Che il limite sia \"proprio\" è una parafrasi accettabile."
+    },
+    {
+      "index": 6,
+      "supported": true,
+      "note": "Fedele: limite elevabile fino a 70 km/h sulle strade urbane con caratteristiche idonee, previa installazione dei segnali."
+    },
+    {
+      "index": 7,
+      "supported": true,
+      "note": "Tutte le condizioni sono nella citazione: tre corsie più emergenza, apparecchiature omologate per la velocità media, enti proprietari o concessionari, tracciato, segnali. \"Ente che gestisce\" è una parafrasi accettabile di proprietari o concessionari."
+    },
+    {
+      "index": 9,
+      "supported": true,
+      "note": "La citazione dice 110 km/h per le autostrade e 90 km/h per le extraurbane principali in caso di precipitazioni di qualsiasi natura. \"Pioggia, neve, grandine\" sono esempi coerenti con \"qualsiasi natura\"."
+    },
+    {
+      "index": 11,
+      "supported": true,
+      "note": "Corrisponde alla citazione: ciclomotori 45 km/h."
+    },
+    {
+      "index": 12,
+      "supported": true,
+      "note": "Corrisponde alla citazione. \"Gommate\" è una parafrasi di \"pneumatici o altri sistemi equipollenti\", e \"altri casi\" corrisponde a \"tutti gli altri casi\"."
+    },
+    {
+      "index": 13,
+      "supported": true,
+      "note": "Corrisponde alla citazione: quadricicli 80 km/h fuori dai centri abitati."
+    }
+  ]
+}

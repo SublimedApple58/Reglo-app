@@ -1,0 +1,185 @@
+{
+  "chapterNumber": 14,
+  "intro": {
+    "slug": "precedenza-agli-incroci",
+    "title": "Precedenza agli incroci",
+    "sources": [
+      "cds-art-145",
+      "reg-art-109",
+      "dlgs-59-2011-all-2"
+    ]
+  },
+  "topics": [
+    {
+      "slug": "incroci-a-tre-strade",
+      "title": "Incroci a tre strade",
+      "codes": [
+        "14003",
+        "14008",
+        "14028",
+        "14037",
+        "14041"
+      ],
+      "sources": [
+        "cds-art-145",
+        "cds-art-154"
+      ],
+      "figures": [
+        "615",
+        "632",
+        "614",
+        "616",
+        "606"
+      ]
+    },
+    {
+      "slug": "incroci-a-quattro-strade",
+      "title": "Incroci a quattro strade",
+      "codes": [
+        "14004",
+        "14007",
+        "14010",
+        "14011",
+        "14012",
+        "14025",
+        "14040"
+      ],
+      "sources": [
+        "cds-art-145",
+        "cds-art-154"
+      ],
+      "figures": [
+        "618",
+        "640",
+        "637",
+        "643",
+        "638",
+        "617",
+        "644"
+      ]
+    },
+    {
+      "slug": "incroci-a-cinque-o-piu-strade",
+      "title": "Incroci a cinque o più strade",
+      "codes": [
+        "14005",
+        "14006",
+        "14013",
+        "14014",
+        "14016",
+        "14017",
+        "14029",
+        "14031",
+        "14038",
+        "14039",
+        "14043"
+      ],
+      "sources": [
+        "cds-art-145",
+        "cds-art-154"
+      ],
+      "figures": [
+        "662",
+        "659",
+        "667",
+        "668",
+        "669",
+        "665",
+        "664",
+        "663",
+        "657",
+        "660",
+        "661"
+      ]
+    },
+    {
+      "slug": "incroci-con-il-tram",
+      "title": "Incroci con il tram",
+      "codes": [
+        "14001",
+        "14015",
+        "14021",
+        "14026",
+        "14033",
+        "14035"
+      ],
+      "sources": [
+        "cds-art-145"
+      ],
+      "figures": [
+        "642",
+        "610",
+        "613",
+        "639",
+        "607",
+        "636"
+      ]
+    },
+    {
+      "slug": "incroci-con-segnali",
+      "title": "Incroci con «Dare precedenza»",
+      "codes": [
+        "14018",
+        "14019",
+        "14020",
+        "14022",
+        "14032"
+      ],
+      "sources": [
+        "cds-art-145",
+        "reg-art-105",
+        "reg-art-106",
+        "reg-art-107",
+        "reg-art-108"
+      ],
+      "figures": [
+        "647",
+        "655",
+        "654",
+        "648",
+        "633"
+      ]
+    },
+    {
+      "slug": "incroci-con-spartitraffico",
+      "title": "Incroci con lo spartitraffico",
+      "codes": [
+        "14009",
+        "14027",
+        "14036"
+      ],
+      "sources": [
+        "cds-art-145",
+        "cds-art-154"
+      ],
+      "figures": [
+        "646",
+        "651",
+        "620"
+      ]
+    },
+    {
+      "slug": "autobus-filobus-mezzi-pesanti",
+      "title": "Autobus, filobus e mezzi pesanti",
+      "codes": [
+        "14002",
+        "14023",
+        "14024",
+        "14030",
+        "14034",
+        "14042"
+      ],
+      "sources": [
+        "cds-art-145"
+      ],
+      "figures": [
+        "608",
+        "650",
+        "652",
+        "631",
+        "604",
+        "634"
+      ]
+    }
+  ]
+}

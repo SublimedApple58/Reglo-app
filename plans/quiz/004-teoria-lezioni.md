@@ -50,6 +50,13 @@ Prima la web (sala quiz), poi l'app (dopo il redesign v2) e Reglo Aula, con gli 
 | **Le domande ministeriali** del nostro banco | Esattamente ciò che l'esame chiede | Sono la **specifica**: ogni tema deve permettere di rispondere a tutte le sue domande. |
 | Manuali commerciali, app altrui, **`QuizHint`** | — | **Mai** come fonte né da riscrivere. |
 
+### Termini d'uso di Normattiva (letti il 17/12/2026)
+
+- **Note legali** (`normattiva.it/staticPage/legal`): i testi «non hanno carattere di ufficialità»; fa fede solo la Gazzetta Ufficiale a stampa. «La riproduzione dei testi forniti nel formato elettronico è consentita purchè venga menzionata la fonte, il carattere non autentico e gratuito.» I testi sono «al solo scopo informativo»; PCM e Poligrafico non rispondono di errori.
+- **robots.txt**: tutto consentito tranne le pagine di ricerca (`/ricerca/`, `/mfr/ricerca/`).
+- **Decisione di Tiziano (17/12)**: sì al download del testo vigente dei soli articoli che servono, con poche richieste lente (niente scansioni del sito), salvando URL, data «vigente al», snapshot, hash e la dicitura «testo non ufficiale, fonte Normattiva». Se Normattiva blocca o dà pagine vuote, si passa alla Gazzetta Ufficiale.
+- **Come si fa** (`scripts/quiz-theory/fetch-sources.ts`): un articolo per richiesta dalla URN (`uri-res/N2Ls?urn:nir:…~artN`), pausa di 6 s, solo gli articoli del catalogo `content/quiz-theory/sources.catalog.json`. Gli allegati (D.Lgs. 59/2011 all. II) si leggono solo dentro la sessione aperta dalla pagina dell'atto: 2 richieste. Ogni snapshot porta la dicitura `NORMATTIVA_NOTICE` (`lib/autoscuole/quiz-theory-text.ts`), da mostrare accanto alle fonti.
+
 ### Come si generano le lezioni (proposta)
 
 Una tantum, con uno script locale (niente AI a runtime, niente costi per l'autoscuola):
@@ -187,6 +194,9 @@ Totale sviluppo **29 punti** (nessun sotto-task sopra 3). Mobile: piano a parte 
 
 ## Punti aperti (non bloccano)
 
+- **Contenuti senza articolo di legge (decisione di Tiziano, prima della fase 6)**. Alcuni codici chiedono buona condotta o tecnica, non una norma: es. 11017 (discesa in folle col servofreno), 11019 (pallone che rotola), 11020 (auto parcheggiate con persone a bordo), parte di 11005 (consumi, curve) e 11012 (traffico misto). Il D.Lgs. 59/2011 all. II li mette nel programma d'esame (2.1.3–2.1.4: tenuta di strada, rischi, utenti deboli) ma non dice la regola. Proposta: per questi temi la fonte è l'**affermazione ministeriale stessa** (domanda del listato, atto della PA) più il punto del programma; blocchi `text`/`bullets` riscritti da lì, nessuna `rule` inventata; il gate richiede comunque il 100% delle domande. In alternativa: temi senza lezione, solo quiz.
+- **Fonte da trovare**: il limite di 50 km/h con nebbia e visibilità sotto 100 m (codice 11014) non è negli artt. 141–142 scaricati.
+
 - Parere legale sulle immagini (prima del rilascio in prod).
 - Quale listato MIT è in uso agli esami (circolare 19281/2024 = listato nuovo, non confermato sul sito MIT).
 - Numero del decreto MIT sui programmi d'esame B (rimanda al D.Lgs. 59/2011 all. II lett. A): non trovato.
@@ -196,8 +206,12 @@ Totale sviluppo **29 punti** (nessun sotto-task sopra 3). Mobile: piano a parte 
 - **Fatto**:
   - Fase 1 (ricognizione, fonti, prodotto, modello dati, stima). Decisioni di Tiziano del 17/12 integrate nel piano (gate automatico al posto della revisione umana, personalizzazione per autoscuola, fasi da 10 a 12, 29 punti).
   - Fase 2: tabelle `QuizArgument`, `QuizTheoryTopic`, `QuizTheoryVersion`, `QuizTheorySource`, `QuizTheoryCompanyTopic` + 3 enum (migrazione `20261217010000_reg978_quiz_theory`, solo CREATE). Applicata al DB dev a mano (`db execute` + `migrate resolve --applied`). Import: **717 codici distinti, 722 coppie codice/capitolo** (5 coppie in più per i codici in più capitoli), 695 con nome provvisorio; i 27 senza nome (quasi tutti del capitolo 10) si nominano alla proposta dei temi. Schema Zod dei blocchi in `lib/autoscuole/quiz-theory-blocks.ts` (+ test).
-- **In corso**: niente (fine fase 2, in attesa del via).
-- **Prossimo passo**: fase 3, pipeline locale: (a) catalogo fonti con snapshot e hash (Normattiva per CdS e Regolamento, D.Lgs. 59/2011 all. II) per gli argomenti pilota 2, 11, 14; (b) proposta dei temi per capitolo dai nomi provvisori e dai testi delle domande; (c) bozza dei blocchi solo da fonti + domande. Prima di scaricare da Normattiva verificare termini d'uso e chiedere se va bene lo scraping del testo vigente.
+  - Fase 3 (solo piloti 2, 11, 14):
+    - **Fonti**: 33 snapshot in `content/quiz-theory/sources/` (CdS artt. 39, 117, 141, 142, 145, 147, 154; Regolamento artt. 84–103 e 105–109; D.Lgs. 59/2011 all. II), vigenti al 17/12/2026, con URL, hash e dicitura. Normattiva non ha mai bloccato: circa 50 richieste in tutto, prove comprese, una ogni 4–6 s; la Gazzetta Ufficiale non è servita. Caricati in `QuizTheorySource` sul DB dev (`--db`). Le note redazionali («AGGIORNAMENTO (n)», rimandi «(19) (29)») sono tolte dal testo.
+    - **Temi proposti** in `content/quiz-theory/topics/ch02.json`, `ch11.json`, `ch14.json`: argomento 2 = 13 temi (54 codici, 662 domande), 11 = 7 temi (20 codici, 256), 14 = 7 temi (43 codici, 415; raggruppati guardando le 43 figure). `topics.ts check`: ogni codice in esattamente un tema, nessun tema vuoto.
+    - **Bozza completa di un tema**: `limiti-per-strada` (arg. 11, codici 11004+11009, 41 domande), solo da CdS art. 142. Controlli: `check-draft.ts` (Zod, citazioni nello snapshot, 8 parole in comune con le QuizHint) + verificatore indipendente (Sonnet, contesto nuovo, senza strumenti: una istanza risponde alle domande leggendo solo la lezione senza fonti, un'altra giudica regola per regola se la citazione la sostiene). Giro 1: 41/41 domande, 8/8 citazioni trovate, **5/8 sostenute** (tre regole aggiungevano un «solo» o una condizione non scritte nella legge) → bozza. Giro 2 dopo la correzione: **41/41, 8/8, 8/8, struttura ok, 0 sequenze in comune con le QuizHint → passa**. Rapporti in `content/quiz-theory/reports/` (giro 1 conservato).
+- **In corso**: niente (fine fase 3, in attesa del via).
+- **Prossimo passo**: fase 4, gate automatico vero e proprio: script che chiama il verificatore indipendente dall'API (oggi lanciato a mano come sotto-agente), verificatore multimodale per le domande con figura (argomenti 2 e 14 sono tutte con immagine), salvataggio di versione + rapporto in `QuizTheoryVersion` (PUBLISHED solo se passa). Prima: la risposta di Tiziano sul punto aperto «contenuti senza articolo di legge» (sotto).
 - **Decisioni**:
   - Le spiegazioni di terzi (`QuizHint`) non si usano nelle lezioni, né come fonte né come testo; restano dove sono oggi.
   - Temi legati ai codici ministeriali, non al testo delle domande: reggono un cambio di listato.
@@ -206,7 +220,10 @@ Totale sviluppo **29 punti** (nessun sotto-task sopra 3). Mobile: piano a parte 
   - Pubblicazione decisa dal gate automatico (verificatore indipendente 100% domande, citazioni trovate nello snapshot e che sostengono la regola, struttura); niente revisione umana obbligatoria.
   - Copie per autoscuola fuori dal gate (responsabilità dell'autoscuola); gli allievi dell'autoscuola vedono la sua versione ovunque.
   - Stato versione senza `IN_REVIEW`: `DRAFT | PUBLISHED | RETIRED`.
-- **File toccati**: `plans/quiz/004-teoria-lezioni.md`, `prisma/schema.prisma`, `prisma/migrations/20261217010000_reg978_quiz_theory/`, `scripts/quiz-arguments-import.ts` (`--dry-run`, `--raw-dir`), `lib/autoscuole/quiz-theory-blocks.ts`, `tests/unit/autoscuole/quiz-theory-blocks.test.ts`.
+  - (Fase 3) Contenuti versionati nel repo in `content/quiz-theory/` (catalogo, snapshot delle fonti, temi, bozze, rapporti): testo di legge pubblico con dicitura, rigenerabile; il DB si carica dai file. Nelle bozze le fonti si scrivono per slug (`cds-art-142`), l'uuid si mette al caricamento.
+  - (Fase 3) Una regola si tiene solo se la citazione la sostiene parola per parola: niente «solo», «sempre» o condizioni aggiunte. Le deduzioni vanno nei blocchi `text`, mai nelle `rule`.
+  - (Fase 3) Fonti cercate e non trovate non si forzano: l'art. 52 CdS non parla dei quadricicli leggeri (lettera soppressa), quindi la regola è stata tolta invece di citare altro.
+- **File toccati**: fase 3 → `lib/autoscuole/quiz-theory-text.ts` (estrazione articoli Normattiva, pulizia, hash, confronto citazioni), `tests/unit/autoscuole/quiz-theory-text.test.ts`, `scripts/quiz-theory/{fetch-sources,topics,check-draft}.ts`, `content/quiz-theory/**`. Fasi 1–2 → `plans/quiz/004-teoria-lezioni.md`, `prisma/schema.prisma`, `prisma/migrations/20261217010000_reg978_quiz_theory/`, `scripts/quiz-arguments-import.ts` (`--dry-run`, `--raw-dir`), `lib/autoscuole/quiz-theory-blocks.ts`, `tests/unit/autoscuole/quiz-theory-blocks.test.ts`.
 - **Da sapere**:
   - Nella UI «Argomento» = `QuizChapter` (25). `argumentId` = codice ministeriale a 5 cifre (722 codici, senza tabella e senza nome; 4 codici in più capitoli, es. `01051`). Oggi lo usano solo `quiz-schede-seed.ts` e `quiz-schede-generator.ts`.
   - Dati grezzi del banco in `~/Developer/reglo/reglo/data/quiz-raw/` (non versionati: `avalla/src/services/{questions,hints,chapters}.json`, `avalla/private/fetch-*.js` = scraping da quizpatenteapp.com; `ed0ardo/quizPatenteB2023.json` = argomenti con nomi, licenza MIT, abbinabili per testo normalizzato della domanda: 694/722 codici). Il worktree non ha `data/`: leggerli dalla copia principale.
@@ -216,3 +233,5 @@ Totale sviluppo **29 punti** (nessun sotto-task sopra 3). Mobile: piano a parte 
   - Non toccare il worktree `reg-977` (altro terminale).
   - Worktree: `.env.dev`/`.env.staging` sono symlink relativi a `../../reglo/`, `node_modules` installato con pnpm. Il DB dev ha in più la migrazione altrui `20260721120000_rinnovo_patenti`: `migrate dev` vorrebbe resettare, quindi sempre a mano.
   - Import: `DOTENV_CONFIG_PATH=.env.dev npx tsx scripts/quiz-arguments-import.ts --raw-dir ../../reglo/data/quiz-raw` (da rilanciare su staging/prod al rilascio, dopo la migrazione).
+  - Pipeline fase 3: `npx tsx scripts/quiz-theory/fetch-sources.ts` (solo i mancanti; `--refresh`, `--only <slug>`, `--reclean`, `--db` con `DOTENV_CONFIG_PATH`); `DOTENV_CONFIG_PATH=.env.dev npx tsx scripts/quiz-theory/topics.ts check | questions --topic <slug> [--no-answers]`; `… check-draft.ts --topic <slug> [--render]` (con `--render` stampa la lezione senza fonti, input del verificatore). Il verificatore scrive `reports/<slug>.verifier.json` (`answers`, `support`).
+  - Figure del banco in locale: `~/Developer/reglo/reglo/data/quiz-raw/avalla/public/images/NNN.gif` (servono al verificatore multimodale).
