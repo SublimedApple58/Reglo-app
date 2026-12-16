@@ -69,7 +69,9 @@ const uuid = z.string().uuid();
 
 // ── GET ───────────────────────────────────────────────────────────────────────
 
-export async function GET(_request: Request, { params }: Ctx) {
+const expectLinked = (request: Request) => request.headers.get("x-sala-allievo") === "1";
+
+export async function GET(request: Request, { params }: Ctx) {
   const { path } = await params;
   const route = path.join("/");
   try {
@@ -87,7 +89,7 @@ export async function GET(_request: Request, { params }: Ctx) {
       });
     }
 
-    const { actor } = await resolveActor();
+    const { actor } = await resolveActor({ expectLinked: expectLinked(request) });
     switch (true) {
       case route === "capitoli":
         return ok(await quizChapters(actor));
@@ -147,7 +149,7 @@ export async function POST(request: Request, { params }: Ctx) {
       return ok({ ended: true });
     }
 
-    const { actor } = await resolveActor();
+    const { actor } = await resolveActor({ expectLinked: expectLinked(request) });
     switch (true) {
       case route === "sessioni":
         return ok(await startQuiz(actor, await body(request)));

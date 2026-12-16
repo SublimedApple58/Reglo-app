@@ -147,7 +147,6 @@ export async function requireStation(): Promise<ResolvedStation> {
 export async function pairStation(rawCode: string, rawName: string) {
   const code = rawCode.replace(/\D/g, "");
   if (code.length !== 6) throw new SalaQuizError("INVALID", "Il codice ha 6 cifre.");
-  const name = rawName.trim().slice(0, 40) || "Postazione";
 
   const pairing = await prisma.quizStationPairingCode.findUnique({
     where: { codeHash: sha256(code) },
@@ -163,6 +162,12 @@ export async function pairStation(rawCode: string, rawName: string) {
   if (!isSalaQuizAvailable(pairing.company)) {
     throw new SalaQuizError("INACTIVE", "La sala quiz non è attiva.", 403);
   }
+
+  const name =
+    rawName.trim().slice(0, 40) ||
+    `Postazione ${
+      (await prisma.quizStation.count({ where: { companyId: pairing.companyId, revokedAt: null } })) + 1
+    }`;
 
   const token = newToken();
   const station = await prisma.$transaction(async (tx) => {
@@ -283,14 +288,22 @@ export async function endStudentSession() {
   jar.delete(STUDENT_COOKIE);
 }
 
-/** Attore dei quiz: l'allievo collegato o l'anonimo di questa postazione. */
-export async function resolveActor(): Promise<{
+/**
+ * Attore dei quiz: l'allievo collegato o l'anonimo di questa postazione.
+ * `expectLinked` (header `x-sala-allievo: 1`): la pagina crede di avere un
+ * allievo collegato. Se la sessione è scaduta si risponde NOT_LINKED, invece di
+ * passare in silenzio all'anonimo (le risposte finirebbero fuori dal profilo).
+ */
+export async function resolveActor(opts: { expectLinked?: boolean } = {}): Promise<{
   station: ResolvedStation;
   actor: QuizActor;
   session: Awaited<ReturnType<typeof resolveStudentSession>>;
 }> {
   const station = await requireStation();
   const session = await resolveStudentSession(station);
+  if (opts.expectLinked && !session) {
+    throw new SalaQuizError("NOT_LINKED", "Sei uscito dal tuo profilo.", 401);
+  }
   return {
     station,
     session,
