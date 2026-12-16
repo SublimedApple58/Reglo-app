@@ -708,30 +708,6 @@
   white-space: nowrap;
 }
 
-.segbar {
-  flex: none;
-  width: 100%;
-  display: flex;
-  gap: 4px;
-  max-width: 1104px;
-  margin: 0 auto;
-  padding: 24px var(--gutter) 0;
-}
-.segbar i {
-  flex: 1;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--fill);
-  transition: background-color 200ms var(--ease);
-}
-.segbar i.done {
-  background: var(--ink);
-}
-.segbar i.cur {
-  background: var(--lime);
-  box-shadow: inset 0 0 0 1px var(--lime-ink);
-}
-
 .dots {
   flex: none;
   width: 100%;
@@ -774,6 +750,57 @@
   box-shadow: inset 0 0 0 2px var(--ink);
   color: var(--ink);
   font-weight: 600;
+}
+
+/* Griglia d'esame (REG-977): come le date del calendario Airbnb. Con la
+   risposta = pieno nel nero morbido (--ink) con numero bianco; senza = bianco
+   col bordo tenue; la corrente ha il bordo da 2px, e se ha già la risposta un
+   anello esterno distanziato. Niente giusto/sbagliato, niente colore brand. */
+.examDots {
+  /* 30 quadratini × 32 + 29 spazi × 6 = 1134 px: una riga sola da 1280 in su. */
+  gap: 6px;
+  max-width: 1240px;
+  padding-top: 24px;
+}
+.dot.examDot {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink2);
+  transition:
+    background-color 200ms var(--ease),
+    box-shadow 200ms var(--ease),
+    color 200ms var(--ease);
+}
+.dot.examDot:hover:not(.cur):not(.answered) {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.dot.examDot.answered {
+  background: var(--ink);
+  box-shadow: none;
+  color: #fff;
+}
+.dot.examDot.cur {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+}
+.dot.examDot.answered.cur {
+  background: var(--ink);
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px var(--ink);
+  color: #fff;
+}
+.dot.examDot:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.missingList {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .qstage {
@@ -934,6 +961,9 @@
 }
 .bottombarIdle {
   border-top-color: transparent;
+}
+.navBtn {
+  min-width: 140px;
 }
 .bottombarLeft {
   margin-right: auto;

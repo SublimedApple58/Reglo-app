@@ -26,23 +26,6 @@ test.setTimeout(420_000);
 
 const SETTINGS = "/it/user/autoscuole?tab=settings&pane=salaQuiz";
 
-async function answerUntilResult(page: Page, withFeedback: boolean) {
-  for (let i = 0; i < 40; i++) {
-    if (await page.getByTestId("sala-result").isVisible()) return;
-    const answer = page.getByTestId(i % 2 ? "sala-answer-true" : "sala-answer-false");
-    if ((await answer.isVisible()) && (await answer.isEnabled())) {
-      await answer.click();
-      if (withFeedback) {
-        const next = page.getByTestId("sala-next");
-        await expect(next).toBeEnabled({ timeout: 10_000 });
-        await next.click();
-      }
-    }
-    await page.waitForTimeout(450);
-  }
-  await expect(page.getByTestId("sala-result")).toBeVisible({ timeout: 30_000 });
-}
-
 test("sala quiz: collegamento, quiz in anonimo, profilo, uscita", async ({ page, browser }) => {
   await markNewsSeen(page);
 
@@ -79,11 +62,29 @@ test("sala quiz: collegamento, quiz in anonimo, profilo, uscita", async ({ page,
   await pc.getByRole("dialog").getByRole("button", { name: "Esci dal quiz" }).click();
   await expect(pc.getByText("Quiz della patente")).toBeVisible();
 
-  // 3b. simulazione fino al risultato (alla 4ª sbagliata si chiude da sola)
+  // 3b. simulazione come all'esame vero (REG-977): risposta cambiabile,
+  // avanti e indietro, griglia numerata, «Consegna» con conferma se mancano
+  // risposte (le vuote contano come errori).
   await pc.getByTestId("sala-start-exam").click();
   await expect(pc.getByText("Simulazione d'esame")).toBeVisible({ timeout: 30_000 });
-  await answerUntilResult(pc, false);
-  await expect(pc.getByText(/Simulazione (non )?superata/)).toBeVisible();
+  const grid = pc.getByTestId("sala-grid");
+  await pc.getByTestId("sala-answer-true").click();
+  await pc.getByTestId("sala-answer-false").click(); // cambia idea
+  await expect(pc.getByText("Domanda 1 di")).toBeVisible(); // niente avanti da solo
+  await expect(pc.getByTestId("sala-submit")).toHaveCount(0); // «Consegna» solo alla fine
+  await pc.getByTestId("sala-next").click();
+  await expect(pc.getByText("Domanda 2 di")).toBeVisible();
+  await pc.getByTestId("sala-prev").click();
+  await expect(pc.getByText("Domanda 1 di")).toBeVisible();
+  await expect(grid.getByRole("button", { name: "Domanda 1, con risposta" })).toBeVisible();
+  const last = await grid.getByRole("button").count();
+  await grid.getByRole("button", { name: `Domanda ${last}`, exact: true }).click();
+  await expect(pc.getByText(`Domanda ${last} di ${last}`)).toBeVisible();
+  await pc.getByTestId("sala-submit").click();
+  await expect(pc.getByText(`Mancano ${last - 1} risposte`)).toBeVisible();
+  await pc.getByTestId("sala-submit-confirm").click();
+  await expect(pc.getByTestId("sala-result")).toBeVisible({ timeout: 30_000 });
+  await expect(pc.getByText("Simulazione non superata")).toBeVisible();
   await expect(pc.getByText("Senza profilo questo risultato non resta salvato.", { exact: false })).toBeVisible();
   await pc.getByTestId("sala-result-back").click();
 
