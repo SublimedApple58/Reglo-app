@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
 import type { LiveSnapshot } from "@/lib/aula/live-public";
@@ -56,6 +56,18 @@ export function LiveOne({
 
   // La prima domanda vista non si anima; le successive entrano salendo.
   const firstId = useRef(q.id);
+
+  // Fase 4: spiegazione aperta per questa domanda; con la domanda dopo si chiude da sola.
+  const hint = shown ? q.hint : null;
+  const [hintFor, setHintFor] = useState<string | null>(null);
+  const hintOpen = !!hint && hintFor === q.id;
+  const hintRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!hintOpen) return;
+    // Dopo l'inizio dell'apertura, il riquadro entra nella vista se serve (mai salti).
+    const t = setTimeout(() => hintRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 120);
+    return () => clearTimeout(t);
+  }, [hintOpen]);
 
   const results = snap.reveal?.results;
   const marks = useMemo(
@@ -115,9 +127,20 @@ export function LiveOne({
                 </div>
                 <div className={a.oneActions}>
                   {shown ? (
-                    <Button className={a.oneBtn} busy={busy} onClick={onNext}>
-                      {index + 1 >= total ? "Com'è andata" : "Prossima domanda"}
-                    </Button>
+                    <>
+                      <Button className={a.oneBtn} busy={busy} onClick={onNext}>
+                        {index + 1 >= total ? "Com'è andata" : "Prossima domanda"}
+                      </Button>
+                      {hint ? (
+                        <Button
+                          variant="secondary"
+                          className={a.oneBtn}
+                          onClick={() => setHintFor(hintOpen ? null : q.id)}
+                        >
+                          {hintOpen ? "Nascondi" : "Spiegazione"}
+                        </Button>
+                      ) : null}
+                    </>
                   ) : (
                     <Button className={a.oneBtn} busy={busy} onClick={onReveal}>
                       Mostra la risposta
@@ -127,6 +150,18 @@ export function LiveOne({
                 </div>
               </div>
             </div>
+            {hint ? (
+              <div ref={hintRef} className={cx(a.oneHint, hintOpen && a.oneHintOpen)} aria-hidden={!hintOpen}>
+                <div>
+                  <div className={a.oneHintInner} data-testid="live-hint">
+                    <h3>{hint.title}</h3>
+                    {hint.paragraphs.map((p, i) => (
+                      <p key={i}>{p}</p>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : null}
           </div>
         </main>
         <PresencePanel rows={snap.participants ?? []} marks={marks} />

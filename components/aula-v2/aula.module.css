@@ -2548,3 +2548,57 @@
     margin: 4px 0 0;
   }
 }
+
+/* ── REG-982 fase 4 · Spiegazione dopo lo svelamento (anteprima: .hint) ──
+   Sezione morbida, senza bordo né ombra. Si apre con grid-template-rows
+   0fr→1fr (niente salto di altezza) e il testo entra in dissolvenza. */
+.oneHint {
+  margin-top: 32px;
+  max-width: 900px;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms var(--ease);
+}
+.oneHint > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.oneHintOpen {
+  grid-template-rows: 1fr;
+}
+.oneHintInner {
+  background: var(--ex-fill);
+  border-radius: 20px;
+  padding: 28px 32px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 220ms var(--ease) 60ms,
+    transform 260ms var(--ease) 40ms;
+}
+.oneHintOpen .oneHintInner {
+  opacity: 1;
+  transform: none;
+}
+.oneHintInner h3 {
+  margin: 0;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: -0.3px;
+}
+.oneHintInner p {
+  margin: 10px 0 0;
+  font-size: 19px;
+  line-height: 30px;
+  max-width: 800px;
+}
+@media (max-width: 900px) {
+  .oneHintInner {
+    padding: 22px 20px;
+  }
+  .oneHintInner p {
+    font-size: 17px;
+    line-height: 26px;
+  }
+}

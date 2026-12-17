@@ -20,6 +20,7 @@ import {
 } from "@/lib/aula/live-state";
 import { computePresence, type LivePresenceRow } from "@/lib/aula/live-presence";
 import { QUIZ_IMAGE_CROP } from "@/lib/aula/quiz-image-crop";
+import { hintParagraphs } from "@/components/sala-quiz/api";
 
 /**
  * Reglo Aula — logica pubblica del quiz live (lato studente + snapshot proiettore).
@@ -37,6 +38,11 @@ export type LiveQuestionView = {
    * Null se non c'è niente da togliere.
    */
   imageCrop: [number, number, number, number, number, number] | null;
+  /**
+   * REG-982 fase 4: la spiegazione della domanda, solo alla console e solo
+   * dopo lo svelamento (prima non va anticipata). Null se la domanda non ne ha.
+   */
+  hint: { title: string; paragraphs: string[] } | null;
   /** Presente solo quando la domanda è in reveal. */
   correctAnswer: boolean | null;
 };
@@ -116,10 +122,18 @@ export type LiveSnapshot = {
 async function loadQuestion(
   questionId: string,
   revealed: boolean,
+  /** Spiegazione: solo per la console (poll senza participantId) e solo se svelata. */
+  withHint = false,
 ): Promise<LiveQuestionView | null> {
   const q = await prisma.quizQuestion.findUnique({
     where: { id: questionId },
-    select: { id: true, questionText: true, imageKey: true, correctAnswer: true },
+    select: {
+      id: true,
+      questionText: true,
+      imageKey: true,
+      correctAnswer: true,
+      ...(withHint && revealed ? { hint: { select: { title: true, descriptionHtml: true } } } : {}),
+    },
   });
   if (!q) return null;
   return {
@@ -127,6 +141,10 @@ async function loadQuestion(
     text: q.questionText,
     imageUrl: q.imageKey ? await getSignedAssetUrl(q.imageKey) : null,
     imageCrop: q.imageKey ? (QUIZ_IMAGE_CROP[q.imageKey.split("/").pop()!] ?? null) : null,
+    hint:
+      "hint" in q && q.hint
+        ? { title: q.hint.title, paragraphs: hintParagraphs(q.hint.descriptionHtml) }
+        : null,
     correctAnswer: revealed ? q.correctAnswer : null,
   };
 }
@@ -237,7 +255,7 @@ async function buildLiveModeSnapshot(
     !!session.currentQuestionId;
 
   const question = showQuestion
-    ? await loadQuestion(session.currentQuestionId as string, revealed)
+    ? await loadQuestion(session.currentQuestionId as string, revealed, !participantId)
     : null;
 
   const currentIndex = session.currentQuestionId
@@ -342,7 +360,7 @@ async function buildExamSnapshot(
     started || locked
       ? (
           await Promise.all(
-            session.questionIds.map((qId) => loadQuestion(qId, locked)),
+            session.questionIds.map((qId) => loadQuestion(qId, locked, !participantId)),
           )
         ).filter((q): q is LiveQuestionView => q !== null)
       : null;
