@@ -209,6 +209,9 @@ Anteprima `/tmp/hiro-anteprime/reg-982/vista-docente.html`. Regole fissate:
     - Testo della banca: elenchi veri e caratteri Windows‑1252 corretti.
     - QA staging: reg982 ×2 ✓, reg982-una-alla-volta ×2 (con il controllo «niente scorre» a 1440 e 390) ✓, reg978 ✓, aula-live-scroll ✓, sonda su 8 scene × 2 larghezze ✓.
     - Catture e video in `/tmp/hiro-anteprime/reg-982/`: `confronto-zoom-*.png`, `zoom-fotogrammi-*.png`, `video/spiegazione-*.mp4|gif`.
+  - **Zoom ripulito su STAGING** (17/12, 6547c10a + 14d0f2b8): FLIP vero (pezzi a misura piena scalati, niente dissolvenze incrociate), stessa disposizione della scena grande (nessun attraversamento), ciò che esce sparisce prima che entri il nuovo, etichetta del bottone in sequenza.
+    - Controllati tutti i fotogrammi di apertura e chiusura a 1440 e 390 (fogli `video/foglio-*.png`).
+    - e2e Aula ×7 ✓, unit 139 ✓.
 - **In corso**: niente. Aspetto l'ok di Tiziano alla fase 4 rivista prima della prod.
 - **Prossimo passo**: dopo l'ok → prod della fase 4 (cherry-pick dei soli commit REG-982 su main, verifica deploy, riallineo staging). Poi Fase 5 (approfondimento a fine «tutte insieme»: elenco delle domande dalla più sbagliata, foglio con domanda, risposta, chi ha sbagliato e spiegazione; serve rivedere una domanda a scelta lato server).
 - **Decisioni**:

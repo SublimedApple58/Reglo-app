@@ -240,12 +240,17 @@ Conversione (`lib/aula/theory-slides.ts`): copertina «Argomento N · X temi»; 
     - Le righe che iniziano con «- » diventano un elenco puntato vero.
     - `hintParagraphs` corregge i caratteri Windows‑1252 letti male della banca (U+0092 apostrofo, U+0093/94 virgolette, U+0085 puntini). Vale anche per la sala quiz.
   - **Bottone.** «Spiegazione» / «Nascondi» è secondario, accanto a «Prossima domanda». Senza spiegazione il bottone non c'è.
-  - **Zoom.** Aperta, la colonna diventa una griglia: in alto la domanda in piccolo, poi figura, risposte e comandi; sotto la spiegazione, che prende il resto e **scorre dentro di sé**.
-    - Il testo piccolo è a metà misura e a metà larghezza (`calc(min(100cqw, 960px) / 2)`, `.exMain` è il container): va a capo negli stessi punti e il rimpicciolimento è vero.
-    - A ≤900 px la misura è 0,6 e «In classe» si toglie per lasciare spazio.
-  - **Transizione.** View Transitions (`document.startViewTransition` + `flushSync`, CSS in `ZOOM_CSS` dentro `LiveOne.tsx`, perché i moduli CSS non ammettono i selettori `::view-transition-*`).
+  - **Zoom (FLIP vero, rivisto il 17/12 dopo il controllo fotogramma per fotogramma).**
+    - Aperta, i pezzi restano gli stessi elementi a misura piena, misurati al clic (`--t-w/h`, `--i-w/h`, `--s-w`, `--a-w/h` su `.exRoot`). Si rimpiccioliscono con `transform: scale` dall'angolo in alto a sinistra: testo 0,5 (390: 0,6), figura alta 136 px (390: 80), risposte 0,6 (390: 0,8). Margini negativi chiudono lo spazio.
+    - La disposizione resta quella della scena grande: testo sopra; figura a sinistra, risposte e comandi a destra (a ≤900 tutto in colonna). Ogni pezzo sale verso l'alto a sinistra e nessuno attraversa un altro.
+    - Sotto, la spiegazione prende il resto e scorre dentro di sé. A ≤900 «In classe» si toglie.
+  - **Transizione.** View Transitions (`document.startViewTransition` + `flushSync`; il CSS è in `ZOOM_CSS` dentro `LiveOne.tsx`, perché i moduli CSS non ammettono `::view-transition-*`).
     - Nomi: `one-num`, `one-text`, `one-img`, `one-ans`, `one-act`, `one-hint`, `one-panel`.
-    - Tempi: 280 ms con `cubic-bezier(0.2,0,0,1)`. La spiegazione entra dopo 60 ms e sta sotto gli altri pezzi; la radice non si dissolve.
+    - La vecchia immagine dei pezzi è nascosta e la nuova è dal vivo: un solo elemento che si muove e scala (260 ms, `cubic-bezier(0.2,0,0,1)`), mai due versioni in dissolvenza. La radice non si anima.
+    - Apertura: a ≤900 «In classe» esce in 120 ms; la spiegazione entra dopo 150 ms, a spazio libero.
+    - Chiusura (`html[data-one-zoom="out"]`): la spiegazione sparisce in 90 ms, i pezzi partono dopo 60 ms; «In classe» rientra dopo 150 ms.
+    - L'etichetta «Spiegazione»/«Nascondi» ha le due parole sovrapposte (`.swap`): la vecchia esce in 70 ms, poi entra la nuova; la larghezza resta ferma.
+    - Attenzione: `:not(:only-child)` sui pseudo-elementi della transizione non è valido e fa scartare la regola. Per distinguere 1440 da 390 si usa una media query.
     - Senza supporto del browser il cambio è immediato. «Riduci movimento» non spegne niente.
   - **Altro.**
     - Aperta, la spiegazione prende il fuoco: frecce e spazio la scorrono.
