@@ -19,6 +19,7 @@ import a from "./aula.module.css";
 import { QuizFigure } from "./QuizFigure";
 import { useStableImage } from "./useStableImage";
 import { LiveExam } from "./LiveExam";
+import { LiveOne } from "./LiveOne";
 import { aulaJoinLabel, aulaJoinUrl, aulaPublicOrigin } from "@/lib/aula/public-url";
 
 const POLL_MS = 1500;
@@ -35,6 +36,8 @@ export function AulaLiveRoom({ code }: { code: string }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [closing, setClosing] = useState(false);
+  // REG-982: «Termina il quiz» a domanda in corso chiede conferma; i puntini vanno sul bottone premuto.
+  const [ending, setEnding] = useState<false | "ask" | "busy">(false);
   const [origin, setOrigin] = useState("");
   const img = useStableImage();
 
@@ -66,6 +69,12 @@ export function AulaLiveRoom({ code }: { code: string }) {
     if (!res.success) setError(res.message ?? "Non è andato. Riprova.");
     await poll();
     setBusy(false);
+  };
+
+  const end = async () => {
+    setEnding("busy");
+    await run(() => endAulaLiveSession(code));
+    setEnding(false);
   };
 
   const close = async () => {
@@ -108,11 +117,14 @@ export function AulaLiveRoom({ code }: { code: string }) {
 
   // REG-982: «tutte insieme» in svolgimento ha la sua scena, testata compresa.
   const examRunning = !!snap && !gone && status === "IN_PROGRESS";
+  // REG-982 fase 3: una domanda alla volta (e la correzione di «tutte insieme») ha la sua scena.
+  const oneRunning =
+    !!snap && !gone && !!snap.question && (status === "QUESTION_OPEN" || status === "QUESTION_REVEALED" || status === "REVIEWING");
 
   return (
     <div className={s.root}>
       <div className={a.console}>
-        {examRunning ? null : topBar}
+        {examRunning || oneRunning ? null : topBar}
 
         {gone ? (
           <main className={cx(a.conMain, s.fade)}>
@@ -187,45 +199,17 @@ export function AulaLiveRoom({ code }: { code: string }) {
           </>
         ) : null}
 
-        {snap && (status === "QUESTION_OPEN" || status === "QUESTION_REVEALED" || status === "REVIEWING") && snap.question ? (
-          <QuestionView
-            key={`${snap.question.id}-${status === "QUESTION_OPEN" ? "q" : "r"}`}
+        {oneRunning && snap ? (
+          <LiveOne
             snap={snap}
-            imageUrl={img(snap.question)}
-            bar={
-              status === "QUESTION_OPEN" ? (
-                <>
-                  <div className={cx(a.conBarText, s.num)}>
-                    {errorLine ?? (
-                      <>
-                        <b>
-                          {snap.answeredCount ?? 0} di {n}
-                        </b>{" "}
-                        hanno risposto
-                        <span className={a.answeredBar}>
-                          <i style={{ width: `${n ? ((snap.answeredCount ?? 0) / n) * 100 : 0}%` }} />
-                        </span>
-                      </>
-                    )}
-                  </div>
-                  <Button busy={busy} onClick={() => void run(() => revealAulaQuestion(code))}>
-                    Mostra la risposta
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <div className={a.conBarText}>{errorLine ?? "Commentate insieme, poi passate alla prossima."}</div>
-                  <Button
-                    busy={busy}
-                    onClick={() =>
-                      void run(() => (status === "REVIEWING" ? nextAulaExamReview(code) : openNextAulaQuestion(code)))
-                    }
-                  >
-                    {(snap.currentIndex ?? 0) + 1 >= total ? "Com'è andata" : "Prossima domanda"}
-                  </Button>
-                </>
-              )
-            }
+            code={code}
+            img={img}
+            busy={busy && ending !== "busy"}
+            endBusy={ending === "busy"}
+            error={error}
+            onReveal={() => void run(() => revealAulaQuestion(code))}
+            onNext={() => void run(() => (status === "REVIEWING" ? nextAulaExamReview(code) : openNextAulaQuestion(code)))}
+            onEnd={() => (status === "REVIEWING" ? void end() : setEnding("ask"))}
           />
         ) : null}
 
@@ -315,6 +299,21 @@ export function AulaLiveRoom({ code }: { code: string }) {
         ) : null}
       </div>
 
+      <Sheet open={ending === "ask" || ending === "busy"} onClose={() => setEnding(false)} label="Termina il quiz">
+        <h2 className={s.title}>Terminare il quiz?</h2>
+        <p className={s.callout} style={{ marginTop: 12 }}>
+          Gli allievi non potranno più rispondere e il quiz non si riapre. Poi vedete com&apos;è andata.
+        </p>
+        <div className={a.dialogBtns}>
+          <Button busy={ending === "busy"} onClick={() => void end()}>
+            Termina il quiz
+          </Button>
+          <Button variant="outline" onClick={() => setEnding(false)}>
+            Continua il quiz
+          </Button>
+        </div>
+      </Sheet>
+
       <Sheet open={closing} onClose={() => setClosing(false)} label="Chiudi il quiz">
         <h2 className={s.title}>Chiudere il quiz?</h2>
         <p className={s.callout} style={{ marginTop: 12 }}>
@@ -330,62 +329,5 @@ export function AulaLiveRoom({ code }: { code: string }) {
         </div>
       </Sheet>
     </div>
-  );
-}
-
-/** Una domanda proiettata: aperta, o con la risposta e i numeri della classe. */
-function QuestionView({ snap, imageUrl, bar }: { snap: LiveSnapshot; imageUrl: string | null; bar: React.ReactNode }) {
-  const q = snap.question!;
-  const shown = q.correctAnswer !== null;
-  const c = snap.reveal?.counts;
-  return (
-    <>
-      <main className={cx(a.conMain, s.fade)}>
-        <div className={a.conQ}>
-          <div>
-            <div className={cx(a.conQMeta, s.num)}>
-              Domanda {(snap.currentIndex ?? 0) + 1} di {snap.totalQuestions}
-            </div>
-            <p className={a.conQText}>{q.text}</p>
-            <div className={a.conAnswers}>
-              {[true, false].map((v) => (
-                <span
-                  key={String(v)}
-                  className={cx(
-                    a.conAns,
-                    shown && v === q.correctAnswer && a.conAnsRight,
-                    shown && v !== q.correctAnswer && a.conAnsOff,
-                  )}
-                >
-                  {v ? "Vero" : "Falso"}
-                </span>
-              ))}
-            </div>
-            {shown && c ? (
-              <div className={cx(a.conStats, s.fade)}>
-                <div className={a.conStat}>
-                  <b className={s.num}>{c.correct}</b>
-                  <span>{c.correct === 1 ? "giusta" : "giuste"}</span>
-                </div>
-                <div className={a.conStat}>
-                  <b className={s.num}>{c.wrong}</b>
-                  <span>{c.wrong === 1 ? "sbagliata" : "sbagliate"}</span>
-                </div>
-                <div className={a.conStat}>
-                  <b className={s.num}>{c.noAnswer}</b>
-                  <span>senza risposta</span>
-                </div>
-              </div>
-            ) : null}
-          </div>
-          {imageUrl ? (
-            <div className={a.conQImg}>
-              <QuizFigure src={imageUrl} crop={snap.question!.imageCrop} />
-            </div>
-          ) : null}
-        </div>
-      </main>
-      <div className={a.conBar}>{bar}</div>
-    </>
   );
 }

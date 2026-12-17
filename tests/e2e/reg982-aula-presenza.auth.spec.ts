@@ -114,3 +114,71 @@ test("quiz in classe: presenza, a che domanda è e domanda minima", async ({ pag
     await bruno.ctx.close();
   }
 });
+
+/**
+ * REG-982 2.3 — la domanda della console non si ridisegna né si rianima a ogni
+ * poll se i dati non cambiano; quando la minima avanza entra una volta sola.
+ */
+test("quiz in classe, tutte insieme: transizione della domanda solo quando cambia", async ({ page, baseURL }) => {
+  test.setTimeout(180_000);
+
+  await page.goto("/it/aula/argomenti/14");
+  await page.getByRole("button", { name: "Quiz in classe" }).first().click();
+  await page.getByRole("tab", { name: "Tutte insieme" }).click();
+  await page.getByRole("button", { name: "Prepara il quiz" }).click();
+  await page.waitForURL(/\/aula\/live\/[A-Z0-9]+$/, { timeout: 60_000 });
+  const code = page.url().split("/live/")[1];
+
+  // Due allievi via API (senza battito restano presenti).
+  const ids: string[] = [];
+  for (const name of ["Carla E2E", "Dario E2E"]) {
+    const j = await (await page.request.post(`${baseURL}/api/aula/live/${code}/join`, { data: { name } })).json();
+    ids.push(j.data.participantId);
+  }
+
+  try {
+    await page.getByRole("button", { name: /Inizia con 2/ }).click({ timeout: 30_000 });
+    const cell = page.getByTestId("live-question");
+    await expect(page.getByText(/Domanda 1 di \d+/)).toBeVisible({ timeout: 30_000 });
+    const firstQ = await cell.locator("[data-q]").first().getAttribute("data-q");
+
+    // Sonde: nodi aggiunti nella cella, animazioni d'ingresso, identità delle righe.
+    await page.evaluate(() => {
+      const w = window as unknown as { __adds: number; __enters: number; __rows: Element[] };
+      const el = document.querySelector('[data-testid="live-question"]')!;
+      w.__adds = 0;
+      w.__enters = 0;
+      new MutationObserver((ms) => ms.forEach((m) => (w.__adds += m.addedNodes.length))).observe(el, { childList: true });
+      el.addEventListener("animationstart", (e) => {
+        if ((e as AnimationEvent).animationName.includes("exQIn")) w.__enters += 1;
+      });
+      w.__rows = Array.from(document.querySelectorAll("li[data-name]"));
+    });
+    const probe = () =>
+      page.evaluate(() => {
+        const w = window as unknown as { __adds: number; __enters: number; __rows: Element[] };
+        const now = Array.from(document.querySelectorAll("li[data-name]"));
+        return { adds: w.__adds, enters: w.__enters, sameRows: now.length === w.__rows.length && now.every((n, i) => n === w.__rows[i]) };
+      });
+
+    // Tre giri di poll a dati uguali: niente si muove.
+    await page.waitForTimeout(4_600);
+    expect(await probe()).toEqual({ adds: 0, enters: 0, sameRows: true });
+
+    // Rispondono tutti e due alla prima: la minima passa alla seconda, una sola entrata.
+    const st = (await (await page.request.get(`/api/aula/live/${code}/state`)).json()).data;
+    for (const pid of ids) {
+      await page.request.post(`${baseURL}/api/aula/live/${code}/answer`, {
+        data: { participantId: pid, answer: true, questionId: st.questions[0].id },
+      });
+    }
+    await expect(page.getByText(/Domanda 2 di \d+/)).toBeVisible({ timeout: 10_000 });
+    await expect(cell.locator("[data-q]")).toHaveCount(1, { timeout: 2_000 });
+    expect(await cell.locator("[data-q]").getAttribute("data-q")).not.toBe(firstQ);
+    await page.waitForTimeout(4_600);
+    expect(await probe()).toEqual({ adds: 1, enters: 1, sameRows: true });
+  } finally {
+    await page.getByRole("button", { name: "Termina il quiz" }).click({ timeout: 10_000 }).catch(() => {});
+    await page.getByRole("button", { name: "Chiudi il quiz" }).last().click({ timeout: 10_000 }).catch(() => {});
+  }
+});

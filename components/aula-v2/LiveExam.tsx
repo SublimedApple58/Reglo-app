@@ -62,19 +62,7 @@ export function LiveExam({
 
   return (
     <div className={a.exRoot}>
-      <header className={a.exTop}>
-        <div className={a.exBrand}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/nav/logo-reglo-tight.png" alt="" />
-          Quiz in classe
-        </div>
-        <div className={a.exCode}>
-          Codice<b className={s.num}>{code}</b>
-        </div>
-        <Button variant="secondary" className={a.exEnd} busy={busy} onClick={onEnd}>
-          Termina il quiz
-        </Button>
-      </header>
+      <ConsoleTop code={code} busy={busy} onEnd={onEnd} />
 
       <div className={a.exStage}>
         <main className={a.exMain}>
@@ -109,11 +97,7 @@ export function LiveExam({
           </div>
         </main>
 
-        <aside className={a.exPanel}>
-          <h2>
-            In classe <span className={s.num}>{rows.length}</span>
-          </h2>
-          <PresenceList rows={rows} />
+        <PresencePanel rows={rows} showAt>
           <div className={a.exLegend}>
             <span>
               <i className={a.exDotOk} />
@@ -128,9 +112,55 @@ export function LiveExam({
               Fuori
             </span>
           </div>
-        </aside>
+        </PresencePanel>
       </div>
     </div>
+  );
+}
+
+/** Testata della console durante il quiz (anteprima: logo, codice, «Termina il quiz»). */
+export function ConsoleTop({ code, busy, onEnd }: { code: string; busy: boolean; onEnd: () => void }) {
+  return (
+    <header className={a.exTop}>
+      <div className={a.exBrand}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/nav/logo-reglo-tight.png" alt="" />
+        Quiz in classe
+      </div>
+      <div className={a.exCode}>
+        Codice<b className={s.num}>{code}</b>
+      </div>
+      <Button variant="secondary" className={a.exEnd} busy={busy} onClick={onEnd}>
+        Termina il quiz
+      </Button>
+    </header>
+  );
+}
+
+/**
+ * Card «In classe»: una sola per le due modalità. `marks` (dopo lo
+ * svelamento, «una alla volta») mette ✓/✕ al posto di «alla N».
+ */
+export function PresencePanel({
+  rows,
+  marks,
+  showAt,
+  children,
+}: {
+  rows: LivePresenceRow[];
+  marks?: Map<string, boolean | null>;
+  /** «Tutte insieme»: a destra «alla N» / «ha finito». */
+  showAt?: boolean;
+  children?: React.ReactNode;
+}) {
+  return (
+    <aside className={a.exPanel}>
+      <h2>
+        In classe <span className={s.num}>{rows.length}</span>
+      </h2>
+      <PresenceList rows={rows} marks={marks} showAt={showAt} />
+      {children}
+    </aside>
   );
 }
 
@@ -166,9 +196,14 @@ function QuestionCell({
   }, [key]);
 
   return (
-    <div className={a.exQWrap}>
+    <div className={a.exQWrap} data-testid="live-question">
       {items.map((it) => (
-        <div key={it.key} className={cx(a.exQ, it.leaving ? a.exQLeave : !it.first && a.exQEnter)} aria-hidden={it.leaving || undefined}>
+        <div
+          key={it.key}
+          data-q={it.key}
+          className={cx(a.exQ, it.leaving ? a.exQLeave : !it.first && a.exQEnter)}
+          aria-hidden={it.leaving || undefined}
+        >
           {it.q ? (
             <>
               <p className={a.exQText}>{it.q.text}</p>
@@ -190,7 +225,15 @@ function QuestionCell({
  * compare in dissolvenza; chi sta sotto scivola al suo posto (FLIP, solo
  * transform). Le righe uguali non si ridisegnano (memo).
  */
-function PresenceList({ rows }: { rows: LivePresenceRow[] }) {
+function PresenceList({
+  rows,
+  marks,
+  showAt,
+}: {
+  rows: LivePresenceRow[];
+  marks?: Map<string, boolean | null>;
+  showAt?: boolean;
+}) {
   const ref = useRef<HTMLUListElement>(null);
   const tops = useRef<Map<string, number> | null>(null);
   const names = rows.map((r) => r.name).join("\n");
@@ -218,22 +261,56 @@ function PresenceList({ rows }: { rows: LivePresenceRow[] }) {
   return (
     <ul ref={ref} className={a.exList}>
       {rows.map((r) => (
-        <PresenceRow key={r.name} name={r.name} state={r.state} at={r.at} />
+        <PresenceRow
+          key={r.name}
+          name={r.name}
+          state={r.state}
+          meta={!showAt || r.state === "away" ? "" : r.at === null ? "ha finito" : `alla ${r.at + 1}`}
+          mark={marks ? (r.state === "away" ? null : (marks.get(r.name) ?? null)) : undefined}
+        />
       ))}
     </ul>
   );
 }
 
-const PresenceRow = memo(function PresenceRow({ name, state, at }: { name: string; state: PresenceState; at: number | null }) {
+const CHECK = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="#3d5a0b" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4.5 12.5l5 5L19.5 7" />
+  </svg>
+);
+const CROSS = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="#c13515" strokeWidth="2.2" strokeLinecap="round">
+    <path d="M6 6l12 12M18 6L6 18" />
+  </svg>
+);
+
+const PresenceRow = memo(function PresenceRow({
+  name,
+  state,
+  meta,
+  mark,
+}: {
+  name: string;
+  state: PresenceState;
+  meta: string;
+  /** undefined = niente colonna dei segni; null = nessun segno (non ha risposto o è fuori). */
+  mark: boolean | null | undefined;
+}) {
   return (
-    <li className={a.exRow} data-name={name} data-s={state}>
+    <li className={a.exRow} data-name={name} data-s={state} data-mark={mark === undefined || mark === null ? undefined : mark ? "ok" : "ko"}>
       <span className={a.tl} aria-hidden>
         <i className={a.tlR} />
         <i className={a.tlA} />
         <i className={a.tlG} />
       </span>
       <span className={a.exName}>{name}</span>
-      <span className={cx(a.exMeta, s.num)}>{state === "away" ? "" : at === null ? "ha finito" : `alla ${at + 1}`}</span>
+      {mark === undefined ? (
+        <span className={cx(a.exMeta, s.num)}>{meta}</span>
+      ) : (
+        <span className={a.exMark} aria-label={mark === null ? undefined : mark ? "giusta" : "sbagliata"}>
+          {mark === null ? null : mark ? CHECK : CROSS}
+        </span>
+      )}
     </li>
   );
 });
