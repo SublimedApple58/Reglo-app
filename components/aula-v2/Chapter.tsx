@@ -1,0 +1,151 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
+import { Button, IconBack, IconButton, Sheet, cascade, cx } from "@/components/sala-quiz/ui";
+import s from "@/components/sala-quiz/sala.module.css";
+import { AulaShell, BASE, MoreMenu, plural } from "./Shell";
+import { QuizSheet } from "./QuizSheet";
+import a from "./aula.module.css";
+
+export type ChapterTopic = {
+  id: string;
+  slug: string;
+  title: string;
+  coverUrl: string | null;
+  questionCount: number;
+  customized: boolean;
+  baseChanged?: boolean;
+};
+
+export function AulaChapter({
+  school,
+  chapterNumber,
+  title,
+  topics,
+  vista,
+}: {
+  school: string;
+  chapterNumber: number;
+  title: string;
+  topics: ChapterTopic[];
+  vista?: string;
+}) {
+  const router = useRouter();
+  const [quiz, setQuiz] = useState(vista === "quiz");
+  const [dup, setDup] = useState(vista === "duplica");
+  const [busy, setBusy] = useState(false);
+  const icon = quizChapterIconSrc(chapterNumber);
+  const empty = topics.length === 0;
+
+  return (
+    <AulaShell school={school}>
+      <div className={s.screenHead} style={{ paddingTop: 32, paddingBottom: 8 }}>
+        <IconButton label="Indietro" onClick={() => router.push(BASE)}>
+          <IconBack />
+        </IconButton>
+        <h1
+          className={cx(s.largeTitle, s.lessonTitle, s.enter)}
+          style={{ ...cascade(0), marginTop: 20, display: "flex", alignItems: "center", gap: 16 }}
+        >
+          {icon ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className={s.lessonIcon} src={icon} alt="" />
+          ) : null}
+          <span style={{ minWidth: 0 }}>{title}</span>
+        </h1>
+        <p className={cx(s.callout, s.enter)} style={{ ...cascade(0), marginTop: 8 }}>
+          {empty
+            ? "La lezione di Reglo arriva presto. Il quiz in classe c'è già."
+            : `${plural(topics.length, "tema", "temi")}. Presenti tutto l'argomento o un tema alla volta.`}
+        </p>
+        <div className={cx(a.actions, s.enter)} style={{ ...cascade(1), position: "relative", zIndex: 30 }}>
+          {!empty ? (
+            <Button onClick={() => router.push(`${BASE}/presenta/${chapterNumber}`)}>Presenta l&apos;argomento</Button>
+          ) : null}
+          <Button variant={empty ? "primary" : "outline"} onClick={() => setQuiz(true)}>
+            Quiz in classe
+          </Button>
+          {!empty ? (
+            <MoreMenu
+              initiallyOpen={vista === "menu"}
+              items={[
+                {
+                  label: "Duplica come presentazione tua",
+                  sub: "Una copia a slide da cambiare come vuoi",
+                  onClick: () => setDup(true),
+                },
+              ]}
+            />
+          ) : null}
+        </div>
+      </div>
+
+      <main className={s.screen} style={{ paddingTop: 36, paddingBottom: 72 }}>
+        {!empty ? (
+          <div className={s.topicGrid}>
+            {topics.map((t, i) => (
+              <button
+                key={t.id}
+                type="button"
+                className={cx(s.topicCard, s.enter)}
+                style={cascade(Math.min(i, 10) * 0.5 + 1)}
+                onClick={() => router.push(`${BASE}/argomenti/${chapterNumber}/temi/${t.slug}`)}
+              >
+                <span className={s.topicThumb}>
+                  {t.coverUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={t.coverUrl} alt="" />
+                  ) : null}
+                </span>
+                <span style={{ minWidth: 0 }}>
+                  <span className={s.topicTitle} style={{ display: "block" }}>
+                    {t.title}
+                  </span>
+                  <span
+                    className={cx(s.topicSub, s.num)}
+                    style={{ display: "block", color: t.baseChanged ? "var(--ink)" : undefined }}
+                  >
+                    {t.baseChanged
+                      ? "Reglo l'ha aggiornata"
+                      : t.customized
+                        ? "La tua versione"
+                        : plural(t.questionCount, "domanda", "domande")}
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </main>
+
+      <QuizSheet open={quiz} onClose={() => setQuiz(false)} source={{ chapterNumber, chapterTitle: title }} />
+
+      <Sheet open={dup} onClose={() => setDup(false)} label="Duplica come presentazione tua">
+        <h2 className={s.title}>Duplica come presentazione tua</h2>
+        <p className={s.callout} style={{ marginTop: 12 }}>
+          Fai una copia a slide di «{title}» fra le tue presentazioni: puoi aggiungere foto, togliere slide e
+          scegliere le domande.
+        </p>
+        <p className={s.callout} style={{ marginTop: 12 }}>
+          La copia resta com&apos;è: se poi cambi la lezione qui, la copia non cambia.
+        </p>
+        <div className={a.dialogBtns}>
+          <Button
+            busy={busy}
+            onClick={() => {
+              setBusy(true);
+              router.push(`${BASE}/presentazioni/editor?nome=${encodeURIComponent(title)}`);
+            }}
+          >
+            Duplica
+          </Button>
+          <Button variant="outline" onClick={() => setDup(false)}>
+            Annulla
+          </Button>
+        </div>
+      </Sheet>
+    </AulaShell>
+  );
+}
