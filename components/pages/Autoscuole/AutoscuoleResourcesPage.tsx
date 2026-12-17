@@ -18,7 +18,7 @@ import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useAtomValue } from "jotai";
-import { Plus, ChevronLeft, ChevronRight, Monitor, Route, X, type LucideIcon } from "lucide-react";
+import { Plus, BookOpen, ChevronLeft, ChevronRight, Monitor, Route, X, type LucideIcon } from "lucide-react";
 
 import { companyAtom } from "@/atoms/company.store";
 import { LicenseCategorySelectItems } from "./LicenseCategorySelectItems";
@@ -83,6 +83,7 @@ import { VoiceSettingsPane } from "./VoiceSettingsPane";
 import { AspettoSettingsPane } from "./AspettoSettingsPane";
 import { EvaluationSheetPane } from "./EvaluationSheetPane";
 import { RoadSettingsPane } from "./RoadSettingsPane";
+import { TheoryLessonsPane } from "./TheoryLessonsPane";
 import { SalaQuizSettingsPane } from "./SalaQuizSettingsPane";
 import { BusinessInfoPane } from "./tabs/BusinessInfoPane";
 import {
@@ -330,6 +331,7 @@ type ConfigPane =
   | "evaluation"
   | "road"
   | "salaQuiz"
+  | "theory"
   | "instructors"
   | "vehicles"
   | "aspetto"
@@ -357,6 +359,8 @@ const CONFIG_PANE_GROUPS: Array<
     { key: "road", label: "Reglo Road", icon: Route },
     // REG-975: solo con il modulo Teoria acceso (filtrata in `paneGroups`).
     { key: "salaQuiz", label: "Sala quiz", icon: Monitor },
+    // REG-978: lezioni di teoria riscrivibili dall'autoscuola (modulo Teoria).
+    { key: "theory", label: "Lezioni di teoria", icon: BookOpen },
     { key: "reminders", label: "Promemoria e notifiche", icon: BellProtoIcon },
   ],
   [
@@ -436,6 +440,7 @@ const CONFIG_PANE_TITLES: Record<ConfigPane, string> = {
   evaluation: "Pagellino",
   road: "Reglo Road",
   salaQuiz: "Sala quiz",
+  theory: "Lezioni di teoria",
   reminders: "Promemoria e notifiche",
   instructors: "Istruttori",
   vehicles: "Veicoli",
@@ -466,7 +471,8 @@ export function AutoscuoleResourcesPage({
     if (secretaryOnly) return [CONFIG_PANE_GROUPS[CONFIG_PANE_GROUPS.length - 1]];
     const groups = CONFIG_PANE_GROUPS.map((group) =>
       group.filter(
-        (p) => (p.key !== "road" || roadEnabled) && (p.key !== "salaQuiz" || theoryEnabled),
+        (p) => (p.key !== "road" || roadEnabled) && (p.key !== "salaQuiz" || theoryEnabled) &&
+          (p.key !== "theory" || theoryEnabled),
       ),
     );
     if (!consortium) return groups;
@@ -2673,6 +2679,11 @@ export function AutoscuoleResourcesPage({
         {theoryEnabled && (
           <KeepAlivePane active={configTab === "salaQuiz"}>
             <SalaQuizSettingsPane />
+          </KeepAlivePane>
+        )}
+        {theoryEnabled && (
+          <KeepAlivePane active={configTab === "theory"}>
+            <TheoryLessonsPane />
           </KeepAlivePane>
         )}
         <KeepAlivePane active={configTab === "voice"} eager={mountAllPanes}>

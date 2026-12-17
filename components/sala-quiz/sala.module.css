@@ -1733,3 +1733,32 @@
     grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
   }
 }
+
+/* Anteprima di una lezione fuori dalla sala quiz (Impostazioni › Lezioni di
+   teoria, REG-978): stessi token della sala, senza la sua impaginazione. */
+.lessonPreview {
+  --ink: #222222;
+  --ink2: #6a6a6a;
+  --ink3: #929292;
+  --fill: #f2f2f2;
+  --line: #ebebeb;
+  --line-strong: #dddddd;
+  --bg: #ffffff;
+  --sh-thumb: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), "Figtree", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.2px;
+}
+.lessonPreview .article {
+  font-size: 17px;
+  line-height: 27px;
+}
+.lessonPreview .article h2 {
+  font-size: 21px;
+  line-height: 27px;
+}
+.lessonPreview .signs {
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}
