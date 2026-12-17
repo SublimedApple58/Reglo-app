@@ -82,7 +82,7 @@ Il banco segue il listato ufficiale «Conseguimento A-B» del Portale dell'Autom
 
 - **Escluse** da: simulazioni d'esame/esercitazione e quiz per capitolo (`quiz-engine.ts`), ripasso errori, schede nuove (`quiz-schede-generator.ts`, `scripts/quiz-schede-seed.ts`), quiz Aula casuali e selettore domande Aula, conteggi capitolo e progressi/readiness (stat filtrate con `question: { retiredAt: null }` in `quiz-service.ts` e `autoscuole-quiz.actions.ts`).
 - **Restano** dove c'è storico: sessioni già fatte e in corso (hanno le loro `questionIds`), risposte, `QuizStudentQuestionStat`, slide Aula che le citano per id.
-- **Listato nuovo**: `npx tsx scripts/quiz-listato/parse.ts <pdf>` (pdftotext; aggiornare META) → `scripts/quiz-listato/compare.ts` (rapporto in `content/quiz-listato/`, `--apply` ritira) → `scripts/quiz-listato/fix-schede.ts --apply` (toglie le ritirate dalle schede salvate, standard e giri REG-975: capitolo = tolta, esame = sostituita con una dello stesso capitolo, resta da 30). `--apply` si rifiuta se ci sono risposte cambiate o domande nuove: quelle si decidono a parte.
+- **Listato nuovo**: `npx tsx scripts/quiz-listato/parse.ts <pdf>` (pdftotext; aggiornare META) → `scripts/quiz-listato/compare.ts` (rapporto in `content/quiz-listato/`, `--apply` ritira) → `scripts/quiz-listato/fix-schede.ts --apply` e `fix-text.ts --apply` (grafia ufficiale dei testi del cap. 23; toglie le ritirate dalle schede salvate, standard e giri REG-975: capitolo = tolta, esame = sostituita con una dello stesso capitolo, resta da 30). `--apply` si rifiuta se ci sono risposte cambiate o domande nuove: quelle si decidono a parte.
 
 ## readinessScore (0-100)
 

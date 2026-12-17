@@ -18,7 +18,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { ListatoItem } from "./parse";
 
-const LISTATO = "content/quiz-listato/listato-ab-2026-09-21.json";
+export const LISTATO = "content/quiz-listato/listato-ab-2026-09-21.json";
 const REPORT = "content/quiz-listato/confronto-ab-2026-09-21.json";
 export const RETIRED_REASON = "listato-ab-2026-09-21";
 
@@ -104,7 +104,7 @@ export function compareBank(db: DbRow[], listato: ListatoItem[]) {
     pending = next;
   }
   // 3) stesso testo, risposta diversa (solo se nessuna copia con la risposta giusta resta libera)
-  let rest: DbRow[] = [];
+  const rest: DbRow[] = [];
   for (const q of pending) {
     const it = take((byKey.get(matchKey(q.text)) ?? []).filter((x) => x.answer !== q.answer));
     if (it) {
