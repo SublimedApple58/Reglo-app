@@ -19,7 +19,7 @@ import {
   existingStudentsPolicy,
   withEffectiveGate,
 } from "@/lib/autoscuole/fascicolo/existing-students";
-import { loadGoReadiness } from "@/lib/autoscuole/fascicolo/load-staff-fascicolo";
+import { hasSomethingOutstanding, loadGoReadiness } from "@/lib/autoscuole/fascicolo/load-staff-fascicolo";
 import { PUSH_ONLY, notifyAutoscuolaUser } from "@/lib/autoscuole/notify";
 import { isOwner } from "@/lib/autoscuole/roles";
 import { GESTIONALE_NOT_ACTIVE, requireGestionaleAccess } from "@/lib/service-access";
@@ -214,7 +214,7 @@ const revokeSchema = z.object({
 });
 
 /**
- * REG-981 — «Togli il via» (decisioni di Tiziano, 17/12/2026): per esempio
+ * REG-981 — «Blocca app» (decisioni di Tiziano, 17/12/2026): per esempio
  * l'allievo non rimanda un documento rimbalzato. Il cancello torna chiuso e
  * l'app lo blocca sul fascicolo finché la segreteria non ridà il via (anche a
  * fascicolo incompleto).
@@ -243,6 +243,9 @@ export async function revokeStudentDossierGo(input: z.infer<typeof revokeSchema>
     }
     if (awaitsApproval(withEffectiveGate(member, policy))) {
       return { success: false as const, message: "Non ha ancora il via." };
+    }
+    if (!(await hasSomethingOutstanding(context.company, studentId))) {
+      return { success: false as const, message: "Il fascicolo è completo: l'app non si blocca." };
     }
 
     const now = new Date();

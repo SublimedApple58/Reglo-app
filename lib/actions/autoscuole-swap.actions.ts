@@ -1,5 +1,6 @@
 "use server";
 
+import { APP_BLOCKED_CODE, APP_BLOCKED_MESSAGE, isStudentAppBlocked } from "@/lib/autoscuole/fascicolo/app-block";
 import {
   loadLocationAssignmentContext,
   studentCanTakeLocation,
@@ -570,6 +571,10 @@ export async function respondSwapOffer(
           success: false,
           message: SWAP_ERRORS.blocked,
         };
+      }
+      // REG-981: app bloccata dalla segreteria («Blocca app»).
+      if (acceptingMember && (await isStudentAppBlocked(membership.companyId, studentId))) {
+        return { success: false, code: APP_BLOCKED_CODE, message: APP_BLOCKED_MESSAGE };
       }
 
       if (acceptingMember?.assignedInstructorId && acceptingMember.assignedInstructor?.autonomousMode) {

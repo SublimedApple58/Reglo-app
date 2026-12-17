@@ -5,8 +5,8 @@ Tutto vale solo a modulo Gestionale acceso. A modulo spento le risposte sono que
 
 ## In breve: cosa cambia per l'allievo
 - La segreteria può dare il via anche a **fascicolo incompleto**, anche con voci rimandate. L'allievo entra nell'app e in home deve vedere cosa gli manca.
-- La segreteria può **togliere il via**. L'allievo torna bloccato sul fascicolo (schermata di blocco, con la nota facoltativa della segreteria) finché non riceve di nuovo il via. Il via si può ridare anche a fascicolo incompleto.
-- Togliere il via non tocca la fase né le guide già prenotate.
+- La segreteria può **bloccare l'app** («Blocca app», sul web; tecnicamente è la revoca del via). Si può solo se all'allievo manca o è rimandato qualcosa, non a fascicolo completo. L'allievo torna bloccato sul fascicolo (schermata di blocco, con la nota facoltativa della segreteria) finché non riceve di nuovo il via. Il via si può ridare anche a fascicolo incompleto.
+- Il blocco non tocca la fase né le guide già prenotate. Il server rifiuta però le **nuove** prenotazioni (§6).
 
 ## 1. `GET /api/autoscuole/me/fascicolo`
 
@@ -94,7 +94,7 @@ Esempio: via tolto.
 
 - `incomplete` è nuovo: le build vecchie lo ignorano.
 - Il tocco su `fascicolo_revoked` va al fascicolo, cioè alla schermata di blocco.
-- Testi dei body approvati da Tiziano il 17/12. Il titolo «Accesso sospeso» è da confermare.
+- Testi approvati da Tiziano il 17/12, titolo «Accesso sospeso» compreso.
 
 ## 3. Elenco notifiche (recupero): `GET /api/autoscuole/notifications`
 
@@ -114,3 +114,26 @@ Esempio: via tolto.
 - Home: card del fascicolo quando `access.status === "inside" && outstanding.any`.
 - Schermata di blocco quando `access.status === "revoked"`, con `revokeNote` e `revokedBy`.
 - `NotificationOverlay` e inbox: `fascicolo_revoked`, e `?supports=` con il kind nuovo.
+
+## 6. App bloccata: il server rifiuta le azioni nuove (`APP_BLOCKED`)
+
+Con `access.status === "revoked"` (modulo Gestionale acceso) il server rifiuta le azioni con cui l'allievo **prende una guida**:
+
+| Azione | Endpoint |
+|---|---|
+| Prenotare una guida | `POST /api/autoscuole/booking-requests` |
+| Orari e giorni prenotabili | le letture degli slot liberi e della mappa dei giorni (`getAllAvailableSlots`, `getDateAvailabilityMap`) |
+| Accettare un posto liberato | `POST /api/autoscuole/waitlist/offers/[offerId]/respond` |
+| Accettare uno scambio | `POST /api/autoscuole/swap/offers/[offerId]/respond` (solo `accept`) |
+| Accettare un posto in una guida di gruppo | la risposta all'invito della guida di gruppo (solo `accept`) |
+
+Risposta (stessa forma degli altri rifiuti, HTTP come oggi per `success: false`):
+```json
+{ "success": false, "code": "APP_BLOCKED", "message": "L'autoscuola ha bloccato l'app: completa il fascicolo per rientrare." }
+```
+
+- Le guide già prenotate restano. Restano aperti anche il fascicolo e il suo caricamento (`/api/autoscuole/me/fascicolo` e i documenti): è da lì che l'allievo rientra.
+- Il controllo si fa sul server: l'app con `revoked` mostra già la schermata di blocco, quindi in pratica il codice lo vedono le build vecchie o chi arriva lo stesso. Se arriva `APP_BLOCKED`, l'app rilegge `/api/autoscuole/me/fascicolo` e va sulla schermata di blocco.
+- Chi non ha mai avuto il via (`waiting_go`) non riceve `APP_BLOCKED`: lì valgono i controlli di oggi (fase «In attesa»).
+- Il testo del `message` lo vede l'allievo: è una proposta, decide Tiziano.
+

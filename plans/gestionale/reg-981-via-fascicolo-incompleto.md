@@ -106,7 +106,7 @@ Push:
    - dialog di conferma;
    - anche la schermata di oggi con le X su ciò che cambia;
    - poi stop per l'ok.
-3. **Web:** implementazione 1:1 delle anteprime approvate, a 390/768/1280.
+3. **Web + blocco lato server:** implementazione 1:1 delle anteprime approvate con le risposte del 17/12 sera, a 390/768/1280; il server rifiuta le nuove azioni dell'allievo con l'app bloccata (codice d'errore nel contratto API); poi catture solo delle schermate cambiate.
 4. **Chiusura:** doc (feature doc, INDEX, impact map, `fascicolo-web.md`, `allievi-gia-iscritti.md`), nota per la chat mobile col contratto, QA Playwright, merge di `origin/staging`, ship su staging (+ `migrate:staging`). Produzione solo con l'ok di Tiziano.
 
 ## Stima
@@ -129,6 +129,13 @@ In tutto circa 2–2,5 giornate di lavoro, più le attese per gli ok.
 3. Le guide già prenotate restano.
 4. Testi delle push approvati. Il titolo della push di revoca («Accesso sospeso») è da confermare.
 
+## Risposte di Tiziano sulle anteprime (17/12, sera)
+1. «Togli il via» si chiama **«Blocca app»** ovunque: bottone, dialog «Blocca l'app ad Anna», riga dopo la revoca «App bloccata da Marta · 17 dicembre», testi coerenti. Push «Accesso sospeso» invariata (titolo confermato).
+2. «Da fare oggi»: **niente via agli incompleti**. La card resta solo per i completi con «Dai il via a tutti»; gli incompleti stanno nella loro sezione con cosa manca, senza bottone né caselle, la riga apre il fascicolo. Il via a un incompleto si dà solo dalla sua scheda (anteprima 01). Il dialog 07 non serve.
+3. Dialog approvati, con la nuova dicitura.
+4. «Blocca app» solo se manca o è rimandato qualcosa, non a fascicolo completo.
+5. (Hiro, chiesto dalla chat mobile) Il server **rifiuta le nuove azioni dell'allievo con l'app bloccata** (prenotazioni guide e simili); le guide già prenotate restano. Codice d'errore nel contratto API.
+
 ## Stato
 - **Fatto:**
   - worktree, `.env*` in symlink relativi, `pnpm install`; analisi e risposte di Tiziano;
@@ -142,9 +149,20 @@ In tutto circa 2–2,5 giornate di lavoro, più le attese per gli ok.
     - test: `reg981-go-and-revoke` (al posto di `reg965-go-refusal`), `fascicolo-access`, `fascicolo-route-status`, `fascicolo-staff`, `fascicolo-notifications`. Unit 2176/2176 (`portal-variant` va in timeout sotto carico, da solo passa), integration 275/275, tsc e eslint puliti;
     - doc corretti dove descrivevano il rifiuto: `fascicolo-web.md`, `student-phase.md`, `impact-map.md`, `allievi-gia-iscritti.md`;
     - contratto per il mobile: `plans/gestionale/reg-981-contratto-api.md`.
+  - **Fase 2** (anteprime): 24 catture in `/tmp/hiro-anteprime/reg-981/` (00–10), approvate da Tiziano il 17/12 sera con le modifiche sopra (variante B «Da fare oggi» senza via agli incompleti, «Blocca app»).
+  - **Fase 3** (web + blocco lato server):
+    - `staff-view.ts`: testo della card del via a fascicolo incompleto («Con il via entra nell'app e li carica / completa il fascicolo da lì»), `canRevoke` solo con qualcosa che manca o è rimandato, `revokedLine` («App bloccata da Marta · 17 dicembre»), `goNote` per il dialog, `studentFirstName`;
+    - `StudentFascicoloTab`: «Dai il via» sempre acceso, «Blocca app» secondario, riga «App bloccata da …» con la nota (nuovo `footer` di `FascicoloLeadCard`);
+    - `BlockAppDialog` (nuovo): «Blocca l'app ad Anna», nota facoltativa (300), LoadingDots; testo senza pronome («finché non ridai il via») perché il genere dell'allievo non si conosce;
+    - `FascicoloTodoList`: «Blocca app» da computer nelle righe «In attesa dell'allievo» (una volta per allievo), a 390 px la riga apre il fascicolo; il via in blocco resta solo per i completi;
+    - `GiveGoDialog`: per un allievo solo a fascicolo incompleto dice cosa manca;
+    - server: `revokeStudentDossierGo` rifiuta a fascicolo completo (`hasSomethingOutstanding`); `app-block.ts` con `isStudentAppBlocked` e il codice `APP_BLOCKED` su prenotazione, slot e giorni prenotabili, posto liberato, scambio accettato, posto in guida di gruppo;
+    - contratto API §6 (`APP_BLOCKED`) per la chat mobile;
+    - test: unit 2178/2178, integration 282/282 (nuovo `reg981-app-blocked`), tsc e eslint puliti;
+    - catture nuove 11–15 (computer e 390), con i componenti veri e dati simulati.
 - **In corso:** niente.
-- **Prossimo passo:** Fase 2, anteprime web (Playwright headless, ritagli in `/tmp/hiro-anteprime/reg-981/`, righe HIRO_SHOT): scheda con «Dai il via» acceso a fascicolo incompleto, «Togli il via» e «Via tolto da …»; «Da fare oggi» con via in blocco e «Togli il via»; dialog di conferma con nota; la schermata di oggi con le X. Poi stop per l'ok.
-- **Nota:** fino alla Fase 3 la pagina tiene ancora spento «Dai il via» a fascicolo incompleto (`StudentFascicoloTab`, testo «Il via si dà a fascicolo completo.» in `staff-view.ts`): server e pagina sono disallineati finché non si fa la UI. Non va su staging prima.
+- **Prossimo passo:** Fase 4 dopo l'ok di Tiziano alle catture 11–15: doc (INDEX, impact map verso il mobile, `allievi-gia-iscritti.md`), QA Playwright 390/768/1280, merge di `origin/staging`, ship su staging + `pnpm migrate:staging`. Produzione solo con il suo ok.
+- **Da far decidere a Tiziano:** il testo del rifiuto `APP_BLOCKED` («L'autoscuola ha bloccato l'app: completa il fascicolo per rientrare.»); se bloccare anche i quiz (oggi no: solo ciò che dà una guida).
 - **Decisioni:**
   - regola fissa, niente impostazione;
   - `outstanding` calcolato al momento, non salvato;

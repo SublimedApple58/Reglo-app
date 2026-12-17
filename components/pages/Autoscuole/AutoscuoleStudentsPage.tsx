@@ -4297,6 +4297,11 @@ export function AutoscuoleStudentsPage({
                 setDrawerTab("fascicolo");
               }}
               onGiveGo={setGiveGoStudents}
+              onChanged={() => {
+                setFascicoloTick((tick) => tick + 1);
+                void loadTodo();
+                void load();
+              }}
             />
           ) : loading ? (
             <StudentListSkeleton />
@@ -5079,7 +5084,7 @@ export function AutoscuoleStudentsPage({
                 <StudentFascicoloTab
                   studentId={register.student.id}
                   reloadKey={`${register.studentPhase}:${fascicoloTick}`}
-                  onGiveGo={() =>
+                  onGiveGo={({ goNote }) =>
                     setGiveGoStudents([
                       {
                         studentId: register.student.id,
@@ -5087,6 +5092,7 @@ export function AutoscuoleStudentsPage({
                         firstName: register.student.firstName,
                         lastName: register.student.lastName,
                         phase: register.studentPhase ?? null,
+                        goNote,
                       },
                     ])
                   }
