@@ -118,8 +118,21 @@ export function LiveExam({
   );
 }
 
-/** Testata della console durante il quiz (anteprima: logo, codice, «Termina il quiz»). */
-export function ConsoleTop({ code, busy, onEnd }: { code: string; busy: boolean; onEnd: () => void }) {
+/**
+ * Testata della console durante il quiz (anteprima: logo, codice, «Termina il quiz»).
+ * A quiz finito (fase 5) il bottone diventa «Torna ad Aula».
+ */
+export function ConsoleTop({
+  code,
+  busy,
+  onEnd,
+  label = "Termina il quiz",
+}: {
+  code: string;
+  busy?: boolean;
+  onEnd: () => void;
+  label?: string;
+}) {
   return (
     <header className={a.exTop}>
       <div className={a.exBrand}>
@@ -131,7 +144,7 @@ export function ConsoleTop({ code, busy, onEnd }: { code: string; busy: boolean;
         Codice<b className={s.num}>{code}</b>
       </div>
       <Button variant="secondary" className={a.exEnd} busy={busy} onClick={onEnd}>
-        Termina il quiz
+        {label}
       </Button>
     </header>
   );

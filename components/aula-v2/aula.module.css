@@ -2945,3 +2945,408 @@
     top: 11px;
   }
 }
+
+/* ── REG-982 fase 5: fine di «tutte insieme» e approfondimento ──
+   Fonte di verità: vista-docente.html, scena 3 e foglio «approfondisci». */
+.rvStage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: 24px var(--ex-gutter) 56px;
+}
+.rvEnd {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 48px), transparent);
+}
+.rvEnd::-webkit-scrollbar {
+  display: none;
+}
+.rvEnd[data-end] {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.rvTitle {
+  margin: 16px 0 0;
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -0.8px;
+}
+.rvSub {
+  margin: 8px 0 0;
+  font-size: 18px;
+  line-height: 24px;
+  color: var(--ink2);
+}
+.rvList {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 24px;
+}
+.rvRow {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 112px 20px;
+  gap: 20px;
+  align-items: center;
+  padding: 18px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: opacity 160ms var(--ease);
+}
+.rvRow:active {
+  opacity: 0.55;
+}
+.rvRow:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.rvRow > svg {
+  width: 18px;
+  height: 18px;
+  color: var(--ink3);
+}
+.rvN {
+  font-size: 16px;
+  color: var(--ink3);
+}
+.rvMid {
+  min-width: 0;
+  display: block;
+}
+.rvText {
+  display: block;
+  font-size: 18px;
+  line-height: 26px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rvMini {
+  display: block;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--ex-track);
+  margin-top: 10px;
+  overflow: hidden;
+}
+.rvMini span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  border-radius: 4px;
+}
+.rvPct {
+  font-size: 16px;
+  color: var(--ink2);
+  text-align: right;
+  white-space: nowrap;
+}
+.rvPct b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Foglio: entra con opacità + scala 0,98→1, il fondo in dissolvenza. */
+.rvBack {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.28);
+  animation: fade 220ms var(--ease) both;
+}
+.rvBackOut {
+  animation: rvFadeOut 220ms var(--ease) both;
+  pointer-events: none;
+}
+.rvSheet {
+  position: fixed;
+  z-index: 61;
+  left: 50%;
+  top: 50%;
+  width: min(880px, calc(100vw - 32px));
+  height: min(calc(100dvh - 64px), 900px);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 28px;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.05),
+    0 8px 28px rgba(0, 0, 0, 0.14);
+  padding: 40px 48px 40px;
+  transform: translate(-50%, -50%);
+  outline: none;
+  animation:
+    fade 240ms var(--ease) both,
+    rvSheetIn 260ms var(--ease) both;
+}
+.rvSheetOut {
+  animation:
+    rvFadeOut 200ms var(--ease) both,
+    rvSheetOutT 220ms var(--ease) both;
+  pointer-events: none;
+}
+@keyframes rvSheetIn {
+  from {
+    transform: translate(-50%, -48%) scale(0.98);
+  }
+}
+@keyframes rvSheetOutT {
+  to {
+    transform: translate(-50%, -48%) scale(0.98);
+  }
+}
+@keyframes rvFadeOut {
+  to {
+    opacity: 0;
+  }
+}
+.rvX {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  border-radius: 12px;
+  transition:
+    opacity 160ms var(--ease),
+    transform 160ms var(--ease);
+}
+.rvX:active {
+  transform: scale(0.9);
+  opacity: 0.6;
+}
+.rvX svg {
+  width: 20px;
+  height: 20px;
+}
+/* Corpo: scorre dentro di sé se non ci sta; il contenuto cambia in sequenza. */
+.rvBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  opacity: 1;
+  transition: opacity 180ms var(--ease);
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 40px), transparent);
+}
+.rvBody::-webkit-scrollbar {
+  display: none;
+}
+.rvBody[data-end] {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.rvSwapOut {
+  opacity: 0;
+  transition: opacity 120ms linear;
+}
+.rvQText {
+  margin: 12px 0 0;
+  max-width: 700px;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.5px;
+  text-wrap: pretty;
+}
+.rvImg {
+  margin-top: 24px;
+  width: 100%;
+  height: clamp(220px, 30vh, 300px);
+  border-radius: 24px;
+  background: var(--ex-fill);
+  display: grid;
+  grid-template-rows: 100%;
+  place-items: center;
+  overflow: hidden;
+  container-type: size;
+  padding: 20px;
+}
+.rvAnswers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 28px;
+  max-width: 760px;
+}
+.rvAns {
+  height: 76px;
+  border-radius: 20px;
+  background: var(--ex-fill);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 26px;
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1;
+  letter-spacing: -0.3px;
+}
+.rvAns small {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--ink2);
+}
+.rvAns svg {
+  width: 28px;
+  height: 28px;
+}
+.rvWho {
+  margin: 20px 0 0;
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--ink2);
+}
+.rvWho b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.rvHint {
+  margin-top: 28px;
+  max-width: 900px;
+  background: var(--ex-fill);
+  border-radius: 20px;
+  padding: 28px 32px;
+}
+.rvHint h3 {
+  margin: 0;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: -0.3px;
+}
+.rvHint p,
+.rvHint ul {
+  margin: 10px 0 0;
+  font-size: 19px;
+  line-height: 30px;
+  max-width: 800px;
+}
+.rvHint ul {
+  padding: 0;
+  list-style: none;
+  margin-top: 6px;
+}
+.rvHint li {
+  position: relative;
+  padding-left: 22px;
+}
+.rvHint li + li {
+  margin-top: 4px;
+}
+.rvHint li::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 13px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.rvNav {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 32px;
+}
+.rvBtn {
+  height: 48px;
+  min-width: 130px;
+  padding: 0 24px;
+  font-size: 16px;
+  border-radius: 12px;
+}
+
+@media (max-width: 900px) {
+  .rvStage {
+    padding: 8px var(--ex-gutter) 24px;
+  }
+  .rvTitle {
+    font-size: 30px;
+    line-height: 36px;
+  }
+  .rvRow {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 14px;
+  }
+  .rvRow > svg {
+    display: none;
+  }
+  .rvSheet {
+    padding: 32px 24px 28px;
+    border-radius: 24px;
+  }
+  .rvX {
+    top: 18px;
+    right: 14px;
+  }
+  .rvQText {
+    font-size: 24px;
+    line-height: 31px;
+    letter-spacing: -0.4px;
+    padding-right: 24px;
+  }
+  .rvImg {
+    height: 200px;
+    margin-top: 28px;
+    border-radius: 20px;
+  }
+  .rvAnswers {
+    gap: 12px;
+  }
+  .rvAns {
+    height: 64px;
+    font-size: 18px;
+    padding: 0 18px;
+    border-radius: 16px;
+  }
+  .rvHint {
+    padding: 22px 20px;
+  }
+  .rvHint p,
+  .rvHint ul {
+    font-size: 17px;
+    line-height: 26px;
+  }
+  .rvHint li::before {
+    top: 11px;
+  }
+  .rvNav {
+    padding-top: 20px;
+  }
+  .rvBtn {
+    flex: 1;
+    min-width: 0;
+  }
+}
+.rvAns[data-right] {
+  background: var(--lime-soft);
+  color: var(--lime-ink);
+}
