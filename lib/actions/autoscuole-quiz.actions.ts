@@ -26,6 +26,11 @@ import {
   startQuiz,
   type QuizActor,
 } from "@/lib/autoscuole/quiz-service";
+import {
+  theoryChapter,
+  theoryOverview,
+  theoryTopic,
+} from "@/lib/autoscuole/quiz-theory-service";
 
 // La logica dei quiz sta in `lib/autoscuole/quiz-service.ts` (REG-975), che
 // serve anche la sala quiz. Qui si risolve solo CHI chiede (sessione web o
@@ -70,8 +75,9 @@ export async function getQuizChapters(studentId?: string) {
 // ── startQuizSession ──────────────────────────────────────────────────────────
 
 export async function startQuizSession(input: {
-  mode: "EXAM" | "PRACTICE" | "CHAPTER" | "REVIEW";
+  mode: "EXAM" | "PRACTICE" | "CHAPTER" | "REVIEW" | "TOPIC";
   chapterId?: string;
+  topicId?: string;
 }) {
   return run(async () =>
     startQuiz(await studentActor("Solo gli studenti possono avviare quiz."), input),
@@ -511,4 +517,29 @@ export async function getQuizStudentDetailForStaff(studentId: string) {
   } catch (error) {
     return { success: false, message: formatError(error) };
   }
+}
+
+// ── Lezioni di teoria (REG-978) ───────────────────────────────────────────────
+// Le leggono tutti i membri dell'autoscuola (lo staff per Aula); i progressi
+// per tema solo l'allievo. Il contenuto è quello dell'autoscuola: la sua copia
+// del tema se l'ha personalizzato, altrimenti l'originale Reglo.
+
+async function theoryActor(): Promise<QuizActor> {
+  const { membership } = await requireServiceAccess("AUTOSCUOLE");
+  return {
+    companyId: membership.companyId,
+    studentId: isStudent(membership.autoscuolaRole) ? membership.userId : null,
+  };
+}
+
+export async function getTheoryOverview() {
+  return run(async () => theoryOverview(await theoryActor()));
+}
+
+export async function getTheoryChapter(chapterNumber: number) {
+  return run(async () => theoryChapter(await theoryActor(), chapterNumber));
+}
+
+export async function getTheoryTopic(chapterNumber: number, slug: string) {
+  return run(async () => theoryTopic(await theoryActor(), chapterNumber, slug));
 }

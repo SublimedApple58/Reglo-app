@@ -103,6 +103,16 @@ Media pesata:
 | `/api/autoscuole/quiz/sessions/[id]/abandon` | POST | abandonQuizSession |
 | `/api/autoscuole/quiz/stats` | GET | getQuizStudentStats |
 | `/api/autoscuole/quiz/stats/owner` | GET | getQuizStudentsOverview |
+| `/api/autoscuole/quiz/teoria` | GET | getTheoryOverview (REG-978) |
+| `/api/autoscuole/quiz/teoria/[chapterNumber]` | GET | getTheoryChapter (REG-978) |
+| `/api/autoscuole/quiz/teoria/[chapterNumber]/temi/[slug]` | GET | getTheoryTopic (REG-978) |
+
+### Lezioni di teoria e quiz del tema (REG-978)
+
+- Servizio `lib/autoscuole/quiz-theory-service.ts` (logica pura in `quiz-theory-resolve.ts`): elenco, lezione di un argomento, tema. Ogni autoscuola vede la sua copia del tema (`QuizTheoryCompanyTopic`) se c'è, altrimenti la versione base pubblicata (`resolveTopicContent`). Le leggono tutti i membri; i progressi per tema solo l'allievo.
+- Modalità `TOPIC` (`POST sessions { mode: "TOPIC", topicId }`): 20 domande dei codici del tema (`QuizArgument`, codice nel suo capitolo, mai le ritirate), prima le mai viste e le sbagliate. La sessione salva `topicId` e `chapterId` (migrazione `20261218000000_reg978_quiz_topic_sessions`, additiva).
+- «Ripassa il tema»: `answer` e il risultato (`wrongAnswers[].theoryTopic`, `topic`) portano il tema della domanda, se l'autoscuola lo vede.
+- Piano e modello dati: `plans/quiz/004-teoria-lezioni.md`. Doc completa in fase 12.
 
 ## Images
 
@@ -115,3 +125,15 @@ Media pesata:
 - **Mobile**: QuizHomeScreen, QuizSessionScreen, QuizResultsScreen
 - **Backoffice**: toggle in company drawer
 - **Sala quiz (REG-975)**: pagina pubblica per i PC dell'autoscuola, stesso servizio quiz; sessioni anonime senza allievo. Vedi [sala-quiz.md](sala-quiz.md).
+
+## Lezioni riscritte dall'autoscuola (REG-978)
+
+Il titolare (solo `OWNER`/titolare-istruttore) riscrive i temi con le parole dell'autoscuola. La sua versione (`QuizTheoryCompanyTopic`) la leggono tutti i suoi allievi, in sala quiz e nell'app. Dal piano 006 (fase 6, dicembre 2026) si riscrive **solo da Aula**, sul tema («Modifica la lezione», `lib/actions/aula-theory.actions.ts`, vedi [reglo-aula.md](reglo-aula.md)): la voce Impostazioni › Lezioni di teoria (`TheoryLessonsPane`, `quiz-theory-settings.actions.ts`) è stata tolta.
+
+| File | Cosa fa |
+|------|---------|
+| `lib/actions/aula-theory.actions.ts` | `saveAulaTheoryLesson`, `restoreAulaTheoryLesson`, `keepAulaTheoryLesson` (da Aula, solo titolare). |
+| `lib/autoscuole/quiz-theory-company.ts` | Elenco, editor (immagini firmate, fonti, domande dei quizRef), salvataggio (primo salvataggio = copia legata alla versione pubblicata), ripristino (= cancella la copia), «Tieni la mia» (= `baseVersionId` alla versione pubblicata). |
+| `lib/autoscuole/quiz-theory-edit.ts` | Regole pure: testi vuoti tolti al salvataggio; immagini, fonti e domande solo fra quelle dell'originale (niente inventate). |
+
+Si possono riscrivere testi, titoli, regole (la fonte resta), tranelli, elenchi (max 5 voci), nomi dei segnali e didascalie; togliere blocchi; aggiungere paragrafi. Non si aggiungono immagini, fonti o domande. Limiti di lunghezza imposti già nei campi.

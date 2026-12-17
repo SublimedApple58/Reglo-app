@@ -1,0 +1,63 @@
+{
+  "topicSlug": "velocita-agli-incroci",
+  "chapterNumber": 11,
+  "title": "Avere la precedenza non vuol dire correre",
+  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
+  "inputs": "CdS artt. 141 e 145 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; le domande ministeriali del codice 11016 per la responsabilità in caso di incidente e i limiti in Europa (senza norma salvata). Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Avere la precedenza a un incrocio non ti autorizza ad attraversarlo veloce. Anche chi ha la precedenza deve rallentare e fare attenzione."
+    },
+    {
+      "type": "rule",
+      "text": "Avvicinandosi a un'intersezione, i conducenti devono usare la massima prudenza per evitare incidenti.",
+      "source": {
+        "source": "cds-art-145",
+        "ref": "CdS art. 145 c. 1",
+        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
+      }
+    },
+    {
+      "type": "rule",
+      "text": "Il conducente deve regolare la velocità in prossimità delle intersezioni.",
+      "source": {
+        "source": "cds-art-141",
+        "ref": "CdS art. 141 c. 3",
+        "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni"
+      }
+    },
+    {
+      "type": "text",
+      "text": "Quindi anche con il diritto di precedenza hai l'obbligo di moderare la velocità quando attraversi un incrocio."
+    },
+    {
+      "type": "heading",
+      "text": "Se succede un incidente"
+    },
+    {
+      "type": "text",
+      "text": "Se attraversi un incrocio ad alta velocità, anche avendo la precedenza, e c'è un incidente, non si può escludere un concorso di colpa: la responsabilità può essere anche tua."
+    },
+    {
+      "type": "quizTrap",
+      "text": "Falso che chi ha la precedenza e passa forte sia del tutto privo di responsabilità. Falso che la colpa sia solo di chi arrivava dalla strada senza precedenza, o di chi è entrato per primo nell'incrocio."
+    },
+    {
+      "type": "heading",
+      "text": "In Europa"
+    },
+    {
+      "type": "text",
+      "text": "I limiti massimi di velocità su autostrade e strade extraurbane non sono uguali in tutti gli Stati d'Europa: quando guidi all'estero, informati sui limiti del Paese."
+    }
+  ]
+}

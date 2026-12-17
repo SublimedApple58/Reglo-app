@@ -7,7 +7,12 @@ import {
   generateExamQuestions,
   generateChapterQuestions,
   generateReviewQuestions,
+  generateTopicQuestions,
 } from "@/lib/autoscuole/quiz-engine";
+import {
+  theoryTopicsForQuestions,
+  topicQuizPool,
+} from "@/lib/autoscuole/quiz-theory-service";
 import {
   AUTOSCUOLE_CACHE_SEGMENTS,
   buildAutoscuoleCacheKey,
@@ -241,8 +246,10 @@ export async function quizChapters(actor: QuizActor) {
 // ── Avvio sessione (simulazione, esercitazione, capitolo, ripasso) ────────────
 
 export const startQuizSessionSchema = z.object({
-  mode: z.enum(["EXAM", "PRACTICE", "CHAPTER", "REVIEW"]),
+  mode: z.enum(["EXAM", "PRACTICE", "CHAPTER", "REVIEW", "TOPIC"]),
   chapterId: z.string().uuid().optional(),
+  /** REG-978: tema di teoria, obbligatorio per TOPIC. */
+  topicId: z.string().uuid().optional(),
 });
 
 export async function startQuiz(
@@ -253,6 +260,7 @@ export async function startQuiz(
 
   let questionIds: string[];
   let chapterId: string | null = null;
+  let topicId: string | null = null;
   let timeLimitSec: number | null = null;
 
   switch (payload.mode) {
@@ -274,6 +282,15 @@ export async function startQuiz(
         payload.chapterId,
       );
       break;
+    case "TOPIC": {
+      // REG-978: le domande dei codici del tema, anche da anonimi in sala.
+      if (!payload.topicId) throw new Error("topicId obbligatorio per modalità TOPIC.");
+      const pool = await topicQuizPool(actor, payload.topicId);
+      topicId = pool.topicId;
+      chapterId = pool.chapterId;
+      questionIds = await generateTopicQuestions(actor.studentId, actor.companyId, pool.where);
+      break;
+    }
     case "REVIEW": {
       const studentId = requireStudent(actor);
       questionIds = await generateReviewQuestions(studentId, actor.companyId);
@@ -292,6 +309,7 @@ export async function startQuiz(
       stationId: actor.stationId ?? null,
       mode: payload.mode,
       chapterId,
+      topicId,
       questionIds,
       totalQuestions: questionIds.length,
       timeLimitSec,
@@ -473,9 +491,18 @@ export async function answerQuiz(
 
   await invalidateQuizCache(actor);
 
+  // REG-978: «Ripassa il tema» dalla correzione, se il tema c'è.
+  const theoryTopic =
+    (
+      await theoryTopicsForQuestions(actor.companyId, [
+        { id: question.id, argumentId: question.argumentId, chapterId: question.chapterId },
+      ])
+    ).get(question.id) ?? null;
+
   return {
     isCorrect,
     correctAnswer: question.correctAnswer,
+    theoryTopic,
     hint: question.hint
       ? { title: question.hint.title, descriptionHtml: question.hint.descriptionHtml }
       : null,
@@ -571,6 +598,7 @@ export async function quizResult(
     include: {
       scheda: { select: { schedaNumber: true } },
       chapter: { select: { description: true } },
+      topic: { select: { id: true, slug: true, title: true, chapter: { select: { chapterNumber: true } } } },
       answers: {
         include: {
           question: {
@@ -624,6 +652,14 @@ export async function quizResult(
         })
       : [];
   const wrongStatMap = new Map(wrongQuestionStats.map((s) => [s.questionId, s]));
+  const wrongTopics = await theoryTopicsForQuestions(
+    session.companyId,
+    wrong.map((a) => ({
+      id: a.question.id,
+      argumentId: a.question.argumentId,
+      chapterId: a.question.chapterId,
+    })),
+  );
 
   const wrongAnswers = await Promise.all(
     wrong.map(async (a) => {
@@ -635,6 +671,7 @@ export async function quizResult(
         chapterNumber: a.question.chapter.chapterNumber,
         correctAnswer: a.question.correctAnswer,
         studentAnswer: a.studentAnswer,
+        theoryTopic: wrongTopics.get(a.question.id) ?? null,
         hint: a.question.hint
           ? { title: a.question.hint.title, descriptionHtml: a.question.hint.descriptionHtml }
           : null,
@@ -670,6 +707,14 @@ export async function quizResult(
     timeLimitSec: session.timeLimitSec,
     schedaNumber: session.scheda?.schedaNumber ?? null,
     chapterDescription: session.chapter?.description ?? null,
+    topic: session.topic
+      ? {
+          id: session.topic.id,
+          slug: session.topic.slug,
+          title: session.topic.title,
+          chapterNumber: session.topic.chapter.chapterNumber,
+        }
+      : null,
     chaptersBreakdown,
     wrongAnswers,
   };

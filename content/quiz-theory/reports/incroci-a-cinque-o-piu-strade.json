@@ -1,0 +1,67 @@
+{
+  "gate": "gate-v1",
+  "passed": true,
+  "quotes": {
+    "found": 4,
+    "items": [
+      {
+        "ref": "CdS art. 145 c. 1",
+        "found": true,
+        "index": 1,
+        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti.",
+        "source": "cds-art-145",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32"
+      },
+      {
+        "ref": "CdS art. 145 c. 2",
+        "found": true,
+        "index": 2,
+        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
+        "source": "cds-art-145",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32"
+      },
+      {
+        "ref": "CdS art. 154 c. 3 lett. b",
+        "found": true,
+        "index": 3,
+        "quote": "per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione",
+        "source": "cds-art-154",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e"
+      },
+      {
+        "ref": "CdS art. 145 c. 7",
+        "found": true,
+        "index": 4,
+        "quote": "È vietato impegnare una intersezione o un attraversamento di linee ... tramviarie quando il conducente non ha la possibilità di proseguire e sgombrare in breve tempo l'area di manovra in modo da consentire il transito dei veicoli provenienti da altre direzioni.",
+        "source": "cds-art-145",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32"
+      }
+    ],
+    "total": 4
+  },
+  "support": {
+    "ok": 4,
+    "total": 4,
+    "notSupported": []
+  },
+  "failures": [],
+  "checkedAt": "2026-12-17T00:05:49.233Z",
+  "questions": {
+    "ok": 84,
+    "total": 84,
+    "misses": []
+  },
+  "structure": [],
+  "topicSlug": "incroci-a-cinque-o-piu-strade",
+  "blocksHash": "c752e6ce8972a3aa3c4f2cae5145df377d9c22872dcefc82b19a687b8c930d01",
+  "verifiedBy": "openai:gpt-5.5-2026-04-23/verifier-v3",
+  "hintOverlap": {
+    "examples": [],
+    "sharedEightWordSequences": 0
+  },
+  "verifierUsage": {
+    "calls": 8,
+    "inputTokens": 25120,
+    "outputTokens": 5778
+  }
+}

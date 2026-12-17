@@ -53,6 +53,29 @@ enum QuizSessionMode {
   REVIEW
   SCHEDA
   SCHEDA_ESAME
+  /// REG-978: quiz di un tema di teoria (domande dei suoi codici ministeriali).
+  TOPIC
+}
+
+/// REG-978: tipo di pagina di una lezione di teoria.
+enum QuizTheoryTopicKind {
+  INTRO
+  TOPIC
+}
+
+/// REG-978: una versione è PUBLISHED solo se ha passato il gate automatico.
+enum QuizTheoryVersionStatus {
+  DRAFT
+  PUBLISHED
+  RETIRED
+}
+
+enum QuizTheorySourceKind {
+  CDS
+  REGOLAMENTO
+  DLGS_59_2011
+  MIT_CIRCOLARE
+  FIGURA
 }
 
 model User {
@@ -348,6 +371,7 @@ model Company {
   quizSessions                         QuizSession[]
   quizStations                         QuizStation[]
   quizSchedaSets                       QuizSchedaSet[]
+  quizTheoryCompanyTopics              QuizTheoryCompanyTopic[]
   quizStationPairingCodes              QuizStationPairingCode[]
   autoscuolaLocations                  AutoscuolaLocation[]
   supportThread                        SupportThread?
@@ -1956,9 +1980,11 @@ model QuizChapter {
   description   String
   createdAt     DateTime @default(now()) @db.Timestamp(6)
 
-  questions QuizQuestion[]
-  sessions  QuizSession[]
-  schede    QuizScheda[]
+  questions    QuizQuestion[]
+  sessions     QuizSession[]
+  schede       QuizScheda[]
+  arguments    QuizArgument[]
+  theoryTopics QuizTheoryTopic[]
 }
 
 model QuizScheda {
@@ -2052,6 +2078,8 @@ model QuizSession {
   mode           QuizSessionMode
   chapterId      String?         @db.Uuid
   schedaId       String?         @db.Uuid
+  /// REG-978: tema di teoria della sessione TOPIC.
+  topicId        String?         @db.Uuid
   questionIds    String[]        @db.Uuid
   status         String          @default("in_progress")
   totalQuestions Int
@@ -2064,11 +2092,12 @@ model QuizSession {
   createdAt      DateTime        @default(now()) @db.Timestamp(6)
   updatedAt      DateTime        @updatedAt
 
-  company Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  student User?        @relation(fields: [studentId], references: [id], onDelete: Restrict)
-  station QuizStation? @relation(fields: [stationId], references: [id], onDelete: SetNull)
-  chapter QuizChapter? @relation(fields: [chapterId], references: [id])
-  scheda  QuizScheda?  @relation(fields: [schedaId], references: [id])
+  company Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  student User?            @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  station QuizStation?     @relation(fields: [stationId], references: [id], onDelete: SetNull)
+  chapter QuizChapter?     @relation(fields: [chapterId], references: [id])
+  scheda  QuizScheda?      @relation(fields: [schedaId], references: [id])
+  topic   QuizTheoryTopic? @relation(fields: [topicId], references: [id], onDelete: SetNull)
   answers QuizAnswer[]
 
   @@index([companyId, studentId])
@@ -2076,6 +2105,7 @@ model QuizSession {
   @@index([companyId, studentId, schedaId])
   @@index([studentId, status])
   @@index([stationId])
+  @@index([topicId])
 }
 
 /// REG-975 — Sala quiz: un PC dell'autoscuola legato per sempre all'autoscuola
@@ -3364,4 +3394,115 @@ model AutoscuolaStudentConsent {
   guardian AutoscuolaStudentGuardian? @relation(fields: [guardianId], references: [id], onDelete: SetNull)
 
   @@index([companyId, studentId, kind, createdAt])
+}
+
+// ── REG-978: teoria per argomento e tema ─────────────────────────────────────
+// Tabelle globali (contenuto base Reglo) + copie per autoscuola. Piano:
+// plans/quiz/004-teoria-lezioni.md.
+
+/// Codice ministeriale a 5 cifre (QuizQuestion.argumentId, che resta una
+/// stringa senza FK). 4 codici stanno in più capitoli: unico per coppia.
+model QuizArgument {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code       String
+  chapterId  String   @db.Uuid
+  topicId    String?  @db.Uuid
+  /// Nome provvisorio (slug del dataset ed0ardo), solo interno.
+  sourceName String?
+  createdAt  DateTime @default(now()) @db.Timestamp(6)
+  updatedAt  DateTime @updatedAt
+
+  chapter QuizChapter      @relation(fields: [chapterId], references: [id])
+  topic   QuizTheoryTopic? @relation(fields: [topicId], references: [id], onDelete: SetNull)
+
+  @@unique([code, chapterId])
+  @@index([topicId])
+}
+
+/// Un tema (o l'introduzione) della lezione di un argomento.
+model QuizTheoryTopic {
+  id                 String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  chapterId          String              @db.Uuid
+  kind               QuizTheoryTopicKind @default(TOPIC)
+  slug               String
+  title              String
+  order              Int
+  /// Versione base visibile; null = non pubblicato.
+  publishedVersionId String?             @unique @db.Uuid
+  createdAt          DateTime            @default(now()) @db.Timestamp(6)
+  updatedAt          DateTime            @updatedAt
+
+  chapter          QuizChapter              @relation(fields: [chapterId], references: [id])
+  publishedVersion QuizTheoryVersion?       @relation("QuizTheoryTopicPublished", fields: [publishedVersionId], references: [id], onDelete: SetNull)
+  versions         QuizTheoryVersion[]      @relation("QuizTheoryTopicVersions")
+  arguments        QuizArgument[]
+  companyCopies    QuizTheoryCompanyTopic[]
+  quizSessions     QuizSession[]
+
+  @@unique([chapterId, slug])
+  @@index([chapterId, order])
+}
+
+/// Versione immutabile di un tema. blocks e sourceRefs validati con Zod
+/// (lib/autoscuole/quiz-theory-blocks.ts).
+model QuizTheoryVersion {
+  id          String                  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  topicId     String                  @db.Uuid
+  version     Int
+  blocks      Json
+  /// [{ sourceId, ref: "art. 141 c. 2", quote }]
+  sourceRefs  Json                    @default("[]")
+  /// Rapporto del gate automatico (domande, citazioni, sostegno, struttura).
+  checkReport Json?
+  /// "pipeline:<modello>/<prompt v>" oppure "backoffice:<userId>"
+  generatedBy String?
+  /// Modello del verificatore indipendente.
+  verifiedBy  String?
+  status      QuizTheoryVersionStatus @default(DRAFT)
+  publishedAt DateTime?               @db.Timestamp(6)
+  createdAt   DateTime                @default(now()) @db.Timestamp(6)
+
+  topic          QuizTheoryTopic          @relation("QuizTheoryTopicVersions", fields: [topicId], references: [id], onDelete: Cascade)
+  publishedFor   QuizTheoryTopic?         @relation("QuizTheoryTopicPublished")
+  companyBaseFor QuizTheoryCompanyTopic[]
+
+  @@unique([topicId, version])
+  @@index([status])
+}
+
+/// Fonte pubblica citata, con il testo salvato su cui si verificano le citazioni.
+model QuizTheorySource {
+  id           String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  kind         QuizTheorySourceKind
+  title        String
+  /// es. "D.Lgs. 285/1992 art. 141"
+  ref          String               @unique
+  url          String?
+  textSnapshot String               @db.Text
+  textHash     String
+  vigenteAl    DateTime?            @db.Date
+  fetchedAt    DateTime             @db.Timestamp(6)
+  createdAt    DateTime             @default(now()) @db.Timestamp(6)
+  updatedAt    DateTime             @updatedAt
+}
+
+/// Copia personalizzata di un tema per un'autoscuola (copia su modifica).
+/// «Ripristina originale» = delete; base cambiata = baseVersionId diverso da
+/// topic.publishedVersionId; «Tieni la mia» = baseVersionId aggiornato.
+model QuizTheoryCompanyTopic {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId     String   @db.Uuid
+  topicId       String   @db.Uuid
+  blocks        Json
+  baseVersionId String   @db.Uuid
+  updatedById   String?  @db.Uuid
+  createdAt     DateTime @default(now()) @db.Timestamp(6)
+  updatedAt     DateTime @updatedAt
+
+  company     Company           @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  topic       QuizTheoryTopic   @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  baseVersion QuizTheoryVersion @relation(fields: [baseVersionId], references: [id])
+
+  @@unique([companyId, topicId])
+  @@index([topicId])
 }

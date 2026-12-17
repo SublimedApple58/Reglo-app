@@ -1,0 +1,145 @@
+{
+  "topicSlug": "incroci-a-tre-strade",
+  "chapterNumber": 14,
+  "title": "Incroci a tre strade",
+  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
+  "inputs": "CdS artt. 145, 154, 177 (snapshot Normattiva) e le domande ministeriali dei codici 14003, 14008, 14028, 14037, 14041 con le loro figure, per l'ordine di passaggio in ogni schema. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Negli schemi d'incrocio dei quiz non ci sono segnali né semafori: vale la regola generale della precedenza. Bisogna dire chi passa per primo, chi per ultimo e in che ordine."
+    },
+    {
+      "type": "rule",
+      "text": "Avvicinandosi a un incrocio, i conducenti devono usare la massima prudenza per evitare incidenti.",
+      "source": {
+        "source": "cds-art-145",
+        "ref": "CdS art. 145 c. 1",
+        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
+      }
+    },
+    {
+      "type": "rule",
+      "text": "Quando due veicoli stanno per impegnare un incrocio, o comunque le loro traiettorie stanno per incrociarsi, si deve dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
+      "source": {
+        "source": "cds-art-145",
+        "ref": "CdS art. 145 c. 2",
+        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
+      }
+    },
+    {
+      "type": "text",
+      "text": "Come si legge uno schema: mettiti al posto di ogni conducente e guarda alla SUA destra, nel suo senso di marcia. Chi ha la destra libera passa per primo. Poi passa chi aveva alla sua destra il veicolo appena passato, e così via, uno alla volta."
+    },
+    {
+      "type": "rule",
+      "text": "Prima di una manovra, come una svolta, il conducente deve assicurarsi di poterla fare senza creare pericolo o intralcio agli altri, tenendo conto della loro posizione, distanza e direzione.",
+      "source": {
+        "source": "cds-art-154",
+        "ref": "CdS art. 154 c. 1 lett. a",
+        "quote": "assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi"
+      }
+    },
+    {
+      "type": "rule",
+      "text": "Per voltare a destra bisogna tenersi il più vicino possibile al margine destro della carreggiata.",
+      "source": {
+        "source": "cds-art-154",
+        "ref": "CdS art. 154 c. 3 lett. a",
+        "quote": "per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata"
+      }
+    },
+    {
+      "type": "text",
+      "text": "Chi svolta a destra resta attaccato al margine destro: la sua traiettoria non taglia quella di chi gli arriva da destra. Per questo, negli schemi dei quiz, chi svolta a destra passa per primo anche se ha un veicolo alla sua destra."
+    },
+    {
+      "type": "text",
+      "text": "Chi svolta a sinistra taglia la strada a chi gli viene di fronte: lo lascia passare prima di completare la svolta. Svoltare a sinistra però non toglie la precedenza verso chi arriva da sinistra."
+    },
+    {
+      "type": "text",
+      "text": "Le risposte da ricordare: si passa uno alla volta, nell'ordine della precedenza a destra. Due veicoli che si tagliano la strada non passano mai «contemporaneamente», e anche chi passa per primo deve moderare la velocità vicino all'incrocio."
+    },
+    {
+      "type": "heading",
+      "text": "Veicoli in servizio di emergenza"
+    },
+    {
+      "type": "rule",
+      "text": "La sirena (dispositivo acustico supplementare di allarme) e, se il veicolo ce l'ha, il lampeggiante blu sono consentiti ai conducenti degli autoveicoli e motoveicoli adibiti a servizi di polizia o antincendio.",
+      "source": {
+        "source": "cds-art-177",
+        "ref": "CdS art. 177 c. 1",
+        "quote": "L'uso del dispositivo acustico supplementare di allarme e, qualora i veicoli ne siano muniti, anche del dispositivo supplementare di segnalazione visiva a luce lampeggiante blu è consentito ai conducenti degli autoveicoli e motoveicoli adibiti a servizi di polizia o antincendio"
+      }
+    },
+    {
+      "type": "rule",
+      "text": "Chi si trova sulla strada percorsa da questi veicoli, appena sente il loro segnale acustico supplementare di allarme, deve lasciare libero il passo e, se necessario, fermarsi.",
+      "source": {
+        "source": "cds-art-177",
+        "ref": "CdS art. 177 c. 3",
+        "quote": "Chiunque si trovi sulla strada percorsa dai veicoli di cui al comma 1, o sulle strade adiacenti in prossimità degli sbocchi sulla prima, appena udito il segnale acustico supplemetare di allarme, ha l'obbligo di lasciare libero il passo e, se necessario, di fermarsi."
+      }
+    },
+    {
+      "type": "text",
+      "text": "Quindi, in uno schema d'incrocio, un veicolo della polizia con i dispositivi di allarme in funzione passa per primo, anche se secondo la precedenza a destra dovrebbe aspettare."
+    },
+    {
+      "type": "heading",
+      "text": "Le figure dei quiz"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/615.gif",
+      "caption": "Incrocio a T. R scende dall'alto, A arriva da destra, C sale dal basso a sinistra. Ordine: R, A, C."
+    },
+    {
+      "type": "text",
+      "text": "R ha la destra libera: passa per primo. A ha R alla sua destra: passa dopo R. C ha A alla sua destra: passa per ultimo, dopo R e A. A non passa né per primo né per ultimo; R non passa per secondo; C e R non passano insieme. Se A è un veicolo della polizia con i dispositivi di allarme in funzione, passa per primo."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/606.gif",
+      "caption": "Incrocio a T. E arriva da sinistra e svolta a destra verso il basso, C arriva da destra e svolta a sinistra verso il basso, M sale dal basso e svolta a sinistra. Ordine: E, C, M."
+    },
+    {
+      "type": "text",
+      "text": "E svolta a destra stando sul margine destro: passa per primo. C ha la destra libera ma svolta a sinistra e ha E di fronte: passa dopo E. M ha C alla sua destra: passa per ultimo. L'ordine è E, C, M; M non passa per primo e non passa insieme a E."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/614.gif",
+      "caption": "R arriva da sinistra e va diritto, A scende dall'alto a sinistra, T arriva da destra e svolta a sinistra verso il basso. Ordine: R, A, T."
+    },
+    {
+      "type": "text",
+      "text": "R ha la destra libera: passa per primo. A ha R alla sua destra: deve attendere il transito di R. T svolta a sinistra e deve attendere il transito di R e di A: passa per ultimo. L'ordine è R, A, T; T non passa prima di R né prima degli altri."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/616.gif",
+      "caption": "B arriva da sinistra e va diritto, T scende dall'alto a sinistra verso il basso, S arriva da destra e va diritto. Ordine: B, T, S."
+    },
+    {
+      "type": "text",
+      "text": "B ha la destra libera: passa per primo e non deve dare la precedenza a T. T ha B alla sua destra: passa dopo B. S ha T alla sua destra: passa per ultimo. L'ordine è B, T, S; B e S non passano insieme. Anche qui tutti devono moderare la velocità."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/632.gif",
+      "caption": "D sale dal basso e svolta a destra, P arriva da sinistra e va diritto, B scende dall'alto a sinistra verso il basso, N arriva da destra e va diritto. Ordine: D, P, B, N."
+    },
+    {
+      "type": "text",
+      "text": "D svolta a destra: passa prima degli altri. P ha D alla sua destra: passa dopo D e prima di B. B ha P alla sua destra: passa dopo P e prima di N. N ha B alla sua destra: passa per ultimo. L'ordine è D, P, B, N: nessuno passa insieme a un altro, e B e D non sono «primi a scelta»."
+    },
+    {
+      "type": "quizTrap",
+      "text": "Chi svolta a destra non aspetta gli altri: passa per primo. E non passa per primo chi va diritto o chi è più veloce: conta solo chi ha la destra libera. Due veicoli che si tagliano la strada non passano mai insieme."
+    }
+  ]
+}

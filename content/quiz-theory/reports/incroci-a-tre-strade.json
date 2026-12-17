@@ -1,0 +1,83 @@
+{
+  "gate": "gate-v1",
+  "passed": true,
+  "quotes": {
+    "found": 6,
+    "items": [
+      {
+        "ref": "CdS art. 145 c. 1",
+        "found": true,
+        "index": 1,
+        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti.",
+        "source": "cds-art-145",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32"
+      },
+      {
+        "ref": "CdS art. 145 c. 2",
+        "found": true,
+        "index": 2,
+        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
+        "source": "cds-art-145",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32"
+      },
+      {
+        "ref": "CdS art. 154 c. 1 lett. a",
+        "found": true,
+        "index": 4,
+        "quote": "assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi",
+        "source": "cds-art-154",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e"
+      },
+      {
+        "ref": "CdS art. 154 c. 3 lett. a",
+        "found": true,
+        "index": 5,
+        "quote": "per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata",
+        "source": "cds-art-154",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e"
+      },
+      {
+        "ref": "CdS art. 177 c. 1",
+        "found": true,
+        "index": 10,
+        "quote": "L'uso del dispositivo acustico supplementare di allarme e, qualora i veicoli ne siano muniti, anche del dispositivo supplementare di segnalazione visiva a luce lampeggiante blu è consentito ai conducenti degli autoveicoli e motoveicoli adibiti a servizi di polizia o antincendio",
+        "source": "cds-art-177",
+        "textHash": "a14d0d2f919a31eacaf55793b063fe3d0234bc16dc070394710a3b87f3185999"
+      },
+      {
+        "ref": "CdS art. 177 c. 3",
+        "found": true,
+        "index": 11,
+        "quote": "Chiunque si trovi sulla strada percorsa dai veicoli di cui al comma 1, o sulle strade adiacenti in prossimità degli sbocchi sulla prima, appena udito il segnale acustico supplemetare di allarme, ha l'obbligo di lasciare libero il passo e, se necessario, di fermarsi.",
+        "source": "cds-art-177",
+        "textHash": "a14d0d2f919a31eacaf55793b063fe3d0234bc16dc070394710a3b87f3185999"
+      }
+    ],
+    "total": 6
+  },
+  "support": {
+    "ok": 6,
+    "total": 6,
+    "notSupported": []
+  },
+  "failures": [],
+  "checkedAt": "2026-12-17T00:03:52.477Z",
+  "questions": {
+    "ok": 47,
+    "total": 47,
+    "misses": []
+  },
+  "structure": [],
+  "topicSlug": "incroci-a-tre-strade",
+  "blocksHash": "0ca1335c5400c34c9dab061bc5863b1cb1159618aafa1e3997113317ac8d61c2",
+  "verifiedBy": "openai:gpt-5.5-2026-04-23/verifier-v3",
+  "hintOverlap": {
+    "examples": [],
+    "sharedEightWordSequences": 0
+  },
+  "verifierUsage": {
+    "calls": 6,
+    "inputTokens": 12237,
+    "outputTokens": 3763
+  }
+}

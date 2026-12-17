@@ -1,16 +1,13 @@
 import { Metadata } from "next";
-import { AulaStudentPlayer } from "@/components/pages/Aula/AulaStudentPlayer";
+import { AulaLivePhone } from "@/components/aula-v2/LivePhone";
 
 export const metadata: Metadata = {
-  title: "Reglo Aula — Quiz",
+  title: "Reglo — Quiz in classe",
 };
 
-// Pagina pubblica (no auth, fuori da [locale]): lo studente ci arriva dal QR.
-export default async function AulaStudentPage({
-  params,
-}: {
-  params: Promise<{ code: string }>;
-}) {
+// Pagina pubblica (senza account): l'allievo ci arriva dal QR, che non porta la
+// lingua (/aula-live/<CODICE>). REG-978: telefono di Aula v2.
+export default async function AulaStudentPage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
-  return <AulaStudentPlayer code={code} />;
+  return <AulaLivePhone code={code.toUpperCase()} />;
 }

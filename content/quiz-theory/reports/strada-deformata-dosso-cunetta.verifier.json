@@ -1,0 +1,453 @@
+{
+  "model": "openai:gpt-5.5-2026-04-23/verifier-v3",
+  "checkedAt": "2026-12-16T23:53:39.002Z",
+  "usage": {
+    "calls": 7,
+    "inputTokens": 16408,
+    "outputTokens": 7100
+  },
+  "answers": [
+    {
+      "id": 91524,
+      "answer": "V",
+      "evidence": "Segnale: Strada deformata | Il segnale strada deformata presegnala un tratto di strada in cattivo stato o con pavimentazione irregolare."
+    },
+    {
+      "id": 91525,
+      "answer": "V",
+      "evidence": "Il limite massimo di velocità è un segnale di prescrizione: per questo la strada deformata si trova spesso abbinata a un limite di velocità."
+    },
+    {
+      "id": 91526,
+      "answer": "V",
+      "evidence": "Immagine: Pannello ESTESA, con le frecce verso l'alto ai lati dei metri: il tratto deformato è lungo 380 m"
+    },
+    {
+      "id": 91527,
+      "answer": "V",
+      "evidence": "Il segnale strada deformata presegnala un tratto di strada in cattivo stato o con pavimentazione irregolare."
+    },
+    {
+      "id": 91528,
+      "answer": "V",
+      "evidence": "Il segnale strada deformata presegnala un tratto di strada in cattivo stato o con pavimentazione irregolare."
+    },
+    {
+      "id": 91529,
+      "answer": "V",
+      "evidence": "Sono segnali di pericolo: hanno la forma di un triangolo equilatero con un vertice verso l'alto."
+    },
+    {
+      "id": 91530,
+      "answer": "V",
+      "evidence": "Di norma i segnali di pericolo si mettono 150 metri prima del punto in cui inizia il pericolo. | In pratica: strada dissestata, con il fondo irregolare."
+    },
+    {
+      "id": 91531,
+      "answer": "V",
+      "evidence": "In pratica: strada dissestata, con il fondo irregolare."
+    },
+    {
+      "id": 91532,
+      "answer": "V",
+      "evidence": "Quando è a fondo giallo, la strada deformata è quella dei cantieri stradali (i segnali dei lavori hanno il fondo giallo)."
+    },
+    {
+      "id": 91533,
+      "answer": "F",
+      "evidence": "non sono segnali di prescrizione, di obbligo o di precedenza"
+    },
+    {
+      "id": 91534,
+      "answer": "F",
+      "evidence": "Non riguarda la pendenza: non indica salite, discese, dossi, cunette, curve o tratti a visibilità limitata."
+    },
+    {
+      "id": 91535,
+      "answer": "F",
+      "evidence": "Non riguarda la pendenza: non indica salite, discese, dossi, cunette, curve o tratti a visibilità limitata."
+    },
+    {
+      "id": 91536,
+      "answer": "F",
+      "evidence": "Non riguarda la pendenza: non indica salite, discese, dossi, cunette, curve o tratti a visibilità limitata."
+    },
+    {
+      "id": 91537,
+      "answer": "F",
+      "evidence": "Non riguarda la pendenza: non indica salite, discese, dossi, cunette, curve o tratti a visibilità limitata."
+    },
+    {
+      "id": 91538,
+      "answer": "F",
+      "evidence": "Non riguarda la pendenza: non indica salite, discese, dossi, cunette, curve o tratti a visibilità limitata."
+    },
+    {
+      "id": 91539,
+      "answer": "F",
+      "evidence": "Segnale: Strada deformata | Non riguarda la pendenza: non indica salite, discese, dossi, cunette, curve o tratti a visibilità limitata."
+    },
+    {
+      "id": 91540,
+      "answer": "F",
+      "evidence": "Segnale: Strada deformata | Non riguarda la pendenza: non indica salite, discese, dossi, cunette, curve o tratti a visibilità limitata."
+    },
+    {
+      "id": 91541,
+      "answer": "F",
+      "evidence": "Segnale: Strada deformata | Non riguarda la pendenza: non indica salite, discese, dossi, cunette, curve o tratti a visibilità limitata."
+    },
+    {
+      "id": 91542,
+      "answer": "F",
+      "evidence": "Immagine: Pannello di distanza, solo i metri senza frecce: il pericolo inizia tra 320 m (non dice quanto è lungo)"
+    },
+    {
+      "id": 91543,
+      "answer": "V",
+      "evidence": "Prevedi che anche i veicoli che arrivano dal senso opposto possano sbandare."
+    },
+    {
+      "id": 91544,
+      "answer": "V",
+      "evidence": "Adegua la velocità alle condizioni del fondo stradale: moderala anche per evitare sollecitazioni e danni alle sospensioni."
+    },
+    {
+      "id": 91545,
+      "answer": "V",
+      "evidence": "Se trai un rimorchio, circola a velocità moderata."
+    },
+    {
+      "id": 91546,
+      "answer": "V",
+      "evidence": "Adegua la velocità alle condizioni del fondo stradale: moderala anche per evitare sollecitazioni e danni alle sospensioni."
+    },
+    {
+      "id": 91547,
+      "answer": "V",
+      "evidence": "Tieni saldamente il volante, per controllare possibili sbandamenti."
+    },
+    {
+      "id": 91548,
+      "answer": "F",
+      "evidence": "Strada deformata non significa carreggiata più stretta e non obbliga a circolare al centro della carreggiata"
+    },
+    {
+      "id": 91549,
+      "answer": "F",
+      "evidence": "Rallenta comunque, non solo se arrivano veicoli dal senso opposto; con scarsa visibilità rallenta ancora."
+    },
+    {
+      "id": 91550,
+      "answer": "F",
+      "evidence": "Strada deformata non significa carreggiata più stretta e non obbliga a circolare al centro della carreggiata"
+    },
+    {
+      "id": 91551,
+      "answer": "F",
+      "evidence": "Non vieta il sorpasso."
+    },
+    {
+      "id": 91552,
+      "answer": "F",
+      "evidence": "Rallenta comunque, non solo se arrivano veicoli dal senso opposto; con scarsa visibilità rallenta ancora."
+    },
+    {
+      "id": 91553,
+      "answer": "V",
+      "evidence": "Segnale: Dosso | Il segnale Dosso (fig. II.2) presegnala una anomalia altimetrica convessa della strada che limita la visibilità."
+    },
+    {
+      "id": 91554,
+      "answer": "V",
+      "evidence": "Il segnale Dosso (fig. II.2) presegnala una anomalia altimetrica convessa della strada che limita la visibilità."
+    },
+    {
+      "id": 91555,
+      "answer": "V",
+      "evidence": "Segnale: Dosso | Di norma i segnali di pericolo si mettono 150 metri prima del punto in cui inizia il pericolo."
+    },
+    {
+      "id": 91556,
+      "answer": "V",
+      "evidence": "Il pericolo è la visibilità limitata."
+    },
+    {
+      "id": 91557,
+      "answer": "V",
+      "evidence": "Convessa vuol dire che la strada sale e poi scende"
+    },
+    {
+      "id": 91558,
+      "answer": "V",
+      "evidence": "è una variazione di pendenza, una salita seguita da una discesa, e dalla salita non si vede cosa c'è oltre la cima."
+    },
+    {
+      "id": 91559,
+      "answer": "F",
+      "evidence": "Segnale: Dosso"
+    },
+    {
+      "id": 91560,
+      "answer": "F",
+      "evidence": "Segnale: Dosso | Si somigliano, ma ognuno indica una cosa diversa e non si scambiano tra loro."
+    },
+    {
+      "id": 91561,
+      "answer": "F",
+      "evidence": "Non indica un ponte, una galleria, lavori in corso o una strada in cattivo stato."
+    },
+    {
+      "id": 91562,
+      "answer": "F",
+      "evidence": "Si somigliano, ma ognuno indica una cosa diversa e non si scambiano tra loro. | Il segnale strada deformata presegnala un tratto di strada in cattivo stato o con pavimentazione irregolare."
+    },
+    {
+      "id": 91563,
+      "answer": "F",
+      "evidence": "Non indica un ponte, una galleria, lavori in corso o una strada in cattivo stato."
+    },
+    {
+      "id": 91564,
+      "answer": "F",
+      "evidence": "Non indica un ponte, una galleria, lavori in corso o una strada in cattivo stato."
+    },
+    {
+      "id": 91565,
+      "answer": "F",
+      "evidence": "Non indica un ponte, una galleria, lavori in corso o una strada in cattivo stato."
+    },
+    {
+      "id": 91566,
+      "answer": "V",
+      "evidence": "Il conducente deve regolare la velocità nei tratti di strada a visibilità limitata."
+    },
+    {
+      "id": 91567,
+      "answer": "V",
+      "evidence": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza dei dossi."
+    },
+    {
+      "id": 91568,
+      "answer": "V",
+      "evidence": "Il dosso è tutto il tratto, salita e discesa: inversione di marcia, fermata e sosta sono vietate sia sul tratto in salita sia sul tratto in discesa del dosso."
+    },
+    {
+      "id": 91569,
+      "answer": "V",
+      "evidence": "Il divieto di sorpasso nasce dalla scarsa visibilità: riguarda la salita, prima della cima, per esempio su una strada a doppio senso con due sole corsie."
+    },
+    {
+      "id": 91570,
+      "answer": "V",
+      "evidence": "Segnale: Dosso | Sono segnali di pericolo: hanno la forma di un triangolo equilatero con un vertice verso l'alto."
+    },
+    {
+      "id": 91571,
+      "answer": "V",
+      "evidence": "Per presegnalare i dossi artificiali si usa il segnale Dosso."
+    },
+    {
+      "id": 91572,
+      "answer": "F",
+      "evidence": "da soli non vietano niente (né il transito di alcun veicolo, né il sorpasso)."
+    },
+    {
+      "id": 91573,
+      "answer": "F",
+      "evidence": "Nel tratto in discesa la visibilità è tornata e il sorpasso non è vietato per il dosso."
+    },
+    {
+      "id": 91574,
+      "answer": "F",
+      "evidence": "non sono segnali di prescrizione, di obbligo o di precedenza"
+    },
+    {
+      "id": 91575,
+      "answer": "F",
+      "evidence": "inversione di marcia, fermata e sosta sono vietate sia sul tratto in salita sia sul tratto in discesa del dosso."
+    },
+    {
+      "id": 91576,
+      "answer": "F",
+      "evidence": "non sono segnali di prescrizione, di obbligo o di precedenza"
+    },
+    {
+      "id": 91577,
+      "answer": "V",
+      "evidence": "Segnale: Cunetta | Il segnale Cunetta presegnala una anomalia altimetrica concava della strada."
+    },
+    {
+      "id": 91578,
+      "answer": "V",
+      "evidence": "Il segnale Cunetta presegnala una anomalia altimetrica concava della strada."
+    },
+    {
+      "id": 91579,
+      "answer": "V",
+      "evidence": "Segnale: Cunetta | Sono segnali di pericolo: hanno la forma di un triangolo equilatero con un vertice verso l'alto."
+    },
+    {
+      "id": 91580,
+      "answer": "V",
+      "evidence": "la strada scende e poi risale, un tratto in discesa seguito da uno in salita."
+    },
+    {
+      "id": 91581,
+      "answer": "V",
+      "evidence": "con forti piogge il tratto può allagarsi."
+    },
+    {
+      "id": 91582,
+      "answer": "F",
+      "evidence": "Non indica un dosso, una banchina cedevole, un restringimento della carreggiata o una strada in cattivo stato."
+    },
+    {
+      "id": 91583,
+      "answer": "F",
+      "evidence": "Tre segnali avvisano che il piano della strada cambia: strada deformata, dosso e cunetta. | ognuno indica una cosa diversa e non si scambiano tra loro."
+    },
+    {
+      "id": 91584,
+      "answer": "F",
+      "evidence": "Segnale: Cunetta | Non indica un dosso, una banchina cedevole, un restringimento della carreggiata o una strada in cattivo stato."
+    },
+    {
+      "id": 91585,
+      "answer": "F",
+      "evidence": "Segnale: Cunetta | Il segnale Cunetta presegnala una anomalia altimetrica concava della strada. | Il segnale strada deformata presegnala un tratto di strada in cattivo stato o con pavimentazione irregolare."
+    },
+    {
+      "id": 91586,
+      "answer": "F",
+      "evidence": "Segnale: Cunetta | Concava è il contrario del dosso: la strada scende e poi risale, un tratto in discesa seguito da uno in salita."
+    },
+    {
+      "id": 91587,
+      "answer": "F",
+      "evidence": "Segnale: Cunetta | Non indica un dosso, una banchina cedevole, un restringimento della carreggiata o una strada in cattivo stato."
+    },
+    {
+      "id": 91588,
+      "answer": "F",
+      "evidence": "Segnale: Cunetta | Non indica un dosso, una banchina cedevole, un restringimento della carreggiata o una strada in cattivo stato."
+    },
+    {
+      "id": 91589,
+      "answer": "V",
+      "evidence": "Segnale: Cunetta | Modera la velocità: così mantieni il controllo del veicolo e non danneggi le sospensioni."
+    },
+    {
+      "id": 91590,
+      "answer": "V",
+      "evidence": "Segnale: Cunetta | Modera la velocità: così mantieni il controllo del veicolo e non danneggi le sospensioni."
+    },
+    {
+      "id": 91591,
+      "answer": "V",
+      "evidence": "Segnale: Cunetta | Tieni il volante con una presa più sicura."
+    },
+    {
+      "id": 91592,
+      "answer": "V",
+      "evidence": "Segnale: Cunetta | Sul fondo della cunetta possono accumularsi acqua, fango e detriti: con forti piogge il tratto può allagarsi."
+    },
+    {
+      "id": 91593,
+      "answer": "V",
+      "evidence": "Segnale: Cunetta | Sul fondo della cunetta possono accumularsi acqua, fango e detriti: con forti piogge il tratto può allagarsi."
+    },
+    {
+      "id": 91594,
+      "answer": "F",
+      "evidence": "Segnale: Cunetta | Rallenta anche se la cunetta si vede bene, non solo se arrivano veicoli dal senso opposto."
+    },
+    {
+      "id": 91595,
+      "answer": "F",
+      "evidence": "Segnale: Cunetta | Rallenta anche se la cunetta si vede bene, non solo se arrivano veicoli dal senso opposto."
+    },
+    {
+      "id": 91596,
+      "answer": "F",
+      "evidence": "Segnale: Cunetta | Attenzione nei quiz: La cunetta non vieta il sorpasso, tanto meno su una strada a senso unico."
+    },
+    {
+      "id": 91597,
+      "answer": "F",
+      "evidence": "Segnale: Cunetta | Non indica un dosso, una banchina cedevole, un restringimento della carreggiata o una strada in cattivo stato."
+    }
+  ],
+  "support": [
+    {
+      "index": 1,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 3,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 6,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 8,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 9,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 12,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 14,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 20,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 22,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 24,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 25,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 26,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 28,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 32,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

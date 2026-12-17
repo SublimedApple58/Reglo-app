@@ -2,7 +2,6 @@ import "server-only";
 
 import { randomUUID } from "crypto";
 import {
-  CopyObjectCommand,
   DeleteObjectCommand,
   GetObjectCommand,
   PutObjectCommand,
@@ -18,15 +17,11 @@ import {
  * Reglo Aula — store del pacchetto slide (.rppt) su R2.
  *
  * Il pacchetto è un oggetto JSON; il DB tiene solo `AulaLesson.packageR2Key`.
- * Template Reglo: `aula/templates/{lessonId}.json`.
- * Fork autoscuola: `aula/{companyId}/{lessonId}.json`.
+ * Presentazione dell'autoscuola: `aula/{companyId}/{lessonId}.json`.
  * Asset immagine:  `aula/{companyId}/assets/{uuid}.{ext}`.
  *
  * Vedi docs/features/reglo-aula.md.
  */
-
-export const templatePackageKey = (lessonId: string) =>
-  `aula/templates/${lessonId}.json`;
 
 export const companyPackageKey = (companyId: string, lessonId: string) =>
   `aula/${companyId}/${lessonId}.json`;
@@ -78,19 +73,6 @@ export async function savePackage(
 }
 
 /** Copia il pacchetto da una key all'altra (fork template → company). */
-export async function copyPackage(
-  srcKey: string,
-  destKey: string,
-): Promise<void> {
-  await getR2Client().send(
-    new CopyObjectCommand({
-      Bucket: getR2Bucket(),
-      CopySource: `${getR2Bucket()}/${srcKey}`,
-      Key: destKey,
-    }),
-  );
-}
-
 /**
  * Elimina il pacchetto slide da R2 (best-effort). NON tocca gli asset immagine:
  * vivono in `aula/{companyId}/assets/` — namespace company-wide potenzialmente

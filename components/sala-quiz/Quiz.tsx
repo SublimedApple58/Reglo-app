@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { hintParagraphs, salaApi, type StartedQuiz } from "./api";
+import { hintParagraphs, salaApi, type StartedQuiz, type TheoryTopicLink } from "./api";
+import { LessonSheet } from "./Theory";
 import { clock, truthLabel } from "./format";
 import type { QuizKind } from "./SalaQuizApp";
 import { Button, IconButton, IconX, Sheet, cx } from "./ui";
@@ -65,6 +66,9 @@ export function Quiz({
   const [exitOpen, setExitOpen] = useState(false);
   const [submitOpen, setSubmitOpen] = useState(false);
   const [timeLeft, setTimeLeft] = useState<number | null>(started.timeLimitSec);
+  // REG-978: il tema di teoria di ogni domanda sbagliata (arriva con la risposta).
+  const [topics, setTopics] = useState<Record<number, TheoryTopicLink | null>>({});
+  const [lesson, setLesson] = useState<TheoryTopicLink | null>(null);
   const [elapsed, setElapsed] = useState(0);
   const pending = useRef<Promise<unknown>[]>([]);
   // All'esame le risposte partono una dopo l'altra: cambiando idea in fretta
@@ -134,10 +138,17 @@ export function Quiz({
     setWrong(newWrong);
     if (isCorrect) setCorrect((c) => c + 1);
 
-    const req = salaApi.answer(started.sessionId, q.id, value).catch((e) => {
-      onError(e);
-      throw e;
-    });
+    const at = index;
+    const req = salaApi
+      .answer(started.sessionId, q.id, value)
+      .then((r) => {
+        if (!isCorrect && r.theoryTopic) setTopics((t) => ({ ...t, [at]: r.theoryTopic ?? null }));
+        return r;
+      })
+      .catch((e) => {
+        onError(e);
+        throw e;
+      });
     pending.current.push(req);
 
     if (isScheda && newWrong > MAX_ERRORS) {
@@ -187,7 +198,7 @@ export function Quiz({
   // spostano fra le domande.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (exitOpen || submitOpen) return;
+      if (exitOpen || submitOpen || lesson) return;
       const k = e.key.toLowerCase();
       if (examLike) {
         if (k === "v") respond(true);
@@ -309,8 +320,21 @@ export function Quiz({
 
           {showFeedback ? (
             <div className={cx(s.hint, s.fade)}>
-              <div className={s.hintTitle} style={{ color: answer === q.correctAnswer ? "var(--lime-ink)" : "var(--danger)" }}>
-                {answer === q.correctAnswer ? "Giusto" : `Sbagliato: era ${truthLabel(q.correctAnswer)}`}
+              <div className={s.hintHead}>
+                <div className={s.hintTitle} style={{ color: answer === q.correctAnswer ? "var(--lime-ink)" : "var(--danger)" }}>
+                  {answer === q.correctAnswer ? "Giusto" : `Sbagliato: era ${truthLabel(q.correctAnswer)}`}
+                </div>
+                {answer !== q.correctAnswer && topics[index] ? (
+                  <Button
+                    variant="secondary"
+                    size="small"
+                    className={s.fade}
+                    onClick={() => setLesson(topics[index] ?? null)}
+                    testId="sala-review-topic"
+                  >
+                    Ripassa il tema
+                  </Button>
+                ) : null}
               </div>
               {hint.map((p, i) => (
                 <p key={i}>{p}</p>
@@ -423,6 +447,8 @@ export function Quiz({
           </Button>
         </div>
       </Sheet>
+
+      <LessonSheet topic={lesson} onClose={() => setLesson(null)} onError={onError} />
 
       <Sheet open={exitOpen} label="Esci dal quiz" onClose={() => setExitOpen(false)}>
         <h2 className={s.title}>Vuoi uscire dal quiz?</h2>

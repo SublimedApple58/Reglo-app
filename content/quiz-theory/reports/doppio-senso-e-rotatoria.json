@@ -1,0 +1,67 @@
+{
+  "gate": "gate-v1",
+  "passed": true,
+  "quotes": {
+    "found": 4,
+    "items": [
+      {
+        "ref": "CdS art. 39 c. 1 lett. A",
+        "found": true,
+        "index": 1,
+        "quote": "segnali di pericolo: preavvisano l'esistenza di pericoli, ne indicano la natura e impongono ai conducenti di tenere un comportamento prudente",
+        "source": "cds-art-39",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140"
+      },
+      {
+        "ref": "Reg. art. 96 c. 1",
+        "found": true,
+        "index": 4,
+        "quote": "Il segnale DOPPIO SENSO DI CIRCOLAZIONE (fig. II.26) deve essere usato per presegnalare un tratto di strada dove la circolazione si svolge nei due sensi sulla stessa carreggiata, quando nel tratto di strada precedente la circolazione è regolata a senso unico.",
+        "source": "reg-art-96",
+        "textHash": "68b4537ab32e386b605fec7d9e00a45fe2ad9fa8e9376740041419da90e3ed93"
+      },
+      {
+        "ref": "Reg. art. 96 c. 6",
+        "found": true,
+        "index": 10,
+        "quote": "Il segnale CIRCOLAZIONE ROTATORIA (fig. II.27) deve essere installato sulle strade extraurbane per presegnalare una intersezione tra due o più strade regolamentate con circolazione rotatoria. Nei centri abitati può essere usato solo quando le condizioni del traffico ne consigliano l'impiego per motivi di sicurezza.",
+        "source": "reg-art-96",
+        "textHash": "68b4537ab32e386b605fec7d9e00a45fe2ad9fa8e9376740041419da90e3ed93"
+      },
+      {
+        "ref": "all. II punto 2.1.1",
+        "found": true,
+        "index": null,
+        "quote": "in particolare: segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "source": "dlgs-59-2011-all-2",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910"
+      }
+    ],
+    "total": 4
+  },
+  "support": {
+    "ok": 3,
+    "total": 3,
+    "notSupported": []
+  },
+  "failures": [],
+  "checkedAt": "2026-12-17T00:04:52.264Z",
+  "questions": {
+    "ok": 20,
+    "total": 20,
+    "misses": []
+  },
+  "structure": [],
+  "topicSlug": "doppio-senso-e-rotatoria",
+  "blocksHash": "da636eecfb1dce8762f3ce7b7869254c99109d07a84fb31a737795631cc1e379",
+  "verifiedBy": "openai:gpt-5.5-2026-04-23/verifier-v3",
+  "hintOverlap": {
+    "examples": [],
+    "sharedEightWordSequences": 0
+  },
+  "verifierUsage": {
+    "calls": 4,
+    "inputTokens": 4225,
+    "outputTokens": 1322
+  }
+}

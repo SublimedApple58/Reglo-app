@@ -1,0 +1,256 @@
+{
+  "chapterNumber": 2,
+  "intro": {
+    "slug": "segnali-di-pericolo",
+    "title": "Segnali di pericolo",
+    "sources": [
+      "cds-art-39",
+      "reg-art-84",
+      "dlgs-59-2011-all-2"
+    ]
+  },
+  "topics": [
+    {
+      "slug": "strada-deformata-dosso-cunetta",
+      "title": "Strada deformata, dosso e cunetta",
+      "codes": [
+        "02001",
+        "02002",
+        "02003",
+        "02004",
+        "02005",
+        "02006"
+      ],
+      "sources": [
+        "reg-art-84",
+        "reg-art-81",
+        "reg-art-85",
+        "reg-art-31",
+        "reg-art-179",
+        "cds-art-141",
+        "cds-art-154",
+        "cds-art-158",
+        "cds-art-148",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "curve-pericolose",
+      "title": "Curve pericolose",
+      "codes": [
+        "02007",
+        "02008",
+        "02009",
+        "02010",
+        "02011",
+        "02012",
+        "02013",
+        "02014"
+      ],
+      "sources": [
+        "reg-art-86",
+        "reg-art-84",
+        "reg-art-81",
+        "cds-art-141",
+        "cds-art-143",
+        "cds-art-148",
+        "cds-art-154",
+        "cds-art-158",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "passaggi-a-livello",
+      "title": "Passaggi a livello con e senza barriere",
+      "codes": [
+        "02015",
+        "02016",
+        "02017",
+        "02018"
+      ],
+      "sources": [
+        "reg-art-84",
+        "reg-art-81",
+        "cds-art-147",
+        "reg-art-87",
+        "cds-art-44",
+        "cds-art-148",
+        "cds-art-158",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "croce-di-sant-andrea",
+      "title": "Croce di Sant'Andrea e pannelli distanziometrici",
+      "codes": [
+        "02019",
+        "02020",
+        "02021"
+      ],
+      "sources": [
+        "reg-art-87",
+        "cds-art-147",
+        "reg-art-81",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "tram-pedoni-ciclisti",
+      "title": "Tram, pedoni e ciclisti che attraversano",
+      "codes": [
+        "02022",
+        "02023",
+        "02024",
+        "02025",
+        "02026",
+        "02027"
+      ],
+      "sources": [
+        "reg-art-84",
+        "reg-art-81",
+        "reg-art-88",
+        "cds-art-145",
+        "cds-art-148",
+        "cds-art-191",
+        "cds-art-141",
+        "cds-art-158",
+        "cds-art-40",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "discesa-e-salita",
+      "title": "Discesa pericolosa e salita ripida",
+      "codes": [
+        "02028",
+        "02029",
+        "02030"
+      ],
+      "sources": [
+        "reg-art-84",
+        "reg-art-89",
+        "reg-art-81",
+        "cds-art-141",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "strettoie-e-ponte-mobile",
+      "title": "Strettoie e ponte mobile",
+      "codes": [
+        "02031",
+        "02032",
+        "02033",
+        "02034"
+      ],
+      "sources": [
+        "reg-art-84",
+        "reg-art-90",
+        "cds-art-141",
+        "reg-art-31",
+        "reg-art-91",
+        "reg-art-87",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "fondo-stradale",
+      "title": "Strada sdrucciolevole, pietrisco e banchina cedevole",
+      "codes": [
+        "02035",
+        "02036",
+        "02043",
+        "02053"
+      ],
+      "sources": [
+        "cds-art-39",
+        "reg-art-93",
+        "reg-art-98",
+        "reg-art-31",
+        "reg-art-92",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "bambini-e-animali",
+      "title": "Bambini e animali",
+      "codes": [
+        "02037",
+        "02038",
+        "02039",
+        "02040"
+      ],
+      "sources": [
+        "cds-art-39",
+        "reg-art-94",
+        "cds-art-141",
+        "cds-art-148",
+        "reg-art-95",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "doppio-senso-e-rotatoria",
+      "title": "Doppio senso di circolazione e rotatoria",
+      "codes": [
+        "02041",
+        "02051"
+      ],
+      "sources": [
+        "cds-art-39",
+        "reg-art-96",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "banchina-portuale-e-caduta-massi",
+      "title": "Banchina portuale e caduta massi",
+      "codes": [
+        "02042",
+        "02044",
+        "02045"
+      ],
+      "sources": [
+        "cds-art-39",
+        "reg-art-97",
+        "reg-art-98",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "semafori",
+      "title": "Semaforo verticale e orizzontale",
+      "codes": [
+        "02046",
+        "02054"
+      ],
+      "sources": [
+        "reg-art-84",
+        "reg-art-99",
+        "reg-art-81",
+        "cds-art-141",
+        "reg-art-31",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "altri-pericoli",
+      "title": "Aerei, vento, incendio e altri pericoli",
+      "codes": [
+        "02047",
+        "02048",
+        "02049",
+        "02050",
+        "02052"
+      ],
+      "sources": [
+        "reg-art-84",
+        "reg-art-100",
+        "reg-art-101",
+        "reg-art-102",
+        "reg-art-103",
+        "dlgs-59-2011-all-2"
+      ]
+    }
+  ]
+}
