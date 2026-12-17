@@ -85,8 +85,25 @@ C'è un'alternativa: una colonna additiva `CompanyMember.enrolledBeforeGestional
 4. **Documentazione, verifica a 390 px con Playwright e QA su staging.**
 
 ## Stato
-- **Fatto:** analisi di prodotto (17/12); risposte di Tiziano alle 3 domande (17/12).
-- **In corso:** Fase 1 — regola server, A, contratto su carta, D, test.
-- **Prossimo passo:** `lib/autoscuole/fascicolo/existing-students.ts` (scelta, `gestionaleSince`, regola «già iscritto», cancello effettivo), poi uso in `gate.ts`, `first-access-gate.ts`, route `me/fascicolo`, `staff-rows.ts`, azioni del fascicolo, `load-app-dossier.ts`, `profile/route.ts`.
-- **Decisioni:** vedi «Decisioni di Tiziano sulle domande». Scelta assente = come «no». Fallback di `gestionaleSince` per le autoscuole già accese = 8/12/2026 (rilascio REG-961).
-- **File toccati:** questo piano.
+- **Fatto:**
+  - analisi di prodotto e risposte di Tiziano (17/12);
+  - **Fase 1** (17/12): regola server dei già iscritti, A, contratto su carta, D e test. Typecheck e lint puliti; unit 2040 e integration 260 verdi. `portal-variant` è andato in timeout una volta sotto carico e da solo passa.
+- **In corso:** niente. Si aspetta il via per la Fase 2.
+- **Prossimo passo (Fase 2):**
+  - `updateCompanyService` (`lib/actions/backoffice.actions.ts`): alla prima accensione scrivere `limits.gestionaleSince` (ISO, solo se manca); salvataggio del servizio e `convertCompanyCases` in una `prisma.$transaction` (timeout 30 s), con le scritture d'accensione raccolte in un punto solo, pronto per G e I;
+  - `BackofficeGestionaleCard`: scelta «Allievi già iscritti» con due opzioni (non bloccarli / fascicolo a tutti), visibile col modulo acceso, mai componenti nativi, 390 px;
+  - schema zod dei limits se serve.
+- **Decisioni:**
+  - vedi «Decisioni di Tiziano sulle domande»;
+  - scelta assente = come «no»;
+  - fallback di `gestionaleSince` = 8/12/2026 (rilascio REG-961);
+  - con «no» la route del fascicolo risponde `enabled:false` al già iscritto: l'app non va toccata;
+  - il cancello si ricava alla lettura (`effectiveDossierGate`), niente scritture in massa;
+  - con «no» anche un `pending_review` già scritto da un Primo accesso precedente vale aperto;
+  - il contratto su carta vale per tutti i già iscritti, con tutte e due le scelte. Non si scrivono firme finte: `contractOnPaper` arriva al fascicolo e alla vista della segreteria («Firmato su carta, prima del gestionale») e lo stato del contratto ha `onPaper`;
+  - D: il nome è bloccato solo per un allievo con il fascicolo attivo; il cellulare cambiato si salva comunque e il 403 lo dice (`phoneSaved: true`).
+- **Aperto:** la firma del genitore dei minorenni già iscritti (voce «Firma del genitore») resta da fare. Anche il genitore ha firmato su carta: da chiedere a Tiziano.
+- **File toccati (Fase 1):**
+  - nuovi: `lib/autoscuole/fascicolo/existing-students.ts`, `existing-students-server.ts`;
+  - modificati: `lib/services.ts`, `app/api/autoscuole/me/fascicolo/route.ts`, `app/api/mobile/profile/route.ts`, `lib/autoscuole/fascicolo/first-access-gate.ts`, `staff-rows.ts`, `staff-view.ts`, `lib/autoscuole/student-checks/load-app-dossier.ts`, `lib/autoscuole/enrollment/student-contract-service.ts`, `lib/actions/autoscuole-fascicolo.actions.ts`, `lib/actions/autoscuole.actions.ts`;
+  - test: `fascicolo-existing-students`, `fascicolo-first-access`, `fascicolo-route-status`, `fascicolo-staff`, `load-app-dossier`, `mobile-profile-name`, `reg965-go-refusal`.

@@ -3,7 +3,11 @@ const gestionale = jest.fn();
 const loadAppDossier = jest.fn();
 
 jest.mock("@/db/prisma", () => ({ prisma: {} }));
-jest.mock("@/lib/autoscuole/gestionale", () => ({ isGestionaleEnabled: (...a: unknown[]) => gestionale(...a) }));
+// REG-872: `null` = modulo spento; altrimenti la scelta sui già iscritti.
+jest.mock("@/lib/autoscuole/fascicolo/existing-students-server", () => ({
+  loadExistingStudentsPolicy: (...a: unknown[]) => gestionale(...a),
+}));
+const ON = { since: new Date("2026-12-10T00:00:00Z"), mode: "skip", chosen: true };
 jest.mock("@/lib/autoscuole/student-checks/load-app-dossier", () => ({
   loadAppDossier: (...a: unknown[]) => loadAppDossier(...a),
 }));
@@ -110,7 +114,7 @@ describe("«Primo accesso» nel cancello del fascicolo (REG-965)", () => {
   describe("al primo accesso", () => {
     const db = () => {
       const state = {
-        members: [{ companyId: "c1", licenseCategory: "B" }],
+        members: [{ companyId: "c1", licenseCategory: "B", createdAt: new Date("2026-12-16T00:00:00Z") }],
         user: rows().user,
         documents: rows().documents,
         updates: [] as unknown[],
@@ -137,7 +141,7 @@ describe("«Primo accesso» nel cancello del fascicolo (REG-965)", () => {
     });
 
     it("modulo spento: non legge il fascicolo e non scrive niente", async () => {
-      gestionale.mockResolvedValue(false);
+      gestionale.mockResolvedValue(null);
       const { client, state } = db();
       expect(await applyFirstAccessGate(STUDENT, client as never)).toEqual([]);
       expect(loadAppDossier).not.toHaveBeenCalled();
@@ -145,7 +149,7 @@ describe("«Primo accesso» nel cancello del fascicolo (REG-965)", () => {
     });
 
     it("fascicolo caricato tutto dalla segreteria: entra, il cancello non si scrive", async () => {
-      gestionale.mockResolvedValue(true);
+      gestionale.mockResolvedValue(ON);
       loadAppDossier.mockResolvedValue(dossier());
       const { client, state } = db();
       expect(await applyFirstAccessGate(STUDENT, client as never)).toEqual([]);
@@ -153,7 +157,7 @@ describe("«Primo accesso» nel cancello del fascicolo (REG-965)", () => {
     });
 
     it("fascicolo incompleto: aspetta la conferma, senza toccare la fase", async () => {
-      gestionale.mockResolvedValue(true);
+      gestionale.mockResolvedValue(ON);
       loadAppDossier.mockResolvedValue(dossier({ identity_document: "todo" }));
       const { client, state } = db();
       expect(await applyFirstAccessGate(STUDENT, client as never)).toEqual(["c1"]);
@@ -165,8 +169,20 @@ describe("«Primo accesso» nel cancello del fascicolo (REG-965)", () => {
       ]);
     });
 
+    it("REG-872: il già iscritto all'accensione non passa di qui, con tutte e due le scelte", async () => {
+      for (const mode of ["skip", "dossier"]) {
+        gestionale.mockResolvedValue({ ...ON, mode });
+        loadAppDossier.mockResolvedValue(dossier({ identity_document: "todo" }));
+        const { client, state } = db();
+        state.members = [{ companyId: "c1", licenseCategory: "B", createdAt: new Date("2026-11-01T00:00:00Z") }];
+        expect(await applyFirstAccessGate(STUDENT, client as never)).toEqual([]);
+        expect(state.updates).toEqual([]);
+      }
+      expect(loadAppDossier).not.toHaveBeenCalled();
+    });
+
     it("guarda solo chi non è mai passato dal cancello", async () => {
-      gestionale.mockResolvedValue(true);
+      gestionale.mockResolvedValue(ON);
       const { client } = db();
       client.companyMember.findMany.mockResolvedValueOnce([]);
       expect(await applyFirstAccessGate(STUDENT, client as never)).toEqual([]);

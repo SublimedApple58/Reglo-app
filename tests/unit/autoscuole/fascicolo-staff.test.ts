@@ -111,7 +111,7 @@ function input(over: Partial<StaffFascicoloInput> = {}, row: PersonalDataRow = L
       hasPhoto: partial.photo.present,
       hasSignature: partial.signature.present,
       displayName: partial.student.name,
-      contractSigned: Boolean(partial.contract.signedAt),
+      contractSigned: Boolean(partial.contract.signedAt || partial.contract.onPaper),
       pendingReview: { photo_signature: partial.photo.present && !photoVerified },
       redos: partial.redos,
       today: TODAY,
@@ -120,6 +120,15 @@ function input(over: Partial<StaffFascicoloInput> = {}, row: PersonalDataRow = L
 }
 
 describe("fascicolo per la segreteria (REG-865)", () => {
+  it("REG-872: già iscritto, contratto firmato su carta → riga a posto, niente «Da firmare»", () => {
+    const view = buildStaffFascicolo(input({ contract: { signedAt: null, onPaper: true, docs: [] } }));
+    const contract = view.sections.signatures.find((r) => r.id === "contract");
+    expect(contract).toMatchObject({ value: null, strong: false });
+    expect(contract?.description).toBe("Firmato su carta, prima del gestionale");
+    expect(view.missing).toEqual([]);
+    expect(view.lead).toMatchObject({ kind: "complete" });
+  });
+
   it("tutto a posto: «Fascicolo completo», niente da confermare", () => {
     const view = buildStaffFascicolo(input());
     expect(view.lead).toMatchObject({ kind: "complete", title: "Fascicolo completo" });

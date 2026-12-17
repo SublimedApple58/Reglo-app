@@ -24,6 +24,7 @@ import {
 } from "@/lib/autoscuole/student-checks/load-app-dossier";
 import { getServiceLimits, normalizeCompanyServices } from "@/lib/services";
 
+import { contractOnPaperFor, existingStudentsPolicy, withEffectiveGate } from "./existing-students";
 import { awaitsApproval } from "./gate";
 import { activeRedos, type RedoRow } from "./redo";
 import { redoContentOf } from "./redo-content";
@@ -69,7 +70,10 @@ type DocumentRow = Prisma.AutoscuolaDocumentGetPayload<{ select: typeof document
 
 export type FascicoloStudentRows = {
   user: Prisma.UserGetPayload<{ select: typeof staffUserSelect }>;
+  /** `dossierGate` è già quello da leggere (REG-872: scelta sui già iscritti). */
   member: { studentPhase: string; licenseCategory: string | null; dossierGate: string | null };
+  /** REG-872: già iscritto all'accensione, contratto firmato su carta. */
+  contractOnPaper?: boolean;
   /** Categoria del percorso aperto: decide i documenti richiesti. */
   pathCategory: string | null;
   currentCase: Prisma.AutoscuolaCaseGetPayload<{ select: typeof caseSelect }> | null;
@@ -115,12 +119,13 @@ export async function fetchFascicoloRows(company: FascicoloCompany, studentIds?:
       autoscuolaRole: "STUDENT",
       ...(studentIds ? { userId: { in: studentIds } } : { studentPhase: { in: [...OPEN_PHASES] } }),
     },
-    select: { userId: true, studentPhase: true, licenseCategory: true, dossierGate: true },
+    select: { userId: true, studentPhase: true, licenseCategory: true, dossierGate: true, createdAt: true },
   });
   const ids = members.map((m) => m.userId);
-  const settings = documentSettings(
-    getServiceLimits(normalizeCompanyServices(company.services), "AUTOSCUOLE").gestionaleDocuments,
-  );
+  const limits = getServiceLimits(normalizeCompanyServices(company.services), "AUTOSCUOLE");
+  const settings = documentSettings(limits.gestionaleDocuments);
+  // REG-872: la scelta dell'autoscuola sugli allievi già iscritti all'accensione.
+  const policy = existingStudentsPolicy(limits as Record<string, unknown>);
   if (!ids.length) return { students: new Map(), templates: [], settings };
 
   const scope = { companyId, studentId: { in: ids } };
@@ -196,7 +201,12 @@ export async function fetchFascicoloRows(company: FascicoloCompany, studentIds?:
     const own = casesOf.get(member.userId) ?? [];
     students.set(member.userId, {
       user,
-      member: { studentPhase: member.studentPhase, licenseCategory: member.licenseCategory, dossierGate: member.dossierGate },
+      member: {
+        studentPhase: member.studentPhase,
+        licenseCategory: member.licenseCategory,
+        dossierGate: withEffectiveGate(member, policy).dossierGate,
+      },
+      contractOnPaper: contractOnPaperFor(member, policy),
       pathCategory: pathsOf.get(member.userId)?.[0]?.licenseCategory ?? null,
       currentCase: own.find((c) => c.licensePath?.status === "active") ?? own[0] ?? null,
       documents: documentsOf.get(member.userId) ?? [],
@@ -260,7 +270,7 @@ export function assembleStaffFascicolo(
       redos: rows.redos,
       redoRequesters,
     },
-    { studentId, licenseCategory: member.licenseCategory },
+    { studentId, licenseCategory: member.licenseCategory, contractOnPaper: rows.contractOnPaper === true },
     now,
   );
 
@@ -345,6 +355,8 @@ export function assembleStaffFascicolo(
     contract: {
       // Fatta solo con contratto e informativa in vigore firmati dall'allievo (REG-858).
       signedAt: contractDone && studentSigned ? romeDay(studentSigned.signedAt) : null,
+      // REG-872: già iscritto, firmato su carta prima del modulo.
+      onPaper: contractDone && !studentSigned && rows.contractOnPaper === true,
       docs: options.contractDocs ?? [],
     },
     guardian: guardian

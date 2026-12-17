@@ -11,6 +11,7 @@ import {
   awaitsApproval,
   keepsPhaseOnApproval,
 } from "@/lib/autoscuole/fascicolo/gate";
+import { existingStudentsPolicy, withEffectiveGate } from "@/lib/autoscuole/fascicolo/existing-students";
 import { loadGoReadiness } from "@/lib/autoscuole/fascicolo/load-staff-fascicolo";
 import { PUSH_ONLY, notifyAutoscuolaUser } from "@/lib/autoscuole/notify";
 import { isOwner } from "@/lib/autoscuole/roles";
@@ -136,9 +137,12 @@ export async function approveStudentsDossier(input: z.infer<typeof approveSchema
     const members = (
       await prisma.companyMember.findMany({
         where: { companyId, userId: { in: payload.studentIds }, autoscuolaRole: "STUDENT" },
-        select: { userId: true, studentPhase: true, dossierGate: true },
+        select: { userId: true, studentPhase: true, dossierGate: true, createdAt: true },
       })
-    ).filter(awaitsApproval);
+    )
+      // REG-872: per i già iscritti il cancello lo decide la scelta dell'autoscuola.
+      .map((member) => withEffectiveGate(member, existingStudentsPolicy(service?.limits as Record<string, unknown> | null)))
+      .filter(awaitsApproval);
     // REG-965: chi ha già una fase (creato dalla segreteria, in attesa dopo il
     // «Primo accesso») la tiene: si approva e basta. La fase si sceglie solo
     // per chi è ancora «In attesa».

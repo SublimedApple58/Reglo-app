@@ -4,6 +4,10 @@
  * certificato medico e anamnestico, genitore, contratto e consensi.
  */
 jest.mock("@/db/prisma", () => ({ prisma: {} }));
+// REG-872: qui nessuno è già iscritto all'accensione (contratto su carta no).
+jest.mock("@/lib/autoscuole/fascicolo/existing-students-server", () => ({
+  loadContractOnPaper: async () => false,
+}));
 
 import { loadAppDossier } from "@/lib/autoscuole/student-checks/load-app-dossier";
 
