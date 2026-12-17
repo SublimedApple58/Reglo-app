@@ -196,18 +196,27 @@ export async function recordAnswer(input: {
   await redis.expire(key, TTL_SECONDS);
 }
 
+/**
+ * Upstash deserializza da solo: "1" torna come numero 1 (e "true" come true).
+ * Prima si confrontava solo con le stringhe e ogni «Vero» diventava «Falso»
+ * (trovato in REG-978, 17/12/2026).
+ */
+export function parseStoredAnswer(val: unknown): boolean {
+  return val === 1 || val === true || val === "1" || val === "true";
+}
+
 export async function getAnswers(
   code: string,
   questionId: string,
 ): Promise<Record<string, boolean>> {
   const redis = redisOrThrow();
   const map =
-    (await redis.hgetall<Record<string, string>>(
+    (await redis.hgetall<Record<string, unknown>>(
       answersKey(code, questionId),
     )) ?? {};
   const out: Record<string, boolean> = {};
   for (const [participantId, val] of Object.entries(map)) {
-    out[participantId] = val === "1" || val === "true";
+    out[participantId] = parseStoredAnswer(val);
   }
   return out;
 }
