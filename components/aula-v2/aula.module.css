@@ -1184,13 +1184,8 @@
   grid-template-rows: 100%;
   place-items: center;
   overflow: hidden;
-}
-.conQImg img {
-  min-height: 0;
-  object-fit: contain;
-  max-width: 80%;
-  max-height: 80%;
-  mix-blend-mode: multiply;
+  container-type: size;
+  padding: 20px;
 }
 .conAnswers {
   display: grid;
@@ -1318,17 +1313,11 @@
   border-radius: 20px;
   background: #f7f7f7;
   display: grid;
-  /* Riga di altezza definita: senza, max-height in % non vale e la figura esce. */
   grid-template-rows: 100%;
   place-items: center;
   overflow: hidden;
-}
-.phoneImg img {
-  min-height: 0;
-  object-fit: contain;
-  max-height: 80%;
-  max-width: 70%;
-  mix-blend-mode: multiply;
+  container-type: size;
+  padding: 12px;
 }
 .phoneAnswers {
   margin-top: auto;
@@ -2229,14 +2218,8 @@
   grid-template-rows: 100%;
   place-items: center;
   overflow: hidden;
-}
-.exQImg img {
-  /* Grande come nell'anteprima: la figura (spesso piccola) si ingrandisce fino al 72% dell'altezza. */
-  min-height: 0;
-  width: 80%;
-  height: 72%;
-  object-fit: contain;
-  mix-blend-mode: multiply;
+  container-type: size;
+  padding: 20px;
 }
 .exProgress {
   margin-top: auto;
@@ -2472,4 +2455,26 @@
   font-size: 13px;
   line-height: 18px;
   color: var(--ink3);
+}
+
+/* REG-982 · figura del quiz a tutta altezza del riquadro (QuizFigure.tsx).
+   Il riquadro ha container-type: size; la figura ritagliata prende la misura
+   più grande che ci sta con le sue proporzioni (= object-fit: contain). */
+.figFull {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.figCrop {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: min(100cqw, calc(100cqh * var(--r)));
+  height: min(100cqh, calc(100cqw / var(--r)));
+}
+.figCrop img {
+  position: absolute;
+  max-width: none;
+  mix-blend-mode: multiply;
 }

@@ -6,6 +6,7 @@ import s from "@/components/sala-quiz/sala.module.css";
 import type { LiveQuestionView, LiveSnapshot } from "@/lib/aula/live-public";
 import type { LivePresenceRow, PresenceState } from "@/lib/aula/live-presence";
 import a from "./aula.module.css";
+import { QuizFigure } from "./QuizFigure";
 
 const EASE = "cubic-bezier(0.2, 0, 0, 1)";
 
@@ -173,8 +174,7 @@ function QuestionCell({
               <p className={a.exQText}>{it.q.text}</p>
               {it.q.imageUrl ? (
                 <div className={a.exQImg}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={img(it.q)!} alt="" decoding="async" />
+                  <QuizFigure src={img(it.q)!} crop={it.q.imageCrop} />
                 </div>
               ) : null}
             </>
