@@ -16,6 +16,7 @@ import {
 import type { LiveSnapshot } from "@/lib/aula/live-public";
 import { useAulaBase } from "./Shell";
 import a from "./aula.module.css";
+import { QuizFigure } from "./QuizFigure";
 import { useStableImage } from "./useStableImage";
 import { LiveExam } from "./LiveExam";
 import { aulaJoinLabel, aulaJoinUrl, aulaPublicOrigin } from "@/lib/aula/public-url";
@@ -379,8 +380,7 @@ function QuestionView({ snap, imageUrl, bar }: { snap: LiveSnapshot; imageUrl: s
           </div>
           {imageUrl ? (
             <div className={a.conQImg}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={imageUrl} alt="" />
+              <QuizFigure src={imageUrl} crop={snap.question!.imageCrop} />
             </div>
           ) : null}
         </div>

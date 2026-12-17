@@ -19,6 +19,7 @@ import {
   type AulaLiveStatus,
 } from "@/lib/aula/live-state";
 import { computePresence, type LivePresenceRow } from "@/lib/aula/live-presence";
+import { QUIZ_IMAGE_CROP } from "@/lib/aula/quiz-image-crop";
 
 /**
  * Reglo Aula — logica pubblica del quiz live (lato studente + snapshot proiettore).
@@ -30,6 +31,12 @@ export type LiveQuestionView = {
   id: string;
   text: string;
   imageUrl: string | null;
+  /**
+   * REG-982: riquadro utile della figura (senza il bianco interno), in px
+   * dell'originale: [larghezza, altezza, x, y, larghezza utile, altezza utile].
+   * Null se non c'è niente da togliere.
+   */
+  imageCrop: [number, number, number, number, number, number] | null;
   /** Presente solo quando la domanda è in reveal. */
   correctAnswer: boolean | null;
 };
@@ -119,6 +126,7 @@ async function loadQuestion(
     id: q.id,
     text: q.questionText,
     imageUrl: q.imageKey ? await getSignedAssetUrl(q.imageKey) : null,
+    imageCrop: q.imageKey ? (QUIZ_IMAGE_CROP[q.imageKey.split("/").pop()!] ?? null) : null,
     correctAnswer: revealed ? q.correctAnswer : null,
   };
 }

@@ -6,6 +6,7 @@ import s from "@/components/sala-quiz/sala.module.css";
 import { aulaErrorMessage } from "@/components/pages/Aula/aula-errors";
 import type { LiveSnapshot } from "@/lib/aula/live-public";
 import a from "./aula.module.css";
+import { QuizFigure } from "./QuizFigure";
 import { useStableImage } from "./useStableImage";
 
 const POLL_MS = 1500;
@@ -224,8 +225,7 @@ export function AulaLivePhone({ code }: { code: string }) {
         <p className={a.phoneQ}>{q.text}</p>
         {q.imageUrl ? (
           <div className={a.phoneImg}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={img(q)!} alt="" />
+            <QuizFigure src={img(q)!} crop={q.imageCrop} />
           </div>
         ) : null}
         {shown ? (
@@ -276,8 +276,7 @@ export function AulaLivePhone({ code }: { code: string }) {
             </p>
             {q.imageUrl ? (
               <div className={a.phoneImg} style={{ height: 160 }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img(q)!} alt="" loading="lazy" />
+                <QuizFigure src={img(q)!} crop={q.imageCrop} loading="lazy" />
               </div>
             ) : null}
             <div className={a.phoneAnswers} style={{ marginTop: 0, paddingTop: 16 }}>
