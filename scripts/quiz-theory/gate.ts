@@ -3,8 +3,9 @@
  *
  * Legge la bozza (content/quiz-theory/drafts/<slug>.json), fa i controlli
  * deterministici (struttura, citazioni nello snapshot, testo dalle QuizHint),
- * chiama il verificatore indipendente via API (OpenAI, multimodale, due contesti
- * separati: domande e citazioni), scrive il rapporto in
+ * chiama il verificatore indipendente (Claude Code headless con l'abbonamento,
+ * multimodale, due contesti separati: domande e citazioni; OpenAI solo come
+ * opzione spenta), scrive il rapporto in
  * content/quiz-theory/reports/<slug>.json (+ <slug>.verifier.json con le
  * risposte grezze) e salva una NUOVA versione in QuizTheoryVersion:
  * PUBLISHED (e QuizTheoryTopic.publishedVersionId) solo se passa tutto,
@@ -15,9 +16,11 @@
  *   DOTENV_CONFIG_PATH=.env.dev npx tsx scripts/quiz-theory/gate.ts --topic <slug>
  *     --chapter <n>     tutte le bozze dell'argomento, una dopo l'altra
  *     --no-verifier     solo controlli deterministici, niente API, DB né file di rapporto
- *     --dry-run         verificatore sì, ma niente scritture nel DB
+ *     --dry-run         verificatore sì, ma niente scritture (né DB né file di rapporto)
  *     --force           rifà il giro anche se la stessa bozza ha già una versione
- *     --model <id>      modello del verificatore (default DEFAULT_VERIFIER_MODEL)
+ *     --model <id>      modello del verificatore (default claude-opus-5-5)
+ *     --verifier openai --allow-paid-api   vecchio verificatore OpenAI (API a pagamento): solo
+ *                       con l'ok esplicito di Tiziano; senza i due flag non parte mai
  *     --render          stampa la lezione come la legge il verificatore ed esce
  *
  * Immagini: le GIF del banco in locale (QUIZ_IMAGES_DIR, default
@@ -25,6 +28,7 @@
  * Le fonti devono essere già nel DB (fetch-sources.ts --db).
  */
 import 'dotenv/config';
+import { execFileSync } from 'child_process';
 import { randomUUID } from 'crypto';
 import { existsSync } from 'fs';
 import { mkdir, readFile, readdir, writeFile } from 'fs/promises';
@@ -47,11 +51,13 @@ import {
 } from '../../lib/autoscuole/quiz-theory-gate';
 import { decodeEntities } from '../../lib/autoscuole/quiz-theory-text';
 import {
-  DEFAULT_VERIFIER_MODEL,
-  VERIFIER_PROMPT_VERSION,
+  type VerifierOptions,
+  type VerifierProvider,
   type VerifierUsage,
   answerQuestions,
+  assertClaudeSubscription,
   judgeSupport,
+  verifierId,
 } from '../../lib/autoscuole/quiz-theory-verifier';
 import type { ChapterProposal } from './topics';
 
@@ -74,6 +80,13 @@ async function loadImage(r2Key: string): Promise<string> {
   const ext = path.split('.').pop()?.toLowerCase();
   const mime = ext === 'png' ? 'image/png' : ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : 'image/gif';
   return `data:${mime};base64,${(await readFile(path)).toString('base64')}`;
+}
+
+/** claude-code: la GIF del banco convertita in PNG (Read la apre come immagine). */
+function writeImagePng(r2Key: string, destPath: string): void {
+  const path = join(IMAGES_DIR, basename(r2Key));
+  if (!existsSync(path)) throw new Error(`Immagine non trovata in locale: ${path} (QUIZ_IMAGES_DIR?)`);
+  execFileSync('sips', ['-s', 'format', 'png', path, '--out', destPath], { stdio: 'ignore' });
 }
 
 function db() {
@@ -125,8 +138,10 @@ async function runTopic(slug: string, ctx: { proposals: ChapterProposal[]; sourc
   ];
   const copied = hintOverlap(renderLessonText(draft), hints, allowed);
   const hash = blocksHash(draft.blocks);
-  const model = arg('--model') ?? DEFAULT_VERIFIER_MODEL;
-  const verifiedBy = `openai:${model}/${VERIFIER_PROMPT_VERSION}`;
+  const provider: VerifierProvider = arg('--verifier') === 'openai' ? 'openai' : 'claude-code';
+  if (arg('--verifier') && !['openai', 'claude-code'].includes(arg('--verifier')!)) throw new Error('--verifier: openai | claude-code');
+  const model = arg('--model');
+  const verifiedBy = verifierId({ provider, model });
 
   const writeDb = !flag('--no-verifier') && !flag('--dry-run');
   if (writeDb && !flag('--force')) {
@@ -147,10 +162,17 @@ async function runTopic(slug: string, ctx: { proposals: ChapterProposal[]; sourc
   let verifier: Parameters<typeof evaluateGate>[0]['verifier'] = null;
   const usage: VerifierUsage = { calls: 0, inputTokens: 0, outputTokens: 0 };
   if (!flag('--no-verifier')) {
-    const apiKey = process.env.OPENAI_API_KEY;
-    if (!apiKey) throw new Error('OPENAI_API_KEY mancante negli .env: il verificatore non può partire');
-    const opts = { apiKey, model, loadImage, log: (m: string) => console.log(m) };
-    console.log(`Tema ${slug}: verificatore ${model} su ${questions.length} domande`);
+    let apiKey: string | undefined;
+    if (provider === 'openai') {
+      // API a pagamento: spenta. Serve il doppio consenso esplicito.
+      if (!flag('--allow-paid-api')) throw new Error('Verificatore OpenAI spento: serve --allow-paid-api (solo con l\'ok di Tiziano)');
+      apiKey = process.env.OPENAI_API_KEY;
+      if (!apiKey) throw new Error('OPENAI_API_KEY mancante negli .env: il verificatore non può partire');
+    } else {
+      assertClaudeSubscription();
+    }
+    const opts: VerifierOptions = { provider, apiKey, model, loadImage, writeImagePng, log: (m: string) => console.log(m) };
+    console.log(`Tema ${slug}: verificatore ${verifiedBy} su ${questions.length} domande`);
     const answers = await answerQuestions(
       lessonParts(draft),
       questions.map((q) => ({ id: q.id, text: q.text, ...(q.image ? { image: q.image } : {}) })),
@@ -162,17 +184,20 @@ async function runTopic(slug: string, ctx: { proposals: ChapterProposal[]; sourc
     );
     const support = await judgeSupport(rules, opts, usage);
     verifier = { model: verifiedBy, answers, support };
+  }
+  // --dry-run: niente file né DB (stampa e basta).
+  if (verifier && !flag('--dry-run')) {
     await mkdir(join(ROOT, 'reports'), { recursive: true });
     await writeFile(
       join(ROOT, 'reports', `${slug}.verifier.json`),
-      `${JSON.stringify({ model: verifiedBy, checkedAt: new Date().toISOString(), usage, answers, support }, null, 2)}\n`,
+      `${JSON.stringify({ model: verifiedBy, checkedAt: new Date().toISOString(), usage, answers: verifier.answers, support: verifier.support }, null, 2)}\n`,
     );
   }
 
   const report = evaluateGate({ draft, checkedAt: new Date(), structure, quotes, copied, questions, verifier });
   const reportWithUsage = { ...report, verifierUsage: verifier ? usage : null };
   // Senza verificatore il rapporto si stampa e basta: non deve coprire quello dell'ultimo giro vero.
-  if (verifier) {
+  if (verifier && !flag('--dry-run')) {
     await mkdir(join(ROOT, 'reports'), { recursive: true });
     await writeFile(join(ROOT, 'reports', `${slug}.json`), `${JSON.stringify(reportWithUsage, null, 2)}\n`);
   }
@@ -182,7 +207,7 @@ async function runTopic(slug: string, ctx: { proposals: ChapterProposal[]; sourc
   for (const q of report.quotes.items.filter((x) => !x.found)) console.log(`    citazione non trovata: blocco ${q.index ?? 'programma'} (${q.source} ${q.ref}) ${q.problem ?? ''}`);
   for (const m of report.questions?.misses ?? []) console.log(`    ${m.id} [${m.code}] atteso ${m.expected}, dato ${m.got}: ${m.reason}${m.evidence ? ` — «${m.evidence}»` : ''}`);
   for (const s of report.support?.notSupported ?? []) console.log(`    regola ${s.index} non sostenuta: ${s.note}`);
-  if (verifier) console.log(`  verificatore: ${usage.calls} chiamate, ${usage.inputTokens} token in, ${usage.outputTokens} out`);
+  if (verifier) console.log(`  verificatore: ${usage.calls} chiamate, ${usage.inputTokens} token in, ${usage.outputTokens} out${usage.listCostUsd !== undefined ? ` (stima a listino ${usage.listCostUsd} $, coperta dall'abbonamento)` : ''}`);
 
   if (!writeDb) return report.passed;
 

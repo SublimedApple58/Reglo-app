@@ -2,9 +2,7 @@
  * REG-978 — verificatore indipendente del gate delle lezioni di teoria.
  * Piano: plans/quiz/004-teoria-lezioni.md §2 punto 4.
  *
- * È un modello di un'altra famiglia rispetto allo scrittore (le bozze le scrive
- * Claude, il verificatore è OpenAI), multimodale, e lavora in DUE contesti
- * separati e senza strumenti:
+ * Lavora in DUE contesti separati e senza memoria:
  *
  *   1. answerQuestions: legge SOLO la lezione (testo + immagini dei segnali) e
  *      risponde V/F/? alle domande del tema (con le loro figure). Non vede le
@@ -14,30 +12,184 @@
  *      citazione di legge, e dice se la citazione la sostiene. Non vede né la
  *      lezione né le domande. Due giudizi separati: basta un «no» per bocciare.
  *
+ * Due motori (decisione di Tiziano, 17/12/2026):
+ * - `claude-code` (predefinito): Claude Code headless (`claude -p`) con
+ *   l'abbonamento, MAI chiavi API. Ogni chiamata è un processo nuovo con
+ *   ambiente ripulito (nessuna chiave), cartella temporanea che contiene solo
+ *   le figure (Read non esce da lì), solo lo strumento Read, nessuna
+ *   impostazione/memoria/MCP/sessione salvata, prompt di sistema nostro.
+ * - `openai`: la vecchia API a pagamento, spenta: parte solo se chi lancia il
+ *   gate lo chiede due volte (`--verifier openai --allow-paid-api`).
+ *
  * Solo pipeline locale (scripts/quiz-theory/gate.ts): niente AI a runtime.
  */
+import { type ChildProcessWithoutNullStreams, spawn, execFileSync } from 'child_process';
+import { mkdtempSync, rmSync } from 'fs';
+import { tmpdir } from 'os';
+import { join } from 'path';
 import type { LessonPart, VerifierAnswer, VerifierSupport } from './quiz-theory-gate';
 
 export const VERIFIER_PROMPT_VERSION = 'verifier-v3';
 export const DEFAULT_VERIFIER_MODEL = 'gpt-5.5-2026-04-23';
-const QUESTIONS_PER_CALL = 15;
+export const DEFAULT_CLAUDE_MODEL = 'claude-opus-5-5';
 const OPENAI_URL = 'https://api.openai.com/v1/responses';
 
-type InputContent = { type: 'input_text'; text: string } | { type: 'input_image'; image_url: string; detail: 'high' };
+type InputContent =
+  | { type: 'input_text'; text: string }
+  | { type: 'input_image'; image_url: string; detail: 'high'; r2Key: string };
+
+export type VerifierProvider = 'claude-code' | 'openai';
 
 export type VerifierOptions = {
-  apiKey: string;
+  provider: VerifierProvider;
+  /** Solo openai. */
+  apiKey?: string;
   model?: string;
-  /** r2Key («quiz/images/001.gif») → data URL dell'immagine. */
+  /** openai: r2Key («quiz/images/001.gif») → data URL dell'immagine. */
   loadImage: (r2Key: string) => Promise<string>;
+  /** claude-code: copia l'immagine (r2Key) come PNG nel file indicato. */
+  writeImagePng: (r2Key: string, destPath: string) => void;
   log?: (msg: string) => void;
 };
 
-export type VerifierUsage = { calls: number; inputTokens: number; outputTokens: number };
+export type VerifierUsage = {
+  calls: number;
+  inputTokens: number;
+  outputTokens: number;
+  /** claude-code: stima a prezzo di listino riportata dalla CLI (si paga con l'abbonamento). */
+  listCostUsd?: number;
+  models?: string[];
+};
+
+export function verifierId(opts: Pick<VerifierOptions, 'provider' | 'model'>): string {
+  return opts.provider === 'openai'
+    ? `openai:${opts.model ?? DEFAULT_VERIFIER_MODEL}/${VERIFIER_PROMPT_VERSION}`
+    : `claude-code:${opts.model ?? DEFAULT_CLAUDE_MODEL}/${VERIFIER_PROMPT_VERSION}`;
+}
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function callStructured<T>(
+/** Variabili che non devono MAI arrivare al processo del verificatore. */
+const PAID_ENV = /(API_KEY|_TOKEN|SECRET|BASE_URL|^ANTHROPIC_|^OPENAI_|^CLAUDE_CODE_USE_|^AWS_|^GOOGLE_|^GEMINI_|^AZURE_|^VERTEX)/i;
+
+/** Ambiente minimo per `claude -p`: niente chiavi né endpoint, auth = login claude.ai (portachiavi). */
+export function cleanClaudeEnv(src: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
+  const env: Record<string, string> = {};
+  for (const k of ['HOME', 'PATH', 'USER', 'LOGNAME', 'LANG', 'TMPDIR', 'SHELL']) {
+    const v = src[k];
+    if (v && !PAID_ENV.test(k)) env[k] = v;
+  }
+  env.TERM = 'dumb';
+  for (const k of Object.keys(env)) if (PAID_ENV.test(k)) delete env[k];
+  return env as unknown as NodeJS.ProcessEnv;
+}
+
+/** Blocca il giro se la CLI non è sull'abbonamento claude.ai (niente API a pagamento). */
+export function assertClaudeSubscription(): void {
+  const raw = execFileSync('claude', ['auth', 'status'], { env: cleanClaudeEnv(), encoding: 'utf8' });
+  const st = JSON.parse(raw) as { loggedIn?: boolean; authMethod?: string; apiProvider?: string };
+  if (!st.loggedIn || st.authMethod !== 'claude.ai' || st.apiProvider !== 'firstParty') {
+    throw new Error(`Claude Code non è sull'abbonamento claude.ai (authMethod=${st.authMethod}, provider=${st.apiProvider}): mi fermo.`);
+  }
+}
+
+function runClaude(args: string[], input: string, cwd: string): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const child: ChildProcessWithoutNullStreams = spawn('claude', args, { cwd, env: cleanClaudeEnv() });
+    let out = '';
+    let err = '';
+    const timer = setTimeout(() => child.kill('SIGTERM'), 20 * 60_000);
+    child.stdout.on('data', (d) => (out += d));
+    child.stderr.on('data', (d) => (err += d));
+    child.on('error', reject);
+    child.on('close', (code: number | null) => {
+      clearTimeout(timer);
+      if (code === 0) resolve(out);
+      else reject(new Error(`claude -p uscito con ${code}: ${(err || out).slice(0, 400)}`));
+    });
+    child.stdin.end(input);
+  });
+}
+
+async function callClaude<T>(
+  opts: VerifierOptions,
+  usage: VerifierUsage,
+  instructions: string,
+  content: InputContent[],
+  schema: object,
+): Promise<T> {
+  const dir = mkdtempSync(join(process.env.QUIZ_VERIFIER_TMP ?? tmpdir(), 'qt-verifier-'));
+  try {
+    // Immagini come file PNG con nomi neutri; nel testo solo il nome del file.
+    let n = 0;
+    const named = new Map<string, string>();
+    const text = content
+      .map((c) => {
+        if (c.type === 'input_text') return c.text;
+        let name = named.get(c.r2Key);
+        if (!name) {
+          name = `immagine-${String(++n).padStart(2, '0')}.png`;
+          opts.writeImagePng(c.r2Key, join(dir, name));
+          named.set(c.r2Key, name);
+        }
+        return `[immagine nel file ${join(dir, name)}]`;
+      })
+      .join('\n');
+    const system =
+      instructions +
+      (n
+        ? `\n- Le immagini sono file PNG indicati come [immagine nel file …]: aprile TUTTE con lo strumento Read prima di rispondere. Non hai e non usare altri file.`
+        : '');
+    const args = [
+      '-p',
+      '--model', opts.model ?? DEFAULT_CLAUDE_MODEL,
+      '--setting-sources', '',
+      '--tools', n ? 'Read' : '',
+      '--strict-mcp-config', '--mcp-config', '{"mcpServers":{}}',
+      '--disable-slash-commands',
+      '--no-session-persistence',
+      '--permission-mode', 'default',
+      '--system-prompt', system,
+      '--output-format', 'json',
+      '--json-schema', JSON.stringify(schema),
+    ];
+    let lastError = '';
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const raw = await runClaude(args, text, dir);
+        const json = JSON.parse(raw) as {
+          is_error?: boolean;
+          result?: string;
+          structured_output?: T;
+          total_cost_usd?: number;
+          usage?: { input_tokens?: number; output_tokens?: number; cache_read_input_tokens?: number; cache_creation_input_tokens?: number };
+          modelUsage?: Record<string, { provider?: string }>;
+        };
+        if (json.is_error || !json.structured_output) throw new Error(`risposta senza output strutturato: ${String(json.result).slice(0, 300)}`);
+        for (const [m, u] of Object.entries(json.modelUsage ?? {})) {
+          if (u.provider && u.provider !== 'firstParty') throw new Error(`provider inatteso ${u.provider}`);
+          usage.models = [...new Set([...(usage.models ?? []), m])];
+        }
+        usage.calls++;
+        usage.inputTokens +=
+          (json.usage?.input_tokens ?? 0) + (json.usage?.cache_read_input_tokens ?? 0) + (json.usage?.cache_creation_input_tokens ?? 0);
+        usage.outputTokens += json.usage?.output_tokens ?? 0;
+        usage.listCostUsd = Math.round(((usage.listCostUsd ?? 0) + (json.total_cost_usd ?? 0)) * 10000) / 10000;
+        return json.structured_output;
+      } catch (e) {
+        lastError = (e as Error).message;
+        if (/provider inatteso/.test(lastError)) throw e;
+        opts.log?.(`  verificatore: ${lastError} — riprovo (${attempt}/3)`);
+        await sleep(10_000 * attempt);
+      }
+    }
+    throw new Error(`Verificatore Claude Code non riuscito: ${lastError}`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+async function callOpenAI<T>(
   opts: VerifierOptions,
   usage: VerifierUsage,
   instructions: string,
@@ -45,10 +197,11 @@ async function callStructured<T>(
   schemaName: string,
   schema: object,
 ): Promise<T> {
+  if (!opts.apiKey) throw new Error('Verificatore OpenAI senza chiave');
   const body = {
     model: opts.model ?? DEFAULT_VERIFIER_MODEL,
     instructions,
-    input: [{ role: 'user', content }],
+    input: [{ role: 'user', content: content.map((c) => (c.type === 'input_image' ? { type: c.type, image_url: c.image_url, detail: c.detail } : c)) }],
     reasoning: { effort: 'medium' },
     text: { format: { type: 'json_schema', name: schemaName, schema, strict: true } },
     store: false,
@@ -83,6 +236,19 @@ async function callStructured<T>(
     await sleep(5000 * attempt);
   }
   throw new Error(`Verificatore non raggiungibile: ${lastError}`);
+}
+
+function callStructured<T>(
+  opts: VerifierOptions,
+  usage: VerifierUsage,
+  instructions: string,
+  content: InputContent[],
+  schemaName: string,
+  schema: object,
+): Promise<T> {
+  return opts.provider === 'openai'
+    ? callOpenAI<T>(opts, usage, instructions, content, schemaName, schema)
+    : callClaude<T>(opts, usage, instructions, content, schema);
 }
 
 // ---------------------------------------------------------------------------
@@ -121,13 +287,25 @@ const ANSWER_SCHEMA = {
 
 export type VerifierQuestion = { id: number; text: string; image?: string };
 
+async function imagePart(r2Key: string, opts: VerifierOptions): Promise<InputContent> {
+  return {
+    type: 'input_image',
+    image_url: opts.provider === 'openai' ? await opts.loadImage(r2Key) : '',
+    detail: 'high',
+    r2Key,
+  };
+}
+
+/** OpenAI: 15 affermazioni per chiamata; Claude Code: tutte in una sola istanza. */
+const questionsPerCall = (opts: VerifierOptions) => (opts.provider === 'openai' ? 15 : Number.MAX_SAFE_INTEGER);
+
 async function lessonContent(parts: LessonPart[], opts: VerifierOptions): Promise<InputContent[]> {
   const out: InputContent[] = [{ type: 'input_text', text: '=== LEZIONE ===' }];
   for (const p of parts) {
     if (p.kind === 'text') out.push({ type: 'input_text', text: p.text });
     else {
       out.push({ type: 'input_text', text: `[${p.label}]` });
-      out.push({ type: 'input_image', image_url: await opts.loadImage(p.r2Key), detail: 'high' });
+      out.push(await imagePart(p.r2Key, opts));
     }
   }
   out.push({ type: 'input_text', text: '=== FINE LEZIONE ===' });
@@ -142,17 +320,18 @@ export async function answerQuestions(
 ): Promise<VerifierAnswer[]> {
   const lesson = await lessonContent(parts, opts);
   const answers: VerifierAnswer[] = [];
-  for (let i = 0; i < questions.length; i += QUESTIONS_PER_CALL) {
-    const batch = questions.slice(i, i + QUESTIONS_PER_CALL);
+  const per = questionsPerCall(opts);
+  for (let i = 0; i < questions.length; i += per) {
+    const batch = questions.slice(i, i + per);
     // Ogni figura una volta sola per chiamata, con un'etichetta neutra.
     const figures = [...new Set(batch.map((q) => q.image).filter(Boolean) as string[])];
-    const label = new Map(figures.map((f, n) => [f, `Figura ${String.fromCharCode(65 + n)}`]));
+    const label = new Map(figures.map((f, n) => [f, `Figura ${n + 1}`]));
     const content: InputContent[] = [...lesson];
     if (figures.length) {
       content.push({ type: 'input_text', text: '=== FIGURE DELLE AFFERMAZIONI ===' });
       for (const f of figures) {
         content.push({ type: 'input_text', text: `${label.get(f)}:` });
-        content.push({ type: 'input_image', image_url: await opts.loadImage(f), detail: 'high' });
+        content.push(await imagePart(f, opts));
       }
     }
     content.push({
