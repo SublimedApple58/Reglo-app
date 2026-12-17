@@ -176,6 +176,17 @@ export function AulaSlideShow({
     };
   }, []);
 
+  // Mentre si presenta la pagina sotto non scorre e non sporge oltre il viewport
+  // (la lista slide dell'editor è lunga): l'overlay resta l'unica cosa visibile.
+  useEffect(() => {
+    const html = document.documentElement;
+    const prev = html.style.overflow;
+    html.style.overflow = "hidden";
+    return () => {
+      html.style.overflow = prev;
+    };
+  }, []);
+
   const toggleFullscreen = () => {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     else containerRef.current?.requestFullscreen?.().catch(() => {});
@@ -275,11 +286,12 @@ export function AulaSlideShow({
           >
             {isFullscreen ? <Minimize2 /> : <Maximize2 />}
           </Button>
-          {/* Azione primaria su fondo dark: bianco pieno (il Button default
-              navy sparirebbe sul nero del proiettore). */}
+          {/* Azione primaria su fondo dark: bianco pieno e piatto (niente
+              ombra né sfumatura clay del Button default). */}
           <Button
+            variant="ghost"
             size="sm"
-            className="bg-white text-neutral-950 hover:bg-white/90"
+            className="border border-white bg-white text-neutral-950 shadow-none hover:bg-white/90 hover:text-neutral-950"
             onClick={onClose}
           >
             Esci
