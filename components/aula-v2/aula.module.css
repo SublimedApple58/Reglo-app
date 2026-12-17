@@ -146,6 +146,10 @@
 .quietLink:hover {
   text-decoration-color: var(--ink);
 }
+.editError {
+  color: var(--danger);
+  font-weight: 600;
+}
 .asideMeta {
   margin-top: 20px;
   font-size: 15px;

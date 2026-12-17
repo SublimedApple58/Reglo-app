@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Sheet, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
-import type { LivePresentation } from "@/lib/aula/v2-preview";
+import type { LivePresentation } from "@/lib/aula/live-presentation";
 import { SlideView } from "./SlideView";
 import { QuizSheet } from "./QuizSheet";
 import { sceneFor } from "@/lib/aula/scenes";

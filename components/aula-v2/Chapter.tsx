@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
 import { Button, Sheet, cascade, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
-import { AulaBack, AulaShell, BASE, MoreMenu, plural } from "./Shell";
+import { AulaBack, AulaShell, MoreMenu, plural, useAulaBase } from "./Shell";
 import { QuizSheet } from "./QuizSheet";
 import a from "./aula.module.css";
 
@@ -32,6 +32,7 @@ export function AulaChapter({
   topics: ChapterTopic[];
   vista?: string;
 }) {
+  const BASE = useAulaBase();
   const router = useRouter();
   const [quiz, setQuiz] = useState(vista === "quiz");
   const [dup, setDup] = useState(vista === "duplica");

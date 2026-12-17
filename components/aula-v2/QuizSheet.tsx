@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
 import { Button, IconChevron, Row, Segmented, Sheet } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
-import { BASE } from "./Shell";
+import { useAulaBase } from "./Shell";
 import a from "./aula.module.css";
 
 export type QuizSource = { chapterNumber: number; chapterTitle: string; topicTitle?: string | null };
@@ -23,6 +23,7 @@ export function QuizSheet({
   /** Per scegliere l'argomento quando il quiz parte dalla home. */
   chapters?: { chapterNumber: number; description: string }[];
 }) {
+  const BASE = useAulaBase();
   const router = useRouter();
   const [picked, setPicked] = useState<QuizSource | null>(source);
   const [picking, setPicking] = useState(false);

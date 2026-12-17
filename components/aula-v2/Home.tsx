@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
 import { Button, Row, RowCard, cascade, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
-import { AulaShell, BASE, plural } from "./Shell";
+import { AulaShell, plural, useAulaBase } from "./Shell";
 import { QuizSheet } from "./QuizSheet";
 
 export type HomeChapter = {
@@ -29,6 +29,7 @@ export function AulaHome({
   resume: { chapterNumber: number; chapterTitle: string; slug: string; title: string; position: number; total: number; slide: number } | null;
   quizOpen?: boolean;
 }) {
+  const BASE = useAulaBase();
   const router = useRouter();
   const [quiz, setQuiz] = useState(Boolean(quizOpen));
   const first = chapters.find((c) => c.topicCount > 0) ?? null;

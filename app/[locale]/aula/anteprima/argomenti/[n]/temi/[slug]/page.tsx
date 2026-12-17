@@ -4,7 +4,7 @@ import { isOwner } from "@/lib/autoscuole/roles";
 import { theoryTopic } from "@/lib/autoscuole/quiz-theory-service";
 import { previewContext } from "@/lib/aula/v2-preview";
 import type { TheoryTopicResponse } from "@/components/sala-quiz/api";
-import { AulaTopic } from "@/components/aula-v2/Topic";
+import { PreviewTopic } from "@/components/aula-v2/PreviewTopic";
 
 export default async function Page({
   params,
@@ -19,7 +19,7 @@ export default async function Page({
   const data = await theoryTopic(ctx.actor, Number(n), decodeURIComponent(slug)).catch(() => null);
   if (!data) notFound();
   return (
-    <AulaTopic
+    <PreviewTopic
       school={ctx.school}
       data={data as unknown as TheoryTopicResponse}
       isOwner={isOwner(membership.autoscuolaRole)}

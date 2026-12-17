@@ -464,6 +464,7 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **Cache**: segmento `AULA`, invalidato su modifica lezioni/pacchetto slide.
 - → **Auth & RBAC**: console docente gated owner/instructor; join studente (`/aula-live/[code]`) **pubblico, no auth**.
 - → **Student Phase (TEORIA)**: contesto concettuale (lezioni di teoria), ma il live è anonimo → legame volutamente lasco.
+- → **Lezioni di teoria (quiz-theory)** (REG-978 piano 006): Aula v2 legge il catalogo (`theoryOverview/Chapter/Topic`) e scrive la copia dell'autoscuola (`quiz-theory-company.ts`) dal tema, solo titolare. Cambiare `QuizTheoryCompanyTopic` o `resolveTopicContent` tocca anche `lib/aula/catalog.ts` e `lib/actions/aula-theory.actions.ts`.
 - **Volutamente NON connesso**: Appointments, Payments, Booking Engine, Swaps, Holidays. Aula è un catalogo a sé (niente crediti/refund/swap/slot). Presenze ↔ agenda è estensione futura fuori scope.
 
 ### Never-accessed nudge (allievo mai loggato)

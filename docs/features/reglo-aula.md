@@ -147,6 +147,25 @@ Le **immagini** delle `QuizQuestion` (GIF ministeriali su R2) vengono mostrate q
 | `components/Layout/AppSidebar.tsx` | Link "Aula" in sidebar |
 | `components/pages/Backoffice/BackofficeCompaniesPage.tsx` | Toggle `aulaEnabled` per company |
 
+## Aula v2 — catalogo, tema e modifica (REG-978, piano 006, fase 3)
+
+Aula si apre sulle **lezioni di Reglo** (piano `plans/quiz/006-aula-v2.md`). Rotte vere:
+
+| Rotta | Cosa |
+|---|---|
+| `/aula` | home: argomento in evidenza, «Quiz in classe», «Le tue presentazioni», elenco argomenti |
+| `/aula/argomenti/[n]` | temi dell'argomento; riga «La tua versione» / «Reglo l'ha aggiornata» (la seconda solo al titolare) |
+| `/aula/argomenti/[n]/temi/[slug]` | il tema come lo leggono gli allievi; «Presenta il tema», «Quiz in classe», «Modifica la lezione» (solo titolare), «Fonti» |
+| `/aula/presenta/[n]?tema=` | presentazione generata dal vivo dalla lezione (`lib/aula/live-presentation.ts`), con le scene animate degli incroci (`lib/aula/scenes.ts`) |
+| `/aula/presentazioni` | la lista di oggi delle presentazioni `.rppt` (fino alla fase 5) |
+
+- **Accesso** (`lib/aula/access.ts`): `requireAulaTeacher` = AUTOSCUOLE + `aulaEnabled` + titolare/istruttore (lo usano anche le azioni di `aula.actions.ts`); `requireAulaOwner` = in più solo titolare o titolare-istruttore. Il modulo Teoria **non** serve.
+- **Dati** (`lib/aula/catalog.ts`): `aulaContext`, `aulaHome`, `aulaChapter`, `aulaTopic` (il tema + `{mine, baseChanged, original}` per il confronto).
+- **Scritture** (`lib/actions/aula-theory.actions.ts`, solo titolare): `saveAulaTheoryLesson`, `restoreAulaTheoryLesson`, `keepAulaTheoryLesson`. Riusano `lib/autoscuole/quiz-theory-company.ts`, la stessa copia per autoscuola di Impostazioni › Lezioni di teoria (che si toglie in fase 6). Dopo la scrittura la pagina fa `router.refresh()`; niente aggiornamenti ottimistici.
+- **UI** (`components/aula-v2/*`): il percorso di base arriva da `AulaBase` (`base.tsx`, messo dai layout `app/[locale]/aula/layout.tsx` e `.../anteprima/layout.tsx`). `Topic.tsx` riceve lo stato e le azioni; `LiveTopic.tsx` le collega al server; `PreviewTopic.tsx` le simula per le anteprime (`/aula/anteprima/**`, si tolgono in fase 6).
+- All'istruttore non si propone niente che il server rifiuterebbe: niente «Modifica», niente «Reglo ha aggiornato questa lezione», niente «Ripristina».
+- Test: `tests/unit/aula/aula-theory-actions.test.ts`.
+
 ## Presentazione da una lezione di teoria (REG-978, dicembre 2026)
 
 Nella lista lezioni, «Dalla teoria» apre un dialog: si sceglie l'argomento (solo quelli con lezioni di teoria), poi i temi (tutti spuntati). «Crea presentazione» fa una lezione nuova dell'autoscuola (`chapterId` = l'argomento, titolo = argomento o il tema se è uno solo) e apre l'editor. Le slide sono una **copia**: cambiarle non tocca la lezione di teoria e le lezioni riscritte dopo non cambiano la presentazione. Si usa la versione che vede l'autoscuola (la sua copia da Impostazioni › Lezioni di teoria, altrimenti l'originale Reglo).

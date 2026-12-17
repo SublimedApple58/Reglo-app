@@ -6,7 +6,7 @@ import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
 import type { SlideBlock } from "@/lib/aula/slides";
 import { Button, IconChevron, Row, Sheet, cascade, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
-import { AulaBack, AulaShell, BASE, MoreMenu } from "./Shell";
+import { AulaBack, AulaShell, MoreMenu, useAulaBase } from "./Shell";
 import { SlideView, type LiveSlide, type SlideAssets } from "./SlideView";
 import a from "./aula.module.css";
 
@@ -14,6 +14,7 @@ export type DeckRow = { id: string; title: string; chapter: string | null; updat
 
 /** Le tue presentazioni: elenco. */
 export function AulaDecks({ school, decks, vista }: { school: string; decks: DeckRow[]; vista?: string }) {
+  const BASE = useAulaBase();
   const router = useRouter();
   const [del, setDel] = useState<DeckRow | null>(vista === "elimina" ? (decks[0] ?? null) : null);
   return (
@@ -90,6 +91,7 @@ export function AulaDeckEditor({
   assets: SlideAssets;
   vista?: string;
 }) {
+  const BASE = useAulaBase();
   const router = useRouter();
   const [slides, setSlides] = useState(initial);
   const [cur, setCur] = useState(Math.min(2, slides.length - 1));

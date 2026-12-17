@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { QRCodeSVG } from "qrcode.react";
 import { Button, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
-import { BASE } from "./Shell";
+import { useAulaBase } from "./Shell";
 import a from "./aula.module.css";
 
 type Q = { id: string; questionText: string; imageUrl: string | null; correctAnswer: boolean };
@@ -28,6 +28,7 @@ export function AulaLiveConsole({
   modo: "one" | "all";
   n: number;
 }) {
+  const BASE = useAulaBase();
   const router = useRouter();
   const [step, setStep] = useState(vista);
   const [qi, setQi] = useState(2);

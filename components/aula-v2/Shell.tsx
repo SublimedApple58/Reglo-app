@@ -5,15 +5,17 @@ import Link from "next/link";
 import { Button, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
 import a from "./aula.module.css";
+import { AulaBase, useAulaBase } from "./base";
 
 /**
- * Reglo Aula v2 — ANTEPRIMA (REG-978, piano 006, fase 2). Stessa famiglia
- * della sala quiz: testata, zona che scorre, fogli, righe.
+ * Reglo Aula v2 (REG-978, piano 006). Stessa famiglia della sala quiz:
+ * testata, zona che scorre, fogli, righe.
  */
 
-export const BASE = "/it/aula/anteprima";
+export { AulaBase, useAulaBase };
 
 export function AulaShell({ school, children }: { school: string; children: ReactNode }) {
+  const BASE = useAulaBase();
   return (
     <div className={s.root}>
       <header className={s.top}>
@@ -31,6 +33,17 @@ export function AulaShell({ school, children }: { school: string; children: Reac
       </header>
       {children}
     </div>
+  );
+}
+
+/** Aula non si apre (non attiva, ruolo non ammesso): messaggio in pagina, niente errore grezzo. */
+export function AulaClosed({ message }: { message: string }) {
+  return (
+    <AulaShell school="">
+      <main className={s.screenHead} style={{ paddingTop: 64 }}>
+        <h1 className={s.title}>{message}</h1>
+      </main>
+    </AulaShell>
   );
 }
 

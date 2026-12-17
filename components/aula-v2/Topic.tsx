@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import type { TheoryBlock, TheoryTopicResponse } from "@/components/sala-quiz/api";
 import { LessonBody, SourcesSheet } from "@/components/sala-quiz/Theory";
@@ -9,7 +9,7 @@ import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
 import { blocksToSlides } from "@/lib/aula/theory-slides";
 import type { TheoryBlocks } from "@/lib/autoscuole/quiz-theory-blocks";
 import s from "@/components/sala-quiz/sala.module.css";
-import { AulaBack, AulaShell, BASE } from "./Shell";
+import { AulaBack, AulaShell, useAulaBase } from "./Shell";
 import { QuizSheet } from "./QuizSheet";
 import a from "./aula.module.css";
 
@@ -58,8 +58,8 @@ function wordDiff(a0: string, b0: string): Piece[] {
   return out;
 }
 
-/** Simulazione per l'anteprima: la «tua versione» = originale con due ritocchi. */
-function simulatedMine(blocks: TheoryBlock[]): TheoryBlock[] {
+/** Solo anteprime (fase 2): la «tua versione» = originale con due ritocchi. */
+export function simulatedMine(blocks: TheoryBlock[]): TheoryBlock[] {
   let done = 0;
   return blocks.map((b) => {
     if (done >= 2 || b.type !== "text") return b;
@@ -72,30 +72,54 @@ function simulatedMine(blocks: TheoryBlock[]): TheoryBlock[] {
 
 // ── Pagina del tema ──────────────────────────────────────────────────────────
 
+/** Stato della lezione: copia dell'autoscuola o originale di Reglo. */
+export type TopicLesson = {
+  /** La lezione che leggono gli allievi è la versione dell'autoscuola. */
+  mine: boolean;
+  /** Reglo ha cambiato l'originale dopo la copia. */
+  baseChanged: boolean;
+  /** L'originale attuale, per il confronto (solo quando c'è la copia). */
+  original: TheoryBlock[] | null;
+};
+
+/** Scritture: restituiscono il messaggio d'errore, o null se è andata. */
+export type TopicActions = {
+  save: (blocks: TheoryBlock[]) => Promise<string | null>;
+  restore: () => Promise<string | null>;
+  keep: () => Promise<string | null>;
+};
+
 export function AulaTopic({
   school,
   data,
+  lesson,
+  actions,
   isOwner,
   vista,
+  initialDraft,
 }: {
   school: string;
   data: TheoryTopicResponse;
+  lesson: TopicLesson;
+  actions: TopicActions;
   isOwner: boolean;
+  /** Solo anteprime: stato iniziale dell'interfaccia. */
   vista?: string;
+  initialDraft?: TheoryBlock[];
 }) {
+  const BASE = useAulaBase();
   const router = useRouter();
   const t = data.topic;
-  const original = t.blocks;
-  const simulated = useMemo(() => simulatedMine(original), [original]);
-  const startsCustom = vista === "modificata" || vista === "aggiornata" || vista === "confronta" || vista === "ripristina";
+  const mine = lesson.mine;
+  const baseChanged = lesson.baseChanged;
 
-  const [mine, setMine] = useState<TheoryBlock[] | null>(startsCustom ? simulated : null);
-  const [baseChanged, setBaseChanged] = useState(vista === "aggiornata" || vista === "confronta");
-  const [editing, setEditing] = useState(vista === "modifica" || vista === "modifica-cambiata" || vista === "esci");
-  const [draft, setDraft] = useState<TheoryBlock[]>(() =>
-    vista === "modifica-cambiata" || vista === "esci" ? simulatedMine(original).slice(0, original.length) : original,
+  const [editing, setEditing] = useState(
+    isOwner && (vista === "modifica" || vista === "modifica-cambiata" || vista === "esci"),
   );
-  const [saving, setSaving] = useState(false);
+  const [draft, setDraft] = useState<TheoryBlock[]>(() => initialDraft ?? t.blocks);
+  const [busy, setBusy] = useState<"save" | "restore" | "keep" | "use" | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [, startTransition] = useTransition();
   const [quiz, setQuiz] = useState(false);
   const [compare, setCompare] = useState(vista === "confronta");
   const [restore, setRestore] = useState(vista === "ripristina");
@@ -104,7 +128,7 @@ export function AulaTopic({
     vista === "fonti" ? "all" : null,
   );
 
-  const shown = mine ?? original;
+  const shown = t.blocks;
   const page = { ...t, blocks: shown };
   const slideCount = useMemo(
     () => blocksToSlides(shown as unknown as TheoryBlocks, t.title, new Map()).length + 2,
@@ -118,14 +142,24 @@ export function AulaTopic({
     setDraft(shown);
     setEditing(true);
   };
-  const save = () => {
-    setSaving(true);
-    setTimeout(() => {
-      setMine(draft);
-      setSaving(false);
-      setEditing(false);
-    }, 700);
+  // Dopo una scrittura la pagina si ricarica dal server; l'interfaccia si
+  // chiude insieme ai dati nuovi (stessa transizione), mai prima.
+  const write = async (kind: "save" | "restore" | "keep" | "use", fn: () => Promise<string | null>, after: () => void) => {
+    setBusy(kind);
+    setError(null);
+    const err = await fn();
+    if (err) {
+      setBusy(null);
+      setError(err);
+      return;
+    }
+    startTransition(() => {
+      router.refresh();
+      after();
+      setBusy(null);
+    });
   };
+  const save = () => write("save", () => actions.save(draft), () => setEditing(false));
 
   return (
     <AulaShell school={school}>
@@ -156,7 +190,7 @@ export function AulaTopic({
         ) : (
           <div className={s.lessonCols}>
             <div className={s.enter} style={cascade(1)}>
-              {mine && baseChanged ? (
+              {mine && baseChanged && isOwner ? (
                 <section className={cx(s.hero, a.notice)}>
                   <div>
                     <h2 className={s.section}>Reglo ha aggiornato questa lezione</h2>
@@ -245,13 +279,21 @@ export function AulaTopic({
       {editing ? (
         <div className={cx(s.bottombar, a.editBar)}>
           <div className={a.editBarText}>
-            <b>Lo leggeranno così tutti i tuoi allievi</b>
-            <span>Nella sala quiz, nell&apos;app e nelle slide.</span>
+            {error && !compare && !restore ? (
+              <b className={a.editError} role="alert">
+                {error}
+              </b>
+            ) : (
+              <>
+                <b>Lo leggeranno così tutti i tuoi allievi</b>
+                <span>Nella sala quiz, nell&apos;app e nelle slide.</span>
+              </>
+            )}
           </div>
-          <Button variant="outline" onClick={() => (dirty ? setLeave(true) : setEditing(false))}>
+          <Button variant="outline" disabled={busy === "save"} onClick={() => (dirty ? setLeave(true) : setEditing(false))}>
             Annulla
           </Button>
-          <Button busy={saving} disabled={!dirty} onClick={save}>
+          <Button busy={busy === "save"} disabled={!dirty} onClick={save}>
             Salva
           </Button>
         </div>
@@ -278,38 +320,44 @@ export function AulaTopic({
         onClose={() => setSources(null)}
       />
 
-      <CompareSheet
-        open={compare}
-        mine={mine ?? simulated}
-        original={original}
-        onClose={() => setCompare(false)}
-        onKeep={() => {
-          setBaseChanged(false);
-          setCompare(false);
-        }}
-        onUseNew={() => {
-          setMine(null);
-          setBaseChanged(false);
-          setCompare(false);
-        }}
-      />
+      {lesson.original && isOwner ? (
+        <CompareSheet
+          open={compare}
+          mine={shown}
+          original={lesson.original}
+          busy={busy === "keep" ? "keep" : busy === "use" ? "use" : null}
+          error={compare ? error : null}
+          onClose={() => {
+            setCompare(false);
+            setError(null);
+          }}
+          onKeep={() => write("keep", actions.keep, () => setCompare(false))}
+          onUseNew={() => write("use", actions.restore, () => setCompare(false))}
+        />
+      ) : null}
 
       <Sheet open={restore} onClose={() => setRestore(false)} label="Ripristina l'originale">
         <h2 className={s.title}>Ripristinare l&apos;originale?</h2>
         <p className={s.callout} style={{ marginTop: 12 }}>
           Le tue modifiche a «{t.title}» si perdono e torna la lezione di Reglo, per tutti i tuoi allievi.
         </p>
+        {restore && error ? (
+          <p className={a.editError} role="alert" style={{ marginTop: 12 }}>
+            {error}
+          </p>
+        ) : null}
         <div className={a.dialogBtns}>
-          <Button
-            onClick={() => {
-              setMine(null);
-              setBaseChanged(false);
-              setRestore(false);
-            }}
-          >
+          <Button busy={busy === "restore"} onClick={() => write("restore", actions.restore, () => setRestore(false))}>
             Ripristina l&apos;originale
           </Button>
-          <Button variant="outline" onClick={() => setRestore(false)}>
+          <Button
+            variant="outline"
+            disabled={busy === "restore"}
+            onClick={() => {
+              setRestore(false);
+              setError(null);
+            }}
+          >
             Annulla
           </Button>
         </div>
@@ -487,10 +535,14 @@ function CompareSheet({
   onClose,
   onKeep,
   onUseNew,
+  busy,
+  error,
 }: {
   open: boolean;
   mine: TheoryBlock[];
   original: TheoryBlock[];
+  busy: "keep" | "use" | null;
+  error: string | null;
   onClose: () => void;
   onKeep: () => void;
   onUseNew: () => void;
@@ -556,11 +608,18 @@ function CompareSheet({
         {col("mine")}
         {col("new")}
       </div>
+      {error ? (
+        <p className={a.editError} role="alert" style={{ marginTop: 16 }}>
+          {error}
+        </p>
+      ) : null}
       <div className={a.cmpFoot}>
-        <Button variant="outline" onClick={onKeep}>
+        <Button variant="outline" busy={busy === "keep"} disabled={busy === "use"} onClick={onKeep}>
           Tieni la mia
         </Button>
-        <Button onClick={onUseNew}>Usa il nuovo originale</Button>
+        <Button busy={busy === "use"} disabled={busy === "keep"} onClick={onUseNew}>
+          Usa il nuovo originale
+        </Button>
       </div>
     </Sheet>
   );

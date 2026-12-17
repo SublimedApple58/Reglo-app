@@ -3,8 +3,7 @@
 import { z } from "zod";
 import { prisma } from "@/db/prisma";
 import { formatError } from "@/lib/utils";
-import { requireServiceAccess } from "@/lib/service-access";
-import { isOwner, isInstructor } from "@/lib/autoscuole/roles";
+import { requireAulaTeacher } from "@/lib/aula/access";
 import {
   getServiceLimits,
   normalizeCompanyServices,
@@ -50,20 +49,6 @@ import {
  * Le slide vivono su R2 (pacchetto .rppt); il quiz live tutto in Redis.
  * Vedi docs/features/reglo-aula.md.
  */
-
-async function requireAulaTeacher() {
-  const context = await requireServiceAccess("AUTOSCUOLE");
-  const limits = getServiceLimits(
-    normalizeCompanyServices(context.company.services),
-    "AUTOSCUOLE",
-  );
-  if (!limits.aulaEnabled) throw new Error("AULA_NOT_ENABLED");
-
-  const role = context.membership.autoscuolaRole;
-  if (!isOwner(role) && !isInstructor(role)) throw new Error("FORBIDDEN");
-
-  return context;
-}
 
 // ── Catalogo lezioni ──────────────────────────────────────────────────────────
 

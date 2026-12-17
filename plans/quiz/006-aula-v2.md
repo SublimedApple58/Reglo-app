@@ -101,6 +101,23 @@ Anteprime **approvate** nell'impianto: catalogo, argomento, tema, modifica sul t
 
 Effetti sul piano: la fase 4 diventa «Presentazione animata, animazioni didattiche e quiz in classe». La fase 3 parte solo dopo l'ok all'anteprima animata.
 
+Anteprima animata **approvata** da Tiziano il 17/12/2026, con le macchinine rallentate a 2,5–3,5 s.
+
+## Migliorie future (non in questo piano)
+
+- **Animazioni in 3D come nel deck investitori** (Tiziano, 17/12/2026). Nel deck (`~/Developer/reglo-deck-raccolta-2026`, `build/presenta/presenta.js`, funzioni `rinnova()` e `venn()`) le scene sono isometriche: volumi con ombre, oggetti che arrivano, si posano e si muovono nello spazio. Si potrebbero rifare così gli incroci di Aula (strade e macchinine in prospettiva isometrica, ombre a terra). Prima si fanno le scene piatte delle fasi 4, poi si valuta la versione 3D, come lavoro a parte.
+
+## Fase 3 nel dettaglio (catalogo, tema e modifica)
+
+1. Percorso di base configurabile nei componenti `components/aula-v2/*`: `/it/aula` sulle rotte vere, `/it/aula/anteprima` sulle anteprime.
+2. Servizio dal vivo (`lib/aula/catalog.ts`). Contiene il catalogo per la home, l'argomento con lo stato vero dei temi («tua versione», «Reglo l'ha aggiornata») e il tema con l'originale per il confronto. La presentazione dal vivo si sposta da `v2-preview.ts` in `lib/aula/live-presentation.ts`.
+3. Azioni (`lib/actions/aula-theory.actions.ts`): salva la tua versione, ripristina l'originale, tieni la mia. Le possono usare solo il titolare con Aula accesa, e non serve il modulo Teoria. Riusano `quiz-theory-company.ts`.
+4. La pagina del tema prende i dati veri e le azioni vere. Le anteprime restano in piedi con un involucro che simula, fino alla fase 6.
+5. Rotte vere: `/aula` (la home nuova), `/aula/argomenti/[n]`, `/aula/argomenti/[n]/temi/[slug]` e `/aula/presenta/[n]` (la presentazione è già dal vivo). La lista di oggi delle presentazioni si sposta su `/aula/presentazioni` fino alla fase 5. L'istruttore vede tutto tranne «Modifica».
+6. Test delle azioni: permessi, salvataggio, ripristino e «tieni la mia».
+
+In fase 3 «Quiz in classe» e «Riprendi» restano quelli dell'anteprima e si collegano in fase 4.
+
 ## Stato
 
 - **Fatto**: fase 1 (17/12/2026); piano approvato con le 4 decisioni sopra; fase 2: prototipo nelle rotte `/it/aula/anteprima/...` (dati veri del DB dev, solo lettura: nessuna scrittura, `aulaEnabled` mai toccato) e catture in `/tmp/hiro-anteprime/reg-978/aula-v2/` (desktop 1440, 390 px, telefono dell'allievo) più le schermate di oggi annotate in `aula-v2/oggi/`.
@@ -111,9 +128,27 @@ Effetti sul piano: la fase 4 diventa «Presentazione animata, animazioni didatti
   - «Riguarda» ha più spazio sopra;
   - un paragrafo lungo, da solo, si spezza in frasi che entrano una alla volta.
 
-  Si aspetta l'ok di Tiziano.
+  Il 17/12 Tiziano ha approvato il video con le macchinine rallentate.
+- **Fase 3 fatta** (17/12/2026). Aula v2 è sulle rotte vere:
+  - `/aula` è la home nuova; `/aula/argomenti/[n]`, `/aula/argomenti/[n]/temi/[slug]` e `/aula/presenta/[n]` (dal vivo, con le scene);
+  - la lista di oggi delle presentazioni è su `/aula/presentazioni`;
+  - la modifica è sul tema e scrive davvero: «Salva», «Ripristina l'originale», «Confronta» con «Tieni la mia» e «Usa il nuovo originale»;
+  - solo il titolare (anche titolare-istruttore) modifica, controllato sul server (`requireAulaOwner`). All'istruttore non si propone niente che il server rifiuterebbe: niente «Modifica», «Reglo ha aggiornato», «Ripristina»;
+  - le anteprime `/aula/anteprima/**` restano in piedi, con l'involucro che simula (`PreviewTopic`).
+
+  Verifiche:
+  - typecheck, lint e 2033 test unitari verdi, compresi 8 nuovi sulle azioni (`tests/unit/aula/aula-theory-actions.test.ts`);
+  - giro nel browser sul dev: il titolare salva, ricarica, vede «La tua versione» nell'argomento e ripristina, e il dato torna all'originale; l'istruttore entra ma non vede «Modifica»;
+  - catture in `/tmp/hiro-anteprime/reg-978/aula-v2/fase3/`.
 - **Come funzionano le scene** (`lib/aula/scenes.ts`, `components/aula-v2/Scene.tsx`): copione e tracciati sono scritti a mano per ogni figura. All'inizio tutti i veicoli sono fermi e c'è la domanda («Chi passa per primo?»); ogni pressione del clicker o della freccia fa muovere il veicolo di turno, in lime, e mostra la riga che spiega il perché, presa dalla lezione. Finiti i passi, la pressione successiva va alla slide dopo; «Riguarda» ricomincia. La figura vera del quiz sta nell'angolo vuoto dell'incrocio. Il viaggio di un veicolo dura 2,5–3,5 s, con partenza e arrivo morbidi: lo ha chiesto Tiziano il 17/12 («le macchine corrono troppo»), perché l'insegnante deve poter commentare mentre la macchina attraversa. I veicoli passano in fila: ognuno parte solo dopo l'arrivo del precedente e 0,9 s di pausa, anche se si preme più volte. La sua riga di testo entra quando parte. Le transizioni d'interfaccia restano a 300–380 ms.
-- **Prossimo passo**: ok di Tiziano all'anteprima animata. Poi fase 3: catalogo, tema e modifica sulle rotte vere `/aula` riusando `components/aula-v2/*` (le anteprime sono la fonte di verità), servizio dal vivo al posto delle simulazioni, test della modifica. Le rotte `/aula/anteprima` e `lib/aula/v2-preview.ts` si tolgono in fase 6.
+- **Prossimo passo**: fase 4 (dopo il via). Presentazione dal vivo con le scene anche sugli altri temi candidati (aggiunta 6), «Riprendi» in localStorage sulla home, «Quiz in classe» collegato al live vero (console sul proiettore e telefono dell'allievo). Le rotte `/aula/anteprima` e `lib/aula/v2-preview.ts` si tolgono in fase 6.
 - **Decisioni**: piano numerato 006 perché 005 è di REG-979. Nessuna migrazione prevista (copie e autore esistono già; «Riprendi» resta sul PC, in localStorage). Nelle anteprime sono simulati: la «tua versione» e l'aggiornamento di Reglo (due ritocchi al testo), i nomi degli allievi e i numeri del quiz in classe, «Riprendi». Il cestino per togliere un testo resta (c'era nelle Impostazioni). Fix nella sala quiz: i fogli a 390 px uscivano dallo schermo e le opzioni del selettore andavano a capo.
-- **File toccati**: `plans/quiz/006-aula-v2.md`; `lib/aula/scenes.ts`, `components/aula-v2/Scene.tsx` (scene degli incroci); nuovi `components/aula-v2/*` (Shell, Home, Chapter, Topic, Present, SlideView, QuizSheet, Live, Decks, `aula.module.css`), `lib/aula/v2-preview.ts`, `app/[locale]/aula/anteprima/**`; `components/sala-quiz/sala.module.css` (due fix a 390 px).
-- **Da sapere**: il worktree non ha `.env.prod`; le query di sola lettura su prod si lanciano dalla copia principale `reglo/` (`pnpm -s db:prod:query`). Aula oggi non controlla il modulo Teoria (`requireAulaTeacher` guarda solo `aulaEnabled` + ruolo); la pane delle impostazioni invece richiede titolare + `isTheoryEnabled`. Catture: script Playwright con `channel: "chrome"` e login via `/api/auth/callback/credentials` (titolare@reglo.it, password in `tests/e2e/auth.setup.ts`, `E2E_PASSWORD`); dev server `NEXTAUTH_URL=http://127.0.0.1:3637 DOTENV_CONFIG_PATH=.env.dev NODE_OPTIONS=--require=dotenv/config npx next dev --turbopack -p 3637`. Le slide di un argomento intero sono tante (argomento 2: 216) e alcune hanno una sola frase: da valutare in fase 4 se compattare la conversione.
+- **File toccati in fase 3**:
+  - nuovi `lib/aula/access.ts`, `lib/aula/catalog.ts`, `lib/aula/live-presentation.ts` (spostato da `v2-preview.ts`) e `lib/actions/aula-theory.actions.ts`;
+  - nuovi `components/aula-v2/base.tsx`, `LiveTopic.tsx` e `PreviewTopic.tsx`; cambiati `Topic.tsx` (stato e azioni dall'esterno, errori, tre dentro i bottoni) e `Shell.tsx` (`AulaClosed`); i collegamenti di tutti i componenti partono da `useAulaBase()`;
+  - `app/[locale]/aula/layout.tsx`, `_context.ts`, `page.tsx`, `argomenti/**`, `presenta/[n]`, `presentazioni/page.tsx` (la lista vecchia) e `anteprima/layout.tsx`;
+  - `lib/actions/aula.actions.ts` usa la guardia condivisa;
+  - doc `docs/features/reglo-aula.md` e `docs/impact-map.md`.
+- **Dati dev**: per provare, `aulaEnabled` è stato acceso su «Autoscuola Reglo» (DB dev, company `0e94696b-…`, prima era spento). L'istruttore si prova con l'header `x-reglo-company-id`, senza toccare la sua autoscuola attiva. La modifica di prova è stata ripristinata.
+- **File toccati prima**: `plans/quiz/006-aula-v2.md`; `lib/aula/scenes.ts`, `components/aula-v2/Scene.tsx` (scene degli incroci); nuovi `components/aula-v2/*` (Shell, Home, Chapter, Topic, Present, SlideView, QuizSheet, Live, Decks, `aula.module.css`), `lib/aula/v2-preview.ts`, `app/[locale]/aula/anteprima/**`; `components/sala-quiz/sala.module.css` (due fix a 390 px).
+- **Da sapere**: il worktree non ha `.env.prod`; le query di sola lettura su prod si lanciano dalla copia principale `reglo/` (`pnpm -s db:prod:query`). Aula non controlla il modulo Teoria (`requireAulaTeacher` in `lib/aula/access.ts` guarda solo `aulaEnabled` + ruolo); la pane delle impostazioni invece richiede titolare + `isTheoryEnabled`. Catture: script Playwright con `channel: "chrome"` e login via `/api/auth/callback/credentials` (titolare@reglo.it, password in `tests/e2e/auth.setup.ts`, `E2E_PASSWORD`); dev server `NEXTAUTH_URL=http://127.0.0.1:3637 DOTENV_CONFIG_PATH=.env.dev NODE_OPTIONS=--require=dotenv/config npx next dev --turbopack -p 3637`. Le slide di un argomento intero sono tante (argomento 2: 216) e alcune hanno una sola frase: da valutare in fase 4 se compattare la conversione.
