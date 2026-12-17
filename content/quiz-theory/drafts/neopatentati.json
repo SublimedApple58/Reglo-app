@@ -1,0 +1,70 @@
+{
+  "topicSlug": "neopatentati",
+  "chapterNumber": 11,
+  "title": "Neopatentati, consumi e curve",
+  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
+  "inputs": "CdS art. 117 (snapshot Normattiva); D.Lgs. 59/2011 all. II punti 2.1.3 e 2.1.9; le domande ministeriali del codice 11005 per consumi e curve (condotta senza norma). Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.9",
+      "quote": "regole di utilizzo dei veicoli legate all'ambiente (corretto impiego dei dispositivi di segnalazione acustica, consumo ridotto di carburante, limitazione delle emissioni inquinanti, ecc.)"
+    },
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "tenuta di strada in diverse condizioni sia atmosferiche sia della strada"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "Nei primi tre anni di patente"
+    },
+    {
+      "type": "rule",
+      "text": "Per i primi tre anni dalla patente di categoria A2, A, B1 e B non si possono superare 100 km/h in autostrada e 90 km/h sulle strade extraurbane principali.",
+      "source": {
+        "source": "cds-art-117",
+        "ref": "CdS art. 117 c. 2",
+        "quote": "Per i primi tre anni dal conseguimento della patente di categoria A2, A, B1 e B non è consentito il superamento della velocità di 100 km/h per le autostrade e di 90 km/h per le strade extraurbane principali."
+      }
+    },
+    {
+      "type": "text",
+      "text": "Per tutti gli altri il limite è 130 in autostrada e 110 sulle extraurbane principali: il neopatentato ha 30 km/h in meno in autostrada e 20 in meno sulla extraurbana principale."
+    },
+    {
+      "type": "quizTrap",
+      "text": "Con la patente da meno di 3 anni il limite in autostrada è 100, non 110. Sulle extraurbane principali è 90, non 110."
+    },
+    {
+      "type": "heading",
+      "text": "Velocità e consumi"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Andare ad alta velocità fa consumare più carburante e inquina di più l'ambiente.",
+        "Anche le brusche variazioni di velocità (accelerare forte e poi frenare) fanno aumentare i consumi.",
+        "Una guida regolare, senza strappi, consuma meno."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Velocità in curva"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "La velocità in curva incide sulla tenuta di strada: più vai forte, meno il veicolo resta aderente alla strada.",
+        "Se in curva la velocità è eccessiva, il veicolo può anche ribaltarsi."
+      ]
+    },
+    {
+      "type": "quizTrap",
+      "text": "Le curve non si percorrono con il pedale della frizione abbassato: l'affermazione è falsa."
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "model": "openai:gpt-5.5-2026-04-23/verifier-v3",
+  "checkedAt": "2026-12-17T00:04:27.151Z",
+  "usage": {
+    "calls": 5,
+    "inputTokens": 7192,
+    "outputTokens": 2051
+  },
+  "answers": [
+    {
+      "id": 95797,
+      "answer": "V",
+      "evidence": "Ordine: D, C, A, H."
+    },
+    {
+      "id": 95798,
+      "answer": "V",
+      "evidence": "A, per entrare nella metà di sinistra, trova C alla sua destra: A ha la destra occupata e passa dopo C."
+    },
+    {
+      "id": 95799,
+      "answer": "V",
+      "evidence": "D ha la precedenza su C"
+    },
+    {
+      "id": 95800,
+      "answer": "V",
+      "evidence": "D è il primo a impegnare l'incrocio"
+    },
+    {
+      "id": 95801,
+      "answer": "V",
+      "evidence": "H aspetta A ed è l'ultimo ad attraversare l'incrocio."
+    },
+    {
+      "id": 95802,
+      "answer": "F",
+      "evidence": "D ha la precedenza su C"
+    },
+    {
+      "id": 95803,
+      "answer": "F",
+      "evidence": "Ordine: D, C, A, H."
+    },
+    {
+      "id": 95804,
+      "answer": "F",
+      "evidence": "A ha la destra occupata e passa dopo C."
+    },
+    {
+      "id": 95805,
+      "answer": "F",
+      "evidence": "Ordine: D, C, A, H."
+    },
+    {
+      "id": 95806,
+      "answer": "F",
+      "evidence": "Ordine: D, C, A, H."
+    },
+    {
+      "id": 95807,
+      "answer": "F",
+      "evidence": "Ordine: D, C, A, H."
+    },
+    {
+      "id": 95977,
+      "answer": "V",
+      "evidence": "D ha la destra libera: non deve dare la precedenza a nessuno (né a E che va diritto, né ad A) e passa per primo."
+    },
+    {
+      "id": 95978,
+      "answer": "V",
+      "evidence": "D ha la destra libera: non deve dare la precedenza a nessuno"
+    },
+    {
+      "id": 95979,
+      "answer": "V",
+      "evidence": "non deve dare la precedenza a nessuno (né a E che va diritto, né ad A)"
+    },
+    {
+      "id": 95980,
+      "answer": "F",
+      "evidence": "D ha la destra libera: non deve dare la precedenza a nessuno (né a E che va diritto, né ad A) e passa per primo."
+    },
+    {
+      "id": 95981,
+      "answer": "F",
+      "evidence": "D ha la destra libera: non deve dare la precedenza a nessuno (né a E che va diritto, né ad A) e passa per primo."
+    },
+    {
+      "id": 95982,
+      "answer": "F",
+      "evidence": "D ha la destra libera: non deve dare la precedenza a nessuno (né a E che va diritto, né ad A) e passa per primo."
+    },
+    {
+      "id": 96001,
+      "answer": "V",
+      "evidence": "Ordine: D, E, S, A. | A, prima di impegnare l'incrocio, aspetta nell'ordine D, E e S, e passa per ultimo."
+    },
+    {
+      "id": 96002,
+      "answer": "V",
+      "evidence": "A ha la destra occupata da E e S, che arrivano dall'alto nella metà di sinistra: deve dare la precedenza a loro, sia a chi va diritto sia a chi svolta."
+    },
+    {
+      "id": 96003,
+      "answer": "V",
+      "evidence": "A, prima di impegnare l'incrocio, aspetta nell'ordine D, E e S, e passa per ultimo."
+    },
+    {
+      "id": 96004,
+      "answer": "F",
+      "evidence": "A ha la destra occupata da E e S, che arrivano dall'alto nella metà di sinistra"
+    },
+    {
+      "id": 96005,
+      "answer": "F",
+      "evidence": "A, prima di impegnare l'incrocio, aspetta nell'ordine D, E e S, e passa per ultimo."
+    },
+    {
+      "id": 96006,
+      "answer": "F",
+      "evidence": "Ordine: D, E, S, A. | A, prima di impegnare l'incrocio, aspetta nell'ordine D, E e S, e passa per ultimo."
+    },
+    {
+      "id": 96007,
+      "answer": "F",
+      "evidence": "deve dare la precedenza a loro, sia a chi va diritto sia a chi svolta."
+    },
+    {
+      "id": 96069,
+      "answer": "V",
+      "evidence": "Nella metà di sinistra P arriva dalla destra di B: B deve attendere P."
+    },
+    {
+      "id": 96070,
+      "answer": "V",
+      "evidence": "P ha la destra libera e transita per primo."
+    },
+    {
+      "id": 96071,
+      "answer": "V",
+      "evidence": "Ordine: P, B, C."
+    },
+    {
+      "id": 96072,
+      "answer": "V",
+      "evidence": "C ha la destra occupata da B, che scende nella metà di sinistra"
+    },
+    {
+      "id": 96073,
+      "answer": "F",
+      "evidence": "Ordine: P, B, C. | C aspetta anche B e passa per ultimo, non insieme a P."
+    },
+    {
+      "id": 96074,
+      "answer": "F",
+      "evidence": "Ordine: P, B, C."
+    },
+    {
+      "id": 96075,
+      "answer": "F",
+      "evidence": "Ordine: P, B, C. | C aspetta anche B e passa per ultimo, non insieme a P."
+    },
+    {
+      "id": 96076,
+      "answer": "F",
+      "evidence": "P ha la destra libera e transita per primo. | chi passa per primo attraversa tutto l'incrocio e non si ferma al centro."
+    }
+  ],
+  "support": [
+    {
+      "index": 2,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 3,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 6,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

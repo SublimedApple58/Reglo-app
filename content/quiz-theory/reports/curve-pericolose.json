@@ -1,0 +1,155 @@
+{
+  "gate": "gate-v1",
+  "passed": true,
+  "quotes": {
+    "found": 15,
+    "items": [
+      {
+        "ref": "Reg. art. 86 c. 1",
+        "found": true,
+        "index": 1,
+        "quote": "Per presegnalare una curva pericolosa, per caratteristiche planimetriche o per insufficiente visibilità, deve essere usato uno dei seguenti segnali: a) CURVA A DESTRA (fig. II.4); b) CURVA A SINISTRA (fig. II.5); c) DOPPIA CURVA, LA PRIMA A DESTRA (fig. II.6); d) DOPPIA CURVA, LA PRIMA A SINISTRA (fig. II.7).",
+        "source": "reg-art-86",
+        "textHash": "6bae61ec9128cc9337989cff256d38a302525aef4a7abfcbab296623bc1bcabe"
+      },
+      {
+        "ref": "Reg. art. 84 c. 1",
+        "found": true,
+        "index": 2,
+        "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto.",
+        "source": "reg-art-84",
+        "textHash": "040248d011f5971f19a9d1d7f1d408e713c4de579104f80dc3d0517644c2b7c0"
+      },
+      {
+        "ref": "Reg. art. 81 c. 7",
+        "found": true,
+        "index": 4,
+        "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato.",
+        "source": "reg-art-81",
+        "textHash": "1852d5c7c950d71287138c670c7e93fbba83a35779bafed01a446e1d3e70b0dc"
+      },
+      {
+        "ref": "Reg. art. 86 c. 2",
+        "found": true,
+        "index": 15,
+        "quote": "Per segnalare una serie di curve pericolose in successione si deve impiegare il segnale c) o d) a seconda dell'andamento della prima curva, aggiungendo il pannello integrativo modello II.2 recante l'indicazione della lunghezza del tratto di strada interessato.",
+        "source": "reg-art-86",
+        "textHash": "6bae61ec9128cc9337989cff256d38a302525aef4a7abfcbab296623bc1bcabe"
+      },
+      {
+        "ref": "Reg. art. 86 c. 3",
+        "found": true,
+        "index": 16,
+        "quote": "Per segnalare una serie di tornanti in successione si deve impiegare il segnale c) o d) a seconda dell'andamento della prima curva, aggiungendo il pannello integrativo modello II.6/p1.",
+        "source": "reg-art-86",
+        "textHash": "6bae61ec9128cc9337989cff256d38a302525aef4a7abfcbab296623bc1bcabe"
+      },
+      {
+        "ref": "Reg. art. 84 c. 5",
+        "found": true,
+        "index": 18,
+        "quote": "Se il segnale è utilizzato per indicare un pericolo esteso su un tratto di strada di lunghezza definita (es.: serie di curve pericolose, carreggiata dissestata, lavori sulla strada, ecc.) quest'ultima deve essere indicata con pannello integrativo ESTESA (modello II.2). Se in tale tratto di strada vi sono intersezioni, il segnale deve essere ripetuto dopo ogni intersezione. L'estesa massima, oltre la quale il segnale deve essere comunque ripetuto, non può superare i 3 Km.",
+        "source": "reg-art-84",
+        "textHash": "040248d011f5971f19a9d1d7f1d408e713c4de579104f80dc3d0517644c2b7c0"
+      },
+      {
+        "ref": "CdS art. 141 c. 3",
+        "found": true,
+        "index": 23,
+        "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve",
+        "source": "cds-art-141",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0"
+      },
+      {
+        "ref": "CdS art. 141 c. 1",
+        "found": true,
+        "index": 24,
+        "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose",
+        "source": "cds-art-141",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0"
+      },
+      {
+        "ref": "CdS art. 141 c. 2",
+        "found": true,
+        "index": 25,
+        "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile.",
+        "source": "cds-art-141",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0"
+      },
+      {
+        "ref": "CdS art. 143 c. 2 e 3",
+        "found": true,
+        "index": 27,
+        "quote": "I veicoli sprovvisti di motore e gli animali devono essere tenuti il più vicino possibile al margine destro della carreggiata. 2-bis. La disposizione del comma 2 non si applica ai velocipedi nelle zone di attestamento ciclabili, nelle strade urbane ciclabili e nelle zone ciclabili, in cui i velocipedi possono occupare qualunque posizione sulla carreggiata. Nelle corsie ciclabili i velocipedi devono occupare la parte più esterna della corsia 3. La disposizione del comma 2 si applica anche agli altri veicoli quando si incrociano ovvero percorrono una curva o un raccordo convesso, a meno che circolino su strade a due carreggiate separate o su una carreggiata ad almeno due corsie per ogni senso di marcia o su una carreggiata a senso unico di circolazione.",
+        "source": "cds-art-143",
+        "textHash": "d94d150fec19b71fb03e5f3edac5035eda2bc8bae521df13b9bebaeca77f0dfb"
+      },
+      {
+        "ref": "CdS art. 148 c. 10",
+        "found": true,
+        "index": 29,
+        "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale.",
+        "source": "cds-art-148",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156"
+      },
+      {
+        "ref": "CdS art. 154 c. 6",
+        "found": true,
+        "index": 31,
+        "quote": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle intersezioni, delle curve e dei dossi.",
+        "source": "cds-art-154",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e"
+      },
+      {
+        "ref": "CdS art. 158 c. 1 lett. c",
+        "found": true,
+        "index": 32,
+        "quote": "La fermata e la sosta sono vietate: a) in corrispondenza o in prossimità dei passaggi a livello e sui binari di linee ferroviarie o tramviarie o così vicino ad essi da intralciarne la marcia; b) nelle gallerie, nei sottovia, sotto i sovrapassaggi, sotto i fornici e i portici, salvo diversa segnalazione; c) sui dossi e nelle curve e, fuori dei centri abitati e sulle strade urbane di scorrimento, anche in loro prossimità;",
+        "source": "cds-art-158",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5"
+      },
+      {
+        "ref": "all. II punto 2.1.3",
+        "found": true,
+        "index": null,
+        "quote": "tenuta di strada in diverse condizioni sia atmosferiche sia della strada",
+        "source": "dlgs-59-2011-all-2",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910"
+      },
+      {
+        "ref": "all. II punto 2.1.5",
+        "found": true,
+        "index": null,
+        "quote": "fattori di sicurezza legati al veicolo, al carico e alle persone trasportate",
+        "source": "dlgs-59-2011-all-2",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910"
+      }
+    ],
+    "total": 15
+  },
+  "support": {
+    "ok": 13,
+    "total": 13,
+    "notSupported": []
+  },
+  "failures": [],
+  "checkedAt": "2026-12-17T00:05:36.800Z",
+  "questions": {
+    "ok": 103,
+    "total": 103,
+    "misses": []
+  },
+  "structure": [],
+  "topicSlug": "curve-pericolose",
+  "blocksHash": "3a36224692541064ecb0c2440654744628f65690c3ed944a251fc717389eb06c",
+  "verifiedBy": "openai:gpt-5.5-2026-04-23/verifier-v3",
+  "hintOverlap": {
+    "examples": [],
+    "sharedEightWordSequences": 0
+  },
+  "verifierUsage": {
+    "calls": 9,
+    "inputTokens": 23779,
+    "outputTokens": 10821
+  }
+}

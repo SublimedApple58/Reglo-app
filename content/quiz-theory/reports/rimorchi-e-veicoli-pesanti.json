@@ -1,0 +1,121 @@
+{
+  "gate": "gate-v1",
+  "topicSlug": "rimorchi-e-veicoli-pesanti",
+  "checkedAt": "2026-12-17T00:08:50.064Z",
+  "blocksHash": "a91a2ac315ff19e752bcfc537a13d37ca166a138df6d00cdc982652027234bf9",
+  "verifiedBy": null,
+  "passed": false,
+  "questions": null,
+  "quotes": {
+    "found": 12,
+    "total": 12,
+    "items": [
+      {
+        "index": 1,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 1",
+        "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali, i 90 km/h per le strade extraurbane secondarie e per le strade extraurbane locali, ed i 50 km/h per le strade nei centri abitati",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true
+      },
+      {
+        "index": 3,
+        "source": "cds-art-54",
+        "ref": "art. 54 c. 1 lett. h",
+        "quote": "autotreni: complessi di veicoli costituiti da due unità distinte, agganciate, delle quali una motrice",
+        "textHash": "14ae81a02603755cc6f8891459fa9566eacaf8b6d3f7a3aa80524711b1fe350e",
+        "found": true
+      },
+      {
+        "index": 4,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 3 lett. e",
+        "quote": "treni costituiti da un autoveicolo e da un rimorchio di cui alle lettere h), i) e l) dell'art. 54, comma 1: 70 km/h fuori dei centri abitati; 80 km/h sulle autostrade",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true
+      },
+      {
+        "index": 5,
+        "source": "cds-art-56",
+        "ref": "art. 56 c. 2 lett. e, f",
+        "quote": "e) caravan: rimorchi ad un asse o a due assi posti a distanza non superiore ad un metro, aventi speciale carrozzeria ed attrezzati per essere adibiti ad alloggio esclusivamente a veicolo fermo;\nf) rimorchi per trasporto di attrezzature turistiche e sportive: rimorchi ad un asse o a due assi posti a distanza non superiore ad un metro, muniti di specifica attrezzatura atta al trasporto di attrezzature turistiche e sportive, quali imbarcazioni, alianti od altre.",
+        "textHash": "658d839ee291393a0b5512914a0f44b73ab93abe2bd373fb099f922a5e12234d",
+        "found": true
+      },
+      {
+        "index": 7,
+        "source": "cds-art-56",
+        "ref": "art. 56 c. 4",
+        "quote": "I carrelli appendice a non più di due ruote destinati al trasporto di bagagli, attrezzi e simili, e trainabili da motoveicoli di cui all'articolo 53 e da autoveicoli di cui all'art. 54, comma 1, esclusi quelli indicati nelle lettere h), i) ed l), si considerano parti integranti di questi purché rientranti nei limiti di sagoma e di massa previsti dagli articoli 61 e 62 e dal regolamento.",
+        "textHash": "658d839ee291393a0b5512914a0f44b73ab93abe2bd373fb099f922a5e12234d",
+        "found": true
+      },
+      {
+        "index": 10,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 3 lett. f",
+        "quote": "autobus e filobus di massa complessiva a pieno carico superiore a 8 t: 80 km/h fuori dei centri abitati; 100 km/h sulle autostrade",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true
+      },
+      {
+        "index": 11,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 3 lett. a",
+        "quote": "ciclomotori: 45 km/h;",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true
+      },
+      {
+        "index": 12,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 3 lett. d",
+        "quote": "quadricicli: 80 km/h fuori dei centri abitati;",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true
+      },
+      {
+        "index": 13,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 3 lett. c",
+        "quote": "macchine agricole e macchine operatrici: 40 km/h se montati su pneumatici o su altri sistemi equipollenti; 15 km/h in tutti gli altri casi;",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true
+      },
+      {
+        "index": 16,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 4",
+        "quote": "Nella parte posteriore dei veicoli di cui al comma 3, ad eccezione di quelli di cui alle lettere a) e b), devono essere indicate le velocità massime consentite.",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.3",
+        "quote": "caratteristiche dei diversi tipi di strada e relative norme di comportamento",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.3",
+        "quote": "fattori di rischio legati alle diverse condizioni della strada",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": null,
+  "structure": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [
+    "verificatore non eseguito"
+  ],
+  "verifierUsage": null
+}

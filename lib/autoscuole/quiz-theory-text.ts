@@ -70,6 +70,8 @@ function htmlToText(fragment: string): string {
  */
 export function cleanArticleText(text: string): string {
   return text
+    // Normattiva a volte serve il simbolo dei gradi come U+008C («45\u008c»).
+    .replace(/\u008c/g, '°')
     .split(/\n-{5,}\n/)[0]
     .split('\n')
     .map((l) => l.replace(/(\s*\(\(?\d{1,3}\)?\))+\s*$/, '').trim())

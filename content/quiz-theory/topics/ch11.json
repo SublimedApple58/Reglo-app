@@ -22,7 +22,9 @@
       ],
       "sources": [
         "cds-art-141",
-        "mit-dir-335-1993"
+        "mit-dir-335-1993",
+        "cds-art-142",
+        "dlgs-59-2011-all-2"
       ]
     },
     {
@@ -35,7 +37,8 @@
         "11020"
       ],
       "sources": [
-        "cds-art-141"
+        "cds-art-141",
+        "dlgs-59-2011-all-2"
       ]
     },
     {
@@ -60,7 +63,10 @@
         "11015"
       ],
       "sources": [
-        "cds-art-142"
+        "cds-art-142",
+        "cds-art-54",
+        "cds-art-56",
+        "dlgs-59-2011-all-2"
       ]
     },
     {
@@ -70,7 +76,8 @@
         "11005"
       ],
       "sources": [
-        "cds-art-117"
+        "cds-art-117",
+        "dlgs-59-2011-all-2"
       ]
     },
     {
@@ -80,8 +87,9 @@
         "11016"
       ],
       "sources": [
+        "cds-art-145",
         "cds-art-141",
-        "cds-art-145"
+        "dlgs-59-2011-all-2"
       ]
     },
     {
@@ -92,7 +100,8 @@
         "11018"
       ],
       "sources": [
-        "cds-art-147"
+        "cds-art-147",
+        "dlgs-59-2011-all-2"
       ]
     }
   ]

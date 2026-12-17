@@ -354,5 +354,68 @@
     "chapters": [
       11
     ]
+  },
+  {
+    "slug": "cds-art-143",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 143",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art143",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "slug": "cds-art-54",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 54",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art54",
+    "chapters": [
+      11
+    ]
+  },
+  {
+    "slug": "cds-art-191",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 191",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art191",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "slug": "cds-art-44",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 44",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art44",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "slug": "cds-art-40",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 40",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art40",
+    "chapters": [
+      2
+    ]
+  },
+  {
+    "slug": "cds-art-177",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 177",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art177",
+    "chapters": [
+      14
+    ]
+  },
+  {
+    "slug": "cds-art-56",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 56",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art56",
+    "chapters": [
+      11
+    ]
   }
 ]

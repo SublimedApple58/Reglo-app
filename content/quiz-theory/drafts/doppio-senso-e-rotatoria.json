@@ -1,0 +1,86 @@
+{
+  "topicSlug": "doppio-senso-e-rotatoria",
+  "chapterNumber": 2,
+  "title": "Doppio senso di circolazione e rotatoria",
+  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
+  "inputs": "Regolamento art. 96; CdS art. 39 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; le domande ministeriali dei codici 02041 e 02051 per la condotta di guida senza norma. Figure del banco 028, 029. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "in particolare: segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Due segnali di pericolo con le frecce: doppio senso di circolazione e circolazione rotatoria. Sono triangoli con il vertice in alto: avvisano, non obbligano a una direzione."
+    },
+    {
+      "type": "rule",
+      "text": "I segnali di pericolo avvisano che c'è un pericolo, dicono di che tipo è e impongono ai conducenti un comportamento prudente.",
+      "source": {
+        "source": "cds-art-39",
+        "ref": "CdS art. 39 c. 1 lett. A",
+        "quote": "segnali di pericolo: preavvisano l'esistenza di pericoli, ne indicano la natura e impongono ai conducenti di tenere un comportamento prudente"
+      }
+    },
+    {
+      "type": "heading",
+      "text": "Doppio senso di circolazione"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/028.gif",
+      "name": "Doppio senso di circolazione"
+    },
+    {
+      "type": "rule",
+      "text": "Il segnale doppio senso di circolazione presegnala un tratto dove si circola nei due sensi sulla stessa carreggiata, quando nel tratto prima la circolazione è a senso unico.",
+      "source": {
+        "source": "reg-art-96",
+        "ref": "Reg. art. 96 c. 1",
+        "quote": "Il segnale DOPPIO SENSO DI CIRCOLAZIONE (fig. II.26) deve essere usato per presegnalare un tratto di strada dove la circolazione si svolge nei due sensi sulla stessa carreggiata, quando nel tratto di strada precedente la circolazione è regolata a senso unico."
+      }
+    },
+    {
+      "type": "text",
+      "text": "In pratica finisce il senso unico: la carreggiata a senso unico diventa a doppio senso e, poco più avanti, puoi incontrare veicoli che vengono in senso opposto. Serve più prudenza; anche il sorpasso, dove è consentito, va fatto con particolare prudenza."
+    },
+    {
+      "type": "text",
+      "text": "Se ha il fondo giallo, il doppio senso di circolazione è posto in presenza di lavori in corso: i segnali dei cantieri stradali hanno il fondo giallo."
+    },
+    {
+      "type": "quizTrap",
+      "text": "Non vuol dire che il traffico va su due carreggiate separate, né che la strada diventa a senso unico. Non è un senso unico alternato, non dà né toglie la precedenza a chi viene in senso contrario, non è un preavviso di direzione obbligatoria e non dice di tornare indietro."
+    },
+    {
+      "type": "heading",
+      "text": "Circolazione rotatoria"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/029.gif",
+      "name": "Circolazione rotatoria"
+    },
+    {
+      "type": "rule",
+      "text": "Il segnale circolazione rotatoria si installa sulle strade extraurbane per presegnalare un'intersezione tra due o più strade con circolazione rotatoria; nei centri abitati si può usare solo quando il traffico lo consiglia per sicurezza.",
+      "source": {
+        "source": "reg-art-96",
+        "ref": "Reg. art. 96 c. 6",
+        "quote": "Il segnale CIRCOLAZIONE ROTATORIA (fig. II.27) deve essere installato sulle strade extraurbane per presegnalare una intersezione tra due o più strade regolamentate con circolazione rotatoria. Nei centri abitati può essere usato solo quando le condizioni del traffico ne consigliano l'impiego per motivi di sicurezza."
+      }
+    },
+    {
+      "type": "text",
+      "text": "Le tre frecce in cerchio mostrano il senso in cui si gira nell'incrocio: si circola nel senso indicato dalle frecce. Come dice la regola sopra, il segnale può essere usato anche nei centri abitati."
+    },
+    {
+      "type": "quizTrap",
+      "text": "La rotatoria non vieta la svolta a destra al primo incrocio, non obbliga a svoltare a sinistra e non indica una strada senza uscita in cui tornare indietro."
+    }
+  ]
+}

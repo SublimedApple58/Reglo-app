@@ -1,0 +1,179 @@
+{
+  "topicSlug": "incroci-a-cinque-o-piu-strade",
+  "chapterNumber": 14,
+  "title": "Incroci a cinque o più strade",
+  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
+  "inputs": "CdS artt. 145 e 154 (snapshot Normattiva); le domande ministeriali dei codici 14005, 14006, 14013, 14014, 14016, 14017, 14029, 14031, 14038, 14039, 14043 con le figure del banco 657, 659, 660, 661, 662, 663, 664, 665, 667, 668, 669. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Negli incroci con cinque o più strade valgono le stesse regole degli altri incroci. Cambia solo che ci sono più veicoli: bisogna guardarli uno alla volta e trovare l'ordine giusto."
+    },
+    {
+      "type": "rule",
+      "text": "Avvicinandosi a un incrocio, i conducenti devono usare la massima prudenza per evitare incidenti.",
+      "source": {
+        "source": "cds-art-145",
+        "ref": "CdS art. 145 c. 1",
+        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
+      }
+    },
+    {
+      "type": "rule",
+      "text": "Quando due veicoli stanno per entrare in un incrocio, o le loro traiettorie stanno per incrociarsi, si deve dare la precedenza a chi viene da destra, salvo diversa segnalazione.",
+      "source": {
+        "source": "cds-art-145",
+        "ref": "CdS art. 145 c. 2",
+        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
+      }
+    },
+    {
+      "type": "rule",
+      "text": "Per voltare a sinistra bisogna accostarsi il più possibile all'asse della carreggiata e, in un incrocio, fare la svolta vicino al centro dell'incrocio e a sinistra di questo, salvo diversa segnalazione.",
+      "source": {
+        "source": "cds-art-154",
+        "ref": "CdS art. 154 c. 3 lett. b",
+        "quote": "per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione"
+      }
+    },
+    {
+      "type": "rule",
+      "text": "È vietato entrare in un incrocio se non si può proseguire e liberarlo in breve tempo, lasciando passare chi arriva dalle altre direzioni.",
+      "source": {
+        "source": "cds-art-145",
+        "ref": "CdS art. 145 c. 7",
+        "quote": "È vietato impegnare una intersezione o un attraversamento di linee ... tramviarie quando il conducente non ha la possibilità di proseguire e sgombrare in breve tempo l'area di manovra in modo da consentire il transito dei veicoli provenienti da altre direzioni."
+      }
+    },
+    {
+      "type": "heading",
+      "text": "Come si trova l'ordine"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Mettiti al posto di ogni conducente, con il muso rivolto verso il centro dell'incrocio, e guarda chi arriva dalla sua destra.",
+        "Se un veicolo che arriva da destra ha una traiettoria che incrocia la tua, gli dai la precedenza. Chi arriva da sinistra non ti obbliga a fermarti.",
+        "Passa per primo chi non ha nessuno alla sua destra che gli tagli la strada: non deve dare la precedenza ad alcun veicolo.",
+        "Poi passa chi aveva alla sua destra solo quel veicolo, e così via: l'ultimo è quello che deve aspettare tutti.",
+        "Due veicoli passano insieme solo se le loro strade non si incrociano e nessuno dei due deve aspettare un altro veicolo."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Chi svolta a sinistra si porta vicino al centro dell'incrocio. Da lì, un veicolo che arriva di fronte gli sta a destra. Chi svolta a destra, stretto sul margine, spesso non taglia la strada a nessuno."
+    },
+    {
+      "type": "quizTrap",
+      "text": "«Ha la destra libera» non basta guardare la strada subito a destra: conta qualunque veicolo che arriva dalla tua destra e ti taglia la strada, anche da una strada più lontana."
+    },
+    {
+      "type": "quizTrap",
+      "text": "Nelle figure nessuno passa «contemporaneamente» se uno dei due deve aspettare un altro veicolo. E nessuno può entrare nell'incrocio e fermarsi al centro ad aspettare."
+    },
+    {
+      "type": "heading",
+      "text": "Le figure, una per una"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/662.gif",
+      "caption": "Cinque strade. E (rosso) arriva dall'alto, A (blu) da sinistra, B (giallo) da destra. Ordine: A, E, B."
+    },
+    {
+      "type": "text",
+      "text": "A non ha nessuno alla sua destra: passa per primo e non deve dare la precedenza ad alcun veicolo (B gli sta a sinistra). E ha A alla sua destra: passa dopo A. B ha E alla sua destra: passa dopo E, per ultimo. Quindi E ha la precedenza su B, e B deve darla a E. A e B non passano mai insieme."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/659.gif",
+      "caption": "Cinque strade. R (giallo) arriva da destra, A (blu) dalla strada in basso a destra, C (rosso) da quella in basso a sinistra. Ordine: R, A, C."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/657.gif",
+      "caption": "Stessa situazione della figura sopra, con gli stessi veicoli R, A e C. Ordine: R, A, C."
+    },
+    {
+      "type": "text",
+      "text": "R non ha nessuno alla sua destra: passa per primo e non deve dare la precedenza ad alcun veicolo. A ha R alla sua destra: passa dopo R. C ha A alla sua destra: deve dare la precedenza ad A e passa per ultimo. R non aspetta né C né A. R e C non passano insieme: C aspetta A, che aspetta R."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/660.gif",
+      "caption": "Cinque strade. H (rosso) dall'alto svolta a destra, B (blu) da sinistra svolta a sinistra verso l'alto, D (giallo) da destra va dritto. Ordine: H, D, B."
+    },
+    {
+      "type": "text",
+      "text": "H svolta a destra e non taglia la strada a nessuno: non deve dare la precedenza ad alcun veicolo, passa per primo. D va nella stessa strada in cui entra H, che gli sta a destra: D dà la precedenza a H. B svolta a sinistra: dal centro, D che arriva di fronte gli sta a destra. B passa per ultimo e non ha la precedenza su D; D non aspetta B. H e B non passano insieme."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/661.gif",
+      "caption": "Cinque strade. E (rosso) arriva dall'alto, C (giallo) da destra, L (blu) dalla strada in basso a destra. Ordine: E, C, L."
+    },
+    {
+      "type": "text",
+      "text": "E non ha nessuno alla sua destra: non deve dare la precedenza ad alcun veicolo, passa per primo. C ha E alla sua destra: dà la precedenza a E. L ha C alla sua destra: deve attendere il transito di E e di C, passa per ultimo. C non aspetta L, che gli sta a sinistra. C ed E non passano insieme."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/663.gif",
+      "caption": "Cinque strade. R (rosso) dall'alto, B (giallo) da destra, D (nero) dalla strada in basso a destra, T (blu) da quella in basso a sinistra. Ordine: R, B, D, T."
+    },
+    {
+      "type": "text",
+      "text": "R passa per primo: nessuno alla sua destra gli taglia la strada. B ha R alla sua destra, D ha B alla sua destra, T ha D alla sua destra. Quindi D passa dopo B (non prima) e T passa per ultimo."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/664.gif",
+      "caption": "Cinque strade. S (rosso) dall'alto, B (giallo) da destra, L (blu) dalla strada in basso a destra, D (verde) da quella in basso a sinistra. Ordine: S, B, L, D."
+    },
+    {
+      "type": "text",
+      "text": "S passa per primo. B ha S alla sua destra: deve dare la precedenza a S. L ha B alla sua destra: passa dopo B. D ha L alla sua destra: passa dopo L, per ultimo. Nessuno passa insieme: D e L no (D aspetta L), S e D no (D aspetta L, che aspetta B, che aspetta S)."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/665.gif",
+      "caption": "Cinque strade. E (rosso) dall'alto, A (giallo) da sinistra, V (blu) da destra, H (verde) dal basso a destra, C (nero) dal basso a sinistra. Ordine: A, E, V, H, C."
+    },
+    {
+      "type": "text",
+      "text": "A passa per primo: chi gli arriva da destra (C e H) non gli taglia la strada. E ha A a destra: passa dopo A. V ha E a destra: dopo E. H ha V a destra: dopo A, E e V. C ha H a destra: dà la precedenza a H, per ultimo. Quindi V ha la precedenza su H, E passa prima di H, V non aspetta H. A, V e C non passano insieme."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/667.gif",
+      "caption": "Sette strade. C (rosso) arriva dalla strada in alto a destra, A (giallo) da destra, P (blu) da quella in basso a sinistra; A e P vanno verso l'alto. Ordine: C, A, P."
+    },
+    {
+      "type": "text",
+      "text": "C non ha nessuno alla sua destra: passa per primo. A ha C alla sua destra: passa dopo C. P ha libera la strada subito alla sua destra, ma A arriva comunque dalla sua destra e va nella stessa strada: P passa dopo A, per ultimo. Non è vero che P passa per primo perché ha la destra libera."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/668.gif",
+      "caption": "Incrocio a più strade. C (bianco) arriva dall'alto, N (rosso) da sinistra, S (blu) dalla strada in basso a sinistra. Ordine: S, N, C."
+    },
+    {
+      "type": "text",
+      "text": "S non ha nessuno alla sua destra: passa per primo. N ha S alla sua destra: passa dopo S e prima di C. C ha N alla sua destra: passa dopo N e dopo S, per ultimo. C non passa mai per primo."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/669.gif",
+      "caption": "Sei strade. L (nero) in alto a sinistra, R (camion) in alto a destra, E (verde) a destra, C (blu) in basso a destra, A (rosso) in basso a sinistra. Ordine: C, A, L, R, E."
+    },
+    {
+      "type": "text",
+      "text": "C va verso la strada in basso a sinistra, nella parte bassa: non taglia la strada a chi gli arriva da destra (R ed E). Passa per primo. A ha C a destra: subito dopo C. L ha A a destra: dopo A. R ha L a destra: dopo L. E ha R e L a destra: dà la precedenza a loro e passa per ultimo."
+    },
+    {
+      "type": "text",
+      "text": "Nella stessa figura: A non aspetta E, ed E non deve dare la precedenza ad A (A gli arriva da sinistra). C e R non passano insieme. Nessuno può entrare e fermarsi al centro dell'incrocio: si entra solo se si può proseguire e liberarlo."
+    }
+  ]
+}

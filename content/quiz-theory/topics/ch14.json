@@ -22,7 +22,8 @@
       ],
       "sources": [
         "cds-art-145",
-        "cds-art-154"
+        "cds-art-154",
+        "cds-art-177"
       ],
       "figures": [
         "615",
@@ -104,7 +105,8 @@
         "14035"
       ],
       "sources": [
-        "cds-art-145"
+        "cds-art-145",
+        "cds-art-154"
       ],
       "figures": [
         "642",
@@ -127,10 +129,8 @@
       ],
       "sources": [
         "cds-art-145",
-        "reg-art-105",
         "reg-art-106",
-        "reg-art-107",
-        "reg-art-108"
+        "reg-art-107"
       ],
       "figures": [
         "647",
@@ -149,8 +149,7 @@
         "14036"
       ],
       "sources": [
-        "cds-art-145",
-        "cds-art-154"
+        "cds-art-145"
       ],
       "figures": [
         "646",
@@ -170,7 +169,8 @@
         "14042"
       ],
       "sources": [
-        "cds-art-145"
+        "cds-art-145",
+        "cds-art-154"
       ],
       "figures": [
         "608",

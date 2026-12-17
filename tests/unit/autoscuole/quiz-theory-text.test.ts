@@ -89,4 +89,8 @@ describe('splitLeadingHeading', () => {
     expect(r.heading).toBe('Segnali di attraversamento tranviario, attraversamento pedonale');
     expect(r.text).toBe('1. Il segnale…');
   });
+
+  it('cleanArticleText: il carattere U+008C di Normattiva torna «°»', () => {
+    expect(cleanArticleText('strisce oblique a 45\u008c e distanti')).toBe('strisce oblique a 45° e distanti');
+  });
 });

@@ -186,7 +186,8 @@ async function reclean() {
     const s = JSON.parse(await readFile(path, 'utf-8')) as SourceSnapshot;
     let text = cleanArticleText(s.text);
     let title = s.title;
-    if (title === s.ref) {
+    // Rubrica tra parentesi in testa: solo negli articoli del Regolamento (gli allegati hanno note simili).
+    if (title === s.ref && s.kind === 'REGOLAMENTO') {
       const split = splitLeadingHeading(text);
       if (split.heading) {
         text = split.text;

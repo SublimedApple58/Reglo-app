@@ -1,0 +1,111 @@
+{
+  "topicSlug": "regolare-la-velocita",
+  "chapterNumber": 11,
+  "title": "Regolare la velocità",
+  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
+  "inputs": "CdS art. 141 e art. 142 c. 1 (snapshot Normattiva), Direttiva del Ministro dei lavori pubblici prot. 335 del 16/02/1993 (sito MIT), D.Lgs. 59/2011 all. II punto 2.1.3, domande ministeriali dei codici 11001, 11002, 11008, 11013, 11014. Nessuna spiegazione di terzi.",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "tenuta di strada in diverse condizioni sia atmosferiche sia della strada"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il limite del cartello è il massimo, non la velocità giusta. La velocità giusta la decidi tu, momento per momento, guardando il veicolo, la strada, il traffico e tutto quello che succede intorno."
+    },
+    {
+      "type": "heading",
+      "text": "La regola generale"
+    },
+    {
+      "type": "rule",
+      "text": "Il conducente deve regolare la velocità tenendo conto delle caratteristiche, dello stato e del carico del veicolo, delle caratteristiche e delle condizioni della strada e del traffico e di ogni altra circostanza, così da evitare pericoli per persone e cose e disordine per la circolazione.",
+      "source": {
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 1",
+        "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose ed ogni altra causa di disordine per la circolazione."
+      }
+    },
+    {
+      "type": "text",
+      "text": "«Ogni altra circostanza» comprende il tempo atmosferico, il vento laterale forte, il sole basso che abbaglia, una strada sporca o tenuta male. Conta anche come stai tu: se sei stanco o non stai bene vai più piano. Una velocità adeguata ti permette di reagire con sicurezza a un imprevisto."
+    },
+    {
+      "type": "rule",
+      "text": "Il conducente deve sempre conservare il controllo del veicolo ed essere in grado di fare in sicurezza tutte le manovre, soprattutto fermarsi in tempo entro il suo campo di visibilità e davanti a qualsiasi ostacolo prevedibile.",
+      "source": {
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 2",
+        "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
+      }
+    },
+    {
+      "type": "heading",
+      "text": "Dove la velocità va regolata in particolare"
+    },
+    {
+      "type": "rule",
+      "text": "In particolare la velocità va regolata: nei tratti a visibilità limitata, nelle curve, vicino a incroci e scuole o ad altri luoghi frequentati da bambini indicati dagli appositi segnali, nelle forti discese, nei passaggi stretti o ingombrati, di notte, quando si vede poco per il tempo o per altre cause, attraversando i centri abitati e nei tratti con edifici ai lati.",
+      "source": {
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 3",
+        "quote": "In particolare, il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni e delle scuole o di altri luoghi frequentati da fanciulli indicati dagli appositi segnali, nelle forti discese, nei passaggi stretti o ingombrati, nelle ore notturne, nei casi di insufficiente visibilità per condizioni atmosferiche o per altre cause, nell'attraversamento degli abitati o comunque nei tratti di strada fiancheggiati da edifici."
+      }
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Visibilità ridotta: curve, dossi, tratti a visuale non libera, nebbia o foschia, notte.",
+        "Spazi stretti: strettoie, passaggi ingombrati, incrocio difficile con un altro veicolo.",
+        "Persone vicine: prima di un incrocio, scuole, bambini, pedoni che camminano sulla carreggiata perché manca il marciapiede.",
+        "Strada che tiene poco: bagnata, viscida per neve, ghiaccio, foglie o fango.",
+        "Forti discese, centri abitati, strade con case ai lati."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Con la nebbia fitta: anche 50 km/h"
+    },
+    {
+      "type": "rule",
+      "text": "Sui tratti di strada pericolosi perché d'inverno la nebbia è frequente, in particolare sui tratti autostradali elencati nell'allegato della direttiva, gli enti che gestiscono la strada devono imporre, con nebbia e visibilità sotto i 100 m, limiti massimi temporanei di velocità non superiori a 50 km/h.",
+      "source": {
+        "source": "mit-dir-335-1993",
+        "ref": "Direttiva Min. LL.PP. prot. 335/1993",
+        "quote": "Sui tronchi stradali che presentino caratteristiche di pericolosita' a causa del frequente verificarsi del fenomeno della nebbia, nella stagione invernale, ed in particolare sui tratti autostradali indicati nell'allegato alla presente direttiva, gli enti proprietari o concessionari della strada devono imporre, in caso di nebbia con visibilita' inferiore a 100 m, limiti massimi temporanei di velocita' non superiori a 50 km/h"
+      }
+    },
+    {
+      "type": "text",
+      "text": "Quindi anche su autostrade e strade extraurbane principali, con nebbia fitta e visibilità sotto i 100 m, si può trovare un limite temporaneo di 50 km/h. Il cartello del limite ha sotto un pannello con scritto «IN CASO DI NEBBIA»."
+    },
+    {
+      "type": "rule",
+      "text": "I limiti ordinari: 130 km/h in autostrada, 110 km/h sulle extraurbane principali, 90 km/h sulle extraurbane secondarie e locali, 50 km/h nei centri abitati.",
+      "source": {
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 1",
+        "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali, i 90 km/h per le strade extraurbane secondarie e per le strade extraurbane locali, ed i 50 km/h per le strade nei centri abitati"
+      }
+    },
+    {
+      "type": "heading",
+      "text": "Cosa non c'entra"
+    },
+    {
+      "type": "text",
+      "text": "La velocità non si sceglie in base alla fretta, al tempo che hai o a quanto è lontana la meta. Non dipende dalla tua bravura al volante né dalla marca delle gomme. Non è obbligatorio rallentare solo perché la strada è a senso unico, è provinciale, è in salita, sei fuori città, c'è un autovelox o un autobus ti segue."
+    },
+    {
+      "type": "quizTrap",
+      "text": "Diffida di «esclusivamente», «solo», «sempre» e «ma non»: non si guarda solo il limite massimo, non si rallenta solo davanti ai vigili o solo ad auto scarica, la regola vale di giorno e di notte, in curva e in rettilineo, su ogni tipo di strada. Non c'è nessuna velocità minima di 30 km/h."
+    },
+    {
+      "type": "quizTrap",
+      "text": "Non serve rallentare davanti a qualunque cartello, né a ogni segnale di indicazione. Si modera la velocità prima di un incrocio, non subito dopo; il tramonto da solo non è un motivo. In città il limite è 50 km/h, non 60; sulle extraurbane principali è 110, non 100."
+    }
+  ]
+}

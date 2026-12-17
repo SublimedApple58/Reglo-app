@@ -1,0 +1,99 @@
+{
+  "gate": "gate-v1",
+  "passed": true,
+  "quotes": {
+    "found": 8,
+    "items": [
+      {
+        "ref": "CdS art. 39 c. 1 lett. A",
+        "found": true,
+        "index": 1,
+        "quote": "segnali di pericolo: preavvisano l'esistenza di pericoli, ne indicano la natura e impongono ai conducenti di tenere un comportamento prudente",
+        "source": "cds-art-39",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140"
+      },
+      {
+        "ref": "Reg. art. 93 c. 1",
+        "found": true,
+        "index": 5,
+        "quote": "Il segnale STRADA SDRUCCIOLEVOLE (fig. II.22) deve essere usato per presegnalare un tratto della carreggiata che in particolari condizioni può presentare una superficie sdrucciolevole in misura superiore al normale.",
+        "source": "reg-art-93",
+        "textHash": "bd1024b3633580d65a575702a2b16db0eed2d366313fa982bbed64882937ff1d"
+      },
+      {
+        "ref": "Reg. art. 93 c. 2",
+        "found": true,
+        "index": 6,
+        "quote": "Le particolari condizioni, consistenti prevalentemente in pioggia, gelo o altre cause localizzate, devono essere indicate mediante i pannelli integrativi modello II.6 unitamente a quelli integrativi modello II.2 e modello II.5. Per pioggia e gelo si devono utilizzare i pannelli II.6/h e II.6/i",
+        "source": "reg-art-93",
+        "textHash": "bd1024b3633580d65a575702a2b16db0eed2d366313fa982bbed64882937ff1d"
+      },
+      {
+        "ref": "Reg. art. 98 c. 1",
+        "found": true,
+        "index": 14,
+        "quote": "Il segnale MATERIALE INSTABILE SULLA STRADA (fig. II.29) deve essere usato per presegnalare la presenza sulla pavimentazione stradale di ghiaia, pietrisco, graniglia od altro materiale in piccola pezzatura che, per effetto del passaggio del veicolo, può essere scagliato in aria o proiettato a distanza, o può far diminuire l'aderenza del veicolo sulla strada.",
+        "source": "reg-art-98",
+        "textHash": "bd803710c975209c4df1a626d3d37ed63f7efdc94d90464a3f72907d53dd6d86"
+      },
+      {
+        "ref": "Reg. art. 31 c. 4 lett. d",
+        "found": true,
+        "index": 16,
+        "quote": "Se ne ricorrono i motivi e le condizioni, devono essere utilizzati anche i seguenti segnali: a) altri segnali di divieto ritenuti necessari e relativi segnali di fine divieto in funzione delle necessità derivanti dalle condizioni locali del cantiere stradale; b) mezzi di lavoro in azione (fig. II.388); c) strada deformata (fig. II.389); d) materiale instabile sulla strada (fig. II.390);",
+        "source": "reg-art-31",
+        "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560"
+      },
+      {
+        "ref": "Reg. art. 92 c. 1",
+        "found": true,
+        "index": 21,
+        "quote": "Il segnale BANCHINA PERICOLOSA (fig. II.21) deve essere usato per presegnalare un tratto di strada con banchina cedevole o non praticabile, o il pericolo di caduta in una cunetta profonda o in un fosso in caso di accostamento.",
+        "source": "reg-art-92",
+        "textHash": "393cf5ab7bede19409bd75fa34d1db0939d16f56d1731321a393a30cbc872755"
+      },
+      {
+        "ref": "all. II punto 2.1.3",
+        "found": true,
+        "index": null,
+        "quote": "tenuta di strada in diverse condizioni sia atmosferiche sia della strada",
+        "source": "dlgs-59-2011-all-2",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910"
+      },
+      {
+        "ref": "all. II punto 2.1.3",
+        "found": true,
+        "index": null,
+        "quote": "fattori di rischio legati alle diverse condizioni della strada; in particolare il loro cambiamento in base alle condizioni atmosferiche",
+        "source": "dlgs-59-2011-all-2",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910"
+      }
+    ],
+    "total": 8
+  },
+  "support": {
+    "ok": 6,
+    "total": 6,
+    "notSupported": []
+  },
+  "failures": [],
+  "checkedAt": "2026-12-17T00:02:21.836Z",
+  "questions": {
+    "ok": 52,
+    "total": 52,
+    "misses": []
+  },
+  "structure": [],
+  "topicSlug": "fondo-stradale",
+  "blocksHash": "e64c5a1df9210c7231da2847329f610a5c1d39b8cc9cc9b6fc3aac43a542bdef",
+  "verifiedBy": "openai:gpt-5.5-2026-04-23/verifier-v3",
+  "hintOverlap": {
+    "examples": [],
+    "sharedEightWordSequences": 0
+  },
+  "verifierUsage": {
+    "calls": 6,
+    "inputTokens": 11659,
+    "outputTokens": 4259
+  }
+}

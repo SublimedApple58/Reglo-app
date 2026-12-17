@@ -1,0 +1,138 @@
+{
+  "gate": "gate-v1",
+  "passed": false,
+  "quotes": {
+    "found": 11,
+    "items": [
+      {
+        "ref": "Reg. art. 84 c. 1",
+        "found": true,
+        "index": 0,
+        "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto.",
+        "source": "reg-art-84",
+        "textHash": "040248d011f5971f19a9d1d7f1d408e713c4de579104f80dc3d0517644c2b7c0"
+      },
+      {
+        "ref": "Reg. art. 90 c. 1",
+        "found": true,
+        "index": 5,
+        "quote": "Il segnale STRETTOIA SIMMETRICA (fig. II.17) deve essere usato per presegnalare un restringimento simmetrico della carreggiata costituente pericolo per la circolazione stradale.",
+        "source": "reg-art-90",
+        "textHash": "091f7b4e5c9618e61cd7bd289e9da94c3967e70c8d2b56b5311bb2717df305d5"
+      },
+      {
+        "ref": "Reg. art. 90 c. 2",
+        "found": true,
+        "index": 9,
+        "quote": "I segnali STRETTOIA ASIMMETRICA A SINISTRA (fig. II.18) e STRETTOIA ASIMMETRICA A DESTRA (fig. II.19) devono essere usati quando il restringimento riguarda il lato sinistro o destro della carreggiata.",
+        "source": "reg-art-90",
+        "textHash": "091f7b4e5c9618e61cd7bd289e9da94c3967e70c8d2b56b5311bb2717df305d5"
+      },
+      {
+        "ref": "CdS art. 141 c. 3",
+        "found": true,
+        "index": 11,
+        "quote": "nei passaggi stretti o ingombrati",
+        "source": "cds-art-141",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0"
+      },
+      {
+        "ref": "CdS art. 141 c. 4",
+        "found": true,
+        "index": 12,
+        "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi quando riesce malagevole l'incrocio con altri veicoli",
+        "source": "cds-art-141",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0"
+      },
+      {
+        "ref": "Reg. art. 31 c. 3 lett. c",
+        "found": true,
+        "index": 14,
+        "quote": "Conformemente agli schemi segnaletici di cui all'articolo 30, comma 4, devono essere utilizzati, ove previsti, i seguenti segnali: a) divieto di sorpasso (figg. II.48 e II.52) e limite massimo di velocità (fig. II.50); b) segnali di obbligo: 1) direzione obbligatoria (figg. II.80/a, II.80/b, II.80/c); 2) preavviso di direzione obbligatoria (figure II.80/d, II.80/e); 3) direzioni consentite (figg. II.81/a, II.81/b, II.81/c); 4) passaggio obbligatorio (figg. II.82/a, II.82/b); 5) passaggi consentiti (fig. II.83); c) strettoia (figg. II.384, II.385, II.386)",
+        "source": "reg-art-31",
+        "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560"
+      },
+      {
+        "ref": "Reg. art. 91 c. 1",
+        "found": true,
+        "index": 23,
+        "quote": "Il segnale PONTE MOBILE (fig. II.20) deve essere usato per presegnalare una struttura stradale mobile comunque manovrabile.",
+        "source": "reg-art-91",
+        "textHash": "e9ac00ba4d42dd27f9c0d1066bd8aaf2c197e85286d5a17d1f9e1452af20ac95"
+      },
+      {
+        "ref": "Reg. art. 91 c. 1",
+        "found": true,
+        "index": 25,
+        "quote": "Sotto il segnale potrà essere apposto il primo dei pannelli distanziometrici di cui all'articolo 87, comma 4, con eventuale indicazione degli orari di manovra o di funzionamento su pannello integrativo modello II.3.",
+        "source": "reg-art-91",
+        "textHash": "e9ac00ba4d42dd27f9c0d1066bd8aaf2c197e85286d5a17d1f9e1452af20ac95"
+      },
+      {
+        "ref": "Reg. art. 87 c. 5",
+        "found": true,
+        "index": 26,
+        "quote": "I pannelli distanziometrici devono portare rispettivamente 3, 2 e 1 barre rosse su fondo bianco",
+        "source": "reg-art-87",
+        "textHash": "5cc14280391e9ffd206c3f4620fd61b5394bdb1f2ed8b4bb9b944e7e7b35aaec"
+      },
+      {
+        "ref": "all. II punto 2.1.1",
+        "found": true,
+        "index": null,
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "source": "dlgs-59-2011-all-2",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910"
+      },
+      {
+        "ref": "all. II punto 2.1.3",
+        "found": true,
+        "index": null,
+        "quote": "fattori di rischio legati alle diverse condizioni della strada",
+        "source": "dlgs-59-2011-all-2",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910"
+      }
+    ],
+    "total": 11
+  },
+  "support": {
+    "ok": 6,
+    "total": 9,
+    "notSupported": [
+      {
+        "note": "La citazione indica solo la forma dei segnali di pericolo, ma non dice che strettoie e ponte mobile siano segnali di pericolo. / La citazione indica solo la forma dei segnali di pericolo, ma non dice che strettoie e ponte mobile siano segnali di pericolo.",
+        "index": 0
+      },
+      {
+        "note": "La citazione contiene solo il riferimento ai passaggi stretti o ingombrati, ma non afferma l'obbligo di regolare la velocità. / La citazione contiene solo il riferimento ai passaggi stretti o ingombrati, ma non dice che il conducente debba regolare la velocità.",
+        "index": 11
+      },
+      {
+        "note": "La citazione non dice che i pannelli distanziometrici siano quelli dei passaggi a livello.",
+        "index": 25
+      }
+    ]
+  },
+  "failures": [
+    "regole non sostenute: 3"
+  ],
+  "checkedAt": "2026-12-17T00:04:03.791Z",
+  "questions": {
+    "ok": 55,
+    "total": 55,
+    "misses": []
+  },
+  "structure": [],
+  "topicSlug": "strettoie-e-ponte-mobile",
+  "blocksHash": "3b1fb6dad02f9e490a4dc0579ffc8ebbf68fcc750af71936868e8700d5a1b5bd",
+  "verifiedBy": "openai:gpt-5.5-2026-04-23/verifier-v3",
+  "hintOverlap": {
+    "examples": [],
+    "sharedEightWordSequences": 0
+  },
+  "verifierUsage": {
+    "calls": 6,
+    "inputTokens": 12425,
+    "outputTokens": 6176
+  }
+}

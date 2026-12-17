@@ -14,7 +14,7 @@
  * Uso:
  *   DOTENV_CONFIG_PATH=.env.dev npx tsx scripts/quiz-theory/gate.ts --topic <slug>
  *     --chapter <n>     tutte le bozze dell'argomento, una dopo l'altra
- *     --no-verifier     solo controlli deterministici, niente API né DB
+ *     --no-verifier     solo controlli deterministici, niente API, DB né file di rapporto
  *     --dry-run         verificatore sì, ma niente scritture nel DB
  *     --force           rifà il giro anche se la stessa bozza ha già una versione
  *     --model <id>      modello del verificatore (default DEFAULT_VERIFIER_MODEL)
@@ -169,8 +169,11 @@ async function runTopic(slug: string, ctx: { proposals: ChapterProposal[]; sourc
 
   const report = evaluateGate({ draft, checkedAt: new Date(), structure, quotes, copied, questions, verifier });
   const reportWithUsage = { ...report, verifierUsage: verifier ? usage : null };
-  await mkdir(join(ROOT, 'reports'), { recursive: true });
-  await writeFile(join(ROOT, 'reports', `${slug}.json`), `${JSON.stringify(reportWithUsage, null, 2)}\n`);
+  // Senza verificatore il rapporto si stampa e basta: non deve coprire quello dell'ultimo giro vero.
+  if (verifier) {
+    await mkdir(join(ROOT, 'reports'), { recursive: true });
+    await writeFile(join(ROOT, 'reports', `${slug}.json`), `${JSON.stringify(reportWithUsage, null, 2)}\n`);
+  }
 
   console.log(`Tema ${slug}: ${summarizeReport(report)}`);
   for (const f of report.failures) console.log(`  - ${f}`);

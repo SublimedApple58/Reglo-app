@@ -1,0 +1,148 @@
+{
+  "topicSlug": "autobus-filobus-mezzi-pesanti",
+  "chapterNumber": 14,
+  "title": "Autobus, filobus e mezzi pesanti",
+  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
+  "inputs": "CdS artt. 145 e 154 (snapshot Normattiva); le domande ministeriali dei codici 14002, 14023, 14024, 14030, 14034, 14042 e le loro figure (604, 608, 631, 634, 650, 652). Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Autobus, filobus, autocarri e veicoli eccezionali sono grandi, ma agli incroci non hanno precedenze speciali: seguono le stesse regole delle automobili."
+    },
+    {
+      "type": "heading",
+      "text": "Le regole"
+    },
+    {
+      "type": "rule",
+      "text": "Quando due veicoli stanno per entrare in un incrocio, o le loro traiettorie stanno per incrociarsi, si dà la precedenza a chi viene da destra, salvo diversa segnalazione.",
+      "source": {
+        "source": "cds-art-145",
+        "ref": "CdS art. 145 c. 2",
+        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
+      }
+    },
+    {
+      "type": "text",
+      "text": "La regola parla di «due veicoli», senza distinguere: conta da dove arrivi, non quanto è grande il veicolo. Un autobus non ha la precedenza perché è un autobus, un autocarro non ce l'ha perché va diritto."
+    },
+    {
+      "type": "rule",
+      "text": "Dove si attraversano linee ferroviarie e tranviarie si dà la precedenza ai veicoli che circolano su rotaie, salvo diversa segnalazione.",
+      "source": {
+        "source": "cds-art-145",
+        "ref": "CdS art. 145 c. 3",
+        "quote": "Negli attraversamenti di linee ferroviarie e tramviarie i conducenti hanno l'obbligo di dare la precedenza ai veicoli circolanti su rotaie, salvo diversa segnalazione."
+      }
+    },
+    {
+      "type": "text",
+      "text": "Il filobus è legato alla linea elettrica aerea (i fili sopra la strada), ma non circola su rotaie: non è un tram e non ha la precedenza. Segue la regola della destra come gli altri."
+    },
+    {
+      "type": "rule",
+      "text": "Per voltare a destra ci si tiene il più vicino possibile al margine destro della carreggiata.",
+      "source": {
+        "source": "cds-art-154",
+        "ref": "CdS art. 154 c. 3 lett. a",
+        "quote": "per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata"
+      }
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Chi svolta a destra stretto, vicino al margine, di solito non taglia la strada a nessuno.",
+        "Chi svolta a sinistra taglia la strada a chi arriva di fronte: nel punto di incrocio quel veicolo viene dalla sua destra, quindi chi svolta a sinistra lo aspetta.",
+        "Due veicoli che vanno diritto in sensi opposti non si incrociano tra loro.",
+        "Catena: se X aspetta Y e Y aspetta Z, l'ordine è Z, Y, X. Anche se X e Z non si incrociano, X non passa insieme a Z, perché in mezzo c'è Y."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Figura 1: B, H, C"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/608.gif",
+      "caption": "Incrocio a T. L'autobus B (da destra) va diritto. C (da sinistra) va diritto. L'autobus H (dal basso) svolta a sinistra."
+    },
+    {
+      "type": "text",
+      "text": "Ordine: B, H, C. B ha la destra libera: non deve dare la precedenza agli altri due e passa per primo. H trova B alla sua destra e lo aspetta: passa per secondo. C trova H alla sua destra: deve dare la precedenza ad H e disimpegna l'incrocio per ultimo. B e C non passano insieme, perché C aspetta H."
+    },
+    {
+      "type": "quizTrap",
+      "text": "H non ha la precedenza su C perché è un autobus: C aspetta H solo perché H arriva dalla sua destra."
+    },
+    {
+      "type": "heading",
+      "text": "Figura 2: R, D, F"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/631.gif",
+      "caption": "R (da sinistra) va diritto. L'autocarro D (in alto) va diritto in basso. Il filobus F (da destra) svolta a sinistra verso il basso."
+    },
+    {
+      "type": "text",
+      "text": "Ordine: R, D, F. R ha la destra libera e passa per primo. D trova R alla sua destra e lo aspetta. Il filobus F trova D alla sua destra: lo aspetta e passa per ultimo, quindi D transita prima di F. Il filobus non passa per primo: la linea aerea non gli dà la precedenza."
+    },
+    {
+      "type": "heading",
+      "text": "Figura 3: L, E, N, R"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/650.gif",
+      "caption": "E (da sinistra) va diritto. L'autocarro N (in alto) va diritto in basso. Il filobus R (da destra) svolta a sinistra verso il basso. L (in basso) svolta a destra."
+    },
+    {
+      "type": "text",
+      "text": "Ordine: L, E, N, R. L svolta a destra stretto, non taglia la strada a nessuno e passa per primo. E deve dare la precedenza a L, che viene dalla sua destra. E non deve dare la precedenza al filobus, che arriva di fronte e svolta a sinistra; non lo deve dare neanche all'autocarro, che viene dalla sua sinistra."
+    },
+    {
+      "type": "text",
+      "text": "Quindi E passa dopo L e prima dell'autocarro N. N trova E alla sua destra e lo aspetta. Il filobus R trova N alla sua destra e aspetta E ed N: passa per ultimo. Non ha la precedenza sugli altri veicoli."
+    },
+    {
+      "type": "heading",
+      "text": "Figura 4: R, D, A"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/604.gif",
+      "caption": "Incrocio a Y. R (in basso a sinistra) va diritto verso destra. Il veicolo eccezionale D (in alto a sinistra) scende verso destra. A (da destra) va diritto verso sinistra."
+    },
+    {
+      "type": "text",
+      "text": "Ordine: R, D, A. R ha la destra libera e passa per primo. D trova R alla sua destra e lo aspetta. A trova D alla sua destra e aspetta D. È una catena: A e R vanno diritto in sensi opposti, ma non passano insieme, perché tra loro c'è D. Essere un veicolo eccezionale non dà a D la precedenza."
+    },
+    {
+      "type": "heading",
+      "text": "Figura 5: A, C, L"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/634.gif",
+      "caption": "Incrocio con strade oblique. A (in basso a sinistra) svolta a destra. L'autocarro C (in alto a sinistra) va verso destra in basso. L (in basso a destra) svolta a sinistra."
+    },
+    {
+      "type": "text",
+      "text": "Ordine: A, C, L. A svolta a destra stretto, non taglia la strada a nessuno e passa per primo, senza aspettare L e C. C trova A alla sua destra: deve dare la precedenza ad A. L svolta a sinistra e C arriva di fronte: L aspetta C e passa per ultimo. C non deve attendere L."
+    },
+    {
+      "type": "heading",
+      "text": "Figura 6: H, A, F, L"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/652.gif",
+      "caption": "Come la figura 5, con in più l'autobus F (in alto) che scende verso sinistra in basso. H (in basso a sinistra) svolta a destra, l'autocarro A va verso destra in basso, L svolta a sinistra."
+    },
+    {
+      "type": "text",
+      "text": "Ordine: H, A, F, L. H svolta a destra stretto e transita per primo, senza aspettare F o L. A deve attendere H, che viene dalla sua destra. L'autobus F trova A alla sua destra: F deve attendere A. L deve attendere A ed F e transita per ultimo."
+    }
+  ]
+}
