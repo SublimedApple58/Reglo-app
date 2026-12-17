@@ -444,7 +444,8 @@
   column-gap: 48px;
 }
 .rows1 {
-  grid-template-columns: 1fr;
+  /* minmax(0, …): un nome lungo va a capo o si tronca, non allarga il foglio. */
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .row {
@@ -590,6 +591,8 @@
   inset: 0;
   z-index: 51;
   display: grid;
+  /* La colonna non supera lo schermo: a 390 px il foglio resta dentro. */
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: 24px;
   pointer-events: none;
@@ -1761,4 +1764,13 @@
 }
 .lessonPreview .signs {
   grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}
+
+/* Telefono: le opzioni del selettore stanno su una riga. */
+@media (max-width: 860px) {
+  .segOpt {
+    padding: 0 10px;
+    white-space: nowrap;
+    font-size: 16px;
+  }
 }

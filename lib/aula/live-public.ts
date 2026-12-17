@@ -12,6 +12,7 @@ import {
   recordAnswer,
   type AulaLiveMode,
   type AulaLiveState,
+  type AulaParticipant,
   type AulaLiveStatus,
 } from "@/lib/aula/live-state";
 
@@ -36,8 +37,28 @@ export type LiveResultRow = {
   correct: boolean | null;
 };
 
+/** Fine quiz (REG-978): «Com'è andata», uguale nelle due modalità. */
+export type LiveSummary = {
+  total: number;
+  /** Risposte giuste su tutte quelle attese (vuote = errori), in percentuale. */
+  accuracy: number | null;
+  /** Allievi con al massimo 1 errore. */
+  atMostOneWrong: number;
+  rows: { name: string; score: number; answered: number }[];
+  /** Le domande più sbagliate (vuote comprese), al massimo 3. */
+  hardest: { id: string; text: string; wrong: number }[];
+};
+
 export type LiveSnapshot = {
   code: string;
+  /** Da dove vengono le domande (REG-978); null per le sessioni vecchie. */
+  title: string | null;
+  /** Nomi di chi è entrato, in ordine alfabetico (REG-978: la console li mostra). */
+  names: string[];
+  /** LIVE, domanda aperta: quanti hanno già risposto. */
+  answeredCount: number | null;
+  /** A quiz finito (ENDED), in tutte e due le modalità. */
+  summary: LiveSummary | null;
   status: AulaLiveStatus;
   mode: AulaLiveMode;
   totalQuestions: number;
@@ -91,6 +112,56 @@ async function loadQuestion(
   };
 }
 
+const namesOf = (participants: AulaParticipant[]) =>
+  participants.map((p) => p.name).sort((a, b) => a.localeCompare(b, "it"));
+
+/** «Com'è andata»: punteggi, classifica e le domande più sbagliate. */
+async function buildSummary(
+  code: string,
+  session: AulaLiveState,
+  participants: AulaParticipant[],
+): Promise<LiveSummary> {
+  const ids = session.questionIds;
+  const [allAnswers, rows] = await Promise.all([
+    getAllAnswers(code, ids),
+    prisma.quizQuestion.findMany({
+      where: { id: { in: ids } },
+      select: { id: true, questionText: true, correctAnswer: true },
+    }),
+  ]);
+  const byId = new Map(rows.map((q) => [q.id, q]));
+  const wrongBy = new Map<string, number>();
+  const ranking = participants
+    .map((p) => {
+      let score = 0;
+      let answered = 0;
+      for (const qId of ids) {
+        const a = allAnswers[qId];
+        const has = !!a && Object.prototype.hasOwnProperty.call(a, p.participantId);
+        if (has) answered += 1;
+        if (has && a[p.participantId] === byId.get(qId)?.correctAnswer) score += 1;
+        else wrongBy.set(qId, (wrongBy.get(qId) ?? 0) + 1);
+      }
+      return { name: p.name, score, answered };
+    })
+    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, "it"));
+  const total = ids.length;
+  const expected = total * participants.length;
+  const right = ranking.reduce((n, r) => n + r.score, 0);
+  const hardest = ids
+    .map((id) => ({ id, text: byId.get(id)?.questionText ?? "", wrong: wrongBy.get(id) ?? 0 }))
+    .filter((q) => q.wrong > 0 && q.text)
+    .sort((a, b) => b.wrong - a.wrong)
+    .slice(0, 3);
+  return {
+    total,
+    accuracy: expected ? Math.round((right / expected) * 100) : null,
+    atMostOneWrong: ranking.filter((r) => total - r.score <= 1).length,
+    rows: ranking,
+    hardest,
+  };
+}
+
 export async function buildLiveSnapshot(
   code: string,
   participantId?: string,
@@ -124,6 +195,16 @@ async function buildLiveModeSnapshot(
 
   let reveal: LiveSnapshot["reveal"] = null;
   let you: LiveSnapshot["you"] = null;
+  let answeredCount: number | null = null;
+
+  if (session.status === "QUESTION_OPEN" && question) {
+    const answers = await getAnswers(code, question.id);
+    const ids = new Set(participants.map((p) => p.participantId));
+    answeredCount = Object.keys(answers).filter((id) => ids.has(id)).length;
+    if (participantId && Object.prototype.hasOwnProperty.call(answers, participantId)) {
+      you = { answered: true, answer: answers[participantId], correct: null };
+    }
+  }
 
   if (revealed && question) {
     const answers = await getAnswers(code, question.id);
@@ -155,6 +236,10 @@ async function buildLiveModeSnapshot(
 
   return {
     code: session.code,
+    title: session.title ?? null,
+    names: namesOf(participants),
+    answeredCount,
+    summary: session.status === "ENDED" ? await buildSummary(code, session, participants) : null,
     status: session.status,
     mode: "LIVE",
     totalQuestions: session.questionIds.length,
@@ -289,6 +374,10 @@ async function buildExamSnapshot(
 
   return {
     code: session.code,
+    title: session.title ?? null,
+    names: namesOf(participants),
+    answeredCount: null,
+    summary: ended ? await buildSummary(code, session, participants) : null,
     status: session.status,
     mode: "EXAM",
     totalQuestions: total,
@@ -308,14 +397,18 @@ async function buildExamSnapshot(
  * REG-773: con l'autoscuola in manutenzione per tutti, l'Aula live non accetta
  * ingressi né risposte (la sessione non si cancella: riprende allo sblocco).
  */
-async function assertAulaOpen(lessonId: string) {
-  const lesson = await prisma.aulaLesson.findUnique({
-    where: { id: lessonId },
-    select: { companyId: true },
-  });
-  if (!lesson?.companyId) return;
+async function assertAulaOpen(session: AulaLiveState) {
+  let companyId = session.companyId ?? null;
+  if (!companyId && session.lessonId) {
+    const lesson = await prisma.aulaLesson.findUnique({
+      where: { id: session.lessonId },
+      select: { companyId: true },
+    });
+    companyId = lesson?.companyId ?? null;
+  }
+  if (!companyId) return;
   const company = await prisma.company.findUnique({
-    where: { id: lesson.companyId },
+    where: { id: companyId },
     select: { maintenanceScope: true },
   });
   if (isEntryClosedByMaintenance(company?.maintenanceScope)) {
@@ -330,7 +423,7 @@ export async function joinLive(input: {
 }) {
   const session = await getSession(input.code);
   if (!session || session.status === "ENDED") throw new Error("SESSION_NOT_FOUND");
-  await assertAulaOpen(session.lessonId);
+  await assertAulaOpen(session);
   return joinParticipant(input);
 }
 
@@ -343,7 +436,7 @@ export async function submitLiveAnswer(input: {
 }) {
   const session = await getSession(input.code);
   if (!session) throw new Error("SESSION_NOT_FOUND");
-  await assertAulaOpen(session.lessonId);
+  await assertAulaOpen(session);
 
   let questionId: string;
   if (session.mode === "EXAM") {

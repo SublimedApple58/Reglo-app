@@ -374,6 +374,28 @@ export async function topicQuizPool(actor: QuizActor, topicId: string) {
   return { topicId: topic.id, chapterId: topic.chapterId, where };
 }
 
+/**
+ * REG-978, quiz in classe di Aula: le domande di un tema (per slug) o di tutto
+ * l'argomento, solo fra quelle visibili all'autoscuola.
+ */
+export async function theoryClassQuizPool(
+  actor: QuizActor,
+  chapterNumber: number,
+  slug: string | null,
+): Promise<{ title: string; where: Prisma.QuizQuestionWhereInput }> {
+  const chapter = await chapterByNumber(chapterNumber);
+  if (!slug) {
+    return { title: chapter.description, where: { chapterId: chapter.id, retiredAt: null } };
+  }
+  const topic = await prisma.quizTheoryTopic.findFirst({
+    where: { chapterId: chapter.id, slug, kind: "TOPIC", ...visibleTopicWhere(actor.companyId) },
+    select: { id: true, title: true },
+  });
+  if (!topic) throw new Error(THEORY_TOPIC_NOT_FOUND);
+  const pool = await topicQuizPool(actor, topic.id);
+  return { title: topic.title, where: pool.where };
+}
+
 export type TheoryTopicLink = { chapterNumber: number; slug: string; title: string };
 
 /**
@@ -417,40 +439,6 @@ const RESOLVE_SELECT = (companyId: string) =>
       select: { blocks: true, baseVersionId: true, updatedAt: true },
     },
   }) satisfies Prisma.QuizTheoryTopicSelect;
-
-/** Argomenti con lezioni che l'autoscuola vede, con i loro temi (per il dialog di Aula). */
-export async function theoryChaptersForAula(companyId: string) {
-  const topics = await prisma.quizTheoryTopic.findMany({
-    where: { kind: "TOPIC", ...visibleTopicWhere(companyId) },
-    orderBy: [{ chapter: { chapterNumber: "asc" } }, { order: "asc" }],
-    select: {
-      id: true,
-      title: true,
-      chapter: { select: { id: true, chapterNumber: true, description: true } },
-      companyCopies: { where: { companyId }, select: { id: true } },
-    },
-  });
-  const chapters = new Map<
-    number,
-    {
-      chapterId: string;
-      chapterNumber: number;
-      description: string;
-      topics: Array<{ id: string; title: string; customized: boolean }>;
-    }
-  >();
-  for (const t of topics) {
-    const entry = chapters.get(t.chapter.chapterNumber) ?? {
-      chapterId: t.chapter.id,
-      chapterNumber: t.chapter.chapterNumber,
-      description: t.chapter.description,
-      topics: [],
-    };
-    entry.topics.push({ id: t.id, title: t.title, customized: t.companyCopies.length > 0 });
-    chapters.set(t.chapter.chapterNumber, entry);
-  }
-  return Array.from(chapters.values());
-}
 
 /**
  * Contenuto per la presentazione: i temi scelti (nell'ordine di studio) nella

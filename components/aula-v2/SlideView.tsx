@@ -1,0 +1,247 @@
+"use client";
+
+import { useEffect, useState, type ReactNode } from "react";
+import type { SlideBlock } from "@/lib/aula/slides";
+import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
+import { cx } from "@/components/sala-quiz/ui";
+import { sceneFor } from "@/lib/aula/scenes";
+import { SceneView } from "./Scene";
+import a from "./aula.module.css";
+
+/** I numeri con l'unità (50 km/h, 100 metri) contano fino al loro valore, come nel deck. */
+const COUNT_RE = /(\d{2,3})(\s?(?:km\/h|metri|m\b|%))/g;
+
+function Count({ to, delay }: { to: number; delay: number }) {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const t0 = performance.now() + delay;
+    const tick = (now: number) => {
+      const p = Math.min(1, Math.max(0, (now - t0) / 400));
+      setV(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [to, delay]);
+  return <span className={a.count}>{v}</span>;
+}
+
+function withCounts(text: string, animate: boolean): ReactNode {
+  if (!animate) return text;
+  const out: ReactNode[] = [];
+  let last = 0;
+  for (const m of text.matchAll(COUNT_RE)) {
+    out.push(text.slice(last, m.index));
+    out.push(<Count key={m.index} to={Number(m[1])} delay={220} />);
+    out.push(m[2]);
+    last = (m.index ?? 0) + m[0].length;
+  }
+  if (!out.length) return text;
+  out.push(text.slice(last));
+  return out;
+}
+
+/** Frasi di un paragrafo, se è lungo e ne ha almeno tre (non spezza «art. 145», «c. 2»). */
+function splitSentences(text: string): string[] | null {
+  if (text.length < 220) return null;
+  const parts = text.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý«])/).map((x) => x.trim()).filter(Boolean);
+  return parts.length >= 3 ? parts : null;
+}
+
+/** Ingresso sfalsato come nel deck: ogni elemento sale e compare, uno dopo l'altro. */
+const k = (n: number) => ({ ["--k" as string]: n });
+
+/** Una slide della presentazione generata dal vivo dalla lezione. */
+export type LiveSlide =
+  | { kind: "cover"; chapterNumber: number; title: string; sub: string }
+  | { kind: "topicTitle"; title: string; kicker: string }
+  | { kind: "blocks"; blocks: SlideBlock[] }
+  /** Figura del quiz con la sua animazione (lib/aula/scenes.ts). */
+  | { kind: "scene"; r2Key: string; heading: string }
+  | { kind: "end"; topicTitle: string; nextTitle: string | null };
+
+export type SlideAssets = {
+  images: Record<string, string | null>;
+  questions: Record<string, { questionText: string; imageUrl: string | null; correctAnswer: boolean }>;
+};
+
+export function SlideView({
+  slide,
+  assets,
+  reveal,
+  onReveal,
+  onQuiz,
+  onNext,
+  animate = true,
+  sceneStep = 0,
+  onReplay,
+}: {
+  slide: LiveSlide;
+  assets: SlideAssets;
+  reveal?: boolean;
+  onReveal?: () => void;
+  onQuiz?: () => void;
+  onNext?: () => void;
+  animate?: boolean;
+  sceneStep?: number;
+  onReplay?: () => void;
+}) {
+  const style = undefined;
+  const still = !animate && a.still;
+  if (slide.kind === "scene") {
+    const scene = sceneFor(slide.r2Key);
+    if (scene)
+      return (
+        <div className={cx(a.slide, still)}>
+          <SceneView
+            scene={scene}
+            step={sceneStep}
+            figureUrl={assets.images[slide.r2Key] ?? null}
+            onReplay={() => onReplay?.()}
+          />
+        </div>
+      );
+  }
+  if (slide.kind === "cover") {
+    const icon = quizChapterIconSrc(slide.chapterNumber);
+    return (
+      <div className={cx(a.slide, a.slideCenter, still)} style={style}>
+        {icon ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className={cx(a.coverIcon, a.inPop)} style={k(0)} src={icon} alt="" />
+        ) : null}
+        <h1 className={a.in} style={k(1)}>{slide.title}</h1>
+        <p className={cx(a.slideSub, a.in)} style={k(2)}>{slide.sub}</p>
+      </div>
+    );
+  }
+  if (slide.kind === "topicTitle") {
+    return (
+      <div className={cx(a.slide, a.slideCenter, still)} style={style}>
+        <h1 className={a.in} style={k(0)}>{slide.title}</h1>
+        <p className={cx(a.slideSub, a.in)} style={k(1)}>{slide.kicker}</p>
+      </div>
+    );
+  }
+  if (slide.kind === "end") {
+    return (
+      <div className={cx(a.slide, a.slideCenter, a.slideEnd, still)} style={style}>
+        <h1 className={a.in} style={k(0)}>{slide.topicTitle}</h1>
+        <p className={cx(a.slideSub, a.in)} style={k(1)}>Fine del tema</p>
+        <div className={cx(a.endBtns, a.in)} style={k(2)}>
+          <button type="button" className={cx(a.endBtn, a.endBtnPrimary)} onClick={onQuiz}>
+            Quiz in classe su questo tema
+          </button>
+          {slide.nextTitle ? (
+            <button type="button" className={cx(a.endBtn, a.endBtnOutline)} onClick={onNext}>
+              Avanti: {slide.nextTitle}
+            </button>
+          ) : null}
+        </div>
+      </div>
+    );
+  }
+
+  if (slide.kind === "scene") return <div className={a.slide} />;
+  const blocks = slide.blocks;
+  const heading = blocks.find((b) => b.type === "heading") as Extract<SlideBlock, { type: "heading" }> | undefined;
+  const quiz = blocks.find((b) => b.type === "quizRef") as Extract<SlideBlock, { type: "quizRef" }> | undefined;
+  if (quiz) {
+    const q = assets.questions[quiz.questionId];
+    if (!q) return <div className={a.slide} style={style} />;
+    return (
+      <div className={cx(a.slide, still)} style={style}>
+        <div className={a.slideQ}>
+          <div>
+            <p className={cx(a.slideQText, a.in)} style={k(1)}>{q.questionText}</p>
+            <div className={cx(a.slideAnswers, a.in)} style={k(2)}>
+              {[true, false].map((v) => (
+                <span
+                  key={String(v)}
+                  className={cx(
+                    a.slideAns,
+                    reveal && v === q.correctAnswer && a.slideAnsRight,
+                    reveal && v !== q.correctAnswer && a.slideAnsOff,
+                  )}
+                >
+                  {v ? "Vero" : "Falso"}
+                </span>
+              ))}
+              {!reveal ? (
+                <button
+                  type="button"
+                  className={cx(a.endBtn, a.endBtnPrimary)}
+                  style={{ height: "9cqh" }}
+                  onClick={onReveal}
+                >
+                  Vedi soluzione
+                </button>
+              ) : null}
+            </div>
+          </div>
+          {q.imageUrl ? (
+            <div className={cx(a.slideQImg, a.inPop)} style={k(2)}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={q.imageUrl} alt="" />
+            </div>
+          ) : null}
+        </div>
+      </div>
+    );
+  }
+  const images = blocks.filter((b) => b.type === "image") as Extract<SlideBlock, { type: "image" }>[];
+  const texts = blocks.filter((b) => b.type === "text") as Extract<SlideBlock, { type: "text" }>[];
+  const bullets = blocks.find((b) => b.type === "bullets") as Extract<SlideBlock, { type: "bullets" }> | undefined;
+  const trap = heading?.text === "Attenzione nei quiz";
+  // Un paragrafo lungo da solo è un muro di testo: in classe diventa una frase per riga, che entrano una alla volta.
+  const points = texts.length === 1 && !texts[0].note && !bullets ? splitSentences(texts[0].text) : null;
+
+  return (
+    <div className={cx(a.slide, trap && a.slideTrap, still)} style={style}>
+      {heading ? <h1 className={a.in} style={k(0)}>{heading.text}</h1> : null}
+      {points ? (
+        <ul className={a.slideBullets}>
+          {points.map((it, i) => (
+            <li key={i} className={a.in} style={k(1 + i)}>
+              {withCounts(it, animate)}
+            </li>
+          ))}
+        </ul>
+      ) : texts.length ? (
+        <div className={a.slideTexts}>
+          {texts.map((t, i) => (
+            <p key={i} className={cx(a.slideText, a.in)} style={k(1 + i)}>
+              {withCounts(t.text, animate)}
+              {t.note ? <span className={a.slideNote}>{t.note}</span> : null}
+            </p>
+          ))}
+        </div>
+      ) : null}
+      {bullets ? (
+        <ul className={a.slideBullets}>
+          {bullets.items.map((it, i) => (
+            <li key={i} className={a.in} style={k(1 + i)}>
+              {withCounts(it, animate)}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {images.length ? (
+        <div className={a.slideImgs}>
+          {images.map((im, i) => (
+            <figure key={i} className={cx(a.slideImg, a.inPop)} style={k(1 + texts.length + i)}>
+              <div>
+                {assets.images[im.r2Key] ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={assets.images[im.r2Key]!} alt={im.caption ?? ""} />
+                ) : null}
+              </div>
+              {im.caption ? <figcaption>{im.caption}</figcaption> : null}
+            </figure>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
