@@ -471,6 +471,7 @@
   --car-yellow: #f0bd1d;
   --car-green: #2e8f43;
   --car-black: #222222;
+  --car-white: #ffffff;
 }
 .sceneCar {
   fill: var(--car);
@@ -561,14 +562,125 @@
 }
 .sceneFigure {
   position: absolute;
-  right: 3.5%;
-  bottom: 3.5%;
   width: 30%;
   height: 30%;
   object-fit: contain;
   border-radius: 1cqw;
   background: #fff;
   box-shadow: var(--sh-thumb);
+}
+/* La figura del quiz sta nell'angolo vuoto del disegno. */
+.sceneFigTL {
+  left: 3.5%;
+  top: 3.5%;
+}
+.sceneFigTR {
+  right: 3.5%;
+  top: 3.5%;
+}
+.sceneFigBL {
+  left: 3.5%;
+  bottom: 3.5%;
+}
+.sceneFigBR {
+  right: 3.5%;
+  bottom: 3.5%;
+}
+.sceneFigT {
+  left: 35%;
+  top: 3.5%;
+}
+.sceneFigB {
+  left: 35%;
+  bottom: 3.5%;
+}
+.sceneFigL {
+  left: 3.5%;
+  top: 35%;
+}
+.sceneFigR {
+  right: 3.5%;
+  top: 35%;
+}
+/* Il veicolo bianco della figura: un filo di contorno per staccarlo dalla strada. */
+.sceneCarWhite .sceneCar {
+  stroke: rgba(0, 0, 0, 0.28);
+  stroke-width: 2.5;
+}
+.sceneRoof {
+  fill: #fff;
+  opacity: 0.22;
+}
+.sceneMedian {
+  fill: none;
+  stroke: #7fb489;
+  stroke-width: 26;
+  stroke-linecap: round;
+}
+.sceneTeeth {
+  fill: #fff;
+}
+.sceneGive {
+  fill: #fff;
+  stroke: #d8382b;
+  stroke-width: 7;
+  stroke-linejoin: round;
+}
+.sceneEdge {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+.sceneIsland {
+  fill: #e6eee4;
+}
+/* Binari del tram: due rotaie scure ricavate da un tratto largo con dentro il grigio della strada. */
+.sceneRailBed {
+  fill: none;
+  stroke: #6b6b6b;
+  stroke-width: 34;
+}
+.sceneRailGap {
+  fill: none;
+  stroke: var(--fill-pressed);
+  stroke-width: 26;
+}
+.sceneSleeper {
+  fill: #c9c2b8;
+}
+.sceneRail {
+  fill: none;
+  stroke: #6b6b6b;
+  stroke-width: 7;
+}
+.sceneBarrier {
+  transform-origin: 0 0;
+  transform: rotate(var(--up));
+  transition: transform 2400ms cubic-bezier(0.45, 0, 0.25, 1);
+}
+.sceneBarrierDown {
+  transform: rotate(0deg);
+}
+.sceneBarrierBar {
+  fill: #fff;
+  stroke: #d8382b;
+  stroke-width: 3;
+  stroke-dasharray: 18 14;
+}
+.scenePost {
+  fill: #444;
+}
+.sceneLightBox {
+  fill: #2a2a2a;
+}
+.sceneLight {
+  fill: #4a4a4a;
+  transition: fill 300ms var(--ease);
+}
+.sceneLightOn {
+  fill: #ff3b30;
+  filter: drop-shadow(0 0 10px rgba(255, 59, 48, 0.8));
 }
 .sceneReplay {
   height: 6.4cqh;

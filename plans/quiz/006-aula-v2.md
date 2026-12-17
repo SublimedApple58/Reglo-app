@@ -118,6 +118,31 @@ Anteprima animata **approvata** da Tiziano il 17/12/2026, con le macchinine rall
 
 In fase 3 «Quiz in classe» e «Riprendi» restano quelli dell'anteprima e si collegano in fase 4.
 
+## Principi di Aula v2 (Tiziano, 17/12/2026, valgono per la fase 4 e le successive)
+
+1. **Facilità d'uso prima di tutto.** L'ultima prova non si capiva: troppi clic per aprire un argomento e avviare una presentazione, modifiche poco chiare, presentazioni brutte. Deve capirla al primo colpo un insegnante che non l'ha mai vista, ma **non minimale**: personalizzazione e qualità restano. Obiettivi misurabili:
+   - presentazione di un tema avviata in **massimo 2 clic** dalla home; **«Riprendi» in 1**;
+   - modifica evidente e diretta sul testo;
+   - QR del quiz in classe **grande e chiaro**, con istruzioni brevissime.
+2. **Fluidità, con la stessa priorità.** Skeleton dove servono, transizioni ovunque, caricamenti morbidi, mai scatti né attese visibili; niente animazioni esagerate.
+3. **Design system Airbnb 1:1**, con le regole già date.
+4. **Percorso guidato a fine fase 4**: catture in ordine, con i clic contati, di home → tema → presenta, home → modifica e home → quiz in classe con QR. Se un percorso supera i clic indicati, si corregge prima di fermarsi.
+5. **App mobile: non si tocca.** L'ingresso al quiz dall'app Reglo lo coordina Hiro con la chat mobile alla fine. Lato web il link del QR deve poter diventare un deep link all'app (universal link) senza cambiarlo dopo: indirizzo https stabile, senza lingua nel percorso.
+
+## Fase 4 nel dettaglio (via di Hiro, 17/12/2026)
+
+Regole delle scene nuove (Hiro): circa 3 s ad attraversamento e poi pausa, colori della figura del quiz, traiettorie controllate sul testo della lezione, niente etichette sopra i titoli. Figura dubbia = non si anima e si segnala.
+
+1. **Motore generale degli incroci** (`lib/aula/scenes.ts` + `Scene.tsx`): la scena descrive i bracci (angolo, larghezza), il tram con i binari, il Dare precedenza (triangoli a terra), lo spartitraffico e i veicoli (auto, autocarro, autobus/filobus, tram, moto, «noi»). I tracciati si calcolano da braccio di arrivo e braccio di uscita, sulla corsia di destra. «Si ferma al centro» si calcola sul tracciato. Le tre scene di oggi passano al motore nuovo senza cambiare.
+2. **Argomento 14**: una scena per figura, copione dal testo della lezione e didascalia.
+   - Animate: 615, 606, 616, 632 (tre strade); 618, 640, 637, 643, 644, 617, 638 (quattro strade); 662, 659, 660, 661, 663, 664 (cinque strade); 642, 639, 607, 610, 613, 636 (tram); 647, 655, 648, 633 (Dare precedenza); 646, 651, 620 (spartitraffico); 608, 631, 650, 604, 634, 652 (mezzi pesanti).
+   - **Non animate, da segnalare**: 614 (la freccia di A si ferma al centro: non si sa dove va), 654 (strada con precedenza in curva: le frecce di C e R si sovrappongono), 665 (non si capisce se H va a destra o in basso a sinistra), 667, 668, 669 (sette e sei strade: il testo non dice dove vanno i veicoli e le frecce si incrociano). 657 è la stessa situazione di 659 nella stessa slide: si anima solo 659.
+3. **Argomento 2**: passaggio a livello con barriere (008: luce rossa, barriere che si abbassano, treno, riapertura), strettoia con senso unico alternato (912: passa prima chi viene di fronte; 913: passiamo per primi), circolazione rotatoria (029: si gira nel senso delle frecce). Una slide con più figure si divide: ogni figura con scena diventa la sua slide.
+4. **Argomento 11, non animato**: «Avere la precedenza non vuol dire correre» e «Rallentare e fermarsi» non hanno figure del quiz a cui legare la scena. Si chiede a Tiziano se legarle a un paragrafo.
+5. **«Riprendi»** in localStorage: ultima presentazione su questo PC (argomento, tema, slide), card sulla home.
+6. **Quiz in classe dal vivo**: il foglio crea la sessione vera (Redis, `createAulaLiveSession`) con le domande del tema o dell'argomento; console v2 sul proiettore (attesa con QR e nomi veri, domanda, rivelazione, classifica) e pagina dell'allievo v2 su `/aula-live/[code]`.
+7. Tavole e video breve delle scene nuove in `/tmp/hiro-anteprime/reg-978/aula-v2/fase4/` (HIRO_SHOT), più il percorso guidato con i clic contati (principio 4), poi stop.
+
 ## Stato
 
 - **Fatto**: fase 1 (17/12/2026); piano approvato con le 4 decisioni sopra; fase 2: prototipo nelle rotte `/it/aula/anteprima/...` (dati veri del DB dev, solo lettura: nessuna scrittura, `aulaEnabled` mai toccato) e catture in `/tmp/hiro-anteprime/reg-978/aula-v2/` (desktop 1440, 390 px, telefono dell'allievo) più le schermate di oggi annotate in `aula-v2/oggi/`.
@@ -141,7 +166,8 @@ In fase 3 «Quiz in classe» e «Riprendi» restano quelli dell'anteprima e si c
   - giro nel browser sul dev: il titolare salva, ricarica, vede «La tua versione» nell'argomento e ripristina, e il dato torna all'originale; l'istruttore entra ma non vede «Modifica»;
   - catture in `/tmp/hiro-anteprime/reg-978/aula-v2/fase3/`.
 - **Come funzionano le scene** (`lib/aula/scenes.ts`, `components/aula-v2/Scene.tsx`): copione e tracciati sono scritti a mano per ogni figura. All'inizio tutti i veicoli sono fermi e c'è la domanda («Chi passa per primo?»); ogni pressione del clicker o della freccia fa muovere il veicolo di turno, in lime, e mostra la riga che spiega il perché, presa dalla lezione. Finiti i passi, la pressione successiva va alla slide dopo; «Riguarda» ricomincia. La figura vera del quiz sta nell'angolo vuoto dell'incrocio. Il viaggio di un veicolo dura 2,5–3,5 s, con partenza e arrivo morbidi: lo ha chiesto Tiziano il 17/12 («le macchine corrono troppo»), perché l'insegnante deve poter commentare mentre la macchina attraversa. I veicoli passano in fila: ognuno parte solo dopo l'arrivo del precedente e 0,9 s di pausa, anche se si preme più volte. La sua riga di testo entra quando parte. Le transizioni d'interfaccia restano a 300–380 ms.
-- **Prossimo passo**: fase 4 (dopo il via). Presentazione dal vivo con le scene anche sugli altri temi candidati (aggiunta 6), «Riprendi» in localStorage sulla home, «Quiz in classe» collegato al live vero (console sul proiettore e telefono dell'allievo). Le rotte `/aula/anteprima` e `lib/aula/v2-preview.ts` si tolgono in fase 6.
+- **In corso**: fase 4 (via di Hiro 17/12), dettaglio sopra. Punto 1 (motore) in lavorazione.
+- **Prossimo passo**: fase 4, punti 1→7 in ordine. Presentazione dal vivo con le scene anche sugli altri temi candidati (aggiunta 6), «Riprendi» in localStorage sulla home, «Quiz in classe» collegato al live vero (console sul proiettore e telefono dell'allievo). Le rotte `/aula/anteprima` e `lib/aula/v2-preview.ts` si tolgono in fase 6.
 - **Decisioni**: piano numerato 006 perché 005 è di REG-979. Nessuna migrazione prevista (copie e autore esistono già; «Riprendi» resta sul PC, in localStorage). Nelle anteprime sono simulati: la «tua versione» e l'aggiornamento di Reglo (due ritocchi al testo), i nomi degli allievi e i numeri del quiz in classe, «Riprendi». Il cestino per togliere un testo resta (c'era nelle Impostazioni). Fix nella sala quiz: i fogli a 390 px uscivano dallo schermo e le opzioni del selettore andavano a capo.
 - **File toccati in fase 3**:
   - nuovi `lib/aula/access.ts`, `lib/aula/catalog.ts`, `lib/aula/live-presentation.ts` (spostato da `v2-preview.ts`) e `lib/actions/aula-theory.actions.ts`;

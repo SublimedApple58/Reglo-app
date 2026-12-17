@@ -15,14 +15,20 @@ import type { LiveSlide, SlideAssets } from "@/components/aula-v2/SlideView";
  * (lib/aula/scenes.ts) diventano la slide animata.
  */
 
-/** Una figura del quiz che ha la sua animazione diventa la slide animata. */
-function toLive(blocks: SlideBlock[]): LiveSlide {
+/**
+ * Una figura del quiz che ha la sua animazione diventa la slide animata. In
+ * una slide con più figure (segnali in fila) ogni figura animata prende la sua
+ * slide, dopo quella con le altre figure.
+ */
+export function toLive(blocks: SlideBlock[]): LiveSlide[] {
   const images = blocks.filter((b) => b.type === "image") as Extract<SlideBlock, { type: "image" }>[];
   const heading = blocks.find((b) => b.type === "heading") as Extract<SlideBlock, { type: "heading" }> | undefined;
-  if (images.length === 1 && sceneFor(images[0].r2Key)) {
-    return { kind: "scene", r2Key: images[0].r2Key, heading: heading?.text ?? "" };
-  }
-  return { kind: "blocks", blocks };
+  const animated = images.filter((im) => sceneFor(im.r2Key));
+  if (!animated.length) return [{ kind: "blocks", blocks }];
+  const scenes: LiveSlide[] = animated.map((im) => ({ kind: "scene", r2Key: im.r2Key, heading: heading?.text ?? "" }));
+  const rest = blocks.filter((b) => !(b.type === "image" && sceneFor(b.r2Key)));
+  const hasOther = rest.some((b) => b.type !== "heading");
+  return hasOther ? [{ kind: "blocks", blocks: rest }, ...scenes] : scenes;
 }
 
 export type LivePresentation = {
@@ -61,7 +67,7 @@ export async function livePresentation(
       sub: theory.topics.length === 1 ? "1 tema" : `${theory.topics.length} temi`,
     });
     if (theory.intro) {
-      for (const b of blocksToSlides(theory.intro, desc, names)) slides.push(toLive(b));
+      for (const b of blocksToSlides(theory.intro, desc, names)) slides.push(...toLive(b));
     }
   }
   theory.topics.forEach((t, i) => {
@@ -71,7 +77,7 @@ export async function livePresentation(
       title: t.title,
       kicker: whole ? `Tema ${i + 1} di ${theory.topics.length}` : desc,
     });
-    for (const b of blocksToSlides(t.blocks, t.title, names)) slides.push(toLive(b));
+    for (const b of blocksToSlides(t.blocks, t.title, names)) slides.push(...toLive(b));
     slides.push({
       kind: "end",
       topicTitle: t.title,

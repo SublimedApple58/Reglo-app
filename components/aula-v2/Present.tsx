@@ -36,7 +36,7 @@ export function AulaPresent({
   /** Slide che sta uscendo in dissolvenza (come nel deck). */
   const [out, setOut] = useState<number | null>(null);
   /** Passi fatti nell'animazione della slide corrente. */
-  const [step, setStep] = useState(initialStep);
+  const [step, setStep] = useState(() => Math.min(initialStep, (() => { const sl = pres.slides[Math.min(Math.max(initialSlide, 0), pres.slides.length - 1)]; return sl?.kind === "scene" ? (sceneFor(sl.r2Key)?.steps.length ?? 0) : 0; })()));
   const outTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [revealed, setRevealed] = useState<Set<number>>(() => new Set(vista === "soluzione" ? [initialSlide] : []));
   const [awake, setAwake] = useState(true);
