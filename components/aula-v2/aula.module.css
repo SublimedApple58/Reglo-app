@@ -2782,74 +2782,78 @@
 .oneZoom .exMain {
   overflow: hidden;
 }
+/* Compatti: stessi pezzi a misura piena (misurata al clic), rimpiccioliti
+   con scale dall'angolo in alto a sinistra; i margini negativi chiudono lo
+   spazio che lasciano. Stessa disposizione della scena grande. */
 .oneZoom .oneQ {
   flex: 1 1 0;
   min-height: 0;
-  max-width: 960px;
-  display: grid;
-  grid-template-columns: calc(min(100cqw, 960px) / 2) minmax(0, 1fr);
-  grid-template-rows: auto auto auto minmax(0, 1fr);
-  grid-template-areas:
-    "num num"
-    "text img"
-    "ans act"
-    "hint hint";
-  column-gap: 32px;
-  align-items: start;
-}
-.oneZoom .oneRow,
-.oneZoom .oneSide {
-  display: contents;
-}
-.oneZoom .exNum {
-  grid-area: num;
+  display: flex;
+  flex-direction: column;
 }
 .oneZoom .oneText {
-  grid-area: text;
-  margin-top: 12px;
-  font-size: 23px;
-  line-height: 28px;
-  letter-spacing: -0.45px;
+  flex: none;
+  width: var(--t-w);
+  max-width: none;
+  transform: scale(var(--kt));
+  transform-origin: 0 0;
+  margin-bottom: calc(var(--t-h) * (var(--kt) - 1));
+}
+.oneZoom .oneRow,
+.oneZoom .oneRowNoImg {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-top: 16px;
+  max-width: none;
 }
 .oneZoom .oneImg {
-  grid-area: img;
-  margin-top: 12px;
-  width: 180px;
-  height: 136px;
-  padding: 10px;
-  border-radius: 16px;
+  flex: none;
+  width: var(--i-w);
+  height: var(--i-h);
+  transform: scale(var(--ki));
+  transform-origin: 0 0;
+  margin-right: calc(var(--i-w) * (var(--ki) - 1));
+  margin-bottom: calc(var(--i-h) * (var(--ki) - 1));
+}
+.oneZoom .oneSide {
+  flex: none;
+  width: var(--s-w);
 }
 .oneZoom .oneAnswers {
-  grid-area: ans;
-  margin-top: 20px;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.oneZoom .oneAns {
-  height: 56px;
-  padding: 0 20px;
-  border-radius: 14px;
-  font-size: 19px;
-}
-.oneZoom .oneAns svg {
-  width: 22px;
-  height: 22px;
-}
-.oneZoom .oneAns small {
-  font-size: 16px;
+  width: var(--a-w);
+  transform: scale(var(--ka));
+  transform-origin: 0 0;
+  margin-bottom: calc(var(--a-h) * (var(--ka) - 1));
 }
 .oneZoom .oneActions {
-  grid-area: act;
-  margin-top: 20px;
+  margin-top: 0;
   padding-top: 0;
 }
 .oneZoom .oneRowNoImg .oneActions {
   display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.oneZoom .oneRowNoImg .oneActions p {
+  margin: 4px 0 0;
+}
+/* Etichetta del bottone: la vecchia esce (100 ms), poi entra la nuova. */
+.swap > span {
+  display: grid;
+}
+.swap > span > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 100ms var(--ease);
+}
+.swap > span > span[data-on] {
+  opacity: 1;
+  transition: opacity 140ms var(--ease) 90ms;
 }
 .oneHint {
   view-transition-name: one-hint;
-  grid-area: hint;
-  align-self: stretch;
+  flex: 1 1 0;
   min-height: 0;
   margin-top: 24px;
   overflow-y: auto;
@@ -2910,41 +2914,14 @@
   .oneZoom .exPanel {
     display: none;
   }
-  .oneZoom .oneQ {
-    grid-template-columns: calc(100cqw * 0.6) minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto minmax(0, 1fr);
-    grid-template-areas:
-      "num num"
-      "text img"
-      "ans ans"
-      "act act"
-      "hint hint";
-    column-gap: 12px;
-  }
-  .oneZoom .oneText {
-    margin-top: 8px;
-    font-size: 15.6px;
-    line-height: 19.2px;
-    letter-spacing: -0.24px;
-  }
-  .oneZoom .oneImg {
-    margin-top: 8px;
-    width: 100%;
-    height: 88px;
-    padding: 6px;
-    border-radius: 12px;
-  }
-  .oneZoom .oneAnswers {
+  .oneZoom .oneRow,
+  .oneZoom .oneRowNoImg {
+    flex-direction: column;
+    gap: 10px;
     margin-top: 12px;
   }
-  .oneZoom .oneAns {
-    height: 48px;
-    font-size: 17px;
-    padding: 0 16px;
-    border-radius: 12px;
-  }
-  .oneZoom .oneActions {
-    margin-top: 10px;
+  .oneZoom .oneSide {
+    gap: 10px;
   }
   .oneHint {
     margin-top: 12px;
