@@ -73,23 +73,27 @@ Regole UI del brief per tutto ciò che si apre da Aula, ricorsivamente (skeleton
 | # | Fase | Cosa |
 |---|---|---|
 | 1 | Inventario, analisi, piano (questo documento) | — |
-| 2 | Anteprime sulle pagine vere | Prototipo nelle rotte nuove su dev (dati veri: argomenti 2, 11, 14), catture Playwright in `/tmp/hiro-anteprime/reg-978/aula-v2/`: home, argomento, tema, modifica, confronta, presentazione chiara e scura, quiz in classe (proiettore e telefono), le tue presentazioni ed editor, tutto anche a 390 px. Più le schermate di oggi con la X su ciò che si toglie o si sposta e dove finisce. Stop per l'ok di Tiziano. |
+| 2 | Anteprime sulle pagine vere | Prototipo nelle rotte nuove su dev (dati veri: argomenti 2, 11, 14), catture Playwright in `/tmp/hiro-anteprime/reg-978/aula-v2/`: home, argomento, tema, modifica, confronta, presentazione (chiara), quiz in classe (proiettore e telefono), le tue presentazioni ed editor, tutto anche a 390 px. Più le schermate di oggi con la X su ciò che si toglie o si sposta e dove finisce. Stop per l'ok di Tiziano. |
 | 3 | Catalogo, tema e modifica | Rotte e servizio (riuso del servizio teoria), modifica sulla pagina, confronto con differenze, ripristino, «Modificata da», permessi decisi. Test della modifica. |
 | 4 | Presentazione dal vivo e quiz in classe | Presentazione generata dalla lezione, «Riprendi», quiz dal tema o dall'argomento, console e pagina dell'allievo ridisegnate. |
 | 5 | Le tue presentazioni | Editor ridisegnato, rinomina, argomento, «Duplica come presentazione tua». |
 | 6 | Pulizia e rilascio su staging | Via la pane Impostazioni › Lezioni di teoria, il dialog «Dalla teoria» e (se deciso) i modelli Reglo; doc (`reglo-aula.md`, `quiz-theory-lessons.md`, INDEX, impact-map, design-system se nasce il modulo token condiviso); QA Playwright; staging solo dopo l'ok. |
 
-## Punti aperti (decide Tiziano)
+## Decisioni di Tiziano (17/12/2026)
 
-1. **Chi modifica la lezione che leggono gli allievi.** Proposta: titolare **e** istruttore (spesso è l'istruttore di teoria che la corregge), con «Modificata da Nome · data» sempre visibile. Alternativa: solo il titolare, come oggi nelle impostazioni; in quel caso l'istruttore non vede «Modifica» (niente bottoni spenti).
-2. **Presentazione della teoria dal vivo invece della copia in slide.** Proposta: sì, e la copia resta solo come «Duplica come presentazione tua».
-3. **Presentazione chiara o scura.** Oggi è scura. Proposta: chiara come la sala quiz (aule illuminate, TV), con la scura affiancata nelle anteprime per scegliere.
-4. **Modelli «Lezioni standard (Reglo)» + «Personalizza».** Vuoti ovunque e sostituiti dalle lezioni di Reglo. Proposta: toglierli dall'interfaccia (e la colonna `isTemplate` resta, innocua).
+1. **Semplice: si usa dal computer con l'account titolare.** Modificare le lezioni di Reglo e presentarle è pensato per il titolare. Niente «Modificata da Nome · data», niente distinzioni di ruolo nell'interfaccia, niente bottoni spenti. L'istruttore resta com'è oggi lato permessi (entra in Aula); la modifica della lezione resta solo del titolare lato server, come oggi nelle impostazioni, e all'istruttore «Modifica» non compare. Regola generale: via ogni complessità che non serve.
+2. **Presentazione generata dal vivo dalla lezione.** La copia in slide resta solo come «Duplica come presentazione tua».
+3. **Presentazione chiara**, come la sala quiz. Niente versione scura, neanche nelle anteprime.
+4. **Via i modelli** «Lezioni standard (Reglo)» e «Personalizza» (la colonna `isTemplate` resta, innocua).
+
+Effetti sul resto del piano: le righe «Modificata da» e la scelta chiara/scura sopra non valgono più; la fase 3 non ha permessi nuovi da gestire; la fase 6 toglie i modelli.
 
 ## Stato
 
 - **Fatto**: fase 1 (17/12/2026). Inventario del codice di Aula e della pane, conteggi in sola lettura (prod: Aula accesa su 2 autoscuole, 0 lezioni, 0 modelli; dev: 2 lezioni dell'autoscuola, 0 modelli).
-- **In corso**: niente.
-- **Prossimo passo**: ok di Tiziano al piano e risposta ai 4 punti aperti; poi fase 2 (anteprime sulle pagine vere su dev: `uptime`, un solo dev server su :3637, sessione del titolare di Autoscuola Reglo, `aulaEnabled` acceso solo su dev e da togliere a fine lavoro).
+- **Fatto**: piano approvato da Tiziano il 17/12 con le 4 decisioni sopra.
+- **In corso**: fase 2, anteprime sulle pagine vere.
+- **Prossimo passo**: prototipo nelle rotte nuove su dev (`uptime`, un solo dev server su :3637, sessione del titolare di Autoscuola Reglo, `aulaEnabled` acceso solo su dev e da togliere a fine lavoro), catture in `/tmp/hiro-anteprime/reg-978/aula-v2/`, righe HIRO_SHOT, stop.
 - **Decisioni**: piano numerato 006 perché 005 è di REG-979. Nessuna migrazione prevista (copie e autore esistono già; «Riprendi» resta sul PC, non nel DB).
-- **File toccati**: `plans/quiz/006-aula-v2.md`.
+- **File toccati**: `plans/quiz/006-aula-v2.md` (commit `9a1bd635`, solo locale).
+- **Da sapere**: il worktree non ha `.env.prod`; le query di sola lettura su prod si lanciano dalla copia principale `reglo/` (`pnpm -s db:prod:query`). Aula oggi non controlla il modulo Teoria (`requireAulaTeacher` guarda solo `aulaEnabled` + ruolo); la pane delle impostazioni invece richiede titolare + `isTheoryEnabled`. Token della sala quiz in `components/sala-quiz/sala.module.css`, primitive in `components/sala-quiz/ui.tsx` (`Segmented`, `Sheet`, `Row`, `RowCard`, `Bone`, `ChapterIcon`), lettura in `Theory.tsx` (`LessonBody`, `TopicGrid`); la web app ha anche `components/ui/drag-segmented.tsx`.
