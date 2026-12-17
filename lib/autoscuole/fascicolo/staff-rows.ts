@@ -24,7 +24,7 @@ import {
 } from "@/lib/autoscuole/student-checks/load-app-dossier";
 import { getServiceLimits, normalizeCompanyServices } from "@/lib/services";
 
-import { contractOnPaperFor, existingStudentsPolicy, withEffectiveGate } from "./existing-students";
+import { signedOnPaperFor, existingStudentsPolicy, withEffectiveGate } from "./existing-students";
 import { awaitsApproval } from "./gate";
 import { activeRedos, type RedoRow } from "./redo";
 import { redoContentOf } from "./redo-content";
@@ -72,8 +72,8 @@ export type FascicoloStudentRows = {
   user: Prisma.UserGetPayload<{ select: typeof staffUserSelect }>;
   /** `dossierGate` è già quello da leggere (REG-872: scelta sui già iscritti). */
   member: { studentPhase: string; licenseCategory: string | null; dossierGate: string | null };
-  /** REG-872: già iscritto all'accensione, contratto firmato su carta. */
-  contractOnPaper?: boolean;
+  /** REG-872: già iscritto all'accensione, contratto (e genitore) firmati su carta. */
+  signedOnPaper?: boolean;
   /** Categoria del percorso aperto: decide i documenti richiesti. */
   pathCategory: string | null;
   currentCase: Prisma.AutoscuolaCaseGetPayload<{ select: typeof caseSelect }> | null;
@@ -206,7 +206,7 @@ export async function fetchFascicoloRows(company: FascicoloCompany, studentIds?:
         licenseCategory: member.licenseCategory,
         dossierGate: withEffectiveGate(member, policy).dossierGate,
       },
-      contractOnPaper: contractOnPaperFor(member, policy),
+      signedOnPaper: signedOnPaperFor(member, policy),
       pathCategory: pathsOf.get(member.userId)?.[0]?.licenseCategory ?? null,
       currentCase: own.find((c) => c.licensePath?.status === "active") ?? own[0] ?? null,
       documents: documentsOf.get(member.userId) ?? [],
@@ -270,7 +270,7 @@ export function assembleStaffFascicolo(
       redos: rows.redos,
       redoRequesters,
     },
-    { studentId, licenseCategory: member.licenseCategory, contractOnPaper: rows.contractOnPaper === true },
+    { studentId, licenseCategory: member.licenseCategory, signedOnPaper: rows.signedOnPaper === true },
     now,
   );
 
@@ -356,7 +356,7 @@ export function assembleStaffFascicolo(
       // Fatta solo con contratto e informativa in vigore firmati dall'allievo (REG-858).
       signedAt: contractDone && studentSigned ? romeDay(studentSigned.signedAt) : null,
       // REG-872: già iscritto, firmato su carta prima del modulo.
-      onPaper: contractDone && !studentSigned && rows.contractOnPaper === true,
+      onPaper: contractDone && !studentSigned && rows.signedOnPaper === true,
       docs: options.contractDocs ?? [],
     },
     guardian: guardian
@@ -370,6 +370,8 @@ export function assembleStaffFascicolo(
           reviewedBy: guardianReview ? nameOf(guardianReview.reviewedById) : null,
         }
       : null,
+    // REG-872: già iscritto, firma del genitore su carta (se non ha firmato dal link).
+    guardianOnPaper: rows.signedOnPaper === true && guardian?.status !== "completed",
     dossier,
     redos,
     today,

@@ -16,7 +16,8 @@
  *   firme dell'allievo o del genitore, consensi obbligatori (REG-848). Senza un
  *   contratto pubblicato dall'autoscuola resta da firmare. Gli allievi già
  *   iscritti all'accensione del modulo l'hanno firmato su carta: vale come
- *   firmato (REG-872, `contractOnPaper`).
+ *   firmato, e per i minorenni anche la firma del genitore (REG-872,
+ *   `signedOnPaper`).
  *
  * Solo lettura.
  */
@@ -26,7 +27,7 @@ import { prisma } from "@/db/prisma";
 import { findCurrentCase } from "@/lib/autoscuole/cases";
 import { withBaseFallback } from "@/lib/autoscuole/enrollment/base-contract";
 import { currentConsents, currentTemplate, missingRequiredConsents, needsSignature } from "@/lib/autoscuole/enrollment";
-import { loadContractOnPaper } from "@/lib/autoscuole/fascicolo/existing-students-server";
+import { loadSignedOnPaper } from "@/lib/autoscuole/fascicolo/existing-students-server";
 import { activeRedos, type RedoRow } from "@/lib/autoscuole/fascicolo/redo";
 import { redoContentOf } from "@/lib/autoscuole/fascicolo/redo-content";
 import { getComune } from "@/lib/geo/italian-places";
@@ -147,13 +148,13 @@ export async function loadAppDossier(
     /** Nomi dei documenti in più (`other:<chiave>` → nome), per le voci rimandate. */
     extraLabels?: Record<string, string>;
     /** REG-872: contratto firmato su carta (già iscritto). Se manca si ricava. */
-    contractOnPaper?: boolean;
+    signedOnPaper?: boolean;
   },
   db: Db = prisma,
   now: Date = new Date(),
 ): Promise<AppDossier> {
   const { companyId, studentId } = params;
-  const [user, currentCase, documents, guardian, templates, signatures, consents, redos, contractOnPaper] = await Promise.all([
+  const [user, currentCase, documents, guardian, templates, signatures, consents, redos, signedOnPaper] = await Promise.all([
     db.user.findUnique({ where: { id: studentId }, select: appDossierUserSelect }),
     findCurrentCase(
       db,
@@ -191,7 +192,7 @@ export async function loadAppDossier(
       where: { companyId, studentId, closedAt: null },
       select: redoRowSelect,
     }),
-    params.contractOnPaper ?? loadContractOnPaper(db, companyId, studentId),
+    params.signedOnPaper ?? loadSignedOnPaper(db, companyId, studentId),
   ]);
   const requesterIds = [...new Set(redos.map((r) => r.requestedById).filter((id): id is string => Boolean(id)))];
   const requesters = requesterIds.length
@@ -209,7 +210,7 @@ export async function loadAppDossier(
       redos,
       redoRequesters: Object.fromEntries(requesters.map((r) => [r.id, firstNameOf(r.name)])),
     },
-    { studentId, licenseCategory: params.licenseCategory, extraLabels: params.extraLabels, contractOnPaper },
+    { studentId, licenseCategory: params.licenseCategory, extraLabels: params.extraLabels, signedOnPaper },
     now,
   );
 }
@@ -225,8 +226,8 @@ export function appDossierFromRows(
     studentId: string;
     licenseCategory: string | null;
     extraLabels?: Record<string, string>;
-    /** REG-872: già iscritto all'accensione, contratto firmato su carta. */
-    contractOnPaper?: boolean;
+    /** REG-872: già iscritto all'accensione, contratto (e genitore) firmati su carta. */
+    signedOnPaper?: boolean;
   },
   now: Date = new Date(),
 ): AppDossier {
@@ -248,8 +249,12 @@ export function appDossierFromRows(
   // REG-858: «Contratto e privacy» è la firma dell'allievo (anche minorenne:
   // firma la sua parte). Quella del genitore è la voce «Firma del genitore».
   const ownSignatures = signatures.filter((s) => s.signerType === "student");
+  // REG-872: già iscritto, il genitore ha firmato su carta. Se ha già firmato
+  // anche dal link vale quella (con la sua verifica). Solo in memoria: nel
+  // registro delle firme non si scrive niente.
+  const guardianOnPaper = params.signedOnPaper === true && guardian?.status !== "completed";
   const contractSigned =
-    params.contractOnPaper === true ||
+    params.signedOnPaper === true ||
     (contract !== null &&
     !needsSignature(ownSignatures, "contract", contract) &&
     !needsSignature(ownSignatures, "privacy", privacy) &&
@@ -298,8 +303,9 @@ export function appDossierFromRows(
             expiresAt: currentCase.medicalExpiresAt ? romeDay(currentCase.medicalExpiresAt) : null,
           }
         : null,
-      guardian:
-        guardian && (guardian.status === "invited" || guardian.status === "completed")
+      guardian: guardianOnPaper
+        ? { status: "completed", signatureReviewed: true }
+        : guardian && (guardian.status === "invited" || guardian.status === "completed")
           ? { status: guardian.status, signatureReviewed: guardianReviewed }
           : null,
     },

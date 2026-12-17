@@ -120,6 +120,16 @@ function input(over: Partial<StaffFascicoloInput> = {}, row: PersonalDataRow = L
 }
 
 describe("fascicolo per la segreteria (REG-865)", () => {
+  it("REG-872: minorenne già iscritto, genitore firmato su carta → riga a posto, niente «In attesa»", () => {
+    const base = input({ guardianOnPaper: true });
+    const done = { key: "guardian", title: "Firma del genitore", state: "done", detail: null, value: null, fields: [], issues: [], redo: [] };
+    const view = buildStaffFascicolo({ ...base, dossier: { ...base.dossier, items: [...base.dossier.items, done] } as typeof base.dossier });
+    const guardian = view.sections.signatures.find((r) => r.id === "guardian");
+    expect(guardian).toMatchObject({ label: "Genitore", value: null, strong: false });
+    expect(guardian?.description).toBe("Firmato su carta, prima del gestionale");
+    expect(view.missing).toEqual([]);
+  });
+
   it("REG-872: già iscritto, contratto firmato su carta → riga a posto, niente «Da firmare»", () => {
     const view = buildStaffFascicolo(input({ contract: { signedAt: null, onPaper: true, docs: [] } }));
     const contract = view.sections.signatures.find((r) => r.id === "contract");

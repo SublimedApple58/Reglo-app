@@ -5,7 +5,7 @@ import { prisma } from "@/db/prisma";
 import { getCachedCompanyServiceLimits } from "@/lib/autoscuole/cached-service";
 import { documentSettings } from "@/lib/autoscuole/documents";
 import {
-  contractOnPaperFor,
+  signedOnPaperFor,
   dossierActiveFor,
   effectiveDossierGate,
   existingStudentsPolicy,
@@ -80,7 +80,7 @@ export async function GET() {
       studentId: membership.userId,
       licenseCategory: membership.licenseCategory ?? null,
       extraLabels,
-      contractOnPaper: member ? contractOnPaperFor(member, policy) : false,
+      signedOnPaper: member ? signedOnPaperFor(member, policy) : false,
     });
     // REG-866: `pending_review` = la segreteria non ha ancora approvato il
     // fascicolo, l'app non fa entrare nella home. Separato dalla fase.

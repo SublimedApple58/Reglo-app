@@ -4,7 +4,7 @@ import { createHash } from "crypto";
 
 import { prisma } from "@/db/prisma";
 import { needsSignature } from "@/lib/autoscuole/enrollment";
-import { loadContractOnPaper } from "@/lib/autoscuole/fascicolo/existing-students-server";
+import { loadSignedOnPaper } from "@/lib/autoscuole/fascicolo/existing-students-server";
 import {
   contractView,
   loadPublishedContract,
@@ -53,7 +53,7 @@ export async function studentContractState(companyId: string, studentId: string)
     loadPublishedContract(companyId),
     loadStudentSignatures(companyId, studentId),
     loadGuardianContext(companyId, studentId),
-    loadContractOnPaper(prisma, companyId, studentId),
+    loadSignedOnPaper(prisma, companyId, studentId),
   ]);
   const signedInApp =
     templates.contract !== null &&

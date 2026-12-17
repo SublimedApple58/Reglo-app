@@ -76,7 +76,8 @@ C'è un'alternativa: una colonna additiva `CompanyMember.enrolledBeforeGestional
 1. **Già iscritto = solo la data di accensione**: `CompanyMember.createdAt` prima di `limits.gestionaleSince`. Niente colonna nuova, niente migrazioni.
 2. **Con «sì» i già iscritti restano bloccati** (cancello `pending_review` ricavato) finché la segreteria non dà il via.
 3. **La scelta si cambia solo dal backoffice.** Il titolare la fa una volta nel dialog; niente impostazioni lato titolare.
-4. **Facoltativi G, I e riepilogo: per ora NO.** Tiziano non ha deciso: il codice resta pronto ad aggiungerli (conversione e scritture d'accensione in un punto solo, in transazione).
+4. **Firma del genitore dei minorenni già iscritti (17/12): vale su carta**, come il contratto. Stessa regola, stesso punto (`signedOnPaperFor` in `existing-students.ts`), niente firme finte nel registro, stessa dicitura nella scheda della segreteria.
+5. **Facoltativi G, I e riepilogo: per ora NO.** Tiziano non ha deciso: il codice resta pronto ad aggiungerli (conversione e scritture d'accensione in un punto solo, in transazione).
 
 ## Fasi
 1. **Regola server.** Impostazione nei `limits`, definizione di «già iscritto», cancello ricavato al momento della lettura (A), contratto su carta (5), blocco del nome solo per gli allievi con il cellulare salvato comunque (D). Più test unitari.
@@ -92,7 +93,12 @@ C'è un'alternativa: una colonna additiva `CompanyMember.enrolledBeforeGestional
   - **Fase 3, codice** (`73dd419a`): `chooseExistingStudentsMode`, `ExistingStudentsDialog`, montaggio in `AutoscuoleShell`, test;
   - **Fase 4, parte senza schermo** (17/12):
     - nuovo `docs/features/allievi-gia-iscritti.md`;
-    - aggiornati `docs/INDEX.md`, `docs/impact-map.md` (sezione nuova e due collegamenti), `gestionale-module.md`, `fascicolo-web.md`, `cases-deadlines.md`, `anagrafica-allievo.md`, `genitore-contratto-consensi.md`.
+    - aggiornati `docs/INDEX.md`, `docs/impact-map.md` (sezione nuova e due collegamenti), `gestionale-module.md`, `fascicolo-web.md`, `cases-deadlines.md`, `anagrafica-allievo.md`, `genitore-contratto-consensi.md`;
+  - **Firma del genitore su carta** (17/12, decisione 4):
+    - `contractOnPaper*` rinominato in `signedOnPaper*` (vale per le due firme);
+    - `appDossierFromRows` dà la voce «Firma del genitore» come firmata quando il genitore non ha firmato dal link;
+    - la scheda ha `guardianOnPaper` con «Firmato su carta, prima del gestionale»;
+    - test in `fascicolo-existing-students` e `fascicolo-staff`; unit 2043/2044 (`portal-variant`, timeout sotto carico) e integration 272/272 verdi; doc aggiornati.
 - **In corso:** niente. Si aspetta il richiamo, quando la :3637 della sessione reg-978 è libera (circa un'ora dal 17/12, ore 12:30).
 - **Prossimo passo (catture, una sessione sola):**
   1. `uptime`; controllare che non giri nessun altro dev server (`ps aux | grep "next dev"`).
@@ -109,7 +115,6 @@ C'è un'alternativa: una colonna additiva `CompanyMember.enrolledBeforeGestional
 - **Decisioni:**
   - vedi «Decisioni di Tiziano sulle domande» e la Fase 1;
   - a modulo spento la scelta resta salvata ma i radio sono disattivati.
-- **Aperto:** la firma del genitore dei minorenni già iscritti resta com'è finché Tiziano non decide. Il punto unico dove aggiungerla è segnato in `existing-students.ts`, accanto a `contractOnPaperFor`.
 - **File toccati (Fase 2):**
   - nuovo: `lib/autoscuole/gestionale-switch-on.ts`;
   - modificati: `lib/actions/backoffice.actions.ts`, `lib/backoffice/company-limits-schema.ts`, `components/pages/Backoffice/BackofficeGestionaleCard.tsx`, `components/pages/Backoffice/BackofficeCompaniesPage.tsx`, `lib/autoscuole/fascicolo/existing-students.ts` (solo la nota sul genitore);

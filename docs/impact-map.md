@@ -237,7 +237,8 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **Fascicolo web** (`staff-rows.ts`, `approveStudentsDossier`) e **Student phase** (`updateStudentPhase`): leggono il cancello ricavato (`effectiveDossierGate` / `loadEffectiveDossierGate`), non `dossierGate` scritto
 - → **Primo accesso** (`applyFirstAccessGate`): salta i già iscritti
 - → **App allievo** (`GET /api/autoscuole/me/fascicolo`): `enabled:false` ai già iscritti con `skip`. Se cambia, avvisare chi segue `reglo-mobile`
-- → **Controlli allievo / fascicolo dell'app** (`loadAppDossier`, `appDossierFromRows`): `contractOnPaper` → «Contratto e privacy» fatta; **Contratto** (`studentContractState`): `onPaper`
+- → **Controlli allievo / fascicolo dell'app** (`loadAppDossier`, `appDossierFromRows`): `signedOnPaper` → «Contratto e privacy» e (minorenni) «Firma del genitore» fatte; **Contratto** (`studentContractState`): `onPaper`
+- → **Genitore (REG-860/861)**: per il minorenne già iscritto il link al genitore non serve più; se il genitore ha già firmato dal link vale quella firma, con la sua verifica
 - → **Profilo mobile** (`PATCH /api/mobile/profile`): nome bloccato solo per gli allievi col fascicolo attivo, cellulare salvato comunque (`phoneSaved`)
 - ⚠️ `existing-students.ts` è puro (lo importano la card del backoffice e lo shell): niente import del server lì dentro, solo `import type`
 - ⚠️ Ogni nuovo punto che legge `CompanyMember.dossierGate` per decidere se bloccare deve passare dal cancello ricavato, altrimenti i già iscritti tornano bloccati o sbloccati per sbaglio
