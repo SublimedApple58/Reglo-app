@@ -79,7 +79,7 @@ export function BackofficeGestionaleCard({
             <p className="text-sm font-medium text-foreground">Allievi già iscritti</p>
             <p className="mt-0.5 text-xs text-muted-foreground">
               {existingStudents
-                ? "Chi era allievo prima dell'accensione. Il contratto su carta vale come firmato."
+                ? "Chi era allievo prima dell'accensione. Il contratto e la firma del genitore su carta valgono come firmati."
                 : "Se non scegli, lo chiediamo al titolare al prossimo accesso."}
             </p>
             <RadioGroup
