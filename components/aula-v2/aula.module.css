@@ -1280,17 +1280,31 @@
 }
 
 /* Telefono dell'allievo */
+/* Il telefono sta dentro `.root` della sala quiz, che è alto 100dvh e non
+   scorre (overflow: hidden). Quindi la testata resta ferma e scorre solo
+   `.phoneMain`: con «tutte le domande insieme» prima la pagina restava
+   bloccata sulla domanda 1. */
 .phone {
-  min-height: 100dvh;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   background: #fff;
 }
 .phoneMain {
   flex: 1;
-  padding: 32px 20px 24px;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  padding: 32px 20px calc(24px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
+}
+/* In una colonna flex che scorre i figli non devono restringersi, sennò le
+   domande si schiacciano invece di andare sotto. */
+.phoneMain > * {
+  flex-shrink: 0;
 }
 .phoneQ {
   font-size: 22px;
