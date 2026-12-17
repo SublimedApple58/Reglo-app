@@ -262,7 +262,12 @@ Punti:
   - giro Playwright a 1440 e 390: tutte le rotte vere danno 200 (home, argomento, tema con «Modifica la lezione», presenta, presentazioni, editor, presenta della presentazione); `/aula/anteprima`, `/aula/anteprima/presentazioni` e `/aula/<uuid>` danno 404; nelle Impostazioni non c'è più «Lezioni di teoria»; il quiz in classe con un telefono fa entrata, risposta e rivelazione; nessun errore in pagina.
 
   Catture in `/tmp/hiro-anteprime/reg-978/aula-v2/fase6/` (`tavola-desktop.jpg`, `tavola-390.jpg`). Script nello scratchpad della sessione (`fase6.mjs`).
-- **Prossimo passo**: fase 7, solo dopo l'ok. Prima controllo quale delle due righe `NEXT_PUBLIC_SERVER_URL` vale in `.env.staging`. Poi `git fetch && git merge origin/staging` nel ramo (con l'eventuale conflitto del hotfix in `live-state.ts`). Infine push ff `HEAD:staging` (da worktree `ship:staging` non va) e QA su staging.reglo.it. Nessuna migrazione.
+- **Fase 7 fatta** (17/12/2026): Aula v2 è SU STAGING.
+  - `.env.staging` ha due righe `NEXT_PUBLIC_SERVER_URL`: con dotenv vale l'ultima (staging.reglo.it). Su Vercel conta la variabile del progetto, e la console di staging mostra `staging.reglo.it/aula-live`.
+  - `git merge origin/staging` nel ramo (`ae287baa`) senza conflitti: l'hotfix Vero/Falso di `main` (`0ff0f3e4`) è identico alla nostra correzione (`parseStoredAnswer`: 1/true/"1"/"true" → true). typecheck, lint e i 124 test di Aula verdi.
+  - push ff `HEAD:staging` di `ae287baa` (deploy `reglo-5e6aid1nh`, READY). Poi l'altro terminale ha pushato `3b2032d5` (= `ae287baa` + 3 PNG di icone, deploy `reglo-ahc4uxvg1`, READY): la QA è fatta su quello.
+  - QA Playwright su staging.reglo.it (titolare, Autoscuola Reglo via header), catture in `/tmp/hiro-anteprime/reg-978/aula-v2/fase7/`: home Aula, argomento 14 in 1 clic, Presenta al 2°, «Riprendi» in 1 (riparte dalla slide 4), a 1440 e 390; quiz in classe con QR e indirizzo `staging.reglo.it/aula-live`, due telefoni (Vero e Falso: «Giusta!»/«Sbagliata» corretti), 10 domande, «Com'è andata» con classifica e «Le più sbagliate». Nessun errore in pagina.
+- **Prossimo passo**: prove di Tiziano su staging. Produzione solo col suo ok (piano a parte: è anche la prima volta dei contenuti di teoria in prod, vedi REG-978 piano 004).
 - **Da segnalare a Tiziano**:
   - in fase 5 ho cancellato con `rm` 5 catture di prova mie, appena fatte (regola violata, solo file miei di quel giro, rifatti subito);
   - bug in produzione nel quiz dal vivo di Aula di oggi: ogni «Vero» viene contato come «Falso» (corretto qui, va con il rilascio);
