@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Button, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
 import type { LiveSnapshot } from "@/lib/aula/live-public";
@@ -62,12 +62,11 @@ export function LiveOne({
   const [hintFor, setHintFor] = useState<string | null>(null);
   const hintOpen = !!hint && hintFor === q.id;
   const hintRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!hintOpen) return;
-    // Dopo l'inizio dell'apertura, il riquadro entra nella vista se serve (mai salti).
-    const t = setTimeout(() => hintRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 120);
-    return () => clearTimeout(t);
-  }, [hintOpen]);
+  // Ad apertura finita (altezza vera), il riquadro entra nella vista se serve: scorrimento morbido.
+  const onHintOpened = (e: React.TransitionEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget && e.propertyName === "grid-template-rows" && hintOpen)
+      hintRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
 
   const results = snap.reveal?.results;
   const marks = useMemo(
@@ -151,7 +150,12 @@ export function LiveOne({
               </div>
             </div>
             {hint ? (
-              <div ref={hintRef} className={cx(a.oneHint, hintOpen && a.oneHintOpen)} aria-hidden={!hintOpen}>
+              <div
+                ref={hintRef}
+                className={cx(a.oneHint, hintOpen && a.oneHintOpen)}
+                aria-hidden={!hintOpen}
+                onTransitionEnd={onHintOpened}
+              >
                 <div>
                   <div className={a.oneHintInner} data-testid="live-hint">
                     <h3>{hint.title}</h3>
