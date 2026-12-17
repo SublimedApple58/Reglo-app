@@ -105,6 +105,8 @@ C'è un'alternativa: una colonna additiva `CompanyMember.enrolledBeforeGestional
     - nessuno scroll orizzontale (scrollWidth = innerWidth a tutte le larghezze);
     - immagini in `/tmp/hiro-anteprime/reg-872/`; `git diff | grep FORZATURA` vuoto.
 - **In corso:** niente.
+- **Da chiedere a Tiziano (testo):** dialog e card dicono «il contratto su carta vale già / come firmato». Dal 17/12 vale anche la firma del genitore dei minorenni: valutare «e la firma del genitore». Non cambiato perché è un testo che vede il cliente.
+- **Note catture:** in questo Mac manca il browser di Playwright: usare `channel: "chrome"` con video e trace spenti (config temporanea, poi cancellata). Il backoffice ha un login admin suo: per la card si monta la card vera in una pagina locale temporanea.
 - **Prossimo passo:** aspettare l'ok sulle catture. Poi resto della Fase 4 (merge di `origin/staging`, ship su staging, QA) solo col via.
 - **Decisioni:**
   - vedi «Decisioni di Tiziano sulle domande» e la Fase 1;

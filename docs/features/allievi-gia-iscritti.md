@@ -13,7 +13,7 @@ Cosa succede agli allievi che un'autoscuola ha già quando accende il modulo «G
 
   | Valore | Per i già iscritti |
   |---|---|
-  | `skip` («Lasciali come sono» / «Non bloccarli») | Non sono bloccati né disturbati. L'app non mostra il fascicolo (`enabled:false`). Il Primo accesso non chiude il cancello. Non finiscono in «Via in sospeso». Il nome si cambia ancora dall'app. La segreteria può completare il fascicolo dal web |
+  | `skip` («Lasciali come sono») | Non sono bloccati né disturbati. L'app non mostra il fascicolo (`enabled:false`). Il Primo accesso non chiude il cancello. Non finiscono in «Via in sospeso». Il nome si cambia ancora dall'app. La segreteria può completare il fascicolo dal web |
   | `dossier` («Fascicolo a tutti») | Compilano il fascicolo nell'app e **restano bloccati** (cancello `pending_review` ricavato) finché la segreteria non dà il via. Il via e il cambio fase funzionano solo a fascicolo completo, come per chi si registra |
   | assente | Vale `skip`. Il titolare la sceglie nella web app (vedi sotto) |
 
@@ -28,7 +28,7 @@ Cosa succede agli allievi che un'autoscuola ha già quando accende il modulo «G
 
 ## Dove si sceglie
 
-- **Backoffice**: card «Reglo Gestionale», sezione «Allievi già iscritti». È visibile col modulo acceso, con le opzioni «Non bloccarli» e «Fascicolo a tutti». È **l'unico posto dove si cambia**.
+- **Backoffice**: card «Reglo Gestionale», sezione «Allievi già iscritti». È visibile col modulo acceso, con le opzioni «Lasciali come sono» e «Fascicolo a tutti». È **l'unico posto dove si cambia**.
 - **Web app del titolare**: il dialog «Come vuoi gestire gli allievi già iscritti?» (`ExistingStudentsDialog`), montato in `AutoscuoleShell`.
   - Compare al titolare o admin, col modulo acceso, finché la scelta manca, e mai sopra l'annuncio delle novità.
   - Si sceglie una volta: se la scelta c'è già, l'azione non la sovrascrive.
