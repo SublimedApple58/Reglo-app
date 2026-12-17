@@ -26,7 +26,8 @@ async function main() {
   const db = (await sql`
     SELECT q.id, q."externalId", q."argumentId", c."chapterNumber" AS chapter,
            q."questionText" AS text, q."correctAnswer" AS answer, q."imageKey", q."retiredAt"
-    FROM "QuizQuestion" q JOIN "QuizChapter" c ON c.id = q."chapterId"`) as Parameters<typeof compareBank>[0];
+    FROM "QuizQuestion" q JOIN "QuizChapter" c ON c.id = q."chapterId"
+    WHERE c."chapterNumber" BETWEEN 1 AND 25`) as Parameters<typeof compareBank>[0];
   const fixes = compareBank(db, items).matched.filter(
     (m) => m.spelling && m.q.chapter === CHAPTER && m.q.answer === m.it.answer,
   );

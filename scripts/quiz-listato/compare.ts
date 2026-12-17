@@ -139,6 +139,7 @@ async function main() {
     SELECT q.id, q."externalId", q."argumentId", c."chapterNumber" AS chapter,
            q."questionText" AS text, q."correctAnswer" AS answer, q."imageKey", q."retiredAt"
     FROM "QuizQuestion" q JOIN "QuizChapter" c ON c.id = q."chapterId"
+    WHERE c."chapterNumber" BETWEEN 1 AND 25 -- solo il banco ministeriale (fuori: demo Aula, cap. 999)
     ORDER BY q."externalId"`) as DbRow[];
 
   const r = compareBank(db, items);
@@ -179,12 +180,12 @@ async function main() {
     throw new Error("Risposte cambiate o domande nuove: da decidere prima di ritirare.");
   }
   const ids = r.retired.map((q) => q.id);
-  const keep = r.matched.filter((m) => m.q.retiredAt).map((m) => m.q.id);
   const done = await sql.transaction([
     sql`UPDATE "QuizQuestion" SET "retiredAt" = now(), "retiredReason" = ${RETIRED_REASON}
         WHERE id = ANY(${ids}::uuid[]) AND "retiredAt" IS NULL RETURNING id`,
+    // tutto ciò che questo listato aveva ritirato e non è più in elenco torna in uso
     sql`UPDATE "QuizQuestion" SET "retiredAt" = NULL, "retiredReason" = NULL
-        WHERE id = ANY(${keep}::uuid[]) RETURNING id`,
+        WHERE "retiredReason" = ${RETIRED_REASON} AND NOT (id = ANY(${ids}::uuid[])) RETURNING id`,
   ]);
   console.log(`ritirate ora: ${done[0].length} · rimesse in uso: ${done[1].length}`);
 }

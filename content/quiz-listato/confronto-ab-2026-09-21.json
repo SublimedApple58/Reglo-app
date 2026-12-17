@@ -9,12 +9,12 @@
   "downloadedAt": "2026-12-17",
   "sha256": "fc52aaabda2256eaa711b30a85505316c9f563a9d632d210fa8e0c9aa84bf239"
  },
- "comparedAt": "2026-12-17T00:19:51.906Z",
+ "comparedAt": "2026-12-17T00:31:53.575Z",
  "counts": {
   "bank": 7165,
   "listato": 7020,
-  "same": 7003,
-  "spellingOnly": 17,
+  "same": 7018,
+  "spellingOnly": 2,
   "answerChanged": 0,
   "retired": 145,
   "added": 0
@@ -1208,96 +1208,6 @@
  ],
  "answerChanged": [],
  "spellingOnly": [
-  {
-   "externalId": 127144,
-   "ours": "E pericoloso, durante la guida, distogliere lo sguardo dalla strada, anche per pochi millisecondi",
-   "listato": "E’ pericoloso, durante la guida, distogliere lo sguardo dalla strada, anche per pochi millisecondi",
-   "n": 31013
-  },
-  {
-   "externalId": 127147,
-   "ours": "Lansia può ridurre la capacità di prestare attenzione ai pericoli",
-   "listato": "L’ansia può ridurre la capacità di prestare attenzione ai pericoli",
-   "n": 31016
-  },
-  {
-   "externalId": 127149,
-   "ours": "Quando si è alla guida, la capacità di attenzione può essere influenzata anche dallascolto di musica a volume molto alto",
-   "listato": "Quando si è alla guida, la capacità di attenzione può essere influenzata anche dall’ascolto di musica a volume molto alto",
-   "n": 31018
-  },
-  {
-   "externalId": 127158,
-   "ours": "Il rispetto delle norme permette di limitare lintralcio alla circolazione",
-   "listato": "Il rispetto delle norme permette di limitare l’intralcio alla circolazione",
-   "n": 31027
-  },
-  {
-   "externalId": 127160,
-   "ours": "Utilizzare il cellulare alla guida, anche se con impianto viva-voce, può ridurre lattenzione alla strada",
-   "listato": "Utilizzare il cellulare alla guida, anche se con impianto viva-voce, può ridurre l’attenzione alla strada",
-   "n": 31029
-  },
-  {
-   "externalId": 127162,
-   "ours": "Lattenzione alla guida diminuisce quando si è affaticati",
-   "listato": "L’attenzione alla guida diminuisce quando si è affaticati",
-   "n": 31031
-  },
-  {
-   "externalId": 127163,
-   "ours": "Impostare il navigatore satellitare mentre si guida riduce lattenzione alla strada",
-   "listato": "Impostare il navigatore satellitare mentre si guida riduce l’attenzione alla strada",
-   "n": 31032
-  },
-  {
-   "externalId": 127164,
-   "ours": "Si può allenare lattenzione alla guida",
-   "listato": "Si può \"allenare\" l’attenzione alla guida",
-   "n": 31033
-  },
-  {
-   "externalId": 127165,
-   "ours": "I nostri sensi non riescono a cogliere tutti gli stimoli presenti nellambiente",
-   "listato": "I nostri sensi non riescono a cogliere tutti gli stimoli presenti nell’ambiente",
-   "n": 31034
-  },
-  {
-   "externalId": 127175,
-   "ours": "Un conducente deve sempre sottostimare le situazioni di pericolo per non farsi travolgere dallansia durante la guida",
-   "listato": "Un conducente deve sempre sottostimare le situazioni di pericolo per non farsi travolgere dall’ansia durante la guida",
-   "n": 31044
-  },
-  {
-   "externalId": 127186,
-   "ours": "Lattenzione alla guida è importante solo quando si compiono manovre pericolose quali, ad esempio, un sorpasso",
-   "listato": "L’attenzione alla guida è importante solo quando si compiono manovre pericolose quali, ad esempio, un sorpasso",
-   "n": 31055
-  },
-  {
-   "externalId": 127187,
-   "ours": "Bere un liquore ad alta gradazione alcolica permette di migliorare lattenzione dopo circa 10 minuti dallingestione",
-   "listato": "Bere un liquore ad alta gradazione alcolica permette di migliorare l’attenzione dopo circa 10 minuti dall’ingestione",
-   "n": 31056
-  },
-  {
-   "externalId": 127188,
-   "ours": "Sintonizzare manualmente lautoradio non comporta perdita di attenzione alla strada, perché è un compito che si è abituati a svolgere",
-   "listato": "Sintonizzare manualmente l’autoradio non comporta perdita di attenzione alla strada, perché è un compito che si è abituati a svolgere",
-   "n": 31057
-  },
-  {
-   "externalId": 127192,
-   "ours": "I nostri sensi riescono a cogliere tutti gli stimoli presenti nellambiente",
-   "listato": "I nostri sensi riescono a cogliere tutti gli stimoli presenti nell’ambiente",
-   "n": 31061
-  },
-  {
-   "externalId": 127195,
-   "ours": "Ludito non è un senso importante quando si guida",
-   "listato": "L’udito non è un senso importante quando si guida",
-   "n": 31064
-  },
   {
    "externalId": 96003,
    "ours": "Nell'incrocio rappresentato nella figura il conducente del veicolo A prima di impegnare l'incrocio deve attendere il transito, nell'ordine, dei veicoli D, E e S",
