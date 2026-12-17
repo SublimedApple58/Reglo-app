@@ -193,14 +193,19 @@ Regole delle scene nuove (Hiro): circa 3 s ad attraversamento e poi pausa, color
   - figure: URL firmato tenuto fisso per domanda (`useStableImage.ts`), riquadri che le contengono; console curata a 390 px;
   - giri veri con Playwright (console + 2 telefoni, LIVE ed EXAM, 1440 e 390): catture in `/tmp/hiro-anteprime/reg-978/aula-v2/fase4/punto6/`;
   - doc in `docs/features/reglo-aula.md`.
-- **In corso**: fase 4, punto 7.
-- **Prossimo passo**:
-  7. Punto 7: tavole e video (`fase4.mjs tavole|video`), percorso guidato con i clic contati, HIRO_SHOT, commit, `HIRO_FASE_FATTA: 4/6`.
+- **Fase 4 fatta** (17/12/2026), punto 7:
+  - tavole `fase4/tavola-desktop.jpg` e `fase4/tavola-390.jpg`, video `fase4/percorso-riprendi.mp4` (53 s, 0,7 MB: home → argomento → Presenta → scena → Esci → Riprendi);
+  - il registratore di Playwright non c'è più (cartella `ms-playwright` tolta per fare spazio): il video si fa con lo screencast CDP mandato direttamente a ffmpeg, senza fotogrammi su disco;
+  - clic contati: tema presentato in 2 dalla home, «Riprendi» in 1.
+- **Prossimo passo**: fase 5 (vedi Fasi), dopo l'ok di Tiziano alle tavole e al video.
+- **Da segnalare a Tiziano**:
+  - bug in produzione nel quiz dal vivo di Aula di oggi: ogni «Vero» viene contato come «Falso» (corretto qui, va con il rilascio);
+  - figure non animate: 638, 614, 654, 665, 667–669;
+  - argomento 11 senza figure: legare le scene a un paragrafo?
+  - nella console l'indirizzo per scrivere il codice è `app.reglo.it/aula-live` (nell'anteprima era `reglo.it/aula`, che vorrebbe un rinvio sul sito).
 
   Le rotte `/aula/anteprima` e `lib/aula/v2-preview.ts` si tolgono in fase 6.
-- **Da segnalare a Tiziano a fine fase**:
-  - le figure non animate (638, 614, 654, 665, 667–669);
-  - l'argomento 11 senza figure: vuole legare le scene a un paragrafo?
+- **File toccati in fase 4 (punti 5–7)**: `lib/aula/resume.ts`, `components/aula-v2/{Home,Present,Chapter,Topic,QuizSheet,LiveConsole,LivePhone,LiveCode,useStableImage}`, `aula.module.css`, `app/[locale]/aula/{page,presenta/[n]/page,live/[code]/page,anteprima/page}.tsx`, `app/[locale]/aula-live/{page,[code]/page}.tsx`, `lib/aula/{live-state,live-public}.ts`, `lib/actions/aula.actions.ts`, `lib/autoscuole/quiz-theory-service.ts`, `lib/constants/index.ts`, test `tests/unit/aula/{resume,live-state}.test.ts`, doc `docs/features/reglo-aula.md`.
 - **Decisioni**: piano numerato 006 perché 005 è di REG-979. Nessuna migrazione prevista (copie e autore esistono già; «Riprendi» resta sul PC, in localStorage). Nelle anteprime sono simulati: la «tua versione» e l'aggiornamento di Reglo (due ritocchi al testo), i nomi degli allievi e i numeri del quiz in classe, «Riprendi». Il cestino per togliere un testo resta (c'era nelle Impostazioni). Fix nella sala quiz: i fogli a 390 px uscivano dallo schermo e le opzioni del selettore andavano a capo.
 - **File toccati in fase 3**:
   - nuovi `lib/aula/access.ts`, `lib/aula/catalog.ts`, `lib/aula/live-presentation.ts` (spostato da `v2-preview.ts`) e `lib/actions/aula-theory.actions.ts`;
