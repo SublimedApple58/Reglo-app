@@ -166,8 +166,10 @@ In tutto circa 2–2,5 giornate di lavoro, più le attese per gli ok.
     - unit 2183/2183, integration 282/282, tsc ed eslint puliti;
     - merge di `origin/staging`, push ff su `staging`, `migrate:staging` (20261218010000) fatto;
     - QA Playwright in sola lettura su staging (Autoscuola Reglo) a 1280/768/390: «Blocca app» su Aurora Costa (ha il via, voci da confermare), «Dai il via» su Giulia Prova (aspetta il via), niente scroll orizzontale. Catture in `/tmp/hiro-anteprime/reg-981-qa/`.
-- **In corso:** rilascio in produzione (cherry-pick dei soli commit REG-981 su `origin/main`, `migrate:prod`, push, verifica, poi merge di main in staging).
-- **Prossimo passo:** verifica in prod in sola lettura su Autoscuola Reglo (card Gestionale del backoffice, scheda di un allievo).
+  - **Produzione (17/12 sera)**: `migrate:prod` (20261218010000, solo colonne nuove), poi su `main` i soli commit REG-981 in cherry-pick (`6ab93422`), deploy READY e impronta dei chunk di /it/sign-in uguale tra app.reglo.it e l'URL del deploy; `trigger:deploy:prod` non serve (i job non usano i file toccati). Staging riallineato con un merge di main.
+  - Verifica in prod in sola lettura su Autoscuola Reglo (titolare): scheda di Fabrizio Ciccarelli con «Dai il via», niente «Blocca app» (nessun allievo ha ancora il via), 1280 e 390 senza scroll orizzontale. Catture in `/tmp/hiro-anteprime/reg-981-prod/`. Backoffice: accesso rifiutato con la password della web app, card non vista.
+- **In corso:** niente. Lato mobile lo fa la chat «Redesign UI mobile v2» col contratto API.
+- **Prossimo passo:** nessuno su REG-981 web.
 - **Da far decidere a Tiziano:** niente su REG-981.
 - **Decisioni:**
   - regola fissa, niente impostazione;
