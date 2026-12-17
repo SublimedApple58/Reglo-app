@@ -158,29 +158,43 @@ Punti sulla nostra scala 0/1/2/3/5; ogni sotto-task al massimo 3.
 
 **Totale: 29 punti** (fase 1: 9 · fase 2: 8 · fase 3: 4 · fase 4: 3 · fase 5: 5).
 
-## Domande aperte per Tiziano
+## Decisioni di Tiziano (17/12/2026)
 
-1. **Rosso a tutta la classe**: lo schermo è proiettato, quindi tutti vedono chi è
-   «fuori dalla pagina». Va bene così, o il rosso lo vede solo il docente (per
-   esempio in un pannello che si apre)? Proposta: va bene, è il senso della
-   funzione.
-2. **Avviso ai ragazzi**: scriviamo sul telefono «Se esci dalla pagina, lo
-   schermo lo mostra»? Proposta: sì, una riga grigia sotto «Entra». Trasparenza
-   senza costo.
-3. **Colore del verde**: semaforo verde `#3F9A4D` (come nell'anteprima) o il lime
-   del brand? Proposta: verde vero, il lime su bianco a distanza si legge poco
-   e il lime resta per la barra.
-4. **Posizione = prima domanda senza risposta** (non quella che il ragazzo sta
-   guardando): chi salta una domanda difficile resta «alla 12» finché non
-   risponde. Va bene?
+1. **Rosso visibile a tutta la classe**: sì.
+2. **Avviso sul telefono** «Se esci dalla pagina, lo schermo lo mostra»: sì (riga
+   grigia sotto «Entra», fase 1.2).
+3. **Luce verde = lime del brand** dal token (`--lime`), non scritta a mano;
+   arancione e rosso restano.
+4. **«A che domanda è» = la prima senza risposta**: sì.
+
+## Design della vista docente (secondo giro, dopo il «no» del primo)
+
+Anteprima `/tmp/hiro-anteprime/reg-982/vista-docente.html`. Regole fissate:
+
+- Airbnb 1:1: margini 80 px a 1440, 400 per tutto il testo, 600 solo nei titoli,
+  testata senza linea sotto, **nessun divisore duro** nelle liste (solo aria e
+  allineamento), righe della Fine quiz senza card né separatori.
+- **Barre di avanzamento nere `#222`**, alte 4 px su `#EBEBEB` (come le barre
+  delle valutazioni Airbnb). Mai lime.
+- **Semaforino vero**: corpo grigio chiaro neutro (`#F0F0F0`, mai nero), tre luci
+  da 11 px; spente grigio tenue (`#DEDEDE`), accesa piena con un leggero alone.
+  Ogni luce si accende/spegne in dissolvenza (260 ms, solo opacità).
+- **Il lime non tocca mai il nero**: risposta giusta = fondo lime chiaro
+  `#E4F8B4`, testo e spunta verde scuro `#3D5A0B`, nessun bordo.
+- Pannello «In classe» = una card (raggio 24, ombra `card`); la lista scorre al
+  suo interno e sfuma in basso invece di tagliarsi.
+- X dei fogli nera e nuda, senza tondo.
+- Logo: il simbolo Reglo ufficiale. Non esiste un SVG del simbolo attuale nel
+  repo (`public/images/logo.svg` è il vecchio logo con l'auto): in anteprima
+  c'è il PNG 512 px di `reglo-mobile/assets/reglo-mark-black.png`; in codice si
+  usa quello già in testata ad Aula, salvo un SVG ufficiale.
 
 ## Stato
 
 - **Fatto**: fix dello scroll del telefono in prod (c8f7d452, 17/12). Ricognizione di
-  Aula live. Anteprima della vista docente (`/tmp/hiro-anteprime/reg-982/`). Piano.
+  Aula live. Anteprima della vista docente (`/tmp/hiro-anteprime/reg-982/`), rifatta al secondo giro. Piano. Risposte di Tiziano alle 4 domande.
 - **In corso**: niente.
-- **Prossimo passo**: risposte di Tiziano all'anteprima e alle 4 domande aperte,
-  poi Fase 1.1 nel worktree `reglo-worktrees/reg-982` (branch
+- **Prossimo passo**: ok di Tiziano al secondo giro dell'anteprima, poi Fase 1.1 nel worktree `reglo-worktrees/reg-982` (branch
   `feat/reg-982-aula-presenza` da `origin/staging`).
 - **Decisioni**: niente realtime nuovo, si resta sul polling di 1,5 s con battito e
   `sendBeacon` (affidabile, nessun servizio in più). Tutto in Redis, niente
