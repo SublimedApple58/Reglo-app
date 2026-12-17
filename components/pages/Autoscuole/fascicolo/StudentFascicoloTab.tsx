@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import type { FascicoloRow, StaffFascicolo } from "@/lib/autoscuole/fascicolo/staff-view";
 
+import { BlockAppDialog } from "./BlockAppDialog";
 import { FascicoloEntryDialog } from "./FascicoloEntryDialog";
 import {
   FascicoloLeadCard,
@@ -37,14 +38,15 @@ export function StudentFascicoloTab({
   studentId: string;
   /** Cambia quando cambia qualcosa fuori da qui (es. la fase): si rilegge. */
   reloadKey?: string | number | null;
-  /** «Dai il via»: apre il cambio fase della pagina. */
-  onGiveGo: () => void;
+  /** «Dai il via»: apre il dialog del via della pagina. `goNote` = cosa manca, se manca (REG-981). */
+  onGiveGo: (info: { goNote: string | null }) => void;
   /** Dopo una conferma: chi sta sopra può aggiornare i suoi conteggi. */
   onChanged?: () => void;
 }) {
   const [view, setView] = React.useState<StaffFascicolo | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [openEntry, setOpenEntry] = React.useState<string | null>(null);
+  const [blockOpen, setBlockOpen] = React.useState(false);
   const requestRef = React.useRef(0);
 
   const load = React.useCallback(async () => {
@@ -95,6 +97,19 @@ export function StudentFascicoloTab({
   }
 
   const { lead, sections } = view;
+  // REG-981: «Blocca app» secondario, solo se manca o è rimandato qualcosa.
+  const blockButton = view.canRevoke ? (
+    <Button
+      type="button"
+      variant="outline"
+      size="bare"
+      className={fascicoloButtonClass}
+      data-testid="fascicolo-block-app"
+      onClick={() => setBlockOpen(true)}
+    >
+      Blocca app
+    </Button>
+  ) : null;
   const entry = openEntry ? (view.entries[openEntry] ?? null) : null;
 
   const renderRow = (row: FascicoloRow) => (
@@ -133,27 +148,41 @@ export function StudentFascicoloTab({
             text={lead.text}
             actions={
               lead.kind === "review" ? (
-                <Button
-                  type="button"
-                  size="bare"
-                  className={fascicoloButtonClass}
-                  data-testid="fascicolo-lead-cta"
-                  onClick={() => setOpenEntry(lead.entry)}
-                >
-                  {lead.cta}
-                </Button>
+                <>
+                  <Button
+                    type="button"
+                    size="bare"
+                    className={fascicoloButtonClass}
+                    data-testid="fascicolo-lead-cta"
+                    onClick={() => setOpenEntry(lead.entry)}
+                  >
+                    {lead.cta}
+                  </Button>
+                  {blockButton}
+                </>
               ) : lead.kind === "go" ? (
+                // REG-981: il via si dà anche a fascicolo incompleto; cosa manca è nella riga sopra.
                 <Button
                   type="button"
                   size="bare"
                   className={fascicoloButtonClass}
                   data-testid="fascicolo-give-go"
-                  // REG-965: il via si dà solo a fascicolo completo; il perché è nella riga sopra.
-                  disabled={!lead.complete}
-                  onClick={onGiveGo}
+                  onClick={() => onGiveGo({ goNote: view.goNote })}
                 >
                   Dai il via
                 </Button>
+              ) : (
+                (blockButton ?? undefined)
+              )
+            }
+            footer={
+              view.revokedLine ? (
+                <div className="border-t border-[#efefef] pt-3.5" data-testid="fascicolo-revoked">
+                  <p className="text-[13px] font-medium leading-[1.4] text-[#6a6a6a]">{view.revokedLine}</p>
+                  {view.revoked?.note ? (
+                    <p className="mt-0.5 text-[13px] font-medium leading-[1.4] text-[#222222]">«{view.revoked.note}»</p>
+                  ) : null}
+                </div>
               ) : undefined
             }
           />
@@ -171,6 +200,16 @@ export function StudentFascicoloTab({
           {sections.signatures.map(renderRow)}
         </FascicoloSection>
       </FascicoloSections>
+
+      <BlockAppDialog
+        student={{ studentId: view.studentId, firstName: view.studentFirstName }}
+        open={blockOpen}
+        onOpenChange={setBlockOpen}
+        onDone={() => {
+          void load();
+          onChanged?.();
+        }}
+      />
 
       <FascicoloEntryDialog
         studentId={view.studentId}

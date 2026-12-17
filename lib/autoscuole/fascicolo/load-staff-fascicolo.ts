@@ -73,6 +73,18 @@ export async function loadGoReadiness(
 }
 
 /**
+ * REG-981 — «Blocca app» solo se all'allievo manca o è rimandato qualcosa
+ * (decisione di Tiziano, 17/12/2026): stessa regola della scheda.
+ */
+export async function hasSomethingOutstanding(company: FascicoloCompany, studentId: string, now: Date = new Date()): Promise<boolean> {
+  const bundle = await fetchFascicoloRows(company, [studentId]);
+  const rows = bundle.students.get(studentId);
+  if (!rows) return false;
+  const view = assembleStaffFascicolo(studentId, rows, bundle, { now });
+  return view.missing.length > 0 || view.sentBack.length > 0;
+}
+
+/**
  * REG-868 — «Da fare oggi»: tutti gli allievi in corso dell'autoscuola, letti
  * con le stesse query della scheda (una decina in tutto, qualunque sia il
  * numero di allievi), senza immagini.

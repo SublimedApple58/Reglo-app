@@ -119,7 +119,7 @@ export type FascicoloRow = {
 
 export type FascicoloLead =
   | { kind: "review"; title: string; text: string; cta: string; entry: string }
-  /** Aspetta il via (REG-866). `complete: false` = manca ancora qualcosa: il via resta spento (REG-965). */
+  /** Aspetta il via (REG-866). `complete: false` = manca ancora qualcosa: il via si dà lo stesso (REG-981). */
   | { kind: "go"; title: string; text: string; complete: boolean }
   | { kind: "missing"; title: string; text: string }
   /** Una o più voci rimandate all'allievo: si aspetta lui. */
@@ -129,6 +129,8 @@ export type FascicoloLead =
 export type StaffFascicolo = {
   studentId: string;
   studentName: string;
+  /** Il nome di battesimo, per i testi («Blocca l'app ad Anna»). */
+  studentFirstName: string;
   /** La fase di adesso: chi ne ha già una la tiene quando gli si dà il via (REG-965). */
   studentPhase: string | null;
   lead: FascicoloLead;
@@ -139,8 +141,18 @@ export type StaffFascicolo = {
   /** Voci che mancano (tocca all'allievo o al genitore). */
   missing: string[];
   awaitingGo: boolean;
-  /** REG-981: ha il via e il fascicolo attivo, quindi la segreteria glielo può togliere. */
+  /**
+   * REG-981 «Blocca app»: ha il via, il fascicolo attivo e qualcosa che manca o
+   * è rimandato (a fascicolo completo no: decisione di Tiziano, 17/12/2026).
+   */
   canRevoke: boolean;
+  /** REG-981: «App bloccata da Marta · 17 dicembre», finché il via non torna. */
+  revokedLine: string | null;
+  /**
+   * REG-981: per il dialog del via a fascicolo incompleto, cosa manca
+   * («Il fascicolo non è completo: mancano …»). `null` a fascicolo completo.
+   */
+  goNote: string | null;
   /** REG-981: il via tolto e non ancora ridato. `on` = `YYYY-MM-DD`, `by` = nome di battesimo. */
   revoked: { on: string | null; by: string | null; note: string | null } | null;
   /**
@@ -933,6 +945,25 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
     return parts.join(" ");
   })();
   const awaitingGo = input.student.awaitingGo ?? input.student.phase === "AWAITING";
+  const revoked = awaitingGo ? (input.student.revoked ?? null) : null;
+  // «li carica» solo con più voci da caricare: con una o con voci rimandate si dice del fascicolo.
+  const toLoad = todo.filter((i) => i.redo.length === 0).length;
+  const goSuffix = toLoad > 1 && !sentBack.length ? "Con il via entra nell'app e li carica da lì." : "Con il via entra nell'app e completa il fascicolo da lì.";
+  /** «Il fascicolo non è completo: mancano certificato medico e foto e firma. Li carica dall'app.» */
+  const goNote = () => {
+    if (!missing.length && !sentBack.length) return null;
+    const names = todo.filter((i) => i.redo.length === 0).map((i) => lowerFirst(i.title));
+    const parts: string[] = [];
+    if (names.length === 1) parts.push(`manca ${names[0]}, da caricare dall'app.`);
+    // Virgole e basta: alcune voci hanno già una «e» nel nome («Contratto e privacy»).
+    else if (names.length > 1) parts.push(`mancano ${names.join(", ")}. Li carica dall'app.`);
+    const redo = sentBack.map((r) => r.message).join(" ");
+    return names.length
+      ? `Il fascicolo non è completo: ${parts[0]}${redo ? ` ${redo}` : ""}`
+      : redo
+        ? `Il fascicolo non è completo. ${redo}`
+        : "Il fascicolo non è completo.";
+  };
 
   let lead: FascicoloLead;
   if (reviews.length) {
@@ -956,7 +987,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
     };
   } else if (awaitingGo) {
     lead = missing.length || sentBack.length
-      ? { kind: "go", complete: false, title: `${firstName} aspetta il tuo via`, text: `${missingText} Il via si dà a fascicolo completo.` }
+      ? { kind: "go", complete: false, title: `${firstName} aspetta il tuo via`, text: `${missingText} ${goSuffix}` }
       : { kind: "go", complete: true, title: "Fascicolo completo", text: "Dati e documenti controllati. Manca solo il tuo via." };
   } else if (sentBack.length) {
     lead = { kind: "waiting", title: `In attesa di ${firstName}`, text: missingText };
@@ -973,6 +1004,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
   return {
     studentId: input.student.id,
     studentName: input.student.name,
+    studentFirstName: firstName,
     studentPhase: input.student.phase,
     lead,
     sections: { data, documents: docRows.map(followEntry), signatures: signatures.map(followEntry) },
@@ -980,8 +1012,14 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
     reviews,
     missing,
     awaitingGo,
-    canRevoke: input.student.canRevoke === true && !awaitingGo,
-    revoked: awaitingGo ? (input.student.revoked ?? null) : null,
+    canRevoke: input.student.canRevoke === true && !awaitingGo && (missing.length > 0 || sentBack.length > 0),
+    revoked: revoked,
+    revokedLine: revoked?.on
+      ? revoked.by
+        ? `App bloccata da ${revoked.by} · ${dayLabel(revoked.on, today)}`
+        : `App bloccata il ${dayLabel(revoked.on, today)}`
+      : null,
+    goNote: goNote(),
     ready: reviews.length === 0 && missing.length === 0 && sentBack.length === 0,
     sentBack,
     reviewSummary: !reviews.length

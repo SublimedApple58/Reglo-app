@@ -79,6 +79,7 @@ export function GiveGoDialog({
   const seatsShort = starting > 0 && phase === "TEORIA" && quizSeatsAvailable < starting;
   const keptPhase = keeping === 1 ? students.find((s) => keepsPhaseOnApproval({ studentPhase: s.phase ?? "AWAITING" }))?.phase : null;
   const names = joinList(students.slice(0, 4).map((s) => s.name));
+  const goNote = count === 1 ? (students[0]?.goNote ?? null) : null;
   const others = count - 4;
 
   const handleConfirm = async () => {
@@ -124,9 +125,18 @@ export function GiveGoDialog({
         </DialogTitle>
         <p className="mt-2 text-[14px] font-medium leading-[1.45] text-[#6a6a6a]">
           {count === 1
-            ? "Approvi il fascicolo: da adesso entra nell'app."
+            ? goNote
+              ? "Da adesso entra nell'app."
+              : "Approvi il fascicolo: da adesso entra nell'app."
             : `Approvi il fascicolo di ${others > 0 ? `${names} e altri ${others}` : names}: da adesso entrano nell'app.`}
         </p>
+
+        {goNote ? (
+          // REG-981: il via a fascicolo incompleto (solo dalla scheda): cosa manca, lo carica dall'app.
+          <p className="ml-0.5 mt-[18px] text-[14px] font-medium leading-[1.45] text-[#222222]" data-testid="give-go-incomplete">
+            {goNote}
+          </p>
+        ) : null}
 
         {starting === 0 ? (
           <p className="ml-0.5 mt-[18px] text-[14px] font-medium text-[#222222]" data-testid="give-go-keeps">

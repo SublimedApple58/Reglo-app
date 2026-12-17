@@ -34,6 +34,8 @@ export type TodoPerson = {
   lastName: string;
   /** La fase di adesso: chi ne ha già una la tiene quando gli si dà il via (REG-965). */
   phase?: string | null;
+  /** REG-981: il via dato dalla scheda a fascicolo incompleto, cosa manca (per il dialog). */
+  goNote?: string | null;
 };
 
 export type FascicoloTodo = {

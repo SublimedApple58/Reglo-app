@@ -107,7 +107,12 @@ jest.mock("@/lib/autoscuole/fascicolo/staff-rows", () => ({
     }
     return { students, templates: [], settings: {} };
   }),
-  assembleStaffFascicolo: jest.fn((_id: string, rows: { ready: boolean }) => ({ ready: rows.ready })),
+  // REG-981: incompleto = manca qualcosa (serve a «Blocca app»).
+  assembleStaffFascicolo: jest.fn((_id: string, rows: { ready: boolean }) => ({
+    ready: rows.ready,
+    missing: rows.ready ? [] : ["medical_certificate"],
+    sentBack: [],
+  })),
 }));
 jest.mock("@/db/prisma", () => {
   const idsOf = (where: Record<string, unknown> | undefined): string[] | null => {
@@ -202,6 +207,7 @@ beforeEach(() => {
     [INCOMPLETE, false],
     [INCOMPLETE_WITH_PHASE, false],
     [INSIDE, false],
+    [NEVER_GATED, false],
     [REVOKED, false],
   ]);
 });
@@ -300,7 +306,7 @@ describe("cambio fase dal Riepilogo (REG-981)", () => {
   });
 });
 
-describe("«Togli il via» (REG-981)", () => {
+describe("«Blocca app» (REG-981)", () => {
   it("chiude il cancello, svuota l'approvazione e scrive quando, chi e la nota", async () => {
     const result = await revokeStudentDossierGo({ studentId: INSIDE, note: "  Rimanda il certificato medico.  " });
 
@@ -363,6 +369,15 @@ describe("«Togli il via» (REG-981)", () => {
 
     expect((await revokeStudentDossierGo({ studentId: INSIDE })).success).toBe(true);
     expect(memberData(INSIDE)).toMatchObject({ dossierGate: "pending_review" });
+  });
+
+  it("a fascicolo completo l'app non si blocca (decisione di Tiziano, 17/12/2026)", async () => {
+    world.ready.set(INSIDE, true);
+    const result = await revokeStudentDossierGo({ studentId: INSIDE });
+
+    expect(result.success).toBe(false);
+    expect(writes).toEqual([]);
+    expect(notices()).toHaveLength(0);
   });
 
   it("nota troppo lunga: rifiutata senza scrivere", async () => {
