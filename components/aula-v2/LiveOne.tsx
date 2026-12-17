@@ -31,27 +31,34 @@ const CHECK = (
  * sé. «Nascondi» fa la strada inversa.
  */
 
-/** Durata e curva dello zoom: veloce, morbido, senza rimbalzo. */
+/**
+ * Zoom pulito (Tiziano, 17/12): ogni pezzo è UN elemento che si muove e scala
+ * (FLIP), mai due versioni in dissolvenza: la vecchia immagine è nascosta, la
+ * nuova è dal vivo. Da compatti i pezzi restano a misura piena e si
+ * rimpiccioliscono con `scale` dall'angolo in alto a sinistra, nella stessa
+ * disposizione: nessuno attraversa un altro. Ciò che esce sparisce prima;
+ * ciò che entra arriva a spazio libero.
+ */
+const MOVING = ["one-num", "one-text", "one-img", "one-ans", "one-act"];
+const sel = (pseudo: string, names: string[]) => names.map((n) => `::view-transition-${pseudo}(${n})`).join(",");
+const EASE = "cubic-bezier(0.2,0,0,1)";
 const ZOOM_CSS = `
-::view-transition-group(one-num),::view-transition-group(one-text),::view-transition-group(one-img),
-::view-transition-group(one-ans),::view-transition-group(one-act),::view-transition-group(one-hint),
-::view-transition-group(one-panel){
-  animation-duration:280ms;animation-timing-function:cubic-bezier(0.2,0,0,1)}
-::view-transition-old(one-img),::view-transition-new(one-img),
-::view-transition-old(one-ans),::view-transition-new(one-ans){height:100%;object-fit:contain}
+${sel("group", [...MOVING, "one-panel"])}{animation-duration:260ms;animation-timing-function:${EASE};animation-fill-mode:both;z-index:1}
+${sel("old", MOVING)}{animation:none;opacity:0}
+${sel("new", MOVING)}{animation:none}
+::view-transition-old(one-panel):not(:only-child){animation:none;opacity:0}
+::view-transition-new(one-panel):not(:only-child){animation:none}
+::view-transition-old(one-panel):only-child{animation:120ms ${EASE} both onePanelOut}
+::view-transition-new(one-panel):only-child{animation:150ms ${EASE} 150ms both onePanelIn}
 ::view-transition-old(root),::view-transition-new(root){animation:none}
 ::view-transition-group(one-hint){z-index:0}
-::view-transition-group(one-num),::view-transition-group(one-text),::view-transition-group(one-img),
-::view-transition-group(one-ans),::view-transition-group(one-act){z-index:1}
-::view-transition-old(one-ans),::view-transition-old(one-act){animation-duration:140ms}
-::view-transition-new(one-hint){animation:240ms cubic-bezier(0.2,0,0,1) 60ms both oneHintIn}
-::view-transition-old(one-hint){animation:180ms cubic-bezier(0.2,0,0,1) both oneHintOut}
-::view-transition-old(one-panel):only-child{animation:160ms cubic-bezier(0.2,0,0,1) both onePanelOut}
-::view-transition-new(one-panel):only-child{animation:240ms cubic-bezier(0.2,0,0,1) 60ms both onePanelIn}
-@keyframes oneHintIn{from{opacity:0;transform:translateY(24px) scale(0.96)}}
-@keyframes oneHintOut{to{opacity:0;transform:translateY(16px) scale(0.97)}}
-@keyframes onePanelOut{to{opacity:0;transform:translateY(24px)}}
-@keyframes onePanelIn{from{opacity:0;transform:translateY(24px)}}
+::view-transition-new(one-hint){animation:150ms ${EASE} 150ms both oneHintIn}
+::view-transition-old(one-hint){animation:90ms ${EASE} both oneHintOut}
+html[data-one-zoom="out"]${sel("group", MOVING).split(",").join(`,html[data-one-zoom="out"]`)}{animation-delay:60ms;animation-duration:240ms}
+@keyframes oneHintIn{from{opacity:0;transform:translateY(16px)}}
+@keyframes oneHintOut{to{opacity:0}}
+@keyframes onePanelOut{to{opacity:0;transform:translateY(16px)}}
+@keyframes onePanelIn{from{opacity:0;transform:translateY(16px)}}
 `;
 
 type ViewTransitionDoc = Document & { startViewTransition?: (cb: () => void) => unknown };
@@ -93,11 +100,49 @@ export function LiveOne({
   const [hintFor, setHintFor] = useState<string | null>(null);
   const hintOpen = !!hint && hintFor === q.id;
   const hintRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLParagraphElement>(null);
+  const imgRef = useRef<HTMLDivElement>(null);
+  const sideRef = useRef<HTMLDivElement>(null);
+  const ansRef = useRef<HTMLDivElement>(null);
+
+  /** Misure a scena grande: da compatti i pezzi tengono queste e scalano. */
+  const measure = () => {
+    const root = rootRef.current;
+    if (!root) return;
+    const phone = window.matchMedia("(max-width: 900px)").matches;
+    const set = (k: string, v: number) => root.style.setProperty(k, String(v));
+    const px = (k: string, v: number) => root.style.setProperty(k, `${v}px`);
+    const t = textRef.current?.getBoundingClientRect();
+    const i = imgRef.current?.getBoundingClientRect();
+    const sd = sideRef.current?.getBoundingClientRect();
+    const an = ansRef.current?.getBoundingClientRect();
+    if (t) {
+      px("--t-w", t.width);
+      px("--t-h", t.height);
+    }
+    if (i) {
+      px("--i-w", i.width);
+      px("--i-h", i.height);
+      set("--ki", Math.min(1, (phone ? 80 : 136) / i.height));
+    }
+    if (sd) px("--s-w", sd.width);
+    if (an) {
+      px("--a-w", an.width);
+      px("--a-h", an.height);
+    }
+    set("--kt", phone ? 0.6 : 0.5);
+    set("--ka", phone ? 0.8 : 0.6);
+  };
   const toggleHint = () => {
     const next = hintOpen ? null : q.id;
+    if (!hintOpen) measure();
     const doc = document as ViewTransitionDoc;
     if (!doc.startViewTransition) return setHintFor(next);
-    doc.startViewTransition(() => flushSync(() => setHintFor(next)));
+    const html = document.documentElement;
+    html.dataset.oneZoom = next ? "in" : "out";
+    const vt = doc.startViewTransition(() => flushSync(() => setHintFor(next))) as { finished?: Promise<void> };
+    void vt.finished?.finally(() => delete html.dataset.oneZoom);
   };
   // Aperta, la spiegazione prende il fuoco: frecce, spazio e telecomando la scorrono subito.
   // In fondo una sfumatura dice «continua»; sparisce quando si arriva alla fine.
@@ -138,7 +183,7 @@ export function LiveOne({
   );
 
   return (
-    <div className={cx(a.exRoot, hintOpen && a.oneZoom)}>
+    <div ref={rootRef} className={cx(a.exRoot, hintOpen && a.oneZoom)}>
       <style>{ZOOM_CSS}</style>
       <ConsoleTop code={code} busy={endBusy} onEnd={onEnd} />
       <div className={a.exStage}>
@@ -147,17 +192,17 @@ export function LiveOne({
             <div className={cx(a.exNum, s.num)}>
               Domanda <b>{index + 1}</b> di {total}
             </div>
-            <p className={cx(a.exQText, a.oneText)}>
+            <p ref={textRef} className={cx(a.exQText, a.oneText)}>
               {q.text}
             </p>
             <div className={cx(a.oneRow, !imageUrl && a.oneRowNoImg)}>
               {imageUrl ? (
-                <div className={cx(a.exQImg, a.oneImg)}>
+                <div ref={imgRef} className={cx(a.exQImg, a.oneImg)}>
                   <QuizFigure src={imageUrl} crop={q.imageCrop} />
                 </div>
               ) : null}
-              <div className={a.oneSide}>
-                <div className={a.oneAnswers}>
+              <div ref={sideRef} className={a.oneSide}>
+                <div ref={ansRef} className={a.oneAnswers}>
                   {[true, false].map((v) => {
                     const right = shown && v === q.correctAnswer;
                     return (
@@ -175,13 +220,14 @@ export function LiveOne({
                         {index + 1 >= total ? "Com'è andata" : "Prossima domanda"}
                       </Button>
                       {hint ? (
-                        <Button
-                          variant="secondary"
-                          className={a.oneBtn}
-                          aria-expanded={hintOpen}
-                          onClick={toggleHint}
-                        >
-                          {hintOpen ? "Nascondi" : "Spiegazione"}
+                        <Button variant="secondary" className={cx(a.oneBtn, a.swap)} onClick={toggleHint}>
+                          {/* Etichetta: la vecchia esce, poi entra la nuova, a larghezza ferma. */}
+                          <span data-on={!hintOpen || undefined} aria-hidden={hintOpen || undefined}>
+                            Spiegazione
+                          </span>
+                          <span data-on={hintOpen || undefined} aria-hidden={!hintOpen || undefined}>
+                            Nascondi
+                          </span>
                         </Button>
                       ) : null}
                     </>
