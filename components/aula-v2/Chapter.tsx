@@ -7,6 +7,8 @@ import { Button, Sheet, cascade, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
 import { AulaBack, AulaShell, MoreMenu, plural, useAulaBase } from "./Shell";
 import { QuizSheet } from "./QuizSheet";
+import { duplicateAulaChapter } from "@/lib/actions/aula-decks.actions";
+import { aulaErrorMessage } from "@/components/pages/Aula/aula-errors";
 import a from "./aula.module.css";
 
 export type ChapterTopic = {
@@ -37,6 +39,7 @@ export function AulaChapter({
   const [quiz, setQuiz] = useState(vista === "quiz");
   const [dup, setDup] = useState(vista === "duplica");
   const [busy, setBusy] = useState(false);
+  const [dupError, setDupError] = useState<string | null>(null);
   const icon = quizChapterIconSrc(chapterNumber);
   const empty = topics.length === 0;
 
@@ -144,12 +147,29 @@ export function AulaChapter({
         <p className={s.callout} style={{ marginTop: 12 }}>
           La copia resta com&apos;è: se poi cambi la lezione qui, la copia non cambia.
         </p>
+        {dupError ? (
+          <p className={a.formNote} role="alert" style={{ color: "var(--danger)" }}>
+            {dupError}
+          </p>
+        ) : null}
         <div className={a.dialogBtns}>
           <Button
             busy={busy}
-            onClick={() => {
+            onClick={async () => {
               setBusy(true);
-              router.push(`${BASE}/presentazioni/editor?nome=${encodeURIComponent(title)}`);
+              setDupError(null);
+              // Nelle anteprime si va all'editor simulato, senza creare niente.
+              if (BASE.includes("/anteprima")) {
+                router.push(`${BASE}/presentazioni/editor?nome=${encodeURIComponent(title)}`);
+                return;
+              }
+              const res = await duplicateAulaChapter({ chapterNumber });
+              if (!res.success) {
+                setBusy(false);
+                setDupError(aulaErrorMessage(res.message, res.message ?? "La copia non è riuscita. Riprova."));
+                return;
+              }
+              router.push(`${BASE}/presentazioni/${res.data.id}`);
             }}
           >
             Duplica

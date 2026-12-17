@@ -461,7 +461,8 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **R2 storage**: pacchetti slide `.rppt` (`aula/templates/`, `aula/{companyId}/`) + immagini slide; stesso bucket del quiz. **Le slide non stanno nel DB.**
 - → **Redis**: tutto il quiz live (sessione/partecipanti/risposte) è effimero su Redis — **nessuna tabella Postgres** per il live (0 storico MVP). Unica tabella DB: `AulaLesson` (puntatori).
 - → **Settings / Backoffice**: flag `aulaEnabled` in `CompanyService.limits` (stesso pattern di `quizEnabled`).
-- → **Cache**: segmento `AULA`, invalidato su modifica lezioni/pacchetto slide.
+- → **Cache**: segmento `AULA`, invalidato su modifica lezioni/pacchetto slide (anche dalle azioni di «Le tue presentazioni», `aula-decks.actions.ts`).
+- → **Lezioni di teoria**: «Duplica come presentazione tua» copia i temi di un argomento in slide (`duplicateAulaChapter` → `theoryChapter` + `createAulaLessonFromTheory`); le scene dell'argomento 11 si agganciano a frasi del testo delle lezioni (`scene-data-11.ts`): se il testo cambia, la scena sparisce.
 - → **Auth & RBAC**: console docente gated owner/instructor; join studente (`/aula-live/[code]`) **pubblico, no auth**.
 - → **Student Phase (TEORIA)**: contesto concettuale (lezioni di teoria), ma il live è anonimo → legame volutamente lasco.
 - → **Lezioni di teoria (quiz-theory)** (REG-978 piano 006): Aula v2 legge il catalogo (`theoryOverview/Chapter/Topic`) e scrive la copia dell'autoscuola (`quiz-theory-company.ts`) dal tema, solo titolare. Cambiare `QuizTheoryCompanyTopic` o `resolveTopicContent` tocca anche `lib/aula/catalog.ts` e `lib/actions/aula-theory.actions.ts`.

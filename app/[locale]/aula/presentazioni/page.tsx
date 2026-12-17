@@ -1,20 +1,13 @@
-import { Metadata } from "next";
-import { listAulaLessons } from "@/lib/actions/aula.actions";
-import { requireUserAndCompany } from "@/lib/auth-guard";
-import { AulaLessonsPage } from "@/components/pages/Aula/AulaLessonsPage";
+import type { Metadata } from "next";
+import { listDecks } from "@/lib/aula/decks";
+import { AulaDecks } from "@/components/aula-v2/Decks";
+import { AulaClosed } from "@/components/aula-v2/Shell";
+import { pageContext } from "../_context";
 
-export const metadata: Metadata = {
-  title: "Reglo Aula — Lezioni",
-};
+export const metadata: Metadata = { title: "Reglo Aula — Le tue presentazioni" };
 
-export default async function AulaPage({ params }: { params: Promise<{ locale: string }> }) {
-  // REG-773: chi è in manutenzione va alla schermata dedicata, non a un errore.
-  await requireUserAndCompany((await params).locale);
-  const res = await listAulaLessons();
-  return (
-    <AulaLessonsPage
-      lessons={res.success && res.data ? res.data : []}
-      error={!res.success ? res.message : undefined}
-    />
-  );
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const res = await pageContext((await params).locale);
+  if ("closed" in res) return <AulaClosed message={res.closed} />;
+  return <AulaDecks school={res.ctx.school} decks={await listDecks(res.ctx)} />;
 }

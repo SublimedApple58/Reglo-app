@@ -444,7 +444,8 @@
   column-gap: 48px;
 }
 .rows1 {
-  grid-template-columns: 1fr;
+  /* minmax(0, …): un nome lungo va a capo o si tronca, non allarga il foglio. */
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .row {

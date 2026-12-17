@@ -847,11 +847,16 @@
 }
 .slideAnswers {
   display: flex;
+  flex-wrap: wrap;
   gap: 2cqw;
   margin-top: 5cqh;
 }
+.slideAnswers button {
+  white-space: nowrap;
+}
 .slideAns {
-  min-width: 20cqw;
+  min-width: 15cqw;
+  padding: 0 2cqw;
   height: 9cqh;
   border-radius: 1.4cqw;
   display: grid;
@@ -1996,4 +2001,110 @@
   fill: none;
   stroke: #d4d4d4;
   stroke-width: 6;
+}
+
+/* ── Le tue presentazioni (fase 5) ───────────────────────────────────────── */
+.deckRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.edError {
+  max-width: 1040px;
+  margin: 0 auto 16px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--danger);
+}
+.edEmpty {
+  margin: auto;
+  font-size: 2.2cqw;
+  color: var(--ink3);
+  text-align: center;
+}
+.edSlideTools {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.edIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--fill);
+  color: var(--ink);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 200ms var(--ease), opacity 200ms var(--ease);
+}
+.edIcon:hover {
+  background: var(--fill-pressed);
+}
+.edIcon:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.edCaption {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  padding: 0;
+}
+.edCaption::placeholder {
+  color: var(--ink3);
+}
+.qList {
+  margin-top: 8px;
+}
+.qRow {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  min-height: 56px;
+  transition: opacity 200ms var(--ease);
+}
+.qRow:hover .qRowT {
+  text-decoration: underline;
+}
+.qRow:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.qRowT {
+  flex: 1;
+  font-size: 17px;
+  line-height: 24px;
+}
+.qRowV {
+  flex: none;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ink2);
+}
+@media (max-width: 860px) {
+  .edSlideTools {
+    margin-left: 0;
+  }
+}
+@media (max-width: 520px) {
+  /* A 390 px il nome conta più della data. */
+  .deckRow [class*="rowV"] {
+    display: none;
+  }
 }

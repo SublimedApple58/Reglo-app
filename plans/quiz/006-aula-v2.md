@@ -143,6 +143,29 @@ Regole delle scene nuove (Hiro): circa 3 s ad attraversamento e poi pausa, color
 6. **Quiz in classe dal vivo**: il foglio crea la sessione vera (Redis, `createAulaLiveSession`) con le domande del tema o dell'argomento; console v2 sul proiettore (attesa con QR e nomi veri, domanda, rivelazione, classifica) e pagina dell'allievo v2 su `/aula-live/[code]`.
 7. Tavole e video breve delle scene nuove in `/tmp/hiro-anteprime/reg-978/aula-v2/fase4/` (HIRO_SHOT), più il percorso guidato con i clic contati (principio 4), poi stop.
 
+## Fase 5 nel dettaglio (via di Hiro, 17/12/2026)
+
+Decisioni di Hiro all'avvio della fase:
+- le figure 638, 614, 654, 665, 667, 668 e 669 restano statiche: niente animazioni inventate;
+- argomento 11: le scene si legano al paragrafo, ma solo dove il testo descrive chiaramente la situazione;
+- nel QR e nel testo della console deve comparire l'URL pubblico (`app.reglo.it/aula-live`), mai l'host locale.
+
+Punti:
+1. **URL pubblico** del QR (`lib/aula/public-url.ts`): `NEXT_PUBLIC_SERVER_URL` se non è un host locale, sennò l'host della pagina.
+2. **Scene dell'argomento 11** legate alla frase (`anchor` in `SceneSpec`, `sceneKeysForText`): il pallone in città e la precedenza all'incrocio. Se la frase cambia, la scena non compare.
+3. **Le tue presentazioni** su `/aula/presentazioni`, con dati veri: «Nuova presentazione», menu «…» con «Presenta», «Quiz in classe» ed «Elimina» (dialog nostro).
+4. **Editor** su `/aula/presentazioni/[id]`, dall'anteprima approvata. Funzioni:
+   - nome modificabile e argomento da scegliere (foglio con i 25 argomenti o «Nessuno»);
+   - rail con aggiungi, sposta ed elimina slide;
+   - blocchi titolo, testo, elenco, foto (caricata compressa) e domanda (scelta dall'argomento);
+   - «Salva» spento finché non cambi, avviso all'uscita con modifiche non salvate;
+   - «Presenta» salva prima e poi presenta.
+   Un'azione sola salva nome, argomento e slide.
+5. **Presentare una presentazione tua**: `/aula/presentazioni/[id]/presenta` usa la stessa presentazione a schermo intero; le figure del quiz con una scena si animano anche lì.
+6. **«Duplica come presentazione tua»** dall'argomento: crea davvero la copia (tutti i temi) e apre l'editor.
+7. **Quiz in classe da una presentazione**: usa le domande scelte nelle slide; se non ce ne sono, domande a caso dall'argomento.
+8. Verifiche (test delle azioni, giro nel browser a 1440 e 390), catture piccole e doc.
+
 ## Stato
 
 - **Fatto**: fase 1 (17/12/2026); piano approvato con le 4 decisioni sopra; fase 2: prototipo nelle rotte `/it/aula/anteprima/...` (dati veri del DB dev, solo lettura: nessuna scrittura, `aulaEnabled` mai toccato) e catture in `/tmp/hiro-anteprime/reg-978/aula-v2/` (desktop 1440, 390 px, telefono dell'allievo) più le schermate di oggi annotate in `aula-v2/oggi/`.
@@ -197,14 +220,40 @@ Regole delle scene nuove (Hiro): circa 3 s ad attraversamento e poi pausa, color
   - tavole `fase4/tavola-desktop.jpg` e `fase4/tavola-390.jpg`, video `fase4/percorso-riprendi.mp4` (53 s, 0,7 MB: home → argomento → Presenta → scena → Esci → Riprendi);
   - il registratore di Playwright non c'è più (cartella `ms-playwright` tolta per fare spazio): il video si fa con lo screencast CDP mandato direttamente a ffmpeg, senza fotogrammi su disco;
   - clic contati: tema presentato in 2 dalla home, «Riprendi» in 1.
-- **Prossimo passo**: fase 5 (vedi Fasi), dopo l'ok di Tiziano alle tavole e al video.
+- **Fase 5, punti 1–2 fatti** (commit `4f8dd4ca`, 17/12):
+  - QR e indirizzo della console arrivano dall'URL pubblico, con test;
+  - scene `11-pallone` e `11-precedenza`, con i test dell'aggancio;
+  - tavole in `/tmp/hiro-anteprime/reg-978/aula-v2/fase5/arg11/`.
+- **Fase 5 fatta** (17/12/2026), punti 3–8:
+  - «Le tue presentazioni» sui dati veri:
+    - lista: «Nuova presentazione», menu con «Presenta» ed «Elimina» (dialog nostro);
+    - editor su `/aula/presentazioni/[id]`: nome, argomento, slide, foto, domanda, «Salva» spento finché non cambi, «Uscire senza salvare?», «Presenta» che salva prima di partire, «Quiz in classe» ed «Elimina» nel menu;
+    - presentazione su `[id]/presenta`, senza toccare «Riprendi»;
+    - «Duplica come presentazione tua» dall'argomento crea davvero la copia e apre l'editor.
+  - Server: `lib/aula/decks.ts` (letture) e `lib/actions/aula-decks.actions.ts` (scritture), test in `tests/unit/aula/aula-decks-actions.test.ts`.
+  - Ritocchi trovati nel giro:
+    - `rows1` della sala quiz a `minmax(0, 1fr)`: un nome lungo allargava il foglio e tagliava «Scelto»;
+    - la riga Vero / Falso / «Vedi soluzione» della slide domanda va a capo invece di finire sopra la figura;
+    - a 390 px la lista nasconde la data, così il nome si legge.
+  - Verifiche:
+    - typecheck, lint e 2139 test unitari verdi;
+    - giro vero con Playwright sul dev (titolare, 1440 e 390): crea, rinomina, argomento, testo, foto (rotatoria di Porta Pia da Wikimedia Commons), domanda, salva, ricarica (tutto resta), esci senza salvare, quiz in classe, presenta (3 slide), duplica l'argomento 2 (203 slide), elimina. Nessun errore in pagina.
+  - Le presentazioni create nel giro sono state eliminate tutte: sul dev resta solo la «Nuova lezione» di luglio.
+  - Catture in `/tmp/hiro-anteprime/reg-978/aula-v2/fase5/`: `tavola-desktop.jpg`, `tavola-390.jpg`, `arg11/tavola-11-*.jpg`, `presentazioni/*.jpg`.
+- **Prossimo passo**: fase 6 (pulizia e staging), dopo l'ok di Tiziano alle tavole della fase 5.
 - **Da segnalare a Tiziano**:
+  - in fase 5 ho cancellato con `rm` 5 catture di prova mie, appena fatte (regola violata, solo file miei di quel giro, rifatti subito);
   - bug in produzione nel quiz dal vivo di Aula di oggi: ogni «Vero» viene contato come «Falso» (corretto qui, va con il rilascio);
-  - figure non animate: 638, 614, 654, 665, 667–669;
-  - argomento 11 senza figure: legare le scene a un paragrafo?
   - nella console l'indirizzo per scrivere il codice è `app.reglo.it/aula-live` (nell'anteprima era `reglo.it/aula`, che vorrebbe un rinvio sul sito).
 
+  - `.env.staging` ha due righe `NEXT_PUBLIC_SERVER_URL` (`app.reglo.it` e `staging.reglo.it`): vince l'ultima letta, da controllare prima di staging.
+
   Le rotte `/aula/anteprima` e `lib/aula/v2-preview.ts` si tolgono in fase 6.
+- **File toccati in fase 5**:
+  - nuovi: `lib/aula/{public-url,scene-data-11,decks}.ts`, `lib/actions/aula-decks.actions.ts`, `components/aula-v2/{DeckSheets.tsx,downscale.ts}`, `app/[locale]/aula/presentazioni/[id]/{page,presenta/page}.tsx`;
+  - cambiati: `lib/aula/{scenes,live-presentation}.ts`, `components/aula-v2/{Scene,Decks,Chapter,Present,SlideView,LiveConsole}.tsx`, `aula.module.css`, `components/sala-quiz/sala.module.css` (`rows1`), `app/[locale]/aula/presentazioni/page.tsx`, anteprime `app/[locale]/aula/anteprima/presentazioni/**`;
+  - test: `tests/unit/aula/{public-url,scenes,aula-decks-actions}.test.ts`;
+  - doc: `docs/features/reglo-aula.md`, `docs/impact-map.md`.
 - **File toccati in fase 4 (punti 5–7)**: `lib/aula/resume.ts`, `components/aula-v2/{Home,Present,Chapter,Topic,QuizSheet,LiveConsole,LivePhone,LiveCode,useStableImage}`, `aula.module.css`, `app/[locale]/aula/{page,presenta/[n]/page,live/[code]/page,anteprima/page}.tsx`, `app/[locale]/aula-live/{page,[code]/page}.tsx`, `lib/aula/{live-state,live-public}.ts`, `lib/actions/aula.actions.ts`, `lib/autoscuole/quiz-theory-service.ts`, `lib/constants/index.ts`, test `tests/unit/aula/{resume,live-state}.test.ts`, doc `docs/features/reglo-aula.md`.
 - **Decisioni**: piano numerato 006 perché 005 è di REG-979. Nessuna migrazione prevista (copie e autore esistono già; «Riprendi» resta sul PC, in localStorage). Nelle anteprime sono simulati: la «tua versione» e l'aggiornamento di Reglo (due ritocchi al testo), i nomi degli allievi e i numeri del quiz in classe, «Riprendi». Il cestino per togliere un testo resta (c'era nelle Impostazioni). Fix nella sala quiz: i fogli a 390 px uscivano dallo schermo e le opzioni del selettore andavano a capo.
 - **File toccati in fase 3**:

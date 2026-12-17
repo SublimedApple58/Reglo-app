@@ -25,6 +25,7 @@ export function AulaPresent({
   vista,
   tema = null,
   initialStep = 0,
+  remember = true,
 }: {
   pres: LivePresentation;
   initialSlide: number;
@@ -33,6 +34,8 @@ export function AulaPresent({
   vista?: string;
   /** Tema presentato da solo (per «Riprendi»); null = tutto l'argomento. */
   tema?: string | null;
+  /** «Riprendi» vale per le lezioni di Reglo; le presentazioni tue non lo salvano. */
+  remember?: boolean;
 }) {
   const router = useRouter();
   const total = pres.slides.length;
@@ -108,7 +111,7 @@ export function AulaPresent({
   // «Riprendi»: a ogni cambio di slide la posizione resta su questo PC.
   // Le viste delle anteprime (vista=…) non salvano niente.
   useEffect(() => {
-    if (vista) return;
+    if (vista || !remember) return;
     saveResume({
       chapterNumber: pres.chapterNumber,
       chapterTitle: pres.chapterTitle,
@@ -117,7 +120,7 @@ export function AulaPresent({
       slide: i + 1,
       total,
     });
-  }, [i, total, tema, vista, pres]);
+  }, [i, total, tema, vista, pres, remember]);
 
   const section = [...pres.sections].reverse().find((x) => i >= x.start) ?? null;
   const slide = pres.slides[i];

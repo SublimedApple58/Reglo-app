@@ -172,7 +172,7 @@ export function SlideView({
                 <button
                   type="button"
                   className={cx(a.endBtn, a.endBtnPrimary)}
-                  style={{ height: "9cqh", marginLeft: "1cqw" }}
+                  style={{ height: "9cqh" }}
                   onClick={onReveal}
                 >
                   Vedi soluzione

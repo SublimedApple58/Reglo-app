@@ -178,6 +178,28 @@ Aula si apre sulle **lezioni di Reglo** (piano `plans/quiz/006-aula-v2.md`). Rot
 - **Bug corretto**: `getAnswers` confrontava solo con la stringa `"1"`, ma Upstash restituisce il numero `1`, quindi ogni «Vero» veniva letto come «Falso». Ora c'è `parseStoredAnswer` (test in `tests/unit/aula/live-state.test.ts`). In produzione il bug c'è ancora, fino al rilascio.
 - La console e il telefono vecchi (`components/pages/Aula/AulaLiveConsole.tsx`, `AulaStudentPlayer.tsx`) non sono più usati: si tolgono in fase 6.
 
+## Aula v2 — Le tue presentazioni e scene dell'argomento 11 (REG-978, piano 006, fase 5)
+
+- **Rotte**: lista `/{locale}/aula/presentazioni` (`AulaDecks`), editor `/{locale}/aula/presentazioni/[id]` (`AulaDeckEditor`), presentazione `/{locale}/aula/presentazioni/[id]/presenta` (la stessa `AulaPresent` delle lezioni di Reglo, con `remember={false}`: «Riprendi» resta per le lezioni di Reglo). Componenti in `components/aula-v2/{Decks,DeckSheets,downscale}`.
+- **Letture** (`lib/aula/decks.ts`): `listDecks`, `deckForEditor`, `deckPresentation`, `deckAssets`, `quizChapters`. Si aprono solo le presentazioni della propria autoscuola (`isTemplate: false`); le altre danno 404.
+- **Scritture** (`lib/actions/aula-decks.actions.ts`, titolare e istruttore come l'editor di prima):
+  - `createAulaDeck`: «Nuova presentazione», nasce con una slide col titolo;
+  - `saveAulaDeck`: nome, argomento (`chapterNumber` o `null`) e slide in una richiesta sola;
+  - `duplicateAulaChapter`: «Duplica come presentazione tua» dall'argomento, tutti i temi copiati a slide con `createAulaLessonFromTheory`;
+  - `createAulaDeckLiveSession`: quiz in classe con le domande delle slide, oppure a caso dall'argomento se non ce ne sono. Senza domande e senza argomento la voce non compare;
+  - `listAulaDeckQuestions` e `resolveAulaDeckQuestion`: il foglio «Domanda».
+  Test in `tests/unit/aula/aula-decks-actions.test.ts`.
+- **Editor**:
+  - nome modificabile in alto e argomento in un foglio con i 25 argomenti o «Nessun argomento»;
+  - rail con «+ Slide» (dopo quella aperta); la slide aperta si sposta o si elimina dalla barra in basso;
+  - blocchi titolo, testo, elenco (Invio fa un punto nuovo), foto con didascalia (ridotta nel browser a 1600 px) e domanda, che diventa una slide a sé con «Vedi soluzione»;
+  - «Salva» è spento finché non cambi niente; «Presenta» salva prima di partire;
+  - uscendo con modifiche c'è il dialog «Uscire senza salvare?», e il `beforeunload` copre ricarica e chiusura.
+- Nelle presentazioni tue le figure del quiz che hanno una scena si animano come nelle lezioni di Reglo (`toLive`).
+- **Scene legate a un paragrafo** (argomento 11, `lib/aula/scene-data-11.ts`): `SceneSpec.anchor = { chapter, text }`. La scena compare dopo la slide che contiene quella frase (`sceneKeysForText`: minuscole, apostrofi e spazi uniformati). Se il testo della lezione cambia e la frase non c'è più, la scena non compare. Oggi sono due: il pallone in città e la precedenza all'incrocio. Restano statiche, per scelta, le figure 614, 638, 654, 665, 667, 668 e 669.
+- **QR e indirizzo della console** (`lib/aula/public-url.ts`): si usa `NEXT_PUBLIC_SERVER_URL`, se non è un host locale, altrimenti l'host della pagina. In produzione è `app.reglo.it/aula-live`, mai `127.0.0.1`.
+- Lista e editor di prima (`AulaLessonsPage`, `AulaLessonEditor`, `/aula/[lessonId]`) non sono più collegati: si tolgono in fase 6.
+
 ## Presentazione da una lezione di teoria (REG-978, dicembre 2026)
 
 Nella lista lezioni, «Dalla teoria» apre un dialog: si sceglie l'argomento (solo quelli con lezioni di teoria), poi i temi (tutti spuntati). «Crea presentazione» fa una lezione nuova dell'autoscuola (`chapterId` = l'argomento, titolo = argomento o il tema se è uno solo) e apre l'editor. Le slide sono una **copia**: cambiarle non tocca la lezione di teoria e le lezioni riscritte dopo non cambiano la presentazione. Si usa la versione che vede l'autoscuola (la sua copia da Impostazioni › Lezioni di teoria, altrimenti l'originale Reglo).
@@ -217,7 +239,7 @@ La presentazione full-screen (`AulaSlideShow`) è in un portal su `<body>`: dent
 - **Contenuto slide template**: da definire in seguito; non blocca l'architettura.
 - **Editor slide**: a blocchi tipizzati (`heading`/`text`/`bullets`/`image`/`quizRef`) con rail slide (aggiungi/riordina/elimina), riordino/eliminazione blocchi e upload immagini su R2 (anteprima via URL firmato).
 - **Modalità presentazione full-screen**: overlay proiettore (`AulaSlideShow.tsx`) avviato dal pulsante "Presenta" nell'editor. Renderizza una slide alla volta in tipografia grande; naviga da tastiera (← → Spazio PagSu/Giù Home Fine) o con i comandi a schermo, Esc esce. L'overlay è `fixed inset-0` (copre tutto) con un **toggle schermo intero** esplicito (Fullscreen API); NON si chiude all'uscita dal fullscreen (robusto sul proiettore) — solo "Esci"/Escape chiudono. Immagini slide e domande `quizRef` (testo + immagine + risposta corretta) risolte on-mount via `resolveAulaImageUrl` / `resolveAulaQuizRefs`. **Immagini multiple** sulla stessa slide vengono **affiancate** (riga responsive, non impilate). I blocchi **`quizRef` si mostrano prima senza soluzione**: un pulsante **"Vedi soluzione"** evidenzia Vero/Falso (reset automatico al cambio slide). Funziona anche su lezioni template (sola lettura).
-- **QR proiettore**: render reale via `qrcode.react` (SVG scansionabile dell'URL studente `/{locale}/aula-live/{code}`). La base URL viene da `NEXT_PUBLIC_SERVER_URL` (in prod il dominio reale), **non** da `window.location.origin` — così il QR è raggiungibile dai telefoni. In dev punta a `localhost:3000`; per testare da telefono imposta `NEXT_PUBLIC_SERVER_URL` su IP LAN (`http://192.168.x.x:3000`) o su un tunnel (cloudflared/ngrok).
+- **QR proiettore**: render reale via `qrcode.react` (SVG scansionabile dell'URL studente `/{locale}/aula-live/{code}`). La base URL viene da `NEXT_PUBLIC_SERVER_URL` (in prod il dominio reale), **non** da `window.location.origin` — così il QR è raggiungibile dai telefoni (Aula v2: `aulaPublicOrigin`, che ripiega sull'host della pagina solo se l'URL configurato è locale). In dev punta a `localhost:3000`; per testare da telefono imposta `NEXT_PUBLIC_SERVER_URL` su IP LAN (`http://192.168.x.x:3000`) o su un tunnel (cloudflared/ngrok).
 - **Upload immagini slide**: l'editor **ridimensiona/comprime lato client** (canvas → JPEG, lato lungo ≤1600px, qualità ~0.85) prima dell'upload, perché i Server Actions hanno un limite di body (alzato a `4mb` in `next.config.ts` come rete di sicurezza). Gli errori di upload vengono sempre mostrati in UI (try/catch attorno alla action), niente più fallimenti silenziosi.
 - **Guard "modifiche non salvate"** (editor): tre livelli — `beforeunload` (chiusura/refresh tab), **click-capture sui link** quando `dirty` (la navigazione SPA di App Router non è bloccabile nativamente → confirm sui click `a[href]`), **autosave prima dell'avvio quiz** (che naviga via dall'editor).
 - **Token sul proiettore (regola)**: l'overlay `AulaSlideShow` è una superficie dark deliberata SENZA scope `.dark` → mai usare token light del DS (`primary` = navy → invisibile su nero). Colori hardcoded light-on-dark: bianco, giallo brand `#FACC15` (bullet), `positive` ok perché verde. CTA primaria = bianco pieno, secondarie = `DARK_BTN` outline.

@@ -17,11 +17,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
     <AulaDecks
       school={ctx.school}
       vista={vista}
+      preview
       decks={rows.map((r) => ({
         id: r.id,
         title: r.title,
         chapter: r.chapterId ? (name.get(r.chapterId) ?? null) : null,
-        updated: fmt.format(r.updatedAt),
+        updated: `modificata il ${fmt.format(r.updatedAt)}`,
       }))}
     />
   );
