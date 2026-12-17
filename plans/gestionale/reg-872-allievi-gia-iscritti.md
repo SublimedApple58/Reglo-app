@@ -99,19 +99,13 @@ C'è un'alternativa: una colonna additiva `CompanyMember.enrolledBeforeGestional
     - `appDossierFromRows` dà la voce «Firma del genitore» come firmata quando il genitore non ha firmato dal link;
     - la scheda ha `guardianOnPaper` con «Firmato su carta, prima del gestionale»;
     - test in `fascicolo-existing-students` e `fascicolo-staff`; unit 2043/2044 (`portal-variant`, timeout sotto carico) e integration 272/272 verdi; doc aggiornati.
-- **In corso:** niente. Si aspetta il richiamo, quando la :3637 della sessione reg-978 è libera (circa un'ora dal 17/12, ore 12:30).
-- **Prossimo passo (catture, una sessione sola):**
-  1. `uptime`; controllare che non giri nessun altro dev server (`ps aux | grep "next dev"`).
-  2. Forzatura locale in `components/Layout/AutoscuoleShell.tsx`: `asksExistingStudents` forzato a `true`, commento `// FORZATURA LOCALE REG-872 catture`. Sul DB dev il modulo è spento ovunque e i dati non si toccano. Per la card del backoffice non serve forzatura: i radio compaiono spuntando «Modulo attivo» nel drawer senza salvare (non salvare!).
-  3. `NEXTAUTH_URL=http://127.0.0.1:3637 DOTENV_CONFIG_PATH=.env.dev NODE_OPTIONS=--require=dotenv/config npx next dev --turbopack -p 3637`; scaldare le route con curl.
-  4. Sessione: `E2E_BASE_URL=http://127.0.0.1:3637 npx playwright test --project=setup` (titolare). Mai cat/grep larghi su `tests/e2e` o `docs/STAGING.md`, dove c'è la password. Il backoffice usa un login suo: vedi `docs/design-system.md` §8b e `scripts/backoffice-admin.ts`.
-  5. Script `.mjs` dentro il repo (poi da cancellare):
-     - dialog ritagliato sul `[data-testid=existing-students-dialog]` a 1280 e a 390, con e senza una scelta;
-     - card del backoffice a 390, 768 e 1280;
-     - controllo `scrollWidth === innerWidth` a 390;
-     - immagini in `/tmp/hiro-anteprime/reg-872/`.
-  6. Spegnere il proprio dev server; `git checkout -- components/Layout/AutoscuoleShell.tsx`; `git diff | grep FORZATURA` vuoto; cancellare lo script.
-  7. Stampare HIRO_SHOT per ogni immagine, poi HIRO_FASE_FATTA 3/4. Il resto della Fase 4 (QA su staging) solo col via.
+  - **Fase 3, catture** (17/12, dev :3637, poi spento):
+    - dialog del titolare a 1280 e 390, da scegliere e con una scelta (forzatura locale su `asksExistingStudents`, tolta);
+    - card del backoffice a 390, 768 e 1280: la card vera montata in una pagina locale temporanea larga come il drawer, perché il backoffice ha un login admin suo (pagina tolta);
+    - nessuno scroll orizzontale (scrollWidth = innerWidth a tutte le larghezze);
+    - immagini in `/tmp/hiro-anteprime/reg-872/`; `git diff | grep FORZATURA` vuoto.
+- **In corso:** niente.
+- **Prossimo passo:** aspettare l'ok sulle catture. Poi resto della Fase 4 (merge di `origin/staging`, ship su staging, QA) solo col via.
 - **Decisioni:**
   - vedi «Decisioni di Tiziano sulle domande» e la Fase 1;
   - a modulo spento la scelta resta salvata ma i radio sono disattivati.
