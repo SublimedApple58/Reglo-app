@@ -24,7 +24,7 @@ import {
 } from "@/lib/autoscuole/student-checks/load-app-dossier";
 import { getServiceLimits, normalizeCompanyServices } from "@/lib/services";
 
-import { signedOnPaperFor, existingStudentsPolicy, withEffectiveGate } from "./existing-students";
+import { dossierActiveFor, signedOnPaperFor, existingStudentsPolicy, withEffectiveGate } from "./existing-students";
 import { awaitsApproval } from "./gate";
 import { activeRedos, type RedoRow } from "./redo";
 import { redoContentOf } from "./redo-content";
@@ -71,7 +71,17 @@ type DocumentRow = Prisma.AutoscuolaDocumentGetPayload<{ select: typeof document
 export type FascicoloStudentRows = {
   user: Prisma.UserGetPayload<{ select: typeof staffUserSelect }>;
   /** `dossierGate` è già quello da leggere (REG-872: scelta sui già iscritti). */
-  member: { studentPhase: string; licenseCategory: string | null; dossierGate: string | null };
+  member: {
+    studentPhase: string;
+    licenseCategory: string | null;
+    dossierGate: string | null;
+    /** REG-981: il via tolto (quando, chi, nota). Si svuota al via successivo. */
+    dossierRevokedAt?: Date | null;
+    dossierRevokedById?: string | null;
+    dossierRevokeNote?: string | null;
+    /** REG-872: false = già iscritto con «Lasciali come sono», il fascicolo non vale. */
+    dossierActive?: boolean;
+  };
   /** REG-872: già iscritto all'accensione, contratto (e genitore) firmati su carta. */
   signedOnPaper?: boolean;
   /** Categoria del percorso aperto: decide i documenti richiesti. */
@@ -119,7 +129,16 @@ export async function fetchFascicoloRows(company: FascicoloCompany, studentIds?:
       autoscuolaRole: "STUDENT",
       ...(studentIds ? { userId: { in: studentIds } } : { studentPhase: { in: [...OPEN_PHASES] } }),
     },
-    select: { userId: true, studentPhase: true, licenseCategory: true, dossierGate: true, createdAt: true },
+    select: {
+      userId: true,
+      studentPhase: true,
+      licenseCategory: true,
+      dossierGate: true,
+      dossierRevokedAt: true,
+      dossierRevokedById: true,
+      dossierRevokeNote: true,
+      createdAt: true,
+    },
   });
   const ids = members.map((m) => m.userId);
   const limits = getServiceLimits(normalizeCompanyServices(company.services), "AUTOSCUOLE");
@@ -205,6 +224,10 @@ export async function fetchFascicoloRows(company: FascicoloCompany, studentIds?:
         studentPhase: member.studentPhase,
         licenseCategory: member.licenseCategory,
         dossierGate: withEffectiveGate(member, policy).dossierGate,
+        dossierRevokedAt: member.dossierRevokedAt,
+        dossierRevokedById: member.dossierRevokedById,
+        dossierRevokeNote: member.dossierRevokeNote,
+        dossierActive: dossierActiveFor(member, policy),
       },
       signedOnPaper: signedOnPaperFor(member, policy),
       pathCategory: pathsOf.get(member.userId)?.[0]?.licenseCategory ?? null,
@@ -323,6 +346,16 @@ export function assembleStaffFascicolo(
       firstName: user.firstName,
       phase: member.studentPhase,
       awaitingGo: awaitsApproval(member),
+      // REG-981: si toglie solo a chi ha il via e il fascicolo attivo.
+      canRevoke: !awaitsApproval(member) && member.dossierActive !== false,
+      revoked:
+        awaitsApproval(member) && member.dossierRevokedAt
+          ? {
+              on: romeDay(member.dossierRevokedAt),
+              by: nameOf(member.dossierRevokedById),
+              note: member.dossierRevokeNote ?? null,
+            }
+          : null,
     },
     personal: personalDataView(user, today),
     citizenshipName: citizenshipName(user.citizenship),
@@ -385,5 +418,6 @@ export function reviewerIdsOf(rows: FascicoloStudentRows): string[] {
     rows.user.photoVerifiedById,
     ...rows.signatures.map((s) => s.reviewedById),
     ...rows.redos.map((r) => r.requestedById),
+    rows.member.dossierRevokedById,
   ].filter((id): id is string => Boolean(id));
 }

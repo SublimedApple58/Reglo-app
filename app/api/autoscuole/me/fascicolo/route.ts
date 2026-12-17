@@ -10,6 +10,7 @@ import {
   effectiveDossierGate,
   existingStudentsPolicy,
 } from "@/lib/autoscuole/fascicolo/existing-students";
+import { dossierAccessStatus, dossierOutstanding } from "@/lib/autoscuole/fascicolo/access";
 import { dossierGateOf } from "@/lib/autoscuole/fascicolo/gate";
 import { isGestionaleEnabledInLimits } from "@/lib/autoscuole/gestionale";
 import { loadAppDossier } from "@/lib/autoscuole/student-checks/load-app-dossier";
@@ -40,7 +41,15 @@ function fascicoloErrorStatus(error: unknown): 400 | 401 | 500 {
  *                                                  oppure allievo già iscritto
  *                                                  all'accensione con la scelta
  *                                                  «non disturbarli» (REG-872)
- *       → { enabled: true, done, total, complete, items }
+ *       → { enabled: true, done, total, complete, items, extraDocuments,
+ *           gate, approvedAt, access, outstanding }
+ *
+ * REG-981 — il via anche a fascicolo incompleto e la revoca:
+ *   access      = { status: "waiting_go" | "inside" | "revoked",
+ *                   revokedAt, revokedBy (nome di battesimo), revokeNote }
+ *   outstanding = { any, todo, redo, waiting }: cosa resta da fare
+ *                 all'allievo (le voci in verifica non ci sono).
+ * Contratto completo: `plans/gestionale/reg-981-contratto-api.md`.
  *
  * A modulo spento risponde subito, senza toccare il DB oltre alla cache delle
  * impostazioni: per le altre autoscuole l'app non mostra niente.
@@ -63,7 +72,14 @@ export async function GET() {
     }
     const member = await prisma.companyMember.findFirst({
       where: { companyId: membership.companyId, userId: membership.userId },
-      select: { dossierGate: true, dossierApprovedAt: true, createdAt: true },
+      select: {
+        dossierGate: true,
+        dossierApprovedAt: true,
+        dossierRevokedAt: true,
+        dossierRevokedById: true,
+        dossierRevokeNote: true,
+        createdAt: true,
+      },
     });
     // REG-872: già iscritto all'accensione e l'autoscuola ha scelto di non
     // disturbarlo → per l'app il fascicolo non c'è, come a modulo spento.
@@ -85,10 +101,24 @@ export async function GET() {
     // REG-866: `pending_review` = la segreteria non ha ancora approvato il
     // fascicolo, l'app non fa entrare nella home. Separato dalla fase.
     // REG-872: per un già iscritto conta la scelta dell'autoscuola.
+    const gate = dossierGateOf(member ? { dossierGate: effectiveDossierGate(member, policy) } : null);
+    // REG-981: la revoca vale solo col cancello chiuso (al via si svuota).
+    const status = dossierAccessStatus({ dossierGate: gate, dossierRevokedAt: member?.dossierRevokedAt ?? null });
+    const revoker =
+      status === "revoked" && member?.dossierRevokedById
+        ? await prisma.user.findUnique({ where: { id: member.dossierRevokedById }, select: { firstName: true } })
+        : null;
     const data = {
       ...dossier,
-      gate: dossierGateOf(member ? { dossierGate: effectiveDossierGate(member, policy) } : null),
+      gate,
       approvedAt: member?.dossierApprovedAt?.toISOString() ?? null,
+      access: {
+        status,
+        revokedAt: status === "revoked" ? (member?.dossierRevokedAt?.toISOString() ?? null) : null,
+        revokedBy: revoker?.firstName?.trim() || null,
+        revokeNote: status === "revoked" ? (member?.dossierRevokeNote ?? null) : null,
+      },
+      outstanding: dossierOutstanding(dossier),
     };
 
     return NextResponse.json({ success: true, data });

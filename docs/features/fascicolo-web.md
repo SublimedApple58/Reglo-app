@@ -72,17 +72,18 @@ Una foto caricata dalla segreteria è già verificata (`photoVerifiedKey`); nell
 - Chi non è mai passato dal cancello (`dossierGate` null) non viene mai bloccato dall'app.
 - **REG-872, allievi già iscritti all'accensione**: il cancello si **ricava** (`effectiveDossierGate`, `existing-students.ts`) dalla scelta dell'autoscuola. Con `skip` è sempre aperto (anche se un Primo accesso vecchio l'aveva chiuso). Con `dossier` è chiuso finché non c'è il via. Lo leggono la route dell'app, «Da fare oggi», la scheda, «Dai il via» e il cambio fase. Le firme su carta valgono come fatte: contratto e, per i minorenni, firma del genitore. Vedi [allievi-gia-iscritti.md](allievi-gia-iscritti.md).
 
-### Il via solo a fascicolo completo (REG-965)
+### Il via anche a fascicolo incompleto, e la revoca (REG-981)
 
-Decisione di Tiziano (10/12/2026): la segreteria non può approvare un fascicolo con voci da fare, da confermare o rimandate. Può però completarlo lei dal web.
+Decisioni di Tiziano (17/12/2026), al posto della regola di REG-965 («il via solo a fascicolo completo»).
 
-- **Pagina**: «Dai il via» è spento finché `ready` è falso; in «Da fare oggi» questi allievi stanno in «Via in sospeso» con «Mancano: …».
-- **Server**, due porte, tutte e due chiuse:
-  - `approveStudentsDossier`: chi non è completo torna in `failed` con `DOSSIER_NOT_READY_MESSAGE`, senza scrivere niente. In blocco passano solo i completi.
-  - `updateStudentPhase` (cambio fase dal Riepilogo): se il cancello è `pending_review` e la fase chiesta non è «In attesa», rifiuta con lo stesso messaggio.
-- **Non bloccato**: il cambio fase di chi ha `dossierGate` null (iscritto prima del modulo, o creato dalla segreteria e mai entrato). Per loro «Dai il via» dalla scheda resta comunque spento a fascicolo incompleto.
-- Chi ha già una fase (creato dalla segreteria) **la tiene** quando viene approvato (`keepsPhaseOnApproval`, in `gate-phase.ts`: file puro, lo importa anche il browser). Riceve la push `fascicolo_approved`, non un cambio fase.
-- **Contratto e firma del genitore contano per il via.** Senza contratto firmato il via resta spento. (Non contano invece per la regola del «Primo accesso», qui sotto: punto ancora da ridiscutere con Tiziano.)
+- **Server**: il via passa da tutte e tre le strade anche a fascicolo incompleto, e anche dopo una revoca:
+  - `approveStudentsDossier` («Dai il via», singolo e in blocco): `loadGoReadiness` serve solo a scegliere la push. A fascicolo incompleto `fascicolo_approved` dice «Puoi entrare nell'app. Nel fascicolo manca ancora qualcosa: lo trovi in home.» con `data.incomplete: true`;
+  - `updateStudentPhase` (cambio fase dal Riepilogo): apre il cancello senza leggere il fascicolo.
+- **Revoca** (`revokeStudentDossierGo`, `revokeDossier` in `gate.ts`): cancello `pending_review`, approvazione svuotata, `dossierRevokedAt` / `dossierRevokedById` / `dossierRevokeNote` (facoltativa, max 300). Push `fascicolo_revoked` («L'autoscuola ha sospeso il tuo accesso: completa il fascicolo per rientrare.»). Solo a chi ha il via e il fascicolo attivo: non ai già iscritti con «Lasciali come sono» (REG-872). Restano fase, `enrolledAt` e guide prenotate. Al via successivo la revoca si svuota.
+- **Vista della segreteria**: `StaffFascicolo.canRevoke` e `revoked` (`on`, `by`, `note`); in «Da fare oggi» `sentBack[].canRevoke`.
+- **App**: `GET /api/autoscuole/me/fascicolo` ha `access` (`waiting_go` / `inside` / `revoked`) e `outstanding` (`todo`, `redo`, `waiting`). Contratto: `plans/gestionale/reg-981-contratto-api.md`.
+- **Pagina**: fino alla Fase 3 di REG-981 «Dai il via» resta spento a fascicolo incompleto e «Togli il via» non c'è ancora (le anteprime sono da approvare).
+- Chi ha già una fase **la tiene** quando viene approvato (`keepsPhaseOnApproval`, in `gate-phase.ts`: file puro, lo importa anche il browser). Riceve la push `fascicolo_approved`, non un cambio fase.
 
 ### «Primo accesso» nel cancello (REG-965)
 
@@ -172,7 +173,8 @@ Solo push. Il recupero nell'elenco dell'app (`GET /api/autoscuole/notifications`
 
 - `tests/unit/autoscuole/fascicolo-staff.test.ts`: vista, `ready`, «Da fare oggi»
 - `tests/unit/autoscuole/fascicolo-gate.test.ts`, `fascicolo-first-access.test.ts`, `fascicolo-redo.test.ts`, `fascicolo-notifications.test.ts`, `fascicolo-route-status.test.ts`
-- `tests/integration/autoscuole/reg965-go-refusal.test.ts`: il server rifiuta il via a fascicolo incompleto, da «Dai il via» e dal cambio fase
+- `tests/integration/autoscuole/reg981-go-and-revoke.test.ts`: il via a fascicolo incompleto (tre strade) e la revoca
+- `tests/unit/autoscuole/fascicolo-access.test.ts`: `access` e `outstanding` per l'app
 - `tests/integration/api/student-documents.test.ts`: chi ha caricato
 - Prove dal browser (non in CI): `scripts/gestionale/reg965-prova.mjs` (locale, scrive sui dati di prova di `reg865-dati-prova.ts`), `reg965-catture-staging.mjs`
 

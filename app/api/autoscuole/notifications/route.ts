@@ -20,6 +20,7 @@ import { LESSON_EDITED_KIND } from "@/lib/autoscuole/lesson-sheet-text";
 import { staffDisplayNames } from "@/lib/autoscuole/staff-display-name";
 import {
   FASCICOLO_APPROVED_KIND,
+  FASCICOLO_REVOKED_KIND,
   FASCICOLO_REDO_KIND,
   loadFascicoloNotifications,
 } from "@/lib/autoscuole/fascicolo/notifications";
@@ -397,10 +398,13 @@ export async function GET(request: Request) {
       }
 
       // 7-bis. REG-965: le notifiche del fascicolo, solo per le app che le
-      // dichiarano (`?supports=fascicolo_redo,fascicolo_approved`) e solo a
-      // modulo Gestionale acceso. Gli id sono quelli delle push.
+      // dichiarano (`?supports=fascicolo_redo,fascicolo_approved`, REG-981
+      // anche `fascicolo_revoked`) e solo a modulo Gestionale acceso. Gli id
+      // sono quelli delle push.
       if (
-        (supportedKinds.has(FASCICOLO_REDO_KIND) || supportedKinds.has(FASCICOLO_APPROVED_KIND)) &&
+        (supportedKinds.has(FASCICOLO_REDO_KIND) ||
+          supportedKinds.has(FASCICOLO_APPROVED_KIND) ||
+          supportedKinds.has(FASCICOLO_REVOKED_KIND)) &&
         (await isGestionaleEnabled(companyId))
       ) {
         notifications.push(
