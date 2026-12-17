@@ -207,6 +207,7 @@ export function AulaLivePhone({ code }: { code: string }) {
       <main className={cx(a.phoneMain, s.fade)} style={{ justifyContent: "center", textAlign: "center" }}>
         <h1 className={s.title}>Ci sei, {me.name}</h1>
         <p className={a.phoneWait}>Il quiz parte quando l&apos;istruttore lo avvia. Guarda lo schermo.</p>
+        <p className={a.phoneAway}>Se esci dalla pagina, lo schermo lo mostra.</p>
       </main>
     );
   } else if (snap.mode === "LIVE" && (status === "QUESTION_OPEN" || status === "QUESTION_REVEALED") && snap.question) {
@@ -265,6 +266,7 @@ export function AulaLivePhone({ code }: { code: string }) {
             {done} di {snap.questions.length}
           </b>{" "}
           risposte · puoi cambiarle finché il quiz è aperto
+          <span className={a.examHeadAway}>Se esci dalla pagina, lo schermo lo mostra.</span>
         </div>
         {snap.questions.map((q, i) => (
           <section key={q.id} className={a.examItem}>
