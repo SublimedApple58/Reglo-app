@@ -1,0 +1,343 @@
+{
+  "model": "openai:gpt-5.5-2026-04-23/verifier-v3",
+  "checkedAt": "2026-12-17T00:02:33.360Z",
+  "usage": {
+    "calls": 6,
+    "inputTokens": 13524,
+    "outputTokens": 5846
+  },
+  "answers": [
+    {
+      "id": 92094,
+      "answer": "V",
+      "evidence": "Segnale: Aeromobili | Il segnale Aeromobili presegnala la possibilità di rumori forti e improvvisi o di abbagliamenti, dovuti ad aerei a bassa quota"
+    },
+    {
+      "id": 92095,
+      "answer": "V",
+      "evidence": "Segnale: Aeromobili | Il segnale Aeromobili presegnala la possibilità di rumori forti e improvvisi o di abbagliamenti, dovuti ad aerei a bassa quota"
+    },
+    {
+      "id": 92096,
+      "answer": "V",
+      "evidence": "Segnale: Aeromobili | Lo trovi vicino agli aeroporti e alle piste dove gli aerei atterrano e decollano"
+    },
+    {
+      "id": 92097,
+      "answer": "V",
+      "evidence": "Segnale: Aeromobili | Lo trovi vicino agli aeroporti e alle piste dove gli aerei atterrano e decollano"
+    },
+    {
+      "id": 92098,
+      "answer": "V",
+      "evidence": "Segnale: Aeromobili | dove gli aerei possono volare bassi sopra la strada"
+    },
+    {
+      "id": 92099,
+      "answer": "F",
+      "evidence": "Segnale: Aeromobili | Il segnale Aeromobili non indica una località di volo a vela"
+    },
+    {
+      "id": 92100,
+      "answer": "F",
+      "evidence": "Segnale: Aeromobili | Il segnale Aeromobili non indica una località di volo a vela, una zona per i veicoli dell'aeronautica militare"
+    },
+    {
+      "id": 92101,
+      "answer": "F",
+      "evidence": "Segnale: Aeromobili | Il segnale Aeromobili non indica una località di volo a vela, una zona per i veicoli dell'aeronautica militare, un bivio"
+    },
+    {
+      "id": 92102,
+      "answer": "F",
+      "evidence": "Segnale: Aeromobili | e non vieta l'accesso agli aeroporti"
+    },
+    {
+      "id": 92103,
+      "answer": "F",
+      "evidence": "Segnale: Aeromobili | non indica una località di volo a vela, una zona per i veicoli dell'aeronautica militare, un bivio o una corsia per entrare in aeroporto"
+    },
+    {
+      "id": 92104,
+      "answer": "V",
+      "evidence": "Segnale: Forte vento laterale | Il segnale Forte vento laterale presegnala un tratto dove possono esserci forti raffiche di vento di lato"
+    },
+    {
+      "id": 92105,
+      "answer": "V",
+      "evidence": "Segnale: Forte vento laterale | come viadotti esposti, uscite da gallerie, fine di tratti in trincea o situazioni simili"
+    },
+    {
+      "id": 92106,
+      "answer": "V",
+      "evidence": "Segnale: Forte vento laterale | come viadotti esposti, uscite da gallerie, fine di tratti in trincea o situazioni simili"
+    },
+    {
+      "id": 92107,
+      "answer": "V",
+      "evidence": "Segnale: Forte vento laterale | Il segnale Forte vento laterale presegnala un tratto dove possono esserci forti raffiche di vento di lato | Le raffiche arrivano all'improvviso"
+    },
+    {
+      "id": 92108,
+      "answer": "V",
+      "evidence": "Segnale: Forte vento laterale | Rischiano di più i veicoli telonati o furgonati"
+    },
+    {
+      "id": 92109,
+      "answer": "V",
+      "evidence": "Procedi con prudenza e tieni il volante saldo, con una presa più sicura."
+    },
+    {
+      "id": 92110,
+      "answer": "F",
+      "evidence": "Questo segnale non riguarda aerei, aeroporti o campi d'aviazione"
+    },
+    {
+      "id": 92111,
+      "answer": "F",
+      "evidence": "Questo segnale non riguarda aerei, aeroporti o campi d'aviazione"
+    },
+    {
+      "id": 92112,
+      "answer": "F",
+      "evidence": "Questo segnale non riguarda aerei, aeroporti o campi d'aviazione"
+    },
+    {
+      "id": 92113,
+      "answer": "F",
+      "evidence": "non dice da quale direzione soffia il vento."
+    },
+    {
+      "id": 92114,
+      "answer": "F",
+      "evidence": "Questo segnale non riguarda aerei, aeroporti o campi d'aviazione, parchi giochi"
+    },
+    {
+      "id": 92115,
+      "answer": "F",
+      "evidence": "Questo segnale non riguarda aerei, aeroporti o campi d'aviazione, parchi giochi, capannoni industriali"
+    },
+    {
+      "id": 92116,
+      "answer": "V",
+      "evidence": "Rischiano di più i veicoli telonati o furgonati, chi traina un rimorchio o un caravan e i veicoli a due ruote."
+    },
+    {
+      "id": 92117,
+      "answer": "V",
+      "evidence": "Rischiano di più i veicoli telonati o furgonati, chi traina un rimorchio o un caravan e i veicoli a due ruote."
+    },
+    {
+      "id": 92118,
+      "answer": "V",
+      "evidence": "Rischiano di più i veicoli telonati o furgonati, chi traina un rimorchio o un caravan e i veicoli a due ruote."
+    },
+    {
+      "id": 92119,
+      "answer": "V",
+      "evidence": "Procedi con prudenza e tieni il volante saldo, con una presa più sicura."
+    },
+    {
+      "id": 92120,
+      "answer": "V",
+      "evidence": "Con un veicolo telonato rallenta e, se serve, fermati."
+    },
+    {
+      "id": 92121,
+      "answer": "V",
+      "evidence": "Aspettati che anche i veicoli che arrivano dal senso opposto sbandino."
+    },
+    {
+      "id": 92122,
+      "answer": "V",
+      "evidence": "più è grande la superficie laterale, più il pericolo cresce."
+    },
+    {
+      "id": 92123,
+      "answer": "F",
+      "evidence": "Il pericolo è all'uscita dalle gallerie, non all'entrata."
+    },
+    {
+      "id": 92124,
+      "answer": "F",
+      "evidence": "Un rimorchio non dà più tenuta di strada col vento"
+    },
+    {
+      "id": 92125,
+      "answer": "F",
+      "evidence": "e nemmeno essere scarichi o leggeri"
+    },
+    {
+      "id": 92126,
+      "answer": "F",
+      "evidence": "I carichi voluminosi sul tetto non riducono il pericolo, lo aumentano"
+    },
+    {
+      "id": 92127,
+      "answer": "F",
+      "evidence": "Se sorpassi, non ridurre la distanza laterale dal veicolo che superi"
+    },
+    {
+      "id": 92128,
+      "answer": "F",
+      "evidence": "Questo segnale non riguarda aerei, aeroporti o campi d'aviazione, parchi giochi, capannoni industriali, l'ingresso in galleria o il ghiaccio sulla strada"
+    },
+    {
+      "id": 92129,
+      "answer": "F",
+      "evidence": "Questo segnale non riguarda aerei, aeroporti o campi d'aviazione, parchi giochi, capannoni industriali, l'ingresso in galleria o il ghiaccio sulla strada"
+    },
+    {
+      "id": 92130,
+      "answer": "V",
+      "evidence": "Il segnale Pericolo di incendio richiama l'attenzione sul pericolo che bruci la zona boschiva attraversata o vicina alla strada"
+    },
+    {
+      "id": 92131,
+      "answer": "V",
+      "evidence": "oppure vicino a luoghi ad alto rischio di incendio"
+    },
+    {
+      "id": 92132,
+      "answer": "V",
+      "evidence": "che prende fuoco facilmente, per esempio un bosco"
+    },
+    {
+      "id": 92133,
+      "answer": "V",
+      "evidence": "stai entrando in una zona, anche ai lati della strada, che prende fuoco facilmente"
+    },
+    {
+      "id": 92134,
+      "answer": "V",
+      "evidence": "Il segnale è accompagnato dal pannello integrativo che indica l'estesa, cioè la lunghezza della zona a rischio"
+    },
+    {
+      "id": 92135,
+      "answer": "V",
+      "evidence": "Basta una sigaretta accesa gettata dal finestrino, tua o di un passeggero, per far partire un incendio: è vietato"
+    },
+    {
+      "id": 92136,
+      "answer": "F",
+      "evidence": "Incendio, non esplosioni: niente cave di pietra né zone a rischio di esplosione"
+    },
+    {
+      "id": 92137,
+      "answer": "F",
+      "evidence": "Incendio, non esplosioni: niente cave di pietra né zone a rischio di esplosione"
+    },
+    {
+      "id": 92138,
+      "answer": "F",
+      "evidence": "Non vieta il transito ai veicoli con esplosivi"
+    },
+    {
+      "id": 92139,
+      "answer": "F",
+      "evidence": "Non vieta il transito ai veicoli con esplosivi, liquidi o prodotti infiammabili"
+    },
+    {
+      "id": 92140,
+      "answer": "F",
+      "evidence": "Non vieta il transito ai veicoli con esplosivi, liquidi o prodotti infiammabili"
+    },
+    {
+      "id": 92141,
+      "answer": "F",
+      "evidence": "non riguarda il vento laterale"
+    },
+    {
+      "id": 92148,
+      "answer": "V",
+      "evidence": "Il segnale Altri pericoli presegnala un pericolo diverso da quelli che hanno un segnale specifico."
+    },
+    {
+      "id": 92149,
+      "answer": "V",
+      "evidence": "Il punto esclamativo dice: c'è un pericolo vicino, usa prudenza."
+    },
+    {
+      "id": 92150,
+      "answer": "V",
+      "evidence": "Immagine: Altri pericoli (A) con il pannello blu con i fiocchi di neve (B): possibile formazione di ghiaccio"
+    },
+    {
+      "id": 92151,
+      "answer": "V",
+      "evidence": "Da solo, senza pannello, indica un pericolo generico in caso di emergenza."
+    },
+    {
+      "id": 92152,
+      "answer": "V",
+      "evidence": "Immagine: Altri pericoli (A) con il pannello con le locomotive (B): binari di manovra degli stabilimenti industriali, non un passaggio a livello senza barriere"
+    },
+    {
+      "id": 92153,
+      "answer": "V",
+      "evidence": "Immagine: Altri pericoli (A) con il pannello fiocco di neve e mezzo con la lama (B): possibili sgombraneve al lavoro sulla strada"
+    },
+    {
+      "id": 92154,
+      "answer": "F",
+      "evidence": "Il punto esclamativo non indica una strada in cattivo stato o con pavimentazione irregolare"
+    },
+    {
+      "id": 92155,
+      "answer": "F",
+      "evidence": "Il punto esclamativo non indica una strada in cattivo stato o con pavimentazione irregolare, una salita ripida, né l'obbligo di proseguire diritto"
+    },
+    {
+      "id": 92156,
+      "answer": "F",
+      "evidence": "Il punto esclamativo non indica una strada in cattivo stato o con pavimentazione irregolare, una salita ripida"
+    },
+    {
+      "id": 92157,
+      "answer": "F",
+      "evidence": "Immagine: Altri pericoli (A) con il pannello con le locomotive (B): binari di manovra degli stabilimenti industriali, non un passaggio a livello senza barriere"
+    },
+    {
+      "id": 92158,
+      "answer": "F",
+      "evidence": "Immagine: Altri pericoli (A) con il pannello del mezzo cingolato con la pala (B): non indica veicoli militari in manovra"
+    }
+  ],
+  "support": [
+    {
+      "index": 0,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 4,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 9,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 17,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 18,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 23,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 24,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

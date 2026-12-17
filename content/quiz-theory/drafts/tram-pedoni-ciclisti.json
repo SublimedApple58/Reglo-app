@@ -1,0 +1,232 @@
+{
+  "topicSlug": "tram-pedoni-ciclisti",
+  "chapterNumber": 2,
+  "title": "Tram, pedoni e ciclisti che attraversano",
+  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
+  "inputs": "Regolamento artt. 81, 84, 88; CdS artt. 40, 141, 148, 158, 191 (snapshot Normattiva); D.Lgs. 59/2011 all. II punti 2.1.1 e 2.1.4; le domande ministeriali dei codici 02022–02027 per la condotta di guida senza norma (binari, aderenza, punti della patente). Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.4",
+      "quote": "categorie di utenti particolarmente esposte quali bambini, pedoni, ciclisti e persone con mobilità ridotta"
+    },
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.4",
+      "quote": "rischi legati alla manovra e alla guida di diversi tipi di veicolo e relativo campo visivo del conducente"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "rule",
+      "text": "I segnali di pericolo hanno la forma di un triangolo equilatero con un vertice verso l'alto.",
+      "source": {
+        "source": "reg-art-84",
+        "ref": "Reg. art. 84 c. 1",
+        "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto."
+      }
+    },
+    {
+      "type": "text",
+      "text": "Attraversamento tranviario, pedonale e ciclabile sono di questo tipo: segnali di pericolo."
+    },
+    {
+      "type": "rule",
+      "text": "Di norma i segnali di pericolo si mettono 150 metri prima del punto in cui inizia il pericolo.",
+      "source": {
+        "source": "reg-art-81",
+        "ref": "Reg. art. 81 c. 7",
+        "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato."
+      }
+    },
+    {
+      "type": "text",
+      "text": "Quindi questi segnali stanno prima dell'attraversamento, non nel punto esatto in cui si attraversa. Sulle strade extraurbane stanno, di norma, 150 metri prima. Non sono segnali di prescrizione: da soli non vietano il transito a nessuno."
+    },
+    {
+      "type": "heading",
+      "text": "Attraversamento tranviario"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/014.gif",
+      "name": "Attraversamento tranviario"
+    },
+    {
+      "type": "rule",
+      "text": "Il segnale attraversamento tranviario presegnala, fuori e dentro i centri abitati, una linea tranviaria non regolata da semaforo che interseca, interferisce o riduce la parte di carreggiata destinata ai veicoli.",
+      "source": {
+        "source": "reg-art-88",
+        "ref": "Reg. art. 88 c. 1",
+        "quote": "Il segnale ATTRAVERSAMENTO TRANVIARIO (fig. II.12) deve essere usato per presegnalare, fuori e dentro i centri abitati, una linea tranviaria, non regolata da semaforo, intersecante, interferente o riducente la parte di carreggiata destinata ai veicoli."
+      }
+    },
+    {
+      "type": "text",
+      "text": "In pratica: poco più avanti si può incrociare un tram, o i binari tolgono spazio ai veicoli. Si modera la velocità e si fa più attenzione, per non intralciare la marcia del tram. Il disegno è un tram, non un filobus o un treno: il segnale non riguarda filobus, passaggi a livello o corsie per i soli mezzi pubblici."
+    },
+    {
+      "type": "rule",
+      "text": "Negli attraversamenti di linee tramviarie bisogna dare la precedenza ai veicoli che circolano su rotaie, salvo diversa segnalazione.",
+      "source": {
+        "source": "cds-art-145",
+        "ref": "CdS art. 145 c. 3",
+        "quote": "Negli attraversamenti di linee ferroviarie e tramviarie i conducenti hanno l'obbligo di dare la precedenza ai veicoli circolanti su rotaie, salvo diversa segnalazione."
+      }
+    },
+    {
+      "type": "rule",
+      "text": "Il tram che non circola in sede riservata si sorpassa a destra, se a destra del binario c'è lo spazio; sulla carreggiata a senso unico si può sorpassare su tutti e due i lati.",
+      "source": {
+        "source": "cds-art-148",
+        "ref": "CdS art. 148 c. 8",
+        "quote": "Il sorpasso dei tram, qualora gli stessi non circolino in sede stradale riservata, deve effettuarsi a destra quando la larghezza della carreggiata a destra del binario lo consenta; se si tratta di carreggiata a senso unico di circolazione il sorpasso si può effettuare su ambo i lati."
+      }
+    },
+    {
+      "type": "rule",
+      "text": "Se il tram è fermo in mezzo alla carreggiata per far salire e scendere i viaggiatori e non c'è un salvagente, il sorpasso a destra è vietato.",
+      "source": {
+        "source": "cds-art-148",
+        "ref": "CdS art. 148 c. 9",
+        "quote": "Qualora il tram o il filobus siano fermi in mezzo alla carreggiata per la salita e la discesa dei viaggiatori e non esista un salvagente, il sorpasso a destra è vietato."
+      }
+    },
+    {
+      "type": "text",
+      "text": "Quindi il segnale non vieta il sorpasso dei tram, e il divieto non riguarda solo i motocicli. Il tram in marcia si può sorpassare a destra se c'è spazio. Il tram fermo al centro della strada per i passeggeri si sorpassa a destra solo se c'è il salvagente, cioè l'isola dove aspettano e scendono i passeggeri."
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Si può circolare sui binari, purché non si intralci la marcia del tram.",
+        "Frenare sui binari è delicato: le ruote possono avere meno aderenza.",
+        "Il tram ha bisogno di più spazio per fermarsi di un'automobile: non tagliargli la strada.",
+        "Attenzione ai pedoni alla fermata del tram: possono attraversare per salire o dopo essere scesi."
+      ]
+    },
+    {
+      "type": "quizTrap",
+      "text": "Non c'è un dispositivo a due luci rosse alternate con questo segnale (quello è dei passaggi a livello). Non è vero che il sorpasso del tram è ammesso «solo a sinistra» o «solo a destra», né che sia vietato passare sopra i binari."
+    },
+    {
+      "type": "heading",
+      "text": "Attraversamento pedonale"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/015.gif",
+      "name": "Attraversamento pedonale"
+    },
+    {
+      "type": "rule",
+      "text": "Il segnale attraversamento pedonale presegnala un passaggio di pedoni segnato sulla carreggiata, nelle strade extraurbane e in quelle urbane con limite di velocità superiore a quello dell'art. 142 c. 1.",
+      "source": {
+        "source": "reg-art-88",
+        "ref": "Reg. art. 88 c. 2",
+        "quote": "Il segnale ATTRAVERSAMENTO PEDONALE (fig. II.13) deve essere usato per presegnalare un passaggio di pedoni, contraddistinto dagli appositi segni sulla carreggiata, nelle strade extraurbane ed in quelle urbane con limite di velocità superiore a quello stabilito dall'articolo 142, comma 1, del codice."
+      }
+    },
+    {
+      "type": "rule",
+      "text": "Nelle altre strade dei centri abitati i segnali Attraversamento pedonale e Attraversamento ciclabile si possono usare solo quando le condizioni del traffico ne consigliano l'impiego per motivi di sicurezza.",
+      "source": {
+        "source": "reg-art-88",
+        "ref": "Reg. art. 88 c. 2-4",
+        "quote": "Il segnale ATTRAVERSAMENTO PEDONALE (fig. II.13) deve essere usato per presegnalare un passaggio di pedoni, contraddistinto dagli appositi segni sulla carreggiata, nelle strade extraurbane ed in quelle urbane con limite di velocità superiore a quello stabilito dall'articolo 142, comma 1, del codice. 3. Il segnale ATTRAVERSAMENTO CICLABILE (fig. II.14) deve essere usato per presegnalare un passaggio di velocipedi, contraddistinto dagli appositi segni sulla carreggiata, nelle strade extraurbane ed in quelle urbane con limite di velocità superiore a quello stabilito dall'articolo 142, comma 1, del codice. 4. Il segnale di cui ai commi 2 e 3 può essere usato nelle altre strade dei centri abitati solo quando le condizioni del traffico ne consigliano l'impiego per motivi di sicurezza."
+      }
+    },
+    {
+      "type": "text",
+      "text": "Quindi il segnale si trova anche nei centri abitati. Annuncia le strisce pedonali: non un viale pedonale, un'isola pedonale, un sovrappasso o un sottopasso, né un luogo frequentato da bambini. Non vieta il transito ai pedoni."
+    },
+    {
+      "type": "rule",
+      "text": "Dove il traffico non è regolato da agenti o semafori, i conducenti devono dare la precedenza ai pedoni che transitano sugli attraversamenti pedonali o sono nelle loro immediate prossimità, rallentando gradualmente e fermandosi.",
+      "source": {
+        "source": "cds-art-191",
+        "ref": "CdS art. 191 c. 1",
+        "quote": "Quando il traffico non è regolato da agenti o da semafori, i conducenti devono dare la precedenza, rallentando gradualmente e fermandosi, ai pedoni che transitano sugli attraversamenti pedonali o si trovano nelle loro immediate prossimità."
+      }
+    },
+    {
+      "type": "rule",
+      "text": "Il conducente deve ridurre la velocità e, se occorre, fermarsi in prossimità degli attraversamenti pedonali.",
+      "source": {
+        "source": "cds-art-141",
+        "ref": "CdS art. 141 c. 4",
+        "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi quando riesce malagevole l'incrocio con altri veicoli, in prossimità degli attraversamenti pedonali"
+      }
+    },
+    {
+      "type": "rule",
+      "text": "È vietato sorpassare un veicolo che si è fermato o ha rallentato a un attraversamento pedonale per far attraversare i pedoni.",
+      "source": {
+        "source": "cds-art-148",
+        "ref": "CdS art. 148 c. 13",
+        "quote": "È vietato il sorpasso in prossimità o in corrispondenza dei passaggi a livello senza barriere, salvo che la circolazione stradale sia regolata da semafori, nonché il sorpasso di un veicolo che si sia arrestato o abbia rallentato in corrispondenza di un attraversamento pedonale per consentire ai pedoni di attraversare la carreggiata."
+      }
+    },
+    {
+      "type": "text",
+      "text": "Sulle strisce pedonali non ci si può né fermare né sostare, neanche lasciando un po' di spazio ai pedoni. Lo stesso vale sui passaggi per ciclisti (CdS art. 158)."
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Rallenta e sii pronto a fermarti se ci sono pedoni che attraversano.",
+        "La precedenza va data ai pedoni sulle strisce da qualunque lato arrivino, adulti o bambini.",
+        "Attenzione a non tamponare chi davanti a te si ferma per dare la precedenza ai pedoni.",
+        "Chi non dà la precedenza ai pedoni che attraversano sulle strisce perde anche punti della patente."
+      ]
+    },
+    {
+      "type": "quizTrap",
+      "text": "Il clacson non si usa per far spostare i pedoni. Non sono i pedoni a dover dare la precedenza ai veicoli. Fermarsi sulle strisce non è permesso nemmeno se resta spazio per i pedoni."
+    },
+    {
+      "type": "heading",
+      "text": "Attraversamento ciclabile"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/016.gif",
+      "name": "Attraversamento ciclabile"
+    },
+    {
+      "type": "rule",
+      "text": "Il segnale attraversamento ciclabile presegnala un passaggio di velocipedi segnato sulla carreggiata, nelle strade extraurbane e in quelle urbane con limite di velocità superiore a quello dell'art. 142 c. 1.",
+      "source": {
+        "source": "reg-art-88",
+        "ref": "Reg. art. 88 c. 3",
+        "quote": "Il segnale ATTRAVERSAMENTO CICLABILE (fig. II.14) deve essere usato per presegnalare un passaggio di velocipedi, contraddistinto dagli appositi segni sulla carreggiata, nelle strade extraurbane ed in quelle urbane con limite di velocità superiore a quello stabilito dall'articolo 142, comma 1, del codice."
+      }
+    },
+    {
+      "type": "text",
+      "text": "Velocipedi sono le biciclette: il segnale avvisa che sta per arrivare un luogo da cui possono sbucare ciclisti che attraversano sulle apposite strisce. Non indica l'inizio di una pista ciclabile, una gara ciclistica o un'area per ciclomotori, e non vieta il transito ai ciclisti."
+    },
+    {
+      "type": "rule",
+      "text": "Agli attraversamenti ciclabili i conducenti devono dare la precedenza ai ciclisti, come fanno con i pedoni agli attraversamenti pedonali.",
+      "source": {
+        "source": "cds-art-40",
+        "ref": "CdS art. 40 c. 11",
+        "quote": "In corrispondenza degli attraversamenti pedonali i conducenti dei veicoli devono dare la precedenza ai pedoni che si accingono ad attraversare la strada o che hanno iniziato l'attraversamento; analogo comportamento devono tenere i conducenti dei veicoli nei confronti dei ciclisti in corrispondenza degli attraversamenti ciclabili."
+      }
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Modera la velocità per non essere un pericolo o un intralcio per i ciclisti.",
+        "Rallenta e sii pronto a fermarti per dare la precedenza ai ciclisti che attraversano, da qualunque lato arrivino.",
+        "Non sorpassare chi si è fermato per far attraversare i ciclisti."
+      ]
+    },
+    {
+      "type": "quizTrap",
+      "text": "Non sono i ciclisti a dover dare la precedenza ai veicoli, e il clacson non serve a farli passare in fretta."
+    }
+  ]
+}

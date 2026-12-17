@@ -52,3 +52,6 @@ next-env.d.ts
 /tests/e2e/.auth
 /blob-report
 /playwright/.cache
+
+content/quiz-theory/.fetch.lock
+content/quiz-theory/.fetch.last

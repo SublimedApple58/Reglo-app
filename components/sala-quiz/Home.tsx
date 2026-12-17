@@ -17,7 +17,7 @@ export type HomeActions = {
   startPractice: () => void;
   startReview: () => void;
   openExamSchede: () => void;
-  openChapter: (chapterId: string) => void;
+  openChapter: (chapterId: string, chapterNumber?: number) => void;
   continueChapter: (chapterId: string) => void;
   openLink: () => void;
   onError: (e: unknown) => void;
@@ -122,7 +122,7 @@ function TopicRows({
                 : `${t.completedSchede} di ${t.totalSchede}`
               : undefined
           }
-          onClick={() => actions.openChapter(t.id)}
+          onClick={() => actions.openChapter(t.id, t.chapterNumber)}
         />
       ))}
     </div>
@@ -335,7 +335,7 @@ function LinkedHome({
                 icon={quizChapterIconSrc(w.chapterNumber)}
                 text={w.description}
                 value={`${w.correctRate}% giuste`}
-                onClick={() => actions.openChapter(w.id)}
+                onClick={() => actions.openChapter(w.id, w.chapterNumber)}
               />
             ))}
           </div>

@@ -1,0 +1,303 @@
+{
+  "model": "openai:gpt-5.5-2026-04-23/verifier-v3",
+  "checkedAt": "2026-12-17T00:02:21.835Z",
+  "usage": {
+    "calls": 6,
+    "inputTokens": 11659,
+    "outputTokens": 4259
+  },
+  "answers": [
+    {
+      "id": 91946,
+      "answer": "V",
+      "evidence": "Il segnale strada sdrucciolevole presegnala un tratto di carreggiata che in particolari condizioni può diventare più sdrucciolevole del normale. | Le particolari condizioni (soprattutto pioggia, gelo o altre cause localizzate) si indicano con i pannelli integrativi"
+    },
+    {
+      "id": 91947,
+      "answer": "V",
+      "evidence": "Il segnale strada sdrucciolevole presegnala un tratto di carreggiata che in particolari condizioni può diventare più sdrucciolevole del normale."
+    },
+    {
+      "id": 91948,
+      "answer": "V",
+      "evidence": "Immagine: Strada sdrucciolevole (A) con il pannello della pioggia (B, la nuvola che piove): fondo particolarmente scivoloso quando piove"
+    },
+    {
+      "id": 91949,
+      "answer": "V",
+      "evidence": "Immagine: Strada sdrucciolevole (A) con il pannello dei fiocchi di neve (B): con certe condizioni del tempo è probabile trovare ghiaccio"
+    },
+    {
+      "id": 91950,
+      "answer": "V",
+      "evidence": "In pratica il segnale dice che le gomme possono fare meno presa: l'aderenza degli pneumatici diminuisce, non aumenta."
+    },
+    {
+      "id": 91951,
+      "answer": "V",
+      "evidence": "Procedi a velocità moderata. | Evita le manovre brusche: niente frenate, accelerate o sterzate improvvise, con pioggia e con ghiaccio."
+    },
+    {
+      "id": 91952,
+      "answer": "F",
+      "evidence": "Il segnale non indica una strettoia, molte curve, vento laterale o una pista di prova per pneumatici."
+    },
+    {
+      "id": 91953,
+      "answer": "F",
+      "evidence": "Il segnale non indica una strettoia, molte curve, vento laterale o una pista di prova per pneumatici."
+    },
+    {
+      "id": 91954,
+      "answer": "F",
+      "evidence": "l'aderenza degli pneumatici diminuisce, non aumenta."
+    },
+    {
+      "id": 91955,
+      "answer": "F",
+      "evidence": "Con meno aderenza lo spazio di frenatura si allunga"
+    },
+    {
+      "id": 91956,
+      "answer": "F",
+      "evidence": "Aumenta la distanza dal veicolo che ti precede, non diminuirla."
+    },
+    {
+      "id": 91957,
+      "answer": "F",
+      "evidence": "Il segnale non indica una strettoia, molte curve, vento laterale o una pista di prova per pneumatici."
+    },
+    {
+      "id": 91958,
+      "answer": "F",
+      "evidence": "Il segnale non indica una strettoia, molte curve, vento laterale o una pista di prova per pneumatici."
+    },
+    {
+      "id": 91959,
+      "answer": "V",
+      "evidence": "Procedi a velocità moderata. | Evita le manovre brusche: niente frenate, accelerate o sterzate improvvise, con pioggia e con ghiaccio."
+    },
+    {
+      "id": 91960,
+      "answer": "V",
+      "evidence": "Procedi a velocità moderata. | Evita le manovre brusche: niente frenate, accelerate o sterzate improvvise, con pioggia e con ghiaccio."
+    },
+    {
+      "id": 91961,
+      "answer": "V",
+      "evidence": "Segnale: Strada sdrucciolevole | Procedi a velocità moderata. | Evita le manovre brusche: niente frenate, accelerate o sterzate improvvise, con pioggia e con ghiaccio."
+    },
+    {
+      "id": 91962,
+      "answer": "V",
+      "evidence": "Segnale: Strada sdrucciolevole | Con meno aderenza lo spazio di frenatura si allunga e serve una distanza di sicurezza più grande dal veicolo davanti, soprattutto con pioggia o ghiaccio."
+    },
+    {
+      "id": 91963,
+      "answer": "F",
+      "evidence": "Segnale: Strada sdrucciolevole | Con meno aderenza lo spazio di frenatura si allunga e serve una distanza di sicurezza più grande dal veicolo davanti, soprattutto con pioggia o ghiaccio."
+    },
+    {
+      "id": 91964,
+      "answer": "F",
+      "evidence": "Segnale: Strada sdrucciolevole | Aumenta la distanza dal veicolo che ti precede, non diminuirla."
+    },
+    {
+      "id": 91965,
+      "answer": "F",
+      "evidence": "Segnale: Strada sdrucciolevole | Evita le manovre brusche: niente frenate, accelerate o sterzate improvvise, con pioggia e con ghiaccio."
+    },
+    {
+      "id": 91966,
+      "answer": "F",
+      "evidence": "Segnale: Strada sdrucciolevole | Non vieta il sorpasso quando piove, non obbliga a montare le catene e non vieta il transito a chi ha le ruote sporche di fango."
+    },
+    {
+      "id": 91967,
+      "answer": "F",
+      "evidence": "Segnale: Strada sdrucciolevole | Evita le manovre brusche: niente frenate, accelerate o sterzate improvvise, con pioggia e con ghiaccio."
+    },
+    {
+      "id": 91968,
+      "answer": "F",
+      "evidence": "Segnale: Strada sdrucciolevole | Non vieta il sorpasso quando piove, non obbliga a montare le catene e non vieta il transito a chi ha le ruote sporche di fango."
+    },
+    {
+      "id": 91969,
+      "answer": "F",
+      "evidence": "Segnale: Strada sdrucciolevole | Non vieta il sorpasso quando piove, non obbliga a montare le catene e non vieta il transito a chi ha le ruote sporche di fango."
+    },
+    {
+      "id": 92044,
+      "answer": "V",
+      "evidence": "Segnale: Materiale instabile sulla strada | Il segnale materiale instabile sulla strada presegnala ghiaia, pietrisco, graniglia o altro materiale minuto sulla pavimentazione: al passaggio dei veicoli può essere scagliato in aria o lontano, o può far diminuire l'aderenza."
+    },
+    {
+      "id": 92045,
+      "answer": "V",
+      "evidence": "Segnale: Materiale instabile sulla strada | Le pietre lanciate dalle ruote possono colpire chi sta vicino: fai attenzione ai pedoni, anche se sono fuori dalla carreggiata."
+    },
+    {
+      "id": 92046,
+      "answer": "V",
+      "evidence": "Segnale: Materiale instabile sulla strada | Il segnale materiale instabile sulla strada presegnala ghiaia, pietrisco, graniglia o altro materiale minuto sulla pavimentazione: al passaggio dei veicoli può essere scagliato in aria o lontano, o può far diminuire l'aderenza."
+    },
+    {
+      "id": 92047,
+      "answer": "V",
+      "evidence": "Segnale: Materiale instabile sulla strada | Modera la velocità quando incroci un altro veicolo."
+    },
+    {
+      "id": 92048,
+      "answer": "V",
+      "evidence": "Segnale: Materiale instabile sulla strada | Tieni una distanza maggiore dal veicolo che ti precede."
+    },
+    {
+      "id": 92049,
+      "answer": "V",
+      "evidence": "Segnale: Materiale instabile sulla strada | Il segnale materiale instabile sulla strada presegnala ghiaia, pietrisco, graniglia o altro materiale minuto sulla pavimentazione: al passaggio dei veicoli può essere scagliato in aria o lontano, o può far diminuire l'aderenza."
+    },
+    {
+      "id": 92050,
+      "answer": "V",
+      "evidence": "Con meno aderenza il veicolo può sbandare o slittare"
+    },
+    {
+      "id": 92051,
+      "answer": "V",
+      "evidence": "Quando ha il fondo giallo è il segnale dei cantieri stradali"
+    },
+    {
+      "id": 92052,
+      "answer": "F",
+      "evidence": "non accelerare per avere più presa, rallenta"
+    },
+    {
+      "id": 92053,
+      "answer": "F",
+      "evidence": "Il segnale non è di prescrizione"
+    },
+    {
+      "id": 92054,
+      "answer": "F",
+      "evidence": "Il pietrisco non è una frana"
+    },
+    {
+      "id": 92055,
+      "answer": "F",
+      "evidence": "non vuol dire che la strada è chiusa o non si può percorrere"
+    },
+    {
+      "id": 92056,
+      "answer": "F",
+      "evidence": "Il pietrisco non è una frana, non è la caduta di massi e non è la banchina cedevole"
+    },
+    {
+      "id": 92057,
+      "answer": "F",
+      "evidence": "non è la caduta di massi"
+    },
+    {
+      "id": 92058,
+      "answer": "F",
+      "evidence": "non obbliga a montare le catene da neve"
+    },
+    {
+      "id": 92159,
+      "answer": "V",
+      "evidence": "presegnala un tratto con banchina cedevole o non praticabile"
+    },
+    {
+      "id": 92160,
+      "answer": "V",
+      "evidence": "presegnala un tratto con banchina cedevole o non praticabile"
+    },
+    {
+      "id": 92161,
+      "answer": "V",
+      "evidence": "il pericolo di cadere in una cunetta profonda o in un fosso se si accosta"
+    },
+    {
+      "id": 92162,
+      "answer": "V",
+      "evidence": "Il segnale banchina pericolosa presegnala un tratto"
+    },
+    {
+      "id": 92163,
+      "answer": "V",
+      "evidence": "È un segnale di pericolo, non di indicazione"
+    },
+    {
+      "id": 92164,
+      "answer": "V",
+      "evidence": "conviene non avvicinarsi troppo al margine destro della strada"
+    },
+    {
+      "id": 92165,
+      "answer": "F",
+      "evidence": "Segnale: Banchina pericolosa | Non deve per forza avere sotto un limite di velocità"
+    },
+    {
+      "id": 92166,
+      "answer": "F",
+      "evidence": "Segnale: Banchina pericolosa | È un segnale di pericolo, non di indicazione."
+    },
+    {
+      "id": 92167,
+      "answer": "F",
+      "evidence": "Segnale: Banchina pericolosa | non vieta di continuare sulla strada."
+    },
+    {
+      "id": 92168,
+      "answer": "F",
+      "evidence": "Segnale: Banchina pericolosa | Non indica strada dissestata, pietrisco sulla pavimentazione, allagamento della carreggiata o sbocco su un molo."
+    },
+    {
+      "id": 92169,
+      "answer": "F",
+      "evidence": "Segnale: Banchina pericolosa | Non indica strada dissestata, pietrisco sulla pavimentazione, allagamento della carreggiata o sbocco su un molo."
+    },
+    {
+      "id": 92170,
+      "answer": "F",
+      "evidence": "Segnale: Banchina pericolosa | Non indica strada dissestata, pietrisco sulla pavimentazione, allagamento della carreggiata o sbocco su un molo."
+    },
+    {
+      "id": 92171,
+      "answer": "F",
+      "evidence": "Segnale: Banchina pericolosa | Non indica strada dissestata, pietrisco sulla pavimentazione, allagamento della carreggiata o sbocco su un molo."
+    }
+  ],
+  "support": [
+    {
+      "index": 1,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 5,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 6,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 14,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 16,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 21,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

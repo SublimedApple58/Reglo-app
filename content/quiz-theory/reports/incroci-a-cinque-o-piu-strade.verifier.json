@@ -1,0 +1,453 @@
+{
+  "model": "openai:gpt-5.5-2026-04-23/verifier-v3",
+  "checkedAt": "2026-12-17T00:05:49.228Z",
+  "usage": {
+    "calls": 8,
+    "inputTokens": 25120,
+    "outputTokens": 5778
+  },
+  "answers": [
+    {
+      "id": 95758,
+      "answer": "V",
+      "evidence": "E ha A alla sua destra: passa dopo A. B ha E alla sua destra: passa dopo E, per ultimo."
+    },
+    {
+      "id": 95759,
+      "answer": "V",
+      "evidence": "A non ha nessuno alla sua destra: passa per primo e non deve dare la precedenza ad alcun veicolo"
+    },
+    {
+      "id": 95760,
+      "answer": "V",
+      "evidence": "Quindi E ha la precedenza su B, e B deve darla a E."
+    },
+    {
+      "id": 95761,
+      "answer": "V",
+      "evidence": "E ha A alla sua destra: passa dopo A. B ha E alla sua destra: passa dopo E, per ultimo."
+    },
+    {
+      "id": 95762,
+      "answer": "V",
+      "evidence": "B ha E alla sua destra: passa dopo E, per ultimo."
+    },
+    {
+      "id": 95763,
+      "answer": "F",
+      "evidence": "B ha E alla sua destra: passa dopo E, per ultimo. Quindi E ha la precedenza su B, e B deve darla a E."
+    },
+    {
+      "id": 95764,
+      "answer": "F",
+      "evidence": "A non ha nessuno alla sua destra: passa per primo e non deve dare la precedenza ad alcun veicolo"
+    },
+    {
+      "id": 95765,
+      "answer": "F",
+      "evidence": "Quindi E ha la precedenza su B, e B deve darla a E."
+    },
+    {
+      "id": 95766,
+      "answer": "F",
+      "evidence": "A e B non passano mai insieme."
+    },
+    {
+      "id": 95767,
+      "answer": "F",
+      "evidence": "A e B non passano mai insieme."
+    },
+    {
+      "id": 95768,
+      "answer": "V",
+      "evidence": "A ha R alla sua destra: passa dopo R. C ha A alla sua destra: deve dare la precedenza ad A e passa per ultimo."
+    },
+    {
+      "id": 95769,
+      "answer": "V",
+      "evidence": "A ha R alla sua destra: passa dopo R. C ha A alla sua destra: deve dare la precedenza ad A e passa per ultimo."
+    },
+    {
+      "id": 95770,
+      "answer": "V",
+      "evidence": "R non ha nessuno alla sua destra: passa per primo e non deve dare la precedenza ad alcun veicolo."
+    },
+    {
+      "id": 95771,
+      "answer": "V",
+      "evidence": "[Immagine: Cinque strade. R (giallo) arriva da destra, A (blu) dalla strada in basso a destra, C (rosso) da quella in basso a sinistra. Ordine: R, A, C.]"
+    },
+    {
+      "id": 95772,
+      "answer": "F",
+      "evidence": "C ha A alla sua destra: deve dare la precedenza ad A e passa per ultimo."
+    },
+    {
+      "id": 95773,
+      "answer": "F",
+      "evidence": "A ha R alla sua destra: passa dopo R. C ha A alla sua destra: deve dare la precedenza ad A e passa per ultimo."
+    },
+    {
+      "id": 95774,
+      "answer": "F",
+      "evidence": "R non ha nessuno alla sua destra: passa per primo e non deve dare la precedenza ad alcun veicolo. A ha R alla sua destra: passa dopo R. C ha A alla sua destra: deve dare la precedenza ad A e passa per ultimo."
+    },
+    {
+      "id": 95775,
+      "answer": "F",
+      "evidence": "R non ha nessuno alla sua destra: passa per primo e non deve dare la precedenza ad alcun veicolo."
+    },
+    {
+      "id": 95842,
+      "answer": "V",
+      "evidence": "[Immagine: Sette strade. C (rosso) arriva dalla strada in alto a destra, A (giallo) da destra, P (blu) da quella in basso a sinistra; A e P vanno verso l'alto. Ordine: C, A, P.]"
+    },
+    {
+      "id": 95843,
+      "answer": "V",
+      "evidence": "A ha C alla sua destra: passa dopo C."
+    },
+    {
+      "id": 95844,
+      "answer": "V",
+      "evidence": "P passa dopo A, per ultimo."
+    },
+    {
+      "id": 95845,
+      "answer": "F",
+      "evidence": "[Immagine: Sette strade. C (rosso) arriva dalla strada in alto a destra, A (giallo) da destra, P (blu) da quella in basso a sinistra; A e P vanno verso l'alto. Ordine: C, A, P.]"
+    },
+    {
+      "id": 95846,
+      "answer": "F",
+      "evidence": "C non ha nessuno alla sua destra: passa per primo."
+    },
+    {
+      "id": 95847,
+      "answer": "F",
+      "evidence": "Non è vero che P passa per primo perché ha la destra libera."
+    },
+    {
+      "id": 95848,
+      "answer": "V",
+      "evidence": "[Immagine: Incrocio a più strade. C (bianco) arriva dall'alto, N (rosso) da sinistra, S (blu) dalla strada in basso a sinistra. Ordine: S, N, C.]"
+    },
+    {
+      "id": 95849,
+      "answer": "V",
+      "evidence": "C ha N alla sua destra: passa dopo N e dopo S, per ultimo."
+    },
+    {
+      "id": 95850,
+      "answer": "V",
+      "evidence": "N ha S alla sua destra: passa dopo S e prima di C."
+    },
+    {
+      "id": 95851,
+      "answer": "F",
+      "evidence": "[Immagine: Incrocio a più strade. C (bianco) arriva dall'alto, N (rosso) da sinistra, S (blu) dalla strada in basso a sinistra. Ordine: S, N, C.]"
+    },
+    {
+      "id": 95852,
+      "answer": "F",
+      "evidence": "N ha S alla sua destra: passa dopo S e prima di C."
+    },
+    {
+      "id": 95853,
+      "answer": "F",
+      "evidence": "C non passa mai per primo."
+    },
+    {
+      "id": 95856,
+      "answer": "V",
+      "evidence": "[Immagine: Sei strade. L (nero) in alto a sinistra, R (camion) in alto a destra, E (verde) a destra, C (blu) in basso a destra, A (rosso) in basso a sinistra. Ordine: C, A, L, R, E.]"
+    },
+    {
+      "id": 95857,
+      "answer": "V",
+      "evidence": "Passa per primo."
+    },
+    {
+      "id": 95858,
+      "answer": "V",
+      "evidence": "A ha C a destra: subito dopo C."
+    },
+    {
+      "id": 95859,
+      "answer": "V",
+      "evidence": "E ha R e L a destra: dà la precedenza a loro e passa per ultimo."
+    },
+    {
+      "id": 95860,
+      "answer": "V",
+      "evidence": "A ha C a destra: subito dopo C. L ha A a destra: dopo A."
+    },
+    {
+      "id": 95861,
+      "answer": "V",
+      "evidence": "L ha A a destra: dopo A. R ha L a destra: dopo L."
+    },
+    {
+      "id": 95862,
+      "answer": "V",
+      "evidence": "L ha A a destra: dopo A."
+    },
+    {
+      "id": 95863,
+      "answer": "F",
+      "evidence": "E non deve dare la precedenza ad A (A gli arriva da sinistra)."
+    },
+    {
+      "id": 95864,
+      "answer": "F",
+      "evidence": "[Immagine: Sei strade. L (nero) in alto a sinistra, R (camion) in alto a destra, E (verde) a destra, C (blu) in basso a destra, A (rosso) in basso a sinistra. Ordine: C, A, L, R, E.]"
+    },
+    {
+      "id": 95865,
+      "answer": "F",
+      "evidence": "A non aspetta E"
+    },
+    {
+      "id": 95866,
+      "answer": "F",
+      "evidence": "Nessuno può entrare e fermarsi al centro dell'incrocio"
+    },
+    {
+      "id": 95867,
+      "answer": "F",
+      "evidence": "C e R non passano insieme."
+    },
+    {
+      "id": 95868,
+      "answer": "V",
+      "evidence": "[Immagine: Cinque strade. E (rosso) dall'alto, A (giallo) da sinistra, V (blu) da destra, H (verde) dal basso a destra, C (nero) dal basso a sinistra. Ordine: A, E, V, H, C.]"
+    },
+    {
+      "id": 95869,
+      "answer": "V",
+      "evidence": "Quindi V ha la precedenza su H"
+    },
+    {
+      "id": 95870,
+      "answer": "V",
+      "evidence": "C ha H a destra: dà la precedenza a H, per ultimo."
+    },
+    {
+      "id": 95871,
+      "answer": "V",
+      "evidence": "E passa prima di H"
+    },
+    {
+      "id": 95872,
+      "answer": "V",
+      "evidence": "H ha V a destra: dopo A, E e V."
+    },
+    {
+      "id": 95873,
+      "answer": "V",
+      "evidence": "A passa per primo: chi gli arriva da destra (C e H) non gli taglia la strada."
+    },
+    {
+      "id": 95874,
+      "answer": "F",
+      "evidence": "Ordine: A, E, V, H, C."
+    },
+    {
+      "id": 95875,
+      "answer": "F",
+      "evidence": "Ordine: A, E, V, H, C."
+    },
+    {
+      "id": 95876,
+      "answer": "F",
+      "evidence": "H ha V a destra: dopo A, E e V. | V non aspetta H."
+    },
+    {
+      "id": 95877,
+      "answer": "F",
+      "evidence": "A, V e C non passano insieme."
+    },
+    {
+      "id": 95878,
+      "answer": "F",
+      "evidence": "V ha E a destra: dopo E. | H ha V a destra: dopo A, E e V."
+    },
+    {
+      "id": 96034,
+      "answer": "V",
+      "evidence": "B ha S alla sua destra: deve dare la precedenza a S."
+    },
+    {
+      "id": 96035,
+      "answer": "V",
+      "evidence": "Ordine: S, B, L, D."
+    },
+    {
+      "id": 96036,
+      "answer": "F",
+      "evidence": "D ha L alla sua destra: passa dopo L, per ultimo. | Nessuno passa insieme: D e L no"
+    },
+    {
+      "id": 96037,
+      "answer": "F",
+      "evidence": "Nessuno passa insieme: D e L no (D aspetta L), S e D no"
+    },
+    {
+      "id": 96042,
+      "answer": "V",
+      "evidence": "T ha D alla sua destra. Quindi D passa dopo B (non prima) e T passa per ultimo."
+    },
+    {
+      "id": 96043,
+      "answer": "V",
+      "evidence": "Ordine: R, B, D, T."
+    },
+    {
+      "id": 96044,
+      "answer": "F",
+      "evidence": "D passa dopo B (non prima)"
+    },
+    {
+      "id": 96084,
+      "answer": "V",
+      "evidence": "A ha R alla sua destra: passa dopo R."
+    },
+    {
+      "id": 96085,
+      "answer": "V",
+      "evidence": "R non ha nessuno alla sua destra: passa per primo e non deve dare la precedenza ad alcun veicolo."
+    },
+    {
+      "id": 96086,
+      "answer": "V",
+      "evidence": "C ha A alla sua destra: deve dare la precedenza ad A e passa per ultimo."
+    },
+    {
+      "id": 96087,
+      "answer": "V",
+      "evidence": "[Immagine: Cinque strade. R (giallo) arriva da destra, A (blu) dalla strada in basso a destra, C (rosso) da quella in basso a sinistra. Ordine: R, A, C.]"
+    },
+    {
+      "id": 96088,
+      "answer": "F",
+      "evidence": "C ha A alla sua destra: deve dare la precedenza ad A e passa per ultimo."
+    },
+    {
+      "id": 96089,
+      "answer": "F",
+      "evidence": "R e C non passano insieme: C aspetta A, che aspetta R."
+    },
+    {
+      "id": 96090,
+      "answer": "F",
+      "evidence": "[Immagine: Cinque strade. R (giallo) arriva da destra, A (blu) dalla strada in basso a destra, C (rosso) da quella in basso a sinistra. Ordine: R, A, C.]"
+    },
+    {
+      "id": 96091,
+      "answer": "F",
+      "evidence": "R non aspetta né C né A."
+    },
+    {
+      "id": 96092,
+      "answer": "V",
+      "evidence": "[Immagine: Cinque strade. H (rosso) dall'alto svolta a destra, B (blu) da sinistra svolta a sinistra verso l'alto, D (giallo) da destra va dritto. Ordine: H, D, B.]"
+    },
+    {
+      "id": 96093,
+      "answer": "V",
+      "evidence": "B passa per ultimo e non ha la precedenza su D; D non aspetta B."
+    },
+    {
+      "id": 96094,
+      "answer": "V",
+      "evidence": "H svolta a destra e non taglia la strada a nessuno: non deve dare la precedenza ad alcun veicolo, passa per primo."
+    },
+    {
+      "id": 96095,
+      "answer": "V",
+      "evidence": "D va nella stessa strada in cui entra H, che gli sta a destra: D dà la precedenza a H."
+    },
+    {
+      "id": 96096,
+      "answer": "F",
+      "evidence": "B passa per ultimo e non ha la precedenza su D; D non aspetta B."
+    },
+    {
+      "id": 96097,
+      "answer": "F",
+      "evidence": "[Immagine: Cinque strade. H (rosso) dall'alto svolta a destra, B (blu) da sinistra svolta a sinistra verso l'alto, D (giallo) da destra va dritto. Ordine: H, D, B.]"
+    },
+    {
+      "id": 96098,
+      "answer": "F",
+      "evidence": "B passa per ultimo e non ha la precedenza su D; D non aspetta B."
+    },
+    {
+      "id": 96099,
+      "answer": "F",
+      "evidence": "H e B non passano insieme."
+    },
+    {
+      "id": 96123,
+      "answer": "V",
+      "evidence": "E non ha nessuno alla sua destra: non deve dare la precedenza ad alcun veicolo, passa per primo."
+    },
+    {
+      "id": 96124,
+      "answer": "V",
+      "evidence": "C ha E alla sua destra: dà la precedenza a E."
+    },
+    {
+      "id": 96125,
+      "answer": "V",
+      "evidence": "L ha C alla sua destra: deve attendere il transito di E e di C, passa per ultimo."
+    },
+    {
+      "id": 96126,
+      "answer": "V",
+      "evidence": "[Immagine: Cinque strade. E (rosso) arriva dall'alto, C (giallo) da destra, L (blu) dalla strada in basso a destra. Ordine: E, C, L.]"
+    },
+    {
+      "id": 96127,
+      "answer": "F",
+      "evidence": "C non aspetta L, che gli sta a sinistra."
+    },
+    {
+      "id": 96128,
+      "answer": "F",
+      "evidence": "E non ha nessuno alla sua destra: non deve dare la precedenza ad alcun veicolo, passa per primo."
+    },
+    {
+      "id": 96129,
+      "answer": "F",
+      "evidence": "[Immagine: Cinque strade. E (rosso) arriva dall'alto, C (giallo) da destra, L (blu) dalla strada in basso a destra. Ordine: E, C, L.]"
+    },
+    {
+      "id": 96130,
+      "answer": "F",
+      "evidence": "C ed E non passano insieme."
+    }
+  ],
+  "support": [
+    {
+      "index": 1,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 3,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 4,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "gate": "gate-v1",
+  "topicSlug": "incroci-con-il-tram",
+  "checkedAt": "2026-12-17T01:06:04.275Z",
+  "blocksHash": "e11c8c4705e0234b5f43227e2afee5fd67d6097045c1b264f15c6ff113f0a0a9",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 47,
+    "total": 47,
+    "misses": []
+  },
+  "quotes": {
+    "found": 5,
+    "total": 5,
+    "items": [
+      {
+        "index": 1,
+        "source": "cds-art-145",
+        "ref": "CdS art. 145 c. 1",
+        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true
+      },
+      {
+        "index": 2,
+        "source": "cds-art-145",
+        "ref": "CdS art. 145 c. 3",
+        "quote": "Negli attraversamenti di linee ferroviarie e tramviarie i conducenti hanno l'obbligo di dare la precedenza ai veicoli circolanti su rotaie, salvo diversa segnalazione.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true
+      },
+      {
+        "index": 4,
+        "source": "cds-art-145",
+        "ref": "CdS art. 145 c. 2",
+        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true
+      },
+      {
+        "index": 5,
+        "source": "cds-art-154",
+        "ref": "CdS art. 154 c. 3 lett. b",
+        "quote": "per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true
+      },
+      {
+        "index": 6,
+        "source": "cds-art-145",
+        "ref": "CdS art. 145 c. 7",
+        "quote": "È vietato impegnare una intersezione o un attraversamento di linee ... tramviarie quando il conducente non ha la possibilità di proseguire e sgombrare in breve tempo l'area di manovra in modo da consentire il transito dei veicoli provenienti da altre direzioni.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 5,
+    "total": 5,
+    "notSupported": []
+  },
+  "structure": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 21467,
+    "outputTokens": 3096,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1372
+  }
+}

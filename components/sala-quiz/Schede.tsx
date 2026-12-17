@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { salaApi, type SchedaSummary, type SchedeResponse } from "./api";
+import { salaApi, type SchedaSummary, type SchedeResponse, type TheoryChapter } from "./api";
 import { LoadingDots } from "@/components/ui/loading-dots";
-import { Bone, Button, ChapterIcon, IconBack, IconButton, cascade, cx } from "./ui";
+import { TopicGrid } from "./Theory";
+import { Bone, Button, ChapterIcon, IconBack, IconButton, Segmented, cascade, cx } from "./ui";
 import s from "./sala.module.css";
 
 function statusLine(x: SchedaSummary, linked: boolean) {
@@ -20,9 +21,18 @@ function statusLine(x: SchedaSummary, linked: boolean) {
   }
 }
 
-/** Le schede d'esame o quelle di un argomento, a griglia. */
+export type ChapterTab = "study" | "practice";
+
+/**
+ * Le schede d'esame o un argomento. L'argomento con le lezioni di teoria
+ * (REG-978) ha «Studia» (i temi) e «Esercitati» (le schede, come prima).
+ */
 export function Schede({
   chapterId,
+  chapterNumber,
+  tab,
+  onTab,
+  onOpenTopic,
   linked,
   busyKey,
   onBack,
@@ -31,6 +41,11 @@ export function Schede({
   onError,
 }: {
   chapterId: string | null;
+  /** Numero dell'argomento: serve per le lezioni. */
+  chapterNumber?: number | null;
+  tab?: ChapterTab;
+  onTab?: (tab: ChapterTab) => void;
+  onOpenTopic?: (chapterNumber: number, slug: string) => void;
   linked: boolean;
   busyKey: string | null;
   onBack: () => void;
@@ -39,11 +54,24 @@ export function Schede({
   onError: (e: unknown) => void;
 }) {
   const [data, setData] = useState<SchedeResponse | null>(null);
+  const [theory, setTheory] = useState<TheoryChapter | null | "none">(chapterNumber ? null : "none");
   useEffect(() => {
     setData(null);
     (chapterId ? salaApi.chapterSchede(chapterId) : salaApi.examSchede()).then(setData).catch(onError);
+    if (chapterId && chapterNumber) {
+      setTheory(null);
+      // Senza lezioni (o se non rispondono) l'argomento resta com'era: solo le schede.
+      salaApi
+        .theoryChapter(chapterNumber)
+        .then((t) => setTheory(t.topics.length > 0 ? t : "none"))
+        .catch(() => setTheory("none"));
+    } else setTheory("none");
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chapterId]);
+  }, [chapterId, chapterNumber]);
+
+  const hasTheory = theory !== null && theory !== "none";
+  const theoryLoading = theory === null;
+  const current: ChapterTab = hasTheory ? (tab ?? "study") : "practice";
 
   const title = chapterId ? (data?.chapter?.description ?? "") : "Simulazioni d'esame";
   const sum = data?.summary;
@@ -57,7 +85,12 @@ export function Schede({
         ? `${sum!.totalSchede} schede, nessuna ancora fatta.`
         : `${sum!.passedCount} superate su ${sum!.totalSchede}${sum!.failedCount ? `, ${sum!.failedCount} da rifare` : ""}.`;
 
-  const chapterNumber = data?.chapter?.chapterNumber;
+  const number = data?.chapter?.chapterNumber ?? chapterNumber ?? undefined;
+  const studySub =
+    hasTheory && theory
+      ? `${theory.topics.length === 1 ? "1 tema" : `${theory.topics.length} temi`} da studiare, ognuno con il suo quiz.`
+      : "";
+  const ready = Boolean(data) && !theoryLoading;
 
   // Titolo e comandi restano fermi; se le schede non stanno nell'altezza,
   // scorre solo la griglia.
@@ -71,17 +104,17 @@ export function Schede({
       </div>
       <div className={s.sectionHead} style={{ marginTop: 20, alignItems: "flex-end" }}>
         <div style={{ minWidth: 0 }}>
-          {data ? (
+          {ready ? (
             <>
               <h1
                 className={cx(s.largeTitle, s.enter)}
                 style={{ ...cascade(0), display: "flex", alignItems: "center", gap: 16 }}
               >
-                {chapterNumber ? <ChapterIcon n={chapterNumber} size={48} /> : null}
+                {number ? <ChapterIcon n={number} size={48} /> : null}
                 <span style={{ minWidth: 0 }}>{title}</span>
               </h1>
               <p className={cx(s.callout, s.enter)} style={{ ...cascade(0), marginTop: 8 }}>
-                {sub}
+                {current === "study" ? studySub : sub}
               </p>
             </>
           ) : (
@@ -91,21 +124,46 @@ export function Schede({
             </>
           )}
         </div>
-        {chapterId && data && onPracticeChapter ? (
+        {chapterId && ready && current === "practice" && onPracticeChapter ? (
           <Button
             variant="secondary"
+            className={s.fade}
             busy={busyKey === `chapter:${chapterId}`}
-            onClick={() => onPracticeChapter(chapterId, title, chapterNumber)}
+            onClick={() => onPracticeChapter(chapterId, title, number)}
           >
             Domande a caso
           </Button>
         ) : null}
       </div>
+      {hasTheory ? (
+        <div className={s.fade} style={{ marginTop: 24 }}>
+          <Segmented
+            label="Studia o esercitati"
+            value={current}
+            onChange={(v) => onTab?.(v)}
+            options={[
+              { value: "study", label: "Studia", testId: "sala-tab-study" },
+              { value: "practice", label: "Esercitati", testId: "sala-tab-practice" },
+            ]}
+          />
+        </div>
+      ) : theoryLoading && chapterId ? (
+        <Bone w={320} h={56} r={28} style={{ marginTop: 24 }} />
+      ) : null}
     </div>
 
-    <main className={s.screen} style={{ paddingTop: 4, paddingBottom: 48 }}>
+    {current === "study" && hasTheory ? (
+      <main key="study" className={cx(s.screen, s.fade)} style={{ paddingTop: 4, paddingBottom: 48 }}>
+        <TopicGrid
+          topics={theory.topics}
+          onOpen={(slug) => onOpenTopic?.(theory.chapter.chapterNumber, slug)}
+        />
+      </main>
+    ) : (
+
+    <main key="practice" className={s.screen} style={{ paddingTop: 4, paddingBottom: 48 }}>
       <div className={s.schedeGrid} style={{ marginTop: 0 }}>
-        {!data
+        {!ready || !data
           ? Array.from({ length: 12 }).map((_, i) => <Bone key={i} h={128} r={20} />)
           : data.schede.map((x, i) => {
               const st = statusLine(x, linked);
@@ -128,6 +186,7 @@ export function Schede({
             })}
       </div>
     </main>
+    )}
     </>
   );
 }

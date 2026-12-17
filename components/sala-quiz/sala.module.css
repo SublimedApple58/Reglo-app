@@ -1341,3 +1341,424 @@
   padding: 8px 0;
   font-size: 16px;
 }
+
+/* ── Lezioni di teoria (REG-978) ─────────────────────────────────────────────
+   Una lezione si legge: tipografia, niente riquadri colorati. La regola porta
+   la sua fonte sotto, in piccolo; i segnali stanno in galleria; il quiz del
+   tema è l'unica card, a destra. */
+
+/* Selettore trascinabile (come ClaySegmented dell'app): il cursore segue il
+   dito e al rilascio si ferma sull'opzione più vicina. */
+.segTrack {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--fill);
+  touch-action: none;
+  user-select: none;
+  min-width: 320px;
+}
+.segThumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: var(--sh-thumb);
+}
+.segOpt {
+  position: relative;
+  z-index: 1;
+  height: 48px;
+  padding: 0 28px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.2px;
+  color: var(--ink2);
+  cursor: pointer;
+  transition: color 200ms var(--ease);
+}
+.segOpt[aria-selected="true"] {
+  color: var(--ink);
+}
+.segOpt:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+  border-radius: 999px;
+}
+
+/* Elenco dei temi di un argomento */
+.topicGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px 24px;
+}
+.topicCard {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: var(--sh-card);
+  padding: 12px 20px 12px 12px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 112px;
+  border: 0;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 160ms var(--ease);
+}
+.topicCard:active {
+  transform: scale(0.98);
+}
+.topicCard:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.topicThumb {
+  width: 88px;
+  height: 88px;
+  flex: none;
+  border-radius: 14px;
+  background: #f7f7f7;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.topicThumb img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.topicTitle {
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 25px;
+  letter-spacing: -0.3px;
+}
+.topicSub {
+  font-size: 15px;
+  color: var(--ink2);
+  margin-top: 4px;
+}
+
+/* Pagina del tema */
+.lessonIcon {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  object-fit: contain;
+}
+/* Telefono: il quiz del tema in una barra fissa in basso, sempre a portata. */
+.lessonBar {
+  display: none;
+}
+.lessonBarText {
+  margin-right: auto;
+  min-width: 0;
+}
+.lessonBarText b {
+  display: block;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.2px;
+}
+.lessonBarText span {
+  display: block;
+  font-size: 14px;
+  color: var(--ink2);
+  margin-top: 2px;
+}
+.lessonCols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 64px;
+  align-items: start;
+}
+.lessonAside {
+  position: sticky;
+  top: 0;
+}
+.asideCard {
+  padding: 28px;
+}
+.article {
+  max-width: 720px;
+  font-size: 19px;
+  line-height: 30px;
+  color: var(--ink);
+}
+.article > * + * {
+  margin-top: 18px;
+}
+.article h2 {
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.4px;
+  margin: 44px 0 0;
+}
+.article h2:first-child {
+  margin-top: 0;
+}
+.article p {
+  margin: 0;
+}
+.article ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.article li {
+  position: relative;
+  padding-left: 22px;
+}
+.article li + li {
+  margin-top: 8px;
+}
+.article li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 13px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.rule {
+  font-weight: 500;
+}
+/* La fonte sta attaccata alla sua regola; sotto, almeno l'aria che c'è fra
+   due paragrafi. */
+.ruleBlock {
+  padding-bottom: 14px;
+}
+.ruleSrc {
+  display: inline-flex;
+  margin-top: 2px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--ink2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.ruleSrc:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+.trapLead {
+  font-weight: 600;
+}
+.signs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 20px;
+}
+.sign figure,
+.figure {
+  margin: 0;
+}
+.signImg {
+  aspect-ratio: 1;
+  border-radius: 18px;
+  background: #f7f7f7;
+  display: grid;
+  place-items: center;
+}
+.signImg img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.signName {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.figure img {
+  display: block;
+  max-width: min(100%, 420px);
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.figure figcaption {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--ink2);
+}
+.topicNav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.topicNavBtn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  padding: 12px 0;
+  cursor: pointer;
+  transition: opacity 160ms var(--ease);
+}
+.topicNavBtn:active {
+  opacity: 0.55;
+}
+.topicNavBtn span {
+  font-size: 15px;
+  color: var(--ink2);
+}
+.topicNavBtn b {
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.3px;
+}
+.topicNavNext {
+  text-align: right;
+  align-items: flex-end;
+}
+
+/* Fonti */
+.source + .source {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.sourceTitle {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+}
+.sourceQuote {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink2);
+  transition: color 200ms var(--ease);
+}
+.sourceQuote b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.sourceQuoteOn {
+  color: var(--ink);
+}
+
+/* Foglio grande per «Ripassa il tema» (la lezione sopra il quiz) */
+.sheetWide {
+  width: 920px;
+}
+
+/* «Ripassa il tema» nella correzione */
+.hintHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+@media (max-width: 1100px) {
+  .lessonCols {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 40px;
+  }
+}
+@media (max-width: 860px) {
+  .topicGrid,
+  .lessonCols,
+  .topicNav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lessonIcon {
+    width: 30px;
+    height: 30px;
+  }
+  /* Titoli lunghi vanno comunque a capo: l'icona sta sulla prima riga. */
+  .lessonTitle {
+    gap: 10px !important;
+    align-items: flex-start !important;
+  }
+  .lessonTitle .lessonIcon {
+    margin-top: 3px;
+  }
+  .lessonBar {
+    display: flex;
+  }
+  .asideQuiz {
+    display: none;
+  }
+  .lessonAside {
+    position: static;
+  }
+  .segTrack {
+    min-width: 0;
+    width: 100%;
+  }
+  .article {
+    font-size: 18px;
+    line-height: 28px;
+  }
+  .signs {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+}
+
+/* Anteprima di una lezione fuori dalla sala quiz (Impostazioni › Lezioni di
+   teoria, REG-978): stessi token della sala, senza la sua impaginazione. */
+.lessonPreview {
+  --ink: #222222;
+  --ink2: #6a6a6a;
+  --ink3: #929292;
+  --fill: #f2f2f2;
+  --line: #ebebeb;
+  --line-strong: #dddddd;
+  --bg: #ffffff;
+  --sh-thumb: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), "Figtree", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.2px;
+}
+.lessonPreview .article {
+  font-size: 17px;
+  line-height: 27px;
+}
+.lessonPreview .article h2 {
+  font-size: 21px;
+  line-height: 27px;
+}
+.lessonPreview .signs {
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}

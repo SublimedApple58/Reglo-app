@@ -1,0 +1,71 @@
+{
+  "gate": "gate-v1",
+  "topicSlug": "rallentare-e-fermarsi",
+  "checkedAt": "2026-12-17T01:02:53.426Z",
+  "blocksHash": "4dba7be52b83b2d6c1dfef2443777e4e0a9d3f30f62260f00a6e601d518b4cbf",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 30,
+    "total": 30,
+    "misses": []
+  },
+  "quotes": {
+    "found": 4,
+    "total": 4,
+    "items": [
+      {
+        "index": 2,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 4",
+        "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi quando riesce malagevole l'incrocio con altri veicoli, in prossimità degli attraversamenti pedonali e, in ogni caso, quando i pedoni che si trovino sul percorso tardino a scansarsi o diano segni di incertezza e quando, al suo avvicinarsi, gli animali che si trovino sulla strada diano segni di spavento.",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true
+      },
+      {
+        "index": 6,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 6",
+        "quote": "Il conducente non deve circolare a velocità talmente ridotta da costituire intralcio o pericolo per il normale flusso della circolazione.",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.4",
+        "quote": "categorie di utenti particolarmente esposte quali bambini, pedoni, ciclisti e persone con mobilità ridotta",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.2",
+        "quote": "importanza di un atteggiamento vigile e di un corretto comportamento nei confronti degli altri utenti della strada",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 2,
+    "total": 2,
+    "notSupported": []
+  },
+  "structure": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 8190,
+    "outputTokens": 1786,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0748
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "model": "openai:gpt-5.5-2026-04-23/verifier-v3",
+  "checkedAt": "2026-12-17T00:05:20.245Z",
+  "usage": {
+    "calls": 6,
+    "inputTokens": 12583,
+    "outputTokens": 3368
+  },
+  "answers": [
+    {
+      "id": 95727,
+      "answer": "V",
+      "evidence": "B ha la destra libera: non deve dare la precedenza agli altri due e passa per primo."
+    },
+    {
+      "id": 95728,
+      "answer": "V",
+      "evidence": "H trova B alla sua destra e lo aspetta: passa per secondo."
+    },
+    {
+      "id": 95729,
+      "answer": "V",
+      "evidence": "C trova H alla sua destra: deve dare la precedenza ad H e disimpegna l'incrocio per ultimo."
+    },
+    {
+      "id": 95730,
+      "answer": "V",
+      "evidence": "B ha la destra libera: non deve dare la precedenza agli altri due e passa per primo."
+    },
+    {
+      "id": 95731,
+      "answer": "V",
+      "evidence": "C trova H alla sua destra: deve dare la precedenza ad H e disimpegna l'incrocio per ultimo."
+    },
+    {
+      "id": 95732,
+      "answer": "F",
+      "evidence": "Ordine: B, H, C. | H trova B alla sua destra e lo aspetta: passa per secondo."
+    },
+    {
+      "id": 95733,
+      "answer": "F",
+      "evidence": "B e C non passano insieme, perché C aspetta H."
+    },
+    {
+      "id": 95734,
+      "answer": "F",
+      "evidence": "Ordine: B, H, C. | H trova B alla sua destra e lo aspetta: passa per secondo."
+    },
+    {
+      "id": 95735,
+      "answer": "F",
+      "evidence": "H non ha la precedenza su C perché è un autobus: C aspetta H solo perché H arriva dalla sua destra."
+    },
+    {
+      "id": 95736,
+      "answer": "F",
+      "evidence": "Ordine: B, H, C. | C trova H alla sua destra: deve dare la precedenza ad H e disimpegna l'incrocio per ultimo."
+    },
+    {
+      "id": 95936,
+      "answer": "V",
+      "evidence": "N trova E alla sua destra e lo aspetta."
+    },
+    {
+      "id": 95937,
+      "answer": "V",
+      "evidence": "E deve dare la precedenza a L, che viene dalla sua destra."
+    },
+    {
+      "id": 95938,
+      "answer": "V",
+      "evidence": "Il filobus R trova N alla sua destra e aspetta E ed N: passa per ultimo."
+    },
+    {
+      "id": 95939,
+      "answer": "V",
+      "evidence": "Ordine: L, E, N, R."
+    },
+    {
+      "id": 95940,
+      "answer": "F",
+      "evidence": "Il filobus R trova N alla sua destra e aspetta E ed N: passa per ultimo. Non ha la precedenza sugli altri veicoli."
+    },
+    {
+      "id": 95941,
+      "answer": "F",
+      "evidence": "E non deve dare la precedenza al filobus, che arriva di fronte e svolta a sinistra"
+    },
+    {
+      "id": 95942,
+      "answer": "F",
+      "evidence": "Ordine: L, E, N, R. | Il filobus R trova N alla sua destra e aspetta E ed N: passa per ultimo."
+    },
+    {
+      "id": 95943,
+      "answer": "F",
+      "evidence": "E non deve dare la precedenza al filobus, che arriva di fronte e svolta a sinistra; non lo deve dare neanche all'autocarro, che viene dalla sua sinistra."
+    },
+    {
+      "id": 95944,
+      "answer": "F",
+      "evidence": "non lo deve dare neanche all'autocarro, che viene dalla sua sinistra."
+    },
+    {
+      "id": 95945,
+      "answer": "F",
+      "evidence": "Ordine: L, E, N, R."
+    },
+    {
+      "id": 96026,
+      "answer": "V",
+      "evidence": "E deve dare la precedenza a L, che viene dalla sua destra."
+    },
+    {
+      "id": 96027,
+      "answer": "V",
+      "evidence": "E deve dare la precedenza a L, che viene dalla sua destra."
+    },
+    {
+      "id": 96028,
+      "answer": "V",
+      "evidence": "E non deve dare la precedenza al filobus, che arriva di fronte e svolta a sinistra"
+    },
+    {
+      "id": 96029,
+      "answer": "V",
+      "evidence": "Quindi E passa dopo L e prima dell'autocarro N."
+    },
+    {
+      "id": 96030,
+      "answer": "F",
+      "evidence": "Il filobus R trova N alla sua destra e aspetta E ed N: passa per ultimo."
+    },
+    {
+      "id": 96031,
+      "answer": "F",
+      "evidence": "non lo deve dare neanche all'autocarro, che viene dalla sua sinistra."
+    },
+    {
+      "id": 96032,
+      "answer": "F",
+      "evidence": "E deve dare la precedenza a L, che viene dalla sua destra."
+    },
+    {
+      "id": 96033,
+      "answer": "F",
+      "evidence": "L svolta a destra stretto, non taglia la strada a nessuno e passa per primo."
+    },
+    {
+      "id": 95946,
+      "answer": "V",
+      "evidence": "L'autobus F trova A alla sua destra: F deve attendere A."
+    },
+    {
+      "id": 95947,
+      "answer": "V",
+      "evidence": "L deve attendere A ed F e transita per ultimo."
+    },
+    {
+      "id": 95948,
+      "answer": "V",
+      "evidence": "A deve attendere H, che viene dalla sua destra."
+    },
+    {
+      "id": 95949,
+      "answer": "V",
+      "evidence": "L deve attendere A ed F e transita per ultimo."
+    },
+    {
+      "id": 95950,
+      "answer": "V",
+      "evidence": "H svolta a destra stretto e transita per primo, senza aspettare F o L."
+    },
+    {
+      "id": 95951,
+      "answer": "V",
+      "evidence": "Ordine: H, A, F, L."
+    },
+    {
+      "id": 95952,
+      "answer": "F",
+      "evidence": "Ordine: H, A, F, L."
+    },
+    {
+      "id": 95953,
+      "answer": "F",
+      "evidence": "H svolta a destra stretto e transita per primo, senza aspettare F o L."
+    },
+    {
+      "id": 95954,
+      "answer": "F",
+      "evidence": "H svolta a destra stretto e transita per primo, senza aspettare F o L."
+    },
+    {
+      "id": 95955,
+      "answer": "F",
+      "evidence": "H svolta a destra stretto e transita per primo, senza aspettare F o L."
+    },
+    {
+      "id": 95956,
+      "answer": "F",
+      "evidence": "L'autobus F trova A alla sua destra: F deve attendere A."
+    },
+    {
+      "id": 96038,
+      "answer": "V",
+      "evidence": "Il filobus F trova D alla sua destra: lo aspetta e passa per ultimo, quindi D transita prima di F."
+    },
+    {
+      "id": 96039,
+      "answer": "V",
+      "evidence": "Ordine: R, D, F."
+    },
+    {
+      "id": 96040,
+      "answer": "F",
+      "evidence": "Il filobus non passa per primo: la linea aerea non gli dà la precedenza."
+    },
+    {
+      "id": 96041,
+      "answer": "F",
+      "evidence": "Ordine: R, D, F."
+    },
+    {
+      "id": 96056,
+      "answer": "V",
+      "evidence": "R ha la destra libera e passa per primo."
+    },
+    {
+      "id": 96057,
+      "answer": "V",
+      "evidence": "Ordine: R, D, A."
+    },
+    {
+      "id": 96058,
+      "answer": "F",
+      "evidence": "Ordine: R, D, A. R ha la destra libera e passa per primo. D trova R alla sua destra e lo aspetta."
+    },
+    {
+      "id": 96059,
+      "answer": "F",
+      "evidence": "Ordine: R, D, A."
+    },
+    {
+      "id": 96060,
+      "answer": "F",
+      "evidence": "A e R vanno diritto in sensi opposti, ma non passano insieme, perché tra loro c'è D."
+    },
+    {
+      "id": 96115,
+      "answer": "V",
+      "evidence": "Ordine: A, C, L. A svolta a destra stretto, non taglia la strada a nessuno e passa per primo"
+    },
+    {
+      "id": 96116,
+      "answer": "V",
+      "evidence": "C trova A alla sua destra: deve dare la precedenza ad A."
+    },
+    {
+      "id": 96117,
+      "answer": "V",
+      "evidence": "L aspetta C e passa per ultimo."
+    },
+    {
+      "id": 96118,
+      "answer": "V",
+      "evidence": "Ordine: A, C, L."
+    },
+    {
+      "id": 96119,
+      "answer": "F",
+      "evidence": "A svolta a destra stretto, non taglia la strada a nessuno e passa per primo, senza aspettare L e C."
+    },
+    {
+      "id": 96120,
+      "answer": "F",
+      "evidence": "Ordine: A, C, L."
+    },
+    {
+      "id": 96121,
+      "answer": "F",
+      "evidence": "Ordine: A, C, L."
+    },
+    {
+      "id": 96122,
+      "answer": "F",
+      "evidence": "C non deve attendere L."
+    }
+  ],
+  "support": [
+    {
+      "index": 2,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 4,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 6,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

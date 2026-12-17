@@ -120,10 +120,12 @@ Le **immagini** delle `QuizQuestion` (GIF ministeriali su R2) vengono mostrate q
 |------|---------|
 | `prisma/schema.prisma` | **1 sola tabella** `AulaLesson` (puntatori). Nessuna tabella per il quiz live (Redis) né per le slide (R2) |
 | `lib/services.ts` | `aulaEnabled` in `ServiceLimits` |
-| `lib/aula/slides.ts` | Tipi `SlideBlock` + schema Zod del pacchetto `.rppt` |
+| `lib/aula/slides.ts` | Tipi `SlideBlock` + schema Zod del pacchetto `.rppt` (max 400 slide; `text.note` = riga piccola sotto il testo, la fonte delle regole) |
+| `lib/aula/theory-slides.ts` | REG-978: conversione pura lezioni di teoria → slide (`theoryToSlides`) |
 | `lib/aula/package-store.ts` | Read/write del pacchetto slide su R2 (load/save/fork/copy assets) |
 | `lib/aula/live-state.ts` | Stato del quiz live su Redis (sessione, partecipanti, risposte, TTL) |
-| `lib/actions/aula.actions.ts` | Server actions (lezioni, editor pacchetto, fork, quiz live) |
+| `lib/actions/aula.actions.ts` | Server actions (lezioni, editor pacchetto, fork, quiz live, `listAulaTheoryChapters` + `createAulaLessonFromTheory`) |
+| `lib/autoscuole/quiz-theory-service.ts` | `theoryChaptersForAula`, `theoryForAula`: temi nella versione che vede l'autoscuola |
 | `lib/actions/autoscuole-settings.actions.ts` | toggle `aulaEnabled` (o backoffice) |
 | `lib/autoscuole/cache.ts` | segmento cache `AULA` |
 | `app/api/aula/live/[code]/join/route.ts` | POST — join partecipante (nome) |
@@ -140,9 +142,18 @@ Le **immagini** delle `QuizQuestion` (GIF ministeriali su R2) vengono mostrate q
 | `app/[locale]/aula/live/[code]/page.tsx` | Console docente full-screen (slide + controllo quiz + QR) |
 | `app/[locale]/aula-live/[code]/page.tsx` | Join studente (pubblica via `publicRoutes`, no auth) |
 | `middleware.ts` + `lib/constants.ts` | `/aula-live/[^/]+` in `publicRoutes` (no auth, sì i18n) |
+| `components/pages/Aula/AulaTheoryDialog.tsx` | REG-978: «Dalla teoria» → argomento → temi → «Crea presentazione» |
 | `components/pages/Aula/*` | Editor slide, console proiettore, player studente, presentazione full-screen (`AulaSlideShow.tsx`) |
 | `components/Layout/AppSidebar.tsx` | Link "Aula" in sidebar |
 | `components/pages/Backoffice/BackofficeCompaniesPage.tsx` | Toggle `aulaEnabled` per company |
+
+## Presentazione da una lezione di teoria (REG-978, dicembre 2026)
+
+Nella lista lezioni, «Dalla teoria» apre un dialog: si sceglie l'argomento (solo quelli con lezioni di teoria), poi i temi (tutti spuntati). «Crea presentazione» fa una lezione nuova dell'autoscuola (`chapterId` = l'argomento, titolo = argomento o il tema se è uno solo) e apre l'editor. Le slide sono una **copia**: cambiarle non tocca la lezione di teoria e le lezioni riscritte dopo non cambiano la presentazione. Si usa la versione che vede l'autoscuola (la sua copia da Impostazioni › Lezioni di teoria, altrimenti l'originale Reglo).
+
+Conversione (`lib/aula/theory-slides.ts`): copertina «Argomento N · X temi»; per ogni tema una slide titolo «Tema i di N»; ogni `heading` apre una slide; testi e regole stanno insieme fino a 3 e 480 caratteri (poi la slide continua con lo stesso titolo); `rule` = testo con la fonte in `note` («art. 142 c. 1 · Codice della strada»); segnali affiancati fino a 3 per slide (senza didascalia se uguale al titolo); `quizTrap` = «Attenzione nei quiz» (2 per slide); elenco subito sotto un titolo = nella sua slide, altrimenti «In breve»; `quizRef` a sé. Argomento 11 intero ≈ 65 slide, 14 ≈ 139, 2 ≈ 203.
+
+La presentazione full-screen (`AulaSlideShow`) è in un portal su `<body>`: dentro l'editor scrollato la lista slide passava sopra l'overlay.
 
 ## Server Actions / API
 

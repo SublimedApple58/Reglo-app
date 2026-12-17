@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   ChevronLeft,
   ChevronRight,
@@ -175,6 +176,17 @@ export function AulaSlideShow({
     };
   }, []);
 
+  // Mentre si presenta la pagina sotto non scorre e non sporge oltre il viewport
+  // (la lista slide dell'editor è lunga): l'overlay resta l'unica cosa visibile.
+  useEffect(() => {
+    const html = document.documentElement;
+    const prev = html.style.overflow;
+    html.style.overflow = "hidden";
+    return () => {
+      html.style.overflow = prev;
+    };
+  }, []);
+
   const toggleFullscreen = () => {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     else containerRef.current?.requestFullscreen?.().catch(() => {});
@@ -182,7 +194,9 @@ export function AulaSlideShow({
 
   const slide = slides[index];
 
-  return (
+  // Portal su <body>: dentro l'editor un antenato con contesto di impilamento
+  // (lista slide sticky) passava sopra l'overlay quando la pagina era scrollata.
+  return createPortal(
     <div
       ref={containerRef}
       className="fixed inset-0 z-50 flex flex-col bg-neutral-950 text-white"
@@ -272,18 +286,20 @@ export function AulaSlideShow({
           >
             {isFullscreen ? <Minimize2 /> : <Maximize2 />}
           </Button>
-          {/* Azione primaria su fondo dark: bianco pieno (il Button default
-              navy sparirebbe sul nero del proiettore). */}
+          {/* Azione primaria su fondo dark: bianco pieno e piatto (niente
+              ombra né sfumatura clay del Button default). */}
           <Button
+            variant="ghost"
             size="sm"
-            className="bg-white text-neutral-950 hover:bg-white/90"
+            className="border border-white bg-white text-neutral-950 shadow-none hover:bg-white/90 hover:text-neutral-950"
             onClick={onClose}
           >
             Esci
           </Button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -359,10 +375,21 @@ function SlideBlockView({
     return <h2 className="text-5xl font-bold leading-tight">{block.text}</h2>;
   }
   if (block.type === "text") {
+    if (!block.note) {
+      return (
+        <p className="whitespace-pre-wrap text-3xl leading-relaxed text-white/90">
+          {block.text}
+        </p>
+      );
+    }
+    // Regola di una lezione di teoria (REG-978): la fonte sta sotto, piccola.
     return (
-      <p className="whitespace-pre-wrap text-3xl leading-relaxed text-white/90">
-        {block.text}
-      </p>
+      <div className="space-y-3">
+        <p className="whitespace-pre-wrap text-3xl leading-relaxed text-white/90">
+          {block.text}
+        </p>
+        <p className="text-lg text-white/50">{block.note}</p>
+      </div>
     );
   }
   if (block.type === "bullets") {

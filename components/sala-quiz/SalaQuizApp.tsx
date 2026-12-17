@@ -15,7 +15,8 @@ import { LinkSheet } from "./LinkSheet";
 import { Pairing } from "./Pairing";
 import { Quiz } from "./Quiz";
 import { Result } from "./Result";
-import { Schede } from "./Schede";
+import { Schede, type ChapterTab } from "./Schede";
+import { TopicView } from "./Theory";
 import { Bone, Button, Sheet, cx } from "./ui";
 import s from "./sala.module.css";
 
@@ -25,14 +26,24 @@ import s from "./sala.module.css";
  * home. Vedi docs/features/sala-quiz.md.
  */
 
-export type QuizKind = "EXAM" | "PRACTICE" | "REVIEW" | "SCHEDA" | "SCHEDA_ESAME" | "CHAPTER";
+export type QuizKind = "EXAM" | "PRACTICE" | "REVIEW" | "SCHEDA" | "SCHEDA_ESAME" | "CHAPTER" | "TOPIC";
 
 export type View =
   | { name: "home" }
   | { name: "examSchede" }
-  | { name: "chapter"; chapterId: string }
-  | { name: "quiz"; kind: QuizKind; started: StartedQuiz; title: string; icon?: string | null; from: View }
-  | { name: "result"; sessionId: string; kind: QuizKind; title: string; from: View }
+  | { name: "chapter"; chapterId: string; chapterNumber?: number | null; tab?: ChapterTab }
+  // REG-978: un tema di teoria
+  | { name: "topic"; chapterNumber: number; slug: string; from: View }
+  | {
+      name: "quiz";
+      kind: QuizKind;
+      started: StartedQuiz;
+      title: string;
+      icon?: string | null;
+      from: View;
+      topicId?: string;
+    }
+  | { name: "result"; sessionId: string; kind: QuizKind; title: string; from: View; topicId?: string }
   | { name: "bye"; firstName: string; reason: "logout" | "idle" };
 
 type Boot =
@@ -118,11 +129,27 @@ export function SalaQuizApp() {
   );
 
   const openQuiz = useCallback(
-    (kind: QuizKind, started: StartedQuiz, title: string, from: View, chapterNumber?: number | null) => {
+    (
+      kind: QuizKind,
+      started: StartedQuiz,
+      title: string,
+      from: View,
+      chapterNumber?: number | null,
+      topicId?: string,
+    ) => {
       const icon = chapterNumber ? quizChapterIconSrc(chapterNumber) : null;
-      setView({ name: "quiz", kind, started, title, icon, from });
+      setView({ name: "quiz", kind, started, title, icon, from, topicId });
     },
     [],
+  );
+
+  /** Quiz di un tema di teoria (REG-978): si torna al tema. */
+  const startTopicQuiz = useCallback(
+    (topicId: string, title: string, from: View, chapterNumber: number) =>
+      void run(`topic:${topicId}`, async () =>
+        openQuiz("TOPIC", await salaApi.startTopic(topicId), title, from, chapterNumber, topicId),
+      ),
+    [run, openQuiz],
   );
 
   const logout = useCallback(
@@ -184,7 +211,7 @@ export function SalaQuizApp() {
     onError,
     openLink: () => setLinkOpen(true),
     openExamSchede: () => setView({ name: "examSchede" }),
-    openChapter: (chapterId) => setView({ name: "chapter", chapterId }),
+    openChapter: (chapterId, chapterNumber) => setView({ name: "chapter", chapterId, chapterNumber }),
     startExam: () =>
       void run("exam", async () =>
         openQuiz("EXAM", await salaApi.start("EXAM"), "Simulazione d'esame", { name: "home" }),
@@ -226,6 +253,16 @@ export function SalaQuizApp() {
         return { label: "Nuova esercitazione", run: actions.startPractice };
       case "REVIEW":
         return { label: "Ripassa ancora", run: actions.startReview };
+      case "TOPIC": {
+        const from = v.from;
+        return {
+          label: "Rifai il quiz del tema",
+          run: () =>
+            v.topicId && from.name === "topic"
+              ? startTopicQuiz(v.topicId, v.title, from, from.chapterNumber)
+              : setView(from),
+        };
+      }
       default:
         return { label: "Le altre schede", run: () => setView(v.from) };
     }
@@ -296,6 +333,12 @@ export function SalaQuizApp() {
         <Schede
           key={view.name === "chapter" ? view.chapterId : "exam"}
           chapterId={view.name === "chapter" ? view.chapterId : null}
+          chapterNumber={view.name === "chapter" ? view.chapterNumber : null}
+          tab={view.name === "chapter" ? view.tab : undefined}
+          onTab={(tab) => view.name === "chapter" && setView({ ...view, tab })}
+          onOpenTopic={(chapterNumber, slug) =>
+            setView({ name: "topic", chapterNumber, slug, from: view.name === "chapter" ? { ...view } : view })
+          }
           linked={Boolean(student)}
           busyKey={busyKey}
           onBack={goHome}
@@ -324,6 +367,20 @@ export function SalaQuizApp() {
         />
       ) : null}
 
+      {view.name === "topic" ? (
+        <TopicView
+          key={`${view.chapterNumber}/${view.slug}`}
+          chapterNumber={view.chapterNumber}
+          slug={view.slug}
+          linked={Boolean(student)}
+          busyKey={busyKey}
+          onBack={() => setView(view.from)}
+          onOpenTopic={(slug) => setView({ ...view, slug })}
+          onStartQuiz={(topicId, title) => startTopicQuiz(topicId, title, view, view.chapterNumber)}
+          onError={onError}
+        />
+      ) : null}
+
       {view.name === "quiz" ? (
         <Quiz
           key={view.started.sessionId}
@@ -334,7 +391,14 @@ export function SalaQuizApp() {
           onError={onError}
           onExit={() => setView(view.from)}
           onDone={(sessionId) =>
-            setView({ name: "result", sessionId, kind: view.kind, title: view.title, from: view.from })
+            setView({
+              name: "result",
+              sessionId,
+              kind: view.kind,
+              title: view.title,
+              from: view.from,
+              topicId: view.topicId,
+            })
           }
         />
       ) : null}
@@ -346,6 +410,7 @@ export function SalaQuizApp() {
           kind={view.kind}
           linked={Boolean(student)}
           againLabel={againFor(view).label}
+          backLabel={view.kind === "TOPIC" && view.from.name === "topic" ? "Torna al tema" : undefined}
           onAgain={againFor(view).run}
           onBack={() => setView(view.from.name === "home" ? { name: "home" } : view.from)}
           onLink={() => setLinkOpen(true)}

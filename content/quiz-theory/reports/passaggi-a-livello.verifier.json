@@ -1,0 +1,347 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-17T00:55:07.736Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 24462,
+    "outputTokens": 4370,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1717
+  },
+  "answers": [
+    {
+      "id": 91701,
+      "answer": "V",
+      "evidence": "Segnale: Passaggio a livello con barriere | presegnala ogni attraversamento ferroviario munito di barriere o semibarriere"
+    },
+    {
+      "id": 91702,
+      "answer": "V",
+      "evidence": "con le semibarriere, le due luci rosse lampeggianti"
+    },
+    {
+      "id": 91703,
+      "answer": "V",
+      "evidence": "Vale qualunque sia il numero dei binari"
+    },
+    {
+      "id": 91704,
+      "answer": "V",
+      "evidence": "presegnala ogni attraversamento ferroviario munito di barriere o semibarriere"
+    },
+    {
+      "id": 91705,
+      "answer": "V",
+      "evidence": "In entrambi i casi può suonare un dispositivo acustico che avverte della chiusura"
+    },
+    {
+      "id": 91706,
+      "answer": "V",
+      "evidence": "di norma, 150 metri prima del passaggio a livello, cioè dei binari"
+    },
+    {
+      "id": 91707,
+      "answer": "V",
+      "evidence": "Modera la velocità per essere pronto a fermarti se le barriere sono chiuse"
+    },
+    {
+      "id": 91708,
+      "answer": "V",
+      "evidence": "con le barriere, la luce rossa fissa"
+    },
+    {
+      "id": 91709,
+      "answer": "V",
+      "evidence": "Sono segnali di pericolo: triangolo equilatero con un vertice verso l'alto"
+    },
+    {
+      "id": 91710,
+      "answer": "F",
+      "evidence": "Non riguardano le linee tranviarie"
+    },
+    {
+      "id": 91711,
+      "answer": "F",
+      "evidence": "Non indica una strada senza uscita, una deviazione"
+    },
+    {
+      "id": 91712,
+      "answer": "F",
+      "evidence": "Se le luci rosse sono spente il segnale non ti obbliga a fermarti"
+    },
+    {
+      "id": 91713,
+      "answer": "F",
+      "evidence": "Non indica una strada senza uscita, una deviazione"
+    },
+    {
+      "id": 91714,
+      "answer": "F",
+      "evidence": "Con le semibarriere chiuse non si passa tra una barra e l'altra, nemmeno se non vedi treni"
+    },
+    {
+      "id": 91715,
+      "answer": "F",
+      "evidence": "un'area di sosta, le recinzioni di un cantiere"
+    },
+    {
+      "id": 91716,
+      "answer": "F",
+      "evidence": "Con le barriere non si mette la croce di S. Andrea (né semplice né doppia)"
+    },
+    {
+      "id": 91717,
+      "answer": "F",
+      "evidence": "le recinzioni di un cantiere o veicoli della polizia penitenziaria"
+    },
+    {
+      "id": 91718,
+      "answer": "F",
+      "evidence": "le recinzioni di un cantiere o veicoli della polizia penitenziaria"
+    },
+    {
+      "id": 91719,
+      "answer": "V",
+      "evidence": "Modera la velocità per essere pronto a fermarti se le barriere sono chiuse"
+    },
+    {
+      "id": 91720,
+      "answer": "V",
+      "evidence": "con traffico intenso che impedisce di sgomberare, non entri sui binari"
+    },
+    {
+      "id": 91721,
+      "answer": "V",
+      "evidence": "Ti fermi se le due luci rosse lampeggiano"
+    },
+    {
+      "id": 91722,
+      "answer": "V",
+      "evidence": "se suona l'avvisatore acustico della chiusura"
+    },
+    {
+      "id": 91723,
+      "answer": "V",
+      "evidence": "Con un'avaria sui binari, il conducente deve adottare ogni iniziativa utile per evitare incidenti"
+    },
+    {
+      "id": 91724,
+      "answer": "F",
+      "evidence": "Fermata e sosta sono vietate in corrispondenza o in prossimità dei passaggi a livello"
+    },
+    {
+      "id": 91725,
+      "answer": "F",
+      "evidence": "rallenta sempre, non solo con scarsa visibilità"
+    },
+    {
+      "id": 91726,
+      "answer": "F",
+      "evidence": "I cavalletti a strisce bianche e rosse sui binari sostituiscono le barriere guaste: non si attraversa"
+    },
+    {
+      "id": 91727,
+      "answer": "F",
+      "evidence": "non è vero che si può fermarsi ma non sostare"
+    },
+    {
+      "id": 91728,
+      "answer": "V",
+      "evidence": "Segnale: Passaggio a livello senza barriere | presegnala ogni attraversamento ferroviario privo di barriere"
+    },
+    {
+      "id": 91729,
+      "answer": "V",
+      "evidence": "il segnale sta sopra il primo pannello, quello a tre barre rosse, di norma a 150 metri dai binari"
+    },
+    {
+      "id": 91730,
+      "answer": "V",
+      "evidence": "Usa la massima prudenza e rallenta in relazione alla visibilità della linea ferroviaria"
+    },
+    {
+      "id": 91731,
+      "answer": "V",
+      "evidence": "Sono segnali di pericolo: triangolo equilatero con un vertice verso l'alto"
+    },
+    {
+      "id": 91732,
+      "answer": "V",
+      "evidence": "Dopo questo segnale, prima dei binari, trovi la croce di S. Andrea"
+    },
+    {
+      "id": 91733,
+      "answer": "V",
+      "evidence": "il segnale sta sopra il primo pannello, quello a tre barre rosse"
+    },
+    {
+      "id": 91734,
+      "answer": "V",
+      "evidence": "(doppia se la linea ha più di un binario)"
+    },
+    {
+      "id": 91735,
+      "answer": "F",
+      "evidence": "non una stazione ferroviaria, non una linea tranviaria"
+    },
+    {
+      "id": 91736,
+      "answer": "F",
+      "evidence": "Il treno a vapore indica un passaggio senza barriere né semibarriere"
+    },
+    {
+      "id": 91737,
+      "answer": "F",
+      "evidence": "non sta sul secondo pannello"
+    },
+    {
+      "id": 91738,
+      "answer": "F",
+      "evidence": "Il treno a vapore indica un passaggio senza barriere né semibarriere"
+    },
+    {
+      "id": 91739,
+      "answer": "F",
+      "evidence": "non una stazione ferroviaria, non una linea tranviaria"
+    },
+    {
+      "id": 91740,
+      "answer": "F",
+      "evidence": "Non ha mai il pannello TRAM"
+    },
+    {
+      "id": 91741,
+      "answer": "F",
+      "evidence": "non un segnale di precedenza"
+    },
+    {
+      "id": 91742,
+      "answer": "V",
+      "evidence": "rallenta in relazione alla visibilità della linea ferroviaria"
+    },
+    {
+      "id": 91743,
+      "answer": "V",
+      "evidence": "Usa la massima prudenza e rallenta"
+    },
+    {
+      "id": 91744,
+      "answer": "V",
+      "evidence": "Rallenta per poterti fermare, se serve, prima dell'attraversamento"
+    },
+    {
+      "id": 91745,
+      "answer": "V",
+      "evidence": "Prima di attraversare assicurati che non arrivino treni né da destra né da sinistra"
+    },
+    {
+      "id": 91746,
+      "answer": "V",
+      "evidence": "Vicino ai binari non è consentita né la sosta né la fermata"
+    },
+    {
+      "id": 91747,
+      "answer": "F",
+      "evidence": "rallenta sempre, non solo con la nebbia"
+    },
+    {
+      "id": 91748,
+      "answer": "F",
+      "evidence": "Se le luci rosse o l'avvisatore acustico NON sono in funzione, non c'è l'obbligo di fermarsi prima dei binari"
+    },
+    {
+      "id": 91749,
+      "answer": "F",
+      "evidence": "Se i binari sono sbarrati da cavalletti a strisce bianche e rosse non si attraversa"
+    },
+    {
+      "id": 91750,
+      "answer": "F",
+      "evidence": "Non serve suonare il clacson prima di attraversare i binari"
+    },
+    {
+      "id": 91751,
+      "answer": "F",
+      "evidence": "È vietato il sorpasso in prossimità o in corrispondenza dei passaggi a livello senza barriere"
+    }
+  ],
+  "support": [
+    {
+      "index": 1,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 4,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 7,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 9,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 10,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 12,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 16,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 18,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 19,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 21,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 22,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 25,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 27,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 29,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

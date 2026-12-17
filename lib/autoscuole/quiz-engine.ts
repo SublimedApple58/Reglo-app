@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client";
 import { prisma } from "@/db/prisma";
 
 function shuffle<T>(arr: T[]): T[] {
@@ -64,41 +65,73 @@ export async function generateExamQuestions(
   return shuffle(selected);
 }
 
-export async function generateChapterQuestions(
+type QuestionStatLite = { questionId: string; timesAnswered: number; timesCorrect: number };
+
+/**
+ * Ordine di studio: prima le mai viste, poi le più sbagliate, poi le altre
+ * (a parità, a caso). Pura: la usano capitolo e tema (REG-978).
+ */
+export function prioritizeByStats(
+  questionIds: string[],
+  stats: QuestionStatLite[],
+  limit: number,
+  random: () => number = Math.random,
+): string[] {
+  const statMap = new Map(stats.map((s) => [s.questionId, s]));
+  const keyed = questionIds.map((id) => ({ id, r: random(), s: statMap.get(id) }));
+  keyed.sort((a, b) => {
+    if (!a.s && b.s) return -1;
+    if (a.s && !b.s) return 1;
+    if (a.s && b.s) {
+      const ratioA = a.s.timesCorrect / a.s.timesAnswered;
+      const ratioB = b.s.timesCorrect / b.s.timesAnswered;
+      if (ratioA !== ratioB) return ratioA - ratioB;
+    }
+    return a.r - b.r;
+  });
+  return keyed.slice(0, limit).map((k) => k.id);
+}
+
+async function studyQuestions(
   studentId: string | null,
   companyId: string,
-  chapterId: string,
+  where: Prisma.QuizQuestionWhereInput,
+  limit: number,
 ): Promise<string[]> {
-  // Get student stats for prioritization (anonimo: nessuna, tutte «mai viste»)
+  // Anonimo: nessuna statistica, tutte «mai viste».
   const stats = studentId
     ? await prisma.quizStudentQuestionStat.findMany({
         where: { studentId, companyId },
         select: { questionId: true, timesAnswered: true, timesCorrect: true },
       })
     : [];
-  const statMap = new Map(stats.map((s) => [s.questionId, s]));
-
   const questions = await prisma.quizQuestion.findMany({
-    where: { chapterId, retiredAt: null },
+    where: { ...where, retiredAt: null },
     select: { id: true },
   });
+  return prioritizeByStats(
+    questions.map((q) => q.id),
+    stats,
+    limit,
+  );
+}
 
-  // Priority: never seen > wrong > correct
-  const sorted = questions.sort((a, b) => {
-    const sa = statMap.get(a.id);
-    const sb = statMap.get(b.id);
-    // Never seen first
-    if (!sa && sb) return -1;
-    if (sa && !sb) return 1;
-    if (!sa && !sb) return Math.random() - 0.5;
-    // Wrong answers first
-    const ratioA = sa!.timesCorrect / sa!.timesAnswered;
-    const ratioB = sb!.timesCorrect / sb!.timesAnswered;
-    if (ratioA !== ratioB) return ratioA - ratioB;
-    return Math.random() - 0.5;
-  });
+export async function generateChapterQuestions(
+  studentId: string | null,
+  companyId: string,
+  chapterId: string,
+): Promise<string[]> {
+  return studyQuestions(studentId, companyId, { chapterId }, 20);
+}
 
-  return sorted.slice(0, 20).map((q) => q.id);
+/** REG-978: quiz di un tema = le domande dei suoi codici (`where` da `topicQuestionWhere`). */
+export const TOPIC_QUIZ_SIZE = 20;
+export async function generateTopicQuestions(
+  studentId: string | null,
+  companyId: string,
+  where: Prisma.QuizQuestionWhereInput,
+): Promise<string[]> {
+  return studyQuestions(studentId, companyId, where, TOPIC_QUIZ_SIZE);
 }
 
 export async function generateReviewQuestions(

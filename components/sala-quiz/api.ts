@@ -14,7 +14,17 @@ export type SalaState = {
   student?: SalaStudent | null;
 };
 
-export type QuizMode = "EXAM" | "PRACTICE" | "CHAPTER" | "REVIEW" | "SCHEDA" | "SCHEDA_ESAME";
+export type QuizMode =
+  | "EXAM"
+  | "PRACTICE"
+  | "CHAPTER"
+  | "REVIEW"
+  | "SCHEDA"
+  | "SCHEDA_ESAME"
+  | "TOPIC";
+
+/** Il tema di teoria di una domanda, per «Ripassa il tema» (REG-978). */
+export type TheoryTopicLink = { chapterNumber: number; slug: string; title: string };
 
 export type QuizQuestion = {
   id: string;
@@ -45,6 +55,7 @@ export type AnswerResult = {
   sessionStatus: "in_progress" | "completed" | "auto_failed";
   correctCount: number;
   wrongCount: number;
+  theoryTopic?: TheoryTopicLink | null;
 };
 
 export type QuizResult = {
@@ -67,7 +78,84 @@ export type QuizResult = {
     wrong: number;
     total: number;
   }>;
-  wrongAnswers: Array<QuizQuestion & { studentAnswer?: boolean }>;
+  topic?: { id: string; slug: string; title: string; chapterNumber: number } | null;
+  wrongAnswers: Array<QuizQuestion & { studentAnswer?: boolean; theoryTopic?: TheoryTopicLink | null }>;
+};
+
+// ── Lezioni di teoria (REG-978) ───────────────────────────────────────────────
+
+export type TheoryProgress = { attemptedCount: number; correctCount: number } | null;
+
+export type TheoryTopicSummary = {
+  id: string;
+  slug: string;
+  title: string;
+  order: number;
+  questionCount: number;
+  customized: boolean;
+  progress: TheoryProgress;
+  coverUrl: string | null;
+};
+
+export type TheoryChapter = {
+  chapter: { id: string; chapterNumber: number; description: string; totalQuestions: number };
+  intro: TheoryPage | null;
+  topics: TheoryTopicSummary[];
+};
+
+export type TheorySourceRef = { sourceId: string; ref: string; quote: string };
+
+export type TheoryBlock =
+  | { type: "heading"; text: string }
+  | { type: "text"; text: string }
+  | { type: "bullets"; items: string[] }
+  | { type: "image"; r2Key: string; caption?: string; imageUrl: string | null }
+  | {
+      type: "sign";
+      r2Key: string;
+      name: string;
+      figure?: { sourceId: string; ref: string };
+      imageUrl: string | null;
+    }
+  | { type: "rule"; text: string; source: TheorySourceRef }
+  | { type: "quizTrap"; text: string }
+  | {
+      type: "quizRef";
+      questionId: string;
+      question: { id: string; questionText: string; imageUrl: string | null; correctAnswer: boolean } | null;
+    };
+
+export type TheorySource = {
+  id: string;
+  title: string;
+  ref: string;
+  url: string | null;
+  vigenteAl: string | null;
+  notice: string | null;
+};
+
+export type TheoryPage = {
+  id: string;
+  slug: string;
+  title: string;
+  variant: "base" | "company";
+  baseChanged: boolean;
+  updatedAt: string | null;
+  blocks: TheoryBlock[];
+  sources: TheorySource[];
+};
+
+export type TheoryTopicResponse = {
+  chapter: { id: string; chapterNumber: number; description: string };
+  topic: TheoryPage & {
+    order: number;
+    position: number;
+    topicCount: number;
+    questionCount: number;
+    progress: TheoryProgress;
+  };
+  prev: { slug: string; title: string } | null;
+  next: { slug: string; title: string } | null;
 };
 
 export type ChapterProgress = {
@@ -193,6 +281,11 @@ export const salaApi = {
 
   start: (mode: "EXAM" | "PRACTICE" | "CHAPTER" | "REVIEW", chapterId?: string) =>
     request<StartedQuiz>("POST", "sessioni", { mode, chapterId }),
+  startTopic: (topicId: string) => request<StartedQuiz>("POST", "sessioni", { mode: "TOPIC", topicId }),
+  theoryChapter: (chapterNumber: number) =>
+    request<TheoryChapter>("GET", `teoria/${chapterNumber}`),
+  theoryTopic: (chapterNumber: number, slug: string) =>
+    request<TheoryTopicResponse>("GET", `teoria/${chapterNumber}/temi/${encodeURIComponent(slug)}`),
   startScheda: (schedaId: string) => request<StartedQuiz>("POST", `schede/${schedaId}/avvia`),
   startExamScheda: (schedaId: string) =>
     request<StartedQuiz>("POST", `schede-esame/${schedaId}/avvia`),

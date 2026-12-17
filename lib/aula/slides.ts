@@ -12,7 +12,12 @@ import { z } from "zod";
 
 export const slideBlockSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("heading"), text: z.string().max(200) }),
-  z.object({ type: z.literal("text"), text: z.string().max(4000) }),
+  z.object({
+    type: z.literal("text"),
+    text: z.string().max(4000),
+    /** Riga piccola sotto il testo (REG-978: la fonte di una regola, «art. 142 c. 1 · Codice della strada»). */
+    note: z.string().max(300).optional(),
+  }),
   z.object({
     type: z.literal("image"),
     r2Key: z.string().min(1),
@@ -36,7 +41,8 @@ export const AULA_PACKAGE_VERSION = 1 as const;
 
 export const slidePackageSchema = z.object({
   version: z.literal(AULA_PACKAGE_VERSION),
-  slides: z.array(slideSchema).max(200),
+  // 400: una presentazione da tutti i temi di un argomento (REG-978) arriva a ~250.
+  slides: z.array(slideSchema).max(400),
 });
 
 export type SlidePackage = z.infer<typeof slidePackageSchema>;

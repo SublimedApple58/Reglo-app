@@ -1,0 +1,188 @@
+{
+  "model": "openai:gpt-5.5-2026-04-23/verifier-v3",
+  "checkedAt": "2026-12-17T00:01:19.710Z",
+  "usage": {
+    "calls": 4,
+    "inputTokens": 5478,
+    "outputTokens": 2951
+  },
+  "answers": [
+    {
+      "id": 92080,
+      "answer": "V",
+      "evidence": "Il segnale Semaforo si usa per presegnalare un impianto semaforico."
+    },
+    {
+      "id": 92081,
+      "answer": "V",
+      "evidence": "È un segnale di pericolo: ha la forma di un triangolo equilatero con un vertice verso l'alto."
+    },
+    {
+      "id": 92082,
+      "answer": "V",
+      "evidence": "Il disco giallo può essere sostituito con una luce gialla lampeggiante."
+    },
+    {
+      "id": 92083,
+      "answer": "V",
+      "evidence": "Quando vedi questo segnale, modera la velocità: il semaforo potrebbe diventare giallo o rosso, e devi poterti fermare se serve."
+    },
+    {
+      "id": 92084,
+      "answer": "V",
+      "evidence": "Per questo il segnale Semaforo, se è messo prima di un cantiere stradale, ha il fondo giallo."
+    },
+    {
+      "id": 92085,
+      "answer": "V",
+      "evidence": "Segnale: Semaforo con le luci in verticale | Dischi uno sopra l'altro: più avanti trovi un semaforo con le luci in verticale."
+    },
+    {
+      "id": 92086,
+      "answer": "V",
+      "evidence": "Sulle strade extraurbane il suo impiego è obbligatorio."
+    },
+    {
+      "id": 92087,
+      "answer": "V",
+      "evidence": "Quindi sulle strade extraurbane, prima di un semaforo, il segnale c'è sempre: lì è obbligatorio."
+    },
+    {
+      "id": 92088,
+      "answer": "F",
+      "evidence": "Il disco rosso non si sostituisce con una luce rossa lampeggiante"
+    },
+    {
+      "id": 92089,
+      "answer": "F",
+      "evidence": "Non annuncia un passaggio a livello (né con semibarriere né senza barriere)"
+    },
+    {
+      "id": 92090,
+      "answer": "F",
+      "evidence": "Non annuncia un passaggio a livello (né con semibarriere né senza barriere)"
+    },
+    {
+      "id": 92091,
+      "answer": "F",
+      "evidence": "Non annuncia un passaggio a livello (né con semibarriere né senza barriere), un senso unico alternato"
+    },
+    {
+      "id": 92092,
+      "answer": "F",
+      "evidence": "Non annuncia un passaggio a livello (né con semibarriere né senza barriere), un senso unico alternato, un ponte mobile"
+    },
+    {
+      "id": 92093,
+      "answer": "F",
+      "evidence": "al centro non ci può essere una luce gialla fissa."
+    },
+    {
+      "id": 92172,
+      "answer": "V",
+      "evidence": "Segnale: Semaforo con le luci in orizzontale | Dischi in fila uno accanto all'altro: un semaforo con le luci in orizzontale."
+    },
+    {
+      "id": 92173,
+      "answer": "V",
+      "evidence": "Segnale: Semaforo con le luci in orizzontale | È un segnale di pericolo"
+    },
+    {
+      "id": 92174,
+      "answer": "V",
+      "evidence": "Il disco giallo può essere sostituito con una luce gialla lampeggiante"
+    },
+    {
+      "id": 92175,
+      "answer": "V",
+      "evidence": "Quando vedi questo segnale, modera la velocità: il semaforo potrebbe diventare giallo o rosso, e devi poterti fermare se serve"
+    },
+    {
+      "id": 92176,
+      "answer": "V",
+      "evidence": "di norma lo trovi 150 metri prima del semaforo"
+    },
+    {
+      "id": 92177,
+      "answer": "F",
+      "evidence": "Il segnale Semaforo annuncia solo un semaforo. Non annuncia un passaggio a livello (né con semibarriere né senza barriere), un senso unico alternato, un ponte mobile, l'imbarco dei traghetti, corsie reversibili, sgombraneve al lavoro, un attraversamento ciclabile o un posto di blocco della polizia"
+    },
+    {
+      "id": 92178,
+      "answer": "F",
+      "evidence": "Il segnale Semaforo annuncia solo un semaforo. Non annuncia un passaggio a livello (né con semibarriere né senza barriere), un senso unico alternato, un ponte mobile, l'imbarco dei traghetti, corsie reversibili, sgombraneve al lavoro, un attraversamento ciclabile o un posto di blocco della polizia"
+    },
+    {
+      "id": 92179,
+      "answer": "F",
+      "evidence": "Il segnale Semaforo annuncia solo un semaforo. Non annuncia un passaggio a livello (né con semibarriere né senza barriere), un senso unico alternato, un ponte mobile, l'imbarco dei traghetti, corsie reversibili, sgombraneve al lavoro, un attraversamento ciclabile o un posto di blocco della polizia"
+    },
+    {
+      "id": 92180,
+      "answer": "F",
+      "evidence": "Il disco rosso non si sostituisce con una luce rossa lampeggiante"
+    },
+    {
+      "id": 92181,
+      "answer": "F",
+      "evidence": "Il segnale Semaforo annuncia solo un semaforo. Non annuncia un passaggio a livello (né con semibarriere né senza barriere)"
+    },
+    {
+      "id": 92182,
+      "answer": "F",
+      "evidence": "Il segnale Semaforo annuncia solo un semaforo. Non annuncia un passaggio a livello (né con semibarriere né senza barriere)"
+    },
+    {
+      "id": 92183,
+      "answer": "F",
+      "evidence": "Il segnale Semaforo annuncia solo un semaforo. Non annuncia un passaggio a livello (né con semibarriere né senza barriere), un senso unico alternato, un ponte mobile, l'imbarco dei traghetti, corsie reversibili, sgombraneve al lavoro, un attraversamento ciclabile o un posto di blocco della polizia"
+    },
+    {
+      "id": 92184,
+      "answer": "F",
+      "evidence": "Il segnale Semaforo annuncia solo un semaforo. Non annuncia un passaggio a livello (né con semibarriere né senza barriere), un senso unico alternato, un ponte mobile, l'imbarco dei traghetti, corsie reversibili, sgombraneve al lavoro, un attraversamento ciclabile o un posto di blocco della polizia"
+    },
+    {
+      "id": 92185,
+      "answer": "F",
+      "evidence": "Il segnale Semaforo annuncia solo un semaforo. Non annuncia un passaggio a livello (né con semibarriere né senza barriere), un senso unico alternato, un ponte mobile, l'imbarco dei traghetti, corsie reversibili, sgombraneve al lavoro, un attraversamento ciclabile o un posto di blocco della polizia"
+    }
+  ],
+  "support": [
+    {
+      "index": 1,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 7,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 10,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 13,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 15,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 17,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

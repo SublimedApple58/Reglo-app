@@ -1,0 +1,108 @@
+{
+  "chapterNumber": 11,
+  "intro": {
+    "slug": "limiti-di-velocita",
+    "title": "Limiti di velocità",
+    "sources": [
+      "cds-art-141",
+      "cds-art-142",
+      "dlgs-59-2011-all-2"
+    ]
+  },
+  "topics": [
+    {
+      "slug": "regolare-la-velocita",
+      "title": "Regolare la velocità",
+      "codes": [
+        "11001",
+        "11002",
+        "11008",
+        "11013",
+        "11014"
+      ],
+      "sources": [
+        "cds-art-141",
+        "mit-dir-335-1993",
+        "cds-art-142",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "rallentare-e-fermarsi",
+      "title": "Rallentare e, se serve, fermarsi",
+      "codes": [
+        "11003",
+        "11007",
+        "11019",
+        "11020"
+      ],
+      "sources": [
+        "cds-art-141",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "limiti-per-strada",
+      "title": "I limiti per ogni tipo di strada",
+      "codes": [
+        "11004",
+        "11009"
+      ],
+      "sources": [
+        "cds-art-142"
+      ]
+    },
+    {
+      "slug": "rimorchi-e-veicoli-pesanti",
+      "title": "Rimorchi, caravan e veicoli pesanti",
+      "codes": [
+        "11006",
+        "11010",
+        "11011",
+        "11012",
+        "11015"
+      ],
+      "sources": [
+        "cds-art-142",
+        "cds-art-54",
+        "cds-art-56",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "neopatentati",
+      "title": "Neopatentati, consumi e curve",
+      "codes": [
+        "11005"
+      ],
+      "sources": [
+        "cds-art-117",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "velocita-agli-incroci",
+      "title": "Avere la precedenza non vuol dire correre",
+      "codes": [
+        "11016"
+      ],
+      "sources": [
+        "cds-art-145",
+        "cds-art-141",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "discese-e-passaggi-a-livello",
+      "title": "Discese in folle e passaggi a livello",
+      "codes": [
+        "11017",
+        "11018"
+      ],
+      "sources": [
+        "cds-art-147",
+        "dlgs-59-2011-all-2"
+      ]
+    }
+  ]
+}

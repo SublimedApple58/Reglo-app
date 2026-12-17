@@ -9,6 +9,7 @@ import {
   forkAulaLessonTemplate,
 } from "@/lib/actions/aula.actions";
 import { aulaErrorMessage } from "@/components/pages/Aula/aula-errors";
+import { AulaTheoryDialog } from "@/components/pages/Aula/AulaTheoryDialog";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
@@ -46,6 +47,7 @@ export function AulaLessonsPage({
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [message, setMessage] = useState<string | null>(null);
+  const [theoryOpen, setTheoryOpen] = useState(false);
 
   const templates = lessons.filter((l) => l.isTemplate);
   const mine = lessons.filter((l) => !l.isTemplate);
@@ -82,12 +84,25 @@ export function AulaLessonsPage({
       <PageHeader
         title="Reglo Aula"
         subtitle="Lezioni di teoria in aula"
+        // Telefono: due bottoni accanto al titolo lo mandano a capo, vanno sotto.
+        className="max-sm:flex-col max-sm:gap-4"
         actions={
-          <Button size="sm" disabled={pending} onClick={handleCreate}>
-            Nuova lezione
-          </Button>
+          <>
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={pending}
+              onClick={() => setTheoryOpen(true)}
+            >
+              Dalla teoria
+            </Button>
+            <Button size="sm" disabled={pending} onClick={handleCreate}>
+              Nuova lezione
+            </Button>
+          </>
         }
       />
+      <AulaTheoryDialog open={theoryOpen} onOpenChange={setTheoryOpen} />
 
       {feedback && <p className="text-sm text-destructive">{feedback}</p>}
 

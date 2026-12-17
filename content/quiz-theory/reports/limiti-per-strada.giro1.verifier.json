@@ -1,0 +1,211 @@
+{
+  "model": "claude-sonnet-5-5 (verificatore indipendente, contesto nuovo, senza strumenti)",
+  "answers": [
+    {
+      "id": 95002,
+      "answer": "V"
+    },
+    {
+      "id": 95003,
+      "answer": "V"
+    },
+    {
+      "id": 95004,
+      "answer": "V"
+    },
+    {
+      "id": 95005,
+      "answer": "V"
+    },
+    {
+      "id": 95006,
+      "answer": "V"
+    },
+    {
+      "id": 95007,
+      "answer": "V"
+    },
+    {
+      "id": 95008,
+      "answer": "V"
+    },
+    {
+      "id": 95009,
+      "answer": "V"
+    },
+    {
+      "id": 95010,
+      "answer": "V"
+    },
+    {
+      "id": 95011,
+      "answer": "V"
+    },
+    {
+      "id": 95012,
+      "answer": "V"
+    },
+    {
+      "id": 95013,
+      "answer": "V"
+    },
+    {
+      "id": 95014,
+      "answer": "V"
+    },
+    {
+      "id": 95015,
+      "answer": "V"
+    },
+    {
+      "id": 95016,
+      "answer": "F"
+    },
+    {
+      "id": 95017,
+      "answer": "F"
+    },
+    {
+      "id": 95018,
+      "answer": "F"
+    },
+    {
+      "id": 95019,
+      "answer": "F"
+    },
+    {
+      "id": 95020,
+      "answer": "F"
+    },
+    {
+      "id": 95021,
+      "answer": "F"
+    },
+    {
+      "id": 95022,
+      "answer": "F"
+    },
+    {
+      "id": 95023,
+      "answer": "F"
+    },
+    {
+      "id": 95024,
+      "answer": "F"
+    },
+    {
+      "id": 95025,
+      "answer": "F"
+    },
+    {
+      "id": 95026,
+      "answer": "F"
+    },
+    {
+      "id": 95027,
+      "answer": "F"
+    },
+    {
+      "id": 95028,
+      "answer": "F"
+    },
+    {
+      "id": 95029,
+      "answer": "V"
+    },
+    {
+      "id": 95030,
+      "answer": "V"
+    },
+    {
+      "id": 95071,
+      "answer": "V"
+    },
+    {
+      "id": 95072,
+      "answer": "V"
+    },
+    {
+      "id": 95073,
+      "answer": "V"
+    },
+    {
+      "id": 95074,
+      "answer": "V"
+    },
+    {
+      "id": 95075,
+      "answer": "V"
+    },
+    {
+      "id": 95076,
+      "answer": "V"
+    },
+    {
+      "id": 95077,
+      "answer": "V"
+    },
+    {
+      "id": 95078,
+      "answer": "V"
+    },
+    {
+      "id": 95079,
+      "answer": "V"
+    },
+    {
+      "id": 95080,
+      "answer": "F"
+    },
+    {
+      "id": 95081,
+      "answer": "F"
+    },
+    {
+      "id": 95082,
+      "answer": "F"
+    }
+  ],
+  "support": [
+    {
+      "index": 2,
+      "supported": true,
+      "note": "La citazione riporta tutti i limiti: 130, 110, 90 (extraurbane secondarie e locali) e 50 nei centri abitati."
+    },
+    {
+      "index": 4,
+      "supported": false,
+      "note": "La citazione fissa i limiti ridotti per i veicoli con massa superiore a 3,5 t e fino a 12 t. Non dice che i limiti riguardino «solo» i veicoli sopra 3,5 t, e non esclude altre categorie con limiti propri. Il «solo» non è sostenuto, e manca anche il tetto di 12 t."
+    },
+    {
+      "index": 6,
+      "supported": false,
+      "note": "La citazione consente di elevare il limite fino a 70 km/h per le strade urbane con caratteristiche adatte e segnali installati. Non dice «solo» e non limita ad altro. L'effetto è lo stesso, ma «in città» è più largo di «strade urbane» e il «solo» è un'aggiunta. È una parafrasi accettabile ma imprecisa: «strade urbane» non coincide con «in città»."
+    },
+    {
+      "index": 7,
+      "supported": false,
+      "note": "La citazione dice che gli enti proprietari o concessionari «possono» elevare il limite fino a 150 km/h sulle autostrade a tre corsie più emergenza, con apparecchiature omologate per la velocità media, previa installazione dei segnali. Mancano nella regola la facoltà dell'ente (non è automatico) e la base delle caratteristiche progettuali ed effettive del tracciato. Il «solo» è una lettura implicita, non detta dal testo."
+    },
+    {
+      "index": 9,
+      "supported": true,
+      "note": "Il limite con precipitazioni di qualsiasi natura è 110 km/h in autostrada e 90 km/h sulle extraurbane principali. Gli esempi tra parentesi (pioggia, neve, grandine) sono compatibili con «di qualsiasi natura»."
+    },
+    {
+      "index": 11,
+      "supported": true,
+      "note": "La citazione dice «ciclomotori: 45 km/h», corrispondente a un massimo di 45 km/h."
+    },
+    {
+      "index": 12,
+      "supported": true,
+      "note": "La citazione dà 40 km/h su pneumatici o sistemi equipollenti e 15 km/h in tutti gli altri casi. «Gommate» è una parafrasi fedele."
+    },
+    {
+      "index": 13,
+      "supported": true,
+      "note": "La citazione dice «quadricicli: 80 km/h fuori dei centri abitati»."
+    }
+  ]
+}

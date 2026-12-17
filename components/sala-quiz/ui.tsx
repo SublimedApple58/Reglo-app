@@ -215,12 +215,15 @@ export function Sheet({
   onBack,
   children,
   label,
+  wide,
 }: {
   open: boolean;
   onClose?: () => void;
   onBack?: () => void;
   children: ReactNode;
   label: string;
+  /** Foglio largo (la lezione sopra il quiz, REG-978). */
+  wide?: boolean;
 }) {
   const [mounted, setMounted] = useState(open);
   const [closing, setClosing] = useState(false);
@@ -254,7 +257,7 @@ export function Sheet({
       <div className={cx(s.scrim, closing && s.closing)} onClick={onClose} />
       <div className={s.sheetWrap}>
         <div
-          className={cx(s.sheet, closing && s.closing)}
+          className={cx(s.sheet, wide && s.sheetWide, closing && s.closing)}
           role="dialog"
           aria-modal="true"
           aria-label={label}
@@ -386,4 +389,101 @@ export function Bone({
   style?: CSSProperties;
 }) {
   return <div className={s.bone} style={{ width: w ?? "100%", height: h, borderRadius: r, ...style }} />;
+}
+
+// ── Selettore trascinabile ────────────────────────────────────────────────────
+
+/**
+ * Selettore a più opzioni (REG-978), come `ClaySegmented` dell'app e
+ * `DragSegmented` della web app: si tocca o si trascina il cursore, che al
+ * rilascio si ferma sull'opzione più vicina. Frecce da tastiera.
+ */
+export function Segmented<T extends string>({
+  value,
+  options,
+  onChange,
+  label,
+}: {
+  value: T;
+  options: { value: T; label: string; testId?: string }[];
+  onChange: (v: T) => void;
+  label: string;
+}) {
+  const track = useRef<HTMLDivElement>(null);
+  const [drag, setDrag] = useState<number | null>(null);
+  const start = useRef<{ x: number; moved: boolean } | null>(null);
+  const n = options.length;
+  const index = Math.max(0, options.findIndex((o) => o.value === value));
+  const pos = drag ?? index;
+
+  const fraction = (clientX: number) => {
+    const r = track.current!.getBoundingClientRect();
+    const inner = r.width - 8;
+    return Math.min(n - 1, Math.max(0, (clientX - r.left - 4) / (inner / n) - 0.5));
+  };
+
+  return (
+    <div
+      ref={track}
+      role="tablist"
+      aria-label={label}
+      className={s.segTrack}
+      onPointerDown={(e) => {
+        start.current = { x: e.clientX, moved: false };
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }}
+      onPointerMove={(e) => {
+        if (!start.current) return;
+        if (!start.current.moved && Math.abs(e.clientX - start.current.x) < 4) return;
+        start.current.moved = true;
+        setDrag(fraction(e.clientX));
+      }}
+      onPointerUp={(e) => {
+        if (!start.current) return;
+        const target = Math.round(fraction(e.clientX));
+        start.current = null;
+        setDrag(null);
+        if (options[target] && options[target].value !== value) onChange(options[target].value);
+      }}
+      onPointerCancel={() => {
+        start.current = null;
+        setDrag(null);
+      }}
+      onKeyDown={(e) => {
+        const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        const next = options[index + step];
+        if (step && next) {
+          e.preventDefault();
+          onChange(next.value);
+        }
+      }}
+    >
+      <span
+        aria-hidden
+        className={s.segThumb}
+        style={{
+          width: `calc((100% - 8px) / ${n})`,
+          transform: `translateX(${pos * 100}%)`,
+          transition: drag === null ? "transform 250ms var(--ease)" : "none",
+        }}
+      />
+      {options.map((o, i) => (
+        <button
+          key={o.value}
+          type="button"
+          role="tab"
+          data-testid={o.testId}
+          aria-selected={Math.round(pos) === i}
+          tabIndex={i === index ? 0 : -1}
+          className={s.segOpt}
+          // Il tocco passa dal trascinamento; da tastiera (Invio, Spazio) il click.
+          onClick={(e) => {
+            if (e.detail === 0 && o.value !== value) onChange(o.value);
+          }}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
 }
