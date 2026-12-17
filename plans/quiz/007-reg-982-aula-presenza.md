@@ -194,35 +194,19 @@ Anteprima `/tmp/hiro-anteprime/reg-982/vista-docente.html`. Regole fissate:
 
 ## Stato
 
-- **Fatto**: fix dello scroll del telefono in prod (c8f7d452, 17/12). Piano e
-  anteprima della vista docente: **approvata da Tiziano** (17/12, «per il resto
-  top») con l'immagine della domanda grande e protagonista (fatto
-  nell'anteprima, che resta la fonte di verità 1:1). **Fase 1 (base in tempo
-  reale)** scritta: presenza in Redis, beacon dal telefono, snapshot con
-  `participants`/`minQuestionIndex` per la console, 12 test unitari, e2e.
-- **Fase 1 su STAGING** (17/12, commit 7f99fe29, push ff su `staging`, deploy
-  reglo-6yuffeuhr READY, niente migrazioni). QA con Playwright su staging.reglo.it:
-  `reg982-aula-presenza` ✓, regressioni `reg978-aula-chiudi-quiz` ✓ e
-  `aula-live-scroll` ✓. Snapshot reale con tre telefoni (una fuori pagina) corretto.
-- **In corso**: niente. Aspetto l'ok di Tiziano per la prod della fase 1.
-- **Prossimo passo**: dopo l'ok di Tiziano alla fase 1 → prod (cherry-pick dei soli
-  commit REG-982 se staging ha lavoro altrui); poi Fase 2.1 (lista con semaforo
-  nella console «tutte insieme», 1:1 con l'anteprima) + avviso sul telefono.
-  Per la fase 2: l'anteprima approvata è `/tmp/hiro-anteprime/reg-982/vista-docente.html`
-  (immagine della domanda grande: ~620×440 a 1440 in «tutte insieme», metà sinistra in
-  «una alla volta», tutta larghezza a 390). Logo vero già in repo:
-  `/images/nav/logo-reglo-tight.png` (lo usa il telefono). Console = `components/aula-v2/LiveConsole.tsx`,
-  dati già nello snapshot (`participants`, `minQuestionIndex`). Il telefono in «tutte
-  insieme» mostra l'header fisso semitrasparente con il testo che ci passa sotto
-  (preesistente, da valutare con Tiziano).
-- **Decisioni**: niente realtime nuovo, si resta sul polling di 1,5 s con battito e
-  `sendBeacon` (affidabile, nessun servizio in più). Tutto in Redis, niente
-  migrazioni. Lista in ordine alfabetico stabile per non farla saltare. Nessun
-  setting nuovo. Lo snapshot della console non contiene id (chiave = nome).
-  L'avviso sul telefono va con la fase 2. Il telefono non fa poll a pagina
-  nascosta (così il silenzio di 6 s è affidabile anche senza beacon).
-- **File toccati**: `lib/aula/live-state.ts`, `lib/aula/live-public.ts`,
-  `lib/aula/live-presence.ts` (nuovo), `app/api/aula/live/[code]/presence/route.ts`
-  (nuovo), `components/aula-v2/LivePhone.tsx`, `tests/unit/aula/live-presence.test.ts`,
-  `tests/e2e/reg982-aula-presenza.auth.spec.ts`, `docs/features/reglo-aula.md`,
-  questo piano.
+- **Fatto**:
+  - **Fase 1 IN PROD** (17/12, ok di Tiziano). Su main sono andati solo i commit REG-982 in cherry-pick (02438853, REG-981 era già su main). Deploy prod READY, la route `POST /api/aula/live/[code]/presence` risponde su app.reglo.it (400 di validazione). Poi staging riallineato con main (merge 616b6348): REG-981 resta su staging.
+  - **Fase 2.1 su STAGING** (17/12, fcc3fc09 + 8b851565). Console «tutte insieme» 1:1 con l'anteprima (`LiveExam.tsx`): semafori a tre luci, domanda minima con figura grande e transizione nella stessa cella, barra #222, card «In classe» senza divisori. Avviso sul telefono «Se esci dalla pagina, lo schermo lo mostra.» (attesa + testata di «tutte insieme»). La parte visibile della 2.2 (domanda minima, «Hanno finito tutti») è già dentro, perché la console doveva essere identica all'anteprima.
+  - QA Playwright su staging: reg982 (esteso alle righe della console, alla minima, alla barra e all'avviso) ✓, reg978-aula-chiudi-quiz ✓, aula-live-scroll ✓. Catture e confronti in `/tmp/hiro-anteprime/reg-982/` (`confronto-tutte-insieme-1440.png`, `-390.png`, `staging/`).
+- **In corso**: niente. Aspetto l'ok di Tiziano alla 2.1 (catture).
+- **Prossimo passo**: dopo l'ok → prod della 2.1 (cherry-pick dei commit REG-982 su main se staging ha lavoro altrui). Poi 2.3: e2e della transizione (nessun doppio render a dati uguali). Poi Fase 3 («una alla volta» con la lista a destra, come nella scena 2 dell'anteprima).
+- **Decisioni**:
+  - niente realtime nuovo: polling di 1,5 s con battito e `sendBeacon`;
+  - tutto in Redis, niente migrazioni, nessun setting nuovo;
+  - lista in ordine alfabetico stabile; lo snapshot della console non contiene id (la chiave è il nome);
+  - il telefono non fa poll a pagina nascosta;
+  - in «tutte insieme» la console ha la sua testata (logo, codice, «Termina il quiz» secondario, senza conferma come prima): le altre scene restano com'erano fino alle fasi 3–4;
+  - la figura della domanda si ingrandisce fino all'80% × 72% del riquadro;
+  - se restano solo assenti, resta l'ultima minima;
+  - l'header semitrasparente del telefono in «tutte insieme» è ancora da valutare con Tiziano.
+- **File toccati**: `lib/aula/live-state.ts`, `lib/aula/live-public.ts`, `lib/aula/live-presence.ts`, `app/api/aula/live/[code]/presence/route.ts`, `components/aula-v2/LivePhone.tsx`, `components/aula-v2/LiveConsole.tsx`, `components/aula-v2/LiveExam.tsx` (nuovo), `components/aula-v2/aula.module.css`, `tests/unit/aula/live-presence.test.ts`, `tests/e2e/reg982-aula-presenza.auth.spec.ts`, `docs/features/reglo-aula.md`, questo piano.
