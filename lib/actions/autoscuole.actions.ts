@@ -11182,6 +11182,13 @@ const GROUP_LESSON_ENROLLED_STATUSES = [
   "no_show",
 ];
 
+// Enrolled seats still WITHOUT a presence outcome (attendance «pending»):
+// ENROLLED minus the outcome statuses (checked_in/completed = present,
+// no_show = absent). Used by «Segna tutti presenti» (REG-980).
+const GROUP_LESSON_NO_OUTCOME_STATUSES = GROUP_LESSON_ENROLLED_STATUSES.filter(
+  (s) => s !== "checked_in" && s !== "completed" && s !== "no_show",
+);
+
 // Presence outcome of a group-lesson seat, derived from its appointment status.
 // "present" = checked_in/completed, "absent" = no_show, "pending" = the seat is
 // still upcoming or (most often) past-but-unreviewed (pending_review).
@@ -12864,7 +12871,11 @@ export async function setGroupLessonSeatOutcome(
   }
 }
 
-/** Mark every (non-cancelled) participant of a group lesson present in one go. */
+/**
+ * Mark present, in one go, every group-lesson seat that has NO outcome yet
+ * (REG-980): a seat already «Assente» (or «Presente») is left untouched, and the
+ * action is refused before the lesson has started.
+ */
 export async function markGroupLessonAllPresent(input: { groupLessonId: string }) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
@@ -12897,17 +12908,28 @@ export async function markGroupLessonAllPresent(input: { groupLessonId: string }
       }
     }
 
+    // REG-980: le presenze si segnano solo a guida iniziata o finita.
+    if (new Date() < gl.startsAt) {
+      return {
+        success: false as const,
+        message: "La guida non è ancora iniziata: potrai segnare le presenze da quando comincia.",
+      };
+    }
+
     const presentStatus = groupLessonPresentStatus(gl.startsAt, gl.endsAt);
-    await prisma.autoscuolaAppointment.updateMany({
+    // Solo i posti ancora senza esito (attendance «pending»): mai sovrascrivere
+    // chi è già Assente (no_show) o Presente (checked_in/completed).
+    const { count } = await prisma.autoscuolaAppointment.updateMany({
       where: {
+        companyId: membership.companyId,
         groupLessonId: gl.id,
         type: "group_lesson",
-        status: { in: GROUP_LESSON_ENROLLED_STATUSES },
+        status: { in: GROUP_LESSON_NO_OUTCOME_STATUSES },
       },
       data: { status: presentStatus },
     });
     await invalidateAgendaAndPaymentsCache(membership.companyId);
-    return { success: true as const };
+    return { success: true as const, updated: count };
   } catch (error) {
     return { success: false as const, message: formatError(error) };
   }

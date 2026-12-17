@@ -120,6 +120,29 @@ export const hasFreeExactMoto = (args: {
 };
 
 /**
+ * Whether a student may SELF-join (and so be invited to / shown) a moto group:
+ * hierarchy eligibility (`eligibleForMotoGroup`) plus, when the autoscuola turns
+ * on `motoGroupExactCategoryOnly` (REG-419), a still-free moto of their exact
+ * category. Single source for the push broadcast, the in-app discovery list and
+ * the inbox recovery (REG-980: the recovery skipped moto groups entirely).
+ */
+export const studentCanSelfJoinMotoGroup = (args: {
+  fleet: FleetVehicle[];
+  takenVehicleIds: Iterable<string>;
+  student: StudentLicense;
+  exactCategoryOnly: boolean;
+}): boolean => {
+  if (!eligibleForMotoGroup({ fleet: args.fleet, student: args.student })) return false;
+  if (
+    args.exactCategoryOnly &&
+    !hasFreeExactMoto({ fleet: args.fleet, takenVehicleIds: args.takenVehicleIds, student: args.student })
+  ) {
+    return false;
+  }
+  return true;
+};
+
+/**
  * Assign motos to an ordered list of students (e.g. pre-added at creation),
  * best-effort: each student gets a distinct still-free compatible fleet moto
  * when one remains, `vehicleId: null` otherwise (they ride in turns). Fails
