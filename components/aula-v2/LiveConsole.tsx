@@ -177,7 +177,7 @@ export function AulaLiveRoom({ code }: { code: string }) {
               </div>
               <div className={a.names}>
                 <h2 className={s.section}>{n ? `${n} in classe` : "Ancora nessuno in classe"}</h2>
-                <div className={a.namesGrid}>
+                <div className={a.namesGrid} data-scroll-ok>
                   {snap.names.map((x) => (
                     <span key={x} className={s.fade}>
                       {x}
@@ -245,9 +245,9 @@ export function AulaLiveRoom({ code }: { code: string }) {
                     </div>
                   </div>
                   <div className={a.endCols}>
-                    <div>
+                    <div className={a.endCol}>
                       <h2 className={s.section}>Classifica</h2>
-                      <div style={{ marginTop: 8 }}>
+                      <div className={a.endList} data-scroll-ok>
                         {snap.summary.rows.map((x, k) => (
                           <div key={x.name} className={a.rankRow}>
                             <span className={cx(a.rankN, s.num)}>{k + 1}</span>
@@ -260,9 +260,9 @@ export function AulaLiveRoom({ code }: { code: string }) {
                       </div>
                     </div>
                     {snap.summary.hardest.length ? (
-                      <div>
+                      <div className={a.endCol}>
                         <h2 className={s.section}>Le più sbagliate</h2>
-                        <div style={{ marginTop: 8 }}>
+                        <div className={a.endList} data-scroll-ok>
                           {snap.summary.hardest.map((x) => (
                             <div
                               key={x.id}

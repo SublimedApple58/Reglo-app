@@ -259,7 +259,7 @@ function PresenceList({
   }, [names]);
 
   return (
-    <ul ref={ref} className={a.exList}>
+    <ul ref={ref} className={a.exList} data-scroll-ok>
       {rows.map((r) => (
         <PresenceRow
           key={r.name}

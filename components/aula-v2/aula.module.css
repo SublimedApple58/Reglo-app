@@ -2549,63 +2549,416 @@
   }
 }
 
-/* ── REG-982 fase 4 · Spiegazione dopo lo svelamento (anteprima: .hint) ──
-   Sezione morbida, senza bordo né ombra. Si apre con grid-template-rows
-   0fr→1fr (niente salto di altezza) e il testo entra in dissolvenza. */
-.oneHint {
-  margin-top: 32px;
-  max-width: 900px;
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 280ms var(--ease);
+/* ── REG-982 · La console non scorre mai (come la sala quiz) ──────────────
+   Testata e barra ferme, tutto in un'altezza. Scorrono solo, dentro di sé,
+   gli elenchi lunghi (nomi in attesa, «In classe», classifica) e la
+   spiegazione aperta: sono marcati `data-scroll-ok` e l'e2e lo controlla.
+   L'`overflow: auto` rimasto sulle colonne è solo una rete di sicurezza. */
+.conMain {
+  display: flex;
+  flex-direction: column;
+  padding-top: 48px;
+  padding-bottom: 40px;
 }
-.oneHint > div {
-  overflow: hidden;
+.joinCols {
+  flex: none;
+}
+.names {
+  flex: 1 1 auto;
   min-height: 0;
-  /* Chiusa: nascosta davvero (lettori di schermo, tab) ma solo a chiusura finita. */
-  visibility: hidden;
-  transition: visibility 0s linear 280ms;
+  display: flex;
+  flex-direction: column;
 }
-.oneHintOpen {
-  grid-template-rows: 1fr;
+.names > h2 {
+  flex: none;
 }
-.oneHintOpen > div {
-  visibility: visible;
-  transition-delay: 0s;
+.namesGrid,
+.endList {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  align-content: start;
+  padding-bottom: 24px;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 32px), transparent);
 }
-.oneHintInner {
+.namesGrid::-webkit-scrollbar,
+.endList::-webkit-scrollbar {
+  display: none;
+}
+.endCols {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-auto-rows: minmax(0, 1fr);
+}
+.endCol {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.endList {
+  margin-top: 8px;
+}
+.oneText {
+  margin-top: 20px;
+}
+/* Le misure dello zoom si calcolano sulla larghezza della colonna. */
+.exMain {
+  container-type: inline-size;
+}
+
+@media (max-width: 900px) {
+  .exRoot {
+    overflow: hidden;
+  }
+  .exStage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 var(--ex-gutter) 12px;
+  }
+  .exMain {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .exQText {
+    font-size: 26px;
+    line-height: 32px;
+  }
+  /* La figura prende lo spazio che resta (mai meno di 80 px). */
+  .exQWrap {
+    flex: 1 1 0;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+    margin-top: 12px;
+  }
+  .exQ {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .exQImg {
+    flex: 1 1 0;
+    min-height: 80px;
+    height: auto;
+    margin-top: 16px;
+  }
+  .exProgress {
+    padding-top: 16px;
+  }
+  .oneQ {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+  .oneText {
+    margin-top: 12px;
+  }
+  .oneRow {
+    flex: 1 1 0;
+    min-height: 0;
+    margin-top: 16px;
+    grid-template-rows: minmax(80px, 1fr) auto;
+    gap: 12px;
+  }
+  .oneRowNoImg {
+    flex: none;
+    grid-template-rows: auto;
+  }
+  .oneImg {
+    height: auto;
+  }
+  .oneSide {
+    gap: 10px;
+  }
+  .oneAnswers,
+  .oneRowNoImg .oneAnswers {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .oneAns,
+  .oneRowNoImg .oneAns {
+    height: 60px;
+  }
+  .oneActions {
+    padding-top: 0;
+    gap: 10px;
+  }
+  .oneActions p {
+    margin-top: 0;
+    font-size: 16px;
+  }
+  /* «In classe» in fondo: alta al massimo un terzo dello schermo, scorre dentro. */
+  .exPanel {
+    flex: none;
+    align-self: stretch;
+    max-height: 30dvh;
+    padding: 16px 20px 0;
+    border-radius: 20px;
+  }
+  .exPanel h2 {
+    font-size: 18px;
+    line-height: 22px;
+  }
+  .exList {
+    margin-top: 6px;
+    overflow-y: auto;
+    padding-bottom: 20px;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 32px), transparent);
+  }
+  .exRow {
+    height: 48px;
+  }
+  .exLegend {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .conMain {
+    padding-top: 24px;
+    padding-bottom: 16px;
+  }
+  /* Attesa: il QR piccolo accanto al codice, i nomi sotto scorrono dentro. */
+  .joinCols {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 16px;
+  }
+  .joinCode {
+    font-size: 40px;
+    letter-spacing: 3px;
+    margin-top: 16px;
+  }
+  .qrCard {
+    padding: 10px;
+    border-radius: 16px;
+  }
+  .qrCard svg {
+    width: 104px;
+    height: 104px;
+  }
+  .names {
+    margin-top: 24px;
+    padding-top: 20px;
+  }
+  .endCols {
+    gap: 20px;
+    margin-top: 24px;
+  }
+  .rankRow {
+    min-height: 52px;
+    font-size: 17px;
+  }
+}
+
+/* ── REG-982 fase 4 · Spiegazione: zoom sulla correzione ─────────────────
+   Chiusa non c'è. Aperta, la colonna diventa una griglia: in alto la
+   domanda in piccolo (testo a metà misura e a metà larghezza, così va a capo
+   negli stessi punti e lo zoom è vero), figura, risposte e comandi; sotto la
+   spiegazione, che prende il resto e scorre dentro di sé. I nomi
+   `view-transition-name` legano ogni pezzo alla sua versione grande. */
+.oneQ .exNum {
+  view-transition-name: one-num;
+}
+.oneQ .exQText {
+  view-transition-name: one-text;
+}
+.oneImg {
+  view-transition-name: one-img;
+}
+.oneAnswers {
+  view-transition-name: one-ans;
+}
+.oneActions {
+  view-transition-name: one-act;
+}
+.oneZoom .exPanel {
+  view-transition-name: one-panel;
+}
+.oneZoom .exMain {
+  overflow: hidden;
+}
+.oneZoom .oneQ {
+  flex: 1 1 0;
+  min-height: 0;
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: calc(min(100cqw, 960px) / 2) minmax(0, 1fr);
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  grid-template-areas:
+    "num num"
+    "text img"
+    "ans act"
+    "hint hint";
+  column-gap: 32px;
+  align-items: start;
+}
+.oneZoom .oneRow,
+.oneZoom .oneSide {
+  display: contents;
+}
+.oneZoom .exNum {
+  grid-area: num;
+}
+.oneZoom .oneText {
+  grid-area: text;
+  margin-top: 12px;
+  font-size: 23px;
+  line-height: 28px;
+  letter-spacing: -0.45px;
+}
+.oneZoom .oneImg {
+  grid-area: img;
+  margin-top: 12px;
+  width: 180px;
+  height: 136px;
+  padding: 10px;
+  border-radius: 16px;
+}
+.oneZoom .oneAnswers {
+  grid-area: ans;
+  margin-top: 20px;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.oneZoom .oneAns {
+  height: 56px;
+  padding: 0 20px;
+  border-radius: 14px;
+  font-size: 19px;
+}
+.oneZoom .oneAns svg {
+  width: 22px;
+  height: 22px;
+}
+.oneZoom .oneAns small {
+  font-size: 16px;
+}
+.oneZoom .oneActions {
+  grid-area: act;
+  margin-top: 20px;
+  padding-top: 0;
+}
+.oneZoom .oneRowNoImg .oneActions {
+  display: grid;
+}
+.oneHint {
+  view-transition-name: one-hint;
+  grid-area: hint;
+  align-self: stretch;
+  min-height: 0;
+  margin-top: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #cfcfcf transparent;
   background: var(--ex-fill);
   border-radius: 20px;
-  padding: 28px 32px;
-  opacity: 0;
-  transform: translateY(8px);
-  transition:
-    opacity 220ms var(--ease) 60ms,
-    transform 260ms var(--ease) 40ms;
+  padding: 28px 32px 32px;
+  outline: none;
+  user-select: text;
 }
-.oneHintOpen .oneHintInner {
-  opacity: 1;
-  transform: none;
-}
-.oneHintInner h3 {
+.oneHint h3 {
   margin: 0;
   font-weight: 600;
   font-size: 22px;
   line-height: 28px;
   letter-spacing: -0.3px;
 }
-.oneHintInner p {
-  margin: 10px 0 0;
+.oneHint p,
+.oneHint ul {
+  margin: 14px 0 0;
   font-size: 19px;
   line-height: 30px;
   max-width: 800px;
 }
+.oneHint ul {
+  padding: 0;
+  list-style: none;
+  margin-top: 8px;
+}
+.oneHint li {
+  position: relative;
+  padding-left: 22px;
+}
+.oneHint li + li {
+  margin-top: 4px;
+}
+.oneHint li::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 13px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
 @media (max-width: 900px) {
-  .oneHintInner {
-    padding: 22px 20px;
+  /* Telefono: «In classe» lascia il posto alla spiegazione. */
+  .oneZoom .exPanel {
+    display: none;
   }
-  .oneHintInner p {
+  .oneZoom .oneQ {
+    grid-template-columns: calc(100cqw * 0.6) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "num num"
+      "text img"
+      "ans ans"
+      "act act"
+      "hint hint";
+    column-gap: 12px;
+  }
+  .oneZoom .oneText {
+    margin-top: 8px;
+    font-size: 15.6px;
+    line-height: 19.2px;
+    letter-spacing: -0.24px;
+  }
+  .oneZoom .oneImg {
+    margin-top: 8px;
+    width: 100%;
+    height: 88px;
+    padding: 6px;
+    border-radius: 12px;
+  }
+  .oneZoom .oneAnswers {
+    margin-top: 12px;
+  }
+  .oneZoom .oneAns {
+    height: 48px;
+    font-size: 17px;
+    padding: 0 16px;
+    border-radius: 12px;
+  }
+  .oneZoom .oneActions {
+    margin-top: 10px;
+  }
+  .oneHint {
+    margin-top: 12px;
+    padding: 20px 20px 24px;
+    border-radius: 16px;
+  }
+  .oneHint h3 {
+    font-size: 19px;
+    line-height: 24px;
+  }
+  .oneHint p,
+  .oneHint ul {
     font-size: 17px;
     line-height: 26px;
+    margin-top: 10px;
+  }
+  .oneHint ul {
+    margin-top: 6px;
+  }
+  .oneHint li::before {
+    top: 11px;
   }
 }

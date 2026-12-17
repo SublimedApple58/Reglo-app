@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Button, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
 import type { LiveSnapshot } from "@/lib/aula/live-public";
@@ -23,7 +24,28 @@ const CHECK = (
  * Fluidità: lo svelamento non sposta niente (cambiano solo fondo e colore delle
  * risposte, 240 ms, e i segni compaiono in dissolvenza); la domanda nuova
  * entra salendo (260 ms).
+ * Spiegazione (fase 4, rivista): la pagina non scorre mai. «Spiegazione» fa
+ * uno zoom sulla correzione: domanda, figura, risposte e comandi si
+ * rimpiccioliscono in alto (stessi elementi, che si spostano: View
+ * Transitions, 280 ms) e la spiegazione prende il resto, scorrendo dentro di
+ * sé. «Nascondi» fa la strada inversa.
  */
+
+/** Durata e curva dello zoom: veloce, morbido, senza rimbalzo. */
+const ZOOM_CSS = `
+::view-transition-group(one-num),::view-transition-group(one-text),::view-transition-group(one-img),
+::view-transition-group(one-ans),::view-transition-group(one-act),::view-transition-group(one-hint),
+::view-transition-group(one-panel),::view-transition-group(root){
+  animation-duration:280ms;animation-timing-function:cubic-bezier(0.2,0,0,1)}
+::view-transition-old(one-img),::view-transition-new(one-img),
+::view-transition-old(one-ans),::view-transition-new(one-ans){height:100%;object-fit:contain}
+::view-transition-new(one-hint){animation:280ms cubic-bezier(0.2,0,0,1) both oneHintIn}
+::view-transition-old(one-hint){animation:200ms cubic-bezier(0.2,0,0,1) both oneHintOut}
+@keyframes oneHintIn{from{opacity:0;transform:translateY(24px) scale(0.96)}}
+@keyframes oneHintOut{to{opacity:0;transform:translateY(16px) scale(0.97)}}
+`;
+
+type ViewTransitionDoc = Document & { startViewTransition?: (cb: () => void) => unknown };
 export function LiveOne({
   snap,
   code,
@@ -62,11 +84,16 @@ export function LiveOne({
   const [hintFor, setHintFor] = useState<string | null>(null);
   const hintOpen = !!hint && hintFor === q.id;
   const hintRef = useRef<HTMLDivElement>(null);
-  // Ad apertura finita (altezza vera), il riquadro entra nella vista se serve: scorrimento morbido.
-  const onHintOpened = (e: React.TransitionEvent<HTMLDivElement>) => {
-    if (e.target === e.currentTarget && e.propertyName === "grid-template-rows" && hintOpen)
-      hintRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  const toggleHint = () => {
+    const next = hintOpen ? null : q.id;
+    const doc = document as ViewTransitionDoc;
+    if (!doc.startViewTransition) return setHintFor(next);
+    doc.startViewTransition(() => flushSync(() => setHintFor(next)));
   };
+  // Aperta, la spiegazione prende il fuoco: frecce, spazio e telecomando la scorrono subito.
+  useEffect(() => {
+    if (hintOpen) hintRef.current?.focus({ preventScroll: true });
+  }, [hintOpen]);
 
   const results = snap.reveal?.results;
   const marks = useMemo(
@@ -95,7 +122,8 @@ export function LiveOne({
   );
 
   return (
-    <div className={a.exRoot}>
+    <div className={cx(a.exRoot, hintOpen && a.oneZoom)}>
+      <style>{ZOOM_CSS}</style>
       <ConsoleTop code={code} busy={endBusy} onEnd={onEnd} />
       <div className={a.exStage}>
         <main className={a.exMain}>
@@ -103,7 +131,7 @@ export function LiveOne({
             <div className={cx(a.exNum, s.num)}>
               Domanda <b>{index + 1}</b> di {total}
             </div>
-            <p className={a.exQText} style={{ marginTop: 20 }}>
+            <p className={cx(a.exQText, a.oneText)}>
               {q.text}
             </p>
             <div className={cx(a.oneRow, !imageUrl && a.oneRowNoImg)}>
@@ -134,7 +162,8 @@ export function LiveOne({
                         <Button
                           variant="secondary"
                           className={a.oneBtn}
-                          onClick={() => setHintFor(hintOpen ? null : q.id)}
+                          aria-expanded={hintOpen}
+                          onClick={toggleHint}
                         >
                           {hintOpen ? "Nascondi" : "Spiegazione"}
                         </Button>
@@ -149,21 +178,20 @@ export function LiveOne({
                 </div>
               </div>
             </div>
-            {hint ? (
-              <div
-                ref={hintRef}
-                className={cx(a.oneHint, hintOpen && a.oneHintOpen)}
-                aria-hidden={!hintOpen}
-                onTransitionEnd={onHintOpened}
-              >
-                <div>
-                  <div className={a.oneHintInner} data-testid="live-hint">
-                    <h3>{hint.title}</h3>
-                    {hint.paragraphs.map((p, i) => (
-                      <p key={i}>{p}</p>
-                    ))}
-                  </div>
-                </div>
+            {hint && hintOpen ? (
+              <div ref={hintRef} className={a.oneHint} tabIndex={-1} data-testid="live-hint" data-scroll-ok>
+                <h3>{hint.title}</h3>
+                {hint.blocks.map((b, i) =>
+                  b.kind === "p" ? (
+                    <p key={i}>{b.text}</p>
+                  ) : (
+                    <ul key={i}>
+                      {b.items.map((it, k) => (
+                        <li key={k}>{it}</li>
+                      ))}
+                    </ul>
+                  ),
+                )}
               </div>
             ) : null}
           </div>

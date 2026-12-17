@@ -75,6 +75,36 @@ test("quiz in classe, una alla volta: semaforo, svelamento e segni", async ({ pa
 });
 
 /**
+ * La console non scorre mai: oltre agli elenchi e alla spiegazione (marcati
+ * `data-scroll-ok`) nessun contenitore deve avere contenuto nascosto da scorrere.
+ */
+async function scrollers(page: import("@playwright/test").Page) {
+  return page.evaluate(() => {
+    const out = Array.from(document.querySelectorAll<HTMLElement>("*"))
+      .filter((el) => {
+        const cs = getComputedStyle(el);
+        return (
+          /(auto|scroll)/.test(cs.overflowY) &&
+          el.clientHeight > 0 &&
+          el.scrollHeight > el.clientHeight + 1 &&
+          !el.hasAttribute("data-scroll-ok")
+        );
+      })
+      .map((el) => String(el.className).slice(0, 60));
+    if (document.scrollingElement!.scrollHeight > innerHeight + 1) out.push("pagina");
+    return out;
+  });
+}
+async function noScrollAt(page: import("@playwright/test").Page) {
+  for (const [width, height] of [[1440, 900], [390, 844]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(400);
+    expect(await scrollers(page), `scorre a ${width}`).toEqual([]);
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+}
+
+/**
  * REG-982 fase 4 — spiegazione dopo lo svelamento. Prima dello svelamento lo
  * snapshot non la porta; al telefono non arriva mai. «Spiegazione» apre il
  * riquadro, «Nascondi» lo chiude, la domanda dopo lo richiude da sola.
@@ -109,9 +139,14 @@ test("quiz in classe, una alla volta: spiegazione e «Nascondi»", async ({ page
 
     const box = page.getByTestId("live-hint");
     await expect(box).toBeHidden();
+    await noScrollAt(page);
     await page.getByRole("button", { name: "Spiegazione" }).click();
     await expect(box).toBeVisible();
     await expect(box.locator("h3")).not.toBeEmpty();
+    // Zoom: la domanda resta visibile in piccolo, la pagina non scorre.
+    await expect(page.locator("[data-right]")).toBeVisible();
+    await expect(page.getByRole("button", { name: /Prossima domanda|Com'è andata/ })).toBeInViewport();
+    await noScrollAt(page);
     await page.getByRole("button", { name: "Nascondi" }).click();
     await expect(page.getByRole("button", { name: "Spiegazione" })).toBeVisible();
     await page.getByRole("button", { name: "Spiegazione" }).click();

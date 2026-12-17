@@ -300,6 +300,17 @@ export const salaApi = {
  *  testo (niente HTML iniettato), a paragrafi. Come nell'app (RenderHtml), i
  *  blocchi (<p>, <div>, <li>…) vanno a capo: togliendo i tag senza staccarli
  *  le frasi si attaccherebbero («margini.Va»). I tag in linea si tolgono. */
+const CP1252: Record<string, string> = {
+  "\u0085": "…",
+  "\u0091": "‘",
+  "\u0092": "’",
+  "\u0093": "“",
+  "\u0094": "”",
+  "\u0095": "•",
+  "\u0096": "–",
+  "\u0097": "—",
+};
+
 export function hintParagraphs(html: string): string[] {
   const text = html
     .replace(/<br\s*\/?>/gi, "\n")
@@ -310,7 +321,10 @@ export function hintParagraphs(html: string): string[] {
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&#39;|&apos;/g, "'")
-    .replace(/&quot;/g, '"');
+    .replace(/&quot;/g, '"')
+    // La banca del ministero ha qualche carattere Windows-1252 letto male
+    // (U+0092 al posto dell'apostrofo, U+0093/94 virgolette, U+0085 puntini).
+    .replace(/[\u0085\u0091-\u0097]/g, (c) => CP1252[c] ?? "");
   return text
     .split(/\n\s*\n/)
     .map((p) => p.replace(/\s+/g, " ").trim())
