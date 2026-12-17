@@ -216,10 +216,10 @@ Anteprima `/tmp/hiro-anteprime/reg-982/vista-docente.html`. Regole fissate:
   - **Fase 5 su STAGING** (17/12, 5baa4c8e + 229d443f + b70737f4 + test): fine di «tutte insieme» con media ed elenco dalla più sbagliata, foglio con domanda, risposta giusta, chi ha sbagliato e spiegazione. Fotogrammi controllati (apertura, cambio, chiusura a 1440 e 390). e2e Aula ×8 ✓, unit 141 ✓.
   - **Fase 5 IN PROD** (17/12, ok di Tiziano, main abed449c): cherry-pick dei soli 5 commit REG-982 su origin/main (compreso il doc della fase 4, che era solo su staging); deploy prod READY e chunk di app.reglo.it uguali a quelli del deploy. Staging riallineato. Niente migrazioni né job. Fogli fotogramma cancellati; restano in `/tmp/hiro-anteprime/reg-982/f5/` catture e confronti finali.
 - **In corso**: niente. Le 5 fasi del piano sono tutte in prod.
-- **Prossimo passo**: aspettare le decisioni di Tiziano sui due punti aperti qui sotto; poi chiudere REG-982 (task Done, `git worktree remove ../reglo-worktrees/reg-982` + cancellare il branch locale).
+- **Prossimo passo**: aspettare la risposta di Tiziano sulla correzione in sequenza (punto aperto qui sotto); poi chiudere REG-982 (task Done, `git worktree remove ../reglo-worktrees/reg-982` + cancellare il branch locale).
 - **Aperti (da decidere con Tiziano)**:
   - **Correzione in sequenza (`REVIEWING`) ormai irraggiungibile**: dopo la fase 5 nessun bottone porta più lì. Restano `startAulaExamReview`/`nextAulaExamReview` (`lib/actions/aula.actions.ts`), lo stato `REVIEWING` (`lib/aula/live-state.ts`, `live-public.ts`, `live-presence.ts`) e i rami relativi in `LiveConsole.tsx` e `LivePhone.tsx`. Proposta: toglierli in un piccolo passo di pulizia (niente dati da migrare: è tutto in Redis ed effimero).
-  - **Header semitrasparente del telefono in «tutte insieme»**: ancora da valutare (vedi Decisioni).
+  - Chiesto a Tiziano (17/12) cosa fare: i telefoni seguono il foglio aperto sulla console, basta la console, oppure si rimette «Rivedi le domande». Finché non risponde non si decide e non si toglie niente.
 - **Decisioni fase 5**:
   - il foglio è solo della console: niente stato nuovo nel server (i dati c'erano già nello snapshot di fine quiz); l'elenco con i nomi non va al telefono;
   - apertura e chiusura: il foglio cresce opaco dalla riga (ritaglio) invece di opacità + scala dell'anteprima, che lasciava leggere l'elenco sotto per ~100 ms;
@@ -234,5 +234,5 @@ Anteprima `/tmp/hiro-anteprime/reg-982/vista-docente.html`. Regole fissate:
   - in «tutte insieme» la console ha la sua testata (logo, codice, «Termina il quiz» secondario, senza conferma come prima): le altre scene restano com'erano fino alle fasi 3–4;
   - la figura della domanda riempie il riquadro (contain, senza il bianco interno);
   - se restano solo assenti, resta l'ultima minima;
-  - l'header semitrasparente del telefono in «tutte insieme» è ancora da valutare con Tiziano.
+  - l'header semitrasparente del telefono in «tutte insieme» va bene così (Tiziano, 17/12): punto chiuso.
 - **File toccati**: `lib/aula/live-state.ts`, `lib/aula/live-public.ts`, `lib/aula/live-presence.ts`, `app/api/aula/live/[code]/presence/route.ts`, `components/aula-v2/LivePhone.tsx`, `components/aula-v2/LiveConsole.tsx`, `components/aula-v2/LiveExam.tsx` (nuovo), `components/aula-v2/QuizFigure.tsx` (nuovo), `components/aula-v2/LiveOne.tsx` (nuovo), `tests/e2e/reg982-aula-una-alla-volta.auth.spec.ts` (nuovo), `tests/e2e/reg978-aula-chiudi-quiz.auth.spec.ts`, `lib/aula/quiz-image-crop.ts` (generato), `scripts/aula-quiz-image-crop.py`, `components/aula-v2/aula.module.css`, `tests/unit/aula/live-presence.test.ts`, `tests/e2e/reg982-aula-presenza.auth.spec.ts`, `docs/features/reglo-aula.md`, questo piano.
