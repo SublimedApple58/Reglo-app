@@ -72,7 +72,14 @@ export const isExistingStudent = (member: MemberDates, policy: ExistingStudentsP
 export const dossierActiveFor = (member: MemberDates, policy: ExistingStudentsPolicy): boolean =>
   !isExistingStudent(member, policy) || policy.mode === "dossier";
 
-/** Il contratto su carta vale come firmato: tutti i già iscritti. */
+/**
+ * Il contratto su carta vale come firmato: tutti i già iscritti.
+ *
+ * APERTO (17/12): la «Firma del genitore» dei minorenni già iscritti resta
+ * com'è finché Tiziano non decide. Se anche quella vale su carta, la regola
+ * va QUI (accanto a questa) e arriva al fascicolo dallo stesso giro di
+ * `contractOnPaper` (`appDossierFromRows`, voce `guardian`).
+ */
 export const contractOnPaperFor = (member: MemberDates, policy: ExistingStudentsPolicy): boolean =>
   isExistingStudent(member, policy);
 
