@@ -2,6 +2,7 @@ import "server-only";
 
 import { z } from "zod";
 import { prisma } from "@/db/prisma";
+import { assertStudentAppNotBlocked } from "@/lib/autoscuole/fascicolo/app-block";
 import { getSignedAssetUrl } from "@/lib/storage/r2";
 import {
   generateExamQuestions,
@@ -252,11 +253,21 @@ export const startQuizSessionSchema = z.object({
   topicId: z.string().uuid().optional(),
 });
 
+/**
+ * REG-981: con l'app bloccata dalla segreteria («Blocca app») l'allievo non
+ * avvia quiz e non risponde (app e sala quiz): `AppBlockedError`, codice
+ * `APP_BLOCKED`. Il quiz anonimo della sala quiz non ha allievo: passa.
+ */
+async function assertQuizAllowed(actor: QuizActor) {
+  if (actor.studentId) await assertStudentAppNotBlocked(actor.companyId, actor.studentId);
+}
+
 export async function startQuiz(
   actor: QuizActor,
   input: z.infer<typeof startQuizSessionSchema>,
 ) {
   const payload = startQuizSessionSchema.parse(input);
+  await assertQuizAllowed(actor);
 
   let questionIds: string[];
   let chapterId: string | null = null;
@@ -371,6 +382,7 @@ export async function answerQuiz(
   opts: { allowChange?: boolean } = {},
 ) {
   const payload = submitQuizAnswerSchema.parse(input);
+  await assertQuizAllowed(actor);
 
   const session = await prisma.quizSession.findUnique({
     where: { id: payload.sessionId },
@@ -1029,6 +1041,7 @@ async function startSchedaCore(
   schedaId: string,
   kind: "SCHEDA" | "SCHEDA_ESAME",
 ) {
+  await assertQuizAllowed(actor);
   const scheda = await prisma.quizScheda.findUnique({
     where: { id: schedaId },
     include: { chapter: { select: { id: true, chapterNumber: true, description: true } } },

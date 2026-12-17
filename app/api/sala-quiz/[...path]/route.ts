@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z, ZodError } from "zod";
 import { formatError } from "@/lib/utils";
+import { AppBlockedError } from "@/lib/autoscuole/fascicolo/app-block";
 import { clientIp, hitRateLimit } from "@/lib/auth/rate-limit";
 import {
   SalaQuizError,
@@ -47,7 +48,7 @@ const ok = (data: unknown) =>
   NextResponse.json({ success: true, data }, { headers: { "Cache-Control": "no-store" } });
 
 function fail(error: unknown) {
-  if (error instanceof SalaQuizError) {
+  if (error instanceof SalaQuizError || error instanceof AppBlockedError) {
     return NextResponse.json(
       { success: false, code: error.code, message: error.message },
       { status: error.status },
