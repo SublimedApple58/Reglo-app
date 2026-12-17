@@ -59,8 +59,12 @@ test("quiz in classe, tutte insieme: approfondimento a fine quiz", async ({ page
   const bruno = await join("Bruno E2E");
 
   await page.getByRole("button", { name: /Inizia con 2/ }).click({ timeout: 30_000 });
-  const running = (await (await api("state")).json()).data;
-  const [q1, q2] = running.questions as { id: string }[];
+  // Lo stato passa a «in corso» qualche istante dopo il clic.
+  let questions: { id: string }[] | null = null;
+  await expect
+    .poll(async () => (questions = (await (await api("state")).json()).data.questions), { timeout: 15_000 })
+    .not.toBeNull();
+  const [q1, q2] = questions!;
   await expect(page.getByTestId("live-question")).toBeVisible({ timeout: 30_000 });
 
   // Anna risponde a tutte e due, Bruno solo alla prima.
