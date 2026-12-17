@@ -46,10 +46,12 @@ const ZOOM_CSS = `
 ${sel("group", [...MOVING, "one-panel"])}{animation-duration:260ms;animation-timing-function:${EASE};animation-fill-mode:both;z-index:1}
 ${sel("old", MOVING)}{animation:none;opacity:0}
 ${sel("new", MOVING)}{animation:none}
-::view-transition-old(one-panel):not(:only-child){animation:none;opacity:0}
-::view-transition-new(one-panel):not(:only-child){animation:none}
-::view-transition-old(one-panel):only-child{animation:120ms ${EASE} both onePanelOut}
-::view-transition-new(one-panel):only-child{animation:150ms ${EASE} 150ms both onePanelIn}
+::view-transition-old(one-panel){animation:none;opacity:0}
+::view-transition-new(one-panel){animation:none}
+@media (max-width:900px){
+::view-transition-old(one-panel){animation:120ms ${EASE} both onePanelOut;opacity:1}
+::view-transition-new(one-panel){animation:150ms ${EASE} 150ms both onePanelIn}
+}
 ::view-transition-old(root),::view-transition-new(root){animation:none}
 ::view-transition-group(one-hint){z-index:0}
 ::view-transition-new(one-hint){animation:150ms ${EASE} 150ms both oneHintIn}

@@ -2838,18 +2838,18 @@
 .oneZoom .oneRowNoImg .oneActions p {
   margin: 4px 0 0;
 }
-/* Etichetta del bottone: la vecchia esce (100 ms), poi entra la nuova. */
+/* Etichetta del bottone: la vecchia esce (70 ms), poi entra la nuova. */
 .swap > span {
   display: grid;
 }
 .swap > span > span {
   grid-area: 1 / 1;
   opacity: 0;
-  transition: opacity 100ms var(--ease);
+  transition: opacity 70ms linear;
 }
 .swap > span > span[data-on] {
   opacity: 1;
-  transition: opacity 140ms var(--ease) 90ms;
+  transition: opacity 130ms var(--ease) 60ms;
 }
 .oneHint {
   view-transition-name: one-hint;
