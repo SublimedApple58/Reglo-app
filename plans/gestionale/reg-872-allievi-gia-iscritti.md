@@ -87,20 +87,21 @@ C'è un'alternativa: una colonna additiva `CompanyMember.enrolledBeforeGestional
 ## Stato
 - **Fatto:**
   - analisi di prodotto e risposte di Tiziano (17/12);
-  - **Fase 1** (17/12, `ca8e563e`): regola server dei già iscritti, A, contratto su carta, D e test;
-  - **Fase 2** (17/12): accensione nel backoffice.
-    - `lib/autoscuole/gestionale-switch-on.ts`: un punto solo per le scritture dell'accensione (`applyGestionaleSwitchOn`, oggi la conversione delle pratiche; lì andranno G e I) e `withGestionaleSince`.
-    - `updateCompanyService` in una `prisma.$transaction` (timeout 30 s); la cache si invalida dopo il commit.
-    - `gestionaleSince` lo scrive il server alla prima accensione e non cambia più. Un'autoscuola già accesa senza data riceve l'8/12.
-    - Card Gestionale: scelta «Allievi già iscritti» con i radio Radix, animata con l'interruttore. Lo schema dei limits accetta solo `skip`/`dossier`.
-    - Test: `reg847-gestionale-case-conversion` (transazione, data, scelta). Unit 2039/2040 (`portal-variant` va in timeout solo sotto carico, da solo passa) e integration 267/267 verdi; typecheck e lint puliti.
-    - Controllato: tutti gli altri salvataggi dei `limits` copiano gli esistenti, quindi la data non si perde.
-- **In corso:** niente. Si aspetta il via per la Fase 3.
-- **Prossimo passo (Fase 3):** dialog del titolare nella web app.
-  - Montarlo in `components/Layout/AutoscuoleShell.tsx` sul modello del dialog delle novità, ma con lo stato sul server, non in localStorage.
-  - Si mostra solo al titolare (OWNER), con il modulo acceso e `gestionaleExistingStudents` assente.
-  - Azione server riservata al titolare che scrive la scelta solo se manca (`updateMany`/lettura in transazione) e invalida la cache SETTINGS.
-  - Due opzioni come nel backoffice; CTA con `LoadingDots`; `Dialog` condiviso (a 390 px diventa un foglio dal basso).
+  - **Fase 1** (`ca8e563e`): regola server, A, contratto su carta, D;
+  - **Fase 2** (`618f6272`): data di accensione, transazione, scelta nella card del backoffice;
+  - **Fase 3, codice** (`73dd419a`):
+    - `chooseExistingStudentsMode` in `lib/actions/autoscuole-fascicolo.actions.ts`: titolare o admin, modulo acceso, una volta sola;
+    - `components/pages/Autoscuole/fascicolo/ExistingStudentsDialog.tsx`: icona 3D cartellina, card selezionabili del DS (`SELECTABLE_CARD`), CTA `Button loading` con LoadingDots;
+    - montaggio in `components/Layout/AutoscuoleShell.tsx`: titolare, modulo acceso, scelta mancante, mai sopra l'annuncio delle novità; chiuso senza scegliere torna al prossimo accesso tramite sessionStorage;
+    - test: `tests/integration/autoscuole/reg872-existing-students-choice.test.ts`.
+- **In corso:** catture del dialog con Playwright, bloccate: sulla :3637 gira da 2 h 40 il dev server di un'altra sessione (worktree reg-978). La regola è al massimo un dev server e mai spegnere quelli altrui.
+  - Sul DB dev il modulo Gestionale è spento in tutte le autoscuole. Per la cattura serve una forzatura locale del montaggio nello shell, marcata «FORZATURA LOCALE», da togliere subito dopo e mai committata.
+- **Prossimo passo:**
+  - quando c'è il via per il dev server: `NEXTAUTH_URL=http://127.0.0.1:<porta> DOTENV_CONFIG_PATH=.env.dev NODE_OPTIONS=--require=dotenv/config npx next dev --turbopack -p <porta>`;
+  - sessione con `npx playwright test --project=setup`;
+  - catture ritagliate sul dialog a 1280 e 390 px in `/tmp/hiro-anteprime/reg-872/`;
+  - `git checkout --` della forzatura e `git diff | grep FORZATURA` vuoto;
+  - poi HIRO_SHOT e HIRO_FASE_FATTA 3/4.
 - **Decisioni:**
   - vedi «Decisioni di Tiziano sulle domande» e la Fase 1;
   - a modulo spento la scelta resta salvata ma i radio sono disattivati.
