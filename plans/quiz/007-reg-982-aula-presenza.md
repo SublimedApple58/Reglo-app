@@ -200,10 +200,21 @@ Anteprima `/tmp/hiro-anteprime/reg-982/vista-docente.html`. Regole fissate:
   nell'anteprima, che resta la fonte di verità 1:1). **Fase 1 (base in tempo
   reale)** scritta: presenza in Redis, beacon dal telefono, snapshot con
   `participants`/`minQuestionIndex` per la console, 12 test unitari, e2e.
-- **In corso**: Fase 1 su staging (ship, QA con l'e2e). Niente prod senza l'ok di Tiziano.
+- **Fase 1 su STAGING** (17/12, commit 7f99fe29, push ff su `staging`, deploy
+  reglo-6yuffeuhr READY, niente migrazioni). QA con Playwright su staging.reglo.it:
+  `reg982-aula-presenza` ✓, regressioni `reg978-aula-chiudi-quiz` ✓ e
+  `aula-live-scroll` ✓. Snapshot reale con tre telefoni (una fuori pagina) corretto.
+- **In corso**: niente. Aspetto l'ok di Tiziano per la prod della fase 1.
 - **Prossimo passo**: dopo l'ok di Tiziano alla fase 1 → prod (cherry-pick dei soli
   commit REG-982 se staging ha lavoro altrui); poi Fase 2.1 (lista con semaforo
   nella console «tutte insieme», 1:1 con l'anteprima) + avviso sul telefono.
+  Per la fase 2: l'anteprima approvata è `/tmp/hiro-anteprime/reg-982/vista-docente.html`
+  (immagine della domanda grande: ~620×440 a 1440 in «tutte insieme», metà sinistra in
+  «una alla volta», tutta larghezza a 390). Logo vero già in repo:
+  `/images/nav/logo-reglo-tight.png` (lo usa il telefono). Console = `components/aula-v2/LiveConsole.tsx`,
+  dati già nello snapshot (`participants`, `minQuestionIndex`). Il telefono in «tutte
+  insieme» mostra l'header fisso semitrasparente con il testo che ci passa sotto
+  (preesistente, da valutare con Tiziano).
 - **Decisioni**: niente realtime nuovo, si resta sul polling di 1,5 s con battito e
   `sendBeacon` (affidabile, nessun servizio in più). Tutto in Redis, niente
   migrazioni. Lista in ordine alfabetico stabile per non farla saltare. Nessun
