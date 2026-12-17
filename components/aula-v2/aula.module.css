@@ -3012,7 +3012,7 @@
 }
 .rvRow:focus-visible {
   outline: 2px solid var(--ink);
-  outline-offset: 4px;
+  outline-offset: -2px;
 }
 .rvRow > svg {
   width: 18px;
@@ -3072,6 +3072,8 @@
   animation: rvFadeOut 220ms var(--ease) both;
   pointer-events: none;
 }
+/* Foglio: sempre opaco; cresce dalla riga toccata (ritaglio animato in
+   LiveReview). L'ombra sta sul contenitore (drop-shadow segue il ritaglio). */
 .rvSheet {
   position: fixed;
   z-index: 61;
@@ -3079,35 +3081,22 @@
   top: 50%;
   width: min(880px, calc(100vw - 32px));
   height: min(calc(100dvh - 64px), 900px);
+  transform: translate(-50%, -50%);
+  outline: none;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.05)) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.14));
+}
+.rvSheetOut {
+  pointer-events: none;
+}
+.rvCard {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   background: #fff;
   border-radius: 28px;
-  box-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.05),
-    0 8px 28px rgba(0, 0, 0, 0.14);
+  clip-path: inset(0px round 28px);
   padding: 40px 48px 40px;
-  transform: translate(-50%, -50%);
-  outline: none;
-  animation:
-    fade 240ms var(--ease) both,
-    rvSheetIn 260ms var(--ease) both;
-}
-.rvSheetOut {
-  animation:
-    rvFadeOut 200ms var(--ease) both,
-    rvSheetOutT 220ms var(--ease) both;
-  pointer-events: none;
-}
-@keyframes rvSheetIn {
-  from {
-    transform: translate(-50%, -48%) scale(0.98);
-  }
-}
-@keyframes rvSheetOutT {
-  to {
-    transform: translate(-50%, -48%) scale(0.98);
-  }
 }
 @keyframes rvFadeOut {
   to {
@@ -3299,9 +3288,10 @@
   .rvRow > svg {
     display: none;
   }
-  .rvSheet {
+  .rvCard {
     padding: 32px 24px 28px;
     border-radius: 24px;
+    clip-path: inset(0px round 24px);
   }
   .rvX {
     top: 18px;
