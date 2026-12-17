@@ -122,7 +122,7 @@ export async function applyFirstAccessGate(userId: string, db: Db = prisma, now:
     const [dossier, user, documents] = await Promise.all([
       // Non già iscritto: il contratto su carta non vale (e qui non conta).
       loadAppDossier(
-        { companyId: member.companyId, studentId: userId, licenseCategory: member.licenseCategory ?? null, contractOnPaper: false },
+        { companyId: member.companyId, studentId: userId, licenseCategory: member.licenseCategory ?? null, signedOnPaper: false },
         db,
         now,
       ),

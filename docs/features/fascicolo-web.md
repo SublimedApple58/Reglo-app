@@ -70,7 +70,7 @@ Una foto caricata dalla segreteria è già verificata (`photoVerifiedKey`); nell
 - Chi **si registra dall'app** nasce «In attesa» con il cancello chiuso, qualunque sia «Chi si registra dall'app parte da». L'app non lo fa entrare nella home finché la segreteria non approva.
 - Approvare e dare il via sono **un gesto solo**. L'impostazione decide la fase: Teoria o Foglio rosa → ci passa da solo; «In attesa» → la sceglie la segreteria (anche lasciarlo «In attesa»: approvato entra comunque nella home).
 - Chi non è mai passato dal cancello (`dossierGate` null) non viene mai bloccato dall'app.
-- **REG-872, allievi già iscritti all'accensione**: il cancello si **ricava** (`effectiveDossierGate`, `existing-students.ts`) dalla scelta dell'autoscuola. Con `skip` è sempre aperto (anche se un Primo accesso vecchio l'aveva chiuso). Con `dossier` è chiuso finché non c'è il via. Lo leggono la route dell'app, «Da fare oggi», la scheda, «Dai il via» e il cambio fase. Il contratto su carta vale come firmato. Vedi [allievi-gia-iscritti.md](allievi-gia-iscritti.md).
+- **REG-872, allievi già iscritti all'accensione**: il cancello si **ricava** (`effectiveDossierGate`, `existing-students.ts`) dalla scelta dell'autoscuola. Con `skip` è sempre aperto (anche se un Primo accesso vecchio l'aveva chiuso). Con `dossier` è chiuso finché non c'è il via. Lo leggono la route dell'app, «Da fare oggi», la scheda, «Dai il via» e il cambio fase. Le firme su carta valgono come fatte: contratto e, per i minorenni, firma del genitore. Vedi [allievi-gia-iscritti.md](allievi-gia-iscritti.md).
 
 ### Il via solo a fascicolo completo (REG-965)
 

@@ -15,8 +15,10 @@ import type { DossierGate } from "./gate";
  *   - `dossier` → compilano tutti il fascicolo e restano bloccati finché la
  *     segreteria non dà il via (cancello `pending_review` ricavato).
  *   Finché nessuno sceglie vale `skip`: come prima del modulo.
- * - **Il contratto su carta** dei già iscritti vale come firmato, con
- *   tutte e due le scelte: non si chiede di firmare quello di Reglo.
+ * - **Le firme su carta** dei già iscritti valgono come fatte, con tutte e
+ *   due le scelte: «Contratto e privacy» e, per i minorenni, «Firma del
+ *   genitore». Non si chiede di firmare il contratto di Reglo né di mandare il
+ *   link al genitore.
  * - Chi si iscrive dopo l'accensione segue le regole di sempre (REG-866/965).
  */
 export type ExistingStudentsMode = "skip" | "dossier";
@@ -73,14 +75,16 @@ export const dossierActiveFor = (member: MemberDates, policy: ExistingStudentsPo
   !isExistingStudent(member, policy) || policy.mode === "dossier";
 
 /**
- * Il contratto su carta vale come firmato: tutti i già iscritti.
- *
- * APERTO (17/12): la «Firma del genitore» dei minorenni già iscritti resta
- * com'è finché Tiziano non decide. Se anche quella vale su carta, la regola
- * va QUI (accanto a questa) e arriva al fascicolo dallo stesso giro di
- * `contractOnPaper` (`appDossierFromRows`, voce `guardian`).
+ * Le firme su carta valgono come fatte: tutti i già iscritti (decisioni di
+ * Tiziano del 17/12). Un punto solo per le due firme:
+ * - «Contratto e privacy» (firma dell'allievo);
+ * - «Firma del genitore» dei minorenni (se il genitore non ha già firmato dal
+ *   link: in quel caso vale la firma vera, con la sua verifica).
+ * Arriva al fascicolo come `signedOnPaper` (`appDossierFromRows`) e alla
+ * scheda della segreteria («Firmato su carta, prima del gestionale»). Nel
+ * registro delle firme non si scrive niente.
  */
-export const contractOnPaperFor = (member: MemberDates, policy: ExistingStudentsPolicy): boolean =>
+export const signedOnPaperFor = (member: MemberDates, policy: ExistingStudentsPolicy): boolean =>
   isExistingStudent(member, policy);
 
 /**

@@ -183,6 +183,11 @@ export type StaffFascicoloInput = {
     reviewedAt: string | null;
     reviewedBy: string | null;
   } | null;
+  /**
+   * REG-872: già iscritto all'accensione del modulo, il genitore ha firmato su
+   * carta (solo se non ha firmato dal link: in quel caso vale `guardian`).
+   */
+  guardianOnPaper?: boolean;
   dossier: AppDossier;
   /** Richieste «da rifare» vive (`redo.ts`): aperte, oppure rifatte e da confermare. */
   redos?: ReadonlyArray<ActiveRedo & { requestedBy?: string | null }>;
@@ -877,10 +882,18 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
         guardianName || "Genitore",
         guardian?.status === "completed"
           ? `Ha firmato${guardian.signedAt ? ` il ${dayLabel(guardian.signedAt, today)}` : ""} dal link`
-          : guardian
-            ? "Il link è partito, non ha ancora firmato"
-            : `${firstName} non l'ha ancora indicato`,
-        guardian?.status !== "completed" ? missingValue("In attesa") : guardianNeeds ? confirmValue("Da guardare") : noValue,
+          : input.guardianOnPaper
+            ? "Firmato su carta, prima del gestionale"
+            : guardian
+              ? "Il link è partito, non ha ancora firmato"
+              : `${firstName} non l'ha ancora indicato`,
+        guardian?.status === "completed"
+          ? guardianNeeds
+            ? confirmValue("Da guardare")
+            : noValue
+          : input.guardianOnPaper
+            ? noValue
+            : missingValue("In attesa"),
         null,
         entries.guardian ? "guardian" : null,
       ),

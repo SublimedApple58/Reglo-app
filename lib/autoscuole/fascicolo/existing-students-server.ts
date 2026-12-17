@@ -5,7 +5,7 @@ import { getCachedCompanyServiceLimits } from "@/lib/autoscuole/cached-service";
 import { isGestionaleEnabledInLimits } from "@/lib/autoscuole/gestionale";
 
 import {
-  contractOnPaperFor,
+  signedOnPaperFor,
   effectiveDossierGate,
   existingStudentsPolicy,
   type ExistingStudentsPolicy,
@@ -35,13 +35,13 @@ export async function loadEffectiveDossierGate(
   return policy ? effectiveDossierGate(member, policy) : member.dossierGate;
 }
 
-/** Il contratto su carta vale come firmato per questo allievo? */
-export async function loadContractOnPaper(db: Db, companyId: string, studentId: string): Promise<boolean> {
+/** Le firme su carta (contratto e, per i minorenni, genitore) valgono per questo allievo? */
+export async function loadSignedOnPaper(db: Db, companyId: string, studentId: string): Promise<boolean> {
   const policy = await loadExistingStudentsPolicy(companyId);
   if (!policy) return false;
   const member = await db.companyMember.findFirst({
     where: { companyId, userId: studentId, autoscuolaRole: "STUDENT" },
     select: { createdAt: true },
   });
-  return member ? contractOnPaperFor(member, policy) : false;
+  return member ? signedOnPaperFor(member, policy) : false;
 }
