@@ -185,7 +185,7 @@ async function schedeForActor<T extends SchedaLite>(
 export async function quizChapters(actor: QuizActor) {
   const chapters = await prisma.quizChapter.findMany({
     orderBy: { chapterNumber: "asc" },
-    include: { _count: { select: { questions: true } } },
+    include: { _count: { select: { questions: { where: { retiredAt: null } } } } },
   });
 
   if (!actor.studentId) {
@@ -209,7 +209,7 @@ export async function quizChapters(actor: QuizActor) {
   if (cached) return cached;
 
   const stats = await prisma.quizStudentQuestionStat.findMany({
-    where: { studentId, companyId: actor.companyId },
+    where: { studentId, companyId: actor.companyId, question: { retiredAt: null } },
     include: { question: { select: { chapterId: true } } },
   });
 
@@ -705,11 +705,11 @@ export async function quizStudentStats(actor: QuizActor) {
 
   const chapters = await prisma.quizChapter.findMany({
     orderBy: { chapterNumber: "asc" },
-    include: { _count: { select: { questions: true } } },
+    include: { _count: { select: { questions: { where: { retiredAt: null } } } } },
   });
 
   const questionStats = await prisma.quizStudentQuestionStat.findMany({
-    where: { studentId, companyId: actor.companyId },
+    where: { studentId, companyId: actor.companyId, question: { retiredAt: null } },
     include: { question: { select: { chapterId: true } } },
   });
 

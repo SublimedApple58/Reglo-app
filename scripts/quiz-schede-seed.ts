@@ -98,7 +98,7 @@ async function seedChapterSchede() {
 
   for (const chapter of chapters) {
     const questions = await prisma.quizQuestion.findMany({
-      where: { chapterId: chapter.id },
+      where: { chapterId: chapter.id, retiredAt: null },
       select: { id: true, argumentId: true },
     });
 
@@ -141,7 +141,7 @@ async function seedExamSchede() {
   const chapters = await prisma.quizChapter.findMany({
     orderBy: { chapterNumber: 'asc' },
     include: {
-      questions: { select: { id: true, argumentId: true } },
+      questions: { where: { retiredAt: null }, select: { id: true, argumentId: true } },
     },
   });
 
