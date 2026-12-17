@@ -6,15 +6,19 @@ import { isEntryClosedByMaintenance, MAINTENANCE_PUBLIC_MESSAGE } from "@/lib/ma
 import {
   getAllAnswers,
   getAnswers,
+  getPresence,
   getSession,
   joinParticipant,
   listParticipants,
   recordAnswer,
+  setParticipantAway,
+  touchParticipant,
   type AulaLiveMode,
   type AulaLiveState,
   type AulaParticipant,
   type AulaLiveStatus,
 } from "@/lib/aula/live-state";
+import { computePresence, type LivePresenceRow } from "@/lib/aula/live-presence";
 
 /**
  * Reglo Aula — logica pubblica del quiz live (lato studente + snapshot proiettore).
@@ -79,6 +83,13 @@ export type LiveSnapshot = {
     total: number;
     rows: { name: string; score: number; answered: number }[];
   } | null;
+  /**
+   * REG-982, solo per la console (poll senza participantId): chi è in classe,
+   * in ordine alfabetico, con il semaforo. Null sul telefono.
+   */
+  participants: LivePresenceRow[] | null;
+  /** REG-982, tutte insieme in svolgimento: la domanda più indietro fra i presenti (da 0). */
+  minQuestionIndex: number | null;
   /** Solo se chiamato con participantId: esito personale. */
   you:
     | {
@@ -162,6 +173,38 @@ async function buildSummary(
   };
 }
 
+/**
+ * REG-982. Telefono (participantId): battito, e niente lista. Console: lista con
+ * semaforo e domanda minima. `answers` = le risposte già lette dal chiamante.
+ */
+async function presenceFor(
+  code: string,
+  session: AulaLiveState,
+  participants: AulaParticipant[],
+  answers: Record<string, Record<string, boolean>>,
+  participantId: string | undefined,
+): Promise<Pick<LiveSnapshot, "participants" | "minQuestionIndex">> {
+  const now = Date.now();
+  if (participantId) {
+    if (participants.some((p) => p.participantId === participantId)) {
+      await touchParticipant(code, participantId, now).catch(() => {});
+    }
+    return { participants: null, minQuestionIndex: null };
+  }
+  const { seen, away } = await getPresence(code);
+  return computePresence({
+    mode: session.mode,
+    status: session.status,
+    questionIds: session.questionIds,
+    currentQuestionId: session.currentQuestionId,
+    participants,
+    answers,
+    seen,
+    away,
+    now,
+  });
+}
+
 export async function buildLiveSnapshot(
   code: string,
   participantId?: string,
@@ -196,9 +239,13 @@ async function buildLiveModeSnapshot(
   let reveal: LiveSnapshot["reveal"] = null;
   let you: LiveSnapshot["you"] = null;
   let answeredCount: number | null = null;
+  const currentAnswers =
+    question && (session.status === "QUESTION_OPEN" || revealed)
+      ? await getAnswers(code, question.id)
+      : null;
 
   if (session.status === "QUESTION_OPEN" && question) {
-    const answers = await getAnswers(code, question.id);
+    const answers = currentAnswers ?? {};
     const ids = new Set(participants.map((p) => p.participantId));
     answeredCount = Object.keys(answers).filter((id) => ids.has(id)).length;
     if (participantId && Object.prototype.hasOwnProperty.call(answers, participantId)) {
@@ -207,7 +254,7 @@ async function buildLiveModeSnapshot(
   }
 
   if (revealed && question) {
-    const answers = await getAnswers(code, question.id);
+    const answers = currentAnswers ?? {};
     const counts = { correct: 0, wrong: 0, noAnswer: 0 };
     const results: LiveResultRow[] = participants.map((p) => {
       const has = Object.prototype.hasOwnProperty.call(
@@ -242,6 +289,13 @@ async function buildLiveModeSnapshot(
     summary: session.status === "ENDED" ? await buildSummary(code, session, participants) : null,
     status: session.status,
     mode: "LIVE",
+    ...(await presenceFor(
+      code,
+      session,
+      participants,
+      question && currentAnswers ? { [question.id]: currentAnswers } : {},
+      participantId,
+    )),
     totalQuestions: session.questionIds.length,
     currentIndex: currentIndex !== null && currentIndex >= 0 ? currentIndex : null,
     participantCount: participants.length,
@@ -291,9 +345,10 @@ async function buildExamSnapshot(
   let question: LiveQuestionView | null = null;
   let reveal: LiveSnapshot["reveal"] = null;
   let currentIndex: number | null = null;
+  let allAnswers: Record<string, Record<string, boolean>> = {};
 
   if (started || locked) {
-    const allAnswers = await getAllAnswers(code, session.questionIds);
+    allAnswers = await getAllAnswers(code, session.questionIds);
     const correctById = new Map(
       (questions ?? []).map((q) => [q.id, q.correctAnswer]),
     );
@@ -380,6 +435,7 @@ async function buildExamSnapshot(
     summary: ended ? await buildSummary(code, session, participants) : null,
     status: session.status,
     mode: "EXAM",
+    ...(await presenceFor(code, session, participants, allAnswers, participantId)),
     totalQuestions: total,
     currentIndex:
       currentIndex !== null && currentIndex >= 0 ? currentIndex : null,
@@ -460,4 +516,23 @@ export async function submitLiveAnswer(input: {
     participantId: input.participantId,
     answer: input.answer,
   });
+}
+
+/**
+ * REG-982: il telefono segnala che è uscito dalla pagina (o che è tornato).
+ * Pubblica come `answer`: sessione esistente e partecipante della sessione.
+ * Niente controllo di manutenzione: non scrive niente che resti.
+ */
+export async function reportPresence(input: {
+  code: string;
+  participantId: string;
+  away: boolean;
+}) {
+  const session = await getSession(input.code);
+  if (!session) throw new Error("SESSION_NOT_FOUND");
+  const participants = await listParticipants(input.code);
+  if (!participants.some((p) => p.participantId === input.participantId)) {
+    throw new Error("PARTICIPANT_NOT_FOUND");
+  }
+  await setParticipantAway(input.code, input.participantId, input.away, Date.now());
 }

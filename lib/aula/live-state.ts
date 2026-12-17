@@ -12,6 +12,8 @@ import { getRedis } from "@/lib/cache/redis";
  *   aula:live:{code}            → AulaLiveState (JSON)
  *   aula:live:{code}:p          → hash participantId → { name, rejoinToken }
  *   aula:live:{code}:a:{qId}    → hash participantId → "1" | "0"
+ *   aula:live:{code}:seen       → hash participantId → ultimo battito (ms)   REG-982
+ *   aula:live:{code}:away       → hash participantId → "1" fuori pagina | "0"  REG-982
  */
 
 export type AulaLiveStatus =
@@ -58,6 +60,8 @@ const stateKey = (code: string) => `aula:live:${code}`;
 const participantsKey = (code: string) => `aula:live:${code}:p`;
 const answersKey = (code: string, questionId: string) =>
   `aula:live:${code}:a:${questionId}`;
+const seenKey = (code: string) => `aula:live:${code}:seen`;
+const awayKey = (code: string) => `aula:live:${code}:away`;
 
 function redisOrThrow() {
   const redis = getRedis();
@@ -241,4 +245,54 @@ export async function getAllAnswers(
     ),
   );
   return Object.fromEntries(entries);
+}
+
+// ── Presenza (REG-982) ──────────────────────────────────────────────────────
+
+export type AulaPresence = {
+  /** participantId → ultimo battito del telefono (ms). */
+  seen: Record<string, number>;
+  /** participantId → è uscito dalla pagina (segnalato dal telefono). */
+  away: Record<string, boolean>;
+};
+
+/** Battito: ogni poll del telefono. Non tocca «fuori pagina». */
+export async function touchParticipant(code: string, participantId: string, now: number) {
+  const redis = redisOrThrow();
+  await redis.hset(seenKey(code), { [participantId]: now });
+  await redis.expire(seenKey(code), TTL_SECONDS);
+}
+
+/** Il telefono è uscito dalla pagina (away) o ci è tornato. Vale anche come battito. */
+export async function setParticipantAway(
+  code: string,
+  participantId: string,
+  away: boolean,
+  now: number,
+) {
+  const redis = redisOrThrow();
+  await Promise.all([
+    redis.hset(awayKey(code), { [participantId]: away ? "1" : "0" }),
+    redis.hset(seenKey(code), { [participantId]: now }),
+  ]);
+  await Promise.all([
+    redis.expire(awayKey(code), TTL_SECONDS),
+    redis.expire(seenKey(code), TTL_SECONDS),
+  ]);
+}
+
+export async function getPresence(code: string): Promise<AulaPresence> {
+  const redis = redisOrThrow();
+  const [seenRaw, awayRaw] = await Promise.all([
+    redis.hgetall<Record<string, unknown>>(seenKey(code)),
+    redis.hgetall<Record<string, unknown>>(awayKey(code)),
+  ]);
+  const seen: Record<string, number> = {};
+  for (const [id, v] of Object.entries(seenRaw ?? {})) {
+    const n = typeof v === "number" ? v : Number(v);
+    if (Number.isFinite(n)) seen[id] = n;
+  }
+  const away: Record<string, boolean> = {};
+  for (const [id, v] of Object.entries(awayRaw ?? {})) away[id] = parseStoredAnswer(v);
+  return { seen, away };
 }

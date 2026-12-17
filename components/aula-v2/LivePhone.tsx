@@ -44,9 +44,45 @@ export function AulaLivePhone({ code }: { code: string }) {
 
   useEffect(() => {
     void poll();
-    const id = setInterval(poll, POLL_MS);
+    // Pagina nascosta: niente battito, così la console la vede fuori (REG-982).
+    const id = setInterval(() => {
+      if (document.visibilityState !== "hidden") void poll();
+    }, POLL_MS);
     return () => clearInterval(id);
   }, [poll]);
+
+  // REG-982: «fuori pagina» subito. Uscita (scheda nascosta, app cambiata,
+  // finestra senza fuoco) → beacon away:true; ritorno → away:false + poll subito.
+  useEffect(() => {
+    if (!me) return;
+    let away = false;
+    const report = (next: boolean) => {
+      if (next === away) return;
+      away = next;
+      const body = JSON.stringify({ participantId: me.participantId, away: next });
+      const url = `/api/aula/live/${code}/presence`;
+      const sent = typeof navigator.sendBeacon === "function" && navigator.sendBeacon(url, body);
+      if (!sent) void fetch(url, { method: "POST", body, keepalive: true }).catch(() => {});
+      if (!next) void poll();
+    };
+    const leave = () => report(true);
+    const back = () => {
+      if (document.visibilityState === "visible") report(false);
+    };
+    const onVisibility = () => (document.visibilityState === "hidden" ? leave() : back());
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", leave);
+    window.addEventListener("blur", leave);
+    window.addEventListener("pageshow", back);
+    window.addEventListener("focus", back);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", leave);
+      window.removeEventListener("blur", leave);
+      window.removeEventListener("pageshow", back);
+      window.removeEventListener("focus", back);
+    };
+  }, [me, code, poll]);
 
   const join = useCallback(
     async (joinName: string, rejoinToken?: string) => {
