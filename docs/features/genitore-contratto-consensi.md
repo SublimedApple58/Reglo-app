@@ -71,7 +71,7 @@ Decisione del 9/12, come per il genitore: **niente codice SMS**. L'allievo legge
 - `lib/autoscuole/enrollment/contract-templates.ts`: `loadPublishedContract` (ultime versioni pubblicate) e `contractView` (`{ pages, docs }`), condivisi con la pagina del genitore.
 - `lib/autoscuole/enrollment/student-contract-service.ts`: `studentContractState` e `signAsStudent`. Nel registro `AutoscuolaSignature`: `signerType student`, `method app_confirm`, versioni, `textSha256`, IP, user agent più il dispositivo mandato dall'app (`app: …`), ora. Consenso privacy con `source app`. Lucchetto di transazione sull'allievo: due tocchi = una firma.
 - `app/api/students/[studentUserId]/contract/route.ts`:
-  - GET → `{ contract | null, signed, signedAt, minor, guardian }`;
+  - GET → `{ contract | null, signed, signedAt, onPaper, minor, guardian }`. `onPaper` (REG-872): allievo già iscritto all'accensione del Gestionale, contratto firmato su carta. Vale come firmato (`signed: true`, `signedAt: null`). Vedi [allievi-gia-iscritti.md](allievi-gia-iscritti.md);
   - POST `{ accept: true, device? }`: firma solo l'allievo stesso (403 alla segreteria), 409 `not_published` / `signed`.
 - **Minorenne**: firma la sua parte. «Contratto e privacy» conta **solo la firma dell'allievo**; quella del genitore è la voce «Firma del genitore». Se manca, il ragazzo non resta bloccato.
 - **Contratto non pubblicato**: la voce è `waiting` («In preparazione»), senza errori. Il passo dell'app lo dice e non propone la firma.

@@ -18,7 +18,8 @@ Interruttore generale del gestionale: fascicolo digitale (Fase 1), cassa e fattu
 |---|---|
 | `lib/services.ts` | `gestionaleEnabled` in `ServiceLimits`, `isGestionaleEnabled(services)` |
 | `lib/service-access.ts` | `requireGestionaleAccess()`: prima riga di ogni route o action del gestionale (errore `GESTIONALE_NOT_ACTIVE`). Ogni membro dell'autoscuola, allievi compresi; i ruoli li controlla la singola route |
-| `components/pages/Backoffice/BackofficeGestionaleCard.tsx` | Card dell'interruttore nel drawer dell'autoscuola (stesso schema di «Reglo Road») |
+| `components/pages/Backoffice/BackofficeGestionaleCard.tsx` | Card dell'interruttore nel drawer dell'autoscuola (stesso schema di «Reglo Road»); dal REG-872 anche la scelta «Allievi già iscritti» |
+| `lib/autoscuole/gestionale-switch-on.ts` | REG-872: scritture dell'accensione (in transazione) e `gestionaleSince` |
 | `components/pages/Backoffice/BackofficeCompaniesPage.tsx` | Monta la card sotto «Reglo Road» |
 | `tests/unit/services/gestionale-module.test.ts` | Spento di default, solo `true`, standalone, mai per i consorzi |
 
@@ -48,12 +49,28 @@ Al salvataggio dal backoffice con il modulo acceso, `updateCompanyService` lanci
 percorsi e stati nuovi. Da lì la pratica nasce e si chiude col percorso. Vedi
 `cases-deadlines.md`.
 
+Dal REG-872 il salvataggio e la conversione stanno in **una transazione**
+(`applyGestionaleSwitchOn`, `lib/autoscuole/gestionale-switch-on.ts`): se la
+conversione fallisce, il modulo non resta acceso a metà.
+
+## Allievi già iscritti all'accensione (REG-872)
+- `limits.gestionaleSince`: quando il modulo è stato acceso la prima volta. Lo
+  scrive il server e non cambia più; le autoscuole accese prima ricevono l'8/12.
+- `limits.gestionaleExistingStudents` (`skip` | `dossier`): per gli allievi che
+  c'erano già, se lasciarli come sono o chiedere il fascicolo a tutti. Si cambia
+  solo dal backoffice (card «Reglo Gestionale»); se manca, la sceglie una volta
+  il titolare nella web app.
+- Il contratto su carta dei già iscritti vale come firmato.
+
+Dettagli in [allievi-gia-iscritti.md](allievi-gia-iscritti.md).
+
 ## Salvataggio dei limits dal backoffice (fix 10/12/2026)
 «Salva modifiche» rimanda TUTTI i limits dell'autoscuola, anche quelli scritti
 altrove (es. `roadCustomMarkers`, array di oggetti dalle impostazioni Road).
 Lo schema sta in `lib/backoffice/company-limits-schema.ts`: qualsiasi valore JSON
-per le chiavi libere, tipi stretti per `gestionaleEnabled`, `roadEnabled`,
-`roadCustomMarkers`. Prima accettava solo array di stringhe/numeri e il
+per le chiavi libere, tipi stretti per `gestionaleEnabled`,
+`gestionaleExistingStudents` (REG-872), `roadEnabled`, `roadCustomMarkers`.
+`gestionaleSince` il form lo rimanda, ma il server lo ignora e tiene il suo. Prima accettava solo array di stringhe/numeri e il
 salvataggio falliva con «Invalid input» sulle autoscuole con segnalazioni Road
 personalizzate. Test: `tests/unit/backoffice/company-limits-schema.test.ts`.
 

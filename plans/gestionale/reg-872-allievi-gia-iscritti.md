@@ -89,19 +89,23 @@ C'è un'alternativa: una colonna additiva `CompanyMember.enrolledBeforeGestional
   - analisi di prodotto e risposte di Tiziano (17/12);
   - **Fase 1** (`ca8e563e`): regola server, A, contratto su carta, D;
   - **Fase 2** (`618f6272`): data di accensione, transazione, scelta nella card del backoffice;
-  - **Fase 3, codice** (`73dd419a`):
-    - `chooseExistingStudentsMode` in `lib/actions/autoscuole-fascicolo.actions.ts`: titolare o admin, modulo acceso, una volta sola;
-    - `components/pages/Autoscuole/fascicolo/ExistingStudentsDialog.tsx`: icona 3D cartellina, card selezionabili del DS (`SELECTABLE_CARD`), CTA `Button loading` con LoadingDots;
-    - montaggio in `components/Layout/AutoscuoleShell.tsx`: titolare, modulo acceso, scelta mancante, mai sopra l'annuncio delle novità; chiuso senza scegliere torna al prossimo accesso tramite sessionStorage;
-    - test: `tests/integration/autoscuole/reg872-existing-students-choice.test.ts`.
-- **In corso:** catture del dialog con Playwright, bloccate: sulla :3637 gira da 2 h 40 il dev server di un'altra sessione (worktree reg-978). La regola è al massimo un dev server e mai spegnere quelli altrui.
-  - Sul DB dev il modulo Gestionale è spento in tutte le autoscuole. Per la cattura serve una forzatura locale del montaggio nello shell, marcata «FORZATURA LOCALE», da togliere subito dopo e mai committata.
-- **Prossimo passo:**
-  - quando c'è il via per il dev server: `NEXTAUTH_URL=http://127.0.0.1:<porta> DOTENV_CONFIG_PATH=.env.dev NODE_OPTIONS=--require=dotenv/config npx next dev --turbopack -p <porta>`;
-  - sessione con `npx playwright test --project=setup`;
-  - catture ritagliate sul dialog a 1280 e 390 px in `/tmp/hiro-anteprime/reg-872/`;
-  - `git checkout --` della forzatura e `git diff | grep FORZATURA` vuoto;
-  - poi HIRO_SHOT e HIRO_FASE_FATTA 3/4.
+  - **Fase 3, codice** (`73dd419a`): `chooseExistingStudentsMode`, `ExistingStudentsDialog`, montaggio in `AutoscuoleShell`, test;
+  - **Fase 4, parte senza schermo** (17/12):
+    - nuovo `docs/features/allievi-gia-iscritti.md`;
+    - aggiornati `docs/INDEX.md`, `docs/impact-map.md` (sezione nuova e due collegamenti), `gestionale-module.md`, `fascicolo-web.md`, `cases-deadlines.md`, `anagrafica-allievo.md`, `genitore-contratto-consensi.md`.
+- **In corso:** niente. Si aspetta il richiamo, quando la :3637 della sessione reg-978 è libera (circa un'ora dal 17/12, ore 12:30).
+- **Prossimo passo (catture, una sessione sola):**
+  1. `uptime`; controllare che non giri nessun altro dev server (`ps aux | grep "next dev"`).
+  2. Forzatura locale in `components/Layout/AutoscuoleShell.tsx`: `asksExistingStudents` forzato a `true`, commento `// FORZATURA LOCALE REG-872 catture`. Sul DB dev il modulo è spento ovunque e i dati non si toccano. Per la card del backoffice non serve forzatura: i radio compaiono spuntando «Modulo attivo» nel drawer senza salvare (non salvare!).
+  3. `NEXTAUTH_URL=http://127.0.0.1:3637 DOTENV_CONFIG_PATH=.env.dev NODE_OPTIONS=--require=dotenv/config npx next dev --turbopack -p 3637`; scaldare le route con curl.
+  4. Sessione: `E2E_BASE_URL=http://127.0.0.1:3637 npx playwright test --project=setup` (titolare). Mai cat/grep larghi su `tests/e2e` o `docs/STAGING.md`, dove c'è la password. Il backoffice usa un login suo: vedi `docs/design-system.md` §8b e `scripts/backoffice-admin.ts`.
+  5. Script `.mjs` dentro il repo (poi da cancellare):
+     - dialog ritagliato sul `[data-testid=existing-students-dialog]` a 1280 e a 390, con e senza una scelta;
+     - card del backoffice a 390, 768 e 1280;
+     - controllo `scrollWidth === innerWidth` a 390;
+     - immagini in `/tmp/hiro-anteprime/reg-872/`.
+  6. Spegnere il proprio dev server; `git checkout -- components/Layout/AutoscuoleShell.tsx`; `git diff | grep FORZATURA` vuoto; cancellare lo script.
+  7. Stampare HIRO_SHOT per ogni immagine, poi HIRO_FASE_FATTA 3/4. Il resto della Fase 4 (QA su staging) solo col via.
 - **Decisioni:**
   - vedi «Decisioni di Tiziano sulle domande» e la Fase 1;
   - a modulo spento la scelta resta salvata ma i radio sono disattivati.
