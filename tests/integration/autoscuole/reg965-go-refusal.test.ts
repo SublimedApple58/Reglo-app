@@ -24,7 +24,15 @@ const NEVER_GATED = "00000000-0000-4000-8000-0000000000b5";
 
 const NOT_READY = "Il fascicolo non è completo: il via si dà quando è tutto a posto.";
 
-type Member = { userId: string; studentPhase: string; dossierGate: string | null; quizSeatGrantedAt: Date | null };
+type Member = {
+  userId: string;
+  studentPhase: string;
+  dossierGate: string | null;
+  quizSeatGrantedAt: Date | null;
+  /** REG-872: senza data = iscritto dopo l'accensione del modulo. */
+  createdAt?: Date;
+};
+const AFTER_SWITCH_ON = new Date("2026-12-16T10:00:00.000Z");
 
 /** Stato della prova: chi è l'attore, il modulo, gli allievi e chi ha il fascicolo completo. */
 const world = {
@@ -62,6 +70,7 @@ jest.mock("@/lib/service-access", () => {
 });
 jest.mock("@/lib/autoscuole/gestionale", () => ({
   isGestionaleEnabled: jest.fn(async () => world.moduleOn),
+  isGestionaleEnabledInLimits: jest.fn(() => world.moduleOn),
 }));
 jest.mock("@/lib/autoscuole/cache", () => ({
   AUTOSCUOLE_CACHE_SEGMENTS: { AGENDA: "agenda", PAYMENTS: "payments", SETTINGS: "settings" },
@@ -72,7 +81,7 @@ jest.mock("@/lib/autoscuole/cache", () => ({
   writeAutoscuoleCache: jest.fn(),
 }));
 jest.mock("@/lib/autoscuole/cached-service", () => ({
-  getCachedCompanyServiceLimits: jest.fn(async () => ({})),
+  getCachedCompanyServiceLimits: jest.fn(async () => world.limits),
 }));
 jest.mock("@/lib/autoscuole/push", () => ({
   sendAutoscuolaPushToUsers: jest.fn(async () => ({ sent: 0, failed: 0 })),
@@ -107,7 +116,9 @@ jest.mock("@/db/prisma", () => {
   const read = (name: string, op: string, args: { where?: Record<string, unknown> } | undefined) => {
     if (name === "companyMember" && (op === "findMany" || op === "findFirst")) {
       const ids = idsOf(args?.where);
-      const found = world.members.filter((m) => !ids || ids.includes(m.userId));
+      const found = world.members
+        .filter((m) => !ids || ids.includes(m.userId))
+        .map((m) => ({ ...m, createdAt: m.createdAt ?? AFTER_SWITCH_ON }));
       return op === "findMany" ? found : (found[0] ?? null);
     }
     if (name === "companyService" && op === "findFirst") return { limits: world.limits };
@@ -316,5 +327,27 @@ describe("cambio fase dal Riepilogo: non è una scorciatoia per il via (REG-965)
     expect(result.success).toBe(true);
     expect(readinessAskedFor).toEqual([]);
     expect(JSON.stringify(writes)).not.toContain("dossierGate");
+  });
+});
+
+describe("REG-872: allievo già iscritto all'accensione del modulo", () => {
+  const BEFORE_SWITCH_ON = new Date("2026-11-01T10:00:00.000Z");
+  beforeEach(() => {
+    world.members = [{ ...member(NEVER_GATED, "TEORIA", null), createdAt: BEFORE_SWITCH_ON }];
+  });
+
+  it("scelta «non disturbarli» (o non ancora fatta): il cambio fase passa, il fascicolo non si legge", async () => {
+    const result = await updateStudentPhase({ studentId: NEVER_GATED, phase: "PRATICA" });
+
+    expect(result.success).toBe(true);
+    expect(readinessAskedFor).toEqual([]);
+  });
+
+  it("scelta «fascicolo a tutti»: bloccato come chi aspetta la conferma, finché il fascicolo non è completo", async () => {
+    world.limits = { ...world.limits, gestionaleExistingStudents: "dossier" };
+    const result = await updateStudentPhase({ studentId: NEVER_GATED, phase: "PRATICA" });
+
+    expect(result).toEqual({ success: false, message: NOT_READY });
+    expect(writes).toEqual([]);
   });
 });

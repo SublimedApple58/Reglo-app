@@ -4,8 +4,14 @@ import { COMPANY_MAINTENANCE } from "@/lib/maintenance";
 import { prisma } from "@/db/prisma";
 import { getCachedCompanyServiceLimits } from "@/lib/autoscuole/cached-service";
 import { documentSettings } from "@/lib/autoscuole/documents";
+import {
+  signedOnPaperFor,
+  dossierActiveFor,
+  effectiveDossierGate,
+  existingStudentsPolicy,
+} from "@/lib/autoscuole/fascicolo/existing-students";
 import { dossierGateOf } from "@/lib/autoscuole/fascicolo/gate";
-import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
+import { isGestionaleEnabledInLimits } from "@/lib/autoscuole/gestionale";
 import { loadAppDossier } from "@/lib/autoscuole/student-checks/load-app-dossier";
 import { requireServiceAccess } from "@/lib/service-access";
 import { formatError } from "@/lib/utils";
@@ -30,7 +36,10 @@ function fascicoloErrorStatus(error: unknown): 400 | 401 | 500 {
  * fascicolo» in home e schermata con le voci (`loadAppDossier`: tutte le voci
  * che hanno già i dati sul server).
  *
- *   GET → { enabled: false }                       modulo «Gestionale» spento
+ *   GET → { enabled: false }                       modulo «Gestionale» spento,
+ *                                                  oppure allievo già iscritto
+ *                                                  all'accensione con la scelta
+ *                                                  «non disturbarli» (REG-872)
  *       → { enabled: true, done, total, complete, items }
  *
  * A modulo spento risponde subito, senza toccare il DB oltre alla cache delle
@@ -46,36 +55,39 @@ export async function GET() {
         { status: 403 },
       );
     }
-    if (!(await isGestionaleEnabled(membership.companyId))) {
+    // Dalla cache delle impostazioni: interruttore, scelta sui già iscritti
+    // (REG-872) e nomi dei documenti in più (REG-965).
+    const limits = (await getCachedCompanyServiceLimits(membership.companyId)) as Record<string, unknown> | null;
+    if (!isGestionaleEnabledInLimits(limits)) {
       return NextResponse.json({ success: true, data: { enabled: false } });
     }
-    // REG-965: i nomi dei documenti in più, per quelli rimandati indietro
-    // (dalla cache delle impostazioni: nessuna lettura in più).
-    const limits = await getCachedCompanyServiceLimits(membership.companyId).catch(() => null);
+    const member = await prisma.companyMember.findFirst({
+      where: { companyId: membership.companyId, userId: membership.userId },
+      select: { dossierGate: true, dossierApprovedAt: true, createdAt: true },
+    });
+    // REG-872: già iscritto all'accensione e l'autoscuola ha scelto di non
+    // disturbarlo → per l'app il fascicolo non c'è, come a modulo spento.
+    const policy = existingStudentsPolicy(limits);
+    if (member && !dossierActiveFor(member, policy)) {
+      return NextResponse.json({ success: true, data: { enabled: false } });
+    }
     const extraLabels = Object.fromEntries(
-      documentSettings((limits as Record<string, unknown> | null)?.gestionaleDocuments).extra.map((extra) => [
-        `other:${extra.key}`,
-        extra.label,
-      ]),
+      documentSettings(limits?.gestionaleDocuments).extra.map((extra) => [`other:${extra.key}`, extra.label]),
     );
 
-    const [dossier, member] = await Promise.all([
-      loadAppDossier({
-        companyId: membership.companyId,
-        studentId: membership.userId,
-        licenseCategory: membership.licenseCategory ?? null,
-        extraLabels,
-      }),
-      prisma.companyMember.findFirst({
-        where: { companyId: membership.companyId, userId: membership.userId },
-        select: { dossierGate: true, dossierApprovedAt: true },
-      }),
-    ]);
+    const dossier = await loadAppDossier({
+      companyId: membership.companyId,
+      studentId: membership.userId,
+      licenseCategory: membership.licenseCategory ?? null,
+      extraLabels,
+      signedOnPaper: member ? signedOnPaperFor(member, policy) : false,
+    });
     // REG-866: `pending_review` = la segreteria non ha ancora approvato il
     // fascicolo, l'app non fa entrare nella home. Separato dalla fase.
+    // REG-872: per un già iscritto conta la scelta dell'autoscuola.
     const data = {
       ...dossier,
-      gate: dossierGateOf(member),
+      gate: dossierGateOf(member ? { dossierGate: effectiveDossierGate(member, policy) } : null),
       approvedAt: member?.dossierApprovedAt?.toISOString() ?? null,
     };
 

@@ -74,6 +74,7 @@ import { BackofficeCompanyDocumentsDialog } from "@/components/pages/Backoffice/
 import { BackofficeCompanyPlanDialog } from "@/components/pages/Backoffice/BackofficeCompanyPlanDialog";
 import type { BackofficeCompanyLimits } from "@/lib/backoffice/company-limits-schema";
 import { BackofficeGestionaleCard } from "@/components/pages/Backoffice/BackofficeGestionaleCard";
+import { existingStudentsChoice } from "@/lib/autoscuole/fascicolo/existing-students";
 import {
   DEFAULT_SERVICE_LIMITS,
   affiliateConsorzioId,
@@ -188,6 +189,7 @@ function AutoscuolaDrawerContent({
   const aulaEnabled = Boolean(limits.aulaEnabled);
   const roadEnabled = limits.roadEnabled === true;
   const gestionaleEnabled = limits.gestionaleEnabled === true;
+  const gestionaleExistingStudents = existingStudentsChoice(limits as Record<string, unknown>);
   const secretaryOnly = Boolean(limits.secretaryOnly);
   const isConsortiumMode = limits.accountKind === "consorzio";
 
@@ -839,6 +841,8 @@ function AutoscuolaDrawerContent({
       <BackofficeGestionaleCard
         enabled={gestionaleEnabled}
         onChange={(next) => setLimits((prev) => ({ ...prev, gestionaleEnabled: next }))}
+        existingStudents={gestionaleExistingStudents}
+        onExistingStudentsChange={(next) => setLimits((prev) => ({ ...prev, gestionaleExistingStudents: next }))}
       />
 
       {/* ── Quiz Teoria — Gestione licenze (visibile solo se TEORIA è attiva) ── */}

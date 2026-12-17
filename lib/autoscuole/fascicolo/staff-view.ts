@@ -172,7 +172,8 @@ export type StaffFascicoloInput = {
   /** `bySchool`: l'ha caricata la segreteria dal web (REG-965), non l'allievo dall'app. */
   photo: { url: string | null; present: boolean; verifiedAt: string | null; verifiedBy: string | null; bySchool?: boolean };
   signature: { url: string | null; present: boolean; bySchool?: boolean };
-  contract: { signedAt: string | null; docs: Array<{ title: string; body: string }> };
+  /** `onPaper`: già iscritto all'accensione del modulo, firmato su carta (REG-872). */
+  contract: { signedAt: string | null; onPaper?: boolean; docs: Array<{ title: string; body: string }> };
   guardian: {
     firstName: string | null;
     lastName: string | null;
@@ -182,6 +183,11 @@ export type StaffFascicoloInput = {
     reviewedAt: string | null;
     reviewedBy: string | null;
   } | null;
+  /**
+   * REG-872: già iscritto all'accensione del modulo, il genitore ha firmato su
+   * carta (solo se non ha firmato dal link: in quel caso vale `guardian`).
+   */
+  guardianOnPaper?: boolean;
   dossier: AppDossier;
   /** Richieste «da rifare» vive (`redo.ts`): aperte, oppure rifatte e da confermare. */
   redos?: ReadonlyArray<ActiveRedo & { requestedBy?: string | null }>;
@@ -858,8 +864,12 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
     row(
       "contract",
       "Contratto e privacy",
-      contract.signedAt ? `Firmato da ${firstName} il ${dayLabel(contract.signedAt, today)}` : null,
-      contract.signedAt ? noValue : missingValue("Da firmare"),
+      contract.signedAt
+        ? `Firmato da ${firstName} il ${dayLabel(contract.signedAt, today)}`
+        : contract.onPaper
+          ? "Firmato su carta, prima del gestionale"
+          : null,
+      contract.signedAt || contract.onPaper ? noValue : missingValue("Da firmare"),
       null,
       entries.contract ? "contract" : null,
     ),
@@ -872,10 +882,18 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
         guardianName || "Genitore",
         guardian?.status === "completed"
           ? `Ha firmato${guardian.signedAt ? ` il ${dayLabel(guardian.signedAt, today)}` : ""} dal link`
-          : guardian
-            ? "Il link è partito, non ha ancora firmato"
-            : `${firstName} non l'ha ancora indicato`,
-        guardian?.status !== "completed" ? missingValue("In attesa") : guardianNeeds ? confirmValue("Da guardare") : noValue,
+          : input.guardianOnPaper
+            ? "Firmato su carta, prima del gestionale"
+            : guardian
+              ? "Il link è partito, non ha ancora firmato"
+              : `${firstName} non l'ha ancora indicato`,
+        guardian?.status === "completed"
+          ? guardianNeeds
+            ? confirmValue("Da guardare")
+            : noValue
+          : input.guardianOnPaper
+            ? noValue
+            : missingValue("In attesa"),
         null,
         entries.guardian ? "guardian" : null,
       ),

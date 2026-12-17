@@ -4,6 +4,7 @@ import { createHash } from "crypto";
 
 import { prisma } from "@/db/prisma";
 import { needsSignature } from "@/lib/autoscuole/enrollment";
+import { loadSignedOnPaper } from "@/lib/autoscuole/fascicolo/existing-students-server";
 import {
   contractView,
   loadPublishedContract,
@@ -29,9 +30,11 @@ export const STUDENT_SIGN_METHOD = "app_confirm";
 export type StudentContractState = {
   /** null finché l'autoscuola non pubblica il contratto (la firma aspetta). */
   contract: ContractView | null;
-  /** Ha già firmato le versioni in vigore. */
+  /** Ha già firmato le versioni in vigore (o su carta, vedi `onPaper`). */
   signed: boolean;
   signedAt: string | null;
+  /** REG-872: già iscritto all'accensione del modulo, firmato su carta. */
+  onPaper: boolean;
   minor: boolean;
   /** Il genitore (minorenni): nome e se ha già firmato. */
   guardian: { name: string | null; signed: boolean } | null;
@@ -46,20 +49,23 @@ async function loadStudentSignatures(companyId: string, studentId: string) {
 }
 
 export async function studentContractState(companyId: string, studentId: string): Promise<StudentContractState> {
-  const [templates, signatures, ctx] = await Promise.all([
+  const [templates, signatures, ctx, onPaper] = await Promise.all([
     loadPublishedContract(companyId),
     loadStudentSignatures(companyId, studentId),
     loadGuardianContext(companyId, studentId),
+    loadSignedOnPaper(prisma, companyId, studentId),
   ]);
-  const signed =
+  const signedInApp =
     templates.contract !== null &&
     !needsSignature(signatures, "contract", templates.contract) &&
     !needsSignature(signatures, "privacy", templates.privacy);
+  const signed = signedInApp || onPaper;
   const g = ctx.guardian;
   return {
     contract: contractView(templates),
     signed,
-    signedAt: signed ? (signatures[0]?.signedAt.toISOString() ?? null) : null,
+    signedAt: signedInApp ? (signatures[0]?.signedAt.toISOString() ?? null) : null,
+    onPaper: onPaper && !signedInApp,
     minor: ctx.minor,
     guardian: g
       ? {

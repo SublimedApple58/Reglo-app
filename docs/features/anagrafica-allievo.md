@@ -42,7 +42,7 @@ Accesso comune a tutti i dati del fascicolo: `lib/gestionale/student-access.ts` 
 - `userNameFieldsFromFull(full)` → per chi manda il nome tutto insieme (registrazione, vecchie app, impostazioni web): due parole si separano, altrimenti solo `name` e nome/cognome vuoti;
 - `syncDerivedUserName(userId)` → dopo un `PATCH personal-data` che tocca nome o cognome; solo se ci sono entrambi.
 
-`PATCH /api/mobile/profile` accetta `firstName` + `lastName` (o il vecchio `name`). A modulo Gestionale acceso un nome **diverso** da quello salvato è rifiutato con 403 `name_locked` («Il nome lo cambia la segreteria»); lo stesso nome rimandato dalle vecchie app insieme al cellulare passa. `/api/mobile/me` e il login danno anche `firstName`/`lastName`.
+`PATCH /api/mobile/profile` accetta `firstName` + `lastName` (o il vecchio `name`). A modulo Gestionale acceso un nome **diverso** da quello salvato è rifiutato con 403 `name_locked` («Il nome lo cambia la segreteria»); lo stesso nome rimandato dalle vecchie app insieme al cellulare passa. Dal REG-872 il blocco vale solo per gli allievi con il fascicolo attivo (mai per lo staff, né per i già iscritti quando l'autoscuola ha scelto di lasciarli come sono). Un cellulare cambiato insieme a un nome rifiutato si salva lo stesso: 403 con `phoneSaved: true` e «Il cellulare è salvato. …». `/api/mobile/me` e il login danno anche `firstName`/`lastName`.
 
 Allineamento dei dati esistenti: `scripts/reg-966-align-user-names.mjs` (anteprima di default, `--apply` scrive, `--restore <file>` torna indietro; backup in `~/Developer/reglo/backups/reg-966/`). Regole: nome e cognome presenti → `name` ricomposto; solo `name` di due parole → separato; il resto non si tocca.
 

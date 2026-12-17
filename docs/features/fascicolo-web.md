@@ -70,6 +70,7 @@ Una foto caricata dalla segreteria è già verificata (`photoVerifiedKey`); nell
 - Chi **si registra dall'app** nasce «In attesa» con il cancello chiuso, qualunque sia «Chi si registra dall'app parte da». L'app non lo fa entrare nella home finché la segreteria non approva.
 - Approvare e dare il via sono **un gesto solo**. L'impostazione decide la fase: Teoria o Foglio rosa → ci passa da solo; «In attesa» → la sceglie la segreteria (anche lasciarlo «In attesa»: approvato entra comunque nella home).
 - Chi non è mai passato dal cancello (`dossierGate` null) non viene mai bloccato dall'app.
+- **REG-872, allievi già iscritti all'accensione**: il cancello si **ricava** (`effectiveDossierGate`, `existing-students.ts`) dalla scelta dell'autoscuola. Con `skip` è sempre aperto (anche se un Primo accesso vecchio l'aveva chiuso). Con `dossier` è chiuso finché non c'è il via. Lo leggono la route dell'app, «Da fare oggi», la scheda, «Dai il via» e il cambio fase. Le firme su carta valgono come fatte: contratto e, per i minorenni, firma del genitore. Vedi [allievi-gia-iscritti.md](allievi-gia-iscritti.md).
 
 ### Il via solo a fascicolo completo (REG-965)
 
@@ -92,6 +93,7 @@ L'allievo **creato dalla segreteria** entra subito nell'app solo se, al primo ac
 - Voci che contano (`FIRST_ACCESS_ITEMS`): dati anagrafici, codice fiscale, documento, residenza, foto e firma, certificato medico. Contratto e firma del genitore no.
 - Una voce «da guardare» conta come presente. Un'immagine di autore sconosciuto non conta come dell'allievo.
 - Si decide una volta sola: si scrive solo dove `dossierGate` è null.
+- REG-872: non tocca i già iscritti all'accensione del modulo, che seguono la scelta dell'autoscuola.
 
 ## «Chiedi di rifare» (REG-865)
 
@@ -112,7 +114,7 @@ Foto verificata (migrazione `20261210010000_reg865_photo_verified`): `User.photo
 
 ## Contratto per l'app
 
-`GET /api/autoscuole/me/fascicolo` (vedi [controlli-allievo.md](controlli-allievo.md)) risponde `{ enabled: false }` a modulo spento. Acceso:
+`GET /api/autoscuole/me/fascicolo` (vedi [controlli-allievo.md](controlli-allievo.md)) risponde `{ enabled: false }` a modulo spento, e anche (REG-872) all'allievo già iscritto all'accensione quando l'autoscuola ha scelto di lasciarli come sono. Acceso:
 
 ```json
 { "enabled": true, "gate": "pending_review", "approvedAt": null, "done": 5, "total": 7, "complete": false, "items": [], "extraDocuments": [] }
@@ -150,11 +152,12 @@ Solo push. Il recupero nell'elenco dell'app (`GET /api/autoscuole/notifications`
 | `lib/autoscuole/fascicolo/staff-view.ts`, `todo.ts`, `redo.ts`, `redo-content.ts`, `gate-phase.ts` | Regole pure: vista, «Da fare oggi», richieste di rifare, impronta del contenuto, fase all'approvazione |
 | `lib/autoscuole/fascicolo/staff-rows.ts`, `load-staff-fascicolo.ts` | Letture |
 | `lib/autoscuole/fascicolo/gate.ts`, `first-access-gate.ts` | Cancello, approvazione, «Primo accesso» |
+| `lib/autoscuole/fascicolo/existing-students.ts`, `existing-students-server.ts` | REG-872: già iscritti all'accensione, cancello ricavato, contratto su carta |
 | `lib/autoscuole/fascicolo/notifications.ts` | Recupero delle due push |
-| `lib/actions/autoscuole-fascicolo.actions.ts` | Foto guardata, firma del genitore guardata, via |
+| `lib/actions/autoscuole-fascicolo.actions.ts` | Foto guardata, firma del genitore guardata, via; scelta del titolare sui già iscritti (REG-872) |
 | `app/api/students/[studentUserId]/fascicolo`, `redo/[target]`, `documents/uploads/file`, `media/[kind]` | Route |
 | `app/api/autoscuole/fascicolo-todo` | «Da fare oggi» |
-| `components/pages/Autoscuole/fascicolo/*` | `StudentFascicoloTab`, `FascicoloEntryDialog`, `FascicoloTodoList`, `GiveGoDialog`, `fascicolo-save.ts`, `fascicolo-upload.ts`, `fascicolo-ui.tsx` |
+| `components/pages/Autoscuole/fascicolo/*` | `StudentFascicoloTab`, `FascicoloEntryDialog`, `FascicoloTodoList`, `GiveGoDialog`, `ExistingStudentsDialog` (REG-872), `fascicolo-save.ts`, `fascicolo-upload.ts`, `fascicolo-ui.tsx` |
 | `components/ui/drag-segmented.tsx` | Segmented trascinabile; dal REG-965 accetta `value: null` (niente scelto) |
 
 ## Regole di interfaccia
