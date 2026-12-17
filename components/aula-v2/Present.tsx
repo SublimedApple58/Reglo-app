@@ -7,6 +7,7 @@ import s from "@/components/sala-quiz/sala.module.css";
 import type { LivePresentation } from "@/lib/aula/v2-preview";
 import { SlideView } from "./SlideView";
 import { QuizSheet } from "./QuizSheet";
+import { sceneFor } from "@/lib/aula/scenes";
 import a from "./aula.module.css";
 
 const svg = (d: string, size = 22) => (
@@ -21,15 +22,22 @@ export function AulaPresent({
   initialSlide,
   backHref,
   vista,
+  initialStep = 0,
 }: {
   pres: LivePresentation;
   initialSlide: number;
+  initialStep?: number;
   backHref: string;
   vista?: string;
 }) {
   const router = useRouter();
   const total = pres.slides.length;
   const [i, setI] = useState(Math.min(Math.max(initialSlide, 0), total - 1));
+  /** Slide che sta uscendo in dissolvenza (come nel deck). */
+  const [out, setOut] = useState<number | null>(null);
+  /** Passi fatti nell'animazione della slide corrente. */
+  const [step, setStep] = useState(initialStep);
+  const outTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [revealed, setRevealed] = useState<Set<number>>(() => new Set(vista === "soluzione" ? [initialSlide] : []));
   const [awake, setAwake] = useState(true);
   const [index, setIndex] = useState(vista === "indice");
@@ -48,7 +56,31 @@ export function AulaPresent({
     else wake();
   }, [wake, vista]);
 
-  const go = useCallback((d: number) => setI((x) => Math.min(total - 1, Math.max(0, x + d))), [total]);
+  const stepsHere = (n: number) => {
+    const sl = pres.slides[n];
+    return sl?.kind === "scene" ? (sceneFor(sl.r2Key)?.steps.length ?? 0) : 0;
+  };
+  const jump = useCallback(
+    (n: number) => {
+      const to = Math.min(total - 1, Math.max(0, n));
+      if (to === i) return;
+      setOut(i);
+      setI(to);
+      setStep(0);
+      if (outTimer.current) clearTimeout(outTimer.current);
+      outTimer.current = setTimeout(() => setOut(null), 320);
+    },
+    [i, total],
+  );
+  // Avanti: nelle animazioni prima i passi (un veicolo alla volta), poi la slide dopo.
+  const go = useCallback(
+    (d: number) => {
+      if (d > 0 && step < stepsHere(i)) setStep(step + 1);
+      else jump(i + d);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [i, step, jump],
+  );
   const exit = useCallback(() => {
     if (document.fullscreenElement) void document.exitFullscreen();
     router.push(backHref);
@@ -81,6 +113,11 @@ export function AulaPresent({
         <div className={a.stage} onClick={(e) => {
             if (!(e.target as HTMLElement).closest("button")) go(1);
           }}>
+          {out !== null && out !== i ? (
+            <div key={`out${out}`} className={a.slideOut} style={{ position: "absolute", inset: 0 }}>
+              <SlideView slide={pres.slides[out]} assets={pres.assets} animate={false} sceneStep={stepsHere(out)} />
+            </div>
+          ) : null}
           <SlideView
             key={i}
             slide={slide}
@@ -89,6 +126,8 @@ export function AulaPresent({
             onReveal={() => setRevealed((r) => new Set(r).add(i))}
             onQuiz={() => setQuizFor(section?.title ?? null)}
             onNext={() => go(1)}
+            sceneStep={step}
+            onReplay={() => setStep(0)}
           />
         </div>
 
@@ -145,7 +184,7 @@ export function AulaPresent({
                 type="button"
                 className={cx(a.indexRow, on && a.indexOn)}
                 onClick={() => {
-                  setI(x.start);
+                  jump(x.start);
                   setIndex(false);
                 }}
               >

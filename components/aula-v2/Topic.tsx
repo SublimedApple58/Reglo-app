@@ -4,12 +4,12 @@ import { useMemo, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import type { TheoryBlock, TheoryTopicResponse } from "@/components/sala-quiz/api";
 import { LessonBody, SourcesSheet } from "@/components/sala-quiz/Theory";
-import { Button, IconBack, IconButton, Segmented, Sheet, cascade, cx } from "@/components/sala-quiz/ui";
+import { Button, Segmented, Sheet, cascade, cx } from "@/components/sala-quiz/ui";
 import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
 import { blocksToSlides } from "@/lib/aula/theory-slides";
 import type { TheoryBlocks } from "@/lib/autoscuole/quiz-theory-blocks";
 import s from "@/components/sala-quiz/sala.module.css";
-import { AulaShell, BASE } from "./Shell";
+import { AulaBack, AulaShell, BASE } from "./Shell";
 import { QuizSheet } from "./QuizSheet";
 import a from "./aula.module.css";
 
@@ -130,12 +130,7 @@ export function AulaTopic({
   return (
     <AulaShell school={school}>
       <div className={s.screenHead} style={{ paddingTop: 32, paddingBottom: 20 }}>
-        <IconButton
-          label="Indietro"
-          onClick={() => (dirty ? setLeave(true) : router.push(`${BASE}/argomenti/${data.chapter.chapterNumber}`))}
-        >
-          <IconBack />
-        </IconButton>
+        <AulaBack onClick={() => (dirty ? setLeave(true) : router.push(`${BASE}/argomenti/${data.chapter.chapterNumber}`))} />
         <h1
           className={cx(s.largeTitle, s.lessonTitle, s.enter)}
           style={{ ...cascade(0), marginTop: 20, display: "flex", alignItems: "center", gap: 16 }}
@@ -220,18 +215,18 @@ export function AulaTopic({
                   </Button>
                 </div>
               </section>
-              {isOwner ? (
-                <div style={{ marginTop: 16 }}>
-                  <Button variant="outline" block onClick={startEdit}>
-                    Modifica la lezione
-                  </Button>
-                </div>
-              ) : null}
-              {t.sources.length > 0 ? (
-                <div style={{ marginTop: 12 }}>
-                  <Button variant="outline" block onClick={() => setSources("all")}>
-                    Fonti della lezione
-                  </Button>
+              {isOwner || t.sources.length > 0 ? (
+                <div className={a.quietLinks}>
+                  {isOwner ? (
+                    <button type="button" className={a.quietLink} onClick={startEdit}>
+                      Modifica la lezione
+                    </button>
+                  ) : null}
+                  {t.sources.length > 0 ? (
+                    <button type="button" className={a.quietLink} onClick={() => setSources("all")}>
+                      Fonti della lezione
+                    </button>
+                  ) : null}
                 </div>
               ) : null}
               {mine && isOwner ? (

@@ -4,9 +4,9 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
 import type { SlideBlock } from "@/lib/aula/slides";
-import { Button, IconBack, IconButton, IconChevron, Row, Sheet, cascade, cx } from "@/components/sala-quiz/ui";
+import { Button, IconChevron, Row, Sheet, cascade, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
-import { AulaShell, BASE, MoreMenu } from "./Shell";
+import { AulaBack, AulaShell, BASE, MoreMenu } from "./Shell";
 import { SlideView, type LiveSlide, type SlideAssets } from "./SlideView";
 import a from "./aula.module.css";
 
@@ -19,9 +19,7 @@ export function AulaDecks({ school, decks, vista }: { school: string; decks: Dec
   return (
     <AulaShell school={school}>
       <div className={s.screenHead} style={{ paddingTop: 32, paddingBottom: 8 }}>
-        <IconButton label="Indietro" onClick={() => router.push(BASE)}>
-          <IconBack />
-        </IconButton>
+        <AulaBack onClick={() => router.push(BASE)} />
         <h1 className={cx(s.largeTitle, s.enter)} style={{ ...cascade(0), marginTop: 20 }}>
           Le tue presentazioni
         </h1>
@@ -114,9 +112,7 @@ export function AulaDeckEditor({
   return (
     <div className={s.root}>
       <header className={a.edTop}>
-        <IconButton label="Indietro" onClick={() => router.push(`${BASE}/presentazioni`)}>
-          <IconBack />
-        </IconButton>
+        <AulaBack onClick={() => router.push(`${BASE}/presentazioni`)} />
         <div className={a.edName}>
           <input
             className={a.edNameInput}

@@ -1,15 +1,57 @@
 "use client";
 
+import { useEffect, useState, type ReactNode } from "react";
 import type { SlideBlock } from "@/lib/aula/slides";
 import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
 import { cx } from "@/components/sala-quiz/ui";
+import { sceneFor } from "@/lib/aula/scenes";
+import { SceneView } from "./Scene";
 import a from "./aula.module.css";
+
+/** I numeri con l'unità (50 km/h, 100 metri) contano fino al loro valore, come nel deck. */
+const COUNT_RE = /(\d{2,3})(\s?(?:km\/h|metri|m\b|%))/g;
+
+function Count({ to, delay }: { to: number; delay: number }) {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const t0 = performance.now() + delay;
+    const tick = (now: number) => {
+      const p = Math.min(1, Math.max(0, (now - t0) / 400));
+      setV(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [to, delay]);
+  return <span className={a.count}>{v}</span>;
+}
+
+function withCounts(text: string, animate: boolean): ReactNode {
+  if (!animate) return text;
+  const out: ReactNode[] = [];
+  let last = 0;
+  for (const m of text.matchAll(COUNT_RE)) {
+    out.push(text.slice(last, m.index));
+    out.push(<Count key={m.index} to={Number(m[1])} delay={220} />);
+    out.push(m[2]);
+    last = (m.index ?? 0) + m[0].length;
+  }
+  if (!out.length) return text;
+  out.push(text.slice(last));
+  return out;
+}
+
+/** Ingresso sfalsato come nel deck: ogni elemento sale e compare, uno dopo l'altro. */
+const k = (n: number) => ({ ["--k" as string]: n });
 
 /** Una slide della presentazione generata dal vivo dalla lezione. */
 export type LiveSlide =
   | { kind: "cover"; chapterNumber: number; title: string; sub: string }
   | { kind: "topicTitle"; title: string; kicker: string }
   | { kind: "blocks"; blocks: SlideBlock[] }
+  /** Figura del quiz con la sua animazione (lib/aula/scenes.ts). */
+  | { kind: "scene"; r2Key: string; heading: string }
   | { kind: "end"; topicTitle: string; nextTitle: string | null };
 
 export type SlideAssets = {
@@ -25,6 +67,8 @@ export function SlideView({
   onQuiz,
   onNext,
   animate = true,
+  sceneStep = 0,
+  onReplay,
 }: {
   slide: LiveSlide;
   assets: SlideAssets;
@@ -33,35 +77,53 @@ export function SlideView({
   onQuiz?: () => void;
   onNext?: () => void;
   animate?: boolean;
+  sceneStep?: number;
+  onReplay?: () => void;
 }) {
-  const style = animate ? undefined : { animation: "none" };
+  const style = undefined;
+  const still = !animate && a.still;
+  if (slide.kind === "scene") {
+    const scene = sceneFor(slide.r2Key);
+    if (scene)
+      return (
+        <div className={cx(a.slide, still)}>
+          <SceneView
+            scene={scene}
+            step={sceneStep}
+            heading={slide.heading}
+            figureUrl={assets.images[slide.r2Key] ?? null}
+            onReplay={() => onReplay?.()}
+          />
+        </div>
+      );
+  }
   if (slide.kind === "cover") {
     const icon = quizChapterIconSrc(slide.chapterNumber);
     return (
-      <div className={cx(a.slide, a.slideCenter)} style={style}>
+      <div className={cx(a.slide, a.slideCenter, still)} style={style}>
         {icon ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img className={a.coverIcon} src={icon} alt="" />
+          <img className={cx(a.coverIcon, a.inPop)} style={k(0)} src={icon} alt="" />
         ) : null}
-        <h1>{slide.title}</h1>
-        <p className={a.slideSub}>{slide.sub}</p>
+        <h1 className={a.in} style={k(1)}>{slide.title}</h1>
+        <p className={cx(a.slideSub, a.in)} style={k(2)}>{slide.sub}</p>
       </div>
     );
   }
   if (slide.kind === "topicTitle") {
     return (
-      <div className={cx(a.slide, a.slideCenter)} style={style}>
-        <p className={a.slideKicker}>{slide.kicker}</p>
-        <h1>{slide.title}</h1>
+      <div className={cx(a.slide, a.slideCenter, still)} style={style}>
+        <p className={cx(a.slideKicker, a.in)} style={k(0)}>{slide.kicker}</p>
+        <h1 className={a.in} style={k(1)}>{slide.title}</h1>
       </div>
     );
   }
   if (slide.kind === "end") {
     return (
-      <div className={cx(a.slide, a.slideCenter, a.slideEnd)} style={style}>
-        <p className={a.slideKicker}>Fine del tema</p>
-        <h1>{slide.topicTitle}</h1>
-        <div className={a.endBtns}>
+      <div className={cx(a.slide, a.slideCenter, a.slideEnd, still)} style={style}>
+        <p className={cx(a.slideKicker, a.in)} style={k(0)}>Fine del tema</p>
+        <h1 className={a.in} style={k(1)}>{slide.topicTitle}</h1>
+        <div className={cx(a.endBtns, a.in)} style={k(2)}>
           <button type="button" className={cx(a.endBtn, a.endBtnPrimary)} onClick={onQuiz}>
             Quiz in classe su questo tema
           </button>
@@ -75,6 +137,7 @@ export function SlideView({
     );
   }
 
+  if (slide.kind === "scene") return <div className={a.slide} />;
   const blocks = slide.blocks;
   const heading = blocks.find((b) => b.type === "heading") as Extract<SlideBlock, { type: "heading" }> | undefined;
   const quiz = blocks.find((b) => b.type === "quizRef") as Extract<SlideBlock, { type: "quizRef" }> | undefined;
@@ -82,14 +145,14 @@ export function SlideView({
     const q = assets.questions[quiz.questionId];
     if (!q) return <div className={a.slide} style={style} />;
     return (
-      <div className={a.slide} style={style}>
-        <p className={a.slideKicker} style={{ margin: 0 }}>
+      <div className={cx(a.slide, still)} style={style}>
+        <p className={cx(a.slideKicker, a.in)} style={{ margin: 0, ...k(0) }}>
           Vero o falso?
         </p>
         <div className={a.slideQ}>
           <div>
-            <p className={a.slideQText}>{q.questionText}</p>
-            <div className={a.slideAnswers}>
+            <p className={cx(a.slideQText, a.in)} style={k(1)}>{q.questionText}</p>
+            <div className={cx(a.slideAnswers, a.in)} style={k(2)}>
               {[true, false].map((v) => (
                 <span
                   key={String(v)}
@@ -115,7 +178,7 @@ export function SlideView({
             </div>
           </div>
           {q.imageUrl ? (
-            <div className={a.slideQImg}>
+            <div className={cx(a.slideQImg, a.inPop)} style={k(2)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={q.imageUrl} alt="" />
             </div>
@@ -130,13 +193,13 @@ export function SlideView({
   const trap = heading?.text === "Attenzione nei quiz";
 
   return (
-    <div className={cx(a.slide, trap && a.slideTrap)} style={style}>
-      {heading ? <h1>{heading.text}</h1> : null}
+    <div className={cx(a.slide, trap && a.slideTrap, still)} style={style}>
+      {heading ? <h1 className={a.in} style={k(0)}>{heading.text}</h1> : null}
       {texts.length ? (
         <div className={a.slideTexts}>
           {texts.map((t, i) => (
-            <p key={i} className={a.slideText}>
-              {t.text}
+            <p key={i} className={cx(a.slideText, a.in)} style={k(1 + i)}>
+              {withCounts(t.text, animate)}
               {t.note ? <span className={a.slideNote}>{t.note}</span> : null}
             </p>
           ))}
@@ -145,14 +208,16 @@ export function SlideView({
       {bullets ? (
         <ul className={a.slideBullets}>
           {bullets.items.map((it, i) => (
-            <li key={i}>{it}</li>
+            <li key={i} className={a.in} style={k(1 + i)}>
+              {withCounts(it, animate)}
+            </li>
           ))}
         </ul>
       ) : null}
       {images.length ? (
         <div className={a.slideImgs}>
           {images.map((im, i) => (
-            <figure key={i} className={a.slideImg}>
+            <figure key={i} className={cx(a.slideImg, a.inPop)} style={k(1 + texts.length + i)}>
               <div>
                 {assets.images[im.r2Key] ? (
                   // eslint-disable-next-line @next/next/no-img-element

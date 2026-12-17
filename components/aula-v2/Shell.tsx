@@ -34,6 +34,17 @@ export function AulaShell({ school, children }: { school: string; children: Reac
   );
 }
 
+/** Freccia indietro nuda (niente tondo grigio): area di tocco 44 px. */
+export function AulaBack({ onClick }: { onClick: () => void }) {
+  return (
+    <button type="button" className={a.back} aria-label="Indietro" onClick={onClick}>
+      <svg width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+  );
+}
+
 export const IconMore = () => (
   <svg width={20} height={20} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
     <circle cx="5" cy="12" r="2" />

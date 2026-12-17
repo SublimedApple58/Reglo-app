@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
-import { Button, IconBack, IconButton, Sheet, cascade, cx } from "@/components/sala-quiz/ui";
+import { Button, Sheet, cascade, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
-import { AulaShell, BASE, MoreMenu, plural } from "./Shell";
+import { AulaBack, AulaShell, BASE, MoreMenu, plural } from "./Shell";
 import { QuizSheet } from "./QuizSheet";
 import a from "./aula.module.css";
 
@@ -42,9 +42,7 @@ export function AulaChapter({
   return (
     <AulaShell school={school}>
       <div className={s.screenHead} style={{ paddingTop: 32, paddingBottom: 8 }}>
-        <IconButton label="Indietro" onClick={() => router.push(BASE)}>
-          <IconBack />
-        </IconButton>
+        <AulaBack onClick={() => router.push(BASE)} />
         <h1
           className={cx(s.largeTitle, s.lessonTitle, s.enter)}
           style={{ ...cascade(0), marginTop: 20, display: "flex", alignItems: "center", gap: 16 }}

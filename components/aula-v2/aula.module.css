@@ -95,6 +95,57 @@
   flex: 1;
   min-width: 0;
 }
+/* Freccia indietro nuda: niente tondo, solo il segno; il tocco resta 44 px. */
+.back {
+  width: 44px;
+  height: 44px;
+  margin-left: -10px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    opacity 200ms var(--ease),
+    transform 200ms var(--ease);
+}
+.back:hover {
+  opacity: 0.6;
+}
+.back:active {
+  transform: translateX(-2px);
+}
+.back:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+/* Livello 3 sotto la card «In classe»: collegamenti discreti, non bottoni. */
+.quietLinks {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+.quietLink {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: text-decoration-color 200ms var(--ease);
+}
+.quietLink:hover {
+  text-decoration-color: var(--ink);
+}
 .asideMeta {
   margin-top: 20px;
   font-size: 15px;
@@ -299,13 +350,220 @@
   padding: 7cqh 7cqw 9cqh;
   display: flex;
   flex-direction: column;
-  animation: slideIn 250ms var(--ease) both;
+  animation: slideIn 300ms var(--ease) both;
 }
+/* Come nel deck: la slide nuova entra in dissolvenza mentre la vecchia esce,
+   poi gli elementi salgono uno dopo l'altro. Durate 300–380 ms, curva
+   morbida senza rimbalzi, mai spente da «Riduci movimento». */
 @keyframes slideIn {
   from {
     opacity: 0;
-    transform: translateX(1.2cqw);
   }
+}
+.slideOut {
+  pointer-events: none;
+  animation: slideOut 300ms var(--ease) both;
+}
+@keyframes slideOut {
+  to {
+    opacity: 0;
+  }
+}
+.in {
+  animation: rise 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(80ms + var(--k, 0) * 70ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(2.4cqh);
+  }
+}
+/* Figure e segnali: si posano (leggero ingrandimento che si assesta). */
+.inPop {
+  animation: settle 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(80ms + var(--k, 0) * 70ms);
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+/* Miniature (editor): tutto fermo. */
+.still,
+.still * {
+  animation: none !important;
+}
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Animazione didattica: l'incrocio ────────────────────────────────── */
+.sceneSlide {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5cqw;
+  align-items: center;
+}
+.sceneBoard {
+  height: 100%;
+  aspect-ratio: 1;
+  max-height: 80cqh;
+  border-radius: 2cqw;
+  overflow: hidden;
+  background: #f7f7f7;
+  position: relative;
+}
+.sceneSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sceneGround {
+  fill: #f7f7f7;
+}
+.sceneRoad {
+  fill: var(--fill-pressed);
+}
+.sceneDash {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6;
+  stroke-dasharray: 30 24;
+}
+.sceneStop {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 8;
+}
+.sceneTrack {
+  fill: none;
+  stroke: var(--ink3);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 14;
+  opacity: 0.8;
+  transition:
+    stroke 250ms var(--ease),
+    opacity 250ms var(--ease),
+    stroke-width 250ms var(--ease);
+}
+.sceneTrackOn {
+  stroke: var(--ink);
+  stroke-width: 6;
+  opacity: 1;
+}
+.sceneTrackOff {
+  opacity: 0;
+}
+.sceneCar {
+  fill: var(--ink);
+  transition: fill 250ms var(--ease);
+}
+.sceneCarOn {
+  fill: var(--lime);
+}
+.sceneGlass {
+  fill: #fff;
+  opacity: 0.22;
+}
+.sceneTag {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.sceneLetter {
+  font-size: 22px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+.sceneCarIn {
+  animation: carIn 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(200ms + var(--k, 0) * 80ms);
+}
+@keyframes carIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+.scenePanel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  max-height: 80cqh;
+}
+.scenePanel h1 {
+  font-size: 3.4cqw;
+}
+.sceneSetup {
+  margin: 2.4cqh 0 0;
+  font-size: 1.8cqw;
+  line-height: 1.38;
+  color: var(--ink2);
+}
+.sceneSteps {
+  list-style: none;
+  margin: 4cqh 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2cqh;
+}
+.sceneSteps li {
+  display: grid;
+  grid-template-columns: 3.4cqw minmax(0, 1fr);
+  align-items: baseline;
+  font-size: 2cqw;
+  line-height: 1.32;
+  color: var(--ink2);
+  transition: color 250ms var(--ease);
+}
+.sceneSteps li.sceneStepNow {
+  color: var(--ink);
+}
+.sceneN {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.sceneStepIn {
+  animation: rise 340ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.sceneFoot {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+.sceneFigure {
+  position: absolute;
+  right: 3.5%;
+  bottom: 3.5%;
+  width: 30%;
+  height: 30%;
+  object-fit: contain;
+  border-radius: 1cqw;
+  background: #fff;
+  box-shadow: var(--sh-thumb);
+}
+.sceneReplay {
+  height: 6.4cqh;
+  padding: 0 2.2cqw;
+  border-radius: 1cqw;
+  border: 0;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font: inherit;
+  font-weight: 600;
+  font-size: 1.5cqw;
+  color: var(--ink);
+  cursor: pointer;
+  animation: rise 300ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 .slide h1 {
   font-weight: 600;
