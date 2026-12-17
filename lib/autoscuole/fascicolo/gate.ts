@@ -4,6 +4,8 @@ import { prisma } from "@/db/prisma";
 import { findCurrentCase } from "@/lib/autoscuole/cases";
 import { resolveSignupStartPhase } from "@/lib/autoscuole/signup-start-phase";
 
+import { DOSSIER_GATE_APPROVED, DOSSIER_GATE_PENDING, type DossierGate } from "./gate-phase";
+
 /**
  * REG-866 — il cancello del fascicolo (decisione di Tiziano, 10/12/2026). Solo
  * a modulo «Gestionale» acceso.
@@ -24,10 +26,16 @@ import { resolveSignupStartPhase } from "@/lib/autoscuole/signup-start-phase";
  *   subito solo se il fascicolo l'ha caricato tutto la segreteria; altrimenti
  *   aspetta la conferma, tenendo la fase che gli ha dato la segreteria
  *   (`first-access-gate.ts`).
+ * - REG-981: il via si dà anche a fascicolo incompleto, e la segreteria lo
+ *   può togliere (`revokeDossier`): il cancello torna chiuso finché non lo
+ *   ridà. Lo stato per l'app è in `access.ts`.
  */
-export const DOSSIER_GATE_PENDING = "pending_review";
-export const DOSSIER_GATE_APPROVED = "approved";
-export type DossierGate = typeof DOSSIER_GATE_PENDING | typeof DOSSIER_GATE_APPROVED;
+export {
+  DOSSIER_GATE_APPROVED,
+  DOSSIER_GATE_PENDING,
+  keepsPhaseOnApproval,
+  type DossierGate,
+} from "./gate-phase";
 
 /** Il cancello come lo legge l'app: chiuso solo se è scritto `pending_review`. */
 export const dossierGateOf = (member: { dossierGate: string | null } | null | undefined): DossierGate =>
@@ -36,8 +44,6 @@ export const dossierGateOf = (member: { dossierGate: string | null } | null | un
 /** Aspetta il via: cancello chiuso, oppure «In attesa» senza essere mai passato dal cancello. */
 export const awaitsApproval = (member: { dossierGate: string | null; studentPhase: string | null }) =>
   member.dossierGate === DOSSIER_GATE_PENDING || (member.dossierGate === null && member.studentPhase === "AWAITING");
-
-export { DOSSIER_NOT_READY_MESSAGE, keepsPhaseOnApproval } from "./gate-phase";
 
 export type ApprovalPhase = "TEORIA" | "PRATICA" | "AWAITING";
 
@@ -58,6 +64,8 @@ type Db = Prisma.TransactionClient | typeof prisma;
 /**
  * Registra l'approvazione: cancello aperto (quando, chi) e data di iscrizione
  * al registro sulla pratica (`enrolledAt`), una volta sola. Non tocca la fase.
+ * REG-981: dopo una revoca l'approvazione era stata svuotata, quindi si
+ * riscrive; la revoca si svuota.
  */
 export async function approveDossier(
   db: Db,
@@ -66,7 +74,14 @@ export async function approveDossier(
   const now = params.now ?? new Date();
   await db.companyMember.updateMany({
     where: { companyId: params.companyId, userId: params.studentId, autoscuolaRole: "STUDENT", dossierApprovedAt: null },
-    data: { dossierGate: DOSSIER_GATE_APPROVED, dossierApprovedAt: now, dossierApprovedById: params.actorUserId },
+    data: {
+      dossierGate: DOSSIER_GATE_APPROVED,
+      dossierApprovedAt: now,
+      dossierApprovedById: params.actorUserId,
+      dossierRevokedAt: null,
+      dossierRevokedById: null,
+      dossierRevokeNote: null,
+    },
   });
   const current = await findCurrentCase(
     db,
@@ -76,4 +91,29 @@ export async function approveDossier(
   if (current && !current.enrolledAt) {
     await db.autoscuolaCase.update({ where: { id: current.id }, data: { enrolledAt: now } });
   }
+}
+
+/**
+ * REG-981 — toglie il via: cancello chiuso, approvazione svuotata, e quando,
+ * chi e la nota della revoca. Non tocca la fase (al via successivo la tiene),
+ * né la data di iscrizione al registro, né le guide già prenotate.
+ * Restituisce false se non c'era niente da togliere.
+ */
+export async function revokeDossier(
+  db: Db,
+  params: { companyId: string; studentId: string; actorUserId: string; note: string | null; now?: Date },
+): Promise<boolean> {
+  const now = params.now ?? new Date();
+  const result = await db.companyMember.updateMany({
+    where: { companyId: params.companyId, userId: params.studentId, autoscuolaRole: "STUDENT" },
+    data: {
+      dossierGate: DOSSIER_GATE_PENDING,
+      dossierApprovedAt: null,
+      dossierApprovedById: null,
+      dossierRevokedAt: now,
+      dossierRevokedById: params.actorUserId,
+      dossierRevokeNote: params.note,
+    },
+  });
+  return result.count > 0;
 }

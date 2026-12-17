@@ -77,7 +77,7 @@ Nessuna migrazione: tutto sta nei `limits` (JSON) e nei campi già presenti.
 - `tests/unit/autoscuole/fascicolo-existing-students.test.ts`: regole pure, firme su carta (contratto e genitore) nel fascicolo dell'app
 - `tests/unit/autoscuole/fascicolo-first-access.test.ts`, `fascicolo-route-status.test.ts`, `fascicolo-staff.test.ts`, `load-app-dossier.test.ts`
 - `tests/integration/api/mobile-profile-name.test.ts`: punto D
-- `tests/integration/autoscuole/reg965-go-refusal.test.ts`: cambio fase col cancello ricavato
+- `tests/integration/autoscuole/reg981-go-and-revoke.test.ts`: cambio fase col cancello ricavato
 - `tests/integration/autoscuole/reg847-gestionale-case-conversion.test.ts`: transazione, `gestionaleSince`, scelta nel backoffice
 - `tests/integration/autoscuole/reg872-existing-students-choice.test.ts`: scelta del titolare
 

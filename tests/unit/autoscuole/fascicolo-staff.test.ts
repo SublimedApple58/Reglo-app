@@ -480,3 +480,58 @@ describe("«Da fare oggi» (REG-868)", () => {
     expect(todo.count).toBe(0);
   });
 });
+
+describe("REG-981: togliere il via", () => {
+  const redo = {
+    target: "photo" as const,
+    state: "open" as const,
+    reasons: redoReasonsFor("photo").slice(0, 1),
+    note: null,
+    message: "Foto da rifare: il viso non si vede bene.",
+    requestedAt: new Date("2026-12-07T08:00:00Z"),
+    requestedById: "staff-1",
+    requestedBy: "Anna",
+  };
+  const revoked = { on: "2026-12-17", by: "Giulia", note: "Rimanda la foto." };
+
+  it("chi ha il via e il fascicolo attivo si può togliere", () => {
+    const base = input();
+    const view = buildStaffFascicolo({ ...base, student: { ...base.student, canRevoke: true } });
+    expect(view.awaitingGo).toBe(false);
+    expect(view.canRevoke).toBe(true);
+    expect(view.revoked).toBeNull();
+  });
+
+  it("senza il segnale del server (es. già iscritto con «Lasciali come sono») non si propone", () => {
+    expect(buildStaffFascicolo(input()).canRevoke).toBe(false);
+  });
+
+  it("chi aspetta il via non ha niente da togliere; se gli è stato tolto si sa quando, chi e perché", () => {
+    const base = input({ redos: [redo] });
+    const view = buildStaffFascicolo({ ...base, student: { ...base.student, awaitingGo: true, canRevoke: true, revoked } });
+    expect(view.canRevoke).toBe(false);
+    expect(view.revoked).toEqual(revoked);
+  });
+
+  it("la revoca si legge solo finché il via non torna", () => {
+    const base = input();
+    expect(buildStaffFascicolo({ ...base, student: { ...base.student, revoked } }).revoked).toBeNull();
+  });
+
+  it("«Da fare oggi»: le righe in attesa dell'allievo dicono se il via si può togliere", () => {
+    const base = input({ redos: [redo] });
+    const inside = buildStaffFascicolo({ ...base, student: { ...base.student, canRevoke: true } });
+    const waiting = buildStaffFascicolo({ ...base, student: { ...base.student, awaitingGo: true } });
+    const todo = buildFascicoloTodo(
+      [
+        { view: inside, firstName: "Luca", lastName: "Rossi", pinkSheetExpiresAt: null, medicalExpiresAt: null, documents: [] },
+        { view: { ...waiting, studentId: "other" }, firstName: "Sara", lastName: "Bianchi", pinkSheetExpiresAt: null, medicalExpiresAt: null, documents: [] },
+      ],
+      new Date("2026-12-10T09:00:00Z"),
+    );
+    expect(Object.fromEntries(todo.sentBack.map((row) => [row.firstName, row.canRevoke]))).toEqual({
+      Luca: true,
+      Sara: false,
+    });
+  });
+});

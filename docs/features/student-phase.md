@@ -114,7 +114,7 @@ Schema accetta `AWAITING | TEORIA | PRATICA | PATENTATO`. Validazione contro `li
 - `PRATICA` → richiede `'PRATICA' ∈ phasesEnabled`
 - `PATENTATO` → sempre permesso
 
-**Cancello del fascicolo (REG-866/965, solo a modulo «Gestionale» acceso).** Portare fuori da «In attesa» un allievo, o cambiare fase a chi ha `dossierGate = pending_review`, lo approva (`approveDossier`: cancello aperto, `enrolledAt` sulla pratica). Se il cancello è `pending_review`, la fase chiesta non è `AWAITING` e il fascicolo non è completo (`loadGoReadiness`), l'action **rifiuta** con «Il fascicolo non è completo: il via si dà quando è tutto a posto.» e non scrive niente. Chi ha `dossierGate` null non viene controllato. Vedi [fascicolo-web.md](fascicolo-web.md); test `tests/integration/autoscuole/reg965-go-refusal.test.ts`.
+**Cancello del fascicolo (REG-866/965, solo a modulo «Gestionale» acceso).** Portare fuori da «In attesa» un allievo, o cambiare fase a chi ha `dossierGate = pending_review`, lo approva (`approveDossier`: cancello aperto, `enrolledAt` sulla pratica). Dal REG-981 il via passa anche a fascicolo incompleto (prima, REG-965, era rifiutato), e la segreteria lo può togliere (`revokeStudentDossierGo`): il cancello torna `pending_review` e la fase resta. Vedi [fascicolo-web.md](fascicolo-web.md); test `tests/integration/autoscuole/reg981-go-and-revoke.test.ts`.
 
 Se transizione **verso** `AWAITING/TEORIA` e ci sono `AutoscuolaAppointment` futuri non cancellati per lo studente, **rifiuta** ("Cancellale prima di cambiare fase"). Set `phaseClassifiedAt = now`.
 

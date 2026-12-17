@@ -123,9 +123,38 @@ In tutto circa 2–2,5 giornate di lavoro, più le attese per gli ok.
 3. **Guide già prenotate di chi perde il via:** restano (proposta) o si cancellano? Oggi il server non blocca le prenotazioni col cancello chiuso: le blocca solo l'app che non fa entrare.
 4. **Testi delle due push** (sopra): vanno bene?
 
+## Risposte di Tiziano (17/12)
+1. Dopo una revoca il via si ridà anche a fascicolo incompleto.
+2. Nota facoltativa sulla revoca, mostrata nella schermata di blocco.
+3. Le guide già prenotate restano.
+4. Testi delle push approvati. Il titolo della push di revoca («Accesso sospeso») è da confermare.
+
 ## Stato
-- **Fatto:** worktree e branch; analisi del codice (via, cambio fase, cancello, REG-872, «Da fare oggi», route dell'app).
+- **Fatto:**
+  - worktree, `.env*` in symlink relativi, `pnpm install`; analisi e risposte di Tiziano;
+  - **Fase 1** (backend):
+    - via senza controllo di completezza in `approveStudentsDossier` (singolo e in blocco) e `updateStudentPhase`; push `fascicolo_approved` con `incomplete` e testo apposta; `DOSSIER_NOT_READY_MESSAGE` tolto;
+    - migrazione additiva `20261218010000_reg981_dossier_revoke` (`dossierRevokedAt`, `dossierRevokedById`, `dossierRevokeNote` su `CompanyMember`), applicata al DB dev con `db execute` + `migrate resolve` (il DB dev ha la deriva nota `rinnovo_patenti`: mai `migrate dev`);
+    - `revokeDossier` (`gate.ts`) e `revokeStudentDossierGo` (azione), push `fascicolo_revoked`, recupero nell'elenco notifiche;
+    - `access.ts` (puro): `dossierAccessStatus`, `dossierOutstanding`; route dell'app con `access` e `outstanding`;
+    - vista della segreteria: `canRevoke`, `revoked`; «Da fare oggi»: `sentBack[].canRevoke`;
+    - costanti del cancello spostate in `gate-phase.ts` (puro), riesportate da `gate.ts`;
+    - test: `reg981-go-and-revoke` (al posto di `reg965-go-refusal`), `fascicolo-access`, `fascicolo-route-status`, `fascicolo-staff`, `fascicolo-notifications`. Unit 2176/2176 (`portal-variant` va in timeout sotto carico, da solo passa), integration 275/275, tsc e eslint puliti;
+    - doc corretti dove descrivevano il rifiuto: `fascicolo-web.md`, `student-phase.md`, `impact-map.md`, `allievi-gia-iscritti.md`;
+    - contratto per il mobile: `plans/gestionale/reg-981-contratto-api.md`.
 - **In corso:** niente.
-- **Prossimo passo:** aspettare l'ok sull'analisi e le risposte alle quattro domande, poi Fase 1.
-- **Decisioni:** regola fissa, niente impostazione; `outstanding` calcolato al momento, non salvato; revoca con migrazione additiva (tre colonne nullable su `CompanyMember`).
-- **File toccati:** questo piano.
+- **Prossimo passo:** Fase 2, anteprime web (Playwright headless, ritagli in `/tmp/hiro-anteprime/reg-981/`, righe HIRO_SHOT): scheda con «Dai il via» acceso a fascicolo incompleto, «Togli il via» e «Via tolto da …»; «Da fare oggi» con via in blocco e «Togli il via»; dialog di conferma con nota; la schermata di oggi con le X. Poi stop per l'ok.
+- **Nota:** fino alla Fase 3 la pagina tiene ancora spento «Dai il via» a fascicolo incompleto (`StudentFascicoloTab`, testo «Il via si dà a fascicolo completo.» in `staff-view.ts`): server e pagina sono disallineati finché non si fa la UI. Non va su staging prima.
+- **Decisioni:**
+  - regola fissa, niente impostazione;
+  - `outstanding` calcolato al momento, non salvato;
+  - revoca con migrazione additiva;
+  - `incomplete` solo nella push (nel recupero no: vale `outstanding`);
+  - revoca solo a chi ha il via e il fascicolo attivo (anche `dossierGate` null ma dentro);
+  - Teoria via cambio fase: resta il controllo delle licenze quiz, che non c'entra.
+- **File toccati (Fase 1):**
+  - `prisma/schema.prisma`, `prisma/migrations/20261218010000_reg981_dossier_revoke/`;
+  - `lib/autoscuole/fascicolo/{access.ts (nuovo), gate.ts, gate-phase.ts, notifications.ts, staff-rows.ts, staff-view.ts, todo.ts}`;
+  - `lib/actions/autoscuole-fascicolo.actions.ts`, `lib/actions/autoscuole.actions.ts`;
+  - `app/api/autoscuole/me/fascicolo/route.ts`, `app/api/autoscuole/notifications/route.ts`;
+  - test e doc elencati sopra.

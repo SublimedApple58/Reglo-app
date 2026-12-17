@@ -13,6 +13,12 @@ import { isRedoTarget, redoAppTarget, redoMessage, resolveRedoReasons } from "./
  *
  *   fascicolo_redo_<redoId>          data: { redoId, target, item, field, message, requestedAt }
  *   fascicolo_approved_<companyId>   data: { companyId, approvedAt }
+ *   fascicolo_revoked_<companyId>    data: { companyId, revokedAt, note }   (REG-981)
+ *
+ * `incomplete` del via (REG-981) viaggia solo nella push: qui non si sa com'era
+ * il fascicolo in quel momento, e la home lo dice già da `outstanding`.
+ * La revoca compare finché il via non torna: al via successivo si svuota e
+ * resta solo l'approvazione nuova.
  *
  * Le richieste ritirate dalla segreteria (`closedAt`) non compaiono. Quelle
  * già rifatte dall'allievo restano: è una notizia arrivata, il tocco apre il
@@ -20,6 +26,7 @@ import { isRedoTarget, redoAppTarget, redoMessage, resolveRedoReasons } from "./
  */
 export const FASCICOLO_REDO_KIND = "fascicolo_redo";
 export const FASCICOLO_APPROVED_KIND = "fascicolo_approved";
+export const FASCICOLO_REVOKED_KIND = "fascicolo_revoked";
 
 export type FascicoloNotification = {
   id: string;
@@ -83,6 +90,21 @@ export async function loadFascicoloNotifications(
         kind: FASCICOLO_APPROVED_KIND,
         data: { companyId, approvedAt: member.dossierApprovedAt.toISOString() },
         createdAt: member.dossierApprovedAt.toISOString(),
+      });
+    }
+  }
+
+  if (kinds.has(FASCICOLO_REVOKED_KIND)) {
+    const member = await db.companyMember.findFirst({
+      where: { companyId, userId: studentId, autoscuolaRole: "STUDENT", dossierRevokedAt: { gte: since } },
+      select: { dossierRevokedAt: true, dossierRevokeNote: true },
+    });
+    if (member?.dossierRevokedAt) {
+      out.push({
+        id: `${FASCICOLO_REVOKED_KIND}_${companyId}`,
+        kind: FASCICOLO_REVOKED_KIND,
+        data: { companyId, revokedAt: member.dossierRevokedAt.toISOString(), note: member.dossierRevokeNote },
+        createdAt: member.dossierRevokedAt.toISOString(),
       });
     }
   }

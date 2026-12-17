@@ -139,6 +139,10 @@ export type StaffFascicolo = {
   /** Voci che mancano (tocca all'allievo o al genitore). */
   missing: string[];
   awaitingGo: boolean;
+  /** REG-981: ha il via e il fascicolo attivo, quindi la segreteria glielo può togliere. */
+  canRevoke: boolean;
+  /** REG-981: il via tolto e non ancora ridato. `on` = `YYYY-MM-DD`, `by` = nome di battesimo. */
+  revoked: { on: string | null; by: string | null; note: string | null } | null;
   /**
    * Tutto a posto: niente da confermare, niente che manca, niente rimandato.
    * Solo così si può dare il via (decisione di Tiziano, 10/12/2026, REG-965).
@@ -152,7 +156,16 @@ export type StaffFascicolo = {
 
 export type StaffFascicoloInput = {
   /** `awaitingGo`: aspetta l'approvazione (cancello chiuso, o «In attesa» mai passato dal cancello). */
-  student: { id: string; name: string; firstName: string | null; phase: string | null; awaitingGo?: boolean };
+  student: {
+    id: string;
+    name: string;
+    firstName: string | null;
+    phase: string | null;
+    awaitingGo?: boolean;
+    /** REG-981 */
+    canRevoke?: boolean;
+    revoked?: { on: string | null; by: string | null; note: string | null } | null;
+  };
   personal: PersonalDataView;
   /** Il nome dello stato di cittadinanza («Italia», «Albania»), se si conosce. */
   citizenshipName?: string | null;
@@ -967,6 +980,8 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
     reviews,
     missing,
     awaitingGo,
+    canRevoke: input.student.canRevoke === true && !awaitingGo,
+    revoked: awaitingGo ? (input.student.revoked ?? null) : null,
     ready: reviews.length === 0 && missing.length === 0 && sentBack.length === 0,
     sentBack,
     reviewSummary: !reviews.length

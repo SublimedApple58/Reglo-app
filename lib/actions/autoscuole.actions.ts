@@ -128,7 +128,7 @@ import {
   pickCurrentCase,
 } from "@/lib/autoscuole/cases";
 import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
-import { DOSSIER_GATE_PENDING, DOSSIER_NOT_READY_MESSAGE, approveDossier } from "@/lib/autoscuole/fascicolo/gate";
+import { DOSSIER_GATE_PENDING, approveDossier } from "@/lib/autoscuole/fascicolo/gate";
 import { loadEffectiveDossierGate } from "@/lib/autoscuole/fascicolo/existing-students-server";
 import {
   licensesObtainedBeforeCurrent,
@@ -9725,7 +9725,7 @@ export async function updateStudentPhase(
   input: z.infer<typeof updateStudentPhaseSchema>,
 ) {
   try {
-    const { membership, company } = await requireServiceAccess("AUTOSCUOLE");
+    const { membership } = await requireServiceAccess("AUTOSCUOLE");
     if (!canManageStudentCredits(membership)) {
       return { success: false, message: "Operazione non consentita." };
     }
@@ -9746,17 +9746,8 @@ export async function updateStudentPhase(
     // modulo conta la scelta dell'autoscuola). A modulo spento è quello scritto.
     const effectiveGate = await loadEffectiveDossierGate(membership.companyId, studentMember);
 
-    // REG-965 — chi ha il cancello chiuso riceve il via (e quindi una fase)
-    // solo a fascicolo completo. Solo a modulo «Gestionale» acceso.
-    if (
-      payload.phase !== "AWAITING" &&
-      effectiveGate === DOSSIER_GATE_PENDING &&
-      (await isGestionaleEnabled(membership.companyId))
-    ) {
-      const { loadGoReadiness } = await import("@/lib/autoscuole/fascicolo/load-staff-fascicolo");
-      const ready = (await loadGoReadiness(company, [payload.studentId])).get(payload.studentId);
-      if (!ready) return { success: false, message: DOSSIER_NOT_READY_MESSAGE };
-    }
+    // REG-981: il cambio fase dà il via anche a fascicolo incompleto (prima,
+    // REG-965, solo a fascicolo completo). L'app dice all'allievo cosa manca.
 
     // Validate the target phase against the autoscuola's active phases.
     // PATENTATO is always allowed (terminal state). AWAITING is allowed only
