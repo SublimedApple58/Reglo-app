@@ -216,10 +216,11 @@ Anteprima `/tmp/hiro-anteprime/reg-982/vista-docente.html`. Regole fissate:
   - **Fase 5 su STAGING** (17/12, 5baa4c8e + 229d443f + b70737f4 + test): fine di «tutte insieme» con media ed elenco dalla più sbagliata, foglio con domanda, risposta giusta, chi ha sbagliato e spiegazione. Fotogrammi controllati (apertura, cambio, chiusura a 1440 e 390). e2e Aula ×8 ✓, unit 141 ✓.
   - **Fase 5 IN PROD** (17/12, ok di Tiziano, main abed449c): cherry-pick dei soli 5 commit REG-982 su origin/main (compreso il doc della fase 4, che era solo su staging); deploy prod READY e chunk di app.reglo.it uguali a quelli del deploy. Staging riallineato. Niente migrazioni né job. Fogli fotogramma cancellati; restano in `/tmp/hiro-anteprime/reg-982/f5/` catture e confronti finali.
   - **«Rivedi le domande» rimesso, su STAGING** (17/12, Tiziano ha scelto di riaverlo accanto all'approfondimento; 7f1160b6 + doc): CTA nera accanto a «Media N di T» (sotto il sottotitolo a ≤900), sequenza `REVIEWING` com'era prima, telefoni sulla loro correzione. e2e Aula ×9 ✓ (nuovo: sequenza con un telefono vero), unit 141 ✓, fotogrammi fine → sequenza → fine controllati.
-- **In corso**: niente. Aspetto l'ok di Tiziano per la prod di «Rivedi le domande».
-- **Prossimo passo**: con l'ok, cherry-pick dei soli commit REG-982 nuovi su main, verifica deploy, riallineo staging; poi chiudere REG-982 (task Done, `git worktree remove ../reglo-worktrees/reg-982` + cancellare il branch locale).
-- **Aperti (da decidere con Tiziano)**:
-  - Deciso da Tiziano (17/12): si rimette «Rivedi le domande» accanto all'approfondimento (fatto, su staging). I telefoni restano come prima: mostrano la loro correzione completa, non la domanda della console.
+  - **«Rivedi le domande» IN PROD** (17/12, ok di Tiziano, main ece28dc7): cherry-pick dei soli 4 commit REG-982 nuovi (cb376f33, c6f3ccf3, 7f1160b6, d6f3a0f2) su origin/main; i file toccati sono identici a quelli del ramo. typecheck e unit 141 ✓ sull'albero di rilascio. Deploy prod `reglo-loo9vbp17` READY, chunk di app.reglo.it uguali a quelli del deploy. Niente migrazioni né job. Staging riallineato con un merge di main: main è tutto dentro staging; l'unica differenza di contenuto è il piano di REG-978 (`plans/quiz/006-aula-v2.md`, solo doc), che resta su staging perché su main vanno solo commit REG-982.
+- **In corso**: niente. REG-982 è tutto in prod.
+- **Prossimo passo**: chiudere REG-982 (task Done, `git worktree remove ../reglo-worktrees/reg-982` + cancellare il branch locale).
+- **Aperti**: niente.
+  - Deciso da Tiziano (17/12): si rimette «Rivedi le domande» accanto all'approfondimento (fatto, in prod). I telefoni restano come prima: mostrano la loro correzione completa, non la domanda della console.
 - **Decisioni fase 5**:
   - il foglio è solo della console: niente stato nuovo nel server (i dati c'erano già nello snapshot di fine quiz); l'elenco con i nomi non va al telefono;
   - apertura e chiusura: il foglio cresce opaco dalla riga (ritaglio) invece di opacità + scala dell'anteprima, che lasciava leggere l'elenco sotto per ~100 ms;
