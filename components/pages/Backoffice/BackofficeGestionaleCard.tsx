@@ -14,12 +14,12 @@ import { cn } from "@/lib/utils";
  *
  * REG-872 — col modulo acceso, la scelta sugli allievi già iscritti
  * all'accensione. Si cambia solo da qui; se manca, la fa il titolare una
- * volta nella web app (finché manca vale «Non bloccarli»).
+ * volta nella web app (finché manca vale «Lasciali come sono»).
  */
 const EXISTING_OPTIONS: Array<{ value: ExistingStudentsMode; title: string; text: string }> = [
   {
     value: "skip",
-    title: "Non bloccarli",
+    title: "Lasciali come sono",
     text: "Usano l'app come oggi, senza fascicolo da compilare. La segreteria lo completa se vuole.",
   },
   {
