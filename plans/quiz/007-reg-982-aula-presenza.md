@@ -213,8 +213,15 @@ Anteprima `/tmp/hiro-anteprime/reg-982/vista-docente.html`. Regole fissate:
     - Controllati tutti i fotogrammi di apertura e chiusura a 1440 e 390 (fogli `video/foglio-*.png`).
     - e2e Aula ×7 ✓, unit 139 ✓.
   - **Fase 4 IN PROD** (17/12, main f5df1958): cherry-pick dei soli 13 commit REG-982 su origin/main, deploy READY e chunk di app.reglo.it uguali a quelli del deploy; staging riallineato (2d38cedb, niente di main fuori da staging). Regola «niente scroll della pagina» aggiunta in docs/design-system.md §0.1. Anteprime intermedie della fase 4 cancellate.
-- **In corso**: niente. Aspetto il via di Tiziano per la Fase 5.
-- **Prossimo passo**: col via di Tiziano, Fase 5 (approfondimento a fine «tutte insieme»: elenco delle domande dalla più sbagliata, foglio con domanda, risposta, chi ha sbagliato e spiegazione; serve rivedere una domanda a scelta lato server).
+  - **Fase 5 su STAGING** (17/12, 5baa4c8e + 229d443f + b70737f4 + test): fine di «tutte insieme» con media ed elenco dalla più sbagliata, foglio con domanda, risposta giusta, chi ha sbagliato e spiegazione. Fotogrammi controllati (apertura, cambio, chiusura a 1440 e 390). e2e Aula ×8 ✓, unit 141 ✓.
+- **In corso**: niente. Aspetto l'ok di Tiziano alla Fase 5 prima della prod.
+- **Prossimo passo**: con l'ok di Tiziano, prod della Fase 5 (cherry-pick dei soli commit REG-982 su main, verifica deploy, riallineo staging). Poi il piano è finito.
+- **Decisioni fase 5**:
+  - il foglio è solo della console: niente stato nuovo nel server (i dati c'erano già nello snapshot di fine quiz); l'elenco con i nomi non va al telefono;
+  - apertura e chiusura: il foglio cresce opaco dalla riga (ritaglio) invece di opacità + scala dell'anteprima, che lasciava leggere l'elenco sotto per ~100 ms;
+  - «Precedente»/«Successiva» nel piede fermo del foglio (nell'anteprima a 390 finivano sotto la piega); guscio ad altezza fissa;
+  - la risposta giusta sta per prima, come nell'anteprima;
+  - «Rivedi le domande» (correzione in sequenza) tolto dalla console; le azioni server restano.
 - **Decisioni**:
   - niente realtime nuovo: polling di 1,5 s con battito e `sendBeacon`;
   - tutto in Redis, niente migrazioni, nessun setting nuovo;
