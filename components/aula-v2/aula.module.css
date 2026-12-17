@@ -2776,7 +2776,7 @@
 .oneActions {
   view-transition-name: one-act;
 }
-.oneZoom .exPanel {
+.exRoot .exPanel {
   view-transition-name: one-panel;
 }
 .oneZoom .exMain {

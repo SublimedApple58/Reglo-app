@@ -39,10 +39,18 @@ const ZOOM_CSS = `
   animation-duration:280ms;animation-timing-function:cubic-bezier(0.2,0,0,1)}
 ::view-transition-old(one-img),::view-transition-new(one-img),
 ::view-transition-old(one-ans),::view-transition-new(one-ans){height:100%;object-fit:contain}
-::view-transition-new(one-hint){animation:280ms cubic-bezier(0.2,0,0,1) both oneHintIn}
-::view-transition-old(one-hint){animation:200ms cubic-bezier(0.2,0,0,1) both oneHintOut}
+::view-transition-group(one-hint){z-index:0}
+::view-transition-group(one-num),::view-transition-group(one-text),::view-transition-group(one-img),
+::view-transition-group(one-ans),::view-transition-group(one-act){z-index:1}
+::view-transition-old(one-ans),::view-transition-old(one-act){animation-duration:140ms}
+::view-transition-new(one-hint){animation:240ms cubic-bezier(0.2,0,0,1) 60ms both oneHintIn}
+::view-transition-old(one-hint){animation:180ms cubic-bezier(0.2,0,0,1) both oneHintOut}
+::view-transition-old(one-panel):only-child{animation:160ms cubic-bezier(0.2,0,0,1) both onePanelOut}
+::view-transition-new(one-panel):only-child{animation:240ms cubic-bezier(0.2,0,0,1) 60ms both onePanelIn}
 @keyframes oneHintIn{from{opacity:0;transform:translateY(24px) scale(0.96)}}
 @keyframes oneHintOut{to{opacity:0;transform:translateY(16px) scale(0.97)}}
+@keyframes onePanelOut{to{opacity:0;transform:translateY(24px)}}
+@keyframes onePanelIn{from{opacity:0;transform:translateY(24px)}}
 `;
 
 type ViewTransitionDoc = Document & { startViewTransition?: (cb: () => void) => unknown };
