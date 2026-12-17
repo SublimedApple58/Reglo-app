@@ -56,6 +56,7 @@ async function check() {
       FROM "QuizArgument" a
       JOIN "QuizChapter" c ON c.id = a."chapterId"
       LEFT JOIN "QuizQuestion" q ON q."argumentId" = a.code AND q."chapterId" = a."chapterId"
+        AND q."retiredAt" IS NULL -- REG-979: le ritirate dal listato non contano
       WHERE c."chapterNumber" = ${p.chapterNumber}
       GROUP BY a.code, a."sourceName"
     `) as { code: string; sourceName: string | null; n: number }[];
@@ -101,6 +102,7 @@ async function questions() {
     SELECT q."externalId" AS id, q."argumentId" AS code, q."questionText" AS text, q."imageKey" AS image, q."correctAnswer" AS answer
     FROM "QuizQuestion" q JOIN "QuizChapter" c ON c.id = q."chapterId"
     WHERE c."chapterNumber" = ${found.p.chapterNumber} AND q."argumentId" = ANY(${found.t.codes})
+      AND q."retiredAt" IS NULL -- REG-979
     ORDER BY q."argumentId", q."externalId"
   `) as { id: number; code: string; text: string; image: string | null; answer: boolean }[];
   const out = rows.map((r) => ({

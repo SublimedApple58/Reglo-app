@@ -96,13 +96,15 @@ async function runTopic(slug: string, ctx: { proposals: ChapterProposal[]; sourc
   const sql = db();
   const rows = (await sql`
     SELECT q."externalId" AS id, q."argumentId" AS code, q."questionText" AS text, q."imageKey" AS image,
-           q."correctAnswer" AS answer, h."descriptionHtml" AS hint
+           q."correctAnswer" AS answer, h."descriptionHtml" AS hint, q."retiredAt" IS NOT NULL AS retired
     FROM "QuizQuestion" q JOIN "QuizChapter" c ON c.id = q."chapterId"
     LEFT JOIN "QuizHint" h ON h.id = q."hintId"
     WHERE c."chapterNumber" = ${draft.chapterNumber} AND q."argumentId" = ANY(${topic.codes})
     ORDER BY q."argumentId", q."externalId"
-  `) as (GateQuestion & { image: string | null; hint: string | null })[];
-  const questions: GateQuestion[] = rows.map((r) => ({
+  `) as (GateQuestion & { image: string | null; hint: string | null; retired: boolean })[];
+  // REG-979: le domande ritirate dal listato non si devono più coprire. Le loro
+  // spiegazioni restano nel controllo anti-copia (più severo, non meno).
+  const questions: GateQuestion[] = rows.filter((r) => !r.retired).map((r) => ({
     id: r.id,
     code: r.code,
     text: r.text,
