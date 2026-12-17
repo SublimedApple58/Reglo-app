@@ -22,7 +22,9 @@
 - **All'accensione del modulo** si convertono le pratiche dell'autoscuola:
   `convertCompanyCases` (`lib/autoscuole/case-conversion.ts`). La lancia da sé il
   backoffice (`updateCompanyService`) a ogni salvataggio col modulo acceso:
-  idempotente, e se fallisce il salvataggio lo dice e risalvare la riprova. A mano:
+  idempotente, e se fallisce il salvataggio lo dice e risalvare la riprova. Dal
+  REG-872 gira nella stessa transazione del salvataggio
+  (`applyGestionaleSwitchOn`): se fallisce, il modulo non resta acceso. A mano:
   `scripts/gestionale/reg847-converti-pratiche.ts --company <id> [--apply]`.
 - Un percorso aperto che trova una pratica **scollegata** dello stesso allievo se
   la prende (diventa `incomplete`; le date d'esame restano).
