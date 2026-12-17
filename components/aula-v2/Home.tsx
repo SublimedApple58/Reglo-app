@@ -94,14 +94,14 @@ export function AulaHome({
         <div className={s.cards2}>
           <RowCard
             i={2}
-            icon="/images/3d/megafono-3d.png"
+            icon="/images/3d/aula-quiz-classe-3d.png"
             title="Quiz in classe"
             sub="La classe risponde dal telefono"
             onClick={() => setQuiz(true)}
           />
           <RowCard
             i={3}
-            icon="/images/3d/cartellina.png"
+            icon="/images/3d/aula-presentazioni-3d.png"
             title="Le tue presentazioni"
             sub={decks ? `${plural(decks, "presentazione", "presentazioni")} con slide e foto tue` : "Slide e foto tue, per ciò che non c'è"}
             onClick={() => router.push(`${BASE}/presentazioni`)}
