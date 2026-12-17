@@ -303,11 +303,11 @@ describe("fascicolo per la segreteria (REG-865)", () => {
       });
     });
 
-    it("in attesa con qualcosa che manca: il via resta spento e dice perché (REG-965)", () => {
+    it("in attesa con qualcosa che manca: il via si dà lo stesso e dice cosa manca (REG-981)", () => {
       const base = input({ medical: null, contract: { signedAt: null, docs: [] } });
       const view = buildStaffFascicolo({ ...base, student: { ...base.student, phase: "AWAITING" } });
       expect(view.lead).toMatchObject({ kind: "go", complete: false, title: "Luca aspetta il tuo via" });
-      expect(view.lead.text).toBe("Mancano: certificato medico, contratto e privacy. Il via si dà a fascicolo completo.");
+      expect(view.lead.text).toBe("Mancano: certificato medico, contratto e privacy. Con il via entra nell'app e li carica da lì.");
       expect(view.ready).toBe(false);
     });
 
@@ -366,7 +366,7 @@ describe("fascicolo per la segreteria (REG-865)", () => {
       expect(view.sections.documents.find((r) => r.id === "medical")?.sentBack).toBeUndefined();
     });
 
-    it("rimandata: niente da confermare, e il via resta spento (REG-965)", () => {
+    it("rimandata: niente da confermare, il via si dà lo stesso (REG-981)", () => {
       const base = input({ redos: [{ ...redo, state: "open" }] });
       const view = buildStaffFascicolo({ ...base, student: { ...base.student, phase: "AWAITING" } });
       expect(view.reviews).toEqual([]);
@@ -376,7 +376,7 @@ describe("fascicolo per la segreteria (REG-865)", () => {
       ]);
       // «Dai il via» avvisa: non è più un fascicolo completo.
       expect(view.lead).toMatchObject({ kind: "go", complete: false });
-      expect(view.lead.text).toBe("Chiesto il 10 dicembre. Foto da rifare: il viso non si vede bene. Il via si dà a fascicolo completo.");
+      expect(view.lead.text).toBe("Chiesto il 10 dicembre. Foto da rifare: il viso non si vede bene. Con il via entra nell'app e completa il fascicolo da lì.");
       expect(view.ready).toBe(false);
     });
 
@@ -478,5 +478,81 @@ describe("«Da fare oggi» (REG-868)", () => {
     );
     expect(todo.expiring).toEqual([]);
     expect(todo.count).toBe(0);
+  });
+});
+
+describe("REG-981: togliere il via", () => {
+  const redo = {
+    target: "photo" as const,
+    state: "open" as const,
+    reasons: redoReasonsFor("photo").slice(0, 1),
+    note: null,
+    message: "Foto da rifare: il viso non si vede bene.",
+    requestedAt: new Date("2026-12-07T08:00:00Z"),
+    requestedById: "staff-1",
+    requestedBy: "Anna",
+  };
+  const revoked = { on: "2026-12-17", by: "Giulia", note: "Rimanda la foto." };
+
+  it("«Blocca app» solo a chi ha il via e qualcosa di rimandato o che manca, non a fascicolo completo", () => {
+    const complete = input();
+    expect(buildStaffFascicolo({ ...complete, student: { ...complete.student, canRevoke: true } }).canRevoke).toBe(false);
+    const sentBack = input({ redos: [redo] });
+    const view = buildStaffFascicolo({ ...sentBack, student: { ...sentBack.student, canRevoke: true } });
+    expect(view.awaitingGo).toBe(false);
+    expect(view.canRevoke).toBe(true);
+    expect(view.revoked).toBeNull();
+    const missing = input({ medical: null });
+    expect(buildStaffFascicolo({ ...missing, student: { ...missing.student, canRevoke: true } }).canRevoke).toBe(true);
+  });
+
+  it("app bloccata: «App bloccata da Giulia · 17 dicembre», con la nota", () => {
+    const base = input({ redos: [redo], today: "2026-12-17" });
+    const view = buildStaffFascicolo({ ...base, student: { ...base.student, awaitingGo: true, revoked } });
+    expect(view.revokedLine).toBe("App bloccata da Giulia · 17 dicembre");
+    const nobody = buildStaffFascicolo({ ...base, student: { ...base.student, awaitingGo: true, revoked: { ...revoked, by: null } } });
+    expect(nobody.revokedLine).toBe("App bloccata il 17 dicembre");
+  });
+
+  it("il via a fascicolo incompleto: «Dai il via» acceso e il dialog dice cosa manca", () => {
+    const base = input({ medical: null });
+    const view = buildStaffFascicolo({ ...base, student: { ...base.student, awaitingGo: true } });
+    expect(view.lead).toMatchObject({ kind: "go", complete: false });
+    expect(view.lead.text).toBe("Manca: certificato medico. Con il via entra nell'app e completa il fascicolo da lì.");
+    expect(view.goNote).toMatch(/^Il fascicolo non è completo: manca .+, da caricare dall'app\.$/);
+    expect(buildStaffFascicolo({ ...input(), student: { ...input().student, awaitingGo: true } }).goNote).toBeNull();
+  });
+
+  it("senza il segnale del server (es. già iscritto con «Lasciali come sono») non si propone", () => {
+    expect(buildStaffFascicolo(input()).canRevoke).toBe(false);
+  });
+
+  it("chi aspetta il via non ha niente da togliere; se gli è stato tolto si sa quando, chi e perché", () => {
+    const base = input({ redos: [redo] });
+    const view = buildStaffFascicolo({ ...base, student: { ...base.student, awaitingGo: true, canRevoke: true, revoked } });
+    expect(view.canRevoke).toBe(false);
+    expect(view.revoked).toEqual(revoked);
+  });
+
+  it("la revoca si legge solo finché il via non torna", () => {
+    const base = input();
+    expect(buildStaffFascicolo({ ...base, student: { ...base.student, revoked } }).revoked).toBeNull();
+  });
+
+  it("«Da fare oggi»: le righe in attesa dell'allievo dicono se il via si può togliere", () => {
+    const base = input({ redos: [redo] });
+    const inside = buildStaffFascicolo({ ...base, student: { ...base.student, canRevoke: true } });
+    const waiting = buildStaffFascicolo({ ...base, student: { ...base.student, awaitingGo: true } });
+    const todo = buildFascicoloTodo(
+      [
+        { view: inside, firstName: "Luca", lastName: "Rossi", pinkSheetExpiresAt: null, medicalExpiresAt: null, documents: [] },
+        { view: { ...waiting, studentId: "other" }, firstName: "Sara", lastName: "Bianchi", pinkSheetExpiresAt: null, medicalExpiresAt: null, documents: [] },
+      ],
+      new Date("2026-12-10T09:00:00Z"),
+    );
+    expect(Object.fromEntries(todo.sentBack.map((row) => [row.firstName, row.canRevoke]))).toEqual({
+      Luca: true,
+      Sara: false,
+    });
   });
 });

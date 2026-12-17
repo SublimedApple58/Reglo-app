@@ -547,6 +547,12 @@ model CompanyMember {
   dossierGate                    String?
   dossierApprovedAt              DateTime?              @db.Timestamp(6)
   dossierApprovedById            String?                @db.Uuid
+  /// REG-981 — il via tolto dalla segreteria: il cancello torna `pending_review`
+  /// e l'approvazione si svuota. Restano quando, chi e la nota facoltativa per
+  /// l'allievo (la mostra la schermata di blocco). Si svuotano al via successivo.
+  dossierRevokedAt               DateTime?              @db.Timestamp(6)
+  dossierRevokedById             String?                @db.Uuid
+  dossierRevokeNote              String?
   createdAt                      DateTime               @default(now()) @db.Timestamp(6)
   updatedAt                      DateTime               @updatedAt
 

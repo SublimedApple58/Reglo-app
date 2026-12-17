@@ -4,20 +4,22 @@ import { z } from "zod";
 
 import { prisma } from "@/db/prisma";
 import { updateStudentPhase } from "@/lib/actions/autoscuole.actions";
+import { REVOKE_NOTE_MAX } from "@/lib/autoscuole/fascicolo/access";
 import {
-  DOSSIER_NOT_READY_MESSAGE,
   approvalPhaseFromSettings,
   approveDossier,
   awaitsApproval,
   keepsPhaseOnApproval,
+  revokeDossier,
 } from "@/lib/autoscuole/fascicolo/gate";
 import { AUTOSCUOLE_CACHE_SEGMENTS, invalidateAutoscuoleCache } from "@/lib/autoscuole/cache";
 import {
+  dossierActiveFor,
   existingStudentsChoice,
   existingStudentsPolicy,
   withEffectiveGate,
 } from "@/lib/autoscuole/fascicolo/existing-students";
-import { loadGoReadiness } from "@/lib/autoscuole/fascicolo/load-staff-fascicolo";
+import { hasSomethingOutstanding, loadGoReadiness } from "@/lib/autoscuole/fascicolo/load-staff-fascicolo";
 import { PUSH_ONLY, notifyAutoscuolaUser } from "@/lib/autoscuole/notify";
 import { isOwner } from "@/lib/autoscuole/roles";
 import { GESTIONALE_NOT_ACTIVE, requireGestionaleAccess } from "@/lib/service-access";
@@ -127,6 +129,10 @@ const approveSchema = z.object({
  * Il passaggio di fase è quello di sempre (`updateStudentPhase`: stessi
  * controlli, stessa notifica, una licenza quiz a testa per la Teoria). Chi non
  * passa (es. licenze finite) resta com'era e torna nell'elenco con il motivo.
+ *
+ * REG-981: il via si dà anche a fascicolo incompleto (prima, REG-965, solo a
+ * fascicolo completo), anche dopo una revoca. Cambia solo il testo della
+ * push: l'allievo entra e trova in home cosa gli manca.
  */
 export async function approveStudentsDossier(input: z.infer<typeof approveSchema>) {
   try {
@@ -156,18 +162,13 @@ export async function approveStudentsDossier(input: z.infer<typeof approveSchema
 
     const done: string[] = [];
     const failed: Array<{ studentId: string; message: string }> = [];
-    // REG-965: il via si dà solo a fascicolo completo (niente da confermare,
-    // niente che manca, niente rimandato). La pagina tiene già spento il
-    // bottone; qui lo si rifiuta comunque.
+    // REG-981: completo o no, il via passa. Serve solo a scegliere la push.
     const readiness = await loadGoReadiness(context.company, members.map((member) => member.userId));
     for (const member of members) {
-      if (!readiness.get(member.userId)) {
-        failed.push({ studentId: member.userId, message: DOSSIER_NOT_READY_MESSAGE });
-        continue;
-      }
       if (keepsPhaseOnApproval(member) || target === "AWAITING" || member.studentPhase === target) {
         // Approvato senza cambiare fase: entra nell'app, la fase si sceglie dopo.
         await approveDossier(prisma, { companyId, studentId: member.userId, actorUserId: context.membership.userId });
+        const incomplete = !readiness.get(member.userId);
         await notifyAutoscuolaUser({
           companyId,
           kind: "fascicolo_approved",
@@ -176,9 +177,11 @@ export async function approveStudentsDossier(input: z.infer<typeof approveSchema
           supports: PUSH_ONLY,
           channels: PUSH_ONLY,
           title: "Fascicolo approvato",
-          body: "L'autoscuola ha approvato il tuo fascicolo: puoi entrare nell'app.",
+          body: incomplete
+            ? FASCICOLO_APPROVED_INCOMPLETE_BODY
+            : "L'autoscuola ha approvato il tuo fascicolo: puoi entrare nell'app.",
           // Per l'elenco notifiche dell'app (REG-965): id `fascicolo_approved_<companyId>`.
-          data: { companyId, approvedAt: new Date().toISOString() },
+          data: { companyId, approvedAt: new Date().toISOString(), incomplete },
         });
         done.push(member.userId);
         continue;
@@ -193,6 +196,74 @@ export async function approveStudentsDossier(input: z.infer<typeof approveSchema
       else failed.push({ studentId: member.userId, message: result.message ?? "Non siamo riusciti a dare il via." });
     }
     return { success: true as const, data: { done, failed, phase: target ?? null } };
+  } catch (error) {
+    return failure(error);
+  }
+}
+
+/** Le push del via a fascicolo incompleto e della revoca (testi approvati da Tiziano, 17/12/2026). */
+const FASCICOLO_APPROVED_INCOMPLETE_BODY =
+  "Puoi entrare nell'app. Nel fascicolo manca ancora qualcosa: lo trovi in home.";
+const FASCICOLO_REVOKED_TITLE = "Accesso sospeso";
+const FASCICOLO_REVOKED_BODY = "L'autoscuola ha sospeso il tuo accesso: completa il fascicolo per rientrare.";
+
+const revokeSchema = z.object({
+  studentId: z.string().uuid(),
+  /** Facoltativa: la vede l'allievo nella schermata di blocco. */
+  note: z.string().trim().max(REVOKE_NOTE_MAX).optional().nullable(),
+});
+
+/**
+ * REG-981 — «Blocca app» (decisioni di Tiziano, 17/12/2026): per esempio
+ * l'allievo non rimanda un documento rimbalzato. Il cancello torna chiuso e
+ * l'app lo blocca sul fascicolo finché la segreteria non ridà il via (anche a
+ * fascicolo incompleto).
+ *
+ * Si toglie solo a chi ce l'ha e ha il fascicolo attivo: non a un già iscritto
+ * con la scelta «Lasciali come sono» (REG-872), per cui il fascicolo non c'è.
+ * Restano la fase, la data di iscrizione al registro e le guide prenotate.
+ * Push `fascicolo_revoked` all'allievo, con la nota.
+ */
+export async function revokeStudentDossierGo(input: z.infer<typeof revokeSchema>) {
+  try {
+    const context = await schoolContext();
+    const { studentId, note } = revokeSchema.parse(input);
+    const companyId = context.membership.companyId;
+    const [member, service] = await Promise.all([
+      prisma.companyMember.findFirst({
+        where: { companyId, userId: studentId, autoscuolaRole: "STUDENT" },
+        select: { userId: true, studentPhase: true, dossierGate: true, createdAt: true },
+      }),
+      prisma.companyService.findFirst({ where: { companyId, serviceKey: "AUTOSCUOLE" }, select: { limits: true } }),
+    ]);
+    if (!member) return { success: false as const, message: "Allievo non trovato." };
+    const policy = existingStudentsPolicy(service?.limits as Record<string, unknown> | null);
+    if (!dossierActiveFor(member, policy)) {
+      return { success: false as const, message: "Per questo allievo il fascicolo non è attivo." };
+    }
+    if (awaitsApproval(withEffectiveGate(member, policy))) {
+      return { success: false as const, message: "Non ha ancora il via." };
+    }
+    if (!(await hasSomethingOutstanding(context.company, studentId))) {
+      return { success: false as const, message: "Il fascicolo è completo: l'app non si blocca." };
+    }
+
+    const now = new Date();
+    const text = note?.trim() ? note.trim() : null;
+    await revokeDossier(prisma, { companyId, studentId, actorUserId: context.membership.userId, note: text, now });
+    await notifyAutoscuolaUser({
+      companyId,
+      kind: "fascicolo_revoked",
+      audience: "student",
+      recipient: { userId: studentId },
+      supports: PUSH_ONLY,
+      channels: PUSH_ONLY,
+      title: FASCICOLO_REVOKED_TITLE,
+      body: FASCICOLO_REVOKED_BODY,
+      // Per l'elenco notifiche dell'app: id `fascicolo_revoked_<companyId>`.
+      data: { companyId, revokedAt: now.toISOString(), note: text },
+    });
+    return { success: true as const, data: { revokedAt: now.toISOString() } };
   } catch (error) {
     return failure(error);
   }

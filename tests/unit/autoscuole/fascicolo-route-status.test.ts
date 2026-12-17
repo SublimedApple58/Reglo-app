@@ -23,7 +23,15 @@ jest.mock("@/lib/autoscuole/cached-service", () => ({
       ? { gestionaleEnabled: true, gestionaleSince: "2026-12-10T00:00:00.000Z", ...(mockLimits() ?? {}) }
       : {},
 }));
-const mockMember = { dossierGate: "pending_review" as string | null, dossierApprovedAt: null, createdAt: new Date("2026-12-16T00:00:00Z") };
+const mockMember = {
+  dossierGate: "pending_review" as string | null,
+  dossierApprovedAt: null as Date | null,
+  dossierRevokedAt: null as Date | null,
+  dossierRevokedById: null as string | null,
+  dossierRevokeNote: null as string | null,
+  createdAt: new Date("2026-12-16T00:00:00Z"),
+};
+const mockUserFindUnique = jest.fn();
 jest.mock("@/lib/company-context", () => ({
   ACTIVE_COMPANY_REQUIRED: "ACTIVE_COMPANY_REQUIRED",
   NO_COMPANY_FOUND: "NO_COMPANY_FOUND",
@@ -31,7 +39,11 @@ jest.mock("@/lib/company-context", () => ({
 jest.mock("@/lib/maintenance", () => ({ COMPANY_MAINTENANCE: "COMPANY_MAINTENANCE" }));
 // REG-866: la route legge il cancello dell'allievo accanto al fascicolo.
 jest.mock("@/db/prisma", () => ({
-  prisma: { companyMember: { findFirst: () => Promise.resolve({ ...mockMember }) } },
+  prisma: {
+    companyMember: { findFirst: () => Promise.resolve({ ...mockMember }) },
+    // REG-981: il nome di chi ha tolto il via.
+    user: { findUnique: (args: unknown) => mockUserFindUnique(args) },
+  },
 }));
 jest.mock("@/lib/autoscuole/student-checks/load-app-dossier", () => ({
   loadAppDossier: () => mockFindUnique(),
@@ -86,7 +98,7 @@ it("non allievo resta 403", async () => {
 it("allievo con modulo acceso risponde 200 col fascicolo", async () => {
   mockRequireServiceAccess.mockResolvedValue(student);
   mockIsGestionaleEnabled.mockResolvedValue(true);
-  mockFindUnique.mockResolvedValue({ enabled: true, done: 0, total: 7, complete: false, items: [] });
+  mockFindUnique.mockResolvedValue({ enabled: true, done: 0, total: 7, complete: false, items: [], extraDocuments: [] });
   const res = await call();
   expect(res.status).toBe(200);
   expect(res.body).toMatchObject({ success: true, data: { enabled: true, gate: "pending_review", approvedAt: null } });
@@ -96,7 +108,7 @@ describe("REG-872: allievo già iscritto all'accensione del modulo", () => {
   beforeEach(() => {
     mockRequireServiceAccess.mockResolvedValue(student);
     mockIsGestionaleEnabled.mockResolvedValue(true);
-    mockFindUnique.mockResolvedValue({ enabled: true, done: 0, total: 7, complete: false, items: [] });
+    mockFindUnique.mockResolvedValue({ enabled: true, done: 0, total: 7, complete: false, items: [], extraDocuments: [] });
     Object.assign(mockMember, { dossierGate: null, createdAt: new Date("2026-11-01T00:00:00Z") });
   });
   afterAll(() => {
@@ -115,5 +127,97 @@ describe("REG-872: allievo già iscritto all'accensione del modulo", () => {
     mockLimits.mockReturnValue({ gestionaleExistingStudents: "dossier" });
     const res = await call();
     expect(res.body).toMatchObject({ success: true, data: { enabled: true, gate: "pending_review" } });
+  });
+});
+
+describe("REG-981: il via e cosa resta da fare", () => {
+  const item = (key: string, state: string, extra: Record<string, unknown> = {}) => ({
+    key,
+    title: key,
+    state,
+    detail: null,
+    value: null,
+    fields: [`${key}.first`],
+    issues: [],
+    redo: [],
+    ...extra,
+  });
+  const redo = { target: "photo", field: "photo", reasons: [], note: null, message: "Rifai la foto.", requestedAt: "2026-12-17T09:00:00.000Z", requestedBy: "Giulia" };
+
+  beforeEach(() => {
+    mockRequireServiceAccess.mockResolvedValue(student);
+    mockIsGestionaleEnabled.mockResolvedValue(true);
+    mockLimits.mockReturnValue({});
+    mockUserFindUnique.mockResolvedValue({ firstName: "Giulia" });
+    mockFindUnique.mockResolvedValue({
+      enabled: true,
+      done: 1,
+      total: 4,
+      complete: false,
+      items: [
+        item("personal_data", "done"),
+        item("tax_code", "todo"),
+        item("photo_signature", "todo", { redo: [redo] }),
+        item("guardian", "waiting"),
+        item("medical_certificate", "review"),
+      ],
+      extraDocuments: [
+        { requirement: "other:patente", label: "Patente", state: "todo", redo: { ...redo, target: "other:patente", field: "other:patente" } },
+        { requirement: "other:visto", label: "Visto", state: "review", redo: null },
+      ],
+    });
+  });
+  afterEach(() => {
+    Object.assign(mockMember, { dossierGate: "pending_review", dossierApprovedAt: null, dossierRevokedAt: null, dossierRevokedById: null, dossierRevokeNote: null });
+  });
+
+  it("mai avuto il via: waiting_go, senza revoca", async () => {
+    const res = await call();
+    expect(res.body.data).toMatchObject({
+      gate: "pending_review",
+      access: { status: "waiting_go", revokedAt: null, revokedBy: null, revokeNote: null },
+    });
+    expect(mockUserFindUnique).not.toHaveBeenCalled();
+  });
+
+  it("dentro a fascicolo incompleto: inside, e outstanding dice cosa manca, cosa è rimandato e cosa si aspetta", async () => {
+    Object.assign(mockMember, { dossierGate: "approved", dossierApprovedAt: new Date("2026-12-17T10:00:00Z") });
+    const res = await call();
+    const data = res.body.data as Record<string, unknown>;
+    expect(data).toMatchObject({ gate: "approved", access: { status: "inside" } });
+    expect(data.outstanding).toEqual({
+      any: true,
+      todo: [{ key: "tax_code", title: "tax_code", field: "tax_code.first" }],
+      redo: [
+        { ...redo, key: "photo_signature" },
+        { ...redo, target: "other:patente", field: "other:patente", key: "other:patente" },
+      ],
+      waiting: [{ key: "guardian", title: "guardian" }],
+    });
+  });
+
+  it("via tolto: revoked con quando, chi (nome di battesimo) e la nota", async () => {
+    Object.assign(mockMember, {
+      dossierRevokedAt: new Date("2026-12-17T11:00:00Z"),
+      dossierRevokedById: "00000000-0000-4000-8000-0000000000a1",
+      dossierRevokeNote: "Rimanda il certificato.",
+    });
+    const res = await call();
+    expect(res.body.data).toMatchObject({
+      gate: "pending_review",
+      access: {
+        status: "revoked",
+        revokedAt: "2026-12-17T11:00:00.000Z",
+        revokedBy: "Giulia",
+        revokeNote: "Rimanda il certificato.",
+      },
+    });
+  });
+
+  it("fascicolo completo: outstanding vuoto", async () => {
+    Object.assign(mockMember, { dossierGate: "approved" });
+    mockFindUnique.mockResolvedValue({ enabled: true, done: 1, total: 1, complete: true, items: [item("tax_code", "done")], extraDocuments: [] });
+    const res = await call();
+    expect((res.body.data as Record<string, unknown>).outstanding).toEqual({ any: false, todo: [], redo: [], waiting: [] });
   });
 });

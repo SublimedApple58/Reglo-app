@@ -14,7 +14,7 @@ Cosa succede agli allievi che un'autoscuola ha già quando accende il modulo «G
   | Valore | Per i già iscritti |
   |---|---|
   | `skip` («Lasciali come sono») | Non sono bloccati né disturbati. L'app non mostra il fascicolo (`enabled:false`). Il Primo accesso non chiude il cancello. Non finiscono in «Via in sospeso». Il nome si cambia ancora dall'app. La segreteria può completare il fascicolo dal web |
-  | `dossier` («Fascicolo a tutti») | Compilano il fascicolo nell'app e **restano bloccati** (cancello `pending_review` ricavato) finché la segreteria non dà il via. Il via e il cambio fase funzionano solo a fascicolo completo, come per chi si registra |
+  | `dossier` («Fascicolo a tutti») | Compilano il fascicolo nell'app e **restano bloccati** (cancello `pending_review` ricavato) finché la segreteria non dà il via. Il via si può dare anche a fascicolo incompleto, solo dalla scheda (REG-981, come per chi si registra); «Blocca app» lo toglie finché manca qualcosa |
   | assente | Vale `skip`. Il titolare la sceglie nella web app (vedi sotto) |
 
 - **Le firme su carta valgono come fatte** per tutti i già iscritti, con tutte e due le scelte (`signedOnPaperFor`, un punto solo):
@@ -77,7 +77,7 @@ Nessuna migrazione: tutto sta nei `limits` (JSON) e nei campi già presenti.
 - `tests/unit/autoscuole/fascicolo-existing-students.test.ts`: regole pure, firme su carta (contratto e genitore) nel fascicolo dell'app
 - `tests/unit/autoscuole/fascicolo-first-access.test.ts`, `fascicolo-route-status.test.ts`, `fascicolo-staff.test.ts`, `load-app-dossier.test.ts`
 - `tests/integration/api/mobile-profile-name.test.ts`: punto D
-- `tests/integration/autoscuole/reg965-go-refusal.test.ts`: cambio fase col cancello ricavato
+- `tests/integration/autoscuole/reg981-go-and-revoke.test.ts`: cambio fase col cancello ricavato
 - `tests/integration/autoscuole/reg847-gestionale-case-conversion.test.ts`: transazione, `gestionaleSince`, scelta nel backoffice
 - `tests/integration/autoscuole/reg872-existing-students-choice.test.ts`: scelta del titolare
 

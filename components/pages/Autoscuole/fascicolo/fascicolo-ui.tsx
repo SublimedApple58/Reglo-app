@@ -31,12 +31,15 @@ export function FascicoloLeadCard({
   title,
   text,
   actions,
+  footer,
   testId,
 }: {
   icon: "cartellina" | "chiave";
   title: React.ReactNode;
   text: React.ReactNode;
   actions?: React.ReactNode;
+  /** In fondo alla card, sotto una riga sottile (REG-981: «App bloccata da …»). */
+  footer?: React.ReactNode;
   testId?: string;
 }) {
   return (
@@ -55,6 +58,7 @@ export function FascicoloLeadCard({
         </div>
       </div>
       {actions ? <div className="mt-[18px] flex flex-wrap gap-2.5">{actions}</div> : null}
+      {footer ? <div className="mt-[18px]">{footer}</div> : null}
     </div>
   );
 }

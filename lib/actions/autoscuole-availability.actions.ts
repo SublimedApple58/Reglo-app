@@ -1,5 +1,6 @@
 "use server";
 
+import { APP_BLOCKED_CODE, APP_BLOCKED_MESSAGE, isStudentAppBlocked } from "@/lib/autoscuole/fascicolo/app-block";
 import {
   countStudentWeeklyLessons,
   exceedsWeeklyLimit,
@@ -728,6 +729,11 @@ const ensureStudentCanBookFromApp = async ({
       message:
         "Le tue prenotazioni sono temporaneamente sospese. Contatta la segreteria.",
     };
+  }
+  // REG-981: app bloccata dalla segreteria («Blocca app»). Le guide già
+  // prenotate restano; le nuove no.
+  if (studentMembership && (await isStudentAppBlocked(companyId, studentId))) {
+    return { allowed: false as const, code: APP_BLOCKED_CODE, message: APP_BLOCKED_MESSAGE };
   }
   if (studentMembership?.studentPhase === "AWAITING") {
     return {
@@ -1762,7 +1768,7 @@ export async function createBookingRequest(input: z.infer<typeof bookingRequestS
       studentId: payload.studentId,
     });
     if (!bookingAccess.allowed) {
-      return { success: false, message: bookingAccess.message };
+      return { success: false, message: bookingAccess.message, ...("code" in bookingAccess ? { code: bookingAccess.code } : {}) };
     }
     // Eccezione «ultimo minuto» (prenotazione «solo eccezioni»).
     const lastMinuteUntil = bookingAccess.bookableUntil;
@@ -3174,7 +3180,7 @@ export async function getAllAvailableSlots(input: z.infer<typeof availableSlotsS
       studentId: payload.studentId,
     });
     if (!bookingAccess.allowed) {
-      return { success: false, message: bookingAccess.message };
+      return { success: false, message: bookingAccess.message, ...("code" in bookingAccess ? { code: bookingAccess.code } : {}) };
     }
     // Eccezione «ultimo minuto»: si vedono solo gli slot entro la finestra.
     const lastMinuteUntil = bookingAccess.bookableUntil;
@@ -3763,7 +3769,7 @@ export async function getDateAvailabilityMap(
       studentId: payload.studentId,
     });
     if (!bookingAccess.allowed) {
-      return { success: false, message: bookingAccess.message };
+      return { success: false, message: bookingAccess.message, ...("code" in bookingAccess ? { code: bookingAccess.code } : {}) };
     }
     // Eccezione «ultimo minuto»: giorni oltre la finestra non prenotabili.
     const lastMinuteUntil = bookingAccess.bookableUntil;
@@ -4458,7 +4464,7 @@ export async function respondWaitlistOffer(input: z.infer<typeof respondOfferSch
         channel: "slot_fill",
       });
       if (!bookingAccess.allowed) {
-        return { success: false, message: bookingAccess.message };
+        return { success: false, message: bookingAccess.message, ...("code" in bookingAccess ? { code: bookingAccess.code } : {}) };
       }
     }
 
@@ -5542,6 +5548,10 @@ export async function respondGroupLessonInvite(
         success: false as const,
         message: "Le tue prenotazioni sono temporaneamente sospese. Contatta la segreteria.",
       };
+    }
+    // REG-981: app bloccata dalla segreteria.
+    if (membership.autoscuolaRole === "STUDENT" && (await isStudentAppBlocked(companyId, payload.studentId))) {
+      return { success: false as const, code: APP_BLOCKED_CODE, message: APP_BLOCKED_MESSAGE };
     }
     // Prenotazione «solo eccezioni» (e fase): serve il canale «posti nelle guide di gruppo».
     const seatPolicy = (await loadStudentBookingPolicies(companyId, [payload.studentId])).get(payload.studentId);

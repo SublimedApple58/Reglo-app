@@ -34,6 +34,8 @@ export type TodoPerson = {
   lastName: string;
   /** La fase di adesso: chi ne ha già una la tiene quando gli si dà il via (REG-965). */
   phase?: string | null;
+  /** REG-981: il via dato dalla scheda a fascicolo incompleto, cosa manca (per il dialog). */
+  goNote?: string | null;
 };
 
 export type FascicoloTodo = {
@@ -44,8 +46,11 @@ export type FascicoloTodo = {
   notReady: Array<TodoPerson & { what: string }>;
   toReview: Array<TodoPerson & { reason: string }>;
   expiring: Array<TodoPerson & { what: string; when: string; strong: boolean }>;
-  /** Rimandate all'allievo: `what` = cosa e perché, `since` = «Oggi», «Ieri», «Da 3 giorni». */
-  sentBack: Array<TodoPerson & { what: string; since: string }>;
+  /**
+   * Rimandate all'allievo: `what` = cosa e perché, `since` = «Oggi», «Ieri», «Da 3 giorni».
+   * `canRevoke` (REG-981): ha il via, la segreteria glielo può togliere.
+   */
+  sentBack: Array<TodoPerson & { what: string; since: string; canRevoke: boolean }>;
 };
 
 export type FascicoloTodoStudent = {
@@ -126,6 +131,7 @@ export function buildFascicoloTodo(students: FascicoloTodoStudent[], now: Date =
         ...person,
         what: redo.message,
         since: days <= 0 ? "Oggi" : days === 1 ? "Ieri" : `Da ${days} giorni`,
+        canRevoke: student.view.canRevoke,
         day: redo.requestedDay,
       });
     }

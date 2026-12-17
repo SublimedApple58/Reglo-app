@@ -2,6 +2,7 @@
 
 import { prisma } from "@/db/prisma";
 import { formatError } from "@/lib/utils";
+import { AppBlockedError } from "@/lib/autoscuole/fascicolo/app-block";
 import { requireServiceAccess } from "@/lib/service-access";
 import { isOwner, isStudent } from "@/lib/autoscuole/roles";
 import {
@@ -59,6 +60,10 @@ async function run<T>(fn: () => Promise<T>) {
   try {
     return { success: true as const, data: await fn() };
   } catch (error) {
+    // REG-981: app bloccata dalla segreteria, il codice serve all'app.
+    if (error instanceof AppBlockedError) {
+      return { success: false as const, code: error.code, message: error.message };
+    }
     return { success: false as const, message: formatError(error) };
   }
 }

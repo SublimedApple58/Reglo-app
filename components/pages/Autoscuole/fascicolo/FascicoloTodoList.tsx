@@ -12,6 +12,7 @@ import type { FascicoloTodo, TodoPerson } from "@/lib/autoscuole/fascicolo/todo"
 import { formatStudentName, type StudentNameOrder } from "@/lib/autoscuole/student-name-order";
 import { cn } from "@/lib/utils";
 
+import { BlockAppDialog } from "./BlockAppDialog";
 import {
   FascicoloRowItem,
   FascicoloSection,
@@ -39,6 +40,7 @@ export function FascicoloTodoList({
   onRetry,
   onOpenStudent,
   onGiveGo,
+  onChanged,
 }: {
   /** `null` finché carica. */
   todo: FascicoloTodo | null;
@@ -47,9 +49,12 @@ export function FascicoloTodoList({
   onRetry: () => void;
   /** Apre il dettaglio dell'allievo sulla scheda «Fascicolo». */
   onOpenStudent: (studentId: string) => void;
-  /** Apre il via per questi allievi. */
+  /** Apre il via per questi allievi (solo i fascicoli completi: REG-981). */
   onGiveGo: (students: TodoPerson[]) => void;
+  /** Dopo «Blocca app»: chi sta sopra rilegge elenco e conteggi. */
+  onChanged: () => void;
 }) {
+  const [blocking, setBlocking] = React.useState<TodoPerson | null>(null);
   if (!todo) {
     if (error) {
       return (
@@ -209,7 +214,8 @@ export function FascicoloTodoList({
         ) : null}
 
         {/* Aspettano il via, ma il fascicolo non è completo: qui il via non c'è.
-            Dalla riga si apre il fascicolo, dove la segreteria può completarlo (REG-965). */}
+            Dalla riga si apre il fascicolo: lì la segreteria lo completa o dà il via
+            lo stesso (REG-981, decisione di Tiziano del 17/12/2026). */}
         {notReady.length > 0 ? (
           <FascicoloSection title="Via in sospeso" aside={notReady.length} testId="fascicolo-todo-not-ready">
             {notReady.map((item) => (
@@ -227,20 +233,55 @@ export function FascicoloTodoList({
         {/* Rimandate all'allievo: né mancanti né da confermare, si aspetta lui. */}
         {sentBack.length > 0 ? (
           <FascicoloSection title="In attesa dell'allievo" aside={sentBack.length} testId="fascicolo-todo-sent-back">
-            {sentBack.map((item) => (
-              <FascicoloRowItem
-                key={`${item.studentId}:${item.what}`}
-                leading={avatar(item)}
-                label={nameOf(item)}
-                description={item.what}
-                value={item.since}
-                sentBack
-                onClick={() => onOpenStudent(item.studentId)}
-              />
-            ))}
+            {sentBack.map((item, index) => {
+              // REG-981: «Blocca app» da computer, una volta per allievo; a 390 px
+              // la riga apre il fascicolo, dove c'è lo stesso bottone.
+              const block = item.canRevoke && sentBack.findIndex((other) => other.studentId === item.studentId) === index;
+              const row = (withBlock: boolean) => (
+                <FascicoloRowItem
+                  leading={avatar(item)}
+                  label={nameOf(item)}
+                  description={item.what}
+                  value={item.since}
+                  sentBack
+                  right={
+                    withBlock ? (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="bare"
+                        className={fascicoloRowButtonClass}
+                        data-testid={`fascicolo-todo-block-${item.studentId}`}
+                        onClick={() => setBlocking(item)}
+                      >
+                        Blocca app
+                      </Button>
+                    ) : undefined
+                  }
+                  onClick={withBlock ? undefined : () => onOpenStudent(item.studentId)}
+                />
+              );
+              return block ? (
+                <React.Fragment key={`${item.studentId}:${item.what}`}>
+                  <div className="hidden sm:block">{row(true)}</div>
+                  <div className="sm:hidden">{row(false)}</div>
+                </React.Fragment>
+              ) : (
+                <React.Fragment key={`${item.studentId}:${item.what}`}>{row(false)}</React.Fragment>
+              );
+            })}
           </FascicoloSection>
         ) : null}
       </FascicoloSections>
+
+      <BlockAppDialog
+        student={blocking ? { studentId: blocking.studentId, firstName: blocking.firstName || blocking.name.split(" ")[0] } : null}
+        open={blocking !== null}
+        onOpenChange={(open) => {
+          if (!open) setBlocking(null);
+        }}
+        onDone={onChanged}
+      />
     </motion.div>
   );
 }

@@ -11,9 +11,17 @@ import { loadFascicoloNotifications } from "@/lib/autoscuole/fascicolo/notificat
 const since = new Date("2026-12-01T00:00:00Z");
 const at = (iso: string) => new Date(iso);
 
-const db = (redos: unknown[], approvedAt: Date | null) => ({
+const db = (
+  redos: unknown[],
+  approvedAt: Date | null,
+  revoked: { dossierRevokedAt: Date; dossierRevokeNote: string | null } | null = null,
+) => ({
   autoscuolaDossierRedo: { findMany: jest.fn(async () => redos) },
-  companyMember: { findFirst: jest.fn(async () => (approvedAt ? { dossierApprovedAt: approvedAt } : null)) },
+  companyMember: {
+    findFirst: jest.fn(async (args: { select: Record<string, unknown> }) =>
+      args.select.dossierRevokedAt ? revoked : approvedAt ? { dossierApprovedAt: approvedAt } : null,
+    ),
+  },
 });
 const load = (client: ReturnType<typeof db>, kinds: string[]) =>
   loadFascicoloNotifications({ companyId: "c1", studentId: "stu-1", since, limit: 20, kinds: new Set(kinds) }, client as never);
@@ -80,5 +88,33 @@ describe("notifiche del fascicolo nell'elenco dell'app (REG-965)", () => {
     expect(await load(client, ["appointment_created"])).toEqual([]);
     expect(client.autoscuolaDossierRedo.findMany).not.toHaveBeenCalled();
     expect(client.companyMember.findFirst).not.toHaveBeenCalled();
+  });
+});
+
+describe("revoca del via nell'elenco dell'app (REG-981)", () => {
+  it("una riga con l'id della push, quando e la nota", async () => {
+    const client = db([], null, { dossierRevokedAt: at("2026-12-17T11:00:00Z"), dossierRevokeNote: "Rimanda la foto." });
+    expect(await load(client, ["fascicolo_revoked"])).toEqual([
+      {
+        id: "fascicolo_revoked_c1",
+        kind: "fascicolo_revoked",
+        data: { companyId: "c1", revokedAt: "2026-12-17T11:00:00.000Z", note: "Rimanda la foto." },
+        createdAt: "2026-12-17T11:00:00.000Z",
+      },
+    ]);
+    expect(client.companyMember.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { companyId: "c1", userId: "stu-1", autoscuolaRole: "STUDENT", dossierRevokedAt: { gte: since } },
+      }),
+    );
+  });
+
+  it("via ridato (revoca svuotata): niente riga", async () => {
+    expect(await load(db([], null, null), ["fascicolo_revoked"])).toEqual([]);
+  });
+
+  it("un'app che non dichiara il tipo non la riceve", async () => {
+    const client = db([], null, { dossierRevokedAt: at("2026-12-17T11:00:00Z"), dossierRevokeNote: null });
+    expect(await load(client, ["fascicolo_redo", "fascicolo_approved"])).toEqual([]);
   });
 });
