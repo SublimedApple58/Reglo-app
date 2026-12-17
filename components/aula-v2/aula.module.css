@@ -2097,3 +2097,378 @@
     display: none;
   }
 }
+
+/* ── REG-982 · Console «tutte insieme» (fonte 1:1: vista-docente.html, scena 1) ── */
+.exRoot {
+  --amber: #f0a830;
+  --red: #e0442a;
+  --tl-body: #f0f0f0;
+  --tl-off: #dedede;
+  --ex-fill: #f7f7f7;
+  --ex-track: #ebebeb;
+  --ex-gutter: 80px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  letter-spacing: -0.1px;
+  animation: fade 220ms var(--ease) both;
+}
+.exTop {
+  flex: none;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 var(--ex-gutter);
+}
+.exBrand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1;
+  letter-spacing: -0.2px;
+}
+.exBrand img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  display: block;
+}
+.exCode {
+  font-size: 16px;
+  color: var(--ink2);
+}
+.exCode b {
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-left: 6px;
+}
+.exEnd {
+  height: 40px;
+  min-width: 0;
+  padding: 0 18px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+.exStage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 64px;
+  padding: 24px var(--ex-gutter) 56px;
+}
+.exMain {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.exMain::-webkit-scrollbar {
+  display: none;
+}
+.exNum {
+  font-size: 18px;
+  line-height: 24px;
+  color: var(--ink2);
+}
+.exNum b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.exQWrap {
+  display: grid;
+  margin-top: 20px;
+}
+.exQ {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.exQEnter {
+  animation: exQIn 260ms var(--ease) both;
+}
+.exQLeave {
+  animation: exQOut 180ms var(--ease) both;
+  pointer-events: none;
+}
+@keyframes exQIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@keyframes exQOut {
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+.exQText {
+  font-weight: 600;
+  font-size: 46px;
+  line-height: 56px;
+  letter-spacing: -0.9px;
+  max-width: 960px;
+  margin: 0;
+  text-wrap: pretty;
+}
+.exQImg {
+  margin-top: 36px;
+  width: min(100%, 620px);
+  height: clamp(260px, 40vh, 440px);
+  border-radius: 24px;
+  background: var(--ex-fill);
+  display: grid;
+  grid-template-rows: 100%;
+  place-items: center;
+  overflow: hidden;
+}
+.exQImg img {
+  min-height: 0;
+  max-height: 72%;
+  max-width: 80%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.exProgress {
+  margin-top: auto;
+  padding-top: 48px;
+  max-width: 960px;
+}
+.exProgressLbl {
+  font-size: 18px;
+  line-height: 24px;
+  color: var(--ink2);
+}
+.exProgressLbl b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.exBar {
+  margin-top: 14px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--ex-track);
+  overflow: hidden;
+}
+.exBar span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  border-radius: 4px;
+  transition: width 300ms var(--ease);
+}
+.exPanel {
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.035), 0 6px 24px rgba(0, 0, 0, 0.08);
+  padding: 32px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  align-self: start;
+  max-height: 100%;
+}
+.exPanel h2 {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 26px;
+  letter-spacing: -0.3px;
+}
+.exPanel h2 span {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--ink2);
+}
+.exList {
+  margin: 20px -8px 0;
+  padding: 0 8px 32px;
+  list-style: none;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 48px), transparent);
+}
+.exList::-webkit-scrollbar {
+  display: none;
+}
+.exRow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 62px;
+  will-change: transform;
+}
+.exName {
+  flex: 1;
+  min-width: 0;
+  font-size: 17px;
+  line-height: 22px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 240ms var(--ease);
+}
+.exMeta {
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--ink2);
+}
+.exRow[data-s="away"] .exName {
+  color: var(--ink3);
+}
+
+/* Semaforo: corpo grigio chiaro, tre luci; si accende in dissolvenza (solo opacità). */
+.tl {
+  flex: none;
+  width: 20px;
+  height: 50px;
+  border-radius: 10px;
+  background: var(--tl-body);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 0;
+}
+.tl i {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--tl-off);
+}
+.tl i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 260ms var(--ease);
+}
+.tlR::after {
+  background: var(--red);
+  box-shadow: inset 0 0 0 1px rgba(155, 36, 16, 0.25), 0 0 8px rgba(224, 68, 42, 0.5);
+}
+.tlA::after {
+  background: var(--amber);
+  box-shadow: inset 0 0 0 1px rgba(138, 90, 6, 0.22), 0 0 8px rgba(240, 168, 48, 0.5);
+}
+.tlG::after {
+  background: var(--lime);
+  box-shadow: inset 0 0 0 1px rgba(61, 90, 11, 0.22), 0 0 9px rgba(168, 214, 64, 0.9);
+}
+[data-s="away"] .tlR::after,
+[data-s="wait"] .tlA::after,
+[data-s="ok"] .tlG::after {
+  opacity: 1;
+}
+.exLegend {
+  display: flex;
+  gap: 18px;
+  padding-top: 18px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+.exLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.exLegend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.exDotOk {
+  background: var(--lime);
+  box-shadow: inset 0 0 0 1px rgba(61, 90, 11, 0.22);
+}
+.exDotWait {
+  background: var(--amber);
+  box-shadow: inset 0 0 0 1px rgba(138, 90, 6, 0.22);
+}
+.exDotAway {
+  background: var(--red);
+  box-shadow: inset 0 0 0 1px rgba(155, 36, 16, 0.25);
+}
+
+@media (max-width: 900px) {
+  .exRoot {
+    --ex-gutter: 24px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .exTop {
+    height: 72px;
+  }
+  .exCode {
+    display: none;
+  }
+  .exStage {
+    flex: none;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 8px var(--ex-gutter) 40px;
+  }
+  .exMain {
+    overflow: visible;
+  }
+  .exQText {
+    font-size: 28px;
+    line-height: 36px;
+    letter-spacing: -0.4px;
+  }
+  .exQImg {
+    width: 100%;
+    height: 240px;
+    margin-top: 28px;
+    border-radius: 20px;
+  }
+  .exProgress {
+    padding-top: 36px;
+  }
+  .exPanel {
+    max-height: none;
+    padding: 28px 20px 20px;
+  }
+  .exList {
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-bottom: 0;
+  }
+}
+
+/* REG-982 · avviso sul telefono: chi esce dalla pagina diventa rosso sullo schermo */
+.phoneAway {
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--ink3);
+  text-align: center;
+  margin-top: 24px;
+}
+.examHeadAway {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink3);
+}

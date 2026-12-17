@@ -45,12 +45,16 @@ test("quiz in classe: presenza, a che domanda è e domanda minima", async ({ pag
   };
   const anna = await join("Anna E2E");
   const bruno = await join("Bruno E2E");
+  // Avviso sul telefono, già nell'attesa.
+  await expect(anna.phone.getByText("Se esci dalla pagina, lo schermo lo mostra.")).toBeVisible({ timeout: 30_000 });
 
   const console = async () => {
     const json = await (await page.request.get(`/api/aula/live/${code}/state`)).json();
     return json.data as { participants: Row[]; minQuestionIndex: number | null };
   };
   const row = (rows: Row[], name: string) => rows.find((r) => r.name === name);
+  // Fase 2.1: la console a schermo (riga con il semaforo e «alla N»).
+  const uiRow = (name: string) => page.locator(`li[data-name="${name}"]`);
 
   try {
     await page.getByRole("button", { name: /Inizia con 2/ }).click({ timeout: 30_000 });
@@ -66,6 +70,14 @@ test("quiz in classe: presenza, a che domanda è e domanda minima", async ({ pag
         { name: "Bruno E2E", state: "wait", at: 0 },
         0,
       ]);
+    await expect(page.getByText(/Domanda 1 di \d+/)).toBeVisible();
+    await expect(page.getByRole("heading", { name: /In classe\s*2/ })).toBeVisible();
+    await expect(uiRow("Anna E2E")).toHaveAttribute("data-s", "ok");
+    await expect(uiRow("Anna E2E")).toContainText("alla 2");
+    await expect(uiRow("Bruno E2E")).toHaveAttribute("data-s", "wait");
+    await expect(uiRow("Bruno E2E")).toContainText("alla 1");
+    await expect(page.getByText(/1 di 2\s*hanno risposto/)).toBeVisible();
+    await expect(bruno.phone.getByText("Se esci dalla pagina, lo schermo lo mostra.")).toBeVisible();
 
     // Bruno esce dalla pagina: rosso subito, e non trattiene più la minima.
     await hide(bruno.phone, true);
@@ -75,6 +87,9 @@ test("quiz in classe: presenza, a che domanda è e domanda minima", async ({ pag
         return [row(s.participants, "Bruno E2E")?.state, s.minQuestionIndex];
       }, { timeout: 5_000 })
       .toEqual(["away", 1]);
+    await expect(uiRow("Bruno E2E")).toHaveAttribute("data-s", "away", { timeout: 5_000 });
+    await expect(page.getByText(/Domanda 2 di \d+/)).toBeVisible();
+    await expect(page.getByText(/0 di 1\s*hanno risposto/)).toBeVisible();
 
     // Bruno torna: arancione, e la minima torna alla prima.
     await hide(bruno.phone, false);
@@ -92,7 +107,8 @@ test("quiz in classe: presenza, a che domanda è e domanda minima", async ({ pag
     }, code);
     expect(phoneSnap.participants).toBeNull();
   } finally {
-    await page.getByRole("button", { name: "Chiudi il quiz" }).first().click().catch(() => {});
+    // «Termina il quiz» porta a «Com'è andata», da lì si chiude.
+    await page.getByRole("button", { name: "Termina il quiz" }).click({ timeout: 10_000 }).catch(() => {});
     await page.getByRole("button", { name: "Chiudi il quiz" }).last().click({ timeout: 10_000 }).catch(() => {});
     await anna.ctx.close();
     await bruno.ctx.close();

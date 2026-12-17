@@ -17,6 +17,7 @@ import type { LiveSnapshot } from "@/lib/aula/live-public";
 import { useAulaBase } from "./Shell";
 import a from "./aula.module.css";
 import { useStableImage } from "./useStableImage";
+import { LiveExam } from "./LiveExam";
 import { aulaJoinLabel, aulaJoinUrl, aulaPublicOrigin } from "@/lib/aula/public-url";
 
 const POLL_MS = 1500;
@@ -104,10 +105,13 @@ export function AulaLiveRoom({ code }: { code: string }) {
     </b>
   ) : null;
 
+  // REG-982: «tutte insieme» in svolgimento ha la sua scena, testata compresa.
+  const examRunning = !!snap && !gone && status === "IN_PROGRESS";
+
   return (
     <div className={s.root}>
       <div className={a.console}>
-        {topBar}
+        {examRunning ? null : topBar}
 
         {gone ? (
           <main className={cx(a.conMain, s.fade)}>
@@ -224,35 +228,15 @@ export function AulaLiveRoom({ code }: { code: string }) {
           />
         ) : null}
 
-        {snap && status === "IN_PROGRESS" ? (
-          <>
-            <main className={cx(a.conMain, s.fade)}>
-              <h1 className={cx(s.largeTitle, a.conTitle)}>
-                Rispondete dal telefono
-              </h1>
-              <p className={cx(s.callout, a.conLead)}>
-                Ognuno risponde a tutte le {total} domande. Si può cambiare risposta finché il quiz è aperto.
-              </p>
-              <div className={a.conStats} style={{ marginTop: 40 }}>
-                <div className={a.conStat}>
-                  <b className={s.num}>
-                    {snap.examProgress?.completed ?? 0} di {n}
-                  </b>
-                  <span>hanno finito</span>
-                </div>
-                <div className={a.conStat}>
-                  <b className={s.num}>{snap.examProgress?.answersReceived ?? 0}</b>
-                  <span>risposte arrivate</span>
-                </div>
-              </div>
-            </main>
-            <div className={a.conBar}>
-              <div className={a.conBarText}>{errorLine ?? "Quando avete finito, chiudete e vedete com'è andata."}</div>
-              <Button busy={busy} onClick={() => void run(() => endAulaLiveSession(code))}>
-                Termina il quiz
-              </Button>
-            </div>
-          </>
+        {examRunning && snap ? (
+          <LiveExam
+            snap={snap}
+            code={code}
+            img={img}
+            busy={busy}
+            error={error}
+            onEnd={() => void run(() => endAulaLiveSession(code))}
+          />
         ) : null}
 
         {snap && ended && snap.summary ? (
