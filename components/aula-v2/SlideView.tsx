@@ -42,6 +42,13 @@ function withCounts(text: string, animate: boolean): ReactNode {
   return out;
 }
 
+/** Frasi di un paragrafo, se è lungo e ne ha almeno tre (non spezza «art. 145», «c. 2»). */
+function splitSentences(text: string): string[] | null {
+  if (text.length < 220) return null;
+  const parts = text.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý«])/).map((x) => x.trim()).filter(Boolean);
+  return parts.length >= 3 ? parts : null;
+}
+
 /** Ingresso sfalsato come nel deck: ogni elemento sale e compare, uno dopo l'altro. */
 const k = (n: number) => ({ ["--k" as string]: n });
 
@@ -90,7 +97,6 @@ export function SlideView({
           <SceneView
             scene={scene}
             step={sceneStep}
-            heading={slide.heading}
             figureUrl={assets.images[slide.r2Key] ?? null}
             onReplay={() => onReplay?.()}
           />
@@ -113,16 +119,16 @@ export function SlideView({
   if (slide.kind === "topicTitle") {
     return (
       <div className={cx(a.slide, a.slideCenter, still)} style={style}>
-        <p className={cx(a.slideKicker, a.in)} style={k(0)}>{slide.kicker}</p>
-        <h1 className={a.in} style={k(1)}>{slide.title}</h1>
+        <h1 className={a.in} style={k(0)}>{slide.title}</h1>
+        <p className={cx(a.slideSub, a.in)} style={k(1)}>{slide.kicker}</p>
       </div>
     );
   }
   if (slide.kind === "end") {
     return (
       <div className={cx(a.slide, a.slideCenter, a.slideEnd, still)} style={style}>
-        <p className={cx(a.slideKicker, a.in)} style={k(0)}>Fine del tema</p>
-        <h1 className={a.in} style={k(1)}>{slide.topicTitle}</h1>
+        <h1 className={a.in} style={k(0)}>{slide.topicTitle}</h1>
+        <p className={cx(a.slideSub, a.in)} style={k(1)}>Fine del tema</p>
         <div className={cx(a.endBtns, a.in)} style={k(2)}>
           <button type="button" className={cx(a.endBtn, a.endBtnPrimary)} onClick={onQuiz}>
             Quiz in classe su questo tema
@@ -146,9 +152,6 @@ export function SlideView({
     if (!q) return <div className={a.slide} style={style} />;
     return (
       <div className={cx(a.slide, still)} style={style}>
-        <p className={cx(a.slideKicker, a.in)} style={{ margin: 0, ...k(0) }}>
-          Vero o falso?
-        </p>
         <div className={a.slideQ}>
           <div>
             <p className={cx(a.slideQText, a.in)} style={k(1)}>{q.questionText}</p>
@@ -191,11 +194,21 @@ export function SlideView({
   const texts = blocks.filter((b) => b.type === "text") as Extract<SlideBlock, { type: "text" }>[];
   const bullets = blocks.find((b) => b.type === "bullets") as Extract<SlideBlock, { type: "bullets" }> | undefined;
   const trap = heading?.text === "Attenzione nei quiz";
+  // Un paragrafo lungo da solo è un muro di testo: in classe diventa una frase per riga, che entrano una alla volta.
+  const points = texts.length === 1 && !texts[0].note && !bullets ? splitSentences(texts[0].text) : null;
 
   return (
     <div className={cx(a.slide, trap && a.slideTrap, still)} style={style}>
       {heading ? <h1 className={a.in} style={k(0)}>{heading.text}</h1> : null}
-      {texts.length ? (
+      {points ? (
+        <ul className={a.slideBullets}>
+          {points.map((it, i) => (
+            <li key={i} className={a.in} style={k(1 + i)}>
+              {withCounts(it, animate)}
+            </li>
+          ))}
+        </ul>
+      ) : texts.length ? (
         <div className={a.slideTexts}>
           {texts.map((t, i) => (
             <p key={i} className={cx(a.slideText, a.in)} style={k(1 + i)}>

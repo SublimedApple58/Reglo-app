@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { Scene } from "@/lib/aula/scenes";
+import { stepCars, type Scene, type SceneColor } from "@/lib/aula/scenes";
 import { cx } from "@/components/sala-quiz/ui";
 import a from "./aula.module.css";
 
@@ -19,6 +19,15 @@ const SPEED = 0.6;
 const MIN_MS = 900;
 const MAX_MS = 1800;
 
+/** Tinte delle macchinine come nelle figure del quiz (token in aula.module.css). */
+const CAR_COLOR: Record<SceneColor, string> = {
+  red: "var(--car-red)",
+  blue: "var(--car-blue)",
+  yellow: "var(--car-yellow)",
+  green: "var(--car-green)",
+  black: "var(--car-black)",
+};
+
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 /** Dove sta ogni veicolo dopo `step` passi (lunghezza lungo il tracciato). */
@@ -26,7 +35,7 @@ function targets(scene: Scene, step: number, lengths: Record<string, number>) {
   const out: Record<string, number> = {};
   for (const c of scene.cars) out[c.id] = 0;
   scene.steps.slice(0, step).forEach((s) => {
-    out[s.car] = s.stopAt ?? lengths[s.car] ?? 0;
+    for (const id of stepCars(s)) out[id] = s.stopAt ?? lengths[id] ?? 0;
   });
   return out;
 }
@@ -34,14 +43,12 @@ function targets(scene: Scene, step: number, lengths: Record<string, number>) {
 export function SceneView({
   scene,
   step,
-  heading,
   figureUrl,
   onReplay,
 }: {
   scene: Scene;
   /** Passi già fatti (0 = tutti fermi). */
   step: number;
-  heading: string;
   figureUrl: string | null;
   onReplay: () => void;
 }) {
@@ -50,6 +57,8 @@ export function SceneView({
   const [pos, setPos] = useState<Record<string, number>>({});
   const posRef = useRef<Record<string, number>>({});
   const raf = useRef(0);
+  /** Chi si sta muovendo adesso: alone morbido nella sua tinta, solo durante il viaggio. */
+  const [moving, setMoving] = useState<string[]>([]);
   const prevStep = useRef(step);
 
   useLayoutEffect(() => {
@@ -73,26 +82,31 @@ export function SceneView({
       cancelAnimationFrame(raf.current);
       posRef.current = goal;
       setPos(goal);
+      setMoving([]);
       return;
     }
-    const mover = scene.steps[step - 1]?.car;
+    const movers = stepCars(scene.steps[step - 1]);
     const start = { ...posRef.current };
-    const dist = Math.abs(goal[mover] - start[mover]);
+    // Chi passa insieme parte e arriva insieme: stessa durata, la più lunga.
+    const dist = Math.max(...movers.map((id) => Math.abs(goal[id] - start[id])));
     const dur = Math.min(MAX_MS, Math.max(MIN_MS, dist / SPEED));
     const t0 = performance.now();
     cancelAnimationFrame(raf.current);
+    setMoving(movers);
     const tick = (now: number) => {
       const p = Math.min(1, (now - t0) / dur);
-      const next = { ...goal, [mover]: start[mover] + (goal[mover] - start[mover]) * ease(p) };
+      const next = { ...goal };
+      for (const id of movers) next[id] = start[id] + (goal[id] - start[id]) * ease(p);
       posRef.current = next;
       setPos(next);
       if (p < 1) raf.current = requestAnimationFrame(tick);
+      else setMoving([]);
     };
     raf.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf.current);
   }, [step, lengths, scene]);
 
-  const active = step > 0 ? scene.steps[step - 1].car : null;
+  const active = step > 0 ? stepCars(scene.steps[step - 1]) : [];
   const done = step >= scene.steps.length;
 
   const place = (id: string) => {
@@ -120,9 +134,11 @@ export function SceneView({
           <path d="M386 372 H500 M500 628 H614 M628 386 V500 M372 500 V614" className={a.sceneStop} />
 
           {scene.cars.map((c) => {
-            const moving = c.id === active && !done;
+            const isActive = active.includes(c.id);
             // Il tracciato di chi è uscito sparisce al passo dopo, non mentre si muove.
-            const passed = scene.steps.slice(0, step - 1).some((s) => s.car === c.id && s.stopAt === undefined);
+            const passed = scene.steps
+              .slice(0, step - 1)
+              .some((s) => stepCars(s).includes(c.id) && s.stopAt === undefined);
             return (
               <path
                 key={`p${c.id}`}
@@ -130,7 +146,7 @@ export function SceneView({
                   paths.current[c.id] = el;
                 }}
                 d={c.path}
-                className={cx(a.sceneTrack, moving && a.sceneTrackOn, passed && a.sceneTrackOff)}
+                className={cx(a.sceneTrack, isActive && a.sceneTrackOn, passed && a.sceneTrackOff)}
               />
             );
           })}
@@ -138,19 +154,20 @@ export function SceneView({
           {scene.cars.map((c, n) => {
             const at = place(c.id);
             if (!at || at.gone) return null;
-            const on = c.id === active;
+            const on = moving.includes(c.id);
             return (
-              <g key={c.id} transform={`translate(${at.x} ${at.y})`}>
+              <g key={c.id} transform={`translate(${at.x} ${at.y})`} style={{ ["--car" as string]: CAR_COLOR[c.color] }}>
                 <g className={a.sceneCarIn} style={{ ["--k" as string]: n + 1 }}>
                   <g transform={`rotate(${at.deg})`}>
                     <rect
-                      x={-CAR_W / 2}
-                      y={-CAR_L / 2}
-                      width={CAR_W}
-                      height={CAR_L}
-                      rx={11}
-                      className={cx(a.sceneCar, on && a.sceneCarOn)}
+                      x={-CAR_W / 2 - 14}
+                      y={-CAR_L / 2 - 14}
+                      width={CAR_W + 28}
+                      height={CAR_L + 28}
+                      rx={30}
+                      className={cx(a.sceneHalo, on && a.sceneHaloOn)}
                     />
+                    <rect x={-CAR_W / 2} y={-CAR_L / 2} width={CAR_W} height={CAR_L} rx={11} className={a.sceneCar} />
                     <rect x={-CAR_W / 2 + 6} y={-CAR_L / 2 + 12} width={CAR_W - 12} height={14} rx={4} className={a.sceneGlass} />
                   </g>
                   <circle r={20} className={a.sceneTag} />
@@ -170,9 +187,6 @@ export function SceneView({
       </div>
 
       <div className={a.scenePanel}>
-        <p className={cx(a.slideKicker, a.in)} style={{ ["--k" as string]: 1 }}>
-          {heading}
-        </p>
         <h1 className={a.in} style={{ ["--k" as string]: 2 }}>
           {scene.question}
         </h1>
