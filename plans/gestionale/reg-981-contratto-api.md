@@ -117,7 +117,7 @@ Esempio: via tolto.
 
 ## 6. App bloccata: il server rifiuta le azioni nuove (`APP_BLOCKED`)
 
-Con `access.status === "revoked"` (modulo Gestionale acceso) il server rifiuta le azioni con cui l'allievo **prende una guida**:
+Con `access.status === "revoked"` (modulo Gestionale acceso) il server rifiuta le azioni con cui l'allievo **prende una guida** e, da quando lo ha deciso Tiziano (17/12/2026), anche **i quiz**:
 
 | Azione | Endpoint |
 |---|---|
@@ -126,14 +126,20 @@ Con `access.status === "revoked"` (modulo Gestionale acceso) il server rifiuta l
 | Accettare un posto liberato | `POST /api/autoscuole/waitlist/offers/[offerId]/respond` |
 | Accettare uno scambio | `POST /api/autoscuole/swap/offers/[offerId]/respond` (solo `accept`) |
 | Accettare un posto in una guida di gruppo | la risposta all'invito della guida di gruppo (solo `accept`) |
+| Avviare un quiz | `POST /api/autoscuole/quiz/sessions` (tutte le modalità) |
+| Avviare una scheda | `POST /api/autoscuole/quiz/schede/[schedaId]/start` |
+| Avviare una scheda d'esame | `POST /api/autoscuole/quiz/exam-schede/[schedaId]/start` |
+| Rispondere a una domanda | `POST /api/autoscuole/quiz/sessions/[sessionId]/answer` (anche a sessione già aperta) |
+| Sala quiz (web) | l'accesso col codice quiz (`POST /api/sala-quiz/accesso`, HTTP 403) e, per chi era già collegato, avvio e risposte (HTTP 403) |
 
 Risposta (stessa forma degli altri rifiuti, HTTP come oggi per `success: false`):
 ```json
 { "success": false, "code": "APP_BLOCKED", "message": "L'autoscuola ha bloccato l'app: completa il fascicolo per rientrare." }
 ```
 
+- Quiz: restano leggibili elenchi, statistiche, risultati e le lezioni di teoria; chiudere o abbandonare una sessione già aperta resta possibile. Il quiz anonimo della sala quiz (senza codice) non c'entra.
 - Le guide già prenotate restano. Restano aperti anche il fascicolo e il suo caricamento (`/api/autoscuole/me/fascicolo` e i documenti): è da lì che l'allievo rientra.
 - Il controllo si fa sul server: l'app con `revoked` mostra già la schermata di blocco, quindi in pratica il codice lo vedono le build vecchie o chi arriva lo stesso. Se arriva `APP_BLOCKED`, l'app rilegge `/api/autoscuole/me/fascicolo` e va sulla schermata di blocco.
 - Chi non ha mai avuto il via (`waiting_go`) non riceve `APP_BLOCKED`: lì valgono i controlli di oggi (fase «In attesa»).
-- Il testo del `message` lo vede l'allievo: è una proposta, decide Tiziano.
+- Il testo del `message` lo vede l'allievo: approvato da Tiziano il 17/12/2026.
 

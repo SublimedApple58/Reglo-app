@@ -14,6 +14,9 @@ type Call = { model: string; op: string; args: Record<string, any> };
 const calls: Call[] = [];
 let topicRow: Record<string, unknown> | null = null;
 
+jest.mock("@/lib/autoscuole/fascicolo/app-block", () => ({
+  assertStudentAppNotBlocked: jest.fn(async () => undefined),
+}));
 jest.mock("@/lib/storage/r2", () => ({ getSignedAssetUrl: jest.fn(async (k: string) => `https://cdn/${k}`) }));
 jest.mock("@/lib/autoscuole/cache", () => ({
   AUTOSCUOLE_CACHE_SEGMENTS: { QUIZ: "quiz" },

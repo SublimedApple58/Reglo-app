@@ -409,6 +409,7 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **Impostazioni**: voce «Sala quiz» in `AutoscuoleResourcesPage.tsx` (pane `salaQuiz`).
 - → **Manutenzione**: con `maintenanceScope = EVERYONE` la sala mostra «in pausa».
 - → **Mobile**: nessuna modifica.
+- ← **Fascicolo (REG-981)**: con l'app bloccata («Blocca app») accesso, avvio e risposte rifiutati con `APP_BLOCKED` (403).
 
 ### Situazione quiz nel dettaglio allievo (REG-445 + REG-446)
 - ← **Quiz Teoria**: legge `QuizSession`, `QuizStudentQuestionStat`, `QuizQuestion`, `QuizChapter`. Nessuna scrittura, nessun modello nuovo, nessuna migrazione.
@@ -616,6 +617,8 @@ autoscuole-reminders.ts → communications.ts →
 - → **Cache**: il setting vive in `CompanyService.limits`, il salvataggio invalida AGENDA + SETTINGS
 
 ### Fascicolo web della segreteria (REG-865/866/868/965)
+- → **«Blocca app» (REG-981)**: `isStudentAppBlocked` / `assertStudentAppNotBlocked` (`lib/autoscuole/fascicolo/app-block.ts`) fermano con `APP_BLOCKED` prenotazione, slot e giorni prenotabili, posto liberato, scambio accettato, posto in guida di gruppo (Availability, Swaps, Group Lessons, Waitlist) e i **quiz** (`quiz-service.ts`: avvio e risposte → app e **Sala quiz**, più l'accesso col codice in `loginWithQuizCode`). Ogni nuovo percorso con cui l'allievo prende una guida o usa i quiz va guardato allo stesso modo
+- → **App mobile (`reglo-mobile`)**: `GET /api/autoscuole/me/fascicolo` ha `access` (`status` `inside` / `waiting_go` / `revoked`) e `outstanding`; push `fascicolo_revoked` e `fascicolo_approved` con `incomplete`; risposta `APP_BLOCKED`. Contratto in `plans/gestionale/reg-981-contratto-api.md` (la parte mobile la fa la chat «Redesign UI mobile v2»)
 - → **Modulo Gestionale (REG-961)**: route con `guardGestionaleRoute`, action con `requireGestionaleAccess`; solo titolare e admin
 - → **Controlli allievo (REG-852)**: la vista (`buildStaffFascicolo`) parte da `evaluateDossier`; `ready` = niente da confermare, niente che manca, niente rimandato
 - → **Anagrafica (REG-845)**, **Documenti (REG-846/849)**, **Certificato medico (REG-851/962)**, **Foto e firma**: la finestra scrive dalle loro route, le stesse dell'app. In più `POST …/documents/uploads/file` (il file passa dal server: il bucket privato non ha il CORS aperto per il browser) e chi ha caricato (`frontUploadedById`, `photoUploadedById`, …)

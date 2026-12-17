@@ -8,7 +8,8 @@ import { dossierActiveFor, effectiveDossierGate, existingStudentsPolicy } from "
 /**
  * REG-981 — «Blocca app». Con l'app bloccata dalla segreteria il server
  * rifiuta le azioni NUOVE dell'allievo che gli fanno prendere una guida
- * (prenotazione, offerta di un posto liberato, scambio accettato). Le guide
+ * (prenotazione, offerta di un posto liberato, scambio accettato) e i quiz
+ * (avvio e risposte, dall'app e dalla sala quiz). Le guide
  * già prenotate restano, e restano aperti il fascicolo e il suo caricamento:
  * è da lì che l'allievo rientra.
  *
@@ -33,4 +34,19 @@ export async function isStudentAppBlocked(companyId: string, studentId: string):
     dossierAccessStatus({ dossierGate: effectiveDossierGate(member, policy), dossierRevokedAt: member.dossierRevokedAt }) ===
     "revoked"
   );
+}
+
+/** Errore con il codice `APP_BLOCKED`, per chi lavora a eccezioni (servizio quiz). */
+export class AppBlockedError extends Error {
+  readonly code = APP_BLOCKED_CODE;
+  readonly status = 403;
+  constructor() {
+    super(APP_BLOCKED_MESSAGE);
+    this.name = "AppBlockedError";
+  }
+}
+
+/** Lancia `AppBlockedError` se la segreteria ha bloccato l'app all'allievo. */
+export async function assertStudentAppNotBlocked(companyId: string, studentId: string): Promise<void> {
+  if (await isStudentAppBlocked(companyId, studentId)) throw new AppBlockedError();
 }

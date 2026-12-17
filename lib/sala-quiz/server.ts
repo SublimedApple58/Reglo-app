@@ -4,6 +4,7 @@ import crypto from "crypto";
 import { cookies } from "next/headers";
 import { prisma } from "@/db/prisma";
 import { findCurrentCase } from "@/lib/autoscuole/cases";
+import { AppBlockedError, isStudentAppBlocked } from "@/lib/autoscuole/fascicolo/app-block";
 import { hitRateLimit, isRateLimited } from "@/lib/auth/rate-limit";
 import { normalizeQuizCode } from "@/lib/sala-quiz/quiz-code";
 import { getServiceLimits, normalizeCompanyServices, isServiceActive } from "@/lib/services";
@@ -370,6 +371,8 @@ export async function loginWithQuizCode(station: ResolvedStation, rawCode: strin
       403,
     );
   }
+  // REG-981: app bloccata dalla segreteria, niente quiz neanche in sala.
+  if (await isStudentAppBlocked(station.companyId, member.userId)) throw new AppBlockedError();
 
   // Una persona per postazione: chiude chi era rimasto collegato.
   await prisma.quizStationSession.updateMany({
