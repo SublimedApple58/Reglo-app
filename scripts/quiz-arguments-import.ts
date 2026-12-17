@@ -52,6 +52,9 @@ async function main() {
   const rows = (await sql`
     SELECT q."argumentId" AS code, q."chapterId" AS "chapterId", c."chapterNumber" AS "chapterNumber", q."questionText" AS text
     FROM "QuizQuestion" q JOIN "QuizChapter" c ON c.id = q."chapterId"
+    -- Solo il banco ministeriale (capitoli 1-25): le domande demo di Aula
+    -- (capitolo 999, codice "demo") non sono codici ministeriali.
+    WHERE c."chapterNumber" BETWEEN 1 AND 25
   `) as { code: string; chapterId: string; chapterNumber: number; text: string }[];
 
   const groups = new Map<string, { code: string; chapterId: string; chapterNumber: number; votes: Map<string, number>; total: number }>();
