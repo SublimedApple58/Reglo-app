@@ -15,9 +15,12 @@ import a from "./aula.module.css";
 const CAR_W = 42;
 const CAR_L = 80;
 /** Velocità in unità del disegno al ms, e limiti della durata di un passo. */
-const SPEED = 0.6;
-const MIN_MS = 900;
-const MAX_MS = 1800;
+// Lente apposta (Tiziano, 17/12): l'insegnante commenta mentre la macchina attraversa.
+const SPEED = 0.28;
+const MIN_MS = 2500;
+const MAX_MS = 3500;
+/** Pausa tra l'arrivo di un veicolo e la partenza del successivo. */
+const PAUSE_MS = 900;
 
 /** Tinte delle macchinine come nelle figure del quiz (token in aula.module.css). */
 const CAR_COLOR: Record<SceneColor, string> = {
@@ -59,7 +62,6 @@ export function SceneView({
   const raf = useRef(0);
   /** Chi si sta muovendo adesso: alone morbido nella sua tinta, solo durante il viaggio. */
   const [moving, setMoving] = useState<string[]>([]);
-  const prevStep = useRef(step);
 
   useLayoutEffect(() => {
     const l: Record<string, number> = {};
@@ -72,42 +74,80 @@ export function SceneView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scene]);
 
+  // Passi in fila: un veicolo parte solo quando il precedente è arrivato, dopo
+  // una pausa; il suo punto di testo entra quando parte (non al clic).
+  const [shown, setShown] = useState(step);
+  const shownRef = useRef(step);
+  const stepRef = useRef(step);
+  const busy = useRef(false);
+  const lastEnd = useRef(0);
+  const wait = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const pump = () => {
+    if (!lengths || busy.current || shownRef.current >= stepRef.current) return;
+    const n = shownRef.current + 1;
+    const startAt = Math.max(performance.now(), lastEnd.current + PAUSE_MS);
+    busy.current = true;
+    wait.current = setTimeout(() => {
+      shownRef.current = n;
+      setShown(n);
+      const goal = targets(scene, n, lengths);
+      const movers = stepCars(scene.steps[n - 1]);
+      const start = { ...posRef.current };
+      // Chi passa insieme parte e arriva insieme: stessa durata, la più lunga.
+      const dist = Math.max(...movers.map((id) => Math.abs(goal[id] - start[id])));
+      const dur = Math.min(MAX_MS, Math.max(MIN_MS, dist / SPEED));
+      const t0 = performance.now();
+      setMoving(movers);
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - t0) / dur);
+        const next = { ...posRef.current };
+        for (const id of movers) next[id] = start[id] + (goal[id] - start[id]) * ease(p);
+        posRef.current = next;
+        setPos(next);
+        if (p < 1) raf.current = requestAnimationFrame(tick);
+        else {
+          setMoving([]);
+          busy.current = false;
+          lastEnd.current = performance.now();
+          pump();
+        }
+      };
+      raf.current = requestAnimationFrame(tick);
+    }, startAt - performance.now());
+  };
+
   useEffect(() => {
     if (!lengths) return;
-    const from = step > prevStep.current ? prevStep.current : step;
-    prevStep.current = step;
-    const goal = targets(scene, step, lengths);
+    stepRef.current = step;
     // Indietro o riguarda: si salta senza animare.
-    if (from === step) {
+    if (step < shownRef.current || (step === shownRef.current && !busy.current)) {
       cancelAnimationFrame(raf.current);
+      if (wait.current) clearTimeout(wait.current);
+      busy.current = false;
+      lastEnd.current = 0;
+      const goal = targets(scene, step, lengths);
       posRef.current = goal;
       setPos(goal);
       setMoving([]);
+      shownRef.current = step;
+      setShown(step);
       return;
     }
-    const movers = stepCars(scene.steps[step - 1]);
-    const start = { ...posRef.current };
-    // Chi passa insieme parte e arriva insieme: stessa durata, la più lunga.
-    const dist = Math.max(...movers.map((id) => Math.abs(goal[id] - start[id])));
-    const dur = Math.min(MAX_MS, Math.max(MIN_MS, dist / SPEED));
-    const t0 = performance.now();
-    cancelAnimationFrame(raf.current);
-    setMoving(movers);
-    const tick = (now: number) => {
-      const p = Math.min(1, (now - t0) / dur);
-      const next = { ...goal };
-      for (const id of movers) next[id] = start[id] + (goal[id] - start[id]) * ease(p);
-      posRef.current = next;
-      setPos(next);
-      if (p < 1) raf.current = requestAnimationFrame(tick);
-      else setMoving([]);
-    };
-    raf.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf.current);
+    pump();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step, lengths, scene]);
 
-  const active = step > 0 ? stepCars(scene.steps[step - 1]) : [];
-  const done = step >= scene.steps.length;
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(raf.current);
+      if (wait.current) clearTimeout(wait.current);
+    },
+    [],
+  );
+
+  const active = shown > 0 ? stepCars(scene.steps[shown - 1]) : [];
+  const done = shown >= scene.steps.length && moving.length === 0;
 
   const place = (id: string) => {
     const el = paths.current[id];
@@ -137,7 +177,7 @@ export function SceneView({
             const isActive = active.includes(c.id);
             // Il tracciato di chi è uscito sparisce al passo dopo, non mentre si muove.
             const passed = scene.steps
-              .slice(0, step - 1)
+              .slice(0, shown - 1)
               .some((s) => stepCars(s).includes(c.id) && s.stopAt === undefined);
             return (
               <path
@@ -194,8 +234,8 @@ export function SceneView({
           {scene.setup}
         </p>
         <ol className={a.sceneSteps}>
-          {scene.steps.slice(0, step).map((s, i) => (
-            <li key={i} className={cx(a.sceneStepIn, i === step - 1 && a.sceneStepNow)}>
+          {scene.steps.slice(0, shown).map((s, i) => (
+            <li key={i} className={cx(a.sceneStepIn, i === shown - 1 && a.sceneStepNow)}>
               <span className={a.sceneN}>{i + 1}</span>
               <span>{s.text}</span>
             </li>
