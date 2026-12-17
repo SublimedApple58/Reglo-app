@@ -43,7 +43,15 @@ import { ComunicatoDialog } from "@/components/Layout/ComunicatoDialog";
 import { AgendaPauseNewsDialog } from "@/components/Layout/news/AgendaPauseNewsDialog";
 import { OwnerNotificationsBell } from "@/components/Layout/OwnerNotificationsBell";
 import { FeedbackDialog } from "@/components/Layout/FeedbackDialog";
-import { isAffiliateWithoutReglo, isSecretaryOnly, isServiceActive } from "@/lib/services";
+import { ExistingStudentsDialog } from "@/components/pages/Autoscuole/fascicolo/ExistingStudentsDialog";
+import { existingStudentsChoice } from "@/lib/autoscuole/fascicolo/existing-students";
+import {
+  getServiceLimits,
+  isAffiliateWithoutReglo,
+  isGestionaleEnabled,
+  isSecretaryOnly,
+  isServiceActive,
+} from "@/lib/services";
 import { ATTIVA_REGLO_URL } from "@/components/pages/Autoscuole/locked/locked-features";
 import { LockedMenuItem } from "@/components/pages/Autoscuole/locked/LockedMenuItem";
 import { cn } from "@/lib/utils";
@@ -166,6 +174,44 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
   const secretaryOnly = React.useMemo(
     () => isSecretaryOnly(company?.services ?? null),
     [company?.services],
+  );
+
+  // REG-872 — «Come vuoi gestire gli allievi già iscritti?»: al titolare, a
+  // modulo Gestionale acceso, finché la scelta manca (si fa una volta; dopo
+  // solo dal backoffice). Chiuso senza scegliere torna al prossimo accesso
+  // (sessionStorage), mai sopra l'annuncio delle novità.
+  const asksExistingStudents = React.useMemo(
+    () =>
+      company?.role === "admin" &&
+      isGestionaleEnabled(company.services ?? null) &&
+      !affiliateReduced &&
+      existingStudentsChoice(getServiceLimits(company.services ?? null, "AUTOSCUOLE") as Record<string, unknown>) === null,
+    [company?.role, company?.services, affiliateReduced],
+  );
+  const existingStudentsKey = company ? `reglo-existing-students-later:${company.id}` : null;
+  const [existingStudentsOpen, setExistingStudentsOpen] = React.useState(false);
+  const [existingStudentsDone, setExistingStudentsDone] = React.useState(false);
+  React.useEffect(() => {
+    if (!session || !asksExistingStudents || existingStudentsDone || !existingStudentsKey) return;
+    if (agendaNewsView !== null) return;
+    try {
+      if (sessionStorage.getItem(existingStudentsKey)) return;
+    } catch {
+      /* storage non disponibile: si chiede lo stesso */
+    }
+    setExistingStudentsOpen(true);
+  }, [session, asksExistingStudents, existingStudentsDone, existingStudentsKey, agendaNewsView]);
+  const closeExistingStudents = React.useCallback(
+    (next: boolean) => {
+      if (next) return;
+      try {
+        if (existingStudentsKey) sessionStorage.setItem(existingStudentsKey, "1");
+      } catch {
+        /* storage non disponibile: pazienza, si richiede */
+      }
+      setExistingStudentsOpen(false);
+    },
+    [existingStudentsKey],
   );
 
   const initials = companyInitials(company?.name);
@@ -529,6 +575,16 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
       />
       <ComunicatoDialog open={comunicatoOpen} onOpenChange={setComunicatoOpen} />
       <FeedbackDialog open={feedbackOpen} onOpenChange={setFeedbackOpen} />
+      {asksExistingStudents ? (
+        <ExistingStudentsDialog
+          open={existingStudentsOpen && !existingStudentsDone}
+          onOpenChange={closeExistingStudents}
+          onChosen={() => {
+            setExistingStudentsDone(true);
+            setExistingStudentsOpen(false);
+          }}
+        />
+      ) : null}
     </div>
   );
 }
