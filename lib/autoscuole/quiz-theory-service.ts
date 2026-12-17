@@ -46,6 +46,31 @@ const TOPIC_LIST_SELECT = (companyId: string) =>
     companyCopies: { where: { companyId }, select: { id: true } },
   }) satisfies Prisma.QuizTheoryTopicSelect;
 
+/** Prima immagine (segnale o figura) del contenuto che l'autoscuola vede: la miniatura del tema. */
+async function topicCovers(companyId: string, topicIds: string[]) {
+  if (topicIds.length === 0) return new Map<string, string | null>();
+  const rows = await prisma.quizTheoryTopic.findMany({
+    where: { id: { in: topicIds } },
+    select: {
+      id: true,
+      publishedVersion: { select: { id: true, blocks: true, sourceRefs: true, publishedAt: true } },
+      companyCopies: {
+        where: { companyId },
+        select: { blocks: true, baseVersionId: true, updatedAt: true },
+      },
+    },
+  });
+  const entries = await Promise.all(
+    rows.map(async (r) => {
+      const resolved = resolveTopicContent(r.publishedVersion, r.companyCopies[0] ?? null);
+      const first = resolved?.blocks.find((b) => b.type === "sign" || b.type === "image");
+      const key = first && (first.type === "sign" || first.type === "image") ? first.r2Key : null;
+      return [r.id, key ? await getSignedAssetUrl(key) : null] as const;
+    }),
+  );
+  return new Map(entries);
+}
+
 /** Domande non ritirate per (capitolo, codice). */
 async function questionCountsByArgument(chapterIds?: string[]) {
   const rows = await prisma.quizQuestion.groupBy({
@@ -166,6 +191,10 @@ export async function theoryChapter(actor: QuizActor, chapterNumber: number) {
 
   const intro = topics.find((t) => t.kind === "INTRO") ?? null;
   const list = topics.filter((t) => t.kind === "TOPIC");
+  const covers = await topicCovers(
+    actor.companyId,
+    list.map((t) => t.id),
+  );
 
   return {
     chapter: { ...chapter, totalQuestions: chapterQuestions },
@@ -178,6 +207,7 @@ export async function theoryChapter(actor: QuizActor, chapterNumber: number) {
       questionCount: countTopicQuestions(t.arguments, counts),
       customized: t.companyCopies.length > 0,
       progress: topicProgress(t.arguments, progress),
+      coverUrl: covers.get(t.id) ?? null,
     })),
   };
 }

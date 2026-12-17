@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { hintParagraphs, salaApi, type QuizResult } from "./api";
+import { hintParagraphs, salaApi, type QuizResult, type TheoryTopicLink } from "./api";
+import { LessonSheet } from "./Theory";
 import { minutesText, truthLabel } from "./format";
 import type { QuizKind } from "./SalaQuizApp";
 import { Bone, Button, ChapterIcon, ProgressBar, cascade, cx } from "./ui";
@@ -35,7 +36,8 @@ function heading(kind: QuizKind, r: QuizResult) {
     };
   }
   return {
-    title: kind === "REVIEW" ? "Ripasso finito" : "Esercitazione finita",
+    title:
+      kind === "REVIEW" ? "Ripasso finito" : kind === "TOPIC" ? "Quiz del tema finito" : "Esercitazione finita",
     text:
       r.wrongCount === 0
         ? "Tutte giuste. Ottimo lavoro."
@@ -70,6 +72,7 @@ export function Result({
   kind,
   linked,
   againLabel,
+  backLabel = "Torna ai quiz",
   onAgain,
   onBack,
   onLink,
@@ -79,12 +82,14 @@ export function Result({
   kind: QuizKind;
   linked: boolean;
   againLabel: string;
+  backLabel?: string;
   onAgain: () => void;
   onBack: () => void;
   onLink: () => void;
   onError: (e: unknown) => void;
 }) {
   const [r, setR] = useState<QuizResult | null>(null);
+  const [lesson, setLesson] = useState<TheoryTopicLink | null>(null);
   useEffect(() => {
     salaApi.result(sessionId).then(setR).catch(onError);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -184,6 +189,17 @@ export function Result({
                         )}
                       </div>
                       {hint.length ? <HintBox paragraphs={hint} /> : null}
+                      {w.theoryTopic ? (
+                        <div style={{ marginTop: 12 }}>
+                          <Button
+                            variant="secondary"
+                            size="small"
+                            onClick={() => setLesson(w.theoryTopic ?? null)}
+                          >
+                            Ripassa il tema
+                          </Button>
+                        </div>
+                      ) : null}
                     </div>
                   </div>
                 );
@@ -211,10 +227,17 @@ export function Result({
 
       <div className={s.bottombar}>
         <Button variant="outline" onClick={onBack} testId="sala-result-back">
-          Torna ai quiz
+          {backLabel}
         </Button>
         <Button onClick={onAgain}>{againLabel}</Button>
       </div>
+
+      <LessonSheet
+        topic={lesson}
+        onClose={() => setLesson(null)}
+        onError={onError}
+        closeLabel="Torna al risultato"
+      />
     </>
   );
 }
