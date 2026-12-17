@@ -80,7 +80,7 @@ C'è un'alternativa: una colonna additiva `CompanyMember.enrolledBeforeGestional
 
 ## Fasi
 1. **Regola server.** Impostazione nei `limits`, definizione di «già iscritto», cancello ricavato al momento della lettura (A), contratto su carta (5), blocco del nome solo per gli allievi con il cellulare salvato comunque (D). Più test unitari.
-2. **Accensione nel backoffice.** Scelta nella card Gestionale, conversione e scritture in una transazione (4), facoltativi G, I e riepilogo se approvati.
+2. **Accensione nel backoffice.** Scelta nella card Gestionale, `gestionaleSince` alla prima accensione, conversione in una transazione (4). G, I e riepilogo no per ora.
 3. **Domanda al titolare** nella web app (dialog al primo accesso utile, finché la scelta manca).
 4. **Documentazione, verifica a 390 px con Playwright e QA su staging.**
 
