@@ -214,8 +214,12 @@ Anteprima `/tmp/hiro-anteprime/reg-982/vista-docente.html`. Regole fissate:
     - e2e Aula ×7 ✓, unit 139 ✓.
   - **Fase 4 IN PROD** (17/12, main f5df1958): cherry-pick dei soli 13 commit REG-982 su origin/main, deploy READY e chunk di app.reglo.it uguali a quelli del deploy; staging riallineato (2d38cedb, niente di main fuori da staging). Regola «niente scroll della pagina» aggiunta in docs/design-system.md §0.1. Anteprime intermedie della fase 4 cancellate.
   - **Fase 5 su STAGING** (17/12, 5baa4c8e + 229d443f + b70737f4 + test): fine di «tutte insieme» con media ed elenco dalla più sbagliata, foglio con domanda, risposta giusta, chi ha sbagliato e spiegazione. Fotogrammi controllati (apertura, cambio, chiusura a 1440 e 390). e2e Aula ×8 ✓, unit 141 ✓.
-- **In corso**: niente. Aspetto l'ok di Tiziano alla Fase 5 prima della prod.
-- **Prossimo passo**: con l'ok di Tiziano, prod della Fase 5 (cherry-pick dei soli commit REG-982 su main, verifica deploy, riallineo staging). Poi il piano è finito.
+  - **Fase 5 IN PROD** (17/12, ok di Tiziano, main abed449c): cherry-pick dei soli 5 commit REG-982 su origin/main (compreso il doc della fase 4, che era solo su staging); deploy prod READY e chunk di app.reglo.it uguali a quelli del deploy. Staging riallineato. Niente migrazioni né job. Fogli fotogramma cancellati; restano in `/tmp/hiro-anteprime/reg-982/f5/` catture e confronti finali.
+- **In corso**: niente. Le 5 fasi del piano sono tutte in prod.
+- **Prossimo passo**: aspettare le decisioni di Tiziano sui due punti aperti qui sotto; poi chiudere REG-982 (task Done, `git worktree remove ../reglo-worktrees/reg-982` + cancellare il branch locale).
+- **Aperti (da decidere con Tiziano)**:
+  - **Correzione in sequenza (`REVIEWING`) ormai irraggiungibile**: dopo la fase 5 nessun bottone porta più lì. Restano `startAulaExamReview`/`nextAulaExamReview` (`lib/actions/aula.actions.ts`), lo stato `REVIEWING` (`lib/aula/live-state.ts`, `live-public.ts`, `live-presence.ts`) e i rami relativi in `LiveConsole.tsx` e `LivePhone.tsx`. Proposta: toglierli in un piccolo passo di pulizia (niente dati da migrare: è tutto in Redis ed effimero).
+  - **Header semitrasparente del telefono in «tutte insieme»**: ancora da valutare (vedi Decisioni).
 - **Decisioni fase 5**:
   - il foglio è solo della console: niente stato nuovo nel server (i dati c'erano già nello snapshot di fine quiz); l'elenco con i nomi non va al telefono;
   - apertura e chiusura: il foglio cresce opaco dalla riga (ritaglio) invece di opacità + scala dell'anteprima, che lasciava leggere l'elenco sotto per ~100 ms;
