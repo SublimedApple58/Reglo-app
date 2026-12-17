@@ -203,7 +203,13 @@ Anteprima `/tmp/hiro-anteprime/reg-982/vista-docente.html`. Regole fissate:
   - **2.3 + Fase 3 su STAGING** (17/12, b457d1bd): e2e della transizione (nessun ridisegno né animazione a dati uguali, una sola entrata quando la minima avanza). Console «una alla volta» 1:1 con la scena 2 dell'anteprima (`LiveOne.tsx`), card condivisa con ✓/✕ dopo lo svelamento, «Termina il quiz» con conferma. Tolta `QuestionView` e i suoi stili. QA Playwright su staging: reg982 ×2 ✓, reg982-una-alla-volta ✓, reg978 (aggiornato a «Termina il quiz») ✓, aula-live-scroll ✓. Confronti: `confronto-una-alla-volta-1440.png`, `-390.png`; domanda aperta `staging/app-una-alla-volta-aperta-1440.png`.
   - **2.3 + Fase 3 IN PROD** (17/12, ok di Tiziano): su main solo i 3 commit REG-982 (9ee28099), deploy prod READY con quel commit su app.reglo.it (verificato dai metadati Vercel). Staging riallineato (ff0a4ba3), REG-981 resta su staging.
   - **Fase 4 su STAGING** (17/12, 2600a196 + 0c9a422b + 03bd7af4): spiegazione dopo lo svelamento, «Spiegazione»/«Nascondi» 1:1 con l'anteprima. QA Playwright su staging: reg982 ×2 ✓, reg982-una-alla-volta ×2 (nuovo test spiegazione) ✓, reg978 ✓, aula-live-scroll ✓. Confronti: `confronto-spiegazione-1440.png`, `-390.png`.
-- **In corso**: niente. Aspetto l'ok di Tiziano alla fase 4 prima della prod.
+  - **Fase 4 rivista su STAGING** (17/12, Tiziano: approvata, ma prima della prod la pagina non deve scorrere). Commit 8b7f9b71, f43e59ca, e1596673, 57da2aa0.
+    - La spiegazione ora è uno zoom sulla correzione (View Transitions, 280 ms): domanda, figura e risposte in piccolo in alto; la spiegazione prende il resto e scorre dentro di sé.
+    - La console non scorre mai, in nessuna scena, né a 1440 né a 390.
+    - Testo della banca: elenchi veri e caratteri Windows‑1252 corretti.
+    - QA staging: reg982 ×2 ✓, reg982-una-alla-volta ×2 (con il controllo «niente scorre» a 1440 e 390) ✓, reg978 ✓, aula-live-scroll ✓, sonda su 8 scene × 2 larghezze ✓.
+    - Catture e video in `/tmp/hiro-anteprime/reg-982/`: `confronto-zoom-*.png`, `zoom-fotogrammi-*.png`, `video/spiegazione-*.mp4|gif`.
+- **In corso**: niente. Aspetto l'ok di Tiziano alla fase 4 rivista prima della prod.
 - **Prossimo passo**: dopo l'ok → prod della fase 4 (cherry-pick dei soli commit REG-982 su main, verifica deploy, riallineo staging). Poi Fase 5 (approfondimento a fine «tutte insieme»: elenco delle domande dalla più sbagliata, foglio con domanda, risposta, chi ha sbagliato e spiegazione; serve rivedere una domanda a scelta lato server).
 - **Decisioni**:
   - niente realtime nuovo: polling di 1,5 s con battito e `sendBeacon`;
