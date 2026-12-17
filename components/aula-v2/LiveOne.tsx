@@ -91,8 +91,15 @@ export function LiveOne({
     doc.startViewTransition(() => flushSync(() => setHintFor(next)));
   };
   // Aperta, la spiegazione prende il fuoco: frecce, spazio e telecomando la scorrono subito.
+  // In fondo una sfumatura dice «continua»; sparisce quando si arriva alla fine.
+  const markEnd = () => {
+    const el = hintRef.current;
+    if (el) el.toggleAttribute("data-end", el.scrollTop + el.clientHeight >= el.scrollHeight - 2);
+  };
   useEffect(() => {
-    if (hintOpen) hintRef.current?.focus({ preventScroll: true });
+    if (!hintOpen) return;
+    hintRef.current?.focus({ preventScroll: true });
+    markEnd();
   }, [hintOpen]);
 
   const results = snap.reveal?.results;
@@ -179,7 +186,7 @@ export function LiveOne({
               </div>
             </div>
             {hint && hintOpen ? (
-              <div ref={hintRef} className={a.oneHint} tabIndex={-1} data-testid="live-hint" data-scroll-ok>
+              <div ref={hintRef} className={a.oneHint} tabIndex={-1} data-testid="live-hint" data-scroll-ok onScroll={markEnd}>
                 <h3>{hint.title}</h3>
                 {hint.blocks.map((b, i) =>
                   b.kind === "p" ? (
