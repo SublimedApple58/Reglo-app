@@ -35,10 +35,11 @@ const CHECK = (
 const ZOOM_CSS = `
 ::view-transition-group(one-num),::view-transition-group(one-text),::view-transition-group(one-img),
 ::view-transition-group(one-ans),::view-transition-group(one-act),::view-transition-group(one-hint),
-::view-transition-group(one-panel),::view-transition-group(root){
+::view-transition-group(one-panel){
   animation-duration:280ms;animation-timing-function:cubic-bezier(0.2,0,0,1)}
 ::view-transition-old(one-img),::view-transition-new(one-img),
 ::view-transition-old(one-ans),::view-transition-new(one-ans){height:100%;object-fit:contain}
+::view-transition-old(root),::view-transition-new(root){animation:none}
 ::view-transition-group(one-hint){z-index:0}
 ::view-transition-group(one-num),::view-transition-group(one-text),::view-transition-group(one-img),
 ::view-transition-group(one-ans),::view-transition-group(one-act){z-index:1}
