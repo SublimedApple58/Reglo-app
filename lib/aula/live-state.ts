@@ -32,7 +32,12 @@ export type AulaLiveMode = "LIVE" | "EXAM";
 
 export type AulaLiveState = {
   code: string;
-  lessonId: string;
+  /** Presentazione dell'autoscuola da cui parte il quiz; null per le lezioni di Reglo (REG-978). */
+  lessonId: string | null;
+  /** Autoscuola del docente (REG-978): per la manutenzione senza passare dalla lezione. */
+  companyId?: string | null;
+  /** Da dove vengono le domande, per la console («Incroci a tre strade»). */
+  title?: string | null;
   teacherId: string;
   mode: AulaLiveMode;
   status: AulaLiveStatus;
@@ -73,7 +78,9 @@ export function generateJoinCode(): string {
 
 export async function createSession(input: {
   code: string;
-  lessonId: string;
+  lessonId: string | null;
+  companyId?: string | null;
+  title?: string | null;
   teacherId: string;
   mode: AulaLiveMode;
   questionIds: string[];
@@ -83,6 +90,8 @@ export async function createSession(input: {
   const state: AulaLiveState = {
     code: input.code,
     lessonId: input.lessonId,
+    companyId: input.companyId ?? null,
+    title: input.title ?? null,
     teacherId: input.teacherId,
     mode: input.mode,
     status: "LOBBY",

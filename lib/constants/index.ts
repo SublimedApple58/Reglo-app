@@ -66,6 +66,8 @@ export const publicRoutes = [
   // Reglo Aula: pagina pubblica del quiz live (join studente da QR, no auth).
   // `[^/]+` = il joinCode della sessione.
   '/aula-live/[^/]+',
+  // REG-978: «scrivete il codice» per chi non inquadra il QR.
+  '/aula-live',
   // Sala quiz (REG-975): i PC dell'autoscuola, senza account. La protegge il
   // cookie della postazione (letto solo da /api/sala-quiz).
   '/sala-quiz',

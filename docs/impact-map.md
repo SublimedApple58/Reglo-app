@@ -458,12 +458,15 @@ Each entry: **Feature** → list of features it connects to, with reason.
 
 ### Reglo Aula
 - → **Quiz Teoria**: riusa **read-only** `QuizQuestion` + `QuizChapter` (DB) + immagini quiz su R2 per le domande del live (filtro per capitolo). Aula non scrive sulla banca — asset aziendale già centralizzato, non duplicato.
-- → **R2 storage**: pacchetti slide `.rppt` (`aula/templates/`, `aula/{companyId}/`) + immagini slide; stesso bucket del quiz. **Le slide non stanno nel DB.**
+- → **R2 storage**: pacchetti slide `.rppt` delle presentazioni dell'autoscuola (`aula/{companyId}/`) + immagini slide; stesso bucket del quiz. **Le slide non stanno nel DB.**
 - → **Redis**: tutto il quiz live (sessione/partecipanti/risposte) è effimero su Redis — **nessuna tabella Postgres** per il live (0 storico MVP). Unica tabella DB: `AulaLesson` (puntatori).
 - → **Settings / Backoffice**: flag `aulaEnabled` in `CompanyService.limits` (stesso pattern di `quizEnabled`).
-- → **Cache**: segmento `AULA`, invalidato su modifica lezioni/pacchetto slide.
+- → **Cache**: segmento `AULA`, invalidato su modifica delle presentazioni (`aula.actions.ts`, `aula-decks.actions.ts`).
+- → **Impostazioni**: nessuna voce. Impostazioni › Lezioni di teoria è stata tolta (piano 006, fase 6): le lezioni si riscrivono solo da Aula.
+- → **Lezioni di teoria**: «Duplica come presentazione tua» copia i temi di un argomento in slide (`duplicateAulaChapter` → `theoryChapter` + `createAulaLessonFromTheory`); le scene dell'argomento 11 si agganciano a frasi del testo delle lezioni (`scene-data-11.ts`): se il testo cambia, la scena sparisce.
 - → **Auth & RBAC**: console docente gated owner/instructor; join studente (`/aula-live/[code]`) **pubblico, no auth**.
 - → **Student Phase (TEORIA)**: contesto concettuale (lezioni di teoria), ma il live è anonimo → legame volutamente lasco.
+- → **Lezioni di teoria (quiz-theory)** (REG-978 piano 006): Aula v2 legge il catalogo (`theoryOverview/Chapter/Topic`) e scrive la copia dell'autoscuola (`quiz-theory-company.ts`) dal tema, solo titolare. Cambiare `QuizTheoryCompanyTopic` o `resolveTopicContent` tocca anche `lib/aula/catalog.ts` e `lib/actions/aula-theory.actions.ts`.
 - **Volutamente NON connesso**: Appointments, Payments, Booking Engine, Swaps, Holidays. Aula è un catalogo a sé (niente crediti/refund/swap/slot). Presenze ↔ agenda è estensione futura fuori scope.
 
 ### Never-accessed nudge (allievo mai loggato)

@@ -126,14 +126,13 @@ Media pesata:
 - **Backoffice**: toggle in company drawer
 - **Sala quiz (REG-975)**: pagina pubblica per i PC dell'autoscuola, stesso servizio quiz; sessioni anonime senza allievo. Vedi [sala-quiz.md](sala-quiz.md).
 
-## Impostazioni › Lezioni di teoria (REG-978 fase 9)
+## Lezioni riscritte dall'autoscuola (REG-978)
 
-Il titolare (solo `OWNER`/titolare-istruttore, modulo Teoria acceso) riscrive i temi con le parole dell'autoscuola. La sua versione (`QuizTheoryCompanyTopic`) la leggono tutti i suoi allievi, in sala quiz e nell'app.
+Il titolare (solo `OWNER`/titolare-istruttore) riscrive i temi con le parole dell'autoscuola. La sua versione (`QuizTheoryCompanyTopic`) la leggono tutti i suoi allievi, in sala quiz e nell'app. Dal piano 006 (fase 6, dicembre 2026) si riscrive **solo da Aula**, sul tema («Modifica la lezione», `lib/actions/aula-theory.actions.ts`, vedi [reglo-aula.md](reglo-aula.md)): la voce Impostazioni › Lezioni di teoria (`TheoryLessonsPane`, `quiz-theory-settings.actions.ts`) è stata tolta.
 
 | File | Cosa fa |
 |------|---------|
-| `components/pages/Autoscuole/TheoryLessonsPane.tsx` | Voce «Lezioni di teoria» delle impostazioni (`?tab=settings&pane=theory`): elenco per argomento («Originale Reglo» / «La tua versione · modificata il … da …» / «Reglo ha aggiornato l'originale: scegli quale tenere»), editor a blocchi con anteprima accanto (sotto `lg` selettore «Modifica / Anteprima»), «Salva», «Annulla modifiche», «Ripristina originale» (conferma), avviso di originale aggiornato con «Confronta», «Tieni la mia», «Usa il nuovo originale». L'anteprima usa `LessonBody` della sala quiz (`.lessonPreview`). |
-| `lib/actions/quiz-theory-settings.actions.ts` | `getTheoryLessons`, `getTheoryLessonEditor`, `saveTheoryLessonCopy`, `restoreTheoryLessonOriginal`, `keepTheoryLessonCopy`. |
+| `lib/actions/aula-theory.actions.ts` | `saveAulaTheoryLesson`, `restoreAulaTheoryLesson`, `keepAulaTheoryLesson` (da Aula, solo titolare). |
 | `lib/autoscuole/quiz-theory-company.ts` | Elenco, editor (immagini firmate, fonti, domande dei quizRef), salvataggio (primo salvataggio = copia legata alla versione pubblicata), ripristino (= cancella la copia), «Tieni la mia» (= `baseVersionId` alla versione pubblicata). |
 | `lib/autoscuole/quiz-theory-edit.ts` | Regole pure: testi vuoti tolti al salvataggio; immagini, fonti e domande solo fra quelle dell'originale (niente inventate). |
 
