@@ -166,6 +166,18 @@ Aula si apre sulle **lezioni di Reglo** (piano `plans/quiz/006-aula-v2.md`). Rot
 - All'istruttore non si propone niente che il server rifiuterebbe: niente «Modifica», niente «Reglo ha aggiornato questa lezione», niente «Ripristina».
 - Test: `tests/unit/aula/aula-theory-actions.test.ts`.
 
+## Aula v2 — Riprendi e quiz in classe (REG-978, piano 006, fase 4)
+
+- **Riprendi** (`lib/aula/resume.ts`): la posizione dell'ultima presentazione resta **sul PC** (localStorage `reglo-aula:riprendi`, 14 giorni, cancellata all'ultima slide). La salva `Present.tsx` a ogni slide; `Home.tsx` la legge dopo il montaggio. Niente DB.
+- **Clic**: la card del tema (`Chapter.tsx`) apre il tema; il bottone «Presenta» a parte presenta subito (home → argomento → Presenta = 2 clic; «Riprendi» = 1).
+- **Quiz in classe dalle lezioni di Reglo**: `createAulaTheoryLiveSession({ chapterNumber, topicSlug?, count: 10|20|30, mode })` in `aula.actions.ts`, domande da `theoryClassQuizPool` (`quiz-theory-service.ts`: tema per slug, o tutto l'argomento). La sessione Redis ha `lessonId: null`, `companyId` (per la manutenzione) e `title`.
+- **Rotte**: console `/{locale}/aula/live/[code]` → `components/aula-v2/LiveConsole.tsx`; telefono `/aula-live/[code]` → `LivePhone.tsx`; «scrivete il codice» `/aula-live` → `LiveCode.tsx` (pubblica, in `publicRoutes`). Il QR punta a `/aula-live/<CODICE>` **senza lingua** (il middleware aggiunge la lingua da solo).
+- **Snapshot** (`lib/aula/live-public.ts`): in più `title`, `names` (chi è entrato), `answeredCount` (LIVE, domanda aperta) e `summary` a quiz finito («Com'è andata»: percentuale giuste, quanti con al massimo 1 errore, classifica, le 3 più sbagliate; le vuote contano come errori).
+- **EXAM («Tutte insieme»)**: atrio → `IN_PROGRESS` → «Termina il quiz» (`ENDED`, classifica) → «Rivedi le domande» (`REVIEWING`, una alla volta) → di nuovo classifica.
+- **Immagini**: lo stato si rilegge ogni 1,5 s con URL firmati nuovi; console e telefono tengono il primo URL per domanda (`useStableImage.ts`), sennò la figura non si vede mai.
+- **Bug corretto**: `getAnswers` confrontava solo con la stringa `"1"`, ma Upstash restituisce il numero `1`, quindi ogni «Vero» veniva letto come «Falso». Ora c'è `parseStoredAnswer` (test in `tests/unit/aula/live-state.test.ts`). In produzione il bug c'è ancora, fino al rilascio.
+- La console e il telefono vecchi (`components/pages/Aula/AulaLiveConsole.tsx`, `AulaStudentPlayer.tsx`) non sono più usati: si tolgono in fase 6.
+
 ## Presentazione da una lezione di teoria (REG-978, dicembre 2026)
 
 Nella lista lezioni, «Dalla teoria» apre un dialog: si sceglie l'argomento (solo quelli con lezioni di teoria), poi i temi (tutti spuntati). «Crea presentazione» fa una lezione nuova dell'autoscuola (`chapterId` = l'argomento, titolo = argomento o il tema se è uno solo) e apre l'editor. Le slide sono una **copia**: cambiarle non tocca la lezione di teoria e le lezioni riscritte dopo non cambiano la presentazione. Si usa la versione che vede l'autoscuola (la sua copia da Impostazioni › Lezioni di teoria, altrimenti l'originale Reglo).

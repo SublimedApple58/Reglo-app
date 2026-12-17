@@ -374,6 +374,28 @@ export async function topicQuizPool(actor: QuizActor, topicId: string) {
   return { topicId: topic.id, chapterId: topic.chapterId, where };
 }
 
+/**
+ * REG-978, quiz in classe di Aula: le domande di un tema (per slug) o di tutto
+ * l'argomento, solo fra quelle visibili all'autoscuola.
+ */
+export async function theoryClassQuizPool(
+  actor: QuizActor,
+  chapterNumber: number,
+  slug: string | null,
+): Promise<{ title: string; where: Prisma.QuizQuestionWhereInput }> {
+  const chapter = await chapterByNumber(chapterNumber);
+  if (!slug) {
+    return { title: chapter.description, where: { chapterId: chapter.id, retiredAt: null } };
+  }
+  const topic = await prisma.quizTheoryTopic.findFirst({
+    where: { chapterId: chapter.id, slug, kind: "TOPIC", ...visibleTopicWhere(actor.companyId) },
+    select: { id: true, title: true },
+  });
+  if (!topic) throw new Error(THEORY_TOPIC_NOT_FOUND);
+  const pool = await topicQuizPool(actor, topic.id);
+  return { title: topic.title, where: pool.where };
+}
+
 export type TheoryTopicLink = { chapterNumber: number; slug: string; title: string };
 
 /**

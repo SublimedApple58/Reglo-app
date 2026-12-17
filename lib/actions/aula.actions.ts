@@ -29,6 +29,7 @@ import {
 import { sourceShortName, theoryToSlides } from "@/lib/aula/theory-slides";
 import {
   theoryChaptersForAula,
+  theoryClassQuizPool,
   theoryForAula,
 } from "@/lib/autoscuole/quiz-theory-service";
 import {
@@ -382,6 +383,50 @@ export async function createAulaLiveSession(
     return { success: true, data: { code, questionIds, mode: parsed.mode } };
   } catch (error) {
     return { success: false, message: formatError(error) };
+  }
+}
+
+// REG-978 (Aula v2): quiz in classe dalle lezioni di Reglo, senza presentazione.
+const createTheorySessionSchema = z.object({
+  chapterNumber: z.number().int().min(1).max(99),
+  topicSlug: z.string().min(1).max(200).nullish(),
+  count: z.union([z.literal(10), z.literal(20), z.literal(30)]),
+  mode: z.enum(["LIVE", "EXAM"]),
+});
+
+export async function createAulaTheoryLiveSession(
+  input: z.infer<typeof createTheorySessionSchema>,
+) {
+  try {
+    const { membership } = await requireAulaTeacher();
+    const parsed = createTheorySessionSchema.parse(input);
+    const { title, where } = await theoryClassQuizPool(
+      { companyId: membership.companyId, studentId: null },
+      parsed.chapterNumber,
+      parsed.topicSlug ?? null,
+    );
+    const rows = await prisma.quizQuestion.findMany({ where, select: { id: true } });
+    for (let i = rows.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [rows[i], rows[j]] = [rows[j], rows[i]];
+    }
+    const questionIds = rows.slice(0, parsed.count).map((r) => r.id);
+    if (questionIds.length === 0) throw new Error("Qui non ci sono ancora domande.");
+
+    const code = generateJoinCode();
+    await createSession({
+      code,
+      lessonId: null,
+      companyId: membership.companyId,
+      title,
+      teacherId: membership.userId,
+      mode: parsed.mode,
+      questionIds,
+      now: Date.now(),
+    });
+    return { success: true as const, data: { code } };
+  } catch (error) {
+    return { success: false as const, message: formatError(error) };
   }
 }
 

@@ -310,7 +310,7 @@ export function AulaTopic({
       <QuizSheet
         open={quiz}
         onClose={() => setQuiz(false)}
-        source={{ chapterNumber: data.chapter.chapterNumber, chapterTitle: data.chapter.description, topicTitle: t.title }}
+        source={{ chapterNumber: data.chapter.chapterNumber, chapterTitle: data.chapter.description, topicTitle: t.title, topicSlug: t.slug }}
       />
 
       <SourcesSheet

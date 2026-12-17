@@ -32,7 +32,12 @@ export type AulaLiveMode = "LIVE" | "EXAM";
 
 export type AulaLiveState = {
   code: string;
-  lessonId: string;
+  /** Presentazione dell'autoscuola da cui parte il quiz; null per le lezioni di Reglo (REG-978). */
+  lessonId: string | null;
+  /** Autoscuola del docente (REG-978): per la manutenzione senza passare dalla lezione. */
+  companyId?: string | null;
+  /** Da dove vengono le domande, per la console («Incroci a tre strade»). */
+  title?: string | null;
   teacherId: string;
   mode: AulaLiveMode;
   status: AulaLiveStatus;
@@ -73,7 +78,9 @@ export function generateJoinCode(): string {
 
 export async function createSession(input: {
   code: string;
-  lessonId: string;
+  lessonId: string | null;
+  companyId?: string | null;
+  title?: string | null;
   teacherId: string;
   mode: AulaLiveMode;
   questionIds: string[];
@@ -83,6 +90,8 @@ export async function createSession(input: {
   const state: AulaLiveState = {
     code: input.code,
     lessonId: input.lessonId,
+    companyId: input.companyId ?? null,
+    title: input.title ?? null,
     teacherId: input.teacherId,
     mode: input.mode,
     status: "LOBBY",
@@ -196,18 +205,27 @@ export async function recordAnswer(input: {
   await redis.expire(key, TTL_SECONDS);
 }
 
+/**
+ * Upstash deserializza da solo: "1" torna come numero 1 (e "true" come true).
+ * Prima si confrontava solo con le stringhe e ogni «Vero» diventava «Falso»
+ * (trovato in REG-978, 17/12/2026).
+ */
+export function parseStoredAnswer(val: unknown): boolean {
+  return val === 1 || val === true || val === "1" || val === "true";
+}
+
 export async function getAnswers(
   code: string,
   questionId: string,
 ): Promise<Record<string, boolean>> {
   const redis = redisOrThrow();
   const map =
-    (await redis.hgetall<Record<string, string>>(
+    (await redis.hgetall<Record<string, unknown>>(
       answersKey(code, questionId),
     )) ?? {};
   const out: Record<string, boolean> = {};
   for (const [participantId, val] of Object.entries(map)) {
-    out[participantId] = val === "1" || val === "true";
+    out[participantId] = parseStoredAnswer(val);
   }
   return out;
 }

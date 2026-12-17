@@ -186,13 +186,15 @@ Regole delle scene nuove (Hiro): circa 3 s ad attraversamento e poi pausa, color
   - card del tema in `Chapter.tsx`: tutta la card apre il tema, bottone secondario «Presenta» a parte. Clic contati (Playwright, 1440 e 390): home → argomento → Presenta = **2**; «Riprendi» = **1** e riparte dalla slide giusta (4 di 26);
   - «Modifica la lezione» è un bottone secondario vero (`Topic.tsx`); «Fonti della lezione» resta link;
   - catture in `/tmp/hiro-anteprime/reg-978/aula-v2/fase4/punto5/` (jpg piccoli).
-- **In corso**: fase 4, punto 6 (quiz dal vivo).
+- **Fase 4, punto 6 fatto** (17/12):
+  - backend: `createAulaTheoryLiveSession` (tema per slug o tutto l'argomento, 10/20/30, LIVE/EXAM), `theoryClassQuizPool`; sessione Redis con `lessonId: null`, `companyId`, `title`; snapshot con `title`, `names`, `answeredCount`, `summary`;
+  - console v2 `LiveConsole.tsx` su `/aula/live/[code]` (QR grande, nomi veri, risposte arrivate, «Com'è andata», «Rivedi le domande» per «Tutte insieme», conferma prima di chiudere), telefono `LivePhone.tsx` su `/aula-live/[code]`, pagina del codice `/aula-live` (`LiveCode.tsx`, pubblica). QR senza lingua;
+  - **bug trovato**: `getAnswers` leggeva ogni «Vero» come «Falso» (Upstash dà il numero 1). Corretto con `parseStoredAnswer` e test. **In produzione c'è ancora**, nel quiz dal vivo di oggi;
+  - figure: URL firmato tenuto fisso per domanda (`useStableImage.ts`), riquadri che le contengono; console curata a 390 px;
+  - giri veri con Playwright (console + 2 telefoni, LIVE ed EXAM, 1440 e 390): catture in `/tmp/hiro-anteprime/reg-978/aula-v2/fase4/punto6/`;
+  - doc in `docs/features/reglo-aula.md`.
+- **In corso**: fase 4, punto 7.
 - **Prossimo passo**:
-  6. Punto 6, quiz dal vivo:
-     - `QuizSheet` chiama `createAulaLiveSession`. Oggi l'azione vuole un `lessonId` di `aulaLesson`; per i temi di Reglo serve una variante che accetti l'argomento o le domande del tema;
-     - console v2 al posto di `AulaLiveConsole`, con QR grande e nomi veri;
-     - pagina allievo v2 in `AulaStudentPlayer`;
-     - link del QR **senza lingua**: oggi è `/${locale}/aula-live/${code}` e diventa `/aula-live/<CODE>` (o `/q/<CODE>`). Il middleware fa matcher su tutto tranne api e asset: verifica che la rotta pubblica funzioni senza prefisso.
   7. Punto 7: tavole e video (`fase4.mjs tavole|video`), percorso guidato con i clic contati, HIRO_SHOT, commit, `HIRO_FASE_FATTA: 4/6`.
 
   Le rotte `/aula/anteprima` e `lib/aula/v2-preview.ts` si tolgono in fase 6.

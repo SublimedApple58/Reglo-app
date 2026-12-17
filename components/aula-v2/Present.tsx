@@ -45,7 +45,7 @@ export function AulaPresent({
   const [revealed, setRevealed] = useState<Set<number>>(() => new Set(vista === "soluzione" ? [initialSlide] : []));
   const [awake, setAwake] = useState(true);
   const [index, setIndex] = useState(vista === "indice");
-  const [quizFor, setQuizFor] = useState<string | null>(null);
+  const [quizFor, setQuizFor] = useState<{ topicTitle: string | null; topicSlug: string | null } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const keepAwake = vista === "comandi" || vista === "indice";
 
@@ -142,7 +142,7 @@ export function AulaPresent({
             assets={pres.assets}
             reveal={revealed.has(i)}
             onReveal={() => setRevealed((r) => new Set(r).add(i))}
-            onQuiz={() => setQuizFor(section?.title ?? null)}
+            onQuiz={() => setQuizFor({ topicTitle: section?.title ?? null, topicSlug: section?.slug ?? null })}
             onNext={() => go(1)}
             sceneStep={step}
             onReplay={() => setStep(0)}
@@ -218,7 +218,7 @@ export function AulaPresent({
       <QuizSheet
         open={quizFor !== null}
         onClose={() => setQuizFor(null)}
-        source={{ chapterNumber: pres.chapterNumber, chapterTitle: pres.chapterTitle, topicTitle: quizFor }}
+        source={{ chapterNumber: pres.chapterNumber, chapterTitle: pres.chapterTitle, ...quizFor }}
       />
     </div>
   );

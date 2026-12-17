@@ -6,9 +6,10 @@ import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
 import { Button, IconChevron, Row, Segmented, Sheet } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
 import { useAulaBase } from "./Shell";
+import { createAulaTheoryLiveSession } from "@/lib/actions/aula.actions";
 import a from "./aula.module.css";
 
-export type QuizSource = { chapterNumber: number; chapterTitle: string; topicTitle?: string | null };
+export type QuizSource = { chapterNumber: number; chapterTitle: string; topicTitle?: string | null; topicSlug?: string | null };
 
 /** Foglio «Quiz in classe»: da dove, come, quante. Poi la console a schermo intero. */
 export function QuizSheet({
@@ -30,7 +31,26 @@ export function QuizSheet({
   const [mode, setMode] = useState<"one" | "all">("one");
   const [count, setCount] = useState<"10" | "20" | "30">("10");
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const from = picked ?? source;
+
+  const start = async () => {
+    if (!from) return;
+    setBusy(true);
+    setError(null);
+    const res = await createAulaTheoryLiveSession({
+      chapterNumber: from.chapterNumber,
+      topicSlug: from.topicSlug ?? null,
+      count: Number(count) as 10 | 20 | 30,
+      mode: mode === "one" ? "LIVE" : "EXAM",
+    });
+    if (!res.success) {
+      setBusy(false);
+      setError(res.message ?? "Il quiz non è partito. Riprova.");
+      return;
+    }
+    router.push(`${BASE}/live/${res.data.code}`);
+  };
 
   if (picking && chapters) {
     return (
@@ -111,16 +131,13 @@ export function QuizSheet({
         ]}
       />
 
-      <div style={{ marginTop: 36 }}>
-        <Button
-          block
-          busy={busy}
-          disabled={!from}
-          onClick={() => {
-            setBusy(true);
-            router.push(`${BASE}/quiz?vista=attesa&modo=${mode}&n=${count}`);
-          }}
-        >
+      {error ? (
+        <p className={a.formNote} role="alert" style={{ color: "var(--danger)", marginTop: 24 }}>
+          {error}
+        </p>
+      ) : null}
+      <div style={{ marginTop: error ? 12 : 36 }}>
+        <Button block busy={busy} disabled={!from} onClick={() => void start()}>
           Prepara il quiz
         </Button>
       </div>
