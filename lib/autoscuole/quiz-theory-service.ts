@@ -406,3 +406,88 @@ export async function theoryTopicsForQuestions(
   }
   return result;
 }
+
+// ── Aula: «Crea presentazione da questo argomento» (fase 10) ──────────────────
+
+const RESOLVE_SELECT = (companyId: string) =>
+  ({
+    publishedVersion: { select: { id: true, blocks: true, sourceRefs: true, publishedAt: true } },
+    companyCopies: {
+      where: { companyId },
+      select: { blocks: true, baseVersionId: true, updatedAt: true },
+    },
+  }) satisfies Prisma.QuizTheoryTopicSelect;
+
+/** Argomenti con lezioni che l'autoscuola vede, con i loro temi (per il dialog di Aula). */
+export async function theoryChaptersForAula(companyId: string) {
+  const topics = await prisma.quizTheoryTopic.findMany({
+    where: { kind: "TOPIC", ...visibleTopicWhere(companyId) },
+    orderBy: [{ chapter: { chapterNumber: "asc" } }, { order: "asc" }],
+    select: {
+      id: true,
+      title: true,
+      chapter: { select: { id: true, chapterNumber: true, description: true } },
+      companyCopies: { where: { companyId }, select: { id: true } },
+    },
+  });
+  const chapters = new Map<
+    number,
+    {
+      chapterId: string;
+      chapterNumber: number;
+      description: string;
+      topics: Array<{ id: string; title: string; customized: boolean }>;
+    }
+  >();
+  for (const t of topics) {
+    const entry = chapters.get(t.chapter.chapterNumber) ?? {
+      chapterId: t.chapter.id,
+      chapterNumber: t.chapter.chapterNumber,
+      description: t.chapter.description,
+      topics: [],
+    };
+    entry.topics.push({ id: t.id, title: t.title, customized: t.companyCopies.length > 0 });
+    chapters.set(t.chapter.chapterNumber, entry);
+  }
+  return Array.from(chapters.values());
+}
+
+/**
+ * Contenuto per la presentazione: i temi scelti (nell'ordine di studio) nella
+ * versione che l'autoscuola vede, l'introduzione dell'argomento se c'è e i
+ * nomi delle fonti citate. Temi non visibili o di un altro argomento: ignorati.
+ */
+export async function theoryForAula(companyId: string, chapterNumber: number, topicIds: string[]) {
+  const chapter = await chapterByNumber(chapterNumber);
+  const wanted = new Set(topicIds);
+  const rows = await prisma.quizTheoryTopic.findMany({
+    where: { chapterId: chapter.id, ...visibleTopicWhere(companyId) },
+    orderBy: { order: "asc" },
+    select: { id: true, kind: true, title: true, ...RESOLVE_SELECT(companyId) },
+  });
+  const resolved = rows.map((r) => ({
+    id: r.id,
+    kind: r.kind,
+    title: r.title,
+    content: resolveTopicContent(r.publishedVersion, r.companyCopies[0] ?? null),
+  }));
+  const intro = resolved.find((r) => r.kind === "INTRO" && r.content)?.content ?? null;
+  const topics = resolved.filter((r) => r.kind === "TOPIC" && r.content && wanted.has(r.id));
+
+  const sourceIds = Array.from(
+    new Set([intro, ...topics.map((t) => t.content)].flatMap((c) => c?.sourceIds ?? [])),
+  );
+  const sources = sourceIds.length
+    ? await prisma.quizTheorySource.findMany({
+        where: { id: { in: sourceIds } },
+        select: { id: true, kind: true, title: true },
+      })
+    : [];
+
+  return {
+    chapter: { id: chapter.id, chapterNumber: chapter.chapterNumber, description: chapter.description },
+    intro: intro?.blocks ?? null,
+    topics: topics.map((t) => ({ id: t.id, title: t.title, blocks: t.content!.blocks })),
+    sources,
+  };
+}

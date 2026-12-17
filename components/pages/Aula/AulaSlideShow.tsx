@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   ChevronLeft,
   ChevronRight,
@@ -182,7 +183,9 @@ export function AulaSlideShow({
 
   const slide = slides[index];
 
-  return (
+  // Portal su <body>: dentro l'editor un antenato con contesto di impilamento
+  // (lista slide sticky) passava sopra l'overlay quando la pagina era scrollata.
+  return createPortal(
     <div
       ref={containerRef}
       className="fixed inset-0 z-50 flex flex-col bg-neutral-950 text-white"
@@ -283,7 +286,8 @@ export function AulaSlideShow({
           </Button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -359,10 +363,21 @@ function SlideBlockView({
     return <h2 className="text-5xl font-bold leading-tight">{block.text}</h2>;
   }
   if (block.type === "text") {
+    if (!block.note) {
+      return (
+        <p className="whitespace-pre-wrap text-3xl leading-relaxed text-white/90">
+          {block.text}
+        </p>
+      );
+    }
+    // Regola di una lezione di teoria (REG-978): la fonte sta sotto, piccola.
     return (
-      <p className="whitespace-pre-wrap text-3xl leading-relaxed text-white/90">
-        {block.text}
-      </p>
+      <div className="space-y-3">
+        <p className="whitespace-pre-wrap text-3xl leading-relaxed text-white/90">
+          {block.text}
+        </p>
+        <p className="text-lg text-white/50">{block.note}</p>
+      </div>
     );
   }
   if (block.type === "bullets") {

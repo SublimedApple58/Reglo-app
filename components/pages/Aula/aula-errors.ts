@@ -13,6 +13,8 @@ const MESSAGES: Record<string, string> = {
     "Aggiungi almeno una domanda alla lezione (blocco “Domanda quiz”) o imposta un capitolo per avviare il quiz.",
   SESSION_NOT_FOUND: "Sessione quiz non trovata o scaduta.",
   NAME_TAKEN: "Nome già in uso, scegline un altro.",
+  AULA_THEORY_EMPTY: "Questi temi non hanno più una lezione: aggiorna la pagina.",
+  AULA_THEORY_TOO_MANY_SLIDES: "Troppe slide per una presentazione: scegli meno temi.",
 };
 
 /** Messaggio italiano per un codice d'errore Aula; fallback al generico. */

@@ -692,13 +692,30 @@ function BlockEditor({
     );
   }
   if (block.type === "text") {
-    return (
+    const textarea = (
       <Textarea
         value={block.text}
         readOnly={readOnly}
         placeholder="Testo…"
-        onChange={(e) => onChange({ type: "text", text: e.target.value })}
+        onChange={(e) => onChange({ ...block, text: e.target.value })}
       />
+    );
+    if (block.note === undefined) return textarea;
+    // Regola presa da una lezione di teoria (REG-978): la fonte si vede e si
+    // corregge, ed esce piccola sotto il testo nella presentazione.
+    return (
+      <div className="space-y-2">
+        {textarea}
+        <Input
+          className="h-10 text-sm text-muted-foreground"
+          value={block.note}
+          readOnly={readOnly}
+          placeholder="Fonte"
+          aria-label="Fonte"
+          maxLength={300}
+          onChange={(e) => onChange({ ...block, note: e.target.value })}
+        />
+      </div>
     );
   }
   if (block.type === "bullets") {

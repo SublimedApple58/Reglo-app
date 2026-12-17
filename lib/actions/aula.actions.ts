@@ -22,7 +22,16 @@ import {
   putAsset,
   savePackage,
 } from "@/lib/aula/package-store";
-import { emptyPackage, slidePackageSchema } from "@/lib/aula/slides";
+import {
+  AULA_PACKAGE_VERSION,
+  emptyPackage,
+  slidePackageSchema,
+} from "@/lib/aula/slides";
+import { sourceShortName, theoryToSlides } from "@/lib/aula/theory-slides";
+import {
+  theoryChaptersForAula,
+  theoryForAula,
+} from "@/lib/autoscuole/quiz-theory-service";
 import {
   createSession,
   endSession,
@@ -155,6 +164,86 @@ export async function createAulaLesson(
     });
     const destKey = companyPackageKey(membership.companyId, created.id);
     await savePackage(destKey, emptyPackage());
+    const updated = await prisma.aulaLesson.update({
+      where: { id: created.id },
+      data: { packageR2Key: destKey },
+    });
+
+    await invalidateAutoscuoleCache({
+      companyId: membership.companyId,
+      segments: [AUTOSCUOLE_CACHE_SEGMENTS.AULA],
+    });
+    return { success: true, data: updated };
+  } catch (error) {
+    return { success: false, message: formatError(error) };
+  }
+}
+
+// ── Da una lezione di teoria (REG-978 fase 10) ───────────────────────────────
+
+/** Argomenti con lezioni di teoria (nella versione dell'autoscuola) e i loro temi. */
+export async function listAulaTheoryChapters() {
+  try {
+    const { membership } = await requireAulaTeacher();
+    return { success: true, data: await theoryChaptersForAula(membership.companyId) };
+  } catch (error) {
+    return { success: false, message: formatError(error) };
+  }
+}
+
+const createFromTheorySchema = z.object({
+  chapterNumber: z.number().int().min(1).max(99),
+  topicIds: z.array(z.string().uuid()).min(1).max(60),
+});
+
+/**
+ * «Crea presentazione da questo argomento»: i temi scelti diventano slide in
+ * una lezione nuova dell'autoscuola. Le slide sono una copia: si modificano
+ * nell'editor senza toccare la lezione di teoria (e viceversa).
+ */
+export async function createAulaLessonFromTheory(
+  input: z.infer<typeof createFromTheorySchema>,
+) {
+  try {
+    const { membership } = await requireAulaTeacher();
+    const parsed = createFromTheorySchema.parse(input);
+    const theory = await theoryForAula(
+      membership.companyId,
+      parsed.chapterNumber,
+      parsed.topicIds,
+    );
+    if (theory.topics.length === 0) throw new Error("AULA_THEORY_EMPTY");
+
+    const slides = theoryToSlides({
+      chapter: theory.chapter,
+      intro: theory.intro,
+      topics: theory.topics,
+      sourceNames: new Map(
+        theory.sources.map((s) => [s.id, sourceShortName(s.kind, s.title)]),
+      ),
+    });
+    const pkg = slidePackageSchema.parse({ version: AULA_PACKAGE_VERSION, slides });
+    const title =
+      theory.topics.length === 1 ? theory.topics[0].title : theory.chapter.description;
+
+    const created = await prisma.aulaLesson.create({
+      data: {
+        companyId: membership.companyId,
+        chapterId: theory.chapter.id,
+        title: title.slice(0, 200),
+        isTemplate: false,
+        // key provvisoria: la rimpiazziamo con quella definitiva basata sull'id
+        packageR2Key: "",
+      },
+    });
+    const destKey = companyPackageKey(membership.companyId, created.id);
+    try {
+      await savePackage(destKey, pkg);
+    } catch (err) {
+      // Senza pacchetto la lezione aprirebbe un editor rotto: via la riga.
+      await prisma.aulaLesson.delete({ where: { id: created.id } }).catch(() => {});
+      throw err;
+    }
     const updated = await prisma.aulaLesson.update({
       where: { id: created.id },
       data: { packageR2Key: destKey },
