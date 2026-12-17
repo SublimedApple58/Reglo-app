@@ -1,0 +1,223 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Sheet, cx } from "@/components/sala-quiz/ui";
+import s from "@/components/sala-quiz/sala.module.css";
+import type { LivePresentation } from "@/lib/aula/live-presentation";
+import { SlideView } from "./SlideView";
+import { QuizSheet } from "./QuizSheet";
+import { sceneFor } from "@/lib/aula/scenes";
+import { saveResume } from "@/lib/aula/resume";
+import a from "./aula.module.css";
+
+const svg = (d: string, size = 22) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d={d} />
+  </svg>
+);
+
+/** Presentazione a schermo intero, generata dal vivo dalla lezione. */
+export function AulaPresent({
+  pres,
+  initialSlide,
+  backHref,
+  tema = null,
+  initialStep = 0,
+  remember = true,
+}: {
+  pres: LivePresentation;
+  initialSlide: number;
+  initialStep?: number;
+  backHref: string;
+  /** Tema presentato da solo (per «Riprendi»); null = tutto l'argomento. */
+  tema?: string | null;
+  /** «Riprendi» vale per le lezioni di Reglo; le presentazioni tue non lo salvano. */
+  remember?: boolean;
+}) {
+  const router = useRouter();
+  const total = pres.slides.length;
+  const [i, setI] = useState(Math.min(Math.max(initialSlide, 0), total - 1));
+  /** Slide che sta uscendo in dissolvenza (come nel deck). */
+  const [out, setOut] = useState<number | null>(null);
+  /** Passi fatti nell'animazione della slide corrente. */
+  const [step, setStep] = useState(() => Math.min(initialStep, (() => { const sl = pres.slides[Math.min(Math.max(initialSlide, 0), pres.slides.length - 1)]; return sl?.kind === "scene" ? (sceneFor(sl.r2Key)?.steps.length ?? 0) : 0; })()));
+  const outTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [revealed, setRevealed] = useState<Set<number>>(() => new Set());
+  const [awake, setAwake] = useState(true);
+  const [index, setIndex] = useState(false);
+  const [quizFor, setQuizFor] = useState<{ topicTitle: string | null; topicSlug: string | null } | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const wake = useCallback(() => {
+    setAwake(true);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setAwake(false), 2000);
+  }, []);
+
+  useEffect(() => {
+    wake();
+  }, [wake]);
+
+  const stepsHere = (n: number) => {
+    const sl = pres.slides[n];
+    return sl?.kind === "scene" ? (sceneFor(sl.r2Key)?.steps.length ?? 0) : 0;
+  };
+  const jump = useCallback(
+    (n: number) => {
+      const to = Math.min(total - 1, Math.max(0, n));
+      if (to === i) return;
+      setOut(i);
+      setI(to);
+      setStep(0);
+      if (outTimer.current) clearTimeout(outTimer.current);
+      outTimer.current = setTimeout(() => setOut(null), 320);
+    },
+    [i, total],
+  );
+  // Avanti: nelle animazioni prima i passi (un veicolo alla volta), poi la slide dopo.
+  const go = useCallback(
+    (d: number) => {
+      if (d > 0 && step < stepsHere(i)) setStep(step + 1);
+      else jump(i + d);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [i, step, jump],
+  );
+  const exit = useCallback(() => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    router.push(backHref);
+  }, [router, backHref]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (index || quizFor) return;
+      if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) {
+        e.preventDefault();
+        go(1);
+      } else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) {
+        e.preventDefault();
+        go(-1);
+      } else if (e.key === "Escape") exit();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [go, exit, index, quizFor]);
+
+  // «Riprendi»: a ogni cambio di slide la posizione resta su questo PC.
+  useEffect(() => {
+    if (!remember) return;
+    saveResume({
+      chapterNumber: pres.chapterNumber,
+      chapterTitle: pres.chapterTitle,
+      tema,
+      title: (tema ? pres.sections.find((x) => x.slug === tema)?.title : null) ?? pres.chapterTitle,
+      slide: i + 1,
+      total,
+    });
+  }, [i, total, tema, pres, remember]);
+
+  const section = [...pres.sections].reverse().find((x) => i >= x.start) ?? null;
+  const slide = pres.slides[i];
+
+  return (
+    <div className={s.root}>
+      <div className={cx(a.show, awake && a.awake)} onPointerMove={wake}>
+        <div className={a.progress}>
+          <i style={{ width: `${((i + 1) / total) * 100}%` }} />
+        </div>
+        <div className={a.stage} onClick={(e) => {
+            if (!(e.target as HTMLElement).closest("button")) go(1);
+          }}>
+          {out !== null && out !== i ? (
+            <div key={`out${out}`} className={a.slideOut} style={{ position: "absolute", inset: 0 }}>
+              <SlideView slide={pres.slides[out]} assets={pres.assets} animate={false} sceneStep={stepsHere(out)} />
+            </div>
+          ) : null}
+          <SlideView
+            key={i}
+            slide={slide}
+            assets={pres.assets}
+            reveal={revealed.has(i)}
+            onReveal={() => setRevealed((r) => new Set(r).add(i))}
+            onQuiz={() => setQuizFor({ topicTitle: section?.title ?? null, topicSlug: section?.slug ?? null })}
+            onNext={() => go(1)}
+            sceneStep={step}
+            onReplay={() => setStep(0)}
+          />
+        </div>
+
+        <div className={a.controls}>
+          <div className={a.ctlWhere}>
+            {pres.chapterTitle}
+            {section ? ` · ${section.title}` : ""}
+          </div>
+          <div className={a.ctlNav}>
+            <button type="button" className={a.ctlRound} aria-label="Slide precedente" disabled={i === 0} onClick={() => go(-1)}>
+              {svg("M15 18l-6-6 6-6")}
+            </button>
+            <span className={cx(a.ctlCount, s.num)}>
+              {i + 1} di {total}
+            </span>
+            <button type="button" className={a.ctlRound} aria-label="Slide successiva" disabled={i === total - 1} onClick={() => go(1)}>
+              {svg("M9 18l6-6-6-6")}
+            </button>
+          </div>
+          <div className={a.ctlRight}>
+            {pres.sections.length > 1 ? (
+              <button type="button" className={a.ctlPill} onClick={() => setIndex(true)}>
+                Temi
+              </button>
+            ) : null}
+            <button
+              type="button"
+              className={cx(a.ctlPill, a.ctlIcon)}
+              aria-label="Schermo intero"
+              onClick={() =>
+                document.fullscreenElement ? void document.exitFullscreen() : void document.documentElement.requestFullscreen()
+              }
+            >
+              {svg("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", 20)}
+            </button>
+            <button type="button" className={a.ctlPill} onClick={exit}>
+              Esci
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <Sheet open={index} onClose={() => setIndex(false)} label="Temi">
+        <h2 className={s.title}>Temi</h2>
+        <p className={s.callout} style={{ marginTop: 8 }}>
+          {pres.chapterTitle}
+        </p>
+        <div style={{ marginTop: 20 }}>
+          {pres.sections.map((x, n) => {
+            const on = section?.slug === x.slug;
+            return (
+              <button
+                key={x.slug}
+                type="button"
+                className={cx(a.indexRow, on && a.indexOn)}
+                onClick={() => {
+                  jump(x.start);
+                  setIndex(false);
+                }}
+              >
+                <span className={cx(a.indexN, s.num)}>{n + 1}</span>
+                <span className={a.indexT}>{x.title}</span>
+                <span className={cx(a.indexV, s.num)}>{on ? `slide ${i - x.start + 1} di ${x.slides}` : `${x.slides} slide`}</span>
+              </button>
+            );
+          })}
+        </div>
+      </Sheet>
+
+      <QuizSheet
+        open={quizFor !== null}
+        onClose={() => setQuizFor(null)}
+        source={{ chapterNumber: pres.chapterNumber, chapterTitle: pres.chapterTitle, ...quizFor }}
+      />
+    </div>
+  );
+}

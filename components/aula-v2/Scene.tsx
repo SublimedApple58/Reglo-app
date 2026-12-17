@@ -1,0 +1,506 @@
+"use client";
+
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { stateAt, stepCars, VEHICLE, type Scene, type SceneCar, type SceneColor } from "@/lib/aula/scenes";
+import { armFrame, armRect, corePolygon, polyD, C, FAR, type Arm } from "@/lib/aula/scene-geometry";
+import { cx } from "@/components/sala-quiz/ui";
+import a from "./aula.module.css";
+
+/**
+ * Animazione didattica (piano 006, aggiunta 6 e fase 4). I veicoli aspettano
+ * con il loro tracciato tratteggiato; a ogni passo (clicker, freccia o clic)
+ * parte solo il veicolo di turno, con un alone nella sua tinta, e accanto
+ * compare il perché. Nessun rimbalzo: curva morbida, lenta apposta.
+ */
+
+/** Velocità in unità del disegno al ms, e limiti della durata di un passo. */
+// Lente apposta (Tiziano, 17/12): l'insegnante commenta mentre la macchina attraversa.
+const SPEED = 0.28;
+const MIN_MS = 2500;
+const MAX_MS = 3500;
+/** Passo senza veicoli (barriere che si muovono): quanto dura. */
+const STATE_MS = 2600;
+/** Pausa tra l'arrivo di un veicolo e la partenza del successivo. */
+const PAUSE_MS = 900;
+
+const CAR_COLOR: Record<SceneColor, string> = {
+  red: "var(--car-red)",
+  blue: "var(--car-blue)",
+  yellow: "var(--car-yellow)",
+  green: "var(--car-green)",
+  black: "var(--car-black)",
+  white: "var(--car-white)",
+};
+
+const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+function stopLen(car: SceneCar, stop: number | "center" | "stop" | undefined, full: number) {
+  if (stop === undefined) return full;
+  if (stop === "center") return car.center ?? full / 2;
+  if (stop === "stop") return car.stopLine ?? 0;
+  return stop;
+}
+
+/** Dove sta ogni veicolo dopo `step` passi (lunghezza lungo il tracciato). */
+function targets(scene: Scene, step: number, lengths: Record<string, number>) {
+  const out: Record<string, number> = {};
+  for (const c of scene.cars) out[c.id] = 0;
+  scene.steps.slice(0, step).forEach((s) => {
+    for (const id of stepCars(s)) {
+      const car = scene.cars.find((c) => c.id === id);
+      if (car) out[id] = stopLen(car, s.stopAt, lengths[id] ?? 0);
+    }
+  });
+  return out;
+}
+
+// ── Il fondo ─────────────────────────────────────────────────────────────────
+
+function Junction({ arms, min }: { arms: Arm[]; min?: number }) {
+  const marks: ReactNode[] = [];
+  arms.forEach((arm, i) => {
+    const f = armFrame(arms, i, min);
+    const at = (r: number, s: number) => ({ x: C.x + f.u.x * r + f.side.x * s, y: C.y + f.u.y * r + f.side.y * s });
+    const seg = (p: { x: number; y: number }, q: { x: number; y: number }) => `M${p.x.toFixed(1)} ${p.y.toFixed(1)} L${q.x.toFixed(1)} ${q.y.toFixed(1)}`;
+    const r0 = f.core + 10;
+    if (arm.median) {
+      marks.push(<path key={`m${i}`} d={seg(at(r0 + 8, 0), at(FAR, 0))} className={a.sceneMedian} />);
+    } else {
+      marks.push(<path key={`d${i}`} d={seg(at(r0 + 30, 0), at(FAR, 0))} className={a.sceneDash} />);
+    }
+    if (arm.give) {
+      // Triangoli bianchi a terra sulla metà di chi arriva, e il segnale accanto.
+      const teeth: string[] = [];
+      const from = f.median + 6;
+      const n = Math.max(3, Math.round((f.half - from) / 26));
+      const w = (f.half - from) / n;
+      for (let k = 0; k < n; k++) {
+        const s0 = from + k * w + 3;
+        const s1 = from + (k + 1) * w - 3;
+        const p = at(r0, s0);
+        const q = at(r0, s1);
+        const tip = at(r0 + 20, (s0 + s1) / 2);
+        teeth.push(`M${p.x.toFixed(1)} ${p.y.toFixed(1)} L${q.x.toFixed(1)} ${q.y.toFixed(1)} L${tip.x.toFixed(1)} ${tip.y.toFixed(1)} Z`);
+      }
+      marks.push(<path key={`g${i}`} d={teeth.join(" ")} className={a.sceneTeeth} />);
+      const sign = at(r0 + 54, f.half + 36);
+      // Il triangolo rovesciato, con la punta verso chi arriva.
+      const deg = (Math.atan2(-f.u.y, -f.u.x) * 180) / Math.PI - 90;
+      marks.push(
+        <g key={`s${i}`} transform={`translate(${sign.x.toFixed(1)} ${sign.y.toFixed(1)}) rotate(${deg.toFixed(1)})`}>
+          <path d="M-22 -14 L22 -14 L0 24 Z" className={a.sceneGive} />
+        </g>,
+      );
+    } else {
+      marks.push(<path key={`l${i}`} d={seg(at(r0, f.median + 4), at(r0, f.half - 6))} className={a.sceneStop} />);
+    }
+  });
+  return (
+    <>
+      {arms.map((_, i) => (
+        <path key={`r${i}`} d={polyD(armRect(arms, i, min))} className={a.sceneRoad} />
+      ))}
+      <path d={polyD(corePolygon(arms, min))} className={a.sceneRoad} />
+      {marks}
+    </>
+  );
+}
+
+function LevelCrossing({ lights, barriers }: { lights: boolean; barriers: boolean }) {
+  const sleepers = Array.from({ length: 26 }, (_, k) => 20 + k * 40);
+  return (
+    <>
+      <rect x="380" y="0" width="240" height="1000" className={a.sceneRoad} />
+      <path d="M500 0 V360 M500 540 V1000" className={a.sceneDash} />
+      {sleepers.map((x) => (
+        <rect key={x} x={x - 7} y="404" width="14" height="84" rx="2" className={a.sceneSleeper} />
+      ))}
+      <path d="M0 420 H1000 M0 472 H1000" className={a.sceneRail} />
+      <path d="M504 600 H614 M386 300 H496" className={a.sceneStop} />
+      {/* Barriere: perno sul bordo destro di ogni senso, si abbassano verso il centro. */}
+      <g transform="translate(634 568)">
+        <g className={cx(a.sceneBarrier, barriers && a.sceneBarrierDown)} style={{ ["--up" as string]: "90deg" }}>
+          <rect x="-136" y="-7" width="136" height="14" rx="7" className={a.sceneBarrierBar} />
+        </g>
+        <circle r="10" className={a.scenePost} />
+      </g>
+      <g transform="translate(366 332) rotate(180)">
+        <g className={cx(a.sceneBarrier, barriers && a.sceneBarrierDown)} style={{ ["--up" as string]: "90deg" }}>
+          <rect x="-136" y="-7" width="136" height="14" rx="7" className={a.sceneBarrierBar} />
+        </g>
+        <circle r="10" className={a.scenePost} />
+      </g>
+      {/* La luce rossa fissa, a destra della strada prima dei binari. */}
+      <g transform="translate(690 640)">
+        <rect x="-24" y="-30" width="48" height="60" rx="10" className={a.sceneLightBox} />
+        <circle r="15" className={cx(a.sceneLight, lights && a.sceneLightOn)} />
+      </g>
+    </>
+  );
+}
+
+function Narrowing() {
+  // Carreggiata di 240 che si stringe a 120 tra y = 380 e y = 620.
+  const road = "M380 1000 L380 700 L440 620 L440 380 L380 300 L380 0 L620 0 L620 300 L560 380 L560 620 L620 700 L620 1000 Z";
+  return (
+    <>
+      <path d={road} className={a.sceneRoad} />
+      <path d="M500 0 V280 M500 720 V1000" className={a.sceneDash} />
+      <path d="M380 700 L440 620 L440 380 L380 300 M620 700 L560 620 L560 380 L620 300" className={a.sceneEdge} />
+    </>
+  );
+}
+
+/** Strada urbana diritta con i marciapiedi (argomento 11). */
+function Street() {
+  return (
+    <>
+      <rect x="300" y="0" width="80" height="1000" className={a.sceneWalk} />
+      <rect x="620" y="0" width="80" height="1000" className={a.sceneWalk} />
+      <rect x="380" y="0" width="240" height="1000" className={a.sceneRoad} />
+      <path d="M500 0 V1000" className={a.sceneDash} />
+      <path d="M380 0 V1000 M620 0 V1000" className={a.sceneCurb} />
+    </>
+  );
+}
+
+function Roundabout() {
+  return (
+    <>
+      <rect x="380" y="0" width="240" height="1000" className={a.sceneRoad} />
+      <rect x="0" y="380" width="1000" height="240" className={a.sceneRoad} />
+      <circle cx="500" cy="500" r="262" className={a.sceneRoad} />
+      <circle cx="500" cy="500" r="122" className={a.sceneIsland} />
+      <path d="M500 0 V230 M500 770 V1000 M0 500 H230 M770 500 H1000" className={a.sceneDash} />
+    </>
+  );
+}
+
+// ── I veicoli ────────────────────────────────────────────────────────────────
+
+function Vehicle({ car, on }: { car: SceneCar; on: boolean }) {
+  const { len: L, wid: W } = VEHICLE[car.kind];
+  const body = (() => {
+    switch (car.kind) {
+      case "truck":
+        return (
+          <>
+            <rect x={-W / 2} y={-L / 2} width={W} height={34} rx={9} className={a.sceneCar} />
+            <rect x={-W / 2} y={-L / 2 + 38} width={W} height={L - 38} rx={6} className={a.sceneCar} />
+            <rect x={-W / 2 + 6} y={-L / 2 + 8} width={W - 12} height={11} rx={3} className={a.sceneGlass} />
+          </>
+        );
+      case "bus":
+        return (
+          <>
+            <rect x={-W / 2} y={-L / 2} width={W} height={L} rx={10} className={a.sceneCar} />
+            <rect x={-W / 2 + 6} y={-L / 2 + 8} width={W - 12} height={12} rx={3} className={a.sceneGlass} />
+            <rect x={-W / 2 + 6} y={-L / 2 + 28} width={W - 12} height={L - 40} rx={4} className={a.sceneRoof} />
+          </>
+        );
+      case "tram":
+        return (
+          <>
+            <path
+              d={`M0 ${-L / 2} L${W / 2} ${-L / 2 + 22} L${W / 2} ${L / 2 - 22} L0 ${L / 2} L${-W / 2} ${L / 2 - 22} L${-W / 2} ${-L / 2 + 22} Z`}
+              className={a.sceneCar}
+            />
+            <rect x={-4} y={-L / 2 + 28} width={8} height={L - 56} rx={4} className={a.sceneRoof} />
+          </>
+        );
+      case "moto":
+        return (
+          <>
+            <rect x={-W / 2} y={-L / 2} width={W} height={L} rx={W / 2} className={a.sceneCar} />
+            <rect x={-W / 2 - 8} y={-6} width={W + 16} height={6} rx={3} className={a.sceneCar} />
+          </>
+        );
+      case "ball":
+        return (
+          <>
+            <circle r={W / 2} className={a.sceneCar} />
+            <path d={`M${-W / 2} 0 Q0 ${-W / 3} ${W / 2} 0 M0 ${-W / 2} Q${W / 3} 0 0 ${W / 2}`} className={a.sceneSeam} />
+          </>
+        );
+      case "person":
+        // Visto dall'alto: spalle e testa.
+        return (
+          <>
+            <ellipse rx={W / 2} ry={L / 2 - 2} className={a.sceneCar} />
+            <circle r={14} className={a.sceneHead} />
+          </>
+        );
+      case "train":
+        return (
+          <>
+            {[0, 1, 2].map((k) => (
+              <rect key={k} x={-W / 2} y={-L / 2 + k * 142} width={W} height={136} rx={12} className={a.sceneCar} />
+            ))}
+            <rect x={-W / 2 + 8} y={-L / 2 + 10} width={W - 16} height={14} rx={4} className={a.sceneGlass} />
+          </>
+        );
+      default:
+        return (
+          <>
+            <rect x={-W / 2} y={-L / 2} width={W} height={L} rx={11} className={a.sceneCar} />
+            <rect x={-W / 2 + 6} y={-L / 2 + 12} width={W - 12} height={14} rx={4} className={a.sceneGlass} />
+          </>
+        );
+    }
+  })();
+  return (
+    <>
+      <rect
+        x={-W / 2 - 14}
+        y={-L / 2 - 14}
+        width={W + 28}
+        height={L + 28}
+        rx={Math.min(30, W)}
+        className={cx(a.sceneHalo, on && a.sceneHaloOn)}
+      />
+      <g className={cx(car.color === "white" && a.sceneCarWhite)}>{body}</g>
+    </>
+  );
+}
+
+const CORNER: Record<Scene["corner"], string> = {
+  tl: a.sceneFigTL,
+  tr: a.sceneFigTR,
+  bl: a.sceneFigBL,
+  br: a.sceneFigBR,
+  t: a.sceneFigT,
+  b: a.sceneFigB,
+  l: a.sceneFigL,
+  r: a.sceneFigR,
+};
+
+export function SceneView({
+  scene,
+  step: rawStep,
+  figureUrl,
+  onReplay,
+}: {
+  scene: Scene;
+  /** Passi già fatti (0 = tutti fermi). */
+  step: number;
+  figureUrl: string | null;
+  onReplay: () => void;
+}) {
+  const step = Math.min(Math.max(0, rawStep), scene.steps.length);
+  const paths = useRef<Record<string, SVGPathElement | null>>({});
+  const [lengths, setLengths] = useState<Record<string, number> | null>(null);
+  const [pos, setPos] = useState<Record<string, number>>({});
+  const posRef = useRef<Record<string, number>>({});
+  const raf = useRef(0);
+  /** Chi si sta muovendo adesso: alone morbido nella sua tinta, solo durante il viaggio. */
+  const [moving, setMoving] = useState<string[]>([]);
+
+  useLayoutEffect(() => {
+    const l: Record<string, number> = {};
+    for (const c of scene.cars) l[c.id] = paths.current[c.id]?.getTotalLength() ?? 0;
+    setLengths(l);
+    const t = targets(scene, step, l);
+    posRef.current = t;
+    setPos(t);
+    // Solo al montaggio: i passi successivi animano.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scene]);
+
+  // Passi in fila: un veicolo parte solo quando il precedente è arrivato, dopo
+  // una pausa; il suo punto di testo entra quando parte (non al clic).
+  const [shown, setShown] = useState(step);
+  const shownRef = useRef(step);
+  const stepRef = useRef(step);
+  const busy = useRef(false);
+  const lastEnd = useRef(0);
+  const wait = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const pump = () => {
+    if (!lengths || busy.current || shownRef.current >= stepRef.current) return;
+    const n = shownRef.current + 1;
+    const startAt = Math.max(performance.now(), lastEnd.current + PAUSE_MS);
+    busy.current = true;
+    wait.current = setTimeout(() => {
+      shownRef.current = n;
+      setShown(n);
+      const goal = targets(scene, n, lengths);
+      const movers = stepCars(scene.steps[n - 1]);
+      const start = { ...posRef.current };
+      // Chi passa insieme parte e arriva insieme: stessa durata, la più lunga.
+      const dist = movers.length ? Math.max(...movers.map((id) => Math.abs(goal[id] - start[id]))) : 0;
+      const dur = movers.length ? Math.min(MAX_MS, Math.max(MIN_MS, dist / SPEED)) : STATE_MS;
+      const t0 = performance.now();
+      setMoving(movers);
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - t0) / dur);
+        if (movers.length) {
+          const next = { ...posRef.current };
+          for (const id of movers) next[id] = start[id] + (goal[id] - start[id]) * ease(p);
+          posRef.current = next;
+          setPos(next);
+        }
+        if (p < 1) raf.current = requestAnimationFrame(tick);
+        else {
+          setMoving([]);
+          busy.current = false;
+          lastEnd.current = performance.now();
+          pump();
+        }
+      };
+      raf.current = requestAnimationFrame(tick);
+    }, startAt - performance.now());
+  };
+
+  useEffect(() => {
+    if (!lengths) return;
+    stepRef.current = step;
+    // Indietro o riguarda: si salta senza animare.
+    if (step < shownRef.current || (step === shownRef.current && !busy.current)) {
+      cancelAnimationFrame(raf.current);
+      if (wait.current) clearTimeout(wait.current);
+      busy.current = false;
+      lastEnd.current = 0;
+      const goal = targets(scene, step, lengths);
+      posRef.current = goal;
+      setPos(goal);
+      setMoving([]);
+      shownRef.current = step;
+      setShown(step);
+      return;
+    }
+    pump();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, lengths, scene]);
+
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(raf.current);
+      if (wait.current) clearTimeout(wait.current);
+    },
+    [],
+  );
+
+  const active = shown > 0 ? stepCars(scene.steps[shown - 1]) : [];
+  const done = shown >= scene.steps.length && moving.length === 0 && !busy.current;
+  const state = stateAt(scene, shown);
+
+  const place = (id: string) => {
+    const el = paths.current[id];
+    const L = lengths?.[id] ?? 0;
+    if (!el || !L) return null;
+    const l = Math.min(L, Math.max(0, pos[id] ?? 0));
+    const p = el.getPointAtLength(l);
+    const q = el.getPointAtLength(Math.min(L, l + 1));
+    const back = l >= L - 0.5 ? el.getPointAtLength(l - 1) : null;
+    const dx = back ? p.x - back.x : q.x - p.x;
+    const dy = back ? p.y - back.y : q.y - p.y;
+    return { x: p.x, y: p.y, deg: (Math.atan2(dy, dx) * 180) / Math.PI + 90, gone: l >= L - 0.5 };
+  };
+
+  const board = scene.board;
+  return (
+    <div className={a.sceneSlide}>
+      <div className={cx(a.sceneBoard, a.in)} style={{ ["--k" as string]: 0 }} data-scene={scene.id}>
+        <svg viewBox="0 0 1000 1000" className={a.sceneSvg} aria-label={scene.setup}>
+          <rect width="1000" height="1000" className={a.sceneGround} />
+          {board.kind === "junction" ? <Junction arms={board.arms} min={board.min} /> : null}
+          {board.kind === "level" ? <LevelCrossing lights={!!state.lights} barriers={!!state.barriers} /> : null}
+          {board.kind === "narrow" ? <Narrowing /> : null}
+          {board.kind === "round" ? <Roundabout /> : null}
+          {board.kind === "street" ? <Street /> : null}
+
+          {scene.cars.map((c) =>
+            c.rails ? (
+              <g key={`rails${c.id}`}>
+                <path d={c.rails} className={a.sceneRailBed} />
+                <path d={c.rails} className={a.sceneRailGap} />
+              </g>
+            ) : null,
+          )}
+
+          {scene.cars.map((c) => {
+            const isActive = active.includes(c.id);
+            // Il tracciato di chi è uscito sparisce al passo dopo, non mentre si muove.
+            const passed = scene.steps
+              .slice(0, Math.max(0, shown - 1))
+              .some((s) => stepCars(s).includes(c.id) && s.stopAt === undefined);
+            return (
+              <path
+                key={`p${c.id}`}
+                ref={(el) => {
+                  paths.current[c.id] = el;
+                }}
+                d={c.path}
+                className={cx(
+                  a.sceneTrack,
+                  isActive && a.sceneTrackOn,
+                  (passed || c.kind === "train") && a.sceneTrackOff,
+                )}
+              />
+            );
+          })}
+
+          {scene.cars.map((c, n) => {
+            const at = place(c.id);
+            if (!at || at.gone) return null;
+            const on = moving.includes(c.id);
+            const tag = c.tag === undefined ? c.id : c.tag;
+            return (
+              <g key={c.id} transform={`translate(${at.x} ${at.y})`} style={{ ["--car" as string]: CAR_COLOR[c.color] }}>
+                <g className={a.sceneCarIn} style={{ ["--k" as string]: n + 1 }}>
+                  <g transform={`rotate(${at.deg})`}>
+                    <Vehicle car={c} on={on} />
+                  </g>
+                  {tag ? (
+                    <>
+                      <circle r={20} className={a.sceneTag} />
+                      <text className={a.sceneLetter} textAnchor="middle" dominantBaseline="central">
+                        {tag}
+                      </text>
+                    </>
+                  ) : null}
+                </g>
+              </g>
+            );
+          })}
+        </svg>
+        {figureUrl ? (
+          // La figura del quiz, nell'angolo vuoto del disegno.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={figureUrl} alt="La figura del quiz" className={cx(a.sceneFigure, CORNER[scene.corner])} />
+        ) : null}
+      </div>
+
+      <div className={a.scenePanel}>
+        <h1 className={a.in} style={{ ["--k" as string]: 2 }}>
+          {scene.question}
+        </h1>
+        <p className={cx(a.sceneSetup, a.in)} style={{ ["--k" as string]: 3 }}>
+          {scene.setup}
+        </p>
+        <ol className={a.sceneSteps}>
+          {scene.steps.slice(0, shown).map((s, i) => (
+            <li key={i} className={cx(a.sceneStepIn, i === shown - 1 && a.sceneStepNow)}>
+              <span className={a.sceneN}>{i + 1}</span>
+              <span>{s.text}</span>
+            </li>
+          ))}
+        </ol>
+        <div className={cx(a.sceneFoot, a.in)} style={{ ["--k" as string]: 4 }}>
+          {done ? (
+            <button
+              type="button"
+              className={a.sceneReplay}
+              onClick={(e) => {
+                e.stopPropagation();
+                onReplay();
+              }}
+            >
+              Riguarda
+            </button>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+}
