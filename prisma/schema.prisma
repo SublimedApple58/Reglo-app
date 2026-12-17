@@ -53,6 +53,8 @@ enum QuizSessionMode {
   REVIEW
   SCHEDA
   SCHEDA_ESAME
+  /// REG-978: quiz di un tema di teoria (domande dei suoi codici ministeriali).
+  TOPIC
 }
 
 /// REG-978: tipo di pagina di una lezione di teoria.
@@ -2076,6 +2078,8 @@ model QuizSession {
   mode           QuizSessionMode
   chapterId      String?         @db.Uuid
   schedaId       String?         @db.Uuid
+  /// REG-978: tema di teoria della sessione TOPIC.
+  topicId        String?         @db.Uuid
   questionIds    String[]        @db.Uuid
   status         String          @default("in_progress")
   totalQuestions Int
@@ -2088,11 +2092,12 @@ model QuizSession {
   createdAt      DateTime        @default(now()) @db.Timestamp(6)
   updatedAt      DateTime        @updatedAt
 
-  company Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  student User?        @relation(fields: [studentId], references: [id], onDelete: Restrict)
-  station QuizStation? @relation(fields: [stationId], references: [id], onDelete: SetNull)
-  chapter QuizChapter? @relation(fields: [chapterId], references: [id])
-  scheda  QuizScheda?  @relation(fields: [schedaId], references: [id])
+  company Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  student User?            @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  station QuizStation?     @relation(fields: [stationId], references: [id], onDelete: SetNull)
+  chapter QuizChapter?     @relation(fields: [chapterId], references: [id])
+  scheda  QuizScheda?      @relation(fields: [schedaId], references: [id])
+  topic   QuizTheoryTopic? @relation(fields: [topicId], references: [id], onDelete: SetNull)
   answers QuizAnswer[]
 
   @@index([companyId, studentId])
@@ -2100,6 +2105,7 @@ model QuizSession {
   @@index([companyId, studentId, schedaId])
   @@index([studentId, status])
   @@index([stationId])
+  @@index([topicId])
 }
 
 /// REG-975 — Sala quiz: un PC dell'autoscuola legato per sempre all'autoscuola
@@ -3431,6 +3437,7 @@ model QuizTheoryTopic {
   versions         QuizTheoryVersion[]      @relation("QuizTheoryTopicVersions")
   arguments        QuizArgument[]
   companyCopies    QuizTheoryCompanyTopic[]
+  quizSessions     QuizSession[]
 
   @@unique([chapterId, slug])
   @@index([chapterId, order])

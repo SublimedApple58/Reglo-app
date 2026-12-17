@@ -28,12 +28,15 @@ import {
   startExamScheda,
   startQuiz,
 } from "@/lib/autoscuole/quiz-service";
+import { theoryChapter, theoryOverview, theoryTopic } from "@/lib/autoscuole/quiz-theory-service";
+import { parseChapterNumber, parseTopicSlug } from "@/lib/autoscuole/quiz-theory-resolve";
 
 /**
  * API della sala quiz (REG-975). Pubbliche (fuori dal middleware come tutte le
  * `/api`), le protegge il cookie della postazione; quelle dell'allievo anche
- * il cookie dell'allievo collegato. Servono SOLO i quiz: stessa logica
- * dell'app (`lib/autoscuole/quiz-service.ts`). Vedi docs/features/sala-quiz.md.
+ * il cookie dell'allievo collegato. Servono i quiz e le lezioni di teoria
+ * (REG-978): stessa logica dell'app (`lib/autoscuole/quiz-service.ts`,
+ * `quiz-theory-service.ts`). Vedi docs/features/sala-quiz.md.
  */
 
 export const dynamic = "force-dynamic";
@@ -102,6 +105,20 @@ export async function GET(request: Request, { params }: Ctx) {
         return ok(await quizChapterSchede(actor, uuid.parse(path[1])));
       case path[0] === "sessioni" && path.length === 2:
         return ok(await quizResult(actor, uuid.parse(path[1])));
+      // REG-978: lezioni di teoria (leggere non richiede il profilo collegato).
+      case route === "teoria":
+        return ok(await theoryOverview(actor));
+      case path[0] === "teoria" && path.length === 2: {
+        const n = parseChapterNumber(path[1]);
+        if (n !== null) return ok(await theoryChapter(actor, n));
+        break;
+      }
+      case path[0] === "teoria" && path[2] === "temi" && path.length === 4: {
+        const n = parseChapterNumber(path[1]);
+        const slug = parseTopicSlug(path[3]);
+        if (n !== null && slug !== null) return ok(await theoryTopic(actor, n, slug));
+        break;
+      }
     }
     return NextResponse.json({ success: false, message: "Non trovato." }, { status: 404 });
   } catch (error) {

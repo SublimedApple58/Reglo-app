@@ -103,6 +103,16 @@ Media pesata:
 | `/api/autoscuole/quiz/sessions/[id]/abandon` | POST | abandonQuizSession |
 | `/api/autoscuole/quiz/stats` | GET | getQuizStudentStats |
 | `/api/autoscuole/quiz/stats/owner` | GET | getQuizStudentsOverview |
+| `/api/autoscuole/quiz/teoria` | GET | getTheoryOverview (REG-978) |
+| `/api/autoscuole/quiz/teoria/[chapterNumber]` | GET | getTheoryChapter (REG-978) |
+| `/api/autoscuole/quiz/teoria/[chapterNumber]/temi/[slug]` | GET | getTheoryTopic (REG-978) |
+
+### Lezioni di teoria e quiz del tema (REG-978)
+
+- Servizio `lib/autoscuole/quiz-theory-service.ts` (logica pura in `quiz-theory-resolve.ts`): elenco, lezione di un argomento, tema. Ogni autoscuola vede la sua copia del tema (`QuizTheoryCompanyTopic`) se c'è, altrimenti la versione base pubblicata (`resolveTopicContent`). Le leggono tutti i membri; i progressi per tema solo l'allievo.
+- Modalità `TOPIC` (`POST sessions { mode: "TOPIC", topicId }`): 20 domande dei codici del tema (`QuizArgument`, codice nel suo capitolo, mai le ritirate), prima le mai viste e le sbagliate. La sessione salva `topicId` e `chapterId` (migrazione `20261218000000_reg978_quiz_topic_sessions`, additiva).
+- «Ripassa il tema»: `answer` e il risultato (`wrongAnswers[].theoryTopic`, `topic`) portano il tema della domanda, se l'autoscuola lo vede.
+- Piano e modello dati: `plans/quiz/004-teoria-lezioni.md`. Doc completa in fase 12.
 
 ## Images
 
