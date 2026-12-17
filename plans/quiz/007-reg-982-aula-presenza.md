@@ -208,6 +208,13 @@ Anteprima `/tmp/hiro-anteprime/reg-982/vista-docente.html`. Regole fissate:
 - **Prossimo passo**: dopo l'ok di Tiziano alla fase 1 → prod (cherry-pick dei soli
   commit REG-982 se staging ha lavoro altrui); poi Fase 2.1 (lista con semaforo
   nella console «tutte insieme», 1:1 con l'anteprima) + avviso sul telefono.
+  Per la fase 2: l'anteprima approvata è `/tmp/hiro-anteprime/reg-982/vista-docente.html`
+  (immagine della domanda grande: ~620×440 a 1440 in «tutte insieme», metà sinistra in
+  «una alla volta», tutta larghezza a 390). Logo vero già in repo:
+  `/images/nav/logo-reglo-tight.png` (lo usa il telefono). Console = `components/aula-v2/LiveConsole.tsx`,
+  dati già nello snapshot (`participants`, `minQuestionIndex`). Il telefono in «tutte
+  insieme» mostra l'header fisso semitrasparente con il testo che ci passa sotto
+  (preesistente, da valutare con Tiziano).
 - **Decisioni**: niente realtime nuovo, si resta sul polling di 1,5 s con battito e
   `sendBeacon` (affidabile, nessun servizio in più). Tutto in Redis, niente
   migrazioni. Lista in ordine alfabetico stabile per non farla saltare. Nessun
