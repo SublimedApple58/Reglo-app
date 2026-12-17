@@ -151,6 +151,19 @@ function Narrowing() {
   );
 }
 
+/** Strada urbana diritta con i marciapiedi (argomento 11). */
+function Street() {
+  return (
+    <>
+      <rect x="300" y="0" width="80" height="1000" className={a.sceneWalk} />
+      <rect x="620" y="0" width="80" height="1000" className={a.sceneWalk} />
+      <rect x="380" y="0" width="240" height="1000" className={a.sceneRoad} />
+      <path d="M500 0 V1000" className={a.sceneDash} />
+      <path d="M380 0 V1000 M620 0 V1000" className={a.sceneCurb} />
+    </>
+  );
+}
+
 function Roundabout() {
   return (
     <>
@@ -200,6 +213,21 @@ function Vehicle({ car, on }: { car: SceneCar; on: boolean }) {
           <>
             <rect x={-W / 2} y={-L / 2} width={W} height={L} rx={W / 2} className={a.sceneCar} />
             <rect x={-W / 2 - 8} y={-6} width={W + 16} height={6} rx={3} className={a.sceneCar} />
+          </>
+        );
+      case "ball":
+        return (
+          <>
+            <circle r={W / 2} className={a.sceneCar} />
+            <path d={`M${-W / 2} 0 Q0 ${-W / 3} ${W / 2} 0 M0 ${-W / 2} Q${W / 3} 0 0 ${W / 2}`} className={a.sceneSeam} />
+          </>
+        );
+      case "person":
+        // Visto dall'alto: spalle e testa.
+        return (
+          <>
+            <ellipse rx={W / 2} ry={L / 2 - 2} className={a.sceneCar} />
+            <circle r={14} className={a.sceneHead} />
           </>
         );
       case "train":
@@ -379,6 +407,7 @@ export function SceneView({
           {board.kind === "level" ? <LevelCrossing lights={!!state.lights} barriers={!!state.barriers} /> : null}
           {board.kind === "narrow" ? <Narrowing /> : null}
           {board.kind === "round" ? <Roundabout /> : null}
+          {board.kind === "street" ? <Street /> : null}
 
           {scene.cars.map((c) =>
             c.rails ? (

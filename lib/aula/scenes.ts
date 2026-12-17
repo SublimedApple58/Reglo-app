@@ -15,9 +15,10 @@
 import { route, rails, emptyCorner, type Arm, type FigureSpot } from "@/lib/aula/scene-geometry";
 import { SCENES_14 } from "@/lib/aula/scene-data-14";
 import { SCENES_2 } from "@/lib/aula/scene-data-2";
+import { SCENES_11 } from "@/lib/aula/scene-data-11";
 
 export type SceneColor = "red" | "blue" | "yellow" | "green" | "black" | "white";
-export type VehicleKind = "car" | "truck" | "bus" | "tram" | "moto" | "train";
+export type VehicleKind = "car" | "truck" | "bus" | "tram" | "moto" | "train" | "ball" | "person";
 
 /** Lunghezza e larghezza dei veicoli nel quadro 1000×1000. */
 export const VEHICLE: Record<VehicleKind, { len: number; wid: number }> = {
@@ -27,6 +28,8 @@ export const VEHICLE: Record<VehicleKind, { len: number; wid: number }> = {
   tram: { len: 190, wid: 46 },
   moto: { len: 46, wid: 18 },
   train: { len: 420, wid: 50 },
+  ball: { len: 38, wid: 38 },
+  person: { len: 40, wid: 54 },
 };
 
 export type SceneCarSpec = {
@@ -68,7 +71,9 @@ export type Board =
   | { kind: "junction"; arms: Arm[]; min?: number }
   | { kind: "level" }
   | { kind: "narrow" }
-  | { kind: "round" };
+  | { kind: "round" }
+  /** Strada urbana diritta, con i marciapiedi (argomento 11). */
+  | { kind: "street" };
 
 export type SceneSpec = {
   id: string;
@@ -79,6 +84,12 @@ export type SceneSpec = {
   board: Board;
   cars: SceneCarSpec[];
   steps: SceneStep[];
+  /**
+   * Scena legata a un paragrafo invece che a una figura (argomento 11): compare
+   * dopo la slide con questa frase della lezione. Se il testo cambia e la frase
+   * non c'è più, la scena non compare.
+   */
+  anchor?: { chapter: number; text: string };
 };
 
 /** Veicolo pronto da disegnare: tracciato e punti notevoli calcolati. */
@@ -135,8 +146,19 @@ export function buildScene(spec: SceneSpec): Scene {
   };
 }
 
-const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2];
-const BY_KEY: Record<string, SceneSpec> = Object.fromEntries(ALL.map((s) => [`quiz/images/${s.id}.gif`, s]));
+const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11];
+/** Chiave della scena: la figura del quiz, o `scena:<id>` per quelle legate a un paragrafo. */
+export const sceneKey = (s: SceneSpec) => (s.anchor ? `scena:${s.id}` : `quiz/images/${s.id}.gif`);
+const BY_KEY: Record<string, SceneSpec> = Object.fromEntries(ALL.map((s) => [sceneKey(s), s]));
+
+/** Testo confrontabile: minuscole, apostrofi e spazi uniformi. */
+const norm = (s: string) => s.toLowerCase().replace(/[’`´]/g, "'").replace(/\s+/g, " ").trim();
+
+/** Le scene legate a un paragrafo che compaiono dopo questi testi della lezione. */
+export function sceneKeysForText(chapter: number, texts: string[]): string[] {
+  const all = norm(texts.join(" "));
+  return ALL.filter((s) => s.anchor?.chapter === chapter && all.includes(norm(s.anchor.text))).map(sceneKey);
+}
 const built = new Map<string, Scene>();
 
 /** I veicoli che si muovono in un passo. */

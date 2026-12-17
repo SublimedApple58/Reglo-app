@@ -4,7 +4,7 @@
  * geometria degli incroci classifica bene le svolte (guida a destra).
  */
 
-import { allSceneSpecs, buildScene, sceneFor, stepCars, stateAt } from "@/lib/aula/scenes";
+import { allSceneSpecs, buildScene, sceneFor, sceneKeysForText, stepCars, stateAt } from "@/lib/aula/scenes";
 import { route, armCore, emptyCorner, samplePath, pointAt, type Arm } from "@/lib/aula/scene-geometry";
 
 const CROSS: Arm[] = [{ at: 0 }, { at: 90 }, { at: 180 }, { at: 270 }];
@@ -63,7 +63,8 @@ describe("scene delle figure", () => {
     // Chi si ferma a metà poi riparte: nessun veicolo resta fermo dentro l'incrocio alla fine.
     const last = new Map<string, boolean>();
     for (const step of scene.steps) for (const id of stepCars(step)) last.set(id, step.stopAt !== undefined);
-    for (const [, stopped] of last) expect(stopped).toBe(false);
+    // Il pallone (argomento 11) finisce con le auto ferme: la lezione si chiude lì («puoi fermarti»).
+    if (spec.board.kind !== "street") for (const [, stopped] of last) expect(stopped).toBe(false);
   });
 
   it("sceneFor cerca per chiave della figura", () => {
@@ -130,5 +131,29 @@ describe("nessuno scontro", () => {
 describe("posto della figura", () => {
   it("con tutti gli angoli occupati va al centro di un lato libero", () => {
     expect(emptyCorner([{ at: 70 }, { at: 135 }, { at: 225 }, { at: 315 }])).toBe("b");
+  });
+});
+
+describe("scene legate a un paragrafo (argomento 11)", () => {
+  // Frasi della lezione di Reglo sul DB dev, 17/12/2026.
+  const PALLONE =
+    "Se in centro abitato vedi un pallone rotolare sulla carreggiata, pensa che dietro può arrivare di corsa un bambino.";
+  const PRECEDENZA =
+    "Quindi anche con il diritto di precedenza hai l’obbligo di moderare la velocità quando attraversi un incrocio.";
+
+  it("compaiono dopo la frase giusta, anche con apostrofi e spazi diversi", () => {
+    expect(sceneKeysForText(11, [PALLONE])).toEqual(["scena:11-pallone"]);
+    expect(sceneKeysForText(11, ["intro", PRECEDENZA.replace(/ /g, "  ")])).toEqual(["scena:11-precedenza"]);
+    expect(sceneFor("scena:11-pallone")?.board.kind).toBe("street");
+  });
+
+  it("non compaiono se il testo è cambiato o in un altro argomento", () => {
+    expect(sceneKeysForText(11, ["Se vedi una palla, frena."])).toEqual([]);
+    expect(sceneKeysForText(14, [PALLONE, PRECEDENZA])).toEqual([]);
+  });
+
+  it("le scene delle figure restano legate alla figura", () => {
+    expect(sceneKeysForText(14, ["Avvicinandosi a un incrocio, i conducenti devono usare la massima prudenza"])).toEqual([]);
+    expect(sceneFor("quiz/images/643.gif")?.id).toBe("643");
   });
 });

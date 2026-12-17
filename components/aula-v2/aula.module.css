@@ -1977,3 +1977,23 @@
     gap: 28px;
   }
 }
+
+/* Scene dell'argomento 11 (legate a un paragrafo) */
+.sceneWalk {
+  fill: #ececec;
+}
+.sceneSeam {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.35);
+  stroke-width: 2.5;
+}
+.sceneHead {
+  fill: #f1c7a3;
+  stroke: rgba(0, 0, 0, 0.2);
+  stroke-width: 1.5;
+}
+.sceneCurb {
+  fill: none;
+  stroke: #d4d4d4;
+  stroke-width: 6;
+}

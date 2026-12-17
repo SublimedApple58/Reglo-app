@@ -3,7 +3,7 @@ import "server-only";
 import { prisma } from "@/db/prisma";
 import { getSignedAssetUrl } from "@/lib/storage/r2";
 import { blocksToSlides, sourceShortName } from "@/lib/aula/theory-slides";
-import { sceneFor } from "@/lib/aula/scenes";
+import { sceneFor, sceneKeysForText } from "@/lib/aula/scenes";
 import type { SlideBlock } from "@/lib/aula/slides";
 import { theoryChapter, theoryForAula } from "@/lib/autoscuole/quiz-theory-service";
 import type { LiveSlide, SlideAssets } from "@/components/aula-v2/SlideView";
@@ -20,15 +20,21 @@ import type { LiveSlide, SlideAssets } from "@/components/aula-v2/SlideView";
  * una slide con più figure (segnali in fila) ogni figura animata prende la sua
  * slide, dopo quella con le altre figure.
  */
-export function toLive(blocks: SlideBlock[]): LiveSlide[] {
+export function toLive(blocks: SlideBlock[], chapterNumber?: number): LiveSlide[] {
   const images = blocks.filter((b) => b.type === "image") as Extract<SlideBlock, { type: "image" }>[];
   const heading = blocks.find((b) => b.type === "heading") as Extract<SlideBlock, { type: "heading" }> | undefined;
+  // Scene legate a un paragrafo (argomento 11): dopo la slide che contiene la frase.
+  const texts = blocks.flatMap((b) => (b.type === "text" ? [b.text] : b.type === "bullets" ? b.items : []));
+  const byText: LiveSlide[] =
+    chapterNumber === undefined
+      ? []
+      : sceneKeysForText(chapterNumber, texts).map((r2Key) => ({ kind: "scene", r2Key, heading: heading?.text ?? "" }));
   const animated = images.filter((im) => sceneFor(im.r2Key));
-  if (!animated.length) return [{ kind: "blocks", blocks }];
+  if (!animated.length) return [{ kind: "blocks", blocks }, ...byText];
   const scenes: LiveSlide[] = animated.map((im) => ({ kind: "scene", r2Key: im.r2Key, heading: heading?.text ?? "" }));
   const rest = blocks.filter((b) => !(b.type === "image" && sceneFor(b.r2Key)));
   const hasOther = rest.some((b) => b.type !== "heading");
-  return hasOther ? [{ kind: "blocks", blocks: rest }, ...scenes] : scenes;
+  return [...(hasOther ? [{ kind: "blocks", blocks: rest } as LiveSlide] : []), ...scenes, ...byText];
 }
 
 export type LivePresentation = {
@@ -67,7 +73,7 @@ export async function livePresentation(
       sub: theory.topics.length === 1 ? "1 tema" : `${theory.topics.length} temi`,
     });
     if (theory.intro) {
-      for (const b of blocksToSlides(theory.intro, desc, names)) slides.push(...toLive(b));
+      for (const b of blocksToSlides(theory.intro, desc, names)) slides.push(...toLive(b, chapterNumber));
     }
   }
   theory.topics.forEach((t, i) => {
@@ -77,7 +83,7 @@ export async function livePresentation(
       title: t.title,
       kicker: whole ? `Tema ${i + 1} di ${theory.topics.length}` : desc,
     });
-    for (const b of blocksToSlides(t.blocks, t.title, names)) slides.push(...toLive(b));
+    for (const b of blocksToSlides(t.blocks, t.title, names)) slides.push(...toLive(b, chapterNumber));
     slides.push({
       kind: "end",
       topicTitle: t.title,
@@ -89,7 +95,8 @@ export async function livePresentation(
   const keys = new Set<string>();
   const qids = new Set<string>();
   for (const sl of slides) {
-    if (sl.kind === "scene") keys.add(sl.r2Key);
+    // Le scene legate a un paragrafo non hanno una figura da firmare.
+    if (sl.kind === "scene" && sl.r2Key.startsWith("quiz/")) keys.add(sl.r2Key);
     if (sl.kind !== "blocks") continue;
     for (const b of sl.blocks) {
       if (b.type === "image") keys.add(b.r2Key);

@@ -17,6 +17,7 @@ import type { LiveSnapshot } from "@/lib/aula/live-public";
 import { useAulaBase } from "./Shell";
 import a from "./aula.module.css";
 import { useStableImage } from "./useStableImage";
+import { aulaJoinLabel, aulaJoinUrl, aulaPublicOrigin } from "@/lib/aula/public-url";
 
 const POLL_MS = 1500;
 
@@ -35,7 +36,8 @@ export function AulaLiveRoom({ code }: { code: string }) {
   const [origin, setOrigin] = useState("");
   const img = useStableImage();
 
-  useEffect(() => setOrigin(window.location.origin), []);
+  // Indirizzo pubblico (app.reglo.it in produzione), mai l'host locale del docente.
+  useEffect(() => setOrigin(aulaPublicOrigin(process.env.NEXT_PUBLIC_SERVER_URL, window.location.origin)), []);
 
   const poll = useCallback(async () => {
     try {
@@ -73,7 +75,6 @@ export function AulaLiveRoom({ code }: { code: string }) {
   const n = snap?.participantCount ?? 0;
   const total = snap?.totalQuestions ?? 0;
   const modeLine = snap?.mode === "EXAM" ? "tutte insieme" : "una alla volta";
-  const host = origin.replace(/^https?:\/\//, "");
   const status = snap?.status;
   const ended = status === "ENDED";
 
@@ -145,7 +146,7 @@ export function AulaLiveRoom({ code }: { code: string }) {
                     Inquadrate il codice con la fotocamera, oppure andate su
                   </p>
                   <p className={a.joinUrl}>
-                    <b>{host}/aula-live</b> e scrivete
+                    <b>{origin ? aulaJoinLabel(origin) : "\u00a0"}</b> e scrivete
                   </p>
                   <div className={cx(a.joinCode, s.num)}>
                     {code.slice(0, 3)} {code.slice(3)}
@@ -153,7 +154,7 @@ export function AulaLiveRoom({ code }: { code: string }) {
                 </div>
                 <div className={a.qrCard}>
                   {origin ? (
-                    <QRCodeSVG value={`${origin}/aula-live/${code}`} size={300} level="M" marginSize={0} />
+                    <QRCodeSVG value={aulaJoinUrl(origin, code)} size={300} level="M" marginSize={0} />
                   ) : null}
                 </div>
               </div>
