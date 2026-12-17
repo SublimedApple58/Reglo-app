@@ -129,6 +129,7 @@ import {
 } from "@/lib/autoscuole/cases";
 import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
 import { DOSSIER_GATE_PENDING, DOSSIER_NOT_READY_MESSAGE, approveDossier } from "@/lib/autoscuole/fascicolo/gate";
+import { loadEffectiveDossierGate } from "@/lib/autoscuole/fascicolo/existing-students-server";
 import {
   licensesObtainedBeforeCurrent,
   openPath,
@@ -9736,17 +9737,20 @@ export async function updateStudentPhase(
         userId: payload.studentId,
         autoscuolaRole: "STUDENT",
       },
-      select: { studentPhase: true, quizSeatGrantedAt: true, dossierGate: true },
+      select: { studentPhase: true, quizSeatGrantedAt: true, dossierGate: true, createdAt: true },
     });
     if (!studentMember) {
       return { success: false, message: "Allievo non valido per questa company." };
     }
+    // REG-872: il cancello da leggere (per i già iscritti all'accensione del
+    // modulo conta la scelta dell'autoscuola). A modulo spento è quello scritto.
+    const effectiveGate = await loadEffectiveDossierGate(membership.companyId, studentMember);
 
     // REG-965 — chi ha il cancello chiuso riceve il via (e quindi una fase)
     // solo a fascicolo completo. Solo a modulo «Gestionale» acceso.
     if (
       payload.phase !== "AWAITING" &&
-      studentMember.dossierGate === DOSSIER_GATE_PENDING &&
+      effectiveGate === DOSSIER_GATE_PENDING &&
       (await isGestionaleEnabled(membership.companyId))
     ) {
       const { loadGoReadiness } = await import("@/lib/autoscuole/fascicolo/load-staff-fascicolo");
@@ -9883,7 +9887,7 @@ export async function updateStudentPhase(
     // Solo a modulo «Gestionale» acceso: a modulo spento resta tutto com'era.
     if (
       payload.phase !== "AWAITING" &&
-      (studentMember.studentPhase === "AWAITING" || studentMember.dossierGate === DOSSIER_GATE_PENDING) &&
+      (studentMember.studentPhase === "AWAITING" || effectiveGate === DOSSIER_GATE_PENDING) &&
       (await isGestionaleEnabled(membership.companyId))
     ) {
       await approveDossier(prisma, {

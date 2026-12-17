@@ -30,6 +30,8 @@ const jsonValueSchema: z.ZodType<JsonValue> = z.lazy(() =>
 export const backofficeCompanyLimitsSchema = z
   .object({
     gestionaleEnabled: z.boolean().optional(),
+    // REG-872: allievi già iscritti all'accensione (si cambia solo da qui).
+    gestionaleExistingStudents: z.enum(["skip", "dossier"]).optional(),
     roadEnabled: z.boolean().optional(),
     // Scritte dalle impostazioni dell'autoscuola: il backoffice le rimanda
     // invariate, ma la forma resta quella attesa da Road.

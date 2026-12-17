@@ -119,6 +119,19 @@ export type ServiceLimits = {
    */
   gestionaleEnabled?: boolean;
   /**
+   * REG-872 — quando il modulo Gestionale è stato acceso la prima volta (ISO).
+   * Chi è allievo da prima è «già iscritto». Vedi
+   * `lib/autoscuole/fascicolo/existing-students.ts`.
+   */
+  gestionaleSince?: string;
+  /**
+   * REG-872 — gli allievi già iscritti all'accensione: `skip` = non si
+   * bloccano né si disturbano, `dossier` = compilano tutti il fascicolo
+   * (bloccati finché la segreteria non dà il via). Assente = non ancora
+   * scelto, vale come `skip`. Si cambia solo dal backoffice.
+   */
+  gestionaleExistingStudents?: "skip" | "dossier";
+  /**
    * Documenti del fascicolo (REG-846): quando chiedere il certificato medico e
    * i documenti aggiuntivi per patente. Letto da `documentSettings()` in
    * `lib/autoscuole/documents`; vale solo col modulo Gestionale acceso.

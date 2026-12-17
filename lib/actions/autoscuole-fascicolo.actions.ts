@@ -11,6 +11,12 @@ import {
   awaitsApproval,
   keepsPhaseOnApproval,
 } from "@/lib/autoscuole/fascicolo/gate";
+import { AUTOSCUOLE_CACHE_SEGMENTS, invalidateAutoscuoleCache } from "@/lib/autoscuole/cache";
+import {
+  existingStudentsChoice,
+  existingStudentsPolicy,
+  withEffectiveGate,
+} from "@/lib/autoscuole/fascicolo/existing-students";
 import { loadGoReadiness } from "@/lib/autoscuole/fascicolo/load-staff-fascicolo";
 import { PUSH_ONLY, notifyAutoscuolaUser } from "@/lib/autoscuole/notify";
 import { isOwner } from "@/lib/autoscuole/roles";
@@ -136,9 +142,12 @@ export async function approveStudentsDossier(input: z.infer<typeof approveSchema
     const members = (
       await prisma.companyMember.findMany({
         where: { companyId, userId: { in: payload.studentIds }, autoscuolaRole: "STUDENT" },
-        select: { userId: true, studentPhase: true, dossierGate: true },
+        select: { userId: true, studentPhase: true, dossierGate: true, createdAt: true },
       })
-    ).filter(awaitsApproval);
+    )
+      // REG-872: per i già iscritti il cancello lo decide la scelta dell'autoscuola.
+      .map((member) => withEffectiveGate(member, existingStudentsPolicy(service?.limits as Record<string, unknown> | null)))
+      .filter(awaitsApproval);
     // REG-965: chi ha già una fase (creato dalla segreteria, in attesa dopo il
     // «Primo accesso») la tiene: si approva e basta. La fase si sceglie solo
     // per chi è ancora «In attesa».
@@ -184,6 +193,41 @@ export async function approveStudentsDossier(input: z.infer<typeof approveSchema
       else failed.push({ studentId: member.userId, message: result.message ?? "Non siamo riusciti a dare il via." });
     }
     return { success: true as const, data: { done, failed, phase: target ?? null } };
+  } catch (error) {
+    return failure(error);
+  }
+}
+
+const existingStudentsSchema = z.object({ mode: z.enum(["skip", "dossier"]) });
+
+/**
+ * REG-872 — la scelta del titolare sugli allievi già iscritti all'accensione
+ * del modulo (dialog «Come vuoi gestire gli allievi già iscritti?»). Si fa una
+ * volta: se c'è già (scelta qui o dal backoffice) non si sovrascrive e torna
+ * quella salvata. Dopo si cambia solo dal backoffice.
+ */
+export async function chooseExistingStudentsMode(input: z.infer<typeof existingStudentsSchema>) {
+  try {
+    const context = await schoolContext();
+    const { mode } = existingStudentsSchema.parse(input);
+    const companyId = context.membership.companyId;
+    const saved = await prisma.$transaction(async (tx) => {
+      const service = await tx.companyService.findFirst({
+        where: { companyId, serviceKey: "AUTOSCUOLE" },
+        select: { id: true, limits: true },
+      });
+      if (!service) throw new Error("Servizio non trovato.");
+      const limits = (service.limits ?? {}) as Record<string, unknown>;
+      const already = existingStudentsChoice(limits);
+      if (already) return already;
+      await tx.companyService.update({
+        where: { id: service.id },
+        data: { limits: { ...limits, gestionaleExistingStudents: mode } },
+      });
+      return mode;
+    });
+    await invalidateAutoscuoleCache({ companyId, segments: [AUTOSCUOLE_CACHE_SEGMENTS.SETTINGS] });
+    return { success: true as const, data: { mode: saved } };
   } catch (error) {
     return failure(error);
   }

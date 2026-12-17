@@ -229,6 +229,19 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **Elenco comuni** (`/api/geo/*`): 403 a modulo spento
 - → **Lettura documenti** (`/api/documents/read`, REG-850): 403 a modulo spento
 - ← **Tutte le Fasi del gestionale** (fascicolo, cassa, Motorizzazione): ogni route/action/job parte da `requireGestionaleAccess()` / `isGestionaleEnabled()`
+- → **Allievi già iscritti (REG-872)**: l'accensione scrive `gestionaleSince` (una volta) e gira in transazione con `applyGestionaleSwitchOn` (conversione delle pratiche); la card ha anche la scelta `gestionaleExistingStudents`
+
+### Allievi già iscritti all'accensione del Gestionale (REG-872)
+- ← **Backoffice** (`updateCompanyService`, `BackofficeGestionaleCard`): scrive `gestionaleSince` e la scelta; unico posto dove si cambia
+- ← **Web app titolare** (`AutoscuoleShell` → `ExistingStudentsDialog` → `chooseExistingStudentsMode`): la scelta, una volta sola, solo se manca
+- → **Fascicolo web** (`staff-rows.ts`, `approveStudentsDossier`) e **Student phase** (`updateStudentPhase`): leggono il cancello ricavato (`effectiveDossierGate` / `loadEffectiveDossierGate`), non `dossierGate` scritto
+- → **Primo accesso** (`applyFirstAccessGate`): salta i già iscritti
+- → **App allievo** (`GET /api/autoscuole/me/fascicolo`): `enabled:false` ai già iscritti con `skip`. Se cambia, avvisare chi segue `reglo-mobile`
+- → **Controlli allievo / fascicolo dell'app** (`loadAppDossier`, `appDossierFromRows`): `signedOnPaper` → «Contratto e privacy» e (minorenni) «Firma del genitore» fatte; **Contratto** (`studentContractState`): `onPaper`
+- → **Genitore (REG-860/861)**: per il minorenne già iscritto il link al genitore non serve più; se il genitore ha già firmato dal link vale quella firma, con la sua verifica
+- → **Profilo mobile** (`PATCH /api/mobile/profile`): nome bloccato solo per gli allievi col fascicolo attivo, cellulare salvato comunque (`phoneSaved`)
+- ⚠️ `existing-students.ts` è puro (lo importano la card del backoffice e lo shell): niente import del server lì dentro, solo `import type`
+- ⚠️ Ogni nuovo punto che legge `CompanyMember.dossierGate` per decidere se bloccare deve passare dal cancello ricavato, altrimenti i già iscritti tornano bloccati o sbloccati per sbaglio
 
 ### Motorizzazione (REG-878, solo specifiche)
 - → **Foto e firma allievo**: i limiti dell'Appendice B stanno in `lib/portal-image-specs.ts`; i WSDL in `lib/integrations/motorizzazione/specs/` non hanno ancora codice che li usa
@@ -606,7 +619,7 @@ autoscuole-reminders.ts → communications.ts →
 - → **Modulo Gestionale (REG-961)**: route con `guardGestionaleRoute`, action con `requireGestionaleAccess`; solo titolare e admin
 - → **Controlli allievo (REG-852)**: la vista (`buildStaffFascicolo`) parte da `evaluateDossier`; `ready` = niente da confermare, niente che manca, niente rimandato
 - → **Anagrafica (REG-845)**, **Documenti (REG-846/849)**, **Certificato medico (REG-851/962)**, **Foto e firma**: la finestra scrive dalle loro route, le stesse dell'app. In più `POST …/documents/uploads/file` (il file passa dal server: il bucket privato non ha il CORS aperto per il browser) e chi ha caricato (`frontUploadedById`, `photoUploadedById`, …)
-- → **Student phase** (`updateStudentPhase`): «Dai il via» e il cambio fase aprono il cancello (`approveDossier`). **A cancello chiuso e fascicolo incompleto il cambio fase è rifiutato** (`DOSSIER_NOT_READY_MESSAGE`); chi ha `dossierGate` null non è toccato; a modulo spento niente cambia
+- → **Student phase** (`updateStudentPhase`): «Dai il via» e il cambio fase aprono il cancello (`approveDossier`). **A cancello chiuso e fascicolo incompleto il cambio fase è rifiutato** (`DOSSIER_NOT_READY_MESSAGE`); chi ha `dossierGate` null non è toccato (tranne i già iscritti con la scelta `dossier`, REG-872: cancello ricavato); a modulo spento niente cambia
 - → **Pratica (REG-847)**: `AutoscuolaCase.enrolledAt` scritta all'approvazione
 - → **Primo accesso** (`api/mobile/auth/first-access/complete`): `applyFirstAccessGate` chiude il cancello a chi è creato dalla segreteria, se il fascicolo non è completo e tutto caricato da lei. Non blocca mai l'attivazione
 - → **Registrazione dall'app** (`student-register`): a modulo acceso nasce «In attesa» con `dossierGate = pending_review`
