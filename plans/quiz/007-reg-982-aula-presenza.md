@@ -62,9 +62,11 @@ semaforo. Si aggiunge:
    Domanda minima = la più bassa fra i presenti (i rossi non trattengono lo
    schermo). Se tutti hanno finito: «Hanno finito tutti».
 4. **Ha risposto alla domanda corrente**: già nei hash `a:{questionId}`.
-5. Lo snapshot pubblico guadagna `participants: [{id, name, state: "ok"|"wait"|"away", at}]`
-   (`at` = la domanda a cui è, solo «tutte insieme») e `minQuestionIndex`. Non
-   espone niente di nuovo che sia sensibile: i nomi sono già pubblici in `names`.
+5. Lo snapshot della console (poll senza `participantId`) guadagna
+   `participants: [{name, state: "ok"|"wait"|"away", at}]` (`at` = la domanda a
+   cui è, solo «tutte insieme») e `minQuestionIndex`; sul telefono sono `null`.
+   **Niente id**: il `participantId` basta per rispondere al posto di un altro,
+   quindi la chiave è il nome (univoco per sessione, già pubblico in `names`).
 
 Niente database, niente migrazioni: tutto in Redis come oggi.
 
@@ -162,7 +164,8 @@ Punti sulla nostra scala 0/1/2/3/5; ogni sotto-task al massimo 3.
 
 1. **Rosso visibile a tutta la classe**: sì.
 2. **Avviso sul telefono** «Se esci dalla pagina, lo schermo lo mostra»: sì (riga
-   grigia sotto «Entra», fase 1.2).
+   grigia sotto «Entra»). Va con la **fase 2**, non con la 1: finché la console non
+   mostra il semaforo l'avviso direbbe una cosa non vera.
 3. **Luce verde = lime del brand** dal token (`--lime`), non scritta a mano;
    arancione e rosso restano.
 4. **«A che domanda è» = la prima senza risposta**: sì.
@@ -191,13 +194,24 @@ Anteprima `/tmp/hiro-anteprime/reg-982/vista-docente.html`. Regole fissate:
 
 ## Stato
 
-- **Fatto**: fix dello scroll del telefono in prod (c8f7d452, 17/12). Ricognizione di
-  Aula live. Anteprima della vista docente (`/tmp/hiro-anteprime/reg-982/`), rifatta al secondo giro. Piano. Risposte di Tiziano alle 4 domande.
-- **In corso**: niente.
-- **Prossimo passo**: ok di Tiziano al secondo giro dell'anteprima, poi Fase 1.1 nel worktree `reglo-worktrees/reg-982` (branch
-  `feat/reg-982-aula-presenza` da `origin/staging`).
+- **Fatto**: fix dello scroll del telefono in prod (c8f7d452, 17/12). Piano e
+  anteprima della vista docente: **approvata da Tiziano** (17/12, «per il resto
+  top») con l'immagine della domanda grande e protagonista (fatto
+  nell'anteprima, che resta la fonte di verità 1:1). **Fase 1 (base in tempo
+  reale)** scritta: presenza in Redis, beacon dal telefono, snapshot con
+  `participants`/`minQuestionIndex` per la console, 12 test unitari, e2e.
+- **In corso**: Fase 1 su staging (ship, QA con l'e2e). Niente prod senza l'ok di Tiziano.
+- **Prossimo passo**: dopo l'ok di Tiziano alla fase 1 → prod (cherry-pick dei soli
+  commit REG-982 se staging ha lavoro altrui); poi Fase 2.1 (lista con semaforo
+  nella console «tutte insieme», 1:1 con l'anteprima) + avviso sul telefono.
 - **Decisioni**: niente realtime nuovo, si resta sul polling di 1,5 s con battito e
   `sendBeacon` (affidabile, nessun servizio in più). Tutto in Redis, niente
   migrazioni. Lista in ordine alfabetico stabile per non farla saltare. Nessun
-  setting nuovo.
-- **File toccati**: solo questo piano.
+  setting nuovo. Lo snapshot della console non contiene id (chiave = nome).
+  L'avviso sul telefono va con la fase 2. Il telefono non fa poll a pagina
+  nascosta (così il silenzio di 6 s è affidabile anche senza beacon).
+- **File toccati**: `lib/aula/live-state.ts`, `lib/aula/live-public.ts`,
+  `lib/aula/live-presence.ts` (nuovo), `app/api/aula/live/[code]/presence/route.ts`
+  (nuovo), `components/aula-v2/LivePhone.tsx`, `tests/unit/aula/live-presence.test.ts`,
+  `tests/e2e/reg982-aula-presenza.auth.spec.ts`, `docs/features/reglo-aula.md`,
+  questo piano.

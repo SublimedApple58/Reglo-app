@@ -50,6 +50,8 @@ Il quiz live **non ha tabelle Postgres**. Sessione, partecipanti, risposte e con
 aula:live:{joinCode}              → { status, lessonId, teacherId, questionIds[], currentQuestionId, revealed, updatedAt }
 aula:live:{joinCode}:participants → set/hash { participantId → { name, rejoinToken } }   (nome univoco per sessione)
 aula:live:{joinCode}:answers:{questionId} → hash { participantId → answer(bool) }
+aula:live:{joinCode}:seen         → hash { participantId → ultimo battito ms }   (REG-982)
+aula:live:{joinCode}:away         → hash { participantId → "1" fuori pagina }     (REG-982)
 ```
 
 - **Nome univoco per sessione**: al join un nome già preso viene rifiutato. Il **rientro** dopo disconnessione avviene via `rejoinToken` salvato sul device, non via nome.
@@ -129,7 +131,7 @@ Le **immagini** delle `QuizQuestion` (GIF ministeriali su R2) vengono mostrate q
 | `lib/aula/slides.ts` | Tipi `SlideBlock` + schema Zod del pacchetto `.rppt` (max 400 slide; `text.note` = riga piccola sotto il testo, la fonte delle regole) |
 | `lib/aula/theory-slides.ts` | conversione pura lezioni di teoria → slide (`theoryToSlides`), per «Duplica come presentazione tua» |
 | `lib/aula/package-store.ts` | Read/write del pacchetto slide su R2 e upload delle immagini |
-| `lib/aula/live-state.ts`, `live-public.ts` | Stato del quiz live su Redis (sessione, partecipanti, risposte, TTL) e snapshot pubblico |
+| `lib/aula/live-state.ts`, `live-public.ts`, `live-presence.ts` | Stato del quiz live su Redis (sessione, partecipanti, risposte, presenza, TTL), snapshot pubblico e regole del semaforo (REG-982) |
 | `lib/actions/aula.actions.ts` | `createAulaLessonFromTheory`, `deleteAulaLesson`, `uploadAulaImage`, `resolveAulaImageUrl`, quiz in classe (`createAulaTheoryLiveSession` e comandi della console) |
 | `lib/actions/aula-decks.actions.ts` | scritture delle presentazioni tue (fase 5) |
 | `lib/actions/aula-theory.actions.ts` | modifica delle lezioni di Reglo (solo titolare) |
@@ -223,6 +225,14 @@ Tolto il vecchio, che le fasi 3–5 avevano sostituito:
 «Duplica come presentazione tua» (`duplicateAulaChapter` → `createAulaLessonFromTheory`) fa una presentazione nuova dell'autoscuola con tutti i temi dell'argomento. Le slide sono una **copia**: cambiarle non tocca la lezione di teoria e le lezioni riscritte dopo non cambiano la presentazione. Si usa la versione che vede l'autoscuola (la sua copia, altrimenti l'originale Reglo).
 
 Conversione (`lib/aula/theory-slides.ts`): copertina «Argomento N · X temi»; per ogni tema una slide titolo «Tema i di N»; ogni `heading` apre una slide; testi e regole stanno insieme fino a 3 e 480 caratteri (poi la slide continua con lo stesso titolo); `rule` = testo con la fonte in `note` («art. 142 c. 1 · Codice della strada»); segnali affiancati fino a 3 per slide (senza didascalia se uguale al titolo); `quizTrap` = «Attenzione nei quiz» (2 per slide); elenco subito sotto un titolo = nella sua slide, altrimenti «In breve»; `quizRef` a sé. Argomento 11 intero ≈ 65 slide, 14 ≈ 139, 2 ≈ 203.
+
+## Chi è dove: presenza e domanda minima (REG-982, piano quiz/007)
+
+- **Battito**: ogni poll del telefono (`/state?participantId=…`) scrive `seen` (solo se il partecipante è della sessione). Il telefono non fa poll a pagina nascosta.
+- **Fuori pagina**: il telefono manda `navigator.sendBeacon` a `POST /api/aula/live/[code]/presence {participantId, away}` su `visibilitychange`/`pagehide`/`blur` (away) e `visible`/`pageshow`/`focus` (ritorno, più un poll subito). La route legge il body come testo (il beacon non manda `application/json`).
+- **Regole** in `lib/aula/live-presence.ts` (pure, `tests/unit/aula/live-presence.test.ts`): rosso = `away` o battito più vecchio di 6 s (`STALE_MS`); a quiz finito (`REVIEWING`/`ENDED`) il rosso non conta. «Tutte insieme» in svolgimento: `at` = prima domanda senza risposta, `minQuestionIndex` = la più bassa fra i presenti, arancione chi sta sulla minima. «Una alla volta»: verde chi ha risposto alla domanda aperta/svelata, arancione chi no; in sala d'attesa tutti verdi.
+- **Snapshot**: `participants: {name, state, at}[]` e `minQuestionIndex` solo per la console (poll senza `participantId`); sul telefono `null`. Il nome è la chiave (univoco per sessione): gli id dei partecipanti non escono mai, perché bastano per rispondere al posto di un altro.
+- Fase 1 è invisibile (nessuna UI): la lista col semaforo arriva con la fase 2. E2E: `tests/e2e/reg982-aula-presenza.auth.spec.ts`.
 
 ## Server Actions / API
 
