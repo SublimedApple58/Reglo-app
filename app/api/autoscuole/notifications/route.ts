@@ -4,6 +4,7 @@ import { requireServiceAccess } from "@/lib/service-access";
 import { formatError } from "@/lib/utils";
 import { isInstructor, isOwner } from "@/lib/autoscuole/roles";
 import { vehicleServesLicense } from "@/lib/autoscuole/license";
+import { studentCanSelfJoinMotoGroup } from "@/lib/autoscuole/group-moto";
 import { getExamReadyNudgeForCompany, EXAM_READY_NUDGE_KIND } from "@/lib/autoscuole/exam-ready-nudge";
 import { getWaitlistOffers } from "@/lib/actions/autoscuole-availability.actions";
 import { listSwapOffersVisibleTo } from "@/lib/autoscuole/swap-visibility";
@@ -245,6 +246,7 @@ export async function GET(request: Request) {
         // getGroupLessonInvites (groupLessonsDiscoveryEnabled, default ON).
         const glDiscoveryEnabled = glLimits?.groupLessonsDiscoveryEnabled !== false;
         const glVehiclesEnabled = glLimits?.vehiclesEnabled !== false;
+        const glMotoExactCategoryOnly = glLimits?.motoGroupExactCategoryOnly === true;
         const [glInvites, glStudentAppts] = !glDiscoveryEnabled ? [[], []] : await Promise.all([
           prisma.autoscuolaGroupLessonInvite.findMany({
             where: {
@@ -256,12 +258,15 @@ export async function GET(request: Request) {
             include: {
               groupLesson: {
                 select: {
-                  id: true, startsAt: true, endsAt: true, capacity: true, notes: true,
+                  id: true, startsAt: true, endsAt: true, capacity: true, notes: true, kind: true,
                   instructor: { select: { name: true } },
                   vehicle: { select: { name: true, licenseCategory: true, transmission: true } },
+                  fleetVehicles: {
+                    select: { vehicle: { select: { id: true, licenseCategory: true, transmission: true } } },
+                  },
                   appointments: {
                     where: { status: { in: ["scheduled", "confirmed", "proposal", "checked_in"] } },
-                    select: { studentId: true },
+                    select: { studentId: true, vehicleId: true },
                   },
                 },
               },
@@ -293,7 +298,23 @@ export async function GET(request: Request) {
           if (inv.responses.length) continue;
           if (gl.appointments.some((a) => a.studentId === userId)) continue;
           if (gl.appointments.length >= gl.capacity) continue;
-          if (glVehiclesEnabled && gl.vehicle && !vehicleServesLicense(gl.vehicle, glMember)) continue;
+          // REG-980: guida di gruppo MOTO = flotta, non un veicolo singolo →
+          // stesso controllo dell'invio push (gerarchia + categoria esatta REG-419).
+          if (gl.kind === "moto") {
+            if (
+              glVehiclesEnabled &&
+              !studentCanSelfJoinMotoGroup({
+                fleet: gl.fleetVehicles.map((f) => f.vehicle),
+                takenVehicleIds: gl.appointments
+                  .map((a) => a.vehicleId)
+                  .filter((v): v is string => Boolean(v)),
+                student: glMember,
+                exactCategoryOnly: glMotoExactCategoryOnly,
+              })
+            ) {
+              continue;
+            }
+          } else if (glVehiclesEnabled && gl.vehicle && !vehicleServesLicense(gl.vehicle, glMember)) continue;
           if (overlaps(gl.startsAt, gl.endsAt)) continue;
           if (seenGroupLessons.has(gl.id)) continue;
           seenGroupLessons.add(gl.id);

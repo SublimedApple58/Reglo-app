@@ -2,6 +2,7 @@ import {
   assignMotoForStudent,
   eligibleForMotoGroup,
   hasFreeExactMoto,
+  studentCanSelfJoinMotoGroup,
   assignMotosToStudents,
   groupMotoFollowCarRequired,
   instructorCanUseVehicle,
@@ -476,5 +477,35 @@ describe("motoChoicesForSeat", () => {
       { vehicleId: "k1", state: "taken", holderAppointmentId: "giulia" },
     ]);
     expect(res.incompatibleVehicleIds).toEqual(["z1"]);
+  });
+});
+
+describe("studentCanSelfJoinMotoGroup (REG-980, inviti e scoperta guide moto)", () => {
+  const B = { licenseCategory: "B", transmission: "manual" };
+  const A2 = { licenseCategory: "A2", transmission: "manual" };
+  const A = { licenseCategory: "A", transmission: "manual" };
+
+  it("esclude un allievo con patente B da una guida di gruppo moto", () => {
+    expect(
+      studentCanSelfJoinMotoGroup({ fleet: FLEET, takenVehicleIds: [], student: B, exactCategoryOnly: false }),
+    ).toBe(false);
+  });
+
+  it("ammette un allievo moto compatibile per gerarchia", () => {
+    expect(
+      studentCanSelfJoinMotoGroup({ fleet: FLEET, takenVehicleIds: ["m1", "m2"], student: A2, exactCategoryOnly: false }),
+    ).toBe(true);
+  });
+
+  it("con la categoria esatta (REG-419) serve una moto libera della sua categoria", () => {
+    expect(
+      studentCanSelfJoinMotoGroup({ fleet: FLEET, takenVehicleIds: ["m1", "m2"], student: A2, exactCategoryOnly: true }),
+    ).toBe(false);
+    expect(
+      studentCanSelfJoinMotoGroup({ fleet: FLEET, takenVehicleIds: ["m1"], student: A2, exactCategoryOnly: true }),
+    ).toBe(true);
+    expect(
+      studentCanSelfJoinMotoGroup({ fleet: FLEET, takenVehicleIds: [], student: A, exactCategoryOnly: true }),
+    ).toBe(true);
   });
 });

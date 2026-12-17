@@ -84,7 +84,7 @@ import {
   type AvailabilityRecord,
   type TimeRange,
 } from "@/lib/autoscuole/availability-record";
-import { assignMotoForStudent, eligibleForMotoGroup, hasFreeExactMoto, groupMotoFollowCarRequired, type FleetVehicle } from "@/lib/autoscuole/group-moto";
+import { assignMotoForStudent, eligibleForMotoGroup, hasFreeExactMoto, studentCanSelfJoinMotoGroup, groupMotoFollowCarRequired, type FleetVehicle } from "@/lib/autoscuole/group-moto";
 import { findFreeGroupFollowCar } from "@/lib/autoscuole/group-follow-assign";
 import {
   FOLLOW_CAR_CATEGORY,
@@ -5311,13 +5311,16 @@ export async function broadcastGroupLessonInvite({
       // Moto group: any fleet moto must serve the license (hierarchy-only).
       // Before 2026-07-06 moto groups had NO license filter here (container
       // vehicle is null) — every opted-in student got the push.
-      if (vehiclesEnabled && !eligibleForMotoGroup({ fleet: broadcastFleet, student })) return false;
-      // REG-419 exact-category self-booking: skip students with no free moto of
-      // their own category (they couldn't accept the invite anyway).
+      // REG-419 exact-category self-booking: also skip students with no free
+      // moto of their own category (they couldn't accept the invite anyway).
       if (
         vehiclesEnabled &&
-        motoGroupExactCategoryOnly &&
-        !hasFreeExactMoto({ fleet: broadcastFleet, takenVehicleIds: takenMotoIds, student })
+        !studentCanSelfJoinMotoGroup({
+          fleet: broadcastFleet,
+          takenVehicleIds: takenMotoIds,
+          student,
+          exactCategoryOnly: motoGroupExactCategoryOnly,
+        })
       ) {
         return false;
       }
@@ -6022,7 +6025,7 @@ export async function getGroupLessonInvites(
           // deve vederlo mentre sceglie a quale guida di gruppo moto iscriversi.
           motoLessonType: true,
           notes: true,
-          instructor: { select: { name: true } },
+          instructor: { select: { id: true, name: true } },
           vehicle: { select: { name: true, licenseCategory: true, transmission: true } },
           fleetVehicles: {
             select: { vehicle: { select: { id: true, licenseCategory: true, transmission: true } } },
@@ -6085,18 +6088,20 @@ export async function getGroupLessonInvites(
           // Moto group: any fleet moto must serve the license (hierarchy-only).
           // Before 2026-07-06 moto groups were listed to EVERY opted-in student
           // (container vehicle is null → the standard check passed everyone).
-          if (vehiclesEnabled && !eligibleForMotoGroup({ fleet, student: member })) {
-            return false;
-          }
           // Exact-category-only self-booking (REG-419): also require a FREE moto
           // of the student's own category (taking current riders into account).
-          if (vehiclesEnabled && motoGroupExactCategoryOnly) {
-            const taken = gl.appointments
-              .map((a) => a.vehicleId)
-              .filter((v): v is string => Boolean(v));
-            if (!hasFreeExactMoto({ fleet, takenVehicleIds: taken, student: member })) {
-              return false;
-            }
+          if (
+            vehiclesEnabled &&
+            !studentCanSelfJoinMotoGroup({
+              fleet,
+              takenVehicleIds: gl.appointments
+                .map((a) => a.vehicleId)
+                .filter((v): v is string => Boolean(v)),
+              student: member,
+              exactCategoryOnly: motoGroupExactCategoryOnly,
+            })
+          ) {
+            return false;
           }
         } else if (vehiclesEnabled && gl.vehicle && !vehicleServesLicense(gl.vehicle, member)) {
           return false;
@@ -6136,6 +6141,8 @@ export async function getGroupLessonInvites(
           // returned item is always otherwise joinable.
           bookable: !bookingBlocked,
           instructorName: gl.instructor?.name ?? null,
+          // REG-980 — additivo: l'app può aprire il profilo/filtrare per istruttore.
+          instructorId: gl.instructor?.id ?? null,
           // For a moto group the moto is assigned only at acceptance, so the
           // discovery list has no specific vehicle to show — surface `kind` so
           // the mobile invite card can say "ti verrà assegnata una moto".
