@@ -123,3 +123,71 @@ test("quiz in classe, tutte insieme: approfondimento a fine quiz", async ({ page
   await page.getByRole("button", { name: "Torna ad Aula" }).click();
   await page.waitForURL((u) => /\/aula\/?$/.test(u.pathname), { timeout: 30_000 });
 });
+
+test("quiz in classe, tutte insieme: «Rivedi le domande» accanto all'approfondimento, su console e telefono", async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  test.setTimeout(240_000);
+
+  await page.goto("/it/aula/argomenti/14");
+  await page.getByRole("button", { name: "Quiz in classe" }).first().click();
+  await page.getByRole("tab", { name: "Tutte insieme" }).click();
+  await page.getByRole("button", { name: "Prepara il quiz" }).click();
+  await page.waitForURL(/\/aula\/live\/[A-Z0-9]+$/, { timeout: 60_000 });
+  const code = page.url().split("/live/")[1];
+  const api = () => page.request.get(`${baseURL}/api/aula/live/${code}/state`);
+
+  // Il telefono di un ragazzo, vero: entra dal link pubblico.
+  const phoneCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const phone = await phoneCtx.newPage();
+  try {
+    await phone.goto(`${baseURL}/aula-live/${code}`);
+    await phone.getByPlaceholder("Il tuo nome").fill("Carla E2E");
+    await phone.getByRole("button", { name: "Entra" }).click();
+
+    await page.getByRole("button", { name: /Inizia con 1/ }).click({ timeout: 30_000 });
+    await expect(phone.getByRole("button", { name: "Vero" }).first()).toBeVisible({ timeout: 30_000 });
+    await phone.getByRole("button", { name: "Vero" }).first().click();
+
+    await page.getByRole("button", { name: "Termina il quiz" }).click();
+    await expect(page.getByRole("heading", { name: /^Media \d+ di \d+$/ })).toBeVisible({ timeout: 30_000 });
+
+    // Le due strade stanno insieme: elenco e «Rivedi le domande»; la pagina non scorre.
+    const start = page.getByTestId("review-start");
+    await expect(start).toBeVisible();
+    await expect(page.getByTestId("review-list").getByRole("button").first()).toBeVisible();
+    await noScrollAt(page);
+
+    await start.click();
+    // Console: scena «una alla volta» sulla prima domanda, già corretta.
+    const q = page.getByTestId("live-question");
+    await expect(q).toBeVisible({ timeout: 30_000 });
+    const s1 = (await (await api()).json()).data;
+    expect(s1.status).toBe("REVIEWING");
+    expect(s1.currentIndex).toBe(0);
+    const total = s1.totalQuestions as number;
+    await expect(q.locator("[data-right]").first()).toBeVisible();
+    await noScrollAt(page);
+
+    // Telefono: la correzione con le domande.
+    await expect(phone.getByText("Le tue risposte giuste. Qui sotto la correzione.")).toBeVisible({ timeout: 15_000 });
+    await expect(phone.getByText(s1.question.text).first()).toBeVisible();
+
+    // Avanti fino in fondo: si torna alla fine con l'approfondimento.
+    for (let i = 1; i < total; i++) {
+      await page.getByRole("button", { name: "Prossima domanda" }).click();
+      await expect
+        .poll(async () => (await (await api()).json()).data.currentIndex, { timeout: 15_000 })
+        .toBe(i);
+    }
+    await page.getByRole("button", { name: "Com'è andata" }).click();
+    await expect(page.getByRole("heading", { name: /^Media \d+ di \d+$/ })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByTestId("review-start")).toBeVisible();
+    expect((await (await api()).json()).data.status).toBe("ENDED");
+  } finally {
+    await phoneCtx.close();
+    await page.getByRole("button", { name: /Torna ad Aula|Termina il quiz/ }).click().catch(() => {});
+  }
+});

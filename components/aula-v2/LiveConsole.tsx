@@ -11,6 +11,7 @@ import {
   openNextAulaQuestion,
   revealAulaQuestion,
   startAulaExam,
+  startAulaExamReview,
 } from "@/lib/actions/aula.actions";
 import type { LiveSnapshot } from "@/lib/aula/live-public";
 import { useAulaBase } from "./Shell";
@@ -226,7 +227,15 @@ export function AulaLiveRoom({ code }: { code: string }) {
           />
         ) : null}
 
-        {reviewEnd && snap ? <LiveReview snap={snap} code={code} img={img} onBack={() => router.push(BASE)} /> : null}
+        {reviewEnd && snap ? <LiveReview
+            snap={snap}
+            code={code}
+            img={img}
+            onBack={() => router.push(BASE)}
+            onReview={() => void run(() => startAulaExamReview(code))}
+            busy={busy}
+            error={error}
+          /> : null}
 
         {snap && ended && snap.summary && !reviewEnd ? (
           <>

@@ -2972,8 +2972,29 @@
   -webkit-mask-image: none;
   mask-image: none;
 }
+.rvHead {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.rvHeadText {
+  min-width: 0;
+}
+.rvReview {
+  flex: none;
+  height: 48px;
+}
+.rvError {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--danger);
+}
 .rvTitle {
-  margin: 16px 0 0;
+  margin: 0;
   font-weight: 600;
   font-size: 40px;
   line-height: 48px;

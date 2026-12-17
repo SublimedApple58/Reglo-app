@@ -71,11 +71,18 @@ export function LiveReview({
   code,
   img,
   onBack,
+  onReview,
+  busy,
+  error,
 }: {
   snap: LiveSnapshot;
   code: string;
   img: (q: { id: string; imageUrl: string | null }) => string | null;
   onBack: () => void;
+  /** Correzione in sequenza: una domanda alla volta su console e telefoni. */
+  onReview: () => void;
+  busy: boolean;
+  error: string | null;
 }) {
   const summary = snap.summary!;
   const rows = summary.review ?? [];
@@ -231,10 +238,24 @@ export function LiveReview({
       <ConsoleTop code={code} label="Torna ad Aula" onEnd={onBack} />
       <div className={a.rvStage}>
         <main className={a.rvEnd} ref={listRef} data-scroll-ok onScroll={(e) => markEnd(e.currentTarget)}>
-          <h1 className={cx(a.rvTitle, s.num)}>
-            Media {summary.average ?? 0} di {summary.total}
-          </h1>
-          <p className={a.rvSub}>{rows.length ? "Le domande, dalla più sbagliata" : "Nessuno ha risposto."}</p>
+          <div className={a.rvHead}>
+            <div className={a.rvHeadText}>
+              <h1 className={cx(a.rvTitle, s.num)}>
+                Media {summary.average ?? 0} di {summary.total}
+              </h1>
+              <p className={a.rvSub}>{rows.length ? "Le domande, dalla più sbagliata" : "Nessuno ha risposto."}</p>
+            </div>
+            {n && rows.length ? (
+              <Button className={a.rvReview} busy={busy} onClick={onReview} testId="review-start">
+                Rivedi le domande
+              </Button>
+            ) : null}
+          </div>
+          {error ? (
+            <p className={a.rvError} role="alert">
+              {error}
+            </p>
+          ) : null}
           <div className={a.rvList} data-testid="review-list">
             {rows.map((r, i) => (
               <button key={r.id} type="button" className={a.rvRow} onClick={(e) => open(i, e.currentTarget)}>
