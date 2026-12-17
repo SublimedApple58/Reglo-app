@@ -200,7 +200,11 @@ Anteprima `/tmp/hiro-anteprime/reg-982/vista-docente.html`. Regole fissate:
   nell'anteprima, che resta la fonte di verità 1:1). **Fase 1 (base in tempo
   reale)** scritta: presenza in Redis, beacon dal telefono, snapshot con
   `participants`/`minQuestionIndex` per la console, 12 test unitari, e2e.
-- **In corso**: Fase 1 su staging (ship, QA con l'e2e). Niente prod senza l'ok di Tiziano.
+- **Fase 1 su STAGING** (17/12, commit 7f99fe29, push ff su `staging`, deploy
+  reglo-6yuffeuhr READY, niente migrazioni). QA con Playwright su staging.reglo.it:
+  `reg982-aula-presenza` ✓, regressioni `reg978-aula-chiudi-quiz` ✓ e
+  `aula-live-scroll` ✓. Snapshot reale con tre telefoni (una fuori pagina) corretto.
+- **In corso**: niente. Aspetto l'ok di Tiziano per la prod della fase 1.
 - **Prossimo passo**: dopo l'ok di Tiziano alla fase 1 → prod (cherry-pick dei soli
   commit REG-982 se staging ha lavoro altrui); poi Fase 2.1 (lista con semaforo
   nella console «tutte insieme», 1:1 con l'anteprima) + avviso sul telefono.
