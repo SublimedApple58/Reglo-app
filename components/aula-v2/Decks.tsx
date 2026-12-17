@@ -18,26 +18,21 @@ import a from "./aula.module.css";
 export type DeckRow = { id: string; title: string; chapter: string | null; updated: string };
 export type DeckChapter = { chapterNumber: number; description: string };
 
-/** Le tue presentazioni: elenco. `preview` = anteprima, nessuna scrittura. */
+/** Le tue presentazioni: elenco. */
 export function AulaDecks({
   school,
   decks,
-  vista,
-  preview,
 }: {
   school: string;
   decks: DeckRow[];
-  vista?: string;
-  preview?: boolean;
 }) {
   const BASE = useAulaBase();
   const router = useRouter();
-  const [del, setDel] = useState<DeckRow | null>(vista === "elimina" ? (decks[0] ?? null) : null);
+  const [del, setDel] = useState<DeckRow | null>(null);
   const [busy, setBusy] = useState<"new" | "del" | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const create = async () => {
-    if (preview) return;
     setBusy("new");
     setError(null);
     const res = await createAulaDeck();
@@ -50,7 +45,6 @@ export function AulaDecks({
   };
   const remove = async () => {
     if (!del) return;
-    if (preview) return setDel(null);
     setBusy("del");
     const res = await deleteAulaLesson(del.id);
     setBusy(null);
@@ -149,8 +143,6 @@ export function AulaDeckEditor({
   chapters,
   slides: initial,
   assets: initialAssets,
-  vista,
-  preview,
 }: {
   id: string;
   name: string;
@@ -158,8 +150,6 @@ export function AulaDeckEditor({
   chapters: DeckChapter[];
   slides: SlideBlock[][];
   assets: SlideAssets;
-  vista?: string;
-  preview?: boolean;
 }) {
   const BASE = useAulaBase();
   const router = useRouter();
@@ -169,8 +159,8 @@ export function AulaDeckEditor({
   const [sel, setSel] = useState<number | null>(null);
   const [title, setTitle] = useState(name);
   const [chapter, setChapter] = useState(initialChapter);
-  const [dirty, setDirty] = useState(vista === "cambiata");
-  const [pickChapter, setPickChapter] = useState(vista === "argomento");
+  const [dirty, setDirty] = useState(false);
+  const [pickChapter, setPickChapter] = useState(false);
   const [busy, setBusy] = useState<"save" | "present" | "photo" | "delete" | "quiz" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [leaving, setLeaving] = useState(false);
@@ -208,10 +198,6 @@ export function AulaDeckEditor({
   };
 
   const save = async (): Promise<boolean> => {
-    if (preview) {
-      setDirty(false);
-      return true;
-    }
     setError(null);
     const res = await saveAulaDeck({ id, title: title.trim(), chapterNumber: chapter?.chapterNumber ?? null, slides });
     if (!res.success) {
@@ -512,13 +498,11 @@ export function AulaDeckEditor({
             busy={busy === "delete"}
             onClick={() =>
               void run("delete", async () => {
-                if (!preview) {
-                  const res = await deleteAulaLesson(id);
-                  if (!res.success) {
-                    setAskDelete(false);
-                    setError(aulaErrorMessage(res.message, "Non è stato possibile eliminarla. Riprova."));
-                    return;
-                  }
+                const res = await deleteAulaLesson(id);
+                if (!res.success) {
+                  setAskDelete(false);
+                  setError(aulaErrorMessage(res.message, "Non è stato possibile eliminarla. Riprova."));
+                  return;
                 }
                 router.push(`${BASE}/presentazioni`);
               })

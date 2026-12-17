@@ -70,13 +70,11 @@ export const IconMore = () => (
 export function MoreMenu({
   items,
   right,
-  initiallyOpen,
 }: {
   items: { label: string; sub?: string; onClick: () => void }[];
   right?: boolean;
-  initiallyOpen?: boolean;
 }) {
-  const [open, setOpen] = useState(Boolean(initiallyOpen));
+  const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;

@@ -22,7 +22,6 @@ export function AulaPresent({
   pres,
   initialSlide,
   backHref,
-  vista,
   tema = null,
   initialStep = 0,
   remember = true,
@@ -31,7 +30,6 @@ export function AulaPresent({
   initialSlide: number;
   initialStep?: number;
   backHref: string;
-  vista?: string;
   /** Tema presentato da solo (per «Riprendi»); null = tutto l'argomento. */
   tema?: string | null;
   /** «Riprendi» vale per le lezioni di Reglo; le presentazioni tue non lo salvano. */
@@ -45,23 +43,21 @@ export function AulaPresent({
   /** Passi fatti nell'animazione della slide corrente. */
   const [step, setStep] = useState(() => Math.min(initialStep, (() => { const sl = pres.slides[Math.min(Math.max(initialSlide, 0), pres.slides.length - 1)]; return sl?.kind === "scene" ? (sceneFor(sl.r2Key)?.steps.length ?? 0) : 0; })()));
   const outTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [revealed, setRevealed] = useState<Set<number>>(() => new Set(vista === "soluzione" ? [initialSlide] : []));
+  const [revealed, setRevealed] = useState<Set<number>>(() => new Set());
   const [awake, setAwake] = useState(true);
-  const [index, setIndex] = useState(vista === "indice");
+  const [index, setIndex] = useState(false);
   const [quizFor, setQuizFor] = useState<{ topicTitle: string | null; topicSlug: string | null } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const keepAwake = vista === "comandi" || vista === "indice";
 
   const wake = useCallback(() => {
     setAwake(true);
     if (timer.current) clearTimeout(timer.current);
-    if (!keepAwake) timer.current = setTimeout(() => setAwake(false), 2000);
-  }, [keepAwake]);
+    timer.current = setTimeout(() => setAwake(false), 2000);
+  }, []);
 
   useEffect(() => {
-    if (vista === "pulita") setAwake(false);
-    else wake();
-  }, [wake, vista]);
+    wake();
+  }, [wake]);
 
   const stepsHere = (n: number) => {
     const sl = pres.slides[n];
@@ -109,9 +105,8 @@ export function AulaPresent({
   }, [go, exit, index, quizFor]);
 
   // «Riprendi»: a ogni cambio di slide la posizione resta su questo PC.
-  // Le viste delle anteprime (vista=…) non salvano niente.
   useEffect(() => {
-    if (vista || !remember) return;
+    if (!remember) return;
     saveResume({
       chapterNumber: pres.chapterNumber,
       chapterTitle: pres.chapterTitle,
@@ -120,7 +115,7 @@ export function AulaPresent({
       slide: i + 1,
       total,
     });
-  }, [i, total, tema, vista, pres, remember]);
+  }, [i, total, tema, pres, remember]);
 
   const section = [...pres.sections].reverse().find((x) => i >= x.start) ?? null;
   const slide = pres.slides[i];

@@ -58,18 +58,6 @@ function wordDiff(a0: string, b0: string): Piece[] {
   return out;
 }
 
-/** Solo anteprime (fase 2): la «tua versione» = originale con due ritocchi. */
-export function simulatedMine(blocks: TheoryBlock[]): TheoryBlock[] {
-  let done = 0;
-  return blocks.map((b) => {
-    if (done >= 2 || b.type !== "text") return b;
-    done += 1;
-    return done === 1
-      ? { ...b, text: b.text.replace(/\.$/, "") + ": lo vediamo insieme sulle foto del nostro incrocio." }
-      : { ...b, text: b.text.replace(/non /, "mai ") };
-  });
-}
-
 // ── Pagina del tema ──────────────────────────────────────────────────────────
 
 /** Stato della lezione: copia dell'autoscuola o originale di Reglo. */
@@ -95,17 +83,12 @@ export function AulaTopic({
   lesson,
   actions,
   isOwner,
-  vista,
-  initialDraft,
 }: {
   school: string;
   data: TheoryTopicResponse;
   lesson: TopicLesson;
   actions: TopicActions;
   isOwner: boolean;
-  /** Solo anteprime: stato iniziale dell'interfaccia. */
-  vista?: string;
-  initialDraft?: TheoryBlock[];
 }) {
   const BASE = useAulaBase();
   const router = useRouter();
@@ -113,20 +96,16 @@ export function AulaTopic({
   const mine = lesson.mine;
   const baseChanged = lesson.baseChanged;
 
-  const [editing, setEditing] = useState(
-    isOwner && (vista === "modifica" || vista === "modifica-cambiata" || vista === "esci"),
-  );
-  const [draft, setDraft] = useState<TheoryBlock[]>(() => initialDraft ?? t.blocks);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState<TheoryBlock[]>(() => t.blocks);
   const [busy, setBusy] = useState<"save" | "restore" | "keep" | "use" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [, startTransition] = useTransition();
   const [quiz, setQuiz] = useState(false);
-  const [compare, setCompare] = useState(vista === "confronta");
-  const [restore, setRestore] = useState(vista === "ripristina");
-  const [leave, setLeave] = useState(vista === "esci");
-  const [sources, setSources] = useState<{ sourceId: string; quote: string } | null | "all">(
-    vista === "fonti" ? "all" : null,
-  );
+  const [compare, setCompare] = useState(false);
+  const [restore, setRestore] = useState(false);
+  const [leave, setLeave] = useState(false);
+  const [sources, setSources] = useState<{ sourceId: string; quote: string } | null | "all">(null);
 
   const shown = t.blocks;
   const page = { ...t, blocks: shown };

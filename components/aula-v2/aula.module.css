@@ -1,5 +1,5 @@
 /*
- * Reglo Aula v2 (REG-978, piano plans/quiz/006-aula-v2.md) — ANTEPRIMA.
+ * Reglo Aula v2 (REG-978, piano plans/quiz/006-aula-v2.md).
  * Stessi token e stesso kit della sala quiz (components/sala-quiz/sala.module.css):
  * qui solo ciò che la sala non ha (palco delle slide, modifica sul posto,
  * confronto, quiz in classe, editor delle presentazioni).
@@ -66,19 +66,6 @@
   font-size: 14px;
   color: var(--ink2);
   margin-top: 2px;
-}
-
-/* ── Home ────────────────────────────────────────────────────────────────── */
-
-.resumeThumb {
-  width: 240px;
-  flex: none;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-.rowsSoon {
-  color: var(--ink3);
 }
 
 /* ── Tema: avviso «Reglo ha aggiornato» e modifica sul posto ─────────────── */
@@ -795,11 +782,6 @@
 .slideCenter h1 {
   font-size: 5.6cqw;
   max-width: 76cqw;
-}
-.slideKicker {
-  font-size: 2cqw;
-  color: var(--ink2);
-  margin: 0 0 2.4cqh;
 }
 .slideSub {
   font-size: 2.2cqw;
@@ -1572,14 +1554,11 @@
   margin-right: 8px;
 }
 
-/* ── Schermate di oggi annotate (solo anteprima) ─────────────────────────── */
+/* ── Telefono (≤ 860 px) ─────────────────────────────────────────────────── */
 
 @media (max-width: 860px) {
   .actions > * {
     flex: 1 1 auto;
-  }
-  .resumeThumb {
-    width: 100%;
   }
   .notice {
     flex-direction: column;
@@ -1670,10 +1649,6 @@
 .edT {
   font-size: 2.35cqw;
   line-height: 1.38;
-}
-.deckMeta {
-  font-size: 15px;
-  color: var(--ink2);
 }
 
 /* Togli un testo (c'era nelle Impostazioni: resta). */

@@ -77,7 +77,8 @@ Regole UI del brief per tutto ciò che si apre da Aula, ricorsivamente (skeleton
 | 3 | Catalogo, tema e modifica | Rotte e servizio (riuso del servizio teoria), modifica sulla pagina, confronto con differenze, ripristino, «Modificata da», permessi decisi. Test della modifica. |
 | 4 | Presentazione animata, animazioni didattiche e quiz in classe | Presentazione generata dalla lezione con gli ingressi nello stile del deck (aggiunta 5); animazioni degli incroci legate alle figure del quiz per tutto l'argomento 14, più quelle scelte per gli argomenti 11 e 2 (aggiunta 6), ognuna verificata sul testo della lezione; «Riprendi»; quiz dal tema o dall'argomento; console e pagina dell'allievo ridisegnate. |
 | 5 | Le tue presentazioni | Editor ridisegnato, rinomina, argomento, «Duplica come presentazione tua». |
-| 6 | Pulizia e rilascio su staging | Via la pane Impostazioni › Lezioni di teoria, il dialog «Dalla teoria» e (se deciso) i modelli Reglo; doc (`reglo-aula.md`, `quiz-theory-lessons.md`, INDEX, impact-map, design-system se nasce il modulo token condiviso); QA Playwright; staging solo dopo l'ok. |
+| 6 | Pulizia | Via la pane Impostazioni › Lezioni di teoria, il dialog «Dalla teoria» e i modelli Reglo; doc (`reglo-aula.md`, `quiz-theory.md`, INDEX, impact-map); QA Playwright. |
+| 7 | Rilascio su staging | Solo dopo l'ok: controllo di `NEXT_PUBLIC_SERVER_URL` in `.env.staging`, merge di `origin/staging` nel ramo, ship, QA su staging.reglo.it. |
 
 ## Decisioni di Tiziano (17/12/2026)
 
@@ -240,7 +241,28 @@ Punti:
     - giro vero con Playwright sul dev (titolare, 1440 e 390): crea, rinomina, argomento, testo, foto (rotatoria di Porta Pia da Wikimedia Commons), domanda, salva, ricarica (tutto resta), esci senza salvare, quiz in classe, presenta (3 slide), duplica l'argomento 2 (203 slide), elimina. Nessun errore in pagina.
   - Le presentazioni create nel giro sono state eliminate tutte: sul dev resta solo la «Nuova lezione» di luglio.
   - Catture in `/tmp/hiro-anteprime/reg-978/aula-v2/fase5/`: `tavola-desktop.jpg`, `tavola-390.jpg`, `arg11/tavola-11-*.jpg`, `presentazioni/*.jpg`.
-- **Prossimo passo**: fase 6 (pulizia e staging), dopo l'ok di Tiziano alle tavole della fase 5.
+- **Tavole delle fasi 4 e 5 approvate** da Tiziano (17/12, via Hiro). Il bug Vero/Falso in produzione lo sistema Hiro con un hotfix a parte su `main` (non da questo ramo): al merge di staging/main aspettarsi un conflitto banale in `lib/aula/live-state.ts`.
+- **Fase 6 fatta** (17/12/2026). Tolti con `git rm` (ok di Hiro: tracciati, si recuperano da `dde46f37`):
+  - `components/pages/Aula/{AulaLessonEditor,AulaLessonsPage,AulaLiveConsole,AulaSlideShow,AulaStudentPlayer,AulaTheoryDialog}.tsx` (resta `aula-errors.ts`, usato da Aula v2);
+  - `app/[locale]/aula/[lessonId]` e `app/[locale]/aula/anteprima/**`;
+  - `components/aula-v2/{Live,PreviewTopic}.tsx`, `lib/aula/v2-preview.ts`;
+  - `components/pages/Autoscuole/TheoryLessonsPane.tsx`, `lib/actions/quiz-theory-settings.actions.ts`, e la voce «Lezioni di teoria» in `AutoscuoleResourcesPage.tsx` (un vecchio `?pane=theory` apre «Informazioni aziendali»).
+
+  Tolto anche il codice morto:
+  - azioni in `aula.actions.ts`: `listAulaLessons`, `getAulaLesson`, `forkAulaLessonTemplate`, `createAulaLesson`, `listAulaTheoryChapters`, `saveAulaPackage`, `createAulaLiveSession`, `openAulaQuestion`, `nextAulaQuestion`, `listAulaChapters`, `listAulaChapterQuestions` e `resolveAulaQuizRefs`;
+  - funzioni di libreria: `theoryChaptersForAula`, `copyPackage` e `templatePackageKey`;
+  - le prop che servivano solo alle anteprime: `vista`, `preview`, `resume`, `quizOpen`, `initialDraft`, `initiallyOpen` e `simulatedMine`;
+  - 4 classi CSS senza uso.
+
+  Doc aggiornate: `docs/features/reglo-aula.md` (file, azioni, sezione fase 6, via modelli e AulaSlideShow), `quiz-theory.md` (la riscrittura si fa solo da Aula), `INDEX.md`, `impact-map.md`.
+
+  Verifiche:
+  - typecheck e lint puliti;
+  - test unitari: 2138 su 2139 verdi; l'unico rosso è `tests/unit/images/portal-variant.test.ts`, che va in timeout dopo 5 s con il Mac carico, da solo passa 3 volte su 3 e non c'entra con Aula;
+  - giro Playwright a 1440 e 390: tutte le rotte vere danno 200 (home, argomento, tema con «Modifica la lezione», presenta, presentazioni, editor, presenta della presentazione); `/aula/anteprima`, `/aula/anteprima/presentazioni` e `/aula/<uuid>` danno 404; nelle Impostazioni non c'è più «Lezioni di teoria»; il quiz in classe con un telefono fa entrata, risposta e rivelazione; nessun errore in pagina.
+
+  Catture in `/tmp/hiro-anteprime/reg-978/aula-v2/fase6/` (`tavola-desktop.jpg`, `tavola-390.jpg`). Script nello scratchpad della sessione (`fase6.mjs`).
+- **Prossimo passo**: fase 7, solo dopo l'ok. Prima controllo quale delle due righe `NEXT_PUBLIC_SERVER_URL` vale in `.env.staging`. Poi `git fetch && git merge origin/staging` nel ramo (con l'eventuale conflitto del hotfix in `live-state.ts`). Infine push ff `HEAD:staging` (da worktree `ship:staging` non va) e QA su staging.reglo.it. Nessuna migrazione.
 - **Da segnalare a Tiziano**:
   - in fase 5 ho cancellato con `rm` 5 catture di prova mie, appena fatte (regola violata, solo file miei di quel giro, rifatti subito);
   - bug in produzione nel quiz dal vivo di Aula di oggi: ogni «Vero» viene contato come «Falso» (corretto qui, va con il rilascio);

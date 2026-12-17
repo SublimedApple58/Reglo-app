@@ -26,18 +26,16 @@ export function AulaChapter({
   chapterNumber,
   title,
   topics,
-  vista,
 }: {
   school: string;
   chapterNumber: number;
   title: string;
   topics: ChapterTopic[];
-  vista?: string;
 }) {
   const BASE = useAulaBase();
   const router = useRouter();
-  const [quiz, setQuiz] = useState(vista === "quiz");
-  const [dup, setDup] = useState(vista === "duplica");
+  const [quiz, setQuiz] = useState(false);
+  const [dup, setDup] = useState(false);
   const [busy, setBusy] = useState(false);
   const [dupError, setDupError] = useState<string | null>(null);
   const icon = quizChapterIconSrc(chapterNumber);
@@ -71,7 +69,6 @@ export function AulaChapter({
           </Button>
           {!empty ? (
             <MoreMenu
-              initiallyOpen={vista === "menu"}
               items={[
                 {
                   label: "Duplica come presentazione tua",
@@ -158,11 +155,6 @@ export function AulaChapter({
             onClick={async () => {
               setBusy(true);
               setDupError(null);
-              // Nelle anteprime si va all'editor simulato, senza creare niente.
-              if (BASE.includes("/anteprima")) {
-                router.push(`${BASE}/presentazioni/editor?nome=${encodeURIComponent(title)}`);
-                return;
-              }
               const res = await duplicateAulaChapter({ chapterNumber });
               if (!res.success) {
                 setBusy(false);

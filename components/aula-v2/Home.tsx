@@ -21,29 +21,23 @@ export function AulaHome({
   school,
   chapters,
   decks,
-  resume,
-  quizOpen,
 }: {
   school: string;
   chapters: HomeChapter[];
   decks: number;
-  /** Solo per le anteprime: «Riprendi» simulato. Se manca, si legge da questo PC (localStorage). */
-  resume?: AulaResume | null;
-  quizOpen?: boolean;
 }) {
   const BASE = useAulaBase();
   const router = useRouter();
-  const [quiz, setQuiz] = useState(Boolean(quizOpen));
+  const [quiz, setQuiz] = useState(false);
   const first = chapters.find((c) => c.topicCount > 0) ?? null;
   // «Riprendi» sta sul PC: si legge dopo il montaggio. Fino ad allora la card
   // tiene il suo spazio vuoto, poi il contenuto entra in dissolvenza.
-  const [saved, setSaved] = useState<AulaResume | null>(resume ?? null);
-  const [ready, setReady] = useState(resume !== undefined);
+  const [saved, setSaved] = useState<AulaResume | null>(null);
+  const [ready, setReady] = useState(false);
   useEffect(() => {
-    if (resume !== undefined) return;
     setSaved(readResume());
     setReady(true);
-  }, [resume]);
+  }, []);
   const r = saved;
 
   return (

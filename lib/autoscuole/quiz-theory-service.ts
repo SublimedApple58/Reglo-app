@@ -440,40 +440,6 @@ const RESOLVE_SELECT = (companyId: string) =>
     },
   }) satisfies Prisma.QuizTheoryTopicSelect;
 
-/** Argomenti con lezioni che l'autoscuola vede, con i loro temi (per il dialog di Aula). */
-export async function theoryChaptersForAula(companyId: string) {
-  const topics = await prisma.quizTheoryTopic.findMany({
-    where: { kind: "TOPIC", ...visibleTopicWhere(companyId) },
-    orderBy: [{ chapter: { chapterNumber: "asc" } }, { order: "asc" }],
-    select: {
-      id: true,
-      title: true,
-      chapter: { select: { id: true, chapterNumber: true, description: true } },
-      companyCopies: { where: { companyId }, select: { id: true } },
-    },
-  });
-  const chapters = new Map<
-    number,
-    {
-      chapterId: string;
-      chapterNumber: number;
-      description: string;
-      topics: Array<{ id: string; title: string; customized: boolean }>;
-    }
-  >();
-  for (const t of topics) {
-    const entry = chapters.get(t.chapter.chapterNumber) ?? {
-      chapterId: t.chapter.id,
-      chapterNumber: t.chapter.chapterNumber,
-      description: t.chapter.description,
-      topics: [],
-    };
-    entry.topics.push({ id: t.id, title: t.title, customized: t.companyCopies.length > 0 });
-    chapters.set(t.chapter.chapterNumber, entry);
-  }
-  return Array.from(chapters.values());
-}
-
 /**
  * Contenuto per la presentazione: i temi scelti (nell'ordine di studio) nella
  * versione che l'autoscuola vede, l'introduzione dell'argomento se c'è e i
