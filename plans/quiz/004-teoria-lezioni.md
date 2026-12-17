@@ -203,7 +203,25 @@ Totale sviluppo **29 punti** (nessun sotto-task sopra 3). Mobile: piano a parte 
 
 ## Stato
 
-- **REG-979 (17/12/2026, in prod)**: 145 domande ritirate dal listato (`retiredAt`). Branch allineato con origin/staging (migrazione reg979 a 20261217000000, la nostra reg978 resta a 20261217010000: ordine giusto). Il gate (`gate.ts`) e `topics.ts` escludono le ritirate dalle domande da coprire; il controllo anti-copia QuizHint guarda ancora anche le loro spiegazioni. Temi con ritirate: croce-di-sant-andrea (91773), tram-pedoni-ciclisti (91799), strettoie-e-ponte-mobile (91939), semafori (92093), regolare-la-velocita (94957, 95070), rallentare-e-fermarsi (94997, 95063), discese-e-passaggi-a-livello (95163), incroci-con-segnali (95931). Controlli deterministici (`--no-verifier`) rilanciati: tutti ok (struttura, citazioni 100%, 0 sequenze QuizHint); `topics.ts check` ok sui capitoli 2, 11, 14. I 3 pubblicati (semafori, regolare-la-velocita, incroci-con-segnali) restano validi: erano al 100% su un insieme che include quelle rimaste. **Verificatore FERMO** (API a pagamento): niente giri finché Tiziano non decide.
+- **Fase 6 FATTA (17/12/2026)** — **27/27 temi PUBLISHED** (argomenti 2, 11, 14), tutti al 100% di domande e regole sostenute.
+  - **Verificatore nuovo (decisione di Tiziano, 17/12)**: Claude Code headless (`claude -p`, abbonamento claude.ai, nessuna chiave API) in `lib/autoscuole/quiz-theory-verifier.ts`, provider `claude-code` predefinito. Ogni chiamata è un processo nuovo: ambiente ricostruito da zero (`cleanClaudeEnv`: nessuna variabile *API_KEY/ANTHROPIC_/OPENAI_/GEMINI_/AWS_/…_BASE_URL), cartella temporanea con le sole figure in PNG (nomi neutri; Read non può leggere fuori: provato, accesso al repo negato), solo strumento Read, `--setting-sources ""`, MCP vuoto, niente slash, `--no-session-persistence`, prompt di sistema nostro, modello `claude-opus-5-5`, output con `--json-schema`. Prima di ogni giro `claude auth status` deve dare `claude.ai` / `firstParty`, e ogni risposta deve avere provider `firstParty`. Stessa logica: un'istanza risponde a TUTTE le domande del tema leggendo solo la lezione; il sostegno regola per regola si giudica due volte in due processi separati. `verifiedBy` = `claude-code:claude-opus-5-5/verifier-v3` (OpenAI resta `openai:gpt-5.5-…`). La CLI riporta una stima a prezzo di listino (`listCostUsd`), ma è coperta dall'abbonamento.
+  - OpenAI resta nel codice ma è spento: parte solo con `--verifier openai --allow-paid-api`.
+  - **Prova di coerenza** su `limiti-per-strada` (pubblicato con OpenAI), con `--dry-run`: stesse 41/41 risposte e stessi 8/8 giudizi di OpenAI.
+  - `--dry-run` ora non scrive né DB né file.
+  - **Gli 8 temi con Claude**:
+    - passaggi-a-livello, 2 giri: regola art. 147 c. 2-bis con «luci rosse e avvisatore» in più;
+    - croce-di-sant-andrea, 3 giri: art. 87 c. 4 coi nomi dei segnali in più, poi «senza barriere» in più in una regola dell'art. 147;
+    - tram-pedoni-ciclisti, 2 giri: citazioni dell'art. 88 e dell'art. 148 allargate; il divieto di fermata sulle strisce dell'art. 158 diventa testo (la citazione completa supera i 1000 caratteri), sostenuto dalle affermazioni 91833 e 91827;
+    - strettoie-e-ponte-mobile, 3 giri (più uno OpenAI prima): tranello su cordolo e fondo sdrucciolevole; «cantieri» spostato dalla regola dell'art. 31 a un testo;
+    - rallentare-e-fermarsi, 1 giro;
+    - rimorchi-e-veicoli-pesanti, 2 giri: nomi delle lettere h, i, l dell'art. 54 e «limite proprio» tolti dalle regole;
+    - discese-e-passaggi-a-livello, 1 giro;
+    - incroci-con-il-tram, 1 giro.
+  - Tutte le bocciature sono state corrette nella lezione, mai abbassando il gate.
+  - I rapporti dei 19 temi pubblicati prima con OpenAI contano ancora le 4 domande ritirate (semafori, regolare-la-velocita ×2, incroci-con-segnali): restano validi.
+- **Prossimo passo**: fase 7 (o la 5 rimandata), col via di Tiziano.
+
+- **REG-979 (17/12/2026, in prod)**: 145 domande ritirate dal listato (`retiredAt`). Branch allineato con origin/staging (migrazione reg979 a 20261217000000, la nostra reg978 resta a 20261217010000: ordine giusto). Il gate (`gate.ts`) e `topics.ts` escludono le ritirate dalle domande da coprire; il controllo anti-copia QuizHint guarda ancora anche le loro spiegazioni. Temi con ritirate: croce-di-sant-andrea (91773), tram-pedoni-ciclisti (91799), strettoie-e-ponte-mobile (91939), semafori (92093), regolare-la-velocita (94957, 95070), rallentare-e-fermarsi (94997, 95063), discese-e-passaggi-a-livello (95163), incroci-con-segnali (95931). Controlli deterministici (`--no-verifier`) rilanciati: tutti ok (struttura, citazioni 100%, 0 sequenze QuizHint); `topics.ts check` ok sui capitoli 2, 11, 14. I 3 pubblicati (semafori, regolare-la-velocita, incroci-con-segnali) restano validi: erano al 100% su un insieme che include quelle rimaste. Verificatore OpenAI poi sostituito da Claude Code (vedi fase 6).
 
 - **Fatto**:
   - Fase 1 (ricognizione, fonti, prodotto, modello dati, stima). Decisioni di Tiziano del 17/12 integrate nel piano (gate automatico al posto della revisione umana, personalizzazione per autoscuola, fasi da 10 a 12, 29 punti).

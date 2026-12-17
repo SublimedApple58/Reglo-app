@@ -67,12 +67,16 @@
     },
     {
       "type": "rule",
-      "text": "I carrelli appendice fino a due ruote, per bagagli, attrezzi e simili, trainati da moto o da autoveicoli (esclusi autotreni, autoarticolati e autosnodati), si considerano parte del veicolo che li traina, se rispettano i limiti di sagoma e di massa.",
+      "text": "I carrelli appendice a non più di due ruote, per bagagli, attrezzi e simili, trainati da motoveicoli o da autoveicoli (esclusi quelli delle lettere h, i e l dell'art. 54 c. 1), si considerano parte del veicolo che li traina, se rispettano i limiti di sagoma e di massa.",
       "source": {
         "source": "cds-art-56",
         "ref": "art. 56 c. 4",
         "quote": "I carrelli appendice a non più di due ruote destinati al trasporto di bagagli, attrezzi e simili, e trainabili da motoveicoli di cui all'articolo 53 e da autoveicoli di cui all'art. 54, comma 1, esclusi quelli indicati nelle lettere h), i) ed l), si considerano parti integranti di questi purché rientranti nei limiti di sagoma e di massa previsti dagli articoli 61 e 62 e dal regolamento."
       }
+    },
+    {
+      "type": "text",
+      "text": "Le lettere h, i e l dell'art. 54 sono autotreni, autoarticolati e autosnodati: per loro questa regola del carrello appendice non vale."
     },
     {
       "type": "text",
@@ -129,7 +133,7 @@
     },
     {
       "type": "rule",
-      "text": "Sul retro dei veicoli elencati al comma 3, cioè quelli con un limite proprio, tranne quelli delle lettere a) e b), vanno indicate le velocità massime consentite.",
+      "text": "Sul retro dei veicoli elencati al comma 3, tranne quelli delle lettere a) e b), vanno indicate le velocità massime consentite.",
       "source": {
         "source": "cds-art-142",
         "ref": "art. 142 c. 4",

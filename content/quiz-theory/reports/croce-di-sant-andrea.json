@@ -1,11 +1,15 @@
 {
   "gate": "gate-v1",
   "topicSlug": "croce-di-sant-andrea",
-  "checkedAt": "2026-12-17T00:08:46.326Z",
-  "blocksHash": "c4c9db46379e31598c77cbcf3c4d7fca4e01d15027ec6a8cbeb90ec8dcefee64",
-  "verifiedBy": null,
-  "passed": false,
-  "questions": null,
+  "checkedAt": "2026-12-17T00:57:27.936Z",
+  "blocksHash": "2dd8146620e91300171d4f41b30f32d4932a6b59ee72f0f30a8ee522497b1bf2",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 38,
+    "total": 38,
+    "misses": []
+  },
   "quotes": {
     "found": 7,
     "total": 7,
@@ -43,7 +47,7 @@
         "found": true
       },
       {
-        "index": 15,
+        "index": 16,
         "source": "reg-art-87",
         "ref": "Reg. art. 87 c. 5",
         "quote": "I pannelli distanziometrici devono portare rispettivamente 3, 2 e 1 barre rosse su fondo bianco oblique",
@@ -51,7 +55,7 @@
         "found": true
       },
       {
-        "index": 16,
+        "index": 17,
         "source": "reg-art-81",
         "ref": "Reg. art. 81 c. 7",
         "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato.",
@@ -68,14 +72,24 @@
       }
     ]
   },
-  "support": null,
+  "support": {
+    "ok": 6,
+    "total": 6,
+    "notSupported": []
+  },
   "structure": [],
   "hintOverlap": {
     "sharedEightWordSequences": 0,
     "examples": []
   },
-  "failures": [
-    "verificatore non eseguito"
-  ],
-  "verifierUsage": null
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 19218,
+    "outputTokens": 3197,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1301
+  }
 }

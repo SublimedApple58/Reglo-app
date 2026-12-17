@@ -1,0 +1,197 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-17T01:05:30.500Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 9480,
+    "outputTokens": 2178,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0913
+  },
+  "answers": [
+    {
+      "id": 95156,
+      "answer": "V",
+      "evidence": "Col servosterzo: il volante diventa duro"
+    },
+    {
+      "id": 95157,
+      "answer": "V",
+      "evidence": "Col servofreno: frenare diventa sempre più faticoso"
+    },
+    {
+      "id": 95158,
+      "answer": "V",
+      "evidence": "In tutti e due i casi aumenta il rischio di incidente."
+    },
+    {
+      "id": 95159,
+      "answer": "V",
+      "evidence": "girarlo in fretta per evitare un ostacolo è difficile"
+    },
+    {
+      "id": 95160,
+      "answer": "V",
+      "evidence": "lo spazio di frenata cresce molto"
+    },
+    {
+      "id": 95161,
+      "answer": "V",
+      "evidence": "fermare l'auto è sempre più difficile"
+    },
+    {
+      "id": 95162,
+      "answer": "F",
+      "evidence": "Non c'entrano sovraccarichi elettrici o guasti al differenziale"
+    },
+    {
+      "id": 95164,
+      "answer": "F",
+      "evidence": "Andare in folle a motore spento non è più sicuro, anche se fa risparmiare un po' di carburante"
+    },
+    {
+      "id": 95165,
+      "answer": "F",
+      "evidence": "e la chiave non va tolta"
+    },
+    {
+      "id": 95166,
+      "answer": "F",
+      "evidence": "Col servofreno a depressione la forza frenante non resta uguale a quella a motore acceso"
+    },
+    {
+      "id": 95153,
+      "answer": "V",
+      "evidence": "Guasto: sposta il veicolo al più presto, spingendolo"
+    },
+    {
+      "id": 95154,
+      "answer": "V",
+      "evidence": "Non riesci a spostarlo: fai scendere subito tutti e avvisa la stazione ferroviaria."
+    },
+    {
+      "id": 95155,
+      "answer": "V",
+      "evidence": "far avvisare in tempo i conducenti dei treni"
+    },
+    {
+      "id": 95167,
+      "answer": "V",
+      "evidence": "resta calmo e libera la sede ferroviaria in qualunque modo"
+    },
+    {
+      "id": 95168,
+      "answer": "V",
+      "evidence": "libera la sede ferroviaria in qualunque modo, anche sfondando le barriere"
+    },
+    {
+      "id": 95169,
+      "answer": "V",
+      "evidence": "sposta il veicolo al più presto, spingendolo, anche con l'aiuto di altri, o facendoti trainare"
+    },
+    {
+      "id": 95170,
+      "answer": "V",
+      "evidence": "sposta il veicolo al più presto, spingendolo, anche con l'aiuto di altri"
+    },
+    {
+      "id": 95171,
+      "answer": "V",
+      "evidence": "Al passaggio a livello si modera la velocità: così eviti di urtare le barriere o di danneggiare gli impianti"
+    },
+    {
+      "id": 95172,
+      "answer": "V",
+      "evidence": "così eviti di urtare le barriere"
+    },
+    {
+      "id": 95173,
+      "answer": "V",
+      "evidence": "Passare senza rispettare le regole non è una cosa da poco: mette in pericolo molte persone"
+    },
+    {
+      "id": 95174,
+      "answer": "V",
+      "evidence": "Una manovra azzardata per guadagnare tempo mette in pericolo te e le tante persone che viaggiano sul treno"
+    },
+    {
+      "id": 95175,
+      "answer": "V",
+      "evidence": "Fai di tutto per segnalare il pericolo in anticipo ai treni in arrivo."
+    },
+    {
+      "id": 95176,
+      "answer": "F",
+      "evidence": "Non si abbandona il veicolo sui binari per mettersi in salvo"
+    },
+    {
+      "id": 95177,
+      "answer": "F",
+      "evidence": "né si sgancia il rimorchio lasciandolo lì"
+    },
+    {
+      "id": 95178,
+      "answer": "F",
+      "evidence": "Non si perde tempo a scaricare la merce"
+    },
+    {
+      "id": 95179,
+      "answer": "F",
+      "evidence": "Non si perde tempo a scaricare la merce o a svuotare il serbatoio"
+    },
+    {
+      "id": 95180,
+      "answer": "F",
+      "evidence": "I passaggi a livello non vanno presi a velocità elevata, né per non restare bloccati"
+    },
+    {
+      "id": 95181,
+      "answer": "F",
+      "evidence": "né per non restare bloccati né per sfondare le barriere"
+    },
+    {
+      "id": 95182,
+      "answer": "F",
+      "evidence": "Passare senza rispettare le regole non è una cosa da poco: mette in pericolo molte persone"
+    },
+    {
+      "id": 95183,
+      "answer": "F",
+      "evidence": "di giorno come di notte"
+    },
+    {
+      "id": 95184,
+      "answer": "F",
+      "evidence": "Spegnere il motore e far scendere i passeggeri non basta"
+    },
+    {
+      "id": 95185,
+      "answer": "F",
+      "evidence": "allontanarsi di 100 m non è la regola"
+    },
+    {
+      "id": 95186,
+      "answer": "F",
+      "evidence": "Anche dopo un tamponamento con feriti, i veicoli vanno tolti dai binari."
+    }
+  ],
+  "support": [
+    {
+      "index": 5,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 7,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 9,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

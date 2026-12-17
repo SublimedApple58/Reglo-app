@@ -1,11 +1,15 @@
 {
   "gate": "gate-v1",
   "topicSlug": "incroci-con-il-tram",
-  "checkedAt": "2026-12-17T00:08:53.797Z",
+  "checkedAt": "2026-12-17T01:06:04.275Z",
   "blocksHash": "e11c8c4705e0234b5f43227e2afee5fd67d6097045c1b264f15c6ff113f0a0a9",
-  "verifiedBy": null,
-  "passed": false,
-  "questions": null,
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 47,
+    "total": 47,
+    "misses": []
+  },
   "quotes": {
     "found": 5,
     "total": 5,
@@ -52,14 +56,24 @@
       }
     ]
   },
-  "support": null,
+  "support": {
+    "ok": 5,
+    "total": 5,
+    "notSupported": []
+  },
   "structure": [],
   "hintOverlap": {
     "sharedEightWordSequences": 0,
     "examples": []
   },
-  "failures": [
-    "verificatore non eseguito"
-  ],
-  "verifierUsage": null
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 21467,
+    "outputTokens": 3096,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1372
+  }
 }

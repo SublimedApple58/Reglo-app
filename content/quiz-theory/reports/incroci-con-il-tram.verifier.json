@@ -1,0 +1,277 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-17T01:06:04.272Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 21467,
+    "outputTokens": 3096,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1372
+  },
+  "answers": [
+    {
+      "id": 95716,
+      "answer": "V",
+      "evidence": "Il tram ha la precedenza sugli altri e passa per primo."
+    },
+    {
+      "id": 95717,
+      "answer": "V",
+      "evidence": "Tutti devono usare prudenza."
+    },
+    {
+      "id": 95718,
+      "answer": "V",
+      "evidence": "O ha A alla sua destra: aspetta il tram e che A si porti al centro, poi passa."
+    },
+    {
+      "id": 95719,
+      "answer": "V",
+      "evidence": "Il tram ha la precedenza sugli altri e passa per primo."
+    },
+    {
+      "id": 95720,
+      "answer": "V",
+      "evidence": "M ha O a destra: aspetta il transito di O"
+    },
+    {
+      "id": 95721,
+      "answer": "F",
+      "evidence": "aspetta il transito di O, quindi non passa insieme al tram"
+    },
+    {
+      "id": 95722,
+      "answer": "F",
+      "evidence": "A non ha la destra libera: deve dare la precedenza al tram e anche a M."
+    },
+    {
+      "id": 95723,
+      "answer": "F",
+      "evidence": "O non dà la precedenza a M (gli arriva da sinistra) e non aspetta tutti."
+    },
+    {
+      "id": 95724,
+      "answer": "F",
+      "evidence": "O non dà la precedenza a M (gli arriva da sinistra) e non aspetta tutti."
+    },
+    {
+      "id": 95725,
+      "answer": "F",
+      "evidence": "A non ha la destra libera: deve dare la precedenza al tram e anche a M."
+    },
+    {
+      "id": 95726,
+      "answer": "F",
+      "evidence": "O non dà la precedenza a M (gli arriva da sinistra)"
+    },
+    {
+      "id": 95854,
+      "answer": "V",
+      "evidence": "Il tram passa per primo. Poi passano insieme L e A"
+    },
+    {
+      "id": 95855,
+      "answer": "V",
+      "evidence": "Ordine: T, poi L e A, poi C."
+    },
+    {
+      "id": 95914,
+      "answer": "V",
+      "evidence": "Il tram passa per primo e non aspetta né O né A."
+    },
+    {
+      "id": 95915,
+      "answer": "V",
+      "evidence": "A ha O alla sua destra: deve attendere il transito di O."
+    },
+    {
+      "id": 95916,
+      "answer": "V",
+      "evidence": "O deve attendere il transito del tram, poi passa prima di A."
+    },
+    {
+      "id": 95917,
+      "answer": "V",
+      "evidence": "Ordine: T, O, A."
+    },
+    {
+      "id": 95918,
+      "answer": "V",
+      "evidence": "O deve attendere il transito del tram, poi passa prima di A."
+    },
+    {
+      "id": 95919,
+      "answer": "F",
+      "evidence": "Il tram passa per primo e non aspetta né O né A."
+    },
+    {
+      "id": 95920,
+      "answer": "F",
+      "evidence": "O non aspetta A."
+    },
+    {
+      "id": 95921,
+      "answer": "F",
+      "evidence": "Il tram passa per primo e non aspetta né O né A."
+    },
+    {
+      "id": 95922,
+      "answer": "F",
+      "evidence": "Ordine: T, O, A."
+    },
+    {
+      "id": 95923,
+      "answer": "F",
+      "evidence": "A e T non passano insieme: A aspetta O, che aspetta il tram."
+    },
+    {
+      "id": 95967,
+      "answer": "V",
+      "evidence": "A deve dare la precedenza al tram e a B, che gli arriva da destra."
+    },
+    {
+      "id": 95968,
+      "answer": "V",
+      "evidence": "A ha la precedenza su C, che passa per ultimo."
+    },
+    {
+      "id": 95969,
+      "answer": "V",
+      "evidence": "Ordine: T e B insieme, poi A, poi C."
+    },
+    {
+      "id": 95970,
+      "answer": "V",
+      "evidence": "T e B possono passare insieme, per primi."
+    },
+    {
+      "id": 95971,
+      "answer": "V",
+      "evidence": "A ha la precedenza su C, che passa per ultimo."
+    },
+    {
+      "id": 95972,
+      "answer": "F",
+      "evidence": "T e C non passano insieme, e nemmeno T, B e C."
+    },
+    {
+      "id": 95973,
+      "answer": "F",
+      "evidence": "Ordine: T e B insieme, poi A, poi C."
+    },
+    {
+      "id": 95974,
+      "answer": "F",
+      "evidence": "A ha la precedenza su C, che passa per ultimo."
+    },
+    {
+      "id": 95975,
+      "answer": "F",
+      "evidence": "T e C non passano insieme, e nemmeno T, B e C."
+    },
+    {
+      "id": 95976,
+      "answer": "F",
+      "evidence": "B non dà la precedenza ad A."
+    },
+    {
+      "id": 96050,
+      "answer": "V",
+      "evidence": "Il tram passa per primo, anche se l'autobus fa un servizio pubblico di linea"
+    },
+    {
+      "id": 96051,
+      "answer": "V",
+      "evidence": "Ordine: T, P, M."
+    },
+    {
+      "id": 96052,
+      "answer": "V",
+      "evidence": "M ha P alla sua destra: passa dopo P, per ultimo."
+    },
+    {
+      "id": 96053,
+      "answer": "F",
+      "evidence": "l'autobus M non ha la precedenza per questo"
+    },
+    {
+      "id": 96054,
+      "answer": "F",
+      "evidence": "Non è giusto l'ordine T, M, P."
+    },
+    {
+      "id": 96055,
+      "answer": "F",
+      "evidence": "Il tram passa per primo, anche se l'autobus fa un servizio pubblico di linea"
+    },
+    {
+      "id": 96061,
+      "answer": "V",
+      "evidence": "Il tram passa per primo, non A."
+    },
+    {
+      "id": 96062,
+      "answer": "V",
+      "evidence": "A non ha nessuno alla sua destra: passa subito dopo il tram."
+    },
+    {
+      "id": 96063,
+      "answer": "V",
+      "evidence": "S deve attendere il transito del tram e di A e passa per ultimo."
+    },
+    {
+      "id": 96064,
+      "answer": "V",
+      "evidence": "Ordine: T, A, S."
+    },
+    {
+      "id": 96065,
+      "answer": "F",
+      "evidence": "Il tram passa per primo, non A."
+    },
+    {
+      "id": 96066,
+      "answer": "F",
+      "evidence": "Ordine: T, A, S."
+    },
+    {
+      "id": 96067,
+      "answer": "F",
+      "evidence": "S non passa prima di A."
+    },
+    {
+      "id": 96068,
+      "answer": "F",
+      "evidence": "A e S non passano insieme dopo il tram"
+    }
+  ],
+  "support": [
+    {
+      "index": 1,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 4,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 5,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 6,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

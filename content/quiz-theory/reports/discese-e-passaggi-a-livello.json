@@ -1,11 +1,15 @@
 {
   "gate": "gate-v1",
   "topicSlug": "discese-e-passaggi-a-livello",
-  "checkedAt": "2026-12-17T00:08:50.217Z",
+  "checkedAt": "2026-12-17T01:05:30.503Z",
   "blocksHash": "68cbd4d58499ebde9e353fa57aa2cf937a21611f51401218edff6951c1b93535",
-  "verifiedBy": null,
-  "passed": false,
-  "questions": null,
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 33,
+    "total": 33,
+    "misses": []
+  },
   "quotes": {
     "found": 5,
     "total": 5,
@@ -52,14 +56,24 @@
       }
     ]
   },
-  "support": null,
+  "support": {
+    "ok": 3,
+    "total": 3,
+    "notSupported": []
+  },
   "structure": [],
   "hintOverlap": {
     "sharedEightWordSequences": 0,
     "examples": []
   },
-  "failures": [
-    "verificatore non eseguito"
-  ],
-  "verifierUsage": null
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 9480,
+    "outputTokens": 2178,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0913
+  }
 }

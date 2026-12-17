@@ -1,0 +1,427 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-17T00:59:54.830Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 26281,
+    "outputTokens": 5434,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2013
+  },
+  "answers": [
+    {
+      "id": 91791,
+      "answer": "V",
+      "evidence": "poco più avanti si può incrociare un tram | Si modera la velocità e si fa più attenzione"
+    },
+    {
+      "id": 91792,
+      "answer": "V",
+      "evidence": "presegnala, fuori e dentro i centri abitati, una linea tranviaria non regolata da semaforo"
+    },
+    {
+      "id": 91793,
+      "answer": "V",
+      "evidence": "presegnala, fuori e dentro i centri abitati, una linea tranviaria non regolata da semaforo che interseca"
+    },
+    {
+      "id": 91794,
+      "answer": "V",
+      "evidence": "presegnala, fuori e dentro i centri abitati, una linea tranviaria non regolata da semaforo"
+    },
+    {
+      "id": 91795,
+      "answer": "V",
+      "evidence": "una linea tranviaria non regolata da semaforo che interseca, interferisce o riduce la parte di carreggiata destinata ai veicoli"
+    },
+    {
+      "id": 91796,
+      "answer": "V",
+      "evidence": "o i binari tolgono spazio ai veicoli"
+    },
+    {
+      "id": 91797,
+      "answer": "V",
+      "evidence": "si fa più attenzione, per non intralciare la marcia del tram"
+    },
+    {
+      "id": 91798,
+      "answer": "V",
+      "evidence": "poco più avanti si può incrociare un tram | si fa più attenzione"
+    },
+    {
+      "id": 91800,
+      "answer": "F",
+      "evidence": "Non c'è un dispositivo a due luci rosse alternate con questo segnale (quello è dei passaggi a livello)"
+    },
+    {
+      "id": 91801,
+      "answer": "F",
+      "evidence": "il segnale non riguarda filobus, passaggi a livello o corsie per i soli mezzi pubblici"
+    },
+    {
+      "id": 91802,
+      "answer": "F",
+      "evidence": "Quindi il segnale non vieta il sorpasso dei tram"
+    },
+    {
+      "id": 91803,
+      "answer": "F",
+      "evidence": "il segnale non riguarda filobus, passaggi a livello o corsie per i soli mezzi pubblici"
+    },
+    {
+      "id": 91804,
+      "answer": "F",
+      "evidence": "il segnale non riguarda filobus, passaggi a livello o corsie per i soli mezzi pubblici"
+    },
+    {
+      "id": 91805,
+      "answer": "V",
+      "evidence": "Il tram in marcia si può sorpassare a destra se c'è spazio"
+    },
+    {
+      "id": 91806,
+      "answer": "V",
+      "evidence": "Si può circolare sui binari, purché non si intralci la marcia del tram"
+    },
+    {
+      "id": 91807,
+      "answer": "V",
+      "evidence": "Il tram fermo al centro della strada per i passeggeri si sorpassa a destra solo se c'è il salvagente"
+    },
+    {
+      "id": 91808,
+      "answer": "V",
+      "evidence": "Attenzione ai pedoni alla fermata del tram"
+    },
+    {
+      "id": 91809,
+      "answer": "V",
+      "evidence": "Frenare sui binari è delicato: le ruote possono avere meno aderenza"
+    },
+    {
+      "id": 91810,
+      "answer": "V",
+      "evidence": "Il tram ha bisogno di più spazio per fermarsi di un'automobile"
+    },
+    {
+      "id": 91811,
+      "answer": "F",
+      "evidence": "il segnale non riguarda filobus, passaggi a livello o corsie per i soli mezzi pubblici"
+    },
+    {
+      "id": 91812,
+      "answer": "F",
+      "evidence": "il segnale non vieta il sorpasso dei tram, e il divieto non riguarda solo i motocicli"
+    },
+    {
+      "id": 91813,
+      "answer": "F",
+      "evidence": "Si può circolare sui binari, purché non si intralci la marcia del tram"
+    },
+    {
+      "id": 91814,
+      "answer": "F",
+      "evidence": "Non è vero che il sorpasso del tram è ammesso «solo a sinistra» o «solo a destra»"
+    },
+    {
+      "id": 91815,
+      "answer": "F",
+      "evidence": "Non è vero che il sorpasso del tram è ammesso «solo a sinistra» o «solo a destra»"
+    },
+    {
+      "id": 91816,
+      "answer": "F",
+      "evidence": "non c'è un salvagente, il sorpasso a destra è vietato"
+    },
+    {
+      "id": 91817,
+      "answer": "F",
+      "evidence": "il segnale non riguarda filobus, passaggi a livello o corsie per i soli mezzi pubblici | presegnala, fuori e dentro i centri abitati, una linea tranviaria"
+    },
+    {
+      "id": 91818,
+      "answer": "F",
+      "evidence": "il segnale non riguarda filobus, passaggi a livello o corsie per i soli mezzi pubblici"
+    },
+    {
+      "id": 91819,
+      "answer": "V",
+      "evidence": "Segnale: Attraversamento pedonale"
+    },
+    {
+      "id": 91820,
+      "answer": "V",
+      "evidence": "i conducenti devono dare la precedenza ai pedoni che transitano sugli attraversamenti pedonali"
+    },
+    {
+      "id": 91821,
+      "answer": "V",
+      "evidence": "Sulle strade extraurbane stanno, di norma, 150 metri prima."
+    },
+    {
+      "id": 91822,
+      "answer": "V",
+      "evidence": "Quindi il segnale si trova anche nei centri abitati."
+    },
+    {
+      "id": 91823,
+      "answer": "V",
+      "evidence": "È vietato sorpassare un veicolo che si è fermato o ha rallentato a un attraversamento pedonale"
+    },
+    {
+      "id": 91824,
+      "answer": "F",
+      "evidence": "né un luogo frequentato da bambini"
+    },
+    {
+      "id": 91825,
+      "answer": "F",
+      "evidence": "Annuncia le strisce pedonali: non un viale pedonale"
+    },
+    {
+      "id": 91826,
+      "answer": "F",
+      "evidence": "Il clacson non si usa per far spostare i pedoni."
+    },
+    {
+      "id": 91827,
+      "answer": "F",
+      "evidence": "Fermarsi sulle strisce non è permesso nemmeno se resta spazio per i pedoni."
+    },
+    {
+      "id": 91828,
+      "answer": "F",
+      "evidence": "Non vieta il transito ai pedoni."
+    },
+    {
+      "id": 91829,
+      "answer": "F",
+      "evidence": "non un viale pedonale, un'isola pedonale"
+    },
+    {
+      "id": 91830,
+      "answer": "V",
+      "evidence": "È vietato sorpassare un veicolo che si è fermato o ha rallentato a un attraversamento pedonale"
+    },
+    {
+      "id": 91831,
+      "answer": "V",
+      "evidence": "Rallenta e sii pronto a fermarti se ci sono pedoni che attraversano."
+    },
+    {
+      "id": 91832,
+      "answer": "V",
+      "evidence": "Attenzione a non tamponare chi davanti a te si ferma per dare la precedenza ai pedoni."
+    },
+    {
+      "id": 91833,
+      "answer": "V",
+      "evidence": "Sulle strisce pedonali non ci si può né fermare né sostare"
+    },
+    {
+      "id": 91834,
+      "answer": "V",
+      "evidence": "Chi non dà la precedenza ai pedoni che attraversano sulle strisce perde anche punti della patente."
+    },
+    {
+      "id": 91835,
+      "answer": "F",
+      "evidence": "Il clacson non si usa per far spostare i pedoni."
+    },
+    {
+      "id": 91836,
+      "answer": "F",
+      "evidence": "La precedenza va data ai pedoni sulle strisce da qualunque lato arrivino, adulti o bambini."
+    },
+    {
+      "id": 91837,
+      "answer": "F",
+      "evidence": "Non sono i pedoni a dover dare la precedenza ai veicoli."
+    },
+    {
+      "id": 91838,
+      "answer": "F",
+      "evidence": "i conducenti devono dare la precedenza ai pedoni che transitano sugli attraversamenti pedonali"
+    },
+    {
+      "id": 91839,
+      "answer": "F",
+      "evidence": "La precedenza va data ai pedoni sulle strisce da qualunque lato arrivino"
+    },
+    {
+      "id": 91840,
+      "answer": "F",
+      "evidence": "un'isola pedonale, un sovrappasso o un sottopasso"
+    },
+    {
+      "id": 91841,
+      "answer": "F",
+      "evidence": "un'isola pedonale, un sovrappasso o un sottopasso"
+    },
+    {
+      "id": 91842,
+      "answer": "F",
+      "evidence": "questi segnali stanno prima dell'attraversamento, non nel punto esatto in cui si attraversa"
+    },
+    {
+      "id": 91843,
+      "answer": "V",
+      "evidence": "Segnale: Attraversamento ciclabile"
+    },
+    {
+      "id": 91844,
+      "answer": "V",
+      "evidence": "Attraversamento tranviario, pedonale e ciclabile sono di questo tipo: segnali di pericolo."
+    },
+    {
+      "id": 91845,
+      "answer": "V",
+      "evidence": "presegnala un passaggio di velocipedi segnato sulla carreggiata"
+    },
+    {
+      "id": 91846,
+      "answer": "V",
+      "evidence": "il segnale avvisa che sta per arrivare un luogo da cui possono sbucare ciclisti"
+    },
+    {
+      "id": 91847,
+      "answer": "V",
+      "evidence": "Di norma i segnali di pericolo si mettono 150 metri prima del punto in cui inizia il pericolo."
+    },
+    {
+      "id": 91848,
+      "answer": "V",
+      "evidence": "Modera la velocità per non essere un pericolo o un intralcio per i ciclisti."
+    },
+    {
+      "id": 91849,
+      "answer": "F",
+      "evidence": "questi segnali stanno prima dell'attraversamento, non nel punto esatto in cui si attraversa"
+    },
+    {
+      "id": 91850,
+      "answer": "F",
+      "evidence": "Non sono segnali di prescrizione"
+    },
+    {
+      "id": 91851,
+      "answer": "F",
+      "evidence": "e non vieta il transito ai ciclisti"
+    },
+    {
+      "id": 91852,
+      "answer": "F",
+      "evidence": "Non indica l'inizio di una pista ciclabile"
+    },
+    {
+      "id": 91853,
+      "answer": "F",
+      "evidence": "Non indica l'inizio di una pista ciclabile, una gara ciclistica"
+    },
+    {
+      "id": 91854,
+      "answer": "F",
+      "evidence": "una gara ciclistica o un'area per ciclomotori"
+    },
+    {
+      "id": 91855,
+      "answer": "V",
+      "evidence": "Modera la velocità per non essere un pericolo o un intralcio per i ciclisti."
+    },
+    {
+      "id": 91856,
+      "answer": "V",
+      "evidence": "Rallenta e sii pronto a fermarti per dare la precedenza ai ciclisti che attraversano"
+    },
+    {
+      "id": 91857,
+      "answer": "V",
+      "evidence": "Non sorpassare chi si è fermato per far attraversare i ciclisti."
+    },
+    {
+      "id": 91858,
+      "answer": "F",
+      "evidence": "il clacson non serve a farli passare in fretta"
+    },
+    {
+      "id": 91859,
+      "answer": "F",
+      "evidence": "Non sono i ciclisti a dover dare la precedenza ai veicoli"
+    },
+    {
+      "id": 91860,
+      "answer": "F",
+      "evidence": "dare la precedenza ai ciclisti che attraversano, da qualunque lato arrivino"
+    }
+  ],
+  "support": [
+    {
+      "index": 0,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 6,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 8,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 9,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 10,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 16,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 17,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 19,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 20,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 21,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 27,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 29,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

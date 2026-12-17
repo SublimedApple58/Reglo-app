@@ -1,11 +1,15 @@
 {
   "gate": "gate-v1",
   "topicSlug": "passaggi-a-livello",
-  "checkedAt": "2026-12-17T00:08:46.199Z",
-  "blocksHash": "c6103fb3a32d09786a545a8c02cbdf15119fe298342fcaf093b1fa4eba13e427",
-  "verifiedBy": null,
-  "passed": false,
-  "questions": null,
+  "checkedAt": "2026-12-17T00:55:07.739Z",
+  "blocksHash": "a60c38d70af29208aa05ef566292c819627132268a6768d142c84ea747d230c4",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 51,
+    "total": 51,
+    "misses": []
+  },
   "quotes": {
     "found": 16,
     "total": 16,
@@ -140,14 +144,24 @@
       }
     ]
   },
-  "support": null,
+  "support": {
+    "ok": 15,
+    "total": 15,
+    "notSupported": []
+  },
   "structure": [],
   "hintOverlap": {
     "sharedEightWordSequences": 0,
     "examples": []
   },
-  "failures": [
-    "verificatore non eseguito"
-  ],
-  "verifierUsage": null
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 24462,
+    "outputTokens": 4370,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1717
+  }
 }

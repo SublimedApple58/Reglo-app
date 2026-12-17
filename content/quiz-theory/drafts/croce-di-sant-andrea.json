@@ -59,7 +59,7 @@
     },
     {
       "type": "rule",
-      "text": "Al passaggio senza barriere, dove la segnaletica indica di fermarsi e dare la precedenza, ci si ferma in ogni caso prima della linea di arresto continua e si attraversa solo se non c'è alcun treno in vista.",
+      "text": "Al passaggio a livello, dove la segnaletica indica di fermarsi e dare la precedenza, ci si ferma in ogni caso prima della linea di arresto continua e si attraversa rapidamente solo se non c'è alcun treno in vista.",
       "source": {
         "source": "cds-art-147",
         "ref": "CdS art. 147 c. 2 lett. b",
@@ -90,12 +90,16 @@
     },
     {
       "type": "rule",
-      "text": "Il pannello a tre barre sta sotto il segnale Passaggio a livello con barriere e sotto quello senza barriere; gli altri due stanno a 2/3 e a 1/3 della distanza tra il segnale e i binari.",
+      "text": "Il pannello distanziometrico della figura II.11/a va sotto i segnali delle figure II.8 e II.9; quelli delle figure II.11/b e II.11/c vanno a 2/3 e a 1/3 della distanza tra il segnale e l'attraversamento ferroviario.",
       "source": {
         "source": "reg-art-87",
         "ref": "Reg. art. 87 c. 4",
         "quote": "Il pannello distanziometrico di cui alla figura II.11/a deve essere posto sotto i segnali delle figura II.8 e II.9; quelli di cui alle figure II.11/b e II.11/c devono essere collocati rispettivamente a 2/3 e a 1/3 della distanza tra il segnale e l'attraversamento ferroviario."
       }
+    },
+    {
+      "type": "text",
+      "text": "Nel Regolamento la figura II.8 è il segnale Passaggio a livello con barriere e la II.9 quello senza barriere. Il pannello II.11/a è il primo dei tre, quello a tre barre: quindi sta sotto il segnale, e poi vengono quello a due barre e quello a una."
     },
     {
       "type": "rule",

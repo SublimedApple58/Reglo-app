@@ -81,6 +81,10 @@
       "text": "A sinistra: si piega la linea di sinistra, la strettoia è sul lato sinistro. A destra: si piega la linea di destra, il restringimento è sul lato destro, per esempio per muretti o un altro ostacolo fisso. Questi segnali si trovano anche sulle strade a doppio senso di circolazione."
     },
     {
+      "type": "quizTrap",
+      "text": "Le strettoie dicono solo che la carreggiata si restringe. Non annunciano un cordolo alto che separa le corsie, né un tratto di strada sdrucciolevole, né curve, cavalcavia o confluenze."
+    },
+    {
       "type": "rule",
       "text": "Il conducente deve regolare la velocità nei passaggi stretti o ingombrati.",
       "source": {
@@ -104,12 +108,16 @@
     },
     {
       "type": "rule",
-      "text": "Dove previsti dagli schemi segnaletici dei cantieri, si devono usare anche i segnali di strettoia.",
+      "text": "Conformemente agli schemi segnaletici dell'articolo 30, comma 4, del Regolamento, si devono usare, dove previsti, anche i segnali di strettoia (figure II.384, II.385, II.386).",
       "source": {
         "source": "reg-art-31",
         "ref": "Reg. art. 31 c. 3 lett. c",
         "quote": "Conformemente agli schemi segnaletici di cui all'articolo 30, comma 4, devono essere utilizzati, ove previsti, i seguenti segnali: a) divieto di sorpasso (figg. II.48 e II.52) e limite massimo di velocità (fig. II.50); b) segnali di obbligo: 1) direzione obbligatoria (figg. II.80/a, II.80/b, II.80/c); 2) preavviso di direzione obbligatoria (figure II.80/d, II.80/e); 3) direzioni consentite (figg. II.81/a, II.81/b, II.81/c); 4) passaggio obbligatorio (figg. II.82/a, II.82/b); 5) passaggi consentiti (fig. II.83); c) strettoia (figg. II.384, II.385, II.386)"
       }
+    },
+    {
+      "type": "text",
+      "text": "Quella regola sta nell'articolo del Regolamento sul segnalamento dei cantieri: per questo le strettoie si vedono spesso, a fondo giallo, prima di un cantiere."
     },
     {
       "type": "text",

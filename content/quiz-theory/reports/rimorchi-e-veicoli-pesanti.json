@@ -1,11 +1,15 @@
 {
   "gate": "gate-v1",
   "topicSlug": "rimorchi-e-veicoli-pesanti",
-  "checkedAt": "2026-12-17T00:08:50.064Z",
-  "blocksHash": "a91a2ac315ff19e752bcfc537a13d37ca166a138df6d00cdc982652027234bf9",
-  "verifiedBy": null,
-  "passed": false,
-  "questions": null,
+  "checkedAt": "2026-12-17T01:05:02.832Z",
+  "blocksHash": "c9ce9e328f33b00fbb9b2e84efb5e602ec3b364cd8c4c7e22ff335acf61f98bf",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 63,
+    "total": 63,
+    "misses": []
+  },
   "quotes": {
     "found": 12,
     "total": 12,
@@ -51,7 +55,7 @@
         "found": true
       },
       {
-        "index": 10,
+        "index": 11,
         "source": "cds-art-142",
         "ref": "art. 142 c. 3 lett. f",
         "quote": "autobus e filobus di massa complessiva a pieno carico superiore a 8 t: 80 km/h fuori dei centri abitati; 100 km/h sulle autostrade",
@@ -59,7 +63,7 @@
         "found": true
       },
       {
-        "index": 11,
+        "index": 12,
         "source": "cds-art-142",
         "ref": "art. 142 c. 3 lett. a",
         "quote": "ciclomotori: 45 km/h;",
@@ -67,7 +71,7 @@
         "found": true
       },
       {
-        "index": 12,
+        "index": 13,
         "source": "cds-art-142",
         "ref": "art. 142 c. 3 lett. d",
         "quote": "quadricicli: 80 km/h fuori dei centri abitati;",
@@ -75,7 +79,7 @@
         "found": true
       },
       {
-        "index": 13,
+        "index": 14,
         "source": "cds-art-142",
         "ref": "art. 142 c. 3 lett. c",
         "quote": "macchine agricole e macchine operatrici: 40 km/h se montati su pneumatici o su altri sistemi equipollenti; 15 km/h in tutti gli altri casi;",
@@ -83,7 +87,7 @@
         "found": true
       },
       {
-        "index": 16,
+        "index": 17,
         "source": "cds-art-142",
         "ref": "art. 142 c. 4",
         "quote": "Nella parte posteriore dei veicoli di cui al comma 3, ad eccezione di quelli di cui alle lettere a) e b), devono essere indicate le velocità massime consentite.",
@@ -108,14 +112,24 @@
       }
     ]
   },
-  "support": null,
+  "support": {
+    "ok": 10,
+    "total": 10,
+    "notSupported": []
+  },
   "structure": [],
   "hintOverlap": {
     "sharedEightWordSequences": 0,
     "examples": []
   },
-  "failures": [
-    "verificatore non eseguito"
-  ],
-  "verifierUsage": null
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 21037,
+    "outputTokens": 5619,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1817
+  }
 }

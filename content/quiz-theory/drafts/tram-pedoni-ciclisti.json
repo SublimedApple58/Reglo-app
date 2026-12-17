@@ -130,11 +130,11 @@
     },
     {
       "type": "rule",
-      "text": "Nelle altre strade dei centri abitati i segnali di attraversamento pedonale e ciclabile si possono usare solo quando le condizioni del traffico lo consigliano per sicurezza.",
+      "text": "Nelle altre strade dei centri abitati i segnali Attraversamento pedonale e Attraversamento ciclabile si possono usare solo quando le condizioni del traffico ne consigliano l'impiego per motivi di sicurezza.",
       "source": {
         "source": "reg-art-88",
-        "ref": "Reg. art. 88 c. 4",
-        "quote": "Il segnale di cui ai commi 2 e 3 può essere usato nelle altre strade dei centri abitati solo quando le condizioni del traffico ne consigliano l'impiego per motivi di sicurezza."
+        "ref": "Reg. art. 88 c. 2-4",
+        "quote": "Il segnale ATTRAVERSAMENTO PEDONALE (fig. II.13) deve essere usato per presegnalare un passaggio di pedoni, contraddistinto dagli appositi segni sulla carreggiata, nelle strade extraurbane ed in quelle urbane con limite di velocità superiore a quello stabilito dall'articolo 142, comma 1, del codice. 3. Il segnale ATTRAVERSAMENTO CICLABILE (fig. II.14) deve essere usato per presegnalare un passaggio di velocipedi, contraddistinto dagli appositi segni sulla carreggiata, nelle strade extraurbane ed in quelle urbane con limite di velocità superiore a quello stabilito dall'articolo 142, comma 1, del codice. 4. Il segnale di cui ai commi 2 e 3 può essere usato nelle altre strade dei centri abitati solo quando le condizioni del traffico ne consigliano l'impiego per motivi di sicurezza."
       }
     },
     {
@@ -165,17 +165,12 @@
       "source": {
         "source": "cds-art-148",
         "ref": "CdS art. 148 c. 13",
-        "quote": "nonché il sorpasso di un veicolo che si sia arrestato o abbia rallentato in corrispondenza di un attraversamento pedonale per consentire ai pedoni di attraversare la carreggiata."
+        "quote": "È vietato il sorpasso in prossimità o in corrispondenza dei passaggi a livello senza barriere, salvo che la circolazione stradale sia regolata da semafori, nonché il sorpasso di un veicolo che si sia arrestato o abbia rallentato in corrispondenza di un attraversamento pedonale per consentire ai pedoni di attraversare la carreggiata."
       }
     },
     {
-      "type": "rule",
-      "text": "Fermata e sosta sono vietate sugli attraversamenti pedonali e sui passaggi per ciclisti.",
-      "source": {
-        "source": "cds-art-158",
-        "ref": "CdS art. 158 c. 1 lett. g",
-        "quote": "g) sui passaggi e attraversamenti pedonali e sui passaggi per ciclisti"
-      }
+      "type": "text",
+      "text": "Sulle strisce pedonali non ci si può né fermare né sostare, neanche lasciando un po' di spazio ai pedoni. Lo stesso vale sui passaggi per ciclisti (CdS art. 158)."
     },
     {
       "type": "bullets",

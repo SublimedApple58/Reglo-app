@@ -1,11 +1,15 @@
 {
   "gate": "gate-v1",
   "topicSlug": "rallentare-e-fermarsi",
-  "checkedAt": "2026-12-17T00:08:49.866Z",
+  "checkedAt": "2026-12-17T01:02:53.426Z",
   "blocksHash": "4dba7be52b83b2d6c1dfef2443777e4e0a9d3f30f62260f00a6e601d518b4cbf",
-  "verifiedBy": null,
-  "passed": false,
-  "questions": null,
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 30,
+    "total": 30,
+    "misses": []
+  },
   "quotes": {
     "found": 4,
     "total": 4,
@@ -44,14 +48,24 @@
       }
     ]
   },
-  "support": null,
+  "support": {
+    "ok": 2,
+    "total": 2,
+    "notSupported": []
+  },
   "structure": [],
   "hintOverlap": {
     "sharedEightWordSequences": 0,
     "examples": []
   },
-  "failures": [
-    "verificatore non eseguito"
-  ],
-  "verifierUsage": null
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 8190,
+    "outputTokens": 1786,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0748
+  }
 }
