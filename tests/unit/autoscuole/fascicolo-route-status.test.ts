@@ -15,8 +15,15 @@ jest.mock("next/server", () => ({
 }));
 jest.mock("@/lib/utils", () => ({ formatError: (e: Error) => e.message }));
 jest.mock("@/lib/service-access", () => ({ requireServiceAccess: () => mockRequireServiceAccess() }));
-jest.mock("@/lib/autoscuole/gestionale", () => ({ isGestionaleEnabled: () => mockIsGestionaleEnabled() }));
-jest.mock("@/lib/autoscuole/cached-service", () => ({ getCachedCompanyServiceLimits: async () => ({}) }));
+// REG-872: la route legge interruttore e scelta sui già iscritti dai limits.
+const mockLimits = jest.fn();
+jest.mock("@/lib/autoscuole/cached-service", () => ({
+  getCachedCompanyServiceLimits: async () =>
+    (await mockIsGestionaleEnabled())
+      ? { gestionaleEnabled: true, gestionaleSince: "2026-12-10T00:00:00.000Z", ...(mockLimits() ?? {}) }
+      : {},
+}));
+const mockMember = { dossierGate: "pending_review" as string | null, dossierApprovedAt: null, createdAt: new Date("2026-12-16T00:00:00Z") };
 jest.mock("@/lib/company-context", () => ({
   ACTIVE_COMPANY_REQUIRED: "ACTIVE_COMPANY_REQUIRED",
   NO_COMPANY_FOUND: "NO_COMPANY_FOUND",
@@ -24,7 +31,7 @@ jest.mock("@/lib/company-context", () => ({
 jest.mock("@/lib/maintenance", () => ({ COMPANY_MAINTENANCE: "COMPANY_MAINTENANCE" }));
 // REG-866: la route legge il cancello dell'allievo accanto al fascicolo.
 jest.mock("@/db/prisma", () => ({
-  prisma: { companyMember: { findFirst: () => Promise.resolve({ dossierGate: "pending_review", dossierApprovedAt: null }) } },
+  prisma: { companyMember: { findFirst: () => Promise.resolve({ ...mockMember }) } },
 }));
 jest.mock("@/lib/autoscuole/student-checks/load-app-dossier", () => ({
   loadAppDossier: () => mockFindUnique(),
@@ -83,4 +90,30 @@ it("allievo con modulo acceso risponde 200 col fascicolo", async () => {
   const res = await call();
   expect(res.status).toBe(200);
   expect(res.body).toMatchObject({ success: true, data: { enabled: true, gate: "pending_review", approvedAt: null } });
+});
+
+describe("REG-872: allievo già iscritto all'accensione del modulo", () => {
+  beforeEach(() => {
+    mockRequireServiceAccess.mockResolvedValue(student);
+    mockIsGestionaleEnabled.mockResolvedValue(true);
+    mockFindUnique.mockResolvedValue({ enabled: true, done: 0, total: 7, complete: false, items: [] });
+    Object.assign(mockMember, { dossierGate: null, createdAt: new Date("2026-11-01T00:00:00Z") });
+  });
+  afterAll(() => {
+    Object.assign(mockMember, { dossierGate: "pending_review", createdAt: new Date("2026-12-16T00:00:00Z") });
+  });
+
+  it("scelta «non disturbarli» (o non ancora fatta): per l'app il fascicolo non c'è", async () => {
+    mockLimits.mockReturnValue({ gestionaleExistingStudents: "skip" });
+    expect(await call()).toEqual({ status: 200, body: { success: true, data: { enabled: false } } });
+    mockLimits.mockReturnValue({});
+    expect(await call()).toEqual({ status: 200, body: { success: true, data: { enabled: false } } });
+    expect(mockFindUnique).not.toHaveBeenCalled();
+  });
+
+  it("scelta «fascicolo a tutti»: fascicolo e cancello chiuso finché non c'è il via", async () => {
+    mockLimits.mockReturnValue({ gestionaleExistingStudents: "dossier" });
+    const res = await call();
+    expect(res.body).toMatchObject({ success: true, data: { enabled: true, gate: "pending_review" } });
+  });
 });

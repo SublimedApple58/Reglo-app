@@ -1,10 +1,11 @@
 import type { Prisma } from "@prisma/client";
 
 import { prisma } from "@/db/prisma";
-import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
 import type { AppDossier, AppDossierItemKey } from "@/lib/autoscuole/student-checks/app-dossier";
 import { loadAppDossier } from "@/lib/autoscuole/student-checks/load-app-dossier";
 
+import { isExistingStudent } from "./existing-students";
+import { loadExistingStudentsPolicy } from "./existing-students-server";
 import { DOSSIER_GATE_PENDING } from "./gate";
 
 /**
@@ -18,6 +19,10 @@ import { DOSSIER_GATE_PENDING } from "./gate";
  *
  * Si decide una volta, al primo accesso. Dopo, il cancello lo apre la
  * segreteria con «Dai il via».
+ *
+ * REG-872: chi era già allievo all'accensione del modulo non passa da qui.
+ * Segue la scelta dell'autoscuola sui già iscritti (`existing-students.ts`),
+ * che il cancello lo ricava alla lettura.
  */
 
 /**
@@ -102,18 +107,25 @@ type Db = Prisma.TransactionClient | typeof prisma;
  * Al «Primo accesso»: chiude il cancello dove serve. Vale per le autoscuole
  * dell'allievo con il modulo acceso e solo se il cancello non è mai stato
  * scritto (`dossierGate` null). Ritorna le autoscuole in cui l'allievo ora
- * aspetta la conferma.
+ * aspetta la conferma. Salta i già iscritti all'accensione (REG-872).
  */
 export async function applyFirstAccessGate(userId: string, db: Db = prisma, now: Date = new Date()): Promise<string[]> {
   const members = await db.companyMember.findMany({
     where: { userId, autoscuolaRole: "STUDENT", dossierGate: null },
-    select: { companyId: true, licenseCategory: true },
+    select: { companyId: true, licenseCategory: true, createdAt: true },
   });
   const gated: string[] = [];
   for (const member of members) {
-    if (!(await isGestionaleEnabled(member.companyId))) continue;
+    // null = modulo spento in quella autoscuola.
+    const policy = await loadExistingStudentsPolicy(member.companyId);
+    if (!policy || isExistingStudent(member, policy)) continue;
     const [dossier, user, documents] = await Promise.all([
-      loadAppDossier({ companyId: member.companyId, studentId: userId, licenseCategory: member.licenseCategory ?? null }, db, now),
+      // Non già iscritto: il contratto su carta non vale (e qui non conta).
+      loadAppDossier(
+        { companyId: member.companyId, studentId: userId, licenseCategory: member.licenseCategory ?? null, contractOnPaper: false },
+        db,
+        now,
+      ),
       db.user.findUnique({
         where: { id: userId },
         select: {

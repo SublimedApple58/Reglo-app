@@ -3,7 +3,8 @@ import { z } from "zod";
 import { prisma } from "@/db/prisma";
 import { toStoredPhone } from "@/lib/phone-e164";
 import { parseBearerToken, getMobileToken } from "@/lib/mobile-auth";
-import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
+import { dossierActiveFor } from "@/lib/autoscuole/fascicolo/existing-students";
+import { loadExistingStudentsPolicy } from "@/lib/autoscuole/fascicolo/existing-students-server";
 import { syncInstructorName } from "@/lib/sync-instructor-name";
 import { composeUserName, userNameFields, userNameFieldsFromFull } from "@/lib/user-name";
 import { formatError } from "@/lib/utils";
@@ -12,8 +13,15 @@ import { formatError } from "@/lib/utils";
  * REG-966 — nome e cognome in un solo posto (`lib/user-name.ts`).
  * L'app nuova manda `firstName` + `lastName`; le vecchie mandano `name` tutto
  * insieme (anche quando cambiano solo il cellulare). A modulo Gestionale
- * acceso il nome lo cambia solo la segreteria: un nome diverso da quello
- * salvato è rifiutato, uno uguale passa (vecchie app che salvano il telefono).
+ * acceso il nome dell'ALLIEVO lo cambia solo la segreteria: un nome diverso
+ * da quello salvato è rifiutato, uno uguale passa (vecchie app che salvano il
+ * telefono).
+ *
+ * REG-872 (criticità D):
+ * - il blocco vale solo per gli allievi con il fascicolo attivo: mai per lo
+ *   staff, né per un già iscritto se l'autoscuola ha scelto di non disturbarli;
+ * - nome rifiutato e cellulare cambiato insieme (le app vecchie li mandano
+ *   sempre insieme): il cellulare si salva lo stesso e il 403 lo dice.
  */
 const updateProfileSchema = z
   .object({
@@ -27,6 +35,19 @@ const updateProfileSchema = z
   });
 
 const NAME_LOCKED_MESSAGE = "Il nome lo cambia la segreteria: chiedi lì.";
+const NAME_LOCKED_PHONE_SAVED_MESSAGE = "Il cellulare è salvato. Il nome lo cambia la segreteria: chiedi lì.";
+
+/** Il nome è della segreteria? Solo per un allievo con il fascicolo attivo (modulo Gestionale acceso). */
+async function nameLockedFor(userId: string, companyId: string | null): Promise<boolean> {
+  if (!companyId) return false;
+  const policy = await loadExistingStudentsPolicy(companyId);
+  if (!policy) return false;
+  const member = await prisma.companyMember.findFirst({
+    where: { companyId, userId },
+    select: { autoscuolaRole: true, createdAt: true },
+  });
+  return member?.autoscuolaRole === "STUDENT" && dossierActiveFor(member, policy);
+}
 
 export async function PATCH(request: Request) {
   try {
@@ -51,7 +72,7 @@ export async function PATCH(request: Request) {
 
     const current = await prisma.user.findUnique({
       where: { id: mobileToken.userId },
-      select: { name: true, firstName: true, lastName: true, activeCompanyId: true },
+      select: { name: true, firstName: true, lastName: true, phone: true, activeCompanyId: true },
     });
     if (!current) {
       return NextResponse.json({ success: false, message: "Utente non trovato." }, { status: 404 });
@@ -66,8 +87,21 @@ export async function PATCH(request: Request) {
     const currentName = composeUserName(current.firstName, current.lastName) || current.name.trim();
     const nameChanges = nameFields !== null && nameFields.name !== currentName;
 
-    if (nameChanges && current.activeCompanyId && (await isGestionaleEnabled(current.activeCompanyId))) {
-      return NextResponse.json({ success: false, message: NAME_LOCKED_MESSAGE, code: "name_locked" }, { status: 403 });
+    if (nameChanges && (await nameLockedFor(mobileToken.userId, current.activeCompanyId))) {
+      // Il nome no, il cellulare sì: non si perde il cambio arrivato insieme.
+      const phoneChanges = phone !== undefined && phone !== current.phone;
+      if (phoneChanges) {
+        await prisma.user.update({ where: { id: mobileToken.userId }, data: { phone } });
+      }
+      return NextResponse.json(
+        {
+          success: false,
+          message: phoneChanges ? NAME_LOCKED_PHONE_SAVED_MESSAGE : NAME_LOCKED_MESSAGE,
+          code: "name_locked",
+          ...(phoneChanges ? { phoneSaved: true } : {}),
+        },
+        { status: 403 },
+      );
     }
 
     const user = await prisma.user.update({

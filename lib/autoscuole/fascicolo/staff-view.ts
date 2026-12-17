@@ -172,7 +172,8 @@ export type StaffFascicoloInput = {
   /** `bySchool`: l'ha caricata la segreteria dal web (REG-965), non l'allievo dall'app. */
   photo: { url: string | null; present: boolean; verifiedAt: string | null; verifiedBy: string | null; bySchool?: boolean };
   signature: { url: string | null; present: boolean; bySchool?: boolean };
-  contract: { signedAt: string | null; docs: Array<{ title: string; body: string }> };
+  /** `onPaper`: già iscritto all'accensione del modulo, firmato su carta (REG-872). */
+  contract: { signedAt: string | null; onPaper?: boolean; docs: Array<{ title: string; body: string }> };
   guardian: {
     firstName: string | null;
     lastName: string | null;
@@ -858,8 +859,12 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
     row(
       "contract",
       "Contratto e privacy",
-      contract.signedAt ? `Firmato da ${firstName} il ${dayLabel(contract.signedAt, today)}` : null,
-      contract.signedAt ? noValue : missingValue("Da firmare"),
+      contract.signedAt
+        ? `Firmato da ${firstName} il ${dayLabel(contract.signedAt, today)}`
+        : contract.onPaper
+          ? "Firmato su carta, prima del gestionale"
+          : null,
+      contract.signedAt || contract.onPaper ? noValue : missingValue("Da firmare"),
       null,
       entries.contract ? "contract" : null,
     ),
