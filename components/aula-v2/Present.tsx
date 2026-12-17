@@ -8,6 +8,7 @@ import type { LivePresentation } from "@/lib/aula/live-presentation";
 import { SlideView } from "./SlideView";
 import { QuizSheet } from "./QuizSheet";
 import { sceneFor } from "@/lib/aula/scenes";
+import { saveResume } from "@/lib/aula/resume";
 import a from "./aula.module.css";
 
 const svg = (d: string, size = 22) => (
@@ -22,6 +23,7 @@ export function AulaPresent({
   initialSlide,
   backHref,
   vista,
+  tema = null,
   initialStep = 0,
 }: {
   pres: LivePresentation;
@@ -29,6 +31,8 @@ export function AulaPresent({
   initialStep?: number;
   backHref: string;
   vista?: string;
+  /** Tema presentato da solo (per «Riprendi»); null = tutto l'argomento. */
+  tema?: string | null;
 }) {
   const router = useRouter();
   const total = pres.slides.length;
@@ -100,6 +104,20 @@ export function AulaPresent({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [go, exit, index, quizFor]);
+
+  // «Riprendi»: a ogni cambio di slide la posizione resta su questo PC.
+  // Le viste delle anteprime (vista=…) non salvano niente.
+  useEffect(() => {
+    if (vista) return;
+    saveResume({
+      chapterNumber: pres.chapterNumber,
+      chapterTitle: pres.chapterTitle,
+      tema,
+      title: (tema ? pres.sections.find((x) => x.slug === tema)?.title : null) ?? pres.chapterTitle,
+      slide: i + 1,
+      total,
+    });
+  }, [i, total, tema, vista, pres]);
 
   const section = [...pres.sections].reverse().find((x) => i >= x.start) ?? null;
   const slide = pres.slides[i];

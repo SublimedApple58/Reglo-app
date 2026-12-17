@@ -1718,3 +1718,82 @@
     font-size: 14px;
   }
 }
+
+/* Card del tema con «Presenta» a parte (REG-978 fase 4): tutta la card apre il
+   tema, il bottone presenta subito. */
+.topicSplit {
+  position: relative;
+  cursor: default;
+}
+.topicSplit:active {
+  transform: none;
+}
+.topicSplit:has(.topicOpen:active) {
+  transform: scale(0.98);
+}
+.topicOpen {
+  border-radius: inherit;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+/* Il tocco vale su tutta la card, bottone «Presenta» escluso. */
+.topicOpen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.topicOpen:focus-visible {
+  outline: none;
+}
+.topicSplit:has(.topicOpen:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.topicPresent {
+  position: relative;
+  z-index: 1;
+  flex: none;
+}
+
+/* «Riprendi»: la card tiene il suo posto, il contenuto entra in dissolvenza. */
+.swap > * {
+  transition: opacity 280ms var(--ease, ease);
+}
+.swapHidden > * {
+  opacity: 0;
+}
+@media (max-width: 520px) {
+  .topicSplit {
+    gap: 12px;
+    padding-right: 14px;
+  }
+  .topicOpen {
+    gap: 14px;
+  }
+  .topicSplit [class*="topicThumb"] {
+    width: 64px;
+    height: 64px;
+  }
+  .topicSplit [class*="topicThumb"] img {
+    width: 54px;
+    height: 54px;
+  }
+  .topicSplit [class*="topicTitle"] {
+    font-size: 17px;
+    line-height: 22px;
+  }
+  .topicPresent {
+    padding: 0 14px !important;
+  }
+}

@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
 import { Button, Row, RowCard, cascade, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
 import { AulaShell, plural, useAulaBase } from "./Shell";
 import { QuizSheet } from "./QuizSheet";
+import { readResume, resumeHref, type AulaResume } from "@/lib/aula/resume";
+import a from "./aula.module.css";
 
 export type HomeChapter = {
   chapterNumber: number;
@@ -25,14 +27,24 @@ export function AulaHome({
   school: string;
   chapters: HomeChapter[];
   decks: number;
-  /** Ultima lezione presentata su questo PC (nell'implementazione: localStorage). */
-  resume: { chapterNumber: number; chapterTitle: string; slug: string; title: string; position: number; total: number; slide: number } | null;
+  /** Solo per le anteprime: «Riprendi» simulato. Se manca, si legge da questo PC (localStorage). */
+  resume?: AulaResume | null;
   quizOpen?: boolean;
 }) {
   const BASE = useAulaBase();
   const router = useRouter();
   const [quiz, setQuiz] = useState(Boolean(quizOpen));
   const first = chapters.find((c) => c.topicCount > 0) ?? null;
+  // «Riprendi» sta sul PC: si legge dopo il montaggio. Fino ad allora la card
+  // tiene il suo spazio vuoto, poi il contenuto entra in dissolvenza.
+  const [saved, setSaved] = useState<AulaResume | null>(resume ?? null);
+  const [ready, setReady] = useState(resume !== undefined);
+  useEffect(() => {
+    if (resume !== undefined) return;
+    setSaved(readResume());
+    setReady(true);
+  }, [resume]);
+  const r = saved;
 
   return (
     <AulaShell school={school}>
@@ -44,34 +56,30 @@ export function AulaHome({
           Le lezioni di teoria, pronte da presentare in classe.
         </p>
 
-        {resume ? (
-          <section className={cx(s.hero, s.heroAction, s.enter)} style={cascade(1)}>
+        {r ? (
+          <section className={cx(s.hero, s.heroAction, s.enter, a.swap, !ready && a.swapHidden)} style={cascade(1)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={quizChapterIconSrc(resume.chapterNumber) ?? ""} alt="" />
+            <img src={quizChapterIconSrc(r.chapterNumber) ?? ""} alt="" />
             <div className={s.heroText}>
-              <h2 className={s.cardTitle}>{resume.title}</h2>
+              <h2 className={s.cardTitle}>{r.title}</h2>
               <p className={cx(s.callout, s.num)} style={{ marginTop: 6 }}>
-                {resume.chapterTitle} · tema {resume.position} di {resume.total} · eri alla slide {resume.slide}
+                {r.tema ? r.chapterTitle : "Tutto l'argomento"} · eri alla slide {r.slide} di {r.total}
               </p>
             </div>
             <div className={s.heroButtons}>
               <Button
                 variant="outline"
-                onClick={() => router.push(`${BASE}/argomenti/${resume.chapterNumber}/temi/${resume.slug}`)}
-              >
-                Apri il tema
-              </Button>
-              <Button
                 onClick={() =>
-                  router.push(`${BASE}/presenta/${resume.chapterNumber}?tema=${resume.slug}&slide=${resume.slide}`)
+                  router.push(r.tema ? `${BASE}/argomenti/${r.chapterNumber}/temi/${r.tema}` : `${BASE}/argomenti/${r.chapterNumber}`)
                 }
               >
-                Riprendi
+                {r.tema ? "Apri il tema" : "Apri l'argomento"}
               </Button>
+              <Button onClick={() => router.push(resumeHref(BASE, r))}>Riprendi</Button>
             </div>
           </section>
         ) : first ? (
-          <section className={cx(s.hero, s.heroAction, s.enter)} style={cascade(1)}>
+          <section className={cx(s.hero, s.heroAction, s.enter, a.swap, !ready && a.swapHidden)} style={cascade(1)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={quizChapterIconSrc(first.chapterNumber) ?? ""} alt="" />
             <div className={s.heroText}>

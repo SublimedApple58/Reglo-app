@@ -22,6 +22,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
   const resume =
     vista === "prima" || !ch2 || !t
       ? null
-      : { chapterNumber: 2, chapterTitle: ch2.description, slug: t.slug, title: t.title, position: 2, total: ch2.topics.length, slide: 7 };
+      : { chapterNumber: 2, chapterTitle: ch2.description, tema: t.slug, title: t.title, slide: 7, total: 24, savedAt: 0 };
   return <AulaHome school={ctx.school} chapters={chapters} decks={decks} resume={resume} quizOpen={vista === "quiz"} />;
 }

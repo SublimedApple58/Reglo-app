@@ -135,8 +135,8 @@ Regole delle scene nuove (Hiro): circa 3 s ad attraversamento e poi pausa, color
 
 1. **Motore generale degli incroci** (`lib/aula/scenes.ts` + `Scene.tsx`): la scena descrive i bracci (angolo, larghezza), il tram con i binari, il Dare precedenza (triangoli a terra), lo spartitraffico e i veicoli (auto, autocarro, autobus/filobus, tram, moto, «noi»). I tracciati si calcolano da braccio di arrivo e braccio di uscita, sulla corsia di destra. «Si ferma al centro» si calcola sul tracciato. Le tre scene di oggi passano al motore nuovo senza cambiare.
 2. **Argomento 14**: una scena per figura, copione dal testo della lezione e didascalia.
-   - Animate: 615, 606, 616, 632 (tre strade); 618, 640, 637, 643, 644, 617, 638 (quattro strade); 662, 659, 660, 661, 663, 664 (cinque strade); 642, 639, 607, 610, 613, 636 (tram); 647, 655, 648, 633 (Dare precedenza); 646, 651, 620 (spartitraffico); 608, 631, 650, 604, 634, 652 (mezzi pesanti).
-   - **Non animate, da segnalare**: 614 (la freccia di A si ferma al centro: non si sa dove va), 654 (strada con precedenza in curva: le frecce di C e R si sovrappongono), 665 (non si capisce se H va a destra o in basso a sinistra), 667, 668, 669 (sette e sei strade: il testo non dice dove vanno i veicoli e le frecce si incrociano). 657 è la stessa situazione di 659 nella stessa slide: si anima solo 659.
+   - Animate: 615, 606, 616, 632 (tre strade); 618, 640, 637, 643, 644, 617 (quattro strade); 662, 659, 660, 661, 663, 664 (cinque strade); 642, 639, 607, 610, 613, 636 (tram); 647, 655, 648, 633 (Dare precedenza); 646, 651, 620 (spartitraffico); 608, 631, 650, 604, 634, 652 (mezzi pesanti).
+   - **Non animate, da segnalare**: 638 (B che aspetta al centro e D che svolta a sinistra si sovrappongono nel disegno: lo prova il test anti-scontro), 614 (la freccia di A si ferma al centro: non si sa dove va), 654 (strada con precedenza in curva: le frecce di C e R si sovrappongono), 665 (non si capisce se H va a destra o in basso a sinistra), 667, 668, 669 (sette e sei strade: il testo non dice dove vanno i veicoli e le frecce si incrociano). 657 è la stessa situazione di 659 nella stessa slide: si anima solo 659.
 3. **Argomento 2**: passaggio a livello con barriere (008: luce rossa, barriere che si abbassano, treno, riapertura), strettoia con senso unico alternato (912: passa prima chi viene di fronte; 913: passiamo per primi), circolazione rotatoria (029: si gira nel senso delle frecce). Una slide con più figure si divide: ogni figura con scena diventa la sua slide.
 4. **Argomento 11, non animato**: «Avere la precedenza non vuol dire correre» e «Rallentare e fermarsi» non hanno figure del quiz a cui legare la scena. Si chiede a Tiziano se legarle a un paragrafo.
 5. **«Riprendi»** in localStorage: ultima presentazione su questo PC (argomento, tema, slide), card sulla home.
@@ -166,8 +166,39 @@ Regole delle scene nuove (Hiro): circa 3 s ad attraversamento e poi pausa, color
   - giro nel browser sul dev: il titolare salva, ricarica, vede «La tua versione» nell'argomento e ripristina, e il dato torna all'originale; l'istruttore entra ma non vede «Modifica»;
   - catture in `/tmp/hiro-anteprime/reg-978/aula-v2/fase3/`.
 - **Come funzionano le scene** (`lib/aula/scenes.ts`, `components/aula-v2/Scene.tsx`): copione e tracciati sono scritti a mano per ogni figura. All'inizio tutti i veicoli sono fermi e c'è la domanda («Chi passa per primo?»); ogni pressione del clicker o della freccia fa muovere il veicolo di turno, in lime, e mostra la riga che spiega il perché, presa dalla lezione. Finiti i passi, la pressione successiva va alla slide dopo; «Riguarda» ricomincia. La figura vera del quiz sta nell'angolo vuoto dell'incrocio. Il viaggio di un veicolo dura 2,5–3,5 s, con partenza e arrivo morbidi: lo ha chiesto Tiziano il 17/12 («le macchine corrono troppo»), perché l'insegnante deve poter commentare mentre la macchina attraversa. I veicoli passano in fila: ognuno parte solo dopo l'arrivo del precedente e 0,9 s di pausa, anche se si preme più volte. La sua riga di testo entra quando parte. Le transizioni d'interfaccia restano a 300–380 ms.
-- **In corso**: fase 4 (via di Hiro 17/12), dettaglio sopra. Punto 1 (motore) in lavorazione.
-- **Prossimo passo**: fase 4, punti 1→7 in ordine. Presentazione dal vivo con le scene anche sugli altri temi candidati (aggiunta 6), «Riprendi» in localStorage sulla home, «Quiz in classe» collegato al live vero (console sul proiettore e telefono dell'allievo). Le rotte `/aula/anteprima` e `lib/aula/v2-preview.ts` si tolgono in fase 6.
+- **Fase 4, punti 1–3 fatti** (commit `0e078e80`, 17/12). Motore generale in `lib/aula/scene-geometry.ts`:
+  - bracci per angolo, guida a destra;
+  - curve ad arco: a destra raggio 60, a sinistra raggio 180;
+  - «al centro» calcolato sul tracciato, con `waitAt`;
+  - la figura del quiz va nell'angolo libero, o al centro di un lato se gli angoli sono tutti occupati (634, 652).
+
+  Dati in `lib/aula/scene-data-14.ts` (35 scene) e `scene-data-2.ts` (008, 912, 913, 029). Disegno in `components/aula-v2/Scene.tsx`, che fa:
+  - tram e binari;
+  - denti e cartello del Dare precedenza;
+  - spartitraffico;
+  - passaggio a livello con luci e barriere;
+  - strettoia e rotatoria.
+
+  `toLive()` in `live-presentation.ts` dà a ogni figura con scena la sua slide. Test: `tests/unit/aula/scenes.test.ts`, 84 verdi; c'è anche il controllo anti-scontro, che segnala la 638. Tavole di controllo (inizio, passo 1, fine) viste una per una: tutto torna.
+- **Fase 4, punto 5 fatto** (17/12):
+  - `lib/aula/resume.ts` (chiave `reglo-aula:riprendi`, 14 giorni, niente a presentazione finita), test in `tests/unit/aula/resume.test.ts`;
+  - `Present.tsx` salva a ogni slide (prop `tema`; non salva con `vista`); `Home.tsx` legge dopo il montaggio, la card tiene il posto e il contenuto entra in dissolvenza. La prop `resume` resta solo per l'anteprima;
+  - card del tema in `Chapter.tsx`: tutta la card apre il tema, bottone secondario «Presenta» a parte. Clic contati (Playwright, 1440 e 390): home → argomento → Presenta = **2**; «Riprendi» = **1** e riparte dalla slide giusta (4 di 26);
+  - «Modifica la lezione» è un bottone secondario vero (`Topic.tsx`); «Fonti della lezione» resta link;
+  - catture in `/tmp/hiro-anteprime/reg-978/aula-v2/fase4/punto5/` (jpg piccoli).
+- **In corso**: fase 4, punto 6 (quiz dal vivo).
+- **Prossimo passo**:
+  6. Punto 6, quiz dal vivo:
+     - `QuizSheet` chiama `createAulaLiveSession`. Oggi l'azione vuole un `lessonId` di `aulaLesson`; per i temi di Reglo serve una variante che accetti l'argomento o le domande del tema;
+     - console v2 al posto di `AulaLiveConsole`, con QR grande e nomi veri;
+     - pagina allievo v2 in `AulaStudentPlayer`;
+     - link del QR **senza lingua**: oggi è `/${locale}/aula-live/${code}` e diventa `/aula-live/<CODE>` (o `/q/<CODE>`). Il middleware fa matcher su tutto tranne api e asset: verifica che la rotta pubblica funzioni senza prefisso.
+  7. Punto 7: tavole e video (`fase4.mjs tavole|video`), percorso guidato con i clic contati, HIRO_SHOT, commit, `HIRO_FASE_FATTA: 4/6`.
+
+  Le rotte `/aula/anteprima` e `lib/aula/v2-preview.ts` si tolgono in fase 6.
+- **Da segnalare a Tiziano a fine fase**:
+  - le figure non animate (638, 614, 654, 665, 667–669);
+  - l'argomento 11 senza figure: vuole legare le scene a un paragrafo?
 - **Decisioni**: piano numerato 006 perché 005 è di REG-979. Nessuna migrazione prevista (copie e autore esistono già; «Riprendi» resta sul PC, in localStorage). Nelle anteprime sono simulati: la «tua versione» e l'aggiornamento di Reglo (due ritocchi al testo), i nomi degli allievi e i numeri del quiz in classe, «Riprendi». Il cestino per togliere un testo resta (c'era nelle Impostazioni). Fix nella sala quiz: i fogli a 390 px uscivano dallo schermo e le opzioni del selettore andavano a capo.
 - **File toccati in fase 3**:
   - nuovi `lib/aula/access.ts`, `lib/aula/catalog.ts`, `lib/aula/live-presentation.ts` (spostato da `v2-preview.ts`) e `lib/actions/aula-theory.actions.ts`;

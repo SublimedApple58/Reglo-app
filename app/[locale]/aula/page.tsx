@@ -11,6 +11,6 @@ export default async function AulaPage({ params }: { params: Promise<{ locale: s
   const res = await pageContext((await params).locale);
   if ("closed" in res) return <AulaClosed message={res.closed} />;
   const { chapters, decks } = await aulaHome(res.ctx);
-  // «Riprendi» (ultima lezione presentata su questo PC) arriva in fase 4.
-  return <AulaHome school={res.ctx.school} chapters={chapters} decks={decks} resume={null} />;
+  // «Riprendi» si legge sul PC (localStorage) dentro AulaHome.
+  return <AulaHome school={res.ctx.school} chapters={chapters} decks={decks} />;
 }

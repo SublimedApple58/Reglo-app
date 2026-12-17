@@ -85,35 +85,49 @@ export function AulaChapter({
         {!empty ? (
           <div className={s.topicGrid}>
             {topics.map((t, i) => (
-              <button
+              // La card apre il tema; «Presenta» parte subito con il tema da solo:
+              // home → argomento → Presenta = 2 clic.
+              <div
                 key={t.id}
-                type="button"
-                className={cx(s.topicCard, s.enter)}
+                className={cx(s.topicCard, a.topicSplit, s.enter)}
                 style={cascade(Math.min(i, 10) * 0.5 + 1)}
-                onClick={() => router.push(`${BASE}/argomenti/${chapterNumber}/temi/${t.slug}`)}
               >
-                <span className={s.topicThumb}>
-                  {t.coverUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={t.coverUrl} alt="" />
-                  ) : null}
-                </span>
-                <span style={{ minWidth: 0 }}>
-                  <span className={s.topicTitle} style={{ display: "block" }}>
-                    {t.title}
+                <button
+                  type="button"
+                  className={a.topicOpen}
+                  onClick={() => router.push(`${BASE}/argomenti/${chapterNumber}/temi/${t.slug}`)}
+                >
+                  <span className={s.topicThumb}>
+                    {t.coverUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={t.coverUrl} alt="" />
+                    ) : null}
                   </span>
-                  <span
-                    className={cx(s.topicSub, s.num)}
-                    style={{ display: "block", color: t.baseChanged ? "var(--ink)" : undefined }}
-                  >
-                    {t.baseChanged
-                      ? "Reglo l'ha aggiornata"
-                      : t.customized
-                        ? "La tua versione"
-                        : plural(t.questionCount, "domanda", "domande")}
+                  <span style={{ minWidth: 0 }}>
+                    <span className={s.topicTitle} style={{ display: "block" }}>
+                      {t.title}
+                    </span>
+                    <span
+                      className={cx(s.topicSub, s.num)}
+                      style={{ display: "block", color: t.baseChanged ? "var(--ink)" : undefined }}
+                    >
+                      {t.baseChanged
+                        ? "Reglo l'ha aggiornata"
+                        : t.customized
+                          ? "La tua versione"
+                          : plural(t.questionCount, "domanda", "domande")}
+                    </span>
                   </span>
-                </span>
-              </button>
+                </button>
+                <Button
+                  size="small"
+                  variant="secondary"
+                  className={a.topicPresent}
+                  onClick={() => router.push(`${BASE}/presenta/${chapterNumber}?tema=${encodeURIComponent(t.slug)}`)}
+                >
+                  Presenta
+                </Button>
+              </div>
             ))}
           </div>
         ) : null}

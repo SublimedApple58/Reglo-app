@@ -26,6 +26,7 @@ export default async function Page({
       initialSlide={Math.max(0, Number(sp.slide ?? 1) - 1)}
       backHref={sp.tema ? `${base}/temi/${sp.tema}` : base}
       initialStep={Number(sp.passo ?? 0)}
+      tema={sp.tema ?? null}
     />
   );
 }

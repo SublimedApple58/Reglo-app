@@ -249,18 +249,18 @@ export function AulaTopic({
                   </Button>
                 </div>
               </section>
-              {isOwner || t.sources.length > 0 ? (
+              {isOwner ? (
+                <div style={{ marginTop: 20 }}>
+                  <Button block variant="secondary" onClick={startEdit}>
+                    Modifica la lezione
+                  </Button>
+                </div>
+              ) : null}
+              {t.sources.length > 0 ? (
                 <div className={a.quietLinks}>
-                  {isOwner ? (
-                    <button type="button" className={a.quietLink} onClick={startEdit}>
-                      Modifica la lezione
-                    </button>
-                  ) : null}
-                  {t.sources.length > 0 ? (
-                    <button type="button" className={a.quietLink} onClick={() => setSources("all")}>
-                      Fonti della lezione
-                    </button>
-                  ) : null}
+                  <button type="button" className={a.quietLink} onClick={() => setSources("all")}>
+                    Fonti della lezione
+                  </button>
                 </div>
               ) : null}
               {mine && isOwner ? (
