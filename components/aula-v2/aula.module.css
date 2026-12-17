@@ -2562,9 +2562,16 @@
 .oneHint > div {
   overflow: hidden;
   min-height: 0;
+  /* Chiusa: nascosta davvero (lettori di schermo, tab) ma solo a chiusura finita. */
+  visibility: hidden;
+  transition: visibility 0s linear 280ms;
 }
 .oneHintOpen {
   grid-template-rows: 1fr;
+}
+.oneHintOpen > div {
+  visibility: visible;
+  transition-delay: 0s;
 }
 .oneHintInner {
   background: var(--ex-fill);
