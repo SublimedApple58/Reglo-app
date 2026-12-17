@@ -199,8 +199,9 @@ Anteprima `/tmp/hiro-anteprime/reg-982/vista-docente.html`. Regole fissate:
   - **Fase 2.1 su STAGING** (17/12, fcc3fc09 + 8b851565). Console «tutte insieme» 1:1 con l'anteprima (`LiveExam.tsx`): semafori a tre luci, domanda minima con figura grande e transizione nella stessa cella, barra #222, card «In classe» senza divisori. Avviso sul telefono «Se esci dalla pagina, lo schermo lo mostra.» (attesa + testata di «tutte insieme»). La parte visibile della 2.2 (domanda minima, «Hanno finito tutti») è già dentro, perché la console doveva essere identica all'anteprima.
   - QA Playwright su staging: reg982 (esteso alle righe della console, alla minima, alla barra e all'avviso) ✓, reg978-aula-chiudi-quiz ✓, aula-live-scroll ✓. Catture e confronti in `/tmp/hiro-anteprime/reg-982/` (`confronto-tutte-insieme-1440.png`, `-390.png`, `staging/`).
   - **Figura a tutta altezza** (17/12, 915a986f, su staging): ritaglio del bianco interno da una mappa calcolata su tutte le 413 GIF (`lib/aula/quiz-image-crop.ts`), `QuizFigure` su console e telefono. QA staging rifatta: reg982 ✓, reg978 ✓, aula-live-scroll ✓. Le GIF sono 250×250 e una versione più grande non esiste: a 1440 la figura è ingrandita circa 1,6–1,8 volte.
-- **In corso**: niente. Aspetto l'ok di Tiziano alla 2.1 (catture).
-- **Prossimo passo**: dopo l'ok → prod della 2.1 (cherry-pick dei commit REG-982 su main se staging ha lavoro altrui). Poi 2.3: e2e della transizione (nessun doppio render a dati uguali). Poi Fase 3 («una alla volta» con la lista a destra, come nella scena 2 dell'anteprima).
+  - **Fase 2.1 IN PROD** (17/12, ok di Tiziano): su main solo i 5 commit REG-982 in cherry-pick (447e50a2), deploy prod READY su app.reglo.it (il chunk del telefono contiene l'avviso e `imageCrop`). Staging riallineato con main (1684167b), REG-981 resta su staging. Niente migrazioni né job.
+- **In corso**: niente. Aspetto il via per la 2.3.
+- **Prossimo passo**: 2.3: e2e della transizione (nessun doppio render a dati uguali). Poi Fase 3 («una alla volta» con la lista a destra, come nella scena 2 dell'anteprima).
 - **Decisioni**:
   - niente realtime nuovo: polling di 1,5 s con battito e `sendBeacon`;
   - tutto in Redis, niente migrazioni, nessun setting nuovo;
