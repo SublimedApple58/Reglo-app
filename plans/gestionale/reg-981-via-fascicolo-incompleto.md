@@ -160,9 +160,15 @@ In tutto circa 2–2,5 giornate di lavoro, più le attese per gli ok.
     - contratto API §6 (`APP_BLOCKED`) per la chat mobile;
     - test: unit 2178/2178, integration 282/282 (nuovo `reg981-app-blocked`), tsc e eslint puliti;
     - catture nuove 11–15 (computer e 390), con i componenti veri e dati simulati.
-- **In corso:** niente.
-- **Prossimo passo:** Fase 4 dopo l'ok di Tiziano alle catture 11–15: doc (INDEX, impact map verso il mobile, `allievi-gia-iscritti.md`), QA Playwright 390/768/1280, merge di `origin/staging`, ship su staging + `pnpm migrate:staging`. Produzione solo con il suo ok.
-- **Da far decidere a Tiziano:** il testo del rifiuto `APP_BLOCKED` («L'autoscuola ha bloccato l'app: completa il fascicolo per rientrare.»); se bloccare anche i quiz (oggi no: solo ciò che dà una guida).
+  - **Fase 4** (17/12 sera, ok di Tiziano alle catture 11–15 e via a staging e produzione):
+    - decisioni: testo di `APP_BLOCKED` approvato così; con l'app bloccata si fermano **anche i quiz**: avvio (libero, scheda, scheda d'esame) e risposte in `quiz-service.ts` (app e sala quiz), più l'accesso in sala col codice quiz (`loginWithQuizCode`); restano leggibili risultati, statistiche e teoria; test `reg981-quiz-blocked`; contratto API §6 aggiornato;
+    - doc: `fascicolo-web.md`, `sala-quiz.md`, `allievi-gia-iscritti.md` (il via a incompleto), INDEX, impact map (blocco su guide e quiz, contratto verso il mobile);
+    - unit 2183/2183, integration 282/282, tsc ed eslint puliti;
+    - merge di `origin/staging`, push ff su `staging`, `migrate:staging` (20261218010000) fatto;
+    - QA Playwright in sola lettura su staging (Autoscuola Reglo) a 1280/768/390: «Blocca app» su Aurora Costa (ha il via, voci da confermare), «Dai il via» su Giulia Prova (aspetta il via), niente scroll orizzontale. Catture in `/tmp/hiro-anteprime/reg-981-qa/`.
+- **In corso:** rilascio in produzione (cherry-pick dei soli commit REG-981 su `origin/main`, `migrate:prod`, push, verifica, poi merge di main in staging).
+- **Prossimo passo:** verifica in prod in sola lettura su Autoscuola Reglo (card Gestionale del backoffice, scheda di un allievo).
+- **Da far decidere a Tiziano:** niente su REG-981.
 - **Decisioni:**
   - regola fissa, niente impostazione;
   - `outstanding` calcolato al momento, non salvato;
