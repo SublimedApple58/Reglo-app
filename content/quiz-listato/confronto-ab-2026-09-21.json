@@ -1,0 +1,1225 @@
+{
+ "listato": {
+  "title": "Listato quiz patente — Conseguimento A-B (italiano)",
+  "page": "https://www.ilportaledellautomobilista.it/web/portale-automobilista/listati-quiz-patenti",
+  "url": "https://www.ilportaledellautomobilista.it/documents/56611/57319/210926_Conseguimento+A-B+italiano.pdf/07091bb8-a16b-4fa1-b921-4fd21fa5b650",
+  "fileName": "210926_Conseguimento A-B italiano.pdf",
+  "lastModified": "2026-09-21T14:20:34Z",
+  "pdfCreated": "2026-09-17",
+  "downloadedAt": "2026-12-17",
+  "sha256": "fc52aaabda2256eaa711b30a85505316c9f563a9d632d210fa8e0c9aa84bf239"
+ },
+ "comparedAt": "2026-12-17T00:31:53.575Z",
+ "counts": {
+  "bank": 7165,
+  "listato": 7020,
+  "same": 7018,
+  "spellingOnly": 2,
+  "answerChanged": 0,
+  "retired": 145,
+  "added": 0
+ },
+ "retiredByChapter": {
+  "1": 15,
+  "2": 4,
+  "3": 24,
+  "4": 10,
+  "5": 1,
+  "6": 3,
+  "7": 2,
+  "8": 5,
+  "9": 3,
+  "10": 3,
+  "11": 5,
+  "12": 1,
+  "13": 5,
+  "14": 1,
+  "15": 1,
+  "16": 8,
+  "17": 14,
+  "18": 2,
+  "19": 2,
+  "20": 25,
+  "21": 3,
+  "23": 4,
+  "25": 4
+ },
+ "retired": [
+  {
+   "externalId": 91002,
+   "argumentId": "01002",
+   "chapter": 1,
+   "answer": false,
+   "imageKey": "quiz/images/552.gif",
+   "text": "La strada rappresentata è composta da due carreggiate"
+  },
+  {
+   "externalId": 91013,
+   "argumentId": "01003",
+   "chapter": 1,
+   "answer": false,
+   "imageKey": "quiz/images/562.gif",
+   "text": "Nella strada rappresentata, la corsia centrale è a doppio senso di circolazione"
+  },
+  {
+   "externalId": 91034,
+   "argumentId": "01005",
+   "chapter": 1,
+   "answer": false,
+   "imageKey": null,
+   "text": "Le strade extraurbane principali possono essere ad un'unica carreggiata"
+  },
+  {
+   "externalId": 91040,
+   "argumentId": "01005",
+   "chapter": 1,
+   "answer": false,
+   "imageKey": null,
+   "text": "Le strade extraurbane principali devono essere dotate di pannelli a messaggio variabile"
+  },
+  {
+   "externalId": 91101,
+   "argumentId": "01011",
+   "chapter": 1,
+   "answer": true,
+   "imageKey": null,
+   "text": "Nelle aree pedonali possono transitare le biciclette"
+  },
+  {
+   "externalId": 91149,
+   "argumentId": "01015",
+   "chapter": 1,
+   "answer": false,
+   "imageKey": null,
+   "text": "Fanno parte della carreggiata le corsie di emergenza delle autostrade"
+  },
+  {
+   "externalId": 91208,
+   "argumentId": "01022",
+   "chapter": 1,
+   "answer": true,
+   "imageKey": null,
+   "text": "Il passo carrabile permette ai veicoli che circolano su una strada pubblica di accedere ad un'area laterale adibita alla sosta"
+  },
+  {
+   "externalId": 91231,
+   "argumentId": "01024",
+   "chapter": 1,
+   "answer": true,
+   "imageKey": null,
+   "text": "I tricicli a motore sono veicoli a motore aventi una velocità massima per costruzione superiore a 45 km/h"
+  },
+  {
+   "externalId": 91235,
+   "argumentId": "01024",
+   "chapter": 1,
+   "answer": false,
+   "imageKey": null,
+   "text": "I tricicli a motore sono veicoli con motore di cilindrata inferiore a 50 cm3 e aventi velocità massima per costruzione fino a 45 km/h"
+  },
+  {
+   "externalId": 91242,
+   "argumentId": "01025",
+   "chapter": 1,
+   "answer": true,
+   "imageKey": null,
+   "text": "La potenza dei quadricicli non leggeri è sempre inferiore o uguale a 15 kW"
+  },
+  {
+   "externalId": 91299,
+   "argumentId": "01052",
+   "chapter": 1,
+   "answer": false,
+   "imageKey": "quiz/images/304.gif",
+   "text": "Il pannello in figura è installato posteriormente ai rimorchi o semirimorchi con massa a pieno carico superiore a 3,5 tonnellate  (304)"
+  },
+  {
+   "externalId": 91351,
+   "argumentId": "01034",
+   "chapter": 1,
+   "answer": false,
+   "imageKey": null,
+   "text": "Bisogna lasciare liberi gli ingressi delle abitazioni private in caso di formazione di code di veicoli"
+  },
+  {
+   "externalId": 91352,
+   "argumentId": "01034",
+   "chapter": 1,
+   "answer": false,
+   "imageKey": null,
+   "text": "Bisogna lasciare liberi i sottovia in caso di traffico intenso"
+  },
+  {
+   "externalId": 91435,
+   "argumentId": "01042",
+   "chapter": 1,
+   "answer": false,
+   "imageKey": null,
+   "text": "Bisogna usare maggiore prudenza nei confronti dei conducenti di tricicli a motore"
+  },
+  {
+   "externalId": 91506,
+   "argumentId": "01049",
+   "chapter": 1,
+   "answer": true,
+   "imageKey": null,
+   "text": "Quando la carreggiata extraurbana è occupata da ciclisti o pedoni, è consigliabile suonare il clacson prima di sorpassarli"
+  },
+  {
+   "externalId": 91773,
+   "argumentId": "02020",
+   "chapter": 2,
+   "answer": false,
+   "imageKey": "quiz/images/909.gif",
+   "text": "Il segnale (A) si trova dopo il segnale (B)  (909)"
+  },
+  {
+   "externalId": 91799,
+   "argumentId": "02022",
+   "chapter": 2,
+   "answer": false,
+   "imageKey": "quiz/images/014.gif",
+   "text": "Il segnale raffigurato preannuncia un eventuale transito di filobus"
+  },
+  {
+   "externalId": 91939,
+   "argumentId": "02034",
+   "chapter": 2,
+   "answer": true,
+   "imageKey": "quiz/images/022.gif",
+   "text": "Il segnale raffigurato può essere integrato dal pannello distanziometrico a tre barre rosse"
+  },
+  {
+   "externalId": 92093,
+   "argumentId": "02046",
+   "chapter": 2,
+   "answer": false,
+   "imageKey": "quiz/images/034.gif",
+   "text": "Il segnale raffigurato può avere al centro una luce gialla fissa"
+  },
+  {
+   "externalId": 92293,
+   "argumentId": "03009",
+   "chapter": 3,
+   "answer": true,
+   "imageKey": "quiz/images/059.gif",
+   "text": "In presenza del segnale raffigurato è consentito l'uso del clacson solo in caso di pericolo immediato"
+  },
+  {
+   "externalId": 92308,
+   "argumentId": "03010",
+   "chapter": 3,
+   "answer": true,
+   "imageKey": "quiz/images/060.gif",
+   "text": "In presenza del segnale raffigurato un autocaravan con massa a pieno carico pari a 4 tonnellate può effettuare manovre di sorpasso"
+  },
+  {
+   "externalId": 92311,
+   "argumentId": "03010",
+   "chapter": 3,
+   "answer": false,
+   "imageKey": "quiz/images/060.gif",
+   "text": "In presenza del segnale raffigurato un autocaravan di massa a pieno carico superiore a 3,5 tonnellate non può sorpassare veicoli a motore"
+  },
+  {
+   "externalId": 92436,
+   "argumentId": "03021",
+   "chapter": 3,
+   "answer": true,
+   "imageKey": "quiz/images/071.gif",
+   "text": "In presenza del segnale raffigurato è consentito il transito ai quadricicli a motore"
+  },
+  {
+   "externalId": 92440,
+   "argumentId": "03021",
+   "chapter": 3,
+   "answer": false,
+   "imageKey": "quiz/images/071.gif",
+   "text": "Il segnale raffigurato vieta il transito ai quadricicli a motore"
+  },
+  {
+   "externalId": 92593,
+   "argumentId": "03035",
+   "chapter": 3,
+   "answer": true,
+   "imageKey": "quiz/images/084.gif",
+   "text": "Il segnale raffigurato non vieta la fermata"
+  },
+  {
+   "externalId": 92599,
+   "argumentId": "03035",
+   "chapter": 3,
+   "answer": false,
+   "imageKey": "quiz/images/949.gif",
+   "text": "Il segnale (A), se integrato con il pannello (B), è divieto di sosta permanente  (949)"
+  },
+  {
+   "externalId": 92600,
+   "argumentId": "03035",
+   "chapter": 3,
+   "answer": false,
+   "imageKey": "quiz/images/084.gif",
+   "text": "Il segnale raffigurato, opportunamente integrato, può vietare la sosta in doppia fila"
+  },
+  {
+   "externalId": 92624,
+   "argumentId": "03038",
+   "chapter": 3,
+   "answer": true,
+   "imageKey": "quiz/images/085.gif",
+   "text": "In presenza del segnale raffigurato è sempre disposta la rimozione forzata del veicolo"
+  },
+  {
+   "externalId": 92634,
+   "argumentId": "03039",
+   "chapter": 3,
+   "answer": true,
+   "imageKey": "quiz/images/086.gif",
+   "text": "Il segnale raffigurato indica un parcheggio autorizzato"
+  },
+  {
+   "externalId": 92635,
+   "argumentId": "03039",
+   "chapter": 3,
+   "answer": true,
+   "imageKey": "quiz/images/086.gif",
+   "text": "Il segnale raffigurato indica un'area attrezzata ed organizzata per sostare a tempo indeterminato, salvo diversa indicazione"
+  },
+  {
+   "externalId": 92636,
+   "argumentId": "03039",
+   "chapter": 3,
+   "answer": true,
+   "imageKey": "quiz/images/086.gif",
+   "text": "Il segnale raffigurato indica un'area di parcheggio e può essere integrato con un pannello che ne indica la distanza"
+  },
+  {
+   "externalId": 92637,
+   "argumentId": "03039",
+   "chapter": 3,
+   "answer": true,
+   "imageKey": "quiz/images/086.gif",
+   "text": "Il segnale raffigurato indica un'area di parcheggio e può essere integrato con un pannello che indica le categorie cui la stessa è riservata"
+  },
+  {
+   "externalId": 92638,
+   "argumentId": "03039",
+   "chapter": 3,
+   "answer": true,
+   "imageKey": "quiz/images/086.gif",
+   "text": "Il segnale raffigurato indica un'area di parcheggio e può essere integrato con pannello che indica le categorie di veicoli esclusi"
+  },
+  {
+   "externalId": 92639,
+   "argumentId": "03039",
+   "chapter": 3,
+   "answer": true,
+   "imageKey": "quiz/images/086.gif",
+   "text": "Il segnale raffigurato indica un'area di parcheggio e può essere integrato con un pannello che ne indica la limitazione nel tempo"
+  },
+  {
+   "externalId": 92640,
+   "argumentId": "03039",
+   "chapter": 3,
+   "answer": true,
+   "imageKey": "quiz/images/086.gif",
+   "text": "Il segnale raffigurato indica un'area di parcheggio e può essere integrato con un pannello che indica l'orario e le tariffe"
+  },
+  {
+   "externalId": 92641,
+   "argumentId": "03039",
+   "chapter": 3,
+   "answer": true,
+   "imageKey": "quiz/images/086.gif",
+   "text": "Il segnale raffigurato indica un'area di parcheggio e può essere integrato con un pannello indicante la disposizione dei veicoli"
+  },
+  {
+   "externalId": 92642,
+   "argumentId": "03039",
+   "chapter": 3,
+   "answer": false,
+   "imageKey": "quiz/images/086.gif",
+   "text": "Il segnale raffigurato indica un'area di sosta con parchimetro"
+  },
+  {
+   "externalId": 92643,
+   "argumentId": "03039",
+   "chapter": 3,
+   "answer": false,
+   "imageKey": "quiz/images/086.gif",
+   "text": "Il segnale raffigurato indica che il parcheggio è ammesso dalle 8.00 alle 20.00"
+  },
+  {
+   "externalId": 92644,
+   "argumentId": "03039",
+   "chapter": 3,
+   "answer": false,
+   "imageKey": "quiz/images/086.gif",
+   "text": "Il segnale raffigurato indica un'area in cui è possibile la sosta al massimo per un'ora"
+  },
+  {
+   "externalId": 92645,
+   "argumentId": "03039",
+   "chapter": 3,
+   "answer": false,
+   "imageKey": "quiz/images/086.gif",
+   "text": "Il segnale raffigurato indica la sosta libera, ma con divieto di fermata"
+  },
+  {
+   "externalId": 92646,
+   "argumentId": "03039",
+   "chapter": 3,
+   "answer": false,
+   "imageKey": "quiz/images/086.gif",
+   "text": "Il segnale raffigurato indica un'area di parcheggio riservato ai veicoli della Polizia di Stato"
+  },
+  {
+   "externalId": 92647,
+   "argumentId": "03039",
+   "chapter": 3,
+   "answer": false,
+   "imageKey": "quiz/images/086.gif",
+   "text": "Il segnale raffigurato indica un'area di parcheggio e può essere integrato con un pannello che indica la superficie disponibile"
+  },
+  {
+   "externalId": 92648,
+   "argumentId": "03039",
+   "chapter": 3,
+   "answer": false,
+   "imageKey": "quiz/images/086.gif",
+   "text": "Il segnale raffigurato indica un'area di parcheggio e può essere integrato con la prescrizione di lasciare la chiave nel quadro"
+  },
+  {
+   "externalId": 92997,
+   "argumentId": "04025",
+   "chapter": 4,
+   "answer": false,
+   "imageKey": "quiz/images/106.gif",
+   "text": "Il segnale raffigurato indica la fine del limite massimo di velocità"
+  },
+  {
+   "externalId": 93010,
+   "argumentId": "04026",
+   "chapter": 4,
+   "answer": false,
+   "imageKey": "quiz/images/107.gif",
+   "text": "Il segnale raffigurato presegnala la progressiva chilometrica oltre la quale è obbligatorio l'uso delle catene"
+  },
+  {
+   "externalId": 93031,
+   "argumentId": "04029",
+   "chapter": 4,
+   "answer": true,
+   "imageKey": "quiz/images/110.gif",
+   "text": "Il segnale raffigurato è posto in corrispondenza di una corsia riservata alle biciclette"
+  },
+  {
+   "externalId": 93033,
+   "argumentId": "04029",
+   "chapter": 4,
+   "answer": true,
+   "imageKey": "quiz/images/110.gif",
+   "text": "Il segnale raffigurato è posto in corrispondenza di un itinerario che si può percorrere solo con le biciclette"
+  },
+  {
+   "externalId": 93042,
+   "argumentId": "04030",
+   "chapter": 4,
+   "answer": true,
+   "imageKey": "quiz/images/111.gif",
+   "text": "Il segnale raffigurato è posto in corrispondenza della fine di una corsia riservata ai ciclisti"
+  },
+  {
+   "externalId": 93050,
+   "argumentId": "04031",
+   "chapter": 4,
+   "answer": true,
+   "imageKey": "quiz/images/112.gif",
+   "text": "Il segnale raffigurato è posto in corrispondenza dell'inizio di una corsia riservata alle biciclette accanto ad un percorso pedonale"
+  },
+  {
+   "externalId": 93053,
+   "argumentId": "04031",
+   "chapter": 4,
+   "answer": true,
+   "imageKey": "quiz/images/112.gif",
+   "text": "Il segnale raffigurato non consente la circolazione dei veicoli a motore"
+  },
+  {
+   "externalId": 93062,
+   "argumentId": "04032",
+   "chapter": 4,
+   "answer": true,
+   "imageKey": "quiz/images/113.gif",
+   "text": "Il segnale raffigurato non consente la circolazione dei veicoli a motore"
+  },
+  {
+   "externalId": 93077,
+   "argumentId": "04034",
+   "chapter": 4,
+   "answer": true,
+   "imageKey": "quiz/images/115.gif",
+   "text": "Il segnale raffigurato è posto in corrispondenza della fine di un percorso misto, riservato sia ai pedoni che alle biciclette"
+  },
+  {
+   "externalId": 93113,
+   "argumentId": "04038",
+   "chapter": 4,
+   "answer": false,
+   "imageKey": "quiz/images/119.gif",
+   "text": "Il segnale raffigurato obbliga a rallentare per essere pronti a fermarsi in caso di segnalazione da parte degli agenti"
+  },
+  {
+   "externalId": 93371,
+   "argumentId": "05019",
+   "chapter": 5,
+   "answer": false,
+   "imageKey": "quiz/images/053.gif",
+   "text": "In presenza del segnale raffigurato si deve usare prudenza nella strettoia perché la circolazione si svolge a doppio senso"
+  },
+  {
+   "externalId": 93602,
+   "argumentId": "06026",
+   "chapter": 6,
+   "answer": false,
+   "imageKey": "quiz/images/535.gif",
+   "text": "L'elemento in figura è posto su un tratto di strada su cui è vietata la sosta  (535)"
+  },
+  {
+   "externalId": 93628,
+   "argumentId": "06029",
+   "chapter": 6,
+   "answer": true,
+   "imageKey": "quiz/images/553.gif",
+   "text": "Nella segnaletica in figura la striscia bianca continua, che separa la carreggiata dalla corsia di emergenza (corsia A), può essere superata solo in caso di necessità (guasto del veicolo, malessere dei viaggiatori)"
+  },
+  {
+   "externalId": 93640,
+   "argumentId": "06030",
+   "chapter": 6,
+   "answer": false,
+   "imageKey": "quiz/images/563.gif",
+   "text": "La striscia trasversale continua in figura indica il punto in cui dobbiamo arrestarci ad un incrocio, se non è regolato  (563)"
+  },
+  {
+   "externalId": 93665,
+   "argumentId": "07002",
+   "chapter": 7,
+   "answer": false,
+   "imageKey": "quiz/images/154.gif",
+   "text": "Quando è accesa la luce verde del semaforo in figura si può proseguire diritto, dando però la precedenza ai pedoni"
+  },
+  {
+   "externalId": 93804,
+   "argumentId": "07017",
+   "chapter": 7,
+   "answer": true,
+   "imageKey": "quiz/images/160.gif",
+   "text": "La luce gialla lampeggiante, del tipo A in figura, può essere posta in punti pericolosi della strada"
+  },
+  {
+   "externalId": 94026,
+   "argumentId": "08013",
+   "chapter": 8,
+   "answer": false,
+   "imageKey": "quiz/images/282.gif",
+   "text": "Il segnale raffigurato indica un cantiere di lavoro lungo 2 chilometri"
+  },
+  {
+   "externalId": 94156,
+   "argumentId": "08025",
+   "chapter": 8,
+   "answer": false,
+   "imageKey": "quiz/images/183.gif",
+   "text": "Il segnale raffigurato si trova su strade extraurbane principali"
+  },
+  {
+   "externalId": 94217,
+   "argumentId": "08032",
+   "chapter": 8,
+   "answer": true,
+   "imageKey": "quiz/images/200.gif",
+   "text": "Il segnale raffigurato abbinato ad una freccia, indica la direzione per un casello autostradale"
+  },
+  {
+   "externalId": 94271,
+   "argumentId": "08038",
+   "chapter": 8,
+   "answer": false,
+   "imageKey": "quiz/images/219.gif",
+   "text": "Il segnale raffigurato indica che bisogna obbligatoriamente dare precedenza ai bambini che attraversano"
+  },
+  {
+   "externalId": 94321,
+   "argumentId": "08044",
+   "chapter": 8,
+   "answer": true,
+   "imageKey": "quiz/images/230.gif",
+   "text": "Il segnale raffigurato ricorda di spegnere il motore in caso di arresto prolungato in galleria"
+  },
+  {
+   "externalId": 94589,
+   "argumentId": "09010",
+   "chapter": 9,
+   "answer": true,
+   "imageKey": "quiz/images/288.gif",
+   "text": "Il segnale raffigurato indica agli autocarri di massa complessiva superiore a 3,5 tonnellate quale corsia debbono percorrere"
+  },
+  {
+   "externalId": 94616,
+   "argumentId": "09013",
+   "chapter": 9,
+   "answer": true,
+   "imageKey": "quiz/images/291.gif",
+   "text": "Il delineatore raffigurato si può trovare anche per evidenziare deviazioni o strettoie della carreggiata"
+  },
+  {
+   "externalId": 94657,
+   "argumentId": "09017",
+   "chapter": 9,
+   "answer": true,
+   "imageKey": "quiz/images/295.gif",
+   "text": "Il delineatore raffigurato è usato per migliorare la visibilità delle curve"
+  },
+  {
+   "externalId": 94909,
+   "argumentId": "10022",
+   "chapter": 10,
+   "answer": true,
+   "imageKey": "quiz/images/143.gif",
+   "text": "Il pannello integrativo in figura (A) può indicare uno o più tornanti"
+  },
+  {
+   "externalId": 94911,
+   "argumentId": "10022",
+   "chapter": 10,
+   "answer": true,
+   "imageKey": "quiz/images/143.gif",
+   "text": "Il pannello integrativo in figura (B) si può trovare sotto il segnale di CURVA o DOPPIA CURVA"
+  },
+  {
+   "externalId": 94936,
+   "argumentId": "10025",
+   "chapter": 10,
+   "answer": true,
+   "imageKey": "quiz/images/927.gif",
+   "text": "Il segnale in figura permette di transitare solo agli autobus  (927)"
+  },
+  {
+   "externalId": 94957,
+   "argumentId": "11001",
+   "chapter": 11,
+   "answer": false,
+   "imageKey": null,
+   "text": "Il conducente deve regolare la velocità in relazione alla propria abilità alla guida"
+  },
+  {
+   "externalId": 94997,
+   "argumentId": "11003",
+   "chapter": 11,
+   "answer": false,
+   "imageKey": null,
+   "text": "E' obbligatorio ridurre la velocità e all'occorrenza fermarsi in prossimità delle fermate degli autobus"
+  },
+  {
+   "externalId": 95063,
+   "argumentId": "11007",
+   "chapter": 11,
+   "answer": false,
+   "imageKey": null,
+   "text": "Si è tenuti a regolare la velocità in funzione del tipo di cambio di velocità"
+  },
+  {
+   "externalId": 95070,
+   "argumentId": "11008",
+   "chapter": 11,
+   "answer": false,
+   "imageKey": null,
+   "text": "La velocità deve essere moderata fuori dai centri abitati"
+  },
+  {
+   "externalId": 95163,
+   "argumentId": "11017",
+   "chapter": 11,
+   "answer": false,
+   "imageKey": null,
+   "text": "Se si percorre una lunga discesa con il cambio in folle e a motore spento, si può avere un'anomalia al differenziale"
+  },
+  {
+   "externalId": 95312,
+   "argumentId": "12012",
+   "chapter": 12,
+   "answer": true,
+   "imageKey": null,
+   "text": "Sulla distanza di sicurezza influisce l'efficienza del freno di servizio"
+  },
+  {
+   "externalId": 95371,
+   "argumentId": "13004",
+   "chapter": 13,
+   "answer": false,
+   "imageKey": null,
+   "text": "Il carico deve essere sistemato sugli autoveicoli in modo da evitare la sporgenza laterale dello stesso per più di tre decimi della lunghezza del veicolo"
+  },
+  {
+   "externalId": 95498,
+   "argumentId": "13018",
+   "chapter": 13,
+   "answer": true,
+   "imageKey": null,
+   "text": "I veicoli senza motore devono circolare il più possibile vicino al margine destro della carreggiata"
+  },
+  {
+   "externalId": 95505,
+   "argumentId": "13018",
+   "chapter": 13,
+   "answer": false,
+   "imageKey": "quiz/images/550.gif",
+   "text": "I veicoli che percorrono una curva, su strada a due corsie per ogni senso di marcia, come in figura, possono marciare oltrepassando la striscia discontinua se la strada è libera  (550)"
+  },
+  {
+   "externalId": 95616,
+   "argumentId": "13029",
+   "chapter": 13,
+   "answer": false,
+   "imageKey": null,
+   "text": "Qualora la linea di margine della carreggiata sia continua, non è consentito effettuare l'inversione di marcia"
+  },
+  {
+   "externalId": 95627,
+   "argumentId": "13030",
+   "chapter": 13,
+   "answer": false,
+   "imageKey": null,
+   "text": "Per immettersi in un incrocio, regolato con circolazione rotatoria, bisogna dare sempre la precedenza ai veicoli già circolanti all'interno della rotatoria"
+  },
+  {
+   "externalId": 95931,
+   "argumentId": "14022",
+   "chapter": 14,
+   "answer": false,
+   "imageKey": "quiz/images/648.gif",
+   "text": "Nella situazione rappresentata in figura il veicolo G transita per primo"
+  },
+  {
+   "externalId": 96183,
+   "argumentId": "15004",
+   "chapter": 15,
+   "answer": true,
+   "imageKey": null,
+   "text": "E' consentito il sorpasso in prossimità o in corrispondenza di passaggi a livello senza barriere se la circolazione è regolata da semafori"
+  },
+  {
+   "externalId": 96314,
+   "argumentId": "16003",
+   "chapter": 16,
+   "answer": false,
+   "imageKey": null,
+   "text": "Prima di iniziare a guidare un autoveicolo, bisogna verificare che le cinture di sicurezza siano dotate di pretensionatore"
+  },
+  {
+   "externalId": 96337,
+   "argumentId": "16006",
+   "chapter": 16,
+   "answer": false,
+   "imageKey": null,
+   "text": "In caso di fermata su strada urbana in cui non esiste il marciapiede rialzato, il conducente deve collocare il veicolo il più vicino possibile al margine destro della carreggiata"
+  },
+  {
+   "externalId": 96392,
+   "argumentId": "16012",
+   "chapter": 16,
+   "answer": false,
+   "imageKey": null,
+   "text": "Fuori dei centri abitati, in caso di impossibilità di collocare il veicolo fuori della carreggiata, il conducente non deve effettuare la sosta"
+  },
+  {
+   "externalId": 96398,
+   "argumentId": "16013",
+   "chapter": 16,
+   "answer": false,
+   "imageKey": null,
+   "text": "E' vietato sostare con autoveicoli o motocicli nei centri abitati, quando non esistano le apposite strisce"
+  },
+  {
+   "externalId": 96427,
+   "argumentId": "16017",
+   "chapter": 16,
+   "answer": true,
+   "imageKey": null,
+   "text": "La sosta è vietata in seconda fila, salvo che si tratti di veicoli a due ruote"
+  },
+  {
+   "externalId": 96447,
+   "argumentId": "16019",
+   "chapter": 16,
+   "answer": false,
+   "imageKey": null,
+   "text": "La sosta, ed anche la fermata, sono vietate negli spazi destinati a servizi di emergenza o di igiene pubblica indicati dalla apposita segnaletica"
+  },
+  {
+   "externalId": 96449,
+   "argumentId": "16020",
+   "chapter": 16,
+   "answer": true,
+   "imageKey": null,
+   "text": "La sosta è vietata, limitatamente alle ore di esercizio, in corrispondenza dei distributori di carburante, e in loro prossimità sino a 5 metri prima e dopo"
+  },
+  {
+   "externalId": 96453,
+   "argumentId": "16020",
+   "chapter": 16,
+   "answer": false,
+   "imageKey": null,
+   "text": "Nel caso in cui la sosta è espressamente vietata da una norma del codice della strada, l'osservanza di tale divieto è comunque condizionata dalla presenza di cartelli segnaletici"
+  },
+  {
+   "externalId": 96499,
+   "argumentId": "17004",
+   "chapter": 17,
+   "answer": false,
+   "imageKey": null,
+   "text": "Chiunque non abbia potuto evitare la caduta di materie viscide, deve deviare il traffico in attesa che l'ente proprietario della strada intervenga per ripristinare le condizioni ottimali"
+  },
+  {
+   "externalId": 96508,
+   "argumentId": "17005",
+   "chapter": 17,
+   "answer": false,
+   "imageKey": null,
+   "text": "Fuori dei centri abitati, di notte, quando mancano o sono insufficienti le luci posteriori di posizione o di emergenza, è consigliabile presegnalare il veicolo fermo sulla carreggiata, con il segnale triangolare mobile di pericolo"
+  },
+  {
+   "externalId": 96509,
+   "argumentId": "17005",
+   "chapter": 17,
+   "answer": false,
+   "imageKey": null,
+   "text": "Il triangolo mobile di pericolo deve essere obbligatoriamente usato per segnalare il veicolo fermo per avaria di notte, se l'ostacolo non è visibile ad almeno 150 metri di distanza"
+  },
+  {
+   "externalId": 96525,
+   "argumentId": "17007",
+   "chapter": 17,
+   "answer": false,
+   "imageKey": null,
+   "text": "Il conducente deve indossare il giubbotto ad alta visibilità di notte, anche nei centri abitati, qualora debba fermarsi sulla carreggiata perché il suo veicolo ha un guasto"
+  },
+  {
+   "externalId": 96526,
+   "argumentId": "17008",
+   "chapter": 17,
+   "answer": true,
+   "imageKey": null,
+   "text": "Sulle autostrade e strade extraurbane principali è vietata la circolazione di velocipedi, ciclomotori, motocicli di cilindrata inferiore a 150 cm3"
+  },
+  {
+   "externalId": 96533,
+   "argumentId": "17008",
+   "chapter": 17,
+   "answer": false,
+   "imageKey": null,
+   "text": "Sulle autostrade e strade extraurbane principali è consigliabile evitare la circolazione di veicoli a tenuta non stagna e con carico scoperto, se trasportano materiali che possono disperdersi"
+  },
+  {
+   "externalId": 96557,
+   "argumentId": "17012",
+   "chapter": 17,
+   "answer": true,
+   "imageKey": null,
+   "text": "E' consentito circolare sulle corsie per la sosta di emergenza delle autostrade e strade extraurbane principali per arrestarsi per avaria del veicolo"
+  },
+  {
+   "externalId": 96597,
+   "argumentId": "17017",
+   "chapter": 17,
+   "answer": false,
+   "imageKey": null,
+   "text": "Sui motocicli è vietato trasportare oggetti che sporgano longitudinalmente rispetto alla sagoma del veicolo"
+  },
+  {
+   "externalId": 96633,
+   "argumentId": "17022",
+   "chapter": 17,
+   "answer": false,
+   "imageKey": null,
+   "text": "Durante le operazioni di traino di un veicolo in avaria, il veicolo trainato deve mantenere accese le luci posteriori in mancanza di altra idonea segnalazione"
+  },
+  {
+   "externalId": 96764,
+   "argumentId": "17038",
+   "chapter": 17,
+   "answer": true,
+   "imageKey": null,
+   "text": "Durante la circolazione, i rimorchi devono essere assicurati con la stessa polizza della motrice"
+  },
+  {
+   "externalId": 96772,
+   "argumentId": "17038",
+   "chapter": 17,
+   "answer": false,
+   "imageKey": null,
+   "text": "Durante la circolazione, i rimorchi con massa massima a pieno carico fino a 3,5 tonnellate, devono essere segnalati con strisce posteriori e laterali retroriflettenti"
+  },
+  {
+   "externalId": 96781,
+   "argumentId": "17038",
+   "chapter": 17,
+   "answer": false,
+   "imageKey": null,
+   "text": "Per i complessi di veicoli con rimorchi fino a 3,5 tonnellate di massa, non vige l'obbligo di apporre nella parte posteriore i contrassegni indicanti i limiti massimi di velocità specifici loro imposti"
+  },
+  {
+   "externalId": 96785,
+   "argumentId": "17038",
+   "chapter": 17,
+   "answer": false,
+   "imageKey": null,
+   "text": "I rimorchi devono essere sottoposti a revisione periodica insieme al veicolo trainante"
+  },
+  {
+   "externalId": 96809,
+   "argumentId": "17040",
+   "chapter": 17,
+   "answer": false,
+   "imageKey": null,
+   "text": "In caso di rottura degli organi di traino di un veicolo, gli stessi possono essere riparati tramite saldatura presso officina specializzata"
+  },
+  {
+   "externalId": 96937,
+   "argumentId": "18016",
+   "chapter": 18,
+   "answer": false,
+   "imageKey": null,
+   "text": "E' consentito l'uso intermittente dei proiettori di profondità (a luce abbagliante), purché l'illuminazione esterna manchi o sia insufficiente"
+  },
+  {
+   "externalId": 96974,
+   "argumentId": "18020",
+   "chapter": 18,
+   "answer": false,
+   "imageKey": "quiz/images/706.gif",
+   "text": "Una spia di colore rosso contrassegnata dal simbolo di figura, se accesa durante la marcia, indica che bisogna cambiare l'olio di lubrificazione del motore"
+  },
+  {
+   "externalId": 97037,
+   "argumentId": "19007",
+   "chapter": 19,
+   "answer": true,
+   "imageKey": null,
+   "text": "I bambini di altezza inferiore a 1,50 metri, quando sono trasportati su una autovettura, devono essere trattenuti da sistemi di ritenuta omologati, adeguati alla loro statura e peso"
+  },
+  {
+   "externalId": 97041,
+   "argumentId": "19007",
+   "chapter": 19,
+   "answer": true,
+   "imageKey": null,
+   "text": "I sistemi di ritenuta per bambini sono classificati in gruppi, in funzione del peso del bambino che possono accogliere"
+  },
+  {
+   "externalId": 97130,
+   "argumentId": "20001",
+   "chapter": 20,
+   "answer": true,
+   "imageKey": null,
+   "text": "E' vietato utilizzare un autoveicolo sulle strade pubbliche quando il veicolo non è coperto dall'assicurazione per la responsabilità civile"
+  },
+  {
+   "externalId": 97155,
+   "argumentId": "20004",
+   "chapter": 20,
+   "answer": false,
+   "imageKey": null,
+   "text": "Con la patente di categoria AM si possono condurre i ciclomotori a due ruote mentre per condurre i ciclomotori a tre ruote occorre la patente A1"
+  },
+  {
+   "externalId": 97169,
+   "argumentId": "20005",
+   "chapter": 20,
+   "answer": false,
+   "imageKey": null,
+   "text": "La patente di categoria A1 abilita alla guida di tutti i motocicli di cilindrata fino a 125 cm3"
+  },
+  {
+   "externalId": 97188,
+   "argumentId": "20007",
+   "chapter": 20,
+   "answer": true,
+   "imageKey": null,
+   "text": "Con la patente di categoria A si possono condurre tutti i tricicli a motore, ma solo se il conducente ha almeno 21 anni"
+  },
+  {
+   "externalId": 97214,
+   "argumentId": "20009",
+   "chapter": 20,
+   "answer": true,
+   "imageKey": null,
+   "text": "La patente di categoria B abilita a condurre le macchine agricole, comprese quelle definite eccezionali"
+  },
+  {
+   "externalId": 97218,
+   "argumentId": "20009",
+   "chapter": 20,
+   "answer": true,
+   "imageKey": null,
+   "text": "La patente di categoria B consente di guidare, solo sul territorio nazionale (Italia) e se il conducente ha almeno 21 anni, i tricicli a motore di potenza superiore a 15 kW"
+  },
+  {
+   "externalId": 97219,
+   "argumentId": "20009",
+   "chapter": 20,
+   "answer": true,
+   "imageKey": null,
+   "text": "La patente di categoria B abilita a condurre gli autocarri di massa massima autorizzata non superiore a 3.500 chilogrammi anche se trainanti un rimorchio leggero (massa fino a 750 chilogrammi)"
+  },
+  {
+   "externalId": 97220,
+   "argumentId": "20009",
+   "chapter": 20,
+   "answer": true,
+   "imageKey": null,
+   "text": "La patente di categoria B consente di condurre tutti i tipi di quadricicli a motore"
+  },
+  {
+   "externalId": 97224,
+   "argumentId": "20009",
+   "chapter": 20,
+   "answer": false,
+   "imageKey": null,
+   "text": "La patente di categoria B, per i primi tre anni dal suo conseguimento, non consente la guida di autovetture aventi una potenza specifica, riferita alla tara, superiore a 55 kW/t o una potenza massima di 70 kW"
+  },
+  {
+   "externalId": 97246,
+   "argumentId": "20011",
+   "chapter": 20,
+   "answer": false,
+   "imageKey": null,
+   "text": "Per condurre un autoveicolo di massa massima autorizzata pari a 4.000 chilogrammi che traina un rimorchio di massa massima autorizzata di 2.000 chilogrammi è sufficiente aver conseguito la patente di categoria BE"
+  },
+  {
+   "externalId": 97255,
+   "argumentId": "20012",
+   "chapter": 20,
+   "answer": true,
+   "imageKey": null,
+   "text": "La patente di guida viene immediatamente ritirata, durante la circolazione, se a seguito di incidente, sono derivate lesioni a persone"
+  },
+  {
+   "externalId": 97268,
+   "argumentId": "20013",
+   "chapter": 20,
+   "answer": true,
+   "imageKey": null,
+   "text": "La revisione della patente di guida può essere disposta a seguito di guida in stato di ebbrezza o sotto l'effetto di sostanze stupefacenti"
+  },
+  {
+   "externalId": 97271,
+   "argumentId": "20013",
+   "chapter": 20,
+   "answer": false,
+   "imageKey": null,
+   "text": "La revisione della patente di guida può essere disposta quando il titolare non è più in possesso dei requisiti morali richiesti"
+  },
+  {
+   "externalId": 97285,
+   "argumentId": "20014",
+   "chapter": 20,
+   "answer": false,
+   "imageKey": null,
+   "text": "La revoca della patente è disposta quando il conducente guida con patente scaduta di validità"
+  },
+  {
+   "externalId": 97289,
+   "argumentId": "20014",
+   "chapter": 20,
+   "answer": false,
+   "imageKey": null,
+   "text": "La revoca della patente può essere disposta dagli organi di polizia"
+  },
+  {
+   "externalId": 97296,
+   "argumentId": "20015",
+   "chapter": 20,
+   "answer": true,
+   "imageKey": null,
+   "text": "La sospensione della patente è disposta quando il conducente guida sotto l'effetto di sostanze stupefacenti"
+  },
+  {
+   "externalId": 97304,
+   "argumentId": "20015",
+   "chapter": 20,
+   "answer": false,
+   "imageKey": null,
+   "text": "La sospensione della patente è disposta quando sorgono dubbi sulla persistenza dei requisiti prescritti"
+  },
+  {
+   "externalId": 97305,
+   "argumentId": "20015",
+   "chapter": 20,
+   "answer": false,
+   "imageKey": null,
+   "text": "La sospensione della patente è disposta contestualmente alla comunicazione di azzeramento dei punti"
+  },
+  {
+   "externalId": 97306,
+   "argumentId": "20015",
+   "chapter": 20,
+   "answer": false,
+   "imageKey": null,
+   "text": "La sospensione della patente può essere disposta quando si superano di 20 km/h i limiti massimi di velocità"
+  },
+  {
+   "externalId": 97316,
+   "argumentId": "20016",
+   "chapter": 20,
+   "answer": true,
+   "imageKey": null,
+   "text": "La frequenza di apposito corso e il superamento di uno specifico esame consentono al titolare di patente A o B di recuperare 6 punti, arrivando al massimo a 20 punti"
+  },
+  {
+   "externalId": 97328,
+   "argumentId": "20016",
+   "chapter": 20,
+   "answer": false,
+   "imageKey": null,
+   "text": "Quando ha esaurito la sua dotazione di punti sulla patente, al conducente viene revocata la patente"
+  },
+  {
+   "externalId": 97338,
+   "argumentId": "20017",
+   "chapter": 20,
+   "answer": true,
+   "imageKey": null,
+   "text": "Guidare sotto l'effetto di sostanze stupefacenti comporta una perdita di punti sulla patente"
+  },
+  {
+   "externalId": 97341,
+   "argumentId": "20017",
+   "chapter": 20,
+   "answer": false,
+   "imageKey": null,
+   "text": "Guidare senza avere con sé la patente comporta una perdita di punti sulla patente"
+  },
+  {
+   "externalId": 97350,
+   "argumentId": "20017",
+   "chapter": 20,
+   "answer": false,
+   "imageKey": null,
+   "text": "Circolare con veicolo che non sia stato sottoposto alla prescritta revisione periodica comporta una perdita di punti sulla patente"
+  },
+  {
+   "externalId": 97363,
+   "argumentId": "20018",
+   "chapter": 20,
+   "answer": false,
+   "imageKey": null,
+   "text": "La patente di guida è confermata a seguito di esito favorevole della prova tecnica di guida (esame di guida) periodica"
+  },
+  {
+   "externalId": 97469,
+   "argumentId": "21011",
+   "chapter": 21,
+   "answer": true,
+   "imageKey": "quiz/images/334.gif",
+   "text": "Il pannello in figura, posto all'interno di una galleria, indica la presenza di una via di fuga  (334)"
+  },
+  {
+   "externalId": 97470,
+   "argumentId": "21011",
+   "chapter": 21,
+   "answer": true,
+   "imageKey": "quiz/images/335.gif",
+   "text": "Il pannello in figura, posto all'interno di una galleria, indica la presenza di un estintore  (335)"
+  },
+  {
+   "externalId": 97471,
+   "argumentId": "21011",
+   "chapter": 21,
+   "answer": false,
+   "imageKey": "quiz/images/334.gif",
+   "text": "Il pannello in figura obbliga a tornare indietro all'imbocco della galleria  (334)"
+  },
+  {
+   "externalId": 97679,
+   "argumentId": "23005",
+   "chapter": 23,
+   "answer": false,
+   "imageKey": null,
+   "text": "La responsabilità civile connessa al sinistro stradale è aggravata dalla mancata copertura assicurativa"
+  },
+  {
+   "externalId": 97682,
+   "argumentId": "23006",
+   "chapter": 23,
+   "answer": true,
+   "imageKey": null,
+   "text": "L'assicurazione obbligatoria RCA copre i danni subiti da persone e/o cose che si trovano in aree pubbliche o aperte al pubblico"
+  },
+  {
+   "externalId": 97693,
+   "argumentId": "23008",
+   "chapter": 23,
+   "answer": true,
+   "imageKey": null,
+   "text": "È vietato utilizzare il veicolo privo di copertura assicurativa sulle strade pubbliche"
+  },
+  {
+   "externalId": 97694,
+   "argumentId": "23008",
+   "chapter": 23,
+   "answer": true,
+   "imageKey": null,
+   "text": "Quando l'assicurazione per la responsabilità civile auto è scaduta di validità si incorre in una sanzione se si circola o si lascia in sosta il veicolo sulle strade pubbliche"
+  },
+  {
+   "externalId": 97899,
+   "argumentId": "25010",
+   "chapter": 25,
+   "answer": false,
+   "imageKey": null,
+   "text": "L'A.B.S. impedisce , durante la frenata , di modificare la traiettoria del veicolo"
+  },
+  {
+   "externalId": 97978,
+   "argumentId": "25019",
+   "chapter": 25,
+   "answer": false,
+   "imageKey": null,
+   "text": "La pressione di gonfiaggio troppo bassa degli pneumatici ne provoca l'anomalo consumo della parte centrale e dei bordi"
+  },
+  {
+   "externalId": 98003,
+   "argumentId": "25021",
+   "chapter": 25,
+   "answer": false,
+   "imageKey": null,
+   "text": "Una frenatura poco efficiente o squilibrata può essere causata dall'insufficiente lubrificazione dei tamburi o dei dischi"
+  },
+  {
+   "externalId": 98018,
+   "argumentId": "25022",
+   "chapter": 25,
+   "answer": false,
+   "imageKey": null,
+   "text": "Le sospensioni di un veicolo a motore servono a mantenere il veicolo fermo anche su strada in pendenza"
+  }
+ ],
+ "answerChanged": [],
+ "spellingOnly": [
+  {
+   "externalId": 96003,
+   "ours": "Nell'incrocio rappresentato nella figura il conducente del veicolo A prima di impegnare l'incrocio deve attendere il transito, nell'ordine, dei veicoli D, E e S",
+   "listato": "Nell'incrocio rappresentato nella figura il conducente del veicolo A prima di impegnare l'incrocio deve attendere il transito, nell'ordine, dei veicoli D, EeS",
+   "n": 23329
+  },
+  {
+   "externalId": 97114,
+   "ours": "I guanti da motociclisti possono avere imbottiture diverse a seconda della stagione",
+   "listato": "I guanti da motociclisti possono avere imbottiture diverse a seconde della stagione",
+   "n": 24440
+  }
+ ],
+ "added": []
+}

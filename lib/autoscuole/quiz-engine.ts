@@ -25,8 +25,9 @@ export async function generateExamQuestions(
     : [];
   const recentQuestionIds = new Set(recentSessions.flatMap((s) => s.questionIds));
 
-  // Get all questions grouped by chapter
+  // Get all questions grouped by chapter (REG-979: mai le ritirate dal listato)
   const questions = await prisma.quizQuestion.findMany({
+    where: { retiredAt: null },
     select: { id: true, chapter: { select: { chapterNumber: true } } },
   });
 
@@ -78,7 +79,7 @@ export async function generateChapterQuestions(
   const statMap = new Map(stats.map((s) => [s.questionId, s]));
 
   const questions = await prisma.quizQuestion.findMany({
-    where: { chapterId },
+    where: { chapterId, retiredAt: null },
     select: { id: true },
   });
 
@@ -109,6 +110,7 @@ export async function generateReviewQuestions(
     where: {
       studentId,
       companyId,
+      question: { retiredAt: null },
     },
     include: { question: { select: { chapterId: true } } },
     orderBy: { lastAnsweredAt: "asc" },
@@ -137,6 +139,7 @@ export async function generateReviewQuestions(
         where: {
           chapterId: { in: Array.from(weakChapterIds) },
           id: { notIn: selected },
+          retiredAt: null,
         },
         select: { id: true },
       });

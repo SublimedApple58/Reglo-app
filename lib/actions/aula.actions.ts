@@ -265,7 +265,7 @@ async function resolveQuestionIds(input: {
   if (input.explicit?.length) return input.explicit;
   if (!input.chapterId) throw new Error("NO_CHAPTER_FOR_QUIZ");
   const rows = await prisma.quizQuestion.findMany({
-    where: { chapterId: input.chapterId },
+    where: { chapterId: input.chapterId, retiredAt: null },
     select: { id: true },
   });
   // shuffle semplice e taglio
@@ -455,7 +455,7 @@ export async function listAulaChapterQuestions(chapterId: string) {
     await requireAulaTeacher();
     const parsed = z.string().uuid().parse(chapterId);
     const questions = await prisma.quizQuestion.findMany({
-      where: { chapterId: parsed },
+      where: { chapterId: parsed, retiredAt: null },
       orderBy: { externalId: "asc" },
       select: { id: true, questionText: true },
     });

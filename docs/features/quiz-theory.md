@@ -8,7 +8,7 @@ Quiz ministeriali per la teoria della patente. Pool globale di domande condiviso
 
 - **QuizChapter** — 25 capitoli ministeriali (`chapterNumber` 1-25, `description`)
 - **QuizHint** — 459 spiegazioni HTML (`externalId`, `title`, `descriptionHtml`)
-- **QuizQuestion** — 7.165 domande vero/falso (`externalId`, `argumentId`, `chapterId` FK, `hintId` FK nullable, `imageKey` nullable, `questionText`, `correctAnswer`)
+- **QuizQuestion** — 7.165 domande vero/falso (`externalId`, `argumentId`, `chapterId` FK, `hintId` FK nullable, `imageKey` nullable, `questionText`, `correctAnswer`, `retiredAt`/`retiredReason` nullable). 7.020 in uso + 145 ritirate (REG-979, vedi sotto)
 
 ### Student tables (companyId + studentId)
 
@@ -76,10 +76,18 @@ Quiz ministeriali per la teoria della patente. Pool globale di domande condiviso
 - Ordine: ratio peggiore prima, poi più vecchie
 - Se < 10 errori, completa con domande dai capitoli deboli
 
+## Domande ritirate dal listato ministeriale (REG-979)
+
+Il banco segue il listato ufficiale «Conseguimento A-B» del Portale dell'Automobilista (versione 21/09/2026: 7.020 affermazioni). Le domande che il listato non ha più **non si cancellano**: `retiredAt` + `retiredReason` (es. `listato-ab-2026-09-21`).
+
+- **Escluse** da: simulazioni d'esame/esercitazione e quiz per capitolo (`quiz-engine.ts`), ripasso errori, schede nuove (`quiz-schede-generator.ts`, `scripts/quiz-schede-seed.ts`), quiz Aula casuali e selettore domande Aula, conteggi capitolo e progressi/readiness (stat filtrate con `question: { retiredAt: null }` in `quiz-service.ts` e `autoscuole-quiz.actions.ts`).
+- **Restano** dove c'è storico: sessioni già fatte e in corso (hanno le loro `questionIds`), risposte, `QuizStudentQuestionStat`, slide Aula che le citano per id.
+- **Listato nuovo**: `npx tsx scripts/quiz-listato/parse.ts <pdf>` (pdftotext; aggiornare META) → `scripts/quiz-listato/compare.ts` (rapporto in `content/quiz-listato/`, `--apply` ritira) → `scripts/quiz-listato/fix-schede.ts --apply` e `fix-text.ts --apply` (grafia ufficiale dei testi del cap. 23; toglie le ritirate dalle schede salvate, standard e giri REG-975: capitolo = tolta, esame = sostituita con una dello stesso capitolo, resta da 30). `--apply` si rifiuta se ci sono risposte cambiate o domande nuove: quelle si decidono a parte.
+
 ## readinessScore (0-100)
 
 Media pesata:
-- % domande tentate su totale (peso 30%)
+- % domande tentate su totale, solo domande in uso (peso 30%)
 - % risposte corrette su tentate (peso 40%)
 - % ultimi 3 esami superati (peso 30%)
 

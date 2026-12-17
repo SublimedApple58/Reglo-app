@@ -210,12 +210,12 @@ export async function getQuizStudentsOverview() {
 
     // Get all question stats
     const allStats = await prisma.quizStudentQuestionStat.findMany({
-      where: { companyId: membership.companyId },
+      where: { companyId: membership.companyId, question: { retiredAt: null } },
       include: { question: { select: { chapterId: true } } },
     });
 
     const chapters = await prisma.quizChapter.findMany({
-      include: { _count: { select: { questions: true } } },
+      include: { _count: { select: { questions: { where: { retiredAt: null } } } } },
     });
     const totalQuestions = chapters.reduce((sum, ch) => sum + ch._count.questions, 0);
     const chapterMap = new Map(chapters.map((ch) => [ch.id, ch]));
@@ -348,10 +348,10 @@ export async function getQuizStudentDetailForStaff(studentId: string) {
       }),
       prisma.quizChapter.findMany({
         orderBy: { chapterNumber: "asc" },
-        include: { _count: { select: { questions: true } } },
+        include: { _count: { select: { questions: { where: { retiredAt: null } } } } },
       }),
       prisma.quizStudentQuestionStat.findMany({
-        where: { companyId: membership.companyId, studentId },
+        where: { companyId: membership.companyId, studentId, question: { retiredAt: null } },
         select: {
           questionId: true,
           timesAnswered: true,

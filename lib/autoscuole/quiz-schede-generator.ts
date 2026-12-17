@@ -89,7 +89,12 @@ async function buildSchede(seed: string): Promise<SchedaRow[]> {
     select: {
       id: true,
       chapterNumber: true,
-      questions: { select: { id: true, argumentId: true }, orderBy: { externalId: "asc" } },
+      // REG-979: le domande ritirate dal listato non entrano nelle schede nuove.
+      questions: {
+        where: { retiredAt: null },
+        select: { id: true, argumentId: true },
+        orderBy: { externalId: "asc" },
+      },
     },
   });
 

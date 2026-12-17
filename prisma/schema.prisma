@@ -2039,15 +2039,20 @@ model QuizHint {
 }
 
 model QuizQuestion {
-  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  externalId    Int      @unique
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  externalId    Int       @unique
   argumentId    String
-  chapterId     String   @db.Uuid
-  hintId        String?  @db.Uuid
+  chapterId     String    @db.Uuid
+  hintId        String?   @db.Uuid
   imageKey      String?
   questionText  String
   correctAnswer Boolean
-  createdAt     DateTime @default(now()) @db.Timestamp(6)
+  createdAt     DateTime  @default(now()) @db.Timestamp(6)
+  /// REG-979: domanda tolta dal listato ministeriale. Non entra più in schede,
+  /// simulazioni ed esercitazioni; resta per lo storico. Mai cancellare righe.
+  retiredAt     DateTime? @db.Timestamp(6)
+  /// Da quale listato è stata ritirata (es. "listato-ab-2026-09-21").
+  retiredReason String?
 
   chapter QuizChapter               @relation(fields: [chapterId], references: [id])
   hint    QuizHint?                 @relation(fields: [hintId], references: [id])
@@ -2057,6 +2062,7 @@ model QuizQuestion {
   @@index([chapterId])
   @@index([hintId])
   @@index([argumentId])
+  @@index([retiredAt])
 }
 
 model QuizSession {
