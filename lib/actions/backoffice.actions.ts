@@ -15,7 +15,7 @@ import { signImpersonationGrant } from "@/lib/impersonation-grant";
 import { normalizeCompanyServices, type ServiceKey } from "@/lib/services";
 import { isGestionaleEnabledInLimits } from "@/lib/autoscuole/gestionale";
 import { backofficeCompanyLimitsSchema } from "@/lib/backoffice/company-limits-schema";
-import { convertCompanyCases } from "@/lib/autoscuole/case-conversion";
+import { applyGestionaleSwitchOn, withGestionaleSince } from "@/lib/autoscuole/gestionale-switch-on";
 import { getTwilioClient, VOICE_WEBHOOK_BASE_URL } from "@/lib/twilio";
 import { telnyxFetch, TELNYX_WEBHOOK_BASE_URL } from "@/lib/telnyx";
 import { getBackofficeIdentity } from "@/lib/backoffice-auth";
@@ -109,51 +109,55 @@ export async function updateCompanyService(input: z.infer<typeof updateCompanySe
 
     const status = payload.status === "active" ? "ACTIVE" : "DISABLED";
 
-    const existing = await prisma.companyService.findFirst({
-      where: { companyId: payload.companyId, serviceKey: payload.serviceKey as ServiceKey },
-    });
+    const serviceKey = payload.serviceKey as ServiceKey;
+    // REG-872: salvataggio del servizio e scritture dell'accensione del
+    // Gestionale (conversione delle pratiche, REG-847) in UNA transazione: se
+    // la conversione fallisce non resta né il modulo acceso né le pratiche a
+    // metà. Gira a ogni salvataggio col modulo acceso (rieseguibile), così
+    // copre anche chi l'aveva acceso prima. Se fallisce, risalvare la riprova.
+    await prisma.$transaction(
+      async (tx) => {
+        const existing = await tx.companyService.findFirst({
+          where: { companyId: payload.companyId, serviceKey },
+        });
+        const previous = (existing?.limits as Record<string, unknown> | null) ?? null;
+        const requested = (payload.limits ?? previous ?? {}) as Record<string, unknown>;
+        const gestionaleOn =
+          serviceKey === "AUTOSCUOLE" && isGestionaleEnabledInLimits(requested);
+        // `gestionaleSince` lo decide il server (prima accensione), non il form.
+        const limits =
+          serviceKey === "AUTOSCUOLE" ? withGestionaleSince(previous, requested, gestionaleOn) : requested;
 
-    if (existing) {
-      await prisma.companyService.update({
-        where: { id: existing.id },
-        data: {
-          status,
-          limits:
-            ((payload.limits ?? (existing.limits as Record<string, unknown> | null) ?? undefined) ??
-            undefined) as Prisma.InputJsonValue | undefined,
-        },
-      });
-    } else {
-      await prisma.companyService.create({
-        data: {
-          companyId: payload.companyId,
-          serviceKey: payload.serviceKey as ServiceKey,
-          status,
-          limits: (payload.limits ?? {}) as Prisma.InputJsonValue,
-        },
-      });
-    }
+        if (existing) {
+          await tx.companyService.update({
+            where: { id: existing.id },
+            data: { status, limits: limits as Prisma.InputJsonValue },
+          });
+        } else {
+          await tx.companyService.create({
+            data: {
+              companyId: payload.companyId,
+              serviceKey,
+              status,
+              limits: limits as Prisma.InputJsonValue,
+            },
+          });
+        }
+
+        if (gestionaleOn) await applyGestionaleSwitchOn(tx, payload.companyId);
+      },
+      { timeout: 30_000, maxWait: 10_000 },
+    );
 
     // I limits AUTOSCUOLE stanno dietro la cache Redis SETTINGS (TTL 5 min):
     // senza invalidazione un flag acceso qui (es. "Consorzio") si vedrebbe
     // solo al prossimo giro di cache. Vedi docs/architecture/performance-playbook.md.
-    if (payload.serviceKey === "AUTOSCUOLE") {
+    // Dopo il commit: prima la cache rileggerebbe i valori vecchi.
+    if (serviceKey === "AUTOSCUOLE") {
       await invalidateAutoscuoleCache({
         companyId: payload.companyId,
         segments: [AUTOSCUOLE_CACHE_SEGMENTS.SETTINGS],
       });
-
-      // REG-847: modulo «Gestionale» acceso → pratiche dell'autoscuola
-      // convertite (collegate ai percorsi, stati nuovi). Idempotente: gira a
-      // ogni salvataggio col modulo acceso, cosi' copre anche chi l'aveva
-      // acceso prima del rilascio. Se fallisce, risalvare la riprova.
-      const saved = await prisma.companyService.findFirst({
-        where: { companyId: payload.companyId, serviceKey: "AUTOSCUOLE" },
-        select: { limits: true },
-      });
-      if (isGestionaleEnabledInLimits(saved?.limits as Record<string, unknown> | null)) {
-        await convertCompanyCases(prisma, payload.companyId);
-      }
     }
 
     return { success: true };
