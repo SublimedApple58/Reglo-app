@@ -483,7 +483,7 @@ export function GroupLessonManageDialog({
     const ok = await run(() => markGroupLessonAllPresent({ groupLessonId }), "Tutti segnati presenti.");
     if (ok) {
       setLesson((prev) =>
-        prev ? { ...prev, participants: prev.participants.map((p) => ({ ...p, attendance: "present" as const })) } : prev,
+        prev ? { ...prev, participants: prev.participants.map((p) => (p.attendance === "pending" ? { ...p, attendance: "present" as const } : p)) } : prev,
       );
     }
   };
