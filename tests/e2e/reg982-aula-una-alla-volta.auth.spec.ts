@@ -73,3 +73,57 @@ test("quiz in classe, una alla volta: semaforo, svelamento e segni", async ({ pa
     await bruno.close();
   }
 });
+
+/**
+ * REG-982 fase 4 — spiegazione dopo lo svelamento. Prima dello svelamento lo
+ * snapshot non la porta; al telefono non arriva mai. «Spiegazione» apre il
+ * riquadro, «Nascondi» lo chiude, la domanda dopo lo richiude da sola.
+ */
+test("quiz in classe, una alla volta: spiegazione e «Nascondi»", async ({ page, baseURL }) => {
+  test.setTimeout(180_000);
+
+  await page.goto("/it/aula/argomenti/14");
+  await page.getByRole("button", { name: "Quiz in classe" }).first().click();
+  await page.getByRole("button", { name: "Prepara il quiz" }).click();
+  await page.waitForURL(/\/aula\/live\/[A-Z0-9]+$/, { timeout: 60_000 });
+  const code = page.url().split("/live/")[1];
+  const j = await (await page.request.post(`${baseURL}/api/aula/live/${code}/join`, { data: { name: "Ezio E2E" } })).json();
+  const pid = j.data.participantId as string;
+  const state = async (asPhone = false) =>
+    (await (await page.request.get(`/api/aula/live/${code}/state${asPhone ? `?participantId=${pid}` : ""}`)).json()).data;
+
+  try {
+    await page.getByRole("button", { name: /Inizia con 1/ }).click({ timeout: 30_000 });
+    // Avanti finché una domanda svelata ha la spiegazione.
+    let found = false;
+    for (let i = 0; i < 10 && !found; i++) {
+      await expect(page.getByText(new RegExp(`Domanda ${i + 1} di`))).toBeVisible({ timeout: 20_000 });
+      expect((await state()).question.hint).toBeNull();
+      await page.getByRole("button", { name: "Mostra la risposta" }).click();
+      await expect(page.locator("[data-right]")).toHaveCount(1, { timeout: 10_000 });
+      expect((await state(true)).question.hint).toBeNull();
+      found = !!(await state()).question.hint;
+      if (!found) await page.getByRole("button", { name: /Prossima domanda|Com'è andata/ }).click();
+    }
+    expect(found).toBe(true);
+
+    const box = page.getByTestId("live-hint");
+    await expect(box).toBeHidden();
+    await page.getByRole("button", { name: "Spiegazione" }).click();
+    await expect(box).toBeVisible();
+    await expect(box.locator("h3")).not.toBeEmpty();
+    await page.getByRole("button", { name: "Nascondi" }).click();
+    await expect(page.getByRole("button", { name: "Spiegazione" })).toBeVisible();
+    await page.getByRole("button", { name: "Spiegazione" }).click();
+    await expect(box).toBeVisible();
+
+    // La domanda dopo: il riquadro si richiude da solo.
+    await page.getByRole("button", { name: /Prossima domanda|Com'è andata/ }).click();
+    await expect(page.getByRole("button", { name: "Mostra la risposta" })).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByTestId("live-hint")).toHaveCount(0);
+  } finally {
+    await page.getByRole("button", { name: "Termina il quiz" }).first().click({ timeout: 10_000 }).catch(() => {});
+    await page.getByRole("button", { name: "Termina il quiz" }).last().click({ timeout: 10_000 }).catch(() => {});
+    await page.getByRole("button", { name: "Chiudi il quiz" }).last().click({ timeout: 10_000 }).catch(() => {});
+  }
+});
