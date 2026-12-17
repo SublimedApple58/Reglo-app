@@ -21,6 +21,7 @@ import {
 import { computePresence, type LivePresenceRow } from "@/lib/aula/live-presence";
 import { QUIZ_IMAGE_CROP } from "@/lib/aula/quiz-image-crop";
 import { hintParagraphs } from "@/components/sala-quiz/api";
+import { hintBlocks, type HintBlock } from "@/lib/aula/hint-blocks";
 
 /**
  * Reglo Aula — logica pubblica del quiz live (lato studente + snapshot proiettore).
@@ -42,7 +43,7 @@ export type LiveQuestionView = {
    * REG-982 fase 4: la spiegazione della domanda, solo alla console e solo
    * dopo lo svelamento (prima non va anticipata). Null se la domanda non ne ha.
    */
-  hint: { title: string; paragraphs: string[] } | null;
+  hint: { title: string; blocks: HintBlock[] } | null;
   /** Presente solo quando la domanda è in reveal. */
   correctAnswer: boolean | null;
 };
@@ -143,7 +144,7 @@ async function loadQuestion(
     imageCrop: q.imageKey ? (QUIZ_IMAGE_CROP[q.imageKey.split("/").pop()!] ?? null) : null,
     hint:
       "hint" in q && q.hint
-        ? { title: q.hint.title, paragraphs: hintParagraphs(q.hint.descriptionHtml) }
+        ? { title: q.hint.title, blocks: hintBlocks(hintParagraphs(q.hint.descriptionHtml)) }
         : null,
     correctAnswer: revealed ? q.correctAnswer : null,
   };
