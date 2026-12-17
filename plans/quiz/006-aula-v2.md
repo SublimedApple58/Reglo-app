@@ -267,7 +267,17 @@ Punti:
   - `git merge origin/staging` nel ramo (`ae287baa`) senza conflitti: l'hotfix Vero/Falso di `main` (`0ff0f3e4`) è identico alla nostra correzione (`parseStoredAnswer`: 1/true/"1"/"true" → true). typecheck, lint e i 124 test di Aula verdi.
   - push ff `HEAD:staging` di `ae287baa` (deploy `reglo-5e6aid1nh`, READY). Poi l'altro terminale ha pushato `3b2032d5` (= `ae287baa` + 3 PNG di icone, deploy `reglo-ahc4uxvg1`, READY): la QA è fatta su quello.
   - QA Playwright su staging.reglo.it (titolare, Autoscuola Reglo via header), catture in `/tmp/hiro-anteprime/reg-978/aula-v2/fase7/`: home Aula, argomento 14 in 1 clic, Presenta al 2°, «Riprendi» in 1 (riparte dalla slide 4), a 1440 e 390; quiz in classe con QR e indirizzo `staging.reglo.it/aula-live`, due telefoni (Vero e Falso: «Giusta!»/«Sbagliata» corretti), 10 domande, «Com'è andata» con classifica e «Le più sbagliate». Nessun errore in pagina.
-- **Prossimo passo**: prove di Tiziano su staging. Produzione solo col suo ok (piano a parte: è anche la prima volta dei contenuti di teoria in prod, vedi REG-978 piano 004).
+- **Fix «Chiudi il quiz»** (17/12, segnalato da Tiziano su staging): il foglio di conferma (`components/sala-quiz/ui` Sheet, z-index 50/51) si apriva sotto la console proiettata e la presentazione (z-index 60), quindi il bottone in alto sembrava morto. Portato a 70/71 in `sala.module.css`. E2E `tests/e2e/reg978-aula-chiudi-quiz.auth.spec.ts`: prima del fix falliva sulla conferma, dopo passa su staging (deploy `reglo-aa6903cj4`). Commit `3f84d4ed` (staging) e `b144bf5b` (main).
+- **IN PRODUZIONE (17/12/2026, scelta (b) di Tiziano: si rilascia senza il parere legale)**:
+  - REG-872 era entrato nel ramo col merge di staging `b92d3d0a`: in prod è andato solo il ramo fino a `0a5f9ea4` (merge `a26f2a8d` su `origin/main`, nessun conflitto, nessun file di REG-872, niente Trigger.dev) più il fix (`b144bf5b`). main = `b144bf5b`, push ff.
+  - Backup JSON (`QuizSession` 336 righe, `_prisma_migrations` 169) in `~/Developer/reglo/.claude-backups/reg-978-prod-20261217-1525/`.
+  - `prisma migrate deploy` dal ramo di rilascio: applicate `20261217010000_reg978_quiz_theory` e `20261218000000_reg978_quiz_topic_sessions` (additive; sessioni intatte).
+  - Import codici: 722 coppie. Copia dal DB dev (identico a staging, stesso hash): 46 fonti, 27 temi, 27 versioni PUBLISHED, 117 codici collegati; hash prod = dev. Le 95 figure R2 esistono nel bucket di prod.
+  - Deploy Vercel `reglo-7r3vl5ni9` READY; app.reglo.it serve la build nuova (impronta dei chunk cambiata), nessun 5xx né errore nei log dopo il deploy.
+  - QA in prod senza login (in prod non c'è un account di prova): pagine Aula → login, `/it/aula-live` e codice inesistente («Questo quiz è chiuso») ok a 390 px, API ok. Le 5 prove con login le fa Tiziano.
+  - Staging riallineato: merge di `origin/main` in staging (`3965a9fa`), tree invariato, REG-872 al suo posto.
+- **PARERE LEGALE SULLE IMMAGINI: ANCORA APERTO dopo il rilascio.** Le lezioni usano le 413 GIF del banco (dataset senza licenza, scaricato da quizpatenteapp.com) e le figure del Regolamento (GU). Tiziano ha scelto di rilasciare e fare il parere dopo. Le vedono: Aula (Macchiavello, Autoscuola Reglo) e la sala quiz delle 3 autoscuole col modulo Teoria (Scuola Guida Ricca, Autoscuola Reglo, Autoscuola Verona Real Drivers).
+- **Prossimo passo**: prove di Tiziano in prod; parere legale; app mobile (coordinata da Hiro).
 - **Da segnalare a Tiziano**:
   - in fase 5 ho cancellato con `rm` 5 catture di prova mie, appena fatte (regola violata, solo file miei di quel giro, rifatti subito);
   - bug in produzione nel quiz dal vivo di Aula di oggi: ogni «Vero» viene contato come «Falso» (corretto qui, va con il rilascio);

@@ -104,10 +104,10 @@ C'è un'alternativa: una colonna additiva `CompanyMember.enrolledBeforeGestional
     - card del backoffice a 390, 768 e 1280: la card vera montata in una pagina locale temporanea larga come il drawer, perché il backoffice ha un login admin suo (pagina tolta);
     - nessuno scroll orizzontale (scrollWidth = innerWidth a tutte le larghezze);
     - immagini in `/tmp/hiro-anteprime/reg-872/`; `git diff | grep FORZATURA` vuoto.
+  - **Fase 4, chiusura** (17/12): design approvato da Tiziano; card del backoffice allineata a «Lasciali come sono»; QA Playwright a 390/768/1280 di card e dialog, nessuno scroll orizzontale dovuto a REG-872 (a 768 l'Agenda sotto il dialog sfora di 5 px col bottone «+»: c'era già, fuori da questo task); merge di `origin/staging` pulito (Aula v2 / REG-978 intatta, nessuna migrazione); tsc, lint, unit 2158/2158, integration 272/272; push fast-forward su `staging` (`40e5515c`), deploy Vercel READY e servito da staging.reglo.it.
 - **In corso:** niente.
-- **Da chiedere a Tiziano (testo):** dialog e card dicono «il contratto su carta vale già / come firmato». Dal 17/12 vale anche la firma del genitore dei minorenni: valutare «e la firma del genitore». Non cambiato perché è un testo che vede il cliente.
-- **Note catture:** in questo Mac manca il browser di Playwright: usare `channel: "chrome"` con video e trace spenti (config temporanea, poi cancellata). Il backoffice ha un login admin suo: per la card si monta la card vera in una pagina locale temporanea.
-- **Prossimo passo:** aspettare l'ok sulle catture. Poi resto della Fase 4 (merge di `origin/staging`, ship su staging, QA) solo col via.
+- **Da chiedere a Tiziano (testo):** dialog e card dicono «il contratto su carta vale già / come firmato». Dal 17/12 vale anche la firma del genitore dei minorenni: valutare «e la firma del genitore».
+- **Prossimo passo:** QA di Tiziano su staging.reglo.it. Produzione solo col suo ok (nessuna migrazione; niente job Trigger toccati).
 - **Decisioni:**
   - vedi «Decisioni di Tiziano sulle domande» e la Fase 1;
   - a modulo spento la scelta resta salvata ma i radio sono disattivati.

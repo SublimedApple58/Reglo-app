@@ -580,16 +580,19 @@
 
 /* ── Foglio (modale) ─────────────────────────────────────────────────────── */
 
+/* Sopra la console del quiz in classe e la presentazione di Aula (z-index 60):
+   a 50/51 il foglio «Chiudere il quiz?» si apriva sotto e il bottone sembrava
+   morto (REG-978, 17/12/2026). */
 .scrim {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: 70;
   background: rgba(0, 0, 0, 0.4);
 }
 .sheetWrap {
   position: fixed;
   inset: 0;
-  z-index: 51;
+  z-index: 71;
   display: grid;
   /* La colonna non supera lo schermo: a 390 px il foglio resta dentro. */
   grid-template-columns: minmax(0, 1fr);

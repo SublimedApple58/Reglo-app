@@ -78,7 +78,7 @@ export function ExistingStudentsDialog({
           Come vuoi gestire gli allievi già iscritti?
         </DialogTitle>
         <DialogDescription className="mt-2 text-[15px] font-medium leading-[1.45] text-[#6a6a6a]">
-          Sono gli allievi che avevi prima di attivare il gestionale. Il contratto che hanno firmato su carta vale già.
+          Sono gli allievi che avevi prima di attivare il gestionale. Il contratto e la firma del genitore che hanno messo su carta valgono già.
         </DialogDescription>
 
         <RadioGroupPrimitive.Root
