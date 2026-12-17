@@ -60,7 +60,7 @@ conversione fallisce, il modulo non resta acceso a metà.
   c'erano già, se lasciarli come sono o chiedere il fascicolo a tutti. Si cambia
   solo dal backoffice (card «Reglo Gestionale»); se manca, la sceglie una volta
   il titolare nella web app.
-- Il contratto su carta dei già iscritti vale come firmato.
+- Il contratto e la firma del genitore su carta dei già iscritti valgono come firmati.
 
 Dettagli in [allievi-gia-iscritti.md](allievi-gia-iscritti.md).
 
