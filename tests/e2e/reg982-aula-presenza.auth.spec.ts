@@ -109,7 +109,8 @@ test("quiz in classe: presenza, a che domanda è e domanda minima", async ({ pag
   } finally {
     // «Termina il quiz» porta a «Com'è andata», da lì si chiude.
     await page.getByRole("button", { name: "Termina il quiz" }).click({ timeout: 10_000 }).catch(() => {});
-    await page.getByRole("button", { name: "Chiudi il quiz" }).last().click({ timeout: 10_000 }).catch(() => {});
+    // Fase 5: a fine «tutte insieme» si esce con «Torna ad Aula».
+    await page.getByRole("button", { name: /Torna ad Aula|Chiudi il quiz/ }).last().click({ timeout: 10_000 }).catch(() => {});
     await anna.ctx.close();
     await bruno.ctx.close();
   }

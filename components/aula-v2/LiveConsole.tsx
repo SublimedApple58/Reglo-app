@@ -11,7 +11,6 @@ import {
   openNextAulaQuestion,
   revealAulaQuestion,
   startAulaExam,
-  startAulaExamReview,
 } from "@/lib/actions/aula.actions";
 import type { LiveSnapshot } from "@/lib/aula/live-public";
 import { useAulaBase } from "./Shell";
@@ -20,6 +19,7 @@ import { QuizFigure } from "./QuizFigure";
 import { useStableImage } from "./useStableImage";
 import { LiveExam } from "./LiveExam";
 import { LiveOne } from "./LiveOne";
+import { LiveReview } from "./LiveReview";
 import { aulaJoinLabel, aulaJoinUrl, aulaPublicOrigin } from "@/lib/aula/public-url";
 
 const POLL_MS = 1500;
@@ -120,11 +120,13 @@ export function AulaLiveRoom({ code }: { code: string }) {
   // REG-982 fase 3: una domanda alla volta (e la correzione di «tutte insieme») ha la sua scena.
   const oneRunning =
     !!snap && !gone && !!snap.question && (status === "QUESTION_OPEN" || status === "QUESTION_REVEALED" || status === "REVIEWING");
+  // REG-982 fase 5: fine di «tutte insieme» con l'approfondimento delle domande.
+  const reviewEnd = !!snap && !gone && ended && snap.mode === "EXAM" && !!snap.summary?.review;
 
   return (
     <div className={s.root}>
       <div className={a.console}>
-        {examRunning || oneRunning ? null : topBar}
+        {examRunning || oneRunning || reviewEnd ? null : topBar}
 
         {gone ? (
           <main className={cx(a.conMain, s.fade)}>
@@ -224,7 +226,9 @@ export function AulaLiveRoom({ code }: { code: string }) {
           />
         ) : null}
 
-        {snap && ended && snap.summary ? (
+        {reviewEnd && snap ? <LiveReview snap={snap} code={code} img={img} onBack={() => router.push(BASE)} /> : null}
+
+        {snap && ended && snap.summary && !reviewEnd ? (
           <>
             <main className={cx(a.conMain, s.fade)}>
               <h1 className={cx(s.largeTitle, a.conTitle)}>
@@ -288,11 +292,6 @@ export function AulaLiveRoom({ code }: { code: string }) {
             </main>
             <div className={a.conBar}>
               <div className={a.conBarText}>{errorLine}</div>
-              {snap.mode === "EXAM" && snap.summary.rows.length ? (
-                <Button variant="outline" busy={busy} onClick={() => void run(() => startAulaExamReview(code))}>
-                  Rivedi le domande
-                </Button>
-              ) : null}
               <Button onClick={() => router.push(BASE)}>Chiudi il quiz</Button>
             </div>
           </>

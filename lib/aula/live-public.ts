@@ -22,6 +22,7 @@ import { computePresence, type LivePresenceRow } from "@/lib/aula/live-presence"
 import { QUIZ_IMAGE_CROP } from "@/lib/aula/quiz-image-crop";
 import { hintParagraphs } from "@/components/sala-quiz/api";
 import { hintBlocks, type HintBlock } from "@/lib/aula/hint-blocks";
+import { reviewRows, type LiveReviewRow } from "@/lib/aula/live-review";
 
 /**
  * Reglo Aula — logica pubblica del quiz live (lato studente + snapshot proiettore).
@@ -65,7 +66,17 @@ export type LiveSummary = {
   rows: { name: string; score: number; answered: number }[];
   /** Le domande più sbagliate (vuote comprese), al massimo 3. */
   hardest: { id: string; text: string; wrong: number }[];
+  /**
+   * REG-982 fase 5, solo per la console (null sul telefono): tutte le domande,
+   * la più sbagliata per prima. `wrong` = chi ha sbagliato, vuote comprese,
+   * in ordine alfabetico; `wrongChoice` = chi ha scelto la risposta sbagliata.
+   */
+  review: LiveReviewRow[] | null;
+  /** Media dei punteggi, arrotondata (null se non c'è nessuno). */
+  average: number | null;
 };
+
+export type { LiveReviewRow };
 
 export type LiveSnapshot = {
   code: string;
@@ -158,6 +169,8 @@ async function buildSummary(
   code: string,
   session: AulaLiveState,
   participants: AulaParticipant[],
+  /** Console (poll senza participantId): anche l'elenco per l'approfondimento. */
+  forConsole = false,
 ): Promise<LiveSummary> {
   const ids = session.questionIds;
   const [allAnswers, rows] = await Promise.all([
@@ -197,8 +210,11 @@ async function buildSummary(
     atMostOneWrong: ranking.filter((r) => total - r.score <= 1).length,
     rows: ranking,
     hardest,
+    review: forConsole ? reviewRows(ids, byId, allAnswers, participants) : null,
+    average: participants.length ? Math.round(right / participants.length) : null,
   };
 }
+
 
 /**
  * REG-982. Telefono (participantId): battito, e niente lista. Console: lista con
@@ -313,7 +329,7 @@ async function buildLiveModeSnapshot(
     title: session.title ?? null,
     names: namesOf(participants),
     answeredCount,
-    summary: session.status === "ENDED" ? await buildSummary(code, session, participants) : null,
+    summary: session.status === "ENDED" ? await buildSummary(code, session, participants, !participantId) : null,
     status: session.status,
     mode: "LIVE",
     ...(await presenceFor(
@@ -459,7 +475,7 @@ async function buildExamSnapshot(
     title: session.title ?? null,
     names: namesOf(participants),
     answeredCount: null,
-    summary: ended ? await buildSummary(code, session, participants) : null,
+    summary: ended ? await buildSummary(code, session, participants, !participantId) : null,
     status: session.status,
     mode: "EXAM",
     ...(await presenceFor(code, session, participants, allAnswers, participantId)),
