@@ -69,6 +69,11 @@
   pattern e checklist in §8b.
 - Le basi «clay leggero» del mobile sono già portate sui componenti condivisi
   (§4b): una pagina nuova si compone con quelli, non con stili fatti a mano.
+- **Niente scroll della pagina nelle schermate a tutto schermo** (sala quiz,
+  console del quiz in classe), a 1440 e a 390 (Tiziano, REG-982, 17/12/2026).
+  Scorre solo il contenuto lungo dentro il suo riquadro (lista «In classe»,
+  spiegazione), marcato `data-scroll-ok`; l'e2e controlla che nient'altro
+  scorra.
 
 ---
 
