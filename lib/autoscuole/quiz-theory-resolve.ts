@@ -22,7 +22,12 @@ export type CompanyCopyLite = {
   blocks: unknown;
   baseVersionId: string;
   updatedAt: Date;
+  /** Piano 008: la versione base da cui è partita la copia (le sue fonti valgono anche per la copia). */
+  baseVersion?: { sourceRefs: unknown } | null;
 };
+
+/** Una citazione mostrata nelle «Fonti» del tema: la frase della legge, parola per parola. */
+export type TheoryQuote = { sourceId: string; ref: string; quote: string };
 
 export type ResolvedTheory = {
   /** "company" = la copia personalizzata dell'autoscuola. */
@@ -34,6 +39,8 @@ export type ResolvedTheory = {
   baseChanged: boolean;
   /** Fonti citate (uuid di QuizTheorySource), senza doppioni, nell'ordine in cui compaiono. */
   sourceIds: string[];
+  /** Citazioni delle regole e delle affermazioni (`claims`), senza doppioni. */
+  quotes: TheoryQuote[];
   updatedAt: Date | null;
 };
 
@@ -56,7 +63,8 @@ export function resolveTopicContent(
         blocks: parsed.data,
         publishedVersionId: published?.id ?? null,
         baseChanged: !!published && published.id !== copy.baseVersionId,
-        sourceIds: collectSourceIds(parsed.data),
+        sourceIds: collectSourceIds(parsed.data, copy.baseVersion?.sourceRefs),
+        quotes: collectQuotes(parsed.data, copy.baseVersion?.sourceRefs),
         updatedAt: copy.updatedAt,
       };
     }
@@ -70,13 +78,16 @@ export function resolveTopicContent(
     publishedVersionId: published.id,
     baseChanged: false,
     sourceIds: collectSourceIds(parsed.data, published.sourceRefs),
+    quotes: collectQuotes(parsed.data, published.sourceRefs),
     updatedAt: published.publishedAt,
   };
 }
 
 /**
- * Fonti di un tema: citazioni delle regole, figure dei segnali e (solo per la
- * versione base) i riferimenti al programma d'esame salvati in `sourceRefs`.
+ * Fonti di un tema: citazioni delle regole, figure dei segnali e i riferimenti
+ * salvati in `sourceRefs` della versione base (programma d'esame e, dal piano
+ * 008, le affermazioni `claims`). Per la copia di un'autoscuola si passano i
+ * `sourceRefs` della versione base da cui è partita.
  */
 export function collectSourceIds(blocks: TheoryBlocks, sourceRefs?: unknown): string[] {
   const ids: string[] = [];
@@ -93,6 +104,30 @@ export function collectSourceIds(blocks: TheoryBlocks, sourceRefs?: unknown): st
     }
   }
   return ids;
+}
+
+/**
+ * Citazioni da mostrare nelle «Fonti»: quelle dei blocchi `rule` e quelle di
+ * `sourceRefs` con kind `rule` o `claim` (il programma d'esame no: è un
+ * riferimento, non una regola). Niente doppioni (stessa fonte e stessa frase).
+ */
+export function collectQuotes(blocks: TheoryBlocks, sourceRefs?: unknown): TheoryQuote[] {
+  const out: TheoryQuote[] = [];
+  const add = (sourceId: unknown, ref: unknown, quote: unknown) => {
+    if (typeof sourceId !== "string" || !sourceId || typeof quote !== "string" || !quote) return;
+    if (out.some((q) => q.sourceId === sourceId && q.quote === quote)) return;
+    out.push({ sourceId, ref: typeof ref === "string" ? ref : "", quote });
+  };
+  for (const b of blocks) if (b.type === "rule") add(b.source.sourceId, b.source.ref, b.source.quote);
+  if (Array.isArray(sourceRefs)) {
+    for (const r of sourceRefs) {
+      if (!r || typeof r !== "object") continue;
+      const x = r as { sourceId?: unknown; ref?: unknown; quote?: unknown; kind?: unknown };
+      if (x.kind === "program") continue;
+      add(x.sourceId, x.ref, x.quote);
+    }
+  }
+  return out;
 }
 
 /** Dicitura da mostrare accanto a una fonte. */

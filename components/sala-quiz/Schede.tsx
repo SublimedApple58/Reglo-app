@@ -156,6 +156,7 @@ export function Schede({
       <main key="study" className={cx(s.screen, s.fade)} style={{ paddingTop: 4, paddingBottom: 48 }}>
         <TopicGrid
           topics={theory.topics}
+          chapterNumber={theory.chapter.chapterNumber}
           onOpen={(slug) => onOpenTopic?.(theory.chapter.chapterNumber, slug)}
         />
       </main>

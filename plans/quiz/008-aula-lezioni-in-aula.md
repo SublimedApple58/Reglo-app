@@ -28,6 +28,12 @@ Vogliamo lezioni per un istruttore che fa lezione in aula: discorsive, essenzial
 14. **Una frase di spiegazione per ogni segnale**: campo nuovo `explanation` nel blocco `sign`, riempito per tutti gli argomenti, argomento 2 compreso. Si vede nel foglio che si apre toccando il segnale.
 15. **Anteprime, verifiche e catture solo da desktop (1440 px).** Il mobile web conta poco: sul telefono le lezioni si rifaranno dentro l'app mobile. Niente tempo sui 390 px per queste lezioni.
 
+## Decisioni di Tiziano sulla fase 2 (18/12/2026): approvata
+16. **Il metodo per leggere gli incroci resta solo nella lezione di studio**, non nelle slide.
+17. **La frase su chiave e sterzo in discesa si tiene** come condotta (senza claim).
+18. **La lezione in aula dell'11 con una sola figura va bene così** per ora.
+19. **Incroci oltre i 2.500 caratteri e «STOP» a schermo nel 14: ok così.**
+
 Dove il testo sotto propone altro, valgono queste decisioni.
 
 ---

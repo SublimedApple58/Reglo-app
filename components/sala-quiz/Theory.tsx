@@ -1,22 +1,27 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import {
   salaApi,
   type TheoryBlock,
   type TheoryPage,
   type TheorySource,
+  type TheorySourceRef,
   type TheoryTopicResponse,
   type TheoryTopicSummary,
 } from "./api";
-import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
-import { Bone, Button, IconBack, IconButton, ProgressBar, Sheet, cascade, cx } from "./ui";
+import { Bone, Button, IconBack, IconButton, Sheet, cascade, cx } from "./ui";
 import s from "./sala.module.css";
 
 /**
  * Lezioni di teoria nella sala quiz (REG-978). Il contenuto è quello
  * dell'autoscuola (la sua copia del tema o l'originale Reglo): la pagina non
  * fa differenze. Piano: plans/quiz/004-teoria-lezioni.md, fase 8.
+ *
+ * Piano 008 (fase 3): la lezione si legge «a passi» (impaginazione B
+ * approvata): una sezione per schermata, indice a sinistra, «Indietro» e
+ * «Avanti» in basso, segnali che si aprono con la loro spiegazione, «Ricorda»,
+ * «Fonti» e il quiz del tema all'ultimo passo.
  */
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -26,13 +31,68 @@ function progressLine(t: { questionCount: number; progress: TheoryTopicSummary["
   return `${t.progress.attemptedCount} di ${t.questionCount} domande fatte`;
 }
 
+// ── Temi già caricati (prefetch) ──────────────────────────────────────────────
+
+/**
+ * Il tema si chiede appena il dito (o il mouse) arriva sulla card: quando la
+ * lezione si apre i dati ci sono già e non passa lo scheletro. All'apertura si
+ * richiede comunque, per avere i progressi aggiornati, e si aggiorna in silenzio.
+ * Le immagini sono URL firmati a tempo: la cache dura poco.
+ */
+const TOPIC_TTL_MS = 2 * 60 * 1000;
+const topicCache = new Map<string, { at: number; data?: TheoryTopicResponse; pending?: Promise<TheoryTopicResponse> }>();
+const topicKey = (chapterNumber: number, slug: string) => `${chapterNumber}/${slug}`;
+
+function cachedTopic(chapterNumber: number, slug: string): TheoryTopicResponse | null {
+  const hit = topicCache.get(topicKey(chapterNumber, slug));
+  return hit?.data && Date.now() - hit.at < TOPIC_TTL_MS ? hit.data : null;
+}
+
+function loadTopic(chapterNumber: number, slug: string): Promise<TheoryTopicResponse> {
+  const key = topicKey(chapterNumber, slug);
+  const hit = topicCache.get(key);
+  if (hit?.pending) return hit.pending;
+  const pending = salaApi.theoryTopic(chapterNumber, slug).then(
+    (data) => {
+      topicCache.set(key, { at: Date.now(), data });
+      preloadImages(data.topic.blocks);
+      return data;
+    },
+    (e) => {
+      topicCache.delete(key);
+      throw e;
+    },
+  );
+  topicCache.set(key, { at: hit?.at ?? 0, data: hit?.data, pending });
+  return pending;
+}
+
+export function prefetchTopic(chapterNumber: number, slug: string) {
+  if (cachedTopic(chapterNumber, slug) || topicCache.get(topicKey(chapterNumber, slug))?.pending) return;
+  loadTopic(chapterNumber, slug).catch(() => undefined);
+}
+
+/** Le figure si scaricano insieme ai dati: aprendo un passo non compaiono a pezzi. */
+function preloadImages(blocks: TheoryBlock[]) {
+  if (typeof window === "undefined") return;
+  for (const b of blocks) {
+    if ((b.type === "sign" || b.type === "image") && b.imageUrl) {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = b.imageUrl;
+    }
+  }
+}
+
 // ── Elenco dei temi di un argomento ───────────────────────────────────────────
 
 export function TopicGrid({
   topics,
+  chapterNumber,
   onOpen,
 }: {
   topics: TheoryTopicSummary[] | null;
+  chapterNumber?: number;
   onOpen: (slug: string) => void;
 }) {
   if (!topics) {
@@ -50,6 +110,7 @@ export function TopicGrid({
       </div>
     );
   }
+  const warm = (slug: string) => (chapterNumber ? prefetchTopic(chapterNumber, slug) : undefined);
   return (
     <div className={s.topicGrid}>
       {topics.map((t, i) => (
@@ -58,6 +119,9 @@ export function TopicGrid({
           type="button"
           className={cx(s.topicCard, s.enter)}
           style={cascade(Math.min(i, 10) * 0.5)}
+          onPointerEnter={() => warm(t.slug)}
+          onPointerDown={() => warm(t.slug)}
+          onFocus={() => warm(t.slug)}
           onClick={() => onOpen(t.slug)}
           data-testid="sala-topic"
         >
@@ -83,50 +147,108 @@ export function TopicGrid({
 
 // ── Il testo della lezione ────────────────────────────────────────────────────
 
+type SignBlock = Extract<TheoryBlock, { type: "sign" }>;
+type ImageBlock = Extract<TheoryBlock, { type: "image" }>;
+
 type Group =
-  | { kind: "signs"; items: Extract<TheoryBlock, { type: "sign" }>[] }
+  | { kind: "signs"; items: SignBlock[] }
+  | { kind: "ricorda"; title: string; items: string[] }
   | { kind: "block"; block: Exclude<TheoryBlock, { type: "sign" }> };
 
-/** I segnali uno dopo l'altro stanno in una galleria. */
-function groupBlocks(blocks: TheoryBlock[]): Group[] {
+const isRicorda = (title: string) => title.trim().toLowerCase() === "ricorda";
+
+/** I segnali uno dopo l'altro stanno in una galleria; «Ricorda» + elenco in un riquadro. */
+function groupBlocks(blocks: TheoryBlock[], plain = false): Group[] {
   const out: Group[] = [];
-  for (const b of blocks) {
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i];
     if (b.type === "sign") {
       const last = out[out.length - 1];
       if (last?.kind === "signs") last.items.push(b);
       else out.push({ kind: "signs", items: [b] });
+    } else if (!plain && b.type === "heading" && isRicorda(b.text) && blocks[i + 1]?.type === "bullets") {
+      out.push({ kind: "ricorda", title: b.text, items: (blocks[i + 1] as { items: string[] }).items });
+      i++;
     } else out.push({ kind: "block", block: b });
   }
   return out;
 }
 
+export type SignView = { name: string; imageUrl: string | null; explanation?: string };
+
+function SignTile({ sign, onOpen }: { sign: SignBlock; onOpen?: (v: SignView) => void }) {
+  const body = (
+    <>
+      <span className={s.signImg}>
+        {sign.imageUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={sign.imageUrl} alt="" />
+        ) : null}
+      </span>
+      <span className={s.signName}>{sign.name}</span>
+    </>
+  );
+  if (!onOpen) {
+    return (
+      <span className={s.sign} role="img" aria-label={sign.name}>
+        {body}
+      </span>
+    );
+  }
+  return (
+    <button
+      type="button"
+      className={cx(s.sign, s.signBtn)}
+      onClick={() => onOpen({ name: sign.name, imageUrl: sign.imageUrl, explanation: sign.explanation })}
+      data-testid="sala-sign"
+    >
+      {body}
+    </button>
+  );
+}
+
+function RicordaBox({ title, items }: { title: string; items: string[] }) {
+  return (
+    <section className={s.ricorda}>
+      <h2>{title}</h2>
+      <ol>
+        {items.map((it, j) => (
+          <li key={j}>
+            <span className={cx(s.ricordaN, s.num)}>{j + 1}</span>
+            <span>{it}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 export function LessonBody({
-  page,
+  blocks,
   onSource,
+  onSign,
+  plain,
 }: {
-  page: TheoryPage;
+  blocks: TheoryBlock[];
   onSource: (sourceId: string, quote: string) => void;
+  /** Segnali toccabili: si aprono con la loro spiegazione. */
+  onSign?: (sign: SignView) => void;
+  /** Impaginazione di prima (pagina del tema in Aula, che resta com'è): niente riquadro «Ricorda». */
+  plain?: boolean;
 }) {
   return (
     <div className={s.article}>
-      {groupBlocks(page.blocks).map((g, i) => {
+      {groupBlocks(blocks, plain).map((g, i) => {
         if (g.kind === "signs") {
           return (
             <div key={i} className={s.signs}>
               {g.items.map((sign, j) => (
-                <figure key={j} className={s.sign} style={{ margin: 0 }}>
-                  <div className={s.signImg}>
-                    {sign.imageUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={sign.imageUrl} alt={sign.name} />
-                    ) : null}
-                  </div>
-                  <figcaption className={s.signName}>{sign.name}</figcaption>
-                </figure>
+                <SignTile key={j} sign={sign} onOpen={onSign} />
               ))}
             </div>
           );
         }
+        if (g.kind === "ricorda") return <RicordaBox key={i} title={g.title} items={g.items} />;
         const b = g.block;
         switch (b.type) {
           case "heading":
@@ -162,15 +284,7 @@ export function LessonBody({
               </p>
             );
           case "image":
-            return (
-              <figure key={i} className={s.figure}>
-                {b.imageUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={b.imageUrl} alt={b.caption ?? ""} />
-                ) : null}
-                {b.caption ? <figcaption>{b.caption}</figcaption> : null}
-              </figure>
-            );
+            return <FigureBlock key={i} b={b} />;
           case "quizRef":
             return b.question ? (
               <p key={i}>
@@ -184,6 +298,42 @@ export function LessonBody({
   );
 }
 
+function FigureBlock({ b }: { b: ImageBlock & { imageUrl: string | null } }) {
+  return (
+    <figure className={s.figure}>
+      {b.imageUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={b.imageUrl} alt={b.caption ?? ""} />
+      ) : null}
+      {b.caption ? <figcaption>{b.caption}</figcaption> : null}
+    </figure>
+  );
+}
+
+/** Il segnale toccato: grande, con il nome e la frase che lo spiega. */
+export function SignSheet({ sign, onClose }: { sign: SignView | null; onClose: () => void }) {
+  // Durante la chiusura il foglio resta montato: tiene l'ultimo segnale, non si svuota.
+  const last = useRef<SignView | null>(null);
+  if (sign) last.current = sign;
+  const v = sign ?? last.current;
+  return (
+    <Sheet open={sign !== null} onClose={onClose} label={v?.name ?? "Segnale"}>
+      {v ? (
+        <div className={s.signSheet}>
+          <div className={s.signSheetTile}>
+            {v.imageUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={v.imageUrl} alt="" />
+            ) : null}
+          </div>
+          <h2 className={s.section}>{v.name}</h2>
+          {v.explanation ? <p className={s.signSheetText}>{v.explanation}</p> : null}
+        </div>
+      ) : null}
+    </Sheet>
+  );
+}
+
 // ── Fonti ─────────────────────────────────────────────────────────────────────
 
 function itDate(iso: string | null) {
@@ -192,16 +342,40 @@ function itDate(iso: string | null) {
   return `${Number(d)}/${Number(m)}/${y}`;
 }
 
-/** Le citazioni della lezione, fonte per fonte. */
+/** Le citazioni della lezione, fonte per fonte (regole e affermazioni del tema). */
 function quotesBySource(page: TheoryPage) {
+  const all: TheorySourceRef[] = [
+    ...page.blocks.flatMap((b) => (b.type === "rule" ? [b.source] : [])),
+    ...(page.quotes ?? []),
+  ];
   const map = new Map<string, Array<{ ref: string; quote: string }>>();
-  for (const b of page.blocks) {
-    if (b.type !== "rule") continue;
-    const list = map.get(b.source.sourceId) ?? [];
-    if (!list.some((q) => q.quote === b.source.quote)) list.push({ ref: b.source.ref, quote: b.source.quote });
-    map.set(b.source.sourceId, list);
+  for (const q of all) {
+    const list = map.get(q.sourceId) ?? [];
+    if (!list.some((x) => x.quote === q.quote)) list.push({ ref: q.ref, quote: q.quote });
+    map.set(q.sourceId, list);
   }
   return map;
+}
+
+/** «CdS artt. 147, 148 · Regolamento art. 87»: le fonti in una riga, raggruppate per atto. */
+export function sourcesLine(sources: TheorySource[]): string {
+  const byAct = new Map<string, string[]>();
+  for (const src of sources) {
+    const act = src.ref.startsWith("D.Lgs. 285/1992")
+      ? "CdS"
+      : src.ref.startsWith("D.P.R. 495/1992")
+        ? "Regolamento"
+        : src.ref.replace(/\s+art\..*$/, "");
+    const num = src.ref.match(/art\.\s*(\d+)/)?.[1];
+    const list = byAct.get(act) ?? [];
+    if (num && !list.includes(num)) list.push(num);
+    byAct.set(act, list);
+  }
+  return Array.from(byAct.entries())
+    .map(([act, nums]) =>
+      nums.length ? `${act} ${nums.length > 1 ? "artt." : "art."} ${nums.sort((a, b) => +a - +b).join(", ")}` : act,
+    )
+    .join(" · ");
 }
 
 export function SourcesSheet({
@@ -267,39 +441,39 @@ export function SourcesSheet({
   );
 }
 
-// ── Pagina del tema ───────────────────────────────────────────────────────────
+// ── Pagina del tema, a passi ──────────────────────────────────────────────────
+
+type Step = { title: string; blocks: TheoryBlock[]; ricorda: boolean };
+
+/** Un passo per titolo; quello che viene prima del primo titolo è l'introduzione. */
+export function splitSteps(blocks: TheoryBlock[]): Step[] {
+  const steps: Step[] = [{ title: "Introduzione", blocks: [], ricorda: false }];
+  for (const b of blocks) {
+    if (b.type === "heading") steps.push({ title: b.text, blocks: [], ricorda: isRicorda(b.text) });
+    else steps[steps.length - 1].blocks.push(b);
+  }
+  return steps.filter((st, i) => i > 0 || st.blocks.length > 0);
+}
 
 export function TopicSkeleton() {
   return (
-    <>
-      <div className={s.screenHead} style={{ paddingTop: 32, paddingBottom: 20 }}>
+    <div className={s.steps}>
+      <nav className={s.stepRail}>
         <Bone w={44} h={44} r={22} />
-        <Bone w={520} h={44} r={10} style={{ marginTop: 20 }} />
-        <Bone w={300} h={20} r={6} style={{ marginTop: 14 }} />
+        <Bone w={140} h={16} r={6} style={{ marginTop: 28 }} />
+        <Bone w="80%" h={26} r={8} style={{ marginTop: 10 }} />
+        {[0, 1, 2, 3].map((i) => (
+          <Bone key={i} w="70%" h={20} r={6} style={{ marginTop: i ? 24 : 32 }} />
+        ))}
+      </nav>
+      <div className={s.stepPage}>
+        <Bone w={160} h={16} r={6} />
+        <Bone w="60%" h={38} r={10} style={{ marginTop: 12 }} />
+        {[100, 92, 96, 70].map((w, i) => (
+          <Bone key={i} w={`${w}%`} h={20} r={6} style={{ marginTop: i ? 14 : 28 }} />
+        ))}
       </div>
-      <main className={s.screen} style={{ paddingTop: 12, paddingBottom: 48 }}>
-        <div className={s.lessonCols}>
-          <div className={s.article}>
-            {[92, 100, 76, 0, 64, 100, 88].map((w, i) =>
-              w === 0 ? (
-                <div key={i} className={s.signs}>
-                  {[0, 1, 2].map((j) => (
-                    <Bone key={j} h={150} r={18} />
-                  ))}
-                </div>
-              ) : (
-                <Bone key={i} w={`${w}%`} h={20} r={6} />
-              ),
-            )}
-          </div>
-          <div className={cx(s.hero, s.asideCard)}>
-            <Bone w={160} h={24} r={6} />
-            <Bone w="90%" h={18} r={6} style={{ marginTop: 12 }} />
-            <Bone h={56} r={12} style={{ marginTop: 24 }} />
-          </div>
-        </div>
-      </main>
-    </>
+    </div>
   );
 }
 
@@ -322,15 +496,18 @@ export function TopicView({
   onStartQuiz: (topicId: string, title: string) => void;
   onError: (e: unknown) => void;
 }) {
-  const [data, setData] = useState<TheoryTopicResponse | null>(null);
+  const [data, setData] = useState<TheoryTopicResponse | null>(() => cachedTopic(chapterNumber, slug));
   const [sources, setSources] = useState<{ sourceId: string; quote: string } | null | "all">(null);
-  const scroller = useRef<HTMLElement>(null);
+  const [sign, setSign] = useState<SignView | null>(null);
+  const [cur, setCur] = useState(0);
+  const [seen, setSeen] = useState(0);
+  const pager = useRef<HTMLDivElement>(null);
+  const foot = useRef<HTMLDivElement>(null);
+  const curRef = useRef(0);
 
   useEffect(() => {
     let alive = true;
-    setData(null);
-    salaApi
-      .theoryTopic(chapterNumber, slug)
+    loadTopic(chapterNumber, slug)
       .then((d) => alive && setData(d))
       .catch((e) => alive && onError(e));
     return () => {
@@ -339,114 +516,219 @@ export function TopicView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapterNumber, slug]);
 
+  const steps = data ? splitSteps(data.topic.blocks) : [];
+  const n = steps.length;
+
+  // La riga sopra il piede segue lo scorrimento in tempo reale (niente render per fotogramma).
+  const paint = useCallback(() => {
+    const el = pager.current;
+    if (!el || !el.clientWidth) return;
+    const f = el.scrollLeft / el.clientWidth;
+    foot.current?.style.setProperty("--p", String(Math.min(1, (f + 1) / Math.max(1, n))));
+    const k = Math.max(0, Math.min(n - 1, Math.round(f)));
+    if (k !== curRef.current) {
+      curRef.current = k;
+      setCur(k);
+      setSeen((x) => Math.max(x, k));
+    }
+  }, [n]);
+
+  useLayoutEffect(() => {
+    paint();
+  }, [paint, data]);
+
+  useEffect(() => {
+    const el = pager.current;
+    if (!el) return;
+    let raf = 0;
+    const onScroll = () => {
+      if (!raf)
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          paint();
+        });
+    };
+    // Cambiando la larghezza della finestra si resta sul passo in cui si era.
+    const onResize = () => {
+      el.scrollLeft = curRef.current * el.clientWidth;
+      paint();
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      cancelAnimationFrame(raf);
+    };
+  }, [paint, data]);
+
+  const go = useCallback((k: number) => {
+    const el = pager.current;
+    if (!el) return;
+    el.scrollTo({ left: k * el.clientWidth, behavior: "smooth" });
+  }, []);
+
+  const sheetOpen = sources !== null || sign !== null;
+  useEffect(() => {
+    if (sheetOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight" && curRef.current < n - 1) go(curRef.current + 1);
+      if (e.key === "ArrowLeft" && curRef.current > 0) go(curRef.current - 1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [sheetOpen, n, go]);
+
+  // All'ultimo passo il tema dopo è già pronto.
+  const nextSlug = data?.next?.slug;
+  useEffect(() => {
+    if (nextSlug && n > 0 && cur >= n - 1) prefetchTopic(chapterNumber, nextSlug);
+  }, [cur, n, nextSlug, chapterNumber]);
+
   if (!data) return <TopicSkeleton />;
   const t = data.topic;
   const busy = busyKey === `topic:${t.id}`;
   const p = t.progress;
+  const last = cur >= n - 1;
+  const quizLine =
+    linked && p && p.attemptedCount > 0
+      ? `${p.attemptedCount} di ${t.questionCount} domande fatte`
+      : plural(t.questionCount, "domanda", "domande");
 
   return (
     <>
-      <div className={s.screenHead} style={{ paddingTop: 32, paddingBottom: 20 }}>
-        <IconButton label="Indietro" onClick={onBack}>
-          <IconBack />
-        </IconButton>
-        <h1
-          className={cx(s.largeTitle, s.lessonTitle, s.enter)}
-          style={{ ...cascade(0), marginTop: 20, display: "flex", alignItems: "center", gap: 16 }}
-        >
-          {quizChapterIconSrc(data.chapter.chapterNumber) ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className={s.lessonIcon} src={quizChapterIconSrc(data.chapter.chapterNumber)!} alt="" />
-          ) : null}
-          <span style={{ minWidth: 0 }}>{t.title}</span>
-        </h1>
-        <p className={cx(s.callout, s.enter, s.num)} style={{ ...cascade(0), marginTop: 8 }}>
-          {data.chapter.description} · tema {t.position} di {t.topicCount}
-        </p>
-      </div>
-
-      <main ref={scroller} className={s.screen} style={{ paddingTop: 12, paddingBottom: 56 }} data-testid="sala-lesson">
-        <div className={s.lessonCols}>
-          <div className={cx(s.enter)} style={cascade(1)}>
-            <LessonBody page={t} onSource={(sourceId, quote) => setSources({ sourceId, quote })} />
-
-            {data.prev || data.next ? (
-              <nav className={s.topicNav} aria-label="Altri temi">
-                {data.prev ? (
-                  <button type="button" className={s.topicNavBtn} onClick={() => onOpenTopic(data.prev!.slug)}>
-                    <span>Tema precedente</span>
-                    <b>{data.prev.title}</b>
-                  </button>
-                ) : (
-                  <span />
-                )}
-                {data.next ? (
-                  <button
-                    type="button"
-                    className={cx(s.topicNavBtn, s.topicNavNext)}
-                    onClick={() => onOpenTopic(data.next!.slug)}
-                  >
-                    <span>Tema successivo</span>
-                    <b>{data.next.title}</b>
-                  </button>
-                ) : null}
-              </nav>
-            ) : null}
-          </div>
-
-          <aside className={cx(s.lessonAside, s.enter)} style={cascade(2)}>
-            <section className={cx(s.hero, s.asideCard, s.asideQuiz)}>
-              <h2 className={s.section}>Quiz del tema</h2>
-              <p className={cx(s.callout, s.num)} style={{ marginTop: 8, fontSize: 17, lineHeight: "24px" }}>
-                {t.questionCount > 20
-                  ? `20 domande alla volta fra le ${t.questionCount} di questo tema, con la correzione subito.`
-                  : `Le ${plural(t.questionCount, "domanda", "domande")} di questo tema, con la correzione subito.`}
-              </p>
-              {linked && p && p.attemptedCount > 0 ? (
-                <div style={{ marginTop: 20 }}>
-                  <ProgressBar value={t.questionCount ? (p.attemptedCount / t.questionCount) * 100 : 0} />
-                  <p className={cx(s.meta, s.num)} style={{ marginTop: 10 }}>
-                    {p.attemptedCount} di {t.questionCount} fatte · {plural(p.correctCount, "giusta", "giuste")}
-                  </p>
-                </div>
-              ) : null}
-              <div style={{ marginTop: 24 }}>
-                <Button
-                  block
-                  busy={busy}
-                  disabled={t.questionCount === 0}
-                  onClick={() => onStartQuiz(t.id, t.title)}
-                  testId="sala-topic-quiz"
+      <div className={cx(s.steps, s.fade)} data-testid="sala-lesson">
+        <nav className={s.stepRail} aria-label="In questa lezione">
+          <IconButton label="Indietro" onClick={onBack}>
+            <IconBack />
+          </IconButton>
+          <p className={s.stepKicker}>{data.chapter.description}</p>
+          <h2 className={s.stepRailTitle}>{t.title}</h2>
+          <ol className={s.stepIdx}>
+            {steps.map((st, k) => (
+              <li key={k}>
+                <button
+                  type="button"
+                  className={cx(k === cur && s.stepOn, k <= seen && k !== cur && s.stepDone)}
+                  aria-current={k === cur ? "step" : undefined}
+                  onClick={() => go(k)}
                 >
-                  Fai il quiz del tema
-                </Button>
-              </div>
-            </section>
-            {t.sources.length > 0 ? (
-              <div style={{ marginTop: 16 }}>
-                <Button variant="outline" block onClick={() => setSources("all")}>
-                  Fonti della lezione
-                </Button>
-              </div>
-            ) : null}
-          </aside>
-        </div>
-      </main>
+                  <i className={s.num}>{k + 1}</i>
+                  <span>{st.title}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </nav>
 
-      <div className={cx(s.bottombar, s.lessonBar)}>
-        <div className={cx(s.lessonBarText, s.num)}>
-          <b>Quiz del tema</b>
-          <span>
-            {linked && p && p.attemptedCount > 0
-              ? `${p.attemptedCount} di ${t.questionCount} domande fatte`
-              : plural(t.questionCount, "domanda", "domande")}
-          </span>
+        <div ref={pager} className={s.stepPager}>
+          {steps.map((st, k) => (
+            <article key={k} className={s.stepPage} aria-hidden={k !== cur || undefined}>
+              <div className={s.stepInner}>
+                {k === 0 ? (
+                  <>
+                    <p className={s.stepKicker} style={{ marginTop: 0 }}>
+                      {data.chapter.description}
+                    </p>
+                    <h1 className={s.stepTitle}>{t.title}</h1>
+                  </>
+                ) : !st.ricorda ? (
+                  <h1 className={s.stepTitle}>{st.title}</h1>
+                ) : null}
+                {st.ricorda && st.blocks[0]?.type === "bullets" ? (
+                  <>
+                    <RicordaBox title={st.title} items={st.blocks[0].items} />
+                    {st.blocks.length > 1 ? (
+                      <div style={{ marginTop: 24 }}>
+                        <LessonBody
+                          blocks={st.blocks.slice(1)}
+                          onSource={(sourceId, quote) => setSources({ sourceId, quote })}
+                          onSign={setSign}
+                        />
+                      </div>
+                    ) : null}
+                  </>
+                ) : (
+                  <>
+                    {k > 0 && st.ricorda ? <h1 className={s.stepTitle}>{st.title}</h1> : null}
+                    <LessonBody
+                      blocks={st.blocks}
+                      onSource={(sourceId, quote) => setSources({ sourceId, quote })}
+                      onSign={setSign}
+                    />
+                  </>
+                )}
+
+                {k === n - 1 ? (
+                  <div className={s.stepEnd}>
+                    {t.sources.length > 0 ? (
+                      <p className={s.stepSources}>
+                        Fonti:{" "}
+                        <button type="button" onClick={() => setSources("all")} data-testid="sala-lesson-sources">
+                          {sourcesLine(t.sources)}
+                        </button>
+                        {t.sources.some((x) => x.notice) ? " · testo non ufficiale" : null}
+                      </p>
+                    ) : null}
+                    {data.next ? (
+                      <button
+                        type="button"
+                        className={s.stepNextTopic}
+                        onPointerEnter={() => prefetchTopic(chapterNumber, data.next!.slug)}
+                        onClick={() => onOpenTopic(data.next!.slug)}
+                      >
+                        <span>Tema successivo</span>
+                        <b>{data.next.title}</b>
+                      </button>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+            </article>
+          ))}
         </div>
-        <Button busy={busy} disabled={t.questionCount === 0} onClick={() => onStartQuiz(t.id, t.title)}>
-          Fai il quiz
-        </Button>
       </div>
 
+      <div ref={foot} className={cx(s.bottombar, s.stepFoot)}>
+        <button
+          type="button"
+          className={s.stepBack}
+          disabled={cur === 0}
+          aria-hidden={cur === 0 || undefined}
+          onClick={() => go(cur - 1)}
+        >
+          Indietro
+        </button>
+        <div className={s.stepFootRight}>
+          {last ? (
+            <span key="line" className={cx(s.meta, s.num, s.fade)} data-testid="sala-lesson-quizline">
+              {quizLine}
+            </span>
+          ) : null}
+          {last ? (
+            <Button
+              key="quiz"
+              className={s.stepCta}
+              busy={busy}
+              disabled={t.questionCount === 0}
+              onClick={() => onStartQuiz(t.id, t.title)}
+              testId="sala-topic-quiz"
+            >
+              <span key="q" className={s.fade}>
+                Fai il quiz del tema
+              </span>
+            </Button>
+          ) : (
+            <Button key="next" className={s.stepCta} onClick={() => go(cur + 1)} testId="sala-lesson-next">
+              <span key="n" className={s.fade}>
+                Avanti
+              </span>
+            </Button>
+          )}
+        </div>
+      </div>
+
+      <SignSheet sign={sign} onClose={() => setSign(null)} />
       <SourcesSheet
         page={t}
         open={sources !== null}
@@ -472,14 +754,16 @@ export function LessonSheet({
 }) {
   const [data, setData] = useState<TheoryTopicResponse | null>(null);
   const [focus, setFocus] = useState<{ sourceId: string; quote: string } | null>(null);
+  const [sign, setSign] = useState<SignView | null>(null);
   const key = topic ? `${topic.chapterNumber}/${topic.slug}` : null;
 
   useEffect(() => {
     if (!topic) return;
     let alive = true;
-    setData((d) => (d && `${d.chapter.chapterNumber}/${d.topic.slug}` === key ? d : null));
-    salaApi
-      .theoryTopic(topic.chapterNumber, topic.slug)
+    setData((d) =>
+      d && `${d.chapter.chapterNumber}/${d.topic.slug}` === key ? d : cachedTopic(topic.chapterNumber, topic.slug),
+    );
+    loadTopic(topic.chapterNumber, topic.slug)
       .then((d) => alive && setData(d))
       .catch((e) => alive && onError(e));
     return () => {
@@ -507,7 +791,11 @@ export function LessonSheet({
           {data.chapter.description}
         </p>
         <div style={{ marginTop: 32 }}>
-          <LessonBody page={data.topic} onSource={(sourceId, quote) => setFocus({ sourceId, quote })} />
+          <LessonBody
+            blocks={data.topic.blocks}
+            onSource={(sourceId, quote) => setFocus({ sourceId, quote })}
+            onSign={setSign}
+          />
         </div>
         <div style={{ marginTop: 40 }}>
           <Button block onClick={onClose}>
@@ -520,10 +808,11 @@ export function LessonSheet({
 
   return (
     <>
-      <Sheet open={topic !== null && focus === null} onClose={onClose} label="Ripassa il tema" wide>
+      <Sheet open={topic !== null && focus === null && sign === null} onClose={onClose} label="Ripassa il tema" wide>
         {body}
       </Sheet>
       <SourcesSheet page={data?.topic ?? null} open={focus !== null} focus={focus} onClose={() => setFocus(null)} />
+      <SignSheet sign={sign} onClose={() => setSign(null)} />
     </>
   );
 }

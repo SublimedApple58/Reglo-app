@@ -243,7 +243,7 @@ async function renderTopic(actor: QuizActor, topicId: string) {
       },
       companyCopies: {
         where: { companyId: actor.companyId },
-        select: { blocks: true, baseVersionId: true, updatedAt: true },
+        select: { blocks: true, baseVersionId: true, updatedAt: true, baseVersion: { select: { sourceRefs: true } } },
       },
     },
   });
@@ -301,6 +301,8 @@ async function renderTopic(actor: QuizActor, topicId: string) {
     baseChanged: resolved.baseChanged,
     updatedAt: resolved.updatedAt?.toISOString() ?? null,
     blocks,
+    /** Citazioni per le «Fonti» (regole e affermazioni `claims`), solo di fonti esistenti. */
+    quotes: resolved.quotes.filter((q) => sourceById.has(q.sourceId)),
     sources: resolved.sourceIds.flatMap((id) => {
       const s = sourceById.get(id);
       return s
@@ -436,7 +438,7 @@ const RESOLVE_SELECT = (companyId: string) =>
     publishedVersion: { select: { id: true, blocks: true, sourceRefs: true, publishedAt: true } },
     companyCopies: {
       where: { companyId },
-      select: { blocks: true, baseVersionId: true, updatedAt: true },
+      select: { blocks: true, baseVersionId: true, updatedAt: true, baseVersion: { select: { sourceRefs: true } } },
     },
   }) satisfies Prisma.QuizTheoryTopicSelect;
 

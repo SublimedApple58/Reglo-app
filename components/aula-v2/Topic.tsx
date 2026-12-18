@@ -182,7 +182,7 @@ export function AulaTopic({
                   </Button>
                 </section>
               ) : null}
-              <LessonBody page={page} onSource={(sourceId, quote) => setSources({ sourceId, quote })} />
+              <LessonBody plain blocks={page.blocks} onSource={(sourceId, quote) => setSources({ sourceId, quote })} />
               {data.prev || data.next ? (
                 <nav className={s.topicNav} aria-label="Altri temi">
                   {data.prev ? (
