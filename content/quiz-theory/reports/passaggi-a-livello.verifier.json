@@ -1,20 +1,20 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T16:19:04.639Z",
+  "checkedAt": "2026-12-18T17:28:44.781Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 22648,
-    "outputTokens": 5326,
+    "inputTokens": 27470,
+    "outputTokens": 5366,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1834
+    "listCostUsd": 0.204
   },
   "answers": [
     {
       "id": 91701,
       "answer": "V",
-      "evidence": "Segnale: Passaggio a livello con barriere | uno quando ci sono le barriere o le semibarriere"
+      "evidence": "Segnale: Passaggio a livello con barriere. Annuncia, di norma 150 metri prima, un passaggio a livello con barriere o semibarriere."
     },
     {
       "id": 91702,
@@ -29,7 +29,7 @@
     {
       "id": 91704,
       "answer": "V",
-      "evidence": "uno quando ci sono le barriere o le semibarriere"
+      "evidence": "un passaggio a livello con barriere o semibarriere"
     },
     {
       "id": 91705,
@@ -39,16 +39,16 @@
     {
       "id": 91706,
       "answer": "V",
-      "evidence": "Ci sono due segnali che lo annunciano, di norma 150 metri prima"
+      "evidence": "Annuncia, di norma 150 metri prima, un passaggio a livello con barriere o semibarriere"
     },
     {
       "id": 91707,
       "answer": "V",
-      "evidence": "usa la massima prudenza e rallenta"
+      "evidence": "Appena li vedi usa la massima prudenza e rallenta"
     },
     {
       "id": 91708,
-      "answer": "V",
+      "answer": "F",
       "evidence": "Con le barriere può esserci una luce rossa fissa"
     },
     {
@@ -59,12 +59,12 @@
     {
       "id": 91710,
       "answer": "F",
-      "evidence": "Il passaggio a livello è il punto in cui la strada attraversa la ferrovia"
+      "evidence": "annunciano un attraversamento della ferrovia"
     },
     {
       "id": 91711,
       "answer": "F",
-      "evidence": "Segnale: Passaggio a livello con barriere"
+      "evidence": "Segnale: Passaggio a livello con barriere. Annuncia, di norma 150 metri prima, un passaggio a livello con barriere o semibarriere."
     },
     {
       "id": 91712,
@@ -74,17 +74,17 @@
     {
       "id": 91713,
       "answer": "F",
-      "evidence": "Segnale: Passaggio a livello con barriere"
+      "evidence": "Segnale: Passaggio a livello con barriere. Annuncia, di norma 150 metri prima, un passaggio a livello con barriere o semibarriere."
     },
     {
       "id": 91714,
       "answer": "F",
-      "evidence": "Con le semibarriere abbassate non passi nemmeno tra una sbarra e l'altra"
+      "evidence": "Con le semibarriere abbassate non passi nemmeno tra una sbarra e l'altra."
     },
     {
       "id": 91715,
       "answer": "F",
-      "evidence": "Segnale: Passaggio a livello con barriere"
+      "evidence": "Segnale: Passaggio a livello con barriere. Annuncia, di norma 150 metri prima, un passaggio a livello con barriere o semibarriere."
     },
     {
       "id": 91716,
@@ -99,7 +99,7 @@
     {
       "id": 91718,
       "answer": "F",
-      "evidence": "Segnale: Passaggio a livello con barriere"
+      "evidence": "annunciano un attraversamento della ferrovia"
     },
     {
       "id": 91719,
@@ -109,17 +109,17 @@
     {
       "id": 91720,
       "answer": "V",
-      "evidence": "Entra solo se puoi uscire in breve tempo dall'altra parte: se il traffico è fermo, aspetti prima dei binari"
+      "evidence": "Entra solo se puoi uscire in breve tempo dall'altra parte: se il traffico è fermo, aspetti prima dei binari."
     },
     {
       "id": 91721,
       "answer": "V",
-      "evidence": "se le luci o il suono sono in funzione, non entri sui binari. Ti fermi e aspetti"
+      "evidence": "se le luci o il suono sono in funzione, non entri sui binari. Ti fermi e aspetti."
     },
     {
       "id": 91722,
       "answer": "V",
-      "evidence": "se le luci o il suono sono in funzione, non entri sui binari. Ti fermi e aspetti"
+      "evidence": "se le luci o il suono sono in funzione, non entri sui binari. Ti fermi e aspetti."
     },
     {
       "id": 91723,
@@ -129,32 +129,32 @@
     {
       "id": 91724,
       "answer": "F",
-      "evidence": "Sui binari e vicino ai binari non puoi né fermarti né sostare"
+      "evidence": "Sui binari e vicino ai binari non puoi né fermarti né sostare."
     },
     {
       "id": 91725,
       "answer": "F",
-      "evidence": "Vicino al passaggio a livello rallenta sempre, non solo con la nebbia"
+      "evidence": "Vicino al passaggio a livello rallenta sempre, non solo con la nebbia."
     },
     {
       "id": 91726,
       "answer": "F",
-      "evidence": "Fanno le veci delle barriere: non attraversi"
+      "evidence": "Fanno le veci delle barriere: non attraversi."
     },
     {
       "id": 91727,
       "answer": "F",
-      "evidence": "Sui binari e vicino ai binari non puoi né fermarti né sostare"
+      "evidence": "Sui binari e vicino ai binari non puoi né fermarti né sostare."
     },
     {
       "id": 91728,
       "answer": "V",
-      "evidence": "Segnale: Passaggio a livello senza barriere"
+      "evidence": "Segnale: Passaggio a livello senza barriere. Annuncia, di norma 150 metri prima, un passaggio a livello senza barriere."
     },
     {
       "id": 91729,
       "answer": "V",
-      "evidence": "di norma 150 metri prima | Sotto ciascuno c'è un pannello con tre barre rosse"
+      "evidence": "Annuncia, di norma 150 metri prima, un passaggio a livello senza barriere. Sotto c'è il pannello con tre barre rosse."
     },
     {
       "id": 91730,
@@ -174,32 +174,32 @@
     {
       "id": 91733,
       "answer": "V",
-      "evidence": "Sotto ciascuno c'è un pannello con tre barre rosse"
+      "evidence": "Sotto c'è il pannello con tre barre rosse."
     },
     {
       "id": 91734,
       "answer": "V",
-      "evidence": "croce di Sant'Andrea, doppia se i binari sono due o più"
+      "evidence": "trovi la croce di Sant'Andrea, doppia se i binari sono due o più"
     },
     {
       "id": 91735,
       "answer": "F",
-      "evidence": "l'altro, con il treno a vapore, quando non ci sono"
+      "evidence": "annunciano un attraversamento della ferrovia"
     },
     {
       "id": 91736,
       "answer": "F",
-      "evidence": "l'altro, con il treno a vapore, quando non ci sono"
+      "evidence": "un passaggio a livello senza barriere"
     },
     {
       "id": 91737,
-      "answer": "F",
-      "evidence": "Sotto ciascuno c'è un pannello con tre barre rosse"
+      "answer": "?",
+      "evidence": "La lezione non parla di un secondo pannello distanziometrico; dice solo che sotto c'è il pannello con tre barre rosse"
     },
     {
       "id": 91738,
       "answer": "F",
-      "evidence": "Segnale: Passaggio a livello senza barriere"
+      "evidence": "un passaggio a livello senza barriere"
     },
     {
       "id": 91739,
@@ -209,7 +209,7 @@
     {
       "id": 91740,
       "answer": "?",
-      "evidence": "La lezione non parla di pannelli con la scritta TRAM"
+      "evidence": "La lezione non menziona alcun pannello con la scritta TRAM"
     },
     {
       "id": 91741,
@@ -239,32 +239,32 @@
     {
       "id": 91746,
       "answer": "V",
-      "evidence": "Sui binari e vicino ai binari non puoi né fermarti né sostare"
+      "evidence": "Sui binari e vicino ai binari non puoi né fermarti né sostare."
     },
     {
       "id": 91747,
       "answer": "F",
-      "evidence": "Vicino al passaggio a livello rallenta sempre, non solo con la nebbia"
+      "evidence": "Vicino al passaggio a livello rallenta sempre, non solo con la nebbia."
     },
     {
       "id": 91748,
       "answer": "F",
-      "evidence": "Se ci sono luci o un suono in funzione, ti fermi prima della striscia d'arresto"
+      "evidence": "Se ci sono luci o un suono in funzione, ti fermi prima della striscia d'arresto."
     },
     {
       "id": 91749,
       "answer": "F",
-      "evidence": "Fanno le veci delle barriere: non attraversi"
+      "evidence": "Fanno le veci delle barriere: non attraversi."
     },
     {
       "id": 91750,
       "answer": "?",
-      "evidence": "La lezione non parla dell'uso del clacson prima dei binari"
+      "evidence": "La lezione non parla dell'uso del clacson prima di attraversare"
     },
     {
       "id": 91751,
       "answer": "F",
-      "evidence": "Vicino a un passaggio senza barriere non si sorpassa, salvo che ci sia un semaforo"
+      "evidence": "Vicino a un passaggio senza barriere non si sorpassa, salvo che ci sia un semaforo."
     }
   ],
   "support": [
@@ -350,6 +350,16 @@
     },
     {
       "index": 1016,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2002,
       "supported": true,
       "note": ""
     }

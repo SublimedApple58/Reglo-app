@@ -76,12 +76,14 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/034.gif",
-      "name": "Semaforo con le luci in verticale"
+      "name": "Semaforo con le luci in verticale",
+      "explanation": "Ti avvisa che più avanti c'è un semaforo con le luci in verticale, come i tre dischi del segnale. Di norma lo trovi 150 metri prima."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/035.gif",
-      "name": "Semaforo con le luci in orizzontale"
+      "name": "Semaforo con le luci in orizzontale",
+      "explanation": "Ti avvisa che più avanti c'è un semaforo con le luci in orizzontale, come i tre dischi del segnale. Di norma lo trovi 150 metri prima."
     },
     {
       "type": "text",

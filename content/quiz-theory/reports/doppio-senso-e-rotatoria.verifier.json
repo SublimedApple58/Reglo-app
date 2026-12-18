@@ -1,14 +1,14 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T16:20:57.857Z",
+  "checkedAt": "2026-12-18T17:26:47.046Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 13611,
-    "outputTokens": 1848,
+    "inputTokens": 15257,
+    "outputTokens": 1975,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.0767
+    "listCostUsd": 0.086
   },
   "answers": [
     {
@@ -24,7 +24,7 @@
     {
       "id": 92015,
       "answer": "V",
-      "evidence": "il senso unico finisce"
+      "evidence": "Ti avvisa che finisce il senso unico"
     },
     {
       "id": 92016,
@@ -54,7 +54,7 @@
     {
       "id": 92021,
       "answer": "F",
-      "evidence": "il senso unico finisce e, sulla stessa carreggiata, si torna a circolare nei due sensi"
+      "evidence": "Ti avvisa che finisce il senso unico"
     },
     {
       "id": 92022,
@@ -64,7 +64,7 @@
     {
       "id": 92023,
       "answer": "F",
-      "evidence": "Il doppio senso non è un senso unico alternato e non cambia chi ha la precedenza."
+      "evidence": "non è un senso unico alternato"
     },
     {
       "id": 92024,
@@ -74,7 +74,7 @@
     {
       "id": 92025,
       "answer": "F",
-      "evidence": "non è un senso unico alternato"
+      "evidence": "Il doppio senso non è un senso unico alternato"
     },
     {
       "id": 92026,
@@ -84,7 +84,7 @@
     {
       "id": 92142,
       "answer": "V",
-      "evidence": "annunciano un incrocio fra due o più strade regolato a rotatoria | Lo vedi soprattutto fuori città, sulle strade extraurbane"
+      "evidence": "un incrocio fra due o più strade regolato a rotatoria | Lo vedi soprattutto fuori città, sulle strade extraurbane"
     },
     {
       "id": 92143,
@@ -99,7 +99,7 @@
     {
       "id": 92145,
       "answer": "F",
-      "evidence": "anche alla prima uscita a destra"
+      "evidence": "ed esci alla strada che ti serve, anche alla prima uscita a destra"
     },
     {
       "id": 92146,
@@ -130,6 +130,16 @@
     },
     {
       "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
       "supported": true,
       "note": ""
     }

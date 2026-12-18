@@ -1,10 +1,10 @@
 {
   "gate": "gate-v2",
   "topicSlug": "altri-pericoli",
-  "checkedAt": "2026-12-18T16:22:49.284Z",
-  "blocksHash": "0559a730ec88723203bc9ce38e51c61c67e2a8d899b3702bef09775f9f435145",
+  "checkedAt": "2026-12-18T17:22:46.979Z",
+  "blocksHash": "d4eb920a5688c3d915a47d54f4e68212bc8b1aa6c5f13331d17d2a3359b8830e",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
-  "passed": true,
+  "passed": false,
   "questions": {
     "ok": 59,
     "total": 59,
@@ -97,9 +97,15 @@
     ]
   },
   "support": {
-    "ok": 7,
-    "total": 7,
-    "notSupported": []
+    "ok": 10,
+    "total": 11,
+    "notSupported": [
+      {
+        "index": 2013,
+        "sign": "Altri pericoli",
+        "note": "La citazione dice solo che il segnale va con un pannello integrativo, non che il pannello indica di quale pericolo si tratta (né che sta sotto il segnale). / La citazione dice solo che il segnale va con un pannello integrativo, non che il pannello indica di quale pericolo si tratta."
+      }
+    ]
   },
   "structure": [],
   "warnings": [
@@ -109,14 +115,16 @@
     "sharedEightWordSequences": 0,
     "examples": []
   },
-  "failures": [],
+  "failures": [
+    "affermazioni non sostenute: 1"
+  ],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 22499,
-    "outputTokens": 4713,
+    "inputTokens": 27261,
+    "outputTokens": 6403,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1754
+    "listCostUsd": 0.2288
   }
 }

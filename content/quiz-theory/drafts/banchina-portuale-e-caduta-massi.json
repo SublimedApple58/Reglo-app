@@ -55,7 +55,8 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/030.gif",
-      "name": "Sbocco su molo o su argine"
+      "name": "Sbocco su molo o su argine",
+      "explanation": "Ti avvisa che più avanti la strada sbocca su un molo o sull'argine di un fiume o di un canale: c'è il pericolo di cadere in acqua."
     },
     {
       "type": "text",
@@ -76,12 +77,14 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/032.gif",
-      "name": "Caduta massi da sinistra (parete rocciosa a sinistra)"
+      "name": "Caduta massi da sinistra (parete rocciosa a sinistra)",
+      "explanation": "Ti avvisa di un tratto dove possono cadere pietre e massi, o dove puoi trovarli sulla carreggiata. La parete è a sinistra, come quella vera."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/033.gif",
-      "name": "Caduta massi da destra (parete rocciosa a destra)"
+      "name": "Caduta massi da destra (parete rocciosa a destra)",
+      "explanation": "Ti avvisa di un tratto dove possono cadere pietre e massi, o dove puoi trovarli sulla carreggiata. La parete è a destra, come quella vera."
     },
     {
       "type": "text",

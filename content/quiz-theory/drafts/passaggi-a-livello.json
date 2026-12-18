@@ -142,12 +142,14 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/008.gif",
-      "name": "Passaggio a livello con barriere"
+      "name": "Passaggio a livello con barriere",
+      "explanation": "Annuncia, di norma 150 metri prima, un passaggio a livello con barriere o semibarriere. Sotto c'è il pannello con tre barre rosse."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/009.gif",
-      "name": "Passaggio a livello senza barriere"
+      "name": "Passaggio a livello senza barriere",
+      "explanation": "Annuncia, di norma 150 metri prima, un passaggio a livello senza barriere. Sotto c'è il pannello con tre barre rosse."
     },
     {
       "type": "text",

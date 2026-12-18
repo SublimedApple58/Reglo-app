@@ -98,22 +98,26 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/019.gif",
-      "name": "Strettoia simmetrica"
+      "name": "Strettoia simmetrica",
+      "explanation": "Ti avvisa che più avanti la carreggiata si restringe da tutti e due i lati: nei passaggi stretti regola la velocità."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/020.gif",
-      "name": "Strettoia asimmetrica a sinistra"
+      "name": "Strettoia asimmetrica a sinistra",
+      "explanation": "Ti avvisa che più avanti la carreggiata si restringe sul lato sinistro."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/021.gif",
-      "name": "Strettoia asimmetrica a destra"
+      "name": "Strettoia asimmetrica a destra",
+      "explanation": "Ti avvisa che più avanti la carreggiata si restringe sul lato destro."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/022.gif",
-      "name": "Ponte mobile"
+      "name": "Ponte mobile",
+      "explanation": "Ti avvisa di un ponte che si muove e può essere manovrato. Sotto può esserci un pannello con gli orari di manovra o di funzionamento."
     },
     {
       "type": "heading",
@@ -152,7 +156,8 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/022.gif",
-      "name": "Ponte mobile"
+      "name": "Ponte mobile",
+      "explanation": "Ti avvisa di un ponte che si muove e può essere manovrato. Sotto può esserci un pannello con gli orari di manovra o di funzionamento."
     },
     {
       "type": "text",

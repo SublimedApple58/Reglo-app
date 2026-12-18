@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "tram-pedoni-ciclisti",
-  "checkedAt": "2026-12-18T16:14:09.269Z",
-  "blocksHash": "57c6339aa25b04956673453dbebc3b77da6aa37da0d51bbdb494849054c6ff19",
+  "checkedAt": "2026-12-18T17:33:30.272Z",
+  "blocksHash": "cc89b5ffa288e356c39f4238828de5c68b7be0836037fb8ff08ea10f0cbe01d0",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -15,7 +15,7 @@
         "code": "02025",
         "expected": "V",
         "got": "?",
-        "evidence": "La lezione non parla di sanzioni né di decurtazione di punti della patente.",
+        "evidence": "La lezione non parla di sottrazione di punti della patente.",
         "reason": "la lezione non basta"
       }
     ]
@@ -178,8 +178,8 @@
     ]
   },
   "support": {
-    "ok": 15,
-    "total": 15,
+    "ok": 18,
+    "total": 18,
     "notSupported": []
   },
   "structure": [],
@@ -191,11 +191,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 23450,
-    "outputTokens": 6031,
+    "inputTokens": 29839,
+    "outputTokens": 6417,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.2015
+    "listCostUsd": 0.2355
   }
 }

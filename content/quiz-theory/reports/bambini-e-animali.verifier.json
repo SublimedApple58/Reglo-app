@@ -1,30 +1,30 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T16:14:43.020Z",
+  "checkedAt": "2026-12-18T17:23:23.286Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 16986,
-    "outputTokens": 2890,
+    "inputTokens": 20136,
+    "outputTokens": 3798,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1122
+    "listCostUsd": 0.1433
   },
   "answers": [
     {
       "id": 91970,
       "answer": "V",
-      "evidence": "Lo trovi vicino a posti frequentati da bambini: una scuola"
+      "evidence": "Lo trovi vicino a posti frequentati da bambini: una scuola, un giardino pubblico, un campo da gioco."
     },
     {
       "id": 91971,
       "answer": "V",
-      "evidence": "un giardino pubblico, un campo da gioco"
+      "evidence": "Lo trovi vicino a posti frequentati da bambini: una scuola, un giardino pubblico, un campo da gioco."
     },
     {
       "id": 91972,
       "answer": "V",
-      "evidence": "Lo trovi vicino a posti frequentati da bambini"
+      "evidence": "Ti avvisa che più avanti ci sono luoghi frequentati da bambini"
     },
     {
       "id": 91973,
@@ -34,12 +34,12 @@
     {
       "id": 91974,
       "answer": "V",
-      "evidence": "una scuola, un giardino pubblico, un campo da gioco"
+      "evidence": "Lo trovi vicino a posti frequentati da bambini: una scuola, un giardino pubblico, un campo da gioco."
     },
     {
       "id": 91975,
       "answer": "V",
-      "evidence": "Rallenta e guarda bene, anche i bambini sul marciapiede"
+      "evidence": "lì regola la velocità | Rallenta e guarda bene"
     },
     {
       "id": 91976,
@@ -54,17 +54,17 @@
     {
       "id": 91978,
       "answer": "F",
-      "evidence": "Non annuncia strisce pedonali"
+      "evidence": "Non annuncia strisce pedonali, un percorso pedonale, un viale per bambini o la fermata dello scuolabus"
     },
     {
       "id": 91979,
       "answer": "F",
-      "evidence": "Non annuncia strisce pedonali, un percorso pedonale, un viale per bambini"
+      "evidence": "Non annuncia strisce pedonali, un percorso pedonale, un viale per bambini o la fermata dello scuolabus"
     },
     {
       "id": 91980,
       "answer": "F",
-      "evidence": "Non annuncia strisce pedonali, un percorso pedonale"
+      "evidence": "Non annuncia strisce pedonali, un percorso pedonale, un viale per bambini"
     },
     {
       "id": 91981,
@@ -74,12 +74,12 @@
     {
       "id": 91982,
       "answer": "F",
-      "evidence": "o la fermata dello scuolabus"
+      "evidence": "Non annuncia strisce pedonali, un percorso pedonale, un viale per bambini o la fermata dello scuolabus"
     },
     {
       "id": 91983,
       "answer": "F",
-      "evidence": "non sta sul retro dello scuolabus"
+      "evidence": "e non sta sul retro dello scuolabus"
     },
     {
       "id": 91984,
@@ -99,12 +99,12 @@
     {
       "id": 91987,
       "answer": "V",
-      "evidence": "Se un'auto si ferma per far attraversare dei bambini, non sorpassarla"
+      "evidence": "Se un'auto si ferma per far attraversare dei bambini, non sorpassarla."
     },
     {
       "id": 91988,
       "answer": "F",
-      "evidence": "Guarda anche i bambini sul marciapiede, non solo quelli in strada"
+      "evidence": "Guarda anche i bambini sul marciapiede, non solo quelli in strada."
     },
     {
       "id": 91989,
@@ -114,37 +114,37 @@
     {
       "id": 91990,
       "answer": "F",
-      "evidence": "non vieta il transito e non mette un limite di 30 km/h"
+      "evidence": "non fissa i 30 km/h: la velocità giusta la scegli tu"
     },
     {
       "id": 91991,
       "answer": "V",
-      "evidence": "In tutti e due i casi è un tratto dove gli animali probabilmente attraversano"
+      "evidence": "Ti avvisa di un tratto dove è probabile che animali domestici attraversino."
     },
     {
       "id": 91992,
       "answer": "V",
-      "evidence": "Se un animale si spaventa, non si sposta o attraversa all'improvviso, fermati se serve"
+      "evidence": "Se si spaventano al tuo arrivo, riduci la velocità e, se serve, fermati."
     },
     {
       "id": 91993,
       "answer": "V",
-      "evidence": "Se un animale si spaventa, non si sposta o attraversa all'improvviso, fermati se serve"
+      "evidence": "Se un animale si spaventa, non si sposta o attraversa all'improvviso, fermati se serve."
     },
     {
       "id": 91994,
       "answer": "V",
-      "evidence": "La mucca: animali domestici liberi che possono vagare o attraversare"
+      "evidence": "La mucca: animali domestici liberi che possono vagare o attraversare."
     },
     {
       "id": 91995,
       "answer": "V",
-      "evidence": "La mucca: animali domestici liberi che possono vagare o attraversare"
+      "evidence": "Ti avvisa di un tratto dove è probabile che animali domestici attraversino."
     },
     {
       "id": 91996,
       "answer": "F",
-      "evidence": "Niente colpi di clacson ripetuti"
+      "evidence": "Niente colpi di clacson ripetuti e niente marcia in mezzo alla strada."
     },
     {
       "id": 91997,
@@ -154,7 +154,7 @@
     {
       "id": 91998,
       "answer": "F",
-      "evidence": "un'area riservata agli animali"
+      "evidence": "Non annuncia carri trainati da animali, un'area riservata agli animali"
     },
     {
       "id": 91999,
@@ -164,22 +164,22 @@
     {
       "id": 92000,
       "answer": "F",
-      "evidence": "un pascolo, una fattoria"
+      "evidence": "un pascolo, una fattoria, uno zoo safari o un parco"
     },
     {
       "id": 92001,
       "answer": "V",
-      "evidence": "Il cervo che salta: animali selvatici che possono sbucare di colpo sulla carreggiata"
+      "evidence": "Ti avvisa di un tratto dove è probabile che animali selvatici attraversino."
     },
     {
       "id": 92002,
       "answer": "V",
-      "evidence": "Se un animale si spaventa, non si sposta o attraversa all'improvviso, fermati se serve"
+      "evidence": "Se si spaventano al tuo arrivo, riduci la velocità e, se serve, fermati."
     },
     {
       "id": 92003,
       "answer": "V",
-      "evidence": "Se un animale si spaventa, non si sposta o attraversa all'improvviso, fermati se serve"
+      "evidence": "Se un animale si spaventa, non si sposta o attraversa all'improvviso, fermati se serve."
     },
     {
       "id": 92004,
@@ -189,12 +189,12 @@
     {
       "id": 92005,
       "answer": "V",
-      "evidence": "animali selvatici che possono sbucare di colpo sulla carreggiata | è un tratto dove gli animali probabilmente attraversano"
+      "evidence": "animali selvatici che possono sbucare di colpo sulla carreggiata"
     },
     {
       "id": 92006,
       "answer": "V",
-      "evidence": "Rallenta per non urtarli"
+      "evidence": "Rallenta per non urtarli."
     },
     {
       "id": 92007,
@@ -204,7 +204,7 @@
     {
       "id": 92008,
       "answer": "F",
-      "evidence": "un'area riservata agli animali"
+      "evidence": "Non annuncia carri trainati da animali, un'area riservata agli animali"
     },
     {
       "id": 92009,
@@ -255,6 +255,21 @@
     },
     {
       "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
       "supported": true,
       "note": ""
     }

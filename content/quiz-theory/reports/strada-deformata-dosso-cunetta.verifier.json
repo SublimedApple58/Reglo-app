@@ -1,14 +1,14 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T16:15:52.743Z",
+  "checkedAt": "2026-12-18T17:31:29.262Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 22800,
-    "outputTokens": 6476,
+    "inputTokens": 32403,
+    "outputTokens": 6505,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.2094
+    "listCostUsd": 0.2494
   },
   "answers": [
     {
@@ -29,27 +29,27 @@
     {
       "id": 91527,
       "answer": "V",
-      "evidence": "buche, pavimentazione irregolare, strada dissestata"
+      "evidence": "in cattivo stato o con la pavimentazione irregolare"
     },
     {
       "id": 91528,
       "answer": "V",
-      "evidence": "Il fondo è rovinato: buche, pavimentazione irregolare"
+      "evidence": "un tratto di strada in cattivo stato"
     },
     {
       "id": 91529,
       "answer": "V",
-      "evidence": "Sono segnali di pericolo: triangolo con la punta in alto"
+      "evidence": "Sono segnali di pericolo"
     },
     {
       "id": 91530,
       "answer": "V",
-      "evidence": "di norma 150 metri prima del punto | Il fondo è rovinato"
+      "evidence": "di norma 150 metri prima del punto"
     },
     {
       "id": 91531,
       "answer": "V",
-      "evidence": "buche, pavimentazione irregolare, strada dissestata"
+      "evidence": "pavimentazione irregolare, strada dissestata"
     },
     {
       "id": 91532,
@@ -63,8 +63,8 @@
     },
     {
       "id": 91534,
-      "answer": "?",
-      "evidence": "La lezione non parla di discese pericolose; dice solo \"Deformata = fondo rovinato\""
+      "answer": "F",
+      "evidence": "Deformata = fondo rovinato"
     },
     {
       "id": 91535,
@@ -78,13 +78,13 @@
     },
     {
       "id": 91537,
-      "answer": "?",
-      "evidence": "La lezione non esclude esplicitamente la variazione di pendenza; dice solo \"Deformata = fondo rovinato\""
+      "answer": "F",
+      "evidence": "Deformata = fondo rovinato"
     },
     {
       "id": 91538,
       "answer": "F",
-      "evidence": "Nessuno dei tre annuncia curve, strettoie, ponti, gallerie o banchine cedevoli"
+      "evidence": "Nessuno dei tre annuncia curve"
     },
     {
       "id": 91539,
@@ -98,8 +98,8 @@
     },
     {
       "id": 91541,
-      "answer": "?",
-      "evidence": "La lezione lega la visibilità limitata solo al dosso; per la strada deformata non dice nulla al riguardo"
+      "answer": "F",
+      "evidence": "Deformata = fondo rovinato"
     },
     {
       "id": 91542,
@@ -124,17 +124,17 @@
     {
       "id": 91546,
       "answer": "V",
-      "evidence": "Adegua la velocità al fondo, così non danneggi le sospensioni"
+      "evidence": "così non danneggi le sospensioni"
     },
     {
       "id": 91547,
       "answer": "V",
-      "evidence": "tieni saldo il volante e prevedi che anche chi arriva di fronte possa sbandare"
+      "evidence": "tieni saldo il volante"
     },
     {
       "id": 91548,
       "answer": "F",
-      "evidence": "La strada non è più stretta: resti nella tua corsia"
+      "evidence": "resti nella tua corsia"
     },
     {
       "id": 91549,
@@ -144,7 +144,7 @@
     {
       "id": 91550,
       "answer": "F",
-      "evidence": "La strada non è più stretta: resti nella tua corsia"
+      "evidence": "La strada non è più stretta"
     },
     {
       "id": 91551,
@@ -174,7 +174,7 @@
     {
       "id": 91556,
       "answer": "V",
-      "evidence": "il pericolo è la visibilità limitata"
+      "evidence": "ti limita la visibilità"
     },
     {
       "id": 91557,
@@ -189,7 +189,7 @@
     {
       "id": 91559,
       "answer": "F",
-      "evidence": "È il contrario del dosso: la strada scende e poi risale"
+      "evidence": "il contrario del dosso, che si alza a gobba"
     },
     {
       "id": 91560,
@@ -209,22 +209,22 @@
     {
       "id": 91563,
       "answer": "F",
-      "evidence": "Nessuno dei tre annuncia curve, strettoie, ponti, gallerie o banchine cedevoli"
+      "evidence": "Nessuno dei tre annuncia curve, strettoie, ponti"
     },
     {
       "id": 91564,
-      "answer": "?",
-      "evidence": "La lezione non dice se il segnale di dosso preannunci o no lavori in corso"
+      "answer": "F",
+      "evidence": "dosso = sale e scende"
     },
     {
       "id": 91565,
       "answer": "F",
-      "evidence": "Nessuno dei tre annuncia curve, strettoie, ponti, gallerie o banchine cedevoli"
+      "evidence": "Nessuno dei tre annuncia curve, strettoie, ponti, gallerie"
     },
     {
       "id": 91566,
       "answer": "V",
-      "evidence": "Modera la velocità | il pericolo è la visibilità limitata"
+      "evidence": "ti limita la visibilità: regola la velocità"
     },
     {
       "id": 91567,
@@ -234,7 +234,7 @@
     {
       "id": 91568,
       "answer": "V",
-      "evidence": "Su tutto il dosso, in salita e in discesa, non puoi fermarti, sostare né invertire la marcia"
+      "evidence": "Su tutto il dosso, in salita e in discesa, non puoi fermarti, sostare"
     },
     {
       "id": 91569,
@@ -244,7 +244,7 @@
     {
       "id": 91570,
       "answer": "V",
-      "evidence": "Sono segnali di pericolo: triangolo con la punta in alto"
+      "evidence": "Sono segnali di pericolo"
     },
     {
       "id": 91571,
@@ -254,7 +254,7 @@
     {
       "id": 91572,
       "answer": "F",
-      "evidence": "da soli non vietano niente: ti dicono cosa trovi, tu rallenti"
+      "evidence": "ti dicono cosa trovi, tu rallenti"
     },
     {
       "id": 91573,
@@ -284,17 +284,17 @@
     {
       "id": 91578,
       "answer": "V",
-      "evidence": "Segnale: Cunetta | Sono segnali di pericolo"
+      "evidence": "Sono segnali di pericolo | Ti avvisa che la strada si abbassa a conca"
     },
     {
       "id": 91579,
       "answer": "V",
-      "evidence": "Sono segnali di pericolo: triangolo con la punta in alto"
+      "evidence": "Sono segnali di pericolo"
     },
     {
       "id": 91580,
       "answer": "V",
-      "evidence": "È il contrario del dosso: la strada scende e poi risale"
+      "evidence": "la strada scende e poi risale"
     },
     {
       "id": 91581,
@@ -314,12 +314,12 @@
     {
       "id": 91584,
       "answer": "F",
-      "evidence": "Deformata = fondo rovinato; dosso = sale e scende; cunetta = scende e risale"
+      "evidence": "cunetta = scende e risale"
     },
     {
       "id": 91585,
       "answer": "F",
-      "evidence": "Deformata = fondo rovinato; dosso = sale e scende; cunetta = scende e risale"
+      "evidence": "cunetta = scende e risale"
     },
     {
       "id": 91586,
@@ -329,17 +329,17 @@
     {
       "id": 91587,
       "answer": "F",
-      "evidence": "Nessuno dei tre annuncia curve, strettoie, ponti, gallerie o banchine cedevoli"
+      "evidence": "Nessuno dei tre annuncia curve, strettoie"
     },
     {
       "id": 91588,
       "answer": "F",
-      "evidence": "È il contrario del dosso: la strada scende e poi risale"
+      "evidence": "il contrario del dosso, che si alza a gobba"
     },
     {
       "id": 91589,
       "answer": "V",
-      "evidence": "Rallenta anche se la vedi bene, per tenere il controllo e non rovinare le sospensioni"
+      "evidence": "per tenere il controllo e non rovinare le sospensioni"
     },
     {
       "id": 91590,
@@ -354,7 +354,7 @@
     {
       "id": 91592,
       "answer": "V",
-      "evidence": "In fondo si raccolgono acqua, fango e detriti, e con forti piogge può allagarsi"
+      "evidence": "In fondo si raccolgono acqua, fango e detriti"
     },
     {
       "id": 91593,
@@ -455,6 +455,36 @@
     },
     {
       "index": 1014,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2015,
       "supported": true,
       "note": ""
     }

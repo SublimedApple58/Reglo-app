@@ -1,14 +1,14 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T16:23:48.124Z",
+  "checkedAt": "2026-12-18T17:24:34.730Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 20300,
-    "outputTokens": 3828,
+    "inputTokens": 23496,
+    "outputTokens": 4278,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1471
+    "listCostUsd": 0.1691
   },
   "answers": [
     {
@@ -49,7 +49,7 @@
     {
       "id": 91759,
       "answer": "F",
-      "evidence": "nelle immediate vicinanze dei binari della ferrovia, non del tram | La croce semplice vuol dire un solo binario."
+      "evidence": "Segnale: Croce di Sant'Andrea. Sta vicino ai binari, dove il passaggio a livello non ha barriere"
     },
     {
       "id": 91760,
@@ -89,7 +89,7 @@
     {
       "id": 91767,
       "answer": "V",
-      "evidence": "La doppia vuol dire due o più binari"
+      "evidence": "Segnale: Doppia croce di Sant'Andrea. Indica che la ferrovia che stai per attraversare ha due o più binari."
     },
     {
       "id": 91768,
@@ -119,12 +119,12 @@
     {
       "id": 91774,
       "answer": "F",
-      "evidence": "La doppia vuol dire due o più binari"
+      "evidence": "Doppia croce: due o più binari."
     },
     {
       "id": 91775,
       "answer": "F",
-      "evidence": "Doppia croce: due o più binari."
+      "evidence": "La doppia vuol dire due o più binari"
     },
     {
       "id": 91776,
@@ -139,7 +139,7 @@
     {
       "id": 91778,
       "answer": "?",
-      "evidence": "La lezione non parla di un fondo giallo della croce in caso di lavori"
+      "evidence": "La lezione non parla del colore di fondo della croce in caso di lavori ai binari"
     },
     {
       "id": 91779,
@@ -169,7 +169,7 @@
     {
       "id": 91784,
       "answer": "V",
-      "evidence": "Sotto il primo segnale c'è un pannello con tre barre rosse."
+      "evidence": "Sotto il primo segnale c'è un pannello con tre barre rosse. Avvicinandoti ne trovi uno con due barre e poi uno con una"
     },
     {
       "id": 91785,
@@ -250,6 +250,16 @@
     },
     {
       "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
       "supported": true,
       "note": ""
     }

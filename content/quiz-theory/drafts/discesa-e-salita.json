@@ -63,12 +63,14 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/017.gif",
-      "name": "Discesa pericolosa"
+      "name": "Discesa pericolosa",
+      "explanation": "Ti avvisa che più avanti la strada scende con una pendenza pericolosa. Il numero con il % è la pendenza. Nelle forti discese regola la velocità."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/018.gif",
-      "name": "Salita ripida"
+      "name": "Salita ripida",
+      "explanation": "Ti avvisa che più avanti la strada sale con una pendenza pericolosa. Il numero con il % è la pendenza."
     },
     {
       "type": "text",

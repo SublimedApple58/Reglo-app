@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "doppio-senso-e-rotatoria",
-  "checkedAt": "2026-12-18T16:20:57.861Z",
-  "blocksHash": "2a13e5d88faea67592db57ce683aa5ba9292110a80c619a5c04a1c7203d9f647",
+  "checkedAt": "2026-12-18T17:26:47.049Z",
+  "blocksHash": "cbf8044f427dbf990488214bd6a22d73aab15643a90150b3fabba3b26535c2bd",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -62,8 +62,8 @@
     ]
   },
   "support": {
-    "ok": 4,
-    "total": 4,
+    "ok": 6,
+    "total": 6,
     "notSupported": []
   },
   "structure": [],
@@ -75,11 +75,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 13611,
-    "outputTokens": 1848,
+    "inputTokens": 15257,
+    "outputTokens": 1975,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.0767
+    "listCostUsd": 0.086
   }
 }

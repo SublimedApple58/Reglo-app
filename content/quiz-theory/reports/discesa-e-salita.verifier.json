@@ -1,14 +1,14 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T16:20:17.492Z",
+  "checkedAt": "2026-12-18T17:26:22.153Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 14242,
-    "outputTokens": 2107,
+    "inputTokens": 15702,
+    "outputTokens": 2584,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.0845
+    "listCostUsd": 0.1001
   },
   "answers": [
     {
@@ -19,7 +19,7 @@
     {
       "id": 91862,
       "answer": "V",
-      "evidence": "Segnale: Discesa pericolosa | la strada scende o sale così tanto da essere pericolosa"
+      "evidence": "Ti avvisa che più avanti la strada scende con una pendenza pericolosa"
     },
     {
       "id": 91863,
@@ -29,12 +29,12 @@
     {
       "id": 91864,
       "answer": "V",
-      "evidence": "Tutti e due ti dicono la pendenza del loro tratto"
+      "evidence": "Segnale: Discesa pericolosa | Il numero con il % è la pendenza"
     },
     {
       "id": 91865,
       "answer": "V",
-      "evidence": "Per questo rallenti e tieni più distanza da chi ti precede"
+      "evidence": "Nelle forti discese regola la velocità"
     },
     {
       "id": 91866,
@@ -109,7 +109,7 @@
     {
       "id": 91880,
       "answer": "F",
-      "evidence": "Prima di scendere metti una marcia bassa"
+      "evidence": "Prima di scendere metti una marcia bassa: il freno motore fa gran parte del lavoro"
     },
     {
       "id": 91881,
@@ -119,7 +119,7 @@
     {
       "id": 91882,
       "answer": "F",
-      "evidence": "In discesa tieni più distanza, non meno"
+      "evidence": "In discesa tieni più distanza, non meno: lo spazio di frenata aumenta"
     },
     {
       "id": 91883,
@@ -139,7 +139,7 @@
     {
       "id": 91886,
       "answer": "V",
-      "evidence": "Tutti e due ti dicono la pendenza del loro tratto"
+      "evidence": "Segnale: Salita ripida. Ti avvisa che più avanti la strada sale con una pendenza pericolosa. Il numero con il % è la pendenza."
     },
     {
       "id": 91887,
@@ -185,6 +185,16 @@
     },
     {
       "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2002,
       "supported": true,
       "note": ""
     }

@@ -1,14 +1,14 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T16:09:42.172Z",
+  "checkedAt": "2026-12-18T17:27:33.410Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 19786,
-    "outputTokens": 4226,
+    "inputTokens": 25632,
+    "outputTokens": 5020,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1521
+    "listCostUsd": 0.192
   },
   "answers": [
     {
@@ -19,7 +19,7 @@
     {
       "id": 91947,
       "answer": "V",
-      "evidence": "Più avanti la strada, in certe condizioni, può diventare più scivolosa del normale"
+      "evidence": "Segnale: Strada sdrucciolevole"
     },
     {
       "id": 91948,
@@ -34,12 +34,12 @@
     {
       "id": 91950,
       "answer": "V",
-      "evidence": "ti dicono che lì le gomme fanno meno presa"
+      "evidence": "Con meno aderenza la frenata si allunga"
     },
     {
       "id": 91951,
       "answer": "V",
-      "evidence": "Quindi vai piano e aumenta la distanza da chi ti precede. Niente frenate, accelerate o sterzate brusche"
+      "evidence": "Quindi vai piano e aumenta la distanza | Niente frenate, accelerate o sterzate brusche"
     },
     {
       "id": 91952,
@@ -54,12 +54,12 @@
     {
       "id": 91954,
       "answer": "F",
-      "evidence": "ti dicono che lì le gomme fanno meno presa"
+      "evidence": "Con meno aderenza la frenata si allunga"
     },
     {
       "id": 91955,
       "answer": "F",
-      "evidence": "Con meno aderenza la frenata si allunga, non si accorcia"
+      "evidence": "la frenata si allunga, non si accorcia"
     },
     {
       "id": 91956,
@@ -99,7 +99,7 @@
     {
       "id": 91963,
       "answer": "F",
-      "evidence": "Con meno aderenza la frenata si allunga, non si accorcia"
+      "evidence": "la frenata si allunga, non si accorcia"
     },
     {
       "id": 91964,
@@ -134,7 +134,7 @@
     {
       "id": 92044,
       "answer": "V",
-      "evidence": "I sassi fanno slittare e sbandare il veicolo"
+      "evidence": "le gomme fanno meno presa"
     },
     {
       "id": 92045,
@@ -209,12 +209,12 @@
     {
       "id": 92159,
       "answer": "V",
-      "evidence": "la banchina può essere cedevole o impraticabile"
+      "evidence": "Ti avvisa di una banchina cedevole o non praticabile"
     },
     {
       "id": 92160,
       "answer": "V",
-      "evidence": "la banchina può essere cedevole o impraticabile"
+      "evidence": "Ti avvisa di una banchina cedevole o non praticabile"
     },
     {
       "id": 92161,
@@ -307,6 +307,31 @@
       "index": 1006,
       "supported": true,
       "note": ""
+    },
+    {
+      "index": 2002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2012,
+      "supported": false,
+      "note": "La citazione elenca due pericoli distinti (banchina cedevole o non praticabile, oppure rischio di cadere in una cunetta o in un fosso se si accosta), mentre la regola li presenta come causa ed effetto. / La citazione presenta la banchina cedevole o non praticabile e il rischio di cadere in una cunetta o in un fosso come due casi alternativi, mentre la regola fa del rischio di caduta una conseguenza della banchina."
     }
   ]
 }

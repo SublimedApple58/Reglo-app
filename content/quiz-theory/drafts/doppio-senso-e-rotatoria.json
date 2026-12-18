@@ -55,7 +55,8 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/028.gif",
-      "name": "Doppio senso di circolazione"
+      "name": "Doppio senso di circolazione",
+      "explanation": "Ti avvisa che finisce il senso unico: più avanti, sulla stessa carreggiata, si circola nei due sensi."
     },
     {
       "type": "text",
@@ -76,7 +77,8 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/029.gif",
-      "name": "Circolazione rotatoria"
+      "name": "Circolazione rotatoria",
+      "explanation": "Ti avvisa che più avanti c'è un incrocio fra due o più strade regolato a rotatoria."
     },
     {
       "type": "text",

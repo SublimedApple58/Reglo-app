@@ -126,22 +126,26 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/004.gif",
-      "name": "Curva a destra"
+      "name": "Curva a destra",
+      "explanation": "Ti avvisa di una curva pericolosa verso destra, per com'è fatta la strada o perché si vede poco. Di norma lo trovi 150 metri prima."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/005.gif",
-      "name": "Curva a sinistra"
+      "name": "Curva a sinistra",
+      "explanation": "Ti avvisa di una curva pericolosa verso sinistra, per com'è fatta la strada o perché si vede poco. Di norma lo trovi 150 metri prima."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/006.gif",
-      "name": "Doppia curva, la prima a destra"
+      "name": "Doppia curva, la prima a destra",
+      "explanation": "Ti avvisa di curve pericolose in successione: la prima gira a destra. Con un pannello sotto annuncia una serie di curve o di tornanti."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/007.gif",
-      "name": "Doppia curva, la prima a sinistra"
+      "name": "Doppia curva, la prima a sinistra",
+      "explanation": "Ti avvisa di curve pericolose in successione: la prima gira a sinistra. Con un pannello sotto annuncia una serie di curve o di tornanti."
     },
     {
       "type": "heading",

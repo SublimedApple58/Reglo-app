@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "semafori",
-  "checkedAt": "2026-12-18T16:22:02.922Z",
-  "blocksHash": "60b3e40cb0bbd0e9b9ae16fa5ef8fc18e39dc59d1365693c7f5f50a9e6bb73fb",
+  "checkedAt": "2026-12-18T17:30:00.124Z",
+  "blocksHash": "435aaf689178032b09754719eab7feeed5f0d6acb2c9f738469421c07eee58ee",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -89,8 +89,8 @@
     ]
   },
   "support": {
-    "ok": 7,
-    "total": 7,
+    "ok": 9,
+    "total": 9,
     "notSupported": []
   },
   "structure": [],
@@ -102,11 +102,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 14403,
-    "outputTokens": 2328,
+    "inputTokens": 16340,
+    "outputTokens": 2793,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.0896
+    "listCostUsd": 0.1068
   }
 }

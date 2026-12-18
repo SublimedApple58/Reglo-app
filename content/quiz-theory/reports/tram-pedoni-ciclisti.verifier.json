@@ -1,14 +1,14 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T16:14:09.267Z",
+  "checkedAt": "2026-12-18T17:33:30.269Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 23450,
-    "outputTokens": 6031,
+    "inputTokens": 29839,
+    "outputTokens": 6417,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.2015
+    "listCostUsd": 0.2355
   },
   "answers": [
     {
@@ -19,7 +19,7 @@
     {
       "id": 91792,
       "answer": "V",
-      "evidence": "Annuncia, fuori e dentro i centri abitati, binari del tram senza semaforo"
+      "evidence": "Annuncia, fuori e dentro i centri abitati, binari del tram senza semaforo che incrociano la strada"
     },
     {
       "id": 91793,
@@ -34,12 +34,12 @@
     {
       "id": 91795,
       "answer": "V",
-      "evidence": "binari del tram senza semaforo che incrociano la strada o ti tolgono spazio"
+      "evidence": "una linea del tram senza semaforo incrocia la carreggiata"
     },
     {
       "id": 91796,
       "answer": "V",
-      "evidence": "binari del tram senza semaforo che incrociano la strada o ti tolgono spazio"
+      "evidence": "incrocia la carreggiata o riduce lo spazio per i veicoli"
     },
     {
       "id": 91797,
@@ -69,7 +69,7 @@
     {
       "id": 91803,
       "answer": "F",
-      "evidence": "Il disegno è un tram, non un treno né un filobus, e non ci sono le due luci rosse alternate dei passaggi a livello."
+      "evidence": "Il disegno è un tram, non un treno né un filobus, e non ci sono le due luci rosse alternate dei passaggi a livello"
     },
     {
       "id": 91804,
@@ -89,7 +89,7 @@
     {
       "id": 91807,
       "answer": "V",
-      "evidence": "lo sorpassi a destra solo se c'è il salvagente, l'isola dove la gente aspetta"
+      "evidence": "lo sorpassi a destra solo se c'è il salvagente"
     },
     {
       "id": 91808,
@@ -114,7 +114,7 @@
     {
       "id": 91812,
       "answer": "F",
-      "evidence": "Il tram in marcia si sorpassa a destra, se c'è spazio; su una strada a senso unico anche a sinistra."
+      "evidence": "Il tram in marcia si sorpassa a destra, se c'è spazio"
     },
     {
       "id": 91813,
@@ -139,7 +139,7 @@
     {
       "id": 91817,
       "answer": "F",
-      "evidence": "Annuncia, fuori e dentro i centri abitati, binari del tram senza semaforo"
+      "evidence": "Segnale: Attraversamento tranviario. Ti avvisa che una linea del tram senza semaforo incrocia la carreggiata o riduce lo spazio per i veicoli."
     },
     {
       "id": 91818,
@@ -179,7 +179,7 @@
     {
       "id": 91825,
       "answer": "F",
-      "evidence": "non un'isola pedonale, un viale, un sottopasso o un posto pieno di bambini"
+      "evidence": "non un'isola pedonale, un viale, un sottopasso"
     },
     {
       "id": 91826,
@@ -199,7 +199,7 @@
     {
       "id": 91829,
       "answer": "F",
-      "evidence": "non un'isola pedonale, un viale, un sottopasso o un posto pieno di bambini"
+      "evidence": "Annuncia le strisce pedonali: non un'isola pedonale"
     },
     {
       "id": 91830,
@@ -224,7 +224,7 @@
     {
       "id": 91834,
       "answer": "?",
-      "evidence": "La lezione non parla di sanzioni né di decurtazione di punti della patente."
+      "evidence": "La lezione non parla di sottrazione di punti della patente."
     },
     {
       "id": 91835,
@@ -259,12 +259,12 @@
     {
       "id": 91841,
       "answer": "F",
-      "evidence": "non un'isola pedonale, un viale, un sottopasso o un posto pieno di bambini"
+      "evidence": "non un'isola pedonale, un viale, un sottopasso"
     },
     {
       "id": 91842,
       "answer": "F",
-      "evidence": "Di norma li trovi 150 metri prima dell'attraversamento, non sopra le strisce."
+      "evidence": "Il segnale sta di norma 150 metri prima dell'attraversamento, non sopra."
     },
     {
       "id": 91843,
@@ -279,7 +279,7 @@
     {
       "id": 91845,
       "answer": "V",
-      "evidence": "Qui possono sbucare ciclisti che attraversano sulle loro strisce."
+      "evidence": "Ti avvisa di un attraversamento ciclabile segnato più avanti"
     },
     {
       "id": 91846,
@@ -304,7 +304,7 @@
     {
       "id": 91850,
       "answer": "F",
-      "evidence": "Sono segnali di pericolo, triangoli con la punta in alto: non vietano il passaggio a nessuno, ti avvisano."
+      "evidence": "Sono segnali di pericolo, triangoli con la punta in alto"
     },
     {
       "id": 91851,
@@ -314,17 +314,17 @@
     {
       "id": 91852,
       "answer": "F",
-      "evidence": "Non è l'inizio di una pista ciclabile, né una gara, né un'area per ciclomotori."
+      "evidence": "Non è l'inizio di una pista ciclabile"
     },
     {
       "id": 91853,
       "answer": "F",
-      "evidence": "Non è l'inizio di una pista ciclabile, né una gara, né un'area per ciclomotori."
+      "evidence": "Non è l'inizio di una pista ciclabile, né una gara"
     },
     {
       "id": 91854,
       "answer": "F",
-      "evidence": "Non è l'inizio di una pista ciclabile, né una gara, né un'area per ciclomotori."
+      "evidence": "né un'area per ciclomotori"
     },
     {
       "id": 91855,
@@ -349,7 +349,7 @@
     {
       "id": 91859,
       "answer": "F",
-      "evidence": "tram, pedoni e ciclisti hanno la precedenza"
+      "evidence": "ai ciclisti che attraversano o stanno per farlo dai la precedenza"
     },
     {
       "id": 91860,
@@ -430,6 +430,21 @@
     },
     {
       "index": 1014,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2012,
       "supported": true,
       "note": ""
     }

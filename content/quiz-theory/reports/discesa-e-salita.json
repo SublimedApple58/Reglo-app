@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "discesa-e-salita",
-  "checkedAt": "2026-12-18T16:20:17.495Z",
-  "blocksHash": "d91ecee5f83c43d4fb980014873b94bc977850739a9625e4dc5c547069ace810",
+  "checkedAt": "2026-12-18T17:26:22.156Z",
+  "blocksHash": "75e3b6abada994960400299f1d5574011f78e96ffbc44eab5c04c21671111c7a",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -79,8 +79,8 @@
     ]
   },
   "support": {
-    "ok": 5,
-    "total": 5,
+    "ok": 7,
+    "total": 7,
     "notSupported": []
   },
   "structure": [],
@@ -92,11 +92,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 14242,
-    "outputTokens": 2107,
+    "inputTokens": 15702,
+    "outputTokens": 2584,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.0845
+    "listCostUsd": 0.1001
   }
 }

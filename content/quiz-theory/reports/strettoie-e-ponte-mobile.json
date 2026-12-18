@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "strettoie-e-ponte-mobile",
-  "checkedAt": "2026-12-18T16:18:07.453Z",
-  "blocksHash": "bcf200486537f04456ee0cd8204e874c7508e951889f52179eae08f8a17853fa",
+  "checkedAt": "2026-12-18T17:32:33.665Z",
+  "blocksHash": "9939111d985c9f774adcb6de504c17f27b6def8ca636b5a839b8dd3172d8f6b2",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -124,8 +124,8 @@
     ]
   },
   "support": {
-    "ok": 10,
-    "total": 10,
+    "ok": 15,
+    "total": 15,
     "notSupported": []
   },
   "structure": [],
@@ -137,11 +137,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 20147,
-    "outputTokens": 4260,
+    "inputTokens": 26170,
+    "outputTokens": 5636,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1552
+    "listCostUsd": 0.2074
   }
 }

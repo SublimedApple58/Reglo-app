@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "bambini-e-animali",
-  "checkedAt": "2026-12-18T16:14:43.022Z",
-  "blocksHash": "7ef84d3fa7a7b88383371405812a6494a26681997c8833401f26208471256244",
+  "checkedAt": "2026-12-18T17:23:23.287Z",
+  "blocksHash": "b10f19c386e818afc12c5fa2b96806a6c33bfbac462314d649fccb38c629d25a",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -80,8 +80,8 @@
     ]
   },
   "support": {
-    "ok": 6,
-    "total": 6,
+    "ok": 9,
+    "total": 9,
     "notSupported": []
   },
   "structure": [],
@@ -93,11 +93,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 16986,
-    "outputTokens": 2890,
+    "inputTokens": 20136,
+    "outputTokens": 3798,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1122
+    "listCostUsd": 0.1433
   }
 }

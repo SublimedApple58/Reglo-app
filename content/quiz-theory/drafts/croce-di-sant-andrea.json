@@ -102,12 +102,14 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/010.gif",
-      "name": "Croce di Sant'Andrea"
+      "name": "Croce di Sant'Andrea",
+      "explanation": "Sta vicino ai binari, dove il passaggio a livello non ha barriere, e indica che devi fermarti alla striscia di arresto."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/011.gif",
-      "name": "Doppia croce di Sant'Andrea"
+      "name": "Doppia croce di Sant'Andrea",
+      "explanation": "Indica che la ferrovia che stai per attraversare ha due o più binari."
     },
     {
       "type": "text",

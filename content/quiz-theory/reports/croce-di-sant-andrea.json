@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "croce-di-sant-andrea",
-  "checkedAt": "2026-12-18T16:23:48.135Z",
-  "blocksHash": "0ac388d846cbaf105085741d47d66536964fbba705e66e1ea516059db0c0062b",
+  "checkedAt": "2026-12-18T17:24:34.733Z",
+  "blocksHash": "549bc6792223915fe702fd53fbfb8381de057be3bd608945288ecd8ab3d46e50",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -15,7 +15,7 @@
         "code": "02020",
         "expected": "F",
         "got": "?",
-        "evidence": "La lezione non parla di un fondo giallo della croce in caso di lavori",
+        "evidence": "La lezione non parla del colore di fondo della croce in caso di lavori ai binari",
         "reason": "la lezione non basta"
       }
     ]
@@ -125,8 +125,8 @@
     ]
   },
   "support": {
-    "ok": 10,
-    "total": 10,
+    "ok": 12,
+    "total": 12,
     "notSupported": []
   },
   "structure": [],
@@ -138,11 +138,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 20300,
-    "outputTokens": 3828,
+    "inputTokens": 23496,
+    "outputTokens": 4278,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1471
+    "listCostUsd": 0.1691
   }
 }

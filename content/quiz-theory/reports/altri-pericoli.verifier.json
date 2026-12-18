@@ -1,25 +1,25 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T16:22:49.281Z",
+  "checkedAt": "2026-12-18T17:22:46.976Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 22499,
-    "outputTokens": 4713,
+    "inputTokens": 27261,
+    "outputTokens": 6403,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1754
+    "listCostUsd": 0.2288
   },
   "answers": [
     {
       "id": 92094,
       "answer": "V",
-      "evidence": "un rombo improvviso o un riflesso che abbaglia possono sorprenderti"
+      "evidence": "Segnale: Aeromobili. Vicino ad aeroporti e piste ti avvisa che gli aerei a bassa quota possono fare rumori forti e improvvisi o abbagliarti."
     },
     {
       "id": 92095,
       "answer": "V",
-      "evidence": "un rombo improvviso o un riflesso che abbaglia possono sorprenderti"
+      "evidence": "Segnale: Aeromobili. Vicino ad aeroporti e piste ti avvisa che gli aerei a bassa quota possono fare rumori forti e improvvisi o abbagliarti."
     },
     {
       "id": 92096,
@@ -49,7 +49,7 @@
     {
       "id": 92101,
       "answer": "F",
-      "evidence": "Non annuncia volo a vela, zone dell'aeronautica militare o la strada per l'aeroporto"
+      "evidence": "o la strada per l'aeroporto, e non ti vieta di entrarci"
     },
     {
       "id": 92102,
@@ -59,12 +59,12 @@
     {
       "id": 92103,
       "answer": "F",
-      "evidence": "Non annuncia volo a vela, zone dell'aeronautica militare o la strada per l'aeroporto | non vietano il passaggio a nessuno e non ti mandano in una direzione"
+      "evidence": "Non annuncia volo a vela, zone dell'aeronautica militare o la strada per l'aeroporto"
     },
     {
       "id": 92104,
       "answer": "V",
-      "evidence": "Possono arrivare raffiche forti e improvvise di lato"
+      "evidence": "Segnale: Forte vento laterale. Ti avvisa di un tratto con possibili forti raffiche di vento di lato, per esempio su un viadotto esposto o all'uscita da una galleria."
     },
     {
       "id": 92105,
@@ -74,7 +74,7 @@
     {
       "id": 92106,
       "answer": "V",
-      "evidence": "su un viadotto esposto"
+      "evidence": "Possono arrivare raffiche forti e improvvise di lato: su un viadotto esposto"
     },
     {
       "id": 92107,
@@ -94,17 +94,17 @@
     {
       "id": 92110,
       "answer": "F",
-      "evidence": "Segnale: Forte vento laterale | La manica a vento è solo un simbolo"
+      "evidence": "Segnale: Forte vento laterale. Ti avvisa di un tratto con possibili forti raffiche di vento di lato, per esempio su un viadotto esposto o all'uscita da una galleria."
     },
     {
       "id": 92111,
       "answer": "F",
-      "evidence": "Segnale: Forte vento laterale | La manica a vento è solo un simbolo"
+      "evidence": "Segnale: Forte vento laterale. Ti avvisa di un tratto con possibili forti raffiche di vento di lato, per esempio su un viadotto esposto o all'uscita da una galleria."
     },
     {
       "id": 92112,
       "answer": "F",
-      "evidence": "Segnale: Forte vento laterale | La manica a vento è solo un simbolo"
+      "evidence": "Segnale: Forte vento laterale. Ti avvisa di un tratto con possibili forti raffiche di vento di lato, per esempio su un viadotto esposto o all'uscita da una galleria."
     },
     {
       "id": 92113,
@@ -114,12 +114,12 @@
     {
       "id": 92114,
       "answer": "F",
-      "evidence": "Segnale: Forte vento laterale"
+      "evidence": "Segnale: Forte vento laterale. Ti avvisa di un tratto con possibili forti raffiche di vento di lato, per esempio su un viadotto esposto o all'uscita da una galleria."
     },
     {
       "id": 92115,
       "answer": "F",
-      "evidence": "Segnale: Forte vento laterale"
+      "evidence": "Segnale: Forte vento laterale. Ti avvisa di un tratto con possibili forti raffiche di vento di lato, per esempio su un viadotto esposto o all'uscita da una galleria."
     },
     {
       "id": 92116,
@@ -144,7 +144,7 @@
     {
       "id": 92120,
       "answer": "V",
-      "evidence": "Tieni il volante saldo e rallenta, con un telonato anche fermati"
+      "evidence": "Tieni il volante saldo e rallenta, con un telonato anche fermati."
     },
     {
       "id": 92121,
@@ -154,7 +154,7 @@
     {
       "id": 92122,
       "answer": "V",
-      "evidence": "Il vento spinge sul fianco: più è grande, peggio è"
+      "evidence": "Il vento spinge sul fianco: più è grande, peggio è."
     },
     {
       "id": 92123,
@@ -164,7 +164,7 @@
     {
       "id": 92124,
       "answer": "F",
-      "evidence": "rimorchi, caravan e carichi sul tetto non aiutano"
+      "evidence": "Rischiano di più i veicoli telonati o furgonati, rimorchi, caravan"
     },
     {
       "id": 92125,
@@ -184,12 +184,12 @@
     {
       "id": 92128,
       "answer": "F",
-      "evidence": "Segnale: Forte vento laterale | Vento laterale: il pericolo è all'uscita dalla galleria, non all'entrata."
+      "evidence": "Segnale: Forte vento laterale. Ti avvisa di un tratto con possibili forti raffiche di vento di lato, per esempio su un viadotto esposto o all'uscita da una galleria."
     },
     {
       "id": 92129,
       "answer": "F",
-      "evidence": "Segnale: Forte vento laterale | Con il pannello dei fiocchi di neve: può formarsi ghiaccio"
+      "evidence": "Segnale: Forte vento laterale. Ti avvisa di un tratto con possibili forti raffiche di vento di lato, per esempio su un viadotto esposto o all'uscita da una galleria."
     },
     {
       "id": 92130,
@@ -199,12 +199,12 @@
     {
       "id": 92131,
       "answer": "V",
-      "evidence": "Stai entrando in una zona che prende fuoco facilmente"
+      "evidence": "Ti avvisa che i boschi attraversati dalla strada, o accanto a essa, rischiano di prendere fuoco."
     },
     {
       "id": 92132,
       "answer": "V",
-      "evidence": "come un bosco lungo la strada o ai suoi lati"
+      "evidence": "Stai entrando in una zona che prende fuoco facilmente, come un bosco lungo la strada"
     },
     {
       "id": 92133,
@@ -249,12 +249,12 @@
     {
       "id": 92141,
       "answer": "F",
-      "evidence": "Segnale: Pericolo di incendio"
+      "evidence": "Segnale: Pericolo di incendio. Ti avvisa che i boschi attraversati dalla strada, o accanto a essa, rischiano di prendere fuoco. Il pannello sotto dice quanto è lungo il tratto."
     },
     {
       "id": 92148,
       "answer": "V",
-      "evidence": "qui vicino c'è un pericolo che non ha un segnale suo"
+      "evidence": "Ti avvisa di un pericolo che non ha un segnale suo"
     },
     {
       "id": 92149,
@@ -289,7 +289,7 @@
     {
       "id": 92155,
       "answer": "F",
-      "evidence": "non vietano il passaggio a nessuno e non ti mandano in una direzione"
+      "evidence": "non ti mandano in una direzione"
     },
     {
       "id": 92156,
@@ -342,6 +342,26 @@
       "index": 1006,
       "supported": true,
       "note": ""
+    },
+    {
+      "index": 2002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2013,
+      "supported": false,
+      "note": "La citazione dice solo che il segnale va con un pannello integrativo, non che il pannello indica di quale pericolo si tratta (né che sta sotto il segnale). / La citazione dice solo che il segnale va con un pannello integrativo, non che il pannello indica di quale pericolo si tratta."
     }
   ]
 }

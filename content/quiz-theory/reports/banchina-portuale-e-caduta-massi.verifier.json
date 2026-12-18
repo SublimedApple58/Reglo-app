@@ -1,14 +1,14 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T16:21:32.456Z",
+  "checkedAt": "2026-12-18T17:23:54.319Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 15873,
-    "outputTokens": 2789,
+    "inputTokens": 18394,
+    "outputTokens": 2998,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1056
+    "listCostUsd": 0.1203
   },
   "answers": [
     {
@@ -19,22 +19,22 @@
     {
       "id": 92028,
       "answer": "V",
-      "evidence": "la strada sbocca su un molo"
+      "evidence": "Segnale: Sbocco su molo o su argine"
     },
     {
       "id": 92029,
       "answer": "V",
-      "evidence": "oppure sull'argine di un fiume o di un canale"
+      "evidence": "sbocca su un molo o sull'argine di un fiume o di un canale"
     },
     {
       "id": 92030,
       "answer": "V",
-      "evidence": "oppure sull'argine di un fiume o di un canale"
+      "evidence": "sbocca su un molo o sull'argine di un fiume o di un canale"
     },
     {
       "id": 92031,
       "answer": "V",
-      "evidence": "Di notte il bordo si vede poco, quindi serve ancora più attenzione | Il rischio è uno solo: cadere in acqua."
+      "evidence": "Di notte il bordo si vede poco, quindi serve ancora più attenzione | c'è il pericolo di cadere in acqua"
     },
     {
       "id": 92032,
@@ -44,7 +44,7 @@
     {
       "id": 92033,
       "answer": "V",
-      "evidence": "e lo stesso se più avanti devi fare manovra in retromarcia"
+      "evidence": "lo stesso se più avanti devi fare manovra in retromarcia"
     },
     {
       "id": 92034,
@@ -69,7 +69,7 @@
     {
       "id": 92038,
       "answer": "F",
-      "evidence": "Non confonderlo con il ponte mobile, che ha il suo segnale"
+      "evidence": "Molo o argine: il pericolo è cadere in acqua, non è un ponte mobile."
     },
     {
       "id": 92039,
@@ -104,7 +104,7 @@
     {
       "id": 92060,
       "answer": "V",
-      "evidence": "le pietre possono cadere dalla parete e restare sulla carreggiata"
+      "evidence": "possono cadere pietre e massi, o dove puoi trovarli sulla carreggiata"
     },
     {
       "id": 92061,
@@ -154,7 +154,7 @@
     {
       "id": 92070,
       "answer": "V",
-      "evidence": "le pietre possono cadere dalla parete e restare sulla carreggiata"
+      "evidence": "possono cadere pietre e massi, o dove puoi trovarli sulla carreggiata"
     },
     {
       "id": 92071,
@@ -220,6 +220,21 @@
     },
     {
       "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
       "supported": true,
       "note": ""
     }

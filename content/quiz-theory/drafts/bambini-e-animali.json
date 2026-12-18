@@ -73,7 +73,8 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/025.gif",
-      "name": "Bambini"
+      "name": "Bambini",
+      "explanation": "Ti avvisa che più avanti ci sono luoghi frequentati da bambini, come scuole, giardini pubblici o campi di gioco: lì regola la velocità."
     },
     {
       "type": "text",
@@ -90,12 +91,14 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/026.gif",
-      "name": "Animali domestici vaganti (la mucca)"
+      "name": "Animali domestici vaganti (la mucca)",
+      "explanation": "Ti avvisa di un tratto dove è probabile che animali domestici attraversino. Se si spaventano al tuo arrivo, riduci la velocità e, se serve, fermati."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/027.gif",
-      "name": "Animali selvatici vaganti (il cervo)"
+      "name": "Animali selvatici vaganti (il cervo)",
+      "explanation": "Ti avvisa di un tratto dove è probabile che animali selvatici attraversino. Se si spaventano al tuo arrivo, riduci la velocità e, se serve, fermati."
     },
     {
       "type": "text",

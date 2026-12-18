@@ -1,48 +1,15 @@
 {
   "gate": "gate-v2",
   "topicSlug": "strada-deformata-dosso-cunetta",
-  "checkedAt": "2026-12-18T16:15:52.747Z",
-  "blocksHash": "887a5d7488daa451f71b2768ab09599846ad52f8fa761be22efdf25de85a0f03",
+  "checkedAt": "2026-12-18T17:31:29.266Z",
+  "blocksHash": "4fc8c585e6ecd50901f86b4b1c4c0ec9f6a487c02a767867c140e063012611b5",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
-    "ok": 70,
+    "ok": 74,
     "total": 74,
     "threshold": 0.9,
-    "misses": [
-      {
-        "id": 91534,
-        "code": "02001",
-        "expected": "F",
-        "got": "?",
-        "evidence": "La lezione non parla di discese pericolose; dice solo \"Deformata = fondo rovinato\"",
-        "reason": "la lezione non basta"
-      },
-      {
-        "id": 91537,
-        "code": "02001",
-        "expected": "F",
-        "got": "?",
-        "evidence": "La lezione non esclude esplicitamente la variazione di pendenza; dice solo \"Deformata = fondo rovinato\"",
-        "reason": "la lezione non basta"
-      },
-      {
-        "id": 91541,
-        "code": "02001",
-        "expected": "F",
-        "got": "?",
-        "evidence": "La lezione lega la visibilità limitata solo al dosso; per la strada deformata non dice nulla al riguardo",
-        "reason": "la lezione non basta"
-      },
-      {
-        "id": 91564,
-        "code": "02003",
-        "expected": "F",
-        "got": "?",
-        "evidence": "La lezione non dice se il segnale di dosso preannunci o no lavori in corso",
-        "reason": "la lezione non basta"
-      }
-    ]
+    "misses": []
   },
   "quotes": {
     "found": 17,
@@ -202,8 +169,8 @@
     ]
   },
   "support": {
-    "ok": 15,
-    "total": 15,
+    "ok": 21,
+    "total": 21,
     "notSupported": []
   },
   "structure": [],
@@ -215,11 +182,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 22800,
-    "outputTokens": 6476,
+    "inputTokens": 32403,
+    "outputTokens": 6505,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.2094
+    "listCostUsd": 0.2494
   }
 }

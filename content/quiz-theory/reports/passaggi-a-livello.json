@@ -1,21 +1,37 @@
 {
   "gate": "gate-v2",
   "topicSlug": "passaggi-a-livello",
-  "checkedAt": "2026-12-18T16:19:04.643Z",
-  "blocksHash": "d7217f8bb557429645bdc21edcd2fc2c0f9c1eb09853961ddfa1510d160c61ba",
+  "checkedAt": "2026-12-18T17:28:44.808Z",
+  "blocksHash": "decc85b60a7d118b368755e1fed57a8174ede3a2d232bdd775c2d7f0f5519f1a",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
-    "ok": 49,
+    "ok": 47,
     "total": 51,
     "threshold": 0.9,
     "misses": [
+      {
+        "id": 91708,
+        "code": "02015",
+        "expected": "V",
+        "got": "F",
+        "evidence": "Con le barriere può esserci una luce rossa fissa",
+        "reason": "risposta sbagliata"
+      },
+      {
+        "id": 91737,
+        "code": "02017",
+        "expected": "F",
+        "got": "?",
+        "evidence": "La lezione non parla di un secondo pannello distanziometrico; dice solo che sotto c'è il pannello con tre barre rosse",
+        "reason": "la lezione non basta"
+      },
       {
         "id": 91740,
         "code": "02017",
         "expected": "F",
         "got": "?",
-        "evidence": "La lezione non parla di pannelli con la scritta TRAM",
+        "evidence": "La lezione non menziona alcun pannello con la scritta TRAM",
         "reason": "la lezione non basta"
       },
       {
@@ -23,7 +39,7 @@
         "code": "02018",
         "expected": "F",
         "got": "?",
-        "evidence": "La lezione non parla dell'uso del clacson prima dei binari",
+        "evidence": "La lezione non parla dell'uso del clacson prima di attraversare",
         "reason": "la lezione non basta"
       }
     ]
@@ -196,8 +212,8 @@
     ]
   },
   "support": {
-    "ok": 17,
-    "total": 17,
+    "ok": 19,
+    "total": 19,
     "notSupported": []
   },
   "structure": [],
@@ -209,11 +225,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 22648,
-    "outputTokens": 5326,
+    "inputTokens": 27470,
+    "outputTokens": 5366,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1834
+    "listCostUsd": 0.204
   }
 }

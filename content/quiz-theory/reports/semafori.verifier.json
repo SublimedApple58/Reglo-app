@@ -1,20 +1,20 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T16:22:02.921Z",
+  "checkedAt": "2026-12-18T17:30:00.096Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 14403,
-    "outputTokens": 2328,
+    "inputTokens": 16340,
+    "outputTokens": 2793,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.0896
+    "listCostUsd": 0.1068
   },
   "answers": [
     {
       "id": 92080,
       "answer": "V",
-      "evidence": "ti avvisa che più avanti c'è un semaforo | Segnale: Semaforo con le luci in verticale"
+      "evidence": "Segnale: Semaforo con le luci in verticale. Ti avvisa che più avanti c'è un semaforo con le luci in verticale, come i tre dischi del segnale. Di norma lo trovi 150 metri prima."
     },
     {
       "id": 92081,
@@ -24,7 +24,7 @@
     {
       "id": 92082,
       "answer": "V",
-      "evidence": "Solo il disco giallo può essere sostituito da una luce gialla lampeggiante, mai il rosso."
+      "evidence": "Nel segnale il disco giallo può essere una vera luce gialla che lampeggia"
     },
     {
       "id": 92083,
@@ -34,12 +34,12 @@
     {
       "id": 92084,
       "answer": "V",
-      "evidence": "Fondo giallo vuol dire semaforo di un cantiere."
+      "evidence": "Se il segnale ha il fondo giallo, il semaforo è quello di un cantiere stradale"
     },
     {
       "id": 92085,
       "answer": "V",
-      "evidence": "Segnale: Semaforo con le luci in verticale"
+      "evidence": "Segnale: Semaforo con le luci in verticale. Ti avvisa che più avanti c'è un semaforo con le luci in verticale, come i tre dischi del segnale. Di norma lo trovi 150 metri prima."
     },
     {
       "id": 92086,
@@ -79,7 +79,7 @@
     {
       "id": 92172,
       "answer": "V",
-      "evidence": "Segnale: Semaforo con le luci in orizzontale"
+      "evidence": "Segnale: Semaforo con le luci in orizzontale. Ti avvisa che più avanti c'è un semaforo con le luci in orizzontale, come i tre dischi del segnale. Di norma lo trovi 150 metri prima."
     },
     {
       "id": 92173,
@@ -89,7 +89,7 @@
     {
       "id": 92174,
       "answer": "V",
-      "evidence": "Solo il disco giallo può essere sostituito da una luce gialla lampeggiante, mai il rosso."
+      "evidence": "Nel segnale il disco giallo può essere una vera luce gialla che lampeggia"
     },
     {
       "id": 92175,
@@ -99,7 +99,7 @@
     {
       "id": 92176,
       "answer": "V",
-      "evidence": "di norma lo trovi circa 150 metri prima"
+      "evidence": "Segnale: Semaforo con le luci in orizzontale. Ti avvisa che più avanti c'è un semaforo con le luci in orizzontale, come i tre dischi del segnale. Di norma lo trovi 150 metri prima."
     },
     {
       "id": 92177,
@@ -180,6 +180,16 @@
     },
     {
       "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2003,
       "supported": true,
       "note": ""
     }

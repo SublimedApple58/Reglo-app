@@ -133,17 +133,20 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/001.gif",
-      "name": "Strada deformata"
+      "name": "Strada deformata",
+      "explanation": "Ti avvisa di un tratto di strada in cattivo stato o con la pavimentazione irregolare: regola la velocità sulle condizioni della strada."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/002.gif",
-      "name": "Dosso"
+      "name": "Dosso",
+      "explanation": "Ti avvisa che la strada si alza a gobba e ti limita la visibilità: regola la velocità. Sul dosso non puoi fermarti né sostare."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/003.gif",
-      "name": "Cunetta"
+      "name": "Cunetta",
+      "explanation": "Ti avvisa che la strada si abbassa a conca: il contrario del dosso, che si alza a gobba."
     },
     {
       "type": "heading",
@@ -152,7 +155,8 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/001.gif",
-      "name": "Strada deformata"
+      "name": "Strada deformata",
+      "explanation": "Ti avvisa di un tratto di strada in cattivo stato o con la pavimentazione irregolare: regola la velocità sulle condizioni della strada."
     },
     {
       "type": "text",
@@ -179,7 +183,8 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/002.gif",
-      "name": "Dosso"
+      "name": "Dosso",
+      "explanation": "Ti avvisa che la strada si alza a gobba e ti limita la visibilità: regola la velocità. Sul dosso non puoi fermarti né sostare."
     },
     {
       "type": "text",
@@ -196,7 +201,8 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/003.gif",
-      "name": "Cunetta"
+      "name": "Cunetta",
+      "explanation": "Ti avvisa che la strada si abbassa a conca: il contrario del dosso, che si alza a gobba."
     },
     {
       "type": "text",

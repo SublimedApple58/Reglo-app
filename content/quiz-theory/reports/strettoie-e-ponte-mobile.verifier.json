@@ -1,30 +1,30 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T16:18:07.447Z",
+  "checkedAt": "2026-12-18T17:32:33.662Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 20147,
-    "outputTokens": 4260,
+    "inputTokens": 26170,
+    "outputTokens": 5636,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1552
+    "listCostUsd": 0.2074
   },
   "answers": [
     {
       "id": 91891,
       "answer": "V",
-      "evidence": "Segnale: Strettoia simmetrica | Più avanti la carreggiata si restringe."
+      "evidence": "Segnale: Strettoia simmetrica. Ti avvisa che più avanti la carreggiata si restringe da tutti e due i lati"
     },
     {
       "id": 91892,
       "answer": "V",
-      "evidence": "Incrociare chi arriva di fronte può diventare difficile"
+      "evidence": "Incrociare chi arriva di fronte può diventare difficile, anche su una strada a doppio senso"
     },
     {
       "id": 91893,
       "answer": "V",
-      "evidence": "Simmetrica: su tutti e due i lati."
+      "evidence": "Segnale: Strettoia simmetrica. Ti avvisa che più avanti la carreggiata si restringe da tutti e due i lati"
     },
     {
       "id": 91894,
@@ -34,12 +34,12 @@
     {
       "id": 91895,
       "answer": "V",
-      "evidence": "Strettoia, poi quadrato blu: passi per primo"
+      "evidence": "Immagine: Strettoia, poi quadrato blu: passi per primo | A volte dopo la strettoia trovi un senso unico alternato"
     },
     {
       "id": 91896,
       "answer": "V",
-      "evidence": "Strettoia, poi cerchio con freccia rossa: dai la precedenza"
+      "evidence": "Immagine: Strettoia, poi cerchio con freccia rossa: dai la precedenza | A volte dopo la strettoia trovi un senso unico alternato"
     },
     {
       "id": 91897,
@@ -49,17 +49,17 @@
     {
       "id": 91898,
       "answer": "V",
-      "evidence": "modera la velocità e, se serve, fermati"
+      "evidence": "nei passaggi stretti regola la velocità | modera la velocità e, se serve, fermati"
     },
     {
       "id": 91899,
       "answer": "F",
-      "evidence": "La strettoia non è un senso unico alternato"
+      "evidence": "La strettoia non è un senso unico alternato: chi passa prima lo dicono i segnali che seguono."
     },
     {
       "id": 91900,
       "answer": "F",
-      "evidence": "Da soli non danno precedenze"
+      "evidence": "Da soli non danno precedenze | La strettoia da sola non lo dice."
     },
     {
       "id": 91901,
@@ -69,7 +69,7 @@
     {
       "id": 91902,
       "answer": "F",
-      "evidence": "Più avanti la carreggiata si restringe."
+      "evidence": "Ti avvisa che più avanti la carreggiata si restringe da tutti e due i lati"
     },
     {
       "id": 91903,
@@ -84,32 +84,32 @@
     {
       "id": 91905,
       "answer": "F",
-      "evidence": "anche su una strada a doppio senso"
+      "evidence": "Ti avvisa che più avanti la carreggiata si restringe da tutti e due i lati | anche su una strada a doppio senso"
     },
     {
       "id": 91906,
       "answer": "F",
-      "evidence": "Più avanti la carreggiata si restringe."
+      "evidence": "Ti avvisa che più avanti la carreggiata si restringe da tutti e due i lati"
     },
     {
       "id": 91907,
       "answer": "V",
-      "evidence": "Segnale: Strettoia asimmetrica a sinistra"
+      "evidence": "Segnale: Strettoia asimmetrica a sinistra. Ti avvisa che più avanti la carreggiata si restringe sul lato sinistro."
     },
     {
       "id": 91908,
       "answer": "V",
-      "evidence": "Segnale: Strettoia asimmetrica a sinistra"
+      "evidence": "Segnale: Strettoia asimmetrica a sinistra. Ti avvisa che più avanti la carreggiata si restringe sul lato sinistro."
     },
     {
       "id": 91909,
       "answer": "V",
-      "evidence": "Segnale: Strettoia asimmetrica a sinistra | A sinistra o a destra: solo da quel lato"
+      "evidence": "Segnale: Strettoia asimmetrica a sinistra. Ti avvisa che più avanti la carreggiata si restringe sul lato sinistro. | Sono segnali di pericolo"
     },
     {
       "id": 91910,
       "answer": "V",
-      "evidence": "Incrociare chi arriva di fronte può diventare difficile"
+      "evidence": "Incrociare chi arriva di fronte può diventare difficile, anche su una strada a doppio senso"
     },
     {
       "id": 91911,
@@ -144,7 +144,7 @@
     {
       "id": 91917,
       "answer": "F",
-      "evidence": "Non annunciano gallerie, cavalcavia"
+      "evidence": "Non annunciano gallerie, cavalcavia, sottopassi"
     },
     {
       "id": 91918,
@@ -154,42 +154,42 @@
     {
       "id": 91919,
       "answer": "F",
-      "evidence": "Segnale: Strettoia asimmetrica a sinistra"
+      "evidence": "Segnale: Strettoia asimmetrica a sinistra. Ti avvisa che più avanti la carreggiata si restringe sul lato sinistro."
     },
     {
       "id": 91920,
       "answer": "F",
-      "evidence": "curve, confluenze, cordoli, fondo sdrucciolevole"
+      "evidence": "Non annunciano gallerie, cavalcavia, sottopassi, curve, confluenze, cordoli"
     },
     {
       "id": 91921,
       "answer": "F",
-      "evidence": "cordoli, fondo sdrucciolevole"
+      "evidence": "cordoli, fondo sdrucciolevole, aree portuali"
     },
     {
       "id": 91922,
       "answer": "V",
-      "evidence": "Segnale: Strettoia asimmetrica a destra"
+      "evidence": "Segnale: Strettoia asimmetrica a destra. Ti avvisa che più avanti la carreggiata si restringe sul lato destro."
     },
     {
       "id": 91923,
       "answer": "V",
-      "evidence": "solo da quel lato, per esempio per un muretto o un altro ostacolo fisso"
+      "evidence": "A sinistra o a destra: solo da quel lato, per esempio per un muretto o un altro ostacolo fisso."
     },
     {
       "id": 91924,
       "answer": "V",
-      "evidence": "Segnale: Strettoia asimmetrica a destra"
+      "evidence": "Segnale: Strettoia asimmetrica a destra. Ti avvisa che più avanti la carreggiata si restringe sul lato destro. | Sono segnali di pericolo"
     },
     {
       "id": 91925,
       "answer": "V",
-      "evidence": "solo da quel lato, per esempio per un muretto o un altro ostacolo fisso"
+      "evidence": "A sinistra o a destra: solo da quel lato, per esempio per un muretto o un altro ostacolo fisso."
     },
     {
       "id": 91926,
       "answer": "V",
-      "evidence": "anche su una strada a doppio senso"
+      "evidence": "Incrociare chi arriva di fronte può diventare difficile, anche su una strada a doppio senso"
     },
     {
       "id": 91927,
@@ -199,7 +199,7 @@
     {
       "id": 91928,
       "answer": "F",
-      "evidence": "anche su una strada a doppio senso"
+      "evidence": "Ti avvisa che più avanti la carreggiata si restringe sul lato destro. | anche su una strada a doppio senso"
     },
     {
       "id": 91929,
@@ -209,12 +209,12 @@
     {
       "id": 91930,
       "answer": "F",
-      "evidence": "non dicono di mettersi su due file"
+      "evidence": "e non dicono di mettersi su due file"
     },
     {
       "id": 91931,
       "answer": "F",
-      "evidence": "non dicono di mettersi su due file"
+      "evidence": "e non dicono di mettersi su due file"
     },
     {
       "id": 91932,
@@ -224,12 +224,12 @@
     {
       "id": 91933,
       "answer": "F",
-      "evidence": "anche su una strada a doppio senso"
+      "evidence": "Ti avvisa che più avanti la carreggiata si restringe sul lato destro. | anche su una strada a doppio senso"
     },
     {
       "id": 91934,
       "answer": "V",
-      "evidence": "Segnale: Ponte mobile"
+      "evidence": "Segnale: Ponte mobile. Ti avvisa di un ponte che si muove e può essere manovrato."
     },
     {
       "id": 91935,
@@ -239,7 +239,7 @@
     {
       "id": 91936,
       "answer": "V",
-      "evidence": "Sotto il segnale ci può essere un pannello con gli orari di manovra o di funzionamento"
+      "evidence": "Sotto può esserci un pannello con gli orari di manovra o di funzionamento."
     },
     {
       "id": 91937,
@@ -254,7 +254,7 @@
     {
       "id": 91940,
       "answer": "F",
-      "evidence": "fondo sdrucciolevole, aree portuali o passaggi a livello"
+      "evidence": "cordoli, fondo sdrucciolevole, aree portuali o passaggi a livello"
     },
     {
       "id": 91941,
@@ -274,7 +274,7 @@
     {
       "id": 91944,
       "answer": "F",
-      "evidence": "non vietano il sorpasso"
+      "evidence": "non vietano il transito a nessuno e non vietano il sorpasso"
     },
     {
       "id": 91945,
@@ -330,6 +330,31 @@
     },
     {
       "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2013,
       "supported": true,
       "note": ""
     }

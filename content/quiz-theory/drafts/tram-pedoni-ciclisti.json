@@ -141,7 +141,8 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/014.gif",
-      "name": "Attraversamento tranviario"
+      "name": "Attraversamento tranviario",
+      "explanation": "Ti avvisa che una linea del tram senza semaforo incrocia la carreggiata o riduce lo spazio per i veicoli. Salvo segnali diversi, al tram dai la precedenza."
     },
     {
       "type": "text",
@@ -162,7 +163,8 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/015.gif",
-      "name": "Attraversamento pedonale"
+      "name": "Attraversamento pedonale",
+      "explanation": "Ti avvisa di un attraversamento pedonale segnato più avanti: ai pedoni che attraversano o stanno per farlo dai la precedenza."
     },
     {
       "type": "text",
@@ -179,7 +181,8 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/016.gif",
-      "name": "Attraversamento ciclabile"
+      "name": "Attraversamento ciclabile",
+      "explanation": "Ti avvisa di un attraversamento ciclabile segnato più avanti: ai ciclisti che attraversano o stanno per farlo dai la precedenza."
     },
     {
       "type": "text",

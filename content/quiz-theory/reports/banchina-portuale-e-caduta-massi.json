@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "banchina-portuale-e-caduta-massi",
-  "checkedAt": "2026-12-18T16:21:32.459Z",
-  "blocksHash": "ae3d18685405ae0bee8a68f20753ac2ea85278d570f3338f26c033b7c5111361",
+  "checkedAt": "2026-12-18T17:23:54.320Z",
+  "blocksHash": "20fd2854d5133eb4f9a5c214d2e7ff9cb5ca8bca7444f324ab7546dd85145474",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -62,8 +62,8 @@
     ]
   },
   "support": {
-    "ok": 4,
-    "total": 4,
+    "ok": 7,
+    "total": 7,
     "notSupported": []
   },
   "structure": [],
@@ -75,11 +75,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 15873,
-    "outputTokens": 2789,
+    "inputTokens": 18394,
+    "outputTokens": 2998,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1056
+    "listCostUsd": 0.1203
   }
 }

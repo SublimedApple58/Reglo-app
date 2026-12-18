@@ -1,14 +1,14 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T16:17:04.676Z",
+  "checkedAt": "2026-12-18T17:25:46.670Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 27473,
-    "outputTokens": 7533,
+    "inputTokens": 34304,
+    "outputTokens": 8247,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.2505
+    "listCostUsd": 0.2929
   },
   "answers": [
     {
@@ -19,7 +19,7 @@
     {
       "id": 91599,
       "answer": "V",
-      "evidence": "Di norma li trovi 150 metri prima"
+      "evidence": "Di norma lo trovi 150 metri prima"
     },
     {
       "id": 91600,
@@ -29,7 +29,7 @@
     {
       "id": 91601,
       "answer": "V",
-      "evidence": "arriva una curva pericolosa, perché stretta o perché si vede poco"
+      "evidence": "per com'è fatta la strada o perché si vede poco"
     },
     {
       "id": 91602,
@@ -39,7 +39,7 @@
     {
       "id": 91603,
       "answer": "V",
-      "evidence": "Quattro segnali di pericolo ti avvisano che arriva una curva pericolosa"
+      "evidence": "Ti avvisa di una curva pericolosa verso destra"
     },
     {
       "id": 91604,
@@ -54,12 +54,12 @@
     {
       "id": 91606,
       "answer": "F",
-      "evidence": "Quattro segnali di pericolo ti avvisano"
+      "evidence": "Quattro segnali di pericolo ti avvisano che arriva una curva pericolosa"
     },
     {
       "id": 91607,
       "answer": "F",
-      "evidence": "Annunciano solo curve e visibilità ridotta: niente salite o discese"
+      "evidence": "niente salite o discese"
     },
     {
       "id": 91608,
@@ -79,7 +79,7 @@
     {
       "id": 91611,
       "answer": "F",
-      "evidence": "Di norma li trovi 150 metri prima"
+      "evidence": "Di norma lo trovi 150 metri prima"
     },
     {
       "id": 91612,
@@ -134,7 +134,7 @@
     {
       "id": 91622,
       "answer": "F",
-      "evidence": "una retromarcia lì è un rischio inutile: chi arriva non ti vede"
+      "evidence": "una retromarcia lì è un rischio inutile"
     },
     {
       "id": 91623,
@@ -154,22 +154,22 @@
     {
       "id": 91626,
       "answer": "V",
-      "evidence": "arriva una curva pericolosa, perché stretta o perché si vede poco"
+      "evidence": "per com'è fatta la strada o perché si vede poco"
     },
     {
       "id": 91627,
       "answer": "V",
-      "evidence": "Segnale: Curva a sinistra | perché stretta o perché si vede poco"
+      "evidence": "Ti avvisa di una curva pericolosa verso sinistra, per com'è fatta la strada o perché si vede poco"
     },
     {
       "id": 91628,
       "answer": "V",
-      "evidence": "Di norma li trovi 150 metri prima"
+      "evidence": "Di norma lo trovi 150 metri prima"
     },
     {
       "id": 91629,
       "answer": "V",
-      "evidence": "Annunciano solo curve e visibilità ridotta"
+      "evidence": "perché si vede poco"
     },
     {
       "id": 91630,
@@ -214,7 +214,7 @@
     {
       "id": 91638,
       "answer": "F",
-      "evidence": "niente ... deviazioni per lavori o uscite autostradali"
+      "evidence": "deviazioni per lavori o uscite autostradali"
     },
     {
       "id": 91639,
@@ -264,7 +264,7 @@
     {
       "id": 91648,
       "answer": "F",
-      "evidence": "una retromarcia lì è un rischio inutile: chi arriva non ti vede"
+      "evidence": "una retromarcia lì è un rischio inutile"
     },
     {
       "id": 91649,
@@ -279,7 +279,7 @@
     {
       "id": 91651,
       "answer": "V",
-      "evidence": "arriva una curva pericolosa, perché stretta o perché si vede poco"
+      "evidence": "Annunciano solo curve e visibilità ridotta"
     },
     {
       "id": 91652,
@@ -314,12 +314,12 @@
     {
       "id": 91658,
       "answer": "F",
-      "evidence": "niente ... deviazioni per lavori o uscite autostradali"
+      "evidence": "deviazioni per lavori o uscite autostradali"
     },
     {
       "id": 91659,
       "answer": "F",
-      "evidence": "niente ... deviazioni per lavori o uscite autostradali"
+      "evidence": "deviazioni per lavori o uscite autostradali"
     },
     {
       "id": 91660,
@@ -329,7 +329,7 @@
     {
       "id": 91661,
       "answer": "F",
-      "evidence": "niente ... fondo sdrucciolevole o deformato"
+      "evidence": "fondo sdrucciolevole o deformato"
     },
     {
       "id": 91662,
@@ -339,12 +339,12 @@
     {
       "id": 91663,
       "answer": "F",
-      "evidence": "niente ... fondo sdrucciolevole o deformato"
+      "evidence": "fondo sdrucciolevole o deformato"
     },
     {
       "id": 91664,
       "answer": "F",
-      "evidence": "Senza frecce: il pericolo comincia fra 3,8 km"
+      "evidence": "Immagine: Senza frecce: il pericolo comincia fra 3,8 km"
     },
     {
       "id": 91665,
@@ -374,7 +374,7 @@
     {
       "id": 91670,
       "answer": "V",
-      "evidence": "e guarda chi arriva di fronte"
+      "evidence": "guarda chi arriva di fronte"
     },
     {
       "id": 91671,
@@ -384,12 +384,12 @@
     {
       "id": 91672,
       "answer": "F",
-      "evidence": "né veicoli lentissimi, nemmeno di giorno"
+      "evidence": "Lì non sorpassi nessuno: né moto, né ciclomotori, né veicoli lentissimi, nemmeno di giorno"
     },
     {
       "id": 91673,
       "answer": "F",
-      "evidence": "una retromarcia lì è un rischio inutile: chi arriva non ti vede"
+      "evidence": "una retromarcia lì è un rischio inutile"
     },
     {
       "id": 91674,
@@ -414,12 +414,12 @@
     {
       "id": 91678,
       "answer": "V",
-      "evidence": "arriva una curva pericolosa, perché stretta o perché si vede poco"
+      "evidence": "Annunciano solo curve e visibilità ridotta"
     },
     {
       "id": 91679,
       "answer": "V",
-      "evidence": "Per tante curve di fila si usa la doppia curva, scelta in base alla prima, con un pannello sotto. Il pannello TORNANTI annuncia una serie di tornanti"
+      "evidence": "Con un pannello sotto annuncia una serie di curve o di tornanti"
     },
     {
       "id": 91680,
@@ -444,27 +444,27 @@
     {
       "id": 91684,
       "answer": "F",
-      "evidence": "niente ... strettoie, dossi"
+      "evidence": "confluenze, strettoie, dossi"
     },
     {
       "id": 91685,
       "answer": "F",
-      "evidence": "niente ... fondo sdrucciolevole o deformato"
+      "evidence": "fondo sdrucciolevole o deformato"
     },
     {
       "id": 91686,
       "answer": "F",
-      "evidence": "niente ... strettoie, dossi"
+      "evidence": "confluenze, strettoie, dossi"
     },
     {
       "id": 91687,
       "answer": "F",
-      "evidence": "niente ... deviazioni per lavori o uscite autostradali"
+      "evidence": "deviazioni per lavori o uscite autostradali"
     },
     {
       "id": 91688,
       "answer": "F",
-      "evidence": "niente ... fondo sdrucciolevole o deformato"
+      "evidence": "fondo sdrucciolevole o deformato"
     },
     {
       "id": 91689,
@@ -494,7 +494,7 @@
     {
       "id": 91694,
       "answer": "V",
-      "evidence": "e guarda chi arriva di fronte"
+      "evidence": "guarda chi arriva di fronte"
     },
     {
       "id": 91695,
@@ -509,7 +509,7 @@
     {
       "id": 91697,
       "answer": "F",
-      "evidence": "una retromarcia lì è un rischio inutile: chi arriva non ti vede"
+      "evidence": "una retromarcia lì è un rischio inutile"
     },
     {
       "id": 91698,
@@ -595,6 +595,26 @@
     },
     {
       "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
       "supported": true,
       "note": ""
     }

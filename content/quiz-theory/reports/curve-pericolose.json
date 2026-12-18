@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "curve-pericolose",
-  "checkedAt": "2026-12-18T16:17:04.720Z",
-  "blocksHash": "4ae4ed5ba3d10d99b02f03535652ebf481cc16b21768c44c2d70a38d94e7c2f0",
+  "checkedAt": "2026-12-18T17:25:46.673Z",
+  "blocksHash": "7026f4b01e0d912f1944dc738d9e7901c029228a92db7814be2a5506351082f0",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -160,8 +160,8 @@
     ]
   },
   "support": {
-    "ok": 14,
-    "total": 14,
+    "ok": 18,
+    "total": 18,
     "notSupported": []
   },
   "structure": [],
@@ -173,11 +173,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 27473,
-    "outputTokens": 7533,
+    "inputTokens": 34304,
+    "outputTokens": 8247,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.2505
+    "listCostUsd": 0.2929
   }
 }
