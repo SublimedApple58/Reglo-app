@@ -44,6 +44,8 @@ const frame = (b: Box, extra: Keyframe = {}): Keyframe => ({
 });
 
 let safety: ReturnType<typeof setTimeout> | null = null;
+// Fine della crescita del velo: Aula si scopre solo a velo pieno.
+let growing: Promise<unknown> = Promise.resolve();
 
 function veil(): HTMLDivElement {
   let el = document.getElementById(VEIL_ID) as HTMLDivElement | null;
@@ -108,7 +110,10 @@ export function enterSpace(from: Element | null, go: () => void) {
     ],
     { duration: GROW_MS, easing: EASE },
   );
-  anim.onfinish = go;
+  growing = anim.finished.catch(() => undefined);
+  // La navigazione parte a metà crescita: il montaggio della pagina (già
+  // precaricata) si sovrappone al velo invece di venire dopo.
+  setTimeout(go, GROW_MS / 2);
 }
 
 /** Lo spazio è montato: il velo (se c'è, entrando) sfuma e lo scopre. */
@@ -116,11 +121,13 @@ export function revealSpace() {
   const el = document.getElementById(VEIL_ID) as HTMLDivElement | null;
   if (!el || el.dataset.phase !== "enter") return;
   el.dataset.phase = "reveal";
-  requestAnimationFrame(() =>
-    requestAnimationFrame(() => {
-      const a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_MS, easing: EASE, fill: "forwards" });
-      a.onfinish = removeVeil;
-    }),
+  void growing.then(() =>
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_MS, easing: EASE, fill: "forwards" });
+        a.onfinish = removeVeil;
+      }),
+    ),
   );
 }
 
