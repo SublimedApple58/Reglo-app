@@ -1,0 +1,122 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:58:03.539Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 13012,
+    "outputTokens": 2193,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0803
+  },
+  "answers": [
+    {
+      "id": 95292,
+      "answer": "V",
+      "evidence": "Spazio di arresto = spazio di reazione + spazio di frenatura, non uno solo dei due."
+    },
+    {
+      "id": 95293,
+      "answer": "V",
+      "evidence": "Lo spazio di arresto dipende dalla velocità"
+    },
+    {
+      "id": 95294,
+      "answer": "V",
+      "evidence": "Con pneumatici usurati, dal battistrada consumato, la presa cala e lo spazio di arresto aumenta"
+    },
+    {
+      "id": 95295,
+      "answer": "V",
+      "evidence": "Conta anche l'asfalto. Neve, ghiaccio, pioggia o fango lo rendono scivoloso e lo spazio di arresto aumenta."
+    },
+    {
+      "id": 95296,
+      "answer": "F",
+      "evidence": "Con pneumatici usurati, dal battistrada consumato, la presa cala e lo spazio di arresto aumenta"
+    },
+    {
+      "id": 95297,
+      "answer": "F",
+      "evidence": "Conta anche l'asfalto. Neve, ghiaccio, pioggia o fango lo rendono scivoloso e lo spazio di arresto aumenta."
+    },
+    {
+      "id": 95298,
+      "answer": "F",
+      "evidence": "Nessuno dei due, da solo, è lo spazio di arresto."
+    },
+    {
+      "id": 95299,
+      "answer": "F",
+      "evidence": "Nessuno dei due, da solo, è lo spazio di arresto."
+    },
+    {
+      "id": 95300,
+      "answer": "F",
+      "evidence": "Lo spazio di arresto dipende dalla velocità"
+    },
+    {
+      "id": 95301,
+      "answer": "V",
+      "evidence": "più vai forte, più si allunga, perché crescono tutti e due i pezzi"
+    },
+    {
+      "id": 95302,
+      "answer": "V",
+      "evidence": "Aumenta con più velocità, strada innevata o fangosa, pneumatici usurati."
+    },
+    {
+      "id": 95303,
+      "answer": "V",
+      "evidence": "Aumenta con più velocità, strada innevata o fangosa, pneumatici usurati."
+    },
+    {
+      "id": 95304,
+      "answer": "V",
+      "evidence": "Aumenta con più velocità, strada innevata o fangosa, pneumatici usurati."
+    },
+    {
+      "id": 95305,
+      "answer": "F",
+      "evidence": "la presa cala e lo spazio di arresto aumenta; con pneumatici non usurati no"
+    },
+    {
+      "id": 95306,
+      "answer": "F",
+      "evidence": "Se rallenti, lo spazio di arresto si accorcia, non aumenta."
+    },
+    {
+      "id": 95307,
+      "answer": "F",
+      "evidence": "Un asfalto ruvido invece fa presa bene: non allunga lo spazio di arresto."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

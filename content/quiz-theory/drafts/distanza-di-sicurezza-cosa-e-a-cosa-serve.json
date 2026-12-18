@@ -1,0 +1,106 @@
+{
+  "topicSlug": "distanza-di-sicurezza-cosa-e-a-cosa-serve",
+  "chapterNumber": 12,
+  "title": "Cos'è e a cosa serve",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 141, 148, 149 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 12002, 12004, 12014 per il tempo di reazione, che la norma non descrive; figura 132 presa dal pannello «incidente» (argomento 10), perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "principi fondamentali relativi all'osservanza della distanza di sicurezza fra i veicoli, allo spazio di frenata e alla tenuta di strada in diverse condizioni sia atmosferiche sia della strada"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "dsc-arresto",
+      "text": "Durante la marcia devi tenere dal veicolo che ti precede una distanza di sicurezza tale da garantire l'arresto tempestivo ed evitare collisioni con i veicoli che precedono.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    },
+    {
+      "id": "dsc-controllo",
+      "text": "Il conducente deve sempre conservare il controllo del veicolo ed essere in grado di fermarlo in tempo davanti a qualsiasi ostacolo prevedibile.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
+    },
+    {
+      "id": "dsc-velocita",
+      "text": "Il conducente deve regolare la velocità tenendo conto del veicolo, della strada, del traffico e di ogni altra circostanza, in modo da evitare ogni pericolo.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose"
+    },
+    {
+      "id": "dsc-sorpasso",
+      "text": "Chi vuole sorpassare deve prima accertarsi che la manovra si possa compiere senza pericolo o intralcio.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2 lett. a",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: a) che la visibilità sia tale da consentire la manovra e che la stessa possa compiersi senza costituire pericolo o intralcio"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "La distanza di sicurezza è lo spazio che lasci tra te e il veicolo che ti precede. Deve bastare a fermarti in tempo se frena, senza urtarlo. Serve quindi a non tamponarlo: non riguarda gli scontri frontali con chi arriva di fronte né quelli laterali, che si evitano in altri modi."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/132.gif",
+      "caption": "Pannello «incidente» (due auto in collisione): la distanza di sicurezza serve a non finire contro chi ti precede."
+    },
+    {
+      "type": "text",
+      "text": "La legge non ti dà un numero: ti chiede di poterti fermare in tempo davanti a qualsiasi ostacolo prevedibile. Per questo la distanza la valuti tu, ogni volta."
+    },
+    {
+      "type": "heading",
+      "text": "Non è un numero fisso"
+    },
+    {
+      "type": "text",
+      "text": "Non è una distanza fissa e non c'è una velocità sotto la quale puoi dimenticarla: la tieni sempre, anche piano e in città. Cambia con la velocità, la strada, il traffico e con te: se sei stanco, distratto o non stai bene, cioè con condizioni psicofisiche peggiori, ti serve più spazio."
+    },
+    {
+      "type": "text",
+      "text": "Non dipende da cose che con la frenata non c'entrano: la larghezza del veicolo davanti, il numero di corsie, il servosterzo, il tipo di veicolo che ti segue o il limite di velocità scritto sul retro di chi ti precede."
+    },
+    {
+      "type": "heading",
+      "text": "Il tempo di reazione"
+    },
+    {
+      "type": "text",
+      "text": "Quando vedi un pericolo non freni subito: passa un attimo prima che il piede arrivi sul freno. È il tempo di reazione. Lo spazio percorso in quell'attimo va dal momento in cui ti accorgi del pericolo a quello in cui inizi a frenare: in quel tratto la tua auto corre ancora alla stessa velocità."
+    },
+    {
+      "type": "text",
+      "text": "La distanza di sicurezza deve essere almeno uguale a questo spazio, mai più corta, e può essere più lunga. Non deve invece essere sempre uguale al tuo spazio di frenatura: anche chi ti precede frena, e non si ferma all'istante."
+    },
+    {
+      "type": "heading",
+      "text": "Quando allungarla"
+    },
+    {
+      "type": "text",
+      "text": "Se non riesci a capire cosa farà il conducente davanti, perché sbanda, rallenta senza motivo o esita, aumenta la distanza. Anche quando stai per sorpassare tieni la distanza: non incollarti a chi ti precede per prendere la rincorsa, resta dietro a distanza finché non ti sposti a sinistra."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Serve a non tamponare chi ti precede, non a evitare scontri frontali o laterali.",
+        "Non è fissa e vale a qualsiasi velocità, anche prima di iniziare un sorpasso.",
+        "È almeno pari allo spazio percorso nel tempo di reazione, mai inferiore; non per forza uguale allo spazio di frenatura.",
+        "Se chi ti precede è imprevedibile, o tu non sei in forma, lasci più spazio."
+      ]
+    }
+  ]
+}

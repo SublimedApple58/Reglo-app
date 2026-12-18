@@ -1,0 +1,94 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "distrazione-riflessi-e-metri-al-secondo",
+  "checkedAt": "2026-12-18T22:57:09.959Z",
+  "blocksHash": "bcf1bfd7d143add95acf82495dff5ffdd44ba531959a28cc9adbe963a5b75739",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 24,
+    "total": 24,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 6,
+    "total": 6,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-149",
+        "ref": "art. 149 c. 1",
+        "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono.",
+        "textHash": "047aec1b3c32ab889f40d66c90ec530606b0e5cc113c4bb0c4d2d0e1fb9dea9f",
+        "found": true,
+        "claim": "drm-distanza"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 2",
+        "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile.",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "drm-controllo"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-116",
+        "ref": "art. 116 c. 1 lett. d",
+        "quote": "il segnale DISTANZIAMENTO MINIMO OBBLIGATORIO (fig. II.49), che indica il divieto di seguire il veicolo che precede ad una distanza inferiore a quella indicata in metri sul segnale",
+        "textHash": "95d135aee18cc1f6857f93ab7b8706fbecf2c88c7f75b95d1f2e118383c8d14c",
+        "found": true,
+        "claim": "drm-segnale"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-173",
+        "ref": "art. 173 c. 2",
+        "quote": "È vietato al conducente di far uso durante la marcia di apparecchi radiotelefonici, smartphone, computer portatili, notebook, tablet e dispositivi analoghi che comportino anche solo temporaneamente l'allontanamento delle mani dal volante",
+        "textHash": "7a03cda770c88a6030bb531903feeef388411927a5260a57fc9c0d128d6252a5",
+        "found": true,
+        "claim": "drm-telefono"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-173",
+        "ref": "art. 173 c. 2",
+        "quote": "È consentito l'uso di apparecchi a viva voce o dotati di auricolare purché il conducente abbia adeguate capacità uditive ad entrambe le orecchie che non richiedono per il loro funzionamento l'uso delle mani.",
+        "textHash": "7a03cda770c88a6030bb531903feeef388411927a5260a57fc9c0d128d6252a5",
+        "found": true,
+        "claim": "drm-viva-voce"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.2",
+        "quote": "osservazione, valutazione e decisione, in particolare tempi di reazione",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 6,
+    "total": 6,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 14517,
+    "outputTokens": 2443,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0915
+  }
+}

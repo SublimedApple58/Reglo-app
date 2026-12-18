@@ -1,0 +1,137 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:57:33.399Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 16073,
+    "outputTokens": 1726,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0853
+  },
+  "answers": [
+    {
+      "id": 95276,
+      "answer": "V",
+      "evidence": "Lo spazio di frenatura è la strada che l'auto percorre da quando inizi a frenare a quando si ferma."
+    },
+    {
+      "id": 95277,
+      "answer": "V",
+      "evidence": "Se raddoppi la velocità diventa 4 volte più lungo, non il doppio."
+    },
+    {
+      "id": 95278,
+      "answer": "V",
+      "evidence": "Se la triplichi diventa 9 volte più lungo"
+    },
+    {
+      "id": 95279,
+      "answer": "V",
+      "evidence": "se la quadruplichi, 16 volte"
+    },
+    {
+      "id": 95280,
+      "answer": "F",
+      "evidence": "Lo spazio di frenatura dipende dalla velocità, e cresce più in fretta di lei."
+    },
+    {
+      "id": 95281,
+      "answer": "F",
+      "evidence": "Se raddoppi la velocità diventa 4 volte più lungo, non il doppio."
+    },
+    {
+      "id": 95282,
+      "answer": "V",
+      "evidence": "Se l'aderenza tra pneumatico e asfalto è bassa, lo spazio di frenatura aumenta."
+    },
+    {
+      "id": 95283,
+      "answer": "V",
+      "evidence": "Succede con la strada bagnata, innevata o ghiacciata."
+    },
+    {
+      "id": 95284,
+      "answer": "V",
+      "evidence": "Succede con la strada bagnata, innevata o ghiacciata."
+    },
+    {
+      "id": 95285,
+      "answer": "V",
+      "evidence": "In discesa il peso dell'auto la spinge in avanti e lo spazio di frenatura aumenta."
+    },
+    {
+      "id": 95286,
+      "answer": "V",
+      "evidence": "In salita la pendenza ti aiuta a fermarti e lo spazio diminuisce."
+    },
+    {
+      "id": 95287,
+      "answer": "F",
+      "evidence": "per questo i riflessi pronti non accorciano lo spazio di frenatura"
+    },
+    {
+      "id": 95288,
+      "answer": "F",
+      "evidence": "una ruota bloccata striscia sull'asfalto e non sterza, e lo spazio di frenatura non diminuisce"
+    },
+    {
+      "id": 95289,
+      "answer": "F",
+      "evidence": "Vale anche sul dosso: nel tratto in discesa lo spazio aumenta, non diminuisce."
+    },
+    {
+      "id": 95290,
+      "answer": "F",
+      "evidence": "In salita la pendenza ti aiuta a fermarti e lo spazio diminuisce."
+    },
+    {
+      "id": 95291,
+      "answer": "F",
+      "evidence": "In discesa il peso dell'auto la spinge in avanti e lo spazio di frenatura aumenta."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

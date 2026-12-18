@@ -1676,6 +1676,7 @@
     "ref": "D.Lgs. 285/1992 art. 126-bis",
     "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art126bis",
     "chapters": [
+      13,
       20
     ]
   },
@@ -1785,6 +1786,15 @@
     "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art79",
     "chapters": [
       12
+    ]
+  },
+  {
+    "slug": "reg-art-361",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 361",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art361",
+    "chapters": [
+      13
     ]
   }
 ]

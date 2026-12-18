@@ -26,6 +26,7 @@ import { SCENES_7 } from "@/lib/aula/scene-data-7";
 import { SCENES_8 } from "@/lib/aula/scene-data-8";
 import { SCENES_9 } from "@/lib/aula/scene-data-9";
 import { SCENES_10 } from "@/lib/aula/scene-data-10";
+import { SCENES_12 } from "@/lib/aula/scene-data-12";
 import { SCENES_18, SCENES_18_REAR } from "@/lib/aula/scene-data-18";
 import { SCENES_19 } from "@/lib/aula/scene-data-19";
 import { SCENES_20 } from "@/lib/aula/scene-data-20";
@@ -291,7 +292,7 @@ export function buildScene(spec: SceneSpec): Scene {
   };
 }
 
-const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5, ...SCENES_6, ...SCENES_7, ...SCENES_8, ...SCENES_9, ...SCENES_10, ...SCENES_18, ...SCENES_18_REAR, ...SCENES_19, ...SCENES_20, ...SCENES_COVERS];
+const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5, ...SCENES_6, ...SCENES_7, ...SCENES_8, ...SCENES_9, ...SCENES_10, ...SCENES_12, ...SCENES_18, ...SCENES_18_REAR, ...SCENES_19, ...SCENES_20, ...SCENES_COVERS];
 /** Chiave della scena: la figura del quiz, o `scena:<id>` per quelle legate a un paragrafo. */
 export const sceneKey = (s: SceneSpec) => (s.anchor || s.coverOnly ? `scena:${s.id}` : `quiz/images/${s.id}.gif`);
 const BY_KEY: Record<string, SceneSpec> = Object.fromEntries(ALL.map((s) => [sceneKey(s), s]));

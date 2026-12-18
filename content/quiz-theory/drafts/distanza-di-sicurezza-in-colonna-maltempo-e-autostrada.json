@@ -1,0 +1,121 @@
+{
+  "topicSlug": "distanza-di-sicurezza-in-colonna-maltempo-e-autostrada",
+  "chapterNumber": 12,
+  "title": "Colonna, maltempo, autostrada e carichi",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 141, 149, 164, 176 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 12003, 12013, 12015 per ciò che la norma non dice; figure 136 (pannello «coda», argomento 10) e 302 (pannello per carico sporgente, argomento 4), perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "principi fondamentali relativi all'osservanza della distanza di sicurezza fra i veicoli, allo spazio di frenata e alla tenuta di strada in diverse condizioni sia atmosferiche sia della strada"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "dcm-tutti",
+      "text": "Durante la marcia i veicoli devono tenere dal veicolo che precede una distanza di sicurezza tale da garantire l'arresto tempestivo ed evitare collisioni con i veicoli che precedono.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    },
+    {
+      "id": "dcm-100m",
+      "text": "La distanza minima di 100 m vale fuori dei centri abitati tra i veicoli per i quali c'è un divieto di sorpasso solo per alcune categorie, e non nei tratti con due o più corsie per senso di marcia.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 2",
+      "quote": "Fuori dei centri abitati, quando sia stabilito un divieto di sorpasso solo per alcune categorie di veicoli, tra tali veicoli deve essere mantenuta una distanza non inferiore a 100 m. Questa disposizione non si osserva nei tratti di strada con due o più corsie per senso di marcia."
+    },
+    {
+      "id": "dcm-meteo",
+      "text": "Il conducente deve regolare la velocità nelle forti discese e quando la visibilità è insufficiente per le condizioni atmosferiche.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità … nelle forti discese … nei casi di insufficiente visibilità per condizioni atmosferiche"
+    },
+    {
+      "id": "dcm-emergenza",
+      "text": "Sulle carreggiate delle strade indicate dalla norma è vietato circolare sulle corsie per la sosta di emergenza se non per arrestarsi o riprendere la marcia.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 1 lett. c",
+      "quote": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade di cui all'art. 175, comma 1, è vietato: … c) circolare sulle corsie per la sosta di emergenza se non per arrestarsi o riprendere la marcia"
+    },
+    {
+      "id": "dcm-carico",
+      "text": "Il carico deve essere sistemato in modo da evitarne la caduta e da non compromettere la stabilità del veicolo.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 1",
+      "quote": "Il carico dei veicoli deve essere sistemato in modo da evitare la caduta o la dispersione dello stesso; da non diminuire la visibilità al conducente né impedirgli la libertà dei movimenti nella guida; da non compromettere la stabilità del veicolo"
+    },
+    {
+      "id": "dcm-sporgente",
+      "text": "La sporgenza longitudinale del carico va segnalata con uno o due pannelli quadrangolari retroriflettenti posti alle estremità della sporgenza.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 6",
+      "quote": "In ogni caso la sporgenza longitudinale deve essere segnalata mediante uno o due speciali pannelli quadrangolari, rivestiti di materiale retroriflettente, posti alle estremità della sporgenza"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "La distanza di sicurezza la devono tenere tutti i veicoli, non una sola categoria come i quadricicli. Dipende dallo spazio che percorri nel tempo di reazione, quindi anche da te: dalla tua salute, dall'attenzione e dalla concentrazione mentre guidi. Dipende anche dall'aderenza dei pneumatici."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/136.gif",
+      "caption": "Pannello «coda» (due file di auto): più avanti trovi veicoli fermi o lenti in colonna."
+    },
+    {
+      "type": "text",
+      "text": "Non dipende invece dall'alimentazione del motore (benzina, gasolio o GPL), dalla potenza di chi ti precede, dai veicoli che ti seguono o dal freno a mano, cioè il freno di stazionamento: in marcia freni con il freno a pedale."
+    },
+    {
+      "type": "heading",
+      "text": "In colonna"
+    },
+    {
+      "type": "text",
+      "text": "Quando viaggi in colonna conviene aumentare la distanza. Se il primo frena di colpo e ognuno sta attaccato a chi lo precede, non c'è tempo per reagire e i tamponamenti si susseguono a catena."
+    },
+    {
+      "type": "heading",
+      "text": "Pioggia, neve e discese"
+    },
+    {
+      "type": "text",
+      "text": "Con pioggia forte, nevicata in corso o in una forte discesa la frenata si allunga: rallenti e allunghi la distanza. Ma non c'è un valore fisso come 100 metri: quel numero la legge lo dà solo tra mezzi per cui vale un divieto di sorpasso di categoria. Non c'è nemmeno una formula come «spazio di frenatura più 20 metri»."
+    },
+    {
+      "type": "heading",
+      "text": "Autostrada, gallerie e camion"
+    },
+    {
+      "type": "text",
+      "text": "In autostrada e in galleria la distanza non si accorcia: anche lì chi ti precede può frenare all'improvviso. Se davanti c'è un autocarro non stargli più vicino: non vedi la strada davanti a lui. La corsia di emergenza non è una corsia per viaggiare: la usi solo per fermarti o ripartire."
+    },
+    {
+      "type": "text",
+      "text": "Se il veicolo davanti porta un carico sporgente o poco stabile, aumenta la distanza: qualcosa potrebbe cadere. Il carico che sporge dietro deve avere il suo pannello."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/302.gif",
+      "caption": "Pannello per carico sporgente: quadrato a strisce bianche e rosse, alla fine del carico che sporge."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "In colonna aumenta la distanza: eviti i tamponamenti a catena.",
+        "Pioggia, neve, forti discese: più spazio, ma nessuna regola dei 100 metri.",
+        "In autostrada, in galleria e dietro un camion la distanza non si accorcia.",
+        "Vale per tutti i veicoli e dipende anche da te: salute e attenzione contano."
+      ]
+    }
+  ]
+}

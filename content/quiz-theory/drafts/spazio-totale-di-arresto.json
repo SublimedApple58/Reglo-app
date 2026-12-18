@@ -1,0 +1,94 @@
+{
+  "topicSlug": "spazio-totale-di-arresto",
+  "chapterNumber": 12,
+  "title": "Spazio totale di arresto",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 79, 141, 149; Regolamento art. 93 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 12010, 12011, per come si compone lo spazio di arresto e da cosa dipende, che la norma non dice; figura 024 dal tema del fondo stradale. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "principi fondamentali relativi all'osservanza della distanza di sicurezza fra i veicoli, allo spazio di frenata e alla tenuta di strada in diverse condizioni sia atmosferiche sia della strada"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sta-controllo",
+      "text": "Il conducente deve conservare il controllo del veicolo ed essere in grado di fermarlo in tempo entro il suo campo di visibilità e davanti a qualsiasi ostacolo prevedibile.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
+    },
+    {
+      "id": "sta-distanza",
+      "text": "Durante la marcia i veicoli devono tenere dal veicolo che precede una distanza di sicurezza tale da garantire l'arresto tempestivo e da evitare collisioni.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    },
+    {
+      "id": "sta-efficienza",
+      "text": "I veicoli a motore in circolazione devono essere tenuti in condizioni di massima efficienza, tale da garantire la sicurezza; le prescrizioni tecniche riguardano in particolare i pneumatici e la frenatura.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 1-2",
+      "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza … particolarmente per quanto riguarda i pneumatici e i sistemi equivalenti, la frenatura"
+    },
+    {
+      "id": "sta-sdrucciolevole",
+      "text": "Il segnale strada sdrucciolevole presegnala un tratto di carreggiata che in particolari condizioni può essere più scivoloso del normale.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 1",
+      "quote": "Il segnale STRADA SDRUCCIOLEVOLE (fig. II.22) deve essere usato per presegnalare un tratto della carreggiata che in particolari condizioni può presentare una superficie sdrucciolevole in misura superiore al normale."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Lo spazio totale di arresto è tutta la strada che fai da quando vedi il pericolo a quando l'auto è ferma. È la somma di due pezzi: lo spazio di reazione, percorso mentre decidi e porti il piede sul freno, più lo spazio di frenatura, percorso mentre i freni lavorano. Nessuno dei due, da solo, è lo spazio di arresto."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/024.gif",
+      "name": "Strada sdrucciolevole",
+      "explanation": "Ti avvisa di un tratto di carreggiata che in certe condizioni può essere più scivoloso del normale."
+    },
+    {
+      "type": "heading",
+      "text": "La velocità"
+    },
+    {
+      "type": "text",
+      "text": "Lo spazio di arresto dipende dalla velocità: più vai forte, più si allunga, perché crescono tutti e due i pezzi. Nel secondo di reazione a 50 km/h fai circa 14 m, a 100 km/h circa 28. La frenata cresce ancora di più: velocità doppia, frenata 4 volte più lunga. Se rallenti, lo spazio di arresto si accorcia, non aumenta."
+    },
+    {
+      "type": "heading",
+      "text": "Gomme e asfalto"
+    },
+    {
+      "type": "text",
+      "text": "Le gomme frenano facendo presa sull'asfalto. Con pneumatici usurati, dal battistrada consumato, la presa cala e lo spazio di arresto aumenta; con pneumatici non usurati no. Per questo freni e pneumatici vanno tenuti efficienti."
+    },
+    {
+      "type": "text",
+      "text": "Conta anche l'asfalto. Neve, ghiaccio, pioggia o fango lo rendono scivoloso e lo spazio di arresto aumenta. Un asfalto ruvido invece fa presa bene: non allunga lo spazio di arresto."
+    },
+    {
+      "type": "text",
+      "text": "Dal veicolo davanti devi tenere una distanza che ti permetta di fermarti in tempo, senza tamponarlo. Con la strada bagnata o le gomme consumate lo spazio di arresto cresce: tieni più distanza."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Spazio di arresto = spazio di reazione + spazio di frenatura, non uno solo dei due.",
+        "Aumenta con più velocità, strada innevata o fangosa, pneumatici usurati.",
+        "Velocità più bassa, gomme non usurate e asfalto ruvido non lo allungano."
+      ]
+    }
+  ]
+}
