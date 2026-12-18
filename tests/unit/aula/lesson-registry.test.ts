@@ -1,0 +1,39 @@
+jest.mock("server-only", () => ({}));
+
+import { aulaLessonFor, aulaLessonFileChapters, sourceRefForSlug, topicCodes } from "@/lib/aula/lesson-registry";
+import { AULA_LESSON_CHAPTERS } from "@/lib/aula/lesson-chapters";
+import { slidesForTopic } from "@/lib/aula/lesson-content";
+import { sceneFor } from "@/lib/aula/scenes";
+import t02 from "@/content/quiz-theory/topics/ch02.json";
+import t11 from "@/content/quiz-theory/topics/ch11.json";
+import t14 from "@/content/quiz-theory/topics/ch14.json";
+
+const TOPICS: Record<number, { topics: { slug: string }[] }> = { 2: t02, 11: t11, 14: t14 };
+
+describe("Aula: lezioni in aula (piano 008, fase 4)", () => {
+  it("ogni argomento acceso ha il suo file valido, con 3-40 slide", () => {
+    for (const n of AULA_LESSON_CHAPTERS) {
+      expect(aulaLessonFileChapters()).toContain(n);
+      const l = aulaLessonFor(n);
+      expect(l?.chapterNumber).toBe(n);
+      expect(l!.slides[0].kind).toBe("cover");
+    }
+    expect(aulaLessonFor(2)!.slides).toHaveLength(17);
+    expect(aulaLessonFor(11)!.slides).toHaveLength(11);
+    expect(aulaLessonFor(14)!.slides).toHaveLength(12);
+    expect(aulaLessonFor(5)).toBeNull();
+  });
+  it("le scene e le fonti citate esistono", () => {
+    for (const n of AULA_LESSON_CHAPTERS) {
+      const l = aulaLessonFor(n)!;
+      for (const sl of l.slides) if (sl.scene) expect(sceneFor(sl.scene)).not.toBeNull();
+      for (const c of l.claims) expect(sourceRefForSlug(c.source)).not.toBeNull();
+    }
+  });
+  it("ogni tema trova le sue slide", () => {
+    for (const n of AULA_LESSON_CHAPTERS) {
+      const l = aulaLessonFor(n)!;
+      for (const t of TOPICS[n].topics) expect(slidesForTopic(l, topicCodes(n, t.slug)).length).toBeGreaterThan(0);
+    }
+  });
+});

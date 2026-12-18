@@ -52,14 +52,39 @@ function splitSentences(text: string): string[] | null {
 /** Ingresso sfalsato come nel deck: ogni elemento sale e compare, uno dopo l'altro. */
 const k = (n: number) => ({ ["--k" as string]: n });
 
+/** Fonte di una slide della lezione in aula: la frase della legge, parola per parola. */
+export type LessonSource = { title: string; ref: string; quote: string };
+
 /** Una slide della presentazione generata dal vivo dalla lezione. */
 export type LiveSlide =
+  /**
+   * Slide della lezione in aula (piano 008): titolo, 2 righe o 3 punti, figure
+   * in fila. Con una scena, «Avanti» la fa partire dentro la stessa slide.
+   */
+  | {
+      kind: "lesson";
+      role: "cover" | "concept" | "family" | "recap" | "quiz";
+      title: string;
+      text?: string;
+      points?: string[];
+      figures: Array<{ r2Key: string; name: string }>;
+      scene?: string;
+      sources: LessonSource[];
+    }
   | { kind: "cover"; chapterNumber: number; title: string; sub: string }
   | { kind: "topicTitle"; title: string; kicker: string }
   | { kind: "blocks"; blocks: SlideBlock[] }
   /** Figura del quiz con la sua animazione (lib/aula/scenes.ts). */
   | { kind: "scene"; r2Key: string; heading: string }
   | { kind: "end"; topicTitle: string; nextTitle: string | null };
+
+/** Passi dentro una slide: i veicoli di una scena; nella lezione in aula +1 (prima la slide, poi la scena). */
+export function slideSteps(slide: LiveSlide | undefined): number {
+  if (!slide) return 0;
+  if (slide.kind === "scene") return sceneFor(slide.r2Key)?.steps.length ?? 0;
+  if (slide.kind === "lesson" && slide.scene) return (sceneFor(slide.scene)?.steps.length ?? 0) + 1;
+  return 0;
+}
 
 export type SlideAssets = {
   images: Record<string, string | null>;
@@ -89,6 +114,18 @@ export function SlideView({
 }) {
   const style = undefined;
   const still = !animate && a.still;
+  if (slide.kind === "lesson") {
+    return (
+      <LessonSlide
+        slide={slide}
+        assets={assets}
+        still={!animate}
+        onQuiz={onQuiz}
+        sceneStep={sceneStep}
+        onReplay={onReplay}
+      />
+    );
+  }
   if (slide.kind === "scene") {
     const scene = sceneFor(slide.r2Key);
     if (scene)
@@ -243,5 +280,96 @@ export function SlideView({
         </div>
       ) : null}
     </div>
+  );
+}
+
+/**
+ * Slide della lezione in aula (piano 008), 1:1 con le anteprime approvate:
+ * titolo, al massimo 2 righe o 3 punti, figure in fila con il nome. Con una
+ * scena: al primo «Avanti» la slide sfuma e la scena entra al suo posto
+ * (stessa slide, solo opacity e transform).
+ */
+function LessonSlide({
+  slide,
+  assets,
+  still,
+  onQuiz,
+  sceneStep,
+  onReplay,
+}: {
+  slide: Extract<LiveSlide, { kind: "lesson" }>;
+  assets: SlideAssets;
+  still: boolean;
+  onQuiz?: () => void;
+  sceneStep: number;
+  onReplay?: () => void;
+}) {
+  const scene = slide.scene ? sceneFor(slide.scene) : null;
+  const showScene = !!scene && sceneStep > 0;
+  if (slide.role === "quiz") {
+    return (
+      <div className={cx(a.slide, a.slideCenter, still && a.still)}>
+        <h1 className={a.in} style={k(0)}>{slide.title}</h1>
+        {slide.text ? <p className={cx(a.slideSub, a.in)} style={k(1)}>{slide.text}</p> : null}
+        {onQuiz ? (
+          <div className={cx(a.endBtns, a.in)} style={k(2)}>
+            <button type="button" className={cx(a.endBtn, a.endBtnPrimary)} onClick={onQuiz}>
+              Inizia il quiz in classe
+            </button>
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+  const cover = slide.role === "cover";
+  const body = (
+    <div className={cx(a.slide, cover && a.lessonCover, still && a.still, showScene && a.lessonAway)} aria-hidden={showScene || undefined}>
+      <h1 className={a.in} style={k(0)}>{slide.title}</h1>
+      {slide.text ? (
+        <div className={a.slideTexts}>
+          <p className={cx(a.slideText, a.in)} style={k(1)}>{slide.text}</p>
+        </div>
+      ) : null}
+      {slide.points ? (
+        <ul className={cx(a.slideBullets, a.lessonPoints)}>
+          {slide.points.map((p, i) => (
+            <li key={i} className={a.in} style={k(1 + i)}>
+              {p}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {slide.figures.length ? (
+        <div className={cx(a.slideImgs, a.lessonImgs)}>
+          {slide.figures.map((f, i) => (
+            <figure key={f.r2Key} className={cx(a.slideImg, a.inPop)} style={k(2 + i)}>
+              <div>
+                {assets.images[f.r2Key] ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={assets.images[f.r2Key]!} alt="" />
+                ) : null}
+              </div>
+              <figcaption>{f.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+  if (!scene) return body;
+  return (
+    <>
+      {body}
+      {showScene ? (
+        <div className={cx(a.slide, a.lessonScene, still && a.still)}>
+          <SceneView
+            scene={scene}
+            step={sceneStep - 1}
+            figureUrl={assets.images[slide.scene!] ?? null}
+            onReplay={() => onReplay?.()}
+          />
+        </div>
+      ) : null}
+    </>
   );
 }

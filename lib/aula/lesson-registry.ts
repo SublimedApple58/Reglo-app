@@ -1,0 +1,53 @@
+import "server-only";
+
+import ch02 from "@/content/aula-lezioni/ch02.json";
+import ch11 from "@/content/aula-lezioni/ch11.json";
+import ch14 from "@/content/aula-lezioni/ch14.json";
+import catalog from "@/content/quiz-theory/sources.catalog.json";
+import topics02 from "@/content/quiz-theory/topics/ch02.json";
+import topics11 from "@/content/quiz-theory/topics/ch11.json";
+import topics14 from "@/content/quiz-theory/topics/ch14.json";
+import { aulaLessonSchema, type AulaLesson } from "@/lib/aula/lesson-content";
+import { hasAulaLesson } from "@/lib/aula/lesson-chapters";
+
+/**
+ * Piano 008, fase 4 — le lezioni in aula versionate nel repo, validate allo
+ * stesso modo del gate. Si importano (non si leggono da disco): arrivano nel
+ * bundle del server con il codice, uguali su dev, staging e prod.
+ * Un argomento nuovo = il suo file qui sotto + il numero in AULA_LESSON_CHAPTERS.
+ */
+const FILES: Record<number, { lesson: unknown; topics: { topics: Array<{ slug: string; codes: string[] }> } }> = {
+  2: { lesson: ch02, topics: topics02 },
+  11: { lesson: ch11, topics: topics11 },
+  14: { lesson: ch14, topics: topics14 },
+};
+
+const parsed = new Map<number, AulaLesson>();
+
+/** La lezione in aula dell'argomento, se c'è ed è accesa. Un file non valido non fa mai cadere Aula: si torna al builder di prima. */
+export function aulaLessonFor(chapterNumber: number): AulaLesson | null {
+  if (!hasAulaLesson(chapterNumber)) return null;
+  const hit = parsed.get(chapterNumber);
+  if (hit) return hit;
+  const file = FILES[chapterNumber];
+  if (!file) return null;
+  const r = aulaLessonSchema.safeParse(file.lesson);
+  if (!r.success) {
+    console.error(`[aula] lezione in aula ch${chapterNumber} non valida`, r.error.issues[0]);
+    return null;
+  }
+  parsed.set(chapterNumber, r.data);
+  return r.data;
+}
+
+/** Codici ministeriali di un tema (dai file dei temi). */
+export function topicCodes(chapterNumber: number, slug: string): string[] {
+  return FILES[chapterNumber]?.topics.topics.find((t) => t.slug === slug)?.codes ?? [];
+}
+
+/** Riferimento della fonte («D.Lgs. 285/1992 art. 141») dallo slug usato nei file. */
+const REF_BY_SLUG = new Map((catalog as Array<{ slug: string; ref: string }>).map((c) => [c.slug, c.ref]));
+export const sourceRefForSlug = (slug: string) => REF_BY_SLUG.get(slug) ?? null;
+
+/** Per i test: argomenti che hanno il file. */
+export const aulaLessonFileChapters = () => Object.keys(FILES).map(Number);

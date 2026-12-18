@@ -121,6 +121,7 @@ export async function deckPresentation(ctx: AulaContext, id: string): Promise<Li
   if (!slides.length) return null;
   const sceneKeys = slides.flatMap((sl) => (sl.kind === "scene" && sceneFor(sl.r2Key) && sl.r2Key.startsWith("quiz/") ? [sl.r2Key] : []));
   return {
+    format: "testo",
     chapterNumber: deck.chapter?.chapterNumber ?? 0,
     chapterTitle: deck.lesson.title,
     sections: [],

@@ -163,3 +163,11 @@ export function aulaSourceList(l: AulaLesson): { source: string; ref: string }[]
     return [{ source: c.source, ref: c.ref }];
   });
 }
+
+/** Slide della lezione in aula che spiegano i codici di un tema («Presenta il tema», fase 4). */
+export function slidesForTopic(lesson: AulaLesson, codes: string[]): AulaSlide[] {
+  const set = new Set(codes);
+  return lesson.slides.filter(
+    (sl) => (sl.kind === "family" || sl.kind === "concept") && (sl.codes ?? []).some((c) => set.has(c)),
+  );
+}
