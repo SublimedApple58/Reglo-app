@@ -1,0 +1,135 @@
+{
+  "chapterNumber": 18,
+  "intro": {
+    "slug": "uso-delle-luci",
+    "title": "Uso delle luci",
+    "sources": [
+      "cds-art-151",
+      "cds-art-152",
+      "cds-art-153",
+      "cds-art-154",
+      "cds-art-72",
+      "dlgs-59-2011-all-2"
+    ]
+  },
+  "topics": [
+    {
+      "slug": "anabbaglianti-obbligatori",
+      "title": "Anabbaglianti obbligatori",
+      "codes": [
+        "18001",
+        "18003"
+      ],
+      "sources": [
+        "cds-art-152",
+        "cds-art-153",
+        "cds-art-151",
+        "cds-art-72"
+      ]
+    },
+    {
+      "slug": "luci-in-marcia-nebbia-e-sosta",
+      "title": "Luci in marcia, nebbia e sosta",
+      "codes": [
+        "18002",
+        "18004"
+      ],
+      "sources": [
+        "cds-art-153",
+        "cds-art-152",
+        "cds-art-151"
+      ]
+    },
+    {
+      "slug": "abbaglianti",
+      "title": "Abbaglianti",
+      "codes": [
+        "18015",
+        "18016",
+        "18017"
+      ],
+      "sources": [
+        "cds-art-153",
+        "cds-art-151"
+      ]
+    },
+    {
+      "slug": "indicatori-di-direzione",
+      "title": "Indicatori di direzione",
+      "codes": [
+        "18013",
+        "18014"
+      ],
+      "sources": [
+        "cds-art-154",
+        "cds-art-151",
+        "cds-art-148",
+        "cds-art-153"
+      ]
+    },
+    {
+      "slug": "catadiottri-e-luce-della-targa",
+      "title": "Catadiottri e luce della targa",
+      "codes": [
+        "18005",
+        "18006",
+        "18007"
+      ],
+      "sources": [
+        "cds-art-151",
+        "cds-art-153",
+        "cds-art-72",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "colori-delle-spie",
+      "title": "Colori delle spie",
+      "codes": [
+        "18008"
+      ],
+      "sources": [
+        "dlgs-59-2011-all-2",
+        "cds-art-151"
+      ]
+    },
+    {
+      "slug": "simboli-di-fari-e-frecce",
+      "title": "Simboli di fari e frecce",
+      "codes": [
+        "18009",
+        "18010",
+        "18011",
+        "18012"
+      ],
+      "sources": [
+        "cds-art-151",
+        "cds-art-153",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "spie-di-temperatura-olio-e-batteria",
+      "title": "Spie di temperatura, olio e batteria",
+      "codes": [
+        "18018",
+        "18019",
+        "18020"
+      ],
+      "sources": [
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "spie-di-freni-e-cinture",
+      "title": "Spie di freni e cinture",
+      "codes": [
+        "18021",
+        "18022"
+      ],
+      "sources": [
+        "dlgs-59-2011-all-2"
+      ]
+    }
+  ]
+}

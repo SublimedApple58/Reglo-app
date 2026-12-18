@@ -1,0 +1,600 @@
+{
+  "chapterNumber": 18,
+  "title": "Uso delle luci",
+  "generatedBy": "pipeline:claude-opus-5-5/aula-v1",
+  "slides": [
+    {
+      "id": "copertina",
+      "kind": "cover",
+      "title": "Uso delle luci",
+      "text": "Per vedere bene la strada e per farti vedere dagli altri.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/696.gif",
+          "name": "Anabbaglianti"
+        },
+        {
+          "r2Key": "quiz/images/695.gif",
+          "name": "Abbaglianti"
+        },
+        {
+          "r2Key": "quiz/images/697.gif",
+          "name": "Frecce"
+        },
+        {
+          "r2Key": "quiz/images/698.gif",
+          "name": "Quattro frecce"
+        }
+      ]
+    },
+    {
+      "id": "le-luci",
+      "kind": "concept",
+      "title": "Le luci del veicolo",
+      "points": [
+        "Posizione: presenza e larghezza",
+        "Anabbaglianti: vedi senza abbagliare",
+        "Abbaglianti: illuminano lontano"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/696.gif",
+          "name": "Anabbaglianti"
+        },
+        {
+          "r2Key": "quiz/images/695.gif",
+          "name": "Abbaglianti"
+        }
+      ],
+      "codes": [
+        "18001",
+        "18003"
+      ],
+      "claims": [
+        "ao-posizione-def",
+        "ao-anabbagliante",
+        "lm-profondita"
+      ]
+    },
+    {
+      "id": "fuori-citta",
+      "kind": "family",
+      "title": "Fuori città, luci accese",
+      "text": "Fuori dai centri abitati: posizione e anabbaglianti. Di giorno, fuori galleria e con buona visibilità, vanno bene le diurne, se le hai.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/696.gif",
+          "name": "Anabbaglianti"
+        }
+      ],
+      "codes": [
+        "18001",
+        "18003"
+      ],
+      "claims": [
+        "ao-fuori-centri",
+        "ao-diurne",
+        "lm-notte",
+        "lm-galleria-meteo"
+      ]
+    },
+    {
+      "id": "quando-accendi",
+      "kind": "family",
+      "title": "Quando accendi le luci",
+      "points": [
+        "Da mezz'ora dopo il tramonto",
+        "In galleria, anche di giorno",
+        "Nebbia, neve, forte pioggia"
+      ],
+      "codes": [
+        "18002",
+        "18004"
+      ],
+      "claims": [
+        "lm-notte",
+        "lm-galleria-meteo"
+      ]
+    },
+    {
+      "id": "nebbia-e-sosta",
+      "kind": "family",
+      "title": "Nebbia fitta e sosta",
+      "points": [
+        "Retronebbia: nebbia sotto i 50 metri",
+        "Di notte, in sosta: luci accese (non bici e moto)",
+        "Salvo illuminazione pubblica piena o fuori carreggiata"
+      ],
+      "codes": [
+        "18002",
+        "18004"
+      ],
+      "claims": [
+        "lm-retronebbia",
+        "lm-sosta",
+        "lm-notte"
+      ]
+    },
+    {
+      "id": "abbaglianti",
+      "kind": "family",
+      "title": "Abbaglianti",
+      "text": "Fuori dai centri abitati, quando la strada non è illuminata o lo è poco.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/695.gif",
+          "name": "Abbaglianti"
+        }
+      ],
+      "codes": [
+        "18015",
+        "18017"
+      ],
+      "claims": [
+        "ab-quando",
+        "ab-profondita"
+      ]
+    },
+    {
+      "id": "quando-li-spegni",
+      "kind": "family",
+      "title": "Quando li spegni",
+      "points": [
+        "Incroci un altro veicolo",
+        "Segui un veicolo da vicino",
+        "Puoi abbagliare qualcuno"
+      ],
+      "scene": "scena:18-incrocio",
+      "codes": [
+        "18015",
+        "18017"
+      ],
+      "claims": [
+        "ab-incrocio",
+        "ab-seguire",
+        "ab-abbagliare"
+      ]
+    },
+    {
+      "id": "lampeggiare",
+      "kind": "family",
+      "title": "Lampeggiare con i fari",
+      "text": "Brevi lampi di abbaglianti: un avvertimento per evitare incidenti, o l'avviso che vuoi sorpassare.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/695.gif",
+          "name": "Abbaglianti"
+        }
+      ],
+      "codes": [
+        "18016"
+      ],
+      "claims": [
+        "ab-lampeggio"
+      ]
+    },
+    {
+      "id": "frecce",
+      "kind": "family",
+      "title": "Le frecce",
+      "points": [
+        "Prima di girare, cambiare corsia, fermarti",
+        "Con anticipo, per tutta la manovra",
+        "Manovra finita: la freccia si spegne"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/697.gif",
+          "name": "Frecce"
+        }
+      ],
+      "codes": [
+        "18013",
+        "18014"
+      ],
+      "claims": [
+        "id-manovre",
+        "id-durata",
+        "id-definizione"
+      ]
+    },
+    {
+      "id": "sorpasso",
+      "kind": "family",
+      "title": "Frecce nel sorpasso",
+      "text": "Prima segnali, poi ti porti a sinistra. Rientri a destra appena possibile.",
+      "scene": "scena:18-frecce",
+      "codes": [
+        "18013",
+        "18014"
+      ],
+      "claims": [
+        "id-sorpasso",
+        "id-manovre",
+        "id-durata"
+      ]
+    },
+    {
+      "id": "quattro-frecce",
+      "kind": "family",
+      "title": "Quattro frecce",
+      "points": [
+        "Carreggiata ingombra o coda improvvisa",
+        "Mentre metti il triangolo",
+        "Fermata di emergenza pericolosa"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/698.gif",
+          "name": "Quattro frecce"
+        }
+      ],
+      "scene": "scena:18-quattro-frecce",
+      "codes": [
+        "18012"
+      ],
+      "claims": [
+        "fa-quattro-frecce",
+        "fa-quando"
+      ]
+    },
+    {
+      "id": "catadiottri-e-targa",
+      "kind": "family",
+      "title": "Catadiottri e targa",
+      "points": [
+        "Catadiottro: luce riflessa, ti fa vedere",
+        "Anche i rimorchi hanno le loro luci",
+        "Targa illuminata, come le luci di posizione"
+      ],
+      "codes": [
+        "18005",
+        "18006",
+        "18007"
+      ],
+      "claims": [
+        "ct-catadiottro",
+        "ct-rimorchi",
+        "ct-targa",
+        "ct-quando"
+      ]
+    },
+    {
+      "id": "spie-delle-luci",
+      "kind": "family",
+      "title": "Fari e frecce",
+      "figures": [
+        {
+          "r2Key": "quiz/images/696.gif",
+          "name": "Verde: anabbaglianti"
+        },
+        {
+          "r2Key": "quiz/images/695.gif",
+          "name": "Blu: abbaglianti"
+        },
+        {
+          "r2Key": "quiz/images/697.gif",
+          "name": "Verde: frecce"
+        },
+        {
+          "r2Key": "quiz/images/698.gif",
+          "name": "Rossa: quattro frecce"
+        }
+      ],
+      "codes": [
+        "18008",
+        "18009",
+        "18010",
+        "18011",
+        "18012"
+      ],
+      "claims": [
+        "fa-profondita",
+        "fa-anabbagliante",
+        "fa-frecce",
+        "sp-pericolo"
+      ]
+    },
+    {
+      "id": "spie-motore",
+      "kind": "family",
+      "title": "Riconoscere i guasti",
+      "text": "Impara a riconoscere i guasti del veicolo, e a porvi rimedio.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/704.gif",
+          "name": "Liquido di raffreddamento"
+        },
+        {
+          "r2Key": "quiz/images/706.gif",
+          "name": "Pressione dell'olio"
+        },
+        {
+          "r2Key": "quiz/images/705.gif",
+          "name": "Ricarica della batteria"
+        }
+      ],
+      "codes": [
+        "18018",
+        "18019",
+        "18020"
+      ],
+      "claims": [
+        "sp-guasti"
+      ]
+    },
+    {
+      "id": "freni-e-cinture",
+      "kind": "family",
+      "title": "Guasti e cinture",
+      "points": [
+        "Guasti: riconoscili e rimedia",
+        "Cinture: allacciate in qualsiasi marcia"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/721.gif",
+          "name": "Impianto frenante"
+        },
+        {
+          "r2Key": "quiz/images/707.gif",
+          "name": "Cintura non allacciata"
+        }
+      ],
+      "codes": [
+        "18021",
+        "18022"
+      ],
+      "claims": [
+        "fc-guasti",
+        "fc-cinture"
+      ]
+    },
+    {
+      "id": "le-3-cose-da-ricordare",
+      "kind": "recap",
+      "title": "Le 3 cose da ricordare",
+      "points": [
+        "Fuori città: anabbaglianti anche di giorno",
+        "Incroci qualcuno: via gli abbaglianti",
+        "Segnala la manovra con anticipo"
+      ],
+      "claims": [
+        "ao-fuori-centri",
+        "ab-incrocio",
+        "id-manovre"
+      ]
+    },
+    {
+      "id": "quiz-in-classe",
+      "kind": "quiz",
+      "title": "Quiz in classe"
+    }
+  ],
+  "claims": [
+    {
+      "id": "ao-posizione-def",
+      "text": "Le luci di posizione servono a segnalare la presenza e la larghezza del veicolo.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. h",
+      "quote": "luci di posizione anteriore, posteriore e laterale: i dispositivi che servono a segnalare contemporaneamente la presenza e la larghezza del veicolo"
+    },
+    {
+      "id": "ao-anabbagliante",
+      "text": "Il proiettore anabbagliante serve a illuminare la strada davanti al veicolo senza abbagliare.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. b",
+      "quote": "proiettore anabbagliante: il dispositivo che serve ad illuminare la strada antistante il veicolo senza abbagliare"
+    },
+    {
+      "id": "lm-profondita",
+      "text": "Il proiettore di profondità (abbagliante) serve a illuminare in profondità la strada davanti al veicolo.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. a",
+      "quote": "proiettore di profondità: il dispositivo che serve ad illuminare in profondità la strada antistante il veicolo"
+    },
+    {
+      "id": "ao-fuori-centri",
+      "text": "I veicoli a motore, durante la marcia fuori dei centri abitati, hanno l'obbligo di usare le luci di posizione e i proiettori anabbaglianti.",
+      "source": "cds-art-152",
+      "ref": "art. 152 c. 1",
+      "quote": "I veicoli a motore durante la marcia fuori dei centri abitati … hanno l'obbligo di usare le luci di posizione, i proiettori anabbaglianti"
+    },
+    {
+      "id": "ao-diurne",
+      "text": "Fuori dei casi indicati dall'articolo 153, comma 1, al posto di questi dispositivi si possono usare le luci di marcia diurna, se il veicolo ne è dotato.",
+      "source": "cds-art-152",
+      "ref": "art. 152 c. 1",
+      "quote": "Fuori dei casi indicati dall'articolo 153, comma 1, in luogo dei dispositivi di cui al periodo precedente possono essere utilizzate, se il veicolo ne è dotato, le luci di marcia diurna."
+    },
+    {
+      "id": "lm-notte",
+      "text": "Da mezz'ora dopo il tramonto a mezz'ora prima del sorgere del sole, durante la marcia si devono tenere accese le luci di posizione e della targa e, sui veicoli a motore, anche i proiettori anabbaglianti.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 1",
+      "quote": "Da mezz'ora dopo il tramonto del sole a mezz'ora prima del suo sorgere … durante la marcia dei veicoli … si devono tenere accese le luci di posizione, le luci della targa … In aggiunta a tali luci, sui veicoli a motore, si devono tenere accesi anche i proiettori anabbaglianti."
+    },
+    {
+      "id": "lm-galleria-meteo",
+      "text": "Anche di giorno, nelle gallerie, con nebbia, neve, forte pioggia e in ogni altro caso di scarsa visibilità, durante la marcia si devono tenere accese le luci di posizione e della targa e, sui veicoli a motore, anche i proiettori anabbaglianti.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 1",
+      "quote": "ed anche di giorno nelle gallerie, in caso di nebbia, di caduta di neve, di forte pioggia e in ogni altro caso di scarsa visibilità, durante la marcia dei veicoli … si devono tenere accese le luci di posizione, le luci della targa … In aggiunta a tali luci, sui veicoli a motore, si devono tenere accesi anche i proiettori anabbaglianti."
+    },
+    {
+      "id": "lm-retronebbia",
+      "text": "Con nebbia e visibilità sotto i 50 metri, con pioggia intensa o fitta nevicata in atto si deve usare la luce posteriore per nebbia, se il veicolo ne è dotato.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 8",
+      "quote": "In caso di nebbia con visibilità inferiore a 50 metri, di pioggia intensa o di fitta nevicata in atto deve essere usata la luce posteriore per nebbia, qualora il veicolo ne sia dotato."
+    },
+    {
+      "id": "lm-sosta",
+      "text": "Nei casi indicati dal comma 1, salvo velocipedi, ciclomotori a due ruote e motocicli, i dispositivi di segnalazione visiva vanno usati anche in fermata o in sosta, a meno che il veicolo sia reso pienamente visibile dall'illuminazione pubblica o sia collocato fuori dalla carreggiata.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 5",
+      "quote": "Nei casi indicati dal comma 1, ad eccezione dei velocipedi e dei ciclomotori a due ruote e dei motocicli, l'uso dei dispositivi di segnalazione visiva è obbligatorio anche durante la fermata o la sosta, a meno che il veicolo sia reso pienamente visibile dall'illuminazione pubblica o venga collocato fuori dalla carreggiata."
+    },
+    {
+      "id": "ab-quando",
+      "text": "I proiettori di profondità possono essere usati fuori dei centri abitati quando l'illuminazione esterna manca o è insufficiente, e non devono essere usati fuori di questi casi.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 1 e c. 2",
+      "quote": "i proiettori di profondità possono essere utilizzati fuori dei centri abitati quando l'illuminazione esterna manchi o sia insufficiente … I proiettori di profondita ' non devono essere usati fuori dei casi rispettivamente previsti nel comma 1."
+    },
+    {
+      "id": "ab-profondita",
+      "text": "Il proiettore di profondità (abbagliante) serve a illuminare in profondità la strada davanti al veicolo.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. a",
+      "quote": "proiettore di profondità: il dispositivo che serve ad illuminare in profondità la strada antistante il veicolo"
+    },
+    {
+      "id": "ab-incrocio",
+      "text": "I conducenti devono spegnere gli abbaglianti e passare agli anabbaglianti quando stanno per incrociare altri veicoli, alla distanza necessaria perché i conducenti incrociati proseguano agevolmente e senza pericolo.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 3 lett. a",
+      "quote": "I conducenti devono spegnere i proiettori di profondità passando a quelli anabbaglianti nei seguenti casi: a) quando stanno per incrociare altri veicoli, effettuando la commutazione delle luci alla distanza necessaria affinchè i conducenti dei veicoli incrociati possano continuare la loro marcia agevolmente e senza pericolo"
+    },
+    {
+      "id": "ab-seguire",
+      "text": "I conducenti devono spegnere gli abbaglianti e passare agli anabbaglianti quando seguono un altro veicolo a breve distanza.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 3 lett. b",
+      "quote": "I conducenti devono spegnere i proiettori di profondità passando a quelli anabbaglianti nei seguenti casi: … b) quando seguono altro veicolo a breve distanza"
+    },
+    {
+      "id": "ab-abbagliare",
+      "text": "I conducenti devono spegnere gli abbaglianti e passare agli anabbaglianti in ogni circostanza in cui c'è pericolo di abbagliare gli altri utenti della strada o i conducenti di veicoli su binari, su corsi d'acqua o su strade vicine.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 3 lett. c",
+      "quote": "I conducenti devono spegnere i proiettori di profondità passando a quelli anabbaglianti nei seguenti casi: … c) in qualsiasi altra circostanza se vi sia pericolo di abbagliare gli altri utenti della strada ovvero i conducenti dei veicoli circolanti su binari, su corsi d'acqua o su altre strade contigue."
+    },
+    {
+      "id": "ab-lampeggio",
+      "text": "L'uso intermittente degli abbaglianti è consentito per dare avvertimenti utili a evitare incidenti e per segnalare al veicolo che precede l'intenzione di sorpassare, di notte e di giorno e anche nei centri abitati.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 4",
+      "quote": "È consentito l'uso intermittente dei proiettori di profondità per dare avvertimenti utili al fine di evitare incidenti e per segnalare al veicolo che precede l'intenzione di sorpassare. Tale uso è consentito durante la circolazione notturna e diurna e, in deroga al comma 1, anche all'interno dei centri abitati."
+    },
+    {
+      "id": "id-manovre",
+      "text": "Chi intende immettersi nella circolazione, cambiare direzione o corsia, invertire il senso di marcia, fare retromarcia, voltare a destra o a sinistra, imboccare un'altra strada, entrare in un luogo non aperto al pubblico passaggio o fermarsi deve prima assicurarsi di non creare pericolo o intralcio e segnalare con sufficiente anticipo la sua intenzione.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 1",
+      "quote": "I conducenti che intendono eseguire una manovra per immettersi nel flusso della circolazione, per cambiare direzione o corsia, per invertire il senso di marcia, per fare retromarcia, per voltare a destra o a sinistra, per impegnare un'altra strada, o per immettersi in un luogo non soggetto a pubblico passaggio, ovvero per fermarsi, devono: a) assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi; b) segnalare con sufficiente anticipo la loro intenzione."
+    },
+    {
+      "id": "id-durata",
+      "text": "Le manovre si segnalano con gli indicatori luminosi di direzione; la segnalazione continua per tutta la manovra e cessa quando la manovra è completata.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 2",
+      "quote": "Le segnalazioni delle manovre devono essere effettuate servendosi degli appositi indicatori luminosi di direzione. Tali segnalazioni devono continuare per tutta la durata della manovra e devono cessare allorché essa è stata completata."
+    },
+    {
+      "id": "id-definizione",
+      "text": "L'indicatore luminoso di direzione a luci intermittenti serve a segnalare agli altri utenti della strada che il conducente intende cambiare direzione verso destra o verso sinistra.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. e",
+      "quote": "indicatore luminoso di direzione a luci intermittenti: il dispositivo che serve a segnalare agli altri utenti della strada che il conducente intende cambiare direzione verso destra o verso sinistra"
+    },
+    {
+      "id": "id-sorpasso",
+      "text": "Chi sorpassa, dopo aver fatto l'apposita segnalazione, si porta a sinistra del veicolo da superare e si riporta a destra appena possibile.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 3",
+      "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso, superarlo rapidamente tenendosi da questo ad una adeguata distanza laterale e riportarsi a destra appena possibile"
+    },
+    {
+      "id": "fa-quattro-frecce",
+      "text": "La segnalazione luminosa di pericolo è il funzionamento contemporaneo di tutti gli indicatori di direzione.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. f",
+      "quote": "segnalazione luminosa di pericolo: il funzionamento simultaneo di tutti gli indicatori luminosi di direzione"
+    },
+    {
+      "id": "fa-quando",
+      "text": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo quando la carreggiata è ingombra, durante il tempo per collocare e riprendere il segnale mobile di pericolo, quando per avaria procedono a velocità particolarmente ridotta, con improvvisi rallentamenti o incolonnamenti e quando la fermata di emergenza è un pericolo anche momentaneo per gli altri.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 7",
+      "quote": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo: … nei casi di ingombro della carreggiata; … durante il tempo necessario a collocare e riprendere il segnale mobile di pericolo ove questo sia necessario; … quando per avaria il veicolo è costretto a procedere a velocità particolarmente ridotta; … quando si verifichino improvvisi rallentamenti o incolonnamenti; … in tutti i casi in cui la fermata di emergenza costituisce pericolo anche momentaneo per gli altri utenti della strada"
+    },
+    {
+      "id": "ct-catadiottro",
+      "text": "Il catadiottro è un dispositivo a luce riflessa destinato a segnalare la presenza del veicolo.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. o",
+      "quote": "catadiottro: il dispositivo a luce riflessa destinato a segnalare la presenza del veicolo"
+    },
+    {
+      "id": "ct-rimorchi",
+      "text": "Anche i rimorchi devono essere equipaggiati con dispositivi di segnalazione visiva e di illuminazione.",
+      "source": "cds-art-72",
+      "ref": "art. 72 c. 1 lett. a, c. 5",
+      "quote": "a) dispositivi di segnalazione visiva e di illuminazione; … I rimorchi devono essere equipaggiati con i dispositivi indicati al comma 1, lettere a) ed e)"
+    },
+    {
+      "id": "ct-targa",
+      "text": "Il dispositivo d'illuminazione della targa posteriore serve a illuminare la targa posteriore.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. g",
+      "quote": "dispositivo d'illuminazione della targa posteriore: il dispositivo che serve ad illuminare la targa posteriore"
+    },
+    {
+      "id": "ct-quando",
+      "text": "Da mezz'ora dopo il tramonto a mezz'ora prima dell'alba, e anche di giorno in galleria, con nebbia, neve, forte pioggia e in ogni altro caso di scarsa visibilità, durante la marcia si tengono accese le luci di posizione e le luci della targa.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 1",
+      "quote": "Da mezz'ora dopo il tramonto del sole a mezz'ora prima del suo sorgere ed anche di giorno nelle gallerie, in caso di nebbia, di caduta di neve, di forte pioggia e in ogni altro caso di scarsa visibilità, durante la marcia dei veicoli … si devono tenere accese le luci di posizione, le luci della targa"
+    },
+    {
+      "id": "fa-profondita",
+      "text": "Il proiettore di profondità serve a illuminare in profondità la strada davanti al veicolo.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. a",
+      "quote": "proiettore di profondità: il dispositivo che serve ad illuminare in profondità la strada antistante il veicolo"
+    },
+    {
+      "id": "fa-anabbagliante",
+      "text": "Il proiettore anabbagliante serve a illuminare la strada davanti al veicolo senza abbagliare.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. b",
+      "quote": "proiettore anabbagliante: il dispositivo che serve ad illuminare la strada antistante il veicolo senza abbagliare"
+    },
+    {
+      "id": "fa-frecce",
+      "text": "L'indicatore di direzione a luci intermittenti serve a segnalare agli altri utenti che il conducente intende cambiare direzione verso destra o verso sinistra.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. e",
+      "quote": "indicatore luminoso di direzione a luci intermittenti: il dispositivo che serve a segnalare agli altri utenti della strada che il conducente intende cambiare direzione verso destra o verso sinistra"
+    },
+    {
+      "id": "sp-pericolo",
+      "text": "La segnalazione luminosa di pericolo è il funzionamento simultaneo di tutti gli indicatori luminosi di direzione.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. f",
+      "quote": "segnalazione luminosa di pericolo: il funzionamento simultaneo di tutti gli indicatori luminosi di direzione"
+    },
+    {
+      "id": "sp-guasti",
+      "text": "Chi guida un veicolo a motore deve saper individuare i principali guasti tecnici del proprio veicolo, in particolare quelli che potrebbero avere ripercussioni sulla sicurezza, e porvi rimedio.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II parte II",
+      "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze … individuare i principali guasti tecnici nel proprio veicolo, in particolare quelli che potrebbero avere ripercussioni sulla sicurezza, e porvi adeguato rimedio"
+    },
+    {
+      "id": "fc-guasti",
+      "text": "Chi guida un veicolo a motore deve saper individuare i principali guasti tecnici del proprio veicolo, in particolare quelli che potrebbero avere ripercussioni sulla sicurezza, e porvi rimedio.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II parte II",
+      "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze … individuare i principali guasti tecnici nel proprio veicolo, in particolare quelli che potrebbero avere ripercussioni sulla sicurezza, e porvi adeguato rimedio"
+    },
+    {
+      "id": "fc-cinture",
+      "text": "Il conducente e i passeggeri dei veicoli muniti di cintura di sicurezza hanno l'obbligo di utilizzarle in qualsiasi situazione di marcia.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 1",
+      "quote": "Il conducente e i passeggeri … muniti di cintura di sicurezza, hanno l'obbligo di utilizzarle in qualsiasi situazione di marcia"
+    }
+  ]
+}

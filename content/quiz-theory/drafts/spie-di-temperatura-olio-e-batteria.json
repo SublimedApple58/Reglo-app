@@ -1,0 +1,97 @@
+{
+  "topicSlug": "spie-di-temperatura-olio-e-batteria",
+  "chapterNumber": 18,
+  "title": "Spie di temperatura, olio e batteria",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "D.Lgs. 59/2011 all. II (punto 2.1.7 e parte II); domande ministeriali dei codici 18018, 18019, 18020 con le loro figure, per il funzionamento delle spie che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.7",
+      "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sp-guasti",
+      "text": "Chi guida un veicolo a motore deve saper individuare i principali guasti tecnici del proprio veicolo, in particolare quelli che potrebbero avere ripercussioni sulla sicurezza, e porvi rimedio.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II parte II",
+      "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze … individuare i principali guasti tecnici nel proprio veicolo, in particolare quelli che potrebbero avere ripercussioni sulla sicurezza, e porvi adeguato rimedio"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Le spie rosse del cruscotto ti avvisano di un guasto serio. Tre riguardano il motore: temperatura, batteria e olio. Se una si accende mentre guidi, devi capire subito cosa vuol dire: chi guida deve saper riconoscere i principali guasti del suo veicolo e porvi rimedio."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/704.gif",
+      "name": "Spia di temperatura eccessiva del liquido di raffreddamento (rossa, termometro immerso nelle onde)",
+      "explanation": "Ti avvisa che la temperatura del liquido di raffreddamento è troppo alta."
+    },
+    {
+      "type": "heading",
+      "text": "Motore troppo caldo"
+    },
+    {
+      "type": "text",
+      "text": "Il termometro immerso nelle onde è la spia rossa della temperatura del liquido di raffreddamento, quello che gira nel motore. Fa parte dell'indicatore di quella temperatura. Accesa, ti dice che il liquido ha superato i limiti fissati dal costruttore: il motore si sta scaldando troppo."
+    },
+    {
+      "type": "text",
+      "text": "Misura la temperatura, non il livello del liquido nel radiatore. Non parla dell'olio, né del motore né del cambio. E non indica il tappo del liquido lavavetri."
+    },
+    {
+      "type": "heading",
+      "text": "Batteria che non si carica"
+    },
+    {
+      "type": "text",
+      "text": "La batteria con il più e il meno è la spia rossa della ricarica. Se si accende mentre guidi, l'alternatore, cioè il generatore di corrente, non sta ricaricando la batteria come dovrebbe. Grazie a lei capisci se la ricarica funziona."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/705.gif",
+      "name": "Spia di mancata ricarica della batteria (rossa, batteria con + e −)",
+      "explanation": "Ti avvisa che la batteria non si sta ricaricando."
+    },
+    {
+      "type": "text",
+      "text": "Non vuol dire che la batteria è scarica del tutto o sovraccarica. Non ti chiede di cambiarla subito né di invertire i cavi: ti dice solo che la ricarica non funziona."
+    },
+    {
+      "type": "heading",
+      "text": "Pressione dell'olio"
+    },
+    {
+      "type": "text",
+      "text": "L'oliatore con la goccia sta sul dispositivo che indica la pressione dell'olio che lubrifica il motore. La spia è rossa, non gialla. Spenta in marcia, la pressione è regolare."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/706.gif",
+      "name": "Spia di pressione insufficiente dell'olio motore (rossa, oliatore con la goccia)",
+      "explanation": "Ti avvisa che la pressione dell'olio motore è insufficiente."
+    },
+    {
+      "type": "text",
+      "text": "Accesa in marcia, la pressione è troppo bassa: fermati appena puoi farlo in sicurezza e spegni subito il motore, o rischi danni gravi. Non parla di olio troppo freddo, di motore che consuma troppo olio o dell'olio del cambio."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Termometro nelle onde: liquido di raffreddamento troppo caldo. Non riguarda l'olio.",
+        "Batteria con + e −: l'alternatore non ricarica. Non vuol dire batteria scarica o da cambiare.",
+        "Oliatore: pressione dell'olio insufficiente, spegni subito il motore. La spia è rossa, non gialla."
+      ]
+    }
+  ]
+}

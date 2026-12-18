@@ -1,0 +1,103 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "catadiottri-e-luce-della-targa",
+  "checkedAt": "2026-12-18T21:22:38.338Z",
+  "blocksHash": "d2ca4189e32c9e87b2946c8ab9b268f949cc6c530f6287077c87d96a7ae85732",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 19,
+    "total": 19,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 7,
+    "total": 7,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-151",
+        "ref": "art. 151 c. 1 lett. o",
+        "quote": "catadiottro: il dispositivo a luce riflessa destinato a segnalare la presenza del veicolo",
+        "textHash": "d3738f87a93c1b2ff80533f96d709870a0bafe5a705c0fa23f9a1bc004d4bbce",
+        "found": true,
+        "claim": "ct-catadiottro"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-151",
+        "ref": "art. 151 c. 1 lett. p",
+        "quote": "pannello retroriflettente e fluorescente: il dispositivo a luce retro-riflessa e fluorescente destinato a segnalare particolari categorie di veicoli",
+        "textHash": "d3738f87a93c1b2ff80533f96d709870a0bafe5a705c0fa23f9a1bc004d4bbce",
+        "found": true,
+        "claim": "ct-pannello"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-72",
+        "ref": "art. 72 c. 1 lett. a, c. 5",
+        "quote": "a) dispositivi di segnalazione visiva e di illuminazione; … I rimorchi devono essere equipaggiati con i dispositivi indicati al comma 1, lettere a) ed e)",
+        "textHash": "28c40f2fb6bd209792b205597ec77a9b8a5cd66a9da869475142e4132ee003eb",
+        "found": true,
+        "claim": "ct-rimorchi"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-151",
+        "ref": "art. 151 c. 1 lett. g",
+        "quote": "dispositivo d'illuminazione della targa posteriore: il dispositivo che serve ad illuminare la targa posteriore",
+        "textHash": "d3738f87a93c1b2ff80533f96d709870a0bafe5a705c0fa23f9a1bc004d4bbce",
+        "found": true,
+        "claim": "ct-targa"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 1",
+        "quote": "Da mezz'ora dopo il tramonto del sole a mezz'ora prima del suo sorgere ed anche di giorno nelle gallerie, in caso di nebbia, di caduta di neve, di forte pioggia e in ogni altro caso di scarsa visibilità, durante la marcia dei veicoli … si devono tenere accese le luci di posizione, le luci della targa",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "ct-quando"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 5",
+        "quote": "Nei casi indicati dal comma 1, ad eccezione dei velocipedi e dei ciclomotori a due ruote e dei motocicli, l'uso dei dispositivi di segnalazione visiva è obbligatorio anche durante la fermata o la sosta, a meno che il veicolo sia reso pienamente visibile dall'illuminazione pubblica o venga collocato fuori dalla carreggiata.",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "ct-sosta"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.7",
+        "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni, pneumatici, luci e indicatori di direzione, catadiottri",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 6,
+    "total": 6,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 13463,
+    "outputTokens": 1750,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0733
+  }
+}

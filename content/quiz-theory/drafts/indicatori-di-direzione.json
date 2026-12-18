@@ -1,0 +1,145 @@
+{
+  "topicSlug": "indicatori-di-direzione",
+  "chapterNumber": 18,
+  "title": "Indicatori di direzione",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 148, 151, 153, 154 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 18013, 18014; figure 697 e 698 delle domande 18011 e 18012. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "id-definizione",
+      "text": "L'indicatore luminoso di direzione a luci intermittenti serve a segnalare agli altri utenti della strada che il conducente intende cambiare direzione verso destra o verso sinistra.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. e",
+      "quote": "indicatore luminoso di direzione a luci intermittenti: il dispositivo che serve a segnalare agli altri utenti della strada che il conducente intende cambiare direzione verso destra o verso sinistra"
+    },
+    {
+      "id": "id-manovre",
+      "text": "Chi intende immettersi nella circolazione, cambiare direzione o corsia, invertire il senso di marcia, fare retromarcia, voltare a destra o a sinistra, imboccare un'altra strada, entrare in un luogo non aperto al pubblico passaggio o fermarsi deve prima assicurarsi di non creare pericolo o intralcio e segnalare con sufficiente anticipo la sua intenzione.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 1",
+      "quote": "I conducenti che intendono eseguire una manovra per immettersi nel flusso della circolazione, per cambiare direzione o corsia, per invertire il senso di marcia, per fare retromarcia, per voltare a destra o a sinistra, per impegnare un'altra strada, o per immettersi in un luogo non soggetto a pubblico passaggio, ovvero per fermarsi, devono: a) assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi; b) segnalare con sufficiente anticipo la loro intenzione."
+    },
+    {
+      "id": "id-durata",
+      "text": "Le manovre si segnalano con gli indicatori luminosi di direzione; la segnalazione continua per tutta la manovra e cessa quando la manovra è completata.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 2",
+      "quote": "Le segnalazioni delle manovre devono essere effettuate servendosi degli appositi indicatori luminosi di direzione. Tali segnalazioni devono continuare per tutta la durata della manovra e devono cessare allorché essa è stata completata."
+    },
+    {
+      "id": "id-improprio",
+      "text": "È vietato usare impropriamente le segnalazioni di cambiamento di direzione.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 4",
+      "quote": "È vietato usare impropriamente le segnalazioni di cambiamento di direzione."
+    },
+    {
+      "id": "id-sorpasso",
+      "text": "Chi sorpassa, dopo aver fatto l'apposita segnalazione, si porta a sinistra del veicolo da superare e si riporta a destra appena possibile.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 3",
+      "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso, superarlo rapidamente tenendosi da questo ad una adeguata distanza laterale e riportarsi a destra appena possibile"
+    },
+    {
+      "id": "id-arresto",
+      "text": "La luce di arresto indica agli altri che il conducente aziona il freno di servizio.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. n",
+      "quote": "luce di arresto: il dispositivo che serve ad indicare agli altri utenti che il conducente aziona il freno di servizio"
+    },
+    {
+      "id": "id-pericolo",
+      "text": "La segnalazione luminosa di pericolo è il funzionamento simultaneo di tutti gli indicatori luminosi di direzione.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. f",
+      "quote": "segnalazione luminosa di pericolo: il funzionamento simultaneo di tutti gli indicatori luminosi di direzione"
+    },
+    {
+      "id": "id-coda",
+      "text": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo quando si verificano improvvisi rallentamenti o incolonnamenti.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 7 lett. d",
+      "quote": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo: … d) quando si verifichino improvvisi rallentamenti o incolonnamenti;"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Le frecce, cioè gli indicatori di direzione, dicono agli altri cosa stai per fare: svoltare, cambiare corsia, partire, fermarti a lato. Chi ti sta dietro o davanti non legge nel pensiero: la freccia accesa in anticipo gli dà il tempo di capire e di regolarsi."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/697.gif",
+      "name": "Simbolo degli indicatori di direzione (due frecce opposte)",
+      "explanation": "È il simbolo delle frecce: segnalano agli altri che stai per cambiare direzione verso destra o verso sinistra."
+    },
+    {
+      "type": "text",
+      "text": "Prima di ogni manovra guarda negli specchietti e assicurati di non creare pericolo né intralcio. Poi metti la freccia con anticipo, tienila accesa per tutta la manovra e spegnila appena hai finito. Dopo non serve tenerla, nemmeno per qualche centinaio di metri."
+    },
+    {
+      "type": "heading",
+      "text": "Quando la metti"
+    },
+    {
+      "type": "text",
+      "text": "Ogni volta che lasci la tua traiettoria. Quando svolti, a destra come a sinistra, anche per entrare in un passo carrabile o in un cortile. Quando cambi corsia, su una strada a senso unico, a doppio senso o con lo spartitraffico. Quando fai inversione o retromarcia."
+    },
+    {
+      "type": "text",
+      "text": "Anche quando parti dal margine della strada per entrare nel traffico, quando dalla corsia di accelerazione entri in autostrada e quando ti sposti nella corsia di decelerazione per uscire."
+    },
+    {
+      "type": "heading",
+      "text": "Sorpasso e fermata"
+    },
+    {
+      "type": "text",
+      "text": "Nel sorpasso le frecce sono due: a sinistra quando ti sposti, a destra quando rientri nella tua corsia. Il rientro è un cambio di corsia come un altro."
+    },
+    {
+      "type": "text",
+      "text": "Se accosti per fermarti o parcheggiare, segnali da che parte vai: a destra verso il margine destro; a sinistra se, su una strada a senso unico, ti fermi sul margine sinistro o esci dalla carreggiata da quel lato."
+    },
+    {
+      "type": "heading",
+      "text": "Quando non serve"
+    },
+    {
+      "type": "text",
+      "text": "Se segui la strada non c'è niente da segnalare: in curva, in un tornante o in fila parallela restando nella tua corsia, la freccia non va. E le frecce non si usano per altri scopi: usarle a sproposito inganna chi ti guarda."
+    },
+    {
+      "type": "text",
+      "text": "Al semaforo rosso o in coda ti fermi nella tua corsia: la freccia non serve. Che stai frenando, anche forte, lo dicono le luci di arresto, non la freccia destra. Se il traffico rallenta all'improvviso o si forma una coda, accendi invece tutte le frecce insieme."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/698.gif",
+      "name": "Simbolo della segnalazione luminosa di pericolo, le «quattro frecce» (doppio triangolo)",
+      "explanation": "Fa lampeggiare insieme tutti gli indicatori di direzione: va azionata, per esempio, quando il traffico rallenta all'improvviso o si forma una coda."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Svolta a destra o a sinistra, cambio di corsia, partenza dal margine, fermata a lato, retromarcia: freccia, su qualsiasi strada.",
+        "Nel sorpasso segnali due volte: quando esci e quando rientri.",
+        "La freccia resta accesa per tutta la manovra e si spegne appena hai finito.",
+        "Curve, tornanti, semaforo rosso, frenata: niente freccia."
+      ]
+    }
+  ]
+}

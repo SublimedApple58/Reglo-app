@@ -1,0 +1,162 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:23:40.093Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 21031,
+    "outputTokens": 2903,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1283
+  },
+  "answers": [
+    {
+      "id": 96824,
+      "answer": "V",
+      "evidence": "Per le luci la notte va da mezz'ora dopo il tramonto a mezz'ora prima dell'alba. | tieni accesi gli anabbaglianti dappertutto, anche in città sotto i lampioni"
+    },
+    {
+      "id": 96825,
+      "answer": "V",
+      "evidence": "con il maltempo accendi gli anabbaglianti, insieme alle luci di posizione e a quella della targa | Con nebbia, neve, pioggia forte o quando si vede poco, accendi gli anabbaglianti anche di giorno"
+    },
+    {
+      "id": 96826,
+      "answer": "V",
+      "evidence": "Se la nebbia è fitta e vedi a meno di 50 metri, se piove forte o nevica fitto, oltre agli anabbaglianti accendi la luce posteriore per nebbia, se l'auto ce l'ha"
+    },
+    {
+      "id": 96827,
+      "answer": "V",
+      "evidence": "puoi segnalarti con le luci di sosta dal lato del traffico, al posto delle luci di posizione. È una possibilità, non un obbligo."
+    },
+    {
+      "id": 96828,
+      "answer": "F",
+      "evidence": "Gli abbaglianti invece non diventano obbligatori al tramonto"
+    },
+    {
+      "id": 96829,
+      "answer": "F",
+      "evidence": "se la lasci fuori dalla carreggiata, per esempio in un parcheggio: lì non lasci accesi né anabbaglianti né luci di sosta"
+    },
+    {
+      "id": 96830,
+      "answer": "F",
+      "evidence": "per esempio in un parcheggio: lì non lasci accesi né anabbaglianti né luci di sosta"
+    },
+    {
+      "id": 96834,
+      "answer": "V",
+      "evidence": "se piove forte o nevica fitto, oltre agli anabbaglianti accendi la luce posteriore per nebbia, se l'auto ce l'ha"
+    },
+    {
+      "id": 96835,
+      "answer": "V",
+      "evidence": "se piove forte o nevica fitto, oltre agli anabbaglianti accendi la luce posteriore per nebbia, se l'auto ce l'ha"
+    },
+    {
+      "id": 96836,
+      "answer": "V",
+      "evidence": "Fuori dal centro abitato gli anabbaglianti restano accesi anche di giorno"
+    },
+    {
+      "id": 96837,
+      "answer": "?",
+      "evidence": "La lezione dice solo che gli anabbaglianti illuminano \"senza abbagliare\"; non parla di proiettori male orientati"
+    },
+    {
+      "id": 96838,
+      "answer": "V",
+      "evidence": "anche in città sotto i lampioni: la strada illuminata non cambia la regola"
+    },
+    {
+      "id": 96839,
+      "answer": "F",
+      "evidence": "lì gli anabbaglianti non sono vietati, sono obbligatori"
+    },
+    {
+      "id": 96840,
+      "answer": "F",
+      "evidence": "Le luci di posizione invece non li sostituiscono: fanno vedere che ci sei, ma non illuminano la strada."
+    },
+    {
+      "id": 96841,
+      "answer": "F",
+      "evidence": "Le luci dipendono da ora, luogo e tempo, non da chi hai davanti: sorpassare un'auto della polizia non cambia niente."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

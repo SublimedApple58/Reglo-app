@@ -1,0 +1,117 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:22:28.902Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 13794,
+    "outputTokens": 1870,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0779
+  },
+  "answers": [
+    {
+      "id": 96975,
+      "answer": "V",
+      "evidence": "Il punto esclamativo in un cerchio, tra due archi, è la spia rossa dei freni"
+    },
+    {
+      "id": 96976,
+      "answer": "V",
+      "evidence": "Ti dice che una parte dell'impianto frenante non funziona bene"
+    },
+    {
+      "id": 96977,
+      "answer": "V",
+      "evidence": "oppure le guarnizioni che frenano sono troppo consumate"
+    },
+    {
+      "id": 96978,
+      "answer": "V",
+      "evidence": "per esempio il liquido dei freni è sceso troppo"
+    },
+    {
+      "id": 96979,
+      "answer": "V",
+      "evidence": "Se si accende in marcia, fai controllare o riparare i freni al più presto"
+    },
+    {
+      "id": 96980,
+      "answer": "F",
+      "evidence": "Non riguarda la centralina, le portiere, l'estintore o l'alta tensione"
+    },
+    {
+      "id": 96981,
+      "answer": "F",
+      "evidence": "Non è un promemoria per il tagliando o per la revisione"
+    },
+    {
+      "id": 96982,
+      "answer": "F",
+      "evidence": "Non è un promemoria per il tagliando o per la revisione"
+    },
+    {
+      "id": 96983,
+      "answer": "F",
+      "evidence": "Non riguarda la centralina, le portiere, l'estintore o l'alta tensione"
+    },
+    {
+      "id": 96984,
+      "answer": "F",
+      "evidence": "Non riguarda la centralina, le portiere, l'estintore o l'alta tensione"
+    },
+    {
+      "id": 96985,
+      "answer": "F",
+      "evidence": "Non riguarda la centralina, le portiere, l'estintore o l'alta tensione"
+    },
+    {
+      "id": 96986,
+      "answer": "V",
+      "evidence": "È rossa, non gialla"
+    },
+    {
+      "id": 96987,
+      "answer": "V",
+      "evidence": "Accesa in marcia, ti dice che tu o un passeggero non avete allacciato la cintura"
+    },
+    {
+      "id": 96988,
+      "answer": "V",
+      "evidence": "Di solito insieme suona anche un avviso acustico"
+    },
+    {
+      "id": 96989,
+      "answer": "F",
+      "evidence": "Non c'è un tasto sul cruscotto per spegnerla"
+    },
+    {
+      "id": 96990,
+      "answer": "F",
+      "evidence": "È rossa, non gialla"
+    },
+    {
+      "id": 96991,
+      "answer": "F",
+      "evidence": "Non è nemmeno un pulsante per regolare il pretensionatore"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

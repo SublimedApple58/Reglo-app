@@ -1,0 +1,132 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:23:06.279Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 15974,
+    "outputTokens": 2398,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0966
+  },
+  "answers": [
+    {
+      "id": 96815,
+      "answer": "V",
+      "evidence": "su strade extraurbane e autostrade, viaggi con luci di posizione e anabbaglianti accesi, di giorno e di notte | Se l'auto ha le luci di marcia diurna, di giorno puoi usare quelle al loro posto"
+    },
+    {
+      "id": 96816,
+      "answer": "V",
+      "evidence": "Un faro orientato male, puntato troppo in alto, abbaglia chi ti viene incontro e a te illumina male la strada"
+    },
+    {
+      "id": 96817,
+      "answer": "V",
+      "evidence": "Fari orientati male o lampade non omologate abbagliano gli altri anche da anabbaglianti"
+    },
+    {
+      "id": 96818,
+      "answer": "V",
+      "evidence": "Lo stesso succede con lampade montate male o non omologate. | Fari orientati male o lampade non omologate abbagliano gli altri anche da anabbaglianti"
+    },
+    {
+      "id": 96819,
+      "answer": "V",
+      "evidence": "Sull'auto vanno solo luci e lampade omologate: fonti luminose diverse da quelle previste sono vietate"
+    },
+    {
+      "id": 96820,
+      "answer": "F",
+      "evidence": "Le sole luci di posizione non bastano, nemmeno in una giornata assolata"
+    },
+    {
+      "id": 96821,
+      "answer": "F",
+      "evidence": "Gli abbaglianti invece qui non c'entrano: di giorno non li accendi"
+    },
+    {
+      "id": 96822,
+      "answer": "F",
+      "evidence": "Di notte, con l'auto in sosta fuori dalla carreggiata, le luci di posizione non sono obbligatorie"
+    },
+    {
+      "id": 96823,
+      "answer": "F",
+      "evidence": "Anche i colori sono stabiliti, non a scelta: le luci di posizione sono bianche davanti e rosse dietro"
+    },
+    {
+      "id": 96831,
+      "answer": "V",
+      "evidence": "Quando entri in galleria accendi gli anabbaglianti, anche di giorno e in qualunque galleria"
+    },
+    {
+      "id": 96832,
+      "answer": "V",
+      "evidence": "Lo stesso con nebbia, neve, pioggia forte e ogni volta che si vede poco: luci di posizione, luce della targa e anabbaglianti"
+    },
+    {
+      "id": 96833,
+      "answer": "F",
+      "evidence": "in qualunque galleria, buia o ben illuminata"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

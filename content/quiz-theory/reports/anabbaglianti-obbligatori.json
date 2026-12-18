@@ -1,0 +1,147 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "anabbaglianti-obbligatori",
+  "checkedAt": "2026-12-18T21:23:06.280Z",
+  "blocksHash": "2249effa9ff621989ca1f913dca21de4e9b06db6ffab660532a760401863b548",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 12,
+    "total": 12,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 12,
+    "total": 12,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-151",
+        "ref": "art. 151 c. 1 lett. b",
+        "quote": "proiettore anabbagliante: il dispositivo che serve ad illuminare la strada antistante il veicolo senza abbagliare",
+        "textHash": "d3738f87a93c1b2ff80533f96d709870a0bafe5a705c0fa23f9a1bc004d4bbce",
+        "found": true,
+        "claim": "ao-anabbagliante"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-152",
+        "ref": "art. 152 c. 1",
+        "quote": "I veicoli a motore durante la marcia fuori dei centri abitati … hanno l'obbligo di usare le luci di posizione, i proiettori anabbaglianti",
+        "textHash": "d912c4bdaa8bf6f432c0bd51b3cfa97467d00f316950511e48670ab6e7f455a8",
+        "found": true,
+        "claim": "ao-fuori-centri"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-152",
+        "ref": "art. 152 c. 1",
+        "quote": "Fuori dei casi indicati dall'articolo 153, comma 1, in luogo dei dispositivi di cui al periodo precedente possono essere utilizzate, se il veicolo ne è dotato, le luci di marcia diurna.",
+        "textHash": "d912c4bdaa8bf6f432c0bd51b3cfa97467d00f316950511e48670ab6e7f455a8",
+        "found": true,
+        "claim": "ao-diurne"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-151",
+        "ref": "art. 151 c. 1 lett. p-ter",
+        "quote": "luci di marcia diurna: il dispositivo rivolto verso l'avanti destinato a rendere più facilmente visibile un veicolo durante la circolazione diurna",
+        "textHash": "d3738f87a93c1b2ff80533f96d709870a0bafe5a705c0fa23f9a1bc004d4bbce",
+        "found": true,
+        "claim": "ao-diurne-def"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-151",
+        "ref": "art. 151 c. 1 lett. h",
+        "quote": "luci di posizione anteriore, posteriore e laterale: i dispositivi che servono a segnalare contemporaneamente la presenza e la larghezza del veicolo",
+        "textHash": "d3738f87a93c1b2ff80533f96d709870a0bafe5a705c0fa23f9a1bc004d4bbce",
+        "found": true,
+        "claim": "ao-posizione-def"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 1",
+        "quote": "ed anche di giorno nelle gallerie, in caso di nebbia, di caduta di neve, di forte pioggia e in ogni altro caso di scarsa visibilità, durante la marcia dei veicoli … si devono tenere accese le luci di posizione, le luci della targa … In aggiunta a tali luci, sui veicoli a motore, si devono tenere accesi anche i proiettori anabbaglianti.",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "ao-galleria-meteo"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 1",
+        "quote": "i proiettori di profondità possono essere utilizzati fuori dei centri abitati quando l'illuminazione esterna manchi o sia insufficiente",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "ao-abbaglianti"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 5",
+        "quote": "Nei casi indicati dal comma 1, ad eccezione dei velocipedi e dei ciclomotori a due ruote e dei motocicli, l'uso dei dispositivi di segnalazione visiva è obbligatorio anche durante la fermata o la sosta, a meno che il veicolo sia reso pienamente visibile dall'illuminazione pubblica o venga collocato fuori dalla carreggiata.",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "ao-sosta"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-72",
+        "ref": "art. 72 c. 1 e c. 8",
+        "quote": "devono essere equipaggiati con: a) dispositivi di segnalazione visiva e di illuminazione … I dispositivi di cui ai commi precedenti sono soggetti ad omologazione",
+        "textHash": "28c40f2fb6bd209792b205597ec77a9b8a5cd66a9da869475142e4132ee003eb",
+        "found": true,
+        "claim": "ao-omologazione"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 9",
+        "quote": "È vietato l'uso di dispositivi o di altre fonti luminose diversi da quelli indicati nell'art. 151.",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "ao-altre-luci"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.7",
+        "quote": "i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni, pneumatici, luci e indicatori di direzione",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 11,
+    "total": 11,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 15974,
+    "outputTokens": 2398,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0966
+  }
+}

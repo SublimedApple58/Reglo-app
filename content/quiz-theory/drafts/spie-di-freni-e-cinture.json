@@ -1,0 +1,84 @@
+{
+  "topicSlug": "spie-di-freni-e-cinture",
+  "chapterNumber": 18,
+  "title": "Spie di freni e cinture",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "D.Lgs. 59/2011 all. II (punti 2.1.7, 2.1.8 e parte II); domande ministeriali dei codici 18021, 18022 con le loro figure, per il funzionamento delle spie che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.7",
+      "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni"
+    },
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.8",
+      "quote": "sistemi di sicurezza dei veicoli, in particolare: impiego delle cinture di sicurezza"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "fc-guasti",
+      "text": "Chi guida un veicolo a motore deve saper individuare i principali guasti tecnici del proprio veicolo, in particolare quelli che potrebbero avere ripercussioni sulla sicurezza, e porvi rimedio.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II parte II",
+      "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze … individuare i principali guasti tecnici nel proprio veicolo, in particolare quelli che potrebbero avere ripercussioni sulla sicurezza, e porvi adeguato rimedio"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Due spie rosse riguardano da vicino la tua sicurezza: quella dei freni e quella delle cinture. Se si accendono mentre guidi, non ignorarle: chi guida deve saper riconoscere i principali guasti del suo veicolo, soprattutto quelli che toccano la sicurezza, e porvi rimedio."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/721.gif",
+      "name": "Spia di guasto all'impianto frenante (rossa, punto esclamativo in un cerchio tra due archi)",
+      "explanation": "Ti avvisa di un guasto all'impianto frenante."
+    },
+    {
+      "type": "heading",
+      "text": "Freni"
+    },
+    {
+      "type": "text",
+      "text": "Il punto esclamativo in un cerchio, tra due archi, è la spia rossa dei freni. Ti dice che una parte dell'impianto frenante non funziona bene: per esempio il liquido dei freni è sceso troppo, oppure le guarnizioni che frenano sono troppo consumate."
+    },
+    {
+      "type": "text",
+      "text": "Se si accende in marcia, fai controllare o riparare i freni al più presto. Non è un promemoria per il tagliando o per la revisione. Non riguarda la centralina, le portiere, l'estintore o l'alta tensione."
+    },
+    {
+      "type": "heading",
+      "text": "Cinture di sicurezza"
+    },
+    {
+      "type": "text",
+      "text": "La persona seduta con la cintura di traverso è la spia delle cinture. È rossa, non gialla. Accesa in marcia, ti dice che tu o un passeggero non avete allacciato la cintura. Di solito insieme suona anche un avviso acustico."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/707.gif",
+      "name": "Spia di cintura di sicurezza non allacciata (rossa, persona seduta con la cintura)",
+      "explanation": "Ti avvisa che una cintura di sicurezza non è allacciata."
+    },
+    {
+      "type": "text",
+      "text": "Non c'è un tasto sul cruscotto per spegnerla: si spegne quando la cintura è allacciata. Non è nemmeno un pulsante per regolare il pretensionatore."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Punto esclamativo nel cerchio: guasto ai freni, come liquido basso o guarnizioni consumate. Fai riparare presto.",
+        "La spia dei freni non ti ricorda tagliando o revisione.",
+        "Persona con la cintura: qualcuno non l'ha allacciata. Spia rossa con avviso acustico, non si spegne con un tasto."
+      ]
+    }
+  ]
+}

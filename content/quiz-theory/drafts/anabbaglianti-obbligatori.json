@@ -1,0 +1,154 @@
+{
+  "topicSlug": "anabbaglianti-obbligatori",
+  "chapterNumber": 18,
+  "title": "Anabbaglianti obbligatori",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 151, 152, 153, 72 (snapshot Normattiva); D.Lgs. 59/2011 all. II punti 2.1.1 e 2.1.7; domande ministeriali dei codici 18001, 18003 con la figura 696 (dal codice 18010), per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    },
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.7",
+      "quote": "i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni, pneumatici, luci e indicatori di direzione"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ao-anabbagliante",
+      "text": "Il proiettore anabbagliante serve a illuminare la strada davanti al veicolo senza abbagliare.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. b",
+      "quote": "proiettore anabbagliante: il dispositivo che serve ad illuminare la strada antistante il veicolo senza abbagliare"
+    },
+    {
+      "id": "ao-fuori-centri",
+      "text": "I veicoli a motore, durante la marcia fuori dei centri abitati, hanno l'obbligo di usare le luci di posizione e i proiettori anabbaglianti.",
+      "source": "cds-art-152",
+      "ref": "art. 152 c. 1",
+      "quote": "I veicoli a motore durante la marcia fuori dei centri abitati … hanno l'obbligo di usare le luci di posizione, i proiettori anabbaglianti"
+    },
+    {
+      "id": "ao-diurne",
+      "text": "Fuori dei casi indicati dall'articolo 153, comma 1, al posto di questi dispositivi si possono usare le luci di marcia diurna, se il veicolo ne è dotato.",
+      "source": "cds-art-152",
+      "ref": "art. 152 c. 1",
+      "quote": "Fuori dei casi indicati dall'articolo 153, comma 1, in luogo dei dispositivi di cui al periodo precedente possono essere utilizzate, se il veicolo ne è dotato, le luci di marcia diurna."
+    },
+    {
+      "id": "ao-diurne-def",
+      "text": "Le luci di marcia diurna servono a rendere il veicolo più visibile durante la circolazione di giorno.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. p-ter",
+      "quote": "luci di marcia diurna: il dispositivo rivolto verso l'avanti destinato a rendere più facilmente visibile un veicolo durante la circolazione diurna"
+    },
+    {
+      "id": "ao-posizione-def",
+      "text": "Le luci di posizione servono a segnalare la presenza e la larghezza del veicolo.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. h",
+      "quote": "luci di posizione anteriore, posteriore e laterale: i dispositivi che servono a segnalare contemporaneamente la presenza e la larghezza del veicolo"
+    },
+    {
+      "id": "ao-galleria-meteo",
+      "text": "Anche di giorno, nelle gallerie, con nebbia, neve, forte pioggia e in ogni altro caso di scarsa visibilità, durante la marcia si devono tenere accese le luci di posizione e della targa e, sui veicoli a motore, anche i proiettori anabbaglianti.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 1",
+      "quote": "ed anche di giorno nelle gallerie, in caso di nebbia, di caduta di neve, di forte pioggia e in ogni altro caso di scarsa visibilità, durante la marcia dei veicoli … si devono tenere accese le luci di posizione, le luci della targa … In aggiunta a tali luci, sui veicoli a motore, si devono tenere accesi anche i proiettori anabbaglianti."
+    },
+    {
+      "id": "ao-abbaglianti",
+      "text": "I proiettori di profondità (abbaglianti) possono essere usati fuori dei centri abitati quando l'illuminazione esterna manca o è insufficiente.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 1",
+      "quote": "i proiettori di profondità possono essere utilizzati fuori dei centri abitati quando l'illuminazione esterna manchi o sia insufficiente"
+    },
+    {
+      "id": "ao-sosta",
+      "text": "Nei casi indicati dal comma 1, salvo velocipedi, ciclomotori a due ruote e motocicli, i dispositivi di segnalazione visiva vanno usati anche in fermata o in sosta, a meno che il veicolo sia reso pienamente visibile dall'illuminazione pubblica o sia collocato fuori dalla carreggiata.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 5",
+      "quote": "Nei casi indicati dal comma 1, ad eccezione dei velocipedi e dei ciclomotori a due ruote e dei motocicli, l'uso dei dispositivi di segnalazione visiva è obbligatorio anche durante la fermata o la sosta, a meno che il veicolo sia reso pienamente visibile dall'illuminazione pubblica o venga collocato fuori dalla carreggiata."
+    },
+    {
+      "id": "ao-omologazione",
+      "text": "I dispositivi di segnalazione visiva e di illuminazione dei veicoli sono soggetti a omologazione.",
+      "source": "cds-art-72",
+      "ref": "art. 72 c. 1 e c. 8",
+      "quote": "devono essere equipaggiati con: a) dispositivi di segnalazione visiva e di illuminazione … I dispositivi di cui ai commi precedenti sono soggetti ad omologazione"
+    },
+    {
+      "id": "ao-altre-luci",
+      "text": "È vietato usare dispositivi o altre fonti luminose diversi da quelli previsti dall'articolo 151.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 9",
+      "quote": "È vietato l'uso di dispositivi o di altre fonti luminose diversi da quelli indicati nell'art. 151."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Gli anabbaglianti sono i fari di tutti i giorni: illuminano la strada davanti a te senza accecare chi arriva. Sul cruscotto li riconosci da questo simbolo, con i raggi inclinati verso il basso."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/696.gif",
+      "name": "Simbolo dei proiettori anabbaglianti (raggi inclinati verso il basso)",
+      "explanation": "Indica gli anabbaglianti: i fari che illuminano la strada davanti al veicolo senza abbagliare."
+    },
+    {
+      "type": "text",
+      "text": "Non servono solo di notte. In certi posti e con certo tempo li tieni accesi anche con il sole."
+    },
+    {
+      "type": "heading",
+      "text": "Fuori città, anche di giorno"
+    },
+    {
+      "type": "text",
+      "text": "Appena esci dal centro abitato, su strade extraurbane e autostrade, viaggi con luci di posizione e anabbaglianti accesi, di giorno e di notte. Se l'auto ha le luci di marcia diurna, di giorno puoi usare quelle al loro posto: servono proprio a farti vedere meglio."
+    },
+    {
+      "type": "text",
+      "text": "Le sole luci di posizione non bastano, nemmeno in una giornata assolata: dicono agli altri che ci sei e quanto sei largo, ma non illuminano la strada. Gli abbaglianti invece qui non c'entrano: di giorno non li accendi, si usano fuori città quando manca l'illuminazione."
+    },
+    {
+      "type": "heading",
+      "text": "In galleria e col maltempo"
+    },
+    {
+      "type": "text",
+      "text": "Quando entri in galleria accendi gli anabbaglianti, anche di giorno e in qualunque galleria, buia o ben illuminata. Lo stesso con nebbia, neve, pioggia forte e ogni volta che si vede poco: luci di posizione, luce della targa e anabbaglianti. In questi casi le luci diurne da sole non bastano."
+    },
+    {
+      "type": "heading",
+      "text": "Fari a posto"
+    },
+    {
+      "type": "text",
+      "text": "L'anabbagliante non acceca solo se è montato e regolato bene. Un faro orientato male, puntato troppo in alto, abbaglia chi ti viene incontro e a te illumina male la strada. Lo stesso succede con lampade montate male o non omologate."
+    },
+    {
+      "type": "text",
+      "text": "Sull'auto vanno solo luci e lampade omologate: fonti luminose diverse da quelle previste sono vietate. Anche i colori sono stabiliti, non a scelta: le luci di posizione sono bianche davanti e rosse dietro."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Fuori città anabbaglianti (o luci diurne) accesi anche di giorno: le sole luci di posizione non bastano, gli abbaglianti non servono.",
+        "In galleria anabbaglianti accesi anche di giorno, in ogni galleria, illuminata o no.",
+        "Fari orientati male o lampade non omologate abbagliano gli altri anche da anabbaglianti.",
+        "Di notte, con l'auto in sosta fuori dalla carreggiata, le luci di posizione non sono obbligatorie."
+      ]
+    }
+  ]
+}

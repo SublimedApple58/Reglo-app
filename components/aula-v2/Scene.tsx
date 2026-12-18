@@ -10,6 +10,8 @@ import {
   type PlanZone,
   type RoadSign,
   type Scene,
+  type SceneBeam,
+  type SceneBlink,
   type SceneCar,
   type SceneColor,
 } from "@/lib/aula/scenes";
@@ -59,7 +61,8 @@ function targets(scene: Scene, step: number, lengths: Record<string, number>) {
   scene.steps.slice(0, step).forEach((s) => {
     for (const id of stepCars(s)) {
       const car = scene.cars.find((c) => c.id === id);
-      if (car) out[id] = stopLen(car, s.stopAt, lengths[id] ?? 0);
+      const stop = typeof s.stopAt === "object" ? s.stopAt[id] : s.stopAt;
+      if (car) out[id] = stopLen(car, stop, lengths[id] ?? 0);
     }
   });
   return out;
@@ -409,7 +412,47 @@ function Plan({ board, shown }: { board: Extract<Board, { kind: "plan" }>; shown
 
 // ── I veicoli ────────────────────────────────────────────────────────────────
 
-function Vehicle({ car, on }: { car: SceneCar; on: boolean }) {
+/** Lunghezza del fascio lungo (abbaglianti); gli anabbaglianti ne illuminano circa un terzo. */
+const BEAM_REACH = 430;
+const BEAM_SCALE: Record<SceneBeam, number> = { off: 0, low: 0.36, high: 1 };
+
+/**
+ * Fascio dei fari (argomento 18): un cono di luce calda davanti al veicolo,
+ * disegnato sotto tutti i veicoli. Passare da corto a lungo è una scala sul
+ * compositore (niente ridisegno del tracciato), morbida come le zone delle piante.
+ */
+function Beam({ car, beam }: { car: SceneCar; beam: SceneBeam }) {
+  const { len: L, wid: W } = VEHICLE[car.kind];
+  const front = -L / 2 + 4;
+  // Il cono parte da y=0 (il muso, spostato col translate) così la scala ha l'origine nel punto giusto.
+  const d = `M${-W / 2 + 7} 0 L${-W / 2 - 70} ${-BEAM_REACH} L${W / 2 + 70} ${-BEAM_REACH} L${W / 2 - 7} 0 Z`;
+  return (
+    <g transform={`translate(0 ${front})`}>
+      <g
+        className={cx(a.sceneBeam, beam !== "off" && a.sceneBeamOn)}
+        style={{ transform: `scaleY(${Math.max(0.001, BEAM_SCALE[beam])})`, transformOrigin: "0 0" }}
+      >
+        <path d={d} fill="url(#sceneBeamFill)" />
+      </g>
+    </g>
+  );
+}
+
+/** Frecce (argomento 18): luci ambra agli angoli del lato che segnala, o tutte e quattro. */
+function Blinkers({ car, blink }: { car: SceneCar; blink: SceneBlink }) {
+  if (blink === "off") return null;
+  const { len: L, wid: W } = VEHICLE[car.kind];
+  const sides = blink === "hazard" ? [-1, 1] : blink === "left" ? [-1] : [1];
+  return (
+    <g className={a.sceneBlink}>
+      {sides.flatMap((sx) =>
+        [-1, 1].map((sy) => <circle key={`${sx}${sy}`} cx={(sx * W) / 2} cy={(sy * (L - 14)) / 2} r={9} className={a.sceneBlinkDot} />),
+      )}
+    </g>
+  );
+}
+
+function Vehicle({ car, on, blink = "off" }: { car: SceneCar; on: boolean; blink?: SceneBlink }) {
   const { len: L, wid: W } = VEHICLE[car.kind];
   const body = (() => {
     switch (car.kind) {
@@ -490,6 +533,7 @@ function Vehicle({ car, on }: { car: SceneCar; on: boolean }) {
         className={cx(a.sceneHalo, on && a.sceneHaloOn)}
       />
       <g className={cx(car.color === "white" && a.sceneCarWhite)}>{body}</g>
+      <Blinkers car={car} blink={blink} />
     </>
   );
 }
@@ -633,6 +677,12 @@ export function SceneView({
     <div className={a.sceneSlide}>
       <div className={cx(a.sceneBoard, a.in)} style={{ ["--k" as string]: 0 }} data-scene={scene.id}>
         <svg viewBox="0 0 1000 1000" className={a.sceneSvg} aria-label={scene.setup}>
+          <defs>
+            <linearGradient id="sceneBeamFill" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" className={a.sceneBeamNear} />
+              <stop offset="1" className={a.sceneBeamFar} />
+            </linearGradient>
+          </defs>
           <rect width="1000" height="1000" className={a.sceneGround} />
           {board.kind === "junction" ? <Junction arms={board.arms} min={board.min} /> : null}
           {board.kind === "level" ? <LevelCrossing lights={!!state.lights} barriers={!!state.barriers} /> : null}
@@ -673,6 +723,19 @@ export function SceneView({
             );
           })}
 
+          {Object.keys(state.beams ?? {}).length
+            ? scene.cars.map((c) => {
+                const beam = state.beams?.[c.id];
+                const at = beam ? place(c.id) : null;
+                if (!beam || !at || at.gone) return null;
+                return (
+                  <g key={`beam${c.id}`} transform={`translate(${at.x} ${at.y}) rotate(${at.deg})`}>
+                    <Beam car={c} beam={beam} />
+                  </g>
+                );
+              })
+            : null}
+
           {scene.cars.map((c, n) => {
             const at = place(c.id);
             if (!at || at.gone) return null;
@@ -682,7 +745,7 @@ export function SceneView({
               <g key={c.id} transform={`translate(${at.x} ${at.y})`} style={{ ["--car" as string]: CAR_COLOR[c.color] }}>
                 <g className={a.sceneCarIn} style={{ ["--k" as string]: n + 1 }}>
                   <g transform={`rotate(${at.deg})`}>
-                    <Vehicle car={c} on={on} />
+                    <Vehicle car={c} on={on} blink={state.blink?.[c.id]} />
                   </g>
                   {tag ? (
                     <>
