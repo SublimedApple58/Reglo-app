@@ -1,14 +1,14 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T17:27:33.410Z",
+  "checkedAt": "2026-12-18T17:39:28.058Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 25632,
-    "outputTokens": 5020,
+    "inputTokens": 25647,
+    "outputTokens": 4430,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.192
+    "listCostUsd": 0.1803
   },
   "answers": [
     {
@@ -34,12 +34,12 @@
     {
       "id": 91950,
       "answer": "V",
-      "evidence": "Con meno aderenza la frenata si allunga"
+      "evidence": "ti dicono che lì le gomme fanno meno presa"
     },
     {
       "id": 91951,
       "answer": "V",
-      "evidence": "Quindi vai piano e aumenta la distanza | Niente frenate, accelerate o sterzate brusche"
+      "evidence": "Quindi vai piano e aumenta la distanza da chi ti precede | Niente frenate, accelerate o sterzate brusche"
     },
     {
       "id": 91952,
@@ -54,12 +54,12 @@
     {
       "id": 91954,
       "answer": "F",
-      "evidence": "Con meno aderenza la frenata si allunga"
+      "evidence": "ti dicono che lì le gomme fanno meno presa"
     },
     {
       "id": 91955,
       "answer": "F",
-      "evidence": "la frenata si allunga, non si accorcia"
+      "evidence": "Con meno aderenza la frenata si allunga, non si accorcia"
     },
     {
       "id": 91956,
@@ -99,7 +99,7 @@
     {
       "id": 91963,
       "answer": "F",
-      "evidence": "la frenata si allunga, non si accorcia"
+      "evidence": "Con meno aderenza la frenata si allunga, non si accorcia"
     },
     {
       "id": 91964,
@@ -134,7 +134,7 @@
     {
       "id": 92044,
       "answer": "V",
-      "evidence": "le gomme fanno meno presa"
+      "evidence": "può essere lanciato lontano o far diminuire l'aderenza"
     },
     {
       "id": 92045,
@@ -179,7 +179,7 @@
     {
       "id": 92053,
       "answer": "F",
-      "evidence": "Questi tre segnali di pericolo parlano di quello che hai sotto le ruote"
+      "evidence": "Questi tre segnali di pericolo parlano di quello che hai sotto le ruote | Non vietano niente"
     },
     {
       "id": 92054,
@@ -219,7 +219,7 @@
     {
       "id": 92161,
       "answer": "V",
-      "evidence": "se accosti rischi di finire nella cunetta o nel fosso"
+      "evidence": "del pericolo di cadere in una cunetta profonda o in un fosso se accosti"
     },
     {
       "id": 92162,
@@ -330,8 +330,8 @@
     },
     {
       "index": 2012,
-      "supported": false,
-      "note": "La citazione elenca due pericoli distinti (banchina cedevole o non praticabile, oppure rischio di cadere in una cunetta o in un fosso se si accosta), mentre la regola li presenta come causa ed effetto. / La citazione presenta la banchina cedevole o non praticabile e il rischio di cadere in una cunetta o in un fosso come due casi alternativi, mentre la regola fa del rischio di caduta una conseguenza della banchina."
+      "supported": true,
+      "note": ""
     }
   ]
 }

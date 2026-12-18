@@ -1,0 +1,476 @@
+{
+  "chapterNumber": 14,
+  "title": "Precedenza agli incroci",
+  "generatedBy": "pipeline:claude-opus-5-5/aula-v1",
+  "slides": [
+    {
+      "id": "copertina",
+      "kind": "cover",
+      "title": "Precedenza agli incroci",
+      "text": "Chi passa per primo? Guarda chi arriva da destra.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/615.gif",
+          "name": "Incrocio a T"
+        },
+        {
+          "r2Key": "quiz/images/617.gif",
+          "name": "Incrocio a quattro strade"
+        },
+        {
+          "r2Key": "quiz/images/663.gif",
+          "name": "Incrocio a cinque strade"
+        },
+        {
+          "r2Key": "quiz/images/642.gif",
+          "name": "Incrocio con il tram"
+        }
+      ]
+    },
+    {
+      "id": "la-regola-chi-viene-da-destra",
+      "kind": "concept",
+      "title": "La regola: chi viene da destra",
+      "text": "Le traiettorie si incrociano? Dai la precedenza a chi viene da destra, salvo segnali. Avvicinati con la massima prudenza.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/614.gif",
+          "name": "Incrocio a T, ordine R, A, T"
+        },
+        {
+          "r2Key": "quiz/images/640.gif",
+          "name": "Quattro strade, ordine R, D, B"
+        }
+      ],
+      "claims": [
+        "i3-destra",
+        "i3-prudenza"
+      ]
+    },
+    {
+      "id": "svoltare-a-sinistra",
+      "kind": "concept",
+      "title": "Svoltare a sinistra",
+      "points": [
+        "Prima: nessun pericolo né intralcio",
+        "Accostati al centro della strada",
+        "Svolta vicino al centro dell'incrocio"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/618.gif",
+          "name": "C e H svoltano a sinistra"
+        },
+        {
+          "r2Key": "quiz/images/644.gif",
+          "name": "B svolta a sinistra"
+        }
+      ],
+      "claims": [
+        "i3-manovra",
+        "i3-svolta-sinistra"
+      ]
+    },
+    {
+      "id": "incroci-a-tre-strade",
+      "kind": "family",
+      "title": "Incroci a tre strade",
+      "text": "Svolti a destra? Stai vicino al margine destro. Senti la sirena? Lascia libero il passo e, se serve, fermati.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/606.gif",
+          "name": "Incrocio a T, E svolta a destra"
+        },
+        {
+          "r2Key": "quiz/images/615.gif",
+          "name": "Incrocio a T, ordine R, A, C"
+        },
+        {
+          "r2Key": "quiz/images/616.gif",
+          "name": "Ordine B, T, S"
+        },
+        {
+          "r2Key": "quiz/images/632.gif",
+          "name": "D svolta a destra, ordine D, P, B, N"
+        }
+      ],
+      "scene": "quiz/images/606.gif",
+      "codes": [
+        "14003",
+        "14008",
+        "14028",
+        "14037",
+        "14041"
+      ],
+      "claims": [
+        "i3-svolta-destra",
+        "i3-emergenza",
+        "i3-lascia-passo",
+        "i3-destra"
+      ]
+    },
+    {
+      "id": "incroci-a-quattro-strade",
+      "kind": "family",
+      "title": "Incroci a quattro strade",
+      "text": "Guarda chi arriva da destra e ti taglia la strada. Chi svolta a sinistra svolta vicino al centro dell'incrocio.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/617.gif",
+          "name": "N svolta a sinistra, R e A diritto"
+        },
+        {
+          "r2Key": "quiz/images/638.gif",
+          "name": "B e D svoltano a sinistra"
+        },
+        {
+          "r2Key": "quiz/images/637.gif",
+          "name": "A e C affiancati"
+        },
+        {
+          "r2Key": "quiz/images/643.gif",
+          "name": "H svolta a destra, ordine H, D, B, L"
+        }
+      ],
+      "scene": "quiz/images/617.gif",
+      "codes": [
+        "14004",
+        "14007",
+        "14010",
+        "14011",
+        "14012",
+        "14025",
+        "14040"
+      ],
+      "claims": [
+        "i3-destra",
+        "i3-svolta-sinistra",
+        "i3-svolta-destra"
+      ]
+    },
+    {
+      "id": "incroci-a-cinque-o-piu-strade",
+      "kind": "family",
+      "title": "Cinque o più strade",
+      "text": "Più strade, stessa regola: precedenza a chi viene da destra. Entra solo se puoi liberare l'incrocio in breve tempo.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/659.gif",
+          "name": "Cinque strade, ordine R, A, C"
+        },
+        {
+          "r2Key": "quiz/images/663.gif",
+          "name": "Cinque strade, ordine R, B, D, T"
+        },
+        {
+          "r2Key": "quiz/images/665.gif",
+          "name": "Cinque strade, ordine A, E, V, H, C"
+        },
+        {
+          "r2Key": "quiz/images/669.gif",
+          "name": "Sei strade, C svolta a destra"
+        }
+      ],
+      "scene": "quiz/images/663.gif",
+      "codes": [
+        "14005",
+        "14006",
+        "14013",
+        "14014",
+        "14016",
+        "14017",
+        "14029",
+        "14031",
+        "14038",
+        "14039",
+        "14043"
+      ],
+      "claims": [
+        "i3-destra",
+        "i5-sgombrare",
+        "i3-prudenza"
+      ]
+    },
+    {
+      "id": "incroci-con-il-tram",
+      "kind": "family",
+      "title": "Incroci con il tram",
+      "text": "Dai la precedenza ai veicoli su rotaie, salvo segnali. Fra gli altri, precedenza a chi viene da destra.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/642.gif",
+          "name": "Tram e moto M da destra"
+        },
+        {
+          "r2Key": "quiz/images/639.gif",
+          "name": "Tram e camion C da destra"
+        },
+        {
+          "r2Key": "quiz/images/613.gif",
+          "name": "Tram T e camion A da destra"
+        },
+        {
+          "r2Key": "quiz/images/607.gif",
+          "name": "Incrocio a T, tram e autobus di linea"
+        }
+      ],
+      "scene": "quiz/images/642.gif",
+      "codes": [
+        "14001",
+        "14015",
+        "14021",
+        "14026",
+        "14033",
+        "14035"
+      ],
+      "claims": [
+        "it-rotaie",
+        "i3-destra",
+        "it-svolta-sinistra"
+      ]
+    },
+    {
+      "id": "incroci-con-i-segnali",
+      "kind": "family",
+      "title": "Incroci con i segnali",
+      "text": "Dare precedenza: lascia passare chi arriva nei due sensi. STOP: fermati alla striscia di arresto, poi dai la precedenza.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/040.gif",
+          "name": "Dare precedenza"
+        },
+        {
+          "r2Key": "quiz/images/041.gif",
+          "name": "Fermarsi e dare precedenza"
+        },
+        {
+          "r2Key": "quiz/images/648.gif",
+          "name": "Tram, G, poi P e B col segnale"
+        },
+        {
+          "r2Key": "quiz/images/647.gif",
+          "name": "B e O col segnale"
+        }
+      ],
+      "scene": "quiz/images/648.gif",
+      "codes": [
+        "14018",
+        "14019",
+        "14020",
+        "14022",
+        "14032"
+      ],
+      "claims": [
+        "is-segnale",
+        "is-dare-precedenza",
+        "is-segnaletica-terra",
+        "is-stop"
+      ]
+    },
+    {
+      "id": "incroci-con-lo-spartitraffico",
+      "kind": "family",
+      "title": "Incroci con lo spartitraffico",
+      "text": "Stessa regola: precedenza a chi viene da destra, salvo segnali. Entra solo se puoi liberare l'incrocio.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/646.gif",
+          "name": "Ordine D, C, A, H"
+        },
+        {
+          "r2Key": "quiz/images/651.gif",
+          "name": "Ordine D, E, S, A"
+        },
+        {
+          "r2Key": "quiz/images/620.gif",
+          "name": "Ordine P, B, C"
+        }
+      ],
+      "scene": "quiz/images/651.gif",
+      "codes": [
+        "14009",
+        "14027",
+        "14036"
+      ],
+      "claims": [
+        "i3-destra",
+        "isp-sgombrare",
+        "i3-prudenza"
+      ]
+    },
+    {
+      "id": "autobus-filobus-mezzi-pesanti",
+      "kind": "family",
+      "title": "Autobus, filobus e camion",
+      "text": "Grandi o di linea, stessa regola di tutti: precedenza a chi viene da destra, salvo segnali.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/608.gif",
+          "name": "Incrocio a T, due autobus"
+        },
+        {
+          "r2Key": "quiz/images/631.gif",
+          "name": "Filobus F svolta a sinistra"
+        },
+        {
+          "r2Key": "quiz/images/650.gif",
+          "name": "Camion N e filobus R"
+        },
+        {
+          "r2Key": "quiz/images/604.gif",
+          "name": "Incrocio a Y, veicolo eccezionale"
+        }
+      ],
+      "scene": "quiz/images/631.gif",
+      "codes": [
+        "14002",
+        "14023",
+        "14024",
+        "14030",
+        "14034",
+        "14042"
+      ],
+      "claims": [
+        "i3-destra",
+        "ab-rotaie",
+        "i3-prudenza",
+        "i3-svolta-destra",
+        "it-svolta-sinistra"
+      ]
+    },
+    {
+      "id": "le-3-cose-da-ricordare",
+      "kind": "recap",
+      "title": "Le 3 cose da ricordare",
+      "points": [
+        "Precedenza a chi viene da destra",
+        "Precedenza ai veicoli su rotaie",
+        "Dare precedenza: nei due sensi"
+      ],
+      "claims": [
+        "i3-destra",
+        "it-rotaie",
+        "is-dare-precedenza"
+      ]
+    },
+    {
+      "id": "quiz-in-classe",
+      "kind": "quiz",
+      "title": "Quiz in classe"
+    }
+  ],
+  "claims": [
+    {
+      "id": "i3-prudenza",
+      "text": "Avvicinandosi a un incrocio i conducenti devono usare la massima prudenza per evitare incidenti.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 1",
+      "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
+    },
+    {
+      "id": "i3-destra",
+      "text": "Quando due veicoli stanno per entrare in un incrocio, o le loro traiettorie stanno comunque per incrociarsi, si deve dare la precedenza a chi viene da destra, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 2",
+      "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
+    },
+    {
+      "id": "i3-manovra",
+      "text": "Chi vuole voltare a destra o a sinistra deve prima assicurarsi di poterlo fare senza creare pericolo o intralcio agli altri, tenendo conto della loro posizione, distanza e direzione.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 1 lett. a",
+      "quote": "I conducenti che intendono eseguire una manovra … per voltare a destra o a sinistra … devono: … assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi"
+    },
+    {
+      "id": "i3-svolta-destra",
+      "text": "Per voltare a destra il conducente deve tenersi il più vicino possibile al margine destro della carreggiata.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. a",
+      "quote": "I conducenti devono, altresì: … per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata"
+    },
+    {
+      "id": "i3-svolta-sinistra",
+      "text": "Per voltare a sinistra il conducente deve accostarsi il più possibile all'asse della carreggiata e, in un incrocio, svoltare vicino al centro dell'incrocio e a sinistra di questo, salvo diversa segnalazione.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. b",
+      "quote": "I conducenti devono, altresì: … per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione"
+    },
+    {
+      "id": "i3-emergenza",
+      "text": "La sirena e, se il veicolo ce l'ha, il lampeggiante blu sono consentiti ai conducenti dei veicoli di polizia o antincendio e delle autoambulanze, solo per servizi urgenti.",
+      "source": "cds-art-177",
+      "ref": "art. 177 c. 1",
+      "quote": "L'uso del dispositivo acustico supplementare di allarme e, qualora i veicoli ne siano muniti, anche del dispositivo supplementare di segnalazione visiva a luce lampeggiante blu è consentito ai conducenti degli autoveicoli e motoveicoli adibiti a servizi di polizia o antincendio … a quelli delle autoambulanze … solo per l'espletamento di servizi urgenti di istituto."
+    },
+    {
+      "id": "i3-lascia-passo",
+      "text": "Chi si trova sulla strada di questi veicoli, appena sente la sirena, deve lasciare libero il passo e, se serve, fermarsi.",
+      "source": "cds-art-177",
+      "ref": "art. 177 c. 3",
+      "quote": "Chiunque si trovi sulla strada percorsa dai veicoli di cui al comma 1, o sulle strade adiacenti in prossimità degli sbocchi sulla prima, appena udito il segnale acustico supplemetare di allarme, ha l'obbligo di lasciare libero il passo e, se necessario, di fermarsi."
+    },
+    {
+      "id": "i5-sgombrare",
+      "text": "È vietato entrare in un incrocio se non si può proseguire e liberarlo in breve tempo, lasciando passare chi arriva dalle altre direzioni.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 7",
+      "quote": "È vietato impegnare una intersezione o un attraversamento di linee ... tramviarie quando il conducente non ha la possibilità di proseguire e sgombrare in breve tempo l'area di manovra in modo da consentire il transito dei veicoli provenienti da altre direzioni."
+    },
+    {
+      "id": "it-rotaie",
+      "text": "Negli attraversamenti di linee tranviarie i conducenti devono dare la precedenza ai veicoli che circolano su rotaie, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 3",
+      "quote": "Negli attraversamenti di linee ferroviarie e tramviarie i conducenti hanno l'obbligo di dare la precedenza ai veicoli circolanti su rotaie, salvo diversa segnalazione."
+    },
+    {
+      "id": "it-svolta-sinistra",
+      "text": "Per voltare a sinistra, in un incrocio, il conducente si accosta il più possibile all'asse della carreggiata e svolta vicino al centro dell'incrocio e a sinistra di questo, salvo diversa segnalazione.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. b",
+      "quote": "I conducenti devono, altresì: … per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione"
+    },
+    {
+      "id": "is-segnale",
+      "text": "I conducenti devono dare la precedenza agli altri veicoli negli incroci dove l'ha stabilito l'autorità competente e la prescrizione è resa nota con un apposito segnale.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 4",
+      "quote": "I conducenti devono dare la precedenza agli altri veicoli nelle intersezioni nelle quali sia così stabilito dall'autorità competente ai sensi dell'art. 37 e la prescrizione sia resa nota con apposito segnale."
+    },
+    {
+      "id": "is-dare-precedenza",
+      "text": "Il segnale Dare precedenza sta sul ramo dell'incrocio che non ha la precedenza e indica l'obbligo di dare la precedenza ai veicoli che circolano nei due sensi sulla strada in cui ci si immette o che si attraversa.",
+      "source": "reg-art-106",
+      "ref": "art. 106 c. 1",
+      "quote": "Il segnale DARE PRECEDENZA (fig. II.36) deve essere usato sul ramo della intersezione che non gode del diritto di precedenza, per indicare ai conducenti l'obbligo di dare la precedenza ai veicoli che circolano nei due sensi sulla strada sulla quale essi stanno per immettersi o che vanno ad attraversare."
+    },
+    {
+      "id": "is-segnaletica-terra",
+      "text": "Il segnale Dare precedenza va integrato, dove la pavimentazione lo consente, con la segnaletica orizzontale.",
+      "source": "reg-art-106",
+      "ref": "art. 106 c. 4",
+      "quote": "Il segnale deve essere integrato, laddove la pavimentazione stradale lo consenta, con la segnaletica orizzontale prevista nell'articolo 144"
+    },
+    {
+      "id": "is-stop",
+      "text": "Il segnale Fermarsi e dare precedenza indica l'obbligo di fermarsi alla striscia di arresto e di dare la precedenza prima di entrare nell'incrocio.",
+      "source": "reg-art-107",
+      "ref": "art. 107 c. 1",
+      "quote": "Il segnale FERMARSI E DARE PRECEDENZA (fig. II.37) deve essere installato nelle intersezioni o nei luoghi che non godono del diritto di precedenza, per indicare ai conducenti l'obbligo di fermarsi, in corrispondenza dell'apposita striscia di arresto, e di dare la precedenza prima di inoltrarsi nell'area dell'intersezione"
+    },
+    {
+      "id": "isp-sgombrare",
+      "text": "È vietato entrare in un incrocio se non si può proseguire e liberare in breve tempo l'area di manovra, così da lasciar passare i veicoli che arrivano dalle altre direzioni.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 7",
+      "quote": "È vietato impegnare una intersezione … quando il conducente non ha la possibilità di proseguire e sgombrare in breve tempo l'area di manovra in modo da consentire il transito dei veicoli provenienti da altre direzioni."
+    },
+    {
+      "id": "ab-rotaie",
+      "text": "Negli attraversamenti di linee ferroviarie e tranviarie i conducenti devono dare la precedenza ai veicoli che circolano su rotaie, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 3",
+      "quote": "Negli attraversamenti di linee ferroviarie e tramviarie i conducenti hanno l'obbligo di dare la precedenza ai veicoli circolanti su rotaie, salvo diversa segnalazione."
+    }
+  ]
+}

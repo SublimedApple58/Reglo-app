@@ -188,13 +188,19 @@ Le 5 domande hanno avuto risposta il 18/12/2026: vedi «Decisioni di Tiziano» i
     - 1c lezione in aula `content/aula-lezioni/ch02.json`: 17 slide, 59 affermazioni, tutti i codici 02001–02054 coperti, **passa** (74/74 giudizi). Rapporto `content/aula-lezioni/reports/ch02.json`;
     - 1d anteprime generate dai file (`scripts/aula-lezioni/preview.ts`) in `/tmp/hiro-anteprime/aula-lezioni/pilota/` (13 temi a passi + lezione in aula).
     - 1e lettura di Tiziano (18/12): pilota approvato, 5 punti decisi (decisioni 10–15).
-- **In corso**: fase 2.
-  - 2a campo `explanation` nel blocco `sign` (schema, gate, anteprima) e spiegazioni per i segnali dell'argomento 2, poi gate dei 13 temi;
-  - 2b argomento 11 (Velocità): lezione di studio dei temi + lezione in aula;
-  - 2c argomento 14 (Precedenza agli incroci): idem;
-  - 2d anteprime a 1440 px in `/tmp/hiro-anteprime/aula-lezioni/fase2/`.
-  - fatto in 2a: campo `sign.explanation` (schema `quiz-theory-blocks.ts`, obbligatorio in studio-v2, entra nel testo letto dal verificatore, giudicato contro nome del segnale + claims del tema: `signSupportItems`, indice 2000+blocco), foglio dell'anteprima, test, guida aggiornata (commit 9e31da44).
-- **Prossimo passo**: 5 agenti al lavoro (spiegazioni argomento 2; argomento 11 in 2 gruppi; argomento 14 in 2 gruppi). Poi: gate con verificatore un tema alla volta, correzioni, lezioni in aula ch11 e ch14, anteprime a 1440.
+  - **fase 2** (18/12), tutte sul DB dev (versioni PUBLISHED), rapporti in `content/quiz-theory/reports/` e `content/aula-lezioni/reports/`:
+    - 2a campo `sign.explanation` (schema, gate: obbligatorio in studio-v2, giudicato contro nome + claims con `signSupportItems`, fuori dal conto della lunghezza; foglio dell'anteprima; test; doc) e 45 spiegazioni per i segnali dell'argomento 2: **13/13 temi ripassano il gate** (4 spiegazioni riscritte dopo il verificatore);
+    - 2b argomento 11: **7/7 temi** in studio-v2 passano (tutti al 100% delle domande); frasi delle scene `scena:11-pallone` e `scena:11-precedenza` mantenute alla lettera. Lezione in aula `content/aula-lezioni/ch11.json`: 11 slide, 26 claims, **passa** (35/35);
+    - 2c argomento 14: **7/7 temi** passano (incroci a cinque strade 83/84, gli altri 100%); tenute tutte le figure con scena animata; didascalia della 648 corretta guardando la figura. Lezione in aula `ch14.json`: 12 slide, 16 claims, **passa** (26/26);
+    - 2d anteprime a 1440 in `/tmp/hiro-anteprime/aula-lezioni/fase2/` (27 temi a passi in `studio/`, `aula-ch02/11/14.html`, catture in `shot/`); nell'anteprima delle slide le didascalie delle figure hanno altezza fissa (riquadri allineati).
+- **In corso**: niente: aspetto la lettura di Tiziano della fase 2.
+- **Prossimo passo**: lettura di Tiziano (anteprime in `fase2/`); poi fase 3 (rilascio della lezione di studio dei 3 argomenti: nuova impaginazione a passi in sala quiz e app con il foglio del segnale e la sua spiegazione, «Fonti» dal tema, script di pubblicazione dai file, staging, QA, prod). Su staging non c'è ancora niente da provare.
+- **Da far vedere a Tiziano nella lettura della fase 2**:
+  - fatti senza norma lasciati come condotta (decisione 13), soprattutto negli incroci: il «metodo» per leggere l'incrocio (chi svolta a destra passa per primo, chi svolta a sinistra aspetta chi arriva di fronte, si ferma al centro e conclude per ultimo) sta nella lezione di studio ma non nelle slide, perché nessuna norma lo dice così;
+  - nella lezione delle discese: «la chiave non si toglie perché lo sterzo si bloccherebbe» è conoscenza nostra, non da fonti né da domande;
+  - la lezione in aula dell'11 ha una sola figura del banco (dischi sul retro, 301): le altre slide sono senza figura finché non si fanno scene nuove col builder;
+  - gli incroci superano i 2.500 caratteri per via delle didascalie delle figure (il testo vero è 2.100–2.600): solo avviso;
+  - nella lezione in aula del 14 «STOP» a schermo è il segnale «Fermarsi e dare precedenza».
 - **Metodo che ha funzionato** (per le fasi 5–7): guide di scrittura in `plans/quiz/008-guida-lezione-di-studio.md` e `008-guida-lezione-in-aula.md` (scritte per l'argomento 2: per gli altri si cambiano argomento e scaletta): citazioni con il verbo che regge la regola, claim mai più larga della citazione, frasi senza norma come condotta e non come obbligo.
 - **Decisioni**:
   - lezione di studio riscritta, lezione in aula separata;
@@ -210,4 +216,4 @@ Le 5 domande hanno avuto risposta il 18/12/2026: vedi «Decisioni di Tiziano» i
   - niente API a pagamento, solo `claude -p` in abbonamento;
   - nelle anteprime le scene nuove usano lo stesso linguaggio delle scene di oggi (tavola grigia, auto rossa con alone, passi numerati).
 - **Da scrivere nei doc**: le «Fonti» delle copie delle autoscuole leggono solo i blocchi `rule` (fatto del 7/12, REG-978) → `docs/features/quiz-theory.md`.
-- **File toccati**: piano; `lib/aula/lesson-content.ts`; `lib/autoscuole/quiz-theory-gate.ts`, `quiz-theory-text.ts`; `scripts/aula-lezioni/{gate,preview}.ts` e `preview/`; `scripts/quiz-theory/{gate,pack}.ts`; `content/quiz-theory/drafts/*` e `reports/*` (argomento 2); `content/aula-lezioni/ch02.json` e `reports/`; test `tests/unit/aula/lesson-content.test.ts`, `tests/unit/autoscuole/quiz-theory-{gate,text}.test.ts`; `docs/features/quiz-theory.md`.
+- **File toccati**: piano; `lib/autoscuole/quiz-theory-blocks.ts`; `content/quiz-theory/drafts/*` e `reports/*` (argomenti 2, 11, 14); `content/aula-lezioni/ch11.json`, `ch14.json` e `reports/`; `scripts/aula-lezioni/preview/aula.html`, `sheet.js`; guide 008; `lib/aula/lesson-content.ts`; `lib/autoscuole/quiz-theory-gate.ts`, `quiz-theory-text.ts`; `scripts/aula-lezioni/{gate,preview}.ts` e `preview/`; `scripts/quiz-theory/{gate,pack}.ts`; `content/quiz-theory/drafts/*` e `reports/*` (argomento 2); `content/aula-lezioni/ch02.json` e `reports/`; test `tests/unit/aula/lesson-content.test.ts`, `tests/unit/autoscuole/quiz-theory-{gate,text}.test.ts`; `docs/features/quiz-theory.md`.

@@ -23,3 +23,13 @@ Un solo file: `content/aula-lezioni/ch02.json`, valido per lo schema `aulaLesson
 
 ## Cosa mi riporti
 Elenco delle slide (numero, tipo, titolo, testo o punti a schermo, figure o scena), quante claims, esito del controllo, e qualsiasi scelta su cui hai avuto dubbi.
+
+## Argomenti 11 e 14 (fase 2, 18/12)
+Stesse regole; cambiano file (`content/aula-lezioni/ch11.json`, `ch14.json`), codici (`content/quiz-theory/topics/ch11.json`, `ch14.json`) e scaletta. Le claims si riusano dalle lezioni di studio dei temi già riscritte (`content/quiz-theory/drafts/*.json` con `chapterNumber` 11 o 14, `format: "studio-v2"`). Decisioni del pilota: le slide dicono solo ciò che le fonti dicono alla lettera; i fatti senza norma non vanno a schermo come obblighi.
+
+### Scaletta argomento 11 «Limiti di velocità» (circa 10–12 slide)
+1. `cover`; 2. `concept` «Il limite è un massimo»: la velocità la regoli tu (strada, traffico, veicolo, visibilità); 3. `family` «Quando rallenti o ti fermi» (scena `scena:11-pallone`); 4. `family` «I limiti per strada» (autostrada, extraurbane principali e secondarie, centri abitati; pioggia/neve); 5. `family` «Rimorchi e veicoli pesanti»; 6. `family` «Neopatentati»; 7. `family` «Agli incroci» (scena `scena:11-precedenza`); 8. `family` «Discese e passaggi a livello»; poi `recap` e `quiz`. Una slide in più solo se una famiglia è troppo carica (es. i limiti per strada su due slide).
+
+### Scaletta argomento 14 «Precedenza agli incroci» (circa 12–15 slide)
+1. `cover`; 2. `concept` «La regola: chi viene da destra»; 3. `concept` «Svoltare a sinistra»; poi `family` per tema: incroci a tre strade, a quattro strade, a cinque o più strade, con il tram, con i segnali (stop, dare precedenza), con lo spartitraffico, autobus/filobus/mezzi pesanti; poi `recap` e `quiz`.
+- Qui le figure protagoniste sono gli incroci del banco: `figures` con `quiz/images/NNN.gif` e un `name` breve («Incrocio a T, A svolta a sinistra»). Le scene animate di Aula esistono per queste figure: `scene: "quiz/images/NNN.gif"` con NNN tra 604 606 607 608 610 613 615 616 617 618 620 631 632 633 634 636 637 639 640 642 643 644 646 647 648 650 651 652 655 659 660 661 662 663 664. Una scena per slide `family`, scelta tra le figure usate dalla lezione di studio del tema.

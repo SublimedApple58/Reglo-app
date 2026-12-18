@@ -1,10 +1,10 @@
 {
   "gate": "gate-v2",
   "topicSlug": "fondo-stradale",
-  "checkedAt": "2026-12-18T17:27:33.415Z",
-  "blocksHash": "f49436c0781ee677df06db9e38bf102631a545f386fb59182dcb078cb3767db1",
+  "checkedAt": "2026-12-18T17:39:28.074Z",
+  "blocksHash": "0abbe1ec3238829d893e16c52052c1ca00861381d525a493ca85cbfec19d8f5c",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
-  "passed": false,
+  "passed": true,
   "questions": {
     "ok": 52,
     "total": 52,
@@ -97,15 +97,9 @@
     ]
   },
   "support": {
-    "ok": 11,
+    "ok": 12,
     "total": 12,
-    "notSupported": [
-      {
-        "index": 2012,
-        "sign": "Banchina pericolosa",
-        "note": "La citazione elenca due pericoli distinti (banchina cedevole o non praticabile, oppure rischio di cadere in una cunetta o in un fosso se si accosta), mentre la regola li presenta come causa ed effetto. / La citazione presenta la banchina cedevole o non praticabile e il rischio di cadere in una cunetta o in un fosso come due casi alternativi, mentre la regola fa del rischio di caduta una conseguenza della banchina."
-      }
-    ]
+    "notSupported": []
   },
   "structure": [],
   "warnings": [],
@@ -113,16 +107,14 @@
     "sharedEightWordSequences": 0,
     "examples": []
   },
-  "failures": [
-    "affermazioni non sostenute: 1"
-  ],
+  "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 25632,
-    "outputTokens": 5020,
+    "inputTokens": 25647,
+    "outputTokens": 4430,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.192
+    "listCostUsd": 0.1803
   }
 }

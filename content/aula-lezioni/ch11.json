@@ -1,0 +1,366 @@
+{
+  "chapterNumber": 11,
+  "title": "Limiti di velocità",
+  "generatedBy": "pipeline:claude-opus-5-5/aula-v1",
+  "slides": [
+    {
+      "id": "copertina",
+      "kind": "cover",
+      "title": "Limiti di velocità",
+      "text": "Il cartello dice il massimo. La velocità giusta la scegli tu."
+    },
+    {
+      "id": "il-limite-e-un-massimo",
+      "kind": "concept",
+      "title": "Il limite è un massimo",
+      "text": "La velocità la regoli tu: veicolo, strada, traffico, visibilità. Devi poterti fermare in tempo.",
+      "codes": [
+        "11001",
+        "11002",
+        "11008",
+        "11013",
+        "11014"
+      ],
+      "claims": [
+        "rv-regola",
+        "rv-controllo",
+        "rv-dove",
+        "rv-limiti-e-141",
+        "ls-quattro"
+      ]
+    },
+    {
+      "id": "quando-rallenti-o-ti-fermi",
+      "kind": "family",
+      "title": "Quando rallenti o ti fermi",
+      "text": "Pedoni incerti, animali spaventati, strisce pedonali: rallenta e, se serve, fermati. Ma non così piano da intralciare.",
+      "scene": "scena:11-pallone",
+      "codes": [
+        "11003",
+        "11007",
+        "11019",
+        "11020"
+      ],
+      "claims": [
+        "rf-fermarsi",
+        "rf-intralcio"
+      ]
+    },
+    {
+      "id": "i-limiti-per-strada",
+      "kind": "family",
+      "title": "I limiti per strada",
+      "points": [
+        "Autostrada 130, extraurbana principale 110",
+        "Extraurbana secondaria 90, centro abitato 50",
+        "Pioggia o neve: 110 e 90"
+      ],
+      "codes": [
+        "11004",
+        "11009"
+      ],
+      "claims": [
+        "ls-quattro",
+        "ls-precipitazioni"
+      ]
+    },
+    {
+      "id": "quando-il-limite-cambia",
+      "kind": "family",
+      "title": "Quando il limite cambia",
+      "points": [
+        "Città: fino a 70, coi cartelli",
+        "Certe autostrade: fino a 150, coi cartelli",
+        "Nebbia sotto 100 m, col pannello: 50"
+      ],
+      "codes": [
+        "11004",
+        "11009"
+      ],
+      "claims": [
+        "ls-settanta",
+        "ls-centocinquanta",
+        "rv-nebbia",
+        "rv-limiti-diversi"
+      ]
+    },
+    {
+      "id": "rimorchi-e-veicoli-pesanti",
+      "kind": "family",
+      "title": "Rimorchi e veicoli pesanti",
+      "text": "Rimorchio o caravan: 70 fuori dai centri abitati, 80 in autostrada. Autocarri da 3,5 a 12 t: 80 e 100.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/301.gif",
+          "name": "Dischi con le velocità massime sul retro"
+        }
+      ],
+      "codes": [
+        "11006",
+        "11010",
+        "11011",
+        "11012",
+        "11015"
+      ],
+      "claims": [
+        "rp-autotreno",
+        "rp-treni",
+        "rp-caravan",
+        "rp-oltre-3-5",
+        "rp-dischi"
+      ]
+    },
+    {
+      "id": "neopatentati",
+      "kind": "family",
+      "title": "Neopatentati",
+      "text": "Primi tre anni di patente B: 100 in autostrada, 90 sulle extraurbane principali. Vale dall'esame.",
+      "codes": [
+        "11005"
+      ],
+      "claims": [
+        "np-tre-anni",
+        "np-dall-esame"
+      ]
+    },
+    {
+      "id": "agli-incroci",
+      "kind": "family",
+      "title": "Agli incroci",
+      "text": "Avvicinandoti all'incrocio usa la massima prudenza e regola la velocità.",
+      "scene": "scena:11-precedenza",
+      "codes": [
+        "11016"
+      ],
+      "claims": [
+        "vi-prudenza",
+        "vi-regolare",
+        "vi-precedenza"
+      ]
+    },
+    {
+      "id": "discese-e-passaggi-a-livello",
+      "kind": "family",
+      "title": "Discese e passaggi a livello",
+      "points": [
+        "Forte discesa: regola la velocità",
+        "Barriere chiuse o in movimento: non entrare",
+        "Fermo sui binari: cerca di uscire"
+      ],
+      "codes": [
+        "11017",
+        "11018"
+      ],
+      "claims": [
+        "dp-discese",
+        "dp-prudenza",
+        "dp-barriere",
+        "dp-fuori-dai-binari"
+      ]
+    },
+    {
+      "id": "le-3-cose-da-ricordare",
+      "kind": "recap",
+      "title": "Le 3 cose da ricordare",
+      "points": [
+        "Il limite è un massimo",
+        "Autostrada 130, centro abitato 50",
+        "Neopatentati: 100 e 90"
+      ],
+      "claims": [
+        "rv-limiti-e-141",
+        "ls-quattro",
+        "np-tre-anni"
+      ]
+    },
+    {
+      "id": "quiz-in-classe",
+      "kind": "quiz",
+      "title": "Quiz in classe"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rv-regola",
+      "text": "Il conducente deve regolare la velocità tenendo conto delle caratteristiche, dello stato e del carico del veicolo, delle caratteristiche e delle condizioni della strada e del traffico e di ogni altra circostanza, così da evitare ogni pericolo per le persone e le cose e ogni disordine per la circolazione.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose ed ogni altra causa di disordine per la circolazione."
+    },
+    {
+      "id": "rv-controllo",
+      "text": "Il conducente deve sempre conservare il controllo del veicolo ed essere in grado di fare in sicurezza tutte le manovre, soprattutto fermarsi in tempo entro il suo campo di visibilità e davanti a qualsiasi ostacolo prevedibile.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
+    },
+    {
+      "id": "rv-dove",
+      "text": "In particolare la velocità va regolata nei tratti a visibilità limitata, nelle curve, vicino agli incroci, alle scuole e ad altri luoghi frequentati da bambini indicati dai segnali, nelle forti discese, nei passaggi stretti o ingombrati, di notte, quando si vede poco per il tempo o per altre cause, attraversando gli abitati e nei tratti con edifici ai lati.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "In particolare, il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni e delle scuole o di altri luoghi frequentati da fanciulli indicati dagli appositi segnali, nelle forti discese, nei passaggi stretti o ingombrati, nelle ore notturne, nei casi di insufficiente visibilità per condizioni atmosferiche o per altre cause, nell'attraversamento degli abitati o comunque nei tratti di strada fiancheggiati da edifici."
+    },
+    {
+      "id": "rv-limiti-e-141",
+      "text": "Anche dove sono fissati limiti di velocità restano fermi gli obblighi dell'art. 141 sulla velocità.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 5",
+      "quote": "In tutti i casi nei quali sono fissati limiti di velocità restano fermi gli obblighi stabiliti dall'art. 141."
+    },
+    {
+      "id": "ls-quattro",
+      "text": "La velocità massima non può superare 130 km/h in autostrada, 110 km/h sulle extraurbane principali, 90 km/h sulle extraurbane secondarie e locali e 50 km/h nei centri abitati.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali, i 90 km/h per le strade extraurbane secondarie e per le strade extraurbane locali, ed i 50 km/h per le strade nei centri abitati"
+    },
+    {
+      "id": "rf-fermarsi",
+      "text": "Il conducente deve ridurre la velocità e, se occorre, fermarsi quando è difficile l'incrocio con altri veicoli, vicino agli attraversamenti pedonali, quando i pedoni sul percorso tardano a scansarsi o danno segni di incertezza e quando gli animali sulla strada, al suo avvicinarsi, danno segni di spavento.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 4",
+      "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi quando riesce malagevole l'incrocio con altri veicoli, in prossimità degli attraversamenti pedonali e, in ogni caso, quando i pedoni che si trovino sul percorso tardino a scansarsi o diano segni di incertezza e quando, al suo avvicinarsi, gli animali che si trovino sulla strada diano segni di spavento."
+    },
+    {
+      "id": "rf-intralcio",
+      "text": "Il conducente non deve andare così piano da essere d'intralcio o di pericolo per il normale flusso della circolazione.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 6",
+      "quote": "Il conducente non deve circolare a velocità talmente ridotta da costituire intralcio o pericolo per il normale flusso della circolazione."
+    },
+    {
+      "id": "ls-precipitazioni",
+      "text": "Con precipitazioni atmosferiche di qualsiasi natura la velocità massima non può superare 110 km/h in autostrada e 90 km/h sulle extraurbane principali.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "In caso di precipitazioni atmosferiche di qualsiasi natura, la velocità massima non può superare i 110 km/h per le autostrade ed i 90 km/h per le strade extraurbane principali."
+    },
+    {
+      "id": "ls-settanta",
+      "text": "Sulle strade urbane che per costruzione e funzione lo consentono il limite di 50 km/h si può elevare fino a 70 km/h, installando gli appositi segnali.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "ed i 50 km/h per le strade nei centri abitati, con la possibilità di elevare tale limite fino ad un massimo di 70 km/h per le strade urbane le cui caratteristiche costruttive e funzionali lo consentano, previa installazione degli appositi segnali"
+    },
+    {
+      "id": "ls-centocinquanta",
+      "text": "Sulle autostrade a tre corsie più corsia di emergenza per senso di marcia, con apparecchi per la velocità media, gli enti possono elevare il limite fino a 150 km/h, installando gli appositi segnali.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "Sulle autostrade a tre corsie più corsia di emergenza per ogni senso di marcia, dotate di apparecchiature debitamente omologate per il calcolo della velocità media di percorrenza su tratti determinati, gli enti proprietari o concessionari possono elevare il limite massimo di velocità fino a 150 km/h sulla base delle caratteristiche progettuali ed effettive del tracciato, previa installazione degli appositi segnali"
+    },
+    {
+      "id": "rv-nebbia",
+      "text": "Sui tratti di strada dove d'inverno la nebbia è frequente, in particolare su certi tratti autostradali, con nebbia e visibilità inferiore a 100 m gli enti della strada devono imporre limiti massimi temporanei non superiori a 50 km/h, con il segnale di limite massimo di velocità e il pannello «IN CASO DI NEBBIA».",
+      "source": "mit-dir-335-1993",
+      "ref": "Direttiva Min. LL.PP. prot. 335/1993",
+      "quote": "Sui tronchi stradali che presentino caratteristiche di pericolosita' a causa del frequente verificarsi del fenomeno della nebbia, nella stagione invernale, ed in particolare sui tratti autostradali indicati nell'allegato alla presente direttiva, gli enti proprietari o concessionari della strada devono imporre, in caso di nebbia con visibilita' inferiore a 100 m, limiti massimi temporanei di velocita' non superiori a 50 km/h, rendendoli noti attraverso l'installazione dell'apposito segnale 'LIMITE MASSIMO DI VELOCITA'' corredato di pannello integrativo esplicativo con l'iscrizione 'IN CASO DI NEBBIA'"
+    },
+    {
+      "id": "rv-limiti-diversi",
+      "text": "Entro i limiti massimi, gli enti proprietari della strada possono fissare e segnalare limiti minimi e massimi diversi su determinate strade e tratti.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 2",
+      "quote": "Entro i limiti massimi suddetti, gli enti proprietari della strada possono fissare, provvedendo anche alla relativa segnalazione, limiti di velocità minimi e limiti di velocità massimi, diversi da quelli fissati al comma 1, in determinate strade e tratti di strada"
+    },
+    {
+      "id": "rp-autotreno",
+      "text": "Gli autotreni sono complessi di due veicoli distinti agganciati, uno dei quali è la motrice.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1 lett. h",
+      "quote": "autotreni: complessi di veicoli costituiti da due unità distinte, agganciate, delle quali una motrice"
+    },
+    {
+      "id": "rp-treni",
+      "text": "I treni formati da un autoveicolo e da un rimorchio (lettere h, i e l dell'art. 54) non possono superare 70 km/h fuori dai centri abitati e 80 km/h sulle autostrade.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 3 lett. e",
+      "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate … treni costituiti da un autoveicolo e da un rimorchio di cui alle lettere h), i) e l) dell'art. 54, comma 1: 70 km/h fuori dei centri abitati; 80 km/h sulle autostrade"
+    },
+    {
+      "id": "rp-caravan",
+      "text": "Tra i rimorchi ci sono il caravan e i rimorchi per attrezzature turistiche e sportive, come imbarcazioni e alianti.",
+      "source": "cds-art-56",
+      "ref": "art. 56 c. 2 lett. e, f",
+      "quote": "I rimorchi si distinguono in: … caravan: rimorchi ad un asse o a due assi … rimorchi per trasporto di attrezzature turistiche e sportive … quali imbarcazioni, alianti od altre"
+    },
+    {
+      "id": "rp-oltre-3-5",
+      "text": "Gli autoveicoli per trasporto di cose o altri usi oltre 3,5 t e fino a 12 t a pieno carico non possono superare 80 km/h fuori dai centri abitati e 100 km/h in autostrada.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 3 lett. g",
+      "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate … autoveicoli destinati al trasporto di cose o ad altri usi, di massa complessiva a pieno carico superiore a 3,5 t e fino a 12 t: 80 km/h fuori dei centri abitati; 100 km/h sulle autostrade"
+    },
+    {
+      "id": "rp-dischi",
+      "text": "Sul retro dei veicoli con un limite proprio, come gli autobus oltre 8 t, vanno indicate le velocità massime consentite; tra le eccezioni ci sono i ciclomotori.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 3 lett. a, f e c. 4",
+      "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate: a) ciclomotori: 45 km/h … f) autobus e filobus di massa complessiva a pieno carico superiore a 8 t … Nella parte posteriore dei veicoli di cui al comma 3, ad eccezione di quelli di cui alle lettere a) e b), devono essere indicate le velocità massime consentite."
+    },
+    {
+      "id": "np-tre-anni",
+      "text": "Per i primi tre anni dalla patente di categoria A2, A, B1 e B non si possono superare 100 km/h in autostrada e 90 km/h sulle extraurbane principali.",
+      "source": "cds-art-117",
+      "ref": "art. 117 c. 2",
+      "quote": "Per i primi tre anni dal conseguimento della patente di categoria A2, A, B1 e B non è consentito il superamento della velocità di 100 km/h per le autostrade e di 90 km/h per le strade extraurbane principali."
+    },
+    {
+      "id": "np-dall-esame",
+      "text": "Le limitazioni alla velocità sono automatiche e decorrono dal superamento dell'esame.",
+      "source": "cds-art-117",
+      "ref": "art. 117 c. 4",
+      "quote": "Le limitazioni alla guida e alla velocità sono automatiche e decorrono dalla data di superamento dell'esame"
+    },
+    {
+      "id": "vi-prudenza",
+      "text": "Avvicinandosi a un incrocio i conducenti devono usare la massima prudenza per evitare incidenti.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 1",
+      "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
+    },
+    {
+      "id": "vi-regolare",
+      "text": "Il conducente deve regolare la velocità vicino agli incroci.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "In particolare, il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni"
+    },
+    {
+      "id": "vi-precedenza",
+      "text": "Quando due veicoli stanno per impegnare un incrocio si deve dare la precedenza a chi viene da destra, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 2",
+      "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
+    },
+    {
+      "id": "dp-discese",
+      "text": "Il conducente deve regolare la velocità nelle forti discese.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "In particolare, il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni e delle scuole o di altri luoghi frequentati da fanciulli indicati dagli appositi segnali, nelle forti discese"
+    },
+    {
+      "id": "dp-prudenza",
+      "text": "Avvicinandosi a un passaggio a livello si deve usare la massima prudenza per evitare incidenti e osservare le segnalazioni.",
+      "source": "cds-art-147",
+      "ref": "art. 147 c. 1",
+      "quote": "Gli utenti della strada, approssimandosi ad un passaggio a livello, devono usare la massima prudenza al fine di evitare incidenti e devono osservare le segnalazioni indicate nell'art. 44."
+    },
+    {
+      "id": "dp-barriere",
+      "text": "Non si impegna il passaggio a livello con barriere o semibarriere chiuse o in movimento di chiusura.",
+      "source": "cds-art-147",
+      "ref": "art. 147 c. 3 lett. a",
+      "quote": "Gli utenti della strada non devono impegnare o attraversare un passaggio a livello protetto con barriere o semibarriere quando: a) le barriere o le semibarriere siano chiuse o in movimento di chiusura"
+    },
+    {
+      "id": "dp-fuori-dai-binari",
+      "text": "Se il veicolo si ferma per forza sui binari o resta chiuso tra le barriere, il conducente deve cercare di portarlo fuori dai binari, anche abbattendo le barriere.",
+      "source": "cds-art-147",
+      "ref": "art. 147 c. 4",
+      "quote": "In caso di arresto forzato del veicolo o di intrappolamento tra le barriere, il conducente deve cercare di portarlo fuori dei binari , eventualmente anche abbattendo le barriere"
+    }
+  ]
+}

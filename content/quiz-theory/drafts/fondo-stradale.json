@@ -19,35 +19,138 @@
   ],
   "format": "studio-v2",
   "claims": [
-    { "id": "fs-pericolo", "text": "I segnali di pericolo avvisano che c'è un pericolo, dicono di che tipo è e chiedono di comportarsi con prudenza.", "source": "cds-art-39", "ref": "art. 39 c. 1 lett. A", "quote": "segnali di pericolo: preavvisano l'esistenza di pericoli, ne indicano la natura e impongono ai conducenti di tenere un comportamento prudente" },
-    { "id": "fs-sdrucciolevole", "text": "Il segnale Strada sdrucciolevole annuncia un tratto di carreggiata che in particolari condizioni può essere più scivoloso del normale.", "source": "reg-art-93", "ref": "art. 93 c. 1", "quote": "deve essere usato per presegnalare un tratto della carreggiata che in particolari condizioni può presentare una superficie sdrucciolevole in misura superiore al normale." },
-    { "id": "fs-pannelli", "text": "Le particolari condizioni, soprattutto pioggia o gelo, si indicano con i pannelli integrativi; per pioggia e gelo ci sono pannelli appositi.", "source": "reg-art-93", "ref": "art. 93 c. 2", "quote": "Le particolari condizioni, consistenti prevalentemente in pioggia, gelo o altre cause localizzate, devono essere indicate mediante i pannelli integrativi modello II.6 unitamente a quelli integrativi modello II.2 e modello II.5. Per pioggia e gelo si devono utilizzare i pannelli II.6/h e II.6/i" },
-    { "id": "fs-pietrisco", "text": "Il segnale Materiale instabile sulla strada annuncia ghiaia, pietrisco o altro materiale minuto sull'asfalto, che al passaggio dei veicoli può essere lanciato lontano o far diminuire l'aderenza.", "source": "reg-art-98", "ref": "art. 98 c. 1", "quote": "deve essere usato per presegnalare la presenza sulla pavimentazione stradale di ghiaia, pietrisco, graniglia od altro materiale in piccola pezzatura che, per effetto del passaggio del veicolo, può essere scagliato in aria o proiettato a distanza, o può far diminuire l'aderenza del veicolo sulla strada." },
-    { "id": "fs-cantiere", "text": "Nei cantieri stradali, se ce n'è motivo, si usa anche il segnale Materiale instabile sulla strada.", "source": "reg-art-31", "ref": "art. 31 c. 4 lett. d", "quote": "Se ne ricorrono i motivi e le condizioni, devono essere utilizzati anche i seguenti segnali: a) altri segnali di divieto ritenuti necessari e relativi segnali di fine divieto in funzione delle necessità derivanti dalle condizioni locali del cantiere stradale; b) mezzi di lavoro in azione (fig. II.388); c) strada deformata (fig. II.389); d) materiale instabile sulla strada (fig. II.390);" },
-    { "id": "fs-cantiere-giallo", "text": "Nei cantieri gli altri segnali di pericolo necessari hanno il fondo giallo.", "source": "reg-art-31", "ref": "art. 31 c. 4 lett. f", "quote": "altri segnali di pericolo ritenuti necessari sempre con colore di fondo giallo" },
-    { "id": "fs-banchina", "text": "Il segnale Banchina pericolosa annuncia un tratto con banchina cedevole o non praticabile, o il pericolo di cadere in una cunetta profonda o in un fosso se si accosta.", "source": "reg-art-92", "ref": "art. 92 c. 1", "quote": "deve essere usato per presegnalare un tratto di strada con banchina cedevole o non praticabile, o il pericolo di caduta in una cunetta profonda o in un fosso in caso di accostamento." }
+    {
+      "id": "fs-pericolo",
+      "text": "I segnali di pericolo avvisano che c'è un pericolo, dicono di che tipo è e chiedono di comportarsi con prudenza.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. A",
+      "quote": "segnali di pericolo: preavvisano l'esistenza di pericoli, ne indicano la natura e impongono ai conducenti di tenere un comportamento prudente"
+    },
+    {
+      "id": "fs-sdrucciolevole",
+      "text": "Il segnale Strada sdrucciolevole annuncia un tratto di carreggiata che in particolari condizioni può essere più scivoloso del normale.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 1",
+      "quote": "deve essere usato per presegnalare un tratto della carreggiata che in particolari condizioni può presentare una superficie sdrucciolevole in misura superiore al normale."
+    },
+    {
+      "id": "fs-pannelli",
+      "text": "Le particolari condizioni, soprattutto pioggia o gelo, si indicano con i pannelli integrativi; per pioggia e gelo ci sono pannelli appositi.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 2",
+      "quote": "Le particolari condizioni, consistenti prevalentemente in pioggia, gelo o altre cause localizzate, devono essere indicate mediante i pannelli integrativi modello II.6 unitamente a quelli integrativi modello II.2 e modello II.5. Per pioggia e gelo si devono utilizzare i pannelli II.6/h e II.6/i"
+    },
+    {
+      "id": "fs-pietrisco",
+      "text": "Il segnale Materiale instabile sulla strada annuncia ghiaia, pietrisco o altro materiale minuto sull'asfalto, che al passaggio dei veicoli può essere lanciato lontano o far diminuire l'aderenza.",
+      "source": "reg-art-98",
+      "ref": "art. 98 c. 1",
+      "quote": "deve essere usato per presegnalare la presenza sulla pavimentazione stradale di ghiaia, pietrisco, graniglia od altro materiale in piccola pezzatura che, per effetto del passaggio del veicolo, può essere scagliato in aria o proiettato a distanza, o può far diminuire l'aderenza del veicolo sulla strada."
+    },
+    {
+      "id": "fs-cantiere",
+      "text": "Nei cantieri stradali, se ce n'è motivo, si usa anche il segnale Materiale instabile sulla strada.",
+      "source": "reg-art-31",
+      "ref": "art. 31 c. 4 lett. d",
+      "quote": "Se ne ricorrono i motivi e le condizioni, devono essere utilizzati anche i seguenti segnali: a) altri segnali di divieto ritenuti necessari e relativi segnali di fine divieto in funzione delle necessità derivanti dalle condizioni locali del cantiere stradale; b) mezzi di lavoro in azione (fig. II.388); c) strada deformata (fig. II.389); d) materiale instabile sulla strada (fig. II.390);"
+    },
+    {
+      "id": "fs-cantiere-giallo",
+      "text": "Nei cantieri gli altri segnali di pericolo necessari hanno il fondo giallo.",
+      "source": "reg-art-31",
+      "ref": "art. 31 c. 4 lett. f",
+      "quote": "altri segnali di pericolo ritenuti necessari sempre con colore di fondo giallo"
+    },
+    {
+      "id": "fs-banchina",
+      "text": "Il segnale Banchina pericolosa annuncia un tratto con banchina cedevole o non praticabile, o il pericolo di cadere in una cunetta profonda o in un fosso se si accosta.",
+      "source": "reg-art-92",
+      "ref": "art. 92 c. 1",
+      "quote": "deve essere usato per presegnalare un tratto di strada con banchina cedevole o non praticabile, o il pericolo di caduta in una cunetta profonda o in un fosso in caso di accostamento."
+    }
   ],
   "blocks": [
-    { "type": "text", "text": "Questi tre segnali di pericolo parlano di quello che hai sotto le ruote: un asfalto che può diventare scivoloso, sassolini sparsi, un bordo della strada che cede. Non vietano niente e non ti obbligano a montare le catene: ti dicono che lì le gomme fanno meno presa, e che serve prudenza." },
-    { "type": "heading", "text": "Asfalto scivoloso" },
-    { "type": "sign", "r2Key": "quiz/images/024.gif", "name": "Strada sdrucciolevole" },
-    { "type": "text", "text": "Più avanti la strada, in certe condizioni, può diventare più scivolosa del normale. Quali condizioni lo dice il pannello sotto il segnale: per esempio in caso di pioggia, o dove d'inverno è probabile il ghiaccio. Il problema è il fondo, non la forma della strada: niente curve, strettoie o vento laterale." },
-    { "type": "sign", "r2Key": "quiz/images/918.gif", "name": "Strada sdrucciolevole con pannello: in caso di pioggia" },
-    { "type": "sign", "r2Key": "quiz/images/917.gif", "name": "Strada sdrucciolevole con pannello: probabile ghiaccio" },
-    { "type": "text", "text": "Con meno aderenza la frenata si allunga, non si accorcia. Quindi vai piano e aumenta la distanza da chi ti precede. Niente frenate, accelerate o sterzate brusche, con la pioggia e col ghiaccio. Il segnale non vieta il sorpasso quando piove: a te decidere quando è prudente." },
-    { "type": "heading", "text": "Pietrisco sulla strada" },
-    { "type": "sign", "r2Key": "quiz/images/031.gif", "name": "Materiale instabile sulla strada" },
-    { "type": "text", "text": "Sull'asfalto c'è ghiaia o pietrisco. I sassi fanno slittare e sbandare il veicolo, e le ruote li possono scagliare lontano. Rallenta, soprattutto quando incroci un altro veicolo, stai più lontano da chi ti precede e attento ai pedoni, anche fuori dalla carreggiata." },
-    { "type": "text", "text": "Accelerare non dà più presa: rallenta. Se il segnale ha il fondo giallo è vicino a un cantiere, ma la strada resta percorribile. Non è una frana né caduta di massi." },
-    { "type": "heading", "text": "Bordo che cede" },
-    { "type": "sign", "r2Key": "quiz/images/023.gif", "name": "Banchina pericolosa" },
-    { "type": "text", "text": "La banchina è la striscia ai lati della carreggiata. Nel disegno l'auto ha le ruote di destra su un bordo che cede: la banchina può essere cedevole o impraticabile, e se accosti rischi di finire nella cunetta o nel fosso. Non stare troppo vicino al margine destro." },
-    { "type": "text", "text": "Non annuncia una strada dissestata, pietrisco, un allagamento o un molo, e non ti vieta di proseguire. Non ha bisogno di un limite di velocità sotto." },
-    { "type": "heading", "text": "Ricorda" },
-    { "type": "bullets", "items": [
-      "Con la strada scivolosa la frenata si allunga: la distanza da chi ti precede va aumentata, non ridotta.",
-      "Pietrisco e banchina pericolosa sono due cose diverse: i sassi stanno sull'asfalto, la banchina è il bordo che cede.",
-      "Nessuno di questi segnali obbliga a montare le catene o vieta il transito."
-    ] }
+    {
+      "type": "text",
+      "text": "Questi tre segnali di pericolo parlano di quello che hai sotto le ruote: un asfalto che può diventare scivoloso, sassolini sparsi, un bordo della strada che cede. Non vietano niente e non ti obbligano a montare le catene: ti dicono che lì le gomme fanno meno presa, e che serve prudenza."
+    },
+    {
+      "type": "heading",
+      "text": "Asfalto scivoloso"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/024.gif",
+      "name": "Strada sdrucciolevole",
+      "explanation": "Ti avvisa di un tratto che in certe condizioni, soprattutto con pioggia o gelo, può essere più scivoloso del normale."
+    },
+    {
+      "type": "text",
+      "text": "Più avanti la strada, in certe condizioni, può diventare più scivolosa del normale. Quali condizioni lo dice il pannello sotto il segnale: per esempio in caso di pioggia, o dove d'inverno è probabile il ghiaccio. Il problema è il fondo, non la forma della strada: niente curve, strettoie o vento laterale."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/918.gif",
+      "name": "Strada sdrucciolevole con pannello: in caso di pioggia",
+      "explanation": "Il pannello ti dice quando il tratto può essere più scivoloso del normale: in caso di pioggia."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/917.gif",
+      "name": "Strada sdrucciolevole con pannello: probabile ghiaccio",
+      "explanation": "Il pannello ti dice quando il tratto può essere più scivoloso del normale: quando è probabile il ghiaccio, per il gelo."
+    },
+    {
+      "type": "text",
+      "text": "Con meno aderenza la frenata si allunga, non si accorcia. Quindi vai piano e aumenta la distanza da chi ti precede. Niente frenate, accelerate o sterzate brusche, con la pioggia e col ghiaccio. Il segnale non vieta il sorpasso quando piove: a te decidere quando è prudente."
+    },
+    {
+      "type": "heading",
+      "text": "Pietrisco sulla strada"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/031.gif",
+      "name": "Materiale instabile sulla strada",
+      "explanation": "Ti avvisa di ghiaia o pietrisco sull'asfalto: al passaggio dei veicoli può essere lanciato lontano o far diminuire l'aderenza."
+    },
+    {
+      "type": "text",
+      "text": "Sull'asfalto c'è ghiaia o pietrisco. I sassi fanno slittare e sbandare il veicolo, e le ruote li possono scagliare lontano. Rallenta, soprattutto quando incroci un altro veicolo, stai più lontano da chi ti precede e attento ai pedoni, anche fuori dalla carreggiata."
+    },
+    {
+      "type": "text",
+      "text": "Accelerare non dà più presa: rallenta. Se il segnale ha il fondo giallo è vicino a un cantiere, ma la strada resta percorribile. Non è una frana né caduta di massi."
+    },
+    {
+      "type": "heading",
+      "text": "Bordo che cede"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/023.gif",
+      "name": "Banchina pericolosa",
+      "explanation": "Ti avvisa di una banchina cedevole o non praticabile, oppure del pericolo di cadere in una cunetta profonda o in un fosso se accosti."
+    },
+    {
+      "type": "text",
+      "text": "La banchina è la striscia ai lati della carreggiata. Nel disegno l'auto ha le ruote di destra su un bordo che cede: la banchina può essere cedevole o impraticabile, e se accosti rischi di finire nella cunetta o nel fosso. Non stare troppo vicino al margine destro."
+    },
+    {
+      "type": "text",
+      "text": "Non annuncia una strada dissestata, pietrisco, un allagamento o un molo, e non ti vieta di proseguire. Non ha bisogno di un limite di velocità sotto."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Con la strada scivolosa la frenata si allunga: la distanza da chi ti precede va aumentata, non ridotta.",
+        "Pietrisco e banchina pericolosa sono due cose diverse: i sassi stanno sull'asfalto, la banchina è il bordo che cede.",
+        "Nessuno di questi segnali obbliga a montare le catene o vieta il transito."
+      ]
+    }
   ]
 }

@@ -81,7 +81,8 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/036.gif",
-      "name": "Aeromobili"
+      "name": "Aeromobili",
+      "explanation": "Vicino ad aeroporti e piste ti avvisa che gli aerei a bassa quota possono fare rumori forti e improvvisi o abbagliarti."
     },
     {
       "type": "text",
@@ -94,7 +95,8 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/037.gif",
-      "name": "Forte vento laterale"
+      "name": "Forte vento laterale",
+      "explanation": "Ti avvisa di un tratto con possibili forti raffiche di vento di lato, per esempio su un viadotto esposto o all'uscita da una galleria."
     },
     {
       "type": "text",
@@ -111,7 +113,8 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/038.gif",
-      "name": "Pericolo di incendio"
+      "name": "Pericolo di incendio",
+      "explanation": "Ti avvisa che i boschi attraversati dalla strada, o accanto a essa, rischiano di prendere fuoco. Un pannello indica quanto è estesa la zona a rischio."
     },
     {
       "type": "text",
@@ -128,7 +131,8 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/039.gif",
-      "name": "Altri pericoli"
+      "name": "Altri pericoli",
+      "explanation": "Ti avvisa di un pericolo diverso da quelli che hanno un segnale proprio. Va con un pannello integrativo."
     },
     {
       "type": "text",
