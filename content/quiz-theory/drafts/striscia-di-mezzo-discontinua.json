@@ -1,0 +1,166 @@
+{
+  "topicSlug": "striscia-di-mezzo-discontinua",
+  "chapterNumber": 6,
+  "title": "Striscia discontinua",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 40, 148, 154; Regolamento artt. 138, 139, 140, 154 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 06001, 06024, 06008 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sd-delimitano",
+      "text": "Le strisce longitudinali discontinue delimitano le corsie di marcia o la carreggiata.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 3",
+      "quote": "le discontinue delimitano le corsie di marcia o la carreggiata"
+    },
+    {
+      "id": "sd-servono",
+      "text": "Le strisce longitudinali servono a separare i sensi di marcia o le corsie di marcia.",
+      "source": "reg-art-138",
+      "ref": "art. 138 c. 1",
+      "quote": "Le strisce longitudinali servono per separare i sensi di marcia o le corsie di marcia"
+    },
+    {
+      "id": "sd-oltrepassare",
+      "text": "Le strisce discontinue possono essere oltrepassate, sempre che siano rispettate tutte le altre norme di circolazione.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione"
+    },
+    {
+      "id": "sd-cavallo",
+      "text": "È vietato circolare sopra le strisce longitudinali, salvo che per il cambio di corsia.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 10 lett. b",
+      "quote": "È vietata: a) la sosta sulle carreggiate … b) la circolazione sopra le strisce longitudinali, salvo che per il cambio di corsia"
+    },
+    {
+      "id": "sd-continua-dove",
+      "text": "La striscia di separazione dei sensi di marcia deve essere continua in prossimità delle intersezioni a raso, dei tratti a visibilità ridotta come curve e dossi e dei passaggi a livello.",
+      "source": "reg-art-139",
+      "ref": "art. 139 c. 2",
+      "quote": "La striscia di separazione dei sensi di marcia deve essere continua … in prossimità delle intersezioni a raso … in prossimità di tratti stradali in cui la visibilità è ridotta, come nelle curve e sui dossi … in prossimità dei passaggi ferroviari a livello"
+    },
+    {
+      "id": "sd-altri-casi",
+      "text": "Negli altri casi le strisce di separazione dei sensi di marcia devono essere discontinue.",
+      "source": "reg-art-139",
+      "ref": "art. 139 c. 8",
+      "quote": "In tutti gli altri casi non previsti dal presente articolo le strisce di separazione dei sensi di marcia devono essere discontinue."
+    },
+    {
+      "id": "sd-affiancata",
+      "text": "Quando una striscia continua è affiancata a una discontinua, possono oltrepassarle i conducenti che marciano alla destra di quella discontinua.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 4",
+      "quote": "Una striscia longitudinale continua può affiancarne un'altra discontinua; in tal caso esse indicano ai conducenti, marcianti alla destra di quella discontinua, la possibilità di oltrepassarle."
+    },
+    {
+      "id": "sd-valicare",
+      "text": "È vietato valicare le strisce longitudinali continue, tranne che dalla parte dove è affiancata una discontinua.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "È vietato valicare le strisce longitudinali continue, tranne che dalla parte dove è eventualmente affiancata una discontinua."
+    },
+    {
+      "id": "sd-visibilita",
+      "text": "Una striscia continua e una discontinua affiancate si usano quando uno dei due sensi di marcia ha una visibilità ridotta.",
+      "source": "reg-art-139",
+      "ref": "art. 139 c. 4",
+      "quote": "Due strisce affiancate, di cui una continua ed una discontinua, devono essere impiegate allorché uno dei due sensi di marcia dispone di una distanza di visibilità ridotta"
+    },
+    {
+      "id": "sd-chiodi",
+      "text": "Le serie di chiodi a larga testa o di inserti possono essere usate con significato di striscia continua.",
+      "source": "reg-art-154",
+      "ref": "art. 154 c. 2",
+      "quote": "Le serie di chiodi a larga testa o di inserti possono essere realizzate con qualunque materiale … Possono essere impiegate, con significato di striscia continua"
+    },
+    {
+      "id": "sd-ciclabile",
+      "text": "Le piste ciclabili non protette sono separate dalle corsie di marcia con due strisce continue affiancate, una bianca e una gialla.",
+      "source": "reg-art-140",
+      "ref": "art. 140 c. 7",
+      "quote": "Le piste ciclabili, qualora non protette da elementi in elevazione sulla pavimentazione, sono separate dalle corsie di marcia mediante due strisce continue affiancate, una bianca di 12 cm di larghezza ed una gialla"
+    },
+    {
+      "id": "sd-sorpasso",
+      "text": "Chi sorpassa deve portarsi sulla sinistra del veicolo che lo precede, superarlo rapidamente e riportarsi a destra appena possibile.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 3",
+      "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso, superarlo rapidamente tenendosi da questo ad una adeguata distanza laterale e riportarsi a destra appena possibile"
+    },
+    {
+      "id": "sd-manovra",
+      "text": "Chi vuole invertire il senso di marcia o voltare a sinistra deve assicurarsi di poterlo fare senza creare pericolo o intralcio agli altri utenti.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 1",
+      "quote": "per invertire il senso di marcia, per fare retromarcia, per voltare a destra o a sinistra … devono: a) assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "La striscia bianca tratteggiata al centro divide la carreggiata in due corsie. Sulla strada a doppio senso con una corsia per parte separa chi va da chi viene; sulla strada a senso unico separa due corsie che vanno nello stesso verso. È sempre una sola carreggiata, non due."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/502.gif",
+      "caption": "Striscia bianca discontinua di mezzo: una linea tratteggiata al centro della carreggiata, tra le due strisce di margine."
+    },
+    {
+      "type": "text",
+      "text": "La tratteggiata si può superare, se rispetti tutte le altre regole. Quindi puoi occupare per un momento l'altra corsia per sorpassare, svoltare a sinistra e, sulla strada a doppio senso, fare inversione quando è sicuro. Non ci viaggi sopra a cavallo: la attraversi solo per cambiare corsia."
+    },
+    {
+      "type": "text",
+      "text": "Sulla strada a senso unico invece non fai inversione: finiresti contromano, e la tratteggiata non cambia le cose. E non è la striscia di una pista ciclabile: quella è separata con due linee continue, una bianca e una gialla."
+    },
+    {
+      "type": "heading",
+      "text": "Dove la trovi"
+    },
+    {
+      "type": "text",
+      "text": "La tratteggiata è la linea dei tratti normali, dove si vede bene. Prima di incroci, curve, dossi e passaggi a livello la linea di mezzo diventa continua. I chiodi o gli inserti sulla strada valgono come una striscia continua, non come la tratteggiata."
+    },
+    {
+      "type": "heading",
+      "text": "Tratteggiata dalla tua parte"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/566.gif",
+      "caption": "Auto che va verso destra: al centro, dalla parte dell'auto la linea è tratteggiata, dall'altra è continua."
+    },
+    {
+      "type": "text",
+      "text": "Quando al centro ci sono una continua e una tratteggiata, comanda quella vicina a te. Se dalla tua parte è tratteggiata, puoi sorpassare superando tutte e due le linee; chi viene di fronte, che ha la continua, no. La trovi dove la tua visuale è tornata buona: subito dopo una curva, sulla discesa di un dosso, dopo un passaggio a livello."
+    },
+    {
+      "type": "text",
+      "text": "Non la trovi prima di una curva, sulla salita di un dosso o subito prima di un incrocio: lì la continua è dalla tua parte. E sta sulle strade a doppio senso, non a senso unico."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Tratteggiata: la superi per sorpassare, svoltare o fare inversione, ma non ci viaggi a cavallo.",
+        "Sulla strada a senso unico divide le corsie, ma non ti permette l'inversione.",
+        "Continua più tratteggiata: comanda la linea vicina a te; chi ha la continua non la supera.",
+        "I chiodi sulla strada valgono come striscia continua."
+      ]
+    }
+  ]
+}

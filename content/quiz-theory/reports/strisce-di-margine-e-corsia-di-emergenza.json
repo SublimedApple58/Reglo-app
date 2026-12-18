@@ -1,0 +1,168 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "strisce-di-margine-e-corsia-di-emergenza",
+  "checkedAt": "2026-12-18T21:29:04.928Z",
+  "blocksHash": "cf493baf4550e4ed10234f775c5a5a56c94f3747e47be2305cfa51c48513e72d",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 19,
+    "total": 19,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 14,
+    "total": 14,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-141",
+        "ref": "art. 141 c. 1",
+        "quote": "I margini della carreggiata sono segnalati con strisce di colore bianco.",
+        "textHash": "5fe079c5f2a6bc9f09343127bff1601dcb7e96fe7084cbc10b54e8ff7c1323f5",
+        "found": true,
+        "claim": "mg-bianche"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-141",
+        "ref": "art. 141 c. 2",
+        "quote": "Le strisce di margine sono continue in corrispondenza delle corsie di emergenza e delle banchine",
+        "textHash": "5fe079c5f2a6bc9f09343127bff1601dcb7e96fe7084cbc10b54e8ff7c1323f5",
+        "found": true,
+        "claim": "mg-continue"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-141",
+        "ref": "art. 141 c. 3",
+        "quote": "Le strisce di margine sono discontinue in corrispondenza di una strada con obbligo di dare precedenza, di diramazioni, di corsie di accelerazione e decelerazione, di piazzole o zone di sosta e di passi carrabili",
+        "textHash": "5fe079c5f2a6bc9f09343127bff1601dcb7e96fe7084cbc10b54e8ff7c1323f5",
+        "found": true,
+        "claim": "mg-discontinue"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 8",
+        "quote": "le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "mg-oltrepassare"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 9",
+        "quote": "Le strisce di margine continue possono essere oltrepassate solo dai veicoli in attività di servizio di pubblico interesse e dai veicoli che debbono effettuare una sosta di emergenza.",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "mg-margine-continua"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 38",
+        "quote": "PIAZZOLA DI SOSTA: parte della strada, di lunghezza limitata, adiacente esternamente alla banchina, destinata alla sosta dei veicoli.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "mg-piazzola"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 13",
+        "quote": "CORSIA DI ACCELERAZIONE: corsia specializzata per consentire ed agevolare l'ingresso ai veicoli sulla carreggiata.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "mg-accelerazione"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-143",
+        "ref": "art. 143 c. 1",
+        "quote": "Le strisce di guida sulle intersezioni sono del tipo \"g\", di cui alla tabella dell'articolo 138, comma 3, sono curve, discontinue, di colore bianco e possono essere tracciate nelle aree di intersezione per guidare i veicoli in manovra secondo una corretta traiettoria",
+        "textHash": "afc4177e36809b646fb31c4aafdf82eb25c5b9ad41a5617820b9b8b49484fd93",
+        "found": true,
+        "claim": "mg-guida"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 15",
+        "quote": "CORSIA DI EMERGENZA: corsia, adiacente alla carreggiata, destinata alle soste di emergenza, al transito dei veicoli di soccorso ed, eccezionalmente, al movimento dei pedoni",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "mg-emergenza"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 1 lett. c",
+        "quote": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade di cui all'art. 175, comma 1, è vietato: … c) circolare sulle corsie per la sosta di emergenza se non per arrestarsi o riprendere la marcia",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true,
+        "claim": "mg-non-circolare"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 4",
+        "quote": "In caso di ingorgo è consentito transitare sulla corsia per la sosta di emergenza al solo fine di uscire dall'autostrada a partire dal cartello di preavviso di uscita posto a cinquecento metri dallo svincolo.",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true,
+        "claim": "mg-ingorgo"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 6",
+        "quote": "La sosta d'emergenza non deve eccedere il tempo strettamente necessario per superare l'emergenza stessa e non deve, comunque, protrarsi oltre le tre ore.",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true,
+        "claim": "mg-tre-ore"
+      },
+      {
+        "index": 1012,
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 5",
+        "quote": "fuorché in situazioni d'emergenza dovute a malessere degli occupanti del veicolo o ad inefficienza del veicolo medesimo; in tali casi, il veicolo deve essere portato nel più breve tempo possibile sulla corsia per la sosta di emergenza",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true,
+        "claim": "mg-guasto"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 13,
+    "total": 13,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2532 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 18702,
+    "outputTokens": 2804,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.12
+  }
+}

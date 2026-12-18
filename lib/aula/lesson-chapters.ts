@@ -6,7 +6,7 @@
  * Tornare indietro: togliere l'argomento da qui (o aprire la presentazione con
  * `?versione=testo`, che usa ancora il builder di prima).
  */
-export const AULA_LESSON_CHAPTERS: readonly number[] = [1, 2, 3, 4, 5, 11, 14];
+export const AULA_LESSON_CHAPTERS: readonly number[] = [1, 2, 3, 4, 5, 6, 11, 14];
 
 export const hasAulaLesson = (chapterNumber: number) => AULA_LESSON_CHAPTERS.includes(chapterNumber);
 

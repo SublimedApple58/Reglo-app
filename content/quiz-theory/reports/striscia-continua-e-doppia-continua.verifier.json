@@ -1,0 +1,222 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:25:20.695Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 17499,
+    "outputTokens": 3695,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1304
+  },
+  "answers": [
+    {
+      "id": 93400,
+      "answer": "V",
+      "evidence": "separano i sensi di marcia sulle strade a doppio senso"
+    },
+    {
+      "id": 93401,
+      "answer": "V",
+      "evidence": "Non si superano, quindi niente inversione e niente svolta a sinistra"
+    },
+    {
+      "id": 93402,
+      "answer": "V",
+      "evidence": "il sorpasso è possibile solo restando nella tua metà"
+    },
+    {
+      "id": 93403,
+      "answer": "V",
+      "evidence": "Non si superano, quindi niente inversione e niente svolta a sinistra"
+    },
+    {
+      "id": 93404,
+      "answer": "V",
+      "evidence": "Non si superano, quindi niente inversione e niente svolta a sinistra"
+    },
+    {
+      "id": 93405,
+      "answer": "F",
+      "evidence": "Sta in mezzo alla strada, non ai bordi"
+    },
+    {
+      "id": 93406,
+      "answer": "F",
+      "evidence": "non vuol dire che puoi viaggiare per file parallele"
+    },
+    {
+      "id": 93407,
+      "answer": "F",
+      "evidence": "Non è la linea dove fermarti allo STOP"
+    },
+    {
+      "id": 93408,
+      "answer": "F",
+      "evidence": "ed è bianca, non azzurra"
+    },
+    {
+      "id": 93409,
+      "answer": "F",
+      "evidence": "Non si superano, quindi niente inversione e niente svolta a sinistra"
+    },
+    {
+      "id": 93436,
+      "answer": "V",
+      "evidence": "Se vicino a te c'è la continua, non la superi: hai davanti una curva, la salita di un dosso o un incrocio"
+    },
+    {
+      "id": 93437,
+      "answer": "V",
+      "evidence": "hai davanti una curva, la salita di un dosso o un incrocio"
+    },
+    {
+      "id": 93438,
+      "answer": "V",
+      "evidence": "hai davanti una curva, la salita di un dosso o un incrocio"
+    },
+    {
+      "id": 93439,
+      "answer": "V",
+      "evidence": "Se vicino a te c'è la continua, non la superi"
+    },
+    {
+      "id": 93440,
+      "answer": "F",
+      "evidence": "Su una strada a doppio senso separa chi va da chi viene | e chi viene di fronte invece vede bene"
+    },
+    {
+      "id": 93441,
+      "answer": "F",
+      "evidence": "Una volta superato il pericolo, la tua parte torna tratteggiata."
+    },
+    {
+      "id": 93442,
+      "answer": "F",
+      "evidence": "Una volta superato il pericolo, la tua parte torna tratteggiata."
+    },
+    {
+      "id": 93443,
+      "answer": "F",
+      "evidence": "con la continua non fai inversione"
+    },
+    {
+      "id": 93444,
+      "answer": "F",
+      "evidence": "Il sorpasso si può fare solo restando nella tua corsia, senza toccare la striscia."
+    },
+    {
+      "id": 93585,
+      "answer": "V",
+      "evidence": "divide l'unica carreggiata in due corsie, una per senso"
+    },
+    {
+      "id": 93586,
+      "answer": "V",
+      "evidence": "non la tocchi e non la scavalchi"
+    },
+    {
+      "id": 93587,
+      "answer": "V",
+      "evidence": "Su una strada a doppio senso separa chi va da chi viene"
+    },
+    {
+      "id": 93588,
+      "answer": "V",
+      "evidence": "sulla salita di un dosso"
+    },
+    {
+      "id": 93589,
+      "answer": "V",
+      "evidence": "vicino agli incroci, alle strisce pedonali"
+    },
+    {
+      "id": 93590,
+      "answer": "V",
+      "evidence": "Puoi sorpassare solo se ci stai tutto nella tua corsia senza toccarla"
+    },
+    {
+      "id": 93591,
+      "answer": "F",
+      "evidence": "Non la spezza in due carreggiate."
+    },
+    {
+      "id": 93592,
+      "answer": "F",
+      "evidence": "non ci viaggi sopra a cavallo"
+    },
+    {
+      "id": 93593,
+      "answer": "F",
+      "evidence": "non ci viaggi sopra a cavallo, neanche con le sole ruote di sinistra"
+    },
+    {
+      "id": 93594,
+      "answer": "F",
+      "evidence": "con la continua non fai inversione"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

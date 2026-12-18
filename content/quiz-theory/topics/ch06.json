@@ -1,0 +1,196 @@
+{
+  "chapterNumber": 6,
+  "intro": {
+    "slug": "segnaletica-orizzontale",
+    "title": "Segnaletica orizzontale",
+    "sources": [
+      "cds-art-40",
+      "reg-art-137",
+      "reg-art-138",
+      "reg-art-155"
+    ]
+  },
+  "topics": [
+    {
+      "slug": "striscia-continua-e-doppia-continua",
+      "title": "Striscia continua e doppia continua",
+      "codes": [
+        "06025",
+        "06003",
+        "06007"
+      ],
+      "sources": [
+        "reg-art-139",
+        "reg-art-138",
+        "cds-art-40",
+        "cds-art-148",
+        "cds-art-154",
+        "reg-art-154",
+        "reg-art-153"
+      ]
+    },
+    {
+      "slug": "striscia-di-mezzo-discontinua",
+      "title": "Striscia discontinua",
+      "codes": [
+        "06001",
+        "06024",
+        "06008"
+      ],
+      "sources": [
+        "reg-art-139",
+        "reg-art-140",
+        "reg-art-138",
+        "cds-art-40",
+        "cds-art-148"
+      ]
+    },
+    {
+      "slug": "strisce-di-mezzo-e-sorpasso",
+      "title": "Strisce di mezzo e sorpasso",
+      "codes": [
+        "06002",
+        "06022",
+        "06021",
+        "06018"
+      ],
+      "sources": [
+        "reg-art-139",
+        "reg-art-140",
+        "reg-art-154",
+        "cds-art-40",
+        "cds-art-143",
+        "cds-art-148",
+        "cds-art-154"
+      ]
+    },
+    {
+      "slug": "strisce-di-margine-e-corsia-di-emergenza",
+      "title": "Strisce di margine e corsia di emergenza",
+      "codes": [
+        "06027",
+        "06029"
+      ],
+      "sources": [
+        "reg-art-141",
+        "reg-art-142",
+        "reg-art-143",
+        "cds-art-3",
+        "cds-art-176",
+        "cds-art-40"
+      ]
+    },
+    {
+      "slug": "corsie-di-preselezione-e-frecce",
+      "title": "Corsie di preselezione e frecce",
+      "codes": [
+        "06005",
+        "06013",
+        "06014",
+        "06015"
+      ],
+      "sources": [
+        "reg-art-147",
+        "reg-art-140",
+        "cds-art-40",
+        "cds-art-154",
+        "reg-art-148"
+      ]
+    },
+    {
+      "slug": "strisce-di-guida-e-isole-di-traffico",
+      "title": "Strisce di guida e isole di traffico",
+      "codes": [
+        "06004",
+        "06012",
+        "06006",
+        "06011"
+      ],
+      "sources": [
+        "reg-art-143",
+        "reg-art-150",
+        "cds-art-40",
+        "cds-art-154",
+        "cds-art-145"
+      ]
+    },
+    {
+      "slug": "linee-di-arresto",
+      "title": "Linee di arresto",
+      "codes": [
+        "06020",
+        "06030"
+      ],
+      "sources": [
+        "reg-art-144",
+        "reg-art-148",
+        "cds-art-40",
+        "cds-art-145"
+      ]
+    },
+    {
+      "slug": "strisce-pedonali",
+      "title": "Strisce pedonali",
+      "codes": [
+        "06019",
+        "06023"
+      ],
+      "sources": [
+        "reg-art-145",
+        "reg-art-146",
+        "reg-art-88",
+        "cds-art-40",
+        "cds-art-191"
+      ]
+    },
+    {
+      "slug": "scritte-e-simboli-sulla-strada",
+      "title": "Scritte e simboli sulla strada",
+      "codes": [
+        "06017",
+        "06028"
+      ],
+      "sources": [
+        "reg-art-148",
+        "reg-art-155",
+        "reg-art-87",
+        "cds-art-40",
+        "cds-art-147",
+        "reg-art-179"
+      ]
+    },
+    {
+      "slug": "fermate-bus-stalli-e-rallentatori",
+      "title": "Fermate bus, stalli e rallentatori",
+      "codes": [
+        "06010",
+        "06026"
+      ],
+      "sources": [
+        "reg-art-151",
+        "reg-art-149",
+        "reg-art-148",
+        "reg-art-179",
+        "cds-art-42",
+        "cds-art-188",
+        "cds-art-157",
+        "cds-art-158",
+        "cds-art-40"
+      ]
+    },
+    {
+      "slug": "bordi-gialli-e-neri",
+      "title": "Bordi gialli e neri del marciapiede",
+      "codes": [
+        "06009",
+        "06016"
+      ],
+      "sources": [
+        "reg-art-152",
+        "cds-art-42",
+        "cds-art-158",
+        "cds-art-157"
+      ]
+    }
+  ]
+}

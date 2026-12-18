@@ -21,6 +21,7 @@ import { SCENES_1 } from "@/lib/aula/scene-data-1";
 import { SCENES_3 } from "@/lib/aula/scene-data-3";
 import { SCENES_4 } from "@/lib/aula/scene-data-4";
 import { SCENES_5 } from "@/lib/aula/scene-data-5";
+import { SCENES_6 } from "@/lib/aula/scene-data-6";
 
 export type SceneColor = "red" | "blue" | "yellow" | "green" | "black" | "white";
 export type VehicleKind = "car" | "truck" | "bus" | "tram" | "moto" | "train" | "ball" | "person";
@@ -212,7 +213,7 @@ export function buildScene(spec: SceneSpec): Scene {
   };
 }
 
-const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5];
+const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5, ...SCENES_6];
 /** Chiave della scena: la figura del quiz, o `scena:<id>` per quelle legate a un paragrafo. */
 export const sceneKey = (s: SceneSpec) => (s.anchor ? `scena:${s.id}` : `quiz/images/${s.id}.gif`);
 const BY_KEY: Record<string, SceneSpec> = Object.fromEntries(ALL.map((s) => [sceneKey(s), s]));

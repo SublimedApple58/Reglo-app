@@ -1,0 +1,182 @@
+{
+  "topicSlug": "strisce-di-margine-e-corsia-di-emergenza",
+  "chapterNumber": 6,
+  "title": "Strisce di margine e corsia di emergenza",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 3, 40, 176; Regolamento artt. 141, 143 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 06027, 06029 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "mg-bianche",
+      "text": "I margini della carreggiata sono segnalati con strisce di colore bianco.",
+      "source": "reg-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "I margini della carreggiata sono segnalati con strisce di colore bianco."
+    },
+    {
+      "id": "mg-continue",
+      "text": "Le strisce di margine sono continue in corrispondenza delle corsie di emergenza e delle banchine.",
+      "source": "reg-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Le strisce di margine sono continue in corrispondenza delle corsie di emergenza e delle banchine"
+    },
+    {
+      "id": "mg-discontinue",
+      "text": "Le strisce di margine sono discontinue in corrispondenza di una strada con obbligo di dare precedenza, di diramazioni, di corsie di accelerazione e decelerazione, di piazzole o zone di sosta e di passi carrabili.",
+      "source": "reg-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "Le strisce di margine sono discontinue in corrispondenza di una strada con obbligo di dare precedenza, di diramazioni, di corsie di accelerazione e decelerazione, di piazzole o zone di sosta e di passi carrabili"
+    },
+    {
+      "id": "mg-oltrepassare",
+      "text": "Le strisce discontinue possono essere oltrepassate se si rispettano tutte le altre norme di circolazione.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione"
+    },
+    {
+      "id": "mg-margine-continua",
+      "text": "Le strisce di margine continue possono essere oltrepassate solo dai veicoli in servizio di pubblico interesse e da quelli che devono fare una sosta di emergenza.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 9",
+      "quote": "Le strisce di margine continue possono essere oltrepassate solo dai veicoli in attività di servizio di pubblico interesse e dai veicoli che debbono effettuare una sosta di emergenza."
+    },
+    {
+      "id": "mg-piazzola",
+      "text": "La piazzola di sosta è una parte della strada di lunghezza limitata, esterna alla banchina, destinata alla sosta dei veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 38",
+      "quote": "PIAZZOLA DI SOSTA: parte della strada, di lunghezza limitata, adiacente esternamente alla banchina, destinata alla sosta dei veicoli."
+    },
+    {
+      "id": "mg-accelerazione",
+      "text": "La corsia di accelerazione è una corsia specializzata per consentire e agevolare l'ingresso dei veicoli sulla carreggiata.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 13",
+      "quote": "CORSIA DI ACCELERAZIONE: corsia specializzata per consentire ed agevolare l'ingresso ai veicoli sulla carreggiata."
+    },
+    {
+      "id": "mg-guida",
+      "text": "Le strisce di guida sulle intersezioni sono curve, discontinue e bianche e servono a guidare i veicoli in manovra secondo una corretta traiettoria.",
+      "source": "reg-art-143",
+      "ref": "art. 143 c. 1",
+      "quote": "Le strisce di guida sulle intersezioni sono del tipo \"g\", di cui alla tabella dell'articolo 138, comma 3, sono curve, discontinue, di colore bianco e possono essere tracciate nelle aree di intersezione per guidare i veicoli in manovra secondo una corretta traiettoria"
+    },
+    {
+      "id": "mg-emergenza",
+      "text": "La corsia di emergenza è adiacente alla carreggiata ed è destinata alle soste di emergenza, al transito dei veicoli di soccorso e, eccezionalmente, ai pedoni.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 15",
+      "quote": "CORSIA DI EMERGENZA: corsia, adiacente alla carreggiata, destinata alle soste di emergenza, al transito dei veicoli di soccorso ed, eccezionalmente, al movimento dei pedoni"
+    },
+    {
+      "id": "mg-non-circolare",
+      "text": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade dell'art. 175 è vietato circolare sulle corsie per la sosta di emergenza se non per arrestarsi o riprendere la marcia.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 1 lett. c",
+      "quote": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade di cui all'art. 175, comma 1, è vietato: … c) circolare sulle corsie per la sosta di emergenza se non per arrestarsi o riprendere la marcia"
+    },
+    {
+      "id": "mg-ingorgo",
+      "text": "In caso di ingorgo si può transitare sulla corsia di emergenza solo per uscire dall'autostrada, a partire dal cartello di preavviso di uscita a 500 metri dallo svincolo.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 4",
+      "quote": "In caso di ingorgo è consentito transitare sulla corsia per la sosta di emergenza al solo fine di uscire dall'autostrada a partire dal cartello di preavviso di uscita posto a cinquecento metri dallo svincolo."
+    },
+    {
+      "id": "mg-tre-ore",
+      "text": "La sosta d'emergenza non deve durare più del tempo strettamente necessario e comunque non oltre le tre ore.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 6",
+      "quote": "La sosta d'emergenza non deve eccedere il tempo strettamente necessario per superare l'emergenza stessa e non deve, comunque, protrarsi oltre le tre ore."
+    },
+    {
+      "id": "mg-guasto",
+      "text": "In caso di malessere o di guasto il veicolo va portato al più presto sulla corsia per la sosta di emergenza.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 5",
+      "quote": "fuorché in situazioni d'emergenza dovute a malessere degli occupanti del veicolo o ad inefficienza del veicolo medesimo; in tali casi, il veicolo deve essere portato nel più breve tempo possibile sulla corsia per la sosta di emergenza"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Le strisce di margine sono le linee bianche lungo i bordi della carreggiata. Se sono continue, accanto c'è una corsia di emergenza o una banchina, e non le superi. Se sono tratteggiate, il bordo si apre su uno spazio in cui puoi entrare: le puoi superare, rispettando le altre regole."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/513.gif",
+      "caption": "Striscia bianca laterale tratteggiata che separa la carreggiata da uno slargo a lato della strada: una piazzola di sosta."
+    },
+    {
+      "type": "heading",
+      "text": "Margine tratteggiato"
+    },
+    {
+      "type": "text",
+      "text": "Il margine tratteggiato lo trovi davanti a una piazzola di sosta, a un passo carrabile, a una corsia di accelerazione o di decelerazione, e dove una strada secondaria con il dare precedenza si innesta su quella principale. La piazzola serve per sostare: la linea tratteggiata non vieta la sosta e non vale solo per le emergenze."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/505.gif",
+      "caption": "Striscia bianca laterale tratteggiata davanti a un accesso laterale stretto: un passo carrabile, non una pista ciclabile."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/537.gif",
+      "caption": "Linea tratteggiata tra la carreggiata e la corsia che arriva da una rampa: corsia di accelerazione, non piazzola."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/512.gif",
+      "caption": "Strada principale che curva, con frecce dei due sensi: la linea tratteggiata sul bordo segna dove si innesta la strada secondaria."
+    },
+    {
+      "type": "text",
+      "text": "Nell'incrocio a volte trovi linee bianche tratteggiate e curve: sono strisce di guida. Ti mostrano la traiettoria giusta, non vietano di svoltare."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/506.gif",
+      "caption": "Incrocio con linee bianche tratteggiate che attraversano l'area dell'incrocio: strisce di guida."
+    },
+    {
+      "type": "heading",
+      "text": "Corsia di emergenza"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/553.gif",
+      "caption": "Tre corsie: C e B divise da una linea tratteggiata, A in basso dietro una linea continua. A è la corsia di emergenza."
+    },
+    {
+      "type": "text",
+      "text": "In autostrada la corsia di emergenza sta a destra, dietro una linea continua. Serve per fermarti per un guasto o un malore e per far passare i soccorsi. Non è un parcheggio: la sosta deve durare il tempo necessario e mai più di tre ore. Non ci viaggi, non ci sorpassi, non serve per svoltare o rallentare."
+    },
+    {
+      "type": "text",
+      "text": "Il divieto vale per tutti, anche per le moto. Con il traffico intenso non diventa libera: solo in un ingorgo la puoi percorrere per uscire, dal cartello di preavviso dell'uscita a 500 metri."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Margine continuo: accanto c'è una corsia di emergenza o una banchina. Margine tratteggiato: piazzola, passo carrabile, corsia di accelerazione o strada secondaria.",
+        "Le strisce di guida nell'incrocio ti accompagnano nella svolta, non la vietano.",
+        "Corsia di emergenza: solo per guasto o malessere, al massimo tre ore. Non per sorpassare.",
+        "Con il traffico intenso la corsia di emergenza non si usa, salvo per uscire in caso di ingorgo."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:27:48.165Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 18107,
+    "outputTokens": 3076,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1215
+  },
+  "answers": [
+    {
+      "id": 93417,
+      "answer": "V",
+      "evidence": "Dentro ogni corsia trovi frecce bianche dipinte sull'asfalto | Tre corsie prima di un incrocio a T, con frecce bianche dentro le corsie"
+    },
+    {
+      "id": 93418,
+      "answer": "V",
+      "evidence": "ti dicono dove puoi andare partendo da lì"
+    },
+    {
+      "id": 93419,
+      "answer": "V",
+      "evidence": "Finché le strisce tra le corsie sono tratteggiate puoi ancora cambiare corsia"
+    },
+    {
+      "id": 93420,
+      "answer": "V",
+      "evidence": "Da lì non le superi più: resti nella tua corsia e vai nella direzione indicata dalla sua freccia."
+    },
+    {
+      "id": 93421,
+      "answer": "V",
+      "evidence": "a sinistra, diritto e diritto-destra combinata | oppure due direzioni insieme, come diritto e destra"
+    },
+    {
+      "id": 93422,
+      "answer": "V",
+      "evidence": "Accanto possono esserci scritte sull'asfalto con il nome della località che raggiungi da quella corsia."
+    },
+    {
+      "id": 93423,
+      "answer": "V",
+      "evidence": "Le frecce bianche nella corsia indicano le direzioni consentite da quella corsia."
+    },
+    {
+      "id": 93424,
+      "answer": "F",
+      "evidence": "Qui la freccia sull'asfalto ti prepara, ma non ti obbliga ancora."
+    },
+    {
+      "id": 93425,
+      "answer": "F",
+      "evidence": "Indicano solo le direzioni consentite, non una corsia di emergenza"
+    },
+    {
+      "id": 93426,
+      "answer": "F",
+      "evidence": "Da lì non le superi più: resti nella tua corsia"
+    },
+    {
+      "id": 93427,
+      "answer": "F",
+      "evidence": "Le frecce sono bianche, non gialle, azzurre o blu."
+    },
+    {
+      "id": 93428,
+      "answer": "F",
+      "evidence": "Le frecce sono bianche, non gialle, azzurre o blu."
+    },
+    {
+      "id": 93429,
+      "answer": "F",
+      "evidence": "Le frecce sono bianche, non gialle, azzurre o blu."
+    },
+    {
+      "id": 93485,
+      "answer": "V",
+      "evidence": "Qui tutte e tre le corsie ti fanno andare diritto."
+    },
+    {
+      "id": 93486,
+      "answer": "V",
+      "evidence": "Sinistra: diritto o sinistra."
+    },
+    {
+      "id": 93487,
+      "answer": "V",
+      "evidence": "Mezzo: solo diritto."
+    },
+    {
+      "id": 93488,
+      "answer": "V",
+      "evidence": "Destra: diritto o destra."
+    },
+    {
+      "id": 93489,
+      "answer": "V",
+      "evidence": "Finché le strisce tra le corsie sono tratteggiate puoi ancora cambiare corsia"
+    },
+    {
+      "id": 93490,
+      "answer": "V",
+      "evidence": "L'auto blu può svoltare a sinistra restando nella sua corsia"
+    },
+    {
+      "id": 93491,
+      "answer": "F",
+      "evidence": "Sinistra: diritto o sinistra."
+    },
+    {
+      "id": 93492,
+      "answer": "F",
+      "evidence": "la corsia di destra non è riservata ai veicoli lenti, serve a chi va diritto o a destra"
+    },
+    {
+      "id": 93493,
+      "answer": "F",
+      "evidence": "Destra: diritto o destra."
+    },
+    {
+      "id": 93494,
+      "answer": "F",
+      "evidence": "Da lì non le superi più: resti nella tua corsia"
+    },
+    {
+      "id": 93495,
+      "answer": "V",
+      "evidence": "Qui nessuno va diritto"
+    },
+    {
+      "id": 93496,
+      "answer": "V",
+      "evidence": "da A giri solo a sinistra"
+    },
+    {
+      "id": 93497,
+      "answer": "V",
+      "evidence": "Finché le strisce tra le corsie sono tratteggiate puoi ancora cambiare corsia"
+    },
+    {
+      "id": 93498,
+      "answer": "F",
+      "evidence": "Le corsie vanno tutte nel tuo stesso senso di marcia."
+    },
+    {
+      "id": 93499,
+      "answer": "F",
+      "evidence": "Qui nessuno va diritto"
+    },
+    {
+      "id": 93500,
+      "answer": "F",
+      "evidence": "da B giri a sinistra o a destra | Nessuna freccia diritta."
+    },
+    {
+      "id": 93501,
+      "answer": "V",
+      "evidence": "A: solo sinistra."
+    },
+    {
+      "id": 93502,
+      "answer": "V",
+      "evidence": "B: diritto e sinistra."
+    },
+    {
+      "id": 93503,
+      "answer": "V",
+      "evidence": "a destra giri solo da C"
+    },
+    {
+      "id": 93504,
+      "answer": "V",
+      "evidence": "Finché le strisce tra le corsie sono tratteggiate puoi ancora cambiare corsia"
+    },
+    {
+      "id": 93505,
+      "answer": "F",
+      "evidence": "diritto vai da B e da C"
+    },
+    {
+      "id": 93506,
+      "answer": "F",
+      "evidence": "Qui a sinistra giri da A e da B"
+    },
+    {
+      "id": 93507,
+      "answer": "F",
+      "evidence": "B: diritto e sinistra."
+    },
+    {
+      "id": 93508,
+      "answer": "F",
+      "evidence": "a destra giri solo da C, che però ti lascia anche andare diritto"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

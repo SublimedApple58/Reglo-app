@@ -1,0 +1,157 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "striscia-continua-e-doppia-continua",
+  "checkedAt": "2026-12-18T21:25:20.698Z",
+  "blocksHash": "d2e71de830bb34a773ae249a5ec1863b2689ab080f34d99c4d020908cc79a804",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 29,
+    "total": 29,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 13,
+    "total": 13,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-139",
+        "ref": "art. 139 c. 1",
+        "quote": "La separazione dei sensi di marcia si realizza mediante una o due strisce longitudinali affiancate di colore bianco e di uguale larghezza",
+        "textHash": "641e33d97bb3a371696778b301bdbcf72bbdc2e1954628efa05c0b7f3a7029ed",
+        "found": true,
+        "claim": "sc-bianche"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-138",
+        "ref": "art. 138 c. 1",
+        "quote": "Le strisce longitudinali servono per separare i sensi di marcia o le corsie di marcia",
+        "textHash": "b4512b76b80d45f0b97450a6fc53b6502dec067f158349a4c1ef3cd0c7d7f7b4",
+        "found": true,
+        "claim": "sc-servono"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 3",
+        "quote": "Le continue, ad eccezione di quelle che delimitano le corsie di emergenza, indicano il limite invalicabile di una corsia di marcia o della carreggiata",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "sc-invalicabile"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 8",
+        "quote": "Le strisce longitudinali continue non devono essere oltrepassate",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "sc-non-oltrepassare"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-139",
+        "ref": "art. 139 c. 2",
+        "quote": "La striscia di separazione dei sensi di marcia deve essere continua … in prossimità delle intersezioni a raso … in prossimità degli attraversamenti pedonali e di quelli ciclabili … in prossimità di tratti stradali in cui la visibilità è ridotta, come nelle curve e sui dossi … in prossimità dei passaggi ferroviari a livello … in prossimità delle strettoie",
+        "textHash": "641e33d97bb3a371696778b301bdbcf72bbdc2e1954628efa05c0b7f3a7029ed",
+        "found": true,
+        "claim": "sc-dove"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-139",
+        "ref": "art. 139 c. 6 lett. a",
+        "quote": "Due strisce affiancate continue devono essere tracciate per separare i sensi di marcia nei seguenti casi: a) nelle strade a carreggiata unica a due o più corsie per senso di marcia",
+        "textHash": "641e33d97bb3a371696778b301bdbcf72bbdc2e1954628efa05c0b7f3a7029ed",
+        "found": true,
+        "claim": "sc-doppia"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 4",
+        "quote": "Una striscia longitudinale continua può affiancarne un'altra discontinua; in tal caso esse indicano ai conducenti, marcianti alla destra di quella discontinua, la possibilità di oltrepassarle.",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "sc-affiancata"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 8",
+        "quote": "È vietato valicare le strisce longitudinali continue, tranne che dalla parte dove è eventualmente affiancata una discontinua.",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "sc-valicare"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-139",
+        "ref": "art. 139 c. 4",
+        "quote": "Due strisce affiancate, di cui una continua ed una discontinua, devono essere impiegate allorché uno dei due sensi di marcia dispone di una distanza di visibilità ridotta",
+        "textHash": "641e33d97bb3a371696778b301bdbcf72bbdc2e1954628efa05c0b7f3a7029ed",
+        "found": true,
+        "claim": "sc-visibilita"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 10 lett. b",
+        "quote": "È vietata: a) la sosta sulle carreggiate … b) la circolazione sopra le strisce longitudinali, salvo che per il cambio di corsia",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "sc-cavallo"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 6",
+        "quote": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle intersezioni, delle curve e dei dossi.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "sc-inversione"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 5",
+        "quote": "Una striscia trasversale continua indica il limite prima del quale il conducente ha l'obbligo di arrestare il veicolo per rispettare le prescrizioni semaforiche o il segnale di \"fermarsi e dare precedenza\"",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "sc-arresto"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 12,
+    "total": 12,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 17499,
+    "outputTokens": 3695,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1304
+  }
+}

@@ -389,21 +389,25 @@ const PLAN_TONE: Record<PlanShape["tone"], string> = {
   rails: a.sceneRail,
   stop: a.sceneStop,
 };
+const MARKING = new Set<PlanShape["tone"]>(["line", "dash", "zebra", "stop"]);
 function Plan({ board, shown }: { board: Extract<Board, { kind: "plan" }>; shown: number }) {
   const visible = (z: PlanZone) => shown >= z.step && (z.until === undefined || shown < z.until);
   return (
     <>
-      {board.shapes.map((sh, i) => (
-        <path
-          key={i}
-          d={sh.d}
-          className={PLAN_TONE[sh.tone]}
-          style={sh.w ? { strokeWidth: sh.w } : undefined}
-        />
-      ))}
+      {board.shapes.map((sh, i) =>
+        MARKING.has(sh.tone) ? null : (
+          <path key={i} d={sh.d} className={PLAN_TONE[sh.tone]} style={sh.w ? { strokeWidth: sh.w } : undefined} />
+        ),
+      )}
       {board.zones.map((z, i) => (
         <path key={`z${i}`} d={z.d} className={cx(a.scenePlanZone, visible(z) && a.scenePlanZoneOn, z.step === shown && a.scenePlanZoneNow)} />
       ))}
+      {/* La segnaletica a terra resta sopra la zona accesa: la striscia continua si vede anche sul lime. */}
+      {board.shapes.map((sh, i) =>
+        MARKING.has(sh.tone) ? (
+          <path key={`m${i}`} d={sh.d} className={PLAN_TONE[sh.tone]} style={sh.w ? { strokeWidth: sh.w } : undefined} />
+        ) : null,
+      )}
       {board.zones.map((z, i) => {
         const w = Math.max(120, z.label.length * 17 + 44);
         return (

@@ -1,0 +1,112 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "strisce-pedonali",
+  "checkedAt": "2026-12-18T21:29:04.543Z",
+  "blocksHash": "be0b37920fe3157da43a781bba64b3a9a6c49abb4ed65e1e0d1d681c6f75846a",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 18,
+    "total": 18,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-145",
+        "ref": "art. 145 c. 1",
+        "quote": "Gli attraversamenti pedonali sono evidenziati sulla carreggiata mediante zebrature con strisce bianche parallele alla direzione di marcia dei veicoli",
+        "textHash": "2163e1f4a924ab273c12373c0ee0da62b4517b771ee73d43bb6f8b097bbbd5d5",
+        "found": true,
+        "claim": "sp-zebrature"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-146",
+        "ref": "art. 146 c. 2",
+        "quote": "Gli attraversamenti ciclabili sono evidenziati sulla carreggiata mediante due strisce bianche discontinue",
+        "textHash": "d78975bf6647faea519961dedfc0a7c80489729ae29b710a0b8f8bf087dd10a2",
+        "found": true,
+        "claim": "sp-ciclabili"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 11",
+        "quote": "In corrispondenza degli attraversamenti pedonali i conducenti dei veicoli devono dare la precedenza ai pedoni che si accingono ad attraversare la strada o che hanno iniziato l'attraversamento",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "sp-precedenza"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-191",
+        "ref": "art. 191 c. 1",
+        "quote": "Quando il traffico non è regolato da agenti o da semafori, i conducenti devono dare la precedenza, rallentando gradualmente e fermandosi, ai pedoni che transitano sugli attraversamenti pedonali o si trovano nelle loro immediate prossimità.",
+        "textHash": "83dfeee8112d7d3f3727e436c12316a1a02b9428a50540f5ce8712e7fcd889df",
+        "found": true,
+        "claim": "sp-fermarsi"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 11",
+        "quote": "Gli attraversamenti pedonali devono essere sempre accessibili anche alle persone non deambulanti su sedie a ruote",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "sp-accessibili"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-88",
+        "ref": "art. 88 c. 2",
+        "quote": "Il segnale ATTRAVERSAMENTO PEDONALE (fig. II.13) deve essere usato per presegnalare un passaggio di pedoni, contraddistinto dagli appositi segni sulla carreggiata, nelle strade extraurbane ed in quelle urbane con limite di velocità superiore a quello stabilito dall'articolo 142, comma 1, del codice.",
+        "textHash": "127bf5766a3ad17dfac95a7a9d44d12d7c4d867db7a82edbc6d7bf040476fddc",
+        "found": true,
+        "claim": "sp-segnale"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-145",
+        "ref": "art. 145 c. 4",
+        "quote": "Sulle strade ove è consentita la sosta, per migliorare la visibilità, da parte dei conducenti, nei confronti dei pedoni che si accingono ad impegnare la carreggiata, gli attraversamenti pedonali possono essere preceduti, nel verso di marcia dei veicoli, da una striscia gialla a zig zag … Su tale striscia è vietata la sosta",
+        "textHash": "2163e1f4a924ab273c12373c0ee0da62b4517b771ee73d43bb6f8b097bbbd5d5",
+        "found": true,
+        "claim": "sp-zigzag"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 7,
+    "total": 7,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 14353,
+    "outputTokens": 1769,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0782
+  }
+}

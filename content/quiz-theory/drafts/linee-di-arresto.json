@@ -1,0 +1,121 @@
+{
+  "topicSlug": "linee-di-arresto",
+  "chapterNumber": 6,
+  "title": "Linee di arresto",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 144, 148; CdS artt. 40, 145 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 06020, 06030 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "la-continua-dove",
+      "text": "Le linee di arresto sono strisce trasversali bianche, continue o discontinue; quelle continue si usano agli incroci con semaforo, agli attraversamenti pedonali con semaforo e con il segnale FERMARSI E DARE PRECEDENZA.",
+      "source": "reg-art-144",
+      "ref": "art. 144 c. 1",
+      "quote": "Le strisce trasversali, o linee di arresto, sono continue o dis- continue e di colore bianco; quelle continue hanno larghezza minima di 50 cm e vanno usate in corrispondenza delle intersezioni semaforizzate, degli attraversamenti pedonali semaforizzati ed in presenza del segnale FERMARSI E DARE PRECEDENZA"
+    },
+    {
+      "id": "la-dare-precedenza",
+      "text": "Con il segnale DARE PRECEDENZA si usa la linea di arresto discontinua, fatta di una serie di triangoli bianchi.",
+      "source": "reg-art-144",
+      "ref": "art. 144 c. 1, 4",
+      "quote": "quelle discontinue vanno usate in presenza del segnale DARE PRECEDENZA … La linea di arresto, in presenza del segnale DARE PRECEDENZA, è costituita da una serie di triangoli bianchi"
+    },
+    {
+      "id": "la-obbligo",
+      "text": "La striscia trasversale continua indica il limite prima del quale il conducente deve fermarsi per rispettare il semaforo o il segnale fermarsi e dare precedenza.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 5",
+      "quote": "Una striscia trasversale continua indica il limite prima del quale il conducente ha l'obbligo di arrestare il veicolo per rispettare le prescrizioni semaforiche o il segnale di \"fermarsi e dare precedenza\""
+    },
+    {
+      "id": "la-vigile",
+      "text": "La striscia trasversale continua indica il limite prima del quale fermarsi anche per rispettare un segnale manuale degli agenti di polizia stradale.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 5",
+      "quote": "Una striscia trasversale continua indica il limite prima del quale il conducente ha l'obbligo di arrestare il veicolo … ovvero un segnale manuale del personale che espleta servizio di polizia stradale"
+    },
+    {
+      "id": "la-stop",
+      "text": "Con il segnale verticale FERMARSI E DARE PRECEDENZA, la linea di arresto è completata dalla scritta STOP sulla pavimentazione.",
+      "source": "reg-art-148",
+      "ref": "art. 148 c. 8",
+      "quote": "In presenza del segnale verticale FERMARSI E DARE PRECEDENZA, la linea di arresto deve essere integrata con l'iscrizione STOP sulla pavimentazione"
+    },
+    {
+      "id": "la-quando",
+      "text": "Ci si ferma alla striscia di arresto, prima di entrare nell'incrocio, quando l'obbligo è stabilito dall'autorità e reso noto con un apposito segnale.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 5",
+      "quote": "I conducenti sono tenuti a fermarsi in corrispondenza della striscia di arresto, prima di immettersi nella intersezione, quando sia così stabilito dall'autorità competente ai sensi dell'art. 37 e la prescrizione sia resa nota con apposito segnale."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "La linea di arresto è una striscia bianca dipinta di traverso sulla tua corsia, prima di un incrocio. Ti dice dove fermarti quando devi fermarti: le ruote restano prima della linea, così non invadi l'incrocio e vedi bene chi arriva."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/563.gif",
+      "caption": "Strada che arriva a un incrocio a T: striscia bianca trasversale continua (linea di arresto) sulla corsia che entra nell'incrocio."
+    },
+    {
+      "type": "heading",
+      "text": "Quando ti fermi"
+    },
+    {
+      "type": "text",
+      "text": "La linea continua la trovi agli incroci con il semaforo, agli attraversamenti pedonali con il semaforo e dove c'è il segnale STOP. Ti fermi prima della linea se il semaforo è rosso, se c'è lo STOP o se il vigile ti fa segno di fermarti."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/568.gif",
+      "caption": "Auto che arriva a un incrocio: strisce di corsia prima tratteggiate e poi continue, e in fondo la linea di arresto trasversale continua."
+    },
+    {
+      "type": "text",
+      "text": "Non è un muro: con il verde, e senza STOP né ordini del vigile, la superi e attraversi l'incrocio. Non ti fermi ogni volta che ti avvicini a un incrocio, solo quando un semaforo, un segnale o un agente te lo chiede."
+    },
+    {
+      "type": "text",
+      "text": "La linea da sola non ti dice a chi dare la precedenza: te lo dicono il semaforo, il segnale o il vigile. Non indica un attraversamento pedonale o ciclabile, non è l'inizio di un divieto di sosta e non è il segno dell'uscita da una proprietà privata."
+    },
+    {
+      "type": "heading",
+      "text": "Con lo STOP"
+    },
+    {
+      "type": "text",
+      "text": "Dove c'è il segnale STOP la linea continua è accompagnata dalla scritta STOP dipinta sull'asfalto. Lì ti fermi sempre alla linea, anche se non arriva nessuno, e poi riparti quando la strada è libera."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/515.gif",
+      "caption": "Linea di arresto continua con la scritta STOP dipinta sulla corsia, prima di un incrocio a T."
+    },
+    {
+      "type": "text",
+      "text": "Con il segnale DARE PRECEDENZA, invece, la linea è discontinua, fatta di triangoli bianchi: ti fermi solo se serve. Per questo la linea continua non va con il dare precedenza."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Linea continua: semaforo, STOP, vigile. Ti fermi prima della linea quando il rosso, lo STOP o il vigile lo chiedono.",
+        "Con il verde la superi: non ti fermi a ogni incrocio.",
+        "Dare precedenza = linea di triangoli, non linea continua."
+      ]
+    }
+  ]
+}

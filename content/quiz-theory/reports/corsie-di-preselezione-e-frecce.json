@@ -1,0 +1,114 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "corsie-di-preselezione-e-frecce",
+  "checkedAt": "2026-12-18T21:27:48.167Z",
+  "blocksHash": "ce209434a140fbb2eedd856ff73a52e1a9dbabdc59aa95ebca7b21529ab6b125",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 37,
+    "total": 37,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-147",
+        "ref": "art. 147 c. 1",
+        "quote": "Sulle strade aventi un numero sufficiente di corsie per consentire la preselezione e l'attestamento dei veicoli in prossimità di una intersezione, le corsie da riservare a determinate manovre, devono essere contrassegnate a mezzo di frecce direzionali di colore bianco.",
+        "textHash": "d2267dad3df820a903c76b41366a5066307f725389a635bc2966d4cc98b0e43e",
+        "found": true,
+        "claim": "cp-frecce-bianche"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-147",
+        "ref": "art. 147 c. 2",
+        "quote": "freccia destra per le corsie specializzate per la svolta a destra … freccia a destra abbinata a freccia diritta per le corsie specializzate per la svolta a destra e l'attraversamento diretto dell'intersezione; e) freccia a sinistra abbinata a freccia diritta per le corsie specializzate per la svolta a sinistra e l'attraversamento diretto dell'intersezione",
+        "textHash": "d2267dad3df820a903c76b41366a5066307f725389a635bc2966d4cc98b0e43e",
+        "found": true,
+        "claim": "cp-tipi"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-147",
+        "ref": "art. 147 c. 4",
+        "quote": "Le frecce direzionali possono essere tracciate anche per segnalare le direzioni consentite o quelle vietate",
+        "textHash": "d2267dad3df820a903c76b41366a5066307f725389a635bc2966d4cc98b0e43e",
+        "found": true,
+        "claim": "cp-consentite"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-140",
+        "ref": "art. 140 c. 4",
+        "quote": "Nelle zone di attestamento, in prossimità delle intersezioni, le strisce di separazione delle corsie di marcia devono essere con- tinue, nel tratto immediatamente precedente la striscia di arresto, per una lunghezza minima di 30 m.",
+        "textHash": "21d8d4b4da51b3b4aa19786c7fae6fbbef6987d3ffecc5d15f25b4e95626f06a",
+        "found": true,
+        "claim": "cp-continue-prima-arresto"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 8",
+        "quote": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione.",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "cp-oltrepassare"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 1",
+        "quote": "I conducenti che intendono eseguire una manovra per immettersi nel flusso della circolazione, per cambiare direzione o corsia … assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada … segnalare con sufficiente anticipo la loro intenzione",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "cp-cambio-corsia"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-148",
+        "ref": "art. 148 c. 1, 2",
+        "quote": "Iscrizioni e simboli possono essere tracciati sulla pavimentazione esclusivamente allo scopo di guidare o regolare il traffico … Le iscrizioni devono riferirsi esclusivamente a nomi di località e di strade, o a parole facilmente comprensibili anche all'utenza straniera",
+        "textHash": "f67c827c258495eae6029727a607608a6679108a4bd49885b199fbc461525d45",
+        "found": true,
+        "claim": "cp-scritte"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 7,
+    "total": 7,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2508 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 18107,
+    "outputTokens": 3076,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1215
+  }
+}

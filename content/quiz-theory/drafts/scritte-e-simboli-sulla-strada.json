@@ -1,0 +1,153 @@
+{
+  "topicSlug": "scritte-e-simboli-sulla-strada",
+  "chapterNumber": 6,
+  "title": "Scritte e simboli sulla strada",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 148, 155, 179; CdS artt. 40, 147 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 06017, 06028 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ss-scopo",
+      "text": "Scritte e simboli si tracciano sulla pavimentazione solo per guidare o regolare il traffico.",
+      "source": "reg-art-148",
+      "ref": "art. 148 c. 1",
+      "quote": "Iscrizioni e simboli possono essere tracciati sulla pavimentazione esclusivamente allo scopo di guidare o regolare il traffico."
+    },
+    {
+      "id": "ss-parole",
+      "text": "Le scritte riguardano solo nomi di località e di strade, o parole facili da capire anche per uno straniero.",
+      "source": "reg-art-148",
+      "ref": "art. 148 c. 2",
+      "quote": "Le iscrizioni devono riferirsi esclusivamente a nomi di località e di strade, o a parole facilmente comprensibili anche all'utenza straniera."
+    },
+    {
+      "id": "ss-colori",
+      "text": "Le scritte sono bianche, tranne BUS, TRAM e TAXI, che sono gialle.",
+      "source": "reg-art-148",
+      "ref": "art. 148 c. 4",
+      "quote": "Le iscrizioni devono essere di colore bianco, eccettuate le parole BUS, TRAM e TAXI, che devono essere di colore giallo."
+    },
+    {
+      "id": "ss-stop",
+      "text": "Con il segnale verticale fermarsi e dare precedenza, la linea di arresto è completata dalla scritta STOP sulla pavimentazione.",
+      "source": "reg-art-148",
+      "ref": "art. 148 c. 8",
+      "quote": "In presenza del segnale verticale FERMARSI E DARE PRECEDENZA, la linea di arresto deve essere integrata con l'iscrizione STOP sulla pavimentazione"
+    },
+    {
+      "id": "ss-triangolo",
+      "text": "Con il segnale verticale dare precedenza, la linea di arresto può essere completata dal simbolo del triangolo sulla pavimentazione.",
+      "source": "reg-art-148",
+      "ref": "art. 148 c. 9",
+      "quote": "In presenza del segnale verticale DARE PRECEDENZA, la linea di arresto può essere integrata con il simbolo del triangolo, tracciato sulla pavimentazione"
+    },
+    {
+      "id": "ss-pl",
+      "text": "Vicino ai passaggi a livello, su ogni corsia che vi si avvicina, si traccia in bianco una croce di Sant'Andrea con le lettere PL, a completamento dei segnali verticali.",
+      "source": "reg-art-148",
+      "ref": "art. 148 c. 10",
+      "quote": "In prossimità dei passaggi ferroviari a livello deve essere tracciata, ad integrazione dei segnali verticali, su ciascuna corsia in approccio al passaggio una CROCE DI SANT'ANDREA integrata dalle lettere PL; il colore di tali segnali è bianco"
+    },
+    {
+      "id": "ss-vietati",
+      "text": "Sulle carreggiate aperte al pubblico non sono consentiti segni fissi diversi da quelli previsti dalle norme, comprese le indicazioni legate a gare su strada o competizioni sportive.",
+      "source": "reg-art-155",
+      "ref": "art. 155 c. 1",
+      "quote": "Nessun altro segno non rimovibile è consentito sulle carreggiate stradali, soggette a pubblico transito all'infuori di quelli previsti dalle presenti norme, escludendosi anche indicazioni connesse con gare su strada o competizioni sportive."
+    },
+    {
+      "id": "ss-ottico",
+      "text": "Per rallentare la velocità si possono usare bande trasversali ad effetto ottico: almeno 4 strisce bianche sempre più larghe e sempre più vicine nel senso di marcia.",
+      "source": "reg-art-179",
+      "ref": "art. 179 c. 1 e 2",
+      "quote": "si possono adottare sistemi di rallentamento della velocità costituiti da bande trasversali ad effetto ottico … I sistemi di rallentamento ad effetto ottico sono realizzati mediante applicazione in serie di almeno 4 strisce bianche rifrangenti con larghezza crescente nel senso di marcia e distanziamento decrescente."
+    },
+    {
+      "id": "ss-continua",
+      "text": "Le strisce longitudinali continue non si oltrepassano.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "Le strisce longitudinali continue non devono essere oltrepassate"
+    },
+    {
+      "id": "ss-prudenza-pl",
+      "text": "Avvicinandoti a un passaggio a livello devi usare la massima prudenza per evitare incidenti.",
+      "source": "cds-art-147",
+      "ref": "art. 147 c. 1",
+      "quote": "Gli utenti della strada, approssimandosi ad un passaggio a livello, devono usare la massima prudenza al fine di evitare incidenti"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Sull'asfalto non trovi parole a caso. Scritte e simboli si dipingono solo per guidare o regolare il traffico: nomi di località e di strade, oppure parole brevi che capisce anche uno straniero, come STOP, BUS o TAXI."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/531.gif",
+      "caption": "Croce di Sant'Andrea con le lettere PL dipinta sulla corsia, accanto a una striscia continua: passaggio a livello vicino"
+    },
+    {
+      "type": "heading",
+      "text": "Quali scritte trovi"
+    },
+    {
+      "type": "text",
+      "text": "Le scritte sono bianche. Fanno eccezione BUS, TRAM e TAXI, che sono gialle: BUS nella zona di fermata degli autobus di linea, TAXI dove sostano i taxi in servizio. Un TAXI bianco non è regolare."
+    },
+    {
+      "type": "text",
+      "text": "La scritta STOP accompagna il segnale verticale fermarsi e dare precedenza, davanti alla linea di arresto. Con il semplice dare precedenza non c'è STOP: al massimo un triangolo dipinto. Accanto a una freccia può esserci il nome della località verso cui porta la corsia."
+    },
+    {
+      "type": "text",
+      "text": "Non sono regolari pubblicità, avvisi di un distributore o di una stazione di servizio, scritte come GIOCHI vicino ai giardini, né incitamenti ai ciclisti di una gara: sulla carreggiata non si mettono segni fissi diversi da quelli previsti."
+    },
+    {
+      "type": "heading",
+      "text": "PL e croce"
+    },
+    {
+      "type": "text",
+      "text": "Vicino a un passaggio a livello, su ogni corsia che ci arriva, è dipinta in bianco una croce di Sant'Andrea con le lettere PL. Completa i segnali verticali e la trovi sia con le barriere sia senza. Non riguarda il tram, un parcheggio di autobus o un incrocio con un vigile."
+    },
+    {
+      "type": "text",
+      "text": "Avvicinandoti usi la massima prudenza e fai attenzione ai treni che possono arrivare. La striscia continua a sinistra non si oltrepassa: non puoi spostarti nella parte sinistra della carreggiata."
+    },
+    {
+      "type": "heading",
+      "text": "Strisce che rallentano"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/534.gif",
+      "caption": "Strisce bianche trasversali sempre più larghe e più vicine nel senso di marcia: rallentatore ottico"
+    },
+    {
+      "type": "text",
+      "text": "Una serie di strisce bianche di traverso, sempre più larghe e più vicine tra loro, è un rallentatore ottico: serve a farti rallentare. Quando le vedi, modera la velocità."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Scritte bianche, tranne BUS, TRAM e TAXI, che sono gialle.",
+        "STOP dipinto solo con il segnale fermarsi e dare precedenza, non con il dare precedenza.",
+        "Croce e PL sulla corsia: passaggio a livello vicino, con o senza barriere.",
+        "Niente pubblicità, servizi o scritte per le gare sull'asfalto."
+      ]
+    }
+  ]
+}

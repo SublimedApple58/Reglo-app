@@ -1,0 +1,127 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:28:40.886Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 14876,
+    "outputTokens": 1660,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.079
+  },
+  "answers": [
+    {
+      "id": 93546,
+      "answer": "V",
+      "evidence": "La linea continua la trovi agli incroci con il semaforo"
+    },
+    {
+      "id": 93547,
+      "answer": "V",
+      "evidence": "Dove c'è il segnale STOP la linea continua è accompagnata dalla scritta STOP dipinta sull'asfalto"
+    },
+    {
+      "id": 93548,
+      "answer": "V",
+      "evidence": "Ti fermi prima della linea se il semaforo è rosso, se c'è lo STOP"
+    },
+    {
+      "id": 93549,
+      "answer": "V",
+      "evidence": "Ti fermi prima della linea se il semaforo è rosso"
+    },
+    {
+      "id": 93550,
+      "answer": "V",
+      "evidence": "Strada che arriva a un incrocio a T: striscia bianca trasversale continua (linea di arresto) sulla corsia che entra nell'incrocio."
+    },
+    {
+      "id": 93551,
+      "answer": "F",
+      "evidence": "Per questo la linea continua non va con il dare precedenza."
+    },
+    {
+      "id": 93552,
+      "answer": "F",
+      "evidence": "Non indica un attraversamento pedonale o ciclabile"
+    },
+    {
+      "id": 93553,
+      "answer": "F",
+      "evidence": "Non indica un attraversamento pedonale o ciclabile"
+    },
+    {
+      "id": 93554,
+      "answer": "F",
+      "evidence": "Non è un muro: con il verde, e senza STOP né ordini del vigile, la superi e attraversi l'incrocio."
+    },
+    {
+      "id": 93555,
+      "answer": "F",
+      "evidence": "non è l'inizio di un divieto di sosta"
+    },
+    {
+      "id": 93637,
+      "answer": "V",
+      "evidence": "Ti fermi prima della linea se il semaforo è rosso"
+    },
+    {
+      "id": 93638,
+      "answer": "V",
+      "evidence": "se il vigile ti fa segno di fermarti"
+    },
+    {
+      "id": 93639,
+      "answer": "V",
+      "evidence": "Ti dice dove fermarti quando devi fermarti | Lì ti fermi sempre alla linea"
+    },
+    {
+      "id": 93641,
+      "answer": "F",
+      "evidence": "Non ti fermi ogni volta che ti avvicini a un incrocio"
+    },
+    {
+      "id": 93642,
+      "answer": "F",
+      "evidence": "La linea da sola non ti dice a chi dare la precedenza"
+    },
+    {
+      "id": 93643,
+      "answer": "F",
+      "evidence": "non è il segno dell'uscita da una proprietà privata"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "strisce-di-mezzo-e-sorpasso",
+  "checkedAt": "2026-12-18T21:27:36.847Z",
+  "blocksHash": "fb74670f2bb8f9d5a52d6e3aebfc9ceb1fb622ee57938ad223b0c476c330559c",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 30,
+    "total": 30,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 10,
+    "total": 10,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-139",
+        "ref": "art. 139 c. 1",
+        "quote": "La separazione dei sensi di marcia si realizza mediante una o due strisce longitudinali affiancate di colore bianco e di uguale larghezza",
+        "textHash": "641e33d97bb3a371696778b301bdbcf72bbdc2e1954628efa05c0b7f3a7029ed",
+        "found": true,
+        "claim": "sm-bianche"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 8",
+        "quote": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione.",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "sm-continue-discontinue"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-139",
+        "ref": "art. 139 c. 6 lett. a",
+        "quote": "Due strisce affiancate continue devono essere tracciate per separare i sensi di marcia nei seguenti casi: a) nelle strade a carreggiata unica a due o più corsie per senso di marcia",
+        "textHash": "641e33d97bb3a371696778b301bdbcf72bbdc2e1954628efa05c0b7f3a7029ed",
+        "found": true,
+        "claim": "sm-doppia"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 10 lett. b",
+        "quote": "È vietata: a) la sosta sulle carreggiate … b) la circolazione sopra le strisce longitudinali, salvo che per il cambio di corsia",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "sm-cavallo"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-154",
+        "ref": "art. 154 c. 2, 3",
+        "quote": "Le serie di chiodi a larga testa o di inserti possono essere realizzate con qualunque materiale … Possono essere impiegate, con significato di striscia continua … La distanza tra i bordi di due elementi successivi dei suddetti dispositivi non deve essere superiore a 100 cm.",
+        "textHash": "2432d86c50e5a6033ffe4d18f1eec380ccfdb15969f60f42ef777f909963ea1a",
+        "found": true,
+        "claim": "sm-chiodi"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 2",
+        "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: a) che la visibilità sia tale da consentire la manovra e che la stessa possa compiersi senza costituire pericolo o intralcio … d) che la strada sia libera per uno spazio tale da consentire la completa esecuzione del sorpasso, tenuto anche conto della differenza tra la propria velocità e quella dell'utente da sorpassare, nonché della presenza di utenti che sopraggiungono dalla direzione contraria",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "sm-prima-di-sorpassare"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 10",
+        "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "sm-curve"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-143",
+        "ref": "art. 143 c. 5",
+        "quote": "Salvo diversa segnalazione, quando una carreggiata è a due o più corsie per senso di marcia, si deve percorrere la corsia più libera a destra; la corsia o le corsie di sinistra sono riservate al sorpasso.",
+        "textHash": "d94d150fec19b71fb03e5f3edac5035eda2bc8bae521df13b9bebaeca77f0dfb",
+        "found": true,
+        "claim": "sm-corsia-sinistra"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. b",
+        "quote": "per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata … ovvero quando si trovino su una carreggiata a senso unico di circolazione, tenersi il più possibile sul margine sinistro della carreggiata",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "sm-svolta-sinistra"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 9,
+    "total": 9,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 17844,
+    "outputTokens": 2880,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1156
+  }
+}
