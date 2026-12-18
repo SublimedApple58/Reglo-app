@@ -1,0 +1,386 @@
+{
+  "gate": "aula-gate-v1",
+  "chapterNumber": 9,
+  "checkedAt": "2026-12-18T22:37:01.062Z",
+  "contentHash": "365d88d4b77c8204f35ebdf298250aae7ea594c16059463e54457b0c8deaf878",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "slides": 16,
+  "quotes": {
+    "found": 44,
+    "total": 44,
+    "items": [
+      {
+        "claim": "dnm-tracciato",
+        "source": "cds-art-42",
+        "ref": "art. 42 c. 1",
+        "quote": "I segnali complementari sono destinati ad evidenziare o rendere noto: … il tracciato stradale",
+        "textHash": "1883b56ebc9443c221591196d72561bf1681dd7c84523466412c84b67025e1b4",
+        "found": true
+      },
+      {
+        "claim": "cst-curve",
+        "source": "cds-art-42",
+        "ref": "art. 42 c. 1",
+        "quote": "I segnali complementari sono destinati ad evidenziare o rendere noto: … particolari curve e punti critici",
+        "textHash": "1883b56ebc9443c221591196d72561bf1681dd7c84523466412c84b67025e1b4",
+        "found": true
+      },
+      {
+        "claim": "cdo-ostacoli",
+        "source": "cds-art-42",
+        "ref": "art. 42 c. 1",
+        "quote": "I segnali complementari sono destinati ad evidenziare o rendere noto: … ostacoli posti sulla carreggiata o ad essa adiacenti",
+        "textHash": "1883b56ebc9443c221591196d72561bf1681dd7c84523466412c84b67025e1b4",
+        "found": true
+      },
+      {
+        "claim": "cc-giallo",
+        "source": "reg-art-30",
+        "ref": "art. 30 c. 2",
+        "quote": "I segnali di pericolo o di indicazione da utilizzare per il segnalamento temporaneo hanno colore di fondo giallo.",
+        "textHash": "b9cbb7585e4e8ab96068acb91ccb6efefb6d74d656f301e46249ace1f6c8f661",
+        "found": true
+      },
+      {
+        "claim": "dnm-complementari",
+        "source": "reg-art-172",
+        "ref": "art. 172 c. 2",
+        "quote": "I segnali complementari si suddividono in: … delineatori normali di margine",
+        "textHash": "51fd65a25e00c764bbfcb86350c31f0839b25a211752fffbc5c93a0a5b8efced",
+        "found": true
+      },
+      {
+        "claim": "dnm-doppio-senso",
+        "source": "reg-art-173",
+        "ref": "art. 173 c. 7 lett. b",
+        "quote": "nelle strade a doppio senso di marcia: sul lato destro deve apparire un elemento rifrangente di colore rosso, sul lato sinistro deve apparire un elemento rifrangente di colore bianco",
+        "textHash": "b8146438919266ab14118a15ad047d2ab898ba260be42563f3721be6833ccf41",
+        "found": true
+      },
+      {
+        "claim": "dnm-senso-unico",
+        "source": "reg-art-173",
+        "ref": "art. 173 c. 7 lett. a",
+        "quote": "nelle strade o carreggiate a senso unico: nel delineatore di destra, deve apparire un solo elemento rifrangente di colore giallo … nel delineatore di sinistra devono apparire due elementi rifrangenti gialli posti in verticale",
+        "textHash": "b8146438919266ab14118a15ad047d2ab898ba260be42563f3721be6833ccf41",
+        "found": true
+      },
+      {
+        "claim": "dnm-spaziatura",
+        "source": "reg-art-173",
+        "ref": "art. 173 c. 3",
+        "quote": "I delineatori devono essere spaziati di una distanza costante in rettilineo, al massimo 50 m, ed infittiti in curva",
+        "textHash": "b8146438919266ab14118a15ad047d2ab898ba260be42563f3721be6833ccf41",
+        "found": true
+      },
+      {
+        "claim": "dgm-complementari",
+        "source": "reg-art-172",
+        "ref": "art. 172 c. 2",
+        "quote": "I segnali complementari si suddividono in: … delineatori speciali",
+        "textHash": "51fd65a25e00c764bbfcb86350c31f0839b25a211752fffbc5c93a0a5b8efced",
+        "found": true
+      },
+      {
+        "claim": "dgm-galleria-giallo",
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 3 lett. a",
+        "quote": "Delineatori per gallerie (fig. II.464). … Sono costituiti da pannelli rifrangenti di dimensioni di 20 cm di base per 80 cm di altezza, di colore giallo in gallerie a senso unico.",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true
+      },
+      {
+        "claim": "dgm-galleria-doppio",
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 3 lett. a",
+        "quote": "Se la galleria è a doppio senso di marcia, i pannelli devono essere a doppia faccia , rossa in destra e bianca in sinistra.",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true
+      },
+      {
+        "claim": "dgm-montagna-aspetto",
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 3 lett. b",
+        "quote": "Il delineatore, la cui altezza deve essere scelta in modo che non venga coperto dal massimo manto nevoso prevedibile, deve presentare fasce alternate, di altezza ciascuna di 50 cm, di colore giallo e nero. … Almeno una delle fasce alte deve essere realizzata con pellicola rifrangente di colore giallo.",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true
+      },
+      {
+        "claim": "cst-complementari",
+        "source": "reg-art-172",
+        "ref": "art. 172 c. 2",
+        "quote": "I segnali complementari si suddividono in: … delineatori speciali",
+        "textHash": "51fd65a25e00c764bbfcb86350c31f0839b25a211752fffbc5c93a0a5b8efced",
+        "found": true
+      },
+      {
+        "claim": "cst-stretta",
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 3 lett. c",
+        "quote": "Delineatore di curva stretta o di tornante (fig. II.466). Segnala l'andamento del percorso di una curva stretta permanente, ovvero un \"tornante\". Il segnale è costituito da un pannello rettangolare, posto orizzontalmente, recante un disegno a punte di freccia bianche su fondo nero, orientate nella direzione di marcia del veicolo cui è diretto.",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true
+      },
+      {
+        "claim": "cst-stretta-posa",
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 3 lett. c",
+        "quote": "Tale pannello va installato sul lato esterno della curva in posizione mediana e ortogonalmente alla visuale dei conducenti cui è rivolto. Nelle strade a doppio senso di marcia i segnali in questione devono essere posti in opera orientati per ogni direzione di marcia",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true
+      },
+      {
+        "claim": "cst-tornanti",
+        "source": "reg-art-86",
+        "ref": "art. 86 c. 1 e 3",
+        "quote": "DOPPIA CURVA, LA PRIMA A DESTRA (fig. II.6); … DOPPIA CURVA, LA PRIMA A SINISTRA (fig. II.7). … Per segnalare una serie di tornanti in successione si deve impiegare il segnale c) o d) a seconda dell'andamento della prima curva, aggiungendo il pannello integrativo modello II.6/p1. Ciascun tornante può essere indicato con un numero su apposito pannello da collocare sul margine del ciglio stradale esterno e al centro della curva (modello II.6/p2).",
+        "textHash": "6bae61ec9128cc9337989cff256d38a302525aef4a7abfcbab296623bc1bcabe",
+        "found": true
+      },
+      {
+        "claim": "cst-tipi",
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 1",
+        "quote": "I delineatori speciali sottoindicati sono utilizzati come dispositivi permanenti nei casi previsti dal presente articolo: … delineatori per curve strette o tornanti; … delineatori per intersezioni a \"T\"; … delineatori modulari di curva",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true
+      },
+      {
+        "claim": "cst-t",
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 3 lett. d",
+        "quote": "Delineatore per intersezioni a \"T\" (fig. II.467). Deve essere posto di fronte al ramo della intersezione che non prosegue … È costituito da un pannello rettangolare posto con il lato maggiore orizzontale, recante un disegno a punte di freccia bianche su fondo nero, orientate nelle due direzioni esterne. È obbligatorio",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true
+      },
+      {
+        "claim": "cst-modulare",
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 3 lett. e",
+        "quote": "Delineatori modulari di curva (fig. II.468). Sono da considerare una sezione modulare del delineatore di curva stretta. Sono impiegati in serie di più elementi per evidenziare il lato esterno delle curve stradali di raggio superiore a 30 m e curve autostradali, quando sia necessario migliorare la visibilità dell'andamento della strada a distanza. … con un disegno a punta di freccia bianca su fondo nero.",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true
+      },
+      {
+        "claim": "cdo-testata",
+        "source": "reg-art-177",
+        "ref": "art. 177 c. 5",
+        "quote": "La testata delle isole di traffico deve essere segnalata mediante il dispositivo a luce propria di cui all'articolo 170, comma 5, o con dispositivo a luce riflessa di colore giallo.",
+        "textHash": "791041fb7d35a20bdf5ecec2fe3d72d5d8f31bbb001cddc336b699605b636727",
+        "found": true
+      },
+      {
+        "claim": "cdo-delineatore",
+        "source": "reg-art-177",
+        "ref": "art. 177 c. 6",
+        "quote": "I dispositivi a luce riflessa, denominati delineatori speciali di ostacolo (fig. II.472), sono in genere a sezione semicircolare, per consentire una buona individuazione da diverse posizioni di avvicinamento … Devono essere completamente rifrangenti",
+        "textHash": "791041fb7d35a20bdf5ecec2fe3d72d5d8f31bbb001cddc336b699605b636727",
+        "found": true
+      },
+      {
+        "claim": "cdo-passaggi",
+        "source": "reg-art-177",
+        "ref": "art. 177 c. 7",
+        "quote": "Quando viene segnalata la testata o i fronti delle isole di traffico, il delineatore speciale di ostacolo deve essere accoppiato ai vari segnali indicanti i passaggi obbligatori o consentiti",
+        "textHash": "791041fb7d35a20bdf5ecec2fe3d72d5d8f31bbb001cddc336b699605b636727",
+        "found": true
+      },
+      {
+        "claim": "lb-giallo",
+        "source": "reg-art-30",
+        "ref": "art. 30 c. 2",
+        "quote": "I segnali di pericolo o di indicazione da utilizzare per il segnalamento temporaneo hanno colore di fondo giallo.",
+        "textHash": "b9cbb7585e4e8ab96068acb91ccb6efefb6d74d656f301e46249ace1f6c8f661",
+        "found": true
+      },
+      {
+        "claim": "lb-lavori-dove",
+        "source": "reg-art-31",
+        "ref": "art. 31 c. 2",
+        "quote": "In prossimità di cantieri fissi o mobili, anche se di manutenzione, deve essere installato il segnale LAVORI (fig. II.383)",
+        "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560",
+        "found": true
+      },
+      {
+        "claim": "lb-lavori-estesa",
+        "source": "reg-art-31",
+        "ref": "art. 31 c. 2",
+        "quote": "corredato da pannello integrativo indicante l'estesa del cantiere quando il tratto di strada interessato sia più lungo di 100 m",
+        "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560",
+        "found": true
+      },
+      {
+        "claim": "lb-solo-lavori",
+        "source": "reg-art-31",
+        "ref": "art. 31 c. 2",
+        "quote": "Il solo segnale LAVORI non può sostituire gli altri mezzi segnaletici previsti nel presente articolo e in quelli successivi",
+        "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560",
+        "found": true
+      },
+      {
+        "claim": "lb-barriere-limiti",
+        "source": "reg-art-32",
+        "ref": "art. 32 c. 1",
+        "quote": "Le barriere segnalano i limiti dei cantieri stradali; sono disposte parallelamente al piano stradale e sostenute da cavalletti o da altri sostegni idonei. Sono obbligatorie sui lati frontali di delimitazione del cantiere",
+        "textHash": "19720de6189f99a2a25cb08ff6e115fc24206010f3cee76c1ae4374dc8ad718a",
+        "found": true
+      },
+      {
+        "claim": "lb-barriera-normale",
+        "source": "reg-art-32",
+        "ref": "art. 32 c. 4",
+        "quote": "La barriera \"normale\" (fig. II.392) è colorata a strisce alter- nate oblique bianche e rosse.",
+        "textHash": "19720de6189f99a2a25cb08ff6e115fc24206010f3cee76c1ae4374dc8ad718a",
+        "found": true
+      },
+      {
+        "claim": "lb-luce-rossa",
+        "source": "reg-art-36",
+        "ref": "art. 36 c. 6",
+        "quote": "Durante le ore notturne ed in tutti i casi di scarsa visibilità, le barriere di testata delle zone di lavoro devono essere munite di idonei apparati luminosi di colore rosso a luce fissa. Il segnale \"LAVORI\" (fig. II.383) deve essere munito di analogo apparato luminoso di colore rosso a luce fissa.",
+        "textHash": "9928ee8c11423fbf70904190fa4bc248fc11c3cbbe65e54a11e3bdab7eaa9ccc",
+        "found": true
+      },
+      {
+        "claim": "cc-cantiere",
+        "source": "reg-art-31",
+        "ref": "art. 31 c. 3",
+        "quote": "devono essere utilizzati, ove previsti, i seguenti segnali: … chiusura di una o più corsie",
+        "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560",
+        "found": true
+      },
+      {
+        "claim": "cc-corsie-chiuse",
+        "source": "reg-art-43",
+        "ref": "art. 43 c. 3 lett. a",
+        "quote": "il segnale CORSIA O CORSIE CHIUSE (figg. II.411/a, II.411/b, II.411/c, II.411/d) deve essere impiegato quando, su una carreggiata a due o più corsie, si riduce il numero di quelle disponibili nel senso di marcia.",
+        "textHash": "e85373ae0be375c412f75bd16909ab53124e1f5f34123f562b9324e6ba9cfde3",
+        "found": true
+      },
+      {
+        "claim": "cc-preavviso",
+        "source": "reg-art-43",
+        "ref": "art. 43 c. 3 lett. a",
+        "quote": "Il segnale può essere preceduto dal preavviso, costituito dallo stesso segnale corredato da un pannello integrativo indicante la distanza dal punto in cui è localizzata la chiusura",
+        "textHash": "e85373ae0be375c412f75bd16909ab53124e1f5f34123f562b9324e6ba9cfde3",
+        "found": true
+      },
+      {
+        "claim": "cdo-cono",
+        "source": "reg-art-34",
+        "ref": "art. 34 c. 1",
+        "quote": "Il CONO (fig. II.396) deve essere usato per delimitare ed evidenziare zone di lavoro o operazioni di manutenzione di durata non superiore ai due giorni , per il tracciamento di segnaletica orizzontale, per indicare le aree interessate da incidenti, gli incanalamenti temporanei per posti di blocco, la separazione provvisoria di opposti sensi di marcia e delimitazione di ostacoli provvisori.",
+        "textHash": "3c07a37d2a7675b87cc060d766ee00480a638474f405cbffd83786ebdd24304e",
+        "found": true
+      },
+      {
+        "claim": "cdo-cono-aspetto",
+        "source": "reg-art-34",
+        "ref": "art. 34 c. 1",
+        "quote": "Il cono deve essere costituito da materiali flessibili quali gomma o plastica. È di colore rosso con anelli di colore bianco retroriflettenti",
+        "textHash": "3c07a37d2a7675b87cc060d766ee00480a638474f405cbffd83786ebdd24304e",
+        "found": true
+      },
+      {
+        "claim": "cc-uso-corsie",
+        "source": "reg-art-43",
+        "ref": "art. 43 c. 3 lett. d",
+        "quote": "il segnale USO CORSIE può essere impiegato per indicare l'utilizzo delle corsie disponibili per le diverse categorie di veicoli (fig. II.414).",
+        "textHash": "e85373ae0be375c412f75bd16909ab53124e1f5f34123f562b9324e6ba9cfde3",
+        "found": true
+      },
+      {
+        "claim": "cc-segnale-semaforo",
+        "source": "reg-art-42",
+        "ref": "art. 42 c. 3 lett. c",
+        "quote": "Fuori dei centri abitati l'impianto semaforico deve essere preceduto dal segnale di pericolo temporaneo SEMAFORO (fig. II.404) con una luce gialla lampeggiante inserita al posto del disco giallo del simbolo.",
+        "textHash": "f7b4a85cc69e22918a5236d9a02daf44af007a1ca46aa84dc9b254b2483dded9",
+        "found": true
+      },
+      {
+        "claim": "vo-pannello",
+        "source": "reg-art-38",
+        "ref": "art. 38 c. 1",
+        "quote": "I veicoli operativi, i macchinari e i mezzi d'opera impiegati per i lavori o per la manutenzione stradale, fermi od in movimento se esposti al traffico,, devono portare posteriormente un pannello a strisce bianche e rosse, integrato da un segnale di PASSAGGIO OBBLIGATORIO con freccia orientata verso il lato dove il veicolo può essere superato",
+        "textHash": "2f1a09fece442dfb54ce66a85dc8fd2be28783a55705f9e338c7e26b4b26dae3",
+        "found": true
+      },
+      {
+        "claim": "cm-definizione",
+        "source": "reg-art-39",
+        "ref": "art. 39 c. 1",
+        "quote": "Un cantiere stradale si definisce \"mobile\" se è caratterizzato da una velocità media di avanzamento dei lavori, che può variare da poche centinaia di m/giorno a qualche km/h.",
+        "textHash": "e3be783b97dae0c69d3514fec8a5b5891478be06664c823d27d4e6515a0ae165",
+        "found": true
+      },
+      {
+        "claim": "cm-preavviso",
+        "source": "reg-art-39",
+        "ref": "art. 39 c. 2",
+        "quote": "Il segnalamento di un cantiere mobile su strade con almeno due corsie per senso di marcia consiste in un: … PRESEGNALAMENTO disposto sulla banchina e spostato in avanti in maniera coordinata all'avanzamento dei lavori, ovvero anche su un primo veicolo a copertura e protezione anticipata … è costituita generalmente di un cartello composito contenente il segnale LAVORI, il segnale CORSIE DISPONIBILI, il pannello integrativo indicante la distanza del cantiere (figg. II.399/a e II.399/b), ed eventuali luci gialle lampeggianti",
+        "textHash": "e3be783b97dae0c69d3514fec8a5b5891478be06664c823d27d4e6515a0ae165",
+        "found": true
+      },
+      {
+        "claim": "cm-giallo",
+        "source": "reg-art-30",
+        "ref": "art. 30 c. 2",
+        "quote": "I segnali di pericolo o di indicazione da utilizzare per il segnalamento temporaneo hanno colore di fondo giallo.",
+        "textHash": "b9cbb7585e4e8ab96068acb91ccb6efefb6d74d656f301e46249ace1f6c8f661",
+        "found": true
+      },
+      {
+        "claim": "dv-cosa",
+        "source": "reg-art-43",
+        "ref": "art. 43 c. 1",
+        "quote": "Si ha una deviazione di itinerario quando tutto il traffico o parte di esso viene trasferito su una sede diversa (itinerario deviato) dall'itinerario normale. Le deviazioni possono essere obbligatorie (deviazione vera e propria) oppure facoltative (itinerario raccomandato).",
+        "textHash": "e85373ae0be375c412f75bd16909ab53124e1f5f34123f562b9324e6ba9cfde3",
+        "found": true
+      },
+      {
+        "claim": "dv-limitazioni",
+        "source": "reg-art-43",
+        "ref": "art. 43 c. 2 lett. c",
+        "quote": "in caso di limitazioni di sagoma o di massa sull'itinerario normale, devono essere installati, alla intersezione che precede il cantiere, PREAVVISI DI DEVIAZIONE sui quali sono inseriti i simboli relativi alle limitazioni, per segnalare l'itinerario deviato",
+        "textHash": "e85373ae0be375c412f75bd16909ab53124e1f5f34123f562b9324e6ba9cfde3",
+        "found": true
+      },
+      {
+        "claim": "dv-massa",
+        "source": "reg-art-118",
+        "ref": "art. 118 c. 1 lett. d e c. 3",
+        "quote": "il segnale TRANSITO VIETATO AI VEICOLI AVENTI UNA MASSA SUPERIORE A . TONNELLATE (fig. II.68) … I valori numerici inseriti nei segnali, di cui al comma 1, sono riferiti alle effettive dimensioni e alla massa del veicolo al momento del transito dello stesso.",
+        "textHash": "405a737954692ea7fb16719ca3af9edc6b3e387c32a39255c208349e2b67d7d4",
+        "found": true
+      },
+      {
+        "claim": "dv-consigliata",
+        "source": "reg-art-43",
+        "ref": "art. 43 c. 2 lett. e",
+        "quote": "una deviazione facoltativa solo per una o più particolari categorie di veicoli deve essere segnalata col segnale di DIREZIONE CONSIGLIATA",
+        "textHash": "e85373ae0be375c412f75bd16909ab53124e1f5f34123f562b9324e6ba9cfde3",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 58,
+    "total": 58,
+    "notSupported": []
+  },
+  "warnings": [
+    "slide incroci-a-t-e-curve: 23 parole a schermo (riferimento 20)",
+    "slide uso-corsie-e-semaforo: 23 parole a schermo (riferimento 20)"
+  ],
+  "failures": [],
+  "verifierUsage": {
+    "calls": 2,
+    "inputTokens": 34668,
+    "outputTokens": 5049,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2392
+  }
+}

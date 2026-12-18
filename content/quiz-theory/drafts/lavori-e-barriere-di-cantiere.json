@@ -1,0 +1,132 @@
+{
+  "topicSlug": "lavori-e-barriere-di-cantiere",
+  "chapterNumber": 9,
+  "title": "Segnale Lavori e barriere di cantiere",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 30, 31, 32, 36 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 09003, 09004 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "lb-giallo",
+      "text": "I segnali di pericolo usati per il segnalamento temporaneo hanno il fondo giallo.",
+      "source": "reg-art-30",
+      "ref": "art. 30 c. 2",
+      "quote": "I segnali di pericolo o di indicazione da utilizzare per il segnalamento temporaneo hanno colore di fondo giallo."
+    },
+    {
+      "id": "lb-lavori-dove",
+      "text": "Il segnale Lavori si installa vicino ai cantieri, fissi o mobili, anche di manutenzione.",
+      "source": "reg-art-31",
+      "ref": "art. 31 c. 2",
+      "quote": "In prossimità di cantieri fissi o mobili, anche se di manutenzione, deve essere installato il segnale LAVORI (fig. II.383)"
+    },
+    {
+      "id": "lb-lavori-estesa",
+      "text": "Quando il tratto interessato è più lungo di 100 m, il segnale Lavori ha un pannello integrativo con l'estesa, cioè la lunghezza, del cantiere.",
+      "source": "reg-art-31",
+      "ref": "art. 31 c. 2",
+      "quote": "corredato da pannello integrativo indicante l'estesa del cantiere quando il tratto di strada interessato sia più lungo di 100 m"
+    },
+    {
+      "id": "lb-deposito",
+      "text": "Il segnalamento riguarda il tratto di strada che precede un cantiere, una zona di lavoro o una zona di deposito di materiali.",
+      "source": "reg-art-31",
+      "ref": "art. 31 c. 1",
+      "quote": "nel tratto di strada che precede un cantiere o una zona di lavoro o di deposito di materiali, consistono in un segnalamento"
+    },
+    {
+      "id": "lb-solo-lavori",
+      "text": "Il solo segnale Lavori non sostituisce gli altri segnali previsti per i cantieri.",
+      "source": "reg-art-31",
+      "ref": "art. 31 c. 2",
+      "quote": "Il solo segnale LAVORI non può sostituire gli altri mezzi segnaletici previsti nel presente articolo e in quelli successivi"
+    },
+    {
+      "id": "lb-barriere-limiti",
+      "text": "Le barriere segnalano i limiti dei cantieri stradali e sono obbligatorie sui lati frontali del cantiere.",
+      "source": "reg-art-32",
+      "ref": "art. 32 c. 1",
+      "quote": "Le barriere segnalano i limiti dei cantieri stradali; sono disposte parallelamente al piano stradale e sostenute da cavalletti o da altri sostegni idonei. Sono obbligatorie sui lati frontali di delimitazione del cantiere"
+    },
+    {
+      "id": "lb-barriera-normale",
+      "text": "La barriera normale ha strisce oblique alternate bianche e rosse.",
+      "source": "reg-art-32",
+      "ref": "art. 32 c. 4",
+      "quote": "La barriera \"normale\" (fig. II.392) è colorata a strisce alter- nate oblique bianche e rosse."
+    },
+    {
+      "id": "lb-luce-rossa",
+      "text": "Di notte e con scarsa visibilità le barriere di testata dei lavori hanno luci rosse fisse, e anche il segnale Lavori ha una luce rossa fissa.",
+      "source": "reg-art-36",
+      "ref": "art. 36 c. 6",
+      "quote": "Durante le ore notturne ed in tutti i casi di scarsa visibilità, le barriere di testata delle zone di lavoro devono essere munite di idonei apparati luminosi di colore rosso a luce fissa. Il segnale \"LAVORI\" (fig. II.383) deve essere munito di analogo apparato luminoso di colore rosso a luce fissa."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Quando sulla strada si lavora, il primo cartello che vedi è il triangolo giallo con l'operaio che spala. Il fondo giallo ti dice che è un segnale temporaneo, messo per i lavori. Più avanti la strada è delimitata dalle barriere bianche e rosse del cantiere."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/275.gif",
+      "name": "Lavori (triangolo a fondo giallo con operaio che spala)",
+      "explanation": "Segnale di pericolo temporaneo: più avanti c'è un cantiere, fisso o mobile, anche solo di manutenzione."
+    },
+    {
+      "type": "heading",
+      "text": "Il segnale Lavori"
+    },
+    {
+      "type": "text",
+      "text": "È un segnale di pericolo: ti preavvisa lavori in corso e un cantiere. Può trattarsi anche di una zona dove sono depositati materiali o macchinari, o dove ci sono persone che lavorano vicino o sopra la carreggiata. Rallenta e guarda bene: gli operai possono essere a pochi passi da te."
+    },
+    {
+      "type": "text",
+      "text": "Se il cantiere è lungo più di 100 metri, sotto trovi un pannello con la sua lunghezza. Di notte e con poca visibilità il segnale ha una luce rossa fissa."
+    },
+    {
+      "type": "text",
+      "text": "Da solo il segnale Lavori non ti impone niente: non ti chiede di dare precedenza agli operai o ai mezzi che escono dal cantiere, non annuncia un senso unico alternato e non ti obbliga a tornare indietro. Per questo servono altri segnali, che si aggiungono a questo."
+    },
+    {
+      "type": "heading",
+      "text": "Le barriere"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/276.gif",
+      "name": "Barriera normale di cantiere (strisce oblique bianche e rosse su due sostegni)",
+      "explanation": "Segna i limiti del cantiere stradale, cioè dell'area dove si stanno facendo i lavori."
+    },
+    {
+      "type": "text",
+      "text": "La barriera a strisce oblique bianche e rosse segna i limiti del cantiere: la trovi ai bordi e davanti all'area dei lavori. Di notte o con scarsa visibilità quella di testata ha una luce rossa fissa."
+    },
+    {
+      "type": "text",
+      "text": "La stessa barriera si può usare anche a un passaggio a livello con le sbarre guaste, per chiudere il passaggio. Non indica un parcheggio per i mezzi dei lavori, l'ingresso di un'autorimessa, le corsie di un casello, una curva pericolosa o un percorso per le bici."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Il segnale Lavori avvisa di un pericolo: non dà precedenze, non impone sensi unici né inversioni.",
+        "Il pannello sotto il segnale Lavori indica quanto è lungo il cantiere.",
+        "Barriera bianca e rossa = limite del cantiere; di notte con luce rossa fissa."
+      ]
+    }
+  ]
+}

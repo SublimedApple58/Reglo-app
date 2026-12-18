@@ -52,7 +52,7 @@ export const SCENES_9: SceneSpec[] = [
     cars: [{ id: "N", color: "white", tag: null, path: "M580 1060 L580 800 C580 690 420 700 420 590 L420 -140" }],
     steps: [
       { car: "N", stopAt: 180, text: "Il segnale giallo avvisa: la corsia di destra è chiusa." },
-      { car: "N", stopAt: 520, text: "I coni ti incanalano: ti sposti nella corsia libera." },
+      { car: "N", stopAt: 520, text: "I coni delimitano il cantiere: ti sposti nella corsia libera." },
       { car: "N", text: "Passi accanto al cantiere, fuori dalla zona dei lavori." },
     ],
   },

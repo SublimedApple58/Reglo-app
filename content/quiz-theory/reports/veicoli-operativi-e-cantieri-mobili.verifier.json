@@ -1,0 +1,142 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:26:14.051Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 18042,
+    "outputTokens": 2499,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.108
+  },
+  "answers": [
+    {
+      "id": 94549,
+      "answer": "V",
+      "evidence": "Sta dietro ai mezzi dei lavori, fermi o in movimento"
+    },
+    {
+      "id": 94550,
+      "answer": "V",
+      "evidence": "la freccia indica il lato da cui puoi superare il veicolo"
+    },
+    {
+      "id": 94551,
+      "answer": "V",
+      "evidence": "sui mezzi per i lavori o la manutenzione stradale, fermi sulla carreggiata o in lento movimento"
+    },
+    {
+      "id": 94552,
+      "answer": "V",
+      "evidence": "sui mezzi per i lavori o la manutenzione stradale, fermi sulla carreggiata o in lento movimento"
+    },
+    {
+      "id": 94553,
+      "answer": "V",
+      "evidence": "Quando lo vedi, rallenta: davanti a te c'è un veicolo fermo o che va adagio."
+    },
+    {
+      "id": 94554,
+      "answer": "F",
+      "evidence": "qui verso destra, quindi lo passi a destra, non a sinistra"
+    },
+    {
+      "id": 94555,
+      "answer": "F",
+      "evidence": "Il pannello non ti dice di svoltare subito"
+    },
+    {
+      "id": 94556,
+      "answer": "F",
+      "evidence": "non annuncia una corsia chiusa"
+    },
+    {
+      "id": 94557,
+      "answer": "F",
+      "evidence": "non ti obbliga a fermarti o a sostare a destra"
+    },
+    {
+      "id": 94558,
+      "answer": "V",
+      "evidence": "quindi la strettoia è a sinistra e ti sposti verso destra"
+    },
+    {
+      "id": 94559,
+      "answer": "V",
+      "evidence": "te lo annuncia un cartello giallo, a terra o montato su un veicolo"
+    },
+    {
+      "id": 94560,
+      "answer": "V",
+      "evidence": "ti mostra quali corsie restano disponibili e a che distanza è il cantiere"
+    },
+    {
+      "id": 94561,
+      "answer": "V",
+      "evidence": "Qui le corsie passano da tre a due"
+    },
+    {
+      "id": 94562,
+      "answer": "V",
+      "evidence": "spesso con luci gialle lampeggianti"
+    },
+    {
+      "id": 94563,
+      "answer": "F",
+      "evidence": "Non dice quanti veicoli possono passare insieme"
+    },
+    {
+      "id": 94564,
+      "answer": "F",
+      "evidence": "non indica una piazzola"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

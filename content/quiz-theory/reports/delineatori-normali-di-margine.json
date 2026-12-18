@@ -1,0 +1,130 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "delineatori-normali-di-margine",
+  "checkedAt": "2026-12-18T22:25:08.516Z",
+  "blocksHash": "c65da3e26386f59e5349d0d5ef9b40633e25b7890fc7ffea6f7c91b825425cda",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 19,
+    "total": 19,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 10,
+    "total": 10,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-172",
+        "ref": "art. 172 c. 2",
+        "quote": "I segnali complementari si suddividono in: … delineatori normali di margine",
+        "textHash": "51fd65a25e00c764bbfcb86350c31f0839b25a211752fffbc5c93a0a5b8efced",
+        "found": true,
+        "claim": "dnm-complementari"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-42",
+        "ref": "art. 42 c. 1",
+        "quote": "I segnali complementari sono destinati ad evidenziare o rendere noto: … il tracciato stradale",
+        "textHash": "1883b56ebc9443c221591196d72561bf1681dd7c84523466412c84b67025e1b4",
+        "found": true,
+        "claim": "dnm-tracciato"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-173",
+        "ref": "art. 173 c. 1",
+        "quote": "I delineatori normali di margine (fig. II.463) devono essere installati lungo quei tronchi stradali, fuori dei centri abitati, nei quali la velocità locale predominante, l'andamento planoaltimetrico o le condizioni climatiche locali rendono necessario visualizzare a distanza l'andamento dell'asse stradale.",
+        "textHash": "b8146438919266ab14118a15ad047d2ab898ba260be42563f3721be6833ccf41",
+        "found": true,
+        "claim": "dnm-dove"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-173",
+        "ref": "art. 173 c. 3",
+        "quote": "I delineatori devono essere spaziati di una distanza costante in rettilineo, al massimo 50 m, ed infittiti in curva",
+        "textHash": "b8146438919266ab14118a15ad047d2ab898ba260be42563f3721be6833ccf41",
+        "found": true,
+        "claim": "dnm-spaziatura"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-173",
+        "ref": "art. 173 c. 4",
+        "quote": "La spaziatura deve essere adeguatamente ridotta anche in rettilineo in zone abitualmente nebbiose.",
+        "textHash": "b8146438919266ab14118a15ad047d2ab898ba260be42563f3721be6833ccf41",
+        "found": true,
+        "claim": "dnm-nebbia"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-173",
+        "ref": "art. 173 c. 5",
+        "quote": "I delineatori devono essere spaziati di una distanza costante … Devono essere collocati al limite esterno della banchina e comunque a non meno di 50 cm dal bordo esterno della carreggiata.",
+        "textHash": "b8146438919266ab14118a15ad047d2ab898ba260be42563f3721be6833ccf41",
+        "found": true,
+        "claim": "dnm-margine"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-173",
+        "ref": "art. 173 c. 7",
+        "quote": "I delineatori devono essere di colore bianco con fascia nera alta 25 cm posta nella parte superiore, nella quale devono essere inseriti elementi rifrangenti volti verso le correnti di traffico interessate",
+        "textHash": "b8146438919266ab14118a15ad047d2ab898ba260be42563f3721be6833ccf41",
+        "found": true,
+        "claim": "dnm-aspetto"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-173",
+        "ref": "art. 173 c. 7 lett. a",
+        "quote": "nelle strade o carreggiate a senso unico: nel delineatore di destra, deve apparire un solo elemento rifrangente di colore giallo … nel delineatore di sinistra devono apparire due elementi rifrangenti gialli posti in verticale",
+        "textHash": "b8146438919266ab14118a15ad047d2ab898ba260be42563f3721be6833ccf41",
+        "found": true,
+        "claim": "dnm-senso-unico"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-173",
+        "ref": "art. 173 c. 7 lett. b",
+        "quote": "nelle strade a doppio senso di marcia: sul lato destro deve apparire un elemento rifrangente di colore rosso, sul lato sinistro deve apparire un elemento rifrangente di colore bianco",
+        "textHash": "b8146438919266ab14118a15ad047d2ab898ba260be42563f3721be6833ccf41",
+        "found": true,
+        "claim": "dnm-doppio-senso"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 11,
+    "total": 11,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 16680,
+    "outputTokens": 2463,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1016
+  }
+}

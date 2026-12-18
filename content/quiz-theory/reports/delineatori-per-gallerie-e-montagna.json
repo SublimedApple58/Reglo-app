@@ -1,0 +1,130 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "delineatori-per-gallerie-e-montagna",
+  "checkedAt": "2026-12-18T22:26:36.788Z",
+  "blocksHash": "a00bc7e872074a662afe1620ba9cec7583267dced82257df7cc1b192b5203004",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 19,
+    "total": 19,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 10,
+    "total": 10,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-172",
+        "ref": "art. 172 c. 2",
+        "quote": "I segnali complementari si suddividono in: … delineatori speciali",
+        "textHash": "51fd65a25e00c764bbfcb86350c31f0839b25a211752fffbc5c93a0a5b8efced",
+        "found": true,
+        "claim": "dgm-complementari"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-42",
+        "ref": "art. 42 c. 1",
+        "quote": "I segnali complementari sono destinati ad evidenziare o rendere noto: … il tracciato stradale",
+        "textHash": "1883b56ebc9443c221591196d72561bf1681dd7c84523466412c84b67025e1b4",
+        "found": true,
+        "claim": "dgm-tracciato"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 1",
+        "quote": "I delineatori speciali sottoindicati sono utilizzati come dispositivi permanenti nei casi previsti dal presente articolo: … delineatori per galleria; … delineatori per strade di montagna",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true,
+        "claim": "dgm-tipi"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 3 lett. a",
+        "quote": "Delineatori per gallerie (fig. II.464). … Sono obbligatori nelle gallerie non illuminate ed in quelle non rettilinee",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true,
+        "claim": "dgm-galleria-dove"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 3 lett. a",
+        "quote": "Delineatori per gallerie (fig. II.464). … Sono costituiti da pannelli rifrangenti di dimensioni di 20 cm di base per 80 cm di altezza, di colore giallo in gallerie a senso unico.",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true,
+        "claim": "dgm-galleria-giallo"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 3 lett. a",
+        "quote": "Se la galleria è a doppio senso di marcia, i pannelli devono essere a doppia faccia , rossa in destra e bianca in sinistra.",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true,
+        "claim": "dgm-galleria-doppio"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 3 lett. a",
+        "quote": "in presenza di barriere di sicurezza non devono sporgere verso la carreggiata rispetto alle barriere stesse",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true,
+        "claim": "dgm-galleria-barriere"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 3 lett. b",
+        "quote": "Delineatori per strade di montagna (fig. II.465). Devono essere usati nelle strade soggette ad alto innevamento, la loro ubicazione deve essere scelta in modo che, anche in presenza di forte innevamento, sia individuabile il tracciato stradale.",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true,
+        "claim": "dgm-montagna-dove"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 3 lett. b",
+        "quote": "Il delineatore, la cui altezza deve essere scelta in modo che non venga coperto dal massimo manto nevoso prevedibile, deve presentare fasce alternate, di altezza ciascuna di 50 cm, di colore giallo e nero. … Almeno una delle fasce alte deve essere realizzata con pellicola rifrangente di colore giallo.",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true,
+        "claim": "dgm-montagna-aspetto"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 11,
+    "total": 11,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 16423,
+    "outputTokens": 2464,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1005
+  }
+}

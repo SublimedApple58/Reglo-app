@@ -1,0 +1,121 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "lavori-e-barriere-di-cantiere",
+  "checkedAt": "2026-12-18T22:25:32.239Z",
+  "blocksHash": "8aabf92763858eda254526064aa032bbab94bd3a8888522160b70ce0bbd989d0",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 20,
+    "total": 20,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 9,
+    "total": 9,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-30",
+        "ref": "art. 30 c. 2",
+        "quote": "I segnali di pericolo o di indicazione da utilizzare per il segnalamento temporaneo hanno colore di fondo giallo.",
+        "textHash": "b9cbb7585e4e8ab96068acb91ccb6efefb6d74d656f301e46249ace1f6c8f661",
+        "found": true,
+        "claim": "lb-giallo"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-31",
+        "ref": "art. 31 c. 2",
+        "quote": "In prossimità di cantieri fissi o mobili, anche se di manutenzione, deve essere installato il segnale LAVORI (fig. II.383)",
+        "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560",
+        "found": true,
+        "claim": "lb-lavori-dove"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-31",
+        "ref": "art. 31 c. 2",
+        "quote": "corredato da pannello integrativo indicante l'estesa del cantiere quando il tratto di strada interessato sia più lungo di 100 m",
+        "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560",
+        "found": true,
+        "claim": "lb-lavori-estesa"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-31",
+        "ref": "art. 31 c. 1",
+        "quote": "nel tratto di strada che precede un cantiere o una zona di lavoro o di deposito di materiali, consistono in un segnalamento",
+        "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560",
+        "found": true,
+        "claim": "lb-deposito"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-31",
+        "ref": "art. 31 c. 2",
+        "quote": "Il solo segnale LAVORI non può sostituire gli altri mezzi segnaletici previsti nel presente articolo e in quelli successivi",
+        "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560",
+        "found": true,
+        "claim": "lb-solo-lavori"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-32",
+        "ref": "art. 32 c. 1",
+        "quote": "Le barriere segnalano i limiti dei cantieri stradali; sono disposte parallelamente al piano stradale e sostenute da cavalletti o da altri sostegni idonei. Sono obbligatorie sui lati frontali di delimitazione del cantiere",
+        "textHash": "19720de6189f99a2a25cb08ff6e115fc24206010f3cee76c1ae4374dc8ad718a",
+        "found": true,
+        "claim": "lb-barriere-limiti"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-32",
+        "ref": "art. 32 c. 4",
+        "quote": "La barriera \"normale\" (fig. II.392) è colorata a strisce alter- nate oblique bianche e rosse.",
+        "textHash": "19720de6189f99a2a25cb08ff6e115fc24206010f3cee76c1ae4374dc8ad718a",
+        "found": true,
+        "claim": "lb-barriera-normale"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-36",
+        "ref": "art. 36 c. 6",
+        "quote": "Durante le ore notturne ed in tutti i casi di scarsa visibilità, le barriere di testata delle zone di lavoro devono essere munite di idonei apparati luminosi di colore rosso a luce fissa. Il segnale \"LAVORI\" (fig. II.383) deve essere munito di analogo apparato luminoso di colore rosso a luce fissa.",
+        "textHash": "9928ee8c11423fbf70904190fa4bc248fc11c3cbbe65e54a11e3bdab7eaa9ccc",
+        "found": true,
+        "claim": "lb-luce-rossa"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 10,
+    "total": 10,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 16551,
+    "outputTokens": 2603,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1039
+  }
+}

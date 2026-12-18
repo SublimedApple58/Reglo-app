@@ -1,0 +1,130 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "coni-e-delineatori-di-ostacolo",
+  "checkedAt": "2026-12-18T22:28:46.571Z",
+  "blocksHash": "7685e83660edb3c04b2393215fcbef89aacebd8532ad457743894793f23751cc",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 18,
+    "total": 18,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 10,
+    "total": 10,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-42",
+        "ref": "art. 42 c. 1",
+        "quote": "I segnali complementari sono destinati ad evidenziare o rendere noto: … ostacoli posti sulla carreggiata o ad essa adiacenti",
+        "textHash": "1883b56ebc9443c221591196d72561bf1681dd7c84523466412c84b67025e1b4",
+        "found": true,
+        "claim": "cdo-ostacoli"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-175",
+        "ref": "art. 175 c. 1",
+        "quote": "Gli ostacoli, le anomalie e i punti critici stradali, ove non siano eliminabili, devono essere segnalati in tutti i casi in cui sia giudicato necessario a causa della loro posizione aumentarne la visibilità, particolarmente nelle ore notturne.",
+        "textHash": "5efd922ea9c9f80d254ace304eaebbc35ae5fc365088f48ac9df9c077d8059f2",
+        "found": true,
+        "claim": "cdo-notte"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-175",
+        "ref": "art. 175 c. 3",
+        "quote": "Quando l'ostacolo è localizzato entro la carreggiata, e vi sia incertezza da quale lato transitare, devono essere posti i prescritti segnali di passaggi obbligatori o consentiti (figg. II.82/a, II.82/b e II.83) diretti dalla parte dove i veicoli devono o possono transitare.",
+        "textHash": "5efd922ea9c9f80d254ace304eaebbc35ae5fc365088f48ac9df9c077d8059f2",
+        "found": true,
+        "claim": "cdo-entro"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-177",
+        "ref": "art. 177 c. 5",
+        "quote": "La testata delle isole di traffico deve essere segnalata mediante il dispositivo a luce propria di cui all'articolo 170, comma 5, o con dispositivo a luce riflessa di colore giallo.",
+        "textHash": "791041fb7d35a20bdf5ecec2fe3d72d5d8f31bbb001cddc336b699605b636727",
+        "found": true,
+        "claim": "cdo-testata"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-177",
+        "ref": "art. 177 c. 6",
+        "quote": "I dispositivi a luce riflessa, denominati delineatori speciali di ostacolo (fig. II.472), sono in genere a sezione semicircolare, per consentire una buona individuazione da diverse posizioni di avvicinamento … Devono essere completamente rifrangenti",
+        "textHash": "791041fb7d35a20bdf5ecec2fe3d72d5d8f31bbb001cddc336b699605b636727",
+        "found": true,
+        "claim": "cdo-delineatore"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-177",
+        "ref": "art. 177 c. 7",
+        "quote": "Quando viene segnalata la testata o i fronti delle isole di traffico, il delineatore speciale di ostacolo deve essere accoppiato ai vari segnali indicanti i passaggi obbligatori o consentiti",
+        "textHash": "791041fb7d35a20bdf5ecec2fe3d72d5d8f31bbb001cddc336b699605b636727",
+        "found": true,
+        "claim": "cdo-passaggi"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-34",
+        "ref": "art. 34 c. 1",
+        "quote": "Il CONO (fig. II.396) deve essere usato per delimitare ed evidenziare zone di lavoro o operazioni di manutenzione di durata non superiore ai due giorni , per il tracciamento di segnaletica orizzontale, per indicare le aree interessate da incidenti, gli incanalamenti temporanei per posti di blocco, la separazione provvisoria di opposti sensi di marcia e delimitazione di ostacoli provvisori.",
+        "textHash": "3c07a37d2a7675b87cc060d766ee00480a638474f405cbffd83786ebdd24304e",
+        "found": true,
+        "claim": "cdo-cono"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-34",
+        "ref": "art. 34 c. 1",
+        "quote": "Il cono deve essere costituito da materiali flessibili quali gomma o plastica. È di colore rosso con anelli di colore bianco retroriflettenti",
+        "textHash": "3c07a37d2a7675b87cc060d766ee00480a638474f405cbffd83786ebdd24304e",
+        "found": true,
+        "claim": "cdo-cono-aspetto"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-34",
+        "ref": "art. 34 c. 2",
+        "quote": "Il DELINEATORE FLESSIBILE (fig. II.397) deve essere usato per delimitare i sensi di marcia contigui, opposti o paralleli, o per delimitare zone di lavoro di durata superiore ai due giorni.",
+        "textHash": "3c07a37d2a7675b87cc060d766ee00480a638474f405cbffd83786ebdd24304e",
+        "found": true,
+        "claim": "cdo-flessibile"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 11,
+    "total": 11,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 17925,
+    "outputTokens": 3569,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1288
+  }
+}

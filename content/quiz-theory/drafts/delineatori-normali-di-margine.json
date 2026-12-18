@@ -1,0 +1,132 @@
+{
+  "topicSlug": "delineatori-normali-di-margine",
+  "chapterNumber": 9,
+  "title": "Delineatori di margine",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 172, 173; CdS art. 42 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 09011, 09012 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "dnm-complementari",
+      "text": "I delineatori normali di margine sono segnali complementari.",
+      "source": "reg-art-172",
+      "ref": "art. 172 c. 2",
+      "quote": "I segnali complementari si suddividono in: … delineatori normali di margine"
+    },
+    {
+      "id": "dnm-tracciato",
+      "text": "I segnali complementari servono a evidenziare il tracciato della strada.",
+      "source": "cds-art-42",
+      "ref": "art. 42 c. 1",
+      "quote": "I segnali complementari sono destinati ad evidenziare o rendere noto: … il tracciato stradale"
+    },
+    {
+      "id": "dnm-dove",
+      "text": "I delineatori normali di margine si installano fuori dei centri abitati, sui tratti dove la velocità, l'andamento della strada o il clima rendono necessario vedere da lontano l'andamento della strada.",
+      "source": "reg-art-173",
+      "ref": "art. 173 c. 1",
+      "quote": "I delineatori normali di margine (fig. II.463) devono essere installati lungo quei tronchi stradali, fuori dei centri abitati, nei quali la velocità locale predominante, l'andamento planoaltimetrico o le condizioni climatiche locali rendono necessario visualizzare a distanza l'andamento dell'asse stradale."
+    },
+    {
+      "id": "dnm-spaziatura",
+      "text": "In rettilineo i delineatori stanno a distanza costante, al massimo 50 m, e in curva sono più fitti.",
+      "source": "reg-art-173",
+      "ref": "art. 173 c. 3",
+      "quote": "I delineatori devono essere spaziati di una distanza costante in rettilineo, al massimo 50 m, ed infittiti in curva"
+    },
+    {
+      "id": "dnm-nebbia",
+      "text": "Nelle zone abitualmente nebbiose la distanza tra i delineatori va ridotta anche in rettilineo.",
+      "source": "reg-art-173",
+      "ref": "art. 173 c. 4",
+      "quote": "La spaziatura deve essere adeguatamente ridotta anche in rettilineo in zone abitualmente nebbiose."
+    },
+    {
+      "id": "dnm-margine",
+      "text": "I delineatori si mettono al limite esterno della banchina, ad almeno 50 cm dal bordo della carreggiata.",
+      "source": "reg-art-173",
+      "ref": "art. 173 c. 5",
+      "quote": "I delineatori devono essere spaziati di una distanza costante … Devono essere collocati al limite esterno della banchina e comunque a non meno di 50 cm dal bordo esterno della carreggiata."
+    },
+    {
+      "id": "dnm-aspetto",
+      "text": "I delineatori sono bianchi con una fascia nera in alto, che porta elementi rifrangenti rivolti verso il traffico.",
+      "source": "reg-art-173",
+      "ref": "art. 173 c. 7",
+      "quote": "I delineatori devono essere di colore bianco con fascia nera alta 25 cm posta nella parte superiore, nella quale devono essere inseriti elementi rifrangenti volti verso le correnti di traffico interessate"
+    },
+    {
+      "id": "dnm-senso-unico",
+      "text": "Nelle strade o carreggiate a senso unico gli elementi rifrangenti sono gialli: uno nel delineatore di destra, due uno sopra l'altro in quello di sinistra.",
+      "source": "reg-art-173",
+      "ref": "art. 173 c. 7 lett. a",
+      "quote": "nelle strade o carreggiate a senso unico: nel delineatore di destra, deve apparire un solo elemento rifrangente di colore giallo … nel delineatore di sinistra devono apparire due elementi rifrangenti gialli posti in verticale"
+    },
+    {
+      "id": "dnm-doppio-senso",
+      "text": "Nelle strade a doppio senso l'elemento rifrangente è rosso sul lato destro e bianco sul lato sinistro.",
+      "source": "reg-art-173",
+      "ref": "art. 173 c. 7 lett. b",
+      "quote": "nelle strade a doppio senso di marcia: sul lato destro deve apparire un elemento rifrangente di colore rosso, sul lato sinistro deve apparire un elemento rifrangente di colore bianco"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Fuori città, ai bordi della strada, vedi una fila di paletti bianchi con la cima nera e un catarifrangente. Sono i delineatori di margine, segnali complementari: segnano il bordo e ti fanno vedere da lontano dove va la strada, anche dove curve, velocità o nebbia la rendono difficile da leggere."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/290.gif",
+      "name": "Delineatori di margine per strada a doppio senso (catarifrangente bianco a sinistra, rosso a destra)",
+      "explanation": "Segnano i due bordi di una strada a doppio senso e ti fanno vedere da lontano l'andamento della strada."
+    },
+    {
+      "type": "heading",
+      "text": "Dove li trovi"
+    },
+    {
+      "type": "text",
+      "text": "Stanno ai margini, sul bordo esterno della banchina, a destra e a sinistra della carreggiata. Non sono mai in mezzo alla strada e non dividono la carreggiata in corsie: per quello ci sono le strisce. Non annunciano strisce pedonali, aree di sosta o altro: disegnano solo il bordo."
+    },
+    {
+      "type": "text",
+      "text": "In rettilineo sono a distanza costante, al massimo 50 metri l'uno dall'altro, e in curva si fanno più fitti. Dove c'è spesso nebbia sono più vicini anche in rettilineo. Di giorno vedi i paletti bianchi, di notte il catarifrangente brilla con i tuoi fari: servono sempre, ma più di tutto quando si vede poco."
+    },
+    {
+      "type": "heading",
+      "text": "Il colore dice il senso"
+    },
+    {
+      "type": "text",
+      "text": "Guarda il catarifrangente. Bianco a sinistra e rosso a destra: sei su una strada a doppio senso. Tutto giallo, con due elementi uno sopra l'altro a sinistra e uno solo a destra: sei su una strada o una carreggiata a senso unico."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/289.gif",
+      "name": "Delineatori di margine per strada a senso unico (gialli: due elementi a sinistra, uno a destra)",
+      "explanation": "Segnano i due bordi di una strada o carreggiata a senso unico e ti fanno vedere da lontano dove va la strada."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Giallo = senso unico; rosso e bianco = doppio senso. Non confonderli.",
+        "Stanno ai lati della strada, mai al centro, e non dividono le corsie.",
+        "In rettilineo al massimo 50 metri l'uno dall'altro, non almeno 100.",
+        "Sono utili soprattutto quando si vede poco, ma non servono solo di notte."
+      ]
+    }
+  ]
+}
