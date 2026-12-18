@@ -1,42 +1,73 @@
 {
-  "gate": "gate-v1",
+  "gate": "gate-v2",
   "topicSlug": "discese-e-passaggi-a-livello",
-  "checkedAt": "2026-12-17T01:05:30.503Z",
-  "blocksHash": "68cbd4d58499ebde9e353fa57aa2cf937a21611f51401218edff6951c1b93535",
+  "checkedAt": "2026-12-18T17:03:35.413Z",
+  "blocksHash": "832704906639ebc18ad0eb7c644cdd551be6ff306eaaa5525bf5b26026f0e38d",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
     "ok": 33,
     "total": 33,
+    "threshold": 0.9,
     "misses": []
   },
   "quotes": {
-    "found": 5,
-    "total": 5,
+    "found": 8,
+    "total": 8,
     "items": [
       {
-        "index": 5,
+        "index": 1000,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 3",
+        "quote": "In particolare, il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni e delle scuole o di altri luoghi frequentati da fanciulli indicati dagli appositi segnali, nelle forti discese",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "dp-discese"
+      },
+      {
+        "index": 1001,
         "source": "cds-art-147",
         "ref": "art. 147 c. 1",
         "quote": "Gli utenti della strada, approssimandosi ad un passaggio a livello, devono usare la massima prudenza al fine di evitare incidenti e devono osservare le segnalazioni indicate nell'art. 44.",
         "textHash": "d689f8404f56d0dcdeea8cf24af9028f6aaeafa79d52daacf35e6b5608de8604",
-        "found": true
+        "found": true,
+        "claim": "dp-prudenza"
       },
       {
-        "index": 7,
+        "index": 1002,
+        "source": "cds-art-147",
+        "ref": "art. 147 c. 3 lett. a",
+        "quote": "Gli utenti della strada non devono impegnare o attraversare un passaggio a livello protetto con barriere o semibarriere quando: a) le barriere o le semibarriere siano chiuse o in movimento di chiusura",
+        "textHash": "d689f8404f56d0dcdeea8cf24af9028f6aaeafa79d52daacf35e6b5608de8604",
+        "found": true,
+        "claim": "dp-barriere"
+      },
+      {
+        "index": 1003,
         "source": "cds-art-147",
         "ref": "art. 147 c. 4",
         "quote": "Gli utenti della strada non devono impegnare un passaggio a livello quando non hanno la possibilità di proseguire e sgombrare in breve tempo l'attraversamento e, in ogni caso, devono sollecitamente sgombrare il passaggio a livello.",
         "textHash": "d689f8404f56d0dcdeea8cf24af9028f6aaeafa79d52daacf35e6b5608de8604",
-        "found": true
+        "found": true,
+        "claim": "dp-sgombrare"
       },
       {
-        "index": 9,
+        "index": 1004,
         "source": "cds-art-147",
         "ref": "art. 147 c. 4",
-        "quote": "In caso di arresto forzato del veicolo o di intrappolamento tra le barriere, il conducente deve cercare di portarlo fuori dei binari , eventualmente anche abbattendo le barriere, o, in caso di materiale impossibilità, deve fare tutto quanto gli è possibile per evitare ogni pericolo per le persone, nonché fare in modo che i conducenti dei veicoli su rotaia siano avvisati in tempo utile dell'esistenza del pericolo.",
+        "quote": "In caso di arresto forzato del veicolo o di intrappolamento tra le barriere, il conducente deve cercare di portarlo fuori dei binari , eventualmente anche abbattendo le barriere",
         "textHash": "d689f8404f56d0dcdeea8cf24af9028f6aaeafa79d52daacf35e6b5608de8604",
-        "found": true
+        "found": true,
+        "claim": "dp-fuori-dai-binari"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-147",
+        "ref": "art. 147 c. 4",
+        "quote": "in caso di materiale impossibilità, deve fare tutto quanto gli è possibile per evitare ogni pericolo per le persone, nonché fare in modo che i conducenti dei veicoli su rotaia siano avvisati in tempo utile dell'esistenza del pericolo.",
+        "textHash": "d689f8404f56d0dcdeea8cf24af9028f6aaeafa79d52daacf35e6b5608de8604",
+        "found": true,
+        "claim": "dp-avvisare"
       },
       {
         "index": null,
@@ -57,11 +88,12 @@
     ]
   },
   "support": {
-    "ok": 3,
-    "total": 3,
+    "ok": 6,
+    "total": 6,
     "notSupported": []
   },
   "structure": [],
+  "warnings": [],
   "hintOverlap": {
     "sharedEightWordSequences": 0,
     "examples": []
@@ -69,11 +101,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 9480,
-    "outputTokens": 2178,
+    "inputTokens": 10009,
+    "outputTokens": 2455,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.0913
+    "listCostUsd": 0.0984
   }
 }

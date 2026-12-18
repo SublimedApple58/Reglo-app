@@ -1,256 +1,255 @@
 {
-  "model": "openai:gpt-5.5-2026-04-23/verifier-v3",
-  "checkedAt": "2026-12-16T23:54:37.056Z",
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T17:11:28.061Z",
   "usage": {
-    "calls": 5,
-    "inputTokens": 6741,
-    "outputTokens": 4645
+    "calls": 3,
+    "inputTokens": 10259,
+    "outputTokens": 3168,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1107
   },
   "answers": [
     {
       "id": 95002,
       "answer": "V",
-      "evidence": "Autostrade 130 km/h, strade extraurbane principali 110 km/h, strade extraurbane secondarie (e locali) 90 km/h, centri abitati 50 km/h. | Questi limiti valgono per autovetture e motocicli."
+      "evidence": "130 km/h in autostrada"
     },
     {
       "id": 95003,
       "answer": "V",
-      "evidence": "Autostrade 130 km/h, strade extraurbane principali 110 km/h, strade extraurbane secondarie (e locali) 90 km/h, centri abitati 50 km/h. | Questi limiti valgono per autovetture e motocicli."
+      "evidence": "110 sulle extraurbane principali"
     },
     {
       "id": 95004,
       "answer": "V",
-      "evidence": "Autostrade 130 km/h, strade extraurbane principali 110 km/h, strade extraurbane secondarie (e locali) 90 km/h, centri abitati 50 km/h. | Questi limiti valgono per autovetture e motocicli."
+      "evidence": "90 sulle extraurbane secondarie e locali"
     },
     {
       "id": 95005,
       "answer": "V",
-      "evidence": "Autostrade 130 km/h, strade extraurbane principali 110 km/h, strade extraurbane secondarie (e locali) 90 km/h, centri abitati 50 km/h. | Il limite in città non è «sempre» 50 né «sempre» 70: è 50, e sale fino a 70 solo dove i segnali lo dicono."
+      "evidence": "50 nei centri abitati"
     },
     {
       "id": 95006,
       "answer": "V",
-      "evidence": "Autostrade 130 km/h, strade extraurbane principali 110 km/h, strade extraurbane secondarie (e locali) 90 km/h, centri abitati 50 km/h. | gli autoveicoli fino a 3,5 tonnellate, autocarri compresi, non ci sono e seguono i limiti normali."
+      "evidence": "130 km/h in autostrada | anche per gli autocarri fino a 3,5 tonnellate"
     },
     {
       "id": 95007,
       "answer": "V",
-      "evidence": "Autostrade 130 km/h, strade extraurbane principali 110 km/h, strade extraurbane secondarie (e locali) 90 km/h, centri abitati 50 km/h. | gli autoveicoli fino a 3,5 tonnellate, autocarri compresi, non ci sono e seguono i limiti normali."
+      "evidence": "110 sulle extraurbane principali | anche per gli autocarri fino a 3,5 tonnellate"
     },
     {
       "id": 95008,
       "answer": "V",
-      "evidence": "Autostrade 130 km/h, strade extraurbane principali 110 km/h, strade extraurbane secondarie (e locali) 90 km/h, centri abitati 50 km/h. | gli autoveicoli fino a 3,5 tonnellate, autocarri compresi, non ci sono e seguono i limiti normali."
+      "evidence": "90 sulle extraurbane secondarie e locali | anche per gli autocarri fino a 3,5 tonnellate"
     },
     {
       "id": 95009,
       "answer": "V",
-      "evidence": "Autostrade 130 km/h, strade extraurbane principali 110 km/h, strade extraurbane secondarie (e locali) 90 km/h, centri abitati 50 km/h. | Questi limiti valgono per autovetture e motocicli."
+      "evidence": "Città 50, fino a 70 con i cartelli: vale anche per moto e autocarri fino a 3,5 t"
     },
     {
       "id": 95010,
       "answer": "V",
-      "evidence": "Sulle autostrade a tre corsie più corsia di emergenza per senso di marcia, con il controllo della velocità media, l'ente che gestisce la strada può alzare il limite fino a 150 km/h, se il tracciato lo consente e mettendo gli appositi segnali."
+      "evidence": "In autostrada si può arrivare a 150 km/h, ma solo dove i cartelli lo dicono"
     },
     {
       "id": 95011,
       "answer": "V",
-      "evidence": "Sulle strade urbane che per come sono costruite lo consentono, il limite si può alzare fino a 70 km/h, mettendo gli appositi segnali."
+      "evidence": "su strade urbane costruite per andare più veloci, dove ci sono i cartelli, può arrivare a 70"
     },
     {
       "id": 95012,
       "answer": "V",
-      "evidence": "Con precipitazioni di qualsiasi tipo (pioggia, neve, grandine) il limite scende a 110 km/h in autostrada e a 90 km/h sulle extraurbane principali."
+      "evidence": "il limite scende: 110 km/h in autostrada e 90 sulle extraurbane principali"
     },
     {
       "id": 95013,
       "answer": "V",
-      "evidence": "Con precipitazioni di qualsiasi tipo (pioggia, neve, grandine) il limite scende a 110 km/h in autostrada e a 90 km/h sulle extraurbane principali."
+      "evidence": "il limite scende: 110 km/h in autostrada e 90 sulle extraurbane principali"
     },
     {
       "id": 95014,
       "answer": "V",
-      "evidence": "Ciclomotori: massimo 45 km/h."
+      "evidence": "Il ciclomotore non supera i 45 km/h"
     },
     {
       "id": 95015,
       "answer": "V",
-      "evidence": "Quadricicli: massimo 80 km/h fuori dai centri abitati."
+      "evidence": "I quadricicli, fuori dai centri abitati, hanno 80 km/h"
     },
     {
       "id": 95016,
       "answer": "F",
-      "evidence": "I 150 km/h non valgono su «qualsiasi» autostrada, solo sui tratti segnalati."
+      "evidence": "Non su qualsiasi autostrada"
     },
     {
       "id": 95017,
       "answer": "F",
-      "evidence": "strade extraurbane principali 110 km/h"
+      "evidence": "110 sulle extraurbane principali"
     },
     {
       "id": 95018,
       "answer": "F",
-      "evidence": "strade extraurbane secondarie (e locali) 90 km/h"
+      "evidence": "90 sulle extraurbane secondarie e locali"
     },
     {
       "id": 95019,
       "answer": "F",
-      "evidence": "Il limite in città non è «sempre» 50 né «sempre» 70"
+      "evidence": "il limite in città non è «sempre» 50 né «sempre» 70"
     },
     {
       "id": 95020,
       "answer": "F",
-      "evidence": "Il limite in città non è «sempre» 50 né «sempre» 70"
+      "evidence": "il limite in città non è «sempre» 50 né «sempre» 70"
     },
     {
       "id": 95021,
       "answer": "F",
-      "evidence": "Quadricicli: massimo 80 km/h fuori dai centri abitati."
+      "evidence": "I quadricicli, fuori dai centri abitati, hanno 80 km/h"
     },
     {
       "id": 95022,
       "answer": "F",
-      "evidence": "Non esistono limiti generali di 60 km/h in città, di 80 km/h sulle strade urbane o di 40 km/h per gli autocarri in città."
+      "evidence": "Città 50, fino a 70 con i cartelli: vale anche per moto e autocarri fino a 3,5 t"
     },
     {
       "id": 95023,
       "answer": "F",
-      "evidence": "gli autoveicoli fino a 3,5 tonnellate, autocarri compresi, non ci sono e seguono i limiti normali | Autostrade 130 km/h"
+      "evidence": "130 km/h in autostrada | anche per gli autocarri fino a 3,5 tonnellate"
     },
     {
       "id": 95024,
       "answer": "F",
-      "evidence": "gli autoveicoli fino a 3,5 tonnellate, autocarri compresi, non ci sono e seguono i limiti normali | strade extraurbane principali 110 km/h"
+      "evidence": "110 sulle extraurbane principali | anche per gli autocarri fino a 3,5 tonnellate"
     },
     {
       "id": 95025,
       "answer": "F",
-      "evidence": "gli autoveicoli fino a 3,5 tonnellate, autocarri compresi, non ci sono e seguono i limiti normali | centri abitati 50 km/h"
+      "evidence": "Città 50, fino a 70 con i cartelli: vale anche per moto e autocarri fino a 3,5 t"
     },
     {
       "id": 95026,
       "answer": "F",
-      "evidence": "Non esistono limiti generali di 60 km/h in città"
+      "evidence": "Non esistono limiti generali di 60 in città"
     },
     {
       "id": 95027,
       "answer": "F",
-      "evidence": "Macchine agricole e macchine operatrici: massimo 40 km/h se montate su pneumatici o su sistemi equipollenti"
+      "evidence": "Le macchine agricole e operatrici su gomme vanno al massimo a 40"
     },
     {
       "id": 95028,
       "answer": "F",
-      "evidence": "Macchine agricole e macchine operatrici: massimo 40 km/h se montate su pneumatici o su sistemi equipollenti"
+      "evidence": "Le macchine agricole e operatrici su gomme vanno al massimo a 40"
     },
     {
       "id": 95029,
       "answer": "V",
-      "evidence": "macchine agricole gommate non 50 ma 40 km/h"
+      "evidence": "Le macchine agricole e operatrici su gomme vanno al massimo a 40"
     },
     {
       "id": 95030,
       "answer": "V",
-      "evidence": "Macchine agricole e macchine operatrici: massimo 40 km/h se montate su pneumatici o su sistemi equipollenti"
+      "evidence": "Le macchine agricole e operatrici su gomme vanno al massimo a 40"
     },
     {
       "id": 95071,
       "answer": "V",
-      "evidence": "Sulle autostrade a tre corsie più corsia di emergenza per senso di marcia, con il controllo della velocità media, l'ente che gestisce la strada può alzare il limite fino a 150 km/h"
+      "evidence": "In autostrada si può arrivare a 150 km/h, ma solo dove i cartelli lo dicono"
     },
     {
       "id": 95072,
       "answer": "V",
-      "evidence": "Autostrade 130 km/h, strade extraurbane principali 110 km/h"
+      "evidence": "130 km/h in autostrada"
     },
     {
       "id": 95073,
       "answer": "V",
-      "evidence": "centri abitati 50 km/h"
+      "evidence": "50 nei centri abitati"
     },
     {
       "id": 95074,
       "answer": "V",
-      "evidence": "Ciclomotori: massimo 45 km/h."
+      "evidence": "Il ciclomotore non supera i 45 km/h"
     },
     {
       "id": 95075,
       "answer": "V",
-      "evidence": "Macchine agricole e macchine operatrici: massimo 40 km/h se montate su pneumatici"
+      "evidence": "Le macchine agricole e operatrici su gomme vanno al massimo a 40"
     },
     {
       "id": 95076,
       "answer": "V",
-      "evidence": "Con precipitazioni di qualsiasi tipo (pioggia, neve, grandine) il limite scende a 110 km/h in autostrada"
+      "evidence": "il limite scende: 110 km/h in autostrada"
     },
     {
       "id": 95077,
       "answer": "V",
-      "evidence": "Con precipitazioni di qualsiasi tipo (pioggia, neve, grandine) il limite scende a 110 km/h in autostrada e a 90 km/h sulle extraurbane principali."
+      "evidence": "Extraurbana principale 110 (90 con pioggia o grandine)"
     },
     {
       "id": 95078,
       "answer": "V",
-      "evidence": "Sulle strade urbane che per come sono costruite lo consentono, il limite si può alzare fino a 70 km/h, mettendo gli appositi segnali."
+      "evidence": "dove ci sono i cartelli, può arrivare a 70"
     },
     {
       "id": 95079,
       "answer": "V",
-      "evidence": "strade extraurbane principali 110 km/h"
+      "evidence": "110 sulle extraurbane principali"
     },
     {
       "id": 95080,
       "answer": "F",
-      "evidence": "Non esistono limiti generali di 60 km/h in città, di 80 km/h sulle strade urbane"
+      "evidence": "Non esistono limiti generali di 60 in città o di 80 sulle strade urbane"
     },
     {
       "id": 95081,
       "answer": "F",
-      "evidence": "I quadricicli fuori città non hanno 70 km/h ma 80 km/h"
+      "evidence": "I quadricicli, fuori dai centri abitati, hanno 80 km/h"
     },
     {
       "id": 95082,
       "answer": "F",
-      "evidence": "I 150 km/h non valgono su «qualsiasi» autostrada, solo sui tratti segnalati."
+      "evidence": "Non su qualsiasi autostrada"
     }
   ],
   "support": [
     {
-      "index": 2,
+      "index": 1000,
       "supported": true,
       "note": ""
     },
     {
-      "index": 4,
+      "index": 1001,
       "supported": true,
       "note": ""
     },
     {
-      "index": 6,
+      "index": 1002,
       "supported": true,
       "note": ""
     },
     {
-      "index": 7,
+      "index": 1003,
       "supported": true,
       "note": ""
     },
     {
-      "index": 9,
+      "index": 1004,
       "supported": true,
       "note": ""
     },
     {
-      "index": 11,
+      "index": 1005,
       "supported": true,
       "note": ""
     },
     {
-      "index": 12,
-      "supported": true,
-      "note": ""
-    },
-    {
-      "index": 13,
+      "index": 1006,
       "supported": true,
       "note": ""
     }

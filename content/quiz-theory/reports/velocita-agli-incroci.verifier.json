@@ -1,51 +1,65 @@
 {
-  "model": "openai:gpt-5.5-2026-04-23/verifier-v3",
-  "checkedAt": "2026-12-17T00:02:55.356Z",
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T17:11:56.714Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 1690,
-    "outputTokens": 400
+    "inputTokens": 6740,
+    "outputTokens": 959,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0457
   },
   "answers": [
     {
       "id": 95147,
       "answer": "V",
-      "evidence": "Se attraversi un incrocio ad alta velocità, anche avendo la precedenza, e c'è un incidente, non si può escludere un concorso di colpa"
+      "evidence": "non si può escludere un concorso di colpa"
     },
     {
       "id": 95148,
       "answer": "V",
-      "evidence": "I limiti massimi di velocità su autostrade e strade extraurbane non sono uguali in tutti gli Stati d'Europa"
+      "evidence": "non sono uguali in tutti gli Stati d'Europa"
     },
     {
       "id": 95149,
       "answer": "F",
-      "evidence": "Falso che chi ha la precedenza e passa forte sia del tutto privo di responsabilità"
+      "evidence": "avere la precedenza non ti mette al riparo: non si può escludere un concorso di colpa"
     },
     {
       "id": 95150,
       "answer": "F",
-      "evidence": "Falso che la colpa sia solo di chi arrivava dalla strada senza precedenza"
+      "evidence": "Non è vero che la colpa è tutta di chi arrivava dalla strada senza precedenza"
     },
     {
       "id": 95151,
       "answer": "F",
-      "evidence": "Anche chi ha la precedenza deve rallentare e fare attenzione"
+      "evidence": "anche con il diritto di precedenza hai l'obbligo di moderare la velocità"
     },
     {
       "id": 95152,
       "answer": "F",
-      "evidence": "Falso che la colpa sia solo di chi arrivava dalla strada senza precedenza, o di chi è entrato per primo nell'incrocio"
+      "evidence": "nemmeno che conta chi è entrato per primo nell'incrocio"
     }
   ],
   "support": [
     {
-      "index": 1,
+      "index": 1000,
       "supported": true,
       "note": ""
     },
     {
-      "index": 2,
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
       "supported": true,
       "note": ""
     }

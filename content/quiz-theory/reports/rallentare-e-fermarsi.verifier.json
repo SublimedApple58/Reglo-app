@@ -1,175 +1,190 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-17T01:02:53.422Z",
+  "checkedAt": "2026-12-18T17:10:42.779Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 8190,
-    "outputTokens": 1786,
+    "inputTokens": 9174,
+    "outputTokens": 2045,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.0748
+    "listCostUsd": 0.0832
   },
   "answers": [
     {
       "id": 94990,
       "answer": "V",
-      "evidence": "Il conducente deve ridurre la velocità e, se occorre, fermarsi: quando è difficile incrociare un altro veicolo"
+      "evidence": "Succede quando incrociare un altro veicolo è difficile"
     },
     {
       "id": 94991,
       "answer": "V",
-      "evidence": "vicino agli attraversamenti pedonali"
+      "evidence": "vicino alle strisce pedonali"
     },
     {
       "id": 94992,
       "answer": "V",
-      "evidence": "quando i pedoni sul percorso tardano a spostarsi o sembrano incerti"
+      "evidence": "quando un pedone davanti a te tarda a spostarsi o sembra incerto"
     },
     {
       "id": 94993,
       "answer": "V",
-      "evidence": "quando i pedoni sul percorso tardano a spostarsi o sembrano incerti"
+      "evidence": "quando un pedone davanti a te tarda a spostarsi o sembra incerto"
     },
     {
       "id": 94994,
       "answer": "V",
-      "evidence": "quando gli animali sulla strada si spaventano al suo arrivo"
+      "evidence": "quando un animale sulla strada si spaventa mentre arrivi"
     },
     {
       "id": 94995,
       "answer": "V",
-      "evidence": "Lo stesso vale quando resti abbagliato: se non vedi, rallenta e, se serve, fermati."
+      "evidence": "Lo stesso se resti abbagliato: se non vedi, rallenti e, se serve, ti fermi"
     },
     {
       "id": 94996,
       "answer": "F",
-      "evidence": "Non c'è l'obbligo di rallentare e fermarsi davanti a ogni passo carrabile"
+      "evidence": "Non è un obbligo, invece, davanti a ogni passo carrabile"
     },
     {
       "id": 94998,
       "answer": "F",
-      "evidence": "su ogni cavalcavia"
+      "evidence": "Non è un obbligo, invece, davanti a ogni passo carrabile, su ogni cavalcavia"
     },
     {
       "id": 94999,
       "answer": "F",
-      "evidence": "davanti agli autovelox o a qualunque segnale stradale"
+      "evidence": "davanti a un autovelox o a un cartello qualsiasi"
     },
     {
       "id": 95000,
       "answer": "F",
-      "evidence": "davanti agli autovelox o a qualunque segnale stradale"
+      "evidence": "davanti a un autovelox o a un cartello qualsiasi"
     },
     {
       "id": 95001,
       "answer": "F",
-      "evidence": "all'uscita dei centri abitati"
+      "evidence": "su ogni cavalcavia, all'uscita dai paesi"
     },
     {
       "id": 95058,
       "answer": "V",
-      "evidence": "Il conducente non deve circolare così piano da essere d'intralcio o di pericolo per il normale flusso della circolazione."
+      "evidence": "Non devi andare così piano da intralciare o mettere in pericolo chi viaggia con te"
     },
     {
       "id": 95059,
       "answer": "V",
-      "evidence": "negli incroci si rallenta e, se occorre, ci si ferma per lasciar passare i veicoli che hanno la precedenza"
+      "evidence": "E all'incrocio rallenti e, se occorre, ti fermi per far passare chi ha la precedenza"
     },
     {
       "id": 95060,
       "answer": "F",
-      "evidence": "riguarda le luci, non l'obbligo di fermarsi"
+      "evidence": "E l'orario del tramonto o dell'alba conta per le luci, non per fermarsi"
     },
     {
       "id": 95061,
       "answer": "F",
-      "evidence": "La velocità non si regola in base al tipo di alimentazione del motore"
+      "evidence": "La velocità non la scegli in base all'alimentazione del motore"
     },
     {
       "id": 95062,
       "answer": "F",
-      "evidence": "al tipo di cambio o alla velocità di chi ti segue"
+      "evidence": "né a quanto va veloce chi ti segue"
     },
     {
       "id": 95187,
       "answer": "V",
-      "evidence": "Diminuisci subito la velocità, così puoi fermarti se serve."
+      "evidence": "Diminuisci subito la velocità, così puoi fermarti se serve"
     },
     {
       "id": 95188,
       "answer": "V",
-      "evidence": "Diminuisci subito la velocità, così puoi fermarti se serve."
+      "evidence": "Diminuisci subito la velocità, così puoi fermarti se serve"
     },
     {
       "id": 95189,
       "answer": "V",
-      "evidence": "pensa che dietro può arrivare di corsa un bambino"
+      "evidence": "pensa al bambino che può corrergli dietro"
     },
     {
       "id": 95190,
       "answer": "V",
-      "evidence": "Rallenta in modo progressivo: una frenata di colpo fa rischiare il tamponamento da chi ti segue."
+      "evidence": "Rallenta in modo progressivo: una frenata secca ti fa rischiare il tamponamento da chi ti segue"
     },
     {
       "id": 95191,
       "answer": "F",
-      "evidence": "Col pallone non si sterza di colpo"
+      "evidence": "Non sterzi di colpo e non invadi la corsia opposta per schivarlo"
     },
     {
       "id": 95192,
       "answer": "F",
-      "evidence": "non si invade la corsia opposta per evitarlo"
+      "evidence": "Non sterzi di colpo e non invadi la corsia opposta per schivarlo"
     },
     {
       "id": 95193,
       "answer": "F",
-      "evidence": "Non è vero che non serve rallentare per paura del tamponamento"
+      "evidence": "Diminuisci subito la velocità, così puoi fermarti se serve"
     },
     {
       "id": 95194,
       "answer": "F",
-      "evidence": "non c'è da accendere subito le quattro frecce"
+      "evidence": "Le quattro frecce non servono: serve rallentare"
     },
     {
       "id": 95195,
       "answer": "V",
-      "evidence": "Passare rasente a un'auto parcheggiata con qualcuno a bordo è pericoloso: una portiera si può aprire all'improvviso."
+      "evidence": "Passare rasente a un'auto parcheggiata con qualcuno a bordo è pericoloso: una portiera si può aprire all'improvviso"
     },
     {
       "id": 95196,
       "answer": "V",
-      "evidence": "Le auto in sosta possono anche nascondere un pedone col passeggino o una persona in carrozzina che sta per attraversare."
+      "evidence": "Le auto in sosta possono nascondere anche un pedone col passeggino o una persona in carrozzina pronta ad attraversare"
     },
     {
       "id": 95197,
       "answer": "F",
-      "evidence": "Il pericolo c'è anche andando piano | E passare vicino piano non lo rende innocuo."
+      "evidence": "Lo è anche se vai piano"
     },
     {
       "id": 95198,
       "answer": "F",
-      "evidence": "solo con una portiera già aperta"
+      "evidence": "anche se le portiere sono chiuse e nessuno è ancora sceso"
     },
     {
       "id": 95199,
       "answer": "F",
-      "evidence": "solo quando qualcuno è già sceso"
+      "evidence": "anche se le portiere sono chiuse e nessuno è ancora sceso"
     },
     {
       "id": 95200,
       "answer": "F",
-      "evidence": "il rischio della portiera non c'è solo ad alta velocità"
+      "evidence": "Lo è anche se vai piano"
     }
   ],
   "support": [
     {
-      "index": 2,
+      "index": 1000,
       "supported": true,
       "note": ""
     },
     {
-      "index": 6,
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
       "supported": true,
       "note": ""
     }

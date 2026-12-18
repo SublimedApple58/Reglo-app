@@ -1,99 +1,112 @@
 {
-  "gate": "gate-v1",
+  "gate": "gate-v2",
+  "topicSlug": "limiti-per-strada",
+  "checkedAt": "2026-12-18T17:11:28.072Z",
+  "blocksHash": "4d1b8a28d58ecb54dc6009842cfcfac93388a2073b56b26ba620971fbfcce481",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
-  "quotes": {
-    "found": 8,
-    "items": [
-      {
-        "ref": "art. 142 c. 1",
-        "found": true,
-        "index": 2,
-        "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali, i 90 km/h per le strade extraurbane secondarie e per le strade extraurbane locali, ed i 50 km/h per le strade nei centri abitati",
-        "source": "cds-art-142",
-        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5"
-      },
-      {
-        "ref": "art. 142 c. 3 lett. g",
-        "found": true,
-        "index": 4,
-        "quote": "autoveicoli destinati al trasporto di cose o ad altri usi, di massa complessiva a pieno carico superiore a 3,5 t e fino a 12 t: 80 km/h fuori dei centri abitati; 100 km/h sulle autostrade",
-        "source": "cds-art-142",
-        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5"
-      },
-      {
-        "ref": "art. 142 c. 1",
-        "found": true,
-        "index": 6,
-        "quote": "con la possibilità di elevare tale limite fino ad un massimo di 70 km/h per le strade urbane le cui caratteristiche costruttive e funzionali lo consentano, previa installazione degli appositi segnali",
-        "source": "cds-art-142",
-        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5"
-      },
-      {
-        "ref": "art. 142 c. 1",
-        "found": true,
-        "index": 7,
-        "quote": "Sulle autostrade a tre corsie più corsia di emergenza per ogni senso di marcia, dotate di apparecchiature debitamente omologate per il calcolo della velocità media di percorrenza su tratti determinati, gli enti proprietari o concessionari possono elevare il limite massimo di velocità fino a 150 km/h sulla base delle caratteristiche progettuali ed effettive del tracciato, previa installazione degli appositi segnali",
-        "source": "cds-art-142",
-        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5"
-      },
-      {
-        "ref": "art. 142 c. 1",
-        "found": true,
-        "index": 9,
-        "quote": "In caso di precipitazioni atmosferiche di qualsiasi natura, la velocità massima non può superare i 110 km/h per le autostrade ed i 90 km/h per le strade extraurbane principali.",
-        "source": "cds-art-142",
-        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5"
-      },
-      {
-        "ref": "art. 142 c. 3 lett. a",
-        "found": true,
-        "index": 11,
-        "quote": "ciclomotori: 45 km/h;",
-        "source": "cds-art-142",
-        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5"
-      },
-      {
-        "ref": "art. 142 c. 3 lett. c",
-        "found": true,
-        "index": 12,
-        "quote": "macchine agricole e macchine operatrici: 40 km/h se montati su pneumatici o su altri sistemi equipollenti; 15 km/h in tutti gli altri casi;",
-        "source": "cds-art-142",
-        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5"
-      },
-      {
-        "ref": "art. 142 c. 3 lett. d",
-        "found": true,
-        "index": 13,
-        "quote": "quadricicli: 80 km/h fuori dei centri abitati;",
-        "source": "cds-art-142",
-        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5"
-      }
-    ],
-    "total": 8
-  },
-  "support": {
-    "ok": 8,
-    "total": 8,
-    "notSupported": []
-  },
-  "failures": [],
-  "checkedAt": "2026-12-16T23:54:37.060Z",
   "questions": {
     "ok": 41,
     "total": 41,
+    "threshold": 0.9,
     "misses": []
   },
-  "structure": [],
-  "topicSlug": "limiti-per-strada",
-  "blocksHash": "6835857796bce8e2641742d47872b3f913f4a15fa8133d0beed7849242cffc1b",
-  "verifiedBy": "openai:gpt-5.5-2026-04-23/verifier-v3",
-  "hintOverlap": {
-    "examples": [],
-    "sharedEightWordSequences": 0
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 1",
+        "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali, i 90 km/h per le strade extraurbane secondarie e per le strade extraurbane locali, ed i 50 km/h per le strade nei centri abitati",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true,
+        "claim": "ls-quattro"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 1",
+        "quote": "ed i 50 km/h per le strade nei centri abitati, con la possibilità di elevare tale limite fino ad un massimo di 70 km/h per le strade urbane le cui caratteristiche costruttive e funzionali lo consentano, previa installazione degli appositi segnali",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true,
+        "claim": "ls-settanta"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 1",
+        "quote": "Sulle autostrade a tre corsie più corsia di emergenza per ogni senso di marcia, dotate di apparecchiature debitamente omologate per il calcolo della velocità media di percorrenza su tratti determinati, gli enti proprietari o concessionari possono elevare il limite massimo di velocità fino a 150 km/h sulla base delle caratteristiche progettuali ed effettive del tracciato, previa installazione degli appositi segnali",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true,
+        "claim": "ls-centocinquanta"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 1",
+        "quote": "In caso di precipitazioni atmosferiche di qualsiasi natura, la velocità massima non può superare i 110 km/h per le autostrade ed i 90 km/h per le strade extraurbane principali.",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true,
+        "claim": "ls-precipitazioni"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 2",
+        "quote": "Entro i limiti massimi suddetti, gli enti proprietari della strada possono fissare, provvedendo anche alla relativa segnalazione, limiti di velocità minimi e limiti di velocità massimi, diversi da quelli fissati al comma 1, in determinate strade e tratti di strada",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true,
+        "claim": "ls-segnalati"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 3 lett. a, c, d",
+        "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate: a) ciclomotori: 45 km/h; … c) macchine agricole e macchine operatrici: 40 km/h se montati su pneumatici o su altri sistemi equipollenti; 15 km/h in tutti gli altri casi; d) quadricicli: 80 km/h fuori dei centri abitati;",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true,
+        "claim": "ls-categorie"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 3 lett. g",
+        "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate: … g) autoveicoli destinati al trasporto di cose o ad altri usi, di massa complessiva a pieno carico superiore a 3,5 t e fino a 12 t: 80 km/h fuori dei centri abitati; 100 km/h sulle autostrade;",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true,
+        "claim": "ls-oltre-35"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
   },
+  "support": {
+    "ok": 7,
+    "total": 7,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
   "verifierUsage": {
-    "calls": 5,
-    "inputTokens": 6741,
-    "outputTokens": 4645
+    "calls": 3,
+    "inputTokens": 10259,
+    "outputTokens": 3168,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1107
   }
 }

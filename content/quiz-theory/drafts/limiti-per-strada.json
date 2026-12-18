@@ -2,121 +2,116 @@
   "topicSlug": "limiti-per-strada",
   "chapterNumber": 11,
   "title": "I limiti per ogni tipo di strada",
-  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
-  "inputs": "Solo CdS art. 142 (snapshot Normattiva) e le domande ministeriali dei codici 11004 e 11009. Nessuna spiegazione di terzi.",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 142 (snapshot Normattiva), D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 11004 e 11009. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ls-quattro",
+      "text": "La velocità massima non può superare 130 km/h in autostrada, 110 km/h sulle extraurbane principali, 90 km/h sulle extraurbane secondarie e locali e 50 km/h nei centri abitati.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali, i 90 km/h per le strade extraurbane secondarie e per le strade extraurbane locali, ed i 50 km/h per le strade nei centri abitati"
+    },
+    {
+      "id": "ls-settanta",
+      "text": "Sulle strade urbane che per costruzione e funzione lo consentono il limite di 50 km/h si può elevare fino a 70 km/h, installando gli appositi segnali.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "ed i 50 km/h per le strade nei centri abitati, con la possibilità di elevare tale limite fino ad un massimo di 70 km/h per le strade urbane le cui caratteristiche costruttive e funzionali lo consentano, previa installazione degli appositi segnali"
+    },
+    {
+      "id": "ls-centocinquanta",
+      "text": "Sulle autostrade a tre corsie più corsia di emergenza per senso di marcia, con apparecchi per la velocità media, gli enti possono elevare il limite fino a 150 km/h, installando gli appositi segnali.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "Sulle autostrade a tre corsie più corsia di emergenza per ogni senso di marcia, dotate di apparecchiature debitamente omologate per il calcolo della velocità media di percorrenza su tratti determinati, gli enti proprietari o concessionari possono elevare il limite massimo di velocità fino a 150 km/h sulla base delle caratteristiche progettuali ed effettive del tracciato, previa installazione degli appositi segnali"
+    },
+    {
+      "id": "ls-precipitazioni",
+      "text": "Con precipitazioni atmosferiche di qualsiasi natura la velocità massima non può superare 110 km/h in autostrada e 90 km/h sulle extraurbane principali.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "In caso di precipitazioni atmosferiche di qualsiasi natura, la velocità massima non può superare i 110 km/h per le autostrade ed i 90 km/h per le strade extraurbane principali."
+    },
+    {
+      "id": "ls-segnalati",
+      "text": "Entro i limiti massimi, gli enti proprietari della strada possono fissare e segnalare limiti minimi e massimi diversi su determinate strade e tratti.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 2",
+      "quote": "Entro i limiti massimi suddetti, gli enti proprietari della strada possono fissare, provvedendo anche alla relativa segnalazione, limiti di velocità minimi e limiti di velocità massimi, diversi da quelli fissati al comma 1, in determinate strade e tratti di strada"
+    },
+    {
+      "id": "ls-categorie",
+      "text": "Alcune categorie di veicoli hanno limiti propri: ciclomotori 45 km/h; macchine agricole e operatrici 40 km/h se su pneumatici o sistemi equivalenti, 15 km/h negli altri casi; quadricicli 80 km/h fuori dai centri abitati.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 3 lett. a, c, d",
+      "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate: a) ciclomotori: 45 km/h; … c) macchine agricole e macchine operatrici: 40 km/h se montati su pneumatici o su altri sistemi equipollenti; 15 km/h in tutti gli altri casi; d) quadricicli: 80 km/h fuori dei centri abitati;"
+    },
+    {
+      "id": "ls-oltre-35",
+      "text": "Gli autoveicoli per trasporto di cose o altri usi di massa complessiva a pieno carico oltre 3,5 t e fino a 12 t non possono superare 80 km/h fuori dai centri abitati e 100 km/h in autostrada.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 3 lett. g",
+      "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate: … g) autoveicoli destinati al trasporto di cose o ad altri usi, di massa complessiva a pieno carico superiore a 3,5 t e fino a 12 t: 80 km/h fuori dei centri abitati; 100 km/h sulle autostrade;"
+    }
+  ],
   "blocks": [
     {
       "type": "text",
-      "text": "Ogni tipo di strada ha il suo limite massimo. Vale «salvo diversa segnalazione»: un cartello può abbassarlo, e in pochi casi previsti dalla legge alzarlo."
-    },
-    {
-      "type": "heading",
-      "text": "I quattro limiti da sapere"
-    },
-    {
-      "type": "rule",
-      "text": "Autostrade 130 km/h, strade extraurbane principali 110 km/h, strade extraurbane secondarie (e locali) 90 km/h, centri abitati 50 km/h.",
-      "source": {
-        "source": "cds-art-142",
-        "ref": "art. 142 c. 1",
-        "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali, i 90 km/h per le strade extraurbane secondarie e per le strade extraurbane locali, ed i 50 km/h per le strade nei centri abitati"
-      }
+      "text": "Ogni tipo di strada ha il suo limite massimo, che vale salvo diversa segnalazione: un cartello può cambiarlo per un tratto. Sono quattro numeri da sapere a memoria."
     },
     {
       "type": "text",
-      "text": "Questi limiti valgono per autovetture e motocicli. Il Codice dà limiti più bassi solo ad alcune categorie di veicoli, elencate qui sotto e nel tema dei veicoli pesanti: gli autoveicoli fino a 3,5 tonnellate, autocarri compresi, non ci sono e seguono i limiti normali."
-    },
-    {
-      "type": "rule",
-      "text": "Gli autoveicoli per trasporto di cose o altri usi oltre 3,5 t e fino a 12 t hanno un limite proprio: 80 km/h fuori dai centri abitati e 100 km/h in autostrada.",
-      "source": {
-        "source": "cds-art-142",
-        "ref": "art. 142 c. 3 lett. g",
-        "quote": "autoveicoli destinati al trasporto di cose o ad altri usi, di massa complessiva a pieno carico superiore a 3,5 t e fino a 12 t: 80 km/h fuori dei centri abitati; 100 km/h sulle autostrade"
-      }
+      "text": "130 km/h in autostrada, 110 sulle extraurbane principali, 90 sulle extraurbane secondarie e locali, 50 nei centri abitati. Valgono per auto e moto, e anche per gli autocarri fino a 3,5 tonnellate: i limiti più bassi per i mezzi pesanti partono sopra le 3,5 tonnellate."
     },
     {
       "type": "heading",
-      "text": "Quando il limite sale: 70 in città, 150 in autostrada"
+      "text": "Quando il limite sale"
     },
     {
-      "type": "rule",
-      "text": "Sulle strade urbane che per come sono costruite lo consentono, il limite si può alzare fino a 70 km/h, mettendo gli appositi segnali.",
-      "source": {
-        "source": "cds-art-142",
-        "ref": "art. 142 c. 1",
-        "quote": "con la possibilità di elevare tale limite fino ad un massimo di 70 km/h per le strade urbane le cui caratteristiche costruttive e funzionali lo consentano, previa installazione degli appositi segnali"
-      }
+      "type": "text",
+      "text": "In città il limite è 50, ma su strade urbane costruite per andare più veloci, dove ci sono i cartelli, può arrivare a 70. Per questo il limite in città non è «sempre» 50 né «sempre» 70. Non esistono limiti generali di 60 in città o di 80 sulle strade urbane."
     },
     {
-      "type": "rule",
-      "text": "Sulle autostrade a tre corsie più corsia di emergenza per senso di marcia, con il controllo della velocità media, l'ente che gestisce la strada può alzare il limite fino a 150 km/h, se il tracciato lo consente e mettendo gli appositi segnali.",
-      "source": {
-        "source": "cds-art-142",
-        "ref": "art. 142 c. 1",
-        "quote": "Sulle autostrade a tre corsie più corsia di emergenza per ogni senso di marcia, dotate di apparecchiature debitamente omologate per il calcolo della velocità media di percorrenza su tratti determinati, gli enti proprietari o concessionari possono elevare il limite massimo di velocità fino a 150 km/h sulla base delle caratteristiche progettuali ed effettive del tracciato, previa installazione degli appositi segnali"
-      }
+      "type": "text",
+      "text": "In autostrada si può arrivare a 150 km/h, ma solo dove i cartelli lo dicono: tratti a tre corsie più quella di emergenza, con il controllo della velocità media. Non su qualsiasi autostrada."
     },
     {
       "type": "heading",
-      "text": "Quando piove, nevica o grandina"
+      "text": "Con pioggia, neve, grandine"
     },
     {
-      "type": "rule",
-      "text": "Con precipitazioni di qualsiasi tipo (pioggia, neve, grandine) il limite scende a 110 km/h in autostrada e a 90 km/h sulle extraurbane principali.",
-      "source": {
-        "source": "cds-art-142",
-        "ref": "art. 142 c. 1",
-        "quote": "In caso di precipitazioni atmosferiche di qualsiasi natura, la velocità massima non può superare i 110 km/h per le autostrade ed i 90 km/h per le strade extraurbane principali."
-      }
+      "type": "text",
+      "text": "Quando cade qualunque cosa dal cielo, pioggia, neve o grandine, il limite scende: 110 km/h in autostrada e 90 sulle extraurbane principali."
     },
     {
       "type": "heading",
       "text": "Veicoli con un limite proprio"
     },
     {
-      "type": "rule",
-      "text": "Ciclomotori: massimo 45 km/h.",
-      "source": {
-        "source": "cds-art-142",
-        "ref": "art. 142 c. 3 lett. a",
-        "quote": "ciclomotori: 45 km/h;"
-      }
+      "type": "text",
+      "text": "Il ciclomotore non supera i 45 km/h. Le macchine agricole e operatrici su gomme vanno al massimo a 40, le altre a 15. I quadricicli, fuori dai centri abitati, hanno 80 km/h."
     },
     {
-      "type": "rule",
-      "text": "Macchine agricole e macchine operatrici: massimo 40 km/h se montate su pneumatici o su sistemi equipollenti, 15 km/h in tutti gli altri casi.",
-      "source": {
-        "source": "cds-art-142",
-        "ref": "art. 142 c. 3 lett. c",
-        "quote": "macchine agricole e macchine operatrici: 40 km/h se montati su pneumatici o su altri sistemi equipollenti; 15 km/h in tutti gli altri casi;"
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Quadricicli: massimo 80 km/h fuori dai centri abitati.",
-      "source": {
-        "source": "cds-art-142",
-        "ref": "art. 142 c. 3 lett. d",
-        "quote": "quadricicli: 80 km/h fuori dei centri abitati;"
-      }
-    },
-    {
-      "type": "quizTrap",
-      "text": "Il limite in città non è «sempre» 50 né «sempre» 70: è 50, e sale fino a 70 solo dove i segnali lo dicono. Non esistono limiti generali di 60 km/h in città, di 80 km/h sulle strade urbane o di 40 km/h per gli autocarri in città."
-    },
-    {
-      "type": "quizTrap",
-      "text": "I 150 km/h non valgono su «qualsiasi» autostrada, solo sui tratti segnalati. I quadricicli fuori città non hanno 70 km/h ma 80 km/h; le macchine agricole gommate non 50 ma 40 km/h."
+      "type": "heading",
+      "text": "Ricorda"
     },
     {
       "type": "bullets",
       "items": [
-        "Autostrada 130 (pioggia 110, tratti segnalati 150)",
-        "Extraurbana principale 110 (pioggia 90)",
-        "Extraurbana secondaria 90",
-        "Centro abitato 50 (con segnali fino a 70)",
-        "Ciclomotori 45 · macchine agricole gommate 40 · quadricicli 80 fuori città"
+        "Autostrada 130 (110 con pioggia, 150 solo nei tratti segnalati).",
+        "Extraurbana principale 110 (90 con pioggia o grandine); secondaria 90.",
+        "Città 50, fino a 70 con i cartelli: vale anche per moto e autocarri fino a 3,5 t.",
+        "Ciclomotori 45, macchine agricole su gomme 40, quadricicli 80 fuori città."
       ]
     }
   ]

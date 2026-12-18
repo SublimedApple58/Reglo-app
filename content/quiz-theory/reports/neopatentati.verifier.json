@@ -1,61 +1,80 @@
 {
-  "model": "openai:gpt-5.5-2026-04-23/verifier-v3",
-  "checkedAt": "2026-12-17T00:02:46.100Z",
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T17:01:09.798Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 1702,
-    "outputTokens": 513
+    "inputTokens": 6575,
+    "outputTokens": 954,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0527
   },
   "answers": [
     {
       "id": 95031,
       "answer": "V",
-      "evidence": "Per i primi tre anni dalla patente di categoria A2, A, B1 e B non si possono superare 100 km/h in autostrada"
+      "evidence": "per i primi tre anni non superi 100 km/h in autostrada"
     },
     {
       "id": 95032,
       "answer": "V",
-      "evidence": "Per i primi tre anni dalla patente di categoria A2, A, B1 e B non si possono superare 100 km/h in autostrada e 90 km/h sulle strade extraurbane principali."
+      "evidence": "90 km/h sulle extraurbane principali"
     },
     {
       "id": 95033,
       "answer": "V",
-      "evidence": "Andare ad alta velocità fa consumare più carburante e inquina di più l'ambiente."
+      "evidence": "Più vai forte, più carburante bruci e più inquini"
     },
     {
       "id": 95034,
       "answer": "V",
-      "evidence": "Anche le brusche variazioni di velocità (accelerare forte e poi frenare) fanno aumentare i consumi."
+      "evidence": "Anche le brusche variazioni di velocità, cioè accelerare forte e poi frenare, fanno salire i consumi"
     },
     {
       "id": 95035,
       "answer": "V",
-      "evidence": "La velocità in curva incide sulla tenuta di strada: più vai forte, meno il veicolo resta aderente alla strada."
+      "evidence": "La velocità decide quanto l'auto tiene la strada"
     },
     {
       "id": 95036,
       "answer": "V",
-      "evidence": "Se in curva la velocità è eccessiva, il veicolo può anche ribaltarsi."
+      "evidence": "se entri troppo forte la macchina tende ad andare dritta, slitta e può perfino ribaltarsi"
     },
     {
       "id": 95037,
       "answer": "F",
-      "evidence": "Le curve non si percorrono con il pedale della frizione abbassato: l'affermazione è falsa."
+      "evidence": "Percorri la curva con la marcia innestata e il piede lontano dalla frizione"
     },
     {
       "id": 95038,
       "answer": "F",
-      "evidence": "Con la patente da meno di 3 anni il limite in autostrada è 100, non 110."
+      "evidence": "per i primi tre anni non superi 100 km/h in autostrada"
     },
     {
       "id": 95039,
       "answer": "F",
-      "evidence": "Sulle extraurbane principali è 90, non 110."
+      "evidence": "Neopatentato: 100 km/h in autostrada e 90 sulle extraurbane principali, non 110"
     }
   ],
   "support": [
     {
-      "index": 1,
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
       "supported": true,
       "note": ""
     }

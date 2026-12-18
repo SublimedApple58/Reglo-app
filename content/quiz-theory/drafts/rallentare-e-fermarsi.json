@@ -2,8 +2,9 @@
   "topicSlug": "rallentare-e-fermarsi",
   "chapterNumber": 11,
   "title": "Rallentare e, se serve, fermarsi",
-  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
-  "inputs": "CdS art. 141 cc. 4 e 6 (snapshot Normattiva), D.Lgs. 59/2011 all. II punti 2.1.2 e 2.1.4, domande ministeriali dei codici 11003, 11007, 11019, 11020. Nessuna spiegazione di terzi.",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 141 e 145 (snapshot Normattiva), D.Lgs. 59/2011 all. II punti 2.1.2 e 2.1.4; domande ministeriali dei codici 11003, 11007, 11019, 11020 per la condotta senza norma. Nessuna spiegazione di terzi.",
+  "basis": "law",
   "programRefs": [
     {
       "source": "dlgs-59-2011-all-2",
@@ -16,72 +17,96 @@
       "quote": "importanza di un atteggiamento vigile e di un corretto comportamento nei confronti degli altri utenti della strada"
     }
   ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "rf-fermarsi",
+      "text": "Il conducente deve ridurre la velocità e, se occorre, fermarsi quando è difficile l'incrocio con altri veicoli, vicino agli attraversamenti pedonali, quando i pedoni sul percorso tardano a scansarsi o danno segni di incertezza e quando gli animali sulla strada, al suo avvicinarsi, danno segni di spavento.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 4",
+      "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi quando riesce malagevole l'incrocio con altri veicoli, in prossimità degli attraversamenti pedonali e, in ogni caso, quando i pedoni che si trovino sul percorso tardino a scansarsi o diano segni di incertezza e quando, al suo avvicinarsi, gli animali che si trovino sulla strada diano segni di spavento."
+    },
+    {
+      "id": "rf-visibilita",
+      "text": "Il conducente deve regolare la velocità vicino agli incroci e quando la visibilità è insufficiente per il tempo o per altre cause.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni … nei casi di insufficiente visibilità per condizioni atmosferiche o per altre cause"
+    },
+    {
+      "id": "rf-precedenza",
+      "text": "Avvicinandosi a un incrocio si deve usare la massima prudenza; quando due veicoli stanno per impegnarlo si deve dare la precedenza a chi viene da destra, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 cc. 1 e 2",
+      "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti. … Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
+    },
+    {
+      "id": "rf-controllo",
+      "text": "Il conducente deve essere in grado di fermarsi in tempo davanti a qualsiasi ostacolo prevedibile.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
+    },
+    {
+      "id": "rf-intralcio",
+      "text": "Il conducente non deve andare così piano da essere d'intralcio o di pericolo per il normale flusso della circolazione.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 6",
+      "quote": "Il conducente non deve circolare a velocità talmente ridotta da costituire intralcio o pericolo per il normale flusso della circolazione."
+    }
+  ],
   "blocks": [
     {
       "type": "text",
-      "text": "In certe situazioni non basta andare piano: bisogna rallentare e, se occorre, fermarsi del tutto. Il Codice dice quali sono."
-    },
-    {
-      "type": "heading",
-      "text": "Quando rallentare ed essere pronti a fermarsi"
-    },
-    {
-      "type": "rule",
-      "text": "Il conducente deve ridurre la velocità e, se occorre, fermarsi: quando è difficile incrociare un altro veicolo, vicino agli attraversamenti pedonali, quando i pedoni sul percorso tardano a spostarsi o sembrano incerti, e quando gli animali sulla strada si spaventano al suo arrivo.",
-      "source": {
-        "source": "cds-art-141",
-        "ref": "art. 141 c. 4",
-        "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi quando riesce malagevole l'incrocio con altri veicoli, in prossimità degli attraversamenti pedonali e, in ogni caso, quando i pedoni che si trovino sul percorso tardino a scansarsi o diano segni di incertezza e quando, al suo avvicinarsi, gli animali che si trovino sulla strada diano segni di spavento."
-      }
+      "text": "A volte andare piano non basta: devi rallentare ed essere pronto a fermarti del tutto. Succede quando incrociare un altro veicolo è difficile, vicino alle strisce pedonali, quando un pedone davanti a te tarda a spostarsi o sembra incerto, e quando un animale sulla strada si spaventa mentre arrivi."
     },
     {
       "type": "text",
-      "text": "Lo stesso vale quando resti abbagliato: se non vedi, rallenta e, se serve, fermati. E negli incroci si rallenta e, se occorre, ci si ferma per lasciar passare i veicoli che hanno la precedenza."
-    },
-    {
-      "type": "quizTrap",
-      "text": "Non c'è l'obbligo di rallentare e fermarsi davanti a ogni passo carrabile, a ogni fermata dell'autobus, su ogni cavalcavia, all'uscita dei centri abitati, davanti agli autovelox o a qualunque segnale stradale."
-    },
-    {
-      "type": "heading",
-      "text": "Non andare troppo piano"
-    },
-    {
-      "type": "rule",
-      "text": "Il conducente non deve circolare così piano da essere d'intralcio o di pericolo per il normale flusso della circolazione.",
-      "source": {
-        "source": "cds-art-141",
-        "ref": "art. 141 c. 6",
-        "quote": "Il conducente non deve circolare a velocità talmente ridotta da costituire intralcio o pericolo per il normale flusso della circolazione."
-      }
-    },
-    {
-      "type": "quizTrap",
-      "text": "La velocità non si regola in base al tipo di alimentazione del motore, al tipo di cambio o alla velocità di chi ti segue. L'intervallo da mezz'ora dopo il tramonto a mezz'ora prima dell'alba riguarda le luci, non l'obbligo di fermarsi."
-    },
-    {
-      "type": "heading",
-      "text": "Un pallone che rotola in città"
+      "text": "Lo stesso se resti abbagliato: se non vedi, rallenti e, se serve, ti fermi. E all'incrocio rallenti e, se occorre, ti fermi per far passare chi ha la precedenza."
     },
     {
       "type": "text",
-      "text": "Se in centro abitato vedi un pallone rotolare sulla carreggiata, pensa che dietro può arrivare di corsa un bambino. Diminuisci subito la velocità, così puoi fermarti se serve. Rallenta in modo progressivo: una frenata di colpo fa rischiare il tamponamento da chi ti segue."
-    },
-    {
-      "type": "quizTrap",
-      "text": "Col pallone non si sterza di colpo e non si invade la corsia opposta per evitarlo. Non è vero che non serve rallentare per paura del tamponamento, e non c'è da accendere subito le quattro frecce: si rallenta, gradualmente."
+      "text": "Non è un obbligo, invece, davanti a ogni passo carrabile, su ogni cavalcavia, all'uscita dai paesi, davanti a un autovelox o a un cartello qualsiasi. E l'orario del tramonto o dell'alba conta per le luci, non per fermarsi."
     },
     {
       "type": "heading",
-      "text": "Accanto alle auto parcheggiate"
+      "text": "Né troppo piano"
     },
     {
       "type": "text",
-      "text": "Passare rasente a un'auto parcheggiata con qualcuno a bordo è pericoloso: una portiera si può aprire all'improvviso. Il pericolo c'è anche andando piano, anche se le portiere sono ancora chiuse e nessuno è sceso. Le auto in sosta possono anche nascondere un pedone col passeggino o una persona in carrozzina che sta per attraversare."
+      "text": "Non devi andare così piano da intralciare o mettere in pericolo chi viaggia con te. La velocità non la scegli in base all'alimentazione del motore né a quanto va veloce chi ti segue."
     },
     {
-      "type": "quizTrap",
-      "text": "Diffida di «solo se»: il rischio della portiera non c'è solo ad alta velocità, solo con una portiera già aperta o solo quando qualcuno è già sceso. E passare vicino piano non lo rende innocuo."
+      "type": "heading",
+      "text": "Un pallone in strada"
+    },
+    {
+      "type": "text",
+      "text": "Se in città vedi un pallone rotolare sulla carreggiata, pensa al bambino che può corrergli dietro. Diminuisci subito la velocità, così puoi fermarti se serve. Rallenta in modo progressivo: una frenata secca ti fa rischiare il tamponamento da chi ti segue."
+    },
+    {
+      "type": "text",
+      "text": "Non sterzi di colpo e non invadi la corsia opposta per schivarlo. Le quattro frecce non servono: serve rallentare."
+    },
+    {
+      "type": "heading",
+      "text": "Vicino alle auto in sosta"
+    },
+    {
+      "type": "text",
+      "text": "Passare rasente a un'auto parcheggiata con qualcuno a bordo è pericoloso: una portiera si può aprire all'improvviso. Lo è anche se vai piano, anche se le portiere sono chiuse e nessuno è ancora sceso. Le auto in sosta possono nascondere anche un pedone col passeggino o una persona in carrozzina pronta ad attraversare."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Pedoni incerti, animali spaventati, strisce pedonali, incrocio difficile: rallenti e, se serve, ti fermi.",
+        "Col pallone in strada rallenti subito ma senza frenate brusche, e pensi al bambino.",
+        "Accanto alle auto in sosta con gente a bordo il rischio della portiera c'è a qualsiasi velocità."
+      ]
     }
   ]
 }
