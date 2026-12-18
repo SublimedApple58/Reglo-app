@@ -1,0 +1,122 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:44:05.487Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 13424,
+    "outputTokens": 1488,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0679
+  },
+  "answers": [
+    {
+      "id": 93809,
+      "answer": "V",
+      "evidence": "Segnale: Semafori di onda verde (luci con i numeri 50, 40, 30). Consiglia in km/h la velocità da tenere per trovare il verde al semaforo dell'incrocio successivo, rispettando tutte le altre norme."
+    },
+    {
+      "id": 93810,
+      "answer": "V",
+      "evidence": "Il numero acceso è la velocità consigliata in km/h: se la tieni, arrivi al prossimo semaforo quando è verde."
+    },
+    {
+      "id": 93811,
+      "answer": "V",
+      "evidence": "Lo trovi sulle strade con più incroci regolati da semafori coordinati tra loro"
+    },
+    {
+      "id": 93812,
+      "answer": "V",
+      "evidence": "parla solo della velocità per l'onda verde"
+    },
+    {
+      "id": 93813,
+      "answer": "V",
+      "evidence": "Delle tre luci se ne accende una sola, mentre le altre restano spente."
+    },
+    {
+      "id": 93814,
+      "answer": "F",
+      "evidence": "È un consiglio, non un obbligo. Non ti costringe a tenere quella velocità"
+    },
+    {
+      "id": 93815,
+      "answer": "F",
+      "evidence": "non è un limite massimo"
+    },
+    {
+      "id": 93816,
+      "answer": "F",
+      "evidence": "Non riguarda i lavori, la distanza dal veicolo davanti"
+    },
+    {
+      "id": 93817,
+      "answer": "F",
+      "evidence": "Non riguarda i lavori, la distanza dal veicolo davanti, i caselli o la prudenza"
+    },
+    {
+      "id": 93818,
+      "answer": "F",
+      "evidence": "Se il semaforo è spento non ti dice niente."
+    },
+    {
+      "id": 93819,
+      "answer": "F",
+      "evidence": "L'autostrada non ha incroci a raso, quindi lì non c'è."
+    },
+    {
+      "id": 93820,
+      "answer": "F",
+      "evidence": "non è un limite massimo e non vale solo per alcuni veicoli"
+    },
+    {
+      "id": 93821,
+      "answer": "F",
+      "evidence": "È un consiglio, non un obbligo. | non vale solo per alcuni veicoli"
+    },
+    {
+      "id": 93822,
+      "answer": "F",
+      "evidence": "Non riguarda i lavori, la distanza dal veicolo davanti, i caselli o la prudenza"
+    },
+    {
+      "id": 93823,
+      "answer": "F",
+      "evidence": "Non riguarda i lavori, la distanza dal veicolo davanti, i caselli o la prudenza"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

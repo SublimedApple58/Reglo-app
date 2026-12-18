@@ -231,6 +231,19 @@ function SignGlyph({ icon }: { icon: RoadSign["icon"] }) {
       </g>
     );
   }
+  if (icon === "semaforo-rosso" || icon === "semaforo-giallo" || icon === "semaforo-verde") {
+    // Lanterna semaforica veicolare vista di fronte: rosso in alto, giallo, verde in basso; accesa solo la luce del passo.
+    const lit = icon === "semaforo-rosso" ? 0 : icon === "semaforo-giallo" ? 1 : 2;
+    const on = ["#e03a2c", "#f2b705", "#2fa65a"];
+    return (
+      <g>
+        <rect x={-17} y={-44} width={34} height={88} rx={9} fill="#2b2b2b" />
+        {[-26, 0, 26].map((cy, i) => (
+          <circle key={i} cy={cy} r={10} fill={i === lit ? on[i] : "#575757"} />
+        ))}
+      </g>
+    );
+  }
   if (icon === "sua-dare") {
     // Dare precedenza nel senso unico alternato (fig. II.41, quiz 045): corona rossa, freccia nera in giù a sinistra, rossa in su a destra.
     return (
@@ -423,7 +436,7 @@ function Plan({ board, shown }: { board: Extract<Board, { kind: "plan" }>; shown
       })}
       {(board.signs ?? []).map((sg, i) => (
         <g key={`s${i}`} transform={`translate(${sg.at[0]} ${sg.at[1]}) scale(1.5)`}>
-          <g className={cx(a.scenePlanSign, (sg.step === undefined || shown >= sg.step) && a.scenePlanSignOn)}>
+          <g className={cx(a.scenePlanSign, (sg.step === undefined || shown >= sg.step) && (sg.until === undefined || shown < sg.until) && a.scenePlanSignOn)}>
             <SignGlyph icon={sg.icon} />
           </g>
         </g>

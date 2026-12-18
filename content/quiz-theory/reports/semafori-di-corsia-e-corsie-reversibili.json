@@ -1,0 +1,193 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "semafori-di-corsia-e-corsie-reversibili",
+  "checkedAt": "2026-12-18T21:46:02.958Z",
+  "blocksHash": "ea1be9128aa807a1f95aa900a55601e27066cff9e33be0e9e1bbdc76138e3c2e",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 35,
+    "total": 35,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 17,
+    "total": 17,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 3",
+        "quote": "Le luci delle lanterne semaforiche di corsia sono a forma di freccia colorata su fondo nero; i colori sono rosso, giallo e verde; il significato è identico a quello delle luci di cui al comma 2, ma limitatamente ai veicoli che devono proseguire nella direzione indicata dalla freccia.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "sc-frecce"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 2",
+        "quote": "rosso, con significato di arresto; - giallo, con significato di preavviso di arresto; - verde, con significato di via libera.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "sc-colori"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-160",
+        "ref": "art. 160 c. 1",
+        "quote": "Le lanterne semaforiche veicolari di corsia sono a tre luci a forma di frecce luminose su fondo nero circolare disposte verticalmente nel seguente modo: freccia rossa in alto, freccia gialla al centro, freccia verde in basso",
+        "textHash": "d42d973dcbf22f5df9347938380dbee9d56908bc94dd80129327e0cf1c8c41e1",
+        "found": true,
+        "claim": "sc-disposizione"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-160",
+        "ref": "art. 160 c. 3",
+        "quote": "Le lanterne semaforiche veicolari di corsia possono essere usate solo in presenza, sulla carreggiata stradale, di corsie specializzate per le manovre relative alle direzioni indicate dalle frecce",
+        "textHash": "d42d973dcbf22f5df9347938380dbee9d56908bc94dd80129327e0cf1c8c41e1",
+        "found": true,
+        "claim": "sc-specializzate"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-160",
+        "ref": "art. 160 c. 4",
+        "quote": "Le frecce possono avere qualsiasi inclinazione, coerentemente con il ramo dell'intersezione verso cui devono dirigersi i veicoli.",
+        "textHash": "d42d973dcbf22f5df9347938380dbee9d56908bc94dd80129327e0cf1c8c41e1",
+        "found": true,
+        "claim": "sc-inclinazione"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 12",
+        "quote": "Le luci delle lanterne semaforiche veicolari di corsia o quelle per i veicoli di trasporto pubblico hanno lo stesso significato delle corrispondenti luci delle lanterne semaforiche normali, ma limitatamente ai soli veicoli che devono proseguire nella direzione indicata dalle frecce o dalle barre; di conseguenza, i conducenti di detti veicoli devono attenersi alle stesse disposizioni di cui ai commi 9, 10 e 11.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "sc-regole"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 10",
+        "quote": "Durante il periodo di accensione della luce gialla, i veicoli non possono oltrepassare gli stessi punti stabiliti per l'arresto, di cui al comma 11, a meno che vi si trovino così prossimi, al momento dell'accensione della luce gialla, che non possano più arrestarsi in condizioni di sufficiente sicurezza; in tal caso essi devono sgombrare sollecitamente l'area di intersezione",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "sc-giallo"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 18",
+        "quote": "Qualora per avaria o per altre cause una lanterna semaforica veicolare di qualsiasi tipo sia spenta o presenti indicazioni anomale, il conducente ha l'obbligo di procedere a minima velocità e di usare particolare prudenza",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "sc-spento"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 4",
+        "quote": "Le luci delle lanterne semaforiche per i veicoli di trasporto pubblico sono a forma di barra bianca su fondo nero",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "sc-bus"
+      },
+      {
+        "index": 1009,
+        "source": "reg-art-166",
+        "ref": "art. 166 c. 1-2",
+        "quote": "a) una luce rossa circolare lampeggiante; b) due luci rosse circolari, disposte orizzontalmente o verticalmente, lampeggianti alternativamente; … Le lanterne di cui al comma 1, lettere a) e b), sono usate esclusivamente nei seguenti casi: ai passaggi a livello ..., agli accessi dei ponti mobili o dei pontili di imbarco delle navi traghetto",
+        "textHash": "59660e0c598e924c3439fb482c32bec3b5260738ae9bec0997e8a1e2594ccb70",
+        "found": true,
+        "claim": "sc-rosse-speciali"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-47",
+        "ref": "art. 47 c. 1",
+        "quote": "I veicoli si classificano, ai fini del presente codice, come segue: … c) velocipedi",
+        "textHash": "58f6fe7fc1e4e4c588db109452f95975ca479c9b49a77bf4fc185e01ea498ff5",
+        "found": true,
+        "claim": "sc-biciclette"
+      },
+      {
+        "index": 1011,
+        "source": "reg-art-164",
+        "ref": "art. 164 c. 1",
+        "quote": "Le lanterne semaforiche veicolari per corsie reversibili hanno lo scopo di consentire la reversibilità del senso di marcia su de- terminate corsie di una carreggiata suddivisa in tre o più corsie oppure su determinati varchi di stazioni autostradali o, in genere, di barriere di controllo o di pedaggio; tali lanterne devono essere disposte orizzontalmente al di sopra della corsia di marcia cui si riferiscono",
+        "textHash": "ceee176658aff6448b86d67105a9336cccae9ae18f86869c8f36ce6f48c0aee4",
+        "found": true,
+        "claim": "rev-dove"
+      },
+      {
+        "index": 1012,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 7",
+        "quote": "Le luci delle lanterne semaforiche per corsie reversibili sono rossa a forma di X, con significato di divieto di percorrere la corsia o di impegnare il varco sottostante la luce, e verde a forma di freccia, con significato di consenso a percorrere la corsia o ad impegnare il varco sottostante la luce.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "rev-luci"
+      },
+      {
+        "index": 1013,
+        "source": "reg-art-164",
+        "ref": "art. 164 c. 1",
+        "quote": "a) luce rossa, a forma di X su fondo nero, posta a sinistra; b) luce verde, a forma di freccia verticale su fondo nero con la punta diretta verso il basso, posta a destra.",
+        "textHash": "ceee176658aff6448b86d67105a9336cccae9ae18f86869c8f36ce6f48c0aee4",
+        "found": true,
+        "claim": "rev-posizione"
+      },
+      {
+        "index": 1014,
+        "source": "reg-art-164",
+        "ref": "art. 164 c. 2",
+        "quote": "Nel caso di carreggiate suddivise in tre o più corsie, di cui quelle centrali reversibili, le due luci di cui al comma 1 devono essere integrate da una luce a forma di freccia gialla, su fondo nero, lampeggiante, inclinata verso il basso a destra o sinistra; questa freccia ha lo scopo di indicare al conducente l'obbligo di abbandonare la corsia in cui si trova spostandosi verso la direzione indicata dalla freccia gialla lampeggiante",
+        "textHash": "ceee176658aff6448b86d67105a9336cccae9ae18f86869c8f36ce6f48c0aee4",
+        "found": true,
+        "claim": "rev-gialla"
+      },
+      {
+        "index": 1015,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 16",
+        "quote": "È vietato ai veicoli di arrestarsi comunque dinnanzi alle luci delle lanterne semaforiche per corsie reversibili anche quando venga data l'indicazione della X rossa.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "rev-non-fermarsi"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 18,
+    "total": 18,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 24717,
+    "outputTokens": 4361,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1726
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "semaforo-veicolare-rosso-e-verde",
+  "checkedAt": "2026-12-18T21:41:30.312Z",
+  "blocksHash": "269614aa3c67bb7c31764c8fa993f2635ac9473e9fe0c673ae02debdf290eb2d",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 30,
+    "total": 30,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 17,
+    "total": 17,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-158",
+        "ref": "art. 158 c. 1",
+        "quote": "Le lanterne semaforiche, escluse le lanterne semaforiche gialle lampeggianti, servono per regolare, nel tempo, l'avanzamento delle correnti di traffico in una intersezione o in un tronco stradale.",
+        "textHash": "86c26f8ab67b6f390158e008bef56bea0a8aa4083f8762e7ebb29d80fe92650c",
+        "found": true,
+        "claim": "sv-funzione"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 2",
+        "quote": "Le luci delle lanterne semaforiche veicolari normali sono di forma circolare e di colore: - rosso, con significato di arresto; - giallo, con significato di preavviso di arresto; - verde, con significato di via libera.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "sv-colori"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-159",
+        "ref": "art. 159 c. 1",
+        "quote": "Le lanterne semaforiche veicolari normali sono a tre luci colorate di forma circolare, disposte verticalmente nel seguente modo: luce rossa in alto, luce gialla al centro e luce verde in basso",
+        "textHash": "43c74c8c3dc925276e8f32ce13b24c0ae77812b6e36b860398f71effc46b6992",
+        "found": true,
+        "claim": "sv-verticale"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-159",
+        "ref": "art. 159 c. 2",
+        "quote": "la disposizione delle luci può essere orizzontale con luce rossa a sinistra, luce gialla al centro e luce verde a destra",
+        "textHash": "43c74c8c3dc925276e8f32ce13b24c0ae77812b6e36b860398f71effc46b6992",
+        "found": true,
+        "claim": "sv-orizzontale"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-159",
+        "ref": "art. 159 c. 3",
+        "quote": "La sequenza di accensione delle luci è la seguente: a) luce verde, b) luce gialla, c) luce rossa.",
+        "textHash": "43c74c8c3dc925276e8f32ce13b24c0ae77812b6e36b860398f71effc46b6992",
+        "found": true,
+        "claim": "sv-sequenza"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-167",
+        "ref": "art. 167 c. 1",
+        "quote": "Le dimensioni delle luci sono normalmente di 200 mm di diametro; può essere altresì consentito l'uso di luci di diametro da 300 mm, anche limitatamente alla sola luce rossa.",
+        "textHash": "58c6802aeeb1896f594a84b1de1473d2396f5ca02ad1d871c86747043689a7aa",
+        "found": true,
+        "claim": "sv-rossa-grande"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 11",
+        "quote": "Durante il periodo di accensione della luce rossa, i veicoli non devono superare la striscia di arresto; in mancanza di tale striscia i veicoli non devono impegnare l'area di intersezione, né l'attraversamento pedonale, né oltrepassare il segnale",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "sv-rosso"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-144",
+        "ref": "art. 144 c. 1",
+        "quote": "Le strisce trasversali, o linee di arresto, sono continue o dis- continue e di colore bianco; quelle continue hanno larghezza minima di 50 cm e vanno usate in corrispondenza delle intersezioni semaforizzate",
+        "textHash": "0ce1bd9dd9caf7466babcbb1780e8ea66b701012182632577738f913ab4fde89",
+        "found": true,
+        "claim": "sv-striscia"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 9",
+        "quote": "Durante il periodo di accensione della luce verde, i veicoli possono procedere verso tutte le direzioni consentite dalla segnaletica verticale ed orizzontale",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "sv-verde-direzioni"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 9",
+        "quote": "in ogni caso i veicoli non possono impegnare l'area di intersezione se i conducenti non hanno la certezza di poterla sgombrare prima dell'accensione della luce rossa",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "sv-verde-sgombero"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 9",
+        "quote": "i conducenti devono dare sempre la precedenza ai pedoni ed ai ciclisti ai quali sia data contemporaneamente via libera; i conducenti in svolta devono, altresì, dare la precedenza ai veicoli provenienti da destra ed ai veicoli della corrente di traffico nella quale vanno ad immettersi.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "sv-verde-precedenze"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 10",
+        "quote": "Durante il periodo di accensione della luce gialla, i veicoli non possono oltrepassare gli stessi punti stabiliti per l'arresto, di cui al comma 11, a meno che vi si trovino così prossimi, al momento dell'accensione della luce gialla, che non possano più arrestarsi in condizioni di sufficiente sicurezza; in tal caso essi devono sgombrare sollecitamente l'area di intersezione con opportuna prudenza.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "sv-giallo"
+      },
+      {
+        "index": 1012,
+        "source": "reg-art-169",
+        "ref": "art. 169 c. 3",
+        "quote": "Durante i periodi di spegnimento, diurni o notturni, l'impianto semaforico deve essere posto a luci gialle lampeggianti.",
+        "textHash": "9eab389bab54fd6e26cdd1e14b48e5e9501a98370ba0096ca2ceeb4e2a314ca3",
+        "found": true,
+        "claim": "sv-giallo-lamp"
+      },
+      {
+        "index": 1013,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 17",
+        "quote": "In presenza di una luce gialla lampeggiante, di cui al comma 1, lettera i), i veicoli possono procedere purché a moderata velocità e con particolare prudenza, rispettando le norme di precedenza.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "sv-giallo-lamp-procedi"
+      },
+      {
+        "index": 1014,
+        "source": "cds-art-47",
+        "ref": "art. 47 c. 1",
+        "quote": "I veicoli si classificano, ai fini del presente codice, come segue: … c) velocipedi",
+        "textHash": "58f6fe7fc1e4e4c588db109452f95975ca479c9b49a77bf4fc185e01ea498ff5",
+        "found": true,
+        "claim": "sv-biciclette"
+      },
+      {
+        "index": 1015,
+        "source": "cds-art-146",
+        "ref": "art. 146 c. 3",
+        "quote": "Il conducente del veicolo che prosegue la marcia, nonostante che le segnalazioni del semaforo o dell'agente del traffico vietino la marcia stessa, è soggetto alla sanzione amministrativa del pagamento di una somma da € 167 a € 665.",
+        "textHash": "dde43ab54f807db720049bb354d82db7c745d4eac9f817c65b1c3326a61301a7",
+        "found": true,
+        "claim": "sv-sanzione"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 17,
+    "total": 17,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 20608,
+    "outputTokens": 3355,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1347
+  }
+}

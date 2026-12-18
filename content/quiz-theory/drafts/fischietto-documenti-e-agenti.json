@@ -1,0 +1,143 @@
+{
+  "topicSlug": "fischietto-documenti-e-agenti",
+  "chapterNumber": 7,
+  "title": "Fischietto, documenti e agenti",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 24, 182; CdS artt. 12, 43, 72, 180, 192 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 07024, 07026, 07027 e la figura del vigile del codice 07022. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "fd-fischio-lungo",
+      "text": "Quando bisogna fermare tutta la circolazione per far passare veicoli di polizia, dei vigili del fuoco o ambulanze in servizio urgente, l'agente che regola il traffico usa il fischietto con un suono prolungato.",
+      "source": "reg-art-182",
+      "ref": "art. 182 c. 1",
+      "quote": "Quando sia necessario arrestare tutta la circolazione per consentire il passaggio di veicoli adibiti a servizi di polizia o antincendio e delle autoambulanze, nell'espletamento di servizi urgenti di istituto, l'agente preposto alla regolazione del traffico deve fare uso di un fischietto emettendo un suono prolungato."
+    },
+    {
+      "id": "fd-fermarsi",
+      "text": "Al suono prolungato, veicoli e pedoni che stanno per entrare in un incrocio devono fermarsi subito fino al via libera, dato con due suoni brevi; chi è già dentro l'incrocio deve affrettarsi a liberarlo.",
+      "source": "reg-art-182",
+      "ref": "art. 182 c. 1",
+      "quote": "A questo segnale i veicoli ed i pedoni in procinto di impegnare una intersezione devono immediatamente fermarsi fino al successivo segnale di via libera, dato con due suoni brevi di fischietto. Quelli che si trovano entro l'area di intersezione devono affrettarsi a sgomberarla."
+    },
+    {
+      "id": "fd-alt",
+      "text": "In altre circostanze il suono prolungato del fischietto può servire a intimare l'alt a chi ha violato le norme della circolazione.",
+      "source": "reg-art-182",
+      "ref": "art. 182 c. 2",
+      "quote": "Un suono prolungato di fischietto, in altre circostanze, può essere utilizzato per intimare l'alt al trasgressore di norme della circolazione."
+    },
+    {
+      "id": "fd-ubbidire",
+      "text": "Gli utenti della strada devono ubbidire senza indugio ai segnali degli agenti che regolano il traffico.",
+      "source": "cds-art-43",
+      "ref": "art. 43 c. 1",
+      "quote": "Gli utenti della strada sono tenuti ad ottemperare senza indugio alle segnalazioni degli agenti preposti alla regolazione del traffico."
+    },
+    {
+      "id": "fd-uniforme",
+      "text": "Chi circola deve fermarsi all'invito degli agenti di polizia stradale quando sono in uniforme o hanno il segnale distintivo.",
+      "source": "cds-art-192",
+      "ref": "art. 192 c. 1",
+      "quote": "Coloro che circolano sulle strade sono tenuti a fermarsi all'invito dei funzionari, ufficiali ed agenti ai quali spetta l'espletamento dei servizi di polizia stradale, quando siano in uniforme o muniti dell'apposito segnale distintivo."
+    },
+    {
+      "id": "fd-distintivo",
+      "text": "Chi svolge servizi di polizia stradale, quando non è in uniforme, usa il segnale distintivo: un disco con la parte centrale rossa e una corona bianca intorno, con un manico bianco.",
+      "source": "reg-art-24",
+      "ref": "art. 24 c. 1",
+      "quote": "Il segnale distintivo, che i soggetti che espletano i servizi di polizia stradale usano quando non sono in uniforme … avente la parte centrale di colore rosso di 10 cm di diametro e la rimanente corona circolare di colore bianco … manico di metallo o di materiale sintetico di colore bianco"
+    },
+    {
+      "id": "fd-esibire",
+      "text": "A richiesta degli agenti, i conducenti devono esibire il documento di circolazione, la patente e ogni altro documento che devono avere con sé.",
+      "source": "cds-art-192",
+      "ref": "art. 192 c. 2",
+      "quote": "I conducenti dei veicoli sono tenuti ad esibire, a richiesta dei funzionari, ufficiali e agenti indicati nel comma 1, il documento di circolazione e la patente di guida, se prescritti, e ogni altro documento che, ai sensi delle norme in materia di circolazione stradale, devono avere con sé."
+    },
+    {
+      "id": "fd-documenti",
+      "text": "Per circolare con un veicolo a motore il conducente deve avere con sé la carta di circolazione, la patente valida per quel veicolo e il certificato di assicurazione obbligatoria.",
+      "source": "cds-art-180",
+      "ref": "art. 180 c. 1",
+      "quote": "Per poter circolare con veicoli a motore il conducente deve avere con sé i seguenti documenti: a) la carta di circolazione … b) la patente di guida valida per la corrispondente categoria del veicolo … d) il certificato di assicurazione obbligatoria."
+    },
+    {
+      "id": "fd-ispezione",
+      "text": "Gli agenti possono ispezionare il veicolo per controllare che l'equipaggiamento sia in regola.",
+      "source": "cds-art-192",
+      "ref": "art. 192 c. 3",
+      "quote": "procedere ad ispezioni del veicolo al fine di verificare l'osservanza delle norme relative alle caratteristiche e all'equipaggiamento del veicolo medesimo"
+    },
+    {
+      "id": "fd-triangolo",
+      "text": "Gli autoveicoli devono essere equipaggiati con il segnale mobile di pericolo.",
+      "source": "cds-art-72",
+      "ref": "art. 72 c. 2",
+      "quote": "Gli autoveicoli devono altresì essere equipaggiati con: … b) segnale mobile di pericolo di cui all'art. 162;"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Per strada l'agente di polizia non comanda solo con le braccia. Può fischiare, può fermarti per un controllo e chiederti i documenti. Qui vedi come lo riconosci, cosa vuol dire il fischio lungo e cosa devi avere con te in auto o in moto."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/385.gif",
+      "caption": "Vigile in divisa al centro di un incrocio, con un braccio alzato: è un agente che regola il traffico."
+    },
+    {
+      "type": "heading",
+      "text": "Il fischio lungo"
+    },
+    {
+      "type": "text",
+      "text": "Un fischio lungo dell'agente che regola il traffico ferma tutti, auto, camion e pedoni, da qualunque lato arrivino. Serve a far passare la polizia, i vigili del fuoco o un'ambulanza che corrono per un'emergenza."
+    },
+    {
+      "type": "text",
+      "text": "Se non sei ancora entrato nell'incrocio, ti fermi subito, in sicurezza. Se ci sei già dentro, lo liberi in fretta e poi ti fermi. Non torni indietro. Riparti solo quando senti due fischi brevi: il fischio lungo non è mai il via."
+    },
+    {
+      "type": "heading",
+      "text": "Come riconosci l'agente"
+    },
+    {
+      "type": "text",
+      "text": "Quando la polizia ti invita a fermarti, ti fermi. L'agente lo riconosci dalla divisa. Se non è in divisa usa il segnale distintivo, la paletta: un disco rosso al centro con una corona bianca intorno e il manico bianco. Bianca e rossa, quindi, non bianca e nera; e non lo riconosci dai guanti o dalle strisce che riflettono la luce."
+    },
+    {
+      "type": "heading",
+      "text": "I documenti da mostrare"
+    },
+    {
+      "type": "text",
+      "text": "Quando guidi un'auto o una moto hai con te tre documenti, e se l'agente te li chiede li mostri: la carta di circolazione, la patente e il certificato di assicurazione. In auto l'agente può controllare anche l'equipaggiamento, e il triangolo, cioè il segnale mobile di pericolo, deve esserci: se te lo chiede, lo mostri."
+    },
+    {
+      "type": "text",
+      "text": "Non fanno parte di questo elenco il certificato di proprietà, il codice fiscale, la ricevuta del bollo e la cassetta del pronto soccorso."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Fischio lungo: si fermano tutti; chi è già nell'incrocio lo libera. Si riparte con due fischi brevi.",
+        "Documenti da mostrare: carta di circolazione, patente, assicurazione. In auto anche il triangolo.",
+        "Agente riconoscibile dalla divisa o dalla paletta bianca e rossa."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "topicSlug": "semafori-di-corsia-e-corsie-reversibili",
+  "chapterNumber": 7,
+  "title": "Semafori di corsia e corsie reversibili",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 160, 164, 166; CdS artt. 41, 47 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 07003, 07013, 07010, 07019 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sc-frecce",
+      "text": "Le luci del semaforo di corsia sono frecce colorate su fondo nero, rosse, gialle e verdi, con lo stesso significato del semaforo normale, ma solo per i veicoli che devono andare nella direzione della freccia.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 3",
+      "quote": "Le luci delle lanterne semaforiche di corsia sono a forma di freccia colorata su fondo nero; i colori sono rosso, giallo e verde; il significato è identico a quello delle luci di cui al comma 2, ma limitatamente ai veicoli che devono proseguire nella direzione indicata dalla freccia."
+    },
+    {
+      "id": "sc-colori",
+      "text": "Nel semaforo normale il rosso significa arresto, il giallo preavviso di arresto, il verde via libera.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 2",
+      "quote": "rosso, con significato di arresto; - giallo, con significato di preavviso di arresto; - verde, con significato di via libera."
+    },
+    {
+      "id": "sc-disposizione",
+      "text": "Nel semaforo di corsia le frecce sono in verticale: rossa in alto, gialla al centro, verde in basso.",
+      "source": "reg-art-160",
+      "ref": "art. 160 c. 1",
+      "quote": "Le lanterne semaforiche veicolari di corsia sono a tre luci a forma di frecce luminose su fondo nero circolare disposte verticalmente nel seguente modo: freccia rossa in alto, freccia gialla al centro, freccia verde in basso"
+    },
+    {
+      "id": "sc-specializzate",
+      "text": "I semafori di corsia si usano solo dove ci sono corsie specializzate per le direzioni indicate dalle frecce.",
+      "source": "reg-art-160",
+      "ref": "art. 160 c. 3",
+      "quote": "Le lanterne semaforiche veicolari di corsia possono essere usate solo in presenza, sulla carreggiata stradale, di corsie specializzate per le manovre relative alle direzioni indicate dalle frecce"
+    },
+    {
+      "id": "sc-inclinazione",
+      "text": "Le frecce possono avere qualsiasi inclinazione, secondo il ramo dell'incrocio verso cui vanno i veicoli.",
+      "source": "reg-art-160",
+      "ref": "art. 160 c. 4",
+      "quote": "Le frecce possono avere qualsiasi inclinazione, coerentemente con il ramo dell'intersezione verso cui devono dirigersi i veicoli."
+    },
+    {
+      "id": "sc-regole",
+      "text": "Con il semaforo di corsia i conducenti diretti nella direzione della freccia seguono le stesse regole del semaforo normale per verde, giallo e rosso.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 12",
+      "quote": "Le luci delle lanterne semaforiche veicolari di corsia o quelle per i veicoli di trasporto pubblico hanno lo stesso significato delle corrispondenti luci delle lanterne semaforiche normali, ma limitatamente ai soli veicoli che devono proseguire nella direzione indicata dalle frecce o dalle barre; di conseguenza, i conducenti di detti veicoli devono attenersi alle stesse disposizioni di cui ai commi 9, 10 e 11."
+    },
+    {
+      "id": "sc-giallo",
+      "text": "Con il giallo non si superano i punti di arresto, a meno di esserci così vicini da non potersi più fermare in sufficiente sicurezza; in quel caso si libera l'incrocio sollecitamente.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 10",
+      "quote": "Durante il periodo di accensione della luce gialla, i veicoli non possono oltrepassare gli stessi punti stabiliti per l'arresto, di cui al comma 11, a meno che vi si trovino così prossimi, al momento dell'accensione della luce gialla, che non possano più arrestarsi in condizioni di sufficiente sicurezza; in tal caso essi devono sgombrare sollecitamente l'area di intersezione"
+    },
+    {
+      "id": "sc-spento",
+      "text": "Se un semaforo per veicoli di qualsiasi tipo è spento o dà indicazioni anomale, si procede a minima velocità e con particolare prudenza.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 18",
+      "quote": "Qualora per avaria o per altre cause una lanterna semaforica veicolare di qualsiasi tipo sia spenta o presenti indicazioni anomale, il conducente ha l'obbligo di procedere a minima velocità e di usare particolare prudenza"
+    },
+    {
+      "id": "sc-bus",
+      "text": "Il semaforo per i mezzi pubblici ha luci a forma di barra bianca su fondo nero.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 4",
+      "quote": "Le luci delle lanterne semaforiche per i veicoli di trasporto pubblico sono a forma di barra bianca su fondo nero"
+    },
+    {
+      "id": "sc-rosse-speciali",
+      "text": "Ai passaggi a livello e agli accessi dei ponti mobili e dei pontili d'imbarco dei traghetti si usano luci rosse lampeggianti.",
+      "source": "reg-art-166",
+      "ref": "art. 166 c. 1-2",
+      "quote": "a) una luce rossa circolare lampeggiante; b) due luci rosse circolari, disposte orizzontalmente o verticalmente, lampeggianti alternativamente; … Le lanterne di cui al comma 1, lettere a) e b), sono usate esclusivamente nei seguenti casi: ai passaggi a livello ..., agli accessi dei ponti mobili o dei pontili di imbarco delle navi traghetto"
+    },
+    {
+      "id": "sc-biciclette",
+      "text": "Le biciclette (velocipedi) sono veicoli.",
+      "source": "cds-art-47",
+      "ref": "art. 47 c. 1",
+      "quote": "I veicoli si classificano, ai fini del presente codice, come segue: … c) velocipedi"
+    },
+    {
+      "id": "rev-dove",
+      "text": "I semafori per corsie reversibili permettono di invertire il senso di marcia su alcune corsie di una carreggiata con tre o più corsie, o su alcuni varchi dei caselli autostradali e delle barriere di controllo o di pedaggio; stanno sopra la corsia a cui si riferiscono.",
+      "source": "reg-art-164",
+      "ref": "art. 164 c. 1",
+      "quote": "Le lanterne semaforiche veicolari per corsie reversibili hanno lo scopo di consentire la reversibilità del senso di marcia su de- terminate corsie di una carreggiata suddivisa in tre o più corsie oppure su determinati varchi di stazioni autostradali o, in genere, di barriere di controllo o di pedaggio; tali lanterne devono essere disposte orizzontalmente al di sopra della corsia di marcia cui si riferiscono"
+    },
+    {
+      "id": "rev-luci",
+      "text": "Nel semaforo per corsie reversibili la X rossa vieta di percorrere la corsia o il varco sotto la luce, la freccia verde permette di percorrerli.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 7",
+      "quote": "Le luci delle lanterne semaforiche per corsie reversibili sono rossa a forma di X, con significato di divieto di percorrere la corsia o di impegnare il varco sottostante la luce, e verde a forma di freccia, con significato di consenso a percorrere la corsia o ad impegnare il varco sottostante la luce."
+    },
+    {
+      "id": "rev-posizione",
+      "text": "La X rossa è a sinistra, la freccia verde rivolta verso il basso è a destra.",
+      "source": "reg-art-164",
+      "ref": "art. 164 c. 1",
+      "quote": "a) luce rossa, a forma di X su fondo nero, posta a sinistra; b) luce verde, a forma di freccia verticale su fondo nero con la punta diretta verso il basso, posta a destra."
+    },
+    {
+      "id": "rev-gialla",
+      "text": "Sulle carreggiate con tre o più corsie con quelle centrali reversibili c'è anche una freccia gialla lampeggiante inclinata, che obbliga a lasciare la corsia spostandosi dalla parte indicata.",
+      "source": "reg-art-164",
+      "ref": "art. 164 c. 2",
+      "quote": "Nel caso di carreggiate suddivise in tre o più corsie, di cui quelle centrali reversibili, le due luci di cui al comma 1 devono essere integrate da una luce a forma di freccia gialla, su fondo nero, lampeggiante, inclinata verso il basso a destra o sinistra; questa freccia ha lo scopo di indicare al conducente l'obbligo di abbandonare la corsia in cui si trova spostandosi verso la direzione indicata dalla freccia gialla lampeggiante"
+    },
+    {
+      "id": "rev-non-fermarsi",
+      "text": "È vietato fermarsi davanti ai semafori per corsie reversibili, anche quando c'è la X rossa.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 16",
+      "quote": "È vietato ai veicoli di arrestarsi comunque dinnanzi alle luci delle lanterne semaforiche per corsie reversibili anche quando venga data l'indicazione della X rossa."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Alcuni semafori non hanno luci rotonde ma frecce o croci. Il semaforo di corsia ha frecce rosse, gialle e verdi e vale solo per chi va nella direzione della freccia. Il semaforo per corsie reversibili, sopra le corsie, ha una X rossa e una freccia verde verso il basso."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/155.gif",
+      "name": "Semafori di corsia: tre lanterne con frecce rossa, gialla e verde (diritto, a destra, a sinistra o diritto)",
+      "explanation": "Ogni lanterna vale solo per i veicoli che vanno nella direzione della sua freccia: rosso arresto, giallo preavviso di arresto, verde via libera."
+    },
+    {
+      "type": "heading",
+      "text": "Semaforo di corsia"
+    },
+    {
+      "type": "text",
+      "text": "Lo trovi agli incroci dove ogni corsia ha la sua direzione. Le frecce sono come le luci normali: la verde ti lascia andare solo dove punta, quindi la freccia verde verso l'alto vuol dire solo diritto, non tutte le direzioni. La rossa ti ferma se vai in quella direzione: non è un «prosegui con prudenza»."
+    },
+    {
+      "type": "text",
+      "text": "La freccia gialla fissa ti dice di fermarti se puoi farlo in sicurezza, o di liberare subito l'incrocio se ci sei già dentro. Se lampeggia, attraversi con particolare prudenza. Se il semaforo è spento passi, piano e con particolare prudenza."
+    },
+    {
+      "type": "text",
+      "text": "Vale per tutti i veicoli, biciclette comprese. Non è il semaforo dei bus di linea (barre bianche) né dei tram o dei treni. Non regola gallerie, ponti mobili, imbarchi dei traghetti o passaggi a livello: lì si usano altri segnali, come le luci rosse lampeggianti."
+    },
+    {
+      "type": "heading",
+      "text": "Corsie reversibili"
+    },
+    {
+      "type": "text",
+      "text": "Su strade con almeno tre corsie, anche a doppio senso, le corsie centrali possono cambiare senso secondo il traffico. Lo stesso semaforo si trova sui varchi dei caselli autostradali. Sopra ogni corsia c'è una lanterna: X rossa a sinistra, freccia verde a destra."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/159.gif",
+      "name": "Semafori per corsie reversibili: A X rossa, freccia verde in basso, freccia gialla inclinata; B lanterne sulle corsie",
+      "explanation": "Sopra ogni corsia: con la X rossa non la percorri, con la freccia verde sì; la freccia gialla lampeggiante ti obbliga a lasciare la corsia dal lato indicato."
+    },
+    {
+      "type": "text",
+      "text": "Con la X rossa non puoi stare in quella corsia, ma non ti fermi davanti alla luce ad aspettare: ti è vietato fermarti lì. Con la freccia verde la corsia è tua. La freccia gialla lampeggiante inclinata ti obbliga a lasciare la corsia e a spostarti dal lato dove punta."
+    },
+    {
+      "type": "text",
+      "text": "Vale per tutti i veicoli, biciclette comprese, non per i pedoni. Non indica la corsia dei veicoli lenti, quella del sorpasso o quella per la sosta di emergenza."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Freccia verde: passi solo nella direzione della freccia.",
+        "Frecce rosse, gialle, verdi = semaforo di corsia; X rossa e freccia verde in basso = corsie reversibili.",
+        "X rossa: lasci quella corsia, ma non ti fermi davanti alla luce.",
+        "Freccia gialla lampeggiante inclinata: cambi corsia dal lato indicato."
+      ]
+    }
+  ]
+}

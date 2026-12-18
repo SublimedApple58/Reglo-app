@@ -1,0 +1,172 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:45:11.270Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 15430,
+    "outputTokens": 2548,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0973
+  },
+  "answers": [
+    {
+      "id": 93868,
+      "answer": "V",
+      "evidence": "Un fischio lungo dell'agente che regola il traffico ferma tutti | ti fermi subito, in sicurezza"
+    },
+    {
+      "id": 93869,
+      "answer": "V",
+      "evidence": "Serve a far passare la polizia, i vigili del fuoco o un'ambulanza che corrono per un'emergenza."
+    },
+    {
+      "id": 93870,
+      "answer": "V",
+      "evidence": "Se ci sei già dentro, lo liberi in fretta e poi ti fermi."
+    },
+    {
+      "id": 93871,
+      "answer": "V",
+      "evidence": "Se non sei ancora entrato nell'incrocio, ti fermi subito, in sicurezza."
+    },
+    {
+      "id": 93872,
+      "answer": "F",
+      "evidence": "Non torni indietro."
+    },
+    {
+      "id": 93873,
+      "answer": "F",
+      "evidence": "ferma tutti, auto, camion e pedoni, da qualunque lato arrivino"
+    },
+    {
+      "id": 93874,
+      "answer": "F",
+      "evidence": "il fischio lungo non è mai il via"
+    },
+    {
+      "id": 93875,
+      "answer": "F",
+      "evidence": "ferma tutti, auto, camion e pedoni, da qualunque lato arrivino"
+    },
+    {
+      "id": 93884,
+      "answer": "V",
+      "evidence": "la carta di circolazione, la patente e il certificato di assicurazione"
+    },
+    {
+      "id": 93885,
+      "answer": "V",
+      "evidence": "la carta di circolazione, la patente e il certificato di assicurazione"
+    },
+    {
+      "id": 93886,
+      "answer": "V",
+      "evidence": "la carta di circolazione, la patente e il certificato di assicurazione"
+    },
+    {
+      "id": 93887,
+      "answer": "V",
+      "evidence": "il triangolo, cioè il segnale mobile di pericolo, deve esserci: se te lo chiede, lo mostri"
+    },
+    {
+      "id": 93888,
+      "answer": "F",
+      "evidence": "Non fanno parte di questo elenco il certificato di proprietà, il codice fiscale, la ricevuta del bollo e la cassetta del pronto soccorso."
+    },
+    {
+      "id": 93889,
+      "answer": "F",
+      "evidence": "Non fanno parte di questo elenco il certificato di proprietà"
+    },
+    {
+      "id": 93890,
+      "answer": "F",
+      "evidence": "Non fanno parte di questo elenco il certificato di proprietà, il codice fiscale"
+    },
+    {
+      "id": 93891,
+      "answer": "F",
+      "evidence": "Non fanno parte di questo elenco il certificato di proprietà, il codice fiscale, la ricevuta del bollo"
+    },
+    {
+      "id": 93892,
+      "answer": "V",
+      "evidence": "L'agente lo riconosci dalla divisa."
+    },
+    {
+      "id": 93893,
+      "answer": "V",
+      "evidence": "Agente riconoscibile dalla divisa o dalla paletta bianca e rossa."
+    },
+    {
+      "id": 93894,
+      "answer": "V",
+      "evidence": "Se non è in divisa usa il segnale distintivo, la paletta"
+    },
+    {
+      "id": 93895,
+      "answer": "F",
+      "evidence": "Bianca e rossa, quindi, non bianca e nera"
+    },
+    {
+      "id": 93896,
+      "answer": "F",
+      "evidence": "non lo riconosci dai guanti o dalle strisce che riflettono la luce"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}
