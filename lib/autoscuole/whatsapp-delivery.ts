@@ -26,7 +26,7 @@ import {
   logSkipped,
   type DeliveryAttempt,
 } from "@/lib/autoscuole/delivery-log";
-import { findUserByPhone, recordWhatsAppOptOut } from "@/lib/autoscuole/whatsapp-consent";
+import { isPhoneOptedOut, recordWhatsAppOptOut } from "@/lib/autoscuole/whatsapp-consent";
 import { getCompanyMaintenanceScope } from "@/lib/autoscuole/maintenance-gate";
 import {
   isStagingTestRecipient,
@@ -161,7 +161,7 @@ export async function deliverWhatsApp(
   const channelAvailable = isWhatsAppChannelAvailable();
   const optedOut =
     channelAvailable && logged.recipient && hasWhatsAppTemplate(wanted)
-      ? Boolean((await findUserByPhone(logged.recipient))?.whatsappOptOutAt)
+      ? await isPhoneOptedOut(logged.recipient)
       : false;
 
   const reason = whatsAppSkipReason({
