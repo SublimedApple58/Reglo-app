@@ -111,9 +111,9 @@ export function enterSpace(from: Element | null, go: () => void) {
     { duration: GROW_MS, easing: EASE },
   );
   growing = anim.finished.catch(() => undefined);
-  // La navigazione parte a metà crescita: il montaggio della pagina (già
-  // precaricata) si sovrappone al velo invece di venire dopo.
-  setTimeout(go, GROW_MS / 2);
+  // Si naviga solo a velo pieno: se Aula (precaricata) si montasse prima,
+  // spunterebbe dagli angoli ancora scoperti.
+  anim.onfinish = go;
 }
 
 /** Lo spazio è montato: il velo (se c'è, entrando) sfuma e lo scopre. */
