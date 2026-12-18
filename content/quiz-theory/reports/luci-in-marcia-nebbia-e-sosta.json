@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "luci-in-marcia-nebbia-e-sosta",
-  "checkedAt": "2026-12-18T21:23:40.095Z",
-  "blocksHash": "625c579fad5329af1e9cd4d20af266c02beb409e2c63b522fc41b6e66cac86b1",
+  "checkedAt": "2026-12-18T21:42:28.230Z",
+  "blocksHash": "aede7405342d2b65e48232d4fab7cc6496859f6e8f77743d5eb3cf90f52b2e59",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -15,7 +15,7 @@
         "code": "18004",
         "expected": "V",
         "got": "?",
-        "evidence": "La lezione dice solo che gli anabbaglianti illuminano \"senza abbagliare\"; non parla di proiettori male orientati",
+        "evidence": "La lezione non parla dell'orientamento dei proiettori anabbaglianti né degli effetti di un orientamento errato",
         "reason": "la lezione non basta"
       }
     ]
@@ -164,11 +164,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 21031,
-    "outputTokens": 2903,
+    "inputTokens": 20874,
+    "outputTokens": 2539,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1283
+    "listCostUsd": 0.1203
   }
 }

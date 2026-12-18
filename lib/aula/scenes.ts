@@ -21,7 +21,7 @@ import { SCENES_1 } from "@/lib/aula/scene-data-1";
 import { SCENES_3 } from "@/lib/aula/scene-data-3";
 import { SCENES_4 } from "@/lib/aula/scene-data-4";
 import { SCENES_5 } from "@/lib/aula/scene-data-5";
-import { SCENES_18 } from "@/lib/aula/scene-data-18";
+import { SCENES_18, SCENES_18_REAR } from "@/lib/aula/scene-data-18";
 
 export type SceneColor = "red" | "blue" | "yellow" | "green" | "black" | "white";
 export type VehicleKind = "car" | "truck" | "bus" | "tram" | "moto" | "train" | "ball" | "person";
@@ -70,6 +70,10 @@ export type SceneState = {
   beams?: Record<string, SceneBeam>;
   /** Frecce per veicolo (id → lato); i veicoli non nominati restano come prima. */
   blink?: Record<string, SceneBlink>;
+  /** Vista posteriore (argomento 18): luci di posizione, catadiottri illuminati, luce della targa. */
+  tail?: boolean;
+  reflect?: boolean;
+  plate?: boolean;
 };
 
 export type SceneStep = {
@@ -125,6 +129,12 @@ export type Board =
   | { kind: "level" }
   | { kind: "narrow" }
   | { kind: "round" }
+  /**
+   * L'auto vista da dietro (argomento 18): luci di posizione, catadiottri e
+   * luce della targa si accendono con lo stato; `labels` è il nome accanto,
+   * dal passo indicato.
+   */
+  | { kind: "rear"; labels: { text: string; at: [number, number]; step: number }[] }
   /** Strada urbana diritta, con i marciapiedi (argomento 11). */
   | { kind: "street" }
   /**
@@ -219,7 +229,7 @@ export function buildScene(spec: SceneSpec): Scene {
         ? emptyCorner(board.arms)
         : board.kind === "round"
           ? "br"
-          : board.kind === "road"
+          : board.kind === "road" || board.kind === "rear"
             ? "tl"
             : board.kind === "plan"
               ? (board.corner ?? "tl")
@@ -227,7 +237,7 @@ export function buildScene(spec: SceneSpec): Scene {
   };
 }
 
-const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5, ...SCENES_18];
+const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5, ...SCENES_18, ...SCENES_18_REAR];
 /** Chiave della scena: la figura del quiz, o `scena:<id>` per quelle legate a un paragrafo. */
 export const sceneKey = (s: SceneSpec) => (s.anchor ? `scena:${s.id}` : `quiz/images/${s.id}.gif`);
 const BY_KEY: Record<string, SceneSpec> = Object.fromEntries(ALL.map((s) => [sceneKey(s), s]));

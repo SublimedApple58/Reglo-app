@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "simboli-di-fari-e-frecce",
-  "checkedAt": "2026-12-18T21:21:28.645Z",
-  "blocksHash": "261b7d8cadfc4e36f943c6bce18892c767a5743644717637e8feac34e6ea72fc",
+  "checkedAt": "2026-12-18T21:42:42.321Z",
+  "blocksHash": "0515278702e2bd44fa2e01b1cf0b2e235f3837f0a5ae71222a2fdb9501feab26",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -84,11 +84,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 20146,
-    "outputTokens": 3159,
+    "inputTokens": 19786,
+    "outputTokens": 3074,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1315
+    "listCostUsd": 0.1283
   }
 }

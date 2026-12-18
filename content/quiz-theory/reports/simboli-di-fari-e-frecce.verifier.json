@@ -1,35 +1,35 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T21:21:28.642Z",
+  "checkedAt": "2026-12-18T21:42:42.319Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 20146,
-    "outputTokens": 3159,
+    "inputTokens": 19786,
+    "outputTokens": 3074,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1315
+    "listCostUsd": 0.1283
   },
   "answers": [
     {
       "id": 96871,
       "answer": "V",
-      "evidence": "Segnale: Proiettori di profondità, abbaglianti: comando e spia blu (raggi diritti, orizzontali). Gli abbaglianti illuminano in profondità la strada davanti al veicolo."
+      "evidence": "Segnale: Spia degli abbaglianti (proiettori di profondità). Gli abbaglianti illuminano in profondità la strada davanti al veicolo. | Lo trovi sul comando che la accende e sulla spia del cruscotto"
     },
     {
       "id": 96872,
       "answer": "V",
-      "evidence": "Raggi diritti e spia blu: abbaglianti."
+      "evidence": "Segnale: Spia degli abbaglianti (proiettori di profondità). Gli abbaglianti illuminano in profondità la strada davanti al veicolo. | Raggi diritti e spia blu: abbaglianti."
     },
     {
       "id": 96873,
       "answer": "F",
-      "evidence": "Nel simbolo i raggi escono diritti, orizzontali. La spia è blu."
+      "evidence": "Segnale: Spia degli abbaglianti (proiettori di profondità). Gli abbaglianti illuminano in profondità la strada davanti al veicolo. | blu per gli abbaglianti"
     },
     {
       "id": 96874,
       "answer": "F",
-      "evidence": "Gli anabbaglianti illuminano la strada davanti a te senza abbagliare chi incontri. Nel simbolo i raggi sono inclinati verso il basso."
+      "evidence": "Segnale: Spia degli abbaglianti (proiettori di profondità). Gli abbaglianti illuminano in profondità la strada davanti al veicolo. | Nel simbolo i raggi escono diritti, orizzontali."
     },
     {
       "id": 96875,
@@ -44,7 +44,7 @@
     {
       "id": 96877,
       "answer": "V",
-      "evidence": "Segnale: Proiettori anabbaglianti: comando e spia verde (raggi inclinati verso il basso). Gli anabbaglianti illuminano la strada davanti al veicolo senza abbagliare gli altri."
+      "evidence": "Segnale: Spia degli anabbaglianti. Gli anabbaglianti illuminano la strada davanti al veicolo senza abbagliare gli altri. | Lo trovi sul comando che la accende"
     },
     {
       "id": 96878,
@@ -54,17 +54,17 @@
     {
       "id": 96879,
       "answer": "F",
-      "evidence": "Nel simbolo i raggi sono inclinati verso il basso. La spia è verde."
+      "evidence": "Raggi inclinati in basso e spia verde: anabbaglianti. | blu per gli abbaglianti"
     },
     {
       "id": 96880,
       "answer": "F",
-      "evidence": "non sono la luce posteriore per nebbia, che hanno simboli loro"
+      "evidence": "Questi due simboli non sono le luci di posizione e non sono la luce posteriore per nebbia"
     },
     {
       "id": 96881,
       "answer": "F",
-      "evidence": "Raggi inclinati in basso e spia verde: anabbaglianti."
+      "evidence": "Segnale: Spia degli anabbaglianti. Gli anabbaglianti illuminano la strada davanti al veicolo senza abbagliare gli altri."
     },
     {
       "id": 96882,
@@ -79,7 +79,7 @@
     {
       "id": 96884,
       "answer": "V",
-      "evidence": "Segnale: Indicatori di direzione, frecce: comando e spia verde lampeggiante (due frecce opposte). Le frecce segnalano agli altri che stai per cambiare direzione verso destra o verso sinistra."
+      "evidence": "Due frecce opposte: comando delle frecce, con la spia verde che lampeggia."
     },
     {
       "id": 96885,
@@ -109,7 +109,7 @@
     {
       "id": 96890,
       "answer": "V",
-      "evidence": "Segnale: Segnalazione luminosa di pericolo, quattro frecce: pulsante con spia rossa (triangolo doppio). Accende tutte le frecce insieme: la usi, per esempio, quando la carreggiata è ingombra."
+      "evidence": "Il triangolo doppio è il pulsante delle quattro frecce, la segnalazione luminosa di pericolo"
     },
     {
       "id": 96891,
@@ -139,7 +139,7 @@
     {
       "id": 96896,
       "answer": "F",
-      "evidence": "lo accendi tu: non parte da solo dopo un incidente"
+      "evidence": "non parte da solo dopo un incidente"
     }
   ],
   "support": [

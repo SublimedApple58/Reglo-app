@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "indicatori-di-direzione",
-  "checkedAt": "2026-12-18T21:22:11.949Z",
-  "blocksHash": "c531267e6144c437173546347cbea353bd837b0d84cdb66ab68141949476e4c9",
+  "checkedAt": "2026-12-18T21:43:27.993Z",
+  "blocksHash": "6a9e5816062ce482a14f0ca646a268ecad1986c5da520cd291dcf221d6b43fb3",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -111,11 +111,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 18733,
-    "outputTokens": 2511,
+    "inputTokens": 18618,
+    "outputTokens": 2592,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.111
+    "listCostUsd": 0.1122
   }
 }

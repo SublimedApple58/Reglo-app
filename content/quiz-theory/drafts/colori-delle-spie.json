@@ -58,8 +58,8 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/698.gif",
-      "name": "Spia rossa della segnalazione luminosa di pericolo, le «quattro frecce» (doppio triangolo)",
-      "explanation": "Si accende quando lampeggiano insieme tutti gli indicatori di direzione, le «quattro frecce»."
+      "name": "Spia delle quattro frecce accese (segnalazione luminosa di pericolo)",
+      "explanation": "Ti dice che le quattro frecce sono accese."
     },
     {
       "type": "text",
@@ -76,19 +76,19 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/704.gif",
-      "name": "Spia rossa di temperatura troppo alta del liquido di raffreddamento (termometro sulle onde)",
+      "name": "Spia di temperatura eccessiva del liquido di raffreddamento",
       "explanation": "Ti avvisa che la temperatura del liquido di raffreddamento è troppo alta."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/706.gif",
-      "name": "Spia rossa di pressione insufficiente dell'olio motore (oliatore con goccia)",
+      "name": "Spia di pressione insufficiente dell'olio motore",
       "explanation": "Ti avvisa che la pressione dell'olio motore è insufficiente."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/707.gif",
-      "name": "Spia rossa della cintura di sicurezza non allacciata (persona con la cintura)",
+      "name": "Spia di cintura di sicurezza non allacciata",
       "explanation": "Ti avvisa che una cintura di sicurezza non è allacciata."
     },
     {
@@ -102,20 +102,20 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/697.gif",
-      "name": "Spia verde lampeggiante degli indicatori di direzione (due frecce opposte)",
-      "explanation": "Lampeggia mentre la freccia è inserita, cioè mentre segnali agli altri che stai per cambiare direzione a destra o a sinistra."
+      "name": "Spia delle frecce inserite (indicatori di direzione)",
+      "explanation": "Ti dice che hai inserito una freccia."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/696.gif",
-      "name": "Spia verde degli anabbaglianti (faro con raggi inclinati verso il basso)",
-      "explanation": "Accesa, ti dice che sono accesi i proiettori anabbaglianti, che illuminano la strada davanti senza abbagliare."
+      "name": "Spia degli anabbaglianti accesi",
+      "explanation": "Ti dice che gli anabbaglianti sono accesi."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/695.gif",
-      "name": "Spia blu dei proiettori di profondità, gli abbaglianti (faro con raggi dritti)",
-      "explanation": "Accesa, ti dice che i proiettori di profondità sono accesi."
+      "name": "Spia degli abbaglianti accesi (proiettori di profondità)",
+      "explanation": "Ti dice che gli abbaglianti sono accesi."
     },
     {
       "type": "text",

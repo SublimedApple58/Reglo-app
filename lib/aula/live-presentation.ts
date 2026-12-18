@@ -2,6 +2,7 @@ import "server-only";
 
 import { prisma } from "@/db/prisma";
 import { getSignedAssetUrl } from "@/lib/storage/r2";
+import { lessonFigureUrl } from "@/lib/aula/lesson-figures";
 import { blocksToSlides, sourceShortName } from "@/lib/aula/theory-slides";
 import { sceneFor, sceneKeysForText } from "@/lib/aula/scenes";
 import type { SlideBlock } from "@/lib/aula/slides";
@@ -124,7 +125,7 @@ async function lessonPresentation(
     if (sl.scene?.startsWith("quiz/")) keys.add(sl.scene);
   }
   const images = Object.fromEntries(
-    await Promise.all([...keys].map(async (k) => [k, await getSignedAssetUrl(k)] as const)),
+    await Promise.all([...keys].map(async (k) => [k, await lessonFigureUrl(k)] as const)),
   );
   return {
     format: "lezione",
@@ -195,7 +196,7 @@ async function textPresentation(
     }
   }
   const images = Object.fromEntries(
-    await Promise.all([...keys].map(async (k) => [k, await getSignedAssetUrl(k)] as const)),
+    await Promise.all([...keys].map(async (k) => [k, await lessonFigureUrl(k)] as const)),
   );
   const qs = qids.size
     ? await prisma.quizQuestion.findMany({

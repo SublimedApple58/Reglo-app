@@ -84,3 +84,27 @@ export const SCENES_18: SceneSpec[] = [
     ],
   },
 ];
+
+/** L'auto vista da dietro: le luci che la fanno vedere di notte (slide «Catadiottri e targa»). */
+export const SCENES_18_REAR: SceneSpec[] = [
+  {
+    id: "18-retro",
+    anchor: { chapter: 18, text: "dispositivo a luce riflessa" },
+    question: "Come ti vedono da dietro?",
+    setup: "La nostra auto vista da dietro, al buio.",
+    board: {
+      kind: "rear",
+      labels: [
+        { text: "Luci di posizione", at: [500, 170], step: 1 },
+        { text: "Catadiottri", at: [840, 705], step: 2 },
+        { text: "Luce della targa", at: [500, 900], step: 3 },
+      ],
+    },
+    cars: [],
+    steps: [
+      { state: { tail: true }, text: "Luci di posizione: dicono che ci sei e quanto sei largo." },
+      { state: { reflect: true }, text: "Catadiottri: non si accendono, rimandano la luce di chi ti segue." },
+      { state: { plate: true }, text: "Luce della targa: la illumina, accesa insieme alle luci di posizione." },
+    ],
+  },
+];

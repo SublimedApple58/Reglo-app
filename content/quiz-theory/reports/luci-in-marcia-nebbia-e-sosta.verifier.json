@@ -1,25 +1,25 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T21:23:40.093Z",
+  "checkedAt": "2026-12-18T21:42:28.226Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 21031,
-    "outputTokens": 2903,
+    "inputTokens": 20874,
+    "outputTokens": 2539,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1283
+    "listCostUsd": 0.1203
   },
   "answers": [
     {
       "id": 96824,
       "answer": "V",
-      "evidence": "Per le luci la notte va da mezz'ora dopo il tramonto a mezz'ora prima dell'alba. | tieni accesi gli anabbaglianti dappertutto, anche in città sotto i lampioni"
+      "evidence": "la notte va da mezz'ora dopo il tramonto a mezz'ora prima dell'alba | tieni accesi gli anabbaglianti dappertutto, anche in città sotto i lampioni"
     },
     {
       "id": 96825,
       "answer": "V",
-      "evidence": "con il maltempo accendi gli anabbaglianti, insieme alle luci di posizione e a quella della targa | Con nebbia, neve, pioggia forte o quando si vede poco, accendi gli anabbaglianti anche di giorno"
+      "evidence": "con il maltempo accendi gli anabbaglianti, insieme alle luci di posizione e a quella della targa"
     },
     {
       "id": 96826,
@@ -29,7 +29,7 @@
     {
       "id": 96827,
       "answer": "V",
-      "evidence": "puoi segnalarti con le luci di sosta dal lato del traffico, al posto delle luci di posizione. È una possibilità, non un obbligo."
+      "evidence": "puoi segnalarti con le luci di sosta dal lato del traffico, al posto delle luci di posizione"
     },
     {
       "id": 96828,
@@ -64,7 +64,7 @@
     {
       "id": 96837,
       "answer": "?",
-      "evidence": "La lezione dice solo che gli anabbaglianti illuminano \"senza abbagliare\"; non parla di proiettori male orientati"
+      "evidence": "La lezione non parla dell'orientamento dei proiettori anabbaglianti né degli effetti di un orientamento errato"
     },
     {
       "id": 96838,
@@ -79,12 +79,12 @@
     {
       "id": 96840,
       "answer": "F",
-      "evidence": "Le luci di posizione invece non li sostituiscono: fanno vedere che ci sei, ma non illuminano la strada."
+      "evidence": "Le luci di posizione invece non li sostituiscono"
     },
     {
       "id": 96841,
       "answer": "F",
-      "evidence": "Le luci dipendono da ora, luogo e tempo, non da chi hai davanti: sorpassare un'auto della polizia non cambia niente."
+      "evidence": "sorpassare un'auto della polizia non cambia niente"
     }
   ],
   "support": [

@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "spie-di-temperatura-olio-e-batteria",
-  "checkedAt": "2026-12-18T21:21:58.663Z",
-  "blocksHash": "b9a5d304f172147649124ae4909f7bd462b1ef98046d0229b7fa3ac7bac21feb",
+  "checkedAt": "2026-12-18T21:45:32.519Z",
+  "blocksHash": "b672ba4896cbefd6a3aa75099a7f8199579a786eefb94ffb618c24919c6d1986",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -48,11 +48,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 16541,
-    "outputTokens": 2363,
+    "inputTokens": 16282,
+    "outputTokens": 2279,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.0998
+    "listCostUsd": 0.0971
   }
 }

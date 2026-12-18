@@ -1,8 +1,8 @@
 {
   "gate": "aula-gate-v1",
   "chapterNumber": 18,
-  "checkedAt": "2026-12-18T21:35:13.749Z",
-  "contentHash": "d1891165d2f09f702139914c7d430c445e92c7df028cd454ab4f26d304cdd806",
+  "checkedAt": "2026-12-18T21:47:05.731Z",
+  "contentHash": "8370d9881c9e9f32924453467885911aa1d6fee6124ea599164c0fe47833aa2a",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "slides": 17,
@@ -275,16 +275,17 @@
   },
   "warnings": [
     "slide fuori-citta: 22 parole a schermo (riferimento 20)",
-    "slide nebbia-e-sosta: 23 parole a schermo (riferimento 20)"
+    "slide nebbia-e-sosta: 23 parole a schermo (riferimento 20)",
+    "slide catadiottri-e-targa: 24 parole a schermo (riferimento 20)"
   ],
   "failures": [],
   "verifierUsage": {
     "calls": 2,
-    "inputTokens": 31950,
-    "outputTokens": 4532,
+    "inputTokens": 32170,
+    "outputTokens": 4540,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.2178
+    "listCostUsd": 0.2188
   }
 }

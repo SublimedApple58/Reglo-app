@@ -242,17 +242,15 @@
       "id": "catadiottri-e-targa",
       "kind": "family",
       "title": "Catadiottri e targa",
-      "points": [
-        "Catadiottro: luce riflessa, ti fa vedere",
-        "Anche i rimorchi hanno le loro luci",
-        "Targa illuminata, come le luci di posizione"
-      ],
+      "text": "Le luci di posizione e i catadiottri segnalano il veicolo; la targa ha la sua luce. Anche i rimorchi hanno luci e segnalazioni visive.",
+      "scene": "scena:18-retro",
       "codes": [
         "18005",
         "18006",
         "18007"
       ],
       "claims": [
+        "ao-posizione-def",
         "ct-catadiottro",
         "ct-rimorchi",
         "ct-targa",
@@ -266,19 +264,19 @@
       "figures": [
         {
           "r2Key": "quiz/images/696.gif",
-          "name": "Verde: anabbaglianti"
+          "name": "Anabbaglianti"
         },
         {
           "r2Key": "quiz/images/695.gif",
-          "name": "Blu: abbaglianti"
+          "name": "Abbaglianti"
         },
         {
           "r2Key": "quiz/images/697.gif",
-          "name": "Verde: frecce"
+          "name": "Frecce"
         },
         {
           "r2Key": "quiz/images/698.gif",
-          "name": "Rossa: quattro frecce"
+          "name": "Quattro frecce"
         }
       ],
       "codes": [
@@ -303,7 +301,7 @@
       "figures": [
         {
           "r2Key": "quiz/images/704.gif",
-          "name": "Liquido di raffreddamento"
+          "name": "Temperatura del liquido di raffreddamento"
         },
         {
           "r2Key": "quiz/images/706.gif",

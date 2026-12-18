@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "abbaglianti",
-  "checkedAt": "2026-12-18T21:24:18.598Z",
-  "blocksHash": "0c6db03c6e6fd5fe582877d44761935b4291d67868eb4e5533bb57aa1ed5b9df",
+  "checkedAt": "2026-12-18T21:42:55.429Z",
+  "blocksHash": "680a8d5c2d555cfaafd7f910ada37ace1edf048bd9f35ed7b254139a72360493",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -119,11 +119,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 19132,
-    "outputTokens": 2319,
+    "inputTokens": 18979,
+    "outputTokens": 2439,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1088
+    "listCostUsd": 0.1106
   }
 }

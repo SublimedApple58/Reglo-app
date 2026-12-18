@@ -58,7 +58,7 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/695.gif",
-      "name": "Proiettori di profondità, abbaglianti: comando e spia blu (raggi diritti, orizzontali)",
+      "name": "Spia degli abbaglianti (proiettori di profondità)",
       "explanation": "Gli abbaglianti illuminano in profondità la strada davanti al veicolo."
     },
     {
@@ -76,7 +76,7 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/696.gif",
-      "name": "Proiettori anabbaglianti: comando e spia verde (raggi inclinati verso il basso)",
+      "name": "Spia degli anabbaglianti",
       "explanation": "Gli anabbaglianti illuminano la strada davanti al veicolo senza abbagliare gli altri."
     },
     {
@@ -94,7 +94,7 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/697.gif",
-      "name": "Indicatori di direzione, frecce: comando e spia verde lampeggiante (due frecce opposte)",
+      "name": "Spia delle frecce (indicatori di direzione)",
       "explanation": "Le frecce segnalano agli altri che stai per cambiare direzione verso destra o verso sinistra."
     },
     {
@@ -104,7 +104,7 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/698.gif",
-      "name": "Segnalazione luminosa di pericolo, quattro frecce: pulsante con spia rossa (triangolo doppio)",
+      "name": "Spia delle quattro frecce (segnalazione luminosa di pericolo)",
       "explanation": "Accende tutte le frecce insieme: la usi, per esempio, quando la carreggiata è ingombra."
     },
     {

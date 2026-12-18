@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "anabbaglianti-obbligatori",
-  "checkedAt": "2026-12-18T21:23:06.280Z",
-  "blocksHash": "2249effa9ff621989ca1f913dca21de4e9b06db6ffab660532a760401863b548",
+  "checkedAt": "2026-12-18T21:41:58.641Z",
+  "blocksHash": "0af99cc86735502a13c17461c362779daf766c8c706d843216ad105530ed7214",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -137,11 +137,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 15974,
-    "outputTokens": 2398,
+    "inputTokens": 15857,
+    "outputTokens": 2480,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.0966
+    "listCostUsd": 0.0977
   }
 }

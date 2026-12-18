@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "spie-di-freni-e-cinture",
-  "checkedAt": "2026-12-18T21:22:28.906Z",
-  "blocksHash": "39503e95050ed28b2e7f7fea64ce1003658ab14e806586d4fbd7834fb8507900",
+  "checkedAt": "2026-12-18T21:44:57.552Z",
+  "blocksHash": "b62b84575f8d8dbb689cc1e5d905367f57ee69568a74b15cdb1f7d972baef41f",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -56,11 +56,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 13794,
-    "outputTokens": 1870,
+    "inputTokens": 13551,
+    "outputTokens": 1710,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.0779
+    "listCostUsd": 0.0738
   }
 }

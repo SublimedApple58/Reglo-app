@@ -30,7 +30,7 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/704.gif",
-      "name": "Spia di temperatura eccessiva del liquido di raffreddamento (rossa, termometro immerso nelle onde)",
+      "name": "Spia di temperatura eccessiva del liquido di raffreddamento",
       "explanation": "Ti avvisa che la temperatura del liquido di raffreddamento è troppo alta."
     },
     {
@@ -56,7 +56,7 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/705.gif",
-      "name": "Spia di mancata ricarica della batteria (rossa, batteria con + e −)",
+      "name": "Spia di mancata ricarica della batteria",
       "explanation": "Ti avvisa che la batteria non si sta ricaricando."
     },
     {
@@ -74,7 +74,7 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/706.gif",
-      "name": "Spia di pressione insufficiente dell'olio motore (rossa, oliatore con la goccia)",
+      "name": "Spia di pressione insufficiente dell'olio motore",
       "explanation": "Ti avvisa che la pressione dell'olio motore è insufficiente."
     },
     {

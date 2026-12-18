@@ -35,7 +35,7 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/721.gif",
-      "name": "Spia di guasto all'impianto frenante (rossa, punto esclamativo in un cerchio tra due archi)",
+      "name": "Spia di guasto all'impianto frenante",
       "explanation": "Ti avvisa di un guasto all'impianto frenante."
     },
     {
@@ -61,7 +61,7 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/707.gif",
-      "name": "Spia di cintura di sicurezza non allacciata (rossa, persona seduta con la cintura)",
+      "name": "Spia di cintura di sicurezza non allacciata",
       "explanation": "Ti avvisa che una cintura di sicurezza non è allacciata."
     },
     {

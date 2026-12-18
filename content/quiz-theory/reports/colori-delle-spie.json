@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "colori-delle-spie",
-  "checkedAt": "2026-12-18T21:31:54.858Z",
-  "blocksHash": "ebd2d6afe4eab0ca6d59019d1c537d49c6e4e309fdd0a4934549be10e4a6c598",
+  "checkedAt": "2026-12-18T21:45:06.168Z",
+  "blocksHash": "c3067bf4c881a252341dfe2600820565fd5164b14965a3306c08f6734eb1d0fd",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -84,11 +84,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 20623,
-    "outputTokens": 3331,
+    "inputTokens": 19742,
+    "outputTokens": 2951,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1394
+    "listCostUsd": 0.1281
   }
 }

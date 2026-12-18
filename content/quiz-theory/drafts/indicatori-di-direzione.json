@@ -79,7 +79,7 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/697.gif",
-      "name": "Simbolo degli indicatori di direzione (due frecce opposte)",
+      "name": "Spia delle frecce (indicatori di direzione)",
       "explanation": "È il simbolo delle frecce: segnalano agli altri che stai per cambiare direzione verso destra o verso sinistra."
     },
     {
@@ -125,7 +125,7 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/698.gif",
-      "name": "Simbolo della segnalazione luminosa di pericolo, le «quattro frecce» (doppio triangolo)",
+      "name": "Spia delle quattro frecce (segnalazione luminosa di pericolo)",
       "explanation": "Fa lampeggiare insieme tutti gli indicatori di direzione: va azionata, per esempio, quando il traffico rallenta all'improvviso o si forma una coda."
     },
     {

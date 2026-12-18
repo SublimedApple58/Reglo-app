@@ -84,13 +84,13 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/695.gif",
-      "name": "Simbolo dei proiettori abbaglianti (raggi orizzontali)",
+      "name": "Spia degli abbaglianti (proiettori di profondità)",
       "explanation": "Indica gli abbaglianti, cioè i proiettori di profondità: illuminano la strada lontano, davanti al veicolo."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/696.gif",
-      "name": "Simbolo dei proiettori anabbaglianti (raggi inclinati verso il basso)",
+      "name": "Spia degli anabbaglianti",
       "explanation": "Indica gli anabbaglianti: i fari che illuminano la strada davanti al veicolo senza abbagliare."
     },
     {

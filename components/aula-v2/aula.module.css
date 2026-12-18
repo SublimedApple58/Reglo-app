@@ -3682,3 +3682,56 @@
     opacity: 0;
   }
 }
+
+/* ── Auto vista da dietro (argomento 18) ─────────────────────────────────── */
+.rearTyre {
+  fill: #3a3a3a;
+}
+.rearGlass {
+  fill: #c9ced4;
+}
+.rearLine {
+  fill: #b9b9b9;
+}
+.rearOff {
+  fill: #b8645c;
+}
+.rearRed {
+  fill: #e5372a;
+}
+.rearGlow {
+  fill: #ff4a3a;
+  filter: blur(14px);
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: 1.5;
+}
+.rearLamp {
+  opacity: 0;
+  transition: opacity 600ms var(--ease);
+}
+.rearLampOn {
+  opacity: 1;
+}
+.rearWash {
+  opacity: 0;
+  transition: opacity 700ms var(--ease);
+}
+.rearWashOn {
+  opacity: 0.9;
+}
+.rearPlate {
+  fill: #e6e6e6;
+  stroke: #9a9a9a;
+  stroke-width: 2;
+}
+.rearPlateLight {
+  fill: #fff7d6;
+  opacity: 0.85;
+}
+.rearPlateText {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  fill: var(--ink);
+}
