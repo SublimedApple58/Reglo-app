@@ -1,0 +1,131 @@
+{
+  "topicSlug": "simboli-di-fari-e-frecce",
+  "chapterNumber": 18,
+  "title": "Simboli di fari e frecce",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 151, 153 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.7; domande ministeriali dei codici 18009, 18010, 18011, 18012 con le loro figure, per i simboli e i colori delle spie che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.7",
+      "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni, pneumatici, luci e indicatori di direzione"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "fa-profondita",
+      "text": "Il proiettore di profondità serve a illuminare in profondità la strada davanti al veicolo.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. a",
+      "quote": "proiettore di profondità: il dispositivo che serve ad illuminare in profondità la strada antistante il veicolo"
+    },
+    {
+      "id": "fa-anabbagliante",
+      "text": "Il proiettore anabbagliante serve a illuminare la strada davanti al veicolo senza abbagliare.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. b",
+      "quote": "proiettore anabbagliante: il dispositivo che serve ad illuminare la strada antistante il veicolo senza abbagliare"
+    },
+    {
+      "id": "fa-frecce",
+      "text": "L'indicatore di direzione a luci intermittenti serve a segnalare agli altri utenti che il conducente intende cambiare direzione verso destra o verso sinistra.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. e",
+      "quote": "indicatore luminoso di direzione a luci intermittenti: il dispositivo che serve a segnalare agli altri utenti della strada che il conducente intende cambiare direzione verso destra o verso sinistra"
+    },
+    {
+      "id": "fa-quattro-frecce",
+      "text": "La segnalazione luminosa di pericolo è il funzionamento contemporaneo di tutti gli indicatori di direzione.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. f",
+      "quote": "segnalazione luminosa di pericolo: il funzionamento simultaneo di tutti gli indicatori luminosi di direzione"
+    },
+    {
+      "id": "fa-quando",
+      "text": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo quando la carreggiata è ingombra, durante il tempo per collocare e riprendere il segnale mobile di pericolo, quando per avaria procedono a velocità particolarmente ridotta, con improvvisi rallentamenti o incolonnamenti e quando la fermata di emergenza è un pericolo anche momentaneo per gli altri.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 7",
+      "quote": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo: … nei casi di ingombro della carreggiata; … durante il tempo necessario a collocare e riprendere il segnale mobile di pericolo ove questo sia necessario; … quando per avaria il veicolo è costretto a procedere a velocità particolarmente ridotta; … quando si verifichino improvvisi rallentamenti o incolonnamenti; … in tutti i casi in cui la fermata di emergenza costituisce pericolo anche momentaneo per gli altri utenti della strada"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Ogni luce dell'auto ha il suo simbolo. Lo trovi sul comando che la accende e sulla spia del cruscotto che ti dice che è accesa. Quattro simboli devi riconoscerli al volo: abbaglianti, anabbaglianti, frecce e quattro frecce. Aiuta anche il colore della spia: blu per gli abbaglianti, verde per anabbaglianti e frecce, rossa per le quattro frecce."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/695.gif",
+      "name": "Spia degli abbaglianti (proiettori di profondità)",
+      "explanation": "Gli abbaglianti illuminano in profondità la strada davanti al veicolo."
+    },
+    {
+      "type": "heading",
+      "text": "Abbaglianti e anabbaglianti"
+    },
+    {
+      "type": "text",
+      "text": "Gli abbaglianti, che il codice chiama proiettori di profondità, illuminano la strada lontano davanti a te. Nel simbolo i raggi escono diritti, orizzontali. La spia è blu."
+    },
+    {
+      "type": "text",
+      "text": "Gli anabbaglianti illuminano la strada davanti a te senza abbagliare chi incontri. Nel simbolo i raggi sono inclinati verso il basso. La spia è verde."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/696.gif",
+      "name": "Spia degli anabbaglianti",
+      "explanation": "Gli anabbaglianti illuminano la strada davanti al veicolo senza abbagliare gli altri."
+    },
+    {
+      "type": "text",
+      "text": "Questi due simboli non sono le luci di posizione e non sono la luce posteriore per nebbia, che hanno simboli loro. Non confondere i raggi inclinati con una freccia: non c'entrano con le svolte."
+    },
+    {
+      "type": "heading",
+      "text": "Frecce e quattro frecce"
+    },
+    {
+      "type": "text",
+      "text": "Le frecce, cioè gli indicatori di direzione, dicono agli altri che stai per girare a destra o a sinistra. Il simbolo con due frecce opposte sta sul comando delle frecce e sulla spia verde che lampeggia quando ne azioni una. Non è rossa e non c'entra con le luci di posizione."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/697.gif",
+      "name": "Spia delle frecce (indicatori di direzione)",
+      "explanation": "Le frecce segnalano agli altri che stai per cambiare direzione verso destra o verso sinistra."
+    },
+    {
+      "type": "text",
+      "text": "Il triangolo doppio è il pulsante delle quattro frecce, la segnalazione luminosa di pericolo: accende tutte le frecce insieme. Ha una spia rossa."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/698.gif",
+      "name": "Spia delle quattro frecce (segnalazione luminosa di pericolo)",
+      "explanation": "Accende tutte le frecce insieme: la usi, per esempio, quando la carreggiata è ingombra."
+    },
+    {
+      "type": "text",
+      "text": "È un dispositivo d'emergenza e lo accendi tu: non parte da solo dopo un incidente. Lo usi se ingombri la carreggiata, mentre metti e riprendi il triangolo, se per un guasto vai molto piano, se c'è una coda improvvisa o se la tua fermata di emergenza è un pericolo."
+    },
+    {
+      "type": "text",
+      "text": "Il triangolo che posi sulla strada è il segnale mobile di pericolo: è un'altra cosa, non si accende con un pulsante. Anche il freno a mano ha una spia diversa."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Raggi diritti e spia blu: abbaglianti. Raggi inclinati in basso e spia verde: anabbaglianti.",
+        "Due frecce opposte: comando delle frecce, con la spia verde che lampeggia.",
+        "Triangolo doppio con spia rossa: quattro frecce, da usare in emergenza. Lo accendi tu e non è il segnale mobile di pericolo."
+      ]
+    }
+  ]
+}

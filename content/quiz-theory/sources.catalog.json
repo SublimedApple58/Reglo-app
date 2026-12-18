@@ -66,7 +66,8 @@
     "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art154",
     "chapters": [
       1,
-      14
+      14,
+      18
     ]
   },
   {
@@ -304,7 +305,8 @@
     "chapters": [
       2,
       11,
-      14
+      14,
+      18
     ]
   },
   {
@@ -314,7 +316,8 @@
     "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art148",
     "chapters": [
       1,
-      2
+      2,
+      18
     ]
   },
   {
@@ -665,7 +668,8 @@
     "ref": "D.Lgs. 285/1992 art. 72",
     "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art72",
     "chapters": [
-      1
+      1,
+      18
     ]
   },
   {
@@ -873,6 +877,42 @@
     "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art192",
     "chapters": [
       4
+    ]
+  },
+  {
+    "slug": "cds-art-151",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 151",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art151",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "slug": "cds-art-152",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 152",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art152",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "slug": "cds-art-153",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 153",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art153",
+    "chapters": [
+      18
+    ]
+  },
+  {
+    "slug": "cds-art-172",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 172",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art172",
+    "chapters": [
+      18
     ]
   },
   {

@@ -1,0 +1,150 @@
+{
+  "topicSlug": "abbaglianti",
+  "chapterNumber": 18,
+  "title": "Abbaglianti",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 151, 153 (snapshot Normattiva); D.Lgs. 59/2011 all. II punti 2.1.1 e 2.1.3; domande ministeriali dei codici 18015, 18016, 18017 con le figure 695 e 696 (dai codici 18009 e 18010), per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    },
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "fattori di rischio legati alle diverse condizioni della strada; in particolare il loro cambiamento in base alle condizioni atmosferiche e al passaggio dal giorno alla notte"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ab-profondita",
+      "text": "Il proiettore di profondità (abbagliante) serve a illuminare in profondità la strada davanti al veicolo.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. a",
+      "quote": "proiettore di profondità: il dispositivo che serve ad illuminare in profondità la strada antistante il veicolo"
+    },
+    {
+      "id": "ab-anabbagliante",
+      "text": "Il proiettore anabbagliante serve a illuminare la strada davanti al veicolo senza abbagliare.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. b",
+      "quote": "proiettore anabbagliante: il dispositivo che serve ad illuminare la strada antistante il veicolo senza abbagliare"
+    },
+    {
+      "id": "ab-quando",
+      "text": "I proiettori di profondità possono essere usati fuori dei centri abitati quando l'illuminazione esterna manca o è insufficiente, e non devono essere usati fuori di questi casi.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 1 e c. 2",
+      "quote": "i proiettori di profondità possono essere utilizzati fuori dei centri abitati quando l'illuminazione esterna manchi o sia insufficiente … I proiettori di profondita ' non devono essere usati fuori dei casi rispettivamente previsti nel comma 1."
+    },
+    {
+      "id": "ab-incrocio",
+      "text": "I conducenti devono spegnere gli abbaglianti e passare agli anabbaglianti quando stanno per incrociare altri veicoli, alla distanza necessaria perché i conducenti incrociati proseguano agevolmente e senza pericolo.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 3 lett. a",
+      "quote": "I conducenti devono spegnere i proiettori di profondità passando a quelli anabbaglianti nei seguenti casi: a) quando stanno per incrociare altri veicoli, effettuando la commutazione delle luci alla distanza necessaria affinchè i conducenti dei veicoli incrociati possano continuare la loro marcia agevolmente e senza pericolo"
+    },
+    {
+      "id": "ab-seguire",
+      "text": "I conducenti devono spegnere gli abbaglianti e passare agli anabbaglianti quando seguono un altro veicolo a breve distanza.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 3 lett. b",
+      "quote": "I conducenti devono spegnere i proiettori di profondità passando a quelli anabbaglianti nei seguenti casi: … b) quando seguono altro veicolo a breve distanza"
+    },
+    {
+      "id": "ab-abbagliare",
+      "text": "I conducenti devono spegnere gli abbaglianti e passare agli anabbaglianti in ogni circostanza in cui c'è pericolo di abbagliare gli altri utenti della strada o i conducenti di veicoli su binari, su corsi d'acqua o su strade vicine.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 3 lett. c",
+      "quote": "I conducenti devono spegnere i proiettori di profondità passando a quelli anabbaglianti nei seguenti casi: … c) in qualsiasi altra circostanza se vi sia pericolo di abbagliare gli altri utenti della strada ovvero i conducenti dei veicoli circolanti su binari, su corsi d'acqua o su altre strade contigue."
+    },
+    {
+      "id": "ab-lampeggio",
+      "text": "L'uso intermittente degli abbaglianti è consentito per dare avvertimenti utili a evitare incidenti e per segnalare al veicolo che precede l'intenzione di sorpassare, di notte e di giorno e anche nei centri abitati.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 4",
+      "quote": "È consentito l'uso intermittente dei proiettori di profondità per dare avvertimenti utili al fine di evitare incidenti e per segnalare al veicolo che precede l'intenzione di sorpassare. Tale uso è consentito durante la circolazione notturna e diurna e, in deroga al comma 1, anche all'interno dei centri abitati."
+    },
+    {
+      "id": "ab-feriti",
+      "text": "Sui veicoli che trasportano feriti o ammalati gravi si devono tenere accesi gli anabbaglianti di giorno in ogni caso.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 2",
+      "quote": "Inoltre sui veicoli che trasportano feriti o ammalati gravi si devono tenere accesi i proiettori anabbaglianti di giorno in ogni caso"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Gli abbaglianti, che la legge chiama proiettori di profondità, illuminano la strada lontano davanti a te. Sul cruscotto il loro simbolo ha i raggi dritti, orizzontali; quello degli anabbaglianti li ha inclinati verso il basso."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/695.gif",
+      "name": "Spia degli abbaglianti (proiettori di profondità)",
+      "explanation": "Indica gli abbaglianti, cioè i proiettori di profondità: illuminano la strada lontano, davanti al veicolo."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/696.gif",
+      "name": "Spia degli anabbaglianti",
+      "explanation": "Indica gli anabbaglianti: i fari che illuminano la strada davanti al veicolo senza abbagliare."
+    },
+    {
+      "type": "text",
+      "text": "Proprio perché arrivano lontano, accecano chi hai davanti. Per questo li accendi solo in un caso preciso e li spegni appena serve."
+    },
+    {
+      "type": "heading",
+      "text": "Quando accenderli"
+    },
+    {
+      "type": "text",
+      "text": "Fuori dal centro abitato, quando l'illuminazione manca o è scarsa e non incroci nessuno, accendi gli abbaglianti: vedi curve e ostacoli per tempo."
+    },
+    {
+      "type": "text",
+      "text": "Fuori da questo caso non si usano. In città di norma sono vietati, anche in una galleria urbana e anche con la nebbia, che anzi rimanda la luce negli occhi. Di giorno non servono, nemmeno in autostrada col sole in faccia."
+    },
+    {
+      "type": "text",
+      "text": "Chi trasporta feriti o malati gravi non ha un permesso speciale per gli abbaglianti: il suo obbligo è tenere accesi gli anabbaglianti, anche di giorno."
+    },
+    {
+      "type": "heading",
+      "text": "Quando spegnerli"
+    },
+    {
+      "type": "text",
+      "text": "Passi agli anabbaglianti quando stai per incrociare un veicolo, con l'anticipo che serve perché l'altro prosegua senza pericolo. Lo stesso quando segui da vicino un veicolo, di qualunque tipo sia."
+    },
+    {
+      "type": "text",
+      "text": "E ogni volta che rischi di abbagliare qualcuno: pedoni, ciclisti, chi guida su una strada vicina, su binari o su un corso d'acqua. La batteria non c'entra: li spegni per non accecare gli altri."
+    },
+    {
+      "type": "heading",
+      "text": "Il lampeggio"
+    },
+    {
+      "type": "text",
+      "text": "Un lampeggio breve con gli abbaglianti è permesso di giorno e di notte, anche in città. Serve a due cose: avvisare qualcuno per evitare un incidente e far capire a chi ti precede che vuoi sorpassare. Quindi non vale solo nel pericolo immediato, né solo fuori città, né solo per chi trasporta feriti."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Abbaglianti solo fuori città, al buio, senza nessuno di fronte: in città di norma no, nemmeno con la nebbia o in galleria.",
+        "Spegnili quando incroci, quando segui un veicolo da vicino e quando puoi abbagliare qualcuno, pedoni compresi.",
+        "Il lampeggio va bene di giorno, di notte e in città, per avvisare di un pericolo o per annunciare il sorpasso.",
+        "Feriti a bordo: obbligo di anabbaglianti, non permesso di abbaglianti."
+      ]
+    }
+  ]
+}

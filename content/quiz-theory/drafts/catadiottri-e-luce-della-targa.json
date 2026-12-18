@@ -1,0 +1,120 @@
+{
+  "topicSlug": "catadiottri-e-luce-della-targa",
+  "chapterNumber": 18,
+  "title": "Catadiottri e luce della targa",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 72, 151, 153 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.7; domande ministeriali dei codici 18005, 18006, 18007 per colori e funzionamento, che la norma salvata non dice; figura 305 della domanda sul pannello retroriflettente. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.7",
+      "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni, pneumatici, luci e indicatori di direzione, catadiottri"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ct-catadiottro",
+      "text": "Il catadiottro è un dispositivo a luce riflessa destinato a segnalare la presenza del veicolo.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. o",
+      "quote": "catadiottro: il dispositivo a luce riflessa destinato a segnalare la presenza del veicolo"
+    },
+    {
+      "id": "ct-pannello",
+      "text": "Il pannello retroriflettente e fluorescente è un dispositivo a luce retro-riflessa e fluorescente destinato a segnalare particolari categorie di veicoli.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. p",
+      "quote": "pannello retroriflettente e fluorescente: il dispositivo a luce retro-riflessa e fluorescente destinato a segnalare particolari categorie di veicoli"
+    },
+    {
+      "id": "ct-rimorchi",
+      "text": "Anche i rimorchi devono essere equipaggiati con dispositivi di segnalazione visiva e di illuminazione.",
+      "source": "cds-art-72",
+      "ref": "art. 72 c. 1 lett. a, c. 5",
+      "quote": "a) dispositivi di segnalazione visiva e di illuminazione; … I rimorchi devono essere equipaggiati con i dispositivi indicati al comma 1, lettere a) ed e)"
+    },
+    {
+      "id": "ct-targa",
+      "text": "Il dispositivo d'illuminazione della targa posteriore serve a illuminare la targa posteriore.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. g",
+      "quote": "dispositivo d'illuminazione della targa posteriore: il dispositivo che serve ad illuminare la targa posteriore"
+    },
+    {
+      "id": "ct-quando",
+      "text": "Da mezz'ora dopo il tramonto a mezz'ora prima dell'alba, e anche di giorno in galleria, con nebbia, neve, forte pioggia e in ogni altro caso di scarsa visibilità, durante la marcia si tengono accese le luci di posizione e le luci della targa.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 1",
+      "quote": "Da mezz'ora dopo il tramonto del sole a mezz'ora prima del suo sorgere ed anche di giorno nelle gallerie, in caso di nebbia, di caduta di neve, di forte pioggia e in ogni altro caso di scarsa visibilità, durante la marcia dei veicoli … si devono tenere accese le luci di posizione, le luci della targa"
+    },
+    {
+      "id": "ct-sosta",
+      "text": "In quei casi, salvo velocipedi, ciclomotori a due ruote e motocicli, i dispositivi di segnalazione visiva vanno usati anche in fermata o in sosta, a meno che il veicolo sia reso pienamente visibile dall'illuminazione pubblica o sia collocato fuori dalla carreggiata.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 5",
+      "quote": "Nei casi indicati dal comma 1, ad eccezione dei velocipedi e dei ciclomotori a due ruote e dei motocicli, l'uso dei dispositivi di segnalazione visiva è obbligatorio anche durante la fermata o la sosta, a meno che il veicolo sia reso pienamente visibile dall'illuminazione pubblica o venga collocato fuori dalla carreggiata."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il catadiottro è un pezzo di plastica colorata senza lampadina: riflette la luce dei fari che lo colpiscono. Serve a far vedere che lì c'è un veicolo e, messo ai lati, quanto è largo. Non si accende e non si spegne: lavora da solo, ogni volta che qualcuno lo illumina."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/305.gif",
+      "caption": "Non è un catadiottro ma un pannello retroriflettente, giallo bordato di rosso, che segnala alcuni veicoli pesanti: come il catadiottro, non si accende e riflette la luce dei fari."
+    },
+    {
+      "type": "text",
+      "text": "Per questo il catadiottro è prezioso soprattutto di notte, con il veicolo in sosta, o quando le luci di posizione dietro sono guaste: anche con tutto spento, chi arriva lo vede."
+    },
+    {
+      "type": "heading",
+      "text": "Colori e forme"
+    },
+    {
+      "type": "text",
+      "text": "Dietro i catadiottri sono rossi. Li hanno anche i rimorchi e i carrelli-appendice: dietro rossi e a forma di triangolo, così capisci subito che c'è un rimorchio; davanti bianchi, per segnare la parte anteriore del rimorchio o del semirimorchio."
+    },
+    {
+      "type": "text",
+      "text": "Il bianco non dice niente sul carico: non indica merci infiammabili o pericolose."
+    },
+    {
+      "type": "heading",
+      "text": "Cosa non fanno"
+    },
+    {
+      "type": "text",
+      "text": "Il catadiottro non prende il posto delle luci. Non sostituisce le luci di posizione, nemmeno in città, e non sostituisce le frecce: da solo o insieme agli indicatori di direzione, non segnala nessuna svolta."
+    },
+    {
+      "type": "heading",
+      "text": "La luce della targa"
+    },
+    {
+      "type": "text",
+      "text": "La targa dietro ha una piccola luce bianca che la illumina: così numeri e lettere si leggono facilmente anche al buio."
+    },
+    {
+      "type": "text",
+      "text": "Va accesa insieme alle luci di posizione: di notte, ma anche di giorno in galleria, con nebbia, neve, pioggia forte o poca visibilità. In quei casi resta accesa anche in fermata o in sosta, salvo che i lampioni rendano ben visibile l'auto o che tu sia fuori dalla carreggiata: se parcheggi fuori dalla strada puoi spegnerla."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "I catadiottri non si accendono: riflettono la luce dei fari degli altri.",
+        "Dietro sono rossi, sui rimorchi rossi e triangolari; davanti ai rimorchi sono bianchi.",
+        "Non sostituiscono né le luci di posizione né le frecce.",
+        "La luce della targa è bianca e non serve solo di notte: anche in galleria e con poca visibilità."
+      ]
+    }
+  ]
+}

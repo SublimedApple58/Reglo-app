@@ -1,0 +1,182 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:42:55.426Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 18979,
+    "outputTokens": 2439,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1106
+  },
+  "answers": [
+    {
+      "id": 96922,
+      "answer": "V",
+      "evidence": "In città di norma sono vietati"
+    },
+    {
+      "id": 96923,
+      "answer": "V",
+      "evidence": "Fuori dal centro abitato, quando l'illuminazione manca o è scarsa e non incroci nessuno, accendi gli abbaglianti"
+    },
+    {
+      "id": 96924,
+      "answer": "V",
+      "evidence": "Fuori dal centro abitato, quando l'illuminazione manca o è scarsa e non incroci nessuno, accendi gli abbaglianti"
+    },
+    {
+      "id": 96925,
+      "answer": "V",
+      "evidence": "Passi agli anabbaglianti quando stai per incrociare un veicolo"
+    },
+    {
+      "id": 96926,
+      "answer": "F",
+      "evidence": "In città di norma sono vietati, anche in una galleria urbana e anche con la nebbia"
+    },
+    {
+      "id": 96927,
+      "answer": "F",
+      "evidence": "In città di norma sono vietati, anche in una galleria urbana"
+    },
+    {
+      "id": 96928,
+      "answer": "F",
+      "evidence": "Chi trasporta feriti o malati gravi non ha un permesso speciale per gli abbaglianti"
+    },
+    {
+      "id": 96929,
+      "answer": "F",
+      "evidence": "Di giorno non servono, nemmeno in autostrada col sole in faccia."
+    },
+    {
+      "id": 96930,
+      "answer": "V",
+      "evidence": "Un lampeggio breve con gli abbaglianti è permesso di giorno e di notte, anche in città. | avvisare qualcuno per evitare un incidente"
+    },
+    {
+      "id": 96931,
+      "answer": "V",
+      "evidence": "Un lampeggio breve con gli abbaglianti è permesso di giorno e di notte, anche in città. | avvisare qualcuno per evitare un incidente"
+    },
+    {
+      "id": 96932,
+      "answer": "V",
+      "evidence": "Un lampeggio breve con gli abbaglianti è permesso di giorno e di notte, anche in città. | far capire a chi ti precede che vuoi sorpassare"
+    },
+    {
+      "id": 96933,
+      "answer": "V",
+      "evidence": "Un lampeggio breve con gli abbaglianti è permesso di giorno e di notte, anche in città. | far capire a chi ti precede che vuoi sorpassare"
+    },
+    {
+      "id": 96934,
+      "answer": "F",
+      "evidence": "Quindi non vale solo nel pericolo immediato, né solo fuori città"
+    },
+    {
+      "id": 96935,
+      "answer": "F",
+      "evidence": "Un lampeggio breve con gli abbaglianti è permesso di giorno e di notte, anche in città."
+    },
+    {
+      "id": 96936,
+      "answer": "F",
+      "evidence": "né solo per chi trasporta feriti"
+    },
+    {
+      "id": 96938,
+      "answer": "F",
+      "evidence": "Quindi non vale solo nel pericolo immediato"
+    },
+    {
+      "id": 96939,
+      "answer": "V",
+      "evidence": "E ogni volta che rischi di abbagliare qualcuno"
+    },
+    {
+      "id": 96940,
+      "answer": "V",
+      "evidence": "E ogni volta che rischi di abbagliare qualcuno: pedoni, ciclisti"
+    },
+    {
+      "id": 96941,
+      "answer": "V",
+      "evidence": "chi guida su una strada vicina"
+    },
+    {
+      "id": 96942,
+      "answer": "V",
+      "evidence": "Passi agli anabbaglianti quando stai per incrociare un veicolo"
+    },
+    {
+      "id": 96943,
+      "answer": "V",
+      "evidence": "Lo stesso quando segui da vicino un veicolo, di qualunque tipo sia."
+    },
+    {
+      "id": 96944,
+      "answer": "F",
+      "evidence": "La batteria non c'entra: li spegni per non accecare gli altri."
+    },
+    {
+      "id": 96945,
+      "answer": "F",
+      "evidence": "Lo stesso quando segui da vicino un veicolo, di qualunque tipo sia."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2002,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

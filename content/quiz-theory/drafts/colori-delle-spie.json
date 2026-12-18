@@ -1,0 +1,137 @@
+{
+  "topicSlug": "colori-delle-spie",
+  "chapterNumber": 18,
+  "title": "Colori delle spie",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 151 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.7; domande ministeriali del codice 18008 per i colori, che la norma salvata non dice; figure 695, 696, 697, 698, 704, 706, 707 delle domande 18009-18012, 18018, 18020, 18022. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.7",
+      "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni, pneumatici, luci e indicatori di direzione"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sp-pericolo",
+      "text": "La segnalazione luminosa di pericolo è il funzionamento simultaneo di tutti gli indicatori luminosi di direzione.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. f",
+      "quote": "segnalazione luminosa di pericolo: il funzionamento simultaneo di tutti gli indicatori luminosi di direzione"
+    },
+    {
+      "id": "sp-frecce",
+      "text": "L'indicatore luminoso di direzione a luci intermittenti serve a segnalare agli altri utenti della strada che il conducente intende cambiare direzione verso destra o verso sinistra.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. e",
+      "quote": "indicatore luminoso di direzione a luci intermittenti: il dispositivo che serve a segnalare agli altri utenti della strada che il conducente intende cambiare direzione verso destra o verso sinistra"
+    },
+    {
+      "id": "sp-profondita",
+      "text": "Il proiettore di profondità serve a illuminare in profondità la strada davanti al veicolo.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. a",
+      "quote": "proiettore di profondità: il dispositivo che serve ad illuminare in profondità la strada antistante il veicolo"
+    },
+    {
+      "id": "sp-anabbagliante",
+      "text": "Il proiettore anabbagliante serve a illuminare la strada davanti al veicolo senza abbagliare.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. b",
+      "quote": "proiettore anabbagliante: il dispositivo che serve ad illuminare la strada antistante il veicolo senza abbagliare"
+    },
+    {
+      "id": "sp-guasti",
+      "text": "Chi guida un veicolo a motore deve saper individuare i principali guasti tecnici del proprio veicolo, in particolare quelli che potrebbero avere ripercussioni sulla sicurezza, e porvi rimedio.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II parte II",
+      "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze … individuare i principali guasti tecnici nel proprio veicolo, in particolare quelli che potrebbero avere ripercussioni sulla sicurezza, e porvi adeguato rimedio"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Sul cruscotto ogni spia ha un colore, e il colore ti dice quanto è urgente. Rosso è allarme: un pericolo, un guasto serio o qualcosa da sistemare subito. Verde e blu ti dicono solo che un dispositivo è acceso. Giallo o arancione è un avviso da tenere d'occhio."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/698.gif",
+      "name": "Spia delle quattro frecce accese (segnalazione luminosa di pericolo)",
+      "explanation": "Ti dice che le quattro frecce sono accese."
+    },
+    {
+      "type": "text",
+      "text": "Il primo esempio sorprende: la spia delle quattro frecce è rossa. Non è un guasto, ma il rosso ricorda che sei in emergenza e che tutte le frecce stanno lampeggiando insieme."
+    },
+    {
+      "type": "heading",
+      "text": "Le spie rosse"
+    },
+    {
+      "type": "text",
+      "text": "Sono rosse le spie che chiedono attenzione subito: l'acqua di raffreddamento troppo calda, la pressione dell'olio del motore troppo bassa, la cintura di sicurezza non allacciata, il freno a mano tirato. Se si accende una di queste mentre guidi, non andare avanti come niente fosse."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/704.gif",
+      "name": "Spia di temperatura eccessiva del liquido di raffreddamento",
+      "explanation": "Ti avvisa che la temperatura del liquido di raffreddamento è troppo alta."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/706.gif",
+      "name": "Spia di pressione insufficiente dell'olio motore",
+      "explanation": "Ti avvisa che la pressione dell'olio motore è insufficiente."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/707.gif",
+      "name": "Spia di cintura di sicurezza non allacciata",
+      "explanation": "Ti avvisa che una cintura di sicurezza non è allacciata."
+    },
+    {
+      "type": "heading",
+      "text": "Verde, blu, giallo"
+    },
+    {
+      "type": "text",
+      "text": "Le spie verdi e blu confermano che hai acceso qualcosa. Verdi sono le frecce, che lampeggiano con l'indicatore azionato, gli anabbaglianti e i fendinebbia anteriori. Blu sono gli abbaglianti, cioè i proiettori di profondità."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/697.gif",
+      "name": "Spia delle frecce inserite (indicatori di direzione)",
+      "explanation": "Ti dice che hai inserito una freccia."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/696.gif",
+      "name": "Spia degli anabbaglianti accesi",
+      "explanation": "Ti dice che gli anabbaglianti sono accesi."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/695.gif",
+      "name": "Spia degli abbaglianti accesi (proiettori di profondità)",
+      "explanation": "Ti dice che gli abbaglianti sono accesi."
+    },
+    {
+      "type": "text",
+      "text": "Gialle o arancioni sono di solito la spia del retronebbia e quella dello sbrinatore, che toglie appannamento e ghiaccio dal parabrezza. Nessuna di queste è rossa: ti informano, non ti mettono in allarme."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Rosso è allarme o emergenza: temperatura dell'acqua, pressione dell'olio, cintura, freno a mano e quattro frecce.",
+        "Frecce, anabbaglianti e fendinebbia hanno la spia verde, gli abbaglianti blu: nessuna è rossa.",
+        "Lo sbrinatore del parabrezza non ha la spia rossa."
+      ]
+    }
+  ]
+}

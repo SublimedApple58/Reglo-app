@@ -9,6 +9,7 @@ import ch07 from "@/content/aula-lezioni/ch07.json";
 import ch02 from "@/content/aula-lezioni/ch02.json";
 import ch11 from "@/content/aula-lezioni/ch11.json";
 import ch14 from "@/content/aula-lezioni/ch14.json";
+import ch18 from "@/content/aula-lezioni/ch18.json";
 import catalog from "@/content/quiz-theory/sources.catalog.json";
 import topics01 from "@/content/quiz-theory/topics/ch01.json";
 import topics03 from "@/content/quiz-theory/topics/ch03.json";
@@ -19,6 +20,7 @@ import topics07 from "@/content/quiz-theory/topics/ch07.json";
 import topics02 from "@/content/quiz-theory/topics/ch02.json";
 import topics11 from "@/content/quiz-theory/topics/ch11.json";
 import topics14 from "@/content/quiz-theory/topics/ch14.json";
+import topics18 from "@/content/quiz-theory/topics/ch18.json";
 import { aulaLessonSchema, type AulaLesson } from "@/lib/aula/lesson-content";
 import { hasAulaLesson } from "@/lib/aula/lesson-chapters";
 
@@ -38,6 +40,7 @@ const FILES: Record<number, { lesson: unknown; topics: { topics: Array<{ slug: s
   2: { lesson: ch02, topics: topics02 },
   11: { lesson: ch11, topics: topics11 },
   14: { lesson: ch14, topics: topics14 },
+  18: { lesson: ch18, topics: topics18 },
 };
 
 const parsed = new Map<number, AulaLesson>();

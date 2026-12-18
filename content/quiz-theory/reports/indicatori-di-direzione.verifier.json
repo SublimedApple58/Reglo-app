@@ -1,0 +1,192 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:43:27.990Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 18618,
+    "outputTokens": 2592,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1122
+  },
+  "answers": [
+    {
+      "id": 96897,
+      "answer": "V",
+      "evidence": "Quando cambi corsia, su una strada a senso unico, a doppio senso o con lo spartitraffico."
+    },
+    {
+      "id": 96898,
+      "answer": "V",
+      "evidence": "Quando cambi corsia, su una strada a senso unico, a doppio senso o con lo spartitraffico."
+    },
+    {
+      "id": 96899,
+      "answer": "V",
+      "evidence": "Quando svolti, a destra come a sinistra"
+    },
+    {
+      "id": 96900,
+      "answer": "V",
+      "evidence": "Se accosti per fermarti o parcheggiare, segnali da che parte vai"
+    },
+    {
+      "id": 96901,
+      "answer": "V",
+      "evidence": "quando parti dal margine della strada per entrare nel traffico"
+    },
+    {
+      "id": 96902,
+      "answer": "V",
+      "evidence": "quando ti sposti nella corsia di decelerazione per uscire"
+    },
+    {
+      "id": 96903,
+      "answer": "V",
+      "evidence": "quando dalla corsia di accelerazione entri in autostrada"
+    },
+    {
+      "id": 96904,
+      "answer": "F",
+      "evidence": "Quando cambi corsia, su una strada a senso unico, a doppio senso o con lo spartitraffico."
+    },
+    {
+      "id": 96905,
+      "answer": "F",
+      "evidence": "Quando cambi corsia, su una strada a senso unico, a doppio senso o con lo spartitraffico."
+    },
+    {
+      "id": 96906,
+      "answer": "F",
+      "evidence": "a sinistra se, su una strada a senso unico, ti fermi sul margine sinistro o esci dalla carreggiata da quel lato"
+    },
+    {
+      "id": 96907,
+      "answer": "F",
+      "evidence": "Che stai frenando, anche forte, lo dicono le luci di arresto, non la freccia destra."
+    },
+    {
+      "id": 96908,
+      "answer": "F",
+      "evidence": "Quando svolti, a destra come a sinistra, anche per entrare in un passo carrabile o in un cortile."
+    },
+    {
+      "id": 96909,
+      "answer": "F",
+      "evidence": "Quando svolti, a destra come a sinistra"
+    },
+    {
+      "id": 96910,
+      "answer": "F",
+      "evidence": "in curva, in un tornante o in fila parallela restando nella tua corsia, la freccia non va"
+    },
+    {
+      "id": 96911,
+      "answer": "V",
+      "evidence": "Quando cambi corsia, su una strada a senso unico"
+    },
+    {
+      "id": 96912,
+      "answer": "V",
+      "evidence": "Nel sorpasso le frecce sono due: a sinistra quando ti sposti"
+    },
+    {
+      "id": 96913,
+      "answer": "V",
+      "evidence": "a sinistra se, su una strada a senso unico, ti fermi sul margine sinistro"
+    },
+    {
+      "id": 96914,
+      "answer": "V",
+      "evidence": "Quando svolti, a destra come a sinistra"
+    },
+    {
+      "id": 96915,
+      "answer": "V",
+      "evidence": "Quando fai inversione o retromarcia."
+    },
+    {
+      "id": 96916,
+      "answer": "F",
+      "evidence": "in fila parallela restando nella tua corsia, la freccia non va"
+    },
+    {
+      "id": 96917,
+      "answer": "F",
+      "evidence": "Dopo non serve tenerla, nemmeno per qualche centinaio di metri."
+    },
+    {
+      "id": 96918,
+      "answer": "F",
+      "evidence": "Nel sorpasso segnali due volte: quando esci e quando rientri."
+    },
+    {
+      "id": 96919,
+      "answer": "F",
+      "evidence": "a destra verso il margine destro"
+    },
+    {
+      "id": 96920,
+      "answer": "F",
+      "evidence": "Al semaforo rosso o in coda ti fermi nella tua corsia: la freccia non serve."
+    },
+    {
+      "id": 96921,
+      "answer": "F",
+      "evidence": "Al semaforo rosso o in coda ti fermi nella tua corsia: la freccia non serve."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2012,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

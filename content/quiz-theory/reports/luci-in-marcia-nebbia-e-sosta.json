@@ -1,0 +1,174 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "luci-in-marcia-nebbia-e-sosta",
+  "checkedAt": "2026-12-18T21:42:28.230Z",
+  "blocksHash": "aede7405342d2b65e48232d4fab7cc6496859f6e8f77743d5eb3cf90f52b2e59",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 14,
+    "total": 15,
+    "threshold": 0.9,
+    "misses": [
+      {
+        "id": 96837,
+        "code": "18004",
+        "expected": "V",
+        "got": "?",
+        "evidence": "La lezione non parla dell'orientamento dei proiettori anabbaglianti né degli effetti di un orientamento errato",
+        "reason": "la lezione non basta"
+      }
+    ]
+  },
+  "quotes": {
+    "found": 14,
+    "total": 14,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-151",
+        "ref": "art. 151 c. 1 lett. b",
+        "quote": "proiettore anabbagliante: il dispositivo che serve ad illuminare la strada antistante il veicolo senza abbagliare",
+        "textHash": "d3738f87a93c1b2ff80533f96d709870a0bafe5a705c0fa23f9a1bc004d4bbce",
+        "found": true,
+        "claim": "lm-anabbagliante"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-151",
+        "ref": "art. 151 c. 1 lett. a",
+        "quote": "proiettore di profondità: il dispositivo che serve ad illuminare in profondità la strada antistante il veicolo",
+        "textHash": "d3738f87a93c1b2ff80533f96d709870a0bafe5a705c0fa23f9a1bc004d4bbce",
+        "found": true,
+        "claim": "lm-profondita"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 1",
+        "quote": "Da mezz'ora dopo il tramonto del sole a mezz'ora prima del suo sorgere … durante la marcia dei veicoli … si devono tenere accese le luci di posizione, le luci della targa … In aggiunta a tali luci, sui veicoli a motore, si devono tenere accesi anche i proiettori anabbaglianti.",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "lm-notte"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 1",
+        "quote": "ed anche di giorno nelle gallerie, in caso di nebbia, di caduta di neve, di forte pioggia e in ogni altro caso di scarsa visibilità, durante la marcia dei veicoli … si devono tenere accese le luci di posizione, le luci della targa … In aggiunta a tali luci, sui veicoli a motore, si devono tenere accesi anche i proiettori anabbaglianti.",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "lm-galleria-meteo"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 1",
+        "quote": "i proiettori di profondità possono essere utilizzati fuori dei centri abitati quando l'illuminazione esterna manchi o sia insufficiente",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "lm-abbaglianti"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-152",
+        "ref": "art. 152 c. 1",
+        "quote": "I veicoli a motore durante la marcia fuori dei centri abitati … hanno l'obbligo di usare le luci di posizione, i proiettori anabbaglianti",
+        "textHash": "d912c4bdaa8bf6f432c0bd51b3cfa97467d00f316950511e48670ab6e7f455a8",
+        "found": true,
+        "claim": "lm-fuori-centri"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-152",
+        "ref": "art. 152 c. 1",
+        "quote": "Fuori dei casi indicati dall'articolo 153, comma 1, in luogo dei dispositivi di cui al periodo precedente possono essere utilizzate, se il veicolo ne è dotato, le luci di marcia diurna.",
+        "textHash": "d912c4bdaa8bf6f432c0bd51b3cfa97467d00f316950511e48670ab6e7f455a8",
+        "found": true,
+        "claim": "lm-diurne"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-151",
+        "ref": "art. 151 c. 1 lett. h",
+        "quote": "luci di posizione anteriore, posteriore e laterale: i dispositivi che servono a segnalare contemporaneamente la presenza e la larghezza del veicolo",
+        "textHash": "d3738f87a93c1b2ff80533f96d709870a0bafe5a705c0fa23f9a1bc004d4bbce",
+        "found": true,
+        "claim": "lm-posizione-def"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 8",
+        "quote": "In caso di nebbia con visibilità inferiore a 50 metri, di pioggia intensa o di fitta nevicata in atto deve essere usata la luce posteriore per nebbia, qualora il veicolo ne sia dotato.",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "lm-retronebbia"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-151",
+        "ref": "art. 151 c. 1 lett. i",
+        "quote": "luce posteriore per nebbia: il dispositivo singolo o doppio che serve a rendere più visibile il veicolo dalla parte posteriore in caso di forte nebbia, di pioggia intensa o di fitta nevicata in atto",
+        "textHash": "d3738f87a93c1b2ff80533f96d709870a0bafe5a705c0fa23f9a1bc004d4bbce",
+        "found": true,
+        "claim": "lm-retronebbia-def"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 5",
+        "quote": "Nei casi indicati dal comma 1, ad eccezione dei velocipedi e dei ciclomotori a due ruote e dei motocicli, l'uso dei dispositivi di segnalazione visiva è obbligatorio anche durante la fermata o la sosta, a meno che il veicolo sia reso pienamente visibile dall'illuminazione pubblica o venga collocato fuori dalla carreggiata.",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "lm-sosta"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 6",
+        "quote": "Nei centri abitati e nelle ore e nei casi indicati nel comma 1, durante la sosta al margine della carreggiata, i veicoli a motore … aventi lunghezza non superiore a 6 metri e larghezza non superiore a 2 metri possono essere segnalati, utilizzando in luogo delle luci di posizione, le luci di sosta poste dalla parte del traffico.",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "lm-luci-sosta"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.3",
+        "quote": "fattori di rischio legati alle diverse condizioni della strada; in particolare il loro cambiamento in base alle condizioni atmosferiche e al passaggio dal giorno alla notte",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 14,
+    "total": 14,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 20874,
+    "outputTokens": 2539,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1203
+  }
+}

@@ -24,6 +24,7 @@ import { SCENES_5 } from "@/lib/aula/scene-data-5";
 import { SCENES_6 } from "@/lib/aula/scene-data-6";
 import { SCENES_7 } from "@/lib/aula/scene-data-7";
 import { SCENES_8 } from "@/lib/aula/scene-data-8";
+import { SCENES_18, SCENES_18_REAR } from "@/lib/aula/scene-data-18";
 
 export type SceneColor = "red" | "blue" | "yellow" | "green" | "black" | "white";
 export type VehicleKind = "car" | "truck" | "bus" | "tram" | "moto" | "train" | "ball" | "person";
@@ -58,18 +59,34 @@ export type SceneCarSpec = {
   path?: string;
 };
 
+/** Fari di un veicolo (argomento 18): il fascio davanti, corto o lungo. */
+export type SceneBeam = "off" | "low" | "high";
+/** Indicatori di direzione di un veicolo (argomento 18): da un lato o tutti e quattro. */
+export type SceneBlink = "off" | "left" | "right" | "hazard";
+
 export type SceneState = {
   /** Passaggio a livello: luce rossa accesa. */
   lights?: boolean;
   /** Passaggio a livello: barriere abbassate. */
   barriers?: boolean;
+  /** Fari accesi per veicolo (id → fascio); i veicoli non nominati restano come prima. */
+  beams?: Record<string, SceneBeam>;
+  /** Frecce per veicolo (id → lato); i veicoli non nominati restano come prima. */
+  blink?: Record<string, SceneBlink>;
+  /** Vista posteriore (argomento 18): luci di posizione, catadiottri illuminati, luce della targa. */
+  tail?: boolean;
+  reflect?: boolean;
+  plate?: boolean;
 };
 
 export type SceneStep = {
   /** Uno o più veicoli che passano insieme; nessuno = cambia solo lo stato (barriere, luci). */
   car?: string | string[];
-  /** Dove si ferma: lunghezza lungo il tracciato, «center» (al centro dell'incrocio), «stop» (alla linea d'arresto). */
-  stopAt?: number | "center" | "stop";
+  /**
+   * Dove si ferma: lunghezza lungo il tracciato, «center» (al centro dell'incrocio), «stop» (alla linea d'arresto).
+   * Con più veicoli a velocità diverse: una lunghezza per veicolo (chi non c'è va fino in fondo).
+   */
+  stopAt?: number | "center" | "stop" | Record<string, number>;
   /** Lo stato della scena da questo passo in poi. */
   state?: SceneState;
   text: string;
@@ -115,6 +132,12 @@ export type Board =
   | { kind: "level" }
   | { kind: "narrow" }
   | { kind: "round" }
+  /**
+   * L'auto vista da dietro (argomento 18): luci di posizione, catadiottri e
+   * luce della targa si accendono con lo stato; `labels` è il nome accanto,
+   * dal passo indicato.
+   */
+  | { kind: "rear"; labels: { text: string; at: [number, number]; step: number }[] }
   /** Strada urbana diritta, con i marciapiedi (argomento 11). */
   | { kind: "street" }
   /**
@@ -143,6 +166,8 @@ export type SceneSpec = {
   setup: string;
   board: Board;
   cars: SceneCarSpec[];
+  /** Stato prima del primo passo (es. fari già accesi). */
+  initial?: SceneState;
   steps: SceneStep[];
   /**
    * Scena legata a un paragrafo invece che a una figura (argomento 11): compare
@@ -207,7 +232,7 @@ export function buildScene(spec: SceneSpec): Scene {
         ? emptyCorner(board.arms)
         : board.kind === "round"
           ? "br"
-          : board.kind === "road"
+          : board.kind === "road" || board.kind === "rear"
             ? "tl"
             : board.kind === "plan"
               ? (board.corner ?? "tl")
@@ -215,7 +240,7 @@ export function buildScene(spec: SceneSpec): Scene {
   };
 }
 
-const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5, ...SCENES_6, ...SCENES_7, ...SCENES_8];
+const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5, ...SCENES_6, ...SCENES_7, ...SCENES_8, ...SCENES_18, ...SCENES_18_REAR];
 /** Chiave della scena: la figura del quiz, o `scena:<id>` per quelle legate a un paragrafo. */
 export const sceneKey = (s: SceneSpec) => (s.anchor ? `scena:${s.id}` : `quiz/images/${s.id}.gif`);
 const BY_KEY: Record<string, SceneSpec> = Object.fromEntries(ALL.map((s) => [sceneKey(s), s]));
@@ -251,6 +276,13 @@ export const allSceneSpecs = (): SceneSpec[] => ALL;
 /** Lo stato della scena dopo `step` passi. */
 export function stateAt(scene: Scene, step: number): SceneState {
   const out: SceneState = { lights: false, barriers: false };
-  for (const s of scene.steps.slice(0, step)) Object.assign(out, s.state ?? {});
+  // Stato iniziale (passo 0) poi i passi in ordine: fari e frecce si fondono per veicolo.
+  for (const st of [scene.initial, ...scene.steps.slice(0, step).map((s) => s.state)]) {
+    if (!st) continue;
+    const { beams, blink, ...rest } = st;
+    Object.assign(out, rest);
+    if (beams) out.beams = { ...(out.beams ?? {}), ...beams };
+    if (blink) out.blink = { ...(out.blink ?? {}), ...blink };
+  }
   return out;
 }

@@ -1,0 +1,178 @@
+{
+  "topicSlug": "luci-in-marcia-nebbia-e-sosta",
+  "chapterNumber": 18,
+  "title": "Luci in marcia, nebbia e sosta",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 151, 152, 153 (snapshot Normattiva); D.Lgs. 59/2011 all. II punti 2.1.1 e 2.1.3; domande ministeriali dei codici 18002, 18004 con le figure 695 e 696 (dai codici 18009 e 18010), per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    },
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "fattori di rischio legati alle diverse condizioni della strada; in particolare il loro cambiamento in base alle condizioni atmosferiche e al passaggio dal giorno alla notte"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "lm-anabbagliante",
+      "text": "Il proiettore anabbagliante serve a illuminare la strada davanti al veicolo senza abbagliare.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. b",
+      "quote": "proiettore anabbagliante: il dispositivo che serve ad illuminare la strada antistante il veicolo senza abbagliare"
+    },
+    {
+      "id": "lm-profondita",
+      "text": "Il proiettore di profondità (abbagliante) serve a illuminare in profondità la strada davanti al veicolo.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. a",
+      "quote": "proiettore di profondità: il dispositivo che serve ad illuminare in profondità la strada antistante il veicolo"
+    },
+    {
+      "id": "lm-notte",
+      "text": "Da mezz'ora dopo il tramonto a mezz'ora prima del sorgere del sole, durante la marcia si devono tenere accese le luci di posizione e della targa e, sui veicoli a motore, anche i proiettori anabbaglianti.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 1",
+      "quote": "Da mezz'ora dopo il tramonto del sole a mezz'ora prima del suo sorgere … durante la marcia dei veicoli … si devono tenere accese le luci di posizione, le luci della targa … In aggiunta a tali luci, sui veicoli a motore, si devono tenere accesi anche i proiettori anabbaglianti."
+    },
+    {
+      "id": "lm-galleria-meteo",
+      "text": "Anche di giorno, nelle gallerie, con nebbia, neve, forte pioggia e in ogni altro caso di scarsa visibilità, durante la marcia si devono tenere accese le luci di posizione e della targa e, sui veicoli a motore, anche i proiettori anabbaglianti.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 1",
+      "quote": "ed anche di giorno nelle gallerie, in caso di nebbia, di caduta di neve, di forte pioggia e in ogni altro caso di scarsa visibilità, durante la marcia dei veicoli … si devono tenere accese le luci di posizione, le luci della targa … In aggiunta a tali luci, sui veicoli a motore, si devono tenere accesi anche i proiettori anabbaglianti."
+    },
+    {
+      "id": "lm-abbaglianti",
+      "text": "I proiettori di profondità possono essere usati fuori dei centri abitati quando l'illuminazione esterna manca o è insufficiente.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 1",
+      "quote": "i proiettori di profondità possono essere utilizzati fuori dei centri abitati quando l'illuminazione esterna manchi o sia insufficiente"
+    },
+    {
+      "id": "lm-fuori-centri",
+      "text": "I veicoli a motore, durante la marcia fuori dei centri abitati, hanno l'obbligo di usare le luci di posizione e i proiettori anabbaglianti.",
+      "source": "cds-art-152",
+      "ref": "art. 152 c. 1",
+      "quote": "I veicoli a motore durante la marcia fuori dei centri abitati … hanno l'obbligo di usare le luci di posizione, i proiettori anabbaglianti"
+    },
+    {
+      "id": "lm-diurne",
+      "text": "Fuori dei casi indicati dall'articolo 153, comma 1, al posto di questi dispositivi si possono usare le luci di marcia diurna, se il veicolo ne è dotato.",
+      "source": "cds-art-152",
+      "ref": "art. 152 c. 1",
+      "quote": "Fuori dei casi indicati dall'articolo 153, comma 1, in luogo dei dispositivi di cui al periodo precedente possono essere utilizzate, se il veicolo ne è dotato, le luci di marcia diurna."
+    },
+    {
+      "id": "lm-posizione-def",
+      "text": "Le luci di posizione servono a segnalare la presenza e la larghezza del veicolo.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. h",
+      "quote": "luci di posizione anteriore, posteriore e laterale: i dispositivi che servono a segnalare contemporaneamente la presenza e la larghezza del veicolo"
+    },
+    {
+      "id": "lm-retronebbia",
+      "text": "Con nebbia e visibilità sotto i 50 metri, con pioggia intensa o fitta nevicata in atto si deve usare la luce posteriore per nebbia, se il veicolo ne è dotato.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 8",
+      "quote": "In caso di nebbia con visibilità inferiore a 50 metri, di pioggia intensa o di fitta nevicata in atto deve essere usata la luce posteriore per nebbia, qualora il veicolo ne sia dotato."
+    },
+    {
+      "id": "lm-retronebbia-def",
+      "text": "La luce posteriore per nebbia serve a rendere il veicolo più visibile da dietro con forte nebbia, pioggia intensa o fitta nevicata.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. i",
+      "quote": "luce posteriore per nebbia: il dispositivo singolo o doppio che serve a rendere più visibile il veicolo dalla parte posteriore in caso di forte nebbia, di pioggia intensa o di fitta nevicata in atto"
+    },
+    {
+      "id": "lm-sosta",
+      "text": "Nei casi indicati dal comma 1, salvo velocipedi, ciclomotori a due ruote e motocicli, i dispositivi di segnalazione visiva vanno usati anche in fermata o in sosta, a meno che il veicolo sia reso pienamente visibile dall'illuminazione pubblica o sia collocato fuori dalla carreggiata.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 5",
+      "quote": "Nei casi indicati dal comma 1, ad eccezione dei velocipedi e dei ciclomotori a due ruote e dei motocicli, l'uso dei dispositivi di segnalazione visiva è obbligatorio anche durante la fermata o la sosta, a meno che il veicolo sia reso pienamente visibile dall'illuminazione pubblica o venga collocato fuori dalla carreggiata."
+    },
+    {
+      "id": "lm-luci-sosta",
+      "text": "Nei centri abitati, nelle ore e nei casi del comma 1, durante la sosta al margine della carreggiata i veicoli a motore lunghi non più di 6 metri e larghi non più di 2 possono essere segnalati con le luci di sosta dalla parte del traffico, al posto delle luci di posizione.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 6",
+      "quote": "Nei centri abitati e nelle ore e nei casi indicati nel comma 1, durante la sosta al margine della carreggiata, i veicoli a motore … aventi lunghezza non superiore a 6 metri e larghezza non superiore a 2 metri possono essere segnalati, utilizzando in luogo delle luci di posizione, le luci di sosta poste dalla parte del traffico."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Con poca luce i fari hanno due compiti: farti vedere la strada e farti vedere dagli altri. Al buio, in galleria e con il maltempo accendi gli anabbaglianti, insieme alle luci di posizione e a quella della targa."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/696.gif",
+      "name": "Spia degli anabbaglianti",
+      "explanation": "Indica gli anabbaglianti: i fari che illuminano la strada davanti al veicolo senza abbagliare."
+    },
+    {
+      "type": "heading",
+      "text": "Di notte"
+    },
+    {
+      "type": "text",
+      "text": "Per le luci la notte va da mezz'ora dopo il tramonto a mezz'ora prima dell'alba. In quelle ore, in marcia, tieni accesi gli anabbaglianti dappertutto, anche in città sotto i lampioni: la strada illuminata non cambia la regola."
+    },
+    {
+      "type": "text",
+      "text": "Fuori dal centro abitato gli anabbaglianti restano accesi anche di giorno; con il bel tempo puoi usare al loro posto le luci di marcia diurna, se l'auto le ha. Le luci di posizione invece non li sostituiscono: fanno vedere che ci sei, ma non illuminano la strada."
+    },
+    {
+      "type": "text",
+      "text": "Gli abbaglianti invece non diventano obbligatori al tramonto: li usi fuori città quando manca l'illuminazione e non abbagli nessuno."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/695.gif",
+      "name": "Spia degli abbaglianti (proiettori di profondità)",
+      "explanation": "Indica gli abbaglianti, cioè i proiettori di profondità: illuminano la strada lontano, davanti al veicolo."
+    },
+    {
+      "type": "heading",
+      "text": "Nebbia, pioggia e neve"
+    },
+    {
+      "type": "text",
+      "text": "Con nebbia, neve, pioggia forte o quando si vede poco, accendi gli anabbaglianti anche di giorno. Lo stesso in galleria, anche se è illuminata: lì gli anabbaglianti non sono vietati, sono obbligatori."
+    },
+    {
+      "type": "text",
+      "text": "Se la nebbia è fitta e vedi a meno di 50 metri, se piove forte o nevica fitto, oltre agli anabbaglianti accendi la luce posteriore per nebbia, se l'auto ce l'ha: ti rende più visibile a chi segue."
+    },
+    {
+      "type": "heading",
+      "text": "In sosta"
+    },
+    {
+      "type": "text",
+      "text": "Al buio o con poca visibilità, anche fermo o in sosta sulla carreggiata, l'auto va segnalata con le luci. Non serve se un lampione la rende ben visibile o se la lasci fuori dalla carreggiata, per esempio in un parcheggio: lì non lasci accesi né anabbaglianti né luci di sosta."
+    },
+    {
+      "type": "text",
+      "text": "Nel centro abitato, di notte, in sosta al margine della carreggiata con un'auto lunga fino a 6 metri e larga fino a 2, puoi segnalarti con le luci di sosta dal lato del traffico, al posto delle luci di posizione. È una possibilità, non un obbligo."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Di notte anabbaglianti accesi anche dove la strada è illuminata; gli abbaglianti non scattano col tramonto.",
+        "In galleria anabbaglianti accesi anche se è illuminata. Nebbia sotto i 50 metri, pioggia intensa, neve fitta: anche la luce posteriore per nebbia.",
+        "In marcia le luci di posizione non sostituiscono gli anabbaglianti; in sosta in città le luci di sosta si possono usare, non si devono.",
+        "Le luci dipendono da ora, luogo e tempo, non da chi hai davanti: sorpassare un'auto della polizia non cambia niente."
+      ]
+    }
+  ]
+}

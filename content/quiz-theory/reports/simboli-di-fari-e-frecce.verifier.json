@@ -1,0 +1,192 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:42:42.319Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 19786,
+    "outputTokens": 3074,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1283
+  },
+  "answers": [
+    {
+      "id": 96871,
+      "answer": "V",
+      "evidence": "Segnale: Spia degli abbaglianti (proiettori di profondità). Gli abbaglianti illuminano in profondità la strada davanti al veicolo. | Lo trovi sul comando che la accende e sulla spia del cruscotto"
+    },
+    {
+      "id": 96872,
+      "answer": "V",
+      "evidence": "Segnale: Spia degli abbaglianti (proiettori di profondità). Gli abbaglianti illuminano in profondità la strada davanti al veicolo. | Raggi diritti e spia blu: abbaglianti."
+    },
+    {
+      "id": 96873,
+      "answer": "F",
+      "evidence": "Segnale: Spia degli abbaglianti (proiettori di profondità). Gli abbaglianti illuminano in profondità la strada davanti al veicolo. | blu per gli abbaglianti"
+    },
+    {
+      "id": 96874,
+      "answer": "F",
+      "evidence": "Segnale: Spia degli abbaglianti (proiettori di profondità). Gli abbaglianti illuminano in profondità la strada davanti al veicolo. | Nel simbolo i raggi escono diritti, orizzontali."
+    },
+    {
+      "id": 96875,
+      "answer": "F",
+      "evidence": "Questi due simboli non sono le luci di posizione e non sono la luce posteriore per nebbia"
+    },
+    {
+      "id": 96876,
+      "answer": "F",
+      "evidence": "Questi due simboli non sono le luci di posizione"
+    },
+    {
+      "id": 96877,
+      "answer": "V",
+      "evidence": "Segnale: Spia degli anabbaglianti. Gli anabbaglianti illuminano la strada davanti al veicolo senza abbagliare gli altri. | Lo trovi sul comando che la accende"
+    },
+    {
+      "id": 96878,
+      "answer": "V",
+      "evidence": "Raggi inclinati in basso e spia verde: anabbaglianti."
+    },
+    {
+      "id": 96879,
+      "answer": "F",
+      "evidence": "Raggi inclinati in basso e spia verde: anabbaglianti. | blu per gli abbaglianti"
+    },
+    {
+      "id": 96880,
+      "answer": "F",
+      "evidence": "Questi due simboli non sono le luci di posizione e non sono la luce posteriore per nebbia"
+    },
+    {
+      "id": 96881,
+      "answer": "F",
+      "evidence": "Segnale: Spia degli anabbaglianti. Gli anabbaglianti illuminano la strada davanti al veicolo senza abbagliare gli altri."
+    },
+    {
+      "id": 96882,
+      "answer": "F",
+      "evidence": "Questi due simboli non sono le luci di posizione"
+    },
+    {
+      "id": 96883,
+      "answer": "F",
+      "evidence": "Non confondere i raggi inclinati con una freccia: non c'entrano con le svolte."
+    },
+    {
+      "id": 96884,
+      "answer": "V",
+      "evidence": "Due frecce opposte: comando delle frecce, con la spia verde che lampeggia."
+    },
+    {
+      "id": 96885,
+      "answer": "V",
+      "evidence": "Due frecce opposte: comando delle frecce, con la spia verde che lampeggia."
+    },
+    {
+      "id": 96886,
+      "answer": "V",
+      "evidence": "sulla spia verde che lampeggia quando ne azioni una"
+    },
+    {
+      "id": 96887,
+      "answer": "F",
+      "evidence": "Non è rossa e non c'entra con le luci di posizione."
+    },
+    {
+      "id": 96888,
+      "answer": "F",
+      "evidence": "Non è rossa e non c'entra con le luci di posizione."
+    },
+    {
+      "id": 96889,
+      "answer": "F",
+      "evidence": "Non è rossa e non c'entra con le luci di posizione."
+    },
+    {
+      "id": 96890,
+      "answer": "V",
+      "evidence": "Il triangolo doppio è il pulsante delle quattro frecce, la segnalazione luminosa di pericolo"
+    },
+    {
+      "id": 96891,
+      "answer": "V",
+      "evidence": "Il triangolo doppio è il pulsante delle quattro frecce, la segnalazione luminosa di pericolo: accende tutte le frecce insieme."
+    },
+    {
+      "id": 96892,
+      "answer": "V",
+      "evidence": "Triangolo doppio con spia rossa: quattro frecce"
+    },
+    {
+      "id": 96893,
+      "answer": "V",
+      "evidence": "È un dispositivo d'emergenza e lo accendi tu"
+    },
+    {
+      "id": 96894,
+      "answer": "F",
+      "evidence": "Il triangolo che posi sulla strada è il segnale mobile di pericolo: è un'altra cosa, non si accende con un pulsante."
+    },
+    {
+      "id": 96895,
+      "answer": "F",
+      "evidence": "Anche il freno a mano ha una spia diversa."
+    },
+    {
+      "id": 96896,
+      "answer": "F",
+      "evidence": "non parte da solo dopo un incidente"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2011,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -10,8 +10,11 @@ import {
   type PlanZone,
   type RoadSign,
   type Scene,
+  type SceneBeam,
+  type SceneBlink,
   type SceneCar,
   type SceneColor,
+  type SceneState,
 } from "@/lib/aula/scenes";
 import { armFrame, armRect, corePolygon, polyD, C, FAR, type Arm } from "@/lib/aula/scene-geometry";
 import { cx } from "@/components/sala-quiz/ui";
@@ -59,7 +62,8 @@ function targets(scene: Scene, step: number, lengths: Record<string, number>) {
   scene.steps.slice(0, step).forEach((s) => {
     for (const id of stepCars(s)) {
       const car = scene.cars.find((c) => c.id === id);
-      if (car) out[id] = stopLen(car, s.stopAt, lengths[id] ?? 0);
+      const stop = typeof s.stopAt === "object" ? s.stopAt[id] : s.stopAt;
+      if (car) out[id] = stopLen(car, stop, lengths[id] ?? 0);
     }
   });
   return out;
@@ -456,9 +460,117 @@ function Plan({ board, shown }: { board: Extract<Board, { kind: "plan" }>; shown
   );
 }
 
+/**
+ * L'auto vista da dietro (argomento 18): carrozzeria bianca col filo di
+ * contorno, luci di posizione e catadiottri rossi, targa con la sua luce.
+ * Ogni luce si accende con lo stato della scena (dissolvenza, niente scatti);
+ * per i catadiottri arriva da sotto la luce di chi segue, che li fa brillare.
+ */
+function Rear({ board, shown, state }: { board: Extract<Board, { kind: "rear" }>; shown: number; state: SceneState }) {
+  const on = (x: boolean | undefined) => cx(a.rearLamp, x && a.rearLampOn);
+  return (
+    <>
+      <rect x={0} y={770} width={1000} height={230} className={a.sceneRoad} />
+      {/* Luce di chi ci segue: illumina i catadiottri da dietro. */}
+      <g className={cx(a.rearWash, state.reflect && a.rearWashOn)}>
+        <path d="M250 1000 L330 700 L390 700 L430 1000 Z" fill="url(#sceneRearWash)" />
+        <path d="M570 1000 L610 700 L670 700 L750 1000 Z" fill="url(#sceneRearWash)" />
+      </g>
+      <rect x={318} y={746} width={84} height={58} rx={12} className={a.rearTyre} />
+      <rect x={598} y={746} width={84} height={58} rx={12} className={a.rearTyre} />
+      <g className={a.sceneCarWhite}>
+        <path d="M365 300 Q372 268 404 268 H596 Q628 268 635 300 L672 470 H328 Z" className={a.sceneCar} style={{ ["--car" as string]: "var(--car-white)" }} />
+        <rect x={290} y={455} width={420} height={310} rx={56} className={a.sceneCar} style={{ ["--car" as string]: "var(--car-white)" }} />
+      </g>
+      <path d="M388 312 Q392 294 410 294 H590 Q608 294 612 312 L640 440 H360 Z" className={a.rearGlass} />
+      {/* Luci di posizione (gruppi ottici) */}
+      <rect x={302} y={500} width={92} height={62} rx={16} className={a.rearOff} />
+      <rect x={606} y={500} width={92} height={62} rx={16} className={a.rearOff} />
+      <g className={on(state.tail)}>
+        <rect x={302} y={500} width={92} height={62} rx={16} className={a.rearGlow} />
+        <rect x={606} y={500} width={92} height={62} rx={16} className={a.rearGlow} />
+        <rect x={302} y={500} width={92} height={62} rx={16} className={a.rearRed} />
+        <rect x={606} y={500} width={92} height={62} rx={16} className={a.rearRed} />
+      </g>
+      {/* Paraurti e catadiottri */}
+      <rect x={300} y={672} width={400} height={8} rx={4} className={a.rearLine} />
+      <rect x={318} y={694} width={66} height={22} rx={8} className={a.rearOff} />
+      <rect x={616} y={694} width={66} height={22} rx={8} className={a.rearOff} />
+      <g className={on(state.reflect)}>
+        <rect x={318} y={694} width={66} height={22} rx={8} className={a.rearGlow} />
+        <rect x={616} y={694} width={66} height={22} rx={8} className={a.rearGlow} />
+        <rect x={318} y={694} width={66} height={22} rx={8} className={a.rearRed} />
+        <rect x={616} y={694} width={66} height={22} rx={8} className={a.rearRed} />
+      </g>
+      {/* Targa e la sua luce */}
+      <rect x={436} y={600} width={128} height={46} rx={6} className={a.rearPlate} />
+      <g className={on(state.plate)}>
+        <path d="M486 592 L514 592 L556 646 L444 646 Z" className={a.rearPlateLight} />
+      </g>
+      <rect x={484} y={588} width={32} height={6} rx={3} className={a.rearLine} />
+      <text x={500} y={624} textAnchor="middle" dominantBaseline="central" className={a.rearPlateText}>
+        AB 123 CD
+      </text>
+      {board.labels.map((l, i) => {
+        const w = Math.max(120, l.text.length * 17 + 44);
+        return (
+          <g key={i} transform={`translate(${l.at[0]} ${l.at[1]})`}>
+            <g className={cx(a.scenePlanLabel, shown >= l.step && a.scenePlanLabelOn, l.step === shown && a.scenePlanLabelNow)}>
+              <rect x={-w / 2} y={-26} width={w} height={52} rx={26} className={a.scenePlanPill} />
+              <text className={a.scenePlanText} textAnchor="middle" dominantBaseline="central">
+                {l.text}
+              </text>
+            </g>
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
 // ── I veicoli ────────────────────────────────────────────────────────────────
 
-function Vehicle({ car, on }: { car: SceneCar; on: boolean }) {
+/** Lunghezza del fascio lungo (abbaglianti); gli anabbaglianti ne illuminano circa un terzo. */
+const BEAM_REACH = 430;
+const BEAM_SCALE: Record<SceneBeam, number> = { off: 0, low: 0.36, high: 1 };
+
+/**
+ * Fascio dei fari (argomento 18): un cono di luce calda davanti al veicolo,
+ * disegnato sotto tutti i veicoli. Passare da corto a lungo è una scala sul
+ * compositore (niente ridisegno del tracciato), morbida come le zone delle piante.
+ */
+function Beam({ car, beam }: { car: SceneCar; beam: SceneBeam }) {
+  const { len: L, wid: W } = VEHICLE[car.kind];
+  const front = -L / 2 + 4;
+  // Il cono parte da y=0 (il muso, spostato col translate) così la scala ha l'origine nel punto giusto.
+  const d = `M${-W / 2 + 7} 0 L${-W / 2 - 70} ${-BEAM_REACH} L${W / 2 + 70} ${-BEAM_REACH} L${W / 2 - 7} 0 Z`;
+  return (
+    <g transform={`translate(0 ${front})`}>
+      <g
+        className={cx(a.sceneBeam, beam !== "off" && a.sceneBeamOn)}
+        style={{ transform: `scaleY(${Math.max(0.001, BEAM_SCALE[beam])})`, transformOrigin: "0 0" }}
+      >
+        <path d={d} fill="url(#sceneBeamFill)" />
+      </g>
+    </g>
+  );
+}
+
+/** Frecce (argomento 18): luci ambra agli angoli del lato che segnala, o tutte e quattro. */
+function Blinkers({ car, blink }: { car: SceneCar; blink: SceneBlink }) {
+  if (blink === "off") return null;
+  const { len: L, wid: W } = VEHICLE[car.kind];
+  const sides = blink === "hazard" ? [-1, 1] : blink === "left" ? [-1] : [1];
+  return (
+    <g className={a.sceneBlink}>
+      {sides.flatMap((sx) =>
+        [-1, 1].map((sy) => <circle key={`${sx}${sy}`} cx={(sx * W) / 2} cy={(sy * (L - 14)) / 2} r={9} className={a.sceneBlinkDot} />),
+      )}
+    </g>
+  );
+}
+
+function Vehicle({ car, on, blink = "off" }: { car: SceneCar; on: boolean; blink?: SceneBlink }) {
   const { len: L, wid: W } = VEHICLE[car.kind];
   const body = (() => {
     switch (car.kind) {
@@ -539,6 +651,7 @@ function Vehicle({ car, on }: { car: SceneCar; on: boolean }) {
         className={cx(a.sceneHalo, on && a.sceneHaloOn)}
       />
       <g className={cx(car.color === "white" && a.sceneCarWhite)}>{body}</g>
+      <Blinkers car={car} blink={blink} />
     </>
   );
 }
@@ -682,6 +795,16 @@ export function SceneView({
     <div className={a.sceneSlide}>
       <div className={cx(a.sceneBoard, a.in)} style={{ ["--k" as string]: 0 }} data-scene={scene.id}>
         <svg viewBox="0 0 1000 1000" className={a.sceneSvg} aria-label={scene.setup}>
+          <defs>
+            <linearGradient id="sceneBeamFill" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" className={a.sceneBeamNear} />
+              <stop offset="1" className={a.sceneBeamFar} />
+            </linearGradient>
+            <linearGradient id="sceneRearWash" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" className={a.sceneBeamFar} />
+              <stop offset="1" className={a.sceneBeamNear} />
+            </linearGradient>
+          </defs>
           <rect width="1000" height="1000" className={a.sceneGround} />
           {board.kind === "junction" ? <Junction arms={board.arms} min={board.min} /> : null}
           {board.kind === "level" ? <LevelCrossing lights={!!state.lights} barriers={!!state.barriers} /> : null}
@@ -690,6 +813,7 @@ export function SceneView({
           {board.kind === "street" ? <Street /> : null}
           {board.kind === "road" ? <Road board={board} shown={shown} /> : null}
           {board.kind === "plan" ? <Plan board={board} shown={shown} /> : null}
+          {board.kind === "rear" ? <Rear board={board} shown={shown} state={state} /> : null}
 
           {scene.cars.map((c) =>
             c.rails ? (
@@ -722,6 +846,19 @@ export function SceneView({
             );
           })}
 
+          {Object.keys(state.beams ?? {}).length
+            ? scene.cars.map((c) => {
+                const beam = state.beams?.[c.id];
+                const at = beam ? place(c.id) : null;
+                if (!beam || !at || at.gone) return null;
+                return (
+                  <g key={`beam${c.id}`} transform={`translate(${at.x} ${at.y}) rotate(${at.deg})`}>
+                    <Beam car={c} beam={beam} />
+                  </g>
+                );
+              })
+            : null}
+
           {scene.cars.map((c, n) => {
             const at = place(c.id);
             if (!at || at.gone) return null;
@@ -731,7 +868,7 @@ export function SceneView({
               <g key={c.id} transform={`translate(${at.x} ${at.y})`} style={{ ["--car" as string]: CAR_COLOR[c.color] }}>
                 <g className={a.sceneCarIn} style={{ ["--k" as string]: n + 1 }}>
                   <g transform={`rotate(${at.deg})`}>
-                    <Vehicle car={c} on={on} />
+                    <Vehicle car={c} on={on} blink={state.blink?.[c.id]} />
                   </g>
                   {tag ? (
                     <>

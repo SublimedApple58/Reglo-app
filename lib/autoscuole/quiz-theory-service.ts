@@ -3,6 +3,7 @@ import "server-only";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/db/prisma";
 import { getSignedAssetUrl } from "@/lib/storage/r2";
+import { lessonFigureUrl } from "@/lib/aula/lesson-figures";
 import type { TheoryBlock } from "@/lib/autoscuole/quiz-theory-blocks";
 import {
   argumentKey,
@@ -65,7 +66,7 @@ async function topicCovers(companyId: string, topicIds: string[]) {
       const resolved = resolveTopicContent(r.publishedVersion, r.companyCopies[0] ?? null);
       const first = resolved?.blocks.find((b) => b.type === "sign" || b.type === "image");
       const key = first && (first.type === "sign" || first.type === "image") ? first.r2Key : null;
-      return [r.id, key ? await getSignedAssetUrl(key) : null] as const;
+      return [r.id, key ? await lessonFigureUrl(key) : null] as const;
     }),
   );
   return new Map(entries);
@@ -272,7 +273,7 @@ async function renderTopic(actor: QuizActor, topicId: string) {
   const blocks: TheoryBlockView[] = await Promise.all(
     resolved.blocks.map(async (b): Promise<TheoryBlockView> => {
       if (b.type === "image" || b.type === "sign") {
-        return { ...b, imageUrl: await getSignedAssetUrl(b.r2Key) };
+        return { ...b, imageUrl: await lessonFigureUrl(b.r2Key) };
       }
       if (b.type === "quizRef") {
         const q = questionById.get(b.questionId);

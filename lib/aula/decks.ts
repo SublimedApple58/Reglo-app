@@ -2,6 +2,7 @@ import "server-only";
 
 import { prisma } from "@/db/prisma";
 import { getSignedAssetUrl } from "@/lib/storage/r2";
+import { lessonFigureUrl } from "@/lib/aula/lesson-figures";
 import { loadPackage } from "@/lib/aula/package-store";
 import { toLive, type LivePresentation } from "@/lib/aula/live-presentation";
 import { sceneFor } from "@/lib/aula/scenes";
@@ -54,7 +55,7 @@ export async function deckAssets(slides: SlideBlock[][], extraKeys: string[] = [
       if (b.type === "quizRef") qids.add(b.questionId);
     }
   const images = Object.fromEntries(
-    await Promise.all([...keys].map(async (k) => [k, await getSignedAssetUrl(k)] as const)),
+    await Promise.all([...keys].map(async (k) => [k, await lessonFigureUrl(k)] as const)),
   );
   const qs = qids.size
     ? await prisma.quizQuestion.findMany({
