@@ -17,29 +17,69 @@ import {
   type WhatsAppSendResult,
 } from "@/lib/autoscuole/whatsapp-sender";
 
-/** Cerca l'utente da un numero in arrivo, provando le forme in cui è salvato. */
-export async function findUserByPhone(phone: string) {
+/**
+ * Le forme, in sole cifre, in cui può essere salvato un numero.
+ *
+ * In anagrafica convivono `+39 333 123 4567`, `333-1234567`, `393331234567`,
+ * `0039…`: si confrontano le sole cifre, quindi spazi, trattini e `+` non
+ * contano, e il prefisso italiano si cerca con e senza (`39`, `0039`, niente).
+ * `null` se il numero non è normalizzabile.
+ */
+export function phoneDigitCandidates(phone: string): string[] | null {
   const normalized = normalizeToE164(phone);
   if (!normalized.ok) return null;
-  const e164 = normalized.e164;
-  // In anagrafica convivono `+393331234567`, `3331234567` e `393331234567`:
-  // la normalizzazione a monte è in corso, qui si cercano tutte e tre.
-  const withoutPlus = e164.slice(1);
-  const national = withoutPlus.startsWith("39") ? withoutPlus.slice(2) : null;
-  const candidates = [e164, withoutPlus, ...(national ? [national] : [])];
-  return prisma.user.findFirst({
-    where: { phone: { in: candidates } },
-    select: { id: true, name: true, whatsappOptOutAt: true },
-  });
+  const digits = normalized.e164.slice(1);
+  const candidates = [digits, `00${digits}`];
+  if (digits.startsWith("39")) candidates.push(digits.slice(2));
+  return candidates;
 }
 
-/** Registra la revoca. Idempotente: una seconda STOP non sposta la data. */
+/**
+ * Tutti gli utenti con quel numero, dal più vecchio. Lo stesso telefono può
+ * stare su più account (un allievo iscritto in due autoscuole, un genitore,
+ * un account rifatto): il consenso è del NUMERO, non del singolo account.
+ */
+export async function findUsersByPhone(phone: string) {
+  const candidates = phoneDigitCandidates(phone);
+  if (!candidates) return [];
+  const rows = await prisma.$queryRaw<Array<{ id: string }>>`
+    SELECT id FROM "User"
+    WHERE phone IS NOT NULL
+      AND regexp_replace(phone, '[^0-9]', '', 'g') = ANY(${candidates})
+    ORDER BY "createdAt" ASC`;
+  if (!rows.length) return [];
+  const users = await prisma.user.findMany({
+    where: { id: { in: rows.map((row) => row.id) } },
+    select: { id: true, name: true, whatsappOptOutAt: true },
+  });
+  const order = new Map(rows.map((row, index) => [row.id, index]));
+  return users.sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
+}
+
+/** Il primo utente con quel numero (per le risposte da girare all'autoscuola). */
+export async function findUserByPhone(phone: string) {
+  const [first] = await findUsersByPhone(phone);
+  return first ?? null;
+}
+
+/**
+ * Vero se il numero ha una revoca attiva su uno qualsiasi dei suoi account.
+ * Prudente apposta: scrivere a chi ha detto STOP costa la quality rating Meta.
+ */
+export async function isPhoneOptedOut(phone: string): Promise<boolean> {
+  const users = await findUsersByPhone(phone);
+  return users.some((user) => Boolean(user.whatsappOptOutAt));
+}
+
+/**
+ * Registra la revoca su TUTTI gli account con quel numero. Idempotente: una
+ * seconda STOP non sposta la data di chi l'aveva già.
+ */
 export async function recordWhatsAppOptOut(phone: string): Promise<boolean> {
-  const user = await findUserByPhone(phone);
-  if (!user) return false;
-  if (user.whatsappOptOutAt) return true;
-  await prisma.user.update({
-    where: { id: user.id },
+  const users = await findUsersByPhone(phone);
+  if (!users.length) return false;
+  await prisma.user.updateMany({
+    where: { id: { in: users.map((user) => user.id) }, whatsappOptOutAt: null },
     data: { whatsappOptOutAt: new Date() },
   });
   return true;
@@ -48,13 +88,15 @@ export async function recordWhatsAppOptOut(phone: string): Promise<boolean> {
 /**
  * L'utente ha scritto START (o UNSTOP) a Reglo: torna a ricevere. È l'unica
  * strada che toglie anche la revoca su Telnyx, quindi è quella che usa anche
- * l'interruttore dell'app (apre WhatsApp con «START» già scritto).
+ * l'interruttore dell'app (apre WhatsApp con «START» già scritto). Vale per
+ * TUTTI gli account con quel numero: l'app mostra quello in sessione, che non
+ * è per forza il primo trovato.
  */
 export async function recordWhatsAppOptIn(phone: string): Promise<boolean> {
-  const user = await findUserByPhone(phone);
-  if (!user) return false;
-  await prisma.user.update({
-    where: { id: user.id },
+  const users = await findUsersByPhone(phone);
+  if (!users.length) return false;
+  await prisma.user.updateMany({
+    where: { id: { in: users.map((user) => user.id) } },
     data: {
       whatsappOptOutAt: null,
       whatsappConsentAt: new Date(),
@@ -79,8 +121,7 @@ export async function clearWhatsAppOptOut(userId: string): Promise<void> {
 export async function sendWhatsAppToPhone(
   input: WhatsAppSendInput,
 ): Promise<WhatsAppSendResult & { optedOut?: true }> {
-  const user = await findUserByPhone(input.to);
-  if (user?.whatsappOptOutAt) {
+  if (await isPhoneOptedOut(input.to)) {
     return {
       ok: false,
       reason: "l'utente ha chiesto di non ricevere messaggi WhatsApp",
