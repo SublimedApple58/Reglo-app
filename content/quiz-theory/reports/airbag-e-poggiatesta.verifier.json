@@ -1,0 +1,122 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:04:15.914Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 7356,
+    "outputTokens": 1126,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0326
+  },
+  "answers": [
+    {
+      "id": 97000,
+      "answer": "V",
+      "evidence": "Il poggiatesta previene il colpo di frusta se è regolato in altezza e inclinazione."
+    },
+    {
+      "id": 97001,
+      "answer": "V",
+      "evidence": "Protegge solo se è regolato bene, in altezza e in inclinazione"
+    },
+    {
+      "id": 97002,
+      "answer": "F",
+      "evidence": "non serve a rilassare i muscoli mentre guidi"
+    },
+    {
+      "id": 97003,
+      "answer": "F",
+      "evidence": "È un dispositivo di sicurezza: non serve a rilassare i muscoli mentre guidi e non è un elemento estetico."
+    },
+    {
+      "id": 97050,
+      "answer": "V",
+      "evidence": "L'airbag è un cuscino di nylon o di un altro materiale sintetico"
+    },
+    {
+      "id": 97051,
+      "answer": "V",
+      "evidence": "In un urto violento un sensore lo fa gonfiare da solo"
+    },
+    {
+      "id": 97052,
+      "answer": "V",
+      "evidence": "Senza cintura vai incontro al cuscino mentre si gonfia, e l'airbag può farti male."
+    },
+    {
+      "id": 97053,
+      "answer": "V",
+      "evidence": "L'airbag attutisce il colpo contro le parti interne dell'auto | In un urto violento un sensore lo fa gonfiare da solo"
+    },
+    {
+      "id": 97054,
+      "answer": "V",
+      "evidence": "L'airbag del passeggero a volte si può disattivare."
+    },
+    {
+      "id": 97055,
+      "answer": "V",
+      "evidence": "L'airbag si gonfia da solo, comandato da un sensore"
+    },
+    {
+      "id": 97056,
+      "answer": "V",
+      "evidence": "in pochi millisecondi: non pochi secondi"
+    },
+    {
+      "id": 97057,
+      "answer": "F",
+      "evidence": "in pochi millisecondi: non pochi secondi"
+    },
+    {
+      "id": 97058,
+      "answer": "F",
+      "evidence": "Non c'è un pulsante per gonfiarlo"
+    },
+    {
+      "id": 97059,
+      "answer": "F",
+      "evidence": "Non si gonfia nemmeno per provarlo: lavora una volta, nell'incidente."
+    },
+    {
+      "id": 97060,
+      "answer": "F",
+      "evidence": "Serve in città come fuori"
+    },
+    {
+      "id": 97061,
+      "answer": "F",
+      "evidence": "L'airbag non sostituisce la cintura: lavorano insieme."
+    },
+    {
+      "id": 97062,
+      "answer": "F",
+      "evidence": "lo montano anche le auto con due o tre porte"
+    },
+    {
+      "id": 97063,
+      "answer": "F",
+      "evidence": "non puoi regolare tu da quale urto parte"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

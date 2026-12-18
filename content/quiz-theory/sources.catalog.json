@@ -307,7 +307,8 @@
       2,
       11,
       14,
-      18
+      18,
+      19
     ]
   },
   {
@@ -789,7 +790,8 @@
     "ref": "D.Lgs. 285/1992 art. 171",
     "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art171",
     "chapters": [
-      1
+      1,
+      19
     ]
   },
   {
@@ -915,7 +917,8 @@
     "ref": "D.Lgs. 285/1992 art. 172",
     "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art172",
     "chapters": [
-      18
+      18,
+      19
     ]
   },
   {

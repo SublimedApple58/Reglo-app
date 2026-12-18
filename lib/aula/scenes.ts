@@ -26,6 +26,7 @@ import { SCENES_7 } from "@/lib/aula/scene-data-7";
 import { SCENES_8 } from "@/lib/aula/scene-data-8";
 import { SCENES_9 } from "@/lib/aula/scene-data-9";
 import { SCENES_18, SCENES_18_REAR } from "@/lib/aula/scene-data-18";
+import { SCENES_19 } from "@/lib/aula/scene-data-19";
 
 export type SceneColor = "red" | "blue" | "yellow" | "green" | "black" | "white";
 export type VehicleKind = "car" | "truck" | "bus" | "tram" | "moto" | "train" | "ball" | "person";
@@ -65,6 +66,9 @@ export type SceneBeam = "off" | "low" | "high";
 /** Indicatori di direzione di un veicolo (argomento 18): da un lato o tutti e quattro. */
 export type SceneBlink = "off" | "left" | "right" | "hazard";
 
+/** Etichetta a pillola delle tavole disegnate: compare dal passo `step`. */
+export type SceneLabel = { text: string; at: [number, number]; step: number };
+
 export type SceneState = {
   /** Passaggio a livello: luce rossa accesa. */
   lights?: boolean;
@@ -78,6 +82,11 @@ export type SceneState = {
   tail?: boolean;
   reflect?: boolean;
   plate?: boolean;
+  /**
+   * Parti accese o messe (tavole `seat` e `rider`, argomento 19): cintura,
+   * poggiatesta, airbag, casco, giacca… Si fondono passo dopo passo.
+   */
+  on?: Record<string, boolean>;
 };
 
 export type SceneStep = {
@@ -138,7 +147,16 @@ export type Board =
    * luce della targa si accendono con lo stato; `labels` è il nome accanto,
    * dal passo indicato.
    */
-  | { kind: "rear"; labels: { text: string; at: [number, number]; step: number }[] }
+  | { kind: "rear"; labels: SceneLabel[] }
+  /**
+   * Il posto di guida visto di fianco (argomento 19): sedile, poggiatesta,
+   * cintura e airbag (`on.belt`, `on.headrest`, `on.airbag`). Con `child` è il
+   * sedile del passeggero col seggiolino rivolto all'indietro e l'airbag
+   * frontale (`on.airbagRisk`: l'airbag attivo che lo colpirebbe; `on.airbagOff`).
+   */
+  | { kind: "seat"; child?: boolean; labels: SceneLabel[] }
+  /** Il motociclista visto di fronte (argomento 19): `on.helmet`, `on.jacket`, `on.gloves`, `on.boots`. */
+  | { kind: "rider"; labels: SceneLabel[] }
   /** Strada urbana diritta, con i marciapiedi (argomento 11). */
   | { kind: "street" }
   /**
@@ -233,7 +251,7 @@ export function buildScene(spec: SceneSpec): Scene {
         ? emptyCorner(board.arms)
         : board.kind === "round"
           ? "br"
-          : board.kind === "road" || board.kind === "rear"
+          : board.kind === "road" || board.kind === "rear" || board.kind === "seat" || board.kind === "rider"
             ? "tl"
             : board.kind === "plan"
               ? (board.corner ?? "tl")
@@ -241,7 +259,7 @@ export function buildScene(spec: SceneSpec): Scene {
   };
 }
 
-const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5, ...SCENES_6, ...SCENES_7, ...SCENES_8, ...SCENES_9, ...SCENES_18, ...SCENES_18_REAR];
+const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5, ...SCENES_6, ...SCENES_7, ...SCENES_8, ...SCENES_9, ...SCENES_18, ...SCENES_18_REAR, ...SCENES_19];
 /** Chiave della scena: la figura del quiz, o `scena:<id>` per quelle legate a un paragrafo. */
 export const sceneKey = (s: SceneSpec) => (s.anchor ? `scena:${s.id}` : `quiz/images/${s.id}.gif`);
 const BY_KEY: Record<string, SceneSpec> = Object.fromEntries(ALL.map((s) => [sceneKey(s), s]));
@@ -280,8 +298,9 @@ export function stateAt(scene: Scene, step: number): SceneState {
   // Stato iniziale (passo 0) poi i passi in ordine: fari e frecce si fondono per veicolo.
   for (const st of [scene.initial, ...scene.steps.slice(0, step).map((s) => s.state)]) {
     if (!st) continue;
-    const { beams, blink, ...rest } = st;
+    const { beams, blink, on, ...rest } = st;
     Object.assign(out, rest);
+    if (on) out.on = { ...(out.on ?? {}), ...on };
     if (beams) out.beams = { ...(out.beams ?? {}), ...beams };
     if (blink) out.blink = { ...(out.blink ?? {}), ...blink };
   }

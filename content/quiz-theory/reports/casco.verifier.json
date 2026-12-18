@@ -1,0 +1,252 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:02:51.236Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 9499,
+    "outputTokens": 3324,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0874
+  },
+  "answers": [
+    {
+      "id": 97010,
+      "answer": "V",
+      "evidence": "Il casco lo devono portare, allacciato, chi guida e chi viaggia come passeggero su ciclomotori e moto"
+    },
+    {
+      "id": 97011,
+      "answer": "V",
+      "evidence": "Il casco lo devono portare, allacciato, chi guida e chi viaggia come passeggero su ciclomotori e moto | su quelli a due o tre ruote con una cellula di sicurezza a prova di urto e sistemi di ritenuta"
+    },
+    {
+      "id": 97012,
+      "answer": "V",
+      "evidence": "chi viaggia come passeggero su ciclomotori e moto | su quelli a due o tre ruote con una cellula di sicurezza a prova di urto e sistemi di ritenuta"
+    },
+    {
+      "id": 97013,
+      "answer": "V",
+      "evidence": "chi viaggia come passeggero su ciclomotori e moto. Non conta l'età: vale anche per i maggiorenni"
+    },
+    {
+      "id": 97014,
+      "answer": "F",
+      "evidence": "Non conta l'età: vale anche per i maggiorenni"
+    },
+    {
+      "id": 97015,
+      "answer": "F",
+      "evidence": "vale anche per i maggiorenni, per chi ha la patente B"
+    },
+    {
+      "id": 97016,
+      "answer": "F",
+      "evidence": "Il casco lo devono portare, allacciato, chi guida e chi viaggia come passeggero su ciclomotori e moto"
+    },
+    {
+      "id": 97064,
+      "answer": "V",
+      "evidence": "Il casco invecchia: luce e calore col tempo lo rovinano"
+    },
+    {
+      "id": 97065,
+      "answer": "V",
+      "evidence": "Puliscilo con detersivi delicati, non corrosivi."
+    },
+    {
+      "id": 97066,
+      "answer": "V",
+      "evidence": "Niente benzina, acquaragia o altri solventi"
+    },
+    {
+      "id": 97067,
+      "answer": "V",
+      "evidence": "Niente benzina, acquaragia o altri solventi"
+    },
+    {
+      "id": 97068,
+      "answer": "V",
+      "evidence": "ridurre gli effetti di un urto alla testa se cadi o fai un incidente"
+    },
+    {
+      "id": 97069,
+      "answer": "V",
+      "evidence": "Il casco integrale copre anche mento e viso, quindi ti protegge il volto dai traumi"
+    },
+    {
+      "id": 97070,
+      "answer": "V",
+      "evidence": "La visiera è utile"
+    },
+    {
+      "id": 97071,
+      "answer": "V",
+      "evidence": "ripara occhi e viso da insetti e sassolini"
+    },
+    {
+      "id": 97072,
+      "answer": "V",
+      "evidence": "Scegli la taglia giusta: un casco largo si sposta in un urto"
+    },
+    {
+      "id": 97073,
+      "answer": "V",
+      "evidence": "Dopo un urto forte cambia casco, anche se fuori non vedi ammaccature"
+    },
+    {
+      "id": 97074,
+      "answer": "V",
+      "evidence": "anche quelli contenuti in vernici e colle possono indebolire la calotta esterna"
+    },
+    {
+      "id": 97075,
+      "answer": "V",
+      "evidence": "quando sei in marcia su un ciclomotore o su una moto, lo porti in testa e allacciato"
+    },
+    {
+      "id": 97076,
+      "answer": "V",
+      "evidence": "un casco slacciato o messo male può volare via quando cadi e ti lascia esposto a ferite gravi"
+    },
+    {
+      "id": 97077,
+      "answer": "V",
+      "evidence": "anche per due passi, piano, in città"
+    },
+    {
+      "id": 97078,
+      "answer": "V",
+      "evidence": "Anche il quad è un motoveicolo: se non ha la carrozzeria, il casco ci vuole"
+    },
+    {
+      "id": 97079,
+      "answer": "V",
+      "evidence": "Anche la visiera rigata o rotta si cambia"
+    },
+    {
+      "id": 97080,
+      "answer": "V",
+      "evidence": "deve farti vedere bene con ogni luce"
+    },
+    {
+      "id": 97081,
+      "answer": "V",
+      "evidence": "Le prese d'aria del casco aiutano a non far appannare la visiera"
+    },
+    {
+      "id": 97082,
+      "answer": "V",
+      "evidence": "Se tu o il passeggero siete senza casco paghi una multa, il mezzo resta fermo per sessanta giorni e ti tolgono anche dei punti dalla patente"
+    },
+    {
+      "id": 97083,
+      "answer": "F",
+      "evidence": "Per questo non attaccarci adesivi qualsiasi"
+    },
+    {
+      "id": 97084,
+      "answer": "F",
+      "evidence": "Niente benzina, acquaragia o altri solventi"
+    },
+    {
+      "id": 97086,
+      "answer": "F",
+      "evidence": "Allaccialo bene ogni volta, non solo fuori città"
+    },
+    {
+      "id": 97087,
+      "answer": "F",
+      "evidence": "in città, in una zona a 30 all'ora"
+    },
+    {
+      "id": 97088,
+      "answer": "F",
+      "evidence": "Quindi non su ogni quadriciclo."
+    },
+    {
+      "id": 97089,
+      "answer": "F",
+      "evidence": "luce e calore col tempo lo rovinano, quindi non dura vent'anni"
+    },
+    {
+      "id": 97090,
+      "answer": "F",
+      "evidence": "Va bene ovunque, anche nel traffico della città e sul ciclomotore"
+    },
+    {
+      "id": 97091,
+      "answer": "F",
+      "evidence": "Va bene ovunque, anche nel traffico della città e sul ciclomotore"
+    },
+    {
+      "id": 97092,
+      "answer": "F",
+      "evidence": "vale anche per i maggiorenni, per chi ha la patente B e per chi guida da anni"
+    },
+    {
+      "id": 97093,
+      "answer": "F",
+      "evidence": "in una zona a 30 all'ora o con trenta gradi"
+    },
+    {
+      "id": 97094,
+      "answer": "F",
+      "evidence": "La visiera è utile: ripara occhi e viso da insetti e sassolini e deve farti vedere bene con ogni luce"
+    },
+    {
+      "id": 97095,
+      "answer": "F",
+      "evidence": "Una calotta crepata non si aggiusta con il nastro adesivo, nemmeno se la crepa è piccola"
+    },
+    {
+      "id": 97096,
+      "answer": "F",
+      "evidence": "non si ripara con lo scotch, neppure trasparente"
+    },
+    {
+      "id": 97097,
+      "answer": "F",
+      "evidence": "Il casco deve essere di tipo omologato, anche per il ciclomotore"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

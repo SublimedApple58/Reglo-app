@@ -1,0 +1,191 @@
+{
+  "gate": "aula-gate-v1",
+  "chapterNumber": 19,
+  "checkedAt": "2026-12-18T22:15:48.363Z",
+  "contentHash": "2c3d371beff01f4a6001652bbad8298d464a04cab4822ca28622925685516608",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "slides": 13,
+  "quotes": {
+    "found": 20,
+    "total": 20,
+    "items": [
+      {
+        "claim": "cs-obbligo",
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 1",
+        "quote": "Il conducente e i passeggeri dei veicoli … e dei veicoli delle categorie M1, N1, N2 e N3, di cui all'articolo 47, comma 2, del presente codice, muniti di cintura di sicurezza, hanno l'obbligo di utilizzarle in qualsiasi situazione di marcia.",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true
+      },
+      {
+        "claim": "cs-efficienza",
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 1-2",
+        "quote": "muniti di cintura di sicurezza … Il conducente del veicolo è tenuto ad assicurarsi della persistente efficienza dei dispositivi di cui al comma 1.",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true
+      },
+      {
+        "claim": "cs-esenti-servizio",
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 8 lett. a, b, d",
+        "quote": "Sono esentati dall'obbligo di uso delle cinture di sicurezza e dei sistemi di ritenuta per bambini: … a) gli appartenenti alle forze di polizia e ai corpi di polizia municipale e provinciale nell'espletamento di un servizio di emergenza; … b) i conducenti e gli addetti dei veicoli del servizio antincendio e sanitario in caso di intervento di emergenza; … d) gli istruttori di guida quando esplicano le funzioni previste dall'articolo 122, comma 2;",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true
+      },
+      {
+        "claim": "cs-esenti-salute",
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 8 lett. e, f",
+        "quote": "Sono esentati dall'obbligo di uso delle cinture di sicurezza e dei sistemi di ritenuta per bambini: … e) le persone che risultino, sulla base di certificazione rilasciata dalla unità sanitaria locale o dalle competenti autorità di altro Stato membro delle Comunità europee, affette da patologie particolari o che presentino condizioni fisiche che costituiscono controindicazione specifica all'uso dei dispositivi di ritenuta. … f) le donne in stato di gravidanza sulla base della certificazione rilasciata dal ginecologo curante che comprovi condizioni di rischio particolari conseguenti all'uso delle cinture di sicurezza;",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true
+      },
+      {
+        "claim": "cs-alterare",
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 11",
+        "quote": "Chiunque, pur facendo uso dei dispositivi di ritenuta, ne altera od ostacola il normale funzionamento degli stessi è soggetto alla sanzione amministrativa",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true
+      },
+      {
+        "claim": "cs-omologati",
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 12-13",
+        "quote": "Chiunque importa o produce per la commercializzazione sul territorio nazionale e chi commercializza dispositivi di ritenuta di tipo non omologato è soggetto alla sanzione amministrativa … I dispositivi di ritenuta di cui al comma 12, ancorché installati sui veicoli, sono soggetti al sequestro ed alla relativa confisca",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true
+      },
+      {
+        "claim": "ap-cinture",
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 1",
+        "quote": "Il conducente e i passeggeri dei veicoli … e dei veicoli delle categorie M1, N1, N2 e N3, di cui all'articolo 47, comma 2, del presente codice, muniti di cintura di sicurezza, hanno l'obbligo di utilizzarle in qualsiasi situazione di marcia.",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true
+      },
+      {
+        "claim": "ap-regolazione",
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 7.1.2",
+        "quote": "Capacità e comportamenti oggetto di prova per le categorie B, B1, BE … I candidati devono dimostrare di essere in grado di prepararsi ad una guida sicura, effettuando le operazioni seguenti: … regolazione degli specchietti retrovisori, delle cinture di sicurezza e dell'eventuale poggiatesta",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "claim": "bb-ritenuta",
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 1",
+        "quote": "I bambini di statura inferiore a 1,50 m devono essere assicurati al sedile con un sistema di ritenuta per bambini, adeguato al loro peso, di tipo omologato",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true
+      },
+      {
+        "claim": "bb-responsabile",
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 10",
+        "quote": "Chiunque non fa uso dei dispositivi di ritenuta, cioè delle cinture di sicurezza e dei sistemi di ritenuta per bambini … Quando il mancato uso riguarda il minore, della violazione risponde il conducente ovvero, se presente sul veicolo al momento del fatto, chi è tenuto alla sorveglianza del minore stesso.",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true
+      },
+      {
+        "claim": "bb-airbag",
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 5",
+        "quote": "I bambini non possono essere trasportati utilizzando un seggiolino di sicurezza rivolto all'indietro su un sedile passeggeri protetto da airbag frontale, a meno che l'airbag medesimo non sia stato disattivato anche in maniera automatica adeguata.",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true
+      },
+      {
+        "claim": "ca-obbligo",
+        "source": "cds-art-171",
+        "ref": "art. 171 c. 1",
+        "quote": "Durante la marcia, ai conducenti e agli eventuali passeggeri di ciclomotori e motoveicoli è fatto obbligo di indossare e di tenere regolarmente allacciato un casco protettivo conforme ai tipi omologati",
+        "textHash": "6f7ff8a488f478a8bf889174e32846fffae42523eca1247edbc51b895ca1eb61",
+        "found": true
+      },
+      {
+        "claim": "ca-carrozzeria",
+        "source": "cds-art-171",
+        "ref": "art. 171 c. 1-bis lett. a",
+        "quote": "Sono esenti dall'obbligo di cui al comma 1 i conducenti e i passeggeri: a) di ciclomotori e motoveicoli a tre o a quattro ruote dotati di carrozzeria chiusa",
+        "textHash": "6f7ff8a488f478a8bf889174e32846fffae42523eca1247edbc51b895ca1eb61",
+        "found": true
+      },
+      {
+        "claim": "ca-cellula",
+        "source": "cds-art-171",
+        "ref": "art. 171 c. 1-bis lett. b",
+        "quote": "Sono esenti dall'obbligo di cui al comma 1 i conducenti e i passeggeri: … di ciclomotori e motocicli a due o a tre ruote dotati di cellula di sicurezza a prova di crash, nonché di sistemi di ritenuta",
+        "textHash": "6f7ff8a488f478a8bf889174e32846fffae42523eca1247edbc51b895ca1eb61",
+        "found": true
+      },
+      {
+        "claim": "ca-quad",
+        "source": "cds-art-53",
+        "ref": "art. 53 c. 1 lett. h",
+        "quote": "I motoveicoli sono veicoli a motore, a due, tre o quattro ruote, e si distinguono in: … quadricicli a motore: veicoli a quattro ruote",
+        "textHash": "bb99138e0dc20eba3dd01c6fd1d866471aa33bd4fa9c0f03929af3d2a9fb0ef0",
+        "found": true
+      },
+      {
+        "claim": "ca-sanzione",
+        "source": "cds-art-171",
+        "ref": "art. 171 c. 1-2",
+        "quote": "è fatto obbligo di indossare e di tenere regolarmente allacciato un casco protettivo … Chiunque viola le presenti norme è soggetto alla sanzione amministrativa del pagamento di una somma",
+        "textHash": "6f7ff8a488f478a8bf889174e32846fffae42523eca1247edbc51b895ca1eb61",
+        "found": true
+      },
+      {
+        "claim": "ca-fermo",
+        "source": "cds-art-171",
+        "ref": "art. 171 c. 3",
+        "quote": "Alla sanzione pecuniaria amministrativa prevista dal comma 2 consegue il fermo amministrativo del veicolo per sessanta giorni",
+        "textHash": "6f7ff8a488f478a8bf889174e32846fffae42523eca1247edbc51b895ca1eb61",
+        "found": true
+      },
+      {
+        "claim": "ca-non-omologati",
+        "source": "cds-art-171",
+        "ref": "art. 171 c. 4",
+        "quote": "Chiunque importa o produce per la commercializzazione sul territorio nazionale e chi commercializza caschi protettivi per motocicli, motocarrozzette o ciclomotori di tipo non omologato e soggetto alla sanzione amministrativa",
+        "textHash": "6f7ff8a488f478a8bf889174e32846fffae42523eca1247edbc51b895ca1eb61",
+        "found": true
+      },
+      {
+        "claim": "sg-indossare",
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 6.1.1",
+        "quote": "Capacità e comportamenti oggetto di prova per le categorie A1, A2 e A … I candidati devono dimostrare di essere in grado di prepararsi ad una guida sicura, provvedendo a: … indossare correttamente il casco ed ulteriore abbigliamento protettivo di altro tipo, ove prescritto",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "claim": "sg-conoscenze",
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 3.1.1",
+        "quote": "Disposizioni specifiche per le categorie A1, A2 e A … Controllo obbligatorio delle conoscenze di carattere generico in merito a: … impiego del casco e di ulteriore abbigliamento protettivo di altro tipo, ove prescritto",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 31,
+    "total": 31,
+    "notSupported": []
+  },
+  "warnings": [],
+  "failures": [],
+  "verifierUsage": {
+    "calls": 2,
+    "inputTokens": 21161,
+    "outputTokens": 3856,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.16
+  }
+}

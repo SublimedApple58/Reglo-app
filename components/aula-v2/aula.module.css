@@ -3735,3 +3735,137 @@
   letter-spacing: 1px;
   fill: var(--ink);
 }
+
+/* ── Posto in auto e motociclista (argomento 19) ─────────────────────────── */
+.seatPillar {
+  fill: none;
+  stroke: #c4c4c4;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.seatDash {
+  fill: #d4d4d4;
+}
+.seatShell {
+  fill: #ffffff;
+  stroke: #b9b9b9;
+  stroke-width: 3;
+}
+.seatHeadrest {
+  transition: translate 700ms var(--ease);
+}
+.seatHeadrestOn {
+  stroke: var(--ink);
+}
+.seatBody {
+  fill: #cfc9c3;
+}
+.seatLimb {
+  fill: none;
+  stroke: #cfc9c3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.seatColumn {
+  fill: none;
+  stroke: #9a9a9a;
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+.seatWheel {
+  fill: none;
+  stroke: #4a4a4a;
+  stroke-width: 16;
+}
+.seatChild {
+  fill: #ffffff;
+  stroke: #9a9a9a;
+  stroke-width: 4;
+}
+.seatBelt {
+  fill: none;
+  stroke: #3a3a3a;
+  stroke-width: 16;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 900ms var(--ease);
+}
+.seatBeltOn {
+  stroke-dashoffset: 0;
+}
+.seatAirbag {
+  opacity: 0;
+  scale: 0.2;
+  transform-box: fill-box;
+  transform-origin: 80% 60%;
+  transition:
+    opacity 260ms var(--ease),
+    scale 420ms var(--ease);
+}
+.seatAirbagOn {
+  opacity: 1;
+  scale: 1;
+}
+.seatAirbagFill {
+  fill: #f7f7f7;
+  stroke: #b9b9b9;
+  stroke-width: 4;
+}
+.seatAirbagRisk {
+  fill: rgba(229, 55, 42, 0.1);
+  stroke: #e5372a;
+  stroke-width: 5;
+  stroke-dasharray: 16 12;
+}
+.seatOffPill {
+  fill: #ffffff;
+  stroke: #9a9a9a;
+  stroke-width: 3;
+}
+.seatOffText {
+  font-size: 22px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+.riderGear {
+  opacity: 0;
+  translate: 0 -14px;
+  transition:
+    opacity 500ms var(--ease),
+    translate 600ms var(--ease);
+}
+.riderGearOn {
+  opacity: 1;
+  translate: 0 0;
+}
+.riderJacket {
+  fill: #57534e;
+}
+.riderJacketArm {
+  fill: none;
+  stroke: #57534e;
+  stroke-width: 58;
+  stroke-linecap: round;
+}
+.riderPad {
+  fill: #78716c;
+  stroke: #a8a29e;
+  stroke-width: 3;
+}
+.riderSeam {
+  fill: none;
+  stroke: #a8a29e;
+  stroke-width: 4;
+}
+.riderDark {
+  fill: #3f3a36;
+}
+.riderHelmet {
+  fill: #ffffff;
+  stroke: #4a4a4a;
+  stroke-width: 6;
+}
+.riderVisor {
+  fill: #4a4a4a;
+}

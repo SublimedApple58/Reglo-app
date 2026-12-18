@@ -1,0 +1,117 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:03:58.204Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 9058,
+    "outputTokens": 2781,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.066
+  },
+  "answers": [
+    {
+      "id": 96996,
+      "answer": "V",
+      "evidence": "se l'auto ha il comando per disattivare l'airbag del passeggero, prima di sistemare il seggiolino davanti lo spegni"
+    },
+    {
+      "id": 96997,
+      "answer": "V",
+      "evidence": "Se non ce l'ha, il seggiolino va sul sedile posteriore."
+    },
+    {
+      "id": 96999,
+      "answer": "F",
+      "evidence": "E gli adulti allacciano la cintura, davanti e dietro: l'airbag non la sostituisce."
+    },
+    {
+      "id": 97038,
+      "answer": "V",
+      "evidence": "Se l'auto non ha sistemi di ritenuta, un bambino fino a tre anni non può viaggiarci."
+    },
+    {
+      "id": 97040,
+      "answer": "?",
+      "evidence": "La lezione tratta solo il seggiolino rivolto all'indietro (\"Il seggiolino rivolto all'indietro, con lo schienale verso il parabrezza, non va su un sedile protetto dall'airbag frontale\"); non dice nulla dei seggiolini rivolti in avanti su sedili con airbag"
+    },
+    {
+      "id": 97042,
+      "answer": "V",
+      "evidence": "adatto al loro peso e di tipo omologato | ti assicuri che resti efficiente"
+    },
+    {
+      "id": 97043,
+      "answer": "F",
+      "evidence": "Non c'è un tipo unico che vada bene per tutti: cresce il bambino, cambia il seggiolino."
+    },
+    {
+      "id": 97044,
+      "answer": "F",
+      "evidence": "La regola vale in qualsiasi viaggio: in città o fuori, piano o veloce, davanti o dietro."
+    },
+    {
+      "id": 97045,
+      "answer": "F",
+      "evidence": "La regola vale in qualsiasi viaggio: in città o fuori, piano o veloce, davanti o dietro."
+    },
+    {
+      "id": 97046,
+      "answer": "F",
+      "evidence": "o seduto davanti a portata di mano non è protetto"
+    },
+    {
+      "id": 97047,
+      "answer": "F",
+      "evidence": "Un bambino in braccio a un adulto, anche maggiorenne,"
+    },
+    {
+      "id": 97048,
+      "answer": "F",
+      "evidence": "Sotto 1,50 m la sola cintura non basta, anche se è alto 1,30 o 1,40."
+    },
+    {
+      "id": 97049,
+      "answer": "F",
+      "evidence": "Seggiolini fatti in casa no: i dispositivi non omologati sono vietati in commercio"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

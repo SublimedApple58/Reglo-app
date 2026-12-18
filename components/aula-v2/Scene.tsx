@@ -14,6 +14,7 @@ import {
   type SceneBlink,
   type SceneCar,
   type SceneColor,
+  type SceneLabel,
   type SceneState,
 } from "@/lib/aula/scenes";
 import { armFrame, armRect, corePolygon, polyD, C, FAR, type Arm } from "@/lib/aula/scene-geometry";
@@ -543,7 +544,16 @@ function Rear({ board, shown, state }: { board: Extract<Board, { kind: "rear" }>
       <text x={500} y={624} textAnchor="middle" dominantBaseline="central" className={a.rearPlateText}>
         AB 123 CD
       </text>
-      {board.labels.map((l, i) => {
+      <Labels labels={board.labels} shown={shown} />
+    </>
+  );
+}
+
+/** Etichette a pillola delle tavole disegnate (`rear`, `seat`, `rider`). */
+function Labels({ labels, shown }: { labels: SceneLabel[]; shown: number }) {
+  return (
+    <>
+      {labels.map((l, i) => {
         const w = Math.max(120, l.text.length * 17 + 44);
         return (
           <g key={i} transform={`translate(${l.at[0]} ${l.at[1]})`}>
@@ -556,6 +566,117 @@ function Rear({ board, shown, state }: { board: Extract<Board, { kind: "rear" }>
           </g>
         );
       })}
+    </>
+  );
+}
+
+/**
+ * Il posto in auto visto di fianco (argomento 19), muso a destra. Senza
+ * `child`: chi guida, con cintura, poggiatesta e airbag del volante. Con
+ * `child`: il sedile del passeggero col seggiolino rivolto all'indietro e
+ * l'airbag frontale del cruscotto. Tutto entra in dissolvenza o si sposta
+ * con lo stato, senza scatti.
+ */
+function Seat({ board, shown, state }: { board: Extract<Board, { kind: "seat" }>; shown: number; state: SceneState }) {
+  const on = state.on ?? {};
+  const headUp = !!on.headrest;
+  return (
+    <>
+      <rect x={0} y={800} width={1000} height={200} className={a.sceneRoad} />
+      {/* Abitacolo: parabrezza, cruscotto, pavimento */}
+      <path d="M690 120 L930 520" className={a.seatPillar} />
+      <path d="M700 520 H990 V610 H800 Q760 610 740 580 Z" className={a.seatDash} />
+      <path d="M120 800 H990" className={a.seatPillar} />
+      {/* Sedile */}
+      <rect x={250} y={600} width={300} height={66} rx={30} className={a.seatShell} />
+      <path d="M262 660 L196 330 Q190 300 222 298 L270 298 Q298 300 302 330 L346 660 Z" className={a.seatShell} />
+      <g className={a.seatHeadrest} style={{ translate: headUp ? "0 -96px" : "0 0" }}>
+        <rect x={176} y={312} width={100} height={60} rx={22} className={cx(a.seatShell, headUp && a.seatHeadrestOn)} />
+      </g>
+      <rect x={380} y={666} width={40} height={140} rx={10} className={a.seatShell} />
+      {board.child ? (
+        <>
+          {/* Seggiolino rivolto all'indietro: schienale verso il cruscotto */}
+          <g className={cx(a.riderGear, on.childSeat && a.riderGearOn)}>
+          <path d="M560 380 Q600 380 598 430 L588 600 Q586 628 556 628 H360 Q330 628 336 598 L352 560 Q360 540 384 540 H470 Q500 540 506 510 L520 420 Q528 380 560 380 Z" className={a.seatChild} />
+          <circle cx={505} cy={470} r={38} className={a.seatBody} />
+          <path d="M470 520 Q430 560 400 556" className={a.seatLimb} style={{ strokeWidth: 34 }} />
+          </g>
+          {/* Airbag del cruscotto: quello attivo colpirebbe il seggiolino */}
+          <g className={cx(a.seatAirbag, on.airbagRisk && !on.airbagOff && a.seatAirbagOn)}>
+            <ellipse cx={660} cy={470} rx={80} ry={110} className={a.seatAirbagRisk} />
+          </g>
+          <g className={cx(a.seatAirbag, on.airbagOff && a.seatAirbagOn)}>
+            <rect x={800} y={540} width={120} height={40} rx={20} className={a.seatOffPill} />
+            <text x={860} y={560} textAnchor="middle" dominantBaseline="central" className={a.seatOffText}>
+              OFF
+            </text>
+          </g>
+        </>
+      ) : (
+        <>
+          {/* Chi guida */}
+          <path d="M330 610 L540 600 L610 790" className={a.seatLimb} style={{ strokeWidth: 70 }} />
+          <path d="M262 330 L318 590" className={a.seatLimb} style={{ strokeWidth: 96 }} />
+          <circle cx={262} cy={236} r={52} className={a.seatBody} />
+          <path d="M282 352 L420 470 L660 452" className={a.seatLimb} style={{ strokeWidth: 36 }} />
+          {/* Volante e piantone */}
+          <path d="M800 580 L700 470" className={a.seatColumn} />
+          <ellipse cx={690} cy={455} rx={20} ry={92} transform="rotate(-28 690 455)" className={a.seatWheel} />
+          {/* Cintura: diagonale sul petto e addominale sui fianchi */}
+          <path d="M248 296 L352 598 M300 600 L430 596" pathLength={1} className={cx(a.seatBelt, on.belt && a.seatBeltOn)} />
+          <g className={cx(a.seatAirbag, on.airbag && a.seatAirbagOn)}>
+            <ellipse cx={590} cy={410} rx={84} ry={118} className={a.seatAirbagFill} />
+          </g>
+        </>
+      )}
+      <Labels labels={board.labels} shown={shown} />
+    </>
+  );
+}
+
+/**
+ * Il motociclista visto di fronte (argomento 19): casco, giacca, guanti e
+ * stivali passano da sagoma tenue a indossati, uno per passo.
+ */
+function Rider({ board, shown, state }: { board: Extract<Board, { kind: "rider" }>; shown: number; state: SceneState }) {
+  const on = state.on ?? {};
+  const gear = (k: string) => cx(a.riderGear, on[k] && a.riderGearOn);
+  return (
+    <>
+      <rect x={0} y={900} width={1000} height={100} className={a.sceneRoad} />
+      {/* Corpo */}
+      <circle cx={500} cy={200} r={62} className={a.seatBody} />
+      <rect x={472} y={250} width={56} height={40} className={a.seatBody} />
+      <path d="M440 590 L420 870 M560 590 L580 870" className={a.seatLimb} style={{ strokeWidth: 64 }} />
+      <path d="M412 330 L350 600 M588 330 L650 600" className={a.seatLimb} style={{ strokeWidth: 46 }} />
+      <rect x={402} y={284} width={196} height={320} rx={48} className={a.seatBody} />
+      {/* Giacca con le protezioni su spalle e gomiti */}
+      <g className={gear("jacket")}>
+        <path d="M412 330 L350 600 M588 330 L650 600" className={a.riderJacketArm} />
+        <rect x={398} y={280} width={204} height={330} rx={50} className={a.riderJacket} />
+        <circle cx={410} cy={318} r={26} className={a.riderPad} />
+        <circle cx={590} cy={318} r={26} className={a.riderPad} />
+        <circle cx={381} cy={465} r={22} className={a.riderPad} />
+        <circle cx={619} cy={465} r={22} className={a.riderPad} />
+        <path d="M500 290 V600" className={a.riderSeam} />
+      </g>
+      {/* Guanti */}
+      <g className={gear("gloves")}>
+        <rect x={318} y={590} width={64} height={78} rx={24} className={a.riderDark} />
+        <rect x={618} y={590} width={64} height={78} rx={24} className={a.riderDark} />
+      </g>
+      {/* Stivali */}
+      <g className={gear("boots")}>
+        <path d="M386 770 H452 V880 Q452 900 432 900 H370 Q350 900 352 880 L360 860 Q372 846 386 846 Z" className={a.riderDark} />
+        <path d="M548 770 H614 V846 Q628 846 640 860 L648 880 Q650 900 630 900 H568 Q548 900 548 880 Z" className={a.riderDark} />
+      </g>
+      {/* Casco integrale con la visiera */}
+      <g className={gear("helmet")}>
+        <path d="M500 106 C580 106 616 160 616 222 C616 268 596 296 566 300 H434 C404 296 384 268 384 222 C384 160 420 106 500 106 Z" className={a.riderHelmet} />
+        <path d="M410 196 Q500 172 590 196 L584 246 Q500 232 416 246 Z" className={a.riderVisor} />
+      </g>
+      <Labels labels={board.labels} shown={shown} />
     </>
   );
 }
@@ -846,6 +967,8 @@ export function SceneView({
           {board.kind === "road" ? <Road board={board} shown={shown} /> : null}
           {board.kind === "plan" ? <Plan board={board} shown={shown} /> : null}
           {board.kind === "rear" ? <Rear board={board} shown={shown} state={state} /> : null}
+          {board.kind === "seat" ? <Seat board={board} shown={shown} state={state} /> : null}
+          {board.kind === "rider" ? <Rider board={board} shown={shown} state={state} /> : null}
 
           {scene.cars.map((c) =>
             c.rails ? (
