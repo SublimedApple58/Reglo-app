@@ -114,6 +114,10 @@ Media pesata:
 - «Ripassa il tema»: `answer` e il risultato (`wrongAnswers[].theoryTopic`, `topic`) portano il tema della domanda, se l'autoscuola lo vede.
 - Piano e modello dati: `plans/quiz/004-teoria-lezioni.md`. Doc completa in fase 12.
 
+**Fonti di un tema** (`collectSourceIds` in `lib/autoscuole/quiz-theory-resolve.ts`): per la versione di Reglo si leggono le fonti dei blocchi `rule`, le figure dei `sign` e tutto `sourceRefs` (programma d'esame e, dal piano 008, le affermazioni `claims` con kind `claim`). Per la **copia di un'autoscuola** si leggono solo i blocchi `rule` e i `sign` della copia (fatto verificato il 7/12/2026, REG-978): una copia nata da una lezione senza `rule` non mostra fonti. Il piano 008 (fase 3) fa leggere alle copie le fonti della versione base.
+
+**Gate v2 e lezione di studio «a passi» (piano 008, `plans/quiz/008-aula-lezioni-in-aula.md`)**: `lib/autoscuole/quiz-theory-gate.ts` passa al 90% delle domande del tema (il resto lo copre il quiz del tema e finisce nel rapporto). Le bozze `format: "studio-v2"` sono discorsive: testo d'apertura, sezioni con titolo, ultima sezione «Ricorda» con 2–4 punti, niente `rule`/`quizTrap`; le fonti stanno in `claims` (affermazione + citazione letterale), controllate come le `rule` e salvate in `sourceRefs`. Materiale per scrivere un tema: `scripts/quiz-theory/pack.ts`. La lezione in aula (solo slide) è un contenuto a parte: vedi [reglo-aula.md](reglo-aula.md) e `lib/aula/lesson-content.ts`.
+
 ## Images
 
 413 GIF ministeriali su Cloudflare R2 con key `quiz/images/{NNN}.gif`. URL pubblica via `R2_PUBLIC_BASE_URL`.
