@@ -24,6 +24,11 @@ import { staffDisplayNames } from "@/lib/autoscuole/staff-display-name";
 import { sendDynamicEmail } from "@/email";
 import { formatError } from "@/lib/utils";
 import { clampEvaluationScore } from "@/lib/autoscuole/evaluation-sheet";
+import {
+  groupSeatEvaluations,
+  seatOutcomeFields,
+  type SeatEvaluation,
+} from "@/lib/autoscuole/group-lesson-seat-extras";
 import { requireServiceAccess } from "@/lib/service-access";
 import { notifyAutoscuolaCaseStatusChange } from "@/lib/autoscuole/communications";
 import { BOOKING_SOURCE, staffBookingSource } from "@/lib/autoscuole/booking-source";
@@ -12512,6 +12517,8 @@ export async function getGroupLesson(groupLessonId: string) {
             studentId: true,
             status: true,
             notes: true,
+            outcomeByUserId: true,
+            outcomeAt: true,
             student: { select: { name: true } },
             vehicle: { select: { id: true, name: true, licenseCategory: true } },
           },
@@ -12563,6 +12570,28 @@ export async function getGroupLesson(groupLessonId: string) {
           l.coInstructors.some((row) => row.instructor.id === ownInstructorId));
     }
 
+    // Pagellino e «chi ha segnato la presenza» di ogni posto, solo allo staff
+    // come nella lista guide (REG-830): una query sulle valutazioni di tutti i
+    // posti, raggruppata in memoria, e una risoluzione dei nomi per tutti.
+    const seatIds = l.appointments.map((a) => a.id);
+    const [seatEvaluations, outcomeNames] =
+      isStaff && seatIds.length
+        ? await Promise.all([
+            prisma.autoscuolaAppointmentEvaluation
+              .findMany({
+                where: { appointmentId: { in: seatIds } },
+                select: {
+                  appointmentId: true,
+                  score: true,
+                  notApplicable: true,
+                  item: { select: { scaleMax: true } },
+                },
+              })
+              .then(groupSeatEvaluations),
+            staffDisplayNames(membership.companyId, l.appointments.map((a) => a.outcomeByUserId)),
+          ])
+        : [new Map<string, SeatEvaluation>(), new Map<string, string>()];
+
     return {
       success: true as const,
       data: {
@@ -12608,6 +12637,9 @@ export async function getGroupLesson(groupLessonId: string) {
               licenseCategory: null,
               studentLicenseCategory: null,
               studentTransmission: null,
+              evaluation: null,
+              outcomeBy: null,
+              outcomeAt: null,
             };
           }
           return {
@@ -12631,6 +12663,12 @@ export async function getGroupLesson(groupLessonId: string) {
             // REG-636 — the student's own license (staff, moto groups only).
             studentLicenseCategory: studentLicenses.get(a.studentId!)?.licenseCategory ?? null,
             studentTransmission: studentLicenses.get(a.studentId!)?.transmission ?? null,
+            // Riepilogo del pagellino del posto (null se non compilato) e chi
+            // ha segnato la presenza: solo allo staff.
+            evaluation: seatEvaluations.get(a.id) ?? null,
+            ...(isStaff
+              ? seatOutcomeFields(a, outcomeNames)
+              : { outcomeBy: null, outcomeAt: null }),
           };
         }),
       },
