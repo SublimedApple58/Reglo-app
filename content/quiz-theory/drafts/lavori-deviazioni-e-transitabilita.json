@@ -1,0 +1,169 @@
+{
+  "topicSlug": "lavori-deviazioni-e-transitabilita",
+  "chapterNumber": 8,
+  "title": "Lavori, deviazioni temporanee e transitabilità in montagna",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 30, 31, 78, 122, 135 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 08013, 08063, 08028, 08029 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "lav-giallo-temporanei",
+      "text": "I segnali di pericolo o di indicazione usati per il segnalamento temporaneo dei lavori hanno il fondo giallo.",
+      "source": "reg-art-30",
+      "ref": "art. 30 c. 2",
+      "quote": "I segnali di pericolo o di indicazione da utilizzare per il segnalamento temporaneo hanno colore di fondo giallo."
+    },
+    {
+      "id": "lav-giallo-deviazioni",
+      "text": "Nei segnali di indicazione il fondo giallo è usato per i segnali temporanei di preavviso e di direzione che riguardano deviazioni, itinerari alternativi e variazioni di percorso dovuti a cantieri o a lavori sulla strada.",
+      "source": "reg-art-78",
+      "ref": "art. 78 c. 2",
+      "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo … giallo: per segnali temporanei di pericolo, di preavviso e di direzione relativi a deviazioni, itinerari alternativi e variazioni di percorso dovuti alla presenza di cantieri stradali o, comunque, di lavori sulla strada"
+    },
+    {
+      "id": "lav-rimossi",
+      "text": "Finiti i lavori, i segnali temporanei devono essere rimossi subito.",
+      "source": "reg-art-30",
+      "ref": "art. 30 c. 5",
+      "quote": "Ultimati i lavori i segnali temporanei, sia verticali che orizzontali, devono essere immediatamente rimossi"
+    },
+    {
+      "id": "lav-cantiere-obbligo",
+      "text": "Nei cantieri si usano, dove previsti, anche segnali di obbligo come il preavviso di direzione obbligatoria.",
+      "source": "reg-art-31",
+      "ref": "art. 31 c. 3",
+      "quote": "devono essere utilizzati, ove previsti, i seguenti segnali: … segnali di obbligo: … preavviso di direzione obbligatoria (figure II.80/d, II.80/e)"
+    },
+    {
+      "id": "lav-direzione-obbligatoria",
+      "text": "Il segnale di direzione obbligatoria indica al conducente l'unica direzione consentita; le versioni di preavviso (figure II.80/d e II.80/e) si mettono prima del punto in cui l'obbligo comincia.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 2",
+      "quote": "devono essere usati per indicare al conducente l'unica direzione consentita … quelli di cui alle fig- ure II.80/d e II.80/e sono installati di norma prima del punto in cui ha inizio l'obbligo dell'unica direzione"
+    },
+    {
+      "id": "lav-transitabilita",
+      "text": "Il segnale di transitabilità presegnala lo stato temporaneo della transitabilità sulle strade di montagna e gli eventuali limiti di percorribilità; raccomanda pneumatici invernali o catene da neve, oppure impone le catene.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 18",
+      "quote": "Il segnale TRANSITABILITÀ (fig. II.330) presegnala lo stato temporaneo della transitabilità su strade di montagna, gli eventuali limiti di percorribilità, raccomanda pneumatici invernali o catene da neve, o impone queste ultime."
+    },
+    {
+      "id": "lav-transitabilita-dove",
+      "text": "Il segnale di transitabilità si mette all'inizio e lungo le strade in salita, agli incroci e all'uscita dei paesi che si attraversano.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 18",
+      "quote": "Il cartello va posto all'inizio e lungo gli itinerari in salita, in corrispondenza delle intersezioni stradali nonché all'uscita di eventuali abitati intermedi."
+    },
+    {
+      "id": "lav-aperto-chiuso",
+      "text": "Nel segnale di transitabilità, se il passo è chiuso il pannello «a» è rosso con la scritta «chiuso»; se il passo è aperto è verde con la scritta «aperto».",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 18",
+      "quote": "Se il passo o il tratto terminale della strada è chiuso, il pannello \"a\" mostra il rosso e reca l'iscrizione \"chiuso\" ripetuto nelle lingue indicate in figura. Se il passo è aperto, il pannello \"a\" mostra il verde e reca l'iscrizione \"aperto\""
+    },
+    {
+      "id": "lav-passo-aperto-catene",
+      "text": "Con il passo aperto, il pannello «c» non ha scritte e il pannello «b» può essere vuoto, mostrare il segnale di catene da neve obbligatorie oppure i simboli che raccomandano pneumatici invernali o catene.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 18",
+      "quote": "Se il passo è aperto, il pannello bianco \"c\" non porta alcuna iscrizione ed il pannello bianco \"b\", secondo lo stato della percorribilità, non reca alcuna iscrizione oppure mostra il segnale della figura II.87 con altezza di 30 cm: CATENE DA NEVE OBBLIGATORIE, ovvero i simboli II.181 e II.182: PNEUMATICI INVERNALI O CATENE RACCOMANDATI"
+    },
+    {
+      "id": "lav-passo-chiuso-fino",
+      "text": "Con il passo chiuso, il pannello «c» può riportare la località fino alla quale la strada è aperta, e il pannello «b» dice se fin lì le catene sono obbligatorie o se sono raccomandati pneumatici invernali o catene.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 18",
+      "quote": "Se il passo è chiuso, il pannello bianco \"c\" può recare il nome della località e della progressiva chilometrica sino alla quale la strada è aperta ed il pannello \"b\", secondo lo stato di percorribilità fino alla località suddetta, mostra il segnale della figura II.87: … CATENE DA NEVE OBBLIGATORIE ovvero i simboli II.181 e II.182: PNEUMATICI INVERNALI O CATENE RACCOMANDATI"
+    },
+    {
+      "id": "lav-catene-obbligatorie",
+      "text": "Il segnale catene per neve obbligatorie impone di circolare, dal punto in cui è messo, con catene da neve o con pneumatici invernali; dentro il segnale di transitabilità mantiene il suo valore di obbligo.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 8",
+      "quote": "Il segnale CATENE PER NEVE OBBLIGATORIE (fig. II.87) deve essere usato per indicare l'obbligo di circolare, a partire dal punto di impianto del segnale, con catene da neve o con pneumatici invernali. Il segnale può essere inserito in alternativa entro quello di TRANSITABILITÀ mantenendo il proprio valore prescrittivo."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Quando sulla strada ci sono lavori, i cartelli cambiano colore: il fondo diventa giallo. Giallo vuol dire temporaneo. Questi segnali restano solo per la durata del cantiere e, finiti i lavori, vanno tolti subito."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/282.gif",
+      "name": "Preavviso di deviazione temporanea per lavori (Novara; nel pannello sotto la lunghezza della deviazione, 2 km)",
+      "explanation": "Fondo giallo: è un segnale temporaneo. Ti preavvisa la deviazione da seguire a causa dei lavori sulla strada."
+    },
+    {
+      "type": "heading",
+      "text": "Deviazioni per lavori"
+    },
+    {
+      "type": "text",
+      "text": "Il preavviso di deviazione ti dice che più avanti la strada è interrotta per lavori, e ti disegna il giro da fare per superarli. La freccia continua verso la destinazione: Novara si raggiunge lo stesso, non devi tornare indietro."
+    },
+    {
+      "type": "text",
+      "text": "Il pannello in basso, con le due frecce ai lati, dice quanto è lunga la deviazione (2 km). Non è la distanza dal cantiere né dalla deviazione. Non c'entra niente con piazzole o aree di servizio."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/284.gif",
+      "name": "Preavviso di direzione obbligatoria per autotreni e autoarticolati, su fondo giallo di cantiere (freccia diritto)",
+      "explanation": "Segnale temporaneo dei lavori: prima del punto in cui scatta l'obbligo ti dice qual è l'unica direzione consentita per i veicoli disegnati."
+    },
+    {
+      "type": "text",
+      "text": "Vicino a un cantiere puoi trovare anche segnali di obbligo su fondo giallo. Questo preavvisa la direzione obbligatoria per autotreni e autoarticolati: vale solo per loro, non per tutti i veicoli. È un obbligo, non un consiglio, e non porta a un'area di sosta per mezzi pesanti. Resta finché durano i lavori."
+    },
+    {
+      "type": "heading",
+      "text": "Strade di montagna"
+    },
+    {
+      "type": "text",
+      "text": "Sulle salite verso i passi trovi il segnale di transitabilità: fondo blu, nome del passo in alto e tre pannelli che cambiano. Lo vedi all'inizio e lungo la salita, agli incroci e all'uscita dei paesi. Ti dice prima di partire se il passo si raggiunge e con che gomme."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/189.gif",
+      "name": "Transitabilità: Stelvio aperto, catene da neve obbligatorie (cerchio blu con ruota e catena)",
+      "explanation": "Il passo è raggiungibile, ma solo con catene da neve o pneumatici invernali: il segnale di catene obbligatorie è un obbligo vero."
+    },
+    {
+      "type": "text",
+      "text": "Verde con «aperto»: il passo si raggiunge. Se sotto c'è il cerchio blu con la ruota e la catena, puoi salire solo con catene da neve o pneumatici invernali: è un obbligo, non un consiglio. Non dice di montare le catene su tutte le ruote né di toglierle, e non riguarda impianti da sci."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/193.gif",
+      "name": "Transitabilità: Stelvio chiuso, aperto fino a Trafoi, pneumatici invernali o catene raccomandati (due ruote nere)",
+      "explanation": "Il passo è chiuso: la strada è aperta fino alla località indicata, qui Trafoi, e fin lì sono raccomandati pneumatici invernali o catene."
+    },
+    {
+      "type": "text",
+      "text": "Rosso con «chiuso»: il passo non si raggiunge, ma puoi arrivare fino alla località scritta in basso, qui Trafoi. Le due ruote nere raccomandano pneumatici invernali o catene: è un consiglio, non un divieto per chi non le ha. Guida con prudenza. Non parla di distributori chiusi."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Fondo giallo = lavori: segnale temporaneo, tolto a fine cantiere.",
+        "Nel preavviso di deviazione i km in basso sono la lunghezza della deviazione, non una distanza.",
+        "Cerchio blu con la catena = catene o gomme invernali obbligatorie; due ruote nere = solo raccomandate."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "topicSlug": "ospedali-e-luoghi-di-pubblico-interesse",
+  "chapterNumber": 8,
+  "title": "Ospedale, pronto soccorso e luoghi di pubblico interesse",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 78, 131, 134, 135, 136 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 08021, 08034, 08035, 08036, 08006 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "osp-localizzazione",
+      "text": "I segnali di localizzazione dei luoghi di pubblico interesse possono essere messi in corrispondenza di pronto soccorso, stazioni, posti di polizia o carabinieri, uffici informazioni, ospedali e simili.",
+      "source": "reg-art-131",
+      "ref": "art. 131 c. 9",
+      "quote": "I segnali di localizzazione dei luoghi o zone di pubblico interesse, non altrimenti individuabili, possono essere installati in corrispondenza dei posti di pronto soccorso, stazioni, posti di polizia o carabinieri, informazioni, ospedale, comune, polizia municipale, ecc.."
+    },
+    {
+      "id": "osp-freccia-ingresso",
+      "text": "I segnali di localizzazione dei luoghi di pubblico interesse si mettono all'altezza del punto segnalato e sono fatti dal simbolo e da una freccia orizzontale rivolta verso l'ingresso, su fondo bianco con cornice e freccia nera.",
+      "source": "reg-art-131",
+      "ref": "art. 131 c. 9-10",
+      "quote": "I segnali di localizzazione dei luoghi o zone di pubblico interesse … I segnali di cui al comma 9 sono posti perpendicolarmente all'asse stradale, all'altezza del punto segnalato e sono costituiti dal simbolo e da una freccia orizzontale rivolta verso l'ingresso. … Il colore del fondo è bianco, con cornice e freccia nera"
+    },
+    {
+      "id": "osp-ospedale",
+      "text": "Il segnale ospedale indica la vicinanza di ospedali, case di cura e cliniche, e invita chi è sulla strada a prendere le precauzioni dovute, in particolare a evitare i rumori.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 2",
+      "quote": "Il segnale OSPEDALE (fig. II.302) deve essere usato per indicare la vicinanza di ospedali, case di cura, cliniche, istituti di ricovero per ammalati; esso ha, fra l'altro, lo scopo di invitare gli utenti della strada ad adottare le precauzioni dovute ed in particolare ad evitare i rumori."
+    },
+    {
+      "id": "osp-pronto-soccorso",
+      "text": "Il segnale pronto soccorso indica un posto sanitario organizzato per interventi di primo soccorso.",
+      "source": "reg-art-136",
+      "ref": "art. 136 c. 2",
+      "quote": "Il segnale di PRONTO SOCCORSO (fig. II.353) indica un posto sanitario organizzato per interventi di primo soccorso."
+    },
+    {
+      "id": "osp-polizia",
+      "text": "Il segnale polizia indica la sede più vicina di un posto o ufficio di polizia e deve riportare località, via e numero di telefono; ha fondo bianco con scritte nere e si mette sulle strade extraurbane vicino agli ingressi dei centri abitati.",
+      "source": "reg-art-136",
+      "ref": "art. 136 c. 21",
+      "quote": "Il segnale POLIZIA (figg. da II.378 a II.381) indica la sede più vicina di un posto o ufficio di un organo di polizia. Sul segnale devono essere indicate la località, la via ed il numero di telefono. È installato lungo la viabilità extraurbana in prossimità degli accessi ai centri abitati. Il segnale è a fondo bianco con scritte in nero"
+    },
+    {
+      "id": "osp-marrone",
+      "text": "Nei segnali di indicazione il fondo marrone si usa per località o punti di interesse storico, artistico, culturale e turistico e per le denominazioni geografiche.",
+      "source": "reg-art-78",
+      "ref": "art. 78 c. 2",
+      "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo … marrone: per indicazioni di località o punti di interesse storico, artistico, culturale e turistico; per denominazioni geografiche, ecologiche, di ricreazione e per i camping"
+    },
+    {
+      "id": "osp-territoriali",
+      "text": "I segnali di indicazione turistica e territoriale sono a fondo marrone con cornice e scritte bianche.",
+      "source": "reg-art-134",
+      "ref": "art. 134 c. 4",
+      "quote": "I segnali di indicazione turistica e territoriale sono a fondo marrone con cornici ed iscrizioni di colore bianco."
+    },
+    {
+      "id": "osp-alberghi-preavviso",
+      "text": "La segnaletica alberghiera comprende un segnale che preavvisa un punto o un ufficio di informazioni turistico-alberghiere.",
+      "source": "reg-art-134",
+      "ref": "art. 134 c. 10",
+      "quote": "La segnaletica di indicazione alberghiera comprende: … un segnale con funzione di preavviso di un punto o di un ufficio di informazioni turistico-alberghiere"
+    },
+    {
+      "id": "osp-distanza",
+      "text": "I segnali dei servizi utili possono essere abbinati a un pannello che indica la distanza in metri tra il segnale e il servizio.",
+      "source": "reg-art-136",
+      "ref": "art. 136 c. 1",
+      "quote": "I segnali che forniscono indicazioni di servizi utili … possono essere abbinati ad un pannello integrativo modello II.1 indicante la distanza in metri tra il segnale ed il servizio indicato"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Alcuni cartelli non ti dicono dove va la strada, ma ti fanno trovare un posto che serve a tutti: l'ospedale, il pronto soccorso, la polizia, un ufficio informazioni. Sono segnali di indicazione: informano, non vietano e non obbligano."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/214.gif",
+      "name": "Ospedale: localizzazione con freccia verso l'ingresso (letto e croce rossa, freccia a sinistra)",
+      "explanation": "Lo trovi all'altezza dell'ospedale: la freccia ti indica l'ingresso. Vicino agli ospedali si evitano i rumori."
+    },
+    {
+      "type": "heading",
+      "text": "Ospedale e pronto soccorso"
+    },
+    {
+      "type": "text",
+      "text": "Il simbolo del letto con la croce rossa è l'ospedale. Su fondo bianco, con la freccia nera sotto, il cartello è messo proprio davanti all'ospedale e la freccia punta verso l'ingresso. Non indica hotel, dormitori, vagoni letto o parcheggi per i medici."
+    },
+    {
+      "type": "text",
+      "text": "Vicino a un ospedale guida con attenzione e non fare rumore: niente clacson, niente motore su di giri."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/210.gif",
+      "name": "Pronto soccorso: localizzazione con freccia verso l'ingresso (croce rossa, freccia a destra)",
+      "explanation": "Lo trovi all'altezza del pronto soccorso, il posto sanitario per i primi interventi: la freccia indica l'ingresso."
+    },
+    {
+      "type": "text",
+      "text": "La sola croce rossa su fondo bianco è il pronto soccorso, un posto attrezzato per il primo soccorso. Anche qui la freccia indica da che parte si entra. Non è il confine con la Svizzera, né una farmacia, un cimitero o un incrocio."
+    },
+    {
+      "type": "heading",
+      "text": "Polizia, fiumi e alberghi"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/274.gif",
+      "name": "Polizia stradale: sede più vicina (località, indirizzo, telefoni)",
+      "explanation": "Ti dice dove si trova il posto di polizia più vicino: località, via e numero di telefono."
+    },
+    {
+      "type": "text",
+      "text": "Il cartello bianco «Polizia stradale» con località, indirizzo e telefoni ti dice dove trovare il comando più vicino e come chiamarlo. Lo vedi fuori città, vicino agli ingressi dei paesi. Non è un posto di blocco, non chiude la strada e non riserva tratti o parcheggi alla polizia."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/216.gif",
+      "name": "Nome del fiume: Arno (onde su fondo marrone)",
+      "explanation": "Indicazione geografica a fondo marrone: ti dice il nome del fiume, qui l'Arno."
+    },
+    {
+      "type": "text",
+      "text": "Il marrone è il colore delle indicazioni turistiche e geografiche. Le onde con «fiume Arno» ti dicono il nome del fiume: lo vedi vicino al ponte che lo attraversa. È un'informazione, non un pericolo: niente allagamenti, mareggiate, sci nautico o curve."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/217.gif",
+      "name": "Preavviso di ufficio informazioni turistico-alberghiere (i e letto, a 150 m)",
+      "explanation": "Preavvisa un punto dove chiedere informazioni sugli alberghi; il pannello sotto dice a quanti metri si trova."
+    },
+    {
+      "type": "text",
+      "text": "La «i» accanto al letto preavvisa un ufficio informazioni turistico-alberghiere: lì chiedi di alberghi e motel. I 150 m sono la distanza dall'ufficio. Non dice quanti alberghi ci sono, non è un ospedale e non promette interpreti."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Fondo bianco con freccia nera: sei davanti al posto, la freccia indica l'ingresso.",
+        "Letto con croce = ospedale (silenzio); sola croce rossa = pronto soccorso.",
+        "Marrone = indicazioni turistiche e geografiche, come il nome di un fiume."
+      ]
+    }
+  ]
+}

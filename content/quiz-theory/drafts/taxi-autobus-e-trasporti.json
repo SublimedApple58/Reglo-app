@@ -1,0 +1,136 @@
+{
+  "topicSlug": "taxi-autobus-e-trasporti",
+  "chapterNumber": 8,
+  "title": "Taxi, autobus, scuolabus e auto al seguito",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 78, 135, 136 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 08010, 08056, 08057, 08058, 08038 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "tat-arancio",
+      "text": "Nei segnali di indicazione il fondo arancio si usa per i segnali SCUOLABUS e TAXI.",
+      "source": "reg-art-78",
+      "ref": "art. 78 c. 2",
+      "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo … arancio: per i segnali SCUOLABUS e TAXI"
+    },
+    {
+      "id": "tat-taxi",
+      "text": "Il segnale taxi indica dove si trova un'area di sosta riservata alle autovetture in servizio pubblico; l'area è delimitata da strisce gialle con la scritta TAXI sulla strada.",
+      "source": "reg-art-136",
+      "ref": "art. 136 c. 18",
+      "quote": "Il segnale TAXI (fig. II.375) indica l'ubicazione di un'area di sosta riservata alle autovetture in servizio pubblico. L'area è delimitata da strisce gialle, integrata da iscrizioni orizzontali \"TAXI\"."
+    },
+    {
+      "id": "tat-scuolabus",
+      "text": "Il segnale scuolabus, sul bordo del marciapiede, indica la fermata dello scuolabus; messo all'esterno di un autobus, segnala che quell'autobus trasporta bambini da e per la scuola.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 4",
+      "quote": "Il segnale SCUOLABUS (fig. II.304) posto sul bordo del marciapiede indica la fermata dello scuolabus. … Se posto all'esterno di un autobus segnala che esso è adibito al trasporto di bambini da e per la scuola."
+    },
+    {
+      "id": "tat-fermata-autobus",
+      "text": "Il segnale fermata autobus indica le fermate dei servizi di autobus di pubblico trasporto extraurbani; lo spazio blu sotto il simbolo può riportare le linee in transito, le destinazioni e gli orari, oppure si aggiunge un pannello. Si può usare anche nei centri abitati.",
+      "source": "reg-art-136",
+      "ref": "art. 136 c. 6",
+      "quote": "Il segnale FERMATA AUTOBUS (fig. II.358) indica i punti di fermata degli autoservizi di pubblico trasporto extraurbani. Lo spazio blu sottostante al quadrato bianco col simbolo nero può essere utilizzato per l'indicazione dei servizi in transito, loro destinazioni ed eventuali orari. Se tale spazio non è sufficiente, il segnale è integrato con un pannello modello II.6 avente le dimensioni della tabella II.9. Il segnale può essere usato anche lungo le strade entro il centro abitato."
+    },
+    {
+      "id": "tat-scambio",
+      "text": "Il segnale parcheggio di scambio indica un parcheggio vicino a una fermata o a un capolinea di autobus, tram o metropolitana; in basso a destra può riportare le destinazioni o i numeri delle linee disponibili.",
+      "source": "reg-art-136",
+      "ref": "art. 136 c. 15",
+      "quote": "I segnali PARCHEGGIO DI SCAMBIO con autobus, ovvero tram, ovvero metropolitana ed altri servizi di trasporto od itinerari pedonali (figg. da II.368 a II.371), indicano od avviano verso un parcheggio di scambio ubicato e predisposto vicino ad una fermata o un capolinea dei mezzi di trasporto o di itinerari pedonali. Nella zona a destra in basso del segnale possono essere inserite le indicazioni essenziali relative alle destinazioni od ai numeri distintivi delle linee di pubblico trasporto disponibili."
+    },
+    {
+      "id": "tat-auto-treno",
+      "text": "Il segnale auto su treno e auto al seguito, vicino a una stazione ferroviaria, porta gli automobilisti al servizio che trasporta l'auto al seguito del viaggiatore.",
+      "source": "reg-art-136",
+      "ref": "art. 136 c. 16",
+      "quote": "Il segnale AUTO SU TRENO E AUTO AL SEGUITO (figg. II.372 e II.373), posto nelle vicinanze di una stazione ferroviaria, avvia gli automobilisti al servizio di trasporto autovetture al seguito del viaggiatore."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Questi cartelli ti dicono dove prendere un mezzo pubblico o dove lasciarlo passare: il posteggio dei taxi, la fermata dell'autobus o dello scuolabus, il parcheggio vicino alla fermata, la stazione dove l'auto sale sul treno. Informano: non vietano niente e non riservano corsie."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/272.gif",
+      "name": "Taxi (scritta nera su fondo arancio)",
+      "explanation": "Fondo arancio: indica un'area di sosta riservata ai taxi in servizio, delimitata da strisce gialle con la scritta TAXI."
+    },
+    {
+      "type": "heading",
+      "text": "Taxi e scuolabus"
+    },
+    {
+      "type": "text",
+      "text": "Il cartello arancio TAXI indica il posteggio dei taxi in servizio: un'area di sosta riservata a loro, segnata a terra con strisce gialle e la parola TAXI. Non serve a chiamare un taxi, non è una radio o un garage, e non vieta niente ai taxi. È un normale cartello, senza luce propria."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/219.gif",
+      "name": "Scuolabus (due bambini con la cartella su fondo arancio)",
+      "explanation": "Sul bordo del marciapiede indica la fermata dello scuolabus; all'esterno di un autobus dice che trasporta bambini da e per la scuola."
+    },
+    {
+      "type": "text",
+      "text": "Anche lo scuolabus ha il fondo arancio. Sul bordo del marciapiede indica la fermata dello scuolabus; attaccato fuori da un autobus dice che porta bambini a scuola. In entrambi i casi rallenta: un bambino appena sceso può attraversare all'improvviso. Non vieta il passaggio a nessuno e non indica giardini."
+    },
+    {
+      "type": "heading",
+      "text": "Autobus e parcheggi"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/256.gif",
+      "name": "Fermata autobus extraurbano (autobus nero su quadrato bianco, fondo blu)",
+      "explanation": "Indica il punto dove ferma l'autobus di linea extraurbano; nello spazio blu sotto possono stare linee, destinazioni e orari."
+    },
+    {
+      "type": "text",
+      "text": "L'autobus nero su fondo blu indica la fermata degli autobus di linea extraurbani: lì aspetti l'autobus. Sotto possono esserci linee, destinazioni e orari. Non è una corsia o una strada per autobus, né un'area di sosta per bus e filobus, e non vieta il transito."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/265.gif",
+      "name": "Parcheggio di scambio con autobus (P, autobus, linee 8 e 45)",
+      "explanation": "Indica un parcheggio vicino a una fermata: lasci l'auto e prendi l'autobus delle linee indicate in basso a destra."
+    },
+    {
+      "type": "text",
+      "text": "La P con l'autobus è un parcheggio di scambio: lasci l'auto e prendi l'autobus, che ferma lì vicino. La crocetta nera accanto alla P vuol dire «più», parcheggio più autobus: non è un pronto soccorso. I numeri 8 e 45 sono le linee che passano. Non sono orari né minuti di attesa, e non dicono quanti autobus possono parcheggiare."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/270.gif",
+      "name": "Auto su treno, auto al seguito (auto caricata su un vagone)",
+      "explanation": "Vicino a una stazione ferroviaria ti porta al servizio che trasporta in treno l'auto del viaggiatore."
+    },
+    {
+      "type": "text",
+      "text": "L'auto sul vagone la trovi vicino a una grande stazione: ti porta all'ingresso dove si caricano le auto sul treno, che viaggiano al seguito del passeggero. Tu non resti in macchina durante il viaggio. Non indica hotel, camper o antifurti."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Fondo arancio solo per TAXI e SCUOLABUS.",
+        "Taxi = posteggio riservato con strisce gialle, non un telefono per chiamarli.",
+        "P con autobus e numeri = parcheggio di scambio, i numeri sono le linee."
+      ]
+    }
+  ]
+}

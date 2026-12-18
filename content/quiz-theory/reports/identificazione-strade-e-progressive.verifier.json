@@ -1,0 +1,312 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:12:42.579Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 22089,
+    "outputTokens": 4803,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.151
+  },
+  "answers": [
+    {
+      "id": 93909,
+      "answer": "V",
+      "evidence": "Segnale: Itinerario internazionale E 55 (fondo verde)"
+    },
+    {
+      "id": 93910,
+      "answer": "V",
+      "evidence": "Identifica la strada con il suo numero internazionale: è l'itinerario E 55."
+    },
+    {
+      "id": 93911,
+      "answer": "V",
+      "evidence": "E con un numero è un itinerario internazionale, una strada di importanza internazionale"
+    },
+    {
+      "id": 93912,
+      "answer": "V",
+      "evidence": "Segnale: Itinerario internazionale E 55 (fondo verde)"
+    },
+    {
+      "id": 93913,
+      "answer": "V",
+      "evidence": "oppure dentro un preavviso, un cartello di direzione o di conferma"
+    },
+    {
+      "id": 93914,
+      "answer": "F",
+      "evidence": "E la E 55 non indica le strade extraurbane in generale"
+    },
+    {
+      "id": 93915,
+      "answer": "F",
+      "evidence": "E 55 non è un'uscita né 55 km al confine"
+    },
+    {
+      "id": 93916,
+      "answer": "F",
+      "evidence": "E 55 non è un'uscita né 55 km al confine"
+    },
+    {
+      "id": 93917,
+      "answer": "F",
+      "evidence": "Il numero nella sigla è il nome della strada, non una distanza, una velocità o un'uscita."
+    },
+    {
+      "id": 93918,
+      "answer": "F",
+      "evidence": "Nessuna è il numero di un cavalcavia."
+    },
+    {
+      "id": 93919,
+      "answer": "F",
+      "evidence": "Il numero è il nome della strada, non una misura."
+    },
+    {
+      "id": 93920,
+      "answer": "V",
+      "evidence": "lettere per il tipo di strada, cifre per il numero"
+    },
+    {
+      "id": 93921,
+      "answer": "V",
+      "evidence": "oppure dentro un preavviso, un cartello di direzione o di conferma"
+    },
+    {
+      "id": 93922,
+      "answer": "V",
+      "evidence": "Sul blu: SS è una strada statale"
+    },
+    {
+      "id": 93923,
+      "answer": "V",
+      "evidence": "Segnale: Strada statale n. 2 (SS 2, fondo blu)"
+    },
+    {
+      "id": 93924,
+      "answer": "F",
+      "evidence": "Il numero è il nome della strada, non una misura."
+    },
+    {
+      "id": 93925,
+      "answer": "F",
+      "evidence": "SS 2 non avvisa di 2 km di strada stretta, sdrucciolevole, sterrata o senza uscita"
+    },
+    {
+      "id": 93926,
+      "answer": "F",
+      "evidence": "SS 2 non avvisa di 2 km di strada stretta, sdrucciolevole, sterrata o senza uscita"
+    },
+    {
+      "id": 93927,
+      "answer": "F",
+      "evidence": "SS 2 non avvisa di 2 km di strada stretta, sdrucciolevole, sterrata o senza uscita"
+    },
+    {
+      "id": 93928,
+      "answer": "F",
+      "evidence": "Il numero è il nome della strada, non una misura."
+    },
+    {
+      "id": 93929,
+      "answer": "F",
+      "evidence": "SS 2 non avvisa di 2 km di strada stretta, sdrucciolevole, sterrata o senza uscita"
+    },
+    {
+      "id": 93930,
+      "answer": "V",
+      "evidence": "La SC 19 la trovi all'inizio e lungo la strada comunale"
+    },
+    {
+      "id": 93931,
+      "answer": "V",
+      "evidence": "o accanto ai cartelli di direzione per completarli"
+    },
+    {
+      "id": 93932,
+      "answer": "V",
+      "evidence": "Sul bianco: SC è una strada comunale."
+    },
+    {
+      "id": 93933,
+      "answer": "V",
+      "evidence": "La SC 19 la trovi all'inizio e lungo la strada comunale"
+    },
+    {
+      "id": 93934,
+      "answer": "F",
+      "evidence": "SC 19 non parla di sosta, catene o carabinieri"
+    },
+    {
+      "id": 93935,
+      "answer": "?",
+      "evidence": "La lezione dice che SC è strada comunale, ma non parla di strade di campagna"
+    },
+    {
+      "id": 93936,
+      "answer": "F",
+      "evidence": "SC 19 non parla di sosta, catene o carabinieri"
+    },
+    {
+      "id": 93937,
+      "answer": "F",
+      "evidence": "SC 19 non parla di sosta, catene o carabinieri"
+    },
+    {
+      "id": 93938,
+      "answer": "F",
+      "evidence": "Nessuna è il numero di un cavalcavia."
+    },
+    {
+      "id": 93976,
+      "answer": "V",
+      "evidence": "dice che mancano 4 km all'uscita per Piacenza"
+    },
+    {
+      "id": 93977,
+      "answer": "V",
+      "evidence": "Lungo l'autostrada trovi cartelli con i chilometri"
+    },
+    {
+      "id": 93978,
+      "answer": "V",
+      "evidence": "Progressiva: a sinistra il chilometro dall'inizio dell'autostrada, a destra quanto manca all'uscita."
+    },
+    {
+      "id": 93979,
+      "answer": "V",
+      "evidence": "Il riquadro bianco a sinistra è la progressiva: sei al chilometro 54, contato dall'inizio dell'autostrada."
+    },
+    {
+      "id": 93980,
+      "answer": "V",
+      "evidence": "dice che mancano 4 km all'uscita per Piacenza"
+    },
+    {
+      "id": 93981,
+      "answer": "V",
+      "evidence": "anche questi segnali di indicazione"
+    },
+    {
+      "id": 93982,
+      "answer": "F",
+      "evidence": "54 non è la distanza da Piacenza né il numero dell'autostrada"
+    },
+    {
+      "id": 93983,
+      "answer": "F",
+      "evidence": "54 non è la distanza da Piacenza né il numero dell'autostrada"
+    },
+    {
+      "id": 93984,
+      "answer": "F",
+      "evidence": "Non è una velocità consigliata né l'inizio di un centro abitato."
+    },
+    {
+      "id": 93985,
+      "answer": "F",
+      "evidence": "4 non sono i chilometri già fatti da Piacenza"
+    },
+    {
+      "id": 93986,
+      "answer": "F",
+      "evidence": "Non è una velocità consigliata né l'inizio di un centro abitato."
+    },
+    {
+      "id": 94215,
+      "answer": "V",
+      "evidence": "Identifica l'autostrada con il suo numero: è la A 25."
+    },
+    {
+      "id": 94216,
+      "answer": "V",
+      "evidence": "La A 25 la vedi anche dentro il preavviso di uno svincolo autostradale."
+    },
+    {
+      "id": 94218,
+      "answer": "V",
+      "evidence": "Segnale: Autostrada A 25 (ottagono a fondo verde)"
+    },
+    {
+      "id": 94219,
+      "answer": "F",
+      "evidence": "A 25 non è un confine, una velocità, una distanza di sicurezza o 25 km al prossimo svincolo"
+    },
+    {
+      "id": 94220,
+      "answer": "F",
+      "evidence": "Nessuna è il numero di un cavalcavia."
+    },
+    {
+      "id": 94221,
+      "answer": "F",
+      "evidence": "A 25 non è un confine, una velocità, una distanza di sicurezza o 25 km al prossimo svincolo"
+    },
+    {
+      "id": 94222,
+      "answer": "F",
+      "evidence": "Il numero nella sigla è il nome della strada, non una distanza, una velocità o un'uscita."
+    },
+    {
+      "id": 94223,
+      "answer": "F",
+      "evidence": "A 25 non è un confine, una velocità, una distanza di sicurezza o 25 km al prossimo svincolo"
+    },
+    {
+      "id": 94224,
+      "answer": "F",
+      "evidence": "A 25 non è un confine, una velocità, una distanza di sicurezza o 25 km al prossimo svincolo"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2012,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

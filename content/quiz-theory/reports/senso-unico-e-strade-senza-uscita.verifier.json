@@ -1,0 +1,262 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:06:08.924Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 21130,
+    "outputTokens": 4356,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1594
+  },
+  "answers": [
+    {
+      "id": 93957,
+      "answer": "V",
+      "evidence": "Segnale: Senso unico frontale (quadrato blu, freccia bianca verso l'alto). Da qui la strada è a senso unico: chi guida può usarne tutta la larghezza."
+    },
+    {
+      "id": 93958,
+      "answer": "V",
+      "evidence": "Da qui la strada è a senso unico"
+    },
+    {
+      "id": 93959,
+      "answer": "V",
+      "evidence": "Nel senso unico non fai inversione di marcia"
+    },
+    {
+      "id": 93960,
+      "answer": "V",
+      "evidence": "Il quadrato con la freccia in su lo trovi all'inizio della strada a senso unico"
+    },
+    {
+      "id": 93961,
+      "answer": "F",
+      "evidence": "Non è l'obbligo di andare diritto (quello è un cerchio blu)"
+    },
+    {
+      "id": 93962,
+      "answer": "F",
+      "evidence": "non vieta le svolte"
+    },
+    {
+      "id": 93963,
+      "answer": "F",
+      "evidence": "non ti chiede di stare su una sola corsia"
+    },
+    {
+      "id": 93964,
+      "answer": "F",
+      "evidence": "Non indica nemmeno un restringimento della strada."
+    },
+    {
+      "id": 93965,
+      "answer": "F",
+      "evidence": "o di viaggiare in file parallele"
+    },
+    {
+      "id": 93966,
+      "answer": "V",
+      "evidence": "quindi la strada su cui è posto è a senso unico, nel verso della freccia"
+    },
+    {
+      "id": 93967,
+      "answer": "V",
+      "evidence": "Con la freccia a sinistra (A), se svolti a sinistra entri in un senso unico"
+    },
+    {
+      "id": 93968,
+      "answer": "V",
+      "evidence": "entri in un senso unico e non incontri nessuno contromano"
+    },
+    {
+      "id": 93969,
+      "answer": "V",
+      "evidence": "lì non fai inversione"
+    },
+    {
+      "id": 93970,
+      "answer": "F",
+      "evidence": "Non parla di sorpasso a destra"
+    },
+    {
+      "id": 93971,
+      "answer": "F",
+      "evidence": "Non ti obbliga a svoltare"
+    },
+    {
+      "id": 93972,
+      "answer": "F",
+      "evidence": "non ti vieta di andare diritto"
+    },
+    {
+      "id": 93973,
+      "answer": "F",
+      "evidence": "Non parla di sorpasso a destra, di file parallele"
+    },
+    {
+      "id": 93974,
+      "answer": "F",
+      "evidence": "Non parla di sorpasso a destra, di file parallele, di sosta o di parcheggi."
+    },
+    {
+      "id": 93975,
+      "answer": "F",
+      "evidence": "Non parla di sorpasso a destra, di file parallele, di sosta o di parcheggi."
+    },
+    {
+      "id": 94279,
+      "answer": "V",
+      "evidence": "La T con la barra rossa sta all'inizio di una strada chiusa in fondo per i veicoli"
+    },
+    {
+      "id": 94280,
+      "answer": "V",
+      "evidence": "chiusa in fondo per i veicoli, moto comprese"
+    },
+    {
+      "id": 94281,
+      "answer": "V",
+      "evidence": "avvisa che quella strada è senza uscita per i veicoli"
+    },
+    {
+      "id": 94282,
+      "answer": "F",
+      "evidence": "Non vieta la sosta né l'inversione di marcia"
+    },
+    {
+      "id": 94283,
+      "answer": "F",
+      "evidence": "non annuncia un incrocio a T, lavori o una tabaccheria"
+    },
+    {
+      "id": 94284,
+      "answer": "F",
+      "evidence": "non annuncia un incrocio a T, lavori o una tabaccheria"
+    },
+    {
+      "id": 94285,
+      "answer": "F",
+      "evidence": "non annuncia un incrocio a T, lavori o una tabaccheria"
+    },
+    {
+      "id": 94286,
+      "answer": "F",
+      "evidence": "Non vieta la sosta né l'inversione di marcia"
+    },
+    {
+      "id": 94287,
+      "answer": "F",
+      "evidence": "I pedoni invece possono andare avanti."
+    },
+    {
+      "id": 94288,
+      "answer": "V",
+      "evidence": "Avvisa che all'incrocio la strada di destra è senza uscita per i veicoli"
+    },
+    {
+      "id": 94289,
+      "answer": "V",
+      "evidence": "puoi anche svoltare a destra: il segnale non lo vieta"
+    },
+    {
+      "id": 94290,
+      "answer": "V",
+      "evidence": "Puoi andare diritto"
+    },
+    {
+      "id": 94291,
+      "answer": "V",
+      "evidence": "quindi è senza uscita per i veicoli, moto comprese"
+    },
+    {
+      "id": 94292,
+      "answer": "V",
+      "evidence": "Questi cartelli, come quelli delle strade senza uscita, sono segnali di indicazione"
+    },
+    {
+      "id": 94293,
+      "answer": "F",
+      "evidence": "Barra rossa = la strada è chiusa per i veicoli, non per i pedoni; il segnale non vieta niente."
+    },
+    {
+      "id": 94294,
+      "answer": "F",
+      "evidence": "puoi anche svoltare a destra: il segnale non lo vieta"
+    },
+    {
+      "id": 94295,
+      "answer": "F",
+      "evidence": "Non indica una piazzola o un parcheggio."
+    },
+    {
+      "id": 94296,
+      "answer": "F",
+      "evidence": "Non indica una piazzola o un parcheggio."
+    },
+    {
+      "id": 94297,
+      "answer": "F",
+      "evidence": "la strada è chiusa per i veicoli, non per i pedoni"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2012,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

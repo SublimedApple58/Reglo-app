@@ -1,0 +1,131 @@
+{
+  "topicSlug": "strade-riservate-e-limiti-generali",
+  "chapterNumber": 8,
+  "title": "Strade extraurbane principali, strade per veicoli a motore e limiti generali",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento art. 135; CdS artt. 2, 142, 175 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 08030, 08031, 08043 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sr-inizio-fine",
+      "text": "Il segnale autostrada indica l'inizio di un'autostrada e la fine ha lo stesso segnale con una barra diagonale rossa; i segnali di inizio e fine strada extraurbana principale sono uguali, ma a fondo blu.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 21-23",
+      "quote": "Il segnale AUTOSTRADA (fig. II.345) indica l'inizio di un'autostrada … Il segnale FINE AUTOSTRADA (fig. II.346) è identico al segnale AUTOSTRADA, ma con una barra diagonale rossa. … I segnali INIZIO STRADA EXTRAURBANA PRINCIPALE e FINE STRADA EXTRAURBANA PRINCIPALE sono uguali a quelli di cui ai commi 21 e 22 ma con colore di fondo blu"
+    },
+    {
+      "id": "sr-extraurbana-principale",
+      "text": "La strada extraurbana principale ha carreggiate indipendenti o separate da spartitraffico invalicabile, ognuna con almeno due corsie, non ha incroci a raso, ha segnali di inizio e fine ed è riservata a certe categorie di veicoli a motore.",
+      "source": "cds-art-2",
+      "ref": "art. 2 c. 3 lett. B",
+      "quote": "B - STRADA EXTRAURBANA PRINCIPALE: strada a carreggiate indipendenti o separate da spartitraffico invalicabile, ciascuna con almeno due corsie di marcia e banchina pavimentata a destra, priva di intersezioni a raso, con accessi alle proprietà laterali coordinati, contraddistinta dagli appositi segnali di inizio e fine, riservata alla circolazione di talune categorie di veicoli a motore"
+    },
+    {
+      "id": "sr-vietati",
+      "text": "Sulle autostrade e sulle strade extraurbane principali è vietata la circolazione di biciclette e ciclomotori.",
+      "source": "cds-art-175",
+      "ref": "art. 175 c. 1-2",
+      "quote": "si applicano ai veicoli ammessi a circolare sulle autostrade, sulle strade extraurbane principali … È vietata la circolazione dei seguenti veicoli sulle autostrade e sulle strade di cui al comma 1: … a) velocipedi, ciclomotori"
+    },
+    {
+      "id": "sr-veicoli-motore",
+      "text": "Il segnale strada riservata ai veicoli a motore indica l'inizio di una strada, diversa dall'autostrada, riservata ai veicoli a motore; sta a tutti gli ingressi, sostituisce i divieti per i veicoli senza motore e su quella strada valgono le stesse norme dell'autostrada.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 9",
+      "quote": "Il segnale STRADA RISERVATA AI VEICOLI A MOTORE (fig. II.314) indica l'inizio di una strada, diversa dall'autostrada, riservata alla circolazione dei veicoli a motore. Il segnale deve essere posto a tutti gli ingressi di tale strada e sostituisce i segnali di divieto riferiti ai veicoli senza motore. È da utilizzare sulle strade nelle quali si devono osservare le stesse norme che regolano la circolazione sulle autostrade."
+    },
+    {
+      "id": "sr-veicoli-motore-fine",
+      "text": "A ogni uscita della strada riservata ai veicoli a motore c'è il segnale di fine strada riservata ai veicoli a motore.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 9",
+      "quote": "Ad ogni uscita deve essere installato il segnale FINE STRADA RISERVATA AI VEICOLI A MOTORE (fig. II.315)."
+    },
+    {
+      "id": "sr-limiti-generali",
+      "text": "Il segnale limiti di velocità generali si usa soprattutto vicino alle frontiere per indicare i limiti generali in vigore in Italia; dall'alto mostra il limite massimo nei centri abitati, fuori dei centri abitati, sulle strade extraurbane principali e sulle autostrade.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 27",
+      "quote": "Il segnale LIMITI DI VELOCITÀ GENERALI (fig. II.352) deve essere usato particolarmente in prossimità delle frontiere nazionali per indicare i limiti di velocità generali in vigore in Italia. … Il segnale indica i limiti di velocità generali in vigore nel seguente ordine dall'alto verso il basso: … a) nel primo riquadro il limite massimo di velocità nei centri abitati; … b) nel secondo, il limite massimo di velocità fuori dei centri abitati; … c) nel terzo, il limite massimo di velocità sulle strade extraurbane principali; … d) nel quarto, il limite massimo di velocità sulle autostrade."
+    },
+    {
+      "id": "sr-142",
+      "text": "La velocità massima è 130 km/h in autostrada, 110 km/h sulle strade extraurbane principali, 90 km/h sulle extraurbane secondarie e locali, 50 km/h nei centri abitati.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali, i 90 km/h per le strade extraurbane secondarie e per le strade extraurbane locali, ed i 50 km/h per le strade nei centri abitati"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Alcune strade sono fatte per viaggiare veloci e non sono aperte a tutti. Le riconosci dal cartello all'ingresso: il disegno di una strada a due carreggiate che passa sotto un cavalcavia annuncia una strada extraurbana principale se il fondo è blu, un'autostrada se il fondo è verde."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/194.gif",
+      "name": "Inizio strada extraurbana principale (fondo blu)",
+      "explanation": "Ti dice che entri in una strada extraurbana principale: carreggiate separate, niente incroci a raso, riservata a certi veicoli a motore."
+    },
+    {
+      "type": "heading",
+      "text": "Extraurbana principale"
+    },
+    {
+      "type": "text",
+      "text": "Ha carreggiate separate da uno spartitraffico invalicabile, almeno due corsie per senso di marcia e nessun incrocio a raso. È riservata a certi veicoli a motore: biciclette e ciclomotori, per esempio, non possono entrare. Il limite massimo è 110 km/h. Dove finisce trovi lo stesso segnale barrato da una striscia rossa."
+    },
+    {
+      "type": "text",
+      "text": "Il disegno ricorda un ponte, ma il cartello non annuncia un cavalcavia per fare inversione, un sottopassaggio, una salita o un lungo rettilineo. Non dice che la strada è interrotta e non obbliga a viaggiare in file parallele."
+    },
+    {
+      "type": "heading",
+      "text": "Solo veicoli a motore"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/228.gif",
+      "name": "Strada riservata ai veicoli a motore (automobile bianca su fondo blu)",
+      "explanation": "Segna l'inizio di una strada, diversa dall'autostrada, riservata ai veicoli a motore: chi non ha il motore non entra."
+    },
+    {
+      "type": "text",
+      "text": "Lo trovi a tutti gli ingressi di una strada, diversa dall'autostrada, riservata ai veicoli a motore: auto, autobus e autocarri entrano, biciclette e altri veicoli senza motore no. Non è una strada per soli taxi né un parcheggio per auto. Lì valgono le regole dell'autostrada. All'uscita c'è la fine: lo stesso segnale barrato di rosso."
+    },
+    {
+      "type": "heading",
+      "text": "I limiti generali in Italia"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/197.gif",
+      "name": "Limiti di velocità generali in Italia: 50 centri abitati, 90 fuori, 110 extraurbane principali, 130 autostrade",
+      "explanation": "Vicino alla frontiera ricorda i limiti massimi di velocità generali in vigore in Italia, dall'alto verso il basso."
+    },
+    {
+      "type": "text",
+      "text": "Lo trovi vicino alle frontiere, rivolto a chi entra in Italia dall'estero. Riassume i limiti massimi generali, dall'alto: 50 km/h nei centri abitati, 90 fuori dai centri abitati (extraurbane secondarie e locali), 110 sulle extraurbane principali, 130 in autostrada. Sono limiti massimi, non minimi; non parla di pedaggi e non sta all'ingresso di ogni città."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Strada a due carreggiate sotto il cavalcavia: blu = extraurbana principale, verde = autostrada; barrato di rosso = fine.",
+        "Automobile bianca su blu: solo veicoli a motore, anche autobus e autocarri; niente biciclette.",
+        "Limiti generali: 50 in città, 90 fuori, 110 sulle extraurbane principali, 130 in autostrada."
+      ]
+    }
+  ]
+}

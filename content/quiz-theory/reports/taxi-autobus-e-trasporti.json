@@ -1,0 +1,103 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "taxi-autobus-e-trasporti",
+  "checkedAt": "2026-12-18T22:11:03.642Z",
+  "blocksHash": "f91fb2317e3f79100d179c731be666ed32845e7908cf162f85b4179e67b20d46",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 41,
+    "total": 41,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 7,
+    "total": 7,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-78",
+        "ref": "art. 78 c. 2",
+        "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo … arancio: per i segnali SCUOLABUS e TAXI",
+        "textHash": "ec5790b0f15f4b81577ebfabc23a10644b65d49c84c63f79ecbc58fe955d8212",
+        "found": true,
+        "claim": "tat-arancio"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-136",
+        "ref": "art. 136 c. 18",
+        "quote": "Il segnale TAXI (fig. II.375) indica l'ubicazione di un'area di sosta riservata alle autovetture in servizio pubblico. L'area è delimitata da strisce gialle, integrata da iscrizioni orizzontali \"TAXI\".",
+        "textHash": "485e62c476c04dfa01a41a402264731d11f7506211ce4067fe165eed75948612",
+        "found": true,
+        "claim": "tat-taxi"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 4",
+        "quote": "Il segnale SCUOLABUS (fig. II.304) posto sul bordo del marciapiede indica la fermata dello scuolabus. … Se posto all'esterno di un autobus segnala che esso è adibito al trasporto di bambini da e per la scuola.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "tat-scuolabus"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-136",
+        "ref": "art. 136 c. 6",
+        "quote": "Il segnale FERMATA AUTOBUS (fig. II.358) indica i punti di fermata degli autoservizi di pubblico trasporto extraurbani. Lo spazio blu sottostante al quadrato bianco col simbolo nero può essere utilizzato per l'indicazione dei servizi in transito, loro destinazioni ed eventuali orari. Se tale spazio non è sufficiente, il segnale è integrato con un pannello modello II.6 avente le dimensioni della tabella II.9. Il segnale può essere usato anche lungo le strade entro il centro abitato.",
+        "textHash": "485e62c476c04dfa01a41a402264731d11f7506211ce4067fe165eed75948612",
+        "found": true,
+        "claim": "tat-fermata-autobus"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-136",
+        "ref": "art. 136 c. 15",
+        "quote": "I segnali PARCHEGGIO DI SCAMBIO con autobus, ovvero tram, ovvero metropolitana ed altri servizi di trasporto od itinerari pedonali (figg. da II.368 a II.371), indicano od avviano verso un parcheggio di scambio ubicato e predisposto vicino ad una fermata o un capolinea dei mezzi di trasporto o di itinerari pedonali. Nella zona a destra in basso del segnale possono essere inserite le indicazioni essenziali relative alle destinazioni od ai numeri distintivi delle linee di pubblico trasporto disponibili.",
+        "textHash": "485e62c476c04dfa01a41a402264731d11f7506211ce4067fe165eed75948612",
+        "found": true,
+        "claim": "tat-scambio"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-136",
+        "ref": "art. 136 c. 16",
+        "quote": "Il segnale AUTO SU TRENO E AUTO AL SEGUITO (figg. II.372 e II.373), posto nelle vicinanze di una stazione ferroviaria, avvia gli automobilisti al servizio di trasporto autovetture al seguito del viaggiatore.",
+        "textHash": "485e62c476c04dfa01a41a402264731d11f7506211ce4067fe165eed75948612",
+        "found": true,
+        "claim": "tat-auto-treno"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 11,
+    "total": 11,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 25370,
+    "outputTokens": 4244,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1392
+  }
+}

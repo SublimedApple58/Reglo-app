@@ -1,0 +1,126 @@
+{
+  "topicSlug": "carburante-officina-telefono-e-sos",
+  "chapterNumber": 8,
+  "title": "Carburante, officina, telefono e SOS",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 78, 135, 136 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 08012, 08060, 08011, 08039 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "cos-vicino",
+      "text": "I segnali dei servizi utili si mettono vicino al servizio segnalato, salvo che abbiano una freccia con la direzione da seguire; possono avere sotto un pannello con la distanza in metri dal servizio.",
+      "source": "reg-art-136",
+      "ref": "art. 136 c. 1",
+      "quote": "I segnali che forniscono indicazioni di servizi utili devono essere collocati in prossimità del servizio segnalato, salvo che il cartello sia integrato da una freccia indicante la direzione da seguire; possono essere abbinati ad un pannello integrativo modello II.1 indicante la distanza in metri tra il segnale ed il servizio indicato."
+    },
+    {
+      "id": "cos-rifornimento",
+      "text": "Il segnale rifornimento indica un impianto di distribuzione di carburante lungo le strade extraurbane.",
+      "source": "reg-art-136",
+      "ref": "art. 136 c. 5",
+      "quote": "Il segnale RIFORNIMENTO (figg. II.356 e II.357) indica un impianto di distribuzione di carburante lungo la viabilità extraurbana."
+    },
+    {
+      "id": "cos-officina",
+      "text": "Il segnale assistenza meccanica indica un'officina meccanica o simile lungo le strade extraurbane.",
+      "source": "reg-art-136",
+      "ref": "art. 136 c. 3",
+      "quote": "Il segnale ASSISTENZA MECCANICA (fig. II.354) indica una officina meccanica o similari lungo la viabilità extraurbana."
+    },
+    {
+      "id": "cos-telefono",
+      "text": "Il segnale telefono indica un punto o posto telefonico pubblico lungo le strade extraurbane.",
+      "source": "reg-art-136",
+      "ref": "art. 136 c. 4",
+      "quote": "Il segnale TELEFONO (fig. II.355) indica un punto o posto telefonico pubblico lungo la viabilità extraurbana."
+    },
+    {
+      "id": "cos-sos",
+      "text": "Il segnale SOS localizza un dispositivo di chiamata di soccorso o di assistenza.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 5",
+      "quote": "Il segnale SOS (fig. II.305) localizza un dispositivo di chiamata di soccorso o di assistenza."
+    },
+    {
+      "id": "cos-rosso",
+      "text": "Nei segnali di indicazione il fondo rosso si usa per i segnali SOS e INCIDENTE.",
+      "source": "reg-art-78",
+      "ref": "art. 78 c. 2",
+      "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo … rosso: per i segnali SOS e INCIDENTE"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Fuori città, quando ti serve benzina, un meccanico o un telefono, ci sono cartelli blu con un quadrato bianco e un disegno dentro. Ognuno ti dice che quel servizio è lì vicino, oppure ti indica con una freccia la strada per arrivarci. Sono informazioni, non divieti."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/254.gif",
+      "name": "Rifornimento carburante (pompa di benzina verde)",
+      "explanation": "Ti dice che a breve distanza c'è un distributore di carburante."
+    },
+    {
+      "type": "heading",
+      "text": "Benzina, meccanico, telefono"
+    },
+    {
+      "type": "text",
+      "text": "La pompa di benzina indica un distributore di carburante a breve distanza. Vale per qualsiasi carburante: non è riservato al GPL. Non indica una raffineria, un'area di sosta o un'officina, e non vieta il passaggio a chi trasporta carburante."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/252.gif",
+      "name": "Assistenza meccanica (chiave inglese)",
+      "explanation": "Ti dice che nelle vicinanze c'è un'officina meccanica dove far riparare il veicolo."
+    },
+    {
+      "type": "text",
+      "text": "La chiave inglese indica un'officina dove riparano i veicoli, poco più avanti. Non è un distributore né un'area di sosta. Non parla di operai che escono da una fabbrica né di cantonieri sulla strada: per quelli ci sono i triangoli di pericolo."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/253.gif",
+      "name": "Telefono pubblico (cornetta)",
+      "explanation": "Ti dice che lungo la strada extraurbana, a breve distanza, c'è un telefono pubblico."
+    },
+    {
+      "type": "text",
+      "text": "La cornetta indica un telefono pubblico vicino, lungo una strada extraurbana. Non parla di cellulari: non è un negozio di telefonia, non indica dove ricaricare o dove c'è campo, non vieta il cellulare e non chiede il vivavoce. Non è nemmeno un pronto soccorso da chiamare."
+    },
+    {
+      "type": "heading",
+      "text": "Il segnale SOS"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/220.gif",
+      "name": "SOS (scritta bianca su fondo rosso)",
+      "explanation": "Fondo rosso: segnala il punto dove c'è un dispositivo per chiamare soccorso o assistenza."
+    },
+    {
+      "type": "text",
+      "text": "Il cartello rosso con la scritta SOS lo trovi proprio sulla colonnina da cui chiami il soccorso stradale o l'assistenza, se resti in panne o vedi un incidente. Non è un telefono pubblico qualsiasi, non indica ospedali, aree per ambulanze o scuole."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Pompa = carburante, chiave inglese = officina, cornetta = telefono pubblico.",
+        "La cornetta è un telefono pubblico, non c'entra con i cellulari.",
+        "SOS su fondo rosso = colonnina per chiamare il soccorso stradale."
+      ]
+    }
+  ]
+}

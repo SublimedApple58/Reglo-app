@@ -1,0 +1,103 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "carburante-officina-telefono-e-sos",
+  "checkedAt": "2026-12-18T22:12:03.379Z",
+  "blocksHash": "a968b6aadf0dea7f68f251b6015759dab87a5c51b8fb0eac351ba21cce6a2f72",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 36,
+    "total": 36,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 7,
+    "total": 7,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-136",
+        "ref": "art. 136 c. 1",
+        "quote": "I segnali che forniscono indicazioni di servizi utili devono essere collocati in prossimità del servizio segnalato, salvo che il cartello sia integrato da una freccia indicante la direzione da seguire; possono essere abbinati ad un pannello integrativo modello II.1 indicante la distanza in metri tra il segnale ed il servizio indicato.",
+        "textHash": "485e62c476c04dfa01a41a402264731d11f7506211ce4067fe165eed75948612",
+        "found": true,
+        "claim": "cos-vicino"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-136",
+        "ref": "art. 136 c. 5",
+        "quote": "Il segnale RIFORNIMENTO (figg. II.356 e II.357) indica un impianto di distribuzione di carburante lungo la viabilità extraurbana.",
+        "textHash": "485e62c476c04dfa01a41a402264731d11f7506211ce4067fe165eed75948612",
+        "found": true,
+        "claim": "cos-rifornimento"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-136",
+        "ref": "art. 136 c. 3",
+        "quote": "Il segnale ASSISTENZA MECCANICA (fig. II.354) indica una officina meccanica o similari lungo la viabilità extraurbana.",
+        "textHash": "485e62c476c04dfa01a41a402264731d11f7506211ce4067fe165eed75948612",
+        "found": true,
+        "claim": "cos-officina"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-136",
+        "ref": "art. 136 c. 4",
+        "quote": "Il segnale TELEFONO (fig. II.355) indica un punto o posto telefonico pubblico lungo la viabilità extraurbana.",
+        "textHash": "485e62c476c04dfa01a41a402264731d11f7506211ce4067fe165eed75948612",
+        "found": true,
+        "claim": "cos-telefono"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 5",
+        "quote": "Il segnale SOS (fig. II.305) localizza un dispositivo di chiamata di soccorso o di assistenza.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "cos-sos"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-78",
+        "ref": "art. 78 c. 2",
+        "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo … rosso: per i segnali SOS e INCIDENTE",
+        "textHash": "ec5790b0f15f4b81577ebfabc23a10644b65d49c84c63f79ecbc58fe955d8212",
+        "found": true,
+        "claim": "cos-rosso"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 10,
+    "total": 10,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 19492,
+    "outputTokens": 3509,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1357
+  }
+}

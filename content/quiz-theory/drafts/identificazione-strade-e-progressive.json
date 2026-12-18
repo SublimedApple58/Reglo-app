@@ -1,0 +1,126 @@
+{
+  "topicSlug": "identificazione-strade-e-progressive",
+  "chapterNumber": 8,
+  "title": "Numeri delle strade e progressive chilometriche",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 78, 129; CdS art. 39 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 08002, 08003, 08004, 08009, 08032 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "id-indicazione",
+      "text": "I segnali di identificazione strade sono segnali di indicazione: danno informazioni utili per la guida e per trovare località e itinerari.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. C",
+      "quote": "C) segnali di indicazione: hanno la funzione di fornire agli utenti della strada informazioni necessarie o utili per la guida e per la individuazione di località, itinerari, servizi ed impianti; si suddividono in: … d) segnali di identificazione strade"
+    },
+    {
+      "id": "id-simboli",
+      "text": "I simboli che identificano le strade sono fatti di lettere e cifre: a fondo verde per gli itinerari internazionali e per le autostrade, a fondo blu per le strade statali e provinciali, a fondo bianco per le strade comunali extraurbane.",
+      "source": "reg-art-129",
+      "ref": "art. 129 c. 1",
+      "quote": "I simboli di identificazione delle strade sono composti da lettere e cifre in combinazione, le cui caratteristiche sono: … a) per itinerari internazionali a fondo verde (fig. II.256); … b) per autostrade e trafori a fondo verde (fig. II.257); … c) per strade statali a fondo blu (fig. II.258); … d) per strade provinciali a fondo blu (fig. II.259); … e) per strade comunali extraurbane a fondo bianco (fig. II.260)."
+    },
+    {
+      "id": "id-dove",
+      "text": "I simboli di identificazione delle strade possono stare su segnali di preavviso, di preselezione, di direzione e di conferma, oppure essere segnali a sé stanti.",
+      "source": "reg-art-129",
+      "ref": "art. 129 c. 3",
+      "quote": "I simboli di cui al comma 1 possono essere posti su segnali di preavviso, di preselezione, di direzione, di conferma, oppure possono costituire segnali a se stanti."
+    },
+    {
+      "id": "id-progressive",
+      "text": "I segnali di progressiva distanziometrica riportano distanze in chilometri, o in ettometri e chilometri.",
+      "source": "reg-art-129",
+      "ref": "art. 129 c. 2",
+      "quote": "I segnali di progressiva distanziometrica riportano le distanze espresse in chilometri o eventualmente in ettometri e chilometri"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Ogni strada importante ha una sigla, come una targa: lettere per il tipo di strada, cifre per il numero. Il colore del fondo ti aiuta a riconoscerla. Sono segnali di indicazione: ti dicono su che strada sei o quale strada prendi, non danno distanze, limiti o divieti."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/201.gif",
+      "name": "Strada statale n. 2 (SS 2, fondo blu)",
+      "explanation": "Identifica la strada statale numero 2."
+    },
+    {
+      "type": "text",
+      "text": "La sigla la trovi da sola, lungo la strada, oppure dentro un preavviso, un cartello di direzione o di conferma, accanto alle località: lì ti dice quale strada prendere per arrivarci."
+    },
+    {
+      "type": "heading",
+      "text": "Le sigle"
+    },
+    {
+      "type": "text",
+      "text": "Sul verde: E con un numero è un itinerario internazionale, una strada di importanza internazionale; A con un numero, nell'ottagono, è un'autostrada. Sul blu: SS è una strada statale, SP una provinciale. Sul bianco: SC è una strada comunale."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/199.gif",
+      "name": "Itinerario internazionale E 55 (fondo verde)",
+      "explanation": "Identifica la strada con il suo numero internazionale: è l'itinerario E 55."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/200.gif",
+      "name": "Autostrada A 25 (ottagono a fondo verde)",
+      "explanation": "Identifica l'autostrada con il suo numero: è la A 25."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/203.gif",
+      "name": "Strada comunale n. 19 (SC 19, fondo bianco)",
+      "explanation": "Identifica la strada comunale numero 19."
+    },
+    {
+      "type": "text",
+      "text": "Il numero è il nome della strada, non una misura. E 55 non è un'uscita né 55 km al confine; A 25 non è un confine, una velocità, una distanza di sicurezza o 25 km al prossimo svincolo; SS 2 non avvisa di 2 km di strada stretta, sdrucciolevole, sterrata o senza uscita; SC 19 non parla di sosta, catene o carabinieri. Nessuna è il numero di un cavalcavia."
+    },
+    {
+      "type": "text",
+      "text": "La SC 19 la trovi all'inizio e lungo la strada comunale, o accanto ai cartelli di direzione per completarli. La A 25 la vedi anche dentro il preavviso di uno svincolo autostradale. E la E 55 non indica le strade extraurbane in generale: indica quell'itinerario internazionale."
+    },
+    {
+      "type": "heading",
+      "text": "Le progressive chilometriche"
+    },
+    {
+      "type": "text",
+      "text": "Lungo l'autostrada trovi cartelli con i chilometri, anche questi segnali di indicazione. Il riquadro bianco a sinistra è la progressiva: sei al chilometro 54, contato dall'inizio dell'autostrada. Il riquadro verde a destra, «Piacenza 4», dice che mancano 4 km all'uscita per Piacenza."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/206.gif",
+      "name": "Progressiva: a sinistra km 54 dall'inizio dell'autostrada, a destra PIACENZA 4 (km all'uscita per Piacenza)",
+      "explanation": "Lungo l'autostrada riporta distanze in chilometri: il punto in cui sei e quanto manca all'uscita."
+    },
+    {
+      "type": "text",
+      "text": "Non scambiarli: 54 non è la distanza da Piacenza né il numero dell'autostrada, e 4 non sono i chilometri già fatti da Piacenza. Non è una velocità consigliata né l'inizio di un centro abitato."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Verde: E = itinerario internazionale, A = autostrada. Blu: SS statale, SP provinciale. Bianco: SC comunale.",
+        "Il numero nella sigla è il nome della strada, non una distanza, una velocità o un'uscita.",
+        "Progressiva: a sinistra il chilometro dall'inizio dell'autostrada, a destra quanto manca all'uscita."
+      ]
+    }
+  ]
+}

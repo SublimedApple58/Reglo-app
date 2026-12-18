@@ -24,6 +24,7 @@ import { SCENES_5 } from "@/lib/aula/scene-data-5";
 import { SCENES_6 } from "@/lib/aula/scene-data-6";
 import { SCENES_7 } from "@/lib/aula/scene-data-7";
 import { SCENES_8 } from "@/lib/aula/scene-data-8";
+import { SCENES_9 } from "@/lib/aula/scene-data-9";
 import { SCENES_18, SCENES_18_REAR } from "@/lib/aula/scene-data-18";
 
 export type SceneColor = "red" | "blue" | "yellow" | "green" | "black" | "white";
@@ -93,7 +94,7 @@ export type SceneStep = {
 };
 
 /** Segnale a bordo strada (scene dei segnali): triangolo, croce o pannello distanziometrico. */
-export type RoadSignIcon = "dosso" | "deformata" | "pl-senza" | "croce" | "bars3" | "bars2" | "bars1" | "sorpasso" | "obbligo-destra" | "obbligo-sinistra" | "sua-dare" | "sua-precedenza" | "semaforo-rosso" | "semaforo-giallo" | "semaforo-verde" | "preavviso-t";
+export type RoadSignIcon = "dosso" | "deformata" | "pl-senza" | "croce" | "bars3" | "bars2" | "bars1" | "sorpasso" | "obbligo-destra" | "obbligo-sinistra" | "sua-dare" | "sua-precedenza" | "semaforo-rosso" | "semaforo-giallo" | "semaforo-verde" | "preavviso-t" | "corsia-chiusa" | "cono" | "barriera";
 export type RoadSign = {
   /** Altezza del segnale nel quadro (0 in alto, 1000 in basso). */
   y: number;
@@ -240,7 +241,7 @@ export function buildScene(spec: SceneSpec): Scene {
   };
 }
 
-const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5, ...SCENES_6, ...SCENES_7, ...SCENES_8, ...SCENES_18, ...SCENES_18_REAR];
+const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5, ...SCENES_6, ...SCENES_7, ...SCENES_8, ...SCENES_9, ...SCENES_18, ...SCENES_18_REAR];
 /** Chiave della scena: la figura del quiz, o `scena:<id>` per quelle legate a un paragrafo. */
 export const sceneKey = (s: SceneSpec) => (s.anchor ? `scena:${s.id}` : `quiz/images/${s.id}.gif`);
 const BY_KEY: Record<string, SceneSpec> = Object.fromEntries(ALL.map((s) => [sceneKey(s), s]));

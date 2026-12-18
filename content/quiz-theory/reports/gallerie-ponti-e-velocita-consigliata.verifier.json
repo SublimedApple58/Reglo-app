@@ -1,0 +1,217 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:09:11.213Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 21771,
+    "outputTokens": 3859,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1513
+  },
+  "answers": [
+    {
+      "id": 94298,
+      "answer": "V",
+      "evidence": "Indica la velocità che si consiglia di non superare quando traffico e tempo sono buoni"
+    },
+    {
+      "id": 94299,
+      "answer": "V",
+      "evidence": "Con 60 puoi andare a 50"
+    },
+    {
+      "id": 94300,
+      "answer": "V",
+      "evidence": "Può avere sotto un pannello con la lunghezza del tratto"
+    },
+    {
+      "id": 94301,
+      "answer": "V",
+      "evidence": "Alla fine trovi lo stesso segnale barrato di rosso: fine della velocità consigliata"
+    },
+    {
+      "id": 94302,
+      "answer": "V",
+      "evidence": "su una strada extraurbana, dove il limite è più alto, anche a 70"
+    },
+    {
+      "id": 94303,
+      "answer": "F",
+      "evidence": "Non riguarda pesi in tonnellate"
+    },
+    {
+      "id": 94304,
+      "answer": "F",
+      "evidence": "Non è un limite massimo (quello è il cerchio rosso) né minimo (cerchio blu)"
+    },
+    {
+      "id": 94305,
+      "answer": "F",
+      "evidence": "è un consiglio, non un limite"
+    },
+    {
+      "id": 94306,
+      "answer": "F",
+      "evidence": "Non riguarda pesi in tonnellate, distanze di sicurezza o chilometri percorsi"
+    },
+    {
+      "id": 94307,
+      "answer": "F",
+      "evidence": "Non è un limite massimo (quello è il cerchio rosso) né minimo (cerchio blu)"
+    },
+    {
+      "id": 94308,
+      "answer": "F",
+      "evidence": "Non riguarda pesi in tonnellate, distanze di sicurezza o chilometri percorsi"
+    },
+    {
+      "id": 94319,
+      "answer": "V",
+      "evidence": "Il cartello sta prima dell'imbocco e annuncia l'inizio della galleria"
+    },
+    {
+      "id": 94320,
+      "answer": "V",
+      "evidence": "annuncia l'inizio della galleria; con il fondo verde sei in autostrada"
+    },
+    {
+      "id": 94322,
+      "answer": "V",
+      "evidence": "non ti fermi e non sosti salvo diversa segnalazione"
+    },
+    {
+      "id": 94323,
+      "answer": "V",
+      "evidence": "All'uscita il vento laterale può colpirti forte: tieni ben saldo il volante"
+    },
+    {
+      "id": 94324,
+      "answer": "F",
+      "evidence": "Il cartello non indica una strada chiusa"
+    },
+    {
+      "id": 94325,
+      "answer": "F",
+      "evidence": "Il cartello non indica una strada chiusa, lavori"
+    },
+    {
+      "id": 94326,
+      "answer": "F",
+      "evidence": "Il cartello non indica una strada chiusa, lavori, una galleria al buio"
+    },
+    {
+      "id": 94327,
+      "answer": "F",
+      "evidence": "un limite di altezza come 3,5 metri"
+    },
+    {
+      "id": 94328,
+      "answer": "F",
+      "evidence": "un divieto di sorpasso o un ponte"
+    },
+    {
+      "id": 94329,
+      "answer": "F",
+      "evidence": "un divieto di sorpasso o un ponte"
+    },
+    {
+      "id": 94330,
+      "answer": "V",
+      "evidence": "Lo trovi all'inizio di un ponte, di un viadotto o di un cavalcavia"
+    },
+    {
+      "id": 94331,
+      "answer": "V",
+      "evidence": "anche con un pannello con il nome e la lunghezza in metri"
+    },
+    {
+      "id": 94332,
+      "answer": "V",
+      "evidence": "Sui viadotti esposti il vento laterale può essere forte: fai attenzione"
+    },
+    {
+      "id": 94333,
+      "answer": "V",
+      "evidence": "fai attenzione e tieni saldo lo sterzo"
+    },
+    {
+      "id": 94334,
+      "answer": "F",
+      "evidence": "non è una galleria e non vieta il sorpasso"
+    },
+    {
+      "id": 94335,
+      "answer": "F",
+      "evidence": "non è una galleria e non vieta il sorpasso"
+    },
+    {
+      "id": 94336,
+      "answer": "F",
+      "evidence": "Non vuol dire che passi sotto un ponte"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

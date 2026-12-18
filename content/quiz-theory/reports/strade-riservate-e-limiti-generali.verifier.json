@@ -1,0 +1,222 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:13:14.386Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 22225,
+    "outputTokens": 3123,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1054
+  },
+  "answers": [
+    {
+      "id": 94194,
+      "answer": "V",
+      "evidence": "Segnale: Inizio strada extraurbana principale (fondo blu)"
+    },
+    {
+      "id": 94195,
+      "answer": "V",
+      "evidence": "Dove finisce trovi lo stesso segnale barrato da una striscia rossa"
+    },
+    {
+      "id": 94196,
+      "answer": "V",
+      "evidence": "Ti dice che entri in una strada extraurbana principale"
+    },
+    {
+      "id": 94197,
+      "answer": "V",
+      "evidence": "carreggiate separate, niente incroci a raso"
+    },
+    {
+      "id": 94198,
+      "answer": "F",
+      "evidence": "il cartello non annuncia un cavalcavia per fare inversione"
+    },
+    {
+      "id": 94199,
+      "answer": "F",
+      "evidence": "il cartello non annuncia un cavalcavia per fare inversione, un sottopassaggio, una salita o un lungo rettilineo"
+    },
+    {
+      "id": 94200,
+      "answer": "F",
+      "evidence": "il cartello non annuncia un cavalcavia per fare inversione, un sottopassaggio"
+    },
+    {
+      "id": 94201,
+      "answer": "F",
+      "evidence": "Non dice che la strada è interrotta"
+    },
+    {
+      "id": 94202,
+      "answer": "F",
+      "evidence": "non obbliga a viaggiare in file parallele"
+    },
+    {
+      "id": 94203,
+      "answer": "F",
+      "evidence": "una salita o un lungo rettilineo"
+    },
+    {
+      "id": 94204,
+      "answer": "V",
+      "evidence": "Lo trovi vicino alle frontiere, rivolto a chi entra in Italia dall'estero"
+    },
+    {
+      "id": 94205,
+      "answer": "V",
+      "evidence": "Riassume i limiti massimi generali"
+    },
+    {
+      "id": 94206,
+      "answer": "V",
+      "evidence": "Riassume i limiti massimi generali, dall'alto: 50 km/h nei centri abitati"
+    },
+    {
+      "id": 94207,
+      "answer": "V",
+      "evidence": "90 fuori dai centri abitati (extraurbane secondarie e locali)"
+    },
+    {
+      "id": 94208,
+      "answer": "V",
+      "evidence": "110 sulle extraurbane principali"
+    },
+    {
+      "id": 94209,
+      "answer": "V",
+      "evidence": "130 in autostrada"
+    },
+    {
+      "id": 94210,
+      "answer": "F",
+      "evidence": "50 km/h nei centri abitati"
+    },
+    {
+      "id": 94211,
+      "answer": "F",
+      "evidence": "non parla di pedaggi"
+    },
+    {
+      "id": 94212,
+      "answer": "F",
+      "evidence": "110 sulle extraurbane principali, 130 in autostrada"
+    },
+    {
+      "id": 94213,
+      "answer": "F",
+      "evidence": "non sta all'ingresso di ogni città"
+    },
+    {
+      "id": 94214,
+      "answer": "F",
+      "evidence": "Sono limiti massimi, non minimi"
+    },
+    {
+      "id": 94309,
+      "answer": "V",
+      "evidence": "Segnale: Strada riservata ai veicoli a motore (automobile bianca su fondo blu)"
+    },
+    {
+      "id": 94310,
+      "answer": "V",
+      "evidence": "biciclette e altri veicoli senza motore no"
+    },
+    {
+      "id": 94311,
+      "answer": "V",
+      "evidence": "Segna l'inizio di una strada, diversa dall'autostrada, riservata ai veicoli a motore"
+    },
+    {
+      "id": 94312,
+      "answer": "V",
+      "evidence": "chi non ha il motore non entra"
+    },
+    {
+      "id": 94313,
+      "answer": "V",
+      "evidence": "auto, autobus e autocarri entrano"
+    },
+    {
+      "id": 94314,
+      "answer": "V",
+      "evidence": "All'uscita c'è la fine: lo stesso segnale barrato di rosso"
+    },
+    {
+      "id": 94315,
+      "answer": "F",
+      "evidence": "Non è una strada per soli taxi né un parcheggio per auto"
+    },
+    {
+      "id": 94316,
+      "answer": "F",
+      "evidence": "Non è una strada per soli taxi né un parcheggio per auto"
+    },
+    {
+      "id": 94317,
+      "answer": "F",
+      "evidence": "biciclette e altri veicoli senza motore no"
+    },
+    {
+      "id": 94318,
+      "answer": "F",
+      "evidence": "auto, autobus e autocarri entrano"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

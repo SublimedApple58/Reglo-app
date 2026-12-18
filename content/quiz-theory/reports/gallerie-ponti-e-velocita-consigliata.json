@@ -1,0 +1,130 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "gallerie-ponti-e-velocita-consigliata",
+  "checkedAt": "2026-12-18T22:09:11.217Z",
+  "blocksHash": "97f36c991b7d882f3f5de245b8de49e905fefae71c45e3f09cfb161618a52968",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 28,
+    "total": 28,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 10,
+    "total": 10,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 10",
+        "quote": "Il segnale GALLERIA (fig. II.316) indica l'inizio di una galleria naturale o artificiale; l'eventuale denominazione e la lunghezza possono essere indicati mediante pannelli integrativi rispettivamente modello II.6 e modello II.2. … Il segnale è installato prima dell'imbocco della galleria.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "gpv-galleria"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 10",
+        "quote": "Il segnale ricorda le norme di comportamento da osservare nelle gallerie, e cioè: … a) accendere le luci anabbaglianti; … b) divieto di fermata e di sosta; … c) divieto di compiere inversioni di marcia; … d) spegnere il motore in caso di arresto per motivi di traffico.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "gpv-galleria-norme"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 1 lett. b",
+        "quote": "La fermata e la sosta sono vietate: … b) nelle gallerie, nei sottovia, sotto i sovrapassaggi, sotto i fornici e i portici, salvo diversa segnalazione",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "gpv-galleria-sosta"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 11",
+        "quote": "Il segnale PONTE (fig. II.317) indica l'inizio di un ponte, viadotto, cavalcavia, sovrappasso e similari; può essere integrato da pannelli modello II.6 e modello II.2 indicanti il nome del ponte o del corso d'acqua attraversato, e la lunghezza dell'opera d'arte espressa in metri. È installato all'inizio del ponte.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "gpv-ponte"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-101",
+        "ref": "art. 101 c. 1",
+        "quote": "Il segnale FORTE VENTO LATERALE (fig. II.33) deve essere usato per presegnalare un tratto di strada dove possono verificarsi forti raffiche di vento laterale, come viadotti esposti, uscite da gallerie",
+        "textHash": "aea63a616dbfde1fef8cc57678af8268ac5d0ca0ef631f092fb8e326223543fb",
+        "found": true,
+        "claim": "gpv-vento"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 1",
+        "quote": "I segnali utili per la guida … Per le autostrade devono essere adottate dimensioni di 120 x 120 cm per il tipo quadrato, con proporzionale aumento delle altre grandezze, e colore di fondo verde, salvo le specifiche eccezioni.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "gpv-verde"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 8",
+        "quote": "Il segnale VELOCITÀ CONSIGLIATA (fig. II.312) indica la velocità che si consiglia di non superare in condizioni ottimali di traffico e di tempo meteorologico. Può essere installato su strade extraurbane ed autostrade, in corrispondenza, ad esempio di curve pericolose o di tratti soggetti a forti venti, con eventuale pannello integrativo modello II.2. Al termine del tratto segnalato deve essere installato il segnale di FINE VELOCITÀ CONSIGLIATA (figura II.313).",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "gpv-consigliata"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 8 e 10",
+        "quote": "Il segnale VELOCITÀ CONSIGLIATA (fig. II.312) … con eventuale pannello integrativo modello II.2. … Il segnale GALLERIA (fig. II.316) indica l'inizio di una galleria naturale o artificiale; l'eventuale denominazione e la lunghezza possono essere indicati mediante pannelli integrativi rispettivamente modello II.6 e modello II.2.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "gpv-pannello-lunghezza"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 1",
+        "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali, i 90 km/h per le strade extraurbane secondarie",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true,
+        "claim": "gpv-limite-90"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 12,
+    "total": 12,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 21771,
+    "outputTokens": 3859,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1513
+  }
+}
