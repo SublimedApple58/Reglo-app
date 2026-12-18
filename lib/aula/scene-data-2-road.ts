@@ -39,14 +39,14 @@ export const SCENES_2_NEW: SceneSpec[] = [
       {
         car: "N",
         stopAt: noseAt(700),
-        text: "Il segnale di pericolo sta, di norma, 150 metri prima del punto in cui inizia il pericolo: un dosso che non vedresti in tempo.",
+        text: "Il segnale sta, di norma, 150 metri prima del pericolo: qui un dosso che non vedresti in tempo.",
       },
       {
         car: "N",
         stopAt: noseAt(470),
-        text: "Se il pericolo riguarda un tratto lungo, come una strada dissestata, il pannello «Estesa» ne indica la lunghezza.",
+        text: "Per un tratto lungo, come una strada dissestata, il pannello «Estesa» dice quanto è lungo.",
       },
-      { car: "N", text: "Regoli la velocità per tutto il tratto, finché il pericolo non finisce." },
+      { car: "N", text: "Regoli la velocità per tutto il tratto." },
     ],
   },
   {
@@ -74,20 +74,20 @@ export const SCENES_2_NEW: SceneSpec[] = [
       {
         car: "N",
         stopAt: noseAt(830),
-        text: "Il triangolo con la locomotiva annuncia un passaggio a livello senza barriere. Sotto, il primo pannello: 3 barre rosse.",
+        text: "Il triangolo con la locomotiva: passaggio a livello senza barriere. Sotto, 3 barre.",
       },
       {
         car: "N",
         stopAt: noseAt(440),
-        text: "Poi i pannelli con 2 barre e con 1 barra, a 2/3 e a 1/3 della distanza dai binari: sai sempre quanto manca.",
+        text: "Poi 2 barre e 1 barra: a 2/3 e a 1/3 della distanza dai binari.",
       },
       {
         car: "N",
         stopAt: noseAt(308),
-        text: "Vicino ai binari la croce di Sant'Andrea: ci si ferma alla striscia di arresto se arriva un treno.",
+        text: "La croce di Sant'Andrea: se arriva un treno, ti fermi alla striscia.",
       },
-      { car: "T", text: "Passa il treno: si riparte solo dopo il suo passaggio." },
-      { car: "N", text: "Nessun treno in vista: si attraversa." },
+      { car: "T", text: "Riparti solo dopo il passaggio del treno." },
+      { car: "N", text: "Nessun treno in vista: attraversi." },
     ],
   },
 ];

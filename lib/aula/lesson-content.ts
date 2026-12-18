@@ -5,8 +5,8 @@ import { z } from "zod";
  * (decisione 6: niente testo per il docente). File versionati in
  * `content/aula-lezioni/chNN.json`, uguali per tutte le autoscuole.
  *
- * Il builder delle presentazioni (`live-presentation.ts`, `theory-slides.ts`)
- * per ora non li legge: finché Tiziano non lo decide si vedono nelle anteprime.
+ * Dalla fase 4 Aula li proietta (`lesson-registry.ts`, `live-presentation.ts`)
+ * per gli argomenti in `AULA_LESSON_CHAPTERS`.
  *
  * Funzioni pure: lo script `scripts/aula-lezioni/gate.ts` aggiunge i controlli
  * che leggono file (fonti, figure) e il verificatore.

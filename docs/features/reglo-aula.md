@@ -221,6 +221,19 @@ Tolto il vecchio, che le fasi 3–5 avevano sostituito:
 - le anteprime `/aula/anteprima/**` (`lib/aula/v2-preview.ts`, `PreviewTopic`, `Live.tsx`) e le prop che servivano solo a loro (`vista`, `preview`, `resume`, `quizOpen`, `initialDraft`);
 - le azioni rimaste senza uso: `listAulaLessons`, `getAulaLesson`, `createAulaLesson`, `listAulaTheoryChapters` (+ `theoryChaptersForAula`), `saveAulaPackage`, `createAulaLiveSession`, `openAulaQuestion`, `nextAulaQuestion`, `listAulaChapters`, `listAulaChapterQuestions`, `resolveAulaQuizRefs`.
 
+## Aula v2 — Lezione in aula (piano quiz/008, fase 4)
+
+Per gli argomenti in `AULA_LESSON_CHAPTERS` (`lib/aula/lesson-chapters.ts`, oggi 2, 11, 14) «Presenta» proietta la **lezione in aula** versionata nel repo (`content/aula-lezioni/chNN.json`, validata da `lib/aula/lesson-content.ts` e dal gate `scripts/aula-lezioni/gate.ts`) invece della presentazione generata dal testo di studio. Uguale per tutte le autoscuole (anche quelle con temi personalizzati: la loro copia resta nella pagina del tema e in sala quiz). Niente DB.
+
+- `lib/aula/lesson-registry.ts` (server): importa i file, li valida (un file non valido = si torna al builder di prima), codici dei temi, riferimenti delle fonti.
+- `lib/aula/live-presentation.ts`: `livePresentation(..., { format })` → `lessonPresentation` (slide `kind: "lesson"`) o `textPresentation` (il builder di prima). `LivePresentation.format` = `"lezione" | "testo"`.
+- `components/aula-v2/SlideView.tsx` → `LessonSlide`: 1:1 con le anteprime approvate (titolo, 2 righe o 3 punti, figure in fila col nome). Con `scene`, il primo «Avanti» sfuma la slide e fa entrare la scena nella stessa slide (`slideSteps`). Slide `quiz`: «Inizia» apre il quiz in classe.
+- Fonti: mai a schermo; pillola «Fonti» nei comandi → foglio con la frase della legge per ogni affermazione della slide.
+- «Presenta il tema»: copertina del tema + slide i cui `codes` toccano i codici del tema + «Quiz in classe» (`slidesForTopic`).
+- «Riprendi»: salva `format`; una posizione della presentazione di prima su un argomento passato alla lezione in aula si ignora.
+- Scene nuove con la strada e i segnali a bordo (`board.kind: "road"`, `lib/aula/scene-data-2-road.ts`): `scena:02-dove` (150 m, pannello Estesa) e `scena:02-binari` (pannelli 3-2-1 barre, croce di Sant'Andrea).
+- **Tornare indietro**: `/aula/presenta/[n]?versione=testo` riapre la presentazione di prima; per spegnere un argomento si toglie da `AULA_LESSON_CHAPTERS`.
+
 ## Duplica come presentazione tua: la conversione
 
 «Duplica come presentazione tua» (`duplicateAulaChapter` → `createAulaLessonFromTheory`) fa una presentazione nuova dell'autoscuola con tutti i temi dell'argomento. Le slide sono una **copia**: cambiarle non tocca la lezione di teoria e le lezioni riscritte dopo non cambiano la presentazione. Si usa la versione che vede l'autoscuola (la sua copia, altrimenti l'originale Reglo).

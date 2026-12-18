@@ -219,7 +219,14 @@ function SignGlyph({ icon }: { icon: RoadSign["icon"] }) {
       ) : null}
       {icon === "pl-senza" ? (
         // Locomotiva a vapore, di profilo.
-        <path d="M-24 28 L-24 8 L-14 8 L-14 -4 L-6 -4 L-6 8 L4 8 L4 0 L22 0 L22 28 Z M-20 32 a5 5 0 1 0 0.1 0 Z" className={a.sceneSignInk} />
+        <g className={a.sceneSignInk}>
+          <rect x={-26} y={6} width={32} height={16} rx={2} />
+          <rect x={-22} y={-4} width={7} height={11} />
+          <rect x={4} y={-6} width={20} height={28} rx={2} />
+          <circle cx={-18} cy={26} r={5} />
+          <circle cx={-4} cy={26} r={5} />
+          <circle cx={14} cy={26} r={5} />
+        </g>
       ) : null}
     </g>
   );
