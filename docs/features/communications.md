@@ -197,6 +197,17 @@ a quel numero torna `40300 Blocked due to STOP message`, e il blocco si toglie
 - app: riaccendere non toglie la revoca; `PATCH /api/mobile/me/whatsapp`
   risponde `needsStart` + `startUrl` (`wa.me/<numero>?text=START`).
 
+**Il consenso è del numero, non dell'account.** Lo stesso telefono sta spesso
+su più utenti (in prod un numero ne aveva 6): `findUsersByPhone` li trova
+tutti confrontando le **sole cifre** di `User.phone` (spazi, trattini, `+`,
+`0039`/`39`/senza prefisso), e START/STOP aggiornano **tutti** con
+`updateMany`. Il cancello degli invii (`isPhoneOptedOut`) blocca se **uno
+qualsiasi** di quegli account ha la revoca. `findUserByPhone` (il più vecchio)
+resta solo per girare le risposte all'autoscuola.
+
+Il webhook Telnyx punta **solo a prod**: uno START mandato provando l'app su
+staging aggiorna il DB di prod, mai quello di staging.
+
 Il testo in arrivo da Telnyx sta in `payload.body.text.body`, e Telnyx marca
 le parole chiave con `autoresponse_type` (`STOP`/`START`): li leggiamo entrambi.
 
