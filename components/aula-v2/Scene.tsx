@@ -735,6 +735,8 @@ function Licence({ board, shown, state }: { board: Extract<Board, { kind: "licen
   const on = state.on ?? {};
   const fade = (k: boolean | undefined) => cx(a.riderGear, k && a.riderGearOn);
   if (board.view === "documents") {
+    // I documenti ci sono già, tenui: al loro passo si accendono (mai un riquadro vuoto).
+    const fade = (k: boolean | undefined) => cx(a.docItem, k && a.docItemOn);
     const doc = (x: number, y: number, w: number, h: number, k: string, tone: string) => (
       <g className={fade(on[k])}>
         <rect x={x} y={y} width={w} height={h} rx={18} className={tone} />

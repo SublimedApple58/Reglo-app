@@ -3835,6 +3835,13 @@
     opacity 500ms var(--ease),
     translate 600ms var(--ease);
 }
+.docItem {
+  opacity: 0.22;
+  transition: opacity 500ms var(--ease);
+}
+.docItemOn {
+  opacity: 1;
+}
 .riderGearOn {
   opacity: 1;
   translate: 0 0;

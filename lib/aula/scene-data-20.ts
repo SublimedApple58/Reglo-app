@@ -82,8 +82,8 @@ export const SCENES_20: SceneSpec[] = [
     board: { kind: "licence", labels: [] },
     cars: [],
     steps: [
-      { state: { on: cat("B") }, text: "Con la B: rimorchio fino a 750 kg." },
-      { state: { on: { trailer: true } }, text: "Rimorchio più pesante: secondo le masse, codice 96 o patente BE." },
+      { state: { on: cat("B") }, text: "La B, da sola, basta per un rimorchio fino a 750 kg." },
+      { state: { on: { trailer: true } }, text: "Rimorchio oltre 750 kg: secondo le masse basta la B, serve il codice 96 o la BE." },
       { state: { on: cat("BE") }, text: "BE: motrice di categoria B con un rimorchio fino a 3.500 kg." },
     ],
   },
@@ -105,7 +105,7 @@ export const SCENES_20: SceneSpec[] = [
     setup: "La patente e la sua scadenza.",
     board: { kind: "licence", years: 10, labels: [] },
     cars: [],
-    steps: [{ state: { on: { expiry: true } }, text: "Dieci anni, finché non hai compiuto 50 anni." }],
+    steps: [{ state: { on: { expiry: true } }, text: "Dieci anni; cinque se hai superato i 50, tre oltre i 70." }],
   },
   {
     id: "20-ritiro",
