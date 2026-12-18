@@ -1,0 +1,297 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:03:09.133Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 23759,
+    "outputTokens": 4407,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1712
+  },
+  "answers": [
+    {
+      "id": 94029,
+      "answer": "V",
+      "evidence": "Segnale: Preavviso urbano (fondo bianco): diritto SORA e NAPOLI, a destra centro e stazione. Ti disegna l'incrocio che arriva su una strada urbana: per ogni ramo, i posti che raggiungi da lì."
+    },
+    {
+      "id": 94030,
+      "answer": "V",
+      "evidence": "accanto a ogni freccia i posti dove arrivi prendendo quel ramo"
+    },
+    {
+      "id": 94031,
+      "answer": "V",
+      "evidence": "a destra al centro e alla stazione ferroviaria"
+    },
+    {
+      "id": 94032,
+      "answer": "V",
+      "evidence": "a destra al centro e alla stazione ferroviaria"
+    },
+    {
+      "id": 94033,
+      "answer": "V",
+      "evidence": "Qui diritto vai a Sora e Napoli"
+    },
+    {
+      "id": 94034,
+      "answer": "V",
+      "evidence": "Qui diritto vai a Sora e Napoli"
+    },
+    {
+      "id": 94035,
+      "answer": "F",
+      "evidence": "Un preavviso a fondo bianco non sta su una strada extraurbana."
+    },
+    {
+      "id": 94036,
+      "answer": "F",
+      "evidence": "la destra non esce dal centro abitato"
+    },
+    {
+      "id": 94037,
+      "answer": "F",
+      "evidence": "Nessuna freccia torna indietro"
+    },
+    {
+      "id": 94038,
+      "answer": "F",
+      "evidence": "non un'area di sosta o un passaggio a livello"
+    },
+    {
+      "id": 94039,
+      "answer": "F",
+      "evidence": "non un'area di sosta o un passaggio a livello"
+    },
+    {
+      "id": 94040,
+      "answer": "V",
+      "evidence": "Segnale: Due incroci urbani: al 1° destra via Gemona, sinistra senso vietato; al 2° sinistra ospedale e AUSTRIA, destra TRIESTE. Disegna due incroci vicini in città; il segnale piccolo sulla freccia vale per quel ramo."
+    },
+    {
+      "id": 94041,
+      "answer": "V",
+      "evidence": "Il piccolo senso vietato sulla sinistra del primo incrocio ti dice che lì a sinistra non si gira."
+    },
+    {
+      "id": 94042,
+      "answer": "V",
+      "evidence": "Al secondo giri a sinistra per l'ospedale e l'Austria"
+    },
+    {
+      "id": 94043,
+      "answer": "V",
+      "evidence": "al 1° destra via Gemona"
+    },
+    {
+      "id": 94044,
+      "answer": "V",
+      "evidence": "a destra per il centro e Trieste"
+    },
+    {
+      "id": 94045,
+      "answer": "V",
+      "evidence": "a destra per il centro e Trieste"
+    },
+    {
+      "id": 94046,
+      "answer": "V",
+      "evidence": "Al secondo giri a sinistra per l'ospedale e l'Austria"
+    },
+    {
+      "id": 94047,
+      "answer": "V",
+      "evidence": "Disegna due incroci vicini in città"
+    },
+    {
+      "id": 94048,
+      "answer": "F",
+      "evidence": "Fondo bianco = incrocio in città, non su strada extraurbana."
+    },
+    {
+      "id": 94049,
+      "answer": "F",
+      "evidence": "Niente sosta, centri commerciali o ingressi in autostrada."
+    },
+    {
+      "id": 94050,
+      "answer": "F",
+      "evidence": "Segui la freccia fino al nome: nessuna ti fa tornare indietro."
+    },
+    {
+      "id": 94051,
+      "answer": "F",
+      "evidence": "Il piccolo senso vietato sulla sinistra del primo incrocio ti dice che lì a sinistra non si gira."
+    },
+    {
+      "id": 94052,
+      "answer": "F",
+      "evidence": "Niente sosta, centri commerciali o ingressi in autostrada."
+    },
+    {
+      "id": 94053,
+      "answer": "F",
+      "evidence": "Niente sosta, centri commerciali o ingressi in autostrada."
+    },
+    {
+      "id": 94054,
+      "answer": "V",
+      "evidence": "Segnale: Preavviso urbano di rotatoria: 1ª a destra FORLI', 2ª diritto tangenziale, a sinistra BOLOGNA centro. Mostra lo schema della rotatoria che arriva in città e, per ogni uscita, le località che raggiungi."
+    },
+    {
+      "id": 94055,
+      "answer": "V",
+      "evidence": "la prima a destra per Forlì"
+    },
+    {
+      "id": 94056,
+      "answer": "V",
+      "evidence": "la seconda, diritto, per la tangenziale"
+    },
+    {
+      "id": 94057,
+      "answer": "V",
+      "evidence": "Mostra lo schema della rotatoria"
+    },
+    {
+      "id": 94058,
+      "answer": "V",
+      "evidence": "per ogni uscita, le località che raggiungi"
+    },
+    {
+      "id": 94059,
+      "answer": "F",
+      "evidence": "Non annuncia strade interrotte, aree pedonali o divieti"
+    },
+    {
+      "id": 94060,
+      "answer": "F",
+      "evidence": "Non annuncia strade interrotte, aree pedonali o divieti"
+    },
+    {
+      "id": 94061,
+      "answer": "F",
+      "evidence": "Non annuncia strade interrotte, aree pedonali o divieti"
+    },
+    {
+      "id": 94062,
+      "answer": "F",
+      "evidence": "Fondo bianco = incrocio in città, non su strada extraurbana."
+    },
+    {
+      "id": 94063,
+      "answer": "F",
+      "evidence": "e non vale solo di notte"
+    },
+    {
+      "id": 94064,
+      "answer": "V",
+      "evidence": "Ti mostra l'incrocio che arriva in città"
+    },
+    {
+      "id": 94065,
+      "answer": "V",
+      "evidence": "Qui un camion oltre 3,5 tonnellate a pieno carico non va diritto per Avezzano e il centro"
+    },
+    {
+      "id": 94066,
+      "answer": "V",
+      "evidence": "le auto sì, anche per Pescara"
+    },
+    {
+      "id": 94067,
+      "answer": "V",
+      "evidence": "a sinistra A24 ROMA-L'AQUILA | A sinistra si va in autostrada."
+    },
+    {
+      "id": 94068,
+      "answer": "V",
+      "evidence": "Qui un camion oltre 3,5 tonnellate a pieno carico non va diritto per Avezzano e il centro"
+    },
+    {
+      "id": 94069,
+      "answer": "F",
+      "evidence": "Gli autobus trasportano persone: il divieto non li riguarda."
+    },
+    {
+      "id": 94070,
+      "answer": "F",
+      "evidence": "non solo su strade a senso unico"
+    },
+    {
+      "id": 94071,
+      "answer": "F",
+      "evidence": "Fondo bianco = incrocio in città, non su strada extraurbana. | Ti mostra l'incrocio che arriva in città"
+    },
+    {
+      "id": 94072,
+      "answer": "F",
+      "evidence": "non indica corsie chiuse"
+    },
+    {
+      "id": 94073,
+      "answer": "F",
+      "evidence": "È un segnale di indicazione: non di precedenza"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2012,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:05:21.411Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 27515,
+    "outputTokens": 4355,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1855
+  },
+  "answers": [
+    {
+      "id": 94018,
+      "answer": "V",
+      "evidence": "Segnale: Preavviso di deviazione temporanea per lavori (Novara; nel pannello sotto la lunghezza della deviazione, 2 km)"
+    },
+    {
+      "id": 94019,
+      "answer": "V",
+      "evidence": "Il preavviso di deviazione ti dice che più avanti la strada è interrotta per lavori"
+    },
+    {
+      "id": 94020,
+      "answer": "V",
+      "evidence": "Fondo giallo: è un segnale temporaneo. Ti preavvisa la deviazione da seguire a causa dei lavori sulla strada."
+    },
+    {
+      "id": 94021,
+      "answer": "V",
+      "evidence": "dice quanto è lunga la deviazione (2 km)"
+    },
+    {
+      "id": 94022,
+      "answer": "F",
+      "evidence": "Novara si raggiunge lo stesso, non devi tornare indietro"
+    },
+    {
+      "id": 94023,
+      "answer": "F",
+      "evidence": "Novara si raggiunge lo stesso, non devi tornare indietro"
+    },
+    {
+      "id": 94024,
+      "answer": "F",
+      "evidence": "Non c'entra niente con piazzole o aree di servizio."
+    },
+    {
+      "id": 94025,
+      "answer": "F",
+      "evidence": "Non c'entra niente con piazzole o aree di servizio."
+    },
+    {
+      "id": 94027,
+      "answer": "F",
+      "evidence": "Non è la distanza dal cantiere né dalla deviazione."
+    },
+    {
+      "id": 94028,
+      "answer": "F",
+      "evidence": "Non è la distanza dal cantiere né dalla deviazione."
+    },
+    {
+      "id": 94176,
+      "answer": "V",
+      "evidence": "Ti dice prima di partire se il passo si raggiunge e con che gomme."
+    },
+    {
+      "id": 94177,
+      "answer": "V",
+      "evidence": "puoi salire solo con catene da neve o pneumatici invernali: è un obbligo, non un consiglio"
+    },
+    {
+      "id": 94178,
+      "answer": "V",
+      "evidence": "Il passo è raggiungibile, ma solo con catene da neve o pneumatici invernali"
+    },
+    {
+      "id": 94179,
+      "answer": "V",
+      "evidence": "Sulle salite verso i passi trovi il segnale di transitabilità"
+    },
+    {
+      "id": 94180,
+      "answer": "V",
+      "evidence": "Verde con «aperto»: il passo si raggiunge."
+    },
+    {
+      "id": 94181,
+      "answer": "F",
+      "evidence": "puoi salire solo con catene da neve o pneumatici invernali"
+    },
+    {
+      "id": 94182,
+      "answer": "F",
+      "evidence": "è un obbligo, non un consiglio"
+    },
+    {
+      "id": 94183,
+      "answer": "F",
+      "evidence": "Non dice di montare le catene su tutte le ruote né di toglierle"
+    },
+    {
+      "id": 94184,
+      "answer": "F",
+      "evidence": "Non dice di montare le catene su tutte le ruote né di toglierle"
+    },
+    {
+      "id": 94185,
+      "answer": "F",
+      "evidence": "non riguarda impianti da sci"
+    },
+    {
+      "id": 94186,
+      "answer": "V",
+      "evidence": "Guida con prudenza."
+    },
+    {
+      "id": 94187,
+      "answer": "V",
+      "evidence": "Rosso con «chiuso»: il passo non si raggiunge"
+    },
+    {
+      "id": 94188,
+      "answer": "V",
+      "evidence": "fin lì sono raccomandati pneumatici invernali o catene"
+    },
+    {
+      "id": 94189,
+      "answer": "V",
+      "evidence": "puoi arrivare fino alla località scritta in basso, qui Trafoi"
+    },
+    {
+      "id": 94190,
+      "answer": "F",
+      "evidence": "Non parla di distributori chiusi."
+    },
+    {
+      "id": 94191,
+      "answer": "F",
+      "evidence": "è un consiglio, non un divieto per chi non le ha"
+    },
+    {
+      "id": 94192,
+      "answer": "F",
+      "evidence": "è un consiglio, non un divieto per chi non le ha"
+    },
+    {
+      "id": 94193,
+      "answer": "F",
+      "evidence": "è un consiglio, non un divieto per chi non le ha"
+    },
+    {
+      "id": 94493,
+      "answer": "V",
+      "evidence": "Vicino a un cantiere puoi trovare anche segnali di obbligo su fondo giallo."
+    },
+    {
+      "id": 94494,
+      "answer": "V",
+      "evidence": "Questo preavvisa la direzione obbligatoria per autotreni e autoarticolati"
+    },
+    {
+      "id": 94495,
+      "answer": "V",
+      "evidence": "Resta finché durano i lavori."
+    },
+    {
+      "id": 94496,
+      "answer": "F",
+      "evidence": "non porta a un'area di sosta per mezzi pesanti"
+    },
+    {
+      "id": 94497,
+      "answer": "F",
+      "evidence": "vale solo per loro, non per tutti i veicoli"
+    },
+    {
+      "id": 94498,
+      "answer": "F",
+      "evidence": "È un obbligo, non un consiglio"
+    },
+    {
+      "id": 94499,
+      "answer": "F",
+      "evidence": "È un obbligo, non un consiglio | vale solo per loro, non per tutti i veicoli"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2011,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

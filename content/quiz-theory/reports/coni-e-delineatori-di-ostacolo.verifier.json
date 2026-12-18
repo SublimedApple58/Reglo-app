@@ -1,0 +1,162 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:28:46.564Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 17925,
+    "outputTokens": 3569,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1288
+  },
+  "answers": [
+    {
+      "id": 94540,
+      "answer": "V",
+      "evidence": "Delimita zone di lavoro brevi, aree di incidenti, separazioni provvisorie dei sensi di marcia e ostacoli provvisori."
+    },
+    {
+      "id": 94541,
+      "answer": "V",
+      "evidence": "un posto di blocco, una deviazione provvisoria o i sensi di marcia separati per un po'"
+    },
+    {
+      "id": 94542,
+      "answer": "V",
+      "evidence": "Delimita zone di lavoro brevi, aree di incidenti"
+    },
+    {
+      "id": 94543,
+      "answer": "V",
+      "evidence": "separazioni provvisorie dei sensi di marcia"
+    },
+    {
+      "id": 94544,
+      "answer": "F",
+      "evidence": "Il cono non riserva parcheggi"
+    },
+    {
+      "id": 94545,
+      "answer": "F",
+      "evidence": "lavori o manutenzioni di al massimo due giorni | Per lavori che durano più di due giorni si usa un altro dispositivo, il delineatore flessibile."
+    },
+    {
+      "id": 94546,
+      "answer": "F",
+      "evidence": "non c'entra con la neve"
+    },
+    {
+      "id": 94547,
+      "answer": "F",
+      "evidence": "non separa la strada da una pista ciclabile"
+    },
+    {
+      "id": 94548,
+      "answer": "F",
+      "evidence": "Il cono sta sulla carreggiata, non segna ostacoli fuori dalla strada."
+    },
+    {
+      "id": 94672,
+      "answer": "V",
+      "evidence": "Segnala la testata di un'isola di traffico o un ostacolo"
+    },
+    {
+      "id": 94673,
+      "answer": "V",
+      "evidence": "Il delineatore speciale di ostacolo sta dentro la carreggiata, sulla punta dell'isola di traffico o davanti all'ostacolo"
+    },
+    {
+      "id": 94674,
+      "answer": "V",
+      "evidence": "è tutto rifrangente e brilla con la luce dei tuoi fari, per farsi vedere di notte"
+    },
+    {
+      "id": 94675,
+      "answer": "V",
+      "evidence": "Può segnare l'inizio di un'isola di traffico."
+    },
+    {
+      "id": 94676,
+      "answer": "F",
+      "evidence": "Non ha luce propria"
+    },
+    {
+      "id": 94677,
+      "answer": "F",
+      "evidence": "non ai lati della strada né fuori dalla carreggiata"
+    },
+    {
+      "id": 94678,
+      "answer": "F",
+      "evidence": "Non separa una pista ciclabile"
+    },
+    {
+      "id": 94679,
+      "answer": "F",
+      "evidence": "non annuncia corsie per bus o taxi"
+    },
+    {
+      "id": 94680,
+      "answer": "F",
+      "evidence": "non ai lati della strada né fuori dalla carreggiata"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:03:27.463Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 28015,
+    "outputTokens": 5002,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2006
+  },
+  "answers": [
+    {
+      "id": 94158,
+      "answer": "V",
+      "evidence": "Segnale: Area pedonale (pedone su cerchio blu; pannello «eccetto»: invalidi, emergenza, merci autorizzate a orari)"
+    },
+    {
+      "id": 94159,
+      "answer": "V",
+      "evidence": "Il pannello sotto elenca chi può entrare lo stesso"
+    },
+    {
+      "id": 94160,
+      "answer": "V",
+      "evidence": "i furgoni per il carico e scarico merci in certi orari"
+    },
+    {
+      "id": 94161,
+      "answer": "V",
+      "evidence": "i veicoli per persone invalide"
+    },
+    {
+      "id": 94162,
+      "answer": "F",
+      "evidence": "Non è un'area riservata solo agli invalidi, né un posto di polizia o un mercato."
+    },
+    {
+      "id": 94163,
+      "answer": "F",
+      "evidence": "Non è un'area riservata solo agli invalidi"
+    },
+    {
+      "id": 94164,
+      "answer": "F",
+      "evidence": "né un posto di polizia o un mercato | L'area pedonale è vietata ai veicoli."
+    },
+    {
+      "id": 94165,
+      "answer": "F",
+      "evidence": "né un posto di polizia o un mercato"
+    },
+    {
+      "id": 94166,
+      "answer": "V",
+      "evidence": "Segnale: Zona a traffico limitato (cerchio rosso; pannello: veicoli vietati, eccetto invalidi, emergenza, merci a orari)"
+    },
+    {
+      "id": 94167,
+      "answer": "V",
+      "evidence": "Nella ZTL entrano solo alcune categorie di veicoli, o solo in certe ore"
+    },
+    {
+      "id": 94168,
+      "answer": "V",
+      "evidence": "il pannello dice quali"
+    },
+    {
+      "id": 94169,
+      "answer": "V",
+      "evidence": "limitati in certi orari o a certe categorie di veicoli, elencate nel pannello"
+    },
+    {
+      "id": 94170,
+      "answer": "F",
+      "evidence": "non è un'area pedonale né un senso unico"
+    },
+    {
+      "id": 94171,
+      "answer": "F",
+      "evidence": "Non è vietata a tutti"
+    },
+    {
+      "id": 94172,
+      "answer": "F",
+      "evidence": "Da qui inizia la zona in cui l'accesso e la circolazione sono limitati in certi orari o a certe categorie di veicoli"
+    },
+    {
+      "id": 94173,
+      "answer": "F",
+      "evidence": "Da qui inizia la zona in cui l'accesso e la circolazione sono limitati in certi orari o a certe categorie di veicoli"
+    },
+    {
+      "id": 94174,
+      "answer": "F",
+      "evidence": "non è riservata ai soli residenti"
+    },
+    {
+      "id": 94175,
+      "answer": "F",
+      "evidence": "non è un'area pedonale né un senso unico"
+    },
+    {
+      "id": 94255,
+      "answer": "V",
+      "evidence": "È un attraversamento pedonale senza semaforo e fuori dagli incroci."
+    },
+    {
+      "id": 94256,
+      "answer": "V",
+      "evidence": "Fuori città e sulle strade urbane di scorrimento lo annuncia prima il triangolo di pericolo con il pedone: il quadrato blu viene dopo."
+    },
+    {
+      "id": 94257,
+      "answer": "V",
+      "evidence": "Il cartello sta ai due lati della strada, all'altezza delle strisce"
+    },
+    {
+      "id": 94258,
+      "answer": "V",
+      "evidence": "Se un pedone sta attraversando o è lì vicino, rallenti e ti fermi per farlo passare."
+    },
+    {
+      "id": 94259,
+      "answer": "F",
+      "evidence": "Non indica un sottopassaggio né una scuola"
+    },
+    {
+      "id": 94260,
+      "answer": "F",
+      "evidence": "all'altezza delle strisce, non 150 metri prima"
+    },
+    {
+      "id": 94261,
+      "answer": "F",
+      "evidence": "non lo trovi verde in autostrada, dove non ci sono pedoni"
+    },
+    {
+      "id": 94262,
+      "answer": "F",
+      "evidence": "Non indica un sottopassaggio né una scuola"
+    },
+    {
+      "id": 94263,
+      "answer": "F",
+      "evidence": "si è fermata o ha rallentato per i pedoni, non la sorpassi"
+    },
+    {
+      "id": 94337,
+      "answer": "V",
+      "evidence": "Segnale: Attraversamento ciclabile (quadrato blu, ciclista in bicicletta)"
+    },
+    {
+      "id": 94338,
+      "answer": "V",
+      "evidence": "Il cartello sta proprio lì, insieme alle strisce bianche tratteggiate per terra."
+    },
+    {
+      "id": 94339,
+      "answer": "V",
+      "evidence": "chi guida dà la precedenza ai ciclisti che passano sulle strisce dell'attraversamento"
+    },
+    {
+      "id": 94340,
+      "answer": "V",
+      "evidence": "Il cartello sta proprio lì, insieme alle strisce bianche tratteggiate per terra."
+    },
+    {
+      "id": 94341,
+      "answer": "V",
+      "evidence": "Vai piano e dai la precedenza ai ciclisti che attraversano."
+    },
+    {
+      "id": 94342,
+      "answer": "F",
+      "evidence": "non vieta niente ai ciclisti né agli altri veicoli"
+    },
+    {
+      "id": 94343,
+      "answer": "F",
+      "evidence": "non vieta niente ai ciclisti né agli altri veicoli"
+    },
+    {
+      "id": 94344,
+      "answer": "F",
+      "evidence": "Non è il segnale di una pista ciclabile"
+    },
+    {
+      "id": 94345,
+      "answer": "F",
+      "evidence": "È il punto in cui una pista ciclabile taglia la strada."
+    },
+    {
+      "id": 94346,
+      "answer": "F",
+      "evidence": "non obbliga i ciclisti a fermarsi per te"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2011,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "campeggio-scarico-e-piazzole",
+  "checkedAt": "2026-12-18T22:09:45.431Z",
+  "blocksHash": "f62f13f995334d923b4baac572ae02f7109865009a9521562a7c4b011bf19ceb",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 28,
+    "total": 28,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 9,
+    "total": 9,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-136",
+        "ref": "art. 136 c. 11",
+        "quote": "Il segnale CAMPEGGIO (fig. II.363) indica la vicinanza di una struttura ricettiva attrezzata ed autorizzata per l'attendamento di campeggiatori e la sosta di caravan e auto-caravan.",
+        "textHash": "485e62c476c04dfa01a41a402264731d11f7506211ce4067fe165eed75948612",
+        "found": true,
+        "claim": "csp-campeggio"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-78",
+        "ref": "art. 78 c. 2",
+        "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo … marrone: per indicazioni di località o punti di interesse storico, artistico, culturale e turistico; per denominazioni geografiche, ecologiche, di ricreazione e per i camping",
+        "textHash": "ec5790b0f15f4b81577ebfabc23a10644b65d49c84c63f79ecbc58fe955d8212",
+        "found": true,
+        "claim": "csp-marrone"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-136",
+        "ref": "art. 136 c. 20",
+        "quote": "Il segnale AREA ATTREZZATA CON IMPIANTI DI SCARICO (fig. II.377) indica un'area attrezzata riservata alla sosta e al parcheggio delle auto-caravan dotata di impianti igienico-sanitari, atti ad accogliere i residui organici e le acque chiare e luride, raccolti negli appositi impianti interni delle auto-caravan e degli altri autoveicoli circolanti su strada dotati di analoghi impianti.",
+        "textHash": "485e62c476c04dfa01a41a402264731d11f7506211ce4067fe165eed75948612",
+        "found": true,
+        "claim": "csp-scarico"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 17",
+        "quote": "Il segnale PIAZZOLA (figg. II.328 e II.329) indica l'esistenza di una piazzola a lato della carreggiata per effettuare una fermata. … È installato a circa 10 metri prima dell'inizio della piazzola.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "csp-piazzola"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 1",
+        "quote": "I segnali utili per la guida devono essere collocati in prossimità del luogo indicato … eventualmente possono essere abbinati ad un pannello integrativo modello II.1, indicante la distanza in metri tra il segnale e il luogo indicato.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "csp-pannello-distanza"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-78",
+        "ref": "art. 78 c. 2",
+        "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo … blu: per le strade extraurbane o per avviare ad esse",
+        "textHash": "ec5790b0f15f4b81577ebfabc23a10644b65d49c84c63f79ecbc58fe955d8212",
+        "found": true,
+        "claim": "csp-blu-extraurbane"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 1",
+        "quote": "I segnali utili per la guida … Per le autostrade devono essere adottate dimensioni di 120 x 120 cm per il tipo quadrato, con proporzionale aumento delle altre grandezze, e colore di fondo verde, salvo le specifiche eccezioni.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "csp-autostrade-verde"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1",
+        "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata. Durante la fermata, che non deve comunque arrecare intralcio alla circolazione, il conducente deve essere presente e pronto a riprendere la marcia",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "csp-fermata"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 11,
+    "total": 11,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 20617,
+    "outputTokens": 3160,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1326
+  }
+}

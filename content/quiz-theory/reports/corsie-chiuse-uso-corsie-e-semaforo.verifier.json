@@ -1,0 +1,207 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:29:00.081Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 19640,
+    "outputTokens": 3854,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1423
+  },
+  "answers": [
+    {
+      "id": 94575,
+      "answer": "V",
+      "evidence": "Qui la corsia di destra è chiusa per lavori"
+    },
+    {
+      "id": 94576,
+      "answer": "V",
+      "evidence": "da due corsie si passa a una e la carreggiata si restringe"
+    },
+    {
+      "id": 94577,
+      "answer": "V",
+      "evidence": "Lo trovi vicino a un cantiere"
+    },
+    {
+      "id": 94578,
+      "answer": "V",
+      "evidence": "prima può esserci lo stesso segnale con un pannello che dice a che distanza inizia la chiusura"
+    },
+    {
+      "id": 94579,
+      "answer": "V",
+      "evidence": "da due corsie si passa a una e la carreggiata si restringe"
+    },
+    {
+      "id": 94580,
+      "answer": "F",
+      "evidence": "non ti fa sorpassare a destra né dare precedenza a chi arriva da destra"
+    },
+    {
+      "id": 94581,
+      "answer": "F",
+      "evidence": "Non annuncia un incrocio, uno svincolo per tornare indietro o una fermata del bus"
+    },
+    {
+      "id": 94582,
+      "answer": "F",
+      "evidence": "Non annuncia un incrocio, uno svincolo per tornare indietro o una fermata del bus"
+    },
+    {
+      "id": 94583,
+      "answer": "F",
+      "evidence": "Non annuncia un incrocio, uno svincolo per tornare indietro o una fermata del bus"
+    },
+    {
+      "id": 94584,
+      "answer": "F",
+      "evidence": "non riguarda la corsia dei veicoli lenti"
+    },
+    {
+      "id": 94585,
+      "answer": "F",
+      "evidence": "non ti fa sorpassare a destra né dare precedenza a chi arriva da destra"
+    },
+    {
+      "id": 94586,
+      "answer": "V",
+      "evidence": "Indica, nei lavori, quali corsie possono usare le diverse categorie di veicoli."
+    },
+    {
+      "id": 94587,
+      "answer": "V",
+      "evidence": "Segnale: Uso corsie nei lavori: auto su entrambe le corsie, autocarri oltre 3,5 t solo sulla destra."
+    },
+    {
+      "id": 94588,
+      "answer": "V",
+      "evidence": "Nei lavori questo cartello ti dice su quale corsia devi circolare in base al veicolo che guidi."
+    },
+    {
+      "id": 94590,
+      "answer": "V",
+      "evidence": "mentre gli autocarri oltre 3,5 tonnellate solo quella di destra"
+    },
+    {
+      "id": 94591,
+      "answer": "F",
+      "evidence": "non annuncia un casello"
+    },
+    {
+      "id": 94592,
+      "answer": "F",
+      "evidence": "non dice agli autocarri di andare in file parallele o di sorpassare a destra"
+    },
+    {
+      "id": 94593,
+      "answer": "F",
+      "evidence": "non dice agli autocarri di andare in file parallele o di sorpassare a destra"
+    },
+    {
+      "id": 94594,
+      "answer": "F",
+      "evidence": "Non vieta niente ai motocicli"
+    },
+    {
+      "id": 94664,
+      "answer": "V",
+      "evidence": "annuncia un semaforo che regola il senso unico alternato in un cantiere"
+    },
+    {
+      "id": 94665,
+      "answer": "V",
+      "evidence": "Lo incontri prima della strettoia, in città e fuori città."
+    },
+    {
+      "id": 94666,
+      "answer": "V",
+      "evidence": "Lo incontri prima della strettoia, in città e fuori città."
+    },
+    {
+      "id": 94667,
+      "answer": "V",
+      "evidence": "il disco centrale è una vera luce gialla lampeggiante"
+    },
+    {
+      "id": 94668,
+      "answer": "F",
+      "evidence": "Non annuncia un ponte mobile, un imbarco per traghetti, un passaggio a livello senza barriere o un segnale di stop."
+    },
+    {
+      "id": 94669,
+      "answer": "F",
+      "evidence": "Non annuncia un ponte mobile, un imbarco per traghetti, un passaggio a livello senza barriere o un segnale di stop."
+    },
+    {
+      "id": 94670,
+      "answer": "F",
+      "evidence": "Non annuncia un ponte mobile, un imbarco per traghetti, un passaggio a livello senza barriere o un segnale di stop."
+    },
+    {
+      "id": 94671,
+      "answer": "F",
+      "evidence": "Non annuncia un ponte mobile, un imbarco per traghetti, un passaggio a livello senza barriere o un segnale di stop."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

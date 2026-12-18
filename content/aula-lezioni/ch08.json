@@ -1,0 +1,1041 @@
+{
+  "chapterNumber": 8,
+  "title": "Segnali di indicazione",
+  "generatedBy": "pipeline:claude-opus-5-5/aula-v1",
+  "slides": [
+    {
+      "id": "copertina",
+      "kind": "cover",
+      "title": "Segnali di indicazione",
+      "text": "Ti informano: dove vai, su che strada sei, quali servizi trovi.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/173.gif",
+          "name": "Preavviso autostradale"
+        },
+        {
+          "r2Key": "quiz/images/207.gif",
+          "name": "Inizio centro abitato"
+        },
+        {
+          "r2Key": "quiz/images/218.gif",
+          "name": "Attraversamento pedoni"
+        },
+        {
+          "r2Key": "quiz/images/254.gif",
+          "name": "Rifornimento"
+        }
+      ]
+    },
+    {
+      "id": "il-colore-del-fondo",
+      "kind": "concept",
+      "title": "Il colore del fondo",
+      "points": [
+        "Verde: autostrade. Blu: strade extraurbane",
+        "Bianco: strade urbane. Marrone: turismo",
+        "Giallo: temporanei. Arancio: taxi, scuolabus. Rosso: SOS"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/173.gif",
+          "name": "Verde: autostrada"
+        },
+        {
+          "r2Key": "quiz/images/170.gif",
+          "name": "Blu: extraurbana"
+        },
+        {
+          "r2Key": "quiz/images/174.gif",
+          "name": "Bianco: strada urbana"
+        },
+        {
+          "r2Key": "quiz/images/282.gif",
+          "name": "Giallo: lavori"
+        }
+      ],
+      "claims": [
+        "di-indicazione",
+        "di-colori",
+        "lav-giallo-temporanei",
+        "tat-arancio",
+        "cos-rosso"
+      ]
+    },
+    {
+      "id": "preavvisi-di-incrocio",
+      "kind": "family",
+      "title": "Preavvisi di incrocio",
+      "points": [
+        "Frecce: i rami e le località",
+        "Dove: a distanza dalla svolta",
+        "Più incroci sul cartello: a meno di 250 m"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/166.gif",
+          "name": "Preavviso urbano"
+        },
+        {
+          "r2Key": "quiz/images/170.gif",
+          "name": "Preavviso extraurbano"
+        },
+        {
+          "r2Key": "quiz/images/167.gif",
+          "name": "Due incroci"
+        },
+        {
+          "r2Key": "quiz/images/168.gif",
+          "name": "Preavviso di rotatoria"
+        }
+      ],
+      "scene": "scena:08-preavviso",
+      "codes": [
+        "08014",
+        "08015",
+        "08016",
+        "08017",
+        "08018",
+        "08022",
+        "08023"
+      ],
+      "claims": [
+        "pu-indicazione",
+        "pu-forma",
+        "pe-distanza",
+        "pu-piu-incroci"
+      ]
+    },
+    {
+      "id": "preselezione",
+      "kind": "family",
+      "title": "Segnali di preselezione",
+      "points": [
+        "Preselezione: scegli prima la corsia per la direzione",
+        "Ogni corsia: frecce e destinazioni",
+        "Vicino all'arresto: strisce continue, almeno 30 m"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/171.gif",
+          "name": "Preselezione 2 corsie"
+        },
+        {
+          "r2Key": "quiz/images/172.gif",
+          "name": "Preselezione 3 corsie"
+        }
+      ],
+      "codes": [
+        "08019",
+        "08020"
+      ],
+      "claims": [
+        "pe-preselezione",
+        "pe-presel-contenuto",
+        "pe-continue-30",
+        "pe-cambio-corsia"
+      ]
+    },
+    {
+      "id": "itinerari-e-numeri-di-strada",
+      "kind": "family",
+      "title": "Itinerari e numeri di strada",
+      "points": [
+        "Itinerario: le mete raggiungibili da quell'uscita",
+        "Conferma: le prossime località, con i chilometri",
+        "Numeri: verde autostrade, blu statali e provinciali"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/182.gif",
+          "name": "Segnale di itinerario"
+        },
+        {
+          "r2Key": "quiz/images/184.gif",
+          "name": "Segnale di conferma"
+        },
+        {
+          "r2Key": "quiz/images/199.gif",
+          "name": "Itinerario E 55"
+        },
+        {
+          "r2Key": "quiz/images/201.gif",
+          "name": "Strada statale 2"
+        }
+      ],
+      "codes": [
+        "08024",
+        "08001",
+        "08002",
+        "08003",
+        "08004",
+        "08032",
+        "08009"
+      ],
+      "claims": [
+        "di-itinerario",
+        "di-conferma-nomi",
+        "id-simboli"
+      ]
+    },
+    {
+      "id": "centro-abitato-e-confini",
+      "kind": "family",
+      "title": "Centro abitato e confini",
+      "points": [
+        "Inizio: è anche limite di velocità",
+        "Fine: nome barrato in rosso",
+        "Confine UE: l'Alt-dogana è sostituito"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/207.gif",
+          "name": "Inizio centro abitato"
+        },
+        {
+          "r2Key": "quiz/images/183.gif",
+          "name": "Fine centro abitato"
+        },
+        {
+          "r2Key": "quiz/images/163.gif",
+          "name": "Confine UE"
+        },
+        {
+          "r2Key": "quiz/images/164.gif",
+          "name": "Preavviso di confine"
+        }
+      ],
+      "codes": [
+        "08033",
+        "08025",
+        "08061",
+        "08062"
+      ],
+      "claims": [
+        "ca-limiti",
+        "ca-fine",
+        "ca-dogana"
+      ]
+    },
+    {
+      "id": "strade-per-veicoli-a-motore",
+      "kind": "family",
+      "title": "Strade per veicoli a motore",
+      "points": [
+        "Fine: lo stesso segnale, barrato di rosso",
+        "Veicoli a motore: le norme dell'autostrada",
+        "Limiti generali: 50, 90, 110, 130 km/h"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/194.gif",
+          "name": "Extraurbana principale"
+        },
+        {
+          "r2Key": "quiz/images/228.gif",
+          "name": "Veicoli a motore"
+        },
+        {
+          "r2Key": "quiz/images/197.gif",
+          "name": "Limiti generali"
+        }
+      ],
+      "codes": [
+        "08030",
+        "08043",
+        "08031"
+      ],
+      "claims": [
+        "sr-inizio-fine",
+        "sr-veicoli-motore",
+        "sr-limiti-generali",
+        "sr-142"
+      ]
+    },
+    {
+      "id": "pedoni-bici-e-ztl",
+      "kind": "family",
+      "title": "Pedoni, bici e ZTL",
+      "points": [
+        "Attraversamenti: precedenza a pedoni e ciclisti",
+        "Area pedonale: vietata ai veicoli, salvo deroghe",
+        "ZTL: accesso limitato per orari o veicoli"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/218.gif",
+          "name": "Attraversamento pedoni"
+        },
+        {
+          "r2Key": "quiz/images/236.gif",
+          "name": "Attraversamento bici"
+        },
+        {
+          "r2Key": "quiz/images/186.gif",
+          "name": "Area pedonale"
+        },
+        {
+          "r2Key": "quiz/images/187.gif",
+          "name": "Zona traffico limitato"
+        }
+      ],
+      "codes": [
+        "08037",
+        "08046",
+        "08026",
+        "08027"
+      ],
+      "claims": [
+        "aaz-pedonale",
+        "aaz-dare-pedoni",
+        "aaz-dare-ciclisti",
+        "aaz-area-pedonale",
+        "aaz-ztl",
+        "aaz-ztl-def"
+      ]
+    },
+    {
+      "id": "senso-unico-e-senza-uscita",
+      "kind": "family",
+      "title": "Senso unico e senza uscita",
+      "points": [
+        "Frontale: puoi usare tutta la larghezza",
+        "Parallelo: senso unico sulla strada che incroci",
+        "Senza uscita: nessuna uscita per i veicoli"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/153.gif",
+          "name": "Senso unico frontale"
+        },
+        {
+          "r2Key": "quiz/images/152.gif",
+          "name": "Senso unico parallelo"
+        },
+        {
+          "r2Key": "quiz/images/224.gif",
+          "name": "Strada senza uscita"
+        },
+        {
+          "r2Key": "quiz/images/225.gif",
+          "name": "Preavviso senza uscita"
+        }
+      ],
+      "codes": [
+        "08007",
+        "08008",
+        "08040",
+        "08041"
+      ],
+      "claims": [
+        "sss-frontale",
+        "sss-parallelo",
+        "sss-senza-uscita",
+        "sss-preavviso"
+      ]
+    },
+    {
+      "id": "svolte-inversione-e-autocarri",
+      "kind": "family",
+      "title": "Svolte, inversione e autocarri",
+      "points": [
+        "Svolta a sinistra: vietata all'incrocio, altra manovra",
+        "Inversione: per tornare indietro",
+        "Autocarri oltre 3,5 t: consigliato evitare il centro"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/238.gif",
+          "name": "Svolta a sinistra"
+        },
+        {
+          "r2Key": "quiz/images/239.gif",
+          "name": "Inversione di marcia"
+        },
+        {
+          "r2Key": "quiz/images/250.gif",
+          "name": "Deviazione autocarri"
+        }
+      ],
+      "codes": [
+        "08047",
+        "08048",
+        "08055"
+      ],
+      "claims": [
+        "sia-svolta",
+        "sia-inversione",
+        "sia-autocarri"
+      ]
+    },
+    {
+      "id": "uso-e-numero-delle-corsie",
+      "kind": "family",
+      "title": "Uso e numero delle corsie",
+      "points": [
+        "Uso corsie: come usare ciascuna",
+        "Variazione: le corsie diminuiscono o aumentano",
+        "Minimo di corsia: non lo raggiungi, non la usi"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/242.gif",
+          "name": "Uso corsie"
+        },
+        {
+          "r2Key": "quiz/images/243.gif",
+          "name": "Uso corsie autostrada"
+        },
+        {
+          "r2Key": "quiz/images/247.gif",
+          "name": "Aumento corsie"
+        },
+        {
+          "r2Key": "quiz/images/248.gif",
+          "name": "Riduzione corsie"
+        }
+      ],
+      "codes": [
+        "08050",
+        "08051",
+        "08052",
+        "08053",
+        "08054"
+      ],
+      "claims": [
+        "cor-uso",
+        "cor-variazione",
+        "cor-minima"
+      ]
+    },
+    {
+      "id": "gallerie-ponti-e-velocita",
+      "kind": "family",
+      "title": "Gallerie, ponti e velocità",
+      "points": [
+        "Galleria: anabbaglianti, niente sosta né inversione",
+        "Ponte: anche viadotto o cavalcavia",
+        "Velocità consigliata: consiglio di non superarla"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/230.gif",
+          "name": "Galleria"
+        },
+        {
+          "r2Key": "quiz/images/231.gif",
+          "name": "Ponte"
+        },
+        {
+          "r2Key": "quiz/images/226.gif",
+          "name": "Velocità consigliata"
+        }
+      ],
+      "codes": [
+        "08044",
+        "08045",
+        "08042"
+      ],
+      "claims": [
+        "gpv-galleria",
+        "gpv-galleria-norme",
+        "gpv-ponte",
+        "gpv-consigliata"
+      ]
+    },
+    {
+      "id": "lavori-e-passi-di-montagna",
+      "kind": "family",
+      "title": "Lavori e passi di montagna",
+      "points": [
+        "Fondo giallo: deviazioni per lavori",
+        "Transitabilità: passo aperto o chiuso",
+        "Catene obbligatorie: catene o pneumatici invernali"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/282.gif",
+          "name": "Deviazione per lavori"
+        },
+        {
+          "r2Key": "quiz/images/284.gif",
+          "name": "Direzione obbligatoria"
+        },
+        {
+          "r2Key": "quiz/images/189.gif",
+          "name": "Passo aperto, catene"
+        },
+        {
+          "r2Key": "quiz/images/193.gif",
+          "name": "Passo chiuso"
+        }
+      ],
+      "codes": [
+        "08013",
+        "08063",
+        "08028",
+        "08029"
+      ],
+      "claims": [
+        "lav-giallo-deviazioni",
+        "lav-transitabilita",
+        "lav-aperto-chiuso",
+        "lav-catene-obbligatorie"
+      ]
+    },
+    {
+      "id": "ospedali-e-luoghi-pubblici",
+      "kind": "family",
+      "title": "Ospedali e luoghi pubblici",
+      "points": [
+        "Ospedale: precauzioni, evita i rumori",
+        "Freccia: indica l'ingresso del luogo",
+        "Fondo marrone: turismo e nomi geografici"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/214.gif",
+          "name": "Ospedale"
+        },
+        {
+          "r2Key": "quiz/images/210.gif",
+          "name": "Pronto soccorso"
+        },
+        {
+          "r2Key": "quiz/images/274.gif",
+          "name": "Polizia stradale"
+        },
+        {
+          "r2Key": "quiz/images/216.gif",
+          "name": "Fiume Arno"
+        }
+      ],
+      "codes": [
+        "08021",
+        "08034",
+        "08035",
+        "08036",
+        "08006"
+      ],
+      "claims": [
+        "osp-ospedale",
+        "osp-freccia-ingresso",
+        "osp-marrone"
+      ]
+    },
+    {
+      "id": "servizi-lungo-la-strada",
+      "kind": "family",
+      "title": "Servizi lungo la strada",
+      "points": [
+        "Carburante, officina, telefono: sulle extraurbane",
+        "SOS: chiamata di soccorso, su fondo rosso",
+        "Piazzola: per fermarsi a lato"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/254.gif",
+          "name": "Rifornimento"
+        },
+        {
+          "r2Key": "quiz/images/252.gif",
+          "name": "Officina"
+        },
+        {
+          "r2Key": "quiz/images/220.gif",
+          "name": "SOS"
+        },
+        {
+          "r2Key": "quiz/images/240.gif",
+          "name": "Piazzola"
+        }
+      ],
+      "codes": [
+        "08012",
+        "08060",
+        "08011",
+        "08039",
+        "08049"
+      ],
+      "claims": [
+        "cos-rifornimento",
+        "cos-officina",
+        "cos-telefono",
+        "cos-sos",
+        "cos-rosso",
+        "csp-piazzola"
+      ]
+    },
+    {
+      "id": "taxi-autobus-e-campeggio",
+      "kind": "family",
+      "title": "Taxi, autobus e campeggio",
+      "points": [
+        "Fondo arancio: taxi e scuolabus",
+        "Scuolabus: fermata, o bus che porta bambini",
+        "Campeggio: tende, caravan e autocaravan"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/272.gif",
+          "name": "Taxi"
+        },
+        {
+          "r2Key": "quiz/images/219.gif",
+          "name": "Scuolabus"
+        },
+        {
+          "r2Key": "quiz/images/256.gif",
+          "name": "Fermata autobus"
+        },
+        {
+          "r2Key": "quiz/images/260.gif",
+          "name": "Campeggio"
+        }
+      ],
+      "codes": [
+        "08010",
+        "08056",
+        "08057",
+        "08058",
+        "08038",
+        "08005",
+        "08059"
+      ],
+      "claims": [
+        "tat-arancio",
+        "tat-scuolabus",
+        "tat-fermata-autobus",
+        "csp-campeggio"
+      ]
+    },
+    {
+      "id": "le-3-cose-da-ricordare",
+      "kind": "recap",
+      "title": "Le 3 cose da ricordare",
+      "points": [
+        "Colori: verde autostrade, blu extraurbane, bianco città",
+        "Preavviso: schema dell'incrocio e località",
+        "Inizio centro abitato: anche limite di velocità"
+      ],
+      "claims": [
+        "di-colori",
+        "pu-forma",
+        "ca-limiti"
+      ]
+    },
+    {
+      "id": "quiz-in-classe",
+      "kind": "quiz",
+      "title": "Quiz in classe"
+    }
+  ],
+  "claims": [
+    {
+      "id": "di-indicazione",
+      "text": "Preavviso, direzione, conferma e itinerario sono segnali di indicazione: danno informazioni utili per la guida e per trovare località e itinerari.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. C",
+      "quote": "C) segnali di indicazione: hanno la funzione di fornire agli utenti della strada informazioni necessarie o utili per la guida e per la individuazione di località, itinerari, servizi ed impianti; si suddividono in: … a) segnali di preavviso; … b) segnali di direzione; … c) segnali di conferma; … e) segnali di itinerario"
+    },
+    {
+      "id": "di-colori",
+      "text": "Nei segnali di indicazione il fondo è verde per le autostrade o per avviare ad esse, blu per le strade extraurbane o per avviare ad esse, bianco per le strade urbane o per destinazioni urbane, marrone per località o punti di interesse turistico, salvo eccezioni previste.",
+      "source": "reg-art-78",
+      "ref": "art. 78 c. 2",
+      "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo, fatte salve le eccezioni espressamente previste: … a) verde: per le autostrade o per avviare ad esse; … b) blu: per le strade extraurbane o per avviare ad esse; … c) bianco: per le strade urbane o per avviare a destinazioni ur- bane … e) marrone: per indicazioni di località o punti di interesse storico, artistico, culturale e turistico"
+    },
+    {
+      "id": "lav-giallo-temporanei",
+      "text": "I segnali di pericolo o di indicazione usati per il segnalamento temporaneo hanno il fondo giallo.",
+      "source": "reg-art-30",
+      "ref": "art. 30 c. 2",
+      "quote": "I segnali di pericolo o di indicazione da utilizzare per il segnalamento temporaneo hanno colore di fondo giallo."
+    },
+    {
+      "id": "tat-arancio",
+      "text": "Nei segnali di indicazione il fondo arancio si usa per i segnali SCUOLABUS e TAXI.",
+      "source": "reg-art-78",
+      "ref": "art. 78 c. 2",
+      "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo … arancio: per i segnali SCUOLABUS e TAXI"
+    },
+    {
+      "id": "cos-rosso",
+      "text": "Nei segnali di indicazione il fondo rosso si usa per i segnali SOS e INCIDENTE.",
+      "source": "reg-art-78",
+      "ref": "art. 78 c. 2",
+      "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo … rosso: per i segnali SOS e INCIDENTE"
+    },
+    {
+      "id": "pu-indicazione",
+      "text": "I segnali di preavviso sono segnali di indicazione: danno informazioni utili per la guida e per trovare località e itinerari.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. C",
+      "quote": "C) segnali di indicazione: hanno la funzione di fornire agli utenti della strada informazioni necessarie o utili per la guida e per la individuazione di località, itinerari, servizi ed impianti; si suddividono in: … a) segnali di preavviso"
+    },
+    {
+      "id": "pu-forma",
+      "text": "Il preavviso di intersezione è rettangolare e contiene lo schema dell'incrocio fatto di frecce, con i nomi delle località che si raggiungono dai vari rami.",
+      "source": "reg-art-127",
+      "ref": "art. 127 c. 2",
+      "quote": "I segnali di preavviso di intersezione hanno forma rettangolare e contengono lo schema dell'intersezione, realizzato mediante frecce che possono avere spessore differente secondo la geometria e l'importanza delle strade, con i nomi delle località raggiungibili attraverso i vari rami dell'intersezione"
+    },
+    {
+      "id": "pe-distanza",
+      "text": "Il preavviso di intersezione si mette a una certa distanza dal punto in cui inizia la manovra di svolta.",
+      "source": "reg-art-126",
+      "ref": "art. 126 c. 2",
+      "quote": "I segnali di preavviso di intersezione di cui all'articolo 127, comma 2 e seguenti, devono essere posti a distanza \"d\" dal punto in cui inizia la manovra di svolta"
+    },
+    {
+      "id": "pu-piu-incroci",
+      "text": "Più incroci possono comparire sullo stesso preavviso quando si trovano a meno di 250 m l'uno dall'altro.",
+      "source": "reg-art-127",
+      "ref": "art. 127 c. 4",
+      "quote": "Più intersezioni non possono figurare sullo stesso preavviso salvo che non si trovino a meno di 250 m l'una dall'altra"
+    },
+    {
+      "id": "pe-preselezione",
+      "text": "Quando la carreggiata ha due o più corsie nello stesso senso con destinazioni diverse, al posto del preavviso di intersezione si usa il segnale di preselezione, per scegliere prima la posizione in base alla direzione da prendere all'incrocio.",
+      "source": "reg-art-127",
+      "ref": "art. 127 c. 8",
+      "quote": "Quando la carreggiata è suddivisa in due o più corsie nello stesso senso di marcia, ma con destinazione differente, per consentire la scelta preventiva della posizione sulla carreggiata in rapporto alle direzioni che i conducenti intendono prendere nella intersezione, in luogo del segnale di preavviso di intersezione deve essere usato il segnale di preselezione"
+    },
+    {
+      "id": "pe-presel-contenuto",
+      "text": "Il segnale di preselezione mostra le strisce tratteggiate delle corsie, la freccia delle direzioni consentite per ogni corsia e, dentro le corsie, le destinazioni.",
+      "source": "reg-art-127",
+      "ref": "art. 127 c. 9",
+      "quote": "Nel segnale di preselezione sono riportate le strisce discon- tinue che evidenziano le corsie disponibili e le frecce che indicano le direzioni consentite per ciascuna corsia. Entro le corsie così rappresentate, corrispondenti a quelle tracciate sulla carreggiata di approccio all'intersezione, sono riportate le destinazioni"
+    },
+    {
+      "id": "pe-continue-30",
+      "text": "Vicino agli incroci, nel tratto subito prima della striscia di arresto, le strisce tra le corsie sono continue per almeno 30 m.",
+      "source": "reg-art-140",
+      "ref": "art. 140 c. 4",
+      "quote": "Nelle zone di attestamento, in prossimità delle intersezioni, le strisce di separazione delle corsie di marcia devono essere con- tinue, nel tratto immediatamente precedente la striscia di arresto, per una lunghezza minima di 30 m."
+    },
+    {
+      "id": "pe-cambio-corsia",
+      "text": "Chi cambia corsia deve assicurarsi di non creare pericolo o intralcio agli altri e segnalare in anticipo la manovra.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 1",
+      "quote": "I conducenti che intendono eseguire una manovra per immettersi nel flusso della circolazione, per cambiare direzione o corsia … a) assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada … b) segnalare con sufficiente anticipo la loro intenzione."
+    },
+    {
+      "id": "di-itinerario",
+      "text": "Sulle autostrade e sulle strade extraurbane principali si può usare il segnale di itinerario: sta prima di ogni uscita e segnala le località secondarie o lontane e i punti di interesse pubblico, turistico o geografico raggiungibili da quell'uscita attraverso la viabilità ordinaria.",
+      "source": "reg-art-130",
+      "ref": "art. 130 c. 1-2",
+      "quote": "Sulle autostrade e sulle strade extraurbane principali si può fare uso del SEGNALE DI ITINERARIO (fig. II.272). … Esso va posto prima di ogni uscita per segnalare le località secondarie o lontane e i punti di interesse pubblico, turistico o geografico raggiungibili attraverso la viabilità ordinaria dall'uscita stessa."
+    },
+    {
+      "id": "di-conferma-nomi",
+      "text": "Sul segnale di conferma ci possono essere più località, ognuna con la sua distanza in chilometri, nell'ordine in cui si raggiungono lungo l'itinerario.",
+      "source": "reg-art-132",
+      "ref": "art. 132 c. 4",
+      "quote": "Sul segnale di conferma (fig. II.285) possono iscriversi più nomi di località, seguiti dalle rispettive distanze chilometriche, nell'ordine con il quale esse vengono raggiunte lungo l'itinerario"
+    },
+    {
+      "id": "id-simboli",
+      "text": "I simboli che identificano le strade sono fatti di lettere e cifre: a fondo verde per gli itinerari internazionali e per le autostrade, a fondo blu per le strade statali e provinciali, a fondo bianco per le strade comunali extraurbane.",
+      "source": "reg-art-129",
+      "ref": "art. 129 c. 1",
+      "quote": "I simboli di identificazione delle strade sono composti da lettere e cifre in combinazione, le cui caratteristiche sono: … a) per itinerari internazionali a fondo verde (fig. II.256); … b) per autostrade e trafori a fondo verde (fig. II.257); … c) per strade statali a fondo blu (fig. II.258); … d) per strade provinciali a fondo blu (fig. II.259); … e) per strade comunali extraurbane a fondo bianco (fig. II.260)."
+    },
+    {
+      "id": "ca-limiti",
+      "text": "Il segnale di inizio centro abitato vale anche come segnale del limite di velocità e del divieto di segnali acustici dei centri abitati, senza bisogno di aggiungere quei segnali.",
+      "source": "reg-art-131",
+      "ref": "art. 131 c. 4",
+      "quote": "Il segnale di INIZIO CENTRO ABITATO (fig. II.273) ha valore anche per segnalare per i centri abitati il limite di velocità e il divieto dei segnali acustici, di cui rispettivamente agli articoli 142, comma 1, e 156, comma 3, del codice. Pertanto non è necessario aggiungere i due segnali di prescrizione di LIMITE DI VELOCITÀ e di DIVIETO DI SEGNALAZIONI ACUSTICHE."
+    },
+    {
+      "id": "ca-fine",
+      "text": "Il segnale di fine centro abitato è un segnale di località barrato in obliquo di rosso, unito a un segnale di conferma con due o tre località successive e le loro distanze in chilometri.",
+      "source": "reg-art-131",
+      "ref": "art. 131 c. 6",
+      "quote": "Il segnale FINE CENTRO ABITATO (fig. II.274) è costituito dalla combinazione di un segnale di località sbarrato obliquamente in rosso e da un segnale di conferma recante i nomi di due o tre località successive, integrati dalle rispettive distanze in chilometri."
+    },
+    {
+      "id": "ca-dogana",
+      "text": "Il segnale Alt-dogana segnala un varco doganale dove è obbligatorio fermarsi; alle frontiere con i Paesi dell'Unione europea è sostituito da un altro segnale.",
+      "source": "reg-art-123",
+      "ref": "art. 123 c. 2",
+      "quote": "Il segnale ALT - DOGANA (fig. II.96) deve essere posto per segnalare un varco doganale al quale è obbligatorio fermarsi. … Alle frontiere con i paesi aderenti alla Comunità Economica Europea il segnale va sostituito con quello riportato nelle figg. II.97/a e II.97/b."
+    },
+    {
+      "id": "sr-inizio-fine",
+      "text": "Il segnale autostrada indica l'inizio di un'autostrada e la fine ha lo stesso segnale con una barra diagonale rossa; i segnali di inizio e fine strada extraurbana principale sono uguali, ma a fondo blu.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 21-23",
+      "quote": "Il segnale AUTOSTRADA (fig. II.345) indica l'inizio di un'autostrada … Il segnale FINE AUTOSTRADA (fig. II.346) è identico al segnale AUTOSTRADA, ma con una barra diagonale rossa. … I segnali INIZIO STRADA EXTRAURBANA PRINCIPALE e FINE STRADA EXTRAURBANA PRINCIPALE sono uguali a quelli di cui ai commi 21 e 22 ma con colore di fondo blu"
+    },
+    {
+      "id": "sr-veicoli-motore",
+      "text": "Il segnale strada riservata ai veicoli a motore indica l'inizio di una strada, diversa dall'autostrada, riservata ai veicoli a motore; sta a tutti gli ingressi, sostituisce i divieti per i veicoli senza motore e su quella strada valgono le stesse norme dell'autostrada.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 9",
+      "quote": "Il segnale STRADA RISERVATA AI VEICOLI A MOTORE (fig. II.314) indica l'inizio di una strada, diversa dall'autostrada, riservata alla circolazione dei veicoli a motore. Il segnale deve essere posto a tutti gli ingressi di tale strada e sostituisce i segnali di divieto riferiti ai veicoli senza motore. È da utilizzare sulle strade nelle quali si devono osservare le stesse norme che regolano la circolazione sulle autostrade."
+    },
+    {
+      "id": "sr-limiti-generali",
+      "text": "Il segnale limiti di velocità generali si usa soprattutto vicino alle frontiere per indicare i limiti generali in vigore in Italia; dall'alto mostra il limite massimo nei centri abitati, fuori dei centri abitati, sulle strade extraurbane principali e sulle autostrade.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 27",
+      "quote": "Il segnale LIMITI DI VELOCITÀ GENERALI (fig. II.352) deve essere usato particolarmente in prossimità delle frontiere nazionali per indicare i limiti di velocità generali in vigore in Italia. … Il segnale indica i limiti di velocità generali in vigore nel seguente ordine dall'alto verso il basso: … a) nel primo riquadro il limite massimo di velocità nei centri abitati; … b) nel secondo, il limite massimo di velocità fuori dei centri abitati; … c) nel terzo, il limite massimo di velocità sulle strade extraurbane principali; … d) nel quarto, il limite massimo di velocità sulle autostrade."
+    },
+    {
+      "id": "sr-142",
+      "text": "La velocità massima è 130 km/h in autostrada, 110 km/h sulle strade extraurbane principali, 90 km/h sulle extraurbane secondarie e locali, 50 km/h nei centri abitati.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali, i 90 km/h per le strade extraurbane secondarie e per le strade extraurbane locali, ed i 50 km/h per le strade nei centri abitati"
+    },
+    {
+      "id": "aaz-pedonale",
+      "text": "Il segnale attraversamento pedonale indica un attraversamento pedonale non regolato da semaforo e non posto a un incrocio.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 3",
+      "quote": "Il segnale ATTRAVERSAMENTO PEDONALE (fig. II.303) localizza un attraversamento pedonale non regolato da impianto semaforico e non in corrispondenza di intersezioni."
+    },
+    {
+      "id": "aaz-dare-pedoni",
+      "text": "Dove il traffico non è regolato da agenti o semafori, i conducenti devono dare la precedenza, rallentando e fermandosi, ai pedoni che transitano sugli attraversamenti pedonali.",
+      "source": "cds-art-191",
+      "ref": "art. 191 c. 1",
+      "quote": "Quando il traffico non è regolato da agenti o da semafori, i conducenti devono dare la precedenza, rallentando gradualmente e fermandosi, ai pedoni che transitano sugli attraversamenti pedonali o si trovano nelle loro immediate prossimità."
+    },
+    {
+      "id": "aaz-dare-ciclisti",
+      "text": "Agli attraversamenti ciclabili i conducenti devono dare la precedenza ai ciclisti, come fanno con i pedoni sulle strisce pedonali.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 11",
+      "quote": "In corrispondenza degli attraversamenti pedonali i conducenti dei veicoli devono dare la precedenza ai pedoni che si accingono ad attraversare la strada o che hanno iniziato l'attraversamento; analogo comportamento devono tenere i conducenti dei veicoli nei confronti dei ciclisti in corrispondenza degli attraversamenti ciclabili."
+    },
+    {
+      "id": "aaz-area-pedonale",
+      "text": "Il segnale area pedonale indica l'inizio della zona vietata alla circolazione dei veicoli; può contenere deroghe per le biciclette, per i veicoli al servizio di persone invalide o altre deroghe scritte nel pannello integrativo.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 13",
+      "quote": "Il segnale AREA PEDONALE (fig. II.320) indica l'inizio della zona interdetta alla circolazione dei veicoli; può contenere deroghe per i velocipedi, per i veicoli al servizio di persone invalide con limitate capacità motorie od altre deroghe, limitazioni od eccezioni riportate su pannello integrativo."
+    },
+    {
+      "id": "aaz-ztl",
+      "text": "Il segnale zona a traffico limitato indica l'inizio dell'area in cui l'accesso e la circolazione sono limitati nel tempo o a particolari categorie di veicoli; all'uscita c'è il segnale di fine.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 14",
+      "quote": "Il segnale ZONA A TRAFFICO LIMITATO (fig. II.322/a) indica l'inizio dell'area in cui l'accesso e la circolazione sono limitati nel tempo o a particolari categorie di veicoli. All'uscita viene posto il segnale FINE ZONA A TRAFFICO LIMITATO (fig. II.322/b)."
+    },
+    {
+      "id": "aaz-ztl-def",
+      "text": "Nella zona a traffico limitato l'accesso e la circolazione dei veicoli sono limitati a ore prestabilite o a particolari categorie di utenti e di veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 54",
+      "quote": "ZONA A TRAFFICO LIMITATO: area in cui l'accesso e la circolazione veicolare sono limitati ad ore prestabilite o a particolari categorie di utenti e di veicoli."
+    },
+    {
+      "id": "sss-frontale",
+      "text": "Il segnale senso unico frontale indica che la strada è a senso unico e che quindi i conducenti possono usarne l'intera larghezza.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 25",
+      "quote": "Il segnale SENSO UNICO FRONTALE (fig. II.349) … Il segnale indica che la strada è a senso unico e che quindi i conducenti possono utilizzarne l'intera larghezza."
+    },
+    {
+      "id": "sss-parallelo",
+      "text": "Il segnale senso unico parallelo si usa agli incroci per indicare che sulla strada che incroci la circolazione è a senso unico, e in quale senso.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 24",
+      "quote": "Il segnale SENSO UNICO PARALLELO (fig. II.348) deve essere usato nelle intersezioni per indicare che sulla strada intersecata la circolazione è regolata a senso unico, precisandone nel contempo il senso."
+    },
+    {
+      "id": "sss-senza-uscita",
+      "text": "Il segnale strada senza uscita, posto all'inizio di una strada, indica che quella strada è senza uscita per i veicoli.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 7",
+      "quote": "Il segnale STRADA SENZA USCITA (fig. II.309), posto all'inizio di una strada, indica che la stessa è senza uscita per i veicoli."
+    },
+    {
+      "id": "sss-preavviso",
+      "text": "Per segnalare l'incrocio con una strada senza uscita si usa il segnale preavviso di strada senza uscita, che disegna lo schema dei luoghi.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 7",
+      "quote": "Per segnalare l'intersezione di una strada con un'altra senza uscita si usa il segnale PREAVVISO DI STRADA SENZA USCITA (fig. II.310 e II.311). Le diverse figure rappresentano lo schema grafico più significativo della configurazione dei luoghi."
+    },
+    {
+      "id": "sia-svolta",
+      "text": "Il segnale svolta a sinistra preavvisa che, siccome all'incrocio successivo è vietato svoltare a sinistra, per andare a sinistra bisogna fare una manovra alternativa, di tipo semidiretto o indiretto.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 16",
+      "quote": "Il segnale SVOLTA A SINISTRA preavvisa la obbligatorietà di manovre alternative per svoltare a sinistra quando, alla intersezione successiva, vige il divieto di svolta a sinistra, predisponendo il conducente ad eseguire una svolta di tipo semidiretto (fig. II.325) o una svolta di tipo indiretto (fig. II.326)."
+    },
+    {
+      "id": "sia-inversione",
+      "text": "Il segnale inversione di marcia indica, su una strada a carreggiate separate, un'opera che passa sotto o sopra la strada e permette di tornare nella direzione da cui si arriva.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 16",
+      "quote": "Il segnale INVERSIONE DI MARCIA (fig. II.327) è da considerare variante di uso specifico del segnale di svolta a sinistra di tipo semidiretto ed è impiegato per indicare la presenza di un manufatto sotto o sovrappassante una strada a carreggiate separate per consentire il ritorno nella direzione di provenienza."
+    },
+    {
+      "id": "sia-autocarri",
+      "text": "Il preavviso di deviazione consigliata autocarri in transito presegnala l'itinerario consigliato ai veicoli di massa superiore a 3,5 t, perché non attraversino il centro abitato; nel punto della deviazione c'è il segnale direzione autocarri consigliata.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 26",
+      "quote": "Il segnale PREAVVISO DI DEVIAZIONE CONSIGLIATA AUTOCARRI IN TRANSITO (fig. II.350) deve essere usato per presegnalare l'itinerario consigliato ai veicoli di massa superiore a 3.5 t per evitare che attraversino un centro abitato o parte di esso. Nel punto della deviazione deve essere usato il segnale DIREZIONE AUTOCARRI CONSIGLIATA (fig. II.351)."
+    },
+    {
+      "id": "cor-uso",
+      "text": "Il segnale uso corsie indica come usare le singole corsie della carreggiata disponibili nel senso di marcia.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 19",
+      "quote": "Il segnale USO CORSIE (figg. da II.337 a II.340) indica le modalità per l'utilizzo delle singole corsie costituenti la carreggiata ovvero disponibili nel senso di marcia."
+    },
+    {
+      "id": "cor-variazione",
+      "text": "Il segnale variazione corsie disponibili segnala che il numero delle corsie nel senso di marcia diminuisce o aumenta.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 20",
+      "quote": "Il segnale VARIAZIONE CORSIE DISPONIBILI deve essere usato per segnalare una variazione del numero delle corsie disponibili nel senso di marcia in riduzione (figg. II.341 e II.343) ed in aumento (figg. II.342 e II.344)."
+    },
+    {
+      "id": "cor-minima",
+      "text": "Il segnale limite minimo di velocità obbliga i veicoli sulla corsia a cui si riferisce a rispettare la velocità minima indicata; chi non può raggiungerla non deve impegnare quella corsia.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 7",
+      "quote": "Il segnale LIMITE MINIMO DI VELOCITÀ (fig. II.85) deve essere usato per indicare che i veicoli circolanti sulla strada, o su una o più corsie di essa soggette al segnale, sono tenuti ad osservare il limite minimo indicato. I veicoli non suscettibili di sviluppare la velocità minima indicata non devono impegnare la strada o la parte di essa soggetta a detto segnale."
+    },
+    {
+      "id": "gpv-galleria",
+      "text": "Il segnale galleria indica l'inizio di una galleria, è installato prima dell'imbocco e può avere i pannelli con il nome e la lunghezza.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 10",
+      "quote": "Il segnale GALLERIA (fig. II.316) indica l'inizio di una galleria naturale o artificiale; l'eventuale denominazione e la lunghezza possono essere indicati mediante pannelli integrativi rispettivamente modello II.6 e modello II.2. … Il segnale è installato prima dell'imbocco della galleria."
+    },
+    {
+      "id": "gpv-galleria-norme",
+      "text": "Il segnale galleria ricorda le regole da seguire in galleria: accendere gli anabbaglianti, non fermarsi e non sostare, non fare inversione di marcia, spegnere il motore se ti fermi per il traffico.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 10",
+      "quote": "Il segnale ricorda le norme di comportamento da osservare nelle gallerie, e cioè: … a) accendere le luci anabbaglianti; … b) divieto di fermata e di sosta; … c) divieto di compiere inversioni di marcia; … d) spegnere il motore in caso di arresto per motivi di traffico."
+    },
+    {
+      "id": "gpv-ponte",
+      "text": "Il segnale ponte indica l'inizio di un ponte, viadotto o cavalcavia, è installato all'inizio del ponte e può avere i pannelli con il nome e la lunghezza in metri.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 11",
+      "quote": "Il segnale PONTE (fig. II.317) indica l'inizio di un ponte, viadotto, cavalcavia, sovrappasso e similari; può essere integrato da pannelli modello II.6 e modello II.2 indicanti il nome del ponte o del corso d'acqua attraversato, e la lunghezza dell'opera d'arte espressa in metri. È installato all'inizio del ponte."
+    },
+    {
+      "id": "gpv-consigliata",
+      "text": "Il segnale velocità consigliata indica la velocità che si consiglia di non superare quando traffico e tempo sono buoni; si mette su strade extraurbane e autostrade, per esempio su curve pericolose o tratti con vento forte, e alla fine del tratto c'è il segnale di fine velocità consigliata.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 8",
+      "quote": "Il segnale VELOCITÀ CONSIGLIATA (fig. II.312) indica la velocità che si consiglia di non superare in condizioni ottimali di traffico e di tempo meteorologico. Può essere installato su strade extraurbane ed autostrade, in corrispondenza, ad esempio di curve pericolose o di tratti soggetti a forti venti, con eventuale pannello integrativo modello II.2. Al termine del tratto segnalato deve essere installato il segnale di FINE VELOCITÀ CONSIGLIATA (figura II.313)."
+    },
+    {
+      "id": "lav-giallo-deviazioni",
+      "text": "Nei segnali di indicazione il fondo giallo è usato per i segnali temporanei di preavviso e di direzione che riguardano deviazioni, itinerari alternativi e variazioni di percorso dovuti a cantieri o a lavori sulla strada.",
+      "source": "reg-art-78",
+      "ref": "art. 78 c. 2",
+      "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo … giallo: per segnali temporanei di pericolo, di preavviso e di direzione relativi a deviazioni, itinerari alternativi e variazioni di percorso dovuti alla presenza di cantieri stradali o, comunque, di lavori sulla strada"
+    },
+    {
+      "id": "lav-transitabilita",
+      "text": "Il segnale di transitabilità presegnala lo stato temporaneo della transitabilità sulle strade di montagna e gli eventuali limiti di percorribilità; raccomanda pneumatici invernali o catene da neve, oppure impone le catene.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 18",
+      "quote": "Il segnale TRANSITABILITÀ (fig. II.330) presegnala lo stato temporaneo della transitabilità su strade di montagna, gli eventuali limiti di percorribilità, raccomanda pneumatici invernali o catene da neve, o impone queste ultime."
+    },
+    {
+      "id": "lav-aperto-chiuso",
+      "text": "Nel segnale di transitabilità, se il passo è chiuso il pannello «a» è rosso con la scritta «chiuso»; se il passo è aperto è verde con la scritta «aperto».",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 18",
+      "quote": "Se il passo o il tratto terminale della strada è chiuso, il pannello \"a\" mostra il rosso e reca l'iscrizione \"chiuso\" ripetuto nelle lingue indicate in figura. Se il passo è aperto, il pannello \"a\" mostra il verde e reca l'iscrizione \"aperto\""
+    },
+    {
+      "id": "lav-catene-obbligatorie",
+      "text": "Il segnale catene per neve obbligatorie impone di circolare, dal punto in cui è messo, con catene da neve o con pneumatici invernali; dentro il segnale di transitabilità mantiene il suo valore di obbligo.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 8",
+      "quote": "Il segnale CATENE PER NEVE OBBLIGATORIE (fig. II.87) deve essere usato per indicare l'obbligo di circolare, a partire dal punto di impianto del segnale, con catene da neve o con pneumatici invernali. Il segnale può essere inserito in alternativa entro quello di TRANSITABILITÀ mantenendo il proprio valore prescrittivo."
+    },
+    {
+      "id": "osp-ospedale",
+      "text": "Il segnale ospedale indica la vicinanza di ospedali, case di cura e cliniche, e invita chi è sulla strada a prendere le precauzioni dovute, in particolare a evitare i rumori.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 2",
+      "quote": "Il segnale OSPEDALE (fig. II.302) deve essere usato per indicare la vicinanza di ospedali, case di cura, cliniche, istituti di ricovero per ammalati; esso ha, fra l'altro, lo scopo di invitare gli utenti della strada ad adottare le precauzioni dovute ed in particolare ad evitare i rumori."
+    },
+    {
+      "id": "osp-freccia-ingresso",
+      "text": "I segnali di localizzazione dei luoghi di pubblico interesse si mettono all'altezza del punto segnalato e sono fatti dal simbolo e da una freccia orizzontale rivolta verso l'ingresso, su fondo bianco con cornice e freccia nera.",
+      "source": "reg-art-131",
+      "ref": "art. 131 c. 9-10",
+      "quote": "I segnali di localizzazione dei luoghi o zone di pubblico interesse … I segnali di cui al comma 9 sono posti perpendicolarmente all'asse stradale, all'altezza del punto segnalato e sono costituiti dal simbolo e da una freccia orizzontale rivolta verso l'ingresso. … Il colore del fondo è bianco, con cornice e freccia nera"
+    },
+    {
+      "id": "osp-marrone",
+      "text": "Nei segnali di indicazione il fondo marrone si usa per località o punti di interesse storico, artistico, culturale e turistico e per le denominazioni geografiche.",
+      "source": "reg-art-78",
+      "ref": "art. 78 c. 2",
+      "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo … marrone: per indicazioni di località o punti di interesse storico, artistico, culturale e turistico; per denominazioni geografiche, ecologiche, di ricreazione e per i camping"
+    },
+    {
+      "id": "cos-rifornimento",
+      "text": "Il segnale rifornimento indica un impianto di distribuzione di carburante lungo le strade extraurbane.",
+      "source": "reg-art-136",
+      "ref": "art. 136 c. 5",
+      "quote": "Il segnale RIFORNIMENTO (figg. II.356 e II.357) indica un impianto di distribuzione di carburante lungo la viabilità extraurbana."
+    },
+    {
+      "id": "cos-officina",
+      "text": "Il segnale assistenza meccanica indica un'officina meccanica o simile lungo le strade extraurbane.",
+      "source": "reg-art-136",
+      "ref": "art. 136 c. 3",
+      "quote": "Il segnale ASSISTENZA MECCANICA (fig. II.354) indica una officina meccanica o similari lungo la viabilità extraurbana."
+    },
+    {
+      "id": "cos-telefono",
+      "text": "Il segnale telefono indica un punto o posto telefonico pubblico lungo le strade extraurbane.",
+      "source": "reg-art-136",
+      "ref": "art. 136 c. 4",
+      "quote": "Il segnale TELEFONO (fig. II.355) indica un punto o posto telefonico pubblico lungo la viabilità extraurbana."
+    },
+    {
+      "id": "cos-sos",
+      "text": "Il segnale SOS localizza un dispositivo di chiamata di soccorso o di assistenza.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 5",
+      "quote": "Il segnale SOS (fig. II.305) localizza un dispositivo di chiamata di soccorso o di assistenza."
+    },
+    {
+      "id": "csp-piazzola",
+      "text": "Il segnale piazzola indica che a lato della carreggiata c'è una piazzola per fare una fermata; si mette circa 10 metri prima dell'inizio della piazzola.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 17",
+      "quote": "Il segnale PIAZZOLA (figg. II.328 e II.329) indica l'esistenza di una piazzola a lato della carreggiata per effettuare una fermata. … È installato a circa 10 metri prima dell'inizio della piazzola."
+    },
+    {
+      "id": "tat-scuolabus",
+      "text": "Il segnale scuolabus, sul bordo del marciapiede, indica la fermata dello scuolabus; messo all'esterno di un autobus, segnala che quell'autobus trasporta bambini da e per la scuola.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 4",
+      "quote": "Il segnale SCUOLABUS (fig. II.304) posto sul bordo del marciapiede indica la fermata dello scuolabus. … Se posto all'esterno di un autobus segnala che esso è adibito al trasporto di bambini da e per la scuola."
+    },
+    {
+      "id": "tat-fermata-autobus",
+      "text": "Il segnale fermata autobus indica le fermate dei servizi di autobus di pubblico trasporto extraurbani; lo spazio blu sotto il simbolo può riportare le linee in transito, le destinazioni e gli orari, oppure si aggiunge un pannello. Si può usare anche nei centri abitati.",
+      "source": "reg-art-136",
+      "ref": "art. 136 c. 6",
+      "quote": "Il segnale FERMATA AUTOBUS (fig. II.358) indica i punti di fermata degli autoservizi di pubblico trasporto extraurbani. Lo spazio blu sottostante al quadrato bianco col simbolo nero può essere utilizzato per l'indicazione dei servizi in transito, loro destinazioni ed eventuali orari. Se tale spazio non è sufficiente, il segnale è integrato con un pannello modello II.6 avente le dimensioni della tabella II.9. Il segnale può essere usato anche lungo le strade entro il centro abitato."
+    },
+    {
+      "id": "csp-campeggio",
+      "text": "Il segnale campeggio indica la vicinanza di una struttura attrezzata e autorizzata per piantare le tende e per la sosta di caravan e autocaravan.",
+      "source": "reg-art-136",
+      "ref": "art. 136 c. 11",
+      "quote": "Il segnale CAMPEGGIO (fig. II.363) indica la vicinanza di una struttura ricettiva attrezzata ed autorizzata per l'attendamento di campeggiatori e la sosta di caravan e auto-caravan."
+    }
+  ]
+}

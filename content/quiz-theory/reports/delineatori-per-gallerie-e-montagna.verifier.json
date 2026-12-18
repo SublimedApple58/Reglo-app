@@ -1,0 +1,167 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:26:36.787Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 16423,
+    "outputTokens": 2464,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1005
+  },
+  "answers": [
+    {
+      "id": 94614,
+      "answer": "V",
+      "evidence": "Segnale: Delineatore per galleria a senso unico (pannello giallo rifrangente) | Li trovi ai lati della carreggiata, mai in mezzo."
+    },
+    {
+      "id": 94615,
+      "answer": "V",
+      "evidence": "due delineatori speciali, segnali complementari | Se il pannello è giallo, la galleria è a senso unico."
+    },
+    {
+      "id": 94617,
+      "answer": "V",
+      "evidence": "due delineatori speciali, segnali complementari che ti mostrano dove corre la strada"
+    },
+    {
+      "id": 94618,
+      "answer": "F",
+      "evidence": "Non segnala un incrocio, una strada chiusa o un ostacolo"
+    },
+    {
+      "id": 94619,
+      "answer": "F",
+      "evidence": "Non segnala un incrocio, una strada chiusa o un ostacolo"
+    },
+    {
+      "id": 94620,
+      "answer": "F",
+      "evidence": "Li trovi ai lati della carreggiata, mai in mezzo. | Non segnala un incrocio, una strada chiusa o un ostacolo"
+    },
+    {
+      "id": 94621,
+      "answer": "F",
+      "evidence": "non divide le corsie"
+    },
+    {
+      "id": 94622,
+      "answer": "F",
+      "evidence": "non è il pannello che annuncia un passaggio a livello"
+    },
+    {
+      "id": 94623,
+      "answer": "F",
+      "evidence": "Non ha luce propria: è rifrangente e brilla quando lo illuminano i tuoi fari."
+    },
+    {
+      "id": 94624,
+      "answer": "V",
+      "evidence": "Lo trovi ai lati della carreggiata sulle strade di montagna dove nevica molto"
+    },
+    {
+      "id": 94625,
+      "answer": "V",
+      "evidence": "due delineatori speciali, segnali complementari che ti mostrano dove corre la strada"
+    },
+    {
+      "id": 94626,
+      "answer": "V",
+      "evidence": "Lo trovi ai lati della carreggiata sulle strade di montagna dove nevica molto"
+    },
+    {
+      "id": 94627,
+      "answer": "V",
+      "evidence": "ti fa vedere dove finisce la strada anche quando tutto è bianco"
+    },
+    {
+      "id": 94628,
+      "answer": "F",
+      "evidence": "non segna una fermata dell'autobus o delle strisce pedonali"
+    },
+    {
+      "id": 94629,
+      "answer": "F",
+      "evidence": "Stanno ai lati della carreggiata, non al centro"
+    },
+    {
+      "id": 94630,
+      "answer": "F",
+      "evidence": "non segna una fermata dell'autobus o delle strisce pedonali"
+    },
+    {
+      "id": 94631,
+      "answer": "F",
+      "evidence": "non serve per legarci la bici"
+    },
+    {
+      "id": 94632,
+      "answer": "F",
+      "evidence": "Serve per la neve, non a sostituire il guardrail."
+    },
+    {
+      "id": 94633,
+      "answer": "F",
+      "evidence": "Non è un divieto di sosta"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

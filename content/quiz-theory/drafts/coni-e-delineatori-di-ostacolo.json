@@ -1,0 +1,135 @@
+{
+  "topicSlug": "coni-e-delineatori-di-ostacolo",
+  "chapterNumber": 9,
+  "title": "Ostacoli, isole di traffico e coni",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 34, 175, 177; CdS art. 42 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 09019, 09005 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "cdo-ostacoli",
+      "text": "I segnali complementari servono a evidenziare gli ostacoli che stanno sulla carreggiata o accanto.",
+      "source": "cds-art-42",
+      "ref": "art. 42 c. 1",
+      "quote": "I segnali complementari sono destinati ad evidenziare o rendere noto: … ostacoli posti sulla carreggiata o ad essa adiacenti"
+    },
+    {
+      "id": "cdo-notte",
+      "text": "Gli ostacoli che non si possono eliminare si segnalano quando serve renderli più visibili, soprattutto di notte.",
+      "source": "reg-art-175",
+      "ref": "art. 175 c. 1",
+      "quote": "Gli ostacoli, le anomalie e i punti critici stradali, ove non siano eliminabili, devono essere segnalati in tutti i casi in cui sia giudicato necessario a causa della loro posizione aumentarne la visibilità, particolarmente nelle ore notturne."
+    },
+    {
+      "id": "cdo-entro",
+      "text": "Se l'ostacolo è dentro la carreggiata e non è chiaro da che lato passare, si mettono i segnali di passaggio obbligatorio o consentito rivolti dal lato dove si passa.",
+      "source": "reg-art-175",
+      "ref": "art. 175 c. 3",
+      "quote": "Quando l'ostacolo è localizzato entro la carreggiata, e vi sia incertezza da quale lato transitare, devono essere posti i prescritti segnali di passaggi obbligatori o consentiti (figg. II.82/a, II.82/b e II.83) diretti dalla parte dove i veicoli devono o possono transitare."
+    },
+    {
+      "id": "cdo-testata",
+      "text": "La testata di un'isola di traffico si segnala con un dispositivo a luce propria o con un dispositivo a luce riflessa giallo.",
+      "source": "reg-art-177",
+      "ref": "art. 177 c. 5",
+      "quote": "La testata delle isole di traffico deve essere segnalata mediante il dispositivo a luce propria di cui all'articolo 170, comma 5, o con dispositivo a luce riflessa di colore giallo."
+    },
+    {
+      "id": "cdo-delineatore",
+      "text": "I dispositivi a luce riflessa si chiamano delineatori speciali di ostacolo: sono di solito semicircolari, per vederli bene da più direzioni, e sono completamente rifrangenti.",
+      "source": "reg-art-177",
+      "ref": "art. 177 c. 6",
+      "quote": "I dispositivi a luce riflessa, denominati delineatori speciali di ostacolo (fig. II.472), sono in genere a sezione semicircolare, per consentire una buona individuazione da diverse posizioni di avvicinamento … Devono essere completamente rifrangenti"
+    },
+    {
+      "id": "cdo-passaggi",
+      "text": "Quando segnala la testata di un'isola di traffico, il delineatore speciale di ostacolo va accoppiato ai segnali di passaggio obbligatorio o consentito.",
+      "source": "reg-art-177",
+      "ref": "art. 177 c. 7",
+      "quote": "Quando viene segnalata la testata o i fronti delle isole di traffico, il delineatore speciale di ostacolo deve essere accoppiato ai vari segnali indicanti i passaggi obbligatori o consentiti"
+    },
+    {
+      "id": "cdo-cono",
+      "text": "Il cono si usa per delimitare zone di lavoro o di manutenzione che durano non più di due giorni, per tracciare la segnaletica orizzontale, per le aree di incidenti, per incanalamenti temporanei ai posti di blocco, per separare in modo provvisorio i sensi di marcia e per delimitare ostacoli provvisori.",
+      "source": "reg-art-34",
+      "ref": "art. 34 c. 1",
+      "quote": "Il CONO (fig. II.396) deve essere usato per delimitare ed evidenziare zone di lavoro o operazioni di manutenzione di durata non superiore ai due giorni , per il tracciamento di segnaletica orizzontale, per indicare le aree interessate da incidenti, gli incanalamenti temporanei per posti di blocco, la separazione provvisoria di opposti sensi di marcia e delimitazione di ostacoli provvisori."
+    },
+    {
+      "id": "cdo-cono-aspetto",
+      "text": "Il cono è di gomma o plastica, rosso con anelli bianchi retroriflettenti.",
+      "source": "reg-art-34",
+      "ref": "art. 34 c. 1",
+      "quote": "Il cono deve essere costituito da materiali flessibili quali gomma o plastica. È di colore rosso con anelli di colore bianco retroriflettenti"
+    },
+    {
+      "id": "cdo-flessibile",
+      "text": "Per le zone di lavoro che durano più di due giorni si usa il delineatore flessibile.",
+      "source": "reg-art-34",
+      "ref": "art. 34 c. 2",
+      "quote": "Il DELINEATORE FLESSIBILE (fig. II.397) deve essere usato per delimitare i sensi di marcia contigui, opposti o paralleli, o per delimitare zone di lavoro di durata superiore ai due giorni."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Un'isola di traffico, uno spartitraffico o un ostacolo in mezzo alla strada sono pericolosi soprattutto di notte, quando li vedi tardi. Per questo si segnalano con dispositivi che li fanno risaltare e ti dicono da che parte passare."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/299.gif",
+      "name": "Delineatore speciale di ostacolo (giallo rifrangente, con il segnale di passaggio obbligatorio)",
+      "explanation": "Segnala la testata di un'isola di traffico o un ostacolo: è a luce riflessa, gialla, e va con il segnale di passaggio obbligatorio o consentito."
+    },
+    {
+      "type": "heading",
+      "text": "Isole e ostacoli"
+    },
+    {
+      "type": "text",
+      "text": "Il delineatore speciale di ostacolo sta dentro la carreggiata, sulla punta dell'isola di traffico o davanti all'ostacolo, non ai lati della strada né fuori dalla carreggiata. Può segnare l'inizio di un'isola di traffico. È semicircolare, così lo vedi bene da più direzioni."
+    },
+    {
+      "type": "text",
+      "text": "Non ha luce propria: è tutto rifrangente e brilla con la luce dei tuoi fari, per farsi vedere di notte. Insieme c'è il segnale di passaggio obbligatorio o consentito: la freccia ti dice da che lato passare. Non separa una pista ciclabile e non annuncia corsie per bus o taxi."
+    },
+    {
+      "type": "heading",
+      "text": "Il cono"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/278.gif",
+      "name": "Cono (rosso con anelli bianchi)",
+      "explanation": "Delimita zone di lavoro brevi, aree di incidenti, separazioni provvisorie dei sensi di marcia e ostacoli provvisori."
+    },
+    {
+      "type": "text",
+      "text": "Il cono lo trovi sulla carreggiata, per situazioni che durano poco: lavori o manutenzioni di al massimo due giorni, strisce da ridipingere, un incidente, un posto di blocco, una deviazione provvisoria o i sensi di marcia separati per un po'. Delimita anche un ostacolo provvisorio sulla strada."
+    },
+    {
+      "type": "text",
+      "text": "Per lavori che durano più di due giorni si usa un altro dispositivo, il delineatore flessibile. Il cono non riserva parcheggi, non c'entra con la neve e non separa la strada da una pista ciclabile."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Delineatore di ostacolo: dentro la carreggiata, rifrangente, senza luce propria.",
+        "Cono: lavori di al massimo due giorni, incidenti, sensi di marcia separati per poco.",
+        "Il cono sta sulla carreggiata, non segna ostacoli fuori dalla strada."
+      ]
+    }
+  ]
+}

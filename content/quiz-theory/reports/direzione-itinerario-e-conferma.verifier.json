@@ -1,0 +1,302 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:08:32.397Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 27262,
+    "outputTokens": 4423,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1859
+  },
+  "answers": [
+    {
+      "id": 93897,
+      "answer": "V",
+      "evidence": "Segnale: Segnale di conferma autostradale (fondo verde): FIRENZE 180, BOLOGNA 285, MILANO 472."
+    },
+    {
+      "id": 93898,
+      "answer": "V",
+      "evidence": "per ogni località, i chilometri che mancano, nell'ordine in cui le incontri"
+    },
+    {
+      "id": 93899,
+      "answer": "V",
+      "evidence": "Lo stesso cartello a fondo blu sta sulle strade extraurbane."
+    },
+    {
+      "id": 93900,
+      "answer": "V",
+      "evidence": "Nel cartello verde, in autostrada, mancano 180 km a Firenze"
+    },
+    {
+      "id": 93901,
+      "answer": "V",
+      "evidence": "mancano 180 km a Firenze, 285 a Bologna, 472 a Milano"
+    },
+    {
+      "id": 93902,
+      "answer": "V",
+      "evidence": "Nel cartello verde, in autostrada, mancano 180 km a Firenze, 285 a Bologna, 472 a Milano"
+    },
+    {
+      "id": 93903,
+      "answer": "F",
+      "evidence": "non tutte si raggiungono dal primo casello"
+    },
+    {
+      "id": 93904,
+      "answer": "F",
+      "evidence": "non numeri di strade, non chilometri già fatti"
+    },
+    {
+      "id": 93905,
+      "answer": "F",
+      "evidence": "non numeri di strade, non chilometri già fatti, non aree di servizio"
+    },
+    {
+      "id": 93906,
+      "answer": "F",
+      "evidence": "Nella conferma il numero dopo il nome sono i chilometri che mancano"
+    },
+    {
+      "id": 93907,
+      "answer": "F",
+      "evidence": "non numeri di strade, non chilometri già fatti"
+    },
+    {
+      "id": 93908,
+      "answer": "F",
+      "evidence": "Verde = autostrada, blu = extraurbana | Lo stesso cartello a fondo blu sta sulle strade extraurbane."
+    },
+    {
+      "id": 94115,
+      "answer": "V",
+      "evidence": "Per Bologna prosegui diritto sulla A1"
+    },
+    {
+      "id": 94116,
+      "answer": "V",
+      "evidence": "diritto A1 BOLOGNA, a sinistra Linate (aeroporto)"
+    },
+    {
+      "id": 94117,
+      "answer": "V",
+      "evidence": "per l'aeroporto di Linate esci a sinistra"
+    },
+    {
+      "id": 94118,
+      "answer": "V",
+      "evidence": "è uno svincolo autostradale, non un incrocio su strada extraurbana"
+    },
+    {
+      "id": 94119,
+      "answer": "V",
+      "evidence": "Per Bologna prosegui diritto sulla A1"
+    },
+    {
+      "id": 94120,
+      "answer": "F",
+      "evidence": "è uno svincolo autostradale, non un incrocio su strada extraurbana"
+    },
+    {
+      "id": 94121,
+      "answer": "F",
+      "evidence": "Non vieta svolte, non obbliga a cambiare corsia"
+    },
+    {
+      "id": 94122,
+      "answer": "F",
+      "evidence": "A1 (numero dell'autostrada, non una distanza)"
+    },
+    {
+      "id": 94123,
+      "answer": "F",
+      "evidence": "Non vieta svolte, non obbliga a cambiare corsia"
+    },
+    {
+      "id": 94124,
+      "answer": "F",
+      "evidence": "non sta all'ingresso dell'aeroporto"
+    },
+    {
+      "id": 94125,
+      "answer": "F",
+      "evidence": "a sinistra Linate (aeroporto)"
+    },
+    {
+      "id": 94126,
+      "answer": "V",
+      "evidence": "Diritto vai a Milano, a destra al centro"
+    },
+    {
+      "id": 94127,
+      "answer": "V",
+      "evidence": "diritto MILANO, a destra centro"
+    },
+    {
+      "id": 94128,
+      "answer": "V",
+      "evidence": "Diritto vai a Milano, a destra al centro: il simbolo a cerchi è il centro città"
+    },
+    {
+      "id": 94129,
+      "answer": "V",
+      "evidence": "Fondo bianco: sei in città."
+    },
+    {
+      "id": 94130,
+      "answer": "V",
+      "evidence": "Diritto vai a Milano, a destra al centro"
+    },
+    {
+      "id": 94131,
+      "answer": "F",
+      "evidence": "Non sta solo su strade a senso unico"
+    },
+    {
+      "id": 94132,
+      "answer": "F",
+      "evidence": "il simbolo a cerchi è il centro città, non un poligono di tiro"
+    },
+    {
+      "id": 94133,
+      "answer": "F",
+      "evidence": "non annuncia strade secondarie o la fine del doppio senso"
+    },
+    {
+      "id": 94134,
+      "answer": "F",
+      "evidence": "non annuncia strade secondarie o la fine del doppio senso"
+    },
+    {
+      "id": 94135,
+      "answer": "F",
+      "evidence": "non un poligono di tiro o un centro commerciale"
+    },
+    {
+      "id": 94136,
+      "answer": "V",
+      "evidence": "Sulle autostrade e sulle strade extraurbane principali, prima di un'uscita, trovi il segnale di itinerario"
+    },
+    {
+      "id": 94137,
+      "answer": "V",
+      "evidence": "Il pannello «500 m» è la distanza dal cartello all'uscita per Frosinone"
+    },
+    {
+      "id": 94138,
+      "answer": "V",
+      "evidence": "elenca le località, anche lontane, e i luoghi turistici che raggiungi uscendo lì"
+    },
+    {
+      "id": 94139,
+      "answer": "V",
+      "evidence": "Le mete turistiche stanno nei riquadri marroni."
+    },
+    {
+      "id": 94140,
+      "answer": "V",
+      "evidence": "Il pannello «500 m» è la distanza dal cartello all'uscita per Frosinone"
+    },
+    {
+      "id": 94141,
+      "answer": "F",
+      "evidence": "Il cartello non sta all'uscita dal comune"
+    },
+    {
+      "id": 94142,
+      "answer": "F",
+      "evidence": "è la distanza dal cartello all'uscita per Frosinone, non da Frosinone"
+    },
+    {
+      "id": 94143,
+      "answer": "F",
+      "evidence": "non da Frosinone o dalle altre località"
+    },
+    {
+      "id": 94144,
+      "answer": "F",
+      "evidence": "non dice che la strada finisce lì"
+    },
+    {
+      "id": 94145,
+      "answer": "F",
+      "evidence": "non segna un centro abitato"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

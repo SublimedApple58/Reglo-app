@@ -1,0 +1,158 @@
+{
+  "topicSlug": "uso-e-variazione-delle-corsie",
+  "chapterNumber": 8,
+  "title": "Uso delle corsie e variazione del numero di corsie",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 78, 117, 122, 135, 140; CdS artt. 7, 142 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 08050, 08051, 08052, 08053, 08054 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "cor-uso",
+      "text": "Il segnale uso corsie indica come usare le singole corsie della carreggiata disponibili nel senso di marcia.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 19",
+      "quote": "Il segnale USO CORSIE (figg. da II.337 a II.340) indica le modalità per l'utilizzo delle singole corsie costituenti la carreggiata ovvero disponibili nel senso di marcia."
+    },
+    {
+      "id": "cor-variazione",
+      "text": "Il segnale variazione corsie disponibili segnala che il numero delle corsie nel senso di marcia diminuisce o aumenta.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 20",
+      "quote": "Il segnale VARIAZIONE CORSIE DISPONIBILI deve essere usato per segnalare una variazione del numero delle corsie disponibili nel senso di marcia in riduzione (figg. II.341 e II.343) ed in aumento (figg. II.342 e II.344)."
+    },
+    {
+      "id": "cor-pannello",
+      "text": "Come preavviso, il segnale variazione corsie si usa con il pannello integrativo che indica la distanza in metri.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 1 e 20",
+      "quote": "pannello integrativo modello II.1, indicante la distanza in metri tra il segnale e il luogo indicato. … Il segnale VARIAZIONE CORSIE DISPONIBILI deve essere usato per segnalare una variazione del numero delle corsie disponibili nel senso di marcia … Il segnale di preavviso, costituito da analogo segnale completo di pannello modello II.1"
+    },
+    {
+      "id": "cor-colori",
+      "text": "Nei segnali di indicazione il fondo è verde per le autostrade, blu per le strade extraurbane, bianco per le strade urbane.",
+      "source": "reg-art-78",
+      "ref": "art. 78 c. 2",
+      "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo, fatte salve le eccezioni espressamente previste: … a) verde: per le autostrade o per avviare ad esse; … b) blu: per le strade extraurbane o per avviare ad esse; … c) bianco: per le strade urbane"
+    },
+    {
+      "id": "cor-35t",
+      "text": "Il segnale di transito vietato ai veicoli di massa a pieno carico superiore a 3,5 t vale per quelli non adibiti al trasporto di persone.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. i",
+      "quote": "il segnale TRANSITO VIETATO AI VEICOLI DI MASSA A PIENO CARICO SUPERIORE A 3,5 t indicata dalla carta di circolazione (fig. II.60/a) non adibiti al trasporto di persone"
+    },
+    {
+      "id": "cor-minima",
+      "text": "Il segnale limite minimo di velocità obbliga i veicoli sulla corsia a cui si riferisce a rispettare la velocità minima indicata; chi non può raggiungerla non deve impegnare quella corsia.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 7",
+      "quote": "Il segnale LIMITE MINIMO DI VELOCITÀ (fig. II.85) deve essere usato per indicare che i veicoli circolanti sulla strada, o su una o più corsie di essa soggette al segnale, sono tenuti ad osservare il limite minimo indicato. I veicoli non suscettibili di sviluppare la velocità minima indicata non devono impegnare la strada o la parte di essa soggetta a detto segnale."
+    },
+    {
+      "id": "cor-130",
+      "text": "In autostrada la velocità massima non può superare i 130 km/h.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "la velocità massima non può superare i 130 km/h per le autostrade"
+    },
+    {
+      "id": "cor-bus",
+      "text": "Nei centri abitati i comuni possono riservare singole corsie ai veicoli dei servizi pubblici di trasporto.",
+      "source": "cds-art-7",
+      "ref": "art. 7 c. 1 lett. i",
+      "quote": "Nei centri abitati i comuni possono, con ordinanza del sindaco: … i) riservare strade o singole corsie alla circolazione dei veicoli adibiti a servizi pubblici di trasporto"
+    },
+    {
+      "id": "cor-gialla",
+      "text": "Le corsie riservate, se non sono protette da cordoli, sono separate dalle altre da una striscia bianca e una gialla continue affiancate, con la gialla dal lato della corsia riservata.",
+      "source": "reg-art-140",
+      "ref": "art. 140 c. 6",
+      "quote": "Le corsie riservate, qualora non protette da elementi in elevazione sulla pavimentazione, sono separate dalle altre corsie di marcia mediante due strisce continue affiancate, una bianca di 12 cm di larghezza ed una gialla di 30 cm, distanziate tra loro di 12 cm; la striscia gialla deve essere posta sul lato della corsia riservata"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il cartello con una freccia per ogni corsia ti dice come usare le corsie del tuo senso di marcia: chi sta dove, a che velocità minima, se una corsia finisce o si aggiunge. Il fondo ti dice dove sei: verde in autostrada, blu fuori città, bianco in città."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/242.gif",
+      "name": "Uso corsie (fondo blu, due frecce; sulla sinistra il divieto di transito ai veicoli merci oltre 3,5 t)",
+      "explanation": "Indica come usare le corsie: su quella di sinistra è vietato il transito ai veicoli oltre 3,5 t che non trasportano persone."
+    },
+    {
+      "type": "heading",
+      "text": "Chi va in quale corsia"
+    },
+    {
+      "type": "text",
+      "text": "Fondo blu: strada extraurbana, due corsie nello stesso senso. Sulla freccia di sinistra c'è il divieto per i camion oltre 3,5 tonnellate: quelli stanno a destra. Auto e moto usano tutte e due le corsie. Il divieto non tocca i camion più leggeri né gli autobus, che portano persone, e non fa sorpassare a destra nessuno."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/243.gif",
+      "name": "Uso corsie in autostrada (fondo verde, tre frecce; minimo 90 km/h a sinistra, minimo 60 km/h al centro, destra libera)",
+      "explanation": "In autostrada indica le velocità minime obbligatorie delle corsie: chi non le raggiunge non deve usare quelle corsie."
+    },
+    {
+      "type": "text",
+      "text": "I numeri nel cerchio blu sono velocità minime obbligatorie, non consigli. A sinistra vai almeno a 90, al centro almeno a 60. A 100 km/h puoi stare al centro; a 80 non stai a sinistra; a 50 resti a destra. Non autorizza i 160: in autostrada il massimo è 130. Le frecce vanno tutte nello stesso senso: non è un doppio senso."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/245.gif",
+      "name": "Uso corsie in città (fondo bianco, tre frecce nere; corsia di destra oltre la linea gialla con autobus nel cerchio blu)",
+      "explanation": "In città indica come usare le corsie: quella di destra è riservata agli autobus del servizio pubblico di trasporto."
+    },
+    {
+      "type": "text",
+      "text": "Fondo bianco: sei in città, non in autostrada. La corsia di destra, oltre la linea gialla, è riservata agli autobus del trasporto pubblico urbano; le altre sono per tutti. Non ammette i taxi, non è una pista ciclabile e non fa sorpassare a destra gli autobus."
+    },
+    {
+      "type": "heading",
+      "text": "Corsie che cambiano"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/247.gif",
+      "name": "Aumento delle corsie (fondo blu, da una a due corsie: si aggiunge la corsia di destra)",
+      "explanation": "Segnala che il numero delle corsie nel tuo senso di marcia aumenta: da una si passa a due."
+    },
+    {
+      "type": "text",
+      "text": "Su una strada extraurbana (blu) le corsie passano da una a due; sotto può esserci un pannello con la distanza in metri. Non annuncia un cavalcavia per l'inversione, una preselezione, una corsia di decelerazione, un ostacolo da aggirare o un obbligo di svolta, e non fa sorpassare a destra."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/248.gif",
+      "name": "Riduzione delle corsie in autostrada (fondo verde, da tre a due: la corsia di destra confluisce a sinistra)",
+      "explanation": "Segnala che il numero delle corsie nel tuo senso di marcia diminuisce: da tre si passa a due."
+    },
+    {
+      "type": "text",
+      "text": "In autostrada (verde) le corsie scendono da tre a due: la carreggiata si stringe, quindi rallenta e spostati con calma. Anche qui può esserci il pannello con la distanza. Non indica lavori, un obbligo di svolta, un cavalcavia per tornare indietro o veicoli in entrata a cui dare la precedenza."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Verde = autostrada, blu = extraurbana, bianco = città: il fondo ti dice dove sei.",
+        "Numeri nel cerchio blu = velocità minime della corsia, non consigliate.",
+        "Il divieto oltre 3,5 t sulla corsia di sinistra riguarda i camion pesanti, non gli autobus.",
+        "Le frecce che si uniscono o si aprono indicano solo meno o più corsie."
+      ]
+    }
+  ]
+}

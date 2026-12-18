@@ -1,0 +1,217 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:06:46.590Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 20693,
+    "outputTokens": 3314,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1359
+  },
+  "answers": [
+    {
+      "id": 94347,
+      "answer": "V",
+      "evidence": "il disegno ti mostra il giro da fare per prendere la strada di sinistra"
+    },
+    {
+      "id": 94348,
+      "answer": "V",
+      "evidence": "All'incrocio che arriva la svolta a sinistra diretta è vietata"
+    },
+    {
+      "id": 94349,
+      "answer": "V",
+      "evidence": "Chi va diritto o a destra prosegue normalmente"
+    },
+    {
+      "id": 94350,
+      "answer": "V",
+      "evidence": "il cartello non vieta la destra"
+    },
+    {
+      "id": 94351,
+      "answer": "V",
+      "evidence": "Riguarda chi vuole andare a sinistra"
+    },
+    {
+      "id": 94352,
+      "answer": "F",
+      "evidence": "non ti obbliga a svoltare a sinistra"
+    },
+    {
+      "id": 94353,
+      "answer": "F",
+      "evidence": "Non indica un parcheggio né il percorso degli autobus"
+    },
+    {
+      "id": 94354,
+      "answer": "F",
+      "evidence": "Riguarda chi vuole andare a sinistra, bici e ciclomotori compresi"
+    },
+    {
+      "id": 94355,
+      "answer": "F",
+      "evidence": "il cartello non vieta la destra"
+    },
+    {
+      "id": 94356,
+      "answer": "F",
+      "evidence": "Non indica un parcheggio né il percorso degli autobus"
+    },
+    {
+      "id": 94357,
+      "answer": "V",
+      "evidence": "Su una strada a carreggiate separate indica il cavalcavia o il sottopassaggio che permette di tornare nella direzione da cui arrivi"
+    },
+    {
+      "id": 94358,
+      "answer": "V",
+      "evidence": "Su una strada a carreggiate separate indica il cavalcavia o il sottopassaggio che permette di tornare nella direzione da cui arrivi"
+    },
+    {
+      "id": 94359,
+      "answer": "V",
+      "evidence": "Lo trovi sulle strade a carreggiate separate"
+    },
+    {
+      "id": 94360,
+      "answer": "V",
+      "evidence": "più avanti c'è un cavalcavia o un sottopassaggio per tornare indietro"
+    },
+    {
+      "id": 94361,
+      "answer": "V",
+      "evidence": "in autostrada lo stesso segnale ha il fondo verde"
+    },
+    {
+      "id": 94362,
+      "answer": "F",
+      "evidence": "Non indica lavori, un lungo rettilineo"
+    },
+    {
+      "id": 94363,
+      "answer": "F",
+      "evidence": "Non indica lavori, un lungo rettilineo"
+    },
+    {
+      "id": 94364,
+      "answer": "F",
+      "evidence": "l'inizio di una strada extraurbana principale o un incrocio a raso"
+    },
+    {
+      "id": 94365,
+      "answer": "F",
+      "evidence": "su queste strade gli incroci allo stesso livello non ci sono"
+    },
+    {
+      "id": 94366,
+      "answer": "F",
+      "evidence": "Non ti obbliga a tornare indietro"
+    },
+    {
+      "id": 94423,
+      "answer": "V",
+      "evidence": "Consiglia ai veicoli disegnati, mezzi pesanti oltre 3,5 t, la strada da prendere"
+    },
+    {
+      "id": 94424,
+      "answer": "V",
+      "evidence": "Segnale: Deviazione consigliata autocarri in transito"
+    },
+    {
+      "id": 94425,
+      "answer": "V",
+      "evidence": "Il cartello consiglia ad autotreni e autoarticolati in transito di girare a destra"
+    },
+    {
+      "id": 94426,
+      "answer": "V",
+      "evidence": "È un consiglio, non un obbligo"
+    },
+    {
+      "id": 94427,
+      "answer": "V",
+      "evidence": "consiglia ad autotreni e autoarticolati in transito di girare a destra, per non passare dentro il centro abitato"
+    },
+    {
+      "id": 94428,
+      "answer": "F",
+      "evidence": "non impone di svoltare subito e non vieta niente"
+    },
+    {
+      "id": 94429,
+      "answer": "F",
+      "evidence": "Non indica la direzione del centro, né di sorpassare a destra"
+    },
+    {
+      "id": 94430,
+      "answer": "F",
+      "evidence": "Non indica la direzione del centro"
+    },
+    {
+      "id": 94431,
+      "answer": "F",
+      "evidence": "È un consiglio, non un obbligo: non impone di svoltare subito"
+    },
+    {
+      "id": 94432,
+      "answer": "F",
+      "evidence": "È un consiglio, non un obbligo: non impone di svoltare subito"
+    },
+    {
+      "id": 94433,
+      "answer": "F",
+      "evidence": "o di cambiare corsia per un ostacolo"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

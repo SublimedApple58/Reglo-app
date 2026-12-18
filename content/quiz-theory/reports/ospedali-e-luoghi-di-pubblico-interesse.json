@@ -1,0 +1,130 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "ospedali-e-luoghi-di-pubblico-interesse",
+  "checkedAt": "2026-12-18T22:09:12.617Z",
+  "blocksHash": "a0a5e89dd1dfcf98ec6c68fb0ec89f68e018d61e4bb34ce93ed2932729bddd4e",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 39,
+    "total": 39,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 10,
+    "total": 10,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-131",
+        "ref": "art. 131 c. 9",
+        "quote": "I segnali di localizzazione dei luoghi o zone di pubblico interesse, non altrimenti individuabili, possono essere installati in corrispondenza dei posti di pronto soccorso, stazioni, posti di polizia o carabinieri, informazioni, ospedale, comune, polizia municipale, ecc..",
+        "textHash": "33ff2c55fd706a87bce8b7381ebcb5a51c84106708f1946ffa05f16f8b33f6fa",
+        "found": true,
+        "claim": "osp-localizzazione"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-131",
+        "ref": "art. 131 c. 9-10",
+        "quote": "I segnali di localizzazione dei luoghi o zone di pubblico interesse … I segnali di cui al comma 9 sono posti perpendicolarmente all'asse stradale, all'altezza del punto segnalato e sono costituiti dal simbolo e da una freccia orizzontale rivolta verso l'ingresso. … Il colore del fondo è bianco, con cornice e freccia nera",
+        "textHash": "33ff2c55fd706a87bce8b7381ebcb5a51c84106708f1946ffa05f16f8b33f6fa",
+        "found": true,
+        "claim": "osp-freccia-ingresso"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 2",
+        "quote": "Il segnale OSPEDALE (fig. II.302) deve essere usato per indicare la vicinanza di ospedali, case di cura, cliniche, istituti di ricovero per ammalati; esso ha, fra l'altro, lo scopo di invitare gli utenti della strada ad adottare le precauzioni dovute ed in particolare ad evitare i rumori.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "osp-ospedale"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-136",
+        "ref": "art. 136 c. 2",
+        "quote": "Il segnale di PRONTO SOCCORSO (fig. II.353) indica un posto sanitario organizzato per interventi di primo soccorso.",
+        "textHash": "485e62c476c04dfa01a41a402264731d11f7506211ce4067fe165eed75948612",
+        "found": true,
+        "claim": "osp-pronto-soccorso"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-136",
+        "ref": "art. 136 c. 21",
+        "quote": "Il segnale POLIZIA (figg. da II.378 a II.381) indica la sede più vicina di un posto o ufficio di un organo di polizia. Sul segnale devono essere indicate la località, la via ed il numero di telefono. È installato lungo la viabilità extraurbana in prossimità degli accessi ai centri abitati. Il segnale è a fondo bianco con scritte in nero",
+        "textHash": "485e62c476c04dfa01a41a402264731d11f7506211ce4067fe165eed75948612",
+        "found": true,
+        "claim": "osp-polizia"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-78",
+        "ref": "art. 78 c. 2",
+        "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo … marrone: per indicazioni di località o punti di interesse storico, artistico, culturale e turistico; per denominazioni geografiche, ecologiche, di ricreazione e per i camping",
+        "textHash": "ec5790b0f15f4b81577ebfabc23a10644b65d49c84c63f79ecbc58fe955d8212",
+        "found": true,
+        "claim": "osp-marrone"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-134",
+        "ref": "art. 134 c. 4",
+        "quote": "I segnali di indicazione turistica e territoriale sono a fondo marrone con cornici ed iscrizioni di colore bianco.",
+        "textHash": "cfe2733ca4bb8f960a2f9f24afb2269478efd4d89fb5fd143f67117c005ef67b",
+        "found": true,
+        "claim": "osp-territoriali"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-134",
+        "ref": "art. 134 c. 10",
+        "quote": "La segnaletica di indicazione alberghiera comprende: … un segnale con funzione di preavviso di un punto o di un ufficio di informazioni turistico-alberghiere",
+        "textHash": "cfe2733ca4bb8f960a2f9f24afb2269478efd4d89fb5fd143f67117c005ef67b",
+        "found": true,
+        "claim": "osp-alberghi-preavviso"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-136",
+        "ref": "art. 136 c. 1",
+        "quote": "I segnali che forniscono indicazioni di servizi utili … possono essere abbinati ad un pannello integrativo modello II.1 indicante la distanza in metri tra il segnale ed il servizio indicato",
+        "textHash": "485e62c476c04dfa01a41a402264731d11f7506211ce4067fe165eed75948612",
+        "found": true,
+        "claim": "osp-distanza"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 14,
+    "total": 14,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 26828,
+    "outputTokens": 4781,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1921
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:09:45.428Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 20617,
+    "outputTokens": 3160,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1326
+  },
+  "answers": [
+    {
+      "id": 93939,
+      "answer": "V",
+      "evidence": "ti dice che vicino c'è un campeggio attrezzato"
+    },
+    {
+      "id": 93940,
+      "answer": "V",
+      "evidence": "dove si piantano le tende e sostano caravan e autocaravan"
+    },
+    {
+      "id": 93941,
+      "answer": "V",
+      "evidence": "un posto autorizzato dove puoi piantare la tenda e sostare con caravan e autocaravan"
+    },
+    {
+      "id": 93942,
+      "answer": "V",
+      "evidence": "un posto autorizzato dove puoi piantare la tenda e sostare con caravan e autocaravan"
+    },
+    {
+      "id": 93943,
+      "answer": "F",
+      "evidence": "Non vieta la sosta ai camper"
+    },
+    {
+      "id": 93944,
+      "answer": "F",
+      "evidence": "non è una zona panoramica"
+    },
+    {
+      "id": 93945,
+      "answer": "F",
+      "evidence": "non è una zona panoramica, un'officina"
+    },
+    {
+      "id": 93946,
+      "answer": "F",
+      "evidence": "un'officina, la polizia o un pronto soccorso"
+    },
+    {
+      "id": 93947,
+      "answer": "F",
+      "evidence": "la polizia o un pronto soccorso"
+    },
+    {
+      "id": 94367,
+      "answer": "V",
+      "evidence": "a lato della carreggiata c'è una piazzola dove fare una fermata"
+    },
+    {
+      "id": 94368,
+      "answer": "V",
+      "evidence": "Il cartello sta circa 10 metri prima della piazzola"
+    },
+    {
+      "id": 94369,
+      "answer": "V",
+      "evidence": "È blu, quindi lo trovi sulle strade extraurbane"
+    },
+    {
+      "id": 94370,
+      "answer": "V",
+      "evidence": "può avere sotto un pannello con la distanza in metri"
+    },
+    {
+      "id": 94371,
+      "answer": "F",
+      "evidence": "Non preavvisa un allargamento della strada"
+    },
+    {
+      "id": 94372,
+      "answer": "F",
+      "evidence": "non dà ore di sosta: serve per una fermata breve"
+    },
+    {
+      "id": 94373,
+      "answer": "F",
+      "evidence": "non è un campeggio, un parcheggio per caravan o una fermata dell'autobus"
+    },
+    {
+      "id": 94374,
+      "answer": "F",
+      "evidence": "non è un campeggio, un parcheggio per caravan o una fermata dell'autobus"
+    },
+    {
+      "id": 94375,
+      "answer": "F",
+      "evidence": "non è un campeggio, un parcheggio per caravan o una fermata dell'autobus"
+    },
+    {
+      "id": 94376,
+      "answer": "F",
+      "evidence": "in autostrada questi cartelli sono verdi"
+    },
+    {
+      "id": 94458,
+      "answer": "V",
+      "evidence": "indica un'area attrezzata dove le autocaravan, e gli altri veicoli con bagno a bordo, svuotano i serbatoi"
+    },
+    {
+      "id": 94459,
+      "answer": "V",
+      "evidence": "Indica un'area per le autocaravan con impianti dove scaricare i residui organici e le acque raccolte nei serbatoi di bordo."
+    },
+    {
+      "id": 94460,
+      "answer": "V",
+      "evidence": "le autocaravan, e gli altri veicoli con bagno a bordo, svuotano i serbatoi"
+    },
+    {
+      "id": 94461,
+      "answer": "V",
+      "evidence": "svuotano i serbatoi: residui organici, acque chiare e acque sporche"
+    },
+    {
+      "id": 94462,
+      "answer": "F",
+      "evidence": "Non sono bagni per i viaggiatori"
+    },
+    {
+      "id": 94463,
+      "answer": "F",
+      "evidence": "non è una strada riservata ai camper né una pesa"
+    },
+    {
+      "id": 94464,
+      "answer": "F",
+      "evidence": "non è una strada riservata ai camper né una pesa"
+    },
+    {
+      "id": 94465,
+      "answer": "F",
+      "evidence": "Non avvisa di buche o cunette"
+    },
+    {
+      "id": 94466,
+      "answer": "F",
+      "evidence": "Non avvisa di buche o cunette"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

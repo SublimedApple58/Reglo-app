@@ -1,0 +1,495 @@
+{
+  "gate": "aula-gate-v1",
+  "chapterNumber": 8,
+  "checkedAt": "2026-12-18T22:30:44.192Z",
+  "contentHash": "ca32055b58c6ca3a86fa360771922186b7e662a3f4fc8159d42852f30c17d144",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "slides": 18,
+  "quotes": {
+    "found": 58,
+    "total": 58,
+    "items": [
+      {
+        "claim": "di-indicazione",
+        "source": "cds-art-39",
+        "ref": "art. 39 c. 1 lett. C",
+        "quote": "C) segnali di indicazione: hanno la funzione di fornire agli utenti della strada informazioni necessarie o utili per la guida e per la individuazione di località, itinerari, servizi ed impianti; si suddividono in: … a) segnali di preavviso; … b) segnali di direzione; … c) segnali di conferma; … e) segnali di itinerario",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140",
+        "found": true
+      },
+      {
+        "claim": "di-colori",
+        "source": "reg-art-78",
+        "ref": "art. 78 c. 2",
+        "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo, fatte salve le eccezioni espressamente previste: … a) verde: per le autostrade o per avviare ad esse; … b) blu: per le strade extraurbane o per avviare ad esse; … c) bianco: per le strade urbane o per avviare a destinazioni ur- bane … e) marrone: per indicazioni di località o punti di interesse storico, artistico, culturale e turistico",
+        "textHash": "ec5790b0f15f4b81577ebfabc23a10644b65d49c84c63f79ecbc58fe955d8212",
+        "found": true
+      },
+      {
+        "claim": "lav-giallo-temporanei",
+        "source": "reg-art-30",
+        "ref": "art. 30 c. 2",
+        "quote": "I segnali di pericolo o di indicazione da utilizzare per il segnalamento temporaneo hanno colore di fondo giallo.",
+        "textHash": "b9cbb7585e4e8ab96068acb91ccb6efefb6d74d656f301e46249ace1f6c8f661",
+        "found": true
+      },
+      {
+        "claim": "tat-arancio",
+        "source": "reg-art-78",
+        "ref": "art. 78 c. 2",
+        "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo … arancio: per i segnali SCUOLABUS e TAXI",
+        "textHash": "ec5790b0f15f4b81577ebfabc23a10644b65d49c84c63f79ecbc58fe955d8212",
+        "found": true
+      },
+      {
+        "claim": "cos-rosso",
+        "source": "reg-art-78",
+        "ref": "art. 78 c. 2",
+        "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo … rosso: per i segnali SOS e INCIDENTE",
+        "textHash": "ec5790b0f15f4b81577ebfabc23a10644b65d49c84c63f79ecbc58fe955d8212",
+        "found": true
+      },
+      {
+        "claim": "pu-indicazione",
+        "source": "cds-art-39",
+        "ref": "art. 39 c. 1 lett. C",
+        "quote": "C) segnali di indicazione: hanno la funzione di fornire agli utenti della strada informazioni necessarie o utili per la guida e per la individuazione di località, itinerari, servizi ed impianti; si suddividono in: … a) segnali di preavviso",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140",
+        "found": true
+      },
+      {
+        "claim": "pu-forma",
+        "source": "reg-art-127",
+        "ref": "art. 127 c. 2",
+        "quote": "I segnali di preavviso di intersezione hanno forma rettangolare e contengono lo schema dell'intersezione, realizzato mediante frecce che possono avere spessore differente secondo la geometria e l'importanza delle strade, con i nomi delle località raggiungibili attraverso i vari rami dell'intersezione",
+        "textHash": "68816b104574eeedeef5111bc29e3b62cf9819fc599655ab877b5b917920b142",
+        "found": true
+      },
+      {
+        "claim": "pe-distanza",
+        "source": "reg-art-126",
+        "ref": "art. 126 c. 2",
+        "quote": "I segnali di preavviso di intersezione di cui all'articolo 127, comma 2 e seguenti, devono essere posti a distanza \"d\" dal punto in cui inizia la manovra di svolta",
+        "textHash": "e5a523ec4df6c701c11e1cd7bd682184146432482c64b751ab9b4a6473ed4987",
+        "found": true
+      },
+      {
+        "claim": "pu-piu-incroci",
+        "source": "reg-art-127",
+        "ref": "art. 127 c. 4",
+        "quote": "Più intersezioni non possono figurare sullo stesso preavviso salvo che non si trovino a meno di 250 m l'una dall'altra",
+        "textHash": "68816b104574eeedeef5111bc29e3b62cf9819fc599655ab877b5b917920b142",
+        "found": true
+      },
+      {
+        "claim": "pe-preselezione",
+        "source": "reg-art-127",
+        "ref": "art. 127 c. 8",
+        "quote": "Quando la carreggiata è suddivisa in due o più corsie nello stesso senso di marcia, ma con destinazione differente, per consentire la scelta preventiva della posizione sulla carreggiata in rapporto alle direzioni che i conducenti intendono prendere nella intersezione, in luogo del segnale di preavviso di intersezione deve essere usato il segnale di preselezione",
+        "textHash": "68816b104574eeedeef5111bc29e3b62cf9819fc599655ab877b5b917920b142",
+        "found": true
+      },
+      {
+        "claim": "pe-presel-contenuto",
+        "source": "reg-art-127",
+        "ref": "art. 127 c. 9",
+        "quote": "Nel segnale di preselezione sono riportate le strisce discon- tinue che evidenziano le corsie disponibili e le frecce che indicano le direzioni consentite per ciascuna corsia. Entro le corsie così rappresentate, corrispondenti a quelle tracciate sulla carreggiata di approccio all'intersezione, sono riportate le destinazioni",
+        "textHash": "68816b104574eeedeef5111bc29e3b62cf9819fc599655ab877b5b917920b142",
+        "found": true
+      },
+      {
+        "claim": "pe-continue-30",
+        "source": "reg-art-140",
+        "ref": "art. 140 c. 4",
+        "quote": "Nelle zone di attestamento, in prossimità delle intersezioni, le strisce di separazione delle corsie di marcia devono essere con- tinue, nel tratto immediatamente precedente la striscia di arresto, per una lunghezza minima di 30 m.",
+        "textHash": "21d8d4b4da51b3b4aa19786c7fae6fbbef6987d3ffecc5d15f25b4e95626f06a",
+        "found": true
+      },
+      {
+        "claim": "pe-cambio-corsia",
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 1",
+        "quote": "I conducenti che intendono eseguire una manovra per immettersi nel flusso della circolazione, per cambiare direzione o corsia … a) assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada … b) segnalare con sufficiente anticipo la loro intenzione.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true
+      },
+      {
+        "claim": "di-itinerario",
+        "source": "reg-art-130",
+        "ref": "art. 130 c. 1-2",
+        "quote": "Sulle autostrade e sulle strade extraurbane principali si può fare uso del SEGNALE DI ITINERARIO (fig. II.272). … Esso va posto prima di ogni uscita per segnalare le località secondarie o lontane e i punti di interesse pubblico, turistico o geografico raggiungibili attraverso la viabilità ordinaria dall'uscita stessa.",
+        "textHash": "92e10bfceba59f480669b8398c3c5d152adf855f8159b254d57a4ac8042e34cd",
+        "found": true
+      },
+      {
+        "claim": "di-conferma-nomi",
+        "source": "reg-art-132",
+        "ref": "art. 132 c. 4",
+        "quote": "Sul segnale di conferma (fig. II.285) possono iscriversi più nomi di località, seguiti dalle rispettive distanze chilometriche, nell'ordine con il quale esse vengono raggiunte lungo l'itinerario",
+        "textHash": "c302ff3c5463137f91b91d2687ece1cc5e828a2b16892e10071267e3d83894aa",
+        "found": true
+      },
+      {
+        "claim": "id-simboli",
+        "source": "reg-art-129",
+        "ref": "art. 129 c. 1",
+        "quote": "I simboli di identificazione delle strade sono composti da lettere e cifre in combinazione, le cui caratteristiche sono: … a) per itinerari internazionali a fondo verde (fig. II.256); … b) per autostrade e trafori a fondo verde (fig. II.257); … c) per strade statali a fondo blu (fig. II.258); … d) per strade provinciali a fondo blu (fig. II.259); … e) per strade comunali extraurbane a fondo bianco (fig. II.260).",
+        "textHash": "3a935b9cff751e25cd3e145dab3d75c00cac86613c00832aa268d065e8ec1fae",
+        "found": true
+      },
+      {
+        "claim": "ca-limiti",
+        "source": "reg-art-131",
+        "ref": "art. 131 c. 4",
+        "quote": "Il segnale di INIZIO CENTRO ABITATO (fig. II.273) ha valore anche per segnalare per i centri abitati il limite di velocità e il divieto dei segnali acustici, di cui rispettivamente agli articoli 142, comma 1, e 156, comma 3, del codice. Pertanto non è necessario aggiungere i due segnali di prescrizione di LIMITE DI VELOCITÀ e di DIVIETO DI SEGNALAZIONI ACUSTICHE.",
+        "textHash": "33ff2c55fd706a87bce8b7381ebcb5a51c84106708f1946ffa05f16f8b33f6fa",
+        "found": true
+      },
+      {
+        "claim": "ca-fine",
+        "source": "reg-art-131",
+        "ref": "art. 131 c. 6",
+        "quote": "Il segnale FINE CENTRO ABITATO (fig. II.274) è costituito dalla combinazione di un segnale di località sbarrato obliquamente in rosso e da un segnale di conferma recante i nomi di due o tre località successive, integrati dalle rispettive distanze in chilometri.",
+        "textHash": "33ff2c55fd706a87bce8b7381ebcb5a51c84106708f1946ffa05f16f8b33f6fa",
+        "found": true
+      },
+      {
+        "claim": "ca-dogana",
+        "source": "reg-art-123",
+        "ref": "art. 123 c. 2",
+        "quote": "Il segnale ALT - DOGANA (fig. II.96) deve essere posto per segnalare un varco doganale al quale è obbligatorio fermarsi. … Alle frontiere con i paesi aderenti alla Comunità Economica Europea il segnale va sostituito con quello riportato nelle figg. II.97/a e II.97/b.",
+        "textHash": "df0c561029266622c754b622f74692bd194174b7c28d563affa9aca519d4ee99",
+        "found": true
+      },
+      {
+        "claim": "sr-inizio-fine",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 21-23",
+        "quote": "Il segnale AUTOSTRADA (fig. II.345) indica l'inizio di un'autostrada … Il segnale FINE AUTOSTRADA (fig. II.346) è identico al segnale AUTOSTRADA, ma con una barra diagonale rossa. … I segnali INIZIO STRADA EXTRAURBANA PRINCIPALE e FINE STRADA EXTRAURBANA PRINCIPALE sono uguali a quelli di cui ai commi 21 e 22 ma con colore di fondo blu",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "sr-veicoli-motore",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 9",
+        "quote": "Il segnale STRADA RISERVATA AI VEICOLI A MOTORE (fig. II.314) indica l'inizio di una strada, diversa dall'autostrada, riservata alla circolazione dei veicoli a motore. Il segnale deve essere posto a tutti gli ingressi di tale strada e sostituisce i segnali di divieto riferiti ai veicoli senza motore. È da utilizzare sulle strade nelle quali si devono osservare le stesse norme che regolano la circolazione sulle autostrade.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "sr-limiti-generali",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 27",
+        "quote": "Il segnale LIMITI DI VELOCITÀ GENERALI (fig. II.352) deve essere usato particolarmente in prossimità delle frontiere nazionali per indicare i limiti di velocità generali in vigore in Italia. … Il segnale indica i limiti di velocità generali in vigore nel seguente ordine dall'alto verso il basso: … a) nel primo riquadro il limite massimo di velocità nei centri abitati; … b) nel secondo, il limite massimo di velocità fuori dei centri abitati; … c) nel terzo, il limite massimo di velocità sulle strade extraurbane principali; … d) nel quarto, il limite massimo di velocità sulle autostrade.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "sr-142",
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 1",
+        "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali, i 90 km/h per le strade extraurbane secondarie e per le strade extraurbane locali, ed i 50 km/h per le strade nei centri abitati",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true
+      },
+      {
+        "claim": "aaz-pedonale",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 3",
+        "quote": "Il segnale ATTRAVERSAMENTO PEDONALE (fig. II.303) localizza un attraversamento pedonale non regolato da impianto semaforico e non in corrispondenza di intersezioni.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "aaz-dare-pedoni",
+        "source": "cds-art-191",
+        "ref": "art. 191 c. 1",
+        "quote": "Quando il traffico non è regolato da agenti o da semafori, i conducenti devono dare la precedenza, rallentando gradualmente e fermandosi, ai pedoni che transitano sugli attraversamenti pedonali o si trovano nelle loro immediate prossimità.",
+        "textHash": "83dfeee8112d7d3f3727e436c12316a1a02b9428a50540f5ce8712e7fcd889df",
+        "found": true
+      },
+      {
+        "claim": "aaz-dare-ciclisti",
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 11",
+        "quote": "In corrispondenza degli attraversamenti pedonali i conducenti dei veicoli devono dare la precedenza ai pedoni che si accingono ad attraversare la strada o che hanno iniziato l'attraversamento; analogo comportamento devono tenere i conducenti dei veicoli nei confronti dei ciclisti in corrispondenza degli attraversamenti ciclabili.",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true
+      },
+      {
+        "claim": "aaz-area-pedonale",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 13",
+        "quote": "Il segnale AREA PEDONALE (fig. II.320) indica l'inizio della zona interdetta alla circolazione dei veicoli; può contenere deroghe per i velocipedi, per i veicoli al servizio di persone invalide con limitate capacità motorie od altre deroghe, limitazioni od eccezioni riportate su pannello integrativo.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "aaz-ztl",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 14",
+        "quote": "Il segnale ZONA A TRAFFICO LIMITATO (fig. II.322/a) indica l'inizio dell'area in cui l'accesso e la circolazione sono limitati nel tempo o a particolari categorie di veicoli. All'uscita viene posto il segnale FINE ZONA A TRAFFICO LIMITATO (fig. II.322/b).",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "aaz-ztl-def",
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 54",
+        "quote": "ZONA A TRAFFICO LIMITATO: area in cui l'accesso e la circolazione veicolare sono limitati ad ore prestabilite o a particolari categorie di utenti e di veicoli.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true
+      },
+      {
+        "claim": "sss-frontale",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 25",
+        "quote": "Il segnale SENSO UNICO FRONTALE (fig. II.349) … Il segnale indica che la strada è a senso unico e che quindi i conducenti possono utilizzarne l'intera larghezza.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "sss-parallelo",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 24",
+        "quote": "Il segnale SENSO UNICO PARALLELO (fig. II.348) deve essere usato nelle intersezioni per indicare che sulla strada intersecata la circolazione è regolata a senso unico, precisandone nel contempo il senso.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "sss-senza-uscita",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 7",
+        "quote": "Il segnale STRADA SENZA USCITA (fig. II.309), posto all'inizio di una strada, indica che la stessa è senza uscita per i veicoli.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "sss-preavviso",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 7",
+        "quote": "Per segnalare l'intersezione di una strada con un'altra senza uscita si usa il segnale PREAVVISO DI STRADA SENZA USCITA (fig. II.310 e II.311). Le diverse figure rappresentano lo schema grafico più significativo della configurazione dei luoghi.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "sia-svolta",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 16",
+        "quote": "Il segnale SVOLTA A SINISTRA preavvisa la obbligatorietà di manovre alternative per svoltare a sinistra quando, alla intersezione successiva, vige il divieto di svolta a sinistra, predisponendo il conducente ad eseguire una svolta di tipo semidiretto (fig. II.325) o una svolta di tipo indiretto (fig. II.326).",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "sia-inversione",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 16",
+        "quote": "Il segnale INVERSIONE DI MARCIA (fig. II.327) è da considerare variante di uso specifico del segnale di svolta a sinistra di tipo semidiretto ed è impiegato per indicare la presenza di un manufatto sotto o sovrappassante una strada a carreggiate separate per consentire il ritorno nella direzione di provenienza.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "sia-autocarri",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 26",
+        "quote": "Il segnale PREAVVISO DI DEVIAZIONE CONSIGLIATA AUTOCARRI IN TRANSITO (fig. II.350) deve essere usato per presegnalare l'itinerario consigliato ai veicoli di massa superiore a 3.5 t per evitare che attraversino un centro abitato o parte di esso. Nel punto della deviazione deve essere usato il segnale DIREZIONE AUTOCARRI CONSIGLIATA (fig. II.351).",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "cor-uso",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 19",
+        "quote": "Il segnale USO CORSIE (figg. da II.337 a II.340) indica le modalità per l'utilizzo delle singole corsie costituenti la carreggiata ovvero disponibili nel senso di marcia.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "cor-variazione",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 20",
+        "quote": "Il segnale VARIAZIONE CORSIE DISPONIBILI deve essere usato per segnalare una variazione del numero delle corsie disponibili nel senso di marcia in riduzione (figg. II.341 e II.343) ed in aumento (figg. II.342 e II.344).",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "cor-minima",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 7",
+        "quote": "Il segnale LIMITE MINIMO DI VELOCITÀ (fig. II.85) deve essere usato per indicare che i veicoli circolanti sulla strada, o su una o più corsie di essa soggette al segnale, sono tenuti ad osservare il limite minimo indicato. I veicoli non suscettibili di sviluppare la velocità minima indicata non devono impegnare la strada o la parte di essa soggetta a detto segnale.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "gpv-galleria",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 10",
+        "quote": "Il segnale GALLERIA (fig. II.316) indica l'inizio di una galleria naturale o artificiale; l'eventuale denominazione e la lunghezza possono essere indicati mediante pannelli integrativi rispettivamente modello II.6 e modello II.2. … Il segnale è installato prima dell'imbocco della galleria.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "gpv-galleria-norme",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 10",
+        "quote": "Il segnale ricorda le norme di comportamento da osservare nelle gallerie, e cioè: … a) accendere le luci anabbaglianti; … b) divieto di fermata e di sosta; … c) divieto di compiere inversioni di marcia; … d) spegnere il motore in caso di arresto per motivi di traffico.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "gpv-ponte",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 11",
+        "quote": "Il segnale PONTE (fig. II.317) indica l'inizio di un ponte, viadotto, cavalcavia, sovrappasso e similari; può essere integrato da pannelli modello II.6 e modello II.2 indicanti il nome del ponte o del corso d'acqua attraversato, e la lunghezza dell'opera d'arte espressa in metri. È installato all'inizio del ponte.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "gpv-consigliata",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 8",
+        "quote": "Il segnale VELOCITÀ CONSIGLIATA (fig. II.312) indica la velocità che si consiglia di non superare in condizioni ottimali di traffico e di tempo meteorologico. Può essere installato su strade extraurbane ed autostrade, in corrispondenza, ad esempio di curve pericolose o di tratti soggetti a forti venti, con eventuale pannello integrativo modello II.2. Al termine del tratto segnalato deve essere installato il segnale di FINE VELOCITÀ CONSIGLIATA (figura II.313).",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "lav-giallo-deviazioni",
+        "source": "reg-art-78",
+        "ref": "art. 78 c. 2",
+        "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo … giallo: per segnali temporanei di pericolo, di preavviso e di direzione relativi a deviazioni, itinerari alternativi e variazioni di percorso dovuti alla presenza di cantieri stradali o, comunque, di lavori sulla strada",
+        "textHash": "ec5790b0f15f4b81577ebfabc23a10644b65d49c84c63f79ecbc58fe955d8212",
+        "found": true
+      },
+      {
+        "claim": "lav-transitabilita",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 18",
+        "quote": "Il segnale TRANSITABILITÀ (fig. II.330) presegnala lo stato temporaneo della transitabilità su strade di montagna, gli eventuali limiti di percorribilità, raccomanda pneumatici invernali o catene da neve, o impone queste ultime.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "lav-aperto-chiuso",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 18",
+        "quote": "Se il passo o il tratto terminale della strada è chiuso, il pannello \"a\" mostra il rosso e reca l'iscrizione \"chiuso\" ripetuto nelle lingue indicate in figura. Se il passo è aperto, il pannello \"a\" mostra il verde e reca l'iscrizione \"aperto\"",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "lav-catene-obbligatorie",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 8",
+        "quote": "Il segnale CATENE PER NEVE OBBLIGATORIE (fig. II.87) deve essere usato per indicare l'obbligo di circolare, a partire dal punto di impianto del segnale, con catene da neve o con pneumatici invernali. Il segnale può essere inserito in alternativa entro quello di TRANSITABILITÀ mantenendo il proprio valore prescrittivo.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "osp-ospedale",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 2",
+        "quote": "Il segnale OSPEDALE (fig. II.302) deve essere usato per indicare la vicinanza di ospedali, case di cura, cliniche, istituti di ricovero per ammalati; esso ha, fra l'altro, lo scopo di invitare gli utenti della strada ad adottare le precauzioni dovute ed in particolare ad evitare i rumori.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "osp-freccia-ingresso",
+        "source": "reg-art-131",
+        "ref": "art. 131 c. 9-10",
+        "quote": "I segnali di localizzazione dei luoghi o zone di pubblico interesse … I segnali di cui al comma 9 sono posti perpendicolarmente all'asse stradale, all'altezza del punto segnalato e sono costituiti dal simbolo e da una freccia orizzontale rivolta verso l'ingresso. … Il colore del fondo è bianco, con cornice e freccia nera",
+        "textHash": "33ff2c55fd706a87bce8b7381ebcb5a51c84106708f1946ffa05f16f8b33f6fa",
+        "found": true
+      },
+      {
+        "claim": "osp-marrone",
+        "source": "reg-art-78",
+        "ref": "art. 78 c. 2",
+        "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo … marrone: per indicazioni di località o punti di interesse storico, artistico, culturale e turistico; per denominazioni geografiche, ecologiche, di ricreazione e per i camping",
+        "textHash": "ec5790b0f15f4b81577ebfabc23a10644b65d49c84c63f79ecbc58fe955d8212",
+        "found": true
+      },
+      {
+        "claim": "cos-rifornimento",
+        "source": "reg-art-136",
+        "ref": "art. 136 c. 5",
+        "quote": "Il segnale RIFORNIMENTO (figg. II.356 e II.357) indica un impianto di distribuzione di carburante lungo la viabilità extraurbana.",
+        "textHash": "485e62c476c04dfa01a41a402264731d11f7506211ce4067fe165eed75948612",
+        "found": true
+      },
+      {
+        "claim": "cos-officina",
+        "source": "reg-art-136",
+        "ref": "art. 136 c. 3",
+        "quote": "Il segnale ASSISTENZA MECCANICA (fig. II.354) indica una officina meccanica o similari lungo la viabilità extraurbana.",
+        "textHash": "485e62c476c04dfa01a41a402264731d11f7506211ce4067fe165eed75948612",
+        "found": true
+      },
+      {
+        "claim": "cos-telefono",
+        "source": "reg-art-136",
+        "ref": "art. 136 c. 4",
+        "quote": "Il segnale TELEFONO (fig. II.355) indica un punto o posto telefonico pubblico lungo la viabilità extraurbana.",
+        "textHash": "485e62c476c04dfa01a41a402264731d11f7506211ce4067fe165eed75948612",
+        "found": true
+      },
+      {
+        "claim": "cos-sos",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 5",
+        "quote": "Il segnale SOS (fig. II.305) localizza un dispositivo di chiamata di soccorso o di assistenza.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "csp-piazzola",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 17",
+        "quote": "Il segnale PIAZZOLA (figg. II.328 e II.329) indica l'esistenza di una piazzola a lato della carreggiata per effettuare una fermata. … È installato a circa 10 metri prima dell'inizio della piazzola.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "tat-scuolabus",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 4",
+        "quote": "Il segnale SCUOLABUS (fig. II.304) posto sul bordo del marciapiede indica la fermata dello scuolabus. … Se posto all'esterno di un autobus segnala che esso è adibito al trasporto di bambini da e per la scuola.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "tat-fermata-autobus",
+        "source": "reg-art-136",
+        "ref": "art. 136 c. 6",
+        "quote": "Il segnale FERMATA AUTOBUS (fig. II.358) indica i punti di fermata degli autoservizi di pubblico trasporto extraurbani. Lo spazio blu sottostante al quadrato bianco col simbolo nero può essere utilizzato per l'indicazione dei servizi in transito, loro destinazioni ed eventuali orari. Se tale spazio non è sufficiente, il segnale è integrato con un pannello modello II.6 avente le dimensioni della tabella II.9. Il segnale può essere usato anche lungo le strade entro il centro abitato.",
+        "textHash": "485e62c476c04dfa01a41a402264731d11f7506211ce4067fe165eed75948612",
+        "found": true
+      },
+      {
+        "claim": "csp-campeggio",
+        "source": "reg-art-136",
+        "ref": "art. 136 c. 11",
+        "quote": "Il segnale CAMPEGGIO (fig. II.363) indica la vicinanza di una struttura ricettiva attrezzata ed autorizzata per l'attendamento di campeggiatori e la sosta di caravan e auto-caravan.",
+        "textHash": "485e62c476c04dfa01a41a402264731d11f7506211ce4067fe165eed75948612",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 74,
+    "total": 74,
+    "notSupported": []
+  },
+  "warnings": [],
+  "failures": [],
+  "verifierUsage": {
+    "calls": 2,
+    "inputTokens": 53818,
+    "outputTokens": 5594,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.3287
+  }
+}

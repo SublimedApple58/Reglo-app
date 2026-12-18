@@ -1,0 +1,302 @@
+{
+  "chapterNumber": 8,
+  "intro": {
+    "slug": "segnali-di-indicazione",
+    "title": "Segnali di indicazione",
+    "sources": [
+      "cds-art-39",
+      "reg-art-124",
+      "reg-art-125",
+      "reg-art-126",
+      "reg-art-78"
+    ]
+  },
+  "topics": [
+    {
+      "slug": "preavvisi-di-intersezione-urbani",
+      "title": "Preavvisi di incrocio in città",
+      "codes": [
+        "08014",
+        "08015",
+        "08016",
+        "08017"
+      ],
+      "sources": [
+        "reg-art-127",
+        "reg-art-126",
+        "reg-art-125",
+        "reg-art-78",
+        "cds-art-39",
+        "reg-art-117"
+      ]
+    },
+    {
+      "slug": "preavvisi-extraurbani-e-preselezione",
+      "title": "Preavvisi fuori città e preselezione",
+      "codes": [
+        "08018",
+        "08019",
+        "08020"
+      ],
+      "sources": [
+        "reg-art-127",
+        "reg-art-126",
+        "reg-art-78",
+        "reg-art-134",
+        "cds-art-154",
+        "reg-art-140",
+        "cds-art-39"
+      ]
+    },
+    {
+      "slug": "direzione-itinerario-e-conferma",
+      "title": "Direzione, itinerario e conferma",
+      "codes": [
+        "08022",
+        "08023",
+        "08024",
+        "08001"
+      ],
+      "sources": [
+        "reg-art-128",
+        "reg-art-130",
+        "reg-art-132",
+        "reg-art-126",
+        "reg-art-78",
+        "reg-art-134",
+        "cds-art-39"
+      ]
+    },
+    {
+      "slug": "identificazione-strade-e-progressive",
+      "title": "Numeri delle strade e progressive chilometriche",
+      "codes": [
+        "08002",
+        "08003",
+        "08004",
+        "08032",
+        "08009"
+      ],
+      "sources": [
+        "reg-art-129",
+        "reg-art-125",
+        "reg-art-78",
+        "cds-art-2",
+        "cds-art-39"
+      ]
+    },
+    {
+      "slug": "inizio-e-fine-centro-abitato-e-confini",
+      "title": "Centro abitato e confini di Stato",
+      "codes": [
+        "08033",
+        "08025",
+        "08061",
+        "08062"
+      ],
+      "sources": [
+        "reg-art-131",
+        "cds-art-3",
+        "cds-art-142",
+        "cds-art-156",
+        "reg-art-123",
+        "cds-art-39"
+      ]
+    },
+    {
+      "slug": "strade-riservate-e-limiti-generali",
+      "title": "Strade extraurbane principali, strade per veicoli a motore e limiti generali",
+      "codes": [
+        "08030",
+        "08043",
+        "08031"
+      ],
+      "sources": [
+        "reg-art-135",
+        "cds-art-2",
+        "cds-art-175",
+        "cds-art-176",
+        "cds-art-142",
+        "reg-art-78"
+      ]
+    },
+    {
+      "slug": "attraversamenti-aree-pedonali-e-ztl",
+      "title": "Attraversamenti, aree pedonali e zone a traffico limitato",
+      "codes": [
+        "08037",
+        "08046",
+        "08026",
+        "08027"
+      ],
+      "sources": [
+        "reg-art-135",
+        "reg-art-145",
+        "reg-art-146",
+        "reg-art-88",
+        "cds-art-191",
+        "cds-art-3",
+        "cds-art-7",
+        "cds-art-40",
+        "cds-art-148"
+      ]
+    },
+    {
+      "slug": "senso-unico-e-strade-senza-uscita",
+      "title": "Senso unico e strade senza uscita",
+      "codes": [
+        "08007",
+        "08008",
+        "08040",
+        "08041"
+      ],
+      "sources": [
+        "reg-art-135",
+        "reg-art-116",
+        "cds-art-39",
+        "cds-art-143"
+      ]
+    },
+    {
+      "slug": "svolta-a-sinistra-inversione-e-autocarri",
+      "title": "Svolta a sinistra, inversione di marcia e deviazione autocarri",
+      "codes": [
+        "08047",
+        "08048",
+        "08055"
+      ],
+      "sources": [
+        "reg-art-135",
+        "cds-art-154",
+        "cds-art-2",
+        "reg-art-117",
+        "cds-art-39"
+      ]
+    },
+    {
+      "slug": "uso-e-variazione-delle-corsie",
+      "title": "Uso delle corsie e variazione del numero di corsie",
+      "codes": [
+        "08050",
+        "08051",
+        "08052",
+        "08053",
+        "08054"
+      ],
+      "sources": [
+        "reg-art-135",
+        "cds-art-143",
+        "cds-art-144",
+        "reg-art-140",
+        "reg-art-122",
+        "cds-art-176",
+        "cds-art-7",
+        "reg-art-78",
+        "reg-art-117",
+        "cds-art-142"
+      ]
+    },
+    {
+      "slug": "gallerie-ponti-e-velocita-consigliata",
+      "title": "Gallerie, ponti e velocità consigliata",
+      "codes": [
+        "08044",
+        "08045",
+        "08042"
+      ],
+      "sources": [
+        "reg-art-135",
+        "reg-art-101",
+        "cds-art-141",
+        "cds-art-158",
+        "cds-art-39",
+        "cds-art-142"
+      ]
+    },
+    {
+      "slug": "lavori-deviazioni-e-transitabilita",
+      "title": "Lavori, deviazioni temporanee e transitabilità in montagna",
+      "codes": [
+        "08013",
+        "08063",
+        "08028",
+        "08029"
+      ],
+      "sources": [
+        "reg-art-30",
+        "reg-art-31",
+        "reg-art-78",
+        "reg-art-135",
+        "reg-art-122",
+        "cds-art-39"
+      ]
+    },
+    {
+      "slug": "ospedali-e-luoghi-di-pubblico-interesse",
+      "title": "Ospedale, pronto soccorso e luoghi di pubblico interesse",
+      "codes": [
+        "08021",
+        "08034",
+        "08035",
+        "08036",
+        "08006"
+      ],
+      "sources": [
+        "reg-art-131",
+        "reg-art-135",
+        "reg-art-136",
+        "reg-art-134",
+        "reg-art-78"
+      ]
+    },
+    {
+      "slug": "carburante-officina-telefono-e-sos",
+      "title": "Carburante, officina, telefono e SOS",
+      "codes": [
+        "08012",
+        "08060",
+        "08011",
+        "08039"
+      ],
+      "sources": [
+        "reg-art-136",
+        "reg-art-135",
+        "reg-art-78"
+      ]
+    },
+    {
+      "slug": "campeggio-scarico-e-piazzole",
+      "title": "Campeggio, impianti di scarico e piazzole",
+      "codes": [
+        "08005",
+        "08059",
+        "08049"
+      ],
+      "sources": [
+        "reg-art-136",
+        "reg-art-135",
+        "reg-art-78",
+        "cds-art-157"
+      ]
+    },
+    {
+      "slug": "taxi-autobus-e-trasporti",
+      "title": "Taxi, autobus, scuolabus e auto al seguito",
+      "codes": [
+        "08010",
+        "08056",
+        "08057",
+        "08058",
+        "08038"
+      ],
+      "sources": [
+        "reg-art-136",
+        "reg-art-135",
+        "reg-art-78",
+        "reg-art-151",
+        "reg-art-149",
+        "cds-art-7"
+      ]
+    }
+  ]
+}

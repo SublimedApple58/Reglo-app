@@ -238,6 +238,38 @@ function SignGlyph({ icon }: { icon: RoadSign["icon"] }) {
       </g>
     );
   }
+  if (icon === "corsia-chiusa") {
+    // Segnale temporaneo di corsia chiusa (fondo giallo, quiz 285): corsia di sinistra diritta, quella di destra rientra; la barra rossa è la corsia chiusa.
+    return (
+      <g>
+        <rect x={-40} y={-52} width={80} height={104} rx={6} fill="#f5d90a" stroke="#2b2b2b" strokeWidth={2} />
+        <path d="M-18 40 V-30 M-27 -20 L-18 -36 L-9 -20" fill="none" stroke="#2b2b2b" strokeWidth={6} />
+        <path d="M6 40 V18 L-2 6 M-6 16 L-4 0 L10 4" fill="none" stroke="#2b2b2b" strokeWidth={6} />
+        <path d="M14 -42 V-22 L26 -2 V42" fill="none" stroke="#d8382b" strokeWidth={7} />
+      </g>
+    );
+  }
+  if (icon === "cono") {
+    // Cono visto dall'alto: base arancione, fascia bianca, punta.
+    return (
+      <g>
+        <circle r={13} fill="#f26a1b" />
+        <circle r={8} fill="#fff" />
+        <circle r={4} fill="#f26a1b" />
+      </g>
+    );
+  }
+  if (icon === "barriera") {
+    // Barriera di cantiere vista dall'alto: strisce bianche e rosse.
+    return (
+      <g>
+        <rect x={-54} y={-7} width={108} height={14} fill="#fff" stroke="#d8382b" strokeWidth={2} />
+        {[-42, -18, 6, 30].map((x) => (
+          <rect key={x} x={x} y={-7} width={12} height={14} fill="#d8382b" />
+        ))}
+      </g>
+    );
+  }
   if (icon === "preavviso-t") {
     // Preavviso di intersezione extraurbano (fondo blu): lo schema dell'incrocio a T con le due direzioni.
     return (

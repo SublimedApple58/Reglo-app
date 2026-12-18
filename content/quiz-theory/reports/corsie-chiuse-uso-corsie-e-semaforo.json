@@ -1,0 +1,121 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "corsie-chiuse-uso-corsie-e-semaforo",
+  "checkedAt": "2026-12-18T22:29:00.084Z",
+  "blocksHash": "689b22669c1f83e845497f0b5477896b0300fc5c24be861344538f7bc1226c90",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 27,
+    "total": 27,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 9,
+    "total": 9,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-30",
+        "ref": "art. 30 c. 2",
+        "quote": "I segnali di pericolo o di indicazione da utilizzare per il segnalamento temporaneo hanno colore di fondo giallo.",
+        "textHash": "b9cbb7585e4e8ab96068acb91ccb6efefb6d74d656f301e46249ace1f6c8f661",
+        "found": true,
+        "claim": "cc-giallo"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-31",
+        "ref": "art. 31 c. 3",
+        "quote": "devono essere utilizzati, ove previsti, i seguenti segnali: … chiusura di una o più corsie",
+        "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560",
+        "found": true,
+        "claim": "cc-cantiere"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-43",
+        "ref": "art. 43 c. 3 lett. a",
+        "quote": "il segnale CORSIA O CORSIE CHIUSE (figg. II.411/a, II.411/b, II.411/c, II.411/d) deve essere impiegato quando, su una carreggiata a due o più corsie, si riduce il numero di quelle disponibili nel senso di marcia.",
+        "textHash": "e85373ae0be375c412f75bd16909ab53124e1f5f34123f562b9324e6ba9cfde3",
+        "found": true,
+        "claim": "cc-corsie-chiuse"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-43",
+        "ref": "art. 43 c. 3 lett. a",
+        "quote": "Il segnale può essere preceduto dal preavviso, costituito dallo stesso segnale corredato da un pannello integrativo indicante la distanza dal punto in cui è localizzata la chiusura",
+        "textHash": "e85373ae0be375c412f75bd16909ab53124e1f5f34123f562b9324e6ba9cfde3",
+        "found": true,
+        "claim": "cc-preavviso"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-43",
+        "ref": "art. 43 c. 3 lett. d",
+        "quote": "il segnale USO CORSIE può essere impiegato per indicare l'utilizzo delle corsie disponibili per le diverse categorie di veicoli (fig. II.414).",
+        "textHash": "e85373ae0be375c412f75bd16909ab53124e1f5f34123f562b9324e6ba9cfde3",
+        "found": true,
+        "claim": "cc-uso-corsie"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-42",
+        "ref": "art. 42 c. 1",
+        "quote": "Qualora la presenza dei lavori, dei depositi o dei cantieri stradali determini un restringimento della carreggiata è necessario apporre il segnale di pericolo temporaneo STRETTOIA",
+        "textHash": "f7b4a85cc69e22918a5236d9a02daf44af007a1ca46aa84dc9b254b2483dded9",
+        "found": true,
+        "claim": "cc-strettoia"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-42",
+        "ref": "art. 42 c. 3 lett. c",
+        "quote": "Il regime di transito attraverso una strettoia di larghezza inferiore a 5,60 m può essere regolato in tre modi: … TRANSITO ALTERNATO A MEZZO SEMAFORI.",
+        "textHash": "f7b4a85cc69e22918a5236d9a02daf44af007a1ca46aa84dc9b254b2483dded9",
+        "found": true,
+        "claim": "cc-semafori"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-42",
+        "ref": "art. 42 c. 3 lett. c",
+        "quote": "Fuori dei centri abitati l'impianto semaforico deve essere preceduto dal segnale di pericolo temporaneo SEMAFORO (fig. II.404) con una luce gialla lampeggiante inserita al posto del disco giallo del simbolo.",
+        "textHash": "f7b4a85cc69e22918a5236d9a02daf44af007a1ca46aa84dc9b254b2483dded9",
+        "found": true,
+        "claim": "cc-segnale-semaforo"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 11,
+    "total": 11,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 19640,
+    "outputTokens": 3854,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1423
+  }
+}

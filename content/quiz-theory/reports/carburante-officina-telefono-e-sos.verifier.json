@@ -1,0 +1,247 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:12:03.377Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 19492,
+    "outputTokens": 3509,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1357
+  },
+  "answers": [
+    {
+      "id": 93997,
+      "answer": "V",
+      "evidence": "Segnale: Telefono pubblico (cornetta). Ti dice che lungo la strada extraurbana, a breve distanza, c'è un telefono pubblico."
+    },
+    {
+      "id": 93998,
+      "answer": "V",
+      "evidence": "La cornetta indica un telefono pubblico vicino, lungo una strada extraurbana."
+    },
+    {
+      "id": 93999,
+      "answer": "V",
+      "evidence": "Segnale: Telefono pubblico (cornetta). Ti dice che lungo la strada extraurbana, a breve distanza, c'è un telefono pubblico."
+    },
+    {
+      "id": 94000,
+      "answer": "V",
+      "evidence": "La cornetta indica un telefono pubblico vicino, lungo una strada extraurbana."
+    },
+    {
+      "id": 94001,
+      "answer": "F",
+      "evidence": "Non parla di cellulari: non è un negozio di telefonia"
+    },
+    {
+      "id": 94002,
+      "answer": "F",
+      "evidence": "Non è nemmeno un pronto soccorso da chiamare."
+    },
+    {
+      "id": 94003,
+      "answer": "F",
+      "evidence": "non indica dove ricaricare o dove c'è campo"
+    },
+    {
+      "id": 94004,
+      "answer": "F",
+      "evidence": "non vieta il cellulare e non chiede il vivavoce"
+    },
+    {
+      "id": 94005,
+      "answer": "F",
+      "evidence": "non indica dove ricaricare o dove c'è campo"
+    },
+    {
+      "id": 94006,
+      "answer": "F",
+      "evidence": "non vieta il cellulare e non chiede il vivavoce"
+    },
+    {
+      "id": 94007,
+      "answer": "V",
+      "evidence": "Segnale: Rifornimento carburante (pompa di benzina verde). Ti dice che a breve distanza c'è un distributore di carburante."
+    },
+    {
+      "id": 94008,
+      "answer": "V",
+      "evidence": "La pompa di benzina indica un distributore di carburante a breve distanza."
+    },
+    {
+      "id": 94009,
+      "answer": "V",
+      "evidence": "La pompa di benzina indica un distributore di carburante a breve distanza."
+    },
+    {
+      "id": 94010,
+      "answer": "V",
+      "evidence": "Segnale: Rifornimento carburante (pompa di benzina verde). Ti dice che a breve distanza c'è un distributore di carburante."
+    },
+    {
+      "id": 94011,
+      "answer": "V",
+      "evidence": "La pompa di benzina indica un distributore di carburante a breve distanza."
+    },
+    {
+      "id": 94012,
+      "answer": "F",
+      "evidence": "Non indica una raffineria, un'area di sosta o un'officina"
+    },
+    {
+      "id": 94013,
+      "answer": "F",
+      "evidence": "Pompa = carburante, chiave inglese = officina, cornetta = telefono pubblico."
+    },
+    {
+      "id": 94014,
+      "answer": "F",
+      "evidence": "Non indica una raffineria, un'area di sosta o un'officina"
+    },
+    {
+      "id": 94015,
+      "answer": "F",
+      "evidence": "Vale per qualsiasi carburante: non è riservato al GPL."
+    },
+    {
+      "id": 94016,
+      "answer": "F",
+      "evidence": "Non indica una raffineria, un'area di sosta o un'officina"
+    },
+    {
+      "id": 94017,
+      "answer": "F",
+      "evidence": "non vieta il passaggio a chi trasporta carburante"
+    },
+    {
+      "id": 94272,
+      "answer": "V",
+      "evidence": "Segnale: SOS (scritta bianca su fondo rosso). Fondo rosso: segnala il punto dove c'è un dispositivo per chiamare soccorso o assistenza."
+    },
+    {
+      "id": 94273,
+      "answer": "V",
+      "evidence": "lo trovi proprio sulla colonnina da cui chiami il soccorso stradale o l'assistenza"
+    },
+    {
+      "id": 94274,
+      "answer": "V",
+      "evidence": "SOS su fondo rosso = colonnina per chiamare il soccorso stradale."
+    },
+    {
+      "id": 94275,
+      "answer": "F",
+      "evidence": "non indica ospedali, aree per ambulanze o scuole"
+    },
+    {
+      "id": 94276,
+      "answer": "F",
+      "evidence": "Non è un telefono pubblico qualsiasi"
+    },
+    {
+      "id": 94277,
+      "answer": "F",
+      "evidence": "non indica ospedali, aree per ambulanze o scuole"
+    },
+    {
+      "id": 94278,
+      "answer": "F",
+      "evidence": "non indica ospedali, aree per ambulanze o scuole"
+    },
+    {
+      "id": 94467,
+      "answer": "V",
+      "evidence": "Segnale: Assistenza meccanica (chiave inglese). Ti dice che nelle vicinanze c'è un'officina meccanica dove far riparare il veicolo."
+    },
+    {
+      "id": 94468,
+      "answer": "V",
+      "evidence": "Segnale: Assistenza meccanica (chiave inglese). Ti dice che nelle vicinanze c'è un'officina meccanica dove far riparare il veicolo."
+    },
+    {
+      "id": 94469,
+      "answer": "V",
+      "evidence": "La chiave inglese indica un'officina dove riparano i veicoli, poco più avanti."
+    },
+    {
+      "id": 94470,
+      "answer": "V",
+      "evidence": "La chiave inglese indica un'officina dove riparano i veicoli, poco più avanti."
+    },
+    {
+      "id": 94471,
+      "answer": "F",
+      "evidence": "Non parla di operai che escono da una fabbrica"
+    },
+    {
+      "id": 94472,
+      "answer": "F",
+      "evidence": "Non è un distributore né un'area di sosta."
+    },
+    {
+      "id": 94473,
+      "answer": "F",
+      "evidence": "Non è un distributore né un'area di sosta."
+    },
+    {
+      "id": 94474,
+      "answer": "F",
+      "evidence": "né di cantonieri sulla strada: per quelli ci sono i triangoli di pericolo"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

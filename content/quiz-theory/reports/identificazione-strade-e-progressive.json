@@ -1,0 +1,94 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "identificazione-strade-e-progressive",
+  "checkedAt": "2026-12-18T22:12:42.582Z",
+  "blocksHash": "92547fc7aa3ce7732a2e7b45e4ba40e2be3a8219424fe8e966cfbd0b4cbeaf7e",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 49,
+    "total": 50,
+    "threshold": 0.9,
+    "misses": [
+      {
+        "id": 93935,
+        "code": "08004",
+        "expected": "F",
+        "got": "?",
+        "evidence": "La lezione dice che SC è strada comunale, ma non parla di strade di campagna",
+        "reason": "la lezione non basta"
+      }
+    ]
+  },
+  "quotes": {
+    "found": 5,
+    "total": 5,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-39",
+        "ref": "art. 39 c. 1 lett. C",
+        "quote": "C) segnali di indicazione: hanno la funzione di fornire agli utenti della strada informazioni necessarie o utili per la guida e per la individuazione di località, itinerari, servizi ed impianti; si suddividono in: … d) segnali di identificazione strade",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140",
+        "found": true,
+        "claim": "id-indicazione"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-129",
+        "ref": "art. 129 c. 1",
+        "quote": "I simboli di identificazione delle strade sono composti da lettere e cifre in combinazione, le cui caratteristiche sono: … a) per itinerari internazionali a fondo verde (fig. II.256); … b) per autostrade e trafori a fondo verde (fig. II.257); … c) per strade statali a fondo blu (fig. II.258); … d) per strade provinciali a fondo blu (fig. II.259); … e) per strade comunali extraurbane a fondo bianco (fig. II.260).",
+        "textHash": "3a935b9cff751e25cd3e145dab3d75c00cac86613c00832aa268d065e8ec1fae",
+        "found": true,
+        "claim": "id-simboli"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-129",
+        "ref": "art. 129 c. 3",
+        "quote": "I simboli di cui al comma 1 possono essere posti su segnali di preavviso, di preselezione, di direzione, di conferma, oppure possono costituire segnali a se stanti.",
+        "textHash": "3a935b9cff751e25cd3e145dab3d75c00cac86613c00832aa268d065e8ec1fae",
+        "found": true,
+        "claim": "id-dove"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-129",
+        "ref": "art. 129 c. 2",
+        "quote": "I segnali di progressiva distanziometrica riportano le distanze espresse in chilometri o eventualmente in ettometri e chilometri",
+        "textHash": "3a935b9cff751e25cd3e145dab3d75c00cac86613c00832aa268d065e8ec1fae",
+        "found": true,
+        "claim": "id-progressive"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 9,
+    "total": 9,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 22089,
+    "outputTokens": 4803,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.151
+  }
+}

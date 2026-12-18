@@ -1,0 +1,141 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "direzione-itinerario-e-conferma",
+  "checkedAt": "2026-12-18T22:08:32.402Z",
+  "blocksHash": "db276e79063f6506f317400d7e6d906335c312640fd9ee78478e94967bfa9722",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 43,
+    "total": 43,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 11,
+    "total": 11,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-39",
+        "ref": "art. 39 c. 1 lett. C",
+        "quote": "C) segnali di indicazione: hanno la funzione di fornire agli utenti della strada informazioni necessarie o utili per la guida e per la individuazione di località, itinerari, servizi ed impianti; si suddividono in: … a) segnali di preavviso; … b) segnali di direzione; … c) segnali di conferma; … e) segnali di itinerario",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140",
+        "found": true,
+        "claim": "di-indicazione"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-78",
+        "ref": "art. 78 c. 2",
+        "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo, fatte salve le eccezioni espressamente previste: … a) verde: per le autostrade o per avviare ad esse; … b) blu: per le strade extraurbane o per avviare ad esse; … c) bianco: per le strade urbane o per avviare a destinazioni ur- bane … e) marrone: per indicazioni di località o punti di interesse storico, artistico, culturale e turistico",
+        "textHash": "ec5790b0f15f4b81577ebfabc23a10644b65d49c84c63f79ecbc58fe955d8212",
+        "found": true,
+        "claim": "di-colori"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-127",
+        "ref": "art. 127 c. 2",
+        "quote": "I segnali di preavviso di intersezione hanno forma rettangolare e contengono lo schema dell'intersezione, realizzato mediante frecce che possono avere spessore differente secondo la geometria e l'importanza delle strade, con i nomi delle località raggiungibili attraverso i vari rami dell'intersezione",
+        "textHash": "68816b104574eeedeef5111bc29e3b62cf9819fc599655ab877b5b917920b142",
+        "found": true,
+        "claim": "di-preavviso"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-128",
+        "ref": "art. 128 c. 5",
+        "quote": "Nel segnale, oltre al nome delle località, deve essere indicata di seguito la distanza in chilometri espressa in cifre senza il simbolo km",
+        "textHash": "822585bdcf4a3a84fdabb634d5429aaaecc1e80e8cbeeee7284f20becc88c244",
+        "found": true,
+        "claim": "di-km"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-130",
+        "ref": "art. 130 c. 1-2",
+        "quote": "Sulle autostrade e sulle strade extraurbane principali si può fare uso del SEGNALE DI ITINERARIO (fig. II.272). … Esso va posto prima di ogni uscita per segnalare le località secondarie o lontane e i punti di interesse pubblico, turistico o geografico raggiungibili attraverso la viabilità ordinaria dall'uscita stessa.",
+        "textHash": "92e10bfceba59f480669b8398c3c5d152adf855f8159b254d57a4ac8042e34cd",
+        "found": true,
+        "claim": "di-itinerario"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-130",
+        "ref": "art. 130 c. 3",
+        "quote": "Le iscrizioni relative a località urbane, turistiche o geografiche devono essere inserite all'interno di inserti aventi il colore specifico a norma dell'articolo 78.",
+        "textHash": "92e10bfceba59f480669b8398c3c5d152adf855f8159b254d57a4ac8042e34cd",
+        "found": true,
+        "claim": "di-itinerario-inserti"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-126",
+        "ref": "art. 126 c. 4",
+        "quote": "Sulle autostrade e sulle altre strade dotate di corsia di emergenza, il segnale di cui all'articolo 130, o uno dei segnali di cui al comma 2, deve essere posizionato a 500 m dal punto in cui inizia la manovra di svolta con l'indicazione della distanza su pannello integrativo modello II.1.",
+        "textHash": "e5a523ec4df6c701c11e1cd7bd682184146432482c64b751ab9b4a6473ed4987",
+        "found": true,
+        "claim": "di-500"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-132",
+        "ref": "art. 132 c. 1-2",
+        "quote": "I segnali di conferma possono essere posti sulle strade di uscita dalle principali località o dopo attraversamenti di intersezioni complesse. … Questi segnali sono posti lungo l'itinerario nelle posizioni più idonee ad evitare errori di percorso",
+        "textHash": "c302ff3c5463137f91b91d2687ece1cc5e828a2b16892e10071267e3d83894aa",
+        "found": true,
+        "claim": "di-conferma-dove"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-132",
+        "ref": "art. 132 c. 3",
+        "quote": "Sulle autostrade e sulle strade extraurbane principali, il segnale di conferma è posto a circa 500 m dopo la fine delle corsie di accelerazione.",
+        "textHash": "c302ff3c5463137f91b91d2687ece1cc5e828a2b16892e10071267e3d83894aa",
+        "found": true,
+        "claim": "di-conferma-500"
+      },
+      {
+        "index": 1009,
+        "source": "reg-art-132",
+        "ref": "art. 132 c. 4",
+        "quote": "Sul segnale di conferma (fig. II.285) possono iscriversi più nomi di località, seguiti dalle rispettive distanze chilometriche, nell'ordine con il quale esse vengono raggiunte lungo l'itinerario",
+        "textHash": "c302ff3c5463137f91b91d2687ece1cc5e828a2b16892e10071267e3d83894aa",
+        "found": true,
+        "claim": "di-conferma-nomi"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 14,
+    "total": 14,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2849 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 27262,
+    "outputTokens": 4423,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1859
+  }
+}

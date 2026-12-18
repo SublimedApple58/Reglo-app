@@ -1,0 +1,148 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "curve-strette-tornanti-e-incroci-a-t",
+  "checkedAt": "2026-12-18T22:29:43.538Z",
+  "blocksHash": "6e01a3b950cd9ba36f26845530c4bd535e14dce19edc7fc3d48369b5df4df6da",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 39,
+    "total": 39,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 12,
+    "total": 12,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-172",
+        "ref": "art. 172 c. 2",
+        "quote": "I segnali complementari si suddividono in: … delineatori speciali",
+        "textHash": "51fd65a25e00c764bbfcb86350c31f0839b25a211752fffbc5c93a0a5b8efced",
+        "found": true,
+        "claim": "cst-complementari"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-42",
+        "ref": "art. 42 c. 1",
+        "quote": "I segnali complementari sono destinati ad evidenziare o rendere noto: … particolari curve e punti critici",
+        "textHash": "1883b56ebc9443c221591196d72561bf1681dd7c84523466412c84b67025e1b4",
+        "found": true,
+        "claim": "cst-curve"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 1",
+        "quote": "I delineatori speciali sottoindicati sono utilizzati come dispositivi permanenti nei casi previsti dal presente articolo: … delineatori per curve strette o tornanti; … delineatori per intersezioni a \"T\"; … delineatori modulari di curva",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true,
+        "claim": "cst-tipi"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 3 lett. c",
+        "quote": "Delineatore di curva stretta o di tornante (fig. II.466). Segnala l'andamento del percorso di una curva stretta permanente, ovvero un \"tornante\". Il segnale è costituito da un pannello rettangolare, posto orizzontalmente, recante un disegno a punte di freccia bianche su fondo nero, orientate nella direzione di marcia del veicolo cui è diretto.",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true,
+        "claim": "cst-stretta"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 3 lett. c",
+        "quote": "Delineatore di curva stretta o di tornante (fig. II.466). … Sulle strade extraurbane è obbligatorio in tutte le curve di raggio inferiore a 30 m e di sviluppo tale da determinare mancanza di visibilità.",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true,
+        "claim": "cst-stretta-obbligo"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 3 lett. c",
+        "quote": "Tale pannello va installato sul lato esterno della curva in posizione mediana e ortogonalmente alla visuale dei conducenti cui è rivolto. Nelle strade a doppio senso di marcia i segnali in questione devono essere posti in opera orientati per ogni direzione di marcia",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true,
+        "claim": "cst-stretta-posa"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-86",
+        "ref": "art. 86 c. 1",
+        "quote": "Per presegnalare una curva pericolosa, per caratteristiche planimetriche o per insufficiente visibilità, deve essere usato uno dei seguenti segnali: … CURVA A DESTRA (fig. II.4); … CURVA A SINISTRA (fig. II.5)",
+        "textHash": "6bae61ec9128cc9337989cff256d38a302525aef4a7abfcbab296623bc1bcabe",
+        "found": true,
+        "claim": "cst-presegnale"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-33",
+        "ref": "art. 33 c. 1 lett. b",
+        "quote": "DELINEATORE MODULARE DI CURVA PROVVISORIA (fig. II.395). Esso deve essere usato in più elementi per evidenziare il lato esterno delle deviazioni con curve provvisorie … Il delineatore presenta sulla faccia un disegno a punta di freccia bianca su fondo rosso.",
+        "textHash": "11447b5c93a36ab8156d900236581c14d066cc693fa8eecc352fa86557b3273f",
+        "found": true,
+        "claim": "cst-provvisoria"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 3 lett. d",
+        "quote": "Delineatore per intersezioni a \"T\" (fig. II.467). Deve essere posto di fronte al ramo della intersezione che non prosegue … È costituito da un pannello rettangolare posto con il lato maggiore orizzontale, recante un disegno a punte di freccia bianche su fondo nero, orientate nelle due direzioni esterne. È obbligatorio",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true,
+        "claim": "cst-t"
+      },
+      {
+        "index": 1009,
+        "source": "reg-art-174",
+        "ref": "art. 174 c. 3 lett. e",
+        "quote": "Delineatori modulari di curva (fig. II.468). Sono da considerare una sezione modulare del delineatore di curva stretta. Sono impiegati in serie di più elementi per evidenziare il lato esterno delle curve stradali di raggio superiore a 30 m e curve autostradali, quando sia necessario migliorare la visibilità dell'andamento della strada a distanza. … con un disegno a punta di freccia bianca su fondo nero.",
+        "textHash": "1e75c4f6a215335d9df6b25383ca56725c514831a78dd9b59b032fb0578b00cd",
+        "found": true,
+        "claim": "cst-modulare"
+      },
+      {
+        "index": 1010,
+        "source": "reg-art-86",
+        "ref": "art. 86 c. 1 e 3",
+        "quote": "DOPPIA CURVA, LA PRIMA A DESTRA (fig. II.6); … DOPPIA CURVA, LA PRIMA A SINISTRA (fig. II.7). … Per segnalare una serie di tornanti in successione si deve impiegare il segnale c) o d) a seconda dell'andamento della prima curva, aggiungendo il pannello integrativo modello II.6/p1. Ciascun tornante può essere indicato con un numero su apposito pannello da collocare sul margine del ciglio stradale esterno e al centro della curva (modello II.6/p2).",
+        "textHash": "6bae61ec9128cc9337989cff256d38a302525aef4a7abfcbab296623bc1bcabe",
+        "found": true,
+        "claim": "cst-tornanti"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 15,
+    "total": 15,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 25866,
+    "outputTokens": 4977,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1483
+  }
+}

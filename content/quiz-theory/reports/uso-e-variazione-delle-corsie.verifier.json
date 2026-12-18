@@ -1,0 +1,317 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:08:28.265Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 26760,
+    "outputTokens": 4464,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1854
+  },
+  "answers": [
+    {
+      "id": 94377,
+      "answer": "V",
+      "evidence": "Indica come usare le corsie: su quella di sinistra è vietato il transito ai veicoli oltre 3,5 t che non trasportano persone."
+    },
+    {
+      "id": 94378,
+      "answer": "V",
+      "evidence": "Auto e moto usano tutte e due le corsie."
+    },
+    {
+      "id": 94379,
+      "answer": "V",
+      "evidence": "Sulla freccia di sinistra c'è il divieto per i camion oltre 3,5 tonnellate: quelli stanno a destra."
+    },
+    {
+      "id": 94380,
+      "answer": "V",
+      "evidence": "Fondo blu: strada extraurbana, due corsie nello stesso senso."
+    },
+    {
+      "id": 94381,
+      "answer": "V",
+      "evidence": "Auto e moto usano tutte e due le corsie."
+    },
+    {
+      "id": 94382,
+      "answer": "F",
+      "evidence": "non fa sorpassare a destra nessuno"
+    },
+    {
+      "id": 94383,
+      "answer": "F",
+      "evidence": "Sulla freccia di sinistra c'è il divieto per i camion oltre 3,5 tonnellate: quelli stanno a destra."
+    },
+    {
+      "id": 94384,
+      "answer": "F",
+      "evidence": "Il divieto non tocca i camion più leggeri né gli autobus"
+    },
+    {
+      "id": 94385,
+      "answer": "F",
+      "evidence": "Il divieto non tocca i camion più leggeri né gli autobus, che portano persone"
+    },
+    {
+      "id": 94386,
+      "answer": "F",
+      "evidence": "Fondo blu: strada extraurbana, due corsie nello stesso senso."
+    },
+    {
+      "id": 94387,
+      "answer": "V",
+      "evidence": "In autostrada indica le velocità minime obbligatorie delle corsie"
+    },
+    {
+      "id": 94388,
+      "answer": "V",
+      "evidence": "In autostrada indica le velocità minime obbligatorie delle corsie"
+    },
+    {
+      "id": 94389,
+      "answer": "V",
+      "evidence": "A 100 km/h puoi stare al centro"
+    },
+    {
+      "id": 94390,
+      "answer": "V",
+      "evidence": "a 50 resti a destra"
+    },
+    {
+      "id": 94391,
+      "answer": "F",
+      "evidence": "Non autorizza i 160: in autostrada il massimo è 130."
+    },
+    {
+      "id": 94392,
+      "answer": "F",
+      "evidence": "I numeri nel cerchio blu sono velocità minime obbligatorie, non consigli."
+    },
+    {
+      "id": 94393,
+      "answer": "F",
+      "evidence": "a 80 non stai a sinistra"
+    },
+    {
+      "id": 94394,
+      "answer": "F",
+      "evidence": "Le frecce vanno tutte nello stesso senso: non è un doppio senso."
+    },
+    {
+      "id": 94395,
+      "answer": "F",
+      "evidence": "I numeri nel cerchio blu sono velocità minime obbligatorie, non consigli."
+    },
+    {
+      "id": 94396,
+      "answer": "V",
+      "evidence": "In città indica come usare le corsie"
+    },
+    {
+      "id": 94397,
+      "answer": "V",
+      "evidence": "La corsia di destra, oltre la linea gialla, è riservata agli autobus del trasporto pubblico urbano"
+    },
+    {
+      "id": 94398,
+      "answer": "V",
+      "evidence": "le altre sono per tutti"
+    },
+    {
+      "id": 94399,
+      "answer": "V",
+      "evidence": "Fondo bianco: sei in città, non in autostrada."
+    },
+    {
+      "id": 94400,
+      "answer": "F",
+      "evidence": "Non ammette i taxi, non è una pista ciclabile"
+    },
+    {
+      "id": 94401,
+      "answer": "F",
+      "evidence": "Non ammette i taxi, non è una pista ciclabile"
+    },
+    {
+      "id": 94402,
+      "answer": "F",
+      "evidence": "Fondo bianco: sei in città, non in autostrada."
+    },
+    {
+      "id": 94403,
+      "answer": "F",
+      "evidence": "non fa sorpassare a destra gli autobus"
+    },
+    {
+      "id": 94404,
+      "answer": "V",
+      "evidence": "Segnala che il numero delle corsie nel tuo senso di marcia aumenta: da una si passa a due."
+    },
+    {
+      "id": 94405,
+      "answer": "V",
+      "evidence": "Su una strada extraurbana (blu) le corsie passano da una a due"
+    },
+    {
+      "id": 94406,
+      "answer": "V",
+      "evidence": "sotto può esserci un pannello con la distanza in metri"
+    },
+    {
+      "id": 94407,
+      "answer": "V",
+      "evidence": "Su una strada extraurbana (blu) le corsie passano da una a due"
+    },
+    {
+      "id": 94408,
+      "answer": "F",
+      "evidence": "Non annuncia un cavalcavia per l'inversione"
+    },
+    {
+      "id": 94409,
+      "answer": "F",
+      "evidence": "un ostacolo da aggirare o un obbligo di svolta"
+    },
+    {
+      "id": 94410,
+      "answer": "F",
+      "evidence": "un ostacolo da aggirare o un obbligo di svolta"
+    },
+    {
+      "id": 94411,
+      "answer": "F",
+      "evidence": "e non fa sorpassare a destra"
+    },
+    {
+      "id": 94412,
+      "answer": "F",
+      "evidence": "Non annuncia un cavalcavia per l'inversione, una preselezione"
+    },
+    {
+      "id": 94413,
+      "answer": "F",
+      "evidence": "una preselezione, una corsia di decelerazione"
+    },
+    {
+      "id": 94414,
+      "answer": "V",
+      "evidence": "Segnala che il numero delle corsie nel tuo senso di marcia diminuisce: da tre si passa a due."
+    },
+    {
+      "id": 94415,
+      "answer": "V",
+      "evidence": "In autostrada (verde) le corsie scendono da tre a due"
+    },
+    {
+      "id": 94416,
+      "answer": "V",
+      "evidence": "la carreggiata si stringe, quindi rallenta e spostati con calma"
+    },
+    {
+      "id": 94417,
+      "answer": "V",
+      "evidence": "Anche qui può esserci il pannello con la distanza."
+    },
+    {
+      "id": 94418,
+      "answer": "V",
+      "evidence": "In autostrada (verde) le corsie scendono da tre a due"
+    },
+    {
+      "id": 94419,
+      "answer": "F",
+      "evidence": "Non indica lavori, un obbligo di svolta"
+    },
+    {
+      "id": 94420,
+      "answer": "F",
+      "evidence": "Non indica lavori, un obbligo di svolta"
+    },
+    {
+      "id": 94421,
+      "answer": "F",
+      "evidence": "un cavalcavia per tornare indietro"
+    },
+    {
+      "id": 94422,
+      "answer": "F",
+      "evidence": "o veicoli in entrata a cui dare la precedenza"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2011,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

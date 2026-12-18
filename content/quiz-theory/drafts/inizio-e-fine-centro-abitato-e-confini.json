@@ -1,0 +1,173 @@
+{
+  "topicSlug": "inizio-e-fine-centro-abitato-e-confini",
+  "chapterNumber": 8,
+  "title": "Centro abitato e confini di Stato",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 123, 131; CdS artt. 3, 142, 156 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 08025, 08033, 08061, 08062 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ca-definizione",
+      "text": "Il centro abitato è un insieme di edifici delimitato, lungo le strade di accesso, dai segnali di inizio e fine.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 8",
+      "quote": "CENTRO ABITATO: insieme di edifici, delimitato lungo le vie di accesso dagli appositi segnali di inizio e fine."
+    },
+    {
+      "id": "ca-inizio",
+      "text": "I segnali di località obbligatori stanno all'inizio del centro abitato e sono a fondo bianco con cornice e lettere nere.",
+      "source": "reg-art-131",
+      "ref": "art. 131 c. 2 lett. a",
+      "quote": "I segnali di località si suddividono in: … a) obbligatori, che sono disposti all'inizio del centro abitato e devono essere a fondo bianco con cornice e lettere nere"
+    },
+    {
+      "id": "ca-tutte-strade",
+      "text": "Il segnale di inizio centro abitato va posto all'inizio dell'abitato lungo tutte le strade dirette alla località.",
+      "source": "reg-art-131",
+      "ref": "art. 131 c. 5",
+      "quote": "Questi segnali devono essere posti all'inizio dell'abitato lungo tutte le strade dirette alla località segnalata."
+    },
+    {
+      "id": "ca-limiti",
+      "text": "Il segnale di inizio centro abitato vale anche come segnale del limite di velocità e del divieto di segnali acustici dei centri abitati, senza bisogno di aggiungere quei segnali.",
+      "source": "reg-art-131",
+      "ref": "art. 131 c. 4",
+      "quote": "Il segnale di INIZIO CENTRO ABITATO (fig. II.273) ha valore anche per segnalare per i centri abitati il limite di velocità e il divieto dei segnali acustici, di cui rispettivamente agli articoli 142, comma 1, e 156, comma 3, del codice. Pertanto non è necessario aggiungere i due segnali di prescrizione di LIMITE DI VELOCITÀ e di DIVIETO DI SEGNALAZIONI ACUSTICHE."
+    },
+    {
+      "id": "ca-50",
+      "text": "Nei centri abitati la velocità massima è di 50 km/h, salvo strade urbane dove con appositi segnali il limite è alzato fino a 70 km/h.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "ed i 50 km/h per le strade nei centri abitati, con la possibilità di elevare tale limite fino ad un massimo di 70 km/h per le strade urbane le cui caratteristiche costruttive e funzionali lo consentano, previa installazione degli appositi segnali"
+    },
+    {
+      "id": "ca-clacson",
+      "text": "Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 3",
+      "quote": "Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo."
+    },
+    {
+      "id": "ca-fine",
+      "text": "Il segnale di fine centro abitato è un segnale di località barrato in obliquo di rosso, unito a un segnale di conferma con due o tre località successive e le loro distanze in chilometri.",
+      "source": "reg-art-131",
+      "ref": "art. 131 c. 6",
+      "quote": "Il segnale FINE CENTRO ABITATO (fig. II.274) è costituito dalla combinazione di un segnale di località sbarrato obliquamente in rosso e da un segnale di conferma recante i nomi di due o tre località successive, integrati dalle rispettive distanze in chilometri."
+    },
+    {
+      "id": "ca-fine-righe",
+      "text": "Nella parte bassa del segnale di fine centro abitato, a fondo blu, ci sono le distanze in chilometri delle località seguenti; nella prima riga in alto c'è il prossimo centro abitato.",
+      "source": "reg-art-131",
+      "ref": "art. 131 c. 6 lett. b-c",
+      "quote": "nella parte inferiore, con fondo blu e iscrizioni in bianco, le distanze espresse in chilometri delle località seguenti; … c) prima riga in alto il prossimo centro abitato"
+    },
+    {
+      "id": "ca-provincia",
+      "text": "I segnali di inizio e fine regione e di inizio e fine provincia sono a fondo verde o blu.",
+      "source": "reg-art-131",
+      "ref": "art. 131 c. 7",
+      "quote": "I segnali INIZIO E FINE REGIONE (fig. II.275) e INIZIO E FINE PROVINCIA (fig.II.276) sono a fondo verde o blu"
+    },
+    {
+      "id": "ca-dogana",
+      "text": "Il segnale Alt-dogana segnala un varco doganale dove è obbligatorio fermarsi; alle frontiere con i Paesi dell'Unione europea è sostituito da un altro segnale.",
+      "source": "reg-art-123",
+      "ref": "art. 123 c. 2",
+      "quote": "Il segnale ALT - DOGANA (fig. II.96) deve essere posto per segnalare un varco doganale al quale è obbligatorio fermarsi. … Alle frontiere con i paesi aderenti alla Comunità Economica Europea il segnale va sostituito con quello riportato nelle figg. II.97/a e II.97/b."
+    },
+    {
+      "id": "ca-polizia",
+      "text": "Il segnale Alt-polizia segnala un posto di blocco della polizia dove è obbligatorio fermarsi.",
+      "source": "reg-art-123",
+      "ref": "art. 123 c. 3",
+      "quote": "Il segnale ALT - POLIZIA (fig. II.98) deve essere posto per segnalare un posto di blocco stradale istituito da organi di polizia al quale è obbligatorio fermarsi."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il centro abitato è un insieme di edifici che comincia e finisce dove lo dicono i cartelli: il nome della località in nero su bianco ti dice che entri, lo stesso nome barrato di rosso ti dice che esci."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/207.gif",
+      "name": "Inizio centro abitato: TARANTO (fondo bianco, cornice e lettere nere)",
+      "explanation": "Ti dice che stai entrando nel centro abitato di Taranto."
+    },
+    {
+      "type": "heading",
+      "text": "Entrare in città"
+    },
+    {
+      "type": "text",
+      "text": "Questo cartello sta all'inizio del centro abitato, su tutte le strade che entrano nella località, e ti dice dove sei arrivato. Non indica la direzione per andarci, non è una località turistica né un viadotto, e non segna la fine di una provincia: quella ha un cartello verde o blu."
+    },
+    {
+      "type": "text",
+      "text": "Da qui valgono le regole della città anche senza altri segnali: al massimo 50 km/h, se un cartello non dice diversamente, e niente clacson, salvo un pericolo vero e immediato."
+    },
+    {
+      "type": "heading",
+      "text": "Uscire dalla città"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/183.gif",
+      "name": "Fine centro abitato: MONTECOMPATRI barrato di rosso; sotto, su blu, S.CESAREO 7, FROSINONE 63, NAPOLI 190",
+      "explanation": "Ti dice che esci dal centro abitato e, sotto, quanti chilometri mancano alle località successive."
+    },
+    {
+      "type": "text",
+      "text": "Il nome barrato da una striscia rossa ti dice che esci da Montecompatri. Sotto, su fondo blu, ci sono le località successive con i chilometri: in prima riga il prossimo centro abitato, San Cesareo a 7 km, poi Frosinone a 63 e Napoli a 190. 190 sono chilometri, non il numero di una statale."
+    },
+    {
+      "type": "text",
+      "text": "Non annuncia una salita, una strada chiusa o una località che non puoi raggiungere: ti dice che la città finisce e dove porta la strada."
+    },
+    {
+      "type": "heading",
+      "text": "Il confine con l'Europa"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/163.gif",
+      "name": "Confine di Stato con un Paese dell'Unione europea: ITALIA nel cerchio di stelle",
+      "explanation": "Segna il confine di Stato tra l'Italia e un Paese dell'Unione europea."
+    },
+    {
+      "type": "text",
+      "text": "Al confine con un Paese dell'Unione europea l'Alt-dogana, che ti obbliga a fermarti al varco, è sostituito da questo cartello blu con le stelle e il nome dello Stato in cui entri. Non devi fermarti per la dogana. Non annuncia nemmeno un posto di blocco della polizia: quello ha il suo segnale, Alt-polizia."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/164.gif",
+      "name": "Preavviso di confine con un Paese dell'Unione europea: FRANCE, pannello 1 km",
+      "explanation": "Sulla strada che porta alla frontiera con un altro Stato dell'Unione europea, ti dice quanto manca."
+    },
+    {
+      "type": "text",
+      "text": "Con il pannello sotto, lo stesso cartello è un preavviso: lo trovi sulla strada che porta al confine, qui con la Francia a 1 km. Non è la sigla della nazione che si mette dietro l'auto e non dice dove l'auto può circolare."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Nome nero su bianco = inizio del centro abitato, su ogni strada d'ingresso; barrato di rosso = fine.",
+        "Nella fine del centro abitato, sotto, il prossimo centro sta in prima riga e i numeri sono chilometri.",
+        "Stelle dell'Unione europea = confine con un Paese UE: nessun obbligo di fermarsi alla dogana."
+      ]
+    }
+  ]
+}

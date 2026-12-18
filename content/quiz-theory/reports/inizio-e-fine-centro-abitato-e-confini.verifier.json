@@ -1,0 +1,277 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:10:10.254Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 25365,
+    "outputTokens": 4428,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1783
+  },
+  "answers": [
+    {
+      "id": 94146,
+      "answer": "V",
+      "evidence": "Il nome barrato da una striscia rossa ti dice che esci da Montecompatri."
+    },
+    {
+      "id": 94147,
+      "answer": "V",
+      "evidence": "in prima riga il prossimo centro abitato, San Cesareo a 7 km"
+    },
+    {
+      "id": 94148,
+      "answer": "V",
+      "evidence": "Ti dice che esci dal centro abitato e, sotto, quanti chilometri mancano alle località successive."
+    },
+    {
+      "id": 94149,
+      "answer": "V",
+      "evidence": "ci sono le località successive con i chilometri"
+    },
+    {
+      "id": 94150,
+      "answer": "V",
+      "evidence": "poi Frosinone a 63 e Napoli a 190. 190 sono chilometri"
+    },
+    {
+      "id": 94151,
+      "answer": "V",
+      "evidence": "San Cesareo a 7 km"
+    },
+    {
+      "id": 94152,
+      "answer": "F",
+      "evidence": "Non annuncia una salita, una strada chiusa o una località che non puoi raggiungere"
+    },
+    {
+      "id": 94153,
+      "answer": "F",
+      "evidence": "Non annuncia una salita, una strada chiusa o una località che non puoi raggiungere"
+    },
+    {
+      "id": 94154,
+      "answer": "F",
+      "evidence": "190 sono chilometri, non il numero di una statale."
+    },
+    {
+      "id": 94155,
+      "answer": "F",
+      "evidence": "Non annuncia una salita, una strada chiusa o una località che non puoi raggiungere"
+    },
+    {
+      "id": 94157,
+      "answer": "F",
+      "evidence": "Il nome barrato da una striscia rossa ti dice che esci da Montecompatri."
+    },
+    {
+      "id": 94225,
+      "answer": "V",
+      "evidence": "Ti dice che stai entrando nel centro abitato di Taranto."
+    },
+    {
+      "id": 94226,
+      "answer": "V",
+      "evidence": "e ti dice dove sei arrivato"
+    },
+    {
+      "id": 94227,
+      "answer": "V",
+      "evidence": "Questo cartello sta all'inizio del centro abitato, su tutte le strade che entrano nella località"
+    },
+    {
+      "id": 94228,
+      "answer": "V",
+      "evidence": "lo stesso nome barrato di rosso ti dice che esci"
+    },
+    {
+      "id": 94229,
+      "answer": "F",
+      "evidence": "non è una località turistica né un viadotto"
+    },
+    {
+      "id": 94230,
+      "answer": "F",
+      "evidence": "non segna la fine di una provincia: quella ha un cartello verde o blu"
+    },
+    {
+      "id": 94231,
+      "answer": "F",
+      "evidence": "Non indica la direzione per andarci"
+    },
+    {
+      "id": 94232,
+      "answer": "F",
+      "evidence": "non è una località turistica né un viadotto"
+    },
+    {
+      "id": 94475,
+      "answer": "V",
+      "evidence": "Segna il confine di Stato tra l'Italia e un Paese dell'Unione europea."
+    },
+    {
+      "id": 94476,
+      "answer": "V",
+      "evidence": "Al confine con un Paese dell'Unione europea l'Alt-dogana, che ti obbliga a fermarti al varco, è sostituito da questo cartello"
+    },
+    {
+      "id": 94477,
+      "answer": "V",
+      "evidence": "Segna il confine di Stato tra l'Italia e un Paese dell'Unione europea."
+    },
+    {
+      "id": 94478,
+      "answer": "V",
+      "evidence": "Non devi fermarti per la dogana."
+    },
+    {
+      "id": 94479,
+      "answer": "F",
+      "evidence": "Non annuncia nemmeno un posto di blocco della polizia"
+    },
+    {
+      "id": 94480,
+      "answer": "F",
+      "evidence": "Segna il confine di Stato tra l'Italia e un Paese dell'Unione europea."
+    },
+    {
+      "id": 94481,
+      "answer": "F",
+      "evidence": "Segna il confine di Stato tra l'Italia e un Paese dell'Unione europea."
+    },
+    {
+      "id": 94482,
+      "answer": "F",
+      "evidence": "Non devi fermarti per la dogana."
+    },
+    {
+      "id": 94483,
+      "answer": "F",
+      "evidence": "Non devi fermarti per la dogana."
+    },
+    {
+      "id": 94484,
+      "answer": "V",
+      "evidence": "Con il pannello sotto, lo stesso cartello è un preavviso"
+    },
+    {
+      "id": 94485,
+      "answer": "V",
+      "evidence": "lo trovi sulla strada che porta al confine"
+    },
+    {
+      "id": 94486,
+      "answer": "V",
+      "evidence": "Sulla strada che porta alla frontiera con un altro Stato dell'Unione europea, ti dice quanto manca."
+    },
+    {
+      "id": 94487,
+      "answer": "V",
+      "evidence": "Stelle dell'Unione europea = confine con un Paese UE: nessun obbligo di fermarsi alla dogana."
+    },
+    {
+      "id": 94488,
+      "answer": "F",
+      "evidence": "Non annuncia nemmeno un posto di blocco della polizia"
+    },
+    {
+      "id": 94489,
+      "answer": "F",
+      "evidence": "Non è la sigla della nazione che si mette dietro l'auto"
+    },
+    {
+      "id": 94490,
+      "answer": "F",
+      "evidence": "Non è la sigla della nazione che si mette dietro l'auto e non dice dove l'auto può circolare."
+    },
+    {
+      "id": 94491,
+      "answer": "F",
+      "evidence": "Stelle dell'Unione europea = confine con un Paese UE: nessun obbligo di fermarsi alla dogana."
+    },
+    {
+      "id": 94492,
+      "answer": "F",
+      "evidence": "Stelle dell'Unione europea = confine con un Paese UE: nessun obbligo di fermarsi alla dogana."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2012,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

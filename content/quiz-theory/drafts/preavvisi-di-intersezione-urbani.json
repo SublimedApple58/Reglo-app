@@ -1,0 +1,146 @@
+{
+  "topicSlug": "preavvisi-di-intersezione-urbani",
+  "chapterNumber": 8,
+  "title": "Preavvisi di incrocio in città",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 78, 117, 125, 127; CdS art. 39 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 08014, 08015, 08016, 08017 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "pu-indicazione",
+      "text": "I segnali di preavviso sono segnali di indicazione: danno informazioni utili per la guida e per trovare località e itinerari.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. C",
+      "quote": "C) segnali di indicazione: hanno la funzione di fornire agli utenti della strada informazioni necessarie o utili per la guida e per la individuazione di località, itinerari, servizi ed impianti; si suddividono in: … a) segnali di preavviso"
+    },
+    {
+      "id": "pu-forma",
+      "text": "Il preavviso di intersezione è rettangolare e contiene lo schema dell'incrocio fatto di frecce, con i nomi delle località che si raggiungono dai vari rami.",
+      "source": "reg-art-127",
+      "ref": "art. 127 c. 2",
+      "quote": "I segnali di preavviso di intersezione hanno forma rettangolare e contengono lo schema dell'intersezione, realizzato mediante frecce che possono avere spessore differente secondo la geometria e l'importanza delle strade, con i nomi delle località raggiungibili attraverso i vari rami dell'intersezione"
+    },
+    {
+      "id": "pu-colori",
+      "text": "Nei segnali di indicazione il fondo è verde per le autostrade o per avviare ad esse, blu per le strade extraurbane o per avviare ad esse, bianco per le strade urbane, salvo eccezioni previste.",
+      "source": "reg-art-78",
+      "ref": "art. 78 c. 2",
+      "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo, fatte salve le eccezioni espressamente previste: … a) verde: per le autostrade o per avviare ad esse; … b) blu: per le strade extraurbane o per avviare ad esse; … c) bianco: per le strade urbane"
+    },
+    {
+      "id": "pu-simboli",
+      "text": "Nei segnali di indicazione si possono inserire simboli e il numero della strada, al posto delle scritte o insieme a esse.",
+      "source": "reg-art-125",
+      "ref": "art. 125 c. 1",
+      "quote": "In sostituzione o in aggiunta alle iscrizioni è consentito ins- erire nei segnali simboli, numero della strada"
+    },
+    {
+      "id": "pu-piu-incroci",
+      "text": "Più incroci possono comparire sullo stesso preavviso quando si trovano a meno di 250 m l'uno dall'altro.",
+      "source": "reg-art-127",
+      "ref": "art. 127 c. 4",
+      "quote": "Più intersezioni non possono figurare sullo stesso preavviso salvo che non si trovino a meno di 250 m l'una dall'altra"
+    },
+    {
+      "id": "pu-segnali-ridotti",
+      "text": "Sulle frecce del preavviso di intersezione possono comparire, in piccolo, i segnali di pericolo o di prescrizione che valgono nel ramo dell'incrocio dove c'è il pericolo o la limitazione.",
+      "source": "reg-art-127",
+      "ref": "art. 127 c. 7",
+      "quote": "Sulle frecce contenute nei segnali di preavviso di intersezione possono rappresentarsi, in formato ridotto, eventuali segnali di pericolo o di prescrizione posti nel ramo dell'intersezione dove vige il pericolo o la limitazione"
+    },
+    {
+      "id": "pu-35t",
+      "text": "Il transito vietato ai veicoli di massa a pieno carico superiore a 3,5 t riguarda i veicoli non adibiti al trasporto di persone.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. i",
+      "quote": "il segnale TRANSITO VIETATO AI VEICOLI DI MASSA A PIENO CARICO SUPERIORE A 3,5 t indicata dalla carta di circolazione (fig. II.60/a) non adibiti al trasporto di persone"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Prima di un incrocio trovi un cartello rettangolare che te lo disegna: le frecce sono le strade, accanto a ogni freccia i posti dove arrivi prendendo quel ramo. È il preavviso di intersezione, un segnale di indicazione: ti informa, non è un segnale di precedenza né di obbligo."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/166.gif",
+      "name": "Preavviso urbano (fondo bianco): diritto SORA e NAPOLI, a destra centro e stazione",
+      "explanation": "Ti disegna l'incrocio che arriva su una strada urbana: per ogni ramo, i posti che raggiungi da lì."
+    },
+    {
+      "type": "text",
+      "text": "Il fondo ti dice su che strada sei: bianco in città, blu sulle extraurbane, verde in autostrada. Un preavviso a fondo bianco non sta su una strada extraurbana. I riquadri blu o verdi dentro il cartello bianco segnano solo mete raggiunte da strade extraurbane o autostrade."
+    },
+    {
+      "type": "heading",
+      "text": "Leggere le frecce"
+    },
+    {
+      "type": "text",
+      "text": "Segui la freccia fino al nome. Qui diritto vai a Sora e Napoli, a destra al centro e alla stazione ferroviaria. Nessuna freccia torna indietro e la destra non esce dal centro abitato. Le figurine sono i simboli del centro e della stazione, non un'area di sosta o un passaggio a livello."
+    },
+    {
+      "type": "heading",
+      "text": "Due incroci o una rotatoria"
+    },
+    {
+      "type": "text",
+      "text": "Se due incroci distano meno di 250 metri, possono stare sullo stesso preavviso: vedi due incroci di frecce, uno dopo l'altro."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/167.gif",
+      "name": "Due incroci urbani: al 1° destra via Gemona, sinistra senso vietato; al 2° sinistra ospedale e AUSTRIA, destra TRIESTE",
+      "explanation": "Disegna due incroci vicini in città; il segnale piccolo sulla freccia vale per quel ramo."
+    },
+    {
+      "type": "text",
+      "text": "Il piccolo senso vietato sulla sinistra del primo incrocio ti dice che lì a sinistra non si gira. Al secondo giri a sinistra per l'ospedale e l'Austria, a destra per il centro e Trieste. Niente sosta, centri commerciali o ingressi in autostrada."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/168.gif",
+      "name": "Preavviso urbano di rotatoria: 1ª a destra FORLI', 2ª diritto tangenziale, a sinistra BOLOGNA centro",
+      "explanation": "Mostra lo schema della rotatoria che arriva in città e, per ogni uscita, le località che raggiungi."
+    },
+    {
+      "type": "text",
+      "text": "Con la rotatoria il disegno è un cerchio con le uscite: la prima a destra per Forlì, la seconda, diritto, per la tangenziale. Non annuncia strade interrotte, aree pedonali o divieti, e non vale solo di notte."
+    },
+    {
+      "type": "heading",
+      "text": "Segnali sulle frecce"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/169.gif",
+      "name": "Preavviso urbano: diritto PESCARA, AVEZZANO e centro, divieto oltre 3,5 t sulla freccia; a sinistra A24 ROMA-L'AQUILA",
+      "explanation": "Ti mostra l'incrocio che arriva in città: il divieto disegnato sulla freccia diritta vale per chi prende quel ramo."
+    },
+    {
+      "type": "text",
+      "text": "Un segnale di pericolo o di divieto in piccolo su una freccia vale nel ramo dove porta quella freccia. Qui un camion oltre 3,5 tonnellate a pieno carico non va diritto per Avezzano e il centro; le auto sì, anche per Pescara. Gli autobus trasportano persone: il divieto non li riguarda. A sinistra si va in autostrada."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Fondo bianco = incrocio in città, non su strada extraurbana.",
+        "Segui la freccia fino al nome: nessuna ti fa tornare indietro.",
+        "Il segnale piccolo su una freccia vale per quel ramo: il divieto oltre 3,5 t non ferma auto e autobus.",
+        "È un segnale di indicazione: non di precedenza, non solo su strade a senso unico, non indica corsie chiuse."
+      ]
+    }
+  ]
+}
