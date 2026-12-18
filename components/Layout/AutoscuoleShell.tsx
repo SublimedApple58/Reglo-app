@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { useLocale } from "next-intl";
 import { useAtomValue, useSetAtom } from "jotai";
 import { Plus, Check, Menu } from "lucide-react";
 
@@ -48,10 +49,13 @@ import { existingStudentsChoice } from "@/lib/autoscuole/fascicolo/existing-stud
 import {
   getServiceLimits,
   isAffiliateWithoutReglo,
+  isAulaEnabled,
   isGestionaleEnabled,
   isSecretaryOnly,
   isServiceActive,
 } from "@/lib/services";
+import { isInstructor, isOwner } from "@/lib/autoscuole/roles";
+import { enterSpace, landInShell } from "@/components/Layout/space-transition";
 import { ATTIVA_REGLO_URL } from "@/components/pages/Autoscuole/locked/locked-features";
 import { LockedMenuItem } from "@/components/pages/Autoscuole/locked/LockedMenuItem";
 import { cn } from "@/lib/utils";
@@ -216,6 +220,21 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
 
   const initials = companyInitials(company?.name);
 
+  // Reglo Aula: spazio a parte (non una tab), dal menu. Stesso gate delle
+  // azioni (`lib/aula/access.ts`): `aulaEnabled` + titolare/istruttore.
+  const locale = useLocale();
+  const aulaHref = `/${locale}/aula`;
+  const aulaRole = company?.autoscuolaRole ?? null;
+  const aulaVisible =
+    !affiliateReduced &&
+    isAulaEnabled(company?.services ?? null) &&
+    (isOwner(aulaRole) || isInstructor(aulaRole));
+  const menuButtonRef = React.useRef<HTMLButtonElement>(null);
+  // Di ritorno da Aula: il velo si stringe nel bottone del menu.
+  React.useEffect(() => {
+    landInShell(menuButtonRef.current);
+  }, []);
+
   return (
     <div className="flex min-h-screen flex-col bg-white">
       {/* Top nav 84px — logo sx, tri-tab centrale, avatar + hamburger dx */}
@@ -340,9 +359,15 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                 "Attiva Reglo" era irraggiungibile (segnalato da Tiziano,
                 REG-429). */}
             {session ? (
-              <DropdownMenu modal={false}>
+              <DropdownMenu
+                modal={false}
+                onOpenChange={(open) => {
+                  if (open && aulaVisible) router.prefetch(aulaHref);
+                }}
+              >
                 <DropdownMenuTrigger asChild>
                   <button
+                    ref={menuButtonRef}
                     type="button"
                     className="relative flex h-[38px] w-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f0f0f0] transition-colors hover:bg-[#e6e6e6]"
                     aria-label="Menu"
@@ -358,6 +383,27 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                   sideOffset={10}
                   className="w-72 rounded-2xl border-border p-2 shadow-dropdown"
                 >
+                  {aulaVisible ? (
+                    <>
+                      <DropdownMenuItem
+                        onSelect={(e) => {
+                          const item = e.currentTarget as Element;
+                          enterSpace(item, () => router.push(aulaHref));
+                        }}
+                        className="cursor-pointer gap-3 rounded-xl px-3 py-2"
+                      >
+                        <Image
+                          src="/images/nav/aula-3d.png"
+                          alt=""
+                          width={28}
+                          height={28}
+                          className="-my-0.5 block h-7 w-7 object-contain"
+                        />
+                        <span className="text-[15px] font-medium">Reglo Aula</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator className="my-2 bg-[#ededed]" />
+                    </>
+                  ) : null}
                   <DropdownMenuItem
                     onClick={() => router.push("/user/autoscuole/area-personale")}
                     className="cursor-pointer gap-3 rounded-xl px-3 py-2.5"

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { leaveSpace, spaceReturnHref } from "@/components/Layout/space-transition";
 import { Button, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
 import a from "./aula.module.css";
@@ -16,6 +18,13 @@ export { AulaBase, useAulaBase };
 
 export function AulaShell({ school, children }: { school: string; children: ReactNode }) {
   const BASE = useAulaBase();
+  const router = useRouter();
+  // «Torna a Reglo»: percorso inverso dell'ingresso dal menu, alla pagina da
+  // cui si era entrati (`components/Layout/space-transition.ts`).
+  const back = () => {
+    const home = `${BASE.replace(/\/aula$/, "")}/user/autoscuole`;
+    leaveSpace(() => router.push(spaceReturnHref(home)));
+  };
   return (
     <div className={s.root}>
       <header className={s.top}>
@@ -25,11 +34,9 @@ export function AulaShell({ school, children }: { school: string; children: Reac
           Aula
           <span className={s.school}>{school}</span>
         </Link>
-        <Link href="/it/user/autoscuole" tabIndex={-1}>
-          <Button variant="outline" size="pill">
-            Torna a Reglo
-          </Button>
-        </Link>
+        <Button variant="outline" size="pill" onClick={back}>
+          Torna a Reglo
+        </Button>
       </header>
       {children}
     </div>
