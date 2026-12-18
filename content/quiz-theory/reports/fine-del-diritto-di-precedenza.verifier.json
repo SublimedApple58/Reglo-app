@@ -1,0 +1,187 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T20:58:35.347Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 17870,
+    "outputTokens": 3462,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1265
+  },
+  "answers": [
+    {
+      "id": 93254,
+      "answer": "V",
+      "evidence": "ti dice solo che il tuo vantaggio è finito. Per questo, avvicinandoti agli incroci, serve più prudenza"
+    },
+    {
+      "id": 93255,
+      "answer": "V",
+      "evidence": "all'incrocio dai la precedenza a chi arriva da destra, se un altro segnale non dice diversamente"
+    },
+    {
+      "id": 93256,
+      "answer": "V",
+      "evidence": "È un segnale di precedenza, cioè di prescrizione, non di indicazione"
+    },
+    {
+      "id": 93257,
+      "answer": "V",
+      "evidence": "Segnale: Fine del diritto di precedenza (rombo giallo-arancio barrato di nero). Avvisa chi viaggiava sulla strada con priorità che la strada non gode più del diritto di precedenza."
+    },
+    {
+      "id": 93258,
+      "answer": "V",
+      "evidence": "Dopo il rombo barrato puoi infatti trovare un Dare precedenza o uno Stop"
+    },
+    {
+      "id": 93259,
+      "answer": "V",
+      "evidence": "cambia le regole di precedenza che valevano fino a quel punto"
+    },
+    {
+      "id": 93260,
+      "answer": "F",
+      "evidence": "È un segnale di precedenza, cioè di prescrizione, non di indicazione"
+    },
+    {
+      "id": 93261,
+      "answer": "F",
+      "evidence": "la strada che percorri non ha più il diritto di precedenza"
+    },
+    {
+      "id": 93262,
+      "answer": "F",
+      "evidence": "Il segnale non ti obbliga a fermarti"
+    },
+    {
+      "id": 93263,
+      "answer": "F",
+      "evidence": "E non mostra l'andamento della strada principale"
+    },
+    {
+      "id": 93264,
+      "answer": "F",
+      "evidence": "non annuncia per forza un incrocio con precedenza a destra"
+    },
+    {
+      "id": 93265,
+      "answer": "F",
+      "evidence": "Non è la fine di un obbligo, di un divieto"
+    },
+    {
+      "id": 93266,
+      "answer": "F",
+      "evidence": "Non parla di senso unico, doppio senso, autostrada o strada senza uscita"
+    },
+    {
+      "id": 93267,
+      "answer": "V",
+      "evidence": "Torna la regola generale: all'incrocio dai la precedenza a chi arriva da destra"
+    },
+    {
+      "id": 93268,
+      "answer": "V",
+      "evidence": "la strada che percorri non ha più il diritto di precedenza"
+    },
+    {
+      "id": 93269,
+      "answer": "V",
+      "evidence": "Dopo, di norma dai la precedenza a destra, se un altro segnale non dice diversamente"
+    },
+    {
+      "id": 93270,
+      "answer": "V",
+      "evidence": "Lo trovi sulle strade extraurbane e anche su quelle urbane"
+    },
+    {
+      "id": 93271,
+      "answer": "F",
+      "evidence": "Non parla di senso unico, doppio senso, autostrada o strada senza uscita"
+    },
+    {
+      "id": 93272,
+      "answer": "F",
+      "evidence": "Non parla di senso unico, doppio senso, autostrada o strada senza uscita"
+    },
+    {
+      "id": 93273,
+      "answer": "F",
+      "evidence": "Non parla di senso unico, doppio senso, autostrada o strada senza uscita"
+    },
+    {
+      "id": 93274,
+      "answer": "F",
+      "evidence": "Non è la fine di un obbligo, di un divieto, di tutti i divieti o di un limite di velocità"
+    },
+    {
+      "id": 93275,
+      "answer": "F",
+      "evidence": "Non è la fine di un obbligo, di un divieto, di tutti i divieti o di un limite di velocità"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2003,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

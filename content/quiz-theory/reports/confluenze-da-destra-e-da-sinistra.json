@@ -1,0 +1,121 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "confluenze-da-destra-e-da-sinistra",
+  "checkedAt": "2026-12-18T20:55:28.994Z",
+  "blocksHash": "47ce422ee136cd22359b746c31614769eaaef511aef671874c59209a395a498b",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 24,
+    "total": 24,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 9,
+    "total": 9,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-112",
+        "ref": "art. 112 c. 1-2",
+        "quote": "Il segnale INTERSEZIONE CON DIRITTO DI PRECEDENZA (fig. II.43/a) … altre due varianti denominate CONFLUENZA, qualora la strada subordinata si immetta con corsia di accelerazione da destra (fig. II.43/d) o da sinistra (fig. II.43/e)",
+        "textHash": "7f4d9cedf92a8145a69197ca0752f65c9130d01e37f64b5e69186442a2f6f129",
+        "found": true,
+        "claim": "cf-varianti"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-112",
+        "ref": "art. 112 c. 1",
+        "quote": "Il segnale INTERSEZIONE CON DIRITTO DI PRECEDENZA (fig. II.43/a) deve essere usato sulle strade extraurbane e, ove ritenuto necessario, su quelle urbane, per presegnalare una intersezione con strade subordinate",
+        "textHash": "7f4d9cedf92a8145a69197ca0752f65c9130d01e37f64b5e69186442a2f6f129",
+        "found": true,
+        "claim": "cf-presegnala"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-105",
+        "ref": "art. 105 c. 1",
+        "quote": "quelli che indicano agli utenti che, nelle intersezioni e confluenze di traiettorie, i conducenti che provengono da altre strade o in senso opposto hanno l'obbligo di dare la precedenza e che comprendono i segnali di: g) intersezione con diritto di precedenza (art. 112)",
+        "textHash": "bfdf2768d14c9943ec4715dcb88084a14e159cae95c720ecd6b42fb66bb55799",
+        "found": true,
+        "claim": "cf-chi-da"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-112",
+        "ref": "art. 112 c. 3",
+        "quote": "Sulle strade subordinate devono essere installati i segnali che indicano l'obbligo di dare la precedenza",
+        "textHash": "7f4d9cedf92a8145a69197ca0752f65c9130d01e37f64b5e69186442a2f6f129",
+        "found": true,
+        "claim": "cf-subordinata"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-105",
+        "ref": "art. 105 c. 1, 4",
+        "quote": "g) intersezione con diritto di precedenza (art. 112) … I segnali di precedenza di cui al comma 1, classe I, lettera d), e classe II, lettera g), devono essere installati con il rispetto delle distanze di cui all'articolo 81, comma 7",
+        "textHash": "bfdf2768d14c9943ec4715dcb88084a14e159cae95c720ecd6b42fb66bb55799",
+        "found": true,
+        "claim": "cf-distanze"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-81",
+        "ref": "art. 81 c. 7",
+        "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato",
+        "textHash": "db692a7d04481b704738c5d5aa1c07dc8e960c0ffa12edbb38a8988bed2e96aa",
+        "found": true,
+        "claim": "cf-150"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 2 lett. a",
+        "quote": "È fatto obbligo: a) di impegnare la corsia di accelerazione per immettersi sulla corsia di marcia, nonché di dare la precedenza ai veicoli in circolazione su quest'ultima corsia",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true,
+        "claim": "cf-accelerazione"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 1",
+        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "cf-prudenza"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 10,
+    "total": 10,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 17931,
+    "outputTokens": 3077,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1191
+  }
+}

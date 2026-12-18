@@ -1,0 +1,177 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T20:59:16.388Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 20011,
+    "outputTokens": 2827,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1226
+  },
+  "answers": [
+    {
+      "id": 93363,
+      "answer": "V",
+      "evidence": "accertati che chi viene di fronte si sia fermato e ti stia dando la precedenza"
+    },
+    {
+      "id": 93364,
+      "answer": "V",
+      "evidence": "Solo allora percorri la strettoia, sempre con cautela"
+    },
+    {
+      "id": 93365,
+      "answer": "V",
+      "evidence": "Avere la precedenza non vuol dire buttarti dentro | sempre con cautela"
+    },
+    {
+      "id": 93366,
+      "answer": "V",
+      "evidence": "accertati che chi viene di fronte si sia fermato e ti stia dando la precedenza. Solo allora percorri la strettoia"
+    },
+    {
+      "id": 93367,
+      "answer": "F",
+      "evidence": "hai la precedenza sui veicoli che arrivano in senso opposto"
+    },
+    {
+      "id": 93368,
+      "answer": "F",
+      "evidence": "Avere la precedenza non vuol dire buttarti dentro"
+    },
+    {
+      "id": 93369,
+      "answer": "F",
+      "evidence": "La strada non è a senso unico"
+    },
+    {
+      "id": 93370,
+      "answer": "F",
+      "evidence": "il segnale non segna l'inizio del doppio senso"
+    },
+    {
+      "id": 93372,
+      "answer": "F",
+      "evidence": "Non ha niente a che fare con divieti di svolta o di inversione di marcia"
+    },
+    {
+      "id": 93373,
+      "answer": "F",
+      "evidence": "Non ha niente a che fare con divieti di svolta o di inversione di marcia"
+    },
+    {
+      "id": 93374,
+      "answer": "V",
+      "evidence": "col verde passi e hai la precedenza"
+    },
+    {
+      "id": 93375,
+      "answer": "V",
+      "evidence": "Se è spento o col giallo lampeggiante torna a valere il segnale: la precedenza è tua"
+    },
+    {
+      "id": 93376,
+      "answer": "V",
+      "evidence": "se col rosso ti fa passare, passi"
+    },
+    {
+      "id": 93377,
+      "answer": "V",
+      "evidence": "se col verde o col semaforo spento ti ferma, ti fermi e lasci passare gli altri"
+    },
+    {
+      "id": 93378,
+      "answer": "V",
+      "evidence": "Se è spento o col giallo lampeggiante torna a valere il segnale: la precedenza è tua"
+    },
+    {
+      "id": 93379,
+      "answer": "F",
+      "evidence": "col rosso ti fermi anche se hai il quadrato blu"
+    },
+    {
+      "id": 93380,
+      "answer": "F",
+      "evidence": "Se è spento o col giallo lampeggiante torna a valere il segnale: la precedenza è tua"
+    },
+    {
+      "id": 93381,
+      "answer": "F",
+      "evidence": "se col verde o col semaforo spento ti ferma, ti fermi e lasci passare gli altri"
+    },
+    {
+      "id": 93382,
+      "answer": "F",
+      "evidence": "se col verde o col semaforo spento ti ferma, ti fermi e lasci passare gli altri"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

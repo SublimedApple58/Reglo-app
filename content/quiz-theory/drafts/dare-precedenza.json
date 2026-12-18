@@ -1,0 +1,187 @@
+{
+  "topicSlug": "dare-precedenza",
+  "chapterNumber": 5,
+  "title": "Dare precedenza",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 81, 105, 106, 108, 144; CdS artt. 39, 141, 145, 176 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 05001, 05002, 05004 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "dp-prescrizione",
+      "text": "I segnali di precedenza sono segnali di prescrizione: rendono noti obblighi, divieti e limitazioni.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. B",
+      "quote": "B) segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: … a) segnali di precedenza"
+    },
+    {
+      "id": "dp-classe",
+      "text": "Il dare precedenza e il preavviso di dare precedenza sono segnali che impongono ai conducenti l'obbligo di dare la precedenza.",
+      "source": "reg-art-105",
+      "ref": "art. 105 c. 1",
+      "quote": "quelli che impongono ai conducenti l'obbligo di dare la precedenza, che comprendono i segnali di: … a) dare precedenza (art. 106), … c) preavviso di dare precedenza (art. 108)"
+    },
+    {
+      "id": "dp-obbligo",
+      "text": "Il segnale dare precedenza si usa sul ramo dell'incrocio che non ha il diritto di precedenza e obbliga a dare la precedenza ai veicoli che circolano nei due sensi sulla strada in cui ti immetti o che attraversi.",
+      "source": "reg-art-106",
+      "ref": "art. 106 c. 1",
+      "quote": "Il segnale DARE PRECEDENZA (fig. II.36) deve essere usato sul ramo della intersezione che non gode del diritto di precedenza, per indicare ai conducenti l'obbligo di dare la precedenza ai veicoli che circolano nei due sensi sulla strada sulla quale essi stanno per immettersi o che vanno ad attraversare."
+    },
+    {
+      "id": "dp-diritto",
+      "text": "Il segnale diritto di precedenza indica che sono i conducenti che arrivano dalle altre strade a dover dare la precedenza.",
+      "source": "reg-art-105",
+      "ref": "art. 105 c. 1",
+      "quote": "quelli che indicano agli utenti che, nelle intersezioni e confluenze di traiettorie, i conducenti che provengono da altre strade o in senso opposto hanno l'obbligo di dare la precedenza e che comprendono i segnali di: … h) diritto di precedenza (art. 113)"
+    },
+    {
+      "id": "dp-soglia",
+      "text": "Il segnale dare precedenza si installa sulla soglia dell'incrocio, a non più di 25 m dal limite della carreggiata della strada con precedenza fuori dai centri abitati e a non più di 10 m dentro.",
+      "source": "reg-art-106",
+      "ref": "art. 106 c. 2",
+      "quote": "Il detto segnale deve essere installato sulla soglia dell'intersezione e, comunque, a distanza dal limite della carreggiata della strada che gode della precedenza, non superiore a 25 m ed a 10 m, rispettivamente fuori e dentro i centri abitati."
+    },
+    {
+      "id": "dp-pericolo-150",
+      "text": "I segnali di pericolo si installano, di norma, a 150 m dal punto in cui inizia il pericolo.",
+      "source": "reg-art-81",
+      "ref": "art. 81 c. 7",
+      "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato."
+    },
+    {
+      "id": "dp-triangoli",
+      "text": "Con il segnale dare precedenza la linea di arresto è una fila di triangoli bianchi con la punta rivolta verso chi deve dare la precedenza.",
+      "source": "reg-art-144",
+      "ref": "art. 144 c. 4",
+      "quote": "La linea di arresto, in presenza del segnale DARE PRECEDENZA, è costituita da una serie di triangoli bianchi tracciati con la punta rivolta verso il conducente obbligato a dare la precedenza"
+    },
+    {
+      "id": "dp-semaforo",
+      "text": "Il segnale dare precedenza messo a un incrocio con semaforo vale solo quando il semaforo è spento o a luce gialla lampeggiante.",
+      "source": "reg-art-105",
+      "ref": "art. 105 c. 1 e 6",
+      "quote": "a) dare precedenza (art. 106), … I segnali di precedenza di cui al comma 1, classe I, lettere a) e b), posti in corrispondenza delle intersezioni regolate da semaforo si intendono validi solo quando il semaforo è spento o a luce gialla lampeggiante."
+    },
+    {
+      "id": "dp-prudenza",
+      "text": "Avvicinandoti a un incrocio devi usare la massima prudenza per evitare incidenti.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 1",
+      "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
+    },
+    {
+      "id": "dp-velocita",
+      "text": "Vicino agli incroci devi regolare la velocità.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni"
+    },
+    {
+      "id": "dp-accelerazione",
+      "text": "Per immetterti sulla corsia di marcia devi usare la corsia di accelerazione e dare la precedenza ai veicoli che circolano sulla corsia di marcia.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 2 lett. a",
+      "quote": "a) di impegnare la corsia di accelerazione per immettersi sulla corsia di marcia, nonché di dare la precedenza ai veicoli in circolazione su quest'ultima corsia"
+    },
+    {
+      "id": "dp-preavviso-dove",
+      "text": "Il preavviso di dare precedenza si installa fuori dei centri abitati, nel tratto vicino all'immissione sulla strada con precedenza.",
+      "source": "reg-art-108",
+      "ref": "art. 108 c. 1",
+      "quote": "I segnali di PREAVVISO DI DARE PRECEDENZA (fig. II.38) e di PREAVVISO DI FERMARSI E DARE PRECEDENZA (fig. II.39) devono essere installati nel tratto prossimo all'immissione sulla strada con precedenza fuori dei centri abitati"
+    },
+    {
+      "id": "dp-preavviso-pannello",
+      "text": "La distanza tra il preavviso e la striscia di arresto è scritta nel pannello posto sopra il segnale.",
+      "source": "reg-art-108",
+      "ref": "art. 108 c. 3",
+      "quote": "La distanza tra il segnale di preavviso e la striscia di arresto è inserita nel pannello integrativo modello II.1 posto sopra il segnale stesso."
+    },
+    {
+      "id": "dp-relativo-preavviso",
+      "text": "Il dare precedenza e il fermarsi e dare precedenza sono preceduti ciascuno dal proprio preavviso.",
+      "source": "reg-art-81",
+      "ref": "art. 81 c. 9",
+      "quote": "I segnali DARE PRECEDENZA (art.106) e FERMARSI E DARE PRECEDENZA (art. 107) devono essere posti in prossimità del limite della carreggiata … detti segnali devono essere preceduti dal relativo preavviso (art. 108)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il triangolo bianco bordato di rosso, con la punta in giù, ti dice che la precedenza non è tua: è della strada in cui stai entrando. È un segnale di precedenza, quindi di prescrizione, non un segnale di pericolo."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/040.gif",
+      "name": "Dare precedenza (triangolo con la punta in basso)",
+      "explanation": "Sei sulla strada senza precedenza: lasci passare i veicoli che circolano nei due sensi sulla strada in cui entri o che attraversi."
+    },
+    {
+      "type": "text",
+      "text": "Devi lasciar passare chi arriva sia da destra sia da sinistra sulla strada in cui ti immetti o che attraversi, non solo i tram o i mezzi di soccorso. Lo trovi sulla strada che non ha la precedenza, in città e fuori. Sulla strada che ha la precedenza non c'è: lì c'è il diritto di precedenza, che dice agli altri di lasciar passare te."
+    },
+    {
+      "type": "heading",
+      "text": "All'incrocio"
+    },
+    {
+      "type": "text",
+      "text": "Non è uno Stop: non ti obbliga a fermarti. Arrivando rallenti molto e guardi da tutte e due le parti, con la massima prudenza. Se vedi che non arriva nessuno, né da destra né da sinistra, passi senza fermarti. Se arriva qualcuno, ti fermi e lo lasci passare."
+    },
+    {
+      "type": "text",
+      "text": "Il segnale sta proprio all'incrocio, sulla soglia: al massimo 25 metri prima fuori dai centri abitati e 10 metri in città. Non 150 metri prima, come i segnali di pericolo. Per terra c'è una fila di triangoli bianchi con la punta verso di te."
+    },
+    {
+      "type": "text",
+      "text": "Se all'incrocio c'è anche un semaforo, il triangolo vale solo quando il semaforo è spento o lampeggia giallo."
+    },
+    {
+      "type": "heading",
+      "text": "Entrare in autostrada"
+    },
+    {
+      "type": "text",
+      "text": "Lo stesso triangolo lo trovi sulle rampe che portano in autostrada e sulle corsie di accelerazione. Percorri la corsia di accelerazione e dai la precedenza a chi viaggia sulla corsia di marcia. Anche qui il segnale sta dove ti immetti, non a una certa distanza da un'area di servizio."
+    },
+    {
+      "type": "heading",
+      "text": "Il preavviso"
+    },
+    {
+      "type": "text",
+      "text": "Fuori dai centri abitati il triangolo è annunciato prima da un preavviso: lo stesso segnale con sopra un pannello con i metri, per esempio «320 m». È la distanza dalla linea di arresto dell'incrocio dove dovrai dare la precedenza a destra e a sinistra. Può essere un incrocio qualsiasi, anche a T."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/042.gif",
+      "name": "Preavviso di dare precedenza (triangolo con pannello «320 m»)",
+      "explanation": "Annuncia il segnale di dare precedenza: il pannello dice quanti metri mancano alla linea di arresto dell'incrocio."
+    },
+    {
+      "type": "text",
+      "text": "Intanto rallenti, così puoi fermarti se arriva qualcuno. Non annuncia uno Stop: il preavviso dello Stop ha la scritta «STOP» prima dei metri. Non annuncia nemmeno un semaforo."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Triangolo con la punta in giù: dai precedenza a destra e a sinistra, ma ti fermi solo se arriva qualcuno.",
+        "Sta all'incrocio, sulla strada senza precedenza: non 150 metri prima e non sulla strada che ha la precedenza.",
+        "Con il pannello dei soli metri è il preavviso di dare precedenza, non di Stop.",
+        "Con il semaforo vale solo se è spento o giallo lampeggiante."
+      ]
+    }
+  ]
+}

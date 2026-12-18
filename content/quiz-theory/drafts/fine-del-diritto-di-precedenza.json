@@ -1,0 +1,147 @@
+{
+  "topicSlug": "fine-del-diritto-di-precedenza",
+  "chapterNumber": 5,
+  "title": "Fine del diritto di precedenza",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 105, 111, 113; CdS artt. 39, 145 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 05010, 05011 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "fdp-significato",
+      "text": "Il segnale fine del diritto di precedenza indica a chi viaggia sulla strada con priorità che la strada non gode più del diritto di precedenza.",
+      "source": "reg-art-111",
+      "ref": "art. 111 c. 1",
+      "quote": "Il segnale FINE DEL DIRITTO DI PRECEDENZA (fig. II.42) deve essere usato per indicare agli utenti della strada con priorità che la strada non gode più del diritto di precedenza."
+    },
+    {
+      "id": "fdp-solo-dopo",
+      "text": "Il segnale fine del diritto di precedenza si può installare solo su una strada dove è stato installato il segnale diritto di precedenza.",
+      "source": "reg-art-111",
+      "ref": "art. 111 c. 1",
+      "quote": "Esso può essere installato solo quando sulla strada sia stato installato il segnale DIRITTO DI PRECEDENZA (fig. II.44)."
+    },
+    {
+      "id": "fdp-diritto",
+      "text": "Il segnale diritto di precedenza indica che un tratto di strada gode del diritto di precedenza.",
+      "source": "reg-art-113",
+      "ref": "art. 113 c. 1",
+      "quote": "Il segnale DIRITTO DI PRECEDENZA (fig. II.44) deve essere usato per indicare che un tratto di strada gode del diritto di precedenza."
+    },
+    {
+      "id": "fdp-classe",
+      "text": "La fine del diritto di precedenza è tra i segnali di precedenza che impongono ai conducenti l'obbligo di dare la precedenza, come Dare precedenza e Fermarsi e dare precedenza.",
+      "source": "reg-art-105",
+      "ref": "art. 105 c. 1 classe I",
+      "quote": "I) quelli che impongono ai conducenti l'obbligo di dare la precedenza, che comprendono i segnali di: a) dare precedenza (art. 106), b) fermarsi e dare precedenza (art. 107), … f) fine del diritto di precedenza (art. 111)"
+    },
+    {
+      "id": "fdp-prescrizione",
+      "text": "I segnali di precedenza sono segnali di prescrizione; i segnali di indicazione sono un'altra categoria.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. B, C",
+      "quote": "B) segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: a) segnali di precedenza; b) segnali di divieto; c) segnali di obbligo; C) segnali di indicazione"
+    },
+    {
+      "id": "fdp-destra",
+      "text": "Quando due veicoli stanno per impegnare un incrocio, si dà la precedenza a chi viene da destra, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 2",
+      "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
+    },
+    {
+      "id": "fdp-stop",
+      "text": "I conducenti devono fermarsi alla striscia di arresto prima di immettersi nell'incrocio quando l'autorità lo ha stabilito e lo ha reso noto con apposito segnale.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 5",
+      "quote": "I conducenti sono tenuti a fermarsi in corrispondenza della striscia di arresto, prima di immettersi nella intersezione, quando sia così stabilito dall'autorità competente ai sensi dell'art. 37 e la prescrizione sia resa nota con apposito segnale."
+    },
+    {
+      "id": "fdp-prudenza",
+      "text": "Avvicinandosi a un incrocio i conducenti devono usare la massima prudenza per evitare incidenti.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 1",
+      "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
+    },
+    {
+      "id": "fdp-ripetuto",
+      "text": "Il segnale può essere ripetuto più volte prima del punto in cui cessa la precedenza.",
+      "source": "reg-art-111",
+      "ref": "art. 111 c. 2",
+      "quote": "Il segnale può essere ripetuto più volte prima del punto in cui cessa la precedenza"
+    },
+    {
+      "id": "fdp-urbane",
+      "text": "Sulle strade extraurbane, e su quelle urbane con limite di velocità superiore a quello dell'art. 142 comma 1 del codice, il segnale deve essere ripetuto almeno una volta.",
+      "source": "reg-art-111",
+      "ref": "art. 111 c. 3",
+      "quote": "Sulle strade extraurbane o su quelle urbane con limite di velocità superiore a quello stabilito dall'articolo 142, comma 1, del codice il segnale deve essere ripetuto almeno una volta."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "È lo stesso rombo giallo della strada con precedenza, ma tagliato da una barra nera: la strada che percorri non ha più il diritto di precedenza. Da qui in avanti agli incroci non passi più per primo."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/046.gif",
+      "name": "Fine del diritto di precedenza (rombo giallo-arancio barrato di nero)",
+      "explanation": "Avvisa chi viaggiava sulla strada con priorità che la strada non gode più del diritto di precedenza."
+    },
+    {
+      "type": "text",
+      "text": "Lo trovi solo su una strada dove prima c'era il segnale di diritto di precedenza. È un segnale di precedenza, cioè di prescrizione, non di indicazione: cambia le regole di precedenza che valevano fino a quel punto."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/052.gif",
+      "name": "Diritto di precedenza (rombo giallo-arancio senza barra)",
+      "explanation": "Indica che il tratto di strada gode del diritto di precedenza: è il segnale che c'è prima della fine del diritto di precedenza."
+    },
+    {
+      "type": "heading",
+      "text": "Cosa cambia"
+    },
+    {
+      "type": "text",
+      "text": "Torna la regola generale: all'incrocio dai la precedenza a chi arriva da destra, se un altro segnale non dice diversamente. Dopo il rombo barrato puoi infatti trovare un Dare precedenza o uno Stop, e allora vale quello."
+    },
+    {
+      "type": "text",
+      "text": "Il segnale non ti obbliga a fermarti e non annuncia per forza un incrocio con precedenza a destra: ti dice solo che il tuo vantaggio è finito. Per questo, avvicinandoti agli incroci, serve più prudenza."
+    },
+    {
+      "type": "heading",
+      "text": "Cosa non è"
+    },
+    {
+      "type": "text",
+      "text": "Non è la fine di un obbligo, di un divieto, di tutti i divieti o di un limite di velocità. Non parla di senso unico, doppio senso, autostrada o strada senza uscita. E non mostra l'andamento della strada principale: quello lo fa il pannello sotto il rombo giallo."
+    },
+    {
+      "type": "text",
+      "text": "Lo trovi sulle strade extraurbane e anche su quelle urbane, a volte ripetuto più volte prima del punto in cui la precedenza finisce."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Rombo barrato: finisce la tua precedenza, non un divieto o un obbligo.",
+        "Dopo, di norma dai la precedenza a destra, se un altro segnale non dice diversamente.",
+        "Può essere seguito da Dare precedenza o da Stop.",
+        "Non ti obbliga ad arrestarti: ti chiede più prudenza agli incroci."
+      ]
+    }
+  ]
+}

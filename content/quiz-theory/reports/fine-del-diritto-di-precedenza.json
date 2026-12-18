@@ -1,0 +1,139 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "fine-del-diritto-di-precedenza",
+  "checkedAt": "2026-12-18T20:58:35.351Z",
+  "blocksHash": "00fce15c383b94b0dfc9bb368c944f5b59af45495bfc0c501a3a1916f4e7542c",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 22,
+    "total": 22,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 11,
+    "total": 11,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-111",
+        "ref": "art. 111 c. 1",
+        "quote": "Il segnale FINE DEL DIRITTO DI PRECEDENZA (fig. II.42) deve essere usato per indicare agli utenti della strada con priorità che la strada non gode più del diritto di precedenza.",
+        "textHash": "b6723662c830a907063cd5984ca8f3ffbcde23393a31a998f47c6ce9ef2909f1",
+        "found": true,
+        "claim": "fdp-significato"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-111",
+        "ref": "art. 111 c. 1",
+        "quote": "Esso può essere installato solo quando sulla strada sia stato installato il segnale DIRITTO DI PRECEDENZA (fig. II.44).",
+        "textHash": "b6723662c830a907063cd5984ca8f3ffbcde23393a31a998f47c6ce9ef2909f1",
+        "found": true,
+        "claim": "fdp-solo-dopo"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-113",
+        "ref": "art. 113 c. 1",
+        "quote": "Il segnale DIRITTO DI PRECEDENZA (fig. II.44) deve essere usato per indicare che un tratto di strada gode del diritto di precedenza.",
+        "textHash": "3ecdb88234607eca7895c6f052430a279a71faee55792d132adfd66082503924",
+        "found": true,
+        "claim": "fdp-diritto"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-105",
+        "ref": "art. 105 c. 1 classe I",
+        "quote": "I) quelli che impongono ai conducenti l'obbligo di dare la precedenza, che comprendono i segnali di: a) dare precedenza (art. 106), b) fermarsi e dare precedenza (art. 107), … f) fine del diritto di precedenza (art. 111)",
+        "textHash": "bfdf2768d14c9943ec4715dcb88084a14e159cae95c720ecd6b42fb66bb55799",
+        "found": true,
+        "claim": "fdp-classe"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-39",
+        "ref": "art. 39 c. 1 lett. B, C",
+        "quote": "B) segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: a) segnali di precedenza; b) segnali di divieto; c) segnali di obbligo; C) segnali di indicazione",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140",
+        "found": true,
+        "claim": "fdp-prescrizione"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 2",
+        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "fdp-destra"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 5",
+        "quote": "I conducenti sono tenuti a fermarsi in corrispondenza della striscia di arresto, prima di immettersi nella intersezione, quando sia così stabilito dall'autorità competente ai sensi dell'art. 37 e la prescrizione sia resa nota con apposito segnale.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "fdp-stop"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 1",
+        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "fdp-prudenza"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-111",
+        "ref": "art. 111 c. 2",
+        "quote": "Il segnale può essere ripetuto più volte prima del punto in cui cessa la precedenza",
+        "textHash": "b6723662c830a907063cd5984ca8f3ffbcde23393a31a998f47c6ce9ef2909f1",
+        "found": true,
+        "claim": "fdp-ripetuto"
+      },
+      {
+        "index": 1009,
+        "source": "reg-art-111",
+        "ref": "art. 111 c. 3",
+        "quote": "Sulle strade extraurbane o su quelle urbane con limite di velocità superiore a quello stabilito dall'articolo 142, comma 1, del codice il segnale deve essere ripetuto almeno una volta.",
+        "textHash": "b6723662c830a907063cd5984ca8f3ffbcde23393a31a998f47c6ce9ef2909f1",
+        "found": true,
+        "claim": "fdp-urbane"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 12,
+    "total": 12,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 17870,
+    "outputTokens": 3462,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1265
+  }
+}

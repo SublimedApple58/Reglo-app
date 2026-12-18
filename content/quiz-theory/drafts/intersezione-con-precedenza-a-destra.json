@@ -1,0 +1,136 @@
+{
+  "topicSlug": "intersezione-con-precedenza-a-destra",
+  "chapterNumber": 5,
+  "title": "Incrocio con precedenza a destra",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 81, 105, 109; CdS artt. 2, 141, 145 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali del codice 05006 con la sua figura, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ipd-presegnala",
+      "text": "Il segnale intersezione con precedenza a destra si installa sulle strade extraurbane per presegnalare un incrocio tra due o più strade dove vale la regola generale della precedenza a destra.",
+      "source": "reg-art-109",
+      "ref": "art. 109 c. 1",
+      "quote": "Il segnale INTERSEZIONE CON PRECEDENZA A DESTRA (fig. II.40) deve essere installato sulle strade extraurbane per presegnalare una intersezione tra due o più strade per le quali vige la regola generale della precedenza a destra."
+    },
+    {
+      "id": "ipd-centri",
+      "text": "Nei centri abitati il segnale si può usare solo quando le condizioni del traffico lo consigliano per sicurezza.",
+      "source": "reg-art-109",
+      "ref": "art. 109 c. 1",
+      "quote": "Tale segnale nei centri abitati può essere usato solo quando le condizioni del traffico ne consigliano l'impiego per motivi di sicurezza."
+    },
+    {
+      "id": "ipd-regola",
+      "text": "Quando due veicoli stanno per entrare in un incrocio, si deve dare la precedenza a chi viene da destra, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 2",
+      "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
+    },
+    {
+      "id": "ipd-classe",
+      "text": "L'intersezione con precedenza a destra è un segnale di precedenza che impone ai conducenti l'obbligo di dare la precedenza.",
+      "source": "reg-art-105",
+      "ref": "art. 105 c. 1",
+      "quote": "I segnali stradali che rendono noto agli utenti di dover dare o avere la precedenza si dividono in due classi: … quelli che impongono ai conducenti l'obbligo di dare la precedenza, che comprendono i segnali di: … d) intersezione con precedenza a destra (art. 109)"
+    },
+    {
+      "id": "ipd-distanze",
+      "text": "Il segnale intersezione con precedenza a destra va installato rispettando le distanze dell'articolo 81, comma 7.",
+      "source": "reg-art-105",
+      "ref": "art. 105 c. 1 e 4",
+      "quote": "d) intersezione con precedenza a destra (art. 109), … I segnali di precedenza di cui al comma 1, classe I, lettera d), e classe II, lettera g), devono essere installati con il rispetto delle distanze di cui all'articolo 81, comma 7"
+    },
+    {
+      "id": "ipd-150",
+      "text": "L'articolo 81, comma 7 fissa la distanza dei segnali di pericolo: di norma 150 m dal punto in cui inizia il pericolo.",
+      "source": "reg-art-81",
+      "ref": "art. 81 c. 7",
+      "quote": "7. I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato."
+    },
+    {
+      "id": "ipd-prudenza",
+      "text": "Avvicinandoti a un incrocio devi usare la massima prudenza per evitare incidenti.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 1",
+      "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
+    },
+    {
+      "id": "ipd-velocita",
+      "text": "Vicino agli incroci devi regolare la velocità.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni"
+    },
+    {
+      "id": "ipd-dp-stop",
+      "text": "Dare precedenza e fermarsi e dare precedenza sono preceduti dal proprio preavviso.",
+      "source": "reg-art-81",
+      "ref": "art. 81 c. 9",
+      "quote": "I segnali DARE PRECEDENZA (art.106) e FERMARSI E DARE PRECEDENZA (art. 107) devono essere posti in prossimità del limite della carreggiata … detti segnali devono essere preceduti dal relativo preavviso (art. 108)"
+    },
+    {
+      "id": "ipd-autostrada",
+      "text": "L'autostrada è priva di incroci a raso.",
+      "source": "cds-art-2",
+      "ref": "art. 2 c. 3 lett. A",
+      "quote": "A - AUTOSTRADA: strada extraurbana o urbana a carreggiate indipendenti … priva di intersezioni a raso"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il triangolo rosso con la punta in su e una croce nera ti avvisa che più avanti c'è un incrocio dove vale la regola generale: chi arriva da destra passa per primo. Nessuna strada ha la precedenza sull'altra, quindi questo segnale non lo trovi su una strada con diritto di precedenza."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/044.gif",
+      "name": "Intersezione con precedenza a destra (triangolo con croce nera)",
+      "explanation": "Annuncia un incrocio tra strade dove vale la regola generale della precedenza a destra: lasci passare chi arriva da destra."
+    },
+    {
+      "type": "text",
+      "text": "Ha la forma di un segnale di pericolo, ma è un segnale di precedenza: ti obbliga a dare la precedenza a chi viene da destra. Lo trovi soprattutto fuori dai centri abitati; in città si usa solo quando il traffico lo rende utile per la sicurezza."
+    },
+    {
+      "type": "heading",
+      "text": "Cosa fai"
+    },
+    {
+      "type": "text",
+      "text": "Vai a velocità particolarmente moderata e con la massima prudenza. Arrivato all'incrocio guarda a destra: chi arriva da lì passa prima di te. Se da destra non arriva nessuno, puoi passare."
+    },
+    {
+      "type": "text",
+      "text": "Il segnale sta prima dell'incrocio, alla stessa distanza dei segnali di pericolo: di norma 150 metri, non 50. In autostrada non lo trovi proprio, perché lì non ci sono incroci a raso."
+    },
+    {
+      "type": "heading",
+      "text": "Cosa non annuncia"
+    },
+    {
+      "type": "text",
+      "text": "Non annuncia un dare precedenza né uno Stop: quelli hanno il loro preavviso, con il triangolo capovolto. Non annuncia nemmeno un passaggio a livello con le barriere o la croce di Sant'Andrea: la croce di questo segnale indica l'incrocio tra le strade, non i binari."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Croce nera nel triangolo: incrocio con precedenza a chi viene da destra.",
+        "È un segnale di precedenza e sta di norma 150 metri prima dell'incrocio.",
+        "Non annuncia Stop, dare precedenza o passaggi a livello."
+      ]
+    }
+  ]
+}
