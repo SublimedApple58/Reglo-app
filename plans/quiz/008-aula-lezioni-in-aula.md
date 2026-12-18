@@ -8,11 +8,15 @@ Design, struttura, animazioni e fluidità di Aula piacciono. Il problema è il c
 Vogliamo lezioni per un istruttore che fa lezione in aula: discorsive, essenziali, con un numero di slide sensato e animazioni dove aiutano a capire. Poi tutti i 25 argomenti.
 
 ## Decisioni di Tiziano (18/12/2026), che valgono su tutto il piano
-1. **Si riscrive anche la lezione di studio degli allievi** (sala quiz, app), con lo stesso spirito: discorsiva e chiara, non un collage di citazioni. La **lezione in aula resta un contenuto a parte**, pensato per essere proiettato e detto.
+1. **Si riscrive anche la lezione di studio degli allievi** (sala quiz, app), con lo stesso spirito: discorsiva e chiara, non un collage di citazioni. La **lezione in aula resta un contenuto a parte**, pensato per essere proiettato.
 2. **Nessun tetto rigido di slide.** 12–16 è un riferimento: si può andare oltre se serve, ma ogni slide deve avere un senso. Mai un dump di informazioni.
 3. **Copertura del quiz al 90%**: il testo copre il 90% delle domande, il resto lo copre il quiz in classe. Il gate va adeguato (oggi chiede il 100%).
 4. **I contenuti vivono come file nel repo**, uguali per tutte le autoscuole.
 5. **Segnali ridisegnati (SVG) rimandati**: per ora si usano le figure che ci sono già (GIF del banco, scene animate esistenti e nuove).
+
+## Decisioni di Tiziano sulla fase 0 (18/12/2026)
+6. **La lezione in aula sono solo le slide.** Niente testo per il docente («A voce»): via dal formato, dallo schema e dal gate. Le slide 2, 3 e 9 dell'anteprima vanno bene.
+7. **Lezione di studio: il testo riscritto va bene, l'impaginazione no.** Non una pagina di testo lunga: va impaginata in modo dinamico e facile da navigare per un ragazzo (stile Airbnb: indice delle sezioni sempre a portata, sezioni brevi, segnali toccabili, «Ricorda» finale, collegamento ai quiz). Prima della fase 1 si scelgono fra 2 impaginazioni in anteprima.
 
 Dove il testo sotto propone altro, valgono queste decisioni.
 
@@ -28,7 +32,7 @@ Dove il testo sotto propone altro, valgono queste decisioni.
 
 ## (b) Il nuovo formato: «lezione in aula»
 
-**Contenuto separato dalla lezione di studio** (decisione 1): la lezione in aula è un testo nuovo, scritto per essere detto; anche la lezione di studio si riscrive (sotto), ma resta un testo da leggere.
+**Contenuto separato dalla lezione di studio** (decisione 1): la lezione in aula è un contenuto nuovo fatto solo di slide (decisione 6); anche la lezione di studio si riscrive (sotto), ma resta un testo da leggere.
 
 - **Unità** = una lezione per argomento, da 45–50 minuti: 35 di spiegazione e 10–15 di «Quiz in classe» (esiste già). Gli argomenti troppo grandi (13, 14, 25, forse 1 e 20) si dividono in due lezioni.
 - **Numero di slide: riferimento 12–16, nessun tetto rigido** (decisione 2). Il conto: in aula una slide regge 2–3 minuti di spiegazione, quindi 35 minuti fanno 12–16 slide. Si va oltre solo se ogni slide in più ha un senso. Il gate non boccia per il numero di slide: segnala le lezioni sopra 20, che rileggo una per una. Presentando un solo tema, 3–6 slide.
@@ -44,13 +48,14 @@ Dove il testo sotto propone altro, valgono queste decisioni.
   - al massimo 2 righe, circa 20 parole, oppure 3 punti da 3–6 parole ciascuno;
   - la figura è la protagonista (segnali grandi, fino a 4 in fila);
   - niente articoli di legge a schermo, nessuna slide «Attenzione nei quiz».
-- **Cosa si dice a voce** (testo per il docente, non proiettato): 60–120 parole per slide, discorsive, con un esempio di strada vera. Lì stanno le eccezioni e le trappole dei quiz che contano davvero. Il docente la legge prima o la vede sul suo schermo; mostrarla durante la presentazione è lavoro del builder, da fare dopo.
+- **Niente testo per il docente** (decisione 6): la spiegazione la fa l'istruttore con le sue parole. Le eccezioni e le trappole che contano davvero stanno nella lezione di studio e nel «Quiz in classe».
 - **Tono**: si parla all'allievo, con frasi brevi e verbi d'azione («Rallenta», «Guarda a destra»). Prima il perché, poi la regola.
-- **Fonti**: restano, ma per slide e in fondo alla lezione («Fonti»), non sotto ogni frase.
+- **Fonti**: restano, ma per slide (nei dati, non a schermo) e in fondo alla lezione («Fonti»), non sotto ogni frase.
 - **Le trappole minori dei quiz** non vanno in slide: le copre il «Quiz in classe» con la correzione.
 
 ### La lezione di studio riscritta (decisione 1)
 - **Stessi temi, stesso legame tema → codici**, quindi «Fai i quiz di questo tema» resta com'è. Cambia solo il testo.
+- **Impaginazione** (decisione 7): non una pagina di testo lunga. Sezioni brevi una dopo l'altra con un indice sempre a portata, segnali toccabili che si aprono, «Ricorda» finale e collegamento ai quiz del tema. La forma esatta si sceglie fra le 2 anteprime prima della fase 1 e vale per sala quiz e app.
 - **Forma**: per ogni tema 2–4 paragrafi discorsivi che spiegano. Prima cosa vedi e cosa fai, poi il perché, poi un esempio. Sotto, i segnali con il loro nome e un «Ricorda» di 2–4 punti.
 - **Lunghezza**: circa 1.500–2.500 caratteri per tema (oggi circa 10.000).
 - **Fonti**: in fondo al tema, nella riga «Fonti» che apre la fonte come oggi. Non più sotto ogni frase.
@@ -59,21 +64,21 @@ Dove il testo sotto propone altro, valgono queste decisioni.
 
 ## (c) Esempio: Segnali di pericolo (argomento 2), 13 slide
 
-| # | A schermo | A voce (riassunto) | Figura / animazione |
-|---|---|---|---|
-| 1 | **Segnali di pericolo.** «Ti avvisano prima: rallenta e guarda.» | Oggi vediamo i segnali che annunciano un pericolo più avanti. Non vietano e non obbligano niente: dicono «preparati». | Copertina con 4 triangoli |
-| 2 | **Come li riconosci.** Triangolo con la punta in alto, bordo rosso. Giallo nei cantieri. | La forma basta a capire che è un pericolo, anche da lontano. Il disegno dentro dice quale. Lo sfondo giallo vuol dire lavori, quindi è temporaneo. | 3 triangoli, uno giallo |
-| 3 | **Dove li trovi.** Di norma 150 m prima del pericolo. | 150 metri bastano per rallentare. Se il pericolo è più vicino o più lontano, il pannello sotto dice la distanza. Se il pericolo è lungo, il pannello con le frecce dice quanto dura il tratto. | Animazione: l'auto si avvicina e rallenta, poi «150 m» e «estesa 2,8 km» |
-| 4 | **La strada cambia forma.** Dosso, cunetta, strada deformata. | Il dosso nasconde quello che c'è dietro; la cunetta e la strada deformata fanno sobbalzare l'auto. In tutti e tre i casi: velocità bassa, niente sorpassi. | 3 segnali; animazione del dosso: l'auto dietro non si vede |
-| 5 | **Curve.** Destra, sinistra, doppia curva. | Il disegno dice da che parte gira la prima curva. Con il pannello «tornanti» sono tornanti; con l'estesa è una serie di curve. | 4 segnali; animazione della doppia curva |
-| 6 | **La strada si stringe.** Strettoie e ponte mobile. | Il disegno dice da quale lato si stringe. Il ponte mobile può alzarsi: se vedi segnali o luci, fermati. | 4 segnali |
-| 7 | **Fondo che scivola.** Sdrucciolevole, pietrisco, banchina cedevole. | Pioggia, ghiaccio, ghiaia: frena prima e piano. La banchina cedevole non regge il peso, quindi non accostare. | 3 segnali |
-| 8 | **Passaggi a livello.** Con barriere e senza barriere. | Con le barriere ti fermi quando lampeggia il rosso o le barriere scendono. Senza barriere tocca a te guardare: il treno non si ferma. | Scena già fatta (figura 008: luce rossa, barriere, treno) |
-| 9 | **Quanto manca ai binari.** Croce di Sant'Andrea e pannelli con 3, 2, 1 barre. | La croce sta proprio ai binari, quando non ci sono barriere; doppia se i binari sono più di uno. Le barre contano la distanza che resta: tre, due, una. | Animazione: le barre passano accanto all'auto, poi la croce |
-| 10 | **Chi può attraversare.** Pedoni, ciclisti, bambini, animali, tram. | Qui il pericolo è qualcuno che entra in strada. Rallenta e preparati a fermarti; con i bambini vicino a una scuola ancora di più. | 5 segnali |
-| 11 | **Gli altri.** Discesa e salita, doppio senso, rotatoria, semaforo, caduta massi, vento, aerei, incendio. | Non serve impararli a memoria uno per uno: il disegno dice il pericolo, la forma dice «rallenta». | Griglia di segnali; scena rotatoria già fatta (figura 029) |
-| 12 | **Le 3 cose da ricordare.** Triangolo = pericolo. 150 m prima. Rallenta e guarda. | Riepilogo a voce, poi si passa al quiz. | — |
-| 13 | **Quiz in classe** | La slide di oggi apre il quiz sull'argomento. | — |
+| # | A schermo | Figura / animazione |
+|---|---|---|
+| 1 | **Segnali di pericolo.** «Ti avvisano prima: rallenta e guarda.» | Copertina con 4 triangoli |
+| 2 | **Come li riconosci.** Triangolo con la punta in alto, bordo rosso. Giallo nei cantieri. | 3 triangoli, uno giallo |
+| 3 | **Dove li trovi.** Di norma 150 m prima del pericolo. | Animazione: l'auto si avvicina e rallenta, poi «150 m» e «estesa 2,8 km» |
+| 4 | **La strada cambia forma.** Dosso, cunetta, strada deformata. | 3 segnali; animazione del dosso: l'auto dietro non si vede |
+| 5 | **Curve.** Destra, sinistra, doppia curva. | 4 segnali; animazione della doppia curva |
+| 6 | **La strada si stringe.** Strettoie e ponte mobile. | 4 segnali |
+| 7 | **Fondo che scivola.** Sdrucciolevole, pietrisco, banchina cedevole. | 3 segnali |
+| 8 | **Passaggi a livello.** Con barriere e senza barriere. | Scena già fatta (figura 008: luce rossa, barriere, treno) |
+| 9 | **Quanto manca ai binari.** Croce di Sant'Andrea e pannelli con 3, 2, 1 barre. | Animazione: le barre passano accanto all'auto, poi la croce |
+| 10 | **Chi può attraversare.** Pedoni, ciclisti, bambini, animali, tram. | 5 segnali |
+| 11 | **Gli altri.** Discesa e salita, doppio senso, rotatoria, semaforo, caduta massi, vento, aerei, incendio. | Griglia di segnali; scena rotatoria già fatta (figura 029) |
+| 12 | **Le 3 cose da ricordare.** Triangolo = pericolo. 150 m prima. Rallenta e guarda. | — |
+| 13 | **Quiz in classe** | — |
 
 Sono 11 slide di contenuto. Prima erano 217. Le frasi sono da riscrivere e verificare sulle fonti nella fase 1: questo è il formato, non il testo finale.
 
@@ -97,7 +102,7 @@ Sono 11 slide di contenuto. Prima erano 217. Le frasi sono da riscrivere e verif
 2. **Fonti.** Si scaricano da Normattiva gli articoli che servono, con lo script di REG-978 (`fetch-sources.ts`): un articolo ogni 6 s, testo salvato con data e hash. Oggi ne abbiamo 47, quasi tutti sui segnali, sulla velocità e sulla precedenza. Per gli altri argomenti ne servono circa 150–250 (CdS artt. 1–3, 115–126, 140–193, il Regolamento sulle figure…): circa 25 minuti di download in tutto, a lotti.
 3. **Chi scrive.** Scrivo io (Claude Code, in abbonamento), argomento per argomento, solo dalle fonti salvate e dalle domande. Mai dalle spiegazioni `QuizHint` di terzi né da manuali. Per ogni argomento nascono due testi:
    - la **lezione di studio**: un file per tema, con gli stessi blocchi di oggi;
-   - la **lezione in aula**: un file per argomento; ogni slide ha il testo a schermo, la voce, la figura o la scena e le sue fonti.
+   - la **lezione in aula**: un file per argomento; ogni slide ha il testo a schermo, la figura o la scena e le sue fonti (niente voce, decisione 6).
 
    Ogni affermazione normativa, in tutti e due i testi, ha la sua **fonte con citazione** in un elenco a parte (`claims`), che si salva in `sourceRefs`. La citazione serve alla verifica, ma non va più sotto ogni frase.
 4. **Come si verifica** (decisione 3). Si adegua il gate di REG-978 (`scripts/quiz-theory/gate.ts`), gratis, con Claude Code headless (`claude -p`, abbonamento, ambiente senza chiavi). Per entrambi i testi:
@@ -105,12 +110,12 @@ Sono 11 slide di contenuto. Prima erano 217. Le frasi sono da riscrivere e verif
      - ogni `claim` ha la sua citazione, ritrovata nel testo di legge salvato;
      - blocchi validi;
      - nessuna somiglianza con le `QuizHint`;
-     - lunghezze dentro le soglie (tema di studio fino a circa 2.500 caratteri, slide fino a circa 20 parole a schermo e 120 a voce): oltre si avvisa, non si boccia;
+     - lunghezze dentro le soglie (tema di studio fino a circa 2.500 caratteri, slide fino a circa 20 parole a schermo): oltre si avvisa, non si boccia;
      - lezioni in aula sopra 20 slide segnalate;
    - **verificatore indipendente** (contesto nuovo, senza fonti né soluzioni):
      - per ogni affermazione dice se la citazione la sostiene; un «no» boccia;
-     - risponde alle domande leggendo solo il testo. La soglia passa **dal 100% al 90%** (per tema nella lezione di studio, per argomento nella lezione in aula). Le domande mancate vanno nel rapporto come «coperte dal quiz», non nel testo;
-     - controlla che la voce non dica più di quanto sostengono le fonti della slide;
+     - risponde alle domande leggendo solo il testo. La soglia passa **dal 100% al 90%**, per tema, sulla lezione di studio. Le domande mancate vanno nel rapporto come «coperte dal quiz», non nel testo;
+     - sulla lezione in aula, che ha solo le slide, niente soglia di copertura: il verificatore controlla che ogni famiglia di casi dell'argomento abbia la sua slide e che nessuna frase a schermo dica più di quanto sostengono le fonti della slide;
    - **la tua lettura**: il pilota e il primo lotto li leggi tu prima che vadano avanti. Dopo, il gate più un mio controllo a campione.
 5. **Slide e animazioni.**
    - La lezione in aula è già divisa in slide: sarà il builder, quando lo riapriremo, a mostrarle una per una, senza dividerle da sé.
@@ -131,17 +136,18 @@ Sono 11 slide di contenuto. Prima erano 217. Le frasi sono da riscrivere e verif
 | **Migrazioni** | Lezione in aula: nessuna. Lezione di studio: le tabelle ci sono già (REG-978): versioni nuove e temi nuovi sono righe, non schema. | Nessuna migrazione prevista. Se servisse un campo nuovo (es. le note dei `claims` fuori da `sourceRefs`), solo colonne additive, migrate su staging e poi prod. |
 | **Rischi sui contenuti già pubblicati** | Le 27 lezioni di studio sono in prod e le leggono gli allievi. (1) Se un'autoscuola le ha personalizzate, una versione base nuova le mostra «L'originale Reglo è cambiato» con il confronto. (2) Gli allievi a metà studio trovano il testo cambiato. (3) Le «Fonti» della sala quiz si leggono dai blocchi `rule` e, per la versione di Reglo, anche da `sourceRefs` (`collectSourceIds` in `quiz-theory-resolve.ts`); per le copie delle autoscuole solo dai `rule`. | (1) Prima del rilascio conto in prod quante copie personalizzate esistono (query di sola lettura); l'avviso è il comportamento voluto, e la loro copia resta finché non scelgono. (2) È un cambio di testo, non di quiz: progressi e storico non si toccano. (3) Per la versione di Reglo basta salvare i `claims` in `sourceRefs`: si legge già. Per le copie delle autoscuole le fonti si prendono dalla versione base da cui partono: piccola modifica a `collectSourceIds`, con un test. La vecchia versione resta nel DB (le versioni sono immutabili): tornare indietro è ripubblicarla. |
 | **Diritti sulle immagini** | Le 413 GIF del banco vengono da un progetto di terzi senza licenza; il parere legale è ancora aperto (REG-978). Decisione 5: per ora si usano. | Rimandato per decisione di Tiziano. Le lezioni citano le figure per chiave, quindi sostituirle dopo con SVG nostri vuol dire cambiare i file delle figure, non i testi. Le scene animate sono già nostre. |
-| **Correttezza** | Una frase discorsiva sbagliata è peggio di una citazione. | Ogni affermazione normativa ha la sua fonte verificata (`claims`). La voce non può dire più di quanto dicono le fonti della slide: lo controlla il verificatore. Il pilota lo leggi tu. |
+| **Correttezza** | Una frase discorsiva sbagliata è peggio di una citazione. | Ogni affermazione normativa ha la sua fonte verificata (`claims`). Le frasi a schermo non possono dire più di quanto dicono le fonti della slide: lo controlla il verificatore. Il pilota lo leggi tu. |
 
 ---
 
 ## Fasi
 
-0. **Anteprima** (in corso): 3 slide della lezione in aula di Segnali di pericolo (schermo + voce, stile di Aula) e un estratto della lezione di studio riscritta, in `/tmp/hiro-anteprime/aula-lezioni/`. Poi stop e via di Tiziano.
-1. **Pilota argomento 2**: formato (schema Zod, `claims`), gate adeguato (90%, due testi), lezione di studio dei 13 temi e lezione in aula complete, rapporti, anteprime; poi la tua lettura.
+0. **Anteprima** (fatta): 3 slide della lezione in aula di Segnali di pericolo (stile di Aula) e un estratto della lezione di studio riscritta, in `/tmp/hiro-anteprime/aula-lezioni/`. Esito: decisioni 6 e 7.
+0b. **Impaginazione della lezione di studio**: 2 proposte per «Passaggi a livello» con lo stesso testo approvato, a 390 e 1440 px, in `/tmp/hiro-anteprime/aula-lezioni/studio-layout/`. Poi stop e scelta di Tiziano.
+1. **Pilota argomento 2**: formato (schema Zod, `claims`), gate adeguato (90% sulla lezione di studio, controlli sulle slide), lezione di studio dei 13 temi e lezione in aula complete, rapporti, anteprime; poi la tua lettura.
 2. **Argomenti 11 e 14** rifatti, tutti e due i testi, riusando le scene già fatte.
-3. **Rilascio della lezione di studio** dei 3 argomenti: «Fonti» lette dal tema in sala quiz e nell'app, script di pubblicazione dai file, staging, QA, prod.
-4. **Builder** (piano a parte, quando decidi tu): Aula proietta le lezioni in aula 1:1 e il docente vede la voce sul suo schermo.
+3. **Rilascio della lezione di studio** dei 3 argomenti: nuova impaginazione scelta in 0b (sala quiz e app), «Fonti» lette dal tema in sala quiz e nell'app, script di pubblicazione dai file, staging, QA, prod.
+4. **Builder** (piano a parte, quando decidi tu): Aula proietta le lezioni in aula 1:1.
 5. **Argomento 1 e segnaletica (3–10)**: fonti, temi, due testi, gate, animazioni scelte.
 6. **Circolazione (12, 13, 15, 16, 17)**.
 7. **Conducente e veicolo (18–25)**.
@@ -162,20 +168,21 @@ Le 5 domande hanno avuto risposta il 18/12/2026: vedi «Decisioni di Tiziano» i
 ## Stato
 - **Fatto**:
   - ricognizione e piano con le sezioni (a)–(e);
-  - decisioni di Tiziano del 18/12 integrate;
-  - **fase 0** (18/12): anteprime in `/tmp/hiro-anteprime/aula-lezioni/`:
-    - `lezione-in-aula.html`: slide 2, 3 e 9 di Segnali di pericolo, stile di Aula copiato 1:1. La 3 e la 9 sono animate (rAF, solo transform e opacità; «Riguarda»). Sotto ogni slide la voce del docente e le fonti;
-    - `lezione-di-studio.html`: tema «Passaggi a livello» riscritto (circa 2.300 caratteri contro circa 10.000), stile della pagina del tema in sala quiz;
-    - catture in `shot/`: 1440 e 390, nessuno scroll orizzontale; fotogrammi delle due animazioni ogni ~110 ms, senza scatti né salti.
-- **In corso**: niente, in attesa del via di Tiziano sulle anteprime.
-- **Prossimo passo**: con il via, fase 1: schema Zod della lezione in aula e dei `claims`, adeguamento di `scripts/quiz-theory/gate.ts` (soglia 90%, due testi, voce sostenuta dalle fonti), poi il pilota completo sull'argomento 2.
+  - decisioni di Tiziano del 18/12 integrate (1–5, poi 6 e 7 sulla fase 0);
+  - **fase 0** (18/12): anteprime in `/tmp/hiro-anteprime/aula-lezioni/` (`lezione-in-aula.html`, `lezione-di-studio.html`, catture in `shot/`). Slide approvate senza voce; testo di studio approvato, impaginazione da rifare;
+  - via la voce dal piano: formato (b), esempio (c), pipeline e gate (e), fasi.
+- **In corso**: fase 0b, 2 impaginazioni della lezione di studio «Passaggi a livello» in `/tmp/hiro-anteprime/aula-lezioni/studio-layout/`.
+- **Prossimo passo**: scelta di Tiziano fra le 2 impaginazioni; poi fase 1: schema Zod della lezione in aula (solo slide) e dei `claims`, adeguamento di `scripts/quiz-theory/gate.ts` (90% sulla lezione di studio, controlli sulle slide), pilota completo sull'argomento 2.
 - **Decisioni**:
   - lezione di studio riscritta, lezione in aula separata;
+  - lezione in aula = solo slide, niente testo per il docente;
+  - lezione di studio impaginata a sezioni navigabili, non pagina lunga;
   - nessun tetto rigido di slide;
-  - gate al 90%;
+  - gate al 90% sulla lezione di studio; sulla lezione in aula solo famiglie coperte e frasi sostenute dalle fonti (con le sole slide una soglia di copertura non ha senso);
   - file nel repo uguali per tutti;
   - SVG rimandati, si usano le GIF;
   - builder non toccato;
   - niente API a pagamento, solo `claude -p` in abbonamento;
   - nelle anteprime le scene nuove usano lo stesso linguaggio delle scene di oggi (tavola grigia, auto rossa con alone, passi numerati).
+- **Da scrivere nei doc**: le «Fonti» delle copie delle autoscuole leggono solo i blocchi `rule` (fatto del 7/12, REG-978) → `docs/features/quiz-theory.md`.
 - **File toccati**: `plans/quiz/008-aula-lezioni-in-aula.md` (le anteprime stanno fuori dal repo).
