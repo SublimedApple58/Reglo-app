@@ -1,0 +1,87 @@
+{
+  "topicSlug": "stivali-guanti-e-giacche-da-moto",
+  "chapterNumber": 19,
+  "title": "Stivali, guanti e giacche da moto",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "D.Lgs. 59/2011 all. II punti 3.1.1 e 6.1.1; domande ministeriali dei codici 19010, 19011, 19012 per le caratteristiche dell'abbigliamento, che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 3.1.1",
+      "quote": "impiego del casco e di ulteriore abbigliamento protettivo di altro tipo, ove prescritto"
+    },
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 6.1.1",
+      "quote": "indossare correttamente il casco ed ulteriore abbigliamento protettivo di altro tipo, ove prescritto"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sg-conoscenze",
+      "text": "Per le categorie A1, A2 e A l'esame controlla le conoscenze sull'impiego del casco e di altro abbigliamento protettivo, ove prescritto.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 3.1.1",
+      "quote": "Disposizioni specifiche per le categorie A1, A2 e A … Controllo obbligatorio delle conoscenze di carattere generico in merito a: … impiego del casco e di ulteriore abbigliamento protettivo di altro tipo, ove prescritto"
+    },
+    {
+      "id": "sg-indossare",
+      "text": "Chi fa la prova per le categorie A1, A2 e A deve dimostrare di saper indossare correttamente il casco e l'altro abbigliamento protettivo, ove prescritto.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 6.1.1",
+      "quote": "Capacità e comportamenti oggetto di prova per le categorie A1, A2 e A … I candidati devono dimostrare di essere in grado di prepararsi ad una guida sicura, provvedendo a: … indossare correttamente il casco ed ulteriore abbigliamento protettivo di altro tipo, ove prescritto"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "In moto, oltre al casco, conta quello che indossi: stivali, guanti e giacca fatti apposta per chi va su due ruote. Chi prende la patente per la moto deve saperli usare e indossare bene. Sono pensati per una cosa precisa: se cadi e strisci sull'asfalto, è lì che ti salvano la pelle e le articolazioni."
+    },
+    {
+      "type": "heading",
+      "text": "Gli stivali"
+    },
+    {
+      "type": "text",
+      "text": "Gli stivali da moto esistono e sono omologati secondo norme internazionali. Proteggono piedi e caviglie dalle abrasioni se cadi, riducono le distorsioni quando appoggi male il piede a terra e tengono al caldo le caviglie. Sono fatti per non sfilarsi in una caduta."
+    },
+    {
+      "type": "text",
+      "text": "Non hanno stringhe né nastri liberi, che potrebbero impigliarsi nelle pedivelle della moto. Non hanno la suola d'acciaio, non sono tutti di gomma ignifuga e non salgono sopra il ginocchio. Scarponi da trekking, da caccia, da pesca o da montagna non li sostituiscono: sono fatti per altro."
+    },
+    {
+      "type": "heading",
+      "text": "I guanti"
+    },
+    {
+      "type": "text",
+      "text": "Su ciclomotore e moto conviene portare i guanti protettivi, anche d'estate: non servono soprattutto contro il freddo. Quelli omologati proteggono il dorso della mano se colpisci qualcosa di duro e il palmo se strisci sull'asfalto. Ti danno la giusta sensibilità e una presa più sicura su leve e manopole."
+    },
+    {
+      "type": "text",
+      "text": "Hanno sistemi di chiusura che li tengono sulla mano in una caduta e imbottiture diverse per estate e inverno. Non arrivano al gomito, non si riconoscono da colore o disegni e non si sostituiscono con quelli da sci. Senza guanti non sei più rapido sui comandi: hai solo le mani scoperte."
+    },
+    {
+      "type": "heading",
+      "text": "La giacca"
+    },
+    {
+      "type": "text",
+      "text": "La giacca da moto resiste all'abrasione se scivoli sull'asfalto e ha protezioni rigide su spalle e gomiti, nei punti delle articolazioni. Gli indumenti omologati sono provati per resistere al taglio e all'abrasione nell'urto, non al lavaggio. Ci sono giacche anche estive, e di qualunque colore, non solo nere."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Stivali da moto: omologati, senza stringhe, non si sfilano; scarpe da trekking o da caccia non vanno bene.",
+        "Guanti: dorso contro gli urti, palmo contro l'asfalto, anche d'estate e anche sul ciclomotore.",
+        "Giacca: protezioni rigide sulle articolazioni, provata contro taglio e abrasione, non per colore o lavaggio."
+      ]
+    }
+  ]
+}

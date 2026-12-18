@@ -1,0 +1,75 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "stivali-guanti-e-giacche-da-moto",
+  "checkedAt": "2026-12-18T21:58:32.648Z",
+  "blocksHash": "cc30c676ab9d181e789301451589d27c20c42d838eff35fd96caf589706666e7",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 32,
+    "total": 32,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 4,
+    "total": 4,
+    "items": [
+      {
+        "index": 1000,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 3.1.1",
+        "quote": "Disposizioni specifiche per le categorie A1, A2 e A … Controllo obbligatorio delle conoscenze di carattere generico in merito a: … impiego del casco e di ulteriore abbigliamento protettivo di altro tipo, ove prescritto",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true,
+        "claim": "sg-conoscenze"
+      },
+      {
+        "index": 1001,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 6.1.1",
+        "quote": "Capacità e comportamenti oggetto di prova per le categorie A1, A2 e A … I candidati devono dimostrare di essere in grado di prepararsi ad una guida sicura, provvedendo a: … indossare correttamente il casco ed ulteriore abbigliamento protettivo di altro tipo, ove prescritto",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true,
+        "claim": "sg-indossare"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 3.1.1",
+        "quote": "impiego del casco e di ulteriore abbigliamento protettivo di altro tipo, ove prescritto",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 6.1.1",
+        "quote": "indossare correttamente il casco ed ulteriore abbigliamento protettivo di altro tipo, ove prescritto",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 2,
+    "total": 2,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 7775,
+    "outputTokens": 1825,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0725
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "bambini-in-auto",
+  "checkedAt": "2026-12-18T22:03:58.206Z",
+  "blocksHash": "b7cb1c099f46f55f90e197e1f5512cd1f856991f5b8de7c682e01c17444c28a7",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 12,
+    "total": 13,
+    "threshold": 0.9,
+    "misses": [
+      {
+        "id": 97040,
+        "code": "19007",
+        "expected": "V",
+        "got": "?",
+        "evidence": "La lezione tratta solo il seggiolino rivolto all'indietro (\"Il seggiolino rivolto all'indietro, con lo schienale verso il parabrezza, non va su un sedile protetto dall'airbag frontale\"); non dice nulla dei seggiolini rivolti in avanti su sedili con airbag",
+        "reason": "la lezione non basta"
+      }
+    ]
+  },
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 1",
+        "quote": "I bambini di statura inferiore a 1,50 m devono essere assicurati al sedile con un sistema di ritenuta per bambini, adeguato al loro peso, di tipo omologato",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true,
+        "claim": "bb-ritenuta"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 1",
+        "quote": "Il conducente e i passeggeri dei veicoli … e dei veicoli delle categorie M1, N1, N2 e N3, di cui all'articolo 47, comma 2, del presente codice, muniti di cintura di sicurezza, hanno l'obbligo di utilizzarle in qualsiasi situazione di marcia.",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true,
+        "claim": "bb-cinture"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 1-2",
+        "quote": "devono essere assicurati al sedile con un sistema di ritenuta per bambini … Il conducente del veicolo è tenuto ad assicurarsi della persistente efficienza dei dispositivi di cui al comma 1.",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true,
+        "claim": "bb-efficienza"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 3 lett. a",
+        "quote": "Sui veicoli delle categorie M1, N1, N2 ed N3 sprovvisti di sistemi di ritenuta: a) i bambini di età fino a tre anni non possono viaggiare;",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true,
+        "claim": "bb-senza-ritenuta"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 5",
+        "quote": "I bambini non possono essere trasportati utilizzando un seggiolino di sicurezza rivolto all'indietro su un sedile passeggeri protetto da airbag frontale, a meno che l'airbag medesimo non sia stato disattivato anche in maniera automatica adeguata.",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true,
+        "claim": "bb-airbag"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 10",
+        "quote": "Chiunque non fa uso dei dispositivi di ritenuta, cioè delle cinture di sicurezza e dei sistemi di ritenuta per bambini … Quando il mancato uso riguarda il minore, della violazione risponde il conducente ovvero, se presente sul veicolo al momento del fatto, chi è tenuto alla sorveglianza del minore stesso.",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true,
+        "claim": "bb-responsabile"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 12-13",
+        "quote": "Chiunque importa o produce per la commercializzazione sul territorio nazionale e chi commercializza dispositivi di ritenuta di tipo non omologato è soggetto alla sanzione amministrativa … I dispositivi di ritenuta di cui al comma 12, ancorché installati sui veicoli, sono soggetti al sequestro ed alla relativa confisca",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true,
+        "claim": "bb-omologati"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.8",
+        "quote": "sistemi di sicurezza dei veicoli, in particolare: impiego delle cinture di sicurezza, poggiatesta e dotazioni per la sicurezza dei bambini",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 7,
+    "total": 7,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 9058,
+    "outputTokens": 2781,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.066
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:03:21.409Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 16275,
+    "outputTokens": 2730,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0901
+  },
+  "answers": [
+    {
+      "id": 96992,
+      "answer": "V",
+      "evidence": "Chi ne altera od ostacola il funzionamento è sanzionato, anche se la indossa."
+    },
+    {
+      "id": 96993,
+      "answer": "V",
+      "evidence": "senza cintura sbatti contro il volante, il parabrezza o altre parti dell'abitacolo"
+    },
+    {
+      "id": 96994,
+      "answer": "F",
+      "evidence": "L'airbag non la sostituisce: lavora insieme alla cintura."
+    },
+    {
+      "id": 96995,
+      "answer": "F",
+      "evidence": "Non conta la velocità e non conta il tragitto: anche a 20 km/h"
+    },
+    {
+      "id": 97004,
+      "answer": "V",
+      "evidence": "la donna incinta con un certificato del ginecologo che attesta un rischio dovuto alla cintura"
+    },
+    {
+      "id": 97005,
+      "answer": "V",
+      "evidence": "chi ha un certificato per particolari malattie"
+    },
+    {
+      "id": 97006,
+      "answer": "V",
+      "evidence": "l'istruttore di guida mentre fa lezione"
+    },
+    {
+      "id": 97007,
+      "answer": "F",
+      "evidence": "Tutti gli altri la allacciano: chi ha più di 65 o di 70 anni, il postino durante il giro"
+    },
+    {
+      "id": 97008,
+      "answer": "F",
+      "evidence": "Tutti gli altri la allacciano: chi ha più di 65 o di 70 anni"
+    },
+    {
+      "id": 97009,
+      "answer": "F",
+      "evidence": "e anche tu quando guidi con il foglio rosa"
+    },
+    {
+      "id": 97017,
+      "answer": "V",
+      "evidence": "Con la cintura i danni per te e per chi viaggia con te sono molto minori."
+    },
+    {
+      "id": 97018,
+      "answer": "V",
+      "evidence": "In auto la cintura la usano tutti, conducente e passeggeri, davanti e dietro"
+    },
+    {
+      "id": 97019,
+      "answer": "V",
+      "evidence": "ogni tanto controlla che il nastro non sia consumato e che la cintura si blocchi e si riavvolga bene"
+    },
+    {
+      "id": 97020,
+      "answer": "V",
+      "evidence": "Le cinture devono essere omologate | Chi guida deve assicurarsi che restino efficienti"
+    },
+    {
+      "id": 97021,
+      "answer": "V",
+      "evidence": "La cintura di sicurezza ti tiene attaccato al sedile."
+    },
+    {
+      "id": 97022,
+      "answer": "V",
+      "evidence": "senza cintura sbatti contro il volante, il parabrezza o altre parti dell'abitacolo"
+    },
+    {
+      "id": 97023,
+      "answer": "V",
+      "evidence": "o vieni sbalzato fuori dall'auto"
+    },
+    {
+      "id": 97024,
+      "answer": "V",
+      "evidence": "in qualsiasi situazione di marcia"
+    },
+    {
+      "id": 97025,
+      "answer": "V",
+      "evidence": "conducente e passeggeri, davanti e dietro"
+    },
+    {
+      "id": 97026,
+      "answer": "V",
+      "evidence": "Le cinture devono essere omologate | Chi guida deve assicurarsi che restino efficienti"
+    },
+    {
+      "id": 97027,
+      "answer": "F",
+      "evidence": "Non conta la velocità e non conta il tragitto: anche a 20 km/h"
+    },
+    {
+      "id": 97028,
+      "answer": "F",
+      "evidence": "Cintura per tutti, davanti e dietro"
+    },
+    {
+      "id": 97029,
+      "answer": "F",
+      "evidence": "Tutti gli altri la allacciano: chi ha più di 65 o di 70 anni"
+    },
+    {
+      "id": 97030,
+      "answer": "F",
+      "evidence": "Airbag o no, la cintura si allaccia."
+    },
+    {
+      "id": 97031,
+      "answer": "F",
+      "evidence": "non c'è un comando sul cruscotto per spegnerla, si spegne quando la cintura è allacciata"
+    },
+    {
+      "id": 97032,
+      "answer": "F",
+      "evidence": "niente mollette o attrezzi per non farla aderire al corpo"
+    },
+    {
+      "id": 97033,
+      "answer": "F",
+      "evidence": "niente modifiche all'arrotolatore perché dà fastidio"
+    },
+    {
+      "id": 97034,
+      "answer": "F",
+      "evidence": "anche per poche centinaia di metri in città, la allacci. Gli incidenti succedono anche lì."
+    },
+    {
+      "id": 97035,
+      "answer": "F",
+      "evidence": "anche per poche centinaia di metri in città, la allacci"
+    },
+    {
+      "id": 97036,
+      "answer": "F",
+      "evidence": "Un bambino in braccio non lo protegge la tua cintura"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

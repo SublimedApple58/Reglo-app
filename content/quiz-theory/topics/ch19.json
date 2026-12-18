@@ -1,0 +1,76 @@
+{
+  "chapterNumber": 19,
+  "intro": {
+    "slug": "dispositivi-di-equipaggiamento",
+    "title": "Cinture, casco e dispositivi di sicurezza",
+    "sources": [
+      "cds-art-172",
+      "cds-art-171",
+      "dlgs-59-2011-all-2"
+    ]
+  },
+  "topics": [
+    {
+      "slug": "cinture-di-sicurezza",
+      "title": "Cinture di sicurezza",
+      "codes": [
+        "19001",
+        "19004",
+        "19006"
+      ],
+      "sources": [
+        "cds-art-172",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "bambini-in-auto",
+      "title": "Bambini in auto",
+      "codes": [
+        "19002",
+        "19007"
+      ],
+      "sources": [
+        "cds-art-172",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "airbag-e-poggiatesta",
+      "title": "Airbag e poggiatesta",
+      "codes": [
+        "19003",
+        "19008"
+      ],
+      "sources": [
+        "dlgs-59-2011-all-2",
+        "cds-art-172"
+      ]
+    },
+    {
+      "slug": "casco",
+      "title": "Il casco",
+      "codes": [
+        "19005",
+        "19009"
+      ],
+      "sources": [
+        "cds-art-171",
+        "cds-art-53",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "stivali-guanti-e-giacche-da-moto",
+      "title": "Stivali, guanti e giacche da moto",
+      "codes": [
+        "19010",
+        "19011",
+        "19012"
+      ],
+      "sources": [
+        "dlgs-59-2011-all-2"
+      ]
+    }
+  ]
+}

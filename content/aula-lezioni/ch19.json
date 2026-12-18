@@ -1,0 +1,344 @@
+{
+  "chapterNumber": 19,
+  "title": "Cinture, casco e dispositivi di sicurezza",
+  "generatedBy": "pipeline:claude-opus-5-5/aula-v1",
+  "slides": [
+    {
+      "id": "copertina",
+      "kind": "cover",
+      "title": "Cinture, casco e dispositivi di sicurezza",
+      "text": "Cosa ti protegge in auto e in moto, e come si usa.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/707.gif",
+          "name": "Cintura di sicurezza"
+        }
+      ]
+    },
+    {
+      "id": "cintura-per-tutti",
+      "kind": "concept",
+      "title": "Cintura per tutti",
+      "points": [
+        "Conducente e passeggeri",
+        "In qualsiasi situazione di marcia",
+        "Tenerla efficiente tocca a chi guida"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/707.gif",
+          "name": "Cintura di sicurezza"
+        }
+      ],
+      "codes": [
+        "19001",
+        "19006"
+      ],
+      "claims": [
+        "cs-obbligo",
+        "cs-efficienza"
+      ]
+    },
+    {
+      "id": "chi-non-la-allaccia",
+      "kind": "family",
+      "title": "Chi è esentato",
+      "points": [
+        "Polizia e soccorso in emergenza",
+        "Istruttori di guida, nelle loro funzioni",
+        "Patologie o gravidanza certificate"
+      ],
+      "codes": [
+        "19004"
+      ],
+      "claims": [
+        "cs-esenti-servizio",
+        "cs-esenti-salute"
+      ]
+    },
+    {
+      "id": "non-alterarla",
+      "kind": "family",
+      "title": "Non alterarla",
+      "text": "Chi altera o ostacola il funzionamento della cintura è sanzionato, anche se la indossa. Dispositivi non omologati: sanzione e sequestro.",
+      "codes": [
+        "19006"
+      ],
+      "claims": [
+        "cs-alterare",
+        "cs-omologati"
+      ]
+    },
+    {
+      "id": "posto-di-guida",
+      "kind": "family",
+      "title": "Cintura, poggiatesta, airbag",
+      "text": "La cintura si usa in qualsiasi marcia. Prima di partire regoli specchietti, cinture e il poggiatesta.",
+      "scene": "scena:19-posto-di-guida",
+      "codes": [
+        "19003",
+        "19008"
+      ],
+      "claims": [
+        "ap-cinture",
+        "ap-regolazione"
+      ]
+    },
+    {
+      "id": "bambini",
+      "kind": "family",
+      "title": "Bambini sotto 1,50 m",
+      "points": [
+        "Sistema di ritenuta per bambini",
+        "Adatto al peso, di tipo omologato",
+        "Ne risponde chi guida, o chi lo sorveglia"
+      ],
+      "codes": [
+        "19007"
+      ],
+      "claims": [
+        "bb-ritenuta",
+        "bb-responsabile"
+      ]
+    },
+    {
+      "id": "seggiolino",
+      "kind": "family",
+      "title": "Seggiolino rivolto all'indietro",
+      "text": "Non va su un sedile protetto dall'airbag frontale, a meno che l'airbag sia disattivato.",
+      "scene": "scena:19-seggiolino",
+      "codes": [
+        "19002"
+      ],
+      "claims": [
+        "bb-airbag"
+      ]
+    },
+    {
+      "id": "casco",
+      "kind": "concept",
+      "title": "Il casco",
+      "text": "Su ciclomotori e moto, conducente e passeggero: casco omologato, regolarmente allacciato durante la marcia.",
+      "codes": [
+        "19005"
+      ],
+      "claims": [
+        "ca-obbligo"
+      ]
+    },
+    {
+      "id": "quando-non-serve",
+      "kind": "family",
+      "title": "Quando non serve",
+      "points": [
+        "Tre o quattro ruote, carrozzeria chiusa",
+        "Cellula di sicurezza e sistemi di ritenuta",
+        "Il quad è un motoveicolo"
+      ],
+      "codes": [
+        "19005"
+      ],
+      "claims": [
+        "ca-carrozzeria",
+        "ca-cellula",
+        "ca-quad"
+      ]
+    },
+    {
+      "id": "senza-casco",
+      "kind": "family",
+      "title": "Senza casco",
+      "points": [
+        "Sanzione amministrativa",
+        "Fermo del veicolo per sessanta giorni",
+        "Sanzione anche per chi vende caschi non omologati"
+      ],
+      "codes": [
+        "19009"
+      ],
+      "claims": [
+        "ca-sanzione",
+        "ca-fermo",
+        "ca-non-omologati"
+      ]
+    },
+    {
+      "id": "abbigliamento",
+      "kind": "family",
+      "title": "Casco e abbigliamento protettivo",
+      "text": "Per le patenti A1, A2 e A devi saperli indossare correttamente.",
+      "scene": "scena:19-motociclista",
+      "codes": [
+        "19010",
+        "19011",
+        "19012"
+      ],
+      "claims": [
+        "sg-indossare",
+        "sg-conoscenze"
+      ]
+    },
+    {
+      "id": "le-3-cose-da-ricordare",
+      "kind": "recap",
+      "title": "Le 3 cose da ricordare",
+      "points": [
+        "Cintura: tutti, in qualsiasi marcia",
+        "Seggiolino all'indietro: airbag disattivato",
+        "In moto: casco omologato e allacciato"
+      ],
+      "claims": [
+        "cs-obbligo",
+        "bb-airbag",
+        "ca-obbligo"
+      ]
+    },
+    {
+      "id": "quiz-in-classe",
+      "kind": "quiz",
+      "title": "Quiz in classe"
+    }
+  ],
+  "claims": [
+    {
+      "id": "cs-obbligo",
+      "text": "Il conducente e i passeggeri dei veicoli delle categorie M1, N1, N2 e N3 muniti di cintura di sicurezza hanno l'obbligo di usarle in qualsiasi situazione di marcia.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 1",
+      "quote": "Il conducente e i passeggeri dei veicoli … e dei veicoli delle categorie M1, N1, N2 e N3, di cui all'articolo 47, comma 2, del presente codice, muniti di cintura di sicurezza, hanno l'obbligo di utilizzarle in qualsiasi situazione di marcia."
+    },
+    {
+      "id": "cs-efficienza",
+      "text": "Il conducente è tenuto ad assicurarsi che i dispositivi del comma 1, tra cui le cinture di sicurezza, restino efficienti.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 1-2",
+      "quote": "muniti di cintura di sicurezza … Il conducente del veicolo è tenuto ad assicurarsi della persistente efficienza dei dispositivi di cui al comma 1."
+    },
+    {
+      "id": "cs-esenti-servizio",
+      "text": "Sono esentati dall'obbligo delle cinture le forze di polizia e la polizia municipale e provinciale in servizio di emergenza, i conducenti e gli addetti dei veicoli antincendio e sanitari durante un intervento di emergenza, e gli istruttori di guida quando svolgono le funzioni previste dall'art. 122 c. 2.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 8 lett. a, b, d",
+      "quote": "Sono esentati dall'obbligo di uso delle cinture di sicurezza e dei sistemi di ritenuta per bambini: … a) gli appartenenti alle forze di polizia e ai corpi di polizia municipale e provinciale nell'espletamento di un servizio di emergenza; … b) i conducenti e gli addetti dei veicoli del servizio antincendio e sanitario in caso di intervento di emergenza; … d) gli istruttori di guida quando esplicano le funzioni previste dall'articolo 122, comma 2;"
+    },
+    {
+      "id": "cs-esenti-salute",
+      "text": "Sono esentate dall'obbligo delle cinture le persone che, sulla base di certificazione sanitaria, sono affette da patologie particolari che controindicano l'uso dei dispositivi di ritenuta, e le donne in gravidanza con una certificazione del ginecologo curante che comprovi condizioni di rischio particolari dovute all'uso delle cinture.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 8 lett. e, f",
+      "quote": "Sono esentati dall'obbligo di uso delle cinture di sicurezza e dei sistemi di ritenuta per bambini: … e) le persone che risultino, sulla base di certificazione rilasciata dalla unità sanitaria locale o dalle competenti autorità di altro Stato membro delle Comunità europee, affette da patologie particolari o che presentino condizioni fisiche che costituiscono controindicazione specifica all'uso dei dispositivi di ritenuta. … f) le donne in stato di gravidanza sulla base della certificazione rilasciata dal ginecologo curante che comprovi condizioni di rischio particolari conseguenti all'uso delle cinture di sicurezza;"
+    },
+    {
+      "id": "cs-alterare",
+      "text": "Chi, pur facendo uso dei dispositivi di ritenuta, ne altera od ostacola il normale funzionamento è soggetto a una sanzione amministrativa.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 11",
+      "quote": "Chiunque, pur facendo uso dei dispositivi di ritenuta, ne altera od ostacola il normale funzionamento degli stessi è soggetto alla sanzione amministrativa"
+    },
+    {
+      "id": "cs-omologati",
+      "text": "Chi importa o produce per venderli in Italia, o vende, dispositivi di ritenuta di tipo non omologato è sanzionato, e questi dispositivi, anche se installati sui veicoli, sono soggetti a sequestro e confisca.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 12-13",
+      "quote": "Chiunque importa o produce per la commercializzazione sul territorio nazionale e chi commercializza dispositivi di ritenuta di tipo non omologato è soggetto alla sanzione amministrativa … I dispositivi di ritenuta di cui al comma 12, ancorché installati sui veicoli, sono soggetti al sequestro ed alla relativa confisca"
+    },
+    {
+      "id": "ap-cinture",
+      "text": "Il conducente e i passeggeri dei veicoli delle categorie M1, N1, N2 e N3 muniti di cintura di sicurezza hanno l'obbligo di usarle in qualsiasi situazione di marcia.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 1",
+      "quote": "Il conducente e i passeggeri dei veicoli … e dei veicoli delle categorie M1, N1, N2 e N3, di cui all'articolo 47, comma 2, del presente codice, muniti di cintura di sicurezza, hanno l'obbligo di utilizzarle in qualsiasi situazione di marcia."
+    },
+    {
+      "id": "ap-regolazione",
+      "text": "Per prepararsi a una guida sicura, il candidato alla patente B deve saper regolare gli specchietti, le cinture di sicurezza e l'eventuale poggiatesta.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 7.1.2",
+      "quote": "Capacità e comportamenti oggetto di prova per le categorie B, B1, BE … I candidati devono dimostrare di essere in grado di prepararsi ad una guida sicura, effettuando le operazioni seguenti: … regolazione degli specchietti retrovisori, delle cinture di sicurezza e dell'eventuale poggiatesta"
+    },
+    {
+      "id": "bb-ritenuta",
+      "text": "I bambini di statura inferiore a 1,50 m devono essere assicurati al sedile con un sistema di ritenuta per bambini, adeguato al loro peso, di tipo omologato.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 1",
+      "quote": "I bambini di statura inferiore a 1,50 m devono essere assicurati al sedile con un sistema di ritenuta per bambini, adeguato al loro peso, di tipo omologato"
+    },
+    {
+      "id": "bb-responsabile",
+      "text": "Quando il mancato uso dei dispositivi di ritenuta riguarda il minore, della violazione risponde il conducente o, se presente sul veicolo, chi è tenuto alla sua sorveglianza.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 10",
+      "quote": "Chiunque non fa uso dei dispositivi di ritenuta, cioè delle cinture di sicurezza e dei sistemi di ritenuta per bambini … Quando il mancato uso riguarda il minore, della violazione risponde il conducente ovvero, se presente sul veicolo al momento del fatto, chi è tenuto alla sorveglianza del minore stesso."
+    },
+    {
+      "id": "bb-airbag",
+      "text": "I bambini non possono essere trasportati con un seggiolino rivolto all'indietro su un sedile passeggeri protetto da airbag frontale, a meno che l'airbag sia stato disattivato, anche in maniera automatica adeguata.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 5",
+      "quote": "I bambini non possono essere trasportati utilizzando un seggiolino di sicurezza rivolto all'indietro su un sedile passeggeri protetto da airbag frontale, a meno che l'airbag medesimo non sia stato disattivato anche in maniera automatica adeguata."
+    },
+    {
+      "id": "ca-obbligo",
+      "text": "Durante la marcia, conducenti e passeggeri di ciclomotori e motoveicoli devono indossare e tenere regolarmente allacciato un casco protettivo di tipo omologato.",
+      "source": "cds-art-171",
+      "ref": "art. 171 c. 1",
+      "quote": "Durante la marcia, ai conducenti e agli eventuali passeggeri di ciclomotori e motoveicoli è fatto obbligo di indossare e di tenere regolarmente allacciato un casco protettivo conforme ai tipi omologati"
+    },
+    {
+      "id": "ca-carrozzeria",
+      "text": "Sono esenti dall'obbligo del casco conducenti e passeggeri di ciclomotori e motoveicoli a tre o a quattro ruote dotati di carrozzeria chiusa.",
+      "source": "cds-art-171",
+      "ref": "art. 171 c. 1-bis lett. a",
+      "quote": "Sono esenti dall'obbligo di cui al comma 1 i conducenti e i passeggeri: a) di ciclomotori e motoveicoli a tre o a quattro ruote dotati di carrozzeria chiusa"
+    },
+    {
+      "id": "ca-cellula",
+      "text": "Sono esenti dall'obbligo del casco conducenti e passeggeri di ciclomotori e motocicli a due o a tre ruote dotati di cellula di sicurezza a prova di crash e di sistemi di ritenuta.",
+      "source": "cds-art-171",
+      "ref": "art. 171 c. 1-bis lett. b",
+      "quote": "Sono esenti dall'obbligo di cui al comma 1 i conducenti e i passeggeri: … di ciclomotori e motocicli a due o a tre ruote dotati di cellula di sicurezza a prova di crash, nonché di sistemi di ritenuta"
+    },
+    {
+      "id": "ca-quad",
+      "text": "I quadricicli a motore, veicoli a quattro ruote, sono motoveicoli.",
+      "source": "cds-art-53",
+      "ref": "art. 53 c. 1 lett. h",
+      "quote": "I motoveicoli sono veicoli a motore, a due, tre o quattro ruote, e si distinguono in: … quadricicli a motore: veicoli a quattro ruote"
+    },
+    {
+      "id": "ca-sanzione",
+      "text": "Chi viola l'obbligo del casco paga una sanzione amministrativa.",
+      "source": "cds-art-171",
+      "ref": "art. 171 c. 1-2",
+      "quote": "è fatto obbligo di indossare e di tenere regolarmente allacciato un casco protettivo … Chiunque viola le presenti norme è soggetto alla sanzione amministrativa del pagamento di una somma"
+    },
+    {
+      "id": "ca-fermo",
+      "text": "Alla sanzione segue il fermo amministrativo del veicolo per sessanta giorni.",
+      "source": "cds-art-171",
+      "ref": "art. 171 c. 3",
+      "quote": "Alla sanzione pecuniaria amministrativa prevista dal comma 2 consegue il fermo amministrativo del veicolo per sessanta giorni"
+    },
+    {
+      "id": "ca-non-omologati",
+      "text": "Chi produce o importa per venderli in Italia, o vende, caschi per motocicli o ciclomotori di tipo non omologato è soggetto a sanzione.",
+      "source": "cds-art-171",
+      "ref": "art. 171 c. 4",
+      "quote": "Chiunque importa o produce per la commercializzazione sul territorio nazionale e chi commercializza caschi protettivi per motocicli, motocarrozzette o ciclomotori di tipo non omologato e soggetto alla sanzione amministrativa"
+    },
+    {
+      "id": "sg-indossare",
+      "text": "Chi fa la prova per le categorie A1, A2 e A deve dimostrare di saper indossare correttamente il casco e l'altro abbigliamento protettivo, ove prescritto.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 6.1.1",
+      "quote": "Capacità e comportamenti oggetto di prova per le categorie A1, A2 e A … I candidati devono dimostrare di essere in grado di prepararsi ad una guida sicura, provvedendo a: … indossare correttamente il casco ed ulteriore abbigliamento protettivo di altro tipo, ove prescritto"
+    },
+    {
+      "id": "sg-conoscenze",
+      "text": "Per le categorie A1, A2 e A l'esame controlla le conoscenze sull'impiego del casco e di altro abbigliamento protettivo, ove prescritto.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 3.1.1",
+      "quote": "Disposizioni specifiche per le categorie A1, A2 e A … Controllo obbligatorio delle conoscenze di carattere generico in merito a: … impiego del casco e di ulteriore abbigliamento protettivo di altro tipo, ove prescritto"
+    }
+  ]
+}
