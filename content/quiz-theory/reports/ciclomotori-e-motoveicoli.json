@@ -1,24 +1,15 @@
 {
   "gate": "gate-v2",
   "topicSlug": "ciclomotori-e-motoveicoli",
-  "checkedAt": "2026-12-18T19:12:00.271Z",
-  "blocksHash": "1c779878974fec3753852003cae7911b60c1f88e14c31e6b225b94006debc5ae",
+  "checkedAt": "2026-12-18T19:57:39.145Z",
+  "blocksHash": "7892f34d9e257269cd9deeb1696798a48c5087b7e4c2c6083b37fd7840acc6ca",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
-    "ok": 39,
+    "ok": 40,
     "total": 40,
     "threshold": 0.9,
-    "misses": [
-      {
-        "id": 91250,
-        "code": "01025",
-        "expected": "F",
-        "got": "?",
-        "evidence": "La lezione vieta di aumentare la cilindrata solo «per andare più forte» e non dice se è permesso aumentarla senza aumentare la velocità",
-        "reason": "la lezione non basta"
-      }
-    ]
+    "misses": []
   },
   "quotes": {
     "found": 20,
@@ -206,13 +197,13 @@
     ]
   },
   "support": {
-    "ok": 19,
-    "total": 19,
+    "ok": 20,
+    "total": 20,
     "notSupported": []
   },
   "structure": [],
   "warnings": [
-    "lezione lunga 2785 caratteri (riferimento 2500)"
+    "lezione lunga 2826 caratteri (riferimento 2500)"
   ],
   "hintOverlap": {
     "sharedEightWordSequences": 0,
@@ -221,11 +212,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 13695,
-    "outputTokens": 5270,
+    "inputTokens": 22426,
+    "outputTokens": 5195,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1434
+    "listCostUsd": 0.1789
   }
 }

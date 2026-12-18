@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "bambini-attraversamenti-e-fermate",
-  "checkedAt": "2026-12-18T19:05:37.440Z",
-  "blocksHash": "7453e541bb130a47178151b3c658fb5e4d197c28d87cc011961085b371b9285c",
+  "checkedAt": "2026-12-18T19:59:15.820Z",
+  "blocksHash": "be6ec892145c6c0a4ff1c43e5fd7e4b93a1d6971a9e7cb3489238c3f079d8157",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -107,13 +107,13 @@
     ]
   },
   "support": {
-    "ok": 9,
-    "total": 9,
+    "ok": 11,
+    "total": 11,
     "notSupported": []
   },
   "structure": [],
   "warnings": [
-    "lezione lunga 3031 caratteri (riferimento 2500)"
+    "lezione lunga 3235 caratteri (riferimento 2500)"
   ],
   "hintOverlap": {
     "sharedEightWordSequences": 0,
@@ -122,11 +122,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 12635,
-    "outputTokens": 3464,
+    "inputTokens": 24697,
+    "outputTokens": 4224,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1342
+    "listCostUsd": 0.1705
   }
 }

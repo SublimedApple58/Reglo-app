@@ -136,6 +136,16 @@
         "ae-extraurbana",
         "ae-limiti",
         "ae-vietati"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/194.gif",
+          "name": "Extraurbana principale"
+        },
+        {
+          "r2Key": "quiz/images/197.gif",
+          "name": "Limiti 130 e 110"
+        }
       ]
     },
     {
@@ -187,6 +197,20 @@
         "sip-isola-def",
         "sip-salvagente",
         "sip-passo-sosta"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/517.gif",
+          "name": "Strisce pedonali"
+        },
+        {
+          "r2Key": "quiz/images/595.gif",
+          "name": "Isola di traffico"
+        },
+        {
+          "r2Key": "quiz/images/090.gif",
+          "name": "Passo carrabile"
+        }
       ]
     },
     {
@@ -207,6 +231,16 @@
         "cz-centro",
         "cz-ztl",
         "cz-area-pedonale"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/207.gif",
+          "name": "Inizio centro abitato"
+        },
+        {
+          "r2Key": "quiz/images/187.gif",
+          "name": "Inizio ZTL"
+        }
       ]
     },
     {
@@ -412,6 +446,16 @@
         "ba-bambini",
         "ba-bici",
         "ba-taxi"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/025.gif",
+          "name": "Bambini"
+        },
+        {
+          "r2Key": "quiz/images/272.gif",
+          "name": "Sosta dei taxi"
+        }
       ]
     },
     {

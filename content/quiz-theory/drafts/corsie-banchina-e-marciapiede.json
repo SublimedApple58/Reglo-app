@@ -184,12 +184,22 @@
       "text": "La corsia di accelerazione ti porta dentro: la percorri prendendo velocità per entrare in autostrada o su una extraurbana principale, anche quando riparti da un'area di servizio. In fondo dai la precedenza a chi è già sulla corsia di marcia."
     },
     {
+      "type": "image",
+      "r2Key": "quiz/images/537.gif",
+      "caption": "La striscia bianca tratteggiata divide la carreggiata dalla corsia di accelerazione, da cui entrano i veicoli."
+    },
+    {
       "type": "text",
       "text": "La corsia di decelerazione ti porta fuori: ti sposti per tempo a destra, la imbocchi dal suo inizio e lì rallenti, per uscire dalla strada o entrare in un'area di servizio. Queste due corsie servono solo a entrare in carreggiata o uscirne: non per sorpassare, non per sostare, non per le piazzole di sosta."
     },
     {
       "type": "text",
       "text": "La corsia di emergenza, a destra, è per chi deve fermarsi per un guasto o un malessere e per il passaggio dei soccorsi."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/553.gif",
+      "caption": "La corsia A, separata dalla striscia bianca continua, è la corsia di emergenza."
     },
     {
       "type": "heading",

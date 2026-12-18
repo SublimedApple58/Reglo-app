@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "corsie-banchina-e-marciapiede",
-  "checkedAt": "2026-12-18T19:08:01.022Z",
-  "blocksHash": "8814fc48dbc267d2ef8699e9f939ee17db646e74c1f4808eb077d5455b20eb07",
+  "checkedAt": "2026-12-18T19:54:36.031Z",
+  "blocksHash": "5d86533c8d90262e5730e35c9001332e341db3ee1ba35159addb27d13a3f1ffc",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -220,7 +220,9 @@
     "notSupported": []
   },
   "structure": [],
-  "warnings": [],
+  "warnings": [
+    "lezione lunga 2653 caratteri (riferimento 2500)"
+  ],
   "hintOverlap": {
     "sharedEightWordSequences": 0,
     "examples": []
@@ -228,11 +230,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 14084,
-    "outputTokens": 4000,
+    "inputTokens": 20773,
+    "outputTokens": 3922,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1202
+    "listCostUsd": 0.1188
   }
 }

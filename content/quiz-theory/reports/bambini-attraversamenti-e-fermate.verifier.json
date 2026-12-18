@@ -1,25 +1,25 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T19:05:37.438Z",
+  "checkedAt": "2026-12-18T19:59:15.817Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 12635,
-    "outputTokens": 3464,
+    "inputTokens": 24697,
+    "outputTokens": 4224,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1342
+    "listCostUsd": 0.1705
   },
   "answers": [
     {
       "id": 91461,
       "answer": "V",
-      "evidence": "Un pedone può diventare insicuro, fermarsi di colpo sulle strisce o tornare indietro."
+      "evidence": "Un pedone può diventare insicuro, fermarsi di colpo sulle strisce o tornare indietro"
     },
     {
       "id": 91462,
       "answer": "V",
-      "evidence": "Gli anziani attraversano piano e con fatica."
+      "evidence": "Gli anziani attraversano piano e con fatica"
     },
     {
       "id": 91463,
@@ -104,17 +104,17 @@
     {
       "id": 91479,
       "answer": "V",
-      "evidence": "prima di entrare nell'incrocio aspetta che i pedoni abbiano finito di attraversare"
+      "evidence": "Quando scatta il tuo verde, prima di entrare nell'incrocio aspetta che i pedoni abbiano finito di attraversare"
     },
     {
       "id": 91480,
       "answer": "F",
-      "evidence": "Per attraversare non hanno bisogno di un adulto né di un tuo gesto."
+      "evidence": "Per attraversare non hanno bisogno di un adulto né di un tuo gesto"
     },
     {
       "id": 91481,
       "answer": "F",
-      "evidence": "Per attraversare non hanno bisogno di un adulto né di un tuo gesto."
+      "evidence": "Per attraversare non hanno bisogno di un adulto né di un tuo gesto"
     },
     {
       "id": 91482,
@@ -174,7 +174,7 @@
     {
       "id": 91493,
       "answer": "F",
-      "evidence": "anche se non vedi bambini in strada"
+      "evidence": "anche fermo e anche se non vedi bambini in strada"
     },
     {
       "id": 91494,
@@ -189,7 +189,7 @@
     {
       "id": 91496,
       "answer": "F",
-      "evidence": "rallenta, e molto se lo scuolabus c'è, anche fermo"
+      "evidence": "e molto se lo scuolabus c'è, anche fermo"
     },
     {
       "id": 91497,
@@ -199,12 +199,12 @@
     {
       "id": 91498,
       "answer": "V",
-      "evidence": "guarda chi sale, chi scende e chi attraversa senza guardare"
+      "evidence": "Vicino a un posteggio dei taxi guarda chi sale, chi scende"
     },
     {
       "id": 91499,
       "answer": "V",
-      "evidence": "Lì sostano solo i taxi (i veicoli «in servizio di piazza»), a qualsiasi ora."
+      "evidence": "Lì sostano solo i taxi (i veicoli «in servizio di piazza»), a qualsiasi ora"
     },
     {
       "id": 91500,
@@ -214,17 +214,17 @@
     {
       "id": 91501,
       "answer": "F",
-      "evidence": "Il taxi che riparte non ha la precedenza su di te, da nessun lato."
+      "evidence": "Il taxi che riparte non ha la precedenza su di te, da nessun lato"
     },
     {
       "id": 91502,
       "answer": "F",
-      "evidence": "Il taxi che riparte non ha la precedenza su di te, da nessun lato."
+      "evidence": "Il taxi che riparte non ha la precedenza su di te, da nessun lato"
     },
     {
       "id": 91503,
       "answer": "F",
-      "evidence": "Lì sostano solo i taxi (i veicoli «in servizio di piazza»), a qualsiasi ora."
+      "evidence": "Lì sostano solo i taxi (i veicoli «in servizio di piazza»), a qualsiasi ora"
     },
     {
       "id": 91504,
@@ -234,7 +234,7 @@
     {
       "id": 91505,
       "answer": "V",
-      "evidence": "Se non riesci a stare abbastanza largo, non sorpassare."
+      "evidence": "Se non riesci a stare abbastanza largo, non sorpassare"
     },
     {
       "id": 91507,
@@ -244,12 +244,12 @@
     {
       "id": 91508,
       "answer": "V",
-      "evidence": "Il ciclista a volte sbanda un po': tienine conto."
+      "evidence": "Il ciclista a volte sbanda un po': tienine conto"
     },
     {
       "id": 91509,
       "answer": "F",
-      "evidence": "Con le bici, dove la strada lo consente, stai ad almeno un metro e mezzo."
+      "evidence": "Con le bici, dove la strada lo consente, stai ad almeno un metro e mezzo"
     },
     {
       "id": 91510,
@@ -259,12 +259,12 @@
     {
       "id": 91511,
       "answer": "F",
-      "evidence": "Vale di giorno e di notte."
+      "evidence": "Vale di giorno e di notte"
     },
     {
       "id": 91512,
       "answer": "F",
-      "evidence": "Non c'è un limite fisso come i 30 km/h."
+      "evidence": "Non c'è un limite fisso come i 30 km/h"
     }
   ],
   "support": [
@@ -310,6 +310,16 @@
     },
     {
       "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2014,
       "supported": true,
       "note": ""
     }

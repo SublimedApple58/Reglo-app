@@ -86,6 +86,12 @@
       "text": "Non contare su riflessi rapidi, su un passo svelto o sull'esperienza. Rallenta, lasciale tutto il tempo e non avvicinarti troppo: potrebbe sentirsi minacciata e fare un movimento pericoloso. Niente lampeggi né clacson per farla sbrigare. Che attraversi da destra o da sinistra non cambia niente: la lasci passare."
     },
     {
+      "type": "sign",
+      "r2Key": "quiz/images/218.gif",
+      "name": "Attraversamento pedonale",
+      "explanation": "Segnala le strisce pedonali: se non ci sono semaforo o vigile, rallenti e ti fermi per i pedoni che attraversano."
+    },
+    {
       "type": "heading",
       "text": "Bastone bianco o bianco-rosso"
     },

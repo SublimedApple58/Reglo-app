@@ -1,14 +1,14 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T19:04:36.533Z",
+  "checkedAt": "2026-12-18T19:55:19.436Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 11451,
-    "outputTokens": 3152,
+    "inputTokens": 21591,
+    "outputTokens": 3831,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1133
+    "listCostUsd": 0.1491
   },
   "answers": [
     {
@@ -29,7 +29,7 @@
     {
       "id": 91081,
       "answer": "V",
-      "evidence": "oppure solo per certi veicoli o certi utenti"
+      "evidence": "è limitato in certe ore, oppure solo per certi veicoli o certi utenti"
     },
     {
       "id": 91082,
@@ -94,12 +94,12 @@
     {
       "id": 91107,
       "answer": "F",
-      "evidence": "Moto, ciclomotori, auto, quadricicli e trattori restano fuori: non conta andare piano, dare la precedenza o passare solo di giorno"
+      "evidence": "non conta andare piano, dare la precedenza o passare solo di giorno"
     },
     {
       "id": 91108,
       "answer": "F",
-      "evidence": "Moto, ciclomotori, auto, quadricicli e trattori restano fuori: non conta andare piano"
+      "evidence": "Moto, ciclomotori, auto, quadricicli e trattori restano fuori"
     },
     {
       "id": 91109,
@@ -109,7 +109,7 @@
     {
       "id": 91362,
       "answer": "V",
-      "evidence": "la precedenza agli incroci può cambiare da una strada all'altra perché la stabilisce il comune"
+      "evidence": "la precedenza agli incroci può cambiare da una strada all'altra"
     },
     {
       "id": 91363,
@@ -139,7 +139,7 @@
     {
       "id": 91368,
       "answer": "F",
-      "evidence": "Marciare per file parallele si può solo con almeno due corsie per senso e traffico fitto, o se lo autorizzano gli agenti"
+      "evidence": "le file parallele non sono sempre ammesse"
     },
     {
       "id": 91369,
@@ -210,6 +210,16 @@
     },
     {
       "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
       "supported": true,
       "note": ""
     }

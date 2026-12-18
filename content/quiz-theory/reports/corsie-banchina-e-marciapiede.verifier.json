@@ -1,14 +1,14 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T19:08:01.020Z",
+  "checkedAt": "2026-12-18T19:54:36.028Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 14084,
-    "outputTokens": 4000,
+    "inputTokens": 20773,
+    "outputTokens": 3922,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1202
+    "listCostUsd": 0.1188
   },
   "answers": [
     {
@@ -69,7 +69,7 @@
     {
       "id": 91163,
       "answer": "V",
-      "evidence": "La corsia di decelerazione ti porta fuori | lì rallenti, per uscire dalla strada"
+      "evidence": "lì rallenti, per uscire dalla strada o entrare in un'area di servizio"
     },
     {
       "id": 91164,
@@ -84,7 +84,7 @@
     {
       "id": 91166,
       "answer": "F",
-      "evidence": "La corsia non è una strada a sé | è un pezzo della carreggiata"
+      "evidence": "La corsia non è una strada a sé e non contiene carreggiate: è un pezzo della carreggiata"
     },
     {
       "id": 91167,
@@ -94,7 +94,7 @@
     {
       "id": 91168,
       "answer": "F",
-      "evidence": "non contiene carreggiate: è un pezzo della carreggiata"
+      "evidence": "La corsia non è una strada a sé e non contiene carreggiate"
     },
     {
       "id": 91169,
@@ -114,12 +114,12 @@
     {
       "id": 91172,
       "answer": "V",
-      "evidence": "prendendo velocità per entrare in autostrada o su una extraurbana principale"
+      "evidence": "per entrare in autostrada o su una extraurbana principale"
     },
     {
       "id": 91173,
       "answer": "V",
-      "evidence": "prendendo velocità per entrare in autostrada"
+      "evidence": "la percorri prendendo velocità per entrare in autostrada"
     },
     {
       "id": 91174,
@@ -134,7 +134,7 @@
     {
       "id": 91176,
       "answer": "F",
-      "evidence": "non per sorpassare, non per sostare, non per le piazzole di sosta"
+      "evidence": "Accelerazione per entrare, decelerazione per uscire: mai per sorpassare o sostare."
     },
     {
       "id": 91177,
@@ -154,7 +154,7 @@
     {
       "id": 91180,
       "answer": "V",
-      "evidence": "lì rallenti, per uscire dalla strada"
+      "evidence": "La corsia di decelerazione ti porta fuori | per uscire dalla strada"
     },
     {
       "id": 91181,

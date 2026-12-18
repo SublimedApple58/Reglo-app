@@ -131,8 +131,19 @@
       "text": "L'autostrada è recintata lungo tutto il percorso e a destra ha la corsia di emergenza o una banchina pavimentata; la extraurbana principale ha a destra la banchina pavimentata. I cartelli delle autostrade sono verdi, quelli delle extraurbane principali blu."
     },
     {
+      "type": "sign",
+      "r2Key": "quiz/images/194.gif",
+      "name": "Inizio strada extraurbana principale",
+      "explanation": "Segna l'inizio di una strada extraurbana principale."
+    },
+    {
       "type": "text",
       "text": "Cambia anche il limite: 130 km/h in autostrada, 110 km/h sulla extraurbana principale. Sulla extraurbana principale quindi non vai a 130."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/197.gif",
+      "caption": "Limiti generali: 110 km/h sulla extraurbana principale (simbolo blu), 130 km/h in autostrada (simbolo verde)."
     },
     {
       "type": "heading",

@@ -112,12 +112,24 @@
       "text": "Il centro abitato è un gruppo di almeno venticinque edifici, e lo riconosci dai segnali di inizio e di fine che trovi sulle strade d'accesso. Dentro, il comune può creare zone con regole proprie: le più comuni sono la zona a traffico limitato, la ZTL, e l'area pedonale."
     },
     {
+      "type": "sign",
+      "r2Key": "quiz/images/207.gif",
+      "name": "Inizio del centro abitato",
+      "explanation": "Sta sulle strade d'accesso e segna dove comincia il centro abitato."
+    },
+    {
       "type": "heading",
       "text": "Zona a traffico limitato"
     },
     {
       "type": "text",
       "text": "Nella ZTL il traffico non è vietato sempre: è limitato in certe ore, oppure solo per certi veicoli o certi utenti. Lo leggi sui segnali di inizio e di fine. Il limite riguarda orari e categorie, non il numero di auto che entrano, e non è un'area riservata a bici e ciclomotori. Entri e parcheggi solo se sei autorizzato. Ai pedoni non cambia niente, né di giorno né di notte."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/187.gif",
+      "name": "Inizio della zona a traffico limitato",
+      "explanation": "Segna l'inizio di una ZTL, dove accesso e circolazione sono limitati a certe ore o a certe categorie di veicoli e di utenti."
     },
     {
       "type": "heading",

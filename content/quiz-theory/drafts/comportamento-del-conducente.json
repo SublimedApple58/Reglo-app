@@ -178,6 +178,11 @@
       "text": "In fila tieni la distanza di sicurezza e non attaccarti a chi precede. Guarda anche lontano, non solo l'auto davanti, e non distrarti neanche a passo d'uomo. Resta nella tua corsia: niente spostamenti al centro o a sinistra, niente luci di emergenza, niente accelerate e cambi di corsia per saltare la coda."
     },
     {
+      "type": "image",
+      "r2Key": "quiz/images/136.gif",
+      "caption": "Il pannello «coda» avverte che più avanti puoi trovare veicoli fermi in colonna."
+    },
+    {
       "type": "text",
       "text": "Se davanti hai un veicolo che solleva polvere e non vedi bene, non sorpassarlo: prima di un sorpasso devi essere sicuro che la visibilità lo consenta."
     },
@@ -200,6 +205,11 @@
     {
       "type": "text",
       "text": "Regola la velocità sulla strada che hai: piano sulle pozzanghere e sul brecciolino. Le gare di velocità su strada sono vietate a qualsiasi ora, con qualsiasi veicolo, anche solo in due. Sono un reato punito con la reclusione: per chi gareggia, per chi partecipa a gare non autorizzate e per chi ci scommette."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/031.gif",
+      "caption": "Il segnale di pericolo «materiale instabile sulla strada»: su brecciolino e simili regola la velocità."
     },
     {
       "type": "heading",

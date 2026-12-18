@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "centro-abitato-ztl-e-aree-pedonali",
-  "checkedAt": "2026-12-18T19:04:36.534Z",
-  "blocksHash": "c8430fba4036c226d77093428471bca0739bbc464b39b2c9f32cf536522256d6",
+  "checkedAt": "2026-12-18T19:55:19.439Z",
+  "blocksHash": "c7427f923a99e61cd5b663c1213e4bda0c48fee63c706d5bc506a303000d2a53",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -143,8 +143,8 @@
     ]
   },
   "support": {
-    "ok": 13,
-    "total": 13,
+    "ok": 15,
+    "total": 15,
     "notSupported": []
   },
   "structure": [],
@@ -156,11 +156,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 11451,
-    "outputTokens": 3152,
+    "inputTokens": 21591,
+    "outputTokens": 3831,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1133
+    "listCostUsd": 0.1491
   }
 }

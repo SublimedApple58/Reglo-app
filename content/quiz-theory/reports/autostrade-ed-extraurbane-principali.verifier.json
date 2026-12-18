@@ -1,14 +1,14 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T19:08:38.667Z",
+  "checkedAt": "2026-12-18T19:54:41.136Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 11394,
-    "outputTokens": 3791,
+    "inputTokens": 19245,
+    "outputTokens": 4160,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1083
+    "listCostUsd": 0.1461
   },
   "answers": [
     {
@@ -44,7 +44,7 @@
     {
       "id": 91031,
       "answer": "V",
-      "evidence": "Entri con la corsia di accelerazione ed esci con quella di decelerazione."
+      "evidence": "Entri con la corsia di accelerazione"
     },
     {
       "id": 91032,
@@ -54,7 +54,7 @@
     {
       "id": 91033,
       "answer": "F",
-      "evidence": "I cartelli delle autostrade sono verdi, quelli delle extraurbane principali blu."
+      "evidence": "quelli delle extraurbane principali blu"
     },
     {
       "id": 91035,
@@ -99,7 +99,7 @@
     {
       "id": 91123,
       "answer": "V",
-      "evidence": "entrano anche autobus, camion e le moto da 150 cc in su"
+      "evidence": "le moto da 150 cc in su sì"
     },
     {
       "id": 91124,
@@ -114,7 +114,7 @@
     {
       "id": 91126,
       "answer": "V",
-      "evidence": "esci con quella di decelerazione"
+      "evidence": "ed esci con quella di decelerazione"
     },
     {
       "id": 91127,
@@ -220,6 +220,11 @@
     },
     {
       "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
       "supported": true,
       "note": ""
     }

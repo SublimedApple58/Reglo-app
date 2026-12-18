@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "comportamento-del-conducente",
-  "checkedAt": "2026-12-18T19:04:30.848Z",
-  "blocksHash": "5fbab5bef15ef167c1a7d9aa803d9873fd39baad578b2b98b1447c57b897fa5b",
+  "checkedAt": "2026-12-18T19:58:29.003Z",
+  "blocksHash": "645e42cc8bc44973e97069b7b7796080428f2e4b6692a46f4858c5f6066b365f",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -203,7 +203,7 @@
   },
   "structure": [],
   "warnings": [
-    "lezione lunga 3708 caratteri (riferimento 2500)"
+    "lezione lunga 3916 caratteri (riferimento 2500)"
   ],
   "hintOverlap": {
     "sharedEightWordSequences": 0,
@@ -212,11 +212,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 15299,
-    "outputTokens": 5327,
+    "inputTokens": 24285,
+    "outputTokens": 5403,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1831
+    "listCostUsd": 0.1671
   }
 }

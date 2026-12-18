@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "autoveicoli-e-macchine-agricole",
-  "checkedAt": "2026-12-18T19:09:28.479Z",
-  "blocksHash": "8d29f7befe25582c0d381fd61c078048d9547a02c9fc3c1bb3419f38f37b1051",
+  "checkedAt": "2026-12-18T19:59:41.567Z",
+  "blocksHash": "5ce8c7f7e5efbb65ffae7f572ce233af828eafb2aa5e842f370a099c543793b2",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -197,13 +197,13 @@
     ]
   },
   "support": {
-    "ok": 19,
-    "total": 19,
+    "ok": 21,
+    "total": 21,
     "notSupported": []
   },
   "structure": [],
   "warnings": [
-    "lezione lunga 2797 caratteri (riferimento 2500)"
+    "lezione lunga 2889 caratteri (riferimento 2500)"
   ],
   "hintOverlap": {
     "sharedEightWordSequences": 0,
@@ -212,11 +212,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 13928,
-    "outputTokens": 5171,
+    "inputTokens": 25583,
+    "outputTokens": 4610,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1421
+    "listCostUsd": 0.1811
   }
 }

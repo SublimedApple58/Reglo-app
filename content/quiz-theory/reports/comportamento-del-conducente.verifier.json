@@ -1,30 +1,30 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T19:04:30.846Z",
+  "checkedAt": "2026-12-18T19:58:28.999Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 15299,
-    "outputTokens": 5327,
+    "inputTokens": 24285,
+    "outputTokens": 5403,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1831
+    "listCostUsd": 0.1671
   },
   "answers": [
     {
       "id": 91344,
       "answer": "V",
-      "evidence": "Con il traffico intenso non entrare in un incrocio"
+      "evidence": "Con il traffico intenso non entrare in un incrocio, qualsiasi incrocio e non solo quelli col semaforo, se non sei sicuro di liberarlo subito"
     },
     {
       "id": 91345,
       "answer": "V",
-      "evidence": "Lo stesso per passaggi a livello e binari del tram: lì non ti fermi"
+      "evidence": "Lo stesso per passaggi a livello e binari del tram: lì non ti fermi."
     },
     {
       "id": 91346,
       "answer": "V",
-      "evidence": "Lascia libere anche le strisce pedonali e ciclabili"
+      "evidence": "Lascia libere anche le strisce pedonali e ciclabili e ogni immissione"
     },
     {
       "id": 91347,
@@ -39,12 +39,12 @@
     {
       "id": 91349,
       "answer": "F",
-      "evidence": "Cavalcavia e gallerie invece non vanno lasciati liberi"
+      "evidence": "Cavalcavia e gallerie invece non vanno lasciati liberi: in coda ci puoi stare."
     },
     {
       "id": 91350,
       "answer": "F",
-      "evidence": "Cavalcavia e gallerie invece non vanno lasciati liberi: in coda ci puoi stare"
+      "evidence": "Cavalcavia e gallerie invece non vanno lasciati liberi: in coda ci puoi stare."
     },
     {
       "id": 91353,
@@ -89,7 +89,7 @@
     {
       "id": 91361,
       "answer": "F",
-      "evidence": "veicolo che solleva polvere e non vedi bene, non sorpassarlo"
+      "evidence": "Se davanti hai un veicolo che solleva polvere e non vedi bene, non sorpassarlo"
     },
     {
       "id": 91370,
@@ -109,12 +109,12 @@
     {
       "id": 91373,
       "answer": "F",
-      "evidence": "I segnali non si toccano: è vietato spostarli"
+      "evidence": "La segnaletica non si sposta mai"
     },
     {
       "id": 91374,
       "answer": "F",
-      "evidence": "anche per parcheggiare e anche se avvisi la polizia"
+      "evidence": "anche se avvisi la polizia"
     },
     {
       "id": 91375,
@@ -144,17 +144,17 @@
     {
       "id": 91380,
       "answer": "F",
-      "evidence": "per chi partecipa a gare non autorizzate"
+      "evidence": "Le gare di velocità su strada sono vietate a qualsiasi ora, con qualsiasi veicolo"
     },
     {
       "id": 91381,
       "answer": "F",
-      "evidence": "vietate a qualsiasi ora, con qualsiasi veicolo, anche solo in due"
+      "evidence": "Le gare di velocità su strada sono vietate a qualsiasi ora"
     },
     {
       "id": 91382,
       "answer": "F",
-      "evidence": "vietate a qualsiasi ora, con qualsiasi veicolo, anche solo in due"
+      "evidence": "con qualsiasi veicolo, anche solo in due"
     },
     {
       "id": 91383,
@@ -184,7 +184,7 @@
     {
       "id": 91388,
       "answer": "V",
-      "evidence": "fai tutto il necessario per evitare pericoli"
+      "evidence": "Se il veicolo perde olio o carburante, fai tutto il necessario per evitare pericoli"
     },
     {
       "id": 91389,
@@ -194,7 +194,7 @@
     {
       "id": 91390,
       "answer": "V",
-      "evidence": "apposita gabbia o contenitore che non sporga oltre 50 cm"
+      "evidence": "Un animale lo porti in un'apposita gabbia o contenitore che non sporga oltre 50 cm."
     },
     {
       "id": 91391,
@@ -219,12 +219,12 @@
     {
       "id": 91395,
       "answer": "F",
-      "evidence": "segnali provvisori, anche per parcheggiare"
+      "evidence": "Vale anche per coni, barriere e segnali provvisori, anche per parcheggiare"
     },
     {
       "id": 91396,
       "answer": "F",
-      "evidence": "né carta né oggetti"
+      "evidence": "Dal finestrino non si getta niente: né carta né oggetti"
     },
     {
       "id": 91397,
@@ -249,7 +249,7 @@
     {
       "id": 91401,
       "answer": "V",
-      "evidence": "usa la massima prudenza, anche se hai la precedenza"
+      "evidence": "Quando ti avvicini a un incrocio usa la massima prudenza, anche se hai la precedenza"
     },
     {
       "id": 91402,
@@ -259,12 +259,12 @@
     {
       "id": 91403,
       "answer": "V",
-      "evidence": "Gli agenti del traffico li rispetti sempre e collabori con loro"
+      "evidence": "Gli agenti del traffico li rispetti sempre e collabori con loro."
     },
     {
       "id": 91404,
       "answer": "V",
-      "evidence": "Prevedi cosa faranno"
+      "evidence": "Prevedi cosa faranno."
     },
     {
       "id": 91405,
@@ -274,12 +274,12 @@
     {
       "id": 91406,
       "answer": "V",
-      "evidence": "Non fidarti ciecamente degli altri: possono sbagliare"
+      "evidence": "Non fidarti ciecamente degli altri: possono sbagliare."
     },
     {
       "id": 91407,
       "answer": "V",
-      "evidence": "non pretendere di passare per primo"
+      "evidence": "Se hai il dubbio che l'altro non ti lasci passare, non pretendere di passare per primo."
     },
     {
       "id": 91408,
@@ -309,12 +309,12 @@
     {
       "id": 91413,
       "answer": "F",
-      "evidence": "usa la massima prudenza, anche se hai la precedenza"
+      "evidence": "Avere la precedenza non ti dispensa dalla massima prudenza all'incrocio."
     },
     {
       "id": 91414,
       "answer": "F",
-      "evidence": "Se chi ti precede va piano, niente segni di impazienza"
+      "evidence": "Se chi ti precede va piano, niente segni di impazienza."
     },
     {
       "id": 91415,

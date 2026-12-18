@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "pedoni-piu-fragili",
-  "checkedAt": "2026-12-18T19:05:01.484Z",
-  "blocksHash": "a174397795f241a989fd9a32252bb45a1aebfa57a2a550b9bf92dbf594ba1a30",
+  "checkedAt": "2026-12-18T19:56:47.663Z",
+  "blocksHash": "6d1aee81049a9827d90f44d91b91b3484713293bf2e3217e943d4d835c65458e",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -89,8 +89,8 @@
     ]
   },
   "support": {
-    "ok": 7,
-    "total": 7,
+    "ok": 8,
+    "total": 8,
     "notSupported": []
   },
   "structure": [],
@@ -102,11 +102,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 10815,
-    "outputTokens": 2835,
+    "inputTokens": 19314,
+    "outputTokens": 3415,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.11
+    "listCostUsd": 0.1306
   }
 }

@@ -1,14 +1,14 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T19:09:28.478Z",
+  "checkedAt": "2026-12-18T19:59:41.564Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 13928,
-    "outputTokens": 5171,
+    "inputTokens": 25583,
+    "outputTokens": 4610,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1421
+    "listCostUsd": 0.1811
   },
   "answers": [
     {
@@ -44,7 +44,7 @@
     {
       "id": 91259,
       "answer": "V",
-      "evidence": "mezzi per costruire e riparare le strade, sgombraneve"
+      "evidence": "ruspe, mezzi per costruire e riparare le strade, sgombraneve"
     },
     {
       "id": 91260,
@@ -64,7 +64,7 @@
     {
       "id": 91263,
       "answer": "F",
-      "evidence": "per le altre e per le operatrici serve la B | La patente A non serve a nessuna delle due"
+      "evidence": "La patente A non serve a nessuna delle due"
     },
     {
       "id": 91264,
@@ -94,7 +94,7 @@
     {
       "id": 91275,
       "answer": "V",
-      "evidence": "non più di quante ne indica la carta di circolazione"
+      "evidence": "comunque non più di quante ne indica la carta di circolazione"
     },
     {
       "id": 91276,
@@ -189,7 +189,7 @@
     {
       "id": 91322,
       "answer": "V",
-      "evidence": "L'autovettura trasporta persone e ha al massimo nove posti, conducente compreso"
+      "evidence": "L'autovettura trasporta persone e ha al massimo nove posti, conducente compreso | L'autoveicolo è un veicolo a motore con almeno quattro ruote"
     },
     {
       "id": 91323,
@@ -350,6 +350,16 @@
     },
     {
       "index": 1018,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2011,
       "supported": true,
       "note": ""
     }

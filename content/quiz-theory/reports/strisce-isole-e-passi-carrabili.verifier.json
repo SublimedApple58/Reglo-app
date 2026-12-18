@@ -1,14 +1,14 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T19:04:05.040Z",
+  "checkedAt": "2026-12-18T19:55:18.786Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 11287,
-    "outputTokens": 3822,
+    "inputTokens": 20173,
+    "outputTokens": 4563,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1358
+    "listCostUsd": 0.1588
   },
   "answers": [
     {
@@ -24,12 +24,12 @@
     {
       "id": 91017,
       "answer": "V",
-      "evidence": "Sta sulla carreggiata | Lì il pedone ha la precedenza"
+      "evidence": "Lì il pedone ha la precedenza: se sta attraversando o sta per farlo, rallenti e ti fermi"
     },
     {
       "id": 91018,
       "answer": "V",
-      "evidence": "Serve ai pedoni per passare da un lato all'altro."
+      "evidence": "Sta sulla carreggiata | Serve ai pedoni per passare da un lato all'altro"
     },
     {
       "id": 91019,
@@ -74,12 +74,12 @@
     {
       "id": 91043,
       "answer": "V",
-      "evidence": "Può essere a raso, disegnata a terra | oppure rialzata"
+      "evidence": "Può essere a raso, disegnata a terra con zebrature bianche chiuse da strisce bianche continue, oppure rialzata"
     },
     {
       "id": 91044,
       "answer": "V",
-      "evidence": "disegnata a terra con zebrature bianche chiuse da strisce bianche continue, oppure rialzata, e allora la precedono zebrature bianche"
+      "evidence": "disegnata a terra con zebrature bianche | allora la precedono zebrature bianche"
     },
     {
       "id": 91045,
@@ -99,7 +99,7 @@
     {
       "id": 91048,
       "answer": "V",
-      "evidence": "pezzo di strada delimitato su cui non si transita"
+      "evidence": "un pezzo di strada delimitato su cui non si transita"
     },
     {
       "id": 91049,
@@ -149,32 +149,32 @@
     {
       "id": 91058,
       "answer": "F",
-      "evidence": "Non è per i pedoni | Il salvagente invece è per i pedoni"
+      "evidence": "Non è per i pedoni | aspettano tram, filobus e autobus, così salgono e scendono al sicuro"
     },
     {
       "id": 91059,
       "answer": "F",
-      "evidence": "non è un'area pedonale né un parcheggio"
+      "evidence": "Quindi lì non ti fermi e non parcheggi"
     },
     {
       "id": 91060,
       "answer": "F",
-      "evidence": "non è un'area pedonale né un parcheggio"
+      "evidence": "Sull'isola di traffico non passa nessun veicolo: non è un'area pedonale né un parcheggio"
     },
     {
       "id": 91061,
       "answer": "F",
-      "evidence": "Sopra non ci va nessun veicolo: né auto, né moto, né ciclomotori"
+      "evidence": "né moto, né ciclomotori"
     },
     {
       "id": 91200,
       "answer": "V",
-      "evidence": "dove si riparano a metà dell'attraversamento"
+      "evidence": "un'isola rialzata o protetta dove si riparano a metà dell'attraversamento"
     },
     {
       "id": 91201,
       "answer": "V",
-      "evidence": "dove aspettano tram, filobus e autobus, così salgono e scendono al sicuro"
+      "evidence": "aspettano tram, filobus e autobus, così salgono e scendono al sicuro"
     },
     {
       "id": 91202,
@@ -219,37 +219,37 @@
     {
       "id": 91211,
       "answer": "V",
-      "evidence": "Davanti al passo carrabile la fermata è consentita, la sosta no."
+      "evidence": "Davanti al passo carrabile la fermata è consentita, la sosta no"
     },
     {
       "id": 91212,
       "answer": "F",
-      "evidence": "È l'ingresso a un'area accanto alla strada dove i veicoli possono stare"
+      "evidence": "È l'ingresso a un'area accanto alla strada dove i veicoli possono stare, come un garage o un cortile"
     },
     {
       "id": 91213,
       "answer": "F",
-      "evidence": "È l'ingresso a un'area accanto alla strada dove i veicoli possono stare"
+      "evidence": "È l'ingresso a un'area accanto alla strada dove i veicoli possono stare, come un garage o un cortile"
     },
     {
       "id": 91214,
       "answer": "F",
-      "evidence": "È l'ingresso a un'area accanto alla strada dove i veicoli possono stare"
+      "evidence": "È l'ingresso a un'area accanto alla strada dove i veicoli possono stare, come un garage o un cortile"
     },
     {
       "id": 91215,
       "answer": "F",
-      "evidence": "È l'ingresso a un'area accanto alla strada dove i veicoli possono stare"
+      "evidence": "È l'ingresso a un'area accanto alla strada dove i veicoli possono stare, come un garage o un cortile"
     },
     {
       "id": 91216,
       "answer": "F",
-      "evidence": "È l'ingresso a un'area accanto alla strada dove i veicoli possono stare"
+      "evidence": "È l'ingresso a un'area accanto alla strada dove i veicoli possono stare, come un garage o un cortile"
     },
     {
       "id": 91217,
       "answer": "F",
-      "evidence": "Davanti al passo carrabile la fermata è consentita, la sosta no."
+      "evidence": "Davanti al passo carrabile la fermata è consentita, la sosta no"
     }
   ],
   "support": [
@@ -320,6 +320,11 @@
     },
     {
       "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2013,
       "supported": true,
       "note": ""
     }

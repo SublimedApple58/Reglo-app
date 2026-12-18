@@ -174,6 +174,12 @@
       "text": "Il motociclo è la moto: due ruote, al massimo due persone compreso chi guida, motore oltre i 50 cm³ o velocità oltre i 45 km/h. Non c'è un tetto di 125 cm³: fino a 125 basta la patente A1, oltre servono la A2 o la A. Può avere anche il cambio automatico. Il ciclomotore non è un motociclo, e non lo è nemmeno la bicicletta."
     },
     {
+      "type": "sign",
+      "r2Key": "quiz/images/064.gif",
+      "name": "Transito vietato ai motocicli",
+      "explanation": "Vieta il transito ai motocicli, i motoveicoli a due ruote per non più di due persone, conducente compreso."
+    },
+    {
       "type": "text",
       "text": "Il triciclo a motore ha tre ruote messe in modo simmetrico e, come la moto, supera i 50 cm³ o i 45 km/h. La moto con il sidecar ha tre ruote ma asimmetriche: non è un triciclo. E non ogni veicolo a tre ruote è una moto: esistono anche i ciclomotori a tre ruote."
     },

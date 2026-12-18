@@ -127,6 +127,11 @@
       "text": "L'attraversamento pedonale lo riconosci dalle strisce bianche parallele. Sta sulla carreggiata, cioè nella parte dove passano i veicoli: non è fuori dalla strada e non è separato da una striscia gialla. Serve ai pedoni per passare da un lato all'altro."
     },
     {
+      "type": "image",
+      "r2Key": "quiz/images/517.gif",
+      "caption": "Le strisce bianche parallele dell'attraversamento pedonale, disegnate sulla carreggiata."
+    },
+    {
       "type": "text",
       "text": "Lì il pedone ha la precedenza: se sta attraversando o sta per farlo, rallenti e ti fermi. Tu ci passi sopra con l'auto, ma non ti ci puoi fermare né sostare, nemmeno per un attimo."
     },
@@ -137,6 +142,11 @@
     {
       "type": "text",
       "text": "L'isola di traffico è un pezzo di strada delimitato su cui non si transita: serve a incanalare i veicoli verso le diverse direzioni. Può essere a raso, disegnata a terra con zebrature bianche chiuse da strisce bianche continue, oppure rialzata, e allora la precedono zebrature bianche."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/595.gif",
+      "caption": "Un'isola di traffico a raso: strisce bianche oblique dove i veicoli non circolano."
     },
     {
       "type": "text",
@@ -157,6 +167,12 @@
     {
       "type": "text",
       "text": "È l'ingresso a un'area accanto alla strada dove i veicoli possono stare, come un garage o un cortile. Lo riconosci dal suo segnale: in alto c'è l'ente che ha dato l'autorizzazione, in basso numero e anno. Davanti puoi fermarti un momento, per far scendere qualcuno, ma non puoi sostare: chi esce deve trovare libero."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/090.gif",
+      "name": "Passo carrabile",
+      "explanation": "In alto l'ente che ha dato l'autorizzazione, in basso numero e anno del rilascio. Davanti la sosta è vietata."
     },
     {
       "type": "heading",

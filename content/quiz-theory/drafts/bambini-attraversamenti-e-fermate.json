@@ -88,6 +88,12 @@
       "text": "Le auto parcheggiate vicino alle strisce ti nascondono chi sta per attraversare, e i bambini possono sbucare all'improvviso proprio da lì. Rallenta e preparati a fermarti."
     },
     {
+      "type": "sign",
+      "r2Key": "quiz/images/025.gif",
+      "name": "Bambini",
+      "explanation": "Avverte di un luogo frequentato da bambini, come una scuola: regola la velocità."
+    },
+    {
       "type": "heading",
       "text": "Sulle strisce"
     },
@@ -120,12 +126,23 @@
       "text": "Vicino alla fermata dello scuolabus rallenta, e molto se lo scuolabus c'è, anche fermo e anche se non vedi bambini in strada. Possono scendere senza guardare, correre per prenderlo o attraversare nascosti dal pulmino. Tieniti pronto a frenare, non suonare e non pretendere di passare per primo."
     },
     {
+      "type": "image",
+      "r2Key": "quiz/images/219.gif",
+      "caption": "Il pannello con i bambini, alla fermata o sullo scuolabus: possono scendere e attraversare all'improvviso."
+    },
+    {
       "type": "text",
       "text": "Ti è chiesta prudenza, non una regola fissa: niente obbligo di aspettare che si chiudano le porte, e lo scuolabus non farà per forza retromarcia."
     },
     {
       "type": "text",
       "text": "Vicino a un posteggio dei taxi guarda chi sale, chi scende e chi attraversa senza guardare: rallenta e, se serve, fermati. Il taxi che riparte non ha la precedenza su di te, da nessun lato. Lì sostano solo i taxi (i veicoli «in servizio di piazza»), a qualsiasi ora."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/272.gif",
+      "name": "Area di sosta dei taxi (veicoli in servizio di piazza)",
+      "explanation": "Negli spazi riservati allo stazionamento dei veicoli in servizio di piazza la sosta è vietata."
     },
     {
       "type": "heading",

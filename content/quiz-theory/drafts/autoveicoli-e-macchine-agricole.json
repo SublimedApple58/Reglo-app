@@ -100,7 +100,7 @@
     },
     {
       "id": "av-agricole-tipi",
-      "text": "Le macchine agricole si distinguono in semoventi e trainate; le operatrici sono munite o predisposte per speciali apparecchiature per operazioni agricole.",
+      "text": "Le macchine agricole si distinguono in semoventi e trainate; tra le semoventi, le operatrici a due o più assi sono munite o predisposte per speciali apparecchiature per operazioni agricole.",
       "source": "cds-art-57",
       "ref": "art. 57 c. 2",
       "quote": "Ai fini della circolazione su strada le macchine agricole si distinguono in: … SEMOVENTI: … macchine agricole operatrici a due o più assi: macchine munite o predisposte per l'applicazione di speciali apparecchiature per l'esecuzione di operazioni agricole … TRAINATE:"
@@ -114,7 +114,7 @@
     },
     {
       "id": "av-velocita",
-      "text": "Macchine agricole e macchine operatrici non possono superare i 40 km/h su pneumatici e i 15 km/h negli altri casi.",
+      "text": "Macchine agricole e macchine operatrici non possono superare i 40 km/h su pneumatici o sistemi equipollenti e i 15 km/h negli altri casi.",
       "source": "cds-art-142",
       "ref": "art. 142 c. 3 lett. c",
       "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate: … macchine agricole e macchine operatrici: 40 km/h se montati su pneumatici o su altri sistemi equipollenti; 15 km/h in tutti gli altri casi"
@@ -142,7 +142,7 @@
     },
     {
       "id": "av-patenti",
-      "text": "Per le macchine agricole serve la patente A1 se restano nei limiti di sagoma e peso dei motoveicoli e non superano i 40 km/h, altrimenti la B; per le macchine operatrici serve la B e per quelle eccezionali la C1.",
+      "text": "Per le macchine agricole serve la patente A1 se restano nei limiti di sagoma e di peso dell'art. 53, comma 4, e non superano i 40 km/h, altrimenti la B; per le macchine operatrici serve la B e per quelle eccezionali la C1.",
       "source": "cds-art-124",
       "ref": "art. 124 c. 1",
       "quote": "occorre avere ottenuto una delle patenti di cui all'articolo 116, comma 3, e precisamente: … della categoria A1, per la guida delle macchine agricole o dei loro complessi che non superino i limiti di sagoma e di peso stabiliti dall'articolo 53, comma 4, e che non superino la velocità di 40 km/h; … della categoria B, per la guida delle macchine agricole, diverse da quelle di cui alla lettera a), nonché delle macchine operatrici; … della categoria C1, per le macchine operatrici eccezionali"
@@ -164,6 +164,12 @@
     {
       "type": "text",
       "text": "Con più di nove posti diventa un autobus. L'autocarro porta cose e chi ci lavora: è un autoveicolo, ma non un'autovettura. E il furgone blindato per i valori è un autoveicolo per trasporti specifici, con attrezzature montate per sempre."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/067.gif",
+      "name": "Transito vietato agli autobus",
+      "explanation": "Vieta il transito agli autobus, gli autoveicoli per persone con più di nove posti, conducente compreso."
     },
     {
       "type": "text",
@@ -188,6 +194,12 @@
     {
       "type": "text",
       "text": "Le macchine agricole hanno ruote o cingoli e sono semoventi, come il trattore, o trainate. Le operatrici montano attrezzi speciali per i lavori nei campi. Su strada, immatricolate e con targa, vanno per spostarsi o per portare prodotti agricoli per conto delle aziende agricole e forestali. Al massimo tre posti, conducente compreso, e nessuno in piedi."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/071.gif",
+      "name": "Transito vietato alle macchine agricole",
+      "explanation": "Vieta il transito alle macchine agricole, a ruote o a cingoli."
     },
     {
       "type": "text",

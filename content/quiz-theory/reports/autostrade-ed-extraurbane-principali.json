@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "autostrade-ed-extraurbane-principali",
-  "checkedAt": "2026-12-18T19:08:38.668Z",
-  "blocksHash": "8487fb385b3607e31ec1d5f5d622d9f936441af83eaba0c203c6e1ff050b1a92",
+  "checkedAt": "2026-12-18T19:54:41.138Z",
+  "blocksHash": "41b32f0961cba72086d77ff0a2f403f14024013ee1de30f55675f1166a789287",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -152,8 +152,8 @@
     ]
   },
   "support": {
-    "ok": 14,
-    "total": 14,
+    "ok": 15,
+    "total": 15,
     "notSupported": []
   },
   "structure": [],
@@ -165,11 +165,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 11394,
-    "outputTokens": 3791,
+    "inputTokens": 19245,
+    "outputTokens": 4160,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1083
+    "listCostUsd": 0.1461
   }
 }

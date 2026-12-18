@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "strisce-isole-e-passi-carrabili",
-  "checkedAt": "2026-12-18T19:04:05.043Z",
-  "blocksHash": "3b509648336829febe23a4951bf85d90de8a4c5b87ca211089c7b40246345342",
+  "checkedAt": "2026-12-18T19:55:18.789Z",
+  "blocksHash": "a72ec5aec6236977e4c4a23e8373939a06fdf17135c7366ec335955a22fd8825",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -152,12 +152,14 @@
     ]
   },
   "support": {
-    "ok": 14,
-    "total": 14,
+    "ok": 15,
+    "total": 15,
     "notSupported": []
   },
   "structure": [],
-  "warnings": [],
+  "warnings": [
+    "lezione lunga 2573 caratteri (riferimento 2500)"
+  ],
   "hintOverlap": {
     "sharedEightWordSequences": 0,
     "examples": []
@@ -165,11 +167,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 11287,
-    "outputTokens": 3822,
+    "inputTokens": 20173,
+    "outputTokens": 4563,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1358
+    "listCostUsd": 0.1588
   }
 }

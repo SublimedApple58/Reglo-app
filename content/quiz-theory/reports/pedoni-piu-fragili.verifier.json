@@ -1,30 +1,30 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-18T19:05:01.482Z",
+  "checkedAt": "2026-12-18T19:56:47.660Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 10815,
-    "outputTokens": 2835,
+    "inputTokens": 19314,
+    "outputTokens": 3415,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.11
+    "listCostUsd": 0.1306
   },
   "answers": [
     {
       "id": 91426,
       "answer": "V",
-      "evidence": "persone con disabilità o che si muovono a fatica | Con loro usa più prudenza"
+      "evidence": "persone con disabilità o che si muovono a fatica"
     },
     {
       "id": 91427,
       "answer": "V",
-      "evidence": "anziani, bambini che attraversano | Con loro usa più prudenza"
+      "evidence": "anziani, bambini che attraversano"
     },
     {
       "id": 91428,
       "answer": "V",
-      "evidence": "bambini che attraversano | Con loro usa più prudenza"
+      "evidence": "anziani, bambini che attraversano"
     },
     {
       "id": 91429,
@@ -39,7 +39,7 @@
     {
       "id": 91431,
       "answer": "V",
-      "evidence": "persone con disabilità o che si muovono a fatica | chi va in bicicletta. Con loro usa più prudenza"
+      "evidence": "persone con disabilità o che si muovono a fatica | chi va in bicicletta"
     },
     {
       "id": 91432,
@@ -89,7 +89,7 @@
     {
       "id": 91442,
       "answer": "V",
-      "evidence": "Una persona anziana spesso vede e sente meno bene"
+      "evidence": "spesso vede e sente meno bene"
     },
     {
       "id": 91443,
@@ -104,7 +104,7 @@
     {
       "id": 91445,
       "answer": "F",
-      "evidence": "Non contare su riflessi rapidi, su un passo svelto"
+      "evidence": "Non contare su riflessi rapidi, su un passo svelto o sull'esperienza"
     },
     {
       "id": 91446,
@@ -134,7 +134,7 @@
     {
       "id": 91451,
       "answer": "V",
-      "evidence": "anche fuori dalle strisce, a qualunque distanza siano, e anche se non ha il cane guida"
+      "evidence": "anche se non ha il cane guida"
     },
     {
       "id": 91452,
@@ -189,12 +189,12 @@
     {
       "id": 91514,
       "answer": "V",
-      "evidence": "donne incinte | Con loro usa più prudenza"
+      "evidence": "Anziani, bambini, persone con disabilità, donne incinte e carrozzine: più prudenza"
     },
     {
       "id": 91515,
       "answer": "V",
-      "evidence": "chi spinge una carrozzina | Con loro usa più prudenza"
+      "evidence": "Anziani, bambini, persone con disabilità, donne incinte e carrozzine: più prudenza"
     },
     {
       "id": 91516,
@@ -214,7 +214,7 @@
     {
       "id": 91519,
       "answer": "F",
-      "evidence": "cammina più piano, non più in fretta"
+      "evidence": "Una donna incinta o chi spinge una carrozzina cammina più piano, non più in fretta"
     },
     {
       "id": 91520,
@@ -270,6 +270,11 @@
     },
     {
       "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
       "supported": true,
       "note": ""
     }
