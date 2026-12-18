@@ -396,17 +396,30 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                           setAulaLoading(true);
                           void enterSpace(e.currentTarget as Element, () => router.push(aulaHref));
                         }}
-                        className="cursor-pointer gap-3 rounded-xl px-3 py-2"
+                        className="relative cursor-pointer rounded-xl px-3 py-2"
                       >
-                        <Image
-                          src="/images/nav/aula-3d.png"
-                          alt=""
-                          width={28}
-                          height={28}
-                          className="-my-0.5 block h-7 w-7 object-contain"
-                        />
-                        <span className="text-[15px] font-medium">Reglo Aula</span>
-                        {aulaLoading ? <LoadingDots className="ml-auto text-foreground" /> : null}
+                        {/* Al tocco il contenuto sfuma via e i puntini entrano al
+                            centro (150 ms): la voce non cambia misura. */}
+                        <span
+                          className={cn(
+                            "flex items-center gap-3 transition-opacity duration-150 ease-out",
+                            aulaLoading && "opacity-0",
+                          )}
+                        >
+                          <Image
+                            src="/images/nav/aula-3d.png"
+                            alt=""
+                            width={28}
+                            height={28}
+                            className="-my-0.5 block h-7 w-7 object-contain"
+                          />
+                          <span className="text-[15px] font-medium">Reglo Aula</span>
+                        </span>
+                        {aulaLoading ? (
+                          <span className="pointer-events-none absolute inset-0 grid place-items-center text-foreground animate-[fade-in-150_150ms_ease-out_both]">
+                            <LoadingDots />
+                          </span>
+                        ) : null}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator className="my-2 bg-[#ededed]" />
                     </>

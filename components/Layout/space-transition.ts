@@ -9,8 +9,10 @@
  * schermata di adesso si congela in una copia identica (il velo). Sotto si
  * naviga e Aula si carica TUTTA: dati, immagini e font visibili, animazioni
  * d'ingresso finite, DOM fermo. Solo allora un pannello con dentro Aula già
- * completa si allarga dalla voce del menu a tutto schermo (260 ms, niente
- * overshoot); a fine corsa il velo sparisce e sotto c'è Aula, identica.
+ * completa si allarga dalla voce del menu a tutto schermo (500 ms, easing
+ * morbido senza overshoot); a fine corsa il velo sparisce e sotto c'è Aula,
+ * identica. Si animano solo transform e opacity (compositor): niente layout
+ * durante il movimento.
  *
  * Uscita («Torna a Reglo»): i puntini vanno sul pulsante, Aula si congela nel
  * velo, sotto si torna alla pagina da cui si era entrati e la si aspetta piena;
@@ -26,21 +28,32 @@ const VEIL_ID = "reglo-space-veil";
 const STYLE_ID = "reglo-space-veil-style";
 const RETURN_KEY = "reglo-aula-return";
 const DOTS = '[aria-label="Caricamento"]';
-const EASE = "cubic-bezier(0.2, 0, 0, 1)";
-const GROW_MS = 260;
+const EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
+const GROW_MS = 500;
+/** Il testo della voce sfuma via e i puntini entrano (150 ms) prima della copia. */
+const DOTS_IN_MS = 180;
 const QUIET_MS = 160;
 const MAX_WAIT_MS = 5000;
 const SAFETY_MS = 15000;
-const SHADOW = "drop-shadow(0 12px 32px rgba(0,0,0,0.16)) drop-shadow(0 0 1px rgba(0,0,0,0.08))";
-const NO_SHADOW = "drop-shadow(0 0 0 rgba(0,0,0,0)) drop-shadow(0 0 0 rgba(0,0,0,0))";
-const FULL = "inset(0px 0px 0px 0px round 0px)";
+/** Ombra del pannello: a tutto schermo cade fuori dalla finestra, non si anima. */
+const SHADOW = "0 24px 64px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.04)";
 
 let safety: ReturnType<typeof setTimeout> | null = null;
 /** Rettangolo da cui parte il pannello d'ingresso (la voce del menu). */
 let origin: DOMRect | null = null;
 
-const insetOf = (r: DOMRect, radius: number) =>
-  `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round ${radius}px)`;
+/**
+ * Trasformazione che porta la pagina intera (origine in alto a sinistra) a
+ * stare centrata su `r`, larga quanto `r` (al minimo `minScale`).
+ */
+function zoomTo(r: DOMRect, minScale: number) {
+  const k = Math.max(r.width / innerWidth, minScale);
+  const x = r.left + r.width / 2 - (innerWidth * k) / 2;
+  const y = r.top + r.height / 2 - (innerHeight * k) / 2;
+  return `translate3d(${x}px, ${y}px, 0) scale(${k})`;
+}
+const IDENTITY = "translate3d(0px, 0px, 0) scale(1)";
+const wait = (ms: number) => new Promise<void>((res) => setTimeout(res, ms));
 const twoFrames = () => new Promise<void>((res) => requestAnimationFrame(() => requestAnimationFrame(() => res())));
 
 function ensureStyle() {
@@ -144,7 +157,16 @@ async function freeze(phase: "enter" | "leave") {
     background: "#ffffff",
   });
   const layer = document.createElement("div");
-  Object.assign(layer.style, { position: "absolute", inset: "0", overflow: "hidden", clipPath: FULL });
+  Object.assign(layer.style, {
+    position: "absolute",
+    left: "0",
+    top: "0",
+    width: "100vw",
+    height: "100vh",
+    overflow: "hidden",
+    background: "#ffffff",
+    transformOrigin: "0 0",
+  });
   const shot = snapshot();
   layer.appendChild(shot.el);
   veil.appendChild(layer);
@@ -168,14 +190,14 @@ export async function enterSpace(from: Element | null, go: () => void) {
     /* storage non disponibile: «Torna a Reglo» porterà all'agenda */
   }
   origin = from?.getBoundingClientRect() ?? null;
-  await twoFrames(); // i puntini sono a schermo prima della copia
+  await wait(DOTS_IN_MS); // i puntini sono entrati del tutto prima della copia
   await freeze("enter");
   go();
 }
 
 /** Esce dallo spazio: chi chiama ha già messo i puntini sul pulsante. */
 export async function leaveSpace(go: () => void) {
-  await twoFrames();
+  await wait(DOTS_IN_MS);
   await freeze("leave");
   go();
 }
@@ -254,26 +276,37 @@ export async function spaceArrived(target?: Element | null) {
   if (!veil.isConnected) return;
 
   if (phase === "enter") {
-    // Il pannello: copia di Aula, già completa, che si apre dalla voce.
-    const frame = document.createElement("div");
-    Object.assign(frame.style, { position: "absolute", inset: "0", filter: SHADOW });
+    // Il pannello: copia di Aula, già completa, che si allarga dalla voce.
     const panel = document.createElement("div");
-    const from = origin ? insetOf(origin, 12) : FULL;
-    Object.assign(panel.style, { position: "absolute", inset: "0", overflow: "hidden", clipPath: from, background: "#ffffff" });
+    const from = origin ? zoomTo(origin, 0.12) : "translate3d(0px, 24px, 0) scale(0.96)";
+    Object.assign(panel.style, {
+      position: "absolute",
+      left: "0",
+      top: "0",
+      width: "100vw",
+      height: "100vh",
+      overflow: "hidden",
+      background: "#ffffff",
+      boxShadow: SHADOW,
+      transformOrigin: "0 0",
+      transform: from,
+      opacity: "0",
+      willChange: "transform, opacity",
+      visibility: "hidden",
+    });
     const shot = snapshot();
     panel.appendChild(shot.el);
-    frame.appendChild(panel);
-    frame.style.visibility = "hidden";
-    veil.appendChild(frame);
+    veil.appendChild(panel);
     shot.finish();
-    await imagesDecoded(frame);
-    frame.style.visibility = "visible";
-    const grow = panel.animate([{ clipPath: from }, { clipPath: FULL }], { duration: GROW_MS, easing: EASE, fill: "forwards" });
-    frame.animate([{ filter: SHADOW }, { filter: SHADOW, offset: 0.8 }, { filter: NO_SHADOW }], {
+    await imagesDecoded(panel);
+    await twoFrames();
+    panel.style.visibility = "visible";
+    const grow = panel.animate([{ transform: from }, { transform: IDENTITY }], {
       duration: GROW_MS,
       easing: EASE,
       fill: "forwards",
     });
+    panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: "ease-out", fill: "forwards" });
     grow.onfinish = removeVeil;
     return;
   }
@@ -281,23 +314,19 @@ export async function spaceArrived(target?: Element | null) {
   // Uscita: sotto c'è la pagina piena; il pannello di Aula si richiude nel menu.
   veil.style.background = "transparent";
   const layer = veil.firstElementChild as HTMLDivElement;
+  Object.assign(layer.style, { boxShadow: SHADOW, willChange: "transform, opacity" });
   const r = target?.getBoundingClientRect();
-  if (!r) {
-    const a = veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: EASE, fill: "forwards" });
-    a.onfinish = removeVeil;
-    return;
-  }
-  const to = insetOf(r, r.height / 2);
-  const shrink = layer.animate([{ clipPath: FULL }, { clipPath: to }], { duration: GROW_MS, easing: EASE, fill: "forwards" });
-  veil.animate(
-    [
-      { filter: NO_SHADOW, opacity: 1 },
-      { filter: SHADOW, opacity: 1, offset: 0.2 },
-      { filter: SHADOW, opacity: 1, offset: 0.75 },
-      { filter: NO_SHADOW, opacity: 0 },
-    ],
-    { duration: GROW_MS, easing: EASE, fill: "forwards" },
-  );
+  const to = r ? zoomTo(r, 0.12) : "translate3d(0px, 24px, 0) scale(0.96)";
+  const shrink = layer.animate([{ transform: IDENTITY }, { transform: to }], {
+    duration: GROW_MS,
+    easing: EASE,
+    fill: "forwards",
+  });
+  layer.animate([{ opacity: 1 }, { opacity: 1, offset: 0.3 }, { opacity: 0 }], {
+    duration: GROW_MS,
+    easing: "linear",
+    fill: "forwards",
+  });
   shrink.onfinish = removeVeil;
 }
 

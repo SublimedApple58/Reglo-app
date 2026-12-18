@@ -458,6 +458,16 @@
   }
 }
 
+/* Entrata in dissolvenza (puntini di caricamento sulla voce «Reglo Aula») */
+@keyframes fade-in-150 {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* Skeleton shimmer — sweep di luce sui placeholder (skeleton "vivi") */
 @keyframes skeleton-shimmer {
   0% {

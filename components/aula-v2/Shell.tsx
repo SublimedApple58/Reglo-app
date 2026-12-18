@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { leaveSpace, prefetchFull, spaceReturnHref } from "@/components/Layout/space-transition";
 import { Button, cx } from "@/components/sala-quiz/ui";
+import { LoadingDots } from "@/components/ui/loading-dots";
 import s from "@/components/sala-quiz/sala.module.css";
 import a from "./aula.module.css";
 import { AulaBase, useAulaBase } from "./base";
@@ -49,8 +50,15 @@ export function AulaShell({ school, children }: { school: string; children: Reac
           Aula
           <span className={s.school}>{school}</span>
         </Link>
-        <Button variant="outline" size="pill" onClick={back} busy={leaving}>
-          Torna a Reglo
+        {/* Al tocco il testo sfuma via e i puntini entrano al centro (150 ms):
+            il pulsante non cambia misura. */}
+        <Button variant="outline" size="pill" onClick={back} className={cx(leaving && a.leaving)}>
+          <span className={a.leaveLabel}>Torna a Reglo</span>
+          {leaving ? (
+            <span className={a.leaveDots}>
+              <LoadingDots />
+            </span>
+          ) : null}
         </Button>
       </header>
       {children}
