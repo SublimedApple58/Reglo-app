@@ -1414,5 +1414,95 @@
     "chapters": [
       8
     ]
+  },
+  {
+    "slug": "reg-art-172",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 172",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art172",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "slug": "reg-art-173",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 173",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art173",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "slug": "reg-art-174",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 174",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art174",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "slug": "reg-art-175",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 175",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art175",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "slug": "reg-art-176",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 176",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art176",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "slug": "reg-art-177",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 177",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art177",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "slug": "reg-art-178",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 178",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art178",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "slug": "reg-art-32",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 32",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art32",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "slug": "reg-art-33",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 33",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art33",
+    "chapters": [
+      9
+    ]
+  },
+  {
+    "slug": "reg-art-34",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 34",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art34",
+    "chapters": [
+      9
+    ]
   }
 ]
