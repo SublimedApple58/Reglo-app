@@ -187,7 +187,7 @@ Le 5 domande hanno avuto risposta il 18/12/2026: vedi «Decisioni di Tiziano» i
   - le animazioni approvate delle slide 3 e 9 non sono ancora scene di `lib/aula/scenes.ts` (si fanno col builder, fase 4): per ora le slide mostrano le figure;
   - fatti presi dal listato senza norma salvata (es. «la croce è un segnale di pericolo», pannello TORNANTE sotto la curva a destra): restano nel testo senza claim;
   - il foglio del segnale nella lezione a passi mostra segnale e nome; una frase di spiegazione per segnale richiede un campo nuovo nel blocco `sign` (fase 3).
-- **Metodo che ha funzionato** (per le fasi 5–7): guida di scrittura in `scratchpad/brief-studio-v2.md` della sessione (da portare nel repo in fase 8): citazioni con il verbo che regge la regola, claim mai più larga della citazione, frasi senza norma come condotta e non come obbligo.
+- **Metodo che ha funzionato** (per le fasi 5–7): guide di scrittura in `plans/quiz/008-guida-lezione-di-studio.md` e `008-guida-lezione-in-aula.md` (scritte per l'argomento 2: per gli altri si cambiano argomento e scaletta): citazioni con il verbo che regge la regola, claim mai più larga della citazione, frasi senza norma come condotta e non come obbligo.
 - **Decisioni**:
   - lezione di studio riscritta, lezione in aula separata;
   - lezione in aula = solo slide, niente testo per il docente;
