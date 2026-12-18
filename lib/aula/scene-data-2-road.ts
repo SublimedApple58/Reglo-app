@@ -73,21 +73,11 @@ export const SCENES_2_NEW: SceneSpec[] = [
     steps: [
       {
         car: "N",
-        stopAt: noseAt(830),
-        text: "Il triangolo con la locomotiva: passaggio a livello senza barriere. Sotto, 3 barre.",
-      },
-      {
-        car: "N",
-        stopAt: noseAt(440),
-        text: "Poi 2 barre e 1 barra: a 2/3 e a 1/3 della distanza dai binari.",
-      },
-      {
-        car: "N",
         stopAt: noseAt(308),
-        text: "La croce di Sant'Andrea: se arriva un treno, ti fermi alla striscia.",
+        text: "Senza barriere: i pannelli con 3, 2 e 1 barra dicono quanto manca ai binari.",
       },
-      { car: "T", text: "Riparti solo dopo il passaggio del treno." },
-      { car: "N", text: "Nessun treno in vista: attraversi." },
+      { car: "T", text: "Croce di Sant'Andrea: arriva un treno, ti fermi alla striscia." },
+      { car: "N", text: "Riparti dopo il passaggio del treno." },
     ],
   },
 ];
