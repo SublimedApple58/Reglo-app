@@ -17,6 +17,8 @@ Vogliamo lezioni per un istruttore che fa lezione in aula: discorsive, essenzial
 ## Decisioni di Tiziano sulla fase 0 (18/12/2026)
 6. **La lezione in aula sono solo le slide.** Niente testo per il docente («A voce»): via dal formato, dallo schema e dal gate. Le slide 2, 3 e 9 dell'anteprima vanno bene.
 7. **Lezione di studio: il testo riscritto va bene, l'impaginazione no.** Non una pagina di testo lunga: va impaginata in modo dinamico e facile da navigare per un ragazzo (stile Airbnb: indice delle sezioni sempre a portata, sezioni brevi, segnali toccabili, «Ricorda» finale, collegamento ai quiz). Prima della fase 1 si scelgono fra 2 impaginazioni in anteprima.
+8. **Impaginazione scelta: B, «a passi»** (18/12): una sezione per schermata, barra di avanzamento in alto, «Indietro»/«Avanti» in basso, indice a foglio (telefono) o a sinistra (computer), segnali che si aprono toccandoli, «Ricorda» e «Fai i quiz» all'ultimo passo. Niente «N di 5» sopra il titolo: lo dice già la barra. Anteprima di riferimento: `/tmp/hiro-anteprime/aula-lezioni/studio-layout/b-a-passi.html`.
+9. **Gate senza soglia di copertura sulle slide** (18/12): la copertura del 90% la misura il testo di studio; sulle slide solo famiglie coperte e frasi sostenute dalle fonti.
 
 Dove il testo sotto propone altro, valgono queste decisioni.
 
@@ -143,7 +145,7 @@ Sono 11 slide di contenuto. Prima erano 217. Le frasi sono da riscrivere e verif
 ## Fasi
 
 0. **Anteprima** (fatta): 3 slide della lezione in aula di Segnali di pericolo (stile di Aula) e un estratto della lezione di studio riscritta, in `/tmp/hiro-anteprime/aula-lezioni/`. Esito: decisioni 6 e 7.
-0b. **Impaginazione della lezione di studio**: 2 proposte per «Passaggi a livello» con lo stesso testo approvato, a 390 e 1440 px, in `/tmp/hiro-anteprime/aula-lezioni/studio-layout/`. Poi stop e scelta di Tiziano.
+0b. **Impaginazione della lezione di studio** (fatta, scelta B): 2 proposte per «Passaggi a livello» con lo stesso testo approvato, a 390 e 1440 px, in `/tmp/hiro-anteprime/aula-lezioni/studio-layout/`. Poi stop e scelta di Tiziano.
 1. **Pilota argomento 2**: formato (schema Zod, `claims`), gate adeguato (90% sulla lezione di studio, controlli sulle slide), lezione di studio dei 13 temi e lezione in aula complete, rapporti, anteprime; poi la tua lettura.
 2. **Argomenti 11 e 14** rifatti, tutti e due i testi, riusando le scene già fatte.
 3. **Rilascio della lezione di studio** dei 3 argomenti: nuova impaginazione scelta in 0b (sala quiz e app), «Fonti» lette dal tema in sala quiz e nell'app, script di pubblicazione dai file, staging, QA, prod.
@@ -171,12 +173,13 @@ Le 5 domande hanno avuto risposta il 18/12/2026: vedi «Decisioni di Tiziano» i
   - decisioni di Tiziano del 18/12 integrate (1–5, poi 6 e 7 sulla fase 0);
   - **fase 0** (18/12): anteprime in `/tmp/hiro-anteprime/aula-lezioni/` (`lezione-in-aula.html`, `lezione-di-studio.html`, catture in `shot/`). Slide approvate senza voce; testo di studio approvato, impaginazione da rifare;
   - via la voce dal piano: formato (b), esempio (c), pipeline e gate (e), fasi.
-- **In corso**: fase 0b, 2 impaginazioni della lezione di studio «Passaggi a livello» in `/tmp/hiro-anteprime/aula-lezioni/studio-layout/`.
-- **Prossimo passo**: scelta di Tiziano fra le 2 impaginazioni; poi fase 1: schema Zod della lezione in aula (solo slide) e dei `claims`, adeguamento di `scripts/quiz-theory/gate.ts` (90% sulla lezione di studio, controlli sulle slide), pilota completo sull'argomento 2.
+  - **fase 0b** (18/12): 2 impaginazioni in `/tmp/hiro-anteprime/aula-lezioni/studio-layout/`; scelta B «a passi», tolto il «N di 5».
+- **In corso**: fase 1.
+- **Prossimo passo**: fase 1: schema Zod della lezione in aula (solo slide) e dei `claims`, adeguamento di `scripts/quiz-theory/gate.ts` (90% sulla lezione di studio, controlli sulle slide), pilota completo sull'argomento 2.
 - **Decisioni**:
   - lezione di studio riscritta, lezione in aula separata;
   - lezione in aula = solo slide, niente testo per il docente;
-  - lezione di studio impaginata a sezioni navigabili, non pagina lunga;
+  - lezione di studio impaginata «a passi» (B), una sezione per schermata;
   - nessun tetto rigido di slide;
   - gate al 90% sulla lezione di studio; sulla lezione in aula solo famiglie coperte e frasi sostenute dalle fonti (con le sole slide una soglia di copertura non ha senso);
   - file nel repo uguali per tutti;
