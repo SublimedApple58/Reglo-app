@@ -7,6 +7,15 @@ Branch `plan/aula-lezioni-in-aula`, worktree `reglo-worktrees/aula-lezioni`. **S
 Design, struttura, animazioni e fluidità di Aula piacciono. Il problema è il contenuto: le spiegazioni sembrano un collage di citazioni, ogni segnale ha troppa roba, «Presenta argomento» su Segnali di pericolo fa 217 slide, e solo 3 argomenti su 25 sono coperti.
 Vogliamo lezioni per un istruttore che fa lezione in aula: discorsive, essenziali, con un numero di slide sensato e animazioni dove aiutano a capire. Poi tutti i 25 argomenti.
 
+## Decisioni di Tiziano (18/12/2026), che valgono su tutto il piano
+1. **Si riscrive anche la lezione di studio degli allievi** (sala quiz, app), con lo stesso spirito: discorsiva e chiara, non un collage di citazioni. La **lezione in aula resta un contenuto a parte**, pensato per essere proiettato e detto.
+2. **Nessun tetto rigido di slide.** 12–16 è un riferimento: si può andare oltre se serve, ma ogni slide deve avere un senso. Mai un dump di informazioni.
+3. **Copertura del quiz al 90%**: il testo copre il 90% delle domande, il resto lo copre il quiz in classe. Il gate va adeguato (oggi chiede il 100%).
+4. **I contenuti vivono come file nel repo**, uguali per tutte le autoscuole.
+5. **Segnali ridisegnati (SVG) rimandati**: per ora si usano le figure che ci sono già (GIF del banco, scene animate esistenti e nuove).
+
+Dove il testo sotto propone altro, valgono queste decisioni.
+
 ---
 
 ## (a) Diagnosi: perché escono così
@@ -19,10 +28,10 @@ Vogliamo lezioni per un istruttore che fa lezione in aula: discorsive, essenzial
 
 ## (b) Il nuovo formato: «lezione in aula»
 
-**Contenuto separato dalla lezione di studio** (raccomandato). La lezione dell'allievo in sala quiz resta com'è, perché lì serve completezza. La lezione in aula è un testo nuovo, scritto per essere detto.
+**Contenuto separato dalla lezione di studio** (decisione 1): la lezione in aula è un testo nuovo, scritto per essere detto; anche la lezione di studio si riscrive (sotto), ma resta un testo da leggere.
 
 - **Unità** = una lezione per argomento, da 45–50 minuti: 35 di spiegazione e 10–15 di «Quiz in classe» (esiste già). Gli argomenti troppo grandi (13, 14, 25, forse 1 e 20) si dividono in due lezioni.
-- **Tetto: 20 slide per lezione, obiettivo 12–16**, copertina e slide del quiz escluse. Il conto: in aula una slide regge 2–3 minuti di spiegazione, quindi 35 minuti fanno 12–16 slide. Oltre 20 il docente corre o salta. Presentando un solo tema, 3–6 slide.
+- **Numero di slide: riferimento 12–16, nessun tetto rigido** (decisione 2). Il conto: in aula una slide regge 2–3 minuti di spiegazione, quindi 35 minuti fanno 12–16 slide. Si va oltre solo se ogni slide in più ha un senso. Il gate non boccia per il numero di slide: segnala le lezioni sopra 20, che rileggo una per una. Presentando un solo tema, 3–6 slide.
 - **Struttura fissa:**
   1. copertina con una frase che dice a cosa serve;
   2. «come li riconosci»: il concetto generale;
@@ -39,6 +48,14 @@ Vogliamo lezioni per un istruttore che fa lezione in aula: discorsive, essenzial
 - **Tono**: si parla all'allievo, con frasi brevi e verbi d'azione («Rallenta», «Guarda a destra»). Prima il perché, poi la regola.
 - **Fonti**: restano, ma per slide e in fondo alla lezione («Fonti»), non sotto ogni frase.
 - **Le trappole minori dei quiz** non vanno in slide: le copre il «Quiz in classe» con la correzione.
+
+### La lezione di studio riscritta (decisione 1)
+- **Stessi temi, stesso legame tema → codici**, quindi «Fai i quiz di questo tema» resta com'è. Cambia solo il testo.
+- **Forma**: per ogni tema 2–4 paragrafi discorsivi che spiegano. Prima cosa vedi e cosa fai, poi il perché, poi un esempio. Sotto, i segnali con il loro nome e un «Ricorda» di 2–4 punti.
+- **Lunghezza**: circa 1.500–2.500 caratteri per tema (oggi circa 10.000).
+- **Fonti**: in fondo al tema, nella riga «Fonti» che apre la fonte come oggi. Non più sotto ogni frase.
+- **Le trappole dei quiz** stanno nel testo solo quando sono un concetto vero (es. distanza ≠ estesa). Le altre le copre il quiz del tema (soglia 90%).
+- **Blocchi**: gli stessi di oggi (`heading`, `text`, `bullets`, `sign`, `image`, `rule`), così la sala quiz e l'app li mostrano senza modifiche. `rule` si usa molto meno: le citazioni stanno nelle fonti del tema.
 
 ## (c) Esempio: Segnali di pericolo (argomento 2), 13 slide
 
@@ -70,71 +87,95 @@ Sono 11 slide di contenuto. Prima erano 217. Le frasi sono da riscrivere e verif
   5. conducente e veicolo: 18 luci, 19 cinture e casco, 20 patente e sanzioni, 21 incidenti, 22 alcol, droghe e primo soccorso, 23 assicurazione, 24 ambiente, 25 veicolo e guida.
 
   I numeri seguono il listato ministeriale. I nomi esatti si prendono da `QuizChapter` nella fase 0.
-- **Tempi** (dettaglio in (e)):
-  - pilota (argomento 2): 1–2 giorni compreso il tuo giro di correzioni;
-  - argomenti 11 e 14: 2 giorni;
-  - gli altri 22 argomenti: circa mezza giornata di pipeline ciascuno, in lotti da 4–5, cioè circa 11–12 giorni lavorativi;
-  - le animazioni nuove si aggiungono a parte: 2–4 ore l'una, stima 2–3 per argomento dove servono;
-  - in tutto **circa 4–5 settimane di calendario**, con i tuoi controlli a ogni lotto.
+- **Tempi**: aggiornati con la lezione di studio, vedi «Tempi aggiornati» sotto le Fasi (circa 6–7 settimane di calendario).
 
 ## (e) Come ci arriviamo
 
 ### La pipeline, passo per passo
 
-1. **Argomento → famiglie di casi.** Per ogni argomento si raggruppano i codici ministeriali in 5–10 famiglie, che diventano le slide del blocco 3. Lo script c'è già (`scripts/quiz-theory/topics.ts`). Le domande si leggono dal banco senza le 145 ritirate.
-2. **Fonti.** Si scaricano da Normattiva gli articoli che servono, con lo script di REG-978 (`fetch-sources.ts`): un articolo ogni 6 s, testo salvato con data e hash. Oggi ne abbiamo 47, quasi tutti sui segnali, sulla velocità e sulla precedenza: per gli altri argomenti ne servono circa 150–250 (CdS artt. 1–3, 115–126, 140–193, il Regolamento sulle figure…). Sono circa 25 minuti di download in tutto, a lotti.
-3. **Chi scrive.** Scrivo io (Claude Code, in abbonamento), argomento per argomento, solo dalle fonti salvate e dalle domande. Mai dalle spiegazioni `QuizHint` di terzi né da manuali. Ogni slide ha il testo a schermo, la voce, la figura o la scena e le fonti della slide.
-4. **Come si verifica.** Un gate «aula», gratis, con Claude Code headless (`claude -p`, abbonamento, ambiente senza chiavi), adattato da quello di REG-978:
-   - **controlli deterministici**: tetto di slide, parole per slide e per voce; ogni affermazione normativa con fonte e citazione ritrovata nel testo salvato; nessuna somiglianza con le `QuizHint`;
-   - **verificatore indipendente** (contesto nuovo, senza fonti né soluzioni), che legge schermo e voce e:
-     - dice per ogni affermazione se la citazione la sostiene; un «no» boccia;
-     - risponde alle domande dell'argomento: soglia proposta **90%**, non 100%. Le domande mancate finiscono in un elenco «da coprire col quiz in classe», non nel testo;
+1. **Argomento → temi e famiglie di casi.** Per ogni argomento si raggruppano i codici ministeriali in temi, che servono alla lezione di studio e al quiz del tema. Le famiglie di casi, 5–10, diventano le slide del blocco 3. Lo script c'è già (`scripts/quiz-theory/topics.ts`). Le domande si leggono dal banco senza le 145 ritirate.
+2. **Fonti.** Si scaricano da Normattiva gli articoli che servono, con lo script di REG-978 (`fetch-sources.ts`): un articolo ogni 6 s, testo salvato con data e hash. Oggi ne abbiamo 47, quasi tutti sui segnali, sulla velocità e sulla precedenza. Per gli altri argomenti ne servono circa 150–250 (CdS artt. 1–3, 115–126, 140–193, il Regolamento sulle figure…): circa 25 minuti di download in tutto, a lotti.
+3. **Chi scrive.** Scrivo io (Claude Code, in abbonamento), argomento per argomento, solo dalle fonti salvate e dalle domande. Mai dalle spiegazioni `QuizHint` di terzi né da manuali. Per ogni argomento nascono due testi:
+   - la **lezione di studio**: un file per tema, con gli stessi blocchi di oggi;
+   - la **lezione in aula**: un file per argomento; ogni slide ha il testo a schermo, la voce, la figura o la scena e le sue fonti.
+
+   Ogni affermazione normativa, in tutti e due i testi, ha la sua **fonte con citazione** in un elenco a parte (`claims`), che si salva in `sourceRefs`. La citazione serve alla verifica, ma non va più sotto ogni frase.
+4. **Come si verifica** (decisione 3). Si adegua il gate di REG-978 (`scripts/quiz-theory/gate.ts`), gratis, con Claude Code headless (`claude -p`, abbonamento, ambiente senza chiavi). Per entrambi i testi:
+   - **controlli deterministici**:
+     - ogni `claim` ha la sua citazione, ritrovata nel testo di legge salvato;
+     - blocchi validi;
+     - nessuna somiglianza con le `QuizHint`;
+     - lunghezze dentro le soglie (tema di studio fino a circa 2.500 caratteri, slide fino a circa 20 parole a schermo e 120 a voce): oltre si avvisa, non si boccia;
+     - lezioni in aula sopra 20 slide segnalate;
+   - **verificatore indipendente** (contesto nuovo, senza fonti né soluzioni):
+     - per ogni affermazione dice se la citazione la sostiene; un «no» boccia;
+     - risponde alle domande leggendo solo il testo. La soglia passa **dal 100% al 90%** (per tema nella lezione di studio, per argomento nella lezione in aula). Le domande mancate vanno nel rapporto come «coperte dal quiz», non nel testo;
+     - controlla che la voce non dica più di quanto sostengono le fonti della slide;
    - **la tua lettura**: il pilota e il primo lotto li leggi tu prima che vadano avanti. Dopo, il gate più un mio controllo a campione.
 5. **Slide e animazioni.**
-   - Il contenuto è già diviso in slide: sarà il builder, quando lo riapriremo, a mostrarle una per una, senza dividerle da sé.
-   - Le animazioni sono scene SVG/JS come quelle di oggi (`lib/aula/scenes.ts`), legate alla figura o alla slide. Per ognuna: anteprima in `/tmp/hiro-anteprime/`, tuo via, poi registrazione dei fotogrammi col bundle di produzione.
-   - Finché il builder non cambia, le lezioni nuove si vedono solo nelle anteprime HTML.
-6. **Dove vivono e come arrivano a staging e prod** (raccomandato): **file versionati nel repo** (`content/aula-lezioni/chNN.json`), validati con Zod da un test.
-   - Arrivano con il codice, col solito giro: branch, staging, prod.
-   - Niente migrazioni e niente copie da DB a DB: dev, staging e prod hanno lo stesso contenuto per costruzione.
-   - Il rapporto del gate si salva accanto al file (`content/aula-lezioni/reports/`).
-   - Se un giorno serve la personalizzazione per autoscuola, si aggiunge una tabella con migrazione additiva, come per le lezioni di studio.
+   - La lezione in aula è già divisa in slide: sarà il builder, quando lo riapriremo, a mostrarle una per una, senza dividerle da sé.
+   - Le figure sono quelle che ci sono (GIF del banco), più le scene animate SVG come quelle di oggi (`lib/aula/scenes.ts`), legate alla figura o alla slide.
+   - Per ogni animazione nuova: anteprima in `/tmp/hiro-anteprime/`, tuo via, poi registrazione dei fotogrammi col bundle di produzione.
+   - Finché il builder non cambia, le lezioni in aula si vedono solo nelle anteprime HTML.
+6. **Dove vivono e come arrivano a staging e prod** (decisione 4): **file versionati nel repo**, uguali per tutte le autoscuole, validati con Zod da un test.
+   - **Lezione in aula**: `content/aula-lezioni/chNN.json`. Arriva con il codice, col solito giro (branch, staging, prod). Niente migrazioni e niente copie fra database. Il rapporto del gate sta in `content/aula-lezioni/reports/`.
+   - **Lezione di studio**: il file sta già nel repo (`content/quiz-theory/drafts/<tema>.json`, temi in `topics/chNN.json`), ma la sala quiz e l'app leggono la **versione pubblicata nel DB** (`QuizTheoryVersion`). Il gate la pubblica su dev; su staging e prod si carica con uno **script di pubblicazione dai file**. Lo script prende il file e il suo rapporto già passato (stesso hash), crea la versione nuova ed è idempotente. Si lancia dopo il deploy, come il passaggio di REG-978, con backup prima.
 
 ### Complicazioni tecniche vere, e come si risolvono
 
 | Complicazione | Cosa vuol dire | Soluzione |
 |---|---|---|
-| **Limiti dell'abbonamento Claude Code** | Scrittura e verifica consumano la quota dell'abbonamento, che ha un tetto ogni 5 ore e uno settimanale. Il verificatore usa Opus con le figure ed è la parte che pesa. Se finisce la quota il lavoro si ferma fino al reset: non si passa mai alle API a pagamento. | Lotti da 4–5 argomenti, un verificatore alla volta. Il gate deterministico gira prima e gratis, così il verificatore parte solo su bozze già pulite. Per i giudizi instabili la domanda si fa due volte, come oggi. Se un lotto sfora, si riprende al reset: nei tempi sopra c'è margine. |
-| **Tempi reali** | Le fonti costano poco (6 s ad articolo). Una bozza da 15 slide richiede 1–2 ore con le riletture. Il gate costa 20–40 minuti ad argomento, di più se boccia e si rifà. Le animazioni sono la parte lenta. | Mezza giornata ad argomento, più le animazioni. Le tue revisioni vanno a lotti, non argomento per argomento, per non bloccare la pipeline. |
-| **Dipendenze dai dati esistenti** | Servono il banco domande (`QuizQuestion` senza le ritirate), il legame codice → argomento (`QuizArgument`, importato su dev, staging e prod) e le figure. Le GIF stanno in locale in `data/quiz-raw/avalla` (non versionate) e su R2. | Si lavora sul DB dev, che ha già tutto. Le lezioni puntano alle figure per chiave R2 (`quiz/images/NNN.gif`), uguale in tutti gli ambienti. Un test controlla che ogni figura e ogni codice citati esistano. Se il listato cambia ancora, lo stesso test dice quali lezioni ricontrollare. |
-| **Migrazioni** | Con i file nel repo, nessuna. | Se scegli il DB invece dei file, o la personalizzazione per autoscuola: una tabella nuova, solo CREATE, migrate su staging e poi prod, più una copia dei contenuti con backup prima. È una mezza giornata in più. |
-| **Rischi sui contenuti già pubblicati** | Le 27 lezioni di studio sono in prod: le leggono gli allievi in sala quiz, e le autoscuole possono averne copie proprie. Riscriverle farebbe comparire «l'originale è cambiato» a chi le ha personalizzate e toccherebbe gli allievi. | Non si toccano: la lezione in aula è un contenuto a parte. L'unico punto di contatto è il builder, cioè cosa proietta Aula, e quella scelta la facciamo dopo. Aula potrà presentare la lezione in aula dove c'è e quella di oggi dove manca. |
-| **Diritti sulle immagini** | Le 413 GIF del banco vengono da un progetto di terzi che le ha scaricate da un'app, senza licenza. Il parere legale è ancora aperto (REG-978). Proiettarle in aula, su schermo grande, è un uso ancora più visibile. | Nelle slide nuove: segnali ridisegnati da noi in SVG dalle figure del Regolamento (atto ufficiale, non protetto), oppure SVG Wikimedia solo CC0 o di pubblico dominio, con la fonte salvata. Le scene animate sono già nostre. Le GIF restano solo nelle domande del quiz in attesa del parere. Ridisegnare costa circa 1 ora per famiglia di segnali, una volta sola, e serve anche alla sala quiz. |
-| **Correttezza** | Una frase discorsiva sbagliata è peggio di una citazione. | Ogni affermazione normativa ha la sua fonte verificata. La voce non può dire più di quanto dicono le fonti della slide: lo controlla il verificatore. Il pilota lo leggi tu. |
+| **Limiti dell'abbonamento Claude Code** | Scrittura e verifica consumano la quota dell'abbonamento, che ha un tetto ogni 5 ore e uno settimanale. Il verificatore usa Opus con le figure ed è la parte che pesa. Con due testi per argomento le verifiche raddoppiano. Se finisce la quota il lavoro si ferma fino al reset: non si passa mai alle API a pagamento. | Lotti da 3–4 argomenti, un verificatore alla volta. Il gate deterministico gira prima e gratis, così il verificatore parte solo su bozze già pulite. Per i giudizi instabili la domanda si fa due volte, come oggi. Se un lotto sfora, si riprende al reset. |
+| **Tempi reali** | Le fonti costano poco (6 s ad articolo). Per argomento: lezione di studio 2–3 ore, lezione in aula 1–2 ore, gate dei due testi 40–80 minuti, di più se boccia. Le animazioni sono la parte lenta (2–4 ore l'una). | Circa una giornata ad argomento, più le animazioni: vedi i tempi aggiornati sotto le Fasi. Le tue revisioni vanno a lotti, per non bloccare la pipeline. |
+| **Dipendenze dai dati esistenti** | Servono il banco domande (`QuizQuestion` senza le ritirate), il legame codice → argomento (`QuizArgument`, già su dev, staging e prod) e le figure. Le GIF stanno in locale in `data/quiz-raw/avalla` (non versionate, servono al verificatore) e su R2. I 22 argomenti nuovi non hanno ancora i temi né le righe `QuizTheoryTopic`. | Si lavora sul DB dev, che ha già tutto. I temi nuovi nascono dai file `topics/chNN.json`, e lo script di pubblicazione crea le righe che mancano su staging e prod. Le figure si citano per chiave R2 (`quiz/images/NNN.gif`), uguale ovunque. Un test controlla che figure e codici citati esistano; se il listato cambia, dice quali lezioni ricontrollare. |
+| **Migrazioni** | Lezione in aula: nessuna. Lezione di studio: le tabelle ci sono già (REG-978): versioni nuove e temi nuovi sono righe, non schema. | Nessuna migrazione prevista. Se servisse un campo nuovo (es. le note dei `claims` fuori da `sourceRefs`), solo colonne additive, migrate su staging e poi prod. |
+| **Rischi sui contenuti già pubblicati** | Le 27 lezioni di studio sono in prod e le leggono gli allievi. (1) Se un'autoscuola le ha personalizzate, una versione base nuova le mostra «L'originale Reglo è cambiato» con il confronto. (2) Gli allievi a metà studio trovano il testo cambiato. (3) Le «Fonti» della sala quiz si leggono dai blocchi `rule` e, per la versione di Reglo, anche da `sourceRefs` (`collectSourceIds` in `quiz-theory-resolve.ts`); per le copie delle autoscuole solo dai `rule`. | (1) Prima del rilascio conto in prod quante copie personalizzate esistono (query di sola lettura); l'avviso è il comportamento voluto, e la loro copia resta finché non scelgono. (2) È un cambio di testo, non di quiz: progressi e storico non si toccano. (3) Per la versione di Reglo basta salvare i `claims` in `sourceRefs`: si legge già. Per le copie delle autoscuole le fonti si prendono dalla versione base da cui partono: piccola modifica a `collectSourceIds`, con un test. La vecchia versione resta nel DB (le versioni sono immutabili): tornare indietro è ripubblicarla. |
+| **Diritti sulle immagini** | Le 413 GIF del banco vengono da un progetto di terzi senza licenza; il parere legale è ancora aperto (REG-978). Decisione 5: per ora si usano. | Rimandato per decisione di Tiziano. Le lezioni citano le figure per chiave, quindi sostituirle dopo con SVG nostri vuol dire cambiare i file delle figure, non i testi. Le scene animate sono già nostre. |
+| **Correttezza** | Una frase discorsiva sbagliata è peggio di una citazione. | Ogni affermazione normativa ha la sua fonte verificata (`claims`). La voce non può dire più di quanto dicono le fonti della slide: lo controlla il verificatore. Il pilota lo leggi tu. |
 
 ---
 
 ## Fasi
 
-0. **Decisioni e anteprima**: le tue risposte alle domande sotto; un'anteprima HTML statica di 3 slide dell'esempio (schermo + voce) nello stile di Aula, in `/tmp/hiro-anteprime/aula-lezioni/`.
-1. **Pilota argomento 2**: formato (schema Zod), gate «aula», lezione completa, rapporto, anteprima di tutte le slide; poi la tua lettura.
-2. **Argomenti 11 e 14** rifatti nel formato nuovo, riusando le scene già fatte.
-3. **Builder** (piano a parte, quando decidi tu): Aula proietta le lezioni in aula 1:1 e il docente vede la voce sul suo schermo.
-4. **Argomento 1 e segnaletica (3–10)**: fonti, lezioni, gate, animazioni scelte.
-5. **Circolazione (12, 13, 15, 16, 17)**.
-6. **Conducente e veicolo (18–25)**.
-7. **Chiusura**: doc (`docs/features/reglo-aula.md`, INDEX, impact-map), rilascio.
+0. **Anteprima** (in corso): 3 slide della lezione in aula di Segnali di pericolo (schermo + voce, stile di Aula) e un estratto della lezione di studio riscritta, in `/tmp/hiro-anteprime/aula-lezioni/`. Poi stop e via di Tiziano.
+1. **Pilota argomento 2**: formato (schema Zod, `claims`), gate adeguato (90%, due testi), lezione di studio dei 13 temi e lezione in aula complete, rapporti, anteprime; poi la tua lettura.
+2. **Argomenti 11 e 14** rifatti, tutti e due i testi, riusando le scene già fatte.
+3. **Rilascio della lezione di studio** dei 3 argomenti: «Fonti» lette dal tema in sala quiz e nell'app, script di pubblicazione dai file, staging, QA, prod.
+4. **Builder** (piano a parte, quando decidi tu): Aula proietta le lezioni in aula 1:1 e il docente vede la voce sul suo schermo.
+5. **Argomento 1 e segnaletica (3–10)**: fonti, temi, due testi, gate, animazioni scelte.
+6. **Circolazione (12, 13, 15, 16, 17)**.
+7. **Conducente e veicolo (18–25)**.
+8. **Chiusura**: doc (`docs/features/reglo-aula.md`, `quiz-theory.md`, INDEX, impact-map).
 
-## Domande per Tiziano
-1. Lezione in aula **separata** dalla lezione di studio, senza toccare quella degli allievi? (Raccomandato.)
-2. Tetto di **20 slide** per lezione, obiettivo 12–16, con le lezioni grandi divise in due?
-3. Gate con soglia **90%** sulle domande, con le mancate coperte dal quiz in classe, invece del 100%?
-4. Contenuti in **file nel repo**, senza personalizzazione per autoscuola nella v1? (Raccomandato; la personalizzazione si aggiunge dopo.)
-5. Segnali **ridisegnati in SVG** nelle slide nuove, al posto delle GIF del banco?
+Le fasi 5–7 si rilasciano a lotti, come la fase 3.
+
+**Tempi aggiornati** (con la lezione di studio da riscrivere):
+- pilota: 2–3 giorni;
+- argomenti 11 e 14: 2–3 giorni;
+- gli altri 22 argomenti: circa un giorno ciascuno, cioè circa 22 giorni lavorativi;
+- in più le animazioni;
+- in tutto **circa 6–7 settimane di calendario**.
+
+## Decisioni di Tiziano
+Le 5 domande hanno avuto risposta il 18/12/2026: vedi «Decisioni di Tiziano» in cima.
 
 ## Stato
-- **Fatto**: ricognizione (contenuti `content/quiz-theory/`, gate `scripts/quiz-theory/gate.ts`, builder `lib/aula/theory-slides.ts` e `live-presentation.ts`, piani 004 e 006, doc Aula); questo piano.
-- **In corso**: niente, in attesa delle decisioni di Tiziano.
-- **Prossimo passo**: con le risposte alle 5 domande, fase 0: anteprima HTML di 3 slide di Segnali di pericolo in `/tmp/hiro-anteprime/aula-lezioni/`.
-- **Decisioni**: builder non toccato (Tiziano, 18/12); niente API a pagamento, solo Claude Code in abbonamento.
-- **File toccati**: `plans/quiz/008-aula-lezioni-in-aula.md`.
+- **Fatto**:
+  - ricognizione e piano con le sezioni (a)–(e);
+  - decisioni di Tiziano del 18/12 integrate;
+  - **fase 0** (18/12): anteprime in `/tmp/hiro-anteprime/aula-lezioni/`:
+    - `lezione-in-aula.html`: slide 2, 3 e 9 di Segnali di pericolo, stile di Aula copiato 1:1. La 3 e la 9 sono animate (rAF, solo transform e opacità; «Riguarda»). Sotto ogni slide la voce del docente e le fonti;
+    - `lezione-di-studio.html`: tema «Passaggi a livello» riscritto (circa 2.300 caratteri contro circa 10.000), stile della pagina del tema in sala quiz;
+    - catture in `shot/`: 1440 e 390, nessuno scroll orizzontale; fotogrammi delle due animazioni ogni ~110 ms, senza scatti né salti.
+- **In corso**: niente, in attesa del via di Tiziano sulle anteprime.
+- **Prossimo passo**: con il via, fase 1: schema Zod della lezione in aula e dei `claims`, adeguamento di `scripts/quiz-theory/gate.ts` (soglia 90%, due testi, voce sostenuta dalle fonti), poi il pilota completo sull'argomento 2.
+- **Decisioni**:
+  - lezione di studio riscritta, lezione in aula separata;
+  - nessun tetto rigido di slide;
+  - gate al 90%;
+  - file nel repo uguali per tutti;
+  - SVG rimandati, si usano le GIF;
+  - builder non toccato;
+  - niente API a pagamento, solo `claude -p` in abbonamento;
+  - nelle anteprime le scene nuove usano lo stesso linguaggio delle scene di oggi (tavola grigia, auto rossa con alone, passi numerati).
+- **File toccati**: `plans/quiz/008-aula-lezioni-in-aula.md` (le anteprime stanno fuori dal repo).
