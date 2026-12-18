@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Token e stili copiati da components/sala-quiz/sala.module.css e components/aula-v2/aula.module.css */
+:root{--ink:#222;--ink2:#6a6a6a;--ink3:#929292;--fill:#f2f2f2;--fill-pressed:#e8e8e8;--line:#ebebeb;--line-strong:#ddd;--lime:#c8f169;--sh-thumb:0 1px 2px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.06);--ease:cubic-bezier(.2,0,0,1);--car-red:#d8382b}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f7;color:var(--ink);font-family:"Figtree",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.page{max-width:1240px;margin:0 auto;padding:40px 16px 80px}
+.page>header{margin-bottom:28px}
+.page>header p{margin:4px 0 0;color:var(--ink2);font-size:15px}
+.page>header h2{margin:0;font-weight:600;font-size:24px;letter-spacing:-.4px}
+.item{margin-top:44px}
+.label{font-size:14px;color:var(--ink2);margin:0 0 10px;font-weight:500}
+.frame{border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.035),0 6px 24px rgba(0,0,0,.11);background:#fff}
+/* ── Palco 16:9, identico a Aula ── */
+.stage{width:100%;aspect-ratio:16/9;container-type:size;position:relative;overflow:hidden;background:#fff;color:var(--ink)}
+.slide{position:absolute;inset:0;padding:7cqh 7cqw 9cqh;display:flex;flex-direction:column;animation:slideIn 300ms var(--ease) both}
+@keyframes slideIn{from{opacity:0}}
+.in{animation:rise 380ms cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(80ms + var(--k,0)*70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(2.4cqh)}}
+.inPop{animation:settle 380ms cubic-bezier(.16,1,.3,1) both;animation-delay:calc(80ms + var(--k,0)*70ms)}
+@keyframes settle{from{opacity:0;transform:scale(1.04)}}
+.slide h1{font-weight:600;font-size:4.4cqw;line-height:1.12;letter-spacing:-.06cqw;margin:0;max-width:80cqw}
+.slideTexts{margin-top:5cqh;display:flex;flex-direction:column;gap:3.6cqh;max-width:78cqw}
+.slideText{font-size:2.35cqw;line-height:1.38;margin:0}
+.slideImgs{flex:1;min-height:0;margin-top:4cqh;display:flex;gap:4cqw;align-items:stretch;justify-content:center}
+.slideImg{flex:1 1 0;max-width:36cqw;min-width:0;display:flex;flex-direction:column;align-items:center;margin:0}
+.slideImg>div{flex:1;min-height:0;width:100%;border-radius:2cqw;background:#f7f7f7;display:grid;place-items:center}
+.slideImg img{max-width:78%;max-height:78%;object-fit:contain;mix-blend-mode:multiply}
+.slideImg figcaption{margin-top:2cqh;font-size:1.8cqw;text-align:center}
+
+.slidePoints{list-style:none;margin:5cqh 0 0;padding:0;display:flex;flex-direction:column;gap:2.6cqh;max-width:78cqw}
+.slidePoints li{font-size:2.6cqw;line-height:1.3;display:flex;gap:1.6cqw;align-items:baseline}
+.slidePoints li::before{content:"";flex:0 0 1cqw;height:1cqw;border-radius:50%;background:var(--ink);transform:translateY(-.3cqw)}
+.cover{justify-content:center}
+.cover h1{font-size:6cqw}
+.cover .slideText{font-size:2.8cqw;color:var(--ink2)}
+.quizSlide{justify-content:center;align-items:center;text-align:center}
+.quizSlide h1{font-size:6cqw}
+.src{margin:12px 4px 0;font-size:14px;line-height:20px;color:var(--ink2)}
+.num{font-size:14px;color:var(--ink2);margin:0 0 10px;font-weight:500}
+.allSources{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;line-height:24px;color:var(--ink2)}
+.allSources h3{margin:0 0 6px;color:var(--ink);font-size:17px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="page">
+  <header><h2>{{TITLE}}</h2><p>{{META}}</p></header>
+{{SLIDES}}
+  <div class="allSources"><h3>Fonti</h3>{{SOURCES}}</div>
+</div>
+</body>
+</html>

@@ -206,6 +206,7 @@ async function runTopic(slug: string, ctx: { proposals: ChapterProposal[]; sourc
   for (const m of report.questions?.misses ?? []) console.log(`    ${m.id} [${m.code}] atteso ${m.expected}, dato ${m.got}: ${m.reason}${m.evidence ? ` — «${m.evidence}»` : ''}`);
   for (const s of report.support?.notSupported ?? []) console.log(`    ${s.claim ? `affermazione ${s.claim}` : `regola ${s.index}`} non sostenuta: ${s.note}`);
   for (const w of report.warnings) console.log(`    avviso: ${w}`);
+  for (const x of report.hintOverlap.examples.slice(0, 5)) console.log(`    in comune con le QuizHint: «${x}»`);
   if (verifier) console.log(`  verificatore: ${usage.calls} chiamate, ${usage.inputTokens} token in, ${usage.outputTokens} out${usage.listCostUsd !== undefined ? ` (stima a listino ${usage.listCostUsd} $, coperta dall'abbonamento)` : ''}`);
 
   if (!writeDb) return report.passed;
