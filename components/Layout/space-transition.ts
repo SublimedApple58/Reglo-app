@@ -122,6 +122,21 @@ export function enterSpace(from: Element | null, go: () => void, fill?: VeilFill
   grow.onfinish = go;
 }
 
+/**
+ * Porta a fine, sotto il velo, le animazioni d'ingresso della pagina appena
+ * montata (es. la cascata della home di Aula): mentre il velo sfuma la pagina
+ * è ferma al suo posto e coincide con lo skeleton, niente testi sdoppiati. Le
+ * animazioni infinite (lo skeleton che respira) restano.
+ */
+function settlePage() {
+  for (const anim of document.getAnimations()) {
+    const target = (anim.effect as KeyframeEffect | null)?.target as Element | null;
+    if (!target || target.closest(`#${VEIL_ID}`)) continue;
+    const end = anim.effect?.getComputedTiming().endTime;
+    if (typeof end === "number" && Number.isFinite(end)) anim.finish();
+  }
+}
+
 /** Lo spazio è montato: il velo (se c'è, entrando) sfuma e lo scopre. */
 export function revealSpace() {
   const v = current();
@@ -129,6 +144,7 @@ export function revealSpace() {
   v.root.dataset.phase = "reveal";
   void growing.then(() =>
     twoFrames(() => {
+      settlePage();
       const a = v.root.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_MS, easing: EASE, fill: "forwards" });
       a.onfinish = removeVeil;
     }),
