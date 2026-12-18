@@ -163,7 +163,9 @@ export function checkStudyShape(d: Pick<TheoryDraft, 'blocks' | 'claims'>): stri
 /** Avvisi (non bocciano): lunghezza della lezione di studio v2. */
 export function studyWarnings(d: Pick<TheoryDraft, 'title' | 'blocks' | 'format'>): string[] {
   if (d.format !== 'studio-v2') return [];
-  const chars = renderLessonText({ title: '', blocks: d.blocks }).length;
+  // Le spiegazioni dei segnali stanno nel foglio, non nella pagina: fuori dal conto.
+  const page = d.blocks.map((b) => (b.type === 'sign' ? { ...b, explanation: undefined } : b));
+  const chars = renderLessonText({ title: '', blocks: page }).length;
   return chars > STUDY_MAX_CHARS ? [`lezione lunga ${chars} caratteri (riferimento ${STUDY_MAX_CHARS})`] : [];
 }
 
