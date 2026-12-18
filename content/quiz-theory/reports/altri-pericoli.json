@@ -1,107 +1,122 @@
 {
-  "gate": "gate-v1",
+  "gate": "gate-v2",
+  "topicSlug": "altri-pericoli",
+  "checkedAt": "2026-12-18T16:22:49.284Z",
+  "blocksHash": "0559a730ec88723203bc9ce38e51c61c67e2a8d899b3702bef09775f9f435145",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
+  "questions": {
+    "ok": 59,
+    "total": 59,
+    "threshold": 0.9,
+    "misses": []
+  },
   "quotes": {
     "found": 9,
+    "total": 9,
     "items": [
       {
-        "ref": "Reg. art. 84 c. 1",
-        "found": true,
-        "index": 0,
-        "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto.",
+        "index": 1000,
         "source": "reg-art-84",
-        "textHash": "040248d011f5971f19a9d1d7f1d408e713c4de579104f80dc3d0517644c2b7c0"
+        "ref": "art. 84 c. 1",
+        "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto.",
+        "textHash": "040248d011f5971f19a9d1d7f1d408e713c4de579104f80dc3d0517644c2b7c0",
+        "found": true,
+        "claim": "ap-triangolo"
       },
       {
-        "ref": "Reg. art. 100 c. 1",
-        "found": true,
-        "index": 4,
-        "quote": "Il segnale AEROMOBILI (fig. II.32) deve essere usato per presegnalare la possibilità di improvvisi e forti rumori od abbagliamenti, su strade in prossimità di aerodromi od aviosuperfici, dovuti ad aeromobili a bassa quota.",
+        "index": 1001,
         "source": "reg-art-100",
-        "textHash": "64649b1d4f3d470fd6cb466c39970ad9b062f6ba4a1cea3f5495cc651e5eef8b"
+        "ref": "art. 100 c. 1",
+        "quote": "Il segnale AEROMOBILI (fig. II.32) deve essere usato per presegnalare la possibilità di improvvisi e forti rumori od abbagliamenti, su strade in prossimità di aerodromi od aviosuperfici, dovuti ad aeromobili a bassa quota.",
+        "textHash": "64649b1d4f3d470fd6cb466c39970ad9b062f6ba4a1cea3f5495cc651e5eef8b",
+        "found": true,
+        "claim": "ap-aeromobili"
       },
       {
-        "ref": "Reg. art. 101 c. 1",
-        "found": true,
-        "index": 9,
-        "quote": "Il segnale FORTE VENTO LATERALE (fig. II.33) deve essere usato per presegnalare un tratto di strada dove possono verificarsi forti raffiche di vento laterale, come viadotti esposti, uscite da gallerie, fine di tratti in trincea o analoghe situazioni.",
+        "index": 1002,
         "source": "reg-art-101",
-        "textHash": "aea63a616dbfde1fef8cc57678af8268ac5d0ca0ef631f092fb8e326223543fb"
+        "ref": "art. 101 c. 1",
+        "quote": "Il segnale FORTE VENTO LATERALE (fig. II.33) deve essere usato per presegnalare un tratto di strada dove possono verificarsi forti raffiche di vento laterale, come viadotti esposti, uscite da gallerie, fine di tratti in trincea o analoghe situazioni.",
+        "textHash": "aea63a616dbfde1fef8cc57678af8268ac5d0ca0ef631f092fb8e326223543fb",
+        "found": true,
+        "claim": "ap-vento"
       },
       {
-        "ref": "Reg. art. 102 c. 1",
-        "found": true,
-        "index": 17,
+        "index": 1003,
+        "source": "reg-art-102",
+        "ref": "art. 102 c. 1",
         "quote": "Il segnale PERICOLO DI INCENDIO (fig. II.34) deve essere impiegato per richiamare l'attenzione degli utenti della strada sul pericolo di infiammabilità delle zone boschive attraversate o contigue alla strada, ovvero in vicinanza di luoghi ad alto rischio di incendio.",
-        "source": "reg-art-102",
-        "textHash": "ed0e4cf1dff75614749b07488984ccf09c4e06b03266f27f86812e03f533db3a"
+        "textHash": "ed0e4cf1dff75614749b07488984ccf09c4e06b03266f27f86812e03f533db3a",
+        "found": true,
+        "claim": "ap-incendio"
       },
       {
-        "ref": "Reg. art. 102 c. 2",
-        "found": true,
-        "index": 18,
+        "index": 1004,
+        "source": "reg-art-102",
+        "ref": "art. 102 c. 2",
         "quote": "Il segnale deve essere corredato da pannello integrativo modello II.2 con l'indicazione della estesa della zona a rischio.",
-        "source": "reg-art-102",
-        "textHash": "ed0e4cf1dff75614749b07488984ccf09c4e06b03266f27f86812e03f533db3a"
+        "textHash": "ed0e4cf1dff75614749b07488984ccf09c4e06b03266f27f86812e03f533db3a",
+        "found": true,
+        "claim": "ap-incendio-estesa"
       },
       {
-        "ref": "Reg. art. 103 c. 1",
-        "found": true,
-        "index": 23,
+        "index": 1005,
+        "source": "reg-art-103",
+        "ref": "art. 103 c. 1",
         "quote": "Il segnale ALTRI PERICOLI (fig. II.35) deve essere usato per presegnalare un pericolo diverso da quelli previsti dagli articoli precedenti.",
-        "source": "reg-art-103",
-        "textHash": "e67834e113c0a0bf3aea997c8fcd5ffb2080f2cc8fc133fe9054608e9cc2ab80"
+        "textHash": "e67834e113c0a0bf3aea997c8fcd5ffb2080f2cc8fc133fe9054608e9cc2ab80",
+        "found": true,
+        "claim": "ap-altri"
       },
       {
-        "ref": "Reg. art. 103 c. 2",
-        "found": true,
-        "index": 24,
+        "index": 1006,
+        "source": "reg-art-103",
+        "ref": "art. 103 c. 2",
         "quote": "Il segnale deve essere sempre corredato da pannello integrativo modello II.6. In situazioni di emergenza ed in attesa del segnale specifico o del pannello integrativo può essere utilizzato temporaneamente senza pannello.",
-        "source": "reg-art-103",
-        "textHash": "e67834e113c0a0bf3aea997c8fcd5ffb2080f2cc8fc133fe9054608e9cc2ab80"
+        "textHash": "e67834e113c0a0bf3aea997c8fcd5ffb2080f2cc8fc133fe9054608e9cc2ab80",
+        "found": true,
+        "claim": "ap-altri-pannello"
       },
       {
-        "ref": "all. II punto 2.1.3",
-        "found": true,
         "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.3",
         "quote": "tenuta di strada in diverse condizioni sia atmosferiche sia della strada",
-        "source": "dlgs-59-2011-all-2",
-        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910"
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
       },
       {
-        "ref": "all. II punto 2.1.3",
-        "found": true,
         "index": null,
-        "quote": "fattori di rischio legati alle diverse condizioni della strada",
         "source": "dlgs-59-2011-all-2",
-        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910"
+        "ref": "all. II punto 2.1.3",
+        "quote": "fattori di rischio legati alle diverse condizioni della strada",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
       }
-    ],
-    "total": 9
+    ]
   },
   "support": {
     "ok": 7,
     "total": 7,
     "notSupported": []
   },
-  "failures": [],
-  "checkedAt": "2026-12-17T00:02:33.361Z",
-  "questions": {
-    "ok": 59,
-    "total": 59,
-    "misses": []
-  },
   "structure": [],
-  "topicSlug": "altri-pericoli",
-  "blocksHash": "ec432d3cb18abe0bac3483a4f29471bcf32cafc64ddec1cb14342e1f0ddfdf0c",
-  "verifiedBy": "openai:gpt-5.5-2026-04-23/verifier-v3",
+  "warnings": [
+    "lezione lunga 2551 caratteri (riferimento 2500)"
+  ],
   "hintOverlap": {
-    "examples": [],
-    "sharedEightWordSequences": 0
+    "sharedEightWordSequences": 0,
+    "examples": []
   },
+  "failures": [],
   "verifierUsage": {
-    "calls": 6,
-    "inputTokens": 13524,
-    "outputTokens": 5846
+    "calls": 3,
+    "inputTokens": 22499,
+    "outputTokens": 4713,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1754
   }
 }

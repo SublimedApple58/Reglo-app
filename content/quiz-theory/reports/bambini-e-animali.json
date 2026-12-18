@@ -1,91 +1,103 @@
 {
-  "gate": "gate-v1",
+  "gate": "gate-v2",
+  "topicSlug": "bambini-e-animali",
+  "checkedAt": "2026-12-18T16:14:43.022Z",
+  "blocksHash": "7ef84d3fa7a7b88383371405812a6494a26681997c8833401f26208471256244",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
+  "questions": {
+    "ok": 43,
+    "total": 43,
+    "threshold": 0.9,
+    "misses": []
+  },
   "quotes": {
     "found": 7,
+    "total": 7,
     "items": [
       {
-        "ref": "CdS art. 39 c. 1 lett. A",
-        "found": true,
-        "index": 1,
-        "quote": "segnali di pericolo: preavvisano l'esistenza di pericoli, ne indicano la natura e impongono ai conducenti di tenere un comportamento prudente",
+        "index": 1000,
         "source": "cds-art-39",
-        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140"
+        "ref": "art. 39 c. 1 lett. A",
+        "quote": "segnali di pericolo: preavvisano l'esistenza di pericoli, ne indicano la natura e impongono ai conducenti di tenere un comportamento prudente",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140",
+        "found": true,
+        "claim": "ba-pericolo"
       },
       {
-        "ref": "Reg. art. 94 c. 1",
-        "found": true,
-        "index": 4,
-        "quote": "Il segnale BAMBINI (fig. II.23) deve essere usato per presegnalare luoghi frequentati da fanciulli quali le scuole, i giardini pubblici, i campi di gioco ed altri ambienti di richiamo per costoro.",
+        "index": 1001,
         "source": "reg-art-94",
-        "textHash": "d5576d98c47b31b0f30a9e18d5e8ba5b020a45ad7e670a6728ffce34a92f54a2"
+        "ref": "art. 94 c. 1",
+        "quote": "Il segnale BAMBINI (fig. II.23) deve essere usato per presegnalare luoghi frequentati da fanciulli quali le scuole, i giardini pubblici, i campi di gioco ed altri ambienti di richiamo per costoro.",
+        "textHash": "d5576d98c47b31b0f30a9e18d5e8ba5b020a45ad7e670a6728ffce34a92f54a2",
+        "found": true,
+        "claim": "ba-bambini-luoghi"
       },
       {
-        "ref": "CdS art. 141 c. 3",
-        "found": true,
-        "index": 5,
+        "index": 1002,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 3",
         "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni e delle scuole o di altri luoghi frequentati da fanciulli indicati dagli appositi segnali",
-        "source": "cds-art-141",
-        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0"
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "ba-velocita-scuole"
       },
       {
-        "ref": "CdS art. 148 c. 13",
-        "found": true,
-        "index": 7,
-        "quote": "È vietato il sorpasso in prossimità o in corrispondenza dei passaggi a livello senza barriere, salvo che la circolazione stradale sia regolata da semafori, nonché il sorpasso di un veicolo che si sia arrestato o abbia rallentato in corrispondenza di un attraversamento pedonale per consentire ai pedoni di attraversare la carreggiata",
+        "index": 1003,
         "source": "cds-art-148",
-        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156"
+        "ref": "art. 148 c. 13",
+        "quote": "È vietato il sorpasso … nonché il sorpasso di un veicolo che si sia arrestato o abbia rallentato in corrispondenza di un attraversamento pedonale per consentire ai pedoni di attraversare la carreggiata",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "ba-no-sorpasso"
       },
       {
-        "ref": "Reg. art. 95 c. 1",
-        "found": true,
-        "index": 10,
-        "quote": "I segnali ANIMALI VAGANTI sono di due tipi: ANIMALI DOMESTICI (fig. II.24) e ANIMALI SELVATICI (fig. II.25); essi devono essere usati per presegnalare la vicinanza di un tratto di strada con probabile attraversamento di animali.",
+        "index": 1004,
         "source": "reg-art-95",
-        "textHash": "7f8986243da6fc05e22da3d10553d75f339e9441206d44dc935e75d8cda9bbd8"
+        "ref": "art. 95 c. 1",
+        "quote": "I segnali ANIMALI VAGANTI sono di due tipi: ANIMALI DOMESTICI (fig. II.24) e ANIMALI SELVATICI (fig. II.25); essi devono essere usati per presegnalare la vicinanza di un tratto di strada con probabile attraversamento di animali.",
+        "textHash": "7f8986243da6fc05e22da3d10553d75f339e9441206d44dc935e75d8cda9bbd8",
+        "found": true,
+        "claim": "ba-animali-due"
       },
       {
-        "ref": "CdS art. 141 c. 4",
-        "found": true,
-        "index": 15,
-        "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi quando riesce malagevole l'incrocio con altri veicoli, in prossimità degli attraversamenti pedonali e, in ogni caso, quando i pedoni che si trovino sul percorso tardino a scansarsi o diano segni di incertezza e quando, al suo avvicinarsi, gli animali che si trovino sulla strada diano segni di spavento.",
+        "index": 1005,
         "source": "cds-art-141",
-        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0"
+        "ref": "art. 141 c. 4",
+        "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi … quando, al suo avvicinarsi, gli animali che si trovino sulla strada diano segni di spavento.",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "ba-spavento"
       },
       {
-        "ref": "all. II punto 2.1.4",
-        "found": true,
         "index": null,
-        "quote": "categorie di utenti particolarmente esposte quali bambini, pedoni, ciclisti e persone con mobilità ridotta",
         "source": "dlgs-59-2011-all-2",
-        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910"
+        "ref": "all. II punto 2.1.4",
+        "quote": "categorie di utenti particolarmente esposte quali bambini, pedoni, ciclisti e persone con mobilità ridotta",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
       }
-    ],
-    "total": 7
+    ]
   },
   "support": {
     "ok": 6,
     "total": 6,
     "notSupported": []
   },
-  "failures": [],
-  "checkedAt": "2026-12-17T00:04:24.298Z",
-  "questions": {
-    "ok": 43,
-    "total": 43,
-    "misses": []
-  },
   "structure": [],
-  "topicSlug": "bambini-e-animali",
-  "blocksHash": "99bb14bccce6e13d820019a2eaa4c46e16b0780178c1d42476389970071fc1a6",
-  "verifiedBy": "openai:gpt-5.5-2026-04-23/verifier-v3",
+  "warnings": [],
   "hintOverlap": {
-    "examples": [],
-    "sharedEightWordSequences": 0
+    "sharedEightWordSequences": 0,
+    "examples": []
   },
+  "failures": [],
   "verifierUsage": {
-    "calls": 5,
-    "inputTokens": 7737,
-    "outputTokens": 3479
+    "calls": 3,
+    "inputTokens": 16986,
+    "outputTokens": 2890,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1122
   }
 }

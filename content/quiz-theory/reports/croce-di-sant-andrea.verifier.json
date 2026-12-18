@@ -1,235 +1,255 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-17T00:57:27.933Z",
+  "checkedAt": "2026-12-18T16:23:48.124Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 19218,
-    "outputTokens": 3197,
+    "inputTokens": 20300,
+    "outputTokens": 3828,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1301
+    "listCostUsd": 0.1471
   },
   "answers": [
     {
       "id": 91752,
       "answer": "V",
-      "evidence": "Segnale: Croce di S. Andrea | Quindi la croce semplice indica una ferrovia con un solo binario"
+      "evidence": "La croce semplice vuol dire un solo binario."
     },
     {
       "id": 91753,
       "answer": "V",
-      "evidence": "Nelle immediate vicinanze di un attraversamento ferroviario senza barriere si mette la croce di S. Andrea"
+      "evidence": "La croce la trovi dove non ci sono barriere, nelle immediate vicinanze dei binari della ferrovia"
     },
     {
       "id": 91754,
       "answer": "V",
-      "evidence": "La croce sta vicino ai binari"
+      "evidence": "nelle immediate vicinanze dei binari della ferrovia, non del tram"
     },
     {
       "id": 91755,
       "answer": "V",
-      "evidence": "la incontri dopo il triangolo del passaggio senza barriere e dopo i pannelli a barre rosse, non prima"
+      "evidence": "Senza barriere l'ordine è: triangolo con tre barre, poi due barre, poi una, poi la croce vicino ai binari."
     },
     {
       "id": 91756,
       "answer": "V",
-      "evidence": "Sono segnali di pericolo, anche se non hanno la forma di triangolo."
+      "evidence": "Anche se non è un triangolo, la croce è un segnale di pericolo"
     },
     {
       "id": 91757,
       "answer": "V",
-      "evidence": "Croce e doppia croce si installano con l'asse maggiore orizzontale; se manca lo spazio, anche con l'asse maggiore verticale."
+      "evidence": "Di solito è messa in orizzontale; se manca spazio, anche in verticale."
     },
     {
       "id": 91758,
       "answer": "F",
-      "evidence": "Quindi la croce semplice indica una ferrovia con un solo binario"
+      "evidence": "La croce semplice vuol dire un solo binario."
     },
     {
       "id": 91759,
       "answer": "F",
-      "evidence": "Non indica incroci stradali (né di quattro strade, né doppi)"
+      "evidence": "nelle immediate vicinanze dei binari della ferrovia, non del tram | La croce semplice vuol dire un solo binario."
     },
     {
       "id": 91760,
       "answer": "F",
-      "evidence": "Non indica incroci stradali (né di quattro strade, né doppi), linee tranviarie"
+      "evidence": "nelle immediate vicinanze dei binari della ferrovia, non del tram"
     },
     {
       "id": 91761,
       "answer": "F",
-      "evidence": "La croce di S. Andrea è solo per i passaggi a livello senza barriere: non si trova prima di un passaggio con barriere o semibarriere."
+      "evidence": "I passaggi con barriere o semibarriere hanno un altro segnale, il triangolo con il cancello."
     },
     {
       "id": 91762,
       "answer": "F",
-      "evidence": "la incontri dopo il triangolo del passaggio senza barriere e dopo i pannelli a barre rosse, non prima"
+      "evidence": "Senza barriere l'ordine è: triangolo con tre barre, poi due barre, poi una, poi la croce vicino ai binari."
     },
     {
       "id": 91763,
       "answer": "F",
-      "evidence": "Non ha luci verdi o rosse fisse"
+      "evidence": "sono due luci rosse che lampeggiano una dopo l'altra"
     },
     {
       "id": 91764,
       "answer": "F",
-      "evidence": "Non si trova di norma a 150 metri dai binari: a 150 metri c'è il segnale triangolare."
+      "evidence": "A 150 metri c'è il triangolo con le tre barre, non la croce."
     },
     {
       "id": 91765,
       "answer": "V",
-      "evidence": "In ogni caso la croce impone di arrestarsi entro la striscia di arresto se è in arrivo il treno."
+      "evidence": "ti dice di fermarti alla striscia di arresto se sta arrivando il treno"
     },
     {
       "id": 91766,
       "answer": "V",
-      "evidence": "Segnale: Doppia croce di S. Andrea | Nelle immediate vicinanze di un attraversamento ferroviario senza barriere si mette la croce di S. Andrea"
+      "evidence": "La croce la trovi dove non ci sono barriere, nelle immediate vicinanze dei binari della ferrovia"
     },
     {
       "id": 91767,
       "answer": "V",
-      "evidence": "la doppia croce una linea con più di un binario"
+      "evidence": "La doppia vuol dire due o più binari"
     },
     {
       "id": 91768,
       "answer": "V",
-      "evidence": "attenzione, prima di attraversare, perché può passare più di un treno"
+      "evidence": "può passare più di un treno, anche uno dietro l'altro, quindi guarda bene prima di attraversare"
     },
     {
       "id": 91769,
       "answer": "V",
-      "evidence": "la incontri dopo il triangolo del passaggio senza barriere e dopo i pannelli a barre rosse, non prima"
+      "evidence": "I pannelli a barre rosse (A) vengono prima della croce di Sant'Andrea (B)"
     },
     {
       "id": 91770,
       "answer": "V",
-      "evidence": "Sono segnali di pericolo, anche se non hanno la forma di triangolo."
+      "evidence": "la croce è un segnale di pericolo"
     },
     {
       "id": 91771,
       "answer": "V",
-      "evidence": "La doppia croce di S. Andrea (A) può essere abbinata al segnale STOP (B)"
+      "evidence": "La doppia croce (A) con il segnale STOP (B) | A volte con la croce c'è anche lo STOP"
     },
     {
       "id": 91772,
       "answer": "F",
-      "evidence": "Non si trova di norma a 150 metri dai binari: a 150 metri c'è il segnale triangolare."
+      "evidence": "A 150 metri c'è il triangolo con le tre barre, non la croce."
     },
     {
       "id": 91774,
       "answer": "F",
-      "evidence": "Non indica incroci stradali (né di quattro strade, né doppi)"
+      "evidence": "La doppia vuol dire due o più binari"
     },
     {
       "id": 91775,
       "answer": "F",
-      "evidence": "la doppia croce indica che la ferrovia ha due o più binari"
+      "evidence": "Doppia croce: due o più binari."
     },
     {
       "id": 91776,
       "answer": "F",
-      "evidence": "non si trova prima di un passaggio con barriere o semibarriere"
+      "evidence": "I passaggi con barriere o semibarriere hanno un altro segnale, il triangolo con il cancello."
     },
     {
       "id": 91777,
       "answer": "F",
-      "evidence": "linee tranviarie o due passaggi a livello di seguito"
+      "evidence": "La doppia vuol dire due o più binari"
     },
     {
       "id": 91778,
-      "answer": "F",
-      "evidence": "non ha mai il fondo giallo per lavori ai binari"
+      "answer": "?",
+      "evidence": "La lezione non parla di un fondo giallo della croce in caso di lavori"
     },
     {
       "id": 91779,
       "answer": "V",
-      "evidence": "I pannelli si trovano prima di qualsiasi passaggio a livello, con o senza barriere"
+      "evidence": "Ci sono prima di ogni passaggio a livello, con o senza barriere."
     },
     {
       "id": 91780,
       "answer": "V",
-      "evidence": "di norma i tre pannelli sono a circa 150, 100 e 50 metri dai binari"
+      "evidence": "Il segnale con il primo pannello sta di norma a 150 metri dai binari; gli altri due a due terzi e a un terzo di quella strada, quindi a circa 100 e 50 metri."
     },
     {
       "id": 91781,
       "answer": "V",
-      "evidence": "dicono che ci si sta avvicinando"
+      "evidence": "contano lo spazio che resta fino ai binari"
     },
     {
       "id": 91782,
       "answer": "V",
-      "evidence": "Il pannello distanziometrico della figura II.11/a va sotto i segnali delle figure II.8 e II.9 | Nel Regolamento la figura II.8 è il segnale Passaggio a livello con barriere"
+      "evidence": "Il pannello a tre barre (A) sta sotto il segnale (B)"
     },
     {
       "id": 91783,
       "answer": "V",
-      "evidence": "Al passaggio senza barriere i pannelli vengono prima della croce di S. Andrea."
+      "evidence": "I pannelli a barre rosse (A) vengono prima della croce di Sant'Andrea (B)"
     },
     {
       "id": 91784,
       "answer": "V",
-      "evidence": "Il primo che si incontra è quello a tre barre, sotto il segnale triangolare"
+      "evidence": "Sotto il primo segnale c'è un pannello con tre barre rosse."
     },
     {
       "id": 91785,
       "answer": "F",
-      "evidence": "I pannelli si trovano prima di qualsiasi passaggio a livello, con o senza barriere"
+      "evidence": "Ci sono prima di ogni passaggio a livello, con o senza barriere."
     },
     {
       "id": 91786,
       "answer": "F",
-      "evidence": "I pannelli distanziometrici non sono segnali di prescrizione"
+      "evidence": "non segnali di prescrizione"
     },
     {
       "id": 91787,
       "answer": "F",
-      "evidence": "non indicano lavori in corso"
+      "evidence": "Non c'entrano con i lavori"
     },
     {
       "id": 91788,
       "answer": "F",
-      "evidence": "Le barre contano la distanza, non i binari"
+      "evidence": "Le barre contano la distanza, non i binari."
     },
     {
       "id": 91789,
       "answer": "F",
-      "evidence": "due barre non vogliono dire due binari"
+      "evidence": "Due barre non vogliono dire due binari: le barre dicono quanto manca."
     },
     {
       "id": 91790,
       "answer": "F",
-      "evidence": "non sono cavalletti che vietano di attraversare i binari"
+      "evidence": "non sono i cavalletti che chiudono i binari quando le barriere sono guaste"
     }
   ],
   "support": [
     {
-      "index": 4,
+      "index": 1000,
       "supported": true,
       "note": ""
     },
     {
-      "index": 7,
+      "index": 1001,
       "supported": true,
       "note": ""
     },
     {
-      "index": 8,
+      "index": 1002,
       "supported": true,
       "note": ""
     },
     {
-      "index": 14,
+      "index": 1003,
       "supported": true,
       "note": ""
     },
     {
-      "index": 16,
+      "index": 1004,
       "supported": true,
       "note": ""
     },
     {
-      "index": 17,
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
       "supported": true,
       "note": ""
     }

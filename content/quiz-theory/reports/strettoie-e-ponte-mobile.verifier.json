@@ -1,230 +1,230 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-17T01:02:28.836Z",
+  "checkedAt": "2026-12-18T16:18:07.447Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 22199,
-    "outputTokens": 4409,
+    "inputTokens": 20147,
+    "outputTokens": 4260,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1665
+    "listCostUsd": 0.1552
   },
   "answers": [
     {
       "id": 91891,
       "answer": "V",
-      "evidence": "Le strettoie annunciano che più avanti la carreggiata si restringe"
+      "evidence": "Segnale: Strettoia simmetrica | Più avanti la carreggiata si restringe."
     },
     {
       "id": 91892,
       "answer": "V",
-      "evidence": "Nella strettoia può essere difficile incrociare i veicoli che arrivano dal senso opposto"
+      "evidence": "Incrociare chi arriva di fronte può diventare difficile"
     },
     {
       "id": 91893,
       "answer": "V",
-      "evidence": "Simmetrica vuol dire che la strada si stringe su tutti e due i lati, destro e sinistro."
+      "evidence": "Simmetrica: su tutti e due i lati."
     },
     {
       "id": 91894,
       "answer": "V",
-      "evidence": "Strettoie e ponte mobile sono di questo tipo: segnali di pericolo, non di prescrizione"
+      "evidence": "Sono segnali di pericolo, un triangolo con la punta in alto"
     },
     {
       "id": 91895,
       "answer": "V",
-      "evidence": "Strettoia (A) seguita dal segnale quadrato blu diritto di precedenza nel senso unico alternato (B): si passa per primi"
+      "evidence": "Strettoia, poi quadrato blu: passi per primo"
     },
     {
       "id": 91896,
       "answer": "V",
-      "evidence": "Strettoia (A) seguita dal segnale tondo dare precedenza nel senso unico alternato (B): passano prima i veicoli dal senso opposto"
+      "evidence": "Strettoia, poi cerchio con freccia rossa: dai la precedenza"
     },
     {
       "id": 91897,
       "answer": "V",
-      "evidence": "una strettoia a fondo giallo (simmetrica, a sinistra o a destra) vuol dire che un cantiere riduce la larghezza della carreggiata"
+      "evidence": "Se il fondo è giallo, a stringere la strada è un cantiere."
     },
     {
       "id": 91898,
       "answer": "V",
-      "evidence": "tutte e tre le strettoie chiedono di moderare la velocità e, se occorre, di arrestarsi"
+      "evidence": "modera la velocità e, se serve, fermati"
     },
     {
       "id": 91899,
       "answer": "F",
-      "evidence": "La strettoia da sola non è un senso unico alternato e non dice chi deve dare la precedenza"
+      "evidence": "La strettoia non è un senso unico alternato"
     },
     {
       "id": 91900,
       "answer": "F",
-      "evidence": "non dice chi deve dare la precedenza: né noi agli altri, né gli altri a noi"
+      "evidence": "Da soli non danno precedenze"
     },
     {
       "id": 91901,
       "answer": "F",
-      "evidence": "Non sono segnali di prescrizione e non vietano il transito agli autobus"
+      "evidence": "non vietano il transito a nessuno"
     },
     {
       "id": 91902,
       "answer": "F",
-      "evidence": "Non annuncia gallerie, cavalcavia, sottopassaggi, confluenze, curve, corsie di accelerazione, rettilinei o sensi unici"
+      "evidence": "Più avanti la carreggiata si restringe."
     },
     {
       "id": 91903,
       "answer": "F",
-      "evidence": "Non annuncia gallerie, cavalcavia, sottopassaggi"
+      "evidence": "Non annunciano gallerie, cavalcavia, sottopassi"
     },
     {
       "id": 91904,
       "answer": "F",
-      "evidence": "segnali di pericolo, non di prescrizione"
+      "evidence": "Sono segnali di pericolo, un triangolo con la punta in alto, non di prescrizione"
     },
     {
       "id": 91905,
       "answer": "F",
-      "evidence": "Non annuncia gallerie, cavalcavia, sottopassaggi, confluenze, curve, corsie di accelerazione, rettilinei o sensi unici"
+      "evidence": "anche su una strada a doppio senso"
     },
     {
       "id": 91906,
       "answer": "F",
-      "evidence": "Non annuncia gallerie, cavalcavia, sottopassaggi, confluenze, curve, corsie di accelerazione"
+      "evidence": "Più avanti la carreggiata si restringe."
     },
     {
       "id": 91907,
       "answer": "V",
-      "evidence": "Segnale: Strettoia asimmetrica a sinistra | Le strettoie annunciano che più avanti la carreggiata si restringe"
+      "evidence": "Segnale: Strettoia asimmetrica a sinistra"
     },
     {
       "id": 91908,
       "answer": "V",
-      "evidence": "A sinistra: si piega la linea di sinistra, la strettoia è sul lato sinistro"
+      "evidence": "Segnale: Strettoia asimmetrica a sinistra"
     },
     {
       "id": 91909,
       "answer": "V",
-      "evidence": "Segnale: Strettoia asimmetrica a sinistra | A sinistra: si piega la linea di sinistra, la strettoia è sul lato sinistro"
+      "evidence": "Segnale: Strettoia asimmetrica a sinistra | A sinistra o a destra: solo da quel lato"
     },
     {
       "id": 91910,
       "answer": "V",
-      "evidence": "Nella strettoia può essere difficile incrociare i veicoli che arrivano dal senso opposto"
+      "evidence": "Incrociare chi arriva di fronte può diventare difficile"
     },
     {
       "id": 91911,
       "answer": "V",
-      "evidence": "tutte e tre le strettoie chiedono di moderare la velocità e, se occorre, di arrestarsi"
+      "evidence": "modera la velocità e, se serve, fermati"
     },
     {
       "id": 91912,
       "answer": "V",
-      "evidence": "Strettoie e ponte mobile sono di questo tipo: segnali di pericolo, non di prescrizione"
+      "evidence": "Sono segnali di pericolo, un triangolo con la punta in alto"
     },
     {
       "id": 91913,
       "answer": "V",
-      "evidence": "una strettoia a fondo giallo (simmetrica, a sinistra o a destra) vuol dire che un cantiere riduce la larghezza della carreggiata"
+      "evidence": "Se il fondo è giallo, a stringere la strada è un cantiere."
     },
     {
       "id": 91914,
       "answer": "F",
-      "evidence": "segnali di pericolo, non di prescrizione"
+      "evidence": "Sono segnali di pericolo, un triangolo con la punta in alto, non di prescrizione"
     },
     {
       "id": 91915,
       "answer": "F",
-      "evidence": "Non annunciano un cordolo alto che separa le corsie, né un tratto di strada sdrucciolevole, né curve, cavalcavia o confluenze"
+      "evidence": "Non annunciano gallerie, cavalcavia, sottopassi, curve, confluenze"
     },
     {
       "id": 91916,
       "answer": "F",
-      "evidence": "né curve, cavalcavia o confluenze"
+      "evidence": "Non annunciano gallerie, cavalcavia, sottopassi, curve"
     },
     {
       "id": 91917,
       "answer": "F",
-      "evidence": "né curve, cavalcavia o confluenze"
+      "evidence": "Non annunciano gallerie, cavalcavia"
     },
     {
       "id": 91918,
       "answer": "F",
-      "evidence": "Non annuncia gallerie, cavalcavia, sottopassaggi"
+      "evidence": "Non annunciano gallerie, cavalcavia, sottopassi"
     },
     {
       "id": 91919,
       "answer": "F",
-      "evidence": "Segnale: Strettoia asimmetrica a sinistra | A sinistra: si piega la linea di sinistra, la strettoia è sul lato sinistro"
+      "evidence": "Segnale: Strettoia asimmetrica a sinistra"
     },
     {
       "id": 91920,
       "answer": "F",
-      "evidence": "Non annunciano un cordolo alto che separa le corsie"
+      "evidence": "curve, confluenze, cordoli, fondo sdrucciolevole"
     },
     {
       "id": 91921,
       "answer": "F",
-      "evidence": "né un tratto di strada sdrucciolevole"
+      "evidence": "cordoli, fondo sdrucciolevole"
     },
     {
       "id": 91922,
       "answer": "V",
-      "evidence": "A destra: si piega la linea di destra, il restringimento è sul lato destro"
+      "evidence": "Segnale: Strettoia asimmetrica a destra"
     },
     {
       "id": 91923,
       "answer": "V",
-      "evidence": "il restringimento è sul lato destro, per esempio per muretti o un altro ostacolo fisso"
+      "evidence": "solo da quel lato, per esempio per un muretto o un altro ostacolo fisso"
     },
     {
       "id": 91924,
       "answer": "V",
-      "evidence": "Segnale: Strettoia asimmetrica a destra | il restringimento è sul lato destro"
+      "evidence": "Segnale: Strettoia asimmetrica a destra"
     },
     {
       "id": 91925,
       "answer": "V",
-      "evidence": "il restringimento è sul lato destro, per esempio per muretti o un altro ostacolo fisso"
+      "evidence": "solo da quel lato, per esempio per un muretto o un altro ostacolo fisso"
     },
     {
       "id": 91926,
       "answer": "V",
-      "evidence": "Questi segnali si trovano anche sulle strade a doppio senso di circolazione"
+      "evidence": "anche su una strada a doppio senso"
     },
     {
       "id": 91927,
       "answer": "V",
-      "evidence": "una strettoia a fondo giallo (simmetrica, a sinistra o a destra) vuol dire che un cantiere riduce la larghezza della carreggiata"
+      "evidence": "Se il fondo è giallo, a stringere la strada è un cantiere."
     },
     {
       "id": 91928,
       "answer": "F",
-      "evidence": "non indicano la fine o l'inizio di un doppio senso"
+      "evidence": "anche su una strada a doppio senso"
     },
     {
       "id": 91929,
       "answer": "F",
-      "evidence": "non dice chi deve dare la precedenza: né noi agli altri, né gli altri a noi"
+      "evidence": "Da soli non danno precedenze"
     },
     {
       "id": 91930,
       "answer": "F",
-      "evidence": "Le strettoie non autorizzano a marciare per file parallele"
+      "evidence": "non dicono di mettersi su due file"
     },
     {
       "id": 91931,
       "answer": "F",
-      "evidence": "non dicono di disporsi su due file"
+      "evidence": "non dicono di mettersi su due file"
     },
     {
       "id": 91932,
       "answer": "F",
-      "evidence": "né curve, cavalcavia o confluenze"
+      "evidence": "Non annunciano gallerie, cavalcavia, sottopassi, curve, confluenze"
     },
     {
       "id": 91933,
       "answer": "F",
-      "evidence": "Non annuncia gallerie, cavalcavia, sottopassaggi, confluenze, curve, corsie di accelerazione, rettilinei o sensi unici"
+      "evidence": "anche su una strada a doppio senso"
     },
     {
       "id": 91934,
@@ -234,97 +234,102 @@
     {
       "id": 91935,
       "answer": "V",
-      "evidence": "Strettoie e ponte mobile sono di questo tipo: segnali di pericolo, non di prescrizione"
+      "evidence": "Sono segnali di pericolo, un triangolo con la punta in alto"
     },
     {
       "id": 91936,
       "answer": "V",
-      "evidence": "con eventuali orari di manovra o di funzionamento su un pannello integrativo"
+      "evidence": "Sotto il segnale ci può essere un pannello con gli orari di manovra o di funzionamento"
     },
     {
       "id": 91937,
       "answer": "V",
-      "evidence": "Dopo il segnale si può trovare un dispositivo a luci rosse lampeggianti"
+      "evidence": "Più avanti puoi trovare luci rosse lampeggianti"
     },
     {
       "id": 91938,
       "answer": "V",
-      "evidence": "quando le luci rosse lampeggiano bisogna arrestarsi"
+      "evidence": "se sono accese il ponte sta manovrando, quindi aspetta prima di passare"
     },
     {
       "id": 91940,
       "answer": "F",
-      "evidence": "Non annuncia un'area portuale, un ponte in forte pendenza o un passaggio a livello"
+      "evidence": "fondo sdrucciolevole, aree portuali o passaggi a livello"
     },
     {
       "id": 91941,
       "answer": "F",
-      "evidence": "Il ponte mobile non obbliga sempre ad arrestarsi prima del ponte"
+      "evidence": "Il segnale da solo non ti chiede di fermarti."
     },
     {
       "id": 91942,
       "answer": "F",
-      "evidence": "Non annuncia un'area portuale, un ponte in forte pendenza o un passaggio a livello"
+      "evidence": "È un ponte che si alza o si sposta, per esempio per far passare le barche."
     },
     {
       "id": 91943,
       "answer": "F",
-      "evidence": "non impone di dare la precedenza a chi viene dal senso opposto"
+      "evidence": "Da soli non danno precedenze"
     },
     {
       "id": 91944,
       "answer": "F",
-      "evidence": "non vieta il sorpasso, nemmeno sulla strada verso un'area portuale"
+      "evidence": "non vietano il sorpasso"
     },
     {
       "id": 91945,
       "answer": "F",
-      "evidence": "Non annuncia un'area portuale, un ponte in forte pendenza o un passaggio a livello"
+      "evidence": "aree portuali o passaggi a livello"
     }
   ],
   "support": [
     {
-      "index": 0,
+      "index": 1000,
       "supported": true,
       "note": ""
     },
     {
-      "index": 5,
+      "index": 1001,
       "supported": true,
       "note": ""
     },
     {
-      "index": 9,
+      "index": 1002,
       "supported": true,
       "note": ""
     },
     {
-      "index": 12,
+      "index": 1003,
       "supported": true,
       "note": ""
     },
     {
-      "index": 13,
+      "index": 1004,
       "supported": true,
       "note": ""
     },
     {
-      "index": 15,
+      "index": 1005,
       "supported": true,
       "note": ""
     },
     {
-      "index": 25,
+      "index": 1006,
       "supported": true,
       "note": ""
     },
     {
-      "index": 27,
+      "index": 1007,
       "supported": true,
       "note": ""
     },
     {
-      "index": 28,
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
       "supported": true,
       "note": ""
     }

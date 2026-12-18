@@ -1,221 +1,225 @@
 {
-  "model": "openai:gpt-5.5-2026-04-23/verifier-v3",
-  "checkedAt": "2026-12-17T00:05:30.972Z",
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T16:21:32.456Z",
   "usage": {
-    "calls": 5,
-    "inputTokens": 6847,
-    "outputTokens": 2858
+    "calls": 3,
+    "inputTokens": 15873,
+    "outputTokens": 2789,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1056
   },
   "answers": [
     {
       "id": 92027,
       "answer": "V",
-      "evidence": "Il molo è la banchina del porto: il segnale si trova anche dove la strada finisce su una banchina portuale."
+      "evidence": "la strada sbocca su un molo, cioè una banchina del porto"
     },
     {
       "id": 92028,
       "answer": "V",
-      "evidence": "Il segnale sbocco su molo o su argine presegnala che la strada sbocca su un molo"
+      "evidence": "la strada sbocca su un molo"
     },
     {
       "id": 92029,
       "answer": "V",
-      "evidence": "la strada sbocca su un molo o su un argine di fiume o di canale"
+      "evidence": "oppure sull'argine di un fiume o di un canale"
     },
     {
       "id": 92030,
       "answer": "V",
-      "evidence": "la strada sbocca su un molo o su un argine di fiume o di canale"
+      "evidence": "oppure sull'argine di un fiume o di un canale"
     },
     {
       "id": 92031,
       "answer": "V",
-      "evidence": "Usa particolare prudenza, soprattutto di notte, quando il bordo si vede meno: il rischio è finire in acqua."
+      "evidence": "Di notte il bordo si vede poco, quindi serve ancora più attenzione | Il rischio è uno solo: cadere in acqua."
     },
     {
       "id": 92032,
       "answer": "V",
-      "evidence": "con pericolo di caduta in acqua."
+      "evidence": "Il rischio è uno solo: cadere in acqua."
     },
     {
       "id": 92033,
       "answer": "V",
-      "evidence": "Attenzione anche se più avanti devi fare manovre in retromarcia."
+      "evidence": "e lo stesso se più avanti devi fare manovra in retromarcia"
     },
     {
       "id": 92034,
       "answer": "V",
-      "evidence": "Sono segnali di pericolo: triangolo con il vertice in alto e bordo rosso."
+      "evidence": "Sono segnali di pericolo: ti dicono cosa trovi più avanti"
     },
     {
       "id": 92035,
       "answer": "F",
-      "evidence": "Non indica un ponte mobile (e non obbliga a fermarsi davanti a un ponte in manovra), un viadotto in costruzione"
+      "evidence": "qui non c'è nessun ponte che si alza, né un viadotto"
     },
     {
       "id": 92036,
       "answer": "F",
-      "evidence": "non obbliga a fermarsi davanti a un ponte in manovra"
+      "evidence": "Non confonderlo con il ponte mobile, che ha il suo segnale"
     },
     {
       "id": 92037,
       "answer": "F",
-      "evidence": "Non indica un ponte mobile (e non obbliga a fermarsi davanti a un ponte in manovra), un viadotto in costruzione, una strada interrotta per alluvione"
+      "evidence": "né un viadotto, una discesa, una strada allagata"
     },
     {
       "id": 92038,
       "answer": "F",
-      "evidence": "Non indica un ponte mobile"
+      "evidence": "Non confonderlo con il ponte mobile, che ha il suo segnale"
     },
     {
       "id": 92039,
       "answer": "F",
-      "evidence": "Non indica un ponte mobile (e non obbliga a fermarsi davanti a un ponte in manovra), un viadotto in costruzione, una strada interrotta per alluvione, una discesa ripida"
+      "evidence": "né un viadotto, una discesa, una strada allagata"
     },
     {
       "id": 92040,
       "answer": "F",
-      "evidence": "Non indica un ponte mobile (e non obbliga a fermarsi davanti a un ponte in manovra), un viadotto in costruzione, una strada interrotta per alluvione, una discesa ripida, il pericolo di mareggiate"
+      "evidence": "una strada allagata, una mareggiata o un'area di lavaggio"
     },
     {
       "id": 92041,
       "answer": "F",
-      "evidence": "Non indica un ponte mobile (e non obbliga a fermarsi davanti a un ponte in manovra), un viadotto in costruzione, una strada interrotta per alluvione, una discesa ripida, il pericolo di mareggiate o un'area di lavaggio dei veicoli."
+      "evidence": "una mareggiata o un'area di lavaggio"
     },
     {
       "id": 92042,
       "answer": "F",
-      "evidence": "Vale per tutti i veicoli e in ogni stagione."
+      "evidence": "Vale per tutti i veicoli e tutto l'anno."
     },
     {
       "id": 92043,
       "answer": "F",
-      "evidence": "Vale per tutti i veicoli e in ogni stagione."
+      "evidence": "Vale per tutti i veicoli e tutto l'anno."
     },
     {
       "id": 92059,
       "answer": "V",
-      "evidence": "Il segnale caduta massi presegnala un tratto di strada dove c'è pericolo che cadano pietre e massi"
+      "evidence": "Segnale: Caduta massi da sinistra (parete rocciosa a sinistra)"
     },
     {
       "id": 92060,
       "answer": "V",
-      "evidence": "Il segnale caduta massi presegnala un tratto di strada dove c'è pericolo che cadano pietre e massi, o che ce ne siano sulla carreggiata."
+      "evidence": "le pietre possono cadere dalla parete e restare sulla carreggiata"
     },
     {
       "id": 92061,
       "answer": "V",
-      "evidence": "Qui la parete rocciosa è a sinistra: le pietre possono cadere da sinistra e finire sulla carreggiata."
+      "evidence": "Segnale: Caduta massi da sinistra (parete rocciosa a sinistra) | Parete a sinistra, pietre da sinistra"
     },
     {
       "id": 92062,
       "answer": "V",
-      "evidence": "Modera la velocità, per non urtare i massi già caduti sulla carreggiata."
+      "evidence": "Modera la velocità, così riesci a evitare un masso già caduto."
     },
     {
       "id": 92063,
       "answer": "V",
-      "evidence": "Evita le soste lunghe nel tratto in pericolo."
+      "evidence": "Non fermarti a lungo in quel tratto."
     },
     {
       "id": 92064,
       "answer": "F",
-      "evidence": "Caduta massi non è strada deformata o in cattivo stato, strada sdrucciolevole, banchina cedevole, strettoia, strada non asfaltata, cantiere o grandine."
+      "evidence": "non di strettoie o cantieri"
     },
     {
       "id": 92065,
       "answer": "F",
-      "evidence": "non chiede di suonare il clacson con insistenza."
+      "evidence": "non chiede di suonare il clacson"
     },
     {
       "id": 92066,
       "answer": "F",
-      "evidence": "Caduta massi non è strada deformata o in cattivo stato"
+      "evidence": "non di fondo rovinato, scivoloso o sterrato"
     },
     {
       "id": 92067,
       "answer": "F",
-      "evidence": "Caduta massi non è strada deformata o in cattivo stato"
+      "evidence": "Il segnale parla solo di pietre che cadono: non di fondo rovinato"
     },
     {
       "id": 92068,
       "answer": "F",
-      "evidence": "Non vieta il sorpasso"
+      "evidence": "Non vieta il sorpasso, non fissa un limite"
     },
     {
       "id": 92069,
       "answer": "V",
-      "evidence": "Qui la parete rocciosa è a destra: le pietre possono cadere da destra."
+      "evidence": "Segnale: Caduta massi da destra (parete rocciosa a destra)"
     },
     {
       "id": 92070,
       "answer": "V",
-      "evidence": "In tutti e due i casi le pietre vengono dalla parete rocciosa e possono restare sulla carreggiata."
+      "evidence": "le pietre possono cadere dalla parete e restare sulla carreggiata"
     },
     {
       "id": 92071,
       "answer": "V",
-      "evidence": "In tutti e due i casi le pietre vengono dalla parete rocciosa e possono restare sulla carreggiata."
+      "evidence": "le pietre possono cadere dalla parete e restare sulla carreggiata"
     },
     {
       "id": 92072,
       "answer": "V",
-      "evidence": "Segnale: Caduta massi da destra (parete rocciosa nera sul lato destro del triangolo) | Modera la velocità, per non urtare i massi già caduti sulla carreggiata."
+      "evidence": "Modera la velocità, così riesci a evitare un masso già caduto."
     },
     {
       "id": 92073,
       "answer": "V",
-      "evidence": "Segnale: Caduta massi da destra (parete rocciosa nera sul lato destro del triangolo) | Fai attenzione: i veicoli davanti possono frenare di colpo per un sasso."
+      "evidence": "Tieni la distanza da chi ti precede: può frenare di colpo per un sasso."
     },
     {
       "id": 92074,
       "answer": "F",
-      "evidence": "Caduta massi non è strada deformata o in cattivo stato, strada sdrucciolevole, banchina cedevole, strettoia, strada non asfaltata, cantiere o grandine."
+      "evidence": "non di fondo rovinato, scivoloso o sterrato"
     },
     {
       "id": 92075,
       "answer": "F",
-      "evidence": "Caduta massi non è strada deformata o in cattivo stato, strada sdrucciolevole, banchina cedevole, strettoia, strada non asfaltata, cantiere o grandine."
+      "evidence": "non di strettoie o cantieri"
     },
     {
       "id": 92076,
       "answer": "F",
-      "evidence": "Caduta massi non è strada deformata o in cattivo stato, strada sdrucciolevole, banchina cedevole, strettoia, strada non asfaltata, cantiere o grandine."
+      "evidence": "non di fondo rovinato, scivoloso o sterrato"
     },
     {
       "id": 92077,
       "answer": "F",
-      "evidence": "Caduta massi non è strada deformata o in cattivo stato, strada sdrucciolevole, banchina cedevole, strettoia, strada non asfaltata, cantiere o grandine."
+      "evidence": "Il segnale parla solo di pietre che cadono"
     },
     {
       "id": 92078,
       "answer": "F",
-      "evidence": "Non vieta il sorpasso, non fissa un limite di 30 km/h e non chiede di suonare il clacson con insistenza."
+      "evidence": "non fissa un limite e non chiede di suonare il clacson"
     },
     {
       "id": 92079,
       "answer": "F",
-      "evidence": "Caduta massi non è strada deformata o in cattivo stato, strada sdrucciolevole, banchina cedevole, strettoia, strada non asfaltata, cantiere o grandine."
+      "evidence": "Il segnale parla solo di pietre che cadono"
     }
   ],
   "support": [
     {
-      "index": 1,
+      "index": 1000,
       "supported": true,
       "note": ""
     },
     {
-      "index": 4,
+      "index": 1001,
       "supported": true,
       "note": ""
     },
     {
-      "index": 9,
+      "index": 1002,
       "supported": true,
       "note": ""
     },
     {
-      "index": 10,
+      "index": 1003,
       "supported": true,
       "note": ""
     }

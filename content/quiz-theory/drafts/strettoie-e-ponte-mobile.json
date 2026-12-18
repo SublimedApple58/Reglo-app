@@ -2,8 +2,8 @@
   "topicSlug": "strettoie-e-ponte-mobile",
   "chapterNumber": 2,
   "title": "Strettoie e ponte mobile",
-  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
-  "inputs": "Regolamento artt. 31, 84, 87, 90, 91; CdS art. 141 (snapshot Normattiva); D.Lgs. 59/2011 all. II punti 2.1.1 e 2.1.3; le domande ministeriali dei codici 02031–02034 per la condotta di guida senza norma e per i segnali che possono seguire la strettoia. Nessuna spiegazione di terzi.",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 31, 84, 87, 90, 91; CdS art. 141 (snapshot Normattiva); D.Lgs. 59/2011 all. II punti 2.1.1 e 2.1.3; domande ministeriali dei codici 02031–02034 per la condotta senza norma e i segnali che seguono la strettoia. Nessuna spiegazione di terzi.",
   "basis": "law",
   "programRefs": [
     {
@@ -17,45 +17,88 @@
       "quote": "fattori di rischio legati alle diverse condizioni della strada"
     }
   ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "st-triangolo",
+      "text": "I segnali di pericolo sono un triangolo equilatero con un vertice verso l'alto.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 1",
+      "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto."
+    },
+    {
+      "id": "st-simmetrica",
+      "text": "La strettoia simmetrica presegnala un restringimento simmetrico della carreggiata che è un pericolo per la circolazione.",
+      "source": "reg-art-90",
+      "ref": "art. 90 c. 1",
+      "quote": "Il segnale STRETTOIA SIMMETRICA (fig. II.17) deve essere usato per presegnalare un restringimento simmetrico della carreggiata costituente pericolo per la circolazione stradale."
+    },
+    {
+      "id": "st-asimmetrica",
+      "text": "Le strettoie asimmetriche a sinistra e a destra si usano quando il restringimento riguarda il lato sinistro o destro della carreggiata.",
+      "source": "reg-art-90",
+      "ref": "art. 90 c. 2",
+      "quote": "I segnali STRETTOIA ASIMMETRICA A SINISTRA (fig. II.18) e STRETTOIA ASIMMETRICA A DESTRA (fig. II.19) devono essere usati quando il restringimento riguarda il lato sinistro o destro della carreggiata."
+    },
+    {
+      "id": "st-passaggi-stretti",
+      "text": "Nei passaggi stretti il conducente deve regolare la velocità.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità … nei passaggi stretti o ingombrati"
+    },
+    {
+      "id": "st-incrocio",
+      "text": "Quando è difficile incrociare altri veicoli il conducente deve ridurre la velocità e, se occorre, fermarsi.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 4",
+      "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi quando riesce malagevole l'incrocio con altri veicoli"
+    },
+    {
+      "id": "st-cantiere",
+      "text": "Nel segnalamento dei cantieri si devono usare, dove previsti, i segnali di strettoia.",
+      "source": "reg-art-31",
+      "ref": "art. 31 c. 1 e 3",
+      "quote": "nel tratto di strada che precede un cantiere o una zona di lavoro … devono essere utilizzati, ove previsti, i seguenti segnali: … c) strettoia (figg. II.384, II.385, II.386)"
+    },
+    {
+      "id": "st-fondo-giallo",
+      "text": "Nei cantieri, se ne ricorrono i motivi, si usano anche altri segnali di pericolo necessari, sempre con fondo giallo.",
+      "source": "reg-art-31",
+      "ref": "art. 31 c. 1 e 4",
+      "quote": "nel tratto di strada che precede un cantiere o una zona di lavoro … Se ne ricorrono i motivi e le condizioni, devono essere utilizzati anche i seguenti segnali: … f) altri segnali di pericolo ritenuti necessari sempre con colore di fondo giallo"
+    },
+    {
+      "id": "st-ponte",
+      "text": "Il segnale ponte mobile presegnala una struttura stradale mobile, comunque manovrabile.",
+      "source": "reg-art-91",
+      "ref": "art. 91 c. 1",
+      "quote": "Il segnale PONTE MOBILE (fig. II.20) deve essere usato per presegnalare una struttura stradale mobile comunque manovrabile."
+    },
+    {
+      "id": "st-ponte-pannelli",
+      "text": "Sotto il segnale ponte mobile può esserci il primo pannello distanziometrico, con gli eventuali orari di manovra o di funzionamento su un pannello integrativo.",
+      "source": "reg-art-91",
+      "ref": "art. 91 c. 1",
+      "quote": "Sotto il segnale potrà essere apposto il primo dei pannelli distanziometrici di cui all'articolo 87, comma 4, con eventuale indicazione degli orari di manovra o di funzionamento su pannello integrativo modello II.3."
+    },
+    {
+      "id": "st-barre",
+      "text": "I pannelli distanziometrici portano 3, 2 e 1 barre rosse su fondo bianco.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 5",
+      "quote": "I pannelli distanziometrici devono portare rispettivamente 3, 2 e 1 barre rosse su fondo bianco"
+    }
+  ],
   "blocks": [
     {
-      "type": "rule",
-      "text": "I segnali di pericolo hanno la forma di un triangolo equilatero con un vertice verso l'alto.",
-      "source": {
-        "source": "reg-art-84",
-        "ref": "Reg. art. 84 c. 1",
-        "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto."
-      }
-    },
-    {
       "type": "text",
-      "text": "Strettoie e ponte mobile sono di questo tipo: segnali di pericolo, non di prescrizione. Avvisano e basta: da soli non danno precedenze, non vietano il transito a nessuno e non vietano il sorpasso."
-    },
-    {
-      "type": "heading",
-      "text": "Strettoie"
-    },
-    {
-      "type": "text",
-      "text": "Le strettoie annunciano che più avanti la carreggiata si restringe. Le due linee nere disegnano i bordi della strada: il lato che si piega verso l'interno è quello che si stringe."
+      "text": "Strettoie e ponte mobile ti avvisano di un passaggio difficile più avanti. Sono segnali di pericolo, un triangolo con la punta in alto, non di prescrizione: avvisano e basta. Da soli non danno precedenze, non vietano il transito a nessuno e non vietano il sorpasso."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/019.gif",
       "name": "Strettoia simmetrica"
-    },
-    {
-      "type": "rule",
-      "text": "Il segnale strettoia simmetrica presegnala un restringimento simmetrico della carreggiata che costituisce pericolo per la circolazione.",
-      "source": {
-        "source": "reg-art-90",
-        "ref": "Reg. art. 90 c. 1",
-        "quote": "Il segnale STRETTOIA SIMMETRICA (fig. II.17) deve essere usato per presegnalare un restringimento simmetrico della carreggiata costituente pericolo per la circolazione stradale."
-      }
-    },
-    {
-      "type": "text",
-      "text": "Simmetrica vuol dire che la strada si stringe su tutti e due i lati, destro e sinistro."
     },
     {
       "type": "sign",
@@ -68,82 +111,39 @@
       "name": "Strettoia asimmetrica a destra"
     },
     {
-      "type": "rule",
-      "text": "Le strettoie asimmetriche a sinistra e a destra si usano quando il restringimento riguarda il lato sinistro o il lato destro della carreggiata.",
-      "source": {
-        "source": "reg-art-90",
-        "ref": "Reg. art. 90 c. 2",
-        "quote": "I segnali STRETTOIA ASIMMETRICA A SINISTRA (fig. II.18) e STRETTOIA ASIMMETRICA A DESTRA (fig. II.19) devono essere usati quando il restringimento riguarda il lato sinistro o destro della carreggiata."
-      }
+      "type": "sign",
+      "r2Key": "quiz/images/022.gif",
+      "name": "Ponte mobile"
+    },
+    {
+      "type": "heading",
+      "text": "Strettoie"
     },
     {
       "type": "text",
-      "text": "A sinistra: si piega la linea di sinistra, la strettoia è sul lato sinistro. A destra: si piega la linea di destra, il restringimento è sul lato destro, per esempio per muretti o un altro ostacolo fisso. Questi segnali si trovano anche sulle strade a doppio senso di circolazione."
-    },
-    {
-      "type": "quizTrap",
-      "text": "Le strettoie dicono solo che la carreggiata si restringe. Non annunciano un cordolo alto che separa le corsie, né un tratto di strada sdrucciolevole, né curve, cavalcavia o confluenze."
-    },
-    {
-      "type": "rule",
-      "text": "Il conducente deve regolare la velocità nei passaggi stretti o ingombrati.",
-      "source": {
-        "source": "cds-art-141",
-        "ref": "CdS art. 141 c. 3",
-        "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni e delle scuole o di altri luoghi frequentati da fanciulli indicati dagli appositi segnali, nelle forti discese, nei passaggi stretti o ingombrati"
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Il conducente deve ridurre la velocità e, se serve, fermarsi quando è difficile incrociare altri veicoli.",
-      "source": {
-        "source": "cds-art-141",
-        "ref": "CdS art. 141 c. 4",
-        "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi quando riesce malagevole l'incrocio con altri veicoli"
-      }
+      "text": "Più avanti la carreggiata si restringe. Le due linee nere sono i bordi della strada: il lato che si piega verso l'interno è quello che si stringe. Simmetrica: su tutti e due i lati. A sinistra o a destra: solo da quel lato, per esempio per un muretto o un altro ostacolo fisso."
     },
     {
       "type": "text",
-      "text": "Nella strettoia può essere difficile incrociare i veicoli che arrivano dal senso opposto. Per questo tutte e tre le strettoie chiedono di moderare la velocità e, se occorre, di arrestarsi."
+      "text": "Incrociare chi arriva di fronte può diventare difficile, anche su una strada a doppio senso: modera la velocità e, se serve, fermati. Se il fondo è giallo, a stringere la strada è un cantiere."
     },
     {
-      "type": "rule",
-      "text": "Conformemente agli schemi segnaletici dell'articolo 30, comma 4, del Regolamento, si devono usare, dove previsti, anche i segnali di strettoia (figure II.384, II.385, II.386).",
-      "source": {
-        "source": "reg-art-31",
-        "ref": "Reg. art. 31 c. 3 lett. c",
-        "quote": "Conformemente agli schemi segnaletici di cui all'articolo 30, comma 4, devono essere utilizzati, ove previsti, i seguenti segnali: a) divieto di sorpasso (figg. II.48 e II.52) e limite massimo di velocità (fig. II.50); b) segnali di obbligo: 1) direzione obbligatoria (figg. II.80/a, II.80/b, II.80/c); 2) preavviso di direzione obbligatoria (figure II.80/d, II.80/e); 3) direzioni consentite (figg. II.81/a, II.81/b, II.81/c); 4) passaggio obbligatorio (figg. II.82/a, II.82/b); 5) passaggi consentiti (fig. II.83); c) strettoia (figg. II.384, II.385, II.386)"
-      }
+      "type": "heading",
+      "text": "Dopo la strettoia"
     },
     {
       "type": "text",
-      "text": "Quella regola sta nell'articolo del Regolamento sul segnalamento dei cantieri: per questo le strettoie si vedono spesso, a fondo giallo, prima di un cantiere."
-    },
-    {
-      "type": "text",
-      "text": "Le strettoie dei cantieri hanno il fondo giallo: una strettoia a fondo giallo (simmetrica, a sinistra o a destra) vuol dire che un cantiere riduce la larghezza della carreggiata."
-    },
-    {
-      "type": "text",
-      "text": "Dopo una strettoia si può trovare il senso unico alternato, regolato da due segnali di precedenza: chi trova il cerchio con la freccia rossa deve dare la precedenza ai veicoli dal senso opposto; chi trova il quadrato blu con la freccia bianca ha il diritto di precedenza."
+      "text": "A volte dopo la strettoia trovi un senso unico alternato. Chi passa prima lo dicono i segnali successivi: con il cerchio e la freccia rossa dai la precedenza a chi arriva di fronte; con il quadrato blu e la freccia bianca passi tu. La strettoia da sola non lo dice."
     },
     {
       "type": "image",
       "r2Key": "quiz/images/912.gif",
-      "caption": "Strettoia (A) seguita dal segnale tondo dare precedenza nel senso unico alternato (B): passano prima i veicoli dal senso opposto"
+      "caption": "Strettoia, poi cerchio con freccia rossa: dai la precedenza"
     },
     {
       "type": "image",
       "r2Key": "quiz/images/913.gif",
-      "caption": "Strettoia (A) seguita dal segnale quadrato blu diritto di precedenza nel senso unico alternato (B): si passa per primi"
-    },
-    {
-      "type": "quizTrap",
-      "text": "La strettoia da sola non è un senso unico alternato e non dice chi deve dare la precedenza: né noi agli altri, né gli altri a noi. Non annuncia gallerie, cavalcavia, sottopassaggi, confluenze, curve, corsie di accelerazione, rettilinei o sensi unici."
-    },
-    {
-      "type": "quizTrap",
-      "text": "Le strettoie non autorizzano a marciare per file parallele, non dicono di disporsi su due file e non indicano la fine o l'inizio di un doppio senso. Non sono segnali di prescrizione e non vietano il transito agli autobus."
+      "caption": "Strettoia, poi quadrato blu: passi per primo"
     },
     {
       "type": "heading",
@@ -155,43 +155,25 @@
       "name": "Ponte mobile"
     },
     {
-      "type": "rule",
-      "text": "Il segnale ponte mobile presegnala una struttura stradale mobile, comunque manovrabile.",
-      "source": {
-        "source": "reg-art-91",
-        "ref": "Reg. art. 91 c. 1",
-        "quote": "Il segnale PONTE MOBILE (fig. II.20) deve essere usato per presegnalare una struttura stradale mobile comunque manovrabile."
-      }
+      "type": "text",
+      "text": "È un ponte che si alza o si sposta, per esempio per far passare le barche. Sotto il segnale ci può essere un pannello con gli orari di manovra o di funzionamento, e il primo pannello a barre rosse che conta la distanza, come ai passaggi a livello."
     },
     {
       "type": "text",
-      "text": "È un ponte che si alza o si sposta, per esempio per far passare le barche. Non annuncia un'area portuale, un ponte in forte pendenza o un passaggio a livello."
+      "text": "Più avanti puoi trovare luci rosse lampeggianti: se sono accese il ponte sta manovrando, quindi aspetta prima di passare. Il segnale da solo non ti chiede di fermarti."
     },
     {
-      "type": "rule",
-      "text": "Sotto il segnale può esserci il primo dei pannelli distanziometrici, con eventuali orari di manovra o di funzionamento su un pannello integrativo.",
-      "source": {
-        "source": "reg-art-91",
-        "ref": "Reg. art. 91 c. 1",
-        "quote": "Sotto il segnale potrà essere apposto il primo dei pannelli distanziometrici di cui all'articolo 87, comma 4, con eventuale indicazione degli orari di manovra o di funzionamento su pannello integrativo modello II.3."
-      }
+      "type": "heading",
+      "text": "Ricorda"
     },
     {
-      "type": "rule",
-      "text": "I pannelli distanziometrici portano 3, 2 e 1 barre rosse su fondo bianco.",
-      "source": {
-        "source": "reg-art-87",
-        "ref": "Reg. art. 87 c. 5",
-        "quote": "I pannelli distanziometrici devono portare rispettivamente 3, 2 e 1 barre rosse su fondo bianco"
-      }
-    },
-    {
-      "type": "text",
-      "text": "Sono gli stessi pannelli distanziometrici dei passaggi a livello: il primo, quello sotto il segnale, ha tre barre rosse. Dopo il segnale si può trovare un dispositivo a luci rosse lampeggianti: quando le luci rosse lampeggiano bisogna arrestarsi. Se le luci non sono in funzione si passa: il segnale da solo non obbliga a fermarsi."
-    },
-    {
-      "type": "quizTrap",
-      "text": "Il ponte mobile non obbliga sempre ad arrestarsi prima del ponte (ci si ferma con le luci rosse lampeggianti accese), non impone di dare la precedenza a chi viene dal senso opposto e non vieta il sorpasso, nemmeno sulla strada verso un'area portuale."
+      "type": "bullets",
+      "items": [
+        "Il lato che si piega nel disegno è il lato che si stringe.",
+        "La strettoia non è un senso unico alternato: chi passa prima lo dicono i segnali che seguono.",
+        "Non annunciano gallerie, cavalcavia, sottopassi, curve, confluenze, cordoli, fondo sdrucciolevole, aree portuali o passaggi a livello, e non dicono di mettersi su due file.",
+        "Al ponte mobile, con le luci rosse lampeggianti accese, aspetti: il ponte sta manovrando."
+      ]
     }
   ]
 }

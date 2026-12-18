@@ -1,186 +1,190 @@
 {
-  "model": "openai:gpt-5.5-2026-04-23/verifier-v3",
-  "checkedAt": "2026-12-17T00:02:46.256Z",
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T16:20:17.492Z",
   "usage": {
-    "calls": 4,
-    "inputTokens": 5010,
-    "outputTokens": 2588
+    "calls": 3,
+    "inputTokens": 14242,
+    "outputTokens": 2107,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0845
   },
   "answers": [
     {
       "id": 91861,
       "answer": "V",
-      "evidence": "Segnale: Discesa pericolosa | Il segnale è messo prima di una discesa particolarmente pericolosa"
+      "evidence": "Segnale: Discesa pericolosa"
     },
     {
       "id": 91862,
       "answer": "V",
-      "evidence": "Segnale: Discesa pericolosa | Il segnale è messo prima di una discesa particolarmente pericolosa"
+      "evidence": "Segnale: Discesa pericolosa | la strada scende o sale così tanto da essere pericolosa"
     },
     {
       "id": 91863,
       "answer": "V",
-      "evidence": "Segnale: Discesa pericolosa | In discesa il peso spinge il veicolo in avanti: per fermarsi serve più strada, cioè lo spazio di frenatura aumenta."
+      "evidence": "In discesa il peso spinge l'auto in avanti e per fermarti ti serve più strada"
     },
     {
       "id": 91864,
       "answer": "V",
-      "evidence": "Segnale: Discesa pericolosa | Il segnale è messo prima di una discesa particolarmente pericolosa e ne indica la pendenza."
+      "evidence": "Tutti e due ti dicono la pendenza del loro tratto"
     },
     {
       "id": 91865,
       "answer": "V",
-      "evidence": "Segnale: Discesa pericolosa | Per questo il segnale chiede di moderare la velocità"
+      "evidence": "Per questo rallenti e tieni più distanza da chi ti precede"
     },
     {
       "id": 91866,
       "answer": "V",
-      "evidence": "Segnale: Discesa pericolosa | Inserisci una marcia adeguatamente bassa: così il freno motore aiuta a frenare."
+      "evidence": "Prima di scendere metti una marcia bassa"
     },
     {
       "id": 91867,
       "answer": "F",
-      "evidence": "Segnale: Discesa pericolosa | Non parla di fondo dissestato, di curve o di salite."
+      "evidence": "Segnale: Discesa pericolosa | nella discesa il nero scende, nella salita sale"
     },
     {
       "id": 91868,
       "answer": "F",
-      "evidence": "Segnale: Discesa pericolosa | Non parla di fondo dissestato, di curve o di salite."
+      "evidence": "Non parlano di curve né di fondo dissestato"
     },
     {
       "id": 91869,
       "answer": "F",
-      "evidence": "Segnale: Discesa pericolosa | quello di discesa specifica la pendenza della discesa"
+      "evidence": "Segnale: Discesa pericolosa | nella discesa il nero scende, nella salita sale"
     },
     {
       "id": 91870,
       "answer": "F",
-      "evidence": "Segnale: Discesa pericolosa | Non scendere con la frizione abbassata (in folle): perdi il freno motore."
+      "evidence": "Non scendere mai con la frizione premuta o in folle"
     },
     {
       "id": 91871,
       "answer": "F",
-      "evidence": "Segnale: Discesa pericolosa | Non parla di fondo dissestato, di curve o di salite."
+      "evidence": "Segnale: Discesa pericolosa | nella discesa il nero scende, nella salita sale"
     },
     {
       "id": 91872,
       "answer": "F",
-      "evidence": "«10 %» non vuol dire che non si possono superare i 10 km/h."
+      "evidence": "Il numero con il % è la pendenza, non la velocità massima"
     },
     {
       "id": 91873,
       "answer": "F",
-      "evidence": "Con la strada bagnata il pericolo aumenta, non diminuisce: serve molta prudenza."
+      "evidence": "La pioggia rende la discesa più pericolosa, non meno"
     },
     {
       "id": 91874,
       "answer": "V",
-      "evidence": "Segnale: Discesa pericolosa | Inserisci una marcia adeguatamente bassa: così il freno motore aiuta a frenare."
+      "evidence": "Prima di scendere metti una marcia bassa: il freno motore fa gran parte del lavoro"
     },
     {
       "id": 91875,
       "answer": "V",
-      "evidence": "Segnale: Discesa pericolosa | Per questo il segnale chiede di moderare la velocità e di tenere una distanza di sicurezza maggiore, mai minore, per non tamponare chi va più piano davanti."
+      "evidence": "Per questo rallenti e tieni più distanza da chi ti precede, mai meno: se va più piano di te, non lo tamponi"
     },
     {
       "id": 91876,
       "answer": "V",
-      "evidence": "Segnale: Discesa pericolosa | Non usare i freni in modo continuo o eccessivo: si surriscaldano e frenano meno."
+      "evidence": "Usa i freni poco e non di continuo, perché si scaldano e frenano meno"
     },
     {
       "id": 91877,
       "answer": "V",
-      "evidence": "Segnale: Discesa pericolosa | Non usare i freni in modo continuo o eccessivo: si surriscaldano e frenano meno. Regola la velocità con la marcia bassa."
+      "evidence": "In discesa: marcia bassa, freni usati poco, mai frizione premuta né folle"
     },
     {
       "id": 91878,
       "answer": "V",
-      "evidence": "Segnale: Discesa pericolosa | Con la strada bagnata il pericolo aumenta, non diminuisce: serve molta prudenza."
+      "evidence": "Con la strada bagnata serve ancora più prudenza"
     },
     {
       "id": 91879,
       "answer": "F",
-      "evidence": "Segnale: Discesa pericolosa | non si frena di continuo «per salvare il cambio»: è il contrario, marcia bassa e freni usati poco."
+      "evidence": "Usa i freni poco e non di continuo, perché si scaldano e frenano meno"
     },
     {
       "id": 91880,
       "answer": "F",
-      "evidence": "Segnale: Discesa pericolosa | In discesa non si mette la marcia più alta per poi frenare con i freni"
+      "evidence": "Prima di scendere metti una marcia bassa"
     },
     {
       "id": 91881,
       "answer": "F",
-      "evidence": "Segnale: Discesa pericolosa | Non scendere con la frizione abbassata (in folle): perdi il freno motore."
+      "evidence": "Non scendere mai con la frizione premuta o in folle"
     },
     {
       "id": 91882,
       "answer": "F",
-      "evidence": "Segnale: Discesa pericolosa | tenere una distanza di sicurezza maggiore, mai minore, per non tamponare chi va più piano davanti."
+      "evidence": "In discesa tieni più distanza, non meno"
     },
     {
       "id": 91883,
       "answer": "V",
-      "evidence": "Segnale: Salita ripida | Il segnale è messo prima di una salita ripida e ne specifica la pendenza."
+      "evidence": "Segnale: Salita ripida"
     },
     {
       "id": 91884,
       "answer": "V",
-      "evidence": "Segnale: Salita ripida | Va percorsa con prudenza e con una marcia adeguatamente bassa"
+      "evidence": "La salita ripida la affronti con prudenza"
     },
     {
       "id": 91885,
       "answer": "V",
-      "evidence": "Segnale: Salita ripida | Va percorsa con prudenza e con una marcia adeguatamente bassa"
+      "evidence": "con una marcia adeguatamente bassa, mai con la frizione premuta"
     },
     {
       "id": 91886,
       "answer": "V",
-      "evidence": "Segnale: Salita ripida | Il segnale è messo prima di una salita ripida e ne specifica la pendenza."
+      "evidence": "Tutti e due ti dicono la pendenza del loro tratto"
     },
     {
       "id": 91887,
       "answer": "F",
-      "evidence": "Segnale: Salita ripida | mai con il pedale della frizione abbassato."
+      "evidence": "con una marcia adeguatamente bassa, mai con la frizione premuta"
     },
     {
       "id": 91888,
       "answer": "F",
-      "evidence": "Segnale: Salita ripida | non è il tratto in cui aumenta lo spazio di frenatura: quello è la discesa pericolosa."
+      "evidence": "Qui lo spazio per fermarti non si allunga: quello succede in discesa"
     },
     {
       "id": 91889,
       "answer": "F",
-      "evidence": "Segnale: Salita ripida | La salita ripida non indica una discesa, non annuncia curve strette"
+      "evidence": "Non parlano di curve né di fondo dissestato"
     },
     {
       "id": 91890,
       "answer": "F",
-      "evidence": "Segnale: Salita ripida | La salita ripida non indica una discesa | Il segnale è messo prima di una salita ripida e ne specifica la pendenza."
+      "evidence": "Segnale: Salita ripida | nella discesa il nero scende, nella salita sale"
     }
   ],
   "support": [
     {
-      "index": 1,
+      "index": 1000,
       "supported": true,
       "note": ""
     },
     {
-      "index": 2,
+      "index": 1001,
       "supported": true,
       "note": ""
     },
     {
-      "index": 3,
+      "index": 1002,
       "supported": true,
       "note": ""
     },
     {
-      "index": 5,
+      "index": 1003,
       "supported": true,
       "note": ""
     },
     {
-      "index": 9,
+      "index": 1004,
       "supported": true,
       "note": ""
     }

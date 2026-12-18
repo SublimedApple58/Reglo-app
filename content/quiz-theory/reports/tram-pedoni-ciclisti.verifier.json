@@ -1,150 +1,150 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-17T00:59:54.830Z",
+  "checkedAt": "2026-12-18T16:14:09.267Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 26281,
-    "outputTokens": 5434,
+    "inputTokens": 23450,
+    "outputTokens": 6031,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.2013
+    "listCostUsd": 0.2015
   },
   "answers": [
     {
       "id": 91791,
       "answer": "V",
-      "evidence": "poco più avanti si può incrociare un tram | Si modera la velocità e si fa più attenzione"
+      "evidence": "Rallenta: puoi incrociare un tram, e il tram ha la precedenza."
     },
     {
       "id": 91792,
       "answer": "V",
-      "evidence": "presegnala, fuori e dentro i centri abitati, una linea tranviaria non regolata da semaforo"
+      "evidence": "Annuncia, fuori e dentro i centri abitati, binari del tram senza semaforo"
     },
     {
       "id": 91793,
       "answer": "V",
-      "evidence": "presegnala, fuori e dentro i centri abitati, una linea tranviaria non regolata da semaforo che interseca"
+      "evidence": "Annuncia, fuori e dentro i centri abitati, binari del tram senza semaforo che incrociano la strada"
     },
     {
       "id": 91794,
       "answer": "V",
-      "evidence": "presegnala, fuori e dentro i centri abitati, una linea tranviaria non regolata da semaforo"
+      "evidence": "Annuncia, fuori e dentro i centri abitati, binari del tram senza semaforo"
     },
     {
       "id": 91795,
       "answer": "V",
-      "evidence": "una linea tranviaria non regolata da semaforo che interseca, interferisce o riduce la parte di carreggiata destinata ai veicoli"
+      "evidence": "binari del tram senza semaforo che incrociano la strada o ti tolgono spazio"
     },
     {
       "id": 91796,
       "answer": "V",
-      "evidence": "o i binari tolgono spazio ai veicoli"
+      "evidence": "binari del tram senza semaforo che incrociano la strada o ti tolgono spazio"
     },
     {
       "id": 91797,
       "answer": "V",
-      "evidence": "si fa più attenzione, per non intralciare la marcia del tram"
+      "evidence": "Sui binari puoi circolare, purché non intralci il tram."
     },
     {
       "id": 91798,
       "answer": "V",
-      "evidence": "poco più avanti si può incrociare un tram | si fa più attenzione"
+      "evidence": "Rallenta: puoi incrociare un tram, e il tram ha la precedenza."
     },
     {
       "id": 91800,
       "answer": "F",
-      "evidence": "Non c'è un dispositivo a due luci rosse alternate con questo segnale (quello è dei passaggi a livello)"
+      "evidence": "non ci sono le due luci rosse alternate dei passaggi a livello"
     },
     {
       "id": 91801,
       "answer": "F",
-      "evidence": "il segnale non riguarda filobus, passaggi a livello o corsie per i soli mezzi pubblici"
+      "evidence": "Il disegno è un tram, non un treno né un filobus"
     },
     {
       "id": 91802,
       "answer": "F",
-      "evidence": "Quindi il segnale non vieta il sorpasso dei tram"
+      "evidence": "Il tram in marcia si sorpassa a destra, se c'è spazio"
     },
     {
       "id": 91803,
       "answer": "F",
-      "evidence": "il segnale non riguarda filobus, passaggi a livello o corsie per i soli mezzi pubblici"
+      "evidence": "Il disegno è un tram, non un treno né un filobus, e non ci sono le due luci rosse alternate dei passaggi a livello."
     },
     {
       "id": 91804,
       "answer": "F",
-      "evidence": "il segnale non riguarda filobus, passaggi a livello o corsie per i soli mezzi pubblici"
+      "evidence": "non vietano il passaggio a nessuno, ti avvisano"
     },
     {
       "id": 91805,
       "answer": "V",
-      "evidence": "Il tram in marcia si può sorpassare a destra se c'è spazio"
+      "evidence": "Il tram in marcia si sorpassa a destra, se c'è spazio"
     },
     {
       "id": 91806,
       "answer": "V",
-      "evidence": "Si può circolare sui binari, purché non si intralci la marcia del tram"
+      "evidence": "Sui binari puoi circolare, purché non intralci il tram."
     },
     {
       "id": 91807,
       "answer": "V",
-      "evidence": "Il tram fermo al centro della strada per i passeggeri si sorpassa a destra solo se c'è il salvagente"
+      "evidence": "lo sorpassi a destra solo se c'è il salvagente, l'isola dove la gente aspetta"
     },
     {
       "id": 91808,
       "answer": "V",
-      "evidence": "Attenzione ai pedoni alla fermata del tram"
+      "evidence": "Guarda anche i pedoni alla fermata: scendono e attraversano."
     },
     {
       "id": 91809,
       "answer": "V",
-      "evidence": "Frenare sui binari è delicato: le ruote possono avere meno aderenza"
+      "evidence": "se freni sui binari le ruote fanno meno presa"
     },
     {
       "id": 91810,
       "answer": "V",
-      "evidence": "Il tram ha bisogno di più spazio per fermarsi di un'automobile"
+      "evidence": "per fermarsi gli serve più strada di un'auto"
     },
     {
       "id": 91811,
       "answer": "F",
-      "evidence": "il segnale non riguarda filobus, passaggi a livello o corsie per i soli mezzi pubblici"
+      "evidence": "Il disegno è un tram, non un treno né un filobus"
     },
     {
       "id": 91812,
       "answer": "F",
-      "evidence": "il segnale non vieta il sorpasso dei tram, e il divieto non riguarda solo i motocicli"
+      "evidence": "Il tram in marcia si sorpassa a destra, se c'è spazio; su una strada a senso unico anche a sinistra."
     },
     {
       "id": 91813,
       "answer": "F",
-      "evidence": "Si può circolare sui binari, purché non si intralci la marcia del tram"
+      "evidence": "Sui binari puoi circolare, purché non intralci il tram."
     },
     {
       "id": 91814,
       "answer": "F",
-      "evidence": "Non è vero che il sorpasso del tram è ammesso «solo a sinistra» o «solo a destra»"
+      "evidence": "Il tram in marcia si sorpassa a destra, se c'è spazio"
     },
     {
       "id": 91815,
       "answer": "F",
-      "evidence": "Non è vero che il sorpasso del tram è ammesso «solo a sinistra» o «solo a destra»"
+      "evidence": "su una strada a senso unico anche a sinistra"
     },
     {
       "id": 91816,
       "answer": "F",
-      "evidence": "non c'è un salvagente, il sorpasso a destra è vietato"
+      "evidence": "Tram fermo per i passeggeri e niente salvagente: a destra non lo sorpassi."
     },
     {
       "id": 91817,
       "answer": "F",
-      "evidence": "il segnale non riguarda filobus, passaggi a livello o corsie per i soli mezzi pubblici | presegnala, fuori e dentro i centri abitati, una linea tranviaria"
+      "evidence": "Annuncia, fuori e dentro i centri abitati, binari del tram senza semaforo"
     },
     {
       "id": 91818,
       "answer": "F",
-      "evidence": "il segnale non riguarda filobus, passaggi a livello o corsie per i soli mezzi pubblici"
+      "evidence": "Il disegno è un tram, non un treno né un filobus"
     },
     {
       "id": 91819,
@@ -154,117 +154,117 @@
     {
       "id": 91820,
       "answer": "V",
-      "evidence": "i conducenti devono dare la precedenza ai pedoni che transitano sugli attraversamenti pedonali"
+      "evidence": "Ai pedoni sulle strisce, o che stanno per salirci, dai la precedenza"
     },
     {
       "id": 91821,
       "answer": "V",
-      "evidence": "Sulle strade extraurbane stanno, di norma, 150 metri prima."
+      "evidence": "Di norma li trovi 150 metri prima dell'attraversamento, non sopra le strisce. Ci sono fuori città"
     },
     {
       "id": 91822,
       "answer": "V",
-      "evidence": "Quindi il segnale si trova anche nei centri abitati."
+      "evidence": "Ci sono fuori città, ma anche nei centri abitati."
     },
     {
       "id": 91823,
       "answer": "V",
-      "evidence": "È vietato sorpassare un veicolo che si è fermato o ha rallentato a un attraversamento pedonale"
+      "evidence": "Se l'auto davanti si ferma o anche solo rallenta per farli passare, non sorpassarla"
     },
     {
       "id": 91824,
       "answer": "F",
-      "evidence": "né un luogo frequentato da bambini"
+      "evidence": "non un'isola pedonale, un viale, un sottopasso o un posto pieno di bambini"
     },
     {
       "id": 91825,
       "answer": "F",
-      "evidence": "Annuncia le strisce pedonali: non un viale pedonale"
+      "evidence": "non un'isola pedonale, un viale, un sottopasso o un posto pieno di bambini"
     },
     {
       "id": 91826,
       "answer": "F",
-      "evidence": "Il clacson non si usa per far spostare i pedoni."
+      "evidence": "Il clacson non serve a spostarli."
     },
     {
       "id": 91827,
       "answer": "F",
-      "evidence": "Fermarsi sulle strisce non è permesso nemmeno se resta spazio per i pedoni."
+      "evidence": "Sulle strisce non ti fermi e non parcheggi, nemmeno se lasci spazio ai pedoni."
     },
     {
       "id": 91828,
       "answer": "F",
-      "evidence": "Non vieta il transito ai pedoni."
+      "evidence": "non vietano il passaggio a nessuno, ti avvisano"
     },
     {
       "id": 91829,
       "answer": "F",
-      "evidence": "non un viale pedonale, un'isola pedonale"
+      "evidence": "non un'isola pedonale, un viale, un sottopasso o un posto pieno di bambini"
     },
     {
       "id": 91830,
       "answer": "V",
-      "evidence": "È vietato sorpassare un veicolo che si è fermato o ha rallentato a un attraversamento pedonale"
+      "evidence": "Se l'auto davanti si ferma o anche solo rallenta per farli passare, non sorpassarla"
     },
     {
       "id": 91831,
       "answer": "V",
-      "evidence": "Rallenta e sii pronto a fermarti se ci sono pedoni che attraversano."
+      "evidence": "Rallenta e tieniti pronto a fermarti."
     },
     {
       "id": 91832,
       "answer": "V",
-      "evidence": "Attenzione a non tamponare chi davanti a te si ferma per dare la precedenza ai pedoni."
+      "evidence": "stai attento a non tamponarla"
     },
     {
       "id": 91833,
       "answer": "V",
-      "evidence": "Sulle strisce pedonali non ci si può né fermare né sostare"
+      "evidence": "Sulle strisce non ti fermi e non parcheggi"
     },
     {
       "id": 91834,
-      "answer": "V",
-      "evidence": "Chi non dà la precedenza ai pedoni che attraversano sulle strisce perde anche punti della patente."
+      "answer": "?",
+      "evidence": "La lezione non parla di sanzioni né di decurtazione di punti della patente."
     },
     {
       "id": 91835,
       "answer": "F",
-      "evidence": "Il clacson non si usa per far spostare i pedoni."
+      "evidence": "Il clacson non serve a spostarli."
     },
     {
       "id": 91836,
       "answer": "F",
-      "evidence": "La precedenza va data ai pedoni sulle strisce da qualunque lato arrivino, adulti o bambini."
+      "evidence": "da qualunque lato arrivino e di qualunque età"
     },
     {
       "id": 91837,
       "answer": "F",
-      "evidence": "Non sono i pedoni a dover dare la precedenza ai veicoli."
+      "evidence": "Ai pedoni sulle strisce, o che stanno per salirci, dai la precedenza"
     },
     {
       "id": 91838,
       "answer": "F",
-      "evidence": "i conducenti devono dare la precedenza ai pedoni che transitano sugli attraversamenti pedonali"
+      "evidence": "Ai pedoni sulle strisce, o che stanno per salirci, dai la precedenza"
     },
     {
       "id": 91839,
       "answer": "F",
-      "evidence": "La precedenza va data ai pedoni sulle strisce da qualunque lato arrivino"
+      "evidence": "da qualunque lato arrivino e di qualunque età"
     },
     {
       "id": 91840,
       "answer": "F",
-      "evidence": "un'isola pedonale, un sovrappasso o un sottopasso"
+      "evidence": "Annuncia le strisce pedonali"
     },
     {
       "id": 91841,
       "answer": "F",
-      "evidence": "un'isola pedonale, un sovrappasso o un sottopasso"
+      "evidence": "non un'isola pedonale, un viale, un sottopasso o un posto pieno di bambini"
     },
     {
       "id": 91842,
       "answer": "F",
-      "evidence": "questi segnali stanno prima dell'attraversamento, non nel punto esatto in cui si attraversa"
+      "evidence": "Di norma li trovi 150 metri prima dell'attraversamento, non sopra le strisce."
     },
     {
       "id": 91843,
@@ -274,152 +274,162 @@
     {
       "id": 91844,
       "answer": "V",
-      "evidence": "Attraversamento tranviario, pedonale e ciclabile sono di questo tipo: segnali di pericolo."
+      "evidence": "Sono segnali di pericolo, triangoli con la punta in alto"
     },
     {
       "id": 91845,
       "answer": "V",
-      "evidence": "presegnala un passaggio di velocipedi segnato sulla carreggiata"
+      "evidence": "Qui possono sbucare ciclisti che attraversano sulle loro strisce."
     },
     {
       "id": 91846,
       "answer": "V",
-      "evidence": "il segnale avvisa che sta per arrivare un luogo da cui possono sbucare ciclisti"
+      "evidence": "Qui possono sbucare ciclisti che attraversano sulle loro strisce."
     },
     {
       "id": 91847,
       "answer": "V",
-      "evidence": "Di norma i segnali di pericolo si mettono 150 metri prima del punto in cui inizia il pericolo."
+      "evidence": "Il segnale sta di norma 150 metri prima dell'attraversamento, non sopra."
     },
     {
       "id": 91848,
       "answer": "V",
-      "evidence": "Modera la velocità per non essere un pericolo o un intralcio per i ciclisti."
+      "evidence": "vai piano, dai la precedenza ai ciclisti da qualunque lato arrivino"
     },
     {
       "id": 91849,
       "answer": "F",
-      "evidence": "questi segnali stanno prima dell'attraversamento, non nel punto esatto in cui si attraversa"
+      "evidence": "Il segnale sta di norma 150 metri prima dell'attraversamento, non sopra."
     },
     {
       "id": 91850,
       "answer": "F",
-      "evidence": "Non sono segnali di prescrizione"
+      "evidence": "Sono segnali di pericolo, triangoli con la punta in alto: non vietano il passaggio a nessuno, ti avvisano."
     },
     {
       "id": 91851,
       "answer": "F",
-      "evidence": "e non vieta il transito ai ciclisti"
+      "evidence": "non vietano il passaggio a nessuno, ti avvisano"
     },
     {
       "id": 91852,
       "answer": "F",
-      "evidence": "Non indica l'inizio di una pista ciclabile"
+      "evidence": "Non è l'inizio di una pista ciclabile, né una gara, né un'area per ciclomotori."
     },
     {
       "id": 91853,
       "answer": "F",
-      "evidence": "Non indica l'inizio di una pista ciclabile, una gara ciclistica"
+      "evidence": "Non è l'inizio di una pista ciclabile, né una gara, né un'area per ciclomotori."
     },
     {
       "id": 91854,
       "answer": "F",
-      "evidence": "una gara ciclistica o un'area per ciclomotori"
+      "evidence": "Non è l'inizio di una pista ciclabile, né una gara, né un'area per ciclomotori."
     },
     {
       "id": 91855,
       "answer": "V",
-      "evidence": "Modera la velocità per non essere un pericolo o un intralcio per i ciclisti."
+      "evidence": "vai piano, dai la precedenza ai ciclisti da qualunque lato arrivino"
     },
     {
       "id": 91856,
       "answer": "V",
-      "evidence": "Rallenta e sii pronto a fermarti per dare la precedenza ai ciclisti che attraversano"
+      "evidence": "Vale tutto quello che fai coi pedoni | Rallenta e tieniti pronto a fermarti."
     },
     {
       "id": 91857,
       "answer": "V",
-      "evidence": "Non sorpassare chi si è fermato per far attraversare i ciclisti."
+      "evidence": "non sorpassare chi si è fermato per farli passare"
     },
     {
       "id": 91858,
       "answer": "F",
-      "evidence": "il clacson non serve a farli passare in fretta"
+      "evidence": "Vale tutto quello che fai coi pedoni | Il clacson non serve a spostarli."
     },
     {
       "id": 91859,
       "answer": "F",
-      "evidence": "Non sono i ciclisti a dover dare la precedenza ai veicoli"
+      "evidence": "tram, pedoni e ciclisti hanno la precedenza"
     },
     {
       "id": 91860,
       "answer": "F",
-      "evidence": "dare la precedenza ai ciclisti che attraversano, da qualunque lato arrivino"
+      "evidence": "dai la precedenza ai ciclisti da qualunque lato arrivino"
     }
   ],
   "support": [
     {
-      "index": 0,
+      "index": 1000,
       "supported": true,
       "note": ""
     },
     {
-      "index": 2,
+      "index": 1001,
       "supported": true,
       "note": ""
     },
     {
-      "index": 6,
+      "index": 1002,
       "supported": true,
       "note": ""
     },
     {
-      "index": 8,
+      "index": 1003,
       "supported": true,
       "note": ""
     },
     {
-      "index": 9,
+      "index": 1004,
       "supported": true,
       "note": ""
     },
     {
-      "index": 10,
+      "index": 1005,
       "supported": true,
       "note": ""
     },
     {
-      "index": 16,
+      "index": 1006,
       "supported": true,
       "note": ""
     },
     {
-      "index": 17,
+      "index": 1007,
       "supported": true,
       "note": ""
     },
     {
-      "index": 19,
+      "index": 1008,
       "supported": true,
       "note": ""
     },
     {
-      "index": 20,
+      "index": 1009,
       "supported": true,
       "note": ""
     },
     {
-      "index": 21,
+      "index": 1010,
       "supported": true,
       "note": ""
     },
     {
-      "index": 27,
+      "index": 1011,
       "supported": true,
       "note": ""
     },
     {
-      "index": 29,
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1014,
       "supported": true,
       "note": ""
     }

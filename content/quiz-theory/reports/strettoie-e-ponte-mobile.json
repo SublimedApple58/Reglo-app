@@ -1,90 +1,109 @@
 {
-  "gate": "gate-v1",
+  "gate": "gate-v2",
   "topicSlug": "strettoie-e-ponte-mobile",
-  "checkedAt": "2026-12-17T01:02:28.840Z",
-  "blocksHash": "408a5aaefa54685c165f3f4e8daf150ad473f58d7ebabae6bf736f0e00d09337",
+  "checkedAt": "2026-12-18T16:18:07.453Z",
+  "blocksHash": "bcf200486537f04456ee0cd8204e874c7508e951889f52179eae08f8a17853fa",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
     "ok": 54,
     "total": 54,
+    "threshold": 0.9,
     "misses": []
   },
   "quotes": {
-    "found": 11,
-    "total": 11,
+    "found": 12,
+    "total": 12,
     "items": [
       {
-        "index": 0,
+        "index": 1000,
         "source": "reg-art-84",
-        "ref": "Reg. art. 84 c. 1",
+        "ref": "art. 84 c. 1",
         "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto.",
         "textHash": "040248d011f5971f19a9d1d7f1d408e713c4de579104f80dc3d0517644c2b7c0",
-        "found": true
+        "found": true,
+        "claim": "st-triangolo"
       },
       {
-        "index": 5,
+        "index": 1001,
         "source": "reg-art-90",
-        "ref": "Reg. art. 90 c. 1",
+        "ref": "art. 90 c. 1",
         "quote": "Il segnale STRETTOIA SIMMETRICA (fig. II.17) deve essere usato per presegnalare un restringimento simmetrico della carreggiata costituente pericolo per la circolazione stradale.",
         "textHash": "091f7b4e5c9618e61cd7bd289e9da94c3967e70c8d2b56b5311bb2717df305d5",
-        "found": true
+        "found": true,
+        "claim": "st-simmetrica"
       },
       {
-        "index": 9,
+        "index": 1002,
         "source": "reg-art-90",
-        "ref": "Reg. art. 90 c. 2",
+        "ref": "art. 90 c. 2",
         "quote": "I segnali STRETTOIA ASIMMETRICA A SINISTRA (fig. II.18) e STRETTOIA ASIMMETRICA A DESTRA (fig. II.19) devono essere usati quando il restringimento riguarda il lato sinistro o destro della carreggiata.",
         "textHash": "091f7b4e5c9618e61cd7bd289e9da94c3967e70c8d2b56b5311bb2717df305d5",
-        "found": true
+        "found": true,
+        "claim": "st-asimmetrica"
       },
       {
-        "index": 12,
+        "index": 1003,
         "source": "cds-art-141",
-        "ref": "CdS art. 141 c. 3",
-        "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni e delle scuole o di altri luoghi frequentati da fanciulli indicati dagli appositi segnali, nelle forti discese, nei passaggi stretti o ingombrati",
+        "ref": "art. 141 c. 3",
+        "quote": "il conducente deve regolare la velocità … nei passaggi stretti o ingombrati",
         "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
-        "found": true
+        "found": true,
+        "claim": "st-passaggi-stretti"
       },
       {
-        "index": 13,
+        "index": 1004,
         "source": "cds-art-141",
-        "ref": "CdS art. 141 c. 4",
+        "ref": "art. 141 c. 4",
         "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi quando riesce malagevole l'incrocio con altri veicoli",
         "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
-        "found": true
+        "found": true,
+        "claim": "st-incrocio"
       },
       {
-        "index": 15,
+        "index": 1005,
         "source": "reg-art-31",
-        "ref": "Reg. art. 31 c. 3 lett. c",
-        "quote": "Conformemente agli schemi segnaletici di cui all'articolo 30, comma 4, devono essere utilizzati, ove previsti, i seguenti segnali: a) divieto di sorpasso (figg. II.48 e II.52) e limite massimo di velocità (fig. II.50); b) segnali di obbligo: 1) direzione obbligatoria (figg. II.80/a, II.80/b, II.80/c); 2) preavviso di direzione obbligatoria (figure II.80/d, II.80/e); 3) direzioni consentite (figg. II.81/a, II.81/b, II.81/c); 4) passaggio obbligatorio (figg. II.82/a, II.82/b); 5) passaggi consentiti (fig. II.83); c) strettoia (figg. II.384, II.385, II.386)",
+        "ref": "art. 31 c. 1 e 3",
+        "quote": "nel tratto di strada che precede un cantiere o una zona di lavoro … devono essere utilizzati, ove previsti, i seguenti segnali: … c) strettoia (figg. II.384, II.385, II.386)",
         "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560",
-        "found": true
+        "found": true,
+        "claim": "st-cantiere"
       },
       {
-        "index": 25,
+        "index": 1006,
+        "source": "reg-art-31",
+        "ref": "art. 31 c. 1 e 4",
+        "quote": "nel tratto di strada che precede un cantiere o una zona di lavoro … Se ne ricorrono i motivi e le condizioni, devono essere utilizzati anche i seguenti segnali: … f) altri segnali di pericolo ritenuti necessari sempre con colore di fondo giallo",
+        "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560",
+        "found": true,
+        "claim": "st-fondo-giallo"
+      },
+      {
+        "index": 1007,
         "source": "reg-art-91",
-        "ref": "Reg. art. 91 c. 1",
+        "ref": "art. 91 c. 1",
         "quote": "Il segnale PONTE MOBILE (fig. II.20) deve essere usato per presegnalare una struttura stradale mobile comunque manovrabile.",
         "textHash": "e9ac00ba4d42dd27f9c0d1066bd8aaf2c197e85286d5a17d1f9e1452af20ac95",
-        "found": true
+        "found": true,
+        "claim": "st-ponte"
       },
       {
-        "index": 27,
+        "index": 1008,
         "source": "reg-art-91",
-        "ref": "Reg. art. 91 c. 1",
+        "ref": "art. 91 c. 1",
         "quote": "Sotto il segnale potrà essere apposto il primo dei pannelli distanziometrici di cui all'articolo 87, comma 4, con eventuale indicazione degli orari di manovra o di funzionamento su pannello integrativo modello II.3.",
         "textHash": "e9ac00ba4d42dd27f9c0d1066bd8aaf2c197e85286d5a17d1f9e1452af20ac95",
-        "found": true
+        "found": true,
+        "claim": "st-ponte-pannelli"
       },
       {
-        "index": 28,
+        "index": 1009,
         "source": "reg-art-87",
-        "ref": "Reg. art. 87 c. 5",
+        "ref": "art. 87 c. 5",
         "quote": "I pannelli distanziometrici devono portare rispettivamente 3, 2 e 1 barre rosse su fondo bianco",
         "textHash": "f24962ef798f8ff569028ea2fb216ac090eb8b414872d83e68935eb2633ae0bd",
-        "found": true
+        "found": true,
+        "claim": "st-barre"
       },
       {
         "index": null,
@@ -105,11 +124,12 @@
     ]
   },
   "support": {
-    "ok": 9,
-    "total": 9,
+    "ok": 10,
+    "total": 10,
     "notSupported": []
   },
   "structure": [],
+  "warnings": [],
   "hintOverlap": {
     "sharedEightWordSequences": 0,
     "examples": []
@@ -117,11 +137,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 22199,
-    "outputTokens": 4409,
+    "inputTokens": 20147,
+    "outputTokens": 4260,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1665
+    "listCostUsd": 0.1552
   }
 }

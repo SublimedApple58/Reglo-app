@@ -1,271 +1,275 @@
 {
-  "model": "openai:gpt-5.5-2026-04-23/verifier-v3",
-  "checkedAt": "2026-12-17T00:05:36.793Z",
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T16:17:04.676Z",
   "usage": {
-    "calls": 9,
-    "inputTokens": 23779,
-    "outputTokens": 10821
+    "calls": 3,
+    "inputTokens": 27473,
+    "outputTokens": 7533,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2505
   },
   "answers": [
     {
       "id": 91598,
       "answer": "V",
-      "evidence": "Curva a destra: una sola curva pericolosa verso destra."
+      "evidence": "Segnale: Curva a destra"
     },
     {
       "id": 91599,
       "answer": "V",
-      "evidence": "di norma li trovi 150 metri prima dell'inizio della curva"
+      "evidence": "Di norma li trovi 150 metri prima"
     },
     {
       "id": 91600,
       "answer": "V",
-      "evidence": "Anche il segnale di curva a destra può essere integrato con un pannello con la scritta TORNANTE."
+      "evidence": "il pannello TORNANTE può stare anche sotto la curva a destra"
     },
     {
       "id": 91601,
       "answer": "V",
-      "evidence": "Preannunciano un tratto di strada pericoloso perché non è dritto e la visibilità è ridotta"
+      "evidence": "arriva una curva pericolosa, perché stretta o perché si vede poco"
     },
     {
       "id": 91602,
       "answer": "V",
-      "evidence": "bisogna moderare la velocità."
+      "evidence": "ti dicono come gira la strada, e tu rallenti"
     },
     {
       "id": 91603,
       "answer": "V",
-      "evidence": "Preannunciano un tratto di strada pericoloso perché non è dritto e la visibilità è ridotta"
+      "evidence": "Quattro segnali di pericolo ti avvisano che arriva una curva pericolosa"
     },
     {
       "id": 91604,
       "answer": "F",
-      "evidence": "Curva a destra: una sola curva pericolosa verso destra. | Una curva sola non è una serie di curve."
+      "evidence": "Una curva sola piega una volta, a destra o a sinistra"
     },
     {
       "id": 91605,
       "answer": "F",
-      "evidence": "non obbligano a svoltare"
+      "evidence": "Non ti obbligano a svoltare e non te lo vietano"
     },
     {
       "id": 91606,
       "answer": "F",
-      "evidence": "Sono segnali di pericolo, non di prescrizione né di obbligo"
+      "evidence": "Quattro segnali di pericolo ti avvisano"
     },
     {
       "id": 91607,
       "answer": "F",
-      "evidence": "Questi segnali non indicano salite"
+      "evidence": "Annunciano solo curve e visibilità ridotta: niente salite o discese"
     },
     {
       "id": 91608,
       "answer": "F",
-      "evidence": "Questi segnali non indicano salite, discese, cambi di corsia"
+      "evidence": "Annunciano solo curve e visibilità ridotta"
     },
     {
       "id": 91609,
       "answer": "F",
-      "evidence": "Curva a destra: una sola curva pericolosa verso destra."
+      "evidence": "Segnale: Curva a destra"
     },
     {
       "id": 91610,
       "answer": "F",
-      "evidence": "non obbligano a tenere la sinistra | stai il più vicino possibile al margine destro"
+      "evidence": "stai il più vicino possibile al margine destro, non alla striscia di mezzo"
     },
     {
       "id": 91611,
       "answer": "F",
-      "evidence": "di norma li trovi 150 metri prima dell'inizio della curva, non a pochi metri."
+      "evidence": "Di norma li trovi 150 metri prima"
     },
     {
       "id": 91612,
       "answer": "V",
-      "evidence": "su una strada a doppio senso con due sole corsie, in curva, stai il più vicino possibile al margine destro"
+      "evidence": "Su una strada a doppio senso con due sole corsie stai il più vicino possibile al margine destro"
     },
     {
       "id": 91613,
       "answer": "V",
-      "evidence": "Segnale: Curva a destra | Regola la velocità in base alla visibilità e al raggio della curva (o delle curve), e alle condizioni di carico del veicolo."
+      "evidence": "Regola la velocità su visibilità, raggio della curva e carico"
     },
     {
       "id": 91614,
       "answer": "V",
-      "evidence": "Segnale: Curva a destra | Con strada bagnata o pioggia percorri le curve con più attenzione."
+      "evidence": "Con pioggia o strada bagnata vai ancora più piano"
     },
     {
       "id": 91615,
       "answer": "V",
-      "evidence": "Segnale: Curva a destra | Sulla strada a doppio senso con due sole corsie il sorpasso in curva è vietato per tutti i veicoli"
+      "evidence": "Su strada a due corsie e doppio senso, in curva il sorpasso è vietato a tutti"
     },
     {
       "id": 91616,
       "answer": "V",
-      "evidence": "Segnale: Curva a destra | Con il «ruotino» (ruota di soccorso) puoi passare, ma ad andatura particolarmente moderata."
+      "evidence": "con il ruotino molto piano"
     },
     {
       "id": 91617,
       "answer": "F",
-      "evidence": "Sulla strada a doppio senso con due sole corsie il sorpasso in curva è vietato per tutti i veicoli: anche per motocicli, ciclomotori o un veicolo molto lento, anche di giorno, sia invadendo la corsia opposta sia restando dentro la striscia continua."
+      "evidence": "Lì non sorpassi nessuno: né moto, né ciclomotori"
     },
     {
       "id": 91618,
       "answer": "F",
-      "evidence": "su una strada a doppio senso con due sole corsie, in curva, stai il più vicino possibile al margine destro, non alla striscia che separa i sensi di marcia"
+      "evidence": "stai il più vicino possibile al margine destro, non alla striscia di mezzo"
     },
     {
       "id": 91619,
       "answer": "F",
-      "evidence": "Nelle curve segnalate non è consentita la fermata (non è vero che si può fermarsi ma non sostare)"
+      "evidence": "In curva non puoi fermarti, sostare né invertire la marcia"
     },
     {
       "id": 91620,
       "answer": "F",
-      "evidence": "Sulla strada a doppio senso con due sole corsie il sorpasso in curva è vietato per tutti i veicoli: anche per motocicli, ciclomotori o un veicolo molto lento, anche di giorno, sia invadendo la corsia opposta"
+      "evidence": "Lì non sorpassi nessuno: né moto, né ciclomotori"
     },
     {
       "id": 91621,
       "answer": "F",
-      "evidence": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle curve."
+      "evidence": "In curva non puoi fermarti, sostare né invertire la marcia"
     },
     {
       "id": 91622,
       "answer": "F",
-      "evidence": "Nelle curve segnalate non è consentita la fermata (non è vero che si può fermarsi ma non sostare), né l'inversione di marcia, né la manovra di retromarcia."
+      "evidence": "una retromarcia lì è un rischio inutile: chi arriva non ti vede"
     },
     {
       "id": 91623,
       "answer": "F",
-      "evidence": "Sulla strada a doppio senso con due sole corsie il sorpasso in curva è vietato per tutti i veicoli: anche per motocicli, ciclomotori o un veicolo molto lento, anche di giorno, sia invadendo la corsia opposta sia restando dentro la striscia continua."
+      "evidence": "Lì non sorpassi nessuno: né moto, né ciclomotori"
     },
     {
       "id": 91624,
       "answer": "V",
-      "evidence": "Segnale: Curva a sinistra | Sono segnali di pericolo: triangolo equilatero con un vertice verso l'alto."
+      "evidence": "Quattro segnali di pericolo ti avvisano che arriva una curva pericolosa"
     },
     {
       "id": 91625,
       "answer": "V",
-      "evidence": "Segnale: Curva a sinistra | Curva a sinistra: una sola curva pericolosa verso sinistra, con visibilità limitata."
+      "evidence": "Segnale: Curva a sinistra"
     },
     {
       "id": 91626,
       "answer": "V",
-      "evidence": "Segnale: Curva a sinistra | Preannunciano un tratto di strada pericoloso perché non è dritto e la visibilità è ridotta"
+      "evidence": "arriva una curva pericolosa, perché stretta o perché si vede poco"
     },
     {
       "id": 91627,
       "answer": "V",
-      "evidence": "Segnale: Curva a sinistra | Curva a sinistra: una sola curva pericolosa verso sinistra, con visibilità limitata."
+      "evidence": "Segnale: Curva a sinistra | perché stretta o perché si vede poco"
     },
     {
       "id": 91628,
       "answer": "V",
-      "evidence": "[Segnale: Curva a sinistra] | Di norma i segnali di pericolo si mettono a 150 metri dal punto in cui inizia il pericolo segnalato. | Curva a sinistra: una sola curva pericolosa verso sinistra, con visibilità limitata."
+      "evidence": "Di norma li trovi 150 metri prima"
     },
     {
       "id": 91629,
       "answer": "V",
-      "evidence": "[Segnale: Curva a sinistra] | Preannunciano un tratto di strada pericoloso perché non è dritto e la visibilità è ridotta"
+      "evidence": "Annunciano solo curve e visibilità ridotta"
     },
     {
       "id": 91630,
       "answer": "V",
-      "evidence": "[Segnale: Curva a sinistra] | Modera la velocità per poterti fermare se c'è un ostacolo improvviso dopo la curva."
+      "evidence": "devi poterti fermare se dopo la curva c'è un ostacolo"
     },
     {
       "id": 91631,
       "answer": "F",
-      "evidence": "Sono segnali di pericolo, non di prescrizione né di obbligo"
+      "evidence": "Quattro segnali di pericolo ti avvisano"
     },
     {
       "id": 91632,
       "answer": "F",
-      "evidence": "Questi segnali non indicano salite, discese, cambi di corsia, ostacoli da aggirare, rotatorie o deviazioni per cantiere."
+      "evidence": "Annunciano solo curve e visibilità ridotta: niente ... ostacoli"
     },
     {
       "id": 91633,
       "answer": "F",
-      "evidence": "Sono segnali di pericolo, non di prescrizione né di obbligo: non obbligano a svoltare, non vietano di svoltare"
+      "evidence": "Non ti obbligano a svoltare e non te lo vietano"
     },
     {
       "id": 91634,
       "answer": "F",
-      "evidence": "Sono segnali di pericolo, non di prescrizione né di obbligo: non obbligano a svoltare, non vietano di svoltare, non obbligano a tenere la sinistra."
+      "evidence": "stai il più vicino possibile al margine destro"
     },
     {
       "id": 91635,
       "answer": "F",
-      "evidence": "in curva, stai il più vicino possibile al margine destro, non alla striscia che separa i sensi di marcia"
+      "evidence": "stai il più vicino possibile al margine destro, non alla striscia di mezzo"
     },
     {
       "id": 91636,
       "answer": "F",
-      "evidence": "Questi segnali non indicano salite, discese, cambi di corsia, ostacoli da aggirare, rotatorie o deviazioni per cantiere."
+      "evidence": "Annunciano solo curve e visibilità ridotta: niente ... rotatorie"
     },
     {
       "id": 91637,
       "answer": "F",
-      "evidence": "Sono segnali di pericolo, non di prescrizione né di obbligo"
+      "evidence": "Quattro segnali di pericolo ti avvisano"
     },
     {
       "id": 91638,
       "answer": "F",
-      "evidence": "Questi segnali non indicano salite, discese, cambi di corsia, ostacoli da aggirare, rotatorie o deviazioni per cantiere."
+      "evidence": "niente ... deviazioni per lavori o uscite autostradali"
     },
     {
       "id": 91639,
       "answer": "V",
-      "evidence": "su una strada a doppio senso con due sole corsie, in curva, stai il più vicino possibile al margine destro"
+      "evidence": "Su una strada a doppio senso con due sole corsie stai il più vicino possibile al margine destro"
     },
     {
       "id": 91640,
       "answer": "V",
-      "evidence": "Regola la velocità in base alla visibilità e al raggio della curva (o delle curve), e alle condizioni di carico del veicolo."
+      "evidence": "Regola la velocità su visibilità, raggio della curva e carico"
     },
     {
       "id": 91641,
       "answer": "V",
-      "evidence": "Con strada bagnata o pioggia percorri le curve con più attenzione."
+      "evidence": "Con pioggia o strada bagnata vai ancora più piano"
     },
     {
       "id": 91642,
       "answer": "V",
-      "evidence": "Sulla strada a doppio senso con due sole corsie il sorpasso in curva è vietato per tutti i veicoli"
+      "evidence": "Su strada a due corsie e doppio senso, in curva il sorpasso è vietato a tutti"
     },
     {
       "id": 91643,
       "answer": "V",
-      "evidence": "Con il «ruotino» (ruota di soccorso) puoi passare, ma ad andatura particolarmente moderata."
+      "evidence": "con il ruotino molto piano"
     },
     {
       "id": 91644,
       "answer": "F",
-      "evidence": "In curva i veicoli si tengono il più vicino possibile al margine destro, tranne su strade a due carreggiate separate, con almeno due corsie per senso di marcia o a senso unico. | Sulla strada a senso unico questo obbligo non c'è."
+      "evidence": "Il margine destro obbligato in curva vale sul doppio senso, non sul senso unico"
     },
     {
       "id": 91645,
       "answer": "F",
-      "evidence": "Nelle curve segnalate non è consentita la fermata (non è vero che si può fermarsi ma non sostare), né l'inversione di marcia, né la manovra di retromarcia."
+      "evidence": "In curva non puoi fermarti, sostare né invertire la marcia"
     },
     {
       "id": 91646,
       "answer": "F",
-      "evidence": "Sulla strada a doppio senso con due sole corsie il sorpasso in curva è vietato per tutti i veicoli: anche per motocicli, ciclomotori o un veicolo molto lento, anche di giorno, sia invadendo la corsia opposta sia restando dentro la striscia continua."
+      "evidence": "Lì non sorpassi nessuno: né moto, né ciclomotori"
     },
     {
       "id": 91647,
       "answer": "F",
-      "evidence": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle curve."
+      "evidence": "In curva non puoi fermarti, sostare né invertire la marcia"
     },
     {
       "id": 91648,
       "answer": "F",
-      "evidence": "Nelle curve segnalate non è consentita la fermata (non è vero che si può fermarsi ma non sostare), né l'inversione di marcia, né la manovra di retromarcia."
+      "evidence": "una retromarcia lì è un rischio inutile: chi arriva non ti vede"
     },
     {
       "id": 91649,
       "answer": "F",
-      "evidence": "Con il «ruotino» (ruota di soccorso) puoi passare, ma ad andatura particolarmente moderata."
+      "evidence": "con il ruotino molto piano"
     },
     {
       "id": 91650,
@@ -275,132 +279,132 @@
     {
       "id": 91651,
       "answer": "V",
-      "evidence": "La doppia curva è un tratto non rettilineo che limita la visibilità: due curve pericolose di seguito, la prima dalla parte indicata dal disegno."
+      "evidence": "arriva una curva pericolosa, perché stretta o perché si vede poco"
     },
     {
       "id": 91652,
       "answer": "V",
-      "evidence": "Così la doppia curva, con il pannello TORNANTI, preannuncia la presenza di tornanti."
+      "evidence": "Il pannello TORNANTI annuncia una serie di tornanti"
     },
     {
       "id": 91653,
       "answer": "V",
-      "evidence": "Modera la velocità per poterti fermare se c'è un ostacolo improvviso dopo la curva."
+      "evidence": "devi poterti fermare se dopo la curva c'è un ostacolo"
     },
     {
       "id": 91654,
       "answer": "V",
-      "evidence": "Immagine: Doppia curva con pannello ESTESA (frecce verso l'alto ai lati): serie di curve pericolose lunga 2,8 km. Il segnale può avere questo pannello"
+      "evidence": "Immagine: Con le frecce: curve per 2,8 km"
     },
     {
       "id": 91655,
       "answer": "V",
-      "evidence": "Sono segnali di pericolo: triangolo equilatero con un vertice verso l'alto."
+      "evidence": "Quattro segnali di pericolo ti avvisano"
     },
     {
       "id": 91656,
       "answer": "V",
-      "evidence": "Di norma i segnali di pericolo si mettono a 150 metri dal punto in cui inizia il pericolo segnalato. | Segnale: Doppia curva, la prima a destra"
+      "evidence": "Di norma li trovi 150 metri prima"
     },
     {
       "id": 91657,
       "answer": "V",
-      "evidence": "Preannunciano un tratto di strada pericoloso perché non è dritto e la visibilità è ridotta: bisogna moderare la velocità."
+      "evidence": "ti dicono come gira la strada, e tu rallenti"
     },
     {
       "id": 91658,
       "answer": "F",
-      "evidence": "Non indica incroci, confluenze, strettoie, discese, dossi, strada deformata o sdrucciolevole, deviazioni per lavori o uscite autostradali."
+      "evidence": "niente ... deviazioni per lavori o uscite autostradali"
     },
     {
       "id": 91659,
       "answer": "F",
-      "evidence": "Non indica incroci, confluenze, strettoie, discese, dossi, strada deformata o sdrucciolevole, deviazioni per lavori o uscite autostradali."
+      "evidence": "niente ... deviazioni per lavori o uscite autostradali"
     },
     {
       "id": 91660,
       "answer": "F",
-      "evidence": "Non indica incroci, confluenze, strettoie, discese, dossi, strada deformata o sdrucciolevole, deviazioni per lavori o uscite autostradali."
+      "evidence": "niente salite o discese"
     },
     {
       "id": 91661,
       "answer": "F",
-      "evidence": "Non indica incroci, confluenze, strettoie, discese, dossi, strada deformata o sdrucciolevole, deviazioni per lavori o uscite autostradali."
+      "evidence": "niente ... fondo sdrucciolevole o deformato"
     },
     {
       "id": 91662,
       "answer": "F",
-      "evidence": "Non indica incroci, confluenze, strettoie, discese, dossi, strada deformata o sdrucciolevole, deviazioni per lavori o uscite autostradali."
+      "evidence": "niente salite o discese, incroci"
     },
     {
       "id": 91663,
       "answer": "F",
-      "evidence": "Non indica incroci, confluenze, strettoie, discese, dossi, strada deformata o sdrucciolevole, deviazioni per lavori o uscite autostradali."
+      "evidence": "niente ... fondo sdrucciolevole o deformato"
     },
     {
       "id": 91664,
       "answer": "F",
-      "evidence": "Il pannello «3,8 km» senza frecce non indica un tratto lungo 3,8 km con una serie di curve: è una distanza."
+      "evidence": "Senza frecce: il pericolo comincia fra 3,8 km"
     },
     {
       "id": 91665,
       "answer": "V",
-      "evidence": "su una strada a doppio senso con due sole corsie, in curva, stai il più vicino possibile al margine destro"
+      "evidence": "Su una strada a doppio senso con due sole corsie stai il più vicino possibile al margine destro"
     },
     {
       "id": 91666,
       "answer": "V",
-      "evidence": "Regola la velocità in base alla visibilità e al raggio della curva (o delle curve), e alle condizioni di carico del veicolo."
+      "evidence": "Regola la velocità su visibilità, raggio della curva e carico"
     },
     {
       "id": 91667,
       "answer": "V",
-      "evidence": "Con strada bagnata o pioggia percorri le curve con più attenzione."
+      "evidence": "Con pioggia o strada bagnata vai ancora più piano"
     },
     {
       "id": 91668,
       "answer": "V",
-      "evidence": "La velocità va regolata tenendo conto anche del carico del veicolo e delle condizioni della strada."
+      "evidence": "Regola la velocità su visibilità, raggio della curva e carico"
     },
     {
       "id": 91669,
       "answer": "V",
-      "evidence": "Sulla strada a doppio senso con due sole corsie il sorpasso in curva è vietato per tutti i veicoli"
+      "evidence": "Su strada a due corsie e doppio senso, in curva il sorpasso è vietato a tutti"
     },
     {
       "id": 91670,
       "answer": "V",
-      "evidence": "fai particolare attenzione ai veicoli che arrivano dal senso opposto."
+      "evidence": "e guarda chi arriva di fronte"
     },
     {
       "id": 91671,
       "answer": "F",
-      "evidence": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle curve."
+      "evidence": "In curva non puoi fermarti, sostare né invertire la marcia"
     },
     {
       "id": 91672,
       "answer": "F",
-      "evidence": "Sulla strada a doppio senso con due sole corsie il sorpasso in curva è vietato per tutti i veicoli: anche per motocicli, ciclomotori o un veicolo molto lento, anche di giorno"
+      "evidence": "né veicoli lentissimi, nemmeno di giorno"
     },
     {
       "id": 91673,
       "answer": "F",
-      "evidence": "Segnale: Doppia curva, la prima a destra | Nelle curve segnalate non è consentita la fermata (non è vero che si può fermarsi ma non sostare), né l'inversione di marcia, né la manovra di retromarcia."
+      "evidence": "una retromarcia lì è un rischio inutile: chi arriva non ti vede"
     },
     {
       "id": 91674,
       "answer": "F",
-      "evidence": "Segnale: Doppia curva, la prima a destra | Nella doppia curva la velocità moderata vale per tutte le curve, non solo per la prima."
+      "evidence": "Nella doppia curva la prudenza vale per tutte le curve, non solo per la prima"
     },
     {
       "id": 91675,
       "answer": "F",
-      "evidence": "Segnale: Doppia curva, la prima a destra | Nelle curve segnalate non è consentita la fermata (non è vero che si può fermarsi ma non sostare), né l'inversione di marcia, né la manovra di retromarcia."
+      "evidence": "In curva non puoi fermarti, sostare né invertire la marcia"
     },
     {
       "id": 91676,
       "answer": "F",
-      "evidence": "Segnale: Doppia curva, la prima a destra | Sulla strada a doppio senso con due sole corsie il sorpasso in curva è vietato per tutti i veicoli: anche per motocicli, ciclomotori o un veicolo molto lento"
+      "evidence": "Lì non sorpassi nessuno: né moto, né ciclomotori"
     },
     {
       "id": 91677,
@@ -410,182 +414,187 @@
     {
       "id": 91678,
       "answer": "V",
-      "evidence": "La doppia curva è un tratto non rettilineo che limita la visibilità"
+      "evidence": "arriva una curva pericolosa, perché stretta o perché si vede poco"
     },
     {
       "id": 91679,
       "answer": "V",
-      "evidence": "Una serie di tornanti si segnala con la doppia curva (secondo la prima curva) più un pannello integrativo apposito."
+      "evidence": "Per tante curve di fila si usa la doppia curva, scelta in base alla prima, con un pannello sotto. Il pannello TORNANTI annuncia una serie di tornanti"
     },
     {
       "id": 91680,
       "answer": "V",
-      "evidence": "Segnale: Doppia curva, la prima a sinistra | Sono segnali di pericolo: triangolo equilatero con un vertice verso l'alto."
+      "evidence": "Quattro segnali di pericolo ti avvisano"
     },
     {
       "id": 91681,
       "answer": "V",
-      "evidence": "Segnale: Doppia curva, la prima a sinistra | Di norma i segnali di pericolo si mettono a 150 metri dal punto in cui inizia il pericolo segnalato. | due curve pericolose di seguito, la prima dalla parte indicata dal disegno"
+      "evidence": "Di norma li trovi 150 metri prima"
     },
     {
       "id": 91682,
       "answer": "V",
-      "evidence": "Preannunciano un tratto di strada pericoloso perché non è dritto e la visibilità è ridotta: bisogna moderare la velocità."
+      "evidence": "ti dicono come gira la strada, e tu rallenti"
     },
     {
       "id": 91683,
       "answer": "F",
-      "evidence": "Segnale: Doppia curva, la prima a sinistra | Non indica incroci, confluenze, strettoie, discese, dossi, strada deformata o sdrucciolevole, deviazioni per lavori o uscite autostradali."
+      "evidence": "niente salite o discese, incroci, confluenze"
     },
     {
       "id": 91684,
       "answer": "F",
-      "evidence": "Segnale: Doppia curva, la prima a sinistra | Non indica incroci, confluenze, strettoie, discese, dossi, strada deformata o sdrucciolevole, deviazioni per lavori o uscite autostradali."
+      "evidence": "niente ... strettoie, dossi"
     },
     {
       "id": 91685,
       "answer": "F",
-      "evidence": "Segnale: Doppia curva, la prima a sinistra | Non indica incroci, confluenze, strettoie, discese, dossi, strada deformata o sdrucciolevole, deviazioni per lavori o uscite autostradali."
+      "evidence": "niente ... fondo sdrucciolevole o deformato"
     },
     {
       "id": 91686,
       "answer": "F",
-      "evidence": "Segnale: Doppia curva, la prima a sinistra | Non indica incroci, confluenze, strettoie, discese, dossi, strada deformata o sdrucciolevole, deviazioni per lavori o uscite autostradali."
+      "evidence": "niente ... strettoie, dossi"
     },
     {
       "id": 91687,
       "answer": "F",
-      "evidence": "Segnale: Doppia curva, la prima a sinistra | Non indica incroci, confluenze, strettoie, discese, dossi, strada deformata o sdrucciolevole, deviazioni per lavori o uscite autostradali."
+      "evidence": "niente ... deviazioni per lavori o uscite autostradali"
     },
     {
       "id": 91688,
       "answer": "F",
-      "evidence": "Segnale: Doppia curva, la prima a sinistra | Non indica incroci, confluenze, strettoie, discese, dossi, strada deformata o sdrucciolevole"
+      "evidence": "niente ... fondo sdrucciolevole o deformato"
     },
     {
       "id": 91689,
       "answer": "V",
-      "evidence": "Segnale: Doppia curva, la prima a sinistra | su una strada a doppio senso con due sole corsie, in curva, stai il più vicino possibile al margine destro"
+      "evidence": "Su una strada a doppio senso con due sole corsie stai il più vicino possibile al margine destro"
     },
     {
       "id": 91690,
       "answer": "V",
-      "evidence": "Segnale: Doppia curva, la prima a sinistra | Regola la velocità in base alla visibilità e al raggio della curva (o delle curve)"
+      "evidence": "Regola la velocità su visibilità, raggio della curva e carico"
     },
     {
       "id": 91691,
       "answer": "V",
-      "evidence": "Segnale: Doppia curva, la prima a sinistra | Con strada bagnata o pioggia percorri le curve con più attenzione."
+      "evidence": "Con pioggia o strada bagnata vai ancora più piano"
     },
     {
       "id": 91692,
       "answer": "V",
-      "evidence": "Segnale: Doppia curva, la prima a sinistra | La velocità va regolata tenendo conto anche del carico del veicolo e delle condizioni della strada."
+      "evidence": "Regola la velocità su visibilità, raggio della curva e carico"
     },
     {
       "id": 91693,
       "answer": "V",
-      "evidence": "Segnale: Doppia curva, la prima a sinistra | Sulla strada a doppio senso con due sole corsie il sorpasso in curva è vietato per tutti i veicoli"
+      "evidence": "Su strada a due corsie e doppio senso, in curva il sorpasso è vietato a tutti"
     },
     {
       "id": 91694,
       "answer": "V",
-      "evidence": "Segnale: Doppia curva, la prima a sinistra | fai particolare attenzione ai veicoli che arrivano dal senso opposto."
+      "evidence": "e guarda chi arriva di fronte"
     },
     {
       "id": 91695,
       "answer": "F",
-      "evidence": "Segnale: Doppia curva, la prima a sinistra | L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle curve."
+      "evidence": "In curva non puoi fermarti, sostare né invertire la marcia"
     },
     {
       "id": 91696,
       "answer": "F",
-      "evidence": "Segnale: Doppia curva, la prima a sinistra | Sulla strada a doppio senso con due sole corsie il sorpasso in curva è vietato per tutti i veicoli: anche per motocicli, ciclomotori o un veicolo molto lento"
+      "evidence": "né veicoli lentissimi, nemmeno di giorno"
     },
     {
       "id": 91697,
       "answer": "F",
-      "evidence": "Segnale: Doppia curva, la prima a sinistra | né l'inversione di marcia, né la manovra di retromarcia."
+      "evidence": "una retromarcia lì è un rischio inutile: chi arriva non ti vede"
     },
     {
       "id": 91698,
       "answer": "F",
-      "evidence": "Segnale: Doppia curva, la prima a sinistra | Nella doppia curva la velocità moderata vale per tutte le curve, non solo per la prima."
+      "evidence": "Nella doppia curva la prudenza vale per tutte le curve, non solo per la prima"
     },
     {
       "id": 91699,
       "answer": "F",
-      "evidence": "Segnale: Doppia curva, la prima a sinistra | Nelle curve segnalate non è consentita la fermata"
+      "evidence": "In curva non puoi fermarti, sostare né invertire la marcia"
     },
     {
       "id": 91700,
       "answer": "F",
-      "evidence": "Segnale: Doppia curva, la prima a sinistra | Sulla strada a doppio senso con due sole corsie il sorpasso in curva è vietato per tutti i veicoli: anche per motocicli, ciclomotori"
+      "evidence": "Lì non sorpassi nessuno: né moto, né ciclomotori"
     }
   ],
   "support": [
     {
-      "index": 1,
+      "index": 1000,
       "supported": true,
       "note": ""
     },
     {
-      "index": 2,
+      "index": 1001,
       "supported": true,
       "note": ""
     },
     {
-      "index": 4,
+      "index": 1002,
       "supported": true,
       "note": ""
     },
     {
-      "index": 15,
+      "index": 1003,
       "supported": true,
       "note": ""
     },
     {
-      "index": 16,
+      "index": 1004,
       "supported": true,
       "note": ""
     },
     {
-      "index": 18,
+      "index": 1005,
       "supported": true,
       "note": ""
     },
     {
-      "index": 23,
+      "index": 1006,
       "supported": true,
       "note": ""
     },
     {
-      "index": 24,
+      "index": 1007,
       "supported": true,
       "note": ""
     },
     {
-      "index": 25,
+      "index": 1008,
       "supported": true,
       "note": ""
     },
     {
-      "index": 27,
+      "index": 1009,
       "supported": true,
       "note": ""
     },
     {
-      "index": 29,
+      "index": 1010,
       "supported": true,
       "note": ""
     },
     {
-      "index": 31,
+      "index": 1011,
       "supported": true,
       "note": ""
     },
     {
-      "index": 32,
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
       "supported": true,
       "note": ""
     }

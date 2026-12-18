@@ -2,8 +2,8 @@
   "topicSlug": "semafori",
   "chapterNumber": 2,
   "title": "Semaforo verticale e orizzontale",
-  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
-  "inputs": "Regolamento artt. 31, 81, 84, 99; CdS art. 141 (snapshot Normattiva); le domande ministeriali dei codici 02046 e 02054 per la condotta di guida. Nessuna spiegazione di terzi.",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 31, 81, 84, 99; CdS art. 141 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 02046 e 02054; figure del banco 034, 035. Nessuna spiegazione di terzi.",
   "basis": "law",
   "programRefs": [
     {
@@ -12,32 +12,62 @@
       "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
     }
   ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sem-triangolo",
+      "text": "I segnali di pericolo sono triangoli equilateri con un vertice verso l'alto.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 1",
+      "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto."
+    },
+    {
+      "id": "sem-impianto",
+      "text": "Il segnale semaforo annuncia un impianto semaforico e sulle strade extraurbane è obbligatorio.",
+      "source": "reg-art-99",
+      "ref": "art. 99 c. 1",
+      "quote": "Il segnale SEMAFORO deve essere usato per presegnalare un impianto semaforico. Il suo impiego è obbligatorio sulle strade extraurbane."
+    },
+    {
+      "id": "sem-disposizione",
+      "text": "I tre dischi del segnale stanno in verticale o in orizzontale, come le luci del semaforo a cui si riferisce.",
+      "source": "reg-art-99",
+      "ref": "art. 99 c. 3",
+      "quote": "I tre dischi possono essere disposti in verticale (fig. II.31/a) o in orizzontale (fig. II.31/b) a seconda della disposizione effettiva delle lanterne del semaforo cui il segnale si riferisce."
+    },
+    {
+      "id": "sem-disco-giallo",
+      "text": "Nel segnale, il disco giallo può essere sostituito da una luce gialla lampeggiante.",
+      "source": "reg-art-99",
+      "ref": "art. 99 c. 2",
+      "quote": "Il disco giallo può essere sostituito con un segnale luminoso giallo lampeggiante."
+    },
+    {
+      "id": "sem-150",
+      "text": "Di norma i segnali di pericolo si mettono 150 metri prima del pericolo.",
+      "source": "reg-art-81",
+      "ref": "art. 81 c. 7",
+      "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato."
+    },
+    {
+      "id": "sem-fermarsi",
+      "text": "Chi guida deve sempre essere in grado di fermare in tempo il veicolo davanti a un ostacolo prevedibile.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
+    },
+    {
+      "id": "sem-fondo-giallo",
+      "text": "Nei cantieri stradali, se servono, si usano anche altri segnali di pericolo, sempre con il fondo giallo.",
+      "source": "reg-art-31",
+      "ref": "art. 31 c. 4",
+      "quote": "Se ne ricorrono i motivi e le condizioni, devono essere utilizzati anche i seguenti segnali … condizioni locali del cantiere stradale … altri segnali di pericolo ritenuti necessari sempre con colore di fondo giallo"
+    }
+  ],
   "blocks": [
     {
       "type": "text",
-      "text": "Il segnale Semaforo avvisa che più avanti c'è un impianto semaforico. Ne esistono due versioni: con i tre dischi uno sopra l'altro (in verticale) o uno accanto all'altro (in orizzontale)."
-    },
-    {
-      "type": "rule",
-      "text": "È un segnale di pericolo: ha la forma di un triangolo equilatero con un vertice verso l'alto.",
-      "source": {
-        "source": "reg-art-84",
-        "ref": "Reg. art. 84 c. 1",
-        "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Il segnale Semaforo si usa per presegnalare un impianto semaforico. Sulle strade extraurbane il suo impiego è obbligatorio.",
-      "source": {
-        "source": "reg-art-99",
-        "ref": "Reg. art. 99 c. 1",
-        "quote": "Il segnale SEMAFORO deve essere usato per presegnalare un impianto semaforico. Il suo impiego è obbligatorio sulle strade extraurbane."
-      }
-    },
-    {
-      "type": "text",
-      "text": "Quindi sulle strade extraurbane, prima di un semaforo, il segnale c'è sempre: lì è obbligatorio."
+      "text": "Il triangolo con le tre luci, rossa, gialla e verde, ti avvisa che più avanti c'è un semaforo. È un segnale di pericolo: di norma lo trovi circa 150 metri prima, giusto il tempo per prepararti. Fuori città, sulle strade extraurbane, prima di un semaforo c'è sempre, perché lì è obbligatorio."
     },
     {
       "type": "heading",
@@ -54,81 +84,41 @@
       "name": "Semaforo con le luci in orizzontale"
     },
     {
-      "type": "rule",
-      "text": "I tre dischi del segnale si dispongono in verticale o in orizzontale, come sono disposte davvero le lanterne del semaforo a cui il segnale si riferisce.",
-      "source": {
-        "source": "reg-art-99",
-        "ref": "Reg. art. 99 c. 3",
-        "quote": "I tre dischi possono essere disposti in verticale (fig. II.31/a) o in orizzontale (fig. II.31/b) a seconda della disposizione effettiva delle lanterne del semaforo cui il segnale si riferisce."
-      }
+      "type": "text",
+      "text": "Il disegno copia il semaforo che trovi davvero. Dischi uno sopra l'altro: le luci del semaforo sono in verticale. Dischi in fila uno accanto all'altro: le luci sono in orizzontale."
     },
     {
       "type": "text",
-      "text": "Dischi uno sopra l'altro: più avanti trovi un semaforo con le luci in verticale. Dischi in fila uno accanto all'altro: un semaforo con le luci in orizzontale."
+      "text": "Nel segnale il disco giallo può essere una vera luce gialla che lampeggia, per farsi notare di più. Solo il giallo: il disco rosso non diventa mai una luce rossa lampeggiante."
     },
     {
       "type": "heading",
-      "text": "Il disco giallo"
+      "text": "Cosa fai quando lo vedi"
     },
     {
-      "type": "rule",
-      "text": "I tre dischi (rosso, giallo e verde) sono rifrangenti. Il disco giallo può essere sostituito con una luce gialla lampeggiante.",
-      "source": {
-        "source": "reg-art-99",
-        "ref": "Reg. art. 99 c. 2",
-        "quote": "I tre dischi, rosso, giallo e verde, del simbolo del semaforo devono essere rifrangenti. Il disco giallo può essere sostituito con un segnale luminoso giallo lampeggiante."
-      }
+      "type": "text",
+      "text": "Togli il piede dall'acceleratore. Il semaforo può passare al giallo o al rosso proprio mentre arrivi, e tu devi poterti fermare in tempo. Arriva a una velocità che ti lascia scegliere."
     },
     {
-      "type": "quizTrap",
-      "text": "Solo il disco giallo può diventare una luce, e la luce è gialla e lampeggiante. Il disco rosso non si sostituisce con una luce rossa lampeggiante, e al centro non ci può essere una luce gialla fissa."
+      "type": "text",
+      "text": "Se il segnale ha il fondo giallo, il semaforo è quello di un cantiere stradale: nei lavori i segnali di pericolo sono gialli."
+    },
+    {
+      "type": "text",
+      "text": "Annuncia solo un semaforo. Non è un passaggio a livello, un senso unico alternato, un ponte mobile, un imbarco per traghetti, un posto di blocco o un attraversamento per biciclette."
     },
     {
       "type": "heading",
-      "text": "Dove si mette e come ci si comporta"
+      "text": "Ricorda"
     },
     {
-      "type": "rule",
-      "text": "Di norma i segnali di pericolo si mettono 150 metri prima del punto in cui inizia il pericolo.",
-      "source": {
-        "source": "reg-art-81",
-        "ref": "Reg. art. 81 c. 7",
-        "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato."
-      }
-    },
-    {
-      "type": "text",
-      "text": "Per il segnale Semaforo vuol dire: di norma lo trovi 150 metri prima del semaforo."
-    },
-    {
-      "type": "rule",
-      "text": "Il conducente deve sempre conservare il controllo del veicolo ed essere in grado di fermarlo in tempo davanti a qualsiasi ostacolo prevedibile.",
-      "source": {
-        "source": "cds-art-141",
-        "ref": "CdS art. 141 c. 2",
-        "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
-      }
-    },
-    {
-      "type": "text",
-      "text": "Quando vedi questo segnale, modera la velocità: il semaforo potrebbe diventare giallo o rosso, e devi poterti fermare se serve."
-    },
-    {
-      "type": "rule",
-      "text": "Nei cantieri stradali, se ne ricorrono i motivi e le condizioni, si usano anche altri segnali di pericolo ritenuti necessari, sempre con il colore di fondo giallo.",
-      "source": {
-        "source": "reg-art-31",
-        "ref": "Reg. art. 31 c. 4 lett. f",
-        "quote": "Se ne ricorrono i motivi e le condizioni, devono essere utilizzati anche i seguenti segnali: a) altri segnali di divieto ritenuti necessari e relativi segnali di fine divieto in funzione delle necessità derivanti dalle condizioni locali del cantiere stradale; b) mezzi di lavoro in azione (fig. II.388); c) strada deformata (fig. II.389); d) materiale instabile sulla strada (fig. II.390); e) segnali orizzontali in rifacimento (fig. II.391); f) altri segnali di pericolo ritenuti necessari sempre con colore di fondo giallo."
-      }
-    },
-    {
-      "type": "text",
-      "text": "Per questo il segnale Semaforo, se è messo prima di un cantiere stradale, ha il fondo giallo."
-    },
-    {
-      "type": "quizTrap",
-      "text": "Il segnale Semaforo annuncia solo un semaforo. Non annuncia un passaggio a livello (né con semibarriere né senza barriere), un senso unico alternato, un ponte mobile, l'imbarco dei traghetti, corsie reversibili, sgombraneve al lavoro, un attraversamento ciclabile o un posto di blocco della polizia."
+      "type": "bullets",
+      "items": [
+        "Sulle strade extraurbane il segnale semaforo è sempre obbligatorio.",
+        "Solo il disco giallo può essere sostituito da una luce gialla lampeggiante, mai il rosso.",
+        "Rallenta per poterti fermare se scatta il giallo o il rosso.",
+        "Fondo giallo vuol dire semaforo di un cantiere."
+      ]
     }
   ]
 }

@@ -2,8 +2,8 @@
   "topicSlug": "curve-pericolose",
   "chapterNumber": 2,
   "title": "Curve pericolose",
-  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
-  "inputs": "Regolamento artt. 81, 84, 86; CdS artt. 141, 143, 148, 154, 158 (snapshot Normattiva); D.Lgs. 59/2011 all. II punti 2.1.3 e 2.1.5; le domande ministeriali dei codici 02007–02014 per la condotta di guida senza norma. Nessuna spiegazione di terzi.",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 81, 84, 86; CdS artt. 141, 143, 148, 154, 158 (snapshot Normattiva); D.Lgs. 59/2011 all. II punti 2.1.3 e 2.1.5; domande ministeriali dei codici 02007–02014 per la condotta senza norma. Nessuna spiegazione di terzi.",
   "basis": "law",
   "programRefs": [
     {
@@ -17,49 +17,111 @@
       "quote": "fattori di sicurezza legati al veicolo, al carico e alle persone trasportate"
     }
   ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "cp-segnali",
+      "text": "Una curva pericolosa, per come è fatta la strada o perché si vede poco, si presegnala con uno di quattro segnali: curva a destra, curva a sinistra, doppia curva la prima a destra, doppia curva la prima a sinistra.",
+      "source": "reg-art-86",
+      "ref": "art. 86 c. 1",
+      "quote": "Per presegnalare una curva pericolosa, per caratteristiche planimetriche o per insufficiente visibilità, deve essere usato uno dei seguenti segnali: a) CURVA A DESTRA (fig. II.4); b) CURVA A SINISTRA (fig. II.5); c) DOPPIA CURVA, LA PRIMA A DESTRA (fig. II.6); d) DOPPIA CURVA, LA PRIMA A SINISTRA (fig. II.7)."
+    },
+    {
+      "id": "cp-triangolo",
+      "text": "I segnali di pericolo sono un triangolo equilatero con un vertice verso l'alto.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 1",
+      "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto."
+    },
+    {
+      "id": "cp-150-metri",
+      "text": "I segnali di pericolo si installano, di norma, a 150 metri dal punto in cui inizia il pericolo.",
+      "source": "reg-art-81",
+      "ref": "art. 81 c. 7",
+      "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato."
+    },
+    {
+      "id": "cp-serie",
+      "text": "Una serie di curve pericolose in successione si segnala con la doppia curva scelta secondo la prima curva, più un pannello che indica la lunghezza del tratto.",
+      "source": "reg-art-86",
+      "ref": "art. 86 c. 2",
+      "quote": "Per segnalare una serie di curve pericolose in successione si deve impiegare il segnale c) o d) a seconda dell'andamento della prima curva, aggiungendo il pannello integrativo modello II.2 recante l'indicazione della lunghezza del tratto di strada interessato."
+    },
+    {
+      "id": "cp-tornanti",
+      "text": "Una serie di tornanti si segnala con la doppia curva scelta secondo la prima curva, più un pannello apposito.",
+      "source": "reg-art-86",
+      "ref": "art. 86 c. 3",
+      "quote": "Per segnalare una serie di tornanti in successione si deve impiegare il segnale c) o d) a seconda dell'andamento della prima curva, aggiungendo il pannello integrativo modello II.6/p1."
+    },
+    {
+      "id": "cp-estesa",
+      "text": "La lunghezza di un pericolo esteso, come una serie di curve pericolose, si indica con il pannello ESTESA.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 5",
+      "quote": "Se il segnale è utilizzato per indicare un pericolo esteso su un tratto di strada di lunghezza definita (es.: serie di curve pericolose, carreggiata dissestata, lavori sulla strada, ecc.) quest'ultima deve essere indicata con pannello integrativo ESTESA (modello II.2)."
+    },
+    {
+      "id": "cp-distanza",
+      "text": "Se il segnale non può stare alla distanza stabilita, un pannello indica la distanza effettiva dal pericolo.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 3",
+      "quote": "Nei casi in cui non sia possibile rispettare la distanza di posizionamento stabilita dall'articolo 81, comma 7, il segnale deve essere integrato con il pannello modello II.1 indicante la effettiva distanza dal pericolo"
+    },
+    {
+      "id": "cp-velocita-curve",
+      "text": "Nelle curve e nei tratti a visibilità limitata il conducente deve regolare la velocità.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve"
+    },
+    {
+      "id": "cp-carico",
+      "text": "La velocità si regola tenendo conto anche del carico del veicolo e delle condizioni della strada.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico"
+    },
+    {
+      "id": "cp-arresto",
+      "text": "Il conducente deve potersi fermare in tempo entro il suo campo di visibilità e davanti a qualsiasi ostacolo prevedibile.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
+    },
+    {
+      "id": "cp-margine-destro",
+      "text": "In curva i veicoli si tengono il più vicino possibile al margine destro, tranne su strade a carreggiate separate, con almeno due corsie per senso di marcia o a senso unico.",
+      "source": "cds-art-143",
+      "ref": "art. 143 c. 2 e 3",
+      "quote": "I veicoli sprovvisti di motore e gli animali devono essere tenuti il più vicino possibile al margine destro della carreggiata … La disposizione del comma 2 si applica anche agli altri veicoli quando si incrociano ovvero percorrono una curva o un raccordo convesso, a meno che circolino su strade a due carreggiate separate o su una carreggiata ad almeno due corsie per ogni senso di marcia o su una carreggiata a senso unico di circolazione"
+    },
+    {
+      "id": "cp-sorpasso",
+      "text": "Il sorpasso è vietato in prossimità o in corrispondenza delle curve, salvo su strade a carreggiate separate, a senso unico o con almeno due corsie per senso con apposita segnaletica.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 10",
+      "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale."
+    },
+    {
+      "id": "cp-inversione",
+      "text": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle curve.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 6",
+      "quote": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle intersezioni, delle curve e dei dossi."
+    },
+    {
+      "id": "cp-fermata",
+      "text": "Nelle curve fermata e sosta sono vietate.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. c",
+      "quote": "La fermata e la sosta sono vietate: … c) sui dossi e nelle curve"
+    }
+  ],
   "blocks": [
     {
       "type": "text",
-      "text": "Quattro segnali avvisano che arriva una curva pericolosa: curva a destra, curva a sinistra, doppia curva con la prima a destra, doppia curva con la prima a sinistra. Il disegno nel triangolo mostra da che parte gira la strada."
-    },
-    {
-      "type": "rule",
-      "text": "Una curva pericolosa, per come è fatta la strada o perché si vede poco, si presegnala con uno di questi segnali: curva a destra, curva a sinistra, doppia curva la prima a destra, doppia curva la prima a sinistra.",
-      "source": {
-        "source": "reg-art-86",
-        "ref": "Reg. art. 86 c. 1",
-        "quote": "Per presegnalare una curva pericolosa, per caratteristiche planimetriche o per insufficiente visibilità, deve essere usato uno dei seguenti segnali: a) CURVA A DESTRA (fig. II.4); b) CURVA A SINISTRA (fig. II.5); c) DOPPIA CURVA, LA PRIMA A DESTRA (fig. II.6); d) DOPPIA CURVA, LA PRIMA A SINISTRA (fig. II.7)."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Sono segnali di pericolo: triangolo equilatero con un vertice verso l'alto.",
-      "source": {
-        "source": "reg-art-84",
-        "ref": "Reg. art. 84 c. 1",
-        "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto."
-      }
-    },
-    {
-      "type": "text",
-      "text": "Sono segnali di pericolo, non di prescrizione né di obbligo: non obbligano a svoltare, non vietano di svoltare, non obbligano a tenere la sinistra. Preannunciano un tratto di strada pericoloso perché non è dritto e la visibilità è ridotta: bisogna moderare la velocità."
-    },
-    {
-      "type": "rule",
-      "text": "Di norma i segnali di pericolo si mettono a 150 metri dal punto in cui inizia il pericolo segnalato.",
-      "source": {
-        "source": "reg-art-81",
-        "ref": "Reg. art. 81 c. 7",
-        "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato."
-      }
-    },
-    {
-      "type": "text",
-      "text": "Per questi segnali il pericolo è la curva: di norma li trovi 150 metri prima dell'inizio della curva, non a pochi metri."
-    },
-    {
-      "type": "heading",
-      "text": "Curva a destra e curva a sinistra"
+      "text": "Quattro segnali di pericolo ti avvisano che arriva una curva pericolosa, perché stretta o perché si vede poco: curva a destra, curva a sinistra, doppia curva la prima a destra, doppia curva la prima a sinistra. Di norma li trovi 150 metri prima. Non ti obbligano a svoltare e non te lo vietano: ti dicono come gira la strada, e tu rallenti."
     },
     {
       "type": "sign",
@@ -72,18 +134,6 @@
       "name": "Curva a sinistra"
     },
     {
-      "type": "text",
-      "text": "Curva a destra: una sola curva pericolosa verso destra. Curva a sinistra: una sola curva pericolosa verso sinistra, con visibilità limitata. Una curva sola non è una serie di curve. Questi segnali non indicano salite, discese, cambi di corsia, ostacoli da aggirare, rotatorie o deviazioni per cantiere."
-    },
-    {
-      "type": "text",
-      "text": "Anche il segnale di curva a destra può essere integrato con un pannello con la scritta TORNANTE."
-    },
-    {
-      "type": "heading",
-      "text": "Doppia curva"
-    },
-    {
       "type": "sign",
       "r2Key": "quiz/images/006.gif",
       "name": "Doppia curva, la prima a destra"
@@ -94,142 +144,63 @@
       "name": "Doppia curva, la prima a sinistra"
     },
     {
-      "type": "text",
-      "text": "La doppia curva è un tratto non rettilineo che limita la visibilità: due curve pericolose di seguito, la prima dalla parte indicata dal disegno. Non indica incroci, confluenze, strettoie, discese, dossi, strada deformata o sdrucciolevole, deviazioni per lavori o uscite autostradali."
-    },
-    {
-      "type": "rule",
-      "text": "Una serie di curve pericolose si segnala con la doppia curva (prima a destra o prima a sinistra, come la prima curva) più il pannello integrativo con la lunghezza del tratto.",
-      "source": {
-        "source": "reg-art-86",
-        "ref": "Reg. art. 86 c. 2",
-        "quote": "Per segnalare una serie di curve pericolose in successione si deve impiegare il segnale c) o d) a seconda dell'andamento della prima curva, aggiungendo il pannello integrativo modello II.2 recante l'indicazione della lunghezza del tratto di strada interessato."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Una serie di tornanti si segnala con la doppia curva (secondo la prima curva) più un pannello integrativo apposito.",
-      "source": {
-        "source": "reg-art-86",
-        "ref": "Reg. art. 86 c. 3",
-        "quote": "Per segnalare una serie di tornanti in successione si deve impiegare il segnale c) o d) a seconda dell'andamento della prima curva, aggiungendo il pannello integrativo modello II.6/p1."
-      }
+      "type": "heading",
+      "text": "Leggi il disegno"
     },
     {
       "type": "text",
-      "text": "Così la doppia curva, con il pannello TORNANTI, preannuncia la presenza di tornanti."
+      "text": "Il disegno è la strada vista dall'alto. Una curva sola piega una volta, a destra o a sinistra. Nella doppia curva conta da che parte gira la PRIMA, quella che incontri subito: se il disegno parte verso destra è «la prima a destra»."
     },
     {
-      "type": "rule",
-      "text": "La lunghezza di un pericolo esteso, come una serie di curve pericolose, si indica con il pannello ESTESA; oltre i 3 km il segnale va comunque ripetuto.",
-      "source": {
-        "source": "reg-art-84",
-        "ref": "Reg. art. 84 c. 5",
-        "quote": "Se il segnale è utilizzato per indicare un pericolo esteso su un tratto di strada di lunghezza definita (es.: serie di curve pericolose, carreggiata dissestata, lavori sulla strada, ecc.) quest'ultima deve essere indicata con pannello integrativo ESTESA (modello II.2). Se in tale tratto di strada vi sono intersezioni, il segnale deve essere ripetuto dopo ogni intersezione. L'estesa massima, oltre la quale il segnale deve essere comunque ripetuto, non può superare i 3 Km."
-      }
+      "type": "text",
+      "text": "Annunciano solo curve e visibilità ridotta: niente salite o discese, incroci, confluenze, strettoie, dossi, fondo sdrucciolevole o deformato, rotatorie, ostacoli, deviazioni per lavori o uscite autostradali."
+    },
+    {
+      "type": "heading",
+      "text": "Tornanti e serie di curve"
+    },
+    {
+      "type": "text",
+      "text": "Per tante curve di fila si usa la doppia curva, scelta in base alla prima, con un pannello sotto. Il pannello TORNANTI annuncia una serie di tornanti; il pannello TORNANTE può stare anche sotto la curva a destra."
+    },
+    {
+      "type": "text",
+      "text": "Il pannello con le frecce ai lati dei chilometri (estesa) dice quanto è lungo il tratto di curve. La sola cifra, senza frecce, dice fra quanto comincia il pericolo, non quanto dura."
     },
     {
       "type": "image",
       "r2Key": "quiz/images/906.gif",
-      "caption": "Doppia curva con pannello ESTESA (frecce verso l'alto ai lati): serie di curve pericolose lunga 2,8 km. Il segnale può avere questo pannello"
+      "caption": "Con le frecce: curve per 2,8 km"
     },
     {
       "type": "image",
       "r2Key": "quiz/images/905.gif",
-      "caption": "Doppia curva con pannello di sola distanza (3,8 km, senza frecce): dice dove inizia il pericolo, non quanto è lungo il tratto"
-    },
-    {
-      "type": "quizTrap",
-      "text": "Il pannello «3,8 km» senza frecce non indica un tratto lungo 3,8 km con una serie di curve: è una distanza. La lunghezza si legge solo nel pannello ESTESA, con le frecce, e non supera i 3 km."
+      "caption": "Senza frecce: il pericolo comincia fra 3,8 km"
     },
     {
       "type": "heading",
-      "text": "Come si guida in curva"
+      "text": "Come affronti la curva"
     },
     {
-      "type": "rule",
-      "text": "Il conducente deve regolare la velocità nelle curve.",
-      "source": {
-        "source": "cds-art-141",
-        "ref": "CdS art. 141 c. 3",
-        "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve"
-      }
+      "type": "text",
+      "text": "Regola la velocità su visibilità, raggio della curva e carico: devi poterti fermare se dopo la curva c'è un ostacolo. Con pioggia o strada bagnata vai ancora più piano, con il ruotino molto piano. Nella doppia curva la prudenza vale per tutte le curve, non solo per la prima."
     },
     {
-      "type": "rule",
-      "text": "La velocità va regolata tenendo conto anche del carico del veicolo e delle condizioni della strada.",
-      "source": {
-        "source": "cds-art-141",
-        "ref": "CdS art. 141 c. 1",
-        "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose"
-      }
+      "type": "text",
+      "text": "Su una strada a doppio senso con due sole corsie stai il più vicino possibile al margine destro, non alla striscia di mezzo, e guarda chi arriva di fronte. Lì non sorpassi nessuno: né moto, né ciclomotori, né veicoli lentissimi, nemmeno di giorno. In curva non puoi fermarti, sostare né invertire la marcia, e una retromarcia lì è un rischio inutile: chi arriva non ti vede."
     },
     {
-      "type": "rule",
-      "text": "Il conducente deve poter arrestare il veicolo in tempo entro il suo campo di visibilità e davanti a qualsiasi ostacolo prevedibile.",
-      "source": {
-        "source": "cds-art-141",
-        "ref": "CdS art. 141 c. 2",
-        "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
-      }
+      "type": "heading",
+      "text": "Ricorda"
     },
     {
       "type": "bullets",
       "items": [
-        "Regola la velocità in base alla visibilità e al raggio della curva (o delle curve), e alle condizioni di carico del veicolo.",
-        "Modera la velocità per poterti fermare se c'è un ostacolo improvviso dopo la curva.",
-        "Con strada bagnata o pioggia percorri le curve con più attenzione.",
-        "Con il «ruotino» (ruota di soccorso) puoi passare, ma ad andatura particolarmente moderata.",
-        "Nella doppia curva la velocità moderata vale per tutte le curve, non solo per la prima."
+        "Doppia curva: il nome dice da che parte gira la prima curva.",
+        "Frecce ai lati = lunghezza del tratto; cifra senza frecce = distanza dal pericolo.",
+        "Il margine destro obbligato in curva vale sul doppio senso, non sul senso unico.",
+        "Su strada a due corsie e doppio senso, in curva il sorpasso è vietato a tutti."
       ]
-    },
-    {
-      "type": "rule",
-      "text": "In curva i veicoli si tengono il più vicino possibile al margine destro, tranne su strade a due carreggiate separate, con almeno due corsie per senso di marcia o a senso unico.",
-      "source": {
-        "source": "cds-art-143",
-        "ref": "CdS art. 143 c. 2 e 3",
-        "quote": "I veicoli sprovvisti di motore e gli animali devono essere tenuti il più vicino possibile al margine destro della carreggiata. 2-bis. La disposizione del comma 2 non si applica ai velocipedi nelle zone di attestamento ciclabili, nelle strade urbane ciclabili e nelle zone ciclabili, in cui i velocipedi possono occupare qualunque posizione sulla carreggiata. Nelle corsie ciclabili i velocipedi devono occupare la parte più esterna della corsia 3. La disposizione del comma 2 si applica anche agli altri veicoli quando si incrociano ovvero percorrono una curva o un raccordo convesso, a meno che circolino su strade a due carreggiate separate o su una carreggiata ad almeno due corsie per ogni senso di marcia o su una carreggiata a senso unico di circolazione."
-      }
-    },
-    {
-      "type": "text",
-      "text": "Quindi su una strada a doppio senso con due sole corsie, in curva, stai il più vicino possibile al margine destro, non alla striscia che separa i sensi di marcia, e fai particolare attenzione ai veicoli che arrivano dal senso opposto. Sulla strada a senso unico questo obbligo non c'è."
-    },
-    {
-      "type": "rule",
-      "text": "È vietato il sorpasso in prossimità o in corrispondenza delle curve; è consentito solo su strade a due carreggiate separate, a senso unico, o con almeno due corsie per lo stesso senso e apposita segnaletica orizzontale.",
-      "source": {
-        "source": "cds-art-148",
-        "ref": "CdS art. 148 c. 10",
-        "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale."
-      }
-    },
-    {
-      "type": "quizTrap",
-      "text": "Sulla strada a doppio senso con due sole corsie il sorpasso in curva è vietato per tutti i veicoli: anche per motocicli, ciclomotori o un veicolo molto lento, anche di giorno, sia invadendo la corsia opposta sia restando dentro la striscia continua."
-    },
-    {
-      "type": "rule",
-      "text": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle curve.",
-      "source": {
-        "source": "cds-art-154",
-        "ref": "CdS art. 154 c. 6",
-        "quote": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle intersezioni, delle curve e dei dossi."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Fermata e sosta sono vietate nelle curve (fuori dei centri abitati e sulle strade urbane di scorrimento anche in loro prossimità).",
-      "source": {
-        "source": "cds-art-158",
-        "ref": "CdS art. 158 c. 1 lett. c",
-        "quote": "La fermata e la sosta sono vietate: a) in corrispondenza o in prossimità dei passaggi a livello e sui binari di linee ferroviarie o tramviarie o così vicino ad essi da intralciarne la marcia; b) nelle gallerie, nei sottovia, sotto i sovrapassaggi, sotto i fornici e i portici, salvo diversa segnalazione; c) sui dossi e nelle curve e, fuori dei centri abitati e sulle strade urbane di scorrimento, anche in loro prossimità;"
-      }
-    },
-    {
-      "type": "quizTrap",
-      "text": "Nelle curve segnalate non è consentita la fermata (non è vero che si può fermarsi ma non sostare), né l'inversione di marcia, né la manovra di retromarcia."
     }
   ]
 }

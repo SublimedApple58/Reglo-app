@@ -1,75 +1,85 @@
 {
-  "gate": "gate-v1",
+  "gate": "gate-v2",
+  "topicSlug": "banchina-portuale-e-caduta-massi",
+  "checkedAt": "2026-12-18T16:21:32.459Z",
+  "blocksHash": "ae3d18685405ae0bee8a68f20753ac2ea85278d570f3338f26c033b7c5111361",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
+  "questions": {
+    "ok": 38,
+    "total": 38,
+    "threshold": 0.9,
+    "misses": []
+  },
   "quotes": {
     "found": 5,
+    "total": 5,
     "items": [
       {
-        "ref": "CdS art. 39 c. 1 lett. A",
-        "found": true,
-        "index": 1,
-        "quote": "segnali di pericolo: preavvisano l'esistenza di pericoli, ne indicano la natura e impongono ai conducenti di tenere un comportamento prudente",
+        "index": 1000,
         "source": "cds-art-39",
-        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140"
+        "ref": "art. 39 c. 1 lett. A",
+        "quote": "segnali di pericolo: preavvisano l'esistenza di pericoli, ne indicano la natura e impongono ai conducenti di tenere un comportamento prudente",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140",
+        "found": true,
+        "claim": "bcm-pericolo"
       },
       {
-        "ref": "Reg. art. 97 c. 1",
-        "found": true,
-        "index": 4,
-        "quote": "Il segnale SBOCCO SU MOLO O SU ARGINE (fig. II.28) deve essere usato per presegnalare che la strada sbocca su un molo o su un argine di fiume o di canale, con pericolo di caduta in acqua.",
+        "index": 1001,
         "source": "reg-art-97",
-        "textHash": "6c86b8e60585dc16536404ea79c1873d357d262f3b7fc62d8d465df15c3f63aa"
+        "ref": "art. 97 c. 1",
+        "quote": "Il segnale SBOCCO SU MOLO O SU ARGINE (fig. II.28) deve essere usato per presegnalare che la strada sbocca su un molo o su un argine di fiume o di canale, con pericolo di caduta in acqua.",
+        "textHash": "6c86b8e60585dc16536404ea79c1873d357d262f3b7fc62d8d465df15c3f63aa",
+        "found": true,
+        "claim": "bcm-molo"
       },
       {
-        "ref": "Reg. art. 98 c. 2",
-        "found": true,
-        "index": 9,
+        "index": 1002,
+        "source": "reg-art-98",
+        "ref": "art. 98 c. 2",
         "quote": "Il segnale CADUTA MASSI deve essere usato per presegnalare un tratto di strada ove esiste pericolo per la caduta di pietre e di massi o l'eventuale presenza dei medesimi sulla carreggiata.",
-        "source": "reg-art-98",
-        "textHash": "bd803710c975209c4df1a626d3d37ed63f7efdc94d90464a3f72907d53dd6d86"
+        "textHash": "bd803710c975209c4df1a626d3d37ed63f7efdc94d90464a3f72907d53dd6d86",
+        "found": true,
+        "claim": "bcm-massi"
       },
       {
-        "ref": "Reg. art. 98 c. 2",
-        "found": true,
-        "index": 10,
+        "index": 1003,
+        "source": "reg-art-98",
+        "ref": "art. 98 c. 2",
         "quote": "Il simbolo ha la scarpata o pendice a sinistra o a destra a seconda che le stesse siano rispettivamente a sinistra (fig. II.30/a) o a destra (fig. II.30/b).",
-        "source": "reg-art-98",
-        "textHash": "bd803710c975209c4df1a626d3d37ed63f7efdc94d90464a3f72907d53dd6d86"
+        "textHash": "bd803710c975209c4df1a626d3d37ed63f7efdc94d90464a3f72907d53dd6d86",
+        "found": true,
+        "claim": "bcm-lato"
       },
       {
-        "ref": "all. II punto 2.1.3",
-        "found": true,
         "index": null,
-        "quote": "fattori di rischio legati alle diverse condizioni della strada; in particolare il loro cambiamento in base alle condizioni atmosferiche e al passaggio dal giorno alla notte",
         "source": "dlgs-59-2011-all-2",
-        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910"
+        "ref": "all. II punto 2.1.3",
+        "quote": "fattori di rischio legati alle diverse condizioni della strada; in particolare il loro cambiamento in base alle condizioni atmosferiche e al passaggio dal giorno alla notte",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
       }
-    ],
-    "total": 5
+    ]
   },
   "support": {
     "ok": 4,
     "total": 4,
     "notSupported": []
   },
-  "failures": [],
-  "checkedAt": "2026-12-17T00:05:30.975Z",
-  "questions": {
-    "ok": 38,
-    "total": 38,
-    "misses": []
-  },
   "structure": [],
-  "topicSlug": "banchina-portuale-e-caduta-massi",
-  "blocksHash": "cad4b106a4a9f5b9030a084fc5209a4bb44ec2ff05e25f5bf93358bf87f6a507",
-  "verifiedBy": "openai:gpt-5.5-2026-04-23/verifier-v3",
+  "warnings": [],
   "hintOverlap": {
-    "examples": [],
-    "sharedEightWordSequences": 0
+    "sharedEightWordSequences": 0,
+    "examples": []
   },
+  "failures": [],
   "verifierUsage": {
-    "calls": 5,
-    "inputTokens": 6847,
-    "outputTokens": 2858
+    "calls": 3,
+    "inputTokens": 15873,
+    "outputTokens": 2789,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1056
   }
 }

@@ -1,186 +1,185 @@
 {
-  "model": "openai:gpt-5.5-2026-04-23/verifier-v3",
-  "checkedAt": "2026-12-17T00:01:19.710Z",
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T16:22:02.921Z",
   "usage": {
-    "calls": 4,
-    "inputTokens": 5478,
-    "outputTokens": 2951
+    "calls": 3,
+    "inputTokens": 14403,
+    "outputTokens": 2328,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0896
   },
   "answers": [
     {
       "id": 92080,
       "answer": "V",
-      "evidence": "Il segnale Semaforo si usa per presegnalare un impianto semaforico."
+      "evidence": "ti avvisa che più avanti c'è un semaforo | Segnale: Semaforo con le luci in verticale"
     },
     {
       "id": 92081,
       "answer": "V",
-      "evidence": "È un segnale di pericolo: ha la forma di un triangolo equilatero con un vertice verso l'alto."
+      "evidence": "È un segnale di pericolo"
     },
     {
       "id": 92082,
       "answer": "V",
-      "evidence": "Il disco giallo può essere sostituito con una luce gialla lampeggiante."
+      "evidence": "Solo il disco giallo può essere sostituito da una luce gialla lampeggiante, mai il rosso."
     },
     {
       "id": 92083,
       "answer": "V",
-      "evidence": "Quando vedi questo segnale, modera la velocità: il semaforo potrebbe diventare giallo o rosso, e devi poterti fermare se serve."
+      "evidence": "Rallenta per poterti fermare se scatta il giallo o il rosso."
     },
     {
       "id": 92084,
       "answer": "V",
-      "evidence": "Per questo il segnale Semaforo, se è messo prima di un cantiere stradale, ha il fondo giallo."
+      "evidence": "Fondo giallo vuol dire semaforo di un cantiere."
     },
     {
       "id": 92085,
       "answer": "V",
-      "evidence": "Segnale: Semaforo con le luci in verticale | Dischi uno sopra l'altro: più avanti trovi un semaforo con le luci in verticale."
+      "evidence": "Segnale: Semaforo con le luci in verticale"
     },
     {
       "id": 92086,
       "answer": "V",
-      "evidence": "Sulle strade extraurbane il suo impiego è obbligatorio."
+      "evidence": "Sulle strade extraurbane il segnale semaforo è sempre obbligatorio."
     },
     {
       "id": 92087,
       "answer": "V",
-      "evidence": "Quindi sulle strade extraurbane, prima di un semaforo, il segnale c'è sempre: lì è obbligatorio."
+      "evidence": "Sulle strade extraurbane il segnale semaforo è sempre obbligatorio."
     },
     {
       "id": 92088,
       "answer": "F",
-      "evidence": "Il disco rosso non si sostituisce con una luce rossa lampeggiante"
+      "evidence": "il disco rosso non diventa mai una luce rossa lampeggiante"
     },
     {
       "id": 92089,
       "answer": "F",
-      "evidence": "Non annuncia un passaggio a livello (né con semibarriere né senza barriere)"
+      "evidence": "Annuncia solo un semaforo. Non è un passaggio a livello"
     },
     {
       "id": 92090,
       "answer": "F",
-      "evidence": "Non annuncia un passaggio a livello (né con semibarriere né senza barriere)"
+      "evidence": "Annuncia solo un semaforo. Non è un passaggio a livello"
     },
     {
       "id": 92091,
       "answer": "F",
-      "evidence": "Non annuncia un passaggio a livello (né con semibarriere né senza barriere), un senso unico alternato"
+      "evidence": "Non è un passaggio a livello, un senso unico alternato"
     },
     {
       "id": 92092,
       "answer": "F",
-      "evidence": "Non annuncia un passaggio a livello (né con semibarriere né senza barriere), un senso unico alternato, un ponte mobile"
-    },
-    {
-      "id": 92093,
-      "answer": "F",
-      "evidence": "al centro non ci può essere una luce gialla fissa."
+      "evidence": "un ponte mobile, un imbarco per traghetti"
     },
     {
       "id": 92172,
       "answer": "V",
-      "evidence": "Segnale: Semaforo con le luci in orizzontale | Dischi in fila uno accanto all'altro: un semaforo con le luci in orizzontale."
+      "evidence": "Segnale: Semaforo con le luci in orizzontale"
     },
     {
       "id": 92173,
       "answer": "V",
-      "evidence": "Segnale: Semaforo con le luci in orizzontale | È un segnale di pericolo"
+      "evidence": "È un segnale di pericolo"
     },
     {
       "id": 92174,
       "answer": "V",
-      "evidence": "Il disco giallo può essere sostituito con una luce gialla lampeggiante"
+      "evidence": "Solo il disco giallo può essere sostituito da una luce gialla lampeggiante, mai il rosso."
     },
     {
       "id": 92175,
       "answer": "V",
-      "evidence": "Quando vedi questo segnale, modera la velocità: il semaforo potrebbe diventare giallo o rosso, e devi poterti fermare se serve"
+      "evidence": "Rallenta per poterti fermare se scatta il giallo o il rosso."
     },
     {
       "id": 92176,
       "answer": "V",
-      "evidence": "di norma lo trovi 150 metri prima del semaforo"
+      "evidence": "di norma lo trovi circa 150 metri prima"
     },
     {
       "id": 92177,
       "answer": "F",
-      "evidence": "Il segnale Semaforo annuncia solo un semaforo. Non annuncia un passaggio a livello (né con semibarriere né senza barriere), un senso unico alternato, un ponte mobile, l'imbarco dei traghetti, corsie reversibili, sgombraneve al lavoro, un attraversamento ciclabile o un posto di blocco della polizia"
+      "evidence": "un posto di blocco o un attraversamento per biciclette"
     },
     {
       "id": 92178,
       "answer": "F",
-      "evidence": "Il segnale Semaforo annuncia solo un semaforo. Non annuncia un passaggio a livello (né con semibarriere né senza barriere), un senso unico alternato, un ponte mobile, l'imbarco dei traghetti, corsie reversibili, sgombraneve al lavoro, un attraversamento ciclabile o un posto di blocco della polizia"
+      "evidence": "un ponte mobile, un imbarco per traghetti"
     },
     {
       "id": 92179,
       "answer": "F",
-      "evidence": "Il segnale Semaforo annuncia solo un semaforo. Non annuncia un passaggio a livello (né con semibarriere né senza barriere), un senso unico alternato, un ponte mobile, l'imbarco dei traghetti, corsie reversibili, sgombraneve al lavoro, un attraversamento ciclabile o un posto di blocco della polizia"
+      "evidence": "un ponte mobile, un imbarco per traghetti"
     },
     {
       "id": 92180,
       "answer": "F",
-      "evidence": "Il disco rosso non si sostituisce con una luce rossa lampeggiante"
+      "evidence": "il disco rosso non diventa mai una luce rossa lampeggiante"
     },
     {
       "id": 92181,
       "answer": "F",
-      "evidence": "Il segnale Semaforo annuncia solo un semaforo. Non annuncia un passaggio a livello (né con semibarriere né senza barriere)"
+      "evidence": "Annuncia solo un semaforo. Non è un passaggio a livello"
     },
     {
       "id": 92182,
       "answer": "F",
-      "evidence": "Il segnale Semaforo annuncia solo un semaforo. Non annuncia un passaggio a livello (né con semibarriere né senza barriere)"
+      "evidence": "Annuncia solo un semaforo. Non è un passaggio a livello"
     },
     {
       "id": 92183,
       "answer": "F",
-      "evidence": "Il segnale Semaforo annuncia solo un semaforo. Non annuncia un passaggio a livello (né con semibarriere né senza barriere), un senso unico alternato, un ponte mobile, l'imbarco dei traghetti, corsie reversibili, sgombraneve al lavoro, un attraversamento ciclabile o un posto di blocco della polizia"
+      "evidence": "Annuncia solo un semaforo."
     },
     {
       "id": 92184,
       "answer": "F",
-      "evidence": "Il segnale Semaforo annuncia solo un semaforo. Non annuncia un passaggio a livello (né con semibarriere né senza barriere), un senso unico alternato, un ponte mobile, l'imbarco dei traghetti, corsie reversibili, sgombraneve al lavoro, un attraversamento ciclabile o un posto di blocco della polizia"
+      "evidence": "Annuncia solo un semaforo."
     },
     {
       "id": 92185,
       "answer": "F",
-      "evidence": "Il segnale Semaforo annuncia solo un semaforo. Non annuncia un passaggio a livello (né con semibarriere né senza barriere), un senso unico alternato, un ponte mobile, l'imbarco dei traghetti, corsie reversibili, sgombraneve al lavoro, un attraversamento ciclabile o un posto di blocco della polizia"
+      "evidence": "un posto di blocco o un attraversamento per biciclette"
     }
   ],
   "support": [
     {
-      "index": 1,
+      "index": 1000,
       "supported": true,
       "note": ""
     },
     {
-      "index": 2,
+      "index": 1001,
       "supported": true,
       "note": ""
     },
     {
-      "index": 7,
+      "index": 1002,
       "supported": true,
       "note": ""
     },
     {
-      "index": 10,
+      "index": 1003,
       "supported": true,
       "note": ""
     },
     {
-      "index": 13,
+      "index": 1004,
       "supported": true,
       "note": ""
     },
     {
-      "index": 15,
+      "index": 1005,
       "supported": true,
       "note": ""
     },
     {
-      "index": 17,
+      "index": 1006,
       "supported": true,
       "note": ""
     }

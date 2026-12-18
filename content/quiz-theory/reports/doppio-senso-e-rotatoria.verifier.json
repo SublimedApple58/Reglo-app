@@ -1,126 +1,135 @@
 {
-  "model": "openai:gpt-5.5-2026-04-23/verifier-v3",
-  "checkedAt": "2026-12-17T00:04:52.262Z",
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T16:20:57.857Z",
   "usage": {
-    "calls": 4,
-    "inputTokens": 4225,
-    "outputTokens": 1322
+    "calls": 3,
+    "inputTokens": 13611,
+    "outputTokens": 1848,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0767
   },
   "answers": [
     {
       "id": 92013,
       "answer": "V",
-      "evidence": "la carreggiata a senso unico diventa a doppio senso"
+      "evidence": "il senso unico finisce e, sulla stessa carreggiata, si torna a circolare nei due sensi"
     },
     {
       "id": 92014,
       "answer": "V",
-      "evidence": "puoi incontrare veicoli che vengono in senso opposto"
+      "evidence": "Poco oltre puoi incontrare veicoli che ti vengono incontro."
     },
     {
       "id": 92015,
       "answer": "V",
-      "evidence": "In pratica finisce il senso unico"
+      "evidence": "il senso unico finisce"
     },
     {
       "id": 92016,
       "answer": "V",
-      "evidence": "Due segnali di pericolo con le frecce"
+      "evidence": "Sono due segnali di pericolo con le frecce."
     },
     {
       "id": 92017,
       "answer": "V",
-      "evidence": "Serve più prudenza; anche il sorpasso"
+      "evidence": "ti chiedono di guidare con più prudenza"
     },
     {
       "id": 92018,
       "answer": "V",
-      "evidence": "Se ha il fondo giallo, il doppio senso di circolazione è posto in presenza di lavori in corso"
+      "evidence": "Se ha il fondo giallo sei vicino a un cantiere"
     },
     {
       "id": 92019,
       "answer": "V",
-      "evidence": "anche il sorpasso, dove è consentito, va fatto con particolare prudenza"
+      "evidence": "Se il sorpasso è consentito, fallo con particolare prudenza"
     },
     {
       "id": 92020,
       "answer": "F",
-      "evidence": "Non vuol dire che il traffico va su due carreggiate separate"
+      "evidence": "i due sensi stanno sulla stessa carreggiata, non su due carreggiate separate"
     },
     {
       "id": 92021,
       "answer": "F",
-      "evidence": "né che la strada diventa a senso unico"
+      "evidence": "il senso unico finisce e, sulla stessa carreggiata, si torna a circolare nei due sensi"
     },
     {
       "id": 92022,
       "answer": "F",
-      "evidence": "non dà né toglie la precedenza a chi viene in senso contrario"
+      "evidence": "Il segnale non ti dà e non ti toglie la precedenza"
     },
     {
       "id": 92023,
       "answer": "F",
-      "evidence": "non dà né toglie la precedenza a chi viene in senso contrario"
+      "evidence": "Il doppio senso non è un senso unico alternato e non cambia chi ha la precedenza."
     },
     {
       "id": 92024,
       "answer": "F",
-      "evidence": "non dice di tornare indietro"
+      "evidence": "non ti chiede di tornare indietro"
     },
     {
       "id": 92025,
       "answer": "F",
-      "evidence": "Non è un senso unico alternato"
+      "evidence": "non è un senso unico alternato"
     },
     {
       "id": 92026,
       "answer": "F",
-      "evidence": "non è un preavviso di direzione obbligatoria"
+      "evidence": "Non ti obbligano a prendere una direzione"
     },
     {
       "id": 92142,
       "answer": "V",
-      "evidence": "si installa sulle strade extraurbane per presegnalare un'intersezione tra due o più strade con circolazione rotatoria"
+      "evidence": "annunciano un incrocio fra due o più strade regolato a rotatoria | Lo vedi soprattutto fuori città, sulle strade extraurbane"
     },
     {
       "id": 92143,
       "answer": "V",
-      "evidence": "Segnale: Circolazione rotatoria | Il segnale circolazione rotatoria si installa sulle strade extraurbane per presegnalare un'intersezione tra due o più strade con circolazione rotatoria | si circola nel senso indicato dalle frecce"
+      "evidence": "giri attorno all'isola centrale nel senso indicato dalle frecce"
     },
     {
       "id": 92144,
       "answer": "V",
-      "evidence": "Segnale: Circolazione rotatoria | il segnale può essere usato anche nei centri abitati"
+      "evidence": "può essere usato anche nei centri abitati"
     },
     {
       "id": 92145,
       "answer": "F",
-      "evidence": "Segnale: Circolazione rotatoria | La rotatoria non vieta la svolta a destra al primo incrocio"
+      "evidence": "anche alla prima uscita a destra"
     },
     {
       "id": 92146,
       "answer": "F",
-      "evidence": "Segnale: Circolazione rotatoria | non indica una strada senza uscita in cui tornare indietro"
+      "evidence": "non è una strada senza uscita"
     },
     {
       "id": 92147,
       "answer": "F",
-      "evidence": "Segnale: Circolazione rotatoria | non obbliga a svoltare a sinistra"
+      "evidence": "Non è una svolta obbligatoria"
     }
   ],
   "support": [
     {
-      "index": 1,
+      "index": 1000,
       "supported": true,
       "note": ""
     },
     {
-      "index": 4,
+      "index": 1001,
       "supported": true,
       "note": ""
     },
     {
-      "index": 10,
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
       "supported": true,
       "note": ""
     }
