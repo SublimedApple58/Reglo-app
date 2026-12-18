@@ -1,75 +1,96 @@
 {
-  "gate": "gate-v1",
+  "gate": "gate-v2",
+  "topicSlug": "incroci-a-quattro-strade",
+  "checkedAt": "2026-12-18T17:17:05.367Z",
+  "blocksHash": "b0be3f87a136988de45f881bb017f0543cd9fe70ffbe6d84781ede4c81399179",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
+  "questions": {
+    "ok": 91,
+    "total": 91,
+    "threshold": 0.9,
+    "misses": []
+  },
   "quotes": {
-    "found": 5,
+    "found": 6,
+    "total": 6,
     "items": [
       {
-        "ref": "CdS art. 145 c. 1",
-        "found": true,
-        "index": 1,
+        "index": 1000,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 1",
         "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti.",
-        "source": "cds-art-145",
-        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32"
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "i4-prudenza"
       },
       {
-        "ref": "CdS art. 145 c. 2",
-        "found": true,
-        "index": 2,
+        "index": 1001,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 2",
         "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
-        "source": "cds-art-145",
-        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32"
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "i4-destra"
       },
       {
-        "ref": "CdS art. 154 c. 1 lett. a",
-        "found": true,
-        "index": 4,
-        "quote": "assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi",
+        "index": 1002,
         "source": "cds-art-154",
-        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e"
+        "ref": "art. 154 c. 1 lett. a",
+        "quote": "I conducenti che intendono eseguire una manovra … per voltare a destra o a sinistra … devono: … assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "i4-manovra"
       },
       {
-        "ref": "CdS art. 154 c. 3 lett. a",
-        "found": true,
-        "index": 5,
-        "quote": "per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata",
+        "index": 1003,
         "source": "cds-art-154",
-        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e"
+        "ref": "art. 154 c. 3 lett. a",
+        "quote": "I conducenti devono, altresì: … per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "i4-svolta-destra"
       },
       {
-        "ref": "CdS art. 154 c. 3 lett. b",
-        "found": true,
-        "index": 7,
-        "quote": "per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione",
+        "index": 1004,
         "source": "cds-art-154",
-        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e"
+        "ref": "art. 154 c. 3 lett. b",
+        "quote": "I conducenti devono, altresì: … per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "i4-svolta-sinistra"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
       }
-    ],
-    "total": 5
+    ]
   },
   "support": {
     "ok": 5,
     "total": 5,
     "notSupported": []
   },
-  "failures": [],
-  "checkedAt": "2026-12-17T00:05:10.314Z",
-  "questions": {
-    "ok": 91,
-    "total": 91,
-    "misses": []
-  },
   "structure": [],
-  "topicSlug": "incroci-a-quattro-strade",
-  "blocksHash": "7838857d149bb6e1e4f35fa5abb99848ceba3fcfc190c5feff9f747bdae74a48",
-  "verifiedBy": "openai:gpt-5.5-2026-04-23/verifier-v3",
+  "warnings": [
+    "lezione lunga 3850 caratteri (riferimento 2500)"
+  ],
   "hintOverlap": {
-    "examples": [],
-    "sharedEightWordSequences": 0
+    "sharedEightWordSequences": 0,
+    "examples": []
   },
+  "failures": [],
   "verifierUsage": {
-    "calls": 9,
-    "inputTokens": 24874,
-    "outputTokens": 6460
+    "calls": 3,
+    "inputTokens": 26494,
+    "outputTokens": 5723,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2113
   }
 }

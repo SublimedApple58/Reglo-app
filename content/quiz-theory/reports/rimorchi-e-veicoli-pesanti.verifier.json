@@ -1,380 +1,400 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-17T01:05:02.829Z",
+  "checkedAt": "2026-12-18T17:13:23.013Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 21037,
-    "outputTokens": 5619,
+    "inputTokens": 22633,
+    "outputTokens": 5256,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1817
+    "listCostUsd": 0.181
   },
   "answers": [
     {
       "id": 95040,
       "answer": "V",
-      "evidence": "l'auto con carrello appendice tiene i limiti dell'auto: 130 in autostrada"
+      "evidence": "Il carrello appendice fa parte dell'auto: tieni i limiti dell'auto. | 130 km/h in autostrada"
     },
     {
       "id": 95041,
       "answer": "V",
-      "evidence": "limite di 70 km/h fuori dai centri abitati e di 80 km/h sulle autostrade"
+      "evidence": "Fuori città vai al massimo a 70 km/h, sia sulle extraurbane principali sia sulle secondarie, e a 80 in autostrada."
     },
     {
       "id": 95042,
       "answer": "V",
-      "evidence": "Auto, moto, autocarri e autocaravan fino a 3,5 t seguono i limiti normali della strada | 130 km/h in autostrada"
+      "evidence": "Auto, moto, autocarri e autocaravan fino a 3,5 tonnellate seguono i limiti della strada: 130 km/h in autostrada"
     },
     {
       "id": 95043,
       "answer": "V",
-      "evidence": "Auto, moto, autocarri e autocaravan fino a 3,5 t seguono i limiti normali della strada | 130 km/h in autostrada"
+      "evidence": "Auto, moto, autocarri e autocaravan fino a 3,5 tonnellate seguono i limiti della strada: 130 km/h in autostrada"
     },
     {
       "id": 95044,
       "answer": "V",
-      "evidence": "un'autovettura con caravan (di qualunque massa, anche 750 o 900 kg) o con rimorchio per barche, gommoni, alianti, cavalli o moto va al massimo a 70 km/h sulle extraurbane principali e secondarie e a 80 km/h in autostrada"
+      "evidence": "Vale per il caravan, di qualunque peso"
     },
     {
       "id": 95045,
       "answer": "V",
-      "evidence": "Autocarri e autocaravan fino a 3,5 t e motocicli non hanno 100 sulle principali: hanno 110."
+      "evidence": "110 sulle extraurbane principali"
     },
     {
       "id": 95046,
       "answer": "V",
-      "evidence": "110 sulle extraurbane principali, 90 sulle secondarie"
+      "evidence": "tieni i limiti dell'auto, 130, 110, 90"
     },
     {
       "id": 95047,
       "answer": "V",
-      "evidence": "con rimorchio per barche, gommoni, alianti, cavalli o moto va al massimo a 70 km/h sulle extraurbane principali e secondarie"
+      "evidence": "il rimorchio che porta barche, gommoni, alianti, cavalli o moto: sempre 70 fuori città e 80 in autostrada"
     },
     {
       "id": 95048,
       "answer": "V",
-      "evidence": "90 km/h sulle extraurbane secondarie e locali"
+      "evidence": "90 sulle secondarie e locali"
     },
     {
       "id": 95049,
       "answer": "V",
-      "evidence": "un'autovettura con caravan (di qualunque massa, anche 750 o 900 kg)"
+      "evidence": "Vale per il caravan, di qualunque peso"
     },
     {
       "id": 95050,
       "answer": "F",
-      "evidence": "limite di 70 km/h fuori dai centri abitati e di 80 km/h sulle autostrade"
+      "evidence": "e a 80 in autostrada"
     },
     {
       "id": 95051,
       "answer": "F",
-      "evidence": "Auto, moto, autocarri e autocaravan fino a 3,5 t seguono i limiti normali della strada | 130 km/h in autostrada"
+      "evidence": "Auto, moto, autocarri e autocaravan fino a 3,5 tonnellate seguono i limiti della strada: 130 km/h in autostrada"
     },
     {
       "id": 95052,
       "answer": "F",
-      "evidence": "Auto, moto, autocarri e autocaravan fino a 3,5 t seguono i limiti normali della strada | 130 km/h in autostrada"
+      "evidence": "Auto, moto, autocarri e autocaravan fino a 3,5 tonnellate seguono i limiti della strada: 130 km/h in autostrada"
     },
     {
       "id": 95053,
       "answer": "F",
-      "evidence": "a 80 km/h in autostrada"
+      "evidence": "sempre 70 fuori città e 80 in autostrada"
     },
     {
       "id": 95054,
       "answer": "F",
-      "evidence": "(con la pioggia 110 in autostrada)"
+      "evidence": "Con pioggia, neve o grandine scendono a 110 in autostrada | Il carrello appendice fa parte dell'auto"
     },
     {
       "id": 95055,
       "answer": "F",
-      "evidence": "Autocarri e autocaravan fino a 3,5 t e motocicli non hanno 100 sulle principali: hanno 110."
+      "evidence": "110 sulle extraurbane principali"
     },
     {
       "id": 95056,
       "answer": "F",
-      "evidence": "va al massimo a 70 km/h sulle extraurbane principali e secondarie"
+      "evidence": "sempre 70 fuori città e 80 in autostrada"
     },
     {
       "id": 95057,
       "answer": "F",
-      "evidence": "90 km/h sulle extraurbane secondarie e locali"
+      "evidence": "90 sulle secondarie e locali"
     },
     {
       "id": 95083,
       "answer": "V",
-      "evidence": "110 km/h sulle extraurbane principali"
+      "evidence": "110 sulle extraurbane principali"
     },
     {
       "id": 95084,
       "answer": "V",
-      "evidence": "anche 750 o 900 kg) o con rimorchio per barche, gommoni, alianti, cavalli o moto va al massimo a 70 km/h sulle extraurbane principali"
+      "evidence": "Vale per il caravan, di qualunque peso"
     },
     {
       "id": 95085,
       "answer": "V",
-      "evidence": "Auto, moto, autocarri e autocaravan fino a 3,5 t seguono i limiti normali della strada | 110 km/h sulle extraurbane principali"
+      "evidence": "Auto, moto, autocarri e autocaravan fino a 3,5 tonnellate seguono i limiti della strada"
     },
     {
       "id": 95086,
       "answer": "V",
-      "evidence": "Un'auto che traina un rimorchio forma con lui un autotreno | limite di 70 km/h fuori dai centri abitati"
+      "evidence": "Un'auto che traina un rimorchio diventa un autotreno | Fuori città vai al massimo a 70 km/h"
     },
     {
       "id": 95087,
       "answer": "F",
-      "evidence": "Autocarri e autocaravan fino a 3,5 t e motocicli non hanno 100 sulle principali: hanno 110."
+      "evidence": "110 sulle extraurbane principali"
     },
     {
       "id": 95088,
       "answer": "F",
-      "evidence": "Autocarri e autocaravan fino a 3,5 t e motocicli non hanno 100 sulle principali: hanno 110."
+      "evidence": "110 sulle extraurbane principali"
     },
     {
       "id": 95089,
       "answer": "F",
-      "evidence": "va al massimo a 70 km/h sulle extraurbane principali e secondarie"
+      "evidence": "Auto con rimorchio o caravan, di qualunque peso e qualunque cosa porti: 70 km/h fuori città"
     },
     {
       "id": 95090,
       "answer": "F",
-      "evidence": "Autocarri e autocaravan fino a 3,5 t e motocicli non hanno 100 sulle principali: hanno 110."
+      "evidence": "110 sulle extraurbane principali"
     },
     {
       "id": 95091,
       "answer": "F",
-      "evidence": "110 sulle extraurbane principali, 90 sulle secondarie"
+      "evidence": "tieni i limiti dell'auto, 130, 110, 90"
     },
     {
       "id": 95092,
       "answer": "V",
-      "evidence": "90 km/h sulle extraurbane secondarie e locali"
+      "evidence": "90 sulle secondarie e locali"
     },
     {
       "id": 95093,
       "answer": "V",
-      "evidence": "110 sulle extraurbane principali, 90 sulle secondarie"
+      "evidence": "tieni i limiti dell'auto, 130, 110, 90"
     },
     {
       "id": 95094,
       "answer": "V",
-      "evidence": "va al massimo a 70 km/h sulle extraurbane principali e secondarie"
+      "evidence": "il rimorchio che porta barche, gommoni, alianti, cavalli o moto: sempre 70 fuori città"
     },
     {
       "id": 95095,
       "answer": "V",
-      "evidence": "Auto, moto, autocarri e autocaravan fino a 3,5 t seguono i limiti normali della strada | 90 km/h sulle extraurbane secondarie e locali"
+      "evidence": "90 sulle secondarie e locali"
     },
     {
       "id": 95096,
       "answer": "V",
-      "evidence": "Auto, moto, autocarri e autocaravan fino a 3,5 t seguono i limiti normali della strada | 90 km/h sulle extraurbane secondarie e locali"
+      "evidence": "90 sulle secondarie e locali"
     },
     {
       "id": 95097,
       "answer": "V",
-      "evidence": "Un'auto che traina un rimorchio forma con lui un autotreno | limite di 70 km/h fuori dai centri abitati"
+      "evidence": "sia sulle extraurbane principali sia sulle secondarie"
     },
     {
       "id": 95098,
       "answer": "F",
-      "evidence": "Ciclomotori: massimo 45 km/h."
+      "evidence": "il ciclomotore 45 km/h"
     },
     {
       "id": 95099,
       "answer": "F",
-      "evidence": "Quadricicli: massimo 80 km/h fuori dai centri abitati."
+      "evidence": "il quadriciclo 80 fuori città"
     },
     {
       "id": 95100,
       "answer": "F",
-      "evidence": "90 km/h sulle extraurbane secondarie e locali"
+      "evidence": "90 sulle secondarie e locali"
     },
     {
       "id": 95101,
       "answer": "F",
-      "evidence": "90 km/h sulle extraurbane secondarie e locali"
+      "evidence": "90 sulle secondarie e locali"
     },
     {
       "id": 95102,
       "answer": "F",
-      "evidence": "un'autovettura con caravan (di qualunque massa, anche 750 o 900 kg) ... va al massimo a 70 km/h sulle extraurbane principali e secondarie"
+      "evidence": "Vale per il caravan, di qualunque peso"
     },
     {
       "id": 95103,
       "answer": "F",
-      "evidence": "Auto, moto, autocarri e autocaravan fino a 3,5 t seguono i limiti normali della strada | 90 km/h sulle extraurbane secondarie e locali"
+      "evidence": "90 sulle secondarie e locali"
     },
     {
       "id": 95104,
       "answer": "F",
-      "evidence": "110 sulle extraurbane principali, 90 sulle secondarie"
+      "evidence": "tieni i limiti dell'auto, 130, 110, 90"
     },
     {
       "id": 95105,
       "answer": "V",
-      "evidence": "Contrassegni con le velocità massime (60, 80, 100) applicati sul retro di alcuni veicoli, ad esempio alcuni autobus"
+      "evidence": "Dischi con le velocità massime (60, 80, 100) sul retro di un veicolo che ha limiti propri, per esempio un autobus"
     },
     {
       "id": 95106,
       "answer": "V",
-      "evidence": "Quei dischi indicano le velocità massime del veicolo che li porta."
+      "evidence": "portano sul retro dei dischi con le loro velocità massime"
     },
     {
       "id": 95107,
       "answer": "V",
-      "evidence": "Contrassegni con le velocità massime (60, 80, 100) applicati sul retro di alcuni veicoli, ad esempio alcuni autobus"
+      "evidence": "I veicoli con un limite proprio, per esempio alcuni autobus, portano sul retro dei dischi"
     },
     {
       "id": 95108,
       "answer": "V",
-      "evidence": "Traffico misto: veicoli lenti e veloci, animali o pedoni sulla strada."
+      "evidence": "Rallenta con traffico misto (veicoli lenti e veloci, pedoni, animali)"
     },
     {
       "id": 95109,
       "answer": "V",
-      "evidence": "Fondo rovinato: buche, sconnessioni, foglie bagnate."
+      "evidence": "su buche, sconnessioni o foglie bagnate"
     },
     {
       "id": 95110,
       "answer": "F",
-      "evidence": "Non li portano i ciclomotori (lettera a), né auto, motocicli, autocarri o autocaravan fino a 3,5 t"
+      "evidence": "Non li hanno i ciclomotori, né auto, moto, autocarri e autocaravan fino a 3,5 t."
     },
     {
       "id": 95111,
       "answer": "F",
-      "evidence": "Non li portano i ciclomotori (lettera a), né auto, motocicli, autocarri o autocaravan fino a 3,5 t"
+      "evidence": "Non li hanno i ciclomotori, né auto, moto, autocarri e autocaravan fino a 3,5 t."
     },
     {
       "id": 95112,
       "answer": "F",
-      "evidence": "Non li portano i ciclomotori (lettera a), né auto, motocicli, autocarri o autocaravan fino a 3,5 t"
+      "evidence": "Non li hanno i ciclomotori, né auto, moto"
     },
     {
       "id": 95132,
       "answer": "V",
-      "evidence": "con rimorchio per barche, gommoni, alianti, cavalli o moto va al massimo a 70 km/h sulle extraurbane principali e secondarie e a 80 km/h in autostrada"
+      "evidence": "il rimorchio che porta barche, gommoni, alianti, cavalli o moto: sempre 70 fuori città e 80 in autostrada"
     },
     {
       "id": 95133,
       "answer": "V",
-      "evidence": "con rimorchio per barche, gommoni, alianti, cavalli o moto va al massimo a 70 km/h sulle extraurbane principali e secondarie"
+      "evidence": "il rimorchio che porta barche, gommoni, alianti, cavalli o moto: sempre 70 fuori città"
     },
     {
       "id": 95134,
       "answer": "V",
-      "evidence": "Lavori in corso e triangolo che segnala un veicolo fermo."
+      "evidence": "ai lavori in corso"
     },
     {
       "id": 95135,
       "answer": "V",
-      "evidence": "Lavori in corso e triangolo che segnala un veicolo fermo."
+      "evidence": "quando vedi il triangolo di un veicolo fermo"
     },
     {
       "id": 95136,
       "answer": "V",
-      "evidence": "Quando si viaggia su file parallele, o il traffico è incanalato in corsie, può succedere che la fila di destra vada più veloce di quella di sinistra."
+      "evidence": "può capitare che la fila di destra vada più veloce di quella di sinistra"
     },
     {
       "id": 95137,
       "answer": "V",
-      "evidence": "o il traffico è incanalato in corsie, può succedere che la fila di destra vada più veloce di quella di sinistra"
+      "evidence": "incanalate nelle corsie, può capitare che la fila di destra vada più veloce"
     },
     {
       "id": 95138,
       "answer": "V",
-      "evidence": "o il traffico è incanalato in corsie, può succedere che la fila di destra vada più veloce di quella di sinistra"
+      "evidence": "incanalate nelle corsie, può capitare che la fila di destra vada più veloce"
     },
     {
       "id": 95139,
       "answer": "F",
-      "evidence": "Nessuna autostrada consente 170 km/h, nemmeno a quattro corsie"
+      "evidence": "Niente 170"
     },
     {
       "id": 95140,
       "answer": "F",
-      "evidence": "né più velocità con gli abbaglianti"
+      "evidence": "bonus con gli abbaglianti"
     },
     {
       "id": 95141,
       "answer": "F",
-      "evidence": "né un limite di 110 nella corsia di sorpasso"
+      "evidence": "in corsia di sorpasso vale il limite dell'autostrada"
     },
     {
       "id": 95142,
       "answer": "F",
-      "evidence": "non esistono limiti diversi di giorno e di notte"
+      "evidence": "limiti di giorno e di notte"
     },
     {
       "id": 95143,
       "answer": "F",
-      "evidence": "Sulle extraurbane principali niente 130 e niente eccezioni in discesa."
+      "evidence": "Nessuna extraurbana principale arriva a 130: il massimo è 110."
     },
     {
       "id": 95144,
       "answer": "F",
-      "evidence": "Sulle extraurbane principali niente 130 e niente eccezioni in discesa."
+      "evidence": "Sulle principali non superi i 110, nemmeno in discesa."
     },
     {
       "id": 95145,
       "answer": "F",
-      "evidence": "Con rimorchio per gommoni o alianti sulle secondarie non si va a 90 ma a 70."
+      "evidence": "il rimorchio che porta barche, gommoni, alianti, cavalli o moto: sempre 70 fuori città"
     },
     {
       "id": 95146,
       "answer": "F",
-      "evidence": "Il lampeggiante giallo non alza a 70 il limite delle macchine agricole."
+      "evidence": "le macchine agricole e operatrici 40 su pneumatici, anche con il lampeggiante giallo acceso"
     }
   ],
   "support": [
     {
-      "index": 1,
+      "index": 1000,
       "supported": true,
       "note": ""
     },
     {
-      "index": 3,
+      "index": 1001,
       "supported": true,
       "note": ""
     },
     {
-      "index": 4,
+      "index": 1002,
       "supported": true,
       "note": ""
     },
     {
-      "index": 5,
+      "index": 1003,
       "supported": true,
       "note": ""
     },
     {
-      "index": 7,
+      "index": 1004,
       "supported": true,
       "note": ""
     },
     {
-      "index": 11,
+      "index": 1005,
       "supported": true,
       "note": ""
     },
     {
-      "index": 12,
+      "index": 1006,
       "supported": true,
       "note": ""
     },
     {
-      "index": 13,
+      "index": 1007,
       "supported": true,
       "note": ""
     },
     {
-      "index": 14,
+      "index": 1008,
       "supported": true,
       "note": ""
     },
     {
-      "index": 17,
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
       "supported": true,
       "note": ""
     }

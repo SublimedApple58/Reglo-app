@@ -1,59 +1,76 @@
 {
-  "gate": "gate-v1",
+  "gate": "gate-v2",
+  "topicSlug": "incroci-con-spartitraffico",
+  "checkedAt": "2026-12-18T17:20:01.937Z",
+  "blocksHash": "6e9231f67142b9b439527d8b2fcd58efec0bcdbad85b9e422b5fa03c58d945cd",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
+  "questions": {
+    "ok": 32,
+    "total": 32,
+    "threshold": 0.9,
+    "misses": []
+  },
   "quotes": {
-    "found": 3,
+    "found": 4,
+    "total": 4,
     "items": [
       {
-        "ref": "CdS art. 145 c. 1",
-        "found": true,
-        "index": 2,
-        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti.",
+        "index": 1000,
         "source": "cds-art-145",
-        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32"
-      },
-      {
-        "ref": "CdS art. 145 c. 2",
-        "found": true,
-        "index": 3,
+        "ref": "art. 145 c. 2",
         "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
-        "source": "cds-art-145",
-        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32"
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "isp-destra"
       },
       {
-        "ref": "CdS art. 145 c. 7",
-        "found": true,
-        "index": 6,
-        "quote": "È vietato impegnare una intersezione o un attraversamento di linee ... tramviarie quando il conducente non ha la possibilità di proseguire e sgombrare in breve tempo l'area di manovra in modo da consentire il transito dei veicoli provenienti da altre direzioni",
+        "index": 1001,
         "source": "cds-art-145",
-        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32"
+        "ref": "art. 145 c. 1",
+        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "isp-prudenza"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 7",
+        "quote": "È vietato impegnare una intersezione … quando il conducente non ha la possibilità di proseguire e sgombrare in breve tempo l'area di manovra in modo da consentire il transito dei veicoli provenienti da altre direzioni.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "isp-sgombrare"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
       }
-    ],
-    "total": 3
+    ]
   },
   "support": {
     "ok": 3,
     "total": 3,
     "notSupported": []
   },
-  "failures": [],
-  "checkedAt": "2026-12-17T00:04:27.165Z",
-  "questions": {
-    "ok": 32,
-    "total": 32,
-    "misses": []
-  },
   "structure": [],
-  "topicSlug": "incroci-con-spartitraffico",
-  "blocksHash": "41b760468e47695733379bbc12e0378c5b6ecb3fb24527af1b6deb3d3764ab8b",
-  "verifiedBy": "openai:gpt-5.5-2026-04-23/verifier-v3",
+  "warnings": [],
   "hintOverlap": {
-    "examples": [],
-    "sharedEightWordSequences": 0
+    "sharedEightWordSequences": 0,
+    "examples": []
   },
+  "failures": [],
   "verifierUsage": {
-    "calls": 5,
-    "inputTokens": 7192,
-    "outputTokens": 2051
+    "calls": 3,
+    "inputTokens": 15639,
+    "outputTokens": 2341,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0958
   }
 }

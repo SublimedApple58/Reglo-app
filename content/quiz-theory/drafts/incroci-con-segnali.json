@@ -2,147 +2,145 @@
   "topicSlug": "incroci-con-segnali",
   "chapterNumber": 14,
   "title": "Incroci con «Dare precedenza»",
-  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
-  "inputs": "CdS art. 145; Regolamento artt. 106 e 107 (snapshot Normattiva); le domande ministeriali dei codici 14018, 14019, 14020, 14022, 14032 e le loro figure (633, 647, 648, 654, 655). Nessuna spiegazione di terzi.",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 145 e 154; Regolamento artt. 106 e 107 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 14018, 14019, 14020, 14022, 14032 con le figure 633, 647, 648, 654, 655, per l'ordine di passaggio. Nessuna spiegazione di terzi.",
   "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "is-segnale",
+      "text": "I conducenti devono dare la precedenza agli altri veicoli negli incroci dove l'ha stabilito l'autorità competente e la prescrizione è resa nota con un apposito segnale.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 4",
+      "quote": "I conducenti devono dare la precedenza agli altri veicoli nelle intersezioni nelle quali sia così stabilito dall'autorità competente ai sensi dell'art. 37 e la prescrizione sia resa nota con apposito segnale."
+    },
+    {
+      "id": "is-dare-precedenza",
+      "text": "Il segnale Dare precedenza sta sul ramo dell'incrocio che non ha la precedenza e indica l'obbligo di dare la precedenza ai veicoli che circolano nei due sensi sulla strada in cui ci si immette o che si attraversa.",
+      "source": "reg-art-106",
+      "ref": "art. 106 c. 1",
+      "quote": "Il segnale DARE PRECEDENZA (fig. II.36) deve essere usato sul ramo della intersezione che non gode del diritto di precedenza, per indicare ai conducenti l'obbligo di dare la precedenza ai veicoli che circolano nei due sensi sulla strada sulla quale essi stanno per immettersi o che vanno ad attraversare."
+    },
+    {
+      "id": "is-segnaletica-terra",
+      "text": "Il segnale Dare precedenza va integrato, dove la pavimentazione lo consente, con la segnaletica orizzontale.",
+      "source": "reg-art-106",
+      "ref": "art. 106 c. 4",
+      "quote": "Il segnale deve essere integrato, laddove la pavimentazione stradale lo consenta, con la segnaletica orizzontale prevista nell'articolo 144"
+    },
+    {
+      "id": "is-stop",
+      "text": "Il segnale Fermarsi e dare precedenza indica l'obbligo di fermarsi alla striscia di arresto e di dare la precedenza prima di entrare nell'incrocio.",
+      "source": "reg-art-107",
+      "ref": "art. 107 c. 1",
+      "quote": "Il segnale FERMARSI E DARE PRECEDENZA (fig. II.37) deve essere installato nelle intersezioni o nei luoghi che non godono del diritto di precedenza, per indicare ai conducenti l'obbligo di fermarsi, in corrispondenza dell'apposita striscia di arresto, e di dare la precedenza prima di inoltrarsi nell'area dell'intersezione"
+    },
+    {
+      "id": "is-destra",
+      "text": "Quando due veicoli stanno per entrare in un incrocio, o le loro traiettorie stanno comunque per incrociarsi, si deve dare la precedenza a chi viene da destra, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 2",
+      "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
+    },
+    {
+      "id": "is-rotaie",
+      "text": "Negli attraversamenti di linee tranviarie i conducenti devono dare la precedenza ai veicoli che circolano su rotaie, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 3",
+      "quote": "Negli attraversamenti di linee ferroviarie e tramviarie i conducenti hanno l'obbligo di dare la precedenza ai veicoli circolanti su rotaie, salvo diversa segnalazione."
+    },
+    {
+      "id": "is-svolta-sinistra",
+      "text": "Per voltare a sinistra, in un incrocio, il conducente si accosta il più possibile all'asse della carreggiata e svolta vicino al centro dell'incrocio e a sinistra di questo, salvo diversa segnalazione.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. b",
+      "quote": "I conducenti devono, altresì: … per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione"
+    }
+  ],
   "blocks": [
     {
       "type": "text",
-      "text": "In questi incroci alcune strade hanno il segnale Dare precedenza: il triangolo rovesciato, con i triangoli bianchi disegnati a terra davanti ai veicoli. Il segnale cambia l'ordine in cui si passa."
+      "text": "In questi incroci alcune strade hanno il segnale Dare precedenza, il triangolo con la punta in basso, e a terra una fila di triangoli bianchi. Chi lo trova dà la precedenza ai veicoli che arrivano nei due sensi, da destra e da sinistra, sulla strada in cui entra o che attraversa."
     },
     {
-      "type": "heading",
-      "text": "Le regole"
+      "type": "sign",
+      "r2Key": "quiz/images/040.gif",
+      "name": "Dare precedenza",
+      "explanation": "Sta sulla strada che non ha la precedenza: lasci passare i veicoli che arrivano nei due sensi sulla strada in cui entri o che attraversi."
     },
     {
-      "type": "rule",
-      "text": "Si deve dare la precedenza agli altri veicoli negli incroci dove l'ha stabilito l'autorità competente e la prescrizione è resa nota con un apposito segnale.",
-      "source": {
-        "source": "cds-art-145",
-        "ref": "CdS art. 145 c. 4",
-        "quote": "I conducenti devono dare la precedenza agli altri veicoli nelle intersezioni nelle quali sia così stabilito dall'autorità competente ai sensi dell'art. 37 e la prescrizione sia resa nota con apposito segnale."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Il segnale Dare precedenza sta sul ramo dell'incrocio senza diritto di precedenza: chi lo trova deve dare la precedenza ai veicoli che circolano nei due sensi sulla strada in cui entra o che attraversa.",
-      "source": {
-        "source": "reg-art-106",
-        "ref": "Reg. art. 106 c. 1",
-        "quote": "Il segnale DARE PRECEDENZA (fig. II.36) deve essere usato sul ramo della intersezione che non gode del diritto di precedenza, per indicare ai conducenti l'obbligo di dare la precedenza ai veicoli che circolano nei due sensi sulla strada sulla quale essi stanno per immettersi o che vanno ad attraversare."
-      }
+      "type": "sign",
+      "r2Key": "quiz/images/041.gif",
+      "name": "Fermarsi e dare precedenza",
+      "explanation": "Ti fermi alla striscia di arresto e dai la precedenza prima di entrare nell'incrocio."
     },
     {
       "type": "text",
-      "text": "«Nei due sensi» vuol dire da destra e da sinistra: chi ha il Dare precedenza aspetta tutti i veicoli della strada senza segnale, non solo quello che arriva dalla sua destra. Si ferma se necessario, cioè se arriva qualcuno."
-    },
-    {
-      "type": "rule",
-      "text": "Il segnale Fermarsi e dare precedenza (STOP) obbliga invece a fermarsi alla striscia di arresto e a dare la precedenza prima di entrare nell'incrocio.",
-      "source": {
-        "source": "reg-art-107",
-        "ref": "Reg. art. 107 c. 1",
-        "quote": "Il segnale FERMARSI E DARE PRECEDENZA (fig. II.37) deve essere installato nelle intersezioni o nei luoghi che non godono del diritto di precedenza, per indicare ai conducenti l'obbligo di fermarsi, in corrispondenza dell'apposita striscia di arresto, e di dare la precedenza prima di inoltrarsi nell'area dell'intersezione o di immettersi nel flusso della circolazione."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Quando due veicoli stanno per entrare in un incrocio, o le loro traiettorie stanno per incrociarsi, si dà la precedenza a chi viene da destra, salvo diversa segnalazione.",
-      "source": {
-        "source": "cds-art-145",
-        "ref": "CdS art. 145 c. 2",
-        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
-      }
-    },
-    {
-      "type": "text",
-      "text": "Chi svolta a sinistra taglia la strada a chi arriva di fronte: nel punto in cui le traiettorie si incrociano, il veicolo di fronte arriva dalla sua destra. Quindi chi svolta a sinistra aspetta chi viene di fronte. Due veicoli che vanno diritto in sensi opposti non si incrociano e passano insieme."
-    },
-    {
-      "type": "rule",
-      "text": "Dove si attraversano linee tranviarie, si dà la precedenza ai veicoli che circolano su rotaie, salvo diversa segnalazione.",
-      "source": {
-        "source": "cds-art-145",
-        "ref": "CdS art. 145 c. 3",
-        "quote": "Negli attraversamenti di linee ferroviarie e tramviarie i conducenti hanno l'obbligo di dare la precedenza ai veicoli circolanti su rotaie, salvo diversa segnalazione."
-      }
-    },
-    {
-      "type": "bullets",
-      "items": [
-        "Primo passo: passano i veicoli della strada senza segnale. Tra loro il tram per primo, poi vale la regola della destra (e chi svolta a sinistra aspetta chi viene di fronte).",
-        "Secondo passo: passano i veicoli che hanno il Dare precedenza, dopo tutti quelli del primo passo.",
-        "Tra i veicoli con il Dare precedenza si usa di nuovo la regola della destra, e chi svolta a sinistra aspetta chi viene di fronte."
-      ]
-    },
-    {
-      "type": "quizTrap",
-      "text": "In questi incroci l'ordine è sempre chiaro: nessun veicolo entra per primo per poi fermarsi al centro dell'incrocio. E un veicolo con il Dare precedenza non passa mai prima di uno della strada senza segnale."
+      "text": "Con il Dare precedenza ti fermi se serve, cioè se arriva qualcuno. Con lo STOP ti fermi alla striscia di arresto in ogni caso, poi dai la precedenza."
     },
     {
       "type": "heading",
-      "text": "Figura 1: L, H, B, O"
+      "text": "L'ordine in tre passi"
+    },
+    {
+      "type": "text",
+      "text": "Primo, il tram, se c'è. Secondo, i veicoli della strada senza segnale: fra loro vale la regola della destra, e chi svolta a sinistra si porta al centro e aspetta chi gli arriva di fronte. Terzo, i veicoli con il Dare precedenza, che aspettano tutti quelli di prima; fra loro rifai lo stesso ragionamento."
+    },
+    {
+      "type": "text",
+      "text": "Chi deve aspettare aspetta prima di entrare: nessuno entra per primo per poi fermarsi in mezzo all'incrocio. E il segnale conta più della destra: chi ce l'ha aspetta anche chi gli arriva da sinistra."
+    },
+    {
+      "type": "heading",
+      "text": "Le figure"
     },
     {
       "type": "image",
       "r2Key": "quiz/images/647.gif",
-      "caption": "Senza segnale: H (da sinistra) e L (da destra) vanno diritto. Con Dare precedenza: B (in alto) svolta a destra, O (in basso) svolta a sinistra."
-    },
-    {
-      "type": "text",
-      "text": "Ordine: L e H insieme, poi B, poi O. L e H sono sulla strada senza segnale e vanno diritto in sensi opposti: passano contemporaneamente per primi. B passa dopo L e H. O svolta a sinistra e B arriva di fronte: O aspetta anche B, quindi deve dare la precedenza a tutti e passa per ultimo."
-    },
-    {
-      "type": "heading",
-      "text": "Figura 2: S, A, E, R"
+      "caption": "Senza segnale: H da sinistra e L da destra vanno diritti. Con Dare precedenza: B dall'alto svolta a destra, O dal basso svolta a sinistra e ha B di fronte. Ordine: L e H insieme, B, O."
     },
     {
       "type": "image",
       "r2Key": "quiz/images/655.gif",
-      "caption": "Senza segnale: A (in alto) svolta a sinistra, S (autocarro, in basso) va diritto. Con Dare precedenza: E (da sinistra) va diritto, R (autocarro, da destra) svolta a sinistra."
-    },
-    {
-      "type": "text",
-      "text": "Ordine: S, A, E, R. S e A sono sulla strada senza segnale. A svolta a sinistra e S arriva di fronte: A dà la precedenza a S, che passa prima di tutti. Poi E e R: R svolta a sinistra ed E arriva di fronte, quindi E passa prima di R. R transita per ultimo."
-    },
-    {
-      "type": "heading",
-      "text": "Figura 3: C, R, A, H"
+      "caption": "Senza segnale: A dall'alto svolta a sinistra, S dal basso va diritto. Con Dare precedenza: E da sinistra va diritto, R da destra svolta a sinistra. Ordine: S, A, E, R."
     },
     {
       "type": "image",
       "r2Key": "quiz/images/654.gif",
-      "caption": "La strada senza segnale fa una curva (linea bianca tratteggiata) da C (autocarro, a sinistra) a R (in alto). A (da destra) e H (in basso) hanno il Dare precedenza."
-    },
-    {
-      "type": "text",
-      "text": "Ordine: C, R, A, H. C ed R sono sulla strada senza segnale. Per R, C arriva da destra: R aspetta C, e C transita per primo. Poi A e H: per H, A arriva da destra, quindi A aspetta C ed R, e H aspetta C, R e A e transita per ultimo."
-    },
-    {
-      "type": "heading",
-      "text": "Figura 4: T, G, P, B"
+      "caption": "Senza segnale: C da sinistra, R dall'alto (C sta alla destra di R). Con Dare precedenza: A da destra va diritto, H dal basso svolta a sinistra. Ordine: C, R, A, H."
     },
     {
       "type": "image",
       "r2Key": "quiz/images/648.gif",
-      "caption": "Senza segnale: il tram T (da destra) svolta sui binari verso il basso, G (da sinistra) va diritto. Con Dare precedenza: B (in alto) svolta a sinistra, P (in basso) va diritto."
+      "caption": "Senza segnale: il tram T da destra, G da sinistra diritto. Con Dare precedenza: P sale diritto, B scende e svolta a sinistra, quindi lascia passare anche P. Ordine: T, G, P, B."
     },
     {
       "type": "text",
-      "text": "Ordine: T, G, P, B. Il tram passa per primo: G deve attendere il tram. P ha il Dare precedenza e lo deve dare a T e a G (non solo a chi viene dalla sua destra). Tra P e B, B svolta a sinistra e P arriva di fronte: P ha la precedenza su B. P transita dopo il tram e G, ma prima di B. B dà la precedenza a tutti ed è l'ultimo."
-    },
-    {
-      "type": "heading",
-      "text": "Figura 5: N, A, R"
+      "text": "P aspetta il tram e G, anche se G gli arriva da sinistra: il segnale glielo impone. Poi passa prima di B, che è l'ultimo."
     },
     {
       "type": "image",
       "r2Key": "quiz/images/633.gif",
-      "caption": "Senza segnale: N (in basso) svolta a sinistra. Con Dare precedenza: A (da destra) va diritto, R (da sinistra) svolta a sinistra."
+      "caption": "Senza segnale: N sale dal basso e svolta a sinistra. Con Dare precedenza: A da destra va diritto, R da sinistra svolta a sinistra e ha A di fronte. Ordine: N, A, R."
     },
     {
-      "type": "text",
-      "text": "Ordine: N, A, R. N è sulla strada senza segnale e passa per primo. A ed R hanno il Dare precedenza: aspettano N e devono, se necessario, fermarsi. R svolta a sinistra e A arriva di fronte: A transita dopo N ma prima di R."
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Il Dare precedenza vale nei due sensi: aspetti chi arriva da destra e chi arriva da sinistra.",
+        "Chi ha il segnale passa dopo tutti quelli della strada senza segnale.",
+        "Con il Dare precedenza ti fermi se serve; con lo STOP ti fermi comunque."
+      ]
     }
   ]
 }

@@ -1,276 +1,285 @@
 {
-  "model": "openai:gpt-5.5-2026-04-23/verifier-v3",
-  "checkedAt": "2026-12-17T00:03:52.475Z",
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T17:16:07.795Z",
   "usage": {
-    "calls": 6,
-    "inputTokens": 12237,
-    "outputTokens": 3763
+    "calls": 3,
+    "inputTokens": 20389,
+    "outputTokens": 3405,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1382
   },
   "answers": [
     {
       "id": 95737,
       "answer": "V",
-      "evidence": "R ha la destra libera: passa per primo."
+      "evidence": "Incrocio a T. R scende dall'alto, A arriva da destra, C sale dal basso a sinistra. Ordine: R, A, C."
     },
     {
       "id": 95738,
       "answer": "V",
-      "evidence": "C ha A alla sua destra: passa per ultimo, dopo R e A."
+      "evidence": "Ordine: R, A, C."
     },
     {
       "id": 95739,
       "answer": "V",
-      "evidence": "A ha R alla sua destra: passa dopo R."
+      "evidence": "R ha la destra libera, A ha R alla sua destra, C ha A."
     },
     {
       "id": 95740,
       "answer": "V",
-      "evidence": "A ha R alla sua destra: passa dopo R. C ha A alla sua destra: passa per ultimo, dopo R e A."
+      "evidence": "Ordine: R, A, C."
     },
     {
       "id": 95741,
       "answer": "V",
-      "evidence": "C ha A alla sua destra: passa per ultimo, dopo R e A."
+      "evidence": "Ordine: R, A, C."
     },
     {
       "id": 95742,
       "answer": "V",
-      "evidence": "Se A è un veicolo della polizia con i dispositivi di allarme in funzione, passa per primo."
+      "evidence": "Se però A è un veicolo della polizia con i dispositivi di allarme in funzione, passa per primo."
     },
     {
       "id": 95743,
       "answer": "F",
-      "evidence": "A non passa né per primo né per ultimo"
+      "evidence": "R ha la destra libera, A ha R alla sua destra, C ha A."
     },
     {
       "id": 95744,
       "answer": "F",
-      "evidence": "A non passa né per primo né per ultimo"
+      "evidence": "Ordine: R, A, C."
     },
     {
       "id": 95745,
       "answer": "F",
-      "evidence": "R ha la destra libera: passa per primo. A ha R alla sua destra: passa dopo R."
+      "evidence": "R ha la destra libera, A ha R alla sua destra"
     },
     {
       "id": 95746,
       "answer": "F",
-      "evidence": "R non passa per secondo"
+      "evidence": "Ordine: R, A, C."
     },
     {
       "id": 95747,
       "answer": "F",
-      "evidence": "C ha A alla sua destra: passa per ultimo, dopo R e A."
+      "evidence": "Ordine: R, A, C."
     },
     {
       "id": 95748,
       "answer": "F",
-      "evidence": "C e R non passano insieme."
+      "evidence": "Se le strade si tagliano non si passa mai «contemporaneamente»: uno alla volta. | Ordine: R, A, C."
     },
     {
       "id": 95784,
       "answer": "V",
-      "evidence": "L'ordine è D, P, B, N"
+      "evidence": "Ordine: D, P, B, N."
     },
     {
       "id": 95785,
       "answer": "V",
-      "evidence": "N ha B alla sua destra: passa per ultimo."
+      "evidence": "Ordine: D, P, B, N."
     },
     {
       "id": 95786,
       "answer": "V",
-      "evidence": "B ha P alla sua destra: passa dopo P e prima di N."
+      "evidence": "P ha D alla sua destra, B ha P, N ha B."
     },
     {
       "id": 95787,
       "answer": "V",
-      "evidence": "D svolta a destra: passa prima degli altri."
+      "evidence": "Dove qualcuno svolta a destra (E, D) è lui il primo."
     },
     {
       "id": 95788,
       "answer": "V",
-      "evidence": "B ha P alla sua destra: passa dopo P e prima di N."
+      "evidence": "Ordine: D, P, B, N."
     },
     {
       "id": 95789,
       "answer": "V",
-      "evidence": "N ha B alla sua destra: passa per ultimo."
+      "evidence": "P ha D alla sua destra, B ha P, N ha B."
     },
     {
       "id": 95790,
       "answer": "V",
-      "evidence": "P ha D alla sua destra: passa dopo D e prima di B."
+      "evidence": "Ordine: D, P, B, N."
     },
     {
       "id": 95791,
       "answer": "F",
-      "evidence": "L'ordine è D, P, B, N: nessuno passa insieme a un altro"
+      "evidence": "Ordine: D, P, B, N."
     },
     {
       "id": 95792,
       "answer": "F",
-      "evidence": "L'ordine è D, P, B, N: nessuno passa insieme a un altro"
+      "evidence": "Ordine: D, P, B, N."
     },
     {
       "id": 95793,
       "answer": "F",
-      "evidence": "L'ordine è D, P, B, N: nessuno passa insieme a un altro"
+      "evidence": "Ordine: D, P, B, N. | uno alla volta"
     },
     {
       "id": 95794,
       "answer": "F",
-      "evidence": "L'ordine è D, P, B, N: nessuno passa insieme a un altro"
+      "evidence": "Ordine: D, P, B, N."
     },
     {
       "id": 95795,
       "answer": "F",
-      "evidence": "P ha D alla sua destra: passa dopo D e prima di B. | N ha B alla sua destra: passa per ultimo."
+      "evidence": "Ordine: D, P, B, N."
     },
     {
       "id": 95796,
       "answer": "F",
-      "evidence": "L'ordine è D, P, B, N: nessuno passa insieme a un altro, e B e D non sono «primi a scelta»."
+      "evidence": "Dove qualcuno svolta a destra (E, D) è lui il primo."
     },
     {
       "id": 95992,
       "answer": "V",
-      "evidence": "T svolta a sinistra e deve attendere il transito di R e di A: passa per ultimo."
+      "evidence": "Ordine: R, A, T."
     },
     {
       "id": 95993,
       "answer": "V",
-      "evidence": "R ha la destra libera: passa per primo."
+      "evidence": "Ordine: R, A, T."
     },
     {
       "id": 95994,
       "answer": "V",
-      "evidence": "A ha R alla sua destra: deve attendere il transito di R."
+      "evidence": "Ordine: R, A, T."
     },
     {
       "id": 95995,
       "answer": "V",
-      "evidence": "T svolta a sinistra e deve attendere il transito di R e di A: passa per ultimo."
+      "evidence": "Ordine: R, A, T."
     },
     {
       "id": 95996,
       "answer": "V",
-      "evidence": "L'ordine è R, A, T; T non passa prima di R né prima degli altri."
+      "evidence": "Ordine: R, A, T."
     },
     {
       "id": 95997,
       "answer": "F",
-      "evidence": "T svolta a sinistra e deve attendere il transito di R e di A: passa per ultimo."
+      "evidence": "Ordine: R, A, T."
     },
     {
       "id": 95998,
       "answer": "F",
-      "evidence": "L'ordine è R, A, T; T non passa prima di R né prima degli altri."
+      "evidence": "Ordine: R, A, T."
     },
     {
       "id": 95999,
       "answer": "F",
-      "evidence": "L'ordine è R, A, T; T non passa prima di R né prima degli altri."
+      "evidence": "Ordine: R, A, T."
     },
     {
       "id": 96000,
       "answer": "F",
-      "evidence": "T svolta a sinistra e deve attendere il transito di R e di A: passa per ultimo."
+      "evidence": "Ordine: R, A, T."
     },
     {
       "id": 96077,
       "answer": "V",
-      "evidence": "B ha la destra libera: passa per primo e non deve dare la precedenza a T."
+      "evidence": "Ordine: B, T, S: B non dà la precedenza a T."
     },
     {
       "id": 96078,
       "answer": "V",
-      "evidence": "L'ordine è B, T, S; B e S non passano insieme."
+      "evidence": "Ordine: B, T, S: B non dà la precedenza a T."
     },
     {
       "id": 96079,
       "answer": "V",
-      "evidence": "S ha T alla sua destra: passa per ultimo."
+      "evidence": "Ordine: B, T, S"
     },
     {
       "id": 96080,
       "answer": "F",
-      "evidence": "L'ordine è B, T, S; B e S non passano insieme."
+      "evidence": "Ordine: B, T, S"
     },
     {
       "id": 96081,
       "answer": "F",
-      "evidence": "B ha la destra libera: passa per primo e non deve dare la precedenza a T."
+      "evidence": "B non dà la precedenza a T."
     },
     {
       "id": 96082,
       "answer": "F",
-      "evidence": "Anche qui tutti devono moderare la velocità."
+      "evidence": "Anche chi passa per primo modera la velocità vicino all'incrocio."
     },
     {
       "id": 96083,
       "answer": "F",
-      "evidence": "L'ordine è B, T, S; B e S non passano insieme."
+      "evidence": "Ordine: B, T, S | uno alla volta"
     },
     {
       "id": 96109,
       "answer": "V",
-      "evidence": "E svolta a destra stando sul margine destro: passa per primo."
+      "evidence": "Dove qualcuno svolta a destra (E, D) è lui il primo."
     },
     {
       "id": 96110,
       "answer": "V",
-      "evidence": "C ha la destra libera ma svolta a sinistra e ha E di fronte: passa dopo E."
+      "evidence": "Ordine: E, C, M."
     },
     {
       "id": 96111,
       "answer": "V",
-      "evidence": "L'ordine è E, C, M; M non passa per primo e non passa insieme a E."
+      "evidence": "Ordine: E, C, M."
     },
     {
       "id": 96112,
       "answer": "F",
-      "evidence": "M ha C alla sua destra: passa per ultimo."
+      "evidence": "Ordine: E, C, M."
     },
     {
       "id": 96113,
       "answer": "F",
-      "evidence": "L'ordine è E, C, M; M non passa per primo e non passa insieme a E."
+      "evidence": "Ordine: E, C, M."
     },
     {
       "id": 96114,
       "answer": "F",
-      "evidence": "M non passa per primo e non passa insieme a E."
+      "evidence": "Ordine: E, C, M. | uno alla volta"
     }
   ],
   "support": [
     {
-      "index": 1,
+      "index": 1000,
       "supported": true,
       "note": ""
     },
     {
-      "index": 2,
+      "index": 1001,
       "supported": true,
       "note": ""
     },
     {
-      "index": 4,
+      "index": 1002,
       "supported": true,
       "note": ""
     },
     {
-      "index": 5,
+      "index": 1003,
       "supported": true,
       "note": ""
     },
     {
-      "index": 10,
+      "index": 1004,
       "supported": true,
       "note": ""
     },
     {
-      "index": 11,
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
       "supported": true,
       "note": ""
     }

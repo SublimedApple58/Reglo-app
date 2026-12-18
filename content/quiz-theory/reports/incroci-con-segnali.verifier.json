@@ -1,71 +1,75 @@
 {
-  "model": "openai:gpt-5.5-2026-04-23/verifier-v3",
-  "checkedAt": "2026-12-17T00:03:07.393Z",
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T17:19:32.931Z",
   "usage": {
-    "calls": 6,
-    "inputTokens": 12694,
-    "outputTokens": 3610
+    "calls": 3,
+    "inputTokens": 24634,
+    "outputTokens": 4403,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1772
   },
   "answers": [
     {
       "id": 95879,
       "answer": "V",
-      "evidence": "L e H sono sulla strada senza segnale e vanno diritto in sensi opposti: passano contemporaneamente per primi."
+      "evidence": "Ordine: L e H insieme, B, O."
     },
     {
       "id": 95880,
       "answer": "V",
-      "evidence": "Ordine: L e H insieme, poi B, poi O."
+      "evidence": "Ordine: L e H insieme, B, O."
     },
     {
       "id": 95881,
       "answer": "V",
-      "evidence": "B passa dopo L e H."
+      "evidence": "Ordine: L e H insieme, B, O."
     },
     {
       "id": 95882,
       "answer": "V",
-      "evidence": "O aspetta anche B, quindi deve dare la precedenza a tutti e passa per ultimo."
+      "evidence": "Ordine: L e H insieme, B, O."
     },
     {
       "id": 95883,
       "answer": "V",
-      "evidence": "Ordine: L e H insieme, poi B, poi O. | B passa dopo L e H."
+      "evidence": "Ordine: L e H insieme, B, O."
     },
     {
       "id": 95884,
       "answer": "V",
-      "evidence": "O aspetta anche B, quindi deve dare la precedenza a tutti e passa per ultimo."
+      "evidence": "Ordine: L e H insieme, B, O."
     },
     {
       "id": 95885,
       "answer": "F",
-      "evidence": "Ordine: L e H insieme, poi B, poi O."
+      "evidence": "Ordine: L e H insieme, B, O."
     },
     {
       "id": 95886,
       "answer": "F",
-      "evidence": "Ordine: L e H insieme, poi B, poi O."
+      "evidence": "Ordine: L e H insieme, B, O."
     },
     {
       "id": 95887,
       "answer": "F",
-      "evidence": "Ordine: L e H insieme, poi B, poi O."
+      "evidence": "Ordine: L e H insieme, B, O."
     },
     {
       "id": 95888,
       "answer": "F",
-      "evidence": "Ordine: L e H insieme, poi B, poi O."
+      "evidence": "Ordine: L e H insieme, B, O."
     },
     {
       "id": 95889,
       "answer": "F",
-      "evidence": "Ordine: L e H insieme, poi B, poi O."
+      "evidence": "Ordine: L e H insieme, B, O."
     },
     {
       "id": 95890,
       "answer": "F",
-      "evidence": "nessun veicolo entra per primo per poi fermarsi al centro dell'incrocio. | O aspetta anche B, quindi deve dare la precedenza a tutti e passa per ultimo."
+      "evidence": "nessuno entra per primo per poi fermarsi in mezzo all'incrocio | Ordine: L e H insieme, B, O."
     },
     {
       "id": 95891,
@@ -75,7 +79,7 @@
     {
       "id": 95892,
       "answer": "V",
-      "evidence": "S e A sono sulla strada senza segnale. A svolta a sinistra e S arriva di fronte: A dà la precedenza a S, che passa prima di tutti."
+      "evidence": "Ordine: S, A, E, R."
     },
     {
       "id": 95893,
@@ -85,22 +89,22 @@
     {
       "id": 95894,
       "answer": "V",
-      "evidence": "A svolta a sinistra e S arriva di fronte: A dà la precedenza a S"
+      "evidence": "Ordine: S, A, E, R."
     },
     {
       "id": 95895,
       "answer": "V",
-      "evidence": "Ordine: S, A, E, R. | R transita per ultimo."
+      "evidence": "Ordine: S, A, E, R."
     },
     {
       "id": 95896,
       "answer": "F",
-      "evidence": "R svolta a sinistra ed E arriva di fronte, quindi E passa prima di R."
+      "evidence": "Ordine: S, A, E, R."
     },
     {
       "id": 95897,
       "answer": "F",
-      "evidence": "Ordine: S, A, E, R. | R transita per ultimo."
+      "evidence": "nessuno entra per primo per poi fermarsi in mezzo all'incrocio | Ordine: S, A, E, R."
     },
     {
       "id": 95898,
@@ -110,7 +114,7 @@
     {
       "id": 95899,
       "answer": "F",
-      "evidence": "Ordine: S, A, E, R. | R transita per ultimo."
+      "evidence": "Ordine: S, A, E, R."
     },
     {
       "id": 95900,
@@ -120,12 +124,12 @@
     {
       "id": 95901,
       "answer": "F",
-      "evidence": "Ordine: S, A, E, R. | A dà la precedenza a S, che passa prima di tutti."
+      "evidence": "Ordine: S, A, E, R."
     },
     {
       "id": 95902,
       "answer": "V",
-      "evidence": "A aspetta C ed R"
+      "evidence": "Ordine: C, R, A, H."
     },
     {
       "id": 95903,
@@ -135,22 +139,22 @@
     {
       "id": 95904,
       "answer": "V",
-      "evidence": "H aspetta C, R e A e transita per ultimo."
+      "evidence": "Ordine: C, R, A, H."
     },
     {
       "id": 95905,
       "answer": "V",
-      "evidence": "H aspetta C, R e A e transita per ultimo."
+      "evidence": "Ordine: C, R, A, H."
     },
     {
       "id": 95906,
       "answer": "V",
-      "evidence": "R aspetta C, e C transita per primo."
+      "evidence": "Ordine: C, R, A, H."
     },
     {
       "id": 95907,
       "answer": "V",
-      "evidence": "C transita per primo."
+      "evidence": "Ordine: C, R, A, H."
     },
     {
       "id": 95908,
@@ -160,47 +164,47 @@
     {
       "id": 95909,
       "answer": "F",
-      "evidence": "Ordine: C, R, A, H. | H aspetta C, R e A e transita per ultimo."
+      "evidence": "Ordine: C, R, A, H."
     },
     {
       "id": 95910,
       "answer": "F",
-      "evidence": "Ordine: C, R, A, H. | H aspetta C, R e A e transita per ultimo."
+      "evidence": "Ordine: C, R, A, H."
     },
     {
       "id": 95911,
       "answer": "F",
-      "evidence": "Ordine: C, R, A, H. | Per R, C arriva da destra: R aspetta C, e C transita per primo."
+      "evidence": "Ordine: C, R, A, H."
     },
     {
       "id": 95912,
       "answer": "F",
-      "evidence": "Ordine: C, R, A, H. | C transita per primo."
+      "evidence": "Ordine: C, R, A, H."
     },
     {
       "id": 95913,
       "answer": "F",
-      "evidence": "Ordine: C, R, A, H. | Per R, C arriva da destra: R aspetta C, e C transita per primo."
+      "evidence": "Ordine: C, R, A, H."
     },
     {
       "id": 95924,
       "answer": "V",
-      "evidence": "B dà la precedenza a tutti ed è l'ultimo."
+      "evidence": "Ordine: T, G, P, B. | Poi passa prima di B, che è l'ultimo."
     },
     {
       "id": 95925,
       "answer": "V",
-      "evidence": "Il tram passa per primo: G deve attendere il tram."
+      "evidence": "Ordine: T, G, P, B."
     },
     {
       "id": 95926,
       "answer": "V",
-      "evidence": "B dà la precedenza a tutti ed è l'ultimo."
+      "evidence": "Poi passa prima di B, che è l'ultimo."
     },
     {
       "id": 95927,
       "answer": "V",
-      "evidence": "P ha il Dare precedenza e lo deve dare a T e a G (non solo a chi viene dalla sua destra)."
+      "evidence": "P aspetta il tram e G, anche se G gli arriva da sinistra"
     },
     {
       "id": 95928,
@@ -210,27 +214,22 @@
     {
       "id": 95929,
       "answer": "V",
-      "evidence": "Il tram passa per primo: G deve attendere il tram."
+      "evidence": "Ordine: T, G, P, B."
     },
     {
       "id": 95930,
       "answer": "F",
-      "evidence": "Il tram passa per primo: G deve attendere il tram."
-    },
-    {
-      "id": 95931,
-      "answer": "F",
-      "evidence": "Ordine: T, G, P, B. | Il tram passa per primo: G deve attendere il tram."
+      "evidence": "Ordine: T, G, P, B."
     },
     {
       "id": 95932,
       "answer": "F",
-      "evidence": "B dà la precedenza a tutti ed è l'ultimo. | nessun veicolo entra per primo per poi fermarsi al centro dell'incrocio."
+      "evidence": "nessuno entra per primo per poi fermarsi in mezzo all'incrocio | Ordine: T, G, P, B."
     },
     {
       "id": 95933,
       "answer": "F",
-      "evidence": "Il tram passa per primo: G deve attendere il tram. | nessun veicolo entra per primo per poi fermarsi al centro dell'incrocio."
+      "evidence": "nessuno entra per primo per poi fermarsi in mezzo all'incrocio | Ordine: T, G, P, B."
     },
     {
       "id": 95934,
@@ -240,37 +239,37 @@
     {
       "id": 95935,
       "answer": "F",
-      "evidence": "P transita dopo il tram e G, ma prima di B."
+      "evidence": "Ordine: T, G, P, B."
     },
     {
       "id": 96020,
       "answer": "V",
-      "evidence": "P ha il Dare precedenza e lo deve dare a T e a G"
+      "evidence": "P aspetta il tram e G, anche se G gli arriva da sinistra"
     },
     {
       "id": 96021,
       "answer": "V",
-      "evidence": "P ha la precedenza su B."
+      "evidence": "Poi passa prima di B, che è l'ultimo."
     },
     {
       "id": 96022,
       "answer": "V",
-      "evidence": "P transita dopo il tram e G, ma prima di B."
+      "evidence": "P aspetta il tram e G, anche se G gli arriva da sinistra | Poi passa prima di B, che è l'ultimo."
     },
     {
       "id": 96023,
       "answer": "F",
-      "evidence": "P transita dopo il tram e G, ma prima di B."
+      "evidence": "Ordine: T, G, P, B."
     },
     {
       "id": 96024,
       "answer": "F",
-      "evidence": "P ha il Dare precedenza e lo deve dare a T e a G"
+      "evidence": "P aspetta il tram e G, anche se G gli arriva da sinistra"
     },
     {
       "id": 96025,
       "answer": "F",
-      "evidence": "non solo a chi viene dalla sua destra"
+      "evidence": "P aspetta il tram e G, anche se G gli arriva da sinistra: il segnale glielo impone."
     },
     {
       "id": 96045,
@@ -280,12 +279,12 @@
     {
       "id": 96046,
       "answer": "V",
-      "evidence": "A ed R hanno il Dare precedenza: aspettano N e devono, se necessario, fermarsi."
+      "evidence": "Con il Dare precedenza ti fermi se serve | Con Dare precedenza: A da destra va diritto, R da sinistra svolta a sinistra"
     },
     {
       "id": 96047,
       "answer": "V",
-      "evidence": "A transita dopo N ma prima di R."
+      "evidence": "Ordine: N, A, R."
     },
     {
       "id": 96048,
@@ -300,27 +299,47 @@
   ],
   "support": [
     {
-      "index": 2,
+      "index": 1000,
       "supported": true,
       "note": ""
     },
     {
-      "index": 3,
+      "index": 1001,
       "supported": true,
       "note": ""
     },
     {
-      "index": 5,
+      "index": 1002,
       "supported": true,
       "note": ""
     },
     {
-      "index": 6,
+      "index": 1003,
       "supported": true,
       "note": ""
     },
     {
-      "index": 8,
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2002,
       "supported": true,
       "note": ""
     }

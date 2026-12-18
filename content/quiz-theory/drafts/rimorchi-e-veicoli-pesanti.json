@@ -2,8 +2,9 @@
   "topicSlug": "rimorchi-e-veicoli-pesanti",
   "chapterNumber": 11,
   "title": "Rimorchi, caravan e veicoli pesanti",
-  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
-  "inputs": "CdS art. 142 cc. 1, 3 e 4, art. 54 c. 1 e art. 56 cc. 2 e 4 (snapshot Normattiva), D.Lgs. 59/2011 all. II punto 2.1.3, domande ministeriali dei codici 11006, 11010, 11011, 11012, 11015, figura 301 del banco. Nessuna spiegazione di terzi.",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 142 cc. 1-4, art. 141 c. 1, art. 54 c. 1, art. 56 cc. 2 e 4 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 11006, 11010, 11011, 11012, 11015 e figura 301 per la condotta senza norma. Nessuna spiegazione di terzi.",
+  "basis": "law",
   "programRefs": [
     {
       "source": "dlgs-59-2011-all-2",
@@ -16,157 +17,181 @@
       "quote": "fattori di rischio legati alle diverse condizioni della strada"
     }
   ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "rp-limiti-strada",
+      "text": "La velocità massima non può superare 130 km/h in autostrada, 110 km/h sulle extraurbane principali, 90 km/h sulle extraurbane secondarie e locali, 50 km/h nei centri abitati.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali, i 90 km/h per le strade extraurbane secondarie e per le strade extraurbane locali, ed i 50 km/h per le strade nei centri abitati"
+    },
+    {
+      "id": "rp-pioggia",
+      "text": "Con precipitazioni di qualsiasi natura la velocità massima non può superare 110 km/h in autostrada e 90 km/h sulle extraurbane principali.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "In caso di precipitazioni atmosferiche di qualsiasi natura, la velocità massima non può superare i 110 km/h per le autostrade ed i 90 km/h per le strade extraurbane principali."
+    },
+    {
+      "id": "rp-150",
+      "text": "Sulle autostrade a tre corsie più corsia di emergenza per senso di marcia, con apparecchi per il calcolo della velocità media, gli enti possono elevare il limite fino a 150 km/h, installando gli appositi segnali.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "Sulle autostrade a tre corsie più corsia di emergenza per ogni senso di marcia, dotate di apparecchiature debitamente omologate per il calcolo della velocità media di percorrenza su tratti determinati, gli enti proprietari o concessionari possono elevare il limite massimo di velocità fino a 150 km/h sulla base delle caratteristiche progettuali ed effettive del tracciato, previa installazione degli appositi segnali"
+    },
+    {
+      "id": "rp-enti",
+      "text": "Entro i limiti massimi, gli enti proprietari possono fissare su certe strade o tratti limiti minimi e massimi diversi, segnalandoli.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 2",
+      "quote": "Entro i limiti massimi suddetti, gli enti proprietari della strada possono fissare, provvedendo anche alla relativa segnalazione, limiti di velocità minimi e limiti di velocità massimi, diversi da quelli fissati al comma 1, in determinate strade e tratti di strada"
+    },
+    {
+      "id": "rp-autotreno",
+      "text": "Gli autotreni sono complessi di due veicoli distinti agganciati, uno dei quali è la motrice.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1 lett. h",
+      "quote": "autotreni: complessi di veicoli costituiti da due unità distinte, agganciate, delle quali una motrice"
+    },
+    {
+      "id": "rp-treni",
+      "text": "I treni formati da un autoveicolo e da un rimorchio (lettere h, i e l dell'art. 54) non possono superare 70 km/h fuori dai centri abitati e 80 km/h sulle autostrade.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 3 lett. e",
+      "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate … treni costituiti da un autoveicolo e da un rimorchio di cui alle lettere h), i) e l) dell'art. 54, comma 1: 70 km/h fuori dei centri abitati; 80 km/h sulle autostrade"
+    },
+    {
+      "id": "rp-caravan",
+      "text": "Tra i rimorchi ci sono il caravan e i rimorchi per attrezzature turistiche e sportive, come imbarcazioni e alianti.",
+      "source": "cds-art-56",
+      "ref": "art. 56 c. 2 lett. e, f",
+      "quote": "I rimorchi si distinguono in: … caravan: rimorchi ad un asse o a due assi … rimorchi per trasporto di attrezzature turistiche e sportive … quali imbarcazioni, alianti od altre"
+    },
+    {
+      "id": "rp-carrello",
+      "text": "I carrelli appendice a non più di due ruote per bagagli, attrezzi e simili si considerano parte del veicolo che li traina, se rientrano nei limiti di sagoma e di massa.",
+      "source": "cds-art-56",
+      "ref": "art. 56 c. 4",
+      "quote": "I carrelli appendice a non più di due ruote destinati al trasporto di bagagli, attrezzi e simili, e trainabili da motoveicoli di cui all'articolo 53 e da autoveicoli di cui all'art. 54, comma 1, esclusi quelli indicati nelle lettere h), i) ed l), si considerano parti integranti di questi purché rientranti nei limiti di sagoma e di massa"
+    },
+    {
+      "id": "rp-oltre-3-5",
+      "text": "Gli autoveicoli per trasporto di cose o altri usi oltre 3,5 t e fino a 12 t a pieno carico non possono superare 80 km/h fuori dai centri abitati e 100 km/h in autostrada.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 3 lett. g",
+      "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate … autoveicoli destinati al trasporto di cose o ad altri usi, di massa complessiva a pieno carico superiore a 3,5 t e fino a 12 t: 80 km/h fuori dei centri abitati; 100 km/h sulle autostrade"
+    },
+    {
+      "id": "rp-oltre-12",
+      "text": "Gli autoveicoli per trasporto di cose o altri usi oltre 12 t a pieno carico non possono superare 70 km/h fuori dai centri abitati e 80 km/h in autostrada.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 3 lett. h",
+      "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate … autoveicoli destinati al trasporto di cose o ad altri usi, di massa complessiva a pieno carico superiore a 12 t: 70 km/h fuori dei centri abitati; 80 km/h sulle autostrade"
+    },
+    {
+      "id": "rp-autobus",
+      "text": "Autobus e filobus oltre 8 t a pieno carico non possono superare 80 km/h fuori dai centri abitati e 100 km/h in autostrada.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 3 lett. f",
+      "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate … autobus e filobus di massa complessiva a pieno carico superiore a 8 t: 80 km/h fuori dei centri abitati; 100 km/h sulle autostrade"
+    },
+    {
+      "id": "rp-lenti",
+      "text": "I ciclomotori non possono superare 45 km/h; le macchine agricole e operatrici 40 km/h su pneumatici o sistemi equipollenti; i quadricicli 80 km/h fuori dai centri abitati.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 3 lett. a, c, d",
+      "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate … ciclomotori: 45 km/h … macchine agricole e macchine operatrici: 40 km/h se montati su pneumatici o su altri sistemi equipollenti … quadricicli: 80 km/h fuori dei centri abitati"
+    },
+    {
+      "id": "rp-dischi",
+      "text": "Sul retro dei veicoli con un limite proprio, come gli autobus oltre 8 t, vanno indicate le velocità massime consentite; non sui ciclomotori.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 3 lett. a, f e c. 4",
+      "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate: a) ciclomotori: 45 km/h … f) autobus e filobus di massa complessiva a pieno carico superiore a 8 t … Nella parte posteriore dei veicoli di cui al comma 3, ad eccezione di quelli di cui alle lettere a) e b), devono essere indicate le velocità massime consentite."
+    },
+    {
+      "id": "rp-regolare",
+      "text": "Il conducente deve regolare la velocità tenendo conto delle condizioni della strada e del traffico, per evitare pericoli a persone e cose.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo … alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose"
+    }
+  ],
   "blocks": [
     {
       "type": "text",
-      "text": "Auto, moto, autocarri e autocaravan fino a 3,5 t seguono i limiti normali della strada. Chi traina un rimorchio, invece, ha limiti più bassi. Il carrello appendice non conta come rimorchio."
-    },
-    {
-      "type": "rule",
-      "text": "Limiti normali: 130 km/h in autostrada, 110 km/h sulle extraurbane principali, 90 km/h sulle extraurbane secondarie e locali, 50 km/h nei centri abitati.",
-      "source": {
-        "source": "cds-art-142",
-        "ref": "art. 142 c. 1",
-        "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali, i 90 km/h per le strade extraurbane secondarie e per le strade extraurbane locali, ed i 50 km/h per le strade nei centri abitati"
-      }
-    },
-    {
-      "type": "heading",
-      "text": "Auto con rimorchio: 70 fuori città, 80 in autostrada"
-    },
-    {
-      "type": "rule",
-      "text": "Gli autotreni sono complessi di due veicoli distinti agganciati, uno dei quali è la motrice.",
-      "source": {
-        "source": "cds-art-54",
-        "ref": "art. 54 c. 1 lett. h",
-        "quote": "autotreni: complessi di veicoli costituiti da due unità distinte, agganciate, delle quali una motrice"
-      }
-    },
-    {
-      "type": "rule",
-      "text": "I treni formati da un autoveicolo e da un rimorchio, del tipo indicato all'art. 54, hanno un limite di 70 km/h fuori dai centri abitati e di 80 km/h sulle autostrade.",
-      "source": {
-        "source": "cds-art-142",
-        "ref": "art. 142 c. 3 lett. e",
-        "quote": "treni costituiti da un autoveicolo e da un rimorchio di cui alle lettere h), i) e l) dell'art. 54, comma 1: 70 km/h fuori dei centri abitati; 80 km/h sulle autostrade"
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Sono rimorchi anche il caravan e i rimorchi per attrezzature turistiche e sportive, come imbarcazioni e alianti.",
-      "source": {
-        "source": "cds-art-56",
-        "ref": "art. 56 c. 2 lett. e, f",
-        "quote": "e) caravan: rimorchi ad un asse o a due assi posti a distanza non superiore ad un metro, aventi speciale carrozzeria ed attrezzati per essere adibiti ad alloggio esclusivamente a veicolo fermo;\nf) rimorchi per trasporto di attrezzature turistiche e sportive: rimorchi ad un asse o a due assi posti a distanza non superiore ad un metro, muniti di specifica attrezzatura atta al trasporto di attrezzature turistiche e sportive, quali imbarcazioni, alianti od altre."
-      }
+      "text": "Auto, moto, autocarri e autocaravan fino a 3,5 tonnellate seguono i limiti della strada: 130 km/h in autostrada, 110 sulle extraurbane principali, 90 sulle secondarie e locali, 50 in città. Con pioggia, neve o grandine scendono a 110 in autostrada e 90 sulle principali."
     },
     {
       "type": "text",
-      "text": "Un'auto che traina un rimorchio forma con lui un autotreno. Quindi un'autovettura con caravan (di qualunque massa, anche 750 o 900 kg) o con rimorchio per barche, gommoni, alianti, cavalli o moto va al massimo a 70 km/h sulle extraurbane principali e secondarie e a 80 km/h in autostrada. La pioggia non alza questi limiti."
-    },
-    {
-      "type": "rule",
-      "text": "I carrelli appendice a non più di due ruote, per bagagli, attrezzi e simili, trainati da motoveicoli o da autoveicoli (esclusi quelli delle lettere h, i e l dell'art. 54 c. 1), si considerano parte del veicolo che li traina, se rispettano i limiti di sagoma e di massa.",
-      "source": {
-        "source": "cds-art-56",
-        "ref": "art. 56 c. 4",
-        "quote": "I carrelli appendice a non più di due ruote destinati al trasporto di bagagli, attrezzi e simili, e trainabili da motoveicoli di cui all'articolo 53 e da autoveicoli di cui all'art. 54, comma 1, esclusi quelli indicati nelle lettere h), i) ed l), si considerano parti integranti di questi purché rientranti nei limiti di sagoma e di massa previsti dagli articoli 61 e 62 e dal regolamento."
-      }
-    },
-    {
-      "type": "text",
-      "text": "Le lettere h, i e l dell'art. 54 sono autotreni, autoarticolati e autosnodati: per loro questa regola del carrello appendice non vale."
-    },
-    {
-      "type": "text",
-      "text": "Perciò l'auto con carrello appendice tiene i limiti dell'auto: 130 in autostrada, 110 sulle extraurbane principali, 90 sulle secondarie (con la pioggia 110 in autostrada)."
+      "text": "Chi traina un rimorchio o guida un mezzo pesante ha invece un limite suo, più basso."
     },
     {
       "type": "heading",
-      "text": "Altri veicoli con un limite proprio"
+      "text": "Auto con rimorchio"
     },
     {
-      "type": "rule",
-      "text": "Autobus e filobus oltre 8 t a pieno carico: 80 km/h fuori dai centri abitati e 100 km/h in autostrada.",
-      "source": {
-        "source": "cds-art-142",
-        "ref": "art. 142 c. 3 lett. f",
-        "quote": "autobus e filobus di massa complessiva a pieno carico superiore a 8 t: 80 km/h fuori dei centri abitati; 100 km/h sulle autostrade"
-      }
+      "type": "text",
+      "text": "Un'auto che traina un rimorchio diventa un autotreno: due veicoli agganciati, uno dei quali è la motrice. Fuori città vai al massimo a 70 km/h, sia sulle extraurbane principali sia sulle secondarie, e a 80 in autostrada."
     },
     {
-      "type": "rule",
-      "text": "Ciclomotori: massimo 45 km/h.",
-      "source": {
-        "source": "cds-art-142",
-        "ref": "art. 142 c. 3 lett. a",
-        "quote": "ciclomotori: 45 km/h;"
-      }
+      "type": "text",
+      "text": "Vale per il caravan, di qualunque peso, e per il rimorchio che porta barche, gommoni, alianti, cavalli o moto: sempre 70 fuori città e 80 in autostrada."
     },
     {
-      "type": "rule",
-      "text": "Quadricicli: massimo 80 km/h fuori dai centri abitati.",
-      "source": {
-        "source": "cds-art-142",
-        "ref": "art. 142 c. 3 lett. d",
-        "quote": "quadricicli: 80 km/h fuori dei centri abitati;"
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Macchine agricole e macchine operatrici: 40 km/h su pneumatici o sistemi equipollenti, 15 km/h negli altri casi.",
-      "source": {
-        "source": "cds-art-142",
-        "ref": "art. 142 c. 3 lett. c",
-        "quote": "macchine agricole e macchine operatrici: 40 km/h se montati su pneumatici o su altri sistemi equipollenti; 15 km/h in tutti gli altri casi;"
-      }
+      "type": "text",
+      "text": "Il carrello appendice, con due ruote al massimo per bagagli e attrezzi, conta invece come parte dell'auto: tieni i limiti dell'auto, 130, 110, 90."
     },
     {
       "type": "heading",
-      "text": "I dischi sul retro del veicolo"
+      "text": "Mezzi pesanti e lenti"
+    },
+    {
+      "type": "text",
+      "text": "Autocarri sopra 3,5 t e fino a 12 t: 80 km/h fuori città e 100 in autostrada. Sopra 12 t: 70 e 80. Autobus sopra 8 t: 80 fuori città e 100 in autostrada."
+    },
+    {
+      "type": "text",
+      "text": "Alcuni veicoli vanno piano ovunque: il ciclomotore 45 km/h, il quadriciclo 80 fuori città, le macchine agricole e operatrici 40 su pneumatici, anche con il lampeggiante giallo acceso."
+    },
+    {
+      "type": "text",
+      "text": "I veicoli con un limite proprio, per esempio alcuni autobus, portano sul retro dei dischi con le loro velocità massime. Non li hanno i ciclomotori, né auto, moto, autocarri e autocaravan fino a 3,5 t."
     },
     {
       "type": "image",
       "r2Key": "quiz/images/301.gif",
-      "caption": "Contrassegni con le velocità massime (60, 80, 100) applicati sul retro di alcuni veicoli, ad esempio alcuni autobus"
-    },
-    {
-      "type": "rule",
-      "text": "Sul retro dei veicoli elencati al comma 3, tranne quelli delle lettere a) e b), vanno indicate le velocità massime consentite.",
-      "source": {
-        "source": "cds-art-142",
-        "ref": "art. 142 c. 4",
-        "quote": "Nella parte posteriore dei veicoli di cui al comma 3, ad eccezione di quelli di cui alle lettere a) e b), devono essere indicate le velocità massime consentite."
-      }
-    },
-    {
-      "type": "text",
-      "text": "Quei dischi indicano le velocità massime del veicolo che li porta. Non li portano i ciclomotori (lettera a), né auto, motocicli, autocarri o autocaravan fino a 3,5 t, che seguono i limiti normali."
+      "caption": "Dischi con le velocità massime (60, 80, 100) sul retro di un veicolo che ha limiti propri, per esempio un autobus"
     },
     {
       "type": "heading",
-      "text": "Situazioni in cui regolare la velocità"
+      "text": "Il limite è un tetto"
+    },
+    {
+      "type": "text",
+      "text": "Regoli la velocità sulle condizioni della strada e del traffico. Rallenta con traffico misto (veicoli lenti e veloci, pedoni, animali), su buche, sconnessioni o foglie bagnate, ai lavori in corso e quando vedi il triangolo di un veicolo fermo."
+    },
+    {
+      "type": "text",
+      "text": "Quando le auto viaggiano in file parallele o incanalate nelle corsie, può capitare che la fila di destra vada più veloce di quella di sinistra."
+    },
+    {
+      "type": "text",
+      "text": "In autostrada si arriva a 150 km/h solo con tre corsie più l'emergenza, controllo della velocità media e cartelli che lo dicono. Niente 170, limiti di giorno e di notte o bonus con gli abbaglianti; in corsia di sorpasso vale il limite dell'autostrada. Sulle principali non superi i 110, nemmeno in discesa."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
     },
     {
       "type": "bullets",
       "items": [
-        "Traffico misto: veicoli lenti e veloci, animali o pedoni sulla strada.",
-        "Fondo rovinato: buche, sconnessioni, foglie bagnate.",
-        "Lavori in corso e triangolo che segnala un veicolo fermo."
+        "Auto con rimorchio o caravan, di qualunque peso e qualunque cosa porti: 70 km/h fuori città, 80 in autostrada.",
+        "Il carrello appendice fa parte dell'auto: tieni i limiti dell'auto.",
+        "Moto, autocarri e autocaravan fino a 3,5 t seguono i limiti della strada e non hanno dischi sul retro.",
+        "Nessuna extraurbana principale arriva a 130: il massimo è 110."
       ]
-    },
-    {
-      "type": "text",
-      "text": "Quando si viaggia su file parallele, o il traffico è incanalato in corsie, può succedere che la fila di destra vada più veloce di quella di sinistra."
-    },
-    {
-      "type": "quizTrap",
-      "text": "Nessuna autostrada consente 170 km/h, nemmeno a quattro corsie; non esistono limiti diversi di giorno e di notte, né un limite di 110 nella corsia di sorpasso, né più velocità con gli abbaglianti. Sulle extraurbane principali niente 130 e niente eccezioni in discesa."
-    },
-    {
-      "type": "quizTrap",
-      "text": "Con rimorchio per gommoni o alianti sulle secondarie non si va a 90 ma a 70. Il lampeggiante giallo non alza a 70 il limite delle macchine agricole. Autocarri e autocaravan fino a 3,5 t e motocicli non hanno 100 sulle principali: hanno 110."
     }
   ]
 }

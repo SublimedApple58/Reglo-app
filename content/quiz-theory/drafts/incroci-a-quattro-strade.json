@@ -2,161 +2,162 @@
   "topicSlug": "incroci-a-quattro-strade",
   "chapterNumber": 14,
   "title": "Incroci a quattro strade",
-  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
-  "inputs": "CdS artt. 145, 154 (snapshot Normattiva) e le domande ministeriali dei codici 14004, 14007, 14010, 14011, 14012, 14025, 14040 con le loro figure, per l'ordine di passaggio in ogni schema. Nessuna spiegazione di terzi.",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 145, 154 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 14004, 14007, 14010, 14011, 14012, 14025, 14040 con le loro figure, per l'ordine di passaggio. Nessuna spiegazione di terzi.",
   "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "i4-prudenza",
+      "text": "Avvicinandosi a un incrocio i conducenti devono usare la massima prudenza per evitare incidenti.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 1",
+      "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
+    },
+    {
+      "id": "i4-destra",
+      "text": "Quando due veicoli stanno per entrare in un incrocio, o le loro traiettorie stanno comunque per incrociarsi, si deve dare la precedenza a chi viene da destra, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 2",
+      "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
+    },
+    {
+      "id": "i4-manovra",
+      "text": "Chi vuole voltare a destra o a sinistra deve prima assicurarsi di poterlo fare senza creare pericolo o intralcio agli altri, tenendo conto della loro posizione, distanza e direzione.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 1 lett. a",
+      "quote": "I conducenti che intendono eseguire una manovra … per voltare a destra o a sinistra … devono: … assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi"
+    },
+    {
+      "id": "i4-svolta-destra",
+      "text": "Per voltare a destra il conducente deve tenersi il più vicino possibile al margine destro della carreggiata.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. a",
+      "quote": "I conducenti devono, altresì: … per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata"
+    },
+    {
+      "id": "i4-svolta-sinistra",
+      "text": "Per voltare a sinistra il conducente deve accostarsi il più possibile all'asse della carreggiata e, in un incrocio, svoltare vicino al centro dell'incrocio e a sinistra di questo, salvo diversa segnalazione.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. b",
+      "quote": "I conducenti devono, altresì: … per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione"
+    }
+  ],
   "blocks": [
     {
       "type": "text",
-      "text": "Negli schemi d'incrocio dei quiz non ci sono segnali né semafori: vale la regola generale della precedenza. Con quattro strade i casi sono più vari: svolte a destra, svolte a sinistra, veicoli affiancati."
-    },
-    {
-      "type": "rule",
-      "text": "Avvicinandosi a un incrocio, i conducenti devono usare la massima prudenza per evitare incidenti.",
-      "source": {
-        "source": "cds-art-145",
-        "ref": "CdS art. 145 c. 1",
-        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Quando due veicoli stanno per impegnare un incrocio, o comunque le loro traiettorie stanno per incrociarsi, si deve dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
-      "source": {
-        "source": "cds-art-145",
-        "ref": "CdS art. 145 c. 2",
-        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
-      }
-    },
-    {
-      "type": "text",
-      "text": "Come si legge uno schema: mettiti al posto di ogni conducente e guarda alla SUA destra, nel suo senso di marcia. Chi ha la destra libera passa per primo. Poi passa chi aveva alla sua destra il veicolo appena passato, e così via, uno alla volta."
-    },
-    {
-      "type": "rule",
-      "text": "Prima di una manovra, come una svolta, il conducente deve assicurarsi di poterla fare senza creare pericolo o intralcio agli altri, tenendo conto della loro posizione, distanza e direzione.",
-      "source": {
-        "source": "cds-art-154",
-        "ref": "CdS art. 154 c. 1 lett. a",
-        "quote": "assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi"
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Per voltare a destra bisogna tenersi il più vicino possibile al margine destro della carreggiata.",
-      "source": {
-        "source": "cds-art-154",
-        "ref": "CdS art. 154 c. 3 lett. a",
-        "quote": "per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata"
-      }
-    },
-    {
-      "type": "text",
-      "text": "Chi svolta a destra resta attaccato al margine destro: la sua traiettoria non taglia quella di chi gli arriva da destra. Per questo, negli schemi dei quiz, chi svolta a destra passa per primo anche se ha un veicolo alla sua destra."
-    },
-    {
-      "type": "rule",
-      "text": "Per voltare a sinistra in un incrocio bisogna accostarsi il più possibile all'asse della carreggiata ed eseguire la svolta vicino al centro dell'incrocio e a sinistra di questo, salvo diversa segnalazione.",
-      "source": {
-        "source": "cds-art-154",
-        "ref": "CdS art. 154 c. 3 lett. b",
-        "quote": "per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione"
-      }
-    },
-    {
-      "type": "text",
-      "text": "Chi svolta a sinistra taglia la strada a chi gli viene di fronte: lo lascia passare prima di completare la svolta. Svoltare a sinistra però non toglie la precedenza verso chi arriva da sinistra."
-    },
-    {
-      "type": "text",
-      "text": "A volte ognuno ha qualcuno a cui dare la precedenza e nessuno ha la destra libera. Si scioglie così: chi svolta a sinistra entra per primo e si ferma al centro dell'incrocio. In quel modo libera la strada a chi lo aveva alla sua destra. Poi completa la svolta per ultimo."
-    },
-    {
-      "type": "text",
-      "text": "Due veicoli che arrivano da direzioni opposte e svoltano entrambi a sinistra non si tagliano la strada: nessuno dei due deve dare la precedenza all'altro. Due veicoli affiancati sulla stessa strada che non si tagliano la strada possono passare insieme."
+      "text": "Nelle figure d'incrocio dei quiz non ci sono segnali né semafori: vale la regola generale. Quando due veicoli stanno per entrare nell'incrocio e le loro strade si tagliano, si dà la precedenza a chi arriva da destra. Avvicinandoti all'incrocio usi la massima prudenza."
     },
     {
       "type": "heading",
-      "text": "Le figure dei quiz"
-    },
-    {
-      "type": "image",
-      "r2Key": "quiz/images/618.gif",
-      "caption": "L arriva da sinistra e va diritto, C scende dall'alto e svolta a sinistra, H arriva da destra e svolta a sinistra verso il basso. Ordine: L, C, H."
+      "text": "Il metodo"
     },
     {
       "type": "text",
-      "text": "L ha la destra libera: attraversa per primo. C ha L alla sua destra: passa dopo L e prima di H. H ha C alla sua destra: attraversa per ultimo. L'ordine consentito è solo L, C, H; L e C non passano insieme."
-    },
-    {
-      "type": "image",
-      "r2Key": "quiz/images/640.gif",
-      "caption": "B (un autocarro) arriva da sinistra, R da destra, D dal basso: vanno tutti diritto. L ha già superato l'incrocio. Ordine: R, D, B."
+      "text": "Mettiti al posto di ogni conducente, con il muso verso il centro dell'incrocio, e guarda alla SUA destra. Chi non ha nessuno a destra che gli taglia la strada passa per primo. Poi passa chi aveva a destra il veicolo appena passato, e così via, uno alla volta."
     },
     {
       "type": "text",
-      "text": "R ha la destra libera: impegna l'incrocio senza dare la precedenza a nessuno. D ha R alla sua destra: passa dopo R, non per primo. B ha D alla sua destra: passa dopo tutti gli altri, cioè dopo R e D; non passa insieme a R. L non conta: è già oltre l'incrocio."
-    },
-    {
-      "type": "image",
-      "r2Key": "quiz/images/637.gif",
-      "caption": "D arriva da sinistra e L da destra, entrambi diritto. Dal basso, affiancati: A a sinistra svolta a sinistra, C a destra va diritto. Ordine: L, poi A e C insieme, poi D."
+      "text": "Non conta chi è più veloce, più grosso o chi va diritto: conta solo da che parte arrivano gli altri. E due veicoli le cui strade si tagliano non passano mai insieme: uno dei due aspetta."
     },
     {
       "type": "text",
-      "text": "L ha la destra libera: passa per primo. A e C hanno L alla loro destra: passano dopo L, insieme, perché sono affiancati e non si tagliano la strada. D ha A e C alla sua destra: è l'ultimo a passare. Quindi A deve dare la precedenza a L ma ha la precedenza su D. Non passa per primo il veicolo più veloce."
+      "text": "Due veicoli affiancati sulla stessa strada, che non si tagliano la strada, passano insieme. Chi ha già superato l'incrocio non conta più."
     },
     {
-      "type": "image",
-      "r2Key": "quiz/images/643.gif",
-      "caption": "H scende dall'alto e svolta a destra, D arriva da destra e va diritto, L arriva da sinistra e va diritto, B sale dal basso e svolta a sinistra. Ordine: H, D, B, L."
-    },
-    {
-      "type": "text",
-      "text": "H svolta a destra: passa per primo, senza aspettare D e B. D ha H alla sua destra: passa dopo H e prima di B. B ha D alla sua destra: passa dopo D e prima di L, senza aspettare tutti gli altri tre. L ha B alla sua destra: deve dare la precedenza a B e passa per ultimo. L e D non passano insieme."
-    },
-    {
-      "type": "quizTrap",
-      "text": "Nella figura con H, D, B e L: B svolta a sinistra ma ha la precedenza su L, che gli arriva da sinistra. L e D non hanno la precedenza solo perché vanno diritto."
-    },
-    {
-      "type": "image",
-      "r2Key": "quiz/images/644.gif",
-      "caption": "B scende dall'alto e svolta a sinistra, L arriva da destra e va diritto, D arriva da sinistra e va diritto, P sale dal basso e svolta a destra. Ordine: P, D, B, L."
+      "type": "heading",
+      "text": "Chi svolta"
     },
     {
       "type": "text",
-      "text": "P svolta a destra: può passare per primo, senza aspettare gli altri. D ha P alla sua destra: passa dopo P. B ha D alla sua destra: aspetta che passino P e D. L ha B alla sua destra: deve dare la precedenza a B e passa per ultimo; B non deve darla a L. D e L non passano insieme."
+      "text": "Chi svolta a destra resta stretto sul margine destro e di solito non taglia la strada a nessuno: per questo nelle figure passa per primo, anche se ha un veicolo alla sua destra."
+    },
+    {
+      "type": "text",
+      "text": "Chi svolta a sinistra si accosta al centro della strada e svolta vicino al centro dell'incrocio, tenendolo alla sua destra. Così taglia la strada a chi gli arriva di fronte e lo lascia passare. Svoltare a sinistra però non gli toglie la precedenza su chi arriva dalla sua sinistra."
+    },
+    {
+      "type": "text",
+      "text": "Due veicoli che arrivano di fronte e svoltano entrambi a sinistra si passano davanti senza tagliarsi la strada: nessuno dei due dà la precedenza all'altro."
+    },
+    {
+      "type": "heading",
+      "text": "Se nessuno ha la destra libera"
+    },
+    {
+      "type": "text",
+      "text": "A volte ognuno ha qualcuno alla sua destra. Si scioglie così: chi svolta a sinistra entra per primo e si ferma al centro dell'incrocio. Così libera la strada a chi lo aveva alla sua destra, che passa e conclude per primo. Poi passa chi viene di fronte. Chi svolta a sinistra completa la svolta per ultimo."
     },
     {
       "type": "image",
       "r2Key": "quiz/images/617.gif",
-      "caption": "N scende dall'alto e svolta a sinistra, R arriva da destra e va diritto, A sale dal basso e va diritto."
+      "caption": "N scende dall'alto e svolta a sinistra, R arriva da destra e va diritto, A sale dal basso e va diritto. N entra e si ferma al centro; R conclude per primo, poi A; N per ultimo."
     },
     {
       "type": "text",
-      "text": "Qui nessuno ha la destra libera: R ha N alla sua destra, A ha R alla sua destra, N svolta a sinistra e ha A di fronte. N entra per primo e si ferma al centro dell'incrocio. Allora R attraversa e conclude per primo; poi passa A; N completa la svolta a sinistra per ultimo, dopo R e A."
-    },
-    {
-      "type": "text",
-      "text": "Nella figura con N, R e A: N ha la precedenza su R (R deve darla a N), ma N deve dare la precedenza ad A. R ha la precedenza su A e passa prima di A. N non attraversa per primo, non impegna l'incrocio per ultimo e non passa tra R e A. R non si ferma al centro e non passa per ultimo."
+      "text": "R dà la precedenza a N ma ha la precedenza su A. N ha la precedenza su R ma la dà ad A. R non si ferma al centro."
     },
     {
       "type": "image",
       "r2Key": "quiz/images/638.gif",
-      "caption": "B scende dall'alto e svolta a sinistra, R arriva da destra e va diritto. Dal basso, affiancati: D a sinistra svolta a sinistra, N a destra va diritto."
+      "caption": "B scende dall'alto e svolta a sinistra, R arriva da destra e va diritto; dal basso, affiancati, D svolta a sinistra e N va diritto. B entra al centro; poi R; poi D e N insieme; B per ultimo."
     },
     {
       "type": "text",
-      "text": "B impegna l'incrocio e si ferma al centro: deve dare la precedenza a N, che gli viene di fronte e va diritto. R aveva B alla sua destra: passa dopo che B si è spostato al centro. Poi D e N, che hanno R alla loro destra, passano insieme dopo R. B completa la svolta a sinistra dopo il transito di N."
+      "text": "Dal centro B non ha la destra libera: aspetta N, che gli viene di fronte. B non dà la precedenza a R, e B e D non se la danno tra loro."
+    },
+    {
+      "type": "heading",
+      "text": "Le altre figure"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/618.gif",
+      "caption": "L arriva da sinistra e va diritto, C scende dall'alto e svolta a sinistra, H arriva da destra e svolta a sinistra. Ordine: L, C, H."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/640.gif",
+      "caption": "B (autocarro) arriva da sinistra, R da destra, D dal basso: tutti diritto. L ha già passato l'incrocio. Ordine: R, D, B; R non dà la precedenza a nessuno."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/637.gif",
+      "caption": "D arriva da sinistra e L da destra, diritto. Dal basso, affiancati, A svolta a sinistra e C va diritto. Ordine: L, poi A e C insieme, poi D."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/643.gif",
+      "caption": "H scende dall'alto e svolta a destra, D arriva da destra e L da sinistra, entrambi diritto; B sale dal basso e svolta a sinistra. Ordine: H, D, B, L."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/644.gif",
+      "caption": "B scende dall'alto e svolta a sinistra, L arriva da destra e D da sinistra, entrambi diritto; P sale dal basso e svolta a destra. Ordine: P, D, B, L."
     },
     {
       "type": "text",
-      "text": "Nella figura con B, R, D e N: B impegna l'incrocio prima di R ma conclude dopo; non entra per ultimo e non deve dare la precedenza a R. Né B né D devono dare la precedenza l'uno all'altro: svoltano entrambi a sinistra. Al centro dell'incrocio B ha D e N alla sua destra: non ha la destra libera per tutta la svolta. R non si ferma al centro e non passa per ultimo; N e D non passano per primi."
+      "text": "Nelle ultime due chi svolta a destra passa per primo. B svolta a sinistra ma passa prima di L, che gli arriva da sinistra: è L che dà la precedenza a B."
     },
     {
-      "type": "quizTrap",
-      "text": "Chi svolta a sinistra non passa per forza per ultimo e non perde la precedenza verso chi arriva da sinistra. Chi svolta a destra di solito passa per primo. Non passa prima il più veloce."
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Chi svolta a sinistra non passa per forza per ultimo: ha la precedenza su chi gli arriva da sinistra.",
+        "Andare diritto non dà la precedenza, e non passa prima il più veloce: conta chi hai alla tua destra.",
+        "Se nessuno ha la destra libera, chi svolta a sinistra entra, si ferma al centro e conclude per ultimo.",
+        "Affiancati che non si tagliano la strada passano insieme; gli altri uno alla volta."
+      ]
     }
   ]
 }

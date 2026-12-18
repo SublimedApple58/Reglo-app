@@ -1,67 +1,114 @@
 {
-  "gate": "gate-v1",
+  "gate": "gate-v2",
+  "topicSlug": "incroci-a-cinque-o-piu-strade",
+  "checkedAt": "2026-12-18T17:18:10.708Z",
+  "blocksHash": "191c15a1953c0d0bcf12fc2354aba779563d4aa20465f404804d6530c4af698b",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
+  "questions": {
+    "ok": 83,
+    "total": 84,
+    "threshold": 0.9,
+    "misses": [
+      {
+        "id": 95863,
+        "code": "14016",
+        "expected": "F",
+        "got": "V",
+        "evidence": "Ordine: C, A, L, R, E. | L'ultimo è chi deve aspettare tutti.",
+        "reason": "risposta sbagliata"
+      }
+    ]
+  },
   "quotes": {
-    "found": 4,
+    "found": 7,
+    "total": 7,
     "items": [
       {
-        "ref": "CdS art. 145 c. 1",
-        "found": true,
-        "index": 1,
+        "index": 1000,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 1",
         "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti.",
-        "source": "cds-art-145",
-        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32"
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "i5-prudenza"
       },
       {
-        "ref": "CdS art. 145 c. 2",
-        "found": true,
-        "index": 2,
+        "index": 1001,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 2",
         "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
-        "source": "cds-art-145",
-        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32"
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "i5-destra"
       },
       {
-        "ref": "CdS art. 154 c. 3 lett. b",
-        "found": true,
-        "index": 3,
-        "quote": "per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione",
+        "index": 1002,
         "source": "cds-art-154",
-        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e"
+        "ref": "art. 154 c. 1 lett. a",
+        "quote": "I conducenti che intendono eseguire una manovra … per voltare a destra o a sinistra … devono: … assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "i5-manovra"
       },
       {
-        "ref": "CdS art. 145 c. 7",
+        "index": 1003,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. a",
+        "quote": "I conducenti devono, altresì: … per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
         "found": true,
-        "index": 4,
-        "quote": "È vietato impegnare una intersezione o un attraversamento di linee ... tramviarie quando il conducente non ha la possibilità di proseguire e sgombrare in breve tempo l'area di manovra in modo da consentire il transito dei veicoli provenienti da altre direzioni.",
+        "claim": "i5-svolta-destra"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. b",
+        "quote": "I conducenti devono, altresì: … per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "i5-svolta-sinistra"
+      },
+      {
+        "index": 1005,
         "source": "cds-art-145",
-        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32"
+        "ref": "art. 145 c. 7",
+        "quote": "È vietato impegnare una intersezione o un attraversamento di linee ... tramviarie quando il conducente non ha la possibilità di proseguire e sgombrare in breve tempo l'area di manovra in modo da consentire il transito dei veicoli provenienti da altre direzioni.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "i5-sgombrare"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
       }
-    ],
-    "total": 4
+    ]
   },
   "support": {
-    "ok": 4,
-    "total": 4,
+    "ok": 6,
+    "total": 6,
     "notSupported": []
   },
-  "failures": [],
-  "checkedAt": "2026-12-17T00:05:49.233Z",
-  "questions": {
-    "ok": 84,
-    "total": 84,
-    "misses": []
-  },
   "structure": [],
-  "topicSlug": "incroci-a-cinque-o-piu-strade",
-  "blocksHash": "c752e6ce8972a3aa3c4f2cae5145df377d9c22872dcefc82b19a687b8c930d01",
-  "verifiedBy": "openai:gpt-5.5-2026-04-23/verifier-v3",
+  "warnings": [
+    "lezione lunga 3735 caratteri (riferimento 2500)"
+  ],
   "hintOverlap": {
-    "examples": [],
-    "sharedEightWordSequences": 0
+    "sharedEightWordSequences": 0,
+    "examples": []
   },
+  "failures": [],
   "verifierUsage": {
-    "calls": 8,
-    "inputTokens": 25120,
-    "outputTokens": 5778
+    "calls": 3,
+    "inputTokens": 27430,
+    "outputTokens": 7213,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2481
   }
 }

@@ -2,141 +2,128 @@
   "topicSlug": "incroci-con-il-tram",
   "chapterNumber": 14,
   "title": "Incroci con il tram",
-  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
-  "inputs": "CdS artt. 145 e 154 (snapshot Normattiva); le domande ministeriali dei codici 14001, 14015, 14021, 14026, 14033, 14035 con le figure del banco 607, 610, 613, 636, 639, 642. Nessuna spiegazione di terzi.",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 145 e 154 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 14001, 14015, 14021, 14026, 14033, 14035 con le figure 607, 610, 613, 636, 639, 642, per l'ordine di passaggio. Nessuna spiegazione di terzi.",
   "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "it-rotaie",
+      "text": "Negli attraversamenti di linee tranviarie i conducenti devono dare la precedenza ai veicoli che circolano su rotaie, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 3",
+      "quote": "Negli attraversamenti di linee ferroviarie e tramviarie i conducenti hanno l'obbligo di dare la precedenza ai veicoli circolanti su rotaie, salvo diversa segnalazione."
+    },
+    {
+      "id": "it-destra",
+      "text": "Quando due veicoli stanno per entrare in un incrocio, o le loro traiettorie stanno comunque per incrociarsi, si deve dare la precedenza a chi viene da destra, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 2",
+      "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
+    },
+    {
+      "id": "it-prudenza",
+      "text": "Avvicinandosi a un incrocio i conducenti devono usare la massima prudenza per evitare incidenti.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 1",
+      "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
+    },
+    {
+      "id": "it-svolta-sinistra",
+      "text": "Per voltare a sinistra, in un incrocio, il conducente si accosta il più possibile all'asse della carreggiata e svolta vicino al centro dell'incrocio e a sinistra di questo, salvo diversa segnalazione.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. b",
+      "quote": "I conducenti devono, altresì: … per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione"
+    },
+    {
+      "id": "it-svolta-destra",
+      "text": "Per voltare a destra il conducente deve tenersi il più vicino possibile al margine destro della carreggiata.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. a",
+      "quote": "I conducenti devono, altresì: … per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata"
+    }
+  ],
   "blocks": [
     {
       "type": "text",
-      "text": "Quando nell'incrocio passa un tram, prima si guarda il tram, poi si applica fra gli altri veicoli la regola della destra."
-    },
-    {
-      "type": "rule",
-      "text": "Avvicinandosi a un incrocio, i conducenti devono usare la massima prudenza per evitare incidenti.",
-      "source": {
-        "source": "cds-art-145",
-        "ref": "CdS art. 145 c. 1",
-        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Dove si attraversano linee tranviarie, i conducenti devono dare la precedenza ai veicoli che circolano su rotaie, salvo diversa segnalazione.",
-      "source": {
-        "source": "cds-art-145",
-        "ref": "CdS art. 145 c. 3",
-        "quote": "Negli attraversamenti di linee ferroviarie e tramviarie i conducenti hanno l'obbligo di dare la precedenza ai veicoli circolanti su rotaie, salvo diversa segnalazione."
-      }
+      "text": "Quando nell'incrocio passa il tram, l'ordine si trova in due passi. Primo passo: il tram. Chi guida su strada dà la precedenza ai veicoli che corrono su rotaie, se un segnale non dice altro. Quindi il tram passa per primo, prima di auto, moto, camion e anche dell'autobus di linea."
     },
     {
       "type": "text",
-      "text": "Quindi, senza segnali diversi, il tram passa per primo, prima di auto, moto, camion e autobus. Anche un autobus che fa un servizio pubblico di linea deve dare la precedenza al tram: il servizio pubblico non gli dà la precedenza."
-    },
-    {
-      "type": "rule",
-      "text": "Quando due veicoli stanno per entrare in un incrocio, o le loro traiettorie stanno per incrociarsi, si deve dare la precedenza a chi viene da destra, salvo diversa segnalazione.",
-      "source": {
-        "source": "cds-art-145",
-        "ref": "CdS art. 145 c. 2",
-        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Per voltare a sinistra bisogna accostarsi il più possibile all'asse della carreggiata e, in un incrocio, fare la svolta vicino al centro dell'incrocio e a sinistra di questo, salvo diversa segnalazione.",
-      "source": {
-        "source": "cds-art-154",
-        "ref": "CdS art. 154 c. 3 lett. b",
-        "quote": "per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione"
-      }
-    },
-    {
-      "type": "rule",
-      "text": "È vietato entrare in un incrocio o attraversare i binari del tram se non si può proseguire e liberare in breve tempo l'area, lasciando passare chi arriva dalle altre direzioni.",
-      "source": {
-        "source": "cds-art-145",
-        "ref": "CdS art. 145 c. 7",
-        "quote": "È vietato impegnare una intersezione o un attraversamento di linee ... tramviarie quando il conducente non ha la possibilità di proseguire e sgombrare in breve tempo l'area di manovra in modo da consentire il transito dei veicoli provenienti da altre direzioni."
-      }
+      "text": "Secondo passo: fra gli altri vale la regola della destra. E avvicinandoti all'incrocio usi la massima prudenza, anche se hai la precedenza."
     },
     {
       "type": "heading",
-      "text": "Come si trova l'ordine"
+      "text": "Il metodo"
     },
     {
-      "type": "bullets",
-      "items": [
-        "Primo passa il tram.",
-        "Poi, per ogni altro veicolo, mettiti al suo posto di guida e guarda chi arriva dalla sua destra: se la sua traiettoria incrocia la tua, gli dai la precedenza.",
-        "Chi svolta a sinistra si porta vicino al centro dell'incrocio: da lì, chi arriva di fronte gli sta a destra.",
-        "Due veicoli passano insieme solo se le loro strade non si incrociano e nessuno dei due deve aspettare un altro veicolo."
-      ]
+      "type": "text",
+      "text": "Mettiti al posto di ogni veicolo e chiediti: chi mi arriva da destra tagliandomi la strada? Se nessuno, hai la destra libera e passi subito dopo il tram. Se c'è, lo aspetti. Poi metti in fila: se O aspetta A e M aspetta O, l'ordine è A, O, M."
     },
     {
-      "type": "quizTrap",
-      "text": "Nessun veicolo passa «insieme al tram» se deve aspettare qualcuno. Un veicolo che va nella stessa direzione del tram, accanto ai binari, passa insieme al tram solo se non deve dare la precedenza a nessun altro."
+      "type": "text",
+      "text": "Chi svolta a sinistra si porta vicino al centro dell'incrocio e gira a sinistra del centro: da lì chi arriva di fronte gli sta a destra, e lo aspetta. Chi svolta a destra resta stretto sul margine e di solito non taglia la strada a nessuno."
+    },
+    {
+      "type": "text",
+      "text": "Due veicoli passano insieme solo se le loro strade non si tagliano e nessuno dei due aspetta un altro: chi va accanto al tram non passa con lui se deve aspettare qualcuno."
     },
     {
       "type": "heading",
-      "text": "Le figure, una per una"
+      "text": "Le figure"
     },
     {
       "type": "image",
       "r2Key": "quiz/images/642.gif",
-      "caption": "Tram e moto M da destra vanno dritti a sinistra; A (giallo) da sinistra svolta a sinistra verso l'alto; O (nero) dall'alto va dritto in basso."
+      "caption": "Tram e moto M da destra vanno diritti; A da sinistra svolta a sinistra; O scende dall'alto diritto. Ordine: tram, A si porta al centro, O, M, poi A finisce la svolta."
     },
     {
       "type": "text",
-      "text": "Tutti devono usare prudenza. Il tram ha la precedenza sugli altri e passa per primo. O ha A alla sua destra: aspetta il tram e che A si porti al centro, poi passa. O non dà la precedenza a M (gli arriva da sinistra) e non aspetta tutti. M ha O a destra: aspetta il transito di O, quindi non passa insieme al tram."
-    },
-    {
-      "type": "text",
-      "text": "Nella stessa figura, A svolta a sinistra: dal centro, il tram e M che arrivano di fronte gli stanno a destra. A non ha la destra libera: deve dare la precedenza al tram e anche a M. Ordine: tram, poi A si porta al centro, O passa, M passa, infine A completa la svolta."
+      "text": "A non ha la destra libera: dal centro aspetta il tram e M, che gli arrivano di fronte. O ha A a destra e non aspetta M, che gli arriva da sinistra. M ha O a destra: lo aspetta, quindi non passa insieme al tram."
     },
     {
       "type": "image",
       "r2Key": "quiz/images/639.gif",
-      "caption": "Tram e camion C da destra vanno dritti a sinistra; A (nero) dall'alto va dritto in basso; B (giallo) da sinistra va dritto a destra. Ordine: T e B insieme, poi A, poi C."
-    },
-    {
-      "type": "text",
-      "text": "B non ha nessuno alla sua destra e va in senso opposto al tram senza tagliargli la strada: T e B possono passare insieme, per primi. A deve dare la precedenza al tram e a B, che gli arriva da destra. C ha A alla sua destra: A ha la precedenza su C, che passa per ultimo. B non dà la precedenza ad A. T e C non passano insieme, e nemmeno T, B e C."
-    },
-    {
-      "type": "image",
-      "r2Key": "quiz/images/607.gif",
-      "caption": "Incrocio a T. Il tram T da sinistra va dritto a destra; P (rosso) da destra svolta a sinistra verso il basso; l'autobus M dal basso svolta a sinistra. Ordine: T, P, M."
-    },
-    {
-      "type": "text",
-      "text": "Il tram passa per primo, anche se l'autobus fa un servizio pubblico di linea: l'autobus M non ha la precedenza per questo. P passa dopo il tram. M ha P alla sua destra: passa dopo P, per ultimo. Non è giusto l'ordine T, M, P."
-    },
-    {
-      "type": "image",
-      "r2Key": "quiz/images/610.gif",
-      "caption": "Dall'alto A (giallo) svolta a destra e C (rosso) svolta a sinistra; L (blu) da sinistra svolta a sinistra verso l'alto; il tram da destra va dritto a sinistra. Ordine: T, poi L e A, poi C."
-    },
-    {
-      "type": "text",
-      "text": "Il tram passa per primo. Poi passano insieme L e A: A svolta a destra stretto e non taglia la strada a L. Per ultimo C, che svolta a sinistra e ha L alla sua destra."
+      "caption": "Tram e camion C da destra vanno diritti; A scende dall'alto; B da sinistra va diritto, con la destra libera. A ha B a destra, C ha A a destra. Ordine: T e B insieme, A, C."
     },
     {
       "type": "image",
       "r2Key": "quiz/images/613.gif",
-      "caption": "O (nero) dall'alto va dritto in basso; il tram T e il camion A arrivano da destra e vanno dritti a sinistra. Ordine: T, O, A."
-    },
-    {
-      "type": "text",
-      "text": "Il tram passa per primo e non aspetta né O né A. O deve attendere il transito del tram, poi passa prima di A. A ha O alla sua destra: deve attendere il transito di O. O non aspetta A. A e T non passano insieme: A aspetta O, che aspetta il tram."
+      "caption": "O scende dall'alto diritto; il tram T e il camion A arrivano da destra e vanno diritti. A ha O alla sua destra. Ordine: T, O, A."
     },
     {
       "type": "image",
       "r2Key": "quiz/images/636.gif",
-      "caption": "Il tram T dall'alto va dritto in basso sui binari; A (giallo) da sinistra va dritto a destra; il camion S da destra svolta a sinistra verso il basso. Ordine: T, A, S."
+      "caption": "Il tram T scende dall'alto sui binari; A da sinistra va diritto; il camion S da destra svolta a sinistra e ha A di fronte. Ordine: T, A, S."
     },
     {
-      "type": "text",
-      "text": "Il tram passa per primo, non A. A non ha nessuno alla sua destra: passa subito dopo il tram. S svolta a sinistra: dal centro, A che arriva di fronte gli sta a destra. S deve attendere il transito del tram e di A e passa per ultimo. A e S non passano insieme dopo il tram, e S non passa prima di A."
+      "type": "image",
+      "r2Key": "quiz/images/607.gif",
+      "caption": "Incrocio a T. Il tram T da sinistra va diritto; P da destra svolta a sinistra in basso; l'autobus di linea M sale e svolta a sinistra, con P a destra. Ordine: T, P, M."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/610.gif",
+      "caption": "Incrocio a T. Il tram da destra va diritto; dall'alto A svolta a destra e C a sinistra; L da sinistra svolta a sinistra verso l'alto. Ordine: T, poi L e A insieme, infine C."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Il servizio pubblico non dà la precedenza: anche l'autobus di linea aspetta il tram.",
+        "Chi svolta a sinistra non ha la destra libera: aspetta chi gli arriva di fronte.",
+        "Non passi insieme al tram se devi aspettare qualcun altro."
+      ]
     }
   ]
 }
