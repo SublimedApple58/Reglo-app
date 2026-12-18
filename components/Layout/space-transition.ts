@@ -20,6 +20,9 @@ const EASE = "cubic-bezier(0.2, 0, 0, 1)";
 const GROW_MS = 260;
 const FADE_MS = 220;
 const SAFETY_MS = 6000;
+// Il velo è bianco su pagine bianche: l'ombra ne disegna il bordo mentre cresce.
+const SHADOW = "0 0 0 1px rgba(0,0,0,0.04), 0 12px 40px rgba(0,0,0,0.14)";
+const NO_SHADOW = "0 0 0 0 rgba(0,0,0,0), 0 0 0 rgba(0,0,0,0)";
 
 type Box = { top: number; left: number; width: number; height: number; radius: number };
 
@@ -99,8 +102,9 @@ export function enterSpace(from: Element | null, go: () => void) {
   pin(el, end);
   const anim = el.animate(
     [
-      frame(start, { opacity: from ? 1 : 0, boxShadow: "0 8px 28px rgba(0,0,0,0.16)" }),
-      frame(end, { opacity: 1, boxShadow: "0 0 0 rgba(0,0,0,0)" }),
+      frame(start, { opacity: from ? 1 : 0, boxShadow: SHADOW }),
+      { ...frame(end), opacity: 1, boxShadow: SHADOW, offset: 0.8 },
+      frame(end, { opacity: 1, boxShadow: NO_SHADOW }),
     ],
     { duration: GROW_MS, easing: EASE },
   );
@@ -147,13 +151,14 @@ export function landInShell(target: Element | null) {
   el.dataset.phase = "land";
   requestAnimationFrame(() =>
     requestAnimationFrame(() => {
-      const end = target ? boxOf(target.getBoundingClientRect(), 999) : null;
+      const r = target?.getBoundingClientRect();
+      const end = r ? boxOf(r, r.height / 2) : null;
       const a = end
         ? el.animate(
             [
-              frame(full(), { opacity: 1 }),
-              { ...frame(end), opacity: 1, offset: 0.75 },
-              frame(end, { opacity: 0 }),
+              frame(full(), { opacity: 1, boxShadow: NO_SHADOW }),
+              { ...frame(end), opacity: 1, boxShadow: SHADOW, offset: 0.75 },
+              frame(end, { opacity: 0, boxShadow: NO_SHADOW }),
             ],
             { duration: GROW_MS, easing: EASE, fill: "forwards" },
           )
