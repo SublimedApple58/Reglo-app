@@ -6,6 +6,8 @@ import {
   stepCars,
   VEHICLE,
   type Board,
+  type PlanShape,
+  type PlanZone,
   type RoadSign,
   type Scene,
   type SceneCar,
@@ -309,6 +311,51 @@ function Road({ board, shown }: { board: Extract<Board, { kind: "road" }>; shown
   );
 }
 
+/** Pianta vista dall'alto (piano 008, fase 5): le parti della strada si accendono una per passo. */
+const PLAN_TONE: Record<PlanShape["tone"], string> = {
+  road: a.sceneRoad,
+  walk: a.sceneWalk,
+  island: a.sceneIsland,
+  verge: a.scenePlanVerge,
+  dash: a.sceneDash,
+  line: a.scenePlanLine,
+  curb: a.sceneCurb,
+  zebra: a.scenePlanZebra,
+  rails: a.sceneRail,
+  stop: a.sceneStop,
+};
+function Plan({ board, shown }: { board: Extract<Board, { kind: "plan" }>; shown: number }) {
+  const visible = (z: PlanZone) => shown >= z.step && (z.until === undefined || shown < z.until);
+  return (
+    <>
+      {board.shapes.map((sh, i) => (
+        <path
+          key={i}
+          d={sh.d}
+          className={PLAN_TONE[sh.tone]}
+          style={sh.w ? { strokeWidth: sh.w } : undefined}
+        />
+      ))}
+      {board.zones.map((z, i) => (
+        <path key={`z${i}`} d={z.d} className={cx(a.scenePlanZone, visible(z) && a.scenePlanZoneOn, z.step === shown && a.scenePlanZoneNow)} />
+      ))}
+      {board.zones.map((z, i) => {
+        const w = Math.max(120, z.label.length * 17 + 44);
+        return (
+          <g key={`l${i}`} transform={`translate(${z.at[0]} ${z.at[1]})`}>
+            <g className={cx(a.scenePlanLabel, visible(z) && a.scenePlanLabelOn, z.step === shown && a.scenePlanLabelNow)}>
+              <rect x={-w / 2} y={-26} width={w} height={52} rx={26} className={a.scenePlanPill} />
+              <text className={a.scenePlanText} textAnchor="middle" dominantBaseline="central">
+                {z.label}
+              </text>
+            </g>
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
 // ── I veicoli ────────────────────────────────────────────────────────────────
 
 function Vehicle({ car, on }: { car: SceneCar; on: boolean }) {
@@ -542,6 +589,7 @@ export function SceneView({
           {board.kind === "round" ? <Roundabout /> : null}
           {board.kind === "street" ? <Street /> : null}
           {board.kind === "road" ? <Road board={board} shown={shown} /> : null}
+          {board.kind === "plan" ? <Plan board={board} shown={shown} /> : null}
 
           {scene.cars.map((c) =>
             c.rails ? (

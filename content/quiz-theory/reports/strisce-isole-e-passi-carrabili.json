@@ -1,0 +1,175 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "strisce-isole-e-passi-carrabili",
+  "checkedAt": "2026-12-18T19:04:05.043Z",
+  "blocksHash": "3b509648336829febe23a4951bf85d90de8a4c5b87ca211089c7b40246345342",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 48,
+    "total": 48,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 15,
+    "total": 15,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 3",
+        "quote": "ATTRAVERSAMENTO PEDONALE: parte della carreggiata, opportunamente segnalata ed organizzata, sulla quale i pedoni in transito dall'uno all'altro lato della strada godono della precedenza rispetto ai veicoli.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "sip-attr-def"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 7",
+        "quote": "CARREGGIATA: parte della strada destinata allo scorrimento dei veicoli",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "sip-carreggiata"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 11",
+        "quote": "In corrispondenza degli attraversamenti pedonali i conducenti dei veicoli devono dare la precedenza ai pedoni che si accingono ad attraversare la strada o che hanno iniziato l'attraversamento",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "sip-attr-precedenza"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-191",
+        "ref": "art. 191 c. 1",
+        "quote": "Quando il traffico non è regolato da agenti o da semafori, i conducenti devono dare la precedenza, rallentando gradualmente e fermandosi, ai pedoni che transitano sugli attraversamenti pedonali",
+        "textHash": "83dfeee8112d7d3f3727e436c12316a1a02b9428a50540f5ce8712e7fcd889df",
+        "found": true,
+        "claim": "sip-attr-rallenta"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 1 lett. g",
+        "quote": "La fermata e la sosta sono vietate: … sui passaggi e attraversamenti pedonali",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "sip-attr-sosta"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 27-28",
+        "quote": "ISOLA DI CANALIZZAZIONE: parte della strada, opportunamente delimitata e non transitabile, destinata a incanalare le correnti di traffico. … ISOLA DI TRAFFICO: cfr. ISOLA DI CANALIZZAZIONE.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "sip-isola-def"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-150",
+        "ref": "art. 150 c. 1-3",
+        "quote": "Le isole di traffico a raso sulla pavimentazione ed i triangoli di presegnalamento delle isole di traffico in rilievo devono essere evidenziati mediante zebrature … Le strisce delle zebrature devono essere di colore bianco … Le strisce di raccordo sono bianche.",
+        "textHash": "0ef22423f99f8242c95585614e8f752ab31002ce1c34087c0d1a4445b11ef073",
+        "found": true,
+        "claim": "sip-zebrature"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-150",
+        "ref": "art. 150 c. 4",
+        "quote": "Sulle zone di presegnalamento è vietata la sosta.",
+        "textHash": "0ef22423f99f8242c95585614e8f752ab31002ce1c34087c0d1a4445b11ef073",
+        "found": true,
+        "claim": "sip-zebrature-sosta"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 49",
+        "quote": "SPARTITRAFFICO: parte longitudinale non carrabile della strada destinata alla separazione di correnti veicolari.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "sip-spartitraffico"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 45",
+        "quote": "SALVAGENTE: parte della strada, rialzata o opportunamente delimitata e protetta, destinata al riparo ed alla sosta dei pedoni, in corrispondenza di attraversamenti pedonali o di fermate dei trasporti collettivi.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "sip-salvagente"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 37",
+        "quote": "PASSO CARRABILE: accesso ad un'area laterale idonea allo stazionamento di uno o più veicoli.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "sip-passo-def"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-22",
+        "ref": "art. 22 c. 3",
+        "quote": "I passi carrabili devono essere individuati con l'apposito segnale, previa autorizzazione dell'ente proprietario.",
+        "textHash": "fa47f38392b277c4c158e70d1ea0f954a9adc2b38424da972ddd2f5a7069e844",
+        "found": true,
+        "claim": "sip-passo-segnale"
+      },
+      {
+        "index": 1012,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. e",
+        "quote": "il segnale PASSO CARRABILE (fig. II.78). Indica la zona per l'accesso dei veicoli alle proprietà laterali, in corrispondenza della quale vige , in permanenza, il divieto di sosta … Sulla parte alta del segnale deve essere indicato l'ente proprietario della strada che rilascia l'autorizzazione, in basso deve essere indicato il numero e l'anno del rilascio.",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "sip-passo-ente"
+      },
+      {
+        "index": 1013,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 2 lett. a",
+        "quote": "La sosta di un veicolo è inoltre vietata: … allo sbocco dei passi carrabili",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "sip-passo-sosta"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.3",
+        "quote": "caratteristiche dei diversi tipi di strada e relative norme di comportamento",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 14,
+    "total": 14,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 11287,
+    "outputTokens": 3822,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1358
+  }
+}

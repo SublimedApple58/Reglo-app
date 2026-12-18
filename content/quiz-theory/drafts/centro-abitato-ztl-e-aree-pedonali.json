@@ -1,0 +1,160 @@
+{
+  "topicSlug": "centro-abitato-ztl-e-aree-pedonali",
+  "chapterNumber": 1,
+  "title": "Centro abitato, ZTL e aree pedonali",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 3, 7, 140, 144, 145, 158, 177, 191 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 01009, 01011, 01036 per la condotta senza norma. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "caratteristiche dei diversi tipi di strada e relative norme di comportamento"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "cz-centro",
+      "text": "Il centro abitato è un insieme di edifici, delimitato lungo le vie di accesso dai segnali di inizio e fine, formato da non meno di venticinque fabbricati.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 8",
+      "quote": "CENTRO ABITATO: insieme di edifici, delimitato lungo le vie di accesso dagli appositi segnali di inizio e fine. … costituito da non meno di venticinque fabbricati"
+    },
+    {
+      "id": "cz-ztl",
+      "text": "La zona a traffico limitato è un'area in cui l'accesso e la circolazione dei veicoli sono limitati a ore prestabilite o a particolari categorie di utenti e di veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 54",
+      "quote": "ZONA A TRAFFICO LIMITATO: area in cui l'accesso e la circolazione veicolare sono limitati ad ore prestabilite o a particolari categorie di utenti e di veicoli."
+    },
+    {
+      "id": "cz-segnali",
+      "text": "I comuni delimitano le aree pedonali e le zone a traffico limitato, che sono indicate con appositi segnali.",
+      "source": "cds-art-7",
+      "ref": "art. 7 c. 9-10",
+      "quote": "I comuni, con deliberazione della giunta, provvedono a delimitare le aree pedonali e le zone a traffico limitato … Le zone di cui ai commi 8 e 9 sono indicate mediante appositi segnali."
+    },
+    {
+      "id": "cz-ztl-sosta",
+      "text": "Nelle zone a traffico limitato la sosta è vietata ai veicoli non autorizzati; nelle aree pedonali urbane è vietata la sosta.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. i-l",
+      "quote": "La sosta di un veicolo è inoltre vietata: … nelle aree pedonali urbane; … nelle zone a traffico limitato per i veicoli non autorizzati"
+    },
+    {
+      "id": "cz-area-pedonale",
+      "text": "L'area pedonale è vietata alla circolazione dei veicoli, tranne quelli in servizio di emergenza, le biciclette e i veicoli al servizio di persone con capacità motorie limitate, con eventuali deroghe per veicoli a emissioni zero assimilabili alle biciclette per ingombro e velocità.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 2",
+      "quote": "Area pedonale: zona interdetta alla circolazione dei veicoli, salvo quelli in servizio di emergenza, i velocipedi e i veicoli al servizio di persone con limitate o impedite capacità motorie, nonché eventuali deroghe per i veicoli ad emissioni zero aventi ingombro e velocità tali da poter essere assimilati ai velocipedi."
+    },
+    {
+      "id": "cz-emergenza",
+      "text": "I veicoli di polizia o antincendio in servizio urgente, se usano insieme sirena e lampeggiante blu, non sono tenuti a rispettare obblighi, divieti e limitazioni della circolazione.",
+      "source": "cds-art-177",
+      "ref": "art. 177 c. 1-2",
+      "quote": "è consentito ai conducenti degli autoveicoli e motoveicoli adibiti a servizi di polizia o antincendio … I conducenti dei veicoli di cui al comma 1, nell'espletamento di servizi urgenti di istituto, qualora usino congiuntamente il dispositivo acustico supplementare di allarme e quello di segnalazione visiva a luce lampeggiante blu, non sono tenuti a osservare gli obblighi, i divieti e le limitazioni relativi alla circolazione"
+    },
+    {
+      "id": "cz-attenzione-pedoni",
+      "text": "Nelle aree pedonali i conducenti dei veicoli a motore ammessi devono prestare particolare attenzione ai pedoni e ai ciclisti.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 4-bis",
+      "quote": "Nelle aree pedonali, nelle strade urbane ciclabili e nelle zone ciclabili i conducenti dei veicoli a motore ammessi alla circolazione, nel rispetto delle regole generali della precedenza, devono prestare particolare attenzione ai pedoni e ai ciclisti"
+    },
+    {
+      "id": "cz-principio",
+      "text": "Gli utenti della strada devono comportarsi in modo da non essere un pericolo o un intralcio per la circolazione.",
+      "source": "cds-art-140",
+      "ref": "art. 140 c. 1",
+      "quote": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione"
+    },
+    {
+      "id": "cz-precedenza-comune",
+      "text": "Nei centri abitati i comuni possono stabilire la precedenza su determinate strade o in una determinata intersezione.",
+      "source": "cds-art-7",
+      "ref": "art. 7 c. 1 lett. c",
+      "quote": "Nei centri abitati i comuni possono, con ordinanza del sindaco: … stabilire la precedenza su determinate strade o tratti di strade, ovvero in una determinata intersezione"
+    },
+    {
+      "id": "cz-incroci-sosta",
+      "text": "Nei centri abitati la fermata e la sosta sono vietate sulle aree di intersezione e a meno di 5 metri da esse, salvo diversa segnalazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. f",
+      "quote": "La fermata e la sosta sono vietate: … nei centri abitati, sulla corrispondenza delle aree di intersezione e in prossimità delle stesse a meno di 5 metri dal prolungamento del bordo più vicino della carreggiata trasversale, salvo diversa segnalazione"
+    },
+    {
+      "id": "cz-file",
+      "text": "La marcia per file parallele è ammessa sulle carreggiate con almeno due corsie per senso di marcia quando il traffico è così intenso da occuparle tutte, o quando gli agenti del traffico la autorizzano.",
+      "source": "cds-art-144",
+      "ref": "art. 144 c. 1",
+      "quote": "La circolazione per file parallele è ammessa nelle carreggiate ad almeno due corsie per ogni senso di marcia, quando la densità del traffico è tale che i veicoli occupano tutta la parte della carreggiata riservata al loro senso di marcia … ovvero in tutti i casi in cui gli agenti del traffico la autorizzano."
+    },
+    {
+      "id": "cz-pedoni",
+      "text": "Se il traffico non è regolato da agenti o semafori, i conducenti devono dare la precedenza ai pedoni che transitano sugli attraversamenti pedonali, rallentando e fermandosi.",
+      "source": "cds-art-191",
+      "ref": "art. 191 c. 1",
+      "quote": "Quando il traffico non è regolato da agenti o da semafori, i conducenti devono dare la precedenza, rallentando gradualmente e fermandosi, ai pedoni che transitano sugli attraversamenti pedonali"
+    },
+    {
+      "id": "cz-invalidi",
+      "text": "I conducenti devono fermarsi quando una persona invalida, su carrozzella o con bastone bianco attraversa la carreggiata o sta per attraversarla.",
+      "source": "cds-art-191",
+      "ref": "art. 191 c. 3",
+      "quote": "I conducenti devono fermarsi quando una persona invalida con ridotte capacità motorie o su carrozzella, o munita di bastone bianco … attraversa la carreggiata o si accinge ad attraversarla"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il centro abitato è un gruppo di almeno venticinque edifici, e lo riconosci dai segnali di inizio e di fine che trovi sulle strade d'accesso. Dentro, il comune può creare zone con regole proprie: le più comuni sono la zona a traffico limitato, la ZTL, e l'area pedonale."
+    },
+    {
+      "type": "heading",
+      "text": "Zona a traffico limitato"
+    },
+    {
+      "type": "text",
+      "text": "Nella ZTL il traffico non è vietato sempre: è limitato in certe ore, oppure solo per certi veicoli o certi utenti. Lo leggi sui segnali di inizio e di fine. Il limite riguarda orari e categorie, non il numero di auto che entrano, e non è un'area riservata a bici e ciclomotori. Entri e parcheggi solo se sei autorizzato. Ai pedoni non cambia niente, né di giorno né di notte."
+    },
+    {
+      "type": "heading",
+      "text": "Area pedonale"
+    },
+    {
+      "type": "text",
+      "text": "Qui i veicoli non entrano. Fanno eccezione i mezzi di emergenza, come polizia e vigili del fuoco con sirena e lampeggiante blu accesi, le biciclette, i veicoli al servizio delle persone con disabilità e, se il comune lo consente, i piccoli veicoli elettrici lenti come una bici. Chi entra fa molta attenzione a pedoni e ciclisti."
+    },
+    {
+      "type": "text",
+      "text": "Moto, ciclomotori, auto, quadricicli e trattori restano fuori: non conta andare piano, dare la precedenza o passare solo di giorno. E nell'area pedonale non si sosta."
+    },
+    {
+      "type": "heading",
+      "text": "Guidare in città"
+    },
+    {
+      "type": "text",
+      "text": "Appena superi il cartello di inizio cambia il ritmo. Pedoni e ciclisti si mescolano alle auto, i veicoli si fermano, ripartono e svoltano di continuo, e la precedenza agli incroci può cambiare da una strada all'altra perché la stabilisce il comune. Resta concentrato anche se le distrazioni aumentano, e sii attento, prudente e tollerante."
+    },
+    {
+      "type": "text",
+      "text": "Le regole non si allentano. Agli incroci non ti fermi e non sosti. Marciare per file parallele si può solo con almeno due corsie per senso e traffico fitto, o se lo autorizzano gli agenti. Sulle strisce la precedenza è dei pedoni, e ti fermi per chi attraversa in carrozzella o con il bastone bianco."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "ZTL: limitata in certe ore o per certe categorie, non sempre vietata; entri solo se autorizzato.",
+        "Area pedonale: sì a emergenze con sirena e lampeggiante, bici e veicoli per disabili; no a moto, ciclomotori, auto e trattori, nemmeno piano.",
+        "In città non sosti agli incroci e le file parallele non sono sempre ammesse.",
+        "Sono i veicoli a dare la precedenza ai pedoni sulle strisce, non il contrario."
+      ]
+    }
+  ]
+}

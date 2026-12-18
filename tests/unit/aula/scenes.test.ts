@@ -53,11 +53,15 @@ describe("scene delle figure", () => {
     const scene = buildScene(spec);
     const ids = new Set(scene.cars.map((c) => c.id));
     expect(scene.steps.length).toBeGreaterThan(0);
-    for (const step of scene.steps) {
+    scene.steps.forEach((step, i) => {
       expect(step.text.length).toBeGreaterThan(5);
       for (const id of stepCars(step)) expect(ids.has(id)).toBe(true);
-      if (!stepCars(step).length) expect(step.state).toBeDefined();
-    }
+      // Un passo senza veicoli cambia qualcosa: lo stato o, nella pianta, la zona che si accende.
+      const lights = scene.board.kind === "plan" && scene.board.zones.some((z) => z.step === i + 1);
+      if (!stepCars(step).length && !lights) expect(step.state).toBeDefined();
+    });
+    // Pianta: ogni zona si accende in un passo che esiste.
+    if (scene.board.kind === "plan") for (const z of scene.board.zones) expect(z.step).toBeLessThanOrEqual(scene.steps.length);
     // Ogni veicolo che si muove parte da un tracciato valido.
     for (const c of scene.cars) expect(c.path).toMatch(/^M-?\d/);
     // Chi si ferma a metà poi riparte: nessun veicolo resta fermo dentro l'incrocio alla fine.

@@ -1,0 +1,231 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "ciclomotori-e-motoveicoli",
+  "checkedAt": "2026-12-18T19:12:00.271Z",
+  "blocksHash": "1c779878974fec3753852003cae7911b60c1f88e14c31e6b225b94006debc5ae",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 39,
+    "total": 40,
+    "threshold": 0.9,
+    "misses": [
+      {
+        "id": 91250,
+        "code": "01025",
+        "expected": "F",
+        "got": "?",
+        "evidence": "La lezione vieta di aumentare la cilindrata solo «per andare più forte» e non dice se è permesso aumentarla senza aumentare la velocità",
+        "reason": "la lezione non basta"
+      }
+    ]
+  },
+  "quotes": {
+    "found": 20,
+    "total": 20,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-52",
+        "ref": "art. 52 c. 1",
+        "quote": "I ciclomotori sono veicoli a motore a due o tre ruote aventi le seguenti caratteristiche: … motore di cilindrata non superiore a 50 cm, se termico , o avente potenza non superiore a 4.000 watt, se ad alimentazione elettrica; … capacità di sviluppare su strada orizzontale una velocità fino a 45 Km/h",
+        "textHash": "cb7023d14c249921fe4c42ec2ad1a7bd24605009c7f4bb7dae7100852048ce96",
+        "found": true,
+        "claim": "cm-ciclomotore"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-52",
+        "ref": "art. 52 c. 4",
+        "quote": "Detti veicoli, qualora superino il limite stabilito per una delle caratteristiche indicate nei commi 1 e 2, sono considerati motoveicoli.",
+        "textHash": "cb7023d14c249921fe4c42ec2ad1a7bd24605009c7f4bb7dae7100852048ce96",
+        "found": true,
+        "claim": "cm-oltre-limite"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-50",
+        "ref": "art. 50 c. 1",
+        "quote": "sono altresì considerati velocipedi le biciclette a pedalata assistita, dotate di un motore ausiliario elettrico avente potenza nominale continua massima di 0,25 KW … la cui alimentazione è progressivamente ridotta ed infine interrotta quando il veicolo raggiunge i 25 km/h",
+        "textHash": "c422f460ca6edbddfd1041691f7715ca6cb24cb03d7f9ff4906bb69ede1d62b9",
+        "found": true,
+        "claim": "cm-pedalata"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 3 lett. a",
+        "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate: … ciclomotori: 45 km/h",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true,
+        "claim": "cm-45"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-97",
+        "ref": "art. 97 c. 5",
+        "quote": "Alla sanzione da € 845 a € 3.382 … soggetto chi effettua sui ciclomotori modifiche idonee ad aumentarne la velocità oltre i limiti previsti dall'articolo 52.",
+        "textHash": "9bea14c43ff56b8e02b96428f0b16d7e50178dd6d2fb1bb36d86071e875a1e74",
+        "found": true,
+        "claim": "cm-truccare"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-53",
+        "ref": "art. 53 c. 1 lett. a",
+        "quote": "I motoveicoli sono veicoli a motore, a due, tre o quattro ruote, e si distinguono in: … motocicli: veicoli a due ruote destinati al trasporto di persone, in numero non superiore a due compreso il conducente",
+        "textHash": "bb99138e0dc20eba3dd01c6fd1d866471aa33bd4fa9c0f03929af3d2a9fb0ef0",
+        "found": true,
+        "claim": "cm-motociclo"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-53",
+        "ref": "art. 53 c. 1 lett. h",
+        "quote": "I motoveicoli sono veicoli a motore, a due, tre o quattro ruote, e si distinguono in: … quadricicli a motore: veicoli a quattro ruote",
+        "textHash": "bb99138e0dc20eba3dd01c6fd1d866471aa33bd4fa9c0f03929af3d2a9fb0ef0",
+        "found": true,
+        "claim": "cm-quad-moto"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. d",
+        "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … d) A: 1) motocicli, ossia veicoli a due ruote, senza carrozzetta (categoria L3e) o con carrozzetta (categoria L4e), muniti di un motore con cilindrata superiore a 50 cm … se a combustione interna e/o aventi una velocità massima per costruzione superiore a 45 km/h",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "cm-patente-a"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. b",
+        "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … b) A1: … motocicli di cilindrata massima di 125 cm … tricicli di potenza non superiore a 15 kW",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "cm-patente-a1"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-47",
+        "ref": "art. 47 c. 2 lett. a",
+        "quote": "categoria L5e: veicoli a tre ruote simmetriche rispetto all'asse longitudinale mediano, la cilindrata del cui motore (se si tratta di motore termico) supera i 50 cc o la cui velocità massima di costruzione (qualunque sia il sistema di propulsione) supera i 45 km/h",
+        "textHash": "58f6fe7fc1e4e4c588db109452f95975ca479c9b49a77bf4fc185e01ea498ff5",
+        "found": true,
+        "claim": "cm-triciclo"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-47",
+        "ref": "art. 47 c. 2 lett. a",
+        "quote": "categoria L4e: veicoli a tre ruote asimmetriche rispetto all'asse longitudinale mediano, costituiti da veicoli di categoria L3e dotati di sidecar",
+        "textHash": "58f6fe7fc1e4e4c588db109452f95975ca479c9b49a77bf4fc185e01ea498ff5",
+        "found": true,
+        "claim": "cm-sidecar"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 1",
+        "quote": "Non si possono guidare ciclomotori, motocicli, tricicli, quadricicli e autoveicoli senza aver conseguito la patente di guida",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "cm-patente"
+      },
+      {
+        "index": 1012,
+        "source": "cds-art-47",
+        "ref": "art. 47 c. 2 lett. a",
+        "quote": "categoria L6e: quadricicli leggeri, la cui massa a vuoto è inferiore o pari a 350 kg … la cui velocità massima per costruzione è inferiore o uguale a 45 km/h e la cui cilindrata del motore è inferiore o pari a 50 cm … per i motori ad accensione comandata … Tali veicoli sono conformi alle prescrizioni tecniche applicabili ai ciclomotori a tre ruote della categoria L2e",
+        "textHash": "58f6fe7fc1e4e4c588db109452f95975ca479c9b49a77bf4fc185e01ea498ff5",
+        "found": true,
+        "claim": "cm-quad-leggero"
+      },
+      {
+        "index": 1013,
+        "source": "cds-art-47",
+        "ref": "art. 47 c. 2 lett. a",
+        "quote": "categoria L7e: i quadricicli, diversi da quelli di cui alla categoria L6e … Tali veicoli sono considerati come tricicli",
+        "textHash": "58f6fe7fc1e4e4c588db109452f95975ca479c9b49a77bf4fc185e01ea498ff5",
+        "found": true,
+        "claim": "cm-quad-pesante"
+      },
+      {
+        "index": 1014,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. a",
+        "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … a) AM: … ciclomotori a due ruote (categoria L1e) … veicoli a tre ruote (categoria L2e) … quadricicli leggeri la cui massa a vuoto è inferiore o pari a 350 kg (categoria L6e)",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "cm-patente-am"
+      },
+      {
+        "index": 1015,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. e",
+        "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … quadricicli leggeri la cui massa a vuoto è inferiore o pari a 350 kg (categoria L6e) … B1: quadricicli diversi da quelli di cui alla lettera a), numero 3)",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "cm-patente-b1"
+      },
+      {
+        "index": 1016,
+        "source": "cds-art-171",
+        "ref": "art. 171 c. 1",
+        "quote": "Durante la marcia, ai conducenti e agli eventuali passeggeri di ciclomotori e motoveicoli è fatto obbligo di indossare e di tenere regolarmente allacciato un casco protettivo conforme ai tipi omologati",
+        "textHash": "6f7ff8a488f478a8bf889174e32846fffae42523eca1247edbc51b895ca1eb61",
+        "found": true,
+        "claim": "cm-casco"
+      },
+      {
+        "index": 1017,
+        "source": "cds-art-171",
+        "ref": "art. 171 c. 1-bis",
+        "quote": "Sono esenti dall'obbligo di cui al comma 1 i conducenti e i passeggeri: … di ciclomotori e motoveicoli a tre o a quattro ruote dotati di carrozzeria chiusa",
+        "textHash": "6f7ff8a488f478a8bf889174e32846fffae42523eca1247edbc51b895ca1eb61",
+        "found": true,
+        "claim": "cm-casco-esenti"
+      },
+      {
+        "index": 1018,
+        "source": "cds-art-80",
+        "ref": "art. 80 c. 1",
+        "quote": "Il Ministro dei trasporti stabilisce, con propri decreti, i criteri, i tempi e le modalità per l'effettuazione della revisione generale o parziale delle categorie di veicoli a motore",
+        "textHash": "74a71a68246e3c6d50df942bac2235aa8da1136203d4e3637bd17aca3d7e7e83",
+        "found": true,
+        "claim": "cm-revisione"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 19,
+    "total": 19,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2785 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 13695,
+    "outputTokens": 5270,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1434
+  }
+}

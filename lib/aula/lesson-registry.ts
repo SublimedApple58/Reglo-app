@@ -1,9 +1,11 @@
 import "server-only";
 
+import ch01 from "@/content/aula-lezioni/ch01.json";
 import ch02 from "@/content/aula-lezioni/ch02.json";
 import ch11 from "@/content/aula-lezioni/ch11.json";
 import ch14 from "@/content/aula-lezioni/ch14.json";
 import catalog from "@/content/quiz-theory/sources.catalog.json";
+import topics01 from "@/content/quiz-theory/topics/ch01.json";
 import topics02 from "@/content/quiz-theory/topics/ch02.json";
 import topics11 from "@/content/quiz-theory/topics/ch11.json";
 import topics14 from "@/content/quiz-theory/topics/ch14.json";
@@ -17,6 +19,7 @@ import { hasAulaLesson } from "@/lib/aula/lesson-chapters";
  * Un argomento nuovo = il suo file qui sotto + il numero in AULA_LESSON_CHAPTERS.
  */
 const FILES: Record<number, { lesson: unknown; topics: { topics: Array<{ slug: string; codes: string[] }> } }> = {
+  1: { lesson: ch01, topics: topics01 },
   2: { lesson: ch02, topics: topics02 },
   11: { lesson: ch11, topics: topics11 },
   14: { lesson: ch14, topics: topics14 },

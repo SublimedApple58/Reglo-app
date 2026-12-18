@@ -1,0 +1,189 @@
+{
+  "topicSlug": "incroci-e-passaggi-a-livello",
+  "chapterNumber": 1,
+  "title": "Incroci e passaggi a livello",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 3, 44, 142, 145, 147; Regolamento art. 87 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 01007, 01008, 01010. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "caratteristiche dei diversi tipi di strada e relative norme di comportamento"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ipl-raso",
+      "text": "L'intersezione a raso (o a livello) è un'area comune a più strade, organizzata per smistare le correnti di traffico dall'una all'altra.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 26",
+      "quote": "INTERSEZIONE A RASO (o A LIVELLO): area comune a più strade, organizzata in modo da consentire lo smistamento delle correnti di traffico dall'una all'altra di esse."
+    },
+    {
+      "id": "ipl-area-intersezione",
+      "text": "Nell'area di intersezione di un incrocio a raso si incrociano due o più correnti di traffico.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 1",
+      "quote": "AREA DI INTERSEZIONE: parte della intersezione a raso, nella quale si intersecano due o più correnti di traffico."
+    },
+    {
+      "id": "ipl-prudenza",
+      "text": "Avvicinandosi a un incrocio i conducenti devono usare la massima prudenza per evitare incidenti.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 1",
+      "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
+    },
+    {
+      "id": "ipl-destra",
+      "text": "Quando due veicoli stanno per entrare in un incrocio si deve dare la precedenza a chi viene da destra, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 2",
+      "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
+    },
+    {
+      "id": "ipl-sfalsati",
+      "text": "L'intersezione a livelli sfalsati è un insieme di sovrappassi, sottopassi e rampe che smista i veicoli fra strade poste a livelli diversi.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 25",
+      "quote": "INTERSEZIONE A LIVELLI SFALSATI: insieme di infrastrutture (sovrappassi; sottopassi e rampe) che consente lo smistamento delle correnti veicolari fra rami di strade poste a diversi livelli."
+    },
+    {
+      "id": "ipl-svincolo",
+      "text": "Lo svincolo è un'intersezione a livelli sfalsati in cui le correnti di veicoli non si incrociano tra loro.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 53",
+      "quote": "SVINCOLO: intersezione a livelli sfalsati in cui le correnti veicolari non si intersecano tra loro."
+    },
+    {
+      "id": "ipl-limiti",
+      "text": "La velocità massima non può superare i limiti fissati per ciascun tipo di strada, come i 130 km/h delle autostrade o i 50 km/h nei centri abitati.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "la velocità massima non può superare i 130 km/h per le autostrade … ed i 50 km/h per le strade nei centri abitati"
+    },
+    {
+      "id": "ipl-pl-def",
+      "text": "Il passaggio a livello è un'intersezione a raso, attrezzata e segnalata per la sicurezza, tra una o più strade e una linea ferroviaria o tranviaria in sede propria.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 35",
+      "quote": "PASSAGGIO A LIVELLO: intersezione a raso, opportunamente attrezzata e segnalata ai fini della sicurezza, tra una o più strade ed una linea ferroviaria o tramviaria in sede propria."
+    },
+    {
+      "id": "ipl-luce-fissa",
+      "text": "Ai passaggi a livello con barriere può esserci, a destra della strada, una luce rossa fissa che avverte della chiusura, insieme a un dispositivo acustico.",
+      "source": "cds-art-44",
+      "ref": "art. 44 c. 1",
+      "quote": "In corrispondenza dei passaggi a livello con barriere può essere collocato, a destra della strada, un dispositivo ad una luce rossa fissa … il quale avverta in tempo utile della chiusura delle barriere, integrato da altro dispositivo di segnalazione acustica."
+    },
+    {
+      "id": "ipl-semibarriere",
+      "text": "Ai passaggi a livello con semibarriere deve esserci, sulla destra, un dispositivo a due luci rosse che lampeggiano alternativamente, insieme a un dispositivo acustico.",
+      "source": "cds-art-44",
+      "ref": "art. 44 c. 2",
+      "quote": "In corrispondenza dei passaggi a livello con semibarriere deve essere collocato, sulla destra della strada, … un dispositivo luminoso a due luci rosse lampeggianti alternativamente … integrato da un dispositivo di segnalazione acustica."
+    },
+    {
+      "id": "ipl-segnale-barriere",
+      "text": "Il segnale «Passaggio a livello con barriere» presegnala ogni attraversamento ferroviario con barriere o semibarriere.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 1",
+      "quote": "Il segnale di PASSAGGIO A LIVELLO CON BARRIERE (fig. II.8) deve essere usato per presegnalare ogni attraversamento ferroviario munito di barriere o semibarriere."
+    },
+    {
+      "id": "ipl-croce",
+      "text": "Vicino a un attraversamento ferroviario senza barriere c'è la croce di Sant'Andrea, che indica l'obbligo di fermarsi alla striscia di arresto.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 2",
+      "quote": "deve essere usato per presegnalare ogni attraversamento ferroviario privo di barriere. Nelle immediate vicinanze dell'attraversamento deve essere apposto il segnale CROCE DI S. ANDREA (fig. II.10/a) che indica l'obbligo di fermarsi in corrispondenza dell'apposita striscia di arresto."
+    },
+    {
+      "id": "ipl-pannelli",
+      "text": "I pannelli distanziometrici, con 3, 2 e 1 barre rosse su fondo bianco, stanno sotto il segnale di passaggio a livello e a 2/3 e 1/3 della distanza fino all'attraversamento.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 4-5",
+      "quote": "Il pannello distanziometrico di cui alla figura II.11/a deve essere posto sotto i segnali delle figura II.8 e II.9; quelli di cui alle figure II.11/b e II.11/c devono essere collocati rispettivamente a 2/3 e a 1/3 della distanza tra il segnale e l'attraversamento ferroviario. … I pannelli distanziometrici devono portare rispettivamente 3, 2 e 1 barre rosse su fondo bianco"
+    },
+    {
+      "id": "ipl-rotaie",
+      "text": "Quando si attraversa una ferrovia o una tranvia si deve dare la precedenza ai veicoli su rotaia, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 3",
+      "quote": "Negli attraversamenti di linee ferroviarie e tramviarie i conducenti hanno l'obbligo di dare la precedenza ai veicoli circolanti su rotaie, salvo diversa segnalazione."
+    },
+    {
+      "id": "ipl-barriere-chiuse",
+      "text": "Non si entra in un passaggio a livello con barriere o semibarriere quando sono chiuse, si stanno chiudendo o aprendo, o quando luci o suono sono in funzione.",
+      "source": "cds-art-147",
+      "ref": "art. 147 c. 3",
+      "quote": "Gli utenti della strada non devono impegnare o attraversare un passaggio a livello protetto con barriere o semibarriere quando: … le barriere o le semibarriere siano chiuse o in movimento di chiusura; … le barriere o le semibarriere siano in movimento di apertura; … siano in funzione i dispositivi di segnalazione luminosa o acustica"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "L'incrocio, che il codice chiama intersezione, è il punto in cui due o più strade si incontrano. Ce ne sono di due tipi: a raso, quando le strade stanno allo stesso livello, e a livelli sfalsati, quando passano una sopra l'altra. Il passaggio a livello è un caso a parte: lì la strada incontra la ferrovia."
+    },
+    {
+      "type": "heading",
+      "text": "Incrocio a raso"
+    },
+    {
+      "type": "text",
+      "text": "Le strade si toccano allo stesso livello, in un'area comune dove i veicoli passano da una strada all'altra. Qui le traiettorie si tagliano: guarda bene chi arriva dalle altre strade. Avvicinandoti usa la massima prudenza e, se nessun segnale dice altro, dai la precedenza a chi viene da destra."
+    },
+    {
+      "type": "text",
+      "text": "Spesso un incrocio a raso è regolato da un semaforo. Ricorda che è un incrocio fra strade: non è un passo carrabile, non è un incrocio con i binari e non ha rampe o sovrappassi."
+    },
+    {
+      "type": "heading",
+      "text": "A livelli sfalsati"
+    },
+    {
+      "type": "text",
+      "text": "Pensa a uno svincolo: le strade stanno ad altezze diverse e le collegano rampe, sovrappassi e sottopassi. I veicoli non si incrociano mai direttamente, così il traffico scorre meglio e di solito non serve un semaforo. La velocità però non cambia regole: valgono i limiti di sempre, quelli della strada che stai percorrendo."
+    },
+    {
+      "type": "heading",
+      "text": "Il passaggio a livello"
+    },
+    {
+      "type": "text",
+      "text": "È un incrocio allo stesso livello fra la strada e una ferrovia o una tranvia in sede propria, attrezzato e segnalato perché è pericoloso. Non è un cavalcavia né un sottopassaggio: i binari li attraversi davvero. Il treno ha la precedenza su di te."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/008.gif",
+      "name": "Passaggio a livello con barriere",
+      "explanation": "Annuncia un attraversamento ferroviario con barriere o semibarriere. Sotto c'è il pannello con tre barre rosse."
+    },
+    {
+      "type": "text",
+      "text": "Prima ti avvisa il segnale di pericolo, con i pannelli a tre, due e una barra rossa che contano la distanza. Al passaggio puoi trovare barriere o semibarriere, una luce rossa fissa oppure due luci rosse che lampeggiano alternate, e un avvisatore acustico. Le luci sono rosse, mai gialle."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/010.gif",
+      "name": "Croce di Sant'Andrea",
+      "explanation": "Sta vicino ai binari dove il passaggio a livello non ha barriere e indica che devi fermarti alla striscia di arresto."
+    },
+    {
+      "type": "text",
+      "text": "Dove le barriere mancano c'è la croce di Sant'Andrea. Se le barriere sono chiuse o si muovono, o se luci e suono sono in funzione, non entri sui binari: ti fermi e aspetti."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "A raso: strade allo stesso livello. A livelli sfalsati: rampe, sovrappassi e sottopassi.",
+        "Negli incroci a livelli sfalsati i limiti di velocità valgono come ovunque.",
+        "Al passaggio a livello niente luci gialle, niente corsie di accelerazione: non è un pezzo di autostrada né un passo carrabile."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:09:28.478Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 13928,
+    "outputTokens": 5171,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1421
+  },
+  "answers": [
+    {
+      "id": 91253,
+      "answer": "V",
+      "evidence": "Su strada, immatricolate e con targa, vanno per spostarsi"
+    },
+    {
+      "id": 91254,
+      "answer": "V",
+      "evidence": "Le macchine agricole hanno ruote o cingoli"
+    },
+    {
+      "id": 91255,
+      "answer": "V",
+      "evidence": "per portare prodotti agricoli per conto delle aziende agricole e forestali"
+    },
+    {
+      "id": 91256,
+      "answer": "V",
+      "evidence": "sono semoventi, come il trattore, o trainate"
+    },
+    {
+      "id": 91257,
+      "answer": "V",
+      "evidence": "Le operatrici montano attrezzi speciali per i lavori nei campi"
+    },
+    {
+      "id": 91258,
+      "answer": "V",
+      "evidence": "Anche loro semoventi o trainate, a ruote o a cingoli"
+    },
+    {
+      "id": 91259,
+      "answer": "V",
+      "evidence": "mezzi per costruire e riparare le strade, sgombraneve"
+    },
+    {
+      "id": 91260,
+      "answer": "F",
+      "evidence": "Agricole e operatrici non superano i 40 km/h su gomme"
+    },
+    {
+      "id": 91261,
+      "answer": "F",
+      "evidence": "i 15 km/h con cingoli o ruote non gommate"
+    },
+    {
+      "id": 91262,
+      "answer": "F",
+      "evidence": "con al massimo tre posti, conducente compreso"
+    },
+    {
+      "id": 91263,
+      "answer": "F",
+      "evidence": "per le altre e per le operatrici serve la B | La patente A non serve a nessuna delle due"
+    },
+    {
+      "id": 91264,
+      "answer": "F",
+      "evidence": "Al massimo tre posti, conducente compreso, e nessuno in piedi"
+    },
+    {
+      "id": 91265,
+      "answer": "F",
+      "evidence": "Al massimo tre posti, conducente compreso, e nessuno in piedi"
+    },
+    {
+      "id": 91266,
+      "answer": "F",
+      "evidence": "La patente A non serve a nessuna delle due"
+    },
+    {
+      "id": 91267,
+      "answer": "F",
+      "evidence": "per le operatrici eccezionali la C1"
+    },
+    {
+      "id": 91274,
+      "answer": "V",
+      "evidence": "è un autoveicolo con una carrozzeria speciale, attrezzato in modo permanente per trasportare e far dormire le persone"
+    },
+    {
+      "id": 91275,
+      "answer": "V",
+      "evidence": "non più di quante ne indica la carta di circolazione"
+    },
+    {
+      "id": 91276,
+      "answer": "V",
+      "evidence": "attrezzato in modo permanente per trasportare e far dormire le persone"
+    },
+    {
+      "id": 91277,
+      "answer": "V",
+      "evidence": "Anche il camper va a revisione periodica, come l'auto"
+    },
+    {
+      "id": 91278,
+      "answer": "F",
+      "evidence": "Ha il motore: non è un rimorchio"
+    },
+    {
+      "id": 91279,
+      "answer": "F",
+      "evidence": "non serve né ai campi né ai cantieri stradali"
+    },
+    {
+      "id": 91280,
+      "answer": "F",
+      "evidence": "non serve né ai campi né ai cantieri stradali"
+    },
+    {
+      "id": 91281,
+      "answer": "F",
+      "evidence": "mai in piedi, neppure per un tratto breve"
+    },
+    {
+      "id": 91282,
+      "answer": "F",
+      "evidence": "Anche il camper va a revisione periodica, come l'auto | poi una ogni due anni: non ogni cinque"
+    },
+    {
+      "id": 91311,
+      "answer": "V",
+      "evidence": "L'autoveicolo è un veicolo a motore con almeno quattro ruote. Restano fuori i quadricicli"
+    },
+    {
+      "id": 91312,
+      "answer": "V",
+      "evidence": "L'autoveicolo è un veicolo a motore con almeno quattro ruote. Restano fuori i quadricicli"
+    },
+    {
+      "id": 91313,
+      "answer": "V",
+      "evidence": "sono autoveicoli l'autovettura, l'autobus, l'autocarro, il camper"
+    },
+    {
+      "id": 91314,
+      "answer": "V",
+      "evidence": "L'autocarro porta cose e chi ci lavora: è un autoveicolo"
+    },
+    {
+      "id": 91315,
+      "answer": "V",
+      "evidence": "I quadricicli e i tricicli non sono autoveicoli"
+    },
+    {
+      "id": 91316,
+      "answer": "F",
+      "evidence": "Restano fuori i quadricicli, che sono motoveicoli"
+    },
+    {
+      "id": 91317,
+      "answer": "F",
+      "evidence": "L'autoveicolo è un veicolo a motore con almeno quattro ruote"
+    },
+    {
+      "id": 91318,
+      "answer": "F",
+      "evidence": "L'autoveicolo è un veicolo a motore con almeno quattro ruote"
+    },
+    {
+      "id": 91319,
+      "answer": "F",
+      "evidence": "I quadricicli e i tricicli non sono autoveicoli"
+    },
+    {
+      "id": 91320,
+      "answer": "F",
+      "evidence": "Ma non basta il motore e non basta portare merce"
+    },
+    {
+      "id": 91321,
+      "answer": "F",
+      "evidence": "Ma non basta il motore e non basta portare merce"
+    },
+    {
+      "id": 91322,
+      "answer": "V",
+      "evidence": "L'autovettura trasporta persone e ha al massimo nove posti, conducente compreso"
+    },
+    {
+      "id": 91323,
+      "answer": "V",
+      "evidence": "sono autoveicoli l'autovettura, l'autobus, l'autocarro, il camper"
+    },
+    {
+      "id": 91324,
+      "answer": "V",
+      "evidence": "ha al massimo nove posti, conducente compreso"
+    },
+    {
+      "id": 91325,
+      "answer": "V",
+      "evidence": "Con più di nove posti diventa un autobus"
+    },
+    {
+      "id": 91326,
+      "answer": "V",
+      "evidence": "può essere anche elettrica"
+    },
+    {
+      "id": 91327,
+      "answer": "V",
+      "evidence": "La prima revisione dell'auto arriva entro quattro anni dall'immatricolazione, poi una ogni due anni"
+    },
+    {
+      "id": 91328,
+      "answer": "F",
+      "evidence": "Non conta dove sta il motore, né quali ruote spingono"
+    },
+    {
+      "id": 91329,
+      "answer": "F",
+      "evidence": "Può trainare un carrello appendice o un rimorchio"
+    },
+    {
+      "id": 91330,
+      "answer": "F",
+      "evidence": "Non conta dove sta il motore, né quali ruote spingono"
+    },
+    {
+      "id": 91331,
+      "answer": "F",
+      "evidence": "possono essere cinque, sette o nove, ma mai dieci"
+    },
+    {
+      "id": 91332,
+      "answer": "F",
+      "evidence": "il furgone blindato per i valori è un autoveicolo per trasporti specifici"
+    },
+    {
+      "id": 91333,
+      "answer": "F",
+      "evidence": "è un autoveicolo, ma non un'autovettura"
+    },
+    {
+      "id": 91334,
+      "answer": "F",
+      "evidence": "possono essere cinque, sette o nove, ma mai dieci"
+    },
+    {
+      "id": 91335,
+      "answer": "F",
+      "evidence": "poi una ogni due anni: non ogni cinque"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1014,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1015,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1016,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1017,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1018,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:05:37.438Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 12635,
+    "outputTokens": 3464,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1342
+  },
+  "answers": [
+    {
+      "id": 91461,
+      "answer": "V",
+      "evidence": "Un pedone può diventare insicuro, fermarsi di colpo sulle strisce o tornare indietro."
+    },
+    {
+      "id": 91462,
+      "answer": "V",
+      "evidence": "Gli anziani attraversano piano e con fatica."
+    },
+    {
+      "id": 91463,
+      "answer": "V",
+      "evidence": "I bambini reagiscono in modo imprevedibile"
+    },
+    {
+      "id": 91464,
+      "answer": "V",
+      "evidence": "avanzano sulle strisce e poi tornano indietro senza motivo"
+    },
+    {
+      "id": 91465,
+      "answer": "V",
+      "evidence": "fermarsi di colpo sulle strisce"
+    },
+    {
+      "id": 91466,
+      "answer": "V",
+      "evidence": "i bambini possono sbucare all'improvviso proprio da lì"
+    },
+    {
+      "id": 91467,
+      "answer": "V",
+      "evidence": "Le auto parcheggiate vicino alle strisce ti nascondono chi sta per attraversare"
+    },
+    {
+      "id": 91468,
+      "answer": "F",
+      "evidence": "I bambini reagiscono in modo imprevedibile"
+    },
+    {
+      "id": 91469,
+      "answer": "F",
+      "evidence": "Il pedone non deve farti cenni con la mano"
+    },
+    {
+      "id": 91470,
+      "answer": "F",
+      "evidence": "chi lo usa non ha più esperienza degli altri nell'attraversare"
+    },
+    {
+      "id": 91471,
+      "answer": "F",
+      "evidence": "Davanti a un bastone bianco o bianco-rosso ti fermi in tutti e due i casi"
+    },
+    {
+      "id": 91472,
+      "answer": "F",
+      "evidence": "Non accelerare per passargli davanti"
+    },
+    {
+      "id": 91473,
+      "answer": "F",
+      "evidence": "se si ferma in mezzo alle strisce non ha rinunciato a passare: aspetti"
+    },
+    {
+      "id": 91474,
+      "answer": "F",
+      "evidence": "non pretendere che attraversi in fretta o affiancato ad altri"
+    },
+    {
+      "id": 91475,
+      "answer": "V",
+      "evidence": "possono scattare appena il tuo semaforo passa dal verde al giallo"
+    },
+    {
+      "id": 91476,
+      "answer": "V",
+      "evidence": "attraversare col rosso perché l'attesa sembra lunga"
+    },
+    {
+      "id": 91477,
+      "answer": "V",
+      "evidence": "spingersi tra loro fino in strada"
+    },
+    {
+      "id": 91478,
+      "answer": "V",
+      "evidence": "scendere dal marciapiede troppo presto"
+    },
+    {
+      "id": 91479,
+      "answer": "V",
+      "evidence": "prima di entrare nell'incrocio aspetta che i pedoni abbiano finito di attraversare"
+    },
+    {
+      "id": 91480,
+      "answer": "F",
+      "evidence": "Per attraversare non hanno bisogno di un adulto né di un tuo gesto."
+    },
+    {
+      "id": 91481,
+      "answer": "F",
+      "evidence": "Per attraversare non hanno bisogno di un adulto né di un tuo gesto."
+    },
+    {
+      "id": 91482,
+      "answer": "F",
+      "evidence": "Non dare per scontato che aspettino il verde"
+    },
+    {
+      "id": 91483,
+      "answer": "F",
+      "evidence": "né che restino fermi col giallo lampeggiante"
+    },
+    {
+      "id": 91484,
+      "answer": "V",
+      "evidence": "attraversare nascosti dal pulmino"
+    },
+    {
+      "id": 91485,
+      "answer": "V",
+      "evidence": "correre per prenderlo"
+    },
+    {
+      "id": 91486,
+      "answer": "V",
+      "evidence": "Tieniti pronto a frenare"
+    },
+    {
+      "id": 91487,
+      "answer": "V",
+      "evidence": "Ti è chiesta prudenza, non una regola fissa"
+    },
+    {
+      "id": 91488,
+      "answer": "V",
+      "evidence": "Possono scendere senza guardare"
+    },
+    {
+      "id": 91489,
+      "answer": "V",
+      "evidence": "rallenta, e molto se lo scuolabus c'è"
+    },
+    {
+      "id": 91490,
+      "answer": "F",
+      "evidence": "Vicino alla fermata dello scuolabus rallenta"
+    },
+    {
+      "id": 91491,
+      "answer": "F",
+      "evidence": "non pretendere di passare per primo"
+    },
+    {
+      "id": 91492,
+      "answer": "F",
+      "evidence": "non suonare e non pretendere di passare per primo"
+    },
+    {
+      "id": 91493,
+      "answer": "F",
+      "evidence": "anche se non vedi bambini in strada"
+    },
+    {
+      "id": 91494,
+      "answer": "F",
+      "evidence": "lo scuolabus non farà per forza retromarcia"
+    },
+    {
+      "id": 91495,
+      "answer": "F",
+      "evidence": "niente obbligo di aspettare che si chiudano le porte"
+    },
+    {
+      "id": 91496,
+      "answer": "F",
+      "evidence": "rallenta, e molto se lo scuolabus c'è, anche fermo"
+    },
+    {
+      "id": 91497,
+      "answer": "V",
+      "evidence": "chi attraversa senza guardare: rallenta e, se serve, fermati"
+    },
+    {
+      "id": 91498,
+      "answer": "V",
+      "evidence": "guarda chi sale, chi scende e chi attraversa senza guardare"
+    },
+    {
+      "id": 91499,
+      "answer": "V",
+      "evidence": "Lì sostano solo i taxi (i veicoli «in servizio di piazza»), a qualsiasi ora."
+    },
+    {
+      "id": 91500,
+      "answer": "V",
+      "evidence": "chi attraversa senza guardare: rallenta e, se serve, fermati"
+    },
+    {
+      "id": 91501,
+      "answer": "F",
+      "evidence": "Il taxi che riparte non ha la precedenza su di te, da nessun lato."
+    },
+    {
+      "id": 91502,
+      "answer": "F",
+      "evidence": "Il taxi che riparte non ha la precedenza su di te, da nessun lato."
+    },
+    {
+      "id": 91503,
+      "answer": "F",
+      "evidence": "Lì sostano solo i taxi (i veicoli «in servizio di piazza»), a qualsiasi ora."
+    },
+    {
+      "id": 91504,
+      "answer": "V",
+      "evidence": "con molta prudenza e a un'adeguata distanza laterale"
+    },
+    {
+      "id": 91505,
+      "answer": "V",
+      "evidence": "Se non riesci a stare abbastanza largo, non sorpassare."
+    },
+    {
+      "id": 91507,
+      "answer": "V",
+      "evidence": "li puoi sorpassare, ma con molta prudenza"
+    },
+    {
+      "id": 91508,
+      "answer": "V",
+      "evidence": "Il ciclista a volte sbanda un po': tienine conto."
+    },
+    {
+      "id": 91509,
+      "answer": "F",
+      "evidence": "Con le bici, dove la strada lo consente, stai ad almeno un metro e mezzo."
+    },
+    {
+      "id": 91510,
+      "answer": "F",
+      "evidence": "Ciclisti e pedoni in carreggiata li puoi sorpassare"
+    },
+    {
+      "id": 91511,
+      "answer": "F",
+      "evidence": "Vale di giorno e di notte."
+    },
+    {
+      "id": 91512,
+      "answer": "F",
+      "evidence": "Non c'è un limite fisso come i 30 km/h."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

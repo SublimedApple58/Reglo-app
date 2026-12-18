@@ -1,0 +1,242 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:03:29.724Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 21775,
+    "outputTokens": 3576,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1586
+  },
+  "answers": [
+    {
+      "id": 91062,
+      "answer": "V",
+      "evidence": "le strade stanno ad altezze diverse e le collegano rampe, sovrappassi e sottopassi"
+    },
+    {
+      "id": 91063,
+      "answer": "V",
+      "evidence": "I veicoli non si incrociano mai direttamente, così il traffico scorre meglio"
+    },
+    {
+      "id": 91064,
+      "answer": "V",
+      "evidence": "A livelli sfalsati: rampe, sovrappassi e sottopassi."
+    },
+    {
+      "id": 91065,
+      "answer": "V",
+      "evidence": "le strade stanno ad altezze diverse e le collegano rampe, sovrappassi e sottopassi"
+    },
+    {
+      "id": 91066,
+      "answer": "F",
+      "evidence": "quando passano una sopra l'altra. Il passaggio a livello è un caso a parte"
+    },
+    {
+      "id": 91067,
+      "answer": "F",
+      "evidence": "Negli incroci a livelli sfalsati i limiti di velocità valgono come ovunque."
+    },
+    {
+      "id": 91068,
+      "answer": "F",
+      "evidence": "così il traffico scorre meglio e di solito non serve un semaforo"
+    },
+    {
+      "id": 91069,
+      "answer": "V",
+      "evidence": "Le strade si toccano allo stesso livello"
+    },
+    {
+      "id": 91070,
+      "answer": "V",
+      "evidence": "Spesso un incrocio a raso è regolato da un semaforo."
+    },
+    {
+      "id": 91071,
+      "answer": "V",
+      "evidence": "a raso, quando le strade stanno allo stesso livello"
+    },
+    {
+      "id": 91072,
+      "answer": "V",
+      "evidence": "guarda bene chi arriva dalle altre strade"
+    },
+    {
+      "id": 91073,
+      "answer": "F",
+      "evidence": "è un incrocio fra strade: non è un passo carrabile, non è un incrocio con i binari"
+    },
+    {
+      "id": 91074,
+      "answer": "F",
+      "evidence": "è un incrocio fra strade: non è un passo carrabile"
+    },
+    {
+      "id": 91075,
+      "answer": "F",
+      "evidence": "non è un incrocio con i binari e non ha rampe o sovrappassi"
+    },
+    {
+      "id": 91076,
+      "answer": "F",
+      "evidence": "A raso: strade allo stesso livello. A livelli sfalsati: rampe, sovrappassi e sottopassi."
+    },
+    {
+      "id": 91077,
+      "answer": "F",
+      "evidence": "non è un incrocio con i binari e non ha rampe o sovrappassi"
+    },
+    {
+      "id": 91087,
+      "answer": "V",
+      "evidence": "Al passaggio puoi trovare barriere o semibarriere"
+    },
+    {
+      "id": 91088,
+      "answer": "V",
+      "evidence": "Al passaggio puoi trovare barriere o semibarriere"
+    },
+    {
+      "id": 91089,
+      "answer": "V",
+      "evidence": "una luce rossa fissa oppure due luci rosse che lampeggiano alternate"
+    },
+    {
+      "id": 91090,
+      "answer": "V",
+      "evidence": "con i pannelli a tre, due e una barra rossa che contano la distanza"
+    },
+    {
+      "id": 91091,
+      "answer": "V",
+      "evidence": "Dove le barriere mancano c'è la croce di Sant'Andrea."
+    },
+    {
+      "id": 91092,
+      "answer": "V",
+      "evidence": "e un avvisatore acustico"
+    },
+    {
+      "id": 91093,
+      "answer": "F",
+      "evidence": "Non è un cavalcavia né un sottopassaggio"
+    },
+    {
+      "id": 91094,
+      "answer": "F",
+      "evidence": "Le luci sono rosse, mai gialle."
+    },
+    {
+      "id": 91095,
+      "answer": "F",
+      "evidence": "non è un pezzo di autostrada né un passo carrabile"
+    },
+    {
+      "id": 91096,
+      "answer": "F",
+      "evidence": "niente corsie di accelerazione"
+    },
+    {
+      "id": 91097,
+      "answer": "F",
+      "evidence": "non è un pezzo di autostrada né un passo carrabile"
+    },
+    {
+      "id": 91098,
+      "answer": "F",
+      "evidence": "Non è un cavalcavia né un sottopassaggio"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1014,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

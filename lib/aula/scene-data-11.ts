@@ -28,7 +28,7 @@ export const SCENES_11: SceneSpec[] = [
       { id: "N", color: "black", tag: null, path: US },
       { id: "F", color: "red", tag: null, path: FOLLOWER },
       { id: "B", color: "yellow", kind: "ball", tag: null, path: "M300 330 L1060 330" },
-      { id: "P", color: "blue", kind: "person", tag: null, path: "M-80 300 L1080 300" },
+      { id: "P", color: "green", kind: "person", tag: null, path: "M-80 300 L1080 300" },
     ],
     steps: [
       { car: "B", text: "Un pallone rotola sulla carreggiata: pensa che dietro può arrivare di corsa un bambino." },
@@ -48,7 +48,7 @@ export const SCENES_11: SceneSpec[] = [
     board: { kind: "junction", arms: [{ at: 0 }, { at: 90 }, { at: 180 }, { at: 270 }] },
     cars: [
       { id: "N", color: "black", tag: null, from: 270, to: 90 },
-      { id: "B", color: "blue", from: 180, to: 0 },
+      { id: "B", color: "white", from: 180, to: 0 },
     ],
     steps: [
       {

@@ -17,6 +17,7 @@ import { SCENES_14 } from "@/lib/aula/scene-data-14";
 import { SCENES_2 } from "@/lib/aula/scene-data-2";
 import { SCENES_11 } from "@/lib/aula/scene-data-11";
 import { SCENES_2_NEW } from "@/lib/aula/scene-data-2-road";
+import { SCENES_1 } from "@/lib/aula/scene-data-1";
 
 export type SceneColor = "red" | "blue" | "yellow" | "green" | "black" | "white";
 export type VehicleKind = "car" | "truck" | "bus" | "tram" | "moto" | "train" | "ball" | "person";
@@ -80,8 +81,29 @@ export type RoadSign = {
 /** Misura che compare accanto alla strada da un certo passo in poi («150 m»). */
 export type RoadMeasure = { from: number; to: number; label: string; step: number };
 
+/**
+ * Pianta della strada vista dall'alto (piano 008, fase 5): forme disegnate a
+ * mano e zone che si accendono una per passo, con l'etichetta accanto
+ * (carreggiata, corsia, banchina…). Serve agli argomenti che spiegano le parti
+ * della strada e la segnaletica a terra.
+ */
+export type PlanTone = "road" | "walk" | "island" | "verge" | "dash" | "line" | "curb" | "zebra" | "rails" | "stop";
+export type PlanShape = { d: string; tone: PlanTone; /** spessore del tratto (line, dash, zebra) */ w?: number };
+export type PlanZone = {
+  /** Area che si accende. */
+  d: string;
+  label: string;
+  /** Centro dell'etichetta. */
+  at: [number, number];
+  /** Passo da cui compare (1 = primo «Avanti»). */
+  step: number;
+  /** Passo da cui sparisce (zone che si sovrappongono). */
+  until?: number;
+};
+
 export type Board =
   | { kind: "junction"; arms: Arm[]; min?: number }
+  | { kind: "plan"; shapes: PlanShape[]; zones: PlanZone[]; corner?: FigureSpot }
   | { kind: "level" }
   | { kind: "narrow" }
   | { kind: "round" }
@@ -172,11 +194,20 @@ export function buildScene(spec: SceneSpec): Scene {
   return {
     ...spec,
     cars,
-    corner: board.kind === "junction" ? emptyCorner(board.arms) : board.kind === "round" ? "br" : board.kind === "road" ? "tl" : "tr",
+    corner:
+      board.kind === "junction"
+        ? emptyCorner(board.arms)
+        : board.kind === "round"
+          ? "br"
+          : board.kind === "road"
+            ? "tl"
+            : board.kind === "plan"
+              ? (board.corner ?? "tl")
+              : "tr",
   };
 }
 
-const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW];
+const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1];
 /** Chiave della scena: la figura del quiz, o `scena:<id>` per quelle legate a un paragrafo. */
 export const sceneKey = (s: SceneSpec) => (s.anchor ? `scena:${s.id}` : `quiz/images/${s.id}.gif`);
 const BY_KEY: Record<string, SceneSpec> = Object.fromEntries(ALL.map((s) => [sceneKey(s), s]));

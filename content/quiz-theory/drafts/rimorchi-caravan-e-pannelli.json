@@ -1,0 +1,169 @@
+{
+  "topicSlug": "rimorchi-caravan-e-pannelli",
+  "chapterNumber": 1,
+  "title": "Rimorchi, caravan e pannelli",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 47, 54, 56, 72, 142, 164, 168 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 01027, 01029, 01033, 01051, 01052, 01053, 01056, 17035 con le figure 302, 303, 304, 305. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "fattori di sicurezza legati al veicolo, al carico e alle persone trasportate"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "rc-rimorchi",
+      "text": "I rimorchi sono veicoli destinati a essere trainati dagli autoveicoli; gli autosnodati ne sono esclusi.",
+      "source": "cds-art-56",
+      "ref": "art. 56 c. 1",
+      "quote": "I rimorchi sono veicoli destinati ad … essere trainati dagli autoveicoli … con esclusione degli autosnodati"
+    },
+    {
+      "id": "rc-autosnodato",
+      "text": "Gli autosnodati sono autobus fatti di due tronconi rigidi collegati da una sezione snodata.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1 lett. l",
+      "quote": "autosnodati: autobus composti da due tronconi rigidi collegati tra loro da una sezione snodata"
+    },
+    {
+      "id": "rc-camper",
+      "text": "Le autocaravan sono autoveicoli con speciale carrozzeria.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1 lett. m",
+      "quote": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli, e si distinguono in: … autocaravan: veicoli aventi una speciale carrozzeria"
+    },
+    {
+      "id": "rc-caravan",
+      "text": "Tra i rimorchi ci sono i caravan, con speciale carrozzeria e attrezzati per l'alloggio esclusivamente a veicolo fermo, e, come categoria diversa, i rimorchi per attrezzature turistiche e sportive.",
+      "source": "cds-art-56",
+      "ref": "art. 56 c. 2 lett. e-f",
+      "quote": "I rimorchi si distinguono in: … caravan: rimorchi ad un asse o a due assi posti a distanza non superiore ad un metro, aventi speciale carrozzeria ed attrezzati per essere adibiti ad alloggio esclusivamente a veicolo fermo; … rimorchi per trasporto di attrezzature turistiche e sportive"
+    },
+    {
+      "id": "rc-semirimorchio",
+      "text": "Il semirimorchio è costruito in modo che una parte si sovrapponga alla motrice, che ne sopporta una parte notevole della massa o del carico.",
+      "source": "cds-art-56",
+      "ref": "art. 56 c. 3",
+      "quote": "I semirimorchi sono veicoli costruiti in modo tale che una parte di essi si sovrapponga all'unità motrice e che una parte notevole della sua massa o del suo carico sia sopportata da detta motrice."
+    },
+    {
+      "id": "rc-o1",
+      "text": "La categoria O1 comprende i rimorchi con massa massima fino a 0,75 t.",
+      "source": "cds-art-47",
+      "ref": "art. 47 c. 2 lett. d",
+      "quote": "categoria O 1 : rimorchi con massa massima non superiore a 0,75t"
+    },
+    {
+      "id": "rc-dispositivi",
+      "text": "I veicoli a motore devono avere luci, silenziatori e scarico se hanno il motore termico, e pneumatici; i rimorchi devono avere luci e pneumatici.",
+      "source": "cds-art-72",
+      "ref": "art. 72 c. 1 e 5",
+      "quote": "I ciclomotori, i motoveicoli e gli autoveicoli devono essere equipaggiati con: … a) dispositivi di segnalazione visiva e di illuminazione; … b) dispositivi silenziatori e di scarico se hanno il motore termico; … e) pneumatici o sistemi equivalenti. … I rimorchi devono essere equipaggiati con i dispositivi indicati al comma 1, lettere a) ed e)."
+    },
+    {
+      "id": "rc-velocita-dietro",
+      "text": "Sul retro dei veicoli con limiti di velocità propri elencati dalla norma, tra cui gli autobus e filobus oltre 8 t, devono essere indicate le velocità massime consentite; ne sono esclusi i ciclomotori e i veicoli che trasportano merci pericolose di classe 1.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 3-4",
+      "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate: … a) ciclomotori: 45 km/h; … b) autoveicoli o motoveicoli utilizzati per il trasporto delle merci pericolose rientranti nella classe 1 … f) autobus e filobus di massa complessiva a pieno carico superiore a 8 t … Nella parte posteriore dei veicoli di cui al comma 3, ad eccezione di quelli di cui alle lettere a) e b), devono essere indicate le velocità massime consentite."
+    },
+    {
+      "id": "rc-strisce",
+      "text": "Autoveicoli, rimorchi e semirimorchi per trasporto di cose oltre 3,5 t devono avere strisce retroriflettenti posteriori e laterali.",
+      "source": "cds-art-72",
+      "ref": "art. 72 c. 2-bis",
+      "quote": "Durante la circolazione, gli autoveicoli, i rimorchi ed i semirimorchi adibiti al trasporto di cose … con massa complessiva a pieno carico superiore a 3,5 t., devono altresì essere equipaggiati con strisce posteriori e laterali retroriflettenti."
+    },
+    {
+      "id": "rc-merci-pericolose",
+      "text": "Sui veicoli che trasportano merci pericolose sono prescritti pannelli di segnalazione: chi non li ha o non li sistema correttamente è sanzionato.",
+      "source": "cds-art-168",
+      "ref": "art. 168 c. 9",
+      "quote": "Chiunque viola le prescrizioni fissate dal comma 2 … alla presenza o alla corretta sistemazione dei pannelli di segnalazione e alle etichette di pericolo collocate sui veicoli, sulle cisterne, sui contenitori e sui colli che contengono merci pericolose … è soggetto alla sanzione amministrativa"
+    },
+    {
+      "id": "rc-sporgente",
+      "text": "La sporgenza longitudinale del carico va segnalata con uno o due pannelli quadrangolari retroriflettenti posti alle estremità della sporgenza.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 6",
+      "quote": "In ogni caso la sporgenza longitudinale deve essere segnalata mediante uno o due speciali pannelli quadrangolari, rivestiti di materiale retroriflettente, posti alle estremità della sporgenza"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il rimorchio non ha motore: è fatto per essere trainato. Il semirimorchio appoggia una parte di sé sulla motrice, che ne regge buona parte del peso; ha i suoi freni come gli altri rimorchi. Il rimorchio ha luci e pneumatici, ma nessun silenziatore, perché non ha un motore da far tacere."
+    },
+    {
+      "type": "text",
+      "text": "Sono leggeri i rimorchi fino a 750 kg a pieno carico, non fino a 500. L'autosnodato, l'autobus a due tronconi uniti dal soffietto, non è un rimorchio: è un autobus. E neanche il camper lo è: ha il motore ed è un autoveicolo."
+    },
+    {
+      "type": "heading",
+      "text": "Il caravan"
+    },
+    {
+      "type": "text",
+      "text": "Il caravan, o roulotte, invece è un rimorchio, con la sua targa: carrozzeria speciale, attrezzato per dormirci, ma solo a veicolo fermo. Mentre viaggi dentro non ci sta nessuno. Non serve ai lavori agricoli, ed è diverso dal carrello per barche e attrezzature sportive, che è un altro tipo di rimorchio."
+    },
+    {
+      "type": "heading",
+      "text": "Strisce e velocità"
+    },
+    {
+      "type": "text",
+      "text": "Camion, rimorchi e semirimorchi che portano cose e superano 3,5 t a pieno carico hanno strisce retroriflettenti dietro e sui fianchi. Dietro sono rosse o gialle, sui fianchi bianche o gialle. Sotto le 3,5 t non sono previste, e non le hanno né i caravan né gli autobus."
+    },
+    {
+      "type": "text",
+      "text": "Dietro i mezzi con un limite di velocità tutto loro, come camion pesanti e autobus grandi, trovi scritte le velocità massime che possono tenere. Mai una velocità minima, e non sulle autovetture."
+    },
+    {
+      "type": "heading",
+      "text": "I pannelli"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/304.gif",
+      "name": "Strisce retroriflettenti dietro gli autocarri oltre 3,5 t",
+      "explanation": "Sono le strisce retroriflettenti che gli autocarri oltre 3,5 t portano sul retro."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/305.gif",
+      "name": "Strisce retroriflettenti dietro rimorchi e semirimorchi oltre 3,5 t",
+      "explanation": "Sono le strisce retroriflettenti che rimorchi e semirimorchi per trasporto di cose oltre 3,5 t portano sul retro."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/303.gif",
+      "name": "Pannello arancione delle merci pericolose",
+      "explanation": "Indica che il veicolo su cui si trova trasporta merci pericolose."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/302.gif",
+      "name": "Pannello per carico sporgente",
+      "explanation": "Si mette all'estremità di un carico che sporge dal veicolo, per segnalare la sporgenza."
+    },
+    {
+      "type": "text",
+      "text": "Se dal retro di un veicolo sporge un carico, il pannello a strisce bianche e rosse ne segna la fine: tieni più distanza."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Il caravan è un rimorchio e si usa come alloggio solo da fermo; il camper e l'autosnodato non sono rimorchi.",
+        "Rimorchio leggero: fino a 750 kg. Il rimorchio non ha silenziatore.",
+        "Giallo e rosso obliquo = autocarro oltre 3,5 t; giallo bordato di rosso = rimorchio oltre 3,5 t; arancione = merci pericolose; bianco e rosso = carico sporgente."
+      ]
+    }
+  ]
+}

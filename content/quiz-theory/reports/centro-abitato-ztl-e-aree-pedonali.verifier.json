@@ -1,0 +1,217 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:04:36.533Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 11451,
+    "outputTokens": 3152,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1133
+  },
+  "answers": [
+    {
+      "id": 91078,
+      "answer": "V",
+      "evidence": "è limitato in certe ore, oppure solo per certi veicoli o certi utenti"
+    },
+    {
+      "id": 91079,
+      "answer": "V",
+      "evidence": "è limitato in certe ore, oppure solo per certi veicoli o certi utenti"
+    },
+    {
+      "id": 91080,
+      "answer": "V",
+      "evidence": "Entri e parcheggi solo se sei autorizzato"
+    },
+    {
+      "id": 91081,
+      "answer": "V",
+      "evidence": "oppure solo per certi veicoli o certi utenti"
+    },
+    {
+      "id": 91082,
+      "answer": "V",
+      "evidence": "Lo leggi sui segnali di inizio e di fine"
+    },
+    {
+      "id": 91083,
+      "answer": "F",
+      "evidence": "Il limite riguarda orari e categorie, non il numero di auto che entrano"
+    },
+    {
+      "id": 91084,
+      "answer": "F",
+      "evidence": "non è un'area riservata a bici e ciclomotori"
+    },
+    {
+      "id": 91085,
+      "answer": "F",
+      "evidence": "Nella ZTL il traffico non è vietato sempre"
+    },
+    {
+      "id": 91086,
+      "answer": "F",
+      "evidence": "Ai pedoni non cambia niente, né di giorno né di notte"
+    },
+    {
+      "id": 91099,
+      "answer": "V",
+      "evidence": "se il comune lo consente, i piccoli veicoli elettrici lenti come una bici"
+    },
+    {
+      "id": 91100,
+      "answer": "V",
+      "evidence": "Chi entra fa molta attenzione a pedoni e ciclisti"
+    },
+    {
+      "id": 91102,
+      "answer": "V",
+      "evidence": "i veicoli al servizio delle persone con disabilità"
+    },
+    {
+      "id": 91103,
+      "answer": "V",
+      "evidence": "come polizia e vigili del fuoco con sirena e lampeggiante blu accesi"
+    },
+    {
+      "id": 91104,
+      "answer": "V",
+      "evidence": "come polizia e vigili del fuoco con sirena e lampeggiante blu accesi"
+    },
+    {
+      "id": 91105,
+      "answer": "F",
+      "evidence": "Moto, ciclomotori, auto, quadricicli e trattori restano fuori: non conta andare piano, dare la precedenza o passare solo di giorno"
+    },
+    {
+      "id": 91106,
+      "answer": "F",
+      "evidence": "Moto, ciclomotori, auto, quadricicli e trattori restano fuori: non conta andare piano"
+    },
+    {
+      "id": 91107,
+      "answer": "F",
+      "evidence": "Moto, ciclomotori, auto, quadricicli e trattori restano fuori: non conta andare piano, dare la precedenza o passare solo di giorno"
+    },
+    {
+      "id": 91108,
+      "answer": "F",
+      "evidence": "Moto, ciclomotori, auto, quadricicli e trattori restano fuori: non conta andare piano"
+    },
+    {
+      "id": 91109,
+      "answer": "F",
+      "evidence": "Moto, ciclomotori, auto, quadricicli e trattori restano fuori: non conta andare piano"
+    },
+    {
+      "id": 91362,
+      "answer": "V",
+      "evidence": "la precedenza agli incroci può cambiare da una strada all'altra perché la stabilisce il comune"
+    },
+    {
+      "id": 91363,
+      "answer": "V",
+      "evidence": "i veicoli si fermano, ripartono e svoltano di continuo"
+    },
+    {
+      "id": 91364,
+      "answer": "V",
+      "evidence": "Pedoni e ciclisti si mescolano alle auto"
+    },
+    {
+      "id": 91365,
+      "answer": "V",
+      "evidence": "sii attento, prudente e tollerante"
+    },
+    {
+      "id": 91366,
+      "answer": "V",
+      "evidence": "Resta concentrato anche se le distrazioni aumentano"
+    },
+    {
+      "id": 91367,
+      "answer": "F",
+      "evidence": "Agli incroci non ti fermi e non sosti"
+    },
+    {
+      "id": 91368,
+      "answer": "F",
+      "evidence": "Marciare per file parallele si può solo con almeno due corsie per senso e traffico fitto, o se lo autorizzano gli agenti"
+    },
+    {
+      "id": 91369,
+      "answer": "F",
+      "evidence": "Sono i veicoli a dare la precedenza ai pedoni sulle strisce, non il contrario"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

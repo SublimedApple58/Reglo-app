@@ -1,0 +1,234 @@
+{
+  "topicSlug": "comportamento-del-conducente",
+  "chapterNumber": 1,
+  "title": "Il comportamento del conducente",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 9-bis, 9-ter, 15, 140, 141, 145, 148, 149, 157, 158, 161, 170 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.2; domande ministeriali dei codici 01034, 01035, 01037–01041, 01057 per la condotta senza norma. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.2",
+      "quote": "importanza di un atteggiamento vigile e di un corretto comportamento nei confronti degli altri utenti della strada"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "cc-principio",
+      "text": "Gli utenti della strada devono comportarsi in modo da non essere un pericolo o un intralcio per la circolazione e da salvaguardare la sicurezza stradale.",
+      "source": "cds-art-140",
+      "ref": "art. 140 c. 1",
+      "quote": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione ed in modo che sia in ogni caso salvaguardata la sicurezza stradale."
+    },
+    {
+      "id": "cc-incrocio-prudenza",
+      "text": "Avvicinandosi a un incrocio i conducenti devono usare la massima prudenza per evitare incidenti.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 1",
+      "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
+    },
+    {
+      "id": "cc-incrocio-libero",
+      "text": "È vietato entrare in un incrocio o in un attraversamento di linee tramviarie se non si può proseguire e liberare in breve tempo l'area, per lasciar passare i veicoli che arrivano da altre direzioni.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 7",
+      "quote": "È vietato impegnare una intersezione o un attraversamento di linee … tramviarie quando il conducente non ha la possibilità di proseguire e sgombrare in breve tempo l'area di manovra in modo da consentire il transito dei veicoli provenienti da altre direzioni."
+    },
+    {
+      "id": "cc-binari",
+      "text": "Fermata e sosta sono vietate in corrispondenza o vicino ai passaggi a livello e sui binari di linee ferroviarie o tramviarie.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. a",
+      "quote": "La fermata e la sosta sono vietate: … in corrispondenza o in prossimità dei passaggi a livello e sui binari di linee ferroviarie o tramviarie"
+    },
+    {
+      "id": "cc-distanza",
+      "text": "Durante la marcia si deve tenere dal veicolo che precede una distanza di sicurezza che garantisca di fermarsi in tempo ed eviti collisioni.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    },
+    {
+      "id": "cc-sorpasso-visibilita",
+      "text": "Chi vuole sorpassare deve prima accertarsi che la visibilità consenta la manovra e che la si possa fare senza pericolo o intralcio.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2 lett. a",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: a) che la visibilità sia tale da consentire la manovra e che la stessa possa compiersi senza costituire pericolo o intralcio"
+    },
+    {
+      "id": "cc-velocita",
+      "text": "Il conducente deve regolare la velocità tenendo conto delle caratteristiche e delle condizioni della strada e del traffico, in modo da evitare ogni pericolo per le persone e le cose.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che … alle caratteristiche e alle condizioni della strada e del traffico … sia evitato ogni pericolo per la sicurezza delle persone e delle cose"
+    },
+    {
+      "id": "cc-segnaletica",
+      "text": "Su tutte le strade è vietato danneggiare, spostare, rimuovere o imbrattare la segnaletica stradale.",
+      "source": "cds-art-15",
+      "ref": "art. 15 c. 1 lett. b",
+      "quote": "Su tutte le strade e loro pertinenze è vietato: … danneggiare, spostare, rimuovere o imbrattare la segnaletica stradale"
+    },
+    {
+      "id": "cc-gettare",
+      "text": "Su tutte le strade è vietato gettare qualsiasi cosa dai veicoli in movimento.",
+      "source": "cds-art-15",
+      "ref": "art. 15 c. 1 lett. i",
+      "quote": "Su tutte le strade e loro pertinenze è vietato: … gettare dai veicoli in movimento qualsiasi cosa."
+    },
+    {
+      "id": "cc-fango",
+      "text": "È vietato portare o spargere fango o detriti sulla strada, anche con le ruote dei veicoli che escono da accessi e diramazioni; chi lo fa è soggetto a una sanzione amministrativa.",
+      "source": "cds-art-15",
+      "ref": "art. 15 c. 1 lett. g, c. 2",
+      "quote": "Su tutte le strade e loro pertinenze è vietato: … g) apportare o spargere fango o detriti anche a mezzo delle ruote dei veicoli provenienti da accessi e diramazioni … Chiunque viola uno dei divieti di cui al comma 1, lettere a), b) e g), è soggetto alla sanzione amministrativa"
+    },
+    {
+      "id": "cc-perdite",
+      "text": "Chi non ha potuto evitare di spargere sulla strada materie viscide, infiammabili o comunque pericolose deve subito prendere le cautele necessarie per rendere sicura la circolazione.",
+      "source": "cds-art-161",
+      "ref": "art. 161 c. 2",
+      "quote": "Chiunque non abbia potuto evitare la caduta o lo spargimento di materie viscide, infiammabili o comunque atte a creare pericolo o intralcio alla circolazione deve provvedere immediatamente ad adottare le cautele necessarie per rendere sicura la circolazione e libero il transito."
+    },
+    {
+      "id": "cc-perdite-avviso",
+      "text": "In questi casi si deve segnalare il pericolo agli altri utenti e informare l'ente proprietario della strada o un organo di polizia.",
+      "source": "cds-art-161",
+      "ref": "art. 161 c. 3",
+      "quote": "Nei casi previsti dal presente articolo, l'utente deve provvedere a segnalare il pericolo o l'intralcio agli utenti mediante il segnale di cui all'art. 162 o in mancanza con altri mezzi idonei, nonché informare l'ente proprietario della strada od un organo di polizia."
+    },
+    {
+      "id": "cc-gare",
+      "text": "Il conducente non deve gareggiare in velocità.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 5",
+      "quote": "Il conducente non deve gareggiare in velocità."
+    },
+    {
+      "id": "cc-gare-reclusione",
+      "text": "Chi gareggia in velocità con veicoli a motore è punito con la reclusione.",
+      "source": "cds-art-9-ter",
+      "ref": "art. 9-ter c. 1",
+      "quote": "chiunque gareggia in velocità con veicoli a motore è punito con la reclusione"
+    },
+    {
+      "id": "cc-gare-non-autorizzate",
+      "text": "Chi organizza una competizione in velocità con veicoli a motore senza autorizzazione, e chi vi prende parte, è punito con la reclusione.",
+      "source": "cds-art-9-bis",
+      "ref": "art. 9-bis c. 1",
+      "quote": "chiunque organizza, promuove, dirige o comunque agevola una competizione sportiva in velocità con veicoli a motore senza esserne autorizzato ai sensi dell'articolo 9 è punito con la reclusione … La stessa pena si applica a chiunque prende parte alla competizione non autorizzata."
+    },
+    {
+      "id": "cc-gare-scommesse",
+      "text": "Chi scommette sulle competizioni in velocità non autorizzate è punito con la reclusione.",
+      "source": "cds-art-9-bis",
+      "ref": "art. 9-bis c. 1, c. 4",
+      "quote": "una competizione sportiva in velocità con veicoli a motore senza esserne autorizzato … Chiunque effettua scommesse sulle gare di cui al comma 1 è punito con la reclusione"
+    },
+    {
+      "id": "cc-portiera",
+      "text": "È vietato aprire le porte di un veicolo o scenderne senza essersi assicurati che ciò non sia un pericolo o un intralcio per gli altri utenti della strada.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 7",
+      "quote": "È fatto divieto a chiunque di aprire le porte di un veicolo, di discendere dallo stesso, nonché di lasciare aperte le porte, senza essersi assicurato che ciò non costituisca pericolo o intralcio per gli altri utenti della strada."
+    },
+    {
+      "id": "cc-marciapiede",
+      "text": "Fermata e sosta sono vietate sui marciapiedi, salvo diversa segnalazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. h",
+      "quote": "La fermata e la sosta sono vietate: … sui marciapiedi, salvo diversa segnalazione"
+    },
+    {
+      "id": "cc-moto-animali",
+      "text": "Su motocicli e ciclomotori a due ruote si possono trasportare animali custoditi in un'apposita gabbia o contenitore, che non sporga oltre i cinquanta centimetri.",
+      "source": "cds-art-170",
+      "ref": "art. 170 c. 1, c. 5",
+      "quote": "Sui motocicli e sui ciclomotori a due ruote … che sporgano lateralmente rispetto all'asse del veicolo o longitudinalmente rispetto alla sagoma di esso oltre i cinquanta centimetri … Entro i predetti limiti, è consentito il trasporto di animali purché custoditi in apposita gabbia o contenitore."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "La regola di fondo è una: non essere un pericolo né un intralcio per gli altri. Tuteli la tua sicurezza e quella altrui, sei corretto, tollerante e paziente quando il traffico rallenta. Gli agenti del traffico li rispetti sempre e collabori con loro."
+    },
+    {
+      "type": "text",
+      "text": "Non fidarti ciecamente degli altri: possono sbagliare. Prevedi cosa faranno. Un veicolo grande o potente non ti dà più diritti né il permesso di innervosire gli altri. Se chi ti precede va piano, niente segni di impazienza."
+    },
+    {
+      "type": "heading",
+      "text": "Agli incroci e in coda"
+    },
+    {
+      "type": "text",
+      "text": "Quando ti avvicini a un incrocio usa la massima prudenza, anche se hai la precedenza: averla non ti autorizza a passare senza guardare. Se hai il dubbio che l'altro non ti lasci passare, non pretendere di passare per primo."
+    },
+    {
+      "type": "text",
+      "text": "Con il traffico intenso non entrare in un incrocio, qualsiasi incrocio e non solo quelli col semaforo, se non sei sicuro di liberarlo subito. Lo stesso per passaggi a livello e binari del tram: lì non ti fermi. Lascia libere anche le strisce pedonali e ciclabili e ogni immissione: strade laterali, confluenze, ingressi dei parcheggi."
+    },
+    {
+      "type": "text",
+      "text": "Cavalcavia e gallerie invece non vanno lasciati liberi: in coda ci puoi stare."
+    },
+    {
+      "type": "text",
+      "text": "In fila tieni la distanza di sicurezza e non attaccarti a chi precede. Guarda anche lontano, non solo l'auto davanti, e non distrarti neanche a passo d'uomo. Resta nella tua corsia: niente spostamenti al centro o a sinistra, niente luci di emergenza, niente accelerate e cambi di corsia per saltare la coda."
+    },
+    {
+      "type": "text",
+      "text": "Se davanti hai un veicolo che solleva polvere e non vedi bene, non sorpassarlo: prima di un sorpasso devi essere sicuro che la visibilità lo consenta."
+    },
+    {
+      "type": "heading",
+      "text": "La strada è di tutti"
+    },
+    {
+      "type": "text",
+      "text": "I segnali non si toccano: è vietato spostarli, toglierli, sporcarli o rovinarli. Vale anche per coni, barriere e segnali provvisori, anche per parcheggiare e anche se avvisi la polizia. Un segnale spostato può creare un pericolo grave."
+    },
+    {
+      "type": "text",
+      "text": "Dal finestrino non si getta niente: né carta né oggetti, neanche sulla banchina. Un mozzicone acceso può colpire chi va in moto o in bici, o incendiare un bosco."
+    },
+    {
+      "type": "text",
+      "text": "Uscendo da un sentiero fangoso o da un cantiere pulisci le ruote e controlla di non perdere terra: sporcare la strada è vietato e costa una multa. Se il veicolo perde olio o carburante, fai tutto il necessario per evitare pericoli, segnala il pericolo e avvisa subito l'ente proprietario della strada o la polizia."
+    },
+    {
+      "type": "text",
+      "text": "Regola la velocità sulla strada che hai: piano sulle pozzanghere e sul brecciolino. Le gare di velocità su strada sono vietate a qualsiasi ora, con qualsiasi veicolo, anche solo in due. Sono un reato punito con la reclusione: per chi gareggia, per chi partecipa a gare non autorizzate e per chi ci scommette."
+    },
+    {
+      "type": "heading",
+      "text": "Moto, bici e pedoni"
+    },
+    {
+      "type": "text",
+      "text": "Pedoni, ciclisti e motociclisti non hanno una carrozzeria che li protegge: anche un urto a bassa velocità può ferirli gravemente. I montanti dell'auto, le colonnine ai lati dei vetri, ti tolgono visuale e possono nasconderli."
+    },
+    {
+      "type": "text",
+      "text": "Guarda spesso negli specchietti cercando bici e moto, non solo camion e autobus. Quando hai parcheggiato, prima di aprire la portiera o scendere controlla che non arrivi nessuno."
+    },
+    {
+      "type": "text",
+      "text": "Se guidi la moto: niente slalom tra le auto ferme al semaforo e niente marciapiede, né per parcheggiare dove non ci sono posti segnalati né per scavalcare il traffico bloccato. Un animale lo porti in un'apposita gabbia o contenitore che non sporga oltre 50 cm."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Avere la precedenza non ti dispensa dalla massima prudenza all'incrocio.",
+        "In coda lascia liberi incroci, passaggi a livello, binari, strisce e immissioni; cavalcavia e gallerie no.",
+        "La segnaletica non si sposta mai, neanche coni, barriere o segnali provvisori.",
+        "Gareggiare in velocità o scommettere sulle gare su strada è un reato punito con la reclusione."
+      ]
+    }
+  ]
+}

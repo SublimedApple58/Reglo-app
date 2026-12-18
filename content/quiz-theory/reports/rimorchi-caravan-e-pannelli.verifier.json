@@ -1,0 +1,237 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:14:46.720Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 24853,
+    "outputTokens": 4581,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1792
+  },
+  "answers": [
+    {
+      "id": 91268,
+      "answer": "V",
+      "evidence": "Il caravan, o roulotte, invece è un rimorchio, con la sua targa: carrozzeria speciale, attrezzato per dormirci"
+    },
+    {
+      "id": 91269,
+      "answer": "V",
+      "evidence": "attrezzato per dormirci, ma solo a veicolo fermo"
+    },
+    {
+      "id": 91270,
+      "answer": "V",
+      "evidence": "Il caravan, o roulotte, invece è un rimorchio, con la sua targa"
+    },
+    {
+      "id": 91271,
+      "answer": "F",
+      "evidence": "Mentre viaggi dentro non ci sta nessuno."
+    },
+    {
+      "id": 91272,
+      "answer": "F",
+      "evidence": "Non serve ai lavori agricoli"
+    },
+    {
+      "id": 91273,
+      "answer": "F",
+      "evidence": "ed è diverso dal carrello per barche e attrezzature sportive, che è un altro tipo di rimorchio"
+    },
+    {
+      "id": 91295,
+      "answer": "F",
+      "evidence": "Mai una velocità minima, e non sulle autovetture."
+    },
+    {
+      "id": 91296,
+      "answer": "F",
+      "evidence": "Mai una velocità minima, e non sulle autovetture."
+    },
+    {
+      "id": 91336,
+      "answer": "V",
+      "evidence": "Il rimorchio non ha motore: è fatto per essere trainato. | ha i suoi freni come gli altri rimorchi"
+    },
+    {
+      "id": 91337,
+      "answer": "V",
+      "evidence": "Sono leggeri i rimorchi fino a 750 kg a pieno carico, non fino a 500."
+    },
+    {
+      "id": 91338,
+      "answer": "V",
+      "evidence": "L'autosnodato, l'autobus a due tronconi uniti dal soffietto, non è un rimorchio"
+    },
+    {
+      "id": 91339,
+      "answer": "V",
+      "evidence": "E neanche il camper lo è: ha il motore ed è un autoveicolo."
+    },
+    {
+      "id": 91340,
+      "answer": "F",
+      "evidence": "Il caravan, o roulotte, invece è un rimorchio"
+    },
+    {
+      "id": 91341,
+      "answer": "F",
+      "evidence": "Sono leggeri i rimorchi fino a 750 kg a pieno carico, non fino a 500."
+    },
+    {
+      "id": 91342,
+      "answer": "F",
+      "evidence": "ha i suoi freni come gli altri rimorchi"
+    },
+    {
+      "id": 91343,
+      "answer": "F",
+      "evidence": "ma nessun silenziatore, perché non ha un motore da far tacere"
+    },
+    {
+      "id": 91287,
+      "answer": "V",
+      "evidence": "Segnale: Pannello arancione delle merci pericolose"
+    },
+    {
+      "id": 91283,
+      "answer": "V",
+      "evidence": "Segnale: Strisce retroriflettenti dietro gli autocarri oltre 3,5 t"
+    },
+    {
+      "id": 91291,
+      "answer": "V",
+      "evidence": "Segnale: Strisce retroriflettenti dietro gli autocarri oltre 3,5 t"
+    },
+    {
+      "id": 91284,
+      "answer": "V",
+      "evidence": "Segnale: Strisce retroriflettenti dietro rimorchi e semirimorchi oltre 3,5 t"
+    },
+    {
+      "id": 91292,
+      "answer": "V",
+      "evidence": "Segnale: Strisce retroriflettenti dietro rimorchi e semirimorchi oltre 3,5 t"
+    },
+    {
+      "id": 91285,
+      "answer": "V",
+      "evidence": "Camion, rimorchi e semirimorchi che portano cose e superano 3,5 t a pieno carico hanno strisce retroriflettenti dietro e sui fianchi."
+    },
+    {
+      "id": 91289,
+      "answer": "V",
+      "evidence": "sui fianchi bianche o gialle"
+    },
+    {
+      "id": 91290,
+      "answer": "V",
+      "evidence": "Dietro sono rosse o gialle"
+    },
+    {
+      "id": 91293,
+      "answer": "F",
+      "evidence": "Sotto le 3,5 t non sono previste"
+    },
+    {
+      "id": 91294,
+      "answer": "F",
+      "evidence": "Sotto le 3,5 t non sono previste"
+    },
+    {
+      "id": 91297,
+      "answer": "F",
+      "evidence": "e non le hanno né i caravan né gli autobus"
+    },
+    {
+      "id": 91298,
+      "answer": "F",
+      "evidence": "e non le hanno né i caravan né gli autobus"
+    },
+    {
+      "id": 91288,
+      "answer": "V",
+      "evidence": "Segnale: Pannello per carico sporgente"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2011,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

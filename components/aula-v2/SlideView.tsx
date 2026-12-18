@@ -338,7 +338,29 @@ function LessonSlide({
           <p className={cx(a.slideText, a.in)} style={k(1)}>{slide.text}</p>
         </div>
       ) : null}
-      {slide.points ? (
+      {slide.points && !slide.figures.length && !cover ? (
+        // Senza figure i punti diventano schede affiancate (piano 008, fase 5): il termine in grande, il resto sotto.
+        <ol className={a.lessonCards} style={{ ["--n" as string]: slide.points.length }}>
+          {slide.points.map((p, i) => {
+            const cut = p.indexOf(": ");
+            return (
+              <li key={i} className={cx(a.lessonCard, a.inPop)} style={k(1 + i)}>
+                <span className={a.lessonCardN}>{i + 1}</span>
+                {cut > 0 ? (
+                  <span className={a.lessonCardBody}>
+                    <strong>{p.slice(0, cut)}</strong>
+                    <span>{p.slice(cut + 2)}</span>
+                  </span>
+                ) : (
+                  <span className={a.lessonCardBody}>
+                    <strong className={a.lessonCardSolo}>{p}</strong>
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      ) : slide.points ? (
         <ul className={cx(a.slideBullets, a.lessonPoints)}>
           {slide.points.map((p, i) => (
             <li key={i} className={a.in} style={k(1 + i)}>

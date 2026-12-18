@@ -4,11 +4,12 @@ import { aulaLessonFor, aulaLessonFileChapters, sourceRefForSlug, topicCodes } f
 import { AULA_LESSON_CHAPTERS } from "@/lib/aula/lesson-chapters";
 import { slidesForTopic } from "@/lib/aula/lesson-content";
 import { sceneFor } from "@/lib/aula/scenes";
+import t01 from "@/content/quiz-theory/topics/ch01.json";
 import t02 from "@/content/quiz-theory/topics/ch02.json";
 import t11 from "@/content/quiz-theory/topics/ch11.json";
 import t14 from "@/content/quiz-theory/topics/ch14.json";
 
-const TOPICS: Record<number, { topics: { slug: string }[] }> = { 2: t02, 11: t11, 14: t14 };
+const TOPICS: Record<number, { topics: { slug: string }[] }> = { 1: t01, 2: t02, 11: t11, 14: t14 };
 
 describe("Aula: lezioni in aula (piano 008, fase 4)", () => {
   it("ogni argomento acceso ha il suo file valido, con 3-40 slide", () => {
@@ -18,6 +19,7 @@ describe("Aula: lezioni in aula (piano 008, fase 4)", () => {
       expect(l?.chapterNumber).toBe(n);
       expect(l!.slides[0].kind).toBe("cover");
     }
+    expect(aulaLessonFor(1)!.slides).toHaveLength(20);
     expect(aulaLessonFor(2)!.slides).toHaveLength(17);
     expect(aulaLessonFor(11)!.slides).toHaveLength(11);
     expect(aulaLessonFor(14)!.slides).toHaveLength(12);

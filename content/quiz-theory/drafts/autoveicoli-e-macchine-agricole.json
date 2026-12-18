@@ -1,0 +1,214 @@
+{
+  "topicSlug": "autoveicoli-e-macchine-agricole",
+  "chapterNumber": 1,
+  "title": "Autoveicoli, camper e macchine agricole",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 53, 54, 56, 57, 58, 80, 116, 124, 142 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 01026, 01028, 01031, 01032. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "av-autoveicoli",
+      "text": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1",
+      "quote": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli, e si distinguono in:"
+    },
+    {
+      "id": "av-quad-moto",
+      "text": "I quadricicli a motore, veicoli a quattro ruote, sono motoveicoli.",
+      "source": "cds-art-53",
+      "ref": "art. 53 c. 1 lett. h",
+      "quote": "I motoveicoli sono veicoli a motore, a due, tre o quattro ruote, e si distinguono in: … quadricicli a motore: veicoli a quattro ruote"
+    },
+    {
+      "id": "av-autovettura",
+      "text": "Le autovetture sono autoveicoli per il trasporto di persone con al massimo nove posti, compreso quello del conducente.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1 lett. a",
+      "quote": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli, e si distinguono in: … autovetture: veicoli destinati al trasporto di persone, aventi al massimo nove posti, compreso quello del conducente"
+    },
+    {
+      "id": "av-autobus",
+      "text": "Gli autobus sono autoveicoli per il trasporto di persone con più di nove posti, compreso quello del conducente.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1 lett. b",
+      "quote": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli, e si distinguono in: … autobus: veicoli destinati al trasporto di persone equipaggiati con più di nove posti compreso quello del conducente"
+    },
+    {
+      "id": "av-autocarro",
+      "text": "Gli autocarri sono autoveicoli per il trasporto di cose e delle persone addette.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1 lett. d",
+      "quote": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli, e si distinguono in: … autocarri: veicoli destinati al trasporto di cose e delle persone addette all'uso o al trasporto delle cose stesse"
+    },
+    {
+      "id": "av-specifici",
+      "text": "Gli autoveicoli per trasporti specifici sono destinati al trasporto di determinate cose e muniti permanentemente di speciali attrezzature per questo scopo.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1 lett. f",
+      "quote": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli, e si distinguono in: … autoveicoli per trasporti specifici: veicoli destinati al trasporto di determinate cose o di persone in particolari condizioni, caratterizzati dall'essere muniti permanentemente di speciali attrezzature relative a tale scopo"
+    },
+    {
+      "id": "av-camper",
+      "text": "Le autocaravan sono autoveicoli con speciale carrozzeria, attrezzati permanentemente per il trasporto e l'alloggio di al massimo sette persone, compreso il conducente.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1 lett. m",
+      "quote": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli, e si distinguono in: … autocaravan: veicoli aventi una speciale carrozzeria ed attrezzati permanentemente per essere adibiti al trasporto e all'alloggio di sette persone al massimo, compreso il conducente"
+    },
+    {
+      "id": "av-rimorchio",
+      "text": "La patente B abilita alla guida degli autoveicoli fino a 3500 kg di massa massima autorizzata, ai quali può essere agganciato un rimorchio con massa massima autorizzata fino a 750 kg.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. f",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati: … f) B: … autoveicoli la cui massa massima autorizzata non supera 3500 kg … ai veicoli di questa categoria può essere agganciato un rimorchio avente una massa massima autorizzata non superiore a 750 kg"
+    },
+    {
+      "id": "av-carrello",
+      "text": "I carrelli appendice a non più di due ruote, per bagagli, attrezzi e simili, sono trainabili dagli autoveicoli.",
+      "source": "cds-art-56",
+      "ref": "art. 56 c. 4",
+      "quote": "I carrelli appendice a non più di due ruote destinati al trasporto di bagagli, attrezzi e simili, e trainabili da motoveicoli di cui all'articolo 53 e da autoveicoli"
+    },
+    {
+      "id": "av-revisione-auto",
+      "text": "Per le autovetture la revisione va disposta entro quattro anni dalla prima immatricolazione e poi ogni due anni.",
+      "source": "cds-art-80",
+      "ref": "art. 80 c. 3",
+      "quote": "Per le autovetture … la revisione deve essere disposta entro quattro anni dalla data di prima immatricolazione e successivamente ogni due anni"
+    },
+    {
+      "id": "av-revisione",
+      "text": "Il Ministro stabilisce criteri, tempi e modalità della revisione delle categorie di veicoli a motore.",
+      "source": "cds-art-80",
+      "ref": "art. 80 c. 1",
+      "quote": "Il Ministro dei trasporti stabilisce, con propri decreti, i criteri, i tempi e le modalità per l'effettuazione della revisione generale o parziale delle categorie di veicoli a motore"
+    },
+    {
+      "id": "av-agricole",
+      "text": "Le macchine agricole sono a ruote o a cingoli e possono circolare su strada per il proprio trasferimento e per il trasporto di prodotti per conto delle aziende agricole e forestali.",
+      "source": "cds-art-57",
+      "ref": "art. 57 c. 1",
+      "quote": "Le macchine agricole sono macchine a ruote o a cingoli destinate a essere impiegate nelle attività … possono, in quanto veicoli, circolare su strada: … per il proprio trasferimento; … per il trasporto, per conto delle aziende agricole e forestali, di prodotti"
+    },
+    {
+      "id": "av-agricole-tipi",
+      "text": "Le macchine agricole si distinguono in semoventi e trainate; le operatrici sono munite o predisposte per speciali apparecchiature per operazioni agricole.",
+      "source": "cds-art-57",
+      "ref": "art. 57 c. 2",
+      "quote": "Ai fini della circolazione su strada le macchine agricole si distinguono in: … SEMOVENTI: … macchine agricole operatrici a due o più assi: macchine munite o predisposte per l'applicazione di speciali apparecchiature per l'esecuzione di operazioni agricole … TRAINATE:"
+    },
+    {
+      "id": "av-agricole-posti",
+      "text": "Alcune macchine agricole, indicate dalla norma, possono essere attrezzate con al massimo tre posti per gli addetti, compreso quello del conducente.",
+      "source": "cds-art-57",
+      "ref": "art. 57 c. 4",
+      "quote": "Le macchine agricole di cui alla lettera a), numeri 1 e 2, e di cui alla lettera b), numero 1, possono essere attrezzate con un numero di posti per gli addetti non superiore a tre, compreso quello del conducente"
+    },
+    {
+      "id": "av-velocita",
+      "text": "Macchine agricole e macchine operatrici non possono superare i 40 km/h su pneumatici e i 15 km/h negli altri casi.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 3 lett. c",
+      "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate: … macchine agricole e macchine operatrici: 40 km/h se montati su pneumatici o su altri sistemi equipollenti; 15 km/h in tutti gli altri casi"
+    },
+    {
+      "id": "av-operatrici",
+      "text": "Le macchine operatrici sono semoventi o trainate, a ruote o a cingoli, e operano su strada o nei cantieri, eventualmente con speciali attrezzature.",
+      "source": "cds-art-58",
+      "ref": "art. 58 c. 1",
+      "quote": "Le macchine operatrici sono macchine semoventi o trainate, a ruote o a cingoli, destinate ad operare su strada o nei cantieri, equipaggiate, eventualmente, con speciali attrezzature."
+    },
+    {
+      "id": "av-operatrici-tipi",
+      "text": "Tra le macchine operatrici ci sono quelle per costruire e mantenere le strade e le macchine sgombraneve.",
+      "source": "cds-art-58",
+      "ref": "art. 58 c. 2",
+      "quote": "Ai fini della circolazione su strada le macchine operatrici si distinguono in: … macchine impiegate per la costruzione e la manutenzione di opere civili o delle infrastrutture stradali … macchine sgombraneve"
+    },
+    {
+      "id": "av-operatrici-posti",
+      "text": "Le macchine operatrici semoventi possono avere al massimo tre posti per gli addetti, compreso quello del conducente.",
+      "source": "cds-art-58",
+      "ref": "art. 58 c. 3",
+      "quote": "Le macchine operatrici semoventi, in relazione alle loro caratteristiche, possono essere attrezzate con un numero di posti, per gli addetti, non superiore a tre, compreso quello del conducente."
+    },
+    {
+      "id": "av-patenti",
+      "text": "Per le macchine agricole serve la patente A1 se restano nei limiti di sagoma e peso dei motoveicoli e non superano i 40 km/h, altrimenti la B; per le macchine operatrici serve la B e per quelle eccezionali la C1.",
+      "source": "cds-art-124",
+      "ref": "art. 124 c. 1",
+      "quote": "occorre avere ottenuto una delle patenti di cui all'articolo 116, comma 3, e precisamente: … della categoria A1, per la guida delle macchine agricole o dei loro complessi che non superino i limiti di sagoma e di peso stabiliti dall'articolo 53, comma 4, e che non superino la velocità di 40 km/h; … della categoria B, per la guida delle macchine agricole, diverse da quelle di cui alla lettera a), nonché delle macchine operatrici; … della categoria C1, per le macchine operatrici eccezionali"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "L'autoveicolo è un veicolo a motore con almeno quattro ruote. Restano fuori i quadricicli, che sono motoveicoli, e naturalmente tricicli e moto. Ma non basta il motore e non basta portare merce: sono autoveicoli l'autovettura, l'autobus, l'autocarro, il camper. Trattori agricoli e ruspe sono invece una famiglia a parte."
+    },
+    {
+      "type": "heading",
+      "text": "Autovettura e dintorni"
+    },
+    {
+      "type": "text",
+      "text": "L'autovettura trasporta persone e ha al massimo nove posti, conducente compreso: possono essere cinque, sette o nove, ma mai dieci. Non conta dove sta il motore, né quali ruote spingono: può essere anche elettrica. Può trainare un carrello appendice o un rimorchio, per esempio fino a 750 kg con la patente B."
+    },
+    {
+      "type": "text",
+      "text": "Con più di nove posti diventa un autobus. L'autocarro porta cose e chi ci lavora: è un autoveicolo, ma non un'autovettura. E il furgone blindato per i valori è un autoveicolo per trasporti specifici, con attrezzature montate per sempre."
+    },
+    {
+      "type": "text",
+      "text": "La prima revisione dell'auto arriva entro quattro anni dall'immatricolazione, poi una ogni due anni: non ogni cinque."
+    },
+    {
+      "type": "heading",
+      "text": "Il camper"
+    },
+    {
+      "type": "text",
+      "text": "Il camper, o autocaravan, è un autoveicolo con una carrozzeria speciale, attrezzato in modo permanente per trasportare e far dormire le persone: al massimo sette, conducente compreso, e comunque non più di quante ne indica la carta di circolazione. Ha il motore: non è un rimorchio, e non serve né ai campi né ai cantieri stradali."
+    },
+    {
+      "type": "text",
+      "text": "Mentre viaggi tutti stanno seduti nei posti previsti, mai in piedi, neppure per un tratto breve. Anche il camper va a revisione periodica, come l'auto."
+    },
+    {
+      "type": "heading",
+      "text": "Macchine agricole e operatrici"
+    },
+    {
+      "type": "text",
+      "text": "Le macchine agricole hanno ruote o cingoli e sono semoventi, come il trattore, o trainate. Le operatrici montano attrezzi speciali per i lavori nei campi. Su strada, immatricolate e con targa, vanno per spostarsi o per portare prodotti agricoli per conto delle aziende agricole e forestali. Al massimo tre posti, conducente compreso, e nessuno in piedi."
+    },
+    {
+      "type": "text",
+      "text": "Le macchine operatrici lavorano su strada o nei cantieri: ruspe, mezzi per costruire e riparare le strade, sgombraneve. Anche loro semoventi o trainate, a ruote o a cingoli, con al massimo tre posti, conducente compreso."
+    },
+    {
+      "type": "text",
+      "text": "Agricole e operatrici non superano i 40 km/h su gomme, i 15 km/h con cingoli o ruote non gommate. Per le agricole piccole e lente basta la A1, per le altre e per le operatrici serve la B; per le operatrici eccezionali la C1. La patente A non serve a nessuna delle due."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "I quadricicli e i tricicli non sono autoveicoli: l'autoveicolo ha almeno quattro ruote ed è escluso ogni motoveicolo.",
+        "Autovettura: al massimo nove posti compreso il conducente. Revisione entro quattro anni, poi ogni due.",
+        "Camper: autoveicolo per trasporto e alloggio, non rimorchio. Si viaggia seduti.",
+        "Macchine agricole e operatrici: al massimo 40 km/h e tre posti compreso il conducente."
+      ]
+    }
+  ]
+}

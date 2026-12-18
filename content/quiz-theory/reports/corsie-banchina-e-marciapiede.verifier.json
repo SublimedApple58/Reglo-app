@@ -1,0 +1,362 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:08:01.020Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 14084,
+    "outputTokens": 4000,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1202
+  },
+  "answers": [
+    {
+      "id": 91152,
+      "answer": "V",
+      "evidence": "Ci sono le corsie di marcia"
+    },
+    {
+      "id": 91153,
+      "answer": "V",
+      "evidence": "Di solito la delimitano strisce dipinte, continue o tratteggiate"
+    },
+    {
+      "id": 91154,
+      "answer": "V",
+      "evidence": "La corsia di accelerazione ti porta dentro"
+    },
+    {
+      "id": 91155,
+      "answer": "V",
+      "evidence": "La corsia di decelerazione ti porta fuori"
+    },
+    {
+      "id": 91156,
+      "answer": "V",
+      "evidence": "Alcune sono vietate a certi veicoli"
+    },
+    {
+      "id": 91157,
+      "answer": "V",
+      "evidence": "quelle riservate a taxi e autobus"
+    },
+    {
+      "id": 91158,
+      "answer": "V",
+      "evidence": "quelle a sinistra per il sorpasso"
+    },
+    {
+      "id": 91159,
+      "answer": "V",
+      "evidence": "L'ente proprietario può anche imporre una velocità minima"
+    },
+    {
+      "id": 91160,
+      "answer": "V",
+      "evidence": "La corsia è una striscia della carreggiata larga quanto basta per una sola fila di veicoli"
+    },
+    {
+      "id": 91161,
+      "answer": "V",
+      "evidence": "La corsia di emergenza, a destra, è per chi deve fermarsi per un guasto o un malessere"
+    },
+    {
+      "id": 91162,
+      "answer": "V",
+      "evidence": "quelle specializzate per chi deve svoltare"
+    },
+    {
+      "id": 91163,
+      "answer": "V",
+      "evidence": "La corsia di decelerazione ti porta fuori | lì rallenti, per uscire dalla strada"
+    },
+    {
+      "id": 91164,
+      "answer": "F",
+      "evidence": "larga quanto basta per una sola fila di veicoli"
+    },
+    {
+      "id": 91165,
+      "answer": "F",
+      "evidence": "due sensi in una corsia non ci stanno"
+    },
+    {
+      "id": 91166,
+      "answer": "F",
+      "evidence": "La corsia non è una strada a sé | è un pezzo della carreggiata"
+    },
+    {
+      "id": 91167,
+      "answer": "F",
+      "evidence": "I pedoni la attraversano sulle strisce pedonali"
+    },
+    {
+      "id": 91168,
+      "answer": "F",
+      "evidence": "non contiene carreggiate: è un pezzo della carreggiata"
+    },
+    {
+      "id": 91169,
+      "answer": "F",
+      "evidence": "La corsia non è una strada a sé"
+    },
+    {
+      "id": 91170,
+      "answer": "F",
+      "evidence": "neppure due moto o due ciclomotori affiancati, in città come fuori"
+    },
+    {
+      "id": 91171,
+      "answer": "F",
+      "evidence": "neppure due moto o due ciclomotori affiancati, in città come fuori"
+    },
+    {
+      "id": 91172,
+      "answer": "V",
+      "evidence": "prendendo velocità per entrare in autostrada o su una extraurbana principale"
+    },
+    {
+      "id": 91173,
+      "answer": "V",
+      "evidence": "prendendo velocità per entrare in autostrada"
+    },
+    {
+      "id": 91174,
+      "answer": "V",
+      "evidence": "la percorri prendendo velocità"
+    },
+    {
+      "id": 91175,
+      "answer": "V",
+      "evidence": "anche quando riparti da un'area di servizio"
+    },
+    {
+      "id": 91176,
+      "answer": "F",
+      "evidence": "non per sorpassare, non per sostare, non per le piazzole di sosta"
+    },
+    {
+      "id": 91177,
+      "answer": "F",
+      "evidence": "non per sorpassare, non per sostare, non per le piazzole di sosta"
+    },
+    {
+      "id": 91178,
+      "answer": "F",
+      "evidence": "La corsia di accelerazione ti porta dentro"
+    },
+    {
+      "id": 91179,
+      "answer": "V",
+      "evidence": "La corsia di decelerazione ti porta fuori"
+    },
+    {
+      "id": 91180,
+      "answer": "V",
+      "evidence": "lì rallenti, per uscire dalla strada"
+    },
+    {
+      "id": 91181,
+      "answer": "V",
+      "evidence": "per uscire dalla strada o entrare in un'area di servizio"
+    },
+    {
+      "id": 91182,
+      "answer": "F",
+      "evidence": "non per sorpassare, non per sostare"
+    },
+    {
+      "id": 91183,
+      "answer": "F",
+      "evidence": "non per le piazzole di sosta"
+    },
+    {
+      "id": 91184,
+      "answer": "F",
+      "evidence": "La corsia di decelerazione ti porta fuori"
+    },
+    {
+      "id": 91185,
+      "answer": "V",
+      "evidence": "Non è fatta per circolare"
+    },
+    {
+      "id": 91186,
+      "answer": "V",
+      "evidence": "La banchina è la striscia di strada fuori dalla carreggiata"
+    },
+    {
+      "id": 91187,
+      "answer": "V",
+      "evidence": "oltre la linea bianca continua di margine"
+    },
+    {
+      "id": 91188,
+      "answer": "F",
+      "evidence": "non è per i veicoli lenti"
+    },
+    {
+      "id": 91189,
+      "answer": "F",
+      "evidence": "Sostarci è vietato, salvo che un segnale lo permetta: non esiste un tempo concesso"
+    },
+    {
+      "id": 91190,
+      "answer": "F",
+      "evidence": "non separa le corsie"
+    },
+    {
+      "id": 91191,
+      "answer": "F",
+      "evidence": "La banchina è la striscia di strada fuori dalla carreggiata"
+    },
+    {
+      "id": 91192,
+      "answer": "V",
+      "evidence": "rialzata o comunque delimitata e protetta, destinata ai pedoni"
+    },
+    {
+      "id": 91193,
+      "answer": "V",
+      "evidence": "destinata ai pedoni, non alle bici"
+    },
+    {
+      "id": 91194,
+      "answer": "V",
+      "evidence": "ci parcheggi solo dove le strisce di parcheggio lo segnalano"
+    },
+    {
+      "id": 91195,
+      "answer": "V",
+      "evidence": "Il marciapiede è la parte della strada fuori dalla carreggiata"
+    },
+    {
+      "id": 91196,
+      "answer": "F",
+      "evidence": "Il marciapiede è la parte della strada fuori dalla carreggiata"
+    },
+    {
+      "id": 91197,
+      "answer": "F",
+      "evidence": "destinata ai pedoni, non alle bici"
+    },
+    {
+      "id": 91198,
+      "answer": "F",
+      "evidence": "Fermarsi e sostare sul marciapiede è vietato, ciclomotori compresi, anche se non è rialzato"
+    },
+    {
+      "id": 91199,
+      "answer": "F",
+      "evidence": "Fermarsi e sostare sul marciapiede è vietato, ciclomotori compresi"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1014,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1015,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1016,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1017,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1018,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1019,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1020,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

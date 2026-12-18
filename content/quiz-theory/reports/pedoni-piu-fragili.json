@@ -1,0 +1,112 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "pedoni-piu-fragili",
+  "checkedAt": "2026-12-18T19:05:01.484Z",
+  "blocksHash": "a174397795f241a989fd9a32252bb45a1aebfa57a2a550b9bf92dbf594ba1a30",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 45,
+    "total": 45,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-140",
+        "ref": "art. 140 c. 1",
+        "quote": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione ed in modo che sia in ogni caso salvaguardata la sicurezza stradale.",
+        "textHash": "f1f40a0375e207eceda098d07af1b819eb8e1d9209d91eff82a256f67683de9b",
+        "found": true,
+        "claim": "pf-principio"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-191",
+        "ref": "art. 191 c. 3",
+        "quote": "I conducenti devono fermarsi quando una persona invalida con ridotte capacità motorie o su carrozzella, o munita di bastone bianco, o accompagnata da cane guida, o munita di bastone bianco-rosso in caso di persona sordo-cieca, o comunque altrimenti riconoscibile, attraversa la carreggiata o si accinge ad attraversarla",
+        "textHash": "83dfeee8112d7d3f3727e436c12316a1a02b9428a50540f5ce8712e7fcd889df",
+        "found": true,
+        "claim": "pf-invalidi"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-191",
+        "ref": "art. 191 c. 3",
+        "quote": "I conducenti devono fermarsi quando … e devono comunque prevenire situazioni di pericolo che possano derivare da comportamenti scorretti o maldestri di bambini o di anziani, quando sia ragionevole prevederli in relazione alla situazione di fatto.",
+        "textHash": "83dfeee8112d7d3f3727e436c12316a1a02b9428a50540f5ce8712e7fcd889df",
+        "found": true,
+        "claim": "pf-anziani"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-191",
+        "ref": "art. 191 c. 1",
+        "quote": "Quando il traffico non è regolato da agenti o da semafori, i conducenti devono dare la precedenza, rallentando gradualmente e fermandosi, ai pedoni che transitano sugli attraversamenti pedonali o si trovano nelle loro immediate prossimità.",
+        "textHash": "83dfeee8112d7d3f3727e436c12316a1a02b9428a50540f5ce8712e7fcd889df",
+        "found": true,
+        "claim": "pf-strisce"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-191",
+        "ref": "art. 191 c. 2",
+        "quote": "Sulle strade sprovviste di attraversamenti pedonali i conducenti devono consentire al pedone, che abbia già iniziato l'attraversamento impegnando la carreggiata, di raggiungere il lato opposto in condizioni di sicurezza.",
+        "textHash": "83dfeee8112d7d3f3727e436c12316a1a02b9428a50540f5ce8712e7fcd889df",
+        "found": true,
+        "claim": "pf-gia-iniziato"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 2 lett. g",
+        "quote": "La sosta di un veicolo è inoltre vietata: … negli spazi riservati alla fermata o alla sosta dei veicoli per persone invalide di cui all'art. 188 e in corrispondenza degli scivoli o dei raccordi tra i marciapiedi, rampe o corridoi di transito e la carreggiata utilizzati dagli stessi veicoli",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "pf-scivoli"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 1 lett. h",
+        "quote": "La fermata e la sosta sono vietate: … sui marciapiedi, salvo diversa segnalazione",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "pf-marciapiede"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.4",
+        "quote": "categorie di utenti particolarmente esposte quali bambini, pedoni, ciclisti e persone con mobilità ridotta",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 7,
+    "total": 7,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 10815,
+    "outputTokens": 2835,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.11
+  }
+}
