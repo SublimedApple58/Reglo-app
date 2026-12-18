@@ -1,0 +1,166 @@
+{
+  "topicSlug": "pannelli-di-tornanti-binari-e-strada-principale",
+  "chapterNumber": 10,
+  "title": "Tornanti, binari di manovra e strada principale",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 83, 86, 103, 105, 112 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 10022, 10012, 10024 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ptor-altri-pericoli",
+      "text": "Il segnale ALTRI PERICOLI presegnala un pericolo diverso da quelli dei segnali specifici e deve essere corredato da un pannello integrativo modello II.6.",
+      "source": "reg-art-103",
+      "ref": "art. 103 c. 1-2",
+      "quote": "Il segnale ALTRI PERICOLI (fig. II.35) deve essere usato per presegnalare un pericolo diverso da quelli previsti dagli articoli precedenti. 2. Il segnale deve essere sempre corredato da pannello integrativo modello II.6."
+    },
+    {
+      "id": "ptor-ii6",
+      "text": "Il pannello integrativo modello II.6 spiega, con un simbolo o una breve scritta, il significato del segnale principale.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 9",
+      "quote": "Il modello II.6 indica, mediante simboli o concisa iscrizione, la spiegazione del significato del segnale principale"
+    },
+    {
+      "id": "ptor-binari",
+      "text": "Il pannello con le locomotive significa attraversamento di binari.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Locomotive Attraversamento di binari modello II.6/c"
+    },
+    {
+      "id": "ptor-specifico",
+      "text": "È vietato usare ALTRI PERICOLI con un pannello modello II.6 quando per lo stesso pericolo esiste un segnale specifico.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 12",
+      "quote": "È, altresì, vietato utilizzare il segnale di pericolo generico (ALTRI PERICOLI, fig. II.35) con pannello modello II.6 quando uno specifico segnale per indicare lo stesso pericolo è stabilito dalle presenti norme."
+    },
+    {
+      "id": "ptor-tornanti-pannello",
+      "text": "I pannelli dei tornanti sono pannelli con iscrizione.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Esempi con iscrizione Tornanti modelli II.6/p1, II.6/p2"
+    },
+    {
+      "id": "ptor-tornanti-curva",
+      "text": "Una serie di tornanti si presegnala con il segnale di curva pericolosa a doppia curva, la prima a destra o a sinistra secondo la prima curva, con il pannello integrativo dei tornanti.",
+      "source": "reg-art-86",
+      "ref": "art. 86 c. 1, 3",
+      "quote": "Per presegnalare una curva pericolosa … deve essere usato uno dei seguenti segnali: … DOPPIA CURVA, LA PRIMA A DESTRA (fig. II.6); … DOPPIA CURVA, LA PRIMA A SINISTRA (fig. II.7). … Per segnalare una serie di tornanti in successione si deve impiegare il segnale c) o d) a seconda dell'andamento della prima curva, aggiungendo il pannello integrativo modello II.6/p1."
+    },
+    {
+      "id": "ptor-tornante-numero",
+      "text": "Ciascun tornante può essere indicato con un numero su un apposito pannello.",
+      "source": "reg-art-86",
+      "ref": "art. 86 c. 3",
+      "quote": "Ciascun tornante può essere indicato con un numero su apposito pannello"
+    },
+    {
+      "id": "ptor-ii7",
+      "text": "Il pannello modello II.7 indica, con una striscia più larga rispetto a quelle più strette che confluiscono, l'andamento della strada che ha la precedenza; il simbolo è nero su fondo bianco.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 11",
+      "quote": "Il modello II.7 indica, mediante una striscia più larga rispetto a quelle confluenti più strette, l'andamento della strada che gode della precedenza rispetto alle altre. Il simbolo è di colore nero su fondo bianco."
+    },
+    {
+      "id": "ptor-ii7-segnali",
+      "text": "I segnali dare precedenza, fermarsi e dare precedenza, intersezione con diritto di precedenza e diritto di precedenza possono essere corredati dal pannello modello II.7.",
+      "source": "reg-art-105",
+      "ref": "art. 105 c. 1, 3",
+      "quote": "dare precedenza (art. 106), … fermarsi e dare precedenza (art. 107), … intersezione con diritto di precedenza (art. 112), … diritto di precedenza (art. 113), … I segnali di precedenza indicati nel comma 1, classe I, lettere a), b), c) e classe II, lettere g) ed h) possono essere corredati da pannello integrativo modello II.7."
+    },
+    {
+      "id": "ptor-intersezione",
+      "text": "Il segnale intersezione con diritto di precedenza presegnala un'intersezione con strade subordinate; si usa sulle strade extraurbane e, se necessario, su quelle urbane.",
+      "source": "reg-art-112",
+      "ref": "art. 112 c. 1",
+      "quote": "Il segnale INTERSEZIONE CON DIRITTO DI PRECEDENZA (fig. II.43/a) deve essere usato sulle strade extraurbane e, ove ritenuto necessario, su quelle urbane, per presegnalare una intersezione con strade subordinate."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Alcuni pannelli non mostrano un pericolo nuovo: completano un segnale che già conosci. Qui ne vedi tre: i tornanti sotto il segnale di doppia curva, i binari sotto il triangolo ALTRI PERICOLI, e la forma dell'incrocio sotto i segnali di precedenza."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/143.gif",
+      "name": "Pannelli integrativi dei tornanti: A «tornante», B «3 tornanti»",
+      "explanation": "Pannelli con iscrizione: spiegano il segnale principale dicendo che più avanti ci sono tornanti."
+    },
+    {
+      "type": "heading",
+      "text": "Tornanti"
+    },
+    {
+      "type": "text",
+      "text": "Il tornante è una curva stretta che gira quasi su sé stessa, tipica delle strade di montagna. Il pannello «tornante» o «3 tornanti» sta con il segnale di doppia curva: annuncia una o più curve strette e particolarmente pericolose. Rallenta prima di entrare in curva e tieni bene la destra."
+    },
+    {
+      "type": "text",
+      "text": "Il numero dice quanti tornanti ci sono. Non sono corsie, non sono veicoli che possono stare in curva insieme, non sono chilometri né svincoli, e non c'entrano camion che escono da una discarica."
+    },
+    {
+      "type": "heading",
+      "text": "Binari di manovra"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/919.gif",
+      "name": "Altri pericoli con pannello attraversamento di binari (due locomotive)",
+      "explanation": "Il triangolo presegnala un pericolo; il pannello spiega quale: l'attraversamento di binari."
+    },
+    {
+      "type": "text",
+      "text": "Le due locomotive sotto ALTRI PERICOLI vogliono dire che la strada attraversa binari di manovra o di raccordo, per esempio vicino a uno scalo merci o a una zona industriale. Diminuisci la velocità e guarda bene prima di passare."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/133.gif",
+      "name": "Pannello integrativo: attraversamento di binari (due locomotive)",
+      "explanation": "Spiega il segnale principale: più avanti la strada attraversa dei binari."
+    },
+    {
+      "type": "text",
+      "text": "Non è un passaggio a livello con due binari: quello ha i suoi segnali, e il triangolo generico non si usa quando esiste un segnale specifico. Non parla di tram, non è rivolto ai macchinisti dei treni e non indica piste di modellismo."
+    },
+    {
+      "type": "heading",
+      "text": "La strada principale"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/146.gif",
+      "name": "Pannelli dell'andamento della strada principale: A, B, C (striscia larga e strisce sottili)",
+      "explanation": "La striscia più larga mostra l'andamento della strada che ha la precedenza; quelle più strette sono le strade che vi confluiscono."
+    },
+    {
+      "type": "text",
+      "text": "Questi pannelli disegnano l'incrocio visto dall'alto. La striscia larga è la strada principale, quella che ha la precedenza; le strisce sottili sono le strade secondarie. Se la striscia larga piega, come in B e C, è la strada principale che gira all'incrocio: non è una curva pericolosa."
+    },
+    {
+      "type": "text",
+      "text": "Li trovi sotto i segnali di precedenza: dare precedenza, fermarsi e dare precedenza, diritto di precedenza, intersezione con diritto di precedenza. Non li trovi in autostrada, dove non ci sono incroci. Non parlano di sosta, strade senza uscita, sottopassaggi o strade interrotte."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "«3 tornanti» = tre curve strette e pericolose, non corsie né chilometri.",
+        "Due locomotive = binari di manovra o di raccordo, non un passaggio a livello.",
+        "Striscia larga = strada principale con precedenza: se piega, non è una curva pericolosa."
+      ]
+    }
+  ]
+}

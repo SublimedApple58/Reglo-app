@@ -1,0 +1,222 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:40:02.861Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 26332,
+    "outputTokens": 3816,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1707
+  },
+  "answers": [
+    {
+      "id": 94681,
+      "answer": "V",
+      "evidence": "Sotto un segnale di pericolo è la distanza dall'inizio del pericolo."
+    },
+    {
+      "id": 94682,
+      "answer": "V",
+      "evidence": "Non è un segnale a sé, completa quello sopra."
+    },
+    {
+      "id": 94683,
+      "answer": "V",
+      "evidence": "Sotto un segnale di indicazione è quanto manca al posto indicato."
+    },
+    {
+      "id": 94684,
+      "answer": "V",
+      "evidence": "Sotto un divieto o un obbligo è la distanza da cui comincia la prescrizione."
+    },
+    {
+      "id": 94685,
+      "answer": "F",
+      "evidence": "Non sono metri già fatti"
+    },
+    {
+      "id": 94686,
+      "answer": "F",
+      "evidence": "né la pendenza o la larghezza della strada"
+    },
+    {
+      "id": 94687,
+      "answer": "F",
+      "evidence": "né la distanza di sicurezza da chi ti precede"
+    },
+    {
+      "id": 94688,
+      "answer": "F",
+      "evidence": "né la pendenza o la larghezza della strada"
+    },
+    {
+      "id": 94689,
+      "answer": "F",
+      "evidence": "E non dice quanto è lungo il pericolo."
+    },
+    {
+      "id": 94690,
+      "answer": "V",
+      "evidence": "Sotto un segnale di pericolo è quanto è lungo il tratto pericoloso"
+    },
+    {
+      "id": 94691,
+      "answer": "V",
+      "evidence": "sotto un divieto o un obbligo è il tratto in cui la prescrizione vale"
+    },
+    {
+      "id": 94692,
+      "answer": "V",
+      "evidence": "sotto un divieto o un obbligo è il tratto in cui la prescrizione vale"
+    },
+    {
+      "id": 94693,
+      "answer": "V",
+      "evidence": "Segnale: Pannelli di estesa: «380 m» (A) e «2,8 km» (B), fra due frecce verso l'alto. | Sotto un segnale di pericolo è quanto è lungo il tratto pericoloso"
+    },
+    {
+      "id": 94694,
+      "answer": "V",
+      "evidence": "Avvisa di una serie di curve pericolose per un tratto lungo quanto indica il pannello di estesa."
+    },
+    {
+      "id": 94695,
+      "answer": "F",
+      "evidence": "Le frecce non ti obbligano ad andare diritto"
+    },
+    {
+      "id": 94696,
+      "answer": "F",
+      "evidence": "Dice quanto è lungo il tratto pericoloso o il tratto in cui vale la prescrizione del segnale."
+    },
+    {
+      "id": 94697,
+      "answer": "F",
+      "evidence": "il numero non è la distanza dall'inizio del pericolo"
+    },
+    {
+      "id": 94698,
+      "answer": "F",
+      "evidence": "la strada in cattivo stato inizia lì e dura 380 metri"
+    },
+    {
+      "id": 94699,
+      "answer": "F",
+      "evidence": "il numero non è la distanza dall'inizio del pericolo, né un'altezza"
+    },
+    {
+      "id": 94898,
+      "answer": "V",
+      "evidence": "Con il nome di una località ti dice quale corsia prendere per arrivarci."
+    },
+    {
+      "id": 94899,
+      "answer": "V",
+      "evidence": "il segnale vale solo per la corsia su cui punta la freccia"
+    },
+    {
+      "id": 94900,
+      "answer": "V",
+      "evidence": "il segnale vale solo per la corsia su cui punta la freccia"
+    },
+    {
+      "id": 94901,
+      "answer": "F",
+      "evidence": "Non annuncia una fermata dell'autobus"
+    },
+    {
+      "id": 94902,
+      "answer": "F",
+      "evidence": "non dà la precedenza a chi viene di fronte"
+    },
+    {
+      "id": 94903,
+      "answer": "F",
+      "evidence": "non indica la fine di una prescrizione o di un limite di velocità"
+    },
+    {
+      "id": 94904,
+      "answer": "F",
+      "evidence": "non indica la fine di una prescrizione o di un limite di velocità"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2013,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

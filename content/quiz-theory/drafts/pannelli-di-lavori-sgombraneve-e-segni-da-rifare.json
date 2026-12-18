@@ -1,0 +1,138 @@
+{
+  "topicSlug": "pannelli-di-lavori-sgombraneve-e-segni-da-rifare",
+  "chapterNumber": 10,
+  "title": "Mezzi di lavoro, sgombraneve e segnaletica da rifare",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 31, 83, 103; CdS art. 149 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 10010, 10013, 10016 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "plav-altri-pericoli",
+      "text": "Il segnale ALTRI PERICOLI presegnala un pericolo diverso da quelli dei segnali specifici e deve essere corredato da un pannello integrativo modello II.6.",
+      "source": "reg-art-103",
+      "ref": "art. 103 c. 1-2",
+      "quote": "Il segnale ALTRI PERICOLI (fig. II.35) deve essere usato per presegnalare un pericolo diverso da quelli previsti dagli articoli precedenti. 2. Il segnale deve essere sempre corredato da pannello integrativo modello II.6."
+    },
+    {
+      "id": "plav-ii6",
+      "text": "Il pannello integrativo modello II.6 spiega, con un simbolo o una breve scritta, il significato del segnale principale.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 9",
+      "quote": "Il modello II.6 indica, mediante simboli o concisa iscrizione, la spiegazione del significato del segnale principale"
+    },
+    {
+      "id": "plav-segni",
+      "text": "Il pannello con pennello e striscia significa segni orizzontali in corso di rifacimento.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Pennello e striscia Segni orizzontali in corso di rifacimento modello II.6/a"
+    },
+    {
+      "id": "plav-sgombraneve",
+      "text": "Il pannello con lama sgombraneve e cristallo di ghiaccio significa sgombraneve in azione.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Lama sgombraneve e gristallo di ghiacchio Sgombraneve in azione modello II.6/d"
+    },
+    {
+      "id": "plav-mezzi",
+      "text": "Il pannello con la pala meccanica significa mezzi di lavoro in azione.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Pala meccanica Mezzi di lavoro in azione in modello II.6/g"
+    },
+    {
+      "id": "plav-cantieri",
+      "text": "Nei cantieri stradali si usano, se ne ricorrono i motivi, anche i segnali di mezzi di lavoro in azione e di segnali orizzontali in rifacimento.",
+      "source": "reg-art-31",
+      "ref": "art. 31 c. 4",
+      "quote": "Se ne ricorrono i motivi e le condizioni, devono essere utilizzati anche i seguenti segnali: … mezzi di lavoro in azione (fig. II.388) … segnali orizzontali in rifacimento (fig. II.391)"
+    },
+    {
+      "id": "plav-sgombraneve-20m",
+      "text": "Quando sono in azione macchine sgombraneve o spargitrici si procede con la massima cautela, e la distanza di sicurezza da queste macchine non deve essere inferiore a 20 m.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 3",
+      "quote": "Quando siano in azione macchine sgombraneve o spargitrici, i veicoli devono procedere con la massima cautela. La distanza di sicurezza rispetto a tali macchine non deve essere comunque inferiore a 20 m."
+    },
+    {
+      "id": "plav-sgombraneve-opposto",
+      "text": "Chi arriva dal senso opposto, se necessario, deve fermarsi per non intralciare il lavoro delle macchine sgombraneve o spargitrici.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 3",
+      "quote": "I veicoli che procedono in senso opposto sono tenuti, se necessario, ad arrestarsi al fine di non intralciarne il lavoro."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il triangolo ALTRI PERICOLI, quello con il punto esclamativo, da solo non dice di che pericolo si tratta. Lo spiega il pannello rettangolare che lo accompagna, con un simbolo. In questo tema i pericoli sono tre e hanno tutti a che fare con il lavoro sulla strada: strisce da rifare, sgombraneve e mezzi di lavoro."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/137.gif",
+      "name": "Pannello integrativo: mezzi di lavoro in azione (pala meccanica su cingoli)",
+      "explanation": "Spiega il segnale principale: più avanti ci sono mezzi di lavoro in azione."
+    },
+    {
+      "type": "text",
+      "text": "Lo trovi sotto il triangolo ALTRI PERICOLI. Vuol dire che sulla strada, o sulla tua corsia, possono esserci escavatori e pale meccaniche in movimento, di solito per un cantiere. Usa particolare prudenza e rallenta. Non è un divieto di transito per nessuno, non indica una strada riservata alle macchine operatrici né un loro parcheggio, e non parla di veicoli militari."
+    },
+    {
+      "type": "heading",
+      "text": "Strisce da rifare"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/131.gif",
+      "name": "Pannello integrativo: segni orizzontali in corso di rifacimento (pennello che dipinge una striscia)",
+      "explanation": "Spiega il segnale principale: la segnaletica orizzontale, cioè le strisce sulla carreggiata, è in corso di rifacimento."
+    },
+    {
+      "type": "text",
+      "text": "Il pennello che dipinge una striscia vuol dire che stanno rifacendo la segnaletica orizzontale. Nel tratto che segue le strisce sulla carreggiata possono mancare per un po': niente linee di corsia, niente linee continue. Anche questo pannello va sotto il triangolo ALTRI PERICOLI."
+    },
+    {
+      "type": "text",
+      "text": "Non annuncia una strada chiusa, la neve, un senso unico o le strisce pedonali, e non dice niente sulla linea continua. Ti avvisa solo che le strisce non ci sono o sono a metà: tieni bene la destra e guida con attenzione."
+    },
+    {
+      "type": "heading",
+      "text": "Sgombraneve al lavoro"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/134.gif",
+      "name": "Pannello integrativo: sgombraneve in azione (fiocco di neve e mezzo con la lama)",
+      "explanation": "Spiega il segnale principale: sulla strada ci sono sgombraneve in azione, da cui tenere almeno 20 m di distanza."
+    },
+    {
+      "type": "text",
+      "text": "Fiocco di neve e mezzo con la lama davanti: sulle strade innevate ci sono macchine sgombraneve al lavoro. Rallenta e procedi con la massima cautela. Se ne segui una, la distanza di sicurezza è di almeno 20 metri (non 100). Se arriva dal senso opposto, fermati se serve per non intralciarla."
+    },
+    {
+      "type": "text",
+      "text": "La strada resta percorribile anche prima che passi lo sgombraneve. Il pannello non obbliga a montare le catene, non vieta il transito agli sgombraneve e non parla dei camion della spazzatura."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Pennello e striscia = segnaletica orizzontale in rifacimento: le strisce possono mancare.",
+        "Sgombraneve in azione: massima cautela e almeno 20 metri di distanza.",
+        "Pala meccanica = mezzi di lavoro in movimento: prudenza, non è un divieto."
+      ]
+    }
+  ]
+}

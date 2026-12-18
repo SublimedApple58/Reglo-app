@@ -1606,5 +1606,23 @@
     "chapters": [
       10
     ]
+  },
+  {
+    "slug": "cds-art-173",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 173",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art173",
+    "chapters": [
+      12
+    ]
+  },
+  {
+    "slug": "cds-art-79",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 79",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art79",
+    "chapters": [
+      12
+    ]
   }
 ]

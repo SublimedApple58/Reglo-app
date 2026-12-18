@@ -1,0 +1,121 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "pannelli-di-inizio-continuazione-e-fine",
+  "checkedAt": "2026-12-18T22:43:41.602Z",
+  "blocksHash": "4acb09a43751abe8580061b771b81b03cae3638bbb20cc4055bf9b6cf20d42e3",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 35,
+    "total": 35,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 9,
+    "total": 9,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 8",
+        "quote": "Il modello II.5 indica: l'INIZIO, la CONTINUAZIONE, la FINE di una prescrizione, di un pericolo o di una indicazione",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "pif-modello"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 8",
+        "quote": "L'uso del pannello INIZIO deve essere limitato ai casi in cui sia opportuno evidenziare la circostanza, essendo generalmente implicito in ciascun segnale il concetto di inizio",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "pif-inizio"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-104",
+        "ref": "art. 104 c. 4",
+        "quote": "I segnali di prescrizione … possono essere ripetuti anche in formato ridotto muniti di un pannello integrativo modello II.5/a2, II.5/b2.",
+        "textHash": "d8a34f475e770ca0af81236d5524ae996f82adec027d603c2471c0f099d39bda",
+        "found": true,
+        "claim": "pif-ripetuti"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-104",
+        "ref": "art. 104 c. 5",
+        "quote": "Salvo i casi previsti dal presente regolamento, nei quali esista uno specifico segnale di FINE, il termine di una prescrizione va indicato con lo stesso segnale, munito di pannello integrativo modello II.5/a3 o II.5/b3",
+        "textHash": "d8a34f475e770ca0af81236d5524ae996f82adec027d603c2471c0f099d39bda",
+        "found": true,
+        "claim": "pif-fine-prescrizione"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-84",
+        "ref": "art. 84 c. 6",
+        "quote": "Quando l'estesa di un tratto di strada interessata dal pericolo segnalato non è chiaramente individuabile, il termine del pericolo può essere segnalato mediante lo stesso segnale integrato dal pannello FINE (modelli II.5/a3, II.5/b3).",
+        "textHash": "040248d011f5971f19a9d1d7f1d408e713c4de579104f80dc3d0517644c2b7c0",
+        "found": true,
+        "claim": "pif-fine-pericolo"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 2",
+        "quote": "Le iscrizioni poste sul pannello integrativo dei divieti di sosta e di fermata … Per indicarne l'inizio, la ripetizione e la fine, si adottano pannelli integrativi modello II.5.",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "pif-sosta"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-119",
+        "ref": "art. 119 c. 1 lett. c",
+        "quote": "il segnale FINE DIVIETO DI SORPASSO (fig. II.72). Indica la fine del divieto di sorpasso per tutti i veicoli.",
+        "textHash": "c872b65e8b0f76378039ec8ca4ebc6c43069f50a8bc92bbc4c993f30e589ed85",
+        "found": true,
+        "claim": "pif-fine-sorpasso"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. b",
+        "quote": "il segnale DIVIETO DI FERMATA (fig. II.75). Deve essere usato per indicare i luoghi dove in assenza di iscrizioni integrative sono vietate in permanenza la sosta e la fermata",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "pif-fermata"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 11,
+    "total": 11,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 27202,
+    "outputTokens": 6277,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2366
+  }
+}

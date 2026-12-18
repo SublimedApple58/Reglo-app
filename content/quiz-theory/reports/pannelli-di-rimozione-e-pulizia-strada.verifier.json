@@ -1,0 +1,162 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:41:23.654Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 19498,
+    "outputTokens": 2656,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1179
+  },
+  "answers": [
+    {
+      "id": 94887,
+      "answer": "V",
+      "evidence": "se lasci l'auto può essere portata via dal carro attrezzi, in una depositeria"
+    },
+    {
+      "id": 94888,
+      "answer": "V",
+      "evidence": "se lasci l'auto può essere portata via dal carro attrezzi, in una depositeria"
+    },
+    {
+      "id": 94889,
+      "answer": "V",
+      "evidence": "Fa eccezione il veicolo al servizio di una persona con disabilità, con il suo contrassegno: non viene portato in depositeria né bloccato con le ganasce"
+    },
+    {
+      "id": 94890,
+      "answer": "V",
+      "evidence": "Il carro attrezzi che solleva un'auto vuol dire zona rimozione"
+    },
+    {
+      "id": 94891,
+      "answer": "V",
+      "evidence": "Al posto della rimozione l'auto può essere spostata o bloccata con le ganasce"
+    },
+    {
+      "id": 94892,
+      "answer": "F",
+      "evidence": "Non indica un'officina, un soccorso stradale o un posto dove sostano i carri attrezzi"
+    },
+    {
+      "id": 94893,
+      "answer": "F",
+      "evidence": "né l'imbarco delle auto sui treni o una strada chiusa per incidente"
+    },
+    {
+      "id": 94894,
+      "answer": "F",
+      "evidence": "Non indica un'officina, un soccorso stradale"
+    },
+    {
+      "id": 94895,
+      "answer": "F",
+      "evidence": "Non indica un'officina, un soccorso stradale o un posto dove sostano i carri attrezzi"
+    },
+    {
+      "id": 94896,
+      "answer": "F",
+      "evidence": "Il pannello vale negli stessi orari del divieto di sosta, non «dopo tre ore»."
+    },
+    {
+      "id": 94897,
+      "answer": "F",
+      "evidence": "né l'imbarco delle auto sui treni o una strada chiusa per incidente"
+    },
+    {
+      "id": 94917,
+      "answer": "V",
+      "evidence": "La sosta è vietata solo in quei giorni e in quelle ore"
+    },
+    {
+      "id": 94918,
+      "answer": "V",
+      "evidence": "vuol dire che lì passano le macchine per pulire la strada"
+    },
+    {
+      "id": 94919,
+      "answer": "V",
+      "evidence": "indica i giorni e le ore in cui la sosta è vietata per la pulizia della strada"
+    },
+    {
+      "id": 94920,
+      "answer": "V",
+      "evidence": "La sosta è vietata solo in quei giorni e in quelle ore"
+    },
+    {
+      "id": 94921,
+      "answer": "F",
+      "evidence": "Non indica l'orario per buttare la spazzatura"
+    },
+    {
+      "id": 94922,
+      "answer": "F",
+      "evidence": "né i giorni degli autolavaggi"
+    },
+    {
+      "id": 94923,
+      "answer": "F",
+      "evidence": "non chiede di dare precedenza ai camion"
+    },
+    {
+      "id": 94924,
+      "answer": "F",
+      "evidence": "Il disegno non dice che quei veicoli non possono sostare: è il mezzo che pulisce."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

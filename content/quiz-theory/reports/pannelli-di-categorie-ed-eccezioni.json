@@ -1,0 +1,139 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "pannelli-di-categorie-ed-eccezioni",
+  "checkedAt": "2026-12-18T22:42:45.703Z",
+  "blocksHash": "eed91073495a2c59226aa90638a30411bc5f76fd3aff95cab3f4b39bab63b8fa",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 19,
+    "total": 19,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 11,
+    "total": 11,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 1 lett. c",
+        "quote": "I segnali possono essere muniti di pannelli integrativi nei seguenti casi: … c) per limitare l'efficacia dei segnali a talune categorie di utenti",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "pce-scopo"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 7",
+        "quote": "Il modello II.4 indica ECCEZIONI O LIMITAZIONI, cioè autorizza una deroga alla prescrizione per una o più categorie di utenti, ovvero ne limita la validità.",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "pce-modello"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 7",
+        "quote": "Quando la prescrizione è limitata ad una o più categorie i relativi simboli sono inseriti in nero su fondo bianco (modello II.4/a).",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "pce-limitata"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 7",
+        "quote": "Quando invece si intende concedere la deroga ad una o più categorie, i relativi simboli neri su fondo bianco sono preceduti dalla parola eccetto (modello II.4/b).",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "pce-eccetto"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-104",
+        "ref": "art. 104 c. 6",
+        "quote": "Qualora la prescrizione sia limitata contemporaneamente ad una o più categorie di veicoli, i relativi simboli sono inseriti in un pannello integrativo modello II.4/a. Se si intende concedere la deroga ad una o più categorie di veicoli si usa il pannello integrativo modello II.4/b col simbolo preceduto dalla parola eccetto.",
+        "textHash": "d8a34f475e770ca0af81236d5524ae996f82adec027d603c2471c0f099d39bda",
+        "found": true,
+        "claim": "pce-prescrizione"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-104",
+        "ref": "art. 104 c. 1",
+        "quote": "I segnali che comportano prescrizioni imposte dall'autorità competente agli utenti della strada si suddividono in: a) SEGNALI DI PRECEDENZA; b) SEGNALI DI DIVIETO; c) SEGNALI DI OBBLIGO.",
+        "textHash": "d8a34f475e770ca0af81236d5524ae996f82adec027d603c2471c0f099d39bda",
+        "found": true,
+        "claim": "pce-prescrizione-tipi"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-121",
+        "ref": "art. 121 c. 3",
+        "quote": "I segnali di obbligo sono diretti a tutti gli utenti, salvo deroghe indicate mediante pannello integrativo modello II.4.",
+        "textHash": "7a9fc44d76e5059992d435971ac5c83a94ebb97738d5803c8f6f276da6806c4f",
+        "found": true,
+        "claim": "pce-obbligo"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-116",
+        "ref": "art. 116 c. 1 lett. a, b",
+        "quote": "I segnali di divieto relativi alla circolazione di tutti i veicoli sono: a) il segnale DIVIETO DI TRANSITO (fig. II.46); b) il segnale SENSO VIETATO (fig. II.47);",
+        "textHash": "95d135aee18cc1f6857f93ab7b8706fbecf2c88c7f75b95d1f2e118383c8d14c",
+        "found": true,
+        "claim": "pce-tutti-veicoli"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. b",
+        "quote": "il segnale DIVIETO DI FERMATA (fig. II.75). Deve essere usato per indicare i luoghi dove in assenza di iscrizioni integrative sono vietate in permanenza la sosta e la fermata",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "pce-fermata"
+      },
+      {
+        "index": 1009,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. c",
+        "quote": "Il segnale può essere corredato da pannelli integrativi per indicare con valore prescrittivo: … nonché categorie ammesse o escluse.",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "pce-parcheggio"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 13,
+    "total": 13,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 21699,
+    "outputTokens": 4824,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1752
+  }
+}

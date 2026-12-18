@@ -1,0 +1,158 @@
+{
+  "chapterNumber": 10,
+  "intro": {
+    "slug": "pannelli-integrativi-dei-segnali",
+    "title": "Pannelli integrativi dei segnali",
+    "sources": [
+      "reg-art-83",
+      "cds-art-39",
+      "reg-art-81"
+    ]
+  },
+  "topics": [
+    {
+      "slug": "pannelli-di-distanza-estesa-e-corsia",
+      "title": "Distanza, estesa e corsia",
+      "codes": [
+        "10001",
+        "10002",
+        "10021"
+      ],
+      "sources": [
+        "reg-art-83",
+        "reg-art-84",
+        "reg-art-126",
+        "reg-art-81",
+        "reg-art-31"
+      ]
+    },
+    {
+      "slug": "pannelli-di-giorni-e-orari",
+      "title": "Giorni e orari di validità",
+      "codes": [
+        "10003",
+        "10004",
+        "10005"
+      ],
+      "sources": [
+        "reg-art-83",
+        "reg-art-120",
+        "reg-art-104",
+        "cds-art-7",
+        "reg-art-116",
+        "reg-art-117",
+        "reg-art-122"
+      ]
+    },
+    {
+      "slug": "pannelli-di-categorie-ed-eccezioni",
+      "title": "Veicoli ammessi ed eccezioni",
+      "codes": [
+        "10006",
+        "10025"
+      ],
+      "sources": [
+        "reg-art-83",
+        "reg-art-104",
+        "reg-art-121",
+        "reg-art-117",
+        "reg-art-120",
+        "reg-art-116"
+      ]
+    },
+    {
+      "slug": "pannelli-di-inizio-continuazione-e-fine",
+      "title": "Inizio, continuazione e fine",
+      "codes": [
+        "10007",
+        "10008",
+        "10009"
+      ],
+      "sources": [
+        "reg-art-83",
+        "reg-art-104",
+        "reg-art-120",
+        "reg-art-119",
+        "reg-art-84"
+      ]
+    },
+    {
+      "slug": "pannelli-di-pioggia-ghiaccio-e-allagamento",
+      "title": "Pioggia, ghiaccio e allagamento",
+      "codes": [
+        "10014",
+        "10017",
+        "10018"
+      ],
+      "sources": [
+        "reg-art-83",
+        "reg-art-93",
+        "reg-art-103",
+        "cds-art-141"
+      ]
+    },
+    {
+      "slug": "pannelli-di-lavori-sgombraneve-e-segni-da-rifare",
+      "title": "Mezzi di lavoro, sgombraneve e segnaletica da rifare",
+      "codes": [
+        "10010",
+        "10013",
+        "10016"
+      ],
+      "sources": [
+        "reg-art-83",
+        "reg-art-103",
+        "reg-art-31",
+        "reg-art-30",
+        "cds-art-21",
+        "cds-art-149"
+      ]
+    },
+    {
+      "slug": "pannelli-di-incidente-coda-e-autocarri-lenti",
+      "title": "Incidente, coda e autocarri in rallentamento",
+      "codes": [
+        "10011",
+        "10015",
+        "10019"
+      ],
+      "sources": [
+        "reg-art-83",
+        "reg-art-103",
+        "cds-art-141",
+        "cds-art-149"
+      ]
+    },
+    {
+      "slug": "pannelli-di-tornanti-binari-e-strada-principale",
+      "title": "Tornanti, binari di manovra e strada principale",
+      "codes": [
+        "10022",
+        "10012",
+        "10024"
+      ],
+      "sources": [
+        "reg-art-83",
+        "reg-art-86",
+        "reg-art-103",
+        "reg-art-105",
+        "reg-art-112"
+      ]
+    },
+    {
+      "slug": "pannelli-di-rimozione-e-pulizia-strada",
+      "title": "Rimozione forzata e pulizia della strada",
+      "codes": [
+        "10020",
+        "10023"
+      ],
+      "sources": [
+        "reg-art-83",
+        "cds-art-159",
+        "reg-art-120",
+        "cds-art-158",
+        "cds-art-188"
+      ]
+    }
+  ]
+}

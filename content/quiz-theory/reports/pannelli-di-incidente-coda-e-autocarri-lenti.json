@@ -1,0 +1,121 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "pannelli-di-incidente-coda-e-autocarri-lenti",
+  "checkedAt": "2026-12-18T22:39:20.756Z",
+  "blocksHash": "e5018f77e04bc5b5a956d3e59819262184e241fdbde7d5171cabe92f705b5186",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 33,
+    "total": 33,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 9,
+    "total": 9,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-103",
+        "ref": "art. 103 c. 1-2",
+        "quote": "Il segnale ALTRI PERICOLI (fig. II.35) deve essere usato per presegnalare un pericolo diverso da quelli previsti dagli articoli precedenti. 2. Il segnale deve essere sempre corredato da pannello integrativo modello II.6.",
+        "textHash": "e67834e113c0a0bf3aea997c8fcd5ffb2080f2cc8fc133fe9054608e9cc2ab80",
+        "found": true,
+        "claim": "pinc-altri-pericoli"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 9",
+        "quote": "Il modello II.6 indica, mediante simboli o concisa iscrizione, la spiegazione del significato del segnale principale",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "pinc-ii6"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 10",
+        "quote": "Auto in collisione Incidente modello II.6/b",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "pinc-incidente"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 10",
+        "quote": "Due file di auto Coda modello II.6/f",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "pinc-coda"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 10",
+        "quote": "Autocarro e auto Autocarri in rallentamento modello II.6/l",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "pinc-autocarri"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 1",
+        "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo … alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "pinc-velocita"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 3",
+        "quote": "il conducente deve regolare la velocità … nei passaggi stretti o ingombrati",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "pinc-ingombrati"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-149",
+        "ref": "art. 149 c. 1",
+        "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono.",
+        "textHash": "047aec1b3c32ab889f40d66c90ec530606b0e5cc113c4bb0c4d2d0e1fb9dea9f",
+        "found": true,
+        "claim": "pinc-distanza"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 12,
+    "total": 12,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 20957,
+    "outputTokens": 3738,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1463
+  }
+}

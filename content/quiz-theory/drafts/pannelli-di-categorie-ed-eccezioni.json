@@ -1,0 +1,148 @@
+{
+  "topicSlug": "pannelli-di-categorie-ed-eccezioni",
+  "chapterNumber": 10,
+  "title": "Veicoli ammessi ed eccezioni",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 83, 104, 116, 120, 121 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 10006, 10025 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "pce-scopo",
+      "text": "I segnali possono essere muniti di pannelli integrativi per limitarne l'efficacia a talune categorie di utenti.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 1 lett. c",
+      "quote": "I segnali possono essere muniti di pannelli integrativi nei seguenti casi: … c) per limitare l'efficacia dei segnali a talune categorie di utenti"
+    },
+    {
+      "id": "pce-modello",
+      "text": "Il pannello delle eccezioni o limitazioni (modello II.4) concede una deroga alla prescrizione per una o più categorie di utenti, oppure ne limita la validità.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 7",
+      "quote": "Il modello II.4 indica ECCEZIONI O LIMITAZIONI, cioè autorizza una deroga alla prescrizione per una o più categorie di utenti, ovvero ne limita la validità."
+    },
+    {
+      "id": "pce-limitata",
+      "text": "Quando la prescrizione è limitata a una o più categorie, nel pannello ci sono i loro simboli neri su fondo bianco.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 7",
+      "quote": "Quando la prescrizione è limitata ad una o più categorie i relativi simboli sono inseriti in nero su fondo bianco (modello II.4/a)."
+    },
+    {
+      "id": "pce-eccetto",
+      "text": "Quando si vuole concedere la deroga a una o più categorie, i loro simboli neri su fondo bianco sono preceduti dalla parola «eccetto».",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 7",
+      "quote": "Quando invece si intende concedere la deroga ad una o più categorie, i relativi simboli neri su fondo bianco sono preceduti dalla parola eccetto (modello II.4/b)."
+    },
+    {
+      "id": "pce-prescrizione",
+      "text": "Se una prescrizione è limitata a una o più categorie di veicoli si usa il pannello II.4/a; per concedere una deroga si usa il pannello II.4/b, con il simbolo preceduto da «eccetto».",
+      "source": "reg-art-104",
+      "ref": "art. 104 c. 6",
+      "quote": "Qualora la prescrizione sia limitata contemporaneamente ad una o più categorie di veicoli, i relativi simboli sono inseriti in un pannello integrativo modello II.4/a. Se si intende concedere la deroga ad una o più categorie di veicoli si usa il pannello integrativo modello II.4/b col simbolo preceduto dalla parola eccetto."
+    },
+    {
+      "id": "pce-prescrizione-tipi",
+      "text": "I segnali di prescrizione comprendono i segnali di divieto e quelli di obbligo.",
+      "source": "reg-art-104",
+      "ref": "art. 104 c. 1",
+      "quote": "I segnali che comportano prescrizioni imposte dall'autorità competente agli utenti della strada si suddividono in: a) SEGNALI DI PRECEDENZA; b) SEGNALI DI DIVIETO; c) SEGNALI DI OBBLIGO."
+    },
+    {
+      "id": "pce-obbligo",
+      "text": "I segnali di obbligo valgono per tutti gli utenti, salvo deroghe indicate con il pannello modello II.4.",
+      "source": "reg-art-121",
+      "ref": "art. 121 c. 3",
+      "quote": "I segnali di obbligo sono diretti a tutti gli utenti, salvo deroghe indicate mediante pannello integrativo modello II.4."
+    },
+    {
+      "id": "pce-tutti-veicoli",
+      "text": "Il divieto di transito e il senso vietato sono segnali di divieto che riguardano la circolazione di tutti i veicoli.",
+      "source": "reg-art-116",
+      "ref": "art. 116 c. 1 lett. a, b",
+      "quote": "I segnali di divieto relativi alla circolazione di tutti i veicoli sono: a) il segnale DIVIETO DI TRANSITO (fig. II.46); b) il segnale SENSO VIETATO (fig. II.47);"
+    },
+    {
+      "id": "pce-fermata",
+      "text": "Il divieto di fermata indica i luoghi dove sono vietate la sosta e la fermata.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. b",
+      "quote": "il segnale DIVIETO DI FERMATA (fig. II.75). Deve essere usato per indicare i luoghi dove in assenza di iscrizioni integrative sono vietate in permanenza la sosta e la fermata"
+    },
+    {
+      "id": "pce-parcheggio",
+      "text": "Il segnale di parcheggio può avere pannelli integrativi che indicano, con valore di prescrizione, le categorie ammesse o escluse.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. c",
+      "quote": "Il segnale può essere corredato da pannelli integrativi per indicare con valore prescrittivo: … nonché categorie ammesse o escluse."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Sotto un segnale può esserci un pannello con il disegno di un veicolo. Ti dice per chi vale il segnale: non annuncia un'officina, un distributore o un parcheggio per mezzi pesanti. Da solo non significa niente: completa un segnale, di divieto o di obbligo."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/126.gif",
+      "name": "Pannello con il simbolo dell'autoarticolato (nero su bianco, senza scritte)",
+      "explanation": "Limita il segnale a cui è abbinato alla sola categoria disegnata: qui gli autoarticolati."
+    },
+    {
+      "type": "heading",
+      "text": "Solo il disegno: vale per loro"
+    },
+    {
+      "type": "text",
+      "text": "Se il pannello ha solo il simbolo, il segnale vale soltanto per quei veicoli. Divieto di transito con l'autoarticolato: il transito è vietato agli autoarticolati, non permesso. Gli altri veicoli passano."
+    },
+    {
+      "type": "text",
+      "text": "Divieto di sosta con l'autoarticolato: la sosta è vietata agli autoarticolati. Divieto di fermata con lo stesso disegno: a quei veicoli sono vietate la fermata e quindi anche la sosta."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/941.gif",
+      "name": "Divieto di sosta con pannello dell'autoarticolato",
+      "explanation": "La sosta è vietata ai soli autoarticolati: il pannello limita il divieto a quella categoria."
+    },
+    {
+      "type": "heading",
+      "text": "Con «eccetto»: tutti tranne loro"
+    },
+    {
+      "type": "text",
+      "text": "Se sopra il disegno c'è la parola «eccetto», è il contrario: il segnale vale per tutti, ma non per quella categoria. Con l'autobus, l'eccezione riguarda tutti gli autobus, non solo quelli urbani."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/967.gif",
+      "name": "Senso vietato con pannello «eccetto» e simbolo dell'autobus",
+      "explanation": "Il senso vietato vale per tutti i veicoli tranne gli autobus, a cui il pannello concede la deroga."
+    },
+    {
+      "type": "text",
+      "text": "Senso vietato «eccetto autobus»: gli autobus possono entrare, gli altri no. Non vieta l'accesso o il transito agli autobus. Parcheggio «eccetto autobus»: possono parcheggiare tutti i veicoli tranne gli autobus."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Solo il disegno: il segnale vale solo per quei veicoli.",
+        "«Eccetto» + disegno: il segnale vale per tutti tranne quei veicoli.",
+        "Il pannello non sta da solo: completa un segnale di divieto o di obbligo."
+      ]
+    }
+  ]
+}

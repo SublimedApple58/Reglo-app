@@ -1,0 +1,142 @@
+{
+  "topicSlug": "pannelli-di-inizio-continuazione-e-fine",
+  "chapterNumber": 10,
+  "title": "Inizio, continuazione e fine",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 83, 84, 104, 119, 120 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 10007, 10008, 10009 con le loro figure, per il verso delle frecce che la norma non descrive. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "pif-modello",
+      "text": "Il pannello modello II.5 indica l'inizio, la continuazione o la fine di una prescrizione, di un pericolo o di un'indicazione.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 8",
+      "quote": "Il modello II.5 indica: l'INIZIO, la CONTINUAZIONE, la FINE di una prescrizione, di un pericolo o di una indicazione"
+    },
+    {
+      "id": "pif-inizio",
+      "text": "Il pannello di inizio si usa quando è opportuno evidenziare il punto d'inizio, perché di solito il concetto di inizio è già implicito nel segnale.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 8",
+      "quote": "L'uso del pannello INIZIO deve essere limitato ai casi in cui sia opportuno evidenziare la circostanza, essendo generalmente implicito in ciascun segnale il concetto di inizio"
+    },
+    {
+      "id": "pif-ripetuti",
+      "text": "I segnali di prescrizione possono essere ripetuti in formato ridotto con il pannello di continuazione (modelli II.5/a2, II.5/b2).",
+      "source": "reg-art-104",
+      "ref": "art. 104 c. 4",
+      "quote": "I segnali di prescrizione … possono essere ripetuti anche in formato ridotto muniti di un pannello integrativo modello II.5/a2, II.5/b2."
+    },
+    {
+      "id": "pif-fine-prescrizione",
+      "text": "Salvo i casi in cui esiste uno specifico segnale di fine, il termine di una prescrizione si indica con lo stesso segnale munito del pannello di fine (modelli II.5/a3, II.5/b3).",
+      "source": "reg-art-104",
+      "ref": "art. 104 c. 5",
+      "quote": "Salvo i casi previsti dal presente regolamento, nei quali esista uno specifico segnale di FINE, il termine di una prescrizione va indicato con lo stesso segnale, munito di pannello integrativo modello II.5/a3 o II.5/b3"
+    },
+    {
+      "id": "pif-fine-pericolo",
+      "text": "Quando la lunghezza del tratto pericoloso non è chiara, la fine del pericolo può essere segnalata con lo stesso segnale e il pannello di fine.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 6",
+      "quote": "Quando l'estesa di un tratto di strada interessata dal pericolo segnalato non è chiaramente individuabile, il termine del pericolo può essere segnalato mediante lo stesso segnale integrato dal pannello FINE (modelli II.5/a3, II.5/b3)."
+    },
+    {
+      "id": "pif-sosta",
+      "text": "Per indicare l'inizio, la ripetizione e la fine dei divieti di sosta e di fermata si usano i pannelli modello II.5.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 2",
+      "quote": "Le iscrizioni poste sul pannello integrativo dei divieti di sosta e di fermata … Per indicarne l'inizio, la ripetizione e la fine, si adottano pannelli integrativi modello II.5."
+    },
+    {
+      "id": "pif-fine-sorpasso",
+      "text": "Il segnale fine divieto di sorpasso indica la fine del divieto di sorpasso per tutti i veicoli.",
+      "source": "reg-art-119",
+      "ref": "art. 119 c. 1 lett. c",
+      "quote": "il segnale FINE DIVIETO DI SORPASSO (fig. II.72). Indica la fine del divieto di sorpasso per tutti i veicoli."
+    },
+    {
+      "id": "pif-fermata",
+      "text": "Il divieto di fermata indica i luoghi dove sono vietate la sosta e la fermata.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. b",
+      "quote": "il segnale DIVIETO DI FERMATA (fig. II.75). Deve essere usato per indicare i luoghi dove in assenza di iscrizioni integrative sono vietate in permanenza la sosta e la fermata"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Sotto un segnale può esserci un pannello con sole frecce, senza numeri. Non indica una salita o una discesa, un senso unico o doppio, una direzione obbligatoria o una corsia per autobus. Dice dove sei rispetto al tratto in cui vale il segnale: all'inizio, nel mezzo o alla fine."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/129.gif",
+      "name": "Pannelli di continuazione: freccia su e giù (A, verticale); frecce a sinistra e a destra (B, orizzontale)",
+      "explanation": "Indicano la continuazione della prescrizione, del pericolo o dell'indicazione del segnale a cui sono abbinati."
+    },
+    {
+      "type": "heading",
+      "text": "Il pannello verticale"
+    },
+    {
+      "type": "text",
+      "text": "Leggi le frecce come se il tratto fosse davanti a te. Freccia in su: qui inizia. Frecce in su e in giù: il segnale vale prima e dopo questo punto, continua. Freccia in giù: qui finisce."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/128.gif",
+      "name": "Pannelli di inizio: freccia in su (A, verticale); freccia a sinistra (B, orizzontale)",
+      "explanation": "Evidenziano il punto d'inizio della prescrizione, del pericolo o dell'indicazione del segnale a cui sono abbinati."
+    },
+    {
+      "type": "text",
+      "text": "Divieto di sosta, di fermata o percorso pedonale con la freccia in su: qui comincia il divieto o il viale pedonale. Con le due frecce il divieto di sosta, di sorpasso, di fermata o il limite di 80 continuano: la fermata è vietata sia prima sia dopo il segnale. Il divieto di sosta con la freccia in giù finisce lì."
+    },
+    {
+      "type": "heading",
+      "text": "Il pannello orizzontale"
+    },
+    {
+      "type": "text",
+      "text": "Il pannello steso in orizzontale ha frecce laterali. Freccia a sinistra: inizio. Frecce a sinistra e a destra: continuazione. Freccia a destra: fine."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/130.gif",
+      "name": "Pannelli di fine: freccia in giù (A, verticale); freccia a destra (B, orizzontale)",
+      "explanation": "Indicano la fine della prescrizione, del pericolo o dell'indicazione del segnale a cui sono abbinati."
+    },
+    {
+      "type": "text",
+      "text": "Parcheggio con la freccia a sinistra: inizia l'area di parcheggio; con le due frecce l'area continua; con la freccia a destra finisce. Strada sdrucciolevole con le due frecce: continua; con la freccia a destra: finisce. Divieto di fermata con la freccia a destra: lì termina il divieto."
+    },
+    {
+      "type": "heading",
+      "text": "Quando finisce il pericolo"
+    },
+    {
+      "type": "text",
+      "text": "Il pannello di fine va anche sotto i segnali di pericolo e di lavori. Strada deformata o lavori con la freccia in giù: lì finisce la strada deformata o il cantiere. Alcuni divieti hanno un segnale di fine tutto loro: il cerchio bianco con la barra nera sopra le due auto è la fine del divieto di sorpasso, non la sua continuazione."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Verticale: su = inizio, su e giù = continua, giù = fine.",
+        "Orizzontale: sinistra = inizio, sinistra e destra = continua, destra = fine.",
+        "Le frecce non indicano direzioni da seguire né sensi di marcia."
+      ]
+    }
+  ]
+}

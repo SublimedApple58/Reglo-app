@@ -1,0 +1,242 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:39:20.755Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 20957,
+    "outputTokens": 3738,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1463
+  },
+  "answers": [
+    {
+      "id": 94788,
+      "answer": "V",
+      "evidence": "più avanti c'è stato un incidente | Diminuisci la velocità e preparati a passare in uno spazio stretto"
+    },
+    {
+      "id": 94789,
+      "answer": "V",
+      "evidence": "la carreggiata può essere occupata da veicoli incidentati"
+    },
+    {
+      "id": 94790,
+      "answer": "V",
+      "evidence": "la carreggiata può essere occupata da veicoli incidentati"
+    },
+    {
+      "id": 94791,
+      "answer": "V",
+      "evidence": "più avanti c'è stato un incidente | Diminuisci la velocità e preparati a passare in uno spazio stretto"
+    },
+    {
+      "id": 94792,
+      "answer": "F",
+      "evidence": "Non indica strada sdrucciolevole"
+    },
+    {
+      "id": 94793,
+      "answer": "F",
+      "evidence": "non ti chiede di fermarti e dare precedenza"
+    },
+    {
+      "id": 94794,
+      "answer": "F",
+      "evidence": "Vale su qualsiasi strada, non solo in autostrada."
+    },
+    {
+      "id": 94795,
+      "answer": "F",
+      "evidence": "non è un divieto di sosta"
+    },
+    {
+      "id": 94796,
+      "answer": "F",
+      "evidence": "né un'officina per auto incidentate"
+    },
+    {
+      "id": 94797,
+      "answer": "F",
+      "evidence": "e non dice di accendere le luci"
+    },
+    {
+      "id": 94829,
+      "answer": "V",
+      "evidence": "traffico intenso, colonne di veicoli lenti o fermi"
+    },
+    {
+      "id": 94830,
+      "answer": "V",
+      "evidence": "traffico intenso, colonne di veicoli lenti o fermi"
+    },
+    {
+      "id": 94831,
+      "answer": "V",
+      "evidence": "Lo trovi per esempio all'ingresso dell'autostrada"
+    },
+    {
+      "id": 94832,
+      "answer": "V",
+      "evidence": "Usa prudenza per non tamponare chi è fermo in coda"
+    },
+    {
+      "id": 94833,
+      "answer": "V",
+      "evidence": "così puoi anche decidere di uscire e cambiare strada"
+    },
+    {
+      "id": 94834,
+      "answer": "F",
+      "evidence": "Non è un parcheggio"
+    },
+    {
+      "id": 94835,
+      "answer": "F",
+      "evidence": "non parla di Telepass o di senso unico"
+    },
+    {
+      "id": 94836,
+      "answer": "F",
+      "evidence": "non parla di Telepass o di senso unico"
+    },
+    {
+      "id": 94837,
+      "answer": "F",
+      "evidence": "non obbliga a sorpassare a sinistra"
+    },
+    {
+      "id": 94838,
+      "answer": "F",
+      "evidence": "tieni la distanza di sicurezza: non va accorciata"
+    },
+    {
+      "id": 94839,
+      "answer": "F",
+      "evidence": "né a procedere a passo d'uomo"
+    },
+    {
+      "id": 94875,
+      "answer": "V",
+      "evidence": "è un tratto in salita, a volte ripida, dove i camion rallentano e vanno piano"
+    },
+    {
+      "id": 94876,
+      "answer": "V",
+      "evidence": "è un tratto in salita, a volte ripida, dove i camion rallentano e vanno piano"
+    },
+    {
+      "id": 94877,
+      "answer": "V",
+      "evidence": "fai attenzione ai veicoli pesanti lenti che puoi trovarti davanti all'improvviso"
+    },
+    {
+      "id": 94878,
+      "answer": "V",
+      "evidence": "Segnale: Salita ripida (10%) con pannello autocarri in rallentamento. Il triangolo annuncia una salita ripida; il pannello spiega che lì ci sono autocarri in rallentamento. | Modera la velocità e fai attenzione ai veicoli pesanti lenti"
+    },
+    {
+      "id": 94879,
+      "answer": "V",
+      "evidence": "Modera la velocità e fai attenzione ai veicoli pesanti lenti che puoi trovarti davanti all'improvviso"
+    },
+    {
+      "id": 94880,
+      "answer": "F",
+      "evidence": "non chiude la strada per un tamponamento"
+    },
+    {
+      "id": 94881,
+      "answer": "F",
+      "evidence": "Non vieta il sorpasso dei camion"
+    },
+    {
+      "id": 94882,
+      "answer": "F",
+      "evidence": "e non riguarda i traghetti"
+    },
+    {
+      "id": 94883,
+      "answer": "F",
+      "evidence": "La distanza di sicurezza non si accorcia."
+    },
+    {
+      "id": 94884,
+      "answer": "F",
+      "evidence": "non dice di accendere le luci"
+    },
+    {
+      "id": 94885,
+      "answer": "F",
+      "evidence": "di suonare il clacson o di farsi trainare"
+    },
+    {
+      "id": 94886,
+      "answer": "F",
+      "evidence": "di suonare il clacson o di farsi trainare"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2012,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

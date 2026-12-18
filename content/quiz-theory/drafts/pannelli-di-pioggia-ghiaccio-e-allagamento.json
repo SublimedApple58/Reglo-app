@@ -1,0 +1,127 @@
+{
+  "topicSlug": "pannelli-di-pioggia-ghiaccio-e-allagamento",
+  "chapterNumber": 10,
+  "title": "Pioggia, ghiaccio e allagamento",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 83, 93 (snapshot Normattiva); CdS art. 141; D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 10014, 10017, 10018 con le loro figure, per le condotte che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ppg-modello",
+      "text": "Il pannello modello II.6 spiega con simboli o brevi scritte il significato del segnale principale, oppure aggiunge un'indicazione che lo precisa.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 9",
+      "quote": "Il modello II.6 indica, mediante simboli o concisa iscrizione, la spiegazione del significato del segnale principale, ovvero aggiunge una indicazione o esplicitazione al fine di ampliare o specificare utilmente il significato del segnale stesso"
+    },
+    {
+      "id": "ppg-onde",
+      "text": "Nel pannello modello II.6/e le onde azzurre significano zona soggetta ad allagamento.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Onde azzurre Zona soggetta ad allagamento modello II.6/e"
+    },
+    {
+      "id": "ppg-ghiaccio",
+      "text": "Nel pannello modello II.6/h i cristalli di ghiaccio significano strada sdrucciolevole per ghiaccio.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Cristalli di ghiaccio Strada sdrucciolevole … per ghiaccio modello II.6/h"
+    },
+    {
+      "id": "ppg-pioggia",
+      "text": "Nel pannello modello II.6/i la nuvola con le gocce significa strada sdrucciolevole per pioggia.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Nuvola con gocce Strada sdrucciolevole … per pioggia modello II.6/i"
+    },
+    {
+      "id": "ppg-sdrucciolevole",
+      "text": "Il segnale strada sdrucciolevole presegnala un tratto di carreggiata che in particolari condizioni può essere più sdrucciolevole del normale.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 1",
+      "quote": "Il segnale STRADA SDRUCCIOLEVOLE (fig. II.22) deve essere usato per presegnalare un tratto della carreggiata che in particolari condizioni può presentare una superficie sdrucciolevole in misura superiore al normale."
+    },
+    {
+      "id": "ppg-condizioni",
+      "text": "Le condizioni particolari, soprattutto pioggia e gelo, si indicano con i pannelli integrativi: per pioggia e gelo i pannelli II.6/h e II.6/i.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 2",
+      "quote": "Le particolari condizioni, consistenti prevalentemente in pioggia, gelo o altre cause localizzate, devono essere indicate mediante i pannelli integrativi modello II.6 unitamente a quelli integrativi modello II.2 e modello II.5. Per pioggia e gelo si devono utilizzare i pannelli II.6/h e II.6/i"
+    },
+    {
+      "id": "ppg-velocita",
+      "text": "Il conducente deve regolare la velocità tenendo conto delle condizioni della strada, per evitare ogni pericolo per la sicurezza delle persone e delle cose.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Alcuni pannelli non portano numeri ma un disegno: spiegano il pericolo del segnale sopra, o lo annunciano da soli. Tre riguardano l'acqua: onde, ghiaccio e pioggia. Non indicano piscine, piste da sci, autolavaggi o stazioni meteo: ti dicono che la strada, in certe condizioni, diventa pericolosa."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/139.gif",
+      "name": "Pannello strada sdrucciolevole per pioggia (nuvola grigia con gocce)",
+      "explanation": "Indica un tratto di strada che con la pioggia può diventare sdrucciolevole."
+    },
+    {
+      "type": "heading",
+      "text": "Con la pioggia"
+    },
+    {
+      "type": "text",
+      "text": "La nuvola con le gocce indica un tratto che quando piove diventa sdrucciolevole, più del normale: può esserci anche fango. Quando piove rallenta e aumenta la distanza da chi ti precede, perché per fermarti ti serve più strada. Non è una zona dove piove spesso e non parla di polvere, pietre o carichi persi dai camion."
+    },
+    {
+      "type": "heading",
+      "text": "Con il ghiaccio"
+    },
+    {
+      "type": "text",
+      "text": "I cristalli bianchi su fondo blu indicano strada sdrucciolevole per ghiaccio. Con il freddo, o quando c'è neve, in quel tratto può formarsi il ghiaccio: guida con particolare prudenza. Non è una zona dove nevica spesso, non porta a impianti di risalita, piste da sci o alle Alpi e non parla di luci o abbaglianti."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/916.gif",
+      "name": "Strada sdrucciolevole con pannello per ghiaccio (cristalli bianchi su fondo blu)",
+      "explanation": "Presegnala un tratto di carreggiata che può essere più sdrucciolevole del normale a causa del ghiaccio."
+    },
+    {
+      "type": "heading",
+      "text": "Con l'allagamento"
+    },
+    {
+      "type": "text",
+      "text": "Le onde azzurre indicano una zona soggetta ad allagamento: con la pioggia forte, o una forte mareggiata vicino al mare, l'acqua può coprire la carreggiata. Il pannello dice che sei in un tratto che può allagarsi. Non indica neve, nebbia, banchine cedevoli o dossi, e non vieta il transito a chi trasporta prodotti inquinanti."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/904.gif",
+      "name": "Cunetta con pannello delle onde azzurre (zona soggetta ad allagamento)",
+      "explanation": "Il pannello delle onde azzurre spiega il segnale: quel tratto di strada è una zona soggetta ad allagamento."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Nuvola con gocce = sdrucciolevole per pioggia: rallenta e tieni più distanza.",
+        "Cristalli di ghiaccio = sdrucciolevole per ghiaccio, con il freddo o la neve.",
+        "Onde azzurre = la strada può allagarsi con pioggia forte o mareggiata."
+      ]
+    }
+  ]
+}
