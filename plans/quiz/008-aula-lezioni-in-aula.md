@@ -193,7 +193,8 @@ Le 5 domande hanno avuto risposta il 18/12/2026: vedi «Decisioni di Tiziano» i
   - 2b argomento 11 (Velocità): lezione di studio dei temi + lezione in aula;
   - 2c argomento 14 (Precedenza agli incroci): idem;
   - 2d anteprime a 1440 px in `/tmp/hiro-anteprime/aula-lezioni/fase2/`.
-- **Prossimo passo**: 2a.
+  - fatto in 2a: campo `sign.explanation` (schema `quiz-theory-blocks.ts`, obbligatorio in studio-v2, entra nel testo letto dal verificatore, giudicato contro nome del segnale + claims del tema: `signSupportItems`, indice 2000+blocco), foglio dell'anteprima, test, guida aggiornata (commit 9e31da44).
+- **Prossimo passo**: 5 agenti al lavoro (spiegazioni argomento 2; argomento 11 in 2 gruppi; argomento 14 in 2 gruppi). Poi: gate con verificatore un tema alla volta, correzioni, lezioni in aula ch11 e ch14, anteprime a 1440.
 - **Metodo che ha funzionato** (per le fasi 5–7): guide di scrittura in `plans/quiz/008-guida-lezione-di-studio.md` e `008-guida-lezione-in-aula.md` (scritte per l'argomento 2: per gli altri si cambiano argomento e scaletta): citazioni con il verbo che regge la regola, claim mai più larga della citazione, frasi senza norma come condotta e non come obbligo.
 - **Decisioni**:
   - lezione di studio riscritta, lezione in aula separata;
