@@ -96,7 +96,6 @@ describe('splitLeadingHeading', () => {
 });
 
 describe('quoteFoundIn con più pezzi (piano 008)', () => {
-  const { quoteFoundIn } = require('@/lib/autoscuole/quiz-theory-text');
   const law = '1. È vietato il sorpasso: a) in prossimità delle intersezioni; b) dei veicoli fermi presso gli attraversamenti pedonali.';
   it('pezzi nell\'ordine del testo', () => {
     expect(quoteFoundIn('È vietato il sorpasso … dei veicoli fermi presso gli attraversamenti pedonali', law)).toBe(true);
