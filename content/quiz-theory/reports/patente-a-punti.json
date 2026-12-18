@@ -1,0 +1,123 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "patente-a-punti",
+  "checkedAt": "2026-12-18T22:33:02.539Z",
+  "blocksHash": "c9f6f196db866c7be3795b8d68fcad68734c159dd20d9e796c1c2d966014189c",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 32,
+    "total": 32,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 9,
+    "total": 9,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-126-bis",
+        "ref": "art. 126-bis c. 1",
+        "quote": "All'atto del rilascio della patente viene attribuito un punteggio di venti punti.",
+        "textHash": "de39833ff492c3cf64c7a3ca4336e8944a66d0d2d700d49e75a917002cc145fd",
+        "found": true,
+        "claim": "pp-venti"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-126-bis",
+        "ref": "art. 126-bis c. 1",
+        "quote": "Tale punteggio, annotato nell'anagrafe nazionale degli abilitati alla guida di cui agli articoli 225 e 226, subisce decurtazioni, nella misura indicata nella tabella allegata, a seguito della comunicazione all'anagrafe di cui sopra della violazione di una delle norme per le quali è prevista la sanzione amministrativa accessoria della sospensione della patente ovvero di una tra le norme di comportamento di cui al titolo V, indicate nella tabella medesima.",
+        "textHash": "de39833ff492c3cf64c7a3ca4336e8944a66d0d2d700d49e75a917002cc145fd",
+        "found": true,
+        "claim": "pp-decurtazioni"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-126-bis",
+        "ref": "art. 126-bis c. 1-bis",
+        "quote": "Qualora vengano accertate contemporaneamente più violazioni delle norme di cui al comma 1 possono essere decurtati un massimo di quindici punti. Le disposizioni del presente comma non si applicano nei casi in cui è prevista la sospensione o la revoca della patente.",
+        "textHash": "de39833ff492c3cf64c7a3ca4336e8944a66d0d2d700d49e75a917002cc145fd",
+        "found": true,
+        "claim": "pp-quindici"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-126-bis",
+        "ref": "art. 126-bis c. 4",
+        "quote": "Fatti salvi i casi previsti dal comma 5 e purché il punteggio non sia esaurito, la frequenza ai corsi di aggiornamento, organizzati dalle autoscuole ovvero da soggetti pubblici o privati a ciò autorizzati dal Dipartimento per i trasporti terrestri, consente di riacquistare sei punti. … La riacquisizione di punti avviene all'esito di una prova di esame.",
+        "textHash": "de39833ff492c3cf64c7a3ca4336e8944a66d0d2d700d49e75a917002cc145fd",
+        "found": true,
+        "claim": "pp-corsi"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-126-bis",
+        "ref": "art. 126-bis c. 4",
+        "quote": "Per i titolari di certificato di abilitazione professionale e unitamente di patente B, C, C+E, D, D+E, la frequenza di specifici corsi di aggiornamento consente di recuperare 9 punti.",
+        "textHash": "de39833ff492c3cf64c7a3ca4336e8944a66d0d2d700d49e75a917002cc145fd",
+        "found": true,
+        "claim": "pp-corsi-pro"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-126-bis",
+        "ref": "art. 126-bis c. 5",
+        "quote": "Salvo il caso di perdita totale del punteggio di cui al comma 6, la mancanza, per il periodo di due anni, di violazioni di una norma di comportamento da cui derivi la decurtazione del punteggio, determina l'attribuzione del completo punteggio iniziale, entro il limite dei venti punti.",
+        "textHash": "de39833ff492c3cf64c7a3ca4336e8944a66d0d2d700d49e75a917002cc145fd",
+        "found": true,
+        "claim": "pp-due-anni"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-126-bis",
+        "ref": "art. 126-bis c. 5",
+        "quote": "Per i titolari di patente con almeno venti punti, la mancanza, per il periodo di due anni, della violazione di una norma di comportamento da cui derivi la decurtazione del punteggio, determina l'attribuzione di un credito di due punti, fino a un massimo di dieci punti.",
+        "textHash": "de39833ff492c3cf64c7a3ca4336e8944a66d0d2d700d49e75a917002cc145fd",
+        "found": true,
+        "claim": "pp-bonus"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-126-bis",
+        "ref": "art. 126-bis c. 6",
+        "quote": "Alla perdita totale del punteggio, il titolare della patente deve sottoporsi all'esame di idoneità tecnica di cui all'articolo 128. … dispone la revisione della patente di guida.",
+        "textHash": "de39833ff492c3cf64c7a3ca4336e8944a66d0d2d700d49e75a917002cc145fd",
+        "found": true,
+        "claim": "pp-zero"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 8,
+    "total": 8,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2582 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 10557,
+    "outputTokens": 3044,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0858
+  }
+}

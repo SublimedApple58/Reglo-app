@@ -4,6 +4,7 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "@/db/prisma";
 import { getSignedAssetUrl } from "@/lib/storage/r2";
 import { lessonFigureUrl } from "@/lib/aula/lesson-figures";
+import { topicCoverScene } from "@/lib/aula/topic-covers";
 import type { TheoryBlock } from "@/lib/autoscuole/quiz-theory-blocks";
 import {
   argumentKey,
@@ -209,6 +210,8 @@ export async function theoryChapter(actor: QuizActor, chapterNumber: number) {
       customized: t.companyCopies.length > 0,
       progress: topicProgress(t.arguments, progress),
       coverUrl: covers.get(t.id) ?? null,
+      // Senza figura: il fotogramma di una scena di Aula (mai miniature vuote).
+      coverScene: covers.get(t.id) ? null : topicCoverScene(chapterNumber, t.slug),
     })),
   };
 }

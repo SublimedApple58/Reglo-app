@@ -1,0 +1,193 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "patenti-am-e-a1",
+  "checkedAt": "2026-12-18T22:32:45.859Z",
+  "blocksHash": "314c52c97a02fea24f4a8177b1f817469f8065fb97f06f307a9838296c628a53",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 20,
+    "total": 20,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 17,
+    "total": 17,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. a n. 1",
+        "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati: … a) AM: … ciclomotori a due ruote (categoria L1e) con velocità massima di costruzione non superiore a 45 km/h, la cui cilindrata è inferiore o uguale a 50 cm&sup3; se a combustione interna, oppure la cui potenza nominale continua massima è inferiore o uguale a 4 kW per i motori elettrici",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "am-due-ruote"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. a n. 2",
+        "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati: … a) AM: … veicoli a tre ruote (categoria L2e) aventi una velocità massima per costruzione non superiore a 45 km/h e caratterizzati da un motore, la cui cilindrata è inferiore o uguale a 50 cm&sup3; se ad accensione comandata",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "am-tre-ruote"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. a n. 3",
+        "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati: … a) AM: … quadricicli leggeri la cui massa a vuoto è inferiore o pari a 350 kg (categoria L6e), esclusa la massa delle batterie per i veicoli elettrici, la cui velocità massima per costruzione è inferiore o uguale a 45 km/h e la cui cilindrata del motore è inferiore o pari a 50 cm&sup3; per i motori ad accensione comandata",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "am-quadricicli"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-115",
+        "ref": "art. 115 c. 1 lett. a n. 2",
+        "quote": "chi guida veicoli o conduce animali deve essere idoneo per requisiti fisici e psichici e aver compiuto: a) anni quattordici per guidare: … sul territorio nazionale, veicoli cui abilita la patente di guida della categoria AM, purché non trasportino altre persone oltre al conducente",
+        "textHash": "459259ec991d72129ff8f925746670b849827eced541bdebea78dcaad0be5c3e",
+        "found": true,
+        "claim": "am-14"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-115",
+        "ref": "art. 115 c. 1 lett. b",
+        "quote": "b) anni sedici per guidare: 1) veicoli cui abilita la patente di guida della categoria AM; 2) veicoli cui abilita la patente di guida della categoria A1",
+        "textHash": "459259ec991d72129ff8f925746670b849827eced541bdebea78dcaad0be5c3e",
+        "found": true,
+        "claim": "am-a1-16"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-170",
+        "ref": "art. 170 c. 2",
+        "quote": "Sui ciclomotori è vietato il trasporto di altre persone oltre al conducente, salvo che il posto per il passeggero sia espressamente indicato nel certificato di circolazione e che il conducente abbia età superiore a sedici anni.",
+        "textHash": "fb16fcb3a4b77faffbc6349d09fdcf31239a6670a061bf3e7e3d45994740a27f",
+        "found": true,
+        "claim": "am-passeggero"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 2",
+        "quote": "Per sostenere gli esami di idoneità per la patente di guida occorre presentare apposita domanda al competente ufficio del Dipartimento per i trasporti, la navigazione ed i sistemi informativi e statistici ed essere in possesso dei requisiti fisici e psichici prescritti.",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "am-esami"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 6",
+        "quote": "La validità della patente può essere estesa dal competente ufficio del Dipartimento per i trasporti, la navigazione ed i sistemi informativi e statistici, previo accertamento dei requisiti fisici e psichici ed esame, a categorie di patente diversa da quella posseduta.",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "am-estensione"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. b n. 1",
+        "quote": "b) A1: 1) motocicli di cilindrata massima di 125 cm&sup3;, di potenza massima di 11 kW e con un rapporto potenza/peso non superiore a 0,1 kW/kg",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "a1-moto"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. b n. 2",
+        "quote": "b) A1: 1) motocicli di cilindrata massima … tricicli di potenza non superiore a 15 kW",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "a1-tricicli"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. d n. 2",
+        "quote": "d) A: 1) motocicli, ossia veicoli a due ruote … tricicli di potenza superiore a 15 kW",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "a1-tricicli-oltre"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-115",
+        "ref": "art. 115 c. 1 lett. e n. 1",
+        "quote": "anni ventuno per guidare: 1) tricicli cui abilita la patente di guida della categoria A",
+        "textHash": "459259ec991d72129ff8f925746670b849827eced541bdebea78dcaad0be5c3e",
+        "found": true,
+        "claim": "a1-tricicli-21"
+      },
+      {
+        "index": 1012,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. e",
+        "quote": "B1: quadricicli diversi da quelli di cui alla lettera a), numero 3), la cui massa a vuoto è inferiore o pari a 400 kg (categoria L7e) (550 kg per i veicoli destinati al trasporto di merci), esclusa la massa delle batterie per i veicoli elettrici, e la cui potenza massima netta del motore è inferiore o uguale a 15 kW.",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "am-b1"
+      },
+      {
+        "index": 1013,
+        "source": "cds-art-124",
+        "ref": "art. 124 c. 1 lett. a",
+        "quote": "occorre avere ottenuto una delle patenti di cui all'articolo 116, comma 3, e precisamente: a) della categoria A1, per la guida delle macchine agricole o dei loro complessi che non superino i limiti di sagoma e di peso stabiliti dall'articolo 53, comma 4, e che non superino la velocità di 40 km/h",
+        "textHash": "fe6a1318f21286256c04bbf00dc88778461ff7b692d147cd4b1e51f27235913a",
+        "found": true,
+        "claim": "a1-agricole"
+      },
+      {
+        "index": 1014,
+        "source": "cds-art-53",
+        "ref": "art. 53 c. 4",
+        "quote": "4. I motoveicoli non possono superare 1,60 m di larghezza, 4,00 m di lunghezza e 2,50 m di altezza. La massa complessiva a pieno carico di un motoveicolo non può eccedere 2,5 t.",
+        "textHash": "bb99138e0dc20eba3dd01c6fd1d866471aa33bd4fa9c0f03929af3d2a9fb0ef0",
+        "found": true,
+        "claim": "a1-limiti-moto"
+      },
+      {
+        "index": 1015,
+        "source": "cds-art-124",
+        "ref": "art. 124 c. 1 lett. b-c",
+        "quote": "b) della categoria B, per la guida delle macchine agricole, diverse da quelle di cui alla lettera a), nonché delle macchine operatrici; c) della categoria C1, per le macchine operatrici eccezionali.",
+        "textHash": "fe6a1318f21286256c04bbf00dc88778461ff7b692d147cd4b1e51f27235913a",
+        "found": true,
+        "claim": "a1-operatrici"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 16,
+    "total": 16,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 12393,
+    "outputTokens": 2925,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0942
+  }
+}

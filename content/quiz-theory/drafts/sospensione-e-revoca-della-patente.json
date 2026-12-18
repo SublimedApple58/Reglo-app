@@ -1,0 +1,160 @@
+{
+  "topicSlug": "sospensione-e-revoca-della-patente",
+  "chapterNumber": 20,
+  "title": "Sospensione e revoca della patente",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 218, 219, 130, 142, 186, 189, 176, 117 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 20014, 20015 per i casi senza norma salvata (sequestro, assicurazione falsa, mancanze che non toccano la patente). Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sr-ritiro",
+      "text": "Quando il codice prevede la sanzione amministrativa accessoria della sospensione della patente per un periodo determinato, la patente è ritirata dall'agente o organo di polizia che accerta la violazione.",
+      "source": "cds-art-218",
+      "ref": "art. 218 c. 1",
+      "quote": "Nell'ipotesi in cui il presente codice prevede la sanzione amministrativa accessoria della sospensione della patente di guida per un periodo determinato, la patente è ritirata dall'agente od organo di polizia che accerta la violazione"
+    },
+    {
+      "id": "sr-prefetto",
+      "text": "Il prefetto emana l'ordinanza di sospensione indicando il periodo; al termine del periodo fissato la patente viene restituita dal prefetto.",
+      "source": "cds-art-218",
+      "ref": "art. 218 c. 2 e 4",
+      "quote": "Il prefetto, nei quindici giorni successivi, emana l'ordinanza di sospensione, indicando il periodo al quale si estende la sospensione stessa … Al termine del periodo di sospensione fissato, la patente viene restituita dal prefetto"
+    },
+    {
+      "id": "sr-velocita",
+      "text": "Chi supera di oltre 40 km/h, ma di non oltre 60 km/h, i limiti massimi di velocità subisce la sospensione della patente da uno a tre mesi; chi li supera di oltre 60 km/h, da sei a dodici mesi.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 9 e 9-bis",
+      "quote": "Chiunque supera di oltre 40 km/h ma di non oltre 60 km/h i limiti massimi di velocità è soggetto alla sanzione amministrativa … consegue la sanzione amministrativa accessoria della sospensione della patente di guida da uno a tre mesi … Chiunque supera di oltre 60 km/h i limiti massimi di velocità è soggetto alla sanzione amministrativa … amministrativa accessoria della sospensione della patente di guida da sei a dodici mesi"
+    },
+    {
+      "id": "sr-ebbrezza",
+      "text": "Chi guida in stato di ebbrezza è punito: con un tasso alcolemico oltre 0,5 e fino a 0,8 g/l segue la sospensione della patente da tre a sei mesi, oltre 0,8 e fino a 1,5 g/l da sei mesi a un anno.",
+      "source": "cds-art-186",
+      "ref": "art. 186 c. 2 lett. a e b",
+      "quote": "Chiunque guida in stato di ebbrezza è punito … ad un tasso alcolemico superiore a 0,5 e non superiore a 0,8 grammi per litro (g/l). All'accertamento della violazione consegue la sanzione amministrativa accessoria della sospensione della patente di guida da tre a sei mesi … qualora sia stato accertato un valore corrispondente ad un tasso alcolemico superiore a 0,8 e non superiore a 1,5 grammi per litro (g/l). All'accertamento del reato consegue in ogni caso la sanzione amministrativa accessoria della sospensione della patente di guida da sei mesi ad un anno"
+    },
+    {
+      "id": "sr-rifiuto",
+      "text": "Il conducente che rifiuta l'accertamento previsto dall'articolo sulla guida in stato di ebbrezza è punito, e la condanna comporta la sospensione della patente da sei mesi a due anni.",
+      "source": "cds-art-186",
+      "ref": "art. 186 c. 1 e 7",
+      "quote": "È vietato guidare in stato di ebbrezza in conseguenza dell'uso di bevande alcoliche. … in caso di rifiuto dell'accertamento di cui ai commi 3, 4 o 5, il conducente è punito con le pene di cui al comma 2, lettera c). La condanna per il reato di cui al periodo che precede comporta la sanzione amministrativa accessoria della sospensione della patente di guida per un periodo da sei mesi a due anni"
+    },
+    {
+      "id": "sr-soccorso",
+      "text": "In un incidente comunque ricollegabile al suo comportamento, chi non si ferma quando ci sono danni alle persone subisce la sospensione della patente da uno a tre anni; chi non presta l'assistenza occorrente ai feriti, da un anno e sei mesi a cinque anni.",
+      "source": "cds-art-189",
+      "ref": "art. 189 c. 1, 6 e 7",
+      "quote": "L'utente della strada, in caso di incidente comunque ricollegabile al suo comportamento, ha l'obbligo di fermarsi e di prestare l'assistenza occorrente a coloro che, eventualmente, abbiano subito danno alla persona. … in caso di incidente con danno alle persone, non ottempera all'obbligo di fermarsi, e` punito con la reclusione da sei mesi a tre anni. Si applica la sanzione amministrativa accessoria della sospensione della patente di guida da uno a tre anni … non ottempera all'obbligo di prestare l'assistenza occorrente alle persone ferite, e` punito con la reclusione da un anno a tre anni. Si applica la sanzione amministrativa accessoria della sospensione della patente di guida per un periodo non inferiore ad un anno e sei mesi e non superiore a cinque anni"
+    },
+    {
+      "id": "sr-emergenza",
+      "text": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade dell'art. 175 c. 1 è vietato circolare sulle corsie per la sosta di emergenza se non per arrestarsi o riprendere la marcia; alla violazione segue la sospensione della patente da due a sei mesi.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 1 lett. c e c. 22",
+      "quote": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade di cui all'art. 175, comma 1, è vietato: … c) circolare sulle corsie per la sosta di emergenza se non per arrestarsi o riprendere la marcia; … Quando si tratti di violazione delle disposizioni del comma 1, lettere c) e d), alla sanzione amministrativa pecuniaria consegue la sanzione amministrativa accessoria della sospensione della patente di guida per un periodo da due a sei mesi"
+    },
+    {
+      "id": "sr-neopatentati",
+      "text": "Per i primi tre anni dalla patente A2, A, B1 e B non si possono superare 100 km/h in autostrada e 90 km/h sulle extraurbane principali, e con la B non si possono guidare autoveicoli con potenza specifica oltre 75 kW/t; chi viola queste limitazioni subisce la sospensione della patente da due a otto mesi.",
+      "source": "cds-art-117",
+      "ref": "art. 117 c. 2, 2-bis e 5",
+      "quote": "Per i primi tre anni dal conseguimento della patente di categoria A2, A, B1 e B non è consentito il superamento della velocità di 100 km/h per le autostrade e di 90 km/h per le strade extraurbane principali. … Ai titolari di patente di guida di categoria B, per i primi tre anni dal rilascio, non è consentita la guida di autoveicoli aventi una potenza specifica, riferita alla tara, superiore a 75 kW/t. … viola le disposizioni di cui ai commi 2 e 2-bis è soggetto alla sanzione amministrativa … violazione importa la sanzione amministrativa accessoria della sospensione della validità della patente da due ad otto mesi"
+    },
+    {
+      "id": "sr-revoca-casi",
+      "text": "La patente è revocata quando il titolare non ha, con carattere permanente, i requisiti fisici e psichici prescritti; quando, sottoposto a revisione, risulta non più idoneo; quando ha ottenuto la sostituzione della patente con un'altra rilasciata da uno Stato estero.",
+      "source": "cds-art-130",
+      "ref": "art. 130 c. 1",
+      "quote": "La patente di guida è revocata dai competenti uffici competenti del Dipartimento per i trasporti terrestri: … a) quando il titolare non sia in possesso, con carattere permanente, dei requisiti fisici e psichici prescritti; … b) quando il titolare, sottoposto alla revisione ai sensi dell'art. 128, risulti non più idoneo; … c) quando il titolare abbia ottenuto la sostituzione della propria patente con altra rilasciata da uno Stato estero."
+    },
+    {
+      "id": "sr-nuova-patente",
+      "text": "Cessati i motivi della revoca, l'interessato può conseguire direttamente, per esame, una patente di categoria non superiore a quella revocata.",
+      "source": "cds-art-130",
+      "ref": "art. 130 c. 2",
+      "quote": "Allorchè siano cessati i motivi che hanno determinato il provvedimento di revoca della patente di guida, l'interessato può direttamente conseguire, per esame e con i requisiti psichici e fisici previsti per la conferma di validità, una patente di guida di categoria non superiore a quella della patente revocata"
+    },
+    {
+      "id": "sr-guida-sospesa",
+      "text": "Chi circola abusivamente durante il periodo di sospensione della patente subisce, tra le sanzioni accessorie, la revoca della patente.",
+      "source": "cds-art-218",
+      "ref": "art. 218 c. 6",
+      "quote": "Chiunque, durante il periodo di sospensione della validità della patente, circola abusivamente … Si applicano le sanzioni accessorie della revoca"
+    },
+    {
+      "id": "sr-contromano",
+      "text": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade dell'art. 175 c. 1 è vietato invertire il senso di marcia e percorrere la carreggiata nel senso opposto a quello consentito; a questa violazione segue la revoca della patente.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 1 lett. a, c. 19 e 22",
+      "quote": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade di cui all'art. 175, comma 1, è vietato: … a) invertire il senso di marcia e attraversare lo spartitraffico, anche all'altezza dei varchi, nonché percorrere la carreggiata o parte di essa nel senso di marcia opposto a quello consentito; … 19. Chiunque viola le disposizioni del comma 1, lettera a), quando il fatto sia commesso sulle carreggiate, sulle rampe o sugli svincoli, è punito … 22. Alle violazioni di cui al comma 19 consegue la sanzione accessoria della revoca della patente di guida"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Quando sbagli in modo grave, la patente te la possono togliere in due modi molto diversi. La sospensione è a tempo: è una sanzione accessoria, che si aggiunge alla multa per la violazione di alcune norme del codice. La revoca invece cancella la patente: per guidare di nuovo dovrai rifare l'esame."
+    },
+    {
+      "type": "heading",
+      "text": "La sospensione"
+    },
+    {
+      "type": "text",
+      "text": "Se per quella violazione è prevista la sospensione, l'agente che ti ferma ti ritira la patente. Poi il prefetto decide per quanto tempo resta sospesa e, finito quel periodo, te la restituisce."
+    },
+    {
+      "type": "text",
+      "text": "Succede, per esempio, se superi i limiti di velocità di oltre 40 km/h, se guidi in stato di ebbrezza, se rifiuti il controllo dell'alcol o se, dopo un incidente con feriti, scappi senza soccorrere chi hai investito."
+    },
+    {
+      "type": "text",
+      "text": "La patente viene sospesa anche se in autostrada viaggi sulla corsia di emergenza quando non ti serve per fermarti o ripartire, o se da neopatentato non rispetti i limiti di velocità e di potenza dei primi tre anni. E ancora se circoli con un veicolo sotto sequestro o se falsifichi i documenti dell'assicurazione."
+    },
+    {
+      "type": "heading",
+      "text": "La revoca"
+    },
+    {
+      "type": "text",
+      "text": "La revoca arriva quando il problema non è passeggero: se perdi per sempre i requisiti fisici o psichici per guidare, se alla revisione risulti non più idoneo, o se sostituisci la tua patente con una rilasciata da uno Stato estero. Se perdi i requisiti fisici solo per un periodo, non c'è revoca."
+    },
+    {
+      "type": "text",
+      "text": "Ci sono poi violazioni così gravi da portare alla revoca: guidare mentre la patente è sospesa, oppure in autostrada fare inversione a U o percorrere la carreggiata contromano."
+    },
+    {
+      "type": "heading",
+      "text": "Cosa non la tocca"
+    },
+    {
+      "type": "text",
+      "text": "Molte mancanze si pagano, ma la patente resta tua: niente sospensione e niente revoca. Per esempio dimenticare la patente a casa, averla rovinata o illeggibile, non avere con te il triangolo quando un agente lo chiede, non pagare il bollo, lasciare l'auto nel posto riservato ai disabili."
+    },
+    {
+      "type": "text",
+      "text": "Anche guidare senza le lenti che ti sono prescritte, o guidare l'auto intestata a un'altra persona senza una sua dichiarazione scritta, non porta alla revoca."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Sospensione: a tempo, la decide il prefetto. Revoca: la patente non c'è più.",
+        "Chi guida con la patente sospesa non riceve un'altra sospensione: va incontro alla revoca.",
+        "Requisiti persi per sempre, fisici o psichici: revoca. Se mancano per sempre, anche quelli morali, non si parla di sospensione."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "topicSlug": "patenti-am-e-a1",
+  "chapterNumber": 20,
+  "title": "Patenti AM e A1",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 115, 116, 124, 53 e 170 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 20004 e 20005 per i rapporti fra le categorie e il passeggero (condotta senza norma). Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "am-due-ruote",
+      "text": "La patente AM abilita ai ciclomotori a due ruote con velocità massima di costruzione fino a 45 km/h, cilindrata fino a 50 cm³ se a combustione interna oppure potenza nominale continua massima fino a 4 kW se elettrici.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. a n. 1",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati: … a) AM: … ciclomotori a due ruote (categoria L1e) con velocità massima di costruzione non superiore a 45 km/h, la cui cilindrata è inferiore o uguale a 50 cm&sup3; se a combustione interna, oppure la cui potenza nominale continua massima è inferiore o uguale a 4 kW per i motori elettrici"
+    },
+    {
+      "id": "am-tre-ruote",
+      "text": "La patente AM abilita ai veicoli a tre ruote con velocità massima per costruzione fino a 45 km/h e motore fino a 50 cm³ se ad accensione comandata.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. a n. 2",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati: … a) AM: … veicoli a tre ruote (categoria L2e) aventi una velocità massima per costruzione non superiore a 45 km/h e caratterizzati da un motore, la cui cilindrata è inferiore o uguale a 50 cm&sup3; se ad accensione comandata"
+    },
+    {
+      "id": "am-quadricicli",
+      "text": "La patente AM abilita ai quadricicli leggeri con massa a vuoto fino a 350 kg (escluse le batterie per gli elettrici), velocità massima per costruzione fino a 45 km/h e cilindrata fino a 50 cm³ per i motori ad accensione comandata.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. a n. 3",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati: … a) AM: … quadricicli leggeri la cui massa a vuoto è inferiore o pari a 350 kg (categoria L6e), esclusa la massa delle batterie per i veicoli elettrici, la cui velocità massima per costruzione è inferiore o uguale a 45 km/h e la cui cilindrata del motore è inferiore o pari a 50 cm&sup3; per i motori ad accensione comandata"
+    },
+    {
+      "id": "am-14",
+      "text": "Chi è idoneo per requisiti fisici e psichici e ha compiuto 14 anni può guidare, sul territorio nazionale, i veicoli della patente AM, purché non trasporti altre persone oltre al conducente.",
+      "source": "cds-art-115",
+      "ref": "art. 115 c. 1 lett. a n. 2",
+      "quote": "chi guida veicoli o conduce animali deve essere idoneo per requisiti fisici e psichici e aver compiuto: a) anni quattordici per guidare: … sul territorio nazionale, veicoli cui abilita la patente di guida della categoria AM, purché non trasportino altre persone oltre al conducente"
+    },
+    {
+      "id": "am-a1-16",
+      "text": "Bisogna aver compiuto 16 anni per guidare i veicoli cui abilitano le patenti AM e A1.",
+      "source": "cds-art-115",
+      "ref": "art. 115 c. 1 lett. b",
+      "quote": "b) anni sedici per guidare: 1) veicoli cui abilita la patente di guida della categoria AM; 2) veicoli cui abilita la patente di guida della categoria A1"
+    },
+    {
+      "id": "am-passeggero",
+      "text": "Sui ciclomotori si può trasportare un passeggero solo se il suo posto è indicato nel certificato di circolazione e il conducente ha più di sedici anni.",
+      "source": "cds-art-170",
+      "ref": "art. 170 c. 2",
+      "quote": "Sui ciclomotori è vietato il trasporto di altre persone oltre al conducente, salvo che il posto per il passeggero sia espressamente indicato nel certificato di circolazione e che il conducente abbia età superiore a sedici anni."
+    },
+    {
+      "id": "am-esami",
+      "text": "Per sostenere gli esami di idoneità per la patente bisogna presentare domanda ed essere in possesso dei requisiti fisici e psichici prescritti.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 2",
+      "quote": "Per sostenere gli esami di idoneità per la patente di guida occorre presentare apposita domanda al competente ufficio del Dipartimento per i trasporti, la navigazione ed i sistemi informativi e statistici ed essere in possesso dei requisiti fisici e psichici prescritti."
+    },
+    {
+      "id": "am-estensione",
+      "text": "La patente si estende a una categoria diversa previo accertamento dei requisiti fisici e psichici ed esame.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 6",
+      "quote": "La validità della patente può essere estesa dal competente ufficio del Dipartimento per i trasporti, la navigazione ed i sistemi informativi e statistici, previo accertamento dei requisiti fisici e psichici ed esame, a categorie di patente diversa da quella posseduta."
+    },
+    {
+      "id": "a1-moto",
+      "text": "La patente A1 abilita ai motocicli di cilindrata massima 125 cm³, potenza massima 11 kW e rapporto potenza/peso non superiore a 0,1 kW/kg.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. b n. 1",
+      "quote": "b) A1: 1) motocicli di cilindrata massima di 125 cm&sup3;, di potenza massima di 11 kW e con un rapporto potenza/peso non superiore a 0,1 kW/kg"
+    },
+    {
+      "id": "a1-tricicli",
+      "text": "La patente A1 abilita ai tricicli di potenza non superiore a 15 kW.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. b n. 2",
+      "quote": "b) A1: 1) motocicli di cilindrata massima … tricicli di potenza non superiore a 15 kW"
+    },
+    {
+      "id": "a1-tricicli-oltre",
+      "text": "I tricicli di potenza superiore a 15 kW rientrano nella patente A.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. d n. 2",
+      "quote": "d) A: 1) motocicli, ossia veicoli a due ruote … tricicli di potenza superiore a 15 kW"
+    },
+    {
+      "id": "a1-tricicli-21",
+      "text": "Per guidare i tricicli cui abilita la patente A bisogna aver compiuto 21 anni.",
+      "source": "cds-art-115",
+      "ref": "art. 115 c. 1 lett. e n. 1",
+      "quote": "anni ventuno per guidare: 1) tricicli cui abilita la patente di guida della categoria A"
+    },
+    {
+      "id": "am-b1",
+      "text": "I quadricicli diversi da quelli della lettera a), numero 3), con massa a vuoto fino a 400 kg (categoria L7e; 550 kg se per merci, escluse le batterie per gli elettrici) e potenza massima netta fino a 15 kW, rientrano nella patente B1.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. e",
+      "quote": "B1: quadricicli diversi da quelli di cui alla lettera a), numero 3), la cui massa a vuoto è inferiore o pari a 400 kg (categoria L7e) (550 kg per i veicoli destinati al trasporto di merci), esclusa la massa delle batterie per i veicoli elettrici, e la cui potenza massima netta del motore è inferiore o uguale a 15 kW."
+    },
+    {
+      "id": "a1-agricole",
+      "text": "Con la patente A1 si guidano le macchine agricole che non superano i limiti di sagoma e di peso dell'art. 53 comma 4 e la velocità di 40 km/h.",
+      "source": "cds-art-124",
+      "ref": "art. 124 c. 1 lett. a",
+      "quote": "occorre avere ottenuto una delle patenti di cui all'articolo 116, comma 3, e precisamente: a) della categoria A1, per la guida delle macchine agricole o dei loro complessi che non superino i limiti di sagoma e di peso stabiliti dall'articolo 53, comma 4, e che non superino la velocità di 40 km/h"
+    },
+    {
+      "id": "a1-limiti-moto",
+      "text": "I limiti di sagoma e di peso dell'art. 53 comma 4 sono quelli dei motoveicoli: 1,60 m di larghezza, 4 m di lunghezza, 2,50 m di altezza e 2,5 t a pieno carico.",
+      "source": "cds-art-53",
+      "ref": "art. 53 c. 4",
+      "quote": "4. I motoveicoli non possono superare 1,60 m di larghezza, 4,00 m di lunghezza e 2,50 m di altezza. La massa complessiva a pieno carico di un motoveicolo non può eccedere 2,5 t."
+    },
+    {
+      "id": "a1-operatrici",
+      "text": "Per le macchine operatrici serve la patente B, la C1 per quelle eccezionali.",
+      "source": "cds-art-124",
+      "ref": "art. 124 c. 1 lett. b-c",
+      "quote": "b) della categoria B, per la guida delle macchine agricole, diverse da quelle di cui alla lettera a), nonché delle macchine operatrici; c) della categoria C1, per le macchine operatrici eccezionali."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "AM e A1 sono le prime patenti per le due ruote, quelle che puoi prendere da ragazzo. L'AM è la patente dei ciclomotori, la A1 quella delle moto leggere. Tutte e due si prendono con gli esami, anche se sei maggiorenne."
+    },
+    {
+      "type": "heading",
+      "text": "La patente AM"
+    },
+    {
+      "type": "text",
+      "text": "Con l'AM guidi i ciclomotori a due e a tre ruote e i quadricicli leggeri, fino a 350 kg a vuoto. Tutti vanno al massimo a 45 km/h per costruzione e hanno un motore termico fino a 50 cm³; il ciclomotore elettrico arriva a 4 kW. I quadricicli non leggeri, anche di 7 kW, non sono dell'AM: vogliono la B1. E con l'AM non guidi nessuna moto, nemmeno elettrica."
+    },
+    {
+      "type": "text",
+      "text": "L'AM la prendi a 14 anni. Fino ai 16 però guidi da solo, senza passeggeri, e solo in Italia: negli altri paesi dell'Unione a 14 anni non guidi. Per portare qualcuno sul ciclomotore devi avere più di sedici anni e il posto del passeggero deve essere indicato nel certificato di circolazione."
+    },
+    {
+      "type": "heading",
+      "text": "La patente A1"
+    },
+    {
+      "type": "text",
+      "text": "La A1 la prendi a 16 anni, e non serve avere prima l'AM. Guidi le moto, con o senza carrozzetta, fino a 125 cm³, 11 kW e 0,1 kW/kg di rapporto potenza/peso, e i tricicli fino a 15 kW. I tricicli più potenti vogliono la patente A e almeno 21 anni. Con la A1 guidi anche tutti i veicoli dell'AM."
+    },
+    {
+      "type": "text",
+      "text": "Ci sono anche le macchine agricole, se restano nei limiti di sagoma e di massa dei motoveicoli e non superano i 40 km/h. Le macchine operatrici no: per quelle serve la patente B."
+    },
+    {
+      "type": "text",
+      "text": "Una volta che hai la A1, puoi portare un passeggero se il veicolo ha il posto: la sua età non conta."
+    },
+    {
+      "type": "heading",
+      "text": "Le patenti non crescono da sole"
+    },
+    {
+      "type": "text",
+      "text": "Gli anni passati con una patente non la trasformano in un'altra. L'AM resta AM anche dopo tre anni, la A1 non diventa A2 né A. Per guidare un veicolo di un'altra categoria estendi la patente: rifai la visita per i requisiti fisici e psichici e sostieni un esame."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "AM a 14 anni: ciclomotori e quadricicli leggeri, fino ai 16 senza passeggeri e solo in Italia.",
+        "A1 a 16 anni, anche senza AM: moto fino a 125 cm³ e 11 kW, tricicli fino a 15 kW, macchine agricole nei limiti dei motoveicoli.",
+        "Quadricicli non leggeri e moto, anche elettriche, non si guidano con l'AM.",
+        "Nessuna patente si trasforma da sola: per un'altra categoria serve un esame."
+      ]
+    }
+  ]
+}

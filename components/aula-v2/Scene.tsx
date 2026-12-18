@@ -2,6 +2,8 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import {
+  coverStep,
+  sceneFor,
   stateAt,
   stepCars,
   VEHICLE,
@@ -649,6 +651,191 @@ function Rider({ board, shown, state }: { board: Extract<Board, { kind: "rider" 
   );
 }
 
+/** Cartello del limite di velocità: disco bianco, corona rossa, numero nero. */
+function LimitSign({ x, y, r, n }: { x: number; y: number; r: number; n: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <circle r={r} className={a.limitDisc} />
+      <circle r={r * 0.83} className={a.limitRing} style={{ strokeWidth: r * 0.2 }} />
+      <text textAnchor="middle" dominantBaseline="central" className={a.limitText} style={{ fontSize: n >= 100 ? r * 0.72 : r * 0.9 }}>
+        {n}
+      </text>
+    </g>
+  );
+}
+
+const DIAL_MAX = 180;
+const dialDeg = (v: number) => 150 + (240 * Math.min(Math.max(v, 0), DIAL_MAX)) / DIAL_MAX;
+
+/**
+ * Tachimetro e cartelli dei limiti (argomento 11). La lancetta ruota fino a
+ * `value` quando `on.needle`; i cartelli entrano in dissolvenza.
+ */
+function Speedo({ board, shown, state }: { board: Extract<Board, { kind: "speedo" }>; shown: number; state: SceneState }) {
+  const on = state.on ?? {};
+  const dial = board.value !== undefined;
+  const C0 = { x: dial ? 360 : 500, y: 520 };
+  const R = 270;
+  const signs = board.signs;
+  const signAt = (i: number) =>
+    dial
+      ? { x: 800, y: signs.length === 1 ? 520 : 320 + (400 * i) / Math.max(1, signs.length - 1), r: signs.length > 2 ? 100 : 120 }
+      : { x: 500 + (i - (signs.length - 1) / 2) * 290, y: 500, r: 125 };
+  return (
+    <>
+      {dial ? (
+        <g>
+          <circle cx={C0.x} cy={C0.y} r={R + 26} className={a.dialFace} />
+          {Array.from({ length: DIAL_MAX / 20 + 1 }, (_, i) => {
+            const v = i * 20;
+            const t = (dialDeg(v) * Math.PI) / 180;
+            const c = Math.cos(t);
+            const si = Math.sin(t);
+            return (
+              <g key={v}>
+                <path d={`M${C0.x + c * (R - 6)} ${C0.y + si * (R - 6)} L${C0.x + c * (R - 40)} ${C0.y + si * (R - 40)}`} className={a.dialTick} />
+                <text x={C0.x + c * (R - 82)} y={C0.y + si * (R - 82)} textAnchor="middle" dominantBaseline="central" className={a.dialNum}>
+                  {v}
+                </text>
+              </g>
+            );
+          })}
+          <g
+            className={a.dialNeedle}
+            style={{ transform: `translate(${C0.x}px, ${C0.y}px) rotate(${dialDeg(on.needle ? board.value! : 0)}deg)` }}
+          >
+            <path d={`M-30 0 L${R - 50} 0`} className={a.dialNeedleLine} />
+          </g>
+          <circle cx={C0.x} cy={C0.y} r={26} className={a.dialHub} />
+        </g>
+      ) : null}
+      {signs.map((n, i) => {
+        const p = signAt(i);
+        return (
+          <g key={n} className={cx(a.riderGear, on[`sign:${n}`] && a.riderGearOn)}>
+            <LimitSign x={p.x} y={p.y} r={p.r} n={n} />
+          </g>
+        );
+      })}
+      <Labels labels={board.labels} shown={shown} />
+    </>
+  );
+}
+
+const LICENCE_CATS = ["AM", "A1", "A2", "A", "B1", "B", "BE"];
+
+/**
+ * La patente (argomento 20): la tessera rosa con foto e righe, le categorie in
+ * basso (quelle accese passano a pieno), e sopra, a seconda dello stato, i
+ * punti, la scadenza, l'auto col rimorchio o il timbro. Con `view:
+ * "documents"` sono i documenti del veicolo: carta di circolazione,
+ * assicurazione, patente e targa.
+ */
+function Licence({ board, shown, state }: { board: Extract<Board, { kind: "licence" }>; shown: number; state: SceneState }) {
+  const on = state.on ?? {};
+  const fade = (k: boolean | undefined) => cx(a.riderGear, k && a.riderGearOn);
+  if (board.view === "documents") {
+    const doc = (x: number, y: number, w: number, h: number, k: string, tone: string) => (
+      <g className={fade(on[k])}>
+        <rect x={x} y={y} width={w} height={h} rx={18} className={tone} />
+        <rect x={x + 30} y={y + 34} width={w * 0.5} height={18} rx={9} className={a.docInk} />
+        {[0, 1, 2, 3].map((i) => (
+          <rect key={i} x={x + 30} y={y + 82 + i * 38} width={w - 60 - (i % 2) * 60} height={12} rx={6} className={a.docLine} />
+        ))}
+      </g>
+    );
+    return (
+      <>
+        {doc(110, 160, 360, 420, "registration", a.docPaper)}
+        {doc(530, 160, 360, 300, "insurance", a.docPaper)}
+        <g className={fade(on.licence)}>
+          <rect x={530} y={500} width={270} height={170} rx={20} className={a.licCard} />
+          <rect x={555} y={530} width={70} height={90} rx={10} className={a.licPhoto} />
+          <rect x={645} y={540} width={120} height={14} rx={7} className={a.licLine} />
+          <rect x={645} y={570} width={90} height={14} rx={7} className={a.licLine} />
+        </g>
+        <g className={fade(on.plate)}>
+          <rect x={250} y={700} width={500} height={130} rx={16} className={a.rearPlate} />
+          <text x={500} y={766} textAnchor="middle" dominantBaseline="central" className={a.docPlate}>
+            AB 123 CD
+          </text>
+        </g>
+        <Labels labels={board.labels} shown={shown} />
+      </>
+    );
+  }
+  return (
+    <>
+      <g>
+        <rect x={130} y={280} width={740} height={470} rx={40} className={a.licCard} />
+        <text x={180} y={340} className={a.licTitle}>
+          PATENTE DI GUIDA
+        </text>
+        <rect x={180} y={380} width={160} height={200} rx={16} className={a.licPhoto} />
+        <circle cx={260} cy={455} r={38} className={a.licFace} />
+        <path d="M195 580 Q260 500 325 580 Z" className={a.licFace} />
+        {[0, 1, 2, 3].map((i) => (
+          <rect key={i} x={380} y={396 + i * 44} width={i % 2 ? 260 : 340} height={18} rx={9} className={a.licLine} />
+        ))}
+        {LICENCE_CATS.map((c, i) => {
+          const lit = !!on[`cat:${c}`];
+          return (
+            <g key={c} transform={`translate(${180 + i * 92} 630)`}>
+              <rect width={80} height={74} rx={16} className={cx(a.licCat, lit && a.licCatOn)} />
+              <text x={40} y={38} textAnchor="middle" dominantBaseline="central" className={cx(a.licCatText, lit && a.licCatTextOn)}>
+                {c}
+              </text>
+            </g>
+          );
+        })}
+      </g>
+      {board.points !== undefined ? (
+        <g className={fade(on.points)}>
+          <circle cx={790} cy={250} r={120} className={a.licBadge} />
+          <text x={790} y={232} textAnchor="middle" dominantBaseline="central" className={a.licBadgeNum}>
+            {board.points}
+          </text>
+          <text x={790} y={300} textAnchor="middle" dominantBaseline="central" className={a.licBadgeSub}>
+            punti
+          </text>
+        </g>
+      ) : null}
+      {board.years !== undefined ? (
+        <g className={fade(on.expiry)}>
+          <rect x={660} y={110} width={240} height={240} rx={28} className={a.licBadge} />
+          <path d="M660 138 Q660 110 688 110 H872 Q900 110 900 138 V180 H660 Z" className={a.licCalTop} />
+          <text x={780} y={265} textAnchor="middle" dominantBaseline="central" className={a.licBadgeNum}>
+            {board.years}
+          </text>
+          <text x={780} y={325} textAnchor="middle" dominantBaseline="central" className={a.licBadgeSub}>
+            anni
+          </text>
+        </g>
+      ) : null}
+      <g className={fade(on.trailer)}>
+        <rect x={520} y={140} width={230} height={90} rx={30} className={a.licVan} />
+        <path d="M560 140 L600 92 H700 L730 140 Z" className={a.licVan} />
+        <circle cx={575} cy={232} r={26} className={a.licWheel} />
+        <circle cx={700} cy={232} r={26} className={a.licWheel} />
+        <path d="M750 200 H800" className={a.licHitch} />
+        <rect x={800} y={130} width={130} height={100} rx={14} className={a.licVan} />
+        <circle cx={865} cy={232} r={24} className={a.licWheel} />
+      </g>
+      {board.stamp ? (
+        <g className={cx(a.licStamp, on.stamp && a.licStampOn)}>
+          <g transform="translate(560 470) rotate(-12)">
+            <rect x={-230} y={-62} width={460} height={124} rx={20} className={a.licStampBox} />
+            <text textAnchor="middle" dominantBaseline="central" className={a.licStampText}>
+              {board.stamp}
+            </text>
+          </g>
+        </g>
+      ) : null}
+      <Labels labels={board.labels} shown={shown} />
+    </>
+  );
+}
+
 // ── I veicoli ────────────────────────────────────────────────────────────────
 
 /** Lunghezza del fascio lungo (abbaglianti); gli anabbaglianti ne illuminano circa un terzo. */
@@ -793,12 +980,15 @@ export function SceneView({
   step: rawStep,
   figureUrl,
   onReplay,
+  still = false,
 }: {
   scene: Scene;
   /** Passi già fatti (0 = tutti fermi). */
   step: number;
   figureUrl: string | null;
   onReplay: () => void;
+  /** Solo il disegno, fermo, senza etichette né pannello: la miniatura di un tema. */
+  still?: boolean;
 }) {
   const step = Math.min(Math.max(0, rawStep), scene.steps.length);
   const paths = useRef<Record<string, SVGPathElement | null>>({});
@@ -913,9 +1103,9 @@ export function SceneView({
 
   const board = scene.board;
   return (
-    <div className={a.sceneSlide}>
-      <div className={cx(a.sceneBoard, a.in)} style={{ ["--k" as string]: 0 }} data-scene={scene.id}>
-        <svg viewBox="0 0 1000 1000" className={a.sceneSvg} aria-label={scene.setup}>
+    <div className={cx(a.sceneSlide, still && a.sceneStill)} aria-hidden={still || undefined}>
+      <div className={cx(a.sceneBoard, !still && a.in)} style={{ ["--k" as string]: 0 }} data-scene={scene.id}>
+        <svg viewBox={still && scene.coverView ? scene.coverView : "0 0 1000 1000"} className={a.sceneSvg} aria-label={still ? undefined : scene.setup}>
           <defs>
             <linearGradient id="sceneBeamFill" x1="0" y1="1" x2="0" y2="0">
               <stop offset="0" className={a.sceneBeamNear} />
@@ -937,6 +1127,8 @@ export function SceneView({
           {board.kind === "rear" ? <Rear board={board} shown={shown} state={state} /> : null}
           {board.kind === "seat" ? <Seat board={board} shown={shown} state={state} /> : null}
           {board.kind === "rider" ? <Rider board={board} shown={shown} state={state} /> : null}
+          {board.kind === "licence" ? <Licence board={board} shown={shown} state={state} /> : null}
+          {board.kind === "speedo" ? <Speedo board={board} shown={shown} state={state} /> : null}
 
           {scene.cars.map((c) =>
             c.rails ? (
@@ -1006,13 +1198,14 @@ export function SceneView({
             );
           })}
         </svg>
-        {figureUrl ? (
+        {figureUrl && !still ? (
           // La figura del quiz, nell'angolo vuoto del disegno.
           // eslint-disable-next-line @next/next/no-img-element
           <img src={figureUrl} alt="La figura del quiz" className={cx(a.sceneFigure, CORNER[scene.corner])} />
         ) : null}
       </div>
 
+{still ? null : (
       <div className={a.scenePanel}>
         <h1 className={a.in} style={{ ["--k" as string]: 2 }}>
           {scene.question}
@@ -1043,6 +1236,18 @@ export function SceneView({
           ) : null}
         </div>
       </div>
+      )}
     </div>
   );
 }
+
+/**
+ * La miniatura di un tema fatta con una scena di Aula: il disegno fermo al
+ * passo `coverStep`, senza etichette, sul fondo grigio tenue della scena.
+ */
+export function SceneStill({ sceneKey }: { sceneKey: string }) {
+  const scene = sceneFor(sceneKey);
+  if (!scene) return null;
+  return <SceneView scene={scene} step={coverStep(scene)} figureUrl={null} onReplay={noop} still />;
+}
+const noop = () => {};

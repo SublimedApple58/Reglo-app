@@ -1,0 +1,141 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "patenti-b1-e-b",
+  "checkedAt": "2026-12-18T22:29:38.904Z",
+  "blocksHash": "52ab51d2b2f8d26e48147ebdf2658caf6c24b4ada579fae1c428e9df6889d745",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 23,
+    "total": 23,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 11,
+    "total": 11,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. a n. 3 e lett. e",
+        "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … 3) quadricicli leggeri la cui massa a vuoto è inferiore o pari a 350 kg (categoria L6e) … e) B1: quadricicli diversi da quelli di cui alla lettera a), numero 3), la cui massa a vuoto è inferiore o pari a 400 kg (categoria L7e) (550 kg per i veicoli destinati al trasporto di merci), esclusa la massa delle batterie per i veicoli elettrici, e la cui potenza massima netta del motore è inferiore o uguale a 15 kW.",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "pb-b1-veicoli"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-115",
+        "ref": "art. 115 c. 1 lett. b n. 3",
+        "quote": "chi guida veicoli o conduce animali deve essere idoneo per requisiti fisici e psichici e aver compiuto: … b) anni sedici per guidare: … 3) veicoli cui abilita la patente di guida della categoria B1;",
+        "textHash": "459259ec991d72129ff8f925746670b849827eced541bdebea78dcaad0be5c3e",
+        "found": true,
+        "claim": "pb-eta-b1"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-115",
+        "ref": "art. 115 c. 1 lett. c n. 3",
+        "quote": "chi guida veicoli o conduce animali deve essere idoneo per requisiti fisici e psichici e aver compiuto: … c) anni diciotto per guidare: … 3) veicoli cui abilita la patente di guida delle categorie B e BE;",
+        "textHash": "459259ec991d72129ff8f925746670b849827eced541bdebea78dcaad0be5c3e",
+        "found": true,
+        "claim": "pb-eta-b"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. b e d",
+        "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … b) A1: … 1) motocicli di cilindrata massima di 125 … di potenza massima di 11 kW e con un rapporto potenza/peso non superiore a 0,1 kW/kg; … 2) tricicli di potenza non superiore a 15 kW; … d) A: … 2) tricicli di potenza superiore a 15 kW",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "pb-a1"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. f n. 1",
+        "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … f) B: … 1) autoveicoli la cui massa massima autorizzata non supera 3500 kg e progettati e costruiti per il trasporto di non più di otto persone oltre al conducente; ai veicoli di questa categoria può essere agganciato un rimorchio avente una massa massima autorizzata non superiore a 750 kg.",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "pb-b-veicoli"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. f n. 1",
+        "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … f) B: … Agli autoveicoli di questa categoria può essere agganciato un rimorchio la cui massa massima autorizzata superi 750 kg, purché la massa massima autorizzata di tale combinazione non superi 4250 kg. Qualora tale combinazione superi 3500 kg, è richiesto il superamento di una prova di capacità e comportamento su veicolo specifico.",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "pb-b-rimorchio"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. h, n, p",
+        "quote": "h) C1: autoveicoli diversi da quelli delle categorie D1 o D la cui massa massima autorizzata è superiore a 3500 kg, ma non superiore a 7500 kg … n) D1: autoveicoli progettati e costruiti per il trasporto di non più di 16 persone, oltre al conducente, e aventi una lunghezza massima di 8 metri … p) D: autoveicoli progettati e costruiti per il trasporto di più di otto persone oltre al conducente",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "pb-c1-d"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. c e d",
+        "quote": "c) A2: motocicli di potenza non superiore a 35 kW con un rapporto potenza/peso non superiore a 0,2 kW/kg … d) A: … 1) motocicli, ossia veicoli a due ruote, senza carrozzetta (categoria L3e) o con carrozzetta (categoria L4e)",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "pb-a2-a"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 6",
+        "quote": "La validità della patente può essere estesa dal competente ufficio del Dipartimento per i trasporti, la navigazione ed i sistemi informativi e statistici, previo accertamento dei requisiti fisici e psichici ed esame, a categorie di patente diversa da quella posseduta.",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "pb-estensione"
+      },
+      {
+        "index": 1009,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II parte I e punto A.1",
+        "quote": "La verifica delle cognizioni, delle capacità e dei comportamenti necessari per la guida di un veicolo a motore, consta delle seguenti prove di controllo: … - una prova teorica, e quindi … - una prova pratica e di comportamento. … Il candidato che debba sostenere l'esame relativo ad una determinata categoria può essere esonerato dal ripetere l'esame relativo alle disposizioni comuni di cui ai punti 2, 3 e 4 se ha superato la prova teorica per una categoria diversa.",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true,
+        "claim": "pb-esame"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 10,
+    "total": 10,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2520 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 12020,
+    "outputTokens": 2179,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0969
+  }
+}

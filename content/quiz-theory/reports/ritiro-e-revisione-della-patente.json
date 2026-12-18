@@ -1,0 +1,177 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "ritiro-e-revisione-della-patente",
+  "checkedAt": "2026-12-18T22:30:49.376Z",
+  "blocksHash": "b0b6c96439f64caef0a830254d221d9f6c97d6b178d06741142dd92ccbf34c7e",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 25,
+    "total": 25,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 15,
+    "total": 15,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-218",
+        "ref": "art. 218 c. 1",
+        "quote": "Nell'ipotesi in cui il presente codice prevede la sanzione amministrativa accessoria della sospensione della patente di guida per un periodo determinato, la patente è ritirata dall'agente od organo di polizia che accerta la violazione",
+        "textHash": "ecf249c2b86b3252880021e138f0a12e91cdb60e9390557171f1b008421adffb",
+        "found": true,
+        "claim": "rr-ritiro-sospensione"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-223",
+        "ref": "art. 223 c. 1",
+        "quote": "Nelle ipotesi di reato per le quali è prevista la sanzione amministrativa accessoria della sospensione o della revoca della patente di guida, l'agente o l'organo accertatore della violazione ritira immediatamente la patente",
+        "textHash": "5bc12a6ed11db153c79c16d96b4659102540d38d6da6751604e03e1b9f8dc9e8",
+        "found": true,
+        "claim": "rr-ritiro-reato"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-186",
+        "ref": "art. 186 cc. 1-2",
+        "quote": "È vietato guidare in stato di ebbrezza in conseguenza dell'uso di bevande alcoliche. … un tasso alcolemico superiore a 0,5 e non superiore a 0,8 grammi per litro (g/l). All'accertamento della violazione consegue la sanzione amministrativa accessoria della sospensione della patente di guida da tre a sei mesi; … qualora sia stato accertato un valore corrispondente ad un tasso alcolemico superiore a 0,8 e non superiore a 1,5 grammi per litro (g/l). All'accertamento del reato consegue in ogni caso la sanzione amministrativa accessoria della sospensione della patente di guida da sei mesi ad un anno; … qualora sia stato accertato un valore corrispondente ad un tasso alcolemico superiore a 1,5 grammi per litro (g/l). … All'accertamento del reato consegue in ogni caso la sanzione amministrativa accessoria della sospensione della patente di guida da uno a due anni.",
+        "textHash": "096c9fb81ecc5ff5a13ad4e8132e5965a01eb188822ff874a1e60534a060ec68",
+        "found": true,
+        "claim": "rr-ebbrezza"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-126",
+        "ref": "art. 126 c. 11",
+        "quote": "Chiunque guida con patente o con altra abilitazione professionale di cui all'articolo 116, commi 8, 10, 11 e 12, scaduti di validità è soggetto alla sanzione amministrativa … amministrativa accessoria del ritiro della patente",
+        "textHash": "cda89541f4c0efbd8d2806700c98fe7eae8a773823833537f6b8c289d73654c2",
+        "found": true,
+        "claim": "rr-scaduta"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-216",
+        "ref": "art. 216 cc. 1-2",
+        "quote": "ovvero della patente di guida o della carta di qualificazione del conducente, il documento è ritirato, contestualmente all'accertamento della violazione, dall'organo accertatore … La restituzione del documento può essere chiesta dall'interessato soltanto quando ha adempiuto alla prescrizione omessa.",
+        "textHash": "caeb88ce672974bc92854e436fafd1c895afb6cc0936d26f2059d98bc971689d",
+        "found": true,
+        "claim": "rr-ritiro-sul-posto"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 9",
+        "quote": "Il veicolo non può proseguire il viaggio se il conducente non abbia provveduto a sistemare il carico secondo le modalità stabilite dal presente articolo. Perciò l'organo accertatore, nel caso che trattasi di veicolo a motore, oltre all'applicazione della sanzione di cui al comma 8, procede al ritiro immediato della carta di circolazione e della patente di guida … I documenti sono restituiti all'avente diritto allorché il carico sia stato sistemato in conformità delle presenti norme.",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true,
+        "claim": "rr-carico"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-180",
+        "ref": "art. 180 cc. 1 e 7",
+        "quote": "Per poter circolare con veicoli a motore il conducente deve avere con sé i seguenti documenti: … a) la carta di circolazione, il certificato di idoneità tecnica alla circolazione o il certificato di circolazione, a seconda del tipo di veicolo condotto; … b) la patente di guida valida per la corrispondente categoria del veicolo … d) il certificato di assicurazione obbligatoria. … Chiunque viola le disposizioni del presente articolo è soggetto alla sanzione amministrativa del pagamento di una somma",
+        "textHash": "341a89c354cbbe109f8953e5f6dc0a9f8d180fad068b0c6f9d396ef8b44925e3",
+        "found": true,
+        "claim": "rr-documenti"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-126-bis",
+        "ref": "art. 126-bis c. 1",
+        "quote": "subisce decurtazioni, nella misura indicata nella tabella allegata, a seguito della comunicazione all'anagrafe di cui sopra della violazione di una delle norme per le quali è prevista la sanzione amministrativa accessoria della sospensione della patente ovvero di una tra le norme di comportamento di cui al titolo V, indicate nella tabella medesima.",
+        "textHash": "de39833ff492c3cf64c7a3ca4336e8944a66d0d2d700d49e75a917002cc145fd",
+        "found": true,
+        "claim": "rr-punti"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-128",
+        "ref": "art. 128 c. 1",
+        "quote": "Gli uffici competenti del Dipartimento per i trasporti terrestri, nonché il prefetto nei casi previsti dagli articoli 186 e 187, possono disporre che siano sottoposti a visita medica presso la commissione medica locale di cui all'art. 119, comma 4, o ad esame di idoneità i titolari di patente di guida qualora sorgano dubbi sulla persistenza nei medesimi dei requisiti fisici e psichici prescritti o dell'idoneità tecnica.",
+        "textHash": "414011afd407cf7b7e280902bb30c48dd14c5e375849a11418b1014923789de2",
+        "found": true,
+        "claim": "rr-revisione-chi"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-128",
+        "ref": "art. 128 c. 1-ter",
+        "quote": "È sempre disposta la revisione della patente di guida di cui al comma 1 quando il conducente sia stato coinvolto in un incidente stradale se ha determinato lesioni gravi alle persone e a suo carico sia stata contestata la violazione di una delle disposizioni del presente codice da cui consegue l'applicazione della sanzione amministrativa accessoria della sospensione della patente di guida.",
+        "textHash": "414011afd407cf7b7e280902bb30c48dd14c5e375849a11418b1014923789de2",
+        "found": true,
+        "claim": "rr-revisione-incidente"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-126-bis",
+        "ref": "art. 126-bis c. 6",
+        "quote": "Alla perdita totale del punteggio, il titolare della patente deve sottoporsi all'esame di idoneità tecnica di cui all'articolo 128. Al medesimo esame deve sottoporsi il titolare della patente che, dopo la notifica della prima violazione che comporti una perdita di almeno cinque punti, commetta altre due violazioni non contestuali, nell'arco di dodici mesi dalla data della prima violazione, che comportino ciascuna la decurtazione di almeno cinque punti. Nelle ipotesi di cui ai periodi precedenti, l'ufficio del Dipartimento per i trasporti terrestri competente per territorio, su comunicazione dell'anagrafe nazionale degli abilitati alla guida, dispone la revisione della patente di guida.",
+        "textHash": "de39833ff492c3cf64c7a3ca4336e8944a66d0d2d700d49e75a917002cc145fd",
+        "found": true,
+        "claim": "rr-revisione-punti"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-128",
+        "ref": "art. 128 c. 2",
+        "quote": "Nei confronti del titolare di patente di guida che non si sottoponga, nei termini prescritti, agli accertamenti di cui ai commi da 1 a 1-quater è sempre disposta la sospensione della patente di guida fino al superamento degli accertamenti stessi con esito favorevole.",
+        "textHash": "414011afd407cf7b7e280902bb30c48dd14c5e375849a11418b1014923789de2",
+        "found": true,
+        "claim": "rr-revisione-mancata"
+      },
+      {
+        "index": 1012,
+        "source": "cds-art-126-bis",
+        "ref": "art. 126-bis c. 6",
+        "quote": "Qualora il titolare della patente non si sottoponga ai predetti accertamenti entro trenta giorni dalla notifica del provvedimento di revisione, la patente di guida è sospesa a tempo indeterminato, con atto definitivo, dal competente ufficio del Dipartimento per i trasporti terrestri. Il provvedimento di sospensione è notificato al titolare della patente a cura degli organi di polizia stradale di cui all'articolo 12, che provvedono al ritiro ed alla conservazione del documento.",
+        "textHash": "de39833ff492c3cf64c7a3ca4336e8944a66d0d2d700d49e75a917002cc145fd",
+        "found": true,
+        "claim": "rr-revisione-punti-ritiro"
+      },
+      {
+        "index": 1013,
+        "source": "cds-art-130",
+        "ref": "art. 130 c. 1 lett. a-b",
+        "quote": "La patente di guida è revocata dai competenti uffici competenti del Dipartimento per i trasporti terrestri: … a) quando il titolare non sia in possesso, con carattere permanente, dei requisiti fisici e psichici prescritti; … b) quando il titolare, sottoposto alla revisione ai sensi dell'art. 128, risulti non più idoneo;",
+        "textHash": "d4f1d9fcf10c55bddc52c4515ff27ac4bcfc66bdb223297980ec7008410753af",
+        "found": true,
+        "claim": "rr-revoca"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 14,
+    "total": 14,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2584 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 14761,
+    "outputTokens": 3410,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1333
+  }
+}

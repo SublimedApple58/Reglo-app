@@ -1,0 +1,121 @@
+{
+  "topicSlug": "validita-e-rinnovo-della-patente",
+  "chapterNumber": 20,
+  "title": "Validità e rinnovo della patente",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 126 e 119 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali del codice 20018 per la visita unica di tutte le categorie, che la norma non dice in modo diretto. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "vr-requisiti",
+      "text": "La conferma della validità della patente è subordinata alla permanenza dei requisiti fisici e psichici di idoneità alla guida.",
+      "source": "cds-art-126",
+      "ref": "art. 126 c. 1",
+      "quote": "La conferma della validità delle patenti di guida e dei certificati di abilitazione professionale di cui all'articolo 116, commi 8 e 10, è subordinata alla permanenza dei requisiti fisici e psichici di idoneità alla guida."
+    },
+    {
+      "id": "vr-medico",
+      "text": "L'accertamento dei requisiti fisici e psichici, salvo i casi del comma 4, è effettuato dall'ufficio dell'unità sanitaria locale competente e può essere effettuato anche da altri medici indicati dalla legge, come un medico militare o un medico della Polizia di Stato.",
+      "source": "cds-art-119",
+      "ref": "art. 119 c. 2",
+      "quote": "L'accertamento dei requisiti fisici e psichici, tranne per i casi stabiliti nel comma 4, è effettuato dall'ufficio della unità sanitaria locale territorialmente competente, cui sono attribuite funzioni in materia medico-legale. L'accertamento suindicato può essere effettuato altresì da un medico responsabile dei servizi di base del distretto sanitario … o da un medico militare in servizio permanente effettivo o in quiescenza o da un medico del ruolo professionale dei sanitari della Polizia di Stato"
+    },
+    {
+      "id": "vr-conferma",
+      "text": "La validità della patente è confermata dall'ufficio centrale competente del Dipartimento per la mobilità sostenibile, che spedisce per posta al titolare un duplicato con il nuovo termine di validità; a questo fine i sanitari che hanno fatto la visita medica trasmettono i dati all'ufficio.",
+      "source": "cds-art-126",
+      "ref": "art. 126 c. 8",
+      "quote": "la validità della patente è confermata dal competente ufficio centrale del Dipartimento per la mobilità sostenibile, che trasmette per posta al titolare della patente di guida un duplicato della patente medesima, con l'indicazione del nuovo termine di validità. A tal fine i sanitari indicati nell'articolo 119, comma 2, sono tenuti a trasmettere al suddetto ufficio del Dipartimento per la mobilità sostenibile, nel termine di cinque giorni decorrente dalla data di effettuazione della visita medica, i dati"
+    },
+    {
+      "id": "vr-durata",
+      "text": "Le patenti AM, A1, A2, A, B1, B e BE valgono dieci anni; se rilasciate o confermate a chi ha superato i cinquant'anni valgono cinque anni, e a chi ha superato i settant'anni tre anni.",
+      "source": "cds-art-126",
+      "ref": "art. 126 c. 2",
+      "quote": "Le patenti di guida delle categorie AM, A1, A2, A, B1, B e BE sono valide per dieci anni; qualora siano rilasciate o confermate a chi ha superato il cinquantesimo anno di età sono valide per cinque anni ed a chi ha superato il settantesimo anno di età sono valide per tre anni."
+    },
+    {
+      "id": "vr-speciali",
+      "text": "Le patenti speciali delle categorie AM, A1, A2, A, B1 e B, rilasciate a mutilati e minorati fisici, valgono cinque anni; se rilasciate o confermate a chi ha superato i settant'anni, tre anni.",
+      "source": "cds-art-126",
+      "ref": "art. 126 c. 5",
+      "quote": "Le patenti di guida speciali, rilasciate a mutilati e minorati fisici, delle categorie AM, A1, A2, A, B1 e B sono valide per cinque anni; qualora siano rilasciate o confermate a chi ha superato il settantesimo anno di età sono valide per tre anni."
+    },
+    {
+      "id": "vr-ottanta",
+      "text": "Al compimento degli ottant'anni, i titolari di queste patenti rinnovano la validità ogni due anni.",
+      "source": "cds-art-126",
+      "ref": "art. 126 c. 6",
+      "quote": "I titolari delle patenti di guida di cui ai commi 2, 3, 4 e 5, al compimento dell'ottantesimo anno di età, rinnovano la validità della patente posseduta ogni due anni."
+    },
+    {
+      "id": "vr-scaduta",
+      "text": "Chi guida con la patente scaduta di validità paga una sanzione e subisce il ritiro della patente.",
+      "source": "cds-art-126",
+      "ref": "art. 126 c. 11",
+      "quote": "Chiunque guida con patente o con altra abilitazione professionale di cui all'articolo 116, commi 8, 10, 11 e 12, scaduti di validità è soggetto alla sanzione amministrativa del pagamento di una somma da € 158 a € 638. Alla violazione consegue la sanzione … amministrativa accessoria del ritiro della patente"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "La patente non dura per sempre: ha una data di scadenza scritta sopra. Per rinnovarla, cioè confermarne la validità, devi dimostrare di avere ancora i requisiti fisici e psichici per guidare."
+    },
+    {
+      "type": "heading",
+      "text": "Come si rinnova"
+    },
+    {
+      "type": "text",
+      "text": "Prima della scadenza fai una visita medica da un medico autorizzato, per esempio della ASL o un medico militare. Se l'esito è favorevole, il medico manda i dati all'ufficio del Ministero dei trasporti, che conferma la validità e ti spedisce a casa per posta il duplicato con la nuova scadenza."
+    },
+    {
+      "type": "text",
+      "text": "Basta una sola visita, anche se la tua patente vale per più categorie, come A e B. Contano solo i requisiti fisici e psichici: il prefetto e i requisiti morali, qui, non c'entrano."
+    },
+    {
+      "type": "heading",
+      "text": "Quanto dura"
+    },
+    {
+      "type": "text",
+      "text": "Le patenti AM, A1, A2, A, B1, B e BE valgono 10 anni se le prendi o le rinnovi prima dei 50 anni. Dopo i 50 valgono 5 anni, dopo i 70 valgono 3 anni e dagli 80 anni si rinnovano ogni 2 anni."
+    },
+    {
+      "type": "text",
+      "text": "Quindi la B non vale 10 anni in ogni caso e non è senza scadenza fino ai 50 anni. E a 80 anni non si smette di guidare: la patente si rinnova, solo più spesso."
+    },
+    {
+      "type": "text",
+      "text": "Le patenti speciali, rilasciate a chi ha una mutilazione o una minorazione fisica, come la B speciale, valgono 5 anni fino ai 70 anni, poi 3."
+    },
+    {
+      "type": "heading",
+      "text": "Se è scaduta"
+    },
+    {
+      "type": "text",
+      "text": "Con la patente scaduta non puoi guidare, neanche per pochi giorni: se ti fermano paghi una multa e ti ritirano la patente."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "B, A e BE: 10 anni fino ai 50, poi 5, dopo i 70 3, dagli 80 ogni 2.",
+        "B speciale: 5 anni fino ai 70.",
+        "Una sola visita medica rinnova tutte le categorie della tua patente."
+      ]
+    }
+  ]
+}

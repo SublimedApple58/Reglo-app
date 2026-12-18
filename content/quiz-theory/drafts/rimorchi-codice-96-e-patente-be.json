@@ -1,0 +1,122 @@
+{
+  "topicSlug": "rimorchi-codice-96-e-patente-be",
+  "chapterNumber": 20,
+  "title": "Rimorchi: codice 96 e patente BE",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 115 c. 1 e 116 c. 3 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 20010 e 20011 per i fatti che la norma salvata non dice (numero 96 del codice, quando si consegue, validità fuori dall'Italia, categorie comprese nella BE). Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "rb-b-leggero",
+      "text": "La patente B abilita alla guida degli autoveicoli con massa massima autorizzata fino a 3.500 kg, progettati e costruiti per trasportare non più di otto persone oltre al conducente; a questi veicoli si può agganciare un rimorchio con massa massima autorizzata fino a 750 kg.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. f n. 1",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … f) B: … 1) autoveicoli la cui massa massima autorizzata non supera 3500 kg e progettati e costruiti per il trasporto di non più di otto persone oltre al conducente; ai veicoli di questa categoria può essere agganciato un rimorchio avente una massa massima autorizzata non superiore a 750 kg."
+    },
+    {
+      "id": "rb-codice",
+      "text": "Agli autoveicoli della categoria B si può agganciare un rimorchio con massa massima autorizzata oltre 750 kg, purché la combinazione non superi 4.250 kg; se la combinazione supera 3.500 kg serve il superamento di una prova di capacità e comportamento su veicolo specifico, e in caso di esito positivo è rilasciata una patente che, con un apposito codice europeo, indica che il titolare può condurre questi complessi.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. f n. 1",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … f) B: … Agli autoveicoli di questa categoria può essere agganciato un rimorchio la cui massa massima autorizzata superi 750 kg, purché la massa massima autorizzata di tale combinazione non superi 4250 kg. Qualora tale combinazione superi 3500 kg, è richiesto il superamento di una prova di capacità e comportamento su veicolo specifico. In caso di esito positivo, è rilasciata una patente di guida che, con un apposito codice europeo, indica che il titolare può condurre tali complessi di veicoli;"
+    },
+    {
+      "id": "rb-be",
+      "text": "La patente BE abilita alla guida dei complessi composti da una motrice della categoria B e da un rimorchio o semirimorchio con massa massima autorizzata non superiore a 3.500 kg.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. g",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … g) BE: complessi di veicoli composti di una motrice della categoria B e di un rimorchio o semirimorchio: questi ultimi devono avere massa massima autorizzata non superiore a 3500 kg;"
+    },
+    {
+      "id": "rb-eta",
+      "text": "Per guidare i veicoli cui abilitano le patenti B e BE bisogna aver compiuto diciotto anni.",
+      "source": "cds-art-115",
+      "ref": "art. 115 c. 1 lett. c n. 3",
+      "quote": "chi guida veicoli o conduce animali deve essere idoneo per requisiti fisici e psichici e aver compiuto: … c) anni diciotto per guidare: … 3) veicoli cui abilita la patente di guida delle categorie B e BE;"
+    },
+    {
+      "id": "rb-c1e",
+      "text": "I complessi composti da una motrice della categoria B e da un rimorchio o semirimorchio con massa autorizzata superiore a 3.500 kg, purché il complesso non superi 12.000 kg, sono della categoria C1E.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. i n. 2",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … i) C1E: … 2) complessi di veicoli composti di una motrice rientrante nella categoria B e di un rimorchio o di un semirimorchio la cui massa autorizzata è superiore a 3500 kg, sempre che la massa autorizzata del complesso non superi 12000 kg."
+    },
+    {
+      "id": "rb-d1",
+      "text": "Gli autoveicoli progettati e costruiti per il trasporto di non più di 16 persone oltre al conducente, lunghi al massimo 8 metri, sono della categoria D1.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. n",
+      "quote": "n) D1: autoveicoli progettati e costruiti per il trasporto di non più di 16 persone, oltre al conducente, e aventi una lunghezza massima di 8 metri"
+    },
+    {
+      "id": "rb-a2",
+      "text": "La patente A2 abilita ai motocicli di potenza non superiore a 35 kW con rapporto potenza/peso non superiore a 0,2 kW/kg.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. c",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … c) A2: motocicli di potenza non superiore a 35 kW con un rapporto potenza/peso non superiore a 0,2 kW/kg"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Con la patente B il rimorchio ha limiti precisi. Quando pesa di più servono un codice in più sulla patente o la patente BE. Per scegliere guarda due numeri, sempre in massa massima autorizzata: quanto pesa il rimorchio e quanto pesa il complesso, cioè auto più rimorchio."
+    },
+    {
+      "type": "heading",
+      "text": "Con la sola B"
+    },
+    {
+      "type": "text",
+      "text": "Con la B agganci un rimorchio leggero, fino a 750 kg. Un rimorchio più pesante lo puoi trainare solo se il complesso resta entro 3.500 kg."
+    },
+    {
+      "type": "heading",
+      "text": "Il codice 96"
+    },
+    {
+      "type": "text",
+      "text": "Se il rimorchio supera 750 kg e il complesso sta oltre 3.500 ma entro 4.250 kg, alla B si aggiunge il codice europeo 96. Lo ottieni superando una prova di guida su un veicolo specifico: puoi farla insieme all'esame della B o anche dopo, quando la B ce l'hai già. Non serve avere la patente A."
+    },
+    {
+      "type": "text",
+      "text": "Il codice 96 vale anche fuori dall'Italia e riguarda solo l'autoveicolo della B che traina un rimorchio, con il complesso fino a 4.250 kg. Non riguarda gli autosnodati né le moto (quelle fino a 35 kW sono della A2). Già con un complesso da 4.500 o da 6.000 kg il codice 96 non basta."
+    },
+    {
+      "type": "heading",
+      "text": "La patente BE"
+    },
+    {
+      "type": "text",
+      "text": "La BE si prende a 18 anni, anche insieme alla B. Vale per il complesso fatto da una motrice della B e da un rimorchio o semirimorchio fino a 3.500 kg. Qui conta il rimorchio: il complesso può anche superare 4.250 kg."
+    },
+    {
+      "type": "text",
+      "text": "Esempi: un autoveicolo da 3.500 kg con un rimorchio da 1.000 kg, 4.500 kg in tutto, vuole la BE. Così un'auto che traina un rimorchio da 2.000 kg con un complesso da 4.500 kg."
+    },
+    {
+      "type": "text",
+      "text": "La motrice deve essere della B: un minibus che porta più di 8 persone oltre all'autista è della D1, e la BE non basta. Se il rimorchio supera 3.500 kg serve la C1E. La BE comprende anche AM, B1, B e B con codice 96, ma non la A né la C1."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Rimorchio fino a 750 kg: basta la B. Più pesante: complesso entro 3.500 kg con la B, entro 4.250 kg con il codice 96.",
+        "Il codice 96 si prende con una prova di guida, insieme alla B o dopo; non serve la patente A e non vale solo in Italia.",
+        "BE: motrice della B e rimorchio fino a 3.500 kg, anche se il complesso supera 4.250 kg; si prende a 18 anni.",
+        "Rimorchio oltre 3.500 kg o motrice che non è della B: la BE non basta."
+      ]
+    }
+  ]
+}

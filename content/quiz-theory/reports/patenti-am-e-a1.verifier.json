@@ -1,0 +1,197 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:32:45.858Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 12393,
+    "outputTokens": 2925,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0942
+  },
+  "answers": [
+    {
+      "id": 97149,
+      "answer": "V",
+      "evidence": "Con l'AM guidi i ciclomotori a due e a tre ruote e i quadricicli leggeri"
+    },
+    {
+      "id": 97150,
+      "answer": "V",
+      "evidence": "Con l'AM guidi i ciclomotori a due e a tre ruote"
+    },
+    {
+      "id": 97151,
+      "answer": "V",
+      "evidence": "Con l'AM guidi i ciclomotori a due e a tre ruote"
+    },
+    {
+      "id": 97152,
+      "answer": "V",
+      "evidence": "L'AM la prendi a 14 anni."
+    },
+    {
+      "id": 97153,
+      "answer": "V",
+      "evidence": "hanno un motore termico fino a 50 cm³"
+    },
+    {
+      "id": 97156,
+      "answer": "F",
+      "evidence": "solo in Italia: negli altri paesi dell'Unione a 14 anni non guidi"
+    },
+    {
+      "id": 97157,
+      "answer": "F",
+      "evidence": "I quadricicli non leggeri, anche di 7 kW, non sono dell'AM: vogliono la B1."
+    },
+    {
+      "id": 97158,
+      "answer": "F",
+      "evidence": "E con l'AM non guidi nessuna moto, nemmeno elettrica."
+    },
+    {
+      "id": 97159,
+      "answer": "F",
+      "evidence": "Tutte e due si prendono con gli esami, anche se sei maggiorenne."
+    },
+    {
+      "id": 97160,
+      "answer": "F",
+      "evidence": "L'AM resta AM anche dopo tre anni"
+    },
+    {
+      "id": 97162,
+      "answer": "V",
+      "evidence": "Guidi le moto, con o senza carrozzetta, fino a 125 cm³, 11 kW e 0,1 kW/kg di rapporto potenza/peso"
+    },
+    {
+      "id": 97163,
+      "answer": "V",
+      "evidence": "e i tricicli fino a 15 kW"
+    },
+    {
+      "id": 97164,
+      "answer": "V",
+      "evidence": "Ci sono anche le macchine agricole, se restano nei limiti di sagoma e di massa dei motoveicoli"
+    },
+    {
+      "id": 97165,
+      "answer": "V",
+      "evidence": "La A1 la prendi a 16 anni"
+    },
+    {
+      "id": 97167,
+      "answer": "V",
+      "evidence": "Con la A1 guidi anche tutti i veicoli dell'AM."
+    },
+    {
+      "id": 97168,
+      "answer": "F",
+      "evidence": "e non serve avere prima l'AM"
+    },
+    {
+      "id": 97170,
+      "answer": "F",
+      "evidence": "I tricicli più potenti vogliono la patente A e almeno 21 anni."
+    },
+    {
+      "id": 97171,
+      "answer": "F",
+      "evidence": "Le macchine operatrici no: per quelle serve la patente B."
+    },
+    {
+      "id": 97172,
+      "answer": "F",
+      "evidence": "puoi portare un passeggero se il veicolo ha il posto: la sua età non conta"
+    },
+    {
+      "id": 97173,
+      "answer": "F",
+      "evidence": "la A1 non diventa A2 né A"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1014,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1015,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SceneStill } from "@/components/aula-v2/Scene";
 import { useRouter } from "next/navigation";
 import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
 import { Button, Sheet, cascade, cx } from "@/components/sala-quiz/ui";
@@ -16,6 +17,7 @@ export type ChapterTopic = {
   slug: string;
   title: string;
   coverUrl: string | null;
+  coverScene?: string | null;
   questionCount: number;
   customized: boolean;
   baseChanged?: boolean;
@@ -101,6 +103,8 @@ export function AulaChapter({
                     {t.coverUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={t.coverUrl} alt="" />
+                    ) : t.coverScene ? (
+                      <SceneStill sceneKey={t.coverScene} />
                     ) : null}
                   </span>
                   <span style={{ minWidth: 0 }}>

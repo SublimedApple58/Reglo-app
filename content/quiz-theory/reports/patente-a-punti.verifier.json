@@ -1,0 +1,217 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:33:02.537Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 10557,
+    "outputTokens": 3044,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0858
+  },
+  "answers": [
+    {
+      "id": 97313,
+      "answer": "V",
+      "evidence": "Quando prendi la patente ricevi 20 punti"
+    },
+    {
+      "id": 97314,
+      "answer": "V",
+      "evidence": "un saldo che scende quando commetti certe infrazioni"
+    },
+    {
+      "id": 97315,
+      "answer": "V",
+      "evidence": "Se arrivi a zero punti, devi rifare l'esame: la patente va in revisione."
+    },
+    {
+      "id": 97317,
+      "answer": "V",
+      "evidence": "Se hai la patente B da meno di tre anni, le infrazioni ti costano il doppio dei punti"
+    },
+    {
+      "id": 97318,
+      "answer": "V",
+      "evidence": "puoi perdere al massimo 15 punti. Questo tetto però salta se tra quelle violazioni c'è un caso di sospensione o di revoca"
+    },
+    {
+      "id": 97319,
+      "answer": "V",
+      "evidence": "Se per due anni non commetti violazioni che tolgono punti e ne hai meno di 20, torni a 20"
+    },
+    {
+      "id": 97321,
+      "answer": "F",
+      "evidence": "Si parte da 20 punti, non da 30."
+    },
+    {
+      "id": 97322,
+      "answer": "F",
+      "evidence": "Non ogni infrazione toglie punti"
+    },
+    {
+      "id": 97323,
+      "answer": "F",
+      "evidence": "e nemmeno solo quelle che portano alla sospensione"
+    },
+    {
+      "id": 97324,
+      "answer": "F",
+      "evidence": "le infrazioni ti costano il doppio dei punti, non il triplo"
+    },
+    {
+      "id": 97325,
+      "answer": "F",
+      "evidence": "superata la prova d'esame finale, recuperi 6 punti. I 9 punti spettano solo con i corsi per chi ha anche il certificato di abilitazione professionale"
+    },
+    {
+      "id": 97326,
+      "answer": "F",
+      "evidence": "puoi perdere al massimo 15 punti"
+    },
+    {
+      "id": 97327,
+      "answer": "F",
+      "evidence": "Due anni puliti riportano a 20, non a 30"
+    },
+    {
+      "id": 97329,
+      "answer": "V",
+      "evidence": "andare più di 10 km/h oltre il limite di velocità"
+    },
+    {
+      "id": 97330,
+      "answer": "V",
+      "evidence": "alcuni errori nel sorpasso"
+    },
+    {
+      "id": 97331,
+      "answer": "V",
+      "evidence": "usare il telefono senza auricolare o viva voce"
+    },
+    {
+      "id": 97332,
+      "answer": "V",
+      "evidence": "non portare il casco o tenerlo slacciato"
+    },
+    {
+      "id": 97333,
+      "answer": "V",
+      "evidence": "non rispettare la distanza di sicurezza se ne nasce un incidente"
+    },
+    {
+      "id": 97334,
+      "answer": "V",
+      "evidence": "non accendere le luci quando servono o usarle male"
+    },
+    {
+      "id": 97335,
+      "answer": "V",
+      "evidence": "viaggiare in sovraccarico o con più persone del consentito"
+    },
+    {
+      "id": 97336,
+      "answer": "V",
+      "evidence": "guidare senza le lenti prescritte"
+    },
+    {
+      "id": 97337,
+      "answer": "V",
+      "evidence": "circolare sulla corsia di emergenza in autostrada quando non è permesso"
+    },
+    {
+      "id": 97339,
+      "answer": "F",
+      "evidence": "Non tolgono punti, invece | gareggiare su una pista privata"
+    },
+    {
+      "id": 97340,
+      "answer": "F",
+      "evidence": "Non tolgono punti, invece: lasciare l'auto davanti a un passo carrabile"
+    },
+    {
+      "id": 97342,
+      "answer": "F",
+      "evidence": "lasciare a casa i documenti del veicolo, cioè carta di circolazione e certificato di proprietà"
+    },
+    {
+      "id": 97343,
+      "answer": "F",
+      "evidence": "lasciare a casa i documenti del veicolo, cioè carta di circolazione e certificato di proprietà"
+    },
+    {
+      "id": 97344,
+      "answer": "F",
+      "evidence": "guidare un'auto di un altro proprietario"
+    },
+    {
+      "id": 97345,
+      "answer": "F",
+      "evidence": "una moto o un'auto potente non raddoppiano i punti"
+    },
+    {
+      "id": 97346,
+      "answer": "F",
+      "evidence": "una moto o un'auto potente non raddoppiano i punti"
+    },
+    {
+      "id": 97347,
+      "answer": "F",
+      "evidence": "guidare con la patente C un'auto con otto posti"
+    },
+    {
+      "id": 97348,
+      "answer": "F",
+      "evidence": "andare in autostrada con la patente B presa da meno di sei mesi"
+    },
+    {
+      "id": 97349,
+      "answer": "F",
+      "evidence": "circolare in un giorno festivo con un autocarro carico sotto le 3,5 tonnellate"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -26,6 +26,8 @@ import { SCENES_7 } from "@/lib/aula/scene-data-7";
 import { SCENES_8 } from "@/lib/aula/scene-data-8";
 import { SCENES_18, SCENES_18_REAR } from "@/lib/aula/scene-data-18";
 import { SCENES_19 } from "@/lib/aula/scene-data-19";
+import { SCENES_20 } from "@/lib/aula/scene-data-20";
+import { SCENES_COVERS } from "@/lib/aula/scene-data-covers";
 
 export type SceneColor = "red" | "blue" | "yellow" | "green" | "black" | "white";
 export type VehicleKind = "car" | "truck" | "bus" | "tram" | "moto" | "train" | "ball" | "person";
@@ -156,6 +158,26 @@ export type Board =
   | { kind: "seat"; child?: boolean; labels: SceneLabel[] }
   /** Il motociclista visto di fronte (argomento 19): `on.helmet`, `on.jacket`, `on.gloves`, `on.boots`. */
   | { kind: "rider"; labels: SceneLabel[] }
+  /**
+   * La patente vista di fronte (argomento 20), oppure i documenti del veicolo
+   * (`view: "documents"`). Stato `on`: `cat:<categoria>` evidenzia la
+   * categoria, `points` il contatore dei punti, `expiry` il calendario della
+   * scadenza, `stamp` il timbro (`stamp`), `trailer` l'auto col rimorchio;
+   * nei documenti `registration`, `insurance`, `licence`, `plate`.
+   */
+  | {
+      kind: "licence";
+      view?: "card" | "documents";
+      points?: number;
+      years?: number;
+      stamp?: string;
+      labels: SceneLabel[];
+    }
+  /**
+   * Il tachimetro e i cartelli dei limiti (argomento 11): `on.needle` porta la
+   * lancetta a `value`, `on["sign:<n>"]` mostra il cartello del limite n.
+   */
+  | { kind: "speedo"; value?: number; signs: number[]; labels: SceneLabel[] }
   /** Strada urbana diritta, con i marciapiedi (argomento 11). */
   | { kind: "street" }
   /**
@@ -193,6 +215,15 @@ export type SceneSpec = {
    * non c'è più, la scena non compare.
    */
   anchor?: { chapter: number; text: string };
+  /**
+   * Scena fatta solo per la miniatura di un tema (nessuna slide la usa): la
+   * chiave è comunque `scena:<id>`.
+   */
+  coverOnly?: boolean;
+  /** Passo da mostrare fermo come miniatura del tema (di base: l'ultimo, o il penultimo se i veicoli escono). */
+  cover?: number;
+  /** Inquadratura della miniatura (viewBox SVG «x y w h»), per stringere sul dettaglio che conta. */
+  coverView?: string;
 };
 
 /** Veicolo pronto da disegnare: tracciato e punti notevoli calcolati. */
@@ -250,7 +281,7 @@ export function buildScene(spec: SceneSpec): Scene {
         ? emptyCorner(board.arms)
         : board.kind === "round"
           ? "br"
-          : board.kind === "road" || board.kind === "rear" || board.kind === "seat" || board.kind === "rider"
+          : board.kind === "road" || board.kind === "rear" || board.kind === "seat" || board.kind === "rider" || board.kind === "licence" || board.kind === "speedo"
             ? "tl"
             : board.kind === "plan"
               ? (board.corner ?? "tl")
@@ -258,9 +289,9 @@ export function buildScene(spec: SceneSpec): Scene {
   };
 }
 
-const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5, ...SCENES_6, ...SCENES_7, ...SCENES_8, ...SCENES_18, ...SCENES_18_REAR, ...SCENES_19];
+const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5, ...SCENES_6, ...SCENES_7, ...SCENES_8, ...SCENES_18, ...SCENES_18_REAR, ...SCENES_19, ...SCENES_20, ...SCENES_COVERS];
 /** Chiave della scena: la figura del quiz, o `scena:<id>` per quelle legate a un paragrafo. */
-export const sceneKey = (s: SceneSpec) => (s.anchor ? `scena:${s.id}` : `quiz/images/${s.id}.gif`);
+export const sceneKey = (s: SceneSpec) => (s.anchor || s.coverOnly ? `scena:${s.id}` : `quiz/images/${s.id}.gif`);
 const BY_KEY: Record<string, SceneSpec> = Object.fromEntries(ALL.map((s) => [sceneKey(s), s]));
 
 /** Testo confrontabile: minuscole, apostrofi e spazi uniformi. */
@@ -286,6 +317,15 @@ export function sceneFor(r2Key: string): Scene | null {
     built.set(r2Key, s);
   }
   return s;
+}
+
+/**
+ * Il passo che fa da miniatura: quello scelto dalla scena, altrimenti l'ultimo;
+ * con dei veicoli il penultimo, perché all'ultimo di solito escono dal quadro.
+ */
+export function coverStep(scene: Scene): number {
+  if (scene.cover !== undefined) return Math.min(Math.max(0, scene.cover), scene.steps.length);
+  return scene.cars.length ? Math.max(1, scene.steps.length - 1) : scene.steps.length;
 }
 
 /** Tutte le scene (per i test e le catture). */

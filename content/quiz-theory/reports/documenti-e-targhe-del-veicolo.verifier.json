@@ -1,0 +1,167 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:32:11.783Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 9777,
+    "outputTokens": 1906,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0644
+  },
+  "answers": [
+    {
+      "id": 97131,
+      "answer": "V",
+      "evidence": "Tu devi avere la patente per quel tipo di veicolo, altrimenti non guidi."
+    },
+    {
+      "id": 97132,
+      "answer": "V",
+      "evidence": "Senza immatricolazione l'auto non circola"
+    },
+    {
+      "id": 97133,
+      "answer": "F",
+      "evidence": "Non ti servono la ricevuta del bollo né il certificato di proprietà."
+    },
+    {
+      "id": 97134,
+      "answer": "F",
+      "evidence": "Con la targa prova si circola: in quel caso porti con te anche la sua autorizzazione."
+    },
+    {
+      "id": 97135,
+      "answer": "F",
+      "evidence": "La carta di circolazione è intestata al proprietario, ma puoi guidare un'auto non tua"
+    },
+    {
+      "id": 97136,
+      "answer": "F",
+      "evidence": "Anche se la garanzia del costruttore è scaduta, l'auto circola."
+    },
+    {
+      "id": 97137,
+      "answer": "F",
+      "evidence": "Non ti servono la ricevuta del bollo né il certificato di proprietà."
+    },
+    {
+      "id": 97138,
+      "answer": "V",
+      "evidence": "L'auto deve essere immatricolata, avere la carta di circolazione e le targhe. | è da lì che si risale al veicolo e, attraverso la carta di circolazione, a chi ne è intestatario"
+    },
+    {
+      "id": 97139,
+      "answer": "V",
+      "evidence": "L'auto deve essere immatricolata, avere la carta di circolazione e le targhe."
+    },
+    {
+      "id": 97141,
+      "answer": "V",
+      "evidence": "Il triangolo fa parte della dotazione obbligatoria dell'auto."
+    },
+    {
+      "id": 97142,
+      "answer": "F",
+      "evidence": "la polizza kasko è una scelta in più, non serve per circolare"
+    },
+    {
+      "id": 97143,
+      "answer": "V",
+      "evidence": "La targa va fissata bene, al suo posto, e deve restare leggibile"
+    },
+    {
+      "id": 97144,
+      "answer": "V",
+      "evidence": "La targa va fissata bene, al suo posto, e deve restare leggibile"
+    },
+    {
+      "id": 97145,
+      "answer": "V",
+      "evidence": "Targhe ben fissate, pulite e leggibili: mai piegate né manomesse."
+    },
+    {
+      "id": 97146,
+      "answer": "V",
+      "evidence": "Chi circola con una targa non sua o contraffatta prende una multa salata; manometterla o falsificarla è un reato."
+    },
+    {
+      "id": 97147,
+      "answer": "V",
+      "evidence": "porta i contrassegni con la lettera P, di principiante, ben visibili davanti e dietro"
+    },
+    {
+      "id": 97148,
+      "answer": "F",
+      "evidence": "non piegarla per farla stare meglio sul supporto"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

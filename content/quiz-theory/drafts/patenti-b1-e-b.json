@@ -1,0 +1,151 @@
+{
+  "topicSlug": "patenti-b1-e-b",
+  "chapterNumber": 20,
+  "title": "Patenti B1 e B",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 115 c. 1 e 116 cc. 3 e 6 (snapshot Normattiva); D.Lgs. 59/2011 all. II parte I (prove d'esame) e punto 2.1.5; domande ministeriali dei codici 20008 e 20009 per i fatti che la norma salvata non dice (quad, veicoli AM, B1 e A1 guidabili con la B, macchine operatrici eccezionali). Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "pb-b1-veicoli",
+      "text": "La patente B1 abilita alla guida dei quadricicli diversi dai quadricicli leggeri, con massa a vuoto fino a 400 kg (550 kg per quelli destinati al trasporto di merci), esclusa la massa delle batterie per i veicoli elettrici, e potenza massima netta del motore fino a 15 kW.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. a n. 3 e lett. e",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … 3) quadricicli leggeri la cui massa a vuoto è inferiore o pari a 350 kg (categoria L6e) … e) B1: quadricicli diversi da quelli di cui alla lettera a), numero 3), la cui massa a vuoto è inferiore o pari a 400 kg (categoria L7e) (550 kg per i veicoli destinati al trasporto di merci), esclusa la massa delle batterie per i veicoli elettrici, e la cui potenza massima netta del motore è inferiore o uguale a 15 kW."
+    },
+    {
+      "id": "pb-eta-b1",
+      "text": "Per guidare i veicoli cui abilita la patente B1 bisogna aver compiuto sedici anni.",
+      "source": "cds-art-115",
+      "ref": "art. 115 c. 1 lett. b n. 3",
+      "quote": "chi guida veicoli o conduce animali deve essere idoneo per requisiti fisici e psichici e aver compiuto: … b) anni sedici per guidare: … 3) veicoli cui abilita la patente di guida della categoria B1;"
+    },
+    {
+      "id": "pb-eta-b",
+      "text": "Per guidare i veicoli cui abilita la patente B bisogna aver compiuto diciotto anni.",
+      "source": "cds-art-115",
+      "ref": "art. 115 c. 1 lett. c n. 3",
+      "quote": "chi guida veicoli o conduce animali deve essere idoneo per requisiti fisici e psichici e aver compiuto: … c) anni diciotto per guidare: … 3) veicoli cui abilita la patente di guida delle categorie B e BE;"
+    },
+    {
+      "id": "pb-a1",
+      "text": "La patente A1 abilita alla guida dei motocicli di cilindrata massima di 125, potenza massima di 11 kW e rapporto potenza/peso non superiore a 0,1 kW/kg, e dei tricicli di potenza non superiore a 15 kW; i tricicli di potenza superiore a 15 kW sono della patente A.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. b e d",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … b) A1: … 1) motocicli di cilindrata massima di 125 … di potenza massima di 11 kW e con un rapporto potenza/peso non superiore a 0,1 kW/kg; … 2) tricicli di potenza non superiore a 15 kW; … d) A: … 2) tricicli di potenza superiore a 15 kW"
+    },
+    {
+      "id": "pb-b-veicoli",
+      "text": "La patente B abilita alla guida degli autoveicoli con massa massima autorizzata fino a 3.500 kg, progettati e costruiti per trasportare non più di otto persone oltre al conducente; a questi veicoli si può agganciare un rimorchio con massa massima autorizzata fino a 750 kg.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. f n. 1",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … f) B: … 1) autoveicoli la cui massa massima autorizzata non supera 3500 kg e progettati e costruiti per il trasporto di non più di otto persone oltre al conducente; ai veicoli di questa categoria può essere agganciato un rimorchio avente una massa massima autorizzata non superiore a 750 kg."
+    },
+    {
+      "id": "pb-b-rimorchio",
+      "text": "Agli autoveicoli della categoria B si può agganciare un rimorchio con massa massima autorizzata oltre 750 kg, purché la combinazione non superi 4.250 kg; se la combinazione supera 3.500 kg serve il superamento di una prova di capacità e comportamento su veicolo specifico.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. f n. 1",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … f) B: … Agli autoveicoli di questa categoria può essere agganciato un rimorchio la cui massa massima autorizzata superi 750 kg, purché la massa massima autorizzata di tale combinazione non superi 4250 kg. Qualora tale combinazione superi 3500 kg, è richiesto il superamento di una prova di capacità e comportamento su veicolo specifico."
+    },
+    {
+      "id": "pb-c1-d",
+      "text": "Gli autoveicoli diversi da quelli delle categorie D1 o D con massa massima autorizzata oltre 3.500 kg e fino a 7.500 kg sono della categoria C1; gli autoveicoli per il trasporto di non più di 16 persone oltre al conducente, lunghi al massimo 8 metri, sono della D1; quelli per più di otto persone oltre al conducente sono della D.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. h, n, p",
+      "quote": "h) C1: autoveicoli diversi da quelli delle categorie D1 o D la cui massa massima autorizzata è superiore a 3500 kg, ma non superiore a 7500 kg … n) D1: autoveicoli progettati e costruiti per il trasporto di non più di 16 persone, oltre al conducente, e aventi una lunghezza massima di 8 metri … p) D: autoveicoli progettati e costruiti per il trasporto di più di otto persone oltre al conducente"
+    },
+    {
+      "id": "pb-a2-a",
+      "text": "La patente A2 abilita ai motocicli di potenza non superiore a 35 kW con rapporto potenza/peso non superiore a 0,2 kW/kg; la patente A ai motocicli con o senza carrozzetta.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. c e d",
+      "quote": "c) A2: motocicli di potenza non superiore a 35 kW con un rapporto potenza/peso non superiore a 0,2 kW/kg … d) A: … 1) motocicli, ossia veicoli a due ruote, senza carrozzetta (categoria L3e) o con carrozzetta (categoria L4e)"
+    },
+    {
+      "id": "pb-estensione",
+      "text": "La validità della patente può essere estesa a categorie diverse da quella posseduta, previo accertamento dei requisiti fisici e psichici ed esame.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 6",
+      "quote": "La validità della patente può essere estesa dal competente ufficio del Dipartimento per i trasporti, la navigazione ed i sistemi informativi e statistici, previo accertamento dei requisiti fisici e psichici ed esame, a categorie di patente diversa da quella posseduta."
+    },
+    {
+      "id": "pb-esame",
+      "text": "La verifica per la guida di un veicolo a motore consta di una prova teorica e poi di una prova pratica e di comportamento; chi ha superato la prova teorica per un'altra categoria può essere esonerato dal ripetere l'esame sulle disposizioni comuni.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II parte I e punto A.1",
+      "quote": "La verifica delle cognizioni, delle capacità e dei comportamenti necessari per la guida di un veicolo a motore, consta delle seguenti prove di controllo: … - una prova teorica, e quindi … - una prova pratica e di comportamento. … Il candidato che debba sostenere l'esame relativo ad una determinata categoria può essere esonerato dal ripetere l'esame relativo alle disposizioni comuni di cui ai punti 2, 3 e 4 se ha superato la prova teorica per una categoria diversa."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "La B è la patente dell'auto. La B1 è molto più piccola: serve solo per i quadricicli più grandi. Per non confonderle guarda tre cose: che veicolo è, quanto pesa e quante persone può portare."
+    },
+    {
+      "type": "heading",
+      "text": "La patente B1"
+    },
+    {
+      "type": "text",
+      "text": "La B1 si prende a 16 anni e vale per i quadricicli che non sono leggeri: massa a vuoto fino a 400 kg (550 kg se portano merci), batterie escluse, e motore fino a 15 kW. Tra questi ci sono anche i quad, i quadricicli con il manubrio."
+    },
+    {
+      "type": "text",
+      "text": "Non vale per le moto: quelle fino a 125 di cilindrata e 11 kW sono della A1. Non vale per i tricicli, che sono della A1 fino a 15 kW e della A oltre, qualunque età tu abbia. E non vale per le autovetture, nemmeno senza passeggeri. Con la B1 non guidi i veicoli della A1."
+    },
+    {
+      "type": "text",
+      "text": "Se dalla B1 vuoi passare alla B non basta un esame di teoria in più. L'esame per una patente ha una prova teorica e poi una prova pratica di guida: puoi evitare solo di ripetere la parte di teoria comune che hai già superato."
+    },
+    {
+      "type": "heading",
+      "text": "La patente B"
+    },
+    {
+      "type": "text",
+      "text": "La B si prende a 18 anni. Ti fa guidare gli autoveicoli fino a 3.500 kg di massa massima autorizzata, fatti per portare al massimo 8 persone oltre a te. Quindi non solo autovetture: anche furgoni e camper, purché restino entro 3,5 tonnellate. Un camper più pesante non lo guidi."
+    },
+    {
+      "type": "text",
+      "text": "La B comprende anche i veicoli della AM e della B1. In Italia, e solo in Italia, ti fa guidare anche le moto della A1. Le moto della A2 e della A invece no, a qualunque età tu abbia preso la B."
+    },
+    {
+      "type": "text",
+      "text": "Oltre quei limiti servono altre patenti. Un autocarro da più di 3,5 fino a 7,5 tonnellate è della C1; un pulmino o un autobus che porta più di 8 persone oltre all'autista è della D1 o della D. Anche le macchine operatrici eccezionali restano fuori dalla B."
+    },
+    {
+      "type": "heading",
+      "text": "Con il rimorchio"
+    },
+    {
+      "type": "text",
+      "text": "Alla tua auto puoi agganciare un rimorchio leggero, fino a 750 kg. Un rimorchio più pesante con la sola B va bene solo se auto e rimorchio insieme, il complesso, non superano 3.500 kg."
+    },
+    {
+      "type": "text",
+      "text": "Se il complesso sta tra 3.500 e 4.250 kg serve una prova di guida in più, che ti fa avere un codice apposito sulla patente. Oltre, per esempio con un complesso da 4.500 kg o con un rimorchio da più di 3.500 kg, la B non basta."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "B1 a 16 anni, solo quadricicli non leggeri (anche i quad): niente moto, niente tricicli, niente autovetture.",
+        "B a 18 anni: autoveicoli fino a 3.500 kg e 8 persone oltre al conducente, non solo autovetture.",
+        "Con la B guidi anche i veicoli AM e B1 e, solo in Italia, le moto A1; mai quelle A2 e A.",
+        "Rimorchio fino a 750 kg con la B; più pesante solo se il complesso resta entro 3.500 kg."
+      ]
+    }
+  ]
+}
