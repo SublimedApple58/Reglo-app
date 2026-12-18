@@ -1,0 +1,239 @@
+{
+  "topicSlug": "divieto-di-sosta",
+  "chapterNumber": 3,
+  "title": "Divieto di sosta",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "D.P.R. 495/1992 artt. 83, 104, 120; CdS artt. 39, 157 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 03034, 03035, 03036 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ds-prescrizione",
+      "text": "I segnali di prescrizione rendono noti obblighi, divieti e limitazioni; tra loro ci sono i segnali di divieto.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1",
+      "quote": "segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi … b) segnali di divieto"
+    },
+    {
+      "id": "ds-luoghi",
+      "text": "Il segnale Divieto di sosta si usa nei luoghi dove è stato disposto il divieto di sosta, tranne quelli dove il divieto vale già per regola generale.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. a",
+      "quote": "il segnale DIVIETO DI SOSTA (fig. II.74). Deve essere usato per indicare i luoghi dove è stato disposto il divieto di sosta dei veicoli, ad eccezione dei luoghi ove per regola generale vige il divieto."
+    },
+    {
+      "id": "ds-urbane",
+      "text": "Lungo le strade urbane, senza iscrizioni integrative, il divieto di sosta vale dalle 8 alle 20.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. a",
+      "quote": "Lungo le strade urbane, in assenza di iscrizioni integrative, indica che il divieto di sosta vige dalle ore 8 alle ore 20."
+    },
+    {
+      "id": "ds-extra",
+      "text": "Lungo le strade extraurbane, senza iscrizioni integrative, il divieto di sosta è permanente e vale anche di notte.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. a",
+      "quote": "Lungo le strade extraurbane, in assenza di iscrizioni integrative, indica che il divieto di sosta è permanente, ed ha valore anche nelle ore notturne."
+    },
+    {
+      "id": "ds-pannelli",
+      "text": "Il segnale può avere pannelli integrativi che limitano il divieto indicando i giorni o le ore in cui vale, o le eccezioni per alcune categorie di utenti.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. a",
+      "quote": "Il segnale può essere corredato da pannelli integrativi sui quali cifre, o brevi iscrizioni, possono limitare la portata del divieto indicando, secondo i casi: … i giorni della settimana o del mese o le ore della giornata durante i quali vige il divieto … le eccezioni per talune categorie di utenti"
+    },
+    {
+      "id": "ds-tempo",
+      "text": "Il pannello del tempo di validità indica, con cifre o simboli, il giorno o l'ora in cui vale la prescrizione.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 6",
+      "quote": "Il modello II.3 indica il TEMPO DI VALIDITÀ, cioè il giorno, l'ora o i minuti primi, mediante cifre o simboli, durante il quale vige la prescrizione"
+    },
+    {
+      "id": "ds-0-24",
+      "text": "Per un divieto di sosta valido tutta la giornata si scrive «0 - 24».",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 2",
+      "quote": "Nel caso di divieto di sosta valido per un'intera giornata deve essere apposta l'indicazione … 0 - 24"
+    },
+    {
+      "id": "ds-inizio-fine",
+      "text": "Per indicare l'inizio, la ripetizione e la fine del divieto si usano pannelli integrativi.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 2",
+      "quote": "Per indicarne l'inizio, la ripetizione e la fine, si adottano pannelli integrativi modello II.5."
+    },
+    {
+      "id": "ds-inizio-implicito",
+      "text": "In ogni segnale il concetto di inizio è generalmente implicito.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 8",
+      "quote": "essendo generalmente implicito in ciascun segnale il concetto di inizio"
+    },
+    {
+      "id": "ds-fine",
+      "text": "La fine di una prescrizione si indica con lo stesso segnale munito del pannello di fine.",
+      "source": "reg-art-104",
+      "ref": "art. 104 c. 5",
+      "quote": "il termine di una prescrizione va indicato con lo stesso segnale, munito di pannello integrativo modello II.5/a3 o II.5/b3"
+    },
+    {
+      "id": "ds-ripetuti",
+      "text": "Lungo il tratto interessato i segnali di divieto devono essere ripetuti dopo ogni intersezione.",
+      "source": "reg-art-104",
+      "ref": "art. 104 c. 2",
+      "quote": "Lungo il tratto stradale interessato da una prescrizione i segnali di divieto e di obbligo, nonché quelli di diritto di precedenza, devono essere ripetuti dopo ogni intersezione."
+    },
+    {
+      "id": "ds-destra",
+      "text": "I segnali di prescrizione devono essere posti sul lato destro della strada.",
+      "source": "reg-art-104",
+      "ref": "art. 104 c. 3",
+      "quote": "I segnali di prescrizione devono essere posti sul lato destro della strada."
+    },
+    {
+      "id": "ds-sinistra",
+      "text": "Nelle strade urbane a senso unico la sosta è consentita anche lungo il margine sinistro della carreggiata.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 4",
+      "quote": "Nelle strade urbane a senso unico di marcia la sosta è consentita anche lungo il margine sinistro della carreggiata"
+    },
+    {
+      "id": "ds-fermata",
+      "text": "La fermata è la temporanea sospensione della marcia, anche dove la sosta non è ammessa, per far salire o scendere persone o per altre esigenze di brevissima durata.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. b",
+      "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata"
+    },
+    {
+      "id": "ds-fermata-presente",
+      "text": "Durante la fermata, che non deve intralciare, il conducente deve essere presente e pronto a ripartire.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. b",
+      "quote": "Durante la fermata, che non deve comunque arrecare intralcio alla circolazione, il conducente deve essere presente e pronto a riprendere la marcia"
+    },
+    {
+      "id": "ds-sosta",
+      "text": "La sosta è la sospensione della marcia protratta nel tempo, con possibilità per il conducente di allontanarsi.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. c",
+      "quote": "per sosta si intende la sospensione della marcia del veicolo protratta nel tempo, con possibilità di allontanamento da parte del conducente"
+    },
+    {
+      "id": "ds-eccetto",
+      "text": "Per concedere una deroga a una o più categorie di veicoli si usa il pannello con il simbolo preceduto dalla parola «eccetto».",
+      "source": "reg-art-104",
+      "ref": "art. 104 c. 6",
+      "quote": "Se si intende concedere la deroga ad una o più categorie di veicoli si usa il pannello integrativo modello II.4/b col simbolo preceduto dalla parola eccetto."
+    },
+    {
+      "id": "ds-rimozione",
+      "text": "Per segnalare la rimozione coatta del veicolo nel tratto si usa il pannello integrativo Zona rimozione.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 2",
+      "quote": "Per segnalare all'utenza la rimozione coatta del mezzo nel tratto segnalato perché costituisce intralcio o pericolo per la circolazione, si impiega il pannello integrativo modello II.6/m ZONA RIMOZIONE"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il divieto di sosta è il cerchio blu con il bordo rosso e una sola barra rossa obliqua. È un segnale di prescrizione: ti dice cosa non puoi fare. Qui non puoi lasciare il veicolo in sosta, ma fermarti sì."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/084.gif",
+      "name": "Divieto di sosta",
+      "explanation": "Qui non puoi lasciare il veicolo in sosta. Senza pannelli vale dalle 8 alle 20 in città e sempre fuori città; fermarti resta permesso."
+    },
+    {
+      "type": "text",
+      "text": "Lo trovi dove il divieto è stato deciso apposta, non nei punti dove la sosta è già vietata per regola generale. Vale per tutti i veicoli: auto, moto, ciclomotori, quadricicli, autobus. Nessuno passa, a meno che un pannello «eccetto» lo dica."
+    },
+    {
+      "type": "heading",
+      "text": "Sosta e fermata"
+    },
+    {
+      "type": "text",
+      "text": "Fermarti vuol dire sospendere la marcia per poco: far salire o scendere qualcuno, o un'esigenza brevissima. Resti al volante, pronto a ripartire, senza intralciare. Sostare vuol dire lasciare il veicolo fermo a lungo, anche andandotene. Il divieto di sosta vieta questo abbandono prolungato, non la fermata."
+    },
+    {
+      "type": "heading",
+      "text": "Orari, giorni e lato"
+    },
+    {
+      "type": "text",
+      "text": "Senza pannelli, in città il divieto vale dalle 8 alle 20: di notte puoi sostare. Fuori città, sulle strade extraurbane, vale sempre, anche di notte. Un pannello può cambiare gli orari: «0 - 24» vuol dire tutto il giorno, anche in città."
+    },
+    {
+      "type": "text",
+      "text": "Il pannello può limitare il divieto ad alcuni giorni: i due martelli indicano i giorni lavorativi, la croce i giorni festivi. Il pannello «eccetto» con l'autobus fa un'eccezione: lì gli autobus possono sostare."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/947.gif",
+      "name": "Divieto di sosta nei giorni lavorativi (martelli), 8-20",
+      "explanation": "Il divieto vale solo nei giorni lavorativi, dalle 8 alle 20."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/946.gif",
+      "name": "Divieto di sosta nei giorni festivi (croce), 8-20",
+      "explanation": "Il divieto vale solo nei giorni festivi, dalle 8 alle 20."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/948.gif",
+      "name": "Divieto di sosta eccetto autobus",
+      "explanation": "Il divieto vale per tutti tranne che per gli autobus, che lì possono sostare."
+    },
+    {
+      "type": "text",
+      "text": "Il cartello sta sul lato destro e il divieto vale sul lato dove si trova, non su quello opposto. Nelle strade di città a senso unico puoi sostare anche a sinistra: un cartello messo a sinistra riguarda solo quel lato."
+    },
+    {
+      "type": "heading",
+      "text": "Dove inizia e finisce"
+    },
+    {
+      "type": "text",
+      "text": "Il cartello da solo segna l'inizio: il divieto vale dopo il segnale, nel tratto prima puoi sostare. Una freccia verso l'alto sotto il cartello è il pannello di inizio: vale dopo anche lì. La freccia verso il basso segna invece la fine. Dopo ogni incrocio il divieto va ripetuto: se non lo è, finisce lì."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/940.gif",
+      "name": "Divieto di sosta con pannello di inizio (freccia in su)",
+      "explanation": "Il pannello dice che il divieto di sosta comincia dal segnale."
+    },
+    {
+      "type": "text",
+      "text": "Il pannello con il carro attrezzi che solleva un'auto indica la Zona rimozione: lì il veicolo lasciato in sosta viene portato via. Senza quel pannello la rimozione non è prevista sempre."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/950.gif",
+      "name": "Divieto di sosta con pannello Zona rimozione",
+      "explanation": "Il pannello indica la zona di rimozione coatta: il veicolo lasciato in sosta nel tratto viene portato via."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Con il divieto di sosta puoi fermarti per far salire o scendere qualcuno, ma non lasciare il veicolo.",
+        "Senza pannelli: in città dalle 8 alle 20, fuori città sempre, anche di notte.",
+        "Non è un parcheggio: non ti salvano parchimetro, disco orario o permesso da residente.",
+        "Vale per tutti i veicoli, moto e ciclomotori compresi, e solo sul lato dove è posto."
+      ]
+    }
+  ]
+}

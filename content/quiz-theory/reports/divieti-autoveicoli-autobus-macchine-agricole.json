@@ -1,0 +1,148 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "divieti-autoveicoli-autobus-macchine-agricole",
+  "checkedAt": "2026-12-18T19:19:16.309Z",
+  "blocksHash": "ef47223830505ae8d5833e5fee5f5ce29bdaef6f3338ad37f74e0eb32e818b3a",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 36,
+    "total": 36,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 12,
+    "total": 12,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-117",
+        "ref": "art. 117 c. 1 lett. g",
+        "quote": "il segnale TRANSITO VIETATO A TUTTI GLI AUTOVEICOLI … compresi i motoveicoli a 3 ruote e i quadricicli a motore",
+        "textHash": "a56748f0b3cc7e3e49b606fd31ee0c766d7f2ad964bd93db71547e0656079bff",
+        "found": true,
+        "claim": "da-autoveicoli"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-54",
+        "ref": "art. 54 c. 1",
+        "quote": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli, e si distinguono in: … autovetture … autobus … autocarri",
+        "textHash": "14ae81a02603755cc6f8891459fa9566eacaf8b6d3f7a3aa80524711b1fe350e",
+        "found": true,
+        "claim": "da-autoveicoli-def"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-117",
+        "ref": "art. 117 c. 1 lett. h",
+        "quote": "il segnale TRANSITO VIETATO AGLI AUTOBUS",
+        "textHash": "a56748f0b3cc7e3e49b606fd31ee0c766d7f2ad964bd93db71547e0656079bff",
+        "found": true,
+        "claim": "da-autobus"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-54",
+        "ref": "art. 54 c. 1 lett. b",
+        "quote": "autobus: veicoli destinati al trasporto di persone equipaggiati con più di nove posti compreso quello del conducente",
+        "textHash": "14ae81a02603755cc6f8891459fa9566eacaf8b6d3f7a3aa80524711b1fe350e",
+        "found": true,
+        "claim": "da-autobus-def"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-54",
+        "ref": "art. 54 c. 1 lett. m",
+        "quote": "autocaravan: veicoli aventi una speciale carrozzeria ed attrezzati permanentemente per essere adibiti al trasporto e all'alloggio di sette persone al massimo, compreso il conducente",
+        "textHash": "14ae81a02603755cc6f8891459fa9566eacaf8b6d3f7a3aa80524711b1fe350e",
+        "found": true,
+        "claim": "da-autocaravan"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-117",
+        "ref": "art. 117 c. 1 lett. m",
+        "quote": "il segnale TRANSITO VIETATO ALLE MACCHINE AGRICOLE",
+        "textHash": "a56748f0b3cc7e3e49b606fd31ee0c766d7f2ad964bd93db71547e0656079bff",
+        "found": true,
+        "claim": "da-agricole"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-57",
+        "ref": "art. 57 c. 1 e 2",
+        "quote": "Le macchine agricole sono macchine a ruote o a cingoli destinate a essere impiegate nelle attività … le macchine agricole si distinguono in: … SEMOVENTI: … trattrici agricole",
+        "textHash": "b385013e2bddfa125395f0090c1f510aad34edaf401fb65eea272d73c36009ee",
+        "found": true,
+        "claim": "da-agricole-def"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-57",
+        "ref": "art. 57 c. 2 lett. b n. 2",
+        "quote": "rimorchi agricoli: veicoli destinati al carico e trainabili dalle trattrici agricole … qualora la massa complessiva a pieno carico non sia superiore a 1,5 t, sono considerati parte integrante della trattrice traente",
+        "textHash": "b385013e2bddfa125395f0090c1f510aad34edaf401fb65eea272d73c36009ee",
+        "found": true,
+        "claim": "da-rimorchio-agricolo"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-58",
+        "ref": "art. 58 c. 2",
+        "quote": "le macchine operatrici si distinguono in: … macchine impiegate per la costruzione e la manutenzione di opere civili o delle infrastrutture stradali … macchine sgombraneve",
+        "textHash": "f9f238b6579227b8e90f0c6aaaed0c41ac4a868060a80824cc2fd6810a61fa31",
+        "found": true,
+        "claim": "da-operatrici"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-54",
+        "ref": "art. 54 c. 1 lett. e",
+        "quote": "Gli autoveicoli sono veicoli a motore … trattori stradali: veicoli destinati esclusivamente al traino di rimorchi o semirimorchi",
+        "textHash": "14ae81a02603755cc6f8891459fa9566eacaf8b6d3f7a3aa80524711b1fe350e",
+        "found": true,
+        "claim": "da-trattori-stradali"
+      },
+      {
+        "index": 1010,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 6",
+        "quote": "Il modello II.3 indica il TEMPO DI VALIDITÀ, cioè il giorno, l'ora o i minuti primi, mediante cifre o simboli, durante il quale vige la prescrizione",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "da-pannello-tempo"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 14,
+    "total": 14,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 21584,
+    "outputTokens": 4980,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1729
+  }
+}

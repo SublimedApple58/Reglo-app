@@ -1,0 +1,312 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:20:48.291Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 23319,
+    "outputTokens": 4898,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1792
+  },
+  "answers": [
+    {
+      "id": 92524,
+      "answer": "V",
+      "evidence": "da qui finiscono tutti i divieti e le prescrizioni segnalati prima"
+    },
+    {
+      "id": 92525,
+      "answer": "V",
+      "evidence": "Via libera, senza simbolo, chiude tutti i divieti segnalati prima."
+    },
+    {
+      "id": 92526,
+      "answer": "V",
+      "evidence": "Segnale: Via libera"
+    },
+    {
+      "id": 92527,
+      "answer": "V",
+      "evidence": "Sono segnali di fine prescrizione, cioè di fine divieto"
+    },
+    {
+      "id": 92528,
+      "answer": "V",
+      "evidence": "Indica il punto da cui le prescrizioni segnalate prima, come i divieti, smettono di valere."
+    },
+    {
+      "id": 92529,
+      "answer": "F",
+      "evidence": "Non è la fine di un cantiere, di un pericolo o del centro abitato"
+    },
+    {
+      "id": 92530,
+      "answer": "F",
+      "evidence": "per tutti i veicoli, non solo per quelli in servizio pubblico"
+    },
+    {
+      "id": 92531,
+      "answer": "F",
+      "evidence": "non avvisano di un pericolo e non danno indicazioni"
+    },
+    {
+      "id": 92532,
+      "answer": "F",
+      "evidence": "Non è la fine di un cantiere, di un pericolo o del centro abitato"
+    },
+    {
+      "id": 92533,
+      "answer": "F",
+      "evidence": "Non è la fine di un cantiere, di un pericolo o del centro abitato"
+    },
+    {
+      "id": 92534,
+      "answer": "V",
+      "evidence": "Sono segnali di fine prescrizione, cioè di fine divieto | Segnale: Fine limitazione di velocità"
+    },
+    {
+      "id": 92535,
+      "answer": "V",
+      "evidence": "Il 50 barrato chiude il limite massimo di 50 km/h."
+    },
+    {
+      "id": 92536,
+      "answer": "V",
+      "evidence": "puoi andare oltre i 50, restando nel limite della strada"
+    },
+    {
+      "id": 92537,
+      "answer": "V",
+      "evidence": "tornano i limiti generali di velocità di quel tipo di strada"
+    },
+    {
+      "id": 92538,
+      "answer": "V",
+      "evidence": "e puoi anche andare più piano"
+    },
+    {
+      "id": 92539,
+      "answer": "V",
+      "evidence": "Sono segnali di fine prescrizione, cioè di fine divieto"
+    },
+    {
+      "id": 92540,
+      "answer": "F",
+      "evidence": "Non è un nuovo limite, né un limite minimo, né una velocità consigliata."
+    },
+    {
+      "id": 92541,
+      "answer": "F",
+      "evidence": "puoi andare oltre i 50, restando nel limite della strada"
+    },
+    {
+      "id": 92542,
+      "answer": "F",
+      "evidence": "Il 50 barrato chiude il limite massimo di 50 km/h. | né un limite minimo"
+    },
+    {
+      "id": 92543,
+      "answer": "F",
+      "evidence": "Non parla di distanze di sicurezza o di corsie."
+    },
+    {
+      "id": 92544,
+      "answer": "F",
+      "evidence": "Non parla di distanze di sicurezza o di corsie."
+    },
+    {
+      "id": 92545,
+      "answer": "F",
+      "evidence": "né un limite minimo, né una velocità consigliata"
+    },
+    {
+      "id": 92546,
+      "answer": "V",
+      "evidence": "Le due auto barrate chiudono il divieto di sorpasso per tutti i veicoli"
+    },
+    {
+      "id": 92547,
+      "answer": "V",
+      "evidence": "la striscia continua non si oltrepassa"
+    },
+    {
+      "id": 92548,
+      "answer": "V",
+      "evidence": "Indica che finisce il divieto di sorpasso per tutti i veicoli."
+    },
+    {
+      "id": 92549,
+      "answer": "V",
+      "evidence": "Non riguarda velocità, distanza, sosta, transito o marcia per file parallele."
+    },
+    {
+      "id": 92550,
+      "answer": "V",
+      "evidence": "Valgono in città e fuori"
+    },
+    {
+      "id": 92551,
+      "answer": "V",
+      "evidence": "Sono segnali di fine prescrizione, cioè di fine divieto"
+    },
+    {
+      "id": 92552,
+      "answer": "V",
+      "evidence": "a ogni ora del giorno e della notte"
+    },
+    {
+      "id": 92553,
+      "answer": "F",
+      "evidence": "per tutti i veicoli, non solo per le auto"
+    },
+    {
+      "id": 92554,
+      "answer": "F",
+      "evidence": "Non riguarda velocità, distanza, sosta, transito o marcia per file parallele."
+    },
+    {
+      "id": 92555,
+      "answer": "F",
+      "evidence": "Non riguarda velocità, distanza, sosta, transito o marcia per file parallele."
+    },
+    {
+      "id": 92556,
+      "answer": "F",
+      "evidence": "Non riguarda velocità, distanza, sosta, transito o marcia per file parallele."
+    },
+    {
+      "id": 92557,
+      "answer": "F",
+      "evidence": "Non riguarda velocità, distanza, sosta, transito o marcia per file parallele."
+    },
+    {
+      "id": 92558,
+      "answer": "F",
+      "evidence": "Non riguarda velocità, distanza, sosta, transito o marcia per file parallele."
+    },
+    {
+      "id": 92559,
+      "answer": "F",
+      "evidence": "Non riguarda velocità, distanza, sosta, transito o marcia per file parallele."
+    },
+    {
+      "id": 92560,
+      "answer": "V",
+      "evidence": "un autotreno da 44 può sorpassare un'auto o un autobus"
+    },
+    {
+      "id": 92561,
+      "answer": "V",
+      "evidence": "Camion e auto barrati chiudono il divieto per i veicoli merci oltre 3,5 tonnellate"
+    },
+    {
+      "id": 92562,
+      "answer": "V",
+      "evidence": "un autocarro da 7 tonnellate o un autotreno da 44 può sorpassare un'auto o un autobus"
+    },
+    {
+      "id": 92563,
+      "answer": "V",
+      "evidence": "Camion e auto barrati chiudono il divieto per i veicoli merci oltre 3,5 tonnellate"
+    },
+    {
+      "id": 92564,
+      "answer": "V",
+      "evidence": "Sono segnali di fine prescrizione, cioè di fine divieto"
+    },
+    {
+      "id": 92565,
+      "answer": "F",
+      "evidence": "Non vieta il transito a nessuno"
+    },
+    {
+      "id": 92566,
+      "answer": "F",
+      "evidence": "le auto continuano a sorpassare a sinistra"
+    },
+    {
+      "id": 92567,
+      "answer": "F",
+      "evidence": "Gli autobus non c'entrano: portano persone, quel divieto non li riguardava."
+    },
+    {
+      "id": 92568,
+      "answer": "F",
+      "evidence": "Barra nera obliqua su fondo bianco = fine di un divieto, non di un pericolo."
+    },
+    {
+      "id": 92569,
+      "answer": "F",
+      "evidence": "da qui un autocarro da 7 tonnellate o un autotreno da 44 può sorpassare"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2011,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

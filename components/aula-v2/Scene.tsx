@@ -212,6 +212,16 @@ function SignGlyph({ icon }: { icon: RoadSign["icon"] }) {
       </g>
     );
   }
+  if (icon === "sorpasso") {
+    // Divieto di sorpasso: cerchio bordato di rosso, auto rossa a sinistra e nera a destra.
+    return (
+      <g>
+        <circle r={48} className={a.sceneSignTri} />
+        <rect x={-24} y={-16} width={18} height={32} rx={5} className={a.sceneSignRedFill} />
+        <rect x={6} y={-16} width={18} height={32} rx={5} className={a.sceneSignInk} />
+      </g>
+    );
+  }
   return (
     <g>
       <path d="M0 -50 L52 40 L-52 40 Z" className={a.sceneSignTri} />
@@ -352,6 +362,13 @@ function Plan({ board, shown }: { board: Extract<Board, { kind: "plan" }>; shown
           </g>
         );
       })}
+      {(board.signs ?? []).map((sg, i) => (
+        <g key={`s${i}`} transform={`translate(${sg.at[0]} ${sg.at[1]}) scale(1.5)`}>
+          <g className={cx(a.scenePlanSign, (sg.step === undefined || shown >= sg.step) && a.scenePlanSignOn)}>
+            <SignGlyph icon={sg.icon} />
+          </g>
+        </g>
+      ))}
     </>
   );
 }

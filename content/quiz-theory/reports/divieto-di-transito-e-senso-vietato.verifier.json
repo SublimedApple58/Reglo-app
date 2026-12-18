@@ -1,0 +1,227 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:23:28.142Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 17123,
+    "outputTokens": 2837,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.111
+  },
+  "answers": [
+    {
+      "id": 92186,
+      "answer": "V",
+      "evidence": "nessun veicolo può circolare su quella strada, in nessuno dei due sensi"
+    },
+    {
+      "id": 92187,
+      "answer": "V",
+      "evidence": "Segnale: Divieto di transito. Segnale di divieto che vale per tutti i veicoli."
+    },
+    {
+      "id": 92188,
+      "answer": "V",
+      "evidence": "Vale per auto, camion, moto, ciclomotori, quadricicli"
+    },
+    {
+      "id": 92189,
+      "answer": "V",
+      "evidence": "Lo trovi a tutte e due le entrate della strada"
+    },
+    {
+      "id": 92190,
+      "answer": "V",
+      "evidence": "Vale per auto, camion, moto, ciclomotori"
+    },
+    {
+      "id": 92191,
+      "answer": "V",
+      "evidence": "Sotto può esserci un pannello con gli orari: allora il divieto vale solo in quelle ore"
+    },
+    {
+      "id": 92192,
+      "answer": "V",
+      "evidence": "Il pedone non è un veicolo: a piedi puoi passare"
+    },
+    {
+      "id": 92193,
+      "answer": "V",
+      "evidence": "Vale per auto, camion, moto, ciclomotori"
+    },
+    {
+      "id": 92194,
+      "answer": "V",
+      "evidence": "Segnale: Divieto di transito. Segnale di divieto che vale per tutti i veicoli."
+    },
+    {
+      "id": 92195,
+      "answer": "F",
+      "evidence": "e anche per le biciclette, perché anche la bicicletta è un veicolo"
+    },
+    {
+      "id": 92196,
+      "answer": "F",
+      "evidence": "e anche per le biciclette, perché anche la bicicletta è un veicolo"
+    },
+    {
+      "id": 92197,
+      "answer": "F",
+      "evidence": "Non entri nemmeno per parcheggiare o per scaricare la merce"
+    },
+    {
+      "id": 92198,
+      "answer": "F",
+      "evidence": "la strada è chiusa ai veicoli da entrambi i lati, sia per entrare sia per uscire"
+    },
+    {
+      "id": 92199,
+      "answer": "F",
+      "evidence": "Non è un senso unico"
+    },
+    {
+      "id": 92200,
+      "answer": "F",
+      "evidence": "quadricicli, auto elettriche e anche per le biciclette"
+    },
+    {
+      "id": 92201,
+      "answer": "F",
+      "evidence": "Sono segnali di divieto, cioè di prescrizione, non di pericolo."
+    },
+    {
+      "id": 92202,
+      "answer": "F",
+      "evidence": "trovi lo stesso segnale con un pannello che dice «fine», non il cerchio barrato di rosso"
+    },
+    {
+      "id": 92203,
+      "answer": "V",
+      "evidence": "Da questa parte non entri; dall'altra parte, nel senso giusto, la strada si percorre normalmente"
+    },
+    {
+      "id": 92204,
+      "answer": "V",
+      "evidence": "anche biciclette e veicoli senza motore"
+    },
+    {
+      "id": 92205,
+      "answer": "V",
+      "evidence": "Vale per tutti i veicoli: auto, taxi, moto"
+    },
+    {
+      "id": 92206,
+      "answer": "V",
+      "evidence": "auto, taxi, moto, ciclomotori, quadricicli"
+    },
+    {
+      "id": 92207,
+      "answer": "V",
+      "evidence": "Vale di giorno e di notte, in città e fuori"
+    },
+    {
+      "id": 92208,
+      "answer": "V",
+      "evidence": "lo trovi all'uscita di una strada a senso unico"
+    },
+    {
+      "id": 92209,
+      "answer": "V",
+      "evidence": "Segnale: Senso vietato. Segnale di divieto che vale per tutti i veicoli."
+    },
+    {
+      "id": 92210,
+      "answer": "F",
+      "evidence": "Vale per tutti i veicoli: auto, taxi, moto, ciclomotori"
+    },
+    {
+      "id": 92211,
+      "answer": "F",
+      "evidence": "Vale per tutti i veicoli: auto, taxi, moto, ciclomotori"
+    },
+    {
+      "id": 92212,
+      "answer": "F",
+      "evidence": "Quindi non chiude la strada: ti vieta solo di entrarci contromano"
+    },
+    {
+      "id": 92213,
+      "answer": "F",
+      "evidence": "lo trovi all'uscita di una strada a senso unico"
+    },
+    {
+      "id": 92214,
+      "answer": "F",
+      "evidence": "Non riguarda la sosta né il sorpasso"
+    },
+    {
+      "id": 92215,
+      "answer": "F",
+      "evidence": "Non riguarda la sosta né il sorpasso"
+    },
+    {
+      "id": 92216,
+      "answer": "F",
+      "evidence": "Da questa parte non entri; dall'altra parte, nel senso giusto, la strada si percorre normalmente"
+    },
+    {
+      "id": 92217,
+      "answer": "F",
+      "evidence": "Vale di giorno e di notte, in città e fuori, non solo in certe ore"
+    },
+    {
+      "id": 92218,
+      "answer": "F",
+      "evidence": "Segnale: Senso vietato. Segnale di divieto che vale per tutti i veicoli."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

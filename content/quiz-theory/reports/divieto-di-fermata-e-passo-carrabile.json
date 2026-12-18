@@ -1,0 +1,139 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "divieto-di-fermata-e-passo-carrabile",
+  "checkedAt": "2026-12-18T19:12:56.541Z",
+  "blocksHash": "56d57177fdd610b4721c61f00eb77b2d1e70bbde44d6adb95807e812e90a15cf",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 30,
+    "total": 30,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 11,
+    "total": 11,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. b",
+        "quote": "il segnale DIVIETO DI FERMATA (fig. II.75). Deve essere usato per indicare i luoghi dove in assenza di iscrizioni integrative sono vietate in permanenza la sosta e la fermata e, comunque, qualsiasi momentaneo arresto volontario del veicolo.",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "df-segnale"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. b",
+        "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "df-fermata"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. b",
+        "quote": "Durante la fermata, che non deve comunque arrecare intralcio alla circolazione, il conducente deve essere presente e pronto a riprendere la marcia",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "df-fermata-intralcio"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. a",
+        "quote": "per arresto si intende l'interruzione della marcia del veicolo dovuta ad esigenze della circolazione",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "df-arresto"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. a",
+        "quote": "Lungo le strade urbane, in assenza di iscrizioni integrative, indica che il divieto di sosta vige dalle ore 8 alle ore 20.",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "df-urbane"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-104",
+        "ref": "art. 104 c. 5",
+        "quote": "il termine di una prescrizione va indicato con lo stesso segnale, munito di pannello integrativo modello II.5/a3 o II.5/b3",
+        "textHash": "d8a34f475e770ca0af81236d5524ae996f82adec027d603c2471c0f099d39bda",
+        "found": true,
+        "claim": "df-fine"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 8",
+        "quote": "Il modello II.5 indica: l'INIZIO, la CONTINUAZIONE, la FINE di una prescrizione",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "df-pannello-fine"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. e",
+        "quote": "il segnale PASSO CARRABILE (fig. II.78). Indica la zona per l'accesso dei veicoli alle proprietà laterali, in corrispondenza della quale vige … in permanenza, il divieto di sosta",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "df-passo"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 2 lett. a",
+        "quote": "La sosta di un veicolo è inoltre vietata: … allo sbocco dei passi carrabili",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "df-sbocco"
+      },
+      {
+        "index": 1009,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. e",
+        "quote": "Sulla parte alta del segnale deve essere indicato l'ente proprietario della strada che rilascia l'autorizzazione, in basso deve essere indicato il numero e l'anno del rilascio. La mancata indicazione dell'ente e degli estremi dell'autorizzazione comporta l'inefficacia del divieto.",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "df-ente"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 13,
+    "total": 13,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 20859,
+    "outputTokens": 3492,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1402
+  }
+}

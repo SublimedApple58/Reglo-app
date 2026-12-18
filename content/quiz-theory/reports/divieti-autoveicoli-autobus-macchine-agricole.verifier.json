@@ -1,0 +1,267 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:19:16.306Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 21584,
+    "outputTokens": 4980,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1729
+  },
+  "answers": [
+    {
+      "id": 92377,
+      "answer": "V",
+      "evidence": "Segnale: Transito vietato a tutti gli autoveicoli"
+    },
+    {
+      "id": 92378,
+      "answer": "V",
+      "evidence": "Il divieto prende anche i tricicli a motore e i quadricicli a motore"
+    },
+    {
+      "id": 92379,
+      "answer": "V",
+      "evidence": "Passano invece le moto, i ciclomotori a due ruote"
+    },
+    {
+      "id": 92380,
+      "answer": "V",
+      "evidence": "Passano invece le moto, i ciclomotori a due ruote"
+    },
+    {
+      "id": 92381,
+      "answer": "V",
+      "evidence": "Il divieto prende anche i tricicli a motore e i quadricicli a motore"
+    },
+    {
+      "id": 92382,
+      "answer": "V",
+      "evidence": "le biciclette e tutti i veicoli senza motore"
+    },
+    {
+      "id": 92383,
+      "answer": "F",
+      "evidence": "Il divieto prende anche i tricicli a motore e i quadricicli a motore"
+    },
+    {
+      "id": 92384,
+      "answer": "F",
+      "evidence": "Non conta se l'auto è catalizzata o no"
+    },
+    {
+      "id": 92385,
+      "answer": "F",
+      "evidence": "Non passano autovetture, taxi compresi, autobus e autocarri"
+    },
+    {
+      "id": 92386,
+      "answer": "F",
+      "evidence": "Il divieto prende anche i tricicli a motore e i quadricicli a motore"
+    },
+    {
+      "id": 92387,
+      "answer": "F",
+      "evidence": "Non passano autovetture, taxi compresi, autobus e autocarri"
+    },
+    {
+      "id": 92388,
+      "answer": "F",
+      "evidence": "Non passano autovetture, taxi compresi, autobus e autocarri"
+    },
+    {
+      "id": 92389,
+      "answer": "V",
+      "evidence": "Segnale: Transito vietato agli autobus"
+    },
+    {
+      "id": 92390,
+      "answer": "V",
+      "evidence": "Passano auto, autocarri, moto e autocaravan"
+    },
+    {
+      "id": 92391,
+      "answer": "V",
+      "evidence": "Passano auto, autocarri, moto e autocaravan"
+    },
+    {
+      "id": 92392,
+      "answer": "V",
+      "evidence": "Passano auto, autocarri, moto e autocaravan"
+    },
+    {
+      "id": 92393,
+      "answer": "V",
+      "evidence": "Passano auto, autocarri, moto e autocaravan"
+    },
+    {
+      "id": 92394,
+      "answer": "V",
+      "evidence": "anche se pesa meno di 3,5 tonnellate"
+    },
+    {
+      "id": 92395,
+      "answer": "F",
+      "evidence": "Qui non passa nessun autobus: di linea, turistico o scuolabus"
+    },
+    {
+      "id": 92396,
+      "answer": "F",
+      "evidence": "Non segnala una corsia riservata né un'area di sosta per autobus: è un divieto"
+    },
+    {
+      "id": 92397,
+      "answer": "F",
+      "evidence": "Non segnala una corsia riservata né un'area di sosta per autobus: è un divieto"
+    },
+    {
+      "id": 92398,
+      "answer": "F",
+      "evidence": "Qui non passa nessun autobus: di linea, turistico o scuolabus"
+    },
+    {
+      "id": 92399,
+      "answer": "F",
+      "evidence": "Il camper non è un autobus e passa"
+    },
+    {
+      "id": 92400,
+      "answer": "F",
+      "evidence": "E vale tutti i giorni: solo un pannello sotto può limitarlo a certi giorni od orari"
+    },
+    {
+      "id": 92430,
+      "answer": "V",
+      "evidence": "vieta tutte le macchine agricole, come le trattrici, gommate o cingolate"
+    },
+    {
+      "id": 92431,
+      "answer": "V",
+      "evidence": "Passano gli sgombraneve e le macchine per la manutenzione delle strade"
+    },
+    {
+      "id": 92432,
+      "answer": "V",
+      "evidence": "Il divieto vale di giorno e di notte"
+    },
+    {
+      "id": 92433,
+      "answer": "V",
+      "evidence": "Passano gli sgombraneve e le macchine per la manutenzione delle strade: sono macchine operatrici, non agricole"
+    },
+    {
+      "id": 92434,
+      "answer": "V",
+      "evidence": "vieta tutte le macchine agricole, come le trattrici, gommate o cingolate"
+    },
+    {
+      "id": 92435,
+      "answer": "V",
+      "evidence": "Passano gli altri veicoli: moto, auto"
+    },
+    {
+      "id": 92437,
+      "answer": "F",
+      "evidence": "Segnale: Transito vietato alle macchine agricole"
+    },
+    {
+      "id": 92438,
+      "answer": "F",
+      "evidence": "Il rimorchio agricolo fino a 1,5 tonnellate conta come parte del trattore, quindi non passa nemmeno chi lo traina"
+    },
+    {
+      "id": 92439,
+      "answer": "F",
+      "evidence": "anche i trattori stradali che tirano i semirimorchi, perché sono autoveicoli"
+    },
+    {
+      "id": 92441,
+      "answer": "F",
+      "evidence": "Non è un segnale da mettere davanti agli accessi privati"
+    },
+    {
+      "id": 92442,
+      "answer": "F",
+      "evidence": "lo trovi sulle strade di tutti, non solo dentro le aziende agricole"
+    },
+    {
+      "id": 92443,
+      "answer": "F",
+      "evidence": "Il divieto vale di giorno e di notte, anche nei giorni di fiera"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

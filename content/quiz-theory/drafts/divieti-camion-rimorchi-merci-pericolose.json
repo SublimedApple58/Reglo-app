@@ -1,0 +1,219 @@
+{
+  "topicSlug": "divieti-camion-rimorchi-merci-pericolose",
+  "chapterNumber": 3,
+  "title": "Camion, rimorchi e merci pericolose",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 83, 104, 116, 117; CdS artt. 54, 56 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 01051, 03018, 03019, 03020, 03022, 03023, 03024, 03045 con le figure 068-070, 072-074, 151. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "cr-35t",
+      "text": "Il segnale «Transito vietato ai veicoli di massa a pieno carico superiore a 3,5 t» vieta il transito ai veicoli con massa a pieno carico, indicata dalla carta di circolazione, superiore a 3,5 t, non adibiti al trasporto di persone.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. i",
+      "quote": "il segnale TRANSITO VIETATO AI VEICOLI DI MASSA A PIENO CARICO SUPERIORE A 3,5 t indicata dalla carta di circolazione (fig. II.60/a) non adibiti al trasporto di persone"
+    },
+    {
+      "id": "cr-35t-valore",
+      "text": "Con un'iscrizione in bianco dentro il simbolo del veicolo, oppure con un pannello integrativo, si può prescrivere un valore diverso della massa consentita al transito.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. i",
+      "quote": "mediante un'iscrizione in bianco dentro la sagoma del simbolo del veicolo (fig. II.60/bz), ovvero con pannello integrativo, si può prescrivere un diverso valore della suddetta massa consentita al transito"
+    },
+    {
+      "id": "cr-autobus-autocaravan",
+      "text": "Gli autobus sono destinati al trasporto di persone; le autocaravan sono attrezzate per il trasporto e l'alloggio di persone.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1 lett. b e m",
+      "quote": "autobus: veicoli destinati al trasporto di persone … autocaravan: veicoli aventi una speciale carrozzeria ed attrezzati permanentemente per essere adibiti al trasporto e all'alloggio di sette persone al massimo"
+    },
+    {
+      "id": "cr-autotreni",
+      "text": "Gli autotreni sono complessi di due veicoli agganciati, uno dei quali è la motrice; gli autoarticolati sono complessi formati da un trattore e da un semirimorchio.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1 lett. h e i",
+      "quote": "autotreni: complessi di veicoli costituiti da due unità distinte, agganciate, delle quali una motrice … autoarticolati: complessi di veicoli costituiti da un trattore e da un semirimorchio"
+    },
+    {
+      "id": "cr-autosnodati",
+      "text": "Gli autosnodati sono autobus composti da due tronconi rigidi collegati da una sezione snodata.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1 lett. l",
+      "quote": "autosnodati: autobus composti da due tronconi rigidi collegati tra loro da una sezione snodata"
+    },
+    {
+      "id": "cr-rimorchio",
+      "text": "Il segnale «Transito vietato a tutti i veicoli a motore trainanti un rimorchio» vieta il transito ai veicoli a motore che trainano un rimorchio; un pannello integrativo può indicare deroghe per i rimorchi che non superano una certa massa.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. l",
+      "quote": "il segnale TRANSITO VIETATO A TUTTI I VEICOLI A MOTORE TRAINANTI UN RIMORCHIO (fig. II.61). Eventuali deroghe per rimorchi che non superano una determinata massa possono essere indicate con pannello integrativo"
+    },
+    {
+      "id": "cr-caravan",
+      "text": "Il caravan e il rimorchio per il trasporto di attrezzature turistiche e sportive, come le imbarcazioni, sono rimorchi.",
+      "source": "cds-art-56",
+      "ref": "art. 56 c. 2 lett. e e f",
+      "quote": "I rimorchi si distinguono in: … caravan: rimorchi ad un asse o a due assi … rimorchi per trasporto di attrezzature turistiche e sportive … quali imbarcazioni"
+    },
+    {
+      "id": "cr-carrello",
+      "text": "I carrelli appendice a non più di due ruote, per bagagli, attrezzi e simili, si considerano parte integrante del veicolo che li traina, se restano nei limiti di sagoma e di massa.",
+      "source": "cds-art-56",
+      "ref": "art. 56 c. 4",
+      "quote": "I carrelli appendice a non più di due ruote destinati al trasporto di bagagli, attrezzi e simili … si considerano parti integranti di questi purché rientranti nei limiti di sagoma e di massa"
+    },
+    {
+      "id": "cr-merci-pericolose",
+      "text": "Esiste il segnale «Transito vietato ai veicoli che trasportano merci pericolose».",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. n",
+      "quote": "il segnale TRANSITO VIETATO AI VEICOLI CHE TRASPORTANO MERCI PERICOLOSE"
+    },
+    {
+      "id": "cr-esplosivi-acqua",
+      "text": "Esistono il segnale «Transito vietato ai veicoli che trasportano esplosivi o prodotti facilmente infiammabili» e il segnale «Transito vietato ai veicoli che trasportano prodotti suscettibili di contaminare l'acqua».",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. o",
+      "quote": "il segnale TRANSITO VIETATO AI VEICOLI CHE TRASPORTANO ESPLOSIVI O PRODOTTI FACILMENTE INFIAMMABILI (fig. II.64/a) e TRANSITO VIETATO AI VEICOLI CHE TRASPORTANO PRODOTTI SUSCETTIBILI DI CONTAMINARE L'ACQUA"
+    },
+    {
+      "id": "cr-divieto-transito",
+      "text": "Il segnale «Divieto di transito» è un segnale di divieto relativo alla circolazione di tutti i veicoli.",
+      "source": "reg-art-116",
+      "ref": "art. 116 c. 1 lett. a",
+      "quote": "I segnali di divieto relativi alla circolazione di tutti i veicoli sono: … il segnale DIVIETO DI TRANSITO"
+    },
+    {
+      "id": "cr-pannello-categorie",
+      "text": "Il pannello integrativo per eccezioni o limitazioni, se contiene i simboli neri su fondo bianco di una o più categorie, limita la prescrizione a quelle categorie; se i simboli sono preceduti dalla parola «eccetto», concede loro una deroga.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 7",
+      "quote": "Quando la prescrizione è limitata ad una o più categorie i relativi simboli sono inseriti in nero su fondo bianco (modello II.4/a). Quando invece si intende concedere la deroga ad una o più categorie, i relativi simboli neri su fondo bianco sono preceduti dalla parola eccetto"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Divieti per i veicoli pesanti, per chi traina e per chi porta carichi pericolosi. Vale solo per ciò che il segnale disegna o scrive: tutti gli altri passano."
+    },
+    {
+      "type": "heading",
+      "text": "Camion oltre una massa"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/068.gif",
+      "name": "Transito vietato ai veicoli di massa a pieno carico superiore a 3,5 t",
+      "explanation": "Vieta il passaggio ai veicoli non adibiti al trasporto di persone con massa a pieno carico, da carta di circolazione, oltre 3,5 t."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/069.gif",
+      "name": "Transito vietato ai veicoli di massa a pieno carico superiore a 6,5 t",
+      "explanation": "La cifra scritta nel camion cambia il limite: qui non passano i veicoli non adibiti al trasporto di persone oltre 6,5 t a pieno carico."
+    },
+    {
+      "type": "text",
+      "text": "Il camion ferma i veicoli che non trasportano persone, se la massa a pieno carico scritta sulla carta di circolazione supera 3,5 tonnellate. Conta il numero, non la carrozzeria: un autocarro da 3 tonnellate passa, furgone o cassone aperto; uno più pesante, o un autotreno, no."
+    },
+    {
+      "type": "text",
+      "text": "Se nel camion è scritto un numero, come 6,5 t, o c'è un pannello sotto, vale quel valore: passa chi arriva a 6,5 tonnellate, non un autocarro da 7,5 né un veicolo per uso speciale più pesante. Non annuncia una pesa pubblica."
+    },
+    {
+      "type": "text",
+      "text": "Chi trasporta persone non è toccato: autobus e autocaravan passano, anche se pesano più del numero sul segnale."
+    },
+    {
+      "type": "heading",
+      "text": "Chi traina un rimorchio"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/070.gif",
+      "name": "Transito vietato a tutti i veicoli a motore trainanti un rimorchio",
+      "explanation": "Vieta il passaggio a tutti i veicoli a motore che trainano un rimorchio, non solo a quelli per le merci."
+    },
+    {
+      "type": "text",
+      "text": "Non passa nessun veicolo a motore che tira un rimorchio: l'autotreno, ma anche l'auto con il caravan o con il rimorchio per la barca. Passa il carrello appendice (al massimo due ruote, per bagagli e attrezzi), che conta come parte dell'auto. Passa l'autosnodato: è un autobus in due pezzi uniti da uno snodo."
+    },
+    {
+      "type": "text",
+      "text": "Un pannello sotto può lasciar passare i rimorchi fino a una certa massa. Il segnale non parla di camion che rallentano né di distanze tra autotreni."
+    },
+    {
+      "type": "heading",
+      "text": "Carichi pericolosi"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/072.gif",
+      "name": "Transito vietato ai veicoli che trasportano merci pericolose",
+      "explanation": "Vieta il passaggio ai veicoli che trasportano merci pericolose."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/073.gif",
+      "name": "Transito vietato ai veicoli che trasportano esplosivi o prodotti facilmente infiammabili",
+      "explanation": "Vieta il passaggio ai veicoli che trasportano esplosivi oppure prodotti facilmente infiammabili."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/074.gif",
+      "name": "Transito vietato ai veicoli che trasportano prodotti suscettibili di contaminare l'acqua",
+      "explanation": "Vieta il passaggio ai veicoli che trasportano prodotti che possono contaminare l'acqua."
+    },
+    {
+      "type": "text",
+      "text": "Questi tre guardano il carico. Il retro arancione vieta le merci pericolose, come un'autocisterna di benzina; carni, merci deperibili, frigoriferi o telonati non c'entrano. Neppure l'auto a GPL o a metano: il carburante nel serbatoio non è merce trasportata."
+    },
+    {
+      "type": "text",
+      "text": "L'esplosione sopra l'auto vieta esplosivi e prodotti facilmente infiammabili: non basta che il carico non esploda. Non è un invito alla prudenza: quei carichi non entrano, neppure trainati, quindi lì non possono nemmeno sorpassare."
+    },
+    {
+      "type": "text",
+      "text": "La cisterna sulle onde vieta i prodotti che possono inquinare l'acqua, anche su un rimorchio. Passano cisterne d'acqua, innaffiatrici stradali, cisterne vuote e prodotti innocui per l'acqua. Non annuncia allagamenti né acqua sulla strada, non vieta la sosta."
+    },
+    {
+      "type": "heading",
+      "text": "Il pannello con i veicoli"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/151.gif",
+      "name": "Divieto di transito con pannello: autotreni e autoarticolati",
+      "explanation": "Il divieto di transito vale solo per le categorie disegnate nel pannello: qui autotreni e autoarticolati."
+    },
+    {
+      "type": "text",
+      "text": "Il cerchio vuoto è il divieto di transito. Con sotto un pannello bianco con veicoli neri, vale solo per quelli: qui autotreni (motrice più rimorchio) e autoarticolati (trattore più semirimorchio). Gli altri passano. Non è un divieto di sosta, un parcheggio, un itinerario obbligatorio o una strada riservata."
+    },
+    {
+      "type": "text",
+      "text": "Se davanti ai simboli c'è la parola «eccetto», è il contrario: quei veicoli sono esclusi dal divieto."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Camion con 3,5 t o con un altro numero: conta la massa a pieno carico sulla carta di circolazione; autobus e autocaravan passano.",
+        "Rimorchio vietato vuol dire anche auto con caravan o con rimorchio per la barca; passano il carrello appendice e gli autosnodati.",
+        "Merci pericolose, esplosivi o infiammabili, inquinanti per l'acqua: conta il carico, non il carburante nel serbatoio.",
+        "Pannello con veicoli neri: il divieto vale solo per loro. Con «eccetto» loro sono esclusi."
+      ]
+    }
+  ]
+}

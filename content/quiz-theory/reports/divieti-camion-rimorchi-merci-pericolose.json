@@ -1,0 +1,159 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "divieti-camion-rimorchi-merci-pericolose",
+  "checkedAt": "2026-12-18T19:14:06.979Z",
+  "blocksHash": "067b9237674dd51aaa3187f0e858ca9ba3428bc608b476492cb140190a94a811",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 64,
+    "total": 64,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 13,
+    "total": 13,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-117",
+        "ref": "art. 117 c. 1 lett. i",
+        "quote": "il segnale TRANSITO VIETATO AI VEICOLI DI MASSA A PIENO CARICO SUPERIORE A 3,5 t indicata dalla carta di circolazione (fig. II.60/a) non adibiti al trasporto di persone",
+        "textHash": "a56748f0b3cc7e3e49b606fd31ee0c766d7f2ad964bd93db71547e0656079bff",
+        "found": true,
+        "claim": "cr-35t"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-117",
+        "ref": "art. 117 c. 1 lett. i",
+        "quote": "mediante un'iscrizione in bianco dentro la sagoma del simbolo del veicolo (fig. II.60/bz), ovvero con pannello integrativo, si può prescrivere un diverso valore della suddetta massa consentita al transito",
+        "textHash": "a56748f0b3cc7e3e49b606fd31ee0c766d7f2ad964bd93db71547e0656079bff",
+        "found": true,
+        "claim": "cr-35t-valore"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-54",
+        "ref": "art. 54 c. 1 lett. b e m",
+        "quote": "autobus: veicoli destinati al trasporto di persone … autocaravan: veicoli aventi una speciale carrozzeria ed attrezzati permanentemente per essere adibiti al trasporto e all'alloggio di sette persone al massimo",
+        "textHash": "14ae81a02603755cc6f8891459fa9566eacaf8b6d3f7a3aa80524711b1fe350e",
+        "found": true,
+        "claim": "cr-autobus-autocaravan"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-54",
+        "ref": "art. 54 c. 1 lett. h e i",
+        "quote": "autotreni: complessi di veicoli costituiti da due unità distinte, agganciate, delle quali una motrice … autoarticolati: complessi di veicoli costituiti da un trattore e da un semirimorchio",
+        "textHash": "14ae81a02603755cc6f8891459fa9566eacaf8b6d3f7a3aa80524711b1fe350e",
+        "found": true,
+        "claim": "cr-autotreni"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-54",
+        "ref": "art. 54 c. 1 lett. l",
+        "quote": "autosnodati: autobus composti da due tronconi rigidi collegati tra loro da una sezione snodata",
+        "textHash": "14ae81a02603755cc6f8891459fa9566eacaf8b6d3f7a3aa80524711b1fe350e",
+        "found": true,
+        "claim": "cr-autosnodati"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-117",
+        "ref": "art. 117 c. 1 lett. l",
+        "quote": "il segnale TRANSITO VIETATO A TUTTI I VEICOLI A MOTORE TRAINANTI UN RIMORCHIO (fig. II.61). Eventuali deroghe per rimorchi che non superano una determinata massa possono essere indicate con pannello integrativo",
+        "textHash": "a56748f0b3cc7e3e49b606fd31ee0c766d7f2ad964bd93db71547e0656079bff",
+        "found": true,
+        "claim": "cr-rimorchio"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-56",
+        "ref": "art. 56 c. 2 lett. e e f",
+        "quote": "I rimorchi si distinguono in: … caravan: rimorchi ad un asse o a due assi … rimorchi per trasporto di attrezzature turistiche e sportive … quali imbarcazioni",
+        "textHash": "658d839ee291393a0b5512914a0f44b73ab93abe2bd373fb099f922a5e12234d",
+        "found": true,
+        "claim": "cr-caravan"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-56",
+        "ref": "art. 56 c. 4",
+        "quote": "I carrelli appendice a non più di due ruote destinati al trasporto di bagagli, attrezzi e simili … si considerano parti integranti di questi purché rientranti nei limiti di sagoma e di massa",
+        "textHash": "658d839ee291393a0b5512914a0f44b73ab93abe2bd373fb099f922a5e12234d",
+        "found": true,
+        "claim": "cr-carrello"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-117",
+        "ref": "art. 117 c. 1 lett. n",
+        "quote": "il segnale TRANSITO VIETATO AI VEICOLI CHE TRASPORTANO MERCI PERICOLOSE",
+        "textHash": "a56748f0b3cc7e3e49b606fd31ee0c766d7f2ad964bd93db71547e0656079bff",
+        "found": true,
+        "claim": "cr-merci-pericolose"
+      },
+      {
+        "index": 1009,
+        "source": "reg-art-117",
+        "ref": "art. 117 c. 1 lett. o",
+        "quote": "il segnale TRANSITO VIETATO AI VEICOLI CHE TRASPORTANO ESPLOSIVI O PRODOTTI FACILMENTE INFIAMMABILI (fig. II.64/a) e TRANSITO VIETATO AI VEICOLI CHE TRASPORTANO PRODOTTI SUSCETTIBILI DI CONTAMINARE L'ACQUA",
+        "textHash": "a56748f0b3cc7e3e49b606fd31ee0c766d7f2ad964bd93db71547e0656079bff",
+        "found": true,
+        "claim": "cr-esplosivi-acqua"
+      },
+      {
+        "index": 1010,
+        "source": "reg-art-116",
+        "ref": "art. 116 c. 1 lett. a",
+        "quote": "I segnali di divieto relativi alla circolazione di tutti i veicoli sono: … il segnale DIVIETO DI TRANSITO",
+        "textHash": "95d135aee18cc1f6857f93ab7b8706fbecf2c88c7f75b95d1f2e118383c8d14c",
+        "found": true,
+        "claim": "cr-divieto-transito"
+      },
+      {
+        "index": 1011,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 7",
+        "quote": "Quando la prescrizione è limitata ad una o più categorie i relativi simboli sono inseriti in nero su fondo bianco (modello II.4/a). Quando invece si intende concedere la deroga ad una o più categorie, i relativi simboli neri su fondo bianco sono preceduti dalla parola eccetto",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "cr-pannello-categorie"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 19,
+    "total": 19,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 3569 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 39179,
+    "outputTokens": 6905,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2869
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "chapterNumber": 3,
+  "intro": {
+    "slug": "segnali-di-divieto",
+    "title": "Segnali di divieto",
+    "sources": [
+      "cds-art-39",
+      "reg-art-104",
+      "reg-art-116",
+      "reg-art-117",
+      "reg-art-118",
+      "reg-art-119",
+      "reg-art-120"
+    ]
+  },
+  "topics": [
+    {
+      "slug": "divieto-di-transito-e-senso-vietato",
+      "title": "Divieto di transito e senso vietato",
+      "codes": [
+        "03001",
+        "03002"
+      ],
+      "sources": [
+        "reg-art-116",
+        "reg-art-104",
+        "reg-art-83",
+        "cds-art-39",
+        "cds-art-3",
+        "cds-art-47",
+        "cds-art-50"
+      ]
+    },
+    {
+      "slug": "divieto-di-sorpasso",
+      "title": "Divieto di sorpasso",
+      "codes": [
+        "03003",
+        "03004",
+        "03005",
+        "03010"
+      ],
+      "sources": [
+        "reg-art-116",
+        "reg-art-117",
+        "reg-art-104",
+        "reg-art-83",
+        "cds-art-148",
+        "cds-art-54"
+      ]
+    },
+    {
+      "slug": "velocita-distanza-e-clacson",
+      "title": "Velocità, distanza e clacson",
+      "codes": [
+        "03006",
+        "03007",
+        "03008",
+        "03009"
+      ],
+      "sources": [
+        "reg-art-116",
+        "reg-art-104",
+        "cds-art-142",
+        "cds-art-156",
+        "cds-art-39",
+        "reg-art-81"
+      ]
+    },
+    {
+      "slug": "divieti-pedoni-bici-moto-carri",
+      "title": "Divieti per pedoni, bici, moto e carri",
+      "codes": [
+        "03011",
+        "03012",
+        "03013",
+        "03014",
+        "03015"
+      ],
+      "sources": [
+        "reg-art-117",
+        "reg-art-104",
+        "cds-art-47",
+        "cds-art-50",
+        "cds-art-52",
+        "cds-art-53",
+        "reg-art-83"
+      ]
+    },
+    {
+      "slug": "divieti-autoveicoli-autobus-macchine-agricole",
+      "title": "Divieti per auto, autobus e trattori",
+      "codes": [
+        "03016",
+        "03017",
+        "03021"
+      ],
+      "sources": [
+        "reg-art-117",
+        "reg-art-104",
+        "cds-art-47",
+        "cds-art-54",
+        "cds-art-57",
+        "cds-art-58",
+        "reg-art-83"
+      ]
+    },
+    {
+      "slug": "divieti-camion-rimorchi-merci-pericolose",
+      "title": "Camion, rimorchi e merci pericolose",
+      "codes": [
+        "03018",
+        "03019",
+        "03020",
+        "03045",
+        "01051",
+        "03022",
+        "03023",
+        "03024"
+      ],
+      "sources": [
+        "reg-art-117",
+        "reg-art-83",
+        "reg-art-104",
+        "cds-art-54",
+        "cds-art-56",
+        "reg-art-116"
+      ]
+    },
+    {
+      "slug": "limiti-di-dimensioni-e-di-massa",
+      "title": "Limiti di dimensioni e di massa",
+      "codes": [
+        "03025",
+        "03026",
+        "03027",
+        "03028",
+        "03029"
+      ],
+      "sources": [
+        "reg-art-118",
+        "reg-art-83",
+        "reg-art-104"
+      ]
+    },
+    {
+      "slug": "fine-del-divieto",
+      "title": "Fine del divieto",
+      "codes": [
+        "03030",
+        "03031",
+        "03032",
+        "03033"
+      ],
+      "sources": [
+        "reg-art-119",
+        "reg-art-104",
+        "cds-art-142",
+        "cds-art-148",
+        "cds-art-40",
+        "reg-art-83"
+      ]
+    },
+    {
+      "slug": "divieto-di-sosta",
+      "title": "Divieto di sosta",
+      "codes": [
+        "03034",
+        "03035",
+        "03036"
+      ],
+      "sources": [
+        "reg-art-120",
+        "reg-art-83",
+        "reg-art-104",
+        "cds-art-157",
+        "cds-art-158",
+        "cds-art-39"
+      ]
+    },
+    {
+      "slug": "sosta-a-orari-e-parcheggi",
+      "title": "Sosta a orari e parcheggi",
+      "codes": [
+        "03039",
+        "03040",
+        "03042",
+        "03043",
+        "03044"
+      ],
+      "sources": [
+        "reg-art-120",
+        "reg-art-83",
+        "cds-art-157",
+        "cds-art-39"
+      ]
+    },
+    {
+      "slug": "divieto-di-fermata-e-passo-carrabile",
+      "title": "Divieto di fermata e passo carrabile",
+      "codes": [
+        "03037",
+        "03038",
+        "03041"
+      ],
+      "sources": [
+        "reg-art-120",
+        "reg-art-83",
+        "cds-art-157",
+        "cds-art-158",
+        "reg-art-46"
+      ]
+    }
+  ]
+}

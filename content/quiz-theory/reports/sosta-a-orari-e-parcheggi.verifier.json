@@ -1,0 +1,282 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:16:38.069Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 25487,
+    "outputTokens": 5633,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2028
+  },
+  "answers": [
+    {
+      "id": 92649,
+      "answer": "V",
+      "evidence": "ti indica la direzione da seguire per arrivare al parcheggio più vicino"
+    },
+    {
+      "id": 92650,
+      "answer": "V",
+      "evidence": "ti indica la direzione da seguire per arrivare al parcheggio più vicino"
+    },
+    {
+      "id": 92651,
+      "answer": "V",
+      "evidence": "Segnale: Preavviso di parcheggio a 300 m. Indica la direzione da seguire per il parcheggio; il pannello sotto dice quanto è lontano."
+    },
+    {
+      "id": 92652,
+      "answer": "F",
+      "evidence": "Non annuncia un pronto soccorso"
+    },
+    {
+      "id": 92653,
+      "answer": "F",
+      "evidence": "non vieta niente e non ti dice che il parcheggio è riservato"
+    },
+    {
+      "id": 92654,
+      "answer": "F",
+      "evidence": "non vieta niente e non ti dice che il parcheggio è riservato"
+    },
+    {
+      "id": 92655,
+      "answer": "F",
+      "evidence": "non ti dice che il parcheggio è riservato"
+    },
+    {
+      "id": 92666,
+      "answer": "V",
+      "evidence": "possono sostare solo i veicoli al servizio delle persone invalide, con il loro contrassegno"
+    },
+    {
+      "id": 92667,
+      "answer": "V",
+      "evidence": "è un segnale di prescrizione"
+    },
+    {
+      "id": 92668,
+      "answer": "V",
+      "evidence": "È un'eccezione al divieto di sosta"
+    },
+    {
+      "id": 92669,
+      "answer": "V",
+      "evidence": "lì possono sostare solo i veicoli al servizio delle persone invalide"
+    },
+    {
+      "id": 92670,
+      "answer": "F",
+      "evidence": "Tutti gli altri no: né moto, né ciclomotori, né scuolabus"
+    },
+    {
+      "id": 92671,
+      "answer": "F",
+      "evidence": "non è una corsia riservata e non chiude la strada a nessuno"
+    },
+    {
+      "id": 92672,
+      "answer": "F",
+      "evidence": "È un'eccezione al divieto di sosta: lì possono sostare solo i veicoli al servizio delle persone invalide"
+    },
+    {
+      "id": 92673,
+      "answer": "F",
+      "evidence": "Riguarda la sosta, non il passaggio: non è una corsia riservata e non chiude la strada a nessuno"
+    },
+    {
+      "id": 92674,
+      "answer": "F",
+      "evidence": "Riguarda la sosta, non il passaggio: non è una corsia riservata e non chiude la strada a nessuno"
+    },
+    {
+      "id": 92675,
+      "answer": "F",
+      "evidence": "Tutti gli altri no: né moto, né ciclomotori, né scuolabus"
+    },
+    {
+      "id": 92676,
+      "answer": "F",
+      "evidence": "un tagliando del parchimetro non basta"
+    },
+    {
+      "id": 92677,
+      "answer": "V",
+      "evidence": "Divide la giornata in fasce orarie: in alcune la sosta è vietata, nelle altre è consentita."
+    },
+    {
+      "id": 92678,
+      "answer": "V",
+      "evidence": "Accanto alla P quelle in cui puoi: 9-17 e 20-7"
+    },
+    {
+      "id": 92679,
+      "answer": "V",
+      "evidence": "le fasce in cui non puoi sostare: 7-9 e 17-20"
+    },
+    {
+      "id": 92680,
+      "answer": "V",
+      "evidence": "in alcune la sosta è vietata, nelle altre è consentita"
+    },
+    {
+      "id": 92681,
+      "answer": "V",
+      "evidence": "Accanto alla P quelle in cui puoi: 9-17 e 20-7, cioè tutta la notte"
+    },
+    {
+      "id": 92682,
+      "answer": "V",
+      "evidence": "le fasce in cui non puoi sostare: 7-9 e 17-20"
+    },
+    {
+      "id": 92683,
+      "answer": "F",
+      "evidence": "Gli orari scritti prendono il posto del solito 8-20 di città. | consentita 9-17 e 20-7"
+    },
+    {
+      "id": 92684,
+      "answer": "F",
+      "evidence": "E disco orario e parchimetro non c'entrano."
+    },
+    {
+      "id": 92685,
+      "answer": "F",
+      "evidence": "Anche nelle ore di divieto puoi fermarti."
+    },
+    {
+      "id": 92686,
+      "answer": "F",
+      "evidence": "le fasce in cui non puoi sostare: 7-9 e 17-20"
+    },
+    {
+      "id": 92687,
+      "answer": "F",
+      "evidence": "Il veicolo in sosta viene rimosso solo dove c'è il pannello Zona rimozione, che qui non c'è."
+    },
+    {
+      "id": 92688,
+      "answer": "V",
+      "evidence": "è il divieto di sosta temporaneo per la pulizia meccanica della strada"
+    },
+    {
+      "id": 92689,
+      "answer": "V",
+      "evidence": "in quel tratto passano le macchine per la pulizia della strada"
+    },
+    {
+      "id": 92690,
+      "answer": "V",
+      "evidence": "Nei giorni e nelle ore scritti, qui dal lunedì al venerdì dalle 21 alle 4, non puoi sostare, così la macchina pulisce"
+    },
+    {
+      "id": 92691,
+      "answer": "V",
+      "evidence": "Nei giorni e nelle ore scritti non puoi sostare"
+    },
+    {
+      "id": 92692,
+      "answer": "F",
+      "evidence": "niente spazzaneve né depositi"
+    },
+    {
+      "id": 92693,
+      "answer": "F",
+      "evidence": "Il divieto è per chi sosta, non per la spazzatrice"
+    },
+    {
+      "id": 92694,
+      "answer": "F",
+      "evidence": "il divieto è per tutti i veicoli in sosta, non per i mezzi di pulizia"
+    },
+    {
+      "id": 92695,
+      "answer": "F",
+      "evidence": "niente spazzaneve né depositi"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2014,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

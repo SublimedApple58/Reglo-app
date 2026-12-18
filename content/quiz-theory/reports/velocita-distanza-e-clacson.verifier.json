@@ -1,0 +1,312 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:14:33.307Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 22237,
+    "outputTokens": 3496,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.146
+  },
+  "answers": [
+    {
+      "id": 92254,
+      "answer": "V",
+      "evidence": "Con 70 resti ad almeno 70 metri dal veicolo che ti precede"
+    },
+    {
+      "id": 92255,
+      "answer": "V",
+      "evidence": "a 80 va bene, a 50 no"
+    },
+    {
+      "id": 92256,
+      "answer": "V",
+      "evidence": "Vieta di seguire il veicolo che hai davanti a una distanza inferiore a quella scritta in metri sul segnale."
+    },
+    {
+      "id": 92257,
+      "answer": "V",
+      "evidence": "Vale per tutti, moto comprese, e anche quando vai piano."
+    },
+    {
+      "id": 92258,
+      "answer": "V",
+      "evidence": "Vale per tutti, moto comprese, e anche quando vai piano."
+    },
+    {
+      "id": 92259,
+      "answer": "V",
+      "evidence": "70 metri è la distanza minima da chi ti precede"
+    },
+    {
+      "id": 92260,
+      "answer": "F",
+      "evidence": "Con 70 resti ad almeno 70 metri dal veicolo che ti precede"
+    },
+    {
+      "id": 92261,
+      "answer": "F",
+      "evidence": "La distanza la tiene chi segue, non chi sta davanti."
+    },
+    {
+      "id": 92262,
+      "answer": "F",
+      "evidence": "Non vale solo dove è vietato sorpassare: vale dove c'è il segnale."
+    },
+    {
+      "id": 92263,
+      "answer": "F",
+      "evidence": "non annuncia un divieto più avanti"
+    },
+    {
+      "id": 92264,
+      "answer": "F",
+      "evidence": "Non è un limite di velocità"
+    },
+    {
+      "id": 92265,
+      "answer": "F",
+      "evidence": "non c'entra con il cavo di traino"
+    },
+    {
+      "id": 92266,
+      "answer": "V",
+      "evidence": "Sono segnali di divieto, quindi di prescrizione"
+    },
+    {
+      "id": 92267,
+      "answer": "V",
+      "evidence": "Con 80 non superi gli 80 km/h"
+    },
+    {
+      "id": 92268,
+      "answer": "V",
+      "evidence": "Lo trovi su qualsiasi strada, anche in autostrada."
+    },
+    {
+      "id": 92269,
+      "answer": "V",
+      "evidence": "Vale subito, da dove c'è il segnale, non 150 metri dopo"
+    },
+    {
+      "id": 92270,
+      "answer": "V",
+      "evidence": "Con 80 non superi gli 80 km/h: puoi andare a 80 o più piano."
+    },
+    {
+      "id": 92271,
+      "answer": "V",
+      "evidence": "Sono segnali di divieto, quindi di prescrizione"
+    },
+    {
+      "id": 92272,
+      "answer": "F",
+      "evidence": "Indica la velocità massima, in chilometri orari"
+    },
+    {
+      "id": 92273,
+      "answer": "F",
+      "evidence": "Vale per tutti i veicoli, moto comprese, non solo per le auto."
+    },
+    {
+      "id": 92274,
+      "answer": "F",
+      "evidence": "È un massimo, non una velocità consigliata né un minimo."
+    },
+    {
+      "id": 92275,
+      "answer": "F",
+      "evidence": "Neanche per sorpassare puoi andare più forte."
+    },
+    {
+      "id": 92276,
+      "answer": "F",
+      "evidence": "Il numero non è un peso"
+    },
+    {
+      "id": 92277,
+      "answer": "F",
+      "evidence": "È un massimo, non una velocità consigliata né un minimo."
+    },
+    {
+      "id": 92278,
+      "answer": "F",
+      "evidence": "non vieta il passaggio ai camion né ai veicoli lenti"
+    },
+    {
+      "id": 92279,
+      "answer": "V",
+      "evidence": "Con 80 non superi gli 80 km/h"
+    },
+    {
+      "id": 92280,
+      "answer": "V",
+      "evidence": "Segnale: Limite massimo di velocità"
+    },
+    {
+      "id": 92281,
+      "answer": "V",
+      "evidence": "Indica la velocità massima, in chilometri orari, a cui i veicoli possono andare sul tratto di strada del segnale."
+    },
+    {
+      "id": 92282,
+      "answer": "V",
+      "evidence": "Con 80 non superi gli 80 km/h: puoi andare a 80 o più piano."
+    },
+    {
+      "id": 92283,
+      "answer": "V",
+      "evidence": "80 è la velocità massima, valida subito dal segnale e per tutti"
+    },
+    {
+      "id": 92284,
+      "answer": "V",
+      "evidence": "più piano puoi andare"
+    },
+    {
+      "id": 92285,
+      "answer": "F",
+      "evidence": "Vale per tutti i veicoli, moto comprese, non solo per le auto."
+    },
+    {
+      "id": 92286,
+      "answer": "F",
+      "evidence": "È un massimo, non una velocità consigliata né un minimo."
+    },
+    {
+      "id": 92287,
+      "answer": "F",
+      "evidence": "non manda nessuno nella corsia di destra"
+    },
+    {
+      "id": 92288,
+      "answer": "F",
+      "evidence": "Vale subito, da dove c'è il segnale, non 150 metri dopo"
+    },
+    {
+      "id": 92289,
+      "answer": "F",
+      "evidence": "Il numero non è un peso: non vieta il passaggio ai camion"
+    },
+    {
+      "id": 92290,
+      "answer": "F",
+      "evidence": "e a ogni ora del giorno"
+    },
+    {
+      "id": 92291,
+      "answer": "V",
+      "evidence": "Da qui è proibito usare il clacson, salvo in caso di pericolo immediato."
+    },
+    {
+      "id": 92292,
+      "answer": "V",
+      "evidence": "Segnale: Divieto di segnalazioni acustiche"
+    },
+    {
+      "id": 92294,
+      "answer": "V",
+      "evidence": "Il segnale indica l'inizio della zona in cui non si suona."
+    },
+    {
+      "id": 92295,
+      "answer": "V",
+      "evidence": "Chi trasporta feriti o malati gravi, se serve, può suonare lo stesso."
+    },
+    {
+      "id": 92296,
+      "answer": "F",
+      "evidence": "Il clacson lo usi solo se c'è un pericolo immediato: non per un ingorgo né per farti notare."
+    },
+    {
+      "id": 92297,
+      "answer": "F",
+      "evidence": "Vale a tutte le ore, non solo di notte."
+    },
+    {
+      "id": 92298,
+      "answer": "F",
+      "evidence": "Non annuncia caserme dei vigili del fuoco né strettoie"
+    },
+    {
+      "id": 92299,
+      "answer": "F",
+      "evidence": "Non annuncia caserme dei vigili del fuoco né strettoie"
+    },
+    {
+      "id": 92300,
+      "answer": "F",
+      "evidence": "non per un ingorgo né per farti notare"
+    },
+    {
+      "id": 92301,
+      "answer": "F",
+      "evidence": "non indica la fine di un divieto"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

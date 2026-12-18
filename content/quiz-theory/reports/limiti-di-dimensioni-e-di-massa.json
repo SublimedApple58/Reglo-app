@@ -1,0 +1,114 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "limiti-di-dimensioni-e-di-massa",
+  "checkedAt": "2026-12-18T19:54:48.830Z",
+  "blocksHash": "128065dc7b8bbcebce8b540eb7d3db69c5c09796fccbab60c69fd630d6d44e20",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 56,
+    "total": 56,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-118",
+        "ref": "art. 118 c. 1 lett. a",
+        "quote": "il segnale TRANSITO VIETATO AI VEICOLI AVENTI LARGHEZZA SUPERIORE A",
+        "textHash": "405a737954692ea7fb16719ca3af9edc6b3e387c32a39255c208349e2b67d7d4",
+        "found": true,
+        "claim": "dm-larghezza"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-118",
+        "ref": "art. 118 c. 1 lett. b",
+        "quote": "il segnale TRANSITO VIETATO AI VEICOLI AVENTI ALTEZZA COMPLESSIVA SUPERIORE A",
+        "textHash": "405a737954692ea7fb16719ca3af9edc6b3e387c32a39255c208349e2b67d7d4",
+        "found": true,
+        "claim": "dm-altezza"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-118",
+        "ref": "art. 118 c. 1 lett. c",
+        "quote": "il segnale TRANSITO VIETATO AI VEICOLI, O A COMPLESSI DI VEICOLI, AVENTI LUNGHEZZA SUPERIORE A",
+        "textHash": "405a737954692ea7fb16719ca3af9edc6b3e387c32a39255c208349e2b67d7d4",
+        "found": true,
+        "claim": "dm-lunghezza"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-118",
+        "ref": "art. 118 c. 1 lett. d",
+        "quote": "il segnale TRANSITO VIETATO AI VEICOLI AVENTI UNA MASSA SUPERIORE A … Il segnale può essere integrato con pannello modello II.6 indicante il numero massimo dei veicoli ammessi a transitare contemporaneamente",
+        "textHash": "405a737954692ea7fb16719ca3af9edc6b3e387c32a39255c208349e2b67d7d4",
+        "found": true,
+        "claim": "dm-massa"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-118",
+        "ref": "art. 118 c. 1 lett. e",
+        "quote": "il segnale TRANSITO VIETATO AI VEICOLI AVENTI MASSA PER ASSE SUPERIORE A … deve essere posto solo se la massa consentita sull'asse più caricato è inferiore",
+        "textHash": "405a737954692ea7fb16719ca3af9edc6b3e387c32a39255c208349e2b67d7d4",
+        "found": true,
+        "claim": "dm-asse"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-118",
+        "ref": "art. 118 c. 3",
+        "quote": "I valori numerici inseriti nei segnali, di cui al comma 1, sono riferiti alle effettive dimensioni e alla massa del veicolo al momento del transito dello stesso.",
+        "textHash": "405a737954692ea7fb16719ca3af9edc6b3e387c32a39255c208349e2b67d7d4",
+        "found": true,
+        "claim": "dm-effettive"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 6",
+        "quote": "Il modello II.3 indica il TEMPO DI VALIDITÀ, cioè il giorno, l'ora o i minuti primi, mediante cifre o simboli, durante il quale vige la prescrizione",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "dm-pannello-tempo"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 12,
+    "total": 12,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2834 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 27193,
+    "outputTokens": 6036,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2187
+  }
+}

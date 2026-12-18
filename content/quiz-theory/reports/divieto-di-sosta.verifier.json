@@ -1,0 +1,337 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:15:42.696Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 33184,
+    "outputTokens": 6107,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2455
+  },
+  "answers": [
+    {
+      "id": 92570,
+      "answer": "V",
+      "evidence": "Lo trovi dove il divieto è stato deciso apposta"
+    },
+    {
+      "id": 92571,
+      "answer": "V",
+      "evidence": "Senza pannelli, in città il divieto vale dalle 8 alle 20"
+    },
+    {
+      "id": 92572,
+      "answer": "?",
+      "evidence": "La lezione cita solo il pannello di inizio (freccia in su) e la fine (freccia in giù); non parla di pannelli di proseguimento"
+    },
+    {
+      "id": 92573,
+      "answer": "V",
+      "evidence": "Dopo ogni incrocio il divieto va ripetuto: se non lo è, finisce lì."
+    },
+    {
+      "id": 92574,
+      "answer": "V",
+      "evidence": "Qui non puoi lasciare il veicolo in sosta, ma fermarti sì."
+    },
+    {
+      "id": 92575,
+      "answer": "V",
+      "evidence": "il divieto vale dopo il segnale, nel tratto prima puoi sostare"
+    },
+    {
+      "id": 92576,
+      "answer": "V",
+      "evidence": "«0 - 24» vuol dire tutto il giorno, anche in città"
+    },
+    {
+      "id": 92577,
+      "answer": "F",
+      "evidence": "un cartello messo a sinistra riguarda solo quel lato"
+    },
+    {
+      "id": 92578,
+      "answer": "F",
+      "evidence": "Una freccia verso l'alto sotto il cartello è il pannello di inizio: vale dopo anche lì."
+    },
+    {
+      "id": 92579,
+      "answer": "F",
+      "evidence": "Qui non puoi lasciare il veicolo in sosta, ma fermarti sì."
+    },
+    {
+      "id": 92580,
+      "answer": "F",
+      "evidence": "Vale per tutti i veicoli, moto e ciclomotori compresi"
+    },
+    {
+      "id": 92581,
+      "answer": "F",
+      "evidence": "Senza quel pannello la rimozione non è prevista sempre."
+    },
+    {
+      "id": 92582,
+      "answer": "F",
+      "evidence": "Non è un parcheggio: non ti salvano parchimetro, disco orario o permesso da residente."
+    },
+    {
+      "id": 92583,
+      "answer": "F",
+      "evidence": "Non è un parcheggio: non ti salvano parchimetro, disco orario o permesso da residente."
+    },
+    {
+      "id": 92584,
+      "answer": "F",
+      "evidence": "Non è un parcheggio: non ti salvano parchimetro, disco orario o permesso da residente."
+    },
+    {
+      "id": 92585,
+      "answer": "V",
+      "evidence": "Il divieto di sosta vieta questo abbandono prolungato, non la fermata."
+    },
+    {
+      "id": 92586,
+      "answer": "V",
+      "evidence": "Qui non puoi lasciare il veicolo in sosta"
+    },
+    {
+      "id": 92587,
+      "answer": "V",
+      "evidence": "Fuori città, sulle strade extraurbane, vale sempre, anche di notte."
+    },
+    {
+      "id": 92588,
+      "answer": "V",
+      "evidence": "Segnale: Divieto di sosta con pannello Zona rimozione. Il pannello indica la zona di rimozione coatta: il veicolo lasciato in sosta nel tratto viene portato via."
+    },
+    {
+      "id": 92589,
+      "answer": "V",
+      "evidence": "Segnale: Divieto di sosta con pannello Zona rimozione. Il pannello indica la zona di rimozione coatta: il veicolo lasciato in sosta nel tratto viene portato via."
+    },
+    {
+      "id": 92590,
+      "answer": "V",
+      "evidence": "il divieto vale sul lato dove si trova, non su quello opposto"
+    },
+    {
+      "id": 92591,
+      "answer": "V",
+      "evidence": "Segnale: Divieto di sosta nei giorni lavorativi (martelli), 8-20. Il divieto vale solo nei giorni lavorativi, dalle 8 alle 20."
+    },
+    {
+      "id": 92592,
+      "answer": "V",
+      "evidence": "Segnale: Divieto di sosta con pannello Zona rimozione. Il pannello indica la zona di rimozione coatta: il veicolo lasciato in sosta nel tratto viene portato via."
+    },
+    {
+      "id": 92594,
+      "answer": "F",
+      "evidence": "Fuori città, sulle strade extraurbane, vale sempre, anche di notte."
+    },
+    {
+      "id": 92595,
+      "answer": "F",
+      "evidence": "Vale per tutti i veicoli, moto e ciclomotori compresi"
+    },
+    {
+      "id": 92596,
+      "answer": "F",
+      "evidence": "Vale per tutti i veicoli: auto, moto, ciclomotori, quadricicli, autobus."
+    },
+    {
+      "id": 92597,
+      "answer": "F",
+      "evidence": "in città il divieto vale dalle 8 alle 20: di notte puoi sostare"
+    },
+    {
+      "id": 92598,
+      "answer": "F",
+      "evidence": "Non è un parcheggio: non ti salvano parchimetro, disco orario o permesso da residente."
+    },
+    {
+      "id": 92601,
+      "answer": "V",
+      "evidence": "È un segnale di prescrizione"
+    },
+    {
+      "id": 92602,
+      "answer": "V",
+      "evidence": "non nei punti dove la sosta è già vietata per regola generale"
+    },
+    {
+      "id": 92603,
+      "answer": "V",
+      "evidence": "Il divieto di sosta vieta questo abbandono prolungato, non la fermata."
+    },
+    {
+      "id": 92604,
+      "answer": "V",
+      "evidence": "Senza pannelli, in città il divieto vale dalle 8 alle 20"
+    },
+    {
+      "id": 92605,
+      "answer": "V",
+      "evidence": "Segnale: Divieto di sosta eccetto autobus. Il divieto vale per tutti tranne che per gli autobus, che lì possono sostare."
+    },
+    {
+      "id": 92606,
+      "answer": "V",
+      "evidence": "Segnale: Divieto di sosta nei giorni festivi (croce), 8-20. Il divieto vale solo nei giorni festivi, dalle 8 alle 20."
+    },
+    {
+      "id": 92607,
+      "answer": "V",
+      "evidence": "Il divieto di sosta vieta questo abbandono prolungato, non la fermata."
+    },
+    {
+      "id": 92608,
+      "answer": "F",
+      "evidence": "Con il divieto di sosta puoi fermarti per far salire o scendere qualcuno"
+    },
+    {
+      "id": 92609,
+      "answer": "F",
+      "evidence": "Fuori città, sulle strade extraurbane, vale sempre, anche di notte."
+    },
+    {
+      "id": 92610,
+      "answer": "F",
+      "evidence": "il divieto vale sul lato dove si trova, non su quello opposto"
+    },
+    {
+      "id": 92611,
+      "answer": "F",
+      "evidence": "Vale per tutti i veicoli: auto, moto, ciclomotori, quadricicli, autobus. Nessuno passa, a meno che un pannello «eccetto» lo dica."
+    },
+    {
+      "id": 92612,
+      "answer": "F",
+      "evidence": "Vale per tutti i veicoli, moto e ciclomotori compresi"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1014,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1015,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1016,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1017,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2014,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2016,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

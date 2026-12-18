@@ -1,0 +1,148 @@
+{
+  "topicSlug": "limiti-di-dimensioni-e-di-massa",
+  "chapterNumber": 3,
+  "title": "Limiti di dimensioni e di massa",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 83, 118 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 03025, 03026, 03027, 03028, 03029 con le figure 075-079. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "dm-larghezza",
+      "text": "Il segnale «Transito vietato ai veicoli aventi larghezza superiore a …» vieta il transito ai veicoli più larghi della misura indicata.",
+      "source": "reg-art-118",
+      "ref": "art. 118 c. 1 lett. a",
+      "quote": "il segnale TRANSITO VIETATO AI VEICOLI AVENTI LARGHEZZA SUPERIORE A"
+    },
+    {
+      "id": "dm-altezza",
+      "text": "Il segnale «Transito vietato ai veicoli aventi altezza complessiva superiore a …» vieta il transito ai veicoli con altezza complessiva superiore alla misura indicata.",
+      "source": "reg-art-118",
+      "ref": "art. 118 c. 1 lett. b",
+      "quote": "il segnale TRANSITO VIETATO AI VEICOLI AVENTI ALTEZZA COMPLESSIVA SUPERIORE A"
+    },
+    {
+      "id": "dm-lunghezza",
+      "text": "Il segnale «Transito vietato ai veicoli, o a complessi di veicoli, aventi lunghezza superiore a …» vieta il transito ai veicoli e ai complessi di veicoli più lunghi della misura indicata.",
+      "source": "reg-art-118",
+      "ref": "art. 118 c. 1 lett. c",
+      "quote": "il segnale TRANSITO VIETATO AI VEICOLI, O A COMPLESSI DI VEICOLI, AVENTI LUNGHEZZA SUPERIORE A"
+    },
+    {
+      "id": "dm-massa",
+      "text": "Il segnale «Transito vietato ai veicoli aventi una massa superiore a …» vieta il transito ai veicoli di massa superiore al valore indicato; può essere integrato con un pannello che indica il numero massimo di veicoli ammessi a transitare contemporaneamente.",
+      "source": "reg-art-118",
+      "ref": "art. 118 c. 1 lett. d",
+      "quote": "il segnale TRANSITO VIETATO AI VEICOLI AVENTI UNA MASSA SUPERIORE A … Il segnale può essere integrato con pannello modello II.6 indicante il numero massimo dei veicoli ammessi a transitare contemporaneamente"
+    },
+    {
+      "id": "dm-asse",
+      "text": "Il segnale «Transito vietato ai veicoli aventi massa per asse superiore a …» si mette solo se la massa consentita sull'asse più caricato è inferiore.",
+      "source": "reg-art-118",
+      "ref": "art. 118 c. 1 lett. e",
+      "quote": "il segnale TRANSITO VIETATO AI VEICOLI AVENTI MASSA PER ASSE SUPERIORE A … deve essere posto solo se la massa consentita sull'asse più caricato è inferiore"
+    },
+    {
+      "id": "dm-effettive",
+      "text": "I numeri scritti in questi segnali si riferiscono alle dimensioni e alla massa effettive del veicolo nel momento in cui transita.",
+      "source": "reg-art-118",
+      "ref": "art. 118 c. 3",
+      "quote": "I valori numerici inseriti nei segnali, di cui al comma 1, sono riferiti alle effettive dimensioni e alla massa del veicolo al momento del transito dello stesso."
+    },
+    {
+      "id": "dm-pannello-tempo",
+      "text": "Un pannello integrativo può indicare il tempo di validità di una prescrizione: il giorno, l'ora o i minuti.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 6",
+      "quote": "Il modello II.3 indica il TEMPO DI VALIDITÀ, cioè il giorno, l'ora o i minuti primi, mediante cifre o simboli, durante il quale vige la prescrizione"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Questi divieti hanno un numero dentro: una misura in metri o un peso in tonnellate. Valgono per tutti i veicoli che superano quel numero, con o senza motore: auto, autobus, camion, macchine agricole, carri. Chi resta uguale o sotto passa. Conta il veicolo com'è quando passa, carico compreso."
+    },
+    {
+      "type": "text",
+      "text": "Li trovi in città e fuori, dove la strada ha un limite: un ponte, un sottopasso, una strettoia. Valgono a ogni ora, di giorno e di notte: solo un pannello sotto può limitarli a certi orari."
+    },
+    {
+      "type": "heading",
+      "text": "Larghezza, altezza, lunghezza"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/075.gif",
+      "name": "Transito vietato ai veicoli aventi larghezza superiore a 2,30 m",
+      "explanation": "Vieta il passaggio ai veicoli più larghi della misura scritta: qui 2,30 metri."
+    },
+    {
+      "type": "text",
+      "text": "Le punte ai lati del 2,30 dicono larghezza: non passa nessun veicolo più largo di 2,30 metri, motrice o rimorchio, autobus o carro trainato da animali. Un autotreno largo proprio 2,30 passa. Il numero è la misura del veicolo, non della strada o della strettoia, e non è una distanza tra veicoli."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/076.gif",
+      "name": "Transito vietato ai veicoli aventi altezza complessiva superiore a 3,50 m",
+      "explanation": "Vieta il passaggio ai veicoli con altezza complessiva superiore alla misura scritta: qui 3,50 metri."
+    },
+    {
+      "type": "text",
+      "text": "Le punte sopra e sotto il 3,50 dicono altezza: si misura da terra, carico compreso, non dal piano del cassone. Lo trovi spesso prima di un ponte o di un sottopasso. Non ti dice quanto è alto il passaggio: ti dice quanto può essere alto il tuo veicolo. Una macchina agricola alta 3,50 passa."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/077.gif",
+      "name": "Transito vietato ai veicoli o complessi di veicoli aventi lunghezza superiore a 10 m",
+      "explanation": "Vieta il passaggio ai veicoli o complessi di veicoli più lunghi della misura scritta: qui 10 metri."
+    },
+    {
+      "type": "text",
+      "text": "Il camion con le frecce e «10 m» dice lunghezza, per veicoli singoli e complessi. Un'auto con il caravan lunga in tutto più di 10 metri non passa, e neppure un autobus o un autosnodato più lungo. Un autotreno di 10 metri passa. Non parla di distanze tra veicoli, di sorpassi o di parcheggi."
+    },
+    {
+      "type": "heading",
+      "text": "Massa e massa per asse"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/078.gif",
+      "name": "Transito vietato ai veicoli aventi massa superiore a 7 t",
+      "explanation": "Vieta il passaggio ai veicoli che, quando passano, hanno una massa effettiva superiore alle tonnellate scritte: qui 7."
+    },
+    {
+      "type": "text",
+      "text": "Il 7 con la «t» vieta i veicoli che in quel momento pesano più di 7 tonnellate: non solo camion, anche autobus. Un autocarro che da vuoto pesa già più di 7 tonnellate non passa; una macchina agricola che a pieno carico arriva a 7 tonnellate passa. Un pannello sotto può dire quanti veicoli possono passare insieme, per esempio su un ponte."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/079.gif",
+      "name": "Transito vietato ai veicoli aventi massa per asse superiore a 2,5 t",
+      "explanation": "Vieta il passaggio ai veicoli che, quando passano, hanno sull'asse più caricato una massa superiore alle tonnellate scritte: qui 2,5."
+    },
+    {
+      "type": "text",
+      "text": "Con l'asse e la freccia conta solo quanto pesa il veicolo sull'asse più caricato, mentre passa. Con 2,5 t passa un autocarro che ha 2,5 tonnellate per asse, anche se in tutto pesa di più. Non c'entrano le ruote gemellate né il passo d'uomo. Anche questo lo trovi spesso prima di un ponte."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Il numero è la misura o il peso massimo del veicolo che passa: non della strada, non una distanza.",
+        "Valgono per tutti i veicoli, con o senza motore, e per tutto il complesso con il rimorchio.",
+        "Massa = quanto pesa davvero tutto il veicolo mentre passa; massa per asse = solo l'asse più caricato.",
+        "Valgono giorno e notte, a meno che un pannello indichi degli orari."
+      ]
+    }
+  ]
+}

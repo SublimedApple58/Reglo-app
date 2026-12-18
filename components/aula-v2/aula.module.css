@@ -3622,3 +3622,16 @@
   font-size: 2.5cqw;
   line-height: 1.22;
 }
+
+/* Segnale sulla pianta: compare al suo passo. */
+.scenePlanSign {
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity 300ms var(--ease),
+    transform 300ms var(--ease);
+}
+.scenePlanSignOn {
+  opacity: 1;
+  transform: none;
+}

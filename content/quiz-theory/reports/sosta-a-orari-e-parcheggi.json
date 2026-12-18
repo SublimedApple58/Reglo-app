@@ -1,0 +1,159 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "sosta-a-orari-e-parcheggi",
+  "checkedAt": "2026-12-18T19:16:38.081Z",
+  "blocksHash": "055901ddf7e452d0bd20e6bcc0095cc6dd6834e384129a2ef64bf48f5777cdd0",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 37,
+    "total": 37,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 13,
+    "total": 13,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. c",
+        "quote": "il segnale PARCHEGGIO (fig. II.76). Può essere usato per indicare un'area organizzata od attrezzata per sostare per un tempo indeterminato, salvo diversa indicazione.",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "so-parcheggio"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. d",
+        "quote": "il segnale PREAVVISO DI PARCHEGGIO (fig. II.77). Indica la direzione da seguire verso il più vicino parcheggio.",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "so-preavviso"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 4",
+        "quote": "I segnali di PARCHEGGIO e PREAVVISO DI PARCHEGGIO possono essere corredati di pannello integrativo modello II.1 o modello II.4/a per indicare rispettivamente distanza e categoria di veicoli",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "so-distanza"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-39",
+        "ref": "art. 39 c. 1",
+        "quote": "segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi … b) segnali di divieto",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140",
+        "found": true,
+        "claim": "so-prescrizione"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 2",
+        "quote": "Eccezioni permanenti al divieto di sosta - esclusivamente per i veicoli degli invalidi e per le ambulanze - sono indicate con il segnale composito di SOSTA CONSENTITA A PARTICOLARE CATEGORIA",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "so-invalidi"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 4",
+        "quote": "Il segnale PARCHEGGIO in formato ridotto può essere usato in combinazione con segnali di DIVIETO DI SOSTA e DIVIETO DI FERMATA per indicare deroghe ai divieti per quelle particolari, singole categorie",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "so-deroga"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 4",
+        "quote": "un esempio di cartello composito per indicare varie regolamentazioni flessibili utili nei centri abitati o nelle località turistiche",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "so-composito"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. a",
+        "quote": "Il segnale può essere corredato da pannelli integrativi sui quali cifre, o brevi iscrizioni, possono limitare la portata del divieto indicando, secondo i casi: … i giorni della settimana o del mese o le ore della giornata durante i quali vige il divieto",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "so-orari"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. a",
+        "quote": "Lungo le strade urbane, in assenza di iscrizioni integrative, indica che il divieto di sosta vige dalle ore 8 alle ore 20.",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "so-urbane"
+      },
+      {
+        "index": 1009,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. a",
+        "quote": "Il segnale può essere corredato da pannelli integrativi … i periodi relativi a giorni e ad ore in cui vige il divieto per consentire le operazioni di pulizia della sede stradale mediante macchine operatrici o con altri mezzi (pannello integrativo modello II.6/q2 o, in versione integrata, modello II.8/a)",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "so-pulizia"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. b",
+        "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "so-fermata"
+      },
+      {
+        "index": 1011,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 2",
+        "quote": "Per segnalare all'utenza la rimozione coatta del mezzo nel tratto segnalato perché costituisce intralcio o pericolo per la circolazione, si impiega il pannello integrativo modello II.6/m ZONA RIMOZIONE",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "so-rimozione"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 16,
+    "total": 16,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2531 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 25487,
+    "outputTokens": 5633,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2028
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "topicSlug": "divieto-di-sorpasso",
+  "chapterNumber": 3,
+  "title": "Divieto di sorpasso",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 83, 104, 116, 117; CdS artt. 54, 148 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 03003, 03004, 03005, 03010 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ds-definizione",
+      "text": "Il sorpasso è la manovra con cui un veicolo supera un altro veicolo, un animale o un pedone.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 1",
+      "quote": "Il sorpasso è la manovra mediante la quale un veicolo supera un altro veicolo un animale o un pedone"
+    },
+    {
+      "id": "ds-divieto",
+      "text": "Il segnale di divieto di sorpasso indica il divieto di sorpassare i veicoli a motore, eccetto i ciclomotori e i motocicli, anche se la manovra può compiersi entro la semicarreggiata, con o senza la striscia continua.",
+      "source": "reg-art-116",
+      "ref": "art. 116 c. 1 lett. c",
+      "quote": "il segnale DIVIETO DI SORPASSO (fig. II.48), che indica il divieto di sorpassare i veicoli a motore eccetto i ciclomotori e i motocicli anche se la manovra può compiersi entro la semicarreggiata con o senza la striscia continua"
+    },
+    {
+      "id": "ds-tutti-veicoli",
+      "text": "Il divieto di sorpasso è tra i segnali di divieto relativi alla circolazione di tutti i veicoli.",
+      "source": "reg-art-116",
+      "ref": "art. 116 c. 1",
+      "quote": "I segnali di divieto relativi alla circolazione di tutti i veicoli sono: … il segnale DIVIETO DI SORPASSO (fig. II.48)"
+    },
+    {
+      "id": "ds-ripetuto",
+      "text": "Lungo il tratto interessato dal divieto, i segnali di divieto devono essere ripetuti dopo ogni intersezione.",
+      "source": "reg-art-104",
+      "ref": "art. 104 c. 2",
+      "quote": "Lungo il tratto stradale interessato da una prescrizione i segnali di divieto e di obbligo, nonché quelli di diritto di precedenza, devono essere ripetuti dopo ogni intersezione."
+    },
+    {
+      "id": "ds-ridotto",
+      "text": "I segnali di prescrizione possono essere ripetuti anche in formato ridotto con un pannello integrativo modello II.5/a2.",
+      "source": "reg-art-104",
+      "ref": "art. 104 c. 4",
+      "quote": "I segnali di prescrizione … possono essere ripetuti anche in formato ridotto muniti di un pannello integrativo modello II.5/a2"
+    },
+    {
+      "id": "ds-pannello-continuazione",
+      "text": "Il pannello modello II.5 indica l'inizio, la continuazione o la fine di una prescrizione.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 8",
+      "quote": "Il modello II.5 indica: l'INIZIO, la CONTINUAZIONE, la FINE di una prescrizione"
+    },
+    {
+      "id": "ds-pesanti",
+      "text": "Il segnale di divieto di sorpasso per i veicoli di massa a pieno carico superiore a 3,5 t vieta di sorpassare veicoli a motore ai veicoli con massa a pieno carico, indicata sulla carta di circolazione, superiore a 3,5 t e non adibiti al trasporto di persone.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. a",
+      "quote": "il segnale DIVIETO DI SORPASSO PER I VEICOLI DI MASSA A PIENO CARICO SUPERIORE A 3,5 t (fig. II.52). Indica il divieto di sorpassare veicoli a motore per i veicoli di massa a pieno carico superiore a 3,5 t, indicata sulla carta di circolazione e non adibiti a trasporto di persone."
+    },
+    {
+      "id": "ds-persone",
+      "text": "Gli autobus sono destinati al trasporto di persone, gli autosnodati sono autobus e le autocaravan sono adibite al trasporto e all'alloggio di persone.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1 lett. b, l, m",
+      "quote": "b) autobus: veicoli destinati al trasporto di persone … l) autosnodati: autobus composti da due tronconi rigidi … m) autocaravan: veicoli aventi una speciale carrozzeria ed attrezzati permanentemente per essere adibiti al trasporto e all'alloggio di sette persone al massimo"
+    },
+    {
+      "id": "ds-sinistra",
+      "text": "Chi sorpassa un veicolo che lo precede sulla stessa corsia deve portarsi alla sua sinistra.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 3",
+      "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Sorpassare vuol dire superare un veicolo, un animale o un pedone che ti sta davanti. Due segnali lo vietano: le due auto affiancate valgono per tutti, il camion rosso accanto all'auto solo per i mezzi pesanti che portano merci. Nessuno dei due vieta di passare sulla strada."
+    },
+    {
+      "type": "heading",
+      "text": "Le due auto"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/056.gif",
+      "name": "Divieto di sorpasso",
+      "explanation": "Vieta di sorpassare i veicoli a motore, tranne ciclomotori e motocicli, anche se ti basta la tua metà di carreggiata."
+    },
+    {
+      "type": "text",
+      "text": "Vale per chiunque guidi, anche in moto. Non sorpassi auto, camion, autobus, auto elettriche, trattori e macchine operatrici, nemmeno se vanno piano o hanno messo la freccia a destra. La striscia non conta: il divieto vale anche se ti basta la tua metà di carreggiata, con o senza striscia continua."
+    },
+    {
+      "type": "text",
+      "text": "Puoi invece sorpassare motocicli e ciclomotori, anche a due ruote, e i veicoli senza motore: biciclette, carrozze a cavalli, carretti a mano. Quindi un'auto o un camion possono superare una moto, ma una moto non può superare un'auto o un autobus."
+    },
+    {
+      "type": "text",
+      "text": "Auto, autotreni e autoarticolati passano: solo non sorpassano. Lo trovi in città e fuori, non solo sulle strade extraurbane principali. Non preannuncia una strettoia, non riserva una corsia ai veicoli lenti e non c'entra con i sensi unici alternati."
+    },
+    {
+      "type": "heading",
+      "text": "Dopo ogni incrocio"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/932.gif",
+      "caption": "Il divieto di sorpasso (A) e il pannello con una freccia in su e una in giù (B), che dice che il divieto continua"
+    },
+    {
+      "type": "text",
+      "text": "Finché il divieto continua, il segnale si ripete dopo ogni incrocio. Può essere ripetuto anche più piccolo, con sotto il pannello di continuazione: quello con le due frecce."
+    },
+    {
+      "type": "heading",
+      "text": "Il camion rosso"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/060.gif",
+      "name": "Divieto di sorpasso per i veicoli di massa a pieno carico superiore a 3,5 t",
+      "explanation": "Vieta di sorpassare i veicoli a motore ai veicoli oltre 3,5 t a pieno carico non adibiti al trasporto di persone."
+    },
+    {
+      "type": "text",
+      "text": "Riguarda solo i veicoli oltre 3,5 tonnellate a pieno carico, come scritto sulla carta di circolazione, che non trasportano persone: in pratica i camion pesanti. Loro non sorpassano nessun veicolo a motore, neanche una moto, anche se trainano un rimorchio leggero."
+    },
+    {
+      "type": "text",
+      "text": "Gli altri sorpassano: un'auto, anche di 3 tonnellate con il carrello; un camion fino a 3,5 tonnellate, anche un autoarticolato; un autobus di 18 tonnellate o un autosnodato, cioè un autobus snodato; un'autocaravan di 6 tonnellate, che trasporta persone. Il segnale non ti permette di superare sulla corsia di destra: il sorpasso si fa a sinistra."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Le due auto: niente sorpasso dei veicoli a motore, ma moto, ciclomotori, bici e veicoli senza motore li superi.",
+        "Il divieto vale per tutti, anche per chi guida una moto, e anche dove la striscia non è continua.",
+        "Il camion rosso vale solo per chi supera 3,5 t e non porta persone: autobus e autocaravan sorpassano.",
+        "Nessuno dei due vieta il transito."
+      ]
+    }
+  ]
+}

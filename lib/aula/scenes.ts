@@ -18,6 +18,7 @@ import { SCENES_2 } from "@/lib/aula/scene-data-2";
 import { SCENES_11 } from "@/lib/aula/scene-data-11";
 import { SCENES_2_NEW } from "@/lib/aula/scene-data-2-road";
 import { SCENES_1 } from "@/lib/aula/scene-data-1";
+import { SCENES_3 } from "@/lib/aula/scene-data-3";
 
 export type SceneColor = "red" | "blue" | "yellow" | "green" | "black" | "white";
 export type VehicleKind = "car" | "truck" | "bus" | "tram" | "moto" | "train" | "ball" | "person";
@@ -70,7 +71,7 @@ export type SceneStep = {
 };
 
 /** Segnale a bordo strada (scene dei segnali): triangolo, croce o pannello distanziometrico. */
-export type RoadSignIcon = "dosso" | "deformata" | "pl-senza" | "croce" | "bars3" | "bars2" | "bars1";
+export type RoadSignIcon = "dosso" | "deformata" | "pl-senza" | "croce" | "bars3" | "bars2" | "bars1" | "sorpasso";
 export type RoadSign = {
   /** Altezza del segnale nel quadro (0 in alto, 1000 in basso). */
   y: number;
@@ -89,6 +90,8 @@ export type RoadMeasure = { from: number; to: number; label: string; step: numbe
  */
 export type PlanTone = "road" | "walk" | "island" | "verge" | "dash" | "line" | "curb" | "zebra" | "rails" | "stop";
 export type PlanShape = { d: string; tone: PlanTone; /** spessore del tratto (line, dash, zebra) */ w?: number };
+/** Segnale sulla pianta: compare dal passo `step` (se c'è). */
+export type PlanSign = { at: [number, number]; icon: RoadSignIcon; step?: number };
 export type PlanZone = {
   /** Area che si accende. */
   d: string;
@@ -103,7 +106,7 @@ export type PlanZone = {
 
 export type Board =
   | { kind: "junction"; arms: Arm[]; min?: number }
-  | { kind: "plan"; shapes: PlanShape[]; zones: PlanZone[]; corner?: FigureSpot }
+  | { kind: "plan"; shapes: PlanShape[]; zones: PlanZone[]; signs?: PlanSign[]; corner?: FigureSpot }
   | { kind: "level" }
   | { kind: "narrow" }
   | { kind: "round" }
@@ -207,7 +210,7 @@ export function buildScene(spec: SceneSpec): Scene {
   };
 }
 
-const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1];
+const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3];
 /** Chiave della scena: la figura del quiz, o `scena:<id>` per quelle legate a un paragrafo. */
 export const sceneKey = (s: SceneSpec) => (s.anchor ? `scena:${s.id}` : `quiz/images/${s.id}.gif`);
 const BY_KEY: Record<string, SceneSpec> = Object.fromEntries(ALL.map((s) => [sceneKey(s), s]));
