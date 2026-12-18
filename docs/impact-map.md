@@ -184,6 +184,13 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **Impostazioni/limits**: l'interruttore è `limits.evaluationSheetEnabled` sul CompanyService AUTOSCUOLE → dietro la cache Redis SETTINGS, invalidata da `saveEvaluationSheet`
 - → **Mobile (istruttore)**: `GET /api/autoscuole/appointments/[id]/evaluation` alimenta il foglio "Dettagli guida"; il salvataggio passa da `ManageLessonDetailsPayload.evaluations` (istruttore in `IstruttoreHomeScreen` e storico allievo in `StudentNotesDetailScreen`)
 - → **Storico**: le voci si ARCHIVIANO, mai cancellate: togliere una voce dal pagellino non cancella i punteggi già dati
+- → **Guide di gruppo**: `getGroupLesson` riassume il pagellino di ogni posto (`participants[].evaluation`) con `evaluationSummary` via `lib/autoscuole/group-lesson-seat-extras.ts`, solo allo staff. Cambiare la regola della media cambia anche il foglio partecipanti dell'istruttore
+
+### Nome di chi ha segnato la presenza (`staffDisplayNames`)
+- `lib/autoscuole/staff-display-name.ts › staffDisplayNames(companyId, userIds)` dà il nome da istruttore (o da utente) di chi ha segnato la presenza (`outcomeByUserId` → `outcomeBy: { name }`)
+- → **Appointments / foglio guida** (REG-830): lista guide staff (`getAutoscuolaAppointments`, ramo full) e salvataggio del foglio (`lib/autoscuole/lesson-sheet-save.ts`)
+- → **Guide di gruppo**: `getGroupLesson` → `participants[].outcomeBy` / `outcomeAt`, una risoluzione per tutti i posti (`seatOutcomeFields`)
+- → **Pagellino**: stessi consumatori del riepilogo per posto; cambiare la forma di `outcomeBy` tocca app istruttore (riga sotto «Presenza») e foglio partecipanti del gruppo
 
 ### Users Directory
 - → **Istruttori/Agenda**: `deleteUser` di un istruttore → `AutoscuolaInstructor` inactive + guide future annullate (`operationallyCancelAppointmentsByResource`)
