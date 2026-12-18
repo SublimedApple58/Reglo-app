@@ -1,0 +1,183 @@
+{
+  "topicSlug": "circolazione-mano-destra-carreggiate-e-corsie",
+  "chapterNumber": 13,
+  "title": "Mano destra, carreggiate e corsie",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 3, 143, 144, 154, 175, 176 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 13014, 13017, 13018 con le figure 502, 554, 558, 536, per ciò che la norma non dice (strade a quattro carreggiate). Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "le norme che regolano la circolazione stradale"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "mdc-destra",
+      "text": "I veicoli devono circolare sulla parte destra della carreggiata e vicino al margine destro, anche quando la strada è libera.",
+      "source": "cds-art-143",
+      "ref": "art. 143 c. 1",
+      "quote": "I veicoli devono circolare sulla parte destra della carreggiata e in prossimità del margine destro della medesima, anche quando la strada è libera."
+    },
+    {
+      "id": "mdc-animali",
+      "text": "I veicoli senza motore e gli animali devono essere tenuti il più vicino possibile al margine destro della carreggiata.",
+      "source": "cds-art-143",
+      "ref": "art. 143 c. 2",
+      "quote": "I veicoli sprovvisti di motore e gli animali devono essere tenuti il più vicino possibile al margine destro della carreggiata."
+    },
+    {
+      "id": "mdc-incrocio-dosso",
+      "text": "Anche gli altri veicoli devono tenersi il più vicino possibile al margine destro quando si incrociano o percorrono una curva o un dosso, a meno che siano su strade a due carreggiate separate, su una carreggiata con almeno due corsie per senso di marcia o su una carreggiata a senso unico.",
+      "source": "cds-art-143",
+      "ref": "art. 143 c. 2-3",
+      "quote": "devono essere tenuti il più vicino possibile al margine destro della carreggiata. … La disposizione del comma 2 si applica anche agli altri veicoli quando si incrociano ovvero percorrono una curva o un raccordo convesso, a meno che circolino su strade a due carreggiate separate o su una carreggiata ad almeno due corsie per ogni senso di marcia o su una carreggiata a senso unico di circolazione."
+    },
+    {
+      "id": "mdc-dosso",
+      "text": "Il dosso è un raccordo convesso tra due tratti di strada di pendenza diversa.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 41",
+      "quote": "RACCORDO CONVESSO (DOSSO): raccordo tra due livellette contigue di diversa pendenza che si intersecano al di sopra della superficie stradale."
+    },
+    {
+      "id": "mdc-carreggiate",
+      "text": "Con due carreggiate separate si percorre quella di destra; con tre carreggiate separate quella di destra o quella centrale, salvo diversa segnalazione.",
+      "source": "cds-art-143",
+      "ref": "art. 143 c. 4",
+      "quote": "Quando una strada è divisa in due carreggiate separate, si deve percorrere quella di destra; quando è divisa in tre carreggiate sep- arate, si deve percorrere quella di destra o quella centrale, salvo diversa segnalazione."
+    },
+    {
+      "id": "mdc-corsie",
+      "text": "Salvo diversa segnalazione, su una carreggiata con due o più corsie per senso di marcia si percorre la corsia più libera a destra; le corsie di sinistra sono riservate al sorpasso.",
+      "source": "cds-art-143",
+      "ref": "art. 143 c. 5",
+      "quote": "Salvo diversa segnalazione, quando una carreggiata è a due o più corsie per senso di marcia, si deve percorrere la corsia più libera a destra; la corsia o le corsie di sinistra sono riservate al sorpasso."
+    },
+    {
+      "id": "mdc-file",
+      "text": "La circolazione per file parallele è ammessa sulle carreggiate con almeno due corsie per senso di marcia quando il traffico è così denso da occupare tutta la parte riservata al proprio senso, quando la autorizzano gli agenti, e lungo il tratto che porta a un incrocio regolato da semafori o da agenti.",
+      "source": "cds-art-144",
+      "ref": "art. 144 c. 1",
+      "quote": "La circolazione per file parallele è ammessa nelle carreggiate ad almeno due corsie per ogni senso di marcia, quando la densità del traffico è tale che i veicoli occupano tutta la parte della carreggiata riservata al loro senso di marcia … ovvero in tutti i casi in cui gli agenti del traffico la autorizzano. È ammessa, altresì, lungo il tronco stradale adducente a una intersezione controllata da segnali luminosi o manuali"
+    },
+    {
+      "id": "mdc-file-ciclomotori",
+      "text": "Nella marcia per file parallele i veicoli possono non tenersi presso il margine della carreggiata, ma questo non vale per i veicoli non a motore e per i ciclomotori.",
+      "source": "cds-art-144",
+      "ref": "art. 144 c. 2",
+      "quote": "Nella circolazione per file parallele è consentito ai conducenti di veicoli, esclusi i veicoli non a motore ed i ciclomotori, di non mantenersi presso il margine della carreggiata, pur rimanendo in ogni caso nella corsia prescelta."
+    },
+    {
+      "id": "mdc-sinistra",
+      "text": "Per voltare a sinistra il conducente deve accostarsi il più possibile all'asse della carreggiata; su una carreggiata a senso unico deve tenersi il più possibile sul margine sinistro.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. b",
+      "quote": "per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata … ovvero quando si trovino su una carreggiata a senso unico di circolazione, tenersi il più possibile sul margine sinistro della carreggiata."
+    },
+    {
+      "id": "mdc-riservata",
+      "text": "La corsia riservata è destinata alla circolazione esclusiva di una o solo di alcune categorie di veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 17",
+      "quote": "CORSIA RISERVATA: corsia di marcia destinata alla circolazione esclusiva di una o solo di alcune categorie di veicoli."
+    },
+    {
+      "id": "mdc-ciclabile",
+      "text": "La pista ciclabile è riservata alla circolazione dei velocipedi.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 39",
+      "quote": "PISTA CICLABILE: parte longitudinale della strada, opportunamente delimitata, riservata alla circolazione dei velocipedi."
+    },
+    {
+      "id": "mdc-emergenza",
+      "text": "La corsia di emergenza è destinata alle soste di emergenza, al transito dei veicoli di soccorso e, eccezionalmente, al movimento dei pedoni.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 15",
+      "quote": "CORSIA DI EMERGENZA: corsia, adiacente alla carreggiata, destinata alle soste di emergenza, al transito dei veicoli di soccorso ed, eccezionalmente, al movimento dei pedoni"
+    },
+    {
+      "id": "mdc-extraurbane",
+      "text": "Le norme degli artt. 175 e 176 si applicano ai veicoli che circolano sulle autostrade e sulle strade extraurbane principali.",
+      "source": "cds-art-175",
+      "ref": "art. 175 c. 1",
+      "quote": "Le norme del presente articolo e dell'art. 176 si applicano ai veicoli ammessi a circolare sulle autostrade, sulle strade extraurbane principali"
+    },
+    {
+      "id": "mdc-sosta",
+      "text": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade indicate dall'art. 175 c. 1 è vietato sostare o anche solo fermarsi, salvo le emergenze per malessere degli occupanti o guasto del veicolo.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 1 e 5",
+      "quote": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade di cui all'art. 175, comma 1, è vietato … Sulle carreggiate, sulle rampe e sugli svincoli è vietato sostare o solo fermarsi, fuorché in situazioni d'emergenza dovute a malessere degli occupanti del veicolo o ad inefficienza del veicolo medesimo"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "In Italia si tiene la destra: circoli sulla parte destra della carreggiata, vicino al margine destro, anche quando la strada è libera. Non stai al centro. La regola vale per tutti i veicoli, filobus compresi; chi conduce animali o veicoli senza motore li tiene il più vicino possibile al margine destro."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/502.gif",
+      "caption": "Carreggiata a doppio senso con due corsie, una per senso: stai nella corsia di destra, quella di sinistra solo per sorpassare."
+    },
+    {
+      "type": "text",
+      "text": "Qui non si marcia per file parallele. Quando incroci un veicolo, o sali su un dosso o percorri una curva, ti sposti il più possibile verso il margine destro."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/536.gif",
+      "caption": "Dosso su strada a doppio senso con due corsie: nel tratto in salita ti tieni il più possibile vicino al margine destro."
+    },
+    {
+      "type": "heading",
+      "text": "Tre corsie, doppio senso"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/554.gif",
+      "caption": "Carreggiata a doppio senso con tre corsie A, B, C: la corsia centrale B serve solo per il sorpasso."
+    },
+    {
+      "type": "text",
+      "text": "La corsia centrale è condivisa dai due sensi: la usi solo per sorpassare, mai per la marcia normale. Anche qui niente file parallele."
+    },
+    {
+      "type": "heading",
+      "text": "Più corsie e carreggiate"
+    },
+    {
+      "type": "text",
+      "text": "Con due o più corsie per senso di marcia percorri la corsia più libera a destra; quelle di sinistra sono per il sorpasso. Le file parallele sono ammesse col traffico intenso, quando lo autorizzano gli agenti e vicino a incroci con semaforo o agenti. I ciclomotori restano comunque a destra, anche col traffico intenso."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/558.gif",
+      "caption": "Strada a due carreggiate separate da uno spartitraffico, ognuna con corsie A e B: percorri quella alla tua destra."
+    },
+    {
+      "type": "text",
+      "text": "Con due carreggiate separate percorri quella di destra, e sorpassi sulle sue corsie di sinistra, non sull'altra carreggiata. Con tre carreggiate usi quella di destra o la centrale. Se le carreggiate sono quattro, quelle centrali non sono riservate al sorpasso. Su queste strade, sui dossi, non devi stringerti a sinistra."
+    },
+    {
+      "type": "text",
+      "text": "Sulle strade extraurbane principali, come in autostrada, non ti fermi e non sosti sulla carreggiata: la sosta è ammessa solo nelle aree apposite, salvo emergenze. Corsie riservate ai bus, piste ciclabili e corsie di emergenza non sono per te, neanche col traffico intenso o in moto."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Sempre a destra, vicino al margine, anche a strada libera: mai al centro.",
+        "Per svoltare a sinistra ti avvicini al centro della carreggiata, non al margine destro.",
+        "Tre corsie a doppio senso: la centrale solo per sorpassare.",
+        "Su un senso unico, in curva a sinistra, non ti stringi al margine sinistro."
+      ]
+    }
+  ]
+}

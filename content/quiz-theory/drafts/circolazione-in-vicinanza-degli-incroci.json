@@ -1,0 +1,197 @@
+{
+  "topicSlug": "circolazione-in-vicinanza-degli-incroci",
+  "chapterNumber": 13,
+  "title": "Avvicinarsi all'incrocio e ripartire al verde",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 41, 141, 145, 148, 154, 156, 158 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 13009, 13024, 13025 per la condotta che la norma non dice; figure 154 (semaforo, argomento 6) e 568 (strisce prima dell'incrocio, argomento 7), perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "vi-prudenza",
+      "text": "Avvicinandoti a un incrocio devi usare la massima prudenza per evitare incidenti.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 1",
+      "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
+    },
+    {
+      "id": "vi-velocita",
+      "text": "Vicino agli incroci il conducente deve regolare la velocità.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni"
+    },
+    {
+      "id": "vi-destra",
+      "text": "Quando due veicoli stanno per impegnare un incrocio si deve dare la precedenza a chi viene da destra, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 2",
+      "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
+    },
+    {
+      "id": "vi-luci",
+      "text": "Nel semaforo veicolare normale le luci sono rotonde: il rosso significa arresto, il giallo preavviso di arresto, il verde via libera.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 2",
+      "quote": "Le luci delle lanterne semaforiche veicolari normali sono di forma circolare e di colore: … rosso, con significato di arresto; … giallo, con significato di preavviso di arresto; … verde, con significato di via libera."
+    },
+    {
+      "id": "vi-verde",
+      "text": "Con il verde non si impegna l'incrocio se non si ha la certezza di poterlo sgombrare prima che si accenda il rosso.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 9",
+      "quote": "Durante il periodo di accensione della luce verde, i veicoli possono procedere verso tutte le direzioni consentite dalla segnaletica verticale ed orizzontale; in ogni caso i veicoli non possono impegnare l'area di intersezione se i conducenti non hanno la certezza di poterla sgombrare prima dell'accensione della luce rossa"
+    },
+    {
+      "id": "vi-sgombrare",
+      "text": "È vietato impegnare un incrocio quando non si ha la possibilità di proseguire e sgombrarlo in breve tempo.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 7",
+      "quote": "È vietato impegnare una intersezione … quando il conducente non ha la possibilità di proseguire e sgombrare in breve tempo l'area di manovra"
+    },
+    {
+      "id": "vi-svolta",
+      "text": "Per voltare a destra ti tieni il più vicino possibile al margine destro della carreggiata; per voltare a sinistra ti accosti il più possibile all'asse della carreggiata.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. a e b",
+      "quote": "I conducenti devono, altresì: … a) per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata; … b) per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata"
+    },
+    {
+      "id": "vi-segnalare",
+      "text": "Chi intende voltare a destra o a sinistra deve segnalarlo con sufficiente anticipo, con gli indicatori luminosi di direzione.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 1-2",
+      "quote": "I conducenti che intendono eseguire una manovra … per voltare a destra o a sinistra … devono: … b) segnalare con sufficiente anticipo la loro intenzione. … Le segnalazioni delle manovre devono essere effettuate servendosi degli appositi indicatori luminosi di direzione."
+    },
+    {
+      "id": "vi-inversione",
+      "text": "L'inversione del senso di marcia è vietata vicino o in corrispondenza degli incroci.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 6",
+      "quote": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle intersezioni, delle curve e dei dossi."
+    },
+    {
+      "id": "vi-sosta",
+      "text": "Fuori dei centri abitati la fermata e la sosta sono vietate nell'area dell'incrocio e vicino a essa.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. e",
+      "quote": "La fermata e la sosta sono vietate: … e) fuori dei centri abitati, sulla corrispondenza e in prossimità delle aree di intersezione;"
+    },
+    {
+      "id": "vi-sorpasso",
+      "text": "Il sorpasso è vietato vicino o in corrispondenza degli incroci; è consentito quando il veicolo superato è a due ruote non a motore e non occorre spostarsi nella parte della carreggiata del senso opposto, e quando la circolazione è regolata da semafori o da agenti del traffico.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 12 lett. c e d",
+      "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle intersezioni. Esso è, però, consentito: … c) quando il veicolo che si sorpassa è a due ruote non a motore, sempre che non sia necessario spostarsi sulla parte della carreggiata destinata al senso opposto di marcia; d) quando la circolazione sia regolata da semafori o da agenti del traffico."
+    },
+    {
+      "id": "vi-clacson-moderazione",
+      "text": "Il clacson si usa con la massima moderazione e solo per la sicurezza stradale.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 1",
+      "quote": "Il dispositivo di segnalazione acustica deve essere usato con la massima moderazione e solamente ai fini della sicurezza stradale."
+    },
+    {
+      "id": "vi-clacson-fuori",
+      "text": "Fuori dei centri abitati il clacson è consentito quando le condizioni ambientali o del traffico lo richiedono per evitare incidenti.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 2",
+      "quote": "Fuori dei centri abitati l'uso del dispositivo di segnalazione acustica è consentito ogni qualvolta le condizioni ambientali o del traffico lo richiedano al fine di evitare incidenti"
+    },
+    {
+      "id": "vi-clacson-citta",
+      "text": "Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 3",
+      "quote": "Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo."
+    },
+    {
+      "id": "vi-giallo-lampeggiante",
+      "text": "Con la luce gialla lampeggiante si può procedere, ma a velocità moderata, con particolare prudenza e rispettando le norme di precedenza.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 17",
+      "quote": "In presenza di una luce gialla lampeggiante, di cui al comma 1, lettera i), i veicoli possono procedere purché a moderata velocità e con particolare prudenza, rispettando le norme di precedenza."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "All'incrocio le strade si tagliano e le traiettorie si incrociano. Mentre ti avvicini usi la massima prudenza, regoli la velocità e ti prepari a rispettare la precedenza: chi arriva da destra, salvo segnali diversi, passa prima di te. Non è vero che passi sempre tu."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/154.gif",
+      "name": "Semaforo veicolare normale (luce rossa in alto, gialla al centro, verde in basso)",
+      "explanation": "Le sue luci rotonde dicono cosa fare: rosso significa arresto, giallo preavviso di arresto, verde via libera."
+    },
+    {
+      "type": "text",
+      "text": "Anche con il verde entri nell'incrocio solo se sei sicuro di poter proseguire e liberarlo prima del rosso. Se dall'altra parte c'è coda, aspetti fuori."
+    },
+    {
+      "type": "heading",
+      "text": "Prima dell'incrocio"
+    },
+    {
+      "type": "text",
+      "text": "Scegli per tempo la corsia della direzione che vuoi prendere: vicino al margine destro per girare a destra, verso il centro della strada per girare a sinistra. Metti la freccia con anticipo, anche per girare a destra in città. Poi resti nella tua corsia: niente zig zag e niente cambi di direzione improvvisi, anche se le strisce sono tratteggiate."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/568.gif",
+      "caption": "Auto che si avvicina a un incrocio: le strisce tra le corsie sono prima tratteggiate, poi continue fino alla linea di arresto."
+    },
+    {
+      "type": "text",
+      "text": "In moto o in scooter non ti infili tra le auto ferme: ti metti in fila dietro i veicoli in attesa."
+    },
+    {
+      "type": "heading",
+      "text": "Cosa non si fa"
+    },
+    {
+      "type": "text",
+      "text": "Vicino all'incrocio e dentro l'incrocio non fai inversione di marcia. Fuori dai centri abitati non ti fermi e non sosti nell'incrocio e vicino a esso."
+    },
+    {
+      "type": "text",
+      "text": "Non sorpassi vicino all'incrocio, con due eccezioni: se l'incrocio è regolato da un semaforo o da un agente, e se superi una bicicletta senza invadere la corsia opposta. Se per superarla devi andare nell'altra metà della strada, non puoi."
+    },
+    {
+      "type": "text",
+      "text": "Il clacson fuori città si può usare quando serve a evitare incidenti; in città è vietato, salvo pericolo immediato. Non c'è un limite fisso di 60 km/h: la velocità la regoli tu. Gli anabbaglianti li tieni accesi come sul resto della strada. Con il giallo lampeggiante rallenti e passi con prudenza, rispettando la precedenza."
+    },
+    {
+      "type": "heading",
+      "text": "Quando scatta il verde"
+    },
+    {
+      "type": "text",
+      "text": "Se chi ti precede non riparte subito, aspetti con pazienza. Non suoni il clacson per sollecitarlo, né per richiamare chi ti segue: in città è vietato e crea solo nervosismo. Non lo sorpassi con manovre pericolose, non fai inversione per uscire dalla fila e non scendi a cercare un vigile."
+    },
+    {
+      "type": "text",
+      "text": "Se ha un problema e puoi farlo senza pericolo, gli dai una mano."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Entri nell'incrocio solo se puoi proseguire e liberarlo, anche con il verde.",
+        "Corsia scelta per tempo e freccia sempre, anche a destra in città; niente zig zag.",
+        "Sorpasso vicino all'incrocio: sì con semaforo o agente, la bici solo senza invadere la corsia opposta.",
+        "Fuori città all'incrocio niente sosta né fermata; in città niente clacson per far ripartire chi è davanti."
+      ]
+    }
+  ]
+}

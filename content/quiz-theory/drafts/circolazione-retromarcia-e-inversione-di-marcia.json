@@ -1,0 +1,120 @@
+{
+  "topicSlug": "circolazione-retromarcia-e-inversione-di-marcia",
+  "chapterNumber": 13,
+  "title": "Retromarcia e inversione di marcia",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 154, 175, 176 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 13001, 13028, 13029, 13035, 13040 con la figura 676, per la condotta che la norma salvata non dice (chi cede sulle strade in forte pendenza). Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ri-manovre",
+      "text": "Chi vuole invertire il senso di marcia o fare retromarcia deve prima assicurarsi di poter fare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della loro posizione, distanza e direzione, e deve segnalare la sua intenzione con sufficiente anticipo.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 1",
+      "quote": "I conducenti che intendono eseguire una manovra … per invertire il senso di marcia, per fare retromarcia … devono: … a) assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi; … b) segnalare con sufficiente anticipo la loro intenzione."
+    },
+    {
+      "id": "ri-frecce",
+      "text": "Le manovre si segnalano con gli indicatori luminosi di direzione, per tutta la durata della manovra.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 2",
+      "quote": "Le segnalazioni delle manovre devono essere effettuate servendosi degli appositi indicatori luminosi di direzione. Tali segnalazioni devono continuare per tutta la durata della manovra"
+    },
+    {
+      "id": "ri-precedenza",
+      "text": "Nella retromarcia e nell'immissione nel flusso della circolazione si dà la precedenza ai veicoli in marcia normale.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. c",
+      "quote": "I conducenti devono, altresì: … c) nelle manovre di retromarcia e di immissione nel flusso della circolazione, dare la precedenza ai veicoli in marcia normale."
+    },
+    {
+      "id": "ri-divieto",
+      "text": "L'inversione del senso di marcia è vietata vicino o in corrispondenza di incroci, curve e dossi.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 6",
+      "quote": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle intersezioni, delle curve e dei dossi."
+    },
+    {
+      "id": "ri-ambito",
+      "text": "Le norme dell'art. 176 si applicano ai veicoli ammessi a circolare sulle autostrade e sulle strade extraurbane principali.",
+      "source": "cds-art-175",
+      "ref": "art. 175 c. 1",
+      "quote": "Le norme del presente articolo e dell'art. 176 si applicano ai veicoli ammessi a circolare sulle autostrade, sulle strade extraurbane principali e su altre strade"
+    },
+    {
+      "id": "ri-autostrada",
+      "text": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade dell'art. 175 è vietato invertire il senso di marcia e attraversare lo spartitraffico, ed è vietata la retromarcia, anche sulle corsie per la sosta di emergenza, salvo le manovre necessarie nelle aree di servizio o di parcheggio.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 1 lett. a e b",
+      "quote": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade di cui all'art. 175, comma 1, è vietato: … a) invertire il senso di marcia e attraversare lo spartitraffico, anche all'altezza dei varchi … b) effettuare la retromarcia, anche sulle corsie per la sosta di emergenza, fatta eccezione per le manovre necessarie nelle aree di servizio o di parcheggio;"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "In retromarcia e nell'inversione di marcia tagli la strada a chi circola normalmente: tocca a te dare la precedenza a tutti i veicoli, da destra e da sinistra, biciclette comprese. Prima ti assicuri di non creare pericolo o intralcio, poi metti la freccia e la tieni accesa per tutta la manovra."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/676.gif",
+      "caption": "Auto parcheggiate a spina a lato della carreggiata: S esce in retromarcia verso la strada, accanto a E; più in là è parcheggiata B."
+    },
+    {
+      "type": "text",
+      "text": "Uscire così da un parcheggio vuol dire immettersi nel traffico. Freccia accesa, strada libera in tutte e due le direzioni, manovra lenta e prudente. Guarda dietro: possono passare pedoni, e lasci passare anche loro. Non servono le quattro frecce, il retronebbia o il clacson, e non devi sbrigarti a liberare il posto."
+    },
+    {
+      "type": "heading",
+      "text": "L'inversione di marcia"
+    },
+    {
+      "type": "text",
+      "text": "Su una strada a doppio senso giri l'auto solo se vedi bene e il traffico te lo permette. Dai la precedenza a chi arriva, metti la freccia, non le quattro frecce, e non crei pericolo o intralcio. Con traffico intenso e continuo, o con poca visibilità, rinunci."
+    },
+    {
+      "type": "text",
+      "text": "Prima di invertire guardi soprattutto visibilità, traffico e distanza di chi arriva. Se vedi poco rinunci, anche se la mezzeria è tratteggiata."
+    },
+    {
+      "type": "text",
+      "text": "Non la fai vicino o sopra incroci, curve e dossi, nemmeno dando la precedenza a tutti. Per il resto puoi farla anche fuori dai centri abitati e anche dove le strisce per terra non ci sono. Non serve una strada larga: puoi farla in più manovre."
+    },
+    {
+      "type": "heading",
+      "text": "In autostrada"
+    },
+    {
+      "type": "text",
+      "text": "In autostrada e sulle strade extraurbane principali l'inversione è vietata, con qualsiasi numero di corsie, e non puoi attraversare lo spartitraffico. È vietata anche la retromarcia, pure sulla corsia di emergenza: si fa solo nelle aree di servizio e di parcheggio."
+    },
+    {
+      "type": "heading",
+      "text": "Salita stretta"
+    },
+    {
+      "type": "text",
+      "text": "Su una strada in forte pendenza, se due veicoli non riescono a passare insieme, di solito si ferma e, se serve, fa retromarcia chi scende: per chi sale ripartire è più difficile. Se però uno dei due è vicino a una piazzola, è lui che accosta e lascia passare l'altro."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Retromarcia e inversione: precedenza a tutti, da destra e da sinistra, con la freccia accesa.",
+        "Niente quattro frecce, retronebbia o clacson.",
+        "Inversione vietata vicino a incroci, curve e dossi e in autostrada; con poca visibilità o traffico continuo rinunci.",
+        "In forte pendenza cede chi scende, salvo che l'altro sia vicino a una piazzola."
+      ]
+    }
+  ]
+}

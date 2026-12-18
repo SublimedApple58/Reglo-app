@@ -1,0 +1,172 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:11:23.114Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 17430,
+    "outputTokens": 2903,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1153
+  },
+  "answers": [
+    {
+      "id": 95447,
+      "answer": "V",
+      "evidence": "Adegui la velocità a quella della corrente nella tua corsia"
+    },
+    {
+      "id": 95448,
+      "answer": "V",
+      "evidence": "tieni sempre la distanza di sicurezza"
+    },
+    {
+      "id": 95449,
+      "answer": "V",
+      "evidence": "non suonare il clacson per far accelerare chi ti precede"
+    },
+    {
+      "id": 95450,
+      "answer": "F",
+      "evidence": "Non saltare da una corsia all'altra cercando la più libera"
+    },
+    {
+      "id": 95451,
+      "answer": "F",
+      "evidence": "non entrare nelle corsie riservate a bus e taxi anche se vuote"
+    },
+    {
+      "id": 95452,
+      "answer": "F",
+      "evidence": "non accendere le quattro frecce"
+    },
+    {
+      "id": 95537,
+      "answer": "V",
+      "evidence": "Prima metti la freccia, con anticipo, e la spegni a manovra finita"
+    },
+    {
+      "id": 95538,
+      "answer": "V",
+      "evidence": "Ne cambi solo per andare nella prima corsia di destra se svolti a destra, nell'ultima di sinistra se svolti a sinistra"
+    },
+    {
+      "id": 95539,
+      "answer": "V",
+      "evidence": "Secondo: lo autorizzano gli agenti del traffico."
+    },
+    {
+      "id": 95540,
+      "answer": "V",
+      "evidence": "Terzo: sei nel tratto che porta a un incrocio regolato da semaforo o da agenti"
+    },
+    {
+      "id": 95541,
+      "answer": "V",
+      "evidence": "Immagine: Carreggiata con due corsie per ogni senso di marcia: col traffico intenso puoi viaggiare per file parallele."
+    },
+    {
+      "id": 95542,
+      "answer": "V",
+      "evidence": "Terzo: sei nel tratto che porta a un incrocio regolato da semaforo o da agenti"
+    },
+    {
+      "id": 95543,
+      "answer": "V",
+      "evidence": "Carreggiata a tre corsie A, B, C: se è a senso unico, col traffico intenso puoi marciare per file parallele."
+    },
+    {
+      "id": 95544,
+      "answer": "F",
+      "evidence": "Su un senso unico, per svoltare a sinistra non entri in una corsia qualsiasi: ti porti sul margine sinistro."
+    },
+    {
+      "id": 95545,
+      "answer": "F",
+      "evidence": "non a un incrocio senza semaforo né agenti"
+    },
+    {
+      "id": 95546,
+      "answer": "F",
+      "evidence": "Su una strada a due corsie a doppio senso, una per senso, le file parallele non ci sono mai"
+    },
+    {
+      "id": 95547,
+      "answer": "F",
+      "evidence": "non sempre solo perché ci sono due corsie per senso"
+    },
+    {
+      "id": 95548,
+      "answer": "F",
+      "evidence": "non in città in qualunque condizione"
+    },
+    {
+      "id": 95549,
+      "answer": "F",
+      "evidence": "Nemmeno con tre corsie per senso è un obbligo."
+    },
+    {
+      "id": 95550,
+      "answer": "F",
+      "evidence": "non la tieni accesa solo perché stai nella corsia di sinistra"
+    },
+    {
+      "id": 95551,
+      "answer": "F",
+      "evidence": "Servono almeno due corsie nel tuo senso di marcia, anche su una sola carreggiata."
+    },
+    {
+      "id": 95552,
+      "answer": "F",
+      "evidence": "Le moto non passano tra le auto affiancate: anche loro restano nella corsia."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

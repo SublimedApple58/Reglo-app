@@ -1,0 +1,112 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "circolazione-retromarcia-e-inversione-di-marcia",
+  "checkedAt": "2026-12-18T23:23:25.514Z",
+  "blocksHash": "6829c92d0a4c654cd9489ed0b3b97a7d6791b5aa0a4e8b9d0b12bcb293e9c987",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 37,
+    "total": 38,
+    "threshold": 0.9,
+    "misses": [
+      {
+        "id": 95608,
+        "code": "13028",
+        "expected": "F",
+        "got": "?",
+        "evidence": "La lezione dice solo che si guardano soprattutto visibilità, traffico e distanza e che la mezzeria tratteggiata non basta; non dice se occorre verificare che la mezzeria sia continua",
+        "reason": "la lezione non basta"
+      }
+    ]
+  },
+  "quotes": {
+    "found": 7,
+    "total": 7,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 1",
+        "quote": "I conducenti che intendono eseguire una manovra … per invertire il senso di marcia, per fare retromarcia … devono: … a) assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi; … b) segnalare con sufficiente anticipo la loro intenzione.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "ri-manovre"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 2",
+        "quote": "Le segnalazioni delle manovre devono essere effettuate servendosi degli appositi indicatori luminosi di direzione. Tali segnalazioni devono continuare per tutta la durata della manovra",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "ri-frecce"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. c",
+        "quote": "I conducenti devono, altresì: … c) nelle manovre di retromarcia e di immissione nel flusso della circolazione, dare la precedenza ai veicoli in marcia normale.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "ri-precedenza"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 6",
+        "quote": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle intersezioni, delle curve e dei dossi.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "ri-divieto"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-175",
+        "ref": "art. 175 c. 1",
+        "quote": "Le norme del presente articolo e dell'art. 176 si applicano ai veicoli ammessi a circolare sulle autostrade, sulle strade extraurbane principali e su altre strade",
+        "textHash": "66660e07b820cffe62be27431e3f2249b39e484e9df6bb722c9fc11fc1e88472",
+        "found": true,
+        "claim": "ri-ambito"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 1 lett. a e b",
+        "quote": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade di cui all'art. 175, comma 1, è vietato: … a) invertire il senso di marcia e attraversare lo spartitraffico, anche all'altezza dei varchi … b) effettuare la retromarcia, anche sulle corsie per la sosta di emergenza, fatta eccezione per le manovre necessarie nelle aree di servizio o di parcheggio;",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true,
+        "claim": "ri-autostrada"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 6,
+    "total": 6,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 17527,
+    "outputTokens": 3282,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.11
+  }
+}

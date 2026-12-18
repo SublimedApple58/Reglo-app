@@ -1,0 +1,257 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:16:57.084Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 17491,
+    "outputTokens": 3365,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1221
+  },
+  "answers": [
+    {
+      "id": 95675,
+      "answer": "V",
+      "evidence": "completano la tua visione d'insieme della strada"
+    },
+    {
+      "id": 95676,
+      "answer": "V",
+      "evidence": "così hai una buona visione dietro"
+    },
+    {
+      "id": 95677,
+      "answer": "V",
+      "evidence": "Prima sistemi il sedile, poi gli specchi"
+    },
+    {
+      "id": 95678,
+      "answer": "V",
+      "evidence": "deve mostrarti tutto il lunotto"
+    },
+    {
+      "id": 95679,
+      "answer": "V",
+      "evidence": "Lo specchio centrale va messo dove rientra nel tuo campo visivo"
+    },
+    {
+      "id": 95680,
+      "answer": "V",
+      "evidence": "È fatto per deformare il meno possibile la distanza di chi ti segue."
+    },
+    {
+      "id": 95681,
+      "answer": "V",
+      "evidence": "Li guardi prima di ogni manovra: partire, cambiare corsia, svoltare"
+    },
+    {
+      "id": 95682,
+      "answer": "V",
+      "evidence": "Lo specchio centrale ha una posizione antiriflesso da usare di notte"
+    },
+    {
+      "id": 95683,
+      "answer": "V",
+      "evidence": "riduce il fastidio dei fari di chi ti segue"
+    },
+    {
+      "id": 95684,
+      "answer": "V",
+      "evidence": "sorpassare, parcheggiare in retromarcia"
+    },
+    {
+      "id": 95685,
+      "answer": "V",
+      "evidence": "Li guardi prima di ogni manovra: partire, cambiare corsia, svoltare, sorpassare"
+    },
+    {
+      "id": 95686,
+      "answer": "V",
+      "evidence": "durante il sorpasso lo ricontrolli per chiuderlo in sicurezza"
+    },
+    {
+      "id": 95687,
+      "answer": "F",
+      "evidence": "Lo specchio centrale ha una posizione antiriflesso da usare di notte"
+    },
+    {
+      "id": 95688,
+      "answer": "F",
+      "evidence": "da usare di notte, anche in autostrada"
+    },
+    {
+      "id": 95689,
+      "answer": "F",
+      "evidence": "Proseguire diritto a un incrocio non è una manovra che li richieda ogni volta."
+    },
+    {
+      "id": 95690,
+      "answer": "F",
+      "evidence": "Non ha una luce che si accende con le luci di posizione"
+    },
+    {
+      "id": 95691,
+      "answer": "F",
+      "evidence": "Le loro dimensioni non dipendono dalla cilindrata"
+    },
+    {
+      "id": 95692,
+      "answer": "F",
+      "evidence": "nemmeno lo specchio centrale se hai quello sinistro"
+    },
+    {
+      "id": 95693,
+      "answer": "F",
+      "evidence": "anche se hai i sensori di parcheggio"
+    },
+    {
+      "id": 95694,
+      "answer": "F",
+      "evidence": "Ma non tutto: resta una zona che non vedi, l'angolo cieco."
+    },
+    {
+      "id": 95695,
+      "answer": "F",
+      "evidence": "gli specchi sono obbligatori, anche sugli autocaravan"
+    },
+    {
+      "id": 95696,
+      "answer": "F",
+      "evidence": "a veicolo fermo, non in marcia"
+    },
+    {
+      "id": 95697,
+      "answer": "F",
+      "evidence": "non li cambi con altri solo perché più grandi"
+    },
+    {
+      "id": 95698,
+      "answer": "F",
+      "evidence": "non circoli senza, nemmeno piano con le quattro frecce accese"
+    },
+    {
+      "id": 95699,
+      "answer": "V",
+      "evidence": "con la coda della tua auto nel terzo di destra dello specchio"
+    },
+    {
+      "id": 95700,
+      "answer": "V",
+      "evidence": "regolato per vedere soprattutto la strada a fianco dell'auto"
+    },
+    {
+      "id": 95701,
+      "answer": "V",
+      "evidence": "Lo specchio esterno sinistro inganna su distanza e velocità di chi arriva"
+    },
+    {
+      "id": 95702,
+      "answer": "V",
+      "evidence": "Lo specchio sinistro prima di spostarti a sinistra"
+    },
+    {
+      "id": 95703,
+      "answer": "V",
+      "evidence": "Lo specchio sinistro prima di spostarti a sinistra, di sorpassare"
+    },
+    {
+      "id": 95704,
+      "answer": "V",
+      "evidence": "di sorpassare e di svoltare a sinistra"
+    },
+    {
+      "id": 95705,
+      "answer": "V",
+      "evidence": "ha un angolo cieco molto ampio"
+    },
+    {
+      "id": 95706,
+      "answer": "V",
+      "evidence": "prima di sorpassare o di immetterti aggiungi sempre un rapido sguardo diretto di lato"
+    },
+    {
+      "id": 95707,
+      "answer": "V",
+      "evidence": "guardi lo specchio sinistro e poi giri rapidamente la testa: la strada deve essere libera dietro e a fianco"
+    },
+    {
+      "id": 95708,
+      "answer": "F",
+      "evidence": "Non serve a controllare i bambini seduti dietro"
+    },
+    {
+      "id": 95709,
+      "answer": "F",
+      "evidence": "non lo chiudi sulle strade strette di montagna"
+    },
+    {
+      "id": 95710,
+      "answer": "F",
+      "evidence": "Servono anche in città"
+    },
+    {
+      "id": 95711,
+      "answer": "F",
+      "evidence": "Per questo allo specchio aggiungi uno sguardo diretto."
+    },
+    {
+      "id": 95712,
+      "answer": "F",
+      "evidence": "Anche sulle moto gli specchi si regolano."
+    },
+    {
+      "id": 95713,
+      "answer": "F",
+      "evidence": "Non c'è una scadenza, tipo ogni mille chilometri."
+    },
+    {
+      "id": 95714,
+      "answer": "F",
+      "evidence": "lo specchio centrale c'è anche sulle auto con i poggiatesta posteriori"
+    },
+    {
+      "id": 95715,
+      "answer": "F",
+      "evidence": "non fa da schermo per il navigatore"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

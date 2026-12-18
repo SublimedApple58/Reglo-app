@@ -1,0 +1,112 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "circolazione-sistemazione-del-carico",
+  "checkedAt": "2026-12-18T23:08:25.248Z",
+  "blocksHash": "9406ff930280fff3ab021e5dc65686d29c693a7e53d73884c26f3a146912fe5f",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 14,
+    "total": 14,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 1",
+        "quote": "Il carico dei veicoli deve essere sistemato in modo da evitare la caduta o la dispersione dello stesso; da non diminuire la visibilità al conducente né impedirgli la libertà dei movimenti nella guida; da non compromettere la stabilità del veicolo; da non mascherare dispositivi di illuminazione e di segnalazione visiva né le targhe di riconoscimento e i segnali fatti col braccio.",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true,
+        "claim": "car-come"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 2",
+        "quote": "Il carico non deve superare i limiti di sagoma stabiliti dall'art. 61 e non può sporgere longitudinalmente dalla parte anteriore del veicolo; può sporgere longitudinalmente dalla parte posteriore, se costituito da cose indivisibili, fino ai 3/10 della lunghezza del veicolo stesso",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true,
+        "claim": "car-sagoma"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 6",
+        "quote": "In ogni caso la sporgenza longitudinale deve essere segnalata mediante uno o due speciali pannelli quadrangolari, rivestiti di materiale retroriflettente, posti alle estremità della sporgenza",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true,
+        "claim": "car-pannello"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-361",
+        "ref": "art. 361 c. 1",
+        "quote": "I pannelli quadrangolari per segnalare sporgenze longitudinali del carico … Detta superficie deve essere rivestita con materiale retroriflettente a strisce alternate bianche e rosse disposte a 45°.",
+        "textHash": "1634ab42deaa65e173fcf499c5870231991eeff926a0659ce3996556665c6d60",
+        "found": true,
+        "claim": "car-strisce"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-361",
+        "ref": "art. 361 c. 2",
+        "quote": "Il pannello di cui al comma 1 deve essere visibile sia di giorno che di notte.",
+        "textHash": "1634ab42deaa65e173fcf499c5870231991eeff926a0659ce3996556665c6d60",
+        "found": true,
+        "claim": "car-giorno-notte"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-170",
+        "ref": "art. 170 c. 1 e 5",
+        "quote": "Sui motocicli e sui ciclomotori a due ruote … Sui veicoli di cui al comma 1 è vietato trasportare oggetti che non siano solidamente assicurati, che sporgano lateralmente rispetto all'asse del veicolo o longitudinalmente rispetto alla sagoma di esso oltre i cinquanta centimetri, ovvero impediscano o limitino la visibilità al conducente.",
+        "textHash": "fb16fcb3a4b77faffbc6349d09fdcf31239a6670a061bf3e7e3d45994740a27f",
+        "found": true,
+        "claim": "car-moto-oggetti"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-170",
+        "ref": "art. 170 c. 1 e 5",
+        "quote": "Sui motocicli e sui ciclomotori a due ruote … Entro i predetti limiti, è consentito il trasporto di animali purché custoditi in apposita gabbia o contenitore.",
+        "textHash": "fb16fcb3a4b77faffbc6349d09fdcf31239a6670a061bf3e7e3d45994740a27f",
+        "found": true,
+        "claim": "car-moto-animali"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "fattori di sicurezza legati al veicolo, al carico e alle persone trasportate",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 8,
+    "total": 8,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 14939,
+    "outputTokens": 2147,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0873
+  }
+}

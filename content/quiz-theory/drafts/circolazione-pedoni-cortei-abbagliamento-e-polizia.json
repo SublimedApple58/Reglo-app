@@ -1,0 +1,151 @@
+{
+  "topicSlug": "circolazione-pedoni-cortei-abbagliamento-e-polizia",
+  "chapterNumber": 13,
+  "title": "Pedoni, cortei, abbagliamento e auto della polizia",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 141, 153, 156, 177, 191 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.4; domande ministeriali dei codici 13007, 13008, 13010, 13032 per la condotta che la norma salvata non dice (cortei, display luminosi delle auto della polizia); figure 517 (strisce pedonali, argomento 7) e 696 (spia degli anabbaglianti, argomento 18), perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.4",
+      "quote": "fattori di rischio specificamente legati all'inesperienza degli altri utenti della strada e categorie di utenti particolarmente esposte quali bambini, pedoni, ciclisti e persone con mobilità ridotta"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "pc-pedoni",
+      "text": "Il conducente deve ridurre la velocità e, se occorre, fermarsi quando i pedoni sul suo percorso tardano a scansarsi o danno segni di incertezza.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 4",
+      "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi … quando i pedoni che si trovino sul percorso tardino a scansarsi o diano segni di incertezza"
+    },
+    {
+      "id": "pc-attraversamento",
+      "text": "Sulle strade senza attraversamenti pedonali si deve consentire al pedone che ha già iniziato ad attraversare di raggiungere il lato opposto in sicurezza.",
+      "source": "cds-art-191",
+      "ref": "art. 191 c. 2",
+      "quote": "Sulle strade sprovviste di attraversamenti pedonali i conducenti devono consentire al pedone, che abbia già iniziato l'attraversamento impegnando la carreggiata, di raggiungere il lato opposto in condizioni di sicurezza."
+    },
+    {
+      "id": "pc-clacson-citta",
+      "text": "Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 3",
+      "quote": "Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo."
+    },
+    {
+      "id": "pc-clacson-breve",
+      "text": "Il clacson si usa con la massima moderazione, solo per la sicurezza stradale, e la segnalazione deve essere la più breve possibile.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 1",
+      "quote": "Il dispositivo di segnalazione acustica deve essere usato con la massima moderazione e solamente ai fini della sicurezza stradale. La segnalazione deve essere la più breve possibile."
+    },
+    {
+      "id": "pc-abbaglianti-dove",
+      "text": "Gli abbaglianti si possono usare fuori dei centri abitati quando l'illuminazione esterna manca o è insufficiente.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 1",
+      "quote": "i proiettori di profondità possono essere utilizzati fuori dei centri abitati quando l'illuminazione esterna manchi o sia insufficiente."
+    },
+    {
+      "id": "pc-incrociare",
+      "text": "Si spengono gli abbaglianti passando agli anabbaglianti quando si sta per incrociare altri veicoli e in ogni altra circostanza in cui c'è pericolo di abbagliare gli altri utenti della strada.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 3 lett. a e c",
+      "quote": "I conducenti devono spegnere i proiettori di profondità passando a quelli anabbaglianti nei seguenti casi: … a) quando stanno per incrociare altri veicoli … c) in qualsiasi altra circostanza se vi sia pericolo di abbagliare gli altri utenti della strada"
+    },
+    {
+      "id": "pc-notte",
+      "text": "Il conducente deve regolare la velocità nelle ore notturne e quando la visibilità è insufficiente.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata … nelle ore notturne, nei casi di insufficiente visibilità per condizioni atmosferiche o per altre cause"
+    },
+    {
+      "id": "pc-malagevole",
+      "text": "Il conducente deve ridurre la velocità e, se occorre, fermarsi quando l'incrocio con altri veicoli è difficoltoso.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 4",
+      "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi quando riesce malagevole l'incrocio con altri veicoli"
+    },
+    {
+      "id": "pc-sirena",
+      "text": "Chi si trova sulla strada percorsa da un veicolo della polizia, appena sente la sirena, ha l'obbligo di lasciare libero il passo e, se necessario, di fermarsi.",
+      "source": "cds-art-177",
+      "ref": "art. 177 c. 1 e 3",
+      "quote": "autoveicoli e motoveicoli adibiti a servizi di polizia … Chiunque si trovi sulla strada percorsa dai veicoli di cui al comma 1, o sulle strade adiacenti in prossimità degli sbocchi sulla prima, appena udito il segnale acustico supplemetare di allarme, ha l'obbligo di lasciare libero il passo e, se necessario, di fermarsi."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "In città ci sono persone a piedi che non fanno sempre quello che ti aspetti. Se un pedone attraversa fuori dalle strisce e non accenna a lasciarti passare, tocca a te evitarlo: rallenti e, se serve, ti fermi in tempo per non investirlo. Se ha già iniziato ad attraversare, lo lasci arrivare dall'altra parte."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/517.gif",
+      "caption": "Strisce pedonali: larghe strisce bianche parallele dipinte sulla carreggiata."
+    },
+    {
+      "type": "text",
+      "text": "In città il clacson è vietato, salvo pericolo immediato: allora basta un colpo breve. Non cerchi di richiamare il pedone con qualsiasi mezzo, non accendi gli abbaglianti per farti vedere e non tiri dritto pensando di avere la precedenza."
+    },
+    {
+      "type": "heading",
+      "text": "Il corteo"
+    },
+    {
+      "type": "text",
+      "text": "Se in città incontri un corteo, ti fermi sulla destra e aspetti che la strada si liberi. Non suoni, nemmeno piano, non accendi gli abbaglianti e non lo attraversi per farti strada, neanche se è poco fitto o se hai fretta. Prima di ripartire controlli che sia passato tutto."
+    },
+    {
+      "type": "text",
+      "text": "Se puoi farlo in modo corretto, prendi una strada laterale. Non torni indietro in retromarcia fino all'incrocio e non fai inversione se così intralci il traffico."
+    },
+    {
+      "type": "heading",
+      "text": "Abbagliato di notte"
+    },
+    {
+      "type": "text",
+      "text": "Fuori città, di notte, arriva di fronte un'auto con gli abbaglianti accesi. Tu tieni gli anabbaglianti: non rispondi con gli abbaglianti e non suoni le trombe. Sposti lo sguardo dal fascio di luce, senza coprirti gli occhi con le mani. Vedi meno, e guidi di conseguenza."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/696.gif",
+      "name": "Spia degli anabbaglianti accesi",
+      "explanation": "Sono accesi gli anabbaglianti: i fari a cui passi quando stai per incrociare altri veicoli."
+    },
+    {
+      "type": "text",
+      "text": "Rallenti quanto serve e, se occorre, ti fermi, ma non di colpo: niente frenate, manovre o cambi di corsia improvvisi. Lo specchietto interno in posizione antiriflesso serve contro i fari di chi ti segue, non di chi arriva di fronte."
+    },
+    {
+      "type": "heading",
+      "text": "Le scritte della polizia"
+    },
+    {
+      "type": "text",
+      "text": "Le auto della polizia possono avere sul tetto un display con scritte luminose: devi seguire quello che indicano. Se un'auto con la sirena ti sorpassa e si mette davanti a te con «ACCOSTARE» o «ALT POLIZIA», devi fermarti tu: l'ordine è per te. «ACCOSTARE» vuol dire fermarsi a lato, non svoltare."
+    },
+    {
+      "type": "text",
+      "text": "«INCIDENTE» ti avvisa che più avanti c'è un incidente: rallenti. Non vuol dire che la zona è pericolosa in generale. «RALLENTARE» vale per tutti, non solo per i mezzi pesanti. E quando senti la sirena, lasci libero il passo e, se serve, ti fermi."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Pedone incerto fuori dalle strisce: rallenti e, se serve, ti fermi; un breve colpo di clacson solo se il pericolo è immediato.",
+        "Corteo: ti fermi a destra, aspetti che passi tutto, niente clacson.",
+        "Abbagliato: anabbaglianti, sguardo fuori dal fascio, rallenti senza manovre brusche.",
+        "Display della polizia: ACCOSTARE e ALT POLIZIA dopo il sorpasso valgono per te, RALLENTARE per tutti."
+      ]
+    }
+  ]
+}

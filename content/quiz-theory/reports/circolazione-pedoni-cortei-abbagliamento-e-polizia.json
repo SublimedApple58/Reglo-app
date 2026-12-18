@@ -1,0 +1,132 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "circolazione-pedoni-cortei-abbagliamento-e-polizia",
+  "checkedAt": "2026-12-18T23:15:28.901Z",
+  "blocksHash": "46722f9253aa30771dd223f9bd1951d829890c5357f27deef7ce3c82fefb4163",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 35,
+    "total": 35,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 10,
+    "total": 10,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 4",
+        "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi … quando i pedoni che si trovino sul percorso tardino a scansarsi o diano segni di incertezza",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "pc-pedoni"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-191",
+        "ref": "art. 191 c. 2",
+        "quote": "Sulle strade sprovviste di attraversamenti pedonali i conducenti devono consentire al pedone, che abbia già iniziato l'attraversamento impegnando la carreggiata, di raggiungere il lato opposto in condizioni di sicurezza.",
+        "textHash": "83dfeee8112d7d3f3727e436c12316a1a02b9428a50540f5ce8712e7fcd889df",
+        "found": true,
+        "claim": "pc-attraversamento"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-156",
+        "ref": "art. 156 c. 3",
+        "quote": "Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo.",
+        "textHash": "dec4eb76c63dcd3e45b2e140b66e77ceed3e08afd56370af69e6e08e2c768626",
+        "found": true,
+        "claim": "pc-clacson-citta"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-156",
+        "ref": "art. 156 c. 1",
+        "quote": "Il dispositivo di segnalazione acustica deve essere usato con la massima moderazione e solamente ai fini della sicurezza stradale. La segnalazione deve essere la più breve possibile.",
+        "textHash": "dec4eb76c63dcd3e45b2e140b66e77ceed3e08afd56370af69e6e08e2c768626",
+        "found": true,
+        "claim": "pc-clacson-breve"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 1",
+        "quote": "i proiettori di profondità possono essere utilizzati fuori dei centri abitati quando l'illuminazione esterna manchi o sia insufficiente.",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "pc-abbaglianti-dove"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 3 lett. a e c",
+        "quote": "I conducenti devono spegnere i proiettori di profondità passando a quelli anabbaglianti nei seguenti casi: … a) quando stanno per incrociare altri veicoli … c) in qualsiasi altra circostanza se vi sia pericolo di abbagliare gli altri utenti della strada",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "pc-incrociare"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 3",
+        "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata … nelle ore notturne, nei casi di insufficiente visibilità per condizioni atmosferiche o per altre cause",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "pc-notte"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 4",
+        "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi quando riesce malagevole l'incrocio con altri veicoli",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "pc-malagevole"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-177",
+        "ref": "art. 177 c. 1 e 3",
+        "quote": "autoveicoli e motoveicoli adibiti a servizi di polizia … Chiunque si trovi sulla strada percorsa dai veicoli di cui al comma 1, o sulle strade adiacenti in prossimità degli sbocchi sulla prima, appena udito il segnale acustico supplemetare di allarme, ha l'obbligo di lasciare libero il passo e, se necessario, di fermarsi.",
+        "textHash": "a14d0d2f919a31eacaf55793b063fe3d0234bc16dc070394710a3b87f3185999",
+        "found": true,
+        "claim": "pc-sirena"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.4",
+        "quote": "fattori di rischio specificamente legati all'inesperienza degli altri utenti della strada e categorie di utenti particolarmente esposte quali bambini, pedoni, ciclisti e persone con mobilità ridotta",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 10,
+    "total": 10,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2632 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 20234,
+    "outputTokens": 3194,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1308
+  }
+}

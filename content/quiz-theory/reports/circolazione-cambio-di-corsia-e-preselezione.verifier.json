@@ -1,0 +1,222 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:12:39.053Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 17250,
+    "outputTokens": 2371,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1013
+  },
+  "answers": [
+    {
+      "id": 95390,
+      "answer": "V",
+      "evidence": "segui la direzione che ti indica la segnaletica orizzontale della tua corsia"
+    },
+    {
+      "id": 95391,
+      "answer": "V",
+      "evidence": "Non cambi corsia e non fai la svolta che volevi"
+    },
+    {
+      "id": 95392,
+      "answer": "V",
+      "evidence": "Non frenare di colpo, così eviti tamponamenti"
+    },
+    {
+      "id": 95393,
+      "answer": "V",
+      "evidence": "Non fermarti a chiedere informazioni, né agli agenti"
+    },
+    {
+      "id": 95394,
+      "answer": "V",
+      "evidence": "segui la direzione che ti indica la segnaletica orizzontale della tua corsia, cioè le frecce bianche, dando le precedenze"
+    },
+    {
+      "id": 95395,
+      "answer": "V",
+      "evidence": "procedi con prudenza e attenzione, anche se vai diritto"
+    },
+    {
+      "id": 95396,
+      "answer": "F",
+      "evidence": "non tiri dritto senza rallentare: procedi con prudenza e attenzione, anche se vai diritto"
+    },
+    {
+      "id": 95397,
+      "answer": "F",
+      "evidence": "Non cambi corsia e non fai la svolta che volevi"
+    },
+    {
+      "id": 95398,
+      "answer": "F",
+      "evidence": "Non fermarti a chiedere informazioni, né agli agenti"
+    },
+    {
+      "id": 95399,
+      "answer": "F",
+      "evidence": "non accendere le quattro frecce"
+    },
+    {
+      "id": 95400,
+      "answer": "F",
+      "evidence": "non accostare per aspettare che passi la colonna"
+    },
+    {
+      "id": 95401,
+      "answer": "F",
+      "evidence": "non tornare indietro in retromarcia"
+    },
+    {
+      "id": 95402,
+      "answer": "F",
+      "evidence": "non aspettare il semaforo per spostarti"
+    },
+    {
+      "id": 95469,
+      "answer": "V",
+      "evidence": "controlli che la corsia che vuoi occupare sia libera davanti e dietro per un tratto sufficiente"
+    },
+    {
+      "id": 95470,
+      "answer": "V",
+      "evidence": "controlli che la corsia che vuoi occupare sia libera davanti e dietro per un tratto sufficiente"
+    },
+    {
+      "id": 95471,
+      "answer": "V",
+      "evidence": "controlla che chi ti precede non abbia già messo la freccia per sorpassare a sua volta"
+    },
+    {
+      "id": 95472,
+      "answer": "V",
+      "evidence": "Poi accendi la freccia, con anticipo"
+    },
+    {
+      "id": 95473,
+      "answer": "V",
+      "evidence": "senza creare pericolo o intralcio a chi è già in quella corsia"
+    },
+    {
+      "id": 95474,
+      "answer": "F",
+      "evidence": "La freccia serve sempre, anche a strada libera"
+    },
+    {
+      "id": 95475,
+      "answer": "F",
+      "evidence": "Il clacson non c'entra"
+    },
+    {
+      "id": 95476,
+      "answer": "F",
+      "evidence": "Controlla che la striscia tra le corsie sia tratteggiata: quella continua non si oltrepassa"
+    },
+    {
+      "id": 95512,
+      "answer": "V",
+      "evidence": "senza creare pericolo o intralcio a chi è già in quella corsia"
+    },
+    {
+      "id": 95513,
+      "answer": "V",
+      "evidence": "Poi accendi la freccia, con anticipo"
+    },
+    {
+      "id": 95514,
+      "answer": "V",
+      "evidence": "libera davanti e dietro per un tratto sufficiente"
+    },
+    {
+      "id": 95515,
+      "answer": "V",
+      "evidence": "Controlla che la striscia tra le corsie sia tratteggiata"
+    },
+    {
+      "id": 95516,
+      "answer": "V",
+      "evidence": "Poi accendi la freccia, con anticipo"
+    },
+    {
+      "id": 95517,
+      "answer": "V",
+      "evidence": "per un tratto sufficiente e che non arrivi nessuno"
+    },
+    {
+      "id": 95518,
+      "answer": "F",
+      "evidence": "E non viaggi a cavallo delle strisce, nemmeno in città per svoltare"
+    },
+    {
+      "id": 95519,
+      "answer": "F",
+      "evidence": "anche con le strisce tratteggiate: non è facoltativa"
+    },
+    {
+      "id": 95520,
+      "answer": "F",
+      "evidence": "Anche per passare nella corsia di destra serve attenzione"
+    },
+    {
+      "id": 95521,
+      "answer": "F",
+      "evidence": "Corsie che, prima dell'incrocio, passano da strisce tratteggiate a strisce continue: dove sono continue non cambi più corsia. | lì non puoi più cambiare corsia, anche se la linea di arresto è ancora più avanti"
+    },
+    {
+      "id": 95522,
+      "answer": "F",
+      "evidence": "non devi però ridurre la velocità"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

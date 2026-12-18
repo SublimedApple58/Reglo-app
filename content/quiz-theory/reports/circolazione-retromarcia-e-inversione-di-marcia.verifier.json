@@ -1,0 +1,237 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:23:25.513Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 17527,
+    "outputTokens": 3282,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.11
+  },
+  "answers": [
+    {
+      "id": 95336,
+      "answer": "V",
+      "evidence": "tocca a te dare la precedenza a tutti i veicoli, da destra e da sinistra, biciclette comprese"
+    },
+    {
+      "id": 95337,
+      "answer": "V",
+      "evidence": "Freccia accesa, strada libera in tutte e due le direzioni"
+    },
+    {
+      "id": 95338,
+      "answer": "V",
+      "evidence": "Guarda dietro: possono passare pedoni, e lasci passare anche loro"
+    },
+    {
+      "id": 95339,
+      "answer": "V",
+      "evidence": "tocca a te dare la precedenza a tutti i veicoli"
+    },
+    {
+      "id": 95340,
+      "answer": "V",
+      "evidence": "strada libera in tutte e due le direzioni, manovra lenta e prudente"
+    },
+    {
+      "id": 95341,
+      "answer": "F",
+      "evidence": "Non servono le quattro frecce, il retronebbia o il clacson"
+    },
+    {
+      "id": 95342,
+      "answer": "F",
+      "evidence": "Non servono le quattro frecce, il retronebbia o il clacson"
+    },
+    {
+      "id": 95343,
+      "answer": "F",
+      "evidence": "tocca a te dare la precedenza a tutti i veicoli, da destra e da sinistra"
+    },
+    {
+      "id": 95344,
+      "answer": "F",
+      "evidence": "non devi sbrigarti a liberare il posto"
+    },
+    {
+      "id": 95345,
+      "answer": "F",
+      "evidence": "Non servono le quattro frecce, il retronebbia o il clacson"
+    },
+    {
+      "id": 95601,
+      "answer": "V",
+      "evidence": "Dai la precedenza a chi arriva, metti la freccia"
+    },
+    {
+      "id": 95602,
+      "answer": "V",
+      "evidence": "Con traffico intenso e continuo, o con poca visibilità, rinunci"
+    },
+    {
+      "id": 95603,
+      "answer": "V",
+      "evidence": "Con traffico intenso e continuo, o con poca visibilità, rinunci"
+    },
+    {
+      "id": 95604,
+      "answer": "V",
+      "evidence": "Dai la precedenza a chi arriva, metti la freccia, non le quattro frecce"
+    },
+    {
+      "id": 95605,
+      "answer": "V",
+      "evidence": "non crei pericolo o intralcio"
+    },
+    {
+      "id": 95606,
+      "answer": "F",
+      "evidence": "metti la freccia, non le quattro frecce"
+    },
+    {
+      "id": 95607,
+      "answer": "F",
+      "evidence": "Non la fai vicino o sopra incroci, curve e dossi, nemmeno dando la precedenza a tutti"
+    },
+    {
+      "id": 95608,
+      "answer": "?",
+      "evidence": "La lezione dice solo che si guardano soprattutto visibilità, traffico e distanza e che la mezzeria tratteggiata non basta; non dice se occorre verificare che la mezzeria sia continua"
+    },
+    {
+      "id": 95609,
+      "answer": "F",
+      "evidence": "Se vedi poco rinunci, anche se la mezzeria è tratteggiata"
+    },
+    {
+      "id": 95610,
+      "answer": "F",
+      "evidence": "Non serve una strada larga: puoi farla in più manovre"
+    },
+    {
+      "id": 95611,
+      "answer": "V",
+      "evidence": "Non la fai vicino o sopra incroci, curve e dossi"
+    },
+    {
+      "id": 95612,
+      "answer": "V",
+      "evidence": "Non la fai vicino o sopra incroci, curve e dossi"
+    },
+    {
+      "id": 95613,
+      "answer": "V",
+      "evidence": "Se vedi poco rinunci"
+    },
+    {
+      "id": 95614,
+      "answer": "V",
+      "evidence": "Non la fai vicino o sopra incroci, curve e dossi"
+    },
+    {
+      "id": 95615,
+      "answer": "F",
+      "evidence": "anche dove le strisce per terra non ci sono"
+    },
+    {
+      "id": 95617,
+      "answer": "F",
+      "evidence": "puoi farla anche fuori dai centri abitati"
+    },
+    {
+      "id": 95618,
+      "answer": "F",
+      "evidence": "In autostrada e sulle strade extraurbane principali l'inversione è vietata, con qualsiasi numero di corsie"
+    },
+    {
+      "id": 95657,
+      "answer": "V",
+      "evidence": "strada libera in tutte e due le direzioni, manovra lenta e prudente"
+    },
+    {
+      "id": 95658,
+      "answer": "V",
+      "evidence": "In retromarcia e nell'inversione di marcia tagli la strada a chi circola normalmente | poi metti la freccia e la tieni accesa per tutta la manovra"
+    },
+    {
+      "id": 95659,
+      "answer": "V",
+      "evidence": "tocca a te dare la precedenza a tutti i veicoli, da destra e da sinistra"
+    },
+    {
+      "id": 95660,
+      "answer": "V",
+      "evidence": "Guarda dietro: possono passare pedoni"
+    },
+    {
+      "id": 95661,
+      "answer": "F",
+      "evidence": "Non servono le quattro frecce, il retronebbia o il clacson"
+    },
+    {
+      "id": 95662,
+      "answer": "F",
+      "evidence": "Non servono le quattro frecce, il retronebbia o il clacson"
+    },
+    {
+      "id": 95663,
+      "answer": "F",
+      "evidence": "da destra e da sinistra, biciclette comprese"
+    },
+    {
+      "id": 95624,
+      "answer": "V",
+      "evidence": "di solito si ferma e, se serve, fa retromarcia chi scende"
+    },
+    {
+      "id": 95631,
+      "answer": "V",
+      "evidence": "di solito si ferma e, se serve, fa retromarcia chi scende"
+    },
+    {
+      "id": 95632,
+      "answer": "V",
+      "evidence": "Se però uno dei due è vicino a una piazzola, è lui che accosta e lascia passare l'altro"
+    },
+    {
+      "id": 95635,
+      "answer": "F",
+      "evidence": "di solito si ferma e, se serve, fa retromarcia chi scende: per chi sale ripartire è più difficile"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

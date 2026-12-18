@@ -1,0 +1,297 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:07:23.181Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 23541,
+    "outputTokens": 4312,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1659
+  },
+  "answers": [
+    {
+      "id": 95346,
+      "answer": "V",
+      "evidence": "Per svoltare a destra stai vicino al margine destro, mai su quello sinistro."
+    },
+    {
+      "id": 95347,
+      "answer": "V",
+      "evidence": "Sui binari del tram non puoi fermarti né sostare."
+    },
+    {
+      "id": 95348,
+      "answer": "V",
+      "evidence": "cambiare direzione senza segnalarlo in tempo è un pericolo"
+    },
+    {
+      "id": 95349,
+      "answer": "V",
+      "evidence": "Non puoi gareggiare in velocità"
+    },
+    {
+      "id": 95350,
+      "answer": "V",
+      "evidence": "né andare così piano, senza motivo, da intralciare"
+    },
+    {
+      "id": 95351,
+      "answer": "F",
+      "evidence": "ti immetti dando la precedenza a chi c'è già"
+    },
+    {
+      "id": 95352,
+      "answer": "F",
+      "evidence": "Regolare la velocità secondo il veicolo, la strada e il traffico è un obbligo."
+    },
+    {
+      "id": 95353,
+      "answer": "F",
+      "evidence": "Fermarti un momento sul margine destro di una strada a senso unico, invece, va bene."
+    },
+    {
+      "id": 95354,
+      "answer": "V",
+      "evidence": "Anche con un'auto ad alte prestazioni i limiti restano quelli."
+    },
+    {
+      "id": 95355,
+      "answer": "V",
+      "evidence": "All'incrocio, salvo segnali diversi, dai precedenza a chi viene da destra, non a tutti."
+    },
+    {
+      "id": 95356,
+      "answer": "V",
+      "evidence": "guida in modo da non essere un pericolo né un intralcio per gli altri"
+    },
+    {
+      "id": 95357,
+      "answer": "V",
+      "evidence": "Prima di cambiare corsia guarda negli specchietti, poi accendi la freccia con anticipo"
+    },
+    {
+      "id": 95358,
+      "answer": "V",
+      "evidence": "Per svoltare a destra stai vicino al margine destro, mai su quello sinistro."
+    },
+    {
+      "id": 95359,
+      "answer": "F",
+      "evidence": "Circoli a destra, vicino al margine destro, anche se la strada è libera: non al centro."
+    },
+    {
+      "id": 95360,
+      "answer": "F",
+      "evidence": "non in ogni caso e non di giorno in città"
+    },
+    {
+      "id": 95361,
+      "answer": "F",
+      "evidence": "Per sorpassare non basta che manchi il cartello di divieto: devi vedere bene e poterlo fare senza pericolo."
+    },
+    {
+      "id": 95362,
+      "answer": "F",
+      "evidence": "non suoni a ogni attraversamento ciclabile"
+    },
+    {
+      "id": 95363,
+      "answer": "F",
+      "evidence": "Le trombe bitonali non ti servono."
+    },
+    {
+      "id": 95379,
+      "answer": "V",
+      "evidence": "Regolare la velocità secondo il veicolo, la strada e il traffico è un obbligo."
+    },
+    {
+      "id": 95380,
+      "answer": "V",
+      "evidence": "servono le norme di comportamento, le cautele del buonsenso e un forte senso civico"
+    },
+    {
+      "id": 95381,
+      "answer": "V",
+      "evidence": "Se scatta il giallo quando sei troppo vicino per fermarti in sicurezza prima della linea di arresto, liberi l'incrocio in fretta, con prudenza."
+    },
+    {
+      "id": 95382,
+      "answer": "V",
+      "evidence": "Alle strisce pedonali ti fermi per i pedoni che attraversano o stanno per farlo"
+    },
+    {
+      "id": 95383,
+      "answer": "V",
+      "evidence": "Di notte, anche in città, accendi gli anabbaglianti."
+    },
+    {
+      "id": 95384,
+      "answer": "V",
+      "evidence": "Prima di cambiare corsia guarda negli specchietti, poi accendi la freccia con anticipo"
+    },
+    {
+      "id": 95385,
+      "answer": "F",
+      "evidence": "non ti butti dentro il più in fretta possibile"
+    },
+    {
+      "id": 95386,
+      "answer": "F",
+      "evidence": "ti fermi per i pedoni che attraversano o stanno per farlo, non in ogni caso"
+    },
+    {
+      "id": 95387,
+      "answer": "F",
+      "evidence": "Gli abbaglianti li usi fuori dai centri abitati quando manca l'illuminazione, non in ogni caso"
+    },
+    {
+      "id": 95388,
+      "answer": "F",
+      "evidence": "Segnale: Dare precedenza (triangolo con la punta in basso). | Con il dare precedenza ti fermi solo se arriva qualcuno."
+    },
+    {
+      "id": 95389,
+      "answer": "F",
+      "evidence": "La velocità giusta non è costante e non è la più alta possibile"
+    },
+    {
+      "id": 95440,
+      "answer": "V",
+      "evidence": "Regolare la velocità secondo il veicolo, la strada e il traffico è un obbligo."
+    },
+    {
+      "id": 95441,
+      "answer": "V",
+      "evidence": "servono le norme di comportamento, le cautele del buonsenso"
+    },
+    {
+      "id": 95442,
+      "answer": "V",
+      "evidence": "le cautele del buonsenso e un forte senso civico"
+    },
+    {
+      "id": 95443,
+      "answer": "F",
+      "evidence": "Non basta rispettare i limiti di velocità"
+    },
+    {
+      "id": 95444,
+      "answer": "F",
+      "evidence": "La velocità giusta non è costante"
+    },
+    {
+      "id": 95445,
+      "answer": "F",
+      "evidence": "dai precedenza a chi viene da destra, non a tutti"
+    },
+    {
+      "id": 95446,
+      "answer": "F",
+      "evidence": "Rispettare i limiti non basta: servono anche prudenza, buonsenso e senso civico."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1014,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1015,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1016,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1017,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1018,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}
