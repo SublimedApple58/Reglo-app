@@ -1,0 +1,147 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:30:41.581Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 9933,
+    "outputTokens": 1845,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0809
+  },
+  "answers": [
+    {
+      "id": 97351,
+      "answer": "V",
+      "evidence": "devi dimostrare di avere ancora i requisiti fisici e psichici per guidare"
+    },
+    {
+      "id": 97352,
+      "answer": "V",
+      "evidence": "fai una visita medica da un medico autorizzato | Se l'esito è favorevole, il medico manda i dati all'ufficio del Ministero dei trasporti, che conferma la validità"
+    },
+    {
+      "id": 97353,
+      "answer": "V",
+      "evidence": "il medico manda i dati all'ufficio del Ministero dei trasporti, che conferma la validità"
+    },
+    {
+      "id": 97354,
+      "answer": "V",
+      "evidence": "Le patenti AM, A1, A2, A, B1, B e BE valgono 10 anni se le prendi o le rinnovi prima dei 50 anni"
+    },
+    {
+      "id": 97355,
+      "answer": "V",
+      "evidence": "Dopo i 50 valgono 5 anni, dopo i 70 valgono 3 anni"
+    },
+    {
+      "id": 97356,
+      "answer": "V",
+      "evidence": "dopo i 70 valgono 3 anni e dagli 80 anni si rinnovano ogni 2 anni"
+    },
+    {
+      "id": 97357,
+      "answer": "V",
+      "evidence": "dagli 80 anni si rinnovano ogni 2 anni"
+    },
+    {
+      "id": 97358,
+      "answer": "V",
+      "evidence": "B, A e BE: 10 anni fino ai 50, poi 5, dopo i 70 3, dagli 80 ogni 2"
+    },
+    {
+      "id": 97359,
+      "answer": "V",
+      "evidence": "B, A e BE: 10 anni fino ai 50, poi 5, dopo i 70 3, dagli 80 ogni 2"
+    },
+    {
+      "id": 97360,
+      "answer": "V",
+      "evidence": "come la B speciale, valgono 5 anni fino ai 70 anni, poi 3"
+    },
+    {
+      "id": 97361,
+      "answer": "F",
+      "evidence": "il prefetto e i requisiti morali, qui, non c'entrano"
+    },
+    {
+      "id": 97362,
+      "answer": "F",
+      "evidence": "Con la patente scaduta non puoi guidare, neanche per pochi giorni"
+    },
+    {
+      "id": 97364,
+      "answer": "F",
+      "evidence": "Basta una sola visita, anche se la tua patente vale per più categorie, come A e B"
+    },
+    {
+      "id": 97365,
+      "answer": "F",
+      "evidence": "Dopo i 50 valgono 5 anni, dopo i 70 valgono 3 anni"
+    },
+    {
+      "id": 97366,
+      "answer": "F",
+      "evidence": "B, A e BE: 10 anni fino ai 50, poi 5"
+    },
+    {
+      "id": 97367,
+      "answer": "F",
+      "evidence": "a 80 anni non si smette di guidare: la patente si rinnova, solo più spesso"
+    },
+    {
+      "id": 97368,
+      "answer": "F",
+      "evidence": "valgono 10 anni se le prendi o le rinnovi prima dei 50 anni"
+    },
+    {
+      "id": 97369,
+      "answer": "F",
+      "evidence": "la B non vale 10 anni in ogni caso"
+    },
+    {
+      "id": 97370,
+      "answer": "F",
+      "evidence": "non è senza scadenza fino ai 50 anni"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

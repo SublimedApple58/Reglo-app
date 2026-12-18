@@ -1,0 +1,112 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "validita-e-rinnovo-della-patente",
+  "checkedAt": "2026-12-18T22:30:41.584Z",
+  "blocksHash": "2dbb78fc99f875965bb4389501f50a7b52ff314e200c060a53313c71b9b5f813",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 19,
+    "total": 19,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-126",
+        "ref": "art. 126 c. 1",
+        "quote": "La conferma della validità delle patenti di guida e dei certificati di abilitazione professionale di cui all'articolo 116, commi 8 e 10, è subordinata alla permanenza dei requisiti fisici e psichici di idoneità alla guida.",
+        "textHash": "cda89541f4c0efbd8d2806700c98fe7eae8a773823833537f6b8c289d73654c2",
+        "found": true,
+        "claim": "vr-requisiti"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-119",
+        "ref": "art. 119 c. 2",
+        "quote": "L'accertamento dei requisiti fisici e psichici, tranne per i casi stabiliti nel comma 4, è effettuato dall'ufficio della unità sanitaria locale territorialmente competente, cui sono attribuite funzioni in materia medico-legale. L'accertamento suindicato può essere effettuato altresì da un medico responsabile dei servizi di base del distretto sanitario … o da un medico militare in servizio permanente effettivo o in quiescenza o da un medico del ruolo professionale dei sanitari della Polizia di Stato",
+        "textHash": "b7af4d17d10338587b144d601b4b1f97bc26d20d488a72777dda04b3b6c52dd2",
+        "found": true,
+        "claim": "vr-medico"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-126",
+        "ref": "art. 126 c. 8",
+        "quote": "la validità della patente è confermata dal competente ufficio centrale del Dipartimento per la mobilità sostenibile, che trasmette per posta al titolare della patente di guida un duplicato della patente medesima, con l'indicazione del nuovo termine di validità. A tal fine i sanitari indicati nell'articolo 119, comma 2, sono tenuti a trasmettere al suddetto ufficio del Dipartimento per la mobilità sostenibile, nel termine di cinque giorni decorrente dalla data di effettuazione della visita medica, i dati",
+        "textHash": "cda89541f4c0efbd8d2806700c98fe7eae8a773823833537f6b8c289d73654c2",
+        "found": true,
+        "claim": "vr-conferma"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-126",
+        "ref": "art. 126 c. 2",
+        "quote": "Le patenti di guida delle categorie AM, A1, A2, A, B1, B e BE sono valide per dieci anni; qualora siano rilasciate o confermate a chi ha superato il cinquantesimo anno di età sono valide per cinque anni ed a chi ha superato il settantesimo anno di età sono valide per tre anni.",
+        "textHash": "cda89541f4c0efbd8d2806700c98fe7eae8a773823833537f6b8c289d73654c2",
+        "found": true,
+        "claim": "vr-durata"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-126",
+        "ref": "art. 126 c. 5",
+        "quote": "Le patenti di guida speciali, rilasciate a mutilati e minorati fisici, delle categorie AM, A1, A2, A, B1 e B sono valide per cinque anni; qualora siano rilasciate o confermate a chi ha superato il settantesimo anno di età sono valide per tre anni.",
+        "textHash": "cda89541f4c0efbd8d2806700c98fe7eae8a773823833537f6b8c289d73654c2",
+        "found": true,
+        "claim": "vr-speciali"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-126",
+        "ref": "art. 126 c. 6",
+        "quote": "I titolari delle patenti di guida di cui ai commi 2, 3, 4 e 5, al compimento dell'ottantesimo anno di età, rinnovano la validità della patente posseduta ogni due anni.",
+        "textHash": "cda89541f4c0efbd8d2806700c98fe7eae8a773823833537f6b8c289d73654c2",
+        "found": true,
+        "claim": "vr-ottanta"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-126",
+        "ref": "art. 126 c. 11",
+        "quote": "Chiunque guida con patente o con altra abilitazione professionale di cui all'articolo 116, commi 8, 10, 11 e 12, scaduti di validità è soggetto alla sanzione amministrativa del pagamento di una somma da € 158 a € 638. Alla violazione consegue la sanzione … amministrativa accessoria del ritiro della patente",
+        "textHash": "cda89541f4c0efbd8d2806700c98fe7eae8a773823833537f6b8c289d73654c2",
+        "found": true,
+        "claim": "vr-scaduta"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 7,
+    "total": 7,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 9933,
+    "outputTokens": 1845,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0809
+  }
+}

@@ -95,6 +95,8 @@ export type TheoryTopicSummary = {
   customized: boolean;
   progress: TheoryProgress;
   coverUrl: string | null;
+  /** Senza figura: chiave della scena di Aula disegnata ferma come miniatura. */
+  coverScene?: string | null;
 };
 
 export type TheoryChapter = {

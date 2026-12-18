@@ -1,6 +1,6 @@
 import { parseResume, resumeHref } from "@/lib/aula/resume";
 
-const base = { chapterNumber: 20, chapterTitle: "Strada", tema: "incroci", title: "Incroci", slide: 5, total: 20, savedAt: 1_000 };
+const base = { chapterNumber: 99, chapterTitle: "Strada", tema: "incroci", title: "Incroci", slide: 5, total: 20, savedAt: 1_000 };
 
 describe("Aula: Riprendi", () => {
   it("legge una posizione valida", () => {
@@ -23,7 +23,7 @@ describe("Aula: Riprendi", () => {
     expect(parseResume(JSON.stringify({ ...old, format: "lezione" }), 2_000)?.format).toBe("lezione");
   });
   it("link alla slide giusta", () => {
-    expect(resumeHref("/it/aula", base)).toBe("/it/aula/presenta/20?tema=incroci&slide=5");
-    expect(resumeHref("/it/aula", { ...base, tema: null })).toBe("/it/aula/presenta/20?slide=5");
+    expect(resumeHref("/it/aula", base)).toBe("/it/aula/presenta/99?tema=incroci&slide=5");
+    expect(resumeHref("/it/aula", { ...base, tema: null })).toBe("/it/aula/presenta/99?slide=5");
   });
 });

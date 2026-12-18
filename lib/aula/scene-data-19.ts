@@ -10,6 +10,7 @@ import type { SceneSpec } from "@/lib/aula/scenes";
 export const SCENES_19: SceneSpec[] = [
   {
     id: "19-posto-di-guida",
+    coverView: "120 140 780 780",
     anchor: { chapter: 19, text: "lavorano insieme. La cintura ti tiene al sedile" },
     question: "Cosa ti protegge in auto?",
     setup: "Il posto di guida visto di fianco.",
@@ -30,6 +31,7 @@ export const SCENES_19: SceneSpec[] = [
   },
   {
     id: "19-seggiolino",
+    coverView: "290 300 660 560",
     anchor: { chapter: 19, text: "con lo schienale verso il parabrezza" },
     question: "Seggiolino rivolto all'indietro, davanti?",
     setup: "Il sedile del passeggero, col seggiolino rivolto all'indietro.",
@@ -51,6 +53,7 @@ export const SCENES_19: SceneSpec[] = [
   },
   {
     id: "19-motociclista",
+    coverView: "230 80 540 860",
     anchor: { chapter: 19, text: "stivali, guanti e giacca fatti apposta" },
     question: "Come ti vesti per andare in moto?",
     setup: "Il motociclista visto di fronte.",

@@ -1,0 +1,175 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "patenti-a2-e-a",
+  "checkedAt": "2026-12-18T22:33:24.938Z",
+  "blocksHash": "93569c974eb5c4a3a98827dcce92c40b2dd33db9347883849fd089ea74878ac5",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 26,
+    "total": 26,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 15,
+    "total": 15,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. c",
+        "quote": "c) A2: motocicli di potenza non superiore a 35 kW con un rapporto potenza/peso non superiore a 0,2 kW/kg e che non siano derivati da una versione che sviluppa oltre il doppio della potenza massima",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "a2-moto"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-115",
+        "ref": "art. 115 c. 1 lett. c n. 2",
+        "quote": "c) anni diciotto per guidare: … veicoli cui abilita la patente di guida della categoria A2",
+        "textHash": "459259ec991d72129ff8f925746670b849827eced541bdebea78dcaad0be5c3e",
+        "found": true,
+        "claim": "a2-18"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. d n. 1",
+        "quote": "d) A: 1) motocicli, ossia veicoli a due ruote, senza carrozzetta (categoria L3e) o con carrozzetta (categoria L4e), muniti di un motore con cilindrata superiore a 50 cm&sup3; se a combustione interna e/o aventi una velocità massima per costruzione superiore a 45 km/h",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "a-moto"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. d n. 2",
+        "quote": "d) A: 1) motocicli, ossia veicoli a due ruote … tricicli di potenza superiore a 15 kW",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "a-tricicli"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-115",
+        "ref": "art. 115 c. 1 lett. e n. 1",
+        "quote": "anni ventuno per guidare: 1) tricicli cui abilita la patente di guida della categoria A",
+        "textHash": "459259ec991d72129ff8f925746670b849827eced541bdebea78dcaad0be5c3e",
+        "found": true,
+        "claim": "a-tricicli-21"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-115",
+        "ref": "art. 115 c. 1 lett. d",
+        "quote": "d) anni venti per guidare: 1) veicoli cui abilita la patente di guida della categoria A, a condizione che il conducente sia titolare della patente di guida della categoria A2 da almeno due anni",
+        "textHash": "459259ec991d72129ff8f925746670b849827eced541bdebea78dcaad0be5c3e",
+        "found": true,
+        "claim": "a-20"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-115",
+        "ref": "art. 115 c. 1 lett. f n. 1",
+        "quote": "f) anni ventiquattro per guidare: 1) veicoli cui abilita la patente di guida della categoria A",
+        "textHash": "459259ec991d72129ff8f925746670b849827eced541bdebea78dcaad0be5c3e",
+        "found": true,
+        "claim": "a-24"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 6",
+        "quote": "La validità della patente può essere estesa dal competente ufficio del Dipartimento per i trasporti, la navigazione ed i sistemi informativi e statistici, previo accertamento dei requisiti fisici e psichici ed esame, a categorie di patente diversa da quella posseduta.",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "a-estensione"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3",
+        "quote": "La patente di guida, conforme al modello UE, si distingue nelle seguenti categorie",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "a-modello-ue"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. b",
+        "quote": "b) A1: 1) motocicli di cilindrata massima di 125 cm&sup3;, di potenza massima di 11 kW e con un rapporto potenza/peso non superiore a 0,1 kW/kg; 2) tricicli di potenza non superiore a 15 kW",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "a-a1"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. a",
+        "quote": "a) AM: 1) ciclomotori a due ruote … veicoli a tre ruote … quadricicli leggeri",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "a-am"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. e",
+        "quote": "B1: quadricicli diversi da quelli di cui alla lettera a), numero 3), la cui massa a vuoto è inferiore o pari a 400 kg (categoria L7e) (550 kg per i veicoli destinati al trasporto di merci), esclusa la massa delle batterie per i veicoli elettrici, e la cui potenza massima netta del motore è inferiore o uguale a 15 kW.",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "a-b1"
+      },
+      {
+        "index": 1012,
+        "source": "cds-art-124",
+        "ref": "art. 124 c. 1 lett. a",
+        "quote": "occorre avere ottenuto una delle patenti di cui all'articolo 116, comma 3, e precisamente: a) della categoria A1, per la guida delle macchine agricole o dei loro complessi che non superino i limiti di sagoma e di peso stabiliti dall'articolo 53, comma 4, e che non superino la velocità di 40 km/h",
+        "textHash": "fe6a1318f21286256c04bbf00dc88778461ff7b692d147cd4b1e51f27235913a",
+        "found": true,
+        "claim": "a-agricole"
+      },
+      {
+        "index": 1013,
+        "source": "cds-art-53",
+        "ref": "art. 53 c. 4",
+        "quote": "4. I motoveicoli non possono superare 1,60 m di larghezza, 4,00 m di lunghezza e 2,50 m di altezza. La massa complessiva a pieno carico di un motoveicolo non può eccedere 2,5 t.",
+        "textHash": "bb99138e0dc20eba3dd01c6fd1d866471aa33bd4fa9c0f03929af3d2a9fb0ef0",
+        "found": true,
+        "claim": "a-limiti-moto"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 14,
+    "total": 14,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 11484,
+    "outputTokens": 3987,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1096
+  }
+}

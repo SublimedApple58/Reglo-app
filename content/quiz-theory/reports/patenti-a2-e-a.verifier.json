@@ -1,0 +1,217 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:33:24.936Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 11484,
+    "outputTokens": 3987,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1096
+  },
+  "answers": [
+    {
+      "id": 97174,
+      "answer": "V",
+      "evidence": "Guidi le moto, con o senza carrozzetta, fino a 35 kW di potenza e 0,2 kW/kg di rapporto potenza/peso, purché non derivino da una versione che sviluppa più del doppio della potenza"
+    },
+    {
+      "id": 97175,
+      "answer": "V",
+      "evidence": "con l'A2 guidi anche tutto quello della A1 e dell'AM"
+    },
+    {
+      "id": 97176,
+      "answer": "V",
+      "evidence": "L'A2 la prendi a 18 anni"
+    },
+    {
+      "id": 97177,
+      "answer": "V",
+      "evidence": "Il passeggero lo porti se il suo posto è previsto sulla carta di circolazione della moto"
+    },
+    {
+      "id": 97178,
+      "answer": "V",
+      "evidence": "hai l'A2 da almeno due anni e allora puoi prendere la A già a 20 anni, senza aspettare i 24"
+    },
+    {
+      "id": 97179,
+      "answer": "V",
+      "evidence": "le macchine agricole nei limiti di sagoma e di massa dei motoveicoli"
+    },
+    {
+      "id": 97180,
+      "answer": "F",
+      "evidence": "L'A2 la prendi a 18 anni"
+    },
+    {
+      "id": 97181,
+      "answer": "F",
+      "evidence": "fino a 35 kW di potenza e 0,2 kW/kg di rapporto potenza/peso, purché non derivino da una versione che sviluppa più del doppio della potenza"
+    },
+    {
+      "id": 97182,
+      "answer": "F",
+      "evidence": "puoi prendere la A già a 20 anni, senza aspettare i 24 | Per prenderle non serve avere prima l'AM o la A1"
+    },
+    {
+      "id": 97183,
+      "answer": "F",
+      "evidence": "Conta la potenza, non la cilindrata: non c'è un limite di cilindrata"
+    },
+    {
+      "id": 97184,
+      "answer": "F",
+      "evidence": "Per prenderle non serve avere prima l'AM o la A1"
+    },
+    {
+      "id": 97185,
+      "answer": "F",
+      "evidence": "Ciclomotori e quadricicli leggeri dell'AM ci sono, ma sono solo una parte"
+    },
+    {
+      "id": 97186,
+      "answer": "F",
+      "evidence": "con l'A2 guidi anche i tricicli fino a 15 kW"
+    },
+    {
+      "id": 97187,
+      "answer": "V",
+      "evidence": "Con la A guidi tutte le moto, con o senza carrozzetta"
+    },
+    {
+      "id": 97189,
+      "answer": "V",
+      "evidence": "oltre 50 cm³ e anche oltre i 45 km/h"
+    },
+    {
+      "id": 97190,
+      "answer": "V",
+      "evidence": "se non hai l'A2 da almeno due anni, la A la prendi solo a 24 anni compiuti"
+    },
+    {
+      "id": 97191,
+      "answer": "V",
+      "evidence": "hai l'A2 da almeno due anni e allora puoi prendere la A già a 20 anni"
+    },
+    {
+      "id": 97192,
+      "answer": "V",
+      "evidence": "con la A tutto quello della A2, della A1 e dell'AM"
+    },
+    {
+      "id": 97193,
+      "answer": "V",
+      "evidence": "I tricicli sopra i 15 kW li guidi con la A, ma solo dai 21 anni"
+    },
+    {
+      "id": 97194,
+      "answer": "F",
+      "evidence": "senza limiti di potenza fin dal primo giorno"
+    },
+    {
+      "id": 97195,
+      "answer": "F",
+      "evidence": "I quadricicli non leggeri invece non sono della A: vogliono la B1"
+    },
+    {
+      "id": 97196,
+      "answer": "F",
+      "evidence": "Non vale con la A1: due anni di A1 non bastano, e a 18 anni la A non si prende"
+    },
+    {
+      "id": 97197,
+      "answer": "F",
+      "evidence": "I tricicli sopra i 15 kW li guidi con la A, ma solo dai 21 anni"
+    },
+    {
+      "id": 97198,
+      "answer": "F",
+      "evidence": "la A la prendi solo a 24 anni compiuti, non a 21"
+    },
+    {
+      "id": 97199,
+      "answer": "F",
+      "evidence": "per guidare la moto all'estero non devi rifare l'esame"
+    },
+    {
+      "id": 97200,
+      "answer": "F",
+      "evidence": "puoi prendere la A già a 20 anni, senza aspettare i 24"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { SceneStill } from "@/components/aula-v2/Scene";
 import {
   salaApi,
   type TheoryBlock,
@@ -129,6 +130,8 @@ export function TopicGrid({
             {t.coverUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={t.coverUrl} alt="" />
+            ) : t.coverScene ? (
+              <SceneStill sceneKey={t.coverScene} />
             ) : null}
           </span>
           <span style={{ minWidth: 0 }}>

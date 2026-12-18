@@ -1,0 +1,182 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:29:38.903Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 12020,
+    "outputTokens": 2179,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0969
+  },
+  "answers": [
+    {
+      "id": 97201,
+      "answer": "V",
+      "evidence": "La B1 si prende a 16 anni"
+    },
+    {
+      "id": 97204,
+      "answer": "V",
+      "evidence": "vale per i quadricicli che non sono leggeri"
+    },
+    {
+      "id": 97205,
+      "answer": "V",
+      "evidence": "Tra questi ci sono anche i quad, i quadricicli con il manubrio."
+    },
+    {
+      "id": 97206,
+      "answer": "F",
+      "evidence": "Non vale per le moto: quelle fino a 125 di cilindrata e 11 kW sono della A1."
+    },
+    {
+      "id": 97207,
+      "answer": "F",
+      "evidence": "Non vale per i tricicli, che sono della A1 fino a 15 kW e della A oltre, qualunque età tu abbia."
+    },
+    {
+      "id": 97208,
+      "answer": "F",
+      "evidence": "E non vale per le autovetture, nemmeno senza passeggeri."
+    },
+    {
+      "id": 97209,
+      "answer": "F",
+      "evidence": "Con la B1 non guidi i veicoli della A1."
+    },
+    {
+      "id": 97210,
+      "answer": "F",
+      "evidence": "Se dalla B1 vuoi passare alla B non basta un esame di teoria in più."
+    },
+    {
+      "id": 97211,
+      "answer": "V",
+      "evidence": "autoveicoli fino a 3.500 kg di massa massima autorizzata, fatti per portare al massimo 8 persone oltre a te"
+    },
+    {
+      "id": 97212,
+      "answer": "V",
+      "evidence": "Alla tua auto puoi agganciare un rimorchio leggero, fino a 750 kg."
+    },
+    {
+      "id": 97213,
+      "answer": "V",
+      "evidence": "anche furgoni e camper, purché restino entro 3,5 tonnellate"
+    },
+    {
+      "id": 97215,
+      "answer": "V",
+      "evidence": "Un rimorchio più pesante con la sola B va bene solo se auto e rimorchio insieme, il complesso, non superano 3.500 kg."
+    },
+    {
+      "id": 97216,
+      "answer": "V",
+      "evidence": "In Italia, e solo in Italia, ti fa guidare anche le moto della A1."
+    },
+    {
+      "id": 97217,
+      "answer": "V",
+      "evidence": "La B comprende anche i veicoli della AM e della B1."
+    },
+    {
+      "id": 97221,
+      "answer": "F",
+      "evidence": "Le moto della A2 e della A invece no, a qualunque età tu abbia preso la B."
+    },
+    {
+      "id": 97222,
+      "answer": "F",
+      "evidence": "un pulmino o un autobus che porta più di 8 persone oltre all'autista è della D1 o della D"
+    },
+    {
+      "id": 97223,
+      "answer": "F",
+      "evidence": "Un autocarro da più di 3,5 fino a 7,5 tonnellate è della C1"
+    },
+    {
+      "id": 97225,
+      "answer": "F",
+      "evidence": "Anche le macchine operatrici eccezionali restano fuori dalla B."
+    },
+    {
+      "id": 97226,
+      "answer": "F",
+      "evidence": "Quindi non solo autovetture: anche furgoni e camper"
+    },
+    {
+      "id": 97227,
+      "answer": "F",
+      "evidence": "o con un rimorchio da più di 3.500 kg, la B non basta"
+    },
+    {
+      "id": 97228,
+      "answer": "F",
+      "evidence": "Oltre, per esempio con un complesso da 4.500 kg"
+    },
+    {
+      "id": 97229,
+      "answer": "F",
+      "evidence": "Le moto della A2 e della A invece no, a qualunque età tu abbia preso la B."
+    },
+    {
+      "id": 97230,
+      "answer": "F",
+      "evidence": "Un camper più pesante non lo guidi."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

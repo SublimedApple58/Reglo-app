@@ -347,3 +347,12 @@ Conversione (`lib/aula/theory-slides.ts`): copertina «Argomento N · X temi»; 
 
 Per mantenere Aula isolata e manutenibile (catalogo a sé), **non** ha legami con:
 **Appointments**, **Payments & Credits**, **Booking Engine**, **Swaps**, **Holidays**. Nessun credito, refund, swap o slot coinvolto. Un eventuale tracciamento presenze ↔ agenda è una possibile estensione futura, fuori scope MVP.
+
+## Miniature dei temi: mai vuote (19/12/2026)
+
+Regola di Tiziano: nessuna miniatura grigia vuota, in nessun argomento. La miniatura di un tema (sala quiz e lista temi di Aula) è, in ordine:
+1. la prima figura del banco nel contenuto del tema (`coverUrl`, `topicCovers` in `lib/autoscuole/quiz-theory-service.ts`; spie colorate via `lessonFigureUrl`);
+2. altrimenti una scena di Aula disegnata ferma (`coverScene`, `lib/aula/topic-covers.ts`): la scena scelta a mano per lo slug in `CHOSEN`, oppure quella della prima slide della lezione in aula che copre i codici del tema. Il componente è `SceneStill` (`components/aula-v2/Scene.tsx`, `SceneView` con `still`): niente etichette, niente pannello, passo `coverStep` (di base l'ultimo, il penultimo se ci sono veicoli), inquadratura `coverView` della scena se c'è.
+3. I temi senza figura e senza scena hanno una scena disegnata apposta, con `coverOnly: true` (`lib/aula/scene-data-covers.ts`: tachimetro e cartelli dei limiti dell'argomento 11, il casco).
+
+Il test `tests/unit/aula/topic-covers.test.ts` scorre tutti i temi con una lezione di studio e fallisce se uno resta senza figura né scena: un argomento nuovo senza figure deve aggiungere la sua scena (o la scelta in `CHOSEN`).

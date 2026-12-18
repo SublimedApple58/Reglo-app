@@ -1,0 +1,212 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:30:49.374Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 14761,
+    "outputTokens": 3410,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1333
+  },
+  "answers": [
+    {
+      "id": 97251,
+      "answer": "V",
+      "evidence": "Il ritiro sul posto scatta quando la violazione comporta la sospensione della patente"
+    },
+    {
+      "id": 97252,
+      "answer": "V",
+      "evidence": "Te la ritirano anche se guidi con la patente scaduta"
+    },
+    {
+      "id": 97253,
+      "answer": "V",
+      "evidence": "come la guida in stato di ebbrezza (tasso alcolemico oltre 0,5 g/l)"
+    },
+    {
+      "id": 97254,
+      "answer": "V",
+      "evidence": "se, invitato dalla polizia, non sistemi un carico messo male"
+    },
+    {
+      "id": 97256,
+      "answer": "V",
+      "evidence": "Ritiro sul posto: violazioni con sospensione, ebbrezza, patente scaduta, carico non sistemato, revisione non fatta."
+    },
+    {
+      "id": 97257,
+      "answer": "F",
+      "evidence": "Conta il tuo stato, non quello del passeggero."
+    },
+    {
+      "id": 97258,
+      "answer": "F",
+      "evidence": "se guidi in Italia con la patente dello Stato estero dove vivi"
+    },
+    {
+      "id": 97259,
+      "answer": "F",
+      "evidence": "se monti pneumatici di misura diversa da quella della carta"
+    },
+    {
+      "id": 97260,
+      "answer": "F",
+      "evidence": "Perdere punti non basta: molte violazioni tolgono punti senza sospensione."
+    },
+    {
+      "id": 97261,
+      "answer": "F",
+      "evidence": "Niente ritiro anche se dimentichi la carta di circolazione (paghi una multa)"
+    },
+    {
+      "id": 97262,
+      "answer": "F",
+      "evidence": "Il certificato di proprietà non è tra i documenti da avere con te"
+    },
+    {
+      "id": 97263,
+      "answer": "V",
+      "evidence": "quando ci sono dubbi che tu abbia ancora i requisiti fisici e psichici"
+    },
+    {
+      "id": 97264,
+      "answer": "V",
+      "evidence": "La dispone la Motorizzazione, o il prefetto in casi come l'ebbrezza"
+    },
+    {
+      "id": 97265,
+      "answer": "V",
+      "evidence": "È sempre disposta dopo un incidente con lesioni gravi alle persone"
+    },
+    {
+      "id": 97266,
+      "answer": "V",
+      "evidence": "o l'idoneità tecnica alla guida: visita medica, esame di idoneità o entrambi"
+    },
+    {
+      "id": 97267,
+      "answer": "V",
+      "evidence": "visita medica, esame di idoneità o entrambi"
+    },
+    {
+      "id": 97269,
+      "answer": "V",
+      "evidence": "E quando i punti arrivano a zero"
+    },
+    {
+      "id": 97270,
+      "answer": "V",
+      "evidence": "Se alla revisione risulti non idoneo, la patente è revocata"
+    },
+    {
+      "id": 97272,
+      "answer": "F",
+      "evidence": "tre in tutto, non due"
+    },
+    {
+      "id": 97273,
+      "answer": "F",
+      "evidence": "Se i requisiti fisici mancano per sempre non c'è revisione: c'è la revoca."
+    },
+    {
+      "id": 97274,
+      "answer": "F",
+      "evidence": "revisione dell'auto scaduta, carte di un'auto storica, auto di un altro o patente lasciata a casa non c'entrano"
+    },
+    {
+      "id": 97275,
+      "answer": "F",
+      "evidence": "revisione dell'auto scaduta, carte di un'auto storica, auto di un altro o patente lasciata a casa non c'entrano"
+    },
+    {
+      "id": 97276,
+      "answer": "F",
+      "evidence": "revisione dell'auto scaduta, carte di un'auto storica, auto di un altro o patente lasciata a casa non c'entrano"
+    },
+    {
+      "id": 97277,
+      "answer": "F",
+      "evidence": "revisione dell'auto scaduta, carte di un'auto storica, auto di un altro o patente lasciata a casa non c'entrano"
+    },
+    {
+      "id": 97278,
+      "answer": "F",
+      "evidence": "niente altri tentativi con un permesso speciale"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

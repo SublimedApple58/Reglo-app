@@ -1,0 +1,171 @@
+{
+  "topicSlug": "patenti-a2-e-a",
+  "chapterNumber": 20,
+  "title": "Patenti A2 e A",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 115, 116, 124 e 53 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 20006 e 20007 per i rapporti fra le categorie, il passeggero e la validità all'estero (condotta senza norma). Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "a2-moto",
+      "text": "La patente A2 abilita ai motocicli di potenza non superiore a 35 kW, con rapporto potenza/peso non superiore a 0,2 kW/kg, non derivati da una versione che sviluppa oltre il doppio della potenza massima.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. c",
+      "quote": "c) A2: motocicli di potenza non superiore a 35 kW con un rapporto potenza/peso non superiore a 0,2 kW/kg e che non siano derivati da una versione che sviluppa oltre il doppio della potenza massima"
+    },
+    {
+      "id": "a2-18",
+      "text": "Bisogna aver compiuto 18 anni per guidare i veicoli cui abilita la patente A2.",
+      "source": "cds-art-115",
+      "ref": "art. 115 c. 1 lett. c n. 2",
+      "quote": "c) anni diciotto per guidare: … veicoli cui abilita la patente di guida della categoria A2"
+    },
+    {
+      "id": "a-moto",
+      "text": "La patente A abilita ai motocicli, a due ruote con o senza carrozzetta, con cilindrata superiore a 50 cm³ se a combustione interna e/o velocità massima per costruzione superiore a 45 km/h.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. d n. 1",
+      "quote": "d) A: 1) motocicli, ossia veicoli a due ruote, senza carrozzetta (categoria L3e) o con carrozzetta (categoria L4e), muniti di un motore con cilindrata superiore a 50 cm&sup3; se a combustione interna e/o aventi una velocità massima per costruzione superiore a 45 km/h"
+    },
+    {
+      "id": "a-tricicli",
+      "text": "La patente A abilita ai tricicli di potenza superiore a 15 kW.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. d n. 2",
+      "quote": "d) A: 1) motocicli, ossia veicoli a due ruote … tricicli di potenza superiore a 15 kW"
+    },
+    {
+      "id": "a-tricicli-21",
+      "text": "Per guidare i tricicli cui abilita la patente A bisogna aver compiuto 21 anni.",
+      "source": "cds-art-115",
+      "ref": "art. 115 c. 1 lett. e n. 1",
+      "quote": "anni ventuno per guidare: 1) tricicli cui abilita la patente di guida della categoria A"
+    },
+    {
+      "id": "a-20",
+      "text": "A 20 anni si possono guidare i veicoli della patente A a condizione di essere titolari della patente A2 da almeno due anni.",
+      "source": "cds-art-115",
+      "ref": "art. 115 c. 1 lett. d",
+      "quote": "d) anni venti per guidare: 1) veicoli cui abilita la patente di guida della categoria A, a condizione che il conducente sia titolare della patente di guida della categoria A2 da almeno due anni"
+    },
+    {
+      "id": "a-24",
+      "text": "Bisogna aver compiuto 24 anni per guidare i veicoli cui abilita la patente A.",
+      "source": "cds-art-115",
+      "ref": "art. 115 c. 1 lett. f n. 1",
+      "quote": "f) anni ventiquattro per guidare: 1) veicoli cui abilita la patente di guida della categoria A"
+    },
+    {
+      "id": "a-estensione",
+      "text": "La patente si estende a una categoria diversa previo accertamento dei requisiti fisici e psichici ed esame.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 6",
+      "quote": "La validità della patente può essere estesa dal competente ufficio del Dipartimento per i trasporti, la navigazione ed i sistemi informativi e statistici, previo accertamento dei requisiti fisici e psichici ed esame, a categorie di patente diversa da quella posseduta."
+    },
+    {
+      "id": "a-modello-ue",
+      "text": "La patente di guida è conforme al modello UE.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3",
+      "quote": "La patente di guida, conforme al modello UE, si distingue nelle seguenti categorie"
+    },
+    {
+      "id": "a-a1",
+      "text": "La patente A1 abilita ai motocicli fino a 125 cm³, 11 kW e 0,1 kW/kg di rapporto potenza/peso e ai tricicli di potenza non superiore a 15 kW.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. b",
+      "quote": "b) A1: 1) motocicli di cilindrata massima di 125 cm&sup3;, di potenza massima di 11 kW e con un rapporto potenza/peso non superiore a 0,1 kW/kg; 2) tricicli di potenza non superiore a 15 kW"
+    },
+    {
+      "id": "a-am",
+      "text": "La patente AM abilita ai ciclomotori a due e a tre ruote e ai quadricicli leggeri.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. a",
+      "quote": "a) AM: 1) ciclomotori a due ruote … veicoli a tre ruote … quadricicli leggeri"
+    },
+    {
+      "id": "a-b1",
+      "text": "I quadricicli diversi da quelli della lettera a), numero 3), con massa a vuoto fino a 400 kg (categoria L7e; 550 kg se per merci, escluse le batterie per gli elettrici) e potenza massima netta fino a 15 kW, rientrano nella patente B1.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. e",
+      "quote": "B1: quadricicli diversi da quelli di cui alla lettera a), numero 3), la cui massa a vuoto è inferiore o pari a 400 kg (categoria L7e) (550 kg per i veicoli destinati al trasporto di merci), esclusa la massa delle batterie per i veicoli elettrici, e la cui potenza massima netta del motore è inferiore o uguale a 15 kW."
+    },
+    {
+      "id": "a-agricole",
+      "text": "Con la patente A1 si guidano le macchine agricole che non superano i limiti di sagoma e di peso dell'art. 53 comma 4 e la velocità di 40 km/h.",
+      "source": "cds-art-124",
+      "ref": "art. 124 c. 1 lett. a",
+      "quote": "occorre avere ottenuto una delle patenti di cui all'articolo 116, comma 3, e precisamente: a) della categoria A1, per la guida delle macchine agricole o dei loro complessi che non superino i limiti di sagoma e di peso stabiliti dall'articolo 53, comma 4, e che non superino la velocità di 40 km/h"
+    },
+    {
+      "id": "a-limiti-moto",
+      "text": "I limiti di sagoma e di peso dell'art. 53 comma 4 sono quelli dei motoveicoli: 1,60 m di larghezza, 4 m di lunghezza, 2,50 m di altezza e 2,5 t a pieno carico.",
+      "source": "cds-art-53",
+      "ref": "art. 53 c. 4",
+      "quote": "4. I motoveicoli non possono superare 1,60 m di larghezza, 4,00 m di lunghezza e 2,50 m di altezza. La massa complessiva a pieno carico di un motoveicolo non può eccedere 2,5 t."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "A2 e A sono le patenti delle moto vere, quelle sopra la A1. Ogni patente comprende quelle più piccole: con l'A2 guidi anche tutto quello della A1 e dell'AM, con la A tutto quello della A2, della A1 e dell'AM. Per prenderle non serve avere prima l'AM o la A1."
+    },
+    {
+      "type": "heading",
+      "text": "La patente A2"
+    },
+    {
+      "type": "text",
+      "text": "L'A2 la prendi a 18 anni. Guidi le moto, con o senza carrozzetta, fino a 35 kW di potenza e 0,2 kW/kg di rapporto potenza/peso, purché non derivino da una versione che sviluppa più del doppio della potenza. Conta la potenza, non la cilindrata: non c'è un limite di cilindrata."
+    },
+    {
+      "type": "text",
+      "text": "Visto che comprende la A1, con l'A2 guidi anche i tricicli fino a 15 kW e le macchine agricole nei limiti di sagoma e di massa dei motoveicoli. Ciclomotori e quadricicli leggeri dell'AM ci sono, ma sono solo una parte. Il passeggero lo porti se il suo posto è previsto sulla carta di circolazione della moto."
+    },
+    {
+      "type": "heading",
+      "text": "La patente A"
+    },
+    {
+      "type": "text",
+      "text": "Con la A guidi tutte le moto, con o senza carrozzetta: oltre 50 cm³ e anche oltre i 45 km/h, senza limiti di potenza fin dal primo giorno. I tricicli sopra i 15 kW li guidi con la A, ma solo dai 21 anni. I quadricicli non leggeri invece non sono della A: vogliono la B1."
+    },
+    {
+      "type": "text",
+      "text": "È una patente sul modello europeo, come le altre: per guidare la moto all'estero non devi rifare l'esame."
+    },
+    {
+      "type": "heading",
+      "text": "Due strade per la A"
+    },
+    {
+      "type": "text",
+      "text": "Accesso graduale: hai l'A2 da almeno due anni e allora puoi prendere la A già a 20 anni, senza aspettare i 24. Non vale con la A1: due anni di A1 non bastano, e a 18 anni la A non si prende."
+    },
+    {
+      "type": "text",
+      "text": "Accesso diretto: se non hai l'A2 da almeno due anni, la A la prendi solo a 24 anni compiuti, non a 21. In tutti e due i casi passi una visita per i requisiti fisici e psichici e sostieni un esame: nessuna patente diventa A da sola."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "A2 a 18 anni: moto fino a 35 kW e 0,2 kW/kg, senza limite di cilindrata; comprende A1 e AM.",
+        "A a 20 anni con l'A2 da almeno due anni, altrimenti a 24: non a 18 con la A1, non a 21.",
+        "Con la A tutte le moto da subito; tricicli oltre 15 kW solo dai 21 anni; quadricicli non leggeri no.",
+        "Il passeggero solo se il posto è previsto sulla carta di circolazione."
+      ]
+    }
+  ]
+}

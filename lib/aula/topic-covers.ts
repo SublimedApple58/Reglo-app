@@ -1,0 +1,48 @@
+import { aulaLessonFor, topicCodes } from "@/lib/aula/lesson-registry";
+import { sceneFor } from "@/lib/aula/scenes";
+
+/**
+ * Miniature dei temi senza figura (regola di Tiziano, 19/12/2026: mai
+ * miniature vuote). Se nel contenuto del tema non c'è una figura del banco, la
+ * miniatura è il fotogramma fermo di una scena di Aula:
+ *   1. la scena scelta qui sotto per quel tema, se c'è;
+ *   2. altrimenti la scena della prima slide della lezione in aula che copre
+ *      i codici del tema.
+ * I temi senza figura e senza scena hanno una scena disegnata apposta
+ * (`coverOnly`). Il test `topic-covers.test.ts` controlla che nessun tema
+ * delle lezioni in aula resti senza miniatura.
+ */
+const CHOSEN: Record<string, string> = {
+  // Argomento 11: limiti di velocità
+  "regolare-la-velocita": "scena:11-cover-tachimetro",
+  "limiti-per-strada": "scena:11-cover-limiti",
+  neopatentati: "scena:11-cover-neopatentati",
+  "discese-e-passaggi-a-livello": "quiz/images/008.gif",
+  // Argomento 19: il casco col motociclista
+  casco: "scena:19-casco",
+  // Argomento 20: patenti, punti e documenti
+  "documenti-e-targhe-del-veicolo": "scena:20-documenti",
+  "patenti-am-e-a1": "scena:20-patente-am-a1",
+  "patenti-a2-e-a": "scena:20-patente-a2-a",
+  "patenti-b1-e-b": "scena:20-patente-b",
+  "rimorchi-codice-96-e-patente-be": "scena:20-patente-be",
+  "ritiro-e-revisione-della-patente": "scena:20-ritiro",
+  "sospensione-e-revoca-della-patente": "scena:20-sospensione",
+  "patente-a-punti": "scena:20-punti",
+  "validita-e-rinnovo-della-patente": "scena:20-scadenza",
+};
+
+/** La scena che fa da miniatura del tema, se c'è. */
+export function topicCoverScene(chapterNumber: number, slug: string): string | null {
+  const chosen = CHOSEN[slug];
+  if (chosen && sceneFor(chosen)) return chosen;
+  const codes = new Set(topicCodes(chapterNumber, slug));
+  if (!codes.size) return null;
+  const slide = aulaLessonFor(chapterNumber)?.slides.find(
+    (s) => s.scene && (s.codes ?? []).some((c) => codes.has(c)) && sceneFor(s.scene),
+  );
+  return slide?.scene ?? null;
+}
+
+/** Per i test: le scelte fatte a mano. */
+export const chosenTopicCovers = () => CHOSEN;

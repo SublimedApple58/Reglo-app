@@ -145,3 +145,12 @@ Il titolare (solo `OWNER`/titolare-istruttore) riscrive i temi con le parole del
 | `lib/autoscuole/quiz-theory-edit.ts` | Regole pure: testi vuoti tolti al salvataggio; immagini, fonti e domande solo fra quelle dell'originale (niente inventate). |
 
 Si possono riscrivere testi, titoli, regole (la fonte resta), tranelli, elenchi (max 5 voci), nomi dei segnali e didascalie; togliere blocchi; aggiungere paragrafi. Non si aggiungono immagini, fonti o domande. Limiti di lunghezza imposti già nei campi.
+
+## Miniature dei temi: mai vuote (19/12/2026)
+
+Regola di Tiziano: nessuna miniatura grigia vuota, in nessun argomento. La miniatura di un tema (sala quiz e lista temi di Aula) è, in ordine:
+1. la prima figura del banco nel contenuto del tema (`coverUrl`, `topicCovers` in `lib/autoscuole/quiz-theory-service.ts`; spie colorate via `lessonFigureUrl`);
+2. altrimenti una scena di Aula disegnata ferma (`coverScene`, `lib/aula/topic-covers.ts`): la scena scelta a mano per lo slug in `CHOSEN`, oppure quella della prima slide della lezione in aula che copre i codici del tema. Il componente è `SceneStill` (`components/aula-v2/Scene.tsx`, `SceneView` con `still`): niente etichette, niente pannello, passo `coverStep` (di base l'ultimo, il penultimo se ci sono veicoli), inquadratura `coverView` della scena se c'è.
+3. I temi senza figura e senza scena hanno una scena disegnata apposta, con `coverOnly: true` (`lib/aula/scene-data-covers.ts`: tachimetro e cartelli dei limiti dell'argomento 11, il casco).
+
+Il test `tests/unit/aula/topic-covers.test.ts` scorre tutti i temi con una lezione di studio e fallisce se uno resta senza figura né scena: un argomento nuovo senza figure deve aggiungere la sua scena (o la scelta in `CHOSEN`).
