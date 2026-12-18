@@ -1911,8 +1911,13 @@
   min-width: 240px;
 }
 /* Segnali toccabili: si aprono nel foglio con la spiegazione. */
+/* Il bottone centrerebbe il contenuto: con un nome su due righe la figura
+   salirebbe. Si allinea in alto, come le card accanto. */
 .signBtn {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-self: start;
   width: 100%;
   padding: 0;
   border: 0;
