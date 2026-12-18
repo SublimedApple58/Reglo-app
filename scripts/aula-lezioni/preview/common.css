@@ -13,6 +13,8 @@ button{font:inherit;color:inherit}
 /* segnali toccabili */
 .signRow{display:flex;gap:12px;margin-top:20px;overflow-x:auto;scrollbar-width:none;margin-left:-24px;margin-right:-24px;padding:0 24px 4px;scroll-snap-type:x mandatory;scroll-padding:0 24px}
 .signRow::-webkit-scrollbar{display:none}
+.signRow{align-items:flex-start}
+.signRow+.prose,.prose+.prose{margin-top:20px}
 .sign{flex:0 0 148px;scroll-snap-align:start;border:0;background:none;padding:0;text-align:left;cursor:pointer}
 .signTile{aspect-ratio:1;border-radius:12px;background:var(--tile);display:grid;place-items:center;transition:transform .18s var(--ease)}
 .sign:active .signTile{transform:scale(.96)}
