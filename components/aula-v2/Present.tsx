@@ -145,6 +145,7 @@ export function AulaPresent({
             onNext={() => go(1)}
             sceneStep={step}
             onReplay={() => setStep(0)}
+            topic={section?.title ?? null}
           />
         </div>
 

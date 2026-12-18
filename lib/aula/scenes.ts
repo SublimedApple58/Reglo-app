@@ -16,6 +16,7 @@ import { route, rails, emptyCorner, type Arm, type FigureSpot } from "@/lib/aula
 import { SCENES_14 } from "@/lib/aula/scene-data-14";
 import { SCENES_2 } from "@/lib/aula/scene-data-2";
 import { SCENES_11 } from "@/lib/aula/scene-data-11";
+import { SCENES_2_NEW } from "@/lib/aula/scene-data-2-road";
 
 export type SceneColor = "red" | "blue" | "yellow" | "green" | "black" | "white";
 export type VehicleKind = "car" | "truck" | "bus" | "tram" | "moto" | "train" | "ball" | "person";
@@ -67,13 +68,42 @@ export type SceneStep = {
   text: string;
 };
 
+/** Segnale a bordo strada (scene dei segnali): triangolo, croce o pannello distanziometrico. */
+export type RoadSignIcon = "dosso" | "deformata" | "pl-senza" | "croce" | "bars3" | "bars2" | "bars1";
+export type RoadSign = {
+  /** Altezza del segnale nel quadro (0 in alto, 1000 in basso). */
+  y: number;
+  icon: RoadSignIcon;
+  /** Pannello integrativo sotto il segnale («Estesa 380 m»). */
+  panel?: string;
+};
+/** Misura che compare accanto alla strada da un certo passo in poi («150 m»). */
+export type RoadMeasure = { from: number; to: number; label: string; step: number };
+
 export type Board =
   | { kind: "junction"; arms: Arm[]; min?: number }
   | { kind: "level" }
   | { kind: "narrow" }
   | { kind: "round" }
   /** Strada urbana diritta, con i marciapiedi (argomento 11). */
-  | { kind: "street" };
+  | { kind: "street" }
+  /**
+   * Strada extraurbana diritta con i segnali a bordo (piano 008, fase 4):
+   * dossi, tratto dissestato, binari senza barriere, misure che compaiono.
+   */
+  | {
+      kind: "road";
+      signs: RoadSign[];
+      /** Dossi: altezza della fascia. */
+      bumps?: number[];
+      /** Tratto dissestato: da y a y. */
+      rough?: [number, number];
+      /** Binari senza barriere: altezza del centro dei binari. */
+      rails?: number;
+      /** Striscia di arresto per chi sale. */
+      stopLine?: number;
+      measures?: RoadMeasure[];
+    };
 
 export type SceneSpec = {
   id: string;
@@ -142,11 +172,11 @@ export function buildScene(spec: SceneSpec): Scene {
   return {
     ...spec,
     cars,
-    corner: board.kind === "junction" ? emptyCorner(board.arms) : board.kind === "round" ? "br" : "tr",
+    corner: board.kind === "junction" ? emptyCorner(board.arms) : board.kind === "round" ? "br" : board.kind === "road" ? "tl" : "tr",
   };
 }
 
-const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11];
+const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW];
 /** Chiave della scena: la figura del quiz, o `scena:<id>` per quelle legate a un paragrafo. */
 export const sceneKey = (s: SceneSpec) => (s.anchor ? `scena:${s.id}` : `quiz/images/${s.id}.gif`);
 const BY_KEY: Record<string, SceneSpec> = Object.fromEntries(ALL.map((s) => [sceneKey(s), s]));

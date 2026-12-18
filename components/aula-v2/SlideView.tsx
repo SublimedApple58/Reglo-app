@@ -101,7 +101,10 @@ export function SlideView({
   animate = true,
   sceneStep = 0,
   onReplay,
+  topic = null,
 }: {
+  /** Tema presentato da solo (per la slide «Quiz in classe»). */
+  topic?: string | null;
   slide: LiveSlide;
   assets: SlideAssets;
   reveal?: boolean;
@@ -123,6 +126,7 @@ export function SlideView({
         onQuiz={onQuiz}
         sceneStep={sceneStep}
         onReplay={onReplay}
+        topic={topic}
       />
     );
   }
@@ -296,7 +300,9 @@ function LessonSlide({
   onQuiz,
   sceneStep,
   onReplay,
+  topic,
 }: {
+  topic?: string | null;
   slide: Extract<LiveSlide, { kind: "lesson" }>;
   assets: SlideAssets;
   still: boolean;
@@ -310,11 +316,13 @@ function LessonSlide({
     return (
       <div className={cx(a.slide, a.slideCenter, still && a.still)}>
         <h1 className={a.in} style={k(0)}>{slide.title}</h1>
-        {slide.text ? <p className={cx(a.slideSub, a.in)} style={k(1)}>{slide.text}</p> : null}
+        <p className={cx(a.slideSub, a.in)} style={k(1)}>
+          {slide.text ?? (topic ? `Domande d'esame su «${topic}»` : "Domande d'esame su tutto l'argomento")}
+        </p>
         {onQuiz ? (
           <div className={cx(a.endBtns, a.in)} style={k(2)}>
             <button type="button" className={cx(a.endBtn, a.endBtnPrimary)} onClick={onQuiz}>
-              Inizia il quiz in classe
+              Inizia
             </button>
           </div>
         ) : null}

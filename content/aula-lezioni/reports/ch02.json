@@ -1,14 +1,14 @@
 {
   "gate": "aula-gate-v1",
   "chapterNumber": 2,
-  "checkedAt": "2026-12-18T16:27:18.040Z",
-  "contentHash": "449c51710d3b51f3e72e0e6ddf9d430a91625240a96567149a7f9703668cd324",
+  "checkedAt": "2026-12-18T18:26:15.658Z",
+  "contentHash": "85a5f60f34686ae4f9a5391506f39663888025a222951419be7b10e6254f2813",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "slides": 17,
   "quotes": {
-    "found": 59,
-    "total": 59,
+    "found": 60,
+    "total": 60,
     "items": [
       {
         "claim": "pl-pericolo",
@@ -481,23 +481,31 @@
         "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo",
         "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
         "found": true
+      },
+      {
+        "claim": "pl-treno-in-vista",
+        "source": "cds-art-147",
+        "ref": "art. 147 c. 2 lett. a",
+        "quote": "Prima di impegnare un passaggio a livello senza barriere o semibarriere e senza i dispositivi di segnalazione luminosa o acustica previsti dall'articolo 44, gli utenti della strada: … nei casi in cui la segnaletica indichi il solo obbligo di dare la precedenza, devono assicurarsi che nessun treno sia in vista e, in caso affermativo, attraversare rapidamente il passaggio a livello; in caso contrario devono fermarsi, prima della linea di arresto discontinua, senza impegnare il passaggio a livello e riprendere la marcia dopo il passaggio del treno",
+        "textHash": "d689f8404f56d0dcdeea8cf24af9028f6aaeafa79d52daacf35e6b5608de8604",
+        "found": true
       }
     ]
   },
   "support": {
-    "ok": 74,
-    "total": 74,
+    "ok": 75,
+    "total": 75,
     "notSupported": []
   },
   "warnings": [],
   "failures": [],
   "verifierUsage": {
     "calls": 2,
-    "inputTokens": 43443,
-    "outputTokens": 7112,
+    "inputTokens": 44842,
+    "outputTokens": 6805,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.3165
+    "listCostUsd": 0.3161
   }
 }

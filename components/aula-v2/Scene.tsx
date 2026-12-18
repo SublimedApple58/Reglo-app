@@ -1,7 +1,16 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { stateAt, stepCars, VEHICLE, type Scene, type SceneCar, type SceneColor } from "@/lib/aula/scenes";
+import {
+  stateAt,
+  stepCars,
+  VEHICLE,
+  type Board,
+  type RoadSign,
+  type Scene,
+  type SceneCar,
+  type SceneColor,
+} from "@/lib/aula/scenes";
 import { armFrame, armRect, corePolygon, polyD, C, FAR, type Arm } from "@/lib/aula/scene-geometry";
 import { cx } from "@/components/sala-quiz/ui";
 import a from "./aula.module.css";
@@ -172,6 +181,123 @@ function Roundabout() {
       <circle cx="500" cy="500" r="262" className={a.sceneRoad} />
       <circle cx="500" cy="500" r="122" className={a.sceneIsland} />
       <path d="M500 0 V230 M500 770 V1000 M0 500 H230 M770 500 H1000" className={a.sceneDash} />
+    </>
+  );
+}
+
+/** Il segnale a bordo strada, disegnato come nella figura (larghezza ~96). */
+function SignGlyph({ icon }: { icon: RoadSign["icon"] }) {
+  if (icon === "croce") {
+    // Croce di Sant'Andrea: due bracci bianchi bordati di rosso.
+    return (
+      <g>
+        {[35, -35].map((r) => (
+          <rect key={r} x={-62} y={-11} width={124} height={22} rx={3} transform={`rotate(${r})`} className={a.sceneSignArm} />
+        ))}
+      </g>
+    );
+  }
+  if (icon === "bars3" || icon === "bars2" || icon === "bars1") {
+    const n = icon === "bars3" ? 3 : icon === "bars2" ? 2 : 1;
+    // Pannello distanziometrico: bianco, barre rosse oblique dal basso.
+    return (
+      <g>
+        <rect x={-20} y={-66} width={40} height={132} rx={4} className={a.sceneSignPanel} />
+        {Array.from({ length: n }, (_, k) => {
+          const y = 46 - k * 40;
+          return <path key={k} d={`M-20 ${y + 10} L20 ${y - 12} L20 ${y + 2} L-20 ${y + 24} Z`} className={a.sceneSignRedFill} />;
+        })}
+      </g>
+    );
+  }
+  return (
+    <g>
+      <path d="M0 -50 L52 40 L-52 40 Z" className={a.sceneSignTri} />
+      {icon === "dosso" ? <path d="M-24 24 L-14 24 C-10 10 10 10 14 24 L24 24 L24 30 L-24 30 Z" className={a.sceneSignInk} /> : null}
+      {icon === "deformata" ? (
+        <path d="M-26 24 C-20 12 -12 12 -6 24 C0 12 8 12 14 24 C18 16 22 16 26 24 L26 30 L-26 30 Z" className={a.sceneSignInk} />
+      ) : null}
+      {icon === "pl-senza" ? (
+        // Locomotiva a vapore, di profilo.
+        <path d="M-24 28 L-24 8 L-14 8 L-14 -4 L-6 -4 L-6 8 L4 8 L4 0 L22 0 L22 28 Z M-20 32 a5 5 0 1 0 0.1 0 Z" className={a.sceneSignInk} />
+      ) : null}
+    </g>
+  );
+}
+
+/** Strada extraurbana diritta con i segnali a bordo (piano 008, fase 4). */
+function Road({ board, shown }: { board: Extract<Board, { kind: "road" }>; shown: number }) {
+  // Segnali sulla stessa altezza (triangolo e pannello sotto) si affiancano.
+  const xs = new Map<number, number>();
+  const sleepers = Array.from({ length: 26 }, (_, k) => 20 + k * 40);
+  return (
+    <>
+      <rect x="380" y="0" width="240" height="1000" className={a.sceneRoad} />
+      <path d="M380 0 V1000 M620 0 V1000" className={a.sceneEdgeThin} />
+      {board.rough ? (
+        <g>
+          <rect x="384" y={board.rough[0]} width="232" height={board.rough[1] - board.rough[0]} className={a.sceneRough} />
+          {Array.from({ length: 18 }, (_, k) => {
+            const y = board.rough![0] + 14 + ((k * 53) % (board.rough![1] - board.rough![0] - 28));
+            const x = 400 + ((k * 97) % 200);
+            return <ellipse key={k} cx={x} cy={y} rx={14 + (k % 3) * 6} ry={7 + (k % 2) * 3} className={a.scenePothole} />;
+          })}
+        </g>
+      ) : null}
+      <path
+        d={board.rails !== undefined ? `M500 0 V${board.rails - 60} M500 ${board.rails + 60} V1000` : "M500 0 V1000"}
+        className={a.sceneDash}
+      />
+      {(board.bumps ?? []).map((y) => (
+        <g key={y}>
+          <rect x="380" y={y - 14} width="240" height="28" rx="4" className={a.sceneBump} />
+          <path d={`M392 ${y} H608`} className={a.sceneBumpLine} />
+        </g>
+      ))}
+      {board.rails !== undefined ? (
+        <g>
+          {sleepers.map((x) => (
+            <rect key={x} x={x - 7} y={board.rails! - 42} width="14" height="84" rx="2" className={a.sceneSleeper} />
+          ))}
+          <path d={`M0 ${board.rails - 26} H1000 M0 ${board.rails + 26} H1000`} className={a.sceneRail} />
+        </g>
+      ) : null}
+      {board.stopLine !== undefined ? <path d={`M504 ${board.stopLine} H614`} className={a.sceneStop} /> : null}
+      {board.signs.map((sg, i) => {
+        const n = xs.get(sg.y) ?? 0;
+        xs.set(sg.y, n + 1);
+        const x = 720 + n * 120;
+        const narrow = sg.icon.startsWith("bars");
+        return (
+          <g key={i} transform={`translate(${x} ${sg.y})`}>
+            <path d={`M0 ${narrow ? 66 : 40} V${sg.panel ? 150 : 110}`} className={a.sceneSignPole} />
+            <SignGlyph icon={sg.icon} />
+            {sg.panel ? (
+              <g transform="translate(0 72)">
+                <rect x={-70} y={-20} width={140} height={40} rx={5} className={a.sceneSignPanel} />
+                <text className={a.sceneSignText} textAnchor="middle" dominantBaseline="central">
+                  {sg.panel}
+                </text>
+              </g>
+            ) : null}
+          </g>
+        );
+      })}
+      {(board.measures ?? []).map((m, i) => {
+        const on = shown >= m.step;
+        const mid = (m.from + m.to) / 2;
+        return (
+          <g key={i} className={cx(a.sceneMeasure, on && a.sceneMeasureOn)}>
+            <path d={`M300 ${m.from} H340 M320 ${m.from} V${m.to} M300 ${m.to} H340`} className={a.sceneMeasureLine} />
+            <g transform={`translate(196 ${mid})`}>
+              <rect x={-74} y={-28} width={148} height={56} rx={28} className={a.sceneMeasurePill} />
+              <text className={a.sceneMeasureText} textAnchor="middle" dominantBaseline="central">
+                {m.label}
+              </text>
+            </g>
+          </g>
+        );
+      })}
     </>
   );
 }
@@ -408,6 +534,7 @@ export function SceneView({
           {board.kind === "narrow" ? <Narrowing /> : null}
           {board.kind === "round" ? <Roundabout /> : null}
           {board.kind === "street" ? <Street /> : null}
+          {board.kind === "road" ? <Road board={board} shown={shown} /> : null}
 
           {scene.cars.map((c) =>
             c.rails ? (

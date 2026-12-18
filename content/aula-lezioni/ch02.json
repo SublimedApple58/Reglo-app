@@ -71,7 +71,8 @@
         "sd-distanza",
         "sd-estesa",
         "pericolo-non-percepibile"
-      ]
+      ],
+      "scene": "scena:02-dove"
     },
     {
       "id": "la-strada-cambia-forma",
@@ -192,7 +193,7 @@
       "points": [
         "Sdrucciolevole: pioggia o gelo",
         "Pietrisco: meno aderenza",
-        "Banchina cedevole: non accostarti"
+        "Banchina: cedevole, rischio fosso"
       ],
       "figures": [
         {
@@ -282,8 +283,10 @@
         "cs-pannelli-posto",
         "cs-barre",
         "cs-croce",
-        "cs-doppia"
-      ]
+        "cs-doppia",
+        "pl-treno-in-vista"
+      ],
+      "scene": "scena:02-binari"
     },
     {
       "id": "chi-puo-attraversare",
@@ -916,6 +919,13 @@
       "source": "cds-art-141",
       "ref": "art. 141 c. 1",
       "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo"
+    },
+    {
+      "id": "pl-treno-in-vista",
+      "text": "Prima di impegnare un passaggio a livello senza barriere e senza luci o suono, dove la segnaletica indica solo di dare la precedenza, ci si deve assicurare che nessun treno sia in vista; altrimenti ci si ferma prima della linea di arresto discontinua e si riparte dopo il passaggio del treno.",
+      "source": "cds-art-147",
+      "ref": "art. 147 c. 2 lett. a",
+      "quote": "Prima di impegnare un passaggio a livello senza barriere o semibarriere e senza i dispositivi di segnalazione luminosa o acustica previsti dall'articolo 44, gli utenti della strada: … nei casi in cui la segnaletica indichi il solo obbligo di dare la precedenza, devono assicurarsi che nessun treno sia in vista e, in caso affermativo, attraversare rapidamente il passaggio a livello; in caso contrario devono fermarsi, prima della linea di arresto discontinua, senza impegnare il passaggio a livello e riprendere la marcia dopo il passaggio del treno"
     }
   ]
 }
