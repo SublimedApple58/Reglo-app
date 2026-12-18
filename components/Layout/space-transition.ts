@@ -20,6 +20,8 @@
  * Niente `prefers-reduced-motion`: le animazioni restano sempre.
  */
 
+import { useState } from "react";
+
 const VEIL_ID = "reglo-space-veil";
 const RETURN_KEY = "reglo-aula-return";
 const EASE = "cubic-bezier(0.2, 0, 0, 1)";
@@ -208,4 +210,19 @@ export function landInShell(target: Element | null) {
     });
     shrink.onfinish = removeVeil;
   });
+}
+
+/**
+ * true se il componente si monta sotto il velo mentre si torna da uno spazio:
+ * la pagina dev'essere già al suo posto quando il pannello si richiude, quindi
+ * le sue animazioni d'ingresso (PageWrapper, FadeIn) partono già finite. Si
+ * guarda una volta sola, al montaggio.
+ */
+export function useArrivedUnderVeil(): boolean {
+  const [under] = useState(() => {
+    if (typeof document === "undefined") return false;
+    const phase = current()?.root.dataset.phase;
+    return phase === "leave" || phase === "land";
+  });
+  return under;
 }

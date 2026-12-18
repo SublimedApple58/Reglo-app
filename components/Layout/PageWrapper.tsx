@@ -4,6 +4,7 @@ import type { ReactElement, ReactNode } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { pageTransition } from "@/lib/motion";
+import { useArrivedUnderVeil } from "@/components/Layout/space-transition";
 
 /**
  * Lightweight page wrapper without sidebar dependency.
@@ -20,6 +21,8 @@ export function PageWrapper({
   subTitle?: ReactNode;
   hideHero?: boolean;
 }): ReactElement {
+  // Tornando da Reglo Aula la pagina è già al suo posto sotto il velo.
+  const settled = useArrivedUnderVeil();
   return (
     <div className="flex flex-col gap-4 lg:gap-5">
       {!hideHero && title && (
@@ -38,7 +41,7 @@ export function PageWrapper({
       <motion.section
         className="flex flex-1 flex-col"
         variants={pageTransition}
-        initial="initial"
+        initial={settled ? false : "initial"}
         animate="animate"
       >
         {children}
