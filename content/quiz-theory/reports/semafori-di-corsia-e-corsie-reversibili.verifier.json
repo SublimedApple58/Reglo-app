@@ -1,0 +1,282 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:46:02.955Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 24717,
+    "outputTokens": 4361,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1726
+  },
+  "answers": [
+    {
+      "id": 93666,
+      "answer": "V",
+      "evidence": "la verde ti lascia andare solo dove punta"
+    },
+    {
+      "id": 93667,
+      "answer": "V",
+      "evidence": "La rossa ti ferma se vai in quella direzione"
+    },
+    {
+      "id": 93668,
+      "answer": "V",
+      "evidence": "La freccia gialla fissa ti dice di fermarti se puoi farlo in sicurezza, o di liberare subito l'incrocio se ci sei già dentro"
+    },
+    {
+      "id": 93669,
+      "answer": "V",
+      "evidence": "Se lampeggia, attraversi con particolare prudenza"
+    },
+    {
+      "id": 93670,
+      "answer": "F",
+      "evidence": "la freccia verde verso l'alto vuol dire solo diritto, non tutte le direzioni"
+    },
+    {
+      "id": 93671,
+      "answer": "F",
+      "evidence": "non è un «prosegui con prudenza»"
+    },
+    {
+      "id": 93731,
+      "answer": "V",
+      "evidence": "Segnale: Semafori per corsie reversibili: A X rossa, freccia verde in basso, freccia gialla inclinata; B lanterne sulle corsie."
+    },
+    {
+      "id": 93732,
+      "answer": "V",
+      "evidence": "Con la X rossa non puoi stare in quella corsia"
+    },
+    {
+      "id": 93733,
+      "answer": "V",
+      "evidence": "Con la freccia verde la corsia è tua"
+    },
+    {
+      "id": 93734,
+      "answer": "V",
+      "evidence": "La freccia gialla lampeggiante inclinata ti obbliga a lasciare la corsia e a spostarti dal lato dove punta"
+    },
+    {
+      "id": 93735,
+      "answer": "F",
+      "evidence": "Con la freccia verde la corsia è tua"
+    },
+    {
+      "id": 93736,
+      "answer": "F",
+      "evidence": "Vale per tutti i veicoli, biciclette comprese, non per i pedoni"
+    },
+    {
+      "id": 93737,
+      "answer": "F",
+      "evidence": "non ti fermi davanti alla luce ad aspettare: ti è vietato fermarti lì"
+    },
+    {
+      "id": 93738,
+      "answer": "F",
+      "evidence": "Vale per tutti i veicoli, biciclette comprese, non per i pedoni"
+    },
+    {
+      "id": 93757,
+      "answer": "V",
+      "evidence": "Segnale: Semafori di corsia: tre lanterne con frecce rossa, gialla e verde (diritto, a destra, a sinistra o diritto)."
+    },
+    {
+      "id": 93758,
+      "answer": "V",
+      "evidence": "vale solo per chi va nella direzione della freccia"
+    },
+    {
+      "id": 93759,
+      "answer": "V",
+      "evidence": "la verde ti lascia andare solo dove punta"
+    },
+    {
+      "id": 93760,
+      "answer": "V",
+      "evidence": "Se il semaforo è spento passi, piano e con particolare prudenza"
+    },
+    {
+      "id": 93761,
+      "answer": "V",
+      "evidence": "La rossa ti ferma se vai in quella direzione"
+    },
+    {
+      "id": 93762,
+      "answer": "V",
+      "evidence": "o di liberare subito l'incrocio se ci sei già dentro"
+    },
+    {
+      "id": 93763,
+      "answer": "V",
+      "evidence": "Vale per tutti i veicoli, biciclette comprese. Non è il semaforo dei bus"
+    },
+    {
+      "id": 93764,
+      "answer": "F",
+      "evidence": "Non è il semaforo dei bus di linea (barre bianche)"
+    },
+    {
+      "id": 93765,
+      "answer": "F",
+      "evidence": "né dei tram o dei treni"
+    },
+    {
+      "id": 93766,
+      "answer": "F",
+      "evidence": "Non regola gallerie, ponti mobili, imbarchi dei traghetti o passaggi a livello"
+    },
+    {
+      "id": 93767,
+      "answer": "F",
+      "evidence": "Non regola gallerie, ponti mobili, imbarchi dei traghetti o passaggi a livello"
+    },
+    {
+      "id": 93768,
+      "answer": "F",
+      "evidence": "Non regola gallerie, ponti mobili, imbarchi dei traghetti o passaggi a livello"
+    },
+    {
+      "id": 93769,
+      "answer": "F",
+      "evidence": "Non regola gallerie, ponti mobili, imbarchi dei traghetti o passaggi a livello"
+    },
+    {
+      "id": 93770,
+      "answer": "F",
+      "evidence": "Frecce rosse, gialle, verdi = semaforo di corsia; X rossa e freccia verde in basso = corsie reversibili"
+    },
+    {
+      "id": 93824,
+      "answer": "V",
+      "evidence": "Su strade con almeno tre corsie, anche a doppio senso"
+    },
+    {
+      "id": 93825,
+      "answer": "V",
+      "evidence": "Con la freccia verde la corsia è tua"
+    },
+    {
+      "id": 93826,
+      "answer": "V",
+      "evidence": "La freccia gialla lampeggiante inclinata ti obbliga a lasciare la corsia e a spostarti dal lato dove punta"
+    },
+    {
+      "id": 93827,
+      "answer": "F",
+      "evidence": "Non indica la corsia dei veicoli lenti, quella del sorpasso o quella per la sosta di emergenza"
+    },
+    {
+      "id": 93828,
+      "answer": "F",
+      "evidence": "Non indica la corsia dei veicoli lenti, quella del sorpasso o quella per la sosta di emergenza"
+    },
+    {
+      "id": 93829,
+      "answer": "F",
+      "evidence": "Non indica la corsia dei veicoli lenti, quella del sorpasso o quella per la sosta di emergenza"
+    },
+    {
+      "id": 93830,
+      "answer": "F",
+      "evidence": "Su strade con almeno tre corsie, anche a doppio senso"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1014,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1015,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

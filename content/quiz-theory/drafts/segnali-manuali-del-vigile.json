@@ -1,0 +1,149 @@
+{
+  "topicSlug": "segnali-manuali-del-vigile",
+  "chapterNumber": 7,
+  "title": "Segnali manuali del vigile",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 40, 43, 146; Regolamento art. 181 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 07020, 07021, 07022, 07023 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "vg-ubbidire",
+      "text": "Gli utenti della strada devono ubbidire senza indugio ai segnali degli agenti che regolano il traffico.",
+      "source": "cds-art-43",
+      "ref": "art. 43 c. 1",
+      "quote": "Gli utenti della strada sono tenuti ad ottemperare senza indugio alle segnalazioni degli agenti preposti alla regolazione del traffico."
+    },
+    {
+      "id": "vg-prevale",
+      "text": "Le prescrizioni date con i segnali degli agenti annullano ogni altra prescrizione della segnaletica stradale o delle norme di circolazione.",
+      "source": "cds-art-43",
+      "ref": "art. 43 c. 2",
+      "quote": "Le prescrizioni date mediante segnalazioni eseguite dagli agenti annullano ogni altra prescrizione data a mezzo della segnaletica stradale ovvero delle norme di circolazione."
+    },
+    {
+      "id": "vg-braccia-tese",
+      "text": "Le braccia o il braccio tesi in orizzontale significano arresto per tutti quelli che arrivano da direzioni che incrociano quella indicata dalle braccia, qualunque sia il loro senso di marcia, e via libera per chi percorre la direzione indicata dalle braccia.",
+      "source": "cds-art-43",
+      "ref": "art. 43 c. 3 lett. b",
+      "quote": "braccia o braccio tesi orizzontalmente significano: \"arresto\" per tutti gli utenti, qualunque sia il loro senso di marcia, provenienti da direzioni intersecanti quella indicata dal braccio o dalle braccia e per contro \"via libera\" per coloro che percorrono la direzione indicata dal braccio o dalle braccia."
+    },
+    {
+      "id": "vg-braccia-giu",
+      "text": "Dopo questi segnali l'agente può abbassare le braccia: significa ancora arresto per chi gli sta di fronte o dietro e via libera per chi si trova di fianco.",
+      "source": "cds-art-43",
+      "ref": "art. 43 c. 4",
+      "quote": "Dopo le segnalazioni di cui al comma 3, l'agente potrà abbassare il braccio o le braccia; la nuova posizione significa ugualmente \"arresto\" per tutti gli utenti che si trovano di fronte all'agente o dietro di lui e \"via libera\" per coloro che si trovano di fianco."
+    },
+    {
+      "id": "vg-braccio-alzato",
+      "text": "Il braccio alzato in verticale significa «attenzione, arresto» per tutti, tranne chi non può più fermarsi in sicurezza; fatto in un incrocio, non impone di fermarsi a chi è già dentro l'incrocio.",
+      "source": "cds-art-43",
+      "ref": "art. 43 c. 3 lett. a",
+      "quote": "braccio alzato verticalmente significa: \"attenzione, arresto\" per tutti gli utenti, ad eccezione dei conducenti che non siano più in grado di fermarsi in sufficienti condizioni di sicurezza; se il segnale è fatto in una intersezione, esso non impone l'arresto ai conducenti che abbiano già impegnato l'intersezione stessa;"
+    },
+    {
+      "id": "vg-angolo-retto",
+      "text": "Per far svoltare a sinistra una corrente di traffico, fermando quella che arriva in senso contrario, l'agente tiene le braccia distese in orizzontale e ad angolo retto, una verso la direzione da cui arriva la corrente che svolta e l'altra verso quella in cui va.",
+      "source": "reg-art-181",
+      "ref": "art. 181 c. 1",
+      "quote": "per consentire il deflusso delle correnti veicolari di svolta a sinistra, fermando le correnti veicolari dirette provenienti in senso contrario, gli agenti preposti alla regolazione del traffico devono effettuare il segnale manuale con le braccia distese orizzontalmente e perpendicolarmente tra loro, dirette rispettivamente verso la direzione di provenienza e di destinazione della o delle correnti di svolta."
+    },
+    {
+      "id": "vg-striscia",
+      "text": "La striscia trasversale continua indica il limite prima del quale fermarsi anche per rispettare un segnale manuale degli agenti di polizia stradale.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 5",
+      "quote": "Una striscia trasversale continua indica il limite prima del quale il conducente ha l'obbligo di arrestare il veicolo … ovvero un segnale manuale del personale che espleta servizio di polizia stradale"
+    },
+    {
+      "id": "vg-sanzione",
+      "text": "Chi prosegue la marcia quando i segnali dell'agente del traffico la vietano è punito con una sanzione.",
+      "source": "cds-art-146",
+      "ref": "art. 146 c. 3",
+      "quote": "Il conducente del veicolo che prosegue la marcia, nonostante che le segnalazioni del semaforo o dell'agente del traffico vietino la marcia stessa, è soggetto alla sanzione amministrativa"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Quando un vigile regola l'incrocio, comanda lui: i suoi gesti valgono più del semaforo e dei segnali. Li esegui subito, senza suonare e senza discutere. Ogni gesto somiglia a una luce del semaforo, e la regola per capirlo è una sola: guarda le sue braccia."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/384.gif",
+      "name": "Vigile di profilo con le braccia tese in orizzontale, parallele alla tua strada",
+      "explanation": "Le sue braccia indicano la tua direzione: hai via libera."
+    },
+    {
+      "type": "heading",
+      "text": "Braccia tese: rosso o verde"
+    },
+    {
+      "type": "text",
+      "text": "Con le braccia tese in orizzontale il vigile apre la strada a chi viaggia nella direzione delle braccia e la chiude a chi la incrocia. Se lo vedi di profilo, con le braccia parallele alla tua strada, è come il verde: passi, con prudenza, sia che arrivi dalla sua destra sia dalla sua sinistra."
+    },
+    {
+      "type": "text",
+      "text": "Con il verde del vigile non sei obbligato ad andare diritto: puoi anche svoltare a destra. E non c'è nessun motivo di fermarti alla striscia o dopo le strisce pedonali."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/383.gif",
+      "name": "Vigile di fronte a te con le braccia tese in orizzontale",
+      "explanation": "Le sue braccia indicano una direzione che incrocia la tua: per te è arresto."
+    },
+    {
+      "type": "text",
+      "text": "Se invece lo vedi di fronte (o di spalle), con le braccia aperte verso i lati, è come il rosso: ti fermi prima della linea di arresto. Non attraversi l'incrocio, non giri a destra né a sinistra, neanche dando la precedenza ai pedoni. Lo stesso vale se poi abbassa le braccia."
+    },
+    {
+      "type": "heading",
+      "text": "Braccio alzato: giallo"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/385.gif",
+      "name": "Vigile con un braccio alzato in verticale",
+      "explanation": "Significa attenzione, arresto per tutti, tranne chi non può più fermarsi in sicurezza o è già dentro l'incrocio."
+    },
+    {
+      "type": "text",
+      "text": "Il braccio alzato è il giallo, e vale per tutti, non solo per chi svolta. Se puoi fermarti senza pericolo, ti fermi prima dell'incrocio. Se sei già dentro l'incrocio, lo liberi in fretta. Non è un ordine di fermarsi in ogni caso."
+    },
+    {
+      "type": "heading",
+      "text": "Braccia ad angolo retto"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/386.gif",
+      "name": "Vigile con le braccia tese ad angolo retto",
+      "explanation": "Fa svoltare a sinistra chi arriva da una direzione e ferma chi arriva in senso contrario."
+    },
+    {
+      "type": "text",
+      "text": "Con le braccia tese ad angolo retto il vigile apre la strada a chi arriva dalla sua sinistra: puoi andare diritto, svoltare a destra e anche a sinistra. Chi arriva dalla sua destra, cioè in senso contrario, è fermo. Chi arriva dalle sue spalle non va né diritto né a destra."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Braccia parallele alla tua strada = verde; vigile di fronte o di spalle = rosso.",
+        "Braccio alzato = giallo: fermati se puoi farlo in sicurezza, libera l'incrocio se ci sei già.",
+        "Angolo retto: chi arriva dalla sua sinistra può andare in tutte le direzioni, chi arriva dalla sua destra è fermo.",
+        "Il vigile vale più del semaforo: niente clacson, ubbidisci subito."
+      ]
+    }
+  ]
+}

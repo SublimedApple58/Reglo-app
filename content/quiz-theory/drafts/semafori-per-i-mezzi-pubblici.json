@@ -1,0 +1,108 @@
+{
+  "topicSlug": "semafori-per-i-mezzi-pubblici",
+  "chapterNumber": 7,
+  "title": "Semafori per i mezzi pubblici",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento art. 161; CdS art. 41 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 07007, 07014 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "smp-solo",
+      "text": "Il semaforo per i veicoli di trasporto pubblico vale solo per questi veicoli.",
+      "source": "reg-art-161",
+      "ref": "art. 161 c. 1",
+      "quote": "Le lanterne semaforiche per i veicoli di trasporto pubblico (figg. II.452 e II.453) sono destinate esclusivamente a tale tipo di veicoli"
+    },
+    {
+      "id": "smp-simboli",
+      "text": "Il semaforo per i mezzi pubblici ha luci con una barra bianca su fondo nero (orizzontale, verticale o inclinata) e un triangolo giallo su fondo nero.",
+      "source": "reg-art-161",
+      "ref": "art. 161 c. 1",
+      "quote": "possono essere a tre o più luci con i seguenti simboli: … barra bianca orizzontale su fondo nero; … triangolo giallo, con la punta rivolta verso l'alto, su fondo nero; … barra bianca verticale su fondo nero; … barra bianca inclinata a destra su fondo nero; … barra bianca inclinata a sinistra su fondo nero."
+    },
+    {
+      "id": "smp-ordine",
+      "text": "Le luci sono una sopra l'altra: barra bianca orizzontale in alto, triangolo giallo al centro, barra bianca verticale in basso.",
+      "source": "reg-art-161",
+      "ref": "art. 161 c. 2",
+      "quote": "La disposizione delle luci è verticale: barra bianca orizzontale in alto, triangolo giallo al centro e barra bianca verticale in basso"
+    },
+    {
+      "id": "smp-significato",
+      "text": "Nel semaforo per i mezzi pubblici la barra bianca orizzontale significa arresto, la barra verticale o inclinata via libera (dritto, a destra o a sinistra), il triangolo giallo preavviso di arresto.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 4",
+      "quote": "Le luci delle lanterne semaforiche per i veicoli di trasporto pubblico sono a forma di barra bianca su fondo nero, orizzontale con significato di arresto, verticale o inclinata a destra o sinistra con significato di via libera, rispettivamente diritto, a destra o sinistra, e di un triangolo giallo su fondo nero, con significato di preavviso di arresto."
+    },
+    {
+      "id": "smp-come-normale",
+      "text": "Le luci del semaforo per i mezzi pubblici hanno lo stesso significato di quelle del semaforo normale, ma solo per i veicoli che devono andare nella direzione indicata dalle barre.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 12",
+      "quote": "Le luci delle lanterne semaforiche veicolari di corsia o quelle per i veicoli di trasporto pubblico hanno lo stesso significato delle corrispondenti luci delle lanterne semaforiche normali, ma limitatamente ai soli veicoli che devono proseguire nella direzione indicata dalle frecce o dalle barre"
+    },
+    {
+      "id": "smp-quando",
+      "text": "Il semaforo per i mezzi pubblici si usa solo quando i semafori normali o di corsia potrebbero creare confusione tra le diverse correnti di traffico.",
+      "source": "reg-art-161",
+      "ref": "art. 161 c. 4",
+      "quote": "Le lanterne semaforiche per i veicoli di trasporto pubblico vanno usate unicamente quando le lanterne veicolari normali o di corsia possono ingenerare confusione all'avanzamento delle varie correnti di traffico veicolare."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Al posto dei soliti colori questo semaforo ha delle barre bianche e un triangolo giallo su fondo nero. È il semaforo dei mezzi pubblici, cioè dei veicoli di linea che trasportano persone: autobus, filobus e tram. Vale solo per loro, tu con l'auto o la moto segui il semaforo normale."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/156.gif",
+      "name": "Semaforo per i mezzi pubblici (barra orizzontale in alto, triangolo giallo al centro, barra verticale in basso)",
+      "explanation": "Vale solo per i veicoli di trasporto pubblico: barra orizzontale = arresto, triangolo giallo = preavviso di arresto, barra verticale = via libera dritto."
+    },
+    {
+      "type": "heading",
+      "text": "Come si legge"
+    },
+    {
+      "type": "text",
+      "text": "Funziona come un semaforo normale, solo con simboli diversi. In alto c'è la barra bianca orizzontale: è il rosso, il mezzo pubblico si ferma. Al centro il triangolo giallo: è il giallo, preavviso di arresto. In basso la barra bianca verticale: è il verde, il mezzo prosegue dritto."
+    },
+    {
+      "type": "text",
+      "text": "La barra può essere anche inclinata a destra o a sinistra: via libera per svoltare da quella parte. In ogni momento è accesa una sola luce, quindi puoi vedere accesa la barra orizzontale oppure quella verticale."
+    },
+    {
+      "type": "heading",
+      "text": "Per chi vale"
+    },
+    {
+      "type": "text",
+      "text": "Si mette dove i mezzi pubblici hanno un percorso tutto loro e il semaforo normale creerebbe confusione. Non vale solo per i tram su rotaie, ma per tutti i mezzi di linea. Non vale per le moto, le auto private o i veicoli militari, e non regola i pedoni."
+    },
+    {
+      "type": "text",
+      "text": "Non è un segnale di pericolo: non annuncia lavori, scambi dei binari, passaggi a livello, stazioni o imbarchi dei traghetti. Neanche il triangolo giallo parla di lavori: dice solo che sta per arrivare l'arresto."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Barre bianche e triangolo giallo = semaforo dei mezzi pubblici di linea, non per gli altri veicoli.",
+        "Barra orizzontale in alto = stop; barra verticale in basso = via libera; triangolo = preavviso di arresto.",
+        "Non segnala lavori, binari, stazioni o traghetti."
+      ]
+    }
+  ]
+}

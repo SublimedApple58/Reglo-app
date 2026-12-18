@@ -1,0 +1,139 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "fischietto-documenti-e-agenti",
+  "checkedAt": "2026-12-18T21:45:11.273Z",
+  "blocksHash": "0da88516866306f4c8f42dc7154a8222710130840f4e4dfae3480f653c66e1ef",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 21,
+    "total": 21,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 11,
+    "total": 11,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-182",
+        "ref": "art. 182 c. 1",
+        "quote": "Quando sia necessario arrestare tutta la circolazione per consentire il passaggio di veicoli adibiti a servizi di polizia o antincendio e delle autoambulanze, nell'espletamento di servizi urgenti di istituto, l'agente preposto alla regolazione del traffico deve fare uso di un fischietto emettendo un suono prolungato.",
+        "textHash": "dff70feb092b083516c7b991598abf9ab02af23827bddc704f77cea80f014fd0",
+        "found": true,
+        "claim": "fd-fischio-lungo"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-182",
+        "ref": "art. 182 c. 1",
+        "quote": "A questo segnale i veicoli ed i pedoni in procinto di impegnare una intersezione devono immediatamente fermarsi fino al successivo segnale di via libera, dato con due suoni brevi di fischietto. Quelli che si trovano entro l'area di intersezione devono affrettarsi a sgomberarla.",
+        "textHash": "dff70feb092b083516c7b991598abf9ab02af23827bddc704f77cea80f014fd0",
+        "found": true,
+        "claim": "fd-fermarsi"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-182",
+        "ref": "art. 182 c. 2",
+        "quote": "Un suono prolungato di fischietto, in altre circostanze, può essere utilizzato per intimare l'alt al trasgressore di norme della circolazione.",
+        "textHash": "dff70feb092b083516c7b991598abf9ab02af23827bddc704f77cea80f014fd0",
+        "found": true,
+        "claim": "fd-alt"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-43",
+        "ref": "art. 43 c. 1",
+        "quote": "Gli utenti della strada sono tenuti ad ottemperare senza indugio alle segnalazioni degli agenti preposti alla regolazione del traffico.",
+        "textHash": "92924c2690198800fb3cfe3838325551daed98f868c3f6a8eaf9f8e8e69152af",
+        "found": true,
+        "claim": "fd-ubbidire"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-192",
+        "ref": "art. 192 c. 1",
+        "quote": "Coloro che circolano sulle strade sono tenuti a fermarsi all'invito dei funzionari, ufficiali ed agenti ai quali spetta l'espletamento dei servizi di polizia stradale, quando siano in uniforme o muniti dell'apposito segnale distintivo.",
+        "textHash": "2553bb5ea2d61a1b66bafd095177c3e49ae6498f54203eed58fb05347e23cadd",
+        "found": true,
+        "claim": "fd-uniforme"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-24",
+        "ref": "art. 24 c. 1",
+        "quote": "Il segnale distintivo, che i soggetti che espletano i servizi di polizia stradale usano quando non sono in uniforme … avente la parte centrale di colore rosso di 10 cm di diametro e la rimanente corona circolare di colore bianco … manico di metallo o di materiale sintetico di colore bianco",
+        "textHash": "e0b74ef2dba51794e550ba9cd4dce6d7a9bf6087853def0a9165168ac6cb63e6",
+        "found": true,
+        "claim": "fd-distintivo"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-192",
+        "ref": "art. 192 c. 2",
+        "quote": "I conducenti dei veicoli sono tenuti ad esibire, a richiesta dei funzionari, ufficiali e agenti indicati nel comma 1, il documento di circolazione e la patente di guida, se prescritti, e ogni altro documento che, ai sensi delle norme in materia di circolazione stradale, devono avere con sé.",
+        "textHash": "2553bb5ea2d61a1b66bafd095177c3e49ae6498f54203eed58fb05347e23cadd",
+        "found": true,
+        "claim": "fd-esibire"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-180",
+        "ref": "art. 180 c. 1",
+        "quote": "Per poter circolare con veicoli a motore il conducente deve avere con sé i seguenti documenti: a) la carta di circolazione … b) la patente di guida valida per la corrispondente categoria del veicolo … d) il certificato di assicurazione obbligatoria.",
+        "textHash": "341a89c354cbbe109f8953e5f6dc0a9f8d180fad068b0c6f9d396ef8b44925e3",
+        "found": true,
+        "claim": "fd-documenti"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-192",
+        "ref": "art. 192 c. 3",
+        "quote": "procedere ad ispezioni del veicolo al fine di verificare l'osservanza delle norme relative alle caratteristiche e all'equipaggiamento del veicolo medesimo",
+        "textHash": "2553bb5ea2d61a1b66bafd095177c3e49ae6498f54203eed58fb05347e23cadd",
+        "found": true,
+        "claim": "fd-ispezione"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-72",
+        "ref": "art. 72 c. 2",
+        "quote": "Gli autoveicoli devono altresì essere equipaggiati con: … b) segnale mobile di pericolo di cui all'art. 162;",
+        "textHash": "28c40f2fb6bd209792b205597ec77a9b8a5cd66a9da869475142e4132ee003eb",
+        "found": true,
+        "claim": "fd-triangolo"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 10,
+    "total": 10,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 15430,
+    "outputTokens": 2548,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0973
+  }
+}

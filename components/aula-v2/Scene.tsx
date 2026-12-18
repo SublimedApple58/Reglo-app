@@ -236,6 +236,30 @@ function SignGlyph({ icon }: { icon: RoadSign["icon"] }) {
       </g>
     );
   }
+  if (icon === "preavviso-t") {
+    // Preavviso di intersezione extraurbano (fondo blu): lo schema dell'incrocio a T con le due direzioni.
+    return (
+      <g>
+        <rect x={-54} y={-40} width={108} height={80} rx={6} className={a.sceneSignBlue} />
+        <rect x={-48} y={-34} width={96} height={68} rx={4} fill="none" stroke="#fff" strokeWidth={2.5} />
+        <path d="M-5 28 V-2 H-30 V-9 L-42 1 L-30 11 V4 H5 V28 Z" className={a.sceneSignWhite} />
+        <path d="M5 -2 H30 V-9 L42 1 L30 11 V4 H5 Z" className={a.sceneSignWhite} />
+      </g>
+    );
+  }
+  if (icon === "semaforo-rosso" || icon === "semaforo-giallo" || icon === "semaforo-verde") {
+    // Lanterna semaforica veicolare vista di fronte: rosso in alto, giallo, verde in basso; accesa solo la luce del passo.
+    const lit = icon === "semaforo-rosso" ? 0 : icon === "semaforo-giallo" ? 1 : 2;
+    const on = ["#e03a2c", "#f2b705", "#2fa65a"];
+    return (
+      <g>
+        <rect x={-17} y={-44} width={34} height={88} rx={9} fill="#2b2b2b" />
+        {[-26, 0, 26].map((cy, i) => (
+          <circle key={i} cy={cy} r={10} fill={i === lit ? on[i] : "#575757"} />
+        ))}
+      </g>
+    );
+  }
   if (icon === "sua-dare") {
     // Dare precedenza nel senso unico alternato (fig. II.41, quiz 045): corona rossa, freccia nera in giù a sinistra, rossa in su a destra.
     return (
@@ -394,21 +418,25 @@ const PLAN_TONE: Record<PlanShape["tone"], string> = {
   rails: a.sceneRail,
   stop: a.sceneStop,
 };
+const MARKING = new Set<PlanShape["tone"]>(["line", "dash", "zebra", "stop"]);
 function Plan({ board, shown }: { board: Extract<Board, { kind: "plan" }>; shown: number }) {
   const visible = (z: PlanZone) => shown >= z.step && (z.until === undefined || shown < z.until);
   return (
     <>
-      {board.shapes.map((sh, i) => (
-        <path
-          key={i}
-          d={sh.d}
-          className={PLAN_TONE[sh.tone]}
-          style={sh.w ? { strokeWidth: sh.w } : undefined}
-        />
-      ))}
+      {board.shapes.map((sh, i) =>
+        MARKING.has(sh.tone) ? null : (
+          <path key={i} d={sh.d} className={PLAN_TONE[sh.tone]} style={sh.w ? { strokeWidth: sh.w } : undefined} />
+        ),
+      )}
       {board.zones.map((z, i) => (
         <path key={`z${i}`} d={z.d} className={cx(a.scenePlanZone, visible(z) && a.scenePlanZoneOn, z.step === shown && a.scenePlanZoneNow)} />
       ))}
+      {/* La segnaletica a terra resta sopra la zona accesa: la striscia continua si vede anche sul lime. */}
+      {board.shapes.map((sh, i) =>
+        MARKING.has(sh.tone) ? (
+          <path key={`m${i}`} d={sh.d} className={PLAN_TONE[sh.tone]} style={sh.w ? { strokeWidth: sh.w } : undefined} />
+        ) : null,
+      )}
       {board.zones.map((z, i) => {
         const w = Math.max(120, z.label.length * 17 + 44);
         return (
@@ -424,7 +452,7 @@ function Plan({ board, shown }: { board: Extract<Board, { kind: "plan" }>; shown
       })}
       {(board.signs ?? []).map((sg, i) => (
         <g key={`s${i}`} transform={`translate(${sg.at[0]} ${sg.at[1]}) scale(1.5)`}>
-          <g className={cx(a.scenePlanSign, (sg.step === undefined || shown >= sg.step) && a.scenePlanSignOn)}>
+          <g className={cx(a.scenePlanSign, (sg.step === undefined || shown >= sg.step) && (sg.until === undefined || shown < sg.until) && a.scenePlanSignOn)}>
             <SignGlyph icon={sg.icon} />
           </g>
         </g>

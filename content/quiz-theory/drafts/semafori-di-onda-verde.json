@@ -1,0 +1,97 @@
+{
+  "topicSlug": "semafori-di-onda-verde",
+  "chapterNumber": 7,
+  "title": "Semafori di onda verde",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento art. 166; CdS art. 2 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali del codice 07018 con la sua figura. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sov-speciale",
+      "text": "Il semaforo di onda verde è una delle lanterne semaforiche speciali.",
+      "source": "reg-art-166",
+      "ref": "art. 166 c. 1",
+      "quote": "Le lanterne semaforiche speciali (fig. II.461) sono: … lanterna semaforica di \"onda verde\"."
+    },
+    {
+      "id": "sov-numeri",
+      "text": "Il semaforo di onda verde ha una o più luci rotonde con numeri bianchi su fondo nero, che indicano in km/h la velocità con cui sono coordinati i semafori di un percorso.",
+      "source": "reg-art-166",
+      "ref": "art. 166 c. 4",
+      "quote": "Le lanterne di cui al comma 1, lettera c), sono a una o più luci circolari, riportanti con numeri bianchi su fondo nero le indicazioni relative alla velocità, espressa in km/h, di coordinazione degli impianti semaforici di un itinerario."
+    },
+    {
+      "id": "sov-dove",
+      "text": "Il semaforo di onda verde si può mettere sui percorsi con più incroci regolati da semafori coordinati tra loro, all'uscita degli incroci.",
+      "source": "reg-art-166",
+      "ref": "art. 166 c. 5",
+      "quote": "Le lanterne di cui al comma 1, lettera c), possono essere adottate sugli itinerari comprendenti più intersezioni semaforizzate e coordinate tra loro e vanno installate sui rami di uscita dalle intersezioni."
+    },
+    {
+      "id": "sov-consiglio",
+      "text": "Il semaforo di onda verde consiglia ai conducenti la velocità da mantenere, rispettando tutte le altre norme, per trovare via libera al semaforo dell'incrocio successivo.",
+      "source": "reg-art-166",
+      "ref": "art. 166 c. 6",
+      "quote": "Le indicazioni fornite dalle luci di cui al comma 1, lettera c), consigliano ai conducenti dei veicoli, in uscita dal ramo dell'intersezione su cui è posta la lanterna, la velocità da mantenere nel rispetto di tutte le altre norme di comportamento, allo scopo di poter trovare la via libera alla successiva intersezione semaforizzata."
+    },
+    {
+      "id": "sov-autostrada",
+      "text": "L'autostrada è una strada senza incroci a raso.",
+      "source": "cds-art-2",
+      "ref": "art. 2 c. 3",
+      "quote": "A - AUTOSTRADA: strada extraurbana o urbana a carreggiate indipendenti o separate da spartitraffico invalicabile, … priva di intersezioni a raso e di accessi privati"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "In città, appena passato un incrocio con il semaforo, può comparire un semaforo con dei numeri bianchi su fondo nero: 50, 40, 30. È il semaforo di onda verde. I semafori di quella strada sono sincronizzati, cioè scattano uno dopo l'altro con un tempo preciso."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/161.gif",
+      "name": "Semafori di onda verde (luci con i numeri 50, 40, 30)",
+      "explanation": "Consiglia in km/h la velocità da tenere per trovare il verde al semaforo dell'incrocio successivo, rispettando tutte le altre norme."
+    },
+    {
+      "type": "heading",
+      "text": "Cosa ti dice"
+    },
+    {
+      "type": "text",
+      "text": "Delle tre luci se ne accende una sola, mentre le altre restano spente. Il numero acceso è la velocità consigliata in km/h: se la tieni, arrivi al prossimo semaforo quando è verde. È come cavalcare un'onda di verdi, senza frenare e ripartire a ogni incrocio."
+    },
+    {
+      "type": "text",
+      "text": "È un consiglio, non un obbligo. Non ti costringe a tenere quella velocità, non è un limite massimo e non vale solo per alcuni veicoli. Restano in vigore tutte le altre regole, limiti di velocità compresi. Se il semaforo è spento non ti dice niente."
+    },
+    {
+      "type": "heading",
+      "text": "Dove lo trovi"
+    },
+    {
+      "type": "text",
+      "text": "Lo trovi sulle strade con più incroci regolati da semafori coordinati tra loro, all'uscita di un incrocio. L'autostrada non ha incroci a raso, quindi lì non c'è. Non riguarda i lavori, la distanza dal veicolo davanti, i caselli o la prudenza: parla solo della velocità per l'onda verde."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Numeri bianchi su fondo nero = velocità consigliata per trovare il verde al prossimo semaforo.",
+        "Consiglia, non obbliga: non è un limite massimo né una velocità minima.",
+        "Si accende un numero alla volta e si trova sulle strade con semafori sincronizzati, non in autostrada."
+      ]
+    }
+  ]
+}

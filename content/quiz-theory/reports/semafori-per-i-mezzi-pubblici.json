@@ -1,0 +1,103 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "semafori-per-i-mezzi-pubblici",
+  "checkedAt": "2026-12-18T21:42:40.740Z",
+  "blocksHash": "31577cd93e641201e244e14a7279a2be4e3ada27a5723595964b2c44fe47791f",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 17,
+    "total": 17,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 7,
+    "total": 7,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-161",
+        "ref": "art. 161 c. 1",
+        "quote": "Le lanterne semaforiche per i veicoli di trasporto pubblico (figg. II.452 e II.453) sono destinate esclusivamente a tale tipo di veicoli",
+        "textHash": "ad291510b055ed9b154235c649e342947fcc1113f91a9e5d6031bfb68c640339",
+        "found": true,
+        "claim": "smp-solo"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-161",
+        "ref": "art. 161 c. 1",
+        "quote": "possono essere a tre o più luci con i seguenti simboli: … barra bianca orizzontale su fondo nero; … triangolo giallo, con la punta rivolta verso l'alto, su fondo nero; … barra bianca verticale su fondo nero; … barra bianca inclinata a destra su fondo nero; … barra bianca inclinata a sinistra su fondo nero.",
+        "textHash": "ad291510b055ed9b154235c649e342947fcc1113f91a9e5d6031bfb68c640339",
+        "found": true,
+        "claim": "smp-simboli"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-161",
+        "ref": "art. 161 c. 2",
+        "quote": "La disposizione delle luci è verticale: barra bianca orizzontale in alto, triangolo giallo al centro e barra bianca verticale in basso",
+        "textHash": "ad291510b055ed9b154235c649e342947fcc1113f91a9e5d6031bfb68c640339",
+        "found": true,
+        "claim": "smp-ordine"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 4",
+        "quote": "Le luci delle lanterne semaforiche per i veicoli di trasporto pubblico sono a forma di barra bianca su fondo nero, orizzontale con significato di arresto, verticale o inclinata a destra o sinistra con significato di via libera, rispettivamente diritto, a destra o sinistra, e di un triangolo giallo su fondo nero, con significato di preavviso di arresto.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "smp-significato"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 12",
+        "quote": "Le luci delle lanterne semaforiche veicolari di corsia o quelle per i veicoli di trasporto pubblico hanno lo stesso significato delle corrispondenti luci delle lanterne semaforiche normali, ma limitatamente ai soli veicoli che devono proseguire nella direzione indicata dalle frecce o dalle barre",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "smp-come-normale"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-161",
+        "ref": "art. 161 c. 4",
+        "quote": "Le lanterne semaforiche per i veicoli di trasporto pubblico vanno usate unicamente quando le lanterne veicolari normali o di corsia possono ingenerare confusione all'avanzamento delle varie correnti di traffico veicolare.",
+        "textHash": "ad291510b055ed9b154235c649e342947fcc1113f91a9e5d6031bfb68c640339",
+        "found": true,
+        "claim": "smp-quando"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 7,
+    "total": 7,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 14728,
+    "outputTokens": 1761,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0787
+  }
+}

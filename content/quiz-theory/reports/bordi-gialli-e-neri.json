@@ -1,0 +1,85 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "bordi-gialli-e-neri",
+  "checkedAt": "2026-12-18T21:25:34.492Z",
+  "blocksHash": "354b5b74c6a33182012a0b8632d12b41e79849a3edac7c0852062ce245647295",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 15,
+    "total": 15,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 5,
+    "total": 5,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-152",
+        "ref": "art. 152 c. 3",
+        "quote": "Tratti di strada lungo i quali la sosta è vietata possono essere indicati con segni orizzontali consistenti in segmenti alternati di colore giallo e nero tracciati sulla faccia verticale del ciglio del marciapiede o della parete che delimita la strada",
+        "textHash": "8cd44498d592187edd8cdeeefaac8497f4d0d4bc5b10d0be13089eb140497fd4",
+        "found": true,
+        "claim": "bg-divieto-sosta"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. b",
+        "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "bg-fermata"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. b",
+        "quote": "Durante la fermata, che non deve comunque arrecare intralcio alla circolazione, il conducente deve essere presente e pronto a riprendere la marcia",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "bg-presente"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. c",
+        "quote": "per sosta si intende la sospensione della marcia del veicolo protratta nel tempo, con possibilità di allontanamento da parte del conducente",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "bg-sosta"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 4,
+    "total": 4,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 12138,
+    "outputTokens": 1142,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0558
+  }
+}

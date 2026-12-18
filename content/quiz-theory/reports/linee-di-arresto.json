@@ -1,0 +1,103 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "linee-di-arresto",
+  "checkedAt": "2026-12-18T21:28:40.888Z",
+  "blocksHash": "dee7e5803a533711bba5258c1cdf094b676606bea1755c13768ece593d9379f5",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 16,
+    "total": 16,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 7,
+    "total": 7,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-144",
+        "ref": "art. 144 c. 1",
+        "quote": "Le strisce trasversali, o linee di arresto, sono continue o dis- continue e di colore bianco; quelle continue hanno larghezza minima di 50 cm e vanno usate in corrispondenza delle intersezioni semaforizzate, degli attraversamenti pedonali semaforizzati ed in presenza del segnale FERMARSI E DARE PRECEDENZA",
+        "textHash": "0ce1bd9dd9caf7466babcbb1780e8ea66b701012182632577738f913ab4fde89",
+        "found": true,
+        "claim": "la-continua-dove"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-144",
+        "ref": "art. 144 c. 1, 4",
+        "quote": "quelle discontinue vanno usate in presenza del segnale DARE PRECEDENZA … La linea di arresto, in presenza del segnale DARE PRECEDENZA, è costituita da una serie di triangoli bianchi",
+        "textHash": "0ce1bd9dd9caf7466babcbb1780e8ea66b701012182632577738f913ab4fde89",
+        "found": true,
+        "claim": "la-dare-precedenza"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 5",
+        "quote": "Una striscia trasversale continua indica il limite prima del quale il conducente ha l'obbligo di arrestare il veicolo per rispettare le prescrizioni semaforiche o il segnale di \"fermarsi e dare precedenza\"",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "la-obbligo"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 5",
+        "quote": "Una striscia trasversale continua indica il limite prima del quale il conducente ha l'obbligo di arrestare il veicolo … ovvero un segnale manuale del personale che espleta servizio di polizia stradale",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "la-vigile"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-148",
+        "ref": "art. 148 c. 8",
+        "quote": "In presenza del segnale verticale FERMARSI E DARE PRECEDENZA, la linea di arresto deve essere integrata con l'iscrizione STOP sulla pavimentazione",
+        "textHash": "f67c827c258495eae6029727a607608a6679108a4bd49885b199fbc461525d45",
+        "found": true,
+        "claim": "la-stop"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 5",
+        "quote": "I conducenti sono tenuti a fermarsi in corrispondenza della striscia di arresto, prima di immettersi nella intersezione, quando sia così stabilito dall'autorità competente ai sensi dell'art. 37 e la prescrizione sia resa nota con apposito segnale.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "la-quando"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 6,
+    "total": 6,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 14876,
+    "outputTokens": 1660,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.079
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:41:17.020Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 21756,
+    "outputTokens": 3855,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1503
+  },
+  "answers": [
+    {
+      "id": 93739,
+      "answer": "V",
+      "evidence": "Con il verde il pedone può attraversare la carreggiata"
+    },
+    {
+      "id": 93740,
+      "answer": "V",
+      "evidence": "Con il verde il pedone può attraversare la carreggiata"
+    },
+    {
+      "id": 93741,
+      "answer": "V",
+      "evidence": "Con il verde il pedone può attraversare la carreggiata"
+    },
+    {
+      "id": 93742,
+      "answer": "F",
+      "evidence": "Serve solo a far attraversare i pedoni"
+    },
+    {
+      "id": 93743,
+      "answer": "F",
+      "evidence": "Il verde dei pedoni non vale per i veicoli"
+    },
+    {
+      "id": 93744,
+      "answer": "F",
+      "evidence": "sei tu che dai la precedenza a loro, non il contrario"
+    },
+    {
+      "id": 93745,
+      "answer": "F",
+      "evidence": "non segnala una scuola, una metropolitana, un ascensore"
+    },
+    {
+      "id": 93746,
+      "answer": "F",
+      "evidence": "non segnala una scuola, una metropolitana, un ascensore"
+    },
+    {
+      "id": 93747,
+      "answer": "F",
+      "evidence": "Le luci si accendono a turno: verde, giallo, rosso. | non segnala una scuola"
+    },
+    {
+      "id": 93780,
+      "answer": "V",
+      "evidence": "Lo trovi sulle strisce pedonali regolate dal semaforo, anche agli incroci"
+    },
+    {
+      "id": 93781,
+      "answer": "V",
+      "evidence": "Quello con l'omino è il semaforo per i pedoni"
+    },
+    {
+      "id": 93782,
+      "answer": "V",
+      "evidence": "Con il giallo chi è già sulle strisce le libera il più in fretta possibile"
+    },
+    {
+      "id": 93783,
+      "answer": "V",
+      "evidence": "Con il rosso il pedone non attraversa"
+    },
+    {
+      "id": 93784,
+      "answer": "F",
+      "evidence": "non segnala una scuola, una metropolitana, un ascensore"
+    },
+    {
+      "id": 93785,
+      "answer": "F",
+      "evidence": "uno stadio o una gara di corsa"
+    },
+    {
+      "id": 93786,
+      "answer": "F",
+      "evidence": "Serve solo a far attraversare i pedoni"
+    },
+    {
+      "id": 93787,
+      "answer": "F",
+      "evidence": "non segnala una scuola, una metropolitana"
+    },
+    {
+      "id": 93788,
+      "answer": "F",
+      "evidence": "Serve solo a far attraversare i pedoni"
+    },
+    {
+      "id": 93789,
+      "answer": "F",
+      "evidence": "un ascensore, uno stadio o una gara di corsa"
+    },
+    {
+      "id": 93790,
+      "answer": "V",
+      "evidence": "Lo trovi solo dove finisce una pista ciclabile, per regolare l'attraversamento della strada"
+    },
+    {
+      "id": 93791,
+      "answer": "V",
+      "evidence": "quello con la bicicletta è per i ciclisti"
+    },
+    {
+      "id": 93792,
+      "answer": "V",
+      "evidence": "Con la bici rossa il ciclista si ferma"
+    },
+    {
+      "id": 93793,
+      "answer": "V",
+      "evidence": "se è già sull'incrocio o troppo vicino per fermarsi bene lo libera in fretta"
+    },
+    {
+      "id": 93794,
+      "answer": "V",
+      "evidence": "Vale soltanto per le biciclette che arrivano dalla pista | Con la verde i ciclisti della pista attraversano"
+    },
+    {
+      "id": 93795,
+      "answer": "F",
+      "evidence": "Non indica una corsia riservata, un divieto per le bici, una gara o dei lavori"
+    },
+    {
+      "id": 93796,
+      "answer": "F",
+      "evidence": "Non indica una corsia riservata, un divieto per le bici, una gara o dei lavori"
+    },
+    {
+      "id": 93797,
+      "answer": "F",
+      "evidence": "Non indica una corsia riservata, un divieto per le bici, una gara o dei lavori"
+    },
+    {
+      "id": 93798,
+      "answer": "F",
+      "evidence": "non per i ciclomotori né per le moto | Non indica una corsia riservata"
+    },
+    {
+      "id": 93799,
+      "answer": "F",
+      "evidence": "Non indica una corsia riservata, un divieto per le bici"
+    },
+    {
+      "id": 93800,
+      "answer": "F",
+      "evidence": "quindi non per tutti i veicoli a due ruote"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "topicSlug": "luce-gialla-e-semaforo-spento",
+  "chapterNumber": 7,
+  "title": "Luce gialla e semaforo spento",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 159, 169; CdS artt. 41, 146 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 07004, 07008 con la loro figura. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "lg-colori",
+      "text": "Nel semaforo veicolare il rosso significa arresto, il giallo preavviso di arresto, il verde via libera.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 2",
+      "quote": "rosso, con significato di arresto; - giallo, con significato di preavviso di arresto; - verde, con significato di via libera."
+    },
+    {
+      "id": "lg-sequenza",
+      "text": "Le luci si accendono in quest'ordine: verde, gialla, rossa.",
+      "source": "reg-art-159",
+      "ref": "art. 159 c. 3",
+      "quote": "La sequenza di accensione delle luci è la seguente: a) luce verde, b) luce gialla, c) luce rossa."
+    },
+    {
+      "id": "lg-contrasto",
+      "text": "L'impianto semaforico deve avere dispositivi che non permettono di accendere insieme segnali in contrasto tra loro.",
+      "source": "reg-art-169",
+      "ref": "art. 169 c. 4",
+      "quote": "L'impianto semaforico deve essere dotato di dispositivi che non consentano la contemporaneità di segnali in contrasto fra loro"
+    },
+    {
+      "id": "lg-giallo",
+      "text": "Con la luce gialla non si superano i punti di arresto, a meno di esserci così vicini da non potersi più fermare in sufficiente sicurezza; in quel caso si libera l'incrocio sollecitamente e con prudenza.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 10",
+      "quote": "Durante il periodo di accensione della luce gialla, i veicoli non possono oltrepassare gli stessi punti stabiliti per l'arresto, di cui al comma 11, a meno che vi si trovino così prossimi, al momento dell'accensione della luce gialla, che non possano più arrestarsi in condizioni di sufficiente sicurezza; in tal caso essi devono sgombrare sollecitamente l'area di intersezione con opportuna prudenza."
+    },
+    {
+      "id": "lg-rosso",
+      "text": "Con la luce rossa i veicoli non devono superare la striscia di arresto; se la striscia manca, non devono entrare nell'incrocio.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 11",
+      "quote": "Durante il periodo di accensione della luce rossa, i veicoli non devono superare la striscia di arresto; in mancanza di tale striscia i veicoli non devono impegnare l'area di intersezione"
+    },
+    {
+      "id": "lg-verde",
+      "text": "Con la luce verde i veicoli possono andare in tutte le direzioni consentite dalla segnaletica.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 9",
+      "quote": "Durante il periodo di accensione della luce verde, i veicoli possono procedere verso tutte le direzioni consentite dalla segnaletica verticale ed orizzontale"
+    },
+    {
+      "id": "lg-spegnimento",
+      "text": "Nei periodi di spegnimento, di giorno o di notte, l'impianto semaforico va messo a luci gialle lampeggianti.",
+      "source": "reg-art-169",
+      "ref": "art. 169 c. 3",
+      "quote": "Durante i periodi di spegnimento, diurni o notturni, l'impianto semaforico deve essere posto a luci gialle lampeggianti."
+    },
+    {
+      "id": "lg-guasto-auto",
+      "text": "In caso di blocco o di guasto l'impianto deve passare da solo alle luci gialle lampeggianti.",
+      "source": "reg-art-169",
+      "ref": "art. 169 c. 4",
+      "quote": "in caso di blocco o di guasti, rendano automatico il passaggio dell'impianto a luci gialle lampeggianti."
+    },
+    {
+      "id": "lg-lampeggiante",
+      "text": "Con la luce gialla lampeggiante i veicoli possono procedere a velocità moderata e con particolare prudenza, rispettando le norme di precedenza.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 17",
+      "quote": "In presenza di una luce gialla lampeggiante, di cui al comma 1, lettera i), i veicoli possono procedere purché a moderata velocità e con particolare prudenza, rispettando le norme di precedenza."
+    },
+    {
+      "id": "lg-spento",
+      "text": "Se per un guasto o altro il semaforo è spento o dà indicazioni anomale, si procede a minima velocità e con particolare prudenza, anche perché in altre direzioni possono essere accese luci che danno via libera.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 18",
+      "quote": "Qualora per avaria o per altre cause una lanterna semaforica veicolare di qualsiasi tipo sia spenta o presenti indicazioni anomale, il conducente ha l'obbligo di procedere a minima velocità e di usare particolare prudenza anche in relazione alla possibilità che verso altre direzioni siano accese luci che consentono il passaggio."
+    },
+    {
+      "id": "lg-ripetute",
+      "text": "Se le indicazioni sono ripetute da un altro semaforo che funziona, bisogna tenerne conto.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 18",
+      "quote": "Se, peraltro, le indicazioni a lui dirette sono ripetute da altre lanterne semaforiche efficienti egli deve tener conto di esse."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Nel semaforo le luci si accendono una alla volta, sempre in quest'ordine: verde, giallo, rosso. Il giallo fisso arriva appena si spegne il verde e si spegne prima che si accenda il rosso. Mentre è acceso il giallo, verde e rosso sono spenti: non lo vedi mai insieme al rosso."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/154.gif",
+      "name": "Semaforo veicolare normale (luce rossa in alto, gialla al centro, verde in basso)",
+      "explanation": "Il giallo fisso è il preavviso di arresto: viene dopo il verde e prima del rosso. Se lampeggia, si passa con prudenza."
+    },
+    {
+      "type": "heading",
+      "text": "Il giallo fisso"
+    },
+    {
+      "type": "text",
+      "text": "Il giallo fisso vuol dire: sta per arrivare il rosso, fermati. Ti fermi prima della linea di arresto, se puoi farlo senza pericolo. Non è un via libera: non ti permette di entrare comunque nell'incrocio."
+    },
+    {
+      "type": "text",
+      "text": "Ci sono due eccezioni. Se il giallo si accende quando sei così vicino che una frenata sarebbe pericolosa, passi. Se sei già dentro l'incrocio, lo liberi in fretta, con prudenza. Non devi tornare indietro, anche se hai già superato la linea: inchiodare o fare retromarcia sarebbe peggio."
+    },
+    {
+      "type": "heading",
+      "text": "Spento o lampeggiante"
+    },
+    {
+      "type": "text",
+      "text": "Quando il semaforo viene spento, per esempio di notte, oppure si guasta, passa da solo al giallo lampeggiante. Con il giallo lampeggiante puoi passare: vai piano, con la massima prudenza, e rispetti le normali regole di precedenza."
+    },
+    {
+      "type": "text",
+      "text": "Se il semaforo è proprio spento o fa cose strane, passi lo stesso, ma a velocità minima e con grande prudenza: verso altre strade potrebbe esserci una luce verde accesa. Se un altro semaforo ripete le stesse indicazioni e funziona, segui quello."
+    },
+    {
+      "type": "heading",
+      "text": "Quando passi"
+    },
+    {
+      "type": "text",
+      "text": "Passi col verde, col giallo fisso solo se non puoi più fermarti in sicurezza, col giallo lampeggiante o col semaforo spento, sempre con prudenza. Col rosso no: non passi anche se non arriva nessuno, anche se usi la massima prudenza, e non parti in anticipo perché agli altri è scattato il rosso."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Ordine: verde, giallo, rosso. Il giallo si accende quando il verde si spegne e si spegne prima del rosso.",
+        "Giallo fisso: ti fermi se puoi farlo in sicurezza; se sei già nell'incrocio lo liberi, non torni indietro.",
+        "Giallo lampeggiante o semaforo spento: passi piano e con prudenza.",
+        "Col rosso non passi, neanche con l'incrocio libero."
+      ]
+    }
+  ]
+}

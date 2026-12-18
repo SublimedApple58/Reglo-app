@@ -1,0 +1,172 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:42:35.181Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 16810,
+    "outputTokens": 2253,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0971
+  },
+  "answers": [
+    {
+      "id": 93672,
+      "answer": "V",
+      "evidence": "Il giallo fisso arriva appena si spegne il verde"
+    },
+    {
+      "id": 93673,
+      "answer": "V",
+      "evidence": "si spegne prima che si accenda il rosso"
+    },
+    {
+      "id": 93674,
+      "answer": "V",
+      "evidence": "Se sei già dentro l'incrocio, lo liberi in fretta, con prudenza."
+    },
+    {
+      "id": 93675,
+      "answer": "V",
+      "evidence": "Ti fermi prima della linea di arresto, se puoi farlo senza pericolo."
+    },
+    {
+      "id": 93676,
+      "answer": "V",
+      "evidence": "Mentre è acceso il giallo, verde e rosso sono spenti"
+    },
+    {
+      "id": 93677,
+      "answer": "F",
+      "evidence": "Non è un via libera: non ti permette di entrare comunque nell'incrocio."
+    },
+    {
+      "id": 93678,
+      "answer": "F",
+      "evidence": "Non devi tornare indietro, anche se hai già superato la linea"
+    },
+    {
+      "id": 93679,
+      "answer": "F",
+      "evidence": "Se il giallo si accende quando sei così vicino che una frenata sarebbe pericolosa, passi."
+    },
+    {
+      "id": 93680,
+      "answer": "F",
+      "evidence": "Mentre è acceso il giallo, verde e rosso sono spenti: non lo vedi mai insieme al rosso."
+    },
+    {
+      "id": 93681,
+      "answer": "F",
+      "evidence": "Il giallo fisso arriva appena si spegne il verde e si spegne prima che si accenda il rosso."
+    },
+    {
+      "id": 93682,
+      "answer": "F",
+      "evidence": "non lo vedi mai insieme al rosso"
+    },
+    {
+      "id": 93709,
+      "answer": "V",
+      "evidence": "Passi col verde"
+    },
+    {
+      "id": 93710,
+      "answer": "V",
+      "evidence": "col giallo fisso solo se non puoi più fermarti in sicurezza"
+    },
+    {
+      "id": 93711,
+      "answer": "V",
+      "evidence": "Con il giallo lampeggiante puoi passare: vai piano, con la massima prudenza"
+    },
+    {
+      "id": 93712,
+      "answer": "V",
+      "evidence": "Se il semaforo è proprio spento o fa cose strane, passi lo stesso, ma a velocità minima e con grande prudenza"
+    },
+    {
+      "id": 93713,
+      "answer": "V",
+      "evidence": "oppure si guasta, passa da solo al giallo lampeggiante. Con il giallo lampeggiante puoi passare: vai piano, con la massima prudenza"
+    },
+    {
+      "id": 93714,
+      "answer": "F",
+      "evidence": "non parti in anticipo perché agli altri è scattato il rosso"
+    },
+    {
+      "id": 93715,
+      "answer": "F",
+      "evidence": "Col rosso no: non passi anche se non arriva nessuno, anche se usi la massima prudenza"
+    },
+    {
+      "id": 93716,
+      "answer": "F",
+      "evidence": "Col rosso non passi, neanche con l'incrocio libero."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

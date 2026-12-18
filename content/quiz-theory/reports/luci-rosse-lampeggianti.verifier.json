@@ -1,0 +1,232 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:40:51.534Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 20134,
+    "outputTokens": 3235,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1304
+  },
+  "answers": [
+    {
+      "id": 93691,
+      "answer": "V",
+      "evidence": "ai passaggi a livello senza barriere | finché sono accese non superi la striscia di arresto"
+    },
+    {
+      "id": 93692,
+      "answer": "V",
+      "evidence": "ai passaggi a livello con semibarriere | finché sono accese non superi la striscia di arresto"
+    },
+    {
+      "id": 93693,
+      "answer": "V",
+      "evidence": "all'ingresso dei ponti mobili e dei pontili d'imbarco dei traghetti"
+    },
+    {
+      "id": 93694,
+      "answer": "V",
+      "evidence": "all'ingresso dei ponti mobili e dei pontili d'imbarco dei traghetti"
+    },
+    {
+      "id": 93695,
+      "answer": "V",
+      "evidence": "finché sono accese non superi la striscia di arresto"
+    },
+    {
+      "id": 93696,
+      "answer": "F",
+      "evidence": "Non le trovi davanti a un ponte stretto, a un posto di blocco della polizia"
+    },
+    {
+      "id": 93697,
+      "answer": "F",
+      "evidence": "Non le trovi davanti a un ponte stretto"
+    },
+    {
+      "id": 93698,
+      "answer": "F",
+      "evidence": "a un confine di Stato o all'uscita dell'autostrada"
+    },
+    {
+      "id": 93699,
+      "answer": "F",
+      "evidence": "a un confine di Stato o all'uscita dell'autostrada"
+    },
+    {
+      "id": 93700,
+      "answer": "F",
+      "evidence": "non diventano mai gialle o verdi | poi si spengono e non annunciano nessun verde"
+    },
+    {
+      "id": 93717,
+      "answer": "V",
+      "evidence": "ai passaggi a livello con semibarriere"
+    },
+    {
+      "id": 93718,
+      "answer": "V",
+      "evidence": "senza barriere si accendono poco prima che arrivi il treno"
+    },
+    {
+      "id": 93719,
+      "answer": "V",
+      "evidence": "Mentre lampeggiano nessuno attraversa, né in auto né a piedi"
+    },
+    {
+      "id": 93720,
+      "answer": "V",
+      "evidence": "Al passaggio a livello stanno sulla destra della strada"
+    },
+    {
+      "id": 93721,
+      "answer": "V",
+      "evidence": "senza barriere si accendono poco prima che arrivi il treno. Restano accese finché il treno non è passato"
+    },
+    {
+      "id": 93722,
+      "answer": "V",
+      "evidence": "Con le semibarriere si accendono subito prima che comincino ad abbassarsi"
+    },
+    {
+      "id": 93723,
+      "answer": "V",
+      "evidence": "Insieme alle luci suona un avvisatore acustico"
+    },
+    {
+      "id": 93724,
+      "answer": "V",
+      "evidence": "Ti fermi prima della linea di arresto continua, anche se la semibarriera è ancora alzata"
+    },
+    {
+      "id": 93725,
+      "answer": "F",
+      "evidence": "non passi veloce perché il treno non si vede o non si sente fischiare"
+    },
+    {
+      "id": 93726,
+      "answer": "F",
+      "evidence": "E non sono un semaforo per chi guida il treno"
+    },
+    {
+      "id": 93727,
+      "answer": "F",
+      "evidence": "Mentre lampeggiano nessuno attraversa, né in auto né a piedi"
+    },
+    {
+      "id": 93728,
+      "answer": "F",
+      "evidence": "Non le trovi 150 metri prima | Con le barriere intere, invece, la luce è una sola ed è fissa"
+    },
+    {
+      "id": 93729,
+      "answer": "F",
+      "evidence": "non sono sui pannelli con le barre rosse"
+    },
+    {
+      "id": 93730,
+      "answer": "F",
+      "evidence": "Si accendono prima che le semibarriere scendano, non quando si rialzano"
+    },
+    {
+      "id": 93876,
+      "answer": "V",
+      "evidence": "Luci rosse alternate accese: ti fermi alla linea di arresto, anche con la semibarriera alzata"
+    },
+    {
+      "id": 93877,
+      "answer": "V",
+      "evidence": "Non acceleri per passare prima che scenda la semibarriera"
+    },
+    {
+      "id": 93878,
+      "answer": "F",
+      "evidence": "non passi veloce perché il treno non si vede"
+    },
+    {
+      "id": 93879,
+      "answer": "F",
+      "evidence": "Non acceleri per passare prima che scenda la semibarriera"
+    },
+    {
+      "id": 93880,
+      "answer": "F",
+      "evidence": "con le luci accese ti fermi alla linea, non al terzo pannello"
+    },
+    {
+      "id": 93881,
+      "answer": "F",
+      "evidence": "Non contano il binario unico"
+    },
+    {
+      "id": 93882,
+      "answer": "F",
+      "evidence": "non passi veloce perché il treno non si vede o non si sente fischiare"
+    },
+    {
+      "id": 93883,
+      "answer": "F",
+      "evidence": "né il fatto che non ci sono altre auto in coda"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

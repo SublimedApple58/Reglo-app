@@ -1,0 +1,182 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:28:17.086Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 16039,
+    "outputTokens": 2364,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0979
+  },
+  "answers": [
+    {
+      "id": 93410,
+      "answer": "V",
+      "evidence": "strisce bianche curve e tratteggiate: sono le strisce di guida"
+    },
+    {
+      "id": 93411,
+      "answer": "V",
+      "evidence": "passi a sinistra del centro dell'incrocio, che ti resta a destra"
+    },
+    {
+      "id": 93412,
+      "answer": "V",
+      "evidence": "Quando svolti a sinistra segui la curva tenendo la striscia alla tua sinistra"
+    },
+    {
+      "id": 93413,
+      "answer": "V",
+      "evidence": "così giri al punto giusto e non entri contromano nella strada di sinistra"
+    },
+    {
+      "id": 93414,
+      "answer": "F",
+      "evidence": "Per svoltare a destra non ti servono: stai vicino al margine destro."
+    },
+    {
+      "id": 93415,
+      "answer": "F",
+      "evidence": "Sono tratteggiate, quindi chi va diritto ci passa sopra senza problemi."
+    },
+    {
+      "id": 93416,
+      "answer": "F",
+      "evidence": "Non chiudono nessuna zona e non delimitano un'isola di traffico."
+    },
+    {
+      "id": 93430,
+      "answer": "V",
+      "evidence": "È un pezzo di strada tolto al traffico: non ci passi sopra e non ti ci fermi"
+    },
+    {
+      "id": 93431,
+      "answer": "V",
+      "evidence": "Isola di traffico: strisce bianche oblique."
+    },
+    {
+      "id": 93432,
+      "answer": "V",
+      "evidence": "Lì non si circola e non si sosta."
+    },
+    {
+      "id": 93433,
+      "answer": "F",
+      "evidence": "Non esistono isole a strisce azzurre."
+    },
+    {
+      "id": 93434,
+      "answer": "F",
+      "evidence": "Lì non si circola e non si sosta."
+    },
+    {
+      "id": 93435,
+      "answer": "F",
+      "evidence": "non ci passi sopra e non ti ci fermi, nemmeno per pochi minuti"
+    },
+    {
+      "id": 93473,
+      "answer": "V",
+      "evidence": "C deve svoltare a destra"
+    },
+    {
+      "id": 93474,
+      "answer": "V",
+      "evidence": "B deve svoltare a destra"
+    },
+    {
+      "id": 93475,
+      "answer": "V",
+      "evidence": "A deve andare diritto"
+    },
+    {
+      "id": 93476,
+      "answer": "F",
+      "evidence": "C deve svoltare a destra"
+    },
+    {
+      "id": 93477,
+      "answer": "F",
+      "evidence": "Nessuno può girare a sinistra, nemmeno dando la precedenza."
+    },
+    {
+      "id": 93478,
+      "answer": "F",
+      "evidence": "Nessuno può girare a sinistra, nemmeno dando la precedenza."
+    },
+    {
+      "id": 93479,
+      "answer": "V",
+      "evidence": "C può andare diritto o svoltare"
+    },
+    {
+      "id": 93480,
+      "answer": "V",
+      "evidence": "B può svoltare a sinistra, ma deve dare la precedenza ad A"
+    },
+    {
+      "id": 93481,
+      "answer": "V",
+      "evidence": "A può andare in qualsiasi direzione"
+    },
+    {
+      "id": 93482,
+      "answer": "F",
+      "evidence": "Nessuno è obbligato a girare a destra."
+    },
+    {
+      "id": 93483,
+      "answer": "F",
+      "evidence": "Nessuno è obbligato a girare a destra."
+    },
+    {
+      "id": 93484,
+      "answer": "F",
+      "evidence": "A può andare in qualsiasi direzione"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "topicSlug": "strisce-di-mezzo-e-sorpasso",
+  "chapterNumber": 6,
+  "title": "Strisce di mezzo e sorpasso",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 40, 143, 148, 154; Regolamento artt. 139, 154 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 06002, 06022, 06021, 06018 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sm-bianche",
+      "text": "I sensi di marcia si separano con una o due strisce longitudinali affiancate di colore bianco.",
+      "source": "reg-art-139",
+      "ref": "art. 139 c. 1",
+      "quote": "La separazione dei sensi di marcia si realizza mediante una o due strisce longitudinali affiancate di colore bianco e di uguale larghezza"
+    },
+    {
+      "id": "sm-continue-discontinue",
+      "text": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate se si rispettano tutte le altre norme di circolazione.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione."
+    },
+    {
+      "id": "sm-doppia",
+      "text": "Due strisce continue affiancate separano i sensi di marcia nelle strade a carreggiata unica con due o più corsie per senso di marcia.",
+      "source": "reg-art-139",
+      "ref": "art. 139 c. 6 lett. a",
+      "quote": "Due strisce affiancate continue devono essere tracciate per separare i sensi di marcia nei seguenti casi: a) nelle strade a carreggiata unica a due o più corsie per senso di marcia"
+    },
+    {
+      "id": "sm-cavallo",
+      "text": "È vietato circolare sopra le strisce longitudinali, salvo che per il cambio di corsia.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 10 lett. b",
+      "quote": "È vietata: a) la sosta sulle carreggiate … b) la circolazione sopra le strisce longitudinali, salvo che per il cambio di corsia"
+    },
+    {
+      "id": "sm-chiodi",
+      "text": "Le serie di chiodi a larga testa o di inserti possono essere usate con significato di striscia continua; tra due elementi non ci devono essere più di 100 cm.",
+      "source": "reg-art-154",
+      "ref": "art. 154 c. 2, 3",
+      "quote": "Le serie di chiodi a larga testa o di inserti possono essere realizzate con qualunque materiale … Possono essere impiegate, con significato di striscia continua … La distanza tra i bordi di due elementi successivi dei suddetti dispositivi non deve essere superiore a 100 cm."
+    },
+    {
+      "id": "sm-prima-di-sorpassare",
+      "text": "Prima di sorpassare bisogna accertarsi che la visibilità consenta la manovra senza pericolo o intralcio e che la strada sia libera per uno spazio sufficiente, tenendo conto anche di chi sopraggiunge dalla direzione contraria.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: a) che la visibilità sia tale da consentire la manovra e che la stessa possa compiersi senza costituire pericolo o intralcio … d) che la strada sia libera per uno spazio tale da consentire la completa esecuzione del sorpasso, tenuto anche conto della differenza tra la propria velocità e quella dell'utente da sorpassare, nonché della presenza di utenti che sopraggiungono dalla direzione contraria"
+    },
+    {
+      "id": "sm-curve",
+      "text": "Il sorpasso in prossimità o in corrispondenza di curve e dossi è vietato; è consentito solo se la strada è a due carreggiate separate, a senso unico o con almeno due corsie nello stesso senso, e c'è l'apposita segnaletica orizzontale.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 10",
+      "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale."
+    },
+    {
+      "id": "sm-corsia-sinistra",
+      "text": "Salvo diversa segnalazione, con due o più corsie per senso di marcia si percorre la corsia più libera a destra; quelle di sinistra sono riservate al sorpasso.",
+      "source": "cds-art-143",
+      "ref": "art. 143 c. 5",
+      "quote": "Salvo diversa segnalazione, quando una carreggiata è a due o più corsie per senso di marcia, si deve percorrere la corsia più libera a destra; la corsia o le corsie di sinistra sono riservate al sorpasso."
+    },
+    {
+      "id": "sm-svolta-sinistra",
+      "text": "Per voltare a sinistra ci si accosta il più possibile all'asse della carreggiata; sulla carreggiata a senso unico ci si tiene il più possibile sul margine sinistro.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. b",
+      "quote": "per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata … ovvero quando si trovino su una carreggiata a senso unico di circolazione, tenersi il più possibile sul margine sinistro della carreggiata"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "La striscia di mezzo è bianca, mai azzurra, e corre lungo il centro della carreggiata. Può essere tratteggiata, continua o doppia continua. La regola è una sola: la tratteggiata si può superare, la continua no. In ogni caso non ci viaggi sopra a cavallo: la attraversi solo per cambiare corsia."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/502.gif",
+      "caption": "Striscia bianca discontinua di mezzo: una linea tratteggiata al centro della carreggiata."
+    },
+    {
+      "type": "heading",
+      "text": "Tratteggiata, doppio senso"
+    },
+    {
+      "type": "text",
+      "text": "Su una strada a doppio senso la tratteggiata divide le due corsie, una per senso, in un'unica carreggiata. Per sorpassare puoi superarla, ma solo se vedi bene e la strada è libera per tutto il sorpasso, anche da chi arriva di fronte. In curva non sorpassi, né in città né fuori."
+    },
+    {
+      "type": "text",
+      "text": "Per svoltare a sinistra ti sposti verso il centro della carreggiata. Se fai inversione, occupi per forza l'altra corsia. La corsia di sinistra è di chi viene di fronte: non è un posto per la sosta d'emergenza."
+    },
+    {
+      "type": "heading",
+      "text": "Tratteggiata, senso unico"
+    },
+    {
+      "type": "text",
+      "text": "Sulla strada a senso unico la stessa striscia divide due corsie che vanno nello stesso verso. Di norma stai a destra: la corsia di sinistra serve per sorpassare. Qui puoi sorpassare superando la striscia anche in curva o vicino a un dosso, perché nessuno ti viene incontro. Per svoltare a sinistra ti porti a sinistra, non resti a destra."
+    },
+    {
+      "type": "text",
+      "text": "Non puoi fare inversione, finiresti contromano, e non vuol dire che puoi sempre viaggiare per file parallele."
+    },
+    {
+      "type": "heading",
+      "text": "Continua e doppia continua"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/509.gif",
+      "caption": "Doppia striscia continua di mezzo: due linee piene affiancate al centro della carreggiata."
+    },
+    {
+      "type": "text",
+      "text": "La continua, singola o doppia, divide i sensi di marcia e non si supera, nemmeno con le sole ruote di sinistra. Non vieta il sorpasso in ogni caso: puoi sorpassare restando nella tua corsia senza toccarla, se niente altro lo vieta. I chiodi sulla strada valgono come striscia continua, non come tratteggiata."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Tratteggiata: si supera. Continua o doppia continua: no, ma puoi sorpassare senza toccarla.",
+        "Doppio senso: in curva niente sorpasso. Senso unico: si può, perché nessuno viene di fronte.",
+        "Svolta a sinistra: verso il centro sul doppio senso, verso sinistra sul senso unico.",
+        "Una carreggiata con la striscia in mezzo resta una sola carreggiata, divisa in corsie."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:27:21.855Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 18310,
+    "outputTokens": 2691,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1145
+  },
+  "answers": [
+    {
+      "id": 93462,
+      "answer": "V",
+      "evidence": "È lo spazio dove si fermano i mezzi pubblici di linea: autobus, filobus, anche quelli lunghi snodati."
+    },
+    {
+      "id": 93463,
+      "answer": "V",
+      "evidence": "È lo spazio dove si fermano i mezzi pubblici di linea: autobus, filobus, anche quelli lunghi snodati."
+    },
+    {
+      "id": 93464,
+      "answer": "V",
+      "evidence": "Il zig zag all'inizio e alla fine serve al bus per accostarsi al marciapiede e poi rientrare nel traffico."
+    },
+    {
+      "id": 93465,
+      "answer": "V",
+      "evidence": "In tutta la zona, zig zag compreso, la sosta è vietata a qualsiasi ora. La fermata breve invece è consentita"
+    },
+    {
+      "id": 93466,
+      "answer": "V",
+      "evidence": "autobus, filobus, anche quelli lunghi snodati"
+    },
+    {
+      "id": 93467,
+      "answer": "F",
+      "evidence": "Non è uno spazio per i taxi"
+    },
+    {
+      "id": 93468,
+      "answer": "F",
+      "evidence": "La linea è tratteggiata, quindi auto e camion possono anche passarci sopra."
+    },
+    {
+      "id": 93469,
+      "answer": "F",
+      "evidence": "Il divieto di sosta non comincia 20 metri prima."
+    },
+    {
+      "id": 93470,
+      "answer": "F",
+      "evidence": "La linea è tratteggiata, quindi auto e camion possono anche passarci sopra."
+    },
+    {
+      "id": 93471,
+      "answer": "F",
+      "evidence": "È tutta gialla, mai bianca"
+    },
+    {
+      "id": 93472,
+      "answer": "F",
+      "evidence": "la sosta è vietata a qualsiasi ora"
+    },
+    {
+      "id": 93595,
+      "answer": "V",
+      "evidence": "Un numero dipinto in bianco sulla corsia, come 50, indica la velocità consigliata in quel tratto."
+    },
+    {
+      "id": 93596,
+      "answer": "V",
+      "evidence": "Un rilievo con zebrature gialle e nere nel senso di marcia è un dosso artificiale"
+    },
+    {
+      "id": 93597,
+      "answer": "V",
+      "evidence": "è un dosso artificiale, cioè un rallentatore di velocità"
+    },
+    {
+      "id": 93598,
+      "answer": "V",
+      "evidence": "è un dosso artificiale, cioè un rallentatore di velocità"
+    },
+    {
+      "id": 93599,
+      "answer": "V",
+      "evidence": "Lo stallo giallo con il simbolo è riservato ai veicoli delle persone invalide"
+    },
+    {
+      "id": 93600,
+      "answer": "V",
+      "evidence": "va lasciata libera, perché serve ad aprire lo sportello e a entrare e uscire dal veicolo"
+    },
+    {
+      "id": 93601,
+      "answer": "F",
+      "evidence": "Non parla di peso: non vieta il passaggio ai veicoli oltre 50 quintali."
+    },
+    {
+      "id": 93603,
+      "answer": "F",
+      "evidence": "Non segna un attraversamento pedonale né ciclabile."
+    },
+    {
+      "id": 93604,
+      "answer": "F",
+      "evidence": "Non segna un attraversamento pedonale né ciclabile."
+    },
+    {
+      "id": 93605,
+      "answer": "F",
+      "evidence": "riservato ai veicoli delle persone invalide, non ai taxi né al carico e scarico merci"
+    },
+    {
+      "id": 93606,
+      "answer": "F",
+      "evidence": "riservato ai veicoli delle persone invalide, non ai taxi né al carico e scarico merci"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,818 @@
+{
+  "chapterNumber": 6,
+  "title": "Segnaletica orizzontale",
+  "generatedBy": "pipeline:claude-opus-5-5/aula-v1",
+  "slides": [
+    {
+      "id": "copertina",
+      "kind": "cover",
+      "title": "Segnaletica orizzontale",
+      "text": "Strisce, frecce e scritte tracciate sulla strada.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/501.gif",
+          "name": "Striscia continua"
+        },
+        {
+          "r2Key": "quiz/images/502.gif",
+          "name": "Striscia discontinua"
+        },
+        {
+          "r2Key": "quiz/images/547.gif",
+          "name": "Frecce nelle corsie"
+        },
+        {
+          "r2Key": "quiz/images/517.gif",
+          "name": "Strisce pedonali"
+        }
+      ]
+    },
+    {
+      "id": "strisce-lungo-la-strada",
+      "kind": "concept",
+      "title": "Strisce lungo la strada",
+      "points": [
+        "Strisce longitudinali: separano sensi o corsie",
+        "Continue: non le oltrepassi",
+        "Discontinue: sì, rispettando le altre norme"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/501.gif",
+          "name": "Striscia continua"
+        },
+        {
+          "r2Key": "quiz/images/502.gif",
+          "name": "Striscia discontinua"
+        }
+      ],
+      "claims": [
+        "sc-servono",
+        "sm-continue-discontinue"
+      ]
+    },
+    {
+      "id": "striscia-continua",
+      "kind": "family",
+      "title": "Striscia continua",
+      "points": [
+        "Continua: limite invalicabile, non la oltrepassi",
+        "Dove: vicino a incroci, curve, dossi, strettoie",
+        "Discontinua: sorpassi e rientri appena possibile"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/501.gif",
+          "name": "Striscia continua"
+        }
+      ],
+      "scene": "scena:06-sorpasso",
+      "codes": [
+        "06025",
+        "06003"
+      ],
+      "claims": [
+        "sc-invalicabile",
+        "sc-non-oltrepassare",
+        "sc-dove",
+        "sm-continue-discontinue",
+        "sd-sorpasso"
+      ]
+    },
+    {
+      "id": "due-strisce-affiancate",
+      "kind": "family",
+      "title": "Due strisce affiancate",
+      "points": [
+        "Doppia continua: carreggiata unica, 2+ corsie per senso",
+        "Discontinua dal tuo lato: puoi oltrepassarle",
+        "Continua dal tuo lato: non valichi"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/509.gif",
+          "name": "Doppia continua"
+        },
+        {
+          "r2Key": "quiz/images/566.gif",
+          "name": "Tuo lato: discontinua"
+        },
+        {
+          "r2Key": "quiz/images/567.gif",
+          "name": "Tuo lato: continua"
+        }
+      ],
+      "codes": [
+        "06025",
+        "06003",
+        "06007",
+        "06001",
+        "06024",
+        "06008"
+      ],
+      "claims": [
+        "sc-doppia",
+        "sc-affiancata",
+        "sc-valicare"
+      ]
+    },
+    {
+      "id": "striscia-discontinua",
+      "kind": "family",
+      "title": "Striscia discontinua",
+      "points": [
+        "Discontinua: delimita corsie o carreggiata",
+        "La oltrepassi, rispettando le altre norme",
+        "Sopra non circoli, salvo per cambiare corsia"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/502.gif",
+          "name": "Striscia discontinua"
+        }
+      ],
+      "codes": [
+        "06001",
+        "06024",
+        "06008"
+      ],
+      "claims": [
+        "sd-delimitano",
+        "sd-oltrepassare",
+        "sd-cavallo"
+      ]
+    },
+    {
+      "id": "strisce-e-sorpasso",
+      "kind": "family",
+      "title": "Strisce e sorpasso",
+      "points": [
+        "Prima: visibilità e strada libera",
+        "Curve e dossi: vietato, salvo eccezioni previste",
+        "Più corsie: sinistra per sorpassare, salvo segnali"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/502.gif",
+          "name": "Discontinua di mezzo"
+        },
+        {
+          "r2Key": "quiz/images/509.gif",
+          "name": "Doppia continua"
+        }
+      ],
+      "codes": [
+        "06002",
+        "06022",
+        "06021",
+        "06018"
+      ],
+      "claims": [
+        "sm-prima-di-sorpassare",
+        "sm-curve",
+        "sm-corsia-sinistra"
+      ]
+    },
+    {
+      "id": "strisce-di-margine",
+      "kind": "family",
+      "title": "Strisce di margine",
+      "points": [
+        "Continue: lungo emergenza e banchine",
+        "Discontinue: piazzole, diramazioni, passi carrabili",
+        "Continua: la passi per una sosta d'emergenza"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/513.gif",
+          "name": "Piazzola di sosta"
+        },
+        {
+          "r2Key": "quiz/images/505.gif",
+          "name": "Passo carrabile"
+        },
+        {
+          "r2Key": "quiz/images/537.gif",
+          "name": "Corsia accelerazione"
+        },
+        {
+          "r2Key": "quiz/images/512.gif",
+          "name": "Diramazione"
+        }
+      ],
+      "codes": [
+        "06027",
+        "06029"
+      ],
+      "claims": [
+        "mg-continue",
+        "mg-discontinue",
+        "mg-margine-continua"
+      ]
+    },
+    {
+      "id": "corsia-di-emergenza",
+      "kind": "family",
+      "title": "Corsia di emergenza",
+      "points": [
+        "Serve: soste di emergenza, soccorsi",
+        "Guasto o malessere: ti sposti lì",
+        "Ingorgo: solo per uscire, dal preavviso a 500 m"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/553.gif",
+          "name": "A: corsia di emergenza"
+        }
+      ],
+      "codes": [
+        "06029"
+      ],
+      "claims": [
+        "mg-emergenza",
+        "mg-guasto",
+        "mg-ingorgo"
+      ]
+    },
+    {
+      "id": "corsie-di-preselezione",
+      "kind": "family",
+      "title": "Corsie di preselezione",
+      "points": [
+        "Frecce bianche: la manovra della corsia",
+        "Freccia con la diritta: svolti o diritto",
+        "Continue per almeno 30 m: scegli prima"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/547.gif",
+          "name": "Tre corsie, tre frecce"
+        },
+        {
+          "r2Key": "quiz/images/565.gif",
+          "name": "Diritto e svolta"
+        },
+        {
+          "r2Key": "quiz/images/574.gif",
+          "name": "Prima tratteggio"
+        }
+      ],
+      "scene": "scena:06-preselezione",
+      "codes": [
+        "06005",
+        "06013",
+        "06014",
+        "06015"
+      ],
+      "claims": [
+        "cp-frecce-bianche",
+        "cp-tipi",
+        "cp-continue-prima-arresto",
+        "cp-oltrepassare"
+      ]
+    },
+    {
+      "id": "strisce-di-guida-e-isole",
+      "kind": "family",
+      "title": "Strisce di guida e isole",
+      "points": [
+        "Strisce di guida: curve, discontinue, bianche",
+        "Ti guidano nella manovra dentro l'incrocio",
+        "Isola disegnata: zebrata di strisce bianche"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/543.gif",
+          "name": "Strisce di guida"
+        },
+        {
+          "r2Key": "quiz/images/596.gif",
+          "name": "Incrocio a T, guida"
+        },
+        {
+          "r2Key": "quiz/images/595.gif",
+          "name": "Incrocio a T, isola"
+        }
+      ],
+      "codes": [
+        "06004",
+        "06012",
+        "06006",
+        "06011"
+      ],
+      "claims": [
+        "sg-strisce-guida",
+        "sg-isole-segnale",
+        "sg-zebrature"
+      ]
+    },
+    {
+      "id": "linee-di-arresto",
+      "kind": "family",
+      "title": "Linee di arresto",
+      "points": [
+        "Continua: ti fermi prima, semaforo o Stop",
+        "Scritta STOP: completa la linea dello Stop",
+        "Triangoli bianchi: con il Dare precedenza"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/563.gif",
+          "name": "Linea di arresto"
+        },
+        {
+          "r2Key": "quiz/images/515.gif",
+          "name": "Linea con STOP"
+        },
+        {
+          "r2Key": "quiz/images/568.gif",
+          "name": "Corsie verso l'arresto"
+        }
+      ],
+      "codes": [
+        "06020",
+        "06030"
+      ],
+      "claims": [
+        "la-continua-dove",
+        "la-obbligo",
+        "la-stop",
+        "la-dare-precedenza"
+      ]
+    },
+    {
+      "id": "strisce-pedonali",
+      "kind": "family",
+      "title": "Strisce pedonali",
+      "points": [
+        "Zebrature bianche: attraversamento pedonale",
+        "Precedenza: a chi attraversa o sta per farlo",
+        "Zig zag giallo: sopra, sosta vietata"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/517.gif",
+          "name": "Strisce pedonali"
+        },
+        {
+          "r2Key": "quiz/images/545.gif",
+          "name": "Con zig zag giallo"
+        }
+      ],
+      "codes": [
+        "06019",
+        "06023"
+      ],
+      "claims": [
+        "sp-zebrature",
+        "sp-precedenza",
+        "sp-zigzag"
+      ]
+    },
+    {
+      "id": "scritte-e-simboli",
+      "kind": "family",
+      "title": "Scritte e simboli",
+      "points": [
+        "Scritte: bianche; BUS, TRAM, TAXI gialle",
+        "Croce con PL: passaggio a livello vicino",
+        "Rallentatori: bande bianche, dossi gialli e neri"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/531.gif",
+          "name": "Croce con PL"
+        },
+        {
+          "r2Key": "quiz/images/534.gif",
+          "name": "Rallentatore ottico"
+        },
+        {
+          "r2Key": "quiz/images/535.gif",
+          "name": "Dosso artificiale"
+        }
+      ],
+      "codes": [
+        "06017",
+        "06028",
+        "06010",
+        "06026"
+      ],
+      "claims": [
+        "ss-colori",
+        "ss-pl",
+        "ss-ottico",
+        "fb-dossi"
+      ]
+    },
+    {
+      "id": "fermata-del-bus",
+      "kind": "family",
+      "title": "Fermata del bus",
+      "points": [
+        "Strisce: gialle, con la scritta BUS",
+        "Zig zag: il bus accosta e poi rientra",
+        "Nella fermata: sosta vietata"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/546.gif",
+          "name": "Fermata del bus"
+        }
+      ],
+      "codes": [
+        "06010",
+        "06026"
+      ],
+      "claims": [
+        "fb-strisce",
+        "fb-bus",
+        "fb-tre-parti",
+        "fb-zigzag",
+        "fb-no-sosta"
+      ]
+    },
+    {
+      "id": "stalli-e-bordi",
+      "kind": "family",
+      "title": "Stalli e bordi del marciapiede",
+      "points": [
+        "Stalli: bianco gratis, azzurro a pagamento, giallo riservato",
+        "Invalidi: giallo, simbolo, spazio a fianco",
+        "Bordo giallo e nero: sosta vietata"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/445.gif",
+          "name": "Stallo per invalidi"
+        },
+        {
+          "r2Key": "quiz/images/670.gif",
+          "name": "Bordo giallo e nero"
+        }
+      ],
+      "codes": [
+        "06010",
+        "06026",
+        "06009",
+        "06016"
+      ],
+      "claims": [
+        "fb-stalli-colori",
+        "fb-invalidi",
+        "bg-divieto-sosta"
+      ]
+    },
+    {
+      "id": "le-3-cose-da-ricordare",
+      "kind": "recap",
+      "title": "Le 3 cose da ricordare",
+      "points": [
+        "Continua lungo la strada: non oltrepassarla",
+        "Discontinua: la oltrepassi, rispettando le altre norme",
+        "Strisce pedonali: precedenza ai pedoni che attraversano"
+      ],
+      "claims": [
+        "sc-non-oltrepassare",
+        "sd-oltrepassare",
+        "sp-precedenza"
+      ]
+    },
+    {
+      "id": "quiz-in-classe",
+      "kind": "quiz",
+      "title": "Quiz in classe"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sc-servono",
+      "text": "Le strisce longitudinali servono a separare i sensi di marcia o le corsie di marcia.",
+      "source": "reg-art-138",
+      "ref": "art. 138 c. 1",
+      "quote": "Le strisce longitudinali servono per separare i sensi di marcia o le corsie di marcia"
+    },
+    {
+      "id": "sm-continue-discontinue",
+      "text": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate se si rispettano tutte le altre norme di circolazione.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione."
+    },
+    {
+      "id": "sc-invalicabile",
+      "text": "Le strisce longitudinali continue, tranne quelle delle corsie di emergenza, indicano il limite invalicabile di una corsia di marcia o della carreggiata.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 3",
+      "quote": "Le continue, ad eccezione di quelle che delimitano le corsie di emergenza, indicano il limite invalicabile di una corsia di marcia o della carreggiata"
+    },
+    {
+      "id": "sc-non-oltrepassare",
+      "text": "Le strisce longitudinali continue non devono essere oltrepassate.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "Le strisce longitudinali continue non devono essere oltrepassate"
+    },
+    {
+      "id": "sc-dove",
+      "text": "La striscia di separazione dei sensi di marcia deve essere continua in prossimità delle intersezioni a raso, degli attraversamenti pedonali e ciclabili, dei tratti a visibilità ridotta come curve e dossi, dei passaggi a livello e delle strettoie.",
+      "source": "reg-art-139",
+      "ref": "art. 139 c. 2",
+      "quote": "La striscia di separazione dei sensi di marcia deve essere continua … in prossimità delle intersezioni a raso … in prossimità degli attraversamenti pedonali e di quelli ciclabili … in prossimità di tratti stradali in cui la visibilità è ridotta, come nelle curve e sui dossi … in prossimità dei passaggi ferroviari a livello … in prossimità delle strettoie"
+    },
+    {
+      "id": "sd-sorpasso",
+      "text": "Chi sorpassa deve portarsi sulla sinistra del veicolo che lo precede, superarlo rapidamente e riportarsi a destra appena possibile.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 3",
+      "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso, superarlo rapidamente tenendosi da questo ad una adeguata distanza laterale e riportarsi a destra appena possibile"
+    },
+    {
+      "id": "sc-doppia",
+      "text": "Due strisce continue affiancate separano i sensi di marcia nelle strade a carreggiata unica con due o più corsie per senso di marcia.",
+      "source": "reg-art-139",
+      "ref": "art. 139 c. 6 lett. a",
+      "quote": "Due strisce affiancate continue devono essere tracciate per separare i sensi di marcia nei seguenti casi: a) nelle strade a carreggiata unica a due o più corsie per senso di marcia"
+    },
+    {
+      "id": "sc-affiancata",
+      "text": "Quando una striscia continua è affiancata a una discontinua, possono oltrepassarle i conducenti che marciano alla destra di quella discontinua.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 4",
+      "quote": "Una striscia longitudinale continua può affiancarne un'altra discontinua; in tal caso esse indicano ai conducenti, marcianti alla destra di quella discontinua, la possibilità di oltrepassarle."
+    },
+    {
+      "id": "sc-valicare",
+      "text": "È vietato valicare le strisce longitudinali continue, tranne che dalla parte dove è affiancata una discontinua.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "È vietato valicare le strisce longitudinali continue, tranne che dalla parte dove è eventualmente affiancata una discontinua."
+    },
+    {
+      "id": "sd-delimitano",
+      "text": "Le strisce longitudinali discontinue delimitano le corsie di marcia o la carreggiata.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 3",
+      "quote": "le discontinue delimitano le corsie di marcia o la carreggiata"
+    },
+    {
+      "id": "sd-oltrepassare",
+      "text": "Le strisce discontinue possono essere oltrepassate, sempre che siano rispettate tutte le altre norme di circolazione.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione"
+    },
+    {
+      "id": "sd-cavallo",
+      "text": "È vietato circolare sopra le strisce longitudinali, salvo che per il cambio di corsia.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 10 lett. b",
+      "quote": "È vietata: a) la sosta sulle carreggiate … b) la circolazione sopra le strisce longitudinali, salvo che per il cambio di corsia"
+    },
+    {
+      "id": "sm-prima-di-sorpassare",
+      "text": "Prima di sorpassare bisogna accertarsi che la visibilità consenta la manovra senza pericolo o intralcio e che la strada sia libera per uno spazio sufficiente, tenendo conto anche di chi sopraggiunge dalla direzione contraria.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: a) che la visibilità sia tale da consentire la manovra e che la stessa possa compiersi senza costituire pericolo o intralcio … d) che la strada sia libera per uno spazio tale da consentire la completa esecuzione del sorpasso, tenuto anche conto della differenza tra la propria velocità e quella dell'utente da sorpassare, nonché della presenza di utenti che sopraggiungono dalla direzione contraria"
+    },
+    {
+      "id": "sm-curve",
+      "text": "Il sorpasso in prossimità o in corrispondenza di curve e dossi è vietato; è consentito solo se la strada è a due carreggiate separate, a senso unico o con almeno due corsie nello stesso senso, e c'è l'apposita segnaletica orizzontale.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 10",
+      "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale."
+    },
+    {
+      "id": "sm-corsia-sinistra",
+      "text": "Salvo diversa segnalazione, con due o più corsie per senso di marcia si percorre la corsia più libera a destra; quelle di sinistra sono riservate al sorpasso.",
+      "source": "cds-art-143",
+      "ref": "art. 143 c. 5",
+      "quote": "Salvo diversa segnalazione, quando una carreggiata è a due o più corsie per senso di marcia, si deve percorrere la corsia più libera a destra; la corsia o le corsie di sinistra sono riservate al sorpasso."
+    },
+    {
+      "id": "mg-continue",
+      "text": "Le strisce di margine sono continue in corrispondenza delle corsie di emergenza e delle banchine.",
+      "source": "reg-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Le strisce di margine sono continue in corrispondenza delle corsie di emergenza e delle banchine"
+    },
+    {
+      "id": "mg-discontinue",
+      "text": "Le strisce di margine sono discontinue in corrispondenza di una strada con obbligo di dare precedenza, di diramazioni, di corsie di accelerazione e decelerazione, di piazzole o zone di sosta e di passi carrabili.",
+      "source": "reg-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "Le strisce di margine sono discontinue in corrispondenza di una strada con obbligo di dare precedenza, di diramazioni, di corsie di accelerazione e decelerazione, di piazzole o zone di sosta e di passi carrabili"
+    },
+    {
+      "id": "mg-margine-continua",
+      "text": "Le strisce di margine continue possono essere oltrepassate solo dai veicoli in servizio di pubblico interesse e da quelli che devono fare una sosta di emergenza.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 9",
+      "quote": "Le strisce di margine continue possono essere oltrepassate solo dai veicoli in attività di servizio di pubblico interesse e dai veicoli che debbono effettuare una sosta di emergenza."
+    },
+    {
+      "id": "mg-emergenza",
+      "text": "La corsia di emergenza è adiacente alla carreggiata ed è destinata alle soste di emergenza, al transito dei veicoli di soccorso e, eccezionalmente, ai pedoni.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 15",
+      "quote": "CORSIA DI EMERGENZA: corsia, adiacente alla carreggiata, destinata alle soste di emergenza, al transito dei veicoli di soccorso ed, eccezionalmente, al movimento dei pedoni"
+    },
+    {
+      "id": "mg-guasto",
+      "text": "In caso di malessere o di guasto il veicolo va portato al più presto sulla corsia per la sosta di emergenza.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 5",
+      "quote": "fuorché in situazioni d'emergenza dovute a malessere degli occupanti del veicolo o ad inefficienza del veicolo medesimo; in tali casi, il veicolo deve essere portato nel più breve tempo possibile sulla corsia per la sosta di emergenza"
+    },
+    {
+      "id": "mg-ingorgo",
+      "text": "In caso di ingorgo si può transitare sulla corsia di emergenza solo per uscire dall'autostrada, a partire dal cartello di preavviso di uscita a 500 metri dallo svincolo.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 4",
+      "quote": "In caso di ingorgo è consentito transitare sulla corsia per la sosta di emergenza al solo fine di uscire dall'autostrada a partire dal cartello di preavviso di uscita posto a cinquecento metri dallo svincolo."
+    },
+    {
+      "id": "cp-frecce-bianche",
+      "text": "Sulle strade con abbastanza corsie per la preselezione vicino a un incrocio, le corsie riservate a determinate manovre sono contrassegnate con frecce direzionali di colore bianco.",
+      "source": "reg-art-147",
+      "ref": "art. 147 c. 1",
+      "quote": "Sulle strade aventi un numero sufficiente di corsie per consentire la preselezione e l'attestamento dei veicoli in prossimità di una intersezione, le corsie da riservare a determinate manovre, devono essere contrassegnate a mezzo di frecce direzionali di colore bianco."
+    },
+    {
+      "id": "cp-tipi",
+      "text": "Ci sono frecce singole, come la freccia a destra per la svolta a destra, e frecce a destra o a sinistra abbinate alla freccia diritta, per le corsie da cui si svolta oppure si attraversa diritto l'incrocio.",
+      "source": "reg-art-147",
+      "ref": "art. 147 c. 2",
+      "quote": "freccia destra per le corsie specializzate per la svolta a destra … freccia a destra abbinata a freccia diritta per le corsie specializzate per la svolta a destra e l'attraversamento diretto dell'intersezione; e) freccia a sinistra abbinata a freccia diritta per le corsie specializzate per la svolta a sinistra e l'attraversamento diretto dell'intersezione"
+    },
+    {
+      "id": "cp-continue-prima-arresto",
+      "text": "Vicino agli incroci, nel tratto subito prima della striscia di arresto, le strisce che separano le corsie devono essere continue per almeno 30 metri.",
+      "source": "reg-art-140",
+      "ref": "art. 140 c. 4",
+      "quote": "Nelle zone di attestamento, in prossimità delle intersezioni, le strisce di separazione delle corsie di marcia devono essere con- tinue, nel tratto immediatamente precedente la striscia di arresto, per una lunghezza minima di 30 m."
+    },
+    {
+      "id": "cp-oltrepassare",
+      "text": "Le strisce longitudinali continue non si oltrepassano; quelle discontinue sì, rispettando le altre norme di circolazione.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione."
+    },
+    {
+      "id": "sg-strisce-guida",
+      "text": "Le strisce di guida sulle intersezioni sono curve, discontinue e bianche e possono essere tracciate negli incroci per guidare i veicoli in manovra lungo la traiettoria corretta.",
+      "source": "reg-art-143",
+      "ref": "art. 143 c. 1",
+      "quote": "Le strisce di guida sulle intersezioni sono del tipo \"g\", di cui alla tabella dell'articolo 138, comma 3, sono curve, discontinue, di colore bianco e possono essere tracciate nelle aree di intersezione per guidare i veicoli in manovra secondo una corretta traiettoria"
+    },
+    {
+      "id": "sg-isole-segnale",
+      "text": "Le isole di traffico sono segnali orizzontali, tracciati sulla strada.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 1, 2",
+      "quote": "I segnali orizzontali, tracciati sulla strada … I segnali orizzontali si dividono in: … isole di traffico o di presegnalamento di ostacoli entro la carreggiata"
+    },
+    {
+      "id": "sg-zebrature",
+      "text": "Le isole di traffico disegnate sulla pavimentazione sono evidenziate con zebrature di strisce bianche, inclinate rispetto alla corsia di marcia.",
+      "source": "reg-art-150",
+      "ref": "art. 150 c. 1, 2",
+      "quote": "Le isole di traffico a raso sulla pavimentazione ed i triangoli di presegnalamento delle isole di traffico in rilievo devono essere evidenziati mediante zebrature … Le strisce delle zebrature devono essere di colore bianco, inclinate di almeno 45 rispetto alla corsia di marcia"
+    },
+    {
+      "id": "la-continua-dove",
+      "text": "Le linee di arresto sono strisce trasversali bianche, continue o discontinue; quelle continue si usano agli incroci con semaforo, agli attraversamenti pedonali con semaforo e con il segnale FERMARSI E DARE PRECEDENZA.",
+      "source": "reg-art-144",
+      "ref": "art. 144 c. 1",
+      "quote": "Le strisce trasversali, o linee di arresto, sono continue o dis- continue e di colore bianco; quelle continue hanno larghezza minima di 50 cm e vanno usate in corrispondenza delle intersezioni semaforizzate, degli attraversamenti pedonali semaforizzati ed in presenza del segnale FERMARSI E DARE PRECEDENZA"
+    },
+    {
+      "id": "la-obbligo",
+      "text": "La striscia trasversale continua indica il limite prima del quale il conducente deve fermarsi per rispettare il semaforo o il segnale fermarsi e dare precedenza.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 5",
+      "quote": "Una striscia trasversale continua indica il limite prima del quale il conducente ha l'obbligo di arrestare il veicolo per rispettare le prescrizioni semaforiche o il segnale di \"fermarsi e dare precedenza\""
+    },
+    {
+      "id": "la-stop",
+      "text": "Con il segnale verticale FERMARSI E DARE PRECEDENZA, la linea di arresto è completata dalla scritta STOP sulla pavimentazione.",
+      "source": "reg-art-148",
+      "ref": "art. 148 c. 8",
+      "quote": "In presenza del segnale verticale FERMARSI E DARE PRECEDENZA, la linea di arresto deve essere integrata con l'iscrizione STOP sulla pavimentazione"
+    },
+    {
+      "id": "la-dare-precedenza",
+      "text": "Con il segnale DARE PRECEDENZA si usa la linea di arresto discontinua, fatta di una serie di triangoli bianchi.",
+      "source": "reg-art-144",
+      "ref": "art. 144 c. 1, 4",
+      "quote": "quelle discontinue vanno usate in presenza del segnale DARE PRECEDENZA … La linea di arresto, in presenza del segnale DARE PRECEDENZA, è costituita da una serie di triangoli bianchi"
+    },
+    {
+      "id": "sp-zebrature",
+      "text": "Gli attraversamenti pedonali sono segnati sulla carreggiata con zebrature di strisce bianche parallele alla direzione di marcia dei veicoli.",
+      "source": "reg-art-145",
+      "ref": "art. 145 c. 1",
+      "quote": "Gli attraversamenti pedonali sono evidenziati sulla carreggiata mediante zebrature con strisce bianche parallele alla direzione di marcia dei veicoli"
+    },
+    {
+      "id": "sp-precedenza",
+      "text": "Agli attraversamenti pedonali i conducenti devono dare la precedenza ai pedoni che stanno per attraversare o che hanno già cominciato.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 11",
+      "quote": "In corrispondenza degli attraversamenti pedonali i conducenti dei veicoli devono dare la precedenza ai pedoni che si accingono ad attraversare la strada o che hanno iniziato l'attraversamento"
+    },
+    {
+      "id": "sp-zigzag",
+      "text": "Sulle strade dove si può sostare, le strisce pedonali possono essere precedute, nel senso di marcia, da una striscia gialla a zig zag, sulla quale è vietata la sosta.",
+      "source": "reg-art-145",
+      "ref": "art. 145 c. 4",
+      "quote": "Sulle strade ove è consentita la sosta, per migliorare la visibilità, da parte dei conducenti, nei confronti dei pedoni che si accingono ad impegnare la carreggiata, gli attraversamenti pedonali possono essere preceduti, nel verso di marcia dei veicoli, da una striscia gialla a zig zag … Su tale striscia è vietata la sosta"
+    },
+    {
+      "id": "ss-colori",
+      "text": "Le scritte sono bianche, tranne BUS, TRAM e TAXI, che sono gialle.",
+      "source": "reg-art-148",
+      "ref": "art. 148 c. 4",
+      "quote": "Le iscrizioni devono essere di colore bianco, eccettuate le parole BUS, TRAM e TAXI, che devono essere di colore giallo."
+    },
+    {
+      "id": "ss-pl",
+      "text": "Vicino ai passaggi a livello, su ogni corsia che vi si avvicina, si traccia in bianco una croce di Sant'Andrea con le lettere PL, a completamento dei segnali verticali.",
+      "source": "reg-art-148",
+      "ref": "art. 148 c. 10",
+      "quote": "In prossimità dei passaggi ferroviari a livello deve essere tracciata, ad integrazione dei segnali verticali, su ciascuna corsia in approccio al passaggio una CROCE DI SANT'ANDREA integrata dalle lettere PL; il colore di tali segnali è bianco"
+    },
+    {
+      "id": "ss-ottico",
+      "text": "Per rallentare la velocità si possono usare bande trasversali ad effetto ottico: almeno 4 strisce bianche sempre più larghe e sempre più vicine nel senso di marcia.",
+      "source": "reg-art-179",
+      "ref": "art. 179 c. 1 e 2",
+      "quote": "si possono adottare sistemi di rallentamento della velocità costituiti da bande trasversali ad effetto ottico … I sistemi di rallentamento ad effetto ottico sono realizzati mediante applicazione in serie di almeno 4 strisce bianche rifrangenti con larghezza crescente nel senso di marcia e distanziamento decrescente."
+    },
+    {
+      "id": "fb-dossi",
+      "text": "Sulle strade con limite di velocità fino a 50 km/h si possono mettere dossi artificiali segnati da zebrature gialle e nere parallele alla direzione di marcia.",
+      "source": "reg-art-179",
+      "ref": "art. 179 c. 4",
+      "quote": "Sulle strade dove vige un limite di velocità inferiore o uguale ai 50 km/h si possono adottare dossi artificiali evidenziati mediante zebrature gialle e nere parallele alla direzione di marcia"
+    },
+    {
+      "id": "fb-strisce",
+      "text": "La fermata dei mezzi pubblici di linea è delimitata da una striscia longitudinale gialla discontinua e da due strisce trasversali gialle continue.",
+      "source": "reg-art-151",
+      "ref": "art. 151 c. 1",
+      "quote": "Le strisce di delimitazione della fermata dei veicoli in servizio di trasporto pubblico collettivo di linea sono costituite da una striscia longitudinale gialla discontinua, posta ad una distanza minima di 2,70 m dal marciapiede o dalla striscia di margine continua, e da due strisce trasversali gialle continue"
+    },
+    {
+      "id": "fb-bus",
+      "text": "Dentro la zona di fermata c'è la scritta BUS sulla pavimentazione.",
+      "source": "reg-art-151",
+      "ref": "art. 151 c. 4",
+      "quote": "Sulla pavimentazione all'interno della zona di fermata deve essere apposta l'iscrizione BUS."
+    },
+    {
+      "id": "fb-tre-parti",
+      "text": "La zona di fermata ha tre parti: la prima e l'ultima servono al mezzo per accostarsi al marciapiede e per rientrare nel traffico.",
+      "source": "reg-art-151",
+      "ref": "art. 151 c. 2",
+      "quote": "La zona di fermata è suddivisa in tre parti: la prima e l'ultima di lunghezza pari a 12 m, necessarie per l'effettuazione delle manovre di accostamento al marciapiede e di reinserimento nel flusso di traffico da parte del veicolo"
+    },
+    {
+      "id": "fb-zigzag",
+      "text": "La prima e l'ultima parte della fermata possono essere segnate con una striscia gialla a zig zag.",
+      "source": "reg-art-151",
+      "ref": "art. 151 c. 3",
+      "quote": "La prima e l'ultima parte possono essere evidenziate mediante tracciamento di una striscia gialla a zig zag"
+    },
+    {
+      "id": "fb-no-sosta",
+      "text": "Nelle zone di fermata è vietata la sosta dei veicoli.",
+      "source": "reg-art-151",
+      "ref": "art. 151 c. 5",
+      "quote": "Nelle zone di fermata è vietata la sosta dei veicoli."
+    },
+    {
+      "id": "fb-stalli-colori",
+      "text": "Le strisce degli stalli di sosta sono bianche per la sosta gratuita, azzurre per quella a pagamento e gialle per la sosta riservata.",
+      "source": "reg-art-149",
+      "ref": "art. 149 c. 3",
+      "quote": "I colori delle strisce di delimitazione degli stalli di sosta sono: a) bianco per gli stalli di sosta non a pagamento; b) azzurro per gli stalli di sosta a pagamento; c) giallo per gli stalli di sosta riservati."
+    },
+    {
+      "id": "fb-invalidi",
+      "text": "Gli stalli per le persone invalide sono delimitati da strisce gialle, hanno il loro simbolo e sono affiancati da uno spazio libero per aprire lo sportello e per entrare e uscire dal veicolo.",
+      "source": "reg-art-149",
+      "ref": "art. 149 c. 5",
+      "quote": "Gli stalli di sosta riservati alle persone invalide devono essere delimitati da strisce gialle e contrassegnati sulla pavimentazione dall'apposito simbolo; devono, inoltre, essere affiancati da uno spazio libero necessario per consentire l'apertura dello sportello del veicolo nonché la manovra di entrata e di uscita dal veicolo"
+    },
+    {
+      "id": "bg-divieto-sosta",
+      "text": "I tratti di strada dove la sosta è vietata possono essere indicati con segmenti alternati gialli e neri dipinti sulla faccia verticale del ciglio del marciapiede o della parete che delimita la strada.",
+      "source": "reg-art-152",
+      "ref": "art. 152 c. 3",
+      "quote": "Tratti di strada lungo i quali la sosta è vietata possono essere indicati con segni orizzontali consistenti in segmenti alternati di colore giallo e nero tracciati sulla faccia verticale del ciglio del marciapiede o della parete che delimita la strada"
+    }
+  ]
+}

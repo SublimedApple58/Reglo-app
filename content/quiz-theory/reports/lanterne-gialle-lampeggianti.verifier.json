@@ -1,0 +1,147 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:43:59.198Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 19121,
+    "outputTokens": 2727,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1169
+  },
+  "answers": [
+    {
+      "id": 93683,
+      "answer": "V",
+      "evidence": "succede quando viene spento, di notte o di giorno, e le altre luci sono spente"
+    },
+    {
+      "id": 93684,
+      "answer": "V",
+      "evidence": "È un avviso di pericolo generico"
+    },
+    {
+      "id": 93685,
+      "answer": "V",
+      "evidence": "rallenta, procedi con particolare prudenza e rispetta le normali precedenze"
+    },
+    {
+      "id": 93686,
+      "answer": "V",
+      "evidence": "rallenta, procedi con particolare prudenza e rispetta le normali precedenze"
+    },
+    {
+      "id": 93687,
+      "answer": "F",
+      "evidence": "non ti obbliga a fermarti prima dell'incrocio: passi piano e con prudenza"
+    },
+    {
+      "id": 93688,
+      "answer": "F",
+      "evidence": "Non lo trovi prima di un ponte mobile o dell'imbarco di un traghetto"
+    },
+    {
+      "id": 93689,
+      "answer": "F",
+      "evidence": "Non lo trovi prima di un ponte mobile o dell'imbarco di un traghetto"
+    },
+    {
+      "id": 93690,
+      "answer": "F",
+      "evidence": "Il giallo lampeggiante non si accende insieme al rosso"
+    },
+    {
+      "id": 93801,
+      "answer": "V",
+      "evidence": "stanno accanto al semaforo per i veicoli"
+    },
+    {
+      "id": 93802,
+      "answer": "V",
+      "evidence": "con la bicicletta gialla alle biciclette"
+    },
+    {
+      "id": 93803,
+      "answer": "V",
+      "evidence": "col pedone giallo dai la precedenza ai pedoni"
+    },
+    {
+      "id": 93805,
+      "answer": "F",
+      "evidence": "Non indicano un viale pedonale né una corsia riservata alle due ruote o ai ciclomotori"
+    },
+    {
+      "id": 93806,
+      "answer": "F",
+      "evidence": "Non indicano un viale pedonale né una corsia riservata alle due ruote o ai ciclomotori"
+    },
+    {
+      "id": 93807,
+      "answer": "F",
+      "evidence": "Non è il semaforo degli autobus di linea, che ha barre bianche su fondo nero"
+    },
+    {
+      "id": 93808,
+      "answer": "F",
+      "evidence": "Non indicano un viale pedonale né una corsia riservata alle due ruote o ai ciclomotori"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

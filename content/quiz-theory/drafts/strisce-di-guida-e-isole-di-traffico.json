@@ -1,0 +1,135 @@
+{
+  "topicSlug": "strisce-di-guida-e-isole-di-traffico",
+  "chapterNumber": 6,
+  "title": "Strisce di guida e isole di traffico",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 143, 150; CdS artt. 40, 145, 154 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 06004, 06006, 06011, 06012 con le loro figure, per la lettura degli incroci. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sg-strisce-guida",
+      "text": "Le strisce di guida sulle intersezioni sono curve, discontinue e bianche e possono essere tracciate negli incroci per guidare i veicoli in manovra lungo la traiettoria corretta.",
+      "source": "reg-art-143",
+      "ref": "art. 143 c. 1",
+      "quote": "Le strisce di guida sulle intersezioni sono del tipo \"g\", di cui alla tabella dell'articolo 138, comma 3, sono curve, discontinue, di colore bianco e possono essere tracciate nelle aree di intersezione per guidare i veicoli in manovra secondo una corretta traiettoria"
+    },
+    {
+      "id": "sg-svolta-sinistra",
+      "text": "Per voltare a sinistra a un incrocio si svolta vicino al centro dell'incrocio e a sinistra di questo, salvo diversa segnalazione, senza imboccare l'altra strada contromano.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. b",
+      "quote": "per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione … i conducenti non devono imboccare l'altra strada contromano"
+    },
+    {
+      "id": "sg-svolta-destra",
+      "text": "Per voltare a destra ci si tiene il più vicino possibile al margine destro della carreggiata.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. a",
+      "quote": "per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata"
+    },
+    {
+      "id": "sg-oltrepassare",
+      "text": "Le strisce longitudinali continue non si oltrepassano; quelle discontinue sì, rispettando le altre norme di circolazione.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione."
+    },
+    {
+      "id": "sg-isole-segnale",
+      "text": "Le isole di traffico sono segnali orizzontali, tracciati sulla strada.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 1, 2",
+      "quote": "I segnali orizzontali, tracciati sulla strada … I segnali orizzontali si dividono in: … isole di traffico o di presegnalamento di ostacoli entro la carreggiata"
+    },
+    {
+      "id": "sg-zebrature",
+      "text": "Le isole di traffico disegnate sulla pavimentazione sono evidenziate con zebrature di strisce bianche, inclinate rispetto alla corsia di marcia.",
+      "source": "reg-art-150",
+      "ref": "art. 150 c. 1, 2",
+      "quote": "Le isole di traffico a raso sulla pavimentazione ed i triangoli di presegnalamento delle isole di traffico in rilievo devono essere evidenziati mediante zebrature … Le strisce delle zebrature devono essere di colore bianco, inclinate di almeno 45 rispetto alla corsia di marcia"
+    },
+    {
+      "id": "sg-sosta",
+      "text": "Sulle zone di presegnalamento è vietata la sosta.",
+      "source": "reg-art-150",
+      "ref": "art. 150 c. 4",
+      "quote": "Sulle zone di presegnalamento è vietata la sosta."
+    },
+    {
+      "id": "sg-precedenza-destra",
+      "text": "Quando due veicoli stanno per impegnare un incrocio, si dà la precedenza a chi viene da destra, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 2",
+      "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "In mezzo a certi incroci trovi delle strisce bianche curve e tratteggiate: sono le strisce di guida. Ti disegnano la traiettoria giusta per svoltare a sinistra, così giri al punto giusto e non entri contromano nella strada di sinistra."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/543.gif",
+      "caption": "Incrocio a quattro strade: al centro strisce bianche curve e tratteggiate (strisce di guida) che disegnano le svolte a sinistra."
+    },
+    {
+      "type": "heading",
+      "text": "Le strisce di guida"
+    },
+    {
+      "type": "text",
+      "text": "Quando svolti a sinistra segui la curva tenendo la striscia alla tua sinistra: passi a sinistra del centro dell'incrocio, che ti resta a destra. Per svoltare a destra non ti servono: stai vicino al margine destro."
+    },
+    {
+      "type": "text",
+      "text": "Sono tratteggiate, quindi chi va diritto ci passa sopra senza problemi. Non chiudono nessuna zona e non delimitano un'isola di traffico."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/596.gif",
+      "caption": "Incrocio a T con strisce di guida tratteggiate. A viene da destra sulla strada principale, C da sinistra, B sale dalla strada laterale in basso."
+    },
+    {
+      "type": "text",
+      "text": "Qui tutto è tratteggiato: A può andare in qualsiasi direzione, C può andare diritto o svoltare. B può svoltare a sinistra, ma deve dare la precedenza ad A, che gli arriva da destra. Nessuno è obbligato a girare a destra."
+    },
+    {
+      "type": "heading",
+      "text": "Le isole di traffico"
+    },
+    {
+      "type": "text",
+      "text": "L'isola di traffico è una zona della carreggiata disegnata con strisce bianche oblique, la zebratura, chiusa da strisce bianche. È un pezzo di strada tolto al traffico: non ci passi sopra e non ti ci fermi, nemmeno per pochi minuti. Non esistono isole a strisce azzurre."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/595.gif",
+      "caption": "Lo stesso incrocio a T con un'isola di traffico zebrata al posto delle strisce di guida, chiusa da strisce continue. A da destra, C da sinistra, B dalla strada in basso."
+    },
+    {
+      "type": "text",
+      "text": "L'isola e le strisce continue incanalano tutti: A deve andare diritto, B deve svoltare a destra, C deve svoltare a destra. Nessuno può girare a sinistra, nemmeno dando la precedenza."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Strisce di guida: curve, bianche, tratteggiate. Le tieni alla tua sinistra quando svolti a sinistra e si possono superare.",
+        "Isola di traffico: strisce bianche oblique. Lì non si circola e non si sosta.",
+        "Con le strisce di guida puoi scegliere la direzione; con l'isola e le strisce continue segui il percorso obbligato."
+      ]
+    }
+  ]
+}

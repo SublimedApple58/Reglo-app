@@ -1,0 +1,172 @@
+{
+  "chapterNumber": 7,
+  "intro": {
+    "slug": "segnalazioni-semaforiche",
+    "title": "Segnalazioni semaforiche",
+    "sources": [
+      "cds-art-41",
+      "reg-art-158",
+      "cds-art-43",
+      "cds-art-146"
+    ]
+  },
+  "topics": [
+    {
+      "slug": "semaforo-veicolare-rosso-e-verde",
+      "title": "Semaforo veicolare: rosso e verde",
+      "codes": [
+        "07012",
+        "07001",
+        "07002"
+      ],
+      "sources": [
+        "reg-art-159",
+        "reg-art-158",
+        "cds-art-41",
+        "reg-art-167",
+        "reg-art-168",
+        "reg-art-144",
+        "cds-art-146",
+        "reg-art-169",
+        "cds-art-47"
+      ]
+    },
+    {
+      "slug": "luce-gialla-e-semaforo-spento",
+      "title": "Luce gialla e semaforo spento",
+      "codes": [
+        "07004",
+        "07008"
+      ],
+      "sources": [
+        "reg-art-159",
+        "cds-art-41",
+        "reg-art-169",
+        "reg-art-165",
+        "cds-art-146"
+      ]
+    },
+    {
+      "slug": "lanterne-gialle-lampeggianti",
+      "title": "Lanterne gialle lampeggianti",
+      "codes": [
+        "07005",
+        "07017"
+      ],
+      "sources": [
+        "reg-art-165",
+        "reg-art-169",
+        "cds-art-41",
+        "reg-art-166"
+      ]
+    },
+    {
+      "slug": "semafori-di-corsia-e-corsie-reversibili",
+      "title": "Semafori di corsia e corsie reversibili",
+      "codes": [
+        "07003",
+        "07013",
+        "07010",
+        "07019"
+      ],
+      "sources": [
+        "reg-art-160",
+        "reg-art-164",
+        "cds-art-41",
+        "reg-art-168",
+        "reg-art-166",
+        "cds-art-47"
+      ]
+    },
+    {
+      "slug": "semafori-per-pedoni-e-biciclette",
+      "title": "Semafori per pedoni e biciclette",
+      "codes": [
+        "07011",
+        "07015",
+        "07016"
+      ],
+      "sources": [
+        "reg-art-162",
+        "reg-art-163",
+        "cds-art-41",
+        "reg-art-168"
+      ]
+    },
+    {
+      "slug": "semafori-per-i-mezzi-pubblici",
+      "title": "Semafori per i mezzi pubblici",
+      "codes": [
+        "07007",
+        "07014"
+      ],
+      "sources": [
+        "reg-art-161",
+        "cds-art-41"
+      ]
+    },
+    {
+      "slug": "semafori-di-onda-verde",
+      "title": "Semafori di onda verde",
+      "codes": [
+        "07018"
+      ],
+      "sources": [
+        "reg-art-166",
+        "cds-art-41",
+        "cds-art-2"
+      ]
+    },
+    {
+      "slug": "luci-rosse-lampeggianti",
+      "title": "Luci rosse lampeggianti e passaggi a livello",
+      "codes": [
+        "07006",
+        "07009",
+        "07025"
+      ],
+      "sources": [
+        "reg-art-166",
+        "cds-art-44",
+        "cds-art-147",
+        "reg-art-87",
+        "cds-art-41"
+      ]
+    },
+    {
+      "slug": "segnali-manuali-del-vigile",
+      "title": "Segnali manuali del vigile",
+      "codes": [
+        "07020",
+        "07021",
+        "07022",
+        "07023"
+      ],
+      "sources": [
+        "cds-art-43",
+        "reg-art-181",
+        "cds-art-146",
+        "cds-art-40"
+      ]
+    },
+    {
+      "slug": "fischietto-documenti-e-agenti",
+      "title": "Fischietto, documenti e agenti",
+      "codes": [
+        "07024",
+        "07026",
+        "07027"
+      ],
+      "sources": [
+        "reg-art-182",
+        "cds-art-43",
+        "cds-art-192",
+        "cds-art-180",
+        "cds-art-72",
+        "cds-art-12",
+        "reg-art-24",
+        "reg-art-183"
+      ]
+    }
+  ]
+}

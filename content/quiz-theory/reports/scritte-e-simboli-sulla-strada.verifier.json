@@ -1,0 +1,172 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:26:04.918Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 15814,
+    "outputTokens": 1930,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0874
+  },
+  "answers": [
+    {
+      "id": 93516,
+      "answer": "V",
+      "evidence": "BUS nella zona di fermata degli autobus di linea"
+    },
+    {
+      "id": 93517,
+      "answer": "V",
+      "evidence": "TAXI dove sostano i taxi in servizio"
+    },
+    {
+      "id": 93518,
+      "answer": "V",
+      "evidence": "La scritta STOP accompagna il segnale verticale fermarsi e dare precedenza"
+    },
+    {
+      "id": 93519,
+      "answer": "V",
+      "evidence": "è dipinta in bianco una croce di Sant'Andrea con le lettere PL"
+    },
+    {
+      "id": 93520,
+      "answer": "V",
+      "evidence": "Quando le vedi, modera la velocità."
+    },
+    {
+      "id": 93521,
+      "answer": "V",
+      "evidence": "Accanto a una freccia può esserci il nome della località verso cui porta la corsia."
+    },
+    {
+      "id": 93522,
+      "answer": "F",
+      "evidence": "Con il semplice dare precedenza non c'è STOP"
+    },
+    {
+      "id": 93523,
+      "answer": "F",
+      "evidence": "Non sono regolari pubblicità, avvisi di un distributore o di una stazione di servizio"
+    },
+    {
+      "id": 93524,
+      "answer": "F",
+      "evidence": "Non sono regolari pubblicità, avvisi di un distributore o di una stazione di servizio"
+    },
+    {
+      "id": 93525,
+      "answer": "F",
+      "evidence": "né incitamenti ai ciclisti di una gara"
+    },
+    {
+      "id": 93526,
+      "answer": "F",
+      "evidence": "Un TAXI bianco non è regolare."
+    },
+    {
+      "id": 93527,
+      "answer": "F",
+      "evidence": "scritte come GIOCHI vicino ai giardini"
+    },
+    {
+      "id": 93619,
+      "answer": "V",
+      "evidence": "Croce di Sant'Andrea con le lettere PL dipinta sulla corsia, accanto a una striscia continua: passaggio a livello vicino"
+    },
+    {
+      "id": 93620,
+      "answer": "V",
+      "evidence": "la trovi sia con le barriere sia senza"
+    },
+    {
+      "id": 93621,
+      "answer": "V",
+      "evidence": "la trovi sia con le barriere sia senza"
+    },
+    {
+      "id": 93622,
+      "answer": "V",
+      "evidence": "non puoi spostarti nella parte sinistra della carreggiata"
+    },
+    {
+      "id": 93623,
+      "answer": "V",
+      "evidence": "fai attenzione ai treni che possono arrivare"
+    },
+    {
+      "id": 93624,
+      "answer": "F",
+      "evidence": "Non riguarda il tram"
+    },
+    {
+      "id": 93625,
+      "answer": "F",
+      "evidence": "la trovi sia con le barriere sia senza"
+    },
+    {
+      "id": 93626,
+      "answer": "F",
+      "evidence": "Non riguarda il tram, un parcheggio di autobus o un incrocio con un vigile."
+    },
+    {
+      "id": 93627,
+      "answer": "F",
+      "evidence": "Non riguarda il tram, un parcheggio di autobus o un incrocio con un vigile."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

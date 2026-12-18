@@ -1,0 +1,112 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:25:34.489Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 12138,
+    "outputTokens": 1142,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0558
+  },
+  "answers": [
+    {
+      "id": 93454,
+      "answer": "V",
+      "evidence": "Giallo e nero sul bordo verticale del marciapiede: divieto di sosta."
+    },
+    {
+      "id": 93455,
+      "answer": "V",
+      "evidence": "ma sulla parte verticale del gradino, quella che guarda la strada"
+    },
+    {
+      "id": 93456,
+      "answer": "V",
+      "evidence": "lungo quel tratto, su quel lato della strada, la sosta è vietata"
+    },
+    {
+      "id": 93457,
+      "answer": "V",
+      "evidence": "La fermata invece resta consentita."
+    },
+    {
+      "id": 93458,
+      "answer": "F",
+      "evidence": "Vale per tutti i veicoli: auto, taxi, autobus."
+    },
+    {
+      "id": 93459,
+      "answer": "F",
+      "evidence": "non segnala un ostacolo in mezzo alla carreggiata"
+    },
+    {
+      "id": 93460,
+      "answer": "F",
+      "evidence": "Non avvisa i pedoni del gradino"
+    },
+    {
+      "id": 93461,
+      "answer": "F",
+      "evidence": "La fermata breve è consentita: non è un divieto di fermata."
+    },
+    {
+      "id": 93509,
+      "answer": "V",
+      "evidence": "Il divieto vale per tutti, taxi e autobus compresi"
+    },
+    {
+      "id": 93510,
+      "answer": "V",
+      "evidence": "Vale per tutti i veicoli: auto, taxi, autobus."
+    },
+    {
+      "id": 93511,
+      "answer": "V",
+      "evidence": "lungo quel tratto, su quel lato della strada, la sosta è vietata"
+    },
+    {
+      "id": 93512,
+      "answer": "F",
+      "evidence": "Non è un parcheggio a pagamento"
+    },
+    {
+      "id": 93513,
+      "answer": "F",
+      "evidence": "non c'è un tempo massimo, come un'ora"
+    },
+    {
+      "id": 93514,
+      "answer": "F",
+      "evidence": "lavori in corso o una strada con diritto di precedenza"
+    },
+    {
+      "id": 93515,
+      "answer": "F",
+      "evidence": "lavori in corso o una strada con diritto di precedenza"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}
