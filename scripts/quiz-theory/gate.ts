@@ -48,6 +48,7 @@ import {
   lessonParts,
   renderLessonText,
   summarizeReport,
+  supportItems,
 } from '../../lib/autoscuole/quiz-theory-gate';
 import { decodeEntities } from '../../lib/autoscuole/quiz-theory-text';
 import {
@@ -179,10 +180,7 @@ async function runTopic(slug: string, ctx: { proposals: ChapterProposal[]; sourc
       opts,
       usage,
     );
-    const rules = draft.blocks.flatMap((b, index) =>
-      b.type === 'rule' ? [{ index, text: String(b.text), quote: String((b.source as { quote: string }).quote) }] : [],
-    );
-    const support = await judgeSupport(rules, opts, usage);
+    const support = await judgeSupport(supportItems(draft), opts, usage);
     verifier = { model: verifiedBy, answers, support };
   }
   // --dry-run: niente file né DB (stampa e basta).
@@ -206,7 +204,8 @@ async function runTopic(slug: string, ctx: { proposals: ChapterProposal[]; sourc
   for (const f of report.failures) console.log(`  - ${f}`);
   for (const q of report.quotes.items.filter((x) => !x.found)) console.log(`    citazione non trovata: blocco ${q.index ?? 'programma'} (${q.source} ${q.ref}) ${q.problem ?? ''}`);
   for (const m of report.questions?.misses ?? []) console.log(`    ${m.id} [${m.code}] atteso ${m.expected}, dato ${m.got}: ${m.reason}${m.evidence ? ` — «${m.evidence}»` : ''}`);
-  for (const s of report.support?.notSupported ?? []) console.log(`    regola ${s.index} non sostenuta: ${s.note}`);
+  for (const s of report.support?.notSupported ?? []) console.log(`    ${s.claim ? `affermazione ${s.claim}` : `regola ${s.index}`} non sostenuta: ${s.note}`);
+  for (const w of report.warnings) console.log(`    avviso: ${w}`);
   if (verifier) console.log(`  verificatore: ${usage.calls} chiamate, ${usage.inputTokens} token in, ${usage.outputTokens} out${usage.listCostUsd !== undefined ? ` (stima a listino ${usage.listCostUsd} $, coperta dall'abbonamento)` : ''}`);
 
   if (!writeDb) return report.passed;
@@ -232,7 +231,7 @@ async function runTopic(slug: string, ctx: { proposals: ChapterProposal[]; sourc
     ref: q.ref,
     quote: q.quote,
     textHash: q.textHash,
-    kind: q.index === null ? 'program' : 'rule',
+    kind: q.index === null ? 'program' : q.claim ? 'claim' : 'rule',
   }));
 
   const [chapterRow] = (await sql`SELECT id FROM "QuizChapter" WHERE "chapterNumber" = ${draft.chapterNumber}`) as { id: string }[];

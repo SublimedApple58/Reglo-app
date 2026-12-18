@@ -174,8 +174,12 @@ Le 5 domande hanno avuto risposta il 18/12/2026: vedi «Decisioni di Tiziano» i
   - **fase 0** (18/12): anteprime in `/tmp/hiro-anteprime/aula-lezioni/` (`lezione-in-aula.html`, `lezione-di-studio.html`, catture in `shot/`). Slide approvate senza voce; testo di studio approvato, impaginazione da rifare;
   - via la voce dal piano: formato (b), esempio (c), pipeline e gate (e), fasi.
   - **fase 0b** (18/12): 2 impaginazioni in `/tmp/hiro-anteprime/aula-lezioni/studio-layout/`; scelta B «a passi», tolto il «N di 5».
-- **In corso**: fase 1.
-- **Prossimo passo**: fase 1: schema Zod della lezione in aula (solo slide) e dei `claims`, adeguamento di `scripts/quiz-theory/gate.ts` (90% sulla lezione di studio, controlli sulle slide), pilota completo sull'argomento 2.
+- **In corso**: fase 1, divisa in 4 passi:
+  - 1a ✅ formato e gate: `lib/aula/lesson-content.ts` (schema Zod della lezione in aula, solo slide, `claims`, controlli: copertina/recap/quiz, codici del listato coperti, avvisi su parole e slide), `scripts/aula-lezioni/gate.ts` (citazioni nelle fonti, figure, scene, verificatore `claude -p` su affermazioni e slide); `lib/autoscuole/quiz-theory-gate.ts` → gate-v2 (soglia 90%, `format: "studio-v2"` con forma a passi e `claims`, avvisi di lunghezza, claims in `sourceRefs` kind `claim`). Test: `tests/unit/aula/lesson-content.test.ts`, `tests/unit/autoscuole/quiz-theory-gate.test.ts`;
+  - 1b lezione di studio dei 13 temi dell'argomento 2 riscritta (`content/quiz-theory/drafts/*.json`, `format: "studio-v2"`), gate su dev;
+  - 1c lezione in aula `content/aula-lezioni/ch02.json`, gate;
+  - 1d anteprime per la lettura di Tiziano: lezione di studio a passi generata dai file, slide della lezione in aula.
+- **Prossimo passo**: 1b, a partire da `passaggi-a-livello` (testo approvato; le parti su croce e pannelli vanno al tema `croce-di-sant-andrea`, che ha quei codici).
 - **Decisioni**:
   - lezione di studio riscritta, lezione in aula separata;
   - lezione in aula = solo slide, niente testo per il docente;
@@ -188,4 +192,4 @@ Le 5 domande hanno avuto risposta il 18/12/2026: vedi «Decisioni di Tiziano» i
   - niente API a pagamento, solo `claude -p` in abbonamento;
   - nelle anteprime le scene nuove usano lo stesso linguaggio delle scene di oggi (tavola grigia, auto rossa con alone, passi numerati).
 - **Da scrivere nei doc**: le «Fonti» delle copie delle autoscuole leggono solo i blocchi `rule` (fatto del 7/12, REG-978) → `docs/features/quiz-theory.md`.
-- **File toccati**: `plans/quiz/008-aula-lezioni-in-aula.md` (le anteprime stanno fuori dal repo).
+- **File toccati**: `plans/quiz/008-aula-lezioni-in-aula.md`, `lib/aula/lesson-content.ts`, `scripts/aula-lezioni/gate.ts`, `lib/autoscuole/quiz-theory-gate.ts`, `scripts/quiz-theory/gate.ts`, i due test (le anteprime stanno fuori dal repo).

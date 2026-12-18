@@ -12,21 +12,38 @@
  *   2. Citazioni: ogni `rule` (e ogni riferimento al programma d'esame) cita
  *      una fonte con snapshot salvato e la citazione compare nel testo.
  *   3. Niente testo dalle QuizHint: nessuna sequenza di 8 parole in comune.
- *   4. Copertura: il verificatore, leggendo SOLO la lezione, risponde giusto al
- *      100% delle domande del tema, indicando il passo della lezione che usa.
- *   5. Sostegno: per ogni `rule` il verificatore dice che la citazione la sostiene.
+ *   4. Copertura: il verificatore, leggendo SOLO la lezione, risponde giusto
+ *      ad almeno il 90% delle domande del tema (piano 008, decisione 3: il resto
+ *      lo copre il quiz del tema), indicando il passo della lezione che usa.
+ *   5. Sostegno: per ogni `rule` e ogni affermazione in `claims` il verificatore
+ *      dice che la citazione la sostiene.
+ *
+ * Piano 008 (lezione di studio «a passi»): le bozze con `format: "studio-v2"`
+ * sono discorsive, con le fonti in `claims` (non a schermo) invece che nei
+ * blocchi `rule`, e una forma fissa: testo d'apertura, sezioni con titolo,
+ * ultima sezione «Ricorda» con 2–4 punti. Le lunghezze danno avvisi, non bocciano.
  */
 import { createHash } from 'crypto';
 import { theoryBlocksSchema } from './quiz-theory-blocks';
 import { normalizeForQuote, quoteFoundIn } from './quiz-theory-text';
 
-export const GATE_VERSION = 'gate-v1';
+export const GATE_VERSION = 'gate-v2';
+/** Quota minima di domande del tema a cui si risponde leggendo solo la lezione (piano 008). */
+export const COVERAGE_THRESHOLD = 0.9;
+/** Lezione di studio v2: lunghezza di riferimento (oltre = avviso). */
+export const STUDY_MAX_CHARS = 2500;
 /** Sequenze di parole in comune con le QuizHint oltre le quali il testo è considerato copiato. */
 export const HINT_SHINGLE_WORDS = 8;
 
 /** Fonte nella bozza: slug del file in content/quiz-theory/sources (l'uuid si mette al caricamento). */
 export type DraftSourceRef = { source: string; ref: string; quote: string };
 export type DraftBlock = Record<string, unknown> & { type: string };
+/**
+ * Affermazione normativa della lezione con la sua fonte (piano 008). Non si
+ * mostra sotto la frase: serve al gate e finisce in `sourceRefs` (kind "claim"),
+ * da cui la sala quiz ricava la riga «Fonti» del tema.
+ */
+export type DraftClaim = { id: string; text: string; source: string; ref: string; quote: string };
 
 /**
  * Bozza di un tema (content/quiz-theory/drafts/<slug>.json).
@@ -42,6 +59,9 @@ export type TheoryDraft = {
   inputs?: string;
   basis?: 'law' | 'listato';
   programRefs?: DraftSourceRef[];
+  /** "studio-v2" = lezione di studio riscritta (piano 008). */
+  format?: 'studio-v2';
+  claims?: DraftClaim[];
   blocks: DraftBlock[];
 };
 
@@ -99,12 +119,64 @@ export function checkStructure(d: TheoryDraft): string[] {
     });
     if (!d.programRefs?.length) issues.push('tema «da listato» senza il punto del programma d\'esame (programRefs)');
   }
+  if (d.format === 'studio-v2') issues.push(...checkStudyShape(d));
   return issues;
 }
 
+/** Forma della lezione di studio «a passi»: ogni titolo apre un passo, l'ultimo è «Ricorda». */
+export function checkStudyShape(d: Pick<TheoryDraft, 'blocks' | 'claims'>): string[] {
+  const issues: string[] = [];
+  const b = d.blocks;
+  if (b[0]?.type !== 'text') issues.push('0: la lezione deve aprirsi con un testo (primo passo, sotto il titolo del tema)');
+  const headings = b.flatMap((x, i) => (x.type === 'heading' ? [i] : []));
+  if (headings.length < 2 || headings.length > 6) issues.push(`servono da 2 a 6 sezioni con titolo (ce ne sono ${headings.length})`);
+  const last = headings[headings.length - 1];
+  if (last === undefined || String(b[last].text).trim() !== 'Ricorda') issues.push('l\'ultima sezione deve essere «Ricorda»');
+  else {
+    const tail = b.slice(last + 1);
+    const items = tail.length === 1 && tail[0].type === 'bullets' ? (tail[0].items as string[]) : null;
+    if (!items || items.length < 2 || items.length > 4) issues.push('«Ricorda»: un solo elenco da 2 a 4 punti');
+  }
+  headings.forEach((h) => {
+    if (b[h + 1] === undefined || b[h + 1].type === 'heading') issues.push(`${h}: sezione vuota`);
+  });
+  b.forEach((x, i) => {
+    if (x.type === 'quizTrap' || x.type === 'quizRef') issues.push(`${i}: blocco ${x.type} non previsto nella lezione di studio v2`);
+  });
+  const ids = new Set<string>();
+  for (const c of d.claims ?? []) {
+    if (!/^[a-z0-9-]+$/.test(c.id)) issues.push(`claim ${c.id}: id non valido`);
+    if (ids.has(c.id)) issues.push(`claim ${c.id}: id doppio`);
+    ids.add(c.id);
+    if (!c.text?.trim()) issues.push(`claim ${c.id}: testo mancante`);
+  }
+  if (!d.claims?.length) issues.push('nessuna affermazione con fonte (claims)');
+  return issues;
+}
+
+/** Avvisi (non bocciano): lunghezza della lezione di studio v2. */
+export function studyWarnings(d: Pick<TheoryDraft, 'title' | 'blocks' | 'format'>): string[] {
+  if (d.format !== 'studio-v2') return [];
+  const chars = renderLessonText({ title: '', blocks: d.blocks }).length;
+  return chars > STUDY_MAX_CHARS ? [`lezione lunga ${chars} caratteri (riferimento ${STUDY_MAX_CHARS})`] : [];
+}
+
+/** Coppie affermazione–citazione da far giudicare: blocchi `rule` (indice del blocco) e `claims` (1000 + posizione). */
+export const CLAIM_INDEX_BASE = 1000;
+export function supportItems(d: Pick<TheoryDraft, 'blocks' | 'claims'>): { index: number; text: string; quote: string; label: string }[] {
+  return [
+    ...d.blocks.flatMap((b, index) =>
+      b.type === 'rule' ? [{ index, text: String(b.text), quote: String((b.source as DraftSourceRef).quote), label: `regola ${index}` }] : [],
+    ),
+    ...(d.claims ?? []).map((c, i) => ({ index: CLAIM_INDEX_BASE + i, text: c.text, quote: c.quote, label: `affermazione ${c.id}` })),
+  ];
+}
+
 export type QuoteCheck = {
-  /** Indice del blocco `rule`, oppure null per un riferimento al programma d'esame. */
+  /** Indice del blocco `rule` (o CLAIM_INDEX_BASE + posizione per i `claims`), oppure null per un riferimento al programma d'esame. */
   index: number | null;
+  /** id dell'affermazione, per i `claims`. */
+  claim?: string;
   source: string;
   ref: string;
   quote: string;
@@ -131,6 +203,7 @@ export function checkQuotes(d: TheoryDraft, sources: Map<string, SourceText>): Q
   };
   return [
     ...d.blocks.flatMap((b, i) => (b.type === 'rule' ? [one(i, b.source as DraftSourceRef)] : [])),
+    ...(d.claims ?? []).map((c, i) => ({ ...one(CLAIM_INDEX_BASE + i, c), claim: c.id })),
     ...(d.programRefs ?? []).map((r) => one(null, r)),
   ];
 }
@@ -185,11 +258,15 @@ export type GateReport = {
   questions: {
     ok: number;
     total: number;
+    /** Quota minima per passare; le domande mancate sotto la soglia restano al quiz del tema. */
+    threshold: number;
     misses: { id: number; code: string; expected: 'V' | 'F'; got: string; evidence?: string; reason: string }[];
   } | null;
   quotes: { found: number; total: number; items: QuoteCheck[] };
-  support: { ok: number; total: number; notSupported: { index: number; note: string }[] } | null;
+  support: { ok: number; total: number; notSupported: { index: number; claim?: string; note: string }[] } | null;
   structure: string[];
+  /** Avvisi che non bocciano (lunghezze). */
+  warnings: string[];
   hintOverlap: { sharedEightWordSequences: number; examples: string[] };
   /** Perché non passa (vuoto se passa). */
   failures: string[];
@@ -229,13 +306,14 @@ export function evaluateGate(input: {
       else if (!evidenceInLesson(a.evidence, parts))
         misses.push({ id: q.id, code: q.code, expected, got: a.answer, evidence: a.evidence, reason: 'passo citato non presente nella lezione' });
     }
-    coverage = { ok: questions.length - misses.length, total: questions.length, misses };
+    coverage = { ok: questions.length - misses.length, total: questions.length, threshold: COVERAGE_THRESHOLD, misses };
 
     const ruleIdx = quotes.filter((q) => q.index !== null).map((q) => q.index as number);
     const sup = new Map(verifier.support.map((s) => [s.index, s]));
+    const claimId = new Map(quotes.filter((q) => q.claim).map((q) => [q.index as number, q.claim as string]));
     const notSupported = ruleIdx
       .filter((i) => sup.get(i)?.supported !== true)
-      .map((i) => ({ index: i, note: sup.get(i)?.note ?? 'nessun giudizio' }));
+      .map((i) => ({ index: i, ...(claimId.has(i) ? { claim: claimId.get(i) } : {}), note: sup.get(i)?.note ?? 'nessun giudizio' }));
     support = { ok: ruleIdx.length - notSupported.length, total: ruleIdx.length, notSupported };
   } else failures.push('verificatore non eseguito');
 
@@ -244,8 +322,9 @@ export function evaluateGate(input: {
   const quotesFound = quotes.filter((q) => q.found).length;
   if (quotesFound < quotes.length) failures.push(`citazioni non trovate: ${quotes.length - quotesFound}`);
   if (copied.length) failures.push(`testo in comune con le QuizHint: ${copied.length} sequenze`);
-  if (coverage && coverage.ok < coverage.total) failures.push(`domande: ${coverage.ok}/${coverage.total}`);
-  if (support && support.ok < support.total) failures.push(`regole non sostenute: ${support.total - support.ok}`);
+  if (coverage && coverage.ok < Math.ceil(coverage.total * COVERAGE_THRESHOLD - 1e-9))
+    failures.push(`domande: ${coverage.ok}/${coverage.total} (serve il ${Math.round(COVERAGE_THRESHOLD * 100)}%)`);
+  if (support && support.ok < support.total) failures.push(`affermazioni non sostenute: ${support.total - support.ok}`);
 
   return {
     gate: GATE_VERSION,
@@ -258,6 +337,7 @@ export function evaluateGate(input: {
     quotes: { found: quotesFound, total: quotes.length, items: quotes },
     support,
     structure,
+    warnings: studyWarnings(draft),
     hintOverlap: { sharedEightWordSequences: copied.length, examples: copied.slice(0, 20) },
     failures,
   };
@@ -265,7 +345,9 @@ export function evaluateGate(input: {
 
 /** Riga di sintesi del rapporto («41/41 domande, 8/8 citazioni trovate, 8/8 sostenute»). */
 export function summarizeReport(r: GateReport): string {
-  const q = r.questions ? `${r.questions.ok}/${r.questions.total} domande` : 'domande: non verificate';
+  const q = r.questions
+    ? `${r.questions.ok}/${r.questions.total} domande${r.questions.ok < r.questions.total ? ` (${r.questions.total - r.questions.ok} al quiz del tema)` : ''}`
+    : 'domande: non verificate';
   const s = r.support ? `${r.support.ok}/${r.support.total} sostenute` : 'sostegno: non verificato';
   return `${r.passed ? 'PASSA' : 'NON PASSA'} — ${q}, ${r.quotes.found}/${r.quotes.total} citazioni trovate, ${s}, struttura ${r.structure.length ? 'ko' : 'ok'}, ${r.hintOverlap.sharedEightWordSequences} sequenze dalle QuizHint`;
 }
