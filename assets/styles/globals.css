@@ -458,16 +458,6 @@
   }
 }
 
-/* Entrata in dissolvenza (puntini di caricamento sulla voce «Reglo Aula») */
-@keyframes fade-in-150 {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 /* Skeleton shimmer — sweep di luce sui placeholder (skeleton "vivi") */
 @keyframes skeleton-shimmer {
   0% {
@@ -638,4 +628,12 @@
 @keyframes round-sheet-up-out {
   from { opacity: 1; transform: none; filter: blur(0); }
   to { opacity: 0; transform: perspective(1200px) translate3d(0, 50px, -50px) scale(0.98); filter: blur(4px); }
+}
+
+/* Passaggio web app ↔ Reglo Aula (components/aula-v2/navigation.ts):
+   dissolvenza incrociata di 200 ms, solo opacity. */
+html[data-crossfade]::view-transition-old(root),
+html[data-crossfade]::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }

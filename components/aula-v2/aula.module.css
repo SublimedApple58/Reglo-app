@@ -3361,28 +3361,3 @@
   background: var(--lime-soft);
   color: var(--lime-ink);
 }
-
-/* «Torna a Reglo»: al tocco il testo sfuma via e i puntini entrano al centro
-   (150 ms); il pulsante non cambia misura. */
-.leaveLabel {
-  transition: opacity 150ms ease-out;
-}
-.leaving .leaveLabel {
-  opacity: 0;
-}
-.leaveDots {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  animation: leaveDotsIn 150ms ease-out both;
-}
-@keyframes leaveDotsIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}

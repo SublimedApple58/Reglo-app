@@ -4,6 +4,7 @@ import type { ReactElement, ReactNode } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { pageTransition } from "@/lib/motion";
+import { isCrossfading } from "@/components/aula-v2/navigation";
 
 /**
  * Lightweight page wrapper without sidebar dependency.
@@ -38,7 +39,8 @@ export function PageWrapper({
       <motion.section
         className="flex flex-1 flex-col"
         variants={pageTransition}
-        initial="initial"
+        // Di ritorno da Aula c'è già la dissolvenza incrociata: niente seconda entrata.
+        initial={isCrossfading() ? false : "initial"}
         animate="animate"
       >
         {children}

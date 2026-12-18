@@ -3,9 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { leaveSpace, prefetchFull, spaceReturnHref } from "@/components/Layout/space-transition";
 import { Button, cx } from "@/components/sala-quiz/ui";
-import { LoadingDots } from "@/components/ui/loading-dots";
+import { aulaReturnHref, crossfadeTo } from "./navigation";
 import s from "@/components/sala-quiz/sala.module.css";
 import a from "./aula.module.css";
 import { AulaBase, useAulaBase } from "./base";
@@ -20,27 +19,21 @@ export { AulaBase, useAulaBase };
 export function AulaShell({ school, children }: { school: string; children: ReactNode }) {
   const BASE = useAulaBase();
   const router = useRouter();
-  // «Torna a Reglo»: puntini sul pulsante finché la pagina da cui si era
-  // entrati non è piena, poi il pannello si richiude nel menu
-  // (`components/Layout/space-transition.ts`).
-  const [leaving, setLeaving] = useState(false);
+  // «Torna a Reglo»: dissolvenza incrociata verso la pagina da cui si era
+  // entrati (`./navigation.ts`).
   const home = `${BASE.replace(/\/aula$/, "")}/user/autoscuole`;
-  // La pagina di ritorno è già pronta quando si tocca «Torna a Reglo».
+  // Rotta e codice della scheda di ritorno in anticipo: al ritorno la pagina
+  // arriva già con la sua scheda, senza il segnaposto del caricamento.
   useEffect(() => {
-    const ret = spaceReturnHref(home);
-    prefetchFull(router, ret);
-    // Anche il codice della scheda di ritorno: si accorcia il caricamento.
+    const ret = aulaReturnHref(home);
+    router.prefetch(ret);
     if (ret.split("?")[0] === home) {
       const tab = new URLSearchParams(ret.split("?")[1] ?? "").get("tab");
       if (tab === "students") void import("@/components/pages/Autoscuole/AutoscuoleStudentsPage");
       else if (!tab || tab === "agenda") void import("@/components/pages/Autoscuole/AutoscuoleAgendaPage");
     }
   }, [router, home]);
-  const back = () => {
-    if (leaving) return;
-    setLeaving(true);
-    void leaveSpace(() => router.push(spaceReturnHref(home)));
-  };
+  const back = () => crossfadeTo(() => router.push(aulaReturnHref(home)));
   return (
     <div className={s.root}>
       <header className={s.top}>
@@ -50,15 +43,8 @@ export function AulaShell({ school, children }: { school: string; children: Reac
           Aula
           <span className={s.school}>{school}</span>
         </Link>
-        {/* Al tocco il testo sfuma via e i puntini entrano al centro (150 ms):
-            il pulsante non cambia misura. */}
-        <Button variant="outline" size="pill" onClick={back} className={cx(leaving && a.leaving)}>
-          <span className={a.leaveLabel}>Torna a Reglo</span>
-          {leaving ? (
-            <span className={a.leaveDots}>
-              <LoadingDots />
-            </span>
-          ) : null}
+        <Button variant="outline" size="pill" onClick={back}>
+          Torna a Reglo
         </Button>
       </header>
       {children}

@@ -55,8 +55,7 @@ import {
   isServiceActive,
 } from "@/lib/services";
 import { isInstructor, isOwner } from "@/lib/autoscuole/roles";
-import { enterSpace, prefetchFull, spaceArrived } from "@/components/Layout/space-transition";
-import { LoadingDots } from "@/components/ui/loading-dots";
+import { crossfadeArrived, crossfadeTo, rememberAulaReturn } from "@/components/aula-v2/navigation";
 import { ATTIVA_REGLO_URL } from "@/components/pages/Autoscuole/locked/locked-features";
 import { LockedMenuItem } from "@/components/pages/Autoscuole/locked/LockedMenuItem";
 import { cn } from "@/lib/utils";
@@ -230,12 +229,9 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
     !affiliateReduced &&
     isAulaEnabled(company?.services ?? null) &&
     (isOwner(aulaRole) || isInstructor(aulaRole));
-  const menuButtonRef = React.useRef<HTMLButtonElement>(null);
-  // «Reglo Aula» toccata: puntini sulla voce finché Aula non è tutta pronta.
-  const [aulaLoading, setAulaLoading] = React.useState(false);
-  // Di ritorno da Aula: a pagina piena il pannello si richiude nel menu.
+  // Di ritorno da Aula: la pagina è montata, parte la dissolvenza incrociata.
   React.useEffect(() => {
-    void spaceArrived(menuButtonRef.current);
+    crossfadeArrived();
   }, []);
 
   return (
@@ -365,12 +361,11 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
               <DropdownMenu
                 modal={false}
                 onOpenChange={(open) => {
-                  if (open && aulaVisible) prefetchFull(router, aulaHref);
+                  if (open && aulaVisible) router.prefetch(aulaHref);
                 }}
               >
                 <DropdownMenuTrigger asChild>
                   <button
-                    ref={menuButtonRef}
                     type="button"
                     className="relative flex h-[38px] w-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f0f0f0] transition-colors hover:bg-[#e6e6e6]"
                     aria-label="Menu"
@@ -389,37 +384,20 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                   {aulaVisible ? (
                     <>
                       <DropdownMenuItem
-                        onSelect={(e) => {
-                          // Il menu resta aperto coi puntini sulla voce mentre Aula si carica.
-                          e.preventDefault();
-                          if (aulaLoading) return;
-                          setAulaLoading(true);
-                          void enterSpace(e.currentTarget as Element, () => router.push(aulaHref));
+                        onSelect={() => {
+                          rememberAulaReturn();
+                          crossfadeTo(() => router.push(aulaHref));
                         }}
-                        className="relative cursor-pointer rounded-xl px-3 py-2"
+                        className="cursor-pointer gap-3 rounded-xl px-3 py-2"
                       >
-                        {/* Al tocco il contenuto sfuma via e i puntini entrano al
-                            centro (150 ms): la voce non cambia misura. */}
-                        <span
-                          className={cn(
-                            "flex items-center gap-3 transition-opacity duration-150 ease-out",
-                            aulaLoading && "opacity-0",
-                          )}
-                        >
-                          <Image
-                            src="/images/nav/aula-3d.png"
-                            alt=""
-                            width={28}
-                            height={28}
-                            className="-my-0.5 block h-7 w-7 object-contain"
-                          />
-                          <span className="text-[15px] font-medium">Reglo Aula</span>
-                        </span>
-                        {aulaLoading ? (
-                          <span className="pointer-events-none absolute inset-0 grid place-items-center text-foreground animate-[fade-in-150_150ms_ease-out_both]">
-                            <LoadingDots />
-                          </span>
-                        ) : null}
+                        <Image
+                          src="/images/nav/aula-3d.png"
+                          alt=""
+                          width={28}
+                          height={28}
+                          className="-my-0.5 block h-7 w-7 object-contain"
+                        />
+                        <span className="text-[15px] font-medium">Reglo Aula</span>
                       </DropdownMenuItem>
                       <DropdownMenuSeparator className="my-2 bg-[#ededed]" />
                     </>
