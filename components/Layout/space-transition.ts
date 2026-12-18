@@ -3,160 +3,176 @@
 /**
  * Passaggio fra la web app e uno spazio a tutto schermo (Reglo Aula).
  *
- * Il velo è un pannello bianco a tutto schermo, ritagliato con `clip-path`:
- * il suo contenuto (lo skeleton dello spazio, con la stessa impalcatura della
- * pagina vera) resta impaginato a schermo intero mentre il ritaglio si apre o
- * si chiude, e un `drop-shadow` sul contenitore ne disegna il bordo.
+ * Al tocco compare una schermata di caricamento bianca a tutto schermo con i
+ * tre puntini (150 ms), poi si naviga. La schermata resta finché la pagina
+ * d'arrivo non è COMPLETAMENTE pronta: niente segnaposto né skeleton, font e
+ * immagini visibili caricati, nessuna animazione d'ingresso in corso, DOM
+ * fermo. Solo allora sfuma (200 ms) e la pagina appare già tutta al suo posto.
+ * Vale all'andata («Reglo Aula» nel menu) e al ritorno («Torna a Reglo»).
  *
- * Ingresso: il pannello si apre dalla voce del menu a tutto schermo (260 ms,
- * niente overshoot) mentre lo skeleton entra in dissolvenza; a pannello pieno
- * si naviga; montato lo spazio, il velo sfuma e lo scopre (220 ms).
- * Uscita: il velo, con lo skeleton, entra in dissolvenza sopra lo spazio
- * (200 ms); si torna alla pagina da cui si era entrati; quando la pagina ha
- * qualcosa da mostrare (niente segnaposto `data-space-pending`) il pannello si
- * richiude dentro il bottone del menu.
- *
- * Il velo è fuori da React, appeso a <body>: sopravvive al cambio di layout.
- * Niente `prefers-reduced-motion`: le animazioni restano sempre.
+ * La schermata è fuori da React, appesa a <body>: sopravvive al cambio di
+ * layout. Niente `prefers-reduced-motion`: le animazioni restano sempre.
  */
 
-import { useState } from "react";
-
-const VEIL_ID = "reglo-space-veil";
+const LOADER_ID = "reglo-space-loader";
 const RETURN_KEY = "reglo-aula-return";
 const EASE = "cubic-bezier(0.2, 0, 0, 1)";
-const GROW_MS = 260;
-const FADE_MS = 220;
-const COVER_MS = 200;
-const READY_MAX_MS = 1200;
-const SAFETY_MS = 8000;
-const SHADOW = "drop-shadow(0 12px 32px rgba(0,0,0,0.16)) drop-shadow(0 0 1px rgba(0,0,0,0.08))";
-const NO_SHADOW = "drop-shadow(0 0 0 rgba(0,0,0,0)) drop-shadow(0 0 0 rgba(0,0,0,0))";
-
-/** Riempie il pannello (es. lo skeleton di Aula); restituisce come svuotarlo. */
-export type VeilFill = (panel: HTMLElement) => () => void;
-
-type Veil = { root: HTMLDivElement; panel: HTMLDivElement; content: HTMLDivElement };
+const IN_MS = 150;
+const OUT_MS = 200;
+const QUIET_MS = 160;
+const MAX_WAIT_MS = 4000;
+const SAFETY_MS = 10000;
 
 let safety: ReturnType<typeof setTimeout> | null = null;
-let growing: Promise<unknown> = Promise.resolve();
-let unfill: (() => void) | null = null;
 
-const FULL = "inset(0px 0px 0px 0px round 0px)";
-const inset = (r: DOMRect | null, radius: number) =>
-  r
-    ? `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round ${radius}px)`
-    : FULL;
-
-function current(): Veil | null {
-  const root = document.getElementById(VEIL_ID) as HTMLDivElement | null;
-  if (!root) return null;
-  const panel = root.firstElementChild as HTMLDivElement;
-  return { root, panel, content: panel.firstElementChild as HTMLDivElement };
-}
-
-function veil(fill?: VeilFill): Veil {
-  let v = current();
-  if (!v) {
-    const root = document.createElement("div");
-    root.id = VEIL_ID;
-    root.setAttribute("aria-hidden", "true");
-    Object.assign(root.style, { position: "fixed", inset: "0", zIndex: "2147483000", pointerEvents: "auto" });
-    const panel = document.createElement("div");
-    Object.assign(panel.style, {
-      position: "absolute",
+function loader(): HTMLDivElement {
+  let el = document.getElementById(LOADER_ID) as HTMLDivElement | null;
+  if (!el) {
+    el = document.createElement("div");
+    el.id = LOADER_ID;
+    el.setAttribute("role", "status");
+    el.setAttribute("aria-label", "Caricamento");
+    Object.assign(el.style, {
+      position: "fixed",
       inset: "0",
+      zIndex: "2147483000",
       background: "#ffffff",
-      overflow: "hidden",
-      clipPath: FULL,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "8px",
+      pointerEvents: "auto",
     });
-    const content = document.createElement("div");
-    Object.assign(content.style, { position: "absolute", inset: "0" });
-    panel.appendChild(content);
-    root.appendChild(panel);
-    document.body.appendChild(root);
-    v = { root, panel, content };
+    for (let i = 0; i < 3; i++) {
+      const dot = document.createElement("span");
+      Object.assign(dot.style, { width: "9px", height: "9px", borderRadius: "999px", background: "#222222" });
+      dot.animate(
+        [
+          { transform: "scale(0.4)", opacity: 0.35 },
+          { transform: "scale(1)", opacity: 1, offset: 0.4 },
+          { transform: "scale(0.4)", opacity: 0.35, offset: 0.8 },
+          { transform: "scale(0.4)", opacity: 0.35 },
+        ],
+        { duration: 1000, delay: i * 160, iterations: Infinity, easing: "ease-in-out" },
+      );
+      el.appendChild(dot);
+    }
+    document.body.appendChild(el);
   }
-  for (const el of [v.root, v.panel, v.content]) el.getAnimations().forEach((a) => a.cancel());
-  if (fill && !unfill) unfill = fill(v.content);
-  // Se la navigazione non arriva mai, il velo non deve restare a coprire.
+  el.getAnimations().forEach((a) => a.cancel());
   if (safety) clearTimeout(safety);
-  safety = setTimeout(removeVeil, SAFETY_MS);
-  return v;
+  safety = setTimeout(removeLoader, SAFETY_MS);
+  return el;
 }
 
-function removeVeil() {
+function removeLoader() {
   if (safety) clearTimeout(safety);
   safety = null;
-  const u = unfill;
-  unfill = null;
-  document.getElementById(VEIL_ID)?.remove();
-  u?.();
+  document.getElementById(LOADER_ID)?.remove();
 }
 
-const twoFrames = (fn: () => void) => requestAnimationFrame(() => requestAnimationFrame(fn));
+/** Copre con la schermata di caricamento, poi `go()` naviga. */
+function cover(go: () => void) {
+  const el = loader();
+  el.dataset.phase = "loading";
+  const a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: IN_MS, easing: EASE });
+  a.onfinish = go;
+}
 
-/** Entra nello spazio: il pannello si apre dalla voce toccata, poi `go()` naviga. */
-export function enterSpace(from: Element | null, go: () => void, fill?: VeilFill) {
+/** Entra nello spazio dalla web app. */
+export function enterSpace(go: () => void) {
   try {
     sessionStorage.setItem(RETURN_KEY, location.pathname + location.search);
   } catch {
     /* storage non disponibile: «Torna a Reglo» porterà all'agenda */
   }
-  const v = veil(fill);
-  v.root.dataset.phase = "enter";
-  const r = from?.getBoundingClientRect() ?? null;
-  const grow = v.panel.animate([{ clipPath: inset(r, 12) }, { clipPath: FULL }], { duration: GROW_MS, easing: EASE });
-  v.root.animate([{ filter: SHADOW }, { filter: SHADOW, offset: 0.8 }, { filter: NO_SHADOW }], {
-    duration: GROW_MS,
-    easing: EASE,
-  });
-  // Lo skeleton entra mentre il pannello si apre: niente pannello vuoto.
-  v.content.animate([{ opacity: 0 }, { opacity: 0, offset: 0.15 }, { opacity: 1 }], {
-    duration: GROW_MS,
-    easing: EASE,
-  });
-  growing = grow.finished.catch(() => undefined);
-  // Si naviga solo a pannello pieno: se lo spazio (precaricato) si montasse
-  // prima, spunterebbe dagli angoli ancora scoperti.
-  grow.onfinish = go;
+  cover(go);
 }
 
-/**
- * Porta a fine, sotto il velo, le animazioni d'ingresso della pagina appena
- * montata (es. la cascata della home di Aula): mentre il velo sfuma la pagina
- * è ferma al suo posto e coincide con lo skeleton, niente testi sdoppiati. Le
- * animazioni infinite (lo skeleton che respira) restano.
- */
-function settlePage() {
-  for (const anim of document.getAnimations()) {
-    const target = (anim.effect as KeyframeEffect | null)?.target as Element | null;
-    if (!target || target.closest(`#${VEIL_ID}`)) continue;
-    const end = anim.effect?.getComputedTiming().endTime;
-    if (typeof end === "number" && Number.isFinite(end)) anim.finish();
+/** Esce dallo spazio verso la pagina da cui si era entrati. */
+export function leaveSpace(go: () => void) {
+  cover(go);
+}
+
+const outside = (n: Node | null) => {
+  if (!n) return false;
+  const el = n instanceof Element ? n : n.parentElement;
+  return !el?.closest(`#${LOADER_ID}`);
+};
+
+function inViewport(el: Element) {
+  const r = el.getBoundingClientRect();
+  return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+}
+
+/** La pagina sotto è tutta pronta: niente che carichi o si muova dopo. */
+function pageSettled(lastMutation: number): boolean {
+  if (performance.now() - lastMutation < QUIET_MS) return false;
+  if (document.querySelector("[data-space-pending]")) return false;
+  for (const sk of document.querySelectorAll('[data-slot="skeleton"]')) if (inViewport(sk)) return false;
+  for (const img of Array.from(document.images)) {
+    if (!outside(img) || !inViewport(img)) continue;
+    if (!img.complete) return false;
+  }
+  for (const a of document.getAnimations()) {
+    if (!outside((a.effect as KeyframeEffect | null)?.target ?? null)) continue;
+    const end = a.effect?.getComputedTiming().endTime;
+    if (a.playState === "running" && typeof end === "number" && Number.isFinite(end)) return false;
+  }
+  return true;
+}
+
+/** Ferma al suo posto ciò che è ancora in movimento sotto la schermata. */
+function finishPageAnimations() {
+  for (const a of document.getAnimations()) {
+    if (!outside((a.effect as KeyframeEffect | null)?.target ?? null)) continue;
+    const end = a.effect?.getComputedTiming().endTime;
+    if (typeof end === "number" && Number.isFinite(end)) a.finish();
   }
 }
 
-/** Lo spazio è montato: il velo (se c'è, entrando) sfuma e lo scopre. */
-export function revealSpace() {
-  const v = current();
-  if (!v || v.root.dataset.phase !== "enter") return;
-  v.root.dataset.phase = "reveal";
-  void growing.then(() =>
-    twoFrames(() => {
-      settlePage();
-      const a = v.root.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_MS, easing: EASE, fill: "forwards" });
-      a.onfinish = removeVeil;
-    }),
-  );
+/**
+ * La pagina d'arrivo è montata (Aula o la shell della web app): quando è
+ * tutta pronta, la schermata di caricamento sfuma. Senza schermata (es. tasto
+ * indietro del browser) non fa niente.
+ */
+export function revealWhenReady() {
+  const el = document.getElementById(LOADER_ID) as HTMLDivElement | null;
+  if (!el || el.dataset.phase !== "loading") return;
+  el.dataset.phase = "waiting";
+
+  let lastMutation = performance.now();
+  const mo = new MutationObserver((records) => {
+    if (records.some((r) => outside(r.target))) lastMutation = performance.now();
+  });
+  mo.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
+  const t0 = performance.now();
+  const fonts = document.fonts?.ready ?? Promise.resolve();
+
+  void fonts.then(() => {
+    const check = () => {
+      const late = performance.now() - t0 > MAX_WAIT_MS;
+      if (!late && !pageSettled(lastMutation)) {
+        requestAnimationFrame(check);
+        return;
+      }
+      mo.disconnect();
+      if (late) finishPageAnimations();
+      el.dataset.phase = "out";
+      requestAnimationFrame(() => {
+        const a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: OUT_MS, easing: EASE, fill: "forwards" });
+        a.onfinish = removeLoader;
+      });
+    };
+    requestAnimationFrame(check);
+  });
 }
 
 type Prefetcher = { prefetch: (href: string, options?: never) => void };
 
 /**
- * Precarica la pagina intera (dati compresi), non solo lo scheletro: così,
- * finito il velo, la navigazione non lascia lo schermo ad aspettare il
- * server. `kind: "full"` è il PrefetchKind.FULL dell'app router.
+ * Precarica la pagina intera (dati compresi): la schermata di caricamento
+ * dura il meno possibile. `kind: "full"` è il PrefetchKind.FULL dell'app router.
  */
 export function prefetchFull(router: Prefetcher, href: string) {
   router.prefetch(href, { kind: "full" } as never);
@@ -171,74 +187,4 @@ export function spaceReturnHref(fallback: string): string {
     /* niente */
   }
   return fallback;
-}
-
-/** Esce dallo spazio: il velo (con lo skeleton) copre, poi `go()` torna alla web app. */
-export function leaveSpace(go: () => void, fill?: VeilFill) {
-  const v = veil(fill);
-  v.root.dataset.phase = "leave";
-  const a = v.root.animate([{ opacity: 0 }, { opacity: 1 }], { duration: COVER_MS, easing: EASE });
-  a.onfinish = go;
-}
-
-/** Aspetta che sotto ci sia qualcosa da mostrare: niente segnaposto di caricamento. */
-function whenReady(done: () => void) {
-  const t0 = performance.now();
-  const check = () => {
-    const pending = document.querySelector("[data-space-pending]");
-    if (!pending || performance.now() - t0 > READY_MAX_MS) twoFrames(done);
-    else requestAnimationFrame(check);
-  };
-  requestAnimationFrame(check);
-}
-
-/** La shell è montata: il pannello (se c'è, uscendo) si richiude nel bottone del menu. */
-export function landInShell(target: Element | null) {
-  const v = current();
-  if (!v || v.root.dataset.phase !== "leave") return;
-  v.root.dataset.phase = "land";
-  whenReady(() => {
-    const r = target?.getBoundingClientRect() ?? null;
-    if (!r) {
-      const a = v.root.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_MS, easing: EASE, fill: "forwards" });
-      a.onfinish = removeVeil;
-      return;
-    }
-    const shrink = v.panel.animate([{ clipPath: FULL }, { clipPath: inset(r, r.height / 2) }], {
-      duration: GROW_MS,
-      easing: EASE,
-      fill: "forwards",
-    });
-    v.root.animate(
-      [
-        { filter: NO_SHADOW, opacity: 1 },
-        { filter: SHADOW, opacity: 1, offset: 0.2 },
-        { filter: SHADOW, opacity: 1, offset: 0.8 },
-        { filter: NO_SHADOW, opacity: 0 },
-      ],
-      { duration: GROW_MS, easing: EASE, fill: "forwards" },
-    );
-    // Lo skeleton se ne va mentre il pannello si chiude.
-    v.content.animate([{ opacity: 1 }, { opacity: 0, offset: 0.7 }, { opacity: 0 }], {
-      duration: GROW_MS,
-      easing: EASE,
-      fill: "forwards",
-    });
-    shrink.onfinish = removeVeil;
-  });
-}
-
-/**
- * true se il componente si monta sotto il velo mentre si torna da uno spazio:
- * la pagina dev'essere già al suo posto quando il pannello si richiude, quindi
- * le sue animazioni d'ingresso (PageWrapper, FadeIn) partono già finite. Si
- * guarda una volta sola, al montaggio.
- */
-export function useArrivedUnderVeil(): boolean {
-  const [under] = useState(() => {
-    if (typeof document === "undefined") return false;
-    const phase = current()?.root.dataset.phase;
-    return phase === "leave" || phase === "land";
-  });
-  return under;
 }

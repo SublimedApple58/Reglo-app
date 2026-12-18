@@ -55,7 +55,7 @@ import {
   isServiceActive,
 } from "@/lib/services";
 import { isInstructor, isOwner } from "@/lib/autoscuole/roles";
-import { enterSpace, landInShell, prefetchFull } from "@/components/Layout/space-transition";
+import { enterSpace, prefetchFull, revealWhenReady } from "@/components/Layout/space-transition";
 import { ATTIVA_REGLO_URL } from "@/components/pages/Autoscuole/locked/locked-features";
 import { LockedMenuItem } from "@/components/pages/Autoscuole/locked/LockedMenuItem";
 import { cn } from "@/lib/utils";
@@ -229,12 +229,9 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
     !affiliateReduced &&
     isAulaEnabled(company?.services ?? null) &&
     (isOwner(aulaRole) || isInstructor(aulaRole));
-  const menuButtonRef = React.useRef<HTMLButtonElement>(null);
-  // Skeleton di Aula per il velo: caricato all'apertura del menu.
-  const aulaSkeleton = React.useRef<typeof import("@/components/aula-v2/veil-skeleton") | null>(null);
-  // Di ritorno da Aula: il velo si stringe nel bottone del menu.
+  // Di ritorno da Aula: la schermata di caricamento sfuma a pagina pronta.
   React.useEffect(() => {
-    landInShell(menuButtonRef.current);
+    revealWhenReady();
   }, []);
 
   return (
@@ -364,16 +361,11 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
               <DropdownMenu
                 modal={false}
                 onOpenChange={(open) => {
-                  if (!open || !aulaVisible) return;
-                  prefetchFull(router, aulaHref);
-                  void import("@/components/aula-v2/veil-skeleton").then((m) => {
-                    aulaSkeleton.current = m;
-                  });
+                  if (open && aulaVisible) prefetchFull(router, aulaHref);
                 }}
               >
                 <DropdownMenuTrigger asChild>
                   <button
-                    ref={menuButtonRef}
                     type="button"
                     className="relative flex h-[38px] w-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f0f0f0] transition-colors hover:bg-[#e6e6e6]"
                     aria-label="Menu"
@@ -392,14 +384,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                   {aulaVisible ? (
                     <>
                       <DropdownMenuItem
-                        onSelect={(e) => {
-                          const item = e.currentTarget as Element;
-                          enterSpace(
-                            item,
-                            () => router.push(aulaHref),
-                            aulaSkeleton.current?.aulaVeilFill(company?.name ?? ""),
-                          );
-                        }}
+                        onSelect={() => enterSpace(() => router.push(aulaHref))}
                         className="cursor-pointer gap-3 rounded-xl px-3 py-2"
                       >
                         <Image
