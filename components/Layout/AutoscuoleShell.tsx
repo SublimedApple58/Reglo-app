@@ -55,7 +55,8 @@ import {
   isServiceActive,
 } from "@/lib/services";
 import { isInstructor, isOwner } from "@/lib/autoscuole/roles";
-import { enterSpace, prefetchFull, revealWhenReady } from "@/components/Layout/space-transition";
+import { enterSpace, prefetchFull, spaceArrived } from "@/components/Layout/space-transition";
+import { LoadingDots } from "@/components/ui/loading-dots";
 import { ATTIVA_REGLO_URL } from "@/components/pages/Autoscuole/locked/locked-features";
 import { LockedMenuItem } from "@/components/pages/Autoscuole/locked/LockedMenuItem";
 import { cn } from "@/lib/utils";
@@ -229,9 +230,12 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
     !affiliateReduced &&
     isAulaEnabled(company?.services ?? null) &&
     (isOwner(aulaRole) || isInstructor(aulaRole));
-  // Di ritorno da Aula: la schermata di caricamento sfuma a pagina pronta.
+  const menuButtonRef = React.useRef<HTMLButtonElement>(null);
+  // «Reglo Aula» toccata: puntini sulla voce finché Aula non è tutta pronta.
+  const [aulaLoading, setAulaLoading] = React.useState(false);
+  // Di ritorno da Aula: a pagina piena il pannello si richiude nel menu.
   React.useEffect(() => {
-    revealWhenReady();
+    void spaceArrived(menuButtonRef.current);
   }, []);
 
   return (
@@ -366,6 +370,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
               >
                 <DropdownMenuTrigger asChild>
                   <button
+                    ref={menuButtonRef}
                     type="button"
                     className="relative flex h-[38px] w-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f0f0f0] transition-colors hover:bg-[#e6e6e6]"
                     aria-label="Menu"
@@ -384,7 +389,13 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                   {aulaVisible ? (
                     <>
                       <DropdownMenuItem
-                        onSelect={() => enterSpace(() => router.push(aulaHref))}
+                        onSelect={(e) => {
+                          // Il menu resta aperto coi puntini sulla voce mentre Aula si carica.
+                          e.preventDefault();
+                          if (aulaLoading) return;
+                          setAulaLoading(true);
+                          void enterSpace(e.currentTarget as Element, () => router.push(aulaHref));
+                        }}
                         className="cursor-pointer gap-3 rounded-xl px-3 py-2"
                       >
                         <Image
@@ -395,6 +406,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                           className="-my-0.5 block h-7 w-7 object-contain"
                         />
                         <span className="text-[15px] font-medium">Reglo Aula</span>
+                        {aulaLoading ? <LoadingDots className="ml-auto text-foreground" /> : null}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator className="my-2 bg-[#ededed]" />
                     </>

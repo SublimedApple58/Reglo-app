@@ -3,101 +3,187 @@
 /**
  * Passaggio fra la web app e uno spazio a tutto schermo (Reglo Aula).
  *
- * Al tocco compare una schermata di caricamento bianca a tutto schermo con i
- * tre puntini (150 ms), poi si naviga. La schermata resta finché la pagina
- * d'arrivo non è COMPLETAMENTE pronta: niente segnaposto né skeleton, font e
- * immagini visibili caricati, nessuna animazione d'ingresso in corso, DOM
- * fermo. Solo allora sfuma (200 ms) e la pagina appare già tutta al suo posto.
- * Vale all'andata («Reglo Aula» nel menu) e al ritorno («Torna a Reglo»).
+ * Prima si carica, poi si anima: niente che arrivi dopo l'animazione.
  *
- * La schermata è fuori da React, appesa a <body>: sopravvive al cambio di
- * layout. Niente `prefers-reduced-motion`: le animazioni restano sempre.
+ * Ingresso («Reglo Aula» nel menu): sulla voce compaiono i tre puntini e la
+ * schermata di adesso si congela in una copia identica (il velo). Sotto si
+ * naviga e Aula si carica TUTTA: dati, immagini e font visibili, animazioni
+ * d'ingresso finite, DOM fermo. Solo allora un pannello con dentro Aula già
+ * completa si allarga dalla voce del menu a tutto schermo (260 ms, niente
+ * overshoot); a fine corsa il velo sparisce e sotto c'è Aula, identica.
+ *
+ * Uscita («Torna a Reglo»): i puntini vanno sul pulsante, Aula si congela nel
+ * velo, sotto si torna alla pagina da cui si era entrati e la si aspetta piena;
+ * poi il pannello di Aula si richiude dentro il bottone del menu.
+ *
+ * Il velo è fuori da React, appeso a <body>: sopravvive al cambio di layout.
+ * Le copie sono ferme (niente animazioni né transizioni), tranne i puntini di
+ * caricamento, che continuano dal punto in cui erano. Niente
+ * `prefers-reduced-motion`: le animazioni restano sempre.
  */
 
-const LOADER_ID = "reglo-space-loader";
+const VEIL_ID = "reglo-space-veil";
+const STYLE_ID = "reglo-space-veil-style";
 const RETURN_KEY = "reglo-aula-return";
+const DOTS = '[aria-label="Caricamento"]';
 const EASE = "cubic-bezier(0.2, 0, 0, 1)";
-const IN_MS = 150;
-const OUT_MS = 200;
+const GROW_MS = 260;
 const QUIET_MS = 160;
-const MAX_WAIT_MS = 4000;
-const SAFETY_MS = 10000;
+const MAX_WAIT_MS = 5000;
+const SAFETY_MS = 15000;
+const SHADOW = "drop-shadow(0 12px 32px rgba(0,0,0,0.16)) drop-shadow(0 0 1px rgba(0,0,0,0.08))";
+const NO_SHADOW = "drop-shadow(0 0 0 rgba(0,0,0,0)) drop-shadow(0 0 0 rgba(0,0,0,0))";
+const FULL = "inset(0px 0px 0px 0px round 0px)";
 
 let safety: ReturnType<typeof setTimeout> | null = null;
+/** Rettangolo da cui parte il pannello d'ingresso (la voce del menu). */
+let origin: DOMRect | null = null;
 
-function loader(): HTMLDivElement {
-  let el = document.getElementById(LOADER_ID) as HTMLDivElement | null;
-  if (!el) {
-    el = document.createElement("div");
-    el.id = LOADER_ID;
-    el.setAttribute("role", "status");
-    el.setAttribute("aria-label", "Caricamento");
-    Object.assign(el.style, {
-      position: "fixed",
-      inset: "0",
-      zIndex: "2147483000",
-      background: "#ffffff",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: "8px",
-      pointerEvents: "auto",
-    });
-    for (let i = 0; i < 3; i++) {
-      const dot = document.createElement("span");
-      Object.assign(dot.style, { width: "9px", height: "9px", borderRadius: "999px", background: "#222222" });
-      dot.animate(
-        [
-          { transform: "scale(0.4)", opacity: 0.35 },
-          { transform: "scale(1)", opacity: 1, offset: 0.4 },
-          { transform: "scale(0.4)", opacity: 0.35, offset: 0.8 },
-          { transform: "scale(0.4)", opacity: 0.35 },
-        ],
-        { duration: 1000, delay: i * 160, iterations: Infinity, easing: "ease-in-out" },
-      );
-      el.appendChild(dot);
-    }
-    document.body.appendChild(el);
-  }
-  el.getAnimations().forEach((a) => a.cancel());
-  if (safety) clearTimeout(safety);
-  safety = setTimeout(removeLoader, SAFETY_MS);
-  return el;
+const insetOf = (r: DOMRect, radius: number) =>
+  `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round ${radius}px)`;
+const twoFrames = () => new Promise<void>((res) => requestAnimationFrame(() => requestAnimationFrame(() => res())));
+
+function ensureStyle() {
+  if (document.getElementById(STYLE_ID)) return;
+  const st = document.createElement("style");
+  st.id = STYLE_ID;
+  st.textContent = `#${VEIL_ID} *:not(${DOTS} *) { animation: none !important; transition: none !important; caret-color: transparent; }`;
+  document.head.appendChild(st);
 }
 
-function removeLoader() {
+/**
+ * Copia ferma di ciò che si vede adesso: i figli di <body> (pagina e portali,
+ * es. il menu aperto) con le stesse classi del body, lo scroll della pagina e
+ * dei riquadri interni, le testate sticky dove sono ora, i puntini di
+ * caricamento allo stesso punto dell'animazione.
+ */
+function snapshot(): { el: HTMLDivElement; finish: () => void } {
+  const box = document.createElement("div");
+  box.className = document.body.className;
+  Object.assign(box.style, {
+    position: "absolute",
+    left: `${-scrollX}px`,
+    top: `${-scrollY}px`,
+    width: `${document.documentElement.clientWidth}px`,
+    minHeight: `${innerHeight + scrollY}px`,
+    background: "#ffffff",
+  });
+  const fixes: (() => void)[] = [];
+  for (const child of Array.from(document.body.children)) {
+    if (child.id === VEIL_ID || /^(SCRIPT|STYLE|LINK|NEXT-ROUTE-ANNOUNCER|TEMPLATE)$/.test(child.tagName)) continue;
+    const copy = child.cloneNode(true) as Element;
+    box.appendChild(copy);
+    const src = [child, ...Array.from(child.querySelectorAll("*"))];
+    const dst = [copy, ...Array.from(copy.querySelectorAll("*"))];
+    src.forEach((o, i) => {
+      const c = dst[i] as HTMLElement | undefined;
+      if (!c) return;
+      if (o.scrollTop || o.scrollLeft) {
+        const { scrollTop, scrollLeft } = o;
+        fixes.push(() => {
+          c.scrollTop = scrollTop;
+          c.scrollLeft = scrollLeft;
+        });
+      }
+      if (o instanceof HTMLCanvasElement && c instanceof HTMLCanvasElement) {
+        try {
+          c.getContext("2d")?.drawImage(o, 0, 0);
+        } catch {
+          /* canvas non copiabile: resta com'è */
+        }
+      }
+      if (o.matches(DOTS)) {
+        const live = Array.from(o.querySelectorAll<HTMLElement>("*"));
+        const twins = Array.from(c.querySelectorAll<HTMLElement>("*"));
+        live.forEach((d, k) => {
+          const t = d.getAnimations()[0]?.currentTime;
+          if (typeof t === "number" && twins[k]) twins[k].style.animationDelay = `${-t}ms`;
+        });
+      }
+      if (o.tagName === "HEADER" || /\bsticky\b/.test(String((o as HTMLElement).className))) {
+        if (getComputedStyle(o).position === "sticky") {
+          const want = o.getBoundingClientRect().top;
+          fixes.push(() => {
+            c.style.position = "relative";
+            c.style.top = `${want - c.getBoundingClientRect().top}px`;
+          });
+        }
+      }
+    });
+  }
+  return { el: box, finish: () => fixes.forEach((f) => f()) };
+}
+
+async function imagesDecoded(root: ParentNode) {
+  await Promise.all(
+    Array.from(root.querySelectorAll("img")).map((img) => (img.complete ? img.decode().catch(() => undefined) : undefined)),
+  );
+}
+
+function removeVeil() {
   if (safety) clearTimeout(safety);
   safety = null;
-  document.getElementById(LOADER_ID)?.remove();
+  document.getElementById(VEIL_ID)?.remove();
 }
 
-/** Copre con la schermata di caricamento, poi `go()` naviga. */
-function cover(go: () => void) {
-  const el = loader();
-  el.dataset.phase = "loading";
-  const a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: IN_MS, easing: EASE });
-  a.onfinish = go;
+/** Congela la schermata di adesso nel velo (identico, quindi invisibile come passaggio). */
+async function freeze(phase: "enter" | "leave") {
+  ensureStyle();
+  document.getElementById(VEIL_ID)?.remove();
+  const veil = document.createElement("div");
+  veil.id = VEIL_ID;
+  veil.dataset.phase = phase;
+  veil.setAttribute("aria-hidden", "true");
+  Object.assign(veil.style, {
+    position: "fixed",
+    inset: "0",
+    zIndex: "2147483000",
+    overflow: "hidden",
+    pointerEvents: "auto",
+    opacity: "0",
+    background: "#ffffff",
+  });
+  const layer = document.createElement("div");
+  Object.assign(layer.style, { position: "absolute", inset: "0", overflow: "hidden", clipPath: FULL });
+  const shot = snapshot();
+  layer.appendChild(shot.el);
+  veil.appendChild(layer);
+  document.body.appendChild(veil);
+  shot.finish();
+  await imagesDecoded(veil);
+  veil.style.opacity = "1";
+  await twoFrames();
+  if (safety) clearTimeout(safety);
+  safety = setTimeout(removeVeil, SAFETY_MS);
 }
 
-/** Entra nello spazio dalla web app. */
-export function enterSpace(go: () => void) {
+/**
+ * Entra nello spazio. Chi chiama ha già messo i puntini sulla voce `from`
+ * (che resta della stessa misura); `go()` naviga sotto il velo.
+ */
+export async function enterSpace(from: Element | null, go: () => void) {
   try {
     sessionStorage.setItem(RETURN_KEY, location.pathname + location.search);
   } catch {
     /* storage non disponibile: «Torna a Reglo» porterà all'agenda */
   }
-  cover(go);
+  origin = from?.getBoundingClientRect() ?? null;
+  await twoFrames(); // i puntini sono a schermo prima della copia
+  await freeze("enter");
+  go();
 }
 
-/** Esce dallo spazio verso la pagina da cui si era entrati. */
-export function leaveSpace(go: () => void) {
-  cover(go);
+/** Esce dallo spazio: chi chiama ha già messo i puntini sul pulsante. */
+export async function leaveSpace(go: () => void) {
+  await twoFrames();
+  await freeze("leave");
+  go();
 }
 
 const outside = (n: Node | null) => {
   if (!n) return false;
   const el = n instanceof Element ? n : n.parentElement;
-  return !el?.closest(`#${LOADER_ID}`);
+  return !el?.closest(`#${VEIL_ID}`);
 };
 
 function inViewport(el: Element) {
@@ -105,14 +191,15 @@ function inViewport(el: Element) {
   return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
 }
 
-/** La pagina sotto è tutta pronta: niente che carichi o si muova dopo. */
+/** La pagina sotto il velo è tutta pronta: niente che carichi o si muova dopo. */
 function pageSettled(lastMutation: number): boolean {
   if (performance.now() - lastMutation < QUIET_MS) return false;
   if (document.querySelector("[data-space-pending]")) return false;
-  for (const sk of document.querySelectorAll('[data-slot="skeleton"]')) if (inViewport(sk)) return false;
+  for (const sk of Array.from(document.querySelectorAll('[data-slot="skeleton"]'))) {
+    if (outside(sk) && inViewport(sk)) return false;
+  }
   for (const img of Array.from(document.images)) {
-    if (!outside(img) || !inViewport(img)) continue;
-    if (!img.complete) return false;
+    if (outside(img) && inViewport(img) && !img.complete) return false;
   }
   for (const a of document.getAnimations()) {
     if (!outside((a.effect as KeyframeEffect | null)?.target ?? null)) continue;
@@ -122,7 +209,6 @@ function pageSettled(lastMutation: number): boolean {
   return true;
 }
 
-/** Ferma al suo posto ciò che è ancora in movimento sotto la schermata. */
 function finishPageAnimations() {
   for (const a of document.getAnimations()) {
     if (!outside((a.effect as KeyframeEffect | null)?.target ?? null)) continue;
@@ -131,49 +217,93 @@ function finishPageAnimations() {
   }
 }
 
+/** Aspetta che la pagina sotto il velo sia tutta pronta (al massimo 5 s). */
+function whenSettled(): Promise<void> {
+  return new Promise((resolve) => {
+    let last = performance.now();
+    const mo = new MutationObserver((rs) => {
+      if (rs.some((r) => outside(r.target))) last = performance.now();
+    });
+    mo.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
+    const t0 = performance.now();
+    void (document.fonts?.ready ?? Promise.resolve()).then(() => {
+      const check = () => {
+        const late = performance.now() - t0 > MAX_WAIT_MS;
+        if (!late && !pageSettled(last)) return void requestAnimationFrame(check);
+        mo.disconnect();
+        if (late) finishPageAnimations();
+        resolve();
+      };
+      requestAnimationFrame(check);
+    });
+  });
+}
+
 /**
- * La pagina d'arrivo è montata (Aula o la shell della web app): quando è
- * tutta pronta, la schermata di caricamento sfuma. Senza schermata (es. tasto
- * indietro del browser) non fa niente.
+ * La pagina d'arrivo è montata. Entrando (Aula): quando è tutta pronta, un
+ * pannello con la sua copia si allarga dalla voce del menu. Uscendo (shell):
+ * quando è tutta pronta, il pannello di Aula si richiude in `target` (il
+ * bottone del menu). Senza velo (es. tasto indietro) non fa niente.
  */
-export function revealWhenReady() {
-  const el = document.getElementById(LOADER_ID) as HTMLDivElement | null;
-  if (!el || el.dataset.phase !== "loading") return;
-  el.dataset.phase = "waiting";
+export async function spaceArrived(target?: Element | null) {
+  const veil = document.getElementById(VEIL_ID) as HTMLDivElement | null;
+  const phase = veil?.dataset.phase;
+  if (!veil || (phase !== "enter" && phase !== "leave")) return;
+  veil.dataset.phase = phase === "enter" ? "opening" : "closing";
+  await whenSettled();
+  if (!veil.isConnected) return;
 
-  let lastMutation = performance.now();
-  const mo = new MutationObserver((records) => {
-    if (records.some((r) => outside(r.target))) lastMutation = performance.now();
-  });
-  mo.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
-  const t0 = performance.now();
-  const fonts = document.fonts?.ready ?? Promise.resolve();
+  if (phase === "enter") {
+    // Il pannello: copia di Aula, già completa, che si apre dalla voce.
+    const frame = document.createElement("div");
+    Object.assign(frame.style, { position: "absolute", inset: "0", filter: SHADOW });
+    const panel = document.createElement("div");
+    const from = origin ? insetOf(origin, 12) : FULL;
+    Object.assign(panel.style, { position: "absolute", inset: "0", overflow: "hidden", clipPath: from, background: "#ffffff" });
+    const shot = snapshot();
+    panel.appendChild(shot.el);
+    frame.appendChild(panel);
+    frame.style.visibility = "hidden";
+    veil.appendChild(frame);
+    shot.finish();
+    await imagesDecoded(frame);
+    frame.style.visibility = "visible";
+    const grow = panel.animate([{ clipPath: from }, { clipPath: FULL }], { duration: GROW_MS, easing: EASE, fill: "forwards" });
+    frame.animate([{ filter: SHADOW }, { filter: SHADOW, offset: 0.8 }, { filter: NO_SHADOW }], {
+      duration: GROW_MS,
+      easing: EASE,
+      fill: "forwards",
+    });
+    grow.onfinish = removeVeil;
+    return;
+  }
 
-  void fonts.then(() => {
-    const check = () => {
-      const late = performance.now() - t0 > MAX_WAIT_MS;
-      if (!late && !pageSettled(lastMutation)) {
-        requestAnimationFrame(check);
-        return;
-      }
-      mo.disconnect();
-      if (late) finishPageAnimations();
-      el.dataset.phase = "out";
-      requestAnimationFrame(() => {
-        const a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: OUT_MS, easing: EASE, fill: "forwards" });
-        a.onfinish = removeLoader;
-      });
-    };
-    requestAnimationFrame(check);
-  });
+  // Uscita: sotto c'è la pagina piena; il pannello di Aula si richiude nel menu.
+  veil.style.background = "transparent";
+  const layer = veil.firstElementChild as HTMLDivElement;
+  const r = target?.getBoundingClientRect();
+  if (!r) {
+    const a = veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: EASE, fill: "forwards" });
+    a.onfinish = removeVeil;
+    return;
+  }
+  const to = insetOf(r, r.height / 2);
+  const shrink = layer.animate([{ clipPath: FULL }, { clipPath: to }], { duration: GROW_MS, easing: EASE, fill: "forwards" });
+  veil.animate(
+    [
+      { filter: NO_SHADOW, opacity: 1 },
+      { filter: SHADOW, opacity: 1, offset: 0.2 },
+      { filter: SHADOW, opacity: 1, offset: 0.75 },
+      { filter: NO_SHADOW, opacity: 0 },
+    ],
+    { duration: GROW_MS, easing: EASE, fill: "forwards" },
+  );
+  shrink.onfinish = removeVeil;
 }
 
 type Prefetcher = { prefetch: (href: string, options?: never) => void };
 
-/**
- * Precarica la pagina intera (dati compresi): la schermata di caricamento
- * dura il meno possibile. `kind: "full"` è il PrefetchKind.FULL dell'app router.
- */
+/** Precarica la pagina intera (dati compresi). `kind: "full"` è il PrefetchKind.FULL dell'app router. */
 export function prefetchFull(router: Prefetcher, href: string) {
   router.prefetch(href, { kind: "full" } as never);
 }

@@ -19,8 +19,10 @@ export { AulaBase, useAulaBase };
 export function AulaShell({ school, children }: { school: string; children: ReactNode }) {
   const BASE = useAulaBase();
   const router = useRouter();
-  // «Torna a Reglo»: schermata di caricamento, poi la pagina da cui si era
-  // entrati, già tutta pronta (`components/Layout/space-transition.ts`).
+  // «Torna a Reglo»: puntini sul pulsante finché la pagina da cui si era
+  // entrati non è piena, poi il pannello si richiude nel menu
+  // (`components/Layout/space-transition.ts`).
+  const [leaving, setLeaving] = useState(false);
   const home = `${BASE.replace(/\/aula$/, "")}/user/autoscuole`;
   // La pagina di ritorno è già pronta quando si tocca «Torna a Reglo».
   useEffect(() => {
@@ -33,7 +35,11 @@ export function AulaShell({ school, children }: { school: string; children: Reac
       else if (!tab || tab === "agenda") void import("@/components/pages/Autoscuole/AutoscuoleAgendaPage");
     }
   }, [router, home]);
-  const back = () => leaveSpace(() => router.push(spaceReturnHref(home)));
+  const back = () => {
+    if (leaving) return;
+    setLeaving(true);
+    void leaveSpace(() => router.push(spaceReturnHref(home)));
+  };
   return (
     <div className={s.root}>
       <header className={s.top}>
@@ -43,7 +49,7 @@ export function AulaShell({ school, children }: { school: string; children: Reac
           Aula
           <span className={s.school}>{school}</span>
         </Link>
-        <Button variant="outline" size="pill" onClick={back}>
+        <Button variant="outline" size="pill" onClick={back} busy={leaving}>
           Torna a Reglo
         </Button>
       </header>
