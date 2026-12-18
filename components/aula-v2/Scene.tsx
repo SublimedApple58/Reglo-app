@@ -187,6 +187,25 @@ function Roundabout() {
   );
 }
 
+/** Auto vista di fronte, per i segnali (larga 24, centrata in cx). */
+function SignCar({ cx, cls }: { cx: number; cls: string }) {
+  return (
+    <g transform={`translate(${cx} 0)`}>
+      <path d="M-7 -14 H7 L11 -4 H-11 Z" className={cls} />
+      <path d="M-5.2 -11.8 H5.2 L8 -5.6 H-8 Z" className={a.sceneSignWhite} />
+      <rect x={-12} y={-4.5} width={24} height={11} rx={1.5} className={cls} />
+      <rect x={-10.5} y={-2.2} width={4.5} height={3} className={a.sceneSignWhite} />
+      <rect x={6} y={-2.2} width={4.5} height={3} className={a.sceneSignWhite} />
+      <rect x={-4.5} y={-2.4} width={9} height={1.3} className={a.sceneSignWhite} />
+      <rect x={-4.5} y={0} width={9} height={1.3} className={a.sceneSignWhite} />
+      <rect x={-4.5} y={2.4} width={9} height={1.3} className={a.sceneSignWhite} />
+      <rect x={-12} y={7.5} width={24} height={2.4} rx={1} className={cls} />
+      <rect x={-11.5} y={9.9} width={5} height={5} rx={1} className={cls} />
+      <rect x={6.5} y={9.9} width={5} height={5} rx={1} className={cls} />
+    </g>
+  );
+}
+
 /** Il segnale a bordo strada, disegnato come nella figura (larghezza ~96). */
 function SignGlyph({ icon }: { icon: RoadSign["icon"] }) {
   if (icon === "croce") {
@@ -213,12 +232,14 @@ function SignGlyph({ icon }: { icon: RoadSign["icon"] }) {
     );
   }
   if (icon === "sorpasso") {
-    // Divieto di sorpasso: cerchio bordato di rosso, auto rossa a sinistra e nera a destra.
+    // Divieto di sorpasso come nella figura ministeriale: corona rossa, due auto viste di fronte, rossa a sinistra e nera a destra.
     return (
       <g>
-        <circle r={48} className={a.sceneSignTri} />
-        <rect x={-24} y={-16} width={18} height={32} rx={5} className={a.sceneSignRedFill} />
-        <rect x={6} y={-16} width={18} height={32} rx={5} className={a.sceneSignInk} />
+        <circle r={44} className={a.sceneSignRing} />
+        <g transform="translate(0 1) scale(1.2)">
+          <SignCar cx={-14} cls={a.sceneSignRedFill} />
+          <SignCar cx={14} cls={a.sceneSignInk} />
+        </g>
       </g>
     );
   }

@@ -3635,3 +3635,13 @@
   opacity: 1;
   transform: none;
 }
+
+/* Segnali rotondi di divieto disegnati nella scena (figura ministeriale). */
+.sceneSignRing {
+  fill: #fff;
+  stroke: #d8382b;
+  stroke-width: 10;
+}
+.sceneSignWhite {
+  fill: #fff;
+}

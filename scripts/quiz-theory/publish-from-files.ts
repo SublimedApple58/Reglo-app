@@ -178,10 +178,14 @@ async function main() {
     FROM "QuizTheoryTopic" t LEFT JOIN "QuizTheoryVersion" v ON v.id = t."publishedVersionId"
     WHERE t."chapterId" = ANY(${[...chapterId.values()]})
   `) as { id: string; slug: string; chapterId: string; title: string; order: number; publishedVersionId: string | null; blocks: unknown; sourceRefs: unknown; version: number | null }[];
+  // Temi uguali nei blocchi ma col titolo cambiato: si aggiorna solo il titolo, niente versione nuova.
+  const titleOnly: { id: string; title: string }[] = [];
   const todo = ready.filter((r) => {
     const cur = current.find((c) => c.slug === r.slug && c.chapterId === chapterId.get(r.chapter.chapterNumber));
     const same = cur && stable(cur.blocks) === stable(r.blocks) && stable(cur.sourceRefs) === stable(r.sourceRefs);
-    console.log(`  ${r.slug}: ${same ? `già pubblicato (v${cur!.version}), si salta` : cur?.publishedVersionId ? `nuova versione al posto della v${cur.version}` : 'prima versione'}`);
+    const retitle = same && cur!.title !== r.draft.title;
+    if (retitle) titleOnly.push({ id: cur!.id, title: r.draft.title });
+    console.log(`  ${r.slug}: ${same ? `già pubblicato (v${cur!.version}), si salta${retitle ? ` — solo il titolo diventa «${r.draft.title}»` : ''}` : cur?.publishedVersionId ? `nuova versione al posto della v${cur.version}` : 'prima versione'}`);
     return !same;
   });
   const fileSlugs = new Set(ready.map((r) => r.slug));
@@ -191,8 +195,13 @@ async function main() {
       console.log(`  avviso: il tema ${c.slug} è nel DB ma non nei file (resta com'è)`);
     }
   }
-  console.log(`\n${todo.length} temi da pubblicare, ${ready.length - todo.length} già a posto`);
-  if (!apply || !todo.length) return;
+  console.log(`\n${todo.length} temi da pubblicare, ${ready.length - todo.length} già a posto, ${titleOnly.length} col solo titolo da aggiornare`);
+  if (!apply) return;
+  for (const t of titleOnly) {
+    await sql`UPDATE "QuizTheoryTopic" SET title = ${t.title}, "updatedAt" = now() WHERE id = ${t.id}`;
+    console.log(`  → titolo aggiornato: ${t.title}`);
+  }
+  if (!todo.length) return;
 
   // 3. Backup delle righe toccate, fuori da /tmp.
   const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 13);
