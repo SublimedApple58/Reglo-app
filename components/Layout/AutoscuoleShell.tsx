@@ -230,6 +230,8 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
     isAulaEnabled(company?.services ?? null) &&
     (isOwner(aulaRole) || isInstructor(aulaRole));
   const menuButtonRef = React.useRef<HTMLButtonElement>(null);
+  // Skeleton di Aula per il velo: caricato all'apertura del menu.
+  const aulaSkeleton = React.useRef<typeof import("@/components/aula-v2/veil-skeleton") | null>(null);
   // Di ritorno da Aula: il velo si stringe nel bottone del menu.
   React.useEffect(() => {
     landInShell(menuButtonRef.current);
@@ -362,7 +364,11 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
               <DropdownMenu
                 modal={false}
                 onOpenChange={(open) => {
-                  if (open && aulaVisible) prefetchFull(router, aulaHref);
+                  if (!open || !aulaVisible) return;
+                  prefetchFull(router, aulaHref);
+                  void import("@/components/aula-v2/veil-skeleton").then((m) => {
+                    aulaSkeleton.current = m;
+                  });
                 }}
               >
                 <DropdownMenuTrigger asChild>
@@ -388,7 +394,11 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                       <DropdownMenuItem
                         onSelect={(e) => {
                           const item = e.currentTarget as Element;
-                          enterSpace(item, () => router.push(aulaHref));
+                          enterSpace(
+                            item,
+                            () => router.push(aulaHref),
+                            aulaSkeleton.current?.aulaVeilFill(company?.name ?? ""),
+                          );
                         }}
                         className="cursor-pointer gap-3 rounded-xl px-3 py-2"
                       >

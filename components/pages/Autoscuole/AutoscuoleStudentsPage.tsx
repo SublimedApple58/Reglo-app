@@ -978,6 +978,13 @@ const PHASE_SUBTITLES: Record<PhaseTab, string> = {
   ex: "Hanno lasciato l'autoscuola",
 };
 
+/**
+ * Ultima lista intera (senza ricerca) per autoscuola, viva finché la scheda
+ * resta caricata nel browser. Tornando su Allievi (es. da Reglo Aula) la lista
+ * compare subito da qui e si aggiorna sotto, senza skeleton né bianco.
+ */
+let studentListCache: { companyId: string; rows: Student[] } | null = null;
+
 export function AutoscuoleStudentsPage({
   tabs,
   affiliate = false,
@@ -1060,20 +1067,26 @@ export function AutoscuoleStudentsPage({
   const [sortMode, setSortMode] = React.useState<"recent" | "name">("recent");
   // Filtro "solo pronti all'esame" nella lista pratica (chicca titolare).
   const [praticaOnlyReady, setPraticaOnlyReady] = React.useState(false);
-  const [students, setStudents] = React.useState<Student[]>([]);
+  const cacheCompany = useAtomValue(companyAtom);
+  const cachedList =
+    studentListCache && cacheCompany && !affiliate && studentListCache.companyId === cacheCompany.id
+      ? studentListCache
+      : null;
+  const [students, setStudents] = React.useState<Student[]>(() => cachedList?.rows ?? []);
   // REG-841 — di quale autoscuola è la lista in `students`, e se è intera (senza
   // ricerca): solo su quella si può dire «questa patente non ce l'ha nessuno».
   const [studentsScope, setStudentsScope] = React.useState<{
     companyId: string;
     complete: boolean;
-  } | null>(null);
+  } | null>(() => (cachedList ? { companyId: cachedList.companyId, complete: true } : null));
   // Copia stabile della lista: la scheda della vista ridotta si compone da qui
   // (vedi loadRegister) senza rendere `loadRegister` dipendente dallo stato.
   const studentsRef = React.useRef<Student[]>([]);
   React.useEffect(() => {
     studentsRef.current = students;
   }, [students]);
-  const [loading, setLoading] = React.useState(true);
+  const [loading, setLoading] = React.useState(() => !cachedList);
+  const startedFromCache = React.useRef(cachedList !== null);
   const [searching, setSearching] = React.useState(false);
   const [panelOpen, setPanelOpen] = React.useState(false);
   const [selectedStudentId, setSelectedStudentId] = React.useState<string | null>(null);
@@ -1723,13 +1736,16 @@ export function AutoscuoleStudentsPage({
     setSelectedIds(new Set());
   }, [debouncedSearch, phaseTab, praticaSubTab, praticaOnlyReady]);
 
-  const load = React.useCallback(async (isSearch = false) => {
+  const load = React.useCallback(async (isSearch = false, silent = false) => {
     // Finché non sappiamo di che company si tratta non si chiama niente: il
     // fallback "servizio attivo" di `isServiceActive` farebbe partire la lista
     // normale anche a una consorziata senza Reglo, che si prenderebbe un
     // SERVICE_NOT_ACTIVE (REG-429).
     if (!company) return;
-    if (isSearch) setSearching(true); else setLoading(true);
+    if (silent) {
+      /* lista dalla cache già a schermo: si aggiorna sotto, senza skeleton */
+    } else if (isSearch) setSearching(true);
+    else setLoading(true);
     const res = affiliate
       ? await listAffiliateStudents()
       : await getAutoscuolaStudentsWithProgress(debouncedSearch);
@@ -1758,6 +1774,7 @@ export function AutoscuoleStudentsPage({
     }
     setStudents(rows);
     setStudentsScope({ companyId: company.id, complete: !debouncedSearch.trim() });
+    if (!affiliate && !debouncedSearch.trim()) studentListCache = { companyId: company.id, rows };
     setLoading(false);
     setSearching(false);
   }, [affiliate, company, debouncedSearch, toast]);
@@ -2620,7 +2637,7 @@ export function AutoscuoleStudentsPage({
   React.useEffect(() => {
     if (initialRef.current) {
       initialRef.current = false;
-      load(false);
+      load(false, startedFromCache.current);
     } else {
       load(true);
     }

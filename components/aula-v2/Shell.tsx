@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { leaveSpace, prefetchFull, spaceReturnHref } from "@/components/Layout/space-transition";
+import { aulaVeilFill } from "./veil-skeleton";
 import { Button, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
 import a from "./aula.module.css";
@@ -24,9 +25,17 @@ export function AulaShell({ school, children }: { school: string; children: Reac
   const home = `${BASE.replace(/\/aula$/, "")}/user/autoscuole`;
   // La pagina di ritorno è già pronta quando si tocca «Torna a Reglo».
   useEffect(() => {
-    prefetchFull(router, spaceReturnHref(home));
+    const ret = spaceReturnHref(home);
+    prefetchFull(router, ret);
+    // Anche il codice della scheda di ritorno: sotto il velo non resta il
+    // segnaposto del caricamento.
+    if (ret.split("?")[0] === home) {
+      const tab = new URLSearchParams(ret.split("?")[1] ?? "").get("tab");
+      if (tab === "students") void import("@/components/pages/Autoscuole/AutoscuoleStudentsPage");
+      else if (!tab || tab === "agenda") void import("@/components/pages/Autoscuole/AutoscuoleAgendaPage");
+    }
   }, [router, home]);
-  const back = () => leaveSpace(() => router.push(spaceReturnHref(home)));
+  const back = () => leaveSpace(() => router.push(spaceReturnHref(home)), aulaVeilFill(school));
   return (
     <div className={s.root}>
       <header className={s.top}>

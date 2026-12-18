@@ -22,35 +22,35 @@ const AutoscuoleStudentsPage = dynamic(
     import("./AutoscuoleStudentsPage").then((module) => ({
       default: module.AutoscuoleStudentsPage,
     })),
-  { loading: () => <div className="h-40 w-full animate-pulse rounded-3xl bg-white/40" /> },
+  { loading: () => <div data-space-pending className="h-40 w-full animate-pulse rounded-3xl bg-white/40" /> },
 );
 const AutoscuoleAgendaPage = dynamic(
   () =>
     import("./AutoscuoleAgendaPage").then((module) => ({
       default: module.AutoscuoleAgendaPage,
     })),
-  { loading: () => <div className="h-40 w-full animate-pulse rounded-3xl bg-white/40" /> },
+  { loading: () => <div data-space-pending className="h-40 w-full animate-pulse rounded-3xl bg-white/40" /> },
 );
 const AutoscuoleResourcesPage = dynamic(
   () =>
     import("./AutoscuoleResourcesPage").then((module) => ({
       default: module.AutoscuoleResourcesPage,
     })),
-  { loading: () => <div className="h-40 w-full animate-pulse rounded-3xl bg-white/40" /> },
+  { loading: () => <div data-space-pending className="h-40 w-full animate-pulse rounded-3xl bg-white/40" /> },
 );
 const ConsorzioSchoolsPage = dynamic(
   () =>
     import("../Consorzio/ConsorzioSchoolsPage").then((module) => ({
       default: module.ConsorzioSchoolsPage,
     })),
-  { loading: () => <div className="h-40 w-full animate-pulse rounded-3xl bg-white/40" /> },
+  { loading: () => <div data-space-pending className="h-40 w-full animate-pulse rounded-3xl bg-white/40" /> },
 );
 const ConsorzioBillingPage = dynamic(
   () =>
     import("../Consorzio/ConsorzioBillingPage").then((module) => ({
       default: module.ConsorzioBillingPage,
     })),
-  { loading: () => <div className="h-40 w-full animate-pulse rounded-3xl bg-white/40" /> },
+  { loading: () => <div data-space-pending className="h-40 w-full animate-pulse rounded-3xl bg-white/40" /> },
 );
 
 // Redesign 2026-07: la Dashboard è stata ritirata — l'Agenda è la landing
