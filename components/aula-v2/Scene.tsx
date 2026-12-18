@@ -231,6 +231,17 @@ function SignGlyph({ icon }: { icon: RoadSign["icon"] }) {
       </g>
     );
   }
+  if (icon === "preavviso-t") {
+    // Preavviso di intersezione extraurbano (fondo blu): lo schema dell'incrocio a T con le due direzioni.
+    return (
+      <g>
+        <rect x={-54} y={-40} width={108} height={80} rx={6} className={a.sceneSignBlue} />
+        <rect x={-48} y={-34} width={96} height={68} rx={4} fill="none" stroke="#fff" strokeWidth={2.5} />
+        <path d="M-5 28 V-2 H-30 V-9 L-42 1 L-30 11 V4 H5 V28 Z" className={a.sceneSignWhite} />
+        <path d="M5 -2 H30 V-9 L42 1 L30 11 V4 H5 Z" className={a.sceneSignWhite} />
+      </g>
+    );
+  }
   if (icon === "semaforo-rosso" || icon === "semaforo-giallo" || icon === "semaforo-verde") {
     // Lanterna semaforica veicolare vista di fronte: rosso in alto, giallo, verde in basso; accesa solo la luce del passo.
     const lit = icon === "semaforo-rosso" ? 0 : icon === "semaforo-giallo" ? 1 : 2;
