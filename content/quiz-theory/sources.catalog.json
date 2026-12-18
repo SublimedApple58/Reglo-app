@@ -914,5 +914,68 @@
     "chapters": [
       18
     ]
+  },
+  {
+    "slug": "reg-art-110",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 110",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art110",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "slug": "reg-art-111",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 111",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art111",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "slug": "reg-art-112",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 112",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art112",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "slug": "reg-art-113",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 113",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art113",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "slug": "reg-art-114",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 114",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art114",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "slug": "reg-art-144",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 144",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art144",
+    "chapters": [
+      5
+    ]
+  },
+  {
+    "slug": "cds-art-43",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 43",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art43",
+    "chapters": [
+      5
+    ]
   }
 ]

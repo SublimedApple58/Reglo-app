@@ -1,0 +1,242 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T20:57:54.604Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 21500,
+    "outputTokens": 3294,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.138
+  },
+  "answers": [
+    {
+      "id": 93221,
+      "answer": "V",
+      "evidence": "Segnale: Dare precedenza nei sensi unici alternati | all'inizio di una strettoia a senso unico alternato: devi dare la precedenza ai veicoli che arrivano di fronte"
+    },
+    {
+      "id": 93222,
+      "answer": "V",
+      "evidence": "o lavori che sbarrano metà carreggiata | devi dare la precedenza ai veicoli che arrivano di fronte"
+    },
+    {
+      "id": 93223,
+      "answer": "V",
+      "evidence": "devi dare la precedenza ai veicoli che arrivano di fronte"
+    },
+    {
+      "id": 93224,
+      "answer": "V",
+      "evidence": "dai la precedenza a chi arriva di fronte, dal senso opposto"
+    },
+    {
+      "id": 93225,
+      "answer": "V",
+      "evidence": "Segnale: Dare precedenza nei sensi unici alternati"
+    },
+    {
+      "id": 93226,
+      "answer": "V",
+      "evidence": "Su una strada a doppio senso arrivi a una strettoia | Lì passa una sola fila di veicoli alla volta"
+    },
+    {
+      "id": 93227,
+      "answer": "V",
+      "evidence": "non si può circolare nei due sensi insieme: si va a turno"
+    },
+    {
+      "id": 93228,
+      "answer": "F",
+      "evidence": "né turni per giorni pari e dispari"
+    },
+    {
+      "id": 93229,
+      "answer": "F",
+      "evidence": "Il tuo cerchio rosso non ti dà nessun diritto di precedenza"
+    },
+    {
+      "id": 93230,
+      "answer": "F",
+      "evidence": "né l'inizio del doppio senso"
+    },
+    {
+      "id": 93231,
+      "answer": "F",
+      "evidence": "Non indica un senso unico, né il suo inizio o la sua fine"
+    },
+    {
+      "id": 93232,
+      "answer": "F",
+      "evidence": "non ti dà nessun diritto di precedenza e non ne annuncia la fine"
+    },
+    {
+      "id": 93233,
+      "answer": "F",
+      "evidence": "la strada resta a doppio senso, si passa a turno solo nella strettoia"
+    },
+    {
+      "id": 93234,
+      "answer": "V",
+      "evidence": "È un segnale di precedenza, quindi di prescrizione"
+    },
+    {
+      "id": 93235,
+      "answer": "V",
+      "evidence": "o lavori che sbarrano metà carreggiata"
+    },
+    {
+      "id": 93236,
+      "answer": "V",
+      "evidence": "Lo trovi all'inizio di una strettoia a senso unico alternato"
+    },
+    {
+      "id": 93237,
+      "answer": "V",
+      "evidence": "dai la precedenza a chi arriva di fronte, dal senso opposto"
+    },
+    {
+      "id": 93238,
+      "answer": "V",
+      "evidence": "Segnale: Dare precedenza nei sensi unici alternati"
+    },
+    {
+      "id": 93239,
+      "answer": "V",
+      "evidence": "solo dove la strada è così stretta che si passa uno alla volta"
+    },
+    {
+      "id": 93240,
+      "answer": "F",
+      "evidence": "Non lo trovi davanti a ogni restringimento"
+    },
+    {
+      "id": 93241,
+      "answer": "F",
+      "evidence": "Non è un segnale di pericolo e non è un divieto"
+    },
+    {
+      "id": 93242,
+      "answer": "F",
+      "evidence": "Non indica un senso unico, né il suo inizio o la sua fine"
+    },
+    {
+      "id": 93243,
+      "answer": "F",
+      "evidence": "non c'entra con gli incroci né con chi arriva da destra o da sinistra"
+    },
+    {
+      "id": 93244,
+      "answer": "F",
+      "evidence": "Non è un segnale di pericolo e non è un divieto"
+    },
+    {
+      "id": 93245,
+      "answer": "F",
+      "evidence": "Il tuo cerchio rosso non ti dà nessun diritto di precedenza"
+    },
+    {
+      "id": 93246,
+      "answer": "V",
+      "evidence": "col verde passi e hai la precedenza"
+    },
+    {
+      "id": 93247,
+      "answer": "V",
+      "evidence": "Se è spento o col giallo lampeggiante torna a valere il segnale: dai la precedenza a chi viene di fronte"
+    },
+    {
+      "id": 93248,
+      "answer": "V",
+      "evidence": "se col rosso ti fa passare, passi e hai la precedenza"
+    },
+    {
+      "id": 93249,
+      "answer": "V",
+      "evidence": "Se è spento o col giallo lampeggiante torna a valere il segnale: dai la precedenza a chi viene di fronte"
+    },
+    {
+      "id": 93250,
+      "answer": "F",
+      "evidence": "col verde passi e hai la precedenza"
+    },
+    {
+      "id": 93251,
+      "answer": "F",
+      "evidence": "Se è spento o col giallo lampeggiante torna a valere il segnale: dai la precedenza a chi viene di fronte"
+    },
+    {
+      "id": 93252,
+      "answer": "F",
+      "evidence": "se col verde ti ferma, ti fermi"
+    },
+    {
+      "id": 93253,
+      "answer": "F",
+      "evidence": "se col semaforo spento ti fa passare, passi"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

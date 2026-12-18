@@ -1,0 +1,168 @@
+{
+  "chapterNumber": 5,
+  "intro": {
+    "slug": "segnali-di-precedenza",
+    "title": "Segnali di precedenza",
+    "sources": [
+      "cds-art-39",
+      "reg-art-105",
+      "cds-art-145",
+      "reg-art-83"
+    ]
+  },
+  "topics": [
+    {
+      "slug": "dare-precedenza",
+      "title": "Dare precedenza",
+      "codes": [
+        "05001",
+        "05002",
+        "05004"
+      ],
+      "sources": [
+        "reg-art-106",
+        "reg-art-108",
+        "reg-art-105",
+        "reg-art-144",
+        "cds-art-145",
+        "cds-art-176",
+        "cds-art-39",
+        "cds-art-141",
+        "reg-art-81"
+      ]
+    },
+    {
+      "slug": "fermarsi-e-dare-precedenza",
+      "title": "Fermarsi e dare precedenza (Stop)",
+      "codes": [
+        "05003",
+        "05005"
+      ],
+      "sources": [
+        "reg-art-107",
+        "reg-art-108",
+        "reg-art-144",
+        "reg-art-105",
+        "cds-art-145",
+        "cds-art-39",
+        "cds-art-40",
+        "reg-art-81"
+      ]
+    },
+    {
+      "slug": "intersezione-con-precedenza-a-destra",
+      "title": "Incrocio con precedenza a destra",
+      "codes": [
+        "05006"
+      ],
+      "sources": [
+        "reg-art-109",
+        "reg-art-105",
+        "reg-art-81",
+        "cds-art-145",
+        "cds-art-141",
+        "cds-art-2"
+      ]
+    },
+    {
+      "slug": "strada-con-diritto-di-precedenza",
+      "title": "Strada con diritto di precedenza",
+      "codes": [
+        "05017",
+        "05018"
+      ],
+      "sources": [
+        "reg-art-113",
+        "reg-art-105",
+        "reg-art-83",
+        "cds-art-145",
+        "cds-art-177",
+        "cds-art-39",
+        "reg-art-111",
+        "cds-art-2"
+      ]
+    },
+    {
+      "slug": "fine-del-diritto-di-precedenza",
+      "title": "Fine del diritto di precedenza",
+      "codes": [
+        "05010",
+        "05011"
+      ],
+      "sources": [
+        "reg-art-111",
+        "reg-art-113",
+        "cds-art-145",
+        "reg-art-105",
+        "cds-art-39"
+      ]
+    },
+    {
+      "slug": "incroci-con-strade-secondarie",
+      "title": "Incroci con strade secondarie",
+      "codes": [
+        "05012",
+        "05013",
+        "05014"
+      ],
+      "sources": [
+        "reg-art-112",
+        "reg-art-105",
+        "reg-art-81",
+        "cds-art-145",
+        "cds-art-43",
+        "cds-art-2"
+      ]
+    },
+    {
+      "slug": "confluenze-da-destra-e-da-sinistra",
+      "title": "Confluenze",
+      "codes": [
+        "05015",
+        "05016"
+      ],
+      "sources": [
+        "reg-art-112",
+        "cds-art-176",
+        "cds-art-145",
+        "reg-art-105",
+        "reg-art-81"
+      ]
+    },
+    {
+      "slug": "dare-precedenza-nel-senso-unico-alternato",
+      "title": "Dare precedenza nel senso unico alternato",
+      "codes": [
+        "05007",
+        "05008",
+        "05009"
+      ],
+      "sources": [
+        "reg-art-110",
+        "cds-art-41",
+        "cds-art-43",
+        "cds-art-145",
+        "reg-art-105",
+        "reg-art-114",
+        "cds-art-39"
+      ]
+    },
+    {
+      "slug": "precedenza-nel-senso-unico-alternato",
+      "title": "Precedenza nel senso unico alternato",
+      "codes": [
+        "05019",
+        "05020"
+      ],
+      "sources": [
+        "reg-art-114",
+        "reg-art-110",
+        "cds-art-41",
+        "cds-art-43",
+        "reg-art-105",
+        "cds-art-39",
+        "cds-art-140"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:01:00.556Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 14643,
+    "outputTokens": 2190,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0869
+  },
+  "answers": [
+    {
+      "id": 93210,
+      "answer": "V",
+      "evidence": "Segnale: Intersezione con precedenza a destra (triangolo con croce nera). Annuncia un incrocio tra strade dove vale la regola generale della precedenza a destra: lasci passare chi arriva da destra."
+    },
+    {
+      "id": 93211,
+      "answer": "V",
+      "evidence": "Vai a velocità particolarmente moderata e con la massima prudenza."
+    },
+    {
+      "id": 93212,
+      "answer": "V",
+      "evidence": "ti obbliga a dare la precedenza a chi viene da destra"
+    },
+    {
+      "id": 93213,
+      "answer": "V",
+      "evidence": "Ha la forma di un segnale di pericolo, ma è un segnale di precedenza"
+    },
+    {
+      "id": 93214,
+      "answer": "V",
+      "evidence": "questo segnale non lo trovi su una strada con diritto di precedenza"
+    },
+    {
+      "id": 93215,
+      "answer": "F",
+      "evidence": "Non annuncia nemmeno un passaggio a livello con le barriere o la croce di Sant'Andrea"
+    },
+    {
+      "id": 93216,
+      "answer": "F",
+      "evidence": "Non annuncia un dare precedenza né uno Stop"
+    },
+    {
+      "id": 93217,
+      "answer": "F",
+      "evidence": "Non annuncia un dare precedenza né uno Stop"
+    },
+    {
+      "id": 93218,
+      "answer": "F",
+      "evidence": "di norma 150 metri, non 50"
+    },
+    {
+      "id": 93219,
+      "answer": "F",
+      "evidence": "In autostrada non lo trovi proprio, perché lì non ci sono incroci a raso."
+    },
+    {
+      "id": 93220,
+      "answer": "F",
+      "evidence": "Non annuncia nemmeno un passaggio a livello con le barriere o la croce di Sant'Andrea"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

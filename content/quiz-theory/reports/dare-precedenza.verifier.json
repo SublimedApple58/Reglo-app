@@ -1,0 +1,287 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T20:53:45.395Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 22757,
+    "outputTokens": 4642,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1701
+  },
+  "answers": [
+    {
+      "id": 93140,
+      "answer": "V",
+      "evidence": "È un segnale di precedenza, quindi di prescrizione"
+    },
+    {
+      "id": 93141,
+      "answer": "V",
+      "evidence": "Devi lasciar passare chi arriva sia da destra sia da sinistra"
+    },
+    {
+      "id": 93142,
+      "answer": "V",
+      "evidence": "lasci passare i veicoli che circolano nei due sensi sulla strada in cui entri o che attraversi"
+    },
+    {
+      "id": 93143,
+      "answer": "V",
+      "evidence": "Lo trovi sulla strada che non ha la precedenza, in città e fuori"
+    },
+    {
+      "id": 93144,
+      "answer": "V",
+      "evidence": "Lo stesso triangolo lo trovi sulle rampe che portano in autostrada e sulle corsie di accelerazione"
+    },
+    {
+      "id": 93145,
+      "answer": "V",
+      "evidence": "Fuori dai centri abitati il triangolo è annunciato prima da un preavviso"
+    },
+    {
+      "id": 93146,
+      "answer": "V",
+      "evidence": "Arrivando rallenti molto e guardi da tutte e due le parti | Se arriva qualcuno, ti fermi e lo lasci passare."
+    },
+    {
+      "id": 93147,
+      "answer": "V",
+      "evidence": "Se vedi che non arriva nessuno, né da destra né da sinistra, passi senza fermarti."
+    },
+    {
+      "id": 93148,
+      "answer": "F",
+      "evidence": "Sulla strada che ha la precedenza non c'è: lì c'è il diritto di precedenza, che dice agli altri di lasciar passare te."
+    },
+    {
+      "id": 93149,
+      "answer": "F",
+      "evidence": "Sta all'incrocio, sulla strada senza precedenza: non 150 metri prima e non sulla strada che ha la precedenza."
+    },
+    {
+      "id": 93150,
+      "answer": "F",
+      "evidence": "Non 150 metri prima, come i segnali di pericolo."
+    },
+    {
+      "id": 93151,
+      "answer": "F",
+      "evidence": "Anche qui il segnale sta dove ti immetti, non a una certa distanza da un'area di servizio."
+    },
+    {
+      "id": 93152,
+      "answer": "F",
+      "evidence": "Non è uno Stop: non ti obbliga a fermarti."
+    },
+    {
+      "id": 93153,
+      "answer": "F",
+      "evidence": "Lo trovi sulla strada che non ha la precedenza, in città e fuori"
+    },
+    {
+      "id": 93154,
+      "answer": "F",
+      "evidence": "È un segnale di precedenza, quindi di prescrizione, non un segnale di pericolo."
+    },
+    {
+      "id": 93155,
+      "answer": "F",
+      "evidence": "Devi lasciar passare chi arriva sia da destra sia da sinistra sulla strada in cui ti immetti o che attraversi, non solo i tram o i mezzi di soccorso."
+    },
+    {
+      "id": 93156,
+      "answer": "V",
+      "evidence": "È un segnale di precedenza, quindi di prescrizione"
+    },
+    {
+      "id": 93157,
+      "answer": "V",
+      "evidence": "Devi lasciar passare chi arriva sia da destra sia da sinistra sulla strada in cui ti immetti"
+    },
+    {
+      "id": 93158,
+      "answer": "V",
+      "evidence": "il triangolo vale solo quando il semaforo è spento o lampeggia giallo"
+    },
+    {
+      "id": 93159,
+      "answer": "V",
+      "evidence": "Lo stesso triangolo lo trovi sulle rampe che portano in autostrada"
+    },
+    {
+      "id": 93160,
+      "answer": "V",
+      "evidence": "guardi da tutte e due le parti, con la massima prudenza"
+    },
+    {
+      "id": 93161,
+      "answer": "F",
+      "evidence": "Con il pannello dei soli metri è il preavviso di dare precedenza, non di Stop."
+    },
+    {
+      "id": 93162,
+      "answer": "F",
+      "evidence": "Anche qui il segnale sta dove ti immetti, non a una certa distanza da un'area di servizio."
+    },
+    {
+      "id": 93163,
+      "answer": "F",
+      "evidence": "Non è uno Stop: non ti obbliga a fermarti."
+    },
+    {
+      "id": 93164,
+      "answer": "F",
+      "evidence": "Lo trovi sulla strada che non ha la precedenza, in città e fuori"
+    },
+    {
+      "id": 93183,
+      "answer": "V",
+      "evidence": "lo stesso segnale con sopra un pannello con i metri | È un segnale di precedenza, quindi di prescrizione"
+    },
+    {
+      "id": 93184,
+      "answer": "V",
+      "evidence": "dove dovrai dare la precedenza a destra e a sinistra"
+    },
+    {
+      "id": 93185,
+      "answer": "V",
+      "evidence": "Annuncia il segnale di dare precedenza"
+    },
+    {
+      "id": 93186,
+      "answer": "V",
+      "evidence": "È la distanza dalla linea di arresto dell'incrocio dove dovrai dare la precedenza"
+    },
+    {
+      "id": 93187,
+      "answer": "V",
+      "evidence": "Intanto rallenti, così puoi fermarti se arriva qualcuno."
+    },
+    {
+      "id": 93188,
+      "answer": "V",
+      "evidence": "Può essere un incrocio qualsiasi, anche a T."
+    },
+    {
+      "id": 93189,
+      "answer": "V",
+      "evidence": "Lo trovi sulla strada che non ha la precedenza | lo stesso segnale con sopra un pannello con i metri"
+    },
+    {
+      "id": 93190,
+      "answer": "F",
+      "evidence": "Non annuncia uno Stop: il preavviso dello Stop ha la scritta «STOP» prima dei metri."
+    },
+    {
+      "id": 93191,
+      "answer": "F",
+      "evidence": "Con il pannello dei soli metri è il preavviso di dare precedenza, non di Stop."
+    },
+    {
+      "id": 93192,
+      "answer": "F",
+      "evidence": "ti fermi solo se arriva qualcuno"
+    },
+    {
+      "id": 93193,
+      "answer": "F",
+      "evidence": "Intanto rallenti, così puoi fermarti se arriva qualcuno."
+    },
+    {
+      "id": 93194,
+      "answer": "F",
+      "evidence": "dove dovrai dare la precedenza a destra e a sinistra"
+    },
+    {
+      "id": 93195,
+      "answer": "F",
+      "evidence": "Non annuncia nemmeno un semaforo."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2011,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

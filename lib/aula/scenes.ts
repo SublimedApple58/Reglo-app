@@ -20,6 +20,7 @@ import { SCENES_2_NEW } from "@/lib/aula/scene-data-2-road";
 import { SCENES_1 } from "@/lib/aula/scene-data-1";
 import { SCENES_3 } from "@/lib/aula/scene-data-3";
 import { SCENES_4 } from "@/lib/aula/scene-data-4";
+import { SCENES_5 } from "@/lib/aula/scene-data-5";
 import { SCENES_18 } from "@/lib/aula/scene-data-18";
 
 export type SceneColor = "red" | "blue" | "yellow" | "green" | "black" | "white";
@@ -85,7 +86,7 @@ export type SceneStep = {
 };
 
 /** Segnale a bordo strada (scene dei segnali): triangolo, croce o pannello distanziometrico. */
-export type RoadSignIcon = "dosso" | "deformata" | "pl-senza" | "croce" | "bars3" | "bars2" | "bars1" | "sorpasso" | "obbligo-destra" | "obbligo-sinistra";
+export type RoadSignIcon = "dosso" | "deformata" | "pl-senza" | "croce" | "bars3" | "bars2" | "bars1" | "sorpasso" | "obbligo-destra" | "obbligo-sinistra" | "sua-dare" | "sua-precedenza";
 export type RoadSign = {
   /** Altezza del segnale nel quadro (0 in alto, 1000 in basso). */
   y: number;
@@ -226,7 +227,7 @@ export function buildScene(spec: SceneSpec): Scene {
   };
 }
 
-const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_18];
+const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5, ...SCENES_18];
 /** Chiave della scena: la figura del quiz, o `scena:<id>` per quelle legate a un paragrafo. */
 export const sceneKey = (s: SceneSpec) => (s.anchor ? `scena:${s.id}` : `quiz/images/${s.id}.gif`);
 const BY_KEY: Record<string, SceneSpec> = Object.fromEntries(ALL.map((s) => [sceneKey(s), s]));

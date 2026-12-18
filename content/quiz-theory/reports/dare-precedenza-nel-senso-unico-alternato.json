@@ -1,0 +1,139 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "dare-precedenza-nel-senso-unico-alternato",
+  "checkedAt": "2026-12-18T20:57:54.608Z",
+  "blocksHash": "98b0086921b95b85e36e90e31b86902ef5f0e2ce2293ae2d6fa9669d872e0280",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 33,
+    "total": 33,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 11,
+    "total": 11,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-110",
+        "ref": "art. 110 c. 1",
+        "quote": "Il segnale DARE PRECEDENZA NEI SENSI UNICI ALTERNATI (fig. … deve essere usato all'inizio delle strettoie permanenti o temporanee nelle quali, per le limitate dimensioni delle corsie e tenuto conto dell'andamento planimetrico della strada, nonché del tipo e delle dimensioni dei veicoli ai quali è consentito il transito, si renda necessario stabilire il senso unico di marcia alternato",
+        "textHash": "ee343ce08135439e51461088b2040c8c4868264aa1895b13779ab6ceda6e4a13",
+        "found": true,
+        "claim": "dpa-strettoie"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-110",
+        "ref": "art. 110 c. 1",
+        "quote": "Il segnale DARE PRECEDENZA NEI SENSI UNICI ALTERNATI (fig. … Il segnale prescrive all'utente di dare la precedenza alla corrente di traffico proveniente in senso inverso",
+        "textHash": "ee343ce08135439e51461088b2040c8c4868264aa1895b13779ab6ceda6e4a13",
+        "found": true,
+        "claim": "dpa-prescrive"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-105",
+        "ref": "art. 105 c. 1",
+        "quote": "I) quelli che impongono ai conducenti l'obbligo di dare la precedenza, che comprendono i segnali di: … e) dare precedenza nei sensi unici alternati (art. 110), … II) quelli che indicano agli utenti che, nelle intersezioni e confluenze di traiettorie, i conducenti che provengono da altre strade o in senso opposto hanno l'obbligo di dare la precedenza e che comprendono i segnali di: … i) diritto di precedenza nei sensi unici alternati (art. 114)",
+        "textHash": "bfdf2768d14c9943ec4715dcb88084a14e159cae95c720ecd6b42fb66bb55799",
+        "found": true,
+        "claim": "dpa-classe"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-39",
+        "ref": "art. 39 c. 1 lett. A, B",
+        "quote": "A) segnali di pericolo: … B) segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: a) segnali di precedenza; b) segnali di divieto",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140",
+        "found": true,
+        "claim": "dpa-prescrizione"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-114",
+        "ref": "art. 114 c. 1",
+        "quote": "deve essere usato in prossimità delle strettoie nelle quali è istituito il senso unico alternato ai sensi dell'articolo 110 per indicare all'utente che ha precedenza di passaggio rispetto ai veicoli provenienti nel senso opposto di marcia",
+        "textHash": "4faeeb7d00806cf6f00ae7c61b20f2bbc618348eb9a6a3a6a1dc9fb854def67a",
+        "found": true,
+        "claim": "dpa-diritto"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-110",
+        "ref": "art. 110 c. 3",
+        "quote": "Nelle strettoie con il senso unico alternato ed i cui imbocchi non sono visibili uno dall'altro o che distino più di 50 m, si deve porre in opera un impianto semaforico funzionante per l'intera giornata. … in luogo del semaforo può essere disposto un servizio di segnalamento manuale",
+        "textHash": "ee343ce08135439e51461088b2040c8c4868264aa1895b13779ab6ceda6e4a13",
+        "found": true,
+        "claim": "dpa-semaforo"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 2",
+        "quote": "rosso, con significato di arresto; … verde, con significato di via libera",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "dpa-luci"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 17",
+        "quote": "In presenza di una luce gialla lampeggiante, di cui al comma 1, lettera i), i veicoli possono procedere purché a moderata velocità e con particolare prudenza, rispettando le norme di precedenza",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "dpa-giallo-lamp"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 18",
+        "quote": "Qualora per avaria o per altre cause una lanterna semaforica veicolare di qualsiasi tipo sia spenta o presenti indicazioni anomale, il conducente ha l'obbligo di procedere a minima velocità e di usare particolare prudenza",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "dpa-spento"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-43",
+        "ref": "art. 43 c. 1-2",
+        "quote": "Gli utenti della strada sono tenuti ad ottemperare senza indugio alle segnalazioni degli agenti preposti alla regolazione del traffico … Le prescrizioni date mediante segnalazioni eseguite dagli agenti annullano ogni altra prescrizione data a mezzo della segnaletica stradale",
+        "textHash": "92924c2690198800fb3cfe3838325551daed98f868c3f6a8eaf9f8e8e69152af",
+        "found": true,
+        "claim": "dpa-agente"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 12,
+    "total": 12,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 21500,
+    "outputTokens": 3294,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.138
+  }
+}

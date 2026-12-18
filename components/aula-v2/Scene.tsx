@@ -234,6 +234,27 @@ function SignGlyph({ icon }: { icon: RoadSign["icon"] }) {
       </g>
     );
   }
+  if (icon === "sua-dare") {
+    // Dare precedenza nel senso unico alternato (fig. II.41, quiz 045): corona rossa, freccia nera in giù a sinistra, rossa in su a destra.
+    return (
+      <g>
+        <circle r={44} className={a.sceneSignRing} />
+        <path d="M-15 -24 H-7 V8 H-1 L-11 24 L-21 8 H-15 Z" className={a.sceneSignInk} />
+        <path d="M7 24 H15 V-8 H21 L11 -24 L1 -8 H7 Z" className={a.sceneSignRedFill} />
+      </g>
+    );
+  }
+  if (icon === "sua-precedenza") {
+    // Diritto di precedenza nel senso unico alternato (fig. II.45, quiz 053): quadrato blu, freccia rossa in giù a sinistra, bianca in su a destra.
+    return (
+      <g>
+        <rect x={-46} y={-46} width={92} height={92} rx={6} className={a.sceneSignBlue} />
+        <rect x={-40} y={-40} width={80} height={80} rx={4} fill="none" stroke="#fff" strokeWidth={2.5} />
+        <path d="M-19 -28 H-9 V6 H-1 L-14 28 L-27 6 H-19 Z" className={a.sceneSignRedFill} />
+        <path d="M9 28 H19 V-6 H27 L14 -28 L1 -6 H9 Z" className={a.sceneSignWhite} />
+      </g>
+    );
+  }
   if (icon === "obbligo-destra" || icon === "obbligo-sinistra") {
     // Passaggio obbligatorio come nella figura ministeriale: disco blu, freccia bianca obliqua verso il basso.
     return (

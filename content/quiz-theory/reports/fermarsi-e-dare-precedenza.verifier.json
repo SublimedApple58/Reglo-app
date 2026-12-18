@@ -1,0 +1,257 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T20:59:02.858Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 22883,
+    "outputTokens": 3540,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1486
+  },
+  "answers": [
+    {
+      "id": 93165,
+      "answer": "V",
+      "evidence": "Ti obbliga a fermarti alla striscia di arresto e a dare la precedenza prima di entrare nell'incrocio"
+    },
+    {
+      "id": 93166,
+      "answer": "V",
+      "evidence": "ti obbliga a fermarti alla linea di arresto e poi a dare la precedenza prima di entrare nell'incrocio"
+    },
+    {
+      "id": 93167,
+      "answer": "V",
+      "evidence": "Allo Stop ti fermi sempre, anche se non arriva nessuno, e dai precedenza a destra e a sinistra."
+    },
+    {
+      "id": 93168,
+      "answer": "V",
+      "evidence": "lo Stop vale quando il semaforo è spento o lampeggia giallo: allora ti fermi"
+    },
+    {
+      "id": 93169,
+      "answer": "V",
+      "evidence": "dove si incrocia una strada che ha il diritto di precedenza"
+    },
+    {
+      "id": 93170,
+      "answer": "V",
+      "evidence": "Si usa negli incroci dove la visibilità non basta"
+    },
+    {
+      "id": 93171,
+      "answer": "V",
+      "evidence": "Fuori dai centri abitati lo Stop è annunciato da un preavviso"
+    },
+    {
+      "id": 93172,
+      "answer": "V",
+      "evidence": "o che sono particolarmente pericolosi"
+    },
+    {
+      "id": 93173,
+      "answer": "V",
+      "evidence": "e anche ai passaggi a livello"
+    },
+    {
+      "id": 93174,
+      "answer": "F",
+      "evidence": "non riguarda i sensi unici alternati, che hanno un segnale loro"
+    },
+    {
+      "id": 93175,
+      "answer": "F",
+      "evidence": "Non è un posto di blocco, una dogana o un divieto di transito"
+    },
+    {
+      "id": 93176,
+      "answer": "F",
+      "evidence": "Ti fermi sempre, anche se non arriva nessuno"
+    },
+    {
+      "id": 93177,
+      "answer": "F",
+      "evidence": "da destra e da sinistra, non solo chi viene da destra"
+    },
+    {
+      "id": 93178,
+      "answer": "F",
+      "evidence": "Lo Stop sta all'incrocio, non 150 metri prima."
+    },
+    {
+      "id": 93179,
+      "answer": "F",
+      "evidence": "Non è un posto di blocco, una dogana o un divieto di transito"
+    },
+    {
+      "id": 93180,
+      "answer": "F",
+      "evidence": "Con il verde invece passi."
+    },
+    {
+      "id": 93181,
+      "answer": "F",
+      "evidence": "Non è un posto di blocco, una dogana o un divieto di transito"
+    },
+    {
+      "id": 93182,
+      "answer": "F",
+      "evidence": "Ti fermi sempre, anche se non arriva nessuno"
+    },
+    {
+      "id": 93196,
+      "answer": "V",
+      "evidence": "Segnale: Preavviso di fermarsi e dare precedenza (triangolo con pannello «STOP 320 m»)."
+    },
+    {
+      "id": 93197,
+      "answer": "V",
+      "evidence": "Ti dice che a 320 metri c'è lo Stop"
+    },
+    {
+      "id": 93198,
+      "answer": "V",
+      "evidence": "lì dovrai fermarti e dare la precedenza a destra e a sinistra"
+    },
+    {
+      "id": 93199,
+      "answer": "V",
+      "evidence": "«STOP 320 m» è un preavviso: ti fermi una volta sola, 320 metri dopo."
+    },
+    {
+      "id": 93200,
+      "answer": "V",
+      "evidence": "Lì non ti fermi: rallenti, perché più avanti dovrai fermarti, una volta sola, allo Stop."
+    },
+    {
+      "id": 93201,
+      "answer": "V",
+      "evidence": "Anche il preavviso è un segnale di prescrizione."
+    },
+    {
+      "id": 93202,
+      "answer": "F",
+      "evidence": "Non basta rallentare e dare precedenza solo se serve."
+    },
+    {
+      "id": 93203,
+      "answer": "F",
+      "evidence": "Non annuncia un dare precedenza, una dogana, un casello o un posto di polizia"
+    },
+    {
+      "id": 93204,
+      "answer": "F",
+      "evidence": "Fuori dai centri abitati lo Stop è annunciato da un preavviso"
+    },
+    {
+      "id": 93205,
+      "answer": "F",
+      "evidence": "Non annuncia un dare precedenza, una dogana, un casello o un posto di polizia"
+    },
+    {
+      "id": 93206,
+      "answer": "F",
+      "evidence": "Non annuncia un dare precedenza, una dogana, un casello o un posto di polizia"
+    },
+    {
+      "id": 93207,
+      "answer": "F",
+      "evidence": "Non annuncia un dare precedenza, una dogana, un casello o un posto di polizia"
+    },
+    {
+      "id": 93208,
+      "answer": "F",
+      "evidence": "Lì non ti fermi: rallenti, perché più avanti dovrai fermarti, una volta sola, allo Stop."
+    },
+    {
+      "id": 93209,
+      "answer": "F",
+      "evidence": "e non è un segnale di pericolo"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

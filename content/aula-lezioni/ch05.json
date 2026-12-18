@@ -1,0 +1,708 @@
+{
+  "chapterNumber": 5,
+  "title": "Segnali di precedenza",
+  "generatedBy": "pipeline:claude-opus-5-5/aula-v1",
+  "slides": [
+    {
+      "id": "copertina",
+      "kind": "cover",
+      "title": "Segnali di precedenza",
+      "text": "Ti dicono chi passa per primo: tu, o gli altri.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/040.gif",
+          "name": "Dare precedenza"
+        },
+        {
+          "r2Key": "quiz/images/041.gif",
+          "name": "Stop"
+        },
+        {
+          "r2Key": "quiz/images/052.gif",
+          "name": "Diritto di precedenza"
+        },
+        {
+          "r2Key": "quiz/images/045.gif",
+          "name": "Senso unico alternato"
+        }
+      ]
+    },
+    {
+      "id": "chi-da-la-precedenza",
+      "kind": "concept",
+      "title": "Chi dà la precedenza",
+      "points": [
+        "Prescrizione: obblighi, divieti, limitazioni",
+        "Dare precedenza e Stop: la dai tu",
+        "Diritto di precedenza: la danno gli altri"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/040.gif",
+          "name": "Dare precedenza"
+        },
+        {
+          "r2Key": "quiz/images/041.gif",
+          "name": "Stop"
+        },
+        {
+          "r2Key": "quiz/images/052.gif",
+          "name": "Diritto di precedenza"
+        }
+      ],
+      "claims": [
+        "dp-prescrizione",
+        "dp-classe",
+        "st-classe",
+        "dp-diritto"
+      ]
+    },
+    {
+      "id": "verso-l-incrocio",
+      "kind": "concept",
+      "title": "Verso l'incrocio",
+      "points": [
+        "Prudenza: la massima, per evitare incidenti",
+        "Velocità: la regoli vicino agli incroci",
+        "Semaforo spento o giallo lampeggiante: vale il segnale"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/040.gif",
+          "name": "Dare precedenza"
+        },
+        {
+          "r2Key": "quiz/images/041.gif",
+          "name": "Stop"
+        }
+      ],
+      "claims": [
+        "dp-prudenza",
+        "dp-velocita",
+        "dp-semaforo",
+        "st-semaforo"
+      ]
+    },
+    {
+      "id": "dare-precedenza",
+      "kind": "family",
+      "title": "Dare precedenza",
+      "points": [
+        "Lasci passare chi arriva dai due sensi",
+        "Dove: sulla soglia dell'incrocio",
+        "A terra: triangoli bianchi, punta verso di te"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/040.gif",
+          "name": "Dare precedenza"
+        }
+      ],
+      "codes": [
+        "05001",
+        "05002",
+        "05004"
+      ],
+      "claims": [
+        "dp-obbligo",
+        "dp-soglia",
+        "dp-triangoli"
+      ]
+    },
+    {
+      "id": "stop",
+      "kind": "family",
+      "title": "Stop: fermati e dai precedenza",
+      "points": [
+        "Ti fermi alla striscia, poi dai precedenza",
+        "Dove: poca visibilità o particolare pericolo",
+        "A terra: scritta STOP e linea continua"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/041.gif",
+          "name": "Stop"
+        }
+      ],
+      "codes": [
+        "05003",
+        "05005"
+      ],
+      "claims": [
+        "st-obbligo",
+        "st-dove-usato",
+        "st-segnaletica-terra",
+        "st-linea-continua"
+      ]
+    },
+    {
+      "id": "i-preavvisi",
+      "kind": "family",
+      "title": "I preavvisi",
+      "points": [
+        "Dove: fuori dei centri abitati",
+        "Pannello: i metri alla striscia di arresto",
+        "Dare precedenza e Stop: ognuno il suo"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/042.gif",
+          "name": "Preavviso, 320 m"
+        },
+        {
+          "r2Key": "quiz/images/043.gif",
+          "name": "Preavviso Stop, 320 m"
+        }
+      ],
+      "codes": [
+        "05001",
+        "05002",
+        "05003",
+        "05004",
+        "05005"
+      ],
+      "claims": [
+        "dp-preavviso-dove",
+        "st-preavviso-dove",
+        "dp-preavviso-pannello",
+        "dp-relativo-preavviso"
+      ]
+    },
+    {
+      "id": "precedenza-a-destra",
+      "kind": "family",
+      "title": "Incrocio con precedenza a destra",
+      "points": [
+        "Annuncia: un incrocio con precedenza a destra",
+        "Regola: passa prima chi viene da destra",
+        "Distanza: di norma 150 m prima"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/044.gif",
+          "name": "Precedenza a destra"
+        }
+      ],
+      "scene": "quiz/images/615.gif",
+      "codes": [
+        "05006"
+      ],
+      "claims": [
+        "ipd-presegnala",
+        "ipd-regola",
+        "ipd-distanze",
+        "ipd-150"
+      ]
+    },
+    {
+      "id": "diritto-di-precedenza",
+      "kind": "family",
+      "title": "Diritto di precedenza",
+      "points": [
+        "Tratto di strada: ha diritto di precedenza",
+        "Chi arriva da altre strade la dà",
+        "Pannello: striscia larga, strada con precedenza"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/052.gif",
+          "name": "Diritto di precedenza"
+        },
+        {
+          "r2Key": "quiz/images/972.gif",
+          "name": "Piccolo, con pannello"
+        }
+      ],
+      "codes": [
+        "05017",
+        "05018"
+      ],
+      "claims": [
+        "sdp-significato",
+        "sdp-altri-danno",
+        "sdp-ripetuto",
+        "sdp-pannello"
+      ]
+    },
+    {
+      "id": "fine-del-diritto",
+      "kind": "family",
+      "title": "Fine del diritto di precedenza",
+      "points": [
+        "Da qui: la strada perde la precedenza",
+        "Solo dopo un diritto di precedenza",
+        "Può essere ripetuto più volte prima"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/052.gif",
+          "name": "Diritto di precedenza"
+        },
+        {
+          "r2Key": "quiz/images/046.gif",
+          "name": "Fine diritto di prec."
+        }
+      ],
+      "codes": [
+        "05010",
+        "05011"
+      ],
+      "claims": [
+        "fdp-significato",
+        "fdp-solo-dopo",
+        "fdp-ripetuto"
+      ]
+    },
+    {
+      "id": "strade-secondarie",
+      "kind": "family",
+      "title": "Incroci con strade secondarie",
+      "points": [
+        "Annuncia: incrocio con strade secondarie",
+        "Chi arriva da lì ti dà precedenza",
+        "Varianti: secondaria solo da destra o da sinistra"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/047.gif",
+          "name": "Strade secondarie"
+        },
+        {
+          "r2Key": "quiz/images/048.gif",
+          "name": "Secondaria da destra"
+        },
+        {
+          "r2Key": "quiz/images/049.gif",
+          "name": "Secondaria da sinistra"
+        }
+      ],
+      "codes": [
+        "05012",
+        "05013",
+        "05014"
+      ],
+      "claims": [
+        "iss-presegnala",
+        "iss-classe",
+        "iss-subordinate",
+        "iss-a-t"
+      ]
+    },
+    {
+      "id": "confluenze",
+      "kind": "family",
+      "title": "Confluenze",
+      "points": [
+        "Strada secondaria: entra con corsia di accelerazione",
+        "Da destra o da sinistra",
+        "Chi entra: dà la precedenza"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/050.gif",
+          "name": "Confluenza da destra"
+        },
+        {
+          "r2Key": "quiz/images/051.gif",
+          "name": "Confluenza da sinistra"
+        }
+      ],
+      "codes": [
+        "05015",
+        "05016"
+      ],
+      "claims": [
+        "cf-varianti",
+        "cf-chi-da",
+        "cf-accelerazione"
+      ]
+    },
+    {
+      "id": "senso-unico-alternato",
+      "kind": "family",
+      "title": "Senso unico alternato",
+      "points": [
+        "Dai precedenza: a chi arriva di fronte",
+        "Hai la precedenza: passi prima tu",
+        "Dove: alle strettoie a senso unico alternato"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/045.gif",
+          "name": "Dai la precedenza"
+        },
+        {
+          "r2Key": "quiz/images/053.gif",
+          "name": "Hai la precedenza"
+        }
+      ],
+      "scene": "scena:05-strettoia",
+      "codes": [
+        "05007",
+        "05008",
+        "05009",
+        "05019",
+        "05020"
+      ],
+      "claims": [
+        "dpa-prescrive",
+        "dpa-diritto",
+        "dpa-strettoie",
+        "dpa-classe"
+      ]
+    },
+    {
+      "id": "strettoie-con-semaforo",
+      "kind": "family",
+      "title": "Strettoie con semaforo",
+      "points": [
+        "Semaforo: imbocchi non visibili o oltre 50 m",
+        "Rosso: ti fermi. Verde: via libera",
+        "Agente: annulla ogni altra prescrizione"
+      ],
+      "codes": [
+        "05007",
+        "05008",
+        "05009",
+        "05019",
+        "05020"
+      ],
+      "claims": [
+        "dpa-semaforo",
+        "dpa-luci",
+        "dpa-agente"
+      ]
+    },
+    {
+      "id": "le-3-cose-da-ricordare",
+      "kind": "recap",
+      "title": "Le 3 cose da ricordare",
+      "points": [
+        "Dare precedenza, Stop: la dai tu",
+        "Stop: fermati alla striscia",
+        "Diritto di precedenza: la dà chi viene da altre strade"
+      ],
+      "claims": [
+        "dp-classe",
+        "st-classe",
+        "st-obbligo",
+        "dp-diritto"
+      ]
+    },
+    {
+      "id": "quiz-in-classe",
+      "kind": "quiz",
+      "title": "Quiz in classe"
+    }
+  ],
+  "claims": [
+    {
+      "id": "dp-prescrizione",
+      "text": "I segnali di precedenza sono segnali di prescrizione: rendono noti obblighi, divieti e limitazioni.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. B",
+      "quote": "B) segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: … a) segnali di precedenza"
+    },
+    {
+      "id": "dp-classe",
+      "text": "Il dare precedenza e il preavviso di dare precedenza sono segnali che impongono ai conducenti l'obbligo di dare la precedenza.",
+      "source": "reg-art-105",
+      "ref": "art. 105 c. 1",
+      "quote": "quelli che impongono ai conducenti l'obbligo di dare la precedenza, che comprendono i segnali di: … a) dare precedenza (art. 106), … c) preavviso di dare precedenza (art. 108)"
+    },
+    {
+      "id": "st-classe",
+      "text": "Il fermarsi e dare precedenza è un segnale che impone ai conducenti l'obbligo di dare la precedenza.",
+      "source": "reg-art-105",
+      "ref": "art. 105 c. 1",
+      "quote": "quelli che impongono ai conducenti l'obbligo di dare la precedenza, che comprendono i segnali di: … b) fermarsi e dare precedenza (art. 107)"
+    },
+    {
+      "id": "dp-diritto",
+      "text": "Il segnale diritto di precedenza indica che sono i conducenti che arrivano dalle altre strade a dover dare la precedenza.",
+      "source": "reg-art-105",
+      "ref": "art. 105 c. 1",
+      "quote": "quelli che indicano agli utenti che, nelle intersezioni e confluenze di traiettorie, i conducenti che provengono da altre strade o in senso opposto hanno l'obbligo di dare la precedenza e che comprendono i segnali di: … h) diritto di precedenza (art. 113)"
+    },
+    {
+      "id": "dp-prudenza",
+      "text": "Avvicinandoti a un incrocio devi usare la massima prudenza per evitare incidenti.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 1",
+      "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
+    },
+    {
+      "id": "dp-velocita",
+      "text": "Vicino agli incroci devi regolare la velocità.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni"
+    },
+    {
+      "id": "dp-semaforo",
+      "text": "Il segnale dare precedenza messo a un incrocio con semaforo vale solo quando il semaforo è spento o a luce gialla lampeggiante.",
+      "source": "reg-art-105",
+      "ref": "art. 105 c. 1 e 6",
+      "quote": "a) dare precedenza (art. 106), … I segnali di precedenza di cui al comma 1, classe I, lettere a) e b), posti in corrispondenza delle intersezioni regolate da semaforo si intendono validi solo quando il semaforo è spento o a luce gialla lampeggiante."
+    },
+    {
+      "id": "st-semaforo",
+      "text": "Il segnale fermarsi e dare precedenza messo a un incrocio con semaforo vale solo quando il semaforo è spento o a luce gialla lampeggiante.",
+      "source": "reg-art-105",
+      "ref": "art. 105 c. 1 e 6",
+      "quote": "b) fermarsi e dare precedenza (art. 107), … I segnali di precedenza di cui al comma 1, classe I, lettere a) e b), posti in corrispondenza delle intersezioni regolate da semaforo si intendono validi solo quando il semaforo è spento o a luce gialla lampeggiante."
+    },
+    {
+      "id": "dp-obbligo",
+      "text": "Il segnale dare precedenza si usa sul ramo dell'incrocio che non ha il diritto di precedenza e obbliga a dare la precedenza ai veicoli che circolano nei due sensi sulla strada in cui ti immetti o che attraversi.",
+      "source": "reg-art-106",
+      "ref": "art. 106 c. 1",
+      "quote": "Il segnale DARE PRECEDENZA (fig. II.36) deve essere usato sul ramo della intersezione che non gode del diritto di precedenza, per indicare ai conducenti l'obbligo di dare la precedenza ai veicoli che circolano nei due sensi sulla strada sulla quale essi stanno per immettersi o che vanno ad attraversare."
+    },
+    {
+      "id": "dp-soglia",
+      "text": "Il segnale dare precedenza si installa sulla soglia dell'incrocio, a non più di 25 m dal limite della carreggiata della strada con precedenza fuori dai centri abitati e a non più di 10 m dentro.",
+      "source": "reg-art-106",
+      "ref": "art. 106 c. 2",
+      "quote": "Il detto segnale deve essere installato sulla soglia dell'intersezione e, comunque, a distanza dal limite della carreggiata della strada che gode della precedenza, non superiore a 25 m ed a 10 m, rispettivamente fuori e dentro i centri abitati."
+    },
+    {
+      "id": "dp-triangoli",
+      "text": "Con il segnale dare precedenza la linea di arresto è una fila di triangoli bianchi con la punta rivolta verso chi deve dare la precedenza.",
+      "source": "reg-art-144",
+      "ref": "art. 144 c. 4",
+      "quote": "La linea di arresto, in presenza del segnale DARE PRECEDENZA, è costituita da una serie di triangoli bianchi tracciati con la punta rivolta verso il conducente obbligato a dare la precedenza"
+    },
+    {
+      "id": "st-obbligo",
+      "text": "Il segnale fermarsi e dare precedenza si installa negli incroci o nei luoghi senza diritto di precedenza e obbliga a fermarsi alla striscia di arresto e a dare la precedenza prima di entrare nell'incrocio o di immettersi nel flusso della circolazione.",
+      "source": "reg-art-107",
+      "ref": "art. 107 c. 1",
+      "quote": "Il segnale FERMARSI E DARE PRECEDENZA (fig. II.37) deve essere installato nelle intersezioni o nei luoghi che non godono del diritto di precedenza, per indicare ai conducenti l'obbligo di fermarsi, in corrispondenza dell'apposita striscia di arresto, e di dare la precedenza prima di inoltrarsi nell'area dell'intersezione o di immettersi nel flusso della circolazione."
+    },
+    {
+      "id": "st-dove-usato",
+      "text": "Il segnale fermarsi e dare precedenza si usa negli incroci dove non si è potuta garantire una visibilità sufficiente o comunque in situazioni di particolare pericolosità.",
+      "source": "reg-art-107",
+      "ref": "art. 107 c. 2",
+      "quote": "Il segnale deve essere utilizzato nelle intersezioni ove non sia stato possibile garantire le condizioni di sufficiente visibilità di cui all'articolo 106, comma 3, o comunque in situazioni di particolare pericolosità."
+    },
+    {
+      "id": "st-segnaletica-terra",
+      "text": "Il segnale fermarsi e dare precedenza va accompagnato dalla scritta STOP sull'asfalto.",
+      "source": "reg-art-107",
+      "ref": "art. 107 c. 1 e 3",
+      "quote": "Il segnale FERMARSI E DARE PRECEDENZA (fig. II.37) deve essere installato … Il segnale deve essere corredato dalla segnaletica orizzontale prevista nell'articolo 144, nonché della iscrizione orizzontale STOP"
+    },
+    {
+      "id": "st-linea-continua",
+      "text": "Con il segnale fermarsi e dare precedenza la linea di arresto è continua, larga almeno 50 cm.",
+      "source": "reg-art-144",
+      "ref": "art. 144 c. 1",
+      "quote": "quelle continue hanno larghezza minima di 50 cm e vanno usate in corrispondenza delle intersezioni semaforizzate, degli attraversamenti pedonali semaforizzati ed in presenza del segnale FERMARSI E DARE PRECEDENZA"
+    },
+    {
+      "id": "dp-preavviso-dove",
+      "text": "Il preavviso di dare precedenza si installa fuori dei centri abitati, nel tratto vicino all'immissione sulla strada con precedenza.",
+      "source": "reg-art-108",
+      "ref": "art. 108 c. 1",
+      "quote": "I segnali di PREAVVISO DI DARE PRECEDENZA (fig. II.38) e di PREAVVISO DI FERMARSI E DARE PRECEDENZA (fig. II.39) devono essere installati nel tratto prossimo all'immissione sulla strada con precedenza fuori dei centri abitati"
+    },
+    {
+      "id": "st-preavviso-dove",
+      "text": "Il preavviso di fermarsi e dare precedenza si installa fuori dei centri abitati, nel tratto vicino all'immissione sulla strada con precedenza.",
+      "source": "reg-art-108",
+      "ref": "art. 108 c. 1",
+      "quote": "I segnali di PREAVVISO DI DARE PRECEDENZA (fig. II.38) e di PREAVVISO DI FERMARSI E DARE PRECEDENZA (fig. II.39) devono essere installati nel tratto prossimo all'immissione sulla strada con precedenza fuori dei centri abitati"
+    },
+    {
+      "id": "dp-preavviso-pannello",
+      "text": "La distanza tra il preavviso e la striscia di arresto è scritta nel pannello posto sopra il segnale.",
+      "source": "reg-art-108",
+      "ref": "art. 108 c. 3",
+      "quote": "La distanza tra il segnale di preavviso e la striscia di arresto è inserita nel pannello integrativo modello II.1 posto sopra il segnale stesso."
+    },
+    {
+      "id": "dp-relativo-preavviso",
+      "text": "Il dare precedenza e il fermarsi e dare precedenza sono preceduti ciascuno dal proprio preavviso.",
+      "source": "reg-art-81",
+      "ref": "art. 81 c. 9",
+      "quote": "I segnali DARE PRECEDENZA (art.106) e FERMARSI E DARE PRECEDENZA (art. 107) devono essere posti in prossimità del limite della carreggiata … detti segnali devono essere preceduti dal relativo preavviso (art. 108)"
+    },
+    {
+      "id": "ipd-presegnala",
+      "text": "Il segnale intersezione con precedenza a destra si installa sulle strade extraurbane per presegnalare un incrocio tra due o più strade dove vale la regola generale della precedenza a destra.",
+      "source": "reg-art-109",
+      "ref": "art. 109 c. 1",
+      "quote": "Il segnale INTERSEZIONE CON PRECEDENZA A DESTRA (fig. II.40) deve essere installato sulle strade extraurbane per presegnalare una intersezione tra due o più strade per le quali vige la regola generale della precedenza a destra."
+    },
+    {
+      "id": "ipd-regola",
+      "text": "Quando due veicoli stanno per entrare in un incrocio, si deve dare la precedenza a chi viene da destra, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 2",
+      "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
+    },
+    {
+      "id": "ipd-distanze",
+      "text": "Il segnale intersezione con precedenza a destra va installato rispettando le distanze dell'articolo 81, comma 7.",
+      "source": "reg-art-105",
+      "ref": "art. 105 c. 1 e 4",
+      "quote": "d) intersezione con precedenza a destra (art. 109), … I segnali di precedenza di cui al comma 1, classe I, lettera d), e classe II, lettera g), devono essere installati con il rispetto delle distanze di cui all'articolo 81, comma 7"
+    },
+    {
+      "id": "ipd-150",
+      "text": "L'articolo 81, comma 7 fissa la distanza dei segnali di pericolo: di norma 150 m dal punto in cui inizia il pericolo.",
+      "source": "reg-art-81",
+      "ref": "art. 81 c. 7",
+      "quote": "7. I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato."
+    },
+    {
+      "id": "sdp-significato",
+      "text": "Il segnale diritto di precedenza indica che un tratto di strada gode del diritto di precedenza.",
+      "source": "reg-art-113",
+      "ref": "art. 113 c. 1",
+      "quote": "Il segnale DIRITTO DI PRECEDENZA (fig. II.44) deve essere usato per indicare che un tratto di strada gode del diritto di precedenza."
+    },
+    {
+      "id": "sdp-altri-danno",
+      "text": "Il diritto di precedenza è tra i segnali che indicano che, nelle intersezioni, i conducenti che provengono da altre strade hanno l'obbligo di dare la precedenza.",
+      "source": "reg-art-105",
+      "ref": "art. 105 c. 1 classe II",
+      "quote": "II) quelli che indicano agli utenti che, nelle intersezioni e confluenze di traiettorie, i conducenti che provengono da altre strade o in senso opposto hanno l'obbligo di dare la precedenza e che comprendono i segnali di: … h) diritto di precedenza (art. 113)"
+    },
+    {
+      "id": "sdp-ripetuto",
+      "text": "Il segnale può essere ripetuto in formato piccolo prima e dopo ogni intersezione, con il pannello integrativo modello II.7.",
+      "source": "reg-art-113",
+      "ref": "art. 113 c. 2",
+      "quote": "Il segnale può essere ripetuto in formato piccolo prima e dopo ogni intersezione o, eventualmente, su isole spartitraffico nelle intersezioni canalizzate, corredato di pannello integrativo modello II.7."
+    },
+    {
+      "id": "sdp-pannello",
+      "text": "Il pannello modello II.7 indica, con una striscia più larga delle altre, l'andamento della strada che gode della precedenza.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 11",
+      "quote": "Il modello II.7 indica, mediante una striscia più larga rispetto a quelle confluenti più strette, l'andamento della strada che gode della precedenza rispetto alle altre."
+    },
+    {
+      "id": "fdp-significato",
+      "text": "Il segnale fine del diritto di precedenza indica a chi viaggia sulla strada con priorità che la strada non gode più del diritto di precedenza.",
+      "source": "reg-art-111",
+      "ref": "art. 111 c. 1",
+      "quote": "Il segnale FINE DEL DIRITTO DI PRECEDENZA (fig. II.42) deve essere usato per indicare agli utenti della strada con priorità che la strada non gode più del diritto di precedenza."
+    },
+    {
+      "id": "fdp-solo-dopo",
+      "text": "Il segnale fine del diritto di precedenza si può installare solo su una strada dove è stato installato il segnale diritto di precedenza.",
+      "source": "reg-art-111",
+      "ref": "art. 111 c. 1",
+      "quote": "Esso può essere installato solo quando sulla strada sia stato installato il segnale DIRITTO DI PRECEDENZA (fig. II.44)."
+    },
+    {
+      "id": "fdp-ripetuto",
+      "text": "Il segnale può essere ripetuto più volte prima del punto in cui cessa la precedenza.",
+      "source": "reg-art-111",
+      "ref": "art. 111 c. 2",
+      "quote": "Il segnale può essere ripetuto più volte prima del punto in cui cessa la precedenza"
+    },
+    {
+      "id": "iss-presegnala",
+      "text": "Il segnale intersezione con diritto di precedenza si usa sulle strade extraurbane e, se necessario, su quelle urbane, per presegnalare un incrocio con strade subordinate.",
+      "source": "reg-art-112",
+      "ref": "art. 112 c. 1",
+      "quote": "Il segnale INTERSEZIONE CON DIRITTO DI PRECEDENZA (fig. II.43/a) deve essere usato sulle strade extraurbane e, ove ritenuto necessario, su quelle urbane, per presegnalare una intersezione con strade subordinate."
+    },
+    {
+      "id": "iss-classe",
+      "text": "L'intersezione con diritto di precedenza è un segnale di precedenza che indica che, negli incroci, i conducenti che provengono da altre strade hanno l'obbligo di dare la precedenza.",
+      "source": "reg-art-105",
+      "ref": "art. 105 c. 1 classe II",
+      "quote": "II) quelli che indicano agli utenti che, nelle intersezioni e confluenze di traiettorie, i conducenti che provengono da altre strade o in senso opposto hanno l'obbligo di dare la precedenza e che comprendono i segnali di: g) intersezione con diritto di precedenza (art. 112)"
+    },
+    {
+      "id": "iss-subordinate",
+      "text": "Sulle strade subordinate devono esserci i segnali che obbligano a dare la precedenza o a fermarsi e dare la precedenza.",
+      "source": "reg-art-112",
+      "ref": "art. 112 c. 3",
+      "quote": "Sulle strade subordinate devono essere installati i segnali che indicano l'obbligo di dare la precedenza … o di fermarsi e dare la precedenza."
+    },
+    {
+      "id": "iss-a-t",
+      "text": "Il segnale ha due varianti, per quando la strada subordinata si immette solo da destra o solo da sinistra.",
+      "source": "reg-art-112",
+      "ref": "art. 112 c. 2",
+      "quote": "Il segnale prevede due varianti qualora la strada subordinata si immetta solo da destra (fig. II.43/b) o da sinistra (fig. II.43/c)"
+    },
+    {
+      "id": "cf-varianti",
+      "text": "Le due varianti del segnale di intersezione con diritto di precedenza chiamate confluenza si usano quando la strada subordinata si immette con corsia di accelerazione da destra o da sinistra.",
+      "source": "reg-art-112",
+      "ref": "art. 112 c. 1-2",
+      "quote": "Il segnale INTERSEZIONE CON DIRITTO DI PRECEDENZA (fig. II.43/a) … altre due varianti denominate CONFLUENZA, qualora la strada subordinata si immetta con corsia di accelerazione da destra (fig. II.43/d) o da sinistra (fig. II.43/e)"
+    },
+    {
+      "id": "cf-chi-da",
+      "text": "Il segnale di intersezione con diritto di precedenza indica che, nelle intersezioni e confluenze di traiettorie, i conducenti che provengono da altre strade hanno l'obbligo di dare la precedenza.",
+      "source": "reg-art-105",
+      "ref": "art. 105 c. 1",
+      "quote": "quelli che indicano agli utenti che, nelle intersezioni e confluenze di traiettorie, i conducenti che provengono da altre strade o in senso opposto hanno l'obbligo di dare la precedenza e che comprendono i segnali di: g) intersezione con diritto di precedenza (art. 112)"
+    },
+    {
+      "id": "cf-accelerazione",
+      "text": "Chi si immette deve impegnare la corsia di accelerazione e dare la precedenza ai veicoli che circolano sulla corsia di marcia.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 2 lett. a",
+      "quote": "È fatto obbligo: a) di impegnare la corsia di accelerazione per immettersi sulla corsia di marcia, nonché di dare la precedenza ai veicoli in circolazione su quest'ultima corsia"
+    },
+    {
+      "id": "dpa-prescrive",
+      "text": "Il segnale dare precedenza nei sensi unici alternati prescrive di dare la precedenza al traffico che arriva in senso inverso.",
+      "source": "reg-art-110",
+      "ref": "art. 110 c. 1",
+      "quote": "Il segnale DARE PRECEDENZA NEI SENSI UNICI ALTERNATI (fig. … Il segnale prescrive all'utente di dare la precedenza alla corrente di traffico proveniente in senso inverso"
+    },
+    {
+      "id": "dpa-diritto",
+      "text": "Il segnale diritto di precedenza nei sensi unici alternati indica, vicino alle strettoie a senso unico alternato, che si ha la precedenza rispetto ai veicoli che arrivano in senso opposto.",
+      "source": "reg-art-114",
+      "ref": "art. 114 c. 1",
+      "quote": "deve essere usato in prossimità delle strettoie nelle quali è istituito il senso unico alternato ai sensi dell'articolo 110 per indicare all'utente che ha precedenza di passaggio rispetto ai veicoli provenienti nel senso opposto di marcia"
+    },
+    {
+      "id": "dpa-strettoie",
+      "text": "Il segnale dare precedenza nei sensi unici alternati si usa all'inizio delle strettoie, permanenti o temporanee, in cui per le dimensioni delle corsie e dei veicoli serve stabilire il senso unico di marcia alternato.",
+      "source": "reg-art-110",
+      "ref": "art. 110 c. 1",
+      "quote": "Il segnale DARE PRECEDENZA NEI SENSI UNICI ALTERNATI (fig. … deve essere usato all'inizio delle strettoie permanenti o temporanee nelle quali, per le limitate dimensioni delle corsie e tenuto conto dell'andamento planimetrico della strada, nonché del tipo e delle dimensioni dei veicoli ai quali è consentito il transito, si renda necessario stabilire il senso unico di marcia alternato"
+    },
+    {
+      "id": "dpa-classe",
+      "text": "Il segnale dare precedenza nei sensi unici alternati è tra i segnali di precedenza che impongono l'obbligo di dare la precedenza; il diritto di precedenza nei sensi unici alternati è tra quelli che indicano che sono gli altri a doverla dare.",
+      "source": "reg-art-105",
+      "ref": "art. 105 c. 1",
+      "quote": "I) quelli che impongono ai conducenti l'obbligo di dare la precedenza, che comprendono i segnali di: … e) dare precedenza nei sensi unici alternati (art. 110), … II) quelli che indicano agli utenti che, nelle intersezioni e confluenze di traiettorie, i conducenti che provengono da altre strade o in senso opposto hanno l'obbligo di dare la precedenza e che comprendono i segnali di: … i) diritto di precedenza nei sensi unici alternati (art. 114)"
+    },
+    {
+      "id": "dpa-semaforo",
+      "text": "Nelle strettoie a senso unico alternato con imbocchi non visibili l'uno dall'altro o distanti più di 50 m si mette un semaforo; in certi casi al posto del semaforo può esserci personale che regola il passaggio a mano.",
+      "source": "reg-art-110",
+      "ref": "art. 110 c. 3",
+      "quote": "Nelle strettoie con il senso unico alternato ed i cui imbocchi non sono visibili uno dall'altro o che distino più di 50 m, si deve porre in opera un impianto semaforico funzionante per l'intera giornata. … in luogo del semaforo può essere disposto un servizio di segnalamento manuale"
+    },
+    {
+      "id": "dpa-luci",
+      "text": "Nel semaforo la luce rossa significa arresto e la luce verde via libera.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 2",
+      "quote": "rosso, con significato di arresto; … verde, con significato di via libera"
+    },
+    {
+      "id": "dpa-agente",
+      "text": "Le segnalazioni degli agenti del traffico vanno rispettate subito e annullano ogni altra prescrizione della segnaletica stradale.",
+      "source": "cds-art-43",
+      "ref": "art. 43 c. 1-2",
+      "quote": "Gli utenti della strada sono tenuti ad ottemperare senza indugio alle segnalazioni degli agenti preposti alla regolazione del traffico … Le prescrizioni date mediante segnalazioni eseguite dagli agenti annullano ogni altra prescrizione data a mezzo della segnaletica stradale"
+    }
+  ]
+}
