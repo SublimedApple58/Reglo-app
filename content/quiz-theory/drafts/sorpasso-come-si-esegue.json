@@ -1,0 +1,137 @@
+{
+  "topicSlug": "sorpasso-come-si-esegue",
+  "chapterNumber": 15,
+  "title": "Come si esegue il sorpasso",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 141, 142, 148, 153, 154, 156 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 15002, 15005 per ciò che la norma non dice (divieti che non esistono); figura 502 (strada a doppio senso con striscia tratteggiata, argomento 6), perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "cse-manovra",
+      "text": "Chi sorpassa un veicolo che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi alla sua sinistra, superarlo rapidamente tenendo un'adeguata distanza laterale e riportarsi a destra appena possibile, senza creare pericolo o intralcio.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 3",
+      "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso, superarlo rapidamente tenendosi da questo ad una adeguata distanza laterale e riportarsi a destra appena possibile, senza creare pericolo o intralcio."
+    },
+    {
+      "id": "cse-frecce",
+      "text": "Le segnalazioni delle manovre si fanno con gli indicatori luminosi di direzione e continuano per tutta la durata della manovra.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 2",
+      "quote": "Le segnalazioni delle manovre devono essere effettuate servendosi degli appositi indicatori luminosi di direzione. Tali segnalazioni devono continuare per tutta la durata della manovra"
+    },
+    {
+      "id": "cse-prima",
+      "text": "Prima di sorpassare bisogna accertarsi che la visibilità consenta la manovra e che la strada sia libera per uno spazio tale da completarla, tenendo conto della differenza tra la propria velocità e quella di chi viene sorpassato.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2 lett. a, d",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: a) che la visibilità sia tale da consentire la manovra … d) che la strada sia libera per uno spazio tale da consentire la completa esecuzione del sorpasso, tenuto anche conto della differenza tra la propria velocità e quella dell'utente da sorpassare"
+    },
+    {
+      "id": "cse-sorpassato",
+      "text": "Chi viene sorpassato deve agevolare la manovra e non accelerare; sulle strade a una corsia per senso di marcia si tiene il più vicino possibile al margine destro.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 4",
+      "quote": "L'utente che viene sorpassato deve agevolare la manovra e non accelerare. Nelle strade ad una corsia per senso di marcia, lo stesso utente deve tenersi il più vicino possibile al margine destro della carreggiata."
+    },
+    {
+      "id": "cse-gara",
+      "text": "Il conducente non deve gareggiare in velocità.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 5",
+      "quote": "Il conducente non deve gareggiare in velocità."
+    },
+    {
+      "id": "cse-abbaglianti",
+      "text": "È consentito l'uso intermittente dei proiettori di profondità (abbaglianti) per segnalare al veicolo che precede l'intenzione di sorpassare, di notte e di giorno, anche nei centri abitati.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 4",
+      "quote": "È consentito l'uso intermittente dei proiettori di profondità per dare avvertimenti utili al fine di evitare incidenti e per segnalare al veicolo che precede l'intenzione di sorpassare. Tale uso è consentito durante la circolazione notturna e diurna e, in deroga al comma 1, anche all'interno dei centri abitati."
+    },
+    {
+      "id": "cse-clacson",
+      "text": "Fuori dei centri abitati il clacson è consentito quando serve a evitare incidenti, in particolare durante il sorpasso; nei centri abitati è vietato salvo effettivo e immediato pericolo.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 2-3",
+      "quote": "Fuori dei centri abitati l'uso del dispositivo di segnalazione acustica è consentito ogni qualvolta le condizioni ambientali o del traffico lo richiedano al fine di evitare incidenti, in particolare durante le manovre di sorpasso. … Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo."
+    },
+    {
+      "id": "cse-limiti",
+      "text": "La velocità massima non può superare i 50 km/h sulle strade nei centri abitati.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "la velocità massima non può superare … ed i 50 km/h per le strade nei centri abitati"
+    },
+    {
+      "id": "cse-brusche",
+      "text": "Nell'esecuzione delle manovre i conducenti non devono frenare bruscamente né rallentare all'improvviso.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 5",
+      "quote": "Nell'esecuzione delle manovre i conducenti non devono eseguire brusche frenate o rallentare improvvisamente."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Di norma il sorpasso si fa a sinistra. Fatti i controlli, metti la freccia a sinistra: è obbligatoria e resta accesa per tutta la manovra. Poi ti porti a sinistra del veicolo, lo superi in fretta tenendoti a una buona distanza di lato e torni a destra appena puoi, senza mettere in pericolo né intralciare nessuno."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/502.gif",
+      "caption": "Strada a doppio senso, una corsia per senso divise da una striscia tratteggiata: chi sorpassa si porta a sinistra del veicolo che supera."
+    },
+    {
+      "type": "heading",
+      "text": "Freccia, fari, clacson"
+    },
+    {
+      "type": "text",
+      "text": "La freccia è l'unico avviso obbligatorio. Puoi anche lampeggiare con gli abbaglianti per avvisare chi ti precede che vuoi sorpassarlo, di giorno, di notte e anche in città. Il clacson non è un obbligo: fuori città lo puoi usare durante il sorpasso se serve a evitare un incidente; in città no, salvo pericolo immediato."
+    },
+    {
+      "type": "heading",
+      "text": "Durante la manovra"
+    },
+    {
+      "type": "text",
+      "text": "Regola la velocità su quella del veicolo che superi: per passarlo in fretta puoi accelerare, non devi stare stretto a destra. Però i limiti di velocità restano, anche in città e anche per pochi secondi."
+    },
+    {
+      "type": "text",
+      "text": "Se lo spazio che vedi non basta a finire il sorpasso in sicurezza, o la carreggiata non è abbastanza larga, non lo inizi. Quando rientri non tagli la strada al veicolo superato e non freni né rallenti di colpo: torni a destra appena c'è lo spazio, senza farlo frenare."
+    },
+    {
+      "type": "heading",
+      "text": "Chi viene sorpassato"
+    },
+    {
+      "type": "text",
+      "text": "Se sei tu a essere superato, aiuti la manovra e non acceleri: niente gare con chi ti sorpassa. Su una strada con una sola corsia per senso ti tieni il più possibile vicino al margine destro."
+    },
+    {
+      "type": "text",
+      "text": "Alcuni divieti non esistono. Puoi sorpassare un autobus di linea, un veicolo che ha messo la freccia a destra, quando nevica, davanti a un passo carrabile, vicino a un ospedale o a una stazione di servizio, se i controlli e la strada lo permettono."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Freccia obbligatoria; abbaglianti a intermittenza consentiti; clacson non obbligatorio.",
+        "Sorpassi a sinistra, in fretta e a buona distanza di lato, ma senza superare i limiti di velocità.",
+        "Rientri appena possibile, senza tagliare la strada e senza frenate brusche.",
+        "Chi viene sorpassato agevola, non accelera e sta a destra."
+      ]
+    }
+  ]
+}

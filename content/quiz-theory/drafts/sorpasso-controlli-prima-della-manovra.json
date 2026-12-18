@@ -1,0 +1,128 @@
+{
+  "topicSlug": "sorpasso-controlli-prima-della-manovra",
+  "chapterNumber": 15,
+  "title": "Prima di sorpassare: visibilità e spazio",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 148, 149; Regolamento art. 116 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 15001, 15011 per ciò che la norma non dice (larghezza della carreggiata, lunghezza dei veicoli, specchietti); figura 056 (divieto di sorpasso, argomento 3), perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "cpm-visibilita",
+      "text": "Chi intende sorpassare deve prima accertarsi che la visibilità consenta la manovra e che la manovra possa compiersi senza pericolo o intralcio.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2 lett. a",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: a) che la visibilità sia tale da consentire la manovra e che la stessa possa compiersi senza costituire pericolo o intralcio"
+    },
+    {
+      "id": "cpm-precede",
+      "text": "Chi intende sorpassare deve prima accertarsi che chi lo precede nella stessa corsia non abbia segnalato di voler fare la stessa manovra.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2 lett. b",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … b) che il conducente che lo precede nella stessa corsia non abbia segnalato di voler compiere analoga manovra"
+    },
+    {
+      "id": "cpm-segue",
+      "text": "Chi intende sorpassare deve prima accertarsi che nessun conducente che lo segue sulla stessa carreggiata abbia iniziato il sorpasso.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2 lett. c",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … c) che nessun conducente che segue sulla stessa carreggiata o semicarreggiata, ovvero sulla corsia immediatamente alla propria sinistra, qualora la carreggiata o semicarreggiata siano suddivise in corsie, abbia iniziato il sorpasso"
+    },
+    {
+      "id": "cpm-spazio",
+      "text": "Chi intende sorpassare deve prima accertarsi che la strada sia libera per uno spazio tale da completare il sorpasso, tenendo conto della differenza tra la propria velocità e quella di chi viene sorpassato, di chi arriva dalla direzione contraria e di chi precede il veicolo da sorpassare.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2 lett. d",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … d) che la strada sia libera per uno spazio tale da consentire la completa esecuzione del sorpasso, tenuto anche conto della differenza tra la propria velocità e quella dell'utente da sorpassare, nonché della presenza di utenti che sopraggiungono dalla direzione contraria o che precedono l'utente da sorpassare."
+    },
+    {
+      "id": "cpm-divieto",
+      "text": "Il segnale di divieto di sorpasso vieta di sorpassare i veicoli a motore, eccetto ciclomotori e motocicli, anche se la manovra può compiersi entro la semicarreggiata, con o senza la striscia continua.",
+      "source": "reg-art-116",
+      "ref": "art. 116 c. 1 lett. c",
+      "quote": "il segnale DIVIETO DI SORPASSO (fig. II.48), che indica il divieto di sorpassare i veicoli a motore eccetto i ciclomotori e i motocicli anche se la manovra può compiersi entro la semicarreggiata con o senza la striscia continua"
+    },
+    {
+      "id": "cpm-distanza",
+      "text": "Durante la marcia si tiene dal veicolo che precede una distanza di sicurezza tale da garantire l'arresto tempestivo ed evitare collisioni.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    },
+    {
+      "id": "cpm-rientro",
+      "text": "Chi sorpassa, dopo aver fatto l'apposita segnalazione, si porta a sinistra del veicolo, lo supera e si riporta a destra appena possibile, senza creare pericolo o intralcio.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 3",
+      "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso, superarlo rapidamente tenendosi da questo ad una adeguata distanza laterale e riportarsi a destra appena possibile, senza creare pericolo o intralcio."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Per sorpassare passi qualche secondo fuori dalla tua corsia, spesso in quella di chi ti viene incontro. Per questo, prima di mettere la freccia, fai una serie di controlli, tutti. Non basta che nessuno arrivi di fronte, non basta la freccia e non basta che manchi il segnale di divieto."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/056.gif",
+      "name": "Divieto di sorpasso",
+      "explanation": "Vieta di sorpassare i veicoli a motore, tranne ciclomotori e motocicli, anche se la manovra sta tutta nella tua metà di carreggiata."
+    },
+    {
+      "type": "text",
+      "text": "Fra i controlli c'è la segnaletica: se un segnale vieta il sorpasso, non sorpassi. Ma l'assenza del divieto è solo uno dei controlli."
+    },
+    {
+      "type": "heading",
+      "text": "Davanti e dietro"
+    },
+    {
+      "type": "text",
+      "text": "Guarda avanti. Devi vedere abbastanza per fare tutta la manovra, e la strada deve essere libera per tutto lo spazio che ti serve: conta chi arriva dalla direzione opposta e chi c'è davanti al veicolo che vuoi superare. Guarda se la carreggiata è larga abbastanza: tutta la manovra, dall'inizio, non deve creare pericolo né intralcio a nessuno."
+    },
+    {
+      "type": "text",
+      "text": "Poi guarda chi ti sta vicino. Chi ti precede nella tua corsia non deve aver già segnalato che vuole sorpassare anche lui. Negli specchietti, nessuno dietro di te deve aver già iniziato il sorpasso. Il pericolo nasce proprio qui: urtare chi, davanti o dietro, sta facendo la stessa manovra."
+    },
+    {
+      "type": "heading",
+      "text": "Quanto spazio serve"
+    },
+    {
+      "type": "text",
+      "text": "Lo spazio per sorpassare non è fisso. Cresce se è lungo il tuo veicolo e se è lungo quello che superi: dietro un autotreno serve molta più strada. Cresce se tra voi c'è poca differenza di velocità e se l'altro accelera mentre lo superi."
+    },
+    {
+      "type": "text",
+      "text": "Mentre aspetti il momento giusto non ti incolli al veicolo davanti: la distanza di sicurezza la tieni anche quando inizi il sorpasso."
+    },
+    {
+      "type": "heading",
+      "text": "Il rientro"
+    },
+    {
+      "type": "text",
+      "text": "Finito il sorpasso torni a destra appena possibile, ma senza creare pericolo o intralcio. Prima di rientrare guarda negli specchietti dove si trova il veicolo che hai superato: se rientri troppo presto lo costringi a frenare di colpo, ed è pericoloso."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Prima di sorpassare controlli visibilità, strada libera, larghezza, segnali, chi ti precede e chi ti segue: la freccia da sola non basta.",
+        "Lo spazio cresce con la lunghezza dei veicoli, con poca differenza di velocità e se l'altro accelera.",
+        "La distanza di sicurezza vale anche quando inizi il sorpasso.",
+        "Rientri a destra appena possibile, dopo aver visto negli specchietti il veicolo superato."
+      ]
+    }
+  ]
+}

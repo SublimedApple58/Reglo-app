@@ -1,0 +1,136 @@
+{
+  "topicSlug": "sorpasso-a-destra-tram-e-filobus",
+  "chapterNumber": 15,
+  "title": "Sorpasso a destra, tram e filobus",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 3, 148 (snapshot Normattiva); Regolamento art. 88; D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 15003, 25009; figure 014 (attraversamento tranviario, argomento 2) e 550 (strada con due corsie per senso, argomento 13), perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sdt-sinistra",
+      "text": "Chi sorpassa un veicolo che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi alla sua sinistra; se la carreggiata è suddivisa in più corsie, il sorpasso si fa sulla corsia immediatamente alla sinistra del veicolo da superare.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 3",
+      "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso … Se la carreggiata o semicarreggiata sono suddivise in più corsie, il sorpasso deve essere effettuato sulla corsia immediatamente alla sinistra del veicolo che si intende superare."
+    },
+    {
+      "id": "sdt-secondo",
+      "text": "Sulle carreggiate con almeno due corsie per senso di marcia, chi dopo un sorpasso deve sorpassare un altro veicolo può restare sulla corsia del primo sorpasso, se non intralcia i veicoli più rapidi che arrivano da dietro.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 6",
+      "quote": "Sulle carreggiate ad almeno due corsie per ogni senso di marcia il conducente che, dopo aver eseguito un sorpasso, sia indotto a sorpassare un altro veicolo o animale, può rimanere sulla corsia impegnata per il primo sorpasso a condizione che la manovra non sia di intralcio ai veicoli più rapidi che sopraggiungono da tergo."
+    },
+    {
+      "id": "sdt-destra",
+      "text": "Il sorpasso deve essere fatto a destra quando chi si vuole sorpassare ha segnalato di voler svoltare a sinistra, oppure, su una carreggiata a senso unico, di volersi fermare a sinistra, e ha iniziato la manovra.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 7",
+      "quote": "Il sorpasso deve essere effettuato a destra quando il conducente del veicolo che si vuole sorpassare abbia segnalato che intende svoltare a sinistra ovvero, in una carreggiata a senso unico, che intende arrestarsi a sinistra, e abbia iniziato dette manovre."
+    },
+    {
+      "id": "sdt-tram",
+      "text": "Il tram che non circola in sede riservata si sorpassa a destra, quando la larghezza della carreggiata a destra del binario lo consente; su una carreggiata a senso unico si può sorpassare da entrambi i lati.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 8",
+      "quote": "Il sorpasso dei tram, qualora gli stessi non circolino in sede stradale riservata, deve effettuarsi a destra quando la larghezza della carreggiata a destra del binario lo consenta; se si tratta di carreggiata a senso unico di circolazione il sorpasso si può effettuare su ambo i lati."
+    },
+    {
+      "id": "sdt-fermi",
+      "text": "Se il tram o il filobus sono fermi in mezzo alla carreggiata per la salita e la discesa dei viaggiatori e non c'è un salvagente, il sorpasso a destra è vietato.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 9",
+      "quote": "Qualora il tram o il filobus siano fermi in mezzo alla carreggiata per la salita e la discesa dei viaggiatori e non esista un salvagente, il sorpasso a destra è vietato."
+    },
+    {
+      "id": "sdt-salvagente",
+      "text": "Il salvagente è una parte della strada rialzata o delimitata e protetta, per il riparo e la sosta dei pedoni, agli attraversamenti pedonali o alle fermate dei trasporti collettivi.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 45",
+      "quote": "SALVAGENTE: parte della strada, rialzata o opportunamente delimitata e protetta, destinata al riparo ed alla sosta dei pedoni, in corrispondenza di attraversamenti pedonali o di fermate dei trasporti collettivi."
+    },
+    {
+      "id": "sdt-incrocio",
+      "text": "Vicino agli incroci il sorpasso è vietato, ma è consentito quando chi si vuole sorpassare ha segnalato la svolta a sinistra e l'ha iniziata, e quando la circolazione è regolata da semafori o da agenti.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 12 lett. a, d",
+      "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle intersezioni. Esso è, però, consentito: a) quando il conducente del veicolo che si vuole sorpassare abbia segnalato che intende svoltare a sinistra e abbia iniziato detta manovra; … d) quando la circolazione sia regolata da semafori o da agenti del traffico."
+    },
+    {
+      "id": "sdt-segnale-tram",
+      "text": "Il segnale Attraversamento tranviario presegnala una linea tranviaria non regolata da semaforo che interseca, interferisce o riduce la parte di carreggiata destinata ai veicoli.",
+      "source": "reg-art-88",
+      "ref": "art. 88 c. 1",
+      "quote": "Il segnale ATTRAVERSAMENTO TRANVIARIO (fig. II.12) deve essere usato per presegnalare, fuori e dentro i centri abitati, una linea tranviaria, non regolata da semaforo, intersecante, interferente o riducente la parte di carreggiata destinata ai veicoli."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Di norma sorpassi a sinistra: se ci sono più corsie, usi quella subito a sinistra del veicolo da superare. Il sorpasso a destra non è sempre vietato: ci sono casi precisi in cui è la regola, e il tram ha le sue."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/014.gif",
+      "name": "Attraversamento tranviario",
+      "explanation": "Ti avvisa di una linea del tram, senza semaforo, che incrocia la carreggiata o ne riduce la parte destinata ai veicoli."
+    },
+    {
+      "type": "heading",
+      "text": "Quando si passa a destra"
+    },
+    {
+      "type": "text",
+      "text": "Sorpassi a destra quando chi ti precede ha messo la freccia per svoltare a sinistra e ha già cominciato la svolta. Vale anche a un incrocio con il semaforo. Su una strada a senso unico sorpassi a destra anche chi ha segnalato che si ferma a sinistra e ha iniziato a farlo."
+    },
+    {
+      "type": "text",
+      "text": "Fuori da questi casi passi a sinistra. In autostrada non si sorpassa a destra come regola, e nemmeno solo perché la strada extraurbana è a senso unico. Una moto davanti non cambia niente: anche se a destra c'è spazio, la superi a sinistra. E puoi sorpassare a sinistra chiunque, non solo chi svolta a destra."
+    },
+    {
+      "type": "heading",
+      "text": "Due sorpassi di fila"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/550.gif",
+      "caption": "Strada con due corsie per ogni senso di marcia, divise da strisce tratteggiate: dopo un sorpasso puoi restare a sinistra per farne un altro."
+    },
+    {
+      "type": "text",
+      "text": "Con almeno due corsie per senso di marcia, dopo un sorpasso non sei obbligato a rientrare a destra se devi subito superare un altro veicolo: resti nella corsia di sinistra, purché non intralci chi arriva più veloce da dietro."
+    },
+    {
+      "type": "heading",
+      "text": "Tram e filobus"
+    },
+    {
+      "type": "text",
+      "text": "Il tram che corre sulla strada, non in sede riservata, si sorpassa a destra, se a destra dei binari c'è abbastanza spazio. Su una strada a senso unico puoi passargli da entrambi i lati."
+    },
+    {
+      "type": "text",
+      "text": "Se il tram o il filobus sono fermi in mezzo alla strada per far salire e scendere i passeggeri, guarda se c'è il salvagente, cioè il marciapiede rialzato o protetto dove i passeggeri aspettano. Con il salvagente puoi passare a destra; senza salvagente a destra non passi."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "A destra si sorpassa chi svolta a sinistra e ha iniziato la svolta, o chi si ferma a sinistra su un senso unico.",
+        "Moto, autostrada e senso unico extraurbano non autorizzano il sorpasso a destra.",
+        "Due o più corsie per senso: dopo un sorpasso puoi farne un altro senza rientrare, se non intralci.",
+        "Tram o filobus fermi per i passeggeri: a destra solo se c'è il salvagente."
+      ]
+    }
+  ]
+}

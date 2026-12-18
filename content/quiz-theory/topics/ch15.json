@@ -1,0 +1,132 @@
+{
+  "chapterNumber": 15,
+  "intro": {
+    "slug": "norme-sul-sorpasso",
+    "title": "Norme sul sorpasso",
+    "sources": [
+      "cds-art-148",
+      "cds-art-149",
+      "cds-art-143"
+    ]
+  },
+  "topics": [
+    {
+      "slug": "sorpasso-controlli-prima-della-manovra",
+      "title": "Prima di sorpassare: visibilità e spazio",
+      "codes": [
+        "15001",
+        "15011"
+      ],
+      "sources": [
+        "cds-art-148",
+        "cds-art-149",
+        "cds-art-141",
+        "reg-art-116"
+      ]
+    },
+    {
+      "slug": "sorpasso-come-si-esegue",
+      "title": "Come si esegue il sorpasso",
+      "codes": [
+        "15002",
+        "15005"
+      ],
+      "sources": [
+        "cds-art-148",
+        "cds-art-154",
+        "cds-art-153",
+        "cds-art-156",
+        "cds-art-141",
+        "cds-art-142",
+        "cds-art-9-ter"
+      ]
+    },
+    {
+      "slug": "sorpasso-a-destra-tram-e-filobus",
+      "title": "Sorpasso a destra, tram e filobus",
+      "codes": [
+        "15003",
+        "25009"
+      ],
+      "sources": [
+        "cds-art-148",
+        "cds-art-3",
+        "cds-art-176",
+        "cds-art-41",
+        "reg-art-88"
+      ]
+    },
+    {
+      "slug": "sorpasso-quando-e-vietato",
+      "title": "Quando il sorpasso è vietato",
+      "codes": [
+        "15004"
+      ],
+      "sources": [
+        "cds-art-148",
+        "cds-art-3",
+        "cds-art-147",
+        "cds-art-44",
+        "cds-art-191",
+        "cds-art-41",
+        "cds-art-43",
+        "cds-art-40",
+        "reg-art-138",
+        "reg-art-116",
+        "reg-art-85",
+        "reg-art-86",
+        "cds-art-7",
+        "cds-art-176",
+        "reg-art-87",
+        "reg-art-88"
+      ]
+    },
+    {
+      "slug": "sorpasso-dossi-e-veicoli-di-emergenza",
+      "title": "Dossi, ambulanze e divieti che non esistono",
+      "codes": [
+        "15006"
+      ],
+      "sources": [
+        "cds-art-148",
+        "reg-art-85",
+        "cds-art-177",
+        "reg-art-138",
+        "cds-art-40",
+        "reg-art-139"
+      ]
+    },
+    {
+      "slug": "sorpasso-chi-viene-sorpassato",
+      "title": "Chi viene sorpassato",
+      "codes": [
+        "15008",
+        "15009"
+      ],
+      "sources": [
+        "cds-art-148",
+        "cds-art-143",
+        "cds-art-9-ter",
+        "cds-art-177"
+      ]
+    },
+    {
+      "slug": "sorpasso-pericoli-e-autostrada",
+      "title": "Pericoli del sorpasso e sorpasso in autostrada",
+      "codes": [
+        "15007",
+        "15010"
+      ],
+      "sources": [
+        "cds-art-148",
+        "cds-art-176",
+        "cds-art-149",
+        "cds-art-156",
+        "reg-art-139",
+        "reg-art-101",
+        "reg-art-173",
+        "cds-art-40"
+      ]
+    }
+  ]
+}

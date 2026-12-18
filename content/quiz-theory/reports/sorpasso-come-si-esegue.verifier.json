@@ -1,0 +1,187 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:33:14.366Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 15130,
+    "outputTokens": 2074,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0866
+  },
+  "answers": [
+    {
+      "id": 96144,
+      "answer": "V",
+      "evidence": "metti la freccia a sinistra: è obbligatoria e resta accesa per tutta la manovra"
+    },
+    {
+      "id": 96145,
+      "answer": "V",
+      "evidence": "Di norma il sorpasso si fa a sinistra."
+    },
+    {
+      "id": 96146,
+      "answer": "V",
+      "evidence": "lo superi in fretta tenendoti a una buona distanza di lato"
+    },
+    {
+      "id": 96147,
+      "answer": "V",
+      "evidence": "torni a destra appena puoi, senza mettere in pericolo né intralciare nessuno"
+    },
+    {
+      "id": 96148,
+      "answer": "V",
+      "evidence": "aiuti la manovra e non acceleri"
+    },
+    {
+      "id": 96149,
+      "answer": "V",
+      "evidence": "Su una strada con una sola corsia per senso ti tieni il più possibile vicino al margine destro."
+    },
+    {
+      "id": 96150,
+      "answer": "V",
+      "evidence": "Se lo spazio che vedi non basta a finire il sorpasso in sicurezza, o la carreggiata non è abbastanza larga, non lo inizi."
+    },
+    {
+      "id": 96151,
+      "answer": "V",
+      "evidence": "o la carreggiata non è abbastanza larga, non lo inizi"
+    },
+    {
+      "id": 96152,
+      "answer": "F",
+      "evidence": "Il clacson non è un obbligo"
+    },
+    {
+      "id": 96153,
+      "answer": "F",
+      "evidence": "La freccia è l'unico avviso obbligatorio."
+    },
+    {
+      "id": 96154,
+      "answer": "F",
+      "evidence": "Quando rientri non tagli la strada al veicolo superato"
+    },
+    {
+      "id": 96155,
+      "answer": "F",
+      "evidence": "niente gare con chi ti sorpassa"
+    },
+    {
+      "id": 96156,
+      "answer": "F",
+      "evidence": "Se lo spazio che vedi non basta a finire il sorpasso in sicurezza, o la carreggiata non è abbastanza larga, non lo inizi."
+    },
+    {
+      "id": 96218,
+      "answer": "V",
+      "evidence": "Puoi anche lampeggiare con gli abbaglianti per avvisare chi ti precede che vuoi sorpassarlo"
+    },
+    {
+      "id": 96219,
+      "answer": "V",
+      "evidence": "Regola la velocità su quella del veicolo che superi"
+    },
+    {
+      "id": 96220,
+      "answer": "F",
+      "evidence": "i limiti di velocità restano, anche in città e anche per pochi secondi"
+    },
+    {
+      "id": 96221,
+      "answer": "F",
+      "evidence": "non devi stare stretto a destra"
+    },
+    {
+      "id": 96222,
+      "answer": "F",
+      "evidence": "per passarlo in fretta puoi accelerare"
+    },
+    {
+      "id": 96223,
+      "answer": "F",
+      "evidence": "non freni né rallenti di colpo"
+    },
+    {
+      "id": 96224,
+      "answer": "F",
+      "evidence": "Alcuni divieti non esistono. Puoi sorpassare un autobus di linea"
+    },
+    {
+      "id": 96225,
+      "answer": "F",
+      "evidence": "un veicolo che ha messo la freccia a destra"
+    },
+    {
+      "id": 96226,
+      "answer": "F",
+      "evidence": "quando nevica"
+    },
+    {
+      "id": 96227,
+      "answer": "F",
+      "evidence": "davanti a un passo carrabile"
+    },
+    {
+      "id": 96228,
+      "answer": "F",
+      "evidence": "vicino a un ospedale o a una stazione di servizio"
+    },
+    {
+      "id": 96229,
+      "answer": "F",
+      "evidence": "vicino a un ospedale o a una stazione di servizio"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

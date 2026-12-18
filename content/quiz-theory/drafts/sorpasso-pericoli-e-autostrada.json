@@ -1,0 +1,151 @@
+{
+  "topicSlug": "sorpasso-pericoli-e-autostrada",
+  "chapterNumber": 15,
+  "title": "Pericoli del sorpasso e sorpasso in autostrada",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 40, 148, 149, 156 (snapshot Normattiva); Regolamento artt. 101, 139, 173; D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 15007, 15010 per i pericoli e i divieti che la norma non dice; figure 037 (forte vento laterale, argomento 2) e 290 (delineatori di margine, argomento 10), perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "spa-esecuzione",
+      "text": "Chi sorpassa, dopo aver segnalato, si porta a sinistra del veicolo, lo supera rapidamente tenendo un'adeguata distanza laterale e si riporta a destra appena possibile, senza creare pericolo o intralcio.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 3",
+      "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso, superarlo rapidamente tenendosi da questo ad una adeguata distanza laterale e riportarsi a destra appena possibile, senza creare pericolo o intralcio."
+    },
+    {
+      "id": "spa-controlli",
+      "text": "Prima di sorpassare bisogna accertarsi che chi precede nella stessa corsia non abbia segnalato di voler fare la stessa manovra, che nessuno che segue abbia iniziato il sorpasso e che la strada sia libera anche da chi arriva dalla direzione contraria.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … b) che il conducente che lo precede nella stessa corsia non abbia segnalato di voler compiere analoga manovra; c) che nessun conducente che segue sulla stessa carreggiata o semicarreggiata … abbia iniziato il sorpasso; d) che la strada sia libera per uno spazio tale da consentire la completa esecuzione del sorpasso … nonché della presenza di utenti che sopraggiungono dalla direzione contraria"
+    },
+    {
+      "id": "spa-larghezza",
+      "text": "La larghezza, il profilo o lo stato della carreggiata possono non consentire di sorpassare facilmente e senza pericolo.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 5",
+      "quote": "Quando la larghezza, il profilo o lo stato della carreggiata, tenuto anche conto della densità della circolazione in senso contrario, non consentono di sorpassare facilmente e senza pericolo"
+    },
+    {
+      "id": "spa-corsia",
+      "text": "Sulle carreggiate con almeno due corsie per senso, chi ha appena sorpassato può restare nella corsia di sorpasso per superare un altro veicolo, purché non intralci i veicoli più rapidi che arrivano da dietro.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 6",
+      "quote": "Sulle carreggiate ad almeno due corsie per ogni senso di marcia il conducente che, dopo aver eseguito un sorpasso, sia indotto a sorpassare un altro veicolo o animale, può rimanere sulla corsia impegnata per il primo sorpasso a condizione che la manovra non sia di intralcio ai veicoli più rapidi che sopraggiungono da tergo."
+    },
+    {
+      "id": "spa-distanza",
+      "text": "Durante la marcia si tiene dal veicolo che precede una distanza di sicurezza tale da garantire l'arresto tempestivo ed evitare collisioni.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    },
+    {
+      "id": "spa-clacson",
+      "text": "Il clacson si usa con la massima moderazione e solo per la sicurezza stradale, con un suono il più breve possibile.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 1",
+      "quote": "Il dispositivo di segnalazione acustica deve essere usato con la massima moderazione e solamente ai fini della sicurezza stradale. La segnalazione deve essere la più breve possibile."
+    },
+    {
+      "id": "spa-tratteggiata",
+      "text": "Le strisce continue non si oltrepassano; quelle discontinue si possono oltrepassare rispettando le altre norme di circolazione.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione."
+    },
+    {
+      "id": "spa-mezzeria",
+      "text": "Sulle carreggiate con una corsia per senso, la striscia di separazione dei sensi di marcia è continua quando non si vuole consentire l'occupazione, neppure momentanea, della corsia adiacente per il sorpasso.",
+      "source": "reg-art-139",
+      "ref": "art. 139 c. 2 lett. a",
+      "quote": "La striscia di separazione dei sensi di marcia deve essere continua: a) sulle carreggiate con una corsia per senso di marcia, allorché non si voglia consentire l'occupazione, neppure momentanea, della corsia adiacente per il sorpasso"
+    },
+    {
+      "id": "spa-vento",
+      "text": "Il segnale Forte vento laterale presegnala un tratto dove possono esserci forti raffiche di vento laterale, come viadotti esposti o uscite dalle gallerie.",
+      "source": "reg-art-101",
+      "ref": "art. 101 c. 1",
+      "quote": "Il segnale FORTE VENTO LATERALE (fig. II.33) deve essere usato per presegnalare un tratto di strada dove possono verificarsi forti raffiche di vento laterale, come viadotti esposti, uscite da gallerie"
+    },
+    {
+      "id": "spa-delineatori",
+      "text": "I delineatori normali di margine si installano fuori dei centri abitati dove serve far vedere a distanza l'andamento dell'asse stradale.",
+      "source": "reg-art-173",
+      "ref": "art. 173 c. 1",
+      "quote": "I delineatori normali di margine (fig. II.463) devono essere installati lungo quei tronchi stradali, fuori dei centri abitati, nei quali la velocità locale predominante, l'andamento planoaltimetrico o le condizioni climatiche locali rendono necessario visualizzare a distanza l'andamento dell'asse stradale."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il sorpasso è la manovra più rischiosa della guida, perché per qualche secondo viaggi affiancato a un altro veicolo. I pericoli sono quattro: tamponare chi stai per superare mentre ti avvicini, urtare chi sorpassa insieme a te, scontrarti di fronte con chi arriva dal senso opposto e urtare il veicolo sorpassato quando rientri. Una carreggiata stretta li aumenta."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/037.gif",
+      "name": "Forte vento laterale",
+      "explanation": "Avvisa di un tratto con possibili forti raffiche di vento di lato, per esempio su un viadotto esposto o all'uscita da una galleria."
+    },
+    {
+      "type": "heading",
+      "text": "Come lo fai bene"
+    },
+    {
+      "type": "text",
+      "text": "Prima controlli che chi ti precede non abbia messo la freccia per sorpassare e che nessuno dietro abbia già iniziato. Poi metti la freccia, ti sposti a sinistra, superi rapidamente e lasci spazio di lato. Rientri a destra appena puoi, senza stringere né tagliare la strada a chi hai superato."
+    },
+    {
+      "type": "text",
+      "text": "Non c'è una velocità minima, come il doppio di quella dell'altro, e non conta avere un motore più potente. Non suoni il clacson di continuo né quando rientri: si usa con moderazione e il più breve possibile. In autostrada, rientrando, non devi lasciare 100 metri dal veicolo sorpassato."
+    },
+    {
+      "type": "heading",
+      "text": "In autostrada"
+    },
+    {
+      "type": "text",
+      "text": "Qui gli incidenti nascono da poca attenzione a chi arriva da dietro, da una distanza di sicurezza troppo corta e da un veicolo davanti che si sposta all'improvviso nella corsia di sorpasso. È rischioso anche accodarsi a chi sta già sorpassando. Restare troppo a lungo nella corsia di sorpasso intralcia chi è più veloce."
+    },
+    {
+      "type": "text",
+      "text": "Il forte vento laterale può far sbandare i veicoli mentre sono affiancati: è un vero pericolo. Non lo sono invece una piazzola di sosta vicina o gli anabbaglianti accesi."
+    },
+    {
+      "type": "heading",
+      "text": "Divieti che non esistono"
+    },
+    {
+      "type": "text",
+      "text": "La linea tratteggiata di mezzeria si può oltrepassare per sorpassare: è quella continua che lo impedisce. Non è vietato sorpassare di notte in città con poca illuminazione, né un autobus di linea in montagna. I delineatori ai lati della strada non sono un pericolo: ti fanno vedere da lontano come va la strada."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/290.gif",
+      "name": "Delineatori di margine per strada a doppio senso (catarifrangente bianco a sinistra, rosso a destra)",
+      "explanation": "Segnano i bordi della strada fuori città e ti fanno vedere a distanza il suo andamento."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Rientri appena possibile, senza tagliare la strada al sorpassato e senza restare a lungo a sinistra.",
+        "Clacson con moderazione: non di continuo, non al rientro.",
+        "In autostrada: guarda chi ti segue, tieni la distanza, occhio al vento laterale.",
+        "Tratteggiata di mezzeria, delineatori, piazzole e anabbaglianti non vietano il sorpasso."
+      ]
+    }
+  ]
+}

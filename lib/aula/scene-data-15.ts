@@ -92,8 +92,9 @@ export const SCENES_15: SceneSpec[] = [
     ],
     steps: [
       { car: "O", stopAt: 250, text: "L'auto davanti segnala a sinistra e si porta verso il centro." },
-      { car: "N", text: "Puoi sorpassarla a destra." },
+      { car: "N", stopAt: 760, text: "Puoi sorpassarla a destra." },
       { car: "O", text: "Lei svolta nella strada laterale." },
+      { car: "N", text: "Prosegui nella tua corsia." },
     ],
   },
   {

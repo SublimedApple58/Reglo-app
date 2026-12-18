@@ -1,0 +1,112 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "sorpasso-controlli-prima-della-manovra",
+  "checkedAt": "2026-12-18T23:31:17.873Z",
+  "blocksHash": "d5a6fdec3eb7141c849ca4d9a7c0d5f81c7ce2bb7f75d68ed7330bd2b3b003a0",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 21,
+    "total": 21,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 2 lett. a",
+        "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: a) che la visibilità sia tale da consentire la manovra e che la stessa possa compiersi senza costituire pericolo o intralcio",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "cpm-visibilita"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 2 lett. b",
+        "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … b) che il conducente che lo precede nella stessa corsia non abbia segnalato di voler compiere analoga manovra",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "cpm-precede"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 2 lett. c",
+        "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … c) che nessun conducente che segue sulla stessa carreggiata o semicarreggiata, ovvero sulla corsia immediatamente alla propria sinistra, qualora la carreggiata o semicarreggiata siano suddivise in corsie, abbia iniziato il sorpasso",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "cpm-segue"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 2 lett. d",
+        "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … d) che la strada sia libera per uno spazio tale da consentire la completa esecuzione del sorpasso, tenuto anche conto della differenza tra la propria velocità e quella dell'utente da sorpassare, nonché della presenza di utenti che sopraggiungono dalla direzione contraria o che precedono l'utente da sorpassare.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "cpm-spazio"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-116",
+        "ref": "art. 116 c. 1 lett. c",
+        "quote": "il segnale DIVIETO DI SORPASSO (fig. II.48), che indica il divieto di sorpassare i veicoli a motore eccetto i ciclomotori e i motocicli anche se la manovra può compiersi entro la semicarreggiata con o senza la striscia continua",
+        "textHash": "95d135aee18cc1f6857f93ab7b8706fbecf2c88c7f75b95d1f2e118383c8d14c",
+        "found": true,
+        "claim": "cpm-divieto"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-149",
+        "ref": "art. 149 c. 1",
+        "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono.",
+        "textHash": "047aec1b3c32ab889f40d66c90ec530606b0e5cc113c4bb0c4d2d0e1fb9dea9f",
+        "found": true,
+        "claim": "cpm-distanza"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 3",
+        "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso, superarlo rapidamente tenendosi da questo ad una adeguata distanza laterale e riportarsi a destra appena possibile, senza creare pericolo o intralcio.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "cpm-rientro"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 8,
+    "total": 8,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 16454,
+    "outputTokens": 2146,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0934
+  }
+}

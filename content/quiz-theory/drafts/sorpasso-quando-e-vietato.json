@@ -1,0 +1,196 @@
+{
+  "topicSlug": "sorpasso-quando-e-vietato",
+  "chapterNumber": 15,
+  "title": "Quando il sorpasso è vietato",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 3, 40, 148 (snapshot Normattiva); Regolamento artt. 85, 86, 87, 88, 116; D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali del codice 15004 per ciò che la norma non dice (tratto in discesa del dosso, pedoni fuori dalle strisce, divieti che non esistono); figure 002 (dosso), 004 (curva a destra), 009 (passaggio a livello senza barriere) e 015 (attraversamento pedonale), dell'argomento 2, perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "qv-curve",
+      "text": "Il sorpasso è vietato in prossimità o in corrispondenza di curve e dossi e in ogni altro caso di scarsa visibilità; in questi casi è consentito solo se la strada è a due carreggiate separate, a senso unico o con almeno due corsie nello stesso senso di marcia, e c'è l'apposita segnaletica orizzontale.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 10",
+      "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale."
+    },
+    {
+      "id": "qv-code",
+      "text": "È vietato sorpassare un veicolo che ne sta sorpassando un altro, e superare veicoli fermi o in lento movimento ai passaggi a livello, ai semafori o per congestione del traffico, quando per farlo bisogna spostarsi nella parte della carreggiata del senso opposto.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 11",
+      "quote": "È vietato il sorpasso di un veicolo che ne stia sorpassando un altro, nonché il superamento di veicoli fermi o in lento movimento ai passaggi a livello, ai semafori o per altre cause di congestione della circolazione, quando a tal fine sia necessario spostarsi nella parte della carreggiata destinata al senso opposto di marcia."
+    },
+    {
+      "id": "qv-incroci",
+      "text": "Il sorpasso è vietato in prossimità o in corrispondenza degli incroci. È consentito se chi si sorpassa ha segnalato e iniziato la svolta a sinistra; su strada con precedenza a due carreggiate separate, a senso unico o con almeno due corsie nello stesso senso delimitate dalla segnaletica orizzontale; se si supera un veicolo a due ruote non a motore senza spostarsi nella parte del senso opposto; se la circolazione è regolata da semafori o agenti.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 12",
+      "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle intersezioni. Esso è, però, consentito: a) quando il conducente del veicolo che si vuole sorpassare abbia segnalato che intende svoltare a sinistra e abbia iniziato detta manovra; b) quando avvenga su strada a precedenza, purché a due carreggiate separate o a senso unico o ad almeno due corsie con lo stesso senso di marcia e le corsie siano delimitate dall'apposita segnaletica orizzontale; c) quando il veicolo che si sorpassa è a due ruote non a motore, sempre che non sia necessario spostarsi sulla parte della carreggiata destinata al senso opposto di marcia; d) quando la circolazione sia regolata da semafori o da agenti del traffico."
+    },
+    {
+      "id": "qv-pl-pedoni",
+      "text": "È vietato il sorpasso in prossimità o in corrispondenza dei passaggi a livello senza barriere, salvo che la circolazione sia regolata da semafori, e il sorpasso di un veicolo che si è fermato o ha rallentato a un attraversamento pedonale per far attraversare i pedoni.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 13",
+      "quote": "È vietato il sorpasso in prossimità o in corrispondenza dei passaggi a livello senza barriere, salvo che la circolazione stradale sia regolata da semafori, nonché il sorpasso di un veicolo che si sia arrestato o abbia rallentato in corrispondenza di un attraversamento pedonale per consentire ai pedoni di attraversare la carreggiata."
+    },
+    {
+      "id": "qv-strisce",
+      "text": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate se si rispettano tutte le altre norme di circolazione.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione."
+    },
+    {
+      "id": "qv-riservate",
+      "text": "È vietata la circolazione dei veicoli non autorizzati sulle corsie riservate.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 10 lett. c",
+      "quote": "È vietata: a) la sosta sulle carreggiate … c) la circolazione dei veicoli non autorizzati sulle corsie riservate."
+    },
+    {
+      "id": "qv-accelerazione",
+      "text": "La corsia di accelerazione serve a consentire e agevolare l'ingresso dei veicoli sulla carreggiata; quella di decelerazione serve a consentire l'uscita dalla carreggiata.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 nn. 13-14",
+      "quote": "CORSIA DI ACCELERAZIONE: corsia specializzata per consentire ed agevolare l'ingresso ai veicoli sulla carreggiata. … CORSIA DI DECELERAZIONE: corsia specializzata per consentire l'uscita dei veicoli da una carreggiata"
+    },
+    {
+      "id": "qv-sinistra",
+      "text": "Chi sorpassa un veicolo che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi alla sua sinistra.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 3",
+      "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso"
+    },
+    {
+      "id": "qv-spazio",
+      "text": "Prima di sorpassare bisogna accertarsi che la strada sia libera per uno spazio tale da completare il sorpasso, tenendo conto anche della differenza tra la propria velocità e quella di chi viene sorpassato.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2 lett. d",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … d) che la strada sia libera per uno spazio tale da consentire la completa esecuzione del sorpasso, tenuto anche conto della differenza tra la propria velocità e quella dell'utente da sorpassare"
+    },
+    {
+      "id": "qv-dosso",
+      "text": "Il segnale Dosso presegnala un'anomalia altimetrica convessa della strada che limita la visibilità.",
+      "source": "reg-art-85",
+      "ref": "art. 85 c. 2",
+      "quote": "Il segnale DOSSO (fig. II.2) deve essere usato per presegnalare una anomalia altimetrica convessa della strada che limita la visibilità."
+    },
+    {
+      "id": "qv-curva",
+      "text": "Il segnale Curva a destra presegnala una curva pericolosa per caratteristiche planimetriche o per insufficiente visibilità.",
+      "source": "reg-art-86",
+      "ref": "art. 86 c. 1 lett. a",
+      "quote": "Per presegnalare una curva pericolosa, per caratteristiche planimetriche o per insufficiente visibilità, deve essere usato uno dei seguenti segnali: a) CURVA A DESTRA (fig. II.4)"
+    },
+    {
+      "id": "qv-pl",
+      "text": "Il segnale Passaggio a livello senza barriere presegnala un attraversamento ferroviario privo di barriere.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 2",
+      "quote": "Il segnale di PASSAGGIO A LIVELLO SENZA BARRIERE (fig. II.9) deve essere usato per presegnalare ogni attraversamento ferroviario privo di barriere."
+    },
+    {
+      "id": "qv-pedonale",
+      "text": "Il segnale Attraversamento pedonale presegnala un passaggio di pedoni contraddistinto dagli appositi segni sulla carreggiata.",
+      "source": "reg-art-88",
+      "ref": "art. 88 c. 2",
+      "quote": "Il segnale ATTRAVERSAMENTO PEDONALE (fig. II.13) deve essere usato per presegnalare un passaggio di pedoni, contraddistinto dagli appositi segni sulla carreggiata"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il sorpasso è vietato dove non vedi abbastanza, dove invaderesti l'altro senso in un punto delicato e quando chi ti precede si ferma per far passare qualcuno. Controlla anche che nessun segnale lo vieti."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/002.gif",
+      "name": "Dosso",
+      "explanation": "Ti avvisa che più avanti la strada si alza a gobba e ti limita la visibilità."
+    },
+    {
+      "type": "heading",
+      "text": "Curve, dossi, nebbia"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/004.gif",
+      "name": "Curva a destra",
+      "explanation": "Ti avvisa di una curva pericolosa verso destra, per com'è fatta la strada o perché si vede poco."
+    },
+    {
+      "type": "text",
+      "text": "Su una strada a doppio senso con una corsia per senso non sorpassi vicino o dentro una curva o un dosso, né quando la visibilità è scarsa: lampeggiare con i fari non ti autorizza. Passata la cima, sul tratto in discesa del dosso, torni a vedere e puoi sorpassare."
+    },
+    {
+      "type": "text",
+      "text": "Il divieto cade se nessuno può venirti incontro: strada a due carreggiate separate, a senso unico, o con almeno due corsie nello stesso senso, con la segnaletica orizzontale. Lì sorpassi anche in curva e sul dosso."
+    },
+    {
+      "type": "heading",
+      "text": "Incroci e passaggi a livello"
+    },
+    {
+      "type": "text",
+      "text": "Vicino agli incroci non sorpassi, e non basta che da destra non arrivi nessuno. Puoi farlo se l'incrocio è regolato da semaforo o da un agente, o se chi ti precede ha segnalato e iniziato la svolta a sinistra."
+    },
+    {
+      "type": "text",
+      "text": "Puoi farlo anche sulla strada con precedenza a due carreggiate separate, a senso unico o con almeno due corsie per senso delimitate dalle strisce, e se superi una bicicletta restando nella tua metà di strada."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/009.gif",
+      "name": "Passaggio a livello senza barriere",
+      "explanation": "Ti avvisa che più avanti la strada attraversa la ferrovia in un punto senza barriere."
+    },
+    {
+      "type": "text",
+      "text": "Vicino al passaggio a livello senza barriere non sorpassi, anche se il treno è lontano, salvo che ci sia un semaforo. In coda a un passaggio a livello, a un semaforo o nel traffico, non superi chi è fermo o va piano, se per farlo invadi la metà di strada dell'altro senso. Lo stesso vale per chi sta già sorpassando."
+    },
+    {
+      "type": "heading",
+      "text": "Pedoni, strisce e corsie"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/015.gif",
+      "name": "Attraversamento pedonale",
+      "explanation": "Ti avvisa che più avanti c'è un passaggio per i pedoni segnato sulla carreggiata."
+    },
+    {
+      "type": "text",
+      "text": "Se il veicolo davanti si è fermato o ha rallentato alle strisce per far attraversare i pedoni, non lo superi. Fai lo stesso se si ferma per i pedoni dove le strisce non ci sono."
+    },
+    {
+      "type": "text",
+      "text": "Se per sorpassare devi superare la striscia continua, singola o doppia, non sorpassi; la tratteggiata invece la puoi superare. Non sorpassi sulle corsie di accelerazione e di decelerazione, che servono a entrare e uscire, né sulle corsie riservate, nemmeno in moto con tanto traffico."
+    },
+    {
+      "type": "text",
+      "text": "Non è vietato superare l'autobus fermo alla fermata o i veicoli della polizia. Si sorpassa a sinistra, anche in autostrada e tra moto. Lo spazio serve di più con veicoli lunghi, di meno se chi superi rallenta."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Curve, dossi e scarsa visibilità: niente sorpasso, salvo carreggiate separate, senso unico o due corsie per senso.",
+        "Incroci: vietato, salvo semaforo, agente, svolta a sinistra iniziata, strada con precedenza a più corsie o bici senza invadere l'altro senso.",
+        "Passaggio a livello senza barriere e veicolo fermo per i pedoni: non sorpassi.",
+        "Striscia continua, corsie di accelerazione e corsie riservate: non si usano per sorpassare."
+      ]
+    }
+  ]
+}

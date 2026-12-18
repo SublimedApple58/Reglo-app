@@ -1,0 +1,162 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:31:17.871Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 16454,
+    "outputTokens": 2146,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0934
+  },
+  "answers": [
+    {
+      "id": 96131,
+      "answer": "V",
+      "evidence": "Devi vedere abbastanza per fare tutta la manovra"
+    },
+    {
+      "id": 96132,
+      "answer": "V",
+      "evidence": "tutta la manovra, dall'inizio, non deve creare pericolo né intralcio a nessuno"
+    },
+    {
+      "id": 96133,
+      "answer": "V",
+      "evidence": "Chi ti precede nella tua corsia non deve aver già segnalato che vuole sorpassare anche lui"
+    },
+    {
+      "id": 96134,
+      "answer": "V",
+      "evidence": "nessuno dietro di te deve aver già iniziato il sorpasso"
+    },
+    {
+      "id": 96135,
+      "answer": "V",
+      "evidence": "la strada deve essere libera per tutto lo spazio che ti serve"
+    },
+    {
+      "id": 96136,
+      "answer": "V",
+      "evidence": "Cresce se tra voi c'è poca differenza di velocità"
+    },
+    {
+      "id": 96137,
+      "answer": "V",
+      "evidence": "conta chi arriva dalla direzione opposta"
+    },
+    {
+      "id": 96138,
+      "answer": "V",
+      "evidence": "Cresce se è lungo il tuo veicolo e se è lungo quello che superi"
+    },
+    {
+      "id": 96139,
+      "answer": "V",
+      "evidence": "Guarda se la carreggiata è larga abbastanza"
+    },
+    {
+      "id": 96140,
+      "answer": "V",
+      "evidence": "Fra i controlli c'è la segnaletica: se un segnale vieta il sorpasso, non sorpassi."
+    },
+    {
+      "id": 96141,
+      "answer": "F",
+      "evidence": "Non basta che nessuno arrivi di fronte"
+    },
+    {
+      "id": 96142,
+      "answer": "F",
+      "evidence": "la freccia da sola non basta"
+    },
+    {
+      "id": 96143,
+      "answer": "F",
+      "evidence": "Ma l'assenza del divieto è solo uno dei controlli."
+    },
+    {
+      "id": 96188,
+      "answer": "V",
+      "evidence": "e se l'altro accelera mentre lo superi"
+    },
+    {
+      "id": 96189,
+      "answer": "V",
+      "evidence": "se è lungo quello che superi: dietro un autotreno serve molta più strada"
+    },
+    {
+      "id": 96190,
+      "answer": "V",
+      "evidence": "Cresce se è lungo il tuo veicolo"
+    },
+    {
+      "id": 96191,
+      "answer": "V",
+      "evidence": "Cresce se tra voi c'è poca differenza di velocità"
+    },
+    {
+      "id": 96192,
+      "answer": "V",
+      "evidence": "La distanza di sicurezza vale anche quando inizi il sorpasso."
+    },
+    {
+      "id": 96195,
+      "answer": "V",
+      "evidence": "Il pericolo nasce proprio qui: urtare chi, davanti o dietro, sta facendo la stessa manovra."
+    },
+    {
+      "id": 96197,
+      "answer": "V",
+      "evidence": "se rientri troppo presto lo costringi a frenare di colpo, ed è pericoloso"
+    },
+    {
+      "id": 96198,
+      "answer": "V",
+      "evidence": "Prima di rientrare guarda negli specchietti dove si trova il veicolo che hai superato"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}
