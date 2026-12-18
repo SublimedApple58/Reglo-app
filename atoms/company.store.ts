@@ -7,6 +7,8 @@ export type CompanyInfo = {
   role: "admin" | "member";
   logoUrl: string | null;
   services?: CompanyServiceInfo[];
+  /** Ruolo nell'autoscuola (OWNER, INSTRUCTOR, …): serve alla nav per Aula. */
+  autoscuolaRole?: string | null;
 };
 
 export type CompanySummary = {

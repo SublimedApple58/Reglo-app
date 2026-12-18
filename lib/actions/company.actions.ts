@@ -97,6 +97,7 @@ export async function getCompanyContext() {
           role: currentRole,
           logoUrl: activeLogoUrl,
           services: normalizeCompanyServices(company.services),
+          autoscuolaRole: membership.autoscuolaRole ?? null,
         },
         companies,
       },

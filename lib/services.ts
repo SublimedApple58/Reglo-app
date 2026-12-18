@@ -284,6 +284,19 @@ export const isRoadEnabled = (
   !isAffiliateWithoutReglo(services);
 
 /**
+ * true se la company ha acceso Reglo Aula dal backoffice (`aulaEnabled`). Come
+ * Road: mai in solo-Segretaria, nei consorzi o negli affiliati senza Reglo. Il
+ * ruolo (titolare/istruttore) lo guarda chi chiama: vedi `lib/aula/access.ts`.
+ */
+export const isAulaEnabled = (
+  services: CompanyServiceInfo[] | null | undefined,
+): boolean =>
+  getServiceLimits(services, "AUTOSCUOLE").aulaEnabled === true &&
+  !isSecretaryOnly(services) &&
+  !isConsortium(services) &&
+  !isAffiliateWithoutReglo(services);
+
+/**
  * true se la company ha acceso il modulo Reglo Gestionale (REG-961) dal
  * backoffice. Vale solo `=== true`; mai per un consorzio, che non è
  * un'autoscuola. Non guarda lo stato del servizio né gli altri moduli: il

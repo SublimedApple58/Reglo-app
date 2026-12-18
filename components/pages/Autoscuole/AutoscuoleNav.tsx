@@ -7,7 +7,8 @@ import { useLocale } from "next-intl";
 import { useAtomValue } from "jotai";
 
 import { companyAtom } from "@/atoms/company.store";
-import { isConsortium, isRoadEnabled, isSecretaryOnly } from "@/lib/services";
+import { isInstructor, isOwner } from "@/lib/autoscuole/roles";
+import { isAulaEnabled, isConsortium, isRoadEnabled, isSecretaryOnly } from "@/lib/services";
 import { cn } from "@/lib/utils";
 
 /**
@@ -21,6 +22,9 @@ const navItems = [
   { label: "Allievi", tab: "students", icon: "/images/nav/allievi-3d.png" },
   // Reglo Road (REG-638): solo se il modulo è acceso dal backoffice.
   { label: "Road", tab: "road", icon: "/images/nav/road-3d.png" },
+  // Reglo Aula: solo se accesa dal backoffice e per titolare/istruttore.
+  // Pagina a sé fuori dalla shell (`/aula`), con il suo «Torna a Reglo».
+  { label: "Aula", tab: "aula", icon: "/images/nav/aula-3d.png" },
   { label: "Segretaria", tab: "voice", icon: "/images/nav/segretaria-3d.png" },
 ] as const;
 
@@ -51,17 +55,23 @@ export function AutoscuoleNav({ variant = "top" }: { variant?: "top" | "bottom" 
   const secretaryOnly = isSecretaryOnly(company?.services ?? null);
   const consortium = isConsortium(company?.services ?? null);
   const roadEnabled = isRoadEnabled(company?.services ?? null);
+  const role = company?.autoscuolaRole ?? null;
+  const aulaEnabled = isAulaEnabled(company?.services ?? null) && (isOwner(role) || isInstructor(role));
   const items = secretaryOnly
     ? navItems.filter((item) => item.tab === "voice")
     : consortium
       ? consortiumNavItems
-      : navItems.filter((item) => item.tab !== "road" || roadEnabled);
+      : navItems.filter(
+          (item) => (item.tab !== "road" || roadEnabled) && (item.tab !== "aula" || aulaEnabled),
+        );
 
   const resolve = (item: (typeof items)[number]) => {
     let isActive: boolean;
     // Segretaria e Road sono pagine vere (non tab di ?tab=).
     const ownPage = item.tab === "voice" || item.tab === "road";
-    if (ownPage) {
+    if (item.tab === "aula") {
+      isActive = pathname.startsWith(`/${locale}/aula`) && !pathname.startsWith(`/${locale}/aula-live`);
+    } else if (ownPage) {
       isActive = pathname.startsWith(`${basePath}/${item.tab}`);
     } else if (isOnAutoscuolePage) {
       // L'agenda è la landing: attiva anche senza ?tab.
@@ -69,7 +79,8 @@ export function AutoscuoleNav({ variant = "top" }: { variant?: "top" | "bottom" 
     } else {
       isActive = false;
     }
-    const href = ownPage ? `${basePath}/${item.tab}` : `${basePath}?tab=${item.tab}`;
+    const href =
+      item.tab === "aula" ? `/${locale}/aula` : ownPage ? `${basePath}/${item.tab}` : `${basePath}?tab=${item.tab}`;
     return { isActive, href };
   };
 
