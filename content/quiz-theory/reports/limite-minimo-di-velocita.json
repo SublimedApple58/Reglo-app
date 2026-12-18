@@ -1,0 +1,103 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "limite-minimo-di-velocita",
+  "checkedAt": "2026-12-18T20:21:14.740Z",
+  "blocksHash": "a2e6fddcbe03063dedb91297cf18336fa35927123160981b7563a26aa1773965",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 35,
+    "total": 35,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 7,
+    "total": 7,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 7",
+        "quote": "Il segnale LIMITE MINIMO DI VELOCITÀ (fig. II.85) deve essere usato per indicare che i veicoli circolanti sulla strada, o su una o più corsie di essa soggette al segnale, sono tenuti ad osservare il limite minimo indicato.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "lm-obbligo"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 7",
+        "quote": "Il segnale LIMITE MINIMO DI VELOCITÀ (fig. II.85) deve essere usato … I veicoli non suscettibili di sviluppare la velocità minima indicata non devono impegnare la strada o la parte di essa soggetta a detto segnale.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "lm-lenti"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 7",
+        "quote": "Il segnale LIMITE MINIMO DI VELOCITÀ (fig. II.85) deve essere usato … La fine dell'obbligo deve essere indicata con analogo segnale barrato obliquamente da una fascia rossa (fig. II.86).",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "lm-fine"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 2",
+        "quote": "Entro i limiti massimi suddetti, gli enti proprietari della strada possono fissare, provvedendo anche alla relativa segnalazione, limiti di velocità minimi",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true,
+        "claim": "lm-entro-massimi"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 1 lett. e",
+        "quote": "I segnali di obbligo generico sono: … e) LIMITE MINIMO DI VELOCITÀ;",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "lm-generico"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-121",
+        "ref": "art. 121 c. 1-2",
+        "quote": "I segnali di obbligo sono di forma circolare … Quelli generici hanno fondo blu e simbolo bianco",
+        "textHash": "7a9fc44d76e5059992d435971ac5c83a94ebb97738d5803c8f6f276da6806c4f",
+        "found": true,
+        "claim": "lm-forma"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 8,
+    "total": 8,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 17096,
+    "outputTokens": 2602,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1061
+  }
+}

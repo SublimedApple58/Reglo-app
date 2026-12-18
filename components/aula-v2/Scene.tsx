@@ -231,6 +231,19 @@ function SignGlyph({ icon }: { icon: RoadSign["icon"] }) {
       </g>
     );
   }
+  if (icon === "obbligo-destra" || icon === "obbligo-sinistra") {
+    // Passaggio obbligatorio come nella figura ministeriale: disco blu, freccia bianca obliqua verso il basso.
+    return (
+      <g>
+        <circle r={48} className={a.sceneSignBlue} />
+        <path
+          d="M-6 -32 H6 V10 H17 L0 33 L-17 10 H-6 Z"
+          transform={`rotate(${icon === "obbligo-destra" ? -45 : 45})`}
+          className={a.sceneSignWhite}
+        />
+      </g>
+    );
+  }
   if (icon === "sorpasso") {
     // Divieto di sorpasso come nella figura ministeriale: corona rossa, due auto viste di fronte, rossa a sinistra e nera a destra.
     return (

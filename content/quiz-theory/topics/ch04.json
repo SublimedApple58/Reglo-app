@@ -1,0 +1,204 @@
+{
+  "chapterNumber": 4,
+  "intro": {
+    "slug": "segnali-di-obbligo",
+    "title": "Segnali di obbligo",
+    "sources": [
+      "cds-art-39",
+      "reg-art-104",
+      "reg-art-121",
+      "reg-art-122",
+      "reg-art-123",
+      "reg-art-83"
+    ]
+  },
+  "topics": [
+    {
+      "slug": "direzione-obbligatoria",
+      "title": "Direzione obbligatoria",
+      "codes": [
+        "04002",
+        "04003",
+        "04004",
+        "04005",
+        "04006"
+      ],
+      "sources": [
+        "reg-art-122",
+        "reg-art-121",
+        "reg-art-104",
+        "cds-art-39",
+        "cds-art-154"
+      ]
+    },
+    {
+      "slug": "preavviso-di-direzione-obbligatoria",
+      "title": "Preavviso di direzione obbligatoria",
+      "codes": [
+        "04001",
+        "04007",
+        "04008",
+        "04009",
+        "04040"
+      ],
+      "sources": [
+        "reg-art-122",
+        "reg-art-121",
+        "reg-art-83",
+        "cds-art-39",
+        "cds-art-154"
+      ]
+    },
+    {
+      "slug": "direzioni-consentite",
+      "title": "Direzioni consentite",
+      "codes": [
+        "04010",
+        "04011",
+        "04012",
+        "04013",
+        "04014",
+        "04015"
+      ],
+      "sources": [
+        "reg-art-122",
+        "reg-art-121",
+        "cds-art-39",
+        "cds-art-154",
+        "reg-art-31"
+      ]
+    },
+    {
+      "slug": "passaggio-obbligatorio-e-passaggi-consentiti",
+      "title": "Passaggio obbligatorio e passaggi consentiti",
+      "codes": [
+        "04016",
+        "04017",
+        "04018",
+        "04019",
+        "04020"
+      ],
+      "sources": [
+        "reg-art-122",
+        "reg-art-150",
+        "reg-art-31",
+        "cds-art-3",
+        "cds-art-143",
+        "reg-art-121"
+      ]
+    },
+    {
+      "slug": "segnale-di-rotatoria",
+      "title": "Rotatoria",
+      "codes": [
+        "04021",
+        "04022"
+      ],
+      "sources": [
+        "reg-art-122",
+        "reg-art-96",
+        "cds-art-3",
+        "cds-art-145",
+        "reg-art-121",
+        "cds-art-39"
+      ]
+    },
+    {
+      "slug": "limite-minimo-di-velocita",
+      "title": "Limite minimo di velocità",
+      "codes": [
+        "04023",
+        "04024",
+        "04025"
+      ],
+      "sources": [
+        "reg-art-122",
+        "cds-art-142",
+        "cds-art-141",
+        "reg-art-121"
+      ]
+    },
+    {
+      "slug": "catene-o-pneumatici-invernali",
+      "title": "Catene o gomme invernali",
+      "codes": [
+        "04026"
+      ],
+      "sources": [
+        "reg-art-122",
+        "cds-art-6",
+        "cds-art-7",
+        "cds-art-192",
+        "reg-art-121"
+      ]
+    },
+    {
+      "slug": "percorso-pedonale-e-pista-ciclabile",
+      "title": "Percorso pedonale e pista ciclabile",
+      "codes": [
+        "04027",
+        "04028",
+        "04029",
+        "04030"
+      ],
+      "sources": [
+        "reg-art-122",
+        "cds-art-3",
+        "cds-art-182",
+        "cds-art-190",
+        "cds-art-39",
+        "cds-art-47",
+        "cds-art-50"
+      ]
+    },
+    {
+      "slug": "percorsi-per-pedoni-e-ciclisti",
+      "title": "Percorsi per pedoni e ciclisti insieme",
+      "codes": [
+        "04031",
+        "04032",
+        "04033",
+        "04034"
+      ],
+      "sources": [
+        "reg-art-122",
+        "cds-art-3",
+        "cds-art-182",
+        "cds-art-190",
+        "cds-art-39",
+        "cds-art-47",
+        "cds-art-50"
+      ]
+    },
+    {
+      "slug": "percorso-animali-da-sella-e-da-soma",
+      "title": "Percorso per animali da sella e da soma",
+      "codes": [
+        "04035",
+        "04036"
+      ],
+      "sources": [
+        "reg-art-122",
+        "cds-art-184",
+        "cds-art-39",
+        "cds-art-47",
+        "cds-art-50"
+      ]
+    },
+    {
+      "slug": "alt-dogana-polizia-e-stazione",
+      "title": "Alt: dogana, polizia e casello",
+      "codes": [
+        "04037",
+        "04038",
+        "04039"
+      ],
+      "sources": [
+        "reg-art-123",
+        "reg-art-121",
+        "cds-art-192",
+        "cds-art-176"
+      ]
+    }
+  ]
+}

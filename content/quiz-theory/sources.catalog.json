@@ -811,5 +811,68 @@
     "chapters": [
       1
     ]
+  },
+  {
+    "slug": "reg-art-121",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 121",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art121",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "slug": "reg-art-122",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 122",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art122",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "slug": "reg-art-123",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 123",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art123",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "slug": "cds-art-6",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 6",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art6",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "slug": "cds-art-182",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 182",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art182",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "slug": "cds-art-184",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 184",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art184",
+    "chapters": [
+      4
+    ]
+  },
+  {
+    "slug": "cds-art-192",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 192",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art192",
+    "chapters": [
+      4
+    ]
   }
 ]

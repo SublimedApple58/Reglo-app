@@ -1,0 +1,152 @@
+{
+  "topicSlug": "percorso-pedonale-e-pista-ciclabile",
+  "chapterNumber": 4,
+  "title": "Percorso pedonale e pista ciclabile",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento art. 122; CdS artt. 3, 39, 47, 50 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 04027, 04028, 04029, 04030 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "pp-obbligo",
+      "text": "I segnali verticali di prescrizione si dividono in segnali di precedenza, di divieto e di obbligo.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. B",
+      "quote": "segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: a) segnali di precedenza; b) segnali di divieto; c) segnali di obbligo"
+    },
+    {
+      "id": "pp-categoria",
+      "text": "I segnali di circolazione riservata a determinate categorie di utenti sono segnali di obbligo generico; tra questi ci sono il percorso pedonale e la pista ciclabile.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 1 lett. g, c. 9 lett. a e b",
+      "quote": "I segnali di obbligo generico sono: … CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI. … Tali segnali sono: … il segnale PERCORSO PEDONALE (fig. II.88) … il segnale PISTA CICLABILE (fig. II.90)"
+    },
+    {
+      "id": "pp-riservata",
+      "text": "Questi segnali indicano che la strada o parte di essa è riservata alla sola categoria di utenti prevista, mentre è vietata alle altre.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 9",
+      "quote": "I segnali di CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI il cui simbolo è in essi contenuto indicano che la strada o parte di essa è riservata alla sola categoria di utenti prevista mentre è vietata alle altre"
+    },
+    {
+      "id": "pp-pedonale",
+      "text": "Il segnale percorso pedonale si mette all'inizio di un viale, di un itinerario o di un percorso riservato ai soli pedoni.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 9 lett. a",
+      "quote": "il segnale PERCORSO PEDONALE (fig. II.88) che deve essere posto all'inizio di un viale, di un itinerario o di un percorso riservato ai soli pedoni"
+    },
+    {
+      "id": "pp-ciclabile",
+      "text": "Il segnale pista ciclabile si mette all'inizio di una pista, di una corsia o di un itinerario riservato alla circolazione dei velocipedi, e va ripetuto dopo ogni interruzione o dopo le intersezioni.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 9 lett. b",
+      "quote": "il segnale PISTA CICLABILE (fig. II.90) che deve essere posto all'inizio di una pista, di una corsia o di un itinerario riservato alla circolazione dei velocipedi. Deve essere ripetuto dopo ogni interruzione o dopo le intersezioni"
+    },
+    {
+      "id": "pp-fine",
+      "text": "La fine dell'obbligo di questi segnali si indica con lo stesso segnale barrato obliquamente da una fascia rossa.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 10",
+      "quote": "La fine dell'obbligo dei segnali di cui al comma 9 deve essere indicata con analogo segnale barrato obliquamente da una fascia rossa"
+    },
+    {
+      "id": "pp-velocipedi",
+      "text": "I velocipedi sono i veicoli con due o più ruote a propulsione esclusivamente muscolare, per mezzo di pedali.",
+      "source": "cds-art-50",
+      "ref": "art. 50 c. 1",
+      "quote": "I velocipedi sono i veicoli con due ruote o più ruote funzionanti a propulsione esclusivamente muscolare, per mezzo di pedali"
+    },
+    {
+      "id": "pp-ciclomotori",
+      "text": "Velocipedi, ciclomotori, motoveicoli e autoveicoli sono categorie diverse di veicoli.",
+      "source": "cds-art-47",
+      "ref": "art. 47 c. 1",
+      "quote": "I veicoli si classificano, ai fini del presente codice, come segue: … c) velocipedi; … e) ciclomotori; f) motoveicoli; g) autoveicoli"
+    },
+    {
+      "id": "pp-attraversamento",
+      "text": "L'attraversamento pedonale è la parte della carreggiata dove i pedoni che passano da un lato all'altro della strada hanno la precedenza sui veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 3",
+      "quote": "ATTRAVERSAMENTO PEDONALE: parte della carreggiata, opportunamente segnalata ed organizzata, sulla quale i pedoni in transito dall'uno all'altro lato della strada godono della precedenza rispetto ai veicoli"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Un cerchio blu con un simbolo bianco è un segnale di obbligo, non di divieto e non di pericolo. Quando dentro c'è un pedone o una bicicletta, ti dice che quel viale, quella pista o quel percorso è riservato solo a loro. Tutti gli altri non ci passano."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/108.gif",
+      "name": "Percorso pedonale",
+      "explanation": "Messo all'inizio di un viale o di un percorso riservato ai soli pedoni: i veicoli lì non entrano."
+    },
+    {
+      "type": "heading",
+      "text": "Solo pedoni"
+    },
+    {
+      "type": "text",
+      "text": "Il pedone bianco sul blu lo trovi all'inizio di un viale, di un itinerario o di un percorso riservato ai soli pedoni. Non vieta niente ai pedoni: è casa loro. Le biciclette non ci entrano, e nemmeno auto e moto, neanche andando piano e con prudenza. Vale a qualsiasi ora, di giorno come di notte."
+    },
+    {
+      "type": "text",
+      "text": "Non confonderlo con l'attraversamento pedonale, cioè le strisce dove i pedoni passano da un lato all'altro della strada e hanno la precedenza: qui non attraversi niente, perché i veicoli nel percorso non ci sono proprio."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/109.gif",
+      "name": "Fine del percorso pedonale",
+      "explanation": "Lo stesso segnale barrato da una fascia rossa: è finito il viale o il percorso riservato ai pedoni."
+    },
+    {
+      "type": "text",
+      "text": "La fascia rossa vuol dire «fine», non «vietato». Da lì in poi i pedoni non camminano più su un percorso riservato a loro. Non annuncia strisce, non vieta di attraversare e non chiude la strada ai pedoni."
+    },
+    {
+      "type": "heading",
+      "text": "Solo biciclette"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/110.gif",
+      "name": "Pista ciclabile",
+      "explanation": "Messo all'inizio di una pista, di una corsia o di un itinerario riservato alle biciclette."
+    },
+    {
+      "type": "text",
+      "text": "La bicicletta bianca sul blu apre una pista riservata alle biciclette, che la legge chiama velocipedi. Le bici ci passano; auto, moto e anche ciclomotori no, perché non sono biciclette. Neppure i pedoni: per pedoni e bici insieme c'è un altro segnale. Non c'entrano semafori né attraversamenti ciclabili. Dopo ogni interruzione o incrocio il segnale si ripete."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/111.gif",
+      "name": "Fine della pista ciclabile",
+      "explanation": "Lo stesso segnale barrato da una fascia rossa: finisce la pista riservata alle biciclette."
+    },
+    {
+      "type": "text",
+      "text": "Qui finisce il tratto percorribile solo in bicicletta. Le bici non sono vietate: è finito solo il tratto riservato a loro. Non è un divieto di sosta e non riguarda i pedoni."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Cerchio blu = obbligo: il percorso è solo per chi è disegnato, vietato a tutti gli altri.",
+        "Fascia rossa sul blu = fine del percorso riservato, non un divieto.",
+        "Pista ciclabile: solo biciclette, niente ciclomotori e niente pedoni.",
+        "Il percorso pedonale non è un attraversamento pedonale."
+      ]
+    }
+  ]
+}

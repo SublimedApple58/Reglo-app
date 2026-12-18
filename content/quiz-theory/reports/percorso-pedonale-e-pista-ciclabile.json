@@ -1,0 +1,130 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "percorso-pedonale-e-pista-ciclabile",
+  "checkedAt": "2026-12-18T20:20:21.399Z",
+  "blocksHash": "7d21af6b273d75f824aa831fd5b6638be6d303177c0f901e5da22596d7970b2f",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 32,
+    "total": 32,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 10,
+    "total": 10,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-39",
+        "ref": "art. 39 c. 1 lett. B",
+        "quote": "segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: a) segnali di precedenza; b) segnali di divieto; c) segnali di obbligo",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140",
+        "found": true,
+        "claim": "pp-obbligo"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 1 lett. g, c. 9 lett. a e b",
+        "quote": "I segnali di obbligo generico sono: … CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI. … Tali segnali sono: … il segnale PERCORSO PEDONALE (fig. II.88) … il segnale PISTA CICLABILE (fig. II.90)",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "pp-categoria"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 9",
+        "quote": "I segnali di CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI il cui simbolo è in essi contenuto indicano che la strada o parte di essa è riservata alla sola categoria di utenti prevista mentre è vietata alle altre",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "pp-riservata"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 9 lett. a",
+        "quote": "il segnale PERCORSO PEDONALE (fig. II.88) che deve essere posto all'inizio di un viale, di un itinerario o di un percorso riservato ai soli pedoni",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "pp-pedonale"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 9 lett. b",
+        "quote": "il segnale PISTA CICLABILE (fig. II.90) che deve essere posto all'inizio di una pista, di una corsia o di un itinerario riservato alla circolazione dei velocipedi. Deve essere ripetuto dopo ogni interruzione o dopo le intersezioni",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "pp-ciclabile"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 10",
+        "quote": "La fine dell'obbligo dei segnali di cui al comma 9 deve essere indicata con analogo segnale barrato obliquamente da una fascia rossa",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "pp-fine"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-50",
+        "ref": "art. 50 c. 1",
+        "quote": "I velocipedi sono i veicoli con due ruote o più ruote funzionanti a propulsione esclusivamente muscolare, per mezzo di pedali",
+        "textHash": "c422f460ca6edbddfd1041691f7715ca6cb24cb03d7f9ff4906bb69ede1d62b9",
+        "found": true,
+        "claim": "pp-velocipedi"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-47",
+        "ref": "art. 47 c. 1",
+        "quote": "I veicoli si classificano, ai fini del presente codice, come segue: … c) velocipedi; … e) ciclomotori; f) motoveicoli; g) autoveicoli",
+        "textHash": "58f6fe7fc1e4e4c588db109452f95975ca479c9b49a77bf4fc185e01ea498ff5",
+        "found": true,
+        "claim": "pp-ciclomotori"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 3",
+        "quote": "ATTRAVERSAMENTO PEDONALE: parte della carreggiata, opportunamente segnalata ed organizzata, sulla quale i pedoni in transito dall'uno all'altro lato della strada godono della precedenza rispetto ai veicoli",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "pp-attraversamento"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 13,
+    "total": 13,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 22394,
+    "outputTokens": 3412,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1457
+  }
+}

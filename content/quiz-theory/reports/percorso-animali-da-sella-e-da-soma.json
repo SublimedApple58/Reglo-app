@@ -1,0 +1,103 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "percorso-animali-da-sella-e-da-soma",
+  "checkedAt": "2026-12-18T20:23:42.508Z",
+  "blocksHash": "3e721850486c0ed640535179647a7ffe24be062bc8ae04795699b40b6a43e4e5",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 17,
+    "total": 17,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 7,
+    "total": 7,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-39",
+        "ref": "art. 39 c. 1 lett. A e B",
+        "quote": "segnali di pericolo: preavvisano l'esistenza di pericoli … segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: … c) segnali di obbligo",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140",
+        "found": true,
+        "claim": "as-categorie"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 1 lett. g, c. 9 lett. d",
+        "quote": "I segnali di obbligo generico sono: … CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI. … Tali segnali sono: … il segnale PERCORSO RISERVATO AI QUADRUPEDI DA SOMA O DA SELLA (fig. II.94)",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "as-obbligo"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 9",
+        "quote": "I segnali di CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI il cui simbolo è in essi contenuto indicano che la strada o parte di essa è riservata alla sola categoria di utenti prevista mentre è vietata alle altre",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "as-riservata"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 9 lett. d",
+        "quote": "il segnale PERCORSO RISERVATO AI QUADRUPEDI DA SOMA O DA SELLA (fig. II.94) che deve essere posto all'inizio di una pista o di un passaggio particolare",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "as-inizio"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 10",
+        "quote": "La fine dell'obbligo dei segnali di cui al comma 9 deve essere indicata con analogo segnale barrato obliquamente da una fascia rossa",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "as-fine"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-47",
+        "ref": "art. 47 c. 1",
+        "quote": "I veicoli si classificano, ai fini del presente codice, come segue: … b) veicoli a trazione animale; c) velocipedi; … e) ciclomotori; f) motoveicoli; g) autoveicoli",
+        "textHash": "58f6fe7fc1e4e4c588db109452f95975ca479c9b49a77bf4fc185e01ea498ff5",
+        "found": true,
+        "claim": "as-veicoli"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 8,
+    "total": 8,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 15695,
+    "outputTokens": 1854,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0854
+  }
+}

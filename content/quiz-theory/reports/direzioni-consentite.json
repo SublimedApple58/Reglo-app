@@ -1,0 +1,121 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "direzioni-consentite",
+  "checkedAt": "2026-12-18T20:25:55.859Z",
+  "blocksHash": "5c9a3a2d7767ea41f50d74d84581cecb9be403bffc3f2e4f0b6ad9c595526004",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 66,
+    "total": 66,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 9,
+    "total": 9,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-121",
+        "ref": "art. 121 cc. 1-2",
+        "quote": "I segnali di obbligo sono di forma circolare ed impongono agli utenti uno specifico comportamento … Quelli generici hanno fondo blu e simbolo bianco",
+        "textHash": "7a9fc44d76e5059992d435971ac5c83a94ebb97738d5803c8f6f276da6806c4f",
+        "found": true,
+        "claim": "dc-obbligo-forma"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-39",
+        "ref": "art. 39 c. 1",
+        "quote": "A) segnali di pericolo … B) segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: a) segnali di precedenza; b) segnali di divieto; c) segnali di obbligo; C) segnali di indicazione",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140",
+        "found": true,
+        "claim": "dc-prescrizione"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 1 lett. b",
+        "quote": "I segnali di obbligo generico sono: … b) DIREZIONI CONSENTITE",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "dc-generico"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 3",
+        "quote": "I segnali di DIREZIONI CONSENTITE (figg. II.81/a, II.81/b e II.81/c) devono essere usati per indicare al conducente le uniche direzioni consentite e sono installati di norma prima del punto in cui ha inizio l'obbligo.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "dc-uniche"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-31",
+        "ref": "art. 31 cc. 1, 3 lett. b",
+        "quote": "Gli accorgimenti necessari alla sicurezza e alla fluidità della circolazione nel tratto di strada che precede un cantiere … devono essere utilizzati, ove previsti, i seguenti segnali: … b) segnali di obbligo: … 3) direzioni consentite (figg. II.81/a, II.81/b, II.81/c)",
+        "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560",
+        "found": true,
+        "claim": "dc-cantieri"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 4",
+        "quote": "I segnali di PASSAGGIO OBBLIGATORIO (figg. II.82/a, II.82/b) e di PASSAGGI CONSENTITI (fig. II.83) devono essere usati per indicare al conducente: … il terzo consente il passaggio da ambedue i lati dell'ostacolo.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "dc-passaggi"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. a",
+        "quote": "a) per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "dc-destra"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. b",
+        "quote": "b) per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "dc-sinistra"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 12,
+    "total": 12,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 23534,
+    "outputTokens": 5230,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1868
+  }
+}

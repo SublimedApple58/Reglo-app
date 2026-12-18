@@ -1,0 +1,94 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "percorsi-per-pedoni-e-ciclisti",
+  "checkedAt": "2026-12-18T20:22:50.858Z",
+  "blocksHash": "2917440e85ef34c92797648fbf3e197d87c852c1cd68ebe4cc2d1c083c0f4b99",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 30,
+    "total": 30,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 6,
+    "total": 6,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 9 lett. c",
+        "quote": "Tali segnali sono: … il segnale PISTA CICLABILE CONTIGUA AL MARCIAPIEDE (fig. II.92/a) e PERCORSO PEDONALE E CICLABILE (fig. II.92/b) che deve essere posto all'inizio di un percorso riservato ai pedoni e alla circolazione dei velocipedi",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "pc-segnali"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 9",
+        "quote": "I segnali di CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI il cui simbolo è in essi contenuto indicano che la strada o parte di essa è riservata alla sola categoria di utenti prevista mentre è vietata alle altre",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "pc-riservata"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 10",
+        "quote": "La fine dell'obbligo dei segnali di cui al comma 9 deve essere indicata con analogo segnale barrato obliquamente da una fascia rossa",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "pc-fine"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 33",
+        "quote": "MARCIAPIEDE: parte della strada, esterna alla carreggiata, rialzata o altrimenti delimitata e protetta, destinata ai pedoni",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "pc-marciapiede"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-50",
+        "ref": "art. 50 c. 1",
+        "quote": "I velocipedi sono i veicoli con due ruote o più ruote funzionanti a propulsione esclusivamente muscolare, per mezzo di pedali",
+        "textHash": "c422f460ca6edbddfd1041691f7715ca6cb24cb03d7f9ff4906bb69ede1d62b9",
+        "found": true,
+        "claim": "pc-velocipedi"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 9,
+    "total": 9,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 20288,
+    "outputTokens": 3786,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1445
+  }
+}

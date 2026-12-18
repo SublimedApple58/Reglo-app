@@ -1,0 +1,202 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T20:22:41.505Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 18755,
+    "outputTokens": 3577,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1332
+  },
+  "answers": [
+    {
+      "id": 93100,
+      "answer": "V",
+      "evidence": "Segnale: Alt - dogana (DOGANA sopra la barra, DOUANE sotto). Segnala un varco doganale al quale è obbligatorio fermarsi."
+    },
+    {
+      "id": 93101,
+      "answer": "V",
+      "evidence": "Al confine, al varco della dogana, rallenti e ti fermi per il controllo"
+    },
+    {
+      "id": 93102,
+      "answer": "V",
+      "evidence": "Al confine, al varco della dogana, rallenti e ti fermi per il controllo"
+    },
+    {
+      "id": 93103,
+      "answer": "V",
+      "evidence": "Segnala un varco doganale al quale è obbligatorio fermarsi."
+    },
+    {
+      "id": 93104,
+      "answer": "F",
+      "evidence": "Non preannunciano un commissariato o una caserma dei carabinieri"
+    },
+    {
+      "id": 93105,
+      "answer": "F",
+      "evidence": "anche se non hai niente da dichiarare | Alla dogana ti fermi anche senza merci da dichiarare."
+    },
+    {
+      "id": 93106,
+      "answer": "F",
+      "evidence": "Non preannunciano un commissariato o una caserma dei carabinieri"
+    },
+    {
+      "id": 93107,
+      "answer": "F",
+      "evidence": "Ai confini con i paesi dell'Unione europea questo segnale viene sostituito da un altro."
+    },
+    {
+      "id": 93108,
+      "answer": "V",
+      "evidence": "Alt - polizia preannuncia un posto di blocco istituito dalla polizia: lì ti fermi."
+    },
+    {
+      "id": 93109,
+      "answer": "V",
+      "evidence": "Segnala un posto di blocco stradale della polizia al quale è obbligatorio fermarsi."
+    },
+    {
+      "id": 93110,
+      "answer": "V",
+      "evidence": "Segnala un posto di blocco stradale della polizia al quale è obbligatorio fermarsi."
+    },
+    {
+      "id": 93111,
+      "answer": "V",
+      "evidence": "Segnala un posto di blocco stradale della polizia al quale è obbligatorio fermarsi."
+    },
+    {
+      "id": 93112,
+      "answer": "V",
+      "evidence": "lo mettono a una distanza giusta prima del blocco e lo ripetono proprio dove ti devi fermare"
+    },
+    {
+      "id": 93114,
+      "answer": "F",
+      "evidence": "non riguarda confini o dogane"
+    },
+    {
+      "id": 93115,
+      "answer": "F",
+      "evidence": "Segnale: Alt - polizia (ALT sopra la barra, POLIZIA sotto). Segnala un posto di blocco stradale della polizia al quale è obbligatorio fermarsi."
+    },
+    {
+      "id": 93116,
+      "answer": "F",
+      "evidence": "Non ti chiede di dare la precedenza ai mezzi della polizia"
+    },
+    {
+      "id": 93117,
+      "answer": "F",
+      "evidence": "non riguarda confini o dogane"
+    },
+    {
+      "id": 93118,
+      "answer": "V",
+      "evidence": "Lo trovi sulle autostrade e agli accessi controllati: ti fermi per pagare il pedaggio."
+    },
+    {
+      "id": 93119,
+      "answer": "V",
+      "evidence": "Rallenta e arresta il veicolo. | Segnala una stazione autostradale, o un accesso controllato, dove è obbligatorio fermarsi per il pedaggio."
+    },
+    {
+      "id": 93120,
+      "answer": "V",
+      "evidence": "Segnala una stazione autostradale, o un accesso controllato, dove è obbligatorio fermarsi per il pedaggio."
+    },
+    {
+      "id": 93121,
+      "answer": "V",
+      "evidence": "Qui stazione vuol dire casello autostradale. | ti fermi per pagare il pedaggio"
+    },
+    {
+      "id": 93122,
+      "answer": "V",
+      "evidence": "Lo trovi sulle autostrade e agli accessi controllati"
+    },
+    {
+      "id": 93123,
+      "answer": "F",
+      "evidence": "Alt - stazione è il casello autostradale, non la stazione dei treni."
+    },
+    {
+      "id": 93124,
+      "answer": "F",
+      "evidence": "Alt - stazione è il casello autostradale, non la stazione dei treni."
+    },
+    {
+      "id": 93125,
+      "answer": "F",
+      "evidence": "Non c'entrano treni, traghetti o aree riservate alla società dell'autostrada."
+    },
+    {
+      "id": 93126,
+      "answer": "F",
+      "evidence": "Non c'entrano treni, traghetti o aree riservate alla società dell'autostrada."
+    },
+    {
+      "id": 93127,
+      "answer": "F",
+      "evidence": "Non c'entrano treni, traghetti o aree riservate alla società dell'autostrada."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

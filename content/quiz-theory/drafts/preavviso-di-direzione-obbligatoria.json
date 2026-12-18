@@ -1,0 +1,125 @@
+{
+  "topicSlug": "preavviso-di-direzione-obbligatoria",
+  "chapterNumber": 4,
+  "title": "Preavviso di direzione obbligatoria",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 83, 121, 122; CdS art. 39 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 04001, 04007, 04008, 04009, 04040 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "pdo-obbligo-forma",
+      "text": "I segnali di obbligo sono rotondi e impongono agli utenti uno specifico comportamento; quelli generici hanno fondo blu e simbolo bianco.",
+      "source": "reg-art-121",
+      "ref": "art. 121 cc. 1-2",
+      "quote": "I segnali di obbligo sono di forma circolare ed impongono agli utenti uno specifico comportamento … Quelli generici hanno fondo blu e simbolo bianco"
+    },
+    {
+      "id": "pdo-prescrizione",
+      "text": "I segnali di prescrizione rendono noti obblighi, divieti e limitazioni e si dividono in segnali di precedenza, di divieto e di obbligo; i segnali di pericolo e quelli di indicazione sono altre categorie.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1",
+      "quote": "A) segnali di pericolo … B) segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: a) segnali di precedenza; b) segnali di divieto; c) segnali di obbligo; C) segnali di indicazione"
+    },
+    {
+      "id": "pdo-unica",
+      "text": "I segnali di direzione obbligatoria, comprese le figure II.80/d e II.80/e, indicano al conducente l'unica direzione consentita.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 2",
+      "quote": "I segnali di DIREZIONE OBBLIGATORIA (figg. II.80/a, II.80/b, II.80/c, II.80/d e II.80/e) devono essere usati per indicare al conducente l'unica direzione consentita."
+    },
+    {
+      "id": "pdo-prima",
+      "text": "I segnali delle figure II.80/a, II.80/b e II.80/c si installano di norma nel punto in cui inizia l'obbligo dell'unica direzione; quelli delle figure II.80/d e II.80/e di norma prima di quel punto, e possono avere un pannello modello II.1.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 2",
+      "quote": "II.80/a, II.80/b e II.80/c sono installati di norma nel punto in cui ha inizio l'obbligo dell'unica direzione … II.80/d e II.80/e sono installati di norma prima del punto in cui ha inizio l'obbligo dell'unica direzione, e possono essere integrati con pannelli modello II.1."
+    },
+    {
+      "id": "pdo-distanza",
+      "text": "Il pannello modello II.1 indica la distanza tra il segnale e il punto dal quale si applica la prescrizione.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 4",
+      "quote": "Il modello II.1 indica la DISTANZA … tra il segnale e l'inizio del punto pericoloso, del punto dal quale si applica la prescrizione"
+    },
+    {
+      "id": "pdo-categorie",
+      "text": "Un pannello integrativo può limitare l'efficacia di un segnale a talune categorie di utenti.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 1 lett. c",
+      "quote": "I segnali possono essere muniti di pannelli integrativi nei seguenti casi: … c) per limitare l'efficacia dei segnali a talune categorie di utenti"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il preavviso ti dice prima dove dovrai andare. È un cerchio blu con una freccia bianca curva: la freccia parte in su e poi piega a destra o a sinistra. Sta prima di un incrocio e ti annuncia che a quell'incrocio avrai una sola direzione consentita, quella della freccia."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/096.gif",
+      "name": "Preavviso di direzione obbligatoria a destra (freccia curva verso destra)",
+      "explanation": "Annuncia, prima del punto in cui inizia l'obbligo, che l'unica direzione consentita sarà la destra."
+    },
+    {
+      "type": "text",
+      "text": "È un segnale di obbligo, quindi di prescrizione. Non è un divieto, non è un segnale di indicazione e non avvisa di un pericolo. Non ti consiglia una strada: te la impone."
+    },
+    {
+      "type": "heading",
+      "text": "Prima dell'incrocio"
+    },
+    {
+      "type": "text",
+      "text": "Freccia curva a destra: al prossimo incrocio dovrai svoltare a destra, e non potrai andare diritto né girare a sinistra. Non devi svoltare subito: giri all'incrocio, dove di solito trovi il segnale di direzione obbligatoria a destra. Sotto il preavviso può esserci un pannello con la distanza dal punto in cui l'obbligo comincia."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/097.gif",
+      "name": "Preavviso di direzione obbligatoria a sinistra (freccia curva verso sinistra)",
+      "explanation": "Annuncia, prima del punto in cui inizia l'obbligo, che l'unica direzione consentita sarà la sinistra."
+    },
+    {
+      "type": "text",
+      "text": "Freccia curva a sinistra: al prossimo incrocio dovrai svoltare a sinistra; niente diritto e niente destra. Lo segue il segnale di direzione obbligatoria a sinistra. Anche qui il pannello può dirti a che distanza comincia l'obbligo."
+    },
+    {
+      "type": "text",
+      "text": "Non annuncia un senso unico, una curva, una confluenza, una salita o discesa, né corsie di accelerazione o di decelerazione. Non ti fa cambiare corsia e non riguarda gli ostacoli da aggirare."
+    },
+    {
+      "type": "heading",
+      "text": "Solo per i camion"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/150.gif",
+      "name": "Preavviso di direzione obbligatoria a destra per gli autocarri di massa superiore a 3,5 t (autocarro nel pannello)",
+      "explanation": "Annuncia, prima del punto in cui inizia l'obbligo, che per gli autocarri oltre 3,5 t l'unica direzione consentita sarà la destra."
+    },
+    {
+      "type": "text",
+      "text": "Quando sotto la freccia c'è un pannello con un autocarro, l'obbligo vale solo per i veicoli disegnati: qui gli autocarri oltre 3,5 tonnellate. Loro all'incrocio devono svoltare a destra, nella direzione della freccia: non vanno diritto e non girano a sinistra. Non è un consiglio, un parcheggio o un rifornimento per camion."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Freccia curva = preavviso: l'obbligo vale al prossimo incrocio, non subito.",
+        "Preannuncia l'unica direzione consentita: con la curva a destra niente diritto né sinistra, e viceversa.",
+        "È un obbligo, non un'indicazione, un pericolo o un senso unico.",
+        "Con l'autocarro nel pannello vale solo per i veicoli disegnati, non per tutti."
+      ]
+    }
+  ]
+}

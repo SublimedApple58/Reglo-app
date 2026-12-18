@@ -1,0 +1,136 @@
+{
+  "topicSlug": "direzione-obbligatoria",
+  "chapterNumber": 4,
+  "title": "Direzione obbligatoria",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 121, 122; CdS art. 39 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 04002, 04003, 04004, 04005, 04006 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "do-obbligo-forma",
+      "text": "I segnali di obbligo sono rotondi e impongono agli utenti uno specifico comportamento.",
+      "source": "reg-art-121",
+      "ref": "art. 121 c. 1",
+      "quote": "I segnali di obbligo sono di forma circolare ed impongono agli utenti uno specifico comportamento"
+    },
+    {
+      "id": "do-obbligo-blu",
+      "text": "I segnali di obbligo generico hanno fondo blu e simbolo bianco.",
+      "source": "reg-art-121",
+      "ref": "art. 121 c. 2",
+      "quote": "I segnali di obbligo si dividono in generici o specifici. Quelli generici hanno fondo blu e simbolo bianco"
+    },
+    {
+      "id": "do-prescrizione",
+      "text": "I segnali di prescrizione rendono noti obblighi, divieti e limitazioni e si dividono in segnali di precedenza, di divieto e di obbligo; i segnali di indicazione sono un'altra categoria.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. B, C",
+      "quote": "B) segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: a) segnali di precedenza; b) segnali di divieto; c) segnali di obbligo; C) segnali di indicazione"
+    },
+    {
+      "id": "do-generico",
+      "text": "La direzione obbligatoria è un segnale di obbligo generico.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 1 lett. a",
+      "quote": "I segnali di obbligo generico sono: a) DIREZIONE OBBLIGATORIA"
+    },
+    {
+      "id": "do-unica",
+      "text": "I segnali di direzione obbligatoria indicano al conducente l'unica direzione consentita.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 2",
+      "quote": "I segnali di DIREZIONE OBBLIGATORIA (figg. II.80/a, II.80/b, II.80/c, II.80/d e II.80/e) devono essere usati per indicare al conducente l'unica direzione consentita."
+    },
+    {
+      "id": "do-dove",
+      "text": "I segnali di direzione obbligatoria delle figure II.80/a, II.80/b e II.80/c si installano di norma nel punto in cui inizia l'obbligo dell'unica direzione.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 2",
+      "quote": "II.80/a, II.80/b e II.80/c sono installati di norma nel punto in cui ha inizio l'obbligo dell'unica direzione"
+    },
+    {
+      "id": "do-ostacolo",
+      "text": "Per l'obbligo di passare a sinistra o a destra di un ostacolo si usano invece i segnali di passaggio obbligatorio.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 4",
+      "quote": "I segnali di PASSAGGIO OBBLIGATORIO (figg. II.82/a, II.82/b) e di PASSAGGI CONSENTITI (fig. II.83) devono essere usati per indicare al conducente: i primi due l'obbligo di passaggio rispettivamente a sinistra o a destra di un ostacolo"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Un cerchio blu con una freccia bianca ti dice da che parte devi andare. È un segnale di obbligo, quindi di prescrizione: non è un consiglio, non è un divieto e non è un segnale di indicazione. La freccia mostra l'unica direzione consentita: tutte le altre sono escluse."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/093.gif",
+      "name": "Direzione obbligatoria diritto (freccia in su)",
+      "explanation": "Ti indica l'unica direzione consentita: qui puoi solo andare diritto, né a destra né a sinistra."
+    },
+    {
+      "type": "text",
+      "text": "Lo trovi proprio dove comincia l'obbligo, di solito all'incrocio. Se lo vedi prima di un incrocio, l'obbligo vale lì, a quell'incrocio."
+    },
+    {
+      "type": "heading",
+      "text": "Diritto, sinistra, destra"
+    },
+    {
+      "type": "text",
+      "text": "Freccia in su: vai diritto. All'incrocio non svolti né a destra né a sinistra."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/094.gif",
+      "name": "Direzione obbligatoria a sinistra (freccia orizzontale verso sinistra)",
+      "explanation": "Ti indica l'unica direzione consentita: puoi solo svoltare a sinistra, non andare diritto né a destra."
+    },
+    {
+      "type": "text",
+      "text": "Freccia a sinistra: puoi soltanto svoltare a sinistra. Non vai diritto e non giri a destra. Non ti vieta la sinistra, anzi te la impone."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/095.gif",
+      "name": "Direzione obbligatoria a destra (freccia orizzontale verso destra)",
+      "explanation": "Ti indica l'unica direzione consentita: puoi solo svoltare a destra, non andare diritto né a sinistra."
+    },
+    {
+      "type": "text",
+      "text": "Freccia a destra: puoi soltanto svoltare a destra. Non vai diritto e non giri a sinistra."
+    },
+    {
+      "type": "heading",
+      "text": "Cosa non ti dice"
+    },
+    {
+      "type": "text",
+      "text": "Ti dice solo dove andare. Non annuncia un senso unico, né il suo inizio, né la fine di un doppio senso: dalla strada in cui entri possono arrivare veicoli di fronte. Non ti mette in fila unica, non indica una corsia, un parcheggio, un posto dove fermarti, una curva o un pericolo."
+    },
+    {
+      "type": "text",
+      "text": "Non riguarda nemmeno gli ostacoli da aggirare: per passare a destra o a sinistra di un ostacolo c'è il passaggio obbligatorio, con la freccia obliqua che punta in basso."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Cerchio blu con freccia: è un obbligo, una prescrizione. Non è un divieto né un'indicazione.",
+        "La freccia è l'unica direzione consentita: con la freccia in su non svolti, con quella a sinistra non vai diritto né a destra.",
+        "Non vuol dire senso unico: possono arrivare veicoli di fronte.",
+        "Freccia orizzontale = svolta all'incrocio; freccia obliqua in basso = passa accanto a un ostacolo."
+      ]
+    }
+  ]
+}

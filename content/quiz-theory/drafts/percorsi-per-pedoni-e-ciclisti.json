@@ -1,0 +1,124 @@
+{
+  "topicSlug": "percorsi-per-pedoni-e-ciclisti",
+  "chapterNumber": 4,
+  "title": "Percorsi per pedoni e ciclisti insieme",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento art. 122; CdS artt. 3, 50 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 04031, 04032, 04033, 04034 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "pc-segnali",
+      "text": "Pista ciclabile contigua al marciapiede e percorso pedonale e ciclabile sono segnali di circolazione riservata, che si mettono all'inizio di un percorso riservato ai pedoni e alla circolazione dei velocipedi.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 9 lett. c",
+      "quote": "Tali segnali sono: … il segnale PISTA CICLABILE CONTIGUA AL MARCIAPIEDE (fig. II.92/a) e PERCORSO PEDONALE E CICLABILE (fig. II.92/b) che deve essere posto all'inizio di un percorso riservato ai pedoni e alla circolazione dei velocipedi"
+    },
+    {
+      "id": "pc-riservata",
+      "text": "I segnali di circolazione riservata indicano che la strada o parte di essa è riservata alla sola categoria di utenti prevista, mentre è vietata alle altre.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 9",
+      "quote": "I segnali di CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI il cui simbolo è in essi contenuto indicano che la strada o parte di essa è riservata alla sola categoria di utenti prevista mentre è vietata alle altre"
+    },
+    {
+      "id": "pc-fine",
+      "text": "La fine dell'obbligo di questi segnali si indica con lo stesso segnale barrato obliquamente da una fascia rossa.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 10",
+      "quote": "La fine dell'obbligo dei segnali di cui al comma 9 deve essere indicata con analogo segnale barrato obliquamente da una fascia rossa"
+    },
+    {
+      "id": "pc-marciapiede",
+      "text": "Il marciapiede è la parte della strada, esterna alla carreggiata, destinata ai pedoni.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 33",
+      "quote": "MARCIAPIEDE: parte della strada, esterna alla carreggiata, rialzata o altrimenti delimitata e protetta, destinata ai pedoni"
+    },
+    {
+      "id": "pc-velocipedi",
+      "text": "I velocipedi sono i veicoli con due o più ruote a propulsione esclusivamente muscolare, per mezzo di pedali.",
+      "source": "cds-art-50",
+      "ref": "art. 50 c. 1",
+      "quote": "I velocipedi sono i veicoli con due ruote o più ruote funzionanti a propulsione esclusivamente muscolare, per mezzo di pedali"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Pedone e bicicletta nello stesso cerchio blu: è un percorso riservato a chi va a piedi e a chi va in bici, vietato a tutti gli altri. Le biciclette ci passano pedalando, senza scendere e senza portarle a mano. I segnali sono due e cambia solo un dettaglio: se c'è una riga bianca in mezzo oppure no."
+    },
+    {
+      "type": "heading",
+      "text": "Divisi da una riga"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/112.gif",
+      "name": "Pista ciclabile contigua al marciapiede (pedone e bici affiancati, divisi da una riga bianca verticale)",
+      "explanation": "Messo all'inizio di un percorso riservato a pedoni e biciclette, con la pista ciclabile accanto al marciapiede."
+    },
+    {
+      "type": "text",
+      "text": "La riga verticale separa due corsie: da una parte cammini, dall'altra pedali. È una pista ciclabile che corre accanto al marciapiede, o accanto a un viale o percorso pedonale. Ognuno sta nella sua metà. Non è un percorso unico e non segna la fine di niente."
+    },
+    {
+      "type": "heading",
+      "text": "Tutti insieme"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/113.gif",
+      "name": "Percorso pedonale e ciclabile (percorso unico per pedoni e bici, senza riga)",
+      "explanation": "Messo all'inizio di un percorso riservato ai pedoni e alle biciclette; agli altri è vietato."
+    },
+    {
+      "type": "text",
+      "text": "Qui la riga non c'è: è un percorso unico, un viale misto dove pedoni e ciclisti passano sullo stesso spazio e nessun altro può entrare. Non ci sono due corsie separate e non c'è uno spartitraffico. Non è un'area pedonale, e le bici non devono andare a mano."
+    },
+    {
+      "type": "heading",
+      "text": "Quando finiscono"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/114.gif",
+      "name": "Fine della pista ciclabile contigua al marciapiede (con la riga, barrato di rosso)",
+      "explanation": "Lo stesso segnale barrato da una fascia rossa: indica la fine della pista ciclabile contigua al marciapiede."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/115.gif",
+      "name": "Fine del percorso pedonale e ciclabile (percorso unico, senza riga, barrato di rosso)",
+      "explanation": "Lo stesso segnale barrato da una fascia rossa: indica la fine del percorso pedonale e ciclabile."
+    },
+    {
+      "type": "text",
+      "text": "La fascia rossa vuol dire «fine», non «vietato». Con la riga finiscono entrambe le corsie: la pista ciclabile e il percorso pedonale che le sta accanto. Senza riga finisce il percorso misto. In tutti e due i casi finiscono pedoni e bici insieme, non solo una delle due parti."
+    },
+    {
+      "type": "text",
+      "text": "Non vieta il passaggio alle moto o alle bici portate a mano, non tiene fuori i pedoni di notte e non alterna i giorni tra pedoni e biciclette."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Con la riga in mezzo: pista ciclabile accanto al marciapiede, pedoni e bici separati.",
+        "Senza riga: percorso unico, pedoni e bici sullo stesso spazio.",
+        "La fascia rossa è la fine di entrambe le parti, non un divieto.",
+        "Le bici ci vanno pedalando: nessun obbligo di portarle a mano."
+      ]
+    }
+  ]
+}

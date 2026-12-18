@@ -1,0 +1,391 @@
+{
+  "gate": "aula-gate-v1",
+  "chapterNumber": 4,
+  "checkedAt": "2026-12-18T20:35:41.516Z",
+  "contentHash": "a0fc331449b52c523e40cce0fd53f84d6cd15b455d6b85b36044a4f2820fb179",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "slides": 15,
+  "quotes": {
+    "found": 45,
+    "total": 45,
+    "items": [
+      {
+        "claim": "do-obbligo-forma",
+        "source": "reg-art-121",
+        "ref": "art. 121 c. 1",
+        "quote": "I segnali di obbligo sono di forma circolare ed impongono agli utenti uno specifico comportamento",
+        "textHash": "7a9fc44d76e5059992d435971ac5c83a94ebb97738d5803c8f6f276da6806c4f",
+        "found": true
+      },
+      {
+        "claim": "do-obbligo-blu",
+        "source": "reg-art-121",
+        "ref": "art. 121 c. 2",
+        "quote": "I segnali di obbligo si dividono in generici o specifici. Quelli generici hanno fondo blu e simbolo bianco",
+        "textHash": "7a9fc44d76e5059992d435971ac5c83a94ebb97738d5803c8f6f276da6806c4f",
+        "found": true
+      },
+      {
+        "claim": "alt-forma",
+        "source": "reg-art-121",
+        "ref": "art. 121 c. 1-2",
+        "quote": "I segnali di obbligo sono di forma circolare … quelli specifici hanno fondo bianco, bordo rosso e simbolo nero.",
+        "textHash": "7a9fc44d76e5059992d435971ac5c83a94ebb97738d5803c8f6f276da6806c4f",
+        "found": true
+      },
+      {
+        "claim": "alt-specifici",
+        "source": "reg-art-123",
+        "ref": "art. 123 c. 1",
+        "quote": "I segnali di obbligo specifico sono: a) ALT - DOGANA b) ALT - POLIZIA c) ALT - STAZIONE.",
+        "textHash": "df0c561029266622c754b622f74692bd194174b7c28d563affa9aca519d4ee99",
+        "found": true
+      },
+      {
+        "claim": "do-generico",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 1 lett. a",
+        "quote": "I segnali di obbligo generico sono: a) DIREZIONE OBBLIGATORIA",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "do-unica",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 2",
+        "quote": "I segnali di DIREZIONE OBBLIGATORIA (figg. II.80/a, II.80/b, II.80/c, II.80/d e II.80/e) devono essere usati per indicare al conducente l'unica direzione consentita.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "do-dove",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 2",
+        "quote": "II.80/a, II.80/b e II.80/c sono installati di norma nel punto in cui ha inizio l'obbligo dell'unica direzione",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "do-ostacolo",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 4",
+        "quote": "I segnali di PASSAGGIO OBBLIGATORIO (figg. II.82/a, II.82/b) e di PASSAGGI CONSENTITI (fig. II.83) devono essere usati per indicare al conducente: i primi due l'obbligo di passaggio rispettivamente a sinistra o a destra di un ostacolo",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "pdo-unica",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 2",
+        "quote": "I segnali di DIREZIONE OBBLIGATORIA (figg. II.80/a, II.80/b, II.80/c, II.80/d e II.80/e) devono essere usati per indicare al conducente l'unica direzione consentita.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "pdo-prima",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 2",
+        "quote": "II.80/a, II.80/b e II.80/c sono installati di norma nel punto in cui ha inizio l'obbligo dell'unica direzione … II.80/d e II.80/e sono installati di norma prima del punto in cui ha inizio l'obbligo dell'unica direzione, e possono essere integrati con pannelli modello II.1.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "pdo-distanza",
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 4",
+        "quote": "Il modello II.1 indica la DISTANZA … tra il segnale e l'inizio del punto pericoloso, del punto dal quale si applica la prescrizione",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true
+      },
+      {
+        "claim": "pdo-categorie",
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 1 lett. c",
+        "quote": "I segnali possono essere muniti di pannelli integrativi nei seguenti casi: … c) per limitare l'efficacia dei segnali a talune categorie di utenti",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true
+      },
+      {
+        "claim": "dc-generico",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 1 lett. b",
+        "quote": "I segnali di obbligo generico sono: … b) DIREZIONI CONSENTITE",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "dc-uniche",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 3",
+        "quote": "I segnali di DIREZIONI CONSENTITE (figg. II.81/a, II.81/b e II.81/c) devono essere usati per indicare al conducente le uniche direzioni consentite e sono installati di norma prima del punto in cui ha inizio l'obbligo.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "dc-cantieri",
+        "source": "reg-art-31",
+        "ref": "art. 31 cc. 1, 3 lett. b",
+        "quote": "Gli accorgimenti necessari alla sicurezza e alla fluidità della circolazione nel tratto di strada che precede un cantiere … devono essere utilizzati, ove previsti, i seguenti segnali: … b) segnali di obbligo: … 3) direzioni consentite (figg. II.81/a, II.81/b, II.81/c)",
+        "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560",
+        "found": true
+      },
+      {
+        "claim": "po-generico",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 1 lett. c",
+        "quote": "I segnali di obbligo generico sono: … c) PASSAGGIO OBBLIGATORIO O PASSAGGI CONSENTITI",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "po-obbligo",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 4",
+        "quote": "I segnali di PASSAGGIO OBBLIGATORIO (figg. II.82/a, II.82/b) e di PASSAGGI CONSENTITI (fig. II.83) devono essere usati per indicare al conducente: i primi due l'obbligo di passaggio rispettivamente a sinistra o a destra di un ostacolo, di un ingombro, di un salvagente, di una testata di isola di traffico o di uno spartitraffico posti sulla strada, ovvero per segnalare deviazioni in occasione di lavori stradali o per altre cause",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "po-posizione",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 5",
+        "quote": "I segnali di cui al comma 4 devono essere posti sulla testata dell'isola di traffico, dello spartitraffico, del salvagente, ovvero posizionati sull'ostacolo o sull'ingombro",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "po-consentiti",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 4",
+        "quote": "PASSAGGI CONSENTITI (fig. II.83) … il terzo consente il passaggio da ambedue i lati dell'ostacolo.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "po-isola",
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 nn. 27-28",
+        "quote": "ISOLA DI CANALIZZAZIONE: parte della strada, opportunamente delimitata e non transitabile, destinata a incanalare le correnti di traffico. 28) ISOLA DI TRAFFICO: cfr. ISOLA DI CANALIZZAZIONE.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true
+      },
+      {
+        "claim": "rot-generico",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 1 lett. d",
+        "quote": "I segnali di obbligo generico sono: … d) ROTATORIA;",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "rot-obbligo",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 6",
+        "quote": "Il segnale di ROTATORIA (fig. II.84) deve essere usato per indicare ai conducenti l'obbligo di circolare secondo il verso indicato dalle frecce.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "rot-soglia",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 6",
+        "quote": "Il segnale di ROTATORIA (fig. II.84) deve essere usato … Deve essere collocato sulla soglia dell'area ove si svolge la circolazione rotatoria.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "rot-preavviso",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 6",
+        "quote": "Il segnale di ROTATORIA (fig. II.84) deve essere usato … Sulle strade extraurbane è sempre preceduto dal segnale di PREAVVISO DI CIRCOLAZIONE ROTATORIA (fig. II.27).",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "lm-generico",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 1 lett. e",
+        "quote": "I segnali di obbligo generico sono: … e) LIMITE MINIMO DI VELOCITÀ;",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "lm-obbligo",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 7",
+        "quote": "Il segnale LIMITE MINIMO DI VELOCITÀ (fig. II.85) deve essere usato per indicare che i veicoli circolanti sulla strada, o su una o più corsie di essa soggette al segnale, sono tenuti ad osservare il limite minimo indicato.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "lm-lenti",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 7",
+        "quote": "Il segnale LIMITE MINIMO DI VELOCITÀ (fig. II.85) deve essere usato … I veicoli non suscettibili di sviluppare la velocità minima indicata non devono impegnare la strada o la parte di essa soggetta a detto segnale.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "lm-fine",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 7",
+        "quote": "Il segnale LIMITE MINIMO DI VELOCITÀ (fig. II.85) deve essere usato … La fine dell'obbligo deve essere indicata con analogo segnale barrato obliquamente da una fascia rossa (fig. II.86).",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "cat-generico",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 1 lett. f",
+        "quote": "I segnali di obbligo generico sono: … f) CATENE PER NEVE OBBLIGATORIE;",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "cat-obbligo",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 8",
+        "quote": "Il segnale CATENE PER NEVE OBBLIGATORIE (fig. II.87) deve essere usato per indicare l'obbligo di circolare, a partire dal punto di impianto del segnale, con catene da neve o con pneumatici invernali.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "pp-categoria",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 1 lett. g, c. 9 lett. a e b",
+        "quote": "I segnali di obbligo generico sono: … CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI. … Tali segnali sono: … il segnale PERCORSO PEDONALE (fig. II.88) … il segnale PISTA CICLABILE (fig. II.90)",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "pp-riservata",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 9",
+        "quote": "I segnali di CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI il cui simbolo è in essi contenuto indicano che la strada o parte di essa è riservata alla sola categoria di utenti prevista mentre è vietata alle altre",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "pp-ciclabile",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 9 lett. b",
+        "quote": "il segnale PISTA CICLABILE (fig. II.90) che deve essere posto all'inizio di una pista, di una corsia o di un itinerario riservato alla circolazione dei velocipedi. Deve essere ripetuto dopo ogni interruzione o dopo le intersezioni",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "pp-fine",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 10",
+        "quote": "La fine dell'obbligo dei segnali di cui al comma 9 deve essere indicata con analogo segnale barrato obliquamente da una fascia rossa",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "pc-segnali",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 9 lett. c",
+        "quote": "Tali segnali sono: … il segnale PISTA CICLABILE CONTIGUA AL MARCIAPIEDE (fig. II.92/a) e PERCORSO PEDONALE E CICLABILE (fig. II.92/b) che deve essere posto all'inizio di un percorso riservato ai pedoni e alla circolazione dei velocipedi",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "pc-riservata",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 9",
+        "quote": "I segnali di CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI il cui simbolo è in essi contenuto indicano che la strada o parte di essa è riservata alla sola categoria di utenti prevista mentre è vietata alle altre",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "pc-fine",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 10",
+        "quote": "La fine dell'obbligo dei segnali di cui al comma 9 deve essere indicata con analogo segnale barrato obliquamente da una fascia rossa",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "pc-velocipedi",
+        "source": "cds-art-50",
+        "ref": "art. 50 c. 1",
+        "quote": "I velocipedi sono i veicoli con due ruote o più ruote funzionanti a propulsione esclusivamente muscolare, per mezzo di pedali",
+        "textHash": "c422f460ca6edbddfd1041691f7715ca6cb24cb03d7f9ff4906bb69ede1d62b9",
+        "found": true
+      },
+      {
+        "claim": "as-obbligo",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 1 lett. g, c. 9 lett. d",
+        "quote": "I segnali di obbligo generico sono: … CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI. … Tali segnali sono: … il segnale PERCORSO RISERVATO AI QUADRUPEDI DA SOMA O DA SELLA (fig. II.94)",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "as-riservata",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 9",
+        "quote": "I segnali di CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI il cui simbolo è in essi contenuto indicano che la strada o parte di essa è riservata alla sola categoria di utenti prevista mentre è vietata alle altre",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "as-inizio",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 9 lett. d",
+        "quote": "il segnale PERCORSO RISERVATO AI QUADRUPEDI DA SOMA O DA SELLA (fig. II.94) che deve essere posto all'inizio di una pista o di un passaggio particolare",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "as-fine",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 10",
+        "quote": "La fine dell'obbligo dei segnali di cui al comma 9 deve essere indicata con analogo segnale barrato obliquamente da una fascia rossa",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "alt-dogana",
+        "source": "reg-art-123",
+        "ref": "art. 123 c. 2",
+        "quote": "Il segnale ALT - DOGANA (fig. II.96) deve essere posto per segnalare un varco doganale al quale è obbligatorio fermarsi.",
+        "textHash": "df0c561029266622c754b622f74692bd194174b7c28d563affa9aca519d4ee99",
+        "found": true
+      },
+      {
+        "claim": "alt-polizia",
+        "source": "reg-art-123",
+        "ref": "art. 123 c. 3",
+        "quote": "Il segnale ALT - POLIZIA (fig. II.98) deve essere posto per segnalare un posto di blocco stradale istituito da organi di polizia al quale è obbligatorio fermarsi.",
+        "textHash": "df0c561029266622c754b622f74692bd194174b7c28d563affa9aca519d4ee99",
+        "found": true
+      },
+      {
+        "claim": "alt-stazione",
+        "source": "reg-art-123",
+        "ref": "art. 123 c. 4",
+        "quote": "Il segnale ALT - STAZIONE (fig. II.99) deve essere posto sulle autostrade e in corrispondenza degli accessi controllati per segnalare una stazione dove è obbligatorio fermarsi per le operazioni di pedaggio.",
+        "textHash": "df0c561029266622c754b622f74692bd194174b7c28d563affa9aca519d4ee99",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 58,
+    "total": 58,
+    "notSupported": []
+  },
+  "warnings": [],
+  "failures": [],
+  "verifierUsage": {
+    "calls": 2,
+    "inputTokens": 32973,
+    "outputTokens": 3595,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2033
+  }
+}

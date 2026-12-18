@@ -1,0 +1,97 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T20:22:02.788Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 12912,
+    "outputTokens": 1239,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0608
+  },
+  "answers": [
+    {
+      "id": 93003,
+      "answer": "V",
+      "evidence": "Segnale: Catene per neve obbligatorie (gomma con le catene su fondo blu). Da questo punto in poi devi circolare con le catene da neve o con pneumatici invernali."
+    },
+    {
+      "id": 93004,
+      "answer": "V",
+      "evidence": "Dal punto in cui c'è il segnale circoli solo con le catene da neve o con le gomme invernali."
+    },
+    {
+      "id": 93005,
+      "answer": "V",
+      "evidence": "Dal punto in cui c'è il segnale circoli solo con le catene da neve o con le gomme invernali. | Se non le hai, su quel tratto non puoi passare"
+    },
+    {
+      "id": 93006,
+      "answer": "V",
+      "evidence": "Se non le hai, su quel tratto non puoi passare | Senza nessuna delle due, su quel tratto non passi."
+    },
+    {
+      "id": 93007,
+      "answer": "V",
+      "evidence": "Ti avvisa quindi anche di un tratto dove serve particolare prudenza"
+    },
+    {
+      "id": 93008,
+      "answer": "V",
+      "evidence": "Lo trovi su strade che, in certe condizioni, sono innevate o ghiacciate."
+    },
+    {
+      "id": 93009,
+      "answer": "F",
+      "evidence": "Le catene non sono vietate, anzi: sono proprio quello che il segnale chiede."
+    },
+    {
+      "id": 93011,
+      "answer": "F",
+      "evidence": "Non ti dice di toglierle e non parla di battistrada consumato."
+    },
+    {
+      "id": 93012,
+      "answer": "F",
+      "evidence": "Non ti dice di toglierle e non parla di battistrada consumato."
+    },
+    {
+      "id": 93013,
+      "answer": "F",
+      "evidence": "Un pannello sotto il segnale non indica un'officina dove montare le catene"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

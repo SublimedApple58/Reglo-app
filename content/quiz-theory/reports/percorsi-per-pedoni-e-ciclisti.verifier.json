@@ -1,0 +1,212 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T20:22:50.856Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 20288,
+    "outputTokens": 3786,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1445
+  },
+  "answers": [
+    {
+      "id": 93049,
+      "answer": "V",
+      "evidence": "Segnale: Pista ciclabile contigua al marciapiede (pedone e bici affiancati, divisi da una riga bianca verticale). Messo all'inizio di un percorso riservato a pedoni e biciclette, con la pista ciclabile accanto al marciapiede."
+    },
+    {
+      "id": 93051,
+      "answer": "V",
+      "evidence": "È una pista ciclabile che corre accanto al marciapiede, o accanto a un viale o percorso pedonale."
+    },
+    {
+      "id": 93052,
+      "answer": "V",
+      "evidence": "È una pista ciclabile che corre accanto al marciapiede, o accanto a un viale o percorso pedonale."
+    },
+    {
+      "id": 93054,
+      "answer": "F",
+      "evidence": "Non è un percorso unico e non segna la fine di niente."
+    },
+    {
+      "id": 93055,
+      "answer": "F",
+      "evidence": "Non è un percorso unico e non segna la fine di niente. | Ognuno sta nella sua metà."
+    },
+    {
+      "id": 93056,
+      "answer": "F",
+      "evidence": "Non è un percorso unico e non segna la fine di niente."
+    },
+    {
+      "id": 93057,
+      "answer": "F",
+      "evidence": "Le biciclette ci passano pedalando, senza scendere e senza portarle a mano."
+    },
+    {
+      "id": 93058,
+      "answer": "F",
+      "evidence": "Le biciclette ci passano pedalando, senza scendere e senza portarle a mano."
+    },
+    {
+      "id": 93059,
+      "answer": "V",
+      "evidence": "Qui la riga non c'è: è un percorso unico, un viale misto dove pedoni e ciclisti passano sullo stesso spazio"
+    },
+    {
+      "id": 93060,
+      "answer": "V",
+      "evidence": "è un percorso unico, un viale misto dove pedoni e ciclisti passano sullo stesso spazio e nessun altro può entrare"
+    },
+    {
+      "id": 93061,
+      "answer": "V",
+      "evidence": "Messo all'inizio di un percorso riservato ai pedoni e alle biciclette; agli altri è vietato."
+    },
+    {
+      "id": 93063,
+      "answer": "F",
+      "evidence": "Non ci sono due corsie separate e non c'è uno spartitraffico."
+    },
+    {
+      "id": 93064,
+      "answer": "F",
+      "evidence": "Non ci sono due corsie separate e non c'è uno spartitraffico."
+    },
+    {
+      "id": 93065,
+      "answer": "F",
+      "evidence": "Non è un'area pedonale, e le bici non devono andare a mano."
+    },
+    {
+      "id": 93066,
+      "answer": "F",
+      "evidence": "Non ci sono due corsie separate e non c'è uno spartitraffico."
+    },
+    {
+      "id": 93067,
+      "answer": "F",
+      "evidence": "Non è un'area pedonale, e le bici non devono andare a mano."
+    },
+    {
+      "id": 93068,
+      "answer": "V",
+      "evidence": "Segnale: Fine della pista ciclabile contigua al marciapiede (con la riga, barrato di rosso)."
+    },
+    {
+      "id": 93069,
+      "answer": "V",
+      "evidence": "Con la riga finiscono entrambe le corsie: la pista ciclabile e il percorso pedonale che le sta accanto."
+    },
+    {
+      "id": 93070,
+      "answer": "V",
+      "evidence": "Con la riga finiscono entrambe le corsie: la pista ciclabile e il percorso pedonale che le sta accanto."
+    },
+    {
+      "id": 93071,
+      "answer": "V",
+      "evidence": "Con la riga finiscono entrambe le corsie: la pista ciclabile e il percorso pedonale che le sta accanto."
+    },
+    {
+      "id": 93072,
+      "answer": "F",
+      "evidence": "La fascia rossa vuol dire «fine», non «vietato». | Non vieta il passaggio alle moto o alle bici portate a mano"
+    },
+    {
+      "id": 93073,
+      "answer": "F",
+      "evidence": "Non vieta il passaggio alle moto o alle bici portate a mano"
+    },
+    {
+      "id": 93074,
+      "answer": "F",
+      "evidence": "non alterna i giorni tra pedoni e biciclette"
+    },
+    {
+      "id": 93075,
+      "answer": "F",
+      "evidence": "non tiene fuori i pedoni di notte"
+    },
+    {
+      "id": 93076,
+      "answer": "V",
+      "evidence": "Segnale: Fine del percorso pedonale e ciclabile (percorso unico, senza riga, barrato di rosso)."
+    },
+    {
+      "id": 93078,
+      "answer": "V",
+      "evidence": "Senza riga finisce il percorso misto."
+    },
+    {
+      "id": 93079,
+      "answer": "F",
+      "evidence": "Lo stesso segnale barrato da una fascia rossa: indica la fine del percorso pedonale e ciclabile."
+    },
+    {
+      "id": 93080,
+      "answer": "F",
+      "evidence": "In tutti e due i casi finiscono pedoni e bici insieme, non solo una delle due parti."
+    },
+    {
+      "id": 93081,
+      "answer": "F",
+      "evidence": "Non vieta il passaggio alle moto o alle bici portate a mano"
+    },
+    {
+      "id": 93082,
+      "answer": "F",
+      "evidence": "In tutti e due i casi finiscono pedoni e bici insieme, non solo una delle due parti."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

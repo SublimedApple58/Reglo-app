@@ -1,0 +1,142 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T20:23:42.507Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 15695,
+    "outputTokens": 1854,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0854
+  },
+  "answers": [
+    {
+      "id": 93083,
+      "answer": "V",
+      "evidence": "Nessun veicolo ci entra"
+    },
+    {
+      "id": 93084,
+      "answer": "V",
+      "evidence": "né le biciclette, che sono veicoli anche loro"
+    },
+    {
+      "id": 93085,
+      "answer": "V",
+      "evidence": "né i veicoli elettrici"
+    },
+    {
+      "id": 93086,
+      "answer": "V",
+      "evidence": "Messo all'inizio di una pista o di un passaggio riservato agli animali da soma o da sella"
+    },
+    {
+      "id": 93087,
+      "answer": "V",
+      "evidence": "Messo all'inizio di una pista o di un passaggio riservato agli animali da soma o da sella"
+    },
+    {
+      "id": 93088,
+      "answer": "F",
+      "evidence": "non sta lì perché c'è una scuola di equitazione"
+    },
+    {
+      "id": 93089,
+      "answer": "F",
+      "evidence": "È un segnale di obbligo, non di pericolo"
+    },
+    {
+      "id": 93090,
+      "answer": "F",
+      "evidence": "Gli animali da sella e da soma invece ci passano: il segnale non li vieta"
+    },
+    {
+      "id": 93091,
+      "answer": "F",
+      "evidence": "il cerchio blu non avvisa di animali vaganti"
+    },
+    {
+      "id": 93092,
+      "answer": "F",
+      "evidence": "non ti chiede di dare la precedenza a cavalli che attraversano"
+    },
+    {
+      "id": 93093,
+      "answer": "V",
+      "evidence": "lì termina il percorso per gli animali da sella e da soma, insieme"
+    },
+    {
+      "id": 93094,
+      "answer": "V",
+      "evidence": "lì termina il percorso per gli animali da sella e da soma, insieme"
+    },
+    {
+      "id": 93095,
+      "answer": "V",
+      "evidence": "indica la fine del percorso riservato agli animali da soma o da sella"
+    },
+    {
+      "id": 93096,
+      "answer": "F",
+      "evidence": "non annuncia un ippodromo"
+    },
+    {
+      "id": 93097,
+      "answer": "F",
+      "evidence": "non vieta niente ai carri trainati da animali"
+    },
+    {
+      "id": 93098,
+      "answer": "F",
+      "evidence": "Non è la fine di un tratto vietato ai cavalli"
+    },
+    {
+      "id": 93099,
+      "answer": "F",
+      "evidence": "non riguarda solo i cavalli da corsa"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}
