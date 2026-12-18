@@ -38,6 +38,8 @@ export const theoryBlockSchema = z.discriminatedUnion("type", [
     type: z.literal("sign"),
     r2Key: z.string().min(1),
     name: z.string().trim().min(1).max(120),
+    /** Piano 008: una frase che spiega il segnale (si legge nel foglio che si apre toccandolo). */
+    explanation: z.string().trim().min(1).max(220).optional(),
     /** Figura del Regolamento (es. "fig. II.1"), con la sua fonte. */
     figure: z.object({ sourceId: z.string().uuid(), ref: z.string().min(1).max(120) }).optional(),
   }),

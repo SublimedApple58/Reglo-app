@@ -73,7 +73,8 @@ function studyPages(d: TheoryDraft, kicker: string): { names: string[]; pages: s
         flushProse();
         const name = String(b.type === 'sign' ? b.name : b.caption ?? '');
         const src = img(String(b.r2Key), '../');
-        signs.push(`<button class="sign" data-img="${src}" data-name="${esc(name)}"><span class="signTile"><img src="${src}" alt=""></span><span class="signName">${esc(name)}</span></button>`);
+        const expl = b.type === 'sign' && b.explanation ? ` data-text="${esc(String(b.explanation))}"` : '';
+        signs.push(`<button class="sign" data-img="${src}" data-name="${esc(name)}"${expl}><span class="signTile"><img src="${src}" alt=""></span><span class="signName">${esc(name)}</span></button>`);
       } else {
         flush();
         if (b.type === 'text') prose.push(`<p>${esc(String(b.text))}</p>`);

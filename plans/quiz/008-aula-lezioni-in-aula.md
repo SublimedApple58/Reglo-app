@@ -20,6 +20,14 @@ Vogliamo lezioni per un istruttore che fa lezione in aula: discorsive, essenzial
 8. **Impaginazione scelta: B, «a passi»** (18/12): una sezione per schermata, barra di avanzamento in alto, «Indietro»/«Avanti» in basso, indice a foglio (telefono) o a sinistra (computer), segnali che si aprono toccandoli, «Ricorda» e «Fai i quiz» all'ultimo passo. Niente «N di 5» sopra il titolo: lo dice già la barra. Anteprima di riferimento: `/tmp/hiro-anteprime/aula-lezioni/studio-layout/b-a-passi.html`.
 9. **Gate senza soglia di copertura sulle slide** (18/12): la copertura del 90% la misura il testo di studio; sulle slide solo famiglie coperte e frasi sostenute dalle fonti.
 
+## Decisioni di Tiziano sul pilota (18/12/2026)
+10. **Pilota dell'argomento 2 approvato**: lezione in aula da 17 slide e lezioni di studio a passi.
+11. **Ritocchi alla lettera delle fonti approvati** («in breve tempo», avvisatore acustico con le luci, slide 2 e 3, recap «Regola la velocità, sii prudente»).
+12. **Animazioni delle slide 3 e 9 col builder** (fase 4): fino ad allora le slide mostrano le figure.
+13. **Fatti senza norma** (presi dal listato) restano nel testo come indicazioni di condotta, senza claim.
+14. **Una frase di spiegazione per ogni segnale**: campo nuovo `explanation` nel blocco `sign`, riempito per tutti gli argomenti, argomento 2 compreso. Si vede nel foglio che si apre toccando il segnale.
+15. **Anteprime, verifiche e catture solo da desktop (1440 px).** Il mobile web conta poco: sul telefono le lezioni si rifaranno dentro l'app mobile. Niente tempo sui 390 px per queste lezioni.
+
 Dove il testo sotto propone altro, valgono queste decisioni.
 
 ---
@@ -179,14 +187,13 @@ Le 5 domande hanno avuto risposta il 18/12/2026: vedi «Decisioni di Tiziano» i
     - 1b lezione di studio dei 13 temi riscritta (`format: "studio-v2"`): **13/13 passano il gate** su dev (versioni PUBLISHED sul DB dev). Copertura: 11 temi tra il 98 e il 100%, dosso 70/74, croce 37/38. Tutte le affermazioni sostenute (doppio giudizio). Rapporti in `content/quiz-theory/reports/`;
     - 1c lezione in aula `content/aula-lezioni/ch02.json`: 17 slide, 59 affermazioni, tutti i codici 02001–02054 coperti, **passa** (74/74 giudizi). Rapporto `content/aula-lezioni/reports/ch02.json`;
     - 1d anteprime generate dai file (`scripts/aula-lezioni/preview.ts`) in `/tmp/hiro-anteprime/aula-lezioni/pilota/` (13 temi a passi + lezione in aula).
-- **In corso**: niente: aspetto la lettura di Tiziano del pilota.
-- **Prossimo passo**: lettura di Tiziano (anteprime in `pilota/`); poi fase 2 (argomenti 11 e 14) con lo stesso metodo: `pack.ts` → 4 agenti con la guida di scrittura → gate un tema alla volta → correzioni → lezione in aula.
-- **Da far decidere a Tiziano nella lettura**:
-  - ritocchi a testi già approvati per stare nelle fonti: «uscire **subito**» → «in breve tempo» (CdS 147 c. 4); avvisatore acustico «a volte» → presente con le luci (CdS 44); slide 2 «Il disegno dentro dice qual è il pericolo» → «Il segnale ti dice di che pericolo si tratta»; slide 3 «quando ancora non si vede» → «Prima di un pericolo che non vedresti in tempo» (Reg. 84 c. 2); recap «Rallenta, guarda» → «Regola la velocità, sii prudente»;
-  - 17 slide invece di 13: una slide regge al massimo 4 segnali, e i codici di un tema non si dividono tra slide;
-  - le animazioni approvate delle slide 3 e 9 non sono ancora scene di `lib/aula/scenes.ts` (si fanno col builder, fase 4): per ora le slide mostrano le figure;
-  - fatti presi dal listato senza norma salvata (es. «la croce è un segnale di pericolo», pannello TORNANTE sotto la curva a destra): restano nel testo senza claim;
-  - il foglio del segnale nella lezione a passi mostra segnale e nome; una frase di spiegazione per segnale richiede un campo nuovo nel blocco `sign` (fase 3).
+    - 1e lettura di Tiziano (18/12): pilota approvato, 5 punti decisi (decisioni 10–15).
+- **In corso**: fase 2.
+  - 2a campo `explanation` nel blocco `sign` (schema, gate, anteprima) e spiegazioni per i segnali dell'argomento 2, poi gate dei 13 temi;
+  - 2b argomento 11 (Velocità): lezione di studio dei temi + lezione in aula;
+  - 2c argomento 14 (Precedenza agli incroci): idem;
+  - 2d anteprime a 1440 px in `/tmp/hiro-anteprime/aula-lezioni/fase2/`.
+- **Prossimo passo**: 2a.
 - **Metodo che ha funzionato** (per le fasi 5–7): guide di scrittura in `plans/quiz/008-guida-lezione-di-studio.md` e `008-guida-lezione-in-aula.md` (scritte per l'argomento 2: per gli altri si cambiano argomento e scaletta): citazioni con il verbo che regge la regola, claim mai più larga della citazione, frasi senza norma come condotta e non come obbligo.
 - **Decisioni**:
   - lezione di studio riscritta, lezione in aula separata;
@@ -196,6 +203,8 @@ Le 5 domande hanno avuto risposta il 18/12/2026: vedi «Decisioni di Tiziano» i
   - gate al 90% sulla lezione di studio; sulla lezione in aula solo famiglie coperte e frasi sostenute dalle fonti (con le sole slide una soglia di copertura non ha senso);
   - file nel repo uguali per tutti;
   - SVG rimandati, si usano le GIF;
+  - spiegazione di una frase per ogni segnale (`sign.explanation`), anche argomento 2;
+  - anteprime e catture solo a 1440 px (decisione 15);
   - builder non toccato;
   - niente API a pagamento, solo `claude -p` in abbonamento;
   - nelle anteprime le scene nuove usano lo stesso linguaggio delle scene di oggi (tavola grigia, auto rossa con alone, passi numerati).

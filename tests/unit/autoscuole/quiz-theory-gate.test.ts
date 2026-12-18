@@ -188,6 +188,37 @@ describe('quiz-theory-gate v2 (piano 008)', () => {
     expect(supportItems(v2()).map((x) => x.label)).toEqual(['affermazione dosso-visibilita']);
   });
 
+  it('segnali: la spiegazione è obbligatoria, entra nella lezione e si giudica', () => {
+    const sign = { type: 'sign', r2Key: 'quiz/images/002.gif', name: 'Dosso' };
+    const withSign = (b: Record<string, unknown>) => {
+      const d = v2();
+      return { ...d, blocks: [d.blocks[0], b, ...d.blocks.slice(1)] } as TheoryDraft;
+    };
+    expect(checkStudyShape(withSign(sign))).toEqual([expect.stringContaining('senza spiegazione')]);
+    const ok = withSign({ ...sign, explanation: 'Avvisa di un tratto convesso che limita la visibilità.' });
+    expect(checkStructure(ok)).toEqual([]);
+    expect(lessonParts(ok)[2]).toMatchObject({ kind: 'image', label: 'Segnale: Dosso. Avvisa di un tratto convesso che limita la visibilità.' });
+    const items = supportItems(ok);
+    expect(items.map((x) => x.label)).toEqual(['affermazione dosso-visibilita', 'segnale Dosso']);
+    expect(items[1]).toMatchObject({ index: 2001 });
+    expect(items[1].quote).toContain('Il segnale dosso presegnala');
+    const r = evaluateGate({
+      draft: ok,
+      checkedAt: new Date(0),
+      structure: [],
+      quotes: checkQuotes(ok, SOURCES),
+      copied: [],
+      questions: [{ id: 1, code: '02003', text: 'd', answer: false }],
+      verifier: {
+        model: 'test',
+        answers: [{ id: 1, answer: 'F', evidence: 'Prima del dosso non si sorpassa' }],
+        support: [{ index: 1000, supported: true, note: '' }, { index: 2001, supported: false, note: 'aggiunge' }],
+      },
+    });
+    expect(r.passed).toBe(false);
+    expect(r.support?.notSupported).toEqual([{ index: 2001, sign: 'Dosso', note: 'aggiunge' }]);
+  });
+
   it('evaluateGate: passa al 90% e riporta le domande lasciate al quiz', () => {
     const qs: GateQuestion[] = Array.from({ length: 10 }, (_, i) => ({ id: i + 1, code: '02003', text: `d${i}`, answer: false }));
     const run = (wrong: number) => {

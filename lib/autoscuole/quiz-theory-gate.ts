@@ -87,7 +87,12 @@ export function lessonParts(d: Pick<TheoryDraft, 'title' | 'blocks'>): LessonPar
     else if (b.type === 'text' || b.type === 'rule') push(String(b.text));
     else if (b.type === 'quizTrap') push(`Attenzione nei quiz: ${b.text}`);
     else if (b.type === 'bullets') push((b.items as string[]).map((i) => `- ${i}`).join('\n'));
-    else if (b.type === 'sign') parts.push({ kind: 'image', r2Key: String(b.r2Key), label: `Segnale: ${b.name}` });
+    else if (b.type === 'sign')
+      parts.push({
+        kind: 'image',
+        r2Key: String(b.r2Key),
+        label: `Segnale: ${b.name}${b.explanation ? `. ${String(b.explanation)}` : ''}`,
+      });
     else if (b.type === 'image')
       parts.push({ kind: 'image', r2Key: String(b.r2Key), label: b.caption ? `Immagine: ${b.caption}` : 'Immagine' });
   }
@@ -141,6 +146,7 @@ export function checkStudyShape(d: Pick<TheoryDraft, 'blocks' | 'claims'>): stri
     if (b[h + 1] === undefined || b[h + 1].type === 'heading') issues.push(`${h}: sezione vuota`);
   });
   b.forEach((x, i) => {
+    if (x.type === 'sign' && !String(x.explanation ?? '').trim()) issues.push(`${i}: segnale «${x.name}» senza spiegazione (explanation)`);
     if (x.type === 'quizTrap' || x.type === 'quizRef') issues.push(`${i}: blocco ${x.type} non previsto nella lezione di studio v2`);
   });
   const ids = new Set<string>();
@@ -169,7 +175,28 @@ export function supportItems(d: Pick<TheoryDraft, 'blocks' | 'claims'>): { index
       b.type === 'rule' ? [{ index, text: String(b.text), quote: String((b.source as DraftSourceRef).quote), label: `regola ${index}` }] : [],
     ),
     ...(d.claims ?? []).map((c, i) => ({ index: CLAIM_INDEX_BASE + i, text: c.text, quote: c.quote, label: `affermazione ${c.id}` })),
+    ...signSupportItems(d),
   ];
+}
+
+/**
+ * Piano 008: la spiegazione di un segnale non deve dire più del nome del
+ * segnale e delle affermazioni (già verificate) del tema. Indice
+ * SIGN_INDEX_BASE + posizione del blocco.
+ */
+export const SIGN_INDEX_BASE = 2000;
+export function signSupportItems(d: Pick<TheoryDraft, 'blocks' | 'claims'>): { index: number; text: string; quote: string; label: string }[] {
+  const claims = (d.claims ?? []).map((c) => `- ${c.text}`).join('\n');
+  return d.blocks.flatMap((b, i) =>
+    b.type === 'sign' && b.explanation
+      ? [{
+          index: SIGN_INDEX_BASE + i,
+          text: `Segnale «${b.name}»: ${String(b.explanation)}`,
+          quote: `Nome del segnale: ${b.name}.\nAffermazioni del tema:\n${claims}`,
+          label: `segnale ${b.name}`,
+        }]
+      : [],
+  );
 }
 
 export type QuoteCheck = {
@@ -263,7 +290,7 @@ export type GateReport = {
     misses: { id: number; code: string; expected: 'V' | 'F'; got: string; evidence?: string; reason: string }[];
   } | null;
   quotes: { found: number; total: number; items: QuoteCheck[] };
-  support: { ok: number; total: number; notSupported: { index: number; claim?: string; note: string }[] } | null;
+  support: { ok: number; total: number; notSupported: { index: number; claim?: string; sign?: string; note: string }[] } | null;
   structure: string[];
   /** Avvisi che non bocciano (lunghezze). */
   warnings: string[];
@@ -308,12 +335,19 @@ export function evaluateGate(input: {
     }
     coverage = { ok: questions.length - misses.length, total: questions.length, threshold: COVERAGE_THRESHOLD, misses };
 
-    const ruleIdx = quotes.filter((q) => q.index !== null).map((q) => q.index as number);
+    const signs = signSupportItems(draft);
+    const signName = new Map(signs.map((x) => [x.index, x.label.replace(/^segnale /, '')]));
+    const ruleIdx = [...quotes.filter((q) => q.index !== null).map((q) => q.index as number), ...signs.map((x) => x.index)];
     const sup = new Map(verifier.support.map((s) => [s.index, s]));
     const claimId = new Map(quotes.filter((q) => q.claim).map((q) => [q.index as number, q.claim as string]));
     const notSupported = ruleIdx
       .filter((i) => sup.get(i)?.supported !== true)
-      .map((i) => ({ index: i, ...(claimId.has(i) ? { claim: claimId.get(i) } : {}), note: sup.get(i)?.note ?? 'nessun giudizio' }));
+      .map((i) => ({
+        index: i,
+        ...(claimId.has(i) ? { claim: claimId.get(i) } : {}),
+        ...(signName.has(i) ? { sign: signName.get(i) } : {}),
+        note: sup.get(i)?.note ?? 'nessun giudizio',
+      }));
     support = { ok: ruleIdx.length - notSupported.length, total: ruleIdx.length, notSupported };
   } else failures.push('verificatore non eseguito');
 
