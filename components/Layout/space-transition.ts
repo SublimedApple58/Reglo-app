@@ -124,6 +124,17 @@ export function revealSpace() {
   );
 }
 
+type Prefetcher = { prefetch: (href: string, options?: never) => void };
+
+/**
+ * Precarica la pagina intera (dati compresi), non solo lo scheletro: così,
+ * finito il velo, la navigazione non lascia lo schermo bianco ad aspettare
+ * il server. `kind: "full"` è il PrefetchKind.FULL dell'app router.
+ */
+export function prefetchFull(router: Prefetcher, href: string) {
+  router.prefetch(href, { kind: "full" } as never);
+}
+
 /** Pagina da cui si era entrati in Aula (o la home della web app). */
 export function spaceReturnHref(fallback: string): string {
   try {

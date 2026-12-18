@@ -55,7 +55,7 @@ import {
   isServiceActive,
 } from "@/lib/services";
 import { isInstructor, isOwner } from "@/lib/autoscuole/roles";
-import { enterSpace, landInShell } from "@/components/Layout/space-transition";
+import { enterSpace, landInShell, prefetchFull } from "@/components/Layout/space-transition";
 import { ATTIVA_REGLO_URL } from "@/components/pages/Autoscuole/locked/locked-features";
 import { LockedMenuItem } from "@/components/pages/Autoscuole/locked/LockedMenuItem";
 import { cn } from "@/lib/utils";
@@ -362,7 +362,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
               <DropdownMenu
                 modal={false}
                 onOpenChange={(open) => {
-                  if (open && aulaVisible) router.prefetch(aulaHref);
+                  if (open && aulaVisible) prefetchFull(router, aulaHref);
                 }}
               >
                 <DropdownMenuTrigger asChild>
