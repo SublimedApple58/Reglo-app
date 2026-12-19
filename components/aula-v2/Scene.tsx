@@ -841,6 +841,13 @@ function Patient({ board, shown, state }: { board: Extract<Board, { kind: "patie
         {/* Lo zaino sotto la schiena: il lato alto segue il busto sollevato di 34° (piano 009). */}
         <path d="M296 700 L552 700 L538 690 L316 540 Q296 532 292 556 Z" className={a.patientProp} />
       </g>
+      {/* Chi soccorre, dietro al ferito: corpo inginocchiato (il braccio e la mano vanno sopra, più giù). */}
+      <g className={fade("press")}>
+        <Rescuer x={702} y={600} part="body" />
+      </g>
+      <g className={fade("check")}>
+        <Rescuer x={500} y={590} part="body" />
+      </g>
       {/* Gambe: ruotano attorno all'anca. */}
       <g className={a.patientPart} style={{ transform: `rotate(${on.legsUp ? -14 : 0}deg)`, transformOrigin: "560px 650px" }}>
         <path d="M560 650 L870 662" className={a.seatLimb} style={{ strokeWidth: 58 }} />
@@ -869,27 +876,49 @@ function Patient({ board, shown, state }: { board: Extract<Board, { kind: "patie
         </g>
       </g>
       {/* La mano di chi soccorre: preme sul tampone, o sente il respiro sul petto. */}
-      {/* Il braccio arriva di lato, piegato al gomito, e la mano si appoggia piatta (piano 009). */}
+      {/* Braccio di chi soccorre, piegato al gomito, e la mano appoggiata piatta (piano 009). */}
       <g className={fade("press")}>
-        <HelperHand x={702} y={600} />
+        <Rescuer x={702} y={600} part="arm" />
       </g>
       <g className={fade("check")}>
-        <HelperHand x={500} y={590} />
+        <Rescuer x={500} y={590} part="arm" />
       </g>
       <Labels labels={board.labels} shown={shown} />
     </>
   );
 }
 
-/** Braccio e mano di chi soccorre: avambraccio dall'alto a destra, mano aperta appoggiata col palmo, pollice verso chi guarda. */
-function HelperHand({ x, y }: { x: number; y: number }) {
+/**
+ * Chi soccorre, inginocchiato dietro al ferito e girato verso la sua testa,
+ * in proporzione con lui (piano 009). `x`/`y` è il punto dove appoggia la mano.
+ * `part="body"` va disegnato prima del ferito (ginocchia e gambe restano
+ * dietro), `part="arm"` dopo (il braccio e la mano stanno sopra il ferito).
+ */
+function Rescuer({ x, y, part }: { x: number; y: number; part: "body" | "arm" }) {
+  const hip = { x: x + 90, y: 540 };
+  const knee = { x: x + 40, y: 688 };
+  const foot = { x: x + 200, y: 690 };
+  const shoulder = { x: x - 20, y: 320 };
+  const elbow = { x: x - 62, y: 456 };
+  const head = { x: x - 56, y: 246 };
+  const P = (p: { x: number; y: number }) => `${p.x} ${p.y}`;
+  if (part === "body") {
+    return (
+      <g>
+        <path d={`M${P(knee)} L${P(foot)}`} className={a.rescuerLimb} style={{ strokeWidth: 50 }} />
+        <path d={`M${P(hip)} L${P(knee)}`} className={a.rescuerLimb} style={{ strokeWidth: 62 }} />
+        <path d={`M${P(hip)} L${P(shoulder)}`} className={a.rescuerLimb} style={{ strokeWidth: 92 }} />
+        <circle cx={head.x} cy={head.y} r={50} className={a.rescuerHead} />
+      </g>
+    );
+  }
   return (
-    <g transform={`translate(${x} ${y})`}>
-      {/* Braccio dritto fino al gomito, avambraccio dritto fino alla mano: niente curve morbide che sembrano un tubo. */}
-      <path d="M300 -360 L190 -170 L30 -20" className={a.patientHelper} />
-      <path d="M-44 -6 Q-46 -30 -20 -34 L40 -34 Q60 -32 60 -12 L58 4 Q56 14 44 14 L-34 14 Q-46 12 -44 -6 Z" className={a.patientHand} />
-      <path d="M-38 -26 Q-58 -40 -66 -26 Q-68 -16 -44 -8" className={a.patientHand} />
-      <path d="M-22 -12 H34 M-20 2 H36" className={a.patientFinger} />
+    <g>
+      <path d={`M${P(shoulder)} L${P(elbow)} L${x + 6} ${y - 14}`} className={a.rescuerLimb} style={{ strokeWidth: 36 }} />
+      <g transform={`translate(${x} ${y})`}>
+        <path d="M-44 -6 Q-46 -30 -20 -34 L40 -34 Q60 -32 60 -12 L58 4 Q56 14 44 14 L-34 14 Q-46 12 -44 -6 Z" className={a.patientHand} />
+        <path d="M-22 -12 H34 M-20 2 H36" className={a.patientFinger} />
+      </g>
     </g>
   );
 }

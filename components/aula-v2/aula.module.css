@@ -4211,13 +4211,6 @@
   stroke: #d6d6d6;
   stroke-width: 3;
 }
-.patientHelper {
-  fill: none;
-  stroke: #57534e;
-  stroke-width: 40;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 .patientHand {
   fill: #c9b8a6;
   stroke: #8a7a6a;
@@ -4390,4 +4383,14 @@ svg.sceneFigure {
 .sceneDoor {
   transform-origin: 0 0;
   transition: transform 500ms var(--ease);
+}
+/* Chi soccorre (piano 009): stesso stile del ferito, un tono più scuro per distinguerlo. */
+.rescuerLimb {
+  fill: none;
+  stroke: #8f877f;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rescuerHead {
+  fill: #8f877f;
 }
