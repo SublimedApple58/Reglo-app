@@ -32,7 +32,7 @@ Rilascio: staging, poi prod solo col via di Tiziano. Niente API a pagamento.
   - Non esiste `apple-app-site-association` né `assetlinks.json`, quindi oggi niente universal link.
 
 ## A) Teoria — cosa aggiungere
-1. **Figure pronte per l'app** (campo nuovo, il web lo ignora). Su ogni figura (`image`, `sign`, `quizRef.question`, miniatura del tema) si aggiunge `figure`, con:
+1. **Figure pronte per l'app** (campo nuovo, il web lo ignora). Su ogni figura (`image`, `sign`, `quizRef.question`, miniatura del tema) si aggiunge `media` (`coverMedia` per la miniatura), con:
    - `url` **assoluto** (anche per le spie colorate);
    - `crop`, il riquadro utile, `null` se la figura è già piena;
    - `composite`, che dice se il disegno è piccolo nel quadro e l'app deve mostrarlo più grande.
