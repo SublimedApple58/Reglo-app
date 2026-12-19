@@ -1814,5 +1814,23 @@
     "chapters": [
       22
     ]
+  },
+  {
+    "slug": "cds-art-193",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 193",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art193",
+    "chapters": [
+      23
+    ]
+  },
+  {
+    "slug": "cds-art-222",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 222",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art222",
+    "chapters": [
+      23
+    ]
   }
 ]

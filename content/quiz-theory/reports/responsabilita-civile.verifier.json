@@ -1,0 +1,132 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:46:33.261Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 7887,
+    "outputTokens": 1610,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0666
+  },
+  "answers": [
+    {
+      "id": 97642,
+      "answer": "V",
+      "evidence": "Ti liberi dall'obbligo risarcendolo"
+    },
+    {
+      "id": 97643,
+      "answer": "V",
+      "evidence": "puoi accordarti con lui sulla cifra"
+    },
+    {
+      "id": 97644,
+      "answer": "V",
+      "evidence": "e intanto far riparare la tua auto"
+    },
+    {
+      "id": 97645,
+      "answer": "V",
+      "evidence": "farti assistere da un consulente di infortunistica stradale"
+    },
+    {
+      "id": 97646,
+      "answer": "F",
+      "evidence": "non puoi offrire la revoca della tua patente al posto dei soldi"
+    },
+    {
+      "id": 97647,
+      "answer": "F",
+      "evidence": "pagare i danni non cancella un eventuale reato"
+    },
+    {
+      "id": 97671,
+      "answer": "V",
+      "evidence": "ogni danno va risarcito, sia alle persone sia alle cose"
+    },
+    {
+      "id": 97672,
+      "answer": "V",
+      "evidence": "Dei danni rispondono insieme il conducente e il proprietario del veicolo"
+    },
+    {
+      "id": 97673,
+      "answer": "V",
+      "evidence": "La responsabilità civile è l'obbligo di risarcire il danno che hai causato"
+    },
+    {
+      "id": 97674,
+      "answer": "V",
+      "evidence": "Responsabilità civile, penale e amministrativa sono indipendenti"
+    },
+    {
+      "id": 97675,
+      "answer": "V",
+      "evidence": "Il principio è semplice: ogni danno va risarcito"
+    },
+    {
+      "id": 97676,
+      "answer": "F",
+      "evidence": "l'obbligo non sparisce nemmeno se il danneggiato muore"
+    },
+    {
+      "id": 97677,
+      "answer": "F",
+      "evidence": "ogni danno va risarcito, sia alle persone sia alle cose"
+    },
+    {
+      "id": 97678,
+      "answer": "F",
+      "evidence": "Non importa che sia piccolo"
+    },
+    {
+      "id": 97680,
+      "answer": "F",
+      "evidence": "Oltre il massimale l'assicurazione non paga"
+    },
+    {
+      "id": 97688,
+      "answer": "V",
+      "evidence": "Civile: conducente e proprietario, salvo che il veicolo circolasse contro la volontà del proprietario"
+    },
+    {
+      "id": 97689,
+      "answer": "V",
+      "evidence": "Penale: il conducente."
+    },
+    {
+      "id": 97690,
+      "answer": "V",
+      "evidence": "Il proprietario non ne risponde se prova che il veicolo circolava contro la sua volontà"
+    },
+    {
+      "id": 97691,
+      "answer": "F",
+      "evidence": "lì risponde chi guidava, cioè il conducente, non il proprietario"
+    },
+    {
+      "id": 97692,
+      "answer": "F",
+      "evidence": "rispondono insieme il conducente e il proprietario del veicolo, che ci siano feriti o solo cose rotte"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

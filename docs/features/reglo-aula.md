@@ -365,3 +365,7 @@ Il test `tests/unit/aula/topic-covers.test.ts` scorre tutti i temi con una lezio
 
 Tavola `patient` (`Patient` in `components/aula-v2/Scene.tsx`): il ferito disteso di lato, nello stile dei manichini di `seat`/`rider`. Busto e gambe ruotano attorno all'anca senza scatti (`on.legsUp` gambe sollevate su un appoggio, `on.seated` semiseduto contro uno zaino); sopra, in dissolvenza: `blanket`, `wound`, `gauze`, `press` (la mano che preme), `check` (la mano sul fianco), `breath` (il busto che respira). `SceneSpec.endStopped`: la scena finisce con i veicoli fermi (riflessi con l'alcol, piazzola), e il test delle scene lo accetta. Scene in `lib/aula/scene-data-22.ts`. Le slide di primo soccorso hanno a schermo solo l'obbligo di assistenza (art. 189): cosa fare caso per caso sta nei passi delle scene e nelle lezioni di studio.
 
+## Scene dell'argomento 23 e miniature strette (19/12/2026)
+
+`lib/aula/scene-data-23.ts`: `23-sguardo` (occhi sul telefono mentre chi precede frena), `23-incrocio` (non sei certo: ti fermi e aspetti), `23-sinistro` (tamponamento e danni da risarcire), `23-pirata` (il veicolo che urta e scappa: fondo di garanzia), `23-certificato` (tavola `licence`, il certificato di assicurazione). Miniature: ogni scena usata come copertina ha un `coverView` stretto sul soggetto (regola di Tiziano: il soggetto riempie la miniatura) e, se serve, `cover` per scegliere il passo (es. `23-pirata` al momento dell'urto, `22-riflessi` con le auto ferme).
+

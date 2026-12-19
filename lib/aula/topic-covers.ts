@@ -38,6 +38,13 @@ const CHOSEN: Record<string, string> = {
   "ferite-emorragie-e-occhi": "scena:22-emorragia",
   "shock-e-incoscienza": "scena:22-shock",
   "fratture-torace-e-ustioni": "scena:22-torace",
+  // Argomento 23: responsabilità, assicurazione, attenzione
+  "responsabilita-civile": "scena:23-sinistro",
+  "responsabilita-penale-e-sanzioni": "scena:20-sospensione",
+  "assicurazione-rca-obbligatoria": "scena:23-certificato",
+  "massimali-bonus-malus-e-risarcimento-diretto": "scena:23-sinistro",
+  "fondo-di-garanzia-furto-e-incendio": "scena:23-pirata",
+  "attenzione-alla-guida": "scena:23-sguardo",
 };
 
 /** La scena che fa da miniatura del tema, se c'è. */

@@ -1,0 +1,72 @@
+{
+  "topicSlug": "fondo-di-garanzia-furto-e-incendio",
+  "chapterNumber": 23,
+  "title": "Fondo di garanzia, furto e incendio",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 193 c. 1 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 23009 e 23010 per il fondo di garanzia e le polizze furto, incendio e kasko, che le fonti salvate non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "fg-obbligo-rca",
+      "text": "I veicoli indicati dal decreto legislativo 7 settembre 2005, n. 209 (art. 1, comma 1, lettera rrr) non possono essere posti in circolazione sulla strada senza la copertura assicurativa prevista dalle leggi sulla responsabilità civile verso terzi.",
+      "source": "cds-art-193",
+      "ref": "art. 193 c. 1",
+      "quote": "I veicoli di cui all'articolo 1, comma 1, lettera rrr), del decreto legislativo 7 settembre 2005, n. 209, non possono essere posti in circolazione sulla strada senza la copertura assicurativa a norma delle vigenti disposizioni di legge sulla responsabilità civile verso terzi."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Per circolare su strada il tuo veicolo deve avere la RCA, l'assicurazione di responsabilità civile verso terzi: paga i danni che causi agli altri. Ma cosa succede se chi ti investe non è assicurato, o scappa? E chi ti ripaga se l'auto te la rubano?"
+    },
+    {
+      "type": "heading",
+      "text": "Il fondo di garanzia"
+    },
+    {
+      "type": "text",
+      "text": "Il fondo di garanzia per le vittime della strada risarcisce i danni alle persone causati da un veicolo senza assicurazione oppure da un veicolo non identificato, per esempio chi ti investe e fugge senza che nessuno ne prenda la targa."
+    },
+    {
+      "type": "text",
+      "text": "Non è una polizza che scegli di fare: esiste per tutti, non è facoltativo. Non è un premio per chi non fa incidenti, non dà un vitalizio al conducente ferito e non serve a pagare i danni dei guidatori minorenni: se il veicolo è assicurato e si sa qual è, paga la sua assicurazione."
+    },
+    {
+      "type": "heading",
+      "text": "Furto, incendio e kasko"
+    },
+    {
+      "type": "text",
+      "text": "Le polizze contro furto, incendio, atti vandalici, eventi naturali o i danni al tuo stesso veicolo (la kasko) non sono obbligatorie: le fai se vuoi proteggere la tua auto."
+    },
+    {
+      "type": "text",
+      "text": "Se l'auto viene rubata o brucia, ti rimborsano al massimo quanto valeva in quel momento, non quanto l'hai pagata. È un rimborso, non una rendita a vita. La polizza incendio copre anche gli incendi casuali, non solo quelli appiccati apposta."
+    },
+    {
+      "type": "text",
+      "text": "Per farla non serve per forza un antifurto o uno staccabatteria automatico. Se il furto avviene all'estero, per attivare la polizza ripeti la denuncia anche in Italia."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Fondo di garanzia: danni alle persone da veicoli non assicurati o non identificati. Non è facoltativo, non è un premio né un vitalizio.",
+        "Furto, incendio e kasko non sono obbligatorie e non richiedono antifurto o staccabatteria.",
+        "Rimborso al massimo pari al valore del veicolo al momento del furto o dell'incendio, anche per incendi casuali.",
+        "Furto all'estero: ripeti la denuncia in Italia."
+      ]
+    }
+  ]
+}

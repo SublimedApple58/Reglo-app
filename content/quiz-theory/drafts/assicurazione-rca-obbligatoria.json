@@ -1,0 +1,104 @@
+{
+  "topicSlug": "assicurazione-rca-obbligatoria",
+  "chapterNumber": 23,
+  "title": "L'assicurazione R.C.A. obbligatoria",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 193 cc. 1, 2 e 4 e art. 180 c. 1 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 23008, 23013, 23014 per cosa copre la polizza e il certificato rilasciato dall'impresa, che le fonti salvate non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "rca-obbligo",
+      "text": "I veicoli indicati dal d.lgs. 209/2005 non possono essere messi in circolazione sulla strada senza la copertura assicurativa prevista dalla legge sulla responsabilità civile verso terzi.",
+      "source": "cds-art-193",
+      "ref": "art. 193 c. 1",
+      "quote": "I veicoli di cui all'articolo 1, comma 1, lettera rrr), del decreto legislativo 7 settembre 2005, n. 209, non possono essere posti in circolazione sulla strada senza la copertura assicurativa a norma delle vigenti disposizioni di legge sulla responsabilità civile verso terzi."
+    },
+    {
+      "id": "rca-multa",
+      "text": "Chiunque circola senza la copertura dell'assicurazione è soggetto a una sanzione amministrativa da 866 a 3.464 euro.",
+      "source": "cds-art-193",
+      "ref": "art. 193 c. 2",
+      "quote": "Chiunque circola senza la copertura dell'assicurazione è soggetto alla sanzione amministrativa del pagamento di una somma da € 866 a € 3.464."
+    },
+    {
+      "id": "rca-deposito",
+      "text": "Chi accerta la violazione ordina che il veicolo smetta subito di circolare e che sia prelevato, trasportato e depositato in un luogo non soggetto a pubblico passaggio.",
+      "source": "cds-art-193",
+      "ref": "art. 193 c. 4",
+      "quote": "L'organo accertatore ordina che la circolazione sulla strada del veicolo sia fatta immediatamente cessare e che il veicolo stesso sia in ogni caso prelevato, trasportato e depositato in luogo non soggetto a pubblico passaggio"
+    },
+    {
+      "id": "rca-confisca",
+      "text": "Se nei termini previsti non è stato fatto ricorso e non è avvenuto il pagamento in misura ridotta, il veicolo è confiscato.",
+      "source": "cds-art-193",
+      "ref": "art. 193 c. 4",
+      "quote": "Quando nei termini previsti non è stato proposto ricorso e non è avvenuto il pagamento in misura ridotta … il veicolo è confiscato ai sensi dell'articolo 213."
+    },
+    {
+      "id": "rca-certificato",
+      "text": "Per poter circolare con veicoli a motore il conducente deve avere con sé, tra i documenti, il certificato di assicurazione obbligatoria.",
+      "source": "cds-art-180",
+      "ref": "art. 180 c. 1 lett. d",
+      "quote": "Per poter circolare con veicoli a motore il conducente deve avere con sé i seguenti documenti: … d) il certificato di assicurazione obbligatoria."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "L'assicurazione di responsabilità civile auto, la R.C.A., è obbligatoria per legge: senza, il veicolo non può circolare sulla strada. Serve a pagare, al posto tuo, i danni che il veicolo provoca agli altri."
+    },
+    {
+      "type": "heading",
+      "text": "Cosa copre"
+    },
+    {
+      "type": "text",
+      "text": "Copre i danni alle persone e alle cose, chiunque sia al volante: risponde per il conducente e per il proprietario, non solo quando guida il proprietario. Vale anche per gli incidenti nei Paesi dell'Unione europea."
+    },
+    {
+      "type": "text",
+      "text": "Non copre tutto: paga fino al massimale del contratto, non oltre. Non copre la responsabilità penale e non paga le multe del Codice della strada, qualunque premio tu abbia pagato."
+    },
+    {
+      "type": "heading",
+      "text": "Il certificato"
+    },
+    {
+      "type": "text",
+      "text": "Quando firmi il contratto, l'impresa di assicurazione ti rilascia il certificato di assicurazione. Quando guidi lo tieni sempre con te in auto, insieme agli altri documenti. Non è tenuta a darti elenchi di carrozzerie, manuali per evitare incidenti o libretti di pronto soccorso."
+    },
+    {
+      "type": "heading",
+      "text": "Se è scaduta"
+    },
+    {
+      "type": "text",
+      "text": "Con l'assicurazione scaduta il veicolo non circola: né per brevi tragitti, né in Italia, né all'estero. Non puoi nemmeno lasciarlo in sosta su una strada pubblica. Non conta che tu sia disposto a pagare i danni di tasca tua, e non serve un collaudo: serve una nuova assicurazione."
+    },
+    {
+      "type": "text",
+      "text": "Chi circola senza assicurazione paga da 866 a 3.464 euro. Il veicolo viene fermato subito, portato via e messo in deposito. Se nei termini non paghi e non fai ricorso, il veicolo viene confiscato."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "La R.C.A. è obbligatoria: scaduta, il veicolo non circola né resta in sosta su strada, e rischi la confisca.",
+        "Copre danni a persone e cose, chiunque guidi, anche nell'Unione europea, ma solo fino al massimale.",
+        "Non copre la responsabilità penale né le multe.",
+        "Il certificato che ti rilascia l'assicurazione va tenuto a bordo."
+      ]
+    }
+  ]
+}

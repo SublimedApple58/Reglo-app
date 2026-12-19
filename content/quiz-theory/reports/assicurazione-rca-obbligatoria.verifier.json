@@ -1,0 +1,137 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:47:17.829Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 8199,
+    "outputTokens": 1459,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0652
+  },
+  "answers": [
+    {
+      "id": 97695,
+      "answer": "V",
+      "evidence": "Se nei termini non paghi e non fai ricorso, il veicolo viene confiscato."
+    },
+    {
+      "id": 97696,
+      "answer": "F",
+      "evidence": "Con l'assicurazione scaduta il veicolo non circola: né per brevi tragitti"
+    },
+    {
+      "id": 97697,
+      "answer": "F",
+      "evidence": "né per brevi tragitti, né in Italia, né all'estero"
+    },
+    {
+      "id": 97698,
+      "answer": "F",
+      "evidence": "Non puoi nemmeno lasciarlo in sosta su una strada pubblica."
+    },
+    {
+      "id": 97699,
+      "answer": "F",
+      "evidence": "non serve un collaudo: serve una nuova assicurazione"
+    },
+    {
+      "id": 97700,
+      "answer": "F",
+      "evidence": "Non conta che tu sia disposto a pagare i danni di tasca tua"
+    },
+    {
+      "id": 97724,
+      "answer": "V",
+      "evidence": "Vale anche per gli incidenti nei Paesi dell'Unione europea."
+    },
+    {
+      "id": 97725,
+      "answer": "F",
+      "evidence": "Non copre la responsabilità penale e non paga le multe del Codice della strada, qualunque premio tu abbia pagato."
+    },
+    {
+      "id": 97726,
+      "answer": "F",
+      "evidence": "non paga le multe del Codice della strada"
+    },
+    {
+      "id": 97727,
+      "answer": "F",
+      "evidence": "paga fino al massimale del contratto, non oltre"
+    },
+    {
+      "id": 97728,
+      "answer": "F",
+      "evidence": "risponde per il conducente e per il proprietario"
+    },
+    {
+      "id": 97729,
+      "answer": "F",
+      "evidence": "Copre i danni alle persone e alle cose"
+    },
+    {
+      "id": 97731,
+      "answer": "V",
+      "evidence": "l'impresa di assicurazione ti rilascia il certificato di assicurazione"
+    },
+    {
+      "id": 97733,
+      "answer": "V",
+      "evidence": "la R.C.A., è obbligatoria per legge"
+    },
+    {
+      "id": 97734,
+      "answer": "V",
+      "evidence": "Il certificato che ti rilascia l'assicurazione va tenuto a bordo."
+    },
+    {
+      "id": 97735,
+      "answer": "F",
+      "evidence": "Non è tenuta a darti elenchi di carrozzerie"
+    },
+    {
+      "id": 97736,
+      "answer": "F",
+      "evidence": "Non è tenuta a darti elenchi di carrozzerie, manuali per evitare incidenti o libretti di pronto soccorso."
+    },
+    {
+      "id": 97737,
+      "answer": "F",
+      "evidence": "Non è tenuta a darti elenchi di carrozzerie, manuali per evitare incidenti"
+    },
+    {
+      "id": 97738,
+      "answer": "F",
+      "evidence": "chiunque sia al volante: risponde per il conducente e per il proprietario, non solo quando guida il proprietario"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

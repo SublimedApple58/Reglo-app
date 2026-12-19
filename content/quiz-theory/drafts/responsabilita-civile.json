@@ -1,0 +1,94 @@
+{
+  "topicSlug": "responsabilita-civile",
+  "chapterNumber": 23,
+  "title": "Responsabilità civile",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 193 c. 1 e art. 189 c. 4 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 23001, 23005, 23007 per l'obbligo di risarcire e la responsabilità di conducente e proprietario, che le fonti salvate non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "rc-obbligo-assicurazione",
+      "text": "I veicoli indicati dal d.lgs. 209/2005 non possono essere messi in circolazione sulla strada senza la copertura assicurativa prevista dalla legge sulla responsabilità civile verso terzi.",
+      "source": "cds-art-193",
+      "ref": "art. 193 c. 1",
+      "quote": "I veicoli di cui all'articolo 1, comma 1, lettera rrr), del decreto legislativo 7 settembre 2005, n. 209, non possono essere posti in circolazione sulla strada senza la copertura assicurativa a norma delle vigenti disposizioni di legge sulla responsabilità civile verso terzi."
+    },
+    {
+      "id": "rc-proprietario-verifica",
+      "text": "Anche quando il veicolo è legittimamente a disposizione di un'altra persona, il proprietario ha l'onere di verificare che non sia messo in circolazione senza la copertura assicurativa di responsabilità civile verso terzi.",
+      "source": "cds-art-193",
+      "ref": "art. 193 c. 1",
+      "quote": "non possono essere posti in circolazione sulla strada senza la copertura assicurativa a norma delle vigenti disposizioni di legge sulla responsabilità civile verso terzi. Anche quando il veicolo è, a qualsiasi titolo, nella legittima disponibilità di altra persona fisica o giuridica, il proprietario ha l'onere di verificare che il veicolo stesso non sia posto in circolazione senza la copertura assicurativa di cui al primo periodo."
+    },
+    {
+      "id": "rc-generalita",
+      "text": "In caso di incidente i conducenti devono fornire le proprie generalità e le altre informazioni utili, anche ai fini del risarcimento, alle persone danneggiate o, se queste non sono presenti, comunicargliele nei modi possibili.",
+      "source": "cds-art-189",
+      "ref": "art. 189 c. 4",
+      "quote": "In ogni caso i conducenti devono, altresì, fornire le proprie generalità, nonché le altre informazioni utili, anche ai fini risarcitori, alle persone danneggiate o, se queste non sono presenti, comunicare loro nei modi possibili gli elementi sopraindicati."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Se provochi un incidente, ne rispondi su piani diversi e separati: civile (pagare i danni), penale (se il fatto è un reato) e amministrativo (multe e patente). Uno non cancella l'altro."
+    },
+    {
+      "type": "heading",
+      "text": "Ogni danno si paga"
+    },
+    {
+      "type": "text",
+      "text": "La responsabilità civile è l'obbligo di risarcire il danno che hai causato. Il principio è semplice: ogni danno va risarcito, sia alle persone sia alle cose. Non importa che sia piccolo, e l'obbligo non sparisce nemmeno se il danneggiato muore."
+    },
+    {
+      "type": "heading",
+      "text": "Chi ne risponde"
+    },
+    {
+      "type": "text",
+      "text": "Dei danni rispondono insieme il conducente e il proprietario del veicolo, che ci siano feriti o solo cose rotte. Il proprietario non ne risponde se prova che il veicolo circolava contro la sua volontà, per esempio perché gli era stato rubato."
+    },
+    {
+      "type": "text",
+      "text": "Per questo il proprietario deve controllare che la sua auto non giri senza assicurazione, anche quando la presta a qualcuno. Per il penale è diverso: lì risponde chi guidava, cioè il conducente, non il proprietario."
+    },
+    {
+      "type": "heading",
+      "text": "Come si chiude"
+    },
+    {
+      "type": "text",
+      "text": "Ogni veicolo deve avere l'assicurazione di responsabilità civile verso gli altri: è lei che paga i danni al posto tuo, ma solo fino al massimale del contratto. Quello che lo supera non lo paga l'assicurazione."
+    },
+    {
+      "type": "text",
+      "text": "Dopo l'incidente dai i tuoi dati e le informazioni utili per il risarcimento a chi ha subito il danno. Ti liberi dall'obbligo risarcendolo: puoi accordarti con lui sulla cifra, farti assistere da un consulente di infortunistica stradale e intanto far riparare la tua auto."
+    },
+    {
+      "type": "text",
+      "text": "Il risarcimento non si sostituisce con altro: non puoi offrire la revoca della tua patente al posto dei soldi. E pagare i danni non cancella un eventuale reato."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Responsabilità civile, penale e amministrativa sono indipendenti: risarcire non ti libera dalle altre.",
+        "Si risarciscono i danni alle persone e alle cose, anche lievi, anche se il danneggiato è morto.",
+        "Civile: conducente e proprietario, salvo che il veicolo circolasse contro la volontà del proprietario. Penale: il conducente.",
+        "Oltre il massimale l'assicurazione non paga."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:43:14.903Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 6932,
+    "outputTokens": 939,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0492
+  },
+  "answers": [
+    {
+      "id": 97681,
+      "answer": "V",
+      "evidence": "L'RCA copre i danni dei terzi trasportati su qualunque veicolo autorizzato a portare persone"
+    },
+    {
+      "id": 97683,
+      "answer": "V",
+      "evidence": "con danni ai veicoli ed eventualmente lesioni lievi ai conducenti"
+    },
+    {
+      "id": 97684,
+      "answer": "V",
+      "evidence": "Se i veicoli sono più di due, questa strada non c'è."
+    },
+    {
+      "id": 97685,
+      "answer": "F",
+      "evidence": "ci sono due veicoli, anche se uno è una moto"
+    },
+    {
+      "id": 97686,
+      "answer": "F",
+      "evidence": "Le fotografie dei danni possono aiutarti, ma per fare la richiesta non sono obbligatorie."
+    },
+    {
+      "id": 97687,
+      "answer": "F",
+      "evidence": "la tua auto, un autobus, non solo il taxi"
+    },
+    {
+      "id": 97714,
+      "answer": "V",
+      "evidence": "Il massimale è la cifra più alta che l'assicurazione si impegna a pagare se causi un incidente."
+    },
+    {
+      "id": 97715,
+      "answer": "V",
+      "evidence": "La cifra minima dei massimali la fissa la legge."
+    },
+    {
+      "id": 97716,
+      "answer": "V",
+      "evidence": "Se vuoi più protezione puoi alzarli, pagando un premio più caro."
+    },
+    {
+      "id": 97717,
+      "answer": "F",
+      "evidence": "Non è quello che paghi tu ogni anno: quello si chiama premio."
+    },
+    {
+      "id": 97718,
+      "answer": "F",
+      "evidence": "non cresce da solo ogni anno"
+    },
+    {
+      "id": 97719,
+      "answer": "F",
+      "evidence": "non ti viene restituito a fine anno se non hai fatto incidenti"
+    },
+    {
+      "id": 97720,
+      "answer": "V",
+      "evidence": "il premio cambia ogni anno in base agli incidenti che hai causato"
+    },
+    {
+      "id": 97721,
+      "answer": "F",
+      "evidence": "Vale anche per le moto, non solo per le auto."
+    },
+    {
+      "id": 97722,
+      "answer": "F",
+      "evidence": "se causi più incidenti il contratto non si annulla da solo: semplicemente paghi di più"
+    },
+    {
+      "id": 97723,
+      "answer": "F",
+      "evidence": "Non è un giudice a stabilirla: è il contratto che fai con l'assicurazione."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

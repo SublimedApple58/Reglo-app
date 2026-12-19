@@ -1,0 +1,94 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "responsabilita-penale-e-sanzioni",
+  "checkedAt": "2026-12-19T00:46:55.280Z",
+  "blocksHash": "d7bd28bf2b315b3602c10ea8d36e5daf92551526010476af362995044d3a329d",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 23,
+    "total": 23,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 6,
+    "total": 6,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-222",
+        "ref": "art. 222 c. 1",
+        "quote": "Qualora da una violazione delle norme di cui al presente codice derivino danni alle persone, il giudice applica con la sentenza di condanna le sanzioni amministrative pecuniarie previste, nonché le sanzioni amministrative accessorie della sospensione o della revoca della patente.",
+        "textHash": "4064d920b4f53f2aa4cc3e8beceaccb667d9a5abc2b66c67d49123fe624cda06",
+        "found": true,
+        "claim": "rp-condanna"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-222",
+        "ref": "art. 222 c. 2",
+        "quote": "Quando dal fatto derivi una lesione personale colposa la sospensione della patente è da quindici giorni a tre mesi. Quando dal fatto derivi una lesione personale colposa grave o gravissima la sospensione della patente è fino a due anni. Nel caso di omicidio colposo la sospensione è fino a quattro anni.",
+        "textHash": "4064d920b4f53f2aa4cc3e8beceaccb667d9a5abc2b66c67d49123fe624cda06",
+        "found": true,
+        "claim": "rp-sospensione"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-222",
+        "ref": "art. 222 c. 2",
+        "quote": "Alla condanna, ovvero all'applicazione della pena su richiesta delle parti a norma dell'articolo 444 del codice di procedura penale, per i reati di cui agli articoli 589-bis e 590-bis del codice penale consegue la revoca della patente di guida.",
+        "textHash": "4064d920b4f53f2aa4cc3e8beceaccb667d9a5abc2b66c67d49123fe624cda06",
+        "found": true,
+        "claim": "rp-revoca"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-128",
+        "ref": "art. 128 cc. 1 e 1-ter",
+        "quote": "possono disporre che siano sottoposti a visita medica presso la commissione medica locale di cui all'art. 119, comma 4, o ad esame di idoneità i titolari di patente di guida … È sempre disposta la revisione della patente di guida di cui al comma 1 quando il conducente sia stato coinvolto in un incidente stradale se ha determinato lesioni gravi alle persone e a suo carico sia stata contestata la violazione di una delle disposizioni del presente codice da cui consegue l'applicazione della sanzione amministrativa accessoria della sospensione della patente di guida.",
+        "textHash": "414011afd407cf7b7e280902bb30c48dd14c5e375849a11418b1014923789de2",
+        "found": true,
+        "claim": "rp-revisione"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-189",
+        "ref": "art. 189 c. 8",
+        "quote": "Il conducente che si fermi e, occorrendo, presti assistenza a coloro che hanno subito danni alla persona, mettendosi immediatamente a disposizione degli organi di polizia giudiziaria, quando dall'incidente derivi il delitto di lesioni personali colpose, non è soggetto all'arresto stabilito per il caso di flagranza di reato.",
+        "textHash": "8fa22b31565b0aff0134e73ba6b191d0e4e55ff5212390c414e3a355ec94c3c6",
+        "found": true,
+        "claim": "rp-no-arresto"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "regole generali di comportamento in caso di incidente (collocazione dei segnali di pericolo e segnalazione dell'incidente) ed eventuali misure di assistenza agli infortunati",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 5,
+    "total": 5,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 9091,
+    "outputTokens": 1602,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.072
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "topicSlug": "massimali-bonus-malus-e-risarcimento-diretto",
+  "chapterNumber": 23,
+  "title": "Massimali, bonus malus e risarcimento diretto",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 193 c. 1 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 23006, 23011, 23012 per massimali, bonus malus, terzi trasportati e risarcimento diretto, che le fonti salvate non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "mb-obbligo-rca",
+      "text": "I veicoli indicati dal decreto legislativo 7 settembre 2005, n. 209 (art. 1, comma 1, lettera rrr) non possono essere posti in circolazione sulla strada senza la copertura assicurativa prevista dalle leggi sulla responsabilità civile verso terzi.",
+      "source": "cds-art-193",
+      "ref": "art. 193 c. 1",
+      "quote": "I veicoli di cui all'articolo 1, comma 1, lettera rrr), del decreto legislativo 7 settembre 2005, n. 209, non possono essere posti in circolazione sulla strada senza la copertura assicurativa a norma delle vigenti disposizioni di legge sulla responsabilità civile verso terzi."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Per circolare su strada il tuo veicolo deve avere l'assicurazione di responsabilità civile verso terzi, la RCA. È la polizza che paga i danni che causi agli altri. Per capire cosa hai firmato ti servono tre idee: il massimale, il bonus malus e il risarcimento diretto."
+    },
+    {
+      "type": "text",
+      "text": "Tra gli «altri» ci sono anche i passeggeri. L'RCA copre i danni dei terzi trasportati su qualunque veicolo autorizzato a portare persone: la tua auto, un autobus, non solo il taxi."
+    },
+    {
+      "type": "heading",
+      "text": "Il massimale"
+    },
+    {
+      "type": "text",
+      "text": "Il massimale è la cifra più alta che l'assicurazione si impegna a pagare se causi un incidente. Non è quello che paghi tu ogni anno: quello si chiama premio. La cifra minima dei massimali la fissa la legge. Se vuoi più protezione puoi alzarli, pagando un premio più caro."
+    },
+    {
+      "type": "text",
+      "text": "Il massimale non è un salvadanaio: non cresce da solo ogni anno e non ti viene restituito a fine anno se non hai fatto incidenti. È solo il tetto della copertura."
+    },
+    {
+      "type": "heading",
+      "text": "Il bonus malus"
+    },
+    {
+      "type": "text",
+      "text": "Con la formula bonus malus il premio cambia ogni anno in base agli incidenti che hai causato: se non ne causi scende, se ne causi sale. Vale anche per le moto, non solo per le auto."
+    },
+    {
+      "type": "text",
+      "text": "Non è un giudice a stabilirla: è il contratto che fai con l'assicurazione. E se causi più incidenti il contratto non si annulla da solo: semplicemente paghi di più."
+    },
+    {
+      "type": "heading",
+      "text": "Il risarcimento diretto"
+    },
+    {
+      "type": "text",
+      "text": "Con il risarcimento diretto chiedi i soldi alla tua assicurazione, non a quella dell'altro conducente. Funziona quando nell'incidente ci sono due veicoli, anche se uno è una moto, con danni ai veicoli ed eventualmente lesioni lievi ai conducenti. Se i veicoli sono più di due, questa strada non c'è."
+    },
+    {
+      "type": "text",
+      "text": "Le fotografie dei danni possono aiutarti, ma per fare la richiesta non sono obbligatorie."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Massimale = il massimo che paga l'assicurazione; premio = quello che paghi tu. Il minimo lo fissa la legge, alzarlo costa di più.",
+        "Bonus malus: il premio cambia ogni anno secondo gli incidenti causati, anche per le moto.",
+        "Risarcimento diretto: solo con due veicoli (moto comprese), danni ai mezzi e lesioni lievi; le foto non sono obbligatorie.",
+        "L'RCA copre i passeggeri di ogni veicolo autorizzato a trasportare persone, non solo dei taxi."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:43:30.893Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 6645,
+    "outputTokens": 770,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0397
+  },
+  "answers": [
+    {
+      "id": 97701,
+      "answer": "V",
+      "evidence": "risarcisce i danni alle persone causati da un veicolo senza assicurazione"
+    },
+    {
+      "id": 97702,
+      "answer": "V",
+      "evidence": "oppure da un veicolo non identificato"
+    },
+    {
+      "id": 97703,
+      "answer": "F",
+      "evidence": "non dà un vitalizio al conducente ferito"
+    },
+    {
+      "id": 97704,
+      "answer": "F",
+      "evidence": "Non è un premio per chi non fa incidenti"
+    },
+    {
+      "id": 97705,
+      "answer": "F",
+      "evidence": "esiste per tutti, non è facoltativo"
+    },
+    {
+      "id": 97706,
+      "answer": "F",
+      "evidence": "non serve a pagare i danni dei guidatori minorenni"
+    },
+    {
+      "id": 97707,
+      "answer": "V",
+      "evidence": "i danni al tuo stesso veicolo (la kasko) non sono obbligatorie"
+    },
+    {
+      "id": 97708,
+      "answer": "V",
+      "evidence": "ti rimborsano al massimo quanto valeva in quel momento, non quanto l'hai pagata"
+    },
+    {
+      "id": 97709,
+      "answer": "V",
+      "evidence": "Se il furto avviene all'estero, per attivare la polizza ripeti la denuncia anche in Italia"
+    },
+    {
+      "id": 97710,
+      "answer": "F",
+      "evidence": "È un rimborso, non una rendita a vita"
+    },
+    {
+      "id": 97711,
+      "answer": "F",
+      "evidence": "non serve per forza un antifurto o uno staccabatteria automatico"
+    },
+    {
+      "id": 97712,
+      "answer": "F",
+      "evidence": "non serve per forza un antifurto o uno staccabatteria automatico"
+    },
+    {
+      "id": 97713,
+      "answer": "F",
+      "evidence": "La polizza incendio copre anche gli incendi casuali, non solo quelli appiccati apposta"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}
