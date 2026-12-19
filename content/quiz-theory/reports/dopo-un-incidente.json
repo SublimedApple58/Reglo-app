@@ -1,0 +1,141 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "dopo-un-incidente",
+  "checkedAt": "2026-12-19T00:07:55.514Z",
+  "blocksHash": "aeeecd231990c6de1afc37039b370fe3819d322f6c199e58f66f06c797bb1c32",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 16,
+    "total": 16,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 11,
+    "total": 11,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-189",
+        "ref": "art. 189 c. 1",
+        "quote": "L'utente della strada, in caso di incidente comunque ricollegabile al suo comportamento, ha l'obbligo di fermarsi e di prestare l'assistenza occorrente a coloro che, eventualmente, abbiano subito danno alla persona.",
+        "textHash": "8fa22b31565b0aff0134e73ba6b191d0e4e55ff5212390c414e3a355ec94c3c6",
+        "found": true,
+        "claim": "inc-fermarsi"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-189",
+        "ref": "art. 189 c. 2",
+        "quote": "Le persone coinvolte in un incidente devono porre in atto ogni misura idonea a salvaguardare la sicurezza della circolazione e, compatibilmente con tale esigenza, adoperarsi affinchè non venga modificato lo stato dei luoghi e disperse le tracce utili per l'accertamento delle responsabilità.",
+        "textHash": "8fa22b31565b0aff0134e73ba6b191d0e4e55ff5212390c414e3a355ec94c3c6",
+        "found": true,
+        "claim": "inc-tracce"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-189",
+        "ref": "art. 189 c. 3",
+        "quote": "Ove dall'incidente siano derivati danni alle sole cose, i conducenti e ogni altro utente della strada coinvolto devono inoltre, ove possibile, evitare intralcio alla circolazione, secondo le disposizioni dell'art. 161.",
+        "textHash": "8fa22b31565b0aff0134e73ba6b191d0e4e55ff5212390c414e3a355ec94c3c6",
+        "found": true,
+        "claim": "inc-solo-cose"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-161",
+        "ref": "art. 161 c. 1",
+        "quote": "Nel caso di ingombro della carreggiata per avaria del veicolo, per caduta del carico o per qualsiasi altra causa, il conducente, al fine di evitare ogni pericolo per il traffico sopraggiungente, deve sollecitamente rendere libero per quanto possibile il transito provvedendo a rimuovere l'ingombro e a spingere il veicolo fuori della carreggiata o, se ciò non è possibile, a collocarlo sul margine destro della carreggiata e parallelamente all'asse di essa.",
+        "textHash": "ac35b6624839a6d07130f3d486409f12b23d4409fcf5c434a04be6298b23d891",
+        "found": true,
+        "claim": "inc-ingombro"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-189",
+        "ref": "art. 189 c. 4",
+        "quote": "In ogni caso i conducenti devono, altresì, fornire le proprie generalità, nonché le altre informazioni utili, anche ai fini risarcitori, alle persone danneggiate o, se queste non sono presenti, comunicare loro nei modi possibili gli elementi sopraindicati.",
+        "textHash": "8fa22b31565b0aff0134e73ba6b191d0e4e55ff5212390c414e3a355ec94c3c6",
+        "found": true,
+        "claim": "inc-generalita"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-162",
+        "ref": "art. 162 c. 1",
+        "quote": "fuori dei centri abitati i veicoli, esclusi i velocipedi, i ciclomotori a due ruote e i motocicli, che per qualsiasi motivo siano fermi sulla carreggiata, di notte quando manchino o sianoinefficienti le luci posteriori di posizione o di emergenza e, in ogni caso, anche di giorno, quando non possono essere scorti a sufficiente distanza da coloro che sopraggiungono da tergo, devono essere presegnalati con il segnale mobile di pericolo, di cui i veicoli devono essere dotati.",
+        "textHash": "d03cf1f60930c3accaf0287989d6aeb74861e24ceb837089c97aff54ae9866c4",
+        "found": true,
+        "claim": "inc-triangolo-quando"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-162",
+        "ref": "art. 162 c. 2",
+        "quote": "Il segnale mobile di pericolo è di forma triangolare, rivestito di materiale retroriflettente e munito di un apposito sostegno che ne consenta l'appoggio sul piano stradale in posizione pressoché verticale in modo da garantirne la visibilità.",
+        "textHash": "d03cf1f60930c3accaf0287989d6aeb74861e24ceb837089c97aff54ae9866c4",
+        "found": true,
+        "claim": "inc-triangolo-forma"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-162",
+        "ref": "art. 162 c. 4-ter",
+        "quote": "nei casi indicati al comma 1 è fatto divieto al conducente di scendere dal veicolo e circolare sulla strada senza avere indossato giubbotto o bretelle retroriflettenti ad alta visibilità",
+        "textHash": "d03cf1f60930c3accaf0287989d6aeb74861e24ceb837089c97aff54ae9866c4",
+        "found": true,
+        "claim": "inc-giubbotto"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 7 lett. b",
+        "quote": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo: … b) durante il tempo necessario a collocare e riprendere il segnale mobile di pericolo ove questo sia necessario;",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "inc-quattro-frecce"
+      },
+      {
+        "index": 1009,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II parte II",
+        "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze, capacità e comportamenti … individuare i principali guasti tecnici nel proprio veicolo, in particolare quelli che potrebbero avere ripercussioni sulla sicurezza, e porvi adeguato rimedio",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true,
+        "claim": "inc-guasti"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "regole generali di comportamento in caso di incidente (collocazione dei segnali di pericolo e segnalazione dell'incidente) ed eventuali misure di assistenza agli infortunati",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 12,
+    "total": 12,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2625 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 21319,
+    "outputTokens": 2411,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1197
+  }
+}

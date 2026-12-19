@@ -1,0 +1,177 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:16:04.025Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 6973,
+    "outputTokens": 1558,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0589
+  },
+  "answers": [
+    {
+      "id": 97565,
+      "answer": "V",
+      "evidence": "pelle molto pallida e fredda"
+    },
+    {
+      "id": 97566,
+      "answer": "V",
+      "evidence": "sudore freddo sulla fronte"
+    },
+    {
+      "id": 97567,
+      "answer": "V",
+      "evidence": "pelle molto pallida e fredda, sudore freddo sulla fronte, brividi"
+    },
+    {
+      "id": 97568,
+      "answer": "V",
+      "evidence": "pelle molto pallida e fredda, sudore freddo sulla fronte, brividi, cuore che batte veloce"
+    },
+    {
+      "id": 97569,
+      "answer": "V",
+      "evidence": "A volte la persona dice all'improvviso parole senza senso"
+    },
+    {
+      "id": 97570,
+      "answer": "F",
+      "evidence": "Febbre alta, pelle rossa con vampate di calore o macchie scure invece non sono i suoi segni"
+    },
+    {
+      "id": 97571,
+      "answer": "F",
+      "evidence": "Febbre alta, pelle rossa con vampate di calore o macchie scure invece non sono i suoi segni"
+    },
+    {
+      "id": 97572,
+      "answer": "F",
+      "evidence": "Febbre alta, pelle rossa con vampate di calore o macchie scure invece non sono i suoi segni"
+    },
+    {
+      "id": 97573,
+      "answer": "V",
+      "evidence": "Fallo stendere a terra, con le gambe sollevate se puoi"
+    },
+    {
+      "id": 97574,
+      "answer": "V",
+      "evidence": "coprilo bene perché non si raffreddi"
+    },
+    {
+      "id": 97575,
+      "answer": "V",
+      "evidence": "Fallo stendere a terra, con le gambe sollevate se puoi"
+    },
+    {
+      "id": 97576,
+      "answer": "F",
+      "evidence": "Non metterlo seduto e non farlo camminare"
+    },
+    {
+      "id": 97577,
+      "answer": "F",
+      "evidence": "Non metterlo seduto e non farlo camminare"
+    },
+    {
+      "id": 97578,
+      "answer": "F",
+      "evidence": "Niente schiaffetti su guance e gambe e niente alcolici"
+    },
+    {
+      "id": 97579,
+      "answer": "F",
+      "evidence": "Niente schiaffetti su guance e gambe e niente alcolici"
+    },
+    {
+      "id": 97580,
+      "answer": "V",
+      "evidence": "appoggia una mano sul lato del torace, in basso, o sulla pancia, e senti se si muove"
+    },
+    {
+      "id": 97581,
+      "answer": "V",
+      "evidence": "Lo muovi solo se sei certo che non abbia traumi alla colonna vertebrale"
+    },
+    {
+      "id": 97582,
+      "answer": "V",
+      "evidence": "Se fa fatica a respirare, libera subito naso e bocca da ciò che li ostruisce"
+    },
+    {
+      "id": 97583,
+      "answer": "V",
+      "evidence": "Poi controlla spesso come sta finché arriva l'ambulanza"
+    },
+    {
+      "id": 97584,
+      "answer": "F",
+      "evidence": "non dargli niente da bere, tanto meno alcolici"
+    },
+    {
+      "id": 97585,
+      "answer": "F",
+      "evidence": "non bloccargli le mani"
+    },
+    {
+      "id": 97586,
+      "answer": "F",
+      "evidence": "non fasciargli la testa"
+    },
+    {
+      "id": 97587,
+      "answer": "F",
+      "evidence": "Non metterlo semiseduto"
+    },
+    {
+      "id": 97616,
+      "answer": "V",
+      "evidence": "Può arrivare dopo un forte trauma, una grande perdita di sangue o un forte dolore"
+    },
+    {
+      "id": 97617,
+      "answer": "V",
+      "evidence": "ma anche per una forte emozione, come gioia o rabbia"
+    },
+    {
+      "id": 97618,
+      "answer": "V",
+      "evidence": "Può arrivare dopo un forte trauma, una grande perdita di sangue"
+    },
+    {
+      "id": 97619,
+      "answer": "V",
+      "evidence": "Può arrivare dopo un forte trauma"
+    },
+    {
+      "id": 97620,
+      "answer": "F",
+      "evidence": "ma anche per una forte emozione, come gioia o rabbia"
+    },
+    {
+      "id": 97621,
+      "answer": "F",
+      "evidence": "Può arrivare dopo un forte trauma"
+    },
+    {
+      "id": 97622,
+      "answer": "F",
+      "evidence": "Può arrivare dopo un forte trauma, una grande perdita di sangue"
+    },
+    {
+      "id": 97623,
+      "answer": "F",
+      "evidence": "Lo shock è un pericolo vero per la salute"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

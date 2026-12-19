@@ -18,6 +18,7 @@ import {
   type SceneColor,
   type SceneLabel,
   type SceneState,
+  type SceneWeather,
 } from "@/lib/aula/scenes";
 import { armFrame, armRect, corePolygon, polyD, C, FAR, type Arm } from "@/lib/aula/scene-geometry";
 import { cx } from "@/components/sala-quiz/ui";
@@ -215,6 +216,16 @@ function SignCar({ cx, cls }: { cx: number; cls: string }) {
 
 /** Il segnale a bordo strada, disegnato come nella figura (larghezza ~96). */
 function SignGlyph({ icon }: { icon: RoadSign["icon"] }) {
+  if (icon === "triangolo") {
+    // Segnale mobile di pericolo: triangolo rosso col bordo, vuoto dentro, sul suo piedino.
+    return (
+      <g>
+        <path d="M0 -40 L38 26 L-38 26 Z" className={a.sceneTriangle} />
+        <path d="M0 -18 L18 14 L-18 14 Z" className={a.sceneTriangleIn} />
+        <path d="M-14 26 L-22 40 M14 26 L22 40" className={a.sceneTriangleFoot} />
+      </g>
+    );
+  }
   if (icon === "croce") {
     // Croce di Sant'Andrea: due bracci bianchi bordati di rosso.
     return (
@@ -264,15 +275,6 @@ function SignGlyph({ icon }: { icon: RoadSign["icon"] }) {
       <g>
         <circle r={46} className={a.sceneSignBlue} />
         <path d="M-30 -7 H8 V-20 L30 0 L8 20 V7 H-30 Z" className={a.sceneSignWhite} />
-      </g>
-    );
-  }
-  if (icon === "triangolo") {
-    // Segnale mobile di pericolo (triangolo) visto in pianta, appoggiato a terra: bordo rosso, interno bianco.
-    return (
-      <g>
-        <path d="M0 -26 L24 16 H-24 Z" fill="#d8382b" stroke="#d8382b" strokeWidth={3} strokeLinejoin="round" />
-        <path d="M0 -12 L12 9 H-12 Z" fill="#fff" />
       </g>
     );
   }
@@ -504,6 +506,8 @@ const PLAN_TONE: Record<PlanShape["tone"], string> = {
   zebra: a.scenePlanZebra,
   rails: a.sceneRail,
   stop: a.sceneStop,
+  puddle: a.scenePuddle,
+  ice: a.sceneIce,
 };
 const MARKING = new Set<PlanShape["tone"]>(["line", "dash", "zebra", "stop"]);
 function Plan({ board, shown }: { board: Extract<Board, { kind: "plan" }>; shown: number }) {
@@ -737,6 +741,65 @@ function Rider({ board, shown, state }: { board: Extract<Board, { kind: "rider" 
 }
 
 /** Cartello del limite di velocità: disco bianco, corona rossa, numero nero. */
+/**
+ * Il ferito disteso a terra, visto di lato, testa a sinistra (argomento 22).
+ * Le posizioni cambiano ruotando busto e gambe attorno all'anca, senza
+ * scatti: gambe sollevate su un appoggio (shock), busto sollevato contro uno
+ * zaino (trauma al torace). Sopra, a seconda dello stato: coperta, ferita
+ * col tampone e la mano che preme, la mano sul petto che sente il respiro.
+ */
+function Patient({ board, shown, state }: { board: Extract<Board, { kind: "patient" }>; shown: number; state: SceneState }) {
+  const on = state.on ?? {};
+  const fade = (k: string) => cx(a.riderGear, on[k] && a.riderGearOn);
+  return (
+    <>
+      <rect x={0} y={700} width={1000} height={300} className={a.sceneRoad} />
+      {/* Appoggi: sotto i piedi (gambe sollevate) e dietro la schiena (semiseduto). */}
+      <g className={fade("legsUp")}>
+        <rect x={790} y={600} width={120} height={100} rx={18} className={a.patientProp} />
+      </g>
+      <g className={fade("seated")}>
+        <path d="M300 700 L540 700 L540 690 Q420 520 330 540 Z" className={a.patientProp} />
+      </g>
+      {/* Gambe: ruotano attorno all'anca. */}
+      <g className={a.patientPart} style={{ transform: `rotate(${on.legsUp ? -14 : 0}deg)`, transformOrigin: "560px 650px" }}>
+        <path d="M560 650 L870 662" className={a.seatLimb} style={{ strokeWidth: 58 }} />
+        <rect x={858} y={612} width={34} height={70} rx={14} className={a.seatBody} />
+        <g className={fade("wound")}>
+          <ellipse cx={700} cy={640} rx={30} ry={14} className={a.patientWound} />
+        </g>
+        <g className={fade("gauze")}>
+          <rect x={662} y={620} width={78} height={34} rx={8} className={a.patientGauze} />
+        </g>
+        <g className={fade("blanket")}>
+          <path d="M560 612 H880 Q900 640 880 694 H560 Z" className={a.patientBlanket} />
+        </g>
+      </g>
+      {/* Busto, braccio e testa: si sollevano attorno all'anca. */}
+      <g className={a.patientPart} style={{ transform: `rotate(${on.seated ? 34 : 0}deg)`, transformOrigin: "560px 650px" }}>
+        <g className={cx(on.breath && a.patientBreath)} style={{ transformOrigin: "430px 694px" }}>
+          <rect x={290} y={606} width={290} height={88} rx={42} className={a.seatBody} />
+        </g>
+        <path d="M330 640 L520 676" className={a.seatLimb} style={{ strokeWidth: 38 }} />
+        <circle cx={236} cy={636} r={54} className={a.seatBody} />
+        <g className={fade("blanket")}>
+          <path d="M300 606 H570 V694 H300 Q284 650 300 606 Z" className={a.patientBlanket} />
+        </g>
+      </g>
+      {/* La mano di chi soccorre: preme sul tampone, o sente il respiro sul petto. */}
+      <g className={fade("press")}>
+        <path d="M720 260 L702 590" className={a.patientHelper} />
+        <rect x={668} y={570} width={70} height={46} rx={20} className={a.patientHand} />
+      </g>
+      <g className={fade("check")}>
+        <path d="M520 250 L506 578" className={a.patientHelper} />
+        <rect x={472} y={560} width={70} height={44} rx={20} className={a.patientHand} />
+      </g>
+      <Labels labels={board.labels} shown={shown} />
+    </>
+  );
+}
+
 function LimitSign({ x, y, r, n }: { x: number; y: number; r: number; n: number }) {
   return (
     <g transform={`translate(${x} ${y})`}>
@@ -934,6 +997,44 @@ const BEAM_SCALE: Record<SceneBeam, number> = { off: 0, low: 0.36, high: 1 };
  * disegnato sotto tutti i veicoli. Passare da corto a lungo è una scala sul
  * compositore (niente ridisegno del tracciato), morbida come le zone delle piante.
  */
+const RAIN = Array.from({ length: 70 }, (_, i) => ({ x: (i * 137) % 1040 - 20, y: (i * 251) % 1000, l: 26 + ((i * 7) % 18) }));
+const FLAKES = Array.from({ length: 80 }, (_, i) => ({ x: (i * 173) % 1000, y: (i * 389) % 1000, r: 3 + ((i * 5) % 4) }));
+
+/**
+ * Il tempo sulla pianta (argomento 21). Gli strati sono sempre montati e si
+ * accendono in dissolvenza: pioggia a righe che scendono, nebbia che copre il
+ * lontano (in alto) e lascia vedere il vicino, neve sulla strada con i fiocchi.
+ */
+function Weather({ weather, layer }: { weather: SceneWeather; layer: "under" | "over" }) {
+  // La nebbia copre anche i veicoli (il lontano non si vede); pioggia e neve stanno sotto.
+  if (layer === "over")
+    return (
+      <g pointerEvents="none" className={cx(a.weather, weather === "fog" && a.weatherOn)}>
+        <rect width="1000" height="1000" fill="url(#sceneFog)" />
+      </g>
+    );
+  return (
+    <g pointerEvents="none">
+      <g className={cx(a.weather, weather === "snow" && a.weatherOn)}>
+        <rect width="1000" height="1000" className={a.snowCover} />
+        <g className={a.snowFall}>
+          {FLAKES.map((f, i) => (
+            <circle key={i} cx={f.x} cy={f.y} r={f.r} className={a.snowFlake} />
+          ))}
+        </g>
+      </g>
+      <g className={cx(a.weather, weather === "rain" && a.weatherOn)}>
+        <rect width="1000" height="1000" className={a.rainWash} />
+        <g className={a.rainFall}>
+          {[0, 1000].map((dy) =>
+            RAIN.map((r, i) => <path key={`${dy}-${i}`} d={`M${r.x} ${r.y - dy} l-8 ${r.l}`} className={a.rainDrop} />),
+          )}
+        </g>
+      </g>
+    </g>
+  );
+}
+
 function Beam({ car, beam }: { car: SceneCar; beam: SceneBeam }) {
   const { len: L, wid: W } = VEHICLE[car.kind];
   const front = -L / 2 + 4;
@@ -1174,6 +1275,7 @@ export function SceneView({
   const active = shown > 0 ? stepCars(scene.steps[shown - 1]) : [];
   const done = shown >= scene.steps.length && moving.length === 0 && !busy.current;
   const state = stateAt(scene, shown);
+  const usesWeather = !!scene.initial?.weather || scene.steps.some((s) => s.state?.weather);
 
   const place = (id: string) => {
     const el = paths.current[id];
@@ -1200,6 +1302,11 @@ export function SceneView({
               <stop offset="0" className={a.sceneBeamNear} />
               <stop offset="1" className={a.sceneBeamFar} />
             </linearGradient>
+            <linearGradient id="sceneFog" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" className={a.fogNear} />
+              <stop offset="0.45" className={a.fogMid} />
+              <stop offset="1" className={a.fogFar} />
+            </linearGradient>
             <linearGradient id="sceneRearWash" x1="0" y1="1" x2="0" y2="0">
               <stop offset="0" className={a.sceneBeamFar} />
               <stop offset="1" className={a.sceneBeamNear} />
@@ -1216,8 +1323,11 @@ export function SceneView({
           {board.kind === "rear" ? <Rear board={board} shown={shown} state={state} /> : null}
           {board.kind === "seat" ? <Seat board={board} shown={shown} state={state} /> : null}
           {board.kind === "rider" ? <Rider board={board} shown={shown} state={state} /> : null}
+          {board.kind === "patient" ? <Patient board={board} shown={shown} state={state} /> : null}
           {board.kind === "licence" ? <Licence board={board} shown={shown} state={state} /> : null}
           {board.kind === "speedo" ? <Speedo board={board} shown={shown} state={state} /> : null}
+
+          {usesWeather ? <Weather weather={state.weather ?? "clear"} layer="under" /> : null}
 
           {scene.cars.map((c) =>
             c.rails ? (
@@ -1286,6 +1396,7 @@ export function SceneView({
               </g>
             );
           })}
+          {usesWeather ? <Weather weather={state.weather ?? "clear"} layer="over" /> : null}
         </svg>
         {figureUrl && !still ? (
           // La figura del quiz, nell'angolo vuoto del disegno.

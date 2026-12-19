@@ -1,0 +1,166 @@
+{
+  "topicSlug": "dopo-un-incidente",
+  "chapterNumber": 21,
+  "title": "Dopo un incidente",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 153, 161, 162, 189 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5 e parte II; domande ministeriali del codice 21007 per il modulo dell'assicurazione e per la parte sul veicolo in ordine, che le norme salvate non dicono; figure 132, 698 e 706 (da altri capitoli). Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "regole generali di comportamento in caso di incidente (collocazione dei segnali di pericolo e segnalazione dell'incidente) ed eventuali misure di assistenza agli infortunati"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "inc-fermarsi",
+      "text": "L'utente della strada, in caso di incidente comunque ricollegabile al suo comportamento, ha l'obbligo di fermarsi e di prestare l'assistenza occorrente a chi abbia subito danno alla persona.",
+      "source": "cds-art-189",
+      "ref": "art. 189 c. 1",
+      "quote": "L'utente della strada, in caso di incidente comunque ricollegabile al suo comportamento, ha l'obbligo di fermarsi e di prestare l'assistenza occorrente a coloro che, eventualmente, abbiano subito danno alla persona."
+    },
+    {
+      "id": "inc-tracce",
+      "text": "Le persone coinvolte in un incidente devono prendere ogni misura idonea a salvaguardare la sicurezza della circolazione e, compatibilmente con questa esigenza, adoperarsi perché non venga modificato lo stato dei luoghi e non vadano disperse le tracce utili ad accertare le responsabilità.",
+      "source": "cds-art-189",
+      "ref": "art. 189 c. 2",
+      "quote": "Le persone coinvolte in un incidente devono porre in atto ogni misura idonea a salvaguardare la sicurezza della circolazione e, compatibilmente con tale esigenza, adoperarsi affinchè non venga modificato lo stato dei luoghi e disperse le tracce utili per l'accertamento delle responsabilità."
+    },
+    {
+      "id": "inc-solo-cose",
+      "text": "Se dall'incidente sono derivati danni alle sole cose, i conducenti coinvolti devono inoltre, ove possibile, evitare intralcio alla circolazione, secondo l'art. 161.",
+      "source": "cds-art-189",
+      "ref": "art. 189 c. 3",
+      "quote": "Ove dall'incidente siano derivati danni alle sole cose, i conducenti e ogni altro utente della strada coinvolto devono inoltre, ove possibile, evitare intralcio alla circolazione, secondo le disposizioni dell'art. 161."
+    },
+    {
+      "id": "inc-ingombro",
+      "text": "Se la carreggiata è ingombra, il conducente deve liberare il transito per quanto possibile, spingendo il veicolo fuori della carreggiata o, se non è possibile, collocandolo sul margine destro e parallelo all'asse della carreggiata.",
+      "source": "cds-art-161",
+      "ref": "art. 161 c. 1",
+      "quote": "Nel caso di ingombro della carreggiata per avaria del veicolo, per caduta del carico o per qualsiasi altra causa, il conducente, al fine di evitare ogni pericolo per il traffico sopraggiungente, deve sollecitamente rendere libero per quanto possibile il transito provvedendo a rimuovere l'ingombro e a spingere il veicolo fuori della carreggiata o, se ciò non è possibile, a collocarlo sul margine destro della carreggiata e parallelamente all'asse di essa."
+    },
+    {
+      "id": "inc-generalita",
+      "text": "In ogni caso i conducenti devono fornire le proprie generalità e le altre informazioni utili, anche ai fini del risarcimento, alle persone danneggiate o, se queste non sono presenti, comunicarle loro nei modi possibili.",
+      "source": "cds-art-189",
+      "ref": "art. 189 c. 4",
+      "quote": "In ogni caso i conducenti devono, altresì, fornire le proprie generalità, nonché le altre informazioni utili, anche ai fini risarcitori, alle persone danneggiate o, se queste non sono presenti, comunicare loro nei modi possibili gli elementi sopraindicati."
+    },
+    {
+      "id": "inc-triangolo-quando",
+      "text": "Fuori dei centri abitati i veicoli, esclusi velocipedi, ciclomotori a due ruote e motocicli, fermi sulla carreggiata per qualsiasi motivo devono essere presegnalati con il segnale mobile di pericolo di notte, quando mancano o non funzionano le luci posteriori di posizione o di emergenza, e anche di giorno quando non possono essere visti a sufficiente distanza da chi arriva da dietro.",
+      "source": "cds-art-162",
+      "ref": "art. 162 c. 1",
+      "quote": "fuori dei centri abitati i veicoli, esclusi i velocipedi, i ciclomotori a due ruote e i motocicli, che per qualsiasi motivo siano fermi sulla carreggiata, di notte quando manchino o sianoinefficienti le luci posteriori di posizione o di emergenza e, in ogni caso, anche di giorno, quando non possono essere scorti a sufficiente distanza da coloro che sopraggiungono da tergo, devono essere presegnalati con il segnale mobile di pericolo, di cui i veicoli devono essere dotati."
+    },
+    {
+      "id": "inc-triangolo-forma",
+      "text": "Il segnale mobile di pericolo è triangolare, rivestito di materiale retroriflettente, con un sostegno che ne consente l'appoggio sul piano stradale in posizione quasi verticale.",
+      "source": "cds-art-162",
+      "ref": "art. 162 c. 2",
+      "quote": "Il segnale mobile di pericolo è di forma triangolare, rivestito di materiale retroriflettente e munito di un apposito sostegno che ne consenta l'appoggio sul piano stradale in posizione pressoché verticale in modo da garantirne la visibilità."
+    },
+    {
+      "id": "inc-giubbotto",
+      "text": "Nei casi del comma 1 il conducente non può scendere dal veicolo e circolare sulla strada senza aver indossato giubbotto o bretelle retroriflettenti ad alta visibilità.",
+      "source": "cds-art-162",
+      "ref": "art. 162 c. 4-ter",
+      "quote": "nei casi indicati al comma 1 è fatto divieto al conducente di scendere dal veicolo e circolare sulla strada senza avere indossato giubbotto o bretelle retroriflettenti ad alta visibilità"
+    },
+    {
+      "id": "inc-quattro-frecce",
+      "text": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo durante il tempo necessario a collocare e riprendere il segnale mobile di pericolo, dove questo serve.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 7 lett. b",
+      "quote": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo: … b) durante il tempo necessario a collocare e riprendere il segnale mobile di pericolo ove questo sia necessario;"
+    },
+    {
+      "id": "inc-guasti",
+      "text": "Chi guida un veicolo a motore deve saper individuare i principali guasti tecnici del proprio veicolo, in particolare quelli che possono avere ripercussioni sulla sicurezza, e porvi adeguato rimedio.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II parte II",
+      "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze, capacità e comportamenti … individuare i principali guasti tecnici nel proprio veicolo, in particolare quelli che potrebbero avere ripercussioni sulla sicurezza, e porvi adeguato rimedio"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Se resti coinvolto in un incidente, prima ti fermi. Poi aiuti chi si è fatto male, metti in sicurezza la strada e lasci i tuoi dati a chi ha subito il danno."
+    },
+    {
+      "type": "heading",
+      "text": "Fermarsi e aiutare"
+    },
+    {
+      "type": "text",
+      "text": "Se l'incidente è legato a come guidavi, devi fermarti e dare ai feriti l'assistenza che serve. Poi proteggi la sicurezza del traffico e, per quanto questa lo permette, non cambiare la scena: le tracce servono a capire come è andata. Coprire l'auto con un telo non serve."
+    },
+    {
+      "type": "text",
+      "text": "Con soli danni alle cose, dove puoi non intralciare: spingi l'auto fuori dalla carreggiata o, se non si può, sul margine destro, parallela alla strada. Il marciapiede è dei pedoni."
+    },
+    {
+      "type": "heading",
+      "text": "Il triangolo"
+    },
+    {
+      "type": "text",
+      "text": "Il segnale mobile di pericolo è il triangolo rifrangente: si appoggia sull'asfalto, quasi in verticale, per avvisare chi arriva da dietro. Non va sul lunotto e lo riprendi prima di ripartire."
+    },
+    {
+      "type": "text",
+      "text": "È obbligatorio fuori dai centri abitati, con l'auto ferma sulla carreggiata: di notte se mancano o non funzionano le luci posteriori di posizione o di emergenza, e anche di giorno se chi arriva non ti vede a distanza sufficiente. Non vale solo di notte, e nei centri abitati quest'obbligo non c'è."
+    },
+    {
+      "type": "text",
+      "text": "Mentre lo metti e lo riprendi accendi le quattro frecce, e scendi solo con giubbotto o bretelle ad alta visibilità."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/698.gif",
+      "name": "Spia delle quattro frecce accese (segnalazione luminosa di pericolo)",
+      "explanation": "Ti dice che le quattro frecce sono accese: vanno azionate, per esempio, mentre metti e riprendi il triangolo."
+    },
+    {
+      "type": "heading",
+      "text": "Dati e assicurazione"
+    },
+    {
+      "type": "text",
+      "text": "Dai a chi ha subito il danno le tue generalità e le informazioni utili al risarcimento, come patente, targa e assicurazione; se non c'è, fagliele avere come puoi. Per la denuncia all'assicurazione puoi usare il modulo prestampato della tua compagnia, la constatazione amichevole."
+    },
+    {
+      "type": "heading",
+      "text": "Un veicolo in ordine"
+    },
+    {
+      "type": "text",
+      "text": "Prima di partire: i guasti che toccano la sicurezza vanno riconosciuti e riparati. La pompa di iniezione la sistema l'officina, non tu. I freni che tirano da una parte si riparano: correggere con lo sterzo non basta. La spia rossa dell'olio accesa non è normale: la pressione è insufficiente, fai controllare."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/706.gif",
+      "name": "Spia di pressione insufficiente dell'olio motore",
+      "explanation": "Ti avvisa che la pressione dell'olio motore è insufficiente."
+    },
+    {
+      "type": "text",
+      "text": "Non aumentare la cilindrata né ritoccare la centralina per avere più prestazioni. Su strada sdrucciolevole non frenare a fondo: le ruote si bloccano e scivoli. E più vai veloce, più metri fai mentre reagisci."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Coinvolto in un incidente: ti fermi, aiuti i feriti, non cambi la scena e dai i tuoi dati.",
+        "Triangolo appoggiato sulla strada, non sul lunotto: obbligatorio fuori dai centri abitati, di notte senza luci posteriori e anche di giorno se non ti vedono in tempo.",
+        "Spia rossa dell'olio accesa = guasto; freni squilibrati si riparano; motore e centralina non si ritoccano."
+      ]
+    }
+  ]
+}

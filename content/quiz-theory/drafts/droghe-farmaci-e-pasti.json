@@ -1,0 +1,95 @@
+{
+  "topicSlug": "droghe-farmaci-e-pasti",
+  "chapterNumber": 22,
+  "title": "Droghe, farmaci e pasti pesanti",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 186 e 187 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.2 e parte II; domande ministeriali dei codici 22003, 22004, 22005 per gli effetti di droghe, farmaci e pasti pesanti, che le fonti non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.2",
+      "quote": "cambiamenti nel comportamento al volante indotti da alcool, droghe, medicinali, stati d'animo e affaticamento"
+    },
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II parte II",
+      "quote": "tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), rimanendo così nel pieno possesso di tutte le facoltà necessarie per garantire la sicurezza della guida"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "df-fattori",
+      "text": "Chi guida un veicolo a motore deve in ogni momento possedere i comportamenti che gli permettono di tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), restando nel pieno possesso delle facoltà necessarie per la sicurezza della guida.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II parte II",
+      "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze, capacità e comportamenti … in modo da poter: … tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), rimanendo così nel pieno possesso di tutte le facoltà necessarie per garantire la sicurezza della guida"
+    },
+    {
+      "id": "df-stupefacenti",
+      "text": "Chiunque guida dopo aver assunto sostanze stupefacenti o psicotrope è punito con l'ammenda e con l'arresto da sei mesi a un anno; all'accertamento del reato consegue la sospensione della patente da uno a due anni.",
+      "source": "cds-art-187",
+      "ref": "art. 187 c. 1",
+      "quote": "Chiunque guida … dopo aver assunto sostanze stupefacenti o psicotrope è punito con l'ammenda da euro 1.500 a euro 6.000 e l'arresto da sei mesi ad un anno. All'accertamento del reato consegue in ogni caso la sanzione amministrativa accessoria della sospensione della patente di guida da uno a due anni."
+    },
+    {
+      "id": "df-alcol",
+      "text": "È vietato guidare in stato di ebbrezza in conseguenza dell'uso di bevande alcoliche.",
+      "source": "cds-art-186",
+      "ref": "art. 186 c. 1",
+      "quote": "È vietato guidare in stato di ebbrezza in conseguenza dell'uso di bevande alcoliche."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Non c'è solo l'alcol. Droghe, alcuni farmaci e perfino un pranzo troppo abbondante possono toglierti lucidità al volante. Prima di partire devi tenere conto di tutto quello che può cambiare il tuo modo di guidare, e sapere cosa invece non conta."
+    },
+    {
+      "type": "heading",
+      "text": "Droghe"
+    },
+    {
+      "type": "text",
+      "text": "Hashish e marijuana, eroina e cocaina, LSD, ecstasy e anfetamine: tutte queste sostanze compromettono la capacità di guidare. Alterano quello che vedi, rallentano le reazioni e falsano il giudizio, anche quando ti sembra di stare benissimo."
+    },
+    {
+      "type": "text",
+      "text": "Guidare dopo aver assunto stupefacenti è un reato: rischi l'ammenda, l'arresto da sei mesi a un anno e la sospensione della patente da uno a due anni."
+    },
+    {
+      "type": "heading",
+      "text": "Farmaci"
+    },
+    {
+      "type": "text",
+      "text": "Alcuni farmaci contengono sostanze che riducono la capacità di guidare: in particolare certi sedativi, che danno sonnolenza, e gli antidepressivi. Prima di metterti al volante leggi il foglietto illustrativo e chiedi al medico. Se ci aggiungi l'alcol, gli effetti si sommano."
+    },
+    {
+      "type": "heading",
+      "text": "A tavola"
+    },
+    {
+      "type": "text",
+      "text": "Un pasto pesante ed eccessivo è sconsigliato prima di guidare: i cibi difficili da digerire abbassano l'attenzione e allungano i tempi di reazione. E un superalcolico resta pericoloso anche se lo bevi durante un pranzo abbondante: il cibo non lo rende innocuo."
+    },
+    {
+      "type": "text",
+      "text": "Caffè amaro, bibite gassate, integratori di sali minerali e integratori alimentari, invece, non compromettono l'idoneità alla guida."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Hashish, marijuana, LSD, anfetamine, eroina e cocaina compromettono la guida.",
+        "Certi sedativi e gli antidepressivi possono renderti non idoneo a guidare.",
+        "Pasto pesante: meno attenzione e reazioni più lente; il superalcolico a tavola resta pericoloso.",
+        "Caffè, bibite gassate e integratori non compromettono l'idoneità alla guida."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "topicSlug": "ferite-emorragie-e-occhi",
+  "chapterNumber": 22,
+  "title": "Ferite, emorragie e occhi",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 189 c. 1 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 22009, 22010, 22011 per la condotta di primo soccorso, che le norme salvate non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "regole generali di comportamento in caso di incidente (collocazione dei segnali di pericolo e segnalazione dell'incidente) ed eventuali misure di assistenza agli infortunati"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "fe-fermarsi",
+      "text": "L'utente della strada, in caso di incidente comunque ricollegabile al suo comportamento, ha l'obbligo di fermarsi e di prestare l'assistenza occorrente a chi abbia subito danno alla persona.",
+      "source": "cds-art-189",
+      "ref": "art. 189 c. 1",
+      "quote": "L'utente della strada, in caso di incidente comunque ricollegabile al suo comportamento, ha l'obbligo di fermarsi e di prestare l'assistenza occorrente a coloro che, eventualmente, abbiano subito danno alla persona."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Se l'incidente è legato a come guidavi, devi fermarti e dare ai feriti l'assistenza che serve. Davanti a una ferita il tuo compito è fermare il sangue e proteggerla finché arrivano i soccorsi."
+    },
+    {
+      "type": "heading",
+      "text": "Una ferita che sanguina"
+    },
+    {
+      "type": "text",
+      "text": "Coprila e tamponala con garze sterili o, se non le hai, con un panno il più pulito possibile: così il sangue si ferma. Lasciarla scoperta non aiuta. Se è sporca di terra, lavala presto con acqua pulita; l'acqua calda non ferma il sangue."
+    },
+    {
+      "type": "text",
+      "text": "Se nella ferita c'è qualcosa conficcato, come una scheggia, non toglierlo: lo lasci dov'è e copri intorno."
+    },
+    {
+      "type": "heading",
+      "text": "Emorragia abbondante"
+    },
+    {
+      "type": "text",
+      "text": "Se il sangue esce in abbondanza, agisci subito: premi sulla ferita con materiale pulito, meglio se sterile, e se è su un braccio o una gamba tienilo sollevato. Intanto chiama i soccorsi: medicare e basta non è sufficiente."
+    },
+    {
+      "type": "text",
+      "text": "Fai sedere o sdraiare il ferito mentre aspetti, e non farlo camminare. Un po' d'acqua a chi è cosciente non è vietata in assoluto; a chi è incosciente invece non dai niente da bere, né acqua né tè."
+    },
+    {
+      "type": "heading",
+      "text": "Qualcosa nell'occhio"
+    },
+    {
+      "type": "text",
+      "text": "Se una scheggia di vetro, legno o altro entra in un occhio, non provare a toglierla e non massaggiare la palpebra. Benda l'occhio senza fare altre manovre e digli di non toccarlo, fino all'intervento dello specialista. Non costringerlo a tenere gli occhi aperti."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Ferita che sanguina: la copri e la tamponi con materiale pulito, senza togliere gli oggetti conficcati.",
+        "Emorragia abbondante: premi subito, chiami i soccorsi, il ferito sta seduto o sdraiato; niente da bere solo se è incosciente.",
+        "Corpo estraneo nell'occhio: bendi senza toccare né togliere niente."
+      ]
+    }
+  ]
+}

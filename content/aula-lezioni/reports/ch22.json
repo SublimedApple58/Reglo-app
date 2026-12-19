@@ -1,0 +1,137 @@
+{
+  "gate": "aula-gate-v1",
+  "chapterNumber": 22,
+  "checkedAt": "2026-12-19T00:19:07.580Z",
+  "contentHash": "d8af005ef9d06e2a30d1232d770d6288b927de8dbb86845dda3cb30b561da394",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "slides": 15,
+  "quotes": {
+    "found": 13,
+    "total": 13,
+    "items": [
+      {
+        "claim": "al-fattori",
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II parte II",
+        "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze, capacità e comportamenti … in modo da poter: … tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), rimanendo così nel pieno possesso di tutte le facoltà necessarie per garantire la sicurezza della guida",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "claim": "al-soglia",
+        "source": "cds-art-186",
+        "ref": "art. 186 c. 6",
+        "quote": "Qualora dall'accertamento di cui ai commi 4 o 5 risulti un valore corrispondente ad un tasso alcoolemico superiore a 0,5 grammi per litro (g/l), l'interessato è considerato in stato di ebbrezza ai fini dell'applicazione delle sanzioni di cui al comma 2.",
+        "textHash": "096c9fb81ecc5ff5a13ad4e8132e5965a01eb188822ff874a1e60534a060ec68",
+        "found": true
+      },
+      {
+        "claim": "al-neopatentati",
+        "source": "cds-art-186-bis",
+        "ref": "art. 186-bis c. 1 lett. a",
+        "quote": "È vietato guidare dopo aver assunto bevande alcoliche e sotto l'influenza di queste per: a) i conducenti di età inferiore a ventuno anni e i conducenti nei primi tre anni dal conseguimento della patente di guida di categoria B",
+        "textHash": "d02b953400a3018d2d9da973d5d0837fee4d27110e12ead7bf3d423aab64e7cf",
+        "found": true
+      },
+      {
+        "claim": "al-arresto",
+        "source": "cds-art-186",
+        "ref": "art. 186 c. 2 lett. b",
+        "quote": "Chiunque guida in stato di ebbrezza è punito, ove il fatto non costituisca più grave reato: … b) con l'ammenda da euro 800 a euro 3.200 e l'arresto fino a sei mesi, qualora sia stato accertato un valore corrispondente ad un tasso alcolemico superiore a 0,8 e non superiore a 1,5 grammi per litro (g/l). All'accertamento del reato consegue in ogni caso la sanzione amministrativa accessoria della sospensione della patente di guida da sei mesi ad un anno",
+        "textHash": "096c9fb81ecc5ff5a13ad4e8132e5965a01eb188822ff874a1e60534a060ec68",
+        "found": true
+      },
+      {
+        "claim": "al-arresto-alto",
+        "source": "cds-art-186",
+        "ref": "art. 186 c. 2 lett. c",
+        "quote": "Chiunque guida in stato di ebbrezza è punito, ove il fatto non costituisca più grave reato: … c) con l'ammenda da euro 1.500 a euro 6.000, l'arresto da sei mesi ad un anno, qualora sia stato accertato un valore corrispondente ad un tasso alcolemico superiore a 1,5 grammi per litro (g/l). … All'accertamento del reato consegue in ogni caso la sanzione amministrativa accessoria della sospensione della patente di guida da uno a due anni.",
+        "textHash": "096c9fb81ecc5ff5a13ad4e8132e5965a01eb188822ff874a1e60534a060ec68",
+        "found": true
+      },
+      {
+        "claim": "al-divieto",
+        "source": "cds-art-186",
+        "ref": "art. 186 c. 1",
+        "quote": "È vietato guidare in stato di ebbrezza in conseguenza dell'uso di bevande alcoliche.",
+        "textHash": "096c9fb81ecc5ff5a13ad4e8132e5965a01eb188822ff874a1e60534a060ec68",
+        "found": true
+      },
+      {
+        "claim": "al-chiunque",
+        "source": "cds-art-186",
+        "ref": "art. 186 c. 2",
+        "quote": "Chiunque guida in stato di ebbrezza è punito, ove il fatto non costituisca più grave reato",
+        "textHash": "096c9fb81ecc5ff5a13ad4e8132e5965a01eb188822ff874a1e60534a060ec68",
+        "found": true
+      },
+      {
+        "claim": "al-fascia-bassa",
+        "source": "cds-art-186",
+        "ref": "art. 186 c. 2 lett. a",
+        "quote": "Chiunque guida in stato di ebbrezza è punito, ove il fatto non costituisca più grave reato: … con la sanzione amministrativa del pagamento di una somma … tasso alcolemico superiore a 0,5 e non superiore a 0,8 grammi per litro (g/l). All'accertamento della violazione consegue la sanzione amministrativa accessoria della sospensione della patente di guida da tre a sei mesi",
+        "textHash": "096c9fb81ecc5ff5a13ad4e8132e5965a01eb188822ff874a1e60534a060ec68",
+        "found": true
+      },
+      {
+        "claim": "df-stupefacenti",
+        "source": "cds-art-187",
+        "ref": "art. 187 c. 1",
+        "quote": "Chiunque guida … dopo aver assunto sostanze stupefacenti o psicotrope è punito con l'ammenda da euro 1.500 a euro 6.000 e l'arresto da sei mesi ad un anno. All'accertamento del reato consegue in ogni caso la sanzione amministrativa accessoria della sospensione della patente di guida da uno a due anni.",
+        "textHash": "4a3578e5ba4380a5ffbb2a049905eb81a501072f2e2d0a8af22e639d43e64b5f",
+        "found": true
+      },
+      {
+        "claim": "df-alcol",
+        "source": "cds-art-186",
+        "ref": "art. 186 c. 1",
+        "quote": "È vietato guidare in stato di ebbrezza in conseguenza dell'uso di bevande alcoliche.",
+        "textHash": "096c9fb81ecc5ff5a13ad4e8132e5965a01eb188822ff874a1e60534a060ec68",
+        "found": true
+      },
+      {
+        "claim": "sl-fattori",
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II parte II",
+        "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze, capacità e comportamenti … in modo da poter: … tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), rimanendo così nel pieno possesso di tutte le facoltà necessarie per garantire la sicurezza della guida",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "claim": "sl-distanza",
+        "source": "cds-art-149",
+        "ref": "art. 149 c. 1",
+        "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono.",
+        "textHash": "047aec1b3c32ab889f40d66c90ec530606b0e5cc113c4bb0c4d2d0e1fb9dea9f",
+        "found": true
+      },
+      {
+        "claim": "sf-fermarsi",
+        "source": "cds-art-189",
+        "ref": "art. 189 c. 1",
+        "quote": "L'utente della strada, in caso di incidente comunque ricollegabile al suo comportamento, ha l'obbligo di fermarsi e di prestare l'assistenza occorrente a coloro che, eventualmente, abbiano subito danno alla persona.",
+        "textHash": "8fa22b31565b0aff0134e73ba6b191d0e4e55ff5212390c414e3a355ec94c3c6",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 26,
+    "total": 26,
+    "notSupported": []
+  },
+  "warnings": [
+    "slide sanzioni-alcol: 29 parole a schermo (riferimento 20)"
+  ],
+  "failures": [],
+  "verifierUsage": {
+    "calls": 2,
+    "inputTokens": 20057,
+    "outputTokens": 3020,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1388
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "chapterNumber": 22,
+  "title": "Idoneità alla guida e primo soccorso",
+  "generatedBy": "pipeline:claude-opus-5-5/aula-v1",
+  "slides": [
+    {
+      "id": "copertina",
+      "kind": "cover",
+      "title": "Idoneità e primo soccorso",
+      "text": "Alcol, droghe, stanchezza, vista: e cosa fai se trovi un ferito."
+    },
+    {
+      "id": "pronto-alla-guida",
+      "kind": "concept",
+      "title": "Pronto alla guida",
+      "points": [
+        "Alcol, stanchezza, vista: ne tieni conto",
+        "Nel pieno possesso delle tue facoltà"
+      ],
+      "codes": [
+        "22001",
+        "22021"
+      ],
+      "claims": [
+        "al-fattori"
+      ]
+    },
+    {
+      "id": "alcol-limiti",
+      "kind": "family",
+      "title": "Alcol: i limiti",
+      "points": [
+        "Oltre 0,5 g/l: stato di ebbrezza",
+        "Sotto i 21 anni e neopatentati B: zero",
+        "Oltre 0,8 g/l: anche l'arresto"
+      ],
+      "codes": [
+        "22002",
+        "22006"
+      ],
+      "claims": [
+        "al-soglia",
+        "al-neopatentati",
+        "al-arresto",
+        "al-arresto-alto"
+      ]
+    },
+    {
+      "id": "riflessi",
+      "kind": "concept",
+      "title": "L'alcol e i riflessi",
+      "text": "Vietato guidare in stato di ebbrezza: chiunque guida così è punito.",
+      "scene": "scena:22-riflessi",
+      "codes": [
+        "22020",
+        "22006"
+      ],
+      "claims": [
+        "al-divieto",
+        "al-chiunque"
+      ]
+    },
+    {
+      "id": "sanzioni-alcol",
+      "kind": "family",
+      "title": "Patente sospesa",
+      "points": [
+        "Da 0,5 a 0,8 g/l: da tre a sei mesi",
+        "Da 0,8 a 1,5 g/l: da sei mesi a un anno",
+        "Oltre 1,5 g/l: da uno a due anni"
+      ],
+      "codes": [
+        "22002"
+      ],
+      "claims": [
+        "al-fascia-bassa",
+        "al-arresto",
+        "al-arresto-alto"
+      ]
+    },
+    {
+      "id": "droghe",
+      "kind": "family",
+      "title": "Droghe e alcol",
+      "points": [
+        "Droghe: arresto e patente sospesa",
+        "Alcol: vietato guidare in ebbrezza"
+      ],
+      "codes": [
+        "22003",
+        "22004",
+        "22005"
+      ],
+      "claims": [
+        "df-stupefacenti",
+        "df-alcol"
+      ]
+    },
+    {
+      "id": "stanchezza",
+      "kind": "concept",
+      "title": "Quando arriva la stanchezza",
+      "points": [
+        "Ne tieni conto alla guida",
+        "Distanza per fermarti in tempo"
+      ],
+      "scene": "scena:22-piazzola",
+      "codes": [
+        "22001"
+      ],
+      "claims": [
+        "sl-fattori",
+        "sl-distanza"
+      ]
+    },
+    {
+      "id": "vista",
+      "kind": "family",
+      "title": "Disturbi della vista",
+      "text": "Anche i disturbi della vista sono un fattore di cui tenere conto alla guida.",
+      "codes": [
+        "22021"
+      ],
+      "claims": [
+        "sl-fattori"
+      ]
+    },
+    {
+      "id": "soccorrere",
+      "kind": "concept",
+      "title": "Soccorrere i feriti",
+      "text": "Incidente legato al tuo comportamento: ti fermi e presti assistenza ai feriti.",
+      "codes": [
+        "22007",
+        "22008",
+        "22018"
+      ],
+      "claims": [
+        "sf-fermarsi"
+      ]
+    },
+    {
+      "id": "shock",
+      "kind": "family",
+      "title": "Assistere il ferito",
+      "scene": "scena:22-shock",
+      "codes": [
+        "22012",
+        "22013",
+        "22019"
+      ],
+      "claims": [
+        "sf-fermarsi"
+      ]
+    },
+    {
+      "id": "emorragia",
+      "kind": "family",
+      "title": "Assistenza al ferito",
+      "scene": "scena:22-emorragia",
+      "codes": [
+        "22009",
+        "22010",
+        "22011"
+      ],
+      "claims": [
+        "sf-fermarsi"
+      ]
+    },
+    {
+      "id": "incosciente",
+      "kind": "family",
+      "title": "Prestare assistenza",
+      "scene": "scena:22-incosciente",
+      "codes": [
+        "22014"
+      ],
+      "claims": [
+        "sf-fermarsi"
+      ]
+    },
+    {
+      "id": "torace",
+      "kind": "family",
+      "title": "L'assistenza occorrente",
+      "scene": "scena:22-torace",
+      "codes": [
+        "22015",
+        "22016",
+        "22017"
+      ],
+      "claims": [
+        "sf-fermarsi"
+      ]
+    },
+    {
+      "id": "le-3-cose-da-ricordare",
+      "kind": "recap",
+      "title": "Le 3 cose da ricordare",
+      "points": [
+        "Oltre 0,5 g/l: stato di ebbrezza",
+        "Neopatentati: zero alcol",
+        "Incidente per causa tua: soccorri"
+      ],
+      "claims": [
+        "al-soglia",
+        "al-neopatentati",
+        "sf-fermarsi"
+      ]
+    },
+    {
+      "id": "quiz-in-classe",
+      "kind": "quiz",
+      "title": "Quiz in classe"
+    }
+  ],
+  "claims": [
+    {
+      "id": "al-fattori",
+      "text": "Chi guida un veicolo a motore deve in ogni momento possedere i comportamenti che gli permettono di tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), restando nel pieno possesso delle facoltà necessarie per la sicurezza della guida.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II parte II",
+      "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze, capacità e comportamenti … in modo da poter: … tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), rimanendo così nel pieno possesso di tutte le facoltà necessarie per garantire la sicurezza della guida"
+    },
+    {
+      "id": "al-soglia",
+      "text": "Se dall'accertamento risulta un tasso alcolemico superiore a 0,5 grammi per litro, l'interessato è considerato in stato di ebbrezza ai fini delle sanzioni.",
+      "source": "cds-art-186",
+      "ref": "art. 186 c. 6",
+      "quote": "Qualora dall'accertamento di cui ai commi 4 o 5 risulti un valore corrispondente ad un tasso alcoolemico superiore a 0,5 grammi per litro (g/l), l'interessato è considerato in stato di ebbrezza ai fini dell'applicazione delle sanzioni di cui al comma 2."
+    },
+    {
+      "id": "al-neopatentati",
+      "text": "È vietato guidare dopo aver assunto bevande alcoliche e sotto l'influenza di queste per i conducenti con meno di ventuno anni e per quelli nei primi tre anni dal conseguimento della patente B.",
+      "source": "cds-art-186-bis",
+      "ref": "art. 186-bis c. 1 lett. a",
+      "quote": "È vietato guidare dopo aver assunto bevande alcoliche e sotto l'influenza di queste per: a) i conducenti di età inferiore a ventuno anni e i conducenti nei primi tre anni dal conseguimento della patente di guida di categoria B"
+    },
+    {
+      "id": "al-arresto",
+      "text": "Chi guida in stato di ebbrezza con un tasso alcolemico superiore a 0,8 e non superiore a 1,5 g/l, se il fatto non costituisce un reato più grave, è punito con l'ammenda e l'arresto fino a sei mesi, e la patente è sospesa da sei mesi a un anno.",
+      "source": "cds-art-186",
+      "ref": "art. 186 c. 2 lett. b",
+      "quote": "Chiunque guida in stato di ebbrezza è punito, ove il fatto non costituisca più grave reato: … b) con l'ammenda da euro 800 a euro 3.200 e l'arresto fino a sei mesi, qualora sia stato accertato un valore corrispondente ad un tasso alcolemico superiore a 0,8 e non superiore a 1,5 grammi per litro (g/l). All'accertamento del reato consegue in ogni caso la sanzione amministrativa accessoria della sospensione della patente di guida da sei mesi ad un anno"
+    },
+    {
+      "id": "al-arresto-alto",
+      "text": "Chi guida in stato di ebbrezza con un tasso alcolemico superiore a 1,5 g/l, se il fatto non costituisce un reato più grave, è punito con l'ammenda e l'arresto da sei mesi a un anno, e la patente è sospesa da uno a due anni.",
+      "source": "cds-art-186",
+      "ref": "art. 186 c. 2 lett. c",
+      "quote": "Chiunque guida in stato di ebbrezza è punito, ove il fatto non costituisca più grave reato: … c) con l'ammenda da euro 1.500 a euro 6.000, l'arresto da sei mesi ad un anno, qualora sia stato accertato un valore corrispondente ad un tasso alcolemico superiore a 1,5 grammi per litro (g/l). … All'accertamento del reato consegue in ogni caso la sanzione amministrativa accessoria della sospensione della patente di guida da uno a due anni."
+    },
+    {
+      "id": "al-divieto",
+      "text": "È vietato guidare in stato di ebbrezza in conseguenza dell'uso di bevande alcoliche.",
+      "source": "cds-art-186",
+      "ref": "art. 186 c. 1",
+      "quote": "È vietato guidare in stato di ebbrezza in conseguenza dell'uso di bevande alcoliche."
+    },
+    {
+      "id": "al-chiunque",
+      "text": "Chiunque guida in stato di ebbrezza è punito, se il fatto non costituisce un reato più grave.",
+      "source": "cds-art-186",
+      "ref": "art. 186 c. 2",
+      "quote": "Chiunque guida in stato di ebbrezza è punito, ove il fatto non costituisca più grave reato"
+    },
+    {
+      "id": "al-fascia-bassa",
+      "text": "Chi guida in stato di ebbrezza con un tasso alcolemico superiore a 0,5 e non superiore a 0,8 g/l, se il fatto non costituisce un reato più grave, è punito con una sanzione amministrativa pecuniaria e con la sospensione della patente da tre a sei mesi.",
+      "source": "cds-art-186",
+      "ref": "art. 186 c. 2 lett. a",
+      "quote": "Chiunque guida in stato di ebbrezza è punito, ove il fatto non costituisca più grave reato: … con la sanzione amministrativa del pagamento di una somma … tasso alcolemico superiore a 0,5 e non superiore a 0,8 grammi per litro (g/l). All'accertamento della violazione consegue la sanzione amministrativa accessoria della sospensione della patente di guida da tre a sei mesi"
+    },
+    {
+      "id": "df-stupefacenti",
+      "text": "Chiunque guida dopo aver assunto sostanze stupefacenti o psicotrope è punito con l'ammenda e con l'arresto da sei mesi a un anno; all'accertamento del reato consegue la sospensione della patente da uno a due anni.",
+      "source": "cds-art-187",
+      "ref": "art. 187 c. 1",
+      "quote": "Chiunque guida … dopo aver assunto sostanze stupefacenti o psicotrope è punito con l'ammenda da euro 1.500 a euro 6.000 e l'arresto da sei mesi ad un anno. All'accertamento del reato consegue in ogni caso la sanzione amministrativa accessoria della sospensione della patente di guida da uno a due anni."
+    },
+    {
+      "id": "df-alcol",
+      "text": "È vietato guidare in stato di ebbrezza in conseguenza dell'uso di bevande alcoliche.",
+      "source": "cds-art-186",
+      "ref": "art. 186 c. 1",
+      "quote": "È vietato guidare in stato di ebbrezza in conseguenza dell'uso di bevande alcoliche."
+    },
+    {
+      "id": "sl-fattori",
+      "text": "Chi guida un veicolo a motore deve in ogni momento possedere i comportamenti che gli permettono di tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), restando nel pieno possesso delle facoltà necessarie per la sicurezza della guida.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II parte II",
+      "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze, capacità e comportamenti … in modo da poter: … tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), rimanendo così nel pieno possesso di tutte le facoltà necessarie per garantire la sicurezza della guida"
+    },
+    {
+      "id": "sl-distanza",
+      "text": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale da garantire in ogni caso l'arresto tempestivo e da evitare collisioni.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    },
+    {
+      "id": "sf-fermarsi",
+      "text": "L'utente della strada, in caso di incidente comunque ricollegabile al suo comportamento, ha l'obbligo di fermarsi e di prestare l'assistenza occorrente a chi abbia subito danno alla persona.",
+      "source": "cds-art-189",
+      "ref": "art. 189 c. 1",
+      "quote": "L'utente della strada, in caso di incidente comunque ricollegabile al suo comportamento, ha l'obbligo di fermarsi e di prestare l'assistenza occorrente a coloro che, eventualmente, abbiano subito danno alla persona."
+    }
+  ]
+}

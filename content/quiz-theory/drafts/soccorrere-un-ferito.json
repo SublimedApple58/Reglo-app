@@ -1,0 +1,79 @@
+{
+  "topicSlug": "soccorrere-un-ferito",
+  "chapterNumber": 22,
+  "title": "Soccorrere un ferito",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 189 c. 1 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 22007, 22008, 22018 per la condotta di primo soccorso, che le norme salvate non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "regole generali di comportamento in caso di incidente (collocazione dei segnali di pericolo e segnalazione dell'incidente) ed eventuali misure di assistenza agli infortunati"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sf-fermarsi",
+      "text": "L'utente della strada, in caso di incidente comunque ricollegabile al suo comportamento, ha l'obbligo di fermarsi e di prestare l'assistenza occorrente a chi abbia subito danno alla persona.",
+      "source": "cds-art-189",
+      "ref": "art. 189 c. 1",
+      "quote": "L'utente della strada, in caso di incidente comunque ricollegabile al suo comportamento, ha l'obbligo di fermarsi e di prestare l'assistenza occorrente a coloro che, eventualmente, abbiano subito danno alla persona."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Davanti a un ferito della strada, aiutarlo subito può salvargli la vita ed evitare che si faccia ancora più male. Non devi essere un medico: ti bastano pochi gesti giusti, fatti in fretta, mentre arriva l'ambulanza."
+    },
+    {
+      "type": "heading",
+      "text": "Un obbligo di legge"
+    },
+    {
+      "type": "text",
+      "text": "Se resti coinvolto in un incidente legato a come guidavi, devi fermarti e dare l'assistenza che serve a chi si è fatto male. Andartene subito dal posto è proprio quello che non devi fare."
+    },
+    {
+      "type": "text",
+      "text": "Soccorrere un ferito non è solo un dovere morale: la legge te lo chiede. Non tocca soltanto a medici e infermieri, e non solo quando l'incidente ti sembra grave. Non sono una scusa nemmeno il traffico che rallenta o la paura per te: prima metti in sicurezza te stesso e la scena, poi aiuti."
+    },
+    {
+      "type": "heading",
+      "text": "A cosa serve"
+    },
+    {
+      "type": "text",
+      "text": "Il primo soccorso serve a tenere in vita il ferito con interventi semplici e immediati, e ad assisterlo come meglio puoi finché arriva il soccorso medico. Non serve a sapere come è successo l'incidente, né a chiedergli nome e cognome."
+    },
+    {
+      "type": "text",
+      "text": "Per prima cosa guarda bene la situazione: auto che arrivano, fumo, benzina a terra. Proteggi i feriti da questi pericoli e chiama i soccorsi."
+    },
+    {
+      "type": "heading",
+      "text": "Cosa fai e cosa no"
+    },
+    {
+      "type": "text",
+      "text": "Aiuti secondo quello che sai e puoi fare, senza decisioni da medico: niente farmaci. Evita che il ferito subisca altri danni o gesti sbagliati. Non lo sposti per forza: lo allontani solo se dove si trova corre un pericolo."
+    },
+    {
+      "type": "text",
+      "text": "Non devi aspettare la polizia per toccarlo e aiutarlo, e non resti fermo ad aspettare i soccorsi senza fare niente."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Soccorrere è un obbligo di legge, non solo morale, e non riguarda solo medici o incidenti gravi.",
+        "Scopo: tenerlo in vita e assisterlo fino all'arrivo dei medici, non chiedergli come è andata.",
+        "Non lo sposti in ogni caso, non aspetti la polizia per aiutarlo e non gli dai farmaci."
+      ]
+    }
+  ]
+}

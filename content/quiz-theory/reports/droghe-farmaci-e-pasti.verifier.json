@@ -1,0 +1,112 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:16:05.860Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 7272,
+    "outputTokens": 1613,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0622
+  },
+  "answers": [
+    {
+      "id": 97507,
+      "answer": "V",
+      "evidence": "in particolare certi sedativi, che danno sonnolenza, e gli antidepressivi"
+    },
+    {
+      "id": 97508,
+      "answer": "V",
+      "evidence": "Certi sedativi e gli antidepressivi possono renderti non idoneo a guidare."
+    },
+    {
+      "id": 97509,
+      "answer": "V",
+      "evidence": "LSD, ecstasy e anfetamine: tutte queste sostanze compromettono la capacità di guidare"
+    },
+    {
+      "id": 97510,
+      "answer": "V",
+      "evidence": "Non c'è solo l'alcol. Droghe, alcuni farmaci e perfino un pranzo troppo abbondante possono toglierti lucidità al volante. | un superalcolico resta pericoloso"
+    },
+    {
+      "id": 97511,
+      "answer": "F",
+      "evidence": "Caffè amaro, bibite gassate, integratori di sali minerali e integratori alimentari, invece, non compromettono l'idoneità alla guida."
+    },
+    {
+      "id": 97512,
+      "answer": "F",
+      "evidence": "Caffè amaro, bibite gassate, integratori di sali minerali e integratori alimentari, invece, non compromettono l'idoneità alla guida."
+    },
+    {
+      "id": 97513,
+      "answer": "F",
+      "evidence": "Caffè amaro, bibite gassate, integratori di sali minerali e integratori alimentari, invece, non compromettono l'idoneità alla guida."
+    },
+    {
+      "id": 97514,
+      "answer": "F",
+      "evidence": "Caffè amaro, bibite gassate, integratori di sali minerali e integratori alimentari, invece, non compromettono l'idoneità alla guida."
+    },
+    {
+      "id": 97515,
+      "answer": "V",
+      "evidence": "Hashish, marijuana, LSD, anfetamine, eroina e cocaina compromettono la guida."
+    },
+    {
+      "id": 97516,
+      "answer": "V",
+      "evidence": "Hashish, marijuana, LSD, anfetamine, eroina e cocaina compromettono la guida."
+    },
+    {
+      "id": 97517,
+      "answer": "V",
+      "evidence": "Alcuni farmaci contengono sostanze che riducono la capacità di guidare: in particolare certi sedativi"
+    },
+    {
+      "id": 97518,
+      "answer": "F",
+      "evidence": "Hashish, marijuana, LSD, anfetamine, eroina e cocaina compromettono la guida."
+    },
+    {
+      "id": 97519,
+      "answer": "F",
+      "evidence": "Hashish, marijuana, LSD, anfetamine, eroina e cocaina compromettono la guida."
+    },
+    {
+      "id": 97520,
+      "answer": "V",
+      "evidence": "Un pasto pesante ed eccessivo è sconsigliato prima di guidare"
+    },
+    {
+      "id": 97521,
+      "answer": "V",
+      "evidence": "i cibi difficili da digerire abbassano l'attenzione e allungano i tempi di reazione"
+    },
+    {
+      "id": 97522,
+      "answer": "F",
+      "evidence": "un superalcolico resta pericoloso anche se lo bevi durante un pranzo abbondante: il cibo non lo rende innocuo"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

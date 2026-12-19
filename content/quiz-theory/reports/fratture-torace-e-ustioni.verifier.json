@@ -1,0 +1,127 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:16:26.788Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 6884,
+    "outputTokens": 1160,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0501
+  },
+  "answers": [
+    {
+      "id": 97588,
+      "answer": "V",
+      "evidence": "aiutalo a respirare mettendolo semiseduto"
+    },
+    {
+      "id": 97589,
+      "answer": "V",
+      "evidence": "Se sul torace c'è una ferita visibile e profonda, premi subito sopra con un panno pulito"
+    },
+    {
+      "id": 97590,
+      "answer": "V",
+      "evidence": "Poi resta con lui fino all'arrivo del soccorso medico"
+    },
+    {
+      "id": 97591,
+      "answer": "F",
+      "evidence": "Non chiedergli di fare respiri profondi"
+    },
+    {
+      "id": 97592,
+      "answer": "F",
+      "evidence": "Non disteso con le gambe sollevate, che è la posizione per lo shock"
+    },
+    {
+      "id": 97593,
+      "answer": "F",
+      "evidence": "e nemmeno in piedi"
+    },
+    {
+      "id": 97594,
+      "answer": "V",
+      "evidence": "L'arto fratturato non si muove"
+    },
+    {
+      "id": 97595,
+      "answer": "V",
+      "evidence": "lo blocchi così com'è, senza altre manovre"
+    },
+    {
+      "id": 97596,
+      "answer": "V",
+      "evidence": "Copri le ferite con materiale pulito"
+    },
+    {
+      "id": 97597,
+      "answer": "V",
+      "evidence": "se serve, fai subito dopo quello che si fa contro lo shock: disteso e coperto"
+    },
+    {
+      "id": 97598,
+      "answer": "F",
+      "evidence": "Non far camminare il ferito"
+    },
+    {
+      "id": 97599,
+      "answer": "F",
+      "evidence": "non chiedergli di muovere l'arto per capire che lesione è"
+    },
+    {
+      "id": 97600,
+      "answer": "F",
+      "evidence": "Se l'osso esce dalla pelle, non provare a rimetterlo dentro"
+    },
+    {
+      "id": 97601,
+      "answer": "F",
+      "evidence": "Niente superalcolici"
+    },
+    {
+      "id": 97602,
+      "answer": "V",
+      "evidence": "spegnile subito soffocandole, per esempio con una coperta"
+    },
+    {
+      "id": 97603,
+      "answer": "V",
+      "evidence": "Non togliere i vestiti rimasti attaccati alla pelle bruciata"
+    },
+    {
+      "id": 97604,
+      "answer": "V",
+      "evidence": "Per calmare il dolore usa acqua fredda, se puoi"
+    },
+    {
+      "id": 97605,
+      "answer": "V",
+      "evidence": "Copri le ustioni, anche quelle sul busto, con materiale pulito, meglio se sterile"
+    },
+    {
+      "id": 97606,
+      "answer": "F",
+      "evidence": "non aspettare che si spengano da sole"
+    },
+    {
+      "id": 97607,
+      "answer": "F",
+      "evidence": "Non togliere i vestiti rimasti attaccati alla pelle bruciata"
+    },
+    {
+      "id": 97608,
+      "answer": "F",
+      "evidence": "non disinfettare con l'alcol"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

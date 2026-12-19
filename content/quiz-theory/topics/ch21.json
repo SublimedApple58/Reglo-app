@@ -1,0 +1,120 @@
+{
+  "chapterNumber": 21,
+  "intro": {
+    "slug": "prevenire-incidenti",
+    "title": "Prevenire gli incidenti e cosa fare dopo",
+    "sources": [
+      "cds-art-141",
+      "cds-art-189",
+      "dlgs-59-2011-all-2"
+    ]
+  },
+  "topics": [
+    {
+      "slug": "strada-pericolosa-e-tamponamenti",
+      "title": "Strada pericolosa e tamponamenti",
+      "codes": [
+        "21001",
+        "21010"
+      ],
+      "sources": [
+        "cds-art-141",
+        "cds-art-149",
+        "reg-art-85",
+        "reg-art-93",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "pioggia-e-aquaplaning",
+      "title": "Pioggia e aquaplaning",
+      "codes": [
+        "21002",
+        "21003"
+      ],
+      "sources": [
+        "cds-art-141",
+        "cds-art-149",
+        "reg-art-93",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "neve-e-ghiaccio",
+      "title": "Neve e ghiaccio",
+      "codes": [
+        "21004",
+        "21005",
+        "21009"
+      ],
+      "sources": [
+        "cds-art-6",
+        "cds-art-141",
+        "cds-art-149",
+        "reg-art-93",
+        "reg-art-122",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "guidare-nella-nebbia",
+      "title": "Guidare nella nebbia",
+      "codes": [
+        "21006"
+      ],
+      "sources": [
+        "cds-art-141",
+        "cds-art-152",
+        "cds-art-153",
+        "cds-art-149",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "dopo-un-incidente",
+      "title": "Dopo un incidente",
+      "codes": [
+        "21007"
+      ],
+      "sources": [
+        "cds-art-189",
+        "cds-art-162",
+        "cds-art-153",
+        "cds-art-161",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "portiere-passeggeri-e-gallerie",
+      "title": "Portiere, passeggeri e gallerie",
+      "codes": [
+        "21008",
+        "21011"
+      ],
+      "sources": [
+        "cds-art-157",
+        "cds-art-149",
+        "reg-art-135",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "attenzione-alle-due-ruote",
+      "title": "Attenzione alle due ruote",
+      "codes": [
+        "21012",
+        "21013"
+      ],
+      "sources": [
+        "cds-art-152",
+        "cds-art-153",
+        "cds-art-156",
+        "cds-art-157",
+        "cds-art-148",
+        "reg-art-88",
+        "reg-art-93",
+        "dlgs-59-2011-all-2"
+      ]
+    }
+  ]
+}

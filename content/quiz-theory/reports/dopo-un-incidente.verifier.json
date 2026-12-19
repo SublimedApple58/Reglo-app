@@ -1,0 +1,157 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:07:55.511Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 21319,
+    "outputTokens": 2411,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1197
+  },
+  "answers": [
+    {
+      "id": 97437,
+      "answer": "V",
+      "evidence": "devi fermarti e dare ai feriti l'assistenza che serve"
+    },
+    {
+      "id": 97438,
+      "answer": "V",
+      "evidence": "Dai a chi ha subito il danno le tue generalità e le informazioni utili al risarcimento, come patente, targa e assicurazione"
+    },
+    {
+      "id": 97439,
+      "answer": "V",
+      "evidence": "non cambiare la scena: le tracce servono a capire come è andata"
+    },
+    {
+      "id": 97440,
+      "answer": "V",
+      "evidence": "puoi usare il modulo prestampato della tua compagnia, la constatazione amichevole"
+    },
+    {
+      "id": 97441,
+      "answer": "F",
+      "evidence": "Non va sul lunotto e lo riprendi prima di ripartire"
+    },
+    {
+      "id": 97442,
+      "answer": "F",
+      "evidence": "Coprire l'auto con un telo non serve"
+    },
+    {
+      "id": 97443,
+      "answer": "F",
+      "evidence": "Non vale solo di notte"
+    },
+    {
+      "id": 97444,
+      "answer": "F",
+      "evidence": "Il marciapiede è dei pedoni"
+    },
+    {
+      "id": 97445,
+      "answer": "F",
+      "evidence": "nei centri abitati quest'obbligo non c'è"
+    },
+    {
+      "id": 97446,
+      "answer": "F",
+      "evidence": "La pompa di iniezione la sistema l'officina, non tu"
+    },
+    {
+      "id": 97447,
+      "answer": "F",
+      "evidence": "più vai veloce, più metri fai mentre reagisci"
+    },
+    {
+      "id": 97448,
+      "answer": "F",
+      "evidence": "La spia rossa dell'olio accesa non è normale: la pressione è insufficiente"
+    },
+    {
+      "id": 97449,
+      "answer": "F",
+      "evidence": "Non aumentare la cilindrata né ritoccare la centralina"
+    },
+    {
+      "id": 97450,
+      "answer": "F",
+      "evidence": "I freni che tirano da una parte si riparano: correggere con lo sterzo non basta"
+    },
+    {
+      "id": 97451,
+      "answer": "F",
+      "evidence": "Su strada sdrucciolevole non frenare a fondo: le ruote si bloccano e scivoli"
+    },
+    {
+      "id": 97452,
+      "answer": "F",
+      "evidence": "Non aumentare la cilindrata né ritoccare la centralina per avere più prestazioni"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2013,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:22:27.038Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 15871,
+    "outputTokens": 1700,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0831
+  },
+  "answers": [
+    {
+      "id": 97371,
+      "answer": "V",
+      "evidence": "La strada può causare incidenti quando è stretta"
+    },
+    {
+      "id": 97372,
+      "answer": "V",
+      "evidence": "quando gli incroci non sono segnalati"
+    },
+    {
+      "id": 97373,
+      "answer": "V",
+      "evidence": "o mancano le strisce per terra"
+    },
+    {
+      "id": 97374,
+      "answer": "V",
+      "evidence": "Conta anche il fondo: deformato, con buche e avvallamenti"
+    },
+    {
+      "id": 97375,
+      "answer": "V",
+      "evidence": "Conta anche il fondo: deformato, con buche e avvallamenti, oppure scivoloso"
+    },
+    {
+      "id": 97376,
+      "answer": "V",
+      "evidence": "quando ci sono strettoie che nessun segnale annuncia"
+    },
+    {
+      "id": 97377,
+      "answer": "F",
+      "evidence": "Carreggiate separate, corsie, senso unico, semafori, guardrail e strade in pianura non causano incidenti."
+    },
+    {
+      "id": 97378,
+      "answer": "F",
+      "evidence": "Carreggiate separate, corsie, senso unico, semafori, guardrail e strade in pianura non causano incidenti."
+    },
+    {
+      "id": 97379,
+      "answer": "F",
+      "evidence": "Carreggiate separate, corsie, senso unico, semafori, guardrail e strade in pianura non causano incidenti."
+    },
+    {
+      "id": 97380,
+      "answer": "F",
+      "evidence": "un percorso in pianura e senza curve pericolose"
+    },
+    {
+      "id": 97381,
+      "answer": "F",
+      "evidence": "guardrail che assorbono l'urto"
+    },
+    {
+      "id": 97382,
+      "answer": "F",
+      "evidence": "Carreggiate separate, corsie, senso unico, semafori, guardrail e strade in pianura non causano incidenti."
+    },
+    {
+      "id": 97383,
+      "answer": "F",
+      "evidence": "un percorso in pianura e senza curve pericolose"
+    },
+    {
+      "id": 97461,
+      "answer": "V",
+      "evidence": "Succede soprattutto per tre motivi: vai troppo forte, gli stai troppo vicino o ti distrai."
+    },
+    {
+      "id": 97462,
+      "answer": "V",
+      "evidence": "I tamponamenti nascono da velocità, distanza troppo corta e distrazione"
+    },
+    {
+      "id": 97463,
+      "answer": "V",
+      "evidence": "Succede soprattutto per tre motivi: vai troppo forte, gli stai troppo vicino o ti distrai."
+    },
+    {
+      "id": 97464,
+      "answer": "F",
+      "evidence": "Non c'entrano il freno di stazionamento, cioè il freno a mano che usi da fermo"
+    },
+    {
+      "id": 97465,
+      "answer": "F",
+      "evidence": "né il servosterzo, che serve solo a girare il volante con meno fatica"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

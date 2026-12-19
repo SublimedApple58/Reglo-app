@@ -1,0 +1,75 @@
+{
+  "topicSlug": "shock-e-incoscienza",
+  "chapterNumber": 22,
+  "title": "Shock e incoscienza",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 189 c. 1 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 22012, 22013, 22019, 22014 per sintomi, cause e condotta di primo soccorso, che le norme salvate non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "regole generali di comportamento in caso di incidente (collocazione dei segnali di pericolo e segnalazione dell'incidente) ed eventuali misure di assistenza agli infortunati"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "si-fermarsi",
+      "text": "L'utente della strada, in caso di incidente comunque ricollegabile al suo comportamento, ha l'obbligo di fermarsi e di prestare l'assistenza occorrente a chi abbia subito danno alla persona.",
+      "source": "cds-art-189",
+      "ref": "art. 189 c. 1",
+      "quote": "L'utente della strada, in caso di incidente comunque ricollegabile al suo comportamento, ha l'obbligo di fermarsi e di prestare l'assistenza occorrente a coloro che, eventualmente, abbiano subito danno alla persona."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Se l'incidente è legato a come guidavi, devi fermarti e dare ai feriti l'assistenza che serve. Due casi vanno riconosciuti subito: il ferito in stato di shock e il ferito che ha perso conoscenza."
+    },
+    {
+      "type": "heading",
+      "text": "Riconoscere lo shock"
+    },
+    {
+      "type": "text",
+      "text": "Lo shock è un pericolo vero per la salute. Può arrivare dopo un forte trauma, una grande perdita di sangue o un forte dolore, ma anche per una forte emozione, come gioia o rabbia."
+    },
+    {
+      "type": "text",
+      "text": "Lo riconosci così: pelle molto pallida e fredda, sudore freddo sulla fronte, brividi, cuore che batte veloce. A volte la persona dice all'improvviso parole senza senso. Febbre alta, pelle rossa con vampate di calore o macchie scure invece non sono i suoi segni."
+    },
+    {
+      "type": "heading",
+      "text": "Cosa fai con lo shock"
+    },
+    {
+      "type": "text",
+      "text": "Fallo stendere a terra, con le gambe sollevate se puoi, e coprilo bene perché non si raffreddi. Non metterlo seduto e non farlo camminare. Niente schiaffetti su guance e gambe e niente alcolici: non riattivano niente."
+    },
+    {
+      "type": "heading",
+      "text": "Il ferito incosciente"
+    },
+    {
+      "type": "text",
+      "text": "Controlla se respira: appoggia una mano sul lato del torace, in basso, o sulla pancia, e senti se si muove. Se fa fatica a respirare, libera subito naso e bocca da ciò che li ostruisce. Poi controlla spesso come sta finché arriva l'ambulanza."
+    },
+    {
+      "type": "text",
+      "text": "Lo muovi solo se sei certo che non abbia traumi alla colonna vertebrale: nel dubbio resta com'è. Non metterlo semiseduto, non bloccargli le mani, non fasciargli la testa e non dargli niente da bere, tanto meno alcolici."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Shock: pelle pallida e fredda, sudore freddo, brividi, battito veloce; può venire anche da una forte emozione.",
+        "Ferito in shock: disteso, gambe sollevate e coperto; mai seduto, mai a camminare, niente alcol.",
+        "Incosciente: controlli il respiro e liberi naso e bocca; lo muovi solo se sei certo che la colonna non è lesa."
+      ]
+    }
+  ]
+}

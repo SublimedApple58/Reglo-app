@@ -4052,3 +4052,131 @@
   letter-spacing: 4px;
   fill: #222222;
 }
+
+/* Argomento 21: il tempo sulla pianta. Strati sempre montati, in dissolvenza. */
+.weather {
+  opacity: 0;
+  transition: opacity 700ms var(--ease);
+}
+.weatherOn {
+  opacity: 1;
+}
+.rainWash {
+  fill: #1f2933;
+  opacity: 0.06;
+}
+.rainDrop {
+  stroke: #8a95a0;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.rainFall {
+  animation: rainFall 900ms linear infinite;
+}
+@keyframes rainFall {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-8px, 1000px);
+  }
+}
+.fogNear {
+  stop-color: #fff;
+  stop-opacity: 0.05;
+}
+.fogMid {
+  stop-color: #fff;
+  stop-opacity: 0.72;
+}
+.fogFar {
+  stop-color: #fff;
+  stop-opacity: 0.96;
+}
+.snowCover {
+  fill: #fff;
+  opacity: 0.32;
+}
+.snowFlake {
+  fill: #fff;
+  stroke: #d6d6d6;
+  stroke-width: 1.5;
+}
+.snowFall {
+  animation: snowFall 6s linear infinite;
+}
+@keyframes snowFall {
+  from {
+    transform: translate(0, -40px);
+  }
+  to {
+    transform: translate(20px, 40px);
+  }
+}
+.scenePuddle {
+  fill: #9aa3ab;
+  opacity: 0.55;
+}
+.sceneIce {
+  fill: #f4f6f7;
+  stroke: #b9c0c6;
+  stroke-width: 3;
+}
+.sceneTriangle {
+  fill: #d8382b;
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.sceneTriangleIn {
+  fill: #fff;
+}
+.sceneTriangleFoot {
+  stroke: #484848;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+/* Argomento 22: il ferito disteso. Busto e gambe ruotano senza scatti. */
+.patientPart {
+  transition: transform 900ms var(--ease);
+}
+.patientProp {
+  fill: #e4e0dc;
+  stroke: #c4beb8;
+  stroke-width: 3;
+}
+.patientBlanket {
+  fill: #8a8580;
+  opacity: 0.92;
+}
+.patientWound {
+  fill: #d8382b;
+}
+.patientGauze {
+  fill: #fff;
+  stroke: #d6d6d6;
+  stroke-width: 3;
+}
+.patientHelper {
+  fill: none;
+  stroke: #57534e;
+  stroke-width: 44;
+  stroke-linecap: round;
+}
+.patientHand {
+  fill: #a8a29e;
+}
+.patientBreath {
+  animation: patientBreath 2.6s var(--ease) infinite;
+}
+@keyframes patientBreath {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  45% {
+    transform: scaleY(1.09);
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:05:47.231Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 18431,
+    "outputTokens": 2596,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1115
+  },
+  "answers": [
+    {
+      "id": 97423,
+      "answer": "V",
+      "evidence": "lasciati guidare dalla segnaletica orizzontale, le strisce sull'asfalto"
+    },
+    {
+      "id": 97424,
+      "answer": "V",
+      "evidence": "Regola la velocità sulla visibilità"
+    },
+    {
+      "id": 97425,
+      "answer": "V",
+      "evidence": "Fermati fuori dalla carreggiata"
+    },
+    {
+      "id": 97426,
+      "answer": "V",
+      "evidence": "Se sei costretto a fermarti sulla carreggiata, accendi le quattro frecce"
+    },
+    {
+      "id": 97427,
+      "answer": "V",
+      "evidence": "Nella nebbia evita di fermarti sulla carreggiata, salvo cause di forza maggiore"
+    },
+    {
+      "id": 97428,
+      "answer": "V",
+      "evidence": "Di giorno, al posto degli anabbaglianti, puoi accendere i fendinebbia anteriori, se l'auto li ha | anabbaglianti accesi anche di giorno (o fendinebbia anteriori)"
+    },
+    {
+      "id": 97429,
+      "answer": "V",
+      "evidence": "Se vedi a meno di 50 metri accendi anche la luce posteriore per nebbia, se l'auto ce l'ha"
+    },
+    {
+      "id": 97430,
+      "answer": "V",
+      "evidence": "Guida con la massima prudenza e concentrazione"
+    },
+    {
+      "id": 97431,
+      "answer": "F",
+      "evidence": "Le sole luci di posizione non bastano: non illuminano la strada"
+    },
+    {
+      "id": 97432,
+      "answer": "F",
+      "evidence": "la freccia sinistra sempre accesa o la guida a zig zag confondono e mettono in pericolo"
+    },
+    {
+      "id": 97433,
+      "answer": "F",
+      "evidence": "la guida a zig zag confondono e mettono in pericolo chi ti sta intorno"
+    },
+    {
+      "id": 97434,
+      "answer": "F",
+      "evidence": "Non accodarti attaccato alle sue luci posteriori: se frena all'improvviso, lo tamponi"
+    },
+    {
+      "id": 97435,
+      "answer": "F",
+      "evidence": "il clacson suonato di continuo, la freccia sinistra sempre accesa o la guida a zig zag confondono"
+    },
+    {
+      "id": 97436,
+      "answer": "F",
+      "evidence": "La cintura resta allacciata: in un urto ti protegge, sganciata no"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2012,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "ferite-emorragie-e-occhi",
+  "checkedAt": "2026-12-19T00:15:43.815Z",
+  "blocksHash": "cc061b16f7ead974bb22ea2e7cbbe46671a7b6e0ee0db7a22467182760fd49a1",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 22,
+    "total": 22,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 2,
+    "total": 2,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-189",
+        "ref": "art. 189 c. 1",
+        "quote": "L'utente della strada, in caso di incidente comunque ricollegabile al suo comportamento, ha l'obbligo di fermarsi e di prestare l'assistenza occorrente a coloro che, eventualmente, abbiano subito danno alla persona.",
+        "textHash": "8fa22b31565b0aff0134e73ba6b191d0e4e55ff5212390c414e3a355ec94c3c6",
+        "found": true,
+        "claim": "fe-fermarsi"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "regole generali di comportamento in caso di incidente (collocazione dei segnali di pericolo e segnalazione dell'incidente) ed eventuali misure di assistenza agli infortunati",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 1,
+    "total": 1,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 7031,
+    "outputTokens": 1447,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0571
+  }
+}

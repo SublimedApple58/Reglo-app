@@ -30,6 +30,14 @@ const CHOSEN: Record<string, string> = {
   "sospensione-e-revoca-della-patente": "scena:20-sospensione",
   "patente-a-punti": "scena:20-punti",
   "validita-e-rinnovo-della-patente": "scena:20-scadenza",
+  // Argomento 22: alcol, stanchezza e primo soccorso
+  "alcol-e-guida": "scena:22-riflessi",
+  "droghe-farmaci-e-pasti": "scena:22-riflessi",
+  "stanchezza-e-lenti": "scena:22-piazzola",
+  "soccorrere-un-ferito": "scena:22-incosciente",
+  "ferite-emorragie-e-occhi": "scena:22-emorragia",
+  "shock-e-incoscienza": "scena:22-shock",
+  "fratture-torace-e-ustioni": "scena:22-torace",
 };
 
 /** La scena che fa da miniatura del tema, se c'è. */
