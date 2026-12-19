@@ -68,7 +68,7 @@ export type StudentQuizDetail = {
   }>;
   recentSessions: Array<{
     id: string;
-    mode: "EXAM" | "PRACTICE" | "CHAPTER" | "REVIEW";
+    mode: "EXAM" | "PRACTICE" | "CHAPTER" | "REVIEW" | "AULA";
     status: string;
     passed: boolean | null;
     correctCount: number;
@@ -84,6 +84,7 @@ const SESSION_MODE_LABELS: Record<StudentQuizDetail["recentSessions"][number]["m
   PRACTICE: "Esercitazione",
   CHAPTER: "Capitolo",
   REVIEW: "Ripasso",
+  AULA: "Quiz in aula",
 };
 
 const formatDate = (iso: string | null) =>

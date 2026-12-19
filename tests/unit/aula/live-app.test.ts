@@ -52,7 +52,7 @@ describe("Aula dall'app: rev e codice", () => {
     expect(normalizeCode(" abc 123 ")).toBe("ABC123");
     expect(() => normalizeCode("a/b")).toThrow("SESSION_NOT_FOUND");
   });
-  it("«Blocca app» per ora non vale per l'Aula", () => {
-    expect(AULA_RESPECTS_APP_BLOCK).toBe(false);
+  it("«Blocca app» vale anche per l'Aula", () => {
+    expect(AULA_RESPECTS_APP_BLOCK).toBe(true);
   });
 });

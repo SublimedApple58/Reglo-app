@@ -399,6 +399,7 @@ Each entry: **Feature** → list of features it connects to, with reason.
 
 ### Quiz Teoria
 - → **Sala quiz (REG-975)**: `quiz-service.ts` è condiviso con la pagina pubblica dei PC; `QuizSession.studentId` può essere null (anonimo).
+- ← **Reglo Aula (piano 010)**: il quiz in aula fatto dall'app scrive `QuizSession` `mode: "AULA"` (+ `QuizAnswer`, `QuizStudentQuestionStat`) a quiz chiuso (`lib/aula/live-history.ts`). Compare in `recentSessions`; non conta nelle simulazioni d'esame. Ogni nuovo `switch` sul `mode` deve prevedere `AULA`.
 - → **Settings**: posti quiz (`quizSeats`, `phasesEnabled`, `signupStartPhase` con ripiego su `autoAssignQuizOnSignup`) in CompanyService.limits. Il legacy `quizEnabled` è stato rimosso dal JSON in migration `20260514000001`.
 - → **Cache**: QUIZ segment, invalidated on answer/complete
 - → **Backoffice**: card "Quiz Teoria — Gestione licenze" + card "Fasi attive del percorso" (BackofficeCompaniesPage). Dialog di risoluzione `BackofficeResolveTeoriaDeactivationDialog` quando si disattiva TEORIA con allievi attivi.

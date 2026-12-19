@@ -134,6 +134,7 @@ export async function createAulaDeckLiveSession(input: z.infer<typeof deckQuizSc
       lessonId: lesson.id,
       companyId: membership.companyId,
       title: lesson.title,
+      chapterId: lesson.chapterId ?? null,
       teacherId: membership.userId,
       mode: parsed.mode,
       questionIds,

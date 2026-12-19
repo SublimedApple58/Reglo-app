@@ -55,6 +55,8 @@ enum QuizSessionMode {
   SCHEDA_ESAME
   /// REG-978: quiz di un tema di teoria (domande dei suoi codici ministeriali).
   TOPIC
+  /// Piano 010: quiz in aula fatto dall'app con l'account (salvato a quiz chiuso, `passed` null).
+  AULA
 }
 
 /// REG-978: tipo di pagina di una lezione di teoria.

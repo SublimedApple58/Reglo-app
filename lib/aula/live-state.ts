@@ -15,6 +15,7 @@ import { getRedis } from "@/lib/cache/redis";
  *   aula:live:{code}:seen       → hash participantId → ultimo battito (ms)   REG-982
  *   aula:live:{code}:away       → hash participantId → "1" fuori pagina | "0"  REG-982
  *   aula:live:{code}:u          → hash userId → participantId (allievi dall'app, piano 010)
+ *   aula:live:{code}:saved      → "1" risultati già salvati nello storico (piano 010)
  */
 
 export type AulaLiveStatus =
@@ -41,6 +42,9 @@ export type AulaLiveState = {
   companyId?: string | null;
   /** Da dove vengono le domande, per la console («Incroci a tre strade»). */
   title?: string | null;
+  /** Piano 010: tema e argomento da cui vengono le domande, per lo storico dell'allievo. */
+  topicId?: string | null;
+  chapterId?: string | null;
   teacherId: string;
   mode: AulaLiveMode;
   status: AulaLiveStatus;
@@ -66,6 +70,13 @@ const answersKey = (code: string, questionId: string) =>
 const seenKey = (code: string) => `aula:live:${code}:seen`;
 const awayKey = (code: string) => `aula:live:${code}:away`;
 const usersKey = (code: string) => `aula:live:${code}:u`;
+const savedKey = (code: string) => `aula:live:${code}:saved`;
+
+/** Vero solo la prima volta: i risultati di una sessione si salvano una volta sola. */
+export async function claimResultsSave(code: string): Promise<boolean> {
+  const redis = redisOrThrow();
+  return (await redis.set(savedKey(code), "1", { nx: true, ex: TTL_SECONDS })) === "OK";
+}
 
 function redisOrThrow() {
   const redis = getRedis();
@@ -89,6 +100,8 @@ export async function createSession(input: {
   lessonId: string | null;
   companyId?: string | null;
   title?: string | null;
+  topicId?: string | null;
+  chapterId?: string | null;
   teacherId: string;
   mode: AulaLiveMode;
   questionIds: string[];
@@ -100,6 +113,8 @@ export async function createSession(input: {
     lessonId: input.lessonId,
     companyId: input.companyId ?? null,
     title: input.title ?? null,
+    topicId: input.topicId ?? null,
+    chapterId: input.chapterId ?? null,
     teacherId: input.teacherId,
     mode: input.mode,
     status: "LOBBY",

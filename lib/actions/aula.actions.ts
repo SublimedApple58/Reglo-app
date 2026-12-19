@@ -4,6 +4,7 @@ import { z } from "zod";
 import { prisma } from "@/db/prisma";
 import { formatError } from "@/lib/utils";
 import { requireAulaTeacher } from "@/lib/aula/access";
+import { scheduleAulaHistorySave } from "@/lib/aula/live-history";
 import {
   AUTOSCUOLE_CACHE_SEGMENTS,
   invalidateAutoscuoleCache,
@@ -178,7 +179,7 @@ export async function createAulaTheoryLiveSession(
   try {
     const { membership } = await requireAulaTeacher();
     const parsed = createTheorySessionSchema.parse(input);
-    const { title, where } = await theoryClassQuizPool(
+    const { title, where, chapterId, topicId } = await theoryClassQuizPool(
       { companyId: membership.companyId, studentId: null },
       parsed.chapterNumber,
       parsed.topicSlug ?? null,
@@ -197,6 +198,8 @@ export async function createAulaTheoryLiveSession(
       lessonId: null,
       companyId: membership.companyId,
       title,
+      topicId,
+      chapterId,
       teacherId: membership.userId,
       mode: parsed.mode,
       questionIds,
@@ -206,6 +209,13 @@ export async function createAulaTheoryLiveSession(
   } catch (error) {
     return { success: false as const, message: formatError(error) };
   }
+}
+
+/** Chiude il quiz e, dopo la risposta, salva i risultati degli allievi entrati dall'app (piano 010). */
+async function endAndSave(code: string) {
+  const state = await endSession(code);
+  scheduleAulaHistorySave(code);
+  return state;
 }
 
 async function requireSessionTeacher(code: string) {
@@ -226,7 +236,7 @@ export async function openNextAulaQuestion(code: string) {
     const nextIndex = currentIndex + 1;
     const nextId = session.questionIds[nextIndex];
     if (!nextId) {
-      const state = await endSession(code);
+      const state = await endAndSave(code);
       return { success: true, data: { state, finished: true } };
     }
     const state = await openQuestion(code, nextId);
@@ -255,10 +265,12 @@ export async function startAulaExamReview(code: string) {
     if (session.mode !== "EXAM") throw new Error("NOT_EXAM_MODE");
     const first = session.questionIds[0];
     if (!first) {
-      const state = await endSession(code);
+      const state = await endAndSave(code);
       return { success: true, data: { state, finished: true } };
     }
     const state = await setReviewQuestion(code, first);
+    // Le risposte sono definitive da qui: si salvano già nello storico.
+    scheduleAulaHistorySave(code);
     return { success: true, data: { state, finished: false } };
   } catch (error) {
     return { success: false, message: formatError(error) };
@@ -275,7 +287,7 @@ export async function nextAulaExamReview(code: string) {
       : -1;
     const nextId = session.questionIds[currentIndex + 1];
     if (!nextId) {
-      const state = await endSession(code);
+      const state = await endAndSave(code);
       return { success: true, data: { state, finished: true } };
     }
     const state = await setReviewQuestion(code, nextId);
@@ -298,7 +310,7 @@ export async function revealAulaQuestion(code: string) {
 export async function endAulaLiveSession(code: string) {
   try {
     await requireSessionTeacher(code);
-    const state = await endSession(code);
+    const state = await endAndSave(code);
     return { success: true, data: state };
   } catch (error) {
     return { success: false, message: formatError(error) };

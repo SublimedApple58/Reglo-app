@@ -488,10 +488,10 @@ export async function theoryClassQuizPool(
   actor: QuizActor,
   chapterNumber: number,
   slug: string | null,
-): Promise<{ title: string; where: Prisma.QuizQuestionWhereInput }> {
+): Promise<{ title: string; where: Prisma.QuizQuestionWhereInput; chapterId: string; topicId: string | null }> {
   const chapter = await chapterByNumber(chapterNumber);
   if (!slug) {
-    return { title: chapter.description, where: { chapterId: chapter.id, retiredAt: null } };
+    return { title: chapter.description, where: { chapterId: chapter.id, retiredAt: null }, chapterId: chapter.id, topicId: null };
   }
   const topic = await prisma.quizTheoryTopic.findFirst({
     where: { chapterId: chapter.id, slug, kind: "TOPIC", ...visibleTopicWhere(actor.companyId) },
@@ -499,7 +499,7 @@ export async function theoryClassQuizPool(
   });
   if (!topic) throw new Error(THEORY_TOPIC_NOT_FOUND);
   const pool = await topicQuizPool(actor, topic.id);
-  return { title: topic.title, where: pool.where };
+  return { title: topic.title, where: pool.where, chapterId: chapter.id, topicId: topic.id };
 }
 
 export type TheoryTopicLink = { chapterNumber: number; slug: string; title: string };

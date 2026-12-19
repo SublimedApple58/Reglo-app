@@ -41,24 +41,14 @@ import {
 // ── Decisioni aperte (un punto solo ciascuna) ────────────────────────────────
 
 /**
- * «Blocca app» (REG-981) vale anche per il quiz in aula? Per ora NO: l'allievo
- * bloccato entra e risponde lo stesso (19/12/2026, in attesa di Tiziano). Se
- * deve valere, basta mettere `true`: ingresso e risposte rispondono 403
- * `APP_BLOCKED` come i quiz dell'app.
+ * «Blocca app» (REG-981) vale anche per il quiz in aula: con l'app bloccata
+ * l'allievo non entra e, se era dentro, stato, risposte e presenza rispondono
+ * 403 `APP_BLOCKED` (Tiziano, 19/12/2026). Per spegnerlo basta `false`.
  */
-export const AULA_RESPECTS_APP_BLOCK = false;
+export const AULA_RESPECTS_APP_BLOCK = true;
 
-/**
- * Aggancio per lo storico: i risultati del quiz in aula NON vanno ancora nelle
- * statistiche dell'allievo (niente migrazione, 19/12/2026). Il partecipante
- * dell'app porta il suo `userId`, quindi a quiz finito (`status === "ENDED"`)
- * si può risalire a chi ha risposto cosa. Se Tiziano dice sì: implementare qui
- * il salvataggio e chiamarla una volta alla chiusura del quiz
- * (`endAulaLiveSession` in lib/actions/aula.actions.ts).
- */
-export async function saveAulaResultsToHistory(_session: AulaLiveState): Promise<void> {
-  // Volutamente vuota.
-}
+// Storico: i risultati degli allievi entrati da qui si salvano a quiz chiuso,
+// in lib/aula/live-history.ts (`saveAulaResultsToHistory`).
 
 // ── Errori con codice ────────────────────────────────────────────────────────
 
