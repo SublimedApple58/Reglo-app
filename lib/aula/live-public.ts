@@ -492,19 +492,23 @@ async function buildExamSnapshot(
   };
 }
 
+/** Autoscuola del docente: dalla sessione o, per le sessioni vecchie, dalla lezione. */
+export async function sessionCompanyId(session: AulaLiveState): Promise<string | null> {
+  if (session.companyId) return session.companyId;
+  if (!session.lessonId) return null;
+  const lesson = await prisma.aulaLesson.findUnique({
+    where: { id: session.lessonId },
+    select: { companyId: true },
+  });
+  return lesson?.companyId ?? null;
+}
+
 /**
  * REG-773: con l'autoscuola in manutenzione per tutti, l'Aula live non accetta
  * ingressi né risposte (la sessione non si cancella: riprende allo sblocco).
  */
-async function assertAulaOpen(session: AulaLiveState) {
-  let companyId = session.companyId ?? null;
-  if (!companyId && session.lessonId) {
-    const lesson = await prisma.aulaLesson.findUnique({
-      where: { id: session.lessonId },
-      select: { companyId: true },
-    });
-    companyId = lesson?.companyId ?? null;
-  }
+export async function assertAulaOpen(session: AulaLiveState) {
+  const companyId = await sessionCompanyId(session);
   if (!companyId) return;
   const company = await prisma.company.findUnique({
     where: { id: companyId },

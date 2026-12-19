@@ -390,3 +390,14 @@ Tavola nuova `suspension` (`Suspension` in `Scene.tsx`, classi `susp*` in `aula.
 
 Nello stesso argomento due temi non hanno mai la stessa miniatura (test `miniature diverse nello stesso argomento` in `tests/unit/aula/topic-covers.test.ts`). Quando la prima figura di un tema è già la miniatura di un altro tema, `OVER_FIGURE` in `lib/aula/topic-covers.ts` la sostituisce con una scena: `topicCovers` in `lib/autoscuole/quiz-theory-service.ts` salta la figura e la scena la dà `topicCoverScene` (oggi: «Luci in marcia, nebbia e sosta» → `18-incrocio`, «Simboli di fari e frecce» → `18-quattro-frecce`). Scene solo-miniatura aggiunte: `22-reazione` (droghe e farmaci), `23-tamponamento` (massimali), `22-alcol`, `24-strappi`, `25-sbandata`, `21-moto-rotaie` e `18-quattro-frecce-accese`: stesse scene senza i riquadri verdi, che in miniatura coprono il soggetto. Le miniature del primo soccorso (22) inquadrano tutto il ferito col gesto chiave (`coverView` 140 200 790 790).
 
+
+## Quiz in aula dall'app (piano quiz/010, fase B1, 19/12/2026)
+
+L'allievo entra nel quiz in classe dall'app con il suo account: niente nome da scrivere, niente `participantId` da tenere. Gemelli autenticati delle route pubbliche, che restano invariate per il web.
+
+- **Route** `app/api/autoscuole/aula/live/[code]/{join,state,answer,presence}` (Bearer + `x-reglo-company-id`, solo allievi della stessa autoscuola della sessione). Logica in `lib/aula/live-app.ts`.
+- **Partecipante = utente**: `AulaParticipant.userId` e la mappa Redis `aula:live:{code}:u` (userId → participantId, `hsetnx`). `joinParticipantAsUser` riprende il partecipante esistente; il nome è «Nome C.», poi «Nome Cognome», poi `NAME_TAKEN`.
+- **`rev` + 204**: lo snapshot dell'app porta `rev`, l'impronta del contenuto senza gli indirizzi delle figure; `state?rev=` risponde 204 se non è cambiato. Ogni `state` vale da battito (presenza).
+- **`media`** su `question` e `questions[]` (`FigureMedia`, come la teoria), aggiunto solo nella risposta dell'app.
+- **Decisioni aperte, un punto solo**: `AULA_RESPECTS_APP_BLOCK` (oggi `false`: «Blocca app» non ferma il quiz in aula) e `saveAulaResultsToHistory` (vuota: i risultati non vanno nello storico; il `userId` sul partecipante è l'aggancio).
+- Contratto completo: `plans/quiz/010-teoria-e-aula-in-app.md`, sezione «Contratto Aula».

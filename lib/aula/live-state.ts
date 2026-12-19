@@ -14,6 +14,7 @@ import { getRedis } from "@/lib/cache/redis";
  *   aula:live:{code}:a:{qId}    → hash participantId → "1" | "0"
  *   aula:live:{code}:seen       → hash participantId → ultimo battito (ms)   REG-982
  *   aula:live:{code}:away       → hash participantId → "1" fuori pagina | "0"  REG-982
+ *   aula:live:{code}:u          → hash userId → participantId (allievi dall'app, piano 010)
  */
 
 export type AulaLiveStatus =
@@ -52,6 +53,8 @@ export type AulaParticipant = {
   participantId: string;
   name: string;
   rejoinToken: string;
+  /** Piano 010: l'allievo entrato dall'app con il suo account. Assente per chi entra dal web col nome. */
+  userId?: string;
 };
 
 const TTL_SECONDS = 6 * 60 * 60; // 6h: copre l'intera lezione
@@ -62,6 +65,7 @@ const answersKey = (code: string, questionId: string) =>
   `aula:live:${code}:a:${questionId}`;
 const seenKey = (code: string) => `aula:live:${code}:seen`;
 const awayKey = (code: string) => `aula:live:${code}:away`;
+const usersKey = (code: string) => `aula:live:${code}:u`;
 
 function redisOrThrow() {
   const redis = getRedis();
@@ -192,6 +196,59 @@ export async function joinParticipant(input: {
   });
   await redis.expire(participantsKey(input.code), TTL_SECONDS);
   return participant;
+}
+
+/**
+ * Piano 010 — ingresso dall'app con l'account dell'allievo. Un utente = un
+ * partecipante: se è già entrato (da un altro telefono, o dopo un riavvio
+ * dell'app) si riprende lo stesso. Il nome lo dà il server: si prova il primo
+ * di `names` libero nella sessione (es. «Mario R.», poi «Mario Rossi»); se sono
+ * presi tutti, NAME_TAKEN.
+ */
+export async function joinParticipantAsUser(input: {
+  code: string;
+  userId: string;
+  names: string[];
+}): Promise<AulaParticipant> {
+  const redis = redisOrThrow();
+  const existing = await findParticipantByUser(input.code, input.userId);
+  if (existing) return existing;
+
+  const participants = await listParticipants(input.code);
+  const taken = new Set(participants.map((p) => p.name.trim().toLowerCase()));
+  const name = input.names.map((n) => n.trim()).find((n) => n && !taken.has(n.toLowerCase()));
+  if (!name) throw new Error("NAME_TAKEN");
+
+  const participant: AulaParticipant = {
+    participantId: randomUUID(),
+    name,
+    rejoinToken: randomUUID(),
+    userId: input.userId,
+  };
+  // Due richieste insieme dello stesso utente: vince la prima, l'altra riprende quella.
+  const won = await redis.hsetnx(usersKey(input.code), input.userId, participant.participantId);
+  if (!won) {
+    const again = await findParticipantByUser(input.code, input.userId);
+    if (again) return again;
+    throw new Error("JOIN_CONFLICT");
+  }
+  await redis.hset(participantsKey(input.code), { [participant.participantId]: participant });
+  await Promise.all([
+    redis.expire(participantsKey(input.code), TTL_SECONDS),
+    redis.expire(usersKey(input.code), TTL_SECONDS),
+  ]);
+  return participant;
+}
+
+/** Il partecipante dell'utente nella sessione, se è già entrato dall'app. */
+export async function findParticipantByUser(
+  code: string,
+  userId: string,
+): Promise<AulaParticipant | null> {
+  const redis = redisOrThrow();
+  const participantId = await redis.hget<string>(usersKey(code), userId);
+  if (!participantId) return null;
+  return (await redis.hget<AulaParticipant>(participantsKey(code), String(participantId))) ?? null;
 }
 
 // ── Risposte ──────────────────────────────────────────────────────────────
