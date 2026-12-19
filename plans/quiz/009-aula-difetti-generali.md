@@ -15,9 +15,17 @@ I casi che richiedono di cambiare i dati di una scena si elencano per l'altro te
 4. **Verifica**: merge di origin/staging (tenendo lo scorrimento dei passi di fase 7), test, catture prima|dopo a 1440 a scena ferma sulle 50 scene in `/tmp/hiro-anteprime/aula-lezioni/qa-generali/`, elenco dei casi da passare all'altro terminale, HIRO_PRONTO_SHIP.
 
 ## Stato
-- **Fatto**: merge di origin/staging (8d923e0c, argomento 25 e miniature 18-25 dell'altro terminale).
-- **In corso**: fase 1.
-- **Prossimo passo**: in `components/aula-v2/Scene.tsx` calcolare per ogni veicolo il tratto in cui sta tutto dentro il quadro e usarlo come inizio/fine dei movimenti.
-- **Decisioni**: ritaglio del bianco delle GIF del ministero (tutte 250×250) calcolato una volta in `lib/quiz/figure-trim.json` da `scripts/quiz/figure-trim.py` (solo immagini di data/quiz-raw), poi inquadrato con un SVG `viewBox` in Aula e sala quiz.
-- **Altre decisioni**: la correzione è nel motore (`SceneView`), non nei dati; le catture «prima» sono quelle del QA finale (`qa-finale/aula2`, staging).
-- **File toccati**: —
+- **Fatto**:
+  - merge di origin/staging (argomento 25 e miniature 18-25 dell'altro terminale).
+  - **Fase 1** (motore): `lib/aula/scene-motion.ts` (`sceneGoals`, `moversAt`) calcola per ogni veicolo il tratto in cui sta tutto dentro la tavola. Prima del via il veicolo aspetta al bordo d'ingresso: se in coda non starebbe tutto dentro, resta fuori. Alla fine resta fermo all'uscita; se un altro si ferma sullo stesso punto, esce dal quadro nello stesso passo. Il treno è escluso.
+  - Nuovo componente `Pill`: la larghezza viene dal testo misurato e la pillola resta sempre dentro il quadro. Anche i pannelli dei segnali a bordo strada non escono più dal quadro.
+  - Test `tests/unit/aula/scene-motion.test.ts`, su tutte le scene.
+  - Catture con la build di produzione locale (`next start` :3637 con .env.staging e AUTH_TRUST_HOST): tavole vuote a fine scena da 50/77 a 0, etichette tagliate da 61 a 0, 0 errori in console. Fogli in `/tmp/hiro-anteprime/aula-lezioni/qa-generali/prima-dopo-NN.png`.
+- **In corso**: fase 2, già preparato e non committato: `lib/quiz/figure-trim.json`, `scripts/quiz/figure-trim.py`, `components/sala-quiz/QuizFigure.tsx`.
+- **Prossimo passo**: usare `QuizFigure` nelle caselle dei segnali e nelle figure della sala quiz (`Theory.tsx`) e di Aula (`SlideView.tsx` figure e schede, riquadro `sceneFigure` di `Scene.tsx`), aggiornare i selettori CSS `img` → `img, svg`; poi le miniature doppie e grigie.
+- **Da verificare alla fase 4**: la correzione della coda (ch15 12) con una nuova build; «Riguarda» sotto il bordo dopo lo scorrimento dei passi di fase 7.
+- **Decisioni**:
+  - la correzione sta nel motore (`SceneView` + `scene-motion.ts`), non nei dati;
+  - le catture «prima» sono quelle del QA finale (`qa-finale/aula2`, staging);
+  - il ritaglio del bianco delle GIF del ministero (tutte 250×250) si calcola una volta in `lib/quiz/figure-trim.json` da `scripts/quiz/figure-trim.py`, che legge solo le immagini di data/quiz-raw; la figura si inquadra con un SVG `viewBox`.
+- **File toccati**: `components/aula-v2/Scene.tsx`, `lib/aula/scene-motion.ts`, `tests/unit/aula/scene-motion.test.ts`.

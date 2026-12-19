@@ -22,6 +22,7 @@ import {
   type SceneWeather,
 } from "@/lib/aula/scenes";
 import { armFrame, armRect, corePolygon, polyD, C, FAR, type Arm } from "@/lib/aula/scene-geometry";
+import { sceneGoals, moversAt } from "@/lib/aula/scene-motion";
 import { cx } from "@/components/sala-quiz/ui";
 import a from "./aula.module.css";
 
@@ -52,27 +53,6 @@ const CAR_COLOR: Record<SceneColor, string> = {
 };
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-
-function stopLen(car: SceneCar, stop: number | "center" | "stop" | undefined, full: number) {
-  if (stop === undefined) return full;
-  if (stop === "center") return car.center ?? full / 2;
-  if (stop === "stop") return car.stopLine ?? 0;
-  return stop;
-}
-
-/** Dove sta ogni veicolo dopo `step` passi (lunghezza lungo il tracciato). */
-function targets(scene: Scene, step: number, lengths: Record<string, number>) {
-  const out: Record<string, number> = {};
-  for (const c of scene.cars) out[c.id] = 0;
-  scene.steps.slice(0, step).forEach((s) => {
-    for (const id of stepCars(s)) {
-      const car = scene.cars.find((c) => c.id === id);
-      const stop = typeof s.stopAt === "object" ? s.stopAt[id] : s.stopAt;
-      if (car) out[id] = stopLen(car, stop, lengths[id] ?? 0);
-    }
-  });
-  return out;
-}
 
 // ── Il fondo ─────────────────────────────────────────────────────────────────
 
@@ -459,7 +439,8 @@ function Road({ board, shown }: { board: Extract<Board, { kind: "road" }>; shown
       {board.signs.map((sg, i) => {
         const n = xs.get(sg.y) ?? 0;
         xs.set(sg.y, n + 1);
-        const x = 720 + n * 120;
+        // Il terzo segnale sulla stessa altezza resta dentro il quadro (pannello largo 140).
+        const x = Math.min(1000 - 82, 720 + n * 120);
         const narrow = sg.icon.startsWith("bars");
         return (
           <g key={i} transform={`translate(${x} ${sg.y})`}>
@@ -529,19 +510,9 @@ function Plan({ board, shown }: { board: Extract<Board, { kind: "plan" }>; shown
           <path key={`m${i}`} d={sh.d} className={PLAN_TONE[sh.tone]} style={sh.w ? { strokeWidth: sh.w } : undefined} />
         ) : null,
       )}
-      {board.zones.map((z, i) => {
-        const w = Math.max(120, z.label.length * 17 + 44);
-        return (
-          <g key={`l${i}`} transform={`translate(${z.at[0]} ${z.at[1]})`}>
-            <g className={cx(a.scenePlanLabel, visible(z) && a.scenePlanLabelOn, z.step === shown && a.scenePlanLabelNow)}>
-              <rect x={-w / 2} y={-26} width={w} height={52} rx={26} className={a.scenePlanPill} />
-              <text className={a.scenePlanText} textAnchor="middle" dominantBaseline="central">
-                {z.label}
-              </text>
-            </g>
-          </g>
-        );
-      })}
+      {board.zones.map((z, i) => (
+        <Pill key={`l${i}`} text={z.label} at={z.at} on={visible(z)} now={z.step === shown} />
+      ))}
       {(board.signs ?? []).map((sg, i) => (
         <g key={`s${i}`} transform={`translate(${sg.at[0]} ${sg.at[1]}) scale(1.5)`}>
           <g className={cx(a.scenePlanSign, (sg.step === undefined || shown >= sg.step) && (sg.until === undefined || shown < sg.until) && a.scenePlanSignOn)}>
@@ -609,23 +580,49 @@ function Rear({ board, shown, state }: { board: Extract<Board, { kind: "rear" }>
   );
 }
 
+/** Margine minimo tra la pillola e il bordo del quadro. */
+const PILL_EDGE = 12;
+/**
+ * Etichetta a pillola (piano 009): larga quanto il suo testo misurato, e
+ * spostata quanto serve per stare tutta dentro il quadro 1000×1000, così non
+ * viene mai tagliata dal bordo della tavola. La misura avviene prima del
+ * disegno (useLayoutEffect): niente scatti.
+ */
+function Pill({ text, at, on, now }: { text: string; at: [number, number]; on: boolean; now: boolean }) {
+  const ref = useRef<SVGTextElement | null>(null);
+  const [tw, setTw] = useState(text.length * 17);
+  useLayoutEffect(() => {
+    const t = ref.current;
+    if (!t) return;
+    try {
+      const w = t.getComputedTextLength();
+      if (w > 0) setTw(w);
+    } catch {
+      // Nessuna misura (ambiente senza layout): resta la stima.
+    }
+  }, [text]);
+  const w = Math.max(120, tw + 44);
+  const x = Math.min(1000 - PILL_EDGE - w / 2, Math.max(PILL_EDGE + w / 2, at[0]));
+  const y = Math.min(1000 - PILL_EDGE - 26, Math.max(PILL_EDGE + 26, at[1]));
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <g className={cx(a.scenePlanLabel, on && a.scenePlanLabelOn, now && a.scenePlanLabelNow)}>
+        <rect x={-w / 2} y={-26} width={w} height={52} rx={26} className={a.scenePlanPill} />
+        <text ref={ref} className={a.scenePlanText} textAnchor="middle" dominantBaseline="central">
+          {text}
+        </text>
+      </g>
+    </g>
+  );
+}
+
 /** Etichette a pillola delle tavole disegnate (`rear`, `seat`, `rider`). */
 function Labels({ labels, shown }: { labels: SceneLabel[]; shown: number }) {
   return (
     <>
-      {labels.map((l, i) => {
-        const w = Math.max(120, l.text.length * 17 + 44);
-        return (
-          <g key={i} transform={`translate(${l.at[0]} ${l.at[1]})`}>
-            <g className={cx(a.scenePlanLabel, shown >= l.step && a.scenePlanLabelOn, l.step === shown && a.scenePlanLabelNow)}>
-              <rect x={-w / 2} y={-26} width={w} height={52} rx={26} className={a.scenePlanPill} />
-              <text className={a.scenePlanText} textAnchor="middle" dominantBaseline="central">
-                {l.text}
-              </text>
-            </g>
-          </g>
-        );
-      })}
+      {labels.map((l, i) => (
+        <Pill key={i} text={l.text} at={l.at} on={shown >= l.step} now={l.step === shown} />
+      ))}
     </>
   );
 }
@@ -1244,6 +1241,8 @@ export function SceneView({
   const step = Math.min(Math.max(0, rawStep), scene.steps.length);
   const paths = useRef<Record<string, SVGPathElement | null>>({});
   const [lengths, setLengths] = useState<Record<string, number> | null>(null);
+  /** Posizioni a scena ferma dopo ogni passo, veicoli sempre dentro la tavola (piano 009). */
+  const goalsRef = useRef<Record<string, number>[]>([]);
   const [pos, setPos] = useState<Record<string, number>>({});
   const posRef = useRef<Record<string, number>>({});
   const raf = useRef(0);
@@ -1253,8 +1252,12 @@ export function SceneView({
   useLayoutEffect(() => {
     const l: Record<string, number> = {};
     for (const c of scene.cars) l[c.id] = paths.current[c.id]?.getTotalLength() ?? 0;
+    goalsRef.current = sceneGoals(scene, {
+      length: (id) => l[id] ?? 0,
+      pointAt: (id, at) => paths.current[id]?.getPointAtLength(at) ?? { x: -1, y: -1 },
+    });
     setLengths(l);
-    const t = targets(scene, step, l);
+    const t = goalsRef.current[step] ?? {};
     posRef.current = t;
     setPos(t);
     // Solo al montaggio: i passi successivi animano.
@@ -1278,14 +1281,15 @@ export function SceneView({
     wait.current = setTimeout(() => {
       shownRef.current = n;
       setShown(n);
-      const goal = targets(scene, n, lengths);
-      const movers = stepCars(scene.steps[n - 1]);
+      const goal = goalsRef.current[n];
+      // Chi parte in questo passo e chi, fermo all'uscita, viene raggiunto ed esce.
+      const movers = moversAt(goalsRef.current, n);
       const start = { ...posRef.current };
       // Chi passa insieme parte e arriva insieme: stessa durata, la più lunga.
       const dist = movers.length ? Math.max(...movers.map((id) => Math.abs(goal[id] - start[id]))) : 0;
       const dur = movers.length ? Math.min(MAX_MS, Math.max(MIN_MS, dist / SPEED)) : STATE_MS;
       const t0 = performance.now();
-      setMoving(movers);
+      setMoving(stepCars(scene.steps[n - 1]).filter((id) => movers.includes(id)));
       const tick = (now: number) => {
         const p = Math.min(1, (now - t0) / dur);
         if (movers.length) {
@@ -1315,7 +1319,7 @@ export function SceneView({
       if (wait.current) clearTimeout(wait.current);
       busy.current = false;
       lastEnd.current = 0;
-      const goal = targets(scene, step, lengths);
+      const goal = goalsRef.current[step] ?? {};
       posRef.current = goal;
       setPos(goal);
       setMoving([]);
