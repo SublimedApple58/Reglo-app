@@ -4356,29 +4356,18 @@ export function AutoscuoleAgendaPage({
                         consorzio"). Stesso pattern pill della sezione Settimana. */}
                     {consortium && (
                       <div className="space-y-2">
-                        <div className="text-[12.5px] font-semibold text-foreground">Visualizza per</div>
-                        <div className="flex gap-1 rounded-full bg-white p-[3px] shadow-clay-sink">
-                          {([
-                            { key: "instructor", label: "Istruttori" },
-                            { key: "vehicle", label: "Veicoli" },
-                          ] as const).map((opt) => {
-                            const on = viewPrefs.columnsBy === opt.key;
-                            return (
-                              <button
-                                key={opt.key}
-                                type="button"
-                                onClick={() => setViewPrefs((p) => ({ ...p, columnsBy: opt.key }))}
-                                className={cn(
-                                  "h-7 flex-1 cursor-pointer rounded-full px-2 text-[12px] font-semibold transition-colors duration-200 ease-out",
-                                  on ? "bg-[#222222] text-white shadow-clay-ink-sm" : "text-[#6a6a6a] hover:bg-[#f2f2f2]",
-                                )}
-                              >
-                                {opt.label}
-                              </button>
-                            );
-                          })}
-                        </div>
-                        <p className="text-[11.5px] text-muted-foreground">
+                        <div className="text-[14px] font-medium text-[#222222]">Visualizza per</div>
+                        <SegmentedPill
+                          size="sm"
+                          className="w-full"
+                          value={viewPrefs.columnsBy}
+                          onChange={(v) => setViewPrefs((p) => ({ ...p, columnsBy: v }))}
+                          options={[
+                            { value: "instructor", label: "Istruttori" },
+                            { value: "vehicle", label: "Veicoli" },
+                          ]}
+                        />
+                        <p className="text-[13px] text-[#6a6a6a]">
                           {viewPrefs.columnsBy === "vehicle"
                             ? "Le colonne dell'agenda diventano i mezzi del consorzio."
                             : "Le colonne dell'agenda diventano gli istruttori del consorzio."}
@@ -4386,37 +4375,26 @@ export function AutoscuoleAgendaPage({
                       </div>
                     )}
                     <div className="space-y-2">
-                      <div className="text-[12.5px] font-semibold text-foreground">Settimana</div>
-                      <div className="flex gap-1 rounded-full bg-white p-[3px] shadow-clay-sink">
-                        {([
-                          { key: "classic", label: "Classica (lun–dom)" },
-                          { key: "rolling", label: "7 giorni da oggi" },
-                        ] as const).map((opt) => {
-                          const on = viewPrefs.weekMode === opt.key;
-                          return (
-                            <button
-                              key={opt.key}
-                              type="button"
-                              onClick={() => {
-                                setViewPrefs((p) => ({ ...p, weekMode: opt.key }));
-                                setWeekStart(weekAnchor(new Date(), opt.key));
-                              }}
-                              className={cn(
-                                "h-7 flex-1 cursor-pointer rounded-full px-2 text-[12px] font-semibold transition-colors duration-200 ease-out",
-                                on ? "bg-[#222222] text-white shadow-clay-ink-sm" : "text-[#6a6a6a] hover:bg-[#f2f2f2]",
-                              )}
-                            >
-                              {opt.label}
-                            </button>
-                          );
-                        })}
-                      </div>
-                      <p className="text-[11.5px] text-muted-foreground">
+                      <div className="text-[14px] font-medium text-[#222222]">Settimana</div>
+                      <SegmentedPill
+                        size="sm"
+                        className="w-full"
+                        value={viewPrefs.weekMode}
+                        onChange={(v) => {
+                          setViewPrefs((p) => ({ ...p, weekMode: v }));
+                          setWeekStart(weekAnchor(new Date(), v));
+                        }}
+                        options={[
+                          { value: "classic", label: "Classica (lun–dom)" },
+                          { value: "rolling", label: "7 giorni da oggi" },
+                        ]}
+                      />
+                      <p className="text-[13px] text-[#6a6a6a]">
                         &quot;7 giorni da oggi&quot; parte dal giorno corrente invece che da lunedì.
                       </p>
                     </div>
                     <div className="space-y-2">
-                      <div className="text-[12.5px] font-semibold text-foreground">Giorni visibili</div>
+                      <div className="text-[14px] font-medium text-[#222222]">Giorni visibili</div>
                       <div className="flex flex-wrap gap-1.5">
                         {WEEKDAY_CHIPS.map(({ dow, label }) => {
                           const on = viewPrefs.days.includes(dow);
@@ -4433,8 +4411,8 @@ export function AutoscuoleAgendaPage({
                                 })
                               }
                               className={cn(
-                                "h-8 min-w-[44px] cursor-pointer rounded-full px-2.5 text-[12.5px] font-semibold transition-colors",
-                                on ? "bg-[#222222] text-white" : "bg-[#f2f2f2] text-[#888888] hover:bg-[#eaeaea]",
+                                "h-9 min-w-[44px] cursor-pointer rounded-[12px] border px-3 text-[14px] transition-colors duration-200 ease-out",
+                                on ? "border-[#222222] bg-[#222222] text-white" : "border-[#dddddd] bg-white text-[#222222] hover:border-[#222222]",
                               )}
                             >
                               {label}
@@ -4442,10 +4420,10 @@ export function AutoscuoleAgendaPage({
                           );
                         })}
                       </div>
-                      <p className="text-[11.5px] text-muted-foreground">Nascondi i giorni in cui l&apos;autoscuola è chiusa.</p>
+                      <p className="text-[13px] text-[#6a6a6a]">Nascondi i giorni in cui l&apos;autoscuola è chiusa.</p>
                     </div>
                     <div className="space-y-2">
-                      <div className="text-[12.5px] font-semibold text-foreground">Orario visibile</div>
+                      <div className="text-[14px] font-medium text-[#222222]">Orario visibile</div>
                       <div className="flex items-center gap-2">
                         <span className="text-[13px] text-muted-foreground">Dalle</span>
                         <TimePickerInput
@@ -5194,7 +5172,7 @@ export function AutoscuoleAgendaPage({
                     const mins = now.getHours() * 60 + now.getMinutes() - DAY_START_HOUR * 60;
                     if (mins < 0 || mins > totalMinutes) return null;
                     return (
-                      <div className="absolute left-0 right-0 z-20 flex items-center" style={{ top: mins * PIXELS_PER_MINUTE }}>
+                      <div className="absolute left-0 right-0 z-20 flex -translate-y-1/2 items-center" style={{ top: mins * PIXELS_PER_MINUTE }}>
                         <span className="w-full pr-3 text-right text-[11px] font-medium tabular-nums text-[#222222]">{`${pad(now.getHours())}:${pad(now.getMinutes())}`}</span>
                         <span className="absolute -right-[5px] size-[9px] rounded-full bg-brand" />
                       </div>
@@ -5789,7 +5767,7 @@ export function AutoscuoleAgendaPage({
                 if (!todayInView || mins < 0 || mins > totalMinutes) return null;
                 return (
                   <div
-                    className="absolute left-0 right-0 z-20 flex items-center"
+                    className="absolute left-0 right-0 z-20 flex -translate-y-1/2 items-center"
                     style={{ top: mins * PIXELS_PER_MINUTE }}
                   >
                     <span className="w-full pr-3 text-right text-[11px] font-medium tabular-nums text-[#222222]">
