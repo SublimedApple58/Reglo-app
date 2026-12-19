@@ -43,7 +43,7 @@ const PANES: Array<{ key: PaneKey; label: string; icon: React.ReactNode }> = [
 ];
 
 const RESET_INPUT_CLASS =
-  "h-11 w-full rounded-[14px] border-0 bg-white px-3.5 text-sm font-medium text-foreground shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#c1c1c1] focus:shadow-clay-focus";
+  "h-12 w-full rounded-[12px] border border-[#b0b0b0] bg-white px-3.5 text-[16px] text-[#222222] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[#b0b0b0] focus:border-[#222222] focus:shadow-[inset_0_0_0_1px_#222222]";
 
 /** Pane unica "Il tuo profilo": foto personale (cerchio 132px con badge
  * Modifica, stesso pattern della foto autoscuola) + sezione Credenziali:
@@ -203,7 +203,7 @@ function ProfiloPane() {
               className="size-[132px] rounded-full object-cover"
             />
           ) : (
-            <span className="flex size-[132px] items-center justify-center rounded-full bg-[#f2f2f2] text-[30px] font-semibold tracking-[-1px] text-[#6a6a6a]">
+            <span className="flex size-[132px] items-center justify-center rounded-full bg-[#222222] text-[44px] font-medium text-white">
               {initials}
             </span>
           )}
@@ -221,10 +221,7 @@ function ProfiloPane() {
           </span>
         </button>
         <div className="mt-5 text-center">
-          {name && <div className="text-base font-semibold text-foreground">{name}</div>}
-          <p className="mt-1 max-w-[380px] text-[13px] font-medium leading-relaxed text-[#929292]">
-            Foto personale del tuo account, separata da quella dell&apos;autoscuola.
-          </p>
+          {name && <div className="text-[18px] font-semibold text-[#222222]">{name}</div>}
         </div>
       </div>
 
@@ -233,19 +230,19 @@ function ProfiloPane() {
         <h3 className="mb-[18px] text-lg font-semibold tracking-[-0.3px] text-foreground">
           Credenziali
         </h3>
-        <div className="overflow-hidden rounded-2xl border border-[#ebebeb]">
-          <div className="px-[22px] py-[18px]">
-            <div className="border-b border-[#f2f2f2] py-[11px]">
-              <div className="mb-[5px] text-xs font-semibold text-[#929292]">Email</div>
-              <div className="truncate text-base font-semibold text-foreground">
+        <div>
+          <div>
+            <div className="border-b border-[#ebebeb] py-6">
+              <div className="mb-1 text-[16px] text-[#222222]">Email</div>
+              <div className="truncate text-[14px] text-[#6a6a6a]">
                 {email || "—"}
               </div>
             </div>
             {!resetOpen ? (
-              <div className="flex items-center justify-between gap-4 pt-[11px]">
+              <div className="flex items-center justify-between gap-4 border-b border-[#ebebeb] py-6">
                 <div className="min-w-0">
-                  <div className="mb-[5px] text-xs font-semibold text-[#929292]">Password</div>
-                  <div className="font-mono text-base font-semibold tracking-[0.5px] text-foreground">
+                  <div className="mb-1 text-[16px] text-[#222222]">Password</div>
+                  <div className="font-mono text-[14px] tracking-[0.5px] text-[#6a6a6a]">
                     ••••••••••••
                   </div>
                 </div>
@@ -262,15 +259,15 @@ function ProfiloPane() {
               </div>
             ) : (
               <div className="pt-[11px]">
-                <div className="mb-[5px] text-xs font-semibold text-[#929292]">Password</div>
-                <p className="mb-4 text-[13.5px] font-medium leading-relaxed text-[#6a6a6a]">
+                <div className="mb-1 text-[16px] text-[#222222]">Password</div>
+                <p className="mb-4 text-[14px] leading-relaxed text-[#6a6a6a]">
                   Ti abbiamo inviato un codice di 6 cifre a{" "}
                   <span className="font-semibold text-foreground">{email}</span>. Inseriscilo
                   qui sotto insieme alla nuova password: la userai anche per accedere
                   all&apos;app.
                 </p>
                 <div className="mb-3">
-                  <div className="mb-2 text-xs font-semibold text-[#555555]">Codice</div>
+                  <div className="mb-2 text-[14px] text-[#222222]">Codice</div>
                   <input
                     value={resetCode}
                     onChange={(e) =>
@@ -286,7 +283,7 @@ function ProfiloPane() {
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
-                    <div className="mb-2 text-xs font-semibold text-[#555555]">
+                    <div className="mb-2 text-[14px] text-[#222222]">
                       Nuova password
                     </div>
                     <input
@@ -298,7 +295,7 @@ function ProfiloPane() {
                     />
                   </div>
                   <div>
-                    <div className="mb-2 text-xs font-semibold text-[#555555]">
+                    <div className="mb-2 text-[14px] text-[#222222]">
                       Conferma password
                     </div>
                     <input
@@ -413,12 +410,12 @@ function DocumentiPane() {
 
   const DocRow = ({ doc, icon }: { doc: CompanyDocumentDto; icon: React.ReactNode }) => (
     <div className="flex items-center gap-3.5 rounded-[12px] border border-[#ebebeb] px-[18px] py-3.5">
-      <div className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#f5f5f5]">
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-[#f7f7f7]">
         {icon}
       </div>
       <div className="min-w-0 flex-1">
-        <div className="truncate text-[14.5px] font-semibold text-foreground">{doc.title}</div>
-        <div className="mt-px truncate text-[12.5px] font-medium text-[#929292]">
+        <div className="truncate text-[15px] font-medium text-[#222222]">{doc.title}</div>
+        <div className="mt-px truncate text-[14px] text-[#6a6a6a]">
           {dateLabel(doc.createdAt)} · {formatDocumentSize(doc.sizeBytes)}
         </div>
       </div>
@@ -433,7 +430,7 @@ function DocumentiPane() {
           Contratto e fattura
         </h2>
         <div className="max-w-[680px] space-y-3">
-          <Skeleton className="h-[88px] rounded-[14px]" />
+          <Skeleton className="h-[88px] rounded-[12px]" />
           <Skeleton className="h-[66px] rounded-[12px]" />
           <Skeleton className="h-[66px] rounded-[12px]" />
         </div>
@@ -448,27 +445,27 @@ function DocumentiPane() {
       </h2>
       <FadeIn className="max-w-[680px]">
         {restricted ? (
-          <div className="flex flex-col items-center rounded-[14px] border border-dashed border-[#dddddd] px-6 py-10 text-center">
+          <div className="flex flex-col items-center rounded-[12px] border border-dashed border-[#dddddd] px-6 py-10 text-center">
             <FileText className="mb-3 size-7 text-[#c1c1c1]" strokeWidth={1.5} />
             <div className="mb-1 text-sm font-semibold text-foreground">
               Sezione riservata al titolare
             </div>
-            <div className="text-[13px] font-medium text-[#929292]">
+            <div className="text-[14px] text-[#6a6a6a]">
               Contratto e fatture sono visibili solo all&apos;account del titolare.
             </div>
           </div>
         ) : (
           <>
             {/* ── Contratto ── */}
-            <div className="mb-8 flex items-center gap-[18px] rounded-[14px] border border-[#ebebeb] px-[22px] py-5">
-              <div className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-[10px] bg-[#eef4ff]">
-                <FileText className="size-[22px] text-[#222222]" strokeWidth={1.7} />
+            <div className="mb-8 flex items-center gap-3.5 rounded-[12px] border border-[#ebebeb] px-[18px] py-3.5">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-[#f7f7f7]">
+                <FileText className="size-[18px] text-[#6a6a6a]" strokeWidth={1.7} />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="truncate text-base font-semibold text-foreground">
+                <div className="truncate text-[15px] font-medium text-[#222222]">
                   {contract?.title ?? "Contratto di servizio Reglo"}
                 </div>
-                <div className="mt-0.5 truncate text-[13px] font-medium text-[#929292]">
+                <div className="mt-0.5 truncate text-[14px] text-[#6a6a6a]">
                   {contract
                     ? `${dateLabel(contract.createdAt)} · ${formatDocumentSize(contract.sizeBytes)}`
                     : "Sarà disponibile qui non appena caricato dal team Reglo."}
@@ -490,12 +487,12 @@ function DocumentiPane() {
                 ))}
               </div>
             ) : (
-              <div className="flex flex-col items-center rounded-[14px] border border-dashed border-[#dddddd] px-6 py-10 text-center">
+              <div className="flex flex-col items-center rounded-[12px] border border-dashed border-[#dddddd] px-6 py-10 text-center">
                 <Receipt className="mb-3 size-7 text-[#c1c1c1]" strokeWidth={1.5} />
                 <div className="mb-1 text-sm font-semibold text-foreground">
                   Nessuna fattura disponibile
                 </div>
-                <div className="text-[13px] font-medium text-[#929292]">
+                <div className="text-[14px] text-[#6a6a6a]">
                   Le fatture del tuo abbonamento compariranno qui.
                 </div>
               </div>
@@ -578,7 +575,7 @@ function AbbonamentoPane() {
                   alt=""
                   width={34}
                   height={34}
-                  className="block size-[34px] rounded-full object-cover"
+                  className="block size-8 object-contain"
                 />
               ),
               label: "Posti istruttore",
@@ -595,7 +592,7 @@ function AbbonamentoPane() {
                   alt=""
                   width={34}
                   height={34}
-                  className="block size-[34px] object-contain"
+                  className="block size-8 object-contain"
                 />
               ),
               label: "Segretaria AI",
@@ -612,7 +609,7 @@ function AbbonamentoPane() {
         <h2 className="mb-8 text-2xl font-semibold tracking-[-0.3px] text-foreground">
           Abbonamento
         </h2>
-        <Skeleton className="h-[280px] max-w-[680px] rounded-[14px]" />
+        <Skeleton className="h-[280px] max-w-[680px] rounded-[12px]" />
       </div>
     );
   }
@@ -622,31 +619,31 @@ function AbbonamentoPane() {
       <h2 className="mb-8 text-2xl font-semibold tracking-[-0.3px] text-foreground">Abbonamento</h2>
       <FadeIn className="max-w-[680px]">
         {restricted ? (
-          <div className="flex flex-col items-center rounded-[14px] border border-dashed border-[#dddddd] px-6 py-10 text-center">
+          <div className="flex flex-col items-center rounded-[12px] border border-dashed border-[#dddddd] px-6 py-10 text-center">
             <CreditCard className="mb-3 size-7 text-[#c1c1c1]" strokeWidth={1.5} />
             <div className="mb-1 text-sm font-semibold text-foreground">
               Sezione riservata al titolare
             </div>
-            <div className="text-[13px] font-medium text-[#929292]">
+            <div className="text-[14px] text-[#6a6a6a]">
               Il piano dell&apos;autoscuola è visibile solo all&apos;account del titolare.
             </div>
           </div>
         ) : (
           <>
             {!plan ? (
-              <div className="rounded-[14px] border border-[#ebebeb] p-[22px]">
+              <div className="rounded-[12px] border border-[#ebebeb] p-[22px]">
                 <div className="text-[17px] font-semibold text-foreground">Il tuo piano</div>
-                <div className="mt-1.5 text-[13.5px] font-medium text-[#929292]">
+                <div className="mt-1.5 text-[14px] text-[#6a6a6a]">
                   Il dettaglio del piano, con il riepilogo delle voci e il totale, sarà
                   disponibile qui non appena attivato dal team Reglo.
                 </div>
               </div>
             ) : (
-              <div className="rounded-[14px] border border-[#ebebeb] p-[22px]">
+              <div className="rounded-[12px] border border-[#ebebeb] p-[22px]">
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
                     <div className="text-[17px] font-semibold text-foreground">Il tuo piano</div>
-                    <div className="mt-1.5 text-[13.5px] font-medium text-[#929292]">
+                    <div className="mt-1.5 text-[14px] text-[#6a6a6a]">
                       {renewLabel}
                     </div>
                   </div>
@@ -663,19 +660,19 @@ function AbbonamentoPane() {
                   {rows.map((row) => (
                     <div key={row.key} className="flex items-center justify-between gap-4">
                       <div className="flex min-w-0 items-center gap-[13px]">
-                        <div className="flex size-9 shrink-0 items-center justify-center">
+                        <div className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-[#f7f7f7] p-1">
                           {row.icon}
                         </div>
                         <div className="min-w-0">
-                          <div className="text-sm font-semibold text-foreground">
+                          <div className="text-[15px] font-medium text-[#222222]">
                             {row.label}
                           </div>
-                          <div className="mt-px text-[12.5px] font-medium text-[#929292]">
+                          <div className="mt-px text-[14px] text-[#6a6a6a]">
                             {row.detail}
                           </div>
                         </div>
                       </div>
-                      <div className="shrink-0 whitespace-nowrap text-sm font-semibold text-foreground">
+                      <div className="shrink-0 whitespace-nowrap text-[15px] text-[#222222]">
                         {row.amount}
                       </div>
                     </div>
@@ -684,7 +681,7 @@ function AbbonamentoPane() {
                 <div className="my-[18px] h-px bg-[#efefef]" />
                 <div className="flex items-center justify-between gap-4">
                   <div className="text-[15px] font-semibold text-foreground">Totale</div>
-                  <div className="shrink-0 whitespace-nowrap text-[17px] font-semibold text-foreground">
+                  <div className="shrink-0 whitespace-nowrap text-[17px] font-medium text-[#222222]">
                     {formatEuroCents(plan.totalCents)}
                     {BILLING_PERIOD_SUFFIX[plan.billingPeriod]}
                   </div>
@@ -694,9 +691,9 @@ function AbbonamentoPane() {
 
             {/* ── Acquisti una tantum: registro degli acquisti licenze ── */}
             {purchases.length > 0 && (
-              <div className="mt-4 rounded-[14px] border border-[#ebebeb] p-[22px]">
+              <div className="mt-4 rounded-[12px] border border-[#ebebeb] p-[22px]">
                 <div className="text-[15px] font-semibold text-foreground">Acquisti una tantum</div>
-                <div className="mt-1 text-[12.5px] font-medium text-[#929292]">
+                <div className="mt-1 text-[14px] text-[#6a6a6a]">
                   Fuori dal totale ricorrente: quando le licenze si esauriscono, se ne
                   acquistano altre.
                 </div>
@@ -705,20 +702,20 @@ function AbbonamentoPane() {
                   {purchases.map((purchase) => (
                     <div key={purchase.id} className="flex items-center justify-between gap-4">
                       <div className="flex min-w-0 items-center gap-[13px]">
-                        <div className="flex size-9 shrink-0 items-center justify-center">
+                        <div className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-[#f7f7f7] p-1">
                           <Image
                             src="/images/plan/icon-licenza.png"
                             alt=""
                             width={34}
                             height={34}
-                            className="block size-[34px] object-contain"
+                            className="block size-8 object-contain"
                           />
                         </div>
                         <div className="min-w-0">
-                          <div className="text-sm font-semibold text-foreground">
+                          <div className="text-[15px] font-medium text-[#222222]">
                             Licenza formazione
                           </div>
-                          <div className="mt-px text-[12.5px] font-medium text-[#929292]">
+                          <div className="mt-px text-[14px] text-[#6a6a6a]">
                             {purchase.seats} × {formatEuroCents(purchase.seatPriceCents)} ·{" "}
                             {new Date(purchase.purchasedAt).toLocaleDateString("it-IT", {
                               day: "numeric",
@@ -728,7 +725,7 @@ function AbbonamentoPane() {
                           </div>
                         </div>
                       </div>
-                      <div className="shrink-0 whitespace-nowrap text-sm font-semibold text-foreground">
+                      <div className="shrink-0 whitespace-nowrap text-[15px] text-[#222222]">
                         {formatEuroCents(purchase.totalCents)}
                       </div>
                     </div>
@@ -737,7 +734,7 @@ function AbbonamentoPane() {
               </div>
             )}
 
-            <p className="mt-4 text-[13px] font-medium leading-relaxed text-[#929292]">
+            <p className="mt-4 text-[14px] leading-relaxed text-[#6a6a6a]">
               Per modifiche al piano, posti istruttore, nuove licenze formazione o disdette
               contatta il team Reglo: ti rispondiamo in giornata.
             </p>
@@ -777,7 +774,7 @@ export function AutoscuoleAreaPersonalePage() {
         <button
           type="button"
           onClick={() => router.push("/user/autoscuole")}
-          className="cursor-pointer select-none rounded-full bg-[#f2f2f2] px-[22px] py-2 text-sm font-medium text-foreground transition-colors hover:bg-[#e8e8e8]"
+          className="cursor-pointer select-none rounded-[12px] bg-[#f2f2f2] px-5 py-2.5 text-[14px] font-medium text-[#222222] transition-colors duration-200 hover:bg-[#ebebeb]"
         >
           Fatto
         </button>

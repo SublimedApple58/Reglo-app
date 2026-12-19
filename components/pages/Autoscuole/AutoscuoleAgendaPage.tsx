@@ -4254,7 +4254,7 @@ export function AutoscuoleAgendaPage({
             ]}
           />
           {/* Da tablet in su «Oggi» sta dopo Settimana/Giorno, alto come il segmentato. */}
-          {renderTodayButton("hidden md:flex ml-1 py-[11.5px]")}
+          {renderTodayButton("hidden md:flex ml-1 h-[42px]")}
 
           <div className="min-w-2 flex-1" />
 
@@ -5230,7 +5230,7 @@ export function AutoscuoleAgendaPage({
                     return (
                       <div
                         key={`${day.toISOString()}-${instr.instructorId}`}
-                        className={cn("relative cursor-pointer border-l", isColumnHoliday && instrIdx === 0 ? "overflow-visible" : "overflow-hidden", instrIdx === 0 ? "border-gray-400" : "border-border/30", isColumnHoliday ? "bg-[#fffbf3]" : isDayToday ? "bg-yellow-50/20" : "")}
+                        className={cn("relative cursor-pointer border-l", isColumnHoliday && instrIdx === 0 ? "overflow-visible" : "overflow-hidden", instrIdx === 0 ? "border-[#dddddd]" : "border-[#f0f0f0]")}
                         style={{ height: calendarHeight }}
                         data-agenda-col-day={dateKey}
                         data-agenda-col-instructor={instr.instructorId}
