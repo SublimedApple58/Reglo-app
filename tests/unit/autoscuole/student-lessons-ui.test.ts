@@ -62,7 +62,7 @@ describe("LessonRow", () => {
 
   it("stato e pagamento sono testo: nero se c'è da incassare, grigio altrimenti", () => {
     const due = render({ statusTop: "Da pagare", statusBottom: "Presente" });
-    expect(due).toMatch(/font-semibold text-\[#111111\][^>]*data-testid="lesson-status-top">Da pagare/);
+    expect(due).toMatch(/font-semibold text-\[#222222\][^>]*data-testid="lesson-status-top">Da pagare/);
     const paid = render({ statusTop: "Pagata", statusTopQuiet: true, statusBottom: "Presente" });
     expect(paid).toMatch(/font-medium text-\[#6a6a6a\][^>]*data-testid="lesson-status-top">Pagata/);
     expect(paid).not.toContain("rounded-full border");
@@ -80,7 +80,7 @@ describe("LessonRow", () => {
 
   it("«Presenza da segnare» sulla seconda riga è una cosa da fare: nera (REG-824)", () => {
     const todo = render({ statusTop: "Da pagare", statusBottom: "Presenza da segnare", statusBottomStrong: true });
-    expect(todo).toMatch(/text-\[#111111\][^>]*data-testid="lesson-status-bottom">Presenza da segnare/);
+    expect(todo).toMatch(/text-\[#222222\][^>]*data-testid="lesson-status-bottom">Presenza da segnare/);
     const quiet = render({ statusTop: "Pagata", statusTopQuiet: true, statusBottom: "Presente" });
     expect(quiet).toMatch(/text-\[#8a8a8a\][^>]*data-testid="lesson-status-bottom">Presente/);
   });
