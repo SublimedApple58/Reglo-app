@@ -22,7 +22,7 @@ const twoWay: PlanShape[] = [
 export const SCENES_23: SceneSpec[] = [
   {
     id: "23-sguardo",
-    coverView: "380 200 440 440",
+    coverView: "440 220 320 320",
     anchor: { chapter: 23, text: "distogliere lo sguardo" },
     question: "Solo un'occhiata al telefono?",
     setup: "Segui un'auto rossa sulla tua corsia.",

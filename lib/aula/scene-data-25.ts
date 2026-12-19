@@ -53,7 +53,7 @@ export const SCENES_25: SceneSpec[] = [
   },
   {
     id: "25-abs",
-    coverView: "340 220 320 320",
+    coverView: "340 170 340 340",
     cover: 2,
     anchor: { chapter: 25, text: "A.B.S." },
     question: "Frenata d'emergenza con l'ABS",
@@ -71,7 +71,7 @@ export const SCENES_25: SceneSpec[] = [
     endStopped: true,
     steps: [
       { car: "N", stopAt: 300, state: { blink: { N: "hazard" } }, text: "Freni a fondo e continui a premere: l'ABS non fa bloccare le ruote." },
-      { car: "N", stopAt: 640, text: "Con le ruote che girano puoi anche sterzare ed evitare l'ostacolo." },
+      { car: "N", stopAt: 770, text: "Con le ruote che girano puoi anche sterzare ed evitare l'ostacolo." },
     ],
   },
   {
@@ -99,12 +99,12 @@ export const SCENES_25: SceneSpec[] = [
   // Solo miniature: un passo diverso delle scene qui sopra, così ogni tema ha la sua.
   {
     id: "25-frenata",
+    coverView: "440 470 320 320",
     coverOnly: true,
-    coverView: "440 620 320 320",
     question: "Frenata a fondo",
     setup: "Un ostacolo all'improvviso: freni a fondo.",
-    board: { kind: "plan", corner: "tl", shapes: twoWay, zones: [] },
-    cars: [{ id: "N", color: "white", tag: null, path: "M600 780 L600 779" }],
+    board: { kind: "plan", corner: "tl", shapes: twoWay, zones: [], signs: [{ at: [600, 520], icon: "barriera" }] },
+    cars: [{ id: "N", color: "white", tag: null, path: "M600 690 L600 689" }],
     steps: [{ state: { blink: { N: "hazard" } }, text: "Freni a fondo e continui a premere." }],
   },
   {
@@ -119,13 +119,25 @@ export const SCENES_25: SceneSpec[] = [
   },
   {
     id: "25-sterzo",
+    coverView: "550 545 280 280",
     coverOnly: true,
-    coverView: "490 490 400 400",
     endStopped: true,
     question: "In curva",
     setup: "Curva a destra.",
     board: { kind: "plan", corner: "tl", shapes: bend, zones: [] },
     cars: [{ id: "S", color: "white", tag: null, path: "M600 1060 V900 A300 300 0 0 1 900 600 L1140 600" }],
     steps: [{ car: "S", stopAt: 400, text: "L'auto segue la curva." }],
+  },
+  {
+    // Solo miniatura (curve e ribaltamento): l'auto troppo veloce sbanda verso l'esterno.
+    id: "25-sbandata",
+    coverOnly: true,
+    coverView: "220 330 440 440",
+    endStopped: true,
+    question: "Curva troppo veloce?",
+    setup: "Curva a destra.",
+    board: { kind: "plan", corner: "tl", shapes: bend, zones: [] },
+    cars: [{ id: "F", color: "red", tag: null, path: "M600 1060 V900 C600 760 470 600 360 470" }],
+    steps: [{ car: "F", stopAt: 545, state: { blink: { F: "hazard" } }, text: "Troppo veloce: sbanda verso l'esterno della curva." }],
   },
 ];

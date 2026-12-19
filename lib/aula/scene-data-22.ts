@@ -62,6 +62,30 @@ export const SCENES_22: SceneSpec[] = [
       { car: ["A", "B"], stopAt: { A: 640, B: 760 }, text: "Con l'alcol reagisci più tardi: ti fermi molto più avanti." },
     ],
   },  {
+    // Solo miniatura (alcol): le due auto davanti all'ostacolo, quella di chi ha bevuto si ferma più avanti.
+    id: "22-alcol",
+    coverOnly: true,
+    coverView: "300 120 400 400",
+    endStopped: true,
+    question: "Cosa cambia con l'alcol?",
+    setup: "Due auto alla stessa velocità, un ostacolo più avanti.",
+    board: {
+      kind: "plan",
+      corner: "tl",
+      shapes: twoLanes,
+      zones: [],
+      signs: [
+        { at: [400, 180], icon: "barriera" },
+        { at: [600, 180], icon: "barriera" },
+      ],
+    },
+    cars: [
+      { id: "A", color: "white", tag: null, path: "M400 1060 L400 -140" },
+      { id: "B", color: "red", tag: null, path: "M600 1060 L600 -140" },
+    ],
+    steps: [{ car: ["A", "B"], stopAt: { A: 640, B: 760 }, state: { blink: { B: "hazard" } }, text: "Con l'alcol reagisci più tardi: ti fermi molto più avanti." }],
+  },
+  {
     // Solo miniatura (droghe e farmaci): chi reagisce tardi si ferma oltre l'ostacolo.
     id: "22-reazione",
     coverOnly: true,
@@ -76,7 +100,7 @@ export const SCENES_22: SceneSpec[] = [
 
   {
     id: "22-piazzola",
-    coverView: "625 330 230 230",
+    coverView: "520 300 400 400",
     cover: 3,
     anchor: { chapter: 22, text: "segni di stanchezza" },
     question: "Ti senti stanco: cosa fai?",
@@ -100,7 +124,7 @@ export const SCENES_22: SceneSpec[] = [
   },
   {
     id: "22-shock",
-    coverView: "520 400 400 400",
+    coverView: "140 200 790 790",
     anchor: { chapter: 22, text: "stato di shock" },
     question: "Ferito in stato di shock: come lo metti?",
     setup: "Pallido, sudato, freddo: sono i segni dello shock.",
@@ -121,7 +145,7 @@ export const SCENES_22: SceneSpec[] = [
   },
   {
     id: "22-emorragia",
-    coverView: "520 380 400 400",
+    coverView: "140 200 790 790",
     anchor: { chapter: 22, text: "emorragia" },
     question: "Una ferita che sanguina molto",
     setup: "Il ferito è disteso, sanguina da una gamba.",
@@ -143,7 +167,7 @@ export const SCENES_22: SceneSpec[] = [
   },
   {
     id: "22-incosciente",
-    coverView: "180 340 590 590",
+    coverView: "140 200 790 790",
     anchor: { chapter: 22, text: "stato di incoscienza" },
     question: "Il ferito non risponde",
     setup: "È disteso e incosciente.",
@@ -164,7 +188,7 @@ export const SCENES_22: SceneSpec[] = [
   },
   {
     id: "22-torace",
-    coverView: "110 240 650 650",
+    coverView: "140 200 790 790",
     anchor: { chapter: 22, text: "gabbia toracica" },
     question: "Un colpo al torace",
     setup: "Il ferito è cosciente, ma respira a fatica.",

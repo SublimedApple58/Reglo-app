@@ -146,4 +146,20 @@ export const SCENES_24: SceneSpec[] = [
     cars: [{ id: "S", color: "red", tag: null, path: "M600 520 L600 519" }],
     steps: [{ state: { smoke: { S: "dark" } }, text: "Marmitta rovinata: più rumore e più fumo. Va sostituita con una approvata." }],
   },
+  {
+    // Solo miniatura (consumi): a sinistra lo strappo col fumo scuro, a destra l'andatura costante.
+    id: "24-strappi",
+    coverOnly: true,
+    coverView: "300 330 400 400",
+    endStopped: true,
+    question: "Come consumi meno?",
+    setup: "A sinistra si accelera di colpo, a destra si va costanti.",
+    board: { kind: "plan", corner: "tl", shapes: twoLanes, zones: [] },
+    cars: [
+      { id: "A", color: "red", tag: null, path: "M400 1060 L400 -140" },
+      { id: "B", color: "white", tag: null, path: "M600 1060 L600 -140" },
+    ],
+    initial: { smoke: { A: "light", B: "light" } },
+    steps: [{ car: ["A", "B"], stopAt: { A: 590, B: 500 }, state: { smoke: { A: "dark" } }, text: "Lo strappo: più carburante e più gas di scarico." }],
+  },
 ];

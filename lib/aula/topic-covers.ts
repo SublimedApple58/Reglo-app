@@ -31,7 +31,7 @@ const CHOSEN: Record<string, string> = {
   "patente-a-punti": "scena:20-punti",
   "validita-e-rinnovo-della-patente": "scena:20-scadenza",
   // Argomento 22: alcol, stanchezza e primo soccorso
-  "alcol-e-guida": "scena:22-riflessi",
+  "alcol-e-guida": "scena:22-alcol",
   "droghe-farmaci-e-pasti": "scena:22-reazione",
   "stanchezza-e-lenti": "scena:22-piazzola",
   "soccorrere-un-ferito": "scena:22-incosciente",
@@ -46,14 +46,14 @@ const CHOSEN: Record<string, string> = {
   "fondo-di-garanzia-furto-e-incendio": "scena:23-pirata",
   "attenzione-alla-guida": "scena:23-sguardo",
   // Argomento 24: consumi, rumore e inquinamento
-  "consumare-meno-carburante": "scena:24-andatura",
+  "consumare-meno-carburante": "scena:24-strappi",
   "rumore-dei-veicoli": "scena:24-rumore",
   "inquinamento-dell-aria": "scena:24-fumo-scuro",
   "guidare-inquinando-meno": "scena:24-motore-spento",
   "rifiuti-e-strada-pulita": "scena:24-rifiuti",
   // Argomento 25: il veicolo e la sicurezza
   aderenza: "scena:21-pioggia",
-  "curve-e-ribaltamento": "scena:25-curva",
+  "curve-e-ribaltamento": "scena:25-sbandata",
   pneumatici: "scena:21-neve",
   "ruota-di-scorta-e-incendio": "scena:21-incidente",
   "freni-e-abs": "scena:25-abs",
@@ -63,7 +63,7 @@ const CHOSEN: Record<string, string> = {
   sterzo: "scena:25-sterzo",
   "oggetti-a-bordo-e-vetri": "scena:19-posto-di-guida",
   "impianto-di-scarico": "scena:24-rumore",
-  "moto-e-ciclomotori": "scena:21-rotaie",
+  "moto-e-ciclomotori": "scena:21-moto-rotaie",
 };
 
 /**
@@ -73,7 +73,7 @@ const CHOSEN: Record<string, string> = {
  */
 const OVER_FIGURE: Record<string, string> = {
   "luci-in-marcia-nebbia-e-sosta": "scena:18-incrocio",
-  "simboli-di-fari-e-frecce": "scena:18-quattro-frecce",
+  "simboli-di-fari-e-frecce": "scena:18-quattro-frecce-accese",
 };
 
 /** La scena che sostituisce la prima figura come miniatura del tema, se c'è. */
