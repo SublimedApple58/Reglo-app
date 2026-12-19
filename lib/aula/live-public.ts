@@ -195,7 +195,13 @@ async function buildSummary(
       }
       return { name: p.name, score, answered };
     })
-    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, "it"));
+    .sort(
+      session.mode === "EXAM"
+        ? // «Tutte insieme»: più giuste, poi meno risposte sbagliate (le vuote non pesano), poi il nome.
+          (a, b) =>
+            b.score - a.score || a.answered - a.score - (b.answered - b.score) || a.name.localeCompare(b.name, "it")
+        : (a, b) => b.score - a.score || a.name.localeCompare(b.name, "it"),
+    );
   const total = ids.length;
   const expected = total * participants.length;
   const right = ranking.reduce((n, r) => n + r.score, 0);

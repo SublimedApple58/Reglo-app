@@ -406,3 +406,7 @@ L'allievo entra nel quiz in classe dall'app con il suo account: niente nome da s
 ## Universal link dell'Aula (piano quiz/010, fase B2, 19/12/2026)
 
 `/.well-known/apple-app-site-association` e `/.well-known/assetlinks.json` (route statiche in `app/.well-known/**`, valori in `lib/app-links/config.ts`) associano all'app Reglo SOLO i link del quiz in aula: `/aula-live`, `/aula-live/*`, `/en/aula-live/*`, `/it/aula-live/*` (esclusa `cover-render`). Il QR della console (`aulaJoinUrl`) apre l'app se è installata, altrimenti il web come prima. Il middleware non li tocca (il matcher esclude i percorsi col punto). Per aggiungere percorsi o un'altra app si aggiunge in `config.ts`, senza togliere.
+
+## «Com'è andata» anche a fine «tutte insieme» (19/12/2026)
+
+A fine EXAM la console mostra lo stesso blocco «Com'è andata» di «una alla volta» (`LiveConsole.tsx`: % giuste, «X di N con al massimo 1 errore», Classifica, Le più sbagliate). Accanto a «Chiudi il quiz» c'è il secondario «Approfondisci le domande», che apre l'approfondimento di sempre (`LiveReview`, «Media N di T», elenco, foglio, «Rivedi le domande»); il bottone in alto («Com'è andata») riporta indietro. Finita la correzione in sequenza si torna a «Com'è andata». Classifica di EXAM (`buildSummary`): più giuste, poi meno risposte sbagliate (le vuote non pesano), poi il nome; «una alla volta» resta ordinata per giuste e nome. Lo storico AULA non legge questa classifica.

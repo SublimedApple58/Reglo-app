@@ -5,7 +5,9 @@ import { expect, test, type Page } from "@playwright/test";
  *
  * Due allievi (via API) rispondono: Anna giusto alla prima e sbagliato alla
  * seconda, Bruno sbagliato alla prima e niente alla seconda. A quiz finito la
- * console mostra «Media N di T» e l'elenco dalla più sbagliata; il tocco apre
+ * console mostra «Com'è andata» come una alla volta (classifica: più giuste,
+ * poi meno sbagliate); «Approfondisci le domande» porta a «Media N di T» e
+ * all'elenco dalla più sbagliata; il tocco apre
  * il foglio con domanda, risposta giusta, chi ha sbagliato e la spiegazione;
  * «Successiva»/«Precedente» scorrono l'elenco, Esc chiude. La pagina non
  * scorre mai (1440 e 390). Il telefono non riceve l'elenco con i nomi.
@@ -73,9 +75,21 @@ test("quiz in classe, tutte insieme: approfondimento a fine quiz", async ({ page
   await api("answer", { participantId: anna, answer: false, questionId: q2.id });
 
   await page.getByRole("button", { name: "Termina il quiz" }).click();
-  await expect(page.getByRole("heading", { name: /^Media \d+ di \d+$/ })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: "Com'è andata" })).toBeVisible({ timeout: 30_000 });
 
   const ended = (await (await api("state")).json()).data;
+  // Classifica: più giuste, poi meno risposte sbagliate (le vuote non pesano), poi il nome.
+  const ranking = ended.summary.rows as { name: string; score: number; answered: number }[];
+  const sorted = [...ranking].sort(
+    (x, y) => y.score - x.score || x.answered - x.score - (y.answered - y.score) || x.name.localeCompare(y.name, "it"),
+  );
+  expect(ranking.map((r) => r.name)).toEqual(sorted.map((r) => r.name));
+  await expect(page.locator("[class*=rankRow]").first()).toContainText(ranking[0].name);
+  await expect(page.getByRole("heading", { name: "Classifica" })).toBeVisible();
+  await noScrollAt(page);
+
+  await page.getByTestId("end-deepen").click();
+  await expect(page.getByRole("heading", { name: /^Media \d+ di \d+$/ })).toBeVisible({ timeout: 30_000 });
   const rows = ended.summary.review as Row[];
   const total = ended.totalQuestions as number;
   expect(rows).toHaveLength(total);
@@ -119,8 +133,10 @@ test("quiz in classe, tutte insieme: approfondimento a fine quiz", async ({ page
   await sheet.getByRole("button", { name: "Chiudi" }).click();
   await expect(sheet).toHaveCount(0);
 
-  // «Torna ad Aula».
-  await page.getByRole("button", { name: "Torna ad Aula" }).click();
+  // Si torna a «Com'è andata», poi «Chiudi il quiz».
+  await page.getByRole("button", { name: "Com'è andata" }).click();
+  await expect(page.getByRole("heading", { name: "Com'è andata" })).toBeVisible();
+  await page.getByRole("button", { name: "Chiudi il quiz" }).last().click();
   await page.waitForURL((u) => /\/aula\/?$/.test(u.pathname), { timeout: 30_000 });
 });
 
@@ -152,6 +168,8 @@ test("quiz in classe, tutte insieme: «Rivedi le domande» accanto all'approfond
     await phone.getByRole("button", { name: "Vero" }).first().click();
 
     await page.getByRole("button", { name: "Termina il quiz" }).click();
+    await expect(page.getByRole("heading", { name: "Com'è andata" })).toBeVisible({ timeout: 30_000 });
+    await page.getByTestId("end-deepen").click();
     await expect(page.getByRole("heading", { name: /^Media \d+ di \d+$/ })).toBeVisible({ timeout: 30_000 });
 
     // Le due strade stanno insieme: elenco e «Rivedi le domande»; la pagina non scorre.
@@ -183,11 +201,12 @@ test("quiz in classe, tutte insieme: «Rivedi le domande» accanto all'approfond
         .toBe(i);
     }
     await page.getByRole("button", { name: "Com'è andata" }).click();
-    await expect(page.getByRole("heading", { name: /^Media \d+ di \d+$/ })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole("heading", { name: "Com'è andata" })).toBeVisible({ timeout: 30_000 });
+    await page.getByTestId("end-deepen").click();
     await expect(page.getByTestId("review-start")).toBeVisible();
     expect((await (await api()).json()).data.status).toBe("ENDED");
   } finally {
     await phoneCtx.close();
-    await page.getByRole("button", { name: /Torna ad Aula|Termina il quiz/ }).click().catch(() => {});
+    await page.getByRole("button", { name: /Chiudi il quiz|Termina il quiz/ }).last().click().catch(() => {});
   }
 });

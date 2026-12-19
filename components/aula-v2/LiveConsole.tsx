@@ -40,6 +40,8 @@ export function AulaLiveRoom({ code }: { code: string }) {
   // REG-982: «Termina il quiz» a domanda in corso chiede conferma; i puntini vanno sul bottone premuto.
   const [ending, setEnding] = useState<false | "ask" | "busy">(false);
   const [origin, setOrigin] = useState("");
+  // Fine di «tutte insieme»: prima «Com'è andata» (come una alla volta), poi, a richiesta, l'approfondimento.
+  const [deep, setDeep] = useState(false);
   const img = useStableImage();
 
   // Indirizzo pubblico (app.reglo.it in produzione), mai l'host locale del docente.
@@ -89,9 +91,13 @@ export function AulaLiveRoom({ code }: { code: string }) {
   const modeLine = snap?.mode === "EXAM" ? "tutte insieme" : "una alla volta";
   const status = snap?.status;
   const ended = status === "ENDED";
+  // Ripartita la correzione (o un quiz nuovo): si torna a «Com'è andata» alla fine.
+  useEffect(() => {
+    if (status && status !== "ENDED") setDeep(false);
+  }, [status]);
 
   const topBar = (
-    <div className={a.conTop}>
+    <div className={cx(a.conTop, snap?.mode === "EXAM" && ended && s.fade)}>
       <div className={a.conTopTitle}>
         <b>Quiz in classe</b>
         {snap ? (
@@ -122,7 +128,9 @@ export function AulaLiveRoom({ code }: { code: string }) {
   const oneRunning =
     !!snap && !gone && !!snap.question && (status === "QUESTION_OPEN" || status === "QUESTION_REVEALED" || status === "REVIEWING");
   // REG-982 fase 5: fine di «tutte insieme» con l'approfondimento delle domande.
-  const reviewEnd = !!snap && !gone && ended && snap.mode === "EXAM" && !!snap.summary?.review;
+  const reviewEnd = !!snap && !gone && ended && snap.mode === "EXAM" && !!snap.summary?.review && deep;
+  // «Tutte insieme» finita, con qualcosa da approfondire: il bottone accanto a «Chiudi il quiz».
+  const canDeepen = !!snap && ended && snap.mode === "EXAM" && !!snap.summary?.review?.length && !!snap.summary.rows.length;
 
   return (
     <div className={s.root}>
@@ -231,7 +239,8 @@ export function AulaLiveRoom({ code }: { code: string }) {
             snap={snap}
             code={code}
             img={img}
-            onBack={() => router.push(BASE)}
+            onBack={() => setDeep(false)}
+            backLabel="Com'è andata"
             onReview={() => void run(() => startAulaExamReview(code))}
             busy={busy}
             error={error}
@@ -301,6 +310,11 @@ export function AulaLiveRoom({ code }: { code: string }) {
             </main>
             <div className={a.conBar}>
               <div className={a.conBarText}>{errorLine}</div>
+              {canDeepen ? (
+                <Button variant="secondary" onClick={() => setDeep(true)} testId="end-deepen">
+                  Approfondisci le domande
+                </Button>
+              ) : null}
               <Button onClick={() => router.push(BASE)}>Chiudi il quiz</Button>
             </div>
           </>

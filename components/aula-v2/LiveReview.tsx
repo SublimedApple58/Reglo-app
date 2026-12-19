@@ -71,6 +71,7 @@ export function LiveReview({
   code,
   img,
   onBack,
+  backLabel = "Torna ad Aula",
   onReview,
   busy,
   error,
@@ -79,6 +80,8 @@ export function LiveReview({
   code: string;
   img: (q: { id: string; imageUrl: string | null }) => string | null;
   onBack: () => void;
+  /** Il bottone in alto: dalla console si torna a «Com'è andata». */
+  backLabel?: string;
   /** Correzione in sequenza: una domanda alla volta su console e telefoni. */
   onReview: () => void;
   busy: boolean;
@@ -234,8 +237,8 @@ export function LiveReview({
   const q = row ? byId.get(row.id) : undefined;
 
   return (
-    <div className={a.exRoot}>
-      <ConsoleTop code={code} label="Torna ad Aula" onEnd={onBack} />
+    <div className={cx(a.exRoot, s.fade)}>
+      <ConsoleTop code={code} label={backLabel} onEnd={onBack} />
       <div className={a.rvStage}>
         <main className={a.rvEnd} ref={listRef} data-scroll-ok onScroll={(e) => markEnd(e.currentTarget)}>
           <div className={a.rvHead}>
