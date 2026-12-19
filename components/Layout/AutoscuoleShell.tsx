@@ -237,7 +237,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-white">
       {/* Top nav 84px — logo sx, tri-tab centrale, avatar + hamburger dx */}
-      <header className="sticky top-0 z-30 h-16 w-full border-b border-border bg-[#f7f7f7] md:h-[84px]">
+      <header className="sticky top-0 z-30 h-16 w-full border-b border-[#EBEBEB] bg-white md:h-[84px]">
         <div className="mx-auto grid h-full max-w-[1440px] grid-cols-[1fr_auto] items-stretch px-4 md:grid-cols-[1fr_auto_1fr] lg:px-10">
           {/* Logo */}
           <div className="flex items-center">
@@ -266,7 +266,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
-                  className="flex h-[38px] w-[38px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-navy-900 transition-opacity hover:opacity-90"
+                  className="flex h-[38px] w-[38px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-[#222222] transition-opacity hover:opacity-90"
                 >
                   {company?.logoUrl ? (
                     <Image
@@ -284,9 +284,9 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
               <DropdownMenuContent
                 align="end"
                 sideOffset={10}
-                className="w-72 rounded-2xl border-border p-4 text-center shadow-dropdown"
+                className="w-72 rounded-xl border-border p-4 text-center shadow-dropdown"
               >
-                <div className="mx-auto mb-2.5 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-navy-900">
+                <div className="mx-auto mb-2.5 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-[#222222]">
                   {company?.logoUrl ? (
                     <Image
                       src={company.logoUrl}
@@ -303,7 +303,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                   {company?.name ?? "Reglo"}
                 </div>
                 <div className="-mx-2 mb-3 border-t border-[#ededed]" />
-                <div className="mb-2 text-left text-[11px] font-semibold uppercase tracking-[0.4px] text-[#929292]">
+                <div className="mb-2 text-left text-[14px] font-normal text-[#6a6a6a]">
                   Le tue autoscuole
                 </div>
                 <div className="flex flex-col gap-1">
@@ -311,9 +311,9 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                     <DropdownMenuItem
                       key={entry.id}
                       onClick={() => handleCompanySwitch(entry.id)}
-                      className="cursor-pointer gap-3 rounded-xl p-2"
+                      className="cursor-pointer gap-3 rounded-lg p-2"
                     >
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-navy-900">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#222222]">
                         {entry.logoUrl ? (
                           <Image
                             src={entry.logoUrl}
@@ -328,20 +328,20 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                           </span>
                         )}
                       </div>
-                      <span className="flex-1 truncate text-left text-sm font-medium">
+                      <span className="flex-1 truncate text-left text-[15px] font-normal">
                         {entry.name}
                       </span>
                       {entry.id === company?.id && <Check className="h-4 w-4 text-foreground" />}
                     </DropdownMenuItem>
                   ))}
                   <DropdownMenuItem
-                    className="cursor-pointer gap-3 rounded-xl p-2"
+                    className="cursor-pointer gap-3 rounded-lg p-2"
                     onClick={() => router.push("/select-company")}
                   >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-dashed border-[#c1c1c1] bg-white">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#DDDDDD] bg-white">
                       <Plus className="h-4 w-4 text-foreground" />
                     </div>
-                    <span className="flex-1 truncate text-left text-sm font-medium text-muted-foreground">
+                    <span className="flex-1 truncate text-left text-[15px] font-normal text-[#6a6a6a]">
                       Nuova autoscuola
                     </span>
                   </DropdownMenuItem>
@@ -367,19 +367,19 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                 <DropdownMenuTrigger asChild>
                   <button
                     type="button"
-                    className="relative flex h-[38px] w-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f0f0f0] transition-colors hover:bg-[#e6e6e6]"
+                    className="relative flex h-[38px] w-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F2F2F2] transition-colors hover:bg-[#EBEBEB]"
                     aria-label="Menu"
                   >
                     <Menu className="h-[17px] w-[17px] text-foreground" strokeWidth={1.9} />
                     {supportUnread > 0 && (
-                      <span className="absolute -right-px -top-px h-2.5 w-2.5 rounded-full border-2 border-white bg-[#c13515]" />
+                      <span className="absolute right-0.5 top-0.5 h-2.5 w-2.5 rounded-full bg-brand" />
                     )}
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
                   align="end"
                   sideOffset={10}
-                  className="w-72 rounded-2xl border-border p-2 shadow-dropdown"
+                  className="w-72 rounded-xl border-border p-2 shadow-dropdown"
                 >
                   {aulaVisible ? (
                     <>
@@ -388,7 +388,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                           rememberAulaReturn();
                           crossfadeTo(() => router.push(aulaHref));
                         }}
-                        className="cursor-pointer gap-3 rounded-xl px-3 py-2"
+                        className="cursor-pointer gap-3 rounded-lg px-3 py-2"
                       >
                         <Image
                           src="/images/nav/aula-3d.png"
@@ -397,24 +397,24 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                           height={28}
                           className="-my-0.5 block h-7 w-7 object-contain"
                         />
-                        <span className="text-[15px] font-medium">Reglo Aula</span>
+                        <span className="text-[15px] font-normal">Reglo Aula</span>
                       </DropdownMenuItem>
                       <DropdownMenuSeparator className="my-2 bg-[#ededed]" />
                     </>
                   ) : null}
                   <DropdownMenuItem
                     onClick={() => router.push("/user/autoscuole/area-personale")}
-                    className="cursor-pointer gap-3 rounded-xl px-3 py-2.5"
+                    className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
                   >
                     <UserProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                    <span className="text-[15px] font-medium">Area personale</span>
+                    <span className="text-[15px] font-normal">Area personale</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     onClick={() => router.push("/user/autoscuole?tab=settings")}
-                    className="cursor-pointer gap-3 rounded-xl px-3 py-2.5"
+                    className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
                   >
                     <GearProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                    <span className="text-[15px] font-medium">Impostazioni dell&apos;account</span>
+                    <span className="text-[15px] font-normal">Impostazioni dell&apos;account</span>
                   </DropdownMenuItem>
                   {affiliateReduced ? (
                     <LockedMenuItem
@@ -424,10 +424,10 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                   ) : (
                     <DropdownMenuItem
                       onClick={() => router.push("/admin/users")}
-                      className="cursor-pointer gap-3 rounded-xl px-3 py-2.5"
+                      className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
                     >
                       <UsersProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                      <span className="text-[15px] font-medium">Utenti</span>
+                      <span className="text-[15px] font-normal">Utenti</span>
                     </DropdownMenuItem>
                   )}
                   {/* "Chiave di accesso" esiste solo nella vista ridotta: la
@@ -448,10 +448,10 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                     ) : (
                       <DropdownMenuItem
                         onClick={() => router.push("/user/autoscuole/ore-guida")}
-                        className="cursor-pointer gap-3 rounded-xl px-3 py-2.5"
+                        className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
                       >
                         <ClockProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                        <span className="text-[15px] font-medium">Ore guida</span>
+                        <span className="text-[15px] font-normal">Ore guida</span>
                       </DropdownMenuItem>
                     ))}
                   {!secretaryOnly &&
@@ -463,20 +463,20 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                     ) : (
                       <DropdownMenuItem
                         onClick={() => setComunicatoOpen(true)}
-                        className="cursor-pointer gap-3 rounded-xl px-3 py-2.5"
+                        className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
                       >
                         <BellProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                        <span className="text-[15px] font-medium">Invia comunicato</span>
+                        <span className="text-[15px] font-normal">Invia comunicato</span>
                       </DropdownMenuItem>
                     ))}
                   <DropdownMenuItem
                     onClick={() => router.push("/user/autoscuole/assistenza")}
-                    className="cursor-pointer gap-3 rounded-xl px-3 py-2.5"
+                    className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
                   >
                     <HelpCircleProtoIcon className="h-[18px] w-[18px]" />
-                    <span className="text-[15px] font-medium">Centro assistenza</span>
+                    <span className="text-[15px] font-normal">Centro assistenza</span>
                     {supportUnread > 0 && (
-                      <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-[#c13515] px-1.5 text-[11px] font-semibold text-white">
+                      <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-[12px] font-semibold text-[#222222]">
                         {supportUnread > 9 ? "9+" : supportUnread}
                       </span>
                     )}
@@ -489,10 +489,10 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                   ) : (
                     <DropdownMenuItem
                       onClick={() => setFeedbackOpen(true)}
-                      className="cursor-pointer gap-3 rounded-xl px-3 py-2.5"
+                      className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
                     >
                       <StarProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                      <span className="text-[15px] font-medium">Lascia un feedback</span>
+                      <span className="text-[15px] font-normal">Lascia un feedback</span>
                     </DropdownMenuItem>
                   )}
                   <DropdownMenuSeparator className="my-2 bg-[#ededed]" />
@@ -511,13 +511,13 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                       href={ATTIVA_REGLO_URL}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex cursor-pointer items-center justify-between gap-3.5 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-[#f7f7f7]"
+                      className="flex cursor-pointer items-center justify-between gap-3.5 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-[#f7f7f7]"
                     >
                       <div className="min-w-0 flex-1 text-left">
                         <div className="mb-1 whitespace-nowrap text-[15px] font-semibold text-foreground">
                           Dai un boost all&apos;autoscuola!
                         </div>
-                        <div className="text-[12.5px] font-medium leading-[1.45] text-[#6a6a6a]">
+                        <div className="text-[13px] font-normal leading-[1.45] text-[#6a6a6a]">
                           Agenda che si riempie da sola, zero telefonate. Guarda cosa ti stai
                           perdendo.
                         </div>
@@ -531,12 +531,12 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                       />
                     </a>
                   ) : (
-                    <div className="flex cursor-default items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left">
+                    <div className="flex cursor-default items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left">
                       <div className="min-w-0 flex-1 text-left">
                         <div className="mb-0.5 text-[15px] font-semibold text-foreground">
                           Inizia a guadagnare
                         </div>
-                        <div className="text-[12.5px] font-medium leading-snug text-[#6a6a6a]">
+                        <div className="text-[13px] font-normal leading-snug text-[#6a6a6a]">
                           Fai conoscere Reglo ad un&apos;altra autoscuola e ricevi il 10%.
                         </div>
                       </div>
@@ -555,7 +555,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                   <>
                   <DropdownMenuSeparator className="my-2 bg-[#ededed]" />
                   <div className="px-3 pb-1 pt-1.5">
-                    <div className="mb-2.5 text-left text-[13px] font-semibold tracking-[0.2px] text-[#929292]">
+                    <div className="mb-2.5 text-left text-[14px] font-normal text-[#6a6a6a]">
                       Novità
                     </div>
                     <div className="relative flex flex-col">
@@ -574,11 +574,11 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                             className={cn(
                               "relative z-[1] mt-0.5 h-[13px] w-[13px] shrink-0 rounded-full border-2",
                               item.latest
-                                ? "border-navy-900 bg-[#f0f0f0]"
+                                ? "border-brand bg-brand"
                                 : "border-[#c4c4c4] bg-white",
                             )}
                           />
-                          <span className="text-left text-[14px] font-semibold leading-tight text-foreground">
+                          <span className="text-left text-[14px] font-normal leading-tight text-foreground">
                             {item.title}
                           </span>
                         </DropdownMenuItem>
@@ -590,10 +590,10 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                   <DropdownMenuSeparator className="my-2 bg-[#ededed]" />
                   <DropdownMenuItem
                     onClick={() => signOutUser()}
-                    className="cursor-pointer gap-3 rounded-xl px-3 py-2.5"
+                    className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
                   >
                     <LogoutProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                    <span className="text-[15px] font-medium">Esci</span>
+                    <span className="text-[15px] font-normal">Esci</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>

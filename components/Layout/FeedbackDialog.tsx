@@ -153,7 +153,7 @@ export function FeedbackDialog({
                         className={cn(
                           "cursor-pointer rounded-full border-[1.5px] px-3.5 py-1.5 text-[13px] font-semibold transition-all",
                           selected
-                            ? "border-navy-900 bg-[#f0f0f0] text-navy-900"
+                            ? "border-[#222222] bg-[#f0f0f0] text-[#222222]"
                             : "border-[#dddddd] bg-white text-[#444444] hover:border-[#c1c1c1]",
                         )}
                       >

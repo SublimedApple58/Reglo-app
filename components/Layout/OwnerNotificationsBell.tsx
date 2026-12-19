@@ -177,7 +177,7 @@ export function OwnerNotificationsBell() {
         <button
           type="button"
           aria-label="Notifiche"
-          className="relative flex h-[38px] w-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f0f0f0] transition-colors hover:bg-[#e6e6e6]"
+          className="relative flex h-[38px] w-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F2F2F2] transition-colors hover:bg-[#EBEBEB]"
         >
           <Image
             src="/images/menu/bell-3d.png"
@@ -187,7 +187,7 @@ export function OwnerNotificationsBell() {
             className="block h-[30px] w-[30px] translate-x-[1.5px] translate-y-[1px] object-contain"
           />
           {unread > 0 && (
-            <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-[#f7f7f7] bg-[#c13515] px-1 text-[10px] font-semibold leading-none text-white">
+            <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand px-1 text-[11px] font-semibold leading-none text-[#222222]">
               {unread > 99 ? "99+" : unread}
             </span>
           )}
@@ -197,7 +197,7 @@ export function OwnerNotificationsBell() {
         <Popover.Content
           align="end"
           sideOffset={10}
-          className="z-50 w-[400px] overflow-hidden rounded-[18px] bg-white shadow-[0_8px_28px_rgba(0,0,0,0.13),0_0_0_1px_rgba(0,0,0,0.04)]"
+          className="z-50 w-[400px] overflow-hidden rounded-xl bg-white shadow-dropdown"
         >
           <div className="flex items-center justify-between px-5 pb-3.5 pt-4">
             <span className="text-[18px] font-semibold tracking-[-0.3px] text-foreground">
@@ -211,7 +211,7 @@ export function OwnerNotificationsBell() {
                   disabled={unread === 0}
                   title="Segna tutte come lette"
                   aria-label="Segna tutte come lette"
-                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#f0f0f0] text-[#484848] transition-colors hover:bg-[#e6e6e6] disabled:cursor-default disabled:opacity-40 disabled:hover:bg-[#f0f0f0]"
+                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#222222] transition-colors hover:bg-[#F7F7F7] disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent"
                 >
                   <CheckCheck className="h-[17px] w-[17px]" strokeWidth={2} />
                 </button>
@@ -220,7 +220,7 @@ export function OwnerNotificationsBell() {
                   onClick={deleteAll}
                   title="Cancella tutte"
                   aria-label="Cancella tutte"
-                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#f0f0f0] text-[#484848] transition-colors hover:bg-[#e6e6e6]"
+                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#222222] transition-colors hover:bg-[#F7F7F7]"
                 >
                   <Trash className="h-[14px] w-[14px]" strokeWidth={2} />
                 </button>
@@ -237,8 +237,8 @@ export function OwnerNotificationsBell() {
                 height={46}
                 className="mx-auto mb-3 block h-[46px] w-[46px] object-contain opacity-45 grayscale"
               />
-              <p className="text-[15px] font-semibold text-foreground">Nessuna notifica</p>
-              <p className="mt-1 text-[13px] font-medium text-[#717171]">
+              <p className="text-[16px] font-semibold text-foreground">Nessuna notifica</p>
+              <p className="mt-1 text-[14px] font-normal text-[#6a6a6a]">
                 Ti avvisiamo qui quando un allievo annulla una guida.
               </p>
             </div>
@@ -265,20 +265,20 @@ export function OwnerNotificationsBell() {
                       }}
                       className="relative flex w-full cursor-pointer items-center gap-3.5 px-5 py-3 text-left transition-colors hover:bg-[#f7f7f7]"
                     >
-                      <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-600">
+                      <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#F2F2F2] text-[#222222]">
                         <Clock className="h-[19px] w-[19px]" strokeWidth={2} />
                       </span>
                       <div className="min-w-0 flex-1 pr-4">
-                        <p className="text-[14.5px] leading-[1.4] text-foreground">
+                        <p className="text-[15px] leading-[1.4] text-foreground">
                           <span className="font-semibold">Richiesta guida</span>
                           {n.studentName ? ` · ${n.studentName}` : ""}
                         </p>
-                        <p className="mt-0.5 truncate text-[13px] font-medium text-[#717171]">
+                        <p className="mt-0.5 truncate text-[14px] font-normal text-[#6a6a6a]">
                           {[schoolName, formatGuida(n.startsAt)].filter(Boolean).join(" · ")}
                         </p>
                       </div>
                       {!n.read && (
-                        <span className="h-[9px] w-[9px] shrink-0 rounded-full bg-[#c13515]" />
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-brand-edge" />
                       )}
                     </button>
                   );
@@ -304,20 +304,20 @@ export function OwnerNotificationsBell() {
                       }}
                       className="relative flex w-full cursor-pointer items-center gap-3.5 px-5 py-3 text-left transition-colors hover:bg-[#f7f7f7]"
                     >
-                      <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-600">
+                      <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#F2F2F2] text-[#222222]">
                         <Clock className="h-[19px] w-[19px]" strokeWidth={2} />
                       </span>
                       <div className="min-w-0 flex-1 pr-4">
-                        <p className="text-[14.5px] leading-[1.4] text-foreground">
+                        <p className="text-[15px] leading-[1.4] text-foreground">
                           <span className="font-semibold">Nuovo orario proposto</span>
                           {n.studentName ? ` · ${n.studentName}` : ""}
                         </p>
-                        <p className="mt-0.5 truncate text-[13px] font-medium text-[#717171]">
+                        <p className="mt-0.5 truncate text-[14px] font-normal text-[#6a6a6a]">
                           {[consorzioName, formatGuida(n.startsAt)].filter(Boolean).join(" · ")}
                         </p>
                       </div>
                       {!n.read && (
-                        <span className="h-[9px] w-[9px] shrink-0 rounded-full bg-[#c13515]" />
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-brand-edge" />
                       )}
                     </button>
                   );
@@ -335,11 +335,7 @@ export function OwnerNotificationsBell() {
                     <div key={n.id} className="relative flex items-center gap-3.5 px-5 py-3">
                       <span
                         className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full"
-                        style={
-                          accepted
-                            ? { background: "#E4F4E7", border: "1px solid #5BA863", color: "#1F6B2A" }
-                            : { background: "#FDECEC", border: "1px solid #D98A8A", color: "#B3494F" }
-                        }
+                        style={{ background: "#F2F2F2", color: "#222222" }}
                       >
                         {accepted ? (
                           <Check className="h-[19px] w-[19px]" strokeWidth={2.2} />
@@ -348,18 +344,18 @@ export function OwnerNotificationsBell() {
                         )}
                       </span>
                       <div className="min-w-0 flex-1 pr-4">
-                        <p className="text-[14.5px] leading-[1.4] text-foreground">
+                        <p className="text-[15px] leading-[1.4] text-foreground">
                           <span className="font-semibold">
                             {accepted ? "Guida accettata" : "Guida rifiutata"}
                           </span>
                           {n.studentName ? ` · ${n.studentName}` : ""}
                         </p>
-                        <p className="mt-0.5 truncate text-[13px] font-medium text-[#717171]">
+                        <p className="mt-0.5 truncate text-[14px] font-normal text-[#6a6a6a]">
                           {[schoolName, formatGuida(n.startsAt)].filter(Boolean).join(" · ")}
                         </p>
                       </div>
                       {!n.read && (
-                        <span className="h-[9px] w-[9px] shrink-0 rounded-full bg-[#c13515]" />
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-brand-edge" />
                       )}
                     </div>
                   );
@@ -370,44 +366,44 @@ export function OwnerNotificationsBell() {
                   const text = typeof n.meta?.text === "string" ? n.meta.text : "";
                   return (
                     <div key={n.id} className="relative flex items-center gap-3.5 px-5 py-3">
-                      <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#f0f0f0] text-[13px] font-semibold text-[#484848]">
+                      <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#F2F2F2] text-[13px] font-semibold text-[#222222]">
                         {initialsOf(n.studentName)}
                       </span>
                       <div className="min-w-0 flex-1 pr-4">
-                        <p className="text-[14.5px] leading-[1.4] text-foreground">
+                        <p className="text-[15px] leading-[1.4] text-foreground">
                           <span className="font-semibold">
                             {n.studentName ?? "Un allievo"}
                           </span>{" "}
                           ha risposto su WhatsApp
                         </p>
-                        <p className="mt-0.5 truncate text-[13px] font-medium text-[#717171]">
+                        <p className="mt-0.5 truncate text-[14px] font-normal text-[#6a6a6a]">
                           {text ? `“${text}”` : relativeTime(n.createdAt)}
                         </p>
                       </div>
                       {!n.read && (
-                        <span className="h-[9px] w-[9px] shrink-0 rounded-full bg-[#c13515]" />
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-brand-edge" />
                       )}
                     </div>
                   );
                 }
                 return (
                   <div key={n.id} className="relative flex items-center gap-3.5 px-5 py-3">
-                    <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#f0f0f0] text-[13px] font-semibold text-[#484848]">
+                    <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#F2F2F2] text-[13px] font-semibold text-[#222222]">
                       {initialsOf(n.studentName)}
                     </span>
                     <div className="min-w-0 flex-1 pr-4">
-                      <p className="text-[14.5px] leading-[1.4] text-foreground">
+                      <p className="text-[15px] leading-[1.4] text-foreground">
                         <span className="font-semibold">
                           {n.studentName ?? "Un allievo"}
                         </span>{" "}
                         ha annullato una guida
                       </p>
-                      <p className="mt-0.5 text-[13px] font-medium text-[#717171]">
+                      <p className="mt-0.5 text-[14px] font-normal text-[#6a6a6a]">
                         {formatGuida(n.startsAt)} · {relativeTime(n.createdAt)}
                       </p>
                     </div>
                     {!n.read && (
-                      <span className="h-[9px] w-[9px] shrink-0 rounded-full bg-[#c13515]" />
+                      <span className="h-2 w-2 shrink-0 rounded-full bg-brand-edge" />
                     )}
                   </div>
                 );

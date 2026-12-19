@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Top nav del redesign Airbnb: tab centrali con icona 3D sopra la label e
- * underline navy sull'attiva (stile tri-tab category picker). Dashboard non
+ * underline nera sull'attiva (stile tri-tab category picker). Dashboard non
  * esiste più: la landing è l'Agenda. Configurazione/Pagamenti/Utenti vivono
  * nel menu hamburger della shell.
  */
@@ -132,8 +132,8 @@ export function AutoscuoleNav({ variant = "top" }: { variant?: "top" | "bottom" 
             key={item.label}
             href={href}
             className={cn(
-              "flex shrink-0 select-none flex-col items-center justify-center border-b-2 px-4 transition-colors sm:px-[22px]",
-              isActive ? "border-navy-900" : "border-transparent",
+              "group flex shrink-0 select-none flex-col items-center justify-center border-b-2 px-4 transition-colors duration-200 sm:px-[22px]",
+              isActive ? "border-[#222222]" : "border-transparent hover:border-[#DDDDDD]",
             )}
           >
             <div className="mb-1 flex h-[46px] w-[46px] shrink-0 items-center justify-center">
@@ -148,7 +148,7 @@ export function AutoscuoleNav({ variant = "top" }: { variant?: "top" | "bottom" 
             <span
               className={cn(
                 "whitespace-nowrap text-xs transition-colors",
-                isActive ? "font-semibold text-foreground" : "font-medium text-[#6a6a6a]",
+                isActive ? "font-semibold text-[#222222]" : "font-medium text-[#6a6a6a] group-hover:text-[#222222]",
               )}
             >
               {item.label}

@@ -22,7 +22,7 @@ export const NOVITA_ENTRIES: Array<{ key: NovitaEntryKey; title: string; latest?
 function StepRow({ num, children }: { num: number; children: React.ReactNode }) {
   return (
     <div className="flex items-start gap-[13px]">
-      <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#f0f0f0] text-[13px] font-semibold text-navy-900">
+      <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#f0f0f0] text-[13px] font-semibold text-[#222222]">
         {num}
       </div>
       <div className="pt-0.5 text-[14.5px] font-medium leading-[1.5] text-[#444444]">{children}</div>
@@ -372,7 +372,7 @@ export function NovitaDialog({
                 pratiche — niente più scanner o email da gestire.
               </p>
               <div className="mt-[26px] flex items-start gap-3 rounded-[14px] border border-[#d8ecd8] bg-[#f2f9f1] px-[18px] py-4">
-                <Lightbulb className="mt-0.5 size-5 shrink-0 text-navy-900" strokeWidth={1.5} />
+                <Lightbulb className="mt-0.5 size-5 shrink-0 text-[#222222]" strokeWidth={1.5} />
                 <div className="text-[13.5px] font-medium leading-normal text-[#4e7a52]">
                   L&apos;idea arriva dall&apos;<b className="font-semibold text-[#33593c]">Autoscuola Octuma</b>:
                   raccoglievano foto e firme degli allievi a mano, con passaggi manuali e
