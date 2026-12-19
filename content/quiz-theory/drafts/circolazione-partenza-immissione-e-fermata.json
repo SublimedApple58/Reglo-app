@@ -1,0 +1,158 @@
+{
+  "topicSlug": "circolazione-partenza-immissione-e-fermata",
+  "chapterNumber": 13,
+  "title": "Partire, immettersi e fermarsi sul margine",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 151, 152, 154, 171, 172 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 13033, 13034, 13036, 13037 per la condotta e per i punti della patente, che la norma salvata non dice; figure 697 e 698 (spie delle frecce, argomento 18), perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "pi-manovre",
+      "text": "Chi vuole immettersi nel flusso della circolazione o fermarsi deve prima assicurarsi di poterlo fare senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della loro posizione, distanza e direzione, e deve segnalare la sua intenzione con sufficiente anticipo.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 1",
+      "quote": "I conducenti che intendono eseguire una manovra per immettersi nel flusso della circolazione … ovvero per fermarsi, devono: … a) assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi; … b) segnalare con sufficiente anticipo la loro intenzione."
+    },
+    {
+      "id": "pi-frecce",
+      "text": "Le manovre si segnalano con gli indicatori luminosi di direzione, per tutta la durata della manovra; con gli stessi si segnala anche l'intenzione di rallentare per fermarsi.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 2",
+      "quote": "Le segnalazioni delle manovre devono essere effettuate servendosi degli appositi indicatori luminosi di direzione. Tali segnalazioni devono continuare per tutta la durata della manovra e devono cessare allorché essa è stata completata. Con gli stessi dispositivi deve essere segnalata anche l'intenzione di rallentare per fermarsi."
+    },
+    {
+      "id": "pi-precedenza",
+      "text": "Chi si immette nel flusso della circolazione deve dare la precedenza ai veicoli in marcia normale.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. c",
+      "quote": "I conducenti devono, altresì: … c) nelle manovre di retromarcia e di immissione nel flusso della circolazione, dare la precedenza ai veicoli in marcia normale."
+    },
+    {
+      "id": "pi-improprio",
+      "text": "È vietato usare impropriamente le segnalazioni di cambiamento di direzione.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 4",
+      "quote": "È vietato usare impropriamente le segnalazioni di cambiamento di direzione."
+    },
+    {
+      "id": "pi-brusche",
+      "text": "Durante le manovre non si devono fare brusche frenate né rallentare improvvisamente.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 5",
+      "quote": "Nell'esecuzione delle manovre i conducenti non devono eseguire brusche frenate o rallentare improvvisamente."
+    },
+    {
+      "id": "pi-cintura",
+      "text": "Il conducente e i passeggeri dei veicoli delle categorie M1, N1, N2 e N3 muniti di cinture di sicurezza devono usarle in qualsiasi situazione di marcia.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 1",
+      "quote": "Il conducente e i passeggeri dei veicoli della categoria L6e … e dei veicoli delle categorie M1, N1, N2 e N3 … muniti di cintura di sicurezza, hanno l'obbligo di utilizzarle in qualsiasi situazione di marcia."
+    },
+    {
+      "id": "pi-esenti",
+      "text": "Alcune persone sono esentate dall'obbligo di usare le cinture di sicurezza.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 8",
+      "quote": "Sono esentati dall'obbligo di uso delle cinture di sicurezza e dei sistemi di ritenuta per bambini:"
+    },
+    {
+      "id": "pi-casco",
+      "text": "Durante la marcia chi guida ciclomotori e motoveicoli deve indossare e tenere allacciato il casco.",
+      "source": "cds-art-171",
+      "ref": "art. 171 c. 1",
+      "quote": "Durante la marcia, ai conducenti e agli eventuali passeggeri di ciclomotori e motoveicoli è fatto obbligo di indossare e di tenere regolarmente allacciato un casco protettivo"
+    },
+    {
+      "id": "pi-anabbagliante",
+      "text": "Ciclomotori e motocicli, anche durante la marcia nei centri abitati, hanno l'obbligo di usare le luci di posizione e i proiettori anabbaglianti.",
+      "source": "cds-art-152",
+      "ref": "art. 152 c. 1",
+      "quote": "ed i ciclomotori, motocicli, tricicli e quadricicli … anche durante la marcia nei centri abitati, hanno l'obbligo di usare le luci di posizione, i proiettori anabbaglianti"
+    },
+    {
+      "id": "pi-spia-frecce",
+      "text": "L'indicatore luminoso di direzione serve a segnalare agli altri utenti della strada che il conducente intende cambiare direzione verso destra o verso sinistra.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. e",
+      "quote": "indicatore luminoso di direzione a luci intermittenti: il dispositivo che serve a segnalare agli altri utenti della strada che il conducente intende cambiare direzione verso destra o verso sinistra"
+    },
+    {
+      "id": "pi-quattro-frecce",
+      "text": "La segnalazione luminosa di pericolo è il funzionamento simultaneo di tutti gli indicatori luminosi di direzione.",
+      "source": "cds-art-151",
+      "ref": "art. 151 c. 1 lett. f",
+      "quote": "segnalazione luminosa di pericolo: il funzionamento simultaneo di tutti gli indicatori luminosi di direzione"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Partire dal bordo della strada, entrare nel traffico o fermarti a lato sono manovre. Prima ti assicuri di non creare pericolo o intralcio a nessuno, guardando dove sono gli altri, quanto sono lontani e dove vanno. Poi lo dici agli altri con la freccia, con anticipo."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/697.gif",
+      "name": "Spia delle frecce (indicatori di direzione)",
+      "explanation": "Ti dice che hai inserito le frecce: segnalano agli altri che stai per cambiare direzione verso destra o verso sinistra."
+    },
+    {
+      "type": "heading",
+      "text": "Prima di partire"
+    },
+    {
+      "type": "text",
+      "text": "In auto allacci la cintura prima di muoverti, non a manovra finita, a meno che tu ne sia esentato. In moto indossi e allacci il casco prima di partire, non dopo, e accendi l'anabbagliante. Poi controlli che la strada sia libera, negli specchietti e con uno sguardo diretto."
+    },
+    {
+      "type": "heading",
+      "text": "Entrare nel traffico"
+    },
+    {
+      "type": "text",
+      "text": "Metti la freccia con anticipo, anche se non arriva nessuno, e la tieni accesa per tutta la manovra. Dai la precedenza a tutti i veicoli che stanno già circolando, biciclette comprese: non serve un segnale per obbligarti."
+    },
+    {
+      "type": "text",
+      "text": "Se non rispetti queste regole, oltre alla multa perdi anche punti della patente."
+    },
+    {
+      "type": "heading",
+      "text": "Fermarsi sul margine"
+    },
+    {
+      "type": "text",
+      "text": "Anche per fermarti a destra metti la freccia per tempo, pure con il traffico scarso. Rallenti con gradualità, senza frenate brusche, e guardi chi arriva da dietro, soprattutto moto e bici: una frenata improvvisa le mette in pericolo."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/698.gif",
+      "name": "Spia delle quattro frecce (segnalazione luminosa di pericolo)",
+      "explanation": "Ti dice che lampeggiano insieme tutti gli indicatori di direzione: è la segnalazione luminosa di pericolo."
+    },
+    {
+      "type": "text",
+      "text": "Per fermarti basta la freccia a destra: non accendi le quattro frecce e non fai lampeggiare le luci di continuo. Usare le segnalazioni in modo improprio è vietato. Una fermata senza freccia, poi, non ti costa 4 punti della patente."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Prima la cintura o il casco, poi parti.",
+        "Freccia sempre e con anticipo, anche con la strada vuota o il traffico scarso.",
+        "Chi entra nel traffico dà la precedenza a tutti, bici comprese, anche senza segnale.",
+        "Per fermarti: freccia a destra, niente quattro frecce, niente frenate brusche."
+      ]
+    }
+  ]
+}

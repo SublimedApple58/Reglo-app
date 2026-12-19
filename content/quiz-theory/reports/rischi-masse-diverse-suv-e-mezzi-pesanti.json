@@ -1,0 +1,94 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "rischi-masse-diverse-suv-e-mezzi-pesanti",
+  "checkedAt": "2026-12-19T00:15:05.005Z",
+  "blocksHash": "4366fed559355ac9adcd2f8191256441736a25e5389482ac39b52a24ac821f17",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 27,
+    "total": 27,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 6,
+    "total": 6,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 10",
+        "quote": "Autocarro e auto Autocarri in rallentamento modello II.6/l",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "md-autocarri"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-140",
+        "ref": "art. 140 c. 1",
+        "quote": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione ed in modo che sia in ogni caso salvaguardata la sicurezza stradale.",
+        "textHash": "f1f40a0375e207eceda098d07af1b819eb8e1d9209d91eff82a256f67683de9b",
+        "found": true,
+        "claim": "md-principio"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 1",
+        "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "md-velocita"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 2",
+        "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile.",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "md-controllo"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-191",
+        "ref": "art. 191 c. 3",
+        "quote": "devono comunque prevenire situazioni di pericolo che possano derivare da comportamenti scorretti o maldestri di bambini o di anziani, quando sia ragionevole prevederli in relazione alla situazione di fatto",
+        "textHash": "83dfeee8112d7d3f3727e436c12316a1a02b9428a50540f5ce8712e7fcd889df",
+        "found": true,
+        "claim": "md-bambini"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.4",
+        "quote": "rischi legati alla manovra e alla guida di diversi tipi di veicolo e relativo campo visivo del conducente",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 6,
+    "total": 6,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 16711,
+    "outputTokens": 2646,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1045
+  }
+}

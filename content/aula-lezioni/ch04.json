@@ -96,7 +96,8 @@
         "do-unica",
         "do-dove",
         "do-ostacolo"
-      ]
+      ],
+      "scene": "scena:04-direzione"
     },
     {
       "id": "preavviso-di-direzione",

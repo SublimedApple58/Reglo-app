@@ -1,0 +1,582 @@
+{
+  "chapterNumber": 15,
+  "title": "Norme sul sorpasso",
+  "generatedBy": "pipeline:claude-opus-5-5/aula-v1",
+  "slides": [
+    {
+      "id": "copertina",
+      "kind": "cover",
+      "title": "Norme sul sorpasso",
+      "text": "Cosa controlli prima, come sorpassi, dove è vietato, cosa fa chi viene superato.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/056.gif",
+          "name": "Divieto di sorpasso"
+        },
+        {
+          "r2Key": "quiz/images/502.gif",
+          "name": "Una corsia per senso"
+        },
+        {
+          "r2Key": "quiz/images/002.gif",
+          "name": "Dosso"
+        }
+      ]
+    },
+    {
+      "id": "cos-e",
+      "kind": "concept",
+      "title": "Cos'è il sorpasso",
+      "text": "Superi un veicolo, un animale o un pedone, in movimento o fermi dove si circola.",
+      "codes": [
+        "15006"
+      ],
+      "claims": [
+        "sde-definizione"
+      ]
+    },
+    {
+      "id": "prima-di-sorpassare",
+      "kind": "family",
+      "title": "Prima di sorpassare",
+      "points": [
+        "Visibilità e spazio: sufficienti per finire",
+        "Davanti: nessuno ha segnalato lo stesso sorpasso",
+        "Dietro: nessuno ha già iniziato il sorpasso"
+      ],
+      "codes": [
+        "15001",
+        "15011"
+      ],
+      "claims": [
+        "cpm-visibilita",
+        "cpm-spazio",
+        "cpm-precede",
+        "cpm-segue"
+      ]
+    },
+    {
+      "id": "come-si-sorpassa",
+      "kind": "family",
+      "title": "Come sorpassi",
+      "points": [
+        "Freccia: accesa per tutta la manovra",
+        "A sinistra: rapido, a distanza laterale adeguata",
+        "Rientro: a destra appena possibile, senza intralcio"
+      ],
+      "scene": "scena:15-sorpasso",
+      "codes": [
+        "15002",
+        "15005",
+        "15007",
+        "15010"
+      ],
+      "claims": [
+        "cse-prima",
+        "cse-manovra",
+        "cse-frecce"
+      ]
+    },
+    {
+      "id": "fari-e-clacson",
+      "kind": "family",
+      "title": "Abbaglianti e clacson",
+      "points": [
+        "Abbaglianti intermittenti: puoi avvisare che sorpassi",
+        "Clacson fuori città: consentito per evitare incidenti",
+        "Clacson in città: vietato, salvo pericolo immediato"
+      ],
+      "codes": [
+        "15002",
+        "15005"
+      ],
+      "claims": [
+        "cse-abbaglianti",
+        "cse-clacson"
+      ]
+    },
+    {
+      "id": "curve-e-dossi",
+      "kind": "family",
+      "title": "Curve, dossi, poca visibilità",
+      "points": [
+        "Vicino a curve e dossi: vietato",
+        "Poca visibilità: vietato",
+        "Si può: senso unico o più corsie per senso, con strisce"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/002.gif",
+          "name": "Dosso"
+        },
+        {
+          "r2Key": "quiz/images/004.gif",
+          "name": "Curva a destra"
+        }
+      ],
+      "scene": "scena:15-dosso",
+      "codes": [
+        "15004",
+        "15006"
+      ],
+      "claims": [
+        "qv-curve",
+        "sde-dosso-divieto",
+        "sde-dosso-segnale",
+        "qv-curva"
+      ]
+    },
+    {
+      "id": "incroci",
+      "kind": "family",
+      "title": "Agli incroci",
+      "points": [
+        "Vicino agli incroci: vietato",
+        "Si può: semaforo o agente",
+        "Si può: chi precede segnala e inizia la svolta a sinistra"
+      ],
+      "codes": [
+        "15004",
+        "15003"
+      ],
+      "claims": [
+        "sdt-incrocio"
+      ]
+    },
+    {
+      "id": "passaggi-pedoni-code",
+      "kind": "family",
+      "title": "Passaggi a livello, pedoni, code",
+      "points": [
+        "Senza barriere: vietato, salvo semaforo",
+        "Pedoni sulle strisce: non superi chi si ferma",
+        "In coda: non superi invadendo l'altro senso"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/009.gif",
+          "name": "Passaggio a livello"
+        },
+        {
+          "r2Key": "quiz/images/015.gif",
+          "name": "Attraversamento pedonale"
+        }
+      ],
+      "codes": [
+        "15004"
+      ],
+      "claims": [
+        "qv-pl-pedoni",
+        "qv-code",
+        "qv-pl",
+        "qv-pedonale"
+      ]
+    },
+    {
+      "id": "strisce-e-divieto",
+      "kind": "family",
+      "title": "Strisce e segnale di divieto",
+      "points": [
+        "Striscia continua: non la oltrepassi",
+        "Discontinua: la superi, rispettando le altre norme",
+        "Divieto: veicoli a motore, eccetto ciclomotori e moto"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/056.gif",
+          "name": "Divieto di sorpasso"
+        }
+      ],
+      "scene": "scena:06-sorpasso",
+      "codes": [
+        "15004",
+        "15001",
+        "15007",
+        "15010"
+      ],
+      "claims": [
+        "qv-strisce",
+        "cpm-divieto"
+      ]
+    },
+    {
+      "id": "sorpasso-a-destra",
+      "kind": "family",
+      "title": "Sorpasso a destra",
+      "points": [
+        "Di regola: a sinistra",
+        "A destra: chi segnala e svolta a sinistra",
+        "Più corsie: la corsia subito a sinistra"
+      ],
+      "scene": "scena:15-sorpasso-destra",
+      "codes": [
+        "15003"
+      ],
+      "claims": [
+        "sdt-sinistra",
+        "sdt-destra"
+      ]
+    },
+    {
+      "id": "tram-e-filobus",
+      "kind": "family",
+      "title": "Tram e filobus",
+      "points": [
+        "Fuori sede riservata: a destra, se c'è spazio",
+        "Senso unico: entrambi i lati",
+        "Fermata centrale senza salvagente: a destra no"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/014.gif",
+          "name": "Attraversamento tranviario"
+        }
+      ],
+      "codes": [
+        "15003",
+        "25009"
+      ],
+      "claims": [
+        "sdt-tram",
+        "sdt-fermi",
+        "sdt-salvagente",
+        "sdt-segnale-tram"
+      ]
+    },
+    {
+      "id": "se-ti-sorpassano",
+      "kind": "family",
+      "title": "Se ti sorpassano",
+      "points": [
+        "Non acceleri: agevoli la manovra",
+        "Una corsia per senso: vicino al margine destro",
+        "Sei lento, sorpasso difficile: rallenti"
+      ],
+      "scene": "scena:15-sorpassato",
+      "codes": [
+        "15008",
+        "15009"
+      ],
+      "claims": [
+        "cvs-agevolare",
+        "cvs-margine",
+        "cvs-lento"
+      ]
+    },
+    {
+      "id": "sirene",
+      "kind": "family",
+      "title": "Polizia, pompieri, ambulanze",
+      "points": [
+        "Sirena d'allarme: lasci libero il passo",
+        "Se serve: ti fermi",
+        "Seguirli da vicino per avanzare: vietato"
+      ],
+      "codes": [
+        "15006",
+        "15008",
+        "15009"
+      ],
+      "claims": [
+        "sde-passo",
+        "sde-accodarsi"
+      ]
+    },
+    {
+      "id": "piu-corsie-e-vento",
+      "kind": "family",
+      "title": "Più corsie, distanza e vento",
+      "points": [
+        "Più corsie per senso: altro sorpasso, se non intralci",
+        "Distanza di sicurezza: fermarti in tempo",
+        "Vento laterale: possibili raffiche"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/550.gif",
+          "name": "Due corsie per senso"
+        },
+        {
+          "r2Key": "quiz/images/037.gif",
+          "name": "Forte vento laterale"
+        }
+      ],
+      "codes": [
+        "15007",
+        "15010"
+      ],
+      "claims": [
+        "spa-corsia",
+        "spa-distanza",
+        "spa-vento"
+      ]
+    },
+    {
+      "id": "le-3-cose-da-ricordare",
+      "kind": "recap",
+      "title": "Le 3 cose da ricordare",
+      "points": [
+        "Prima: visibilità e strada libera",
+        "Sorpasso: freccia, sinistra, rientro appena possibile",
+        "Chi è sorpassato: non accelera"
+      ],
+      "claims": [
+        "cse-prima",
+        "cse-manovra",
+        "cvs-agevolare"
+      ]
+    },
+    {
+      "id": "quiz-in-classe",
+      "kind": "quiz",
+      "title": "Quiz in classe"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sde-definizione",
+      "text": "Il sorpasso è la manovra con cui un veicolo supera un altro veicolo, un animale o un pedone, in movimento o fermi sulla parte della carreggiata destinata alla circolazione.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 1",
+      "quote": "Il sorpasso è la manovra mediante la quale un veicolo supera un altro veicolo un animale o un pedone in movimento o fermi sulla corsia o sulla parte della carreggiata destinata normalmente alla circolazione."
+    },
+    {
+      "id": "cpm-visibilita",
+      "text": "Chi intende sorpassare deve prima accertarsi che la visibilità consenta la manovra e che la manovra possa compiersi senza pericolo o intralcio.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2 lett. a",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: a) che la visibilità sia tale da consentire la manovra e che la stessa possa compiersi senza costituire pericolo o intralcio"
+    },
+    {
+      "id": "cpm-spazio",
+      "text": "Chi intende sorpassare deve prima accertarsi che la strada sia libera per uno spazio tale da completare il sorpasso, tenendo conto della differenza tra la propria velocità e quella di chi viene sorpassato, di chi arriva dalla direzione contraria e di chi precede il veicolo da sorpassare.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2 lett. d",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … d) che la strada sia libera per uno spazio tale da consentire la completa esecuzione del sorpasso, tenuto anche conto della differenza tra la propria velocità e quella dell'utente da sorpassare, nonché della presenza di utenti che sopraggiungono dalla direzione contraria o che precedono l'utente da sorpassare."
+    },
+    {
+      "id": "cpm-precede",
+      "text": "Chi intende sorpassare deve prima accertarsi che chi lo precede nella stessa corsia non abbia segnalato di voler fare la stessa manovra.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2 lett. b",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … b) che il conducente che lo precede nella stessa corsia non abbia segnalato di voler compiere analoga manovra"
+    },
+    {
+      "id": "cpm-segue",
+      "text": "Chi intende sorpassare deve prima accertarsi che nessun conducente che lo segue sulla stessa carreggiata abbia iniziato il sorpasso.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2 lett. c",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … c) che nessun conducente che segue sulla stessa carreggiata o semicarreggiata, ovvero sulla corsia immediatamente alla propria sinistra, qualora la carreggiata o semicarreggiata siano suddivise in corsie, abbia iniziato il sorpasso"
+    },
+    {
+      "id": "cse-prima",
+      "text": "Prima di sorpassare bisogna accertarsi che la visibilità consenta la manovra e che la strada sia libera per uno spazio tale da completarla, tenendo conto della differenza tra la propria velocità e quella di chi viene sorpassato.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2 lett. a, d",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: a) che la visibilità sia tale da consentire la manovra … d) che la strada sia libera per uno spazio tale da consentire la completa esecuzione del sorpasso, tenuto anche conto della differenza tra la propria velocità e quella dell'utente da sorpassare"
+    },
+    {
+      "id": "cse-manovra",
+      "text": "Chi sorpassa un veicolo che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi alla sua sinistra, superarlo rapidamente tenendo un'adeguata distanza laterale e riportarsi a destra appena possibile, senza creare pericolo o intralcio.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 3",
+      "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso, superarlo rapidamente tenendosi da questo ad una adeguata distanza laterale e riportarsi a destra appena possibile, senza creare pericolo o intralcio."
+    },
+    {
+      "id": "cse-frecce",
+      "text": "Le segnalazioni delle manovre si fanno con gli indicatori luminosi di direzione e continuano per tutta la durata della manovra.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 2",
+      "quote": "Le segnalazioni delle manovre devono essere effettuate servendosi degli appositi indicatori luminosi di direzione. Tali segnalazioni devono continuare per tutta la durata della manovra"
+    },
+    {
+      "id": "cse-abbaglianti",
+      "text": "È consentito l'uso intermittente dei proiettori di profondità (abbaglianti) per segnalare al veicolo che precede l'intenzione di sorpassare, di notte e di giorno, anche nei centri abitati.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 4",
+      "quote": "È consentito l'uso intermittente dei proiettori di profondità per dare avvertimenti utili al fine di evitare incidenti e per segnalare al veicolo che precede l'intenzione di sorpassare. Tale uso è consentito durante la circolazione notturna e diurna e, in deroga al comma 1, anche all'interno dei centri abitati."
+    },
+    {
+      "id": "cse-clacson",
+      "text": "Fuori dei centri abitati il clacson è consentito quando serve a evitare incidenti, in particolare durante il sorpasso; nei centri abitati è vietato salvo effettivo e immediato pericolo.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 2-3",
+      "quote": "Fuori dei centri abitati l'uso del dispositivo di segnalazione acustica è consentito ogni qualvolta le condizioni ambientali o del traffico lo richiedano al fine di evitare incidenti, in particolare durante le manovre di sorpasso. … Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo."
+    },
+    {
+      "id": "qv-curve",
+      "text": "Il sorpasso è vietato in prossimità o in corrispondenza di curve e dossi e in ogni altro caso di scarsa visibilità; in questi casi è consentito solo se la strada è a due carreggiate separate, a senso unico o con almeno due corsie nello stesso senso di marcia, e c'è l'apposita segnaletica orizzontale.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 10",
+      "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale."
+    },
+    {
+      "id": "sde-dosso-divieto",
+      "text": "È vietato sorpassare in prossimità o in corrispondenza dei dossi; è consentito solo quando la strada è a due carreggiate separate, o a carreggiata a senso unico, o con almeno due corsie con lo stesso senso di marcia e con l'apposita segnaletica orizzontale.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 10",
+      "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale."
+    },
+    {
+      "id": "sde-dosso-segnale",
+      "text": "Il segnale Dosso presegnala un'anomalia altimetrica convessa della strada che limita la visibilità.",
+      "source": "reg-art-85",
+      "ref": "art. 85 c. 2",
+      "quote": "Il segnale DOSSO (fig. II.2) deve essere usato per presegnalare una anomalia altimetrica convessa della strada che limita la visibilità."
+    },
+    {
+      "id": "qv-curva",
+      "text": "Il segnale Curva a destra presegnala una curva pericolosa per caratteristiche planimetriche o per insufficiente visibilità.",
+      "source": "reg-art-86",
+      "ref": "art. 86 c. 1 lett. a",
+      "quote": "Per presegnalare una curva pericolosa, per caratteristiche planimetriche o per insufficiente visibilità, deve essere usato uno dei seguenti segnali: a) CURVA A DESTRA (fig. II.4)"
+    },
+    {
+      "id": "sdt-incrocio",
+      "text": "Vicino agli incroci il sorpasso è vietato, ma è consentito quando chi si vuole sorpassare ha segnalato la svolta a sinistra e l'ha iniziata, e quando la circolazione è regolata da semafori o da agenti.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 12 lett. a, d",
+      "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle intersezioni. Esso è, però, consentito: a) quando il conducente del veicolo che si vuole sorpassare abbia segnalato che intende svoltare a sinistra e abbia iniziato detta manovra; … d) quando la circolazione sia regolata da semafori o da agenti del traffico."
+    },
+    {
+      "id": "qv-pl-pedoni",
+      "text": "È vietato il sorpasso in prossimità o in corrispondenza dei passaggi a livello senza barriere, salvo che la circolazione sia regolata da semafori, e il sorpasso di un veicolo che si è fermato o ha rallentato a un attraversamento pedonale per far attraversare i pedoni.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 13",
+      "quote": "È vietato il sorpasso in prossimità o in corrispondenza dei passaggi a livello senza barriere, salvo che la circolazione stradale sia regolata da semafori, nonché il sorpasso di un veicolo che si sia arrestato o abbia rallentato in corrispondenza di un attraversamento pedonale per consentire ai pedoni di attraversare la carreggiata."
+    },
+    {
+      "id": "qv-code",
+      "text": "È vietato sorpassare un veicolo che ne sta sorpassando un altro, e superare veicoli fermi o in lento movimento ai passaggi a livello, ai semafori o per congestione del traffico, quando per farlo bisogna spostarsi nella parte della carreggiata del senso opposto.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 11",
+      "quote": "È vietato il sorpasso di un veicolo che ne stia sorpassando un altro, nonché il superamento di veicoli fermi o in lento movimento ai passaggi a livello, ai semafori o per altre cause di congestione della circolazione, quando a tal fine sia necessario spostarsi nella parte della carreggiata destinata al senso opposto di marcia."
+    },
+    {
+      "id": "qv-pl",
+      "text": "Il segnale Passaggio a livello senza barriere presegnala un attraversamento ferroviario privo di barriere.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 2",
+      "quote": "Il segnale di PASSAGGIO A LIVELLO SENZA BARRIERE (fig. II.9) deve essere usato per presegnalare ogni attraversamento ferroviario privo di barriere."
+    },
+    {
+      "id": "qv-pedonale",
+      "text": "Il segnale Attraversamento pedonale presegnala un passaggio di pedoni contraddistinto dagli appositi segni sulla carreggiata.",
+      "source": "reg-art-88",
+      "ref": "art. 88 c. 2",
+      "quote": "Il segnale ATTRAVERSAMENTO PEDONALE (fig. II.13) deve essere usato per presegnalare un passaggio di pedoni, contraddistinto dagli appositi segni sulla carreggiata"
+    },
+    {
+      "id": "qv-strisce",
+      "text": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate se si rispettano tutte le altre norme di circolazione.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione."
+    },
+    {
+      "id": "cpm-divieto",
+      "text": "Il segnale di divieto di sorpasso vieta di sorpassare i veicoli a motore, eccetto ciclomotori e motocicli, anche se la manovra può compiersi entro la semicarreggiata, con o senza la striscia continua.",
+      "source": "reg-art-116",
+      "ref": "art. 116 c. 1 lett. c",
+      "quote": "il segnale DIVIETO DI SORPASSO (fig. II.48), che indica il divieto di sorpassare i veicoli a motore eccetto i ciclomotori e i motocicli anche se la manovra può compiersi entro la semicarreggiata con o senza la striscia continua"
+    },
+    {
+      "id": "sdt-sinistra",
+      "text": "Chi sorpassa un veicolo che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi alla sua sinistra; se la carreggiata è suddivisa in più corsie, il sorpasso si fa sulla corsia immediatamente alla sinistra del veicolo da superare.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 3",
+      "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso … Se la carreggiata o semicarreggiata sono suddivise in più corsie, il sorpasso deve essere effettuato sulla corsia immediatamente alla sinistra del veicolo che si intende superare."
+    },
+    {
+      "id": "sdt-destra",
+      "text": "Il sorpasso deve essere fatto a destra quando chi si vuole sorpassare ha segnalato di voler svoltare a sinistra, oppure, su una carreggiata a senso unico, di volersi fermare a sinistra, e ha iniziato la manovra.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 7",
+      "quote": "Il sorpasso deve essere effettuato a destra quando il conducente del veicolo che si vuole sorpassare abbia segnalato che intende svoltare a sinistra ovvero, in una carreggiata a senso unico, che intende arrestarsi a sinistra, e abbia iniziato dette manovre."
+    },
+    {
+      "id": "sdt-tram",
+      "text": "Il tram che non circola in sede riservata si sorpassa a destra, quando la larghezza della carreggiata a destra del binario lo consente; su una carreggiata a senso unico si può sorpassare da entrambi i lati.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 8",
+      "quote": "Il sorpasso dei tram, qualora gli stessi non circolino in sede stradale riservata, deve effettuarsi a destra quando la larghezza della carreggiata a destra del binario lo consenta; se si tratta di carreggiata a senso unico di circolazione il sorpasso si può effettuare su ambo i lati."
+    },
+    {
+      "id": "sdt-fermi",
+      "text": "Se il tram o il filobus sono fermi in mezzo alla carreggiata per la salita e la discesa dei viaggiatori e non c'è un salvagente, il sorpasso a destra è vietato.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 9",
+      "quote": "Qualora il tram o il filobus siano fermi in mezzo alla carreggiata per la salita e la discesa dei viaggiatori e non esista un salvagente, il sorpasso a destra è vietato."
+    },
+    {
+      "id": "sdt-salvagente",
+      "text": "Il salvagente è una parte della strada rialzata o delimitata e protetta, per il riparo e la sosta dei pedoni, agli attraversamenti pedonali o alle fermate dei trasporti collettivi.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 45",
+      "quote": "SALVAGENTE: parte della strada, rialzata o opportunamente delimitata e protetta, destinata al riparo ed alla sosta dei pedoni, in corrispondenza di attraversamenti pedonali o di fermate dei trasporti collettivi."
+    },
+    {
+      "id": "sdt-segnale-tram",
+      "text": "Il segnale Attraversamento tranviario presegnala una linea tranviaria non regolata da semaforo che interseca, interferisce o riduce la parte di carreggiata destinata ai veicoli.",
+      "source": "reg-art-88",
+      "ref": "art. 88 c. 1",
+      "quote": "Il segnale ATTRAVERSAMENTO TRANVIARIO (fig. II.12) deve essere usato per presegnalare, fuori e dentro i centri abitati, una linea tranviaria, non regolata da semaforo, intersecante, interferente o riducente la parte di carreggiata destinata ai veicoli."
+    },
+    {
+      "id": "cvs-agevolare",
+      "text": "Chi viene sorpassato deve agevolare la manovra e non accelerare.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 4",
+      "quote": "L'utente che viene sorpassato deve agevolare la manovra e non accelerare."
+    },
+    {
+      "id": "cvs-margine",
+      "text": "Nelle strade con una corsia per senso di marcia, chi viene sorpassato deve tenersi il più vicino possibile al margine destro della carreggiata.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 4",
+      "quote": "Nelle strade ad una corsia per senso di marcia, lo stesso utente deve tenersi il più vicino possibile al margine destro della carreggiata."
+    },
+    {
+      "id": "cvs-lento",
+      "text": "Quando la carreggiata non permette di sorpassare facilmente e senza pericolo un veicolo lento o ingombrante, chi lo guida deve rallentare e, se necessario, mettersi da parte appena possibile per lasciar passare chi lo segue.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 5",
+      "quote": "Quando la larghezza, il profilo o lo stato della carreggiata, tenuto anche conto della densità della circolazione in senso contrario, non consentono di sorpassare facilmente e senza pericolo un veicolo lento, ingombrante o obbligato a rispettare un limite di velocità, il conducente di quest'ultimo veicolo deve rallentare e, se necessario, mettersi da parte appena possibile, per lasciar passare i veicoli che seguono."
+    },
+    {
+      "id": "sde-passo",
+      "text": "Chi si trova sulla strada percorsa da polizia, vigili del fuoco o autoambulanze, appena sente il segnale acustico supplementare di allarme, deve lasciare libero il passo e, se serve, fermarsi.",
+      "source": "cds-art-177",
+      "ref": "art. 177 c. 1 e 3",
+      "quote": "adibiti a servizi di polizia o antincendio … a quelli delle autoambulanze … Chiunque si trovi sulla strada percorsa dai veicoli di cui al comma 1, o sulle strade adiacenti in prossimità degli sbocchi sulla prima, appena udito il segnale acustico supplemetare di allarme, ha l'obbligo di lasciare libero il passo e, se necessario, di fermarsi."
+    },
+    {
+      "id": "sde-accodarsi",
+      "text": "È vietato seguire da vicino questi veicoli per avvantaggiarsi nella marcia.",
+      "source": "cds-art-177",
+      "ref": "art. 177 c. 3",
+      "quote": "È vietato seguire da presso tali veicoli avvantaggiandosi nella progressione di marcia."
+    },
+    {
+      "id": "spa-corsia",
+      "text": "Sulle carreggiate con almeno due corsie per senso, chi ha appena sorpassato può restare nella corsia di sorpasso per superare un altro veicolo, purché non intralci i veicoli più rapidi che arrivano da dietro.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 6",
+      "quote": "Sulle carreggiate ad almeno due corsie per ogni senso di marcia il conducente che, dopo aver eseguito un sorpasso, sia indotto a sorpassare un altro veicolo o animale, può rimanere sulla corsia impegnata per il primo sorpasso a condizione che la manovra non sia di intralcio ai veicoli più rapidi che sopraggiungono da tergo."
+    },
+    {
+      "id": "spa-distanza",
+      "text": "Durante la marcia si tiene dal veicolo che precede una distanza di sicurezza tale da garantire l'arresto tempestivo ed evitare collisioni.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    },
+    {
+      "id": "spa-vento",
+      "text": "Il segnale Forte vento laterale presegnala un tratto dove possono esserci forti raffiche di vento laterale, come viadotti esposti o uscite dalle gallerie.",
+      "source": "reg-art-101",
+      "ref": "art. 101 c. 1",
+      "quote": "Il segnale FORTE VENTO LATERALE (fig. II.33) deve essere usato per presegnalare un tratto di strada dove possono verificarsi forti raffiche di vento laterale, come viadotti esposti, uscite da gallerie"
+    }
+  ]
+}

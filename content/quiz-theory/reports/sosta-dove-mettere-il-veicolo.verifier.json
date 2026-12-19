@@ -1,0 +1,172 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:48:51.146Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 16213,
+    "outputTokens": 2374,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0971
+  },
+  "answers": [
+    {
+      "id": 96324,
+      "answer": "V",
+      "evidence": "La fermata non deve intralciare né rallentare il traffico"
+    },
+    {
+      "id": 96325,
+      "answer": "V",
+      "evidence": "La fermata non deve intralciare né rallentare il traffico"
+    },
+    {
+      "id": 96326,
+      "answer": "V",
+      "evidence": "non deve mettere in pericolo nessuno"
+    },
+    {
+      "id": 96327,
+      "answer": "V",
+      "evidence": "In fermata resti al posto di guida, presente e pronto a ripartire"
+    },
+    {
+      "id": 96328,
+      "answer": "V",
+      "evidence": "prendi le cautele per evitare incidenti"
+    },
+    {
+      "id": 96329,
+      "answer": "V",
+      "evidence": "non ti fermi a chiedere un'informazione a un agente se così blocchi chi viene dietro"
+    },
+    {
+      "id": 96330,
+      "answer": "F",
+      "evidence": "non ti allontani, nemmeno per pochissimo"
+    },
+    {
+      "id": 96331,
+      "answer": "F",
+      "evidence": "non è permesso sempre, solo se non intralci"
+    },
+    {
+      "id": 96332,
+      "answer": "F",
+      "evidence": "non è più fermata ma sosta, e allora il motore va spento"
+    },
+    {
+      "id": 96333,
+      "answer": "V",
+      "evidence": "lasci ai pedoni uno spazio per passare di almeno un metro. Vale sia per la fermata sia per la sosta"
+    },
+    {
+      "id": 96334,
+      "answer": "V",
+      "evidence": "Fuori città lo togli dalla carreggiata quando puoi"
+    },
+    {
+      "id": 96335,
+      "answer": "V",
+      "evidence": "porti il veicolo fuori dalla carreggiata, per esempio in una piazzola. Le piste ciclabili restano escluse"
+    },
+    {
+      "id": 96336,
+      "answer": "V",
+      "evidence": "Se uscire dalla carreggiata non è possibile, ti fermi o sosti il più vicino possibile al margine destro"
+    },
+    {
+      "id": 96338,
+      "answer": "F",
+      "evidence": "Le piste ciclabili restano escluse"
+    },
+    {
+      "id": 96384,
+      "answer": "V",
+      "evidence": "Salvo segnali diversi, accosti il più vicino possibile al margine destro, parallelo al bordo e nel senso di marcia. Così fai se c'è il marciapiede rialzato."
+    },
+    {
+      "id": 96385,
+      "answer": "V",
+      "evidence": "lasci ai pedoni uno spazio per passare di almeno un metro. Vale sia per la fermata sia per la sosta"
+    },
+    {
+      "id": 96386,
+      "answer": "V",
+      "evidence": "Fuori dai centri abitati, quando ti fermi o sosti, porti il veicolo fuori dalla carreggiata"
+    },
+    {
+      "id": 96387,
+      "answer": "V",
+      "evidence": "Le piste ciclabili restano escluse"
+    },
+    {
+      "id": 96388,
+      "answer": "V",
+      "evidence": "le banchine pure, a meno che un segnale lo permetta"
+    },
+    {
+      "id": 96389,
+      "answer": "V",
+      "evidence": "Se uscire dalla carreggiata non è possibile, ti fermi o sosti il più vicino possibile al margine destro"
+    },
+    {
+      "id": 96390,
+      "answer": "F",
+      "evidence": "Se il marciapiede rialzato non c'è, non stai attaccato al bordo"
+    },
+    {
+      "id": 96391,
+      "answer": "F",
+      "evidence": "Le piste ciclabili restano escluse"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

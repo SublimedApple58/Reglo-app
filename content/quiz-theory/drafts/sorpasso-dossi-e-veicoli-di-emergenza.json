@@ -1,0 +1,143 @@
+{
+  "topicSlug": "sorpasso-dossi-e-veicoli-di-emergenza",
+  "chapterNumber": 15,
+  "title": "Dossi, ambulanze e divieti che non esistono",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 40, 148, 177; Regolamento artt. 85, 139 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali del codice 15006 per i divieti che non esistono; figure 002 (dosso, argomento 2) e 566 (striscia tratteggiata affiancata a una continua, argomento 13), perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sde-dosso-segnale",
+      "text": "Il segnale Dosso presegnala un'anomalia altimetrica convessa della strada che limita la visibilità.",
+      "source": "reg-art-85",
+      "ref": "art. 85 c. 2",
+      "quote": "Il segnale DOSSO (fig. II.2) deve essere usato per presegnalare una anomalia altimetrica convessa della strada che limita la visibilità."
+    },
+    {
+      "id": "sde-dosso-divieto",
+      "text": "È vietato sorpassare in prossimità o in corrispondenza dei dossi; è consentito solo quando la strada è a due carreggiate separate, o a carreggiata a senso unico, o con almeno due corsie con lo stesso senso di marcia e con l'apposita segnaletica orizzontale.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 10",
+      "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale."
+    },
+    {
+      "id": "sde-definizione",
+      "text": "Il sorpasso è la manovra con cui un veicolo supera un altro veicolo, un animale o un pedone, in movimento o fermi sulla parte della carreggiata destinata alla circolazione.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 1",
+      "quote": "Il sorpasso è la manovra mediante la quale un veicolo supera un altro veicolo un animale o un pedone in movimento o fermi sulla corsia o sulla parte della carreggiata destinata normalmente alla circolazione."
+    },
+    {
+      "id": "sde-scia",
+      "text": "È vietato sorpassare un veicolo che ne sta sorpassando un altro.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 11",
+      "quote": "È vietato il sorpasso di un veicolo che ne stia sorpassando un altro"
+    },
+    {
+      "id": "sde-tram",
+      "text": "Il sorpasso dei tram che non circolano in sede riservata si fa a destra quando la larghezza della carreggiata a destra del binario lo consente.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 8",
+      "quote": "Il sorpasso dei tram, qualora gli stessi non circolino in sede stradale riservata, deve effettuarsi a destra quando la larghezza della carreggiata a destra del binario lo consenta"
+    },
+    {
+      "id": "sde-strisce",
+      "text": "Le strisce continue non si oltrepassano; quelle discontinue si possono oltrepassare rispettando le altre norme di circolazione.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione."
+    },
+    {
+      "id": "sde-affiancate",
+      "text": "Con due strisce affiancate, una continua e una discontinua, la striscia continua non impedisce a chi ha fatto un sorpasso consentito di riprendere la sua posizione normale.",
+      "source": "reg-art-139",
+      "ref": "art. 139 c. 5",
+      "quote": "Nel caso di due strisce affiancate, di cui una continua ed una discontinua, la striscia continua non impedisce al conducente, che ha effettuato un sorpasso consentito, di riprendere la sua posizione normale"
+    },
+    {
+      "id": "sde-passo",
+      "text": "Chi si trova sulla strada percorsa da polizia, vigili del fuoco o autoambulanze, appena sente il segnale acustico supplementare di allarme, deve lasciare libero il passo e, se serve, fermarsi.",
+      "source": "cds-art-177",
+      "ref": "art. 177 c. 1 e 3",
+      "quote": "adibiti a servizi di polizia o antincendio … a quelli delle autoambulanze … Chiunque si trovi sulla strada percorsa dai veicoli di cui al comma 1, o sulle strade adiacenti in prossimità degli sbocchi sulla prima, appena udito il segnale acustico supplemetare di allarme, ha l'obbligo di lasciare libero il passo e, se necessario, di fermarsi."
+    },
+    {
+      "id": "sde-accodarsi",
+      "text": "È vietato seguire da vicino questi veicoli per avvantaggiarsi nella marcia.",
+      "source": "cds-art-177",
+      "ref": "art. 177 c. 3",
+      "quote": "È vietato seguire da presso tali veicoli avvantaggiandosi nella progressione di marcia."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il dosso è il punto in cui la strada sale e poi scende: oltre la cima non vedi chi arriva. Per questo vicino a un dosso, e sopra il dosso, non sorpassi. Il divieto vale anche per i veicoli lenti, come un carro trainato da animali, e anche per un autobus fermo alla fermata: superare un veicolo fermo in carreggiata è comunque un sorpasso."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/002.gif",
+      "name": "Dosso",
+      "explanation": "Annuncia un dosso: la strada si alza a gobba e la cima ti limita la visibilità."
+    },
+    {
+      "type": "heading",
+      "text": "Quando sul dosso si può"
+    },
+    {
+      "type": "text",
+      "text": "Il pericolo del dosso è lo scontro con chi arriva dall'altro senso. Se quel rischio non c'è, il sorpasso è consentito: sulle strade e sulle carreggiate a senso unico, sulle strade a due carreggiate separate e sulle strade con almeno due corsie per senso di marcia, con le corsie segnate a terra."
+    },
+    {
+      "type": "text",
+      "text": "Su una carreggiata a doppio senso con una corsia per senso, invece, vicino al dosso non sorpassi nessuno. Nemmeno «in scia», cioè accodandoti a chi sta già sorpassando: superare un veicolo che ne sta sorpassando un altro è vietato ovunque."
+    },
+    {
+      "type": "heading",
+      "text": "Ambulanze e polizia"
+    },
+    {
+      "type": "text",
+      "text": "Quando senti la sirena di un'ambulanza, della polizia o dei vigili del fuoco, lasci libero il passo e, se serve, ti fermi. Non ti metti dietro all'ambulanza per sfruttare il varco che si apre e superare gli altri: seguire da vicino questi veicoli per guadagnare strada è vietato."
+    },
+    {
+      "type": "heading",
+      "text": "Divieti che non esistono"
+    },
+    {
+      "type": "text",
+      "text": "Non c'è un divieto di sorpasso all'uscita di un parcheggio pubblico, né perché chi ti precede ha messo la freccia a destra per accostare: lo superi a sinistra, con prudenza. Il tram che marcia al centro della carreggiata, invece, si sorpassa proprio a destra, quando a destra dei binari c'è spazio."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/566.gif",
+      "caption": "Auto che va verso destra: al centro, dalla parte dell'auto la linea è tratteggiata, dall'altra è continua."
+    },
+    {
+      "type": "text",
+      "text": "Al centro della strada vedi due strisce affiancate, una tratteggiata e una continua. Se dalla tua parte c'è la tratteggiata, la puoi oltrepassare e sorpassare; la continua accanto non ti impedisce di rientrare nella tua corsia a sorpasso finito."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Dosso su strada a doppio senso con una corsia per senso: nessun sorpasso, nemmeno di carri, autobus fermi o in scia.",
+        "Dosso su strada a senso unico, a carreggiate separate o con due corsie per senso: il sorpasso è consentito.",
+        "Mai accodarsi a un'ambulanza in emergenza per avanzare più in fretta.",
+        "Tratteggiata dalla tua parte e continua dall'altra: puoi sorpassare."
+      ]
+    }
+  ]
+}

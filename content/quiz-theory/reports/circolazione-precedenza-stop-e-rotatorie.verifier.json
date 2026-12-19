@@ -1,0 +1,277 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:09:43.150Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 29617,
+    "outputTokens": 3811,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1833
+  },
+  "answers": [
+    {
+      "id": 95553,
+      "answer": "V",
+      "evidence": "Ai binari la dai a tram e treni, salvo segnali diversi."
+    },
+    {
+      "id": 95554,
+      "answer": "V",
+      "evidence": "Quando parti da fermo, esci da un passo carrabile o da un cortile, fai retromarcia o inversione, dai la precedenza a tutti i veicoli, da destra e da sinistra."
+    },
+    {
+      "id": 95555,
+      "answer": "V",
+      "evidence": "fai retromarcia o inversione, dai la precedenza a tutti i veicoli"
+    },
+    {
+      "id": 95556,
+      "answer": "V",
+      "evidence": "fai retromarcia o inversione, dai la precedenza a tutti i veicoli"
+    },
+    {
+      "id": 95557,
+      "answer": "V",
+      "evidence": "esci da un passo carrabile o da un cortile, fai retromarcia o inversione, dai la precedenza a tutti i veicoli, da destra e da sinistra"
+    },
+    {
+      "id": 95558,
+      "answer": "V",
+      "evidence": "Segnale: Fermarsi e dare precedenza (Stop, ottagono rosso) | Poi dai la precedenza a destra e a sinistra."
+    },
+    {
+      "id": 95559,
+      "answer": "F",
+      "evidence": "Segnale: Intersezione con precedenza a destra (triangolo con la croce nera) | Con questo segnale dai la precedenza solo a destra, non a destra e a sinistra."
+    },
+    {
+      "id": 95560,
+      "answer": "F",
+      "evidence": "Questo segnale ti dice in che verso girare, non a chi dare la precedenza a destra e a sinistra."
+    },
+    {
+      "id": 95561,
+      "answer": "F",
+      "evidence": "Il giallo lampeggiante non cambia le regole: passi piano e con prudenza, rispettando le precedenze normali."
+    },
+    {
+      "id": 95562,
+      "answer": "F",
+      "evidence": "E svoltare a sinistra non ti obbliga a dare la precedenza a tutti."
+    },
+    {
+      "id": 95563,
+      "answer": "F",
+      "evidence": "Segnale: Intersezione con diritto di precedenza (croce: strada principale larga, strade secondarie ai lati) | Qui la precedenza ce l'hai tu: non devi darla a tutti."
+    },
+    {
+      "id": 95585,
+      "answer": "V",
+      "evidence": "Se arrivate insieme da strade diverse, cede chi viene da sinistra"
+    },
+    {
+      "id": 95586,
+      "answer": "V",
+      "evidence": "Tutti e due rallentate."
+    },
+    {
+      "id": 95587,
+      "answer": "V",
+      "evidence": "se qualcuno passa prima senza averne diritto, sii tollerante"
+    },
+    {
+      "id": 95588,
+      "answer": "V",
+      "evidence": "Uscendo da una proprietà privata vai piano, specie in retromarcia"
+    },
+    {
+      "id": 95589,
+      "answer": "V",
+      "evidence": "lasci passare anche i pedoni: non hai la precedenza su di loro"
+    },
+    {
+      "id": 95590,
+      "answer": "V",
+      "evidence": "Uscendo da una proprietà privata vai piano, specie in retromarcia"
+    },
+    {
+      "id": 95591,
+      "answer": "F",
+      "evidence": "cede chi viene da sinistra, non chi sta sulla strada più stretta"
+    },
+    {
+      "id": 95592,
+      "answer": "F",
+      "evidence": "e il clacson non serve"
+    },
+    {
+      "id": 95593,
+      "answer": "F",
+      "evidence": "non hai la precedenza su di loro"
+    },
+    {
+      "id": 95619,
+      "answer": "V",
+      "evidence": "Rotatoria: precedenza a chi è nell'anello solo se c'è il dare precedenza; senza, vale la destra."
+    },
+    {
+      "id": 95620,
+      "answer": "V",
+      "evidence": "Se il segnale non c'è, vale la regola generale: precedenza a destra."
+    },
+    {
+      "id": 95621,
+      "answer": "V",
+      "evidence": "Se all'ingresso c'è il dare precedenza, lasci passare chi è già nell'anello, che arriva da sinistra."
+    },
+    {
+      "id": 95622,
+      "answer": "V",
+      "evidence": "Se all'ingresso c'è il dare precedenza, lasci passare chi è già nell'anello"
+    },
+    {
+      "id": 95623,
+      "answer": "V",
+      "evidence": "Prima di entrare rallenti e guardi cosa fanno gli altri."
+    },
+    {
+      "id": 95625,
+      "answer": "V",
+      "evidence": "se ti fermi, lo fai sulla fila di triangoli bianchi"
+    },
+    {
+      "id": 95626,
+      "answer": "F",
+      "evidence": "Rotatoria: precedenza a chi è nell'anello solo se c'è il dare precedenza; senza, vale la destra."
+    },
+    {
+      "id": 95628,
+      "answer": "F",
+      "evidence": "Nell'anello non fai retromarcia"
+    },
+    {
+      "id": 95630,
+      "answer": "F",
+      "evidence": "non sorpassi a destra e a sinistra"
+    },
+    {
+      "id": 95633,
+      "answer": "V",
+      "evidence": "Con il dare precedenza invece rallenti, stai attento e ti fermi solo se serve"
+    },
+    {
+      "id": 95634,
+      "answer": "F",
+      "evidence": "Con lo Stop ti fermi sempre, anche se la linea di arresto non c'è e non vedi arrivare nessuno."
+    },
+    {
+      "id": 95636,
+      "answer": "F",
+      "evidence": "prima delle strisce pedonali: non sopra, anche se il semaforo dei pedoni è rosso"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1014,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1015,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

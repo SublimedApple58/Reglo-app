@@ -1,0 +1,267 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:53:38.097Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 27114,
+    "outputTokens": 5295,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2019
+  },
+  "answers": [
+    {
+      "id": 96339,
+      "answer": "V",
+      "evidence": "Non ti fermi vicino o sopra i passaggi a livello"
+    },
+    {
+      "id": 96340,
+      "answer": "V",
+      "evidence": "sui binari del treno o del tram, né così vicino da ostacolarli"
+    },
+    {
+      "id": 96341,
+      "answer": "V",
+      "evidence": "Niente fermata in galleria, nei sottovia, sotto i sovrapassaggi, i fornici e i portici, salvo che un segnale la permetta."
+    },
+    {
+      "id": 96342,
+      "answer": "V",
+      "evidence": "Niente fermata in galleria, nei sottovia, sotto i sovrapassaggi, i fornici e i portici, salvo che un segnale la permetta."
+    },
+    {
+      "id": 96343,
+      "answer": "V",
+      "evidence": "Sui dossi e nelle curve la fermata è vietata, anche se breve."
+    },
+    {
+      "id": 96344,
+      "answer": "V",
+      "evidence": "Fuori dai centri abitati e sulle strade urbane di scorrimento è vietata anche vicino a dossi e curve."
+    },
+    {
+      "id": 96345,
+      "answer": "V",
+      "evidence": "Sui dossi e nelle curve la fermata è vietata, anche se breve. | Fuori dai centri abitati e sulle strade urbane di scorrimento è vietata anche vicino a dossi e curve."
+    },
+    {
+      "id": 96346,
+      "answer": "F",
+      "evidence": "Fermarti sul margine destro è la regola"
+    },
+    {
+      "id": 96347,
+      "answer": "F",
+      "evidence": "nelle strade urbane a senso unico puoi farlo anche sul margine sinistro"
+    },
+    {
+      "id": 96348,
+      "answer": "F",
+      "evidence": "Sui dossi e nelle curve la fermata è vietata, anche se breve."
+    },
+    {
+      "id": 96349,
+      "answer": "F",
+      "evidence": "Allo sbocco dei passi carrabili, davanti ai cassonetti dei rifiuti, sulle aree del mercato e di carico e scarico merci e ai distributori di carburante è vietata la sosta: una fermata breve si può fare."
+    },
+    {
+      "id": 96350,
+      "answer": "F",
+      "evidence": "sulle aree del mercato e di carico e scarico merci e ai distributori di carburante è vietata la sosta: una fermata breve si può fare."
+    },
+    {
+      "id": 96351,
+      "answer": "V",
+      "evidence": "Non ti fermi davanti a un cartello o a un semaforo in modo da nasconderlo"
+    },
+    {
+      "id": 96352,
+      "answer": "V",
+      "evidence": "Non ti fermi davanti a un cartello o a un semaforo in modo da nasconderlo"
+    },
+    {
+      "id": 96353,
+      "answer": "V",
+      "evidence": "Niente fermata sulle frecce di preselezione e lungo le corsie di canalizzazione."
+    },
+    {
+      "id": 96354,
+      "answer": "V",
+      "evidence": "Fuori dai centri abitati non ti fermi sull'incrocio né vicino."
+    },
+    {
+      "id": 96355,
+      "answer": "V",
+      "evidence": "In città non ti fermi sull'incrocio né a meno di 5 metri dal bordo della strada che lo attraversa, salvo segnali diversi"
+    },
+    {
+      "id": 96356,
+      "answer": "F",
+      "evidence": "ai distributori di carburante è vietata la sosta: una fermata breve si può fare."
+    },
+    {
+      "id": 96357,
+      "answer": "F",
+      "evidence": "Segnale: Divieto di sosta. Vieta la sosta, non la fermata: fermarti per brevissimo tempo, per esempio per far scendere qualcuno, resta permesso."
+    },
+    {
+      "id": 96358,
+      "answer": "F",
+      "evidence": "se non lo copri, il solo fatto di essere vicino non è vietato."
+    },
+    {
+      "id": 96359,
+      "answer": "F",
+      "evidence": "In autostrada non ti fermi sulle carreggiate, sulle rampe e sugli svincoli, salvo un'emergenza: un guasto o un malessere."
+    },
+    {
+      "id": 96360,
+      "answer": "F",
+      "evidence": "oltre i 5 metri puoi."
+    },
+    {
+      "id": 96361,
+      "answer": "F",
+      "evidence": "La corsia di accelerazione serve solo a entrare in carreggiata: lì non ti fermi, neanche per poco."
+    },
+    {
+      "id": 96362,
+      "answer": "V",
+      "evidence": "Sugli attraversamenti pedonali e sui passaggi per ciclisti non ti fermi, nemmeno per far scendere un passeggero."
+    },
+    {
+      "id": 96363,
+      "answer": "V",
+      "evidence": "Lo stesso vale sulle piste ciclabili e ai loro sbocchi, e sui marciapiedi, a meno che un segnale lo consenta."
+    },
+    {
+      "id": 96364,
+      "answer": "V",
+      "evidence": "e sui marciapiedi, a meno che un segnale lo consenta."
+    },
+    {
+      "id": 96365,
+      "answer": "V",
+      "evidence": "Segnale: Passo carrabile. Indica l'accesso dei veicoli a una proprietà a lato della strada: lì la sosta è vietata sempre, la fermata no."
+    },
+    {
+      "id": 96366,
+      "answer": "V",
+      "evidence": "davanti ai cassonetti dei rifiuti, sulle aree del mercato e di carico e scarico merci e ai distributori di carburante è vietata la sosta: una fermata breve si può fare."
+    },
+    {
+      "id": 96367,
+      "answer": "F",
+      "evidence": "Sugli attraversamenti pedonali e sui passaggi per ciclisti non ti fermi, nemmeno per far scendere un passeggero."
+    },
+    {
+      "id": 96368,
+      "answer": "F",
+      "evidence": "Lo stesso vale sulle piste ciclabili e ai loro sbocchi"
+    },
+    {
+      "id": 96369,
+      "answer": "F",
+      "evidence": "Allo sbocco dei passi carrabili, davanti ai cassonetti dei rifiuti, sulle aree del mercato e di carico e scarico merci e ai distributori di carburante è vietata la sosta: una fermata breve si può fare."
+    },
+    {
+      "id": 96370,
+      "answer": "F",
+      "evidence": "Anche in seconda fila è vietata la sosta, non sempre la fermata, purché non intralci."
+    },
+    {
+      "id": 96371,
+      "answer": "F",
+      "evidence": "Non esiste un divieto di fermata valido in ogni caso di notte."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2012,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

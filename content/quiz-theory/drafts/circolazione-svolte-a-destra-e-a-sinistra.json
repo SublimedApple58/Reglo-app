@@ -1,0 +1,169 @@
+{
+  "topicSlug": "circolazione-svolte-a-destra-e-a-sinistra",
+  "chapterNumber": 13,
+  "title": "Svolte a destra e a sinistra",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 40, 41, 145, 148, 154, 191; Regolamento art. 122 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 13013, 13016, 13020, 13021, 13027 con le figure 601, 599, 602, 572, per la condotta dietro gli autotreni che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "le norme che regolano la circolazione stradale"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sv-assicurarsi",
+      "text": "Chi vuole voltare a destra o a sinistra deve assicurarsi di poterlo fare senza creare pericolo o intralcio agli altri utenti della strada e segnalare con sufficiente anticipo la sua intenzione.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 1",
+      "quote": "per voltare a destra o a sinistra … assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi; b) segnalare con sufficiente anticipo la loro intenzione."
+    },
+    {
+      "id": "sv-freccia",
+      "text": "Le manovre si segnalano con gli indicatori luminosi di direzione; la segnalazione continua per tutta la durata della manovra e cessa quando è completata.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 2",
+      "quote": "Le segnalazioni delle manovre devono essere effettuate servendosi degli appositi indicatori luminosi di direzione. Tali segnalazioni devono continuare per tutta la durata della manovra e devono cessare allorché essa è stata completata."
+    },
+    {
+      "id": "sv-inversione",
+      "text": "Anche chi vuole invertire il senso di marcia deve segnalare la sua intenzione con sufficiente anticipo.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 1",
+      "quote": "I conducenti che intendono eseguire una manovra per immettersi nel flusso della circolazione, per cambiare direzione o corsia, per invertire il senso di marcia … segnalare con sufficiente anticipo la loro intenzione."
+    },
+    {
+      "id": "sv-destra",
+      "text": "Per voltare a destra il conducente deve tenersi il più vicino possibile al margine destro della carreggiata.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. a",
+      "quote": "I conducenti devono, altresì: … per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata"
+    },
+    {
+      "id": "sv-sinistra",
+      "text": "Per voltare a sinistra il conducente deve accostarsi il più possibile all'asse della carreggiata e, all'incrocio, svoltare vicino al centro e a sinistra di questo, salvo diversa segnalazione; su una carreggiata a senso unico deve tenersi il più possibile sul margine sinistro.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. b",
+      "quote": "per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione, ovvero quando si trovino su una carreggiata a senso unico di circolazione, tenersi il più possibile sul margine sinistro della carreggiata."
+    },
+    {
+      "id": "sv-contromano",
+      "text": "Svoltando a destra o a sinistra non si deve imboccare l'altra strada contromano e si deve usare la massima prudenza.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. b",
+      "quote": "In entrambi i casi i conducenti non devono imboccare l'altra strada contromano e devono usare la massima prudenza"
+    },
+    {
+      "id": "sv-brusche",
+      "text": "Nell'esecuzione delle manovre i conducenti non devono frenare bruscamente né rallentare all'improvviso.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 5",
+      "quote": "Nell'esecuzione delle manovre i conducenti non devono eseguire brusche frenate o rallentare improvvisamente."
+    },
+    {
+      "id": "sv-rotatoria",
+      "text": "Il segnale di rotatoria indica ai conducenti l'obbligo di circolare secondo il verso indicato dalle frecce.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 6",
+      "quote": "Il segnale di ROTATORIA (fig. II.84) deve essere usato per indicare ai conducenti l'obbligo di circolare secondo il verso indicato dalle frecce."
+    },
+    {
+      "id": "sv-precedenza-destra",
+      "text": "Quando due veicoli stanno per entrare in un incrocio si deve dare la precedenza a chi viene da destra, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 2",
+      "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
+    },
+    {
+      "id": "sv-verde-pedoni",
+      "text": "Con la luce verde i conducenti devono dare sempre la precedenza ai pedoni e ai ciclisti che hanno via libera nello stesso momento; chi svolta deve dare la precedenza anche ai veicoli da destra e a quelli della corrente in cui si immette.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 9",
+      "quote": "Durante il periodo di accensione della luce verde … i conducenti devono dare sempre la precedenza ai pedoni ed ai ciclisti ai quali sia data contemporaneamente via libera; i conducenti in svolta devono, altresì, dare la precedenza ai veicoli provenienti da destra ed ai veicoli della corrente di traffico nella quale vanno ad immettersi."
+    },
+    {
+      "id": "sv-strisce",
+      "text": "Le strisce longitudinali continue non devono essere oltrepassate.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "Le strisce longitudinali continue non devono essere oltrepassate"
+    },
+    {
+      "id": "sv-sorpasso-incrocio",
+      "text": "È vietato il sorpasso in prossimità o in corrispondenza degli incroci, salvo alcuni casi previsti.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 12",
+      "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle intersezioni. Esso è, però, consentito"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Ogni svolta comincia allo stesso modo: accendi la freccia con anticipo, ti metti nella posizione giusta e nella corsia che porta dove vuoi andare, rallenti man mano che ti avvicini e giri senza creare pericolo o intralcio. La freccia resta accesa per tutta la manovra, anche nell'inversione di marcia. Il clacson non serve."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/601.gif",
+      "caption": "Svolta a sinistra corretta: i veicoli N e A occupano l'area sinistra dell'incrocio e lasciano il centro alla loro destra."
+    },
+    {
+      "type": "heading",
+      "text": "A destra"
+    },
+    {
+      "type": "text",
+      "text": "Ti tieni il più vicino possibile al margine destro, nella corsia per la destra: non a sinistra, non verso il centro dell'incrocio, non attorno alla colonnina luminosa in mezzo. Anche col verde dai la precedenza ai pedoni e ai ciclisti che hanno il via libera insieme a te."
+    },
+    {
+      "type": "heading",
+      "text": "A sinistra"
+    },
+    {
+      "type": "text",
+      "text": "Su una strada a doppio senso ti avvicini al centro della carreggiata, non al margine sinistro, e senza passare oltre la striscia continua di mezzeria. All'incrocio svolti vicino al centro e alla sua sinistra, lasciandolo alla tua destra; dai precedenza a chi viene da destra, non da sinistra, salvo segnali diversi. Non imbocchi contromano la strada in cui entri."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/599.gif",
+      "caption": "Svolta a sinistra sbagliata: i veicoli A e G girano attorno al centro dell'incrocio, sul lato destro."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/602.gif",
+      "caption": "Incrocio con il segnale di rotatoria: il veicolo H, per svoltare a sinistra, gira intorno al centro dell'incrocio."
+    },
+    {
+      "type": "text",
+      "text": "Si gira attorno al centro solo se c'è il segnale di rotatoria, come il veicolo H. Sulla strada a senso unico, invece, per svoltare a sinistra ti tieni sul margine sinistro. Non fai la svolta di corsa e non ti fermi a metà se non arriva nessuno."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/572.gif",
+      "caption": "Semicarreggiata a tre corsie: il veicolo è nella corsia centrale, chiusa da strisce continue; da lì non svolta né a destra né a sinistra."
+    },
+    {
+      "type": "heading",
+      "text": "Dietro l'autotreno"
+    },
+    {
+      "type": "text",
+      "text": "Un autotreno che svolta a destra in una strada stretta può rallentare molto e allargarsi a sinistra, o dover fare retromarcia: non stargli troppo vicino. Non lo sorpassi, né subito né appena mette la freccia: vicino all'incrocio ti coprirebbe segnali e veicoli che arrivano di lato. Le quattro frecce non servono."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Destra: margine destro. Sinistra: verso il centro della carreggiata, su senso unico margine sinistro.",
+        "All'incrocio il centro lo lasci alla tua destra; ci giri attorno solo con la rotatoria.",
+        "Freccia per tutta la manovra; niente clacson, niente contromano.",
+        "Autotreno che svolta: stai lontano e non sorpassarlo."
+      ]
+    }
+  ]
+}

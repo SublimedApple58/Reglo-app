@@ -1,0 +1,121 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "sorpasso-a-destra-tram-e-filobus",
+  "checkedAt": "2026-12-18T23:34:27.624Z",
+  "blocksHash": "e845371225a177c9cd30e5a82cbb467a4b2a364d21bcd7da4e1e58aad566dbbd",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 15,
+    "total": 15,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 9,
+    "total": 9,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 3",
+        "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso … Se la carreggiata o semicarreggiata sono suddivise in più corsie, il sorpasso deve essere effettuato sulla corsia immediatamente alla sinistra del veicolo che si intende superare.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "sdt-sinistra"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 6",
+        "quote": "Sulle carreggiate ad almeno due corsie per ogni senso di marcia il conducente che, dopo aver eseguito un sorpasso, sia indotto a sorpassare un altro veicolo o animale, può rimanere sulla corsia impegnata per il primo sorpasso a condizione che la manovra non sia di intralcio ai veicoli più rapidi che sopraggiungono da tergo.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "sdt-secondo"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 7",
+        "quote": "Il sorpasso deve essere effettuato a destra quando il conducente del veicolo che si vuole sorpassare abbia segnalato che intende svoltare a sinistra ovvero, in una carreggiata a senso unico, che intende arrestarsi a sinistra, e abbia iniziato dette manovre.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "sdt-destra"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 8",
+        "quote": "Il sorpasso dei tram, qualora gli stessi non circolino in sede stradale riservata, deve effettuarsi a destra quando la larghezza della carreggiata a destra del binario lo consenta; se si tratta di carreggiata a senso unico di circolazione il sorpasso si può effettuare su ambo i lati.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "sdt-tram"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 9",
+        "quote": "Qualora il tram o il filobus siano fermi in mezzo alla carreggiata per la salita e la discesa dei viaggiatori e non esista un salvagente, il sorpasso a destra è vietato.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "sdt-fermi"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 45",
+        "quote": "SALVAGENTE: parte della strada, rialzata o opportunamente delimitata e protetta, destinata al riparo ed alla sosta dei pedoni, in corrispondenza di attraversamenti pedonali o di fermate dei trasporti collettivi.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "sdt-salvagente"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 12 lett. a, d",
+        "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle intersezioni. Esso è, però, consentito: a) quando il conducente del veicolo che si vuole sorpassare abbia segnalato che intende svoltare a sinistra e abbia iniziato detta manovra; … d) quando la circolazione sia regolata da semafori o da agenti del traffico.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "sdt-incrocio"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-88",
+        "ref": "art. 88 c. 1",
+        "quote": "Il segnale ATTRAVERSAMENTO TRANVIARIO (fig. II.12) deve essere usato per presegnalare, fuori e dentro i centri abitati, una linea tranviaria, non regolata da semaforo, intersecante, interferente o riducente la parte di carreggiata destinata ai veicoli.",
+        "textHash": "127bf5766a3ad17dfac95a7a9d44d12d7c4d867db7a82edbc6d7bf040476fddc",
+        "found": true,
+        "claim": "sdt-segnale-tram"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 9,
+    "total": 9,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 17274,
+    "outputTokens": 2634,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1076
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "topicSlug": "circolazione-precedenza-stop-e-rotatorie",
+  "chapterNumber": 13,
+  "title": "Precedenza, stop e rotatorie",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 41, 145, 154 e Regolamento artt. 105, 106, 107, 109, 112, 122, 144, 165 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 13023, 13026, 13030, 13031 con le figure 041, 044, 047, per la condotta che la norma non dice; figura 104 (rotatoria, argomento 4). Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ps-destra",
+      "text": "Quando due veicoli stanno per impegnare un incrocio si deve dare la precedenza a chi viene da destra, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 2",
+      "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
+    },
+    {
+      "id": "ps-prudenza",
+      "text": "Avvicinandosi a un incrocio i conducenti devono usare la massima prudenza per evitare incidenti.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 1",
+      "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
+    },
+    {
+      "id": "ps-rotaie",
+      "text": "Agli attraversamenti di linee ferroviarie e tranviarie si dà la precedenza ai veicoli su rotaie, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 3",
+      "quote": "Negli attraversamenti di linee ferroviarie e tramviarie i conducenti hanno l'obbligo di dare la precedenza ai veicoli circolanti su rotaie, salvo diversa segnalazione."
+    },
+    {
+      "id": "ps-segnale",
+      "text": "Si deve dare la precedenza agli altri veicoli negli incroci dove l'autorità lo ha stabilito e lo ha reso noto con l'apposito segnale.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 4",
+      "quote": "I conducenti devono dare la precedenza agli altri veicoli nelle intersezioni nelle quali sia così stabilito dall'autorità competente ai sensi dell'art. 37 e la prescrizione sia resa nota con apposito segnale."
+    },
+    {
+      "id": "ps-sbocchi",
+      "text": "Uscendo su strada da un luogo non soggetto a pubblico passaggio bisogna arrestarsi e dare la precedenza a chi circola sulla strada.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 6",
+      "quote": "Negli sbocchi su strada da luoghi non soggetti a pubblico passaggio i conducenti hanno l'obbligo di arrestarsi e dare la precedenza a chi circola sulla strada."
+    },
+    {
+      "id": "ps-retro-immissione",
+      "text": "Nella retromarcia e nell'immissione nel flusso della circolazione si dà la precedenza ai veicoli in marcia normale.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. c",
+      "quote": "I conducenti devono, altresì: … c) nelle manovre di retromarcia e di immissione nel flusso della circolazione, dare la precedenza ai veicoli in marcia normale."
+    },
+    {
+      "id": "ps-inversione",
+      "text": "Chi vuole invertire il senso di marcia deve prima assicurarsi di poter fare la manovra senza creare pericolo o intralcio agli altri utenti della strada.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 1 lett. a",
+      "quote": "I conducenti che intendono eseguire una manovra … per invertire il senso di marcia … devono: … a) assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada"
+    },
+    {
+      "id": "ps-stop",
+      "text": "Il segnale fermarsi e dare precedenza obbliga a fermarsi alla striscia di arresto e a dare la precedenza prima di entrare nell'incrocio o di immettersi nella circolazione.",
+      "source": "reg-art-107",
+      "ref": "art. 107 c. 1",
+      "quote": "Il segnale FERMARSI E DARE PRECEDENZA (fig. II.37) deve essere installato nelle intersezioni o nei luoghi che non godono del diritto di precedenza, per indicare ai conducenti l'obbligo di fermarsi, in corrispondenza dell'apposita striscia di arresto, e di dare la precedenza prima di inoltrarsi nell'area dell'intersezione o di immettersi nel flusso della circolazione."
+    },
+    {
+      "id": "ps-dare",
+      "text": "Il segnale dare precedenza obbliga a dare la precedenza ai veicoli che circolano nei due sensi sulla strada in cui ci si immette o che si attraversa.",
+      "source": "reg-art-106",
+      "ref": "art. 106 c. 1",
+      "quote": "Il segnale DARE PRECEDENZA (fig. II.36) deve essere usato sul ramo della intersezione che non gode del diritto di precedenza, per indicare ai conducenti l'obbligo di dare la precedenza ai veicoli che circolano nei due sensi sulla strada sulla quale essi stanno per immettersi o che vanno ad attraversare."
+    },
+    {
+      "id": "ps-triangoli",
+      "text": "Con il segnale dare precedenza la linea di arresto è una serie di triangoli bianchi con la punta verso chi deve dare la precedenza.",
+      "source": "reg-art-144",
+      "ref": "art. 144 c. 4",
+      "quote": "La linea di arresto, in presenza del segnale DARE PRECEDENZA, è costituita da una serie di triangoli bianchi tracciati con la punta rivolta verso il conducente obbligato a dare la precedenza"
+    },
+    {
+      "id": "ps-linea-pedoni",
+      "text": "Agli incroci regolati da semaforo la linea di arresto è tracciata prima dell'attraversamento pedonale, a 1 m da esso.",
+      "source": "reg-art-144",
+      "ref": "art. 144 c. 5",
+      "quote": "Sulle intersezioni regolate mediante segnali semaforici, la linea di arresto deve essere tracciata prima dell'attraversamento pedonale ad una distanza di 1 m dal limite di questo"
+    },
+    {
+      "id": "ps-giallo",
+      "text": "Con la luce gialla lampeggiante si può procedere a velocità moderata e con particolare prudenza, rispettando le norme di precedenza.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 17",
+      "quote": "In presenza di una luce gialla lampeggiante, di cui al comma 1, lettera i), i veicoli possono procedere purché a moderata velocità e con particolare prudenza, rispettando le norme di precedenza."
+    },
+    {
+      "id": "ps-precedenza-destra-segnale",
+      "text": "Il segnale intersezione con precedenza a destra presegnala un incrocio in cui vale la regola generale della precedenza a destra.",
+      "source": "reg-art-109",
+      "ref": "art. 109 c. 1",
+      "quote": "Il segnale INTERSEZIONE CON PRECEDENZA A DESTRA (fig. II.40) deve essere installato sulle strade extraurbane per presegnalare una intersezione tra due o più strade per le quali vige la regola generale della precedenza a destra."
+    },
+    {
+      "id": "ps-diritto-segnale",
+      "text": "Il segnale intersezione con diritto di precedenza presegnala un incrocio con strade subordinate; su queste strade ci sono i segnali che obbligano a dare la precedenza o a fermarsi e dare la precedenza.",
+      "source": "reg-art-112",
+      "ref": "art. 112 c. 1 e 3",
+      "quote": "Il segnale INTERSEZIONE CON DIRITTO DI PRECEDENZA (fig. II.43/a) deve essere usato sulle strade extraurbane e, ove ritenuto necessario, su quelle urbane, per presegnalare una intersezione con strade subordinate. … Sulle strade subordinate devono essere installati i segnali che indicano l'obbligo di dare la precedenza … o di fermarsi e dare la precedenza."
+    },
+    {
+      "id": "ps-diritto-classe",
+      "text": "L'intersezione con diritto di precedenza è tra i segnali che indicano che chi proviene dalle altre strade ha l'obbligo di dare la precedenza.",
+      "source": "reg-art-105",
+      "ref": "art. 105 c. 1",
+      "quote": "quelli che indicano agli utenti che, nelle intersezioni e confluenze di traiettorie, i conducenti che provengono da altre strade o in senso opposto hanno l'obbligo di dare la precedenza e che comprendono i segnali di: … g) intersezione con diritto di precedenza (art. 112)"
+    },
+    {
+      "id": "ps-rotatoria",
+      "text": "Il segnale rotatoria indica l'obbligo di circolare nel verso indicato dalle frecce.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 6",
+      "quote": "Il segnale di ROTATORIA (fig. II.84) deve essere usato per indicare ai conducenti l'obbligo di circolare secondo il verso indicato dalle frecce."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "All'incrocio la regola di base è una: dai la precedenza a chi arriva da destra, salvo segnali diversi. Se arrivate insieme da strade diverse, cede chi viene da sinistra, non chi sta sulla strada più stretta. Tutti e due rallentate. E se qualcuno passa prima senza averne diritto, sii tollerante: meglio un secondo perso che un urto."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/044.gif",
+      "name": "Intersezione con precedenza a destra (triangolo con la croce nera)",
+      "explanation": "Annuncia un incrocio in cui vale la regola generale: dai la precedenza a chi arriva da destra."
+    },
+    {
+      "type": "text",
+      "text": "Con questo segnale dai la precedenza solo a destra, non a destra e a sinistra. Ai binari la dai a tram e treni, salvo segnali diversi. Il giallo lampeggiante non cambia le regole: passi piano e con prudenza, rispettando le precedenze normali. E svoltare a sinistra non ti obbliga a dare la precedenza a tutti."
+    },
+    {
+      "type": "heading",
+      "text": "Stop e dare precedenza"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/041.gif",
+      "name": "Fermarsi e dare precedenza (Stop, ottagono rosso)",
+      "explanation": "Ti obbliga a fermarti alla striscia di arresto e a dare la precedenza prima di entrare nell'incrocio o nel traffico."
+    },
+    {
+      "type": "text",
+      "text": "Con lo Stop ti fermi sempre, anche se la linea di arresto non c'è e non vedi arrivare nessuno. Poi dai la precedenza a destra e a sinistra. Con il dare precedenza invece rallenti, stai attento e ti fermi solo se serve; se ti fermi, lo fai sulla fila di triangoli bianchi."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/047.gif",
+      "name": "Intersezione con diritto di precedenza (croce: strada principale larga, strade secondarie ai lati)",
+      "explanation": "Annuncia un incrocio con strade subordinate: chi arriva da quelle strade deve dare la precedenza a te."
+    },
+    {
+      "type": "text",
+      "text": "Qui la precedenza ce l'hai tu: non devi darla a tutti."
+    },
+    {
+      "type": "heading",
+      "text": "La rotatoria"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/104.gif",
+      "name": "Rotatoria (tre frecce bianche in cerchio su fondo blu)",
+      "explanation": "Ti obbliga a circolare nel verso indicato dalle frecce."
+    },
+    {
+      "type": "text",
+      "text": "Questo segnale ti dice in che verso girare, non a chi dare la precedenza a destra e a sinistra. Se all'ingresso c'è il dare precedenza, lasci passare chi è già nell'anello, che arriva da sinistra. Se il segnale non c'è, vale la regola generale: precedenza a destra."
+    },
+    {
+      "type": "text",
+      "text": "Prima di entrare rallenti e guardi cosa fanno gli altri. Nell'anello non fai retromarcia e non sorpassi a destra e a sinistra."
+    },
+    {
+      "type": "heading",
+      "text": "Uscire e fare manovra"
+    },
+    {
+      "type": "text",
+      "text": "Quando parti da fermo, esci da un passo carrabile o da un cortile, fai retromarcia o inversione, dai la precedenza a tutti i veicoli, da destra e da sinistra. Uscendo da una proprietà privata vai piano, specie in retromarcia, e lasci passare anche i pedoni: non hai la precedenza su di loro, e il clacson non serve."
+    },
+    {
+      "type": "text",
+      "text": "Al semaforo ti fermi alla linea di arresto, prima delle strisce pedonali: non sopra, anche se il semaforo dei pedoni è rosso."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Stop: ti fermi sempre. Dare precedenza: ti fermi solo se serve, sui triangoli.",
+        "Triangolo con la croce: precedenza solo a destra.",
+        "Rotatoria: precedenza a chi è nell'anello solo se c'è il dare precedenza; senza, vale la destra.",
+        "Partire da fermo, uscire da un passo carrabile, retromarcia e inversione: precedenza a tutti."
+      ]
+    }
+  ]
+}

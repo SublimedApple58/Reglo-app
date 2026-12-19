@@ -1,0 +1,236 @@
+{
+  "chapterNumber": 17,
+  "intro": {
+    "slug": "ingombro-della-carreggiata",
+    "title": "Ingombro della carreggiata",
+    "sources": [
+      "cds-art-161",
+      "cds-art-162",
+      "cds-art-175",
+      "cds-art-164"
+    ]
+  },
+  "topics": [
+    {
+      "slug": "ingombro-avaria-carico-caduto-e-materie-pericolose",
+      "title": "Avaria, carico caduto e materie sparse sulla strada",
+      "codes": [
+        "17001",
+        "17002",
+        "17003",
+        "17004"
+      ],
+      "sources": [
+        "cds-art-161",
+        "cds-art-162",
+        "cds-art-3",
+        "cds-art-153",
+        "reg-art-358"
+      ]
+    },
+    {
+      "slug": "ingombro-triangolo-e-giubbotto-retroriflettente",
+      "title": "Triangolo di pericolo e giubbotto retroriflettente",
+      "codes": [
+        "17005",
+        "17006",
+        "17007",
+        "17031"
+      ],
+      "sources": [
+        "cds-art-162",
+        "reg-art-358",
+        "reg-art-357",
+        "cds-art-161",
+        "cds-art-72",
+        "cds-art-153"
+      ]
+    },
+    {
+      "slug": "autostrade-chi-circola-e-come-si-marcia",
+      "title": "Autostrade: chi può circolare e come si marcia",
+      "codes": [
+        "17008",
+        "17009",
+        "17011",
+        "17012",
+        "17013"
+      ],
+      "sources": [
+        "cds-art-175",
+        "cds-art-176",
+        "cds-art-2",
+        "cds-art-152",
+        "cds-art-153",
+        "cds-art-154",
+        "cds-art-144"
+      ]
+    },
+    {
+      "slug": "autostrade-sosta-passaggi-e-soccorso",
+      "title": "Autostrade: sosta di emergenza, passaggi e soccorso",
+      "codes": [
+        "17010",
+        "17014",
+        "17015"
+      ],
+      "sources": [
+        "cds-art-175",
+        "cds-art-176",
+        "cds-art-157",
+        "cds-art-165",
+        "cds-art-3",
+        "reg-art-135"
+      ]
+    },
+    {
+      "slug": "trasporto-persone-animali-e-motocicli",
+      "title": "Trasporto di persone e animali",
+      "codes": [
+        "17016",
+        "17017",
+        "17034"
+      ],
+      "sources": [
+        "cds-art-169",
+        "cds-art-170",
+        "cds-art-93",
+        "cds-art-54",
+        "cds-art-172"
+      ]
+    },
+    {
+      "slug": "carico-sistemazione-sporgenze-e-carichi-instabili",
+      "title": "Sistemare il carico: sagoma, sporgenze e carichi instabili",
+      "codes": [
+        "17018",
+        "17019",
+        "17032"
+      ],
+      "sources": [
+        "cds-art-164",
+        "cds-art-61",
+        "cds-art-149",
+        "cds-art-148"
+      ]
+    },
+    {
+      "slug": "carico-pannelli-retroriflettenti",
+      "title": "Pannelli per carichi sporgenti, merci pericolose e mezzi pesanti",
+      "codes": [
+        "01051",
+        "01052",
+        "17020",
+        "17021",
+        "17035"
+      ],
+      "sources": [
+        "cds-art-164",
+        "reg-art-361",
+        "cds-art-165",
+        "cds-art-168",
+        "cds-art-72",
+        "reg-art-38"
+      ],
+      "figures": [
+        "279",
+        "302",
+        "303",
+        "304",
+        "305"
+      ]
+    },
+    {
+      "slug": "traino-di-veicoli-in-avaria",
+      "title": "Traino di un veicolo in avaria",
+      "codes": [
+        "17022"
+      ],
+      "sources": [
+        "cds-art-165",
+        "cds-art-175",
+        "cds-art-116",
+        "cds-art-164"
+      ]
+    },
+    {
+      "slug": "rischi-ciclisti-ciclomotori-e-veicoli-lenti",
+      "title": "Ciclisti, ciclomotori e veicoli lenti",
+      "codes": [
+        "17023",
+        "17024",
+        "17025"
+      ],
+      "sources": [
+        "cds-art-140",
+        "cds-art-141",
+        "cds-art-148",
+        "cds-art-149",
+        "cds-art-182",
+        "reg-art-88",
+        "reg-art-38",
+        "cds-art-142",
+        "cds-art-191"
+      ]
+    },
+    {
+      "slug": "rischi-masse-diverse-suv-e-mezzi-pesanti",
+      "title": "Masse diverse, Suv, mezzi pesanti e visibilità",
+      "codes": [
+        "17026",
+        "17027",
+        "17028",
+        "17029",
+        "17030"
+      ],
+      "sources": [
+        "cds-art-140",
+        "cds-art-141",
+        "cds-art-191",
+        "cds-art-79",
+        "reg-art-83"
+      ]
+    },
+    {
+      "slug": "rimorchio-guida-curve-e-frenatura",
+      "title": "Guidare con il rimorchio: curve, frenata e carico",
+      "codes": [
+        "17033",
+        "17037",
+        "17039"
+      ],
+      "sources": [
+        "cds-art-56",
+        "cds-art-164",
+        "cds-art-72",
+        "cds-art-100",
+        "cds-art-158",
+        "reg-art-117",
+        "reg-art-89",
+        "reg-art-101"
+      ]
+    },
+    {
+      "slug": "rimorchio-norme-gancio-e-manutenzione",
+      "title": "Rimorchio: regole, gancio di traino, caravan e manutenzione",
+      "codes": [
+        "17036",
+        "17038",
+        "17040",
+        "17041"
+      ],
+      "sources": [
+        "cds-art-56",
+        "cds-art-61",
+        "cds-art-158",
+        "cds-art-176",
+        "cds-art-116",
+        "cds-art-93",
+        "cds-art-72",
+        "cds-art-164",
+        "reg-art-117",
+        "cds-art-100"
+      ]
+    }
+  ]
+}

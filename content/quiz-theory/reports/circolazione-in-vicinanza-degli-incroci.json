@@ -1,0 +1,186 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "circolazione-in-vicinanza-degli-incroci",
+  "checkedAt": "2026-12-18T23:08:17.563Z",
+  "blocksHash": "055e03d538076c812bc54ab2256dde78cba860352960744bd68fdf7571f70f8c",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 30,
+    "total": 30,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 16,
+    "total": 16,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 1",
+        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "vi-prudenza"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 3",
+        "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "vi-velocita"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 2",
+        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "vi-destra"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 2",
+        "quote": "Le luci delle lanterne semaforiche veicolari normali sono di forma circolare e di colore: … rosso, con significato di arresto; … giallo, con significato di preavviso di arresto; … verde, con significato di via libera.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "vi-luci"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 9",
+        "quote": "Durante il periodo di accensione della luce verde, i veicoli possono procedere verso tutte le direzioni consentite dalla segnaletica verticale ed orizzontale; in ogni caso i veicoli non possono impegnare l'area di intersezione se i conducenti non hanno la certezza di poterla sgombrare prima dell'accensione della luce rossa",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "vi-verde"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 7",
+        "quote": "È vietato impegnare una intersezione … quando il conducente non ha la possibilità di proseguire e sgombrare in breve tempo l'area di manovra",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "vi-sgombrare"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. a e b",
+        "quote": "I conducenti devono, altresì: … a) per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata; … b) per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "vi-svolta"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 1-2",
+        "quote": "I conducenti che intendono eseguire una manovra … per voltare a destra o a sinistra … devono: … b) segnalare con sufficiente anticipo la loro intenzione. … Le segnalazioni delle manovre devono essere effettuate servendosi degli appositi indicatori luminosi di direzione.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "vi-segnalare"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 6",
+        "quote": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle intersezioni, delle curve e dei dossi.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "vi-inversione"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 1 lett. e",
+        "quote": "La fermata e la sosta sono vietate: … e) fuori dei centri abitati, sulla corrispondenza e in prossimità delle aree di intersezione;",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "vi-sosta"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 12 lett. c e d",
+        "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle intersezioni. Esso è, però, consentito: … c) quando il veicolo che si sorpassa è a due ruote non a motore, sempre che non sia necessario spostarsi sulla parte della carreggiata destinata al senso opposto di marcia; d) quando la circolazione sia regolata da semafori o da agenti del traffico.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "vi-sorpasso"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-156",
+        "ref": "art. 156 c. 1",
+        "quote": "Il dispositivo di segnalazione acustica deve essere usato con la massima moderazione e solamente ai fini della sicurezza stradale.",
+        "textHash": "dec4eb76c63dcd3e45b2e140b66e77ceed3e08afd56370af69e6e08e2c768626",
+        "found": true,
+        "claim": "vi-clacson-moderazione"
+      },
+      {
+        "index": 1012,
+        "source": "cds-art-156",
+        "ref": "art. 156 c. 2",
+        "quote": "Fuori dei centri abitati l'uso del dispositivo di segnalazione acustica è consentito ogni qualvolta le condizioni ambientali o del traffico lo richiedano al fine di evitare incidenti",
+        "textHash": "dec4eb76c63dcd3e45b2e140b66e77ceed3e08afd56370af69e6e08e2c768626",
+        "found": true,
+        "claim": "vi-clacson-fuori"
+      },
+      {
+        "index": 1013,
+        "source": "cds-art-156",
+        "ref": "art. 156 c. 3",
+        "quote": "Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo.",
+        "textHash": "dec4eb76c63dcd3e45b2e140b66e77ceed3e08afd56370af69e6e08e2c768626",
+        "found": true,
+        "claim": "vi-clacson-citta"
+      },
+      {
+        "index": 1014,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 17",
+        "quote": "In presenza di una luce gialla lampeggiante, di cui al comma 1, lettera i), i veicoli possono procedere purché a moderata velocità e con particolare prudenza, rispettando le norme di precedenza.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "vi-giallo-lampeggiante"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 16,
+    "total": 16,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2627 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 20722,
+    "outputTokens": 2817,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1253
+  }
+}

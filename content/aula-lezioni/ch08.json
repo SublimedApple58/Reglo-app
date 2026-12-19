@@ -134,7 +134,8 @@
         "pe-presel-contenuto",
         "pe-continue-30",
         "pe-cambio-corsia"
-      ]
+      ],
+      "scene": "scena:06-preselezione"
     },
     {
       "id": "itinerari-e-numeri-di-strada",

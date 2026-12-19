@@ -1,0 +1,222 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "circolazione-prudenza-pericolo-e-intralcio",
+  "checkedAt": "2026-12-18T23:07:23.183Z",
+  "blocksHash": "bb1aaa708d64a50c8a3be890d5675c212126ae539ea18308148302ed71023f7a",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 36,
+    "total": 36,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 20,
+    "total": 20,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-140",
+        "ref": "art. 140 c. 1",
+        "quote": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione ed in modo che sia in ogni caso salvaguardata la sicurezza stradale.",
+        "textHash": "f1f40a0375e207eceda098d07af1b819eb8e1d9209d91eff82a256f67683de9b",
+        "found": true,
+        "claim": "ppi-principio"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 1",
+        "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "ppi-velocita"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 3",
+        "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni … nelle ore notturne, nei casi di insufficiente visibilità per condizioni atmosferiche",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "ppi-situazioni"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 5",
+        "quote": "Il conducente non deve gareggiare in velocità.",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "ppi-gara"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 6",
+        "quote": "Il conducente non deve circolare a velocità talmente ridotta da costituire intralcio o pericolo per il normale flusso della circolazione.",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "ppi-lenta"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 1",
+        "quote": "la velocità massima non può superare i 130 km/h per le autostrade … ed i 50 km/h per le strade nei centri abitati",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true,
+        "claim": "ppi-limiti"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 2",
+        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "ppi-destra"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-106",
+        "ref": "art. 106 c. 1",
+        "quote": "Il segnale DARE PRECEDENZA (fig. II.36) deve essere usato sul ramo della intersezione che non gode del diritto di precedenza, per indicare ai conducenti l'obbligo di dare la precedenza ai veicoli che circolano nei due sensi sulla strada sulla quale essi stanno per immettersi o che vanno ad attraversare.",
+        "textHash": "c6eb3dd61ebf779909fc2a9334b79b57e502ed70cff8c19849de9db666699d4a",
+        "found": true,
+        "claim": "ppi-dare-precedenza"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-191",
+        "ref": "art. 191 c. 1",
+        "quote": "Quando il traffico non è regolato da agenti o da semafori, i conducenti devono dare la precedenza, rallentando gradualmente e fermandosi, ai pedoni che transitano sugli attraversamenti pedonali o si trovano nelle loro immediate prossimità.",
+        "textHash": "83dfeee8112d7d3f3727e436c12316a1a02b9428a50540f5ce8712e7fcd889df",
+        "found": true,
+        "claim": "ppi-pedoni"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 1",
+        "quote": "I conducenti che intendono eseguire una manovra per immettersi nel flusso della circolazione, per cambiare direzione o corsia … assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada … segnalare con sufficiente anticipo la loro intenzione.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "ppi-manovra"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. c",
+        "quote": "nelle manovre di retromarcia e di immissione nel flusso della circolazione, dare la precedenza ai veicoli in marcia normale.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "ppi-immissione"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. a",
+        "quote": "I conducenti devono, altresì: … per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "ppi-svolta-destra"
+      },
+      {
+        "index": 1012,
+        "source": "cds-art-143",
+        "ref": "art. 143 c. 1",
+        "quote": "I veicoli devono circolare sulla parte destra della carreggiata e in prossimità del margine destro della medesima, anche quando la strada è libera.",
+        "textHash": "d94d150fec19b71fb03e5f3edac5035eda2bc8bae521df13b9bebaeca77f0dfb",
+        "found": true,
+        "claim": "ppi-margine"
+      },
+      {
+        "index": 1013,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 1 lett. a",
+        "quote": "La fermata e la sosta sono vietate: a) in corrispondenza o in prossimità dei passaggi a livello e sui binari di linee ferroviarie o tramviarie",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "ppi-binari"
+      },
+      {
+        "index": 1014,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 2 lett. a",
+        "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: a) che la visibilità sia tale da consentire la manovra e che la stessa possa compiersi senza costituire pericolo o intralcio",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "ppi-sorpasso"
+      },
+      {
+        "index": 1015,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 1",
+        "quote": "Da mezz'ora dopo il tramonto del sole a mezz'ora prima del suo sorgere … In aggiunta a tali luci, sui veicoli a motore, si devono tenere accesi anche i proiettori anabbaglianti.",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "ppi-anabbaglianti"
+      },
+      {
+        "index": 1016,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 1",
+        "quote": "Salvo quanto previsto dal comma 3 i proiettori di profondità possono essere utilizzati fuori dei centri abitati quando l'illuminazione esterna manchi o sia insufficiente.",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "ppi-abbaglianti"
+      },
+      {
+        "index": 1017,
+        "source": "cds-art-156",
+        "ref": "art. 156 c. 1 e 3",
+        "quote": "Il dispositivo di segnalazione acustica deve essere usato con la massima moderazione e solamente ai fini della sicurezza stradale. … Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo.",
+        "textHash": "dec4eb76c63dcd3e45b2e140b66e77ceed3e08afd56370af69e6e08e2c768626",
+        "found": true,
+        "claim": "ppi-clacson"
+      },
+      {
+        "index": 1018,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 10",
+        "quote": "Durante il periodo di accensione della luce gialla, i veicoli non possono oltrepassare gli stessi punti stabiliti per l'arresto, di cui al comma 11, a meno che vi si trovino così prossimi, al momento dell'accensione della luce gialla, che non possano più arrestarsi in condizioni di sufficiente sicurezza; in tal caso essi devono sgombrare sollecitamente l'area di intersezione con opportuna prudenza.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "ppi-giallo"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "le norme che regolano la circolazione stradale",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 20,
+    "total": 20,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2555 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 23541,
+    "outputTokens": 4312,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1659
+  }
+}

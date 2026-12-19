@@ -1,0 +1,132 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:32:48.593Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 13661,
+    "outputTokens": 1820,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0755
+  },
+  "answers": [
+    {
+      "id": 96262,
+      "answer": "V",
+      "evidence": "non acceleri e non ti metti a gareggiare con lui"
+    },
+    {
+      "id": 96263,
+      "answer": "V",
+      "evidence": "Chi viene sorpassato non accelera"
+    },
+    {
+      "id": 96264,
+      "answer": "V",
+      "evidence": "Veicolo molto lento: ti fermi appena possibile per far passare la fila."
+    },
+    {
+      "id": 96265,
+      "answer": "V",
+      "evidence": "Sulle strade con una sola corsia per senso ti tieni il più vicino possibile al margine destro"
+    },
+    {
+      "id": 96266,
+      "answer": "F",
+      "evidence": "Non ti sposti verso il centro per «impedire» sorpassi in scia: è il contrario di quello che devi fare."
+    },
+    {
+      "id": 96267,
+      "answer": "F",
+      "evidence": "Non devi accendere le quattro frecce, la freccia destra o gli abbaglianti per avvisare: non sono segnali di strada sgombra"
+    },
+    {
+      "id": 96268,
+      "answer": "F",
+      "evidence": "Non devi rallentare per forza ogni volta"
+    },
+    {
+      "id": 96269,
+      "answer": "F",
+      "evidence": "né scalare alle marce più basse"
+    },
+    {
+      "id": 96270,
+      "answer": "F",
+      "evidence": "Non esiste un divieto di sorpassare un veicolo che traina un caravan in una discesa ripida"
+    },
+    {
+      "id": 96271,
+      "answer": "V",
+      "evidence": "Un'auto della polizia che non è in servizio di emergenza la puoi sorpassare come gli altri veicoli, se non ci sono altri impedimenti."
+    },
+    {
+      "id": 96272,
+      "answer": "V",
+      "evidence": "è consigliabile ridurre la velocità, così chi sorpassa rientra prima"
+    },
+    {
+      "id": 96273,
+      "answer": "V",
+      "evidence": "ti sposti il più vicino possibile al margine destro"
+    },
+    {
+      "id": 96274,
+      "answer": "V",
+      "evidence": "Se non fai il possibile per aiutare la manovra e c'è un incidente, puoi averne anche tu una parte di responsabilità."
+    },
+    {
+      "id": 96275,
+      "answer": "F",
+      "evidence": "Un'auto della polizia che non è in servizio di emergenza la puoi sorpassare come gli altri veicoli"
+    },
+    {
+      "id": 96276,
+      "answer": "F",
+      "evidence": "le lasci libero il passo e non la sorpassi, nemmeno in un'autostrada a tre corsie"
+    },
+    {
+      "id": 96277,
+      "answer": "F",
+      "evidence": "Non devi accendere le quattro frecce, la freccia destra o gli abbaglianti per avvisare: non sono segnali di strada sgombra né di pericolo"
+    },
+    {
+      "id": 96278,
+      "answer": "F",
+      "evidence": "Non sei obbligato a tenere la stessa velocità."
+    },
+    {
+      "id": 96279,
+      "answer": "F",
+      "evidence": "Non devi accendere le quattro frecce, la freccia destra o gli abbaglianti per avvisare: non sono segnali di strada sgombra né di pericolo"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

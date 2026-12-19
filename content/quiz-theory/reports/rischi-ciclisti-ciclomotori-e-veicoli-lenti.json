@@ -1,0 +1,130 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "rischi-ciclisti-ciclomotori-e-veicoli-lenti",
+  "checkedAt": "2026-12-19T00:13:35.169Z",
+  "blocksHash": "fe81b72ad04c98976d7384b8de338b40b51516f280dad6b275b696a08fa3f007",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 23,
+    "total": 23,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 10,
+    "total": 10,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-88",
+        "ref": "art. 88 c. 3",
+        "quote": "Il segnale ATTRAVERSAMENTO CICLABILE (fig. II.14) deve essere usato per presegnalare un passaggio di velocipedi, contraddistinto dagli appositi segni sulla carreggiata",
+        "textHash": "127bf5766a3ad17dfac95a7a9d44d12d7c4d867db7a82edbc6d7bf040476fddc",
+        "found": true,
+        "claim": "cl-ciclabile"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-140",
+        "ref": "art. 140 c. 1",
+        "quote": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione ed in modo che sia in ogni caso salvaguardata la sicurezza stradale.",
+        "textHash": "f1f40a0375e207eceda098d07af1b819eb8e1d9209d91eff82a256f67683de9b",
+        "found": true,
+        "claim": "cl-principio"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 1",
+        "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo … alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "cl-velocita"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-191",
+        "ref": "art. 191 c. 3",
+        "quote": "devono comunque prevenire situazioni di pericolo che possano derivare da comportamenti scorretti o maldestri di bambini o di anziani, quando sia ragionevole prevederli in relazione alla situazione di fatto",
+        "textHash": "83dfeee8112d7d3f3727e436c12316a1a02b9428a50540f5ce8712e7fcd889df",
+        "found": true,
+        "claim": "cl-bambini-anziani"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 9-bis",
+        "quote": "Il sorpasso dei velocipedi da parte dei veicoli a motore deve essere effettuato con adeguato distanziamento laterale in funzione della velocità rispettiva e dell'ingombro del veicolo a motore, per tener conto della ridotta stabilità dei velocipedi, mantenendo, ove le condizioni della strada lo consentano, la distanza di sicurezza di almeno 1,5 metri.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "cl-sorpasso-bici"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 3",
+        "quote": "deve portarsi sulla sinistra dello stesso, superarlo rapidamente tenendosi da questo ad una adeguata distanza laterale e riportarsi a destra appena possibile, senza creare pericolo o intralcio",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "cl-sorpasso"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 3 lett. a, c",
+        "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate … ciclomotori: 45 km/h … macchine agricole e macchine operatrici: 40 km/h se montati su pneumatici o su altri sistemi equipollenti",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true,
+        "claim": "cl-limiti"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 5",
+        "quote": "Quando la larghezza, il profilo o lo stato della carreggiata, tenuto anche conto della densità della circolazione in senso contrario, non consentono di sorpassare facilmente e senza pericolo un veicolo lento, ingombrante o obbligato a rispettare un limite di velocità, il conducente di quest'ultimo veicolo deve rallentare e, se necessario, mettersi da parte appena possibile, per lasciar passare i veicoli che seguono.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "cl-lenti"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-38",
+        "ref": "art. 38 c. 1",
+        "quote": "un pannello a strisce bianche e rosse, integrato da un segnale di PASSAGGIO OBBLIGATORIO con freccia orientata verso il lato dove il veicolo può essere superato … Questo tipo di segnalazione deve essere usato anche dai veicoli che per la natura del carico o la massa o l'ingombro devono procedere a velocità particolarmente ridotta. In questi casi, detti veicoli devono essere equipaggiati con una o più luci gialle lampeggianti.",
+        "textHash": "2f1a09fece442dfb54ce66a85dc8fd2be28783a55705f9e338c7e26b4b26dae3",
+        "found": true,
+        "claim": "cl-pannello-lenti"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.4",
+        "quote": "fattori di rischio specificamente legati all'inesperienza degli altri utenti della strada e categorie di utenti particolarmente esposte quali bambini, pedoni, ciclisti e persone con mobilità ridotta",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 11,
+    "total": 11,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 21238,
+    "outputTokens": 3613,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1434
+  }
+}

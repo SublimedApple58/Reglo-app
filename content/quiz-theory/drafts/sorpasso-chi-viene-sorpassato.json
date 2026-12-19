@@ -1,0 +1,113 @@
+{
+  "topicSlug": "sorpasso-chi-viene-sorpassato",
+  "chapterNumber": 15,
+  "title": "Chi viene sorpassato",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 9-ter, 148, 177 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 15008, 15009 per la condotta che la norma non dice; figura 502 (carreggiata a doppio senso con una corsia per senso, argomento 13), perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "cvs-agevolare",
+      "text": "Chi viene sorpassato deve agevolare la manovra e non accelerare.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 4",
+      "quote": "L'utente che viene sorpassato deve agevolare la manovra e non accelerare."
+    },
+    {
+      "id": "cvs-margine",
+      "text": "Nelle strade con una corsia per senso di marcia, chi viene sorpassato deve tenersi il più vicino possibile al margine destro della carreggiata.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 4",
+      "quote": "Nelle strade ad una corsia per senso di marcia, lo stesso utente deve tenersi il più vicino possibile al margine destro della carreggiata."
+    },
+    {
+      "id": "cvs-lento",
+      "text": "Quando la carreggiata non permette di sorpassare facilmente e senza pericolo un veicolo lento o ingombrante, chi lo guida deve rallentare e, se necessario, mettersi da parte appena possibile per lasciar passare chi lo segue.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 5",
+      "quote": "Quando la larghezza, il profilo o lo stato della carreggiata, tenuto anche conto della densità della circolazione in senso contrario, non consentono di sorpassare facilmente e senza pericolo un veicolo lento, ingombrante o obbligato a rispettare un limite di velocità, il conducente di quest'ultimo veicolo deve rallentare e, se necessario, mettersi da parte appena possibile, per lasciar passare i veicoli che seguono."
+    },
+    {
+      "id": "cvs-gara",
+      "text": "Chi gareggia in velocità con veicoli a motore è punito con la reclusione e con la multa.",
+      "source": "cds-art-9-ter",
+      "ref": "art. 9-ter c. 1",
+      "quote": "chiunque gareggia in velocità con veicoli a motore è punito con la reclusione da sei mesi ad un anno e con la multa"
+    },
+    {
+      "id": "cvs-emergenza",
+      "text": "Chi si trova sulla strada percorsa da un veicolo di polizia che usa il segnale acustico supplementare di allarme deve lasciare libero il passo e, se serve, fermarsi.",
+      "source": "cds-art-177",
+      "ref": "art. 177 c. 1 e 3",
+      "quote": "adibiti a servizi di polizia … Chiunque si trovi sulla strada percorsa dai veicoli di cui al comma 1, o sulle strade adiacenti in prossimità degli sbocchi sulla prima, appena udito il segnale acustico supplemetare di allarme, ha l'obbligo di lasciare libero il passo e, se necessario, di fermarsi."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il sorpasso si fa in due: anche chi viene superato ha i suoi compiti. Quando qualcuno ti sorpassa, gli rendi la manovra facile: non acceleri e non ti metti a gareggiare con lui. Gareggiare in velocità è un reato."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/502.gif",
+      "caption": "Carreggiata a doppio senso con una corsia per senso: chi viene sorpassato si tiene il più vicino possibile al margine destro."
+    },
+    {
+      "type": "text",
+      "text": "Sulle strade con una sola corsia per senso ti tieni il più vicino possibile al margine destro, così chi sorpassa ha più spazio. Non ti sposti verso il centro per «impedire» sorpassi in scia: è il contrario di quello che devi fare."
+    },
+    {
+      "type": "heading",
+      "text": "Cosa non serve"
+    },
+    {
+      "type": "text",
+      "text": "Non devi rallentare per forza ogni volta, né scalare alle marce più basse. Non devi accendere le quattro frecce, la freccia destra o gli abbaglianti per avvisare: non sono segnali di strada sgombra né di pericolo per chi ti supera."
+    },
+    {
+      "type": "text",
+      "text": "Se guidi un veicolo lento o ingombrante e la strada stretta non permette di superarti senza pericolo, rallenti e, appena puoi, ti metti da parte o ti fermi per far passare chi ti segue."
+    },
+    {
+      "type": "heading",
+      "text": "Se arriva qualcuno"
+    },
+    {
+      "type": "text",
+      "text": "Ti stanno sorpassando e dal senso opposto arriva un veicolo: ti sposti il più vicino possibile al margine destro ed è consigliabile ridurre la velocità, così chi sorpassa rientra prima. Non sei obbligato a tenere la stessa velocità. Se non fai il possibile per aiutare la manovra e c'è un incidente, puoi averne anche tu una parte di responsabilità."
+    },
+    {
+      "type": "heading",
+      "text": "La polizia e il caravan"
+    },
+    {
+      "type": "text",
+      "text": "Un'auto della polizia che non è in servizio di emergenza la puoi sorpassare come gli altri veicoli, se non ci sono altri impedimenti. Quando invece usa la sirena, le lasci libero il passo e non la sorpassi, nemmeno in un'autostrada a tre corsie."
+    },
+    {
+      "type": "text",
+      "text": "Non esiste un divieto di sorpassare un veicolo che traina un caravan in una discesa ripida: valgono le regole di ogni sorpasso."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Chi viene sorpassato non accelera e, con una corsia per senso, sta il più a destra possibile.",
+        "Niente quattro frecce, freccia destra, abbaglianti o marce basse: non servono.",
+        "Veicolo molto lento: ti fermi appena possibile per far passare la fila.",
+        "Polizia senza emergenza: la sorpassi; con la sirena: le lasci il passo."
+      ]
+    }
+  ]
+}

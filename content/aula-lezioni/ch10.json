@@ -79,7 +79,8 @@
         "pde-distanza",
         "pde-pericolo-150-norma",
         "pde-pericolo-150"
-      ]
+      ],
+      "scene": "scena:02-dove"
     },
     {
       "id": "l-estesa",

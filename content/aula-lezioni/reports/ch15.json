@@ -1,0 +1,311 @@
+{
+  "gate": "aula-gate-v1",
+  "chapterNumber": 15,
+  "checkedAt": "2026-12-18T23:48:33.062Z",
+  "contentHash": "90ea924ed0bfd2a68f7b9c93a4dcad3b58019b18f63448b68ee5f35555f6aaf1",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "slides": 16,
+  "quotes": {
+    "found": 35,
+    "total": 35,
+    "items": [
+      {
+        "claim": "sde-definizione",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 1",
+        "quote": "Il sorpasso è la manovra mediante la quale un veicolo supera un altro veicolo un animale o un pedone in movimento o fermi sulla corsia o sulla parte della carreggiata destinata normalmente alla circolazione.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "cpm-visibilita",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 2 lett. a",
+        "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: a) che la visibilità sia tale da consentire la manovra e che la stessa possa compiersi senza costituire pericolo o intralcio",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "cpm-spazio",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 2 lett. d",
+        "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … d) che la strada sia libera per uno spazio tale da consentire la completa esecuzione del sorpasso, tenuto anche conto della differenza tra la propria velocità e quella dell'utente da sorpassare, nonché della presenza di utenti che sopraggiungono dalla direzione contraria o che precedono l'utente da sorpassare.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "cpm-precede",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 2 lett. b",
+        "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … b) che il conducente che lo precede nella stessa corsia non abbia segnalato di voler compiere analoga manovra",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "cpm-segue",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 2 lett. c",
+        "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … c) che nessun conducente che segue sulla stessa carreggiata o semicarreggiata, ovvero sulla corsia immediatamente alla propria sinistra, qualora la carreggiata o semicarreggiata siano suddivise in corsie, abbia iniziato il sorpasso",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "cse-prima",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 2 lett. a, d",
+        "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: a) che la visibilità sia tale da consentire la manovra … d) che la strada sia libera per uno spazio tale da consentire la completa esecuzione del sorpasso, tenuto anche conto della differenza tra la propria velocità e quella dell'utente da sorpassare",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "cse-manovra",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 3",
+        "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso, superarlo rapidamente tenendosi da questo ad una adeguata distanza laterale e riportarsi a destra appena possibile, senza creare pericolo o intralcio.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "cse-frecce",
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 2",
+        "quote": "Le segnalazioni delle manovre devono essere effettuate servendosi degli appositi indicatori luminosi di direzione. Tali segnalazioni devono continuare per tutta la durata della manovra",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true
+      },
+      {
+        "claim": "cse-abbaglianti",
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 4",
+        "quote": "È consentito l'uso intermittente dei proiettori di profondità per dare avvertimenti utili al fine di evitare incidenti e per segnalare al veicolo che precede l'intenzione di sorpassare. Tale uso è consentito durante la circolazione notturna e diurna e, in deroga al comma 1, anche all'interno dei centri abitati.",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true
+      },
+      {
+        "claim": "cse-clacson",
+        "source": "cds-art-156",
+        "ref": "art. 156 c. 2-3",
+        "quote": "Fuori dei centri abitati l'uso del dispositivo di segnalazione acustica è consentito ogni qualvolta le condizioni ambientali o del traffico lo richiedano al fine di evitare incidenti, in particolare durante le manovre di sorpasso. … Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo.",
+        "textHash": "dec4eb76c63dcd3e45b2e140b66e77ceed3e08afd56370af69e6e08e2c768626",
+        "found": true
+      },
+      {
+        "claim": "qv-curve",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 10",
+        "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "sde-dosso-divieto",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 10",
+        "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "sde-dosso-segnale",
+        "source": "reg-art-85",
+        "ref": "art. 85 c. 2",
+        "quote": "Il segnale DOSSO (fig. II.2) deve essere usato per presegnalare una anomalia altimetrica convessa della strada che limita la visibilità.",
+        "textHash": "4eb995f8f977b31dd5a1961e9b4790d0ea274ef28308f092a80e6c8630c4f48d",
+        "found": true
+      },
+      {
+        "claim": "qv-curva",
+        "source": "reg-art-86",
+        "ref": "art. 86 c. 1 lett. a",
+        "quote": "Per presegnalare una curva pericolosa, per caratteristiche planimetriche o per insufficiente visibilità, deve essere usato uno dei seguenti segnali: a) CURVA A DESTRA (fig. II.4)",
+        "textHash": "6bae61ec9128cc9337989cff256d38a302525aef4a7abfcbab296623bc1bcabe",
+        "found": true
+      },
+      {
+        "claim": "sdt-incrocio",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 12 lett. a, d",
+        "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle intersezioni. Esso è, però, consentito: a) quando il conducente del veicolo che si vuole sorpassare abbia segnalato che intende svoltare a sinistra e abbia iniziato detta manovra; … d) quando la circolazione sia regolata da semafori o da agenti del traffico.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "qv-pl-pedoni",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 13",
+        "quote": "È vietato il sorpasso in prossimità o in corrispondenza dei passaggi a livello senza barriere, salvo che la circolazione stradale sia regolata da semafori, nonché il sorpasso di un veicolo che si sia arrestato o abbia rallentato in corrispondenza di un attraversamento pedonale per consentire ai pedoni di attraversare la carreggiata.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "qv-code",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 11",
+        "quote": "È vietato il sorpasso di un veicolo che ne stia sorpassando un altro, nonché il superamento di veicoli fermi o in lento movimento ai passaggi a livello, ai semafori o per altre cause di congestione della circolazione, quando a tal fine sia necessario spostarsi nella parte della carreggiata destinata al senso opposto di marcia.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "qv-pl",
+        "source": "reg-art-87",
+        "ref": "art. 87 c. 2",
+        "quote": "Il segnale di PASSAGGIO A LIVELLO SENZA BARRIERE (fig. II.9) deve essere usato per presegnalare ogni attraversamento ferroviario privo di barriere.",
+        "textHash": "f24962ef798f8ff569028ea2fb216ac090eb8b414872d83e68935eb2633ae0bd",
+        "found": true
+      },
+      {
+        "claim": "qv-pedonale",
+        "source": "reg-art-88",
+        "ref": "art. 88 c. 2",
+        "quote": "Il segnale ATTRAVERSAMENTO PEDONALE (fig. II.13) deve essere usato per presegnalare un passaggio di pedoni, contraddistinto dagli appositi segni sulla carreggiata",
+        "textHash": "127bf5766a3ad17dfac95a7a9d44d12d7c4d867db7a82edbc6d7bf040476fddc",
+        "found": true
+      },
+      {
+        "claim": "qv-strisce",
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 8",
+        "quote": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione.",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true
+      },
+      {
+        "claim": "cpm-divieto",
+        "source": "reg-art-116",
+        "ref": "art. 116 c. 1 lett. c",
+        "quote": "il segnale DIVIETO DI SORPASSO (fig. II.48), che indica il divieto di sorpassare i veicoli a motore eccetto i ciclomotori e i motocicli anche se la manovra può compiersi entro la semicarreggiata con o senza la striscia continua",
+        "textHash": "95d135aee18cc1f6857f93ab7b8706fbecf2c88c7f75b95d1f2e118383c8d14c",
+        "found": true
+      },
+      {
+        "claim": "sdt-sinistra",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 3",
+        "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso … Se la carreggiata o semicarreggiata sono suddivise in più corsie, il sorpasso deve essere effettuato sulla corsia immediatamente alla sinistra del veicolo che si intende superare.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "sdt-destra",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 7",
+        "quote": "Il sorpasso deve essere effettuato a destra quando il conducente del veicolo che si vuole sorpassare abbia segnalato che intende svoltare a sinistra ovvero, in una carreggiata a senso unico, che intende arrestarsi a sinistra, e abbia iniziato dette manovre.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "sdt-tram",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 8",
+        "quote": "Il sorpasso dei tram, qualora gli stessi non circolino in sede stradale riservata, deve effettuarsi a destra quando la larghezza della carreggiata a destra del binario lo consenta; se si tratta di carreggiata a senso unico di circolazione il sorpasso si può effettuare su ambo i lati.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "sdt-fermi",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 9",
+        "quote": "Qualora il tram o il filobus siano fermi in mezzo alla carreggiata per la salita e la discesa dei viaggiatori e non esista un salvagente, il sorpasso a destra è vietato.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "sdt-salvagente",
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 45",
+        "quote": "SALVAGENTE: parte della strada, rialzata o opportunamente delimitata e protetta, destinata al riparo ed alla sosta dei pedoni, in corrispondenza di attraversamenti pedonali o di fermate dei trasporti collettivi.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true
+      },
+      {
+        "claim": "sdt-segnale-tram",
+        "source": "reg-art-88",
+        "ref": "art. 88 c. 1",
+        "quote": "Il segnale ATTRAVERSAMENTO TRANVIARIO (fig. II.12) deve essere usato per presegnalare, fuori e dentro i centri abitati, una linea tranviaria, non regolata da semaforo, intersecante, interferente o riducente la parte di carreggiata destinata ai veicoli.",
+        "textHash": "127bf5766a3ad17dfac95a7a9d44d12d7c4d867db7a82edbc6d7bf040476fddc",
+        "found": true
+      },
+      {
+        "claim": "cvs-agevolare",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 4",
+        "quote": "L'utente che viene sorpassato deve agevolare la manovra e non accelerare.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "cvs-margine",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 4",
+        "quote": "Nelle strade ad una corsia per senso di marcia, lo stesso utente deve tenersi il più vicino possibile al margine destro della carreggiata.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "cvs-lento",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 5",
+        "quote": "Quando la larghezza, il profilo o lo stato della carreggiata, tenuto anche conto della densità della circolazione in senso contrario, non consentono di sorpassare facilmente e senza pericolo un veicolo lento, ingombrante o obbligato a rispettare un limite di velocità, il conducente di quest'ultimo veicolo deve rallentare e, se necessario, mettersi da parte appena possibile, per lasciar passare i veicoli che seguono.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "sde-passo",
+        "source": "cds-art-177",
+        "ref": "art. 177 c. 1 e 3",
+        "quote": "adibiti a servizi di polizia o antincendio … a quelli delle autoambulanze … Chiunque si trovi sulla strada percorsa dai veicoli di cui al comma 1, o sulle strade adiacenti in prossimità degli sbocchi sulla prima, appena udito il segnale acustico supplemetare di allarme, ha l'obbligo di lasciare libero il passo e, se necessario, di fermarsi.",
+        "textHash": "a14d0d2f919a31eacaf55793b063fe3d0234bc16dc070394710a3b87f3185999",
+        "found": true
+      },
+      {
+        "claim": "sde-accodarsi",
+        "source": "cds-art-177",
+        "ref": "art. 177 c. 3",
+        "quote": "È vietato seguire da presso tali veicoli avvantaggiandosi nella progressione di marcia.",
+        "textHash": "a14d0d2f919a31eacaf55793b063fe3d0234bc16dc070394710a3b87f3185999",
+        "found": true
+      },
+      {
+        "claim": "spa-corsia",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 6",
+        "quote": "Sulle carreggiate ad almeno due corsie per ogni senso di marcia il conducente che, dopo aver eseguito un sorpasso, sia indotto a sorpassare un altro veicolo o animale, può rimanere sulla corsia impegnata per il primo sorpasso a condizione che la manovra non sia di intralcio ai veicoli più rapidi che sopraggiungono da tergo.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "spa-distanza",
+        "source": "cds-art-149",
+        "ref": "art. 149 c. 1",
+        "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono.",
+        "textHash": "047aec1b3c32ab889f40d66c90ec530606b0e5cc113c4bb0c4d2d0e1fb9dea9f",
+        "found": true
+      },
+      {
+        "claim": "spa-vento",
+        "source": "reg-art-101",
+        "ref": "art. 101 c. 1",
+        "quote": "Il segnale FORTE VENTO LATERALE (fig. II.33) deve essere usato per presegnalare un tratto di strada dove possono verificarsi forti raffiche di vento laterale, come viadotti esposti, uscite da gallerie",
+        "textHash": "aea63a616dbfde1fef8cc57678af8268ac5d0ca0ef631f092fb8e326223543fb",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 49,
+    "total": 49,
+    "notSupported": []
+  },
+  "warnings": [],
+  "failures": [],
+  "verifierUsage": {
+    "calls": 2,
+    "inputTokens": 34018,
+    "outputTokens": 4086,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2173
+  }
+}

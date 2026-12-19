@@ -1,0 +1,195 @@
+{
+  "topicSlug": "rimorchio-norme-gancio-e-manutenzione",
+  "chapterNumber": 17,
+  "title": "Rimorchio: regole, gancio di traino, caravan e manutenzione",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 56, 61, 72, 93, 100, 116, 158, 164, 176 (snapshot Normattiva); Regolamento art. 117; D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 17036, 17038, 17040, 17041 per ciò che le norme salvate non dicono (rapporto di traino, specchietti, gancio, alcol, manutenzione e pneumatici); figure 070 (transito vietato ai veicoli che trainano un rimorchio) e 302 (pannello per carico sporgente) di altri argomenti, perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "fattori di sicurezza legati al veicolo, al carico e alle persone trasportate"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "rn-divieto",
+      "text": "Il segnale «Transito vietato a tutti i veicoli a motore trainanti un rimorchio» vieta il transito ai veicoli a motore che trainano un rimorchio; un pannello integrativo può indicare deroghe per i rimorchi che non superano una certa massa.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. l",
+      "quote": "il segnale TRANSITO VIETATO A TUTTI I VEICOLI A MOTORE TRAINANTI UN RIMORCHIO (fig. II.61). Eventuali deroghe per rimorchi che non superano una determinata massa possono essere indicate con pannello integrativo"
+    },
+    {
+      "id": "rn-caravan",
+      "text": "Il caravan è un rimorchio con speciale carrozzeria, attrezzato per essere usato come alloggio esclusivamente a veicolo fermo; un'altra categoria di rimorchi è quella per il trasporto di attrezzature turistiche e sportive, come imbarcazioni e alianti.",
+      "source": "cds-art-56",
+      "ref": "art. 56 c. 2 lett. e-f",
+      "quote": "I rimorchi si distinguono in: … caravan: rimorchi ad un asse o a due assi posti a distanza non superiore ad un metro, aventi speciale carrozzeria ed attrezzati per essere adibiti ad alloggio esclusivamente a veicolo fermo; … rimorchi per trasporto di attrezzature turistiche e sportive: rimorchi ad un asse o a due assi posti a distanza non superiore ad un metro, muniti di specifica attrezzatura atta al trasporto di attrezzature turistiche e sportive, quali imbarcazioni, alianti od altre."
+    },
+    {
+      "id": "rn-immatricolazione",
+      "text": "I rimorchi, per circolare, devono avere una carta di circolazione ed essere immatricolati.",
+      "source": "cds-art-93",
+      "ref": "art. 93 c. 1",
+      "quote": "Gli autoveicoli, i motoveicoli e i rimorchi per circolare devono essere muniti di una carta di circolazione e immatricolati"
+    },
+    {
+      "id": "rn-carta",
+      "text": "Chi circola con un rimorchio agganciato a una motrice le cui caratteristiche non sono indicate, dove prescritto, nella carta di circolazione è sanzionato.",
+      "source": "cds-art-93",
+      "ref": "art. 93 c. 8",
+      "quote": "Chiunque circola con un rimorchio agganciato ad una motrice le cui caratteristiche non siano indicate, ove prescritto, nella carta di circolazione è soggetto alla sanzione amministrativa"
+    },
+    {
+      "id": "rn-targa",
+      "text": "I rimorchi devono avere una targa posteriore con i propri dati di immatricolazione.",
+      "source": "cds-art-100",
+      "ref": "art. 100 c. 3",
+      "quote": "I rimorchi devono essere muniti di una targa posteriore contenente i dati di immatricolazione."
+    },
+    {
+      "id": "rn-sosta",
+      "text": "Nei centri abitati è vietata la sosta dei rimorchi staccati dal veicolo trainante, salvo diversa segnalazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 3",
+      "quote": "Nei centri abitati è vietata la sosta dei rimorchi quando siano staccati dal veicolo trainante, salvo diversa segnalazione."
+    },
+    {
+      "id": "rn-autostrada",
+      "text": "Nelle autostrade con carreggiate a tre o più corsie, salvo diversa segnalazione, i conducenti di veicoli o complessi di veicoli lunghi più di 7 metri non possono impegnare corsie diverse dalle due più vicine al bordo destro.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 9",
+      "quote": "Nelle autostrade con carreggiate a tre o più corsie, salvo diversa segnalazione, è vietato … ai conducenti di veicoli o complessi veicolari di lunghezza totale superiore ai 7 m di impegnare altre corsie all'infuori delle due più vicine al bordo destro della carreggiata."
+    },
+    {
+      "id": "rn-larghezza",
+      "text": "Ogni veicolo, compreso il suo carico, può essere largo al massimo 2,55 metri.",
+      "source": "cds-art-61",
+      "ref": "art. 61 c. 1 lett. a",
+      "quote": "ogni veicolo compreso il suo carico deve avere: a) larghezza massima non eccedente 2,55 m"
+    },
+    {
+      "id": "rn-sporgenze",
+      "text": "Il carico non può sporgere dalla parte anteriore del veicolo; di lato può sporgere al massimo 30 centimetri dalle luci di posizione, da ciascuna parte.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 2-3",
+      "quote": "non può sporgere longitudinalmente dalla parte anteriore del veicolo … possono essere trasportate cose che sporgono lateralmente fuori della sagoma del veicolo, purché la sporgenza da ciascuna parte non superi centimetri 30 di distanza dalle luci di posizione anteriori e posteriori"
+    },
+    {
+      "id": "rn-pannello",
+      "text": "In ogni caso la sporgenza longitudinale del carico va segnalata con uno o due pannelli quadrangolari retroriflettenti, posti alle estremità della sporgenza.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 6",
+      "quote": "In ogni caso la sporgenza longitudinale deve essere segnalata mediante uno o due speciali pannelli quadrangolari, rivestiti di materiale retroriflettente, posti alle estremità della sporgenza"
+    },
+    {
+      "id": "rn-carico",
+      "text": "Il carico va sistemato in modo da evitarne la caduta o la dispersione e da non compromettere la stabilità del veicolo.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 1",
+      "quote": "Il carico dei veicoli deve essere sistemato in modo da evitare la caduta o la dispersione dello stesso; da non diminuire la visibilità al conducente né impedirgli la libertà dei movimenti nella guida; da non compromettere la stabilità del veicolo"
+    },
+    {
+      "id": "rn-gancio",
+      "text": "I veicoli atti al traino e i rimorchi devono avere idonei dispositivi di agganciamento, e i dispositivi di equipaggiamento sono soggetti a omologazione.",
+      "source": "cds-art-72",
+      "ref": "art. 72 c. 5 e 8",
+      "quote": "I veicoli di cui al comma 1 riconosciuti atti al traino di rimorchi ed i rimorchi devono altresì essere equipaggiati con idonei dispositivi di agganciamento. … I dispositivi di cui ai commi precedenti sono soggetti ad omologazione"
+    },
+    {
+      "id": "rn-luci",
+      "text": "I rimorchi devono avere dispositivi di segnalazione visiva e di illuminazione.",
+      "source": "cds-art-72",
+      "ref": "art. 72 c. 1 e 5",
+      "quote": "a) dispositivi di segnalazione visiva e di illuminazione; … I rimorchi devono essere equipaggiati con i dispositivi indicati al comma 1, lettere a) ed e)."
+    },
+    {
+      "id": "rn-ce",
+      "text": "La categoria CE riguarda i complessi formati da una motrice di categoria C e da un rimorchio o semirimorchio di massa massima autorizzata superiore a 750 kg.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. m",
+      "quote": "CE: complessi di veicoli composti di una motrice rientrante nella categoria C e di un rimorchio o di un semirimorchio la cui massa massima autorizzata superi 750 kg"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il rimorchio è un veicolo a sé: è immatricolato, ha la sua carta di circolazione e la sua targa sul retro. Non è parte integrante dell'auto: puoi agganciarlo a un'altra auto, se la sua carta di circolazione lo consente."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/070.gif",
+      "name": "Transito vietato a tutti i veicoli a motore trainanti un rimorchio",
+      "explanation": "Vieta il passaggio ai veicoli a motore che trainano un rimorchio; un pannello integrativo può fare eccezione per i rimorchi fino a una certa massa."
+    },
+    {
+      "type": "heading",
+      "text": "Documenti e regole"
+    },
+    {
+      "type": "text",
+      "text": "Anche il rimorchio leggero va immatricolato, e la targa dell'auto resta sull'auto. Se nella carta di circolazione manca la massa rimorchiabile, non puoi trainare rimorchi di qualsiasi massa. Il rapporto di traino non supera 1 con rimorchio frenato fino a 3,5 t, e 0,5 con rimorchio senza freni."
+    },
+    {
+      "type": "text",
+      "text": "Il rimorchio può essere largo quanto ogni veicolo, fino a 2,55 m, anche più dell'auto: allora gli specchietti esterni sporgono al massimo 20 cm oltre il veicolo più largo, e lo specchietto destro serve sempre, anche con caravan e carrelli per attrezzature."
+    },
+    {
+      "type": "text",
+      "text": "Se il complesso supera 3,5 t a pieno carico, per chi guida il tasso alcolemico deve essere zero. Con la BE e poi la C non guidi la CE, che è una categoria a parte. In città non lasci in sosta il rimorchio staccato, salvo segnali diversi."
+    },
+    {
+      "type": "text",
+      "text": "In autostrada con tre o più corsie, se il complesso è lungo più di 7 m usi solo le due corsie più a destra. Il van per cavalli può circolare in autostrada, e trainando animali vivi non tieni accese le quattro frecce."
+    },
+    {
+      "type": "heading",
+      "text": "Caravan e carico"
+    },
+    {
+      "type": "text",
+      "text": "Il caravan è un rimorchio attrezzato per alloggiarci solo a veicolo fermo: in viaggio dentro non sta nessuno, cinture o no. Contro il ribaltamento in curva tieni gli oggetti pesanti in basso e dividi il carico tra destra e sinistra."
+    },
+    {
+      "type": "text",
+      "text": "Il carrello per attrezzature turistiche e sportive porta barche o alianti per il tempo libero, non merce da vendere. Il carico non sporge davanti e di lato non va oltre 30 cm dalle luci di posizione. Fissalo bene, perché non si sposti, non cada e non strisci, e non concentrare il peso sul gancio."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/302.gif",
+      "name": "Pannello per carico sporgente (quadrato a strisce bianche e rosse oblique)",
+      "explanation": "Segnala la sporgenza del carico in lunghezza: è retroriflettente e si mette all'estremità della sporgenza."
+    },
+    {
+      "type": "text",
+      "text": "Anche sul rimorchio leggero il carico che sporge dietro si segnala con questo pannello."
+    },
+    {
+      "type": "heading",
+      "text": "Gancio e manutenzione"
+    },
+    {
+      "type": "text",
+      "text": "Il gancio è omologato anche per i rimorchi leggeri. Se non trai, la parte che sporge va sfilata, smontata o ripiegata. Tienilo pulito e lubrificato, senza giochi, deformazioni o crepe, e libero di oscillare in verticale sui dislivelli. Il carico verticale sul gancio non supera il limite del costruttore, scritto sulla targhetta del gancio."
+    },
+    {
+      "type": "text",
+      "text": "Collega sempre l'impianto elettrico, anche con un rimorchio leggero. Le gomme dell'auto e del rimorchio possono avere pressioni diverse. Se il rimorchio resta fermo a lungo, sollevalo con sostegni sotto il telaio; se non puoi, gonfia di più le gomme e girale ogni tanto."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Il rimorchio ha targa e immatricolazione sue, e si aggancia anche ad altre auto.",
+        "Caravan: si alloggia solo da fermi; pesi in basso e divisi tra i lati.",
+        "Gancio omologato, lubrificato e ripiegato quando non serve.",
+        "Rapporto di traino: 1 con rimorchio frenato, 0,5 senza freni."
+      ]
+    }
+  ]
+}

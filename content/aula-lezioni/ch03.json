@@ -104,7 +104,8 @@
         "dt-veicoli",
         "dt-velocipedi",
         "dt-pannello-tempo"
-      ]
+      ],
+      "scene": "scena:03-senso-vietato"
     },
     {
       "id": "divieto-di-sorpasso",
@@ -134,7 +135,8 @@
       "claims": [
         "sp-divieto",
         "sp-pesanti"
-      ]
+      ],
+      "scene": "scena:03-divieto-sorpasso"
     },
     {
       "id": "velocita-distanza-clacson",
@@ -175,7 +177,7 @@
       "id": "pedoni-bici-moto-carri",
       "kind": "family",
       "title": "Pedoni, bici, moto e carri",
-      "text": "Il disegno dice a chi è vietato il transito: pedoni, bici, motocicli, carri.",
+      "text": "Transito vietato ai pedoni, alle biciclette, ai motocicli, ai veicoli a trazione animale o a braccia.",
       "figures": [
         {
           "r2Key": "quiz/images/062.gif",
@@ -191,7 +193,7 @@
         },
         {
           "r2Key": "quiz/images/061.gif",
-          "name": "Vietato ai carri"
+          "name": "Trazione animale"
         }
       ],
       "codes": [
@@ -367,7 +369,8 @@
         "fd-colori",
         "fd-via-libera",
         "fd-fine-velocita"
-      ]
+      ],
+      "scene": "scena:03-fine-limite"
     },
     {
       "id": "divieto-di-sosta",

@@ -1,0 +1,160 @@
+{
+  "topicSlug": "sosta-stalli-disco-orario-e-parchimetro",
+  "chapterNumber": 16,
+  "title": "Stalli, disco orario e parchimetro",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 157, 188; Regolamento artt. 120, 149 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 16001 e 16013 per ciò che la norma non dice (tagliando esposto, minuti sul disco); figure 086 (parcheggio), 445 (stallo per invalidi) e 091 (sosta consentita agli invalidi) di altri argomenti, perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "le norme che regolano la circolazione stradale"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sdp-parcheggio",
+      "text": "Il segnale parcheggio indica un'area organizzata o attrezzata per sostare per un tempo indeterminato, salvo diversa indicazione; i pannelli integrativi possono indicare limitazioni di tempo, tariffe dei parcheggi a pagamento e lo schema di disposizione dei veicoli.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. c",
+      "quote": "il segnale PARCHEGGIO (fig. II.76). Può essere usato per indicare un'area organizzata od attrezzata per sostare per un tempo indeterminato, salvo diversa indicazione. Il segnale può essere corredato da pannelli integrativi per indicare con valore prescrittivo: limitazioni di tempo, tariffe per i parcheggi a pagamento, lo schema di disposizione dei veicoli"
+    },
+    {
+      "id": "sdp-segnaletica",
+      "text": "Nelle zone di sosta predisposte i veicoli vanno messi nel modo prescritto dalla segnaletica.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 5",
+      "quote": "Nelle zone di sosta all'uopo predisposte i veicoli devono essere collocati nel modo prescritto dalla segnaletica."
+    },
+    {
+      "id": "sdp-stalli",
+      "text": "Gli stalli di sosta sono delimitati da strisce sulla pavimentazione, e il veicolo va parcheggiato entro gli stalli.",
+      "source": "reg-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "La delimitazione degli stalli di sosta è effettuata mediante il tracciamento sulla pavimentazione di strisce … indicanti l'inizio, la fine o la suddivisione degli stalli entro i quali dovrà essere parcheggiato il veicolo."
+    },
+    {
+      "id": "sdp-colori",
+      "text": "Le strisce degli stalli sono bianche per la sosta non a pagamento, azzurre per la sosta a pagamento e gialle per la sosta riservata.",
+      "source": "reg-art-149",
+      "ref": "art. 149 c. 3",
+      "quote": "I colori delle strisce di delimitazione degli stalli di sosta sono: a) bianco per gli stalli di sosta non a pagamento; b) azzurro per gli stalli di sosta a pagamento; c) giallo per gli stalli di sosta riservati."
+    },
+    {
+      "id": "sdp-invalidi-stallo",
+      "text": "Gli stalli riservati alle persone invalide sono delimitati da strisce gialle, hanno sulla pavimentazione l'apposito simbolo e sono affiancati da uno spazio libero per aprire lo sportello e salire o scendere.",
+      "source": "reg-art-149",
+      "ref": "art. 149 c. 5",
+      "quote": "Gli stalli di sosta riservati alle persone invalide devono essere delimitati da strisce gialle e contrassegnati sulla pavimentazione dall'apposito simbolo; devono, inoltre, essere affiancati da uno spazio libero necessario per consentire l'apertura dello sportello del veicolo nonché la manovra di entrata e di uscita dal veicolo"
+    },
+    {
+      "id": "sdp-invalidi-segnale",
+      "text": "Le eccezioni permanenti al divieto di sosta, solo per i veicoli degli invalidi e per le ambulanze, sono indicate con il segnale di sosta consentita a particolare categoria.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 2",
+      "quote": "Eccezioni permanenti al divieto di sosta - esclusivamente per i veicoli degli invalidi e per le ambulanze - sono indicate con il segnale composito di SOSTA CONSENTITA A PARTICOLARE CATEGORIA"
+    },
+    {
+      "id": "sdp-invalidi-tempo",
+      "text": "I veicoli al servizio di persone invalide autorizzate non sono tenuti a rispettare i limiti di tempo se lasciati in sosta nelle aree di parcheggio a tempo determinato.",
+      "source": "cds-art-188",
+      "ref": "art. 188 c. 3",
+      "quote": "I veicoli al servizio di persone invalide autorizzate a norma del comma 2 non sono tenuti all'obbligo del rispetto dei limiti di tempo se lasciati in sosta nelle aree di parcheggio a tempo determinato."
+    },
+    {
+      "id": "sdp-orario",
+      "text": "Dove la sosta è permessa per un tempo limitato, il conducente deve indicare in modo chiaramente visibile l'orario in cui la sosta è iniziata; dove c'è il dispositivo di controllo della durata della sosta, deve metterlo in funzione.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 6",
+      "quote": "Nei luoghi ove la sosta è permessa per un tempo limitato è fatto obbligo ai conducenti di segnalare, in modo chiaramente visibile, l'orario in cui la sosta ha avuto inizio. Ove esiste il dispositivo di controllo della durata della sosta è fatto obbligo di porlo in funzione."
+    },
+    {
+      "id": "sdp-fermata",
+      "text": "La fermata è la temporanea sospensione della marcia, anche dove la sosta non è ammessa, per far salire o scendere persone o per altre esigenze di brevissima durata; la sosta è la sospensione protratta nel tempo.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. b-c",
+      "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata … per sosta si intende la sospensione della marcia del veicolo protratta nel tempo"
+    },
+    {
+      "id": "sdp-senso-unico",
+      "text": "Nelle strade urbane a senso unico la sosta è consentita anche lungo il margine sinistro, purché resti spazio per il transito di almeno una fila di veicoli e comunque non meno di tre metri di larghezza.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 4",
+      "quote": "Nelle strade urbane a senso unico di marcia la sosta è consentita anche lungo il margine sinistro della carreggiata, purché rimanga spazio sufficiente al transito almeno di una fila di veicoli e comunque non inferiore a tre metri di larghezza."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Nelle zone di sosta organizzate non lasci l'auto dove capita: la metti come dice la segnaletica, dentro gli stalli disegnati a terra. Se la sosta è a tempo, indichi quando sei arrivato; se c'è il parchimetro, lo usi."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/086.gif",
+      "name": "Parcheggio",
+      "explanation": "Indica un'area organizzata per sostare senza limite di tempo, salvo diversa indicazione; i pannelli sotto possono fissare limiti di tempo, tariffe e come disporre i veicoli."
+    },
+    {
+      "type": "heading",
+      "text": "Gli stalli"
+    },
+    {
+      "type": "text",
+      "text": "Lo stallo è il rettangolo tracciato a terra: ci entri con tutto il veicolo, senza invadere quelli accanto, anche se resti pochissimo. Il colore delle strisce ti dice che sosta è: bianco gratuita, azzurro a pagamento, giallo riservata a qualcuno."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/445.gif",
+      "caption": "Stalli per persone invalide: strisce gialle, simbolo a terra e, a fianco, uno spazio libero a strisce gialle diagonali."
+    },
+    {
+      "type": "text",
+      "text": "Nelle strade urbane a senso unico puoi sostare anche lungo il margine sinistro, ma non sempre: deve restare spazio per far passare almeno una fila di veicoli, e comunque almeno tre metri."
+    },
+    {
+      "type": "heading",
+      "text": "Disco orario"
+    },
+    {
+      "type": "text",
+      "text": "Dove la sosta è permessa per un tempo limitato, esponi in modo ben visibile l'ora in cui sei arrivato, di solito con il disco orario. Non l'ora in cui te ne andrai, e indica anche i minuti, non solo l'ora."
+    },
+    {
+      "type": "text",
+      "text": "Il disco dice quando è iniziata la sosta. Spostare la lancetta più avanti senza muovere l'auto non vale: è come far finta di essere arrivato dopo."
+    },
+    {
+      "type": "heading",
+      "text": "Parchimetro e invalidi"
+    },
+    {
+      "type": "text",
+      "text": "Dove c'è il parchimetro devi metterlo in funzione anche per una sosta breve, ed esporre il tagliando ben visibile. Non serve se fai solo una fermata, cioè ti fermi per far salire o scendere un passeggero."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/091.gif",
+      "name": "Sosta consentita a particolare categoria (invalidi)",
+      "explanation": "Eccezione permanente al divieto di sosta: qui possono sostare i veicoli al servizio delle persone invalide."
+    },
+    {
+      "type": "text",
+      "text": "I veicoli al servizio delle persone invalide autorizzate, nei parcheggi a tempo, non devono rispettare il limite di tempo."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Nello stallo entri tutto, senza invadere quelli vicini, anche per poco.",
+        "Disco orario: l'ora di arrivo con i minuti, ben visibile; non si aggiorna senza spostare l'auto.",
+        "Parchimetro: serve anche per una sosta breve, non per la fermata.",
+        "Senso unico in città: a sinistra solo se restano almeno tre metri per una fila di veicoli."
+      ]
+    }
+  ]
+}

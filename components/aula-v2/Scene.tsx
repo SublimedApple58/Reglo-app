@@ -250,6 +250,35 @@ function SignGlyph({ icon }: { icon: RoadSign["icon"] }) {
       </g>
     );
   }
+  if (icon === "senso-vietato") {
+    // Senso vietato (fig. II.47): disco rosso, barra bianca orizzontale.
+    return (
+      <g>
+        <circle r={46} className={a.sceneSignRedFill} />
+        <rect x={-32} y={-9} width={64} height={18} className={a.sceneSignWhite} />
+      </g>
+    );
+  }
+  if (icon === "limite-50" || icon === "fine-limite-50") {
+    // Limite massimo di velocità 50 (fig. II.50): corona rossa, cifre nere. Fine limite (fig. II.71): cifre grigie e fasce nere oblique.
+    const fine = icon === "fine-limite-50";
+    return (
+      <g>
+        <circle r={44} className={fine ? a.sceneSignWhite : a.sceneSignRing} stroke={fine ? "#222" : undefined} strokeWidth={fine ? 2 : undefined} />
+        <text y={13} textAnchor="middle" fontSize={38} fontWeight={700} fill={fine ? "#9a9a9a" : "#222"}>50</text>
+        {fine ? [-12, -4, 4, 12].map((o) => <path key={o} d={`M${-30 + o} ${30 + o} L${30 + o} ${-30 + o}`} stroke="#222" strokeWidth={2.5} />) : null}
+      </g>
+    );
+  }
+  if (icon === "direzione-destra") {
+    // Direzione obbligatoria a destra (fig. II.80/a): disco blu, freccia bianca orizzontale verso destra.
+    return (
+      <g>
+        <circle r={46} className={a.sceneSignBlue} />
+        <path d="M-30 -7 H8 V-20 L30 0 L8 20 V7 H-30 Z" className={a.sceneSignWhite} />
+      </g>
+    );
+  }
   if (icon === "sosta-inizio" || icon === "sosta-fine") {
     // Divieto di sosta (fondo blu, bordo e barra rossi) con il pannello integrativo
     // modello II.5 (quiz 129/130): inizio = frecce su e giù, fine = sola freccia in giù.
@@ -1278,7 +1307,9 @@ export function SceneView({
     const back = l >= L - 0.5 ? el.getPointAtLength(l - 1) : null;
     const dx = back ? p.x - back.x : q.x - p.x;
     const dy = back ? p.y - back.y : q.y - p.y;
-    return { x: p.x, y: p.y, deg: (Math.atan2(dy, dx) * 180) / Math.PI + 90, gone: l >= L - 0.5 };
+    // A fine percorso il veicolo sparisce solo se il percorso lo porta fuori dal quadro; se finisce dentro (parcheggiato, fermo nella piazzola) resta lì.
+    const outside = p.x < 0 || p.x > 1000 || p.y < 0 || p.y > 1000;
+    return { x: p.x, y: p.y, deg: (Math.atan2(dy, dx) * 180) / Math.PI + 90, gone: l >= L - 0.5 && outside };
   };
 
   const board = scene.board;

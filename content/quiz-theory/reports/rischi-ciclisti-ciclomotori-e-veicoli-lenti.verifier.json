@@ -1,0 +1,187 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:13:35.166Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 21238,
+    "outputTokens": 3613,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1434
+  },
+  "answers": [
+    {
+      "id": 96635,
+      "answer": "V",
+      "evidence": "La bici pesa poco, va piano e oscilla di lato"
+    },
+    {
+      "id": 96636,
+      "answer": "V",
+      "evidence": "Proprio queste differenze sono il rischio"
+    },
+    {
+      "id": 96637,
+      "answer": "V",
+      "evidence": "Fai più attenzione con bambini e ragazzi inesperti, e con gli anziani"
+    },
+    {
+      "id": 96638,
+      "answer": "V",
+      "evidence": "Il ciclista che vuole svoltare a sinistra fatica a valutare a che velocità arrivi"
+    },
+    {
+      "id": 96639,
+      "answer": "V",
+      "evidence": "Il ciclista che vuole svoltare a sinistra fatica a valutare a che velocità arrivi, soprattutto fuori città"
+    },
+    {
+      "id": 96640,
+      "answer": "V",
+      "evidence": "con gli anziani, che girano il busto a fatica per guardare indietro"
+    },
+    {
+      "id": 96641,
+      "answer": "F",
+      "evidence": "Bambini in bici fuori città, anche se vanno piano, sono un rischio, non una garanzia"
+    },
+    {
+      "id": 96642,
+      "answer": "F",
+      "evidence": "basta una buca o un tuo spostamento brusco per farla sbandare o cadere, e tu non puoi sempre prevederlo"
+    },
+    {
+      "id": 96643,
+      "answer": "F",
+      "evidence": "Il ciclista che vuole svoltare a sinistra fatica a valutare a che velocità arrivi, soprattutto fuori città"
+    },
+    {
+      "id": 96644,
+      "answer": "V",
+      "evidence": "Chi guida il ciclomotore è spesso giovane e ha poca esperienza"
+    },
+    {
+      "id": 96645,
+      "answer": "V",
+      "evidence": "Svoltare a sinistra tagliando le file di veicoli più veloci è per lui molto pericoloso"
+    },
+    {
+      "id": 96646,
+      "answer": "V",
+      "evidence": "Valuta con calma quanta strada ti separa da lui"
+    },
+    {
+      "id": 96647,
+      "answer": "V",
+      "evidence": "Prevedi anche le sue imprudenze, come il procedere a zig-zag"
+    },
+    {
+      "id": 96648,
+      "answer": "V",
+      "evidence": "non superarlo veloce e vicino, anche se sei nei limiti: lo spostamento d'aria gli fa perdere l'equilibrio"
+    },
+    {
+      "id": 96649,
+      "answer": "V",
+      "evidence": "non sterzare verso di lei, nemmeno di poco | Sorpassando bici e ciclomotori: ampia distanza di lato (con la bici almeno 1,5 m), niente spostamenti bruschi"
+    },
+    {
+      "id": 96650,
+      "answer": "F",
+      "evidence": "Prevedi anche le sue imprudenze, come il procedere a zig-zag: rispettare le regole non basta"
+    },
+    {
+      "id": 96651,
+      "answer": "F",
+      "evidence": "può rallentare di colpo per girare in una stradina poco segnalata | Chi va piano non valuta bene la tua velocità, e tu non valuti bene la sua"
+    },
+    {
+      "id": 96652,
+      "answer": "F",
+      "evidence": "non superarlo veloce e vicino, anche se sei nei limiti"
+    },
+    {
+      "id": 96653,
+      "answer": "V",
+      "evidence": "Su strada extraurbana a due corsie incontri ciclomotori a tre ruote e macchine agricole"
+    },
+    {
+      "id": 96654,
+      "answer": "V",
+      "evidence": "Se arrivi veloce, anche nei limiti, è difficile capire quanto presto li raggiungi, e possono fare manovre improvvise"
+    },
+    {
+      "id": 96655,
+      "answer": "V",
+      "evidence": "Chi va piano non valuta bene la tua velocità, e tu non valuti bene la sua"
+    },
+    {
+      "id": 96656,
+      "answer": "F",
+      "evidence": "Velocità molto diverse tra i veicoli sono un pericolo, non un fattore di sicurezza"
+    },
+    {
+      "id": 96657,
+      "answer": "F",
+      "evidence": "Se arrivi veloce, anche nei limiti, è difficile capire quanto presto li raggiungi"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

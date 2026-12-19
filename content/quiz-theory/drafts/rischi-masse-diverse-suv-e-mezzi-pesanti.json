@@ -1,0 +1,113 @@
+{
+  "topicSlug": "rischi-masse-diverse-suv-e-mezzi-pesanti",
+  "chapterNumber": 17,
+  "title": "Masse diverse, Suv, mezzi pesanti e visibilità",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 140, 141, 191 (snapshot Normattiva); Regolamento art. 83; D.Lgs. 59/2011 all. II punto 2.1.4; domande ministeriali dei codici 17026, 17027, 17028, 17029, 17030 per i rischi che la norma non descrive (masse, Suv, bull bar, angoli ciechi, pellicole sui vetri); figura 140 (pannello autocarri in rallentamento) di un altro argomento, perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.4",
+      "quote": "rischi legati alla manovra e alla guida di diversi tipi di veicolo e relativo campo visivo del conducente"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "md-autocarri",
+      "text": "Il pannello integrativo con un autocarro e un'auto significa autocarri in rallentamento.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Autocarro e auto Autocarri in rallentamento modello II.6/l"
+    },
+    {
+      "id": "md-principio",
+      "text": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione e da salvaguardare in ogni caso la sicurezza stradale.",
+      "source": "cds-art-140",
+      "ref": "art. 140 c. 1",
+      "quote": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione ed in modo che sia in ogni caso salvaguardata la sicurezza stradale."
+    },
+    {
+      "id": "md-velocita",
+      "text": "Il conducente deve regolare la velocità tenendo conto delle caratteristiche, dello stato e del carico del proprio veicolo e delle condizioni della strada e del traffico, in modo da evitare ogni pericolo per le persone e le cose.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose"
+    },
+    {
+      "id": "md-controllo",
+      "text": "Il conducente deve sempre conservare il controllo del veicolo ed essere in grado di compiere tutte le manovre necessarie in sicurezza, specialmente fermarsi in tempo entro il suo campo di visibilità e davanti a qualsiasi ostacolo prevedibile.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
+    },
+    {
+      "id": "md-bambini",
+      "text": "I conducenti devono prevenire le situazioni di pericolo che possono derivare da comportamenti scorretti o maldestri di bambini o di anziani, quando è ragionevole prevederli.",
+      "source": "cds-art-191",
+      "ref": "art. 191 c. 3",
+      "quote": "devono comunque prevenire situazioni di pericolo che possano derivare da comportamenti scorretti o maldestri di bambini o di anziani, quando sia ragionevole prevederli in relazione alla situazione di fatto"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Sulla strada girano veicoli di massa molto diversa: piccole utilitarie, Suv, autobus, autotreni. Più è grande la differenza, più è grave l'urto per chi è più leggero. Le differenze di massa e di prestazioni non rendono la strada più sicura: la rendono più pericolosa."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/140.gif",
+      "name": "Pannello integrativo: autocarri in rallentamento (autocarro in salita seguito da un'auto)",
+      "explanation": "Il disegno di un autocarro e di un'auto significa autocarri in rallentamento."
+    },
+    {
+      "type": "heading",
+      "text": "Masse diverse"
+    },
+    {
+      "type": "text",
+      "text": "Con un'auto piccola, un tamponamento o uno scontro con un veicolo più pesante ti costa di più: tienilo presente. Un'auto pesante non protegge chi le sta intorno."
+    },
+    {
+      "type": "text",
+      "text": "Autocarri, autotreni, autoarticolati e autobus sono un rischio maggiore per auto e moto, proprio per la loro massa, e ancora di più se superano i limiti di velocità. Valuta sempre dove sono e cosa stanno per fare."
+    },
+    {
+      "type": "heading",
+      "text": "Alla guida di un Suv"
+    },
+    {
+      "type": "text",
+      "text": "Altezza e massa del Suv sono un pericolo per pedoni, ciclisti e auto piccole. I paraurti sporgenti e rinforzati (bull bar) fanno più danni, non meno, a chi viene colpito. Non è il veicolo più adatto alla città: lì guidarlo è impegnativo, soprattutto nelle manovre di emergenza."
+    },
+    {
+      "type": "text",
+      "text": "Il Suv non garantisce la massima sicurezza né a te né agli altri. Ed essendo alto, pedoni e soprattutto bambini possono restare fuori dalla tua vista, davanti e in basso."
+    },
+    {
+      "type": "heading",
+      "text": "Quello che non vedi"
+    },
+    {
+      "type": "text",
+      "text": "Anche se l'auto ha una buona visibilità, guarda con attenzione davanti e ai lati prima di muoverti, non di sfuggita. Un poggiatesta o un montante della carrozzeria può coprirti un altro utente. Sul parabrezza e sui vetri laterali anteriori niente pellicole adesive, nemmeno rimovibili."
+    },
+    {
+      "type": "text",
+      "text": "Dal parabrezza dell'autocarro la zona subito davanti e ai lati non si vede bene. Fermo al semaforo o in coda, prima di ripartire il camionista deve pensare a pedoni e ciclisti nascosti dalla sagoma. Se sei a piedi o in bici, non passare rasente al muso di un camion che sta per partire: non è detto che ti veda."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Masse molto diverse: urti più gravi, non più sicurezza.",
+        "Suv e bull bar sono un pericolo per gli altri, e dal Suv i bambini davanti possono sparire.",
+        "Davanti e di lato all'autocarro c'è una zona che il conducente non vede."
+      ]
+    }
+  ]
+}

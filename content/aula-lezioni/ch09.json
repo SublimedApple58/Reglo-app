@@ -364,7 +364,8 @@
         "cm-definizione",
         "cm-preavviso",
         "cm-giallo"
-      ]
+      ],
+      "scene": "scena:09-veicolo-operativo"
     },
     {
       "id": "deviazioni-per-mezzi-pesanti",

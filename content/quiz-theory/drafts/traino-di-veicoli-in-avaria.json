@@ -1,0 +1,99 @@
+{
+  "topicSlug": "traino-di-veicoli-in-avaria",
+  "chapterNumber": 17,
+  "title": "Traino di un veicolo in avaria",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 164, 165, 175 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali del codice 17022 per ciò che le norme salvate non dicono (un solo veicolo trainato, punti, patente, sterzo e cambio); figura 302 (pannello per carico sporgente) dell'argomento 17, perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "le norme che regolano la circolazione stradale"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "tr-collegamento",
+      "text": "Il traino di un veicolo da parte di un altro, per una situazione di emergenza, deve avvenire con un solido collegamento tra i due veicoli, con fune, catena, cavo, barra rigida o attrezzo simile, segnalati in modo da essere avvistati e chiaramente percepiti dagli altri utenti della strada.",
+      "source": "cds-art-165",
+      "ref": "art. 165 c. 1",
+      "quote": "il traino, per incombente situazione di emergenza, di un veicolo da parte di un altro deve avvenire attraverso un solido collegamento tra i veicoli stessi, da effettuarsi mediante aggancio con fune, catena, cavo, barra rigida od altro analogo attrezzo, purché idoneamente segnalati in modo tale da essere avvistati e risultare chiaramente percepibili da parte degli altri utenti della strada."
+    },
+    {
+      "id": "tr-luci",
+      "text": "Durante il traino il veicolo trainato tiene attivato il dispositivo luminoso a luce intermittente dell'art. 151 lett. f oppure, se manca, espone sul lato rivolto alla circolazione il pannello dell'art. 164 comma 6 o il segnale mobile dell'art. 162.",
+      "source": "cds-art-165",
+      "ref": "art. 165 c. 2",
+      "quote": "Durante le operazioni di traino il veicolo trainato deve mantenere attivato il dispositivo luminoso a luce intermittente di cui all'art. 151, lettera f), oppure, in mancanza di tale segnalazione, mantenere esposto sul lato rivolto alla circolazione il pannello di cui all'art. 164, comma 6, ovvero il segnale mobile di cui all'art. 162."
+    },
+    {
+      "id": "tr-pannello",
+      "text": "La sporgenza longitudinale del carico va segnalata con uno o due pannelli quadrangolari rivestiti di materiale retroriflettente, posti alle estremità della sporgenza.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 6",
+      "quote": "la sporgenza longitudinale deve essere segnalata mediante uno o due speciali pannelli quadrangolari, rivestiti di materiale retroriflettente, posti alle estremità della sporgenza"
+    },
+    {
+      "id": "tr-autostrada",
+      "text": "Sulle carreggiate, sulle rampe, sugli svincoli, sulle aree di servizio o di parcheggio e in ogni altra pertinenza autostradale è vietato trainare veicoli che non siano rimorchi.",
+      "source": "cds-art-175",
+      "ref": "art. 175 c. 7 lett. a",
+      "quote": "Sulle carreggiate, sulle rampe, sugli svincoli, sulle aree di servizio o di parcheggio e in ogni altra pertinenza autostradale è vietato: a) trainare veicoli che non siano rimorchi;"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Se un'auto si guasta e non può più muoversi da sola, perché è in avaria o le manca un organo essenziale, un altro autoveicolo la può trainare fino a un posto sicuro. È una manovra di emergenza, con regole precise."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/302.gif",
+      "name": "Pannello per carico sporgente (quadrato a strisce bianche e rosse oblique)",
+      "explanation": "Segnala la sporgenza del carico: è retroriflettente e si mette all'estremità della sporgenza."
+    },
+    {
+      "type": "heading",
+      "text": "Come si aggancia"
+    },
+    {
+      "type": "text",
+      "text": "Il collegamento deve essere solido: fune, catena, cavo o barra rigida. E deve essere segnalato, così gli altri lo vedono bene: se non puoi segnalarlo, non trainare. Chi traina senza un collegamento solido perde 2 punti dalla patente."
+    },
+    {
+      "type": "text",
+      "text": "Un veicolo traina un solo veicolo, e ne viene trainato da uno solo, salvo i trasporti eccezionali. Il veicolo trainato tiene accese le quattro frecce; se non funzionano, espone sul lato verso il traffico il pannello a strisce bianche e rosse o il triangolo."
+    },
+    {
+      "type": "heading",
+      "text": "Alla guida"
+    },
+    {
+      "type": "text",
+      "text": "Sul veicolo trainato serve un conducente con la patente, perché deve sterzare e frenare. Per l'auto che traina non serve la patente E: non è un rimorchio. Sul veicolo guasto il cambio resta in folle, non in marcia."
+    },
+    {
+      "type": "text",
+      "text": "Con il motore spento il servosterzo non aiuta: lo sterzo non si blocca, ma è più duro e girarlo costa fatica. Non c'è una distanza minima fissa tra i due veicoli: conta che il collegamento sia solido e ben visibile."
+    },
+    {
+      "type": "text",
+      "text": "In autostrada, anche sulle rampe e nelle aree di servizio, è vietato trainare veicoli che non siano rimorchi, qualunque sia il motivo del guasto."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Collegamento solido e segnalato: senza segnalazione il traino non si fa.",
+        "Un solo veicolo trainato, con un conducente con patente a bordo e il cambio in folle.",
+        "In autostrada è vietato trainare un veicolo guasto.",
+        "Servosterzo a motore spento: sterzo duro, non bloccato."
+      ]
+    }
+  ]
+}

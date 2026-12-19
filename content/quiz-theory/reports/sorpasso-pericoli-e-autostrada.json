@@ -1,0 +1,139 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "sorpasso-pericoli-e-autostrada",
+  "checkedAt": "2026-12-18T23:33:24.707Z",
+  "blocksHash": "989d2eabfe32560f84c129844f3a3f801cab2ab7d584870b2a844f7b010a1dea",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 24,
+    "total": 24,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 11,
+    "total": 11,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 3",
+        "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso, superarlo rapidamente tenendosi da questo ad una adeguata distanza laterale e riportarsi a destra appena possibile, senza creare pericolo o intralcio.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "spa-esecuzione"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 2",
+        "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … b) che il conducente che lo precede nella stessa corsia non abbia segnalato di voler compiere analoga manovra; c) che nessun conducente che segue sulla stessa carreggiata o semicarreggiata … abbia iniziato il sorpasso; d) che la strada sia libera per uno spazio tale da consentire la completa esecuzione del sorpasso … nonché della presenza di utenti che sopraggiungono dalla direzione contraria",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "spa-controlli"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 5",
+        "quote": "Quando la larghezza, il profilo o lo stato della carreggiata, tenuto anche conto della densità della circolazione in senso contrario, non consentono di sorpassare facilmente e senza pericolo",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "spa-larghezza"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 6",
+        "quote": "Sulle carreggiate ad almeno due corsie per ogni senso di marcia il conducente che, dopo aver eseguito un sorpasso, sia indotto a sorpassare un altro veicolo o animale, può rimanere sulla corsia impegnata per il primo sorpasso a condizione che la manovra non sia di intralcio ai veicoli più rapidi che sopraggiungono da tergo.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "spa-corsia"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-149",
+        "ref": "art. 149 c. 1",
+        "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono.",
+        "textHash": "047aec1b3c32ab889f40d66c90ec530606b0e5cc113c4bb0c4d2d0e1fb9dea9f",
+        "found": true,
+        "claim": "spa-distanza"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-156",
+        "ref": "art. 156 c. 1",
+        "quote": "Il dispositivo di segnalazione acustica deve essere usato con la massima moderazione e solamente ai fini della sicurezza stradale. La segnalazione deve essere la più breve possibile.",
+        "textHash": "dec4eb76c63dcd3e45b2e140b66e77ceed3e08afd56370af69e6e08e2c768626",
+        "found": true,
+        "claim": "spa-clacson"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 8",
+        "quote": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione.",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "spa-tratteggiata"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-139",
+        "ref": "art. 139 c. 2 lett. a",
+        "quote": "La striscia di separazione dei sensi di marcia deve essere continua: a) sulle carreggiate con una corsia per senso di marcia, allorché non si voglia consentire l'occupazione, neppure momentanea, della corsia adiacente per il sorpasso",
+        "textHash": "641e33d97bb3a371696778b301bdbcf72bbdc2e1954628efa05c0b7f3a7029ed",
+        "found": true,
+        "claim": "spa-mezzeria"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-101",
+        "ref": "art. 101 c. 1",
+        "quote": "Il segnale FORTE VENTO LATERALE (fig. II.33) deve essere usato per presegnalare un tratto di strada dove possono verificarsi forti raffiche di vento laterale, come viadotti esposti, uscite da gallerie",
+        "textHash": "aea63a616dbfde1fef8cc57678af8268ac5d0ca0ef631f092fb8e326223543fb",
+        "found": true,
+        "claim": "spa-vento"
+      },
+      {
+        "index": 1009,
+        "source": "reg-art-173",
+        "ref": "art. 173 c. 1",
+        "quote": "I delineatori normali di margine (fig. II.463) devono essere installati lungo quei tronchi stradali, fuori dei centri abitati, nei quali la velocità locale predominante, l'andamento planoaltimetrico o le condizioni climatiche locali rendono necessario visualizzare a distanza l'andamento dell'asse stradale.",
+        "textHash": "b8146438919266ab14118a15ad047d2ab898ba260be42563f3721be6833ccf41",
+        "found": true,
+        "claim": "spa-delineatori"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 12,
+    "total": 12,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 20249,
+    "outputTokens": 2698,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.121
+  }
+}

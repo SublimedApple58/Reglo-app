@@ -1,0 +1,202 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:10:57.515Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 19687,
+    "outputTokens": 3843,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1416
+  },
+  "answers": [
+    {
+      "id": 95644,
+      "answer": "V",
+      "evidence": "Prima ti assicuri di non creare pericolo o intralcio a nessuno"
+    },
+    {
+      "id": 95645,
+      "answer": "V",
+      "evidence": "guardando dove sono gli altri, quanto sono lontani e dove vanno"
+    },
+    {
+      "id": 95646,
+      "answer": "V",
+      "evidence": "Metti la freccia con anticipo, anche se non arriva nessuno"
+    },
+    {
+      "id": 95647,
+      "answer": "V",
+      "evidence": "Dai la precedenza a tutti i veicoli che stanno già circolando"
+    },
+    {
+      "id": 95648,
+      "answer": "F",
+      "evidence": "Metti la freccia con anticipo, anche se non arriva nessuno"
+    },
+    {
+      "id": 95649,
+      "answer": "F",
+      "evidence": "non serve un segnale per obbligarti"
+    },
+    {
+      "id": 95650,
+      "answer": "F",
+      "evidence": "Dai la precedenza a tutti i veicoli che stanno già circolando, biciclette comprese"
+    },
+    {
+      "id": 95651,
+      "answer": "V",
+      "evidence": "In moto indossi e allacci il casco prima di partire, non dopo"
+    },
+    {
+      "id": 95652,
+      "answer": "V",
+      "evidence": "In auto allacci la cintura prima di muoverti, non a manovra finita, a meno che tu ne sia esentato"
+    },
+    {
+      "id": 95653,
+      "answer": "V",
+      "evidence": "e accendi l'anabbagliante"
+    },
+    {
+      "id": 95654,
+      "answer": "V",
+      "evidence": "controlli che la strada sia libera, negli specchietti e con uno sguardo diretto"
+    },
+    {
+      "id": 95655,
+      "answer": "F",
+      "evidence": "In auto allacci la cintura prima di muoverti, non a manovra finita"
+    },
+    {
+      "id": 95656,
+      "answer": "F",
+      "evidence": "In moto indossi e allacci il casco prima di partire, non dopo"
+    },
+    {
+      "id": 95664,
+      "answer": "V",
+      "evidence": "Partire dal bordo della strada, entrare nel traffico o fermarti a lato sono manovre. Prima ti assicuri di non creare pericolo o intralcio a nessuno"
+    },
+    {
+      "id": 95665,
+      "answer": "V",
+      "evidence": "fermarti a lato sono manovre | guardando dove sono gli altri, quanto sono lontani e dove vanno"
+    },
+    {
+      "id": 95666,
+      "answer": "V",
+      "evidence": "guardi chi arriva da dietro, soprattutto moto e bici: una frenata improvvisa le mette in pericolo"
+    },
+    {
+      "id": 95667,
+      "answer": "V",
+      "evidence": "Anche per fermarti a destra metti la freccia per tempo"
+    },
+    {
+      "id": 95668,
+      "answer": "V",
+      "evidence": "Rallenti con gradualità, senza frenate brusche"
+    },
+    {
+      "id": 95669,
+      "answer": "F",
+      "evidence": "non fai lampeggiare le luci di continuo"
+    },
+    {
+      "id": 95670,
+      "answer": "F",
+      "evidence": "Per fermarti basta la freccia a destra: non accendi le quattro frecce"
+    },
+    {
+      "id": 95671,
+      "answer": "F",
+      "evidence": "metti la freccia per tempo, pure con il traffico scarso"
+    },
+    {
+      "id": 95672,
+      "answer": "V",
+      "evidence": "oltre alla multa perdi anche punti della patente"
+    },
+    {
+      "id": 95673,
+      "answer": "F",
+      "evidence": "oltre alla multa perdi anche punti della patente"
+    },
+    {
+      "id": 95674,
+      "answer": "F",
+      "evidence": "Una fermata senza freccia, poi, non ti costa 4 punti della patente"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

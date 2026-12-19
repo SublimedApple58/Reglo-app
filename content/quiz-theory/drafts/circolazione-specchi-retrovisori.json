@@ -1,0 +1,143 @@
+{
+  "topicSlug": "circolazione-specchi-retrovisori",
+  "chapterNumber": 13,
+  "title": "Specchi retrovisori",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 72, 148, 154 (snapshot Normattiva); D.Lgs. 59/2011 all. II punti 2.1.4, 7.1 e 9.3.3; domande ministeriali dei codici 13038, 13039 per la regolazione e l'uso degli specchi, che la norma non descrive; figura 537 (corsia di accelerazione, argomento 7), perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.4",
+      "quote": "rischi legati alla manovra e alla guida di diversi tipi di veicolo e relativo campo visivo del conducente"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sr-dotazione",
+      "text": "Ciclomotori, motoveicoli e autoveicoli devono essere equipaggiati con dispositivi retrovisori.",
+      "source": "cds-art-72",
+      "ref": "art. 72 c. 1 lett. d",
+      "quote": "I ciclomotori, i motoveicoli e gli autoveicoli devono essere equipaggiati con: … d) dispositivi retrovisori;"
+    },
+    {
+      "id": "sr-omologazione",
+      "text": "I dispositivi di equipaggiamento dei veicoli, compresi i retrovisori, sono soggetti a omologazione del Ministero.",
+      "source": "cds-art-72",
+      "ref": "art. 72 c. 1 e 8",
+      "quote": "d) dispositivi retrovisori; … I dispositivi di cui ai commi precedenti sono soggetti ad omologazione da parte del Ministero dei trasporti"
+    },
+    {
+      "id": "sr-sanzione",
+      "text": "Chi circola con un veicolo a cui manca uno dei dispositivi prescritti, o con un dispositivo non conforme, è soggetto a una sanzione.",
+      "source": "cds-art-72",
+      "ref": "art. 72 c. 13",
+      "quote": "Chiunque circola con uno dei veicoli citati nel presente articolo in cui alcuno dei dispositivi ivi prescritti manchi o non sia conforme alle disposizioni stabilite nei previsti provvedimenti è soggetto alla sanzione amministrativa"
+    },
+    {
+      "id": "sr-manovre",
+      "text": "Prima di immettersi nella circolazione, cambiare direzione o corsia, fare retromarcia o svoltare, il conducente deve assicurarsi di poter fare la manovra senza creare pericolo o intralcio, tenendo conto della posizione, della distanza e della direzione degli altri utenti.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 1 lett. a",
+      "quote": "I conducenti che intendono eseguire una manovra per immettersi nel flusso della circolazione, per cambiare direzione o corsia … per fare retromarcia, per voltare a destra o a sinistra … devono: … a) assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi;"
+    },
+    {
+      "id": "sr-sorpasso",
+      "text": "Prima di sorpassare il conducente deve accertarsi che nessuno che lo segue abbia già iniziato il sorpasso.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2 lett. c",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … c) che nessun conducente che segue sulla stessa carreggiata o semicarreggiata, ovvero sulla corsia immediatamente alla propria sinistra, qualora la carreggiata o semicarreggiata siano suddivise in corsie, abbia iniziato il sorpasso;"
+    },
+    {
+      "id": "sr-preparazione",
+      "text": "Per prepararsi a una guida sicura si regolano il sedile nella corretta posizione di guida e gli specchietti retrovisori.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punti 7.1.1 e 7.1.2",
+      "quote": "I candidati devono dimostrare di essere in grado di prepararsi ad una guida sicura, effettuando le operazioni seguenti: … 7.1.1. regolazione del sedile nella corretta posizione di guida; … 7.1.2. regolazione degli specchietti retrovisori"
+    },
+    {
+      "id": "sr-osservazione",
+      "text": "Nella prova di guida si valutano l'osservazione a 360 gradi e il corretto impiego degli specchietti.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 9.3.3",
+      "quote": "L'esaminatore valuta inoltre le capacità del candidato in merito agli aspetti seguenti: … 9.3.3. osservazione: osservazione a 360 gradi; corretto impiego degli specchietti"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Gli specchi retrovisori ti mostrano cosa succede dietro e a fianco: completano la tua visione d'insieme della strada. Ma non tutto: resta una zona che non vedi, l'angolo cieco. Per questo allo specchio aggiungi uno sguardo diretto."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/537.gif",
+      "caption": "Corsia di accelerazione che arriva da una rampa e si affianca alla carreggiata, separata da una striscia bianca tratteggiata."
+    },
+    {
+      "type": "text",
+      "text": "Per entrare nel traffico da qui guardi lo specchio sinistro e poi giri rapidamente la testa: la strada deve essere libera dietro e a fianco."
+    },
+    {
+      "type": "heading",
+      "text": "Come si regolano"
+    },
+    {
+      "type": "text",
+      "text": "Prima sistemi il sedile, poi gli specchi, a veicolo fermo, non in marcia. Lo specchio centrale va messo dove rientra nel tuo campo visivo e deve mostrarti tutto il lunotto: così hai una buona visione dietro. È fatto per deformare il meno possibile la distanza di chi ti segue."
+    },
+    {
+      "type": "text",
+      "text": "Lo specchio esterno sinistro va regolato per vedere soprattutto la strada a fianco dell'auto, con la coda della tua auto nel terzo di destra dello specchio. Non serve a controllare i bambini seduti dietro, e non lo chiudi sulle strade strette di montagna."
+    },
+    {
+      "type": "text",
+      "text": "Non c'è una scadenza, tipo ogni mille chilometri. Anche sulle moto gli specchi si regolano."
+    },
+    {
+      "type": "heading",
+      "text": "Di notte"
+    },
+    {
+      "type": "text",
+      "text": "Lo specchio centrale ha una posizione antiriflesso da usare di notte, anche in autostrada: riduce il fastidio dei fari di chi ti segue. Non ha una luce che si accende con le luci di posizione e non fa da schermo per il navigatore."
+    },
+    {
+      "type": "heading",
+      "text": "Quando guardarli"
+    },
+    {
+      "type": "text",
+      "text": "Li guardi prima di ogni manovra: partire, cambiare corsia, svoltare, sorpassare, parcheggiare in retromarcia. Lo specchio sinistro prima di spostarti a sinistra, di sorpassare e di svoltare a sinistra; durante il sorpasso lo ricontrolli per chiuderlo in sicurezza. Servono anche in città, e anche se hai i sensori di parcheggio."
+    },
+    {
+      "type": "text",
+      "text": "Proseguire diritto a un incrocio non è una manovra che li richieda ogni volta. Lo specchio esterno sinistro inganna su distanza e velocità di chi arriva e ha un angolo cieco molto ampio: prima di sorpassare o di immetterti aggiungi sempre un rapido sguardo diretto di lato."
+    },
+    {
+      "type": "heading",
+      "text": "Obbligatori e a norma"
+    },
+    {
+      "type": "text",
+      "text": "Su moto e auto gli specchi sono obbligatori, anche sugli autocaravan, e devono essere di tipo omologato. Non li togli, nemmeno lo specchio centrale se hai quello sinistro, non li cambi con altri solo perché più grandi, e non circoli senza, nemmeno piano con le quattro frecce accese."
+    },
+    {
+      "type": "text",
+      "text": "Le loro dimensioni non dipendono dalla cilindrata, e lo specchio centrale c'è anche sulle auto con i poggiatesta posteriori."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Prima il sedile, poi gli specchi, a veicolo fermo.",
+        "Centrale: tutto il lunotto. Sinistro: la strada a fianco, con la coda dell'auto nel terzo di destra.",
+        "Specchio sinistro più sguardo diretto: lo specchio ha un angolo cieco e inganna su distanze e velocità.",
+        "Antiriflesso di notte, anche in autostrada."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "carico-sistemazione-sporgenze-e-carichi-instabili",
+  "checkedAt": "2026-12-19T00:18:24.631Z",
+  "blocksHash": "fa7d3b1e2cbc1e231b988f75ac71f0a63fe53ba121f9313f835a1d597c06fa71",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 25,
+    "total": 25,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 9,
+    "total": 9,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 1",
+        "quote": "Il carico dei veicoli deve essere sistemato in modo da evitare la caduta o la dispersione dello stesso; da non diminuire la visibilità al conducente né impedirgli la libertà dei movimenti nella guida; da non compromettere la stabilità del veicolo; da non mascherare dispositivi di illuminazione e di segnalazione visiva né le targhe di riconoscimento e i segnali fatti col braccio.",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true,
+        "claim": "cs-sistemazione"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-61",
+        "ref": "art. 61 c. 1 lett. a-b",
+        "quote": "Fatto salvo quanto disposto nell'art. 10 e nei commi successivi del presente articolo, ogni veicolo compreso il suo carico deve avere: a) larghezza massima non eccedente 2,55 m … b) altezza massima non eccedente 4 m",
+        "textHash": "c8a8ccc0089836f982c564ea6ec59263044cdd4eb0b49f3c1678784acf336f60",
+        "found": true,
+        "claim": "cs-sagoma-limite"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 2",
+        "quote": "Il carico non deve superare i limiti di sagoma stabiliti dall'art. 61 e non può sporgere longitudinalmente dalla parte anteriore del veicolo; può sporgere longitudinalmente dalla parte posteriore, se costituito da cose indivisibili, fino ai 3/10 della lunghezza del veicolo stesso, purché nei limiti stabiliti dall'art.",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true,
+        "claim": "cs-sporgenza-longitudinale"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 3",
+        "quote": "Fermi restando i limiti massimi di sagoma di cui all'art. 61, comma 1, possono essere trasportate cose che sporgono lateralmente fuori della sagoma del veicolo, purché la sporgenza da ciascuna parte non superi centimetri 30 di distanza dalle luci di posizione anteriori e posteriori. Pali, sbarre, lastre o carichi simili difficilmente percepibili, collocati orizzontalmente, non possono comunque sporgere lateralmente oltre la sagoma propria del veicolo.",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true,
+        "claim": "cs-sporgenza-laterale"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 5",
+        "quote": "È vietato trasportare o trainare cose che striscino sul terreno, anche se in parte sostenute da ruote.",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true,
+        "claim": "cs-strisciare"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 6",
+        "quote": "Se il carico sporge oltre la sagoma propria del veicolo, devono essere adottate tutte le cautele idonee ad evitare pericolo agli altri utenti della strada. In ogni caso la sporgenza longitudinale deve essere segnalata mediante uno o due speciali pannelli quadrangolari, rivestiti di materiale retroriflettente, posti alle estremità della sporgenza",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true,
+        "claim": "cs-cautele-pannello"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-149",
+        "ref": "art. 149 c. 1",
+        "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono.",
+        "textHash": "047aec1b3c32ab889f40d66c90ec530606b0e5cc113c4bb0c4d2d0e1fb9dea9f",
+        "found": true,
+        "claim": "cs-distanza"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 10",
+        "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "cs-sorpasso-curve"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "fattori di sicurezza legati al veicolo, al carico e alle persone trasportate",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 9,
+    "total": 9,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 18725,
+    "outputTokens": 3115,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1222
+  }
+}

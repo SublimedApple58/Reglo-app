@@ -1,0 +1,135 @@
+{
+  "topicSlug": "sosta-dove-mettere-il-veicolo",
+  "chapterNumber": 16,
+  "title": "Fermarsi e sostare: dove mettere il veicolo",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 3, 157, 158; Regolamento art. 135 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 16005, 16006, 16012; figura 240 (piazzola) di un altro argomento, perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "le norme che regolano la circolazione stradale"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "dmv-fermata",
+      "text": "La fermata non deve intralciare la circolazione e durante la fermata il conducente deve essere presente e pronto a ripartire.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. b",
+      "quote": "Durante la fermata, che non deve comunque arrecare intralcio alla circolazione, il conducente deve essere presente e pronto a riprendere la marcia"
+    },
+    {
+      "id": "dmv-cautele",
+      "text": "Durante la sosta e la fermata il conducente deve prendere le opportune cautele per evitare incidenti e impedire l'uso del veicolo senza il suo consenso.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 4",
+      "quote": "Durante la sosta e la fermata il conducente deve adottare le opportune cautele atte a evitare incidenti ed impedire l'uso del veicolo senza il suo consenso."
+    },
+    {
+      "id": "dmv-sosta",
+      "text": "Nella sosta il conducente può allontanarsi dal veicolo.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. c",
+      "quote": "per sosta si intende la sospensione della marcia del veicolo protratta nel tempo, con possibilità di allontanamento da parte del conducente"
+    },
+    {
+      "id": "dmv-margine",
+      "text": "Salvo diversa segnalazione, in fermata o in sosta il veicolo va messo il più vicino possibile al margine destro della carreggiata, parallelo a esso e nel senso di marcia; se non c'è il marciapiede rialzato si lascia ai pedoni uno spazio di almeno un metro.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 2",
+      "quote": "Salvo diversa segnalazione, ovvero nel caso previsto dal comma 4, in caso di fermata o di sosta il veicolo deve essere collocato il più vicino possibile al margine destro della carreggiata, parallelamente ad esso e secondo il senso di marcia. Qualora non esista marciapiede rialzato, deve essere lasciato uno spazio sufficiente per il transito dei pedoni, comunque non inferiore ad un metro."
+    },
+    {
+      "id": "dmv-motore",
+      "text": "Durante la sosta il veicolo deve avere il motore spento.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 2",
+      "quote": "Durante la sosta, il veicolo deve avere il motore spento."
+    },
+    {
+      "id": "dmv-fuori",
+      "text": "Fuori dei centri abitati i veicoli in sosta o in fermata vanno messi fuori della carreggiata, ma non sulle piste ciclabili né, salvo apposita segnalazione, sulle banchine; se è impossibile, si fermano o sostano il più vicino possibile al margine destro della carreggiata, parallelamente e nel senso di marcia.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 3",
+      "quote": "Fuori dei centri abitati, i veicoli in sosta o in fermata devono essere collocati fuori della carreggiata, ma non sulle piste per velocipedi né, salvo che sia appositamente segnalato, sulle banchine. In caso di impossibilità, la fermata e la sosta devono essere effettuate il più vicino possibile al margine destro della carreggiata, parallelamente ad esso e secondo il senso di marcia."
+    },
+    {
+      "id": "dmv-piazzola-def",
+      "text": "La piazzola di sosta è una parte della strada, di lunghezza limitata, esterna alla banchina, destinata alla sosta dei veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 38",
+      "quote": "PIAZZOLA DI SOSTA: parte della strada, di lunghezza limitata, adiacente esternamente alla banchina, destinata alla sosta dei veicoli."
+    },
+    {
+      "id": "dmv-piazzola-segnale",
+      "text": "Il segnale piazzola indica che a lato della carreggiata c'è una piazzola per effettuare una fermata.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 17",
+      "quote": "Il segnale PIAZZOLA (figg. II.328 e II.329) indica l'esistenza di una piazzola a lato della carreggiata per effettuare una fermata."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Che tu ti fermi un attimo o lasci l'auto per ore, la regola di base è una: il veicolo non deve dare fastidio né creare pericolo. Fuori città lo togli dalla carreggiata quando puoi, in città lo accosti a destra."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/240.gif",
+      "name": "Piazzola a lato della carreggiata (fondo blu)",
+      "explanation": "Ti dice che a lato della carreggiata c'è una piazzola, uno spazio fuori dalla carreggiata dove puoi fermarti."
+    },
+    {
+      "type": "heading",
+      "text": "Durante la fermata"
+    },
+    {
+      "type": "text",
+      "text": "In fermata resti al posto di guida, presente e pronto a ripartire: non ti allontani, nemmeno per pochissimo. Se vuoi scendere e andare via, non è più fermata ma sosta, e allora il motore va spento."
+    },
+    {
+      "type": "text",
+      "text": "La fermata non deve intralciare né rallentare il traffico e non deve mettere in pericolo nessuno: prendi le cautele per evitare incidenti. Per questo non ti fermi a chiedere un'informazione a un agente se così blocchi chi viene dietro: non è permesso sempre, solo se non intralci."
+    },
+    {
+      "type": "heading",
+      "text": "In città"
+    },
+    {
+      "type": "text",
+      "text": "Salvo segnali diversi, accosti il più vicino possibile al margine destro, parallelo al bordo e nel senso di marcia. Così fai se c'è il marciapiede rialzato."
+    },
+    {
+      "type": "text",
+      "text": "Se il marciapiede rialzato non c'è, non stai attaccato al bordo: lasci ai pedoni uno spazio per passare di almeno un metro. Vale sia per la fermata sia per la sosta."
+    },
+    {
+      "type": "heading",
+      "text": "Fuori città"
+    },
+    {
+      "type": "text",
+      "text": "Fuori dai centri abitati, quando ti fermi o sosti, porti il veicolo fuori dalla carreggiata, per esempio in una piazzola. Le piste ciclabili restano escluse; le banchine pure, a meno che un segnale lo permetta."
+    },
+    {
+      "type": "text",
+      "text": "Se uscire dalla carreggiata non è possibile, ti fermi o sosti il più vicino possibile al margine destro, parallelo a esso e nel senso di marcia."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "In fermata non ti allontani: sei al volante, pronto a ripartire, senza intralciare.",
+        "Senza marciapiede rialzato lasci almeno un metro ai pedoni.",
+        "Fuori città: fuori dalla carreggiata, ma non sulle piste ciclabili; sulle banchine solo se segnalato.",
+        "Se fuori città non puoi uscire dalla carreggiata, stai il più a destra possibile."
+      ]
+    }
+  ]
+}

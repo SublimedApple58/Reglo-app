@@ -1,0 +1,130 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "circolazione-file-parallele-e-traffico-intenso",
+  "checkedAt": "2026-12-18T23:11:23.116Z",
+  "blocksHash": "70f0a2c10faf320449922969931ea700646fe0175a6e41a9752e4f3ace835732",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 22,
+    "total": 22,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 10,
+    "total": 10,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-144",
+        "ref": "art. 144 c. 1",
+        "quote": "La circolazione per file parallele è ammessa nelle carreggiate ad almeno due corsie per ogni senso di marcia, quando la densità del traffico è tale che i veicoli occupano tutta la parte della carreggiata riservata al loro senso di marcia e si muovono ad una velocità condizionata da quella dei veicoli che precedono",
+        "textHash": "7f1a52353ee2ba133af3f8be79eb0f083fed42b39448163d1fa7c014cc2caaf9",
+        "found": true,
+        "claim": "fp-quando"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-144",
+        "ref": "art. 144 c. 1",
+        "quote": "ovvero in tutti i casi in cui gli agenti del traffico la autorizzano. È ammessa, altresì, lungo il tronco stradale adducente a una intersezione controllata da segnali luminosi o manuali; in tal caso, al segnale di via libera, essa deve continuare anche nell'area di manovra dell'intersezione stessa.",
+        "textHash": "7f1a52353ee2ba133af3f8be79eb0f083fed42b39448163d1fa7c014cc2caaf9",
+        "found": true,
+        "claim": "fp-agenti-incroci"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-144",
+        "ref": "art. 144 c. 2",
+        "quote": "Nella circolazione per file parallele è consentito ai conducenti di veicoli, esclusi i veicoli non a motore ed i ciclomotori, di non mantenersi presso il margine della carreggiata, pur rimanendo in ogni caso nella corsia prescelta.",
+        "textHash": "7f1a52353ee2ba133af3f8be79eb0f083fed42b39448163d1fa7c014cc2caaf9",
+        "found": true,
+        "claim": "fp-corsia"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-144",
+        "ref": "art. 144 c. 3",
+        "quote": "Il passaggio da una corsia all'altra è consentito, previa la necessaria segnalazione, soltanto quando si debba raggiungere la prima corsia di destra per svoltare a destra, o l'ultima corsia di sinistra per svoltare a sinistra, ovvero per effettuare una riduzione di velocità o una volontaria sospensione della marcia al margine della carreggiata, quando ciò non sia vietato.",
+        "textHash": "7f1a52353ee2ba133af3f8be79eb0f083fed42b39448163d1fa7c014cc2caaf9",
+        "found": true,
+        "claim": "fp-cambio"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. b",
+        "quote": "per voltare a sinistra … ovvero quando si trovino su una carreggiata a senso unico di circolazione, tenersi il più possibile sul margine sinistro della carreggiata.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "fp-sinistra-senso-unico"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 1-2",
+        "quote": "per cambiare direzione o corsia, per invertire il senso di marcia, per fare retromarcia, per voltare a destra o a sinistra … segnalare con sufficiente anticipo la loro intenzione. … Le segnalazioni delle manovre devono essere effettuate servendosi degli appositi indicatori luminosi di direzione. Tali segnalazioni devono continuare per tutta la durata della manovra e devono cessare allorché essa è stata completata.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "fp-segnalare"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-149",
+        "ref": "art. 149 c. 1",
+        "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono.",
+        "textHash": "047aec1b3c32ab889f40d66c90ec530606b0e5cc113c4bb0c4d2d0e1fb9dea9f",
+        "found": true,
+        "claim": "fp-distanza"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-156",
+        "ref": "art. 156 c. 1",
+        "quote": "Il dispositivo di segnalazione acustica deve essere usato con la massima moderazione e solamente ai fini della sicurezza stradale.",
+        "textHash": "dec4eb76c63dcd3e45b2e140b66e77ceed3e08afd56370af69e6e08e2c768626",
+        "found": true,
+        "claim": "fp-clacson"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 17",
+        "quote": "CORSIA RISERVATA: corsia di marcia destinata alla circolazione esclusiva di una o solo di alcune categorie di veicoli.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "fp-riservata"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "le norme che regolano la circolazione stradale",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 9,
+    "total": 9,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 17430,
+    "outputTokens": 2903,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1153
+  }
+}

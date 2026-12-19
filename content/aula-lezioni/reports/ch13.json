@@ -1,0 +1,409 @@
+{
+  "gate": "aula-gate-v1",
+  "chapterNumber": 13,
+  "checkedAt": "2026-12-18T23:31:39.872Z",
+  "contentHash": "12e52b7c719edc15fc207b28111f3f67a93f6e983bf5d250fb210dddbec303cd",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "slides": 18,
+  "quotes": {
+    "found": 47,
+    "total": 47,
+    "items": [
+      {
+        "claim": "ppi-principio",
+        "source": "cds-art-140",
+        "ref": "art. 140 c. 1",
+        "quote": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione ed in modo che sia in ogni caso salvaguardata la sicurezza stradale.",
+        "textHash": "f1f40a0375e207eceda098d07af1b819eb8e1d9209d91eff82a256f67683de9b",
+        "found": true
+      },
+      {
+        "claim": "ppi-velocita",
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 1",
+        "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true
+      },
+      {
+        "claim": "ppi-lenta",
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 6",
+        "quote": "Il conducente non deve circolare a velocità talmente ridotta da costituire intralcio o pericolo per il normale flusso della circolazione.",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true
+      },
+      {
+        "claim": "car-come",
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 1",
+        "quote": "Il carico dei veicoli deve essere sistemato in modo da evitare la caduta o la dispersione dello stesso; da non diminuire la visibilità al conducente né impedirgli la libertà dei movimenti nella guida; da non compromettere la stabilità del veicolo; da non mascherare dispositivi di illuminazione e di segnalazione visiva né le targhe di riconoscimento e i segnali fatti col braccio.",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true
+      },
+      {
+        "claim": "car-pannello",
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 6",
+        "quote": "In ogni caso la sporgenza longitudinale deve essere segnalata mediante uno o due speciali pannelli quadrangolari, rivestiti di materiale retroriflettente, posti alle estremità della sporgenza",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true
+      },
+      {
+        "claim": "car-strisce",
+        "source": "reg-art-361",
+        "ref": "art. 361 c. 1",
+        "quote": "I pannelli quadrangolari per segnalare sporgenze longitudinali del carico … Detta superficie deve essere rivestita con materiale retroriflettente a strisce alternate bianche e rosse disposte a 45°.",
+        "textHash": "1634ab42deaa65e173fcf499c5870231991eeff926a0659ce3996556665c6d60",
+        "found": true
+      },
+      {
+        "claim": "car-moto-oggetti",
+        "source": "cds-art-170",
+        "ref": "art. 170 c. 1 e 5",
+        "quote": "Sui motocicli e sui ciclomotori a due ruote … Sui veicoli di cui al comma 1 è vietato trasportare oggetti che non siano solidamente assicurati, che sporgano lateralmente rispetto all'asse del veicolo o longitudinalmente rispetto alla sagoma di esso oltre i cinquanta centimetri, ovvero impediscano o limitino la visibilità al conducente.",
+        "textHash": "fb16fcb3a4b77faffbc6349d09fdcf31239a6670a061bf3e7e3d45994740a27f",
+        "found": true
+      },
+      {
+        "claim": "mdc-destra",
+        "source": "cds-art-143",
+        "ref": "art. 143 c. 1",
+        "quote": "I veicoli devono circolare sulla parte destra della carreggiata e in prossimità del margine destro della medesima, anche quando la strada è libera.",
+        "textHash": "d94d150fec19b71fb03e5f3edac5035eda2bc8bae521df13b9bebaeca77f0dfb",
+        "found": true
+      },
+      {
+        "claim": "mdc-carreggiate",
+        "source": "cds-art-143",
+        "ref": "art. 143 c. 4",
+        "quote": "Quando una strada è divisa in due carreggiate separate, si deve percorrere quella di destra; quando è divisa in tre carreggiate sep- arate, si deve percorrere quella di destra o quella centrale, salvo diversa segnalazione.",
+        "textHash": "d94d150fec19b71fb03e5f3edac5035eda2bc8bae521df13b9bebaeca77f0dfb",
+        "found": true
+      },
+      {
+        "claim": "mdc-corsie",
+        "source": "cds-art-143",
+        "ref": "art. 143 c. 5",
+        "quote": "Salvo diversa segnalazione, quando una carreggiata è a due o più corsie per senso di marcia, si deve percorrere la corsia più libera a destra; la corsia o le corsie di sinistra sono riservate al sorpasso.",
+        "textHash": "d94d150fec19b71fb03e5f3edac5035eda2bc8bae521df13b9bebaeca77f0dfb",
+        "found": true
+      },
+      {
+        "claim": "fp-quando",
+        "source": "cds-art-144",
+        "ref": "art. 144 c. 1",
+        "quote": "La circolazione per file parallele è ammessa nelle carreggiate ad almeno due corsie per ogni senso di marcia, quando la densità del traffico è tale che i veicoli occupano tutta la parte della carreggiata riservata al loro senso di marcia e si muovono ad una velocità condizionata da quella dei veicoli che precedono",
+        "textHash": "7f1a52353ee2ba133af3f8be79eb0f083fed42b39448163d1fa7c014cc2caaf9",
+        "found": true
+      },
+      {
+        "claim": "fp-agenti-incroci",
+        "source": "cds-art-144",
+        "ref": "art. 144 c. 1",
+        "quote": "ovvero in tutti i casi in cui gli agenti del traffico la autorizzano. È ammessa, altresì, lungo il tronco stradale adducente a una intersezione controllata da segnali luminosi o manuali; in tal caso, al segnale di via libera, essa deve continuare anche nell'area di manovra dell'intersezione stessa.",
+        "textHash": "7f1a52353ee2ba133af3f8be79eb0f083fed42b39448163d1fa7c014cc2caaf9",
+        "found": true
+      },
+      {
+        "claim": "fp-cambio",
+        "source": "cds-art-144",
+        "ref": "art. 144 c. 3",
+        "quote": "Il passaggio da una corsia all'altra è consentito, previa la necessaria segnalazione, soltanto quando si debba raggiungere la prima corsia di destra per svoltare a destra, o l'ultima corsia di sinistra per svoltare a sinistra, ovvero per effettuare una riduzione di velocità o una volontaria sospensione della marcia al margine della carreggiata, quando ciò non sia vietato.",
+        "textHash": "7f1a52353ee2ba133af3f8be79eb0f083fed42b39448163d1fa7c014cc2caaf9",
+        "found": true
+      },
+      {
+        "claim": "ccp-assicurarsi",
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 1 lett. a",
+        "quote": "I conducenti che intendono eseguire una manovra per immettersi nel flusso della circolazione, per cambiare direzione o corsia … assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true
+      },
+      {
+        "claim": "ccp-freccia",
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 1-2",
+        "quote": "per cambiare direzione o corsia … segnalare con sufficiente anticipo la loro intenzione. … Le segnalazioni delle manovre devono essere effettuate servendosi degli appositi indicatori luminosi di direzione.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true
+      },
+      {
+        "claim": "ccp-brusche",
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 5",
+        "quote": "Nell'esecuzione delle manovre i conducenti non devono eseguire brusche frenate o rallentare improvvisamente.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true
+      },
+      {
+        "claim": "ccp-strisce",
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 8",
+        "quote": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione.",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true
+      },
+      {
+        "claim": "ccp-attestamento",
+        "source": "reg-art-140",
+        "ref": "art. 140 c. 4",
+        "quote": "Nelle zone di attestamento, in prossimità delle intersezioni, le strisce di separazione delle corsie di marcia devono essere con- tinue, nel tratto immediatamente precedente la striscia di arresto, per una lunghezza minima di 30 m.",
+        "textHash": "21d8d4b4da51b3b4aa19786c7fae6fbbef6987d3ffecc5d15f25b4e95626f06a",
+        "found": true
+      },
+      {
+        "claim": "ccp-frecce",
+        "source": "reg-art-147",
+        "ref": "art. 147 c. 1",
+        "quote": "Sulle strade aventi un numero sufficiente di corsie per consentire la preselezione e l'attestamento dei veicoli in prossimità di una intersezione, le corsie da riservare a determinate manovre, devono essere contrassegnate a mezzo di frecce direzionali di colore bianco.",
+        "textHash": "d2267dad3df820a903c76b41366a5066307f725389a635bc2966d4cc98b0e43e",
+        "found": true
+      },
+      {
+        "claim": "sv-assicurarsi",
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 1",
+        "quote": "per voltare a destra o a sinistra … assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi; b) segnalare con sufficiente anticipo la loro intenzione.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true
+      },
+      {
+        "claim": "sv-freccia",
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 2",
+        "quote": "Le segnalazioni delle manovre devono essere effettuate servendosi degli appositi indicatori luminosi di direzione. Tali segnalazioni devono continuare per tutta la durata della manovra e devono cessare allorché essa è stata completata.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true
+      },
+      {
+        "claim": "sv-sinistra",
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. b",
+        "quote": "per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione, ovvero quando si trovino su una carreggiata a senso unico di circolazione, tenersi il più possibile sul margine sinistro della carreggiata.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true
+      },
+      {
+        "claim": "sv-destra",
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. a",
+        "quote": "I conducenti devono, altresì: … per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true
+      },
+      {
+        "claim": "sv-contromano",
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. b",
+        "quote": "In entrambi i casi i conducenti non devono imboccare l'altra strada contromano e devono usare la massima prudenza",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true
+      },
+      {
+        "claim": "vi-prudenza",
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 1",
+        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true
+      },
+      {
+        "claim": "vi-velocita",
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 3",
+        "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true
+      },
+      {
+        "claim": "vi-verde",
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 9",
+        "quote": "Durante il periodo di accensione della luce verde, i veicoli possono procedere verso tutte le direzioni consentite dalla segnaletica verticale ed orizzontale; in ogni caso i veicoli non possono impegnare l'area di intersezione se i conducenti non hanno la certezza di poterla sgombrare prima dell'accensione della luce rossa",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true
+      },
+      {
+        "claim": "sv-verde-pedoni",
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 9",
+        "quote": "Durante il periodo di accensione della luce verde … i conducenti devono dare sempre la precedenza ai pedoni ed ai ciclisti ai quali sia data contemporaneamente via libera; i conducenti in svolta devono, altresì, dare la precedenza ai veicoli provenienti da destra ed ai veicoli della corrente di traffico nella quale vanno ad immettersi.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true
+      },
+      {
+        "claim": "ps-destra",
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 2",
+        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true
+      },
+      {
+        "claim": "ps-stop",
+        "source": "reg-art-107",
+        "ref": "art. 107 c. 1",
+        "quote": "Il segnale FERMARSI E DARE PRECEDENZA (fig. II.37) deve essere installato nelle intersezioni o nei luoghi che non godono del diritto di precedenza, per indicare ai conducenti l'obbligo di fermarsi, in corrispondenza dell'apposita striscia di arresto, e di dare la precedenza prima di inoltrarsi nell'area dell'intersezione o di immettersi nel flusso della circolazione.",
+        "textHash": "c07eb704a46b66a6e0540e4a3fcceca6fa6cbcdafb146abc09e2b31898e30021",
+        "found": true
+      },
+      {
+        "claim": "ps-rotatoria",
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 6",
+        "quote": "Il segnale di ROTATORIA (fig. II.84) deve essere usato per indicare ai conducenti l'obbligo di circolare secondo il verso indicato dalle frecce.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true
+      },
+      {
+        "claim": "pi-manovre",
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 1",
+        "quote": "I conducenti che intendono eseguire una manovra per immettersi nel flusso della circolazione … ovvero per fermarsi, devono: … a) assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi; … b) segnalare con sufficiente anticipo la loro intenzione.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true
+      },
+      {
+        "claim": "pi-precedenza",
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. c",
+        "quote": "I conducenti devono, altresì: … c) nelle manovre di retromarcia e di immissione nel flusso della circolazione, dare la precedenza ai veicoli in marcia normale.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true
+      },
+      {
+        "claim": "pi-quattro-frecce",
+        "source": "cds-art-151",
+        "ref": "art. 151 c. 1 lett. f",
+        "quote": "segnalazione luminosa di pericolo: il funzionamento simultaneo di tutti gli indicatori luminosi di direzione",
+        "textHash": "d3738f87a93c1b2ff80533f96d709870a0bafe5a705c0fa23f9a1bc004d4bbce",
+        "found": true
+      },
+      {
+        "claim": "pi-cintura",
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 1",
+        "quote": "Il conducente e i passeggeri dei veicoli della categoria L6e … e dei veicoli delle categorie M1, N1, N2 e N3 … muniti di cintura di sicurezza, hanno l'obbligo di utilizzarle in qualsiasi situazione di marcia.",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true
+      },
+      {
+        "claim": "pi-casco",
+        "source": "cds-art-171",
+        "ref": "art. 171 c. 1",
+        "quote": "Durante la marcia, ai conducenti e agli eventuali passeggeri di ciclomotori e motoveicoli è fatto obbligo di indossare e di tenere regolarmente allacciato un casco protettivo",
+        "textHash": "6f7ff8a488f478a8bf889174e32846fffae42523eca1247edbc51b895ca1eb61",
+        "found": true
+      },
+      {
+        "claim": "ri-divieto",
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 6",
+        "quote": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle intersezioni, delle curve e dei dossi.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true
+      },
+      {
+        "claim": "ri-precedenza",
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. c",
+        "quote": "I conducenti devono, altresì: … c) nelle manovre di retromarcia e di immissione nel flusso della circolazione, dare la precedenza ai veicoli in marcia normale.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true
+      },
+      {
+        "claim": "ri-autostrada",
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 1 lett. a e b",
+        "quote": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade di cui all'art. 175, comma 1, è vietato: … a) invertire il senso di marcia e attraversare lo spartitraffico, anche all'altezza dei varchi … b) effettuare la retromarcia, anche sulle corsie per la sosta di emergenza, fatta eccezione per le manovre necessarie nelle aree di servizio o di parcheggio;",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true
+      },
+      {
+        "claim": "ri-ambito",
+        "source": "cds-art-175",
+        "ref": "art. 175 c. 1",
+        "quote": "Le norme del presente articolo e dell'art. 176 si applicano ai veicoli ammessi a circolare sulle autostrade, sulle strade extraurbane principali e su altre strade",
+        "textHash": "66660e07b820cffe62be27431e3f2249b39e484e9df6bb722c9fc11fc1e88472",
+        "found": true
+      },
+      {
+        "claim": "pc-pedoni",
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 4",
+        "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi … quando i pedoni che si trovino sul percorso tardino a scansarsi o diano segni di incertezza",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true
+      },
+      {
+        "claim": "pc-incrociare",
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 3 lett. a e c",
+        "quote": "I conducenti devono spegnere i proiettori di profondità passando a quelli anabbaglianti nei seguenti casi: … a) quando stanno per incrociare altri veicoli … c) in qualsiasi altra circostanza se vi sia pericolo di abbagliare gli altri utenti della strada",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true
+      },
+      {
+        "claim": "pc-sirena",
+        "source": "cds-art-177",
+        "ref": "art. 177 c. 1 e 3",
+        "quote": "autoveicoli e motoveicoli adibiti a servizi di polizia … Chiunque si trovi sulla strada percorsa dai veicoli di cui al comma 1, o sulle strade adiacenti in prossimità degli sbocchi sulla prima, appena udito il segnale acustico supplemetare di allarme, ha l'obbligo di lasciare libero il passo e, se necessario, di fermarsi.",
+        "textHash": "a14d0d2f919a31eacaf55793b063fe3d0234bc16dc070394710a3b87f3185999",
+        "found": true
+      },
+      {
+        "claim": "sr-dotazione",
+        "source": "cds-art-72",
+        "ref": "art. 72 c. 1 lett. d",
+        "quote": "I ciclomotori, i motoveicoli e gli autoveicoli devono essere equipaggiati con: … d) dispositivi retrovisori;",
+        "textHash": "28c40f2fb6bd209792b205597ec77a9b8a5cd66a9da869475142e4132ee003eb",
+        "found": true
+      },
+      {
+        "claim": "sr-preparazione",
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punti 7.1.1 e 7.1.2",
+        "quote": "I candidati devono dimostrare di essere in grado di prepararsi ad una guida sicura, effettuando le operazioni seguenti: … 7.1.1. regolazione del sedile nella corretta posizione di guida; … 7.1.2. regolazione degli specchietti retrovisori",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "claim": "sr-sorpasso",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 2 lett. c",
+        "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … c) che nessun conducente che segue sulla stessa carreggiata o semicarreggiata, ovvero sulla corsia immediatamente alla propria sinistra, qualora la carreggiata o semicarreggiata siano suddivise in corsie, abbia iniziato il sorpasso;",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "ppi-manovra",
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 1",
+        "quote": "I conducenti che intendono eseguire una manovra per immettersi nel flusso della circolazione, per cambiare direzione o corsia … assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada … segnalare con sufficiente anticipo la loro intenzione.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 63,
+    "total": 63,
+    "notSupported": []
+  },
+  "warnings": [
+    "slide incrocio: 21 parole a schermo (riferimento 20)"
+  ],
+  "failures": [],
+  "verifierUsage": {
+    "calls": 2,
+    "inputTokens": 40161,
+    "outputTokens": 5399,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2688
+  }
+}

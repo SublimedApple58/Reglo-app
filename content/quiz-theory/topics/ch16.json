@@ -1,0 +1,160 @@
+{
+  "chapterNumber": 16,
+  "intro": {
+    "slug": "fermata-sosta-arresto-e-partenza",
+    "title": "Fermata, sosta, arresto e partenza",
+    "sources": [
+      "cds-art-157",
+      "cds-art-158",
+      "cds-art-3"
+    ]
+  },
+  "topics": [
+    {
+      "slug": "sosta-arresto-fermata-e-sosta-di-emergenza",
+      "title": "Arresto, fermata, sosta e sosta di emergenza",
+      "codes": [
+        "16004",
+        "16022",
+        "16010"
+      ],
+      "sources": [
+        "cds-art-157",
+        "cds-art-158",
+        "cds-art-3",
+        "cds-art-162",
+        "cds-art-153",
+        "cds-art-176",
+        "reg-art-120"
+      ]
+    },
+    {
+      "slug": "sosta-dove-mettere-il-veicolo",
+      "title": "Fermarsi e sostare: dove mettere il veicolo",
+      "codes": [
+        "16005",
+        "16006",
+        "16012"
+      ],
+      "sources": [
+        "cds-art-157",
+        "cds-art-158",
+        "cds-art-3",
+        "reg-art-135"
+      ]
+    },
+    {
+      "slug": "sosta-stalli-disco-orario-e-parchimetro",
+      "title": "Stalli, disco orario e parchimetro",
+      "codes": [
+        "16001",
+        "16013"
+      ],
+      "sources": [
+        "cds-art-157",
+        "cds-art-7",
+        "reg-art-149",
+        "reg-art-120",
+        "cds-art-188",
+        "reg-art-381"
+      ]
+    },
+    {
+      "slug": "sosta-dove-e-vietata-anche-la-fermata",
+      "title": "Dove è vietata anche la fermata",
+      "codes": [
+        "16007",
+        "16008",
+        "16009"
+      ],
+      "sources": [
+        "cds-art-158",
+        "cds-art-157",
+        "reg-art-120",
+        "cds-art-176",
+        "cds-art-3",
+        "cds-art-44",
+        "reg-art-46"
+      ],
+      "figures": [
+        "084"
+      ]
+    },
+    {
+      "slug": "sosta-vietata-curve-dossi-incroci-e-gallerie",
+      "title": "Sosta vietata: curve, dossi, incroci e gallerie",
+      "codes": [
+        "16014",
+        "16015",
+        "16016",
+        "16020"
+      ],
+      "sources": [
+        "cds-art-158",
+        "cds-art-3",
+        "cds-art-44",
+        "reg-art-120",
+        "cds-art-146",
+        "cds-art-157",
+        "reg-art-85",
+        "reg-art-86",
+        "reg-art-87",
+        "reg-art-135"
+      ]
+    },
+    {
+      "slug": "sosta-vietata-spazi-riservati-e-punti-patente",
+      "title": "Sosta vietata negli spazi riservati e punti della patente",
+      "codes": [
+        "16017",
+        "16018",
+        "16019",
+        "16021"
+      ],
+      "sources": [
+        "cds-art-158",
+        "cds-art-188",
+        "reg-art-381",
+        "reg-art-149",
+        "reg-art-151",
+        "cds-art-3",
+        "cds-art-7",
+        "cds-art-126-bis",
+        "cds-art-157",
+        "reg-art-120",
+        "reg-art-136"
+      ]
+    },
+    {
+      "slug": "partenza-controlli-prima-di-mettersi-alla-guida",
+      "title": "Prima di mettersi alla guida",
+      "codes": [
+        "16003"
+      ],
+      "sources": [
+        "cds-art-169",
+        "cds-art-180",
+        "cds-art-116",
+        "cds-art-79",
+        "cds-art-164",
+        "cds-art-172",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "sosta-veicolo-fermo-in-sicurezza-e-discesa",
+      "title": "Lasciare il veicolo fermo e scendere in sicurezza",
+      "codes": [
+        "16002",
+        "16011",
+        "16023"
+      ],
+      "sources": [
+        "cds-art-157",
+        "cds-art-158",
+        "cds-art-154",
+        "reg-art-89"
+      ]
+    }
+  ]
+}

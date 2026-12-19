@@ -1,0 +1,247 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:08:17.561Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 20722,
+    "outputTokens": 2817,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1253
+  },
+  "answers": [
+    {
+      "id": 95421,
+      "answer": "V",
+      "evidence": "Se chi ti precede non riparte subito, aspetti con pazienza."
+    },
+    {
+      "id": 95422,
+      "answer": "V",
+      "evidence": "Non suoni il clacson per sollecitarlo, né per richiamare chi ti segue: in città è vietato e crea solo nervosismo."
+    },
+    {
+      "id": 95423,
+      "answer": "V",
+      "evidence": "Se ha un problema e puoi farlo senza pericolo, gli dai una mano."
+    },
+    {
+      "id": 95424,
+      "answer": "V",
+      "evidence": "Non suoni il clacson per sollecitarlo, né per richiamare chi ti segue: in città è vietato"
+    },
+    {
+      "id": 95425,
+      "answer": "V",
+      "evidence": "Non lo sorpassi con manovre pericolose"
+    },
+    {
+      "id": 95426,
+      "answer": "F",
+      "evidence": "Non suoni il clacson per sollecitarlo"
+    },
+    {
+      "id": 95427,
+      "answer": "F",
+      "evidence": "né per richiamare chi ti segue: in città è vietato"
+    },
+    {
+      "id": 95428,
+      "answer": "F",
+      "evidence": "non scendi a cercare un vigile"
+    },
+    {
+      "id": 95429,
+      "answer": "F",
+      "evidence": "non fai inversione per uscire dalla fila"
+    },
+    {
+      "id": 95564,
+      "answer": "V",
+      "evidence": "ti prepari a rispettare la precedenza"
+    },
+    {
+      "id": 95565,
+      "answer": "V",
+      "evidence": "Scegli per tempo la corsia della direzione che vuoi prendere"
+    },
+    {
+      "id": 95566,
+      "answer": "V",
+      "evidence": "Metti la freccia con anticipo, anche per girare a destra in città."
+    },
+    {
+      "id": 95567,
+      "answer": "V",
+      "evidence": "In moto o in scooter non ti infili tra le auto ferme: ti metti in fila dietro i veicoli in attesa."
+    },
+    {
+      "id": 95568,
+      "answer": "V",
+      "evidence": "Entri nell'incrocio solo se puoi proseguire e liberarlo, anche con il verde."
+    },
+    {
+      "id": 95569,
+      "answer": "V",
+      "evidence": "Mentre ti avvicini usi la massima prudenza"
+    },
+    {
+      "id": 95570,
+      "answer": "F",
+      "evidence": "chi arriva da destra, salvo segnali diversi, passa prima di te. Non è vero che passi sempre tu."
+    },
+    {
+      "id": 95571,
+      "answer": "F",
+      "evidence": "vicino al margine destro per girare a destra | Non sorpassi vicino all'incrocio"
+    },
+    {
+      "id": 95572,
+      "answer": "F",
+      "evidence": "in città è vietato, salvo pericolo immediato"
+    },
+    {
+      "id": 95573,
+      "answer": "V",
+      "evidence": "niente zig zag e niente cambi di direzione improvvisi, anche se le strisce sono tratteggiate"
+    },
+    {
+      "id": 95574,
+      "answer": "V",
+      "evidence": "niente zig zag e niente cambi di direzione improvvisi"
+    },
+    {
+      "id": 95575,
+      "answer": "V",
+      "evidence": "Vicino all'incrocio e dentro l'incrocio non fai inversione di marcia."
+    },
+    {
+      "id": 95576,
+      "answer": "V",
+      "evidence": "Fuori dai centri abitati non ti fermi e non sosti nell'incrocio e vicino a esso."
+    },
+    {
+      "id": 95577,
+      "answer": "V",
+      "evidence": "Fuori dai centri abitati non ti fermi e non sosti nell'incrocio e vicino a esso."
+    },
+    {
+      "id": 95578,
+      "answer": "V",
+      "evidence": "Se per superarla devi andare nell'altra metà della strada, non puoi."
+    },
+    {
+      "id": 95579,
+      "answer": "F",
+      "evidence": "Gli anabbaglianti li tieni accesi come sul resto della strada."
+    },
+    {
+      "id": 95580,
+      "answer": "F",
+      "evidence": "Non c'è un limite fisso di 60 km/h"
+    },
+    {
+      "id": 95581,
+      "answer": "F",
+      "evidence": "Metti la freccia con anticipo, anche per girare a destra in città."
+    },
+    {
+      "id": 95582,
+      "answer": "F",
+      "evidence": "se l'incrocio è regolato da un semaforo o da un agente"
+    },
+    {
+      "id": 95583,
+      "answer": "F",
+      "evidence": "Con il giallo lampeggiante rallenti e passi con prudenza"
+    },
+    {
+      "id": 95584,
+      "answer": "F",
+      "evidence": "Il clacson fuori città si può usare quando serve a evitare incidenti"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1014,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

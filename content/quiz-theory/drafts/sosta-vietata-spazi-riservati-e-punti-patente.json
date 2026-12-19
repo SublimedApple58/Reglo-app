@@ -1,0 +1,176 @@
+{
+  "topicSlug": "sosta-vietata-spazi-riservati-e-punti-patente",
+  "chapterNumber": 16,
+  "title": "Sosta vietata negli spazi riservati e punti della patente",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 157, 158 (snapshot Normattiva); Regolamento artt. 120, 136, 149, 151; D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 16017, 16018, 16019, 16021, anche per i punti della patente, che la norma salvata non dice (manca la tabella dell'art. 126-bis); figure 445 (stallo per invalidi) e 546 (fermata del bus) dell'argomento 4, 091 (sosta consentita agli invalidi, argomento 3) e 272 (taxi, argomento 9), perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sr-fermata",
+      "text": "La fermata è la temporanea sospensione della marcia, anche dove la sosta non è ammessa, per far salire o scendere persone o per altre esigenze di brevissima durata; durante la fermata il conducente deve essere presente e pronto a ripartire.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. b",
+      "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata. Durante la fermata, che non deve comunque arrecare intralcio alla circolazione, il conducente deve essere presente e pronto a riprendere la marcia"
+    },
+    {
+      "id": "sr-invalidi",
+      "text": "La sosta è vietata negli spazi riservati alla fermata o alla sosta dei veicoli per persone invalide e in corrispondenza degli scivoli o dei raccordi tra marciapiedi e carreggiata usati da quei veicoli.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. g",
+      "quote": "La sosta di un veicolo è inoltre vietata: … g) negli spazi riservati alla fermata o alla sosta dei veicoli per persone invalide di cui all'art. 188 e in corrispondenza degli scivoli o dei raccordi tra i marciapiedi, rampe o corridoi di transito e la carreggiata utilizzati dagli stessi veicoli"
+    },
+    {
+      "id": "sr-stallo-invalidi",
+      "text": "Gli stalli di sosta riservati alle persone invalide sono delimitati da strisce gialle, hanno il loro simbolo sulla pavimentazione e accanto uno spazio libero per aprire lo sportello e salire e scendere dal veicolo.",
+      "source": "reg-art-149",
+      "ref": "art. 149 c. 5",
+      "quote": "Gli stalli di sosta riservati alle persone invalide devono essere delimitati da strisce gialle e contrassegnati sulla pavimentazione dall'apposito simbolo; devono, inoltre, essere affiancati da uno spazio libero necessario per consentire l'apertura dello sportello del veicolo nonché la manovra di entrata e di uscita dal veicolo"
+    },
+    {
+      "id": "sr-segnale-invalidi",
+      "text": "Le eccezioni permanenti al divieto di sosta, solo per i veicoli degli invalidi e per le ambulanze, si indicano con il segnale composito Sosta consentita a particolare categoria.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 2",
+      "quote": "Eccezioni permanenti al divieto di sosta - esclusivamente per i veicoli degli invalidi e per le ambulanze - sono indicate con il segnale composito di SOSTA CONSENTITA A PARTICOLARE CATEGORIA"
+    },
+    {
+      "id": "sr-bus",
+      "text": "La sosta è vietata negli spazi riservati allo stazionamento e alla fermata di autobus, filobus e veicoli su rotaia e, se questi spazi non sono delimitati, a meno di 15 metri dal segnale di fermata; è vietata anche negli spazi riservati ai veicoli in servizio di piazza.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. d",
+      "quote": "La sosta di un veicolo è inoltre vietata: … d) negli spazi riservati allo stazionamento e alla fermata degli autobus, dei filobus e dei veicoli circolanti su rotaia e, ove questi non siano delimitati, a una distanza dal segnale di fermata inferiore a 15 m, nonché negli spazi riservati allo stazionamento dei veicoli in servizio di piazza"
+    },
+    {
+      "id": "sr-fermata-bus",
+      "text": "La fermata dei mezzi pubblici di linea è delimitata da una striscia gialla discontinua e da due strisce trasversali gialle continue; la prima e l'ultima parte possono avere una striscia gialla a zig zag; dentro c'è la scritta BUS, e nella zona di fermata la sosta è vietata.",
+      "source": "reg-art-151",
+      "ref": "art. 151 c. 1, 3, 4, 5",
+      "quote": "Le strisce di delimitazione della fermata dei veicoli in servizio di trasporto pubblico collettivo di linea sono costituite da una striscia longitudinale gialla discontinua … e da due strisce trasversali gialle continue … La prima e l'ultima parte possono essere evidenziate mediante tracciamento di una striscia gialla a zig zag … Sulla pavimentazione all'interno della zona di fermata deve essere apposta l'iscrizione BUS. … Nelle zone di fermata è vietata la sosta dei veicoli."
+    },
+    {
+      "id": "sr-taxi",
+      "text": "Il segnale Taxi indica un'area di sosta riservata alle autovetture in servizio pubblico, delimitata da strisce gialle con la scritta TAXI.",
+      "source": "reg-art-136",
+      "ref": "art. 136 c. 18",
+      "quote": "Il segnale TAXI (fig. II.375) indica l'ubicazione di un'area di sosta riservata alle autovetture in servizio pubblico. L'area è delimitata da strisce gialle, integrata da iscrizioni orizzontali \"TAXI\"."
+    },
+    {
+      "id": "sr-altri-veicoli",
+      "text": "La sosta è vietata dove impedisce di accedere a un altro veicolo regolarmente in sosta o di spostare veicoli in sosta, e in seconda fila, salvo che si tratti di veicoli a due ruote.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. b, c",
+      "quote": "La sosta di un veicolo è inoltre vietata: … b) dovunque venga impedito di accedere ad un altro veicolo regolarmente in sosta, oppure lo spostamento di veicoli in sosta; c) in seconda fila, salvo che si tratti di veicoli a due ruote"
+    },
+    {
+      "id": "sr-mercato",
+      "text": "La sosta è vietata sulle aree destinate al mercato e ai veicoli per il carico e lo scarico di cose, nelle ore stabilite, e sulle banchine, salvo diversa segnalazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. e, f",
+      "quote": "La sosta di un veicolo è inoltre vietata: … e) sulle aree destinate al mercato e ai veicoli per il carico e lo scarico di cose, nelle ore stabilite; f) sulle banchine, salvo diversa segnalazione"
+    },
+    {
+      "id": "sr-corsie-zone",
+      "text": "La sosta è vietata nelle corsie o carreggiate riservate ai mezzi pubblici, nelle aree pedonali urbane e, per i veicoli non autorizzati, nelle zone a traffico limitato.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. h, i, l",
+      "quote": "La sosta di un veicolo è inoltre vietata: … h) nelle corsie o carreggiate riservate ai mezzi pubblici; i) nelle aree pedonali urbane; l) nelle zone a traffico limitato per i veicoli non autorizzati"
+    },
+    {
+      "id": "sr-emergenza-cassonetti",
+      "text": "La sosta è vietata negli spazi per impianti o attrezzature dei servizi di emergenza o di igiene pubblica indicati dalla segnaletica, e davanti ai cassonetti dei rifiuti urbani.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. m, n",
+      "quote": "La sosta di un veicolo è inoltre vietata: … m) negli spazi asserviti ad impianti o attrezzature destinate a servizi di emergenza o di igiene pubblica indicati dalla apposita segnaletica; n) davanti ai cassonetti dei rifiuti urbani o contenitori analoghi"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Alcuni spazi sono riservati: a persone con disabilità, bus, taxi, mezzi pubblici, mercato, carico e scarico. Lì la sosta è vietata a tutti gli altri, anche breve: non ti salvano le quattro frecce, il disco orario o l'ora notturna."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/445.gif",
+      "caption": "Stallo per persone invalide: strisce gialle, simbolo e, a fianco, una zona a strisce gialle diagonali"
+    },
+    {
+      "type": "heading",
+      "text": "Persone con disabilità"
+    },
+    {
+      "type": "text",
+      "text": "Lo stallo per le persone invalide ha le strisce gialle, il simbolo a terra e accanto uno spazio libero per aprire lo sportello e salire o scendere. Non sosti nello stallo, neanche per poco, né davanti agli scivoli che collegano marciapiede e strada."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/091.gif",
+      "name": "Sosta consentita a particolare categoria (divieto di sosta con P e simbolo della carrozzina)",
+      "explanation": "È un'eccezione permanente al divieto di sosta a favore dei veicoli degli invalidi, indicati dal simbolo della carrozzina."
+    },
+    {
+      "type": "heading",
+      "text": "Bus, taxi, corsie riservate"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/546.gif",
+      "caption": "Fermata del bus: zig zag gialli alle estremità, linea gialla tratteggiata, scritta BUS"
+    },
+    {
+      "type": "text",
+      "text": "Non sosti alla fermata di autobus, filobus e tram. Se la fermata non è disegnata a terra, stai ad almeno 15 metri dal palo della fermata. Non sosti nemmeno nelle corsie o carreggiate riservate ai mezzi pubblici, a nessuna ora."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/272.gif",
+      "name": "Taxi (scritta nera su fondo arancio)",
+      "explanation": "Indica un'area di sosta riservata ai taxi, delimitata da strisce gialle con la scritta TAXI."
+    },
+    {
+      "type": "text",
+      "text": "Lo spazio dei taxi (veicoli in servizio di piazza) è vietato agli altri, anche per poco. Lo stesso per l'area del mercato e per quella del carico e scarico delle merci, nelle ore indicate."
+    },
+    {
+      "type": "heading",
+      "text": "Altri veicoli e zone"
+    },
+    {
+      "type": "text",
+      "text": "Non sosti dove chiudi un'auto parcheggiata e le impedisci di uscire o di salirci. La doppia fila è vietata alle auto: non basta accendere le quattro frecce né lasciare spazio a due file di veicoli. Non sosti sulle banchine, salvo un segnale che lo permetta."
+    },
+    {
+      "type": "text",
+      "text": "Nelle aree pedonali non sosti, neanche per poco. Nelle zone a traffico limitato sosti solo se sei autorizzato. Niente sosta negli spazi segnalati per i servizi di emergenza o di igiene, né davanti ai cassonetti; lì però puoi fermarti un attimo, restando al volante, per far scendere qualcuno."
+    },
+    {
+      "type": "heading",
+      "text": "Punti della patente"
+    },
+    {
+      "type": "text",
+      "text": "Alcune di queste soste, oltre alla multa, ti tolgono punti dalla patente: negli spazi per bus, filobus e tram o a meno di 15 metri dalla fermata, negli stalli e davanti agli scivoli per le persone invalide, nelle corsie dei mezzi pubblici. La patente non viene sospesa."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Negli spazi riservati la sosta è vietata anche se breve, con le quattro frecce o con il disco orario.",
+        "Fermata del bus non disegnata a terra: niente sosta a meno di 15 metri dal palo.",
+        "Bus, persone invalide e corsie dei mezzi pubblici: multa e punti tolti.",
+        "Cassonetti: vietata la sosta, non la fermata."
+      ]
+    }
+  ]
+}

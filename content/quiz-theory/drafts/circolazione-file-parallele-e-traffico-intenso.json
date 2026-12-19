@@ -1,0 +1,146 @@
+{
+  "topicSlug": "circolazione-file-parallele-e-traffico-intenso",
+  "chapterNumber": 13,
+  "title": "File parallele e traffico intenso",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 3, 143, 144, 149, 154, 156 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 13012, 13022 con le figure 550, 554, 502, per la condotta nel traffico intenso che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "le norme che regolano la circolazione stradale"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "fp-quando",
+      "text": "La circolazione per file parallele è ammessa sulle carreggiate con almeno due corsie per senso di marcia quando il traffico è così denso che i veicoli occupano tutta la parte della carreggiata riservata al loro senso e la loro velocità dipende da quella di chi li precede.",
+      "source": "cds-art-144",
+      "ref": "art. 144 c. 1",
+      "quote": "La circolazione per file parallele è ammessa nelle carreggiate ad almeno due corsie per ogni senso di marcia, quando la densità del traffico è tale che i veicoli occupano tutta la parte della carreggiata riservata al loro senso di marcia e si muovono ad una velocità condizionata da quella dei veicoli che precedono"
+    },
+    {
+      "id": "fp-agenti-incroci",
+      "text": "La circolazione per file parallele è ammessa anche quando gli agenti del traffico la autorizzano e lungo il tratto di strada che porta a un incrocio controllato da segnali luminosi o manuali, dove continua anche dentro l'incrocio al via libera.",
+      "source": "cds-art-144",
+      "ref": "art. 144 c. 1",
+      "quote": "ovvero in tutti i casi in cui gli agenti del traffico la autorizzano. È ammessa, altresì, lungo il tronco stradale adducente a una intersezione controllata da segnali luminosi o manuali; in tal caso, al segnale di via libera, essa deve continuare anche nell'area di manovra dell'intersezione stessa."
+    },
+    {
+      "id": "fp-corsia",
+      "text": "Nella circolazione per file parallele i conducenti, esclusi quelli dei veicoli non a motore e dei ciclomotori, possono non tenersi presso il margine, ma restano in ogni caso nella corsia scelta.",
+      "source": "cds-art-144",
+      "ref": "art. 144 c. 2",
+      "quote": "Nella circolazione per file parallele è consentito ai conducenti di veicoli, esclusi i veicoli non a motore ed i ciclomotori, di non mantenersi presso il margine della carreggiata, pur rimanendo in ogni caso nella corsia prescelta."
+    },
+    {
+      "id": "fp-cambio",
+      "text": "Nella circolazione per file parallele si passa da una corsia all'altra, dopo averlo segnalato, solo per raggiungere la prima corsia di destra per svoltare a destra o l'ultima di sinistra per svoltare a sinistra, oppure per rallentare o fermarsi al margine quando non è vietato.",
+      "source": "cds-art-144",
+      "ref": "art. 144 c. 3",
+      "quote": "Il passaggio da una corsia all'altra è consentito, previa la necessaria segnalazione, soltanto quando si debba raggiungere la prima corsia di destra per svoltare a destra, o l'ultima corsia di sinistra per svoltare a sinistra, ovvero per effettuare una riduzione di velocità o una volontaria sospensione della marcia al margine della carreggiata, quando ciò non sia vietato."
+    },
+    {
+      "id": "fp-sinistra-senso-unico",
+      "text": "Per voltare a sinistra su una carreggiata a senso unico il conducente deve tenersi il più possibile sul margine sinistro.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. b",
+      "quote": "per voltare a sinistra … ovvero quando si trovino su una carreggiata a senso unico di circolazione, tenersi il più possibile sul margine sinistro della carreggiata."
+    },
+    {
+      "id": "fp-segnalare",
+      "text": "Chi vuole voltare a destra o a sinistra o cambiare corsia deve segnalare con sufficiente anticipo la sua intenzione, con gli indicatori di direzione; la segnalazione dura per tutta la manovra e cessa quando è completata.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 1-2",
+      "quote": "per cambiare direzione o corsia, per invertire il senso di marcia, per fare retromarcia, per voltare a destra o a sinistra … segnalare con sufficiente anticipo la loro intenzione. … Le segnalazioni delle manovre devono essere effettuate servendosi degli appositi indicatori luminosi di direzione. Tali segnalazioni devono continuare per tutta la durata della manovra e devono cessare allorché essa è stata completata."
+    },
+    {
+      "id": "fp-distanza",
+      "text": "Durante la marcia si tiene dal veicolo che precede una distanza di sicurezza tale da garantire in ogni caso l'arresto tempestivo.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    },
+    {
+      "id": "fp-clacson",
+      "text": "Il clacson si usa con la massima moderazione e solo ai fini della sicurezza stradale.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 1",
+      "quote": "Il dispositivo di segnalazione acustica deve essere usato con la massima moderazione e solamente ai fini della sicurezza stradale."
+    },
+    {
+      "id": "fp-riservata",
+      "text": "La corsia riservata è destinata alla circolazione esclusiva di una o solo di alcune categorie di veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 17",
+      "quote": "CORSIA RISERVATA: corsia di marcia destinata alla circolazione esclusiva di una o solo di alcune categorie di veicoli."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Marciare per file parallele vuol dire procedere affiancati, ognuno nella sua corsia, senza stare vicino al margine destro. Servono almeno due corsie nel tuo senso di marcia, anche su una sola carreggiata. È ammesso, non obbligatorio, e solo in tre casi."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/550.gif",
+      "caption": "Carreggiata con due corsie per ogni senso di marcia: col traffico intenso puoi viaggiare per file parallele."
+    },
+    {
+      "type": "heading",
+      "text": "I tre casi"
+    },
+    {
+      "type": "text",
+      "text": "Primo: il traffico è così intenso che i veicoli occupano tutte le corsie del tuo senso e vanno alla velocità di chi li precede. Secondo: lo autorizzano gli agenti del traffico. Terzo: sei nel tratto che porta a un incrocio regolato da semaforo o da agenti; al verde le file continuano anche dentro l'incrocio."
+    },
+    {
+      "type": "text",
+      "text": "Fuori da questi casi no: non a un incrocio senza semaforo né agenti, non in città in qualunque condizione, non sempre solo perché ci sono due corsie per senso. Nemmeno con tre corsie per senso è un obbligo."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/554.gif",
+      "caption": "Carreggiata a tre corsie A, B, C: se è a senso unico, col traffico intenso puoi marciare per file parallele."
+    },
+    {
+      "type": "text",
+      "text": "Su una strada a due corsie a doppio senso, una per senso, le file parallele non ci sono mai: la corsia di sinistra è di chi arriva."
+    },
+    {
+      "type": "heading",
+      "text": "Dentro la fila"
+    },
+    {
+      "type": "text",
+      "text": "Resti nella tua corsia. Ne cambi solo per andare nella prima corsia di destra se svolti a destra, nell'ultima di sinistra se svolti a sinistra, o per rallentare e fermarti al margine. Prima metti la freccia, con anticipo, e la spegni a manovra finita: non la tieni accesa solo perché stai nella corsia di sinistra."
+    },
+    {
+      "type": "text",
+      "text": "Su un senso unico, per svoltare a sinistra non entri in una corsia qualsiasi: ti porti sul margine sinistro. I ciclomotori restano vicino al margine. Le moto non passano tra le auto affiancate: anche loro restano nella corsia."
+    },
+    {
+      "type": "heading",
+      "text": "Nel traffico intenso"
+    },
+    {
+      "type": "text",
+      "text": "Adegui la velocità a quella della corrente nella tua corsia e tieni sempre la distanza di sicurezza. Non saltare da una corsia all'altra cercando la più libera, non entrare nelle corsie riservate a bus e taxi anche se vuote, non accendere le quattro frecce e non suonare il clacson per far accelerare chi ti precede."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "File parallele: traffico intenso, agenti, o verso un incrocio con semaforo o agenti.",
+        "Servono almeno due corsie per senso; ammesse, mai obbligatorie.",
+        "Cambi corsia solo per svoltare o fermarti, con la freccia.",
+        "Niente corsie riservate, niente clacson, niente quattro frecce."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "ingombro-triangolo-e-giubbotto-retroriflettente",
+  "checkedAt": "2026-12-19T00:24:47.454Z",
+  "blocksHash": "0fac4a9daa5372e07e98cf3ae66d6b691856ed7cb3fce521a159e79c4af8b940",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 30,
+    "total": 30,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 12,
+    "total": 12,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-162",
+        "ref": "art. 162 c. 2",
+        "quote": "Il segnale mobile di pericolo è di forma triangolare, rivestito di materiale retroriflettente e munito di un apposito sostegno che ne consenta l'appoggio sul piano stradale in posizione pressoché verticale in modo da garantirne la visibilità.",
+        "textHash": "d03cf1f60930c3accaf0287989d6aeb74861e24ceb837089c97aff54ae9866c4",
+        "found": true,
+        "claim": "tg-forma"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-72",
+        "ref": "art. 72 c. 2 lett. b",
+        "quote": "Gli autoveicoli devono altresì essere equipaggiati con: … b) segnale mobile di pericolo di cui all'art. 162",
+        "textHash": "28c40f2fb6bd209792b205597ec77a9b8a5cd66a9da869475142e4132ee003eb",
+        "found": true,
+        "claim": "tg-equipaggiamento"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-358",
+        "ref": "art. 358 c. 1",
+        "quote": "Il segnale mobile di pericolo indicato nell'articolo 162, comma 2, del codice , che fa parte dell'equipaggiamento dei veicoli, ai sensi dell'articolo 72, comma 2, del codice, riproduce, con dimensioni ridotte a due terzi, il tipo piccolo del segnale ALTRI PERICOLI",
+        "textHash": "008c3f453f762d164651fe2b212135e771ad406534ac40033a92f321646553e0",
+        "found": true,
+        "claim": "tg-altri-pericoli"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-162",
+        "ref": "art. 162 c. 1",
+        "quote": "fuori dei centri abitati i veicoli, esclusi i velocipedi, i ciclomotori a due ruote e i motocicli, che per qualsiasi motivo siano fermi sulla carreggiata, di notte quando manchino o sianoinefficienti le luci posteriori di posizione o di emergenza e, in ogni caso, anche di giorno, quando non possono essere scorti a sufficiente distanza da coloro che sopraggiungono da tergo, devono essere presegnalati con il segnale mobile di pericolo",
+        "textHash": "d03cf1f60930c3accaf0287989d6aeb74861e24ceb837089c97aff54ae9866c4",
+        "found": true,
+        "claim": "tg-quando"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-161",
+        "ref": "art. 161 c. 1 e 3",
+        "quote": "Nel caso di ingombro della carreggiata per avaria del veicolo, per caduta del carico … l'utente deve provvedere a segnalare il pericolo o l'intralcio agli utenti mediante il segnale di cui all'art. 162 o in mancanza con altri mezzi idonei",
+        "textHash": "ac35b6624839a6d07130f3d486409f12b23d4409fcf5c434a04be6298b23d891",
+        "found": true,
+        "claim": "tg-carico"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-357",
+        "ref": "art. 357 c. 1 lett. a",
+        "quote": "Tutti i veicoli indicati dall'articolo 162, comma 1, del codice, fermi su una carreggiata fuori dei centri abitati, ed ogni carico accidentalmente caduto su di essa, devono essere presegnalati … di giorno, quando il veicolo od il carico non siano nettamente visibili a una distanza di 100 m da parte del conducente di un veicolo sopraggiungente da tergo",
+        "textHash": "d4b44c9fb88f771c38e8622f24b77c15cd8b0852baff606072a7431d1b0596bd",
+        "found": true,
+        "claim": "tg-cento-metri"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-357",
+        "ref": "art. 357 c. 2",
+        "quote": "l'utente deve porre il segnale sulla pavimentazione stradale, dietro al veicolo od all'ostacolo da presegnalare, ad una distanza longitudinale di almeno 50 m, tale che in ogni circostanza, esso possa essere pienamente visibile, ad una distanza di 100 m, dai conducenti dei veicoli sopraggiungenti. Nel caso di intersezione a distanza inferiore ai 50 m, il segnale va collocato nella posizione più idonea per essere avvistato.",
+        "textHash": "d4b44c9fb88f771c38e8622f24b77c15cd8b0852baff606072a7431d1b0596bd",
+        "found": true,
+        "claim": "tg-distanza"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-357",
+        "ref": "art. 357 c. 3",
+        "quote": "Il segnale deve essere situato sulla corsia occupata dal veicolo fermo o dall'ostacolo ad una distanza non inferiore ad 1 m dal bordo esterno della carreggiata con la superficie rifrangente rivolta verso i veicoli che sopraggiungono.",
+        "textHash": "d4b44c9fb88f771c38e8622f24b77c15cd8b0852baff606072a7431d1b0596bd",
+        "found": true,
+        "claim": "tg-corsia"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 7 lett. b",
+        "quote": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo: … b) durante il tempo necessario a collocare e riprendere il segnale mobile di pericolo",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "tg-quattro-frecce"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-162",
+        "ref": "art. 162 c. 4-ter",
+        "quote": "nei casi indicati al comma 1 è fatto divieto al conducente di scendere dal veicolo e circolare sulla strada senza avere indossato giubbotto o bretelle retroriflettenti ad alta visibilità. Tale obbligo sussiste anche se il veicolo si trova sulle corsie di emergenza o sulle piazzole di sosta.",
+        "textHash": "d03cf1f60930c3accaf0287989d6aeb74861e24ceb837089c97aff54ae9866c4",
+        "found": true,
+        "claim": "tg-giubbotto"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-162",
+        "ref": "art. 162 c. 4-bis",
+        "quote": "durante le operazioni di presegnalazione con il segnale mobile di pericolo devono essere utilizzati dispositivi retroriflettenti di protezione individuale per rendere visibile il soggetto che opera. Con decreto del Ministero delle infrastrutture e dei trasporti sono stabilite le caratteristiche tecniche e le modalità di approvazione di tali dispositivi.",
+        "textHash": "d03cf1f60930c3accaf0287989d6aeb74861e24ceb837089c97aff54ae9866c4",
+        "found": true,
+        "claim": "tg-visibile"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "regole generali di comportamento in caso di incidente (collocazione dei segnali di pericolo e segnalazione dell'incidente)",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 13,
+    "total": 13,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 24321,
+    "outputTokens": 3839,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1604
+  }
+}

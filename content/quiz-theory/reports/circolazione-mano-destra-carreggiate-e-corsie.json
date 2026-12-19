@@ -1,0 +1,175 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "circolazione-mano-destra-carreggiate-e-corsie",
+  "checkedAt": "2026-12-18T23:10:10.959Z",
+  "blocksHash": "6421e680a02e3ad7e64f3957f233336179cfc11e75f09b18f8a1c3ab78e31ace",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 30,
+    "total": 30,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 15,
+    "total": 15,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-143",
+        "ref": "art. 143 c. 1",
+        "quote": "I veicoli devono circolare sulla parte destra della carreggiata e in prossimità del margine destro della medesima, anche quando la strada è libera.",
+        "textHash": "d94d150fec19b71fb03e5f3edac5035eda2bc8bae521df13b9bebaeca77f0dfb",
+        "found": true,
+        "claim": "mdc-destra"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-143",
+        "ref": "art. 143 c. 2",
+        "quote": "I veicoli sprovvisti di motore e gli animali devono essere tenuti il più vicino possibile al margine destro della carreggiata.",
+        "textHash": "d94d150fec19b71fb03e5f3edac5035eda2bc8bae521df13b9bebaeca77f0dfb",
+        "found": true,
+        "claim": "mdc-animali"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-143",
+        "ref": "art. 143 c. 2-3",
+        "quote": "devono essere tenuti il più vicino possibile al margine destro della carreggiata. … La disposizione del comma 2 si applica anche agli altri veicoli quando si incrociano ovvero percorrono una curva o un raccordo convesso, a meno che circolino su strade a due carreggiate separate o su una carreggiata ad almeno due corsie per ogni senso di marcia o su una carreggiata a senso unico di circolazione.",
+        "textHash": "d94d150fec19b71fb03e5f3edac5035eda2bc8bae521df13b9bebaeca77f0dfb",
+        "found": true,
+        "claim": "mdc-incrocio-dosso"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 41",
+        "quote": "RACCORDO CONVESSO (DOSSO): raccordo tra due livellette contigue di diversa pendenza che si intersecano al di sopra della superficie stradale.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "mdc-dosso"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-143",
+        "ref": "art. 143 c. 4",
+        "quote": "Quando una strada è divisa in due carreggiate separate, si deve percorrere quella di destra; quando è divisa in tre carreggiate sep- arate, si deve percorrere quella di destra o quella centrale, salvo diversa segnalazione.",
+        "textHash": "d94d150fec19b71fb03e5f3edac5035eda2bc8bae521df13b9bebaeca77f0dfb",
+        "found": true,
+        "claim": "mdc-carreggiate"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-143",
+        "ref": "art. 143 c. 5",
+        "quote": "Salvo diversa segnalazione, quando una carreggiata è a due o più corsie per senso di marcia, si deve percorrere la corsia più libera a destra; la corsia o le corsie di sinistra sono riservate al sorpasso.",
+        "textHash": "d94d150fec19b71fb03e5f3edac5035eda2bc8bae521df13b9bebaeca77f0dfb",
+        "found": true,
+        "claim": "mdc-corsie"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-144",
+        "ref": "art. 144 c. 1",
+        "quote": "La circolazione per file parallele è ammessa nelle carreggiate ad almeno due corsie per ogni senso di marcia, quando la densità del traffico è tale che i veicoli occupano tutta la parte della carreggiata riservata al loro senso di marcia … ovvero in tutti i casi in cui gli agenti del traffico la autorizzano. È ammessa, altresì, lungo il tronco stradale adducente a una intersezione controllata da segnali luminosi o manuali",
+        "textHash": "7f1a52353ee2ba133af3f8be79eb0f083fed42b39448163d1fa7c014cc2caaf9",
+        "found": true,
+        "claim": "mdc-file"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-144",
+        "ref": "art. 144 c. 2",
+        "quote": "Nella circolazione per file parallele è consentito ai conducenti di veicoli, esclusi i veicoli non a motore ed i ciclomotori, di non mantenersi presso il margine della carreggiata, pur rimanendo in ogni caso nella corsia prescelta.",
+        "textHash": "7f1a52353ee2ba133af3f8be79eb0f083fed42b39448163d1fa7c014cc2caaf9",
+        "found": true,
+        "claim": "mdc-file-ciclomotori"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. b",
+        "quote": "per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata … ovvero quando si trovino su una carreggiata a senso unico di circolazione, tenersi il più possibile sul margine sinistro della carreggiata.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "mdc-sinistra"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 17",
+        "quote": "CORSIA RISERVATA: corsia di marcia destinata alla circolazione esclusiva di una o solo di alcune categorie di veicoli.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "mdc-riservata"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 39",
+        "quote": "PISTA CICLABILE: parte longitudinale della strada, opportunamente delimitata, riservata alla circolazione dei velocipedi.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "mdc-ciclabile"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 15",
+        "quote": "CORSIA DI EMERGENZA: corsia, adiacente alla carreggiata, destinata alle soste di emergenza, al transito dei veicoli di soccorso ed, eccezionalmente, al movimento dei pedoni",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "mdc-emergenza"
+      },
+      {
+        "index": 1012,
+        "source": "cds-art-175",
+        "ref": "art. 175 c. 1",
+        "quote": "Le norme del presente articolo e dell'art. 176 si applicano ai veicoli ammessi a circolare sulle autostrade, sulle strade extraurbane principali",
+        "textHash": "66660e07b820cffe62be27431e3f2249b39e484e9df6bb722c9fc11fc1e88472",
+        "found": true,
+        "claim": "mdc-extraurbane"
+      },
+      {
+        "index": 1013,
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 1 e 5",
+        "quote": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade di cui all'art. 175, comma 1, è vietato … Sulle carreggiate, sulle rampe e sugli svincoli è vietato sostare o solo fermarsi, fuorché in situazioni d'emergenza dovute a malessere degli occupanti del veicolo o ad inefficienza del veicolo medesimo",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true,
+        "claim": "mdc-sosta"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "le norme che regolano la circolazione stradale",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 14,
+    "total": 14,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 22075,
+    "outputTokens": 3978,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1598
+  }
+}

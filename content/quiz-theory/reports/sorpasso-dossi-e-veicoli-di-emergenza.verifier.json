@@ -1,0 +1,132 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:31:45.204Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 15930,
+    "outputTokens": 2536,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1
+  },
+  "answers": [
+    {
+      "id": 96230,
+      "answer": "V",
+      "evidence": "il sorpasso è consentito: sulle strade e sulle carreggiate a senso unico"
+    },
+    {
+      "id": 96231,
+      "answer": "V",
+      "evidence": "il sorpasso è consentito: sulle strade e sulle carreggiate a senso unico"
+    },
+    {
+      "id": 96232,
+      "answer": "V",
+      "evidence": "sulle strade con almeno due corsie per senso di marcia, con le corsie segnate a terra"
+    },
+    {
+      "id": 96233,
+      "answer": "V",
+      "evidence": "sulle strade a due carreggiate separate"
+    },
+    {
+      "id": 96234,
+      "answer": "V",
+      "evidence": "Mai accodarsi a un'ambulanza in emergenza per avanzare più in fretta."
+    },
+    {
+      "id": 96236,
+      "answer": "F",
+      "evidence": "Il divieto vale anche per i veicoli lenti, come un carro trainato da animali | Dosso su strada a doppio senso con una corsia per senso: nessun sorpasso, nemmeno di carri"
+    },
+    {
+      "id": 96237,
+      "answer": "F",
+      "evidence": "Nemmeno «in scia», cioè accodandoti a chi sta già sorpassando"
+    },
+    {
+      "id": 96238,
+      "answer": "F",
+      "evidence": "anche per un autobus fermo alla fermata: superare un veicolo fermo in carreggiata è comunque un sorpasso"
+    },
+    {
+      "id": 96239,
+      "answer": "F",
+      "evidence": "Dosso su strada a senso unico, a carreggiate separate o con due corsie per senso: il sorpasso è consentito."
+    },
+    {
+      "id": 96240,
+      "answer": "F",
+      "evidence": "né perché chi ti precede ha messo la freccia a destra per accostare: lo superi a sinistra, con prudenza"
+    },
+    {
+      "id": 96241,
+      "answer": "F",
+      "evidence": "Non c'è un divieto di sorpasso all'uscita di un parcheggio pubblico"
+    },
+    {
+      "id": 96242,
+      "answer": "F",
+      "evidence": "Se dalla tua parte c'è la tratteggiata, la puoi oltrepassare e sorpassare"
+    },
+    {
+      "id": 96243,
+      "answer": "F",
+      "evidence": "Il tram che marcia al centro della carreggiata, invece, si sorpassa proprio a destra"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}
