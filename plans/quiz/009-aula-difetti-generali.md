@@ -40,7 +40,16 @@ I casi che richiedono di cambiare i dati di una scena si elencano per l'altro te
   - Sala quiz ch16 t06 «BUS»: lo risolve la figura inquadrata della fase 2, da verificare nella cattura.
   - Sala quiz ch22: «Se l'incidente è legato a come guidavi…» resta solo in «Ferite, emorragie e occhi»; riscritte le aperture di `shock-e-incoscienza` e `fratture-torace-e-ustioni` (bozze). Gate su dev in corso, poi `publish-from-files.ts --topic` su staging; prod solo al via.
 - **Fase 3, altro**: pillole mai sovrapposte (`lib/aula/scene-pills.ts`, si sposta solo 22-incosciente); soccorritore intero inginocchiato dietro al ferito (`Rescuer`: corpo dietro, braccio col gomito e mano sopra), in emorragia e incosciente; figure della sala quiz a tutta colonna (max 560×440). Gate dei due temi del ch22 passato su dev (31/31 e 21/21, `claude -p` in abbonamento) e pubblicato su staging (backup in `.claude-backups/piano008-publish-…T0449` e `…T0450`).
-- **Prossimo passo**: fase 4. Merge di origin/staging (tenere entrambe le parti, `Scene.tsx` del fase 7), test, catture delle 50 scene a 1440 e della sala quiz, prima|dopo, HIRO_PRONTO_SHIP. In prod, al via: `publish-from-files.ts --topic shock-e-incoscienza` e `fratture-torace-e-ustioni` con `.env.prod`.
+- **Fatto, fase 4** (19/12):
+  - Merge di origin/staging (ced5313d, con 25eaa4f7 della fase 7), senza conflitti. `ALL` ha 29 voci, nessun SignGlyph doppio, `AULA_LESSON_CHAPTERS` va da 1 a 25.
+  - Typecheck e lint puliti. Test unit 2698/2699: fallisce solo portal-variant, che rilanciato da solo passa 7/7.
+  - Catture con la build di produzione locale, argomenti 1-25, in `/tmp/hiro-anteprime/aula-lezioni/qa-generali/finale/`.
+    - Aula: 810 stati; 0 errori in console, 0 etichette tagliate, 0/85 tavole vuote a fine scena.
+    - Sala quiz: 0 errori.
+    - «FIGURA_SENZA_IMMAGINE» e «MINIATURA_VUOTA» sono falsi allarmi: lo script cerca `img`, ma ora la figura è `svg.qfig`. Ricontrollato a occhio.
+  - Fogli prima|dopo: Aula `finale/prima-dopo-01..11.png` (55 scene), sala quiz `finale/sala-prima-dopo-01..06.png`.
+  - Postazione di staging revocata, server :3637 spento.
+- **Prossimo passo**: al via di Hiro: `git fetch`, `merge-base --is-ancestor origin/staging HEAD`, push `HEAD:staging`, verifica del deploy. In prod, solo al via: `publish-from-files.ts --topic shock-e-incoscienza` e `fratture-torace-e-ustioni` con `.env.prod`.
 - **Fase 3, aggiunte di Hiro (19/12)**:
   - ch02 14/17: il riquadro della figura copre la rotatoria.
   - ch19: le gambe del motociclista restano grigie.
@@ -50,7 +59,7 @@ I casi che richiedono di cambiare i dati di una scena si elencano per l'altro te
     - la stessa frase che apre tre introduzioni nel ch22.
   - I testi si correggono su staging con lo stesso script e flusso della pubblicazione; in prod solo al via per la produzione.
 - **Da passare a fase 7 (servono dati)**: ch17 «Traino di un veicolo in avaria» (figura 302 come «Sistemare il carico») e «Rimorchio: regole…» (070 come «Guidare con il rimorchio»). Hanno una sola figura e nessuna scena: serve una scena o una figura in più.
-- **Da verificare alla fase 4**: la correzione della coda (ch15 12) con una nuova build; «Riguarda» sotto il bordo dopo lo scorrimento dei passi di fase 7.
+- **Verificato alla fase 4**: coda del ch15 12 e «Riguarda» dentro la pagina (0 etichette tagliate).
 - **Decisioni**:
   - la correzione sta nel motore (`SceneView` + `scene-motion.ts`), non nei dati;
   - le catture «prima» sono quelle del QA finale (`qa-finale/aula2`, staging);
