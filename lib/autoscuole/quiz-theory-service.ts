@@ -51,7 +51,7 @@ async function coverMediaFor(coverUrl: string | null, coverScene: string | null,
 }
 
 /** Un tema si vede se Reglo l'ha pubblicato o se l'autoscuola ne ha una copia. */
-function visibleTopicWhere(companyId: string): Prisma.QuizTheoryTopicWhereInput {
+export function visibleTopicWhere(companyId: string): Prisma.QuizTheoryTopicWhereInput {
   return {
     OR: [{ publishedVersionId: { not: null } }, { companyCopies: { some: { companyId } } }],
   };

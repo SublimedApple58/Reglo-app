@@ -2,7 +2,8 @@
 
 import { prisma } from "@/db/prisma";
 import { formatError } from "@/lib/utils";
-import { AppBlockedError } from "@/lib/autoscuole/fascicolo/app-block";
+import { AppBlockedError, assertStudentAppNotBlocked } from "@/lib/autoscuole/fascicolo/app-block";
+import { quizSearchPack } from "@/lib/autoscuole/quiz-search-pack";
 import { requireServiceAccess } from "@/lib/service-access";
 import { isOwner, isStudent } from "@/lib/autoscuole/roles";
 import {
@@ -545,6 +546,19 @@ export async function getTheoryOverview() {
 /** Piano 010: l'elenco per l'app, con progressi e miniatura di ogni tema. */
 export async function getTheoryOverviewForApp() {
   return run(async () => theoryOverview(await theoryActor(), { forApp: true }));
+}
+
+/**
+ * Piano mobile 027: il pacchetto della ricerca (domande + spiegazioni) per
+ * l'app. Accesso come l'elenco della teoria; l'allievo con l'app bloccata
+ * riceve `APP_BLOCKED`.
+ */
+export async function getQuizSearchPack() {
+  return run(async () => {
+    const actor = await theoryActor();
+    if (actor.studentId) await assertStudentAppNotBlocked(actor.companyId, actor.studentId);
+    return quizSearchPack(actor.companyId);
+  });
 }
 
 export async function getTheoryChapter(chapterNumber: number) {

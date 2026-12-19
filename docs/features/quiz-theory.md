@@ -107,6 +107,7 @@ Media pesata:
 | `/api/autoscuole/quiz/teoria/[chapterNumber]` | GET | getTheoryChapter (REG-978) |
 | `/api/autoscuole/quiz/teoria/[chapterNumber]/temi/[slug]` | GET | getTheoryTopic (REG-978) |
 | `/api/autoscuole/quiz/teoria/[chapterNumber]/completo` | GET | getTheoryChapterBundle (piano 010: argomento + pagina di ogni tema, per l'app) |
+| `/api/autoscuole/quiz/ricerca` | GET | getQuizSearchPack (piano mobile 027: pacchetto della ricerca, ETag/304) |
 
 ### Lezioni di teoria e quiz del tema (REG-978)
 
@@ -165,4 +166,13 @@ Le route `/api/autoscuole/quiz/teoria/*` le usa solo l'app (il web ha le sue, `/
 - **Elenco per l'app**: `GET /api/autoscuole/quiz/teoria` passa `forApp` a `theoryOverview` e restituisce per ogni tema anche `progress` e `coverMedia` (il web non paga questo calcolo). `media.key` è la chiave stabile per la cache (percorso senza host).
 - **Storico**: `GET /api/autoscuole/quiz/stats` → `recentSessions[].topic` per le sessioni TOPIC. **`/api/mobile/me`** → `companies[].aulaEnabled`.
 - Contratto completo per l'app: `plans/quiz/010-teoria-e-aula-in-app.md`.
+
+## Pacchetto della ricerca per l'app (piano mobile 027, 19/12/2026)
+
+`GET /api/autoscuole/quiz/ricerca` → `getQuizSearchPack` → `lib/autoscuole/quiz-search-pack.ts`. L'app cerca in locale (domande con risposta e spiegazione) e scarica il pacchetto solo la prima volta o quando cambia.
+- **Accesso**: come `/quiz/teoria` (`requireServiceAccess("AUTOSCUOLE")`, allievi e staff); l'allievo con l'app bloccata riceve **403** `{ code: "APP_BLOCKED" }` (le altre rotte quiz danno 400 con lo stesso codice).
+- **Forma** (`{ success, data }` come le altre rotte): `data = { version, mediaBase, figures, questions, hints }`. `questions` sono tuple `[externalId, testo, risposta 0|1, capitolo, slug del tema | null, chiave figura | null, id spiegazione | null]`, solo `retiredAt = null`, ordinate per capitolo ed externalId. Lo slug c'è SOLO se il tema è visibile all'autoscuola (stesso filtro `visibleTopicWhere` dell'elenco, `kind: TOPIC`): il pacchetto cambia fra autoscuole solo per questo. `hints` = solo le spiegazioni usate, `descriptionHtml` ridotto a testo (`hintHtmlToText`). `figures[key] = { crop, composite }`, url = `mediaBase + key` (`R2_PUBLIC_BASE_URL`).
+- **Cache**: `version` = sha1 del contenuto senza `version`; `jsonWithEtag` → ETag/304. Domande, spiegazioni e legami argomento → tema restano in memoria 5 minuti per istanza (cambiano solo all'import di un listato), i temi visibili si leggono a ogni richiesta.
+- **Peso** (staging, 19/12/2026): 7.026 domande, 454 spiegazioni, 408 figure → 1,48 MB grezzi, **254 KB gzip**, 171 KB brotli. Limite del contratto: 400 KB compressi (test in `tests/unit/autoscuole/quiz-search-pack.test.ts`).
+- Contratto: `reglo-mobile` `plans/design-system/027-ricerca-teoria.md` («Contratto backend (fase 3)»).
 

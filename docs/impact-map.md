@@ -403,6 +403,7 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **Settings**: posti quiz (`quizSeats`, `phasesEnabled`, `signupStartPhase` con ripiego su `autoAssignQuizOnSignup`) in CompanyService.limits. Il legacy `quizEnabled` è stato rimosso dal JSON in migration `20260514000001`.
 - → **Cache**: QUIZ segment, invalidated on answer/complete
 - → **Backoffice**: card "Quiz Teoria — Gestione licenze" + card "Fasi attive del percorso" (BackofficeCompaniesPage). Dialog di risoluzione `BackofficeResolveTeoriaDeactivationDialog` quando si disattiva TEORIA con allievi attivi.
+- → **Mobile, ricerca della teoria (piano mobile 027)**: `GET /api/autoscuole/quiz/ricerca` dà all'app domande + spiegazioni + figure in tuple (contratto fisso). Chi cambia `QuizQuestion`/`QuizHint`/`QuizArgument.topicId` o la visibilità dei temi (`visibleTopicWhere`) cambia anche il pacchetto; la forma delle tuple non si tocca senza l'app.
 - → **Mobile**: QuizHomeScreen, QuizSessionScreen, QuizResultsScreen (3 screens). Tab visibile **solo se `studentPhase === TEORIA` AND `hasQuizAccess === true`**.
 - → **Student Phase**: la fase TEORIA è il contesto in cui il quiz ha senso. Il seat consumato a vita (`CompanyMember.quizSeatGrantedAt`) determina chi vede il quiz.
 - → **Situazione quiz nel dettaglio allievo (REG-445)**: `getQuizStudentDetailForStaff` legge (sola lettura) sessioni/stat/domande per il tab "Quiz" del drawer allievo web. Riusa la **stessa formula** di `readinessScore`/`examPassRate` di `getQuizStudentStats`: se cambia la formula va cambiata in entrambe.
