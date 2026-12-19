@@ -408,7 +408,7 @@
       "title": "Pedoni fragili",
       "points": [
         "Anziani e bambini: prevedi i loro errori",
-        "Bastone bianco o carrozzella che attraversa: fermati",
+        "Non vedenti e invalidi: se attraversano, ti fermi",
         "Scivoli per invalidi: niente sosta"
       ],
       "codes": [
@@ -463,9 +463,9 @@
       "kind": "recap",
       "title": "Le 3 cose da ricordare",
       "points": [
-        "Carreggiata ai veicoli, corsia a una fila",
-        "Tieni la destra, anche a strada libera",
-        "Accelerazione per entrare, decelerazione per uscire"
+        "Corsia: una sola fila di veicoli",
+        "Tieni la destra: anche a strada libera",
+        "Corsie laterali: acceleri per entrare, rallenti per uscire"
       ],
       "claims": [
         "sc-carreggiata",

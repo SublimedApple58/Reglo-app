@@ -95,8 +95,8 @@
       "kind": "family",
       "title": "Il clacson",
       "points": [
-        "Con moderazione, solo per la sicurezza",
-        "In città vietato, salvo pericolo immediato",
+        "Con moderazione: solo per la sicurezza",
+        "In città: vietato, salvo pericolo immediato",
         "Di notte, in città: brevi lampeggi"
       ],
       "codes": [
@@ -132,12 +132,16 @@
       "id": "caravan",
       "kind": "family",
       "title": "Scarichi su strada",
-      "text": "Vietato scaricare residui organici e acque chiare e luride su strade e aree pubbliche, fuori dagli impianti.",
       "codes": [
         "24014"
       ],
       "claims": [
         "rsp-caravan"
+      ],
+      "points": [
+        "Residui organici: vietato scaricarli su strada",
+        "Acque chiare e luride: vietate su strade e aree pubbliche",
+        "Solo negli impianti: di smaltimento igienico-sanitario"
       ]
     },
     {
@@ -145,9 +149,9 @@
       "kind": "recap",
       "title": "Le 3 cose da ricordare",
       "points": [
-        "Veicolo efficiente, inquinamento nei limiti",
-        "Silenziatore a posto, clacson con moderazione",
-        "Niente gettato dai veicoli in movimento"
+        "Veicolo efficiente: inquinamento nei limiti",
+        "Silenziatore: sempre a posto",
+        "Niente gettato: mai dai veicoli in movimento"
       ],
       "claims": [
         "in-efficienza",

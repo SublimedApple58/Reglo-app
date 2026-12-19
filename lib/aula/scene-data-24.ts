@@ -92,14 +92,13 @@ export const SCENES_24: SceneSpec[] = [
     cover: 1,
     anchor: { chapter: 24, text: "fumo" },
     question: "Fumo scuro dallo scarico",
-    setup: "Più avanti c'è un'auto che fa molto fumo.",
+    setup: "Guidi la tua auto: guarda cosa esce dallo scarico.",
     board: { kind: "plan", corner: "tl", shapes: twoLanes, zones: [] },
     cars: [
       { id: "S", color: "white", tag: null, path: "M600 1060 L600 -140" },
     ],
-    initial: { smoke: { S: "light" } },
     steps: [
-      { car: "S", stopAt: 480, state: { smoke: { S: "dark" } }, text: "Fumo scuro e abbondante: il motore inquina di più." },
+      { car: "S", stopAt: 480, state: { smoke: { S: "dark" } }, text: "Dallo scarico esce fumo scuro e abbondante: il motore inquina di più." },
       { state: { smoke: { S: "light" } }, text: "Fai controllare il motore: iniettori, alimentazione, filtro dell'aria." },
       { car: "S", text: "In ordine e senza strappi, il veicolo consuma e inquina meno." },
     ],

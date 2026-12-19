@@ -98,8 +98,9 @@ export const SCENES_21: SceneSpec[] = [
         },
       ],
     },
+    // Sulla neve la nostra auto è nera: bianca non si distingueva (QA 19/12).
     cars: [
-      { id: "N", color: "white", tag: null, path: "M600 1060 L600 -140" },
+      { id: "N", color: "black", tag: null, path: "M600 1060 L600 -140" },
       { id: "R", color: "red", tag: null, path: "M400 -140 L400 1060" },
     ],
     initial: { weather: "clear" },
@@ -118,9 +119,10 @@ export const SCENES_21: SceneSpec[] = [
     board: { kind: "plan", corner: "tl", shapes: twoWay, zones: [] },
     cars: [
       { id: "F", color: "red", tag: null, path: "M600 420 L600 419" },
+      // Nella nebbia chiara la nostra auto è nera, sennò sparisce (QA 19/12).
       {
         id: "N",
-        color: "white",
+        color: "black",
         tag: null,
         path: "M600 1060 L600 700 C600 620 400 620 400 540 L400 320 C400 240 600 240 600 160 L600 -140",
       },

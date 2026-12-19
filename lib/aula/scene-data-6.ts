@@ -12,6 +12,8 @@ const rect = (x0: number, y0: number, x1: number, y1: number) => `M${x0} ${y0} H
 export const SCENES_6: SceneSpec[] = [
   {
     id: "06-sorpasso",
+    // Finisce coi veicoli fermi in vista: la conclusione si vede (QA 19/12).
+    endStopped: true,
     anchor: { chapter: 6, text: "striscia continua" },
     question: "Qui puoi sorpassare?",
     setup: "Una corsia per senso di marcia. Noi saliamo dietro un camion lento.",
@@ -37,14 +39,15 @@ export const SCENES_6: SceneSpec[] = [
         id: "N",
         color: "white",
         tag: null,
-        path: "M600 1060 L600 600 C600 530 400 530 400 460 L400 180 C400 110 600 110 600 40 L600 -140",
+        // Esce e rientra dove la striscia è discontinua (y < 560), davanti al camion fermo a y ≈ 380.
+        path: "M600 1060 L600 610 C600 545 400 565 400 500 L400 270 C400 205 600 225 600 160 L600 -140",
       },
     ],
     steps: [
       { car: "N", stopAt: 260, text: "Striscia continua: non la superi, resti dietro." },
       { car: "T", stopAt: 260, text: "Ora la striscia è discontinua: si può sorpassare." },
-      { car: "N", text: "Sorpassi e rientri nella tua corsia." },
-      { car: "T", text: "Il camion prosegue dietro di te." },
+      { car: "N", stopAt: 1200, text: "Sorpassi e rientri nella tua corsia." },
+      { car: ["N", "T"], stopAt: { T: 390 }, text: "Il camion prosegue dietro di te." },
     ],
   },
   {
@@ -56,7 +59,10 @@ export const SCENES_6: SceneSpec[] = [
       kind: "plan",
       corner: "tr",
       shapes: [
+        // Incrocio a quattro bracci: la freccia «diritto» porta alla strada in alto.
         { d: rect(0, 180, 1000, 420), tone: "road" },
+        { d: rect(300, 0, 660, 180), tone: "road" },
+        { d: "M480 0 V180", tone: "dash" },
         { d: rect(300, 420, 660, 1000), tone: "road" },
         { d: "M0 300 H300 M660 300 H1000", tone: "dash" },
         { d: "M420 450 V720 M540 450 V720", tone: "line", w: 5 },

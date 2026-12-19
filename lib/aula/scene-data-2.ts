@@ -38,8 +38,9 @@ export const SCENES_2: SceneSpec[] = [
         state: { lights: true, barriers: true },
         text: "Si accende la luce rossa e le barriere si stanno chiudendo: non si impegna il passaggio a livello, ci si ferma.",
       },
-      { car: "T", text: "Passa il treno. Con le barriere chiuse non si attraversa." },
-      { state: { barriers: false }, text: "Le barriere si stanno aprendo: anche adesso non si passa." },
+      // Il treno si ferma appena oltre la strada: a scena ferma si vede (coda a x ≈ 690).
+      { car: "T", stopAt: 1380, text: "Passa il treno. Con le barriere chiuse non si attraversa." },
+      { car: "T", state: { barriers: false }, text: "Le barriere si stanno aprendo: anche adesso non si passa." },
       { car: "N", state: { lights: false }, text: "Barriere alzate e luce spenta: si attraversa, senza fermarsi sui binari." },
     ],
   },

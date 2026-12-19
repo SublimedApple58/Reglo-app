@@ -60,10 +60,10 @@ export const SCENES_19: SceneSpec[] = [
     board: {
       kind: "rider",
       labels: [
-        { text: "Casco", at: [230, 200], step: 1 },
-        { text: "Giacca", at: [800, 330], step: 2 },
-        { text: "Guanti", at: [200, 640], step: 3 },
-        { text: "Stivali", at: [800, 840], step: 4 },
+        { text: "Casco", at: [305, 200], step: 1 },
+        { text: "Giacca", at: [715, 330], step: 2 },
+        { text: "Guanti", at: [245, 630], step: 3 },
+        { text: "Stivali", at: [735, 840], step: 4 },
       ],
     },
     cars: [],

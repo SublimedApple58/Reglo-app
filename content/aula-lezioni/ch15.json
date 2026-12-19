@@ -251,8 +251,8 @@
       "title": "Se ti sorpassano",
       "points": [
         "Non acceleri: agevoli la manovra",
-        "Una corsia per senso: vicino al margine destro",
-        "Sei lento, sorpasso difficile: rallenti"
+        "Una corsia per senso: stai vicino al margine destro",
+        "Sei lento: se è difficile sorpassarti, rallenti"
       ],
       "scene": "scena:15-sorpassato",
       "codes": [

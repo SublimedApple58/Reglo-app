@@ -50,7 +50,7 @@
       "title": "Dove metti il veicolo",
       "points": [
         "Margine destro: vicino, parallelo, nel senso di marcia",
-        "Incrocio in città: niente sosta entro 5 m",
+        "Incrocio in città: niente sosta entro 5 m",
         "Segnaletica diversa: vale quella"
       ],
       "scene": "scena:16-dove-sostare",
@@ -266,7 +266,7 @@
       "kind": "family",
       "title": "Fermata e sosta vietate",
       "points": [
-        "Attraversamenti pedonali e piste ciclabili: no",
+        "Passaggi pedonali e piste ciclabili: no",
         "Marciapiedi: no, salvo segnali",
         "Vicino ai segnali: no, se li nascondi"
       ],

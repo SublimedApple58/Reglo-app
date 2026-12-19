@@ -65,6 +65,7 @@ export const SCENES_18: SceneSpec[] = [
   },
   {
     id: "18-quattro-frecce",
+    endStopped: true,
     coverView: "590 330 290 290",
     cover: 1,
     anchor: { chapter: 18, text: "fermata di emergenza" },
@@ -84,7 +85,8 @@ export const SCENES_18: SceneSpec[] = [
     steps: [
       { text: "Fermata di emergenza che è un pericolo: quattro frecce accese." },
       { car: "N", stopAt: 420, text: "Chi arriva lo vede da lontano e rallenta." },
-      { car: "N", text: "Passi tenendoti a distanza." },
+      // Resta in vista più avanti nella sua corsia: il sorpasso a distanza si vede (QA 19/12).
+      { car: "N", stopAt: 900, text: "Passi tenendoti a distanza." },
     ],
   },
 ];

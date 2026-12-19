@@ -48,9 +48,9 @@
       "kind": "family",
       "title": "Esercitazioni e triangolo",
       "points": [
-        "Contrassegni «P» per esercitazioni ed esami",
-        "Autoscuola: scritta «scuola guida»",
-        "In auto il segnale mobile triangolare"
+        "Contrassegno «P»: per esercitazioni ed esami",
+        "Autoscuola: la scritta «scuola guida»",
+        "Triangolo: il segnale mobile di pericolo a bordo"
       ],
       "codes": [
         "20003"
@@ -242,7 +242,7 @@
       "kind": "family",
       "title": "Due anni senza violazioni",
       "text": "Torni ai punti iniziali. Se hai almeno 20 punti, ne guadagni 2, fino a 10 in più.",
-      "aside": "scena:20-punti",
+      "aside": "scena:20-punti-slide",
       "codes": [
         "20016"
       ],

@@ -167,6 +167,8 @@ export const SCENES_PASS2: SceneSpec[] = [
   },
   {
     id: "09-veicolo-operativo",
+    // Finisce coi veicoli fermi in vista: la conclusione si vede (QA 19/12).
+    endStopped: true,
     anchor: { chapter: 9, text: "veicolo operativo" },
     question: "Da che parte lo superi?",
     setup: "Strada con due corsie per senso. Nella corsia di destra c'è un veicolo operativo fermo per lavori: dietro mostra la freccia.",
@@ -189,7 +191,8 @@ export const SCENES_PASS2: SceneSpec[] = [
     ],
     steps: [
       { car: "N", stopAt: 200, text: "Il veicolo operativo mostra il segnale con la freccia verso sinistra." },
-      { car: "N", text: "Lo superi dal lato della freccia: a sinistra." },
+      // Si ferma oltre il veicolo operativo, nella corsia di sinistra: il sorpasso resta in vista.
+      { car: "N", stopAt: 930, text: "Lo superi dal lato della freccia: a sinistra." },
     ],
   },
   {

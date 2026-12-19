@@ -35,7 +35,7 @@ export const SCENES_8: SceneSpec[] = [
     steps: [
       { car: "N", stopAt: 230, text: "Il preavviso ti mostra l'incrocio che arriva e le direzioni." },
       { car: "N", stopAt: 560, text: "Sai già da che parte andare: arrivi al bivio pronto." },
-      { car: "N", text: "Svolti a sinistra, come la freccia della tua meta." },
+      { car: "N", text: "Svolti a sinistra, nella direzione che avevi scelto dal preavviso." },
     ],
   },
 ];

@@ -117,12 +117,16 @@
       "id": "vista",
       "kind": "family",
       "title": "Disturbi della vista",
-      "text": "Anche i disturbi della vista sono un fattore di cui tenere conto alla guida.",
       "codes": [
         "22021"
       ],
       "claims": [
         "sl-fattori"
+      ],
+      "points": [
+        "Un fattore di guida: come alcol e stanchezza",
+        "Ne tieni conto: in ogni momento, al volante",
+        "Pieno possesso: delle facoltà per guidare sicuro"
       ]
     },
     {

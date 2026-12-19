@@ -27,6 +27,8 @@ export const SCENES_20: SceneSpec[] = [
       ],
     },
     cars: [],
+    // Il quadro fermo mostra i documenti accesi (QA 19/12): i passi aggiungono i nomi uno alla volta.
+    initial: { on: { registration: true, insurance: true, licence: true, plate: true } },
     steps: [
       { state: { on: { registration: true } }, text: "La carta di circolazione del veicolo." },
       { state: { on: { insurance: true } }, text: "Il certificato di assicurazione obbligatoria." },
@@ -82,15 +84,28 @@ export const SCENES_20: SceneSpec[] = [
     board: { kind: "licence", labels: [] },
     cars: [],
     steps: [
-      { state: { on: cat("B") }, text: "La B, da sola, basta per un rimorchio fino a 750 kg." },
-      { state: { on: { trailer: true } }, text: "Rimorchio oltre 750 kg: secondo le masse basta la B, serve il codice 96 o la BE." },
-      { state: { on: cat("BE") }, text: "BE: motrice di categoria B con un rimorchio fino a 3.500 kg." },
+      // CdS art. 116 c. 3 lett. f n. 1 e lett. g; il numero 96 dalle domande 20010-20011.
+      { state: { on: cat("B") }, text: "Con la B attacchi un rimorchio fino a 750 kg." },
+      { state: { on: { trailer: true } }, text: "Rimorchio più pesante: basta la B se l'insieme resta entro 3.500 kg; fino a 4.250 kg servono la prova e il codice 96." },
+      { state: { on: cat("BE") }, text: "Per complessi più pesanti serve la BE: motrice B con un rimorchio fino a 3.500 kg." },
     ],
   },
   {
     id: "20-punti",
     coverOnly: true,
     coverView: "540 50 480 480",
+    question: "Quanti punti ha la patente?",
+    setup: "La patente e il suo punteggio.",
+    board: { kind: "licence", points: 20, labels: [] },
+    cars: [],
+    steps: [{ state: { on: { points: true } }, text: "All'inizio la patente ha 20 punti." }],
+  },
+  {
+    // Accanto al testo della slide «Due anni senza violazioni» (QA 19/12): la
+    // patente intera col punteggio, non l'inquadratura stretta della miniatura.
+    id: "20-punti-slide",
+    coverOnly: true,
+    coverView: "100 60 860 860",
     question: "Quanti punti ha la patente?",
     setup: "La patente e il suo punteggio.",
     board: { kind: "licence", points: 20, labels: [] },

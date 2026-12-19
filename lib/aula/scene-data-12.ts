@@ -14,7 +14,7 @@ export const SCENES_12: SceneSpec[] = [
     id: "12-distanza",
     anchor: { chapter: 12, text: "distanza di sicurezza" },
     question: "Riesci a fermarti in tempo?",
-    setup: "Strada extraurbana. Viaggi dietro un'altra auto, nella stessa corsia.",
+    setup: "Strada extraurbana: viaggi dietro un'altra auto.",
     board: {
       kind: "plan",
       corner: "tl",
@@ -37,10 +37,10 @@ export const SCENES_12: SceneSpec[] = [
       { id: "N", color: "white", tag: null, path: "M580 1060 L580 -140" },
     ],
     steps: [
-      { car: "N", stopAt: 300, text: "Tieni una distanza che ti lasci il tempo di fermarti." },
+      { car: "N", stopAt: 300, text: "Tieni una distanza che ti lasci fermare in tempo." },
       { car: "O", stopAt: 140, text: "L'auto davanti frena di colpo." },
-      { car: "N", stopAt: 460, text: "Prima di frenare reagisci: intanto l'auto avanza." },
-      { car: "N", stopAt: 790, text: "Poi freni: ti fermi senza toccare l'auto davanti." },
+      { car: "N", stopAt: 460, text: "Prima reagisci: intanto l'auto avanza." },
+      { car: "N", stopAt: 790, text: "Poi freni e ti fermi senza toccarla." },
       { car: "O", text: "Il traffico riparte." },
       { car: "N", text: "Riparti anche tu, alla stessa distanza." },
     ],
