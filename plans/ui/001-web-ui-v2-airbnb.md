@@ -21,12 +21,15 @@ Tutta la web app delle autoscuole (user/autoscuole, select-company, genitore, in
 Ship su staging dopo le fasi 2, 4, 6, 8 (fetch+merge origin/staging, typecheck/lint/unit, push ff `HEAD:staging`, deploy READY, prova Playwright).
 
 ## Stato
-- **Fatto**: ricognizione, worktree, piano.
-- **In corso**: Fase 1.
-- **Prossimo passo**: token in `assets/styles/globals.css` + `components/ui/button.tsx`.
+- **Fatto**: Fase 1 (fondamenta). Token in `globals.css`: `--radius` 12 unico (md…3xl tutti 12), `--brand` lime + `--brand-on/-soft/-edge` calcolati con `oklch(from …)`, classi Tailwind `bg-brand`, `text-brand-on`…; ombre `--shadow-clay-*` rese piatte (filo 1px / ombra overlay Airbnb); pesi 700→600. Componenti: Button (primaria #222, `brand` lime, secondaria #F2F2F2, outline filo), SegmentedControl unico trascinabile (SegmentedPill e DragSegmented sono alias), ToggleChip filtro, Input/Textarea/Select/DatePicker/TimePicker (h-48, testo 16 regolare, filo #B0B0B0, focus 2px nero), Dialog (testata centrata con filo, X nuda, piede con filo), AlertDialog, Dropdown/Select menu (raggio 12, voci 40px, hover #F7F7F7), Sheet/Drawer, Checkbox 22, interruttore piatto, Tabella senza maiuscole, stati vuoti senza tondi, calendario con «oggi» lime, avatar neutri. Codemod sulle cartelle in scope: #111/#1e1e1e→#222, via grigi bluastri e crema, font-bold→semibold.
+- **In corso**: —
+- **Prossimo passo**: Fase 2 — shell: header bianco (oggi grigio) in `components/Layout/AutoscuoleShell.tsx`, tab attiva, campanella con badge lime (`OwnerNotificationsBell.tsx`), menu utente, `select-company`.
 - **Decisioni**:
   - Testo/icone sopra il lime = verde scuro `--brand-on` (#3D5A0B), come mobile DS §1.1.0 e Aula (il lime non tocca il nero).
-  - Brand = `--brand` (#C8F169) unico; `--brand-soft/-edge/-on` derivati con `color-mix` da lì.
-  - Le ombre `--shadow-clay-*` restano come nomi ma diventano piatte (filo 1px / ombra Airbnb): così tutte le pagine passano allo stile piatto senza toccare 190 punti.
-  - Radius unico 12px (`--radius-ui`), avatar tondi.
-- **File toccati**: (in aggiornamento)
+  - Brand = `--brand` (#C8F169) unico; tinte derivate con `oklch(from var(--brand) …)`.
+  - Nomi `--shadow-clay-*` tenuti ma valori piatti: ~200 punti passano allo stile Airbnb senza toccarli.
+  - Raggio unico 12px; tondi solo avatar, giorni del calendario e hover delle icone-bottone (come Airbnb).
+  - Selezione (chip accese, giorno scelto) NERA come Airbnb; lime per «oggi», badge, voce attiva puntuale.
+  - X dei dialog a destra (a sinistra si scontrerebbe coi titoli allineati a sinistra già esistenti).
+- **Strumenti locali**: dev `:3637` (`.env.dev`), sessione `tests/e2e/.auth/owner.json` (`npx playwright test --project=setup`), catture `node scripts/shot-v2.mjs out.png /it/... [w h click...]` (escluso da git).
+- **File toccati**: `assets/styles/globals.css`, `components/ui/*` (button, segmented-control, segmented-pill, drag-segmented, toggle-chip, input, textarea, select, date-picker, time-picker, dialog, alert-dialog, dropdown-menu, sheet, drawer, checkbox, inline-toggle, table, page-states, page-header, badge, expanding-search, resource-card, stat-metric, success-overlay, color-swatch-picker, skeleton), `student-detail-ui.tsx` (avatar), codemod colori/pesi su ~107 file.
