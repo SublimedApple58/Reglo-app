@@ -161,7 +161,7 @@ type TheoryChapterBundle = {
 //      e data.wrongAnswers[i].theoryTopic: { chapterNumber, slug, title } | null
 
 // ── Storico: GET /api/autoscuole/quiz/stats ──  (esistente + NUOVO topic)
-// data.recentSessions[i] = { id, mode: "EXAM"|"PRACTICE"|"CHAPTER"|"REVIEW"|"TOPIC", completedAt: string | null,
+// data.recentSessions[i] = { id, mode: "EXAM"|"PRACTICE"|"CHAPTER"|"REVIEW"|"TOPIC"|"SCHEDA"|"SCHEDA_ESAME"|"AULA", completedAt: string | null,
 //   passed: boolean | null, correctCount: number, wrongCount: number, totalQuestions: number,
 //   topic: { id: string; slug: string; title: string; chapterNumber: number } | null }   // NUOVO, solo per TOPIC
 
@@ -170,14 +170,37 @@ type TheoryChapterBundle = {
 ```
 
 ```ts
-// ════ AULA — forma esatta di oggi (le route autenticate arrivano in B1) ════
-// POST /api/autoscuole/aula/live/[code]/join   body: {}   (Bearer; nome dal profilo «Nome C.», legato all'utente)
-type AulaJoinResponse = { participantId: string; name: string; state: LiveSnapshot };
-// errori (message): SESSION_NOT_FOUND | OTHER_COMPANY | NAME_TAKEN | NOT_STUDENT | testo di manutenzione
-// GET  /api/autoscuole/aula/live/[code]/state?rev=N  → 200 { data: LiveSnapshot } | 204 se rev invariato (polling ~1,5 s)
-// POST /api/autoscuole/aula/live/[code]/answer   body: { answer: boolean; questionId?: string /* solo EXAM */ }
-// POST /api/autoscuole/aula/live/[code]/presence body: { away: boolean }   (AppState background/foreground)
-// Il participantId lo ricava il server dall'utente: l'app non lo manda.
+// ════ AULA — contratto definitivo (B1, 19/12/2026) ════
+// Tutte: header Authorization: Bearer <token> + x-reglo-company-id. Solo allievi della stessa autoscuola della sessione.
+// [code]: maiuscole/minuscole e spazi indifferenti (" abc 123 " = "ABC123"). Il participantId lo ricava il server: l'app non lo manda mai.
+//
+// POST /api/autoscuole/aula/live/[code]/join          body: nessuno
+//   200 { success: true, data: { name: string; snapshot: LiveSnapshot } }
+//   Idempotente: rientrare (anche da un altro telefono) riprende lo stesso partecipante, anche a quiz finito.
+//   name = «Nome C.», se preso «Nome Cognome», se preso anche quello 409 NAME_TAKEN.
+// GET  /api/autoscuole/aula/live/[code]/state?rev=<rev>
+//   200 { success: true, data: LiveSnapshot } | 204 senza corpo se rev è quello attuale. Poll ~1,5 s in primo piano; vale da battito di presenza.
+// POST /api/autoscuole/aula/live/[code]/answer        body: { answer: boolean; questionId?: string /* obbligatorio in EXAM */ }
+//   200 { success: true }. LIVE: risponde alla domanda aperta (ridarla sovrascrive). EXAM: si cambia fino alla correzione.
+// POST /api/autoscuole/aula/live/[code]/presence      body: { away: boolean }   (AppState background → true, active → false)
+//   200 { success: true }
+//
+// Errori: { success: false; code: string; message: string }  → decidere sempre su `code`.
+//   401 USER_NOT_AUTHENTICATED     403 NOT_A_STUDENT | OTHER_COMPANY | SERVICE_NOT_ACTIVE
+//   403 APP_BLOCKED  («Blocca app»: su TUTTE e quattro; message = «L'autoscuola ha bloccato l'app: completa il fascicolo per rientrare.»)
+//       (stesso `code` delle route quiz dell'app, che però rispondono 400: leggere il code, non lo status)
+//   404 SESSION_NOT_FOUND (codice inesistente o scaduto, 6 h)    410 SESSION_ENDED (join nuovo a quiz finito)
+//   409 NOT_JOINED (state/answer/presence prima del join) | NAME_TAKEN | QUESTION_NOT_OPEN | EXAM_NOT_OPEN | JOIN_CONFLICT (ritentare)
+//   400 INVALID_QUESTION | BAD_REQUEST     503 AULA_CLOSED (autoscuola in manutenzione) | COMPANY_MAINTENANCE     500 ERROR
+//
+// Storico (Tiziano, 19/12): alla chiusura del quiz (o all'avvio della correzione in EXAM) ogni allievo entrato
+// dall'app che ha risposto ad almeno una domanda trova una sessione nuova in GET /api/autoscuole/quiz/stats:
+//   recentSessions[i] = { id, mode: "AULA", completedAt, passed: null, correctCount, wrongCount /* sbagliate date */,
+//                         totalQuestions /* domande del quiz */, topic: {…} | null /* se il docente ha scelto un tema */ }
+//   GET /api/autoscuole/quiz/sessions/[id] la apre come le altre (skippedCount = vuote, answers, wrongAnswers).
+//   Le risposte contano nei progressi per argomento/tema (QuizStudentQuestionStat) e in totalSessions;
+//   NON contano in examsPassed/examsFailed/examPassRate (solo le simulazioni EXAM).
+//   Etichetta suggerita: «Quiz in aula». Le build in prod mostrano AULA come «Ripasso» (ramo else), senza rompersi.
 
 type AulaLiveStatus = "LOBBY" | "QUESTION_OPEN" | "QUESTION_REVEALED" | "IN_PROGRESS" | "REVIEWING" | "ENDED";
 //  LIVE: LOBBY → (QUESTION_OPEN → QUESTION_REVEALED)×N → ENDED
@@ -186,7 +209,7 @@ type AulaLiveStatus = "LOBBY" | "QUESTION_OPEN" | "QUESTION_REVEALED" | "IN_PROG
 type LiveSnapshot = {                       // come lo vede il TELEFONO (state col participantId)
   code: string;
   title: string | null;                     // da dove vengono le domande
-  rev: number;                              // NUOVO (B1)
+  rev: string;                              // impronta opaca: rimandala in ?rev=, non confrontarla in altro modo
   status: AulaLiveStatus;
   mode: "LIVE" | "EXAM";
   names: string[];                          // chi è entrato, in ordine alfabetico
@@ -242,11 +265,11 @@ type LiveQuestion = {
 | 5 | `theoryTopic` su risposta e risultato | **Già coperto**: `answer` → `theoryTopic`; `GET /sessions/[id]` → `topic` e `wrongAnswers[].theoryTopic` |
 | 6 | Sessioni TOPIC nello storico con `topic` | **Aggiunto** in `GET /stats` → `recentSessions[].topic` |
 | 7 | «Letto» del tema | **Rimandato** (facoltativo, da decidere) |
-| 8 | Entrare col proprio account, nome dal profilo, legato all'utente, rientro senza token | **In B1** (route autenticata `/api/autoscuole/aula/live/[code]/join`, non quella pubblica: il web anonimo resta com'è) |
-| 9 | Forma esatta di `LiveSnapshot` e `you`, figure assolute e con chiave | **Tipi definitivi qui sopra**; `media` sulle domande e `rev` arrivano in B1. Gli `imageUrl` di oggi sono già R2 pubblici |
+| 8 | Entrare col proprio account, nome dal profilo, legato all'utente, rientro senza token | **Fatto in B1** (route autenticata `/api/autoscuole/aula/live/[code]/join`; il web anonimo resta com'è) |
+| 9 | Forma esatta di `LiveSnapshot` e `you`, figure assolute e con chiave | **Fatto in B1**: tipi definitivi qui sopra, con `media` e `rev` |
 | 10 | `aulaEnabled` visibile all'allievo | **Aggiunto** in `GET /api/mobile/me` → `companies[].aulaEnabled` |
 | 11 | Universal link (`apple-app-site-association`, `assetlinks.json` per `/aula-live/*`) | **In B2**: Team ID trovato (`9Q22XT467J`); manca l'impronta Android (vedi Stato) |
-| 12 | Quiz in aula nello storico o come presenza | **Rimandato** (facoltativo; serve una migrazione, aspetta Tiziano) |
+| 12 | Quiz in aula nello storico | **Fatto in B1** (Tiziano 19/12): `mode: "AULA"` in `recentSessions`, migrazione additiva |
 
 ## D) Fasi
 1. **A1 — Figure e miniature.** Campo `media` (nome unico: nei `sign` `figure` è già la citazione del Regolamento) con URL assoluto, crop e composite. Script delle miniature-scena in PNG/WebP e `coverMedia` per i temi senza figura. Test unitari dei mapper.
@@ -256,8 +279,8 @@ type LiveQuestion = {
 
 ## Domande per Tiziano (prima delle fasi indicate)
 - **A1:** miniature-scena come PNG pre-renderizzati (raccomandato) o segnaposto nell'app?
-- **B1:** con «Blocca app» attivo l'allievo può entrare nel quiz collettivo dall'app? Oggi l'Aula non lo controlla; propongo di sì, perché è in classe col docente.
-- **B1:** basta il legame con l'allievo in Redis (sessione di 6 h), o i risultati del quiz collettivo vanno salvati anche nelle sue statistiche? Salvarli vuol dire toccare il DB, che sarebbe una fase in più con migrazione.
+- **B1 (risposta 19/12):** con «Blocca app» l'allievo NON entra nel quiz collettivo dall'app → 403 `APP_BLOCKED`.
+- **B1 (risposta 19/12):** i risultati del quiz collettivo vanno nelle statistiche → `QuizSession` `mode: "AULA"`.
 - **B2:** Team ID Apple e SHA-256 del certificato di firma Android, per gli universal link. Senza questi due valori resta codice + QR letto dentro l'app.
 
 ## Stato
