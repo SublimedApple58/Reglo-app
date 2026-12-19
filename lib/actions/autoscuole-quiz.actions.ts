@@ -542,6 +542,11 @@ export async function getTheoryOverview() {
   return run(async () => theoryOverview(await theoryActor()));
 }
 
+/** Piano 010: l'elenco per l'app, con progressi e miniatura di ogni tema. */
+export async function getTheoryOverviewForApp() {
+  return run(async () => theoryOverview(await theoryActor(), { forApp: true }));
+}
+
 export async function getTheoryChapter(chapterNumber: number) {
   return run(async () => theoryChapter(await theoryActor(), chapterNumber));
 }

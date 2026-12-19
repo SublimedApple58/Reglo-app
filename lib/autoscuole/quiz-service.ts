@@ -752,6 +752,8 @@ export async function quizStudentStats(actor: QuizActor) {
       status: { not: "abandoned" },
     },
     orderBy: { startedAt: "desc" },
+    // Piano 010: il tema delle sessioni TOPIC, per lo storico dell'app.
+    include: { topic: { select: { id: true, slug: true, title: true, chapter: { select: { chapterNumber: true } } } } },
   });
 
   const examSessions = sessions.filter((s) => s.mode === "EXAM" && s.status === "completed");
@@ -823,6 +825,9 @@ export async function quizStudentStats(actor: QuizActor) {
     correctCount: s.correctCount,
     wrongCount: s.wrongCount,
     totalQuestions: s.totalQuestions,
+    topic: s.topic
+      ? { id: s.topic.id, slug: s.topic.slug, title: s.topic.title, chapterNumber: s.topic.chapter.chapterNumber }
+      : null,
   }));
 
   const data = {

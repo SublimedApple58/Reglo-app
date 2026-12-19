@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isAulaEnabled, normalizeCompanyServices } from "@/lib/services";
 import { parseBearerToken, getMobileToken } from "@/lib/mobile-auth";
 import { prisma } from "@/db/prisma";
 import { getSignedAssetUrl } from "@/lib/storage/r2";
@@ -70,6 +71,8 @@ export async function GET(request: Request) {
         // resta aperto anche in manutenzione: è da qui che l'app sa di dover
         // mostrare la schermata dedicata.
         maintenance: describeMemberMaintenance(entry.company, entry.autoscuolaRole),
+        // Piano 010: Reglo Aula accesa per l'autoscuola (l'allievo vede «Entra in aula»).
+        aulaEnabled: isAulaEnabled(normalizeCompanyServices(entry.company.services)),
       };
     }),
   );

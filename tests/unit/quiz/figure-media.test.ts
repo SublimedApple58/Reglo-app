@@ -14,6 +14,8 @@ describe("figureMedia", () => {
     expect(absoluteUrl("/aula/spie/695.png", ORIGIN)).toBe("https://app.reglo.it/aula/spie/695.png");
     expect(absoluteUrl("https://cdn.example/quiz/images/001.gif", ORIGIN)).toBe("https://cdn.example/quiz/images/001.gif");
     expect(figureMedia(null, ORIGIN)).toBeNull();
+    expect(figureMedia("/aula/spie/695.png", ORIGIN)!.key).toBe("aula/spie/695.png");
+    expect(figureMedia("https://pub.r2.dev/quiz/images/550.gif?x=1", ORIGIN)!.key).toBe("quiz/images/550.gif");
   });
 
   it("porta il riquadro del web e il flag composta", () => {

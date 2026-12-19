@@ -76,16 +76,22 @@ Tutte le chiamate usano `Authorization: Bearer <token>` e `x-reglo-company-id`. 
 
 // ── Figure (NUOVO, comune) ──
 type FigureMedia = {
-  url: string;          // ASSOLUTO, pubblico, stabile → cacheabile (R2 pubblico, /aula/spie/*.png, /aula/covers/*.webp)
+  url: string;          // ASSOLUTO, PUBBLICO, NON SCADE (R2 pubblico anche in prod, /aula/spie/*.png, /aula/covers/*.webp)
+  key: string;          // chiave stabile per la cache = percorso senza host: "quiz/images/550.gif", "aula/covers/22-alcol.webp"
   crop: [x: number, y: number, w: number, h: number, W: number, H: number] | null; // riquadro utile in px dell'originale
                         // (W×H = immagine intera, di solito 250×250): mostra solo (x,y,w,h), adattato "contain". null = già piena
   composite: boolean;   // disegno piccolo nel quadro (segnale col pannello, A/B): mostralo più grande
 };
 
-// ── GET /api/autoscuole/quiz/teoria ──  (esistente; NUOVO solo ETag)
+// ── GET /api/autoscuole/quiz/teoria ──  (esistente; NUOVI progress e coverMedia per tema, ETag)
+// Tutti gli argomenti con TUTTI i temi (229): basta per ricerca e «Tutti i temi», niente 25 chiamate. ~90 KB, gzip.
 type TheoryOverview = {
   id: string; chapterNumber: number; description: string;
-  topics: { id: string; slug: string; title: string; order: number; questionCount: number; customized: boolean }[];
+  topics: {
+    id: string; slug: string; title: string; order: number; questionCount: number; customized: boolean;
+    progress: { attemptedCount: number; correctCount: number } | null;   // NUOVO (null se non è un allievo)
+    coverMedia: FigureMedia | null;                                       // NUOVO
+  }[];
 }[];
 
 // ── GET /api/autoscuole/quiz/teoria/[n] ──  (esistente + NUOVI version, coverMedia)
@@ -97,7 +103,7 @@ type TheoryChapter = {
 };
 type TheoryChapterTopic = {
   id: string; slug: string; title: string; order: number; questionCount: number; customized: boolean;
-  progress: { attemptedCount: number; correctCount: number };
+  progress: { attemptedCount: number; correctCount: number } | null;   // null se non è un allievo
   coverUrl: string | null;                 // del web: IGNORALO
   coverScene: string | null;               // del web: IGNORALO
   coverMedia: FigureMedia | null;          // NUOVO: la miniatura per l'app (figura o WebP 512×512 della scena)
@@ -150,36 +156,97 @@ type TheoryChapterBundle = {
 // ── «Ripassa il tema» (esistente, invariato) ──
 // POST /api/autoscuole/quiz/sessions/[id]/answer → data.theoryTopic: { chapterNumber: number; slug: string; title: string } | null
 //   → apri GET /teoria/{chapterNumber}/temi/{slug}
-// POST /api/autoscuole/quiz/sessions { mode: "TOPIC", topicId } → quiz del tema
+// POST /api/autoscuole/quiz/sessions { mode: "TOPIC", topicId } → quiz del tema (stessa risposta delle altre modalità)
+// GET  /api/autoscuole/quiz/sessions/[id] (risultato) → data.topic: { id, slug, title, chapterNumber } | null
+//      e data.wrongAnswers[i].theoryTopic: { chapterNumber, slug, title } | null
+
+// ── Storico: GET /api/autoscuole/quiz/stats ──  (esistente + NUOVO topic)
+// data.recentSessions[i] = { id, mode: "EXAM"|"PRACTICE"|"CHAPTER"|"REVIEW"|"TOPIC", completedAt: string | null,
+//   passed: boolean | null, correctCount: number, wrongCount: number, totalQuestions: number,
+//   topic: { id: string; slug: string; title: string; chapterNumber: number } | null }   // NUOVO, solo per TOPIC
+
+// ── GET /api/mobile/me ──  (esistente + NUOVO)
+// data.companies[i].aulaEnabled: boolean   // Reglo Aula accesa per l'autoscuola → mostra «Entra in aula»
 ```
 
 ```ts
-// ── Aula live dall'app (NUOVO) ──
-// POST /api/autoscuole/aula/live/[code]/join   body: {}
+// ════ AULA — forma esatta di oggi (le route autenticate arrivano in B1) ════
+// POST /api/autoscuole/aula/live/[code]/join   body: {}   (Bearer; nome dal profilo «Nome C.», legato all'utente)
 type AulaJoinResponse = { participantId: string; name: string; state: LiveSnapshot };
-// errori (message): SESSION_NOT_FOUND | OTHER_COMPANY | NAME_TAKEN | NOT_STUDENT | manutenzione
+// errori (message): SESSION_NOT_FOUND | OTHER_COMPANY | NAME_TAKEN | NOT_STUDENT | testo di manutenzione
+// GET  /api/autoscuole/aula/live/[code]/state?rev=N  → 200 { data: LiveSnapshot } | 204 se rev invariato (polling ~1,5 s)
+// POST /api/autoscuole/aula/live/[code]/answer   body: { answer: boolean; questionId?: string /* solo EXAM */ }
+// POST /api/autoscuole/aula/live/[code]/presence body: { away: boolean }   (AppState background/foreground)
+// Il participantId lo ricava il server dall'utente: l'app non lo manda.
 
-// GET  /api/autoscuole/aula/live/[code]/state?rev=N   → 200 { data: LiveSnapshot } | 204 se rev invariato
-// POST /api/autoscuole/aula/live/[code]/answer  body: { answer: boolean; questionId?: string /* solo EXAM */ }
-// POST /api/autoscuole/aula/live/[code]/presence body: { away: boolean }
-// (il participantId lo ricava il server dal userId: l'app non lo deve mandare)
+type AulaLiveStatus = "LOBBY" | "QUESTION_OPEN" | "QUESTION_REVEALED" | "IN_PROGRESS" | "REVIEWING" | "ENDED";
+//  LIVE: LOBBY → (QUESTION_OPEN → QUESTION_REVEALED)×N → ENDED
+//  EXAM: LOBBY → IN_PROGRESS → REVIEWING (correzione a schermo) → ENDED
 
-type LiveSnapshot = {               // = tipo esistente in lib/aula/live-public.ts, visto dal telefono
-  code: string; title: string | null; rev: number /* NUOVO */;
-  status: "LOBBY" | "QUESTION_OPEN" | "QUESTION_REVEALED" | "IN_PROGRESS" | "ENDED";
+type LiveSnapshot = {                       // come lo vede il TELEFONO (state col participantId)
+  code: string;
+  title: string | null;                     // da dove vengono le domande
+  rev: number;                              // NUOVO (B1)
+  status: AulaLiveStatus;
   mode: "LIVE" | "EXAM";
-  totalQuestions: number; currentIndex: number | null; participantCount: number;
-  question: LiveQuestion | null;          // LIVE: la domanda corrente
-  questions: LiveQuestion[] | null;       // EXAM in corso: tutte, senza risposte
-  reveal: { counts: { correct: number; wrong: number; noAnswer: number } } | null;
-  summary: { total: number; accuracy: number | null; rows: { name: string; score: number; answered: number }[];
-             hardest: { id: string; text: string; wrong: number }[]; average: number | null } | null;
-  you: { answered?: boolean; answer?: boolean | null; correct?: boolean | null;
-         answers?: Record<string, boolean>; perQuestion?: Record<string, boolean>; score?: number; total?: number } | null;
+  names: string[];                          // chi è entrato, in ordine alfabetico
+  participantCount: number;
+  totalQuestions: number;
+  currentIndex: number | null;              // LIVE: domanda corrente (da 0)
+  answeredCount: number | null;             // LIVE, domanda aperta: quanti hanno risposto
+  question: LiveQuestion | null;            // LIVE: la domanda corrente; EXAM REVIEWING: quella che il docente sta correggendo
+  questions: LiveQuestion[] | null;         // EXAM: IN_PROGRESS tutte senza risposta; REVIEWING/ENDED con correctAnswer
+  reveal: {                                 // LIVE, QUESTION_REVEALED
+    counts: { correct: number; wrong: number; noAnswer: number };
+    results: { name: string; answered: boolean; answer: boolean | null; correct: boolean | null }[];
+  } | null;
+  examProgress: { completed: number; answersReceived: number } | null;   // EXAM in corso (per il proiettore)
+  examResults: { total: number; rows: { name: string; score: number; answered: number }[] } | null; // EXAM finito
+  summary: {                                // ENDED, tutte e due le modalità
+    total: number; accuracy: number | null; atMostOneWrong: number;
+    rows: { name: string; score: number; answered: number }[];
+    hardest: { id: string; text: string; wrong: number }[];
+    review: null;                           // sul telefono sempre null (solo console)
+    average: number | null;
+  } | null;
+  participants: null;                       // sul telefono sempre null (solo console)
+  minQuestionIndex: number | null;
+  you: LiveYou | null;                      // null finché non hai risposto
 };
-type LiveQuestion = { id: string; text: string; imageUrl: string | null; media: FigureMedia | null; correctAnswer: boolean | null /* solo dopo lo svelamento */ };
+
+type LiveYou =
+  // LIVE, QUESTION_OPEN dopo la risposta: { answered: true, answer, correct: null }
+  // LIVE, QUESTION_REVEALED:              { answered, answer (null se vuota), correct (null se vuota) }
+  | { answered: boolean; answer: boolean | null; correct: boolean | null }
+  // EXAM in corso: solo le risposte date; EXAM corretto (REVIEWING/ENDED): anche esito, punteggio e totale
+  | { answers: Record<string /* questionId */, boolean>;
+      perQuestion?: Record<string, boolean>; score?: number; total?: number };
+
+type LiveQuestion = {
+  id: string; text: string;
+  imageUrl: string | null;                  // URL R2 pubblico (non scade)
+  imageCrop: [W: number, H: number, x: number, y: number, w: number, h: number] | null;  // ATTENZIONE: ordine diverso
+  media: FigureMedia | null;                // NUOVO (B1): stesso formato della teoria (url assoluto, key, crop [x,y,w,h,W,H]) → usa questo
+  hint: null;                               // sul telefono sempre null (solo console)
+  correctAnswer: boolean | null;            // solo dopo lo svelamento
+};
 ```
-Parte Aula: bozza, diventa definitiva in B1. I valori esatti di `status` li ricontrollo in `live-state.ts` durante la fase B1 e li allineo qui prima di consegnare.
+
+### Richieste della chat mobile (piano 025 §5): cosa è coperto
+| # | Richiesta | Stato |
+|---|---|---|
+| 1 | Elenco `/teoria` con miniatura e progress per tema | **Aggiunto** (`progress`, `coverMedia` per ognuno dei 229 temi) |
+| 2 | Argomento: progress e miniatura con chiave stabile; temi senza figura con immagine pronta | **Aggiunto**: `coverMedia` con `key`, scene in WebP 512×512 |
+| 3 | Figure del tema assolute, pubbliche, che non scadono, chiave stabile, ritaglio e composita | **Aggiunto**: `media {url,key,crop,composite}`. R2 è pubblico anche in prod (`R2_PUBLIC_BASE_URL` c'è in Vercel production): niente URL firmati che cambiano |
+| 4 | `POST /sessions {mode:"TOPIC", topicId}` | **Già coperto** (stessa risposta delle altre modalità) |
+| 5 | `theoryTopic` su risposta e risultato | **Già coperto**: `answer` → `theoryTopic`; `GET /sessions/[id]` → `topic` e `wrongAnswers[].theoryTopic` |
+| 6 | Sessioni TOPIC nello storico con `topic` | **Aggiunto** in `GET /stats` → `recentSessions[].topic` |
+| 7 | «Letto» del tema | **Rimandato** (facoltativo, da decidere) |
+| 8 | Entrare col proprio account, nome dal profilo, legato all'utente, rientro senza token | **In B1** (route autenticata `/api/autoscuole/aula/live/[code]/join`, non quella pubblica: il web anonimo resta com'è) |
+| 9 | Forma esatta di `LiveSnapshot` e `you`, figure assolute e con chiave | **Tipi definitivi qui sopra**; `media` sulle domande e `rev` arrivano in B1. Gli `imageUrl` di oggi sono già R2 pubblici |
+| 10 | `aulaEnabled` visibile all'allievo | **Aggiunto** in `GET /api/mobile/me` → `companies[].aulaEnabled` |
+| 11 | Universal link (`apple-app-site-association`, `assetlinks.json` per `/aula-live/*`) | **In B2**: Team ID trovato (`9Q22XT467J`); manca l'impronta Android (vedi Stato) |
+| 12 | Quiz in aula nello storico o come presenza | **Rimandato** (facoltativo; serve una migrazione, aspetta Tiziano) |
 
 ## D) Fasi
 1. **A1 — Figure e miniature.** Campo `media` (nome unico: nei `sign` `figure` è già la citazione del Regolamento) con URL assoluto, crop e composite. Script delle miniature-scena in PNG/WebP e `coverMedia` per i temi senza figura. Test unitari dei mapper.
@@ -196,8 +263,10 @@ Parte Aula: bozza, diventa definitiva in B1. I valori esatti di `status` li rico
 ## Stato
 - **Fatto:**
   - Fase A1 (figure e miniature): `lib/quiz/figure-media.ts` (media/crop/composite, URL assoluti da `lib/request-origin.ts`); 87 miniature-scena WebP in `public/aula/covers/` (440 KB), elenco `lib/aula/scene-covers.json`, script `scripts/aula/render-scene-covers.cjs` + pagina di sola sviluppo; test `tests/unit/quiz/figure-media.test.ts`.
+  - Richieste della chat mobile: `progress`/`coverMedia` nell'elenco `/teoria` (solo app: `theoryOverview(actor, { forApp: true })`); `media.key`; `recentSessions[].topic` in `/stats`; `companies[].aulaEnabled` in `/api/mobile/me`; tipi esatti di `LiveSnapshot`/`you`.
+  - B2, ricerca: Team ID Apple `9Q22XT467J` (dal profilo di provisioning e dall'IPA 2.3.0: `9Q22XT467J.com.tiziano.developer.reglo-mobile`). Le credenziali Android sono su EAS (nessun keystore locale): l'impronta SHA-256 la mostra `eas credentials -p android`, che però è interattivo e non l'ho lanciato. Se l'app è firmata da Google Play (App Signing), per `assetlinks.json` serve anche l'impronta della chiave di Play Console → Integrità app.
   - Fase A2 (cache e argomento intero): `version`, ETag/304 (`lib/http/etag-json.ts`) sulle GET di teoria, `GET /teoria/[n]/completo`. Doc `docs/features/quiz-theory.md`. Contratto teoria definitivo qui sopra.
-- **In corso:** ship su staging di A1+A2.
+- **In corso:** niente. A1+A2 su staging (91e6ad2f, deploy riuscito, prova con curl a posto), più le aggiunte chieste dalla chat mobile (piano 025 §5, tabella qui sopra).
 - **Prossimo passo:** fase B1, cioè le route autenticate in `app/api/autoscuole/aula/live/[code]/{join,state,answer,presence}`, con `userId` sul partecipante Redis (`lib/aula/live-state.ts`) e `rev` + 204 sullo state. Aspetto le risposte su «Blocca app» e sulle statistiche.
 - **Decisioni:**
   - Tutto additivo.
@@ -212,4 +281,5 @@ Parte Aula: bozza, diventa definitiva in B1. I valori esatti di `status` li rico
   - `lib/autoscuole/quiz-theory-service.ts`, `lib/actions/autoscuole-quiz.actions.ts`, `components/sala-quiz/QuizFigure.tsx` (import spostato, stesso comportamento);
   - `app/api/autoscuole/quiz/teoria/**`, `app/[locale]/aula-live/cover-render/page.tsx`;
   - `lib/aula/scene-covers.json`, `public/aula/covers/*.webp`, `scripts/aula/*`;
-  - `tests/unit/quiz/figure-media.test.ts`, `docs/features/quiz-theory.md`.
+  - `tests/unit/quiz/figure-media.test.ts`, `docs/features/quiz-theory.md`;
+  - `lib/autoscuole/quiz-service.ts` (topic in recentSessions), `app/api/mobile/me/route.ts` (aulaEnabled).

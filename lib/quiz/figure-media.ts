@@ -11,8 +11,10 @@ import sceneCovers from "@/lib/aula/scene-covers.json";
 export type FigureCrop = [number, number, number, number, number, number];
 
 export type FigureMedia = {
-  /** Assoluto, pubblico, stabile: l'app lo può tenere in cache. */
+  /** Assoluto, pubblico, che non scade: l'app lo può tenere in cache. */
   url: string;
+  /** Chiave stabile per la cache (il percorso: la chiave R2 o `aula/…`), uguale fra staging e prod. */
+  key: string;
   /** Null se la figura è già piena (niente bianco da togliere). */
   crop: FigureCrop | null;
   /** Il disegno occupa meno del 60% del quadro: va mostrato più grande. */
@@ -39,9 +41,19 @@ export function absoluteUrl(url: string, origin: string): string {
   return `${origin.replace(/\/+$/, "")}/${url.replace(/^\/+/, "")}`;
 }
 
+/** Il percorso dell'indirizzo, senza host né query: `quiz/images/550.gif`, `aula/covers/22-alcol.webp`. */
+export function figureKey(url: string): string {
+  try {
+    return decodeURIComponent(new URL(url).pathname).replace(/^\/+/, "");
+  } catch {
+    return url.split("?")[0].replace(/^https?:\/\/[^/]+/i, "").replace(/^\/+/, "");
+  }
+}
+
 export function figureMedia(url: string | null | undefined, origin: string): FigureMedia | null {
   if (!url) return null;
-  return { url: absoluteUrl(url, origin), crop: figureTrim(url), composite: isCompositeFigure(url) };
+  const abs = absoluteUrl(url, origin);
+  return { url: abs, key: figureKey(abs), crop: figureTrim(url), composite: isCompositeFigure(url) };
 }
 
 const COVERS = new Set(sceneCovers as string[]);

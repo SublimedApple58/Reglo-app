@@ -165,7 +165,7 @@ function topicProgress(
 
 // ── Elenco: argomenti con i loro temi ─────────────────────────────────────────
 
-export async function theoryOverview(actor: QuizActor) {
+export async function theoryOverview(actor: QuizActor, opts: { forApp?: boolean } = {}) {
   const [chapters, topics, counts] = await Promise.all([
     prisma.quizChapter.findMany({
       orderBy: { chapterNumber: "asc" },
@@ -178,9 +178,9 @@ export async function theoryOverview(actor: QuizActor) {
     }),
     questionCountsByArgument(),
   ]);
-  return chapters.map((ch) => {
-    const own = topics.filter((t) => t.chapterId === ch.id);
-    return {
+  const base = chapters.map((ch) => ({ ch, own: topics.filter((t) => t.chapterId === ch.id) }));
+  if (!opts.forApp) {
+    return base.map(({ ch, own }) => ({
       id: ch.id,
       chapterNumber: ch.chapterNumber,
       description: ch.description,
@@ -192,8 +192,43 @@ export async function theoryOverview(actor: QuizActor) {
         questionCount: countTopicQuestions(t.arguments, counts),
         customized: t.companyCopies.length > 0,
       })),
-    };
-  });
+    }));
+  }
+
+  // Piano 010, per l'app: anche progressi e miniatura di ogni tema, così
+  // ricerca e «Tutti i temi» non chiedono un argomento alla volta.
+  const origin = await requestOrigin();
+  const [progress, coversByChapter] = await Promise.all([
+    studentProgressByArgument(actor, chapters.map((c) => c.id)),
+    Promise.all(
+      base.map(({ ch, own }) =>
+        topicCovers(actor.companyId, ch.chapterNumber, own.map((t) => ({ id: t.id, slug: t.slug }))),
+      ),
+    ),
+  ]);
+  return Promise.all(
+    base.map(async ({ ch, own }, i) => ({
+      id: ch.id,
+      chapterNumber: ch.chapterNumber,
+      description: ch.description,
+      topics: await Promise.all(
+        own.map(async (t) => {
+          const coverUrl = coversByChapter[i].get(t.id) ?? null;
+          const coverScene = coverUrl ? null : topicCoverScene(ch.chapterNumber, t.slug);
+          return {
+            id: t.id,
+            slug: t.slug,
+            title: t.title,
+            order: t.order,
+            questionCount: countTopicQuestions(t.arguments, counts),
+            customized: t.companyCopies.length > 0,
+            progress: topicProgress(t.arguments, progress),
+            coverMedia: await coverMediaFor(coverUrl, coverScene, origin),
+          };
+        }),
+      ),
+    })),
+  );
 }
 
 // ── Lezione di un argomento ───────────────────────────────────────────────────
