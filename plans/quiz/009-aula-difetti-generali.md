@@ -49,7 +49,14 @@ I casi che richiedono di cambiare i dati di una scena si elencano per l'altro te
     - «FIGURA_SENZA_IMMAGINE» e «MINIATURA_VUOTA» sono falsi allarmi: lo script cerca `img`, ma ora la figura è `svg.qfig`. Ricontrollato a occhio.
   - Fogli prima|dopo: Aula `finale/prima-dopo-01..11.png` (55 scene), sala quiz `finale/sala-prima-dopo-01..06.png`.
   - Postazione di staging revocata, server :3637 spento.
-- **Prossimo passo**: al via di Hiro: `git fetch`, `merge-base --is-ancestor origin/staging HEAD`, push `HEAD:staging`, verifica del deploy. In prod, solo al via: `publish-from-files.ts --topic shock-e-incoscienza` e `fratture-torace-e-ustioni` con `.env.prod`.
+- **Fatto, ship su staging** (19/12): 2047ee9e pushato su staging in fast-forward. Deploy Vercel riuscito. Controllo a 1440 su staging.reglo.it, foto in `/tmp/hiro-anteprime/aula-lezioni/qa-generali/staging/`: ch22 Aula 37 stati, nessun errore, soccorritore a posto; sala quiz ch16 t06 con la figura BUS larga, ch22 a posto. Postazione temporanea revocata.
+- **Fatto, produzione** (19/12, via di Hiro, autorizzata da Tiziano):
+  - main = staging = 5c552291, merge di staging senza squash. Nessuna migrazione. Deploy Vercel di produzione riuscito.
+  - Teoria in prod: backup delle fonti in `~/Developer/reglo/backups/quiz-theory-source-prod-20261219T0737.json`. Poi `fetch-sources.ts --db` dai file (46 → 210 fonti, le 46 già presenti erano uguali).
+  - Pubblicazione: `publish-from-files.ts --chapters 1..25 --apply`, 229 temi (202 prima versione, 27 nuove versioni dei temi vecchi). Backup in `~/Developer/reglo/backups/quiz-theory-publish-prod-20261219T0738/`. Rilanciata, dà 229 già a posto.
+  - Sala quiz in prod ch16 e ch22 a 1440 con postazione temporanea (creata e poi cancellata), foto in `/tmp/hiro-anteprime/aula-lezioni/qa-generali/prod/sala/`.
+  - Aula in prod: non c'è un account di prova, il controllo con login lo fa Tiziano.
+- **Prossimo passo**: niente; resta il controllo di Aula in prod da parte di Tiziano.
 - **Fase 3, aggiunte di Hiro (19/12)**:
   - ch02 14/17: il riquadro della figura copre la rotatoria.
   - ch19: le gambe del motociclista restano grigie.

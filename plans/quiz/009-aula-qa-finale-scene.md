@@ -64,7 +64,8 @@ Un solo ship alla fine, dopo il via di Hiro. Catture prima|dopo a scena ferma, a
   - Sala quiz: 12 temi, ogni passo e ogni «Ricorda», nessun errore. Nessuna figura nei temi del 25: stanno nel database, fuori dai miei file. Postazione temporanea creata e revocata.
 - Fatto, fase 7: 35 confronti in `/tmp/hiro-anteprime/aula-lezioni/qa-fix/minori/`. Typecheck e lint puliti, test unit 2578/2578.
 - Fatto: 18-quattro-frecce (ch18 e ch25 «Guasti») finisce con l'auto che passa in vista più avanti nella sua corsia. 21-incidente non è toccata (confronto in `minori/ch21-*`).
-- In corso: ship su staging.
+- Fatto: 25eaa4f7 su staging (fast-forward), deploy Vercel riuscito, ch23 e ch25 controllati a 1440 su staging.
+- In corso: niente. Produzione solo al via di Hiro.
 - Prossimo passo: col via, fetch e merge di origin/staging, test, push su staging, verifica del deploy e controllo a 1440.
 - Da girare a «Reglo full stack», perché stanno nel motore o nei componenti:
   - ch14 8/12: il riquadro della figura copre il triangolo di P (l'angolo lo sceglie `emptyCorner`). Il triangolo a lato è disegnato con la punta verso l'incrocio, mentre nella figura 648 punta verso chi arriva.
