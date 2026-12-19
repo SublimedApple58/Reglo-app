@@ -184,8 +184,8 @@ export function DatePickerInput({
           type="button"
           className={cn(
             // REG-776: lo stesso campo incavato di Input/SelectTrigger.
-            "flex h-11 w-full cursor-pointer items-center gap-2 rounded-[14px] border-0 bg-white px-3.5 text-sm font-medium shadow-clay-sink outline-none transition-colors duration-200",
-            open ? "shadow-clay-focus" : "hover:bg-[#fcfcfc]",
+            "flex h-12 w-full cursor-pointer items-center gap-2 rounded-[var(--radius)] border-0 bg-white px-4 text-[16px] font-normal text-[#222222] shadow-clay-sink outline-none transition-colors duration-200",
+            open ? "shadow-clay-focus" : "hover:shadow-[inset_0_0_0_1px_#222222]",
             value ? "text-foreground" : "text-muted-foreground",
             className,
           )}

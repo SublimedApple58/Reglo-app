@@ -1,6 +1,7 @@
 "use client";
 
-import { AlertTriangle, Inbox, Loader2 } from "lucide-react";
+import { LoadingDots } from "@/components/ui/loading-dots";
+import { AlertTriangle, Inbox } from "lucide-react";
 import { motion } from "motion/react";
 
 import { cn } from "@/lib/utils";
@@ -22,7 +23,7 @@ export function PageLoadingState({
       )}
     >
       <div className="flex items-center gap-3 text-sm text-muted-foreground">
-        <Loader2 className="h-4 w-4 animate-spin text-primary" />
+        <LoadingDots />
         <span>{label}</span>
       </div>
     </div>
@@ -51,11 +52,9 @@ export function PageEmptyState({
       )}
     >
       <div className="max-w-md space-y-3 text-center">
-        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-border bg-[#f7f7f7]">
-          <Inbox className="h-5 w-5 text-primary" />
-        </div>
-        <p className="text-base font-semibold text-foreground">{title}</p>
-        <p className="text-sm text-muted-foreground">{description}</p>
+        <Inbox className="mx-auto h-8 w-8 text-[#222222]" strokeWidth={1.5} />
+        <p className="text-[18px] font-semibold text-[#222222]">{title}</p>
+        <p className="text-[15px] text-[#6a6a6a]">{description}</p>
         {action ? (
           <div className="pt-1">
             <Button type="button" variant="outline" onClick={action.onClick}>
@@ -90,11 +89,9 @@ export function PageErrorState({
       )}
     >
       <div className="max-w-md space-y-3 text-center">
-        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#FECACA] bg-[#FEF2F2]">
-          <AlertTriangle className="h-5 w-5 text-destructive" />
-        </div>
-        <p className="text-base font-semibold text-foreground">{title}</p>
-        <p className="text-sm text-muted-foreground">{description}</p>
+        <AlertTriangle className="mx-auto h-8 w-8 text-[#222222]" strokeWidth={1.5} />
+        <p className="text-[18px] font-semibold text-[#222222]">{title}</p>
+        <p className="text-[15px] text-[#6a6a6a]">{description}</p>
         {action ? (
           <div className="pt-1">
             <Button type="button" variant="outline" onClick={action.onClick}>

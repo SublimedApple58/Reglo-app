@@ -42,15 +42,15 @@ const DialogContent = React.forwardRef<
       ref={ref}
       className={cn(
         // `reglo-dialog`: sotto 640px diventa uno sheet dal basso (globals.css, design-system §8b)
-        "reglo-dialog fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border-0 bg-white p-6 shadow-clay-overlay rounded-clay duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%]",
+        "reglo-dialog fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-5 border-0 bg-white p-6 shadow-clay-overlay rounded-[var(--radius)] duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%]",
         className
       )}
       {...props}
     >
       {children}
-      {/* REG-774: X tonda bianca in rilievo (come i fogli del mobile), stesso centro di prima */}
-      <DialogPrimitive.Close className="reglo-focus-ring absolute right-[18px] top-[18px] flex size-9 cursor-pointer items-center justify-center rounded-full bg-white shadow-clay-raise-sm transition-[transform,background-color] duration-200 ease-out hover:bg-[#fafafa] active:scale-[0.92] disabled:pointer-events-none">
-        <X className="size-3.5 text-foreground" strokeWidth={2} />
+      {/* UI v2: X nuda come nei dialog di Airbnb; al passaggio un tondo grigio tenue */}
+      <DialogPrimitive.Close className="reglo-focus-ring absolute right-4 top-4 flex size-8 cursor-pointer items-center justify-center rounded-full bg-transparent transition-[transform,background-color] duration-200 ease-out hover:bg-[#f7f7f7] active:scale-[0.92] disabled:pointer-events-none">
+        <X className="size-4 text-[#222222]" strokeWidth={2} />
         <span className="sr-only">Close</span>
       </DialogPrimitive.Close>
     </DialogPrimitive.Content>
@@ -64,7 +64,7 @@ const DialogHeader = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "flex flex-col space-y-1.5 text-center sm:text-left",
+      "-mx-6 -mt-6 mb-1 flex min-h-16 flex-col justify-center space-y-1 border-b border-[#ebebeb] px-14 py-4 text-center",
       className
     )}
     {...props}
@@ -78,7 +78,7 @@ const DialogFooter = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:gap-0 sm:space-x-2",
+      "-mx-6 -mb-6 mt-1 flex flex-col-reverse gap-2 border-t border-[#ebebeb] px-6 py-4 sm:flex-row sm:items-center sm:justify-end sm:gap-3",
       className
     )}
     {...props}
@@ -93,7 +93,7 @@ const DialogTitle = React.forwardRef<
   <DialogPrimitive.Title
     ref={ref}
     className={cn(
-      "text-lg font-semibold leading-none tracking-tight",
+      "text-[16px] font-semibold leading-snug text-[#222222]",
       className
     )}
     {...props}
@@ -107,7 +107,7 @@ const DialogDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn("text-sm text-muted-foreground", className)}
+    className={cn("text-[14px] text-[#6a6a6a]", className)}
     {...props}
   />
 ))

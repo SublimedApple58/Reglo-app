@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * InlineToggle — interruttore «clay» (REG-774, come `ClayToggle` del mobile):
+ * InlineToggle — interruttore piatto come Airbnb (UI v2): binario grigio #B0B0B0, acceso nero:
  * binario incavato che si riempie di nero, pallino bianco in rilievo, 200 ms.
  */
 export function InlineToggle({
@@ -41,8 +41,8 @@ export function InlineToggle({
     "relative inline-flex shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 ease-out",
     trackSize,
     checked
-      ? "bg-[#111111] shadow-[inset_0_2px_4px_rgba(0,0,0,0.45)]"
-      : "bg-[#e9e9e9] shadow-clay-sink",
+      ? "bg-[#222222]"
+      : "bg-[#b0b0b0]",
     disabled && "pointer-events-none opacity-40",
   );
   const thumb = (

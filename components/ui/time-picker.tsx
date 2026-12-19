@@ -248,8 +248,8 @@ export function TimePickerInput({
             type="button"
             className={cn(
               // REG-776: lo stesso campo incavato di Input/SelectTrigger.
-              "flex h-11 cursor-pointer select-none items-center gap-2 rounded-[14px] border-0 bg-white px-3.5 text-sm font-medium text-[#222222] shadow-clay-sink outline-none transition-colors duration-200",
-              open ? "shadow-clay-focus" : "hover:bg-[#fcfcfc]",
+              "flex h-12 cursor-pointer select-none items-center gap-2 rounded-[var(--radius)] border-0 bg-white px-4 text-[16px] font-normal text-[#222222] shadow-clay-sink outline-none transition-colors duration-200",
+              open ? "shadow-clay-focus" : "hover:shadow-[inset_0_0_0_1px_#222222]",
               className,
             )}
           >
@@ -295,7 +295,7 @@ export function TimePickerInput({
                 aria-invalid={typedError}
                 data-testid="time-picker-free-input"
                 className={cn(
-                  "h-9 w-full rounded-[14px] border-0 bg-white px-2.5 text-center text-sm font-semibold tabular-nums text-[#222222] outline-none transition-colors duration-200 placeholder:font-medium placeholder:text-[#a3a3a3]",
+                  "h-10 w-full rounded-[var(--radius)] border-0 bg-white px-2.5 text-center text-[15px] font-normal tabular-nums text-[#222222] outline-none transition-colors duration-200 placeholder:font-medium placeholder:text-[#a3a3a3]",
                   typedError ? "shadow-[inset_0_0_0_1.5px_#C13515]" : "shadow-clay-sink focus:shadow-clay-focus",
                 )}
                 onFocus={(e) => e.currentTarget.select()}
