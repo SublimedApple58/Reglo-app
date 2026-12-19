@@ -1,0 +1,121 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "pannelli-di-lavori-sgombraneve-e-segni-da-rifare",
+  "checkedAt": "2026-12-18T22:38:22.076Z",
+  "blocksHash": "7624e219eba99dd437eba0fe173bbabb013437d83d8562be2dabb8c7b9e4c61e",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 32,
+    "total": 32,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 9,
+    "total": 9,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-103",
+        "ref": "art. 103 c. 1-2",
+        "quote": "Il segnale ALTRI PERICOLI (fig. II.35) deve essere usato per presegnalare un pericolo diverso da quelli previsti dagli articoli precedenti. 2. Il segnale deve essere sempre corredato da pannello integrativo modello II.6.",
+        "textHash": "e67834e113c0a0bf3aea997c8fcd5ffb2080f2cc8fc133fe9054608e9cc2ab80",
+        "found": true,
+        "claim": "plav-altri-pericoli"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 9",
+        "quote": "Il modello II.6 indica, mediante simboli o concisa iscrizione, la spiegazione del significato del segnale principale",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "plav-ii6"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 10",
+        "quote": "Pennello e striscia Segni orizzontali in corso di rifacimento modello II.6/a",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "plav-segni"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 10",
+        "quote": "Lama sgombraneve e gristallo di ghiacchio Sgombraneve in azione modello II.6/d",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "plav-sgombraneve"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 10",
+        "quote": "Pala meccanica Mezzi di lavoro in azione in modello II.6/g",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "plav-mezzi"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-31",
+        "ref": "art. 31 c. 4",
+        "quote": "Se ne ricorrono i motivi e le condizioni, devono essere utilizzati anche i seguenti segnali: … mezzi di lavoro in azione (fig. II.388) … segnali orizzontali in rifacimento (fig. II.391)",
+        "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560",
+        "found": true,
+        "claim": "plav-cantieri"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-149",
+        "ref": "art. 149 c. 3",
+        "quote": "Quando siano in azione macchine sgombraneve o spargitrici, i veicoli devono procedere con la massima cautela. La distanza di sicurezza rispetto a tali macchine non deve essere comunque inferiore a 20 m.",
+        "textHash": "047aec1b3c32ab889f40d66c90ec530606b0e5cc113c4bb0c4d2d0e1fb9dea9f",
+        "found": true,
+        "claim": "plav-sgombraneve-20m"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-149",
+        "ref": "art. 149 c. 3",
+        "quote": "I veicoli che procedono in senso opposto sono tenuti, se necessario, ad arrestarsi al fine di non intralciarne il lavoro.",
+        "textHash": "047aec1b3c32ab889f40d66c90ec530606b0e5cc113c4bb0c4d2d0e1fb9dea9f",
+        "found": true,
+        "claim": "plav-sgombraneve-opposto"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 11,
+    "total": 11,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 20292,
+    "outputTokens": 3157,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1312
+  }
+}

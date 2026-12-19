@@ -1,0 +1,252 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:58:16.569Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 19415,
+    "outputTokens": 3459,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1327
+  },
+  "answers": [
+    {
+      "id": 95201,
+      "answer": "V",
+      "evidence": "Rispettarla ti evita la collisione con chi ti precede."
+    },
+    {
+      "id": 95202,
+      "answer": "V",
+      "evidence": "Conta la velocità a cui vai"
+    },
+    {
+      "id": 95203,
+      "answer": "V",
+      "evidence": "Conta quanto sei pronto: prontezza di riflessi"
+    },
+    {
+      "id": 95204,
+      "answer": "V",
+      "evidence": "Conta il traffico, il tempo che fa"
+    },
+    {
+      "id": 95205,
+      "answer": "V",
+      "evidence": "l'andamento planoaltimetrico della strada, cioè salite, discese e curve"
+    },
+    {
+      "id": 95206,
+      "answer": "V",
+      "evidence": "il tempo che fa (pioggia, neve, nebbia)"
+    },
+    {
+      "id": 95207,
+      "answer": "V",
+      "evidence": "che tipo di veicolo guidi"
+    },
+    {
+      "id": 95208,
+      "answer": "V",
+      "evidence": "se è in piena efficienza, a partire da freni e pneumatici"
+    },
+    {
+      "id": 95209,
+      "answer": "V",
+      "evidence": "quanto carico porta"
+    },
+    {
+      "id": 95210,
+      "answer": "V",
+      "evidence": "resti ad almeno 20 metri da loro: non 10, non 15"
+    },
+    {
+      "id": 95211,
+      "answer": "V",
+      "evidence": "Con sgombraneve o spargisale al lavoro vai con la massima cautela e resti ad almeno 20 metri da loro"
+    },
+    {
+      "id": 95212,
+      "answer": "V",
+      "evidence": "Conta la velocità a cui vai e anche quella di chi ti precede"
+    },
+    {
+      "id": 95213,
+      "answer": "V",
+      "evidence": "se è in piena efficienza, a partire da freni e pneumatici"
+    },
+    {
+      "id": 95214,
+      "answer": "V",
+      "evidence": "se è in piena efficienza, a partire da freni e pneumatici"
+    },
+    {
+      "id": 95215,
+      "answer": "V",
+      "evidence": "come i mezzi pesanti oltre 3,5 t, tra quei veicoli restano almeno 100 metri, non 10"
+    },
+    {
+      "id": 95216,
+      "answer": "F",
+      "evidence": "Non contano il motore e la meccanica: alimentazione, cilindrata, potenza"
+    },
+    {
+      "id": 95217,
+      "answer": "F",
+      "evidence": "Non contano il motore e la meccanica: alimentazione, cilindrata, potenza"
+    },
+    {
+      "id": 95218,
+      "answer": "F",
+      "evidence": "Non contano il motore e la meccanica: alimentazione, cilindrata, potenza"
+    },
+    {
+      "id": 95219,
+      "answer": "F",
+      "evidence": "Non contano l'ampiezza della carreggiata né il numero di corsie."
+    },
+    {
+      "id": 95220,
+      "answer": "F",
+      "evidence": "Non contano nemmeno la larghezza del tuo veicolo"
+    },
+    {
+      "id": 95221,
+      "answer": "F",
+      "evidence": "La distanza di chi ti segue è affar suo: non devi controllarla tu."
+    },
+    {
+      "id": 95222,
+      "answer": "F",
+      "evidence": "resti ad almeno 20 metri da loro: non 10, non 15"
+    },
+    {
+      "id": 95223,
+      "answer": "F",
+      "evidence": "resti ad almeno 20 metri da loro: non 10, non 15"
+    },
+    {
+      "id": 95224,
+      "answer": "F",
+      "evidence": "tra quei veicoli restano almeno 100 metri, non 10"
+    },
+    {
+      "id": 95225,
+      "answer": "F",
+      "evidence": "Non c'è un valore fisso, come 70 metri fuori città"
+    },
+    {
+      "id": 95226,
+      "answer": "F",
+      "evidence": "non deve essere per forza pari alla distanza di frenatura o a quella fin dove vedi"
+    },
+    {
+      "id": 95227,
+      "answer": "F",
+      "evidence": "non deve essere per forza pari alla distanza di frenatura o a quella fin dove vedi"
+    },
+    {
+      "id": 95228,
+      "answer": "F",
+      "evidence": "Tieni la distanza a ogni velocità, anche sotto i 50 km/h."
+    },
+    {
+      "id": 95229,
+      "answer": "F",
+      "evidence": "Non contano il motore e la meccanica: alimentazione, cilindrata, potenza, marcia innestata"
+    },
+    {
+      "id": 95308,
+      "answer": "V",
+      "evidence": "prontezza di riflessi, concentrazione, stanchezza"
+    },
+    {
+      "id": 95309,
+      "answer": "V",
+      "evidence": "Conta la velocità a cui vai"
+    },
+    {
+      "id": 95310,
+      "answer": "V",
+      "evidence": "quanto carico porta"
+    },
+    {
+      "id": 95311,
+      "answer": "V",
+      "evidence": "conta l'aderenza tra pneumatici e asfalto | se è in piena efficienza, a partire da freni e pneumatici"
+    },
+    {
+      "id": 95313,
+      "answer": "F",
+      "evidence": "Non contano l'ampiezza della carreggiata né il numero di corsie."
+    },
+    {
+      "id": 95314,
+      "answer": "F",
+      "evidence": "Non contano nemmeno la larghezza del tuo veicolo o le dimensioni di quello davanti."
+    },
+    {
+      "id": 95315,
+      "answer": "F",
+      "evidence": "numero di marce o di ruote, servosterzo"
+    },
+    {
+      "id": 95316,
+      "answer": "F",
+      "evidence": "numero di marce o di ruote, servosterzo"
+    },
+    {
+      "id": 95317,
+      "answer": "F",
+      "evidence": "numero di marce o di ruote, servosterzo"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

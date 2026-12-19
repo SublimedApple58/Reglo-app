@@ -1,0 +1,232 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:38:22.073Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 20292,
+    "outputTokens": 3157,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1312
+  },
+  "answers": [
+    {
+      "id": 94779,
+      "answer": "V",
+      "evidence": "Nel tratto che segue le strisce sulla carreggiata possono mancare per un po'"
+    },
+    {
+      "id": 94780,
+      "answer": "V",
+      "evidence": "Ti avvisa solo che le strisce non ci sono o sono a metà"
+    },
+    {
+      "id": 94781,
+      "answer": "V",
+      "evidence": "Il pennello che dipinge una striscia vuol dire che stanno rifacendo la segnaletica orizzontale"
+    },
+    {
+      "id": 94782,
+      "answer": "V",
+      "evidence": "Anche questo pannello va sotto il triangolo ALTRI PERICOLI"
+    },
+    {
+      "id": 94783,
+      "answer": "F",
+      "evidence": "Non annuncia una strada chiusa, la neve, un senso unico o le strisce pedonali"
+    },
+    {
+      "id": 94784,
+      "answer": "F",
+      "evidence": "Non annuncia una strada chiusa, la neve, un senso unico o le strisce pedonali"
+    },
+    {
+      "id": 94785,
+      "answer": "F",
+      "evidence": "Non annuncia una strada chiusa, la neve, un senso unico o le strisce pedonali"
+    },
+    {
+      "id": 94786,
+      "answer": "F",
+      "evidence": "Non annuncia una strada chiusa, la neve, un senso unico o le strisce pedonali"
+    },
+    {
+      "id": 94787,
+      "answer": "F",
+      "evidence": "non dice niente sulla linea continua"
+    },
+    {
+      "id": 94807,
+      "answer": "V",
+      "evidence": "sulle strade innevate ci sono macchine sgombraneve al lavoro"
+    },
+    {
+      "id": 94808,
+      "answer": "V",
+      "evidence": "Lo spiega il pannello rettangolare che lo accompagna, con un simbolo. In questo tema i pericoli sono tre | Segnale: Pannello integrativo: sgombraneve in azione (fiocco di neve e mezzo con la lama). Spiega il segnale principale: sulla strada ci sono sgombraneve in azione, da cui tenere almeno 20 m di distanza."
+    },
+    {
+      "id": 94809,
+      "answer": "V",
+      "evidence": "Rallenta e procedi con la massima cautela"
+    },
+    {
+      "id": 94810,
+      "answer": "V",
+      "evidence": "la distanza di sicurezza è di almeno 20 metri (non 100)"
+    },
+    {
+      "id": 94811,
+      "answer": "V",
+      "evidence": "Rallenta e procedi con la massima cautela"
+    },
+    {
+      "id": 94812,
+      "answer": "V",
+      "evidence": "sulle strade innevate ci sono macchine sgombraneve al lavoro"
+    },
+    {
+      "id": 94813,
+      "answer": "F",
+      "evidence": "sulle strade innevate ci sono macchine sgombraneve al lavoro"
+    },
+    {
+      "id": 94814,
+      "answer": "F",
+      "evidence": "non vieta il transito agli sgombraneve"
+    },
+    {
+      "id": 94815,
+      "answer": "F",
+      "evidence": "Il pannello non obbliga a montare le catene"
+    },
+    {
+      "id": 94816,
+      "answer": "F",
+      "evidence": "la distanza di sicurezza è di almeno 20 metri (non 100)"
+    },
+    {
+      "id": 94817,
+      "answer": "F",
+      "evidence": "La strada resta percorribile anche prima che passi lo sgombraneve"
+    },
+    {
+      "id": 94818,
+      "answer": "F",
+      "evidence": "non parla dei camion della spazzatura"
+    },
+    {
+      "id": 94840,
+      "answer": "V",
+      "evidence": "possono esserci escavatori e pale meccaniche in movimento"
+    },
+    {
+      "id": 94841,
+      "answer": "V",
+      "evidence": "sulla strada, o sulla tua corsia, possono esserci escavatori e pale meccaniche in movimento"
+    },
+    {
+      "id": 94842,
+      "answer": "V",
+      "evidence": "sulla strada, o sulla tua corsia, possono esserci escavatori e pale meccaniche in movimento"
+    },
+    {
+      "id": 94843,
+      "answer": "V",
+      "evidence": "Usa particolare prudenza e rallenta"
+    },
+    {
+      "id": 94844,
+      "answer": "V",
+      "evidence": "possono esserci escavatori e pale meccaniche in movimento, di solito per un cantiere"
+    },
+    {
+      "id": 94845,
+      "answer": "F",
+      "evidence": "e non parla di veicoli militari"
+    },
+    {
+      "id": 94846,
+      "answer": "F",
+      "evidence": "Vuol dire che sulla strada, o sulla tua corsia, possono esserci escavatori e pale meccaniche in movimento"
+    },
+    {
+      "id": 94847,
+      "answer": "F",
+      "evidence": "Non è un divieto di transito per nessuno"
+    },
+    {
+      "id": 94848,
+      "answer": "F",
+      "evidence": "non indica una strada riservata alle macchine operatrici"
+    },
+    {
+      "id": 94849,
+      "answer": "F",
+      "evidence": "Non è un divieto di transito per nessuno"
+    },
+    {
+      "id": 94850,
+      "answer": "F",
+      "evidence": "né un loro parcheggio"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

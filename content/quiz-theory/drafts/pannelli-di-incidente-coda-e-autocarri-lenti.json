@@ -1,0 +1,152 @@
+{
+  "topicSlug": "pannelli-di-incidente-coda-e-autocarri-lenti",
+  "chapterNumber": 10,
+  "title": "Incidente, coda e autocarri in rallentamento",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 83, 103; CdS artt. 141, 149 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 10011, 10015, 10019 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "pinc-altri-pericoli",
+      "text": "Il segnale ALTRI PERICOLI presegnala un pericolo diverso da quelli dei segnali specifici e deve essere corredato da un pannello integrativo modello II.6.",
+      "source": "reg-art-103",
+      "ref": "art. 103 c. 1-2",
+      "quote": "Il segnale ALTRI PERICOLI (fig. II.35) deve essere usato per presegnalare un pericolo diverso da quelli previsti dagli articoli precedenti. 2. Il segnale deve essere sempre corredato da pannello integrativo modello II.6."
+    },
+    {
+      "id": "pinc-ii6",
+      "text": "Il pannello integrativo modello II.6 spiega, con un simbolo o una breve scritta, il significato del segnale principale.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 9",
+      "quote": "Il modello II.6 indica, mediante simboli o concisa iscrizione, la spiegazione del significato del segnale principale"
+    },
+    {
+      "id": "pinc-incidente",
+      "text": "Il pannello con le auto in collisione significa incidente.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Auto in collisione Incidente modello II.6/b"
+    },
+    {
+      "id": "pinc-coda",
+      "text": "Il pannello con due file di auto significa coda.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Due file di auto Coda modello II.6/f"
+    },
+    {
+      "id": "pinc-autocarri",
+      "text": "Il pannello con un autocarro e un'auto significa autocarri in rallentamento.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Autocarro e auto Autocarri in rallentamento modello II.6/l"
+    },
+    {
+      "id": "pinc-velocita",
+      "text": "Il conducente deve regolare la velocità tenendo conto delle condizioni della strada e del traffico, in modo da evitare ogni pericolo.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo … alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose"
+    },
+    {
+      "id": "pinc-ingombrati",
+      "text": "Il conducente deve regolare la velocità nei passaggi stretti o ingombrati.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità … nei passaggi stretti o ingombrati"
+    },
+    {
+      "id": "pinc-distanza",
+      "text": "Durante la marcia si tiene dal veicolo che precede una distanza di sicurezza che garantisca l'arresto tempestivo ed eviti le collisioni.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il triangolo ALTRI PERICOLI da solo non dice quale pericolo c'è più avanti: te lo spiega il pannello rettangolare con il suo simbolo. Qui i pannelli sono tre e annunciano tutti la stessa cosa: davanti a te il traffico rallenta o si ferma. Rallenta anche tu e tieni la distanza, per non tamponare."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/136.gif",
+      "name": "Pannello integrativo: coda (due file di auto)",
+      "explanation": "Spiega il segnale principale: più avanti c'è coda."
+    },
+    {
+      "type": "heading",
+      "text": "Coda"
+    },
+    {
+      "type": "text",
+      "text": "Due file di auto una dietro l'altra: traffico intenso, colonne di veicoli lenti o fermi. Lo trovi per esempio all'ingresso dell'autostrada, o lungo l'autostrada prima di un'uscita: ti avvisa in tempo, così puoi anche decidere di uscire e cambiare strada."
+    },
+    {
+      "type": "text",
+      "text": "Usa prudenza per non tamponare chi è fermo in coda, e tieni la distanza di sicurezza: non va accorciata. Non è un parcheggio, non parla di Telepass o di senso unico, non obbliga a sorpassare a sinistra né a procedere a passo d'uomo."
+    },
+    {
+      "type": "heading",
+      "text": "Incidente"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/132.gif",
+      "name": "Pannello integrativo: incidente (due auto in collisione)",
+      "explanation": "Spiega il segnale principale: più avanti c'è stato un incidente."
+    },
+    {
+      "type": "text",
+      "text": "Due auto che si scontrano: più avanti c'è stato un incidente e la carreggiata può essere occupata da veicoli incidentati. Diminuisci la velocità e preparati a passare in uno spazio stretto. Vale su qualsiasi strada, non solo in autostrada."
+    },
+    {
+      "type": "text",
+      "text": "Non indica strada sdrucciolevole, non ti chiede di fermarti e dare precedenza, non è un divieto di sosta né un'officina per auto incidentate, e non dice di accendere le luci."
+    },
+    {
+      "type": "heading",
+      "text": "Autocarri lenti"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/140.gif",
+      "name": "Pannello integrativo: autocarri in rallentamento (autocarro in salita seguito da un'auto)",
+      "explanation": "Spiega il segnale principale: più avanti ci sono autocarri in rallentamento."
+    },
+    {
+      "type": "text",
+      "text": "Un autocarro che sale, con un'auto dietro: è un tratto in salita, a volte ripida, dove i camion rallentano e vanno piano. Modera la velocità e fai attenzione ai veicoli pesanti lenti che puoi trovarti davanti all'improvviso. Spesso sta insieme al segnale di salita ripida."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/968.gif",
+      "name": "Salita ripida (10%) con pannello autocarri in rallentamento",
+      "explanation": "Il triangolo annuncia una salita ripida; il pannello spiega che lì ci sono autocarri in rallentamento."
+    },
+    {
+      "type": "text",
+      "text": "Non vieta il sorpasso dei camion, non chiude la strada per un tamponamento, non dice di accendere le luci, di suonare il clacson o di farsi trainare, e non riguarda i traghetti. La distanza di sicurezza non si accorcia."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Coda, incidente, autocarri lenti: rallenta e tieni la distanza di sicurezza, mai accorciarla.",
+        "Il pannello incidente vale su ogni strada, non solo in autostrada.",
+        "Autocarri in rallentamento è un avviso di pericolo, non un divieto di sorpasso."
+      ]
+    }
+  ]
+}

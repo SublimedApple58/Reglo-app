@@ -249,6 +249,21 @@ function SignGlyph({ icon }: { icon: RoadSign["icon"] }) {
       </g>
     );
   }
+  if (icon === "sosta-inizio" || icon === "sosta-fine") {
+    // Divieto di sosta (fondo blu, bordo e barra rossi) con il pannello integrativo
+    // modello II.5 (quiz 129/130): inizio = frecce su e giù, fine = sola freccia in giù.
+    const start = icon === "sosta-inizio";
+    return (
+      <g transform="scale(1.35)">
+        <circle cy={-34} r={26} fill="#d8382b" />
+        <circle cy={-34} r={19} fill="#1f5aa6" />
+        <path d="M-13 -47 L13 -21" stroke="#d8382b" strokeWidth={6} />
+        <rect x={-13} y={-4} width={26} height={52} rx={4} fill="#fff" stroke="#2b2b2b" strokeWidth={2} />
+        {start ? <path d="M0 20 V1 M-6 8 L0 0 L6 8" fill="none" stroke="#111" strokeWidth={3} /> : null}
+        <path d="M0 25 V44 M-6 37 L0 45 L6 37" fill="none" stroke="#111" strokeWidth={3} />
+      </g>
+    );
+  }
   if (icon === "corsia-chiusa") {
     // Segnale temporaneo di corsia chiusa (fondo giallo, quiz 285): corsia di sinistra diritta, quella di destra rientra; la barra rossa è la corsia chiusa.
     return (

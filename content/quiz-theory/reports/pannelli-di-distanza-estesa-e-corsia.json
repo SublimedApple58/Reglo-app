@@ -1,0 +1,141 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "pannelli-di-distanza-estesa-e-corsia",
+  "checkedAt": "2026-12-18T22:40:02.863Z",
+  "blocksHash": "1ee1e4788a5c75763dad87f8731fc3a1b3d985282a0a2c102170a3d889f0a5d0",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 26,
+    "total": 26,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 11,
+    "total": 11,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 1",
+        "quote": "I segnali possono essere muniti di pannelli integrativi nei seguenti casi: a) per definire la validità nello spazio del segnale; b) per precisare il significato del segnale;",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "pde-scopo"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 2",
+        "quote": "I pannelli integrativi sono di forma rettangolare e devono contenere simboli od iscrizioni esplicative sintetiche e concise.",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "pde-forma"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 4",
+        "quote": "Il modello II.1 indica la DISTANZA, espressa in chilometri o in metri arrotondati ai 10 m per eccesso, tra il segnale e l'inizio del punto pericoloso, del punto dal quale si applica la prescrizione o del punto oggetto dell'indicazione",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "pde-distanza"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 5",
+        "quote": "Il modello II.2 indica l'ESTESA, cioè la lunghezza, espressa in chilometri o in metri, arrotondata ai 10 m per eccesso, del tratto stradale pericoloso o nel quale si applica la prescrizione",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "pde-estesa"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-84",
+        "ref": "art. 84 c. 3",
+        "quote": "Nei casi in cui non sia possibile rispettare la distanza di posizionamento stabilita dall'articolo 81, comma 7, il segnale deve essere integrato con il pannello modello II.1 indicante la effettiva distanza dal pericolo",
+        "textHash": "040248d011f5971f19a9d1d7f1d408e713c4de579104f80dc3d0517644c2b7c0",
+        "found": true,
+        "claim": "pde-pericolo-150"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-81",
+        "ref": "art. 81 c. 7",
+        "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato.",
+        "textHash": "db692a7d04481b704738c5d5aa1c07dc8e960c0ffa12edbb38a8988bed2e96aa",
+        "found": true,
+        "claim": "pde-pericolo-150-norma"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-81",
+        "ref": "art. 81 c. 8",
+        "quote": "I segnali di prescrizione devono essere installati in corrispondenza o il più vicino possibile al punto in cui inizia la prescrizione. Essi, muniti di pannello integrativo modello II.1 di cui all'articolo 83, comma 4, possono essere ripetuti in anticipo con funzione di preavviso.",
+        "textHash": "db692a7d04481b704738c5d5aa1c07dc8e960c0ffa12edbb38a8988bed2e96aa",
+        "found": true,
+        "claim": "pde-prescrizione-preavviso"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-84",
+        "ref": "art. 84 c. 5",
+        "quote": "Se il segnale è utilizzato per indicare un pericolo esteso su un tratto di strada di lunghezza definita (es.: serie di curve pericolose, carreggiata dissestata, lavori sulla strada, ecc.) quest'ultima deve essere indicata con pannello integrativo ESTESA (modello II.2).",
+        "textHash": "040248d011f5971f19a9d1d7f1d408e713c4de579104f80dc3d0517644c2b7c0",
+        "found": true,
+        "claim": "pde-estesa-pericolo"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-81",
+        "ref": "art. 81 c. 6",
+        "quote": "se invece si riferisce ad una sola corsia, deve essere ubicato in corrispondenza dell'asse di quest'ultima ed integrato da una freccia sottostante con la punta diretta verso il basso (pannello integrativo modello II. 6/n",
+        "textHash": "db692a7d04481b704738c5d5aa1c07dc8e960c0ffa12edbb38a8988bed2e96aa",
+        "found": true,
+        "claim": "pde-corsia"
+      },
+      {
+        "index": 1009,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 10",
+        "quote": "Freccia verticale Segnale di corsia modello II.6/n",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "pde-corsia-simbolo"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 15,
+    "total": 15,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2538 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 26332,
+    "outputTokens": 3816,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1707
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "chapterNumber": 12,
+  "intro": {
+    "slug": "distanza-di-sicurezza",
+    "title": "Distanza di sicurezza",
+    "sources": [
+      "cds-art-149",
+      "cds-art-141"
+    ]
+  },
+  "topics": [
+    {
+      "slug": "distanza-di-sicurezza-cosa-e-a-cosa-serve",
+      "title": "Cos'è e a cosa serve",
+      "codes": [
+        "12002",
+        "12004",
+        "12014"
+      ],
+      "sources": [
+        "cds-art-149",
+        "cds-art-141",
+        "cds-art-148"
+      ]
+    },
+    {
+      "slug": "distanza-di-sicurezza-da-cosa-dipende",
+      "title": "Da cosa dipende e quanto vale",
+      "codes": [
+        "12001",
+        "12012"
+      ],
+      "sources": [
+        "cds-art-149",
+        "cds-art-141",
+        "cds-art-79",
+        "cds-art-164"
+      ]
+    },
+    {
+      "slug": "distanza-di-sicurezza-in-colonna-maltempo-e-autostrada",
+      "title": "Colonna, maltempo, autostrada e carichi",
+      "codes": [
+        "12003",
+        "12013",
+        "12015"
+      ],
+      "sources": [
+        "cds-art-149",
+        "cds-art-141",
+        "cds-art-164",
+        "cds-art-176"
+      ]
+    },
+    {
+      "slug": "distrazione-riflessi-e-metri-al-secondo",
+      "title": "Distrazione, riflessi e metri al secondo",
+      "codes": [
+        "12006",
+        "12007",
+        "12005"
+      ],
+      "sources": [
+        "cds-art-173",
+        "cds-art-141",
+        "cds-art-149",
+        "reg-art-116"
+      ]
+    },
+    {
+      "slug": "spazio-di-frenatura",
+      "title": "Spazio di frenatura",
+      "codes": [
+        "12008",
+        "12009"
+      ],
+      "sources": [
+        "cds-art-141",
+        "cds-art-79",
+        "reg-art-89",
+        "reg-art-93"
+      ]
+    },
+    {
+      "slug": "spazio-totale-di-arresto",
+      "title": "Spazio totale di arresto",
+      "codes": [
+        "12010",
+        "12011"
+      ],
+      "sources": [
+        "cds-art-141",
+        "cds-art-79",
+        "cds-art-149",
+        "reg-art-93"
+      ]
+    }
+  ]
+}

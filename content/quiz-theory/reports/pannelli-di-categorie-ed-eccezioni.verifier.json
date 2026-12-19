@@ -1,0 +1,177 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:42:45.702Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 21699,
+    "outputTokens": 4824,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1752
+  },
+  "answers": [
+    {
+      "id": 94733,
+      "answer": "V",
+      "evidence": "Divieto di transito con l'autoarticolato: il transito è vietato agli autoarticolati, non permesso. Gli altri veicoli passano."
+    },
+    {
+      "id": 94734,
+      "answer": "V",
+      "evidence": "Divieto di fermata con lo stesso disegno: a quei veicoli sono vietate la fermata e quindi anche la sosta."
+    },
+    {
+      "id": 94735,
+      "answer": "V",
+      "evidence": "Segnale: Divieto di sosta con pannello dell'autoarticolato. La sosta è vietata ai soli autoarticolati: il pannello limita il divieto a quella categoria."
+    },
+    {
+      "id": 94736,
+      "answer": "V",
+      "evidence": "Se il pannello ha solo il simbolo, il segnale vale soltanto per quei veicoli."
+    },
+    {
+      "id": 94737,
+      "answer": "V",
+      "evidence": "Da solo non significa niente: completa un segnale, di divieto o di obbligo."
+    },
+    {
+      "id": 94738,
+      "answer": "V",
+      "evidence": "Da solo non significa niente: completa un segnale, di divieto o di obbligo."
+    },
+    {
+      "id": 94739,
+      "answer": "F",
+      "evidence": "Ti dice per chi vale il segnale: non annuncia un'officina, un distributore o un parcheggio per mezzi pesanti."
+    },
+    {
+      "id": 94740,
+      "answer": "F",
+      "evidence": "Ti dice per chi vale il segnale: non annuncia un'officina, un distributore o un parcheggio per mezzi pesanti."
+    },
+    {
+      "id": 94741,
+      "answer": "F",
+      "evidence": "Divieto di sosta con l'autoarticolato: la sosta è vietata agli autoarticolati."
+    },
+    {
+      "id": 94742,
+      "answer": "F",
+      "evidence": "il transito è vietato agli autoarticolati, non permesso."
+    },
+    {
+      "id": 94743,
+      "answer": "F",
+      "evidence": "Limita il segnale a cui è abbinato alla sola categoria disegnata: qui gli autoarticolati. | non annuncia un'officina, un distributore o un parcheggio per mezzi pesanti"
+    },
+    {
+      "id": 94935,
+      "answer": "V",
+      "evidence": "Senso vietato «eccetto autobus»: gli autobus possono entrare, gli altri no."
+    },
+    {
+      "id": 94937,
+      "answer": "V",
+      "evidence": "Parcheggio «eccetto autobus»: possono parcheggiare tutti i veicoli tranne gli autobus."
+    },
+    {
+      "id": 94938,
+      "answer": "V",
+      "evidence": "Il pannello non sta da solo: completa un segnale di divieto o di obbligo."
+    },
+    {
+      "id": 94939,
+      "answer": "V",
+      "evidence": "Il pannello non sta da solo: completa un segnale di divieto o di obbligo."
+    },
+    {
+      "id": 94940,
+      "answer": "F",
+      "evidence": "Non vieta l'accesso o il transito agli autobus."
+    },
+    {
+      "id": 94941,
+      "answer": "F",
+      "evidence": "Non vieta l'accesso o il transito agli autobus."
+    },
+    {
+      "id": 94942,
+      "answer": "F",
+      "evidence": "Il pannello non sta da solo: completa un segnale di divieto o di obbligo."
+    },
+    {
+      "id": 94943,
+      "answer": "F",
+      "evidence": "Con l'autobus, l'eccezione riguarda tutti gli autobus, non solo quelli urbani."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

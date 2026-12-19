@@ -1,0 +1,167 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:57:09.958Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 14517,
+    "outputTokens": 2443,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0915
+  },
+  "answers": [
+    {
+      "id": 95252,
+      "answer": "V",
+      "evidence": "30 km/h, circa 9 m (non 2)"
+    },
+    {
+      "id": 95253,
+      "answer": "V",
+      "evidence": "50 km/h, circa 14 m"
+    },
+    {
+      "id": 95254,
+      "answer": "V",
+      "evidence": "100 km/h, circa 28 m"
+    },
+    {
+      "id": 95255,
+      "answer": "V",
+      "evidence": "150 km/h, circa 42 m (non 20 o 25)"
+    },
+    {
+      "id": 95256,
+      "answer": "V",
+      "evidence": "130 km/h, circa 36 m (non 15 o 20)"
+    },
+    {
+      "id": 95257,
+      "answer": "F",
+      "evidence": "30 km/h, circa 9 m (non 2)"
+    },
+    {
+      "id": 95258,
+      "answer": "F",
+      "evidence": "cioè circa 14 m al secondo, non 4 o 5 | 50 km/h, circa 14 m"
+    },
+    {
+      "id": 95259,
+      "answer": "F",
+      "evidence": "A 100 km/h ne fai circa 28, il doppio: non 10 né 15"
+    },
+    {
+      "id": 95260,
+      "answer": "F",
+      "evidence": "130 km/h, circa 36 m (non 15 o 20)"
+    },
+    {
+      "id": 95261,
+      "answer": "F",
+      "evidence": "150 km/h, circa 42 m (non 20 o 25)"
+    },
+    {
+      "id": 95262,
+      "answer": "V",
+      "evidence": "La distrazione può causare incidenti."
+    },
+    {
+      "id": 95263,
+      "answer": "V",
+      "evidence": "accendere o guardare il cellulare"
+    },
+    {
+      "id": 95264,
+      "answer": "V",
+      "evidence": "accendere una sigaretta"
+    },
+    {
+      "id": 95265,
+      "answer": "V",
+      "evidence": "cercare i comandi della radio o di altri apparecchi elettronici"
+    },
+    {
+      "id": 95266,
+      "answer": "F",
+      "evidence": "Cellulare, sigaretta, comandi della radio distraggono"
+    },
+    {
+      "id": 95267,
+      "answer": "F",
+      "evidence": "Anche pochi secondi sono pericolosi"
+    },
+    {
+      "id": 95268,
+      "answer": "V",
+      "evidence": "cioè circa 14 m al secondo, non 4 o 5"
+    },
+    {
+      "id": 95269,
+      "answer": "V",
+      "evidence": "A 100 km/h ne fai circa 28, il doppio"
+    },
+    {
+      "id": 95270,
+      "answer": "V",
+      "evidence": "La distanza minima di sicurezza è lo spazio di circa un secondo: a 130 km/h circa 36 m"
+    },
+    {
+      "id": 95271,
+      "answer": "V",
+      "evidence": "La distanza minima di sicurezza è lo spazio di circa un secondo: a 130 km/h circa 36 m, a 150 km/h circa 42 m"
+    },
+    {
+      "id": 95272,
+      "answer": "F",
+      "evidence": "150 km/h, circa 42 m (non 20 o 25)"
+    },
+    {
+      "id": 95273,
+      "answer": "F",
+      "evidence": "cioè circa 14 m al secondo, non 4 o 5"
+    },
+    {
+      "id": 95274,
+      "answer": "F",
+      "evidence": "A 100 km/h ne fai circa 28, il doppio: non 10 né 15"
+    },
+    {
+      "id": 95275,
+      "answer": "F",
+      "evidence": "130 km/h, circa 36 m (non 15 o 20)"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "topicSlug": "distrazione-riflessi-e-metri-al-secondo",
+  "chapterNumber": 12,
+  "title": "Distrazione, riflessi e metri al secondo",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 141, 149, 173; Regolamento art. 116 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.2; domande ministeriali dei codici 12005, 12006, 12007, per i metri al secondo e le cause di distrazione che la norma non dice; figura 057 dal tema dei divieti. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.2",
+      "quote": "osservazione, valutazione e decisione, in particolare tempi di reazione"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "drm-distanza",
+      "text": "Durante la marcia i veicoli devono tenere dal veicolo che precede una distanza di sicurezza tale da garantire l'arresto tempestivo e da evitare collisioni.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    },
+    {
+      "id": "drm-controllo",
+      "text": "Il conducente deve conservare il controllo del veicolo ed essere in grado di fermarlo in tempo entro il suo campo di visibilità e davanti a qualsiasi ostacolo prevedibile.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
+    },
+    {
+      "id": "drm-segnale",
+      "text": "Il segnale distanziamento minimo obbligatorio indica il divieto di seguire il veicolo che precede a una distanza inferiore a quella indicata in metri sul segnale.",
+      "source": "reg-art-116",
+      "ref": "art. 116 c. 1 lett. d",
+      "quote": "il segnale DISTANZIAMENTO MINIMO OBBLIGATORIO (fig. II.49), che indica il divieto di seguire il veicolo che precede ad una distanza inferiore a quella indicata in metri sul segnale"
+    },
+    {
+      "id": "drm-telefono",
+      "text": "Durante la marcia è vietato al conducente usare smartphone, tablet e dispositivi analoghi che comportino, anche solo per poco, l'allontanamento delle mani dal volante.",
+      "source": "cds-art-173",
+      "ref": "art. 173 c. 2",
+      "quote": "È vietato al conducente di far uso durante la marcia di apparecchi radiotelefonici, smartphone, computer portatili, notebook, tablet e dispositivi analoghi che comportino anche solo temporaneamente l'allontanamento delle mani dal volante"
+    },
+    {
+      "id": "drm-viva-voce",
+      "text": "È consentito l'uso di apparecchi a viva voce o con auricolare che non richiedono l'uso delle mani, purché il conducente abbia adeguate capacità uditive a entrambe le orecchie.",
+      "source": "cds-art-173",
+      "ref": "art. 173 c. 2",
+      "quote": "È consentito l'uso di apparecchi a viva voce o dotati di auricolare purché il conducente abbia adeguate capacità uditive ad entrambe le orecchie che non richiedono per il loro funzionamento l'uso delle mani."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "L'auto non si ferma nel punto in cui vedi il pericolo. Prima che il piede arrivi sul freno passa circa un secondo, il tempo di reazione, e in quel secondo l'auto va avanti alla stessa velocità. Se sei distratto quel tempo si allunga."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/057.gif",
+      "name": "Distanziamento minimo obbligatorio (70 m)",
+      "explanation": "Vieta di seguire il veicolo che hai davanti a una distanza inferiore a quella scritta in metri sul segnale."
+    },
+    {
+      "type": "text",
+      "text": "Dal veicolo davanti devi tenere una distanza che ti permetta di fermarti in tempo, senza tamponarlo. Come misura minima conta lo spazio che percorri nel tempo di reazione, cioè in circa un secondo."
+    },
+    {
+      "type": "heading",
+      "text": "Metri al secondo"
+    },
+    {
+      "type": "text",
+      "text": "Per sapere quanti metri fai in un secondo dividi i km/h per 3,6. A 50 km/h: 50 : 3,6 = 13,9, cioè circa 14 m al secondo, non 4 o 5. A 100 km/h ne fai circa 28, il doppio: non 10 né 15."
+    },
+    {
+      "type": "text",
+      "text": "Tieni a mente questi valori, che sono anche la distanza minima di sicurezza a quella velocità: 30 km/h, circa 9 m (non 2); 50 km/h, circa 14 m; 100 km/h, circa 28 m; 130 km/h, circa 36 m (non 15 o 20); 150 km/h, circa 42 m (non 20 o 25)."
+    },
+    {
+      "type": "heading",
+      "text": "La distrazione"
+    },
+    {
+      "type": "text",
+      "text": "Distrarsi vuol dire togliere occhi, mani o testa dalla guida. Basta poco: accendere o guardare il cellulare, accendere una sigaretta, cercare i comandi della radio o di altri apparecchi elettronici. La distrazione può causare incidenti."
+    },
+    {
+      "type": "text",
+      "text": "Anche pochi secondi sono pericolosi: a 50 km/h, 3 secondi con gli occhi sul telefono sono circa 42 metri fatti senza guardare la strada. Durante la marcia non puoi usare smartphone o tablet se ti fanno togliere le mani dal volante; puoi usare il viva voce o l'auricolare, che non richiedono le mani."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Metri al secondo = km/h diviso 3,6: a 50 km/h circa 14 m, a 100 km/h circa 28 m.",
+        "La distanza minima di sicurezza è lo spazio di circa un secondo: a 130 km/h circa 36 m, a 150 km/h circa 42 m.",
+        "Cellulare, sigaretta, comandi della radio distraggono, e bastano pochi secondi per un incidente."
+      ]
+    }
+  ]
+}

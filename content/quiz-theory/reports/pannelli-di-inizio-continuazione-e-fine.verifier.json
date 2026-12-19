@@ -1,0 +1,247 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:43:41.601Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 27202,
+    "outputTokens": 6277,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2366
+  },
+  "answers": [
+    {
+      "id": 94744,
+      "answer": "V",
+      "evidence": "Segnale: Pannelli di inizio: freccia in su (A, verticale); freccia a sinistra (B, orizzontale). Evidenziano il punto d'inizio della prescrizione, del pericolo o dell'indicazione del segnale a cui sono abbinati."
+    },
+    {
+      "id": 94745,
+      "answer": "V",
+      "evidence": "Divieto di sosta, di fermata o percorso pedonale con la freccia in su: qui comincia il divieto o il viale pedonale."
+    },
+    {
+      "id": 94746,
+      "answer": "V",
+      "evidence": "Freccia in su: qui inizia. | Verticale: su = inizio, su e giù = continua, giù = fine."
+    },
+    {
+      "id": 94747,
+      "answer": "V",
+      "evidence": "Divieto di sosta, di fermata o percorso pedonale con la freccia in su: qui comincia il divieto o il viale pedonale."
+    },
+    {
+      "id": 94748,
+      "answer": "V",
+      "evidence": "Divieto di sosta, di fermata o percorso pedonale con la freccia in su: qui comincia il divieto o il viale pedonale."
+    },
+    {
+      "id": 94749,
+      "answer": "F",
+      "evidence": "Non indica una salita o una discesa, un senso unico o doppio"
+    },
+    {
+      "id": 94750,
+      "answer": "F",
+      "evidence": "Le frecce non indicano direzioni da seguire né sensi di marcia."
+    },
+    {
+      "id": 94751,
+      "answer": "F",
+      "evidence": "Non indica una salita o una discesa, un senso unico o doppio | Freccia in su: qui inizia."
+    },
+    {
+      "id": 94752,
+      "answer": "F",
+      "evidence": "una direzione obbligatoria o una corsia per autobus"
+    },
+    {
+      "id": 94753,
+      "answer": "F",
+      "evidence": "Parcheggio con la freccia a sinistra: inizia l'area di parcheggio"
+    },
+    {
+      "id": 94754,
+      "answer": "F",
+      "evidence": "Segnale: Pannelli di inizio: freccia in su (A, verticale); freccia a sinistra (B, orizzontale). Evidenziano il punto d'inizio della prescrizione, del pericolo o dell'indicazione del segnale a cui sono abbinati."
+    },
+    {
+      "id": 94755,
+      "answer": "V",
+      "evidence": "Con le due frecce il divieto di sosta, di sorpasso, di fermata o il limite di 80 continuano"
+    },
+    {
+      "id": 94756,
+      "answer": "V",
+      "evidence": "Con le due frecce il divieto di sosta, di sorpasso, di fermata o il limite di 80 continuano"
+    },
+    {
+      "id": 94757,
+      "answer": "V",
+      "evidence": "Con le due frecce il divieto di sosta, di sorpasso, di fermata o il limite di 80 continuano"
+    },
+    {
+      "id": 94758,
+      "answer": "V",
+      "evidence": "Strada sdrucciolevole con le due frecce: continua"
+    },
+    {
+      "id": 94759,
+      "answer": "V",
+      "evidence": "la fermata è vietata sia prima sia dopo il segnale"
+    },
+    {
+      "id": 94760,
+      "answer": "V",
+      "evidence": "Segnale: Pannelli di continuazione: freccia su e giù (A, verticale); frecce a sinistra e a destra (B, orizzontale). Indicano la continuazione della prescrizione, del pericolo o dell'indicazione del segnale a cui sono abbinati."
+    },
+    {
+      "id": 94761,
+      "answer": "F",
+      "evidence": "Le frecce non indicano direzioni da seguire né sensi di marcia."
+    },
+    {
+      "id": 94762,
+      "answer": "F",
+      "evidence": "con le due frecce l'area continua"
+    },
+    {
+      "id": 94763,
+      "answer": "F",
+      "evidence": "Non indica una salita o una discesa, un senso unico o doppio"
+    },
+    {
+      "id": 94764,
+      "answer": "F",
+      "evidence": "Segnale: Pannelli di continuazione: freccia su e giù (A, verticale); frecce a sinistra e a destra (B, orizzontale). Indicano la continuazione della prescrizione, del pericolo o dell'indicazione del segnale a cui sono abbinati."
+    },
+    {
+      "id": 94765,
+      "answer": "F",
+      "evidence": "Le frecce non indicano direzioni da seguire né sensi di marcia."
+    },
+    {
+      "id": 94766,
+      "answer": "F",
+      "evidence": "Non indica una salita o una discesa, un senso unico o doppio"
+    },
+    {
+      "id": 94767,
+      "answer": "V",
+      "evidence": "Il divieto di sosta con la freccia in giù finisce lì."
+    },
+    {
+      "id": 94768,
+      "answer": "V",
+      "evidence": "Divieto di fermata con la freccia a destra: lì termina il divieto."
+    },
+    {
+      "id": 94769,
+      "answer": "V",
+      "evidence": "Strada deformata o lavori con la freccia in giù: lì finisce la strada deformata o il cantiere."
+    },
+    {
+      "id": 94770,
+      "answer": "V",
+      "evidence": "con la freccia a destra finisce"
+    },
+    {
+      "id": 94771,
+      "answer": "V",
+      "evidence": "Strada deformata o lavori con la freccia in giù: lì finisce la strada deformata o il cantiere."
+    },
+    {
+      "id": 94772,
+      "answer": "V",
+      "evidence": "con la freccia a destra: finisce"
+    },
+    {
+      "id": 94773,
+      "answer": "F",
+      "evidence": "Non indica una salita o una discesa, un senso unico o doppio"
+    },
+    {
+      "id": 94774,
+      "answer": "F",
+      "evidence": "Parcheggio con la freccia a sinistra: inizia l'area di parcheggio; con le due frecce l'area continua; con la freccia a destra finisce."
+    },
+    {
+      "id": 94775,
+      "answer": "F",
+      "evidence": "Segnale: Pannelli di fine: freccia in giù (A, verticale); freccia a destra (B, orizzontale). Indicano la fine della prescrizione, del pericolo o dell'indicazione del segnale a cui sono abbinati."
+    },
+    {
+      "id": 94776,
+      "answer": "F",
+      "evidence": "Segnale: Pannelli di fine: freccia in giù (A, verticale); freccia a destra (B, orizzontale). Indicano la fine della prescrizione, del pericolo o dell'indicazione del segnale a cui sono abbinati."
+    },
+    {
+      "id": 94777,
+      "answer": "F",
+      "evidence": "il cerchio bianco con la barra nera sopra le due auto è la fine del divieto di sorpasso, non la sua continuazione"
+    },
+    {
+      "id": 94778,
+      "answer": "F",
+      "evidence": "Le frecce non indicano direzioni da seguire né sensi di marcia."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}
