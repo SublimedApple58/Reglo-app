@@ -32,7 +32,7 @@ const CHOSEN: Record<string, string> = {
   "validita-e-rinnovo-della-patente": "scena:20-scadenza",
   // Argomento 22: alcol, stanchezza e primo soccorso
   "alcol-e-guida": "scena:22-riflessi",
-  "droghe-farmaci-e-pasti": "scena:22-riflessi",
+  "droghe-farmaci-e-pasti": "scena:22-reazione",
   "stanchezza-e-lenti": "scena:22-piazzola",
   "soccorrere-un-ferito": "scena:22-incosciente",
   "ferite-emorragie-e-occhi": "scena:22-emorragia",
@@ -42,7 +42,7 @@ const CHOSEN: Record<string, string> = {
   "responsabilita-civile": "scena:23-sinistro",
   "responsabilita-penale-e-sanzioni": "scena:20-sospensione",
   "assicurazione-rca-obbligatoria": "scena:23-certificato",
-  "massimali-bonus-malus-e-risarcimento-diretto": "scena:23-sinistro",
+  "massimali-bonus-malus-e-risarcimento-diretto": "scena:23-tamponamento",
   "fondo-di-garanzia-furto-e-incendio": "scena:23-pirata",
   "attenzione-alla-guida": "scena:23-sguardo",
   // Argomento 24: consumi, rumore e inquinamento
@@ -66,8 +66,26 @@ const CHOSEN: Record<string, string> = {
   "moto-e-ciclomotori": "scena:21-rotaie",
 };
 
+/**
+ * Temi con figura la cui prima figura è già la miniatura di un altro tema
+ * dello stesso argomento: qui la miniatura è una scena, così ogni tema ha la
+ * sua (nota di Hiro, 19/12/2026).
+ */
+const OVER_FIGURE: Record<string, string> = {
+  "luci-in-marcia-nebbia-e-sosta": "scena:18-incrocio",
+  "simboli-di-fari-e-frecce": "scena:18-quattro-frecce",
+};
+
+/** La scena che sostituisce la prima figura come miniatura del tema, se c'è. */
+export function topicCoverOverride(slug: string): string | null {
+  const over = OVER_FIGURE[slug];
+  return over && sceneFor(over) ? over : null;
+}
+
 /** La scena che fa da miniatura del tema, se c'è. */
 export function topicCoverScene(chapterNumber: number, slug: string): string | null {
+  const over = topicCoverOverride(slug);
+  if (over) return over;
   const chosen = CHOSEN[slug];
   if (chosen && sceneFor(chosen)) return chosen;
   const codes = new Set(topicCodes(chapterNumber, slug));

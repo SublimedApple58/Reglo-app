@@ -4,7 +4,7 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "@/db/prisma";
 import { getSignedAssetUrl } from "@/lib/storage/r2";
 import { lessonFigureUrl } from "@/lib/aula/lesson-figures";
-import { topicCoverScene } from "@/lib/aula/topic-covers";
+import { topicCoverOverride, topicCoverScene } from "@/lib/aula/topic-covers";
 import type { TheoryBlock } from "@/lib/autoscuole/quiz-theory-blocks";
 import {
   argumentKey,
@@ -55,6 +55,7 @@ async function topicCovers(companyId: string, topicIds: string[]) {
     where: { id: { in: topicIds } },
     select: {
       id: true,
+      slug: true,
       publishedVersion: { select: { id: true, blocks: true, sourceRefs: true, publishedAt: true } },
       companyCopies: {
         where: { companyId },
@@ -64,6 +65,8 @@ async function topicCovers(companyId: string, topicIds: string[]) {
   });
   const entries = await Promise.all(
     rows.map(async (r) => {
+      // Miniatura scelta a mano al posto della prima figura: la mostra `topicCoverScene`.
+      if (topicCoverOverride(r.slug)) return [r.id, null] as const;
       const resolved = resolveTopicContent(r.publishedVersion, r.companyCopies[0] ?? null);
       const first = resolved?.blocks.find((b) => b.type === "sign" || b.type === "image");
       const key = first && (first.type === "sign" || first.type === "image") ? first.r2Key : null;

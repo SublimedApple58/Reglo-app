@@ -23,6 +23,8 @@ const twoWay: PlanShape[] = [
 export const SCENES_18: SceneSpec[] = [
   {
     id: "18-incrocio",
+    coverView: "380 380 440 440",
+    cover: 1,
     anchor: { chapter: 18, text: "quando incroci un altro veicolo" },
     question: "Abbaglianti o anabbaglianti?",
     setup: "Di notte, fuori città, su una strada senza lampioni. Noi saliamo a destra.",
@@ -63,6 +65,8 @@ export const SCENES_18: SceneSpec[] = [
   },
   {
     id: "18-quattro-frecce",
+    coverView: "590 330 290 290",
+    cover: 1,
     anchor: { chapter: 18, text: "fermata di emergenza" },
     question: "A cosa servono le quattro frecce?",
     setup: "Un'auto è ferma sulla banchina per un guasto.",

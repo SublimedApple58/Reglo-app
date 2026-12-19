@@ -61,7 +61,19 @@ export const SCENES_22: SceneSpec[] = [
       { car: ["A", "B"], stopAt: { A: 420, B: 420 }, text: "Stessa velocità, lo stesso ostacolo davanti." },
       { car: ["A", "B"], stopAt: { A: 640, B: 760 }, text: "Con l'alcol reagisci più tardi: ti fermi molto più avanti." },
     ],
+  },  {
+    // Solo miniatura (droghe e farmaci): chi reagisce tardi si ferma oltre l'ostacolo.
+    id: "22-reazione",
+    coverOnly: true,
+    coverView: "430 120 340 340",
+    endStopped: true,
+    question: "Reazioni più lente",
+    setup: "Un ostacolo più avanti: chi reagisce tardi si ferma troppo avanti.",
+    board: { kind: "plan", corner: "tl", shapes: twoLanes, zones: [], signs: [{ at: [600, 180], icon: "barriera" }] },
+    cars: [{ id: "B", color: "red", tag: null, path: "M600 1060 L600 -140" }],
+    steps: [{ car: "B", stopAt: 760, state: { blink: { B: "hazard" } }, text: "Reagisci più tardi: ti fermi molto più avanti." }],
   },
+
   {
     id: "22-piazzola",
     coverView: "625 330 230 230",
