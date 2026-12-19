@@ -4,6 +4,7 @@ import { prisma } from "@/db/prisma";
 import { signUpFormSchema } from "@/lib/validators";
 import { hash } from "@/lib/encrypt";
 import { issueMobileToken } from "@/lib/mobile-auth";
+import { isAulaEnabled, normalizeCompanyServices } from "@/lib/services";
 import { formatError } from "@/lib/utils";
 import { getDefaultAutoscuolaRole } from "@/lib/autoscuole/roles";
 import { getSignedAssetUrl } from "@/lib/storage/r2";
@@ -81,6 +82,10 @@ export async function POST(request: Request) {
       }
     }
 
+    const services = await prisma.companyService.findMany({
+      where: { companyId: createdUser.company.id },
+    });
+
     return NextResponse.json({
       success: true,
       data: {
@@ -104,9 +109,8 @@ export async function POST(request: Request) {
             logoUrl,
             role: "admin",
             autoscuolaRole: getDefaultAutoscuolaRole("admin"),
-            services: await prisma.companyService.findMany({
-              where: { companyId: createdUser.company.id },
-            }),
+            services,
+            aulaEnabled: isAulaEnabled(normalizeCompanyServices(services)),
           },
         ],
       },

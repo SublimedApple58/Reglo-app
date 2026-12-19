@@ -8,6 +8,7 @@ import { userNameFieldsFromFull } from "@/lib/user-name";
 import { hash } from "@/lib/encrypt";
 import { releaseEmailIfOrphaned } from "@/lib/account-deletion";
 import { issueMobileToken } from "@/lib/mobile-auth";
+import { isAulaEnabled, normalizeCompanyServices } from "@/lib/services";
 import { formatError } from "@/lib/utils";
 import { getSignedAssetUrl } from "@/lib/storage/r2";
 import { resolveSignupInviteCode } from "@/lib/autoscuole/signup-invite";
@@ -278,6 +279,7 @@ export async function POST(request: Request) {
             role: "member",
             autoscuolaRole: "STUDENT",
             services,
+            aulaEnabled: isAulaEnabled(normalizeCompanyServices(services)),
           },
         ],
       },

@@ -2,6 +2,7 @@ import { prisma } from "@/db/prisma";
 import { getSignedAssetUrl } from "@/lib/storage/r2";
 import { getOrCreateInstructorForUser } from "@/lib/autoscuole/instructors";
 import { isInstructor } from "@/lib/autoscuole/roles";
+import { isAulaEnabled, normalizeCompanyServices } from "@/lib/services";
 
 export async function buildMobileAuthPayload({
   userId,
@@ -71,6 +72,7 @@ export async function buildMobileAuthPayload({
         role: entry.role,
         autoscuolaRole: entry.autoscuolaRole,
         services: entry.company.services,
+        aulaEnabled: isAulaEnabled(normalizeCompanyServices(entry.company.services)),
       };
     }),
   );

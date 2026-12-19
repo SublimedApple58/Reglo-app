@@ -6,6 +6,7 @@ import { getSignedAssetUrl } from "@/lib/storage/r2";
 import { getOrCreateInstructorForUser } from "@/lib/autoscuole/instructors";
 import { isInstructor } from "@/lib/autoscuole/roles";
 import { describeMemberMaintenance } from "@/lib/maintenance";
+import { isAulaEnabled, normalizeCompanyServices } from "@/lib/services";
 
 /**
  * Assembles the full mobile auth payload for a user: resolves memberships,
@@ -47,6 +48,8 @@ export async function buildMobileAuthPayload(user: User) {
         // REG-773: il login resta aperto; l'app mostra la schermata di
         // manutenzione se `blocked`.
         maintenance: describeMemberMaintenance(entry.company, entry.autoscuolaRole),
+        // Come /api/mobile/me: Reglo Aula accesa (l'allievo vede «In aula» subito dopo il login).
+        aulaEnabled: isAulaEnabled(normalizeCompanyServices(entry.company.services)),
       };
     }),
   );
