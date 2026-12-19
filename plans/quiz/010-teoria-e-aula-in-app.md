@@ -266,8 +266,19 @@ type LiveQuestion = {
   - Richieste della chat mobile: `progress`/`coverMedia` nell'elenco `/teoria` (solo app: `theoryOverview(actor, { forApp: true })`); `media.key`; `recentSessions[].topic` in `/stats`; `companies[].aulaEnabled` in `/api/mobile/me`; tipi esatti di `LiveSnapshot`/`you`.
   - B2, ricerca: Team ID Apple `9Q22XT467J` (dal profilo di provisioning e dall'IPA 2.3.0: `9Q22XT467J.com.tiziano.developer.reglo-mobile`). Le credenziali Android sono su EAS (nessun keystore locale): l'impronta SHA-256 la mostra `eas credentials -p android`, che però è interattivo e non l'ho lanciato. Se l'app è firmata da Google Play (App Signing), per `assetlinks.json` serve anche l'impronta della chiave di Play Console → Integrità app.
   - Fase A2 (cache e argomento intero): `version`, ETag/304 (`lib/http/etag-json.ts`) sulle GET di teoria, `GET /teoria/[n]/completo`. Doc `docs/features/quiz-theory.md`. Contratto teoria definitivo qui sopra.
-- **In corso:** niente. A1+A2 su staging (91e6ad2f, deploy riuscito, prova con curl a posto), più le aggiunte chieste dalla chat mobile (piano 025 §5, tabella qui sopra).
-- **Prossimo passo:** fase B1, cioè le route autenticate in `app/api/autoscuole/aula/live/[code]/{join,state,answer,presence}`, con `userId` sul partecipante Redis (`lib/aula/live-state.ts`) e `rev` + 204 sullo state. Aspetto le risposte su «Blocca app» e sulle statistiche.
+- **In corso:** niente. A1+A2 e le aggiunte della chat mobile sono su staging: ultimo commit 2a0969c3 (= origin/staging al 19/12), deploy riuscito, prova con curl a posto (script `api010.cjs`/`api010b.cjs` nello scratchpad della sessione: login mobile dell'allievo con la password letta da `docs/STAGING.md` dentro lo script, mai stampata). HIRO_FASE_FATTA 2/4 già dato.
+- **Da verificare / aperto:**
+  - `recentSessions[].topic` in `/stats` non è stato visto su un caso reale: l'allievo di staging non ha sessioni di quiz.
+  - Domande girate a Tiziano: «Blocca app» vale anche per l'Aula dall'app? I risultati del quiz in aula vanno nelle statistiche (migrazione)?
+  - Impronta SHA-256 Android per `assetlinks.json` (B2): `eas credentials -p android` (interattivo) e/o Play Console → Integrità app.
+  - Niente prod: serve il via di Tiziano.
+- **Prossimo passo:** fase B1, solo col via di Hiro. Si parte dal worktree `reglo-worktrees/mobile-teoria-aula`, branch `feat/mobile-teoria-aula`, dopo `git fetch && git merge origin/staging`.
+  1. In `lib/aula/live-state.ts`, `AulaParticipant` riceve un `userId?` in più, e una funzione `joinParticipantAsUser(code, userId, name)` restituisce il partecipante esistente dello stesso utente oppure lo crea (nome «Nome C.»; se è preso, «Nome Cognome»; se è preso anche quello, NAME_TAKEN).
+  2. Un `rev` (contatore Redis, oppure `updatedAt` dello stato più il numero di risposte e di partecipanti) in `buildLiveSnapshot`.
+  3. Le route nuove `app/api/autoscuole/aula/live/[code]/{join,state,answer,presence}/route.ts`. Usano `requireServiceAccess("AUTOSCUOLE")` e accettano solo allievi; controllano che `session.companyId` sia quello dell'allievo (OTHER_COMPANY) e la manutenzione (`assertAulaOpen`); ricavano il participantId dall'userId. `state?rev=N` risponde 204 se `rev` non è cambiato.
+  4. `media: FigureMedia` su `LiveQuestionView` (`lib/aula/live-public.ts`, `loadQuestion`).
+  5. Le route pubbliche `/api/aula/live/*` non si toccano.
+  6. Prova su staging: console del docente dal web e telefono finto via curl.
 - **Decisioni:**
   - Tutto additivo.
   - `Cache-Control: private, no-cache` invece di `max-age=60`, perché la cache HTTP di iOS terrebbe vecchi i progressi; ogni richiesta rivalida con l'ETag e il 304 costa poco.
