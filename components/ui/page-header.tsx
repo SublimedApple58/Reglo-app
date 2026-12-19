@@ -22,14 +22,14 @@ export function PageHeader({
   return (
     <div className={cn("flex items-start justify-between gap-4", className)}>
       <div>
-        <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.3px] text-foreground">
+        <h1 className="text-[32px] font-semibold leading-[1.125] tracking-[-0.02em] text-[#222222]">
           {title}
         </h1>
         {segments.length > 0 && (
-          <div className="mt-1.5 flex items-center gap-2 text-[13px] font-medium text-[#929292]">
+          <div className="mt-2 flex items-center gap-2 text-[15px] font-normal text-[#6a6a6a]">
             {segments.map((seg, i) => (
               <React.Fragment key={i}>
-                {i > 0 && <span className="text-[#c1c1c1]">·</span>}
+                {i > 0 && <span className="text-[#929292]">·</span>}
                 <span>{seg}</span>
               </React.Fragment>
             ))}

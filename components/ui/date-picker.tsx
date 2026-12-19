@@ -58,7 +58,7 @@ function CalendarGrid({
             type="button"
             aria-label="Mese precedente"
             onClick={() => setMonth(new Date(year, monthIndex - 1, 1))}
-            className="flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground hover:bg-gray-100 transition-colors"
+            className="flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground hover:bg-[#f7f7f7] transition-colors"
           >
             <ChevronLeft className="size-4" />
           </button>
@@ -66,7 +66,7 @@ function CalendarGrid({
             type="button"
             aria-label="Mese successivo"
             onClick={() => setMonth(new Date(year, monthIndex + 1, 1))}
-            className="flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground hover:bg-gray-100 transition-colors"
+            className="flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground hover:bg-[#f7f7f7] transition-colors"
           >
             <ChevronRight className="size-4" />
           </button>
@@ -74,7 +74,7 @@ function CalendarGrid({
       </div>
       <div className="mt-2 grid grid-cols-7 gap-1 text-center">
         {WEEK_DAYS.map((day, index) => (
-          <div key={`${day}-${index}`} className="py-1 text-[10px] font-semibold uppercase text-muted-foreground">
+          <div key={`${day}-${index}`} className="py-1 text-[12px] font-normal text-[#6a6a6a]">
             {day}
           </div>
         ))}
@@ -89,11 +89,11 @@ function CalendarGrid({
               disabled={!day || isBeforeMin}
               onClick={() => day && !isBeforeMin && onSelect(day)}
               className={cn(
-                "h-8 w-8 mx-auto rounded-full text-xs font-medium transition-colors cursor-pointer",
+                "h-10 w-10 mx-auto rounded-full text-[14px] font-normal transition-colors duration-200 cursor-pointer",
                 !day && "opacity-0 pointer-events-none",
                 isBeforeMin && "cursor-not-allowed text-[#c4c4c4]",
-                day && !isBeforeMin && !isSelected && !isToday && "text-foreground hover:bg-gray-100",
-                isToday && !isSelected && !isBeforeMin && "border border-[#dddddd] bg-white text-foreground",
+                day && !isBeforeMin && !isSelected && !isToday && "text-foreground hover:shadow-[inset_0_0_0_1px_#222222]",
+                isToday && !isSelected && !isBeforeMin && "bg-brand font-medium text-brand-on",
                 isSelected && "bg-[#222222] text-white",
               )}
             >

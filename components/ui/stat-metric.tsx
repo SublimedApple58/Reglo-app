@@ -40,7 +40,7 @@ export function StatMetric({
       )}
     >
       <div className="min-w-0">
-        <p className="ds-caption text-muted-foreground uppercase">{label}</p>
+        <p className="text-[14px] text-[#6a6a6a]">{label}</p>
         <div className="mt-1.5">
           {loading ? (
             <Skeleton className="h-7 w-16" />

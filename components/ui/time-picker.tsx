@@ -102,7 +102,7 @@ function TimeColumn({
             disabled={isDisabled}
             onClick={() => onSelect(value)}
             className={cn(
-              "relative flex h-8 w-[52px] cursor-pointer select-none items-center justify-center rounded-full text-sm font-medium",
+              "relative flex h-9 w-[52px] cursor-pointer select-none items-center justify-center rounded-[8px] text-[14px] font-normal",
               !isSelected && !isDisabled && "hover:bg-[#f5f5f5]",
               isDisabled && "cursor-not-allowed",
             )}
@@ -110,7 +110,7 @@ function TimeColumn({
             {isSelected && (
               <motion.span
                 layoutId={layoutKey}
-                className="absolute inset-0 rounded-full bg-[#222222]"
+                className="absolute inset-0 rounded-[8px] bg-[#222222]"
                 transition={{ type: "spring", stiffness: 550, damping: 38 }}
               />
             )}
@@ -393,7 +393,7 @@ export function TimePickerInput({
             <button
               type="button"
               onClick={() => handleOpenChange(false)}
-              className="cursor-pointer rounded-full bg-[#222222] px-3.5 py-1 text-xs font-semibold text-white transition-colors hover:bg-black"
+              className="cursor-pointer rounded-[8px] bg-[#222222] px-3.5 py-1.5 text-[13px] font-semibold text-white transition-colors hover:bg-black"
             >
               OK
             </button>

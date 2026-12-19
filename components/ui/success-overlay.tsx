@@ -56,7 +56,7 @@ export function SuccessOverlay({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 6 }}
             transition={{ type: "spring", stiffness: 380, damping: 30 }}
-            className="flex w-[400px] max-w-[90vw] flex-col items-center rounded-[20px] bg-white px-10 pb-9 pt-10 text-center shadow-[0_8px_32px_rgba(0,0,0,0.18)]"
+            className="flex w-[400px] max-w-[90vw] flex-col items-center rounded-[var(--radius)] bg-white px-10 pb-9 pt-10 text-center shadow-clay-overlay"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

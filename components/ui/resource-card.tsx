@@ -39,7 +39,7 @@ export function ResourceCard({
     <div
       data-testid={testId}
       className={cn(
-        "rounded-[14px] border border-[#dddddd] bg-white p-5",
+        "rounded-[var(--radius)] border border-[#dddddd] bg-white p-5",
         inactive && "opacity-55",
         className,
       )}
@@ -52,7 +52,7 @@ export function ResourceCard({
               {name}
             </span>
             {inactive && (
-              <span className="shrink-0 rounded-full border border-[#fad4cc] bg-[#fff4f2] px-2 py-0.5 text-[10px] font-semibold text-[#c13515]">
+              <span className="shrink-0 text-[13px] text-[#c13515]">
                 {inactiveLabel}
               </span>
             )}
@@ -86,7 +86,7 @@ export function ResourceCard({
           )}
         </div>
       ) : (
-        <div className="rounded-[8px] bg-[#f8f8f8] p-3 text-center text-[13px] font-medium text-[#929292]">
+        <div className="rounded-[8px] bg-[#f7f7f7] p-3 text-center text-[13px] font-normal text-[#929292]">
           {emptyLabel}
         </div>
       )}
@@ -99,7 +99,7 @@ export function ResourceCard({
  */
 export function SlotPill({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-full border border-[#e6e6e6] bg-[#f0f0f0] px-2.5 py-1 text-xs font-semibold text-[#222222]">
+    <span className="text-[14px] text-[#6a6a6a]">
       {children}
     </span>
   );
