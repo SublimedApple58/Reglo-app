@@ -1,0 +1,175 @@
+{
+  "gate": "aula-gate-v1",
+  "chapterNumber": 23,
+  "checkedAt": "2026-12-19T00:50:55.703Z",
+  "contentHash": "7667f9782f32d43269ae53b4140bcbc0d900d92ed477b7c6334c3fd8b0cc72e9",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "slides": 14,
+  "quotes": {
+    "found": 18,
+    "total": 18,
+    "items": [
+      {
+        "claim": "rca-obbligo",
+        "source": "cds-art-193",
+        "ref": "art. 193 c. 1",
+        "quote": "I veicoli di cui all'articolo 1, comma 1, lettera rrr), del decreto legislativo 7 settembre 2005, n. 209, non possono essere posti in circolazione sulla strada senza la copertura assicurativa a norma delle vigenti disposizioni di legge sulla responsabilità civile verso terzi.",
+        "textHash": "e62afeb6fac013f7134f91ad2c4c74d0571a959bbbba9c208ca6d10afd2f8cf1",
+        "found": true
+      },
+      {
+        "claim": "rca-certificato",
+        "source": "cds-art-180",
+        "ref": "art. 180 c. 1 lett. d",
+        "quote": "Per poter circolare con veicoli a motore il conducente deve avere con sé i seguenti documenti: … d) il certificato di assicurazione obbligatoria.",
+        "textHash": "341a89c354cbbe109f8953e5f6dc0a9f8d180fad068b0c6f9d396ef8b44925e3",
+        "found": true
+      },
+      {
+        "claim": "rca-multa",
+        "source": "cds-art-193",
+        "ref": "art. 193 c. 2",
+        "quote": "Chiunque circola senza la copertura dell'assicurazione è soggetto alla sanzione amministrativa del pagamento di una somma da € 866 a € 3.464.",
+        "textHash": "e62afeb6fac013f7134f91ad2c4c74d0571a959bbbba9c208ca6d10afd2f8cf1",
+        "found": true
+      },
+      {
+        "claim": "rca-deposito",
+        "source": "cds-art-193",
+        "ref": "art. 193 c. 4",
+        "quote": "L'organo accertatore ordina che la circolazione sulla strada del veicolo sia fatta immediatamente cessare e che il veicolo stesso sia in ogni caso prelevato, trasportato e depositato in luogo non soggetto a pubblico passaggio",
+        "textHash": "e62afeb6fac013f7134f91ad2c4c74d0571a959bbbba9c208ca6d10afd2f8cf1",
+        "found": true
+      },
+      {
+        "claim": "rca-confisca",
+        "source": "cds-art-193",
+        "ref": "art. 193 c. 4",
+        "quote": "Quando nei termini previsti non è stato proposto ricorso e non è avvenuto il pagamento in misura ridotta … il veicolo è confiscato ai sensi dell'articolo 213.",
+        "textHash": "e62afeb6fac013f7134f91ad2c4c74d0571a959bbbba9c208ca6d10afd2f8cf1",
+        "found": true
+      },
+      {
+        "claim": "rc-proprietario-verifica",
+        "source": "cds-art-193",
+        "ref": "art. 193 c. 1",
+        "quote": "non possono essere posti in circolazione sulla strada senza la copertura assicurativa a norma delle vigenti disposizioni di legge sulla responsabilità civile verso terzi. Anche quando il veicolo è, a qualsiasi titolo, nella legittima disponibilità di altra persona fisica o giuridica, il proprietario ha l'onere di verificare che il veicolo stesso non sia posto in circolazione senza la copertura assicurativa di cui al primo periodo.",
+        "textHash": "e62afeb6fac013f7134f91ad2c4c74d0571a959bbbba9c208ca6d10afd2f8cf1",
+        "found": true
+      },
+      {
+        "claim": "rc-generalita",
+        "source": "cds-art-189",
+        "ref": "art. 189 c. 4",
+        "quote": "In ogni caso i conducenti devono, altresì, fornire le proprie generalità, nonché le altre informazioni utili, anche ai fini risarcitori, alle persone danneggiate o, se queste non sono presenti, comunicare loro nei modi possibili gli elementi sopraindicati.",
+        "textHash": "8fa22b31565b0aff0134e73ba6b191d0e4e55ff5212390c414e3a355ec94c3c6",
+        "found": true
+      },
+      {
+        "claim": "fg-obbligo-rca",
+        "source": "cds-art-193",
+        "ref": "art. 193 c. 1",
+        "quote": "I veicoli di cui all'articolo 1, comma 1, lettera rrr), del decreto legislativo 7 settembre 2005, n. 209, non possono essere posti in circolazione sulla strada senza la copertura assicurativa a norma delle vigenti disposizioni di legge sulla responsabilità civile verso terzi.",
+        "textHash": "e62afeb6fac013f7134f91ad2c4c74d0571a959bbbba9c208ca6d10afd2f8cf1",
+        "found": true
+      },
+      {
+        "claim": "rp-condanna",
+        "source": "cds-art-222",
+        "ref": "art. 222 c. 1",
+        "quote": "Qualora da una violazione delle norme di cui al presente codice derivino danni alle persone, il giudice applica con la sentenza di condanna le sanzioni amministrative pecuniarie previste, nonché le sanzioni amministrative accessorie della sospensione o della revoca della patente.",
+        "textHash": "4064d920b4f53f2aa4cc3e8beceaccb667d9a5abc2b66c67d49123fe624cda06",
+        "found": true
+      },
+      {
+        "claim": "rp-sospensione",
+        "source": "cds-art-222",
+        "ref": "art. 222 c. 2",
+        "quote": "Quando dal fatto derivi una lesione personale colposa la sospensione della patente è da quindici giorni a tre mesi. Quando dal fatto derivi una lesione personale colposa grave o gravissima la sospensione della patente è fino a due anni. Nel caso di omicidio colposo la sospensione è fino a quattro anni.",
+        "textHash": "4064d920b4f53f2aa4cc3e8beceaccb667d9a5abc2b66c67d49123fe624cda06",
+        "found": true
+      },
+      {
+        "claim": "rp-revisione",
+        "source": "cds-art-128",
+        "ref": "art. 128 cc. 1 e 1-ter",
+        "quote": "possono disporre che siano sottoposti a visita medica presso la commissione medica locale di cui all'art. 119, comma 4, o ad esame di idoneità i titolari di patente di guida … È sempre disposta la revisione della patente di guida di cui al comma 1 quando il conducente sia stato coinvolto in un incidente stradale se ha determinato lesioni gravi alle persone e a suo carico sia stata contestata la violazione di una delle disposizioni del presente codice da cui consegue l'applicazione della sanzione amministrativa accessoria della sospensione della patente di guida.",
+        "textHash": "414011afd407cf7b7e280902bb30c48dd14c5e375849a11418b1014923789de2",
+        "found": true
+      },
+      {
+        "claim": "at-principio",
+        "source": "cds-art-140",
+        "ref": "art. 140 c. 1",
+        "quote": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione ed in modo che sia in ogni caso salvaguardata la sicurezza stradale.",
+        "textHash": "f1f40a0375e207eceda098d07af1b819eb8e1d9209d91eff82a256f67683de9b",
+        "found": true
+      },
+      {
+        "claim": "at-telefono",
+        "source": "cds-art-173",
+        "ref": "art. 173 c. 2",
+        "quote": "È vietato al conducente di far uso durante la marcia di apparecchi radiotelefonici, smartphone, computer portatili, notebook, tablet e dispositivi analoghi che comportino anche solo temporaneamente l'allontanamento delle mani dal volante ovvero di usare cuffie sonore, fatta eccezione per i conducenti dei veicoli delle forze armate e dei Corpi di cui all'articolo 138, comma 11, e di polizia.",
+        "textHash": "7a03cda770c88a6030bb531903feeef388411927a5260a57fc9c0d128d6252a5",
+        "found": true
+      },
+      {
+        "claim": "at-viva-voce",
+        "source": "cds-art-173",
+        "ref": "art. 173 c. 2",
+        "quote": "È consentito l'uso di apparecchi a viva voce o dotati di auricolare purché il conducente abbia adeguate capacità uditive ad entrambe le orecchie che non richiedono per il loro funzionamento l'uso delle mani.",
+        "textHash": "7a03cda770c88a6030bb531903feeef388411927a5260a57fc9c0d128d6252a5",
+        "found": true
+      },
+      {
+        "claim": "at-incrocio-prudenza",
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 1",
+        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true
+      },
+      {
+        "claim": "at-incrocio-velocita",
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 3",
+        "quote": "In particolare, il conducente deve regolare la velocità … in prossimità delle intersezioni",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true
+      },
+      {
+        "claim": "at-controllo",
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 2",
+        "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile.",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true
+      },
+      {
+        "claim": "at-ebbrezza",
+        "source": "cds-art-186",
+        "ref": "art. 186 c. 1",
+        "quote": "È vietato guidare in stato di ebbrezza in conseguenza dell'uso di bevande alcoliche.",
+        "textHash": "096c9fb81ecc5ff5a13ad4e8132e5965a01eb188822ff874a1e60534a060ec68",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 30,
+    "total": 30,
+    "notSupported": []
+  },
+  "warnings": [],
+  "failures": [],
+  "verifierUsage": {
+    "calls": 2,
+    "inputTokens": 20276,
+    "outputTokens": 2806,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1354
+  }
+}

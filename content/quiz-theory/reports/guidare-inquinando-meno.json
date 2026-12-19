@@ -1,0 +1,78 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "guidare-inquinando-meno",
+  "checkedAt": "2026-12-19T01:00:42.314Z",
+  "blocksHash": "ee291e1eebd33be6f062a4387dce296fffafb9d620f2bed7272c563d62a3a63e",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 29,
+    "total": 29,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 4,
+    "total": 4,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-79",
+        "ref": "art. 79 c. 1",
+        "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti di cui al comma 2.",
+        "textHash": "da961455372507ee652b99daac2ca670b8704e15afbd35fa03b205ff4043001b",
+        "found": true,
+        "claim": "gim-efficienza"
+      },
+      {
+        "index": 1001,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 9.3.2",
+        "quote": "L'esaminatore valuta inoltre le capacità del candidato in merito agli aspetti seguenti: … Guida attenta ai consumi ed all'ambiente, controllando opportunamente il numero di giri, il cambio delle marce, le frenate e le accelerazioni (solo per le categorie B, BE, C, CE, C1, C1E, D, DE, D1, D1E)",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true,
+        "claim": "gim-esame"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-80",
+        "ref": "art. 80 c. 1",
+        "quote": "la revisione generale o parziale delle categorie di veicoli a motore e dei loro rimorchi, al fine di accertare che sussistano in essi le condizioni di sicurezza per la circolazione e di silenziosità e che i veicoli stessi non producano emanazioni inquinanti superiori ai limiti prescritti",
+        "textHash": "74a71a68246e3c6d50df942bac2235aa8da1136203d4e3637bd17aca3d7e7e83",
+        "found": true,
+        "claim": "gim-revisione"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.9",
+        "quote": "regole di utilizzo dei veicoli legate all'ambiente (corretto impiego dei dispositivi di segnalazione acustica, consumo ridotto di carburante, limitazione delle emissioni inquinanti, ecc.)",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 3,
+    "total": 3,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2541 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 8793,
+    "outputTokens": 1821,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0784
+  }
+}

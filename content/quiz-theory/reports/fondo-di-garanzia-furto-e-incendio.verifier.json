@@ -1,0 +1,87 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:55:04.969Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 6565,
+    "outputTokens": 898,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0416
+  },
+  "answers": [
+    {
+      "id": 97701,
+      "answer": "V",
+      "evidence": "risarcisce i danni alle persone causati da un veicolo senza assicurazione"
+    },
+    {
+      "id": 97702,
+      "answer": "V",
+      "evidence": "oppure da un veicolo non identificato"
+    },
+    {
+      "id": 97703,
+      "answer": "F",
+      "evidence": "non dà un vitalizio al conducente ferito"
+    },
+    {
+      "id": 97704,
+      "answer": "F",
+      "evidence": "non è un premio per chi non fa incidenti"
+    },
+    {
+      "id": 97705,
+      "answer": "?",
+      "evidence": "La lezione non dice se il fondo di garanzia sia una convenzione facoltativa o no; parla di facoltatività solo per furto, incendio e kasko"
+    },
+    {
+      "id": 97706,
+      "answer": "F",
+      "evidence": "Copre solo questi due casi"
+    },
+    {
+      "id": 97707,
+      "answer": "V",
+      "evidence": "i danni al tuo stesso veicolo (la kasko) non sono obbligatorie"
+    },
+    {
+      "id": 97708,
+      "answer": "V",
+      "evidence": "ti rimborsano al massimo quanto valeva in quel momento"
+    },
+    {
+      "id": 97709,
+      "answer": "V",
+      "evidence": "Se il furto avviene all'estero, per attivare la polizza ripeti la denuncia anche in Italia"
+    },
+    {
+      "id": 97710,
+      "answer": "F",
+      "evidence": "È un rimborso, non una rendita a vita"
+    },
+    {
+      "id": 97711,
+      "answer": "F",
+      "evidence": "Per farla non serve per forza un antifurto o uno staccabatteria automatico"
+    },
+    {
+      "id": 97712,
+      "answer": "F",
+      "evidence": "Per farla non serve per forza un antifurto o uno staccabatteria automatico"
+    },
+    {
+      "id": 97713,
+      "answer": "F",
+      "evidence": "La polizza incendio copre anche gli incendi casuali, non solo quelli appiccati apposta"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -18,6 +18,7 @@ import {
   type SceneColor,
   type SceneLabel,
   type SceneState,
+  type SceneSmoke,
   type SceneWeather,
 } from "@/lib/aula/scenes";
 import { armFrame, armRect, corePolygon, polyD, C, FAR, type Arm } from "@/lib/aula/scene-geometry";
@@ -1052,6 +1053,24 @@ function Beam({ car, beam }: { car: SceneCar; beam: SceneBeam }) {
   );
 }
 
+/**
+ * Fumo dallo scarico (argomento 24): sbuffi che escono dal retro e si
+ * allargano svanendo. Restano montati: chiaro, scuro o spento in dissolvenza.
+ */
+function Exhaust({ car, smoke }: { car: SceneCar; smoke: SceneSmoke }) {
+  const { len: L, wid: W } = VEHICLE[car.kind];
+  return (
+    <g
+      transform={`translate(${W / 4} ${L / 2 + 6})`}
+      className={cx(a.smoke, smoke !== "off" && a.smokeOn, smoke === "dark" && a.smokeDark)}
+    >
+      {[0, 1, 2].map((k) => (
+        <circle key={k} r={17} className={a.smokePuff} style={{ animationDelay: `${k * -0.55}s` }} />
+      ))}
+    </g>
+  );
+}
+
 /** Frecce (argomento 18): luci ambra agli angoli del lato che segnala, o tutte e quattro. */
 function Blinkers({ car, blink }: { car: SceneCar; blink: SceneBlink }) {
   if (blink === "off") return null;
@@ -1276,6 +1295,7 @@ export function SceneView({
   const done = shown >= scene.steps.length && moving.length === 0 && !busy.current;
   const state = stateAt(scene, shown);
   const usesWeather = !!scene.initial?.weather || scene.steps.some((s) => s.state?.weather);
+  const usesSmoke = !!scene.initial?.smoke || scene.steps.some((s) => s.state?.smoke);
 
   const place = (id: string) => {
     const el = paths.current[id];
@@ -1382,6 +1402,7 @@ export function SceneView({
               <g key={c.id} transform={`translate(${at.x} ${at.y})`} style={{ ["--car" as string]: CAR_COLOR[c.color] }}>
                 <g className={a.sceneCarIn} style={{ ["--k" as string]: n + 1 }}>
                   <g transform={`rotate(${at.deg})`}>
+                    {usesSmoke ? <Exhaust car={c} smoke={state.smoke?.[c.id] ?? "off"} /> : null}
                     <Vehicle car={c} on={on} blink={state.blink?.[c.id]} />
                   </g>
                   {tag ? (

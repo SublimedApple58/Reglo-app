@@ -1,0 +1,67 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "fondo-di-garanzia-furto-e-incendio",
+  "checkedAt": "2026-12-19T00:55:04.971Z",
+  "blocksHash": "d2e00f7423f58933e355250ee169915191a0be5fafb950cdd86db70e3406b093",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 12,
+    "total": 13,
+    "threshold": 0.9,
+    "misses": [
+      {
+        "id": 97705,
+        "code": "23009",
+        "expected": "F",
+        "got": "?",
+        "evidence": "La lezione non dice se il fondo di garanzia sia una convenzione facoltativa o no; parla di facoltatività solo per furto, incendio e kasko",
+        "reason": "la lezione non basta"
+      }
+    ]
+  },
+  "quotes": {
+    "found": 2,
+    "total": 2,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-193",
+        "ref": "art. 193 c. 1",
+        "quote": "I veicoli di cui all'articolo 1, comma 1, lettera rrr), del decreto legislativo 7 settembre 2005, n. 209, non possono essere posti in circolazione sulla strada senza la copertura assicurativa a norma delle vigenti disposizioni di legge sulla responsabilità civile verso terzi.",
+        "textHash": "e62afeb6fac013f7134f91ad2c4c74d0571a959bbbba9c208ca6d10afd2f8cf1",
+        "found": true,
+        "claim": "fg-obbligo-rca"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 1,
+    "total": 1,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 6565,
+    "outputTokens": 898,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0416
+  }
+}

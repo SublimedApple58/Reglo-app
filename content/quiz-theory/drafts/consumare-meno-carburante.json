@@ -1,0 +1,99 @@
+{
+  "topicSlug": "consumare-meno-carburante",
+  "chapterNumber": 24,
+  "title": "Consumare meno carburante",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "D.Lgs. 59/2011 all. II punti 2.1.9 e 9.3.2; domande ministeriali dei codici 24001 e 24012 per i consigli su velocità, peso, bagagli, finestrini, gomme e apparecchi elettrici, che le fonti non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.9",
+      "quote": "regole di utilizzo dei veicoli legate all'ambiente (corretto impiego dei dispositivi di segnalazione acustica, consumo ridotto di carburante, limitazione delle emissioni inquinanti, ecc.)"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "cm-programma",
+      "text": "Nella prova teorica devono essere formulate domande sulle regole di utilizzo dei veicoli legate all'ambiente, tra cui il consumo ridotto di carburante.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.9",
+      "quote": "Devono essere formulate domande riguardanti tutti i punti indicati di seguito; … regole di utilizzo dei veicoli legate all'ambiente (corretto impiego dei dispositivi di segnalazione acustica, consumo ridotto di carburante, limitazione delle emissioni inquinanti, ecc.)"
+    },
+    {
+      "id": "cm-esame-pratico",
+      "text": "Nella prova pratica per le categorie B, BE, C, CE, C1, C1E, D, DE, D1 e D1E l'esaminatore valuta anche la guida attenta ai consumi e all'ambiente, con il controllo opportuno del numero di giri, del cambio delle marce, delle frenate e delle accelerazioni.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 9.3.2",
+      "quote": "L'esaminatore valuta inoltre le capacità del candidato in merito agli aspetti seguenti: … Guida attenta ai consumi ed all'ambiente, controllando opportunamente il numero di giri, il cambio delle marce, le frenate e le accelerazioni (solo per le categorie B, BE, C, CE, C1, C1E, D, DE, D1, D1E)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Quanto carburante consumi dipende da come guidi e da come tieni il veicolo. Il consumo ridotto è una delle regole legate all'ambiente su cui ti interroga l'esame di teoria."
+    },
+    {
+      "type": "text",
+      "text": "All'esame pratico della patente B l'esaminatore guarda anche se guidi attento ai consumi: come usi i giri del motore, le marce, i freni e l'acceleratore."
+    },
+    {
+      "type": "heading",
+      "text": "Come guidi"
+    },
+    {
+      "type": "text",
+      "text": "Tieni la velocità il più possibile costante e, quando puoi, diminuiscila: in tutti e due i casi consumi meno carburante. Accelerare e frenare con energia non ti fa consumare meno."
+    },
+    {
+      "type": "text",
+      "text": "Se puoi scegliere il percorso, preferisci strade pianeggianti e più scorrevoli."
+    },
+    {
+      "type": "heading",
+      "text": "Peso, bagagli e aria"
+    },
+    {
+      "type": "text",
+      "text": "Più il veicolo pesa, più consuma. Fanno aumentare i consumi anche un rimorchio da trainare e uno spesso strato di neve sul tetto."
+    },
+    {
+      "type": "text",
+      "text": "I bagagli sul tetto fanno consumare di più: non usare il portapacchi e sistemali dentro il veicolo."
+    },
+    {
+      "type": "text",
+      "text": "Quando viaggi veloce tieni chiusi i finestrini: a velocità medio-alte le turbolenze nell'abitacolo possono frenare la marcia. Lo stesso vale per il tettuccio scorrevole: aperto non ti fa consumare meno, e a forte velocità fa aumentare i consumi."
+    },
+    {
+      "type": "heading",
+      "text": "Gomme, impianti, motori"
+    },
+    {
+      "type": "text",
+      "text": "Se la pressione delle gomme è insufficiente consumi di più. Anche gli apparecchi che funzionano a corrente elettrica, come radio, luci e lunotto termico, fanno aumentare i consumi. Il climatizzatore non ti fa consumare meno."
+    },
+    {
+      "type": "text",
+      "text": "Un veicolo ibrido, con motore a scoppio ed elettrico, non inquina di più per il fatto di avere due motori. Un veicolo Euro 4 non emette più gas inquinanti di un Euro 0."
+    },
+    {
+      "type": "text",
+      "text": "Se resti fermo a lungo in galleria perché si è formata una fila, azionare il ricircolo dell'aria dentro il veicolo non è dannoso per la salute."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Velocità costante e più bassa: consumi meno. Accelerate e frenate energiche non fanno risparmiare.",
+        "Peso, rimorchio, bagagli o neve sul tetto fanno aumentare i consumi.",
+        "Ad alta velocità finestrini e tettuccio chiusi; gomme sgonfie fanno consumare di più.",
+        "Gli apparecchi elettrici aumentano i consumi; il climatizzatore non li riduce."
+      ]
+    }
+  ]
+}

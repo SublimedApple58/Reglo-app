@@ -1,0 +1,76 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "inquinamento-dell-aria",
+  "checkedAt": "2026-12-19T01:00:48.589Z",
+  "blocksHash": "15dba603919717ff54a6d6fb961a235b5e19ac7889e97bab3b4a785523fac115",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 16,
+    "total": 16,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 4,
+    "total": 4,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-79",
+        "ref": "art. 79 c. 1",
+        "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti di cui al comma 2.",
+        "textHash": "da961455372507ee652b99daac2ca670b8704e15afbd35fa03b205ff4043001b",
+        "found": true,
+        "claim": "in-efficienza"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-79",
+        "ref": "art. 79 c. 4",
+        "quote": "Chiunque circola con un veicolo che presenti alterazioni nelle caratteristiche costruttive e funzionali prescritte … è soggetto alla sanzione amministrativa del pagamento di una somma",
+        "textHash": "da961455372507ee652b99daac2ca670b8704e15afbd35fa03b205ff4043001b",
+        "found": true,
+        "claim": "in-alterazioni"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-78",
+        "ref": "art. 78 cc. 3-4",
+        "quote": "Chiunque circola con un veicolo al quale siano state apportate modifiche alle caratteristiche indicate nel certificato di omologazione o di approvazione e nella carta di circolazione … e che non risulti abbia sostenuto, con esito favorevole, le prescritte visita e prova … è soggetto alla sanzione amministrativa del pagamento di una somma da € 430 a € 1.731. … Le violazioni suddette importano la sanzione amministrativa accessoria del ritiro della carta di circolazione",
+        "textHash": "477c62c57a38790e6bfa63bc231b7f3fe56c31ccdba3288bad33f0fe5340fc00",
+        "found": true,
+        "claim": "in-visita-prova"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.9",
+        "quote": "regole di utilizzo dei veicoli legate all'ambiente (corretto impiego dei dispositivi di segnalazione acustica, consumo ridotto di carburante, limitazione delle emissioni inquinanti, ecc.)",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 3,
+    "total": 3,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 7649,
+    "outputTokens": 1229,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0572
+  }
+}

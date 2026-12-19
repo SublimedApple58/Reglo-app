@@ -1,0 +1,127 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T01:00:07.175Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 7364,
+    "outputTokens": 1262,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0572
+  },
+  "answers": [
+    {
+      "id": 97739,
+      "answer": "V",
+      "evidence": "Anche gli apparecchi che funzionano a corrente elettrica, come radio, luci e lunotto termico, fanno aumentare i consumi"
+    },
+    {
+      "id": 97740,
+      "answer": "V",
+      "evidence": "Tieni la velocità il più possibile costante e, quando puoi, diminuiscila: in tutti e due i casi consumi meno carburante"
+    },
+    {
+      "id": 97741,
+      "answer": "V",
+      "evidence": "Più il veicolo pesa, più consuma"
+    },
+    {
+      "id": 97742,
+      "answer": "V",
+      "evidence": "Tieni la velocità il più possibile costante e, quando puoi, diminuiscila: in tutti e due i casi consumi meno carburante"
+    },
+    {
+      "id": 97743,
+      "answer": "V",
+      "evidence": "Quando viaggi veloce tieni chiusi i finestrini"
+    },
+    {
+      "id": 97744,
+      "answer": "V",
+      "evidence": "Se puoi scegliere il percorso, preferisci strade pianeggianti e più scorrevoli"
+    },
+    {
+      "id": 97745,
+      "answer": "V",
+      "evidence": "Se la pressione delle gomme è insufficiente consumi di più"
+    },
+    {
+      "id": 97746,
+      "answer": "V",
+      "evidence": "I bagagli sul tetto fanno consumare di più"
+    },
+    {
+      "id": 97747,
+      "answer": "F",
+      "evidence": "Lo stesso vale per il tettuccio scorrevole: aperto non ti fa consumare meno"
+    },
+    {
+      "id": 97748,
+      "answer": "F",
+      "evidence": "Il climatizzatore non ti fa consumare meno"
+    },
+    {
+      "id": 97749,
+      "answer": "F",
+      "evidence": "Un veicolo ibrido, con motore a scoppio ed elettrico, non inquina di più per il fatto di avere due motori"
+    },
+    {
+      "id": 97750,
+      "answer": "F",
+      "evidence": "I bagagli sul tetto fanno consumare di più: non usare il portapacchi e sistemali dentro il veicolo"
+    },
+    {
+      "id": 97751,
+      "answer": "F",
+      "evidence": "Accelerare e frenare con energia non ti fa consumare meno"
+    },
+    {
+      "id": 97817,
+      "answer": "V",
+      "evidence": "a velocità medio-alte le turbolenze nell'abitacolo possono frenare la marcia"
+    },
+    {
+      "id": 97818,
+      "answer": "V",
+      "evidence": "non usare il portapacchi e sistemali dentro il veicolo"
+    },
+    {
+      "id": 97819,
+      "answer": "V",
+      "evidence": "Fanno aumentare i consumi anche un rimorchio da trainare e uno spesso strato di neve sul tetto"
+    },
+    {
+      "id": 97820,
+      "answer": "V",
+      "evidence": "a forte velocità fa aumentare i consumi"
+    },
+    {
+      "id": 97821,
+      "answer": "F",
+      "evidence": "azionare il ricircolo dell'aria dentro il veicolo non è dannoso per la salute"
+    },
+    {
+      "id": 97822,
+      "answer": "F",
+      "evidence": "Un veicolo Euro 4 non emette più gas inquinanti di un Euro 0"
+    },
+    {
+      "id": 97823,
+      "answer": "F",
+      "evidence": "Fanno aumentare i consumi anche un rimorchio da trainare"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

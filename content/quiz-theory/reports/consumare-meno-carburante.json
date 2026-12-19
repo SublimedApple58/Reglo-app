@@ -1,0 +1,67 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "consumare-meno-carburante",
+  "checkedAt": "2026-12-19T01:00:07.177Z",
+  "blocksHash": "8f42a2ecb15ace4bbe4522c308f121feffbc1398356eef147bc73ff1e44d3384",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 20,
+    "total": 20,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 3,
+    "total": 3,
+    "items": [
+      {
+        "index": 1000,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.9",
+        "quote": "Devono essere formulate domande riguardanti tutti i punti indicati di seguito; … regole di utilizzo dei veicoli legate all'ambiente (corretto impiego dei dispositivi di segnalazione acustica, consumo ridotto di carburante, limitazione delle emissioni inquinanti, ecc.)",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true,
+        "claim": "cm-programma"
+      },
+      {
+        "index": 1001,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 9.3.2",
+        "quote": "L'esaminatore valuta inoltre le capacità del candidato in merito agli aspetti seguenti: … Guida attenta ai consumi ed all'ambiente, controllando opportunamente il numero di giri, il cambio delle marce, le frenate e le accelerazioni (solo per le categorie B, BE, C, CE, C1, C1E, D, DE, D1, D1E)",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true,
+        "claim": "cm-esame-pratico"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.9",
+        "quote": "regole di utilizzo dei veicoli legate all'ambiente (corretto impiego dei dispositivi di segnalazione acustica, consumo ridotto di carburante, limitazione delle emissioni inquinanti, ecc.)",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 2,
+    "total": 2,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 7364,
+    "outputTokens": 1262,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0572
+  }
+}

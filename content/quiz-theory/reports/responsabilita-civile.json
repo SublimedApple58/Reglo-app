@@ -1,0 +1,76 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "responsabilita-civile",
+  "checkedAt": "2026-12-19T00:46:33.264Z",
+  "blocksHash": "a76e48f9954b43ddab9fda5f6019cfdc3a876c46f1b39cb5003a3b7dd8253198",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 20,
+    "total": 20,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 4,
+    "total": 4,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-193",
+        "ref": "art. 193 c. 1",
+        "quote": "I veicoli di cui all'articolo 1, comma 1, lettera rrr), del decreto legislativo 7 settembre 2005, n. 209, non possono essere posti in circolazione sulla strada senza la copertura assicurativa a norma delle vigenti disposizioni di legge sulla responsabilità civile verso terzi.",
+        "textHash": "e62afeb6fac013f7134f91ad2c4c74d0571a959bbbba9c208ca6d10afd2f8cf1",
+        "found": true,
+        "claim": "rc-obbligo-assicurazione"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-193",
+        "ref": "art. 193 c. 1",
+        "quote": "non possono essere posti in circolazione sulla strada senza la copertura assicurativa a norma delle vigenti disposizioni di legge sulla responsabilità civile verso terzi. Anche quando il veicolo è, a qualsiasi titolo, nella legittima disponibilità di altra persona fisica o giuridica, il proprietario ha l'onere di verificare che il veicolo stesso non sia posto in circolazione senza la copertura assicurativa di cui al primo periodo.",
+        "textHash": "e62afeb6fac013f7134f91ad2c4c74d0571a959bbbba9c208ca6d10afd2f8cf1",
+        "found": true,
+        "claim": "rc-proprietario-verifica"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-189",
+        "ref": "art. 189 c. 4",
+        "quote": "In ogni caso i conducenti devono, altresì, fornire le proprie generalità, nonché le altre informazioni utili, anche ai fini risarcitori, alle persone danneggiate o, se queste non sono presenti, comunicare loro nei modi possibili gli elementi sopraindicati.",
+        "textHash": "8fa22b31565b0aff0134e73ba6b191d0e4e55ff5212390c414e3a355ec94c3c6",
+        "found": true,
+        "claim": "rc-generalita"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 3,
+    "total": 3,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 7887,
+    "outputTokens": 1610,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0666
+  }
+}

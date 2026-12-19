@@ -37,6 +37,8 @@ import { SCENES_19 } from "@/lib/aula/scene-data-19";
 import { SCENES_20 } from "@/lib/aula/scene-data-20";
 import { SCENES_21 } from "@/lib/aula/scene-data-21";
 import { SCENES_22 } from "@/lib/aula/scene-data-22";
+import { SCENES_23 } from "@/lib/aula/scene-data-23";
+import { SCENES_24 } from "@/lib/aula/scene-data-24";
 import { SCENES_COVERS } from "@/lib/aula/scene-data-covers";
 
 export type SceneColor = "red" | "blue" | "yellow" | "green" | "black" | "white";
@@ -104,7 +106,14 @@ export type SceneState = {
    * passano dall'uno all'altro in dissolvenza.
    */
   weather?: SceneWeather;
+  /**
+   * Fumo dallo scarico per veicolo (argomento 24): chiaro, scuro (motore che
+   * inquina di più) o spento. Si fonde per veicolo come le frecce.
+   */
+  smoke?: Record<string, SceneSmoke>;
 };
+
+export type SceneSmoke = "off" | "light" | "dark";
 
 export type SceneWeather = "clear" | "rain" | "fog" | "snow";
 
@@ -311,7 +320,7 @@ export function buildScene(spec: SceneSpec): Scene {
   };
 }
 
-const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5, ...SCENES_6, ...SCENES_7, ...SCENES_8, ...SCENES_9, ...SCENES_10, ...SCENES_12, ...SCENES_13, ...SCENES_15, ...SCENES_16, ...SCENES_17, ...SCENES_PASS2, ...SCENES_18, ...SCENES_18_REAR, ...SCENES_19, ...SCENES_20, ...SCENES_21, ...SCENES_22, ...SCENES_COVERS];
+const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5, ...SCENES_6, ...SCENES_7, ...SCENES_8, ...SCENES_9, ...SCENES_10, ...SCENES_12, ...SCENES_13, ...SCENES_15, ...SCENES_16, ...SCENES_17, ...SCENES_PASS2, ...SCENES_18, ...SCENES_18_REAR, ...SCENES_19, ...SCENES_20, ...SCENES_21, ...SCENES_22, ...SCENES_23, ...SCENES_24, ...SCENES_COVERS];
 /** Chiave della scena: la figura del quiz, o `scena:<id>` per quelle legate a un paragrafo. */
 export const sceneKey = (s: SceneSpec) => (s.anchor || s.coverOnly ? `scena:${s.id}` : `quiz/images/${s.id}.gif`);
 const BY_KEY: Record<string, SceneSpec> = Object.fromEntries(ALL.map((s) => [sceneKey(s), s]));
@@ -359,11 +368,12 @@ export function stateAt(scene: Scene, step: number): SceneState {
   // Stato iniziale (passo 0) poi i passi in ordine: fari e frecce si fondono per veicolo.
   for (const st of [scene.initial, ...scene.steps.slice(0, step).map((s) => s.state)]) {
     if (!st) continue;
-    const { beams, blink, on, ...rest } = st;
+    const { beams, blink, on, smoke, ...rest } = st;
     Object.assign(out, rest);
     if (on) out.on = { ...(out.on ?? {}), ...on };
     if (beams) out.beams = { ...(out.beams ?? {}), ...beams };
     if (blink) out.blink = { ...(out.blink ?? {}), ...blink };
+    if (smoke) out.smoke = { ...(out.smoke ?? {}), ...smoke };
   }
   return out;
 }

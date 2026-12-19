@@ -1,0 +1,162 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T01:00:31.311Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 9403,
+    "outputTokens": 2011,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0819
+  },
+  "answers": [
+    {
+      "id": 97752,
+      "answer": "V",
+      "evidence": "Il silenziatore, cioè la marmitta, deve restare in buone condizioni e non va alterato"
+    },
+    {
+      "id": 97753,
+      "answer": "V",
+      "evidence": "Usare troppo clacson e trombe aumenta l'inquinamento acustico"
+    },
+    {
+      "id": 97754,
+      "answer": "V",
+      "evidence": "Non frenare bruscamente se non è strettamente necessario"
+    },
+    {
+      "id": 97755,
+      "answer": "V",
+      "evidence": "Da fermo non accelerare, né inutilmente né ripetutamente"
+    },
+    {
+      "id": 97756,
+      "answer": "V",
+      "evidence": "solo per la sicurezza stradale, e il suono deve essere il più breve possibile | Chi trasporta feriti o ammalati gravi, in caso di necessità, è esentato da divieti e limiti sull'uso del clacson"
+    },
+    {
+      "id": 97757,
+      "answer": "F",
+      "evidence": "Da fermo non accelerare, né inutilmente né ripetutamente, nemmeno nelle soste dovute al traffico"
+    },
+    {
+      "id": 97758,
+      "answer": "F",
+      "evidence": "Chiudere con forza le portiere non serve a evitare rumori fastidiosi"
+    },
+    {
+      "id": 97759,
+      "answer": "F",
+      "evidence": "i lampeggi non valgono solo di notte"
+    },
+    {
+      "id": 97760,
+      "answer": "V",
+      "evidence": "Più si rovina, più il veicolo è rumoroso"
+    },
+    {
+      "id": 97761,
+      "answer": "V",
+      "evidence": "Una guida corretta riduce il rumore"
+    },
+    {
+      "id": 97762,
+      "answer": "F",
+      "evidence": "Il rumore di un veicolo non lo fa solo il motore"
+    },
+    {
+      "id": 97763,
+      "answer": "V",
+      "evidence": "Marmitta efficiente e di tipo approvato"
+    },
+    {
+      "id": 97764,
+      "answer": "V",
+      "evidence": "se è rovinata, sostituiscila con una di tipo approvato per quel veicolo"
+    },
+    {
+      "id": 97765,
+      "answer": "V",
+      "evidence": "Niente accelerate da fermo"
+    },
+    {
+      "id": 97766,
+      "answer": "V",
+      "evidence": "Se i freni fanno rumore quando freni, falli controllare e, se serve, sostituirli"
+    },
+    {
+      "id": 97767,
+      "answer": "V",
+      "evidence": "guadagni in sicurezza e il veicolo può diventare meno rumoroso"
+    },
+    {
+      "id": 97768,
+      "answer": "V",
+      "evidence": "Clacson il meno possibile, solo per la sicurezza"
+    },
+    {
+      "id": 97769,
+      "answer": "F",
+      "evidence": "Fare fori nella marmitta, eliminarne la parte finale o montare un tubo di scarico di diametro più piccolo non diminuisce il rumore"
+    },
+    {
+      "id": 97770,
+      "answer": "F",
+      "evidence": "montare un tubo di scarico di diametro più piccolo non diminuisce il rumore"
+    },
+    {
+      "id": 97771,
+      "answer": "F",
+      "evidence": "Fare fori nella marmitta, eliminarne la parte finale o montare un tubo di scarico di diametro più piccolo non diminuisce il rumore"
+    },
+    {
+      "id": 97772,
+      "answer": "V",
+      "evidence": "Nelle curve fatte a forte velocità le gomme strisciano e il veicolo diventa più rumoroso"
+    },
+    {
+      "id": 97773,
+      "answer": "V",
+      "evidence": "Anche un rimorchio vuoto che sobbalza troppo può fare rumore"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

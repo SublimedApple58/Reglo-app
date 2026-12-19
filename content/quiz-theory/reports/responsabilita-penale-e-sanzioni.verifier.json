@@ -1,0 +1,157 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:46:55.275Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 9091,
+    "outputTokens": 1602,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.072
+  },
+  "answers": [
+    {
+      "id": 97648,
+      "answer": "V",
+      "evidence": "Chi è responsabile può subire tutto insieme: le pene del codice penale"
+    },
+    {
+      "id": 97649,
+      "answer": "V",
+      "evidence": "le pene del codice penale, il risarcimento dei danni"
+    },
+    {
+      "id": 97650,
+      "answer": "V",
+      "evidence": "se ha violato il Codice della strada, anche le sue sanzioni"
+    },
+    {
+      "id": 97651,
+      "answer": "V",
+      "evidence": "La patente può essere sospesa, revocata o sottoposta a revisione"
+    },
+    {
+      "id": 97652,
+      "answer": "V",
+      "evidence": "La patente può essere sospesa, revocata o sottoposta a revisione"
+    },
+    {
+      "id": 97653,
+      "answer": "V",
+      "evidence": "La patente può essere sospesa, revocata o sottoposta a revisione"
+    },
+    {
+      "id": 97654,
+      "answer": "F",
+      "evidence": "L'arresto quindi non è automatico."
+    },
+    {
+      "id": 97655,
+      "answer": "F",
+      "evidence": "chi conserva la patente guida le stesse categorie di prima, non solo quelle inferiori"
+    },
+    {
+      "id": 97656,
+      "answer": "F",
+      "evidence": "La revoca quindi non scatta in ogni caso"
+    },
+    {
+      "id": 97657,
+      "answer": "F",
+      "evidence": "se ha violato il Codice della strada, anche le sue sanzioni"
+    },
+    {
+      "id": 97658,
+      "answer": "V",
+      "evidence": "Se senza volerlo hai rovinato solo delle cose, ne rispondi sul piano civile, non penale."
+    },
+    {
+      "id": 97659,
+      "answer": "V",
+      "evidence": "Il reato manca anche quando la legge non considera il fatto un reato"
+    },
+    {
+      "id": 97660,
+      "answer": "V",
+      "evidence": "quando tutto dipende da una causa di forza maggiore"
+    },
+    {
+      "id": 97661,
+      "answer": "F",
+      "evidence": "Neppure aver soccorso il ferito lo cancella."
+    },
+    {
+      "id": 97662,
+      "answer": "F",
+      "evidence": "Risarcire il danno, anche attraverso l'assicurazione, non cancella il reato."
+    },
+    {
+      "id": 97663,
+      "answer": "F",
+      "evidence": "Risarcire il danno, anche attraverso l'assicurazione, non cancella il reato."
+    },
+    {
+      "id": 97664,
+      "answer": "V",
+      "evidence": "se causi a qualcuno lesioni gravi o la morte (omicidio colposo)"
+    },
+    {
+      "id": 97665,
+      "answer": "V",
+      "evidence": "se causi a qualcuno lesioni gravi o la morte (omicidio colposo)"
+    },
+    {
+      "id": 97666,
+      "answer": "V",
+      "evidence": "La responsabilità penale nasce quando un incidente diventa un reato previsto dal codice penale"
+    },
+    {
+      "id": 97667,
+      "answer": "F",
+      "evidence": "Non ogni infrazione al Codice della strada è un reato: molte si puniscono con una multa."
+    },
+    {
+      "id": 97668,
+      "answer": "F",
+      "evidence": "Non basta che l'auto vada distrutta"
+    },
+    {
+      "id": 97669,
+      "answer": "F",
+      "evidence": "non ogni danno a persone o cose è un reato"
+    },
+    {
+      "id": 97670,
+      "answer": "F",
+      "evidence": "ne risponde chi guidava, non il proprietario del veicolo, nemmeno se il conducente non viene identificato"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "assicurazione-rca-obbligatoria",
+  "checkedAt": "2026-12-19T00:47:17.831Z",
+  "blocksHash": "e4ead621ee36f35a2f49d1227046a779fbb6699ac00c8547e66c07d6c8826e0a",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 19,
+    "total": 19,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 6,
+    "total": 6,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-193",
+        "ref": "art. 193 c. 1",
+        "quote": "I veicoli di cui all'articolo 1, comma 1, lettera rrr), del decreto legislativo 7 settembre 2005, n. 209, non possono essere posti in circolazione sulla strada senza la copertura assicurativa a norma delle vigenti disposizioni di legge sulla responsabilità civile verso terzi.",
+        "textHash": "e62afeb6fac013f7134f91ad2c4c74d0571a959bbbba9c208ca6d10afd2f8cf1",
+        "found": true,
+        "claim": "rca-obbligo"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-193",
+        "ref": "art. 193 c. 2",
+        "quote": "Chiunque circola senza la copertura dell'assicurazione è soggetto alla sanzione amministrativa del pagamento di una somma da € 866 a € 3.464.",
+        "textHash": "e62afeb6fac013f7134f91ad2c4c74d0571a959bbbba9c208ca6d10afd2f8cf1",
+        "found": true,
+        "claim": "rca-multa"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-193",
+        "ref": "art. 193 c. 4",
+        "quote": "L'organo accertatore ordina che la circolazione sulla strada del veicolo sia fatta immediatamente cessare e che il veicolo stesso sia in ogni caso prelevato, trasportato e depositato in luogo non soggetto a pubblico passaggio",
+        "textHash": "e62afeb6fac013f7134f91ad2c4c74d0571a959bbbba9c208ca6d10afd2f8cf1",
+        "found": true,
+        "claim": "rca-deposito"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-193",
+        "ref": "art. 193 c. 4",
+        "quote": "Quando nei termini previsti non è stato proposto ricorso e non è avvenuto il pagamento in misura ridotta … il veicolo è confiscato ai sensi dell'articolo 213.",
+        "textHash": "e62afeb6fac013f7134f91ad2c4c74d0571a959bbbba9c208ca6d10afd2f8cf1",
+        "found": true,
+        "claim": "rca-confisca"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-180",
+        "ref": "art. 180 c. 1 lett. d",
+        "quote": "Per poter circolare con veicoli a motore il conducente deve avere con sé i seguenti documenti: … d) il certificato di assicurazione obbligatoria.",
+        "textHash": "341a89c354cbbe109f8953e5f6dc0a9f8d180fad068b0c6f9d396ef8b44925e3",
+        "found": true,
+        "claim": "rca-certificato"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 5,
+    "total": 5,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 8199,
+    "outputTokens": 1459,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0652
+  }
+}

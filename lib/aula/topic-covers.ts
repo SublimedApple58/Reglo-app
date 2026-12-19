@@ -38,6 +38,19 @@ const CHOSEN: Record<string, string> = {
   "ferite-emorragie-e-occhi": "scena:22-emorragia",
   "shock-e-incoscienza": "scena:22-shock",
   "fratture-torace-e-ustioni": "scena:22-torace",
+  // Argomento 23: responsabilità, assicurazione, attenzione
+  "responsabilita-civile": "scena:23-sinistro",
+  "responsabilita-penale-e-sanzioni": "scena:20-sospensione",
+  "assicurazione-rca-obbligatoria": "scena:23-certificato",
+  "massimali-bonus-malus-e-risarcimento-diretto": "scena:23-sinistro",
+  "fondo-di-garanzia-furto-e-incendio": "scena:23-pirata",
+  "attenzione-alla-guida": "scena:23-sguardo",
+  // Argomento 24: consumi, rumore e inquinamento
+  "consumare-meno-carburante": "scena:24-andatura",
+  "rumore-dei-veicoli": "scena:24-rumore",
+  "inquinamento-dell-aria": "scena:24-fumo-scuro",
+  "guidare-inquinando-meno": "scena:24-motore-spento",
+  "rifiuti-e-strada-pulita": "scena:24-rifiuti",
 };
 
 /** La scena che fa da miniatura del tema, se c'è. */
