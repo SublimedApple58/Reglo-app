@@ -1,0 +1,58 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "moto-e-ciclomotori",
+  "checkedAt": "2026-12-19T01:21:33.276Z",
+  "blocksHash": "6ff8feb7606a867918ec5956a1b33c3b06b4b758d3fb54a0ac55de81843bbeaa",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 36,
+    "total": 36,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 2,
+    "total": 2,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-79",
+        "ref": "art. 79 c. 1",
+        "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti di cui al comma 2.",
+        "textHash": "da961455372507ee652b99daac2ca670b8704e15afbd35fa03b205ff4043001b",
+        "found": true,
+        "claim": "mc-efficienza"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 3.1.4",
+        "quote": "elementi di meccanica legati alla sicurezza stradale precedentemente indicati, con particolare attenzione all'interruttore di emergenza, ai livelli dell'olio e alla catena.",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 1,
+    "total": 1,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 8130,
+    "outputTokens": 1972,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0761
+  }
+}

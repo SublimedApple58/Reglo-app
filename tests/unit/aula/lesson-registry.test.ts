@@ -28,8 +28,9 @@ import t21 from "@/content/quiz-theory/topics/ch21.json";
 import t22 from "@/content/quiz-theory/topics/ch22.json";
 import t23 from "@/content/quiz-theory/topics/ch23.json";
 import t24 from "@/content/quiz-theory/topics/ch24.json";
+import t25 from "@/content/quiz-theory/topics/ch25.json";
 
-const TOPICS: Record<number, { topics: { slug: string }[] }> = { 1: t01, 2: t02, 3: t03, 4: t04, 5: t05, 6: t06, 7: t07, 8: t08, 9: t09, 10: t10, 11: t11, 12: t12, 13: t13, 14: t14, 15: t15, 16: t16, 17: t17, 18: t18, 19: t19, 20: t20, 21: t21, 22: t22, 23: t23, 24: t24 };
+const TOPICS: Record<number, { topics: { slug: string }[] }> = { 1: t01, 2: t02, 3: t03, 4: t04, 5: t05, 6: t06, 7: t07, 8: t08, 9: t09, 10: t10, 11: t11, 12: t12, 13: t13, 14: t14, 15: t15, 16: t16, 17: t17, 18: t18, 19: t19, 20: t20, 21: t21, 22: t22, 23: t23, 24: t24, 25: t25 };
 
 describe("Aula: lezioni in aula (piano 008, fase 4)", () => {
   it("ogni argomento acceso ha il suo file valido, con 3-40 slide", () => {
@@ -63,7 +64,8 @@ describe("Aula: lezioni in aula (piano 008, fase 4)", () => {
     expect(aulaLessonFor(22)!.slides).toHaveLength(15);
     expect(aulaLessonFor(23)!.slides).toHaveLength(14);
     expect(aulaLessonFor(24)!.slides).toHaveLength(11);
-    expect(aulaLessonFor(25)).toBeNull();
+    expect(aulaLessonFor(25)!.slides).toHaveLength(15);
+    expect(aulaLessonFor(26)).toBeNull();
   });
   it("le scene e le fonti citate esistono", () => {
     for (const n of AULA_LESSON_CHAPTERS) {

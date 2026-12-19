@@ -1,0 +1,112 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T01:20:47.601Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 7318,
+    "outputTokens": 1022,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0524
+  },
+  "answers": [
+    {
+      "id": 97930,
+      "answer": "V",
+      "evidence": "Conviene fermare il veicolo su un terreno orizzontale e stabile"
+    },
+    {
+      "id": 97931,
+      "answer": "V",
+      "evidence": "Tira il freno di stazionamento e inserisci la prima o la retromarcia"
+    },
+    {
+      "id": 97932,
+      "answer": "V",
+      "evidence": "Prima di sollevare il veicolo allenta leggermente i bulloni, senza toglierli"
+    },
+    {
+      "id": 97933,
+      "answer": "V",
+      "evidence": "Mentre il veicolo è sul cric non metterti sotto"
+    },
+    {
+      "id": 97934,
+      "answer": "V",
+      "evidence": "stringi leggermente i bulloni con il veicolo ancora sollevato e completa il bloccaggio solo dopo averlo abbassato"
+    },
+    {
+      "id": 97935,
+      "answer": "V",
+      "evidence": "Fai scendere tutti i passeggeri e falli sistemare fuori dalla carreggiata, per sicurezza"
+    },
+    {
+      "id": 97936,
+      "answer": "F",
+      "evidence": "Prima di sollevare il veicolo allenta leggermente i bulloni, senza toglierli"
+    },
+    {
+      "id": 97937,
+      "answer": "F",
+      "evidence": "Il cric non va messo in un punto qualsiasi del longherone"
+    },
+    {
+      "id": 97938,
+      "answer": "F",
+      "evidence": "né il più lontano possibile dalla ruota da cambiare"
+    },
+    {
+      "id": 97939,
+      "answer": "F",
+      "evidence": "non ti permette di arrivare a 120 km/h"
+    },
+    {
+      "id": 97940,
+      "answer": "F",
+      "evidence": "Con il ruotino montato puoi trasportare passeggeri"
+    },
+    {
+      "id": 97950,
+      "answer": "V",
+      "evidence": "conviene spegnere il quadro girando la chiave di accensione"
+    },
+    {
+      "id": 97951,
+      "answer": "V",
+      "evidence": "puoi gettare sabbia o terra alla base delle fiamme"
+    },
+    {
+      "id": 97952,
+      "answer": "V",
+      "evidence": "usare una coperta bagnata per spegnerle"
+    },
+    {
+      "id": 97953,
+      "answer": "F",
+      "evidence": "Non occorre svuotare subito il serbatoio del carburante"
+    },
+    {
+      "id": 97954,
+      "answer": "F",
+      "evidence": "averlo non rende maggiore il rischio d'incendio dopo un incidente"
+    },
+    {
+      "id": 97955,
+      "answer": "F",
+      "evidence": "su un veicolo a GPL non occorre smontare subito il serbatoio"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

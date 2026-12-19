@@ -1,0 +1,81 @@
+{
+  "topicSlug": "curve-e-ribaltamento",
+  "chapterNumber": 25,
+  "title": "Curve e ribaltamento",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 141 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 25007, 25008 e 17033 per la forza verso l'esterno della curva e le cause del ribaltamento, che le fonti non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "principi fondamentali relativi all'osservanza della distanza di sicurezza fra i veicoli, allo spazio di frenata e alla tenuta di strada in diverse condizioni sia atmosferiche sia della strada"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "cr-curve",
+      "text": "Il conducente deve regolare la velocità nelle curve.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "In particolare, il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve"
+    },
+    {
+      "id": "cr-carico",
+      "text": "Il conducente deve regolare la velocità tenendo conto delle caratteristiche, dello stato e del carico del veicolo, delle caratteristiche e delle condizioni della strada e del traffico e di ogni altra circostanza, in modo da evitare ogni pericolo per la sicurezza delle persone e delle cose.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose"
+    },
+    {
+      "id": "cr-controllo",
+      "text": "Il conducente deve conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Quando percorri una curva il veicolo è spinto da una forza che tende a spostarlo verso l'esterno della curva, non verso l'interno. Nelle curve devi regolare la velocità e restare in controllo del veicolo."
+    },
+    {
+      "type": "heading",
+      "text": "La velocità in curva"
+    },
+    {
+      "type": "text",
+      "text": "Se in curva vai troppo forte, il veicolo può sbandare e può anche ribaltarsi. La forza ribaltante in curva aumenta quando aumenta la velocità: non diminuisce."
+    },
+    {
+      "type": "text",
+      "text": "Per evitare lo slittamento o il ribaltamento non si aumenta la velocità in curva."
+    },
+    {
+      "type": "heading",
+      "text": "Cosa favorisce il ribaltamento"
+    },
+    {
+      "type": "text",
+      "text": "Il ribaltamento in curva è favorito da un carico messo in alto e da un carico non fissato bene. È favorito anche da una carreggiata stretta, cioè ruote dello stesso asse vicine tra loro, e da una curva stretta, con raggio di curvatura piccolo."
+    },
+    {
+      "type": "text",
+      "text": "Non lo favoriscono invece un carico messo in basso, una carreggiata larga, con le ruote dello stesso asse lontane tra loro, e una curva larga, con raggio di curvatura ampio. La velocità la regoli anche in base al carico del veicolo e alle caratteristiche della strada."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "In curva la forza spinge verso l'esterno.",
+        "Più velocità vuol dire più forza ribaltante: in curva non si accelera per evitare slittamento o ribaltamento.",
+        "Ribaltamento: carico alto o non fissato, carreggiata stretta, curva stretta."
+      ]
+    }
+  ]
+}

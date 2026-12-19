@@ -373,3 +373,7 @@ Tavola `patient` (`Patient` in `components/aula-v2/Scene.tsx`): il ferito distes
 
 `SceneState.smoke` (id veicolo → `light` | `dark` | `off`, si fonde per veicolo come le frecce): sbuffi che escono dal retro del veicolo (`Exhaust` in `Scene.tsx`, classi `smoke*` in `aula.module.css`), sempre montati quando la scena usa il fumo e passati in dissolvenza. Scene in `lib/aula/scene-data-24.ts`: `24-andatura` (strappi contro velocità costante), `24-motore-spento` (passaggio a livello, attesa lunga a motore spento), `24-fumo-scuro`, `24-rifiuti` (il cassonetto sul marciapiede), `24-rumore` (solo miniatura).
 
+## Scene dell'argomento 25: curva, ABS e ammortizzatori (19/12/2026)
+
+Tavola nuova `suspension` (`Suspension` in `Scene.tsx`, classi `susp*` in `aula.module.css`): un'auto vista di lato con molla e ammortizzatore su ogni ruota. `on.good` fa un assestamento breve dopo la buca, `on.worn` oscillazioni lunghe con gli ammortizzatori in rosso, `on.check` cerchia i punti da controllare. Molle e carrozzeria usano la stessa curva di tempo, così la molla si allunga e si accorcia insieme alla scocca. Scene in `lib/aula/scene-data-25.ts`: `25-curva` (curva a destra: chi è troppo veloce sbanda verso l'esterno, `endStopped`), `25-abs` (frenata a fondo e scarto attorno all'ostacolo), `25-ammortizzatori`. Le miniature dei temi senza una scena propria prendono in prestito `21-pioggia`, `21-neve`, `21-incidente` (ora con `coverView` stretto), `19-posto-di-guida`, `24-rumore` e `21-rotaie`.
+

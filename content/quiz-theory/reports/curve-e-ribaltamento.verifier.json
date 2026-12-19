@@ -1,0 +1,107 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T01:20:00.559Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 6758,
+    "outputTokens": 990,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0468
+  },
+  "answers": [
+    {
+      "id": 97889,
+      "answer": "V",
+      "evidence": "La forza ribaltante in curva aumenta quando aumenta la velocità: non diminuisce."
+    },
+    {
+      "id": 97890,
+      "answer": "F",
+      "evidence": "La forza ribaltante in curva aumenta quando aumenta la velocità: non diminuisce."
+    },
+    {
+      "id": 97876,
+      "answer": "V",
+      "evidence": "una forza che tende a spostarlo verso l'esterno della curva, non verso l'interno"
+    },
+    {
+      "id": 97877,
+      "answer": "V",
+      "evidence": "Se in curva vai troppo forte, il veicolo può sbandare"
+    },
+    {
+      "id": 97878,
+      "answer": "V",
+      "evidence": "il veicolo può sbandare e può anche ribaltarsi"
+    },
+    {
+      "id": 97879,
+      "answer": "F",
+      "evidence": "una forza che tende a spostarlo verso l'esterno della curva, non verso l'interno"
+    },
+    {
+      "id": 97880,
+      "answer": "F",
+      "evidence": "Per evitare lo slittamento o il ribaltamento non si aumenta la velocità in curva."
+    },
+    {
+      "id": 97881,
+      "answer": "F",
+      "evidence": "Per evitare lo slittamento o il ribaltamento non si aumenta la velocità in curva."
+    },
+    {
+      "id": 97882,
+      "answer": "V",
+      "evidence": "Il ribaltamento in curva è favorito da un carico messo in alto"
+    },
+    {
+      "id": 97883,
+      "answer": "V",
+      "evidence": "da un carico non fissato bene"
+    },
+    {
+      "id": 97884,
+      "answer": "V",
+      "evidence": "È favorito anche da una carreggiata stretta, cioè ruote dello stesso asse vicine tra loro"
+    },
+    {
+      "id": 97885,
+      "answer": "V",
+      "evidence": "da una curva stretta, con raggio di curvatura piccolo"
+    },
+    {
+      "id": 97886,
+      "answer": "F",
+      "evidence": "Non lo favoriscono invece un carico messo in basso, una carreggiata larga, con le ruote dello stesso asse lontane tra loro"
+    },
+    {
+      "id": 97887,
+      "answer": "F",
+      "evidence": "Non lo favoriscono invece un carico messo in basso"
+    },
+    {
+      "id": 97888,
+      "answer": "F",
+      "evidence": "e una curva larga, con raggio di curvatura ampio"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

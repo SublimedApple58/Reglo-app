@@ -39,6 +39,7 @@ import { SCENES_21 } from "@/lib/aula/scene-data-21";
 import { SCENES_22 } from "@/lib/aula/scene-data-22";
 import { SCENES_23 } from "@/lib/aula/scene-data-23";
 import { SCENES_24 } from "@/lib/aula/scene-data-24";
+import { SCENES_25 } from "@/lib/aula/scene-data-25";
 import { SCENES_COVERS } from "@/lib/aula/scene-data-covers";
 
 export type SceneColor = "red" | "blue" | "yellow" | "green" | "black" | "white";
@@ -188,6 +189,12 @@ export type Board =
   /** Il ferito disteso visto di lato (argomento 22, primo soccorso): `on` = legsUp, blanket, seated, wound, gauze, press, check, breath. */
   | { kind: "patient"; labels: SceneLabel[] }
   /**
+   * Ruota e sospensione viste di lato (argomento 25): dopo una buca la
+   * carrozzeria si assesta subito (`on.good`) o continua a oscillare
+   * (`on.worn`, ammortizzatori scarichi).
+   */
+  | { kind: "suspension"; labels: SceneLabel[] }
+  /**
    * La patente vista di fronte (argomento 20), oppure i documenti del veicolo
    * (`view: "documents"`). Stato `on`: `cat:<categoria>` evidenzia la
    * categoria, `points` il contatore dei punti, `expiry` il calendario della
@@ -312,7 +319,7 @@ export function buildScene(spec: SceneSpec): Scene {
         ? emptyCorner(board.arms)
         : board.kind === "round"
           ? "br"
-          : board.kind === "road" || board.kind === "rear" || board.kind === "seat" || board.kind === "rider" || board.kind === "patient" || board.kind === "licence" || board.kind === "speedo"
+          : board.kind === "road" || board.kind === "rear" || board.kind === "seat" || board.kind === "rider" || board.kind === "patient" || board.kind === "suspension" || board.kind === "licence" || board.kind === "speedo"
             ? "tl"
             : board.kind === "plan"
               ? (board.corner ?? "tl")
@@ -320,7 +327,7 @@ export function buildScene(spec: SceneSpec): Scene {
   };
 }
 
-const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5, ...SCENES_6, ...SCENES_7, ...SCENES_8, ...SCENES_9, ...SCENES_10, ...SCENES_12, ...SCENES_13, ...SCENES_15, ...SCENES_16, ...SCENES_17, ...SCENES_PASS2, ...SCENES_18, ...SCENES_18_REAR, ...SCENES_19, ...SCENES_20, ...SCENES_21, ...SCENES_22, ...SCENES_23, ...SCENES_24, ...SCENES_COVERS];
+const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5, ...SCENES_6, ...SCENES_7, ...SCENES_8, ...SCENES_9, ...SCENES_10, ...SCENES_12, ...SCENES_13, ...SCENES_15, ...SCENES_16, ...SCENES_17, ...SCENES_PASS2, ...SCENES_18, ...SCENES_18_REAR, ...SCENES_19, ...SCENES_20, ...SCENES_21, ...SCENES_22, ...SCENES_23, ...SCENES_24, ...SCENES_25, ...SCENES_COVERS];
 /** Chiave della scena: la figura del quiz, o `scena:<id>` per quelle legate a un paragrafo. */
 export const sceneKey = (s: SceneSpec) => (s.anchor || s.coverOnly ? `scena:${s.id}` : `quiz/images/${s.id}.gif`);
 const BY_KEY: Record<string, SceneSpec> = Object.fromEntries(ALL.map((s) => [sceneKey(s), s]));

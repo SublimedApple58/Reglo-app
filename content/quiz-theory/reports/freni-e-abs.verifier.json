@@ -1,0 +1,197 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T01:19:55.173Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 8219,
+    "outputTokens": 2001,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0774
+  },
+  "answers": [
+    {
+      "id": 97891,
+      "answer": "V",
+      "evidence": "L'ABS impedisce alle ruote di bloccarsi in frenata"
+    },
+    {
+      "id": 97892,
+      "answer": "V",
+      "evidence": "correggere la traiettoria anche in una frenata di emergenza"
+    },
+    {
+      "id": 97893,
+      "answer": "V",
+      "evidence": "Ti permette di usare la massima forza aderente"
+    },
+    {
+      "id": 97894,
+      "answer": "V",
+      "evidence": "Agisce su tutte le ruote, motrici comprese, intervenendo di volta in volta su quelle che stanno per bloccarsi"
+    },
+    {
+      "id": 97895,
+      "answer": "V",
+      "evidence": "Funziona anche con le gomme usurate"
+    },
+    {
+      "id": 97896,
+      "answer": "V",
+      "evidence": "Funziona anche con le gomme usurate e con l'asfalto bagnato"
+    },
+    {
+      "id": 97897,
+      "answer": "V",
+      "evidence": "L'ABS impedisce alle ruote di bloccarsi in frenata, e così rende la frenata più sicura"
+    },
+    {
+      "id": 97898,
+      "answer": "F",
+      "evidence": "L'ABS impedisce alle ruote di bloccarsi in frenata"
+    },
+    {
+      "id": 97900,
+      "answer": "F",
+      "evidence": "Ti permette di usare la massima forza aderente"
+    },
+    {
+      "id": 97901,
+      "answer": "F",
+      "evidence": "Agisce su tutte le ruote, motrici comprese"
+    },
+    {
+      "id": 97902,
+      "answer": "F",
+      "evidence": "Funziona anche con le gomme usurate"
+    },
+    {
+      "id": 97941,
+      "answer": "V",
+      "evidence": "continua a premere con forza il pedale, senza allentare la pressione"
+    },
+    {
+      "id": 97942,
+      "answer": "V",
+      "evidence": "Il motore frena di più con la prima marcia"
+    },
+    {
+      "id": 97943,
+      "answer": "V",
+      "evidence": "Usare i freni a lungo e di continuo li surriscalda e ne diminuisce l'efficienza"
+    },
+    {
+      "id": 97944,
+      "answer": "V",
+      "evidence": "nelle discese lunghe e ripide inserisci una marcia bassa, per non surriscaldarli"
+    },
+    {
+      "id": 97945,
+      "answer": "V",
+      "evidence": "Dopo aver lavato il veicolo è bene fare una prova di frenata"
+    },
+    {
+      "id": 97946,
+      "answer": "F",
+      "evidence": "continua a premere con forza il pedale, senza allentare la pressione"
+    },
+    {
+      "id": 97947,
+      "answer": "F",
+      "evidence": "Non tutti i veicoli hanno il freno di stazionamento a comando manuale"
+    },
+    {
+      "id": 97948,
+      "answer": "F",
+      "evidence": "Non serve per rallentare o fermarti durante la marcia"
+    },
+    {
+      "id": 97949,
+      "answer": "F",
+      "evidence": "e non scendere in folle"
+    },
+    {
+      "id": 97979,
+      "answer": "V",
+      "evidence": "I freni dei veicoli leggeri hanno spesso il servofreno"
+    },
+    {
+      "id": 97980,
+      "answer": "V",
+      "evidence": "l'energia del veicolo in movimento si trasforma in calore grazie all'attrito"
+    },
+    {
+      "id": 97981,
+      "answer": "V",
+      "evidence": "Le parti dell'impianto più sollecitate dalle alte temperature sono le guarnizioni di attrito"
+    },
+    {
+      "id": 97982,
+      "answer": "V",
+      "evidence": "Il freno di stazionamento tiene fermo il veicolo in sosta, anche in pendenza, e si usa nelle situazioni di emergenza"
+    },
+    {
+      "id": 97983,
+      "answer": "V",
+      "evidence": "Il livello del liquido idraulico dei freni va controllato periodicamente"
+    },
+    {
+      "id": 97984,
+      "answer": "V",
+      "evidence": "Il freno di stazionamento tiene fermo il veicolo in sosta, anche in pendenza"
+    },
+    {
+      "id": 97985,
+      "answer": "V",
+      "evidence": "Quello a depressione non funziona a motore spento"
+    },
+    {
+      "id": 97986,
+      "answer": "V",
+      "evidence": "Non serve per rallentare o fermarti durante la marcia, cioè per la frenatura di servizio"
+    },
+    {
+      "id": 97987,
+      "answer": "F",
+      "evidence": "Il livello del liquido idraulico dei freni va controllato periodicamente"
+    },
+    {
+      "id": 97988,
+      "answer": "F",
+      "evidence": "cioè per la frenatura di servizio, neanche sulle strade a forte pendenza"
+    },
+    {
+      "id": 97989,
+      "answer": "F",
+      "evidence": "non funziona a motore spento, nemmeno con la chiave inserita nel quadro"
+    },
+    {
+      "id": 97990,
+      "answer": "F",
+      "evidence": "Non inserire la retromarcia"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

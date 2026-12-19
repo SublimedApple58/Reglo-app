@@ -1,0 +1,94 @@
+{
+  "topicSlug": "aderenza",
+  "chapterNumber": 25,
+  "title": "Aderenza",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 141 (snapshot Normattiva); D.Lgs. 59/2011 all. II punti 2.1.3 e 3.1.3; domande ministeriali dei codici 25001-25006 per forza aderente, coefficiente di aderenza e fondo stradale, che le fonti non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "principi fondamentali relativi all'osservanza della distanza di sicurezza fra i veicoli, allo spazio di frenata e alla tenuta di strada in diverse condizioni sia atmosferiche sia della strada"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ad-velocita",
+      "text": "Il conducente deve regolare la velocità tenendo conto delle caratteristiche, dello stato e del carico del veicolo, delle caratteristiche e delle condizioni della strada e del traffico e di ogni altra circostanza, in modo da evitare ogni pericolo per la sicurezza delle persone e delle cose.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose"
+    },
+    {
+      "id": "ad-arresto",
+      "text": "Il conducente deve conservare il controllo del veicolo ed essere in grado di compiere tutte le manovre necessarie in sicurezza, specialmente l'arresto tempestivo entro il campo di visibilità e davanti a qualsiasi ostacolo prevedibile.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
+    },
+    {
+      "id": "ad-moto",
+      "text": "Per le patenti A1, A2 e A il programma d'esame chiede di conoscere i fattori di rischio legati ai tipi di strada, con particolare attenzione agli elementi potenzialmente scivolosi come tombini, segnaletica orizzontale (strisce e frecce) e binari.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 3.1.3",
+      "quote": "Disposizioni specifiche per le categorie A1, A2 e A … fattori di rischio legati ai vari tipi di strada precedentemente indicati, con particolare attenzione agli elementi potenzialmente scivolosi quali tombini, segnaletica orizzontale (ad esempio strisce e frecce) e binari"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "La forza aderente è la presa tra gomme e asfalto. È lei che permette al veicolo di muoversi e di seguire la traiettoria che vuoi. Si oppone allo slittamento della gomma sull'asfalto, allo slittamento verso l'esterno della curva e anche a quello causato dal vento laterale."
+    },
+    {
+      "type": "text",
+      "text": "Una forza aderente elevata non fa surriscaldare i freni."
+    },
+    {
+      "type": "heading",
+      "text": "Da cosa dipende"
+    },
+    {
+      "type": "text",
+      "text": "Dipende dal fondo: è maggiore se l'asfalto è asciutto e pulito e aumenta se è rugoso. Diminuisce se l'asfalto è bagnato o sporco di olio. Foglie, ghiaccio e fango sull'asfalto non la fanno aumentare."
+    },
+    {
+      "type": "text",
+      "text": "Dipende anche dalla pressione dei pneumatici."
+    },
+    {
+      "type": "heading",
+      "text": "Quando l'aderenza è bassa"
+    },
+    {
+      "type": "text",
+      "text": "Con un coefficiente di aderenza basso le ruote motrici possono pattinare, lo spazio di frenatura aumenta e le frenate brusche diventano pericolose. In curva lo slittamento è più facile e la velocità a cui puoi farla in sicurezza è più bassa. Un'aderenza bassa non fa diminuire i consumi di carburante."
+    },
+    {
+      "type": "text",
+      "text": "Con l'aderenza bassa riduci la velocità, non solo in curva. La velocità la regoli in base al veicolo, alla strada, al traffico e a ogni altra circostanza, per non creare pericoli, e devi restare in grado di fermarti in tempo entro lo spazio che vedi."
+    },
+    {
+      "type": "heading",
+      "text": "In moto"
+    },
+    {
+      "type": "text",
+      "text": "Chi guida una moto deve sapere che l'aderenza dipende dal tipo di pavimentazione. Diminuisce sulle rotaie, specialmente con la pioggia, e sulle strisce della segnaletica orizzontale quando piove. Portare un passeggero non fa diminuire l'aderenza."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Asfalto bagnato, con olio, foglie, ghiaccio o fango: l'aderenza non aumenta.",
+        "Aderenza bassa: spazio di frenatura più lungo, più slittamento in curva, velocità ridotta ovunque.",
+        "L'aderenza dipende anche dalla pressione delle gomme.",
+        "In moto attenzione a rotaie e strisce bagnate."
+      ]
+    }
+  ]
+}

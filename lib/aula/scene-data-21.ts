@@ -52,6 +52,8 @@ export const SCENES_21: SceneSpec[] = [
   },
   {
     id: "21-pioggia",
+    coverView: "400 150 400 400",
+    cover: 3,
     anchor: { chapter: 21, text: "pioggia" },
     question: "Sotto la pioggia come guidi?",
     setup: "Strada a doppio senso: davanti a noi un'auto rossa.",
@@ -78,6 +80,8 @@ export const SCENES_21: SceneSpec[] = [
   },
   {
     id: "21-neve",
+    coverView: "330 190 420 420",
+    cover: 3,
     anchor: { chapter: 21, text: "neve" },
     question: "Neve e ghiaccio: come guidi?",
     setup: "Strada di montagna: noi saliamo a destra.",
@@ -131,6 +135,8 @@ export const SCENES_21: SceneSpec[] = [
   },
   {
     id: "21-incidente",
+    coverView: "420 200 360 360",
+    cover: 1,
     anchor: { chapter: 21, text: "incidente" },
     question: "Dopo un incidente: cosa fai?",
     setup: "Fuori città, appena dopo una curva: abbiamo tamponato l'auto rossa. Chi arriva non ci vede da lontano.",

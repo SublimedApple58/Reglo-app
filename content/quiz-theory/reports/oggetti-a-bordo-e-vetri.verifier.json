@@ -1,0 +1,102 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T01:20:43.971Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 7926,
+    "outputTokens": 1267,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0589
+  },
+  "answers": [
+    {
+      "id": 97956,
+      "answer": "V",
+      "evidence": "Meglio non sistemare oggetti sotto il sedile del conducente: durante la marcia possono scivolare e intralciare i movimenti di chi guida."
+    },
+    {
+      "id": 97957,
+      "answer": "V",
+      "evidence": "Durante la marcia non puoi usare smartphone, tablet e apparecchi simili che ti fanno staccare le mani dal volante | Puoi telefonare con il viva voce o con l'auricolare, che non richiedono le mani"
+    },
+    {
+      "id": 97958,
+      "answer": "V",
+      "evidence": "Se trasporti bambini, conviene inserire la sicura che impedisce di aprire le portiere dall'interno."
+    },
+    {
+      "id": 97959,
+      "answer": "V",
+      "evidence": "D'inverno il climatizzatore può servire a sbrinare in fretta il parabrezza."
+    },
+    {
+      "id": 97960,
+      "answer": "F",
+      "evidence": "Comporre un sms mentre guidi non è consentito."
+    },
+    {
+      "id": 97961,
+      "answer": "F",
+      "evidence": "Il navigatore satellitare montato sul veicolo non va programmato mentre il veicolo è in movimento."
+    },
+    {
+      "id": 97962,
+      "answer": "F",
+      "evidence": "di pericolo, ma anche di prescrizione, cioè obblighi e divieti"
+    },
+    {
+      "id": 97963,
+      "answer": "F",
+      "evidence": "se il veicolo davanti solleva acqua che ti sporca il parabrezza, non devi sorpassarlo subito"
+    },
+    {
+      "id": 97964,
+      "answer": "V",
+      "evidence": "adesivi, ciondoli e altri oggetti attaccati ai vetri possono ridurla"
+    },
+    {
+      "id": 97965,
+      "answer": "V",
+      "evidence": "Vetri trasparenti e puliti ti danno una visibilità esterna migliore"
+    },
+    {
+      "id": 97966,
+      "answer": "V",
+      "evidence": "Controlla le spazzole del tergicristallo e sostituiscile se sono consumate."
+    },
+    {
+      "id": 97967,
+      "answer": "V",
+      "evidence": "Verifica che nel serbatoio del lavacristallo ci sia sempre il liquido per pulire i vetri."
+    },
+    {
+      "id": 97968,
+      "answer": "F",
+      "evidence": "Se il parabrezza è lesionato o rotto, non si ripara con il nastro adesivo trasparente."
+    },
+    {
+      "id": 97969,
+      "answer": "F",
+      "evidence": "Se è coperto di polvere, il dispositivo di disappannamento non è quello da usare."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

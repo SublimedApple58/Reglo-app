@@ -1,0 +1,88 @@
+{
+  "topicSlug": "moto-e-ciclomotori",
+  "chapterNumber": 25,
+  "title": "Moto e ciclomotori",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 79 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 3.1.4; domande ministeriali dei codici 25028, 25029 e 25030 per interruttore di emergenza, catena di trasmissione e controllo dei livelli, che le fonti non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 3.1.4",
+      "quote": "elementi di meccanica legati alla sicurezza stradale precedentemente indicati, con particolare attenzione all'interruttore di emergenza, ai livelli dell'olio e alla catena."
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "mc-efficienza",
+      "text": "I veicoli a motore e i loro rimorchi in circolazione devono essere tenuti in condizioni di massima efficienza, tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti stabiliti.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 1",
+      "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti di cui al comma 2."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Anche moto e ciclomotori vanno tenuti in condizioni di massima efficienza, per la sicurezza. Qui guardi tre parti dei veicoli a motore a due ruote: l'interruttore di emergenza, la catena di trasmissione e i livelli dei liquidi."
+    },
+    {
+      "type": "heading",
+      "text": "Interruttore di emergenza"
+    },
+    {
+      "type": "text",
+      "text": "Sta sul manubrio e spegne il motore senza che tu stacchi le mani dal manubrio: ti serve, per esempio, se ti fermi su una strada molto in pendenza con le mani occupate sulle leve. Per avviare il motore deve essere su ON/Avviamento."
+    },
+    {
+      "type": "text",
+      "text": "Non sostituisce l'accensione a chiave: nelle situazioni normali il motore è preferibile spegnerlo con la chiave. Se l'interruttore è guasto, fallo riparare al più presto."
+    },
+    {
+      "type": "text",
+      "text": "Non è sulla pedivella del cambio né sul cavalletto laterale, e non si aziona con il piede destro. Non blocca le ruote, non fa da freno di stazionamento e non è collegato all'antifurto."
+    },
+    {
+      "type": "heading",
+      "text": "La catena"
+    },
+    {
+      "type": "text",
+      "text": "La catena di trasmissione collega il pignone motore alla corona della ruota. Controlla periodicamente che non sia usurata, che sia ben lubrificata e che sia tesa in modo corretto. Senza lubrificazione può rompersi, e se si rompe all'improvviso può bloccare la ruota posteriore e farti perdere il controllo: è una questione di sicurezza, non solo di velocità."
+    },
+    {
+      "type": "text",
+      "text": "Se la catena mostra segni di usura va sostituita, non rinforzata con il filo di ferro. Quando la cambi può essere necessario sostituire anche pignone e corona. Pignone e corona non si cambiano per modificare il rapporto di trasmissione."
+    },
+    {
+      "type": "heading",
+      "text": "Olio e liquido freni"
+    },
+    {
+      "type": "text",
+      "text": "Anche le moto hanno liquidi da controllare: verifica periodicamente i livelli dell'olio motore e del liquido freni. Il liquido freni ha il suo serbatoio: il livello si vede nell'apposita vaschetta trasparente."
+    },
+    {
+      "type": "text",
+      "text": "L'olio motore si controlla con il motore spento da alcuni minuti e la moto in piano, perfettamente orizzontale, con le ruote a terra e non sul cavalletto. In alcuni motori il livello si vede da una finestrella sulla coppa motore."
+    },
+    {
+      "type": "text",
+      "text": "Nei motocicli raffreddati ad aria il livello del liquido di raffreddamento non si controlla da una finestrella tra le alettature del motore."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Interruttore di emergenza: sul manubrio, spegne il motore senza togliere le mani; su ON per avviare; nelle situazioni normali meglio spegnere con la chiave.",
+        "Non blocca le ruote, non è un freno né un antifurto, e non si aziona con il piede.",
+        "Catena: usura, lubrificazione e tensione da controllare; se è usurata si sostituisce.",
+        "Olio a motore spento da alcuni minuti, moto in piano con le ruote a terra, non sul cavalletto."
+      ]
+    }
+  ]
+}

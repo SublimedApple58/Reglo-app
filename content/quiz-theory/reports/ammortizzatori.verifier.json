@@ -1,0 +1,132 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T01:21:08.752Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 6705,
+    "outputTokens": 1197,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0532
+  },
+  "answers": [
+    {
+      "id": 98038,
+      "answer": "V",
+      "evidence": "Gli ammortizzatori riducono le oscillazioni delle sospensioni"
+    },
+    {
+      "id": 98039,
+      "answer": "V",
+      "evidence": "Contribuiscono anche a tenere il veicolo in strada"
+    },
+    {
+      "id": 98040,
+      "answer": "V",
+      "evidence": "tra le altre cose, servono a garantirne la tenuta"
+    },
+    {
+      "id": 98041,
+      "answer": "V",
+      "evidence": "può renderli inefficienti e consumarli prima del tempo"
+    },
+    {
+      "id": 98042,
+      "answer": "V",
+      "evidence": "può renderli inefficienti e consumarli prima del tempo"
+    },
+    {
+      "id": 98043,
+      "answer": "F",
+      "evidence": "Gli ammortizzatori hanno bisogno di verifiche e manutenzione anche durante la garanzia del veicolo"
+    },
+    {
+      "id": 98044,
+      "answer": "F",
+      "evidence": "Il sovraccarico crea problemi agli ammortizzatori anche se guidi con prudenza"
+    },
+    {
+      "id": 98045,
+      "answer": "F",
+      "evidence": "Gonfiare le gomme di mezzo bar in più non basta a evitarlo"
+    },
+    {
+      "id": 98046,
+      "answer": "F",
+      "evidence": "Il conducente non può regolare in ogni caso la rigidità degli ammortizzatori"
+    },
+    {
+      "id": 98047,
+      "answer": "F",
+      "evidence": "il proprietario non la può controllare da solo, senza un'officina specializzata"
+    },
+    {
+      "id": 98048,
+      "answer": "V",
+      "evidence": "il veicolo si comporta in modo anomalo in frenata e soprattutto in curva"
+    },
+    {
+      "id": 98049,
+      "answer": "V",
+      "evidence": "il veicolo si comporta in modo anomalo in frenata e soprattutto in curva"
+    },
+    {
+      "id": 98050,
+      "answer": "V",
+      "evidence": "Il battistrada delle gomme si consuma in modo non uniforme"
+    },
+    {
+      "id": 98051,
+      "answer": "V",
+      "evidence": "aumenta il rischio che si rompano le molle delle sospensioni"
+    },
+    {
+      "id": 98052,
+      "answer": "V",
+      "evidence": "i passeggeri viaggiano meno comodi"
+    },
+    {
+      "id": 98053,
+      "answer": "V",
+      "evidence": "e la tenuta di strada peggiora"
+    },
+    {
+      "id": 98054,
+      "answer": "F",
+      "evidence": "Gli ammortizzatori scarichi non fanno funzionare male il motore"
+    },
+    {
+      "id": 98055,
+      "answer": "F",
+      "evidence": "non fanno consumare più lubrificante"
+    },
+    {
+      "id": 98056,
+      "answer": "F",
+      "evidence": "Non migliorano la tenuta di strada, nemmeno in curva."
+    },
+    {
+      "id": 98057,
+      "answer": "F",
+      "evidence": "gli ammortizzatori non si possono sostituire con una sospensione rinforzata"
+    },
+    {
+      "id": 98058,
+      "answer": "F",
+      "evidence": "Di norma un veicolo a motore ha sia le sospensioni sia gli ammortizzatori"
+    },
+    {
+      "id": 98059,
+      "answer": "F",
+      "evidence": "anche quando sono del tipo a circuito sigillato"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

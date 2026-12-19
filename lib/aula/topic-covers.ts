@@ -51,6 +51,19 @@ const CHOSEN: Record<string, string> = {
   "inquinamento-dell-aria": "scena:24-fumo-scuro",
   "guidare-inquinando-meno": "scena:24-motore-spento",
   "rifiuti-e-strada-pulita": "scena:24-rifiuti",
+  // Argomento 25: il veicolo e la sicurezza
+  aderenza: "scena:21-pioggia",
+  "curve-e-ribaltamento": "scena:25-curva",
+  pneumatici: "scena:21-neve",
+  "ruota-di-scorta-e-incendio": "scena:21-incidente",
+  "freni-e-abs": "scena:25-abs",
+  "manutenzione-dei-freni": "scena:25-abs",
+  sospensioni: "scena:25-ammortizzatori",
+  ammortizzatori: "scena:25-ammortizzatori",
+  sterzo: "scena:25-curva",
+  "oggetti-a-bordo-e-vetri": "scena:19-posto-di-guida",
+  "impianto-di-scarico": "scena:24-rumore",
+  "moto-e-ciclomotori": "scena:21-rotaie",
 };
 
 /** La scena che fa da miniatura del tema, se c'è. */

@@ -1,0 +1,147 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T01:20:45.496Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 7042,
+    "outputTokens": 1398,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0587
+  },
+  "answers": [
+    {
+      "id": 98013,
+      "answer": "V",
+      "evidence": "Le sospensioni stanno tra il telaio e le ruote"
+    },
+    {
+      "id": 98014,
+      "answer": "V",
+      "evidence": "rendono la guida più confortevole e sicura"
+    },
+    {
+      "id": 98015,
+      "answer": "V",
+      "evidence": "tengono le ruote aderenti al fondo stradale"
+    },
+    {
+      "id": 98016,
+      "answer": "V",
+      "evidence": "Smorzano gli urti che arrivano dalle asperità del terreno"
+    },
+    {
+      "id": 98017,
+      "answer": "V",
+      "evidence": "rendono la guida più confortevole e sicura"
+    },
+    {
+      "id": 98019,
+      "answer": "F",
+      "evidence": "e non solo su quelle anteriori"
+    },
+    {
+      "id": 98020,
+      "answer": "F",
+      "evidence": "Non servono a irrigidire il veicolo per farti sentire tutti i saltellamenti della strada"
+    },
+    {
+      "id": 98021,
+      "answer": "F",
+      "evidence": "Lavorano anche in rettilineo"
+    },
+    {
+      "id": 98022,
+      "answer": "V",
+      "evidence": "possono diventare inefficienti perché sono usurate o perché hanno preso urti troppo forti"
+    },
+    {
+      "id": 98023,
+      "answer": "V",
+      "evidence": "Con le sospensioni inefficienti il veicolo ha problemi di tenuta di strada"
+    },
+    {
+      "id": 98024,
+      "answer": "V",
+      "evidence": "può renderle inefficienti per un po' o romperle"
+    },
+    {
+      "id": 98025,
+      "answer": "V",
+      "evidence": "può renderle inefficienti per un po' o romperle"
+    },
+    {
+      "id": 98026,
+      "answer": "V",
+      "evidence": "se lo fai spesso le consuma in fretta"
+    },
+    {
+      "id": 98027,
+      "answer": "V",
+      "evidence": "il confort di marcia cala"
+    },
+    {
+      "id": 98028,
+      "answer": "V",
+      "evidence": "chi guida si stanca di più"
+    },
+    {
+      "id": 98029,
+      "answer": "V",
+      "evidence": "i proiettori anabbaglianti risultino orientati in modo anomalo"
+    },
+    {
+      "id": 98030,
+      "answer": "F",
+      "evidence": "Caricare troppo il veicolo crea problemi alle sospensioni"
+    },
+    {
+      "id": 98031,
+      "answer": "F",
+      "evidence": "Gonfiare le gomme di un bar in più non basta a evitarlo"
+    },
+    {
+      "id": 98032,
+      "answer": "F",
+      "evidence": "non vanno sostituite all'incirca ogni trentamila chilometri"
+    },
+    {
+      "id": 98033,
+      "answer": "F",
+      "evidence": "Caricare troppo il veicolo crea problemi alle sospensioni"
+    },
+    {
+      "id": 98034,
+      "answer": "F",
+      "evidence": "anche se sono elastiche, gli urti le possono danneggiare"
+    },
+    {
+      "id": 98035,
+      "answer": "F",
+      "evidence": "Hanno bisogno di verifiche e manutenzione anche durante la garanzia del veicolo"
+    },
+    {
+      "id": 98036,
+      "answer": "F",
+      "evidence": "collaborano alla dirigibilità del veicolo, che non dipende solo dagli organi di direzione"
+    },
+    {
+      "id": 98037,
+      "answer": "F",
+      "evidence": "Anche se se ne rompe una sola delle quattro, la guida ne risente"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

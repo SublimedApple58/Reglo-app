@@ -1,0 +1,87 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "pneumatici",
+  "checkedAt": "2026-12-19T01:20:30.168Z",
+  "blocksHash": "67dc09624f0548a1c390c3fa7eb5cf520331809c286db6bbd9aa3833b79e3012",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 35,
+    "total": 35,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 5,
+    "total": 5,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-79",
+        "ref": "art. 79 c. 1",
+        "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti di cui al comma 2.",
+        "textHash": "da961455372507ee652b99daac2ca670b8704e15afbd35fa03b205ff4043001b",
+        "found": true,
+        "claim": "pn-efficienza"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-79",
+        "ref": "art. 79 c. 2",
+        "quote": "Nel regolamento sono stabilite le prescrizioni tecniche relative alle caratteristiche funzionali ed a quelle dei dispositivi di equipaggiamento cui devono corrispondere i veicoli, particolarmente per quanto riguarda i pneumatici",
+        "textHash": "da961455372507ee652b99daac2ca670b8704e15afbd35fa03b205ff4043001b",
+        "found": true,
+        "claim": "pn-regolamento"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-6",
+        "ref": "art. 6 c. 4 lett. e",
+        "quote": "L'ente proprietario della strada può, con l'ordinanza di cui all'art. 5, comma 3: … prescrivere che i veicoli siano muniti ovvero abbiano a bordo mezzi antisdrucciolevoli o pneumatici invernali idonei alla marcia su neve o su ghiaccio",
+        "textHash": "31e3d980ce4bbbe897ad72b19e849c5cd75bfc2c5d21170a9cfdc00fc021e1f0",
+        "found": true,
+        "claim": "pn-ordinanza"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-6",
+        "ref": "art. 6 c. 4 lett. f-bis",
+        "quote": "L'ente proprietario della strada può, con l'ordinanza di cui all'art. 5, comma 3: … prescrivere al di fuori dei centri abitati, in previsione di manifestazioni atmosferiche nevose di rilevante intensità, l'utilizzo esclusivo di pneumatici invernali, qualora non sia possibile garantire adeguate condizioni di sicurezza per la circolazione stradale e per l'incolumità delle persone mediante il ricorso a soluzioni alternative.",
+        "textHash": "31e3d980ce4bbbe897ad72b19e849c5cd75bfc2c5d21170a9cfdc00fc021e1f0",
+        "found": true,
+        "claim": "pn-solo-invernali"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.7",
+        "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni, pneumatici",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 4,
+    "total": 4,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2722 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 9409,
+    "outputTokens": 2115,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0874
+  }
+}
