@@ -6,37 +6,40 @@ import { LoadingDots } from "@/components/ui/loading-dots";
 import { cn } from "@/lib/utils";
 
 /**
- * REG-774 — bottoni del design system «clay leggero» (come il mobile, vedi
- * reglo-mobile docs/design-system.md §0.4): sempre a capsula. La primaria è
- * nera con volume (luce interna in alto, ombra interna in basso) e premuta
- * sprofonda; la secondaria è bianca in rilievo. Le ombre non si animano: si
- * scambiano al tocco, si anima solo la scala (200 ms, senza rimbalzo).
+ * UI v2 (20/12/2026) — bottoni piatti come Airbnb: raggio unico 12, niente
+ * volume. Primaria nera #222 (hover nero pieno), secondaria grigia #F2F2F2,
+ * `outline` bianca col filo grigio, `brand` lime SOLO per la CTA principale di
+ * una barra d'azione fissa in fondo (testo verde scuro: il lime non tocca il
+ * nero). Al tocco scala 0,98 in 200 ms, senza rimbalzo.
  */
 const buttonVariants = cva(
-  "reglo-focus-ring relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-[15px] font-semibold transition-[transform,background-color,color,opacity] duration-200 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:cursor-default [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
+  "reglo-focus-ring relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius)] text-[15px] font-semibold transition-[transform,background-color,color,box-shadow,opacity] duration-200 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:cursor-default [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "bg-[#1e1e1e] text-white shadow-clay-cta hover:bg-[#2a2a2a] active:shadow-clay-cta-pressed disabled:bg-[#d9d9d9] disabled:text-white disabled:shadow-none",
+          "bg-[#222222] text-white hover:bg-black disabled:bg-[#dddddd] disabled:text-white",
+        brand:
+          "min-w-[130px] bg-brand text-brand-on hover:brightness-[0.97] disabled:bg-[#dddddd] disabled:text-white",
         destructive:
-          "bg-white text-[#c13515] shadow-clay-raise hover:bg-[#fdf7f5] active:shadow-clay-raise-pressed disabled:opacity-50 focus-visible:ring-destructive/25",
+          "bg-[#f2f2f2] text-[#c13515] hover:bg-[#e8e8e8] disabled:opacity-50",
         outline:
-          "bg-white text-foreground shadow-clay-raise hover:bg-[#fafafa] active:shadow-clay-raise-pressed disabled:opacity-50",
+          "bg-white text-foreground shadow-[inset_0_0_0_1px_#dddddd] hover:shadow-[inset_0_0_0_1px_#222222] disabled:opacity-50",
         secondary:
-          "bg-white text-foreground shadow-clay-raise hover:bg-[#fafafa] active:shadow-clay-raise-pressed disabled:opacity-50",
-        ghost: "font-medium text-foreground hover:bg-[#f2f2f2] disabled:opacity-50",
-        link: "font-medium text-foreground underline decoration-[1.5px] underline-offset-4 hover:decoration-2 disabled:opacity-50",
+          "bg-[#f2f2f2] text-foreground hover:bg-[#e8e8e8] disabled:text-[#b0b0b0]",
+        ghost: "font-medium text-foreground hover:bg-[#f7f7f7] disabled:opacity-50",
+        link: "h-auto px-0 font-medium text-foreground underline decoration-1 underline-offset-[3px] hover:text-black disabled:opacity-50",
       },
       size: {
-        default: "min-h-[48px] px-5 py-2.5 has-[>svg]:px-4",
-        sm: "h-9 gap-1.5 px-3.5 has-[>svg]:px-3 text-sm",
-        lg: "min-h-[54px] px-6 has-[>svg]:px-5 text-base",
-        icon: "size-9",
-        /** Misure decise da chi lo usa (bottoni nati a mano, REG-774): niente altezza né padding. */
+        default: "min-h-[48px] px-6 py-2.5 text-[16px] has-[>svg]:px-5",
+        sm: "h-9 gap-1.5 px-4 has-[>svg]:px-3 text-sm",
+        lg: "min-h-[56px] px-7 has-[>svg]:px-6 text-base",
+        icon: "size-9 rounded-full",
+        /** Misure decise da chi lo usa: niente altezza né padding. */
         bare: "",
       },
     },
+    compoundVariants: [{ variant: "link", className: "min-h-0 px-0 py-0" }],
     defaultVariants: {
       variant: "default",
       size: "default",

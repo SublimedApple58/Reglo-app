@@ -58,41 +58,60 @@
   --color-yellow-700: var(--yellow-700);
 
   /* Radii */
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  /* UI v2 (Airbnb): UN solo raggio, 12px, per bottoni, campi, card, dialog e
+     menu. Tondi solo gli avatar (rounded-full). `sm` resta per i dettagli
+     minuscoli (caselle, puntini). */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: var(--radius);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
   --radius-pill: 9999px;
-  --radius-card-primary: 35px;
+  --radius-card-primary: var(--radius);
+
+  /* Brand — UN solo token (--brand, il lime di Aula); le tinte sono calcolate. */
+  --color-brand: var(--brand);
+  --color-brand-on: var(--brand-on);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-edge: var(--brand-edge);
+  --color-ink: #222222;
+  --color-ink-2: #6a6a6a;
+  --color-ink-3: #929292;
+  --color-fill: #f2f2f2;
+  --color-fill-pressed: #e8e8e8;
+  --color-line: #ebebeb;
+  --color-line-strong: #dddddd;
 
   /* Shadows — redesign Airbnb: liste senza ombra, elevazione solo su pannelli/overlay */
-  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
-  --shadow-card-primary: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 0 0 1px #ebebeb;
+  --shadow-card-primary: rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px, rgba(0, 0, 0, 0.1) 0 4px 8px;
   --shadow-panel: rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px 0, rgba(0, 0, 0, 0.1) 0 4px 8px 0;
-  --shadow-cta: 0 6px 12px rgba(17, 17, 17, 0.18);
-  --shadow-accent: 0 10px 20px rgba(17, 17, 17, 0.18);
+  --shadow-cta: none;
+  --shadow-accent: none;
   --shadow-dropdown: rgba(0, 0, 0, 0.14) 0 8px 32px;
   --shadow-drawer: 0 -6px 18px rgba(0, 0, 0, 0.12);
   --shadow-toast-success: 0 8px 16px rgba(22, 163, 74, 0.3);
   --shadow-toast-danger: 0 8px 16px rgba(220, 38, 38, 0.3);
   --shadow-toast-info: 0 8px 16px rgba(17, 17, 17, 0.3);
 
-  /* REG-774 — «clay leggero», le stesse ombre del mobile (reglo-mobile
-     docs/design-system.md §0.4). Non si animano: si scambiano al tocco. */
-  --radius-clay: 28px;
-  --shadow-clay-cta: 0 14px 24px -10px rgba(0, 0, 0, 0.5), inset 0 3px 4px rgba(255, 255, 255, 0.34), inset 0 -8px 13px rgba(0, 0, 0, 0.8);
-  --shadow-clay-cta-pressed: 0 3px 6px -2px rgba(0, 0, 0, 0.25), inset 0 3px 8px rgba(0, 0, 0, 0.7), inset 0 -1px 2px rgba(255, 255, 255, 0.06);
-  --shadow-clay-raise: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 10px 24px -10px rgba(0, 0, 0, 0.16), inset 0 -2.5px 4px rgba(0, 0, 0, 0.035);
-  --shadow-clay-raise-pressed: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 2px 5px -2px rgba(0, 0, 0, 0.14), inset 0 3px 8px rgba(0, 0, 0, 0.11);
-  --shadow-clay-raise-sm: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 6px 14px -6px rgba(0, 0, 0, 0.18), inset 0 -2px 3px rgba(0, 0, 0, 0.035);
-  --shadow-clay-sink: inset 0 0 0 1px rgba(0, 0, 0, 0.08), inset 0 2px 5px rgba(0, 0, 0, 0.08);
-  --shadow-clay-focus: inset 0 0 0 1.5px #222222;
-  --shadow-clay-ink: 0 10px 20px -8px rgba(0, 0, 0, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.25), inset 0 -4px 8px rgba(0, 0, 0, 0.6);
-  /* REG-776 — cursore dei segmentati: lo stesso volume dell'ink ma l'ombra
-     resta dentro il binario (3px), così il cursore non «esce» dal contenitore. */
-  --shadow-clay-ink-sm: 0 1px 2px rgba(0, 0, 0, 0.22), inset 0 1px 1.5px rgba(255, 255, 255, 0.22), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
-  --shadow-clay-thumb: 0 2px 5px rgba(0, 0, 0, 0.22), inset 0 -1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-clay-overlay: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 24px 60px -20px rgba(0, 0, 0, 0.35);
+  /* UI v2 (20/12/2026): lo stile «clay» è finito. I nomi restano (li usano
+     ~200 punti) ma i valori sono quelli piatti di Airbnb: filo 1px grigio per
+     le superfici bianche, niente volume sulle CTA, ombra morbida solo per gli
+     overlay (dialog, menu, popover). */
+  --radius-clay: var(--radius);
+  --shadow-clay-cta: none;
+  --shadow-clay-cta-pressed: none;
+  --shadow-clay-raise: inset 0 0 0 1px #dddddd;
+  --shadow-clay-raise-pressed: inset 0 0 0 1px #b0b0b0;
+  --shadow-clay-raise-sm: inset 0 0 0 1px #dddddd;
+  --shadow-clay-sink: inset 0 0 0 1px #b0b0b0;
+  --shadow-clay-focus: inset 0 0 0 2px #222222;
+  --shadow-clay-ink: none;
+  --shadow-clay-ink-sm: 0 1px 2px rgba(0, 0, 0, 0.08), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+  --shadow-clay-thumb: 0 1px 2px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+  --shadow-clay-overlay: rgba(0, 0, 0, 0.28) 0 8px 28px;
 
   /* Scala dell'accento (valori neutri, nome storico — vedi :root) */
   --color-navy-50: var(--navy-50);
@@ -104,12 +123,21 @@
 
 :root {
   /* Radii — 14px base (container Airbnb; sm=10 input, lg=14 card, xl=18) */
-  --radius: 0.875rem;
+  --radius: 12px;
+
+  /* Brand UI v2: il lime di Aula. Cambiando questo valore cambia tutta la web
+     app: le tinte qui sotto sono calcolate (stesse proporzioni del mobile,
+     reglo-mobile docs/design-system.md §1.1). Il lime non tocca mai il nero:
+     sopra il lime pieno si scrive in --brand-on (verde scuro). */
+  --brand: #c8f169;
+  --brand-on: oklch(from var(--brand) calc(l * 0.47) calc(c * 0.66) h);
+  --brand-soft: oklch(from var(--brand) calc(l * 1.045) calc(c * 0.55) h);
+  --brand-edge: oklch(from var(--brand) calc(l * 0.87) c h);
 
   /* Brand — palette bianco/nero 2026-09: l'accento era il navy #1a1a2e,
      ora è il nero neutro #111111. Nero pieno no: #111111 lascia spazio a
      uno stato hover più chiaro (#2b2b2b) senza sembrare spento. */
-  --primary: #111111;
+  --primary: #222222;
   --primary-foreground: #FFFFFF;
   --accent: #f7f7f7;
   --accent-foreground: #222222;
@@ -234,8 +262,8 @@
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background: #e6e6e6;
-    color: #111111;
+    background: var(--brand-soft);
+    color: #222222;
   }
 }
 
@@ -268,7 +296,7 @@
   /* Typography — Design System tokens (§2 DESIGN_SYSTEM.md) */
   .ds-title {
     font-size: 28px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.3px;
     line-height: 1.2;
     color: var(--foreground);
@@ -283,7 +311,7 @@
 
   .ds-body {
     font-size: 15px;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1.5;
     color: var(--foreground);
   }
@@ -299,14 +327,14 @@
   .ds-card-title-primary {
     font-size: 30px;
     line-height: 34px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.4px;
   }
 
   .ds-card-title-secondary {
     font-size: 22px;
     line-height: 27px;
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .ds-card-title-tertiary {
@@ -319,14 +347,14 @@
   .ds-section-primary {
     font-size: 22px;
     line-height: 27px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.2px;
   }
 
   .ds-section-secondary {
     font-size: 19px;
     line-height: 24px;
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .ds-section-tertiary {
@@ -337,7 +365,7 @@
 
   /* Legacy glass classes — da rimuovere nelle fasi successive, aggiornati al nuovo tema */
   .glass-surface {
-    @apply rounded-[35px] border border-border bg-white shadow-[var(--shadow-card-primary)];
+    @apply rounded-[var(--radius)] border border-border bg-white shadow-[var(--shadow-card-primary)];
   }
 
   .glass-panel {
@@ -353,7 +381,7 @@
   }
 
   .glass-chip {
-    @apply rounded-full border border-border bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground;
+    @apply rounded-[var(--radius)] bg-[#f2f2f2] px-3 py-1 text-[13px] font-normal text-muted-foreground;
   }
 
   .glass-strong {
@@ -384,7 +412,7 @@
     @apply mb-2;
     font-size: 22px;
     line-height: 27px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.2px;
   }
 
@@ -392,7 +420,7 @@
     @apply mb-2;
     font-size: 19px;
     line-height: 24px;
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .doc-richtext h3 {
@@ -579,7 +607,7 @@
     max-height: 92dvh !important;
     overflow-y: auto !important;
     overscroll-behavior: contain;
-    border-radius: 28px 28px 0 0 !important;
+    border-radius: 12px 12px 0 0 !important;
     border-left-width: 0 !important;
     border-right-width: 0 !important;
     border-bottom: env(safe-area-inset-bottom) solid #fff !important;

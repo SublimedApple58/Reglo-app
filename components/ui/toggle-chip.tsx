@@ -4,8 +4,9 @@ import React from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * ToggleChip — chip di scelta a capsula. REG-776: accesa è nera come le altre
- * chip di scelta (tipi guida in agenda), spenta bianca col bordo.
+ * ToggleChip — chip di filtro/scelta (UI v2, come i filtri Airbnb): raggio unico
+ * 12, spenta bianca col filo grigio (nero al passaggio), accesa nera; il colore
+ * cambia in dissolvenza 200 ms. Non si trascina.
  * Used for day selectors, duration selectors, filter chips.
  */
 export function ToggleChip({
@@ -34,13 +35,13 @@ export function ToggleChip({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "cursor-pointer rounded-full border font-medium transition-colors duration-200 ease-out",
+        "cursor-pointer rounded-[var(--radius)] font-normal transition-[background-color,color,box-shadow] duration-200 ease-out",
         size === "sm"
-          ? "px-2 py-0.5 text-[11px]"
-          : "px-3 py-1.5 text-xs",
+          ? "h-8 px-3 text-[13px]"
+          : "h-9 px-4 text-[14px]",
         active
-          ? "border-transparent bg-[#1e1e1e] font-semibold text-white shadow-clay-ink-sm"
-          : "border-border bg-white text-muted-foreground hover:border-[#929292] hover:text-foreground",
+          ? "bg-[#222222] text-white shadow-[inset_0_0_0_1px_#222222]"
+          : "bg-white text-[#222222] shadow-[inset_0_0_0_1px_#dddddd] hover:shadow-[inset_0_0_0_1px_#222222]",
         disabled && "pointer-events-none opacity-40",
         className,
       )}
