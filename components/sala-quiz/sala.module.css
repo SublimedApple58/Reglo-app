@@ -2156,6 +2156,18 @@
   aspect-ratio: 5 / 3;
   position: relative;
 }
+/* Tre segnali col pannello stanno su una riga: niente terzo segnale sotto la piega (rifiniture). */
+.signs.signsWideRow {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.signsWideRow .signWide {
+  grid-column: auto;
+}
+@media (max-width: 860px) {
+  .signs.signsWideRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 /* La figura sta dentro la casella, non ne decide l'altezza. */
 .signWide .signImg .qfig {
   position: absolute;

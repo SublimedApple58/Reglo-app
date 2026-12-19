@@ -240,6 +240,11 @@ Per gli argomenti in `AULA_LESSON_CHAPTERS` (`lib/aula/lesson-chapters.ts`, oggi
 - Veicoli delle scene sempre dentro la tavola (piano 009): `lib/aula/scene-motion.ts` (`sceneGoals`) tiene ogni veicolo nel tratto del tracciato in cui sta tutto nel quadro. Prima del via aspetta al bordo d'ingresso (in coda resta fuori se non ci sta tutto); alla fine resta fermo al bordo d'uscita, ed esce dal quadro solo se un altro veicolo si ferma sullo stesso punto. Il treno è escluso. Le etichette a pillola (`Pill` in `Scene.tsx`) misurano il testo e restano dentro il quadro.
 - Figure del ministero (piano 009): `components/sala-quiz/QuizFigure.tsx` le inquadra sul disegno con un SVG `viewBox`, col riquadro utile calcolato da `scripts/quiz/figure-trim.py` in `lib/quiz/figure-trim.json`. Le composte (disegno sotto il 60% del GIF: segnale + pannello, A/B) hanno la casella più larga, in Aula (`.slideImgWide`) e in sala quiz (`.signWide`).
 - Miniature dei temi (piano 009): mai doppie nello stesso argomento (`distinctTopicCovers` in `lib/aula/topic-covers.ts`, usata da `topicCovers` in `quiz-theory-service.ts`). Le miniature-scena senza `coverView` si stringono sul soggetto del passo (`autoCoverView` in `Scene.tsx`).
+- Rifiniture (19/12/2026):
+  - **Pannello dei passi** (`SceneView`): tutti i passi tengono il loro posto da subito, invisibili finché non entrano. Il posto di «Riguarda» è riservato e sotto c'è sempre un margine.
+  - **Misura del testo** (`components/aula-v2/fit-text.ts`, chiamata dal palco di `Present.tsx` all'apertura, a font caricato, a ogni ridimensionamento e quando entra un titolo): un titolo `h1` o un testo `[data-fit-text]` delle schede che sta su 3 o più righe con meno di 1,6 parole per riga scende di carattere, fino all'80%. Poi, se il pannello dei passi (`[data-fit-panel]`) ancora non ci sta, i passi si stringono di uno o due gradi (`data-fit`).
+  - **Sala quiz**: tre segnali col pannello stanno su una riga (`.signsWideRow`); sul telefono uno per riga.
+  - **ch17**: «Traino» e «Rimorchio: regole…» hanno solo figure già usate dal tema vicino, quindi prendono la scena in `CHOSEN` (`18-quattro-frecce`, `20-patente-be`).
 - **Tornare indietro**: `/aula/presenta/[n]?versione=testo` riapre la presentazione di prima; per spegnere un argomento si toglie da `AULA_LESSON_CHAPTERS`.
 
 ## Duplica come presentazione tua: la conversione

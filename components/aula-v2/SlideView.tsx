@@ -382,11 +382,13 @@ function LessonSlide({
                 {cut > 0 ? (
                   <span className={a.lessonCardBody}>
                     <strong>{p.slice(0, cut)}</strong>
-                    <span>{p.slice(cut + 2)}</span>
+                    <span data-fit-text>{p.slice(cut + 2)}</span>
                   </span>
                 ) : (
                   <span className={a.lessonCardBody}>
-                    <strong className={a.lessonCardSolo}>{p}</strong>
+                    <strong className={a.lessonCardSolo} data-fit-text>
+                      {p}
+                    </strong>
                   </span>
                 )}
               </li>

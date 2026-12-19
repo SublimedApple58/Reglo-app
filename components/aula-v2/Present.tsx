@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Sheet, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
@@ -8,6 +8,7 @@ import type { LivePresentation } from "@/lib/aula/live-presentation";
 import { SlideView, slideSteps } from "./SlideView";
 import { QuizSheet } from "./QuizSheet";
 import { saveResume } from "@/lib/aula/resume";
+import { fitShortLines } from "./fit-text";
 import a from "./aula.module.css";
 
 const svg = (d: string, size = 22) => (
@@ -121,13 +122,47 @@ export function AulaPresent({
   const slide = pres.slides[i];
   const slideSources = slide?.kind === "lesson" ? slide.sources : [];
 
+  // Titoli e schede mai spezzati in righe da una o due parole (rifiniture): si misura prima del primo fotogramma.
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  useLayoutEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    fitShortLines(el);
+    // La prima misura può usare il font di riserva: si rifà a font caricato.
+    let live = true;
+    void document.fonts?.ready.then(() => live && fitShortLines(el));
+    const ro = new ResizeObserver(() => fitShortLines(el));
+    ro.observe(el);
+    const watch = () => {
+      for (const t of el.querySelectorAll("h1, [data-fit-text]")) ro.observe(t);
+    };
+    watch();
+    // Parte della slide (la scena, le figure) entra dopo il primo render: si rimisura quando arriva.
+    // Il callback arriva prima del disegno: il titolo grande non si vede mai.
+    const sel = "h1, [data-fit-text]";
+    const mo = new MutationObserver((list) => {
+      const hit = list.some((m) =>
+        [...m.addedNodes].some((n) => n instanceof HTMLElement && (n.matches(sel) || !!n.querySelector(sel))),
+      );
+      if (!hit) return;
+      watch();
+      fitShortLines(el);
+    });
+    mo.observe(el, { childList: true, subtree: true });
+    return () => {
+      live = false;
+      mo.disconnect();
+      ro.disconnect();
+    };
+  }, [i]);
+
   return (
     <div className={s.root}>
       <div className={cx(a.show, awake && a.awake)} onPointerMove={wake}>
         <div className={a.progress}>
           <i style={{ width: `${((i + 1) / total) * 100}%` }} />
         </div>
-        <div className={a.stage} onClick={(e) => {
+        <div ref={stageRef} className={a.stage} onClick={(e) => {
             if (!(e.target as HTMLElement).closest("button")) go(1);
           }}>
           {out !== null && out !== i ? (

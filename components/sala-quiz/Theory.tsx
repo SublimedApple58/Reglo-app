@@ -244,7 +244,14 @@ export function LessonBody({
       {groupBlocks(blocks, plain).map((g, i) => {
         if (g.kind === "signs") {
           return (
-            <div key={i} className={s.signs}>
+            <div
+              key={i}
+              className={cx(
+                s.signs,
+                // Tre segnali col pannello: su una riga sola, così nessuno resta sotto la piega (rifiniture).
+                g.items.length === 3 && g.items.every((x) => isCompositeFigure(x.imageUrl)) && s.signsWideRow,
+              )}
+            >
               {g.items.map((sign, j) => (
                 <SignTile key={j} sign={sign} onOpen={onSign} />
               ))}

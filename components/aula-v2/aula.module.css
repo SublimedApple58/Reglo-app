@@ -497,6 +497,7 @@
   }
 }
 .scenePanel {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -536,12 +537,41 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
+.sceneStepWait {
+  visibility: hidden;
+}
+/* Passi lunghi: due gradi più stretti, scelti misurando il pannello (rifiniture). */
+.scenePanel[data-fit="1"] .sceneSteps {
+  margin-top: 3cqh;
+  gap: 1.6cqh;
+}
+.scenePanel[data-fit="1"] .sceneSteps li {
+  font-size: 1.8cqw;
+  line-height: 1.28;
+}
+.scenePanel[data-fit="2"] .sceneSetup {
+  margin-top: 1.8cqh;
+  font-size: 1.6cqw;
+}
+.scenePanel[data-fit="2"] .sceneSteps {
+  margin-top: 2.4cqh;
+  gap: 1.2cqh;
+}
+.scenePanel[data-fit="2"] .sceneSteps li {
+  font-size: 1.65cqw;
+  line-height: 1.26;
+}
 .sceneStepIn {
   animation: rise 340ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 .sceneFoot {
   margin-top: auto;
   padding-top: 4cqh;
+  /* Spazio sotto «Riguarda»: il bordo e l'ombra non toccano mai il fondo. */
+  padding-bottom: 1.2cqh;
+  /* Il posto di «Riguarda» c'è da subito (compare a fine scena): la misura del pannello lo conta. */
+  min-height: 11.6cqh;
+  box-sizing: border-box;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;

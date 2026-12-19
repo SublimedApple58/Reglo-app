@@ -18,6 +18,9 @@ const CHOSEN: Record<string, string> = {
   "limiti-per-strada": "scena:11-cover-limiti",
   neopatentati: "scena:11-cover-neopatentati",
   "discese-e-passaggi-a-livello": "quiz/images/008.gif",
+  // Argomento 17: due temi con la sola figura già usata dal tema vicino (rifiniture)
+  "traino-di-veicoli-in-avaria": "scena:18-quattro-frecce",
+  "rimorchio-norme-gancio-e-manutenzione": "scena:20-patente-be",
   // Argomento 19: il casco col motociclista
   casco: "scena:19-casco",
   // Argomento 20: patenti, punti e documenti

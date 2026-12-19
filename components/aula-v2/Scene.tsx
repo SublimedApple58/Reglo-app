@@ -1394,6 +1394,9 @@ export function SceneView({
   // Passi in fila: un veicolo parte solo quando il precedente è arrivato, dopo
   // una pausa; il suo punto di testo entra quando parte (non al clic).
   const [shown, setShown] = useState(step);
+  // Pannello dei passi (rifiniture): tutti i passi tengono il loro posto da subito, invisibili finché non
+  // entrano, così l'impaginazione non salta. Se il testo non ci sta, `fitShortLines` (fit-text.ts) stringe i
+  // passi col suo attributo `data-fit`, che React non tocca.
   const shownRef = useRef(step);
   const stepRef = useRef(step);
   const busy = useRef(false);
@@ -1635,7 +1638,7 @@ export function SceneView({
       </div>
 
 {still ? null : (
-      <div className={a.scenePanel}>
+      <div className={a.scenePanel} data-fit-panel>
         <h1 className={a.in} style={{ ["--k" as string]: 2 }}>
           {scene.question}
         </h1>
@@ -1643,8 +1646,12 @@ export function SceneView({
           {scene.setup}
         </p>
         <ol className={a.sceneSteps}>
-          {scene.steps.slice(0, shown).map((s, i) => (
-            <li key={i} className={cx(a.sceneStepIn, i === shown - 1 && a.sceneStepNow)}>
+          {scene.steps.map((s, i) => (
+            <li
+              key={i}
+              aria-hidden={i >= shown || undefined}
+              className={cx(i < shown ? a.sceneStepIn : a.sceneStepWait, i === shown - 1 && a.sceneStepNow)}
+            >
               <span className={a.sceneN}>{i + 1}</span>
               <span>{s.text}</span>
             </li>
