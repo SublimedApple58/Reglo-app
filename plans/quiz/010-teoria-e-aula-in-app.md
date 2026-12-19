@@ -285,35 +285,20 @@ type LiveQuestion = {
 
 ## Stato
 - **Fatto:**
-  - Fase A1 (figure e miniature): `lib/quiz/figure-media.ts` (media/crop/composite, URL assoluti da `lib/request-origin.ts`); 87 miniature-scena WebP in `public/aula/covers/` (440 KB), elenco `lib/aula/scene-covers.json`, script `scripts/aula/render-scene-covers.cjs` + pagina di sola sviluppo; test `tests/unit/quiz/figure-media.test.ts`.
-  - Richieste della chat mobile: `progress`/`coverMedia` nell'elenco `/teoria` (solo app: `theoryOverview(actor, { forApp: true })`); `media.key`; `recentSessions[].topic` in `/stats`; `companies[].aulaEnabled` in `/api/mobile/me`; tipi esatti di `LiveSnapshot`/`you`.
-  - B2, ricerca: Team ID Apple `9Q22XT467J` (dal profilo di provisioning e dall'IPA 2.3.0: `9Q22XT467J.com.tiziano.developer.reglo-mobile`). Le credenziali Android sono su EAS (nessun keystore locale): l'impronta SHA-256 la mostra `eas credentials -p android`, che però è interattivo e non l'ho lanciato. Se l'app è firmata da Google Play (App Signing), per `assetlinks.json` serve anche l'impronta della chiave di Play Console → Integrità app.
-  - Fase A2 (cache e argomento intero): `version`, ETag/304 (`lib/http/etag-json.ts`) sulle GET di teoria, `GET /teoria/[n]/completo`. Doc `docs/features/quiz-theory.md`. Contratto teoria definitivo qui sopra.
-- **In corso:** niente. A1+A2 e le aggiunte della chat mobile sono su staging: ultimo commit 2a0969c3 (= origin/staging al 19/12), deploy riuscito, prova con curl a posto (script `api010.cjs`/`api010b.cjs` nello scratchpad della sessione: login mobile dell'allievo con la password letta da `docs/STAGING.md` dentro lo script, mai stampata). HIRO_FASE_FATTA 2/4 già dato.
+  - A1, A2 e B1 **in PRODUZIONE** il 19/12/2026 (main = staging = `9da8c096`), col via di Tiziano. Migrazione `20261219000000_plan010_quiz_aula_sessions` (solo `ALTER TYPE "QuizSessionMode" ADD VALUE 'AULA'`) applicata su dev, staging e prod prima dei deploy. Job Trigger.dev non toccati.
+  - B1: `lib/aula/live-app.ts` (route autenticate `app/api/autoscuole/aula/live/[code]/{join,state,answer,presence}`, `rev` + 204, `media` sulle domande, errori con `code`), `joinParticipantAsUser`/`findParticipantByUser`/`claimResultsSave` in `live-state.ts`, `lib/aula/live-history.ts` (storico `mode: "AULA"`).
+  - Risposte di Tiziano (19/12): «Blocca app» vale per l'Aula (`AULA_RESPECTS_APP_BLOCK = true`, 403 `APP_BLOCKED` su tutte e quattro); i risultati vanno nello storico (`QuizSession` AULA + `QuizAnswer` + `QuizStudentQuestionStat`, solo partecipanti dall'app con almeno una risposta, una volta per sessione, alla chiusura o all'avvio della correzione EXAM, dopo la risposta al docente con `after`).
+  - Prova su staging (31/31 OK): join/rev 204/media/answer/reveal/presence, anonimo web invariato, storico (`recentSessions[0].mode = "AULA"`, dettaglio sessione), EXAM, Blocca app → 403 su join/state/answer, OTHER_COMPANY, 404, 401.
+  - Prova su prod (app.reglo.it) con un allievo demo di «Autoscuola Reglo» e un token temporaneo: tutto OK tranne Blocca app, non provabile coi dati di prod (policy «salta» per gli iscritti prima del 08/12 e tutti i demo sono precedenti: con la revoca restano «dentro»). Pulizia fatta: token revocato, sessione AULA e contatori cancellati, chiavi Redis dei 4 codici cancellate, membro ripristinato.
 - **Da verificare / aperto:**
-  - `recentSessions[].topic` in `/stats` non è stato visto su un caso reale: l'allievo di staging non ha sessioni di quiz.
-  - Domande girate a Tiziano: «Blocca app» vale anche per l'Aula dall'app? I risultati del quiz in aula vanno nelle statistiche (migrazione)?
-  - Impronta SHA-256 Android per `assetlinks.json` (B2): `eas credentials -p android` (interattivo) e/o Play Console → Integrità app.
-  - Niente prod: serve il via di Tiziano.
-- **Prossimo passo:** fase B1, solo col via di Hiro. Si parte dal worktree `reglo-worktrees/mobile-teoria-aula`, branch `feat/mobile-teoria-aula`, dopo `git fetch && git merge origin/staging`.
-  1. In `lib/aula/live-state.ts`, `AulaParticipant` riceve un `userId?` in più, e una funzione `joinParticipantAsUser(code, userId, name)` restituisce il partecipante esistente dello stesso utente oppure lo crea (nome «Nome C.»; se è preso, «Nome Cognome»; se è preso anche quello, NAME_TAKEN).
-  2. Un `rev` (contatore Redis, oppure `updatedAt` dello stato più il numero di risposte e di partecipanti) in `buildLiveSnapshot`.
-  3. Le route nuove `app/api/autoscuole/aula/live/[code]/{join,state,answer,presence}/route.ts`. Usano `requireServiceAccess("AUTOSCUOLE")` e accettano solo allievi; controllano che `session.companyId` sia quello dell'allievo (OTHER_COMPANY) e la manutenzione (`assertAulaOpen`); ricavano il participantId dall'userId. `state?rev=N` risponde 204 se `rev` non è cambiato.
-  4. `media: FigureMedia` su `LiveQuestionView` (`lib/aula/live-public.ts`, `loadQuestion`).
-  5. Le route pubbliche `/api/aula/live/*` non si toccano.
-  6. Prova su staging: console del docente dal web e telefono finto via curl.
+  - Il salvataggio parte dalla server action del docente con `after()`: provato chiamando `saveAulaResultsToHistory` direttamente, non premendo «Termina» nella console. Primo quiz vero → controllare che compaia la sessione AULA.
+  - Un quiz che il docente non chiude mai non si salva (le chiavi scadono in 6 h).
+  - B2 universal link: manca l'impronta SHA-256 Android (`eas credentials -p android` o Play Console → Integrità app).
+- **Prossimo passo:** fase B2, solo col via di Hiro e con l'impronta Android.
 - **Decisioni:**
-  - Tutto additivo.
-  - `Cache-Control: private, no-cache` invece di `max-age=60`, perché la cache HTTP di iOS terrebbe vecchi i progressi; ogni richiesta rivalida con l'ETag e il 304 costa poco.
-  - `coverUrl`/`coverScene` restano del web, perché con `coverUrl` pieno il web smetterebbe di disegnare la scena dal vivo. Per l'app c'è `coverMedia`.
-  - Nome unico `media` per le figure, perché nei `sign` il nome `figure` è già la citazione del Regolamento.
-  - URL assoluti sull'host della richiesta: l'app ha già quella base.
-  - Miniature: tutte le scene che `topicCoverScene` può dare (87), un insieme un po' più largo di quelle usate, così anche le copie delle autoscuole senza figura hanno la loro.
-  - Polling con rev + 204 e gemelli autenticati per l'Aula (decisione di Tiziano/Hiro).
-- **File toccati:**
-  - `lib/quiz/figure-media.ts`, `lib/request-origin.ts`, `lib/http/etag-json.ts`;
-  - `lib/autoscuole/quiz-theory-service.ts`, `lib/actions/autoscuole-quiz.actions.ts`, `components/sala-quiz/QuizFigure.tsx` (import spostato, stesso comportamento);
-  - `app/api/autoscuole/quiz/teoria/**`, `app/[locale]/aula-live/cover-render/page.tsx`;
-  - `lib/aula/scene-covers.json`, `public/aula/covers/*.webp`, `scripts/aula/*`;
-  - `tests/unit/quiz/figure-media.test.ts`, `docs/features/quiz-theory.md`;
-  - `lib/autoscuole/quiz-service.ts` (topic in recentSessions), `app/api/mobile/me/route.ts` (aulaEnabled).
+  - `rev` = impronta sha1 dello snapshot senza gli indirizzi delle figure (niente contatori su Redis): cambia per qualunque cosa visibile all'allievo.
+  - Tipo `AULA` in `QuizSessionMode` invece di un campo origine: non conta nelle simulazioni (`mode === "EXAM"`); le build in prod lo mostrano come «Ripasso» senza rompersi; web: etichetta «Quiz in aula» nel pannello quiz dell'allievo.
+  - `wrongCount` = risposte sbagliate date (come gli altri quiz), le vuote sono `skippedCount`.
+  - Errori dell'Aula con 403 per APP_BLOCKED (le route quiz dell'app danno 400 con lo stesso `code`): l'app decide sul `code`.
+  - Le decisioni di A1/A2 restano quelle scritte sopra (Cache-Control private no-cache, `coverMedia` solo app, nome `media`, URL assoluti, 87 miniature).
+- **File toccati (B1):** `lib/aula/live-app.ts`, `lib/aula/live-history.ts`, `lib/aula/live-state.ts`, `lib/aula/live-public.ts` (`sessionCompanyId`, `assertAulaOpen` esportata), `lib/actions/aula.actions.ts` (`endAndSave`, tema/argomento sulla sessione), `lib/actions/aula-decks.actions.ts`, `lib/autoscuole/quiz-theory-service.ts` (`theoryClassQuizPool` restituisce anche `chapterId`/`topicId`), `components/pages/Autoscuole/StudentQuizPanel.tsx` (etichetta), `prisma/schema.prisma` + migrazione, `app/api/autoscuole/aula/live/**`, `tests/unit/aula/live-app.test.ts`, `docs/features/reglo-aula.md`, `docs/impact-map.md`.
