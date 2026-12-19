@@ -29,6 +29,7 @@ import {
 } from "@/lib/autoscuole/quiz-service";
 import {
   theoryChapter,
+  theoryChapterBundle,
   theoryOverview,
   theoryTopic,
 } from "@/lib/autoscuole/quiz-theory-service";
@@ -543,6 +544,11 @@ export async function getTheoryOverview() {
 
 export async function getTheoryChapter(chapterNumber: number) {
   return run(async () => theoryChapter(await theoryActor(), chapterNumber));
+}
+
+/** Piano 010: l'argomento intero, per l'app (prefetch e lettura offline). */
+export async function getTheoryChapterBundle(chapterNumber: number) {
+  return run(async () => theoryChapterBundle(await theoryActor(), chapterNumber));
 }
 
 export async function getTheoryTopic(chapterNumber: number, slug: string) {

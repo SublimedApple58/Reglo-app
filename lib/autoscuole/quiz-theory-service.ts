@@ -1,5 +1,6 @@
 import "server-only";
 
+import { createHash } from "node:crypto";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/db/prisma";
 import { getSignedAssetUrl } from "@/lib/storage/r2";
@@ -16,6 +17,8 @@ import {
   type ArgumentPair,
 } from "@/lib/autoscuole/quiz-theory-resolve";
 import type { QuizActor } from "@/lib/autoscuole/quiz-service";
+import { figureMedia, sceneCoverPath, type FigureMedia } from "@/lib/quiz/figure-media";
+import { requestOrigin } from "@/lib/request-origin";
 
 /**
  * REG-978 fase 7 — lezioni di teoria, UN servizio per sala quiz, app e Aula
@@ -28,6 +31,24 @@ import type { QuizActor } from "@/lib/autoscuole/quiz-service";
  */
 
 export const THEORY_TOPIC_NOT_FOUND = "Questa lezione non c'è.";
+
+/** Piano 010: impronta corta del contenuto, per la cache dell'app. */
+function contentVersion(value: unknown): string {
+  return createHash("sha1").update(JSON.stringify(value)).digest("hex").slice(0, 16);
+}
+
+/**
+ * Piano 010: la miniatura del tema per l'app. La figura scelta, altrimenti
+ * l'immagine pre-renderizzata della scena (il web disegna la scena dal vivo).
+ */
+async function coverMediaFor(coverUrl: string | null, coverScene: string | null, origin: string) {
+  if (coverUrl) return figureMedia(coverUrl, origin);
+  if (!coverScene) return null;
+  const still = sceneCoverPath(coverScene);
+  if (still) return figureMedia(still, origin);
+  // Una «scena» che è una figura del banco (scelta a mano in topic-covers).
+  return coverScene.startsWith("scena:") ? null : figureMedia(await lessonFigureUrl(coverScene), origin);
+}
 
 /** Un tema si vede se Reglo l'ha pubblicato o se l'autoscuola ne ha una copia. */
 function visibleTopicWhere(companyId: string): Prisma.QuizTheoryTopicWhereInput {
@@ -207,22 +228,50 @@ export async function theoryChapter(actor: QuizActor, chapterNumber: number) {
     list.map((t) => ({ id: t.id, slug: t.slug })),
   );
 
-  return {
+  const origin = await requestOrigin();
+  const data = {
     chapter: { ...chapter, totalQuestions: chapterQuestions },
     intro: intro ? await renderTopic(actor, intro.id) : null,
-    topics: list.map((t) => ({
-      id: t.id,
-      slug: t.slug,
-      title: t.title,
-      order: t.order,
-      questionCount: countTopicQuestions(t.arguments, counts),
-      customized: t.companyCopies.length > 0,
-      progress: topicProgress(t.arguments, progress),
-      coverUrl: covers.get(t.id) ?? null,
-      // Senza figura: il fotogramma di una scena di Aula (mai miniature vuote).
-      coverScene: covers.get(t.id) ? null : topicCoverScene(chapterNumber, t.slug),
-    })),
+    topics: await Promise.all(
+      list.map(async (t) => {
+        const coverUrl = covers.get(t.id) ?? null;
+        // Senza figura: il fotogramma di una scena di Aula (mai miniature vuote).
+        const coverScene = coverUrl ? null : topicCoverScene(chapterNumber, t.slug);
+        return {
+          id: t.id,
+          slug: t.slug,
+          title: t.title,
+          order: t.order,
+          questionCount: countTopicQuestions(t.arguments, counts),
+          customized: t.companyCopies.length > 0,
+          progress: topicProgress(t.arguments, progress),
+          coverUrl,
+          coverScene,
+          /** Piano 010, per l'app: la miniatura sempre come immagine. */
+          coverMedia: await coverMediaFor(coverUrl, coverScene, origin),
+        };
+      }),
+    ),
   };
+  return { ...data, version: contentVersion(data) };
+}
+
+/**
+ * Piano 010 — un argomento intero in una chiamata (per l'app: skeleton,
+ * prefetch e lettura offline): l'argomento come sopra e la pagina di ogni tema.
+ */
+export async function theoryChapterBundle(actor: QuizActor, chapterNumber: number) {
+  const base = await theoryChapter(actor, chapterNumber);
+  const pages = await Promise.all(base.topics.map((t) => renderTopic(actor, t.id)));
+  const data = {
+    chapter: base.chapter,
+    intro: base.intro,
+    topics: base.topics.flatMap((t, i) => {
+      const page = pages[i];
+      return page ? [{ ...t, page }] : [];
+    }),
+  };
+  return { ...data, version: contentVersion(data) };
 }
 
 // ── Un tema ───────────────────────────────────────────────────────────────────
@@ -230,8 +279,8 @@ export async function theoryChapter(actor: QuizActor, chapterNumber: number) {
 /** Blocco pronto per la pagina: immagini firmate, domande dei quizRef caricate. */
 export type TheoryBlockView =
   | Exclude<TheoryBlock, { type: "image" } | { type: "sign" } | { type: "quizRef" }>
-  | (Extract<TheoryBlock, { type: "image" }> & { imageUrl: string | null })
-  | (Extract<TheoryBlock, { type: "sign" }> & { imageUrl: string | null })
+  | (Extract<TheoryBlock, { type: "image" }> & { imageUrl: string | null; media: FigureMedia | null })
+  | (Extract<TheoryBlock, { type: "sign" }> & { imageUrl: string | null; media: FigureMedia | null })
   | {
       type: "quizRef";
       questionId: string;
@@ -239,6 +288,7 @@ export type TheoryBlockView =
         id: string;
         questionText: string;
         imageUrl: string | null;
+        media: FigureMedia | null;
         correctAnswer: boolean;
       } | null;
     };
@@ -280,15 +330,18 @@ async function renderTopic(actor: QuizActor, topicId: string) {
       : Promise.resolve([]),
   ]);
   const sourceById = new Map(sources.map((s) => [s.id, s]));
+  const origin = await requestOrigin();
   const questionById = new Map(refQuestions.map((q) => [q.id, q]));
 
   const blocks: TheoryBlockView[] = await Promise.all(
     resolved.blocks.map(async (b): Promise<TheoryBlockView> => {
       if (b.type === "image" || b.type === "sign") {
-        return { ...b, imageUrl: await lessonFigureUrl(b.r2Key) };
+        const imageUrl = await lessonFigureUrl(b.r2Key);
+        return { ...b, imageUrl, media: figureMedia(imageUrl, origin) };
       }
       if (b.type === "quizRef") {
         const q = questionById.get(b.questionId);
+        const imageUrl = q?.imageKey ? await getSignedAssetUrl(q.imageKey) : null;
         return {
           type: "quizRef",
           questionId: b.questionId,
@@ -296,7 +349,8 @@ async function renderTopic(actor: QuizActor, topicId: string) {
             ? {
                 id: q.id,
                 questionText: q.questionText,
-                imageUrl: q.imageKey ? await getSignedAssetUrl(q.imageKey) : null,
+                imageUrl,
+                media: figureMedia(imageUrl, origin),
                 correctAnswer: q.correctAnswer,
               }
             : null,
@@ -306,7 +360,7 @@ async function renderTopic(actor: QuizActor, topicId: string) {
     }),
   );
 
-  return {
+  const page = {
     id: topic.id,
     slug: topic.slug,
     title: topic.title,
@@ -332,6 +386,8 @@ async function renderTopic(actor: QuizActor, topicId: string) {
         : [];
     }),
   };
+  /** Piano 010: cambia solo se cambia il contenuto (l'app sa cosa ha già). */
+  return { ...page, version: contentVersion(page) };
 }
 
 export async function theoryTopic(actor: QuizActor, chapterNumber: number, slug: string) {

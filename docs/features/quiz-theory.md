@@ -106,6 +106,7 @@ Media pesata:
 | `/api/autoscuole/quiz/teoria` | GET | getTheoryOverview (REG-978) |
 | `/api/autoscuole/quiz/teoria/[chapterNumber]` | GET | getTheoryChapter (REG-978) |
 | `/api/autoscuole/quiz/teoria/[chapterNumber]/temi/[slug]` | GET | getTheoryTopic (REG-978) |
+| `/api/autoscuole/quiz/teoria/[chapterNumber]/completo` | GET | getTheoryChapterBundle (piano 010: argomento + pagina di ogni tema, per l'app) |
 
 ### Lezioni di teoria e quiz del tema (REG-978)
 
@@ -154,3 +155,12 @@ Regola di Tiziano: nessuna miniatura grigia vuota, in nessun argomento. La minia
 3. I temi senza figura e senza scena hanno una scena disegnata apposta, con `coverOnly: true` (`lib/aula/scene-data-covers.ts`: tachimetro e cartelli dei limiti dell'argomento 11, il casco).
 
 Il test `tests/unit/aula/topic-covers.test.ts` scorre tutti i temi con una lezione di studio e fallisce se uno resta senza figura né scena: un argomento nuovo senza figure deve aggiungere la sua scena (o la scelta in `CHOSEN`).
+
+## Teoria nell'app (piano 010, 19/12/2026)
+
+Le route `/api/autoscuole/quiz/teoria/*` le usa solo l'app (il web ha le sue, `/api/sala-quiz/*`, sullo stesso servizio). Aggiunte, tutte additive:
+- **`media`** su ogni blocco `image`/`sign` e su `quizRef.question`, **`coverMedia`** su ogni tema dell'argomento: `{ url, crop, composite }` (`lib/quiz/figure-media.ts`). `url` è assoluto (anche le spie colorate `/aula/spie/*.png`, sull'host della richiesta: `lib/request-origin.ts`), `crop` è il riquadro utile che il web applica con l'SVG `qfig` (`[x, y, w, h, W, H]`, da `lib/quiz/figure-trim.json`), `composite` = disegno piccolo nel quadro.
+- **Miniature-scena pre-renderizzate**: dove il web disegna dal vivo `SceneStill` (`coverScene`), l'app riceve in `coverMedia` un WebP 512×512 `public/aula/covers/<scena>.webp` (elenco in `lib/aula/scene-covers.json`). Si rigenerano con `scripts/aula/render-scene-covers.cjs` (dev server + pagina di sola sviluppo `app/[locale]/aula-live/cover-render`, 404 in produzione); `tests/unit/quiz/figure-media.test.ts` fallisce se una scena-miniatura resta senza immagine. `coverUrl`/`coverScene` restano quelli del web.
+- **`version`** (impronta del contenuto) su argomento, tema e argomento intero; **ETag + `If-None-Match` → 304** e `Cache-Control: private, no-cache` (`lib/http/etag-json.ts`): l'app rivalida sempre, così i progressi non restano vecchi dopo un quiz.
+- Contratto completo per l'app: `plans/quiz/010-teoria-e-aula-in-app.md`.
+

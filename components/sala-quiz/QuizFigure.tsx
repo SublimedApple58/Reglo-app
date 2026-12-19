@@ -1,4 +1,4 @@
-import trim from "@/lib/quiz/figure-trim.json";
+import { figureTrim } from "@/lib/quiz/figure-media";
 
 /**
  * Piano 009, fase 2 — figura del ministero inquadrata sul disegno.
@@ -8,25 +8,10 @@ import trim from "@/lib/quiz/figure-trim.json";
  * utile (senza il bianco intorno) è calcolato una volta da
  * `scripts/quiz/figure-trim.py`; qui la figura si disegna in un SVG con quel
  * `viewBox`, che la adatta al contenitore come `object-fit: contain`. Le
- * figure senza riquadro (già piene) restano un'immagine normale.
+ * figure senza riquadro (già piene) restano un'immagine normale. Il calcolo
+ * sta in `lib/quiz/figure-media.ts` (piano 010: lo usa anche l'API dell'app).
  */
-const TRIM = trim as unknown as Record<string, [number, number, number, number, number, number]>;
-
-/** Il riquadro utile della figura, dal suo indirizzo (`…/quiz/images/NNN.gif`). */
-export function figureTrim(src: string): [number, number, number, number, number, number] | null {
-  const n = /images\/(\d+)\.gif/.exec(src)?.[1];
-  return (n && TRIM[n]) || null;
-}
-
-/**
- * Figura composta (segnale col pannello, figure A/B…): il disegno occupa meno
- * del 60% del quadro. Le caselle la mostrano più grande, così pannelli e
- * scritte si leggono.
- */
-export function isCompositeFigure(src: string | null | undefined): boolean {
-  const box = src ? figureTrim(src) : null;
-  return !!box && (box[2] * box[3]) / (box[4] * box[5]) < 0.6;
-}
+export { figureTrim, isCompositeFigure } from "@/lib/quiz/figure-media";
 
 export function QuizFigure({ src, alt = "", className }: { src: string; alt?: string; className?: string }) {
   const box = figureTrim(src);
