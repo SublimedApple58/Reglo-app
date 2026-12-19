@@ -130,6 +130,8 @@
       "kind": "concept",
       "title": "Soccorrere i feriti",
       "text": "Incidente legato al tuo comportamento: ti fermi e presti assistenza ai feriti.",
+      "aside": "scena:21-incidente",
+      "asideStep": 4,
       "codes": [
         "22007",
         "22008",

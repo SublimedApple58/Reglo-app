@@ -1445,9 +1445,10 @@ export function SceneView({
  * La miniatura di un tema fatta con una scena di Aula: il disegno fermo al
  * passo `coverStep`, senza etichette, sul fondo grigio tenue della scena.
  */
-export function SceneStill({ sceneKey }: { sceneKey: string }) {
+export function SceneStill({ sceneKey, step }: { sceneKey: string; step?: number }) {
   const scene = sceneFor(sceneKey);
   if (!scene) return null;
-  return <SceneView scene={scene} step={coverStep(scene)} figureUrl={null} onReplay={noop} still />;
+  const at = step === undefined ? coverStep(scene) : Math.min(Math.max(0, step), scene.steps.length);
+  return <SceneView scene={scene} step={at} figureUrl={null} onReplay={noop} still />;
 }
 const noop = () => {};

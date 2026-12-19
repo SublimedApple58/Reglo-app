@@ -61,6 +61,8 @@
       "kind": "family",
       "title": "Non alterarla",
       "text": "Chi altera o ostacola il funzionamento della cintura è sanzionato, anche se la indossa. Dispositivi non omologati: sanzione e sequestro.",
+      "aside": "scena:19-posto-di-guida",
+      "asideStep": 1,
       "codes": [
         "19006"
       ],
@@ -119,6 +121,7 @@
       "kind": "concept",
       "title": "Il casco",
       "text": "Su ciclomotori e moto, conducente e passeggero: casco omologato, regolarmente allacciato durante la marcia.",
+      "aside": "scena:19-casco",
       "codes": [
         "19005"
       ],

@@ -114,6 +114,8 @@ async function lessonPresentation(
       points: sl.points,
       figures: sl.figures ?? [],
       scene: sl.scene && sceneFor(sl.scene) ? sl.scene : undefined,
+      aside: sl.aside && sceneFor(sl.aside) ? sl.aside : undefined,
+      asideStep: sl.asideStep,
       sources: sourcesOf(sl.claims),
     });
   }

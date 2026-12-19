@@ -14,6 +14,7 @@
       "kind": "concept",
       "title": "Il limite è un massimo",
       "text": "La velocità la regoli tu: veicolo, strada, traffico, visibilità. Devi poterti fermare in tempo.",
+      "aside": "scena:11-cover-tachimetro",
       "codes": [
         "11001",
         "11002",
@@ -115,6 +116,7 @@
       "kind": "family",
       "title": "Neopatentati",
       "text": "Primi tre anni di patente B: 100 in autostrada, 90 sulle extraurbane principali. Vale dall'esame.",
+      "aside": "scena:11-cover-neopatentati",
       "codes": [
         "11005"
       ],

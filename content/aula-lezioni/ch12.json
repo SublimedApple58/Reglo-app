@@ -42,6 +42,8 @@
       "kind": "concept",
       "title": "Fermarti in tempo",
       "text": "Conserva il controllo. Devi poterti fermare in tempo, entro il campo di visibilità, davanti a ogni ostacolo prevedibile.",
+      "aside": "scena:12-distanza",
+      "asideStep": 1,
       "codes": [
         "12010",
         "12011"
