@@ -369,3 +369,7 @@ Tavola `patient` (`Patient` in `components/aula-v2/Scene.tsx`): il ferito distes
 
 `lib/aula/scene-data-23.ts`: `23-sguardo` (occhi sul telefono mentre chi precede frena), `23-incrocio` (non sei certo: ti fermi e aspetti), `23-sinistro` (tamponamento e danni da risarcire), `23-pirata` (il veicolo che urta e scappa: fondo di garanzia), `23-certificato` (tavola `licence`, il certificato di assicurazione). Miniature: ogni scena usata come copertina ha un `coverView` stretto sul soggetto (regola di Tiziano: il soggetto riempie la miniatura) e, se serve, `cover` per scegliere il passo (es. `23-pirata` al momento dell'urto, `22-riflessi` con le auto ferme).
 
+## Scene dell'argomento 24: il fumo dallo scarico (19/12/2026)
+
+`SceneState.smoke` (id veicolo → `light` | `dark` | `off`, si fonde per veicolo come le frecce): sbuffi che escono dal retro del veicolo (`Exhaust` in `Scene.tsx`, classi `smoke*` in `aula.module.css`), sempre montati quando la scena usa il fumo e passati in dissolvenza. Scene in `lib/aula/scene-data-24.ts`: `24-andatura` (strappi contro velocità costante), `24-motore-spento` (passaggio a livello, attesa lunga a motore spento), `24-fumo-scuro`, `24-rifiuti` (il cassonetto sul marciapiede), `24-rumore` (solo miniatura).
+

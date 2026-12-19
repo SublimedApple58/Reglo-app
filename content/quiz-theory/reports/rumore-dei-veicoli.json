@@ -1,0 +1,112 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "rumore-dei-veicoli",
+  "checkedAt": "2026-12-19T01:00:31.313Z",
+  "blocksHash": "e7d58215d5d0351c329a02a9a6cb42084dce99020534eee11f14f3ee3e5eef0c",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 22,
+    "total": 22,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-155",
+        "ref": "art. 155 c. 1",
+        "quote": "Durante la circolazione si devono evitare rumori molesti causati sia dal modo di guidare i veicoli, specialmente se a motore, sia dal modo in cui è sistemato il carico e sia da altri atti connessi con la circolazione stessa.",
+        "textHash": "af47c2147c272c8a18a68910ac762de8c1bbc4a33b2d81adde7ac97d1ad032ed",
+        "found": true,
+        "claim": "rm-molesti"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-155",
+        "ref": "art. 155 c. 2",
+        "quote": "Il dispositivo silenziatore, qualora prescritto, deve essere tenuto in buone condizioni di efficienza e non deve essere alterato.",
+        "textHash": "af47c2147c272c8a18a68910ac762de8c1bbc4a33b2d81adde7ac97d1ad032ed",
+        "found": true,
+        "claim": "rm-silenziatore"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-79",
+        "ref": "art. 79 c. 1",
+        "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti di cui al comma 2.",
+        "textHash": "da961455372507ee652b99daac2ca670b8704e15afbd35fa03b205ff4043001b",
+        "found": true,
+        "claim": "rm-efficienza"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-156",
+        "ref": "art. 156 c. 1",
+        "quote": "Il dispositivo di segnalazione acustica deve essere usato con la massima moderazione e solamente ai fini della sicurezza stradale. La segnalazione deve essere la più breve possibile.",
+        "textHash": "dec4eb76c63dcd3e45b2e140b66e77ceed3e08afd56370af69e6e08e2c768626",
+        "found": true,
+        "claim": "rm-clacson"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-156",
+        "ref": "art. 156 c. 2",
+        "quote": "Fuori dei centri abitati l'uso del dispositivo di segnalazione acustica è consentito … Durante le ore notturne ovvero di giorno, se ne ricorre la necessità, il segnale acustico può essere sostituito da segnali luminosi a breve intermittenza mediante i proiettori di profondità, nei casi in cui ciò non sia vietato.",
+        "textHash": "dec4eb76c63dcd3e45b2e140b66e77ceed3e08afd56370af69e6e08e2c768626",
+        "found": true,
+        "claim": "rm-fuori-centri"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-156",
+        "ref": "art. 156 c. 3",
+        "quote": "Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo. Nelle ore notturne, in luogo delle segnalazioni acustiche, è consentito l'uso dei proiettori di profondità a breve intermittenza.",
+        "textHash": "dec4eb76c63dcd3e45b2e140b66e77ceed3e08afd56370af69e6e08e2c768626",
+        "found": true,
+        "claim": "rm-centri"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-156",
+        "ref": "art. 156 c. 4",
+        "quote": "In caso di necessità, i conducenti dei veicoli che trasportano feriti o ammalati gravi sono esentati dall'obbligo di osservare divieti e limitazioni sull'uso dei dispositivi di segnalazione acustica.",
+        "textHash": "dec4eb76c63dcd3e45b2e140b66e77ceed3e08afd56370af69e6e08e2c768626",
+        "found": true,
+        "claim": "rm-feriti"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.9",
+        "quote": "regole di utilizzo dei veicoli legate all'ambiente (corretto impiego dei dispositivi di segnalazione acustica, consumo ridotto di carburante, limitazione delle emissioni inquinanti, ecc.)",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 7,
+    "total": 7,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 9403,
+    "outputTokens": 2011,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0819
+  }
+}

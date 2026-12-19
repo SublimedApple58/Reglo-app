@@ -1,0 +1,134 @@
+{
+  "topicSlug": "rumore-dei-veicoli",
+  "chapterNumber": 24,
+  "title": "Rumore dei veicoli",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 79, 155 e 156 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.9; domande ministeriali dei codici 24002, 24003, 24004 e 24005 per le cause del rumore (freni, pneumatici, rimorchi, portiere, accelerate da fermo), che le fonti non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.9",
+      "quote": "regole di utilizzo dei veicoli legate all'ambiente (corretto impiego dei dispositivi di segnalazione acustica, consumo ridotto di carburante, limitazione delle emissioni inquinanti, ecc.)"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "rm-molesti",
+      "text": "Durante la circolazione si devono evitare i rumori molesti causati dal modo di guidare i veicoli, specialmente se a motore, dal modo in cui è sistemato il carico e da altri atti connessi con la circolazione.",
+      "source": "cds-art-155",
+      "ref": "art. 155 c. 1",
+      "quote": "Durante la circolazione si devono evitare rumori molesti causati sia dal modo di guidare i veicoli, specialmente se a motore, sia dal modo in cui è sistemato il carico e sia da altri atti connessi con la circolazione stessa."
+    },
+    {
+      "id": "rm-silenziatore",
+      "text": "Il dispositivo silenziatore, quando è prescritto, deve essere tenuto in buone condizioni di efficienza e non deve essere alterato.",
+      "source": "cds-art-155",
+      "ref": "art. 155 c. 2",
+      "quote": "Il dispositivo silenziatore, qualora prescritto, deve essere tenuto in buone condizioni di efficienza e non deve essere alterato."
+    },
+    {
+      "id": "rm-efficienza",
+      "text": "I veicoli a motore e i loro rimorchi in circolazione devono essere tenuti in condizioni di massima efficienza, tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti stabiliti.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 1",
+      "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti di cui al comma 2."
+    },
+    {
+      "id": "rm-clacson",
+      "text": "Il dispositivo di segnalazione acustica deve essere usato con la massima moderazione e solamente ai fini della sicurezza stradale; la segnalazione deve essere la più breve possibile.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 1",
+      "quote": "Il dispositivo di segnalazione acustica deve essere usato con la massima moderazione e solamente ai fini della sicurezza stradale. La segnalazione deve essere la più breve possibile."
+    },
+    {
+      "id": "rm-fuori-centri",
+      "text": "Fuori dei centri abitati, di notte oppure di giorno se è necessario, il segnale acustico può essere sostituito da segnali luminosi a breve intermittenza con i proiettori di profondità, nei casi in cui ciò non è vietato.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 2",
+      "quote": "Fuori dei centri abitati l'uso del dispositivo di segnalazione acustica è consentito … Durante le ore notturne ovvero di giorno, se ne ricorre la necessità, il segnale acustico può essere sostituito da segnali luminosi a breve intermittenza mediante i proiettori di profondità, nei casi in cui ciò non sia vietato."
+    },
+    {
+      "id": "rm-centri",
+      "text": "Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo; nelle ore notturne al loro posto è consentito usare i proiettori di profondità a breve intermittenza.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 3",
+      "quote": "Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo. Nelle ore notturne, in luogo delle segnalazioni acustiche, è consentito l'uso dei proiettori di profondità a breve intermittenza."
+    },
+    {
+      "id": "rm-feriti",
+      "text": "In caso di necessità, i conducenti dei veicoli che trasportano feriti o ammalati gravi sono esentati dall'obbligo di osservare divieti e limitazioni sull'uso dei dispositivi di segnalazione acustica.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 4",
+      "quote": "In caso di necessità, i conducenti dei veicoli che trasportano feriti o ammalati gravi sono esentati dall'obbligo di osservare divieti e limitazioni sull'uso dei dispositivi di segnalazione acustica."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Mentre circoli devi evitare i rumori molesti: quelli che nascono dal modo in cui guidi, soprattutto un veicolo a motore, dal modo in cui hai sistemato il carico e da altri gesti legati alla circolazione."
+    },
+    {
+      "type": "text",
+      "text": "Il rumore di un veicolo non lo fa solo il motore: possono farlo anche la marmitta rovinata, i freni, le gomme, il carico, il rimorchio e il clacson."
+    },
+    {
+      "type": "heading",
+      "text": "Come guidi"
+    },
+    {
+      "type": "text",
+      "text": "Una guida corretta riduce il rumore. Non frenare bruscamente se non è strettamente necessario ed evita le forti accelerazioni."
+    },
+    {
+      "type": "text",
+      "text": "Da fermo non accelerare, né inutilmente né ripetutamente, nemmeno nelle soste dovute al traffico. Chiudere con forza le portiere non serve a evitare rumori fastidiosi."
+    },
+    {
+      "type": "text",
+      "text": "Nelle curve fatte a forte velocità le gomme strisciano e il veicolo diventa più rumoroso. Anche un rimorchio vuoto che sobbalza troppo può fare rumore."
+    },
+    {
+      "type": "heading",
+      "text": "Marmitta e freni"
+    },
+    {
+      "type": "text",
+      "text": "Il veicolo va tenuto in massima efficienza, anche per contenere il rumore. Il silenziatore, cioè la marmitta, deve restare in buone condizioni e non va alterato. Più si rovina, più il veicolo è rumoroso: falla controllare e, se è rovinata, sostituiscila con una di tipo approvato per quel veicolo."
+    },
+    {
+      "type": "text",
+      "text": "Fare fori nella marmitta, eliminarne la parte finale o montare un tubo di scarico di diametro più piccolo non diminuisce il rumore."
+    },
+    {
+      "type": "text",
+      "text": "Se i freni fanno rumore quando freni, falli controllare e, se serve, sostituirli: guadagni in sicurezza e il veicolo può diventare meno rumoroso."
+    },
+    {
+      "type": "heading",
+      "text": "Il clacson"
+    },
+    {
+      "type": "text",
+      "text": "Usare troppo clacson e trombe aumenta l'inquinamento acustico. Il clacson si usa con la massima moderazione, solo per la sicurezza stradale, e il suono deve essere il più breve possibile. Nei centri abitati è vietato, salvo un pericolo effettivo e immediato."
+    },
+    {
+      "type": "text",
+      "text": "Al posto del clacson puoi lampeggiare brevemente con i proiettori di profondità: nei centri abitati di notte; fuori dai centri abitati di notte e anche di giorno se serve, dove non è vietato. Chi trasporta feriti o ammalati gravi, in caso di necessità, è esentato da divieti e limiti sull'uso del clacson."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Il rumore non viene solo dal motore: marmitta, freni, gomme, carico e rimorchio contano.",
+        "Marmitta efficiente e di tipo approvato: forarla, accorciarla o stringere il tubo di scarico non riduce il rumore.",
+        "Niente accelerate da fermo, frenate brusche o forti accelerazioni.",
+        "Clacson il meno possibile, solo per la sicurezza; i lampeggi non valgono solo di notte."
+      ]
+    }
+  ]
+}

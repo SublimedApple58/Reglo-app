@@ -3874,7 +3874,7 @@
   stroke-width: 6;
 }
 .riderVisor {
-  fill: #4a4a4a;
+  fill: #3a3a3a;
 }
 
 /* ── Scena ferma come miniatura di un tema ───────────────────────────────── */
@@ -4178,5 +4178,34 @@
   }
   45% {
     transform: scaleY(1.09);
+  }
+}
+
+/* Fumo dallo scarico (argomento 24): sbuffi che si allargano e svaniscono. */
+.smoke {
+  opacity: 0;
+  transition: opacity 500ms var(--ease);
+}
+.smokeOn {
+  opacity: 1;
+}
+.smokePuff {
+  fill: #bdbdbd;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: smokeDrift 1.65s linear infinite;
+  transition: fill 500ms var(--ease);
+}
+.smokeDark .smokePuff {
+  fill: #3a3a3a;
+}
+@keyframes smokeDrift {
+  0% {
+    transform: translateY(0) scale(0.45);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(95px) scale(2.3);
+    opacity: 0;
   }
 }

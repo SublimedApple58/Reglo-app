@@ -1,0 +1,258 @@
+{
+  "chapterNumber": 24,
+  "title": "Consumi, rumore e inquinamento",
+  "generatedBy": "pipeline:claude-opus-5-5/aula-v1",
+  "slides": [
+    {
+      "id": "copertina",
+      "kind": "cover",
+      "title": "Consumi, rumore e inquinamento",
+      "text": "Consumare e inquinare meno, senza rumori inutili e senza sporcare la strada."
+    },
+    {
+      "id": "veicolo-efficiente",
+      "kind": "concept",
+      "title": "Inquinare meno",
+      "text": "Il veicolo resta in massima efficienza: sicuro, con rumore e inquinamento entro i limiti.",
+      "scene": "scena:24-motore-spento",
+      "codes": [
+        "24007",
+        "24006",
+        "24009",
+        "24011"
+      ],
+      "claims": [
+        "in-efficienza"
+      ]
+    },
+    {
+      "id": "consumi",
+      "kind": "family",
+      "title": "Guida attenta ai consumi",
+      "text": "All'esame pratico conta anche la guida attenta ai consumi: giri, marce, frenate e accelerazioni.",
+      "scene": "scena:24-andatura",
+      "codes": [
+        "24001",
+        "24012"
+      ],
+      "claims": [
+        "gim-esame"
+      ]
+    },
+    {
+      "id": "fumo",
+      "kind": "family",
+      "title": "Il fumo dallo scarico",
+      "text": "La revisione accerta che il veicolo non produca emanazioni inquinanti oltre i limiti.",
+      "scene": "scena:24-fumo-scuro",
+      "codes": [
+        "24008",
+        "24010"
+      ],
+      "claims": [
+        "gim-revisione"
+      ]
+    },
+    {
+      "id": "modifiche",
+      "kind": "family",
+      "title": "Modifiche al veicolo",
+      "points": [
+        "Alterazioni: sanzione amministrativa",
+        "Modifiche senza visita e prova: multa"
+      ],
+      "codes": [
+        "24013",
+        "24009"
+      ],
+      "claims": [
+        "in-alterazioni",
+        "in-visita-prova"
+      ]
+    },
+    {
+      "id": "rumore",
+      "kind": "family",
+      "title": "Il rumore",
+      "points": [
+        "Niente rumori molesti",
+        "Silenziatore efficiente e non alterato"
+      ],
+      "scene": "scena:24-rumore",
+      "codes": [
+        "24002",
+        "24003",
+        "24004",
+        "24005"
+      ],
+      "claims": [
+        "rm-molesti",
+        "rm-silenziatore"
+      ]
+    },
+    {
+      "id": "clacson",
+      "kind": "family",
+      "title": "Il clacson",
+      "points": [
+        "Con moderazione, solo per la sicurezza",
+        "In città vietato, salvo pericolo immediato",
+        "Di notte, in città: brevi lampeggi"
+      ],
+      "codes": [
+        "24002",
+        "24004"
+      ],
+      "claims": [
+        "rm-clacson",
+        "rm-centri"
+      ]
+    },
+    {
+      "id": "strada-pulita",
+      "kind": "family",
+      "title": "La strada pulita",
+      "points": [
+        "Niente gettato dai veicoli in movimento",
+        "Non portare fango o detriti sulla strada",
+        "Non danneggiare opere e impianti stradali"
+      ],
+      "scene": "scena:24-rifiuti",
+      "codes": [
+        "24015",
+        "24014"
+      ],
+      "claims": [
+        "rsp-gettare",
+        "rsp-fango",
+        "rsp-danneggiare"
+      ]
+    },
+    {
+      "id": "caravan",
+      "kind": "family",
+      "title": "Scarichi su strada",
+      "text": "Vietato scaricare residui organici e acque chiare e luride su strade e aree pubbliche, fuori dagli impianti.",
+      "codes": [
+        "24014"
+      ],
+      "claims": [
+        "rsp-caravan"
+      ]
+    },
+    {
+      "id": "le-3-cose-da-ricordare",
+      "kind": "recap",
+      "title": "Le 3 cose da ricordare",
+      "points": [
+        "Veicolo efficiente, inquinamento nei limiti",
+        "Silenziatore a posto, clacson con moderazione",
+        "Niente gettato dai veicoli in movimento"
+      ],
+      "claims": [
+        "in-efficienza",
+        "rm-silenziatore",
+        "rm-clacson",
+        "rsp-gettare"
+      ]
+    },
+    {
+      "id": "quiz-in-classe",
+      "kind": "quiz",
+      "title": "Quiz in classe"
+    }
+  ],
+  "claims": [
+    {
+      "id": "in-efficienza",
+      "text": "I veicoli a motore e i loro rimorchi in circolazione devono essere tenuti in condizioni di massima efficienza, tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti stabiliti.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 1",
+      "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti di cui al comma 2."
+    },
+    {
+      "id": "gim-esame",
+      "text": "All'esame pratico per la categoria B (e per altre categorie) l'esaminatore valuta anche la guida attenta ai consumi e all'ambiente, controllando il numero di giri, il cambio delle marce, le frenate e le accelerazioni.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 9.3.2",
+      "quote": "L'esaminatore valuta inoltre le capacità del candidato in merito agli aspetti seguenti: … Guida attenta ai consumi ed all'ambiente, controllando opportunamente il numero di giri, il cambio delle marce, le frenate e le accelerazioni (solo per le categorie B, BE, C, CE, C1, C1E, D, DE, D1, D1E)"
+    },
+    {
+      "id": "gim-revisione",
+      "text": "La revisione dei veicoli a motore e dei loro rimorchi serve ad accertare che ci siano le condizioni di sicurezza e di silenziosità e che i veicoli non producano emanazioni inquinanti superiori ai limiti prescritti.",
+      "source": "cds-art-80",
+      "ref": "art. 80 c. 1",
+      "quote": "la revisione generale o parziale delle categorie di veicoli a motore e dei loro rimorchi, al fine di accertare che sussistano in essi le condizioni di sicurezza per la circolazione e di silenziosità e che i veicoli stessi non producano emanazioni inquinanti superiori ai limiti prescritti"
+    },
+    {
+      "id": "in-alterazioni",
+      "text": "Chi circola con un veicolo che presenta alterazioni nelle caratteristiche costruttive e funzionali prescritte è soggetto a una sanzione amministrativa pecuniaria.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 4",
+      "quote": "Chiunque circola con un veicolo che presenti alterazioni nelle caratteristiche costruttive e funzionali prescritte … è soggetto alla sanzione amministrativa del pagamento di una somma"
+    },
+    {
+      "id": "in-visita-prova",
+      "text": "Chi circola con un veicolo a cui sono state apportate modifiche alle caratteristiche indicate nel certificato di omologazione o di approvazione e nella carta di circolazione, senza che risulti superata la visita e prova prescritta, paga da 430 a 1.731 euro, e gli viene ritirata la carta di circolazione.",
+      "source": "cds-art-78",
+      "ref": "art. 78 cc. 3-4",
+      "quote": "Chiunque circola con un veicolo al quale siano state apportate modifiche alle caratteristiche indicate nel certificato di omologazione o di approvazione e nella carta di circolazione … e che non risulti abbia sostenuto, con esito favorevole, le prescritte visita e prova … è soggetto alla sanzione amministrativa del pagamento di una somma da € 430 a € 1.731. … Le violazioni suddette importano la sanzione amministrativa accessoria del ritiro della carta di circolazione"
+    },
+    {
+      "id": "rm-molesti",
+      "text": "Durante la circolazione si devono evitare i rumori molesti causati dal modo di guidare i veicoli, specialmente se a motore, dal modo in cui è sistemato il carico e da altri atti connessi con la circolazione.",
+      "source": "cds-art-155",
+      "ref": "art. 155 c. 1",
+      "quote": "Durante la circolazione si devono evitare rumori molesti causati sia dal modo di guidare i veicoli, specialmente se a motore, sia dal modo in cui è sistemato il carico e sia da altri atti connessi con la circolazione stessa."
+    },
+    {
+      "id": "rm-silenziatore",
+      "text": "Il dispositivo silenziatore, quando è prescritto, deve essere tenuto in buone condizioni di efficienza e non deve essere alterato.",
+      "source": "cds-art-155",
+      "ref": "art. 155 c. 2",
+      "quote": "Il dispositivo silenziatore, qualora prescritto, deve essere tenuto in buone condizioni di efficienza e non deve essere alterato."
+    },
+    {
+      "id": "rm-clacson",
+      "text": "Il dispositivo di segnalazione acustica deve essere usato con la massima moderazione e solamente ai fini della sicurezza stradale; la segnalazione deve essere la più breve possibile.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 1",
+      "quote": "Il dispositivo di segnalazione acustica deve essere usato con la massima moderazione e solamente ai fini della sicurezza stradale. La segnalazione deve essere la più breve possibile."
+    },
+    {
+      "id": "rm-centri",
+      "text": "Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo; nelle ore notturne al loro posto è consentito usare i proiettori di profondità a breve intermittenza.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 3",
+      "quote": "Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo. Nelle ore notturne, in luogo delle segnalazioni acustiche, è consentito l'uso dei proiettori di profondità a breve intermittenza."
+    },
+    {
+      "id": "rsp-gettare",
+      "text": "Su tutte le strade e loro pertinenze è vietato gettare qualsiasi cosa dai veicoli in movimento.",
+      "source": "cds-art-15",
+      "ref": "art. 15 c. 1 lett. i",
+      "quote": "Su tutte le strade e loro pertinenze è vietato: … i) gettare dai veicoli in movimento qualsiasi cosa."
+    },
+    {
+      "id": "rsp-fango",
+      "text": "Su tutte le strade e loro pertinenze è vietato portare o spargere fango o detriti, anche con le ruote dei veicoli che arrivano da accessi e diramazioni.",
+      "source": "cds-art-15",
+      "ref": "art. 15 c. 1 lett. g",
+      "quote": "Su tutte le strade e loro pertinenze è vietato: … g) apportare o spargere fango o detriti anche a mezzo delle ruote dei veicoli provenienti da accessi e diramazioni"
+    },
+    {
+      "id": "rsp-danneggiare",
+      "text": "Su tutte le strade e loro pertinenze è vietato danneggiare in qualsiasi modo le opere, le piantagioni e gli impianti che appartengono alle strade.",
+      "source": "cds-art-15",
+      "ref": "art. 15 c. 1 lett. a",
+      "quote": "Su tutte le strade e loro pertinenze è vietato: a) danneggiare in qualsiasi modo le opere, le piantagioni e gli impianti che ad esse appartengono"
+    },
+    {
+      "id": "rsp-caravan",
+      "text": "È vietato scaricare residui organici e acque chiare e luride su strade e aree pubbliche fuori dagli appositi impianti di smaltimento igienico-sanitario; il divieto vale anche per gli altri autoveicoli dotati di appositi impianti interni di raccolta.",
+      "source": "cds-art-185",
+      "ref": "art. 185 c. 4-5",
+      "quote": "È vietato lo scarico dei residui organici e delle acque chiare e luride su strade ed aree pubbliche al di fuori di appositi impianti di smaltimento igienico-sanitario. … Il divieto di cui al comma 4 è esteso anche agli altri autoveicoli dotati di appositi impianti interni di raccolta."
+    }
+  ]
+}

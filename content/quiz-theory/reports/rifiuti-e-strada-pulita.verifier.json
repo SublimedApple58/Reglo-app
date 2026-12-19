@@ -1,0 +1,122 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T01:01:11.764Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 8164,
+    "outputTokens": 2569,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0863
+  },
+  "answers": [
+    {
+      "id": 97826,
+      "answer": "V",
+      "evidence": "Il liquido antigelo del circuito di raffreddamento non va scaricato nella fognatura: potrebbe non essere biodegradabile"
+    },
+    {
+      "id": 97827,
+      "answer": "V",
+      "evidence": "Una batteria abbandonata sulla strada o sul terreno può danneggiare gravemente l'ambiente e le falde acquifere che stanno sotto"
+    },
+    {
+      "id": 97828,
+      "answer": "V",
+      "evidence": "puoi lasciare quella esausta (usata) al rivenditore: la ritira senza costi in più"
+    },
+    {
+      "id": 97829,
+      "answer": "V",
+      "evidence": "lo consegni a un centro di raccolta per la messa in sicurezza, cioè a un autodemolitore autorizzato"
+    },
+    {
+      "id": 97830,
+      "answer": "V",
+      "evidence": "Quando smaltisci l'olio del motore, evita che resti a lungo a contatto con la pelle"
+    },
+    {
+      "id": 97831,
+      "answer": "V",
+      "evidence": "residui organici e acque sporche si scaricano negli appositi impianti igienico-sanitari"
+    },
+    {
+      "id": 97832,
+      "answer": "F",
+      "evidence": "Rifiuti pericolosi abbandonati sul terreno: è sanzionato."
+    },
+    {
+      "id": 97833,
+      "answer": "F",
+      "evidence": "Non deve essere per forza il concessionario della casa costruttrice."
+    },
+    {
+      "id": 97834,
+      "answer": "V",
+      "evidence": "Su tutte le strade è vietato danneggiare le opere, le piantagioni e gli impianti stradali"
+    },
+    {
+      "id": 97835,
+      "answer": "V",
+      "evidence": "gettare qualsiasi cosa dai veicoli in movimento"
+    },
+    {
+      "id": 97836,
+      "answer": "V",
+      "evidence": "Non puoi nemmeno depositare o gettare rifiuti dal veicolo, in sosta o in marcia, sporcando la strada."
+    },
+    {
+      "id": 97837,
+      "answer": "V",
+      "evidence": "non immetterti con le ruote sporche di fango"
+    },
+    {
+      "id": 97838,
+      "answer": "F",
+      "evidence": "Non sono invece vietati su tutte le strade: esercitarsi alla guida"
+    },
+    {
+      "id": 97839,
+      "answer": "F",
+      "evidence": "Non sono invece vietati su tutte le strade: esercitarsi alla guida, usare il clacson o le trombe"
+    },
+    {
+      "id": 97840,
+      "answer": "F",
+      "evidence": "il transito dei veicoli più lunghi di 10 metri"
+    },
+    {
+      "id": 97841,
+      "answer": "F",
+      "evidence": "E parcheggiare nelle zone residenziali non è vietato."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

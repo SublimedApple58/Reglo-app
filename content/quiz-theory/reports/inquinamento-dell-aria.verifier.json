@@ -1,0 +1,112 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T01:00:48.588Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 7649,
+    "outputTokens": 1229,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0572
+  },
+  "answers": [
+    {
+      "id": 97782,
+      "answer": "V",
+      "evidence": "L'inquinamento può dipendere da un funzionamento irregolare del motore"
+    },
+    {
+      "id": 97783,
+      "answer": "V",
+      "evidence": "Controlla che sia nelle condizioni migliori di consumo e di rendimento: aiuta a ridurre l'inquinamento."
+    },
+    {
+      "id": 97784,
+      "answer": "V",
+      "evidence": "Se guidi in modo da consumare meno carburante, riduci anche l'inquinamento."
+    },
+    {
+      "id": 97785,
+      "answer": "V",
+      "evidence": "Controlla anche che il filtro dell'aria non sia sporco o intasato: così l'inquinamento può ridursi."
+    },
+    {
+      "id": 97786,
+      "answer": "F",
+      "evidence": "Accelerare a fondo non lo fa scomparire"
+    },
+    {
+      "id": 97787,
+      "answer": "F",
+      "evidence": "tenere acceso il climatizzatore non lo diminuisce"
+    },
+    {
+      "id": 97788,
+      "answer": "F",
+      "evidence": "Un veicolo Euro 0 non ha inquinamento nullo."
+    },
+    {
+      "id": 97789,
+      "answer": "V",
+      "evidence": "aumenta se gli iniettori sono difettosi"
+    },
+    {
+      "id": 97790,
+      "answer": "V",
+      "evidence": "più fumo esce, più il motore inquina"
+    },
+    {
+      "id": 97791,
+      "answer": "V",
+      "evidence": "se il fumo è scuro l'inquinamento è maggiore"
+    },
+    {
+      "id": 97792,
+      "answer": "V",
+      "evidence": "può causare danni alle vie respiratorie e irritazione agli occhi"
+    },
+    {
+      "id": 97793,
+      "answer": "V",
+      "evidence": "Fa aumentare lo smog, le piogge acide e l'effetto serra"
+    },
+    {
+      "id": 97794,
+      "answer": "V",
+      "evidence": "è dovuto per la maggior parte ai gas di scarico, che nascono dalla combustione dentro il motore"
+    },
+    {
+      "id": 97795,
+      "answer": "F",
+      "evidence": "Non dipende principalmente dall'umidità dell'aria."
+    },
+    {
+      "id": 97824,
+      "answer": "V",
+      "evidence": "Guidando un veicolo con motore e marmitta modificati puoi incorrere in pesanti sanzioni amministrative."
+    },
+    {
+      "id": 97825,
+      "answer": "F",
+      "evidence": "Non puoi modificare liberamente motore e marmitta, nemmeno con l'idea di inquinare meno."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

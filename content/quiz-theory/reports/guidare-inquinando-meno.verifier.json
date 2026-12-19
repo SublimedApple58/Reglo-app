@@ -1,0 +1,177 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T01:00:42.313Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 8793,
+    "outputTokens": 1821,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0784
+  },
+  "answers": [
+    {
+      "id": 97774,
+      "answer": "V",
+      "evidence": "Parti senza accelerare di colpo"
+    },
+    {
+      "id": 97775,
+      "answer": "V",
+      "evidence": "non tenere inserita a lungo una marcia bassa quando non serve"
+    },
+    {
+      "id": 97776,
+      "answer": "V",
+      "evidence": "Nei motori a scoppio sostituisci la marmitta catalitica quando è deteriorata o esausta"
+    },
+    {
+      "id": 97777,
+      "answer": "F",
+      "evidence": "Non riducono l'inquinamento dell'aria: abbassare la pressione delle gomme, controllare spesso frizione, differenziale e ammortizzatori"
+    },
+    {
+      "id": 97778,
+      "answer": "F",
+      "evidence": "controllare spesso frizione, differenziale e ammortizzatori"
+    },
+    {
+      "id": 97779,
+      "answer": "F",
+      "evidence": "Non riducono l'inquinamento dell'aria: abbassare la pressione delle gomme"
+    },
+    {
+      "id": 97780,
+      "answer": "F",
+      "evidence": "non accelerare da fermo per tenerlo caldo"
+    },
+    {
+      "id": 97781,
+      "answer": "F",
+      "evidence": "Con la marmitta catalitica, subito dopo l'accensione, a motore ancora freddo, l'inquinamento non è minore"
+    },
+    {
+      "id": 97796,
+      "answer": "V",
+      "evidence": "Alleggerire il veicolo riduce l'inquinamento"
+    },
+    {
+      "id": 97797,
+      "answer": "V",
+      "evidence": "Inquini meno anche scegliendo veicoli elettrici, a metano o a GPL"
+    },
+    {
+      "id": 97798,
+      "answer": "V",
+      "evidence": "Se resti fermo a lungo, spegni il motore"
+    },
+    {
+      "id": 97799,
+      "answer": "V",
+      "evidence": "evitando di usare il veicolo per i tragitti brevi"
+    },
+    {
+      "id": 97800,
+      "answer": "V",
+      "evidence": "Se guidi un veicolo che emette troppi gas di scarico inquinanti puoi essere punito con una sanzione amministrativa e il ritiro della carta di circolazione"
+    },
+    {
+      "id": 97801,
+      "answer": "F",
+      "evidence": "Sistemare i bagagli sul tetto non lo riduce"
+    },
+    {
+      "id": 97802,
+      "answer": "F",
+      "evidence": "girare con le marce basse non riduce l'inquinamento"
+    },
+    {
+      "id": 97803,
+      "answer": "F",
+      "evidence": "Accelerare con la frizione premuta o con il cambio in folle non riduce l'inquinamento"
+    },
+    {
+      "id": 97804,
+      "answer": "F",
+      "evidence": "Accelerare con la frizione premuta o con il cambio in folle non riduce l'inquinamento"
+    },
+    {
+      "id": 97805,
+      "answer": "V",
+      "evidence": "Fai sostituire periodicamente il filtro dell'aria"
+    },
+    {
+      "id": 97806,
+      "answer": "V",
+      "evidence": "nei diesel fai controllare periodicamente l'alimentazione, cioè pompa di iniezione e iniettori"
+    },
+    {
+      "id": 97807,
+      "answer": "V",
+      "evidence": "Se dallo scarico esce fumo troppo scuro, fai controllare il motore"
+    },
+    {
+      "id": 97808,
+      "answer": "V",
+      "evidence": "guida in modo regolare, senza accelerare e frenare di continuo"
+    },
+    {
+      "id": 97809,
+      "answer": "F",
+      "evidence": "non dare un colpo di gas prima di abbassare la frizione"
+    },
+    {
+      "id": 97810,
+      "answer": "F",
+      "evidence": "Non portare il motore al massimo dei giri"
+    },
+    {
+      "id": 97811,
+      "answer": "F",
+      "evidence": "cambiare il filtro antipolline o il filtro dell'olio a ogni cambio di stagione"
+    },
+    {
+      "id": 97812,
+      "answer": "F",
+      "evidence": "cambiare il filtro antipolline o il filtro dell'olio a ogni cambio di stagione"
+    },
+    {
+      "id": 97813,
+      "answer": "V",
+      "evidence": "Il climatizzatore accendilo il meno possibile, solo quando serve davvero: risparmi carburante e inquini meno"
+    },
+    {
+      "id": 97814,
+      "answer": "F",
+      "evidence": "A motore freddo non premere più volte l'acceleratore"
+    },
+    {
+      "id": 97815,
+      "answer": "F",
+      "evidence": "né a fondo per scaldarlo in fretta"
+    },
+    {
+      "id": 97816,
+      "answer": "F",
+      "evidence": "Quando cambi marcia non premere a fondo l'acceleratore"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}
