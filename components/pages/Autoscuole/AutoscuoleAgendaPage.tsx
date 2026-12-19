@@ -9,7 +9,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { useAtomValue } from "jotai";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { Plus, Layers, SlidersHorizontal, Users, Link2, Send, ChevronLeft, ChevronRight, Check, AlertTriangle, LayoutGrid, Ban, GraduationCap, Search, Info, Car, Bike, Maximize2, Minimize2, ZoomIn, ZoomOut, History, X, Trash2, BookOpen, Lock, Printer, TrafficCone, Route, Truck, NotebookPen } from "lucide-react";
+import { Plus, Layers, SlidersHorizontal, Users, Link2, Send, ChevronLeft, ChevronRight, Check, AlertTriangle, LayoutGrid, Ban, GraduationCap, Search, Info, MoreHorizontal, Car, Bike, Maximize2, Minimize2, ZoomIn, ZoomOut, History, X, Trash2, BookOpen, Lock, Printer, TrafficCone, Route, Truck, NotebookPen } from "lucide-react";
 
 import { companyAtom } from "@/atoms/company.store";
 import { isConsortium } from "@/lib/services";
@@ -1149,6 +1149,8 @@ export function AutoscuoleAgendaPage({
   // sono già parametrizzati su queste costanti.
   const [viewPrefs, setViewPrefs] = React.useState<AgendaViewPrefs>(() => readAgendaViewPrefs());
   const [viewPrefsOpen, setViewPrefsOpen] = React.useState(false);
+  const [moreMenuOpen, setMoreMenuOpen] = React.useState(false);
+  const openVizAfterMenuRef = React.useRef(false);
   // Account consorzio: abilita il toggle "Visualizza per" (Istruttori/Veicoli)
   // e la vista a colonne-veicolo del prototipo. Vedi docs/features/consorzio.md.
   const company = useAtomValue(companyAtom);
@@ -2092,8 +2094,8 @@ export function AutoscuoleAgendaPage({
     setWeekStart(weekAnchor(today, viewPrefs.weekMode));
     setDayFocus(today);
   };
-  // «Oggi»: sempre al suo posto (il layout non salta); con oggi già a schermo
-  // resta attenuato e non cliccabile.
+  // «Oggi»: bottone secondario vero (filo #222 come Airbnb), sempre al suo
+  // posto; con oggi già a schermo è disabilitato con filo e testo grigi.
   const renderTodayButton = (className: string) => (
     <button
       type="button"
@@ -2101,7 +2103,7 @@ export function AutoscuoleAgendaPage({
       disabled={todayVisible}
       aria-label="Vai a oggi"
       className={cn(
-        "shrink-0 items-center justify-center rounded-full bg-[#f2f2f2] px-4 text-[13px] font-medium text-foreground transition-[background-color,opacity] duration-200 ease-out enabled:cursor-pointer enabled:hover:bg-[#e8e8e8] disabled:cursor-default disabled:opacity-40",
+        "shrink-0 items-center justify-center rounded-[12px] border border-[#222222] bg-white px-4 text-[14px] font-medium text-[#222222] transition-[background-color,border-color,color] duration-200 ease-out enabled:cursor-pointer enabled:hover:bg-[#f7f7f7] disabled:cursor-default disabled:border-[#dddddd] disabled:text-[#b0b0b0]",
         className,
       )}
       onClick={goToToday}
@@ -2423,7 +2425,7 @@ export function AutoscuoleAgendaPage({
           height: Math.max(30, durMin * PIXELS_PER_MINUTE - 2),
         }}
       >
-        <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-amber-600">
+        <div className="text-[10px] font-medium text-amber-700">
           In attesa
         </div>
         <div className="truncate text-[11px] font-semibold text-foreground">
@@ -4196,18 +4198,6 @@ export function AutoscuoleAgendaPage({
           {!isAgendaFullscreen && (
             <PageHeader
               title="Agenda"
-              subtitle={(() => {
-                const activeCount = filtered.filter((a) => a.status !== "cancelled").length;
-                const todayCount = filtered.filter((a) => {
-                  if (a.status === "cancelled") return false;
-                  const start = toDate(a.startsAt);
-                  return start >= todayNormalized && start < addDays(todayNormalized, 1);
-                }).length;
-                const periodo = viewMode === "week" ? "questa settimana" : "in giornata";
-                return viewMode === "week"
-                  ? [`${todayCount} guide oggi`, `${activeCount} ${periodo}`]
-                  : [`${activeCount} guide ${periodo}`];
-              })()}
             />
           )}
           {tabs}
@@ -4271,42 +4261,87 @@ export function AutoscuoleAgendaPage({
           {/* Strumenti secondari (legenda, visualizzazione, zoom, schermo
               intero, stampa): solo da tablet in su (design-system §8b). */}
           <div className="hidden md:contents">
-          {/* Legenda (icona info, proto) */}
-          {source?.toolbarLocked ? (
-            <LockedToolbarTip tip="legenda">
-              <Info className="size-4" strokeWidth={1.6} />
-            </LockedToolbarTip>
-          ) : (
-            <button
-              type="button"
-              title="Legenda"
-              onClick={() => setLegendOpen(true)}
-              className="flex size-[34px] shrink-0 cursor-pointer items-center justify-center rounded-full text-[#888888] transition-colors hover:bg-[#f0f0f0] hover:text-[#222222]"
-            >
-              <Info className="size-4" strokeWidth={1.6} />
-            </button>
-          )}
-
-          {/* Visualizzazione (giorni + fascia oraria) — Popover non-modale, così il
-              popover del TimePicker annidato scrolla (niente scroll-lock da Dialog). */}
+          {/* «…»: legenda, visualizzazione, zoom, schermo intero e stampa in un
+              solo menu (Airbnb tiene in vista solo i comandi principali). La
+              Visualizzazione resta un popover non modale, ancorato al «…». */}
           {source?.toolbarLocked ? (
             <LockedToolbarTip tip="viz">
-              <LayoutGrid className="size-4" strokeWidth={1.6} />
+              <MoreHorizontal className="size-[18px]" strokeWidth={1.6} />
             </LockedToolbarTip>
           ) : (
             <PopoverPrimitive.Root open={viewPrefsOpen} onOpenChange={setViewPrefsOpen} modal={false}>
-              <PopoverPrimitive.Trigger asChild>
-                <button
-                  type="button"
-                  title="Visualizzazione"
-                  className="relative flex size-[34px] shrink-0 cursor-pointer items-center justify-center rounded-full text-[#888888] transition-colors hover:bg-[#f0f0f0] hover:text-[#222222]"
+              <DropdownMenu open={moreMenuOpen} onOpenChange={setMoreMenuOpen}>
+                <PopoverPrimitive.Anchor asChild>
+                  <DropdownMenuTrigger asChild>
+                    <button
+                      type="button"
+                      title="Altre azioni"
+                      aria-label="Altre azioni"
+                      data-testid="agenda-more"
+                      className="relative flex size-[34px] shrink-0 cursor-pointer items-center justify-center rounded-full text-[#222222] transition-colors duration-200 ease-out hover:bg-[#f2f2f2] data-[state=open]:bg-[#f2f2f2]"
+                    >
+                      <MoreHorizontal className="size-[18px]" strokeWidth={1.6} />
+                      {(viewPrefs.days.length < 7 || viewPrefs.startHour !== 0 || viewPrefs.endHour !== 24 || viewPrefs.weekMode !== "classic" || columnsByVehicle) && (
+                        <span className="absolute right-1 top-1 size-[7px] rounded-full bg-[#222222]" />
+                      )}
+                    </button>
+                  </DropdownMenuTrigger>
+                </PopoverPrimitive.Anchor>
+                <DropdownMenuContent
+                  align="end"
+                  sideOffset={8}
+                  className="w-[260px]"
+                  onCloseAutoFocus={(e) => {
+                    if (!openVizAfterMenuRef.current) return;
+                    e.preventDefault();
+                    openVizAfterMenuRef.current = false;
+                    setViewPrefsOpen(true);
+                  }}
                 >
-                  <LayoutGrid className="size-4" strokeWidth={1.6} />
-                  {(viewPrefs.days.length < 7 || viewPrefs.startHour !== 0 || viewPrefs.endHour !== 24 || viewPrefs.weekMode !== "classic" || columnsByVehicle) && (
-                    <span className="absolute right-1 top-1 size-[7px] rounded-full bg-[#222222]" />
-                  )}
-                </button>
-              </PopoverPrimitive.Trigger>
+                  <DropdownMenuItem className="gap-3" onSelect={() => setLegendOpen(true)}>
+                    <Info className="size-4" strokeWidth={1.6} />
+                    Legenda
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="gap-3" onSelect={() => { openVizAfterMenuRef.current = true; }}>
+                    <LayoutGrid className="size-4" strokeWidth={1.6} />
+                    Visualizzazione
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="gap-3" onSelect={() => setPrintOpen(true)}>
+                    <Printer className="size-4" strokeWidth={1.6} />
+                    Stampa agenda
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="gap-3" onSelect={toggleAgendaFullscreen}>
+                    {isAgendaFullscreen ? <Minimize2 className="size-4" strokeWidth={1.6} /> : <Maximize2 className="size-4" strokeWidth={1.6} />}
+                    {isAgendaFullscreen ? "Esci da schermo intero" : "Schermo intero"}
+                  </DropdownMenuItem>
+                  {/* Zoom verticale: altezza righe orarie, persistito. Bottoni veri
+                      (non voci) così il menu resta aperto mentre si regola. */}
+                  <div className="mt-1 flex items-center gap-3 border-t border-[#ebebeb] px-3 pb-1 pt-2">
+                    <span className="flex-1 text-[14px] text-[#222222]">Altezza righe</span>
+                    <button
+                      type="button"
+                      aria-label="Riduci altezza righe"
+                      onClick={() => setAgendaZoom((z) => z - AGENDA_ZOOM_STEP)}
+                      disabled={agendaZoom <= AGENDA_ZOOM_MIN}
+                      className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-[#b0b0b0] text-[#222222] transition-[border-color,opacity] duration-200 hover:border-[#222222] disabled:cursor-default disabled:opacity-30 disabled:hover:border-[#b0b0b0]"
+                    >
+                      <ZoomOut className="size-4" strokeWidth={1.6} />
+                    </button>
+                    <span className="min-w-[38px] select-none text-center text-[14px] tabular-nums text-[#222222]">
+                      {Math.round(agendaZoom * 100)}%
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Aumenta altezza righe"
+                      onClick={() => setAgendaZoom((z) => z + AGENDA_ZOOM_STEP)}
+                      disabled={agendaZoom >= AGENDA_ZOOM_MAX}
+                      className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-[#b0b0b0] text-[#222222] transition-[border-color,opacity] duration-200 hover:border-[#222222] disabled:cursor-default disabled:opacity-30 disabled:hover:border-[#b0b0b0]"
+                    >
+                      <ZoomIn className="size-4" strokeWidth={1.6} />
+                    </button>
+                  </div>
+                </DropdownMenuContent>
+              </DropdownMenu>
               <PopoverPrimitive.Portal>
                 <PopoverPrimitive.Content
                   align="end"
@@ -4448,71 +4483,6 @@ export function AutoscuoleAgendaPage({
                 </PopoverPrimitive.Content>
               </PopoverPrimitive.Portal>
             </PopoverPrimitive.Root>
-          )}
-
-          {/* Zoom verticale: altezza righe orarie, persistito (vista normale + fullscreen) */}
-          {source?.toolbarLocked ? (
-            <LockedToolbarTip tip="zoom" className="gap-1 rounded-full border border-[#eeeeee] px-2">
-              <ZoomOut className="size-4" strokeWidth={1.7} />
-              <span className="select-none text-[12px] font-semibold tabular-nums">100%</span>
-              <ZoomIn className="size-4" strokeWidth={1.7} />
-            </LockedToolbarTip>
-          ) : (
-          <div className="flex h-[34px] shrink-0 items-center gap-0.5 rounded-full border border-[#eeeeee] px-1">
-            <button
-              type="button"
-              title="Riduci altezza righe (agenda più compatta)"
-              onClick={() => setAgendaZoom((z) => z - AGENDA_ZOOM_STEP)}
-              disabled={agendaZoom <= AGENDA_ZOOM_MIN}
-              className="flex size-7 cursor-pointer items-center justify-center rounded-full text-[#555] transition-colors hover:bg-[#f2f2f2] disabled:cursor-default disabled:opacity-40"
-            >
-              <ZoomOut className="size-4" strokeWidth={1.7} />
-            </button>
-            <span className="min-w-[40px] select-none text-center text-[12px] font-semibold tabular-nums text-[#555]">
-              {Math.round(agendaZoom * 100)}%
-            </span>
-            <button
-              type="button"
-              title="Aumenta altezza righe"
-              onClick={() => setAgendaZoom((z) => z + AGENDA_ZOOM_STEP)}
-              disabled={agendaZoom >= AGENDA_ZOOM_MAX}
-              className="flex size-7 cursor-pointer items-center justify-center rounded-full text-[#555] transition-colors hover:bg-[#f2f2f2] disabled:cursor-default disabled:opacity-40"
-            >
-              <ZoomIn className="size-4" strokeWidth={1.7} />
-            </button>
-          </div>
-          )}
-
-          {/* Schermo intero */}
-          {source?.toolbarLocked ? (
-            <LockedToolbarTip tip="full">
-              <Maximize2 className="size-4" strokeWidth={1.6} />
-            </LockedToolbarTip>
-          ) : (
-            <button
-              type="button"
-              title={isAgendaFullscreen ? "Esci da schermo intero" : "Schermo intero"}
-              onClick={toggleAgendaFullscreen}
-              className="flex size-[34px] shrink-0 cursor-pointer items-center justify-center rounded-full text-[#888888] transition-colors hover:bg-[#f0f0f0] hover:text-[#222222]"
-            >
-              {isAgendaFullscreen ? <Minimize2 className="size-4" strokeWidth={1.6} /> : <Maximize2 className="size-4" strokeWidth={1.6} />}
-            </button>
-          )}
-
-          {/* Stampa agenda — anteprima PDF della vista corrente */}
-          {source?.toolbarLocked ? (
-            <LockedToolbarTip tip="stampa">
-              <Printer className="size-4" strokeWidth={1.6} />
-            </LockedToolbarTip>
-          ) : (
-            <button
-              type="button"
-              title="Stampa agenda"
-              onClick={() => setPrintOpen(true)}
-              className="flex size-[34px] shrink-0 cursor-pointer items-center justify-center rounded-full text-[#888888] transition-colors hover:bg-[#f0f0f0] hover:text-[#222222]"
-            >
-              <Printer className="size-4" strokeWidth={1.6} />
-            </button>
           )}
 
           </div>
@@ -5064,7 +5034,7 @@ export function AutoscuoleAgendaPage({
                         // Con la riga in più tutte le colonne partono dall'alto:
                         // giorno e data restano allineati fra colonne.
                         weekHasDayNotes ? "h-[70px] justify-start pt-[7px]" : "h-[52px] justify-center",
-                        isDayHoliday ? "bg-[#fffcf0]" : isWeekendDay ? "bg-[#fafafa]" : "bg-white",
+                        "bg-white",
                       )}
                       style={{ gridColumn: `span ${instrCount}` }}
                       onClick={() => { setDayFocus(normalizeDay(day)); setViewMode("day"); }}
@@ -5073,7 +5043,7 @@ export function AutoscuoleAgendaPage({
                         setDayHeaderMenu({ x: e.clientX, y: e.clientY, day: normalizeDay(day) });
                       }}
                     >
-                      <span className={cn("text-[10px] font-semibold uppercase tracking-[0.5px]", isDayHoliday ? "text-amber-500" : "text-[#aaaaaa]")}>
+                      <span className={cn("text-[12px] capitalize leading-none", isDayHoliday ? "text-amber-600" : "text-[#6a6a6a]")}>
                         {day.toLocaleDateString("it-IT", { weekday: "short" })}
                       </span>
                       {/* REG-631: il mese su ogni colonna («lun 16 nov»): il
@@ -5082,14 +5052,14 @@ export function AutoscuoleAgendaPage({
                         data-testid="agenda-day-date"
                         className={cn(
                           "flex h-[26px] items-baseline justify-center gap-[3px] rounded-full px-2 leading-[26px]",
-                          isDayToday ? "bg-[#222222] text-white" : isDayHoliday ? "text-amber-600" : isWeekendDay ? "text-[#999999]" : "text-foreground",
+                          isDayToday ? "bg-brand text-brand-on" : isDayHoliday ? "text-amber-600" : isWeekendDay ? "text-[#999999]" : "text-foreground",
                         )}
                       >
-                        <span className="text-[13px] font-semibold tabular-nums">{day.getDate()}</span>
+                        <span className="text-[14px] font-medium tabular-nums">{day.getDate()}</span>
                         <span
                           className={cn(
                             "text-[11px] font-medium",
-                            isDayToday ? "text-white/70" : isDayHoliday ? "text-amber-500" : "text-[#9a9a9a]",
+                            isDayToday ? "text-brand-on/70" : isDayHoliday ? "text-amber-500" : "text-[#9a9a9a]",
                           )}
                         >
                           {day.toLocaleDateString("it-IT", { month: "short" })}
@@ -5103,11 +5073,11 @@ export function AutoscuoleAgendaPage({
                       ) : isDayHoliday && weekHasDayNotes ? (
                         // Nome del festivo nella stessa riga della nota, ma in
                         // ambra maiuscolo: mai sovrapposto al giorno.
-                        <span title={dayHolidayLabel || "Festivo"} className="mt-[5px] block max-w-[calc(100%-10px)] truncate text-[9px] font-semibold uppercase leading-none tracking-[0.4px] text-amber-500">
-                          {dayHolidayLabel || "festivo"}
+                        <span title={dayHolidayLabel || "Festivo"} className="mt-[5px] block max-w-[calc(100%-10px)] truncate text-[11px] leading-none text-amber-600">
+                          {dayHolidayLabel || "Festivo"}
                         </span>
                       ) : isDayHoliday ? (
-                        <span className="absolute right-1.5 top-1 text-[9px] font-semibold uppercase tracking-[0.3px] text-amber-500">festivo</span>
+                        <span className="absolute right-1.5 top-1 text-[11px] text-amber-600">Festivo</span>
                       ) : null}
                     </div>
                   );
@@ -5126,7 +5096,7 @@ export function AutoscuoleAgendaPage({
                           </div>
                         ) : (
                           <UserPhotoCircle instructorId={instr.instructorId} size={20}>
-                            <div className={cn("flex size-5 items-center justify-center rounded-full text-[8px] font-semibold", tint.avatarClass)} style={tint.avatarStyle}>{initials}</div>
+                            <div className="flex size-5 items-center justify-center rounded-full bg-[#222222] text-[8px] font-medium text-white">{initials}</div>
                           </UserPhotoCircle>
                         )}
                         {/* w-0 + min-w-full: l'etichetta NON contribuisce alla larghezza
@@ -5212,7 +5182,7 @@ export function AutoscuoleAgendaPage({
               {/* Calendar body */}
               <div className="min-w-max" style={{ display: "grid", gridTemplateColumns: fsCols(totalCols) ?? `56px repeat(${totalCols}, minmax(80px, 1fr))` }}>
                 {/* Time gutter — sticky left (sticky basta come containing block per gli hour-mark assoluti; niente `relative` che sovrascriverebbe lo sticky) */}
-                <div className="sticky left-0 z-40 border-r border-[#eeeeee] bg-[#fafafa]" style={{ height: calendarHeight }}>
+                <div className="sticky left-0 z-40 border-r border-[#ebebeb] bg-white" style={{ height: calendarHeight }}>
                   {hourMarks.map((hour) => (
                     <div key={hour} className="absolute left-0 right-0 flex items-start" style={{ top: (hour - DAY_START_HOUR) * 60 * PIXELS_PER_MINUTE }}>
                       <span className={cn("w-full pr-2 text-right text-[11px] font-semibold leading-none text-[#525252]", hourUnderNowLabel(hour, true) && "invisible")}>{`${pad(hour)}:00`}</span>
@@ -5225,7 +5195,8 @@ export function AutoscuoleAgendaPage({
                     if (mins < 0 || mins > totalMinutes) return null;
                     return (
                       <div className="absolute left-0 right-0 z-20 flex items-center" style={{ top: mins * PIXELS_PER_MINUTE }}>
-                        <span className="w-full pr-1 text-right text-[10px] font-semibold tabular-nums text-red-500">{`${pad(now.getHours())}:${pad(now.getMinutes())}`}</span>
+                        <span className="w-full pr-3 text-right text-[11px] font-medium tabular-nums text-[#222222]">{`${pad(now.getHours())}:${pad(now.getMinutes())}`}</span>
+                        <span className="absolute -right-[5px] size-[9px] rounded-full bg-brand" />
                       </div>
                     );
                   })()}
@@ -5305,7 +5276,7 @@ export function AutoscuoleAgendaPage({
                         {/* Now line */}
                         {showNowLine && (
                           <div className="pointer-events-none absolute left-0 right-0 z-20 flex items-center" style={{ top: nowMinutes * PIXELS_PER_MINUTE }}>
-                                                        <span className="h-px flex-1 bg-red-500/70" />
+                                                        <span className="h-[2px] flex-1 bg-brand" />
                           </div>
                         )}
                         {/* Appointments */}
@@ -5387,7 +5358,7 @@ export function AutoscuoleAgendaPage({
                                 >
                                   <div className={cn("flex h-full flex-col overflow-hidden rounded-[8px] p-1", isCompact ? "p-0.5" : "", isTinyInstr ? "justify-center py-0 [&>*:not([data-agenda-name])]:hidden" : "")}>
                                     {consortiumStatusLabel(item.status, statusMeta) ? (
-                                      <div className="truncate text-[8px] font-semibold uppercase tracking-[0.06em] opacity-80">
+                                      <div className="truncate text-[9px] font-medium opacity-80">
                                         {consortiumStatusLabel(item.status, statusMeta)}
                                       </div>
                                     ) : null}
@@ -5403,7 +5374,7 @@ export function AutoscuoleAgendaPage({
                                       <div className={cn("truncate text-[8.5px] font-medium", isExamInstr ? "text-violet-700/80" : "text-foreground/60")} data-agenda-vehicle>{vehicleLabelInstr}</div>
                                     ) : null}
                                     {motoTypeLabelInstr ? (
-                                      <span className="mt-0.5 inline-flex max-w-full items-center gap-0.5 rounded-full bg-white/70 px-1.5 py-[1px] text-[8px] font-semibold uppercase tracking-wide text-[#333333]">
+                                      <span className="mt-0.5 inline-flex max-w-full items-center gap-0.5 text-[9px] text-foreground/70">
                                         <MotoTypeIconInstr className="size-2.5 shrink-0" strokeWidth={2.4} aria-hidden />
                                         <span className="truncate">{motoTypeLabelInstr}</span>
                                       </span>
@@ -5417,7 +5388,7 @@ export function AutoscuoleAgendaPage({
                               </DropdownMenuTrigger>
                               <DropdownMenuContent align="start" side="right" sideOffset={8} className="w-72 overflow-visible border-0 bg-transparent p-0 shadow-none"><DraggableEventPanel>
                                 <div className="space-y-2">
-                                  <div className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Evento</div>
+                                  <div className="text-[15px] font-semibold text-[#222222]">Evento</div>
                                   <div className="rounded-xl border border-border bg-white p-3">
                                     <div className="text-sm font-semibold text-foreground">{formatStudentName(item.student, studentNameOrder)}</div>
                                     <div className="mt-1 text-xs text-muted-foreground">{formatEventType(item.type)} · {formatTimeRange(start, end)}</div>
@@ -5700,7 +5671,7 @@ export function AutoscuoleAgendaPage({
             if (dayExams.length === 0) return null;
             return (
               <div className="mb-2 flex flex-wrap items-center gap-1.5 rounded-xl border border-violet-100 bg-[#faf8ff] px-3 py-2">
-                <span className="mr-0.5 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-violet-400">
+                <span className="mr-0.5 flex items-center gap-1 text-[12px] font-medium text-violet-500">
                   <GraduationCap className="size-3.5" /> Esami
                 </span>
                 {dayExams.map((eg) => {
@@ -5768,7 +5739,7 @@ export function AutoscuoleAgendaPage({
                       </div>
                     ) : (
                       <UserPhotoCircle instructorId={instr.id} size={32}>
-                        <div className={cn("flex size-8 items-center justify-center rounded-full text-[11px] font-semibold", tint.avatarClass)} style={tint.avatarStyle}>
+                        <div className="flex size-8 items-center justify-center rounded-full bg-[#222222] text-[12px] font-medium text-white">
                           {initials}
                         </div>
                       </UserPhotoCircle>
@@ -5776,7 +5747,7 @@ export function AutoscuoleAgendaPage({
                     {/* w-0 + min-w-full: vedi commento gemello nella vista settimana
                         (i nomi veicolo lunghi non devono allargare la traccia). */}
                     <div className="w-0 min-w-full px-1">
-                      <span className="block truncate text-center text-[12px] font-medium text-[#444444]">{instr.name}</span>
+                      <span className="block truncate text-center text-[12px] text-[#222222]">{instr.name}</span>
                     </div>
                   </div>
                 );
@@ -5796,7 +5767,7 @@ export function AutoscuoleAgendaPage({
             }}
           >
             {/* Time gutter — sticky left (resta ancorato anche con scroll orizzontale in fullscreen; sticky fa da containing block per gli hour-mark assoluti) */}
-            <div className="sticky left-0 z-20 border-r border-[#eeeeee] bg-[#fafafa]" style={{ height: calendarHeight }}>
+            <div className="sticky left-0 z-20 border-r border-[#ebebeb] bg-white" style={{ height: calendarHeight }}>
               {hourMarks.map((hour) => (
                 <div
                   key={hour}
@@ -5821,9 +5792,10 @@ export function AutoscuoleAgendaPage({
                     className="absolute left-0 right-0 z-20 flex items-center"
                     style={{ top: mins * PIXELS_PER_MINUTE }}
                   >
-                    <span className="w-full pr-1 text-right text-[10px] font-semibold tabular-nums text-red-500">
+                    <span className="w-full pr-3 text-right text-[11px] font-medium tabular-nums text-[#222222]">
                       {`${pad(now.getHours())}:${pad(now.getMinutes())}`}
                     </span>
+                    <span className="absolute -right-[5px] size-[9px] rounded-full bg-brand" />
                   </div>
                 );
               })()}
@@ -5894,13 +5866,13 @@ export function AutoscuoleAgendaPage({
                         style={{ top: (hour - DAY_START_HOUR) * 60 * PIXELS_PER_MINUTE }}
                       />
                     ))}
-                    {/* Red "now" line */}
+                    {/* Linea dell'ora attuale: lime pieno (mai rosso) */}
                     {showNowLine && (
                       <div
                         className="pointer-events-none absolute left-0 right-0 z-20 flex items-center"
                         style={{ top: nowMinutes * PIXELS_PER_MINUTE }}
                       >
-                                                <span className="h-[1.5px] flex-1 bg-red-500" />
+                                                <span className="h-[2px] flex-1 bg-brand" />
                       </div>
                     )}
                     {/* Appointments for this instructor */}
@@ -6057,7 +6029,7 @@ export function AutoscuoleAgendaPage({
                                     </div>
                                   ) : null}
                                   {showMotoDay ? (
-                                    <span className="mt-0.5 inline-flex h-[14px] max-w-full shrink-0 items-center gap-1 self-start rounded-full bg-white/70 px-1.5 text-[9px] font-semibold uppercase leading-none tracking-wide text-[#333333]">
+                                    <span className="mt-0.5 inline-flex max-w-full shrink-0 items-center gap-1 self-start text-[10px] leading-none text-foreground/70">
                                       <MotoTypeIconDay className="size-3 shrink-0" strokeWidth={2.4} aria-hidden />
                                       <span className="truncate">{motoTypeLabelDay}</span>
                                     </span>
@@ -6078,7 +6050,7 @@ export function AutoscuoleAgendaPage({
                             className="w-72 overflow-visible border-0 bg-transparent p-0 shadow-none"
                           ><DraggableEventPanel>
                             <div className="space-y-2">
-                              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Evento</div>
+                              <div className="text-[15px] font-semibold text-[#222222]">Evento</div>
                               <div className="rounded-xl border border-border bg-white p-3">
                                 <div className="text-sm font-semibold text-foreground">{formatStudentName(item.student, studentNameOrder)}</div>
                                 <div className="mt-1 text-xs text-muted-foreground">{formatEventType(item.type)} · {formatTimeRange(start, end)}</div>
@@ -7085,7 +7057,7 @@ export function AutoscuoleAgendaPage({
           <div className="px-6 py-5 space-y-5">
             {/* Guide normali: voci del criterio attivo, coi colori personalizzati */}
             <div>
-              <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground/70">
+              <p className="mb-2.5 text-[14px] font-semibold text-[#222222]">
                 {agendaColorCriterion === "patente" ? "Guide normali — per patente" : "Guide normali — per durata"}
               </p>
               <div className="space-y-1.5">
@@ -7115,7 +7087,7 @@ export function AutoscuoleAgendaPage({
               (exc) => exc.criteria.includes(agendaColorCriterion) && agendaColorExceptions[exc.key],
             ) && (
               <div>
-                <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground/70">Eccezioni</p>
+                <p className="mb-2.5 text-[14px] font-semibold text-[#222222]">Eccezioni</p>
                 <div className="space-y-1.5">
                   {AGENDA_COLOR_EXCEPTIONS.filter(
                     (exc) => exc.criteria.includes(agendaColorCriterion) && agendaColorExceptions[exc.key],
@@ -7144,7 +7116,7 @@ export function AutoscuoleAgendaPage({
               </div>
             )}
             <div>
-              <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground/70">Per tipo &amp; stato</p>
+              <p className="mb-2.5 text-[14px] font-semibold text-[#222222]">Per tipo &amp; stato</p>
               <div className="space-y-1.5">
                 {[
                   { label: "Esame", className: "bg-[#F5F0FF] shadow-[0_3px_8px_rgba(139,92,246,0.35)]" },
@@ -8799,7 +8771,7 @@ function SummaryRow({ label, value }: { label: string; value: string }) {
 }
 
 /**
- * Intestazione colonna giorno del redesign Airbnb: DOW 10px uppercase +
+ * Intestazione colonna giorno del redesign Airbnb: giorno 12px in minuscolo +
  * numero in cerchio 34px (oggi = pieno scuro), festivo con sole ambra.
  */
 // Blocchi-guida finti per colonna (minuti dall'inizio della finestra visibile):
@@ -8829,7 +8801,7 @@ function AgendaGridSkeleton({ columns }: { columns: number }) {
     >
       {/* Day headers */}
       <div className="grid border-b border-[#eeeeee]" style={{ gridTemplateColumns }}>
-        <div className="border-r border-[#eeeeee] bg-[#fafafa]" />
+        <div className="border-r border-[#ebebeb] bg-white" />
         {Array.from({ length: columns }).map((_, index) => (
           <div key={index} className="flex flex-col items-center gap-1.5 border-l border-[#eeeeee] py-2">
             <Skeleton className="h-2 w-7 rounded-full" />
@@ -8839,7 +8811,7 @@ function AgendaGridSkeleton({ columns }: { columns: number }) {
       </div>
       {/* Body: time gutter + columns */}
       <div className="relative grid h-full" style={{ gridTemplateColumns }}>
-        <div className="relative border-r border-[#eeeeee] bg-[#fafafa]">
+        <div className="relative border-r border-[#ebebeb] bg-white">
           {hourRows.map((row) => (
             <div
               key={row}
@@ -8891,22 +8863,22 @@ function AgendaDayHeader({
     <div
       className={cn(
         "relative flex h-16 flex-col items-center justify-center gap-0.5 border-l border-[#eeeeee]",
-        isHoliday ? "bg-[#fffcf0]" : isWeekend ? "bg-[#fafafa]" : "bg-white",
+        "bg-white",
       )}
     >
       <div
         className={cn(
-          "text-[10px] font-semibold uppercase tracking-[0.5px]",
-          isHoliday ? "text-amber-500" : "text-[#aaaaaa]",
+          "text-[12px] capitalize leading-none",
+          isHoliday ? "text-amber-600" : "text-[#6a6a6a]",
         )}
       >
         {day.toLocaleDateString("it-IT", { weekday: "short" })}
       </div>
       <div
         className={cn(
-          "flex size-[34px] items-center justify-center rounded-full text-[17px] font-semibold",
+          "flex size-[34px] items-center justify-center rounded-full text-[17px] font-medium",
           isToday
-            ? "bg-[#222222] text-white"
+            ? "bg-brand text-brand-on"
             : isHoliday
               ? "text-amber-600"
               : isWeekend
@@ -8917,8 +8889,8 @@ function AgendaDayHeader({
         {day.getDate()}
       </div>
       {isHoliday ? (
-        <span className="absolute right-2 top-1.5 text-[9px] font-semibold uppercase tracking-[0.3px] text-amber-500">
-          festivo
+        <span className="absolute right-2 top-1.5 text-[11px] text-amber-600">
+          Festivo
         </span>
       ) : null}
     </div>
