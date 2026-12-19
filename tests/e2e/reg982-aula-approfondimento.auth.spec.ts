@@ -207,6 +207,8 @@ test("quiz in classe, tutte insieme: «Rivedi le domande» accanto all'approfond
     expect((await (await api()).json()).data.status).toBe("ENDED");
   } finally {
     await phoneCtx.close();
-    await page.getByRole("button", { name: /Chiudi il quiz|Termina il quiz/ }).last().click().catch(() => {});
+    // Dall'approfondimento si torna a «Com'è andata», da lì si chiude.
+    await page.getByRole("button", { name: "Com'è andata" }).click({ timeout: 5_000 }).catch(() => {});
+    await page.getByRole("button", { name: /Chiudi il quiz|Termina il quiz/ }).last().click({ timeout: 10_000 }).catch(() => {});
   }
 });
