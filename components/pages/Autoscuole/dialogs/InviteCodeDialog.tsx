@@ -17,7 +17,7 @@ const KEY_PATH =
   "M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z";
 
 const CHIP_BUTTON =
-  "flex h-8 min-w-[72px] shrink-0 cursor-pointer select-none items-center justify-center rounded-[8px] border border-[#d4d4d4] bg-[#f0f0f0] px-3 text-[13px] font-semibold text-[#111111] transition-[background] duration-150 hover:bg-[#e6e6e6]";
+  "flex h-8 min-w-[72px] shrink-0 cursor-pointer select-none items-center justify-center rounded-[8px] border border-[#d4d4d4] bg-[#f0f0f0] px-3 text-[13px] font-semibold text-[#222222] transition-[background] duration-150 hover:bg-[#e6e6e6]";
 
 type AutonomousInstructor = { id: string; name: string; inviteCode: string | null };
 
@@ -32,7 +32,7 @@ const SLIDE = "transition-[opacity,transform] duration-200 ease-out";
 
 function EyeIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111111" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222222" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d="M2.1 12.3a1 1 0 0 1 0-.6C3.5 7.9 7.4 5 12 5s8.5 2.9 9.9 6.7a1 1 0 0 1 0 .6C20.5 16.1 16.6 19 12 19s-8.5-2.9-9.9-6.7Z" />
       <circle cx="12" cy="12" r="3" />
     </svg>
@@ -41,7 +41,7 @@ function EyeIcon() {
 
 function CopyIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111111" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222222" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <rect x="8" y="8" width="13" height="13" rx="2.5" />
       <path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" />
     </svg>
@@ -50,7 +50,7 @@ function CopyIcon() {
 
 function CheckIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111111" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222222" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d="M5 12.5l4.5 4.5L19 7.5" />
     </svg>
   );
@@ -193,7 +193,7 @@ export function InviteCodeDialog({
           height={88}
           className="mx-auto mb-5 block size-[88px] object-contain"
         />
-        <DialogTitle className="mb-1.5 text-[22px] font-bold leading-[normal] tracking-[-0.3px] text-[#222222]">
+        <DialogTitle className="mb-1.5 text-[22px] font-semibold leading-[normal] tracking-[-0.3px] text-[#222222]">
           Chiave di accesso
         </DialogTitle>
         <DialogDescription className="mb-7 text-[14px] font-medium leading-[1.5] text-[#6a6a6a]">
@@ -221,7 +221,7 @@ export function InviteCodeDialog({
             <span className="hidden text-[12px] font-medium leading-[normal] text-[#929292] min-[400px]:inline">Il tuo codice</span>
           </div>
           <div className="flex items-center gap-3">
-            <span data-testid="invite-code-value" className="text-[18px] font-bold leading-[normal] tracking-[2px] text-[#222222]">
+            <span data-testid="invite-code-value" className="text-[18px] font-semibold leading-[normal] tracking-[2px] text-[#222222]">
               {inviteCode}
             </span>
             <button type="button" onClick={() => inviteCode && onCopy(inviteCode)} className={CHIP_BUTTON}>
@@ -274,7 +274,7 @@ export function InviteCodeDialog({
             <div className="h-px bg-[#222222]" />
           </a>
           <div className="min-w-0 flex-1">
-            <div className="mb-[3px] text-[14px] font-bold leading-[normal] text-[#222222]">QR per gli allievi</div>
+            <div className="mb-[3px] text-[14px] font-semibold leading-[normal] text-[#222222]">QR per gli allievi</div>
             <div className="text-[12px] font-medium leading-[1.5] text-[#6a6a6a]">
               Foglio A4 con i QR per scaricare l&apos;app. Stampalo e appendilo in sede.
             </div>
@@ -285,7 +285,7 @@ export function InviteCodeDialog({
               height="14"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#111111"
+              stroke="#222222"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -301,7 +301,7 @@ export function InviteCodeDialog({
 
         {/* Note sulla distribuzione */}
         <div className="rounded-[10px] border border-[#f0e060] bg-[#fffce0] px-[18px] py-4 text-left">
-          <div className="mb-1.5 text-[12px] font-bold leading-[normal] text-[#7a6a00]">Note sulla distribuzione</div>
+          <div className="mb-1.5 text-[12px] font-semibold leading-[normal] text-[#7a6a00]">Note sulla distribuzione</div>
           <div className="text-[12px] font-medium leading-[1.6] text-[#7a6a00]">
             Reglo declina ogni responsabilità per distribuzioni improprie del codice che comportino l&apos;esposizione
             dei dati di accesso a terzi:{" "}

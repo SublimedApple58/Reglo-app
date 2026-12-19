@@ -163,11 +163,11 @@ export function InstructorQrCardDialog({
     cn(
       "flex-1 cursor-pointer select-none rounded-full px-2 py-[9px] text-center text-[13px] leading-[normal] transition-colors duration-200 ease-out",
       selected
-        ? "bg-[#1e1e1e] font-semibold text-white shadow-clay-ink-sm"
+        ? "bg-[#222222] font-semibold text-white shadow-clay-ink-sm"
         : "bg-transparent font-medium text-[#6a6a6a] hover:bg-[#f2f2f2]",
     );
 
-  const cutLabel = "absolute items-center gap-1.5 bg-white px-2.5 text-[12px] font-bold uppercase tracking-[0.4px] text-[#6f6f7c]";
+  const cutLabel = "absolute items-center gap-1.5 bg-white px-2.5 text-[12px] font-semibold uppercase tracking-[0.4px] text-[#6f6f7c]";
 
   return createPortal(
     <>
@@ -195,7 +195,7 @@ export function InstructorQrCardDialog({
             </svg>
           </button>
 
-          <div className="text-center text-[22px] font-bold leading-[normal] tracking-[-0.3px] text-[#222222]">
+          <div className="text-center text-[22px] font-semibold leading-[normal] tracking-[-0.3px] text-[#222222]">
             Card QR — {instructorName}
           </div>
 
@@ -224,7 +224,7 @@ export function InstructorQrCardDialog({
                 <span
                   className={cn(
                     "block h-[38px] w-14 overflow-hidden rounded-[8px] border-2 bg-cover bg-center",
-                    f.key === film.key ? "border-[#111111]" : "border-transparent",
+                    f.key === film.key ? "border-[#222222]" : "border-transparent",
                   )}
                   style={{ backgroundImage: `url(${f.src})` }}
                 />
@@ -289,9 +289,9 @@ export function InstructorQrCardDialog({
               variant="outline"
               size="bare"
               onClick={printCard}
-              className="h-12 select-none gap-2 px-[26px] text-[14px] leading-[normal] text-[#111111]"
+              className="h-12 select-none gap-2 px-[26px] text-[14px] leading-[normal] text-[#222222]"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111111" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#222222" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="M7 8V4.5A1.5 1.5 0 0 1 8.5 3h7A1.5 1.5 0 0 1 17 4.5V8" />
                 <path d="M7 16H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" />
                 <rect x="7" y="13" width="10" height="8" rx="1.5" />

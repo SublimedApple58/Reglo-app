@@ -162,7 +162,7 @@ export function RangeCalendar({
           ) : (
             <div className="w-[22px]" />
           )}
-          <div className="text-[14px] font-bold text-[#222]">
+          <div className="text-[14px] font-semibold text-[#222]">
             {MONTHS[m]} {y}
           </div>
           {showNext ? (

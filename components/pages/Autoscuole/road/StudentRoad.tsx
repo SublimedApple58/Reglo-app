@@ -131,7 +131,7 @@ export function StudentRoadCard({
       >
         <RoadVoidArt />
         <div className="flex min-w-0 flex-1 flex-col justify-center py-1.5 pr-1.5">
-          <b className="block text-[16px] font-semibold tracking-[-0.2px] text-[#111111]">
+          <b className="block text-[16px] font-semibold tracking-[-0.2px] text-[#222222]">
             Ancora nessuna guida con Road
           </b>
           <span className="mt-[5px] block text-[13.5px] leading-[1.45] text-[#6a6a6a]">
@@ -167,7 +167,7 @@ export function StudentRoadCard({
       >
         <span
           className={cn(
-            "relative block shrink-0 overflow-hidden rounded-[16px] bg-[#f4f1ea] transition-[width,height,margin,opacity] duration-[280ms]",
+            "relative block shrink-0 overflow-hidden rounded-[16px] bg-[#f7f7f7] transition-[width,height,margin,opacity] duration-[280ms]",
             EASE_CSS,
             open ? "mr-0 h-0 w-0 opacity-0" : "mr-4 h-[150px] w-[190px] opacity-100",
           )}
@@ -184,7 +184,7 @@ export function StudentRoadCard({
             {trend ? (
               <span data-testid="student-road-trend">
                 Ultime {trend.n} guide:{" "}
-                <b className="font-semibold text-[#111111]">
+                <b className="font-semibold text-[#222222]">
                   {trend.from === trend.to
                     ? `${trend.to} ${trend.to === 1 ? "errore" : "errori"} a guida`
                     : `da ${trend.from} a ${trend.to} ${trend.to === 1 ? "errore" : "errori"}`}
@@ -193,11 +193,11 @@ export function StudentRoadCard({
             ) : (
               <span />
             )}
-            {open ? <ChevronDown className="size-[18px] rotate-180 text-[#111111]" strokeWidth={2.2} /> : null}
+            {open ? <ChevronDown className="size-[18px] rotate-180 text-[#222222]" strokeWidth={2.2} /> : null}
           </span>
           {!open ? (
             <span className="mt-auto flex items-center gap-2 border-t border-[#efefef] pt-[11px] text-[13.5px]">
-              <b className="shrink-0 whitespace-nowrap font-semibold text-[#111111]">
+              <b className="shrink-0 whitespace-nowrap font-semibold text-[#222222]">
                 {hotspots.length ? "Dove sbaglia" : "Tutti i percorsi"}
               </b>
               {hotspots.length ? (
@@ -228,14 +228,14 @@ export function StudentRoadCard({
 
       <Fold open={open}>
         <div className="px-3 pb-1.5 pt-1">
-          <div className="relative h-[300px] overflow-hidden rounded-[16px] bg-[#f4f1ea]">
+          <div className="relative h-[300px] overflow-hidden rounded-[16px] bg-[#f7f7f7]">
             {bigMounted ? <AllRoutesMap items={items} hotspots={hotspots} variant="full" /> : null}
           </div>
 
           {hotspots.length ? (
             <>
               <div className="mb-0.5 mt-[18px] flex items-center justify-between gap-3 px-1.5">
-                <h3 className="text-[17px] font-semibold tracking-[-0.2px] text-[#111111]">Dove sbaglia</h3>
+                <h3 className="text-[17px] font-semibold tracking-[-0.2px] text-[#222222]">Dove sbaglia</h3>
                 <Link href={roadViewHref(locale, "hotspots")} onClick={rememberPrev} className={lessonCapsuleClass}>
                   Punti critici
                 </Link>
@@ -245,13 +245,13 @@ export function StudentRoadCard({
                   const match = company.find(h);
                   const body = (
                     <>
-                      <span className="grid size-6 place-items-center rounded-full bg-[#111111] text-[12px] font-semibold text-white">
+                      <span className="grid size-6 place-items-center rounded-full bg-[#222222] text-[12px] font-semibold text-white">
                         {i + 1}
                       </span>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={roadMarkerSymbol(h.kind)} alt="" className="size-[38px] object-contain" />
                       <span className="min-w-0">
-                        <b className="block truncate text-[15px] font-semibold text-[#111111]">{h.street ?? h.label}</b>
+                        <b className="block truncate text-[15px] font-semibold text-[#222222]">{h.street ?? h.label}</b>
                         <span className="block truncate text-[13px] text-[#6a6a6a]">
                           {h.label}
                           {match && match.students > 1 ? ` · ci sbagliano anche altri ${match.students - 1}` : ""}
@@ -259,7 +259,7 @@ export function StudentRoadCard({
                         </span>
                       </span>
                       <span className="text-right text-[13px] tabular-nums text-[#6a6a6a]">
-                        <b className="block text-[17px] font-semibold text-[#111111]">{h.errors}</b>
+                        <b className="block text-[17px] font-semibold text-[#222222]">{h.errors}</b>
                         {h.errors === 1 ? "volta" : "volte"}
                       </span>
                     </>
@@ -290,7 +290,7 @@ export function StudentRoadCard({
             href={roadViewHref(locale, "history", { student: studentId, days: "all" })}
             onClick={rememberPrev}
             data-testid="student-road-all"
-            className="flex items-center justify-between px-1.5 py-3.5 text-[14.5px] font-semibold text-[#111111]"
+            className="flex items-center justify-between px-1.5 py-3.5 text-[14.5px] font-semibold text-[#222222]"
           >
             Tutte le guide in Road
             <ChevronRight className="size-4" strokeWidth={2.2} />
@@ -304,9 +304,9 @@ export function StudentRoadCard({
 /** Il vuoto di Road: un pezzo di mappa disegnato, l'auto e l'emblema Road. */
 function RoadVoidArt() {
   return (
-    <span className="relative block h-[150px] w-[190px] shrink-0 overflow-hidden rounded-[16px] bg-[#f4f1ea]" aria-hidden>
+    <span className="relative block h-[150px] w-[190px] shrink-0 overflow-hidden rounded-[16px] bg-[#f7f7f7]" aria-hidden>
       <svg viewBox="0 0 190 150" className="block size-full">
-        <rect width="190" height="150" fill="#f4f1ea" />
+        <rect width="190" height="150" fill="#f7f7f7" />
         <path d="M-5 122 C40 110 80 134 120 124 S170 108 195 116 V155 H-5Z" fill="#e3ebe6" />
         <g stroke="#fff" strokeLinecap="round" fill="none">
           <path d="M-5 44 H195" strokeWidth="7" />
@@ -531,7 +531,7 @@ function AllRoutesMap({
     map.setPaintProperty(`${ALL_ROUTES}-c`, "line-opacity", 0.12);
     upsertRoute(map, ALL_ROUTES_HOVER, hoverLine(item).map((p) => toLngLat(p)), {
       width: 5.5,
-      color: colorById.get(item.id) ?? "#111111",
+      color: colorById.get(item.id) ?? "#222222",
       opacity: 1,
     });
     raiseRoute(map, ALL_ROUTES_HOVER);
@@ -611,7 +611,7 @@ function AllRoutesMap({
               className="whitespace-nowrap rounded-xl bg-white px-3 py-2 text-[12.5px] leading-[1.35] shadow-[0_6px_20px_rgba(0,0,0,0.14)]"
               data-testid="student-road-route-tip"
             >
-              <b className="block font-semibold text-[#111111]">{longDay(tipItem.startedAt)}</b>
+              <b className="block font-semibold text-[#222222]">{longDay(tipItem.startedAt)}</b>
               <span className="tabular-nums text-[#6a6a6a]">
                 {hhmm(tipItem.startedAt)} · {km(tipItem.distanceMeters)} km
                 {tipItem.markerBad ? ` · ${tipItem.markerBad} da migliorare` : ""}
@@ -670,14 +670,14 @@ export function LessonRoadSection({
       <div className="mb-1 mt-3 flex items-center gap-[18px] text-[13.5px] tabular-nums text-[#6a6a6a]">
         {!yard ? (
           <span>
-            <b className="font-semibold text-[#111111]">{km(item.distanceMeters)}</b> km
+            <b className="font-semibold text-[#222222]">{km(item.distanceMeters)}</b> km
           </span>
         ) : null}
         <span>
-          <b className="font-semibold text-[#111111]">{minutes}</b> min
+          <b className="font-semibold text-[#222222]">{minutes}</b> min
         </span>
         <span>
-          <b className="font-semibold text-[#111111]">{item.markerBad ?? 0}</b> da migliorare
+          <b className="font-semibold text-[#222222]">{item.markerBad ?? 0}</b> da migliorare
         </span>
         <Link
           href={href}
@@ -697,7 +697,7 @@ export function LessonRoadSection({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={roadMarkerSymbol(m.kind)} alt="" className="size-[34px] object-contain" />
           <span className="min-w-0">
-            <b className="block truncate text-[14px] font-semibold text-[#111111]">{m.label}</b>
+            <b className="block truncate text-[14px] font-semibold text-[#222222]">{m.label}</b>
             <span className="block truncate text-[13px] tabular-nums text-[#6a6a6a]">
               {[m.street, hhmm(m.recordedAt)].filter(Boolean).join(" · ")}
             </span>
@@ -706,7 +706,7 @@ export function LessonRoadSection({
             <span
               className={cn(
                 "text-right text-[13px]",
-                m.sentiment === "bad" ? "font-semibold text-[#111111]" : "text-[#6a6a6a]",
+                m.sentiment === "bad" ? "font-semibold text-[#222222]" : "text-[#6a6a6a]",
               )}
             >
               {m.sentiment === "bad" ? "Da migliorare" : "Fatto bene"}
@@ -788,7 +788,7 @@ function LessonRouteMap({
 
   return (
     <div
-      className="relative h-[200px] overflow-hidden rounded-[18px] border border-[#ebebeb] bg-[#f4f1ea]"
+      className="relative h-[200px] overflow-hidden rounded-[18px] border border-[#ebebeb] bg-[#f7f7f7]"
       data-testid="lesson-road-map"
     >
       <RoadMarkerStyles />
@@ -808,7 +808,7 @@ function LessonRouteMap({
 function Stat({ value, unit, label, divided }: { value: string; unit?: string; label: string; divided?: boolean }) {
   return (
     <span className={cn("block", divided && "border-l border-[#efefef] pl-3")}>
-      <b className="block text-[22px] font-semibold leading-none tracking-[-0.6px] tabular-nums text-[#111111]">
+      <b className="block text-[22px] font-semibold leading-none tracking-[-0.6px] tabular-nums text-[#222222]">
         {value}
         {unit ? <small className="ml-0.5 text-[12px] font-medium tracking-normal text-[#6a6a6a]">{unit}</small> : null}
       </b>

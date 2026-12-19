@@ -428,21 +428,21 @@ function HotspotRow({
         divided && "border-t border-[#f2f2f2]",
       )}
     >
-      <span className="mt-px grid size-7 place-items-center rounded-full bg-[#111111] text-[12.5px] font-semibold text-white">{n}</span>
+      <span className="mt-px grid size-7 place-items-center rounded-full bg-[#222222] text-[12.5px] font-semibold text-white">{n}</span>
       <span className="min-w-0">
-        <span className="block truncate text-[15px] font-semibold tracking-[-0.2px] text-[#111111]">
+        <span className="block truncate text-[15px] font-semibold tracking-[-0.2px] text-[#222222]">
           {h.street ?? h.label}
         </span>
         <span className="mt-0.5 flex items-center gap-1.5 text-[13px] text-[#6a6a6a]">
           <i className="block size-[7px] shrink-0 rounded-full" style={{ background: hot ? SENTIMENT_BAD : HOT_SOME }} aria-hidden />
           <span className="truncate">
             {h.label}
-            {h.examRoutes.length ? <b className="font-semibold text-[#111111]"> · sul percorso d&apos;esame</b> : null}
+            {h.examRoutes.length ? <b className="font-semibold text-[#222222]"> · sul percorso d&apos;esame</b> : null}
           </span>
         </span>
       </span>
       <span className="text-right">
-        <b className="block text-[20px] font-semibold tabular-nums leading-none tracking-[-0.5px] text-[#111111]">{h.errors}</b>
+        <b className="block text-[20px] font-semibold tabular-nums leading-none tracking-[-0.5px] text-[#222222]">{h.errors}</b>
         <span className="mt-1 block text-[12.5px] text-[#6a6a6a]">{h.students} allievi</span>
       </span>
     </button>
@@ -471,7 +471,7 @@ function HotspotDetailPanel({
       <button
         type="button"
         onClick={onBack}
-        className="-ml-2 flex h-9 cursor-pointer items-center gap-1 rounded-full pl-1 pr-3 text-[13.5px] font-medium text-[#444444] transition-colors duration-200 hover:bg-[#f4f4f4] hover:text-[#111111]"
+        className="-ml-2 flex h-9 cursor-pointer items-center gap-1 rounded-full pl-1 pr-3 text-[13.5px] font-medium text-[#444444] transition-colors duration-200 hover:bg-[#f4f4f4] hover:text-[#222222]"
       >
         <ChevronLeft className="size-4" strokeWidth={2} />
         Tutti i punti
@@ -480,7 +480,7 @@ function HotspotDetailPanel({
       <div className="mt-2.5 flex items-start gap-3">
         <SymbolTile kind={h.kind} size={40} sentiment="bad" />
         <div className="min-w-0">
-          <h3 className="text-[19px] font-semibold leading-tight tracking-[-0.4px] text-[#111111]">
+          <h3 className="text-[19px] font-semibold leading-tight tracking-[-0.4px] text-[#222222]">
             <span className="text-[#6a6a6a]">{n}.</span> {h.street ?? h.label}
           </h3>
           <p className="mt-0.5 text-[13.5px] text-[#6a6a6a]">
@@ -507,7 +507,7 @@ function HotspotDetailPanel({
                 {i > 0 ? ", " : null}
                 <Link
                   href={`/${locale}/user/autoscuole/road/percorsi/${r.id}`}
-                  className="font-semibold text-[#111111] underline decoration-[#c8c8c8] underline-offset-[3px] transition-colors duration-200 hover:decoration-[#111111]"
+                  className="font-semibold text-[#222222] underline decoration-[#c8c8c8] underline-offset-[3px] transition-colors duration-200 hover:decoration-[#222222]"
                 >
                   «{r.name}»
                 </Link>
@@ -529,7 +529,7 @@ function HotspotDetailPanel({
 
       {detail ? (
         <>
-          <h4 className="mt-5 text-[14.5px] font-semibold text-[#111111]">Allievi che ci sbagliano</h4>
+          <h4 className="mt-5 text-[14.5px] font-semibold text-[#222222]">Allievi che ci sbagliano</h4>
           <div className="mt-1">
             {detail.students.map((s, i) => (
               <Link
@@ -550,7 +550,7 @@ function HotspotDetailPanel({
             ))}
           </div>
 
-          <h4 className="mt-5 text-[14.5px] font-semibold text-[#111111]">Le guide</h4>
+          <h4 className="mt-5 text-[14.5px] font-semibold text-[#222222]">Le guide</h4>
           <div className="mt-1 grid">
             {detail.sessions.map((s) => (
               <button
@@ -560,12 +560,12 @@ function HotspotDetailPanel({
                 data-testid="road-hotspot-session"
                 className="hs-row -mx-2 grid cursor-pointer grid-cols-[86px_minmax(0,1fr)_auto_16px] items-center gap-3 rounded-[14px] px-2 py-2.5 text-left hover:bg-[#fafafa]"
               >
-                <span className="whitespace-nowrap text-[13.5px] font-semibold text-[#111111]">
+                <span className="whitespace-nowrap text-[13.5px] font-semibold text-[#222222]">
                   {shortDay(s.startedAt)}
                   <span className="block text-[12px] font-normal tabular-nums text-[#6a6a6a]">{hhmm(s.startedAt)}</span>
                 </span>
                 <span className="min-w-0">
-                  <span className="block truncate text-[14px] font-medium text-[#111111]">{s.student?.name ?? "Allievo"}</span>
+                  <span className="block truncate text-[14px] font-medium text-[#222222]">{s.student?.name ?? "Allievo"}</span>
                   <span className="block truncate text-[12.5px] text-[#6a6a6a]">con {s.instructor?.name ?? "istruttore"}</span>
                 </span>
                 <span className="text-[12.5px] tabular-nums text-[#6a6a6a]">{s.errors === 1 ? "1 errore" : `${s.errors} errori`}</span>
@@ -587,7 +587,7 @@ function HotspotDetailPanel({
 function Num({ value, label, divided }: { value: number; label: string; divided?: boolean }) {
   return (
     <div className={cn(divided && "border-l border-[#ebebeb] pl-4")}>
-      <b className="block text-[22px] font-semibold tabular-nums tracking-[-0.6px] text-[#111111]">{value}</b>
+      <b className="block text-[22px] font-semibold tabular-nums tracking-[-0.6px] text-[#222222]">{value}</b>
       <span className="text-[12.5px] text-[#6a6a6a]">{label}</span>
     </div>
   );
@@ -596,7 +596,7 @@ function Num({ value, label, divided }: { value: number; label: string; divided?
 function EmptyState({ totalErrors }: { totalErrors: number }) {
   return (
     <div className="px-6 py-8" data-testid="road-hotspots-empty">
-      <b className="block text-[16px] font-semibold text-[#111111]">Ancora nessun punto critico</b>
+      <b className="block text-[16px] font-semibold text-[#222222]">Ancora nessun punto critico</b>
       <p className="mt-1.5 text-[14px] leading-[1.45] text-[#555555]">
         Un punto compare quando almeno due allievi sbagliano nello stesso posto, per tre volte in tutto. Più guide si
         registrano con Road, più la mappa diventa precisa.

@@ -153,7 +153,7 @@ export function AutoscuoleCommunicationsPage({
                   {rule.channel !== "email" ? (
                     // REG-500: testo libero su WhatsApp non parte mai (Meta
                     // accetta solo template approvati fuori dalle 24 ore).
-                    <span className="rounded-full bg-[#111111] px-2 py-[3px] text-[11px] font-semibold text-white">
+                    <span className="rounded-full bg-[#222222] px-2 py-[3px] text-[11px] font-semibold text-white">
                       Non viene inviato: modifica e passa a Email
                     </span>
                   ) : null}

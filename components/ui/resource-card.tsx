@@ -48,7 +48,7 @@ export function ResourceCard({
       <div className="mb-2 flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
-            <span className="truncate text-base font-bold text-foreground">
+            <span className="truncate text-base font-semibold text-foreground">
               {name}
             </span>
             {inactive && (
@@ -80,7 +80,7 @@ export function ResourceCard({
         <div className="flex items-center justify-between gap-2">
           <div className="flex flex-wrap gap-1.5">{slots}</div>
           {totalLabel && (
-            <span className="shrink-0 text-[13px] font-bold tabular-nums text-foreground">
+            <span className="shrink-0 text-[13px] font-semibold tabular-nums text-foreground">
               {totalLabel}
             </span>
           )}
@@ -99,7 +99,7 @@ export function ResourceCard({
  */
 export function SlotPill({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-full border border-[#e6e6e6] bg-[#f0f0f0] px-2.5 py-1 text-xs font-semibold text-[#111111]">
+    <span className="rounded-full border border-[#e6e6e6] bg-[#f0f0f0] px-2.5 py-1 text-xs font-semibold text-[#222222]">
       {children}
     </span>
   );

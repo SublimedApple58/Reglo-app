@@ -370,7 +370,7 @@ export function GuardianFlow({
         <Main key="review">
           <Title title="Sono giusti?" sub="Controllali prima di firmare." />
           <Block>
-            <div className="relative h-[150px] overflow-hidden rounded-[18px] bg-[linear-gradient(160deg,#F3F1EC,#E6E2DA)] shadow-clay-raise-sm">
+            <div className="relative h-[150px] overflow-hidden rounded-[18px] bg-[linear-gradient(160deg,#f7f7f7,#ebebeb)] shadow-clay-raise-sm">
               {front.url ? <FadeImage src={front.url} /> : null}
             </div>
             <Rows>
@@ -436,7 +436,7 @@ export function GuardianFlow({
               data-testid="guardian-accept"
             >
               <span
-                className={`mt-px grid size-[18px] flex-none place-items-center rounded-[6px] ${accepted ? "bg-[#111111] shadow-clay-ink-sm" : "bg-white shadow-clay-sink"}`}
+                className={`mt-px grid size-[18px] flex-none place-items-center rounded-[6px] ${accepted ? "bg-[#222222] shadow-clay-ink-sm" : "bg-white shadow-clay-sink"}`}
                 style={{ transition: "background-color 200ms cubic-bezier(.33,1,.68,1)" }}
               >
                 <svg viewBox="0 0 24 24" className="size-[11px]" style={{ opacity: accepted ? 1 : 0, transition: "opacity 200ms" }}>
@@ -457,7 +457,7 @@ export function GuardianFlow({
 /** Miniatura del documento (`.mini` dell'anteprima). */
 function MiniDoc() {
   return (
-    <span className="relative h-9 w-[54px] flex-none overflow-hidden rounded-[8px] bg-[linear-gradient(160deg,#F3F1EC,#E6E2DA)] shadow-[0_0_0_1px_rgba(0,0,0,.06)]">
+    <span className="relative h-9 w-[54px] flex-none overflow-hidden rounded-[8px] bg-[linear-gradient(160deg,#f7f7f7,#ebebeb)] shadow-[0_0_0_1px_rgba(0,0,0,.06)]">
       <span className="absolute left-1.5 top-[7px] h-5 w-[13px] rounded-[3px] bg-[#D3CDC2]" />
       <span className="absolute left-6 top-2.5 h-[3px] w-[22px] rounded-[2px] bg-[rgba(17,17,17,.14)] shadow-[0_6px_0_rgba(17,17,17,.14),0_12px_0_rgba(17,17,17,.10)]" />
     </span>
@@ -500,7 +500,7 @@ function ContractText({ body }: { body: string }) {
     <>
       {parseContract(body).map((b, i) =>
         b.kind === "h" ? (
-          <h3 key={i} className="mt-5 text-[15.5px] font-semibold text-[#111111]">
+          <h3 key={i} className="mt-5 text-[15.5px] font-semibold text-[#222222]">
             {b.text}
           </h3>
         ) : b.kind === "ul" ? (
@@ -550,20 +550,20 @@ function ContractSheet({ open, onClose, contract }: { open: boolean; onClose: ()
         data-testid="guardian-contract-sheet"
       >
         <div className="flex flex-none items-center justify-between px-5 pb-2 pt-4">
-          <div className="text-[17px] font-semibold text-[#111111]">Contratto e privacy</div>
+          <div className="text-[17px] font-semibold text-[#222222]">Contratto e privacy</div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Chiudi"
             className="grid size-9 place-items-center rounded-full bg-white shadow-clay-raise-sm"
           >
-            <IconX size={16} stroke={2.2} className="text-[#111111]" />
+            <IconX size={16} stroke={2.2} className="text-[#222222]" />
           </button>
         </div>
         <div className="overflow-y-auto px-5 pb-[max(28px,env(safe-area-inset-bottom))] text-[15px] font-medium leading-[22px] text-[#222222]">
           {contract.docs.map((d) => (
             <section key={d.kind} className="pt-4 first:pt-2">
-              <h2 className="text-[20px] font-semibold leading-[26px] tracking-[-0.3px] text-[#111111]">{d.title}</h2>
+              <h2 className="text-[20px] font-semibold leading-[26px] tracking-[-0.3px] text-[#222222]">{d.title}</h2>
               <ContractText body={d.body} />
             </section>
           ))}
@@ -619,7 +619,7 @@ function PhotoTile({
       onClick={() => input.current?.click()}
       disabled={photo.busy}
       data-testid={testId}
-      className={`relative w-full overflow-hidden rounded-[18px] bg-[linear-gradient(160deg,#F3F1EC,#E6E2DA)] shadow-clay-raise-sm active:scale-[.98] ${tall ? "h-[150px]" : "h-[118px]"}`}
+      className={`relative w-full overflow-hidden rounded-[18px] bg-[linear-gradient(160deg,#f7f7f7,#ebebeb)] shadow-clay-raise-sm active:scale-[.98] ${tall ? "h-[150px]" : "h-[118px]"}`}
       style={{ transition: "transform 200ms cubic-bezier(.33,1,.68,1)" }}
     >
       <input

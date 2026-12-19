@@ -335,7 +335,7 @@ export function DetailProgress({ ratio }: { ratio: number }) {
   return (
     <div className="mb-2 mt-3.5 h-1.5 overflow-hidden rounded-full bg-[#efefef] shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)]">
       <div
-        className={cn("h-full rounded-full bg-[#1e1e1e] transition-[width] duration-300", EASE)}
+        className={cn("h-full rounded-full bg-[#222222] transition-[width] duration-300", EASE)}
         style={{ width: `${pct}%` }}
       />
     </div>

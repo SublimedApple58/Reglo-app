@@ -893,13 +893,13 @@ function SettingsTab({
                           )}
                         >
                           {isRequired && (
-                            <Check className="size-3 text-[#111111]" strokeWidth={2.4} />
+                            <Check className="size-3 text-[#222222]" strokeWidth={2.4} />
                           )}
                         </span>
                         <span
                           className={cn(
                             "text-[13.5px] font-semibold",
-                            isRequired ? "text-[#111111]" : "text-[#444444]",
+                            isRequired ? "text-[#222222]" : "text-[#444444]",
                           )}
                         >
                           {option.label}

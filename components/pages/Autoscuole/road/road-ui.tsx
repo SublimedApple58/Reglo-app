@@ -319,12 +319,12 @@ export function RoadStatusChip({ kind }: { kind: RoadStatusKind }) {
   const base = "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[13.5px]";
   if (kind === "live")
     return (
-      <span className={cn(base, "font-semibold text-[#111111]")}>
+      <span className={cn(base, "font-semibold text-[#222222]")}>
         <LiveDot />
         In corso
       </span>
     );
-  if (kind === "done") return <span className={cn(base, "font-semibold text-[#111111]")}>Completata</span>;
+  if (kind === "done") return <span className={cn(base, "font-semibold text-[#222222]")}>Completata</span>;
   if (kind === "auto") return <span className={cn(base, "text-[#555555]")}>Chiusa in automatico</span>;
   if (kind === "missed") return <span className={cn(base, "text-[#6a6a6a]")}>Non registrata</span>;
   return <span className={cn(base, "text-[#6a6a6a]")}>Da iniziare</span>;
@@ -360,7 +360,7 @@ export function ZoomControls({ onIn, onOut }: { onIn: () => void; onOut: () => v
  * semitrasparente), e gli stili dei marker HTML (`.road-*`).
  */
 export const ROAD_MAP_BOX_CLASS = cn(
-  "relative overflow-hidden rounded-[24px] border border-[#ebebeb] bg-[#F4F1EA]",
+  "relative overflow-hidden rounded-[24px] border border-[#ebebeb] bg-[#f7f7f7]",
   "[&_.maplibregl-ctrl-attrib]:!m-2 [&_.maplibregl-ctrl-attrib]:!rounded-[10px] [&_.maplibregl-ctrl-attrib]:!bg-white/80",
   "[&_.maplibregl-ctrl-attrib]:!text-[10.5px] [&_.maplibregl-ctrl-attrib]:!leading-[16px] [&_.maplibregl-ctrl-attrib]:!text-[#555]",
   "[&_.maplibregl-ctrl-attrib_a]:!text-[#555]",

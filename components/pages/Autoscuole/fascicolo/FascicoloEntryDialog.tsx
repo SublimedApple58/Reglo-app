@@ -240,7 +240,7 @@ function EntryBody({
       <div className="flex min-w-0 flex-col">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <DialogPrimitive.Title className="text-[22px] font-semibold leading-[1.2] tracking-[-0.4px] text-[#111111]">
+            <DialogPrimitive.Title className="text-[22px] font-semibold leading-[1.2] tracking-[-0.4px] text-[#222222]">
               {mode === "redo" ? "Cosa non va?" : entry.title}
             </DialogPrimitive.Title>
             <p className="mt-[3px] text-[14px] font-medium text-[#6a6a6a]">
@@ -255,7 +255,7 @@ function EntryBody({
             )}
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-              <path d="M6 6l12 12M18 6L6 18" stroke="#111111" strokeWidth="2.2" strokeLinecap="round" />
+              <path d="M6 6l12 12M18 6L6 18" stroke="#222222" strokeWidth="2.2" strokeLinecap="round" />
             </svg>
           </DialogPrimitive.Close>
         </div>
@@ -327,7 +327,7 @@ function EntryBody({
 
         {waitingRedo ? (
           <div data-testid="fascicolo-entry-redo" className="mt-[18px] rounded-[18px] p-4 shadow-clay-sink">
-            <p className="text-[14px] font-semibold text-[#111111]">
+            <p className="text-[14px] font-semibold text-[#222222]">
               Chiesto di rifare il {entry.redo[0].requestedOn}
               {entry.redo[0].requestedBy ? ` da ${entry.redo[0].requestedBy}` : ""}
             </p>
@@ -876,9 +876,9 @@ function UploadMedia({
                     className={cn(
                       "flex h-11 w-[66px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-[10px] transition-[box-shadow,opacity] duration-200",
                       FASCICOLO_EASE,
-                      url ? "bg-[linear-gradient(160deg,#F3F1EC,#E6E2DA)]" : "bg-white",
+                      url ? "bg-[linear-gradient(160deg,#f7f7f7,#ebebeb)]" : "bg-white",
                       i === index
-                        ? "shadow-[0_0_0_2px_#111111]"
+                        ? "shadow-[0_0_0_2px_#222222]"
                         : url
                           ? "opacity-70 shadow-[0_0_0_1px_rgba(0,0,0,0.06)] hover:opacity-100"
                           : "shadow-clay-sink hover:opacity-80",
@@ -932,7 +932,7 @@ function DropZone({
       <span
         aria-hidden
         className={cn(
-          "pointer-events-none absolute inset-0 rounded-[18px] shadow-[inset_0_0_0_2px_#111111] transition-opacity duration-200",
+          "pointer-events-none absolute inset-0 rounded-[18px] shadow-[inset_0_0_0_2px_#222222] transition-opacity duration-200",
           FASCICOLO_EASE,
           over ? "opacity-100" : "opacity-0",
         )}
@@ -983,7 +983,7 @@ function EntryMedia({ media }: { media: FascicoloMedia }) {
       <div className="max-h-[min(520px,60dvh)] overflow-y-auto rounded-[18px] p-5 shadow-clay-sink">
         {media.docs.map((doc, i) => (
           <div key={doc.title} className={cn(i > 0 && "mt-6")}>
-            <p className="text-[15px] font-semibold text-[#111111]">{doc.title}</p>
+            <p className="text-[15px] font-semibold text-[#222222]">{doc.title}</p>
             <p className="mt-2 whitespace-pre-wrap text-[13.5px] font-medium leading-[1.55] text-[#6a6a6a]">{doc.body}</p>
           </div>
         ))}
@@ -1027,9 +1027,9 @@ function EntryMedia({ media }: { media: FascicoloMedia }) {
               aria-pressed={i === index}
               onClick={() => setIndex(i)}
               className={cn(
-                "h-11 w-[66px] cursor-pointer overflow-hidden rounded-[10px] bg-[linear-gradient(160deg,#F3F1EC,#E6E2DA)] transition-[box-shadow,opacity] duration-200",
+                "h-11 w-[66px] cursor-pointer overflow-hidden rounded-[10px] bg-[linear-gradient(160deg,#f7f7f7,#ebebeb)] transition-[box-shadow,opacity] duration-200",
                 FASCICOLO_EASE,
-                i === index ? "shadow-[0_0_0_2px_#111111]" : "opacity-70 shadow-[0_0_0_1px_rgba(0,0,0,0.06)] hover:opacity-100",
+                i === index ? "shadow-[0_0_0_2px_#222222]" : "opacity-70 shadow-[0_0_0_1px_rgba(0,0,0,0.06)] hover:opacity-100",
               )}
             >
               <img src={item.url} alt="" className="size-full object-cover" />

@@ -64,7 +64,7 @@ export function CodiceTab({ instructorId }: { instructorId: string }) {
           {card ? (
             <span
               data-testid="instructor-key-value"
-              className="rounded-[10px] border border-[#dddddd] bg-[#f7f7f7] px-3.5 py-[9px] text-[16px] font-bold leading-[normal] tracking-[2px] text-[#222222] [font-variant-numeric:tabular-nums]"
+              className="rounded-[10px] border border-[#dddddd] bg-[#f7f7f7] px-3.5 py-[9px] text-[16px] font-semibold leading-[normal] tracking-[2px] text-[#222222] [font-variant-numeric:tabular-nums]"
             >
               {card.code}
             </span>
@@ -105,7 +105,7 @@ export function CodiceTab({ instructorId }: { instructorId: string }) {
       </div>
 
       <div className="mt-5 flex flex-col gap-2 rounded-[12px] border border-[#f0e060] bg-[#fffce0] px-[18px] py-4">
-        <div className="flex items-center gap-2 text-[12px] font-bold leading-[normal] text-[#7a6a00]">
+        <div className="flex items-center gap-2 text-[12px] font-semibold leading-[normal] text-[#7a6a00]">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a6a00" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <ellipse cx="9.5" cy="9" rx="7" ry="4" />
             <ellipse cx="9.5" cy="9" rx="2.2" ry="1.2" />
@@ -121,7 +121,7 @@ export function CodiceTab({ instructorId }: { instructorId: string }) {
           href={AMAZON_POCKET_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 self-end text-[12px] font-bold leading-[normal] text-[#7a6a00] underline underline-offset-2 hover:text-[#7a6a00]"
+          className="inline-flex items-center gap-1.5 self-end text-[12px] font-semibold leading-[normal] text-[#7a6a00] underline underline-offset-2 hover:text-[#7a6a00]"
         >
           Cerca una tasca adesiva su Amazon
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7a6a00" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

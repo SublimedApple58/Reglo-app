@@ -35,7 +35,7 @@ const ResetPasswordPage = async (props: {
 
   return (
     <Shell locale={locale}>
-      <h1 className="mb-3 text-[34px] font-bold leading-tight tracking-[-0.6px] text-[#1c1c1c]">
+      <h1 className="mb-3 text-[34px] font-semibold leading-tight tracking-[-0.6px] text-[#222222]">
         Recupera la password
       </h1>
       <p className="mb-9 text-[15px] font-medium leading-relaxed text-[#6a6a6a]">

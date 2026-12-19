@@ -45,14 +45,14 @@ import { UnderlineTabs } from "@/components/ui/underline-tabs";
  * un'eccezione voluta: il **colore**. Il prototipo di Ruzzu è di prima del
  * passaggio della web app a bianco/nero e disegna i CTA in navy #1a1a2e:
  * un residuo, non una scelta. Qui si usa il nero standard dell'app,
- * `--primary` **#111111** con hover `--navy-800` **#2b2b2b** — gli stessi
+ * `--primary` **#222222** con hover `--navy-800` **#2b2b2b** — gli stessi
  * valori del `Button` di `components/ui/button.tsx`, e quindi gli stessi
  * dei pulsanti del dialogo Richiesta di guida qui accanto. Deciso da
  * Tiziano il 28/09/2026, dopo due giri (navy, poi #222222): un nero solo
  * in tutta la vista.
  *
  * La regola, se si aggiunge roba: **superfici** (sfondi, bordi, fill,
- * stroke, ring) = #111111; **testo** = #222222, che è `--foreground`, cioè
+ * stroke, ring) = #222222; **testo** = #222222, che è `--foreground`, cioè
  * il nero con cui l'app scrive ovunque. Geometrie e testi restano 1:1 col
  * prototipo.
  *
@@ -60,18 +60,18 @@ import { UnderlineTabs } from "@/components/ui/underline-tabs";
  */
 
 /** Primario dell'app (`--primary`). Hover: #2b2b2b (`--navy-800`). */
-const NERO = "#111111";
+const NERO = "#222222";
 
 /** Etichetta di campo: 11px/700, maiuscoletto spaziato. */
 export const FieldLabel = ({ children }: { children: React.ReactNode }) => (
-  <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.4px] text-[#929292]">
+  <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.4px] text-[#929292]">
     {children}
   </p>
 );
 
 /** Etichetta di gruppo dentro il cartello: 10.5px/700, più spaziata. */
 const MiniLabel = ({ children, className }: { children: React.ReactNode; className?: string }) => (
-  <p className={cn("text-[10.5px] font-bold uppercase tracking-[0.5px] text-[#929292]", className)}>
+  <p className={cn("text-[10.5px] font-semibold uppercase tracking-[0.5px] text-[#929292]", className)}>
     {children}
   </p>
 );
@@ -82,9 +82,9 @@ const Chevron = () => (
   </svg>
 );
 
-/** Campo a tendina finto: bordo 1.5px #e4e4ea, valore 13px. */
+/** Campo a tendina finto: bordo 1.5px #ebebeb, valore 13px. */
 export const FakeSelect = ({ children }: { children: React.ReactNode }) => (
-  <div className="flex items-center justify-between gap-2 rounded-[10px] border-[1.5px] border-[#e4e4ea] px-3 py-[9px]">
+  <div className="flex items-center justify-between gap-2 rounded-[10px] border-[1.5px] border-[#ebebeb] px-3 py-[9px]">
     <span className="truncate text-[13px] font-medium text-[#222222]">{children}</span>
     <Chevron />
   </div>
@@ -116,8 +116,8 @@ export const PreviewChip = ({
       "flex items-center justify-center whitespace-nowrap rounded-[20px] border-[1.5px]",
       compact ? "px-[11px] py-1.5 text-[12px]" : "px-[13px] py-[7px] text-[12.5px]",
       checked
-        ? "border-[#111111] bg-[#f6f6f8] font-semibold text-[#222222]"
-        : "border-[#e4e4ea] font-medium text-[#6a6a6a]",
+        ? "border-[#222222] bg-[#f7f7f7] font-semibold text-[#222222]"
+        : "border-[#ebebeb] font-medium text-[#6a6a6a]",
     )}
   >
     {checked ? "✓ " : ""}
@@ -127,7 +127,7 @@ export const PreviewChip = ({
 
 /** Pillola **non** selezionabile: elenca funzioni, senza spunta ("E c'è tanto altro"). */
 const Tag = ({ children }: { children: React.ReactNode }) => (
-  <span className="rounded-[20px] border-[1.5px] border-[#e4e4ea] px-[11px] py-1.5 text-[12px] font-medium text-[#444444]">
+  <span className="rounded-[20px] border-[1.5px] border-[#ebebeb] px-[11px] py-1.5 text-[12px] font-medium text-[#444444]">
     {children}
   </span>
 );
@@ -147,9 +147,9 @@ const BoxChoice = ({
     className={cn(
       "relative flex items-center justify-center gap-[5px] rounded-[10px] border-[1.5px] px-1.5 py-2.5 text-[13px]",
       checked
-        ? "border-[#111111] font-semibold text-[#222222]"
-        : "border-[#e4e4ea] font-medium text-[#6a6a6a]",
-      checked && (cursor ? "bg-white shadow-[0_4px_12px_rgba(0,0,0,0.12)]" : "bg-[#f6f6f8]"),
+        ? "border-[#222222] font-semibold text-[#222222]"
+        : "border-[#ebebeb] font-medium text-[#6a6a6a]",
+      checked && (cursor ? "bg-white shadow-[0_4px_12px_rgba(0,0,0,0.12)]" : "bg-[#f7f7f7]"),
     )}
   >
     {checked ? "✓ " : ""}
@@ -192,8 +192,8 @@ const CriterionChoice = ({
     className={cn(
       "relative flex flex-col gap-2.5 rounded-[12px] border-[1.5px] px-3.5 py-3",
       checked
-        ? "border-[#111111] bg-white shadow-[0_4px_12px_rgba(0,0,0,0.12)]"
-        : "border-[#e4e4ea]",
+        ? "border-[#222222] bg-white shadow-[0_4px_12px_rgba(0,0,0,0.12)]"
+        : "border-[#ebebeb]",
     )}
   >
     <span
@@ -233,7 +233,7 @@ const Toggle = ({ on = true }: { on?: boolean }) => (
   <span
     className={cn(
       "relative inline-block h-6 w-11 shrink-0 rounded-[12px]",
-      on ? "bg-[#111111]" : "bg-[#e0e0e0]",
+      on ? "bg-[#222222]" : "bg-[#e0e0e0]",
     )}
   >
     <span
@@ -247,7 +247,7 @@ const Toggle = ({ on = true }: { on?: boolean }) => (
 
 /**
  * Riga con interruttore: il mattone più usato dei cartelli.
- * 14px/600 sopra, 12.5px/500 #8a8a94 sotto, 13px di respiro.
+ * 14px/600 sopra, 12.5px/500 #929292 sotto, 13px di respiro.
  */
 export const PreviewToggleRow = ({
   title,
@@ -261,7 +261,7 @@ export const PreviewToggleRow = ({
   <div className="flex items-center justify-between gap-3 py-[13px]">
     <span className="min-w-0 flex-1">
       <span className="block text-[14px] font-semibold text-[#222222]">{title}</span>
-      <span className="mt-0.5 block text-[12.5px] font-medium leading-snug text-[#8a8a94]">
+      <span className="mt-0.5 block text-[12.5px] font-medium leading-snug text-[#929292]">
         {note}
       </span>
     </span>
@@ -284,7 +284,7 @@ const Avatar = ({ src, size }: { src: string; size: number }) => (
 
 /** Etichetta dei blocchi in Segretaria: 10.5px/700, molto spaziata. */
 const SectionLabel = ({ children, className }: { children: React.ReactNode; className?: string }) => (
-  <p className={cn("mb-2 text-[10.5px] font-bold uppercase tracking-[0.9px] text-[#8a8a94]", className)}>
+  <p className={cn("mb-2 text-[10.5px] font-semibold uppercase tracking-[0.9px] text-[#929292]", className)}>
     {children}
   </p>
 );
@@ -329,16 +329,16 @@ const SwapRow = ({
   badge: string;
   accepted?: boolean;
 }) => (
-  <div className="flex items-center gap-3 rounded-[14px] bg-[#f5f5f7] px-3.5 py-[13px]">
+  <div className="flex items-center gap-3 rounded-[14px] bg-[#f7f7f7] px-3.5 py-[13px]">
     <Avatar src={avatar} size={40} />
     <span className="min-w-0 flex-1">
-      <span className="block text-[15px] font-bold tracking-[-0.3px] text-[#222222]">{name}</span>
-      <span className="mt-px block text-[12.5px] font-medium text-[#8a8a94]">{when}</span>
+      <span className="block text-[15px] font-semibold tracking-[-0.3px] text-[#222222]">{name}</span>
+      <span className="mt-px block text-[12.5px] font-medium text-[#929292]">{when}</span>
     </span>
     <span
       className={cn(
-        "shrink-0 whitespace-nowrap rounded-[20px] px-[11px] py-1.5 text-[11.5px] font-bold",
-        accepted ? "bg-[#e9f7ef] text-[#1a8a5a]" : "border border-[#e4e4ea] bg-white text-[#222222]",
+        "shrink-0 whitespace-nowrap rounded-[20px] px-[11px] py-1.5 text-[11.5px] font-semibold",
+        accepted ? "bg-[#e9f7ef] text-[#1a8a5a]" : "border border-[#ebebeb] bg-white text-[#222222]",
       )}
     >
       {badge}
@@ -349,7 +349,7 @@ const SwapRow = ({
 /** Il tondo con le frecce che si incrociano, a cavallo fra le due righe. */
 const SwapBadge = () => (
   <div className="relative z-[2] -my-2 flex items-center justify-center">
-    <span className="inline-flex size-[34px] items-center justify-center rounded-full border-[3px] border-white bg-[#111111] shadow-[0_4px_12px_rgba(0,0,0,0.28)]">
+    <span className="inline-flex size-[34px] items-center justify-center rounded-full border-[3px] border-white bg-[#222222] shadow-[0_4px_12px_rgba(0,0,0,0.28)]">
       <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d="M4 7h11M12 4l3 3-3 3M16 13H5M8 10l-3 3 3 3" />
       </svg>
@@ -512,12 +512,12 @@ export const LOCKED_PANE_CARDS: Record<string, LockedPaneCard> = {
             />
           </ToggleList>
         </div>
-        <div className="mt-2 rounded-[14px] bg-[#f5f5f7] p-3.5">
+        <div className="mt-2 rounded-[14px] bg-[#f7f7f7] p-3.5">
           <MiniLabel>Anteprima · Nota nell&apos;app</MiniLabel>
           <div className="mt-2.5 flex items-start gap-2.5 rounded-[12px] border border-[#e8e8ee] bg-white px-[13px] py-[11px]">
             <Avatar src="/images/locked/nota-valerio.png" size={32} />
             <span className="min-w-0 flex-1">
-              <span className="block text-[12.5px] font-bold text-[#222222]">
+              <span className="block text-[12.5px] font-semibold text-[#222222]">
                 Nota di Valerio · guida di oggi
               </span>
               <span className="mt-0.5 block text-[12px] font-medium leading-[1.45] text-[#6a6a72]">
@@ -641,7 +641,7 @@ export const LOCKED_PANE_CARDS: Record<string, LockedPaneCard> = {
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex items-baseline gap-1.5">
-                <span className="flex-1 truncate text-[11.5px] font-bold text-white">
+                <span className="flex-1 truncate text-[11.5px] font-semibold text-white">
                   Autoscuola Montreal
                 </span>
                 <span className="text-[9.5px] font-medium text-[#c9c9c9]">adesso</span>
@@ -667,29 +667,29 @@ export const LOCKED_PANE_CARDS: Record<string, LockedPaneCard> = {
       "Aggiungi i veicoli alle guide per avere più dettagli: ogni guida ha il suo mezzo, sempre.",
     preview: (
       <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-3 rounded-[14px] bg-[#f5f5f7] px-3 py-[11px]">
+        <div className="flex items-center gap-3 rounded-[14px] bg-[#f7f7f7] px-3 py-[11px]">
           <span className="min-w-0 flex-1">
-            <span className="block text-[15px] font-bold tracking-[-0.3px] text-[#222222]">
+            <span className="block text-[15px] font-semibold tracking-[-0.3px] text-[#222222]">
               Veicolo 1
             </span>
-            <span className="mt-px block text-[12.5px] font-medium text-[#8a8a94]">
+            <span className="mt-px block text-[12.5px] font-medium text-[#929292]">
               HA996EF · B · Manuale
             </span>
           </span>
-          <span className="shrink-0 whitespace-nowrap rounded-[20px] bg-[#e9f7ef] px-[11px] py-1.5 text-[11.5px] font-bold text-[#1a8a5a]">
+          <span className="shrink-0 whitespace-nowrap rounded-[20px] bg-[#e9f7ef] px-[11px] py-1.5 text-[11.5px] font-semibold text-[#1a8a5a]">
             Disponibile
           </span>
         </div>
-        <div className="flex items-center gap-3 rounded-[14px] bg-[#f5f5f7] px-3 py-[11px]">
+        <div className="flex items-center gap-3 rounded-[14px] bg-[#f7f7f7] px-3 py-[11px]">
           <span className="min-w-0 flex-1">
-            <span className="block text-[15px] font-bold tracking-[-0.3px] text-[#222222]">
+            <span className="block text-[15px] font-semibold tracking-[-0.3px] text-[#222222]">
               Veicolo 2
             </span>
-            <span className="mt-px block text-[12.5px] font-medium text-[#8a8a94]">
+            <span className="mt-px block text-[12.5px] font-medium text-[#929292]">
               GY355GJ · B · Automatico
             </span>
           </span>
-          <span className="shrink-0 whitespace-nowrap rounded-[20px] border border-[#e4e4ea] bg-white px-[11px] py-1.5 text-[11.5px] font-bold text-[#222222]">
+          <span className="shrink-0 whitespace-nowrap rounded-[20px] border border-[#ebebeb] bg-white px-[11px] py-1.5 text-[11.5px] font-semibold text-[#222222]">
             In guida · 16:00
           </span>
         </div>
@@ -707,21 +707,21 @@ export const LOCKED_PANE_CARDS: Record<string, LockedPaneCard> = {
       "Un numero dedicato a cui la segretaria AI risponde 24/7, mentre tu resti sulle guide.",
     preview: (
       // Una riga sola: cerchio scuro, chi chiama, e a destra chi risponde.
-      <div className="flex items-center gap-3 rounded-[14px] bg-[#f5f5f7] px-3.5 py-[13px]">
-        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[#111111]">
+      <div className="flex items-center gap-3 rounded-[14px] bg-[#f7f7f7] px-3.5 py-[13px]">
+        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[#222222]">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
           </svg>
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[15px] font-bold tracking-[-0.3px] text-[#222222]">
+          <span className="block text-[15px] font-semibold tracking-[-0.3px] text-[#222222]">
             Chiamata in arrivo
           </span>
-          <span className="mt-px block text-[12.5px] font-medium text-[#8a8a94]">
+          <span className="mt-px block text-[12.5px] font-medium text-[#929292]">
             +39 340 776 2201
           </span>
         </span>
-        <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[20px] bg-[#e9f7ef] px-[11px] py-1.5 text-[11.5px] font-bold text-[#1a8a5a]">
+        <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[20px] bg-[#e9f7ef] px-[11px] py-1.5 text-[11.5px] font-semibold text-[#1a8a5a]">
           <span className="size-1.5 rounded-full bg-[#1a8a5a]" />
           Risponde l&apos;AI
         </span>
@@ -737,7 +737,7 @@ export const LOCKED_PANE_CARDS: Record<string, LockedPaneCard> = {
       "Decidi cosa può fare e come si presenta: saluto personalizzato, FAQ e prenotazioni vocali.",
     preview: (
       // Citazione e chip stanno **dentro lo stesso** riquadro grigio.
-      <div className="rounded-[14px] bg-[#f5f5f7] px-4 py-3.5">
+      <div className="rounded-[14px] bg-[#f7f7f7] px-4 py-3.5">
         <p className="text-[13px] font-medium italic leading-[1.55] text-[#444444]">
           &ldquo;Scuola Guida Montreal, buongiorno! Sono l&apos;assistente virtuale
           dell&apos;autoscuola, come posso aiutarti?&rdquo;
@@ -746,7 +746,7 @@ export const LOCKED_PANE_CARDS: Record<string, LockedPaneCard> = {
           {["FAQ autoscuola", "Info lezioni", "Prenota guida"].map((label) => (
             <span
               key={label}
-              className="rounded-[20px] border border-[#e4e4ea] bg-white px-[11px] py-[5px] text-[11.5px] font-bold text-[#222222]"
+              className="rounded-[20px] border border-[#ebebeb] bg-white px-[11px] py-[5px] text-[11.5px] font-semibold text-[#222222]"
             >
               {label}
             </span>
@@ -765,14 +765,14 @@ export const LOCKED_PANE_CARDS: Record<string, LockedPaneCard> = {
       <div>
         <SectionLabel>Registrazione</SectionLabel>
         {/* Player a pillola: tondo play, onda sonora, durata. */}
-        <div className="flex items-center gap-3 rounded-[40px] bg-[#f5f5f7] py-[9px] pl-[9px] pr-4">
-          <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[#111111]">
+        <div className="flex items-center gap-3 rounded-[40px] bg-[#f7f7f7] py-[9px] pl-[9px] pr-4">
+          <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[#222222]">
             <svg width="12" height="12" viewBox="0 0 12 12" fill="#ffffff" aria-hidden>
               <path d="M3 1.5v9l7.5-4.5z" />
             </svg>
           </span>
           <Waveform />
-          <span className="shrink-0 text-[12px] font-semibold text-[#8a8a94]">0:42</span>
+          <span className="shrink-0 text-[12px] font-semibold text-[#929292]">0:42</span>
         </div>
         <SectionLabel className="mb-[7px] mt-4">Trascrizione</SectionLabel>
         {/* Nel prototipo la trascrizione è testo nudo, senza riquadro. */}
@@ -791,8 +791,8 @@ export const LOCKED_PANE_CARDS: Record<string, LockedPaneCard> = {
     subtitle:
       "Dai alla segretaria le informazioni della tua autoscuola: risponde seguendo le tue regole.",
     preview: (
-      <div className="rounded-[14px] bg-[#f5f5f7] px-4 py-3.5">
-        <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.8px] text-[#8a8a94]">
+      <div className="rounded-[14px] bg-[#f7f7f7] px-4 py-3.5">
+        <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.8px] text-[#929292]">
           Cosa sa la segretaria
         </p>
         <div className="flex flex-col gap-2">
@@ -802,7 +802,7 @@ export const LOCKED_PANE_CARDS: Record<string, LockedPaneCard> = {
             "Orari segreteria: 9:00–12:00 e 15:30–18:30",
           ].map((line) => (
             <div key={line} className="flex items-center gap-[9px] text-[12.5px] font-medium text-[#444444]">
-              <span className="size-1.5 shrink-0 rounded-full bg-[#111111]" />
+              <span className="size-1.5 shrink-0 rounded-full bg-[#222222]" />
               {line}
             </div>
           ))}
@@ -944,7 +944,7 @@ function LocationsEmptyState() {
           className="h-[150px] w-[150px] object-contain"
         />
       </div>
-      <h3 className="mb-2 text-[19px] font-bold tracking-[-0.2px] text-foreground">
+      <h3 className="mb-2 text-[19px] font-semibold tracking-[-0.2px] text-foreground">
         Imposta la sede della tua autoscuola
       </h3>
       <p className="mb-6 max-w-[430px] text-[14.5px] leading-[1.55] text-muted-foreground">
@@ -982,7 +982,7 @@ function CtaRow({ scopriUrl }: { scopriUrl: string }) {
         target="_blank"
         rel="noreferrer"
         style={{ backgroundColor: NERO }}
-        className="rounded-[32px] px-[22px] py-[11px] text-[14px] font-bold text-white transition-colors hover:!bg-[#2b2b2b]"
+        className="rounded-[32px] px-[22px] py-[11px] text-[14px] font-semibold text-white transition-colors hover:!bg-[#2b2b2b]"
       >
         Attiva Reglo
       </a>
@@ -998,7 +998,7 @@ function LockedCardBody({ card }: { card: LockedPaneCard }) {
   const lead = card.subtitle ?? (card.preview ? undefined : card.description);
   return (
     <>
-      <h3 className="text-[21px] font-bold tracking-[-0.7px] text-[#222222]">{card.title}</h3>
+      <h3 className="text-[21px] font-semibold tracking-[-0.7px] text-[#222222]">{card.title}</h3>
       {lead ? (
         <p className="mt-2 text-[14px] font-medium leading-[1.45] text-[#5a5a66]">{lead}</p>
       ) : null}

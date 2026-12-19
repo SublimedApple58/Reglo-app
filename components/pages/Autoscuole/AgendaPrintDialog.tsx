@@ -304,7 +304,7 @@ export function AgendaPrintDialog({
                       className={cn(
                         "cursor-pointer select-none whitespace-nowrap rounded-full px-4 py-[7px] text-[13px] transition-colors",
                         active
-                          ? "bg-white font-semibold text-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.25)]"
+                          ? "bg-white font-semibold text-[#222222] shadow-[0_2px_8px_rgba(0,0,0,0.25)]"
                           : "font-medium text-white/70 hover:text-white",
                       )}
                     >
@@ -330,7 +330,7 @@ export function AgendaPrintDialog({
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-[9px] text-[13px] font-semibold text-[#111111] transition-opacity hover:opacity-90"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-[9px] text-[13px] font-semibold text-[#222222] transition-opacity hover:opacity-90"
               >
                 <Printer className="size-4" strokeWidth={1.9} />
                 Stampa / Salva PDF
@@ -355,7 +355,7 @@ export function AgendaPrintDialog({
               className="agenda-print-noprint mx-auto w-[780px] max-w-full rounded-[20px] bg-white px-7 pb-5 pt-6 shadow-[0_20px_60px_rgba(0,0,0,0.25)]"
             >
               <div className="mb-6">
-                <div className="text-[18px] font-bold tracking-[-0.2px] text-[#222222]">
+                <div className="text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">
                   Stampa solo gli esami
                 </div>
                 <div className="mt-0.5 text-[13px] text-[#6a6a6a]">
@@ -414,7 +414,7 @@ export function AgendaPrintDialog({
             {/* Intestazione foglio */}
             <div className="mb-5 flex items-start justify-between gap-6 border-b border-[#e6e6e6] pb-4">
               <div>
-                <div className="text-[22px] font-bold leading-tight tracking-[-0.3px] text-[#111111]">
+                <div className="text-[22px] font-semibold leading-tight tracking-[-0.3px] text-[#222222]">
                   Agenda
                 </div>
                 <div className="mt-1 text-[14px] font-medium text-[#555]">
@@ -469,12 +469,12 @@ export function AgendaPrintDialog({
                         key={col.key}
                         className="flex-1 border-b-2 pb-1.5 text-center"
                         style={{
-                          borderColor: col.highlight ? "#111111" : "#e6e6e6",
+                          borderColor: col.highlight ? "#222222" : "#e6e6e6",
                         }}
                       >
                         <div
                           className="truncate text-[12.5px] font-semibold"
-                          style={{ color: col.highlight ? "#111111" : "#333" }}
+                          style={{ color: col.highlight ? "#222222" : "#333" }}
                         >
                           {col.label}
                         </div>
@@ -559,7 +559,7 @@ export function AgendaPrintDialog({
                                 }}
                               >
                                 <div
-                                  className="truncate text-[9.5px] font-bold"
+                                  className="truncate text-[9.5px] font-semibold"
                                   style={{
                                     color: instructorColorText(b.colorHex),
                                   }}

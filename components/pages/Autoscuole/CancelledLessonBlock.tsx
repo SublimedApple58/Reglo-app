@@ -159,7 +159,7 @@ export function CancelledLessonBlock({
             >
               <span
                 className={cn(
-                  "flex min-w-0 items-center gap-1 font-bold uppercase text-[#8a8a8a]",
+                  "flex min-w-0 items-center gap-1 font-semibold uppercase text-[#8a8a8a]",
                   dense ? "text-[7.5px] tracking-[0.07em]" : "text-[9px] tracking-[0.08em]",
                 )}
               >
@@ -233,7 +233,7 @@ export function CancelledLessonBlock({
           className="z-[70] w-[320px] rounded-[16px] border border-[#ebebeb] bg-white p-4 shadow-[0_18px_48px_rgba(0,0,0,0.16)] outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
         >
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-[#bdbdbd] px-2.5 py-[3px] text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#6a6a6a]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-[#bdbdbd] px-2.5 py-[3px] text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#6a6a6a]">
               <CalendarX2 className="size-3" strokeWidth={2.4} aria-hidden />
               Guida annullata
             </span>
@@ -246,7 +246,7 @@ export function CancelledLessonBlock({
           </div>
 
           <div className="mt-3">
-            <div className="text-[17px] font-bold leading-tight tracking-[-0.2px] text-[#222222]">{studentName}</div>
+            <div className="text-[17px] font-semibold leading-tight tracking-[-0.2px] text-[#222222]">{studentName}</div>
             <div className="mt-1 text-[13px] text-[#6a6a6a]">
               {dayLabel(start)} · <span className="tabular-nums">{timeRange}</span>
             </div>
@@ -258,7 +258,7 @@ export function CancelledLessonBlock({
             <Row label="Tipo">{typeLabel}</Row>
           </div>
 
-          <div className="mt-3 text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#a0a0a0]">Annullamento</div>
+          <div className="mt-3 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#a0a0a0]">Annullamento</div>
           <div className="divide-y divide-[#f0f0f0]">
             <Row label="Quando">{cancelledAt ? whenLabel(cancelledAt) : "—"}</Row>
             <Row label="Da chi">{cancelledByLabel(item.cancelledBy)}</Row>
@@ -289,7 +289,7 @@ export function CancelledLessonBlock({
               <div className="flex items-center justify-between">
                 <label
                   htmlFor={`cancelled-note-${item.id}`}
-                  className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#a0a0a0]"
+                  className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#a0a0a0]"
                 >
                   Nota
                 </label>

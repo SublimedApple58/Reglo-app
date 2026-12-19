@@ -74,13 +74,13 @@ export function StudentLocationsPicker({
                 aria-label={`${loc.name}: dove fa guida`}
                 disabled={saving}
                 onClick={() => onToggle(loc.id)}
-                className="flex min-w-0 flex-1 cursor-pointer items-center gap-3.5 rounded-[8px] py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] disabled:cursor-default"
+                className="flex min-w-0 flex-1 cursor-pointer items-center gap-3.5 rounded-[8px] py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#222222] disabled:cursor-default"
               >
                 <span
                   className={cn(
                     "grid size-5 shrink-0 place-items-center rounded-[6px] transition-[background-color,box-shadow] duration-[220ms]",
                     EASE,
-                    on ? "bg-[#111111] shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)]" : "bg-white shadow-clay-sink",
+                    on ? "bg-[#222222] shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)]" : "bg-white shadow-clay-sink",
                   )}
                 >
                   <svg
@@ -120,7 +120,7 @@ export function StudentLocationsPicker({
                 <span className="grid size-5 place-items-center rounded-full bg-white shadow-clay-sink">
                   <i
                     className={cn(
-                      "size-2.5 rounded-full bg-[#111111] transition-transform duration-[220ms]",
+                      "size-2.5 rounded-full bg-[#222222] transition-transform duration-[220ms]",
                       EASE,
                       primary ? "scale-100" : "scale-0",
                     )}

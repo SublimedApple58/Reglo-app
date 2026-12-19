@@ -209,7 +209,7 @@ export function ExamOutcomePanel({
           )}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[17px] font-bold tracking-[-0.2px] text-foreground">{title}</span>
+            <span className="text-[17px] font-semibold tracking-[-0.2px] text-foreground">{title}</span>
             <button
               type="button"
               aria-label="Chiudi"
@@ -266,7 +266,7 @@ export function ExamOutcomePanel({
                     <div className="flex min-w-0 items-center gap-2.5">
                       <span
                         className={cn(
-                          "flex size-8 shrink-0 select-none items-center justify-center rounded-full bg-[#f2f2f2] text-[11px] font-bold text-[#555555]",
+                          "flex size-8 shrink-0 select-none items-center justify-center rounded-full bg-[#f2f2f2] text-[11px] font-semibold text-[#555555]",
                           row.examReady && "ring-2 ring-[#1a7f50]",
                         )}
                       >

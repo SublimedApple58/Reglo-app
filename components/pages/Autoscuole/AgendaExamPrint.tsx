@@ -108,7 +108,7 @@ export function ExamPrintSetup({
                   checked={checked}
                   disabled={disabled}
                   onCheckedChange={() => toggle(f.key)}
-                  className="size-[18px] rounded-[5px] border-[#c8c8c8] data-[state=checked]:border-[#111111] data-[state=checked]:bg-[#111111]"
+                  className="size-[18px] rounded-[5px] border-[#c8c8c8] data-[state=checked]:border-[#222222] data-[state=checked]:bg-[#222222]"
                 />
                 <span className="min-w-0">
                   <span className="block text-[13.5px] font-semibold leading-tight text-[#222222]">
@@ -151,7 +151,7 @@ export function ExamPrintSheet({
       {/* Intestazione foglio */}
       <div className="mb-6 flex items-start justify-between gap-6 border-b border-[#e6e6e6] pb-4">
         <div>
-          <div className="flex items-center gap-2 text-[22px] font-bold leading-tight tracking-[-0.3px] text-[#111111]">
+          <div className="flex items-center gap-2 text-[22px] font-semibold leading-tight tracking-[-0.3px] text-[#222222]">
             <GraduationCap className="size-[22px]" strokeWidth={1.9} />
             Esami
           </div>
@@ -176,8 +176,8 @@ export function ExamPrintSheet({
         <div className="flex flex-col gap-6">
           {days.map((day) => (
             <section key={day.ymd} className="exam-print-day" data-exam-day={day.ymd}>
-              <div className="mb-1.5 flex items-baseline justify-between border-b-2 border-[#111111] pb-1.5">
-                <h2 className="text-[14.5px] font-bold text-[#111111]">{day.label}</h2>
+              <div className="mb-1.5 flex items-baseline justify-between border-b-2 border-[#222222] pb-1.5">
+                <h2 className="text-[14.5px] font-semibold text-[#222222]">{day.label}</h2>
                 <span className="text-[11.5px] font-semibold text-[#888]">
                   {day.rows.length} {day.rows.length === 1 ? "esame" : "esami"}
                 </span>

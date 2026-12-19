@@ -18,7 +18,7 @@
 import React from "react";
 
 const FONT = "var(--font-geist-sans), Figtree, -apple-system, sans-serif";
-const NAVY = "#111111";
+const NAVY = "#222222";
 const PINK = "#be1250";
 
 const clamp01 = (t: number) => (t < 0 ? 0 : t > 1 ? 1 : t);
@@ -353,7 +353,7 @@ function FlowScene({ progress: p }: SceneProps) {
         overflow: "hidden",
         background: "#fafafa",
         fontFamily: FONT,
-        backgroundImage: "radial-gradient(#e4e4ea 1.5px, transparent 1.5px)",
+        backgroundImage: "radial-gradient(#ebebeb 1.5px, transparent 1.5px)",
         backgroundSize: "26px 26px",
       }}
     >
@@ -660,7 +660,7 @@ function DragScene({ progress: p, localTime }: SceneProps) {
           )}
         </RCard>
         <svg width="26" height="30" viewBox="0 0 14 20" style={{ position: "absolute", left: cur[0], top: cur[1], zIndex: 10, transform: dragging ? "scale(0.92)" : "scale(1)" }}>
-          <path d="M0.5 0.5L0.5 16.5L4.6 12.7L7.3 19L10.2 17.8L7.5 11.6L13 11.6Z" fill="#111111" stroke="#ffffff" strokeWidth="1.4" strokeLinejoin="round" />
+          <path d="M0.5 0.5L0.5 16.5L4.6 12.7L7.3 19L10.2 17.8L7.5 11.6L13 11.6Z" fill="#222222" stroke="#ffffff" strokeWidth="1.4" strokeLinejoin="round" />
         </svg>
       </div>
     </div>

@@ -63,7 +63,7 @@ export function RangeLocationSelect({
         aria-label={label}
         data-testid="range-location-select"
         className={cn(
-          "inline-flex h-10 min-w-0 max-w-[280px] cursor-pointer items-center gap-2 rounded-[10px] bg-[#f7f7f7] px-3 text-[14px] font-medium outline-none transition-colors duration-200 hover:bg-[#efefef] focus-visible:ring-2 focus-visible:ring-[#111111]/15 data-[state=open]:bg-[#efefef] disabled:cursor-default disabled:opacity-50",
+          "inline-flex h-10 min-w-0 max-w-[280px] cursor-pointer items-center gap-2 rounded-[10px] bg-[#f7f7f7] px-3 text-[14px] font-medium outline-none transition-colors duration-200 hover:bg-[#efefef] focus-visible:ring-2 focus-visible:ring-[#222222]/15 data-[state=open]:bg-[#efefef] disabled:cursor-default disabled:opacity-50",
           current ? "text-[#222222]" : "text-[#6a6a6a]",
         )}
       >
@@ -81,7 +81,7 @@ export function RangeLocationSelect({
             <div>Tutti i luoghi</div>
             <div className="mt-px text-[12px] font-medium text-[#9a9a9a]">Vale per ogni allievo</div>
           </div>
-          {!current ? <Check className="size-3.5 shrink-0 text-[#111111]" strokeWidth={2.4} /> : null}
+          {!current ? <Check className="size-3.5 shrink-0 text-[#222222]" strokeWidth={2.4} /> : null}
         </DropdownMenuItem>
         <DropdownMenuSeparator className="mx-2 my-1 bg-[#f0f0f0]" />
         {locations.map((loc) => (
@@ -93,7 +93,7 @@ export function RangeLocationSelect({
               </div>
             </div>
             {current?.id === loc.id ? (
-              <Check className="size-3.5 shrink-0 text-[#111111]" strokeWidth={2.4} />
+              <Check className="size-3.5 shrink-0 text-[#222222]" strokeWidth={2.4} />
             ) : null}
           </DropdownMenuItem>
         ))}

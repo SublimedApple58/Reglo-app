@@ -85,7 +85,7 @@ export function AutoscuoleRoadPage() {
       <div>
         <div className="flex items-start justify-between gap-4 pb-2 sm:items-end">
           <div className="min-w-0">
-            <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.6px] text-[#111111]">Road</h1>
+            <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.6px] text-[#222222]">Road</h1>
             <p key={view} className="road-sub mt-[3px] text-[14.5px] text-[#6a6a6a]" data-testid="road-subtitle">
               {meta.subtitle}
             </p>
@@ -94,7 +94,7 @@ export function AutoscuoleRoadPage() {
             href={settingsHref}
             aria-label="Impostazioni di Road"
             data-testid="road-settings-link"
-            className="grid size-11 shrink-0 place-items-center rounded-full text-[#111111] transition-colors duration-200 hover:bg-[#f4f4f4] sm:flex sm:h-10 sm:w-auto sm:gap-2 sm:bg-[#f4f4f4] sm:px-4 sm:text-[14px] sm:font-semibold sm:hover:bg-[#ebebeb]"
+            className="grid size-11 shrink-0 place-items-center rounded-full text-[#222222] transition-colors duration-200 hover:bg-[#f4f4f4] sm:flex sm:h-10 sm:w-auto sm:gap-2 sm:bg-[#f4f4f4] sm:px-4 sm:text-[14px] sm:font-semibold sm:hover:bg-[#ebebeb]"
           >
             <Settings className="size-[18px]" strokeWidth={1.9} />
             <span className="hidden sm:inline">Impostazioni</span>

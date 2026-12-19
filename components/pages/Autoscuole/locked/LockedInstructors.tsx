@@ -29,7 +29,7 @@ import { cn } from "@/lib/utils";
 import { ATTIVA_REGLO_URL, SITE_URLS, VIDEO_ISTRUTTORI_URL } from "./locked-features";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
 
-const NERO = "#111111";
+const NERO = "#222222";
 
 /* ── Dati finti, gli stessi del prototipo ───────────────────────────── */
 
@@ -52,7 +52,7 @@ const TABS: Array<{ key: TabKey; label: string }> = [
 /* ── Primitivi del prototipo ────────────────────────────────────────── */
 
 const MiniLabel = ({ children, className }: { children: React.ReactNode; className?: string }) => (
-  <p className={cn("text-[11px] font-bold uppercase tracking-[0.4px] text-[#929292]", className)}>
+  <p className={cn("text-[11px] font-semibold uppercase tracking-[0.4px] text-[#929292]", className)}>
     {children}
   </p>
 );
@@ -63,8 +63,8 @@ const DayChip = ({ label, on }: { label: string; on?: boolean }) => (
     className={cn(
       "flex items-center justify-center rounded-[10px] border-[1.5px] py-[9px] text-[12.5px]",
       on
-        ? "border-[#111111] bg-[#f6f6f8] font-semibold text-[#222222]"
-        : "border-[#e4e4ea] font-medium text-[#6a6a6a]",
+        ? "border-[#222222] bg-[#f7f7f7] font-semibold text-[#222222]"
+        : "border-[#ebebeb] font-medium text-[#6a6a6a]",
     )}
   >
     {label}
@@ -80,7 +80,7 @@ const ClockIcon = () => (
 
 /** Campo orario del prototipo. */
 const TimeField = ({ time }: { time: string }) => (
-  <div className="flex flex-1 items-center justify-between gap-2 rounded-[10px] border-[1.5px] border-[#e4e4ea] px-3 py-[9px]">
+  <div className="flex flex-1 items-center justify-between gap-2 rounded-[10px] border-[1.5px] border-[#ebebeb] px-3 py-[9px]">
     <span className="text-[13px] font-medium text-[#222222]">{time}</span>
     <ClockIcon />
   </div>
@@ -117,7 +117,7 @@ const CtaRow = () => (
       target="_blank"
       rel="noreferrer"
       style={{ backgroundColor: NERO }}
-      className="rounded-[32px] px-[22px] py-[11px] text-[14px] font-bold text-white transition-colors hover:!bg-[#2b2b2b]"
+      className="rounded-[32px] px-[22px] py-[11px] text-[14px] font-semibold text-white transition-colors hover:!bg-[#2b2b2b]"
     >
       Attiva Reglo
     </a>
@@ -150,7 +150,7 @@ const Card = ({
 
 const DisponibilitaCard = ({ firstName }: { firstName: string }) => (
   <Card>
-    <h3 className="text-[21px] font-bold tracking-[-0.7px] text-[#222222]">
+    <h3 className="text-[21px] font-semibold tracking-[-0.7px] text-[#222222]">
       Disponibilità di {firstName}
     </h3>
     <p className="mt-2 text-[14px] font-medium leading-[1.45] text-[#5a5a66]">
@@ -190,7 +190,7 @@ const MalattiaCard = () => (
       height={192}
       className="mx-auto mb-5 size-24 object-contain"
     />
-    <h3 className="mb-2 text-[19px] font-bold tracking-[-0.2px] text-[#222222]">
+    <h3 className="mb-2 text-[19px] font-semibold tracking-[-0.2px] text-[#222222]">
       Malattie gestite in un click!
     </h3>
     <p className="mb-5 text-[13.5px] font-medium leading-[1.5] text-[#6a6a6a]">
@@ -215,19 +215,19 @@ const FerieRow = ({
   <div
     className={cn(
       "flex items-center gap-3 rounded-[14px] px-3 py-2.5",
-      highlight && "bg-[#f5f5f7]",
+      highlight && "bg-[#f7f7f7]",
     )}
   >
     <span className="size-[42px] shrink-0 overflow-hidden rounded-full">
       <Image src={avatar} alt="" width={84} height={84} className="h-full w-full object-cover" />
     </span>
     <span className="min-w-0 flex-1">
-      <span className="block text-[15.5px] font-bold tracking-[-0.3px] text-[#222222]">{name}</span>
-      <span className="mt-0.5 block text-[13px] font-medium text-[#8a8a94]">{dates}</span>
+      <span className="block text-[15.5px] font-semibold tracking-[-0.3px] text-[#222222]">{name}</span>
+      <span className="mt-0.5 block text-[13px] font-medium text-[#929292]">{dates}</span>
     </span>
     <span
       className={cn(
-        "relative shrink-0 whitespace-nowrap rounded-[10px] border border-[#e4e4ea] px-3.5 py-2 text-[13.5px] font-semibold text-[#222222]",
+        "relative shrink-0 whitespace-nowrap rounded-[10px] border border-[#ebebeb] px-3.5 py-2 text-[13.5px] font-semibold text-[#222222]",
         highlight && "bg-white shadow-[0_4px_12px_rgba(0,0,0,0.1)]",
       )}
     >
@@ -250,7 +250,7 @@ const FerieRow = ({
 
 const FerieCard = () => (
   <Card width={400}>
-    <h3 className="text-[21px] font-bold tracking-[-0.7px] text-[#222222]">Ferie di agosto</h3>
+    <h3 className="text-[21px] font-semibold tracking-[-0.7px] text-[#222222]">Ferie di agosto</h3>
     <div className="mt-2.5 flex items-center gap-[9px]">
       <span className="inline-flex size-[26px] shrink-0 items-center justify-center rounded-lg bg-[#f3f3f6]">
         <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="#5a5a66" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -281,11 +281,11 @@ const AutonomaCard = () => (
   <Card>
     <span
       style={{ backgroundColor: NERO }}
-      className="mb-3 inline-flex rounded-[20px] px-3.5 py-1.5 text-[12px] font-bold text-white"
+      className="mb-3 inline-flex rounded-[20px] px-3.5 py-1.5 text-[12px] font-semibold text-white"
     >
       In 1 minuto
     </span>
-    <h3 className="mb-3.5 text-[16.5px] font-bold leading-[1.3] tracking-[-0.2px] text-[#222222]">
+    <h3 className="mb-3.5 text-[16.5px] font-semibold leading-[1.3] tracking-[-0.2px] text-[#222222]">
       Come funziona la modalità autonoma per gli istruttori?
     </h3>
     {/*
@@ -298,7 +298,7 @@ const AutonomaCard = () => (
       target="_blank"
       rel="noreferrer"
       aria-label="Guarda il video: come funziona la modalità autonoma per gli istruttori"
-      className="group relative flex aspect-[16/9] items-center justify-center overflow-hidden rounded-[12px] bg-[#ececef] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
+      className="group relative flex aspect-[16/9] items-center justify-center overflow-hidden rounded-[12px] bg-[#ececef] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#222222] focus-visible:ring-offset-2"
     >
       {/*
         Un fotogramma vero del video, non un rettangolo grigio: si vede subito
@@ -431,7 +431,7 @@ function ColorDotWithPopover({ color }: { color: string }) {
                 ))}
               </div>
               <div className="mt-3 border-t border-[#efefef] pt-3">
-                <div className="flex items-center gap-[7px] text-[12.5px] font-bold text-[#222222]">
+                <div className="flex items-center gap-[7px] text-[12.5px] font-semibold text-[#222222]">
                   <svg
                     width="12"
                     height="12"
@@ -465,7 +465,7 @@ function ColorDotWithPopover({ color }: { color: string }) {
 const FieldRow = ({ label, value }: { label: string; value: string }) => (
   <div>
     <MiniLabel className="mb-1.5">{label}</MiniLabel>
-    <div className="flex items-center justify-between gap-2 rounded-[10px] border-[1.5px] border-[#e4e4ea] px-3 py-[9px]">
+    <div className="flex items-center justify-between gap-2 rounded-[10px] border-[1.5px] border-[#ebebeb] px-3 py-[9px]">
       <span className="text-[13px] font-medium text-[#222222]">{value}</span>
       <ClockIcon />
     </div>
@@ -553,8 +553,8 @@ const BACKDROPS: Record<TabKey, React.ReactNode> = {
               className={cn(
                 "rounded-[20px] border-[1.5px] px-[13px] py-[7px] text-[12.5px]",
                 i % 2 === 0
-                  ? "border-[#111111] bg-[#f6f6f8] font-semibold text-[#222222]"
-                  : "border-[#e4e4ea] font-medium text-[#6a6a6a]",
+                  ? "border-[#222222] bg-[#f7f7f7] font-semibold text-[#222222]"
+                  : "border-[#ebebeb] font-medium text-[#6a6a6a]",
               )}
             >
               {d}
@@ -623,7 +623,7 @@ function InstructorDetail({
 
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="text-[24px] font-bold tracking-[-0.3px] text-[#222222]">
+          <h2 className="text-[24px] font-semibold tracking-[-0.3px] text-[#222222]">
             {instructor.name}
           </h2>
           <p className="mt-[3px] text-[13.5px] font-medium text-[#929292]">

@@ -133,7 +133,7 @@ function ChapterIcon({
   if (!src) {
     return (
       <span
-        className="flex shrink-0 items-center justify-center rounded-full bg-[#f2f2f2] font-bold text-[#6a6a6a]"
+        className="flex shrink-0 items-center justify-center rounded-full bg-[#f2f2f2] font-semibold text-[#6a6a6a]"
         style={{ width: size, height: size, fontSize: Math.round(size * 0.4) }}
       >
         {chapterNumber}
@@ -171,7 +171,7 @@ function StatTile({
         {icon}
       </div>
       <p className="text-[12px] font-medium text-[#929292]">{label}</p>
-      <p className="mt-0.5 text-xl font-bold leading-none text-foreground">{value}</p>
+      <p className="mt-0.5 text-xl font-semibold leading-none text-foreground">{value}</p>
       {hint && <p className="mt-1 text-[11px] font-medium text-[#929292]">{hint}</p>}
     </div>
   );
@@ -287,7 +287,7 @@ export function StudentQuizPanel({
         <div className="rounded-[12px] bg-[#f7f7f7] p-4">
           <div className="mb-3 flex items-end justify-between gap-3">
             <div>
-              <p className="text-3xl font-bold leading-none text-foreground">
+              <p className="text-3xl font-semibold leading-none text-foreground">
                 {detail.readinessScore}%
               </p>
               <p className="mt-1.5 text-[12px] font-medium text-[#929292]">

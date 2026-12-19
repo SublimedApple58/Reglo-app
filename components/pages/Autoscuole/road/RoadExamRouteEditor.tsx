@@ -309,7 +309,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
           source: "er-legs",
           filter: ["==", ["get", "snapped"], true],
           layout: { "line-cap": "round", "line-join": "round" },
-          paint: { "line-color": "#111111", "line-width": 5.5 },
+          paint: { "line-color": "#222222", "line-width": 5.5 },
         });
         map.addLayer({
           id: "er-legs-p",
@@ -582,7 +582,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
 
       <div className="flex flex-wrap items-end justify-between gap-4 pb-5 pt-2.5">
         <div className="min-w-0">
-          <h1 className="truncate text-[28px] font-semibold leading-tight tracking-[-0.6px] text-[#111111]">{title}</h1>
+          <h1 className="truncate text-[28px] font-semibold leading-tight tracking-[-0.6px] text-[#222222]">{title}</h1>
           <p className="mt-[3px] text-[14.5px] text-[#6a6a6a]">
             {source.kind === "session"
               ? "Dal percorso della guida: sposta, aggiungi o togli i punti se serve."
@@ -637,7 +637,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
                     <button
                       type="button"
                       onClick={() => void runSnap()}
-                      className="shrink-0 cursor-pointer font-semibold text-[#111111] underline underline-offset-2"
+                      className="shrink-0 cursor-pointer font-semibold text-[#222222] underline underline-offset-2"
                     >
                       Riprova
                     </button>
@@ -694,7 +694,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
                     className={cn(
                       "flex h-10 min-w-[64px] cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3 text-[14px] font-semibold transition-colors duration-200",
                       on
-                        ? "border-[#111111] bg-[#111111] text-white"
+                        ? "border-[#222222] bg-[#222222] text-white"
                         : "border-[#d9d9d9] bg-white text-[#222222] hover:border-[#9a9a9a]",
                     )}
                   >
@@ -712,14 +712,14 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
           <div className="rounded-[22px] border border-[#ebebeb] px-5 py-[18px]">
             <div className="grid grid-cols-2">
               <div>
-                <b className="block text-[26px] font-semibold tabular-nums tracking-[-0.7px] text-[#111111]" data-testid="road-exam-km">
+                <b className="block text-[26px] font-semibold tabular-nums tracking-[-0.7px] text-[#222222]" data-testid="road-exam-km">
                   {waypoints.length >= 2 ? km(lengthMeters) : "–"}
                   <small className="ml-1 text-sm font-medium tracking-normal text-[#6a6a6a]">km</small>
                 </b>
                 <span className="text-[12.5px] text-[#6a6a6a]">Lunghezza</span>
               </div>
               <div className="border-l border-[#ebebeb] pl-4">
-                <b className="block text-[26px] font-semibold tabular-nums tracking-[-0.7px] text-[#111111]">
+                <b className="block text-[26px] font-semibold tabular-nums tracking-[-0.7px] text-[#222222]">
                   {waypoints.length}
                   <small className="ml-1 text-sm font-medium tracking-normal text-[#6a6a6a]">di {EXAM_ROUTE_MAX_WAYPOINTS}</small>
                 </b>
@@ -744,7 +744,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
           </div>
 
           <div className="rounded-[22px] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-exam-points">
-            <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#111111]">
+            <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#222222]">
               Punti <span className="text-[13px] font-medium text-[#6a6a6a]">in ordine di passaggio</span>
             </h4>
             {waypoints.length === 0 ? (
@@ -772,14 +772,14 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
                         onClick={() => focusPoint(w)}
                         className={cn(
                           "grid size-7 cursor-pointer place-items-center rounded-full text-[12.5px] font-semibold",
-                          i === 0 || i === waypoints.length - 1 ? "bg-[#111111] text-white" : "border-2 border-[#111111] bg-white text-[#111111]",
+                          i === 0 || i === waypoints.length - 1 ? "bg-[#222222] text-white" : "border-2 border-[#222222] bg-white text-[#222222]",
                         )}
                         aria-label={`Vai a ${label}`}
                       >
                         {i === 0 ? "P" : i === waypoints.length - 1 ? "A" : i + 1}
                       </button>
                       <button type="button" onClick={() => focusPoint(w)} className="min-w-0 cursor-pointer text-left">
-                        <b className="block text-[14.5px] font-medium text-[#111111]">{label}</b>
+                        <b className="block text-[14.5px] font-medium text-[#222222]">{label}</b>
                         <span className="text-[12.5px] tabular-nums text-[#6a6a6a]">
                           {i === 0 ? "Inizio del percorso" : `${leg || showBase ? "" : "≈ "}${km(meters)} km dal punto prima`}
                         </span>
@@ -788,7 +788,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
                         type="button"
                         aria-label={`Togli ${label}`}
                         onClick={() => remove(w.id)}
-                        className="grid size-[34px] cursor-pointer place-items-center rounded-full text-[#6a6a6a] transition-colors duration-200 hover:bg-[#ececec] hover:text-[#111111]"
+                        className="grid size-[34px] cursor-pointer place-items-center rounded-full text-[#6a6a6a] transition-colors duration-200 hover:bg-[#ececec] hover:text-[#222222]"
                       >
                         <X className="size-[18px]" strokeWidth={1.8} />
                       </button>
@@ -807,7 +807,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
               type="button"
               onClick={() => void archive()}
               disabled={archiving}
-              className="justify-self-start px-1 py-1 text-[13.5px] font-semibold text-[#6a6a6a] underline-offset-2 transition-colors duration-200 hover:text-[#111111] hover:underline"
+              className="justify-self-start px-1 py-1 text-[13.5px] font-semibold text-[#6a6a6a] underline-offset-2 transition-colors duration-200 hover:text-[#222222] hover:underline"
             >
               {archiving ? <LoadingDots /> : "Archivia percorso"}
             </button>
@@ -841,7 +841,7 @@ function Message({ text, href }: { text: string; href: string }) {
   return (
     <div className="py-16 text-center">
       <p className="text-[15px] text-[#222222]">{text}</p>
-      <Link href={href} className="mt-3 inline-block text-[14px] font-semibold text-[#111111] underline">
+      <Link href={href} className="mt-3 inline-block text-[14px] font-semibold text-[#222222] underline">
         Torna a Reglo Road
       </Link>
     </div>

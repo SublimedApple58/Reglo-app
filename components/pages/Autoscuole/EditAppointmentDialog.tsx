@@ -176,7 +176,7 @@ function StarRatingInput({
   ghost?: number;
 }) {
   const current = value ?? 0;
-  const onColor = gold ? "#facc15" : "#111111";
+  const onColor = gold ? "#facc15" : "#222222";
   const ghostColor = "rgba(250,204,21,0.34)";
   return (
     <div className="flex items-center gap-1.5">
@@ -1159,7 +1159,7 @@ export function EditAppointmentDialog({
                       )}
                     >
                       <Icon
-                        className={cn("size-4 shrink-0", active ? "text-[#111111]" : "text-slate-400")}
+                        className={cn("size-4 shrink-0", active ? "text-[#222222]" : "text-slate-400")}
                         aria-hidden
                       />
                       <span className="flex min-w-0 flex-col">
@@ -1193,7 +1193,7 @@ export function EditAppointmentDialog({
                   className={cn(
                     "flex cursor-pointer items-center justify-center gap-1.5 rounded-full py-2 text-sm font-semibold transition-colors duration-200 disabled:opacity-50",
                     esito === "checked_in"
-                      ? "bg-[#1e1e1e] text-white shadow-clay-ink-sm"
+                      ? "bg-[#222222] text-white shadow-clay-ink-sm"
                       : "text-slate-500 hover:text-slate-700",
                   )}
                 >
@@ -1207,7 +1207,7 @@ export function EditAppointmentDialog({
                   className={cn(
                     "flex cursor-pointer items-center justify-center gap-1.5 rounded-full py-2 text-sm font-semibold transition-colors duration-200 disabled:opacity-50",
                     esito === "no_show"
-                      ? "bg-[#1e1e1e] text-white shadow-clay-ink-sm"
+                      ? "bg-[#222222] text-white shadow-clay-ink-sm"
                       : "text-slate-500 hover:text-slate-700",
                   )}
                 >
@@ -1330,7 +1330,7 @@ export function EditAppointmentDialog({
                     className={cn(
                       "cursor-pointer rounded-full border px-3 py-1.5 text-sm font-medium transition-colors disabled:opacity-50",
                       on
-                        ? "border-[#111111] bg-[#111111] text-white"
+                        ? "border-[#222222] bg-[#222222] text-white"
                         : "border-slate-200 bg-white text-slate-700 hover:border-slate-300",
                     )}
                   >

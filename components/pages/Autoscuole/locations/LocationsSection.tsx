@@ -304,7 +304,7 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
             height={172}
             className="mb-[22px] size-[172px] select-none object-contain"
           />
-          <div className="mb-2 text-xl font-bold tracking-[-0.2px] text-foreground">
+          <div className="mb-2 text-xl font-semibold tracking-[-0.2px] text-foreground">
             Imposta la sede della tua autoscuola
           </div>
           <div className="mb-[26px] max-w-[430px] text-[15px] font-medium leading-[1.55] text-[#6a6a6a] [text-wrap:pretty]">

@@ -85,13 +85,13 @@ export function RoadTodayView({ onOpen }: { onOpen: (sessionId: string, list: st
       {error && !items ? <p className="px-1.5 pb-3 text-[13.5px] text-[#6a6a6a]">{error}</p> : null}
       {items && items.length === 0 ? (
         <div className="max-w-[520px] py-6" data-testid="road-today-empty">
-          <b className="block text-[16px] font-semibold text-[#111111]">Oggi non ci sono guide</b>
+          <b className="block text-[16px] font-semibold text-[#222222]">Oggi non ci sono guide</b>
           <p className="mt-1 text-[14px] leading-[1.5] text-[#6a6a6a]">
             Qui compaiono le guide di oggi, singole e di gruppo, con lo stato di Road di ciascuna.
           </p>
           <Link
             href={agendaHref}
-            className="mt-4 inline-flex h-10 items-center rounded-[20px] bg-[#f4f4f4] px-4 text-[14px] font-semibold text-[#111111] transition-colors duration-200 hover:bg-[#ebebeb]"
+            className="mt-4 inline-flex h-10 items-center rounded-[20px] bg-[#f4f4f4] px-4 text-[14px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#ebebeb]"
           >
             Apri l&apos;agenda di oggi
           </Link>
@@ -115,13 +115,13 @@ export function RoadTodayView({ onOpen }: { onOpen: (sessionId: string, list: st
                   clickable ? "cursor-pointer transition-colors hover:bg-[#fafafa]" : "",
                 )}
               >
-                <div className="text-sm font-semibold tabular-nums text-[#111111]">
+                <div className="text-sm font-semibold tabular-nums text-[#222222]">
                   {hhmm(it.startsAt)}
                   <span className="block text-[12.5px] font-normal text-[#6a6a6a]">{hhmm(it.endsAt)}</span>
                 </div>
                 <Car3D color={it.carColor} tint={tint} label={initials(it.instructor?.name)} />
                 <div className="min-w-0">
-                  <div className="truncate text-[15px] font-semibold tracking-[-0.2px] text-[#111111]">
+                  <div className="truncate text-[15px] font-semibold tracking-[-0.2px] text-[#222222]">
                     {it.group ? roadSessionName(it) : it.student?.name ?? "Allievo"}
                   </div>
                   <div className="mt-px truncate text-[13.5px] text-[#444444]">
@@ -144,7 +144,7 @@ export function RoadTodayView({ onOpen }: { onOpen: (sessionId: string, list: st
                     <>
                       {/* REG-801: in piazzale non ci sono km. */}
                       {it.road.surface === "yard" ? null : (
-                        <span className="shrink-0 whitespace-nowrap text-sm font-semibold tabular-nums text-[#111111]">
+                        <span className="shrink-0 whitespace-nowrap text-sm font-semibold tabular-nums text-[#222222]">
                           {km(it.road.distanceMeters)} km
                         </span>
                       )}

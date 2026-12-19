@@ -95,7 +95,7 @@ function AgendaPreview({ card }: { card?: React.ReactNode }) {
 function SegretariaPreview() {
   return (
     <div className="mx-auto w-full max-w-[1100px] px-6 py-7 lg:px-8">
-      <h1 className="text-[28px] font-bold tracking-[-0.4px] text-foreground">Segretaria</h1>
+      <h1 className="text-[28px] font-semibold tracking-[-0.4px] text-foreground">Segretaria</h1>
       <p className="mt-1 text-[14px] text-[#929292]">
         Le chiamate a cui non hai risposto, con quello che voleva chi ha chiamato.
       </p>
@@ -105,7 +105,7 @@ function SegretariaPreview() {
             key={call.name}
             className="flex items-center gap-4 rounded-[16px] border border-[#ececec] bg-white px-5 py-4"
           >
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#f2f2f2] text-[13px] font-bold text-[#6a6a6a]">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#f2f2f2] text-[13px] font-semibold text-[#6a6a6a]">
               {call.initials}
             </span>
             <div className="min-w-0 flex-1">
@@ -179,10 +179,10 @@ export function LockedCard({
       <div className="mx-auto mb-3.5 flex h-[46px] w-[46px] items-center justify-center rounded-[14px] bg-[#f2f2f2]">
         <Padlock />
       </div>
-      <span className="mb-3 inline-flex items-center rounded-full bg-[#f2f2f2] px-2.5 py-1 text-[11.5px] font-bold text-muted-foreground">
+      <span className="mb-3 inline-flex items-center rounded-full bg-[#f2f2f2] px-2.5 py-1 text-[11.5px] font-semibold text-muted-foreground">
         Funzione extra di Reglo
       </span>
-      <h2 className="mb-2 text-[17px] font-bold tracking-[-0.2px] text-foreground">{title}</h2>
+      <h2 className="mb-2 text-[17px] font-semibold tracking-[-0.2px] text-foreground">{title}</h2>
       <p className="mb-5 text-[13.5px] font-medium leading-[1.5] text-muted-foreground">
         {description}
       </p>
@@ -199,7 +199,7 @@ export function LockedCard({
           href={ATTIVA_REGLO_URL}
           target="_blank"
           rel="noreferrer"
-          className="rounded-[32px] bg-[#111111] px-[22px] py-[11px] text-[14px] font-bold text-white transition-colors hover:bg-[#2b2b2b]"
+          className="rounded-[32px] bg-[#222222] px-[22px] py-[11px] text-[14px] font-semibold text-white transition-colors hover:bg-[#2b2b2b]"
         >
           Attiva Reglo
         </a>

@@ -33,7 +33,7 @@ function StepRow({ n, children }: { n: number; children: React.ReactNode }) {
           height: 24,
           borderRadius: "50%",
           background: "#f0f0f0",
-          color: "#111111",
+          color: "#222222",
           fontSize: 13,
           fontWeight: 700,
           display: "flex",
@@ -168,7 +168,7 @@ export function AgendaPauseNewsDialog({
     transition: "all 0.15s",
     border: on ? "1.5px solid #b0b0b0" : "1.5px solid #dcdce4",
     background: on ? "#e6e6e6" : "#ffffff",
-    color: on ? "#111111" : "#555555",
+    color: on ? "#222222" : "#555555",
   });
 
   const FONT = "var(--font-geist-sans), Figtree, -apple-system, sans-serif";
@@ -222,7 +222,7 @@ export function AgendaPauseNewsDialog({
                   borderRadius: 9,
                   fontSize: 17,
                   fontWeight: 700,
-                  color: "#111111",
+                  color: "#222222",
                   marginBottom: 26,
                 }}
               >
@@ -242,7 +242,7 @@ export function AgendaPauseNewsDialog({
                 style={{
                   width: "100%",
                   padding: 20,
-                  background: "#111111",
+                  background: "#222222",
                   border: "none",
                   borderRadius: 15,
                   color: "#ffffff",
@@ -442,7 +442,7 @@ export function AgendaPauseNewsDialog({
                             justifyContent: "center",
                             minWidth: 84,
                             padding: "12px 24px",
-                            background: "#111111",
+                            background: "#222222",
                             border: "none",
                             borderRadius: 12,
                             fontSize: 15,
@@ -471,7 +471,7 @@ export function AgendaPauseNewsDialog({
 
               {/* Reglo Road */}
               <div style={{ fontSize: 20, fontWeight: 700, color: "#222", letterSpacing: "-0.3px", marginBottom: 14 }}>Reglo Road</div>
-              <div style={{ borderRadius: 16, overflow: "hidden", marginBottom: 18, background: "#eceef2" }}>
+              <div style={{ borderRadius: 16, overflow: "hidden", marginBottom: 18, background: "#ebebeb" }}>
                 <RegloClipRoad />
               </div>
               <div style={{ fontSize: 15, fontWeight: 500, color: "#444", lineHeight: 1.6, marginBottom: 30 }}>
@@ -482,7 +482,7 @@ export function AgendaPauseNewsDialog({
 
               {/* Reglo Rinnovi */}
               <div style={{ fontSize: 20, fontWeight: 700, color: "#222", letterSpacing: "-0.3px", marginBottom: 14 }}>Reglo Rinnovi</div>
-              <div style={{ borderRadius: 16, overflow: "hidden", marginBottom: 18, background: "#eceef2" }}>
+              <div style={{ borderRadius: 16, overflow: "hidden", marginBottom: 18, background: "#ebebeb" }}>
                 <RegloClipRinnovi />
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 14, marginBottom: 20 }}>
@@ -502,7 +502,7 @@ export function AgendaPauseNewsDialog({
 
               {/* Guide certificate */}
               <div style={{ fontSize: 20, fontWeight: 700, color: "#222", letterSpacing: "-0.3px", marginBottom: 14 }}>Guide certificate in automatico</div>
-              <div style={{ borderRadius: 16, overflow: "hidden", marginBottom: 18, background: "#eceef2" }}>
+              <div style={{ borderRadius: 16, overflow: "hidden", marginBottom: 18, background: "#ebebeb" }}>
                 <RegloClipGuide />
               </div>
               <div style={{ fontSize: 15, fontWeight: 500, color: "#444", lineHeight: 1.6, marginBottom: 30 }}>
@@ -566,7 +566,7 @@ export function AgendaPauseNewsDialog({
                             justifyContent: "center",
                             minWidth: 84,
                             padding: "12px 24px",
-                            background: "#111111",
+                            background: "#222222",
                             border: "none",
                             borderRadius: 12,
                             fontSize: 15,

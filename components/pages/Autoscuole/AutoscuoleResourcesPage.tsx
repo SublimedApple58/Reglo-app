@@ -1931,7 +1931,7 @@ export function AutoscuoleResourcesPage({
     setVehicleDetail((prev) => (prev ? { ...prev, tab } : prev));
 
   // Label uppercase dei campi veicolo (LBL del proto _paintVeicDettagli).
-  const VEIC_LBL = "mb-2 text-[11px] font-bold uppercase tracking-[0.4px] text-[#929292]";
+  const VEIC_LBL = "mb-2 text-[11px] font-semibold uppercase tracking-[0.4px] text-[#929292]";
 
   /** Tab "Dettagli" del dettaglio veicolo inline (ex dialog Modifica veicolo). */
   const renderVehicleDetailsForm = () => {
@@ -2002,7 +2002,7 @@ export function AutoscuoleResourcesPage({
               className={cn(
                 "flex-1 cursor-pointer rounded-full py-[9px] text-center text-[13.5px] transition-colors duration-200 ease-out",
                 editVehicleMode === mode
-                  ? "bg-[#1e1e1e] font-semibold text-white shadow-clay-ink-sm"
+                  ? "bg-[#222222] font-semibold text-white shadow-clay-ink-sm"
                   : "font-medium text-[#6a6a6a] hover:bg-[#f2f2f2]",
               )}
             >
@@ -2038,7 +2038,7 @@ export function AutoscuoleResourcesPage({
                         className={cn(
                           "cursor-pointer rounded-full border-[1.5px] px-3.5 py-2 text-[13px] font-semibold transition-colors",
                           active
-                            ? "border-[#b0b0b0] bg-[#e6e6e6] text-[#111111]"
+                            ? "border-[#b0b0b0] bg-[#e6e6e6] text-[#222222]"
                             : "border-[#e0e0e0] bg-white text-[#666666] hover:border-[#c9c9c9]",
                         )}
                       >
@@ -2213,7 +2213,7 @@ export function AutoscuoleResourcesPage({
     return (
       <div>
         {availVehicle.assignedInstructorId && availVehicle.followsInstructorAvailability && (
-          <div className="mb-5 rounded-[12px] bg-[#f7f8fa] px-4 py-3 text-[12.5px] font-medium leading-normal text-[#6a6a6a]">
+          <div className="mb-5 rounded-[12px] bg-[#f7f7f7] px-4 py-3 text-[12.5px] font-medium leading-normal text-[#6a6a6a]">
             Questo veicolo segue la disponibilità dell&apos;istruttore esclusivo: finché
             l&apos;opzione è attiva (tab Dettagli), gli orari qui sotto vengono ignorati.
           </div>
@@ -2238,7 +2238,7 @@ export function AutoscuoleResourcesPage({
               className={cn(
                 "flex-1 cursor-pointer rounded-full py-[9px] text-center text-[13.5px] transition-colors duration-200 ease-out",
                 availDialogTab === key
-                  ? "bg-[#1e1e1e] font-semibold text-white shadow-clay-ink-sm"
+                  ? "bg-[#222222] font-semibold text-white shadow-clay-ink-sm"
                   : "font-medium text-[#6a6a6a] hover:bg-[#f2f2f2]",
               )}
             >
@@ -2261,7 +2261,7 @@ export function AutoscuoleResourcesPage({
                     className={cn(
                       "cursor-pointer rounded-full border-[1.5px] px-3.5 py-2 text-[13px] font-semibold transition-colors",
                       active
-                        ? "border-[#b0b0b0] bg-[#e6e6e6] text-[#111111]"
+                        ? "border-[#b0b0b0] bg-[#e6e6e6] text-[#222222]"
                         : "border-[#e0e0e0] bg-white text-[#666666] hover:border-[#c9c9c9]",
                     )}
                   >
@@ -2475,7 +2475,7 @@ export function AutoscuoleResourcesPage({
               value={configTab}
               onChange={goToPane}
             />
-            <h1 className="mb-8 hidden text-[28px] font-bold tracking-[-0.6px] text-foreground lg:block">
+            <h1 className="mb-8 hidden text-[28px] font-semibold tracking-[-0.6px] text-foreground lg:block">
               Impostazioni dell&apos;account
             </h1>
             <nav className="hidden lg:flex lg:flex-col lg:gap-0.5">
@@ -2504,7 +2504,7 @@ export function AutoscuoleResourcesPage({
                         <pane.icon className="size-5 shrink-0 lg:size-6" strokeWidth={1.9} />
                         {pane.label}
                         {"badge" in pane && pane.badge ? (
-                          <span className="-ml-1 grid h-5 place-items-center rounded-[10px] bg-[#111111] px-2 text-[11px] font-semibold text-white lg:-ml-2">
+                          <span className="-ml-1 grid h-5 place-items-center rounded-[10px] bg-[#222222] px-2 text-[11px] font-semibold text-white lg:-ml-2">
                             {pane.badge}
                           </span>
                         ) : null}
@@ -2521,7 +2521,7 @@ export function AutoscuoleResourcesPage({
             <div className="mx-auto w-full max-w-[860px] px-6 py-8 lg:px-8 lg:py-12">
             {!(configTab === "instructors" && instructorsDetailOpen) &&
               !(configTab === "vehicles" && vehicleDetail !== null) && (
-              <h2 className="mb-9 text-2xl font-bold tracking-[-0.3px] text-foreground">
+              <h2 className="mb-9 text-2xl font-semibold tracking-[-0.3px] text-foreground">
                 {CONFIG_PANE_TITLES[configTab]}
               </h2>
             )}
@@ -2707,7 +2707,7 @@ export function AutoscuoleResourcesPage({
                 height={118}
                 className="mb-1.5 block size-[118px] select-none object-contain"
               />
-              <DialogTitle className="text-[19px] font-bold tracking-[-0.2px] text-foreground">
+              <DialogTitle className="text-[19px] font-semibold tracking-[-0.2px] text-foreground">
                 Nuovo veicolo
               </DialogTitle>
               <div className="mt-[3px] text-[12.5px] font-medium leading-[1.4] text-[#929292]">

@@ -30,7 +30,7 @@ import { createPortal } from "react-dom";
 import { ATTIVA_REGLO_URL } from "./locked-features";
 import { cn } from "@/lib/utils";
 
-const NERO = "#111111";
+const NERO = "#222222";
 const TIP_WIDTH = 300;
 /** Stacco fra icona e pannello: è anche il vuoto che il cursore attraversa. */
 const TIP_GAP = 10;
@@ -61,7 +61,7 @@ const DayChip = ({ label, on }: { label: string; on?: boolean }) => (
   <span
     className={cn(
       "inline-flex h-6 w-[30px] items-center justify-center rounded-[12px] text-[10px] font-semibold",
-      on ? "bg-[#111111] text-white" : "bg-[#f2f2f2] text-[#b0b0b0]",
+      on ? "bg-[#222222] text-white" : "bg-[#f2f2f2] text-[#b0b0b0]",
     )}
   >
     {label}
@@ -95,7 +95,7 @@ const LegendaTip = () => (
 const VizTip = () => (
   <Frame>
     <div className="flex gap-1.5">
-      <span className="rounded-[20px] bg-[#111111] px-[13px] py-[7px] text-[11.5px] font-semibold text-white">
+      <span className="rounded-[20px] bg-[#222222] px-[13px] py-[7px] text-[11.5px] font-semibold text-white">
         Classica (lun–dom)
       </span>
       <span className="rounded-[20px] bg-[#f2f2f2] px-[13px] py-[7px] text-[11.5px] font-semibold text-[#6a6a6a]">
@@ -122,7 +122,7 @@ const FullTip = () => (
         <div className="h-[52px] w-4 rounded-[4px] bg-[#ededf0]" />
         <div className="flex flex-1 flex-col gap-[5px]">
           <div className="h-2 rounded-[3px] bg-[#ededf0]" />
-          <div className="flex-1 rounded-[4px] bg-gradient-to-b from-[#f6f6f8] to-[#f0f0f4]" />
+          <div className="flex-1 rounded-[4px] bg-gradient-to-b from-[#f7f7f7] to-[#f0f0f4]" />
         </div>
       </div>
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden>
@@ -138,7 +138,7 @@ const FullTip = () => (
 );
 
 const StampaTip = () => (
-  <div className="mt-3 aspect-[16/9] overflow-hidden rounded-[12px] border border-[#f0f0f0] bg-[#f6f6f8]">
+  <div className="mt-3 aspect-[16/9] overflow-hidden rounded-[12px] border border-[#f0f0f0] bg-[#f7f7f7]">
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img
       src="/images/locked/agenda-stampa.png"
@@ -154,7 +154,7 @@ const FiltriTip = () => (
       <div className="w-[116px] shrink-0 rounded-[12px] border border-[#f0f0f0] p-2">
         <div className="flex items-center justify-between rounded-lg bg-[#eeeef4] px-2.5 py-[7px] text-[11.5px] font-semibold text-[#222222]">
           Istruttore
-          <span className="size-1.5 rounded-full bg-[#111111]" />
+          <span className="size-1.5 rounded-full bg-[#222222]" />
         </div>
         {["Veicolo", "Tipo", "Stato"].map((label) => (
           <div key={label} className="px-2.5 py-[7px] text-[11.5px] font-medium text-[#444444]">
@@ -189,7 +189,7 @@ const ZoomTip = () => (
     <span className="inline-flex h-7 w-9 items-center justify-center rounded-md bg-[#f2f2f2] text-[11px] font-semibold text-[#6a6a6a]">
       80%
     </span>
-    <span className="inline-flex h-7 w-9 items-center justify-center rounded-md bg-[#111111] text-[11px] font-semibold text-white">
+    <span className="inline-flex h-7 w-9 items-center justify-center rounded-md bg-[#222222] text-[11px] font-semibold text-white">
       100%
     </span>
     <span className="inline-flex h-7 w-9 items-center justify-center rounded-md bg-[#f2f2f2] text-[11px] font-semibold text-[#6a6a6a]">
@@ -201,8 +201,8 @@ const ZoomTip = () => (
 const CercaTip = () => (
   <Frame className="flex items-center gap-2">
     <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden>
-      <circle cx="7" cy="7" r="4.5" stroke="#111111" strokeWidth="1.7" />
-      <path d="M10.5 10.5l3 3" stroke="#111111" strokeWidth="1.7" strokeLinecap="round" />
+      <circle cx="7" cy="7" r="4.5" stroke="#222222" strokeWidth="1.7" />
+      <path d="M10.5 10.5l3 3" stroke="#222222" strokeWidth="1.7" strokeLinecap="round" />
     </svg>
     <span className="text-[12px] font-medium text-[#929292]">Cerca in agenda…</span>
   </Frame>
@@ -282,7 +282,7 @@ const announceOpen = (key: string) => listeners.forEach((fn) => fn(key));
 
 function Padlock() {
   return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#111111" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" className="shrink-0" aria-hidden>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#222222" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" className="shrink-0" aria-hidden>
       <rect x="4" y="11" width="16" height="10" rx="2" />
       <path d="M8 11V7a4 4 0 0 1 8 0v4" />
     </svg>
@@ -439,7 +439,7 @@ export function LockedToolbarTip({
                 className="absolute inset-x-0 bottom-full"
                 style={{ height: TIP_GAP }}
               />
-              <p className="text-[14.5px] font-bold text-[#222222]">{spec.title}</p>
+              <p className="text-[14.5px] font-semibold text-[#222222]">{spec.title}</p>
               <p className="mt-1 text-[12.5px] font-medium leading-[1.5] text-[#6a6a6a]">
                 {spec.description}
               </p>
@@ -447,7 +447,7 @@ export function LockedToolbarTip({
               <div className="mb-3 mt-3.5 h-px bg-[#f0f0f0]" />
               <div className="flex items-center gap-2">
                 <Padlock />
-                <span className="flex-1 text-[12px] font-bold text-[#222222]">
+                <span className="flex-1 text-[12px] font-semibold text-[#222222]">
                   Funzione extra di Reglo
                 </span>
                 <a
@@ -455,7 +455,7 @@ export function LockedToolbarTip({
                   target="_blank"
                   rel="noreferrer"
                   style={{ backgroundColor: NERO }}
-                  className="rounded-[32px] px-4 py-2 text-[12px] font-bold text-white transition-colors hover:!bg-[#2b2b2b]"
+                  className="rounded-[32px] px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:!bg-[#2b2b2b]"
                 >
                   Attiva Reglo
                 </a>

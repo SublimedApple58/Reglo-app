@@ -86,7 +86,7 @@ function ChoiceRow({
         aria-hidden
         className={cn(
           "size-[22px] shrink-0 rounded-full transition-[box-shadow] duration-200 ease-out",
-          selected ? "shadow-[inset_0_0_0_7px_#111111]" : "shadow-[inset_0_0_0_1.5px_#c4c4c4]",
+          selected ? "shadow-[inset_0_0_0_7px_#222222]" : "shadow-[inset_0_0_0_1.5px_#c4c4c4]",
         )}
       />
     </button>

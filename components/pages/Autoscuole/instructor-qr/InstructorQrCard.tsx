@@ -29,10 +29,10 @@ export const QR_CARD_FILMS: QrCardFilm[] = [
   { key: "batman", src: "/images/qr-card/film-batman.jpg", title: "Batman Begins", year: "2005", posV: "58% 58%", posH: "62% 55%" },
 ];
 
-const NAVY = "#111111";
+const NAVY = "#222222";
 const FADE_V =
-  "linear-gradient(180deg, rgba(17, 17, 17,0.55) 0%, rgba(17, 17, 17,0) 30%, rgba(17, 17, 17,0) 62%, #111111 100%)";
-const FADE_H = `linear-gradient(90deg, rgba(17, 17, 17,0) 30%, rgba(17, 17, 17,0.18) 48%, rgba(17, 17, 17,0.45) 64%, rgba(17, 17, 17,0.75) 80%, rgba(17, 17, 17,0.94) 92%, #111111 100%), ${FADE_V}`;
+  "linear-gradient(180deg, rgba(17, 17, 17,0.55) 0%, rgba(17, 17, 17,0) 30%, rgba(17, 17, 17,0) 62%, #222222 100%)";
+const FADE_H = `linear-gradient(90deg, rgba(17, 17, 17,0) 30%, rgba(17, 17, 17,0.18) 48%, rgba(17, 17, 17,0.45) 64%, rgba(17, 17, 17,0.75) 80%, rgba(17, 17, 17,0.94) 92%, #222222 100%), ${FADE_V}`;
 
 function Mark() {
   return (
@@ -54,7 +54,7 @@ function Arrow() {
 
 function RolePill() {
   return (
-    <span className="inline-flex h-[22px] items-center rounded-full border border-white/45 bg-[rgba(17, 17, 17,0.35)] px-2.5 text-[10px] font-bold uppercase leading-none tracking-[1.2px] text-white">
+    <span className="inline-flex h-[22px] items-center rounded-full border border-white/45 bg-[rgba(17, 17, 17,0.35)] px-2.5 text-[10px] font-semibold uppercase leading-none tracking-[1.2px] text-white">
       Istruttore
     </span>
   );
@@ -105,11 +105,11 @@ export function InstructorQrCard({
             <RolePill />
           </div>
           <div className="absolute bottom-5 left-5 right-5 flex items-center gap-3">
-            <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#d9f2f4] text-[17px] font-extrabold leading-[normal] tracking-[-0.5px] text-[#0e7490] shadow-[0_0_0_3px_rgba(255,255,255,0.18)]">
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#d9f2f4] text-[17px] font-semibold leading-[normal] tracking-[-0.5px] text-[#0e7490] shadow-[0_0_0_3px_rgba(255,255,255,0.18)]">
               {initials}
             </div>
             <div className="min-w-0">
-              <div className="text-[17px] font-extrabold leading-[1.1] tracking-[-0.3px] [text-shadow:0_1px_6px_rgba(0,0,0,0.4)]">
+              <div className="text-[17px] font-semibold leading-[1.1] tracking-[-0.3px] [text-shadow:0_1px_6px_rgba(0,0,0,0.4)]">
                 {instructorName}
               </div>
               <div className="mt-[3px] text-[12px] font-medium leading-[normal] text-white/80 [text-shadow:0_1px_6px_rgba(0,0,0,0.4)]">
@@ -121,10 +121,10 @@ export function InstructorQrCard({
         <div className="relative z-[1] flex flex-col">
           <div className="relative mx-4 mt-4 flex flex-1 flex-col items-center justify-center gap-3 rounded-[16px] bg-white p-4">
             <Qr value={qrValue} size={176} />
-            <div className="text-[12px] font-bold leading-[normal] tracking-[2.6px] text-[#222222]">{code}</div>
+            <div className="text-[12px] font-semibold leading-[normal] tracking-[2.6px] text-[#222222]">{code}</div>
           </div>
           <div className="relative pb-5 pl-5 pr-[22px] pt-[18px]">
-            <div className="text-[15px] font-bold leading-[1.2] tracking-[-0.1px]">Inquadra per associarti</div>
+            <div className="text-[15px] font-semibold leading-[1.2] tracking-[-0.1px]">Inquadra per associarti</div>
             <div className="mt-[5px] text-[11.5px] font-medium leading-[1.5] text-white/[0.72]">
               Apri l’app Reglo <Arrow /> Profilo <Arrow /> “Scansiona QR”. Sarò io a seguire le tue guide.
             </div>
@@ -156,24 +156,24 @@ export function InstructorQrCard({
       </div>
 
       <div className="relative mt-[150px] flex items-center gap-3.5">
-        <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-[#d9f2f4] text-[20px] font-extrabold leading-[normal] tracking-[-0.5px] text-[#0e7490] shadow-[0_0_0_3px_rgba(255,255,255,0.18)]">
+        <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-[#d9f2f4] text-[20px] font-semibold leading-[normal] tracking-[-0.5px] text-[#0e7490] shadow-[0_0_0_3px_rgba(255,255,255,0.18)]">
           {initials}
         </div>
         <div className="min-w-0">
-          <div className="text-[20px] font-extrabold leading-[1.1] tracking-[-0.4px]">{instructorName}</div>
+          <div className="text-[20px] font-semibold leading-[1.1] tracking-[-0.4px]">{instructorName}</div>
           <div className="mt-[3px] text-[13px] font-medium leading-[normal] text-white/[0.72]">{companyName}</div>
         </div>
       </div>
 
       <div className="relative flex flex-col items-center gap-2.5 rounded-[16px] bg-white p-3.5">
         <Qr value={qrValue} size={196} />
-        <div className="text-[12px] font-bold leading-[normal] tracking-[2.6px] text-[#222222] [font-variant-numeric:tabular-nums]">
+        <div className="text-[12px] font-semibold leading-[normal] tracking-[2.6px] text-[#222222] [font-variant-numeric:tabular-nums]">
           {code}
         </div>
       </div>
 
       <div className="relative text-center">
-        <div className="text-[14px] font-bold leading-[normal] tracking-[-0.1px]">Inquadra per associarti</div>
+        <div className="text-[14px] font-semibold leading-[normal] tracking-[-0.1px]">Inquadra per associarti</div>
         <div className="mt-1 text-[12px] font-medium leading-[1.5] text-white/[0.72]">
           Apri l’app Reglo <Arrow /> tab Profilo <Arrow /> “Scansiona QR”. Sarò io a seguire le tue guide.
         </div>

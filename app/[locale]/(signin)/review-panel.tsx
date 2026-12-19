@@ -172,7 +172,7 @@ const ReviewPanel = () => {
                 className="h-[7px] cursor-pointer rounded-[4px] transition-all duration-[250ms]"
                 style={{
                   width: i === index ? '20px' : '7px',
-                  background: i === index ? '#1c1c1c' : '#d5d5de',
+                  background: i === index ? '#222222' : '#d5d5de',
                 }}
               />
             ))}

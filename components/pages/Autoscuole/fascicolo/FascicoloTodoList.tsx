@@ -96,7 +96,7 @@ export function FascicoloTodoList({
                 className="size-14 shrink-0 object-contain sm:size-[72px]"
               />
               <div className="min-w-0 flex-1">
-                <p className="text-[19px] font-semibold leading-[1.25] tracking-[-0.3px] text-[#111111] sm:text-[22px] sm:tracking-[-0.4px]">
+                <p className="text-[19px] font-semibold leading-[1.25] tracking-[-0.3px] text-[#222222] sm:text-[22px] sm:tracking-[-0.4px]">
                   {ready.length === 1 ? "Un fascicolo completo" : `${ready.length} fascicoli completi`}
                 </p>
                 <p className="mt-0.5 text-[14px] font-medium text-[#6a6a6a] sm:mt-[3px] sm:text-[14.5px]">
@@ -149,7 +149,7 @@ export function FascicoloTodoList({
           <div className="flex items-center gap-4 sm:gap-[22px]">
             <img src="/images/3d/cartellina.png" alt="" width={72} height={72} className="size-14 shrink-0 object-contain sm:size-[72px]" />
             <div className="min-w-0">
-              <p className="text-[19px] font-semibold leading-[1.25] tracking-[-0.3px] text-[#111111] sm:text-[22px] sm:tracking-[-0.4px]">
+              <p className="text-[19px] font-semibold leading-[1.25] tracking-[-0.3px] text-[#222222] sm:text-[22px] sm:tracking-[-0.4px]">
                 Oggi è tutto a posto
               </p>
               <p className="mt-0.5 text-[14px] font-medium leading-[1.4] text-[#6a6a6a] sm:mt-[3px] sm:text-[14.5px]">

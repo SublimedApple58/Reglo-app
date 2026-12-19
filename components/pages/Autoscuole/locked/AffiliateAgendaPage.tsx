@@ -559,7 +559,7 @@ function GuideRequestDialog({
             className={cn(
               "cursor-pointer whitespace-nowrap rounded-full px-2 py-2 text-[13px] transition-colors",
               value === duration
-                ? "bg-[#111111] font-semibold text-white"
+                ? "bg-[#222222] font-semibold text-white"
                 : "border border-[#dddddd] font-medium text-foreground hover:bg-[#f7f7f7]",
             )}
           >
@@ -733,7 +733,7 @@ function ProposalDialog({
         <p className="text-[11px] font-semibold uppercase tracking-[0.6px] text-[#8a6d0b]">
           Il consorzio propone
         </p>
-        <p className="mt-0.5 text-[14px] font-bold text-[#6b5407]">
+        <p className="mt-0.5 text-[14px] font-semibold text-[#6b5407]">
           {request.proposedStartsAt ? fmtFull(request.proposedStartsAt) : "—"}
           {request.proposedDurationMinutes ? ` · ${request.proposedDurationMinutes} min` : ""}
         </p>

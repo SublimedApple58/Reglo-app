@@ -53,7 +53,7 @@ export function FascicoloLeadCard({
           className="size-[60px] shrink-0 object-contain"
         />
         <div className="min-w-0">
-          <p className="text-[20px] font-semibold leading-[1.25] tracking-[-0.3px] text-[#111111]">{title}</p>
+          <p className="text-[20px] font-semibold leading-[1.25] tracking-[-0.3px] text-[#222222]">{title}</p>
           <p className="mt-[3px] text-[14px] font-medium leading-[1.4] text-[#6a6a6a]">{text}</p>
         </div>
       </div>
@@ -94,7 +94,7 @@ export function FascicoloSection({
   return (
     <section data-testid={testId} className="pb-1.5 pt-[22px]">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-[17px] font-semibold text-[#111111]">{title}</h3>
+        <h3 className="text-[17px] font-semibold text-[#222222]">{title}</h3>
         {aside != null ? <span className="text-[14px] font-medium tabular-nums text-[#6a6a6a]">{aside}</span> : null}
       </div>
       <div className="mt-1.5 divide-y divide-[#efefef]">{children}</div>
@@ -111,7 +111,7 @@ export function FascicoloThumb({ url, shape }: { url: string | null; shape: "car
     <span
       aria-hidden
       className={cn(
-        "relative block h-9 shrink-0 overflow-hidden bg-[linear-gradient(160deg,#F3F1EC,#E6E2DA)] shadow-[0_0_0_1px_rgba(0,0,0,0.06)]",
+        "relative block h-9 shrink-0 overflow-hidden bg-[linear-gradient(160deg,#f7f7f7,#ebebeb)] shadow-[0_0_0_1px_rgba(0,0,0,0.06)]",
         shape === "round" ? "w-9 rounded-full" : "w-[54px] rounded-[8px]",
       )}
     >
@@ -171,7 +171,7 @@ export function FascicoloRowItem({
         <span
           className={cn(
             "max-w-[58%] shrink-0 text-right text-[15px] leading-[1.35] [overflow-wrap:anywhere]",
-            strong ? "font-semibold text-[#111111]" : "font-medium text-[#6a6a6a]",
+            strong ? "font-semibold text-[#222222]" : "font-medium text-[#6a6a6a]",
             sentBack && "inline-flex items-center gap-1.5 text-[#222222]",
           )}
         >

@@ -174,7 +174,7 @@ export function RoadHistoryView({ onOpen }: { onOpen: (sessionId: string, list: 
               data-testid="road-history-row"
               className="grid cursor-pointer grid-cols-[64px_minmax(0,1fr)_16px] items-center gap-x-3 gap-y-1 border-b border-[#f0f0f0] py-3.5 pl-1 pr-1 text-left transition-colors duration-200 hover:bg-[#fafafa] md:grid-cols-[96px_64px_minmax(0,1fr)_auto_20px] md:gap-4 md:rounded-[16px] md:border-b-0 md:py-3 md:pl-2.5 md:pr-3.5"
             >
-              <div className="hidden text-sm font-semibold text-[#111111] md:block">
+              <div className="hidden text-sm font-semibold text-[#222222] md:block">
                 {shortDay(s.startedAt)}
                 <span className="block text-[12.5px] font-normal tabular-nums text-[#6a6a6a]">
                   {hhmm(s.startedAt)}
@@ -185,7 +185,7 @@ export function RoadHistoryView({ onOpen }: { onOpen: (sessionId: string, list: 
                 <Car3D color={s.lesson.carColor} tint={instructorTint(s.lesson.instructor)} label={initials(s.lesson.instructor?.name)} />
               </div>
               <div className="min-w-0">
-                <div className="truncate text-[15px] font-semibold tracking-[-0.2px] text-[#111111]" data-testid="road-history-student">
+                <div className="truncate text-[15px] font-semibold tracking-[-0.2px] text-[#222222]" data-testid="road-history-student">
                   {roadSessionName(s.lesson)}
                 </div>
                 <div className="mt-px truncate text-[13.5px] text-[#444444]">
@@ -198,7 +198,7 @@ export function RoadHistoryView({ onOpen }: { onOpen: (sessionId: string, list: 
                   <span className="shrink-0">
                     {shortDay(s.startedAt)} · {hhmm(s.startedAt)}
                   </span>
-                  {s.surface === "yard" ? null : <b className="shrink-0 font-semibold text-[#111111]">{km(s.distanceMeters)} km</b>}
+                  {s.surface === "yard" ? null : <b className="shrink-0 font-semibold text-[#222222]">{km(s.distanceMeters)} km</b>}
                   <span className="min-w-0 truncate">
                     <MarkerPill count={s.markerCount} kinds={s.markerKinds} good={s.markerGood} bad={s.markerBad} />
                   </span>
@@ -207,7 +207,7 @@ export function RoadHistoryView({ onOpen }: { onOpen: (sessionId: string, list: 
               <div className="hidden items-center justify-end gap-3 md:flex">
                 <span className="text-[13px] tabular-nums text-[#6a6a6a]">{durationMin(s.durationSec)} min</span>
                 {s.surface === "yard" ? null : (
-                  <span className="text-sm font-semibold tabular-nums text-[#111111]">{km(s.distanceMeters)} km</span>
+                  <span className="text-sm font-semibold tabular-nums text-[#222222]">{km(s.distanceMeters)} km</span>
                 )}
                 <MarkerPill count={s.markerCount} kinds={s.markerKinds} good={s.markerGood} bad={s.markerBad} />
               </div>
@@ -223,7 +223,7 @@ export function RoadHistoryView({ onOpen }: { onOpen: (sessionId: string, list: 
             type="button"
             onClick={() => void loadMore()}
             disabled={loadingMore}
-            className="grid h-11 min-w-[150px] cursor-pointer place-items-center rounded-[22px] bg-[#f2f2f2] px-[18px] text-[14.5px] font-semibold text-[#111111] transition-colors hover:bg-[#e8e8e8] disabled:cursor-default"
+            className="grid h-11 min-w-[150px] cursor-pointer place-items-center rounded-[22px] bg-[#f2f2f2] px-[18px] text-[14.5px] font-semibold text-[#222222] transition-colors hover:bg-[#e8e8e8] disabled:cursor-default"
           >
             {loadingMore ? <LoadingDots /> : "Carica altre"}
           </button>
@@ -249,7 +249,7 @@ function FilterSelect({
       <SelectTrigger
         className={cn(
           "h-10 w-auto min-w-[150px] max-w-[220px] shrink-0 gap-2 rounded-full bg-white px-3.5 text-[13.5px] font-medium text-[#222222]",
-          allLabel && value !== ALL ? "border-[#111111] font-semibold" : "border-[#dddddd]",
+          allLabel && value !== ALL ? "border-[#222222] font-semibold" : "border-[#dddddd]",
         )}
       >
         <SelectValue />

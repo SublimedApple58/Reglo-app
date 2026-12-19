@@ -187,7 +187,7 @@ export function OwnerNotificationsBell() {
             className="block h-[30px] w-[30px] translate-x-[1.5px] translate-y-[1px] object-contain"
           />
           {unread > 0 && (
-            <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-[#f7f7f7] bg-[#c13515] px-1 text-[10px] font-bold leading-none text-white">
+            <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-[#f7f7f7] bg-[#c13515] px-1 text-[10px] font-semibold leading-none text-white">
               {unread > 99 ? "99+" : unread}
             </span>
           )}
@@ -200,7 +200,7 @@ export function OwnerNotificationsBell() {
           className="z-50 w-[400px] overflow-hidden rounded-[18px] bg-white shadow-[0_8px_28px_rgba(0,0,0,0.13),0_0_0_1px_rgba(0,0,0,0.04)]"
         >
           <div className="flex items-center justify-between px-5 pb-3.5 pt-4">
-            <span className="text-[18px] font-bold tracking-[-0.3px] text-foreground">
+            <span className="text-[18px] font-semibold tracking-[-0.3px] text-foreground">
               Notifiche
             </span>
             {items.length > 0 && (

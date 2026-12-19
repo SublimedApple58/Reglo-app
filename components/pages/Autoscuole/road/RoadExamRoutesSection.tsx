@@ -118,10 +118,10 @@ export function RoadExamRoutesSection() {
           <div key={g.key || "none"} className={cn(gi > 0 && "border-t border-[#ebebeb]")} data-testid="road-exam-group">
             <div className="flex items-center justify-between gap-3 px-[18px] pb-1.5 pt-4">
               <span className="flex min-w-0 items-center gap-2.5">
-                <span className="grid size-[30px] shrink-0 place-items-center rounded-full bg-[#f1f1f1] text-[12px] font-semibold text-[#111111] shadow-[0_0_0_1px_rgba(17,17,17,0.05)]">
+                <span className="grid size-[30px] shrink-0 place-items-center rounded-full bg-[#f1f1f1] text-[12px] font-semibold text-[#222222] shadow-[0_0_0_1px_rgba(17,17,17,0.05)]">
                   {g.name ? initials(g.name) : <UserRound className="size-4 text-[#8e8e8e]" strokeWidth={1.8} />}
                 </span>
-                <b className="truncate text-[15.5px] font-semibold tracking-[-0.2px] text-[#111111]">
+                <b className="truncate text-[15.5px] font-semibold tracking-[-0.2px] text-[#222222]">
                   {g.name ?? "Senza esaminatore"}
                 </b>
               </span>
@@ -143,7 +143,7 @@ export function RoadExamRoutesSection() {
                       onClick={() => setAssigning((cur) => (cur === r.id ? null : r.id))}
                       aria-expanded={assigning === r.id}
                       className={cn(
-                        "h-[34px] cursor-pointer rounded-full px-2.5 text-[13.5px] font-semibold text-[#111111] transition-colors duration-200 hover:bg-[#f2f2f2]",
+                        "h-[34px] cursor-pointer rounded-full px-2.5 text-[13.5px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#f2f2f2]",
                         assigning === r.id && "bg-[#f2f2f2]",
                       )}
                       data-testid="road-exam-assign"
@@ -166,7 +166,7 @@ export function RoadExamRoutesSection() {
             <Link
               href={`${editorBase}/${r.id}`}
               aria-label={`Modifica ${r.name}`}
-              className="grid size-[34px] place-items-center rounded-full text-[#6a6a6a] transition-colors duration-200 hover:bg-[#f2f2f2] hover:text-[#111111]"
+              className="grid size-[34px] place-items-center rounded-full text-[#6a6a6a] transition-colors duration-200 hover:bg-[#f2f2f2] hover:text-[#222222]"
             >
               <Pencil className="size-4" strokeWidth={1.8} />
             </Link>
@@ -175,7 +175,7 @@ export function RoadExamRoutesSection() {
               aria-label={`Archivia ${r.name}`}
               disabled={Boolean(busy)}
               onClick={() => void act(r, "archive")}
-              className="grid size-[34px] cursor-pointer place-items-center rounded-full text-[#6a6a6a] transition-colors duration-200 hover:bg-[#f2f2f2] hover:text-[#111111] disabled:cursor-default"
+              className="grid size-[34px] cursor-pointer place-items-center rounded-full text-[#6a6a6a] transition-colors duration-200 hover:bg-[#f2f2f2] hover:text-[#222222] disabled:cursor-default"
             >
               {busy === r.id ? <LoadingDots /> : <Archive className="size-4" strokeWidth={1.8} />}
             </button>
@@ -192,7 +192,7 @@ export function RoadExamRoutesSection() {
                 type="button"
                 onClick={() => setShowArchived((v) => !v)}
                 aria-expanded={showArchived}
-                className="cursor-pointer text-[13.5px] font-medium text-[#6a6a6a] transition-colors duration-200 hover:text-[#111111]"
+                className="cursor-pointer text-[13.5px] font-medium text-[#6a6a6a] transition-colors duration-200 hover:text-[#222222]"
               >
                 {showArchived ? "Nascondi archiviati" : `Archiviati (${archived.length})`}
               </button>
@@ -202,7 +202,7 @@ export function RoadExamRoutesSection() {
             <Link
               href={`${editorBase}/nuovo`}
               data-testid="road-exam-new"
-              className="flex h-11 items-center gap-2 rounded-[22px] bg-[#111111] px-[18px] text-[14.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#2a2a2a]"
+              className="flex h-11 items-center gap-2 rounded-[22px] bg-[#222222] px-[18px] text-[14.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#2a2a2a]"
             >
               <Plus className="size-4" strokeWidth={2.2} />
               Nuovo percorso
@@ -220,7 +220,7 @@ export function RoadExamRoutesSection() {
                 aria-label={`Ripristina ${r.name}`}
                 disabled={Boolean(busy)}
                 onClick={() => void act(r, "restore")}
-                className="flex h-[34px] cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-[13.5px] font-medium text-[#6a6a6a] transition-colors duration-200 hover:bg-[#f2f2f2] hover:text-[#111111] disabled:cursor-default"
+                className="flex h-[34px] cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-[13.5px] font-medium text-[#6a6a6a] transition-colors duration-200 hover:bg-[#f2f2f2] hover:text-[#222222] disabled:cursor-default"
               >
                 {busy === r.id ? <LoadingDots /> : <RotateCcw className="size-4" strokeWidth={1.8} />}
                 <span className="hidden sm:inline">Ripristina</span>
@@ -336,7 +336,7 @@ function AssignExaminers({
       data-testid="road-exam-assign-panel"
     >
       <style>{`.er-pop{animation:er-pop-in 200ms ${EASE} backwards}@keyframes er-pop-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}`}</style>
-      <b className="block text-[15.5px] font-semibold text-[#111111]">Esaminatori del percorso</b>
+      <b className="block text-[15.5px] font-semibold text-[#222222]">Esaminatori del percorso</b>
       <span className="block truncate text-[13px] text-[#6a6a6a]">{route.name}</span>
       <input
         value={typed}
@@ -344,7 +344,7 @@ function AssignExaminers({
         onKeyDown={(e) => e.key === "Enter" && void save()}
         maxLength={80}
         placeholder="Scrivi un nome…"
-        className="mt-3 h-[42px] w-full rounded-[14px] border-0 bg-white px-3 text-[14px] text-[#111111] shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#9a9a9a] focus:shadow-clay-focus"
+        className="mt-3 h-[42px] w-full rounded-[14px] border-0 bg-white px-3 text-[14px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#9a9a9a] focus:shadow-clay-focus"
       />
       {known.length ? (
         <>
@@ -357,7 +357,7 @@ function AssignExaminers({
                   key={n}
                   className={cn("flex cursor-pointer items-center gap-2.5 py-2.5 text-[14.5px] text-[#222222]", i > 0 && "border-t border-[#f0f0f0]")}
                 >
-                  <input type="checkbox" checked={on} onChange={() => toggle(n)} className="size-[18px] cursor-pointer accent-[#111111]" />
+                  <input type="checkbox" checked={on} onChange={() => toggle(n)} className="size-[18px] cursor-pointer accent-[#222222]" />
                   {n}
                 </label>
               );
@@ -429,9 +429,9 @@ export function RouteThumb({
       .join("");
   }
   return (
-    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="shrink-0 rounded-xl bg-[#F4F1EA]" aria-hidden>
+    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="shrink-0 rounded-xl bg-[#f7f7f7]" aria-hidden>
       {d ? (
-        <path d={d} fill="none" stroke={muted ? "#9a9a9a" : color ?? "#111111"} strokeWidth={color ? 2.4 : 2.2} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={d} fill="none" stroke={muted ? "#9a9a9a" : color ?? "#222222"} strokeWidth={color ? 2.4 : 2.2} strokeLinecap="round" strokeLinejoin="round" />
       ) : (
         <path d="M14 30c6-12 14 2 20-8s8-6 8-6" fill="none" stroke="#c9c2b3" strokeWidth={2.2} strokeDasharray="3 4" strokeLinecap="round" />
       )}

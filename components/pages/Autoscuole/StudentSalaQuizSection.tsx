@@ -158,7 +158,7 @@ export function StudentSalaQuizSection({ studentId }: { studentId: string }) {
             title="Codice quiz"
             value={
               <div
-                className="mt-1 font-sans text-[28px] font-semibold tracking-[0.12em] text-[#111111] tabular-nums"
+                className="mt-1 font-sans text-[28px] font-semibold tracking-[0.12em] text-[#222222] tabular-nums"
                 data-testid="student-quiz-code-value"
               >
                 {formatQuizCode(data.code)}

@@ -243,8 +243,8 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
     const coords = detail.track.map((p) => toLngLat([p[0], p[1]]));
     // REG-801: con un allievo scelto l'uscita resta in chiaro e i suoi tratti sono pieni.
     const segs = share ? share.segments.map((g) => g.map((p) => toLngLat([p[0], p[1]]))) : [];
-    if (coords.length >= 2) upsertRoute(map, "road-detail", coords, { width: 6, color: share ? "#c3bcae" : "#111111", opacity: 1 });
-    segs.forEach((g, i) => upsertRoute(map, `road-seg-${i}`, g, { width: 6, color: "#111111", opacity: 1 }));
+    if (coords.length >= 2) upsertRoute(map, "road-detail", coords, { width: 6, color: share ? "#c3bcae" : "#222222", opacity: 1 });
+    segs.forEach((g, i) => upsertRoute(map, `road-seg-${i}`, g, { width: 6, color: "#222222", opacity: 1 }));
     for (let i = segs.length; i < segCountRef.current; i++) removeRoute(map, `road-seg-${i}`);
     segCountRef.current = segs.length;
     // R7: i tratti delle segnalazioni «zona» sopra la linea.
@@ -428,7 +428,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
     upsertRoute(map, "road-detail", coords, { width: 6, color: "#c3bcae", opacity: 1 });
     markersRef.current.forEach((m) => (m.getElement().style.visibility = "hidden"));
     const drawSel = (t: Trim) =>
-      upsertRoute(map, "road-trim", coords.slice(t.a, t.b + 1), { width: 6, color: "#111111", opacity: 1 });
+      upsertRoute(map, "road-trim", coords.slice(t.a, t.b + 1), { width: 6, color: "#222222", opacity: 1 });
     drawSel(trimRef.current!);
     // Tutto il tracciato in vista, sopra la card del tratto.
     const bounds = lineBounds(handle.lib, coords);
@@ -470,7 +470,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
       // Uscendo dalla pagina la mappa è già stata smontata: niente da ripristinare.
       try {
         removeRoute(map, "road-trim");
-        upsertRoute(map, "road-detail", coords, { width: 6, color: "#111111", opacity: 1 });
+        upsertRoute(map, "road-detail", coords, { width: 6, color: "#222222", opacity: 1 });
       } catch {
         /* mappa già rimossa */
       }
@@ -507,7 +507,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
     return (
       <div className="py-16 text-center">
         <p className="text-[15px] text-[#222222]">{error}</p>
-        <Link href={backHref} className="mt-3 inline-block text-[14px] font-semibold text-[#111111] underline">
+        <Link href={backHref} className="mt-3 inline-block text-[14px] font-semibold text-[#222222] underline">
           Torna indietro
         </Link>
       </div>
@@ -567,7 +567,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
 
       <div className="flex flex-col gap-4 pb-5 pt-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <h1 className="text-[25px] font-semibold leading-tight tracking-[-0.6px] text-[#111111] sm:text-[28px]">
+          <h1 className="text-[25px] font-semibold leading-tight tracking-[-0.6px] text-[#222222] sm:text-[28px]">
             {detail ? (
               <>
                 {studentId && !isGroup ? (
@@ -575,7 +575,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
                     href={studentHref(locale, studentId)}
                     onClick={rememberPrev}
                     data-testid="road-detail-student"
-                    className="underline decoration-transparent decoration-[1.5px] underline-offset-4 transition-colors duration-200 hover:decoration-[#111111]"
+                    className="underline decoration-transparent decoration-[1.5px] underline-offset-4 transition-colors duration-200 hover:decoration-[#222222]"
                   >
                     {student}
                   </Link>
@@ -625,7 +625,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
           <div className="flex items-center gap-2">
             <Link
               href={`/${locale}/user/autoscuole?tab=agenda&date=${romeYmd(detail.lesson.startsAt)}`}
-              className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[22px] bg-[#f2f2f2] px-[18px] text-[14.5px] font-semibold text-[#111111] transition-colors duration-200 hover:bg-[#e8e8e8] sm:flex-none"
+              className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[22px] bg-[#f2f2f2] px-[18px] text-[14.5px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#e8e8e8] sm:flex-none"
             >
               <CalendarDays className="size-4" strokeWidth={1.9} />
               Apri in agenda
@@ -634,7 +634,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
               <DropdownMenuTrigger
                 aria-label="Altre azioni"
                 data-testid="road-detail-more"
-                className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-[#f2f2f2] text-[#111111] outline-none transition-colors duration-200 hover:bg-[#e8e8e8]"
+                className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-[#f2f2f2] text-[#222222] outline-none transition-colors duration-200 hover:bg-[#e8e8e8]"
               >
                 <MoreHorizontal className="size-5" strokeWidth={1.9} />
               </DropdownMenuTrigger>
@@ -646,7 +646,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
                     onSelect={() => setTrim({ a: 0, b: detail.track.length - 1 })}
                     className="flex-col items-start gap-0.5 rounded-[10px] px-3 py-2.5"
                   >
-                    <span className="text-[14.5px] font-medium text-[#111111]">Usa come percorso d&apos;esame</span>
+                    <span className="text-[14.5px] font-medium text-[#222222]">Usa come percorso d&apos;esame</span>
                     <span className="text-[12.5px] text-[#6a6a6a]">Scegli il tratto sulla mappa</span>
                   </DropdownMenuItem>
                 ) : null}
@@ -694,7 +694,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
           {moving && editing ? (
             <div
               data-testid="road-move-banner"
-              className="road-trim-card absolute left-1/2 top-3 z-[5] flex -translate-x-1/2 items-center gap-4 whitespace-nowrap rounded-2xl bg-[#111111] py-2.5 pl-[18px] pr-2.5 text-[14px] font-medium text-white shadow-[0_12px_24px_-10px_rgba(0,0,0,0.5)]"
+              className="road-trim-card absolute left-1/2 top-3 z-[5] flex -translate-x-1/2 items-center gap-4 whitespace-nowrap rounded-2xl bg-[#222222] py-2.5 pl-[18px] pr-2.5 text-[14px] font-medium text-white shadow-[0_12px_24px_-10px_rgba(0,0,0,0.5)]"
             >
               Clicca sulla mappa dove va «{editing.label}»
               <button
@@ -725,9 +725,9 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
               className="road-trim-card absolute bottom-3 left-3 right-3 z-[4] rounded-[20px] bg-white px-[18px] py-4 shadow-[0_4px_24px_rgba(0,0,0,0.16)] sm:bottom-4 sm:left-4 sm:right-auto sm:w-[380px]"
             >
               <div className="flex items-baseline justify-between gap-3">
-                <b className="text-[15.5px] font-semibold text-[#111111]">Scegli il tratto dell&apos;esame</b>
+                <b className="text-[15.5px] font-semibold text-[#222222]">Scegli il tratto dell&apos;esame</b>
                 <span className="shrink-0 text-[13px] tabular-nums text-[#6a6a6a]">
-                  <b className="text-[17px] font-semibold text-[#111111]">{km(trimInfo.meters)}</b> km
+                  <b className="text-[17px] font-semibold text-[#222222]">{km(trimInfo.meters)}</b> km
                 </span>
               </div>
               <p className="mt-1 text-[13.5px] leading-[1.45] text-[#6a6a6a]">
@@ -799,7 +799,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
           ) : null}
 
           <div className="rounded-[22px] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-detail-markers">
-            <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#111111]">
+            <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#222222]">
               Segnalazioni <span className="text-[13px] font-medium text-[#6a6a6a]">in ordine di tempo</span>
             </h4>
             <div className="mt-1.5">
@@ -816,12 +816,12 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
                     i > 0 && "border-t border-[#f2f2f2]",
                   )}
                 >
-                  <div className="grid size-6 place-items-center rounded-full bg-[#111111] text-xs font-semibold text-white">
+                  <div className="grid size-6 place-items-center rounded-full bg-[#222222] text-xs font-semibold text-white">
                     {i + 1}
                   </div>
                   <SymbolTile kind={m.kind} size={40} sentiment={m.sentiment} />
                   <div className="min-w-0">
-                    <b className="block text-[14.5px] font-medium text-[#111111]">{m.label}</b>
+                    <b className="block text-[14.5px] font-medium text-[#222222]">{m.label}</b>
                     <span className="text-[13px] text-[#6a6a6a]">
                       {[
                         // Nei gruppi, con «Tutti», di chi è la segnalazione.
@@ -854,8 +854,8 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
                       });
                     }}
                     className={cn(
-                      "grid size-[30px] cursor-pointer place-items-center rounded-full text-[#6a6a6a] transition-colors duration-200 hover:bg-[#f2f2f2] hover:text-[#111111]",
-                      editingId === m.id && "bg-white text-[#111111] shadow-[0_0_0_1px_rgba(17,17,17,0.08)]",
+                      "grid size-[30px] cursor-pointer place-items-center rounded-full text-[#6a6a6a] transition-colors duration-200 hover:bg-[#f2f2f2] hover:text-[#222222]",
+                      editingId === m.id && "bg-white text-[#222222] shadow-[0_0_0_1px_rgba(17,17,17,0.08)]",
                     )}
                     data-testid="road-marker-edit"
                   >
@@ -905,7 +905,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
 
           {isGroup && !sel ? null : (
           <div className="rounded-[22px] border border-[#ebebeb] px-5 py-[18px]">
-            <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#111111]">
+            <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#222222]">
               {sel ? `Pagellino di ${firstName(sel.name)}` : "Pagellino"}
               {evaluation ? (
                 <span className="text-[13px] font-medium text-[#6a6a6a]">
@@ -949,7 +949,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
               data-testid="road-detail-student-history"
               className="flex items-center justify-between gap-3 rounded-[22px] border border-[#ebebeb] px-5 py-4 transition-colors duration-200 hover:bg-[#fafafa]"
             >
-              <b className="text-[15px] font-semibold text-[#111111]">Le guide di {firstName(student)} in Road</b>
+              <b className="text-[15px] font-semibold text-[#222222]">Le guide di {firstName(student)} in Road</b>
               <ChevronRight className="size-4 shrink-0 text-[#b0b0b0]" strokeWidth={2} />
             </Link>
           ) : null}
@@ -986,7 +986,7 @@ function WhoTab({ label, on, onClick }: { label: string; on: boolean; onClick: (
       data-testid="road-detail-who-tab"
       className={cn(
         "-mb-px h-11 shrink-0 cursor-pointer border-b-2 text-[15px] transition-colors duration-200",
-        on ? "border-[#111111] font-semibold text-[#111111]" : "border-transparent font-medium text-[#6a6a6a] hover:text-[#111111]",
+        on ? "border-[#222222] font-semibold text-[#222222]" : "border-transparent font-medium text-[#6a6a6a] hover:text-[#222222]",
       )}
     >
       {label}
@@ -1025,7 +1025,7 @@ function GroupPeopleBlock({
     );
   return (
     <div className="rounded-[22px] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-detail-people">
-      <h4 className="text-[15.5px] font-semibold text-[#111111]">Gli allievi</h4>
+      <h4 className="text-[15.5px] font-semibold text-[#222222]">Gli allievi</h4>
       <div className="mt-1.5">
         {people.map((p, i) => {
           const mine = markers.filter((m) => m.studentId === p.studentId);
@@ -1055,10 +1055,10 @@ function GroupPeopleBlock({
               )}
             >
               <span className="min-w-0">
-                <b className={cn("block truncate text-[14.5px] text-[#111111]", on ? "font-semibold" : "font-medium")}>{p.name}</b>
+                <b className={cn("block truncate text-[14.5px] text-[#222222]", on ? "font-semibold" : "font-medium")}>{p.name}</b>
                 <span className="block truncate text-[13px] tabular-nums text-[#6a6a6a]">{line}</span>
               </span>
-              <ChevronRight className={cn("size-4", on ? "text-[#111111]" : "text-[#b0b0b0]")} strokeWidth={2} />
+              <ChevronRight className={cn("size-4", on ? "text-[#222222]" : "text-[#b0b0b0]")} strokeWidth={2} />
             </button>
           );
         })}
@@ -1091,7 +1091,7 @@ function StepButton({
       title={label}
       disabled={disabled}
       onClick={onClick}
-      className="grid size-9 cursor-pointer place-items-center rounded-full border border-[#e4e4e4] bg-white text-[#111111] transition-colors duration-200 hover:bg-[#f4f4f4] disabled:cursor-default disabled:opacity-35 disabled:hover:bg-white"
+      className="grid size-9 cursor-pointer place-items-center rounded-full border border-[#e4e4e4] bg-white text-[#222222] transition-colors duration-200 hover:bg-[#f4f4f4] disabled:cursor-default disabled:opacity-35 disabled:hover:bg-white"
     >
       {children}
     </button>
@@ -1099,7 +1099,7 @@ function StepButton({
 }
 
 const placeLinkClass =
-  "font-medium text-[#111111] underline decoration-[#c8c8c8] underline-offset-[3px] transition-colors duration-200 hover:decoration-[#111111]";
+  "font-medium text-[#222222] underline decoration-[#c8c8c8] underline-offset-[3px] transition-colors duration-200 hover:decoration-[#222222]";
 
 /** REG-719: dove cade una segnalazione — il punto critico e i percorsi d'esame che ci passano. */
 function MarkerPlaceLinks({
@@ -1133,7 +1133,7 @@ function MarkerPlaceLinks({
 function Big({ value, unit, label, divided }: { value: string; unit?: string; label: string; divided?: boolean }) {
   return (
     <div className={cn(divided && "border-l border-[#ebebeb] pl-4")}>
-      <b className="block text-[26px] font-semibold tabular-nums tracking-[-0.7px] text-[#111111]">
+      <b className="block text-[26px] font-semibold tabular-nums tracking-[-0.7px] text-[#222222]">
         {value}
         {unit ? <small className="ml-1 text-sm font-medium tracking-normal text-[#6a6a6a]">{unit}</small> : null}
       </b>
@@ -1149,7 +1149,7 @@ function Big({ value, unit, label, divided }: { value: string; unit?: string; la
 function RoadHotspotChecksBlock({ checks }: { checks: NonNullable<RoadDetail["hotspotChecks"]> }) {
   return (
     <div className="rounded-[22px] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-detail-hotspot-checks">
-      <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#111111]">
+      <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#222222]">
         Ripassi sui punti critici
         <span className="text-[13px] font-medium text-[#6a6a6a]">in ordine di tempo</span>
       </h4>
@@ -1164,10 +1164,10 @@ function RoadHotspotChecksBlock({ checks }: { checks: NonNullable<RoadDetail["ho
           >
             <SymbolTile kind={c.kind} size={40} />
             <div className="min-w-0">
-              <b className="block truncate text-[14.5px] font-medium text-[#111111]">{c.label}</b>
+              <b className="block truncate text-[14.5px] font-medium text-[#222222]">{c.label}</b>
               <time className="text-[13px] tabular-nums text-[#6a6a6a]">{hhmm(c.recordedAt)}</time>
             </div>
-            <span className={cn("text-[13.5px]", c.outcome === "better" ? "font-medium text-[#111111]" : "text-[#6a6a6a]")}>
+            <span className={cn("text-[13.5px]", c.outcome === "better" ? "font-medium text-[#222222]" : "text-[#6a6a6a]")}>
               {c.outcome === "better" ? "Meglio" : "Ancora no"}
             </span>
           </div>
@@ -1198,7 +1198,7 @@ function RoadPlanBlock({
   const done = reached ? reached.reached.length : null;
   return (
     <div className="rounded-[22px] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-detail-plan">
-      <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#111111]">
+      <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#222222]">
         Giro
         <span className="text-[13px] font-medium text-[#6a6a6a]">
           {done == null
@@ -1221,7 +1221,7 @@ function RoadPlanBlock({
               <div
                 className={cn(
                   "grid size-6 place-items-center rounded-full text-xs font-semibold",
-                  ok === false ? "bg-[#f2f2f2] text-[#6a6a6a]" : "bg-[#111111] text-white",
+                  ok === false ? "bg-[#f2f2f2] text-[#6a6a6a]" : "bg-[#222222] text-white",
                 )}
               >
                 {i + 1}
@@ -1231,7 +1231,7 @@ function RoadPlanBlock({
                 <span className="text-[13px] text-[#6a6a6a]">{stop.reason}</span>
               </div>
               {ok == null ? null : (
-                <span className={cn("text-[13.5px]", ok ? "font-medium text-[#111111]" : "text-[#6a6a6a]")}>
+                <span className={cn("text-[13.5px]", ok ? "font-medium text-[#222222]" : "text-[#6a6a6a]")}>
                   {ok ? "Raggiunta" : "Non raggiunta"}
                 </span>
               )}
@@ -1247,14 +1247,14 @@ function RoadPlanBlock({
 function StopTitle({ stop, hotspot, locale }: { stop: PlanStopItem; hotspot: RoadHotspot | null; locale: string }) {
   const examId = stop.source === "exam" && stop.key.startsWith("exam:") ? stop.key.slice(5) : null;
   const href = examId ? `/${locale}/user/autoscuole/road/percorsi/${examId}` : hotspot ? hotspotHref(locale, hotspot.key) : null;
-  const cls = "block truncate text-[14.5px] font-medium text-[#111111]";
+  const cls = "block truncate text-[14.5px] font-medium text-[#222222]";
   if (!href) return <b className={cls}>{stop.title}</b>;
   return (
     <Link
       href={href}
       onClick={rememberPrev}
       data-testid="road-plan-stop-link"
-      className={cn(cls, "underline decoration-[#c8c8c8] underline-offset-[3px] transition-colors duration-200 hover:decoration-[#111111]")}
+      className={cn(cls, "underline decoration-[#c8c8c8] underline-offset-[3px] transition-colors duration-200 hover:decoration-[#222222]")}
     >
       {stop.title}
     </Link>

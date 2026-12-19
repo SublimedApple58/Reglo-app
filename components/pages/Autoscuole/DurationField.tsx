@@ -91,7 +91,7 @@ export function DurationField({
                 {active ? (
                   <motion.span
                     layoutId={`duration-active-${indicatorId}`}
-                    className="absolute inset-0 rounded-full bg-[#1e1e1e] shadow-clay-ink-sm"
+                    className="absolute inset-0 rounded-full bg-[#222222] shadow-clay-ink-sm"
                     transition={{ type: "tween", duration: 0.22, ease: EASE_OUT }}
                   />
                 ) : null}

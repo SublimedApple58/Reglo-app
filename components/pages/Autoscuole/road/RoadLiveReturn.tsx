@@ -27,7 +27,7 @@ export function RoadLiveReturn({ s, now, className }: { s: RoadLiveSession; now:
   if (!info) return null;
   return (
     <div
-      className={cn("truncate text-[12.5px] tabular-nums", info.late ? "font-medium text-[#111111]" : "text-[#6a6a6a]", className)}
+      className={cn("truncate text-[12.5px] tabular-nums", info.late ? "font-medium text-[#222222]" : "text-[#6a6a6a]", className)}
       data-testid="road-live-return"
     >
       {info.text}

@@ -767,7 +767,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
                   "repeating-linear-gradient(135deg, rgba(0,0,0,0.045) 0 5px, rgba(255,255,255,0) 5px 10px), #ffffff",
               }}
             >
-              <span className="flex items-center gap-1 text-[8px] font-bold uppercase tracking-[0.06em] text-[#8a8a8a]">
+              <span className="flex items-center gap-1 text-[8px] font-semibold uppercase tracking-[0.06em] text-[#8a8a8a]">
                 <CalendarX2 className="size-2.5 shrink-0" strokeWidth={2.4} />
                 Annullata
               </span>

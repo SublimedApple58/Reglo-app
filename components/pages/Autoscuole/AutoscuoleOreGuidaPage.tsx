@@ -267,7 +267,7 @@ function AutoscuoleOreGuidaPageInner() {
           {/* Titolo + totale team + export */}
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold tracking-[-0.3px] text-foreground">Ore guida</h1>
+              <h1 className="text-2xl font-semibold tracking-[-0.3px] text-foreground">Ore guida</h1>
               <div className="mt-1.5 text-sm font-medium text-[#929292]">
                 Totale ore · {formatMinutesAsHours(teamTotalMinutes)}
                 {teamTheoryMinutes > 0 && (
@@ -334,7 +334,7 @@ function AutoscuoleOreGuidaPageInner() {
             )}
             {loading && data !== null && (
               <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-[#9a9a9a]">
-                <span className="size-1.5 animate-pulse rounded-full bg-[#111111]" />
+                <span className="size-1.5 animate-pulse rounded-full bg-[#222222]" />
                 aggiorno…
               </span>
             )}
@@ -402,7 +402,7 @@ function AgendaOccupancyBand({
         <div className="text-[13px] font-semibold uppercase tracking-[0.1px] text-[#929292]">
           Agenda occupata
         </div>
-        <div className="mt-[7px] text-[30px] font-extrabold leading-none tracking-[-1px] text-[#222222]">
+        <div className="mt-[7px] text-[30px] font-semibold leading-none tracking-[-1px] text-[#222222]">
           {notStarted || !hasAvailability ? "—" : `${percent}%`}
         </div>
         <div className="mt-1.5 text-[13px] font-medium text-[#929292]">
@@ -423,27 +423,27 @@ function AgendaOccupancyBand({
       <div className="min-w-0 flex-1 md:pt-1">
         <div className="flex h-2.5 overflow-hidden rounded-full bg-[#f0f0f0]">
           <span
-            className="block h-full bg-[#111111]"
+            className="block h-full bg-[#222222]"
             style={{ width: `${Math.min(100, percent)}%` }}
           />
         </div>
         <div className="mt-[11px] flex flex-wrap gap-x-5 gap-y-1.5 text-[12.5px] font-medium text-[#929292]">
           <span>
-            <span className="mr-1.5 inline-block size-2 translate-y-px rounded-[2px] bg-[#111111]" />
+            <span className="mr-1.5 inline-block size-2 translate-y-px rounded-[2px] bg-[#222222]" />
             Occupate{" "}
-            <b className="font-bold text-[#222222]">
+            <b className="font-semibold text-[#222222]">
               {formatMinutesAsHours(occupancy.busyMinutes)}
             </b>
           </span>
           <span>
             <span className="mr-1.5 inline-block size-2 translate-y-px rounded-[2px] bg-[#ebebeb]" />
-            Libere <b className="font-bold text-[#222222]">{formatMinutesAsHours(freeMinutes)}</b>
+            Libere <b className="font-semibold text-[#222222]">{formatMinutesAsHours(freeMinutes)}</b>
           </span>
           {occupancy.outsideMinutes > 0 && (
             <span>
               <span className="mr-1.5 inline-block size-2 translate-y-px rounded-[2px] border border-dashed border-[#c4c4c4]" />
               Fuori fascia{" "}
-              <b className="font-bold text-[#222222]">
+              <b className="font-semibold text-[#222222]">
                 {formatMinutesAsHours(occupancy.outsideMinutes)}
               </b>
             </span>
@@ -498,11 +498,11 @@ function InstructorOccupancyRow({ occupancy }: { occupancy: AgendaOccupancy }) {
     <div className="mt-auto border-t border-[#f5f5f5] pt-3">
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-[13px] font-medium text-[#929292]">Agenda occupata</span>
-        <span className="shrink-0 text-[13px] font-bold text-[#222222]">{percent}%</span>
+        <span className="shrink-0 text-[13px] font-semibold text-[#222222]">{percent}%</span>
       </div>
       <div className="mt-[7px] h-1.5 overflow-hidden rounded-full bg-[#f0f0f0]">
         <span
-          className="block h-full bg-[#111111]"
+          className="block h-full bg-[#222222]"
           style={{ width: `${Math.min(100, percent)}%` }}
         />
       </div>
@@ -563,9 +563,9 @@ function InstructorHoursCard({
   const step = labelEvery(entry.buckets.length);
   return (
     <div className="flex flex-col rounded-[14px] border border-[#dddddd] bg-white p-5">
-      <div className="mb-2 text-base font-bold text-[#222222]">{entry.instructorName}</div>
+      <div className="mb-2 text-base font-semibold text-[#222222]">{entry.instructorName}</div>
       <div className="mb-4">
-        <span className="text-[30px] font-extrabold leading-none tracking-[-1px] text-[#222222]">
+        <span className="text-[30px] font-semibold leading-none tracking-[-1px] text-[#222222]">
           {formatMinutesAsHours(entry.total.totalMinutes)}
         </span>
         <div className="mt-[5px] text-[13px] font-medium text-[#929292]">{periodLabel}</div>
@@ -598,7 +598,7 @@ function InstructorHoursCard({
               }
               className={cn(
                 "min-w-[2px] flex-1 rounded-t-[3px]",
-                bucket.totalMinutes > 0 ? "bg-[#111111]" : "bg-[#f7f7f7]",
+                bucket.totalMinutes > 0 ? "bg-[#222222]" : "bg-[#f7f7f7]",
               )}
               style={{ height: `${height}px` }}
             />
@@ -623,7 +623,7 @@ function LateCancellationsCard({ entries }: { entries: InstructorHoursRange[] })
   return (
     <div className="flex flex-col rounded-[14px] border border-[#dddddd] bg-white p-5">
       <div className="mb-4 flex items-center gap-1.5">
-        <span className="text-base font-bold text-[#222222]">Cancellazioni tardive</span>
+        <span className="text-base font-semibold text-[#222222]">Cancellazioni tardive</span>
         <span
           className="relative inline-flex items-center"
           onMouseEnter={() => setInfoOpen(true)}
@@ -659,7 +659,7 @@ function LateCancellationsCard({ entries }: { entries: InstructorHoursRange[] })
             <span className="min-w-0 truncate text-sm font-semibold text-[#222222]">
               {entry.instructorName}
             </span>
-            <span className="shrink-0 whitespace-nowrap text-[13px] font-bold text-[#c0444a]">
+            <span className="shrink-0 whitespace-nowrap text-[13px] font-semibold text-[#c0444a]">
               {formatMinutesAsHours(entry.total.lateCancellationMinutes)}
             </span>
           </div>

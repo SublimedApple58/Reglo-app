@@ -16,15 +16,15 @@ const EASE_CSS = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 /** Capsula bianca in rilievo, 34px: i bottoni secondari dell'elenco guide. */
 export const lessonCapsuleClass =
-  "inline-flex h-[34px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-white px-[15px] text-[13.5px] font-semibold text-[#111111] shadow-clay-raise-sm transition-transform duration-200 ease-out active:scale-[0.98] disabled:cursor-default disabled:opacity-50";
+  "inline-flex h-[34px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-white px-[15px] text-[13.5px] font-semibold text-[#222222] shadow-clay-raise-sm transition-transform duration-200 ease-out active:scale-[0.98] disabled:cursor-default disabled:opacity-50";
 
 /** Capsula nera con volume, 34px: l'azione principale dentro una guida aperta. */
 export const lessonInkClass =
-  "inline-flex h-[34px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-[#1e1e1e] px-[15px] text-[13.5px] font-semibold text-white shadow-clay-cta transition-transform duration-200 ease-out active:scale-[0.98] disabled:cursor-default disabled:opacity-50";
+  "inline-flex h-[34px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-[#222222] px-[15px] text-[13.5px] font-semibold text-white shadow-clay-cta transition-transform duration-200 ease-out active:scale-[0.98] disabled:cursor-default disabled:opacity-50";
 
 /** Bottone di solo testo grigio («Modifica», «Annulla»). */
 export const lessonGhostClass =
-  "inline-flex h-7 shrink-0 cursor-pointer items-center justify-center rounded-full px-2.5 text-[13.5px] font-semibold text-[#6a6a6a] transition-colors duration-200 ease-out hover:text-[#111111] disabled:cursor-default disabled:opacity-50";
+  "inline-flex h-7 shrink-0 cursor-pointer items-center justify-center rounded-full px-2.5 text-[13.5px] font-semibold text-[#6a6a6a] transition-colors duration-200 ease-out hover:text-[#222222] disabled:cursor-default disabled:opacity-50";
 
 /** Apertura morbida: l'altezza passa da 0 al contenuto in 280 ms, senza misurarla. */
 export function Fold({ open, children }: { open: boolean; children: React.ReactNode }) {
@@ -59,7 +59,7 @@ export function FoldChevron({ open, className }: { open: boolean; className?: st
       className={cn(
         "size-[18px] shrink-0 transition-[transform,color] duration-[260ms]",
         EASE_CSS,
-        open ? "rotate-180 text-[#111111]" : "text-[#9a9a9a]",
+        open ? "rotate-180 text-[#222222]" : "text-[#9a9a9a]",
         className,
       )}
     />
@@ -99,11 +99,11 @@ export function LessonFilters<T extends string>({
             onClick={() => onChange(option.value)}
             className={cn(
               "cursor-pointer whitespace-nowrap text-[14px] transition-colors duration-200 ease-out",
-              active ? "font-semibold text-[#111111]" : "font-medium text-[#929292] hover:text-[#111111]",
+              active ? "font-semibold text-[#222222]" : "font-medium text-[#929292] hover:text-[#222222]",
             )}
           >
             {option.label}
-            <span className={cn("ml-[5px]", active ? "font-semibold text-[#111111]" : "font-medium text-[#b4b4b4]")}>
+            <span className={cn("ml-[5px]", active ? "font-semibold text-[#222222]" : "font-medium text-[#b4b4b4]")}>
               {option.count}
             </span>
           </button>
@@ -218,7 +218,7 @@ export function LessonRow({
         <b
           className={cn(
             "block text-[22px] font-semibold leading-none tracking-[-0.2px]",
-            off ? "text-[#a3a3a3]" : "text-[#111111]",
+            off ? "text-[#a3a3a3]" : "text-[#222222]",
           )}
         >
           {d.getDate()}
@@ -229,7 +229,7 @@ export function LessonRow({
         <span
           className={cn(
             "block whitespace-nowrap text-[15.5px] font-semibold tabular-nums",
-            off ? "text-[#a3a3a3] line-through decoration-[#cfcfcf]" : "text-[#111111]",
+            off ? "text-[#a3a3a3] line-through decoration-[#cfcfcf]" : "text-[#222222]",
           )}
         >
           {title}
@@ -265,7 +265,7 @@ export function LessonRow({
             <span
               className={cn(
                 "block text-[14.5px]",
-                statusTopQuiet ? "font-medium text-[#6a6a6a]" : "font-semibold text-[#111111]",
+                statusTopQuiet ? "font-medium text-[#6a6a6a]" : "font-semibold text-[#222222]",
               )}
               data-testid="lesson-status-top"
             >
@@ -276,7 +276,7 @@ export function LessonRow({
             <span
               className={cn(
                 "mt-[5px] block text-[13px] tabular-nums",
-                statusBottomStrong ? "font-medium text-[#111111]" : "text-[#8a8a8a]",
+                statusBottomStrong ? "font-medium text-[#222222]" : "text-[#8a8a8a]",
               )}
               data-testid="lesson-status-bottom"
             >
@@ -329,7 +329,7 @@ export function LessonRow({
  */
 export function LessonGroupLine({ label, seats }: { label: string; seats?: string | null }) {
   return (
-    <span className="mt-1.5 block text-[13.5px] font-medium leading-[1.3] text-[#111111]" data-testid="lesson-group-line">
+    <span className="mt-1.5 block text-[13.5px] font-medium leading-[1.3] text-[#222222]" data-testid="lesson-group-line">
       <span className="whitespace-nowrap">
         <Users aria-hidden strokeWidth={2} className="mr-[7px] inline-block size-[15px] align-[-2px]" />
         {label}
@@ -378,7 +378,7 @@ export function LessonSeat({
   const initials = typeof name === "string" ? seatInitials(name) : "";
   const nameClass = cn(
     "text-left text-[14.5px] leading-[1.3]",
-    free ? "text-[#8a8a8a]" : me ? "font-semibold text-[#111111]" : "text-[#111111]",
+    free ? "text-[#8a8a8a]" : me ? "font-semibold text-[#222222]" : "text-[#222222]",
   );
   return (
     <div
@@ -392,7 +392,7 @@ export function LessonSeat({
           free
             ? "bg-white shadow-[inset_0_0_0_1.5px_#dcdcdc]"
             : me
-              ? "bg-[#1e1e1e] text-white"
+              ? "bg-[#222222] text-white"
               : "bg-[#f1f1f1] text-[#4a4a4a]",
         )}
       >
@@ -415,7 +415,7 @@ export function LessonSeat({
       <span
         className={cn(
           "whitespace-nowrap text-[13.5px]",
-          rightStrong ? "font-medium text-[#111111]" : "text-[#6a6a6a]",
+          rightStrong ? "font-medium text-[#222222]" : "text-[#6a6a6a]",
         )}
       >
         {right}
@@ -429,7 +429,7 @@ export function LessonInfoRow({ label, value, first }: { label: React.ReactNode;
   return (
     <div
       className={cn(
-        "grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-[18px] py-[13px] text-[14.5px] text-[#111111]",
+        "grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-[18px] py-[13px] text-[14.5px] text-[#222222]",
         !first && "border-t border-[#f2f2f2]",
       )}
     >
@@ -457,7 +457,7 @@ export function LessonSection({
     <div className={cn(!first && "mt-4 border-t border-[#f2f2f2] pt-4")} data-testid={testId}>
       {title || right ? (
         <div className="mb-2 flex items-baseline justify-between gap-3">
-          <b className="text-[14px] font-semibold text-[#111111]">{title}</b>
+          <b className="text-[14px] font-semibold text-[#222222]">{title}</b>
           {typeof right === "string" ? (
             <span className="text-[13px] tabular-nums text-[#6a6a6a]">{right}</span>
           ) : (
@@ -484,15 +484,15 @@ export function LessonScore({
 }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_120px_30px] items-center gap-3 py-1.5 tabular-nums">
-      <span className={cn("truncate text-[13.5px]", muted || score == null ? "text-[#a8a8a8]" : "text-[#111111]")}>
+      <span className={cn("truncate text-[13.5px]", muted || score == null ? "text-[#a8a8a8]" : "text-[#222222]")}>
         {label}
       </span>
       <span className="h-1.5 overflow-hidden rounded-full bg-[#efefef]">
         {score != null ? (
-          <span className="block h-full rounded-full bg-[#1e1e1e]" style={{ width: `${(score / scaleMax) * 100}%` }} />
+          <span className="block h-full rounded-full bg-[#222222]" style={{ width: `${(score / scaleMax) * 100}%` }} />
         ) : null}
       </span>
-      <span className={cn("text-right text-[13.5px]", score != null ? "font-semibold text-[#111111]" : "text-[#a8a8a8]")}>
+      <span className={cn("text-right text-[13.5px]", score != null ? "font-semibold text-[#222222]" : "text-[#a8a8a8]")}>
         {score != null ? `${score}/${scaleMax}` : "—"}
       </span>
     </div>
@@ -521,13 +521,13 @@ export function LessonKeyRow({
   testId?: string;
 }) {
   const cls = cn(
-    "grid w-full grid-cols-[minmax(0,1fr)_auto_16px] items-center gap-2.5 py-[13px] text-left text-[14.5px] text-[#111111]",
+    "grid w-full grid-cols-[minmax(0,1fr)_auto_16px] items-center gap-2.5 py-[13px] text-left text-[14.5px] text-[#222222]",
     first ? "pt-0" : "border-t border-[#f2f2f2]",
   );
   const body = (
     <>
       <span>{label}</span>
-      <span className={strong ? "font-semibold text-[#111111]" : "text-[#6a6a6a]"}>{value}</span>
+      <span className={strong ? "font-semibold text-[#222222]" : "text-[#6a6a6a]"}>{value}</span>
       {onClick ? <FoldChevron open={Boolean(open)} className="size-4" /> : <span />}
     </>
   );
@@ -557,11 +557,11 @@ export const lessonDangerLinkClass =
 
 /** Azione secondaria di solo testo accanto alla CTA («Copri con credito»). */
 export const lessonQuietActionClass =
-  "inline-flex h-[38px] shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full px-3 text-[13.5px] font-semibold text-[#6a6a6a] transition-colors duration-200 ease-out hover:text-[#111111] disabled:cursor-default disabled:opacity-50";
+  "inline-flex h-[38px] shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full px-3 text-[13.5px] font-semibold text-[#6a6a6a] transition-colors duration-200 ease-out hover:text-[#222222] disabled:cursor-default disabled:opacity-50";
 
 /** Link piccolo grigio della riga sotto il pagamento («Storico», «Segna da pagare»). */
 export const lessonMinorLinkClass =
-  "cursor-pointer whitespace-nowrap text-[13px] font-semibold text-[#6a6a6a] transition-colors duration-200 ease-out hover:text-[#111111] disabled:cursor-default disabled:opacity-50";
+  "cursor-pointer whitespace-nowrap text-[13px] font-semibold text-[#6a6a6a] transition-colors duration-200 ease-out hover:text-[#222222] disabled:cursor-default disabled:opacity-50";
 
 /** La CTA nera della guida aperta: misure da passare al `Button` di base. */
 export const lessonCtaSizeClass = "h-[38px] px-[18px] text-[14px]";
@@ -589,7 +589,7 @@ export function LessonField({
       data-testid={testId}
     >
       <div className="min-w-0">
-        <div className="text-[14.5px] font-semibold text-[#111111]">{label}</div>
+        <div className="text-[14.5px] font-semibold text-[#222222]">{label}</div>
         {caption ? <div className="mt-[3px] text-[13px] tabular-nums text-[#8a8a8a]">{caption}</div> : null}
       </div>
       {children}
@@ -652,8 +652,8 @@ export function LessonPresence({
               active
                 ? cn("font-semibold", on)
                 : value
-                  ? "font-medium text-[#6a6a6a] hover:text-[#111111]"
-                  : "font-medium text-[#333333] hover:text-[#111111]",
+                  ? "font-medium text-[#6a6a6a] hover:text-[#222222]"
+                  : "font-medium text-[#333333] hover:text-[#222222]",
             )}
           >
             <Icon
@@ -696,14 +696,14 @@ export function LessonCheck({
       onClick={onClick}
       className={cn(
         "inline-flex cursor-pointer items-center gap-2 py-1.5 text-[13.5px] transition-colors duration-200 ease-out disabled:cursor-default",
-        checked ? "font-medium text-[#111111]" : "text-[#6a6a6a] hover:text-[#111111]",
+        checked ? "font-medium text-[#222222]" : "text-[#6a6a6a] hover:text-[#222222]",
       )}
     >
       <span
         aria-hidden
         className={cn(
           "grid size-[18px] shrink-0 place-items-center rounded-[6px] border-[1.5px] transition-colors duration-[220ms] ease-out",
-          checked ? "border-[#111111] bg-[#111111]" : "border-[#c4c4c4] bg-white",
+          checked ? "border-[#222222] bg-[#222222]" : "border-[#c4c4c4] bg-white",
         )}
       >
         <Check
@@ -737,7 +737,7 @@ export function LessonNote({
   React.useEffect(() => setDraft(value), [value]);
   return (
     <div className="pt-5" data-testid="lesson-note">
-      <div className="text-[14.5px] font-semibold text-[#111111]">Nota</div>
+      <div className="text-[14.5px] font-semibold text-[#222222]">Nota</div>
       <textarea
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
@@ -755,7 +755,7 @@ export function LessonNote({
         placeholder="Scrivi una nota"
         disabled={disabled}
         rows={2}
-        className="mt-2.5 block min-h-[72px] w-full resize-none rounded-[14px] border-0 bg-[#f6f6f6] px-4 py-3.5 text-[14.5px] leading-[1.45] text-[#111111] outline-none transition-[background-color,box-shadow] duration-200 ease-out [field-sizing:content] placeholder:text-[#9a9a9a] focus:bg-white focus:shadow-[inset_0_0_0_1.5px_#111111] disabled:opacity-70"
+        className="mt-2.5 block min-h-[72px] w-full resize-none rounded-[14px] border-0 bg-[#f6f6f6] px-4 py-3.5 text-[14.5px] leading-[1.45] text-[#222222] outline-none transition-[background-color,box-shadow] duration-200 ease-out [field-sizing:content] placeholder:text-[#9a9a9a] focus:bg-white focus:shadow-[inset_0_0_0_1.5px_#222222] disabled:opacity-70"
       />
     </div>
   );
@@ -808,7 +808,7 @@ export function LessonPayment({
         {settled ? (
           <div
             key="settled"
-            className="flex items-center gap-[7px] whitespace-nowrap text-[14.5px] font-medium text-[#111111] duration-[260ms] animate-in fade-in-0 slide-in-from-bottom-1"
+            className="flex items-center gap-[7px] whitespace-nowrap text-[14.5px] font-medium text-[#222222] duration-[260ms] animate-in fade-in-0 slide-in-from-bottom-1"
             data-testid="lesson-payment-state"
             title={whenTitle}
           >

@@ -178,7 +178,7 @@ function ProfiloPane() {
 
   return (
     <div>
-      <h2 className="mb-8 text-2xl font-bold tracking-[-0.3px] text-foreground">
+      <h2 className="mb-8 text-2xl font-semibold tracking-[-0.3px] text-foreground">
         Il tuo profilo
       </h2>
       <div className="flex max-w-[680px] flex-col items-center">
@@ -203,7 +203,7 @@ function ProfiloPane() {
               className="size-[132px] rounded-full object-cover"
             />
           ) : (
-            <span className="flex size-[132px] items-center justify-center rounded-full bg-[#f2f2f2] text-[30px] font-bold tracking-[-1px] text-[#6a6a6a]">
+            <span className="flex size-[132px] items-center justify-center rounded-full bg-[#f2f2f2] text-[30px] font-semibold tracking-[-1px] text-[#6a6a6a]">
               {initials}
             </span>
           )}
@@ -221,7 +221,7 @@ function ProfiloPane() {
           </span>
         </button>
         <div className="mt-5 text-center">
-          {name && <div className="text-base font-bold text-foreground">{name}</div>}
+          {name && <div className="text-base font-semibold text-foreground">{name}</div>}
           <p className="mt-1 max-w-[380px] text-[13px] font-medium leading-relaxed text-[#929292]">
             Foto personale del tuo account, separata da quella dell&apos;autoscuola.
           </p>
@@ -230,7 +230,7 @@ function ProfiloPane() {
 
       {/* ── Credenziali: email account + reimposta password (OTP email) ── */}
       <div className="mt-12 max-w-[680px]">
-        <h3 className="mb-[18px] text-lg font-bold tracking-[-0.3px] text-foreground">
+        <h3 className="mb-[18px] text-lg font-semibold tracking-[-0.3px] text-foreground">
           Credenziali
         </h3>
         <div className="overflow-hidden rounded-2xl border border-[#ebebeb]">
@@ -429,7 +429,7 @@ function DocumentiPane() {
   if (!loaded) {
     return (
       <div>
-        <h2 className="mb-9 text-2xl font-bold tracking-[-0.3px] text-foreground">
+        <h2 className="mb-9 text-2xl font-semibold tracking-[-0.3px] text-foreground">
           Contratto e fattura
         </h2>
         <div className="max-w-[680px] space-y-3">
@@ -443,7 +443,7 @@ function DocumentiPane() {
 
   return (
     <div>
-      <h2 className="mb-9 text-2xl font-bold tracking-[-0.3px] text-foreground">
+      <h2 className="mb-9 text-2xl font-semibold tracking-[-0.3px] text-foreground">
         Contratto e fattura
       </h2>
       <FadeIn className="max-w-[680px]">
@@ -478,7 +478,7 @@ function DocumentiPane() {
             </div>
 
             {/* ── Fatture ── */}
-            <div className="mb-3 text-[15px] font-bold text-foreground">Fatture</div>
+            <div className="mb-3 text-[15px] font-semibold text-foreground">Fatture</div>
             {invoices.length > 0 ? (
               <div className="space-y-2.5">
                 {invoices.map((doc) => (
@@ -504,7 +504,7 @@ function DocumentiPane() {
             {/* ── Altri documenti (solo se presenti) ── */}
             {others.length > 0 && (
               <>
-                <div className="mb-3 mt-8 text-[15px] font-bold text-foreground">
+                <div className="mb-3 mt-8 text-[15px] font-semibold text-foreground">
                   Altri documenti
                 </div>
                 <div className="space-y-2.5">
@@ -609,7 +609,7 @@ function AbbonamentoPane() {
   if (!loaded) {
     return (
       <div>
-        <h2 className="mb-8 text-2xl font-bold tracking-[-0.3px] text-foreground">
+        <h2 className="mb-8 text-2xl font-semibold tracking-[-0.3px] text-foreground">
           Abbonamento
         </h2>
         <Skeleton className="h-[280px] max-w-[680px] rounded-[14px]" />
@@ -619,7 +619,7 @@ function AbbonamentoPane() {
 
   return (
     <div>
-      <h2 className="mb-8 text-2xl font-bold tracking-[-0.3px] text-foreground">Abbonamento</h2>
+      <h2 className="mb-8 text-2xl font-semibold tracking-[-0.3px] text-foreground">Abbonamento</h2>
       <FadeIn className="max-w-[680px]">
         {restricted ? (
           <div className="flex flex-col items-center rounded-[14px] border border-dashed border-[#dddddd] px-6 py-10 text-center">
@@ -635,7 +635,7 @@ function AbbonamentoPane() {
           <>
             {!plan ? (
               <div className="rounded-[14px] border border-[#ebebeb] p-[22px]">
-                <div className="text-[17px] font-bold text-foreground">Il tuo piano</div>
+                <div className="text-[17px] font-semibold text-foreground">Il tuo piano</div>
                 <div className="mt-1.5 text-[13.5px] font-medium text-[#929292]">
                   Il dettaglio del piano, con il riepilogo delle voci e il totale, sarà
                   disponibile qui non appena attivato dal team Reglo.
@@ -645,7 +645,7 @@ function AbbonamentoPane() {
               <div className="rounded-[14px] border border-[#ebebeb] p-[22px]">
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
-                    <div className="text-[17px] font-bold text-foreground">Il tuo piano</div>
+                    <div className="text-[17px] font-semibold text-foreground">Il tuo piano</div>
                     <div className="mt-1.5 text-[13.5px] font-medium text-[#929292]">
                       {renewLabel}
                     </div>
@@ -683,8 +683,8 @@ function AbbonamentoPane() {
                 </div>
                 <div className="my-[18px] h-px bg-[#efefef]" />
                 <div className="flex items-center justify-between gap-4">
-                  <div className="text-[15px] font-bold text-foreground">Totale</div>
-                  <div className="shrink-0 whitespace-nowrap text-[17px] font-bold text-foreground">
+                  <div className="text-[15px] font-semibold text-foreground">Totale</div>
+                  <div className="shrink-0 whitespace-nowrap text-[17px] font-semibold text-foreground">
                     {formatEuroCents(plan.totalCents)}
                     {BILLING_PERIOD_SUFFIX[plan.billingPeriod]}
                   </div>
@@ -695,7 +695,7 @@ function AbbonamentoPane() {
             {/* ── Acquisti una tantum: registro degli acquisti licenze ── */}
             {purchases.length > 0 && (
               <div className="mt-4 rounded-[14px] border border-[#ebebeb] p-[22px]">
-                <div className="text-[15px] font-bold text-foreground">Acquisti una tantum</div>
+                <div className="text-[15px] font-semibold text-foreground">Acquisti una tantum</div>
                 <div className="mt-1 text-[12.5px] font-medium text-[#929292]">
                   Fuori dal totale ricorrente: quando le licenze si esauriscono, se ne
                   acquistano altre.
@@ -789,7 +789,7 @@ export function AutoscuoleAreaPersonalePage() {
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
           {/* ── Sidebar ── */}
           <div className="min-h-0 shrink-0 overflow-y-auto border-b border-[#ebebeb] px-6 py-6 lg:w-[400px] lg:border-b-0 lg:border-r lg:px-10 lg:py-12">
-            <h1 className="mb-8 text-[28px] font-bold tracking-[-0.6px] text-foreground">
+            <h1 className="mb-8 text-[28px] font-semibold tracking-[-0.6px] text-foreground">
               Area personale
             </h1>
             <div className="flex flex-row gap-1 overflow-x-auto lg:flex-col lg:gap-0.5">

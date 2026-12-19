@@ -67,7 +67,7 @@ export function SuccessOverlay({
                 blend && "mix-blend-multiply",
               )}
             />
-            <div className="mb-2 text-xl font-bold tracking-[-0.2px] text-[#222222]">{title}</div>
+            <div className="mb-2 text-xl font-semibold tracking-[-0.2px] text-[#222222]">{title}</div>
             {subtitle && (
               <div className="text-sm font-medium leading-normal text-[#6a6a6a]">{subtitle}</div>
             )}

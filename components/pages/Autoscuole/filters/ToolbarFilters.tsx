@@ -78,7 +78,7 @@ export function ToolbarFilters({
             <SlidersHorizontal className="size-4 text-[#888888]" strokeWidth={1.6} />
             <span className="text-[13px] font-medium text-[#555555]">{buttonLabel}</span>
             {hasActiveFilters && (
-              <span className="absolute right-1 top-1 size-[7px] rounded-full bg-[#111111]" />
+              <span className="absolute right-1 top-1 size-[7px] rounded-full bg-[#222222]" />
             )}
           </button>
         </DropdownMenuTrigger>
@@ -95,7 +95,7 @@ export function ToolbarFilters({
             >
               {group.label}
               {group.value.length > 0 && (
-                <span className="ml-auto size-[7px] rounded-full bg-[#111111]" />
+                <span className="ml-auto size-[7px] rounded-full bg-[#222222]" />
               )}
             </button>
           ))}
@@ -104,7 +104,7 @@ export function ToolbarFilters({
               <div className="my-1 border-t border-[#f0f0f0]" />
               <button
                 type="button"
-                className="flex w-full cursor-pointer items-center rounded-lg px-3 py-[9px] text-[13px] font-medium text-[#111111] transition-colors hover:bg-[#f0f0f0]"
+                className="flex w-full cursor-pointer items-center rounded-lg px-3 py-[9px] text-[13px] font-medium text-[#222222] transition-colors hover:bg-[#f0f0f0]"
                 onClick={() => {
                   setMenuOpen(false);
                   onClearAll();

@@ -47,7 +47,7 @@ export function Shell({ school, bar, children, foot }: {
                 <i
                   key={i}
                   className="h-[3px] flex-1 rounded-[2px]"
-                  style={{ background: i <= bar ? "#111111" : "#ececec", transition: `background 250ms ${EASE}` }}
+                  style={{ background: i <= bar ? "#222222" : "#ececec", transition: `background 250ms ${EASE}` }}
                 />
               ))}
             </div>
@@ -69,7 +69,7 @@ export function Shell({ school, bar, children, foot }: {
 export function Title({ title, sub }: { title: string; sub?: React.ReactNode }) {
   return (
     <>
-      <h1 className="text-[28px] font-semibold leading-[34px] tracking-[-0.6px] text-[#111111]">{title}</h1>
+      <h1 className="text-[28px] font-semibold leading-[34px] tracking-[-0.6px] text-[#222222]">{title}</h1>
       {sub ? <p className="mt-2 text-[15.5px] font-medium leading-[22px] text-[#6a6a6a]">{sub}</p> : null}
     </>
   );
@@ -109,10 +109,10 @@ export function Button({
       className={cn(
         "inline-flex h-[52px] w-full items-center justify-center rounded-full text-[16px] font-semibold active:scale-[.98]",
         variant === "outline"
-          ? cn("bg-white shadow-clay-raise", off ? "text-[#b0b0b0]" : "text-[#111111]")
+          ? cn("bg-white shadow-clay-raise", off ? "text-[#b0b0b0]" : "text-[#222222]")
           : off
             ? "bg-[#d9d9d9] text-white shadow-none"
-            : "bg-[#1e1e1e] text-white shadow-clay-cta",
+            : "bg-[#222222] text-white shadow-clay-cta",
       )}
       style={{ transition: `transform 200ms ${EASE}, background-color 200ms ${EASE}, color 200ms ${EASE}` }}
     >

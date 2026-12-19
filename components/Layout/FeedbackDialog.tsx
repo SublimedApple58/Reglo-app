@@ -103,7 +103,7 @@ export function FeedbackDialog({
         {!sent ? (
           <>
             <div className="mb-1 text-center">
-              <DialogTitle className="mb-1.5 text-[22px] font-bold tracking-[-0.3px] text-foreground">
+              <DialogTitle className="mb-1.5 text-[22px] font-semibold tracking-[-0.3px] text-foreground">
                 Lascia un feedback
               </DialogTitle>
               <p className="text-sm font-medium leading-normal text-[#6a6a6a]">
@@ -188,7 +188,7 @@ export function FeedbackDialog({
         ) : rating === 5 ? (
           /* ── Esito 5 stelle: richiesta video testimonial ── */
           <div className="pb-0.5">
-            <DialogTitle className="mb-5 text-lg font-bold leading-tight text-foreground">
+            <DialogTitle className="mb-5 text-lg font-semibold leading-tight text-foreground">
               Grazie del feedback!
             </DialogTitle>
             <div className="mb-[18px] flex items-center gap-[18px]">
@@ -198,7 +198,7 @@ export function FeedbackDialog({
                 </div>
               </div>
               <div className="min-w-0 flex-1">
-                <div className="mb-1.5 text-base font-bold leading-snug text-foreground [text-wrap:pretty]">
+                <div className="mb-1.5 text-base font-semibold leading-snug text-foreground [text-wrap:pretty]">
                   Apprezziamo molto il tuo parere
                 </div>
                 <div className="text-[13px] font-medium leading-normal text-[#6a6a6a] [text-wrap:pretty]">
@@ -250,7 +250,7 @@ export function FeedbackDialog({
               height={124}
               className="mx-auto mb-4 block h-[124px] w-[124px] select-none object-contain"
             />
-            <DialogTitle className="mb-1.5 text-xl font-bold text-foreground">
+            <DialogTitle className="mb-1.5 text-xl font-semibold text-foreground">
               Ci manca poco al massimo
             </DialogTitle>
             <p className="mx-auto mb-6 max-w-[340px] text-sm font-medium leading-normal text-[#6a6a6a] [text-wrap:pretty]">
@@ -271,7 +271,7 @@ export function FeedbackDialog({
               height={124}
               className="mx-auto mb-4 block h-[124px] w-[124px] select-none object-contain"
             />
-            <DialogTitle className="mb-1.5 text-xl font-bold text-foreground">
+            <DialogTitle className="mb-1.5 text-xl font-semibold text-foreground">
               Raccontaci cosa non ha funzionato
             </DialogTitle>
             <p className="mx-auto mb-[22px] max-w-[330px] text-sm font-medium leading-normal text-[#6a6a6a] [text-wrap:pretty]">

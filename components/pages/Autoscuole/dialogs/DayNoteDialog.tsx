@@ -112,10 +112,10 @@ export function DayNoteDialog({
         </button>
 
         <div className="mb-1 flex items-center justify-center gap-2">
-          <span className="flex size-7 items-center justify-center rounded-full bg-[#f3f1ec]">
+          <span className="flex size-7 items-center justify-center rounded-full bg-[#f7f7f7]">
             <NotebookPen className="size-3.5 text-[#5c554c]" strokeWidth={1.8} />
           </span>
-          <span className="text-[16px] font-bold text-[#222]">Nota del giorno</span>
+          <span className="text-[16px] font-semibold text-[#222]">Nota del giorno</span>
         </div>
         <p className="mb-5 text-center text-[13px] first-letter:uppercase text-[#6a6a6a]">
           {date

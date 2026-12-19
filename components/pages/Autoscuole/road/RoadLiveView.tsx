@@ -201,7 +201,7 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
         `road-s-${s.id}`,
         line,
         selected
-          ? { width: 6.5, color: "#111111", opacity: 1 }
+          ? { width: 6.5, color: "#222222", opacity: 1 }
           : { width: 4.5, color: instructorTint(s.lesson.instructor), opacity: 0.55 },
       );
     }
@@ -364,7 +364,7 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
         data-testid="road-live-panel"
       >
         <div className="flex items-baseline justify-between px-1.5">
-          <b className="text-lg font-semibold tracking-[-0.3px] text-[#111111]">In giro adesso</b>
+          <b className="text-lg font-semibold tracking-[-0.3px] text-[#222222]">In giro adesso</b>
           <span className="text-[13px] text-[#6a6a6a]">
             {live ? `${shortDay(live.now)} · ${hhmm(live.now)}` : ""}
           </span>
@@ -387,7 +387,7 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
 
           {live && sessions.length === 0 ? (
             <div className="px-1.5 pt-5" data-testid="road-live-empty">
-              <p className="text-[15px] font-medium text-[#111111]">Nessuna guida in corso in questo momento.</p>
+              <p className="text-[15px] font-medium text-[#222222]">Nessuna guida in corso in questo momento.</p>
               <p className="mt-1 text-[13px] leading-[1.5] text-[#6a6a6a]">
                 Quando un istruttore entra in Road, la sua auto compare qui e sulla mappa.
               </p>
@@ -409,13 +409,13 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
                     className={cn(
                       "relative grid cursor-pointer grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 overflow-hidden rounded-[20px] border py-3 pb-4 pl-2.5 pr-3.5 text-left transition-colors",
                       isSel
-                        ? "border-[#111111] bg-white shadow-[inset_0_0_0_1px_#111111]"
+                        ? "border-[#222222] bg-white shadow-[inset_0_0_0_1px_#222222]"
                         : "border-transparent hover:bg-[#fafafa]",
                     )}
                   >
                     <Car3D color={s.lesson.carColor} tint={tint} label={initials(s.lesson.instructor?.name)} stale={!!lost} />
                     <div className="min-w-0">
-                      <div className="truncate text-[15px] font-semibold tracking-[-0.2px] text-[#111111]">
+                      <div className="truncate text-[15px] font-semibold tracking-[-0.2px] text-[#222222]">
                         {s.lesson.instructor?.name ?? "Istruttore"}
                       </div>
                       <div className="mt-px truncate text-[13.5px] text-[#444444]" data-testid="road-live-who">
@@ -434,7 +434,7 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
                       ) : null}
                     </div>
                     <div className="grid justify-items-end gap-1.5 text-right">
-                      <div className="text-sm font-semibold tabular-nums text-[#111111]">
+                      <div className="text-sm font-semibold tabular-nums text-[#222222]">
                         {minutesBetween(s.startedAt, now)} min
                       </div>
                       <RoadLiveReturn s={s} now={now} />
@@ -454,7 +454,7 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
 
           {live && live.atBase.length ? (
             <>
-              <div className="mx-1.5 mb-1 mt-[18px] text-[15px] font-semibold text-[#111111]">In sede</div>
+              <div className="mx-1.5 mb-1 mt-[18px] text-[15px] font-semibold text-[#222222]">In sede</div>
               <div className="grid gap-2">
                 {live.atBase.map((v) => (
                   <div
@@ -463,7 +463,7 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
                   >
                     <Car3D color={v.carColor} />
                     <div className="min-w-0">
-                      <div className="truncate text-[15px] font-semibold tracking-[-0.2px] text-[#111111]">{v.name}</div>
+                      <div className="truncate text-[15px] font-semibold tracking-[-0.2px] text-[#222222]">{v.name}</div>
                       <div className="mt-0.5 text-[12.5px] text-[#6a6a6a]">
                         {v.freeUntil ? `Libera fino alle ${hhmm(v.freeUntil)}` : "Libera"}
                       </div>
@@ -486,7 +486,7 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
 
         <div className="absolute bottom-4 left-4 z-[3] flex gap-1.5">
           <div className="flex h-8 items-center gap-[7px] rounded-2xl bg-white px-3 text-[13px] font-medium text-[#222] shadow-[0_1px_6px_rgba(0,0,0,0.1)]">
-            <i className="size-[9px] rounded-full bg-[#111111]" />
+            <i className="size-[9px] rounded-full bg-[#222222]" />
             Percorso fatto
           </div>
           <div className="flex h-8 items-center gap-[7px] rounded-2xl bg-white px-3 text-[13px] font-medium text-[#222] shadow-[0_1px_6px_rgba(0,0,0,0.1)]">
@@ -517,7 +517,7 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
 function Kpi({ value, label }: { value: number | null; label: string }) {
   return (
     <div>
-      <b className="block text-2xl font-semibold tabular-nums tracking-[-0.6px] text-[#111111]">
+      <b className="block text-2xl font-semibold tabular-nums tracking-[-0.6px] text-[#222222]">
         {value ?? "–"}
       </b>
       <span className="text-[12.5px] text-[#6a6a6a]">{label}</span>
@@ -546,9 +546,9 @@ function SelectedCard({
       className="absolute right-[18px] top-[18px] z-[5] w-[330px] rounded-[24px] leading-[1.25] bg-white p-[18px] shadow-[0_22px_50px_rgba(0,0,0,0.22),0_2px_6px_rgba(0,0,0,0.06)]"
       data-testid="road-live-card"
     >
-      <div className="flex items-center justify-between text-[13.5px] font-semibold text-[#111111]">
+      <div className="flex items-center justify-between text-[13.5px] font-semibold text-[#222222]">
         {lost ? (
-          <span className="text-[13px] font-semibold text-[#111111]" data-testid="road-live-card-signal">
+          <span className="text-[13px] font-semibold text-[#222222]" data-testid="road-live-card-signal">
             {lost}
           </span>
         ) : (
@@ -557,9 +557,9 @@ function SelectedCard({
             Guida in corso
           </span>
         )}
-        <b className="text-[13px] normal-case tracking-normal text-[#111111]">{minutesBetween(s.startedAt, now)} min</b>
+        <b className="text-[13px] normal-case tracking-normal text-[#222222]">{minutesBetween(s.startedAt, now)} min</b>
       </div>
-      <h3 className="mt-2 text-[21px] font-semibold tracking-[-0.4px] text-[#111111]">
+      <h3 className="mt-2 text-[21px] font-semibold tracking-[-0.4px] text-[#222222]">
         {roadSessionName(s.lesson)}
       </h3>
       <div className="mt-0.5 text-[13.5px] text-[#6a6a6a]">
@@ -568,7 +568,7 @@ function SelectedCard({
           .join(" · ")}
       </div>
       {s.lesson.group ? (
-        <div className="mt-1 text-[13.5px] font-medium text-[#111111]" data-testid="road-live-card-group">
+        <div className="mt-1 text-[13.5px] font-medium text-[#222222]" data-testid="road-live-card-group">
           {groupLine(s.lesson.group)}
         </div>
       ) : null}
@@ -595,7 +595,7 @@ function SelectedCard({
         {phone ? (
           <a
             href={`tel:${phone.replace(/\s+/g, "")}`}
-            className="grid h-11 place-items-center rounded-[22px] bg-[#f2f2f2] px-[18px] text-[14.5px] font-semibold text-[#111111] transition-colors hover:bg-[#e8e8e8]"
+            className="grid h-11 place-items-center rounded-[22px] bg-[#f2f2f2] px-[18px] text-[14.5px] font-semibold text-[#222222] transition-colors hover:bg-[#e8e8e8]"
           >
             Chiama
           </a>
@@ -608,7 +608,7 @@ function SelectedCard({
 function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div>
-      <b className="block text-lg font-semibold tabular-nums text-[#111111]">{value}</b>
+      <b className="block text-lg font-semibold tabular-nums text-[#222222]">{value}</b>
       <span className="text-xs text-[#6a6a6a]">{label}</span>
     </div>
   );

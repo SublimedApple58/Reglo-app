@@ -112,7 +112,7 @@ export function SignupStartPhaseChoice({
                     className={cn(
                       "size-[22px] rounded-full transition-[box-shadow,transform] duration-200 ease-out",
                       selected
-                        ? "shadow-[inset_0_0_0_7px_#111111]"
+                        ? "shadow-[inset_0_0_0_7px_#222222]"
                         : "shadow-[inset_0_0_0_1.5px_#c4c4c4] group-hover:shadow-[inset_0_0_0_1.5px_#8a8a8a] group-active:scale-90",
                     )}
                   />

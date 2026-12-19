@@ -338,7 +338,7 @@ export function StartNewLicensePathDialog({
         {step === 1 ? (
           <>
             <DialogHeader>
-              <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#929292]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#929292]">
                 Passo 1 di 2 · chiudi quello in corso
               </p>
               <DialogTitle>
@@ -422,7 +422,7 @@ export function StartNewLicensePathDialog({
         ) : (
           <>
             <DialogHeader>
-              <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#929292]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#929292]">
                 Passo 2 di 2 · apri il nuovo
               </p>
               <DialogTitle>Quale percorso comincia adesso?</DialogTitle>

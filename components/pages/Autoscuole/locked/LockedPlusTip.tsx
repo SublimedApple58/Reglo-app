@@ -34,7 +34,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { ATTIVA_REGLO_URL } from "./locked-features";
 
-const NERO = "#111111";
+const NERO = "#222222";
 const TIP_WIDTH = 300;
 /** Stacco fra voce e pannello: è anche il vuoto che il cursore attraversa. */
 const TIP_GAP = 10;
@@ -51,7 +51,7 @@ function Padlock() {
       height="13"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#111111"
+      stroke="#222222"
       strokeWidth={2.2}
       strokeLinecap="round"
       className="shrink-0"
@@ -77,7 +77,7 @@ const Durata = ({ children, on }: { children: React.ReactNode; on?: boolean }) =
   <span
     className={cn(
       "rounded-[16px] px-2.5 py-1.5 text-[10.5px] font-semibold",
-      on ? "bg-[#111111] text-white" : "bg-[#f2f2f2] text-[#6a6a6a]",
+      on ? "bg-[#222222] text-white" : "bg-[#f2f2f2] text-[#6a6a6a]",
     )}
   >
     {children}
@@ -86,7 +86,7 @@ const Durata = ({ children, on }: { children: React.ReactNode; on?: boolean }) =
 
 /** Interruttore acceso del prototipo: 30×17, pallino 13. */
 const Acceso = () => (
-  <span className="relative h-[17px] w-[30px] shrink-0 rounded-[9px] bg-[#111111]">
+  <span className="relative h-[17px] w-[30px] shrink-0 rounded-[9px] bg-[#222222]">
     <span className="absolute right-[2px] top-[2px] size-[13px] rounded-full bg-white" />
   </span>
 );
@@ -95,7 +95,7 @@ const Acceso = () => (
 const Domanda = ({ children, link }: { children: React.ReactNode; link: string }) => (
   <p className="mt-2.5 text-[11.5px] font-medium leading-[1.5] text-[#6a6a6a]">
     {children}{" "}
-    <span className="font-bold text-[#222222] underline underline-offset-2">{link}</span>
+    <span className="font-semibold text-[#222222] underline underline-offset-2">{link}</span>
   </p>
 );
 
@@ -137,7 +137,7 @@ const BloccoArt = () => (
       <Durata on>2h</Durata>
     </div>
     <div className="mt-2.5 rounded-[10px] border-[1.5px] border-dashed border-[#b9b9c4] bg-[#f6f6f9] p-[10px_12px]">
-      <div className="flex items-center gap-1.5 text-[11.5px] font-bold text-[#222222]">
+      <div className="flex items-center gap-1.5 text-[11.5px] font-semibold text-[#222222]">
         <span className="size-[7px] rounded-full bg-[#b0b0bc]" />
         08:00 – 10:00
       </div>
@@ -157,11 +157,11 @@ const GruppoArt = () => (
     <Frame>
       <div className="flex gap-[7px]">
         <div className="flex-1 rounded-[10px] border-[1.5px] border-[#7fd3c3] bg-[#f3fbf9] p-[8px_10px]">
-          <div className="text-[11.5px] font-bold text-[#222222]">Standard</div>
+          <div className="text-[11.5px] font-semibold text-[#222222]">Standard</div>
           <div className="text-[10px] font-medium text-[#929292]">1 veicolo</div>
         </div>
         <div className="flex-1 rounded-[10px] border border-[#e6e6e6] p-[8px_10px]">
-          <div className="text-[11.5px] font-bold text-[#222222]">Moto</div>
+          <div className="text-[11.5px] font-semibold text-[#222222]">Moto</div>
           <div className="text-[10px] font-medium text-[#929292]">flotta + auto</div>
         </div>
       </div>
@@ -190,10 +190,10 @@ const GruppoArt = () => (
         className="block h-[92px] w-full object-cover object-[center_0%]"
       />
       <div className="p-[12px_14px_13px]">
-        <div className="text-[9.5px] font-bold uppercase tracking-[0.8px] text-[#8a8a98]">
+        <div className="text-[9.5px] font-semibold uppercase tracking-[0.8px] text-[#8a8a98]">
           Anteprima · Novità
         </div>
-        <div className="mt-[3px] text-[13px] font-bold text-white">Guide di gruppo</div>
+        <div className="mt-[3px] text-[13px] font-semibold text-white">Guide di gruppo</div>
         <div className="mt-0.5 text-[11px] font-medium leading-[1.4] text-[#9a9aa8]">
           Più allievi, una sola uscita: guarda la news
         </div>
@@ -206,13 +206,13 @@ const FestivoArt = () => (
   <Frame>
     <div className="flex items-center gap-[7px] rounded-[9px] border border-[#fde9b8] bg-[#fffbeb] p-[7px_10px]">
       <span className="text-[12px]">✈️</span>
-      <span className="text-[10.5px] font-bold text-[#b45309]">
+      <span className="text-[10.5px] font-semibold text-[#b45309]">
         Giorno festivo · FERIE AZIENDALI
       </span>
     </div>
     <div className="mt-2.5 grid grid-cols-7 gap-[3px] text-center">
       {["L", "M", "M", "G", "V", "S", "D"].map((g, i) => (
-        <span key={i} className="text-[9px] font-bold text-[#b0b0b0]">
+        <span key={i} className="text-[9px] font-semibold text-[#b0b0b0]">
           {g}
         </span>
       ))}
@@ -252,10 +252,10 @@ const AppuntamentoArt = () => (
           <div className="text-[10px] font-semibold text-[#333333]">Allievo 12</div>
           <div className="text-[8.5px] text-[#999999]">15:00-16:00</div>
         </div>
-        <div className="absolute left-[6px] right-[10px] top-[46px] h-[31px] rounded-[6px] border-[1.5px] border-dashed border-[#111111] bg-white p-[3px_8px] shadow-[0_4px_10px_rgba(0,0,0,0.12)]">
+        <div className="absolute left-[6px] right-[10px] top-[46px] h-[31px] rounded-[6px] border-[1.5px] border-dashed border-[#222222] bg-white p-[3px_8px] shadow-[0_4px_10px_rgba(0,0,0,0.12)]">
           <div className="flex items-center gap-1">
-            <span className="text-[10px] font-bold text-[#222222]">Allievo 27</span>
-            <span className="rounded-[6px] bg-[#111111] px-[5px] py-px text-[8px] font-bold text-white">
+            <span className="text-[10px] font-semibold text-[#222222]">Allievo 27</span>
+            <span className="rounded-[6px] bg-[#222222] px-[5px] py-px text-[8px] font-semibold text-white">
               NUOVA
             </span>
           </div>
@@ -283,7 +283,7 @@ const TeoriaArt = () => (
         {["#c7d2fe", "#bfdbfe", "#bbf7d0", "#fde68a"].map((c) => (
           <span key={c} style={{ background: c }} className="size-[22px] rounded-full ring-2 ring-white" />
         ))}
-        <span className="flex size-[22px] items-center justify-center rounded-full bg-[#eeeef3] text-[9px] font-bold text-[#6a6a6a] ring-2 ring-white">
+        <span className="flex size-[22px] items-center justify-center rounded-full bg-[#eeeef3] text-[9px] font-semibold text-[#6a6a6a] ring-2 ring-white">
           +9
         </span>
       </div>
@@ -540,7 +540,7 @@ export function LockedPlusItem({
                 className="absolute inset-y-0 left-full"
                 style={{ width: TIP_GAP }}
               />
-              <p className="text-[14.5px] font-bold text-[#222222]">{spec.title}</p>
+              <p className="text-[14.5px] font-semibold text-[#222222]">{spec.title}</p>
               <p className="mt-1 text-[12.5px] font-medium leading-[1.5] text-[#6a6a6a]">
                 {spec.description}
               </p>
@@ -550,7 +550,7 @@ export function LockedPlusItem({
               <div className="mb-3 mt-3.5 h-px bg-[#f0f0f0]" />
               <div className="flex items-center gap-2">
                 <Padlock />
-                <span className="flex-1 whitespace-nowrap text-[12px] font-bold text-[#222222]">
+                <span className="flex-1 whitespace-nowrap text-[12px] font-semibold text-[#222222]">
                   Funzione extra di Reglo
                 </span>
                 <a
@@ -558,7 +558,7 @@ export function LockedPlusItem({
                   target="_blank"
                   rel="noreferrer"
                   style={{ backgroundColor: NERO }}
-                  className="rounded-[32px] px-4 py-2 text-[12px] font-bold text-white transition-colors hover:!bg-[#2b2b2b]"
+                  className="rounded-[32px] px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:!bg-[#2b2b2b]"
                 >
                   Attiva Reglo
                 </a>

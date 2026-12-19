@@ -38,7 +38,7 @@ export function VehicleColorField({
           className={cn(
             "grid size-[38px] cursor-pointer place-items-center rounded-full bg-white text-[10px] font-semibold text-[#6a6a6a] transition-shadow",
             value === null
-              ? "shadow-[0_0_0_2px_#fff,0_0_0_4px_#111111]"
+              ? "shadow-[0_0_0_2px_#fff,0_0_0_4px_#222222]"
               : "shadow-[inset_0_0_0_1.5px_#dddddd]",
           )}
         >
@@ -58,7 +58,7 @@ export function VehicleColorField({
               className={cn(
                 "grid size-[38px] cursor-pointer place-items-center rounded-full transition-shadow",
                 on
-                  ? "shadow-[0_0_0_2px_#fff,0_0_0_4px_#111111]"
+                  ? "shadow-[0_0_0_2px_#fff,0_0_0_4px_#222222]"
                   : "shadow-[inset_0_0_0_1px_rgba(0,0,0,0.12)]",
               )}
               style={{ background: c.hex }}
@@ -67,7 +67,7 @@ export function VehicleColorField({
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
                   <path
                     d="M5 12.5l4.5 4.5L19 7.5"
-                    stroke={LIGHT.has(c.key) ? "#111111" : "#ffffff"}
+                    stroke={LIGHT.has(c.key) ? "#222222" : "#ffffff"}
                     strokeWidth="3"
                     strokeLinecap="round"
                     strokeLinejoin="round"

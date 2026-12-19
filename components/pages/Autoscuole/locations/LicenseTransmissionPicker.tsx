@@ -126,7 +126,7 @@ export function LicenseTransmissionPicker({
                         "flex h-[30px] min-w-10 cursor-pointer select-none items-center justify-center rounded-full px-[11px] text-[12.5px] font-semibold transition-[background-color,color,box-shadow] duration-200",
                         EASE,
                         active
-                          ? "bg-[#111111] text-white shadow-[0_2px_6px_rgba(17,17,17,0.2)] hover:bg-[#2b2b2b]"
+                          ? "bg-[#222222] text-white shadow-[0_2px_6px_rgba(17,17,17,0.2)] hover:bg-[#2b2b2b]"
                           : "bg-[#f4f5f7] text-[#5f5f5f] hover:bg-[#e9eaee] hover:text-[#333333]",
                       )}
                     >
@@ -194,7 +194,7 @@ export function LicenseTransmissionPicker({
                           <span
                             aria-hidden
                             className={cn(
-                              "absolute bottom-0.5 left-0.5 top-0.5 w-[calc((100%-4px)/3)] rounded-full bg-[#1e1e1e] shadow-clay-ink-sm transition-transform duration-[240ms]",
+                              "absolute bottom-0.5 left-0.5 top-0.5 w-[calc((100%-4px)/3)] rounded-full bg-[#222222] shadow-clay-ink-sm transition-transform duration-[240ms]",
                               EASE,
                             )}
                             style={{ transform: `translateX(${index * 100}%)` }}

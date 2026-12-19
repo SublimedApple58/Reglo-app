@@ -39,7 +39,7 @@ const Card = ({
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <section>
-    <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.7px] text-[#929292]">{title}</p>
+    <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.7px] text-[#929292]">{title}</p>
     <div className="space-y-3">{children}</div>
   </section>
 );
@@ -304,7 +304,7 @@ const VoiceComportamento = () => (
           ["Info lezioni", "Dettagli su corsi e lezioni"],
           ["Prenota guida", "Prenotazione diretta sull'agenda"],
         ].map(([label, note]) => (
-          <div key={label} className="rounded-[12px] border-[1.5px] border-[#e4e4ea] px-3 py-2.5">
+          <div key={label} className="rounded-[12px] border-[1.5px] border-[#ebebeb] px-3 py-2.5">
             <p className="text-[13px] font-semibold text-foreground">{label}</p>
             <p className="mt-0.5 text-[11.5px] leading-snug text-[#929292]">{note}</p>
           </div>

@@ -44,7 +44,7 @@ function loadRoadStyle(): Promise<StyleSpecification> {
     .then((r) => r.json() as Promise<StyleSpecification>)
     .then((s) => {
       const C = {
-        bg: "#F4F1EA",
+        bg: "#f7f7f7",
         res: "#F1EDE4",
         building: "#E9E4DA",
         buildingLine: "#E0DACD",

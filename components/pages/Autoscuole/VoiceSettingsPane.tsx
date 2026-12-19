@@ -455,7 +455,7 @@ export function VoiceSettingsPane() {
             height={128}
             className="mb-5 select-none object-contain"
           />
-          <div className="text-xl font-bold tracking-[-0.2px] text-foreground">Linea Telefonica</div>
+          <div className="text-xl font-semibold tracking-[-0.2px] text-foreground">Linea Telefonica</div>
           <div className="mt-3 max-w-[440px] text-[15px] font-medium leading-[1.55] text-[#6a6a6a] [text-wrap:pretty]">
             La segretaria AI risponde alle chiamate 24/7 al posto tuo, dando risposte immediate agli
             allievi. Attiva la linea ora per alleggerire la segreteria e non perdere nessun contatto.
@@ -675,7 +675,7 @@ export function VoiceSettingsPane() {
                   className={cn(
                     "cursor-pointer select-none rounded-full border-[1.5px] px-3.5 py-2 text-[13px] font-semibold transition-colors",
                     active
-                      ? "border-[#b0b0b0] bg-[#e6e6e6] text-[#111111]"
+                      ? "border-[#b0b0b0] bg-[#e6e6e6] text-[#222222]"
                       : "border-[#e0e0e0] bg-white text-[#666666] hover:border-[#c9c9c9]",
                     savingKey === `day-${day.value}` && "opacity-60",
                   )}
@@ -833,7 +833,7 @@ export function VoiceSettingsPane() {
               <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-[#fdf0ed]">
                 <AlertTriangle className="size-6 text-[#c13515]" strokeWidth={1.8} />
               </div>
-              <div className="mb-2 text-[19px] font-bold tracking-[-0.2px] text-foreground">
+              <div className="mb-2 text-[19px] font-semibold tracking-[-0.2px] text-foreground">
                 Disattivare la linea?
               </div>
               <div className="mb-[22px] text-sm font-medium leading-[1.5] text-[#6a6a6a] [text-wrap:pretty]">

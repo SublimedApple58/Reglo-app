@@ -10,7 +10,7 @@ import Image from "next/image";
  * locked/`). Non sono ricostruzioni: chi tocca questo file deve prendere i
  * contenuti da lì, non inventarli.
  *
- * Il CTA è il nero standard dell'app `#111111` (`--primary`, hover
+ * Il CTA è il nero standard dell'app `#222222` (`--primary`, hover
  * `#2b2b2b`) e non il navy del prototipo: quel prototipo è di prima del
  * passaggio della web app a bianco/nero (decisione di Tiziano).
  */
@@ -104,7 +104,7 @@ const MockRow = ({
 }) => (
   <div className="flex items-center gap-2.5 py-2">
     <Avatar src={src} alt="" />
-    <span className="flex-1 text-[13.5px] font-bold text-foreground">{name}</span>
+    <span className="flex-1 text-[13.5px] font-semibold text-foreground">{name}</span>
     {right}
   </div>
 );

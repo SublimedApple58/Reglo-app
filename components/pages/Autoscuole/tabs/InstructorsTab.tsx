@@ -124,7 +124,7 @@ const DAY_FULL: Record<number, string> = { 1: "lunedì", 2: "martedì", 3: "merc
 const MONTHS = ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"];
 const MONTHS_AB = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
 
-const LBL = "mb-2 text-[11px] font-bold uppercase tracking-[0.4px] text-[#929292]";
+const LBL = "mb-2 text-[11px] font-semibold uppercase tracking-[0.4px] text-[#929292]";
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
 
@@ -421,7 +421,7 @@ function Seg<T extends string>({
             className={cn(
               "cursor-pointer rounded-full font-semibold transition-colors duration-200 ease-out",
               small ? "px-[11px] py-1.5 text-[12.5px]" : "flex-1 px-2 py-[9px] text-center text-[13.5px]",
-              on ? "bg-[#1e1e1e] text-white shadow-clay-ink-sm" : "bg-transparent text-[#6a6a6a] hover:bg-[#f2f2f2]",
+              on ? "bg-[#222222] text-white shadow-clay-ink-sm" : "bg-transparent text-[#6a6a6a] hover:bg-[#f2f2f2]",
             )}
           >
             {o.l}
@@ -607,7 +607,7 @@ export default function InstructorsTab({
 
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0">
-          <div className="text-2xl font-bold tracking-[-0.3px] text-[#222222]">{selected.name}</div>
+          <div className="text-2xl font-semibold tracking-[-0.3px] text-[#222222]">{selected.name}</div>
           <div className="mt-0.5 text-[13.5px] font-medium text-[#929292]">
             Gestisci le impostazioni dell&apos;istruttore
           </div>
@@ -1389,7 +1389,7 @@ function CalendarOverrides({
         >
           <ChevronLeft className="size-4 text-[#222222]" strokeWidth={1.8} />
         </button>
-        <div className="text-base font-bold text-[#222222]">
+        <div className="text-base font-semibold text-[#222222]">
           {MONTHS[view.getMonth()]} {view.getFullYear()}
         </div>
         <button type="button" onClick={() => setMonthOffset((m) => m + 1)} aria-label="Mese successivo" className="flex cursor-pointer p-1">
@@ -1422,7 +1422,7 @@ function CalendarOverrides({
                 className={cn(
                   "flex size-[38px] items-center justify-center rounded-full text-[15px] box-border",
                   past ? "cursor-default text-[#cccccc]" : "cursor-pointer",
-                  selDay ? "bg-navy-900 font-bold text-white" : !past && "font-medium text-[#222222] hover:bg-[#f2f2f2]",
+                  selDay ? "bg-navy-900 font-semibold text-white" : !past && "font-medium text-[#222222] hover:bg-[#f2f2f2]",
                   isToday && !selDay && "border-2 border-[#93b4f0]",
                 )}
               >
@@ -1442,7 +1442,7 @@ function CalendarOverrides({
       ) : (
         <>
           <div className="mt-[18px] border-t border-[#f0f0f0] pb-[22px] pt-[18px]">
-            <div className="mb-1.5 text-[15px] font-bold text-[#222222]">{selTitle}</div>
+            <div className="mb-1.5 text-[15px] font-semibold text-[#222222]">{selTitle}</div>
             <div className="flex items-center justify-between gap-3.5 py-2.5">
               <span className="text-sm font-semibold text-[#222222]">Disponibile</span>
               <InlineToggle checked={Boolean(sel?.available)} onChange={() => setAvailable(!sel?.available)} size="lg" />
@@ -2670,11 +2670,11 @@ function AutonomaTab({
                           {s.firstName} {s.lastName}
                         </span>
                         {other ? (
-                          <span className="shrink-0 rounded-md bg-[#f0f0f0] px-[7px] py-0.5 text-[11px] font-bold text-[#888888]">
+                          <span className="shrink-0 rounded-md bg-[#f0f0f0] px-[7px] py-0.5 text-[11px] font-semibold text-[#888888]">
                             {other}
                           </span>
                         ) : s.licenseCategory ? (
-                          <span className="shrink-0 rounded-md bg-[#f0f0f0] px-[7px] py-0.5 text-[11px] font-bold text-[#888888]">
+                          <span className="shrink-0 rounded-md bg-[#f0f0f0] px-[7px] py-0.5 text-[11px] font-semibold text-[#888888]">
                             {licenseCategoryShort(s.licenseCategory)}
                           </span>
                         ) : null}
@@ -2859,12 +2859,12 @@ function ParcoAllievi({
   return createPortal(
     <div
       className="fixed inset-0 z-[80] overflow-hidden"
-      style={{ background: "radial-gradient(circle at 50% 40%, #ffffff 0%, #eceef2 78%)", fontFamily: "inherit" }}
+      style={{ background: "radial-gradient(circle at 50% 40%, #ffffff 0%, #ebebeb 78%)", fontFamily: "inherit" }}
     >
       {/* Header */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] flex items-center justify-between px-7 py-[22px]">
         <div className="pointer-events-auto">
-          <div className="text-xl font-bold tracking-[-0.3px] text-[#222222]">Parco Allievi</div>
+          <div className="text-xl font-semibold tracking-[-0.3px] text-[#222222]">Parco Allievi</div>
           <div className="mt-0.5 text-[13px] font-medium text-[#929292]">
             Muovi il mouse per esplorare · clicca per i dettagli
           </div>
@@ -2918,7 +2918,7 @@ function ParcoAllievi({
                     return (
                       <UserPhotoCircle userId={it.id} size={BUB}>
                         <div
-                          className="flex size-full items-center justify-center rounded-full text-[22px] font-bold"
+                          className="flex size-full items-center justify-center rounded-full text-[22px] font-semibold"
                           style={{ background: col.bg, color: col.fg }}
                         >
                           {initialsOf(`${it.firstName} ${it.lastName}`)}
@@ -2946,14 +2946,14 @@ function ParcoAllievi({
           <div className="mb-[18px] flex items-center gap-3.5 pr-[38px]">
             <UserPhotoCircle userId={detail.id} size={52}>
               <div
-                className="flex size-[52px] shrink-0 items-center justify-center rounded-full text-[19px] font-bold"
+                className="flex size-[52px] shrink-0 items-center justify-center rounded-full text-[19px] font-semibold"
                 style={{ background: colorOf(detail.id).bg, color: colorOf(detail.id).fg }}
               >
                 {initialsOf(`${detail.firstName} ${detail.lastName}`)}
               </div>
             </UserPhotoCircle>
             <div className="min-w-0 flex-1">
-              <div className="text-[17px] font-bold text-[#222222]">
+              <div className="text-[17px] font-semibold text-[#222222]">
                 {detail.firstName} {detail.lastName}
               </div>
               <div className="mt-0.5 text-[13px] font-medium text-[#929292]">
@@ -2969,7 +2969,7 @@ function ParcoAllievi({
               "flex w-full cursor-pointer items-center justify-center gap-2 rounded-full p-[13px] text-sm font-semibold transition-colors duration-200",
               assignedIds.includes(detail.id)
                 ? "bg-[#f4f4f4] text-[#c13515] hover:bg-[#eeeeee]"
-                : "bg-[#1e1e1e] text-white shadow-clay-cta hover:bg-[#2a2a2a]",
+                : "bg-[#222222] text-white shadow-clay-cta hover:bg-[#2a2a2a]",
             )}
           >
             {assignedIds.includes(detail.id) ? "Rimuovi dall'istruttore" : "Assegna all'istruttore"}
@@ -2987,7 +2987,7 @@ function ParcoAllievi({
           >
             <X className="size-3.5 text-[#6a6a6a]" strokeWidth={1.8} />
           </button>
-          <div className="mb-3.5 pr-[38px] text-base font-bold text-[#222222]">Aggiungi allievo</div>
+          <div className="mb-3.5 pr-[38px] text-base font-semibold text-[#222222]">Aggiungi allievo</div>
           <div className="relative mb-2.5">
             <input
               autoFocus
@@ -3019,7 +3019,7 @@ function ParcoAllievi({
                     {s.firstName} {s.lastName}
                   </span>
                   {s.licenseCategory ? (
-                    <span className="shrink-0 rounded-md bg-[#f0f0f0] px-[7px] py-0.5 text-[11px] font-bold text-[#888888]">
+                    <span className="shrink-0 rounded-md bg-[#f0f0f0] px-[7px] py-0.5 text-[11px] font-semibold text-[#888888]">
                       {licenseCategoryShort(s.licenseCategory)}
                     </span>
                   ) : null}

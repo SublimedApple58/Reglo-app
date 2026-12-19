@@ -53,15 +53,15 @@ export type LocationFormDialogProps = {
   showLicenseCategories?: boolean;
 };
 
-/** Input della modale dal proto: bg #f7f8fa, bordo 1.5 #ededed, radius 12,
+/** Input della modale dal proto: bg #f7f7f7, bordo 1.5 #ededed, radius 12,
  *  al focus bordo near-black e fondo bianco. */
 const FIELD_CLASS =
-  "w-full rounded-[12px] border-[1.5px] border-[#ededed] bg-[#f7f8fa] px-[15px] py-[13px] text-[15px] font-medium text-foreground outline-none transition-colors placeholder:text-[#c1c1c1] focus:border-[#222222] focus:bg-white";
+  "w-full rounded-[12px] border-[1.5px] border-[#ededed] bg-[#f7f7f7] px-[15px] py-[13px] text-[15px] font-medium text-foreground outline-none transition-colors placeholder:text-[#c1c1c1] focus:border-[#222222] focus:bg-white";
 
 /**
  * Modale sede/luogo guida dal proto (sedeModalOpen): card 480px radius 20,
  * header centrato con illustrazione (sede-autoscuola / luogo-guida), campi
- * su fondo #f7f8fa, toggle "Posizione precisa", footer Annulla + CTA pill
+ * su fondo #f7f7f7, toggle "Posizione precisa", footer Annulla + CTA pill
  * navy "Salva luogo" (grigia finché il nome è vuoto, LoadingDots in salvataggio).
  * La logica (autocomplete Google Places con session token, coordinate,
  * validazione) è invariata rispetto alla versione precedente.
@@ -215,7 +215,7 @@ export function LocationFormDialog({
             height={118}
             className="mb-1.5 block size-[118px] select-none object-contain [@media(max-height:760px)]:size-[76px] [@media(max-height:600px)]:hidden"
           />
-          <DialogTitle className="text-[19px] font-bold tracking-[-0.2px] text-foreground">
+          <DialogTitle className="text-[19px] font-semibold tracking-[-0.2px] text-foreground">
             {title}
           </DialogTitle>
           <div className="mt-[3px] text-[12.5px] font-medium leading-[1.4] text-[#929292]">
@@ -280,7 +280,7 @@ export function LocationFormDialog({
           <>
             <div className="mb-2 mt-5 text-[13px] font-semibold text-foreground">Indirizzo</div>
             <div className="relative">
-              <div className="flex items-center gap-2.5 rounded-[12px] border-[1.5px] border-[#ededed] bg-[#f7f8fa] px-[15px] transition-colors focus-within:border-[#222222] focus-within:bg-white">
+              <div className="flex items-center gap-2.5 rounded-[12px] border-[1.5px] border-[#ededed] bg-[#f7f7f7] px-[15px] transition-colors focus-within:border-[#222222] focus-within:bg-white">
                 <Search className="size-4 shrink-0 text-[#a8a8a8]" strokeWidth={1.8} />
                 <input
                   value={address}

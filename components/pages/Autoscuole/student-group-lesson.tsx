@@ -172,7 +172,7 @@ export function StudentGroupLesson({
   return (
     <div className={cn(first ? "pt-3.5" : "mt-4 border-t border-[#f2f2f2] pt-4")} data-testid="lesson-group">
       <div className="mb-1.5 flex items-baseline justify-between gap-3">
-        <b className="text-[14px] font-semibold text-[#111111]">Nel gruppo</b>
+        <b className="text-[14px] font-semibold text-[#222222]">Nel gruppo</b>
         <span className="text-[13px] tabular-nums text-[#6a6a6a]">
           {filledNow} su {capacityNow}
         </span>
@@ -232,7 +232,7 @@ export function StudentGroupLesson({
             <span
               className={cn(
                 "whitespace-nowrap text-[14.5px]",
-                mine.attendance === "pending" ? "font-medium text-[#111111]" : "text-[#6a6a6a]",
+                mine.attendance === "pending" ? "font-medium text-[#222222]" : "text-[#6a6a6a]",
               )}
             >
               {ATTENDANCE_LABEL[mine.attendance]}

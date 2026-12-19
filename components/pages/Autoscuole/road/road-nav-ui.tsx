@@ -29,7 +29,7 @@ export function RoadBackLink({ href, label, className }: { href: string; label: 
         }
       }}
       className={cn(
-        "-ml-2 inline-flex h-9 max-w-full items-center gap-1 rounded-full pl-1 pr-3 text-[14.5px] font-semibold text-[#111111] transition-colors duration-200 hover:bg-[#f4f4f4]",
+        "-ml-2 inline-flex h-9 max-w-full items-center gap-1 rounded-full pl-1 pr-3 text-[14.5px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#f4f4f4]",
         className,
       )}
     >

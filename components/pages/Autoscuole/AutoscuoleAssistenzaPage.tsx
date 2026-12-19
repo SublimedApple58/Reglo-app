@@ -100,10 +100,10 @@ function FaqPathCard({ path }: { path: Faq["path"] }) {
   return (
     <div className="mt-2 rounded-[14px] border border-[#ececec] bg-white px-[17px] py-[15px] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
       <div className="mb-[13px] flex items-center gap-[7px]">
-        <span className="text-[10.5px] font-bold uppercase tracking-[0.5px] text-[#111111]">
+        <span className="text-[10.5px] font-semibold uppercase tracking-[0.5px] text-[#222222]">
           Percorso
         </span>
-        <span className="text-[13px] font-bold text-foreground">{path.title}</span>
+        <span className="text-[13px] font-semibold text-foreground">{path.title}</span>
       </div>
       <div className="flex flex-wrap items-start gap-0.5">
         {path.steps.map((step, i) => (
@@ -113,7 +113,7 @@ function FaqPathCard({ path }: { path: Faq["path"] }) {
             )}
             <div className="flex w-[66px] flex-col items-center gap-[7px]">
               <div className="flex size-[38px] shrink-0 items-center justify-center rounded-[11px] bg-[#f0f0f0]">
-                <step.icon className="size-[18px] text-[#111111]" strokeWidth={1.8} />
+                <step.icon className="size-[18px] text-[#222222]" strokeWidth={1.8} />
               </div>
               <div className="text-center text-[11px] font-semibold leading-[1.25] text-[#444444]">
                 {step.label}
@@ -319,7 +319,7 @@ export function AutoscuoleAssistenzaPage() {
             <div className="mx-auto flex w-full max-w-[860px] items-center gap-3 px-6 py-[18px]">
               <AssistantAvatar size={44} />
               <div>
-                <div className="text-[19px] font-bold tracking-[-0.3px] text-foreground">
+                <div className="text-[19px] font-semibold tracking-[-0.3px] text-foreground">
                   Team Reglo
                 </div>
                 <div className="text-[12.5px] font-medium text-[#929292]">
@@ -362,7 +362,7 @@ export function AutoscuoleAssistenzaPage() {
                 {groups.map((group) => (
                   <React.Fragment key={group.day}>
                     <div className="mt-1 text-center">
-                      <span className="text-[13px] font-bold text-[#717171]">{group.day}</span>
+                      <span className="text-[13px] font-semibold text-[#717171]">{group.day}</span>
                     </div>
                     {group.messages.map((msg) => (
                       <div

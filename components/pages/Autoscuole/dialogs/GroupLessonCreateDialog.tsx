@@ -491,7 +491,7 @@ export function GroupLessonCreateDialog({
   const browsePanel = (
     <div className="flex max-h-[80vh] w-[320px] flex-col rounded-[20px] border border-border bg-white p-5 shadow-card-primary">
       <div className="flex items-center justify-between">
-        <span className="text-[17px] font-bold tracking-[-0.2px] text-foreground">Aggiungi allievi</span>
+        <span className="text-[17px] font-semibold tracking-[-0.2px] text-foreground">Aggiungi allievi</span>
         <button
           type="button"
           aria-label="Chiudi elenco"
@@ -531,7 +531,7 @@ export function GroupLessonCreateDialog({
               >
                 <span className="flex min-w-0 items-center gap-2.5">
                   <UserPhotoCircle userId={st.id} size={32}>
-                    <span className="flex size-8 shrink-0 select-none items-center justify-center rounded-full bg-[#f2f2f2] text-[11px] font-bold text-[#555555]">
+                    <span className="flex size-8 shrink-0 select-none items-center justify-center rounded-full bg-[#f2f2f2] text-[11px] font-semibold text-[#555555]">
                       {initials(st.name)}
                     </span>
                   </UserPhotoCircle>
@@ -993,7 +993,7 @@ export function GroupLessonCreateDialog({
         <AlertDialogFooter>
           <AlertDialogCancel>Annulla</AlertDialogCancel>
           <AlertDialogAction
-            className="bg-[#111111] hover:bg-[#000000]"
+            className="bg-[#222222] hover:bg-[#000000]"
             onClick={() => {
               setPastConfirmOpen(false);
               void handleCreate({ confirmedPast: true });

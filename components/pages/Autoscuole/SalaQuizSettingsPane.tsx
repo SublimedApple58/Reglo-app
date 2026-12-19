@@ -270,7 +270,7 @@ export function SalaQuizSettingsPane() {
             data-testid="sala-quiz-pairing-code"
           >
             <div className="text-[15px] font-medium text-[#222222]">Scrivi questo codice sul PC</div>
-            <div className="mt-2 font-sans text-[40px] font-semibold tracking-[0.12em] text-[#111111] tabular-nums">
+            <div className="mt-2 font-sans text-[40px] font-semibold tracking-[0.12em] text-[#222222] tabular-nums">
               {code.code.slice(0, 3)} {code.code.slice(3)}
             </div>
             <div className="mt-1 text-[13px] text-[#6a6a6a] tabular-nums">

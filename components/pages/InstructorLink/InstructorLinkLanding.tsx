@@ -42,7 +42,7 @@ function StoreButton({ href, label, sub, icon }: { href: string; label: string; 
       {icon}
       <span className="flex flex-col text-left leading-[1.1]">
         <span className="text-[10px] font-semibold text-[#929292]">{sub}</span>
-        <span className="text-[15px] font-bold">{label}</span>
+        <span className="text-[15px] font-semibold">{label}</span>
       </span>
     </a>
   );
@@ -80,21 +80,21 @@ export function InstructorLinkLanding({
     <Shell>
       <div data-testid="instructor-link-landing" className="flex flex-1 flex-col items-center justify-center py-8 text-center">
         <div className="relative mb-[22px] size-[104px]">
-          <div className="flex size-[104px] animate-[pop_0.5s_ease-out_both] items-center justify-center rounded-full bg-[#d9f2f4] text-[38px] font-extrabold tracking-[-0.5px] text-[#0e7490]">
+          <div className="flex size-[104px] animate-[pop_0.5s_ease-out_both] items-center justify-center rounded-full bg-[#d9f2f4] text-[38px] font-semibold tracking-[-0.5px] text-[#0e7490]">
             {initials}
           </div>
-          <div className="absolute -bottom-1 -right-1 flex size-[34px] items-center justify-center rounded-full border-[3px] border-white bg-[#111111]">
+          <div className="absolute -bottom-1 -right-1 flex size-[34px] items-center justify-center rounded-full border-[3px] border-white bg-[#222222]">
             {QR_BADGE}
           </div>
         </div>
         <div className="mb-1.5 text-[13px] font-semibold text-[#929292]">{companyName}</div>
-        <h1 className="text-[26px] font-extrabold leading-[1.1] tracking-[-0.6px] text-[#222222]">{instructorName}</h1>
+        <h1 className="text-[26px] font-semibold leading-[1.1] tracking-[-0.6px] text-[#222222]">{instructorName}</h1>
         <p className="mt-3.5 max-w-[300px] text-[15px] font-medium leading-[1.5] text-[#6a6a6a]">
           {onPhone
             ? "Apri Reglo per associarti a questo istruttore: vedrà le tue guide e potrà prenotarle per te."
             : "Inquadra il QR con il telefono su cui usi Reglo per associarti a questo istruttore."}
         </p>
-        <div className="mt-[22px] rounded-full border border-[#dddddd] bg-[#f7f7f7] px-3.5 py-2 text-[12px] font-bold tracking-[2px] text-[#222222]">
+        <div className="mt-[22px] rounded-full border border-[#dddddd] bg-[#f7f7f7] px-3.5 py-2 text-[12px] font-semibold tracking-[2px] text-[#222222]">
           {code}
         </div>
       </div>
@@ -104,7 +104,7 @@ export function InstructorLinkLanding({
           <a
             href={openUrl}
             data-testid="instructor-link-open-app"
-            className="flex h-[52px] items-center justify-center rounded-[16px] bg-[#111111] text-[16px] font-bold text-white transition-colors hover:bg-[#2b2b2b]"
+            className="flex h-[52px] items-center justify-center rounded-[16px] bg-[#222222] text-[16px] font-semibold text-white transition-colors hover:bg-[#2b2b2b]"
           >
             Apri nell&apos;app Reglo
           </a>
@@ -118,7 +118,7 @@ export function InstructorLinkLanding({
           Dopo l&apos;accesso vai su Profilo{" "}
           <span style={{ fontFamily: "-apple-system, system-ui, sans-serif" }}>→</span> “Scansiona QR”, oppure inserisci a
           mano il codice{" "}
-          <span className="font-bold tracking-[1.5px] text-[#6a6a6a]">{code}</span>.
+          <span className="font-semibold tracking-[1.5px] text-[#6a6a6a]">{code}</span>.
         </p>
       </div>
     </Shell>
@@ -137,7 +137,7 @@ export function InstructorLinkInvalid({ code }: { code: string }) {
             <path d="m15 15 6 6M21 15l-6 6" />
           </svg>
         </div>
-        <h1 className="text-[26px] font-extrabold leading-[1.1] tracking-[-0.6px] text-[#222222]">Codice non valido</h1>
+        <h1 className="text-[26px] font-semibold leading-[1.1] tracking-[-0.6px] text-[#222222]">Codice non valido</h1>
         <p className="mt-3.5 max-w-[280px] text-[15px] font-medium leading-[1.5] text-[#6a6a6a]">
           Questo QR non è più attivo. Chiedi in segreteria una card aggiornata.
         </p>

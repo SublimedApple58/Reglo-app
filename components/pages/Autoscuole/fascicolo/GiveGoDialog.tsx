@@ -120,7 +120,7 @@ export function GiveGoDialog({
         data-testid="give-go-dialog"
         aria-describedby={undefined}
       >
-        <DialogTitle className="pr-10 text-[22px] font-semibold leading-[1.2] tracking-[-0.4px] text-[#111111]">
+        <DialogTitle className="pr-10 text-[22px] font-semibold leading-[1.2] tracking-[-0.4px] text-[#222222]">
           {count === 1 ? `Dai il via a ${students[0]?.firstName || students[0]?.name}` : `Dai il via a ${count} allievi`}
         </DialogTitle>
         <p className="mt-2 text-[14px] font-medium leading-[1.45] text-[#6a6a6a]">

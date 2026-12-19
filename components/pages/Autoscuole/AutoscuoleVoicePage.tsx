@@ -237,7 +237,7 @@ function RecordingPlayer({ url, durationSec }: { url: string; durationSec: numbe
           <div
             key={i}
             className="w-[3px] shrink-0 rounded-[2px] transition-colors"
-            style={{ height: h, backgroundColor: i < litBars ? "#111111" : "#c7c7cc" }}
+            style={{ height: h, backgroundColor: i < litBars ? "#222222" : "#c7c7cc" }}
           />
         ))}
       </div>
@@ -260,7 +260,7 @@ function CallInfoModal({ task, onClose }: { task: CallbackTask | null; onClose: 
     return () => window.removeEventListener("keydown", onKey);
   }, [task, onClose]);
 
-  const sectionLabel = "mb-2.5 text-[11px] font-bold uppercase tracking-[0.6px] text-[#929292]";
+  const sectionLabel = "mb-2.5 text-[11px] font-semibold uppercase tracking-[0.6px] text-[#929292]";
 
   return (
     <AnimatePresence>
@@ -290,7 +290,7 @@ function CallInfoModal({ task, onClose }: { task: CallbackTask | null; onClose: 
             >
               <X className="size-3.5 text-[#6a6a6a]" strokeWidth={1.8} />
             </button>
-            <div className="text-[19px] font-bold tracking-[-0.2px] text-foreground">
+            <div className="text-[19px] font-semibold tracking-[-0.2px] text-foreground">
               {task.student?.name ?? task.phoneNumber}
             </div>
             <div className="mb-5 mt-0.5 text-[13px] font-medium text-[#929292]">
@@ -532,7 +532,7 @@ function AutoscuoleVoicePageInner() {
 
               {/* Greeting preview */}
               <div className="rounded-2xl border border-[#dddddd] bg-white p-6">
-                <div className="mb-3.5 text-[11px] font-bold uppercase tracking-[0.8px] text-[#929292]">
+                <div className="mb-3.5 text-[11px] font-semibold uppercase tracking-[0.8px] text-[#929292]">
                   Letto all&apos;inizio di ogni chiamata
                 </div>
                 {greeting ? (
@@ -575,9 +575,9 @@ function AutoscuoleVoicePageInner() {
               <div className="overflow-hidden rounded-2xl border border-[#dddddd] bg-white">
                 <div className="flex items-center justify-between border-b border-[#ebebeb] px-6 py-5">
                   <div className="flex items-center gap-2.5">
-                    <span className="text-base font-bold text-foreground">Chiamate in sospeso</span>
+                    <span className="text-base font-semibold text-foreground">Chiamate in sospeso</span>
                     {callbackTasks.length > 0 && (
-                      <span className="rounded-[20px] bg-navy-900 px-2 py-0.5 text-[11px] font-bold text-white">
+                      <span className="rounded-[20px] bg-navy-900 px-2 py-0.5 text-[11px] font-semibold text-white">
                         {callbackTasks.length}
                       </span>
                     )}
@@ -619,14 +619,14 @@ function AutoscuoleVoicePageInner() {
                               className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full"
                               style={{ backgroundColor: avatar.bg }}
                             >
-                              <span className="text-sm font-bold" style={{ color: avatar.fg }}>
+                              <span className="text-sm font-semibold" style={{ color: avatar.fg }}>
                                 {initialsFromName(displayName)}
                               </span>
                             </div>
                           </UserPhotoCircle>
                           <div className="min-w-0 flex-1">
                             <div className="mb-0.5 flex items-center gap-2">
-                              <span className="text-sm font-bold text-foreground">{displayName}</span>
+                              <span className="text-sm font-semibold text-foreground">{displayName}</span>
                               <span className="text-xs font-medium text-[#929292]">
                                 &bull; {formatCallbackTime(task.createdAt)}
                               </span>

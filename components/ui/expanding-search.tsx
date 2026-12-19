@@ -39,7 +39,7 @@ export function ExpandingSearch({
           transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           className="flex h-[38px] shrink-0 items-center gap-2 overflow-hidden rounded-full bg-white px-3.5 shadow-clay-focus"
         >
-          <Search className="size-[15px] shrink-0 text-[#111111]" strokeWidth={1.8} />
+          <Search className="size-[15px] shrink-0 text-[#222222]" strokeWidth={1.8} />
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

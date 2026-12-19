@@ -545,11 +545,11 @@ export function FormerStudentPanel({
               <FormerAvatar name={detail.name} size={88} />
               <div className="mt-3 flex items-center gap-2">
                 {detail.name ? (
-                  <h2 className="text-[22px] font-bold text-foreground" data-testid="former-panel-name">
+                  <h2 className="text-[22px] font-semibold text-foreground" data-testid="former-panel-name">
                     {detail.name}
                   </h2>
                 ) : (
-                  <h2 className="text-[22px] font-bold italic text-[#929292]">{NAMELESS}</h2>
+                  <h2 className="text-[22px] font-semibold italic text-[#929292]">{NAMELESS}</h2>
                 )}
                 {detail.name && !editingName && (
                   <button
@@ -599,7 +599,7 @@ export function FormerStudentPanel({
                   {lessonsLabel(detail.unpaidCount)}
                 </p>
               ) : (
-                <p className="flex items-center gap-2 text-[22px] font-bold leading-tight text-[#1a7f50]">
+                <p className="flex items-center gap-2 text-[22px] font-semibold leading-tight text-[#1a7f50]">
                   <Check className="size-5" strokeWidth={2.4} /> In pari
                 </p>
               )}

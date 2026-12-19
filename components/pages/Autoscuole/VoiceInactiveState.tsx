@@ -49,7 +49,7 @@ export function VoiceInactiveState() {
         height={128}
         className="mb-5 select-none object-contain"
       />
-      <div className="text-xl font-bold tracking-[-0.2px] text-foreground">Segretaria AI</div>
+      <div className="text-xl font-semibold tracking-[-0.2px] text-foreground">Segretaria AI</div>
       <div className="mt-3 max-w-[460px] text-[15px] font-medium leading-[1.55] text-[#6a6a6a] [text-wrap:pretty]">
         Il tuo assistente vocale che risponde alle chiamate al posto tuo, 24/7: dà risposte
         immediate agli allievi, prende le richieste e alleggerisce la segreteria. L&apos;attivazione

@@ -291,7 +291,7 @@ export function RoadSettingsPane() {
                   disabled={Boolean(saving)}
                   onMouseDown={(e) => isEditing && e.preventDefault()}
                   onClick={() => (isEditing ? void rename() : setEditing({ id: item.id, label: item.label }))}
-                  className="grid size-[34px] cursor-pointer place-items-center rounded-full text-[#6a6a6a] transition-colors hover:bg-[#f2f2f2] hover:text-[#111111] disabled:cursor-default"
+                  className="grid size-[34px] cursor-pointer place-items-center rounded-full text-[#6a6a6a] transition-colors hover:bg-[#f2f2f2] hover:text-[#222222] disabled:cursor-default"
                 >
                   <Pencil className="size-4" strokeWidth={1.8} />
                 </button>
@@ -300,7 +300,7 @@ export function RoadSettingsPane() {
                   aria-label={`Togli ${item.label}`}
                   disabled={Boolean(saving)}
                   onClick={() => remove(item.id)}
-                  className="grid size-[34px] cursor-pointer place-items-center rounded-full text-[#6a6a6a] transition-colors hover:bg-[#f2f2f2] hover:text-[#111111] disabled:cursor-default"
+                  className="grid size-[34px] cursor-pointer place-items-center rounded-full text-[#6a6a6a] transition-colors hover:bg-[#f2f2f2] hover:text-[#222222] disabled:cursor-default"
                 >
                   <X className="size-[18px]" strokeWidth={1.8} />
                 </button>
@@ -425,7 +425,7 @@ function ChoiceRow({
           <LoadingDots />
         ) : (
           <Check
-            className={cn("size-5 text-[#111111] transition-opacity duration-200", selected ? "opacity-100" : "opacity-0")}
+            className={cn("size-5 text-[#222222] transition-opacity duration-200", selected ? "opacity-100" : "opacity-0")}
             strokeWidth={2.2}
             aria-hidden
           />

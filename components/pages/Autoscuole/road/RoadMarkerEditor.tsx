@@ -104,7 +104,7 @@ export function RoadMarkerEditor({
       <div className="flex items-center gap-3">
         <SymbolTile kind={marker.kind} size={40} sentiment={marker.sentiment} />
         <div className="min-w-0 flex-1">
-          <b className="block truncate text-[17px] font-semibold tracking-[-0.2px] text-[#111111]">{marker.label}</b>
+          <b className="block truncate text-[17px] font-semibold tracking-[-0.2px] text-[#222222]">{marker.label}</b>
           <span className="block truncate text-[13px] text-[#6a6a6a]">
             {[hhmm(marker.recordedAt), marker.street].filter(Boolean).join(" · ")}
           </span>
@@ -113,7 +113,7 @@ export function RoadMarkerEditor({
           type="button"
           onClick={onClose}
           aria-label="Chiudi"
-          className="grid size-[30px] cursor-pointer place-items-center rounded-full bg-[#f4f4f4] text-[#111111] transition-colors duration-200 hover:bg-[#ebebeb]"
+          className="grid size-[30px] cursor-pointer place-items-center rounded-full bg-[#f4f4f4] text-[#222222] transition-colors duration-200 hover:bg-[#ebebeb]"
         >
           <X className="size-4" strokeWidth={2} />
         </button>
@@ -137,7 +137,7 @@ export function RoadMarkerEditor({
               onClick={() => !on && void patch("sentiment", { sentiment: v })}
               className={cn(
                 "flex h-9 flex-1 cursor-pointer items-center justify-center rounded-full text-[13.5px] font-medium transition-colors duration-200",
-                on ? "bg-[#1e1e1e] font-semibold text-white shadow-clay-ink-sm" : "text-[#3a3a3c] hover:text-[#111111]",
+                on ? "bg-[#222222] font-semibold text-white shadow-clay-ink-sm" : "text-[#3a3a3c] hover:text-[#222222]",
               )}
             >
               {busy === "sentiment" && !on ? <LoadingDots /> : label}
@@ -154,7 +154,7 @@ export function RoadMarkerEditor({
         value={marker.kind}
         disabled={Boolean(busy)}
         onChange={(e) => void patch("kind", { kind: e.target.value })}
-        className="mt-1.5 h-[42px] w-full cursor-pointer rounded-[14px] border-0 bg-white px-3 text-[14px] text-[#111111] shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
+        className="mt-1.5 h-[42px] w-full cursor-pointer rounded-[14px] border-0 bg-white px-3 text-[14px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
       >
         {kinds.map((k) => (
           <option key={k.value} value={k.value}>
@@ -175,7 +175,7 @@ export function RoadMarkerEditor({
         onBlur={saveNote}
         placeholder="Aggiungi una nota"
         rows={2}
-        className="mt-1.5 w-full resize-none rounded-[14px] border-0 bg-white px-3 py-2.5 text-[14px] text-[#111111] shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#9a9a9a] focus:shadow-clay-focus"
+        className="mt-1.5 w-full resize-none rounded-[14px] border-0 bg-white px-3 py-2.5 text-[14px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#9a9a9a] focus:shadow-clay-focus"
       />
 
       {/* R7: punto o tratto della strada percorsa (Tiziano 10/11/2026). */}
@@ -193,7 +193,7 @@ export function RoadMarkerEditor({
               onClick={() => !on && void patch("extent", { extentM: v })}
               className={cn(
                 "flex h-9 flex-1 cursor-pointer items-center justify-center rounded-full text-[13.5px] font-medium transition-colors duration-200",
-                on ? "bg-[#1e1e1e] font-semibold text-white shadow-clay-ink-sm" : "text-[#3a3a3c] hover:text-[#111111]",
+                on ? "bg-[#222222] font-semibold text-white shadow-clay-ink-sm" : "text-[#3a3a3c] hover:text-[#222222]",
               )}
             >
               {busy === "extent" && !on ? <LoadingDots /> : v == null ? "Punto" : `${v} m`}
@@ -216,7 +216,7 @@ export function RoadMarkerEditor({
           aria-pressed={moving}
           className={cn(
             "flex h-9 cursor-pointer items-center gap-2 rounded-full border px-3.5 text-[13.5px] font-semibold transition-colors duration-200",
-            moving ? "border-[#111111] bg-[#111111] text-white" : "border-[#dcdcdc] text-[#111111] hover:bg-[#f6f6f6]",
+            moving ? "border-[#222222] bg-[#222222] text-white" : "border-[#dcdcdc] text-[#222222] hover:bg-[#f6f6f6]",
           )}
         >
           <Crosshair className="size-4" strokeWidth={1.9} />

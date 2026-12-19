@@ -74,7 +74,7 @@ export function ExistingStudentsDialog({
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- icona 3D statica, come in sala quiz */}
         <img src="/images/3d/cartellina.png" alt="" width={72} height={72} className="-ml-1 size-[72px] select-none" draggable={false} />
-        <DialogTitle className="mt-4 pr-10 text-[22px] font-semibold leading-[1.2] tracking-[-0.4px] text-[#111111] sm:text-[24px]">
+        <DialogTitle className="mt-4 pr-10 text-[22px] font-semibold leading-[1.2] tracking-[-0.4px] text-[#222222] sm:text-[24px]">
           Come vuoi gestire gli allievi già iscritti?
         </DialogTitle>
         <DialogDescription className="mt-2 text-[15px] font-medium leading-[1.45] text-[#6a6a6a]">

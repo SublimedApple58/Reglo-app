@@ -2423,7 +2423,7 @@ export function AutoscuoleAgendaPage({
           height: Math.max(30, durMin * PIXELS_PER_MINUTE - 2),
         }}
       >
-        <div className="text-[9.5px] font-bold uppercase tracking-[0.08em] text-amber-600">
+        <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-amber-600">
           In attesa
         </div>
         <div className="truncate text-[11px] font-semibold text-foreground">
@@ -2611,7 +2611,7 @@ export function AutoscuoleAgendaPage({
         title: blockKind === "theory" ? "Lezione teorica" : (blockForm.reason.trim() || "Evento bloccante"),
         cardClass: blockKind === "theory"
           ? "bg-[#E6E9FF]/85 border-[#a5abf0]"
-          : "bg-[#F3F4F8]/85 border-[#b8bcc8]",
+          : "bg-[#f7f7f7]/85 border-[#b8bcc8]",
         dotClass: blockKind === "theory" ? "bg-[#4f46e5]" : "bg-[#9ca3af]",
       };
     }
@@ -4303,7 +4303,7 @@ export function AutoscuoleAgendaPage({
                 >
                   <LayoutGrid className="size-4" strokeWidth={1.6} />
                   {(viewPrefs.days.length < 7 || viewPrefs.startHour !== 0 || viewPrefs.endHour !== 24 || viewPrefs.weekMode !== "classic" || columnsByVehicle) && (
-                    <span className="absolute right-1 top-1 size-[7px] rounded-full bg-[#111111]" />
+                    <span className="absolute right-1 top-1 size-[7px] rounded-full bg-[#222222]" />
                   )}
                 </button>
               </PopoverPrimitive.Trigger>
@@ -4335,7 +4335,7 @@ export function AutoscuoleAgendaPage({
                                 onClick={() => setViewPrefs((p) => ({ ...p, columnsBy: opt.key }))}
                                 className={cn(
                                   "h-7 flex-1 cursor-pointer rounded-full px-2 text-[12px] font-semibold transition-colors duration-200 ease-out",
-                                  on ? "bg-[#1e1e1e] text-white shadow-clay-ink-sm" : "text-[#6a6a6a] hover:bg-[#f2f2f2]",
+                                  on ? "bg-[#222222] text-white shadow-clay-ink-sm" : "text-[#6a6a6a] hover:bg-[#f2f2f2]",
                                 )}
                               >
                                 {opt.label}
@@ -4368,7 +4368,7 @@ export function AutoscuoleAgendaPage({
                               }}
                               className={cn(
                                 "h-7 flex-1 cursor-pointer rounded-full px-2 text-[12px] font-semibold transition-colors duration-200 ease-out",
-                                on ? "bg-[#1e1e1e] text-white shadow-clay-ink-sm" : "text-[#6a6a6a] hover:bg-[#f2f2f2]",
+                                on ? "bg-[#222222] text-white shadow-clay-ink-sm" : "text-[#6a6a6a] hover:bg-[#f2f2f2]",
                               )}
                             >
                               {opt.label}
@@ -4399,7 +4399,7 @@ export function AutoscuoleAgendaPage({
                               }
                               className={cn(
                                 "h-8 min-w-[44px] cursor-pointer rounded-full px-2.5 text-[12.5px] font-semibold transition-colors",
-                                on ? "bg-[#111111] text-white" : "bg-[#f2f2f2] text-[#888888] hover:bg-[#eaeaea]",
+                                on ? "bg-[#222222] text-white" : "bg-[#f2f2f2] text-[#888888] hover:bg-[#eaeaea]",
                               )}
                             >
                               {label}
@@ -4740,7 +4740,7 @@ export function AutoscuoleAgendaPage({
         </div>
 
         {outOfAvailAppointments.length > 0 && (
-          <div className="flex items-center justify-between gap-3 rounded-[12px] bg-[#f7f8fa] px-4 py-3">
+          <div className="flex items-center justify-between gap-3 rounded-[12px] bg-[#f7f7f7] px-4 py-3">
             <div className="flex min-w-0 items-center gap-3">
               <AlertTriangle className="size-[18px] shrink-0 text-[#d97706]" strokeWidth={1.8} />
               <div className="min-w-0">
@@ -4756,7 +4756,7 @@ export function AutoscuoleAgendaPage({
             <button
               type="button"
               onClick={() => setOutOfAvailSheetOpen(true)}
-              className="flex shrink-0 cursor-pointer select-none items-center justify-center rounded-full bg-[#111111] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#2b2b2b]"
+              className="flex shrink-0 cursor-pointer select-none items-center justify-center rounded-full bg-[#222222] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#2b2b2b]"
             >
               Gestisci
             </button>
@@ -5085,7 +5085,7 @@ export function AutoscuoleAgendaPage({
                           isDayToday ? "bg-[#222222] text-white" : isDayHoliday ? "text-amber-600" : isWeekendDay ? "text-[#999999]" : "text-foreground",
                         )}
                       >
-                        <span className="text-[13px] font-bold tabular-nums">{day.getDate()}</span>
+                        <span className="text-[13px] font-semibold tabular-nums">{day.getDate()}</span>
                         <span
                           className={cn(
                             "text-[11px] font-medium",
@@ -5126,7 +5126,7 @@ export function AutoscuoleAgendaPage({
                           </div>
                         ) : (
                           <UserPhotoCircle instructorId={instr.instructorId} size={20}>
-                            <div className={cn("flex size-5 items-center justify-center rounded-full text-[8px] font-bold", tint.avatarClass)} style={tint.avatarStyle}>{initials}</div>
+                            <div className={cn("flex size-5 items-center justify-center rounded-full text-[8px] font-semibold", tint.avatarClass)} style={tint.avatarStyle}>{initials}</div>
                           </UserPhotoCircle>
                         )}
                         {/* w-0 + min-w-full: l'etichetta NON contribuisce alla larghezza
@@ -5387,11 +5387,11 @@ export function AutoscuoleAgendaPage({
                                 >
                                   <div className={cn("flex h-full flex-col overflow-hidden rounded-[8px] p-1", isCompact ? "p-0.5" : "", isTinyInstr ? "justify-center py-0 [&>*:not([data-agenda-name])]:hidden" : "")}>
                                     {consortiumStatusLabel(item.status, statusMeta) ? (
-                                      <div className="truncate text-[8px] font-bold uppercase tracking-[0.06em] opacity-80">
+                                      <div className="truncate text-[8px] font-semibold uppercase tracking-[0.06em] opacity-80">
                                         {consortiumStatusLabel(item.status, statusMeta)}
                                       </div>
                                     ) : null}
-                                    <div data-agenda-name className={cn("flex min-w-0 shrink-0 items-center gap-0.5 font-bold text-[10px]", isExamInstr ? "text-violet-800" : isGroupLessonInstr ? glTintInstr.name : "")}>
+                                    <div data-agenda-name className={cn("flex min-w-0 shrink-0 items-center gap-0.5 font-semibold text-[10px]", isExamInstr ? "text-violet-800" : isGroupLessonInstr ? glTintInstr.name : "")}>
                                       {sharedWithInstr.length ? <Link2 className="size-2.5 shrink-0" strokeWidth={2.6} aria-hidden /> : null}
                                       <span className="truncate">{isExamInstr ? "🎓 " : ""}{isGroupLessonInstr ? item.student.firstName : formatStudentNameShort(item.student, studentNameOrder)}</span>
                                     </div>
@@ -5403,7 +5403,7 @@ export function AutoscuoleAgendaPage({
                                       <div className={cn("truncate text-[8.5px] font-medium", isExamInstr ? "text-violet-700/80" : "text-foreground/60")} data-agenda-vehicle>{vehicleLabelInstr}</div>
                                     ) : null}
                                     {motoTypeLabelInstr ? (
-                                      <span className="mt-0.5 inline-flex max-w-full items-center gap-0.5 rounded-full bg-white/70 px-1.5 py-[1px] text-[8px] font-bold uppercase tracking-wide text-[#333333]">
+                                      <span className="mt-0.5 inline-flex max-w-full items-center gap-0.5 rounded-full bg-white/70 px-1.5 py-[1px] text-[8px] font-semibold uppercase tracking-wide text-[#333333]">
                                         <MotoTypeIconInstr className="size-2.5 shrink-0" strokeWidth={2.4} aria-hidden />
                                         <span className="truncate">{motoTypeLabelInstr}</span>
                                       </span>
@@ -5523,7 +5523,7 @@ export function AutoscuoleAgendaPage({
                                 >
                                   <div className="px-1 py-0.5 flex items-center gap-0.5">
                                     <GraduationCap className="size-2.5 shrink-0 text-violet-600" />
-                                    <span className="font-bold text-[9px] text-violet-700">Esame</span>
+                                    <span className="font-semibold text-[9px] text-violet-700">Esame</span>
                                   </div>
                                 </button>
                               );
@@ -5544,7 +5544,7 @@ export function AutoscuoleAgendaPage({
                                 onClick={(e) => { e.stopPropagation(); setExamPanelGroup(eg); setExamPanelStudentSearch(""); }}
                               >
                                 <div className="p-1">
-                                  <div className="font-bold text-[10px] text-violet-700 flex items-center gap-0.5">
+                                  <div className="font-semibold text-[10px] text-violet-700 flex items-center gap-0.5">
                                     <GraduationCap className="size-2.5 shrink-0" /> Esame
                                   </div>
                                   <div className="text-[8px] text-violet-500 truncate">{formatTimeRange(egStart, egEnd)}</div>
@@ -5768,7 +5768,7 @@ export function AutoscuoleAgendaPage({
                       </div>
                     ) : (
                       <UserPhotoCircle instructorId={instr.id} size={32}>
-                        <div className={cn("flex size-8 items-center justify-center rounded-full text-[11px] font-bold", tint.avatarClass)} style={tint.avatarStyle}>
+                        <div className={cn("flex size-8 items-center justify-center rounded-full text-[11px] font-semibold", tint.avatarClass)} style={tint.avatarStyle}>
                           {initials}
                         </div>
                       </UserPhotoCircle>
@@ -6057,7 +6057,7 @@ export function AutoscuoleAgendaPage({
                                     </div>
                                   ) : null}
                                   {showMotoDay ? (
-                                    <span className="mt-0.5 inline-flex h-[14px] max-w-full shrink-0 items-center gap-1 self-start rounded-full bg-white/70 px-1.5 text-[9px] font-bold uppercase leading-none tracking-wide text-[#333333]">
+                                    <span className="mt-0.5 inline-flex h-[14px] max-w-full shrink-0 items-center gap-1 self-start rounded-full bg-white/70 px-1.5 text-[9px] font-semibold uppercase leading-none tracking-wide text-[#333333]">
                                       <MotoTypeIconDay className="size-3 shrink-0" strokeWidth={2.4} aria-hidden />
                                       <span className="truncate">{motoTypeLabelDay}</span>
                                     </span>
@@ -6198,7 +6198,7 @@ export function AutoscuoleAgendaPage({
                             }}
                           >
                             <div className={height < 36 ? "px-2 py-0.5" : "p-2"}>
-                              <div className="flex items-center gap-1 text-[11px] font-bold text-violet-700">
+                              <div className="flex items-center gap-1 text-[11px] font-semibold text-violet-700">
                                 <GraduationCap className="size-3 shrink-0" /> Esame
                               </div>
                               <div className="truncate text-[10px] text-violet-500">
@@ -6282,7 +6282,7 @@ export function AutoscuoleAgendaPage({
                                   // guida) restava un riquadro vuoto: il margine spingeva
                                   // fuori il testo. Sotto i 44 px una riga sola, centrata.
                                   height < 44 ? "justify-center px-2 py-0" : "justify-start p-2",
-                                  b.reason === "lesson_buffer" ? blockTint(b.reason).card : "bg-[#F3F4F8] hover:bg-[#E7E9F1]",
+                                  b.reason === "lesson_buffer" ? blockTint(b.reason).card : "bg-[#f7f7f7] hover:bg-[#E7E9F1]",
                                 )}
                                 style={{ top, height }}
                                 onClick={(e) => e.stopPropagation()}
@@ -7150,8 +7150,8 @@ export function AutoscuoleAgendaPage({
                   { label: "Esame", className: "bg-[#F5F0FF] shadow-[0_3px_8px_rgba(139,92,246,0.35)]" },
                   { label: "Guida di gruppo", className: "bg-[#ECFDF5] shadow-[0_3px_8px_rgba(16,185,129,0.35)]" },
                   { label: "Gruppo moto", className: "bg-[#FFEDD5] shadow-[0_3px_8px_rgba(249,115,22,0.35)]" },
-                  { label: "Evento bloccante", className: "bg-[#F3F4F8]" },
-                  { label: "Annullata / Assente", className: "bg-[#F3F4F8]" },
+                  { label: "Evento bloccante", className: "bg-[#f7f7f7]" },
+                  { label: "Annullata / Assente", className: "bg-[#f7f7f7]" },
                 ].map((item) => (
                   <div key={item.label} className="flex items-center gap-3">
                     <div className={cn("h-5 w-8 rounded-md", item.className)} />
@@ -7324,7 +7324,7 @@ export function AutoscuoleAgendaPage({
                 <div className="min-h-0 flex-1 overflow-y-auto p-7 pb-4">
                 {/* Header */}
                 <div className="flex items-center gap-2.5 pr-10">
-                  <DialogTitle className="text-[19px] font-bold tracking-[-0.2px] text-foreground">Esame</DialogTitle>
+                  <DialogTitle className="text-[19px] font-semibold tracking-[-0.2px] text-foreground">Esame</DialogTitle>
                 </div>
                 <DialogDescription className="mt-1 text-[13px] font-medium leading-normal text-[#929292]">
                   {egStart.toLocaleDateString("it-IT", { weekday: "long", day: "2-digit", month: "long" })}
@@ -7413,7 +7413,7 @@ export function AutoscuoleAgendaPage({
                             <UserPhotoCircle userId={s.id} size={36} className={s.examReady ? "ring-2 ring-[#1a7f50]" : undefined}>
                               <span
                                 className={cn(
-                                  "flex size-9 shrink-0 select-none items-center justify-center rounded-full bg-[#f2f2f2] text-[12px] font-bold text-[#555555]",
+                                  "flex size-9 shrink-0 select-none items-center justify-center rounded-full bg-[#f2f2f2] text-[12px] font-semibold text-[#555555]",
                                   s.examReady && "ring-2 ring-[#1a7f50]",
                                 )}
                               >
@@ -7485,7 +7485,7 @@ export function AutoscuoleAgendaPage({
                         >
                           <Check className="size-4" strokeWidth={2.2} />
                           Registra esito
-                          <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-[#facc15] px-[7px] py-px text-[12px] font-extrabold text-[#3d3000]">
+                          <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-[#facc15] px-[7px] py-px text-[12px] font-semibold text-[#3d3000]">
                             {examOutcomeMissing}
                           </span>
                         </button>
@@ -7561,7 +7561,7 @@ export function AutoscuoleAgendaPage({
                       className="absolute left-[calc(100%+14px)] top-0 flex max-h-[88vh] w-[340px] flex-col rounded-[20px] border border-border bg-white p-6 shadow-card-primary"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-[17px] font-bold tracking-[-0.2px] text-foreground">Aggiungi allievi</span>
+                        <span className="text-[17px] font-semibold tracking-[-0.2px] text-foreground">Aggiungi allievi</span>
                         <button
                           type="button"
                           aria-label="Chiudi elenco"
@@ -7607,7 +7607,7 @@ export function AutoscuoleAgendaPage({
                                 <UserPhotoCircle userId={s.id} size={32} className={s.examReady ? "ring-2 ring-[#1a7f50]" : undefined}>
                                   <span
                                     className={cn(
-                                      "flex size-8 shrink-0 select-none items-center justify-center rounded-full bg-[#f2f2f2] text-[11px] font-bold text-[#555555]",
+                                      "flex size-8 shrink-0 select-none items-center justify-center rounded-full bg-[#f2f2f2] text-[11px] font-semibold text-[#555555]",
                                       s.examReady && "ring-2 ring-[#1a7f50]",
                                     )}
                                   >
@@ -7676,7 +7676,7 @@ export function AutoscuoleAgendaPage({
           examBrowseOpen ? (
             <div className="flex max-h-[80vh] w-[320px] flex-col rounded-[20px] border border-[#dddddd] bg-white p-5 shadow-[0_24px_64px_rgba(0,0,0,0.18)]">
               <div className="flex items-center justify-between">
-                <span className="text-[17px] font-bold tracking-[-0.2px] text-[#222222]">Aggiungi allievi</span>
+                <span className="text-[17px] font-semibold tracking-[-0.2px] text-[#222222]">Aggiungi allievi</span>
                 <button
                   type="button"
                   aria-label="Chiudi elenco"
@@ -7725,7 +7725,7 @@ export function AutoscuoleAgendaPage({
                         <UserPhotoCircle userId={st.id} size={32} className={st.examReady ? "ring-2 ring-[#1a7f50]" : undefined}>
                           <span
                             className={cn(
-                              "flex size-8 shrink-0 select-none items-center justify-center rounded-full bg-[#f2f2f2] text-[11px] font-bold text-[#555555]",
+                              "flex size-8 shrink-0 select-none items-center justify-center rounded-full bg-[#f2f2f2] text-[11px] font-semibold text-[#555555]",
                               st.examReady && "ring-2 ring-[#1a7f50]",
                             )}
                           >
@@ -7881,7 +7881,7 @@ export function AutoscuoleAgendaPage({
             <p className="mb-1.5 text-xs font-semibold text-[#555555]">
               Allievi
               {examForm.studentIds.length > 0 && (
-                <span className="ml-2 inline-flex items-center justify-center rounded-full bg-[#f2f2f2] px-2 py-0.5 text-[10px] font-bold text-[#222222]">
+                <span className="ml-2 inline-flex items-center justify-center rounded-full bg-[#f2f2f2] px-2 py-0.5 text-[10px] font-semibold text-[#222222]">
                   {examForm.studentIds.length}
                 </span>
               )}
@@ -8235,7 +8235,7 @@ export function AutoscuoleAgendaPage({
           <AlertDialogFooter>
             <AlertDialogCancel>Annulla</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-[#111111] hover:bg-[#000000]"
+              className="bg-[#222222] hover:bg-[#000000]"
               onClick={() => {
                 setPastConfirmOpen(false);
                 // REG-590: riprende il flusso da cui è partita la domanda.
@@ -8374,7 +8374,7 @@ function AvailabilityBandLabels({
               flash.startMinutes === range.startMinutes && flash.endMinutes === range.endMinutes && (
                 <motion.div
                   key={flash.at}
-                  className="pointer-events-none absolute left-0 right-0 z-[1] bg-[#111111]/10"
+                  className="pointer-events-none absolute left-0 right-0 z-[1] bg-[#222222]/10"
                   style={{ top: (s - visibleStart) * pixelsPerMinute, height: (e - s) * pixelsPerMinute }}
                   initial={{ opacity: 1 }}
                   animate={{ opacity: 0 }}
@@ -8413,7 +8413,7 @@ function AvailabilityBandLabels({
                 className={cn(
                   "pointer-events-none absolute z-[1] truncate font-medium leading-[14px] animate-in fade-in-0 duration-200",
                   size === "day" ? "left-2 right-1.5 text-[10.5px]" : "left-1.5 right-1 text-[10px]",
-                  range.locationName ? "text-[#111111]/[0.58]" : "text-[#111111]/[0.38]",
+                  range.locationName ? "text-[#222222]/[0.58]" : "text-[#222222]/[0.38]",
                 )}
                 style={{ top: (at - visibleStart) * pixelsPerMinute + 4 }}
                 title={label}
@@ -8623,7 +8623,7 @@ function blockTint(reason: string | null | undefined): { card: string; text: str
       // ma non deve gridare come una malattia o una lezione teorica: ombra
       // (REG-468) più tenue delle altre tinte, stessa famiglia grigia.
       return {
-        card: "bg-[#F5F5F7] bg-[image:repeating-linear-gradient(135deg,rgba(110,117,150,0.10)_0,rgba(110,117,150,0.10)_2px,transparent_2px,transparent_9px)] [--agenda-card-shadow:rgba(110,117,150,0.14)] hover:bg-[#ECEEF3]",
+        card: "bg-[#f7f7f7] bg-[image:repeating-linear-gradient(135deg,rgba(110,117,150,0.10)_0,rgba(110,117,150,0.10)_2px,transparent_2px,transparent_9px)] [--agenda-card-shadow:rgba(110,117,150,0.14)] hover:bg-[#ECEEF3]",
         text: "text-[#6E7596]",
       };
     case "theory_lesson":
@@ -8634,7 +8634,7 @@ function blockTint(reason: string | null | undefined): { card: string; text: str
         text: "text-[#3730a3]",
       };
     default:
-      return { card: "bg-[#F3F4F8] hover:bg-[#E7E9F1]", text: "text-slate-600" };
+      return { card: "bg-[#f7f7f7] hover:bg-[#E7E9F1]", text: "text-slate-600" };
   }
 }
 
@@ -8727,7 +8727,7 @@ function getStatusMeta(
     return { label: "Completa", shortLabel: "Completata", className: durationClass };
   }
   if (normalized === "no_show") {
-    return { label: "Assente", shortLabel: "Assente", className: "bg-[#F3F4F8] text-[#8A90A6]" };
+    return { label: "Assente", shortLabel: "Assente", className: "bg-[#f7f7f7] text-[#8A90A6]" };
   }
   if (normalized.includes("proposal")) {
     return { label: "Proposta", shortLabel: "Proposta", className: durationClass };
@@ -8754,7 +8754,7 @@ function getStatusMeta(
     return {
       label: "Annullata",
       shortLabel: "Annullata",
-      className: "bg-[#F3F4F8] text-[#8A90A6] opacity-70 line-through",
+      className: "bg-[#f7f7f7] text-[#8A90A6] opacity-70 line-through",
     };
   }
   /** Slot già occupato dal consorzio: c'è, ma non si sa da chi (né si deve). */
@@ -8763,14 +8763,14 @@ function getStatusMeta(
       label: "Occupato",
       shortLabel: "Occupato",
       className:
-        "bg-[#F5F5F7] bg-[image:repeating-linear-gradient(135deg,rgba(110,117,150,0.10)_0,rgba(110,117,150,0.10)_2px,transparent_2px,transparent_9px)] text-[#6E7596] [--agenda-card-shadow:rgba(110,117,150,0.14)]",
+        "bg-[#f7f7f7] bg-[image:repeating-linear-gradient(135deg,rgba(110,117,150,0.10)_0,rgba(110,117,150,0.10)_2px,transparent_2px,transparent_9px)] text-[#6E7596] [--agenda-card-shadow:rgba(110,117,150,0.14)]",
     };
   }
   if (normalized === "pending_review") {
     return { label: "Da confermare", shortLabel: "Da confermare", className: durationClass };
   }
   if (normalized === "cancelled") {
-    return { label: "Annullata", shortLabel: "Annullata", className: "bg-[#F3F4F8] text-[#8A90A6] opacity-70 line-through" };
+    return { label: "Annullata", shortLabel: "Annullata", className: "bg-[#f7f7f7] text-[#8A90A6] opacity-70 line-through" };
   }
   return { label: "Programmata", shortLabel: "Programmata", className: durationClass };
 }
@@ -8904,7 +8904,7 @@ function AgendaDayHeader({
       </div>
       <div
         className={cn(
-          "flex size-[34px] items-center justify-center rounded-full text-[17px] font-bold",
+          "flex size-[34px] items-center justify-center rounded-full text-[17px] font-semibold",
           isToday
             ? "bg-[#222222] text-white"
             : isHoliday
@@ -8954,7 +8954,7 @@ function DayNoteChip({
           : undefined
       }
       className={cn(
-        "inline-flex min-w-0 items-center rounded-[6px] bg-[#f3f1ec] font-medium text-[#4a443c] ring-1 ring-inset ring-[#e6e0d4]",
+        "inline-flex min-w-0 items-center rounded-[6px] bg-[#f7f7f7] font-medium text-[#4a443c] ring-1 ring-inset ring-[#e6e0d4]",
         size === "sm"
           ? "mt-[3px] max-w-[calc(100%-10px)] gap-1 px-1.5 py-[3px] text-[10px] leading-none"
           : "ml-1 max-w-[220px] gap-1.5 rounded-full px-2.5 py-[5px] text-[12px]",

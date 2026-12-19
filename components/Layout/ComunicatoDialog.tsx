@@ -95,7 +95,7 @@ export function ComunicatoDialog({
                 height={88}
                 className="mx-auto mb-3.5 block h-[88px] w-[88px] object-contain"
               />
-              <DialogTitle className="mb-1.5 text-[22px] font-bold tracking-[-0.3px] text-foreground">
+              <DialogTitle className="mb-1.5 text-[22px] font-semibold tracking-[-0.3px] text-foreground">
                 Invia comunicato
               </DialogTitle>
               <p className="text-sm font-medium leading-normal text-[#6a6a6a]">
@@ -156,7 +156,7 @@ export function ComunicatoDialog({
               height={96}
               className="mx-auto mb-5 block h-24 w-24 object-contain"
             />
-            <DialogTitle className="mb-2 text-[19px] font-bold tracking-[-0.2px] text-foreground">
+            <DialogTitle className="mb-2 text-[19px] font-semibold tracking-[-0.2px] text-foreground">
               Comunicato inviato
             </DialogTitle>
             <p className="text-sm font-medium leading-normal text-[#6a6a6a]">

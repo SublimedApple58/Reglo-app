@@ -155,7 +155,7 @@ export function HolidayModal({
 
         {step === "select" ? (
           <>
-            <div className="mb-3.5 text-center text-[16px] font-bold text-[#222]">Segna festivo</div>
+            <div className="mb-3.5 text-center text-[16px] font-semibold text-[#222]">Segna festivo</div>
             <div className="mb-4 flex justify-center">
               <SegmentedPill
                 value={mode}
@@ -208,7 +208,7 @@ export function HolidayModal({
           </>
         ) : (
           <>
-            <div className="mb-1.5 text-center text-[16px] font-bold text-[#222]">
+            <div className="mb-1.5 text-center text-[16px] font-semibold text-[#222]">
               Confermi la chiusura?
             </div>
             <p className="mx-auto mb-4 max-w-[420px] text-center text-[13px] text-[#6a6a6a]">

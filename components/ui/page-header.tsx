@@ -22,7 +22,7 @@ export function PageHeader({
   return (
     <div className={cn("flex items-start justify-between gap-4", className)}>
       <div>
-        <h1 className="text-[28px] font-bold leading-tight tracking-[-0.3px] text-foreground">
+        <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.3px] text-foreground">
           {title}
         </h1>
         {segments.length > 0 && (

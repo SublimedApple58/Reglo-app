@@ -211,7 +211,7 @@ export function InstructorPublicationEditor({
               className={cn(
                 "shrink-0 rounded-full border px-3.5 py-2 text-left transition-colors",
                 sel
-                  ? "border-[#111111] bg-[#111111]"
+                  ? "border-[#222222] bg-[#222222]"
                   : pub
                     ? "border-emerald-200 bg-emerald-50 hover:bg-emerald-100"
                     : "border-border bg-gray-100 hover:bg-gray-200/70",
@@ -254,7 +254,7 @@ export function InstructorPublicationEditor({
           type="button"
           size="sm"
           variant={isPublished ? "outline" : "default"}
-          className={cn("rounded-full", !isPublished && "bg-[#111111] text-white hover:bg-black")}
+          className={cn("rounded-full", !isPublished && "bg-[#222222] text-white hover:bg-black")}
           disabled={actionPending || loading}
           onClick={handlePublishToggle}
         >

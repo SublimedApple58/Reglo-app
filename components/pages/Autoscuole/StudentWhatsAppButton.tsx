@@ -80,9 +80,9 @@ const headerButtonClass = cn(
 );
 
 const primaryButtonClass = cn(
-  "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#111111] px-6",
+  "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#222222] px-6",
   "text-[15px] font-semibold text-white transition-colors duration-200 ease-out hover:bg-[#2b2b2b]",
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]/30 focus-visible:ring-offset-2",
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#222222]/30 focus-visible:ring-offset-2",
 );
 
 type WelcomeStudent = {

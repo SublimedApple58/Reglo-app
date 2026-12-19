@@ -133,7 +133,7 @@ export default function VehiclesTab({
           <ChevronLeft className="size-4" strokeWidth={1.8} />
           Veicoli
         </button>
-        <div className="text-2xl font-bold tracking-[-0.3px] text-[#222222]">{detailVehicle.name}</div>
+        <div className="text-2xl font-semibold tracking-[-0.3px] text-[#222222]">{detailVehicle.name}</div>
         <div className="mt-[3px] text-[13.5px] font-medium text-[#929292]">
           Gestisci disponibilità e dati del veicolo
         </div>

@@ -48,7 +48,7 @@ const SignInPage = async (props: {
     if (!memberships.length) {
       return (
         <Shell locale={locale} withPanel={false}>
-          <h1 className="text-[34px] font-bold leading-tight tracking-[-0.6px] text-[#1c1c1c]">
+          <h1 className="text-[34px] font-semibold leading-tight tracking-[-0.6px] text-[#222222]">
             Accesso non disponibile
           </h1>
           <p className="mt-3 text-[15px] font-medium leading-relaxed text-[#6a6a6a]">
@@ -100,7 +100,7 @@ const SignInPage = async (props: {
 
   return (
     <Shell locale={locale}>
-      <h1 className="mb-3 text-[34px] font-bold leading-tight tracking-[-0.6px] text-[#1c1c1c]">
+      <h1 className="mb-3 text-[34px] font-semibold leading-tight tracking-[-0.6px] text-[#222222]">
         Bentornato su Reglo
       </h1>
       <p className="mb-9 text-[15px] font-medium text-[#6a6a6a]">

@@ -359,7 +359,7 @@ function PagellinoCard({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/images/menu/feedback-mid.png" alt="" className="size-9 object-contain" />
         <span className="min-w-0">
-          <b className="block text-[16px] font-semibold text-[#111111]">Pagellino</b>
+          <b className="block text-[16px] font-semibold text-[#222222]">Pagellino</b>
           <span className="mt-px block truncate text-[13px] text-[#6a6a6a]">
             {levels.weakest
               ? `Da allenare: ${levels.weakest.label}`
@@ -369,7 +369,7 @@ function PagellinoCard({
           </span>
         </span>
         {levels.average != null ? (
-          <span className="text-[20px] font-semibold tracking-[-0.6px] tabular-nums text-[#111111]">
+          <span className="text-[20px] font-semibold tracking-[-0.6px] tabular-nums text-[#222222]">
             {fmt(levels.average)}
             <small className="ml-0.5 text-[13px] font-medium tracking-normal text-[#6a6a6a]">/{levels.scaleMax}</small>
           </span>
@@ -387,7 +387,7 @@ function PagellinoCard({
               data-testid="student-pagellino-row"
             >
               <span
-                className={cn("truncate text-[13.5px] font-medium", row.item ? "text-[#111111]" : "text-[#a8a8a8]")}
+                className={cn("truncate text-[13.5px] font-medium", row.item ? "text-[#222222]" : "text-[#a8a8a8]")}
                 title={row.archived ? `${row.label} (non più in uso)` : undefined}
               >
                 {row.label}
@@ -399,7 +399,7 @@ function PagellinoCard({
               <span
                 className={cn(
                   "text-right text-[13.5px]",
-                  row.item ? "font-semibold text-[#111111]" : "font-medium text-[#a8a8a8]",
+                  row.item ? "font-semibold text-[#222222]" : "font-medium text-[#a8a8a8]",
                 )}
               >
                 {row.item ? `${row.item.score}/${row.item.scaleMax}` : "—"}
@@ -407,7 +407,7 @@ function PagellinoCard({
               <span className="col-span-3 h-[5px] overflow-hidden rounded-full bg-[#e6e6e6]">
                 {row.item ? (
                   <span
-                    className="block h-full rounded-full bg-[#1e1e1e]"
+                    className="block h-full rounded-full bg-[#222222]"
                     style={{ width: `${(row.item.score / row.item.scaleMax) * 100}%` }}
                   />
                 ) : null}
@@ -2760,7 +2760,7 @@ export function AutoscuoleStudentsPage({
         checked={selectedIds.has(student.id)}
         onCheckedChange={() => toggleRowSelection(student.id)}
         aria-label={`Seleziona ${formatStudentName(student, studentNameOrder)}`}
-        className="size-[18px] rounded-[5px] border-[#cfcfcf] data-[state=checked]:border-[#111111] data-[state=checked]:bg-[#111111]"
+        className="size-[18px] rounded-[5px] border-[#cfcfcf] data-[state=checked]:border-[#222222] data-[state=checked]:bg-[#222222]"
       />
     </div>
     );
@@ -2780,7 +2780,7 @@ export function AutoscuoleStudentsPage({
           checked={allSelected ? true : selected > 0 ? "indeterminate" : false}
           onCheckedChange={toggleSelectAll}
           aria-label="Seleziona tutti gli allievi"
-          className="size-[18px] rounded-[5px] border-[#cfcfcf] data-[state=checked]:border-[#111111] data-[state=checked]:bg-[#111111] data-[state=indeterminate]:border-[#111111] data-[state=indeterminate]:bg-[#111111] data-[state=indeterminate]:text-white"
+          className="size-[18px] rounded-[5px] border-[#cfcfcf] data-[state=checked]:border-[#222222] data-[state=checked]:bg-[#222222] data-[state=indeterminate]:border-[#222222] data-[state=indeterminate]:bg-[#222222] data-[state=indeterminate]:text-white"
         />
         <button
           type="button"
@@ -3850,7 +3850,7 @@ export function AutoscuoleStudentsPage({
         lesson.id === latestIdoneoLessonId && register?.licenseNumber ? register.licenseNumber : null;
 
       const road = studentRoad.byLesson.get(lesson.id) ?? null;
-      const roadColor = studentRoad.colorByLesson.get(lesson.id) ?? "#111111";
+      const roadColor = studentRoad.colorByLesson.get(lesson.id) ?? "#222222";
       const evaluation = evaluationSummary(lesson.evaluations ?? []);
       const evaluationLabel = evaluationSummaryLabel(evaluation);
       const types = (lesson.types?.length ? lesson.types : [lesson.type]).filter((t: string) => t && t !== "guida");
@@ -4173,7 +4173,7 @@ export function AutoscuoleStudentsPage({
             data-testid="lessons-path-banner"
             className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-[14px] bg-[#f7f7f7] px-4 py-2.5"
           >
-            <p className="text-[13.5px] text-[#111111]">
+            <p className="text-[13.5px] text-[#222222]">
               {filteredPath ? (
                 <>
                   Solo le guide del percorso{" "}
@@ -4187,7 +4187,7 @@ export function AutoscuoleStudentsPage({
             </p>
             <button
               type="button"
-              className={cn(lessonGhostClass, "-mr-2.5 text-[#111111]")}
+              className={cn(lessonGhostClass, "-mr-2.5 text-[#222222]")}
               onClick={() =>
                 setLessonsPathChoice(
                   filteredPath
@@ -4458,7 +4458,7 @@ export function AutoscuoleStudentsPage({
                       <p className="text-[11px] font-medium text-[#929292]">Posti usati</p>
                       <p
                         className={cn(
-                          "text-base font-bold tabular-nums",
+                          "text-base font-semibold tabular-nums",
                           quizCtx.available <= 0 ? "text-[#c13515]" : "text-foreground",
                         )}
                       >
@@ -4506,7 +4506,7 @@ export function AutoscuoleStudentsPage({
       {/* ── Barra azione flottante: selezione multipla (REG-442) ── */}
       {selectedStudents.length > 0 && (
         <div className="pointer-events-none fixed inset-x-0 bottom-7 z-50 flex justify-center px-6">
-          <div className="pointer-events-auto flex items-center gap-2 rounded-pill bg-[#111111] py-2 pl-5 pr-2 shadow-accent">
+          <div className="pointer-events-auto flex items-center gap-2 rounded-pill bg-[#222222] py-2 pl-5 pr-2 shadow-accent">
             <span className="mr-1 text-[13px] font-semibold text-white">
               {selectedStudents.length}{" "}
               {selectedStudents.length === 1 ? "allievo selezionato" : "allievi selezionati"}
@@ -4524,7 +4524,7 @@ export function AutoscuoleStudentsPage({
             <button
               type="button"
               onClick={() => openBulkDialog("block")}
-              className="flex cursor-pointer items-center gap-1.5 rounded-pill bg-white px-3.5 py-2 text-[13px] font-semibold text-[#111111] transition-colors hover:bg-[#ececec]"
+              className="flex cursor-pointer items-center gap-1.5 rounded-pill bg-white px-3.5 py-2 text-[13px] font-semibold text-[#222222] transition-colors hover:bg-[#ececec]"
             >
               <Ban className="size-4" strokeWidth={1.9} />
               Blocca prenotazioni
@@ -4599,10 +4599,10 @@ export function AutoscuoleStudentsPage({
                     <span
                       className={cn(
                         "mt-0.5 flex size-[18px] shrink-0 items-center justify-center rounded-full border transition-colors",
-                        active ? "border-[#111111]" : "border-[#cfcfcf]",
+                        active ? "border-[#222222]" : "border-[#cfcfcf]",
                       )}
                     >
-                      {active && <span className="size-2.5 rounded-full bg-[#111111]" />}
+                      {active && <span className="size-2.5 rounded-full bg-[#222222]" />}
                     </span>
                     <span className="min-w-0">
                       <span className="block text-sm font-semibold text-foreground">

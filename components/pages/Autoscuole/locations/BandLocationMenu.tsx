@@ -42,7 +42,7 @@ const weekdayName = (d: Date) => d.toLocaleDateString("it-IT", { weekday: "long"
 
 function AlertGlyph() {
   return (
-    <svg viewBox="0 0 16 16" className="mt-px size-3.5 shrink-0" fill="none" stroke="#111111" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+    <svg viewBox="0 0 16 16" className="mt-px size-3.5 shrink-0" fill="none" stroke="#222222" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
       <circle cx="8" cy="8" r="6.3" />
       <path d="M8 4.8v3.6M8 10.9v.1" />
     </svg>
@@ -170,11 +170,11 @@ export function BandLocationMenu({
           className={cn(
             "group/band absolute z-[2] inline-flex max-w-[calc(100%-10px)] cursor-pointer items-center gap-[3px] rounded-[6px] font-medium leading-[14px] outline-none animate-in fade-in-0 duration-200",
             "transition-[color,background-color,box-shadow] duration-200 ease-out",
-            "hover:bg-white/75 hover:text-[#111111] hover:shadow-[0_0_0_1px_rgba(0,0,0,0.06)]",
-            "focus-visible:bg-white/75 focus-visible:text-[#111111] focus-visible:shadow-[0_0_0_1px_rgba(0,0,0,0.06)]",
-            "data-[state=open]:bg-white/75 data-[state=open]:text-[#111111] data-[state=open]:shadow-[0_0_0_1px_rgba(0,0,0,0.06)]",
+            "hover:bg-white/75 hover:text-[#222222] hover:shadow-[0_0_0_1px_rgba(0,0,0,0.06)]",
+            "focus-visible:bg-white/75 focus-visible:text-[#222222] focus-visible:shadow-[0_0_0_1px_rgba(0,0,0,0.06)]",
+            "data-[state=open]:bg-white/75 data-[state=open]:text-[#222222] data-[state=open]:shadow-[0_0_0_1px_rgba(0,0,0,0.06)]",
             size === "day" ? "left-1 h-5 px-1 text-[10.5px]" : "left-0.5 h-[18px] px-1 text-[10px]",
-            current ? "text-[#111111]/[0.58]" : "text-[#111111]/[0.38]",
+            current ? "text-[#222222]/[0.58]" : "text-[#222222]/[0.38]",
           )}
           style={{ top: top - 3 }}
         >
@@ -198,7 +198,7 @@ export function BandLocationMenu({
           className="relative z-[210] w-[264px] origin-[var(--radix-popover-content-transform-origin)] rounded-[14px] bg-white p-1.5 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_18px_40px_-12px_rgba(0,0,0,0.28)] outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.98] data-[state=open]:slide-in-from-top-1 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.98] duration-200"
         >
           <div className="px-2.5 pb-1.5 pt-2">
-            <div className="text-[12px] font-semibold text-[#111111]">
+            <div className="text-[12px] font-semibold text-[#222222]">
               Luogo della fascia {hm(band.startMinutes)}–{hm(band.endMinutes)}
             </div>
             <div className="mt-px truncate text-[11.5px] font-medium text-[#9a9a9a]">
@@ -219,14 +219,14 @@ export function BandLocationMenu({
                   <div className="truncate">{o.name}</div>
                   <div className="mt-px truncate text-[11.5px] font-medium text-[#9a9a9a]">{o.sub}</div>
                 </div>
-                {o.id === current ? <Check className="size-3.5 shrink-0 text-[#111111]" strokeWidth={2.4} /> : null}
+                {o.id === current ? <Check className="size-3.5 shrink-0 text-[#222222]" strokeWidth={2.4} /> : null}
               </button>
               {pending === o.id && conflicts.length > 0 && (
                 <div
                   className="mx-1 mb-1 mt-0.5 rounded-[10px] bg-[#f7f7f7] px-2.5 pb-2 pt-2.5 animate-in fade-in-0 slide-in-from-top-1 duration-200"
                   data-testid="band-location-warning"
                 >
-                  <div className="flex items-start gap-[7px] text-[12.5px] font-semibold text-[#111111]">
+                  <div className="flex items-start gap-[7px] text-[12.5px] font-semibold text-[#222222]">
                     <AlertGlyph />
                     <span>{conflictTitle}</span>
                   </div>

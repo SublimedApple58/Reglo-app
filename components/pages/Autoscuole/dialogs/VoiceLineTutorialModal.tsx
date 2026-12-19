@@ -174,7 +174,7 @@ export function VoiceLineTutorialModal({
           >
             {/* Header */}
             <div className="flex shrink-0 items-center justify-between border-b border-[#ebebeb] px-[22px] py-4">
-              <div className="text-base font-bold tracking-[-0.2px] text-[#222222]">
+              <div className="text-base font-semibold tracking-[-0.2px] text-[#222222]">
                 Collega il numero della segretaria
               </div>
               <div className="flex shrink-0 items-center gap-2.5">
@@ -377,7 +377,7 @@ export function VoiceLineTutorialModal({
                     <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-[#f0f0f0]">
                       <HelpCircle className="size-7 text-navy-900" strokeWidth={1.6} />
                     </div>
-                    <div className="mb-1.5 text-xl font-bold text-[#222222]">Hai problemi a collegarla?</div>
+                    <div className="mb-1.5 text-xl font-semibold text-[#222222]">Hai problemi a collegarla?</div>
                     <div className="mx-auto mb-[22px] max-w-[340px] text-sm font-medium leading-[1.5] text-[#6a6a6a] [text-wrap:pretty]">
                       Scrivici dal centro assistenza: un membro del supporto operativo ti aiuterà passo
                       passo a impostare la deviazione.

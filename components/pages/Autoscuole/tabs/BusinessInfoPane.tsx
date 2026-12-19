@@ -227,7 +227,7 @@ export function BusinessInfoPane() {
               className="size-[132px] rounded-full object-cover"
             />
           ) : (
-            <span className="flex size-[132px] items-center justify-center rounded-full bg-navy-900 text-[30px] font-bold tracking-[-1px] text-white">
+            <span className="flex size-[132px] items-center justify-center rounded-full bg-navy-900 text-[30px] font-semibold tracking-[-1px] text-white">
               {initials}
             </span>
           )}

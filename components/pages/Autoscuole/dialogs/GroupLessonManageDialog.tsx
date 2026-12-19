@@ -646,13 +646,13 @@ export function GroupLessonManageDialog({
         <div className="max-h-[88vh] overflow-y-auto rounded-[20px] p-7 pb-6">
         {/* ── Header ── */}
         <div className="flex items-center gap-2.5 pr-10">
-          <DialogTitle className="text-[19px] font-bold tracking-[-0.2px] text-foreground">
+          <DialogTitle className="text-[19px] font-semibold tracking-[-0.2px] text-foreground">
             {lesson?.kind === "moto" ? "Guida di gruppo moto" : "Guida di gruppo"}
           </DialogTitle>
           {lesson ? (
             <span
               className={cn(
-                "shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold tracking-[0.3px]",
+                "shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-[0.3px]",
                 lesson.kind === "moto" ? "bg-[#fdeedd] text-[#b45309]" : "bg-[#f2f2f2] text-[#555555]",
               )}
             >
@@ -897,7 +897,7 @@ export function GroupLessonManageDialog({
                     <div className="flex items-center justify-between gap-2">
                       <span className="flex min-w-0 items-center gap-3">
                         <UserPhotoCircle userId={p.studentId} size={36}>
-                          <span className="flex size-9 shrink-0 select-none items-center justify-center rounded-full bg-[#f2f2f2] text-[12px] font-bold text-[#555555]">
+                          <span className="flex size-9 shrink-0 select-none items-center justify-center rounded-full bg-[#f2f2f2] text-[12px] font-semibold text-[#555555]">
                             {storedNameInitials(p.studentName, nameOrder)}
                           </span>
                         </UserPhotoCircle>
@@ -1068,7 +1068,7 @@ export function GroupLessonManageDialog({
                 )}
 
                 {/* Invito in app agli idonei non ancora iscritti */}
-                <div className="mt-3 flex items-center justify-between gap-3 rounded-md bg-[#f7f8fa] px-4 py-3">
+                <div className="mt-3 flex items-center justify-between gap-3 rounded-md bg-[#f7f7f7] px-4 py-3">
                   <div className="flex min-w-0 items-center gap-3">
                     <Send className="size-4 shrink-0 text-[#6a6a6a]" strokeWidth={1.8} />
                     <div className="min-w-0">
@@ -1144,7 +1144,7 @@ export function GroupLessonManageDialog({
               className="absolute left-[calc(100%+14px)] top-0 flex max-h-[88vh] w-[340px] flex-col rounded-[20px] border border-border bg-white p-6 shadow-card-primary"
             >
               <div className="flex items-center justify-between">
-                <span className="text-[17px] font-bold tracking-[-0.2px] text-foreground">
+                <span className="text-[17px] font-semibold tracking-[-0.2px] text-foreground">
                   Aggiungi allievi
                 </span>
                 <button
@@ -1186,7 +1186,7 @@ export function GroupLessonManageDialog({
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
                         <UserPhotoCircle userId={e.id} size={32}>
-                          <span className="flex size-8 shrink-0 select-none items-center justify-center rounded-full bg-[#f2f2f2] text-[11px] font-bold text-[#555555]">
+                          <span className="flex size-8 shrink-0 select-none items-center justify-center rounded-full bg-[#f2f2f2] text-[11px] font-semibold text-[#555555]">
                             {initialsOf(e.name)}
                           </span>
                         </UserPhotoCircle>
@@ -1224,7 +1224,7 @@ export function GroupLessonManageDialog({
               className="absolute left-[calc(100%+14px)] top-0 flex max-h-[88vh] w-[340px] flex-col rounded-[20px] border border-border bg-white p-6 shadow-card-primary"
             >
               <div className="flex items-center justify-between">
-                <span className="text-[17px] font-bold tracking-[-0.2px] text-foreground">
+                <span className="text-[17px] font-semibold tracking-[-0.2px] text-foreground">
                   Moto della guida
                 </span>
                 <button
@@ -1272,7 +1272,7 @@ export function GroupLessonManageDialog({
                         <span className="flex min-w-0 items-center gap-2.5">
                           <span
                             className={cn(
-                              "flex size-8 shrink-0 select-none items-center justify-center rounded-full text-[11px] font-bold",
+                              "flex size-8 shrink-0 select-none items-center justify-center rounded-full text-[11px] font-semibold",
                               v.inFleet ? "bg-[#fdf0e3] text-[#9a5b1f]" : "bg-[#f2f2f2] text-[#555555]",
                             )}
                           >

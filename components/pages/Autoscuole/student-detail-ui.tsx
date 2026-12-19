@@ -19,16 +19,8 @@ import {
  * invece di ridisegnarne uno parallelo. Vedi docs/features/consorzio.md.
  */
 
-const AVATAR_COLORS = [
-  "#222222",
-  "#3f3f3f",
-  "#6a6a6a",
-  "#460479",
-  "#428bff",
-  "#1a7f50",
-  "#c13515",
-  "#b45309",
-];
+// UI v2: avatar senza foto come Airbnb, solo neutri scuri con l'iniziale bianca.
+const AVATAR_COLORS = ["#222222", "#3f3f3f", "#555555"];
 
 export const avatarColor = (id: string) => {
   let hash = 0;
@@ -110,7 +102,7 @@ export function StudentAvatar({
   }
   return (
     <div
-      className="flex shrink-0 items-center justify-center rounded-full font-bold text-white"
+      className="flex shrink-0 items-center justify-center rounded-full font-semibold text-white"
       style={{
         width: size,
         height: size,
