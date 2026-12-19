@@ -1,0 +1,112 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "partenza-controlli-prima-di-mettersi-alla-guida",
+  "checkedAt": "2026-12-18T23:52:04.887Z",
+  "blocksHash": "a07969d05447d2ef1497d7ba3ff6ff3e47a4cf121f4c1e7c332dfae40c2890e7",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 13,
+    "total": 13,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punti 7.1.1-7.1.2",
+        "quote": "I candidati devono dimostrare di essere in grado di prepararsi ad una guida sicura, effettuando le operazioni seguenti: … regolazione del sedile nella corretta posizione di guida; … regolazione degli specchietti retrovisori, delle cinture di sicurezza e dell'eventuale poggiatesta",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true,
+        "claim": "pg-regolazioni"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-180",
+        "ref": "art. 180 c. 1",
+        "quote": "Per poter circolare con veicoli a motore il conducente deve avere con sé i seguenti documenti: a) la carta di circolazione … b) la patente di guida valida per la corrispondente categoria del veicolo … d) il certificato di assicurazione obbligatoria.",
+        "textHash": "341a89c354cbbe109f8953e5f6dc0a9f8d180fad068b0c6f9d396ef8b44925e3",
+        "found": true,
+        "claim": "pg-documenti"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-79",
+        "ref": "art. 79 c. 1",
+        "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza",
+        "textHash": "da961455372507ee652b99daac2ca670b8704e15afbd35fa03b205ff4043001b",
+        "found": true,
+        "claim": "pg-efficienza"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 1",
+        "quote": "Il carico dei veicoli deve essere sistemato in modo da evitare la caduta o la dispersione dello stesso; da non diminuire la visibilità al conducente né impedirgli la libertà dei movimenti nella guida",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true,
+        "claim": "pg-carico"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-169",
+        "ref": "art. 169 c. 4",
+        "quote": "Tutti i passeggeri dei veicoli a motore devono prendere posto in modo da non limitare la libertà di movimento del conducente e da non impedirgli la visibilità.",
+        "textHash": "957ebe85255950af20fc1b0245db385527cb32276e78baefdbea6aa3920aa9d2",
+        "found": true,
+        "claim": "pg-passeggeri"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 1",
+        "quote": "Il conducente e i passeggeri dei veicoli … e dei veicoli delle categorie M1, N1, N2 e N3, di cui all'articolo 47, comma 2, del presente codice, muniti di cintura di sicurezza, hanno l'obbligo di utilizzarle in qualsiasi situazione di marcia.",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true,
+        "claim": "pg-cinture"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 5",
+        "quote": "I bambini non possono essere trasportati utilizzando un seggiolino di sicurezza rivolto all'indietro su un sedile passeggeri protetto da airbag frontale, a meno che l'airbag medesimo non sia stato disattivato",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true,
+        "claim": "pg-airbag"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli; … fattori di sicurezza legati al veicolo, al carico e alle persone trasportate",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 8,
+    "total": 8,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 14580,
+    "outputTokens": 1925,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0813
+  }
+}

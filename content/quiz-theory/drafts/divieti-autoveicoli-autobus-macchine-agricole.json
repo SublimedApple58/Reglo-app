@@ -1,0 +1,167 @@
+{
+  "topicSlug": "divieti-autoveicoli-autobus-macchine-agricole",
+  "chapterNumber": 3,
+  "title": "Divieti per auto, autobus e macchine agricole",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 83, 117; CdS artt. 54, 57, 58 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 03016, 03017, 03021 con le figure 066, 067, 071. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "da-autoveicoli",
+      "text": "Il segnale «Transito vietato a tutti gli autoveicoli» vieta il transito a tutti gli autoveicoli, compresi i motoveicoli a 3 ruote e i quadricicli a motore.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. g",
+      "quote": "il segnale TRANSITO VIETATO A TUTTI GLI AUTOVEICOLI … compresi i motoveicoli a 3 ruote e i quadricicli a motore"
+    },
+    {
+      "id": "da-autoveicoli-def",
+      "text": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli; tra loro ci sono autovetture, autobus e autocarri.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1",
+      "quote": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli, e si distinguono in: … autovetture … autobus … autocarri"
+    },
+    {
+      "id": "da-autobus",
+      "text": "Esiste il segnale «Transito vietato agli autobus».",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. h",
+      "quote": "il segnale TRANSITO VIETATO AGLI AUTOBUS"
+    },
+    {
+      "id": "da-autobus-def",
+      "text": "Gli autobus sono veicoli destinati al trasporto di persone con più di nove posti, compreso quello del conducente.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1 lett. b",
+      "quote": "autobus: veicoli destinati al trasporto di persone equipaggiati con più di nove posti compreso quello del conducente"
+    },
+    {
+      "id": "da-autocaravan",
+      "text": "Le autocaravan sono veicoli con una speciale carrozzeria, attrezzati per il trasporto e l'alloggio di sette persone al massimo, conducente compreso.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1 lett. m",
+      "quote": "autocaravan: veicoli aventi una speciale carrozzeria ed attrezzati permanentemente per essere adibiti al trasporto e all'alloggio di sette persone al massimo, compreso il conducente"
+    },
+    {
+      "id": "da-agricole",
+      "text": "Esiste il segnale «Transito vietato alle macchine agricole».",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. m",
+      "quote": "il segnale TRANSITO VIETATO ALLE MACCHINE AGRICOLE"
+    },
+    {
+      "id": "da-agricole-def",
+      "text": "Le macchine agricole sono macchine a ruote o a cingoli per le attività agricole; tra quelle semoventi ci sono le trattrici agricole.",
+      "source": "cds-art-57",
+      "ref": "art. 57 c. 1 e 2",
+      "quote": "Le macchine agricole sono macchine a ruote o a cingoli destinate a essere impiegate nelle attività … le macchine agricole si distinguono in: … SEMOVENTI: … trattrici agricole"
+    },
+    {
+      "id": "da-rimorchio-agricolo",
+      "text": "Il rimorchio agricolo con massa complessiva a pieno carico non superiore a 1,5 t è considerato parte integrante della trattrice che lo traina.",
+      "source": "cds-art-57",
+      "ref": "art. 57 c. 2 lett. b n. 2",
+      "quote": "rimorchi agricoli: veicoli destinati al carico e trainabili dalle trattrici agricole … qualora la massa complessiva a pieno carico non sia superiore a 1,5 t, sono considerati parte integrante della trattrice traente"
+    },
+    {
+      "id": "da-operatrici",
+      "text": "Le macchine per la manutenzione delle strade e le macchine sgombraneve sono macchine operatrici.",
+      "source": "cds-art-58",
+      "ref": "art. 58 c. 2",
+      "quote": "le macchine operatrici si distinguono in: … macchine impiegate per la costruzione e la manutenzione di opere civili o delle infrastrutture stradali … macchine sgombraneve"
+    },
+    {
+      "id": "da-trattori-stradali",
+      "text": "I trattori stradali sono autoveicoli destinati esclusivamente al traino di rimorchi o semirimorchi.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1 lett. e",
+      "quote": "Gli autoveicoli sono veicoli a motore … trattori stradali: veicoli destinati esclusivamente al traino di rimorchi o semirimorchi"
+    },
+    {
+      "id": "da-pannello-tempo",
+      "text": "Un pannello integrativo può indicare il tempo di validità di una prescrizione: il giorno, l'ora o i minuti.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 6",
+      "quote": "Il modello II.3 indica il TEMPO DI VALIDITÀ, cioè il giorno, l'ora o i minuti primi, mediante cifre o simboli, durante il quale vige la prescrizione"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Tre cerchi rossi su fondo bianco, ognuno con un veicolo disegnato dentro: un'auto, un autobus, un trattore. Ognuno vieta il passaggio solo alla categoria disegnata; tutti gli altri passano. Per non sbagliare devi sapere chi sta dentro ogni categoria."
+    },
+    {
+      "type": "heading",
+      "text": "L'auto nel cerchio"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/066.gif",
+      "name": "Transito vietato a tutti gli autoveicoli",
+      "explanation": "Vieta il passaggio a tutti gli autoveicoli, compresi i veicoli a motore a tre ruote e i quadricicli a motore."
+    },
+    {
+      "type": "text",
+      "text": "L'auto disegnata non vuol dire solo «automobili»: vieta tutti gli autoveicoli, cioè i veicoli a motore con almeno quattro ruote. Non passano autovetture, taxi compresi, autobus e autocarri. Il divieto prende anche i tricicli a motore e i quadricicli a motore. Non conta se l'auto è catalizzata o no."
+    },
+    {
+      "type": "text",
+      "text": "Passano invece le moto, i ciclomotori a due ruote, le biciclette e tutti i veicoli senza motore."
+    },
+    {
+      "type": "heading",
+      "text": "L'autobus nel cerchio"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/067.gif",
+      "name": "Transito vietato agli autobus",
+      "explanation": "Vieta il passaggio agli autobus, cioè ai veicoli per il trasporto di persone con più di nove posti, conducente compreso."
+    },
+    {
+      "type": "text",
+      "text": "Qui non passa nessun autobus: di linea, turistico o scuolabus. È autobus ogni veicolo per trasportare persone con più di nove posti, conducente compreso, anche se pesa meno di 3,5 tonnellate. Passano auto, autocarri, moto e autocaravan: il camper è un'altra categoria, attrezzata per viaggiare e dormire al massimo in sette."
+    },
+    {
+      "type": "text",
+      "text": "Non segnala una corsia riservata né un'area di sosta per autobus: è un divieto. E vale tutti i giorni: solo un pannello sotto può limitarlo a certi giorni od orari."
+    },
+    {
+      "type": "heading",
+      "text": "Il trattore nel cerchio"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/071.gif",
+      "name": "Transito vietato alle macchine agricole",
+      "explanation": "Vieta il passaggio alle macchine agricole, come le trattrici, sia a ruote sia a cingoli."
+    },
+    {
+      "type": "text",
+      "text": "Il trattore disegnato vieta tutte le macchine agricole, come le trattrici, gommate o cingolate. Il rimorchio agricolo fino a 1,5 tonnellate conta come parte del trattore, quindi non passa nemmeno chi lo traina. Il divieto vale di giorno e di notte, anche nei giorni di fiera, e lo trovi sulle strade di tutti, non solo dentro le aziende agricole."
+    },
+    {
+      "type": "text",
+      "text": "Passano gli altri veicoli: moto, auto e anche i trattori stradali che tirano i semirimorchi, perché sono autoveicoli. Passano gli sgombraneve e le macchine per la manutenzione delle strade: sono macchine operatrici, non agricole. Non è un segnale da mettere davanti agli accessi privati."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Auto nel cerchio: vietato a tutti gli autoveicoli, anche ai tricicli e ai quadricicli a motore. Moto, ciclomotori a due ruote e veicoli senza motore passano.",
+        "Autobus nel cerchio: vietato a ogni autobus, qualunque sia il peso. Il camper non è un autobus e passa.",
+        "Trattore nel cerchio: vietato alle macchine agricole. Sgombraneve, macchine per la manutenzione delle strade e trattori stradali passano."
+      ]
+    }
+  ]
+}

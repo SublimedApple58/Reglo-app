@@ -1,0 +1,173 @@
+{
+  "topicSlug": "autostrade-ed-extraurbane-principali",
+  "chapterNumber": 1,
+  "title": "Autostrade ed extraurbane principali",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 2, 3, 47, 142, 175, 176 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 01005, 01013. Colore dei cartelli dalle domande, senza fonte salvata. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "caratteristiche dei diversi tipi di strada e relative norme di comportamento"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ae-autostrada",
+      "text": "L'autostrada è a carreggiate indipendenti o separate da spartitraffico invalicabile, ciascuna con almeno due corsie di marcia, senza incroci a raso né accessi privati, recintata, riservata a talune categorie di veicoli a motore e indicata da segnali di inizio e fine.",
+      "source": "cds-art-2",
+      "ref": "art. 2 c. 3 lett. A",
+      "quote": "AUTOSTRADA: strada extraurbana o urbana a carreggiate indipendenti o separate da spartitraffico invalicabile, ciascuna con almeno due corsie di marcia … priva di intersezioni a raso e di accessi privati, dotata di recinzione … riservata alla circolazione di talune categorie di veicoli a motore e contraddistinta da appositi segnali di inizio e fine"
+    },
+    {
+      "id": "ae-autostrada-destra",
+      "text": "L'autostrada ha a destra la corsia di emergenza o una banchina pavimentata.",
+      "source": "cds-art-2",
+      "ref": "art. 2 c. 3 lett. A",
+      "quote": "AUTOSTRADA: strada extraurbana o urbana … corsia di emergenza o banchina pavimentata a destra"
+    },
+    {
+      "id": "ae-autostrada-servizi",
+      "text": "L'autostrada deve avere aree di servizio e di parcheggio con accessi dotati di corsie di decelerazione e di accelerazione.",
+      "source": "cds-art-2",
+      "ref": "art. 2 c. 3 lett. A",
+      "quote": "deve essere attrezzata con apposite aree di servizio ed aree di parcheggio entrambe con accessi dotati di corsie di decelerazione e di accelerazione"
+    },
+    {
+      "id": "ae-extraurbana",
+      "text": "La strada extraurbana principale è a carreggiate indipendenti o separate da spartitraffico invalicabile, ciascuna con almeno due corsie di marcia e banchina pavimentata a destra, senza incroci a raso, indicata da segnali di inizio e fine e riservata a talune categorie di veicoli a motore.",
+      "source": "cds-art-2",
+      "ref": "art. 2 c. 3 lett. B",
+      "quote": "STRADA EXTRAURBANA PRINCIPALE: strada a carreggiate indipendenti o separate da spartitraffico invalicabile, ciascuna con almeno due corsie di marcia e banchina pavimentata a destra, priva di intersezioni a raso, con accessi alle proprietà laterali coordinati, contraddistinta dagli appositi segnali di inizio e fine, riservata alla circolazione di talune categorie di veicoli a motore"
+    },
+    {
+      "id": "ae-extraurbana-servizi",
+      "text": "La strada extraurbana principale deve avere aree di servizio con spazi per la sosta e accessi dotati di corsie di decelerazione e di accelerazione.",
+      "source": "cds-art-2",
+      "ref": "art. 2 c. 3 lett. B",
+      "quote": "STRADA EXTRAURBANA PRINCIPALE: strada a carreggiate indipendenti … Deve essere attrezzata con apposite aree di servizio, che comprendano spazi per la sosta, con accessi dotati di corsie di decelerazione e di accelerazione."
+    },
+    {
+      "id": "ae-livelli-sfalsati",
+      "text": "L'intersezione a livelli sfalsati è l'insieme di sovrappassi, sottopassi e rampe che smista il traffico fra strade poste a livelli diversi.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 25",
+      "quote": "INTERSEZIONE A LIVELLI SFALSATI: insieme di infrastrutture (sovrappassi; sottopassi e rampe) che consente lo smistamento delle correnti veicolari fra rami di strade poste a diversi livelli."
+    },
+    {
+      "id": "ae-limiti",
+      "text": "La velocità massima è di 130 km/h sulle autostrade e di 110 km/h sulle strade extraurbane principali.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali"
+    },
+    {
+      "id": "ae-entrare",
+      "text": "C'è l'obbligo di usare la corsia di accelerazione per immettersi sulla corsia di marcia.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 2 lett. a",
+      "quote": "È fatto obbligo: … di impegnare la corsia di accelerazione per immettersi sulla corsia di marcia"
+    },
+    {
+      "id": "ae-uscire",
+      "text": "Per uscire dalla carreggiata c'è l'obbligo di portarsi per tempo nella corsia di destra ed entrare nella corsia di decelerazione fin dal suo inizio.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 2 lett. b",
+      "quote": "di impegnare tempestivamente, per uscire dalla carreggiata, la corsia di destra, immettendosi quindi nell'apposita corsia di decelerazione sin dal suo inizio"
+    },
+    {
+      "id": "ae-vietati",
+      "text": "Sulle autostrade e sulle strade extraurbane principali è vietata la circolazione di biciclette, ciclomotori, motocicli con motore termico sotto i 150 cm³, macchine agricole e macchine operatrici.",
+      "source": "cds-art-175",
+      "ref": "art. 175 c. 1 e 2 lett. a, d",
+      "quote": "si applicano ai veicoli ammessi a circolare sulle autostrade, sulle strade extraurbane principali … È vietata la circolazione dei seguenti veicoli sulle autostrade e sulle strade di cui al comma 1: … velocipedi, ciclomotori, motocicli di cilindrata inferiore a 150 centimetri cubici se a motore termico … macchine agricole e macchine operatrici"
+    },
+    {
+      "id": "ae-moto-120",
+      "text": "In deroga, sono ammessi i motocicli con motore termico di almeno 120 cm³ solo se guidati da un maggiorenne.",
+      "source": "cds-art-175",
+      "ref": "art. 175 c. 2-bis",
+      "quote": "è consentita la circolazione dei motocicli di cilindrata non inferiore a 120 centimetri cubici se a motore termico ovvero di potenza non inferiore a 6 kW se a motore elettrico solo se condotti da un soggetto maggiorenne"
+    },
+    {
+      "id": "ae-motoveicoli-leggeri",
+      "text": "Sulle autostrade e sulle strade extraurbane principali è vietata anche la circolazione di altri motoveicoli con massa a vuoto fino a 400 kg o massa complessiva fino a 1300 kg, ad eccezione dei tricicli.",
+      "source": "cds-art-175",
+      "ref": "art. 175 c. 1 e 2 lett. b",
+      "quote": "si applicano ai veicoli ammessi a circolare sulle autostrade, sulle strade extraurbane principali … È vietata la circolazione dei seguenti veicoli sulle autostrade e sulle strade di cui al comma 1: … altri motoveicoli di massa a vuoto fino a 400 kg o di massa complessiva fino a 1300 kg , ad eccezione dei tricicli"
+    },
+    {
+      "id": "ae-quadricicli-leggeri",
+      "text": "I quadricicli leggeri hanno massa a vuoto non superiore a 350 kg e velocità massima per costruzione non superiore a 45 km/h.",
+      "source": "cds-art-47",
+      "ref": "art. 47 c. 2",
+      "quote": "quadricicli leggeri, la cui massa a vuoto è inferiore o pari a 350 kg, esclusa la massa delle batterie per i veicoli elettrici, la cui velocità massima per costruzione è inferiore o uguale a 45 km/h"
+    },
+    {
+      "id": "ae-pedoni",
+      "text": "Sulle autostrade e sulle strade extraurbane principali è vietata la circolazione di pedoni e animali, salvo nelle aree di servizio e di sosta.",
+      "source": "cds-art-175",
+      "ref": "art. 175 c. 1 e 6",
+      "quote": "si applicano ai veicoli ammessi a circolare sulle autostrade, sulle strade extraurbane principali … È vietata la circolazione di pedoni e animali, eccezion fatta per le aree di servizio e le aree di sosta."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Autostrade e strade extraurbane principali sono le strade per andare lontano e veloci. Si somigliano molto: carreggiate separate da uno spartitraffico che non si attraversa, almeno due corsie per ogni senso, un cartello di inizio e uno di fine. Curve, salite e dossi ci sono, come su ogni strada."
+    },
+    {
+      "type": "text",
+      "text": "Su nessuna delle due ci sono incroci a raso, cioè allo stesso livello: le altre strade passano sopra o sotto, con incroci a livelli sfalsati fatti di cavalcavia, sottopassi e rampe. Entri con la corsia di accelerazione ed esci con quella di decelerazione. Lungo la strada trovi aree di servizio e di sosta."
+    },
+    {
+      "type": "heading",
+      "text": "Le differenze"
+    },
+    {
+      "type": "text",
+      "text": "L'autostrada è recintata lungo tutto il percorso e a destra ha la corsia di emergenza o una banchina pavimentata; la extraurbana principale ha a destra la banchina pavimentata. I cartelli delle autostrade sono verdi, quelli delle extraurbane principali blu."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/194.gif",
+      "name": "Inizio strada extraurbana principale",
+      "explanation": "Segna l'inizio di una strada extraurbana principale."
+    },
+    {
+      "type": "text",
+      "text": "Cambia anche il limite: 130 km/h in autostrada, 110 km/h sulla extraurbana principale. Sulla extraurbana principale quindi non vai a 130."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/197.gif",
+      "caption": "Limiti generali: 110 km/h sulla extraurbana principale (simbolo blu), 130 km/h in autostrada (simbolo verde)."
+    },
+    {
+      "type": "heading",
+      "text": "Chi può entrare"
+    },
+    {
+      "type": "text",
+      "text": "Sono strade riservate ad alcuni veicoli a motore, ma non solo alle auto: entrano anche autobus, camion e le moto da 150 cc in su. Non entrano bici, ciclomotori, moto più piccole (da 120 cc in su solo con un guidatore maggiorenne), macchine agricole e macchine operatrici."
+    },
+    {
+      "type": "text",
+      "text": "Restano fuori anche i motoveicoli più leggeri, fino a 400 kg a vuoto: tra questi i quadricicli leggeri, le minicar che pesano al massimo 350 kg e vanno al massimo a 45 km/h. A piedi non si cammina e gli animali non entrano, se non nelle aree di servizio e di sosta. Piste ciclabili, ovviamente, non ce ne sono."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Extraurbana principale: 110 km/h, non 130 come l'autostrada, e cartelli blu, non verdi.",
+        "Ciclomotori, quadricicli leggeri e macchine agricole non entrano; le moto da 150 cc in su sì.",
+        "Niente incroci a raso: entri con la corsia di accelerazione ed esci con quella di decelerazione."
+      ]
+    }
+  ]
+}

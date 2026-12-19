@@ -1,0 +1,177 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "rimorchio-norme-gancio-e-manutenzione",
+  "checkedAt": "2026-12-19T00:18:18.814Z",
+  "blocksHash": "d232cf92c49731787def354e5905ab3376f6b3e7c0d195ecad8a6b6896f45181",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 39,
+    "total": 39,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 15,
+    "total": 15,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-117",
+        "ref": "art. 117 c. 1 lett. l",
+        "quote": "il segnale TRANSITO VIETATO A TUTTI I VEICOLI A MOTORE TRAINANTI UN RIMORCHIO (fig. II.61). Eventuali deroghe per rimorchi che non superano una determinata massa possono essere indicate con pannello integrativo",
+        "textHash": "a56748f0b3cc7e3e49b606fd31ee0c766d7f2ad964bd93db71547e0656079bff",
+        "found": true,
+        "claim": "rn-divieto"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-56",
+        "ref": "art. 56 c. 2 lett. e-f",
+        "quote": "I rimorchi si distinguono in: … caravan: rimorchi ad un asse o a due assi posti a distanza non superiore ad un metro, aventi speciale carrozzeria ed attrezzati per essere adibiti ad alloggio esclusivamente a veicolo fermo; … rimorchi per trasporto di attrezzature turistiche e sportive: rimorchi ad un asse o a due assi posti a distanza non superiore ad un metro, muniti di specifica attrezzatura atta al trasporto di attrezzature turistiche e sportive, quali imbarcazioni, alianti od altre.",
+        "textHash": "658d839ee291393a0b5512914a0f44b73ab93abe2bd373fb099f922a5e12234d",
+        "found": true,
+        "claim": "rn-caravan"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-93",
+        "ref": "art. 93 c. 1",
+        "quote": "Gli autoveicoli, i motoveicoli e i rimorchi per circolare devono essere muniti di una carta di circolazione e immatricolati",
+        "textHash": "73c325e3232979a937ed114f7e69b87fded5fd033734ed993771a9ff21636c17",
+        "found": true,
+        "claim": "rn-immatricolazione"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-93",
+        "ref": "art. 93 c. 8",
+        "quote": "Chiunque circola con un rimorchio agganciato ad una motrice le cui caratteristiche non siano indicate, ove prescritto, nella carta di circolazione è soggetto alla sanzione amministrativa",
+        "textHash": "73c325e3232979a937ed114f7e69b87fded5fd033734ed993771a9ff21636c17",
+        "found": true,
+        "claim": "rn-carta"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-100",
+        "ref": "art. 100 c. 3",
+        "quote": "I rimorchi devono essere muniti di una targa posteriore contenente i dati di immatricolazione.",
+        "textHash": "b0ffbcf7dec9e68ea517d1e261f0d04968d1b5ed92a406b94e0f8778992bfa1e",
+        "found": true,
+        "claim": "rn-targa"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 3",
+        "quote": "Nei centri abitati è vietata la sosta dei rimorchi quando siano staccati dal veicolo trainante, salvo diversa segnalazione.",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "rn-sosta"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 9",
+        "quote": "Nelle autostrade con carreggiate a tre o più corsie, salvo diversa segnalazione, è vietato … ai conducenti di veicoli o complessi veicolari di lunghezza totale superiore ai 7 m di impegnare altre corsie all'infuori delle due più vicine al bordo destro della carreggiata.",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true,
+        "claim": "rn-autostrada"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-61",
+        "ref": "art. 61 c. 1 lett. a",
+        "quote": "ogni veicolo compreso il suo carico deve avere: a) larghezza massima non eccedente 2,55 m",
+        "textHash": "c8a8ccc0089836f982c564ea6ec59263044cdd4eb0b49f3c1678784acf336f60",
+        "found": true,
+        "claim": "rn-larghezza"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 2-3",
+        "quote": "non può sporgere longitudinalmente dalla parte anteriore del veicolo … possono essere trasportate cose che sporgono lateralmente fuori della sagoma del veicolo, purché la sporgenza da ciascuna parte non superi centimetri 30 di distanza dalle luci di posizione anteriori e posteriori",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true,
+        "claim": "rn-sporgenze"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 6",
+        "quote": "In ogni caso la sporgenza longitudinale deve essere segnalata mediante uno o due speciali pannelli quadrangolari, rivestiti di materiale retroriflettente, posti alle estremità della sporgenza",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true,
+        "claim": "rn-pannello"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 1",
+        "quote": "Il carico dei veicoli deve essere sistemato in modo da evitare la caduta o la dispersione dello stesso; da non diminuire la visibilità al conducente né impedirgli la libertà dei movimenti nella guida; da non compromettere la stabilità del veicolo",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true,
+        "claim": "rn-carico"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-72",
+        "ref": "art. 72 c. 5 e 8",
+        "quote": "I veicoli di cui al comma 1 riconosciuti atti al traino di rimorchi ed i rimorchi devono altresì essere equipaggiati con idonei dispositivi di agganciamento. … I dispositivi di cui ai commi precedenti sono soggetti ad omologazione",
+        "textHash": "28c40f2fb6bd209792b205597ec77a9b8a5cd66a9da869475142e4132ee003eb",
+        "found": true,
+        "claim": "rn-gancio"
+      },
+      {
+        "index": 1012,
+        "source": "cds-art-72",
+        "ref": "art. 72 c. 1 e 5",
+        "quote": "a) dispositivi di segnalazione visiva e di illuminazione; … I rimorchi devono essere equipaggiati con i dispositivi indicati al comma 1, lettere a) ed e).",
+        "textHash": "28c40f2fb6bd209792b205597ec77a9b8a5cd66a9da869475142e4132ee003eb",
+        "found": true,
+        "claim": "rn-luci"
+      },
+      {
+        "index": 1013,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. m",
+        "quote": "CE: complessi di veicoli composti di una motrice rientrante nella categoria C e di un rimorchio o di un semirimorchio la cui massa massima autorizzata superi 750 kg",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "rn-ce"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "fattori di sicurezza legati al veicolo, al carico e alle persone trasportate",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 16,
+    "total": 16,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2984 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 25279,
+    "outputTokens": 3679,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1248
+  }
+}

@@ -2,103 +2,95 @@
   "topicSlug": "incroci-con-spartitraffico",
   "chapterNumber": 14,
   "title": "Incroci con lo spartitraffico",
-  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
-  "inputs": "CdS art. 145 (snapshot Normattiva); le domande ministeriali dei codici 14009, 14027, 14036 e le loro figure (620, 646, 651). Nessuna spiegazione di terzi.",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 145 e 154 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 14009, 14027, 14036 con le figure 620, 646, 651, per l'ordine di passaggio. Nessuna spiegazione di terzi.",
   "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "isp-destra",
+      "text": "Quando due veicoli stanno per entrare in un incrocio, o le loro traiettorie stanno comunque per incrociarsi, si deve dare la precedenza a chi viene da destra, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 2",
+      "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
+    },
+    {
+      "id": "isp-prudenza",
+      "text": "Avvicinandosi a un incrocio i conducenti devono usare la massima prudenza per evitare incidenti.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 1",
+      "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
+    },
+    {
+      "id": "isp-sgombrare",
+      "text": "È vietato entrare in un incrocio se non si può proseguire e liberare in breve tempo l'area di manovra, così da lasciar passare i veicoli che arrivano dalle altre direzioni.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 7",
+      "quote": "È vietato impegnare una intersezione … quando il conducente non ha la possibilità di proseguire e sgombrare in breve tempo l'area di manovra in modo da consentire il transito dei veicoli provenienti da altre direzioni."
+    }
+  ],
   "blocks": [
     {
       "type": "text",
-      "text": "In queste figure la strada che va dall'alto in basso ha uno spartitraffico al centro (la striscia verde): è divisa in due metà, e in ogni metà i veicoli vanno in un solo senso. A sinistra si scende verso il basso, a destra si sale verso l'alto."
+      "text": "Qui la strada che va dall'alto in basso ha uno spartitraffico al centro, la striscia verde. È divisa in due metà a senso unico: nella metà di sinistra i veicoli scendono, in quella di destra salgono. Non ci sono segnali: vale la regola della destra, e avvicinandoti all'incrocio usi la massima prudenza."
     },
     {
       "type": "heading",
-      "text": "Le regole"
-    },
-    {
-      "type": "rule",
-      "text": "Avvicinandosi a un incrocio si deve usare la massima prudenza per evitare incidenti.",
-      "source": {
-        "source": "cds-art-145",
-        "ref": "CdS art. 145 c. 1",
-        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Quando due veicoli stanno per entrare in un incrocio, o le loro traiettorie stanno per incrociarsi, si dà la precedenza a chi viene da destra, salvo diversa segnalazione.",
-      "source": {
-        "source": "cds-art-145",
-        "ref": "CdS art. 145 c. 2",
-        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
-      }
+      "text": "Due incroci in uno"
     },
     {
       "type": "text",
-      "text": "Qui non ci sono segnali: vale solo la regola della destra. «Avere la destra occupata» vuol dire che da destra arriva un veicolo che si incrocia con te: lo devi aspettare. «Avere la destra libera» vuol dire che da destra non arriva nessuno."
+      "text": "Lo spartitraffico divide l'incrocio in due incroci più piccoli, uno per metà. Chi attraversa la strada li passa uno dopo l'altro e in ciascuno guarda chi gli arriva da destra, tagliandogli la strada."
     },
     {
       "type": "text",
-      "text": "Con lo spartitraffico ogni metà della strada si attraversa come un incrocio a parte. In ogni metà guardi chi arriva da destra: nella metà di sinistra i veicoli scendono dall'alto, nella metà di destra salgono dal basso."
+      "text": "Ne viene una regola comoda. Chi scende nella metà di sinistra aspetta chi arriva da sinistra. Chi sale nella metà di destra aspetta chi arriva da destra. E chi arriva da destra, per entrare nella metà di sinistra, aspetta chi scende, sia che vada diritto sia che svolti."
     },
     {
-      "type": "rule",
-      "text": "È vietato entrare in un incrocio se non si può proseguire e sgombrare in breve tempo l'area di manovra, lasciando passare chi arriva dalle altre direzioni.",
-      "source": {
-        "source": "cds-art-145",
-        "ref": "CdS art. 145 c. 7",
-        "quote": "È vietato impegnare una intersezione o un attraversamento di linee ... tramviarie quando il conducente non ha la possibilità di proseguire e sgombrare in breve tempo l'area di manovra in modo da consentire il transito dei veicoli provenienti da altre direzioni"
-      }
-    },
-    {
-      "type": "quizTrap",
-      "text": "In queste figure l'ordine è chiaro: chi passa per primo attraversa tutto l'incrocio e non si ferma al centro. Nessuno passa contemporaneamente a un altro, se uno dei due ha la destra occupata."
+      "type": "text",
+      "text": "«Destra occupata» vuol dire che da destra arriva qualcuno che ti taglia la strada: lo aspetti. «Destra libera» vuol dire che non arriva nessuno: passi per primo e attraversi tutto l'incrocio, senza fermarti in mezzo."
     },
     {
       "type": "heading",
-      "text": "Figura 1: D, C, A, H"
+      "text": "Le figure"
     },
     {
       "type": "image",
       "r2Key": "quiz/images/646.gif",
-      "caption": "C (autocarro, in alto, metà di sinistra) va diritto in basso. D (da sinistra) svolta a destra. A (da destra) va diritto. H (in basso, metà di destra) va diritto in alto."
-    },
-    {
-      "type": "text",
-      "text": "Ordine: D, C, A, H. Nella metà di sinistra D arriva dalla destra di C: C aspetta D, e D è il primo a impegnare l'incrocio (D ha la precedenza su C). A, per entrare nella metà di sinistra, trova C alla sua destra: A ha la destra occupata e passa dopo C."
-    },
-    {
-      "type": "text",
-      "text": "Nella metà di destra A arriva dalla destra di H: H aspetta A ed è l'ultimo ad attraversare l'incrocio."
-    },
-    {
-      "type": "heading",
-      "text": "Figura 2: D, E, S, A"
+      "caption": "C scende nella metà di sinistra; D da sinistra svolta a destra; A da destra va diritto; H sale nella metà di destra. D è a destra di C, C a destra di A, A a destra di H. Ordine: D, C, A, H."
     },
     {
       "type": "image",
       "r2Key": "quiz/images/651.gif",
-      "caption": "E e S (in alto, metà di sinistra): E va diritto in basso, S svolta a sinistra. D (da sinistra) svolta a sinistra verso l'alto. A (da destra) svolta a sinistra verso il basso."
+      "caption": "E e S scendono nella metà di sinistra: E va diritto, S svolta a sinistra. D da sinistra svolta a sinistra verso l'alto; A da destra svolta a sinistra verso il basso. Ordine: D, E, S, A."
     },
     {
       "type": "text",
-      "text": "Ordine: D, E, S, A. D ha la destra libera: non deve dare la precedenza a nessuno (né a E che va diritto, né ad A) e passa per primo. E ed S trovano D alla loro destra e lo aspettano; poi passano E e S."
-    },
-    {
-      "type": "text",
-      "text": "A ha la destra occupata da E e S, che arrivano dall'alto nella metà di sinistra: deve dare la precedenza a loro, sia a chi va diritto sia a chi svolta. A, prima di impegnare l'incrocio, aspetta nell'ordine D, E e S, e passa per ultimo."
-    },
-    {
-      "type": "heading",
-      "text": "Figura 3: P, B, C"
+      "text": "D ha la destra libera: non dà la precedenza a nessuno, né a E né ad A, e passa per primo. A ha la destra occupata da E e S: prima di entrare aspetta, nell'ordine, D, E e S, anche quello che svolta, e passa per ultimo."
     },
     {
       "type": "image",
       "r2Key": "quiz/images/620.gif",
-      "caption": "B (in alto, metà di sinistra) va diritto in basso. P (da sinistra) svolta a sinistra verso l'alto. C (da destra) svolta a sinistra verso il basso."
+      "caption": "B scende nella metà di sinistra; P da sinistra svolta a sinistra verso l'alto; C da destra svolta a sinistra verso il basso e ha B alla sua destra. Ordine: P, B, C."
     },
     {
-      "type": "text",
-      "text": "Ordine: P, B, C. P ha la destra libera e transita per primo. Nella metà di sinistra P arriva dalla destra di B: B deve attendere P. C ha la destra occupata da B, che scende nella metà di sinistra: C aspetta anche B e passa per ultimo, non insieme a P."
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Con lo spartitraffico guardi la destra in ogni metà della strada, una alla volta.",
+        "Chi arriva da destra aspetta chi scende nella metà di sinistra, anche se svolta.",
+        "Due veicoli che si tagliano la strada non passano mai insieme: uno aspetta l'altro."
+      ]
     }
   ]
 }

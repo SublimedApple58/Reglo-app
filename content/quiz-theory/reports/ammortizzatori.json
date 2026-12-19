@@ -1,0 +1,58 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "ammortizzatori",
+  "checkedAt": "2026-12-19T01:21:08.758Z",
+  "blocksHash": "f997ee77ee4c35861967bc2cdcc3c1c11b2c56d85d979282e99d1cb3ba25df48",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 22,
+    "total": 22,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 2,
+    "total": 2,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-79",
+        "ref": "art. 79 c. 1",
+        "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza",
+        "textHash": "da961455372507ee652b99daac2ca670b8704e15afbd35fa03b205ff4043001b",
+        "found": true,
+        "claim": "am-efficienza"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.7",
+        "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni, pneumatici",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 1,
+    "total": 1,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 6705,
+    "outputTokens": 1197,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0532
+  }
+}

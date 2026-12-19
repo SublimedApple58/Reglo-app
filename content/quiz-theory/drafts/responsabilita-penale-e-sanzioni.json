@@ -1,0 +1,112 @@
+{
+  "topicSlug": "responsabilita-penale-e-sanzioni",
+  "chapterNumber": 23,
+  "title": "Responsabilità penale e sanzioni",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 222 cc. 1-2, art. 189 c. 8 e art. 128 cc. 1 e 1-ter (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 23002, 23003, 23004 per quando nasce e quando è esclusa la responsabilità penale, che le fonti salvate non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "regole generali di comportamento in caso di incidente (collocazione dei segnali di pericolo e segnalazione dell'incidente) ed eventuali misure di assistenza agli infortunati"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "rp-condanna",
+      "text": "Se da una violazione del Codice della strada derivano danni alle persone, il giudice con la sentenza di condanna applica le sanzioni amministrative pecuniarie previste e le sanzioni accessorie della sospensione o della revoca della patente.",
+      "source": "cds-art-222",
+      "ref": "art. 222 c. 1",
+      "quote": "Qualora da una violazione delle norme di cui al presente codice derivino danni alle persone, il giudice applica con la sentenza di condanna le sanzioni amministrative pecuniarie previste, nonché le sanzioni amministrative accessorie della sospensione o della revoca della patente."
+    },
+    {
+      "id": "rp-sospensione",
+      "text": "Quando dal fatto deriva una lesione personale colposa la sospensione della patente va da quindici giorni a tre mesi; con una lesione colposa grave o gravissima è fino a due anni; con l'omicidio colposo è fino a quattro anni.",
+      "source": "cds-art-222",
+      "ref": "art. 222 c. 2",
+      "quote": "Quando dal fatto derivi una lesione personale colposa la sospensione della patente è da quindici giorni a tre mesi. Quando dal fatto derivi una lesione personale colposa grave o gravissima la sospensione della patente è fino a due anni. Nel caso di omicidio colposo la sospensione è fino a quattro anni."
+    },
+    {
+      "id": "rp-revoca",
+      "text": "Alla condanna, o all'applicazione della pena su richiesta delle parti, per i reati degli articoli 589-bis e 590-bis del codice penale consegue la revoca della patente.",
+      "source": "cds-art-222",
+      "ref": "art. 222 c. 2",
+      "quote": "Alla condanna, ovvero all'applicazione della pena su richiesta delle parti a norma dell'articolo 444 del codice di procedura penale, per i reati di cui agli articoli 589-bis e 590-bis del codice penale consegue la revoca della patente di guida."
+    },
+    {
+      "id": "rp-revisione",
+      "text": "È sempre disposta la revisione della patente, cioè la visita medica presso la commissione medica locale o l'esame di idoneità, quando il conducente è stato coinvolto in un incidente stradale che ha causato lesioni gravi alle persone e gli è stata contestata una violazione del codice da cui consegue la sospensione della patente.",
+      "source": "cds-art-128",
+      "ref": "art. 128 cc. 1 e 1-ter",
+      "quote": "possono disporre che siano sottoposti a visita medica presso la commissione medica locale di cui all'art. 119, comma 4, o ad esame di idoneità i titolari di patente di guida … È sempre disposta la revisione della patente di guida di cui al comma 1 quando il conducente sia stato coinvolto in un incidente stradale se ha determinato lesioni gravi alle persone e a suo carico sia stata contestata la violazione di una delle disposizioni del presente codice da cui consegue l'applicazione della sanzione amministrativa accessoria della sospensione della patente di guida."
+    },
+    {
+      "id": "rp-no-arresto",
+      "text": "Il conducente che si ferma e, se serve, presta assistenza ai feriti, mettendosi subito a disposizione della polizia giudiziaria, quando dall'incidente deriva il delitto di lesioni personali colpose non è soggetto all'arresto previsto per la flagranza di reato.",
+      "source": "cds-art-189",
+      "ref": "art. 189 c. 8",
+      "quote": "Il conducente che si fermi e, occorrendo, presti assistenza a coloro che hanno subito danni alla persona, mettendosi immediatamente a disposizione degli organi di polizia giudiziaria, quando dall'incidente derivi il delitto di lesioni personali colpose, non è soggetto all'arresto stabilito per il caso di flagranza di reato."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "La responsabilità penale nasce quando un incidente diventa un reato previsto dal codice penale: per esempio se causi a qualcuno lesioni gravi o la morte (omicidio colposo). È personale: ne risponde chi guidava, non il proprietario del veicolo, nemmeno se il conducente non viene identificato."
+    },
+    {
+      "type": "heading",
+      "text": "Quando c'è reato"
+    },
+    {
+      "type": "text",
+      "text": "Non ogni infrazione al Codice della strada è un reato: molte si puniscono con una multa. Non basta che l'auto vada distrutta, e non ogni danno a persone o cose è un reato. Se senza volerlo hai rovinato solo delle cose, ne rispondi sul piano civile, non penale."
+    },
+    {
+      "type": "text",
+      "text": "Il reato manca anche quando la legge non considera il fatto un reato, o quando tutto dipende da una causa di forza maggiore, cioè da qualcosa che non potevi prevedere né evitare."
+    },
+    {
+      "type": "heading",
+      "text": "Cosa non lo cancella"
+    },
+    {
+      "type": "text",
+      "text": "Risarcire il danno, anche attraverso l'assicurazione, non cancella il reato. Neppure aver soccorso il ferito lo cancella."
+    },
+    {
+      "type": "text",
+      "text": "Fermarti però conta: se ti fermi, presti assistenza ai feriti e ti metti subito a disposizione della polizia, per le lesioni colpose non scatta l'arresto in flagranza. L'arresto quindi non è automatico."
+    },
+    {
+      "type": "heading",
+      "text": "Le conseguenze"
+    },
+    {
+      "type": "text",
+      "text": "Chi è responsabile può subire tutto insieme: le pene del codice penale, il risarcimento dei danni e, se ha violato il Codice della strada, anche le sue sanzioni. Se ci sono danni alle persone, il giudice nella condanna applica le multe previste e la sospensione o la revoca della patente."
+    },
+    {
+      "type": "text",
+      "text": "La sospensione va da 15 giorni a 3 mesi per una lesione colposa, fino a 2 anni se la lesione è grave o gravissima, fino a 4 anni per l'omicidio colposo. Per alcuni reati stradali del codice penale scatta la revoca."
+    },
+    {
+      "type": "text",
+      "text": "Con lesioni gravi e una violazione che porta alla sospensione arriva anche la revisione della patente: visita medica o nuovo esame. La revoca quindi non scatta in ogni caso, e chi conserva la patente guida le stesse categorie di prima, non solo quelle inferiori."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Il reato nasce da lesioni gravi o morte, non da ogni infrazione né da danni involontari alle sole cose.",
+        "Risarcire, far pagare l'assicurazione o soccorrere il ferito non cancella il reato.",
+        "Risponde penalmente chi guidava, non il proprietario al suo posto.",
+        "La patente può essere sospesa, revocata o sottoposta a revisione: la revoca non è automatica."
+      ]
+    }
+  ]
+}

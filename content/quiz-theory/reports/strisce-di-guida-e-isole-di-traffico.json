@@ -1,0 +1,121 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "strisce-di-guida-e-isole-di-traffico",
+  "checkedAt": "2026-12-18T21:28:17.087Z",
+  "blocksHash": "d5af29685fdb33e300b3289c1ac70cdd21f528be8ef6e137d55db8a9534eefe1",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 25,
+    "total": 25,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 9,
+    "total": 9,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-143",
+        "ref": "art. 143 c. 1",
+        "quote": "Le strisce di guida sulle intersezioni sono del tipo \"g\", di cui alla tabella dell'articolo 138, comma 3, sono curve, discontinue, di colore bianco e possono essere tracciate nelle aree di intersezione per guidare i veicoli in manovra secondo una corretta traiettoria",
+        "textHash": "afc4177e36809b646fb31c4aafdf82eb25c5b9ad41a5617820b9b8b49484fd93",
+        "found": true,
+        "claim": "sg-strisce-guida"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. b",
+        "quote": "per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione … i conducenti non devono imboccare l'altra strada contromano",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "sg-svolta-sinistra"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. a",
+        "quote": "per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "sg-svolta-destra"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 8",
+        "quote": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione.",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "sg-oltrepassare"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 1, 2",
+        "quote": "I segnali orizzontali, tracciati sulla strada … I segnali orizzontali si dividono in: … isole di traffico o di presegnalamento di ostacoli entro la carreggiata",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "sg-isole-segnale"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-150",
+        "ref": "art. 150 c. 1, 2",
+        "quote": "Le isole di traffico a raso sulla pavimentazione ed i triangoli di presegnalamento delle isole di traffico in rilievo devono essere evidenziati mediante zebrature … Le strisce delle zebrature devono essere di colore bianco, inclinate di almeno 45 rispetto alla corsia di marcia",
+        "textHash": "0ef22423f99f8242c95585614e8f752ab31002ce1c34087c0d1a4445b11ef073",
+        "found": true,
+        "claim": "sg-zebrature"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-150",
+        "ref": "art. 150 c. 4",
+        "quote": "Sulle zone di presegnalamento è vietata la sosta.",
+        "textHash": "0ef22423f99f8242c95585614e8f752ab31002ce1c34087c0d1a4445b11ef073",
+        "found": true,
+        "claim": "sg-sosta"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 2",
+        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "sg-precedenza-destra"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 8,
+    "total": 8,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 16039,
+    "outputTokens": 2364,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0979
+  }
+}

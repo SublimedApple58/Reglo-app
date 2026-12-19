@@ -1,0 +1,112 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "alt-dogana-polizia-e-stazione",
+  "checkedAt": "2026-12-18T20:22:41.508Z",
+  "blocksHash": "3a8140c5fce86481f4c8f369b729b3ed4cb920e56aba373255785164d1efd100",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 27,
+    "total": 27,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-123",
+        "ref": "art. 123 c. 1",
+        "quote": "I segnali di obbligo specifico sono: a) ALT - DOGANA b) ALT - POLIZIA c) ALT - STAZIONE.",
+        "textHash": "df0c561029266622c754b622f74692bd194174b7c28d563affa9aca519d4ee99",
+        "found": true,
+        "claim": "alt-specifici"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-121",
+        "ref": "art. 121 c. 1-2",
+        "quote": "I segnali di obbligo sono di forma circolare … quelli specifici hanno fondo bianco, bordo rosso e simbolo nero.",
+        "textHash": "7a9fc44d76e5059992d435971ac5c83a94ebb97738d5803c8f6f276da6806c4f",
+        "found": true,
+        "claim": "alt-forma"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-123",
+        "ref": "art. 123 c. 2",
+        "quote": "Il segnale ALT - DOGANA (fig. II.96) deve essere posto per segnalare un varco doganale al quale è obbligatorio fermarsi.",
+        "textHash": "df0c561029266622c754b622f74692bd194174b7c28d563affa9aca519d4ee99",
+        "found": true,
+        "claim": "alt-dogana"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-123",
+        "ref": "art. 123 c. 2",
+        "quote": "Il segnale ALT - DOGANA (fig. II.96) deve essere posto … Alle frontiere con i paesi aderenti alla Comunità Economica Europea il segnale va sostituito con quello riportato nelle figg. II.97/a e II.97/b.",
+        "textHash": "df0c561029266622c754b622f74692bd194174b7c28d563affa9aca519d4ee99",
+        "found": true,
+        "claim": "alt-dogana-ue"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-123",
+        "ref": "art. 123 c. 3",
+        "quote": "Il segnale ALT - POLIZIA (fig. II.98) deve essere posto per segnalare un posto di blocco stradale istituito da organi di polizia al quale è obbligatorio fermarsi.",
+        "textHash": "df0c561029266622c754b622f74692bd194174b7c28d563affa9aca519d4ee99",
+        "found": true,
+        "claim": "alt-polizia"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-123",
+        "ref": "art. 123 c. 3",
+        "quote": "Il segnale ALT - POLIZIA (fig. II.98) deve essere posto … Il segnale è di impiego mobile, deve essere posto a distanza opportuna dal posto di blocco … Il segnale deve essere ripetuto all'altezza del punto di arresto.",
+        "textHash": "df0c561029266622c754b622f74692bd194174b7c28d563affa9aca519d4ee99",
+        "found": true,
+        "claim": "alt-polizia-posa"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-123",
+        "ref": "art. 123 c. 4",
+        "quote": "Il segnale ALT - STAZIONE (fig. II.99) deve essere posto sulle autostrade e in corrispondenza degli accessi controllati per segnalare una stazione dove è obbligatorio fermarsi per le operazioni di pedaggio.",
+        "textHash": "df0c561029266622c754b622f74692bd194174b7c28d563affa9aca519d4ee99",
+        "found": true,
+        "claim": "alt-stazione"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 10,
+    "total": 10,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 18755,
+    "outputTokens": 3577,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1332
+  }
+}

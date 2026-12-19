@@ -1,0 +1,407 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T20:25:55.848Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 23534,
+    "outputTokens": 5230,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1868
+  },
+  "answers": [
+    {
+      "id": 92832,
+      "answer": "V",
+      "evidence": "Segnale: Direzioni consentite destra e sinistra (freccia che si divide a destra e a sinistra). Indica le uniche direzioni consentite: destra o sinistra. Diritto non puoi andare."
+    },
+    {
+      "id": 92833,
+      "answer": "V",
+      "evidence": "al prossimo incrocio svolti da una delle due parti, ma non prosegui diritto"
+    },
+    {
+      "id": 92834,
+      "answer": "V",
+      "evidence": "al prossimo incrocio svolti da una delle due parti, ma non prosegui diritto"
+    },
+    {
+      "id": 92835,
+      "answer": "V",
+      "evidence": "un segnale di obbligo e di prescrizione"
+    },
+    {
+      "id": 92836,
+      "answer": "V",
+      "evidence": "Diritto non puoi andare"
+    },
+    {
+      "id": 92837,
+      "answer": "V",
+      "evidence": "Indica le uniche direzioni consentite: destra o sinistra"
+    },
+    {
+      "id": 92838,
+      "answer": "V",
+      "evidence": "un segnale di obbligo e di prescrizione"
+    },
+    {
+      "id": 92839,
+      "answer": "F",
+      "evidence": "Non parla di precedenza, di sorpasso, di file"
+    },
+    {
+      "id": 92840,
+      "answer": "F",
+      "evidence": "Non parla di precedenza, di sorpasso, di file"
+    },
+    {
+      "id": 92841,
+      "answer": "F",
+      "evidence": "di doppio senso o di sensi unici"
+    },
+    {
+      "id": 92842,
+      "answer": "F",
+      "evidence": "Non confonderlo con i passaggi consentiti, dove le frecce puntano in basso | Le direzioni consentite riguardano invece le svolte."
+    },
+    {
+      "id": 92843,
+      "answer": "F",
+      "evidence": "Non confonderlo con i passaggi consentiti, dove le frecce puntano in basso | Le direzioni consentite riguardano invece le svolte."
+    },
+    {
+      "id": 92844,
+      "answer": "F",
+      "evidence": "non è un divieto, non è un'indicazione e non avvisa di un pericolo"
+    },
+    {
+      "id": 92845,
+      "answer": "F",
+      "evidence": "non è un divieto, non è un'indicazione e non avvisa di un pericolo"
+    },
+    {
+      "id": 92846,
+      "answer": "F",
+      "evidence": "Non parla di precedenza, di sorpasso, di file"
+    },
+    {
+      "id": 92847,
+      "answer": "V",
+      "evidence": "Indica le uniche direzioni consentite: destra o sinistra"
+    },
+    {
+      "id": 92848,
+      "answer": "V",
+      "evidence": "Indica le uniche direzioni consentite: destra o sinistra"
+    },
+    {
+      "id": 92849,
+      "answer": "V",
+      "evidence": "Diritto non puoi andare"
+    },
+    {
+      "id": 92850,
+      "answer": "V",
+      "evidence": "Scegli tu quale delle due direzioni prendere."
+    },
+    {
+      "id": 92851,
+      "answer": "F",
+      "evidence": "né di biforcazioni pericolose"
+    },
+    {
+      "id": 92852,
+      "answer": "F",
+      "evidence": "Non parla di precedenza, di sorpasso, di file"
+    },
+    {
+      "id": 92853,
+      "answer": "F",
+      "evidence": "Le direzioni consentite riguardano invece le svolte."
+    },
+    {
+      "id": 92854,
+      "answer": "F",
+      "evidence": "di doppio senso o di sensi unici"
+    },
+    {
+      "id": 92855,
+      "answer": "V",
+      "evidence": "Indica le uniche direzioni consentite: diritto o destra. A sinistra non puoi svoltare."
+    },
+    {
+      "id": 92856,
+      "answer": "V",
+      "evidence": "Indica le uniche direzioni consentite: diritto o destra"
+    },
+    {
+      "id": 92857,
+      "answer": "V",
+      "evidence": "A sinistra non puoi svoltare."
+    },
+    {
+      "id": 92858,
+      "answer": "V",
+      "evidence": "A sinistra non puoi svoltare."
+    },
+    {
+      "id": 92859,
+      "answer": "V",
+      "evidence": "Indica le uniche direzioni consentite: diritto o destra"
+    },
+    {
+      "id": 92860,
+      "answer": "V",
+      "evidence": "un segnale di obbligo e di prescrizione"
+    },
+    {
+      "id": 92861,
+      "answer": "V",
+      "evidence": "un segnale di obbligo e di prescrizione"
+    },
+    {
+      "id": 92862,
+      "answer": "F",
+      "evidence": "Non sei obbligato ad andare solo diritto né solo a destra."
+    },
+    {
+      "id": 92863,
+      "answer": "F",
+      "evidence": "Non sei obbligato ad andare solo diritto né solo a destra."
+    },
+    {
+      "id": 92864,
+      "answer": "F",
+      "evidence": "Le direzioni consentite riguardano invece le svolte."
+    },
+    {
+      "id": 92865,
+      "answer": "F",
+      "evidence": "non è un divieto, non è un'indicazione e non avvisa di un pericolo"
+    },
+    {
+      "id": 92866,
+      "answer": "F",
+      "evidence": "non è un divieto, non è un'indicazione e non avvisa di un pericolo"
+    },
+    {
+      "id": 92867,
+      "answer": "F",
+      "evidence": "di file, di corsie in più"
+    },
+    {
+      "id": 92868,
+      "answer": "V",
+      "evidence": "A sinistra non puoi svoltare."
+    },
+    {
+      "id": 92869,
+      "answer": "V",
+      "evidence": "puoi proseguire o svoltare a destra, non svoltare a sinistra"
+    },
+    {
+      "id": 92870,
+      "answer": "V",
+      "evidence": "puoi proseguire o svoltare a destra, non svoltare a sinistra"
+    },
+    {
+      "id": 92871,
+      "answer": "V",
+      "evidence": "Due frecce = due sole direzioni possibili, e scegli tu"
+    },
+    {
+      "id": 92872,
+      "answer": "F",
+      "evidence": "Non sei obbligato ad andare solo diritto né solo a destra."
+    },
+    {
+      "id": 92873,
+      "answer": "F",
+      "evidence": "Non sei obbligato ad andare solo diritto né solo a destra."
+    },
+    {
+      "id": 92874,
+      "answer": "F",
+      "evidence": "Non parla di precedenza"
+    },
+    {
+      "id": 92875,
+      "answer": "F",
+      "evidence": "Non dice come posizionarti: dipende da dove giri."
+    },
+    {
+      "id": 92876,
+      "answer": "F",
+      "evidence": "né di biforcazioni pericolose"
+    },
+    {
+      "id": 92877,
+      "answer": "V",
+      "evidence": "Indica le uniche direzioni consentite: diritto o sinistra. A destra non puoi svoltare."
+    },
+    {
+      "id": 92878,
+      "answer": "V",
+      "evidence": "A destra non puoi svoltare."
+    },
+    {
+      "id": 92879,
+      "answer": "V",
+      "evidence": "Indica le uniche direzioni consentite: diritto o sinistra"
+    },
+    {
+      "id": 92880,
+      "answer": "V",
+      "evidence": "A destra non puoi svoltare."
+    },
+    {
+      "id": 92881,
+      "answer": "V",
+      "evidence": "un segnale di obbligo e di prescrizione"
+    },
+    {
+      "id": 92882,
+      "answer": "V",
+      "evidence": "Lo trovi prima dell'incrocio, in città e fuori"
+    },
+    {
+      "id": 92883,
+      "answer": "F",
+      "evidence": "Indica le uniche direzioni consentite: diritto o sinistra"
+    },
+    {
+      "id": 92884,
+      "answer": "F",
+      "evidence": "Indica le uniche direzioni consentite: diritto o sinistra"
+    },
+    {
+      "id": 92885,
+      "answer": "F",
+      "evidence": "Le direzioni consentite riguardano invece le svolte."
+    },
+    {
+      "id": 92886,
+      "answer": "F",
+      "evidence": "Non parla di precedenza, di sorpasso | Le direzioni consentite riguardano invece le svolte."
+    },
+    {
+      "id": 92887,
+      "answer": "F",
+      "evidence": "non è un divieto, non è un'indicazione e non avvisa di un pericolo"
+    },
+    {
+      "id": 92888,
+      "answer": "F",
+      "evidence": "non è un divieto, non è un'indicazione e non avvisa di un pericolo"
+    },
+    {
+      "id": 92889,
+      "answer": "V",
+      "evidence": "puoi proseguire o svoltare a sinistra, non svoltare a destra"
+    },
+    {
+      "id": 92890,
+      "answer": "V",
+      "evidence": "puoi proseguire o svoltare a sinistra, non svoltare a destra"
+    },
+    {
+      "id": 92891,
+      "answer": "V",
+      "evidence": "Due frecce = due sole direzioni possibili, e scegli tu"
+    },
+    {
+      "id": 92892,
+      "answer": "F",
+      "evidence": "Non parla di precedenza"
+    },
+    {
+      "id": 92893,
+      "answer": "F",
+      "evidence": "Indica le uniche direzioni consentite: diritto o sinistra"
+    },
+    {
+      "id": 92894,
+      "answer": "F",
+      "evidence": "Indica le uniche direzioni consentite: diritto o sinistra"
+    },
+    {
+      "id": 92895,
+      "answer": "F",
+      "evidence": "né di biforcazioni pericolose"
+    },
+    {
+      "id": 92896,
+      "answer": "F",
+      "evidence": "Non dice come posizionarti: dipende da dove giri."
+    },
+    {
+      "id": 92897,
+      "answer": "F",
+      "evidence": "di file, di corsie in più"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2011,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

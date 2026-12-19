@@ -1,0 +1,131 @@
+{
+  "topicSlug": "casco",
+  "chapterNumber": 19,
+  "title": "Il casco",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 171 e 53 (snapshot Normattiva); D.Lgs. 59/2011 all. II punti 3.1.1 e 6.1.1; domande ministeriali dei codici 19005, 19009 per la cura del casco, che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 3.1.1",
+      "quote": "impiego del casco e di ulteriore abbigliamento protettivo di altro tipo, ove prescritto"
+    },
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 6.1.1",
+      "quote": "indossare correttamente il casco ed ulteriore abbigliamento protettivo di altro tipo, ove prescritto"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ca-obbligo",
+      "text": "Durante la marcia, conducenti e passeggeri di ciclomotori e motoveicoli devono indossare e tenere regolarmente allacciato un casco protettivo di tipo omologato.",
+      "source": "cds-art-171",
+      "ref": "art. 171 c. 1",
+      "quote": "Durante la marcia, ai conducenti e agli eventuali passeggeri di ciclomotori e motoveicoli è fatto obbligo di indossare e di tenere regolarmente allacciato un casco protettivo conforme ai tipi omologati"
+    },
+    {
+      "id": "ca-carrozzeria",
+      "text": "Sono esenti dall'obbligo del casco conducenti e passeggeri di ciclomotori e motoveicoli a tre o a quattro ruote dotati di carrozzeria chiusa.",
+      "source": "cds-art-171",
+      "ref": "art. 171 c. 1-bis lett. a",
+      "quote": "Sono esenti dall'obbligo di cui al comma 1 i conducenti e i passeggeri: a) di ciclomotori e motoveicoli a tre o a quattro ruote dotati di carrozzeria chiusa"
+    },
+    {
+      "id": "ca-cellula",
+      "text": "Sono esenti dall'obbligo del casco conducenti e passeggeri di ciclomotori e motocicli a due o a tre ruote dotati di cellula di sicurezza a prova di crash e di sistemi di ritenuta.",
+      "source": "cds-art-171",
+      "ref": "art. 171 c. 1-bis lett. b",
+      "quote": "Sono esenti dall'obbligo di cui al comma 1 i conducenti e i passeggeri: … di ciclomotori e motocicli a due o a tre ruote dotati di cellula di sicurezza a prova di crash, nonché di sistemi di ritenuta"
+    },
+    {
+      "id": "ca-quad",
+      "text": "I quadricicli a motore, veicoli a quattro ruote, sono motoveicoli.",
+      "source": "cds-art-53",
+      "ref": "art. 53 c. 1 lett. h",
+      "quote": "I motoveicoli sono veicoli a motore, a due, tre o quattro ruote, e si distinguono in: … quadricicli a motore: veicoli a quattro ruote"
+    },
+    {
+      "id": "ca-sanzione",
+      "text": "Chi viola l'obbligo del casco paga una sanzione amministrativa.",
+      "source": "cds-art-171",
+      "ref": "art. 171 c. 1-2",
+      "quote": "è fatto obbligo di indossare e di tenere regolarmente allacciato un casco protettivo … Chiunque viola le presenti norme è soggetto alla sanzione amministrativa del pagamento di una somma"
+    },
+    {
+      "id": "ca-fermo",
+      "text": "Alla sanzione segue il fermo amministrativo del veicolo per sessanta giorni.",
+      "source": "cds-art-171",
+      "ref": "art. 171 c. 3",
+      "quote": "Alla sanzione pecuniaria amministrativa prevista dal comma 2 consegue il fermo amministrativo del veicolo per sessanta giorni"
+    },
+    {
+      "id": "ca-non-omologati",
+      "text": "Chi produce o importa per venderli in Italia, o vende, caschi per motocicli o ciclomotori di tipo non omologato è soggetto a sanzione.",
+      "source": "cds-art-171",
+      "ref": "art. 171 c. 4",
+      "quote": "Chiunque importa o produce per la commercializzazione sul territorio nazionale e chi commercializza caschi protettivi per motocicli, motocarrozzette o ciclomotori di tipo non omologato e soggetto alla sanzione amministrativa"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Su un mezzo a due ruote la tua testa non ha niente intorno. Il casco serve proprio a questo: ridurre gli effetti di un urto alla testa se cadi o fai un incidente. Per questo, quando sei in marcia su un ciclomotore o su una moto, lo porti in testa e allacciato, e lo porta anche chi viaggia dietro di te."
+    },
+    {
+      "type": "heading",
+      "text": "Chi lo porta"
+    },
+    {
+      "type": "text",
+      "text": "Il casco lo devono portare, allacciato, chi guida e chi viaggia come passeggero su ciclomotori e moto. Non conta l'età: vale anche per i maggiorenni, per chi ha la patente B e per chi guida da anni. Non conta nemmeno il tragitto: anche per due passi, piano, in città, in una zona a 30 all'ora o con trenta gradi."
+    },
+    {
+      "type": "text",
+      "text": "Anche il quad è un motoveicolo: se non ha la carrozzeria, il casco ci vuole. Non lo porti solo sui mezzi a tre o quattro ruote con la carrozzeria chiusa e su quelli a due o tre ruote con una cellula di sicurezza a prova di urto e sistemi di ritenuta, come le cinture. Quindi non su ogni quadriciclo."
+    },
+    {
+      "type": "text",
+      "text": "Il casco deve essere di tipo omologato, anche per il ciclomotore: chi vende caschi non omologati viene punito. Se tu o il passeggero siete senza casco paghi una multa, il mezzo resta fermo per sessanta giorni e ti tolgono anche dei punti dalla patente."
+    },
+    {
+      "type": "heading",
+      "text": "Come indossarlo"
+    },
+    {
+      "type": "text",
+      "text": "Scegli la taglia giusta: un casco largo si sposta in un urto. Allaccialo bene ogni volta, non solo fuori città: un casco slacciato o messo male può volare via quando cadi e ti lascia esposto a ferite gravi."
+    },
+    {
+      "type": "text",
+      "text": "Il casco integrale copre anche mento e viso, quindi ti protegge il volto dai traumi. Va bene ovunque, anche nel traffico della città e sul ciclomotore. La visiera è utile: ripara occhi e viso da insetti e sassolini e deve farti vedere bene con ogni luce. Le prese d'aria del casco aiutano a non far appannare la visiera."
+    },
+    {
+      "type": "heading",
+      "text": "Come curarlo"
+    },
+    {
+      "type": "text",
+      "text": "Il casco invecchia: luce e calore col tempo lo rovinano, quindi non dura vent'anni. Puliscilo con detersivi delicati, non corrosivi. Niente benzina, acquaragia o altri solventi: anche quelli contenuti in vernici e colle possono indebolire la calotta esterna. Per questo non attaccarci adesivi qualsiasi."
+    },
+    {
+      "type": "text",
+      "text": "Dopo un urto forte cambia casco, anche se fuori non vedi ammaccature: dentro può essersi rotto. Una calotta crepata non si aggiusta con il nastro adesivo, nemmeno se la crepa è piccola. Anche la visiera rigata o rotta si cambia, non si ripara con lo scotch, neppure trasparente."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Su ciclomotori e moto il casco omologato lo portano conducente e passeggero, a ogni età e in ogni tragitto, sempre allacciato.",
+        "Il quad senza carrozzeria vuole il casco; niente casco solo con carrozzeria chiusa o cellula di sicurezza con ritenuta.",
+        "Mai benzina, solventi o adesivi qualsiasi: indeboliscono la calotta.",
+        "Dopo un urto forte, o se la visiera è rigata, si cambia: niente nastro adesivo."
+      ]
+    }
+  ]
+}

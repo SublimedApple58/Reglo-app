@@ -1,0 +1,94 @@
+{
+  "topicSlug": "impianto-di-scarico",
+  "chapterNumber": 25,
+  "title": "Impianto di scarico",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 78, 79 e 155 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.7; domande ministeriali del codice 25027 per compiti, manutenzione e riparazione dell'impianto di scarico, che le fonti non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.7",
+      "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni, pneumatici, luci e indicatori di direzione, catadiottri, specchietti retrovisori, parabrezza e tergicristalli, sistema di scarico"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sc-efficienza",
+      "text": "I veicoli a motore e i loro rimorchi in circolazione devono essere tenuti in condizioni di massima efficienza, tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti stabiliti.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 1",
+      "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti di cui al comma 2."
+    },
+    {
+      "id": "sc-silenziatore",
+      "text": "Il dispositivo silenziatore, quando è prescritto, deve essere tenuto in buone condizioni di efficienza e non deve essere alterato; chi viola questa disposizione è soggetto a una sanzione amministrativa pecuniaria.",
+      "source": "cds-art-155",
+      "ref": "art. 155 cc. 2 e 5",
+      "quote": "Il dispositivo silenziatore, qualora prescritto, deve essere tenuto in buone condizioni di efficienza e non deve essere alterato. … Chiunque viola le disposizioni del presente articolo è soggetto alla sanzione amministrativa del pagamento di una somma"
+    },
+    {
+      "id": "sc-visita-prova",
+      "text": "Chi circola con un veicolo a cui sono state apportate modifiche alle caratteristiche indicate nel certificato di omologazione o di approvazione e nella carta di circolazione, senza aver superato con esito favorevole la visita e prova prescritta, paga da 430 a 1.731 euro, e gli viene ritirata la carta di circolazione.",
+      "source": "cds-art-78",
+      "ref": "art. 78 cc. 3-4",
+      "quote": "Chiunque circola con un veicolo al quale siano state apportate modifiche alle caratteristiche indicate nel certificato di omologazione o di approvazione e nella carta di circolazione … e che non risulti abbia sostenuto, con esito favorevole, le prescritte visita e prova … è soggetto alla sanzione amministrativa del pagamento di una somma da € 430 a € 1.731. … Le violazioni suddette importano la sanzione amministrativa accessoria del ritiro della carta di circolazione"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "L'impianto di scarico manda fuori dal veicolo i gas di scarico, ma prima ne riduce temperatura, pressione e tossicità. Serve anche a ridurre la rumorosità del veicolo e l'inquinamento dell'aria causato dai gas di scarico."
+    },
+    {
+      "type": "heading",
+      "text": "Marmitta in ordine"
+    },
+    {
+      "type": "text",
+      "text": "Il veicolo va tenuto in massima efficienza, anche per contenere rumore e inquinamento. Il silenziatore, cioè la marmitta, quando è prescritto va tenuto in buone condizioni e non va alterato: chi non lo fa paga una sanzione. Nemmeno fuori dai centri abitati si circola senza silenziatore."
+    },
+    {
+      "type": "text",
+      "text": "Una marmitta deteriorata aumenta il rumore del veicolo e va sostituita con un'altra di tipo approvato per quel veicolo."
+    },
+    {
+      "type": "heading",
+      "text": "Riparazioni da evitare"
+    },
+    {
+      "type": "text",
+      "text": "Se il tubo di scarico si fora, non ripararlo avvolgendolo con lana di vetro e nastro isolante, anche se non pensi di sostituirlo a breve. La sostituzione del tubo di scarico non si fa da soli: ci si rivolge a un'officina autorizzata."
+    },
+    {
+      "type": "text",
+      "text": "L'impianto di scarico non va sostituito tutto a ogni cambio del lubrificante. E quello dei veicoli elettrici non ha bisogno di una manutenzione più frequente di quello dei veicoli con motore a scoppio."
+    },
+    {
+      "type": "heading",
+      "text": "Modifiche e sanzioni"
+    },
+    {
+      "type": "text",
+      "text": "Non puoi modificare l'impianto di scarico autocertificando che i consumi non aumentano. Chi circola con un veicolo modificato nelle caratteristiche scritte sul certificato di omologazione o di approvazione e sulla carta di circolazione, senza aver superato la visita e prova, paga da 430 a 1.731 euro e gli viene ritirata la carta di circolazione."
+    },
+    {
+      "type": "text",
+      "text": "Manomettere l'impianto di scarico comporta sanzioni anche se circoli solo nei centri urbani."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Lo scarico abbassa tossicità, pressione e temperatura dei gas e riduce rumore e inquinamento.",
+        "Marmitta deteriorata: più rumore, e si sostituisce con una di tipo approvato per quel veicolo.",
+        "Niente lana di vetro e nastro isolante, niente sostituzioni fai da te: officina autorizzata.",
+        "Senza silenziatore non si circola nemmeno fuori dai centri abitati; manomettere lo scarico comporta sanzioni anche in città."
+      ]
+    }
+  ]
+}

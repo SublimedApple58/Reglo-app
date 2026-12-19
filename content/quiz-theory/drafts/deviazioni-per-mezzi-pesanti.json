@@ -1,0 +1,121 @@
+{
+  "topicSlug": "deviazioni-per-mezzi-pesanti",
+  "chapterNumber": 9,
+  "title": "Deviazioni per i mezzi pesanti",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 30, 43, 118 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 09002, 09008 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "dv-giallo",
+      "text": "I segnali di pericolo o di indicazione usati per il segnalamento temporaneo hanno il fondo giallo.",
+      "source": "reg-art-30",
+      "ref": "art. 30 c. 2",
+      "quote": "I segnali di pericolo o di indicazione da utilizzare per il segnalamento temporaneo hanno colore di fondo giallo."
+    },
+    {
+      "id": "dv-cosa",
+      "text": "C'è una deviazione quando tutto il traffico o una parte viene spostato su un percorso diverso da quello normale; la deviazione può essere obbligatoria oppure facoltativa (itinerario raccomandato).",
+      "source": "reg-art-43",
+      "ref": "art. 43 c. 1",
+      "quote": "Si ha una deviazione di itinerario quando tutto il traffico o parte di esso viene trasferito su una sede diversa (itinerario deviato) dall'itinerario normale. Le deviazioni possono essere obbligatorie (deviazione vera e propria) oppure facoltative (itinerario raccomandato)."
+    },
+    {
+      "id": "dv-preavviso",
+      "text": "La deviazione si segnala con il preavviso di deviazione e con i segnali di direzione agli incroci.",
+      "source": "reg-art-43",
+      "ref": "art. 43 c. 2",
+      "quote": "PREAVVISO DI DEVIAZIONE (fig. II.405) da porre a 100 m sulla viabilità ordinaria … SEGNALI DI DIREZIONE da porre in corrispondenza delle intersezioni"
+    },
+    {
+      "id": "dv-limitazioni",
+      "text": "Se sul percorso normale ci sono limiti di sagoma o di massa, all'incrocio che precede il cantiere si mettono preavvisi di deviazione con i simboli di quei limiti, per indicare il percorso deviato.",
+      "source": "reg-art-43",
+      "ref": "art. 43 c. 2 lett. c",
+      "quote": "in caso di limitazioni di sagoma o di massa sull'itinerario normale, devono essere installati, alla intersezione che precede il cantiere, PREAVVISI DI DEVIAZIONE sui quali sono inseriti i simboli relativi alle limitazioni, per segnalare l'itinerario deviato"
+    },
+    {
+      "id": "dv-obbligatoria",
+      "text": "Una deviazione obbligatoria solo per alcune categorie di veicoli si segnala con il segnale di direzione obbligatoria.",
+      "source": "reg-art-43",
+      "ref": "art. 43 c. 2 lett. d",
+      "quote": "una deviazione obbligatoria solo per una o più particolari categorie di veicoli deve essere segnalata col segnale di DIREZIONE OBBLIGATORIA"
+    },
+    {
+      "id": "dv-consigliata",
+      "text": "Una deviazione facoltativa solo per alcune categorie di veicoli si segnala con il segnale di direzione consigliata.",
+      "source": "reg-art-43",
+      "ref": "art. 43 c. 2 lett. e",
+      "quote": "una deviazione facoltativa solo per una o più particolari categorie di veicoli deve essere segnalata col segnale di DIREZIONE CONSIGLIATA"
+    },
+    {
+      "id": "dv-massa",
+      "text": "Il segnale di transito vietato ai veicoli con massa superiore a un certo numero di tonnellate si riferisce alla massa effettiva del veicolo nel momento in cui passa.",
+      "source": "reg-art-118",
+      "ref": "art. 118 c. 1 lett. d e c. 3",
+      "quote": "il segnale TRANSITO VIETATO AI VEICOLI AVENTI UNA MASSA SUPERIORE A . TONNELLATE (fig. II.68) … I valori numerici inseriti nei segnali, di cui al comma 1, sono riferiti alle effettive dimensioni e alla massa del veicolo al momento del transito dello stesso."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Un cantiere può rendere un tratto di strada troppo stretto o troppo debole per i mezzi pesanti. Allora i camion vengono mandati su un altro percorso, mentre le auto proseguono. Questi cartelli hanno il fondo giallo perché sono temporanei, legati ai lavori."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/283.gif",
+      "name": "Preavviso di deviazione per Lucca: oltre 7 t (massa effettiva) si gira a destra e si aggira il tratto",
+      "explanation": "Preavviso di deviazione all'incrocio che precede il cantiere: il percorso disegnato è la deviazione per chi supera il limite di massa indicato."
+    },
+    {
+      "type": "heading",
+      "text": "Deviazione con limite di massa"
+    },
+    {
+      "type": "text",
+      "text": "Il cartello per Lucca lo trovi all'incrocio che precede il cantiere. Sulla strada diritta c'è il limite di 7 tonnellate: se il tuo veicolo pesa davvero più di 7 t mentre passi, non puoi proseguire diritto e devi seguire il giro a destra. Chi pesa meno, auto e camion leggeri compresi, va diritto."
+    },
+    {
+      "type": "text",
+      "text": "Il «7 t» è una massa, non una lunghezza in metri. Il cartello non vale per tutti i veicoli, non obbliga tutti a girare a destra e non parla di sorpasso."
+    },
+    {
+      "type": "heading",
+      "text": "Direzione consigliata"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/251.gif",
+      "name": "Direzione consigliata per autocarri oltre 3,5 t a pieno carico (freccia a destra), fondo giallo",
+      "explanation": "Segnale temporaneo di deviazione facoltativa: indica la direzione consigliata solo alla categoria di veicoli disegnata."
+    },
+    {
+      "type": "text",
+      "text": "Qui la deviazione è un consiglio, non un obbligo: la freccia indica la svolta consigliata agli autocarri oltre 3,5 tonnellate. Lo trovi nel punto della deviazione, all'incrocio prima del cantiere, e può essere preceduto da un preavviso."
+    },
+    {
+      "type": "text",
+      "text": "Non vieta di girare a sinistra, non obbliga gli autocarri a svoltare, non indica un'area di sosta, una discarica o un senso unico riservato ai camion."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Il limite in tonnellate vale per la massa effettiva del veicolo quando passa, e solo per chi lo supera.",
+        "Cartello giallo con freccia e camion: direzione consigliata, non obbligatoria.",
+        "Questi cartelli stanno all'incrocio che precede il cantiere."
+      ]
+    }
+  ]
+}

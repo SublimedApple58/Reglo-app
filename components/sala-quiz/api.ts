@@ -95,6 +95,8 @@ export type TheoryTopicSummary = {
   customized: boolean;
   progress: TheoryProgress;
   coverUrl: string | null;
+  /** Senza figura: chiave della scena di Aula disegnata ferma come miniatura. */
+  coverScene?: string | null;
 };
 
 export type TheoryChapter = {
@@ -114,6 +116,8 @@ export type TheoryBlock =
       type: "sign";
       r2Key: string;
       name: string;
+      /** Piano 008: una frase che spiega il segnale (si legge toccandolo). */
+      explanation?: string;
       figure?: { sourceId: string; ref: string };
       imageUrl: string | null;
     }
@@ -142,6 +146,8 @@ export type TheoryPage = {
   baseChanged: boolean;
   updatedAt: string | null;
   blocks: TheoryBlock[];
+  /** Piano 008: citazioni di regole e affermazioni, per le «Fonti» (assente sulle risposte vecchie). */
+  quotes?: TheorySourceRef[];
   sources: TheorySource[];
 };
 

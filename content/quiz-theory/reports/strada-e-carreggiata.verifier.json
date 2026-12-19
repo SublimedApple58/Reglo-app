@@ -1,0 +1,357 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:04:10.210Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 20899,
+    "outputTokens": 5194,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1744
+  },
+  "answers": [
+    {
+      "id": 90989,
+      "answer": "V",
+      "evidence": "Corsie interne per il sorpasso, anche in curva; niente inversione."
+    },
+    {
+      "id": 90990,
+      "answer": "V",
+      "evidence": "Una sola carreggiata a doppio senso: due corsie per ogni senso"
+    },
+    {
+      "id": 90991,
+      "answer": "V",
+      "evidence": "Corsie interne per il sorpasso, anche in curva; niente inversione."
+    },
+    {
+      "id": 90992,
+      "answer": "V",
+      "evidence": "Corsie interne per il sorpasso, anche in curva; niente inversione. | con la doppia striscia continua in mezzo non fai inversione"
+    },
+    {
+      "id": 90993,
+      "answer": "F",
+      "evidence": "Sorpassi a sinistra, nella corsia subito a sinistra di chi superi, mai a scelta da destra o da sinistra."
+    },
+    {
+      "id": 90994,
+      "answer": "F",
+      "evidence": "Viaggiare per file parallele è ammesso quando il traffico è così fitto da riempire tutte le corsie del tuo senso, o se lo dicono gli agenti: non sempre."
+    },
+    {
+      "id": 90995,
+      "answer": "F",
+      "evidence": "se chi ti segue ha già cominciato a sorpassare, aspetti"
+    },
+    {
+      "id": 90996,
+      "answer": "V",
+      "evidence": "Per ogni senso: destra per la marcia normale, centro e sinistra per il sorpasso."
+    },
+    {
+      "id": 90997,
+      "answer": "V",
+      "evidence": "Una sola carreggiata a doppio senso con tre corsie per ogni senso."
+    },
+    {
+      "id": 90998,
+      "answer": "V",
+      "evidence": "Per ogni senso: destra per la marcia normale, centro e sinistra per il sorpasso."
+    },
+    {
+      "id": 90999,
+      "answer": "V",
+      "evidence": "Una sola carreggiata a doppio senso con tre corsie per ogni senso."
+    },
+    {
+      "id": 91000,
+      "answer": "F",
+      "evidence": "Per ogni senso: destra per la marcia normale, centro e sinistra per il sorpasso."
+    },
+    {
+      "id": 91001,
+      "answer": "F",
+      "evidence": "Per ogni senso: destra per la marcia normale, centro e sinistra per il sorpasso."
+    },
+    {
+      "id": 91003,
+      "answer": "F",
+      "evidence": "Per ogni senso: destra per la marcia normale, centro e sinistra per il sorpasso."
+    },
+    {
+      "id": 91004,
+      "answer": "V",
+      "evidence": "Tre carreggiate divise da due spartitraffico verdi"
+    },
+    {
+      "id": 91005,
+      "answer": "V",
+      "evidence": "due corsie in ciascuna laterale e quattro nella centrale, otto corsie in tutto."
+    },
+    {
+      "id": 91006,
+      "answer": "V",
+      "evidence": "Di norma ognuna delle due laterali ha un senso solo, la centrale li ha tutti e due."
+    },
+    {
+      "id": 91007,
+      "answer": "V",
+      "evidence": "Di norma ognuna delle due laterali ha un senso solo, la centrale li ha tutti e due."
+    },
+    {
+      "id": 91008,
+      "answer": "V",
+      "evidence": "Con le carreggiate separate puoi sorpassare anche in curva."
+    },
+    {
+      "id": 91009,
+      "answer": "F",
+      "evidence": "Tre carreggiate divise da due spartitraffico verdi"
+    },
+    {
+      "id": 91010,
+      "answer": "F",
+      "evidence": "nella figura con il verde sono tre carreggiate e otto corsie"
+    },
+    {
+      "id": 91011,
+      "answer": "F",
+      "evidence": "Di norma ognuna delle due laterali ha un senso solo, la centrale li ha tutti e due."
+    },
+    {
+      "id": 91012,
+      "answer": "F",
+      "evidence": "due corsie in ciascuna laterale e quattro nella centrale, otto corsie in tutto."
+    },
+    {
+      "id": 91014,
+      "answer": "F",
+      "evidence": "Nelle laterali non fai inversione: andresti contromano."
+    },
+    {
+      "id": 91110,
+      "answer": "V",
+      "evidence": "può essere divisa in più carreggiate"
+    },
+    {
+      "id": 91111,
+      "answer": "V",
+      "evidence": "ne fanno parte anche i marciapiedi, le banchine e le piste ciclabili"
+    },
+    {
+      "id": 91112,
+      "answer": "V",
+      "evidence": "Una strada può avere un solo senso di marcia o tutti e due"
+    },
+    {
+      "id": 91113,
+      "answer": "V",
+      "evidence": "Una strada può avere un solo senso di marcia o tutti e due"
+    },
+    {
+      "id": 91114,
+      "answer": "V",
+      "evidence": "spazio aperto al pubblico dove si muovono pedoni, veicoli e animali"
+    },
+    {
+      "id": 91115,
+      "answer": "F",
+      "evidence": "ne fanno parte anche i marciapiedi, le banchine e le piste ciclabili"
+    },
+    {
+      "id": 91116,
+      "answer": "F",
+      "evidence": "dove si muovono pedoni, veicoli e animali: non solo auto e moto"
+    },
+    {
+      "id": 91117,
+      "answer": "F",
+      "evidence": "spazio aperto al pubblico dove si muovono pedoni, veicoli e animali"
+    },
+    {
+      "id": 91118,
+      "answer": "F",
+      "evidence": "ne fanno parte anche i marciapiedi, le banchine e le piste ciclabili"
+    },
+    {
+      "id": 91119,
+      "answer": "F",
+      "evidence": "Non è solo l'asfalto: ne fanno parte anche i marciapiedi, le banchine e le piste ciclabili."
+    },
+    {
+      "id": 91134,
+      "answer": "V",
+      "evidence": "Anche la carreggiata può avere un senso solo o due."
+    },
+    {
+      "id": 91135,
+      "answer": "V",
+      "evidence": "Anche la carreggiata può avere un senso solo o due."
+    },
+    {
+      "id": 91136,
+      "answer": "V",
+      "evidence": "È composta da una o più corsie"
+    },
+    {
+      "id": 91137,
+      "answer": "V",
+      "evidence": "Banchine, marciapiedi, piste ciclabili e piazzole stanno fuori dalla carreggiata"
+    },
+    {
+      "id": 91138,
+      "answer": "V",
+      "evidence": "Banchine, marciapiedi, piste ciclabili e piazzole stanno fuori dalla carreggiata"
+    },
+    {
+      "id": 91139,
+      "answer": "V",
+      "evidence": "La carreggiata è la parte della strada fatta per far scorrere i veicoli."
+    },
+    {
+      "id": 91140,
+      "answer": "F",
+      "evidence": "La carreggiata è la parte della strada fatta per far scorrere i veicoli."
+    },
+    {
+      "id": 91141,
+      "answer": "F",
+      "evidence": "La carreggiata serve a circolare, non a sostare."
+    },
+    {
+      "id": 91142,
+      "answer": "F",
+      "evidence": "La carreggiata serve a circolare, non a sostare."
+    },
+    {
+      "id": 91143,
+      "answer": "F",
+      "evidence": "La carreggiata è la parte della strada fatta per far scorrere i veicoli."
+    },
+    {
+      "id": 91144,
+      "answer": "F",
+      "evidence": "Banchine, marciapiedi, piste ciclabili e piazzole stanno fuori dalla carreggiata"
+    },
+    {
+      "id": 91145,
+      "answer": "V",
+      "evidence": "Dentro la carreggiata ci sono le corsie di marcia e quelle di sorpasso"
+    },
+    {
+      "id": 91146,
+      "answer": "V",
+      "evidence": "gli attraversamenti pedonali e ciclabili dentro"
+    },
+    {
+      "id": 91147,
+      "answer": "V",
+      "evidence": "gli attraversamenti pedonali e ciclabili dentro"
+    },
+    {
+      "id": 91148,
+      "answer": "V",
+      "evidence": "Dentro la carreggiata ci sono le corsie di marcia e quelle di sorpasso"
+    },
+    {
+      "id": 91150,
+      "answer": "F",
+      "evidence": "Banchine, marciapiedi, piste ciclabili e piazzole stanno fuori dalla carreggiata"
+    },
+    {
+      "id": 91151,
+      "answer": "F",
+      "evidence": "Banchine, marciapiedi, piste ciclabili e piazzole stanno fuori dalla carreggiata"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1014,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1015,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1016,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

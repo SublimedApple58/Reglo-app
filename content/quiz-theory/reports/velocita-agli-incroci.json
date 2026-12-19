@@ -1,59 +1,85 @@
 {
-  "gate": "gate-v1",
+  "gate": "gate-v2",
+  "topicSlug": "velocita-agli-incroci",
+  "checkedAt": "2026-12-18T17:11:56.729Z",
+  "blocksHash": "8cd5253743efaa5a795143fa83c41e241a16bb43268673ea94c26c59d9fdf85a",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
-  "quotes": {
-    "found": 3,
-    "items": [
-      {
-        "ref": "CdS art. 145 c. 1",
-        "found": true,
-        "index": 1,
-        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti.",
-        "source": "cds-art-145",
-        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32"
-      },
-      {
-        "ref": "CdS art. 141 c. 3",
-        "found": true,
-        "index": 2,
-        "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni",
-        "source": "cds-art-141",
-        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0"
-      },
-      {
-        "ref": "all. II punto 2.1.1",
-        "found": true,
-        "index": null,
-        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
-        "source": "dlgs-59-2011-all-2",
-        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910"
-      }
-    ],
-    "total": 3
-  },
-  "support": {
-    "ok": 2,
-    "total": 2,
-    "notSupported": []
-  },
-  "failures": [],
-  "checkedAt": "2026-12-17T00:02:55.360Z",
   "questions": {
     "ok": 6,
     "total": 6,
+    "threshold": 0.9,
     "misses": []
   },
-  "structure": [],
-  "topicSlug": "velocita-agli-incroci",
-  "blocksHash": "0cafdbf2f9c8b3376981c7925767dd0ac90fcff5abf00eb082e0df3403afa592",
-  "verifiedBy": "openai:gpt-5.5-2026-04-23/verifier-v3",
-  "hintOverlap": {
-    "examples": [],
-    "sharedEightWordSequences": 0
+  "quotes": {
+    "found": 5,
+    "total": 5,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 1",
+        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "vi-prudenza"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 3",
+        "quote": "In particolare, il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "vi-regolare"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 2",
+        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "vi-precedenza"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 1",
+        "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali, i 90 km/h per le strade extraurbane secondarie",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true,
+        "claim": "vi-limiti-italia"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
   },
+  "support": {
+    "ok": 4,
+    "total": 4,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 1690,
-    "outputTokens": 400
+    "inputTokens": 6740,
+    "outputTokens": 959,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0457
   }
 }

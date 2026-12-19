@@ -1,0 +1,110 @@
+{
+  "topicSlug": "percorso-animali-da-sella-e-da-soma",
+  "chapterNumber": 4,
+  "title": "Percorso per animali da sella e da soma",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento art. 122; CdS artt. 39, 47 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 04035, 04036 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "as-categorie",
+      "text": "I segnali di pericolo preavvisano l'esistenza di pericoli; i segnali di obbligo sono invece segnali di prescrizione, che rendono noti obblighi, divieti e limitazioni.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. A e B",
+      "quote": "segnali di pericolo: preavvisano l'esistenza di pericoli … segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: … c) segnali di obbligo"
+    },
+    {
+      "id": "as-obbligo",
+      "text": "Il segnale percorso riservato ai quadrupedi da soma o da sella è un segnale di obbligo generico di circolazione riservata.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 1 lett. g, c. 9 lett. d",
+      "quote": "I segnali di obbligo generico sono: … CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI. … Tali segnali sono: … il segnale PERCORSO RISERVATO AI QUADRUPEDI DA SOMA O DA SELLA (fig. II.94)"
+    },
+    {
+      "id": "as-riservata",
+      "text": "Questi segnali indicano che la strada o parte di essa è riservata alla sola categoria di utenti prevista, mentre è vietata alle altre.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 9",
+      "quote": "I segnali di CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI il cui simbolo è in essi contenuto indicano che la strada o parte di essa è riservata alla sola categoria di utenti prevista mentre è vietata alle altre"
+    },
+    {
+      "id": "as-inizio",
+      "text": "Il segnale percorso riservato ai quadrupedi da soma o da sella si mette all'inizio di una pista o di un passaggio particolare.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 9 lett. d",
+      "quote": "il segnale PERCORSO RISERVATO AI QUADRUPEDI DA SOMA O DA SELLA (fig. II.94) che deve essere posto all'inizio di una pista o di un passaggio particolare"
+    },
+    {
+      "id": "as-fine",
+      "text": "La fine dell'obbligo di questi segnali si indica con lo stesso segnale barrato obliquamente da una fascia rossa.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 10",
+      "quote": "La fine dell'obbligo dei segnali di cui al comma 9 deve essere indicata con analogo segnale barrato obliquamente da una fascia rossa"
+    },
+    {
+      "id": "as-veicoli",
+      "text": "Velocipedi, veicoli a trazione animale, ciclomotori, motoveicoli e autoveicoli sono tutti veicoli.",
+      "source": "cds-art-47",
+      "ref": "art. 47 c. 1",
+      "quote": "I veicoli si classificano, ai fini del presente codice, come segue: … b) veicoli a trazione animale; c) velocipedi; … e) ciclomotori; f) motoveicoli; g) autoveicoli"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Gli animali da sella sono quelli che si cavalcano, come il cavallo con il cavaliere disegnato nel segnale. Gli animali da soma sono quelli che portano carichi sul dorso, come muli e asini. Per loro ci sono piste o passaggi riservati, aperti e chiusi da due segnali tondi blu."
+    },
+    {
+      "type": "heading",
+      "text": "L'inizio del percorso"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/116.gif",
+      "name": "Percorso riservato ai quadrupedi da soma o da sella (cavallo con cavaliere)",
+      "explanation": "Messo all'inizio di una pista o di un passaggio riservato agli animali da soma o da sella: agli altri è vietato."
+    },
+    {
+      "type": "text",
+      "text": "È un segnale di obbligo, non di pericolo: il cerchio blu non avvisa di animali vaganti, non ti chiede di dare la precedenza a cavalli che attraversano e non sta lì perché c'è una scuola di equitazione. Ti dice che la pista è riservata agli animali da sella e da soma."
+    },
+    {
+      "type": "text",
+      "text": "Riservata vuol dire vietata a tutti gli altri. Nessun veicolo ci entra: né auto e moto, né i veicoli elettrici, né le biciclette, che sono veicoli anche loro. Gli animali da sella e da soma invece ci passano: il segnale non li vieta, è fatto per loro."
+    },
+    {
+      "type": "heading",
+      "text": "La fine del percorso"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/117.gif",
+      "name": "Fine del percorso riservato ai quadrupedi da soma o da sella",
+      "explanation": "Lo stesso segnale barrato da una fascia rossa: indica la fine del percorso riservato agli animali da soma o da sella."
+    },
+    {
+      "type": "text",
+      "text": "La fascia rossa vuol dire «fine»: lì termina il percorso per gli animali da sella e da soma, insieme. Non è la fine di un tratto vietato ai cavalli, non riguarda solo i cavalli da corsa, non annuncia un ippodromo e non vieta niente ai carri trainati da animali."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Cerchio blu col cavaliere = percorso riservato ad animali da sella e da soma, non un pericolo.",
+        "Vietato a tutti i veicoli, biciclette ed elettrici compresi.",
+        "Con la fascia rossa il percorso riservato finisce: non è un divieto."
+      ]
+    }
+  ]
+}

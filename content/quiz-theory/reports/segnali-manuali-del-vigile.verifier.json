@@ -1,0 +1,262 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:43:29.048Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 25244,
+    "outputTokens": 3578,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1607
+  },
+  "answers": [
+    {
+      "id": 93831,
+      "answer": "V",
+      "evidence": "Segnale: Vigile di fronte a te con le braccia tese in orizzontale. Le sue braccia indicano una direzione che incrocia la tua: per te è arresto."
+    },
+    {
+      "id": 93832,
+      "answer": "V",
+      "evidence": "è come il rosso: ti fermi prima della linea di arresto"
+    },
+    {
+      "id": 93833,
+      "answer": "V",
+      "evidence": "non giri a destra né a sinistra"
+    },
+    {
+      "id": 93834,
+      "answer": "V",
+      "evidence": "Non attraversi l'incrocio"
+    },
+    {
+      "id": 93835,
+      "answer": "V",
+      "evidence": "non giri a destra né a sinistra"
+    },
+    {
+      "id": 93836,
+      "answer": "V",
+      "evidence": "vigile di fronte o di spalle = rosso"
+    },
+    {
+      "id": 93837,
+      "answer": "F",
+      "evidence": "non giri a destra né a sinistra, neanche dando la precedenza ai pedoni"
+    },
+    {
+      "id": 93838,
+      "answer": "F",
+      "evidence": "è come il rosso: ti fermi prima della linea di arresto"
+    },
+    {
+      "id": 93839,
+      "answer": "F",
+      "evidence": "Li esegui subito, senza suonare e senza discutere"
+    },
+    {
+      "id": 93840,
+      "answer": "F",
+      "evidence": "non giri a destra né a sinistra"
+    },
+    {
+      "id": 93841,
+      "answer": "F",
+      "evidence": "vigile di fronte o di spalle = rosso"
+    },
+    {
+      "id": 93842,
+      "answer": "V",
+      "evidence": "apre la strada a chi viaggia nella direzione delle braccia"
+    },
+    {
+      "id": 93843,
+      "answer": "V",
+      "evidence": "sia che arrivi dalla sua destra sia dalla sua sinistra | puoi anche svoltare a destra"
+    },
+    {
+      "id": 93844,
+      "answer": "V",
+      "evidence": "è come il verde: passi, con prudenza"
+    },
+    {
+      "id": 93845,
+      "answer": "V",
+      "evidence": "Braccia parallele alla tua strada = verde"
+    },
+    {
+      "id": 93846,
+      "answer": "F",
+      "evidence": "Con il verde del vigile non sei obbligato ad andare diritto"
+    },
+    {
+      "id": 93847,
+      "answer": "F",
+      "evidence": "passi, con prudenza, sia che arrivi dalla sua destra sia dalla sua sinistra"
+    },
+    {
+      "id": 93848,
+      "answer": "F",
+      "evidence": "non c'è nessun motivo di fermarti alla striscia o dopo le strisce pedonali"
+    },
+    {
+      "id": 93849,
+      "answer": "F",
+      "evidence": "Braccia parallele alla tua strada = verde"
+    },
+    {
+      "id": 93850,
+      "answer": "V",
+      "evidence": "Il braccio alzato è il giallo"
+    },
+    {
+      "id": 93851,
+      "answer": "V",
+      "evidence": "Se sei già dentro l'incrocio, lo liberi in fretta."
+    },
+    {
+      "id": 93852,
+      "answer": "V",
+      "evidence": "Se puoi fermarti senza pericolo, ti fermi prima dell'incrocio."
+    },
+    {
+      "id": 93853,
+      "answer": "F",
+      "evidence": "vale per tutti, non solo per chi svolta"
+    },
+    {
+      "id": 93854,
+      "answer": "F",
+      "evidence": "Non è un ordine di fermarsi in ogni caso."
+    },
+    {
+      "id": 93855,
+      "answer": "F",
+      "evidence": "Significa attenzione, arresto per tutti, tranne chi non può più fermarsi in sicurezza o è già dentro l'incrocio."
+    },
+    {
+      "id": 93856,
+      "answer": "F",
+      "evidence": "Il braccio alzato è il giallo, e vale per tutti"
+    },
+    {
+      "id": 93857,
+      "answer": "F",
+      "evidence": "Il braccio alzato è il giallo"
+    },
+    {
+      "id": 93858,
+      "answer": "V",
+      "evidence": "apre la strada a chi arriva dalla sua sinistra: puoi andare diritto, svoltare a destra e anche a sinistra"
+    },
+    {
+      "id": 93859,
+      "answer": "V",
+      "evidence": "Chi arriva dalla sua destra, cioè in senso contrario, è fermo."
+    },
+    {
+      "id": 93860,
+      "answer": "V",
+      "evidence": "Chi arriva dalle sue spalle non va né diritto né a destra."
+    },
+    {
+      "id": 93861,
+      "answer": "V",
+      "evidence": "puoi andare diritto, svoltare a destra e anche a sinistra"
+    },
+    {
+      "id": 93862,
+      "answer": "V",
+      "evidence": "puoi andare diritto, svoltare a destra e anche a sinistra"
+    },
+    {
+      "id": 93863,
+      "answer": "F",
+      "evidence": "Chi arriva dalla sua destra, cioè in senso contrario, è fermo."
+    },
+    {
+      "id": 93864,
+      "answer": "F",
+      "evidence": "Chi arriva dalle sue spalle non va né diritto né a destra."
+    },
+    {
+      "id": 93865,
+      "answer": "F",
+      "evidence": "Chi arriva dalla sua destra, cioè in senso contrario, è fermo."
+    },
+    {
+      "id": 93866,
+      "answer": "F",
+      "evidence": "Chi arriva dalla sua destra, cioè in senso contrario, è fermo."
+    },
+    {
+      "id": 93867,
+      "answer": "F",
+      "evidence": "chi arriva dalla sua sinistra può andare in tutte le direzioni"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2011,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

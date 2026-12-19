@@ -1,275 +1,275 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-17T01:06:04.272Z",
+  "checkedAt": "2026-12-18T17:18:48.904Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 21467,
-    "outputTokens": 3096,
+    "inputTokens": 19551,
+    "outputTokens": 3665,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.1372
+    "listCostUsd": 0.1407
   },
   "answers": [
     {
       "id": 95716,
       "answer": "V",
-      "evidence": "Il tram ha la precedenza sugli altri e passa per primo."
+      "evidence": "Quindi il tram passa per primo"
     },
     {
       "id": 95717,
       "answer": "V",
-      "evidence": "Tutti devono usare prudenza."
+      "evidence": "usi la massima prudenza, anche se hai la precedenza"
     },
     {
       "id": 95718,
       "answer": "V",
-      "evidence": "O ha A alla sua destra: aspetta il tram e che A si porti al centro, poi passa."
+      "evidence": "Ordine: tram, A si porta al centro, O, M, poi A finisce la svolta."
     },
     {
       "id": 95719,
       "answer": "V",
-      "evidence": "Il tram ha la precedenza sugli altri e passa per primo."
+      "evidence": "Ordine: tram, A si porta al centro, O, M, poi A finisce la svolta."
     },
     {
       "id": 95720,
       "answer": "V",
-      "evidence": "M ha O a destra: aspetta il transito di O"
+      "evidence": "M ha O a destra: lo aspetta"
     },
     {
       "id": 95721,
       "answer": "F",
-      "evidence": "aspetta il transito di O, quindi non passa insieme al tram"
+      "evidence": "M ha O a destra: lo aspetta, quindi non passa insieme al tram."
     },
     {
       "id": 95722,
       "answer": "F",
-      "evidence": "A non ha la destra libera: deve dare la precedenza al tram e anche a M."
+      "evidence": "A non ha la destra libera"
     },
     {
       "id": 95723,
       "answer": "F",
-      "evidence": "O non dà la precedenza a M (gli arriva da sinistra) e non aspetta tutti."
+      "evidence": "O ha A a destra e non aspetta M, che gli arriva da sinistra."
     },
     {
       "id": 95724,
       "answer": "F",
-      "evidence": "O non dà la precedenza a M (gli arriva da sinistra) e non aspetta tutti."
+      "evidence": "Ordine: tram, A si porta al centro, O, M, poi A finisce la svolta."
     },
     {
       "id": 95725,
       "answer": "F",
-      "evidence": "A non ha la destra libera: deve dare la precedenza al tram e anche a M."
+      "evidence": "dal centro aspetta il tram e M, che gli arrivano di fronte"
     },
     {
       "id": 95726,
       "answer": "F",
-      "evidence": "O non dà la precedenza a M (gli arriva da sinistra)"
+      "evidence": "O ha A a destra e non aspetta M, che gli arriva da sinistra."
     },
     {
       "id": 95854,
       "answer": "V",
-      "evidence": "Il tram passa per primo. Poi passano insieme L e A"
+      "evidence": "Ordine: T, poi L e A insieme, infine C."
     },
     {
       "id": 95855,
       "answer": "V",
-      "evidence": "Ordine: T, poi L e A, poi C."
+      "evidence": "Ordine: T, poi L e A insieme, infine C."
     },
     {
       "id": 95914,
       "answer": "V",
-      "evidence": "Il tram passa per primo e non aspetta né O né A."
+      "evidence": "A ha O alla sua destra. Ordine: T, O, A."
     },
     {
       "id": 95915,
       "answer": "V",
-      "evidence": "A ha O alla sua destra: deve attendere il transito di O."
+      "evidence": "A ha O alla sua destra. Ordine: T, O, A."
     },
     {
       "id": 95916,
       "answer": "V",
-      "evidence": "O deve attendere il transito del tram, poi passa prima di A."
+      "evidence": "A ha O alla sua destra. Ordine: T, O, A."
     },
     {
       "id": 95917,
       "answer": "V",
-      "evidence": "Ordine: T, O, A."
+      "evidence": "A ha O alla sua destra. Ordine: T, O, A."
     },
     {
       "id": 95918,
       "answer": "V",
-      "evidence": "O deve attendere il transito del tram, poi passa prima di A."
+      "evidence": "A ha O alla sua destra. Ordine: T, O, A."
     },
     {
       "id": 95919,
       "answer": "F",
-      "evidence": "Il tram passa per primo e non aspetta né O né A."
+      "evidence": "A ha O alla sua destra. Ordine: T, O, A."
     },
     {
       "id": 95920,
       "answer": "F",
-      "evidence": "O non aspetta A."
+      "evidence": "A ha O alla sua destra. Ordine: T, O, A."
     },
     {
       "id": 95921,
       "answer": "F",
-      "evidence": "Il tram passa per primo e non aspetta né O né A."
+      "evidence": "A ha O alla sua destra. Ordine: T, O, A."
     },
     {
       "id": 95922,
       "answer": "F",
-      "evidence": "Ordine: T, O, A."
+      "evidence": "A ha O alla sua destra. Ordine: T, O, A."
     },
     {
       "id": 95923,
       "answer": "F",
-      "evidence": "A e T non passano insieme: A aspetta O, che aspetta il tram."
+      "evidence": "A ha O alla sua destra. Ordine: T, O, A."
     },
     {
       "id": 95967,
       "answer": "V",
-      "evidence": "A deve dare la precedenza al tram e a B, che gli arriva da destra."
+      "evidence": "A ha B a destra, C ha A a destra. Ordine: T e B insieme, A, C."
     },
     {
       "id": 95968,
       "answer": "V",
-      "evidence": "A ha la precedenza su C, che passa per ultimo."
+      "evidence": "A ha B a destra, C ha A a destra. Ordine: T e B insieme, A, C."
     },
     {
       "id": 95969,
       "answer": "V",
-      "evidence": "Ordine: T e B insieme, poi A, poi C."
+      "evidence": "Ordine: T e B insieme, A, C."
     },
     {
       "id": 95970,
       "answer": "V",
-      "evidence": "T e B possono passare insieme, per primi."
+      "evidence": "Ordine: T e B insieme, A, C."
     },
     {
       "id": 95971,
       "answer": "V",
-      "evidence": "A ha la precedenza su C, che passa per ultimo."
+      "evidence": "Ordine: T e B insieme, A, C."
     },
     {
       "id": 95972,
       "answer": "F",
-      "evidence": "T e C non passano insieme, e nemmeno T, B e C."
+      "evidence": "Ordine: T e B insieme, A, C."
     },
     {
       "id": 95973,
       "answer": "F",
-      "evidence": "Ordine: T e B insieme, poi A, poi C."
+      "evidence": "Ordine: T e B insieme, A, C."
     },
     {
       "id": 95974,
       "answer": "F",
-      "evidence": "A ha la precedenza su C, che passa per ultimo."
+      "evidence": "Ordine: T e B insieme, A, C."
     },
     {
       "id": 95975,
       "answer": "F",
-      "evidence": "T e C non passano insieme, e nemmeno T, B e C."
+      "evidence": "Ordine: T e B insieme, A, C."
     },
     {
       "id": 95976,
       "answer": "F",
-      "evidence": "B non dà la precedenza ad A."
+      "evidence": "B da sinistra va diritto, con la destra libera"
     },
     {
       "id": 96050,
       "answer": "V",
-      "evidence": "Il tram passa per primo, anche se l'autobus fa un servizio pubblico di linea"
+      "evidence": "l'autobus di linea M sale e svolta a sinistra, con P a destra. Ordine: T, P, M."
     },
     {
       "id": 96051,
       "answer": "V",
-      "evidence": "Ordine: T, P, M."
+      "evidence": "l'autobus di linea M sale e svolta a sinistra, con P a destra. Ordine: T, P, M."
     },
     {
       "id": 96052,
       "answer": "V",
-      "evidence": "M ha P alla sua destra: passa dopo P, per ultimo."
+      "evidence": "l'autobus di linea M sale e svolta a sinistra, con P a destra. Ordine: T, P, M."
     },
     {
       "id": 96053,
       "answer": "F",
-      "evidence": "l'autobus M non ha la precedenza per questo"
+      "evidence": "Il servizio pubblico non dà la precedenza: anche l'autobus di linea aspetta il tram."
     },
     {
       "id": 96054,
       "answer": "F",
-      "evidence": "Non è giusto l'ordine T, M, P."
+      "evidence": "l'autobus di linea M sale e svolta a sinistra, con P a destra. Ordine: T, P, M."
     },
     {
       "id": 96055,
       "answer": "F",
-      "evidence": "Il tram passa per primo, anche se l'autobus fa un servizio pubblico di linea"
+      "evidence": "Il servizio pubblico non dà la precedenza: anche l'autobus di linea aspetta il tram."
     },
     {
       "id": 96061,
       "answer": "V",
-      "evidence": "Il tram passa per primo, non A."
+      "evidence": "il camion S da destra svolta a sinistra e ha A di fronte. Ordine: T, A, S."
     },
     {
       "id": 96062,
       "answer": "V",
-      "evidence": "A non ha nessuno alla sua destra: passa subito dopo il tram."
+      "evidence": "il camion S da destra svolta a sinistra e ha A di fronte. Ordine: T, A, S."
     },
     {
       "id": 96063,
       "answer": "V",
-      "evidence": "S deve attendere il transito del tram e di A e passa per ultimo."
+      "evidence": "il camion S da destra svolta a sinistra e ha A di fronte. Ordine: T, A, S."
     },
     {
       "id": 96064,
       "answer": "V",
-      "evidence": "Ordine: T, A, S."
+      "evidence": "il camion S da destra svolta a sinistra e ha A di fronte. Ordine: T, A, S."
     },
     {
       "id": 96065,
       "answer": "F",
-      "evidence": "Il tram passa per primo, non A."
+      "evidence": "il camion S da destra svolta a sinistra e ha A di fronte. Ordine: T, A, S."
     },
     {
       "id": 96066,
       "answer": "F",
-      "evidence": "Ordine: T, A, S."
+      "evidence": "il camion S da destra svolta a sinistra e ha A di fronte. Ordine: T, A, S."
     },
     {
       "id": 96067,
       "answer": "F",
-      "evidence": "S non passa prima di A."
+      "evidence": "il camion S da destra svolta a sinistra e ha A di fronte. Ordine: T, A, S."
     },
     {
       "id": 96068,
       "answer": "F",
-      "evidence": "A e S non passano insieme dopo il tram"
+      "evidence": "il camion S da destra svolta a sinistra e ha A di fronte. Ordine: T, A, S."
     }
   ],
   "support": [
     {
-      "index": 1,
+      "index": 1000,
       "supported": true,
       "note": ""
     },
     {
-      "index": 2,
+      "index": 1001,
       "supported": true,
       "note": ""
     },
     {
-      "index": 4,
+      "index": 1002,
       "supported": true,
       "note": ""
     },
     {
-      "index": 5,
+      "index": 1003,
       "supported": true,
       "note": ""
     },
     {
-      "index": 6,
+      "index": 1004,
       "supported": true,
       "note": ""
     }

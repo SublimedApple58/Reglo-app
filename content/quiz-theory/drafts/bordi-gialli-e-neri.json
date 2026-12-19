@@ -1,0 +1,89 @@
+{
+  "topicSlug": "bordi-gialli-e-neri",
+  "chapterNumber": 6,
+  "title": "Bordi gialli e neri del marciapiede",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento art. 152; CdS art. 157 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 06009, 06016 con la loro figura. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "bg-divieto-sosta",
+      "text": "I tratti di strada dove la sosta è vietata possono essere indicati con segmenti alternati gialli e neri dipinti sulla faccia verticale del ciglio del marciapiede o della parete che delimita la strada.",
+      "source": "reg-art-152",
+      "ref": "art. 152 c. 3",
+      "quote": "Tratti di strada lungo i quali la sosta è vietata possono essere indicati con segni orizzontali consistenti in segmenti alternati di colore giallo e nero tracciati sulla faccia verticale del ciglio del marciapiede o della parete che delimita la strada"
+    },
+    {
+      "id": "bg-fermata",
+      "text": "La fermata è una breve sospensione della marcia, anche dove la sosta non è ammessa, per far salire o scendere persone o per altre esigenze di brevissima durata.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. b",
+      "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata"
+    },
+    {
+      "id": "bg-presente",
+      "text": "Durante la fermata il conducente deve essere presente e pronto a ripartire.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. b",
+      "quote": "Durante la fermata, che non deve comunque arrecare intralcio alla circolazione, il conducente deve essere presente e pronto a riprendere la marcia"
+    },
+    {
+      "id": "bg-sosta",
+      "text": "La sosta è la sospensione della marcia protratta nel tempo, con la possibilità per il conducente di allontanarsi.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. c",
+      "quote": "per sosta si intende la sospensione della marcia del veicolo protratta nel tempo, con possibilità di allontanamento da parte del conducente"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "A volte il bordo del marciapiede è dipinto a pezzi gialli e neri alternati. Il colore non sta sul piano del marciapiede né sull'asfalto, ma sulla parte verticale del gradino, quella che guarda la strada. Può stare anche su un muro che delimita la strada."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/670.gif",
+      "caption": "Bordo del marciapiede dipinto a segmenti alternati gialli e neri sulla parte verticale"
+    },
+    {
+      "type": "heading",
+      "text": "Sosta no, fermata sì"
+    },
+    {
+      "type": "text",
+      "text": "Quel bordo ti dice che lungo quel tratto, su quel lato della strada, la sosta è vietata. Vale per tutti i veicoli: auto, taxi, autobus. Non è un parcheggio a pagamento e non c'è un tempo massimo, come un'ora: lì non lasci proprio l'auto."
+    },
+    {
+      "type": "text",
+      "text": "La fermata invece resta consentita. Fermata vuol dire fermarsi un attimo per far salire o scendere qualcuno, restando al volante e pronto a ripartire. Sosta vuol dire lasciare l'auto lì nel tempo, anche scendendo e allontanandoti."
+    },
+    {
+      "type": "heading",
+      "text": "Cosa non indica"
+    },
+    {
+      "type": "text",
+      "text": "Non avvisa i pedoni del gradino, non segnala un ostacolo in mezzo alla carreggiata, lavori in corso o una strada con diritto di precedenza. Parla solo a chi vuole sostare."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Giallo e nero sul bordo verticale del marciapiede: divieto di sosta.",
+        "La fermata breve è consentita: non è un divieto di fermata.",
+        "Il divieto vale per tutti, taxi e autobus compresi, senza orari né pagamento."
+      ]
+    }
+  ]
+}

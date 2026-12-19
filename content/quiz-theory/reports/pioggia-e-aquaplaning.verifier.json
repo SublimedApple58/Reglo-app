@@ -1,0 +1,147 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:22:55.363Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 14475,
+    "outputTokens": 1839,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0792
+  },
+  "answers": [
+    {
+      "id": 97384,
+      "answer": "V",
+      "evidence": "Quindi rallenti e allunghi la distanza da chi ti sta davanti"
+    },
+    {
+      "id": 97385,
+      "answer": "V",
+      "evidence": "Tieni accesi i tergicristalli e i vetri liberi dall'appannamento"
+    },
+    {
+      "id": 97386,
+      "answer": "V",
+      "evidence": "Quindi rallenti e allunghi la distanza da chi ti sta davanti"
+    },
+    {
+      "id": 97387,
+      "answer": "V",
+      "evidence": "Tieni accesi i tergicristalli e i vetri liberi dall'appannamento"
+    },
+    {
+      "id": 97388,
+      "answer": "V",
+      "evidence": "Sterzo e freni li usi con dolcezza."
+    },
+    {
+      "id": 97389,
+      "answer": "F",
+      "evidence": "Le pozzanghere le passi piano, mai di corsa."
+    },
+    {
+      "id": 97390,
+      "answer": "F",
+      "evidence": "Non servono la mascherina sul radiatore, che è roba da freddo"
+    },
+    {
+      "id": 97391,
+      "answer": "F",
+      "evidence": "Niente frenate energiche né sterzate brusche"
+    },
+    {
+      "id": 97392,
+      "answer": "F",
+      "evidence": "né le quattro frecce accese mentre viaggi"
+    },
+    {
+      "id": 97393,
+      "answer": "F",
+      "evidence": "In marcia tieni il piede lontano dalla frizione"
+    },
+    {
+      "id": 97394,
+      "answer": "V",
+      "evidence": "ci sale sopra e le ruote scivolano sull'acqua"
+    },
+    {
+      "id": 97395,
+      "answer": "V",
+      "evidence": "con gomme consumate l'aquaplaning comincia a velocità più bassa"
+    },
+    {
+      "id": 97396,
+      "answer": "V",
+      "evidence": "Succede più facilmente se vai forte e con i veicoli più leggeri"
+    },
+    {
+      "id": 97397,
+      "answer": "F",
+      "evidence": "Succede più facilmente se vai forte e con i veicoli più leggeri"
+    },
+    {
+      "id": 97398,
+      "answer": "F",
+      "evidence": "il rischio di sbandare cresce"
+    },
+    {
+      "id": 97399,
+      "answer": "F",
+      "evidence": "Una carreggiata con forte pendenza laterale fa scolare l'acqua: non aumenta l'aquaplaning"
+    },
+    {
+      "id": 97400,
+      "answer": "F",
+      "evidence": "Il contatto con l'asfalto si perde, l'aderenza crolla"
+    },
+    {
+      "id": 97401,
+      "answer": "F",
+      "evidence": "Il contatto con l'asfalto si perde"
+    },
+    {
+      "id": 97402,
+      "answer": "F",
+      "evidence": "Conta molto il battistrada: lo spessore e il disegno sono i canali da cui l'acqua esce"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:08:25.246Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 14939,
+    "outputTokens": 2147,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0873
+  },
+  "answers": [
+    {
+      "id": 95364,
+      "answer": "V",
+      "evidence": "Un animale lo porti solo dentro una gabbia o un contenitore apposito."
+    },
+    {
+      "id": 95365,
+      "answer": "V",
+      "evidence": "Non deve sporgere di lato o in lunghezza più di 50 centimetri"
+    },
+    {
+      "id": 95366,
+      "answer": "V",
+      "evidence": "che non ti tolga visibilità né libertà di movimento nella guida"
+    },
+    {
+      "id": 95367,
+      "answer": "V",
+      "evidence": "che non ti tolga visibilità né libertà di movimento nella guida"
+    },
+    {
+      "id": 95368,
+      "answer": "V",
+      "evidence": "Il carico va sistemato in modo che non cada e non si disperda"
+    },
+    {
+      "id": 95369,
+      "answer": "V",
+      "evidence": "Dietro può sporgere fino a 3/10 della lunghezza del veicolo"
+    },
+    {
+      "id": 95370,
+      "answer": "V",
+      "evidence": "Il peso non deve superare la portata scritta sulla carta di circolazione"
+    },
+    {
+      "id": 95372,
+      "answer": "F",
+      "evidence": "In altezza e in larghezza resta nei limiti di sagoma: non ci sono tolleranze del 10%."
+    },
+    {
+      "id": 95373,
+      "answer": "F",
+      "evidence": "Il peso non deve superare la portata scritta sulla carta di circolazione: anche qui nessun margine in più."
+    },
+    {
+      "id": 95374,
+      "answer": "F",
+      "evidence": "Davanti il carico non può sporgere, nemmeno di poco."
+    },
+    {
+      "id": 95375,
+      "answer": "F",
+      "evidence": "Non basta un panno rosso, e le strisce non sono gialle e rosse."
+    },
+    {
+      "id": 95376,
+      "answer": "F",
+      "evidence": "Non basta un panno rosso, e le strisce non sono gialle e rosse."
+    },
+    {
+      "id": 95377,
+      "answer": "F",
+      "evidence": "Anche in moto puoi portare un carico, ma deve essere fissato bene"
+    },
+    {
+      "id": 95378,
+      "answer": "F",
+      "evidence": "i sacchetti della spesa appesi e liberi non vanno"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

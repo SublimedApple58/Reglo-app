@@ -1,0 +1,202 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T01:21:33.275Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 8130,
+    "outputTokens": 1972,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0761
+  },
+  "answers": [
+    {
+      "id": 98093,
+      "answer": "V",
+      "evidence": "Sta sul manubrio e spegne il motore senza che tu stacchi le mani dal manubrio"
+    },
+    {
+      "id": 98094,
+      "answer": "V",
+      "evidence": "Per avviare il motore deve essere su ON/Avviamento."
+    },
+    {
+      "id": 98095,
+      "answer": "V",
+      "evidence": "spegne il motore senza che tu stacchi le mani dal manubrio"
+    },
+    {
+      "id": 98096,
+      "answer": "V",
+      "evidence": "se ti fermi su una strada molto in pendenza con le mani occupate sulle leve"
+    },
+    {
+      "id": 98097,
+      "answer": "V",
+      "evidence": "Se l'interruttore è guasto, fallo riparare al più presto."
+    },
+    {
+      "id": 98098,
+      "answer": "V",
+      "evidence": "nelle situazioni normali il motore è preferibile spegnerlo con la chiave"
+    },
+    {
+      "id": 98099,
+      "answer": "F",
+      "evidence": "Non sostituisce l'accensione a chiave"
+    },
+    {
+      "id": 98100,
+      "answer": "F",
+      "evidence": "Non è sulla pedivella del cambio né sul cavalletto laterale"
+    },
+    {
+      "id": 98101,
+      "answer": "F",
+      "evidence": "Non blocca le ruote, non fa da freno di stazionamento"
+    },
+    {
+      "id": 98102,
+      "answer": "F",
+      "evidence": "Non è sulla pedivella del cambio né sul cavalletto laterale"
+    },
+    {
+      "id": 98103,
+      "answer": "F",
+      "evidence": "non si aziona con il piede destro"
+    },
+    {
+      "id": 98104,
+      "answer": "F",
+      "evidence": "non fa da freno di stazionamento"
+    },
+    {
+      "id": 98105,
+      "answer": "F",
+      "evidence": "non è collegato all'antifurto"
+    },
+    {
+      "id": 98106,
+      "answer": "V",
+      "evidence": "Controlla periodicamente che non sia usurata"
+    },
+    {
+      "id": 98107,
+      "answer": "V",
+      "evidence": "Senza lubrificazione può rompersi"
+    },
+    {
+      "id": 98108,
+      "answer": "V",
+      "evidence": "La catena di trasmissione collega il pignone motore alla corona della ruota."
+    },
+    {
+      "id": 98109,
+      "answer": "V",
+      "evidence": "che sia ben lubrificata"
+    },
+    {
+      "id": 98110,
+      "answer": "V",
+      "evidence": "che sia tesa in modo corretto"
+    },
+    {
+      "id": 98111,
+      "answer": "V",
+      "evidence": "se si rompe all'improvviso può bloccare la ruota posteriore e farti perdere il controllo"
+    },
+    {
+      "id": 98112,
+      "answer": "V",
+      "evidence": "Se la catena mostra segni di usura va sostituita"
+    },
+    {
+      "id": 98113,
+      "answer": "F",
+      "evidence": "Senza lubrificazione può rompersi"
+    },
+    {
+      "id": 98114,
+      "answer": "F",
+      "evidence": "è una questione di sicurezza, non solo di velocità"
+    },
+    {
+      "id": 98115,
+      "answer": "F",
+      "evidence": "va sostituita, non rinforzata con il filo di ferro"
+    },
+    {
+      "id": 98116,
+      "answer": "F",
+      "evidence": "Quando la cambi può essere necessario sostituire anche pignone e corona."
+    },
+    {
+      "id": 98117,
+      "answer": "F",
+      "evidence": "Controlla periodicamente che non sia usurata, che sia ben lubrificata e che sia tesa in modo corretto."
+    },
+    {
+      "id": 98118,
+      "answer": "F",
+      "evidence": "Senza lubrificazione può rompersi"
+    },
+    {
+      "id": 98119,
+      "answer": "F",
+      "evidence": "Pignone e corona non si cambiano per modificare il rapporto di trasmissione."
+    },
+    {
+      "id": 98120,
+      "answer": "V",
+      "evidence": "la moto in piano, perfettamente orizzontale, con le ruote a terra e non sul cavalletto"
+    },
+    {
+      "id": 98121,
+      "answer": "V",
+      "evidence": "verifica periodicamente i livelli dell'olio motore e del liquido freni"
+    },
+    {
+      "id": 98122,
+      "answer": "V",
+      "evidence": "il livello si vede nell'apposita vaschetta trasparente"
+    },
+    {
+      "id": 98123,
+      "answer": "V",
+      "evidence": "In alcuni motori il livello si vede da una finestrella sulla coppa motore."
+    },
+    {
+      "id": 98124,
+      "answer": "V",
+      "evidence": "L'olio motore si controlla con il motore spento da alcuni minuti e la moto in piano"
+    },
+    {
+      "id": 98125,
+      "answer": "F",
+      "evidence": "Anche le moto hanno liquidi da controllare"
+    },
+    {
+      "id": 98126,
+      "answer": "F",
+      "evidence": "con il motore spento da alcuni minuti e la moto in piano, perfettamente orizzontale, con le ruote a terra e non sul cavalletto"
+    },
+    {
+      "id": 98127,
+      "answer": "F",
+      "evidence": "Il liquido freni ha il suo serbatoio"
+    },
+    {
+      "id": 98128,
+      "answer": "F",
+      "evidence": "Nei motocicli raffreddati ad aria il livello del liquido di raffreddamento non si controlla da una finestrella tra le alettature del motore."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "topicSlug": "strada-con-diritto-di-precedenza",
+  "chapterNumber": 5,
+  "title": "Strada con diritto di precedenza",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 83, 105, 111, 113; CdS artt. 2, 39, 145, 177 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 05017, 05018 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sdp-significato",
+      "text": "Il segnale diritto di precedenza indica che un tratto di strada gode del diritto di precedenza.",
+      "source": "reg-art-113",
+      "ref": "art. 113 c. 1",
+      "quote": "Il segnale DIRITTO DI PRECEDENZA (fig. II.44) deve essere usato per indicare che un tratto di strada gode del diritto di precedenza."
+    },
+    {
+      "id": "sdp-altri-danno",
+      "text": "Il diritto di precedenza è tra i segnali che indicano che, nelle intersezioni, i conducenti che provengono da altre strade hanno l'obbligo di dare la precedenza.",
+      "source": "reg-art-105",
+      "ref": "art. 105 c. 1 classe II",
+      "quote": "II) quelli che indicano agli utenti che, nelle intersezioni e confluenze di traiettorie, i conducenti che provengono da altre strade o in senso opposto hanno l'obbligo di dare la precedenza e che comprendono i segnali di: … h) diritto di precedenza (art. 113)"
+    },
+    {
+      "id": "sdp-prescrizione",
+      "text": "I segnali di precedenza fanno parte dei segnali di prescrizione, che rendono noti obblighi, divieti e limitazioni.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. B",
+      "quote": "B) segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: a) segnali di precedenza"
+    },
+    {
+      "id": "sdp-ripetuto",
+      "text": "Il segnale può essere ripetuto in formato piccolo prima e dopo ogni intersezione, con il pannello integrativo modello II.7.",
+      "source": "reg-art-113",
+      "ref": "art. 113 c. 2",
+      "quote": "Il segnale può essere ripetuto in formato piccolo prima e dopo ogni intersezione o, eventualmente, su isole spartitraffico nelle intersezioni canalizzate, corredato di pannello integrativo modello II.7."
+    },
+    {
+      "id": "sdp-pannello",
+      "text": "Il pannello modello II.7 indica, con una striscia più larga delle altre, l'andamento della strada che gode della precedenza.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 11",
+      "quote": "Il modello II.7 indica, mediante una striscia più larga rispetto a quelle confluenti più strette, l'andamento della strada che gode della precedenza rispetto alle altre."
+    },
+    {
+      "id": "sdp-fine",
+      "text": "Il segnale fine del diritto di precedenza indica che la strada non gode più del diritto di precedenza.",
+      "source": "reg-art-111",
+      "ref": "art. 111 c. 1",
+      "quote": "Il segnale FINE DEL DIRITTO DI PRECEDENZA (fig. II.42) deve essere usato per indicare agli utenti della strada con priorità che la strada non gode più del diritto di precedenza."
+    },
+    {
+      "id": "sdp-autostrada",
+      "text": "L'autostrada è priva di intersezioni a raso.",
+      "source": "cds-art-2",
+      "ref": "art. 2 c. 3 lett. A",
+      "quote": "A - AUTOSTRADA: strada extraurbana o urbana a carreggiate indipendenti … priva di intersezioni a raso"
+    },
+    {
+      "id": "sdp-segnale-altri",
+      "text": "I conducenti devono dare la precedenza o fermarsi alla striscia di arresto nelle intersezioni dove l'autorità lo ha stabilito e lo ha reso noto con apposito segnale.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 4, 5",
+      "quote": "I conducenti devono dare la precedenza agli altri veicoli nelle intersezioni nelle quali sia così stabilito dall'autorità competente ai sensi dell'art. 37 e la prescrizione sia resa nota con apposito segnale. … I conducenti sono tenuti a fermarsi in corrispondenza della striscia di arresto, prima di immettersi nella intersezione, quando sia così stabilito dall'autorità competente ai sensi dell'art. 37 e la prescrizione sia resa nota con apposito segnale."
+    },
+    {
+      "id": "sdp-prudenza",
+      "text": "Avvicinandosi a un incrocio i conducenti devono usare la massima prudenza per evitare incidenti.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 1",
+      "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
+    },
+    {
+      "id": "sdp-emergenza",
+      "text": "Chi si trova sulla strada percorsa da veicoli di polizia, antincendio o ambulanze con il dispositivo di allarme, appena lo sente, ha l'obbligo di lasciare libero il passo.",
+      "source": "cds-art-177",
+      "ref": "art. 177 c. 1, 3",
+      "quote": "dispositivo supplementare di segnalazione visiva a luce lampeggiante blu è consentito ai conducenti degli autoveicoli e motoveicoli adibiti a servizi di polizia o antincendio … a quelli delle autoambulanze … Chiunque si trovi sulla strada percorsa dai veicoli di cui al comma 1, o sulle strade adiacenti in prossimità degli sbocchi sulla prima, appena udito il segnale acustico supplemetare di allarme, ha l'obbligo di lasciare libero il passo"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Un quadrato giallo con il bordo bianco, girato a rombo, ti dice che la strada su cui viaggi ha il diritto di precedenza. Agli incroci passi tu: chi arriva dalle altre strade, da destra come da sinistra, deve darti la precedenza."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/052.gif",
+      "name": "Diritto di precedenza (rombo giallo-arancio con bordo bianco)",
+      "explanation": "Indica che il tratto di strada che percorri gode del diritto di precedenza: chi arriva dalle altre strade deve dartela."
+    },
+    {
+      "type": "text",
+      "text": "È un segnale di precedenza, quindi un segnale di prescrizione. Non ti obbliga a fermarti e non annuncia un cantiere, una corsia degli autobus o un attraversamento pedonale."
+    },
+    {
+      "type": "heading",
+      "text": "Dove lo trovi"
+    },
+    {
+      "type": "text",
+      "text": "All'inizio di una strada che ha la precedenza, urbana o extraurbana, statale o no: non è riservato alle sole statali né alle sole strade extraurbane trafficate. In autostrada non lo trovi, perché lì non ci sono incroci a raso."
+    },
+    {
+      "type": "text",
+      "text": "Lungo la strada può essere ripetuto in formato piccolo, prima e dopo ogni incrocio, con un pannello sotto. Il pannello mostra con una striscia più larga l'andamento della strada principale, quella che ha la precedenza."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/972.gif",
+      "name": "Diritto di precedenza in formato piccolo (A) con pannello dell'andamento della strada principale (B)",
+      "explanation": "Ripete il diritto di precedenza vicino all'incrocio; il pannello mostra con la striscia più larga la strada che ha la precedenza."
+    },
+    {
+      "type": "text",
+      "text": "La precedenza dura finché non trovi lo stesso rombo barrato di nero, che segna la fine del diritto di precedenza. Non finisce da sola all'uscita dal paese."
+    },
+    {
+      "type": "heading",
+      "text": "Agli incroci"
+    },
+    {
+      "type": "text",
+      "text": "Chi arriva dalle strade che incrociano la tua trova Dare precedenza o Stop. Avere la precedenza però non vuol dire passare senza guardare: avvicinandoti all'incrocio usa la massima prudenza, modera la velocità e controlla che gli altri ti lascino davvero passare."
+    },
+    {
+      "type": "text",
+      "text": "Se arriva la polizia, i vigili del fuoco o un'ambulanza con sirena e lampeggiante blu, lasci libero il passo anche se la precedenza è tua."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Rombo giallo: la tua strada ha la precedenza su chi arriva da destra e da sinistra, non solo da destra.",
+        "Sta all'inizio della strada con precedenza; la fine ha lo stesso rombo barrato.",
+        "Non ti obbliga a fermarti, ma agli incroci rallenta e controlla che ti diano la precedenza.",
+        "Sirena e lampeggiante blu: lasci passare anche se hai la precedenza."
+      ]
+    }
+  ]
+}

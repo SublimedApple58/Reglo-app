@@ -1,0 +1,135 @@
+{
+  "gate": "aula-gate-v1",
+  "chapterNumber": 24,
+  "checkedAt": "2026-12-19T01:02:03.396Z",
+  "contentHash": "cbd663f39994f151bb7150ccd81504b8501df28cd993c1ecb29a2e69cc265dbf",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "slides": 11,
+  "quotes": {
+    "found": 13,
+    "total": 13,
+    "items": [
+      {
+        "claim": "in-efficienza",
+        "source": "cds-art-79",
+        "ref": "art. 79 c. 1",
+        "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti di cui al comma 2.",
+        "textHash": "da961455372507ee652b99daac2ca670b8704e15afbd35fa03b205ff4043001b",
+        "found": true
+      },
+      {
+        "claim": "gim-esame",
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 9.3.2",
+        "quote": "L'esaminatore valuta inoltre le capacità del candidato in merito agli aspetti seguenti: … Guida attenta ai consumi ed all'ambiente, controllando opportunamente il numero di giri, il cambio delle marce, le frenate e le accelerazioni (solo per le categorie B, BE, C, CE, C1, C1E, D, DE, D1, D1E)",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "claim": "gim-revisione",
+        "source": "cds-art-80",
+        "ref": "art. 80 c. 1",
+        "quote": "la revisione generale o parziale delle categorie di veicoli a motore e dei loro rimorchi, al fine di accertare che sussistano in essi le condizioni di sicurezza per la circolazione e di silenziosità e che i veicoli stessi non producano emanazioni inquinanti superiori ai limiti prescritti",
+        "textHash": "74a71a68246e3c6d50df942bac2235aa8da1136203d4e3637bd17aca3d7e7e83",
+        "found": true
+      },
+      {
+        "claim": "in-alterazioni",
+        "source": "cds-art-79",
+        "ref": "art. 79 c. 4",
+        "quote": "Chiunque circola con un veicolo che presenti alterazioni nelle caratteristiche costruttive e funzionali prescritte … è soggetto alla sanzione amministrativa del pagamento di una somma",
+        "textHash": "da961455372507ee652b99daac2ca670b8704e15afbd35fa03b205ff4043001b",
+        "found": true
+      },
+      {
+        "claim": "in-visita-prova",
+        "source": "cds-art-78",
+        "ref": "art. 78 cc. 3-4",
+        "quote": "Chiunque circola con un veicolo al quale siano state apportate modifiche alle caratteristiche indicate nel certificato di omologazione o di approvazione e nella carta di circolazione … e che non risulti abbia sostenuto, con esito favorevole, le prescritte visita e prova … è soggetto alla sanzione amministrativa del pagamento di una somma da € 430 a € 1.731. … Le violazioni suddette importano la sanzione amministrativa accessoria del ritiro della carta di circolazione",
+        "textHash": "477c62c57a38790e6bfa63bc231b7f3fe56c31ccdba3288bad33f0fe5340fc00",
+        "found": true
+      },
+      {
+        "claim": "rm-molesti",
+        "source": "cds-art-155",
+        "ref": "art. 155 c. 1",
+        "quote": "Durante la circolazione si devono evitare rumori molesti causati sia dal modo di guidare i veicoli, specialmente se a motore, sia dal modo in cui è sistemato il carico e sia da altri atti connessi con la circolazione stessa.",
+        "textHash": "af47c2147c272c8a18a68910ac762de8c1bbc4a33b2d81adde7ac97d1ad032ed",
+        "found": true
+      },
+      {
+        "claim": "rm-silenziatore",
+        "source": "cds-art-155",
+        "ref": "art. 155 c. 2",
+        "quote": "Il dispositivo silenziatore, qualora prescritto, deve essere tenuto in buone condizioni di efficienza e non deve essere alterato.",
+        "textHash": "af47c2147c272c8a18a68910ac762de8c1bbc4a33b2d81adde7ac97d1ad032ed",
+        "found": true
+      },
+      {
+        "claim": "rm-clacson",
+        "source": "cds-art-156",
+        "ref": "art. 156 c. 1",
+        "quote": "Il dispositivo di segnalazione acustica deve essere usato con la massima moderazione e solamente ai fini della sicurezza stradale. La segnalazione deve essere la più breve possibile.",
+        "textHash": "dec4eb76c63dcd3e45b2e140b66e77ceed3e08afd56370af69e6e08e2c768626",
+        "found": true
+      },
+      {
+        "claim": "rm-centri",
+        "source": "cds-art-156",
+        "ref": "art. 156 c. 3",
+        "quote": "Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo. Nelle ore notturne, in luogo delle segnalazioni acustiche, è consentito l'uso dei proiettori di profondità a breve intermittenza.",
+        "textHash": "dec4eb76c63dcd3e45b2e140b66e77ceed3e08afd56370af69e6e08e2c768626",
+        "found": true
+      },
+      {
+        "claim": "rsp-gettare",
+        "source": "cds-art-15",
+        "ref": "art. 15 c. 1 lett. i",
+        "quote": "Su tutte le strade e loro pertinenze è vietato: … i) gettare dai veicoli in movimento qualsiasi cosa.",
+        "textHash": "fd73f1806079766ae9490b860637b7cface39d17228ffacd8ed7076bde00a390",
+        "found": true
+      },
+      {
+        "claim": "rsp-fango",
+        "source": "cds-art-15",
+        "ref": "art. 15 c. 1 lett. g",
+        "quote": "Su tutte le strade e loro pertinenze è vietato: … g) apportare o spargere fango o detriti anche a mezzo delle ruote dei veicoli provenienti da accessi e diramazioni",
+        "textHash": "fd73f1806079766ae9490b860637b7cface39d17228ffacd8ed7076bde00a390",
+        "found": true
+      },
+      {
+        "claim": "rsp-danneggiare",
+        "source": "cds-art-15",
+        "ref": "art. 15 c. 1 lett. a",
+        "quote": "Su tutte le strade e loro pertinenze è vietato: a) danneggiare in qualsiasi modo le opere, le piantagioni e gli impianti che ad esse appartengono",
+        "textHash": "fd73f1806079766ae9490b860637b7cface39d17228ffacd8ed7076bde00a390",
+        "found": true
+      },
+      {
+        "claim": "rsp-caravan",
+        "source": "cds-art-185",
+        "ref": "art. 185 c. 4-5",
+        "quote": "È vietato lo scarico dei residui organici e delle acque chiare e luride su strade ed aree pubbliche al di fuori di appositi impianti di smaltimento igienico-sanitario. … Il divieto di cui al comma 4 è esteso anche agli altri autoveicoli dotati di appositi impianti interni di raccolta.",
+        "textHash": "8ab500ee21a2c45f279bc8ee65dd6a023784479a33141a83e25f639bfac881a3",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 22,
+    "total": 22,
+    "notSupported": []
+  },
+  "warnings": [],
+  "failures": [],
+  "verifierUsage": {
+    "calls": 2,
+    "inputTokens": 15157,
+    "outputTokens": 1959,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0975
+  }
+}

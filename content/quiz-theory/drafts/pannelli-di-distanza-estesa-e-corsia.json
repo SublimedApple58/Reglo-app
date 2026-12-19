@@ -1,0 +1,172 @@
+{
+  "topicSlug": "pannelli-di-distanza-estesa-e-corsia",
+  "chapterNumber": 10,
+  "title": "Distanza, estesa e corsia",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 81, 83, 84 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 10001, 10002, 10021 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "pde-scopo",
+      "text": "I segnali possono avere pannelli integrativi per definire la validità del segnale nello spazio o per precisarne il significato.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 1",
+      "quote": "I segnali possono essere muniti di pannelli integrativi nei seguenti casi: a) per definire la validità nello spazio del segnale; b) per precisare il significato del segnale;"
+    },
+    {
+      "id": "pde-forma",
+      "text": "I pannelli integrativi sono rettangolari e contengono simboli o scritte brevi che spiegano.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 2",
+      "quote": "I pannelli integrativi sono di forma rettangolare e devono contenere simboli od iscrizioni esplicative sintetiche e concise."
+    },
+    {
+      "id": "pde-distanza",
+      "text": "Il pannello di distanza (modello II.1) indica, in chilometri o in metri, la distanza tra il segnale e l'inizio del punto pericoloso, del punto da cui si applica la prescrizione o del punto oggetto dell'indicazione.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 4",
+      "quote": "Il modello II.1 indica la DISTANZA, espressa in chilometri o in metri arrotondati ai 10 m per eccesso, tra il segnale e l'inizio del punto pericoloso, del punto dal quale si applica la prescrizione o del punto oggetto dell'indicazione"
+    },
+    {
+      "id": "pde-estesa",
+      "text": "Il pannello di estesa (modello II.2) indica la lunghezza, in chilometri o in metri, del tratto di strada pericoloso o del tratto in cui si applica la prescrizione.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 5",
+      "quote": "Il modello II.2 indica l'ESTESA, cioè la lunghezza, espressa in chilometri o in metri, arrotondata ai 10 m per eccesso, del tratto stradale pericoloso o nel quale si applica la prescrizione"
+    },
+    {
+      "id": "pde-pericolo-150",
+      "text": "Se non si può rispettare la distanza di posizionamento dei segnali di pericolo, il segnale va integrato con il pannello di distanza (modello II.1) che indica la distanza effettiva dal pericolo.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 3",
+      "quote": "Nei casi in cui non sia possibile rispettare la distanza di posizionamento stabilita dall'articolo 81, comma 7, il segnale deve essere integrato con il pannello modello II.1 indicante la effettiva distanza dal pericolo"
+    },
+    {
+      "id": "pde-pericolo-150-norma",
+      "text": "I segnali di pericolo si installano, di norma, a 150 m dal punto in cui inizia il pericolo.",
+      "source": "reg-art-81",
+      "ref": "art. 81 c. 7",
+      "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato."
+    },
+    {
+      "id": "pde-prescrizione-preavviso",
+      "text": "I segnali di prescrizione, con il pannello di distanza, possono essere ripetuti prima, come preavviso.",
+      "source": "reg-art-81",
+      "ref": "art. 81 c. 8",
+      "quote": "I segnali di prescrizione devono essere installati in corrispondenza o il più vicino possibile al punto in cui inizia la prescrizione. Essi, muniti di pannello integrativo modello II.1 di cui all'articolo 83, comma 4, possono essere ripetuti in anticipo con funzione di preavviso."
+    },
+    {
+      "id": "pde-estesa-pericolo",
+      "text": "Se un segnale di pericolo indica un pericolo che dura per un tratto di lunghezza definita, come una serie di curve pericolose o una carreggiata dissestata, la lunghezza va indicata con il pannello di estesa.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 5",
+      "quote": "Se il segnale è utilizzato per indicare un pericolo esteso su un tratto di strada di lunghezza definita (es.: serie di curve pericolose, carreggiata dissestata, lavori sulla strada, ecc.) quest'ultima deve essere indicata con pannello integrativo ESTESA (modello II.2)."
+    },
+    {
+      "id": "pde-corsia",
+      "text": "Un segnale sopra la carreggiata che si riferisce a una sola corsia sta sopra l'asse di quella corsia, con sotto il pannello con la freccia rivolta verso il basso.",
+      "source": "reg-art-81",
+      "ref": "art. 81 c. 6",
+      "quote": "se invece si riferisce ad una sola corsia, deve essere ubicato in corrispondenza dell'asse di quest'ultima ed integrato da una freccia sottostante con la punta diretta verso il basso (pannello integrativo modello II. 6/n"
+    },
+    {
+      "id": "pde-corsia-simbolo",
+      "text": "La freccia verticale del pannello modello II.6/n significa «segnale di corsia».",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Freccia verticale Segnale di corsia modello II.6/n"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Sotto molti segnali trovi un rettangolo bianco: è un pannello integrativo. Non è un segnale a sé, completa quello sopra. Il più frequente porta un numero in metri o chilometri, e la domanda da farti è sempre una: quel numero dice quanto manca, o quanto dura?"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/121.gif",
+      "name": "Pannelli di distanza: «320 m» (A) e «3,8 km» (B), solo il numero, senza frecce",
+      "explanation": "Dice quanto manca dal segnale al punto in cui inizia il pericolo, la prescrizione o il luogo indicato."
+    },
+    {
+      "type": "heading",
+      "text": "Quanto manca: la distanza"
+    },
+    {
+      "type": "text",
+      "text": "Il pannello con il solo numero è la distanza tra il segnale e il punto a cui il segnale si riferisce. Sotto un segnale di pericolo è la distanza dall'inizio del pericolo. Sotto un divieto o un obbligo è la distanza da cui comincia la prescrizione. Sotto un segnale di indicazione è quanto manca al posto indicato."
+    },
+    {
+      "type": "text",
+      "text": "Serve perché i segnali di pericolo stanno di norma 150 metri prima: quando non è così, il pannello ti dice la distanza vera. Non sono metri già fatti, né la distanza di sicurezza da chi ti precede, né la pendenza o la larghezza della strada. E non dice quanto è lungo il pericolo."
+    },
+    {
+      "type": "heading",
+      "text": "Quanto dura: l'estesa"
+    },
+    {
+      "type": "text",
+      "text": "Se ai lati del numero ci sono due frecce verso l'alto, è il pannello di estesa: la lunghezza del tratto. Sotto un segnale di pericolo è quanto è lungo il tratto pericoloso; sotto un divieto o un obbligo è il tratto in cui la prescrizione vale. Il pericolo comincia subito, al segnale."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/122.gif",
+      "name": "Pannelli di estesa: «380 m» (A) e «2,8 km» (B), fra due frecce verso l'alto",
+      "explanation": "Dice quanto è lungo il tratto pericoloso o il tratto in cui vale la prescrizione del segnale."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/907.gif",
+      "name": "Curve pericolose in successione con pannello di estesa «380 m» (frecce verso l'alto)",
+      "explanation": "Avvisa di una serie di curve pericolose per un tratto lungo quanto indica il pannello di estesa."
+    },
+    {
+      "type": "text",
+      "text": "Le frecce non ti obbligano ad andare diritto e il numero non è la distanza dall'inizio del pericolo, né un'altezza. Con la strada deformata e «↑380 m↑» la strada in cattivo stato inizia lì e dura 380 metri."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/901.gif",
+      "name": "Strada deformata con pannello di estesa «380 m» (frecce verso l'alto)",
+      "explanation": "Avvisa che la carreggiata è dissestata per un tratto lungo quanto indica il pannello di estesa."
+    },
+    {
+      "type": "heading",
+      "text": "La freccia in giù"
+    },
+    {
+      "type": "text",
+      "text": "Sopra le strade a più corsie i segnali stanno in alto, sopra la carreggiata. Se sotto il segnale c'è un pannello con una freccia rivolta in basso, il segnale vale solo per la corsia su cui punta la freccia. Con il nome di una località ti dice quale corsia prendere per arrivarci."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/142.gif",
+      "name": "Pannello di corsia: freccia nera rivolta verso il basso",
+      "explanation": "Segnale di corsia: il segnale che lo accompagna vale per la corsia indicata dalla freccia."
+    },
+    {
+      "type": "text",
+      "text": "Non annuncia una fermata dell'autobus, non dà la precedenza a chi viene di fronte e non indica la fine di una prescrizione o di un limite di velocità."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Solo il numero = distanza: quanto manca all'inizio del pericolo o della prescrizione.",
+        "Numero fra due frecce in su = estesa: quanto è lungo il tratto, che comincia al segnale.",
+        "Freccia in giù sotto un segnale in alto = vale solo per quella corsia."
+      ]
+    }
+  ]
+}

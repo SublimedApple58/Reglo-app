@@ -1,0 +1,210 @@
+{
+  "topicSlug": "strada-e-carreggiata",
+  "chapterNumber": 1,
+  "title": "La strada e la carreggiata",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 2, 3, 40, 143, 144, 148 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 01001, 01002, 01003, 01012, 01014, 01015 con le figure 550, 552, 562. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "caratteristiche dei diversi tipi di strada e relative norme di comportamento"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sc-strada",
+      "text": "La strada è l'area ad uso pubblico destinata alla circolazione dei pedoni, dei veicoli e degli animali.",
+      "source": "cds-art-2",
+      "ref": "art. 2 c. 1",
+      "quote": "l'area ad uso pubblico destinata alla circolazione dei pedoni, dei veicoli e degli animali"
+    },
+    {
+      "id": "sc-carreggiata",
+      "text": "La carreggiata è la parte della strada destinata allo scorrimento dei veicoli; è composta da una o più corsie di marcia e in genere è pavimentata e delimitata da strisce di margine.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 7",
+      "quote": "CARREGGIATA: parte della strada destinata allo scorrimento dei veicoli; essa è composta da una o più corsie di marcia ed, in genere, è pavimentata e delimitata da strisce di margine."
+    },
+    {
+      "id": "sc-corsia",
+      "text": "La corsia è una parte longitudinale della strada larga quanto basta per il transito di una sola fila di veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 12",
+      "quote": "CORSIA: parte longitudinale della strada di larghezza idonea a permettere il transito di una sola fila di veicoli."
+    },
+    {
+      "id": "sc-attraversamento",
+      "text": "L'attraversamento pedonale è una parte della carreggiata, segnalata, dove i pedoni che passano da un lato all'altro della strada hanno la precedenza sui veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 3",
+      "quote": "ATTRAVERSAMENTO PEDONALE: parte della carreggiata, opportunamente segnalata ed organizzata, sulla quale i pedoni in transito dall'uno all'altro lato della strada godono della precedenza rispetto ai veicoli."
+    },
+    {
+      "id": "sc-banchina",
+      "text": "La banchina è la parte della strada compresa tra il margine della carreggiata e il più vicino tra marciapiede, spartitraffico, arginello, cunetta o scarpata.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 4",
+      "quote": "BANCHINA: parte della strada compresa tra il margine della carreggiata ed il più vicino tra i seguenti elementi longitudinali: marciapiede, spartitraffico, arginello, ciglio interno della cunetta, ciglio superiore della scarpata nei rilevati."
+    },
+    {
+      "id": "sc-marciapiede",
+      "text": "Il marciapiede è la parte della strada esterna alla carreggiata, rialzata o altrimenti delimitata e protetta, destinata ai pedoni.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 33",
+      "quote": "MARCIAPIEDE: parte della strada, esterna alla carreggiata, rialzata o altrimenti delimitata e protetta, destinata ai pedoni."
+    },
+    {
+      "id": "sc-pista-ciclabile",
+      "text": "La pista ciclabile è una parte longitudinale della strada, delimitata, riservata alla circolazione delle biciclette (velocipedi).",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 39",
+      "quote": "PISTA CICLABILE: parte longitudinale della strada, opportunamente delimitata, riservata alla circolazione dei velocipedi."
+    },
+    {
+      "id": "sc-emergenza",
+      "text": "La corsia di emergenza è adiacente alla carreggiata ed è destinata alle soste di emergenza e al transito dei veicoli di soccorso.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 15",
+      "quote": "CORSIA DI EMERGENZA: corsia, adiacente alla carreggiata, destinata alle soste di emergenza, al transito dei veicoli di soccorso"
+    },
+    {
+      "id": "sc-piazzola",
+      "text": "La piazzola di sosta è una parte della strada, di lunghezza limitata, che sta all'esterno della banchina ed è destinata alla sosta dei veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 38",
+      "quote": "PIAZZOLA DI SOSTA: parte della strada, di lunghezza limitata, adiacente esternamente alla banchina, destinata alla sosta dei veicoli."
+    },
+    {
+      "id": "sc-destra",
+      "text": "I veicoli devono circolare sulla parte destra della carreggiata, vicino al margine destro, anche quando la strada è libera.",
+      "source": "cds-art-143",
+      "ref": "art. 143 c. 1",
+      "quote": "I veicoli devono circolare sulla parte destra della carreggiata e in prossimità del margine destro della medesima, anche quando la strada è libera."
+    },
+    {
+      "id": "sc-tre-carreggiate",
+      "text": "Quando la strada è divisa in tre carreggiate separate si deve percorrere quella di destra o quella centrale, salvo diversa segnalazione.",
+      "source": "cds-art-143",
+      "ref": "art. 143 c. 4",
+      "quote": "quando è divisa in tre carreggiate sep- arate, si deve percorrere quella di destra o quella centrale, salvo diversa segnalazione."
+    },
+    {
+      "id": "sc-corsia-destra",
+      "text": "Salvo diversa segnalazione, quando la carreggiata ha due o più corsie per senso di marcia si percorre la corsia più libera a destra; la corsia o le corsie di sinistra sono riservate al sorpasso.",
+      "source": "cds-art-143",
+      "ref": "art. 143 c. 5",
+      "quote": "Salvo diversa segnalazione, quando una carreggiata è a due o più corsie per senso di marcia, si deve percorrere la corsia più libera a destra; la corsia o le corsie di sinistra sono riservate al sorpasso."
+    },
+    {
+      "id": "sc-file-parallele",
+      "text": "La marcia per file parallele è ammessa sulle carreggiate con almeno due corsie per senso quando il traffico è così fitto che i veicoli occupano tutta la parte della carreggiata del loro senso, oppure quando la autorizzano gli agenti del traffico.",
+      "source": "cds-art-144",
+      "ref": "art. 144 c. 1",
+      "quote": "La circolazione per file parallele è ammessa nelle carreggiate ad almeno due corsie per ogni senso di marcia, quando la densità del traffico è tale che i veicoli occupano tutta la parte della carreggiata riservata al loro senso di marcia … ovvero in tutti i casi in cui gli agenti del traffico la autorizzano."
+    },
+    {
+      "id": "sc-sorpasso-sinistra",
+      "text": "Chi sorpassa deve portarsi sulla sinistra del veicolo da superare; se la carreggiata è divisa in più corsie, il sorpasso si fa sulla corsia immediatamente alla sinistra di quel veicolo.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 3",
+      "quote": "deve portarsi sulla sinistra dello stesso … Se la carreggiata o semicarreggiata sono suddivise in più corsie, il sorpasso deve essere effettuato sulla corsia immediatamente alla sinistra del veicolo che si intende superare."
+    },
+    {
+      "id": "sc-chi-segue",
+      "text": "Prima di sorpassare il conducente deve accertarsi che nessuno che lo segue abbia già iniziato il sorpasso.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2 lett. c",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … che nessun conducente che segue sulla stessa carreggiata o semicarreggiata, ovvero sulla corsia immediatamente alla propria sinistra, qualora la carreggiata o semicarreggiata siano suddivise in corsie, abbia iniziato il sorpasso"
+    },
+    {
+      "id": "sc-curve",
+      "text": "Il sorpasso è vietato in curva, ma è consentito se la strada è a due carreggiate separate, a senso unico o ha almeno due corsie nello stesso senso con la segnaletica orizzontale tracciata.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 10",
+      "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale."
+    },
+    {
+      "id": "sc-strisce-continue",
+      "text": "Le strisce longitudinali continue non devono essere oltrepassate.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "Le strisce longitudinali continue non devono essere oltrepassate"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "La strada è tutto lo spazio aperto al pubblico dove si muovono pedoni, veicoli e animali: non solo auto e moto. Non è solo l'asfalto: ne fanno parte anche i marciapiedi, le banchine e le piste ciclabili. Una strada può avere un solo senso di marcia o tutti e due, e può essere divisa in più carreggiate."
+    },
+    {
+      "type": "text",
+      "text": "La carreggiata è la parte della strada fatta per far scorrere i veicoli. Di solito è asfaltata e ai lati ha le strisce di margine. È composta da una o più corsie, ognuna larga per una sola fila di veicoli. Anche la carreggiata può avere un senso solo o due."
+    },
+    {
+      "type": "heading",
+      "text": "Dentro e fuori"
+    },
+    {
+      "type": "text",
+      "text": "Dentro la carreggiata ci sono le corsie di marcia e quelle di sorpasso, e anche gli attraversamenti pedonali e ciclabili: le strisce dove passano pedoni e bici sono disegnate proprio sull'asfalto delle auto."
+    },
+    {
+      "type": "text",
+      "text": "Fuori dalla carreggiata, ma sempre dentro la strada, ci sono il marciapiede per i pedoni, la banchina, la pista ciclabile per le bici, la corsia di emergenza e le piazzole di sosta. La carreggiata serve a circolare, non a sostare."
+    },
+    {
+      "type": "heading",
+      "text": "Come usi le corsie"
+    },
+    {
+      "type": "text",
+      "text": "Tieni la destra, anche quando la strada è libera. Se nel tuo senso ci sono due o più corsie, stai in quella libera più a destra: le corsie a sinistra servono al sorpasso. Con tre corsie per senso, la destra è per la marcia normale, il centro e la sinistra per sorpassare."
+    },
+    {
+      "type": "text",
+      "text": "Sorpassi a sinistra, nella corsia subito a sinistra di chi superi, mai a scelta da destra o da sinistra. Prima guarda nello specchio: se chi ti segue ha già cominciato a sorpassare, aspetti. Viaggiare per file parallele è ammesso quando il traffico è così fitto da riempire tutte le corsie del tuo senso, o se lo dicono gli agenti: non sempre."
+    },
+    {
+      "type": "text",
+      "text": "In curva di norma non si sorpassa, ma si può se la strada ha carreggiate separate, o almeno due corsie nel tuo senso con le strisce disegnate. Le strisce continue non si oltrepassano: con la doppia striscia continua in mezzo non fai inversione."
+    },
+    {
+      "type": "heading",
+      "text": "Le tre figure"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/550.gif",
+      "caption": "Una sola carreggiata a doppio senso: due corsie per ogni senso, divise in mezzo da una doppia striscia continua. Corsie interne per il sorpasso, anche in curva; niente inversione."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/552.gif",
+      "caption": "Una sola carreggiata a doppio senso con tre corsie per ogni senso. Per ogni senso: destra per la marcia normale, centro e sinistra per il sorpasso."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/562.gif",
+      "caption": "Tre carreggiate divise da due spartitraffico verdi: due corsie in ciascuna laterale e quattro nella centrale, otto corsie in tutto."
+    },
+    {
+      "type": "text",
+      "text": "Di norma ognuna delle due laterali ha un senso solo, la centrale li ha tutti e due. Con le carreggiate separate puoi sorpassare anche in curva. Nelle laterali non fai inversione: andresti contromano."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Strada = tutto, marciapiedi e banchine compresi. Carreggiata = solo la parte per i veicoli. Corsia = una sola fila di veicoli.",
+        "Banchine, marciapiedi, piste ciclabili e piazzole stanno fuori dalla carreggiata; gli attraversamenti pedonali e ciclabili dentro.",
+        "Conta le carreggiate dagli spartitraffico e le corsie dalle strisce: nella figura con il verde sono tre carreggiate e otto corsie."
+      ]
+    }
+  ]
+}

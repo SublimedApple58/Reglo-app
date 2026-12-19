@@ -1,0 +1,150 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "sosta-vietata-spazi-riservati-e-punti-patente",
+  "checkedAt": "2026-12-18T23:51:36.915Z",
+  "blocksHash": "babfd1033f3c8c59c63f92c64decdeb8de056c6b5fb89a9be7fac7561ba62eaa",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 32,
+    "total": 32,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 12,
+    "total": 12,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. b",
+        "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata. Durante la fermata, che non deve comunque arrecare intralcio alla circolazione, il conducente deve essere presente e pronto a riprendere la marcia",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "sr-fermata"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 2 lett. g",
+        "quote": "La sosta di un veicolo è inoltre vietata: … g) negli spazi riservati alla fermata o alla sosta dei veicoli per persone invalide di cui all'art. 188 e in corrispondenza degli scivoli o dei raccordi tra i marciapiedi, rampe o corridoi di transito e la carreggiata utilizzati dagli stessi veicoli",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "sr-invalidi"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-149",
+        "ref": "art. 149 c. 5",
+        "quote": "Gli stalli di sosta riservati alle persone invalide devono essere delimitati da strisce gialle e contrassegnati sulla pavimentazione dall'apposito simbolo; devono, inoltre, essere affiancati da uno spazio libero necessario per consentire l'apertura dello sportello del veicolo nonché la manovra di entrata e di uscita dal veicolo",
+        "textHash": "f0a1ddea351b8d16c559bf0a6dfc2df7a1b6e0cdf323dfbac1c70670a651bced",
+        "found": true,
+        "claim": "sr-stallo-invalidi"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 2",
+        "quote": "Eccezioni permanenti al divieto di sosta - esclusivamente per i veicoli degli invalidi e per le ambulanze - sono indicate con il segnale composito di SOSTA CONSENTITA A PARTICOLARE CATEGORIA",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "sr-segnale-invalidi"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 2 lett. d",
+        "quote": "La sosta di un veicolo è inoltre vietata: … d) negli spazi riservati allo stazionamento e alla fermata degli autobus, dei filobus e dei veicoli circolanti su rotaia e, ove questi non siano delimitati, a una distanza dal segnale di fermata inferiore a 15 m, nonché negli spazi riservati allo stazionamento dei veicoli in servizio di piazza",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "sr-bus"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-151",
+        "ref": "art. 151 c. 1, 3, 4, 5",
+        "quote": "Le strisce di delimitazione della fermata dei veicoli in servizio di trasporto pubblico collettivo di linea sono costituite da una striscia longitudinale gialla discontinua … e da due strisce trasversali gialle continue … La prima e l'ultima parte possono essere evidenziate mediante tracciamento di una striscia gialla a zig zag … Sulla pavimentazione all'interno della zona di fermata deve essere apposta l'iscrizione BUS. … Nelle zone di fermata è vietata la sosta dei veicoli.",
+        "textHash": "02c2f0d8d7c7504603bb5bfd868f72a1abacd5d0d904c4d955d203dc2253a3ec",
+        "found": true,
+        "claim": "sr-fermata-bus"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-136",
+        "ref": "art. 136 c. 18",
+        "quote": "Il segnale TAXI (fig. II.375) indica l'ubicazione di un'area di sosta riservata alle autovetture in servizio pubblico. L'area è delimitata da strisce gialle, integrata da iscrizioni orizzontali \"TAXI\".",
+        "textHash": "485e62c476c04dfa01a41a402264731d11f7506211ce4067fe165eed75948612",
+        "found": true,
+        "claim": "sr-taxi"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 2 lett. b, c",
+        "quote": "La sosta di un veicolo è inoltre vietata: … b) dovunque venga impedito di accedere ad un altro veicolo regolarmente in sosta, oppure lo spostamento di veicoli in sosta; c) in seconda fila, salvo che si tratti di veicoli a due ruote",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "sr-altri-veicoli"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 2 lett. e, f",
+        "quote": "La sosta di un veicolo è inoltre vietata: … e) sulle aree destinate al mercato e ai veicoli per il carico e lo scarico di cose, nelle ore stabilite; f) sulle banchine, salvo diversa segnalazione",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "sr-mercato"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 2 lett. h, i, l",
+        "quote": "La sosta di un veicolo è inoltre vietata: … h) nelle corsie o carreggiate riservate ai mezzi pubblici; i) nelle aree pedonali urbane; l) nelle zone a traffico limitato per i veicoli non autorizzati",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "sr-corsie-zone"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 2 lett. m, n",
+        "quote": "La sosta di un veicolo è inoltre vietata: … m) negli spazi asserviti ad impianti o attrezzature destinate a servizi di emergenza o di igiene pubblica indicati dalla apposita segnaletica; n) davanti ai cassonetti dei rifiuti urbani o contenitori analoghi",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "sr-emergenza-cassonetti"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 13,
+    "total": 13,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2509 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 24407,
+    "outputTokens": 3854,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1628
+  }
+}

@@ -1,0 +1,931 @@
+{
+  "chapterNumber": 2,
+  "title": "Segnali di pericolo",
+  "generatedBy": "pipeline:claude-opus-5-5/aula-v1",
+  "slides": [
+    {
+      "id": "copertina",
+      "kind": "cover",
+      "title": "Segnali di pericolo",
+      "text": "Ti avvisano prima: rallenta e guarda.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/002.gif",
+          "name": "Dosso"
+        },
+        {
+          "r2Key": "quiz/images/004.gif",
+          "name": "Curva a destra"
+        },
+        {
+          "r2Key": "quiz/images/008.gif",
+          "name": "Passaggio a livello con barriere"
+        },
+        {
+          "r2Key": "quiz/images/025.gif",
+          "name": "Bambini"
+        }
+      ]
+    },
+    {
+      "id": "come-li-riconosci",
+      "kind": "concept",
+      "title": "Come li riconosci",
+      "text": "Triangolo con la punta in alto. Il segnale ti dice di che pericolo si tratta.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/002.gif",
+          "name": "Dosso"
+        },
+        {
+          "r2Key": "quiz/images/004.gif",
+          "name": "Curva a destra"
+        },
+        {
+          "r2Key": "quiz/images/024.gif",
+          "name": "Strada sdrucciolevole"
+        }
+      ],
+      "claims": [
+        "pl-pericolo",
+        "fs-pericolo"
+      ]
+    },
+    {
+      "id": "dove-li-trovi",
+      "kind": "concept",
+      "title": "Dove li trovi",
+      "text": "Prima di un pericolo che non vedresti in tempo.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/901.gif",
+          "name": "Estesa: il tratto è lungo 380 m"
+        },
+        {
+          "r2Key": "quiz/images/902.gif",
+          "name": "Distanza: il pericolo comincia fra 320 m"
+        }
+      ],
+      "claims": [
+        "sd-150-metri",
+        "sd-distanza",
+        "sd-estesa",
+        "pericolo-non-percepibile"
+      ],
+      "scene": "scena:02-dove"
+    },
+    {
+      "id": "la-strada-cambia-forma",
+      "kind": "family",
+      "title": "La strada cambia forma",
+      "text": "Sul dosso non vedi oltre: rallenta, non sorpassare, non fermarti.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/002.gif",
+          "name": "Dosso"
+        },
+        {
+          "r2Key": "quiz/images/003.gif",
+          "name": "Cunetta"
+        },
+        {
+          "r2Key": "quiz/images/001.gif",
+          "name": "Strada deformata"
+        }
+      ],
+      "codes": [
+        "02001",
+        "02002",
+        "02003",
+        "02004",
+        "02005",
+        "02006"
+      ],
+      "claims": [
+        "sd-dosso",
+        "sd-cunetta",
+        "sd-deformata",
+        "sd-visibilita",
+        "sd-sorpasso",
+        "sd-fermata"
+      ]
+    },
+    {
+      "id": "curve",
+      "kind": "family",
+      "title": "Curve",
+      "text": "Curva a destra, a sinistra o doppia. In curva rallenta e tieni la destra.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/004.gif",
+          "name": "Curva a destra"
+        },
+        {
+          "r2Key": "quiz/images/005.gif",
+          "name": "Curva a sinistra"
+        },
+        {
+          "r2Key": "quiz/images/006.gif",
+          "name": "Doppia curva, la prima a destra"
+        },
+        {
+          "r2Key": "quiz/images/007.gif",
+          "name": "Doppia curva, la prima a sinistra"
+        }
+      ],
+      "codes": [
+        "02007",
+        "02008",
+        "02009",
+        "02010",
+        "02011",
+        "02012",
+        "02013",
+        "02014"
+      ],
+      "claims": [
+        "cp-segnali",
+        "cp-velocita-curve",
+        "cp-margine-destro"
+      ]
+    },
+    {
+      "id": "la-strada-si-stringe",
+      "kind": "family",
+      "title": "La strada si stringe",
+      "text": "La carreggiata si restringe da un lato o da tutti e due. Rallenta: incrociare è difficile.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/019.gif",
+          "name": "Strettoia simmetrica"
+        },
+        {
+          "r2Key": "quiz/images/020.gif",
+          "name": "Strettoia asimmetrica a sinistra"
+        },
+        {
+          "r2Key": "quiz/images/021.gif",
+          "name": "Strettoia asimmetrica a destra"
+        },
+        {
+          "r2Key": "quiz/images/022.gif",
+          "name": "Ponte mobile"
+        }
+      ],
+      "codes": [
+        "02031",
+        "02032",
+        "02033",
+        "02034"
+      ],
+      "claims": [
+        "st-simmetrica",
+        "st-asimmetrica",
+        "st-passaggi-stretti",
+        "st-incrocio",
+        "st-ponte"
+      ]
+    },
+    {
+      "id": "fondo-che-scivola",
+      "kind": "family",
+      "title": "Fondo che scivola",
+      "points": [
+        "Sdrucciolevole: pioggia o gelo",
+        "Pietrisco: meno aderenza",
+        "Banchina: cedevole, rischio fosso"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/024.gif",
+          "name": "Strada sdrucciolevole"
+        },
+        {
+          "r2Key": "quiz/images/918.gif",
+          "name": "Strada sdrucciolevole con pannello: in caso di pioggia"
+        },
+        {
+          "r2Key": "quiz/images/031.gif",
+          "name": "Materiale instabile sulla strada"
+        },
+        {
+          "r2Key": "quiz/images/023.gif",
+          "name": "Banchina pericolosa"
+        }
+      ],
+      "codes": [
+        "02035",
+        "02036",
+        "02043",
+        "02053"
+      ],
+      "claims": [
+        "fs-sdrucciolevole",
+        "fs-pannelli",
+        "fs-pietrisco",
+        "fs-banchina"
+      ]
+    },
+    {
+      "id": "passaggi-a-livello",
+      "kind": "family",
+      "title": "Passaggi a livello",
+      "text": "Con barriere o senza barriere. Barriere in movimento o luci accese: non entrare.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/008.gif",
+          "name": "Passaggio a livello con barriere"
+        },
+        {
+          "r2Key": "quiz/images/009.gif",
+          "name": "Passaggio a livello senza barriere"
+        }
+      ],
+      "scene": "quiz/images/008.gif",
+      "codes": [
+        "02015",
+        "02016",
+        "02017",
+        "02018"
+      ],
+      "claims": [
+        "pl-con-barriere",
+        "pl-senza-barriere",
+        "pl-non-entrare"
+      ]
+    },
+    {
+      "id": "quanto-manca-ai-binari",
+      "kind": "family",
+      "title": "Quanto manca ai binari",
+      "text": "Passaggio a livello senza barriere.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/013.gif",
+          "name": "Pannelli distanziometrici: 3, 2 e 1 barra"
+        },
+        {
+          "r2Key": "quiz/images/010.gif",
+          "name": "Croce di Sant'Andrea"
+        },
+        {
+          "r2Key": "quiz/images/011.gif",
+          "name": "Doppia croce di Sant'Andrea"
+        }
+      ],
+      "codes": [
+        "02019",
+        "02020",
+        "02021"
+      ],
+      "claims": [
+        "cs-senza-barriere",
+        "cs-pannelli-posto",
+        "cs-barre",
+        "cs-croce",
+        "cs-doppia",
+        "pl-treno-in-vista"
+      ],
+      "scene": "scena:02-binari"
+    },
+    {
+      "id": "chi-puo-attraversare",
+      "kind": "family",
+      "title": "Chi può attraversare",
+      "text": "Pedoni, bici e tram. Rallenta e dai la precedenza.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/015.gif",
+          "name": "Attraversamento pedonale"
+        },
+        {
+          "r2Key": "quiz/images/016.gif",
+          "name": "Attraversamento ciclabile"
+        },
+        {
+          "r2Key": "quiz/images/014.gif",
+          "name": "Attraversamento tranviario"
+        }
+      ],
+      "codes": [
+        "02022",
+        "02023",
+        "02024",
+        "02025",
+        "02026",
+        "02027"
+      ],
+      "claims": [
+        "tpc-pedonale",
+        "tpc-ciclabile",
+        "tpc-tram-linea",
+        "tpc-rallenta",
+        "tpc-pedoni-precedenza",
+        "tpc-ciclisti-precedenza",
+        "tpc-tram-precedenza"
+      ]
+    },
+    {
+      "id": "bambini-e-animali",
+      "kind": "family",
+      "title": "Bambini e animali",
+      "text": "Vicino a scuole e parchi rallenta. Animali spaventati: rallenta e, se serve, fermati.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/025.gif",
+          "name": "Bambini"
+        },
+        {
+          "r2Key": "quiz/images/026.gif",
+          "name": "Animali domestici vaganti"
+        },
+        {
+          "r2Key": "quiz/images/027.gif",
+          "name": "Animali selvatici vaganti"
+        }
+      ],
+      "codes": [
+        "02037",
+        "02038",
+        "02039",
+        "02040"
+      ],
+      "claims": [
+        "ba-bambini-luoghi",
+        "ba-velocita-scuole",
+        "ba-animali-due",
+        "ba-spavento"
+      ]
+    },
+    {
+      "id": "salita-e-discesa",
+      "kind": "family",
+      "title": "Salita e discesa",
+      "text": "La pendenza è scritta in percentuale. In forte discesa regola la velocità.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/017.gif",
+          "name": "Discesa pericolosa"
+        },
+        {
+          "r2Key": "quiz/images/018.gif",
+          "name": "Salita ripida"
+        }
+      ],
+      "codes": [
+        "02028",
+        "02029",
+        "02030"
+      ],
+      "claims": [
+        "ds-cosa",
+        "ds-percento",
+        "ds-velocita"
+      ]
+    },
+    {
+      "id": "massi-e-acqua",
+      "kind": "family",
+      "title": "Massi e acqua",
+      "text": "Massi che cadono o già in strada. Molo o argine: puoi finire in acqua.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/032.gif",
+          "name": "Caduta massi da sinistra"
+        },
+        {
+          "r2Key": "quiz/images/033.gif",
+          "name": "Caduta massi da destra"
+        },
+        {
+          "r2Key": "quiz/images/030.gif",
+          "name": "Sbocco su molo o su argine"
+        }
+      ],
+      "codes": [
+        "02042",
+        "02044",
+        "02045"
+      ],
+      "claims": [
+        "bcm-massi",
+        "bcm-lato",
+        "bcm-molo"
+      ]
+    },
+    {
+      "id": "cosa-trovi-piu-avanti",
+      "kind": "family",
+      "title": "Cosa trovi più avanti",
+      "text": "Doppio senso: ora arrivano anche di fronte. Semaforo: preparati a fermarti in tempo.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/028.gif",
+          "name": "Doppio senso di circolazione"
+        },
+        {
+          "r2Key": "quiz/images/029.gif",
+          "name": "Circolazione rotatoria"
+        },
+        {
+          "r2Key": "quiz/images/034.gif",
+          "name": "Semaforo"
+        }
+      ],
+      "scene": "quiz/images/029.gif",
+      "codes": [
+        "02041",
+        "02051",
+        "02046",
+        "02054"
+      ],
+      "claims": [
+        "dsr-doppio-senso",
+        "dsr-rotatoria",
+        "sem-impianto",
+        "sem-fermarsi"
+      ]
+    },
+    {
+      "id": "aerei-vento-incendio",
+      "kind": "family",
+      "title": "Aerei, vento, incendio",
+      "text": "Aerei bassi, raffiche di lato, boschi a rischio. Altri pericoli: lo dice il pannello sotto.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/036.gif",
+          "name": "Aeromobili"
+        },
+        {
+          "r2Key": "quiz/images/037.gif",
+          "name": "Forte vento laterale"
+        },
+        {
+          "r2Key": "quiz/images/038.gif",
+          "name": "Pericolo di incendio"
+        },
+        {
+          "r2Key": "quiz/images/039.gif",
+          "name": "Altri pericoli"
+        }
+      ],
+      "codes": [
+        "02047",
+        "02048",
+        "02049",
+        "02050",
+        "02052"
+      ],
+      "claims": [
+        "ap-aeromobili",
+        "ap-vento",
+        "ap-incendio",
+        "ap-altri",
+        "ap-altri-pannello"
+      ]
+    },
+    {
+      "id": "le-3-cose-da-ricordare",
+      "kind": "recap",
+      "title": "Le 3 cose da ricordare",
+      "points": [
+        "Triangolo: c'è un pericolo",
+        "Di norma 150 m prima",
+        "Regola la velocità, sii prudente"
+      ],
+      "claims": [
+        "pl-pericolo",
+        "sd-150-metri",
+        "fs-pericolo",
+        "regola-velocita"
+      ]
+    },
+    {
+      "id": "quiz-in-classe",
+      "kind": "quiz",
+      "title": "Quiz in classe"
+    }
+  ],
+  "claims": [
+    {
+      "id": "pl-pericolo",
+      "text": "I segnali di pericolo sono triangoli equilateri con un vertice verso l'alto.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 1",
+      "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto."
+    },
+    {
+      "id": "fs-pericolo",
+      "text": "I segnali di pericolo avvisano che c'è un pericolo, dicono di che tipo è e chiedono di comportarsi con prudenza.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. A",
+      "quote": "segnali di pericolo: preavvisano l'esistenza di pericoli, ne indicano la natura e impongono ai conducenti di tenere un comportamento prudente"
+    },
+    {
+      "id": "sd-150-metri",
+      "text": "I segnali di pericolo si installano, di norma, a 150 metri dal punto in cui inizia il pericolo.",
+      "source": "reg-art-81",
+      "ref": "art. 81 c. 7",
+      "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato."
+    },
+    {
+      "id": "sd-distanza",
+      "text": "Se il segnale non può stare alla distanza stabilita, un pannello indica la distanza effettiva dal pericolo.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 3",
+      "quote": "Nei casi in cui non sia possibile rispettare la distanza di posizionamento stabilita dall'articolo 81, comma 7, il segnale deve essere integrato con il pannello modello II.1 indicante la effettiva distanza dal pericolo"
+    },
+    {
+      "id": "sd-estesa",
+      "text": "Se il pericolo riguarda un tratto di lunghezza definita, come una carreggiata dissestata, la lunghezza si indica con il pannello ESTESA.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 5",
+      "quote": "Se il segnale è utilizzato per indicare un pericolo esteso su un tratto di strada di lunghezza definita (es.: serie di curve pericolose, carreggiata dissestata, lavori sulla strada, ecc.) quest'ultima deve essere indicata con pannello integrativo ESTESA (modello II.2)."
+    },
+    {
+      "id": "sd-dosso",
+      "text": "Il segnale dosso presegnala un'anomalia altimetrica convessa della strada che limita la visibilità.",
+      "source": "reg-art-85",
+      "ref": "art. 85 c. 2",
+      "quote": "Il segnale DOSSO (fig. II.2) deve essere usato per presegnalare una anomalia altimetrica convessa della strada che limita la visibilità."
+    },
+    {
+      "id": "sd-cunetta",
+      "text": "Il segnale cunetta presegnala un'anomalia altimetrica concava della strada.",
+      "source": "reg-art-85",
+      "ref": "art. 85 c. 3",
+      "quote": "Il segnale CUNETTA (fig.II.3) deve essere usato per presegnalare una anomalia altimetrica concava della strada."
+    },
+    {
+      "id": "sd-deformata",
+      "text": "Il segnale strada deformata presegnala un tratto di strada in cattivo stato o con pavimentazione irregolare.",
+      "source": "reg-art-85",
+      "ref": "art. 85 c. 1",
+      "quote": "Il segnale STRADA DEFORMATA (fig. II.1) deve essere usato per presegnalare un tratto di strada in cattivo stato o con pavimentazione irregolare."
+    },
+    {
+      "id": "sd-visibilita",
+      "text": "Nei tratti a visibilità limitata il conducente deve regolare la velocità.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata"
+    },
+    {
+      "id": "sd-sorpasso",
+      "text": "Il sorpasso è vietato in prossimità o in corrispondenza dei dossi, dove la visibilità è scarsa, salvo su strade a carreggiate separate, a senso unico o con almeno due corsie per senso segnate.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 10",
+      "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale."
+    },
+    {
+      "id": "sd-fermata",
+      "text": "Fermata e sosta sono vietate sui dossi.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. c",
+      "quote": "La fermata e la sosta sono vietate: … c) sui dossi e nelle curve"
+    },
+    {
+      "id": "cp-segnali",
+      "text": "Una curva pericolosa, per come è fatta la strada o perché si vede poco, si presegnala con uno di quattro segnali: curva a destra, curva a sinistra, doppia curva la prima a destra, doppia curva la prima a sinistra.",
+      "source": "reg-art-86",
+      "ref": "art. 86 c. 1",
+      "quote": "Per presegnalare una curva pericolosa, per caratteristiche planimetriche o per insufficiente visibilità, deve essere usato uno dei seguenti segnali: a) CURVA A DESTRA (fig. II.4); b) CURVA A SINISTRA (fig. II.5); c) DOPPIA CURVA, LA PRIMA A DESTRA (fig. II.6); d) DOPPIA CURVA, LA PRIMA A SINISTRA (fig. II.7)."
+    },
+    {
+      "id": "cp-velocita-curve",
+      "text": "Nelle curve e nei tratti a visibilità limitata il conducente deve regolare la velocità.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve"
+    },
+    {
+      "id": "cp-margine-destro",
+      "text": "In curva i veicoli si tengono il più vicino possibile al margine destro, tranne su strade a carreggiate separate, con almeno due corsie per senso di marcia o a senso unico.",
+      "source": "cds-art-143",
+      "ref": "art. 143 c. 2 e 3",
+      "quote": "I veicoli sprovvisti di motore e gli animali devono essere tenuti il più vicino possibile al margine destro della carreggiata … La disposizione del comma 2 si applica anche agli altri veicoli quando si incrociano ovvero percorrono una curva o un raccordo convesso, a meno che circolino su strade a due carreggiate separate o su una carreggiata ad almeno due corsie per ogni senso di marcia o su una carreggiata a senso unico di circolazione"
+    },
+    {
+      "id": "st-simmetrica",
+      "text": "La strettoia simmetrica presegnala un restringimento simmetrico della carreggiata che è un pericolo per la circolazione.",
+      "source": "reg-art-90",
+      "ref": "art. 90 c. 1",
+      "quote": "Il segnale STRETTOIA SIMMETRICA (fig. II.17) deve essere usato per presegnalare un restringimento simmetrico della carreggiata costituente pericolo per la circolazione stradale."
+    },
+    {
+      "id": "st-asimmetrica",
+      "text": "Le strettoie asimmetriche a sinistra e a destra si usano quando il restringimento riguarda il lato sinistro o destro della carreggiata.",
+      "source": "reg-art-90",
+      "ref": "art. 90 c. 2",
+      "quote": "I segnali STRETTOIA ASIMMETRICA A SINISTRA (fig. II.18) e STRETTOIA ASIMMETRICA A DESTRA (fig. II.19) devono essere usati quando il restringimento riguarda il lato sinistro o destro della carreggiata."
+    },
+    {
+      "id": "st-passaggi-stretti",
+      "text": "Nei passaggi stretti il conducente deve regolare la velocità.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità … nei passaggi stretti o ingombrati"
+    },
+    {
+      "id": "st-incrocio",
+      "text": "Quando è difficile incrociare altri veicoli il conducente deve ridurre la velocità e, se occorre, fermarsi.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 4",
+      "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi quando riesce malagevole l'incrocio con altri veicoli"
+    },
+    {
+      "id": "st-ponte",
+      "text": "Il segnale ponte mobile presegnala una struttura stradale mobile, comunque manovrabile.",
+      "source": "reg-art-91",
+      "ref": "art. 91 c. 1",
+      "quote": "Il segnale PONTE MOBILE (fig. II.20) deve essere usato per presegnalare una struttura stradale mobile comunque manovrabile."
+    },
+    {
+      "id": "fs-sdrucciolevole",
+      "text": "Il segnale Strada sdrucciolevole annuncia un tratto di carreggiata che in particolari condizioni può essere più scivoloso del normale.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 1",
+      "quote": "deve essere usato per presegnalare un tratto della carreggiata che in particolari condizioni può presentare una superficie sdrucciolevole in misura superiore al normale."
+    },
+    {
+      "id": "fs-pannelli",
+      "text": "Le particolari condizioni, soprattutto pioggia o gelo, si indicano con i pannelli integrativi; per pioggia e gelo ci sono pannelli appositi.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 2",
+      "quote": "Le particolari condizioni, consistenti prevalentemente in pioggia, gelo o altre cause localizzate, devono essere indicate mediante i pannelli integrativi modello II.6 unitamente a quelli integrativi modello II.2 e modello II.5. Per pioggia e gelo si devono utilizzare i pannelli II.6/h e II.6/i"
+    },
+    {
+      "id": "fs-pietrisco",
+      "text": "Il segnale Materiale instabile sulla strada annuncia ghiaia, pietrisco o altro materiale minuto sull'asfalto, che al passaggio dei veicoli può essere lanciato lontano o far diminuire l'aderenza.",
+      "source": "reg-art-98",
+      "ref": "art. 98 c. 1",
+      "quote": "deve essere usato per presegnalare la presenza sulla pavimentazione stradale di ghiaia, pietrisco, graniglia od altro materiale in piccola pezzatura che, per effetto del passaggio del veicolo, può essere scagliato in aria o proiettato a distanza, o può far diminuire l'aderenza del veicolo sulla strada."
+    },
+    {
+      "id": "fs-banchina",
+      "text": "Il segnale Banchina pericolosa annuncia un tratto con banchina cedevole o non praticabile, o il pericolo di cadere in una cunetta profonda o in un fosso se si accosta.",
+      "source": "reg-art-92",
+      "ref": "art. 92 c. 1",
+      "quote": "deve essere usato per presegnalare un tratto di strada con banchina cedevole o non praticabile, o il pericolo di caduta in una cunetta profonda o in un fosso in caso di accostamento."
+    },
+    {
+      "id": "pl-con-barriere",
+      "text": "Il segnale Passaggio a livello con barriere annuncia ogni attraversamento ferroviario con barriere o semibarriere.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 1",
+      "quote": "Il segnale di PASSAGGIO A LIVELLO CON BARRIERE (fig. II.8) deve essere usato per presegnalare ogni attraversamento ferroviario munito di barriere o semibarriere."
+    },
+    {
+      "id": "pl-senza-barriere",
+      "text": "Il segnale Passaggio a livello senza barriere annuncia ogni attraversamento ferroviario senza barriere.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 2",
+      "quote": "Il segnale di PASSAGGIO A LIVELLO SENZA BARRIERE (fig. II.9) deve essere usato per presegnalare ogni attraversamento ferroviario privo di barriere."
+    },
+    {
+      "id": "pl-non-entrare",
+      "text": "Non si impegna il passaggio a livello con barriere o semibarriere se sono chiuse, si stanno chiudendo o aprendo, o se sono in funzione le luci, il dispositivo acustico o i mezzi che sostituiscono le barriere.",
+      "source": "cds-art-147",
+      "ref": "art. 147 c. 3",
+      "quote": "Gli utenti della strada non devono impegnare o attraversare un passaggio a livello protetto con barriere o semibarriere quando: a) le barriere o le semibarriere siano chiuse o in movimento di chiusura; b) le barriere o le semibarriere siano in movimento di apertura; c) siano in funzione i dispositivi di segnalazione luminosa o acustica previsti dall'articolo 44; d) siano in funzione i mezzi sostitutivi delle barriere o semibarriere previsti dal medesimo articolo"
+    },
+    {
+      "id": "cs-senza-barriere",
+      "text": "Il segnale Passaggio a livello senza barriere annuncia ogni attraversamento ferroviario senza barriere.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 2",
+      "quote": "Il segnale di PASSAGGIO A LIVELLO SENZA BARRIERE (fig. II.9) deve essere usato per presegnalare ogni attraversamento ferroviario privo di barriere."
+    },
+    {
+      "id": "cs-pannelli-posto",
+      "text": "Il pannello distanziometrico II.11/a va sotto i segnali di passaggio a livello con barriere (fig. II.8) e senza barriere (fig. II.9); i pannelli II.11/b e II.11/c vanno a 2/3 e a 1/3 della distanza tra il segnale e l'attraversamento ferroviario.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 1, 2, 4",
+      "quote": "Il segnale di PASSAGGIO A LIVELLO CON BARRIERE (fig. II.8) … Il segnale di PASSAGGIO A LIVELLO SENZA BARRIERE (fig. II.9) … Il pannello distanziometrico di cui alla figura II.11/a deve essere posto sotto i segnali delle figura II.8 e II.9; quelli di cui alle figure II.11/b e II.11/c devono essere collocati rispettivamente a 2/3 e a 1/3 della distanza tra il segnale e l'attraversamento ferroviario."
+    },
+    {
+      "id": "cs-barre",
+      "text": "I pannelli distanziometrici devono avere rispettivamente 3, 2 e 1 barre rosse oblique su fondo bianco.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 5",
+      "quote": "I pannelli distanziometrici devono portare rispettivamente 3, 2 e 1 barre rosse su fondo bianco oblique"
+    },
+    {
+      "id": "cs-croce",
+      "text": "Nelle immediate vicinanze dell'attraversamento ferroviario senza barriere si mette la croce di S. Andrea, che indica l'obbligo di fermarsi alla striscia di arresto.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 2",
+      "quote": "Il segnale di PASSAGGIO A LIVELLO SENZA BARRIERE (fig. II.9) deve essere usato per presegnalare ogni attraversamento ferroviario privo di barriere. Nelle immediate vicinanze dell'attraversamento deve essere apposto il segnale CROCE DI S. ANDREA (fig. II.10/a) che indica l'obbligo di fermarsi in corrispondenza dell'apposita striscia di arresto."
+    },
+    {
+      "id": "cs-doppia",
+      "text": "La doppia croce di S. Andrea indica che la ferrovia ha due o più binari.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 2",
+      "quote": "Il segnale DOPPIA CROCE DI S. ANDREA (fig. II.10/b) indica che la ferrovia è a due o più binari."
+    },
+    {
+      "id": "tpc-pedonale",
+      "text": "Il segnale Attraversamento pedonale annuncia un passaggio di pedoni segnato sulla carreggiata, nelle strade extraurbane e in quelle urbane con limite di velocità più alto.",
+      "source": "reg-art-88",
+      "ref": "art. 88 c. 2",
+      "quote": "deve essere usato per presegnalare un passaggio di pedoni, contraddistinto dagli appositi segni sulla carreggiata, nelle strade extraurbane ed in quelle urbane con limite di velocità superiore"
+    },
+    {
+      "id": "tpc-ciclabile",
+      "text": "Il segnale Attraversamento ciclabile annuncia un passaggio di biciclette segnato sulla carreggiata.",
+      "source": "reg-art-88",
+      "ref": "art. 88 c. 3",
+      "quote": "Il segnale ATTRAVERSAMENTO CICLABILE (fig. II.14) deve essere usato per presegnalare un passaggio di velocipedi, contraddistinto dagli appositi segni sulla carreggiata"
+    },
+    {
+      "id": "tpc-tram-linea",
+      "text": "Il segnale Attraversamento tranviario annuncia, fuori e dentro i centri abitati, una linea tranviaria non regolata da semaforo che incrocia la carreggiata o ne riduce la parte destinata ai veicoli.",
+      "source": "reg-art-88",
+      "ref": "art. 88 c. 1",
+      "quote": "deve essere usato per presegnalare, fuori e dentro i centri abitati, una linea tranviaria, non regolata da semaforo, intersecante, interferente o riducente la parte di carreggiata destinata ai veicoli."
+    },
+    {
+      "id": "tpc-rallenta",
+      "text": "Vicino agli attraversamenti pedonali si riduce la velocità e, se occorre, ci si ferma.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 4",
+      "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi quando riesce malagevole l'incrocio con altri veicoli, in prossimità degli attraversamenti pedonali"
+    },
+    {
+      "id": "tpc-pedoni-precedenza",
+      "text": "Dove non ci sono agenti o semafori, si dà la precedenza ai pedoni che attraversano sulle strisce o sono lì vicino, rallentando e fermandosi.",
+      "source": "cds-art-191",
+      "ref": "art. 191 c. 1",
+      "quote": "Quando il traffico non è regolato da agenti o da semafori, i conducenti devono dare la precedenza, rallentando gradualmente e fermandosi, ai pedoni che transitano sugli attraversamenti pedonali o si trovano nelle loro immediate prossimità."
+    },
+    {
+      "id": "tpc-ciclisti-precedenza",
+      "text": "Agli attraversamenti pedonali si dà la precedenza ai pedoni che attraversano o stanno per farlo; lo stesso comportamento si tiene con i ciclisti agli attraversamenti ciclabili.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 11",
+      "quote": "In corrispondenza degli attraversamenti pedonali i conducenti dei veicoli devono dare la precedenza ai pedoni che si accingono ad attraversare la strada o che hanno iniziato l'attraversamento; analogo comportamento devono tenere i conducenti dei veicoli nei confronti dei ciclisti in corrispondenza degli attraversamenti ciclabili"
+    },
+    {
+      "id": "tpc-tram-precedenza",
+      "text": "Dove si attraversa una linea tranviaria si dà la precedenza ai veicoli su rotaie, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 3",
+      "quote": "Negli attraversamenti di linee ferroviarie e tramviarie i conducenti hanno l'obbligo di dare la precedenza ai veicoli circolanti su rotaie, salvo diversa segnalazione."
+    },
+    {
+      "id": "ba-bambini-luoghi",
+      "text": "Il segnale Bambini annuncia luoghi frequentati da bambini, come scuole, giardini pubblici e campi di gioco.",
+      "source": "reg-art-94",
+      "ref": "art. 94 c. 1",
+      "quote": "Il segnale BAMBINI (fig. II.23) deve essere usato per presegnalare luoghi frequentati da fanciulli quali le scuole, i giardini pubblici, i campi di gioco ed altri ambienti di richiamo per costoro."
+    },
+    {
+      "id": "ba-velocita-scuole",
+      "text": "Vicino alle scuole e agli altri luoghi frequentati da bambini indicati dai segnali bisogna regolare la velocità.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni e delle scuole o di altri luoghi frequentati da fanciulli indicati dagli appositi segnali"
+    },
+    {
+      "id": "ba-animali-due",
+      "text": "I segnali di animali vaganti sono due, animali domestici e animali selvatici, e annunciano un tratto di strada dove è probabile che gli animali attraversino.",
+      "source": "reg-art-95",
+      "ref": "art. 95 c. 1",
+      "quote": "I segnali ANIMALI VAGANTI sono di due tipi: ANIMALI DOMESTICI (fig. II.24) e ANIMALI SELVATICI (fig. II.25); essi devono essere usati per presegnalare la vicinanza di un tratto di strada con probabile attraversamento di animali."
+    },
+    {
+      "id": "ba-spavento",
+      "text": "Il conducente deve ridurre la velocità e, se occorre, fermarsi quando gli animali sulla strada, al suo avvicinarsi, danno segni di spavento.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 4",
+      "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi … quando, al suo avvicinarsi, gli animali che si trovino sulla strada diano segni di spavento."
+    },
+    {
+      "id": "ds-cosa",
+      "text": "I segnali discesa pericolosa e salita ripida annunciano un tratto che, nel senso di marcia, scende o sale con una pendenza pericolosa per fattori locali particolarmente sfavorevoli.",
+      "source": "reg-art-89",
+      "ref": "art. 89 c. 1",
+      "quote": "Il segnale di DISCESA PERICOLOSA (fig. II.15) o di SALITA RIPIDA (fig. II.16) deve essere utilizzato per presegnalare un tratto di strada con andamento rispettivamente discendente o ascendente secondo il senso di marcia, con pendenza tale da costituire pericolo in conseguenza di fattori locali particolarmente sfavorevoli."
+    },
+    {
+      "id": "ds-percento",
+      "text": "In tutti e due i segnali la pendenza è scritta in percentuale.",
+      "source": "reg-art-89",
+      "ref": "art. 89 c. 2",
+      "quote": "La pendenza, in ambedue i casi, deve essere espressa in percentuale."
+    },
+    {
+      "id": "ds-velocita",
+      "text": "Nelle forti discese il conducente deve regolare la velocità.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni e delle scuole o di altri luoghi frequentati da fanciulli indicati dagli appositi segnali, nelle forti discese"
+    },
+    {
+      "id": "bcm-massi",
+      "text": "Il segnale caduta massi annuncia un tratto in cui possono cadere pietre e massi, o in cui possono esserci sulla carreggiata.",
+      "source": "reg-art-98",
+      "ref": "art. 98 c. 2",
+      "quote": "Il segnale CADUTA MASSI deve essere usato per presegnalare un tratto di strada ove esiste pericolo per la caduta di pietre e di massi o l'eventuale presenza dei medesimi sulla carreggiata."
+    },
+    {
+      "id": "bcm-lato",
+      "text": "Nel disegno la parete sta a sinistra o a destra, dalla parte in cui si trova davvero.",
+      "source": "reg-art-98",
+      "ref": "art. 98 c. 2",
+      "quote": "Il simbolo ha la scarpata o pendice a sinistra o a destra a seconda che le stesse siano rispettivamente a sinistra (fig. II.30/a) o a destra (fig. II.30/b)."
+    },
+    {
+      "id": "bcm-molo",
+      "text": "Il segnale sbocco su molo o su argine annuncia che la strada sbocca su un molo o sull'argine di un fiume o di un canale, con pericolo di cadere in acqua.",
+      "source": "reg-art-97",
+      "ref": "art. 97 c. 1",
+      "quote": "Il segnale SBOCCO SU MOLO O SU ARGINE (fig. II.28) deve essere usato per presegnalare che la strada sbocca su un molo o su un argine di fiume o di canale, con pericolo di caduta in acqua."
+    },
+    {
+      "id": "dsr-doppio-senso",
+      "text": "Il segnale doppio senso di circolazione annuncia un tratto in cui si circola nei due sensi sulla stessa carreggiata, quando prima la strada era a senso unico.",
+      "source": "reg-art-96",
+      "ref": "art. 96 c. 1",
+      "quote": "Il segnale DOPPIO SENSO DI CIRCOLAZIONE (fig. II.26) deve essere usato per presegnalare un tratto di strada dove la circolazione si svolge nei due sensi sulla stessa carreggiata, quando nel tratto di strada precedente la circolazione è regolata a senso unico."
+    },
+    {
+      "id": "dsr-rotatoria",
+      "text": "Il segnale circolazione rotatoria si installa sulle strade extraurbane per annunciare un incrocio fra due o più strade regolato a rotatoria; nei centri abitati può essere usato solo quando il traffico lo consiglia per sicurezza.",
+      "source": "reg-art-96",
+      "ref": "art. 96 c. 6",
+      "quote": "Il segnale CIRCOLAZIONE ROTATORIA (fig. II.27) deve essere installato sulle strade extraurbane per presegnalare una intersezione tra due o più strade regolamentate con circolazione rotatoria. Nei centri abitati può essere usato solo quando le condizioni del traffico ne consigliano l'impiego per motivi di sicurezza."
+    },
+    {
+      "id": "sem-impianto",
+      "text": "Il segnale semaforo annuncia un impianto semaforico e sulle strade extraurbane è obbligatorio.",
+      "source": "reg-art-99",
+      "ref": "art. 99 c. 1",
+      "quote": "Il segnale SEMAFORO deve essere usato per presegnalare un impianto semaforico. Il suo impiego è obbligatorio sulle strade extraurbane."
+    },
+    {
+      "id": "sem-fermarsi",
+      "text": "Chi guida deve sempre essere in grado di fermare in tempo il veicolo davanti a un ostacolo prevedibile.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
+    },
+    {
+      "id": "ap-aeromobili",
+      "text": "Il segnale aeromobili annuncia, sulle strade vicine ad aeroporti e piste, possibili rumori forti e improvvisi o abbagliamenti dovuti ad aerei a bassa quota.",
+      "source": "reg-art-100",
+      "ref": "art. 100 c. 1",
+      "quote": "Il segnale AEROMOBILI (fig. II.32) deve essere usato per presegnalare la possibilità di improvvisi e forti rumori od abbagliamenti, su strade in prossimità di aerodromi od aviosuperfici, dovuti ad aeromobili a bassa quota."
+    },
+    {
+      "id": "ap-vento",
+      "text": "Il segnale forte vento laterale annuncia un tratto con possibili forti raffiche di vento di lato, per esempio su viadotti esposti, all'uscita dalle gallerie o alla fine dei tratti in trincea.",
+      "source": "reg-art-101",
+      "ref": "art. 101 c. 1",
+      "quote": "Il segnale FORTE VENTO LATERALE (fig. II.33) deve essere usato per presegnalare un tratto di strada dove possono verificarsi forti raffiche di vento laterale, come viadotti esposti, uscite da gallerie, fine di tratti in trincea o analoghe situazioni."
+    },
+    {
+      "id": "ap-incendio",
+      "text": "Il segnale pericolo di incendio richiama l'attenzione sul rischio che prendano fuoco i boschi attraversati dalla strada o accanto a essa, o sulla vicinanza di luoghi ad alto rischio di incendio.",
+      "source": "reg-art-102",
+      "ref": "art. 102 c. 1",
+      "quote": "Il segnale PERICOLO DI INCENDIO (fig. II.34) deve essere impiegato per richiamare l'attenzione degli utenti della strada sul pericolo di infiammabilità delle zone boschive attraversate o contigue alla strada, ovvero in vicinanza di luoghi ad alto rischio di incendio."
+    },
+    {
+      "id": "ap-altri",
+      "text": "Il segnale altri pericoli annuncia un pericolo diverso da quelli che hanno un segnale proprio.",
+      "source": "reg-art-103",
+      "ref": "art. 103 c. 1",
+      "quote": "Il segnale ALTRI PERICOLI (fig. II.35) deve essere usato per presegnalare un pericolo diverso da quelli previsti dagli articoli precedenti."
+    },
+    {
+      "id": "ap-altri-pannello",
+      "text": "Il segnale altri pericoli va con un pannello integrativo; in emergenza, in attesa del segnale specifico o del pannello, si può usare per un po' senza pannello.",
+      "source": "reg-art-103",
+      "ref": "art. 103 c. 2",
+      "quote": "Il segnale deve essere sempre corredato da pannello integrativo modello II.6. In situazioni di emergenza ed in attesa del segnale specifico o del pannello integrativo può essere utilizzato temporaneamente senza pannello."
+    },
+    {
+      "id": "pericolo-non-percepibile",
+      "text": "I segnali di pericolo si installano quando sulla strada c'è un pericolo reale che un conducente prudente non percepirebbe in tempo.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 2",
+      "quote": "I segnali di pericolo devono essere installati quando esiste una reale situazione di pericolo sulla strada, non percepibile con tempestività da un conducente che osservi le normali regole di prudenza"
+    },
+    {
+      "id": "regola-velocita",
+      "text": "Il conducente deve regolare la velocità secondo le condizioni della strada, in modo da evitare ogni pericolo.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo"
+    },
+    {
+      "id": "pl-treno-in-vista",
+      "text": "Prima di impegnare un passaggio a livello senza barriere e senza luci o suono, dove la segnaletica indica solo di dare la precedenza, ci si deve assicurare che nessun treno sia in vista; altrimenti ci si ferma prima della linea di arresto discontinua e si riparte dopo il passaggio del treno.",
+      "source": "cds-art-147",
+      "ref": "art. 147 c. 2 lett. a",
+      "quote": "Prima di impegnare un passaggio a livello senza barriere o semibarriere e senza i dispositivi di segnalazione luminosa o acustica previsti dall'articolo 44, gli utenti della strada: … nei casi in cui la segnaletica indichi il solo obbligo di dare la precedenza, devono assicurarsi che nessun treno sia in vista e, in caso affermativo, attraversare rapidamente il passaggio a livello; in caso contrario devono fermarsi, prima della linea di arresto discontinua, senza impegnare il passaggio a livello e riprendere la marcia dopo il passaggio del treno"
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:09:12.615Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 26828,
+    "outputTokens": 4781,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1921
+  },
+  "answers": [
+    {
+      "id": 93948,
+      "answer": "V",
+      "evidence": "Segnale: Polizia stradale: sede più vicina (località, indirizzo, telefoni)"
+    },
+    {
+      "id": 93949,
+      "answer": "V",
+      "evidence": "ti dice dove trovare il comando più vicino e come chiamarlo"
+    },
+    {
+      "id": 93950,
+      "answer": "V",
+      "evidence": "Segnale: Polizia stradale: sede più vicina (località, indirizzo, telefoni)"
+    },
+    {
+      "id": 93951,
+      "answer": "V",
+      "evidence": "Ti dice dove si trova il posto di polizia più vicino: località, via e numero di telefono."
+    },
+    {
+      "id": 93952,
+      "answer": "F",
+      "evidence": "Non è un posto di blocco, non chiude la strada"
+    },
+    {
+      "id": 93953,
+      "answer": "F",
+      "evidence": "Non è un posto di blocco, non chiude la strada"
+    },
+    {
+      "id": 93954,
+      "answer": "F",
+      "evidence": "non riserva tratti o parcheggi alla polizia"
+    },
+    {
+      "id": 93955,
+      "answer": "F",
+      "evidence": "ti dice dove trovare il comando più vicino e come chiamarlo"
+    },
+    {
+      "id": 93956,
+      "answer": "F",
+      "evidence": "non riserva tratti o parcheggi alla polizia"
+    },
+    {
+      "id": 94107,
+      "answer": "V",
+      "evidence": "Lo trovi all'altezza dell'ospedale: la freccia ti indica l'ingresso."
+    },
+    {
+      "id": 94108,
+      "answer": "V",
+      "evidence": "Vicino agli ospedali si evitano i rumori."
+    },
+    {
+      "id": 94109,
+      "answer": "V",
+      "evidence": "la freccia punta verso l'ingresso"
+    },
+    {
+      "id": 94110,
+      "answer": "V",
+      "evidence": "il cartello è messo proprio davanti all'ospedale"
+    },
+    {
+      "id": 94111,
+      "answer": "F",
+      "evidence": "Non indica hotel, dormitori, vagoni letto o parcheggi per i medici."
+    },
+    {
+      "id": 94112,
+      "answer": "F",
+      "evidence": "Non indica hotel, dormitori, vagoni letto o parcheggi per i medici."
+    },
+    {
+      "id": 94113,
+      "answer": "F",
+      "evidence": "Non indica hotel, dormitori, vagoni letto o parcheggi per i medici."
+    },
+    {
+      "id": 94114,
+      "answer": "F",
+      "evidence": "Non indica hotel, dormitori, vagoni letto o parcheggi per i medici."
+    },
+    {
+      "id": 94233,
+      "answer": "V",
+      "evidence": "Lo trovi all'altezza del pronto soccorso, il posto sanitario per i primi interventi: la freccia indica l'ingresso."
+    },
+    {
+      "id": 94234,
+      "answer": "V",
+      "evidence": "Anche qui la freccia indica da che parte si entra."
+    },
+    {
+      "id": 94235,
+      "answer": "V",
+      "evidence": "Lo trovi all'altezza del pronto soccorso"
+    },
+    {
+      "id": 94236,
+      "answer": "F",
+      "evidence": "Non è il confine con la Svizzera, né una farmacia, un cimitero o un incrocio."
+    },
+    {
+      "id": 94237,
+      "answer": "F",
+      "evidence": "Non è il confine con la Svizzera, né una farmacia, un cimitero o un incrocio."
+    },
+    {
+      "id": 94238,
+      "answer": "F",
+      "evidence": "Non è il confine con la Svizzera, né una farmacia, un cimitero o un incrocio."
+    },
+    {
+      "id": 94239,
+      "answer": "F",
+      "evidence": "Non è il confine con la Svizzera, né una farmacia, un cimitero o un incrocio."
+    },
+    {
+      "id": 94240,
+      "answer": "F",
+      "evidence": "La sola croce rossa su fondo bianco è il pronto soccorso, un posto attrezzato per il primo soccorso."
+    },
+    {
+      "id": 94241,
+      "answer": "V",
+      "evidence": "lo vedi vicino al ponte che lo attraversa"
+    },
+    {
+      "id": 94242,
+      "answer": "V",
+      "evidence": "Le onde con «fiume Arno» ti dicono il nome del fiume: lo vedi vicino al ponte che lo attraversa."
+    },
+    {
+      "id": 94243,
+      "answer": "V",
+      "evidence": "Sono segnali di indicazione | Indicazione geografica a fondo marrone"
+    },
+    {
+      "id": 94244,
+      "answer": "F",
+      "evidence": "È un'informazione, non un pericolo: niente allagamenti, mareggiate, sci nautico o curve."
+    },
+    {
+      "id": 94245,
+      "answer": "F",
+      "evidence": "È un'informazione, non un pericolo: niente allagamenti, mareggiate, sci nautico o curve."
+    },
+    {
+      "id": 94246,
+      "answer": "F",
+      "evidence": "È un'informazione, non un pericolo: niente allagamenti, mareggiate, sci nautico o curve."
+    },
+    {
+      "id": 94247,
+      "answer": "F",
+      "evidence": "È un'informazione, non un pericolo: niente allagamenti, mareggiate, sci nautico o curve."
+    },
+    {
+      "id": 94248,
+      "answer": "V",
+      "evidence": "La «i» accanto al letto preavvisa un ufficio informazioni turistico-alberghiere"
+    },
+    {
+      "id": 94249,
+      "answer": "V",
+      "evidence": "lì chiedi di alberghi e motel"
+    },
+    {
+      "id": 94250,
+      "answer": "V",
+      "evidence": "Preavvisa un punto dove chiedere informazioni sugli alberghi"
+    },
+    {
+      "id": 94251,
+      "answer": "F",
+      "evidence": "Non dice quanti alberghi ci sono, non è un ospedale e non promette interpreti."
+    },
+    {
+      "id": 94252,
+      "answer": "F",
+      "evidence": "Non dice quanti alberghi ci sono, non è un ospedale e non promette interpreti."
+    },
+    {
+      "id": 94253,
+      "answer": "F",
+      "evidence": "Non dice quanti alberghi ci sono, non è un ospedale e non promette interpreti."
+    },
+    {
+      "id": 94254,
+      "answer": "F",
+      "evidence": "Non dice quanti alberghi ci sono, non è un ospedale e non promette interpreti."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2012,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

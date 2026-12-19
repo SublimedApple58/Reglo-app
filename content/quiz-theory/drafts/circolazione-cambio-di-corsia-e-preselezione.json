@@ -1,0 +1,137 @@
+{
+  "topicSlug": "circolazione-cambio-di-corsia-e-preselezione",
+  "chapterNumber": 13,
+  "title": "Cambio di corsia e corsia di preselezione sbagliata",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 40, 145, 148, 154; Regolamento artt. 140, 147 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 13006, 13015, 13019 con la figura 570, per la condotta nella corsia di preselezione sbagliata che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ccp-assicurarsi",
+      "text": "Chi vuole cambiare corsia deve assicurarsi di poterlo fare senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della loro posizione, distanza e direzione.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 1 lett. a",
+      "quote": "I conducenti che intendono eseguire una manovra per immettersi nel flusso della circolazione, per cambiare direzione o corsia … assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi"
+    },
+    {
+      "id": "ccp-freccia",
+      "text": "Chi vuole cambiare corsia deve segnalare con sufficiente anticipo la sua intenzione, usando gli indicatori luminosi di direzione.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 1-2",
+      "quote": "per cambiare direzione o corsia … segnalare con sufficiente anticipo la loro intenzione. … Le segnalazioni delle manovre devono essere effettuate servendosi degli appositi indicatori luminosi di direzione."
+    },
+    {
+      "id": "ccp-brusche",
+      "text": "Nell'esecuzione delle manovre i conducenti non devono frenare bruscamente né rallentare all'improvviso.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 5",
+      "quote": "Nell'esecuzione delle manovre i conducenti non devono eseguire brusche frenate o rallentare improvvisamente."
+    },
+    {
+      "id": "ccp-sorpasso",
+      "text": "Chi vuole sorpassare deve prima accertarsi che il conducente che lo precede nella stessa corsia non abbia segnalato di voler fare la stessa manovra e che nessuno che lo segue abbia iniziato il sorpasso.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2 lett. b-c",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … b) che il conducente che lo precede nella stessa corsia non abbia segnalato di voler compiere analoga manovra; c) che nessun conducente che segue sulla stessa carreggiata o semicarreggiata, ovvero sulla corsia immediatamente alla propria sinistra, qualora la carreggiata o semicarreggiata siano suddivise in corsie, abbia iniziato il sorpasso"
+    },
+    {
+      "id": "ccp-strisce",
+      "text": "Le strisce longitudinali continue non devono essere oltrepassate; quelle discontinue possono essere oltrepassate rispettando le altre norme di circolazione.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione."
+    },
+    {
+      "id": "ccp-cavallo",
+      "text": "È vietato circolare sopra le strisce longitudinali, salvo che per il cambio di corsia.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 10 lett. b",
+      "quote": "È vietata: a) la sosta sulle carreggiate i cui margini sono evidenziati da una striscia continua; b) la circolazione sopra le strisce longitudinali, salvo che per il cambio di corsia"
+    },
+    {
+      "id": "ccp-attestamento",
+      "text": "Nelle zone di attestamento vicino agli incroci, le strisce che separano le corsie sono continue nel tratto subito prima della striscia di arresto, per almeno 30 m.",
+      "source": "reg-art-140",
+      "ref": "art. 140 c. 4",
+      "quote": "Nelle zone di attestamento, in prossimità delle intersezioni, le strisce di separazione delle corsie di marcia devono essere con- tinue, nel tratto immediatamente precedente la striscia di arresto, per una lunghezza minima di 30 m."
+    },
+    {
+      "id": "ccp-frecce",
+      "text": "Vicino agli incroci, le corsie riservate a determinate manovre sono contrassegnate da frecce direzionali bianche.",
+      "source": "reg-art-147",
+      "ref": "art. 147 c. 1",
+      "quote": "Sulle strade aventi un numero sufficiente di corsie per consentire la preselezione e l'attestamento dei veicoli in prossimità di una intersezione, le corsie da riservare a determinate manovre, devono essere contrassegnate a mezzo di frecce direzionali di colore bianco."
+    },
+    {
+      "id": "ccp-prudenza",
+      "text": "Avvicinandosi a un incrocio i conducenti devono usare la massima prudenza per evitare incidenti.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 1",
+      "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Cambiare corsia è una manovra, anche quando la strada sembra vuota. Prima guardi negli specchietti e controlli che la corsia che vuoi occupare sia libera davanti e dietro per un tratto sufficiente e che non arrivi nessuno. Poi accendi la freccia, con anticipo. Solo allora ti sposti, senza creare pericolo o intralcio a chi è già in quella corsia."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/570.gif",
+      "caption": "Corsie che, prima dell'incrocio, passano da strisce tratteggiate a strisce continue: dove sono continue non cambi più corsia."
+    },
+    {
+      "type": "heading",
+      "text": "Le regole della manovra"
+    },
+    {
+      "type": "text",
+      "text": "La freccia serve sempre, anche a strada libera e anche con le strisce tratteggiate: non è facoltativa. Il clacson non c'entra. Controlla che la striscia tra le corsie sia tratteggiata: quella continua non si oltrepassa. E non viaggi a cavallo delle strisce, nemmeno in città per svoltare."
+    },
+    {
+      "type": "text",
+      "text": "Anche per passare nella corsia di destra serve attenzione. Se cambi corsia per sorpassare, controlla che chi ti precede non abbia già messo la freccia per sorpassare a sua volta; non devi però ridurre la velocità."
+    },
+    {
+      "type": "text",
+      "text": "Vicino all'incrocio le strisce tra le corsie diventano continue per almeno 30 metri prima della striscia di arresto: lì non puoi più cambiare corsia, anche se la linea di arresto è ancora più avanti."
+    },
+    {
+      "type": "heading",
+      "text": "Corsia sbagliata"
+    },
+    {
+      "type": "text",
+      "text": "Arrivi all'incrocio e ti accorgi di essere nella corsia di preselezione sbagliata. Non cambi corsia e non fai la svolta che volevi: segui la direzione che ti indica la segnaletica orizzontale della tua corsia, cioè le frecce bianche, dando le precedenze."
+    },
+    {
+      "type": "text",
+      "text": "Non frenare di colpo, così eviti tamponamenti. Non fermarti a chiedere informazioni, né agli agenti; non accostare per aspettare che passi la colonna; non tornare indietro in retromarcia; non accendere le quattro frecce e non aspettare il semaforo per spostarti. Rifai il giro più avanti."
+    },
+    {
+      "type": "text",
+      "text": "Se all'incrocio non capisci subito chi ha la precedenza, non tiri dritto senza rallentare: procedi con prudenza e attenzione, anche se vai diritto."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Specchietti, corsia libera davanti e dietro, freccia in anticipo: sempre.",
+        "Strisce continue: non le superi e non cambi corsia.",
+        "Corsia di preselezione sbagliata: segui le sue frecce, senza frenate brusche né soste.",
+        "Per cambiare corsia niente clacson e nessun obbligo di rallentare."
+      ]
+    }
+  ]
+}

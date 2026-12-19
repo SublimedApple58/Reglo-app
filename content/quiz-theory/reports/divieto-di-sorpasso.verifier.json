@@ -1,0 +1,317 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:19:48.963Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 22349,
+    "outputTokens": 4467,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1658
+  },
+  "answers": [
+    {
+      "id": 92219,
+      "answer": "V",
+      "evidence": "Quindi un'auto o un camion possono superare una moto"
+    },
+    {
+      "id": 92220,
+      "answer": "V",
+      "evidence": "Lo trovi in città e fuori"
+    },
+    {
+      "id": 92221,
+      "answer": "V",
+      "evidence": "Finché il divieto continua, il segnale si ripete dopo ogni incrocio. | Immagine: Il divieto di sorpasso (A) e il pannello con una freccia in su e una in giù (B), che dice che il divieto continua"
+    },
+    {
+      "id": 92222,
+      "answer": "V",
+      "evidence": "Non sorpassi auto, camion, autobus"
+    },
+    {
+      "id": 92223,
+      "answer": "V",
+      "evidence": "Puoi invece sorpassare motocicli e ciclomotori"
+    },
+    {
+      "id": 92224,
+      "answer": "V",
+      "evidence": "il divieto vale anche se ti basta la tua metà di carreggiata"
+    },
+    {
+      "id": 92225,
+      "answer": "F",
+      "evidence": "ma una moto non può superare un'auto o un autobus"
+    },
+    {
+      "id": 92226,
+      "answer": "F",
+      "evidence": "non riserva una corsia ai veicoli lenti"
+    },
+    {
+      "id": 92227,
+      "answer": "F",
+      "evidence": "con o senza striscia continua"
+    },
+    {
+      "id": 92228,
+      "answer": "F",
+      "evidence": "e i veicoli senza motore: biciclette, carrozze a cavalli, carretti a mano"
+    },
+    {
+      "id": 92229,
+      "answer": "F",
+      "evidence": "Il divieto vale per tutti, anche per chi guida una moto, e anche dove la striscia non è continua."
+    },
+    {
+      "id": 92230,
+      "answer": "V",
+      "evidence": "Quindi un'auto o un camion possono superare una moto"
+    },
+    {
+      "id": 92231,
+      "answer": "V",
+      "evidence": "Puoi invece sorpassare motocicli e ciclomotori"
+    },
+    {
+      "id": 92232,
+      "answer": "V",
+      "evidence": "Auto, autotreni e autoarticolati passano: solo non sorpassano. | Nessuno dei due vieta il transito."
+    },
+    {
+      "id": 92233,
+      "answer": "V",
+      "evidence": "Vieta di sorpassare i veicoli a motore, tranne ciclomotori e motocicli"
+    },
+    {
+      "id": 92234,
+      "answer": "V",
+      "evidence": "Vieta di sorpassare i veicoli a motore, tranne ciclomotori e motocicli"
+    },
+    {
+      "id": 92235,
+      "answer": "V",
+      "evidence": "e i veicoli senza motore: biciclette, carrozze a cavalli, carretti a mano"
+    },
+    {
+      "id": 92236,
+      "answer": "F",
+      "evidence": "Non sorpassi auto, camion, autobus"
+    },
+    {
+      "id": 92237,
+      "answer": "F",
+      "evidence": "non solo sulle strade extraurbane principali"
+    },
+    {
+      "id": 92238,
+      "answer": "F",
+      "evidence": "Puoi invece sorpassare motocicli e ciclomotori, anche a due ruote, e i veicoli senza motore"
+    },
+    {
+      "id": 92239,
+      "answer": "F",
+      "evidence": "Nessuno dei due vieta il transito."
+    },
+    {
+      "id": 92240,
+      "answer": "F",
+      "evidence": "non c'entra con i sensi unici alternati"
+    },
+    {
+      "id": 92241,
+      "answer": "F",
+      "evidence": "ma una moto non può superare un'auto o un autobus"
+    },
+    {
+      "id": 92242,
+      "answer": "V",
+      "evidence": "Puoi invece sorpassare motocicli e ciclomotori, anche a due ruote"
+    },
+    {
+      "id": 92243,
+      "answer": "V",
+      "evidence": "Puoi invece sorpassare motocicli e ciclomotori"
+    },
+    {
+      "id": 92244,
+      "answer": "V",
+      "evidence": "e i veicoli senza motore: biciclette, carrozze a cavalli, carretti a mano"
+    },
+    {
+      "id": 92245,
+      "answer": "V",
+      "evidence": "e i veicoli senza motore: biciclette, carrozze a cavalli, carretti a mano"
+    },
+    {
+      "id": 92246,
+      "answer": "V",
+      "evidence": "e i veicoli senza motore: biciclette, carrozze a cavalli, carretti a mano"
+    },
+    {
+      "id": 92247,
+      "answer": "V",
+      "evidence": "e i veicoli senza motore: biciclette, carrozze a cavalli, carretti a mano"
+    },
+    {
+      "id": 92248,
+      "answer": "F",
+      "evidence": "Non sorpassi auto, camion, autobus, auto elettriche"
+    },
+    {
+      "id": 92249,
+      "answer": "F",
+      "evidence": "Non preannuncia una strettoia"
+    },
+    {
+      "id": 92250,
+      "answer": "F",
+      "evidence": "Non sorpassi auto, camion, autobus, auto elettriche, trattori e macchine operatrici"
+    },
+    {
+      "id": 92251,
+      "answer": "F",
+      "evidence": "Non sorpassi auto, camion, autobus, auto elettriche, trattori e macchine operatrici"
+    },
+    {
+      "id": 92252,
+      "answer": "F",
+      "evidence": "nemmeno se vanno piano o hanno messo la freccia a destra"
+    },
+    {
+      "id": 92253,
+      "answer": "F",
+      "evidence": "nemmeno se vanno piano o hanno messo la freccia a destra"
+    },
+    {
+      "id": 92302,
+      "answer": "V",
+      "evidence": "Vieta di sorpassare i veicoli a motore ai veicoli oltre 3,5 t a pieno carico non adibiti al trasporto di persone."
+    },
+    {
+      "id": 92303,
+      "answer": "V",
+      "evidence": "Riguarda solo i veicoli oltre 3,5 tonnellate a pieno carico, come scritto sulla carta di circolazione, che non trasportano persone"
+    },
+    {
+      "id": 92304,
+      "answer": "V",
+      "evidence": "Gli altri sorpassano: un'auto, anche di 3 tonnellate con il carrello; un camion fino a 3,5 tonnellate"
+    },
+    {
+      "id": 92305,
+      "answer": "V",
+      "evidence": "un autobus di 18 tonnellate o un autosnodato"
+    },
+    {
+      "id": 92306,
+      "answer": "V",
+      "evidence": "Gli altri sorpassano: un'auto, anche di 3 tonnellate con il carrello"
+    },
+    {
+      "id": 92307,
+      "answer": "V",
+      "evidence": "Gli altri sorpassano: un'auto"
+    },
+    {
+      "id": 92309,
+      "answer": "V",
+      "evidence": "Loro non sorpassano nessun veicolo a motore, neanche una moto"
+    },
+    {
+      "id": 92310,
+      "answer": "F",
+      "evidence": "neanche una moto, anche se trainano un rimorchio leggero"
+    },
+    {
+      "id": 92312,
+      "answer": "F",
+      "evidence": "Loro non sorpassano nessun veicolo a motore, neanche una moto"
+    },
+    {
+      "id": 92313,
+      "answer": "F",
+      "evidence": "Il segnale non ti permette di superare sulla corsia di destra"
+    },
+    {
+      "id": 92314,
+      "answer": "F",
+      "evidence": "un autobus di 18 tonnellate o un autosnodato, cioè un autobus snodato"
+    },
+    {
+      "id": 92315,
+      "answer": "F",
+      "evidence": "un'autocaravan di 6 tonnellate, che trasporta persone"
+    },
+    {
+      "id": 92316,
+      "answer": "F",
+      "evidence": "un camion fino a 3,5 tonnellate"
+    },
+    {
+      "id": 92317,
+      "answer": "F",
+      "evidence": "Il camion rosso vale solo per chi supera 3,5 t e non porta persone: autobus e autocaravan sorpassano."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

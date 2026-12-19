@@ -1,0 +1,114 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "circolazione-specchi-retrovisori",
+  "checkedAt": "2026-12-18T23:16:57.085Z",
+  "blocksHash": "cdbd16fb9e0939218855b64b0a5e8d89f9e7d883450aa70cb1f9b0214dcbdcbe",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 41,
+    "total": 41,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-72",
+        "ref": "art. 72 c. 1 lett. d",
+        "quote": "I ciclomotori, i motoveicoli e gli autoveicoli devono essere equipaggiati con: … d) dispositivi retrovisori;",
+        "textHash": "28c40f2fb6bd209792b205597ec77a9b8a5cd66a9da869475142e4132ee003eb",
+        "found": true,
+        "claim": "sr-dotazione"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-72",
+        "ref": "art. 72 c. 1 e 8",
+        "quote": "d) dispositivi retrovisori; … I dispositivi di cui ai commi precedenti sono soggetti ad omologazione da parte del Ministero dei trasporti",
+        "textHash": "28c40f2fb6bd209792b205597ec77a9b8a5cd66a9da869475142e4132ee003eb",
+        "found": true,
+        "claim": "sr-omologazione"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-72",
+        "ref": "art. 72 c. 13",
+        "quote": "Chiunque circola con uno dei veicoli citati nel presente articolo in cui alcuno dei dispositivi ivi prescritti manchi o non sia conforme alle disposizioni stabilite nei previsti provvedimenti è soggetto alla sanzione amministrativa",
+        "textHash": "28c40f2fb6bd209792b205597ec77a9b8a5cd66a9da869475142e4132ee003eb",
+        "found": true,
+        "claim": "sr-sanzione"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 1 lett. a",
+        "quote": "I conducenti che intendono eseguire una manovra per immettersi nel flusso della circolazione, per cambiare direzione o corsia … per fare retromarcia, per voltare a destra o a sinistra … devono: … a) assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi;",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "sr-manovre"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 2 lett. c",
+        "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … c) che nessun conducente che segue sulla stessa carreggiata o semicarreggiata, ovvero sulla corsia immediatamente alla propria sinistra, qualora la carreggiata o semicarreggiata siano suddivise in corsie, abbia iniziato il sorpasso;",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "sr-sorpasso"
+      },
+      {
+        "index": 1005,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punti 7.1.1 e 7.1.2",
+        "quote": "I candidati devono dimostrare di essere in grado di prepararsi ad una guida sicura, effettuando le operazioni seguenti: … 7.1.1. regolazione del sedile nella corretta posizione di guida; … 7.1.2. regolazione degli specchietti retrovisori",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true,
+        "claim": "sr-preparazione"
+      },
+      {
+        "index": 1006,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 9.3.3",
+        "quote": "L'esaminatore valuta inoltre le capacità del candidato in merito agli aspetti seguenti: … 9.3.3. osservazione: osservazione a 360 gradi; corretto impiego degli specchietti",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true,
+        "claim": "sr-osservazione"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.4",
+        "quote": "rischi legati alla manovra e alla guida di diversi tipi di veicolo e relativo campo visivo del conducente",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 7,
+    "total": 7,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2777 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 17491,
+    "outputTokens": 3365,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1221
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "topicSlug": "rifiuti-e-strada-pulita",
+  "chapterNumber": 24,
+  "title": "Rifiuti e strada pulita",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 15 e 185 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.9; domande ministeriali dei codici 24014 e 24015 per antigelo, olio, batterie e demolizione, che le fonti salvate non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.9",
+      "quote": "regole di utilizzo dei veicoli legate all'ambiente (corretto impiego dei dispositivi di segnalazione acustica, consumo ridotto di carburante, limitazione delle emissioni inquinanti, ecc.)"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "rsp-danneggiare",
+      "text": "Su tutte le strade e loro pertinenze è vietato danneggiare in qualsiasi modo le opere, le piantagioni e gli impianti che appartengono alle strade.",
+      "source": "cds-art-15",
+      "ref": "art. 15 c. 1 lett. a",
+      "quote": "Su tutte le strade e loro pertinenze è vietato: a) danneggiare in qualsiasi modo le opere, le piantagioni e gli impianti che ad esse appartengono"
+    },
+    {
+      "id": "rsp-rifiuti",
+      "text": "Su tutte le strade e loro pertinenze è vietato, fuori dai casi previsti dal D.Lgs. 152/2006, depositare o gettare rifiuti non pericolosi dai veicoli in sosta o in movimento.",
+      "source": "cds-art-15",
+      "ref": "art. 15 c. 1 lett. f-bis",
+      "quote": "Su tutte le strade e loro pertinenze è vietato: … f-bis) fuori dai casi di cui agli articoli 255, 255-bis e 256 del decreto legislativo 3 aprile 2006, n. 152, depositare o gettare rifiuti non pericolosi di cui agli articoli 232-bis e 232-ter del decreto legislativo 3 aprile 2006, n. 152, dai veicoli in sosta o in movimento"
+    },
+    {
+      "id": "rsp-fango",
+      "text": "Su tutte le strade e loro pertinenze è vietato portare o spargere fango o detriti, anche con le ruote dei veicoli che arrivano da accessi e diramazioni.",
+      "source": "cds-art-15",
+      "ref": "art. 15 c. 1 lett. g",
+      "quote": "Su tutte le strade e loro pertinenze è vietato: … g) apportare o spargere fango o detriti anche a mezzo delle ruote dei veicoli provenienti da accessi e diramazioni"
+    },
+    {
+      "id": "rsp-gettare",
+      "text": "Su tutte le strade e loro pertinenze è vietato gettare qualsiasi cosa dai veicoli in movimento.",
+      "source": "cds-art-15",
+      "ref": "art. 15 c. 1 lett. i",
+      "quote": "Su tutte le strade e loro pertinenze è vietato: … i) gettare dai veicoli in movimento qualsiasi cosa."
+    },
+    {
+      "id": "rsp-caravan",
+      "text": "È vietato scaricare residui organici e acque chiare e luride su strade e aree pubbliche fuori dagli appositi impianti di smaltimento igienico-sanitario; il divieto vale anche per gli altri autoveicoli dotati di appositi impianti interni di raccolta.",
+      "source": "cds-art-185",
+      "ref": "art. 185 c. 4-5",
+      "quote": "È vietato lo scarico dei residui organici e delle acque chiare e luride su strade ed aree pubbliche al di fuori di appositi impianti di smaltimento igienico-sanitario. … Il divieto di cui al comma 4 è esteso anche agli altri autoveicoli dotati di appositi impianti interni di raccolta."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il veicolo lascia rifiuti che possono inquinare: olio, liquido antigelo, batterie e, alla fine, il veicolo stesso. Abbandonare sul terreno rifiuti pericolosi o tossici, come oli, liquidi e residui di riparazioni o di sostituzioni, è sanzionato. E la strada è di tutti: va lasciata pulita e integra."
+    },
+    {
+      "type": "heading",
+      "text": "Olio, antigelo, batteria"
+    },
+    {
+      "type": "text",
+      "text": "Il liquido antigelo del circuito di raffreddamento non va scaricato nella fognatura: potrebbe non essere biodegradabile. Quando smaltisci l'olio del motore, evita che resti a lungo a contatto con la pelle."
+    },
+    {
+      "type": "text",
+      "text": "Una batteria abbandonata sulla strada o sul terreno può danneggiare gravemente l'ambiente e le falde acquifere che stanno sotto. Se ne compri una nuova, puoi lasciare quella esausta (usata) al rivenditore: la ritira senza costi in più."
+    },
+    {
+      "type": "heading",
+      "text": "Demolizione e autocaravan"
+    },
+    {
+      "type": "text",
+      "text": "Se vuoi demolire o rottamare il veicolo, lo consegni a un centro di raccolta per la messa in sicurezza, cioè a un autodemolitore autorizzato. Non deve essere per forza il concessionario della casa costruttrice."
+    },
+    {
+      "type": "text",
+      "text": "Con l'autocaravan, residui organici e acque sporche si scaricano negli appositi impianti igienico-sanitari: su strade e aree pubbliche, fuori da quegli impianti, è vietato. Lo stesso divieto vale per gli altri autoveicoli con impianti interni di raccolta."
+    },
+    {
+      "type": "heading",
+      "text": "Strada pulita"
+    },
+    {
+      "type": "text",
+      "text": "Su tutte le strade è vietato danneggiare le opere, le piantagioni e gli impianti stradali, e gettare qualsiasi cosa dai veicoli in movimento. Non puoi nemmeno depositare o gettare rifiuti dal veicolo, in sosta o in marcia, sporcando la strada."
+    },
+    {
+      "type": "text",
+      "text": "Se esci da un accesso o da una strada laterale, non puoi portare fango o detriti sulla strada con le ruote: non immetterti con le ruote sporche di fango."
+    },
+    {
+      "type": "text",
+      "text": "Non sono invece vietati su tutte le strade: esercitarsi alla guida, usare il clacson o le trombe, il transito dei veicoli più lunghi di 10 metri. E parcheggiare nelle zone residenziali non è vietato."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Rifiuti pericolosi abbandonati sul terreno: è sanzionato.",
+        "Veicolo da demolire: all'autodemolitore autorizzato, non per forza al concessionario.",
+        "Batteria vecchia: la ritira il rivenditore quando ne compri una nuova, senza costi in più.",
+        "Dal veicolo in movimento non si getta niente, e non si entra in strada con le ruote sporche di fango."
+      ]
+    }
+  ]
+}

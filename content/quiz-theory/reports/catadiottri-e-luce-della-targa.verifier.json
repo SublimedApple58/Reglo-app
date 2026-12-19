@@ -1,0 +1,142 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:22:38.322Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 13463,
+    "outputTokens": 1750,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0733
+  },
+  "answers": [
+    {
+      "id": 96842,
+      "answer": "V",
+      "evidence": "riflette la luce dei fari che lo colpiscono"
+    },
+    {
+      "id": 96843,
+      "answer": "V",
+      "evidence": "Dietro i catadiottri sono rossi."
+    },
+    {
+      "id": 96844,
+      "answer": "V",
+      "evidence": "Li hanno anche i rimorchi e i carrelli-appendice: dietro rossi e a forma di triangolo"
+    },
+    {
+      "id": 96845,
+      "answer": "V",
+      "evidence": "Li hanno anche i rimorchi e i carrelli-appendice"
+    },
+    {
+      "id": 96846,
+      "answer": "V",
+      "evidence": "Li hanno anche i rimorchi e i carrelli-appendice: dietro rossi e a forma di triangolo, così capisci subito che c'è un rimorchio; davanti bianchi"
+    },
+    {
+      "id": 96847,
+      "answer": "F",
+      "evidence": "Non si accende e non si spegne: lavora da solo"
+    },
+    {
+      "id": 96848,
+      "answer": "F",
+      "evidence": "I catadiottri non si accendono: riflettono la luce dei fari degli altri."
+    },
+    {
+      "id": 96849,
+      "answer": "F",
+      "evidence": "Non sostituisce le luci di posizione, nemmeno in città"
+    },
+    {
+      "id": 96850,
+      "answer": "V",
+      "evidence": "Serve a far vedere che lì c'è un veicolo e, messo ai lati, quanto è largo."
+    },
+    {
+      "id": 96851,
+      "answer": "V",
+      "evidence": "davanti bianchi, per segnare la parte anteriore del rimorchio o del semirimorchio"
+    },
+    {
+      "id": 96852,
+      "answer": "V",
+      "evidence": "il catadiottro è prezioso soprattutto di notte, con il veicolo in sosta"
+    },
+    {
+      "id": 96853,
+      "answer": "V",
+      "evidence": "o quando le luci di posizione dietro sono guaste: anche con tutto spento, chi arriva lo vede"
+    },
+    {
+      "id": 96854,
+      "answer": "F",
+      "evidence": "da solo o insieme agli indicatori di direzione, non segnala nessuna svolta"
+    },
+    {
+      "id": 96855,
+      "answer": "F",
+      "evidence": "Il bianco non dice niente sul carico: non indica merci infiammabili o pericolose."
+    },
+    {
+      "id": 96856,
+      "answer": "F",
+      "evidence": "e non sostituisce le frecce"
+    },
+    {
+      "id": 96857,
+      "answer": "V",
+      "evidence": "così numeri e lettere si leggono facilmente anche al buio"
+    },
+    {
+      "id": 96858,
+      "answer": "V",
+      "evidence": "La targa dietro ha una piccola luce bianca che la illumina"
+    },
+    {
+      "id": 96859,
+      "answer": "F",
+      "evidence": "La luce della targa è bianca e non serve solo di notte"
+    },
+    {
+      "id": 96860,
+      "answer": "F",
+      "evidence": "se parcheggi fuori dalla strada puoi spegnerla"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

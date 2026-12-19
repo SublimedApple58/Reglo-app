@@ -1,0 +1,177 @@
+{
+  "topicSlug": "autostrade-chi-circola-e-come-si-marcia",
+  "chapterNumber": 17,
+  "title": "Autostrade: chi può circolare e come si marcia",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 144, 152, 175, 176 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 17008, 17009, 17011, 17012, 17013, e per ciò che la norma salvata non dice (velocità minima di 80 km/h); figure 537 (corsia di accelerazione) e 553 (corsia di emergenza) di altri argomenti. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "caratteristiche dei diversi tipi di strada e relative norme di comportamento"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "am-ambito",
+      "text": "Le norme degli articoli 175 e 176 si applicano ai veicoli ammessi a circolare sulle autostrade, sulle strade extraurbane principali e su altre strade individuate per decreto e segnalate con inizio e fine.",
+      "source": "cds-art-175",
+      "ref": "art. 175 c. 1",
+      "quote": "Le norme del presente articolo e dell'art. 176 si applicano ai veicoli ammessi a circolare sulle autostrade, sulle strade extraurbane principali e su altre strade , individuate con decreto del Ministro delle infrastrutture e dei trasporti, su proposta dell'ente proprietario, e da indicare con apposita segnaletica d'inizio e fine."
+    },
+    {
+      "id": "am-veicoli-esclusi",
+      "text": "Sulle autostrade e sulle strade extraurbane principali è vietata la circolazione di velocipedi, ciclomotori, motocicli di piccola cilindrata, veicoli non muniti di pneumatici, macchine agricole e macchine operatrici.",
+      "source": "cds-art-175",
+      "ref": "art. 175 c. 1-2 lett. a, c, d",
+      "quote": "sulle autostrade, sulle strade extraurbane principali … È vietata la circolazione dei seguenti veicoli sulle autostrade e sulle strade di cui al comma 1: a) velocipedi, ciclomotori, motocicli di cilindrata inferiore a 150 centimetri cubici se a motore termico … c) veicoli non muniti di pneumatici; d) macchine agricole e macchine operatrici;"
+    },
+    {
+      "id": "am-carichi-esclusi",
+      "text": "Sulle stesse strade è vietata la circolazione dei veicoli con carico disordinato, non solidamente assicurato o sporgente oltre i limiti, dei veicoli a tenuta non stagna con carico scoperto che trasportano materie che possono disperdersi, e dei veicoli le cui condizioni di uso, equipaggiamento e gommatura possono costituire pericolo.",
+      "source": "cds-art-175",
+      "ref": "art. 175 c. 2 lett. e, f, h",
+      "quote": "È vietata la circolazione dei seguenti veicoli sulle autostrade e sulle strade di cui al comma 1: … e) veicoli con carico disordinato e non solidamente assicurato o sporgente oltre i limiti consentiti; f) veicoli a tenuta non stagna e con carico scoperto, se trasportano materie suscettibili di dispersione; … h) veicoli le cui condizioni di uso, equipaggiamento e gommatura possono costituire pericolo per la circolazione;"
+    },
+    {
+      "id": "am-pedoni-animali",
+      "text": "Su queste strade è vietata la circolazione di pedoni e animali, salvo nelle aree di servizio e di sosta, dove gli animali possono circolare solo se debitamente custoditi; lungo le corsie di emergenza i pedoni possono transitare solo per raggiungere i punti per le richieste di soccorso.",
+      "source": "cds-art-175",
+      "ref": "art. 175 c. 6",
+      "quote": "È vietata la circolazione di pedoni e animali, eccezion fatta per le aree di servizio e le aree di sosta. In tali aree gli animali possono circolare solo se debitamente custoditi. Lungo le corsie di emergenza è consentito il transito dei pedoni solo per raggiungere i punti per le richieste di soccorso."
+    },
+    {
+      "id": "am-traino",
+      "text": "Sulle carreggiate, rampe, svincoli, aree di servizio o di parcheggio e in ogni pertinenza autostradale è vietato trainare veicoli che non siano rimorchi; il soccorso stradale e la rimozione dei veicoli sono consentiti solo agli enti e alle imprese autorizzati dall'ente proprietario.",
+      "source": "cds-art-175",
+      "ref": "art. 175 c. 7 lett. a e c. 12",
+      "quote": "Sulle carreggiate, sulle rampe, sugli svincoli, sulle aree di servizio o di parcheggio e in ogni altra pertinenza autostradale è vietato: a) trainare veicoli che non siano rimorchi; … Il soccorso stradale e la rimozione dei veicoli sono consentiti solo agli enti e alle imprese autorizzati, anche preventivamente, dall'ente proprietario."
+    },
+    {
+      "id": "am-anabbaglianti",
+      "text": "I veicoli a motore durante la marcia fuori dei centri abitati hanno l'obbligo di usare le luci di posizione e i proiettori anabbaglianti.",
+      "source": "cds-art-152",
+      "ref": "art. 152 c. 1",
+      "quote": "I veicoli a motore durante la marcia fuori dei centri abitati … hanno l'obbligo di usare le luci di posizione, i proiettori anabbaglianti"
+    },
+    {
+      "id": "am-divieti-manovre",
+      "text": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade dell'art. 175 comma 1 è vietato invertire il senso di marcia, attraversare lo spartitraffico anche all'altezza dei varchi, percorrere la carreggiata o parte di essa contromano e fare retromarcia, anche sulle corsie per la sosta di emergenza, salvo le manovre nelle aree di servizio o di parcheggio.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 1 lett. a-b",
+      "quote": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade di cui all'art. 175, comma 1, è vietato: a) invertire il senso di marcia e attraversare lo spartitraffico, anche all'altezza dei varchi, nonché percorrere la carreggiata o parte di essa nel senso di marcia opposto a quello consentito; b) effettuare la retromarcia, anche sulle corsie per la sosta di emergenza, fatta eccezione per le manovre necessarie nelle aree di servizio o di parcheggio;"
+    },
+    {
+      "id": "am-corsie-speciali",
+      "text": "Sulle stesse strade è vietato circolare sulle corsie per la sosta di emergenza se non per arrestarsi o riprendere la marcia, e sulle corsie di variazione di velocità se non per entrare o uscire dalla carreggiata.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 1 lett. c-d",
+      "quote": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade di cui all'art. 175, comma 1, è vietato: … c) circolare sulle corsie per la sosta di emergenza se non per arrestarsi o riprendere la marcia; d) circolare sulle corsie di variazione di velocità se non per entrare o uscire dalla carreggiata."
+    },
+    {
+      "id": "am-entrare-uscire",
+      "text": "È obbligatorio impegnare la corsia di accelerazione per immettersi sulla corsia di marcia, dando la precedenza ai veicoli che vi circolano; per uscire, impegnare per tempo la corsia di destra ed entrare nella corsia di decelerazione dal suo inizio; segnalare per tempo il cambiamento di corsia.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 2",
+      "quote": "È fatto obbligo: a) di impegnare la corsia di accelerazione per immettersi sulla corsia di marcia, nonché di dare la precedenza ai veicoli in circolazione su quest'ultima corsia; b) di impegnare tempestivamente, per uscire dalla carreggiata, la corsia di destra, immettendosi quindi nell'apposita corsia di decelerazione sin dal suo inizio; c) di segnalare tempestivamente nei modi indicati nell'art. 154 il cambiamento di corsia."
+    },
+    {
+      "id": "am-frecce",
+      "text": "Il cambiamento di corsia si segnala con gli indicatori luminosi di direzione.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 1-2",
+      "quote": "per cambiare direzione o corsia … Le segnalazioni delle manovre devono essere effettuate servendosi degli appositi indicatori luminosi di direzione."
+    },
+    {
+      "id": "am-ingorgo",
+      "text": "Con la circolazione ferma per ingorghi o code, se la corsia di emergenza manca, è occupata o non basta a polizia e soccorsi, chi occupa la prima corsia di destra si dispone il più vicino possibile alla striscia di sinistra. In caso di ingorgo si può transitare sulla corsia di emergenza solo per uscire dall'autostrada, dal cartello di preavviso di uscita a 500 metri dallo svincolo.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 3-4",
+      "quote": "In occasione di arresto della circolazione per ingorghi o comunque per formazione di code, qualora la corsia per la sosta di emergenza manchi o sia occupata da veicoli in sosta di emergenza o non sia sufficiente alla circolazione dei veicoli di polizia e di soccorso, i veicoli che occupano la prima corsia di destra devono essere disposti il più vicino possibile alla striscia di sinistra. … In caso di ingorgo è consentito transitare sulla corsia per la sosta di emergenza al solo fine di uscire dall'autostrada a partire dal cartello di preavviso di uscita posto a cinquecento metri dallo svincolo."
+    },
+    {
+      "id": "am-file-parallele",
+      "text": "La circolazione per file parallele è ammessa nelle carreggiate con almeno due corsie per senso quando il traffico è così denso che i veicoli occupano tutta la parte della carreggiata del loro senso e la loro velocità dipende da quella di chi precede, o quando la autorizzano gli agenti del traffico.",
+      "source": "cds-art-144",
+      "ref": "art. 144 c. 1",
+      "quote": "La circolazione per file parallele è ammessa nelle carreggiate ad almeno due corsie per ogni senso di marcia, quando la densità del traffico è tale che i veicoli occupano tutta la parte della carreggiata riservata al loro senso di marcia e si muovono ad una velocità condizionata da quella dei veicoli che precedono, ovvero in tutti i casi in cui gli agenti del traffico la autorizzano."
+    },
+    {
+      "id": "am-affiancarsi",
+      "text": "Fermo restando quanto previsto per la marcia per file parallele, è vietato affiancarsi a un altro veicolo nella stessa corsia.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 10",
+      "quote": "Fermo restando quando disposto dall'art. 144 per la marcia per file parallele è vietato affiancarsi ad altro veicolo nella stessa corsia."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Autostrade e strade extraurbane principali sono fatte per viaggiare veloci e senza incroci: non tutti possono entrarci e le regole sono più rigide, le stesse per tutte e due."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/537.gif",
+      "caption": "Corsia di accelerazione: arriva dalla rampa, separata dalla carreggiata da una linea tratteggiata. La percorri per entrare e dai la precedenza a chi è già sulla corsia di marcia."
+    },
+    {
+      "type": "heading",
+      "text": "Chi resta fuori"
+    },
+    {
+      "type": "text",
+      "text": "Non entrano biciclette, ciclomotori (qualunque velocità facciano), moto di piccola cilindrata, veicoli senza pneumatici, macchine agricole e operatrici, anche senza rimorchio. Restano fuori anche le auto che per costruzione non arrivano in piano a 80 km/h."
+    },
+    {
+      "type": "text",
+      "text": "Fuori anche i veicoli con il carico disordinato, non fissato bene o sporgente oltre i limiti, quelli non stagni con il carico scoperto che può disperdersi, e quelli che per uso, equipaggiamento o gomme sono un pericolo. Gli autobus, anche quelli per studenti, e i veicoli che trasportano animali vivi invece possono circolare."
+    },
+    {
+      "type": "text",
+      "text": "Pedoni e animali non circolano, tranne nelle aree di servizio e di sosta, dove gli animali vanno custoditi. Sulla corsia di emergenza si cammina solo per raggiungere il punto da cui chiedere soccorso. Un'auto in avaria la trainano solo i soccorsi autorizzati."
+    },
+    {
+      "type": "heading",
+      "text": "Come si marcia"
+    },
+    {
+      "type": "text",
+      "text": "Tieni accesi gli anabbaglianti anche di giorno, con qualsiasi visibilità: fuori dai centri abitati sono obbligatori. Non inverti il senso di marcia, neppure in emergenza; non attraversi lo spartitraffico, nemmeno ai varchi; non vai contromano, neanche per poco. Niente retromarcia, nemmeno sulla corsia di emergenza."
+    },
+    {
+      "type": "text",
+      "text": "Ogni cambio di corsia lo segnali per tempo con le frecce, anche con poco traffico. Le file parallele sono ammesse solo con traffico intenso, quando tutte le corsie sono occupate e vai alla velocità di chi ti precede. Non ti affianchi a un altro veicolo nella stessa corsia."
+    },
+    {
+      "type": "heading",
+      "text": "Entrare, uscire, ingorghi"
+    },
+    {
+      "type": "text",
+      "text": "Entri dalla corsia di accelerazione e dai la precedenza a chi è già sulla corsia di marcia. Per uscire ti sposti per tempo nella corsia di destra ed entri nella corsia di decelerazione dal suo inizio, non più avanti."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/553.gif",
+      "caption": "Tre corsie: C e B sono corsie di marcia divise da una linea tratteggiata; A, oltre la linea continua, è la corsia di emergenza."
+    },
+    {
+      "type": "text",
+      "text": "La corsia di emergenza non serve a scavalcare il traffico. Con l'ingorgo la percorri solo per uscire, dal cartello di preavviso a 500 metri dallo svincolo. Se manca, è occupata o non basta, chi è nella prima corsia di destra si stringe verso la striscia di sinistra per far passare polizia e soccorsi."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Fuori: bici, ciclomotori, macchine agricole, veicoli senza pneumatici, carichi disordinati o scoperti, auto sotto gli 80 km/h. Dentro: autobus e trasporto di animali vivi.",
+        "Niente inversione, contromano o retromarcia, neanche in emergenza o sulla corsia di emergenza.",
+        "Corsia di decelerazione dal suo inizio; corsia di emergenza nell'ingorgo solo per uscire, dal cartello dei 500 metri."
+      ]
+    }
+  ]
+}

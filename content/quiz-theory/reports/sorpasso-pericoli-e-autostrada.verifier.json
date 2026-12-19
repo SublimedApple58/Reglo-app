@@ -1,0 +1,197 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:33:24.700Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 20249,
+    "outputTokens": 2698,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.121
+  },
+  "answers": [
+    {
+      "id": 96244,
+      "answer": "V",
+      "evidence": "senza stringere né tagliare la strada a chi hai superato"
+    },
+    {
+      "id": 96245,
+      "answer": "V",
+      "evidence": "urtare chi sorpassa insieme a te"
+    },
+    {
+      "id": 96246,
+      "answer": "V",
+      "evidence": "tamponare chi stai per superare mentre ti avvicini"
+    },
+    {
+      "id": 96247,
+      "answer": "V",
+      "evidence": "urtare il veicolo sorpassato quando rientri"
+    },
+    {
+      "id": 96248,
+      "answer": "V",
+      "evidence": "scontrarti di fronte con chi arriva dal senso opposto"
+    },
+    {
+      "id": 96249,
+      "answer": "V",
+      "evidence": "Una carreggiata stretta li aumenta."
+    },
+    {
+      "id": 96250,
+      "answer": "F",
+      "evidence": "Rientri a destra appena puoi | senza restare a lungo a sinistra"
+    },
+    {
+      "id": 96251,
+      "answer": "F",
+      "evidence": "Non suoni il clacson di continuo né quando rientri"
+    },
+    {
+      "id": 96252,
+      "answer": "F",
+      "evidence": "Non c'è una velocità minima, come il doppio di quella dell'altro"
+    },
+    {
+      "id": 96253,
+      "answer": "F",
+      "evidence": "I delineatori ai lati della strada non sono un pericolo"
+    },
+    {
+      "id": 96254,
+      "answer": "F",
+      "evidence": "Non è vietato sorpassare di notte in città con poca illuminazione"
+    },
+    {
+      "id": 96255,
+      "answer": "F",
+      "evidence": "La linea tratteggiata di mezzeria si può oltrepassare per sorpassare"
+    },
+    {
+      "id": 96256,
+      "answer": "F",
+      "evidence": "né un autobus di linea in montagna"
+    },
+    {
+      "id": 96257,
+      "answer": "F",
+      "evidence": "In autostrada, rientrando, non devi lasciare 100 metri dal veicolo sorpassato."
+    },
+    {
+      "id": 96258,
+      "answer": "F",
+      "evidence": "Non suoni il clacson di continuo né quando rientri"
+    },
+    {
+      "id": 96261,
+      "answer": "F",
+      "evidence": "non conta avere un motore più potente"
+    },
+    {
+      "id": 96280,
+      "answer": "V",
+      "evidence": "gli incidenti nascono da poca attenzione a chi arriva da dietro"
+    },
+    {
+      "id": 96281,
+      "answer": "V",
+      "evidence": "da una distanza di sicurezza troppo corta"
+    },
+    {
+      "id": 96282,
+      "answer": "V",
+      "evidence": "da un veicolo davanti che si sposta all'improvviso nella corsia di sorpasso"
+    },
+    {
+      "id": 96283,
+      "answer": "V",
+      "evidence": "Restare troppo a lungo nella corsia di sorpasso intralcia chi è più veloce."
+    },
+    {
+      "id": 96284,
+      "answer": "V",
+      "evidence": "È rischioso anche accodarsi a chi sta già sorpassando."
+    },
+    {
+      "id": 96285,
+      "answer": "V",
+      "evidence": "Il forte vento laterale può far sbandare i veicoli mentre sono affiancati: è un vero pericolo."
+    },
+    {
+      "id": 96286,
+      "answer": "F",
+      "evidence": "Non lo sono invece una piazzola di sosta vicina o gli anabbaglianti accesi."
+    },
+    {
+      "id": 96287,
+      "answer": "F",
+      "evidence": "Non lo sono invece una piazzola di sosta vicina o gli anabbaglianti accesi."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

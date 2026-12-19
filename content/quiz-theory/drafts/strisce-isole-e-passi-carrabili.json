@@ -1,0 +1,191 @@
+{
+  "topicSlug": "strisce-isole-e-passi-carrabili",
+  "chapterNumber": 1,
+  "title": "Strisce, isole e passi carrabili",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 3, 22, 40, 158, 191; Regolamento artt. 120, 150 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 01004, 01006, 01021, 01022 per la condotta senza norma. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "caratteristiche dei diversi tipi di strada e relative norme di comportamento"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sip-attr-def",
+      "text": "L'attraversamento pedonale è una parte della carreggiata, segnalata e organizzata, dove i pedoni che passano da un lato all'altro della strada hanno la precedenza sui veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 3",
+      "quote": "ATTRAVERSAMENTO PEDONALE: parte della carreggiata, opportunamente segnalata ed organizzata, sulla quale i pedoni in transito dall'uno all'altro lato della strada godono della precedenza rispetto ai veicoli."
+    },
+    {
+      "id": "sip-carreggiata",
+      "text": "La carreggiata è la parte della strada destinata allo scorrimento dei veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 7",
+      "quote": "CARREGGIATA: parte della strada destinata allo scorrimento dei veicoli"
+    },
+    {
+      "id": "sip-attr-precedenza",
+      "text": "Agli attraversamenti pedonali i conducenti devono dare la precedenza ai pedoni che stanno per attraversare o hanno iniziato l'attraversamento.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 11",
+      "quote": "In corrispondenza degli attraversamenti pedonali i conducenti dei veicoli devono dare la precedenza ai pedoni che si accingono ad attraversare la strada o che hanno iniziato l'attraversamento"
+    },
+    {
+      "id": "sip-attr-rallenta",
+      "text": "Se il traffico non è regolato da agenti o semafori, i conducenti danno la precedenza ai pedoni sugli attraversamenti rallentando gradualmente e fermandosi.",
+      "source": "cds-art-191",
+      "ref": "art. 191 c. 1",
+      "quote": "Quando il traffico non è regolato da agenti o da semafori, i conducenti devono dare la precedenza, rallentando gradualmente e fermandosi, ai pedoni che transitano sugli attraversamenti pedonali"
+    },
+    {
+      "id": "sip-attr-sosta",
+      "text": "Sugli attraversamenti pedonali sono vietate la fermata e la sosta.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. g",
+      "quote": "La fermata e la sosta sono vietate: … sui passaggi e attraversamenti pedonali"
+    },
+    {
+      "id": "sip-isola-def",
+      "text": "L'isola di canalizzazione (o di traffico) è una parte della strada delimitata e non transitabile, che serve a incanalare le correnti di traffico.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 27-28",
+      "quote": "ISOLA DI CANALIZZAZIONE: parte della strada, opportunamente delimitata e non transitabile, destinata a incanalare le correnti di traffico. … ISOLA DI TRAFFICO: cfr. ISOLA DI CANALIZZAZIONE."
+    },
+    {
+      "id": "sip-zebrature",
+      "text": "Le isole di traffico a raso e i triangoli che precedono le isole in rilievo sono evidenziati da zebrature di colore bianco; le strisce di raccordo sono bianche.",
+      "source": "reg-art-150",
+      "ref": "art. 150 c. 1-3",
+      "quote": "Le isole di traffico a raso sulla pavimentazione ed i triangoli di presegnalamento delle isole di traffico in rilievo devono essere evidenziati mediante zebrature … Le strisce delle zebrature devono essere di colore bianco … Le strisce di raccordo sono bianche."
+    },
+    {
+      "id": "sip-zebrature-sosta",
+      "text": "Sulle zone di presegnalamento è vietata la sosta.",
+      "source": "reg-art-150",
+      "ref": "art. 150 c. 4",
+      "quote": "Sulle zone di presegnalamento è vietata la sosta."
+    },
+    {
+      "id": "sip-spartitraffico",
+      "text": "Lo spartitraffico è la parte della strada non carrabile che separa le correnti di veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 49",
+      "quote": "SPARTITRAFFICO: parte longitudinale non carrabile della strada destinata alla separazione di correnti veicolari."
+    },
+    {
+      "id": "sip-salvagente",
+      "text": "Il salvagente è una parte della strada, rialzata o delimitata e protetta, per il riparo e la sosta dei pedoni agli attraversamenti pedonali o alle fermate dei trasporti collettivi.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 45",
+      "quote": "SALVAGENTE: parte della strada, rialzata o opportunamente delimitata e protetta, destinata al riparo ed alla sosta dei pedoni, in corrispondenza di attraversamenti pedonali o di fermate dei trasporti collettivi."
+    },
+    {
+      "id": "sip-passo-def",
+      "text": "Il passo carrabile è l'accesso a un'area laterale adatta allo stazionamento di uno o più veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 37",
+      "quote": "PASSO CARRABILE: accesso ad un'area laterale idonea allo stazionamento di uno o più veicoli."
+    },
+    {
+      "id": "sip-passo-segnale",
+      "text": "I passi carrabili devono essere indicati con l'apposito segnale, dopo l'autorizzazione dell'ente proprietario della strada.",
+      "source": "cds-art-22",
+      "ref": "art. 22 c. 3",
+      "quote": "I passi carrabili devono essere individuati con l'apposito segnale, previa autorizzazione dell'ente proprietario."
+    },
+    {
+      "id": "sip-passo-ente",
+      "text": "Sul segnale di passo carrabile, in alto c'è l'ente proprietario della strada che rilascia l'autorizzazione e in basso il numero e l'anno del rilascio; davanti vige il divieto di sosta.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. e",
+      "quote": "il segnale PASSO CARRABILE (fig. II.78). Indica la zona per l'accesso dei veicoli alle proprietà laterali, in corrispondenza della quale vige , in permanenza, il divieto di sosta … Sulla parte alta del segnale deve essere indicato l'ente proprietario della strada che rilascia l'autorizzazione, in basso deve essere indicato il numero e l'anno del rilascio."
+    },
+    {
+      "id": "sip-passo-sosta",
+      "text": "La sosta è vietata allo sbocco dei passi carrabili.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. a",
+      "quote": "La sosta di un veicolo è inoltre vietata: … allo sbocco dei passi carrabili"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Quattro pezzi di strada si confondono facilmente: l'attraversamento pedonale, l'isola di traffico, il salvagente e il passo carrabile. Ognuno ha un compito preciso e una sua regola su fermata e sosta. Se capisci a cosa serve ciascuno, le risposte vengono da sole."
+    },
+    {
+      "type": "heading",
+      "text": "Le strisce pedonali"
+    },
+    {
+      "type": "text",
+      "text": "L'attraversamento pedonale lo riconosci dalle strisce bianche parallele. Sta sulla carreggiata, cioè nella parte dove passano i veicoli: non è fuori dalla strada e non è separato da una striscia gialla. Serve ai pedoni per passare da un lato all'altro."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/517.gif",
+      "caption": "Le strisce bianche parallele dell'attraversamento pedonale, disegnate sulla carreggiata."
+    },
+    {
+      "type": "text",
+      "text": "Lì il pedone ha la precedenza: se sta attraversando o sta per farlo, rallenti e ti fermi. Tu ci passi sopra con l'auto, ma non ti ci puoi fermare né sostare, nemmeno per un attimo."
+    },
+    {
+      "type": "heading",
+      "text": "Le isole di traffico"
+    },
+    {
+      "type": "text",
+      "text": "L'isola di traffico è un pezzo di strada delimitato su cui non si transita: serve a incanalare i veicoli verso le diverse direzioni. Può essere a raso, disegnata a terra con zebrature bianche chiuse da strisce bianche continue, oppure rialzata, e allora la precedono zebrature bianche."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/595.gif",
+      "caption": "Un'isola di traffico a raso: strisce bianche oblique dove i veicoli non circolano."
+    },
+    {
+      "type": "text",
+      "text": "Sopra non ci va nessun veicolo: né auto, né moto, né ciclomotori, né taxi o autobus. Quindi lì non ti fermi e non parcheggi. Non è per i pedoni, non serve per invertire la marcia né per separare carreggiata e banchina, e non c'entra con il centro città."
+    },
+    {
+      "type": "heading",
+      "text": "Il salvagente"
+    },
+    {
+      "type": "text",
+      "text": "Il salvagente invece è per i pedoni: un'isola rialzata o protetta dove si riparano a metà dell'attraversamento, o dove aspettano tram, filobus e autobus, così salgono e scendono al sicuro. Spesso lo segnalano colonnine con una luce gialla fissa. Non divide i sensi di marcia e non incanala i veicoli: quello lo fanno spartitraffico e isole di traffico."
+    },
+    {
+      "type": "heading",
+      "text": "Il passo carrabile"
+    },
+    {
+      "type": "text",
+      "text": "È l'ingresso a un'area accanto alla strada dove i veicoli possono stare, come un garage o un cortile. Lo riconosci dal suo segnale: in alto c'è l'ente che ha dato l'autorizzazione, in basso numero e anno. Davanti puoi fermarti un momento, per far scendere qualcuno, ma non puoi sostare: chi esce deve trovare libero."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/090.gif",
+      "name": "Passo carrabile",
+      "explanation": "In alto l'ente che ha dato l'autorizzazione, in basso numero e anno del rilascio. Davanti la sosta è vietata."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Le strisce pedonali fanno parte della carreggiata: ci passi sopra, ma non ti fermi né sosti.",
+        "Sull'isola di traffico non passa nessun veicolo: non è un'area pedonale né un parcheggio.",
+        "Il salvagente protegge i pedoni; dividere o incanalare il traffico è compito di altro.",
+        "Davanti al passo carrabile la fermata è consentita, la sosta no."
+      ]
+    }
+  ]
+}

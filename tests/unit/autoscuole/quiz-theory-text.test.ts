@@ -94,3 +94,15 @@ describe('splitLeadingHeading', () => {
     expect(cleanArticleText('strisce oblique a 45\u008c e distanti')).toBe('strisce oblique a 45° e distanti');
   });
 });
+
+describe('quoteFoundIn con più pezzi (piano 008)', () => {
+  const law = '1. È vietato il sorpasso: a) in prossimità delle intersezioni; b) dei veicoli fermi presso gli attraversamenti pedonali.';
+  it('pezzi nell\'ordine del testo', () => {
+    expect(quoteFoundIn('È vietato il sorpasso … dei veicoli fermi presso gli attraversamenti pedonali', law)).toBe(true);
+    expect(quoteFoundIn('È vietato il sorpasso […] veicoli fermi', law)).toBe(true);
+  });
+  it('pezzi fuori ordine o inventati', () => {
+    expect(quoteFoundIn('dei veicoli fermi presso … È vietato il sorpasso', law)).toBe(false);
+    expect(quoteFoundIn('È vietato il sorpasso … dei pedoni distratti', law)).toBe(false);
+  });
+});

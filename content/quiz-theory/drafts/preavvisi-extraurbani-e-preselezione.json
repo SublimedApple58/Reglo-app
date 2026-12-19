@@ -1,0 +1,152 @@
+{
+  "topicSlug": "preavvisi-extraurbani-e-preselezione",
+  "chapterNumber": 8,
+  "title": "Preavvisi fuori città e preselezione",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 78, 126, 127, 134, 140; CdS artt. 39, 154 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 08018, 08019, 08020 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "pe-indicazione",
+      "text": "I segnali di preavviso sono segnali di indicazione: danno informazioni utili per la guida e per trovare località e itinerari.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. C",
+      "quote": "C) segnali di indicazione: hanno la funzione di fornire agli utenti della strada informazioni necessarie o utili per la guida e per la individuazione di località, itinerari, servizi ed impianti; si suddividono in: … a) segnali di preavviso"
+    },
+    {
+      "id": "pe-forma",
+      "text": "Il preavviso di intersezione è rettangolare e contiene lo schema dell'incrocio fatto di frecce, con i nomi delle località che si raggiungono dai vari rami.",
+      "source": "reg-art-127",
+      "ref": "art. 127 c. 2",
+      "quote": "I segnali di preavviso di intersezione hanno forma rettangolare e contengono lo schema dell'intersezione, realizzato mediante frecce che possono avere spessore differente secondo la geometria e l'importanza delle strade, con i nomi delle località raggiungibili attraverso i vari rami dell'intersezione"
+    },
+    {
+      "id": "pe-colori",
+      "text": "Nei segnali di indicazione il fondo è blu per le strade extraurbane o per avviare ad esse, bianco per le strade urbane, marrone per località o punti di interesse turistico, salvo eccezioni previste.",
+      "source": "reg-art-78",
+      "ref": "art. 78 c. 2",
+      "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo, fatte salve le eccezioni espressamente previste: … b) blu: per le strade extraurbane o per avviare ad esse; … c) bianco: per le strade urbane … e) marrone: per indicazioni di località o punti di interesse storico, artistico, culturale e turistico"
+    },
+    {
+      "id": "pe-distanza",
+      "text": "Il preavviso di intersezione si mette a una certa distanza dal punto in cui inizia la manovra di svolta.",
+      "source": "reg-art-126",
+      "ref": "art. 126 c. 2",
+      "quote": "I segnali di preavviso di intersezione di cui all'articolo 127, comma 2 e seguenti, devono essere posti a distanza \"d\" dal punto in cui inizia la manovra di svolta"
+    },
+    {
+      "id": "pe-segnali-ridotti",
+      "text": "Sulle frecce del preavviso di intersezione possono comparire, in piccolo, i segnali di pericolo o di prescrizione che valgono nel ramo dell'incrocio dove c'è il pericolo o la limitazione.",
+      "source": "reg-art-127",
+      "ref": "art. 127 c. 7",
+      "quote": "Sulle frecce contenute nei segnali di preavviso di intersezione possono rappresentarsi, in formato ridotto, eventuali segnali di pericolo o di prescrizione posti nel ramo dell'intersezione dove vige il pericolo o la limitazione"
+    },
+    {
+      "id": "pe-preselezione",
+      "text": "Quando la carreggiata ha due o più corsie nello stesso senso con destinazioni diverse, al posto del preavviso di intersezione si usa il segnale di preselezione, per scegliere prima la posizione in base alla direzione da prendere all'incrocio.",
+      "source": "reg-art-127",
+      "ref": "art. 127 c. 8",
+      "quote": "Quando la carreggiata è suddivisa in due o più corsie nello stesso senso di marcia, ma con destinazione differente, per consentire la scelta preventiva della posizione sulla carreggiata in rapporto alle direzioni che i conducenti intendono prendere nella intersezione, in luogo del segnale di preavviso di intersezione deve essere usato il segnale di preselezione"
+    },
+    {
+      "id": "pe-presel-contenuto",
+      "text": "Il segnale di preselezione mostra le strisce tratteggiate delle corsie, la freccia delle direzioni consentite per ogni corsia e, dentro le corsie, le destinazioni.",
+      "source": "reg-art-127",
+      "ref": "art. 127 c. 9",
+      "quote": "Nel segnale di preselezione sono riportate le strisce discon- tinue che evidenziano le corsie disponibili e le frecce che indicano le direzioni consentite per ciascuna corsia. Entro le corsie così rappresentate, corrispondenti a quelle tracciate sulla carreggiata di approccio all'intersezione, sono riportate le destinazioni"
+    },
+    {
+      "id": "pe-presel-inizio",
+      "text": "Il segnale di preselezione si mette all'inizio della zona di preselezione che precede l'incrocio.",
+      "source": "reg-art-126",
+      "ref": "art. 126 c. 5",
+      "quote": "Il segnale di preselezione di cui all'articolo 127, comma 8, deve essere posto in corrispondenza dell'inizio della zona di preselezione che precede l'intersezione."
+    },
+    {
+      "id": "pe-continue-30",
+      "text": "Vicino agli incroci, nel tratto subito prima della striscia di arresto, le strisce tra le corsie sono continue per almeno 30 m.",
+      "source": "reg-art-140",
+      "ref": "art. 140 c. 4",
+      "quote": "Nelle zone di attestamento, in prossimità delle intersezioni, le strisce di separazione delle corsie di marcia devono essere con- tinue, nel tratto immediatamente precedente la striscia di arresto, per una lunghezza minima di 30 m."
+    },
+    {
+      "id": "pe-cambio-corsia",
+      "text": "Chi cambia corsia deve assicurarsi di non creare pericolo o intralcio agli altri e segnalare in anticipo la manovra.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 1",
+      "quote": "I conducenti che intendono eseguire una manovra per immettersi nel flusso della circolazione, per cambiare direzione o corsia … a) assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada … b) segnalare con sufficiente anticipo la loro intenzione."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Fuori città il preavviso di incrocio ha il fondo blu, il colore delle strade extraurbane. Come in città, ti disegna l'incrocio con le frecce e, per ogni ramo, i posti dove arrivi. Lo trovi prima dell'incrocio, a una certa distanza dal punto in cui inizia la svolta, non dopo. È un segnale di indicazione: ti informa, non ti obbliga."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/170.gif",
+      "name": "Preavviso extraurbano: diritto PORTO TORRES, a destra S. GIOVANNI con passaggio a livello, a sinistra nuraghe (marrone)",
+      "explanation": "Ti disegna l'incrocio che arriva su una strada extraurbana: il segnale di pericolo sulla freccia vale per quel ramo."
+    },
+    {
+      "type": "text",
+      "text": "Diritto vai a Porto Torres, a destra a S. Giovanni. Sulla freccia di destra c'è, in piccolo, il segnale del passaggio a livello: su quel ramo puoi incontrare il treno. A sinistra il riquadro marrone indica una località turistica, qui un nuraghe: non una stazione balneare né una zona residenziale."
+    },
+    {
+      "type": "heading",
+      "text": "La preselezione"
+    },
+    {
+      "type": "text",
+      "text": "Se prima dell'incrocio la carreggiata ha due o più corsie nello stesso senso, ognuna con mete diverse, al posto del preavviso trovi il segnale di preselezione. Disegna le corsie con le strisce tratteggiate; in fondo a ogni corsia c'è la freccia della sua direzione, dentro ci sono le mete."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/171.gif",
+      "name": "Preselezione extraurbana a due corsie: a sinistra BARI (svolta a sinistra), a destra PESCARA (diritto)",
+      "explanation": "Ti dice in quale corsia metterti prima dell'incrocio: ogni corsia ha la sua freccia e le sue mete."
+    },
+    {
+      "type": "text",
+      "text": "Vai a Bari? Ti sposti nella corsia di sinistra. Vai a Pescara? Stai a destra e prosegui diritto. Il segnale non ti obbliga a sorpassare, non annuncia curve, rettilinei, cavalcavia o inversioni di marcia e non dice che una strada è interrotta."
+    },
+    {
+      "type": "heading",
+      "text": "Quando cambiare corsia"
+    },
+    {
+      "type": "text",
+      "text": "La preselezione sta all'inizio della zona di preselezione: lì le strisce sono tratteggiate e puoi ancora spostarti nella corsia giusta, guardando gli specchi e mettendo la freccia per tempo. Più avanti, subito prima della linea di arresto, le strisce diventano continue per almeno 30 metri: lì devi essere già al tuo posto."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/172.gif",
+      "name": "Preselezione urbana a tre corsie: sinistra TERNI, mezzo Salaria e Terminillo (marrone), destra centro e via Cintia",
+      "explanation": "Su una strada urbana a più corsie ti indica, prima dell'incrocio, la corsia da prendere per ogni meta."
+    },
+    {
+      "type": "text",
+      "text": "In città la preselezione ha il fondo bianco. Per Terni ti metti a sinistra, per la località turistica del Terminillo nella corsia di mezzo, per il centro a destra. Non dà distanze, non annuncia un incrocio autostradale né un parcheggio e non ti fa invertire la marcia."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Fondo blu = incrocio su strada extraurbana, fondo bianco = in città, riquadro marrone = località turistica.",
+        "Il preavviso sta prima dell'incrocio; un segnale piccolo su una freccia vale per quel ramo.",
+        "La preselezione sta dove puoi ancora cambiare corsia: mettiti nella corsia della tua meta."
+      ]
+    }
+  ]
+}

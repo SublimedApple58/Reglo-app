@@ -1,0 +1,216 @@
+{
+  "topicSlug": "circolazione-prudenza-pericolo-e-intralcio",
+  "chapterNumber": 13,
+  "title": "Prudenza, pericolo e intralcio",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 140, 141, 142, 143, 145, 148, 153, 154, 156, 158, 191, 41; Regolamento art. 106 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 13002, 13003, 13005, 13011 con la figura 040, per la condotta che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "le norme che regolano la circolazione stradale"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ppi-principio",
+      "text": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione e da salvaguardare in ogni caso la sicurezza stradale.",
+      "source": "cds-art-140",
+      "ref": "art. 140 c. 1",
+      "quote": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione ed in modo che sia in ogni caso salvaguardata la sicurezza stradale."
+    },
+    {
+      "id": "ppi-velocita",
+      "text": "Il conducente ha l'obbligo di regolare la velocità tenendo conto delle caratteristiche e dello stato del veicolo, delle caratteristiche e delle condizioni della strada e del traffico e di ogni altra circostanza.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura"
+    },
+    {
+      "id": "ppi-situazioni",
+      "text": "Il conducente deve regolare la velocità nelle curve, vicino agli incroci, nelle ore notturne e quando la visibilità è insufficiente per le condizioni atmosferiche.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni … nelle ore notturne, nei casi di insufficiente visibilità per condizioni atmosferiche"
+    },
+    {
+      "id": "ppi-gara",
+      "text": "Il conducente non deve gareggiare in velocità.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 5",
+      "quote": "Il conducente non deve gareggiare in velocità."
+    },
+    {
+      "id": "ppi-lenta",
+      "text": "Il conducente non deve circolare a velocità così ridotta da costituire intralcio o pericolo per il normale flusso della circolazione.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 6",
+      "quote": "Il conducente non deve circolare a velocità talmente ridotta da costituire intralcio o pericolo per il normale flusso della circolazione."
+    },
+    {
+      "id": "ppi-limiti",
+      "text": "La velocità massima non può superare i limiti fissati dalla legge, per esempio 50 km/h nei centri abitati.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "la velocità massima non può superare i 130 km/h per le autostrade … ed i 50 km/h per le strade nei centri abitati"
+    },
+    {
+      "id": "ppi-destra",
+      "text": "Quando due veicoli stanno per entrare in un incrocio si deve dare la precedenza a chi viene da destra, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 2",
+      "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
+    },
+    {
+      "id": "ppi-dare-precedenza",
+      "text": "Il segnale dare precedenza si usa sul ramo dell'incrocio che non ha il diritto di precedenza e indica ai conducenti l'obbligo di dare la precedenza ai veicoli che circolano nei due sensi sulla strada in cui stanno per immettersi o che vanno ad attraversare.",
+      "source": "reg-art-106",
+      "ref": "art. 106 c. 1",
+      "quote": "Il segnale DARE PRECEDENZA (fig. II.36) deve essere usato sul ramo della intersezione che non gode del diritto di precedenza, per indicare ai conducenti l'obbligo di dare la precedenza ai veicoli che circolano nei due sensi sulla strada sulla quale essi stanno per immettersi o che vanno ad attraversare."
+    },
+    {
+      "id": "ppi-pedoni",
+      "text": "Quando il traffico non è regolato da agenti o semafori, i conducenti devono dare la precedenza, rallentando e fermandosi, ai pedoni che transitano sugli attraversamenti pedonali o si trovano nelle loro immediate vicinanze.",
+      "source": "cds-art-191",
+      "ref": "art. 191 c. 1",
+      "quote": "Quando il traffico non è regolato da agenti o da semafori, i conducenti devono dare la precedenza, rallentando gradualmente e fermandosi, ai pedoni che transitano sugli attraversamenti pedonali o si trovano nelle loro immediate prossimità."
+    },
+    {
+      "id": "ppi-manovra",
+      "text": "Chi vuole immettersi nel flusso della circolazione o cambiare direzione o corsia deve assicurarsi di poterlo fare senza creare pericolo o intralcio agli altri e segnalare con sufficiente anticipo la sua intenzione.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 1",
+      "quote": "I conducenti che intendono eseguire una manovra per immettersi nel flusso della circolazione, per cambiare direzione o corsia … assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada … segnalare con sufficiente anticipo la loro intenzione."
+    },
+    {
+      "id": "ppi-immissione",
+      "text": "Nelle manovre di immissione nel flusso della circolazione si deve dare la precedenza ai veicoli in marcia normale.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. c",
+      "quote": "nelle manovre di retromarcia e di immissione nel flusso della circolazione, dare la precedenza ai veicoli in marcia normale."
+    },
+    {
+      "id": "ppi-svolta-destra",
+      "text": "Per voltare a destra il conducente deve tenersi il più vicino possibile al margine destro della carreggiata.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. a",
+      "quote": "I conducenti devono, altresì: … per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata"
+    },
+    {
+      "id": "ppi-margine",
+      "text": "I veicoli devono circolare sulla parte destra della carreggiata, vicino al margine destro, anche quando la strada è libera.",
+      "source": "cds-art-143",
+      "ref": "art. 143 c. 1",
+      "quote": "I veicoli devono circolare sulla parte destra della carreggiata e in prossimità del margine destro della medesima, anche quando la strada è libera."
+    },
+    {
+      "id": "ppi-binari",
+      "text": "La fermata e la sosta sono vietate sui binari delle linee tramviarie.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. a",
+      "quote": "La fermata e la sosta sono vietate: a) in corrispondenza o in prossimità dei passaggi a livello e sui binari di linee ferroviarie o tramviarie"
+    },
+    {
+      "id": "ppi-sorpasso",
+      "text": "Chi vuole sorpassare deve prima accertarsi che la visibilità consenta la manovra e che questa si possa compiere senza pericolo o intralcio.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2 lett. a",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: a) che la visibilità sia tale da consentire la manovra e che la stessa possa compiersi senza costituire pericolo o intralcio"
+    },
+    {
+      "id": "ppi-anabbaglianti",
+      "text": "Da mezz'ora dopo il tramonto a mezz'ora prima del sorgere del sole, sui veicoli a motore si devono tenere accesi i proiettori anabbaglianti.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 1",
+      "quote": "Da mezz'ora dopo il tramonto del sole a mezz'ora prima del suo sorgere … In aggiunta a tali luci, sui veicoli a motore, si devono tenere accesi anche i proiettori anabbaglianti."
+    },
+    {
+      "id": "ppi-abbaglianti",
+      "text": "I proiettori di profondità, cioè gli abbaglianti, possono essere usati fuori dei centri abitati quando l'illuminazione esterna manca o è insufficiente.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 1",
+      "quote": "Salvo quanto previsto dal comma 3 i proiettori di profondità possono essere utilizzati fuori dei centri abitati quando l'illuminazione esterna manchi o sia insufficiente."
+    },
+    {
+      "id": "ppi-clacson",
+      "text": "Il clacson si usa con la massima moderazione e solo per la sicurezza stradale; nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 1 e 3",
+      "quote": "Il dispositivo di segnalazione acustica deve essere usato con la massima moderazione e solamente ai fini della sicurezza stradale. … Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo."
+    },
+    {
+      "id": "ppi-giallo",
+      "text": "Con la luce gialla non si oltrepassa il punto di arresto, a meno di esserci così vicini da non potersi più fermare in sicurezza: in quel caso si deve sgombrare sollecitamente l'incrocio con prudenza.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 10",
+      "quote": "Durante il periodo di accensione della luce gialla, i veicoli non possono oltrepassare gli stessi punti stabiliti per l'arresto, di cui al comma 11, a meno che vi si trovino così prossimi, al momento dell'accensione della luce gialla, che non possano più arrestarsi in condizioni di sufficiente sicurezza; in tal caso essi devono sgombrare sollecitamente l'area di intersezione con opportuna prudenza."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "La regola che sta sopra tutte le altre è questa: guida in modo da non essere un pericolo né un intralcio per gli altri, e da salvare sempre la sicurezza. Non basta rispettare i limiti di velocità: servono le norme di comportamento, le cautele del buonsenso e un forte senso civico."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/040.gif",
+      "name": "Dare precedenza (triangolo con la punta in basso)",
+      "explanation": "Sei sul ramo dell'incrocio senza precedenza: devi dare la precedenza ai veicoli che circolano nei due sensi sulla strada in cui ti immetti o che attraversi."
+    },
+    {
+      "type": "text",
+      "text": "Prudenza non vuol dire fermarsi sempre. Con il dare precedenza ti fermi solo se arriva qualcuno. All'incrocio, salvo segnali diversi, dai precedenza a chi viene da destra, non a tutti. Alle strisce pedonali ti fermi per i pedoni che attraversano o stanno per farlo, non in ogni caso."
+    },
+    {
+      "type": "heading",
+      "text": "La velocità giusta"
+    },
+    {
+      "type": "text",
+      "text": "Regolare la velocità secondo il veicolo, la strada e il traffico è un obbligo. Anche con un'auto ad alte prestazioni i limiti restano quelli. La velocità giusta non è costante e non è la più alta possibile: cambia nelle curve, agli incroci, di notte, con la nebbia."
+    },
+    {
+      "type": "text",
+      "text": "Non puoi gareggiare in velocità, né andare così piano, senza motivo, da intralciare. Quando entri nel traffico da una strada laterale non ti butti dentro il più in fretta possibile: ti immetti dando la precedenza a chi c'è già."
+    },
+    {
+      "type": "heading",
+      "text": "Manovre e posizione"
+    },
+    {
+      "type": "text",
+      "text": "Prima di cambiare corsia guarda negli specchietti, poi accendi la freccia con anticipo: cambiare direzione senza segnalarlo in tempo è un pericolo. Circoli a destra, vicino al margine destro, anche se la strada è libera: non al centro. Per svoltare a destra stai vicino al margine destro, mai su quello sinistro."
+    },
+    {
+      "type": "text",
+      "text": "Per sorpassare non basta che manchi il cartello di divieto: devi vedere bene e poterlo fare senza pericolo. Sui binari del tram non puoi fermarti né sostare. Fermarti un momento sul margine destro di una strada a senso unico, invece, va bene."
+    },
+    {
+      "type": "heading",
+      "text": "Luci, clacson e giallo"
+    },
+    {
+      "type": "text",
+      "text": "Di notte, anche in città, accendi gli anabbaglianti. Gli abbaglianti li usi fuori dai centri abitati quando manca l'illuminazione, non in ogni caso e non di giorno in città. In città il clacson è vietato, salvo un pericolo effettivo e immediato: non suoni a ogni attraversamento ciclabile. Le trombe bitonali non ti servono."
+    },
+    {
+      "type": "text",
+      "text": "Se scatta il giallo quando sei troppo vicino per fermarti in sicurezza prima della linea di arresto, liberi l'incrocio in fretta, con prudenza."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Rispettare i limiti non basta: servono anche prudenza, buonsenso e senso civico.",
+        "Vietato gareggiare e andare troppo piano senza motivo; la velocità non è mai fissa.",
+        "All'incrocio dai precedenza a chi viene da destra, salvo segnali: non a tutti, e non ti fermi sempre.",
+        "Specchietti, freccia in anticipo, poi la manovra."
+      ]
+    }
+  ]
+}

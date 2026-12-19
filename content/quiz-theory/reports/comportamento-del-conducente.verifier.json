@@ -1,0 +1,472 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:58:28.999Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 24285,
+    "outputTokens": 5403,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1671
+  },
+  "answers": [
+    {
+      "id": 91344,
+      "answer": "V",
+      "evidence": "Con il traffico intenso non entrare in un incrocio, qualsiasi incrocio e non solo quelli col semaforo, se non sei sicuro di liberarlo subito"
+    },
+    {
+      "id": 91345,
+      "answer": "V",
+      "evidence": "Lo stesso per passaggi a livello e binari del tram: lì non ti fermi."
+    },
+    {
+      "id": 91346,
+      "answer": "V",
+      "evidence": "Lascia libere anche le strisce pedonali e ciclabili e ogni immissione"
+    },
+    {
+      "id": 91347,
+      "answer": "V",
+      "evidence": "ogni immissione: strade laterali, confluenze, ingressi dei parcheggi"
+    },
+    {
+      "id": 91348,
+      "answer": "F",
+      "evidence": "qualsiasi incrocio e non solo quelli col semaforo"
+    },
+    {
+      "id": 91349,
+      "answer": "F",
+      "evidence": "Cavalcavia e gallerie invece non vanno lasciati liberi: in coda ci puoi stare."
+    },
+    {
+      "id": 91350,
+      "answer": "F",
+      "evidence": "Cavalcavia e gallerie invece non vanno lasciati liberi: in coda ci puoi stare."
+    },
+    {
+      "id": 91353,
+      "answer": "V",
+      "evidence": "Guarda anche lontano, non solo l'auto davanti"
+    },
+    {
+      "id": 91354,
+      "answer": "V",
+      "evidence": "ogni immissione: strade laterali, confluenze, ingressi dei parcheggi"
+    },
+    {
+      "id": 91355,
+      "answer": "V",
+      "evidence": "In fila tieni la distanza di sicurezza"
+    },
+    {
+      "id": 91356,
+      "answer": "V",
+      "evidence": "non attaccarti a chi precede"
+    },
+    {
+      "id": 91357,
+      "answer": "F",
+      "evidence": "niente luci di emergenza"
+    },
+    {
+      "id": 91358,
+      "answer": "F",
+      "evidence": "non distrarti neanche a passo d'uomo"
+    },
+    {
+      "id": 91359,
+      "answer": "F",
+      "evidence": "Resta nella tua corsia: niente spostamenti al centro o a sinistra"
+    },
+    {
+      "id": 91360,
+      "answer": "F",
+      "evidence": "Resta nella tua corsia: niente spostamenti al centro o a sinistra"
+    },
+    {
+      "id": 91361,
+      "answer": "F",
+      "evidence": "Se davanti hai un veicolo che solleva polvere e non vedi bene, non sorpassarlo"
+    },
+    {
+      "id": 91370,
+      "answer": "V",
+      "evidence": "è vietato spostarli, toglierli, sporcarli o rovinarli"
+    },
+    {
+      "id": 91371,
+      "answer": "V",
+      "evidence": "è vietato spostarli, toglierli, sporcarli o rovinarli"
+    },
+    {
+      "id": 91372,
+      "answer": "V",
+      "evidence": "Un segnale spostato può creare un pericolo grave."
+    },
+    {
+      "id": 91373,
+      "answer": "F",
+      "evidence": "La segnaletica non si sposta mai"
+    },
+    {
+      "id": 91374,
+      "answer": "F",
+      "evidence": "anche se avvisi la polizia"
+    },
+    {
+      "id": 91375,
+      "answer": "F",
+      "evidence": "Vale anche per coni, barriere e segnali provvisori"
+    },
+    {
+      "id": 91376,
+      "answer": "V",
+      "evidence": "Le gare di velocità su strada sono vietate a qualsiasi ora"
+    },
+    {
+      "id": 91377,
+      "answer": "V",
+      "evidence": "per chi partecipa a gare non autorizzate"
+    },
+    {
+      "id": 91378,
+      "answer": "V",
+      "evidence": "Sono un reato punito con la reclusione: per chi gareggia"
+    },
+    {
+      "id": 91379,
+      "answer": "V",
+      "evidence": "e per chi ci scommette"
+    },
+    {
+      "id": 91380,
+      "answer": "F",
+      "evidence": "Le gare di velocità su strada sono vietate a qualsiasi ora, con qualsiasi veicolo"
+    },
+    {
+      "id": 91381,
+      "answer": "F",
+      "evidence": "Le gare di velocità su strada sono vietate a qualsiasi ora"
+    },
+    {
+      "id": 91382,
+      "answer": "F",
+      "evidence": "con qualsiasi veicolo, anche solo in due"
+    },
+    {
+      "id": 91383,
+      "answer": "F",
+      "evidence": "vietate a qualsiasi ora, con qualsiasi veicolo"
+    },
+    {
+      "id": 91384,
+      "answer": "V",
+      "evidence": "Dal finestrino non si getta niente"
+    },
+    {
+      "id": 91385,
+      "answer": "V",
+      "evidence": "Un mozzicone acceso può colpire chi va in moto o in bici"
+    },
+    {
+      "id": 91386,
+      "answer": "V",
+      "evidence": "o incendiare un bosco"
+    },
+    {
+      "id": 91387,
+      "answer": "V",
+      "evidence": "sporcare la strada è vietato e costa una multa"
+    },
+    {
+      "id": 91388,
+      "answer": "V",
+      "evidence": "Se il veicolo perde olio o carburante, fai tutto il necessario per evitare pericoli"
+    },
+    {
+      "id": 91389,
+      "answer": "V",
+      "evidence": "avvisa subito l'ente proprietario della strada o la polizia"
+    },
+    {
+      "id": 91390,
+      "answer": "V",
+      "evidence": "Un animale lo porti in un'apposita gabbia o contenitore che non sporga oltre 50 cm."
+    },
+    {
+      "id": 91391,
+      "answer": "V",
+      "evidence": "piano sulle pozzanghere e sul brecciolino"
+    },
+    {
+      "id": 91392,
+      "answer": "V",
+      "evidence": "sporcare la strada è vietato e costa una multa"
+    },
+    {
+      "id": 91393,
+      "answer": "V",
+      "evidence": "Uscendo da un sentiero fangoso o da un cantiere pulisci le ruote"
+    },
+    {
+      "id": 91394,
+      "answer": "V",
+      "evidence": "controlla di non perdere terra"
+    },
+    {
+      "id": 91395,
+      "answer": "F",
+      "evidence": "Vale anche per coni, barriere e segnali provvisori, anche per parcheggiare"
+    },
+    {
+      "id": 91396,
+      "answer": "F",
+      "evidence": "Dal finestrino non si getta niente: né carta né oggetti"
+    },
+    {
+      "id": 91397,
+      "answer": "F",
+      "evidence": "né carta né oggetti, neanche sulla banchina"
+    },
+    {
+      "id": 91398,
+      "answer": "F",
+      "evidence": "piano sulle pozzanghere e sul brecciolino"
+    },
+    {
+      "id": 91399,
+      "answer": "F",
+      "evidence": "niente accelerate e cambi di corsia per saltare la coda"
+    },
+    {
+      "id": 91400,
+      "answer": "V",
+      "evidence": "sei corretto, tollerante e paziente"
+    },
+    {
+      "id": 91401,
+      "answer": "V",
+      "evidence": "Quando ti avvicini a un incrocio usa la massima prudenza, anche se hai la precedenza"
+    },
+    {
+      "id": 91402,
+      "answer": "V",
+      "evidence": "Tuteli la tua sicurezza e quella altrui"
+    },
+    {
+      "id": 91403,
+      "answer": "V",
+      "evidence": "Gli agenti del traffico li rispetti sempre e collabori con loro."
+    },
+    {
+      "id": 91404,
+      "answer": "V",
+      "evidence": "Prevedi cosa faranno."
+    },
+    {
+      "id": 91405,
+      "answer": "V",
+      "evidence": "tollerante e paziente quando il traffico rallenta"
+    },
+    {
+      "id": 91406,
+      "answer": "V",
+      "evidence": "Non fidarti ciecamente degli altri: possono sbagliare."
+    },
+    {
+      "id": 91407,
+      "answer": "V",
+      "evidence": "Se hai il dubbio che l'altro non ti lasci passare, non pretendere di passare per primo."
+    },
+    {
+      "id": 91408,
+      "answer": "V",
+      "evidence": "averla non ti autorizza a passare senza guardare"
+    },
+    {
+      "id": 91409,
+      "answer": "F",
+      "evidence": "Un veicolo grande o potente non ti dà più diritti"
+    },
+    {
+      "id": 91410,
+      "answer": "F",
+      "evidence": "Un veicolo grande o potente non ti dà più diritti"
+    },
+    {
+      "id": 91411,
+      "answer": "F",
+      "evidence": "né il permesso di innervosire gli altri"
+    },
+    {
+      "id": 91412,
+      "answer": "F",
+      "evidence": "Gli agenti del traffico li rispetti sempre"
+    },
+    {
+      "id": 91413,
+      "answer": "F",
+      "evidence": "Avere la precedenza non ti dispensa dalla massima prudenza all'incrocio."
+    },
+    {
+      "id": 91414,
+      "answer": "F",
+      "evidence": "Se chi ti precede va piano, niente segni di impazienza."
+    },
+    {
+      "id": 91415,
+      "answer": "V",
+      "evidence": "anche un urto a bassa velocità può ferirli gravemente"
+    },
+    {
+      "id": 91416,
+      "answer": "V",
+      "evidence": "Guarda spesso negli specchietti cercando bici e moto"
+    },
+    {
+      "id": 91417,
+      "answer": "V",
+      "evidence": "prima di aprire la portiera o scendere controlla che non arrivi nessuno"
+    },
+    {
+      "id": 91418,
+      "answer": "V",
+      "evidence": "ti tolgono visuale e possono nasconderli"
+    },
+    {
+      "id": 91419,
+      "answer": "V",
+      "evidence": "ti tolgono visuale e possono nasconderli"
+    },
+    {
+      "id": 91420,
+      "answer": "F",
+      "evidence": "anche un urto a bassa velocità può ferirli gravemente"
+    },
+    {
+      "id": 91421,
+      "answer": "F",
+      "evidence": "prima di aprire la portiera o scendere controlla che non arrivi nessuno"
+    },
+    {
+      "id": 91422,
+      "answer": "F",
+      "evidence": "cercando bici e moto, non solo camion e autobus"
+    },
+    {
+      "id": 91423,
+      "answer": "F",
+      "evidence": "niente slalom tra le auto ferme al semaforo"
+    },
+    {
+      "id": 91424,
+      "answer": "F",
+      "evidence": "né per parcheggiare dove non ci sono posti segnalati"
+    },
+    {
+      "id": 91425,
+      "answer": "F",
+      "evidence": "né per scavalcare il traffico bloccato"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1014,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1015,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1016,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1017,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1018,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

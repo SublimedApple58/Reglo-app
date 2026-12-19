@@ -1,0 +1,142 @@
+{
+  "topicSlug": "corsie-chiuse-uso-corsie-e-semaforo",
+  "chapterNumber": 9,
+  "title": "Corsie chiuse, uso delle corsie e semaforo di cantiere",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 30, 31, 42, 43 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 09009, 09010, 09018 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "cc-giallo",
+      "text": "I segnali di pericolo o di indicazione usati per il segnalamento temporaneo hanno il fondo giallo.",
+      "source": "reg-art-30",
+      "ref": "art. 30 c. 2",
+      "quote": "I segnali di pericolo o di indicazione da utilizzare per il segnalamento temporaneo hanno colore di fondo giallo."
+    },
+    {
+      "id": "cc-cantiere",
+      "text": "Tra i segnali da usare nei cantieri, dove previsti, c'è la chiusura di una o più corsie.",
+      "source": "reg-art-31",
+      "ref": "art. 31 c. 3",
+      "quote": "devono essere utilizzati, ove previsti, i seguenti segnali: … chiusura di una o più corsie"
+    },
+    {
+      "id": "cc-corsie-chiuse",
+      "text": "Il segnale corsia o corsie chiuse si usa quando, su una carreggiata a due o più corsie, diminuisce il numero delle corsie disponibili nel senso di marcia.",
+      "source": "reg-art-43",
+      "ref": "art. 43 c. 3 lett. a",
+      "quote": "il segnale CORSIA O CORSIE CHIUSE (figg. II.411/a, II.411/b, II.411/c, II.411/d) deve essere impiegato quando, su una carreggiata a due o più corsie, si riduce il numero di quelle disponibili nel senso di marcia."
+    },
+    {
+      "id": "cc-preavviso",
+      "text": "Il segnale di corsie chiuse può essere preceduto da un preavviso: lo stesso segnale con un pannello che indica la distanza dal punto di chiusura.",
+      "source": "reg-art-43",
+      "ref": "art. 43 c. 3 lett. a",
+      "quote": "Il segnale può essere preceduto dal preavviso, costituito dallo stesso segnale corredato da un pannello integrativo indicante la distanza dal punto in cui è localizzata la chiusura"
+    },
+    {
+      "id": "cc-uso-corsie",
+      "text": "Il segnale uso corsie indica come le diverse categorie di veicoli usano le corsie disponibili.",
+      "source": "reg-art-43",
+      "ref": "art. 43 c. 3 lett. d",
+      "quote": "il segnale USO CORSIE può essere impiegato per indicare l'utilizzo delle corsie disponibili per le diverse categorie di veicoli (fig. II.414)."
+    },
+    {
+      "id": "cc-strettoia",
+      "text": "Se i lavori restringono la carreggiata si mette il segnale temporaneo di strettoia.",
+      "source": "reg-art-42",
+      "ref": "art. 42 c. 1",
+      "quote": "Qualora la presenza dei lavori, dei depositi o dei cantieri stradali determini un restringimento della carreggiata è necessario apporre il segnale di pericolo temporaneo STRETTOIA"
+    },
+    {
+      "id": "cc-semafori",
+      "text": "Uno dei tre modi per regolare il transito in una strettoia larga meno di 5,60 m è il transito alternato con semafori.",
+      "source": "reg-art-42",
+      "ref": "art. 42 c. 3 lett. c",
+      "quote": "Il regime di transito attraverso una strettoia di larghezza inferiore a 5,60 m può essere regolato in tre modi: … TRANSITO ALTERNATO A MEZZO SEMAFORI."
+    },
+    {
+      "id": "cc-segnale-semaforo",
+      "text": "Fuori dai centri abitati il semaforo di cantiere è preceduto dal segnale di pericolo temporaneo Semaforo, con una luce gialla lampeggiante al posto del disco giallo del simbolo.",
+      "source": "reg-art-42",
+      "ref": "art. 42 c. 3 lett. c",
+      "quote": "Fuori dei centri abitati l'impianto semaforico deve essere preceduto dal segnale di pericolo temporaneo SEMAFORO (fig. II.404) con una luce gialla lampeggiante inserita al posto del disco giallo del simbolo."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Sulle strade a più corsie un cantiere spesso ruba spazio: una corsia si chiude e la carreggiata si stringe. Il cartello giallo ti disegna le corsie come le troverai: le frecce nere sono quelle aperte, la striscia rossa è la corsia chiusa."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/285.gif",
+      "name": "Corsia chiusa: da due corsie a una, chiusa quella di destra (striscia rossa), fondo giallo",
+      "explanation": "Segnale temporaneo di cantiere: avvisa che il numero delle corsie disponibili nel tuo senso di marcia diminuisce."
+    },
+    {
+      "type": "heading",
+      "text": "Corsia chiusa"
+    },
+    {
+      "type": "text",
+      "text": "Qui la corsia di destra è chiusa per lavori: da due corsie si passa a una e la carreggiata si restringe. La freccia piegata ti dice di spostarti nella corsia rimasta aperta. Lo trovi vicino a un cantiere, e prima può esserci lo stesso segnale con un pannello che dice a che distanza inizia la chiusura."
+    },
+    {
+      "type": "text",
+      "text": "Non annuncia un incrocio, uno svincolo per tornare indietro o una fermata del bus, non riguarda la corsia dei veicoli lenti e non ti fa sorpassare a destra né dare precedenza a chi arriva da destra."
+    },
+    {
+      "type": "heading",
+      "text": "Uso delle corsie"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/288.gif",
+      "name": "Uso corsie nei lavori: auto su entrambe le corsie, autocarri oltre 3,5 t solo sulla destra",
+      "explanation": "Indica, nei lavori, quali corsie possono usare le diverse categorie di veicoli."
+    },
+    {
+      "type": "text",
+      "text": "Nei lavori questo cartello ti dice su quale corsia devi circolare in base al veicolo che guidi. Qui le auto usano tutte e due le corsie, mentre gli autocarri oltre 3,5 tonnellate solo quella di destra. Non vieta niente ai motocicli, non annuncia un casello e non dice agli autocarri di andare in file parallele o di sorpassare a destra."
+    },
+    {
+      "type": "heading",
+      "text": "Il semaforo di cantiere"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/297.gif",
+      "name": "Semaforo di cantiere (triangolo giallo con le tre luci; quella gialla al centro lampeggia)",
+      "explanation": "Segnale di pericolo temporaneo: annuncia un semaforo che regola il senso unico alternato in un cantiere."
+    },
+    {
+      "type": "text",
+      "text": "Quando i lavori stringono la strada a una sola corsia, i due sensi passano a turno e spesso lo regola un semaforo. Prima trovi questo triangolo giallo: il disco centrale è una vera luce gialla lampeggiante. Lo incontri prima della strettoia, in città e fuori città."
+    },
+    {
+      "type": "text",
+      "text": "Non annuncia un ponte mobile, un imbarco per traghetti, un passaggio a livello senza barriere o un segnale di stop."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Striscia rossa = corsia chiusa; le frecce nere sono le corsie che restano aperte.",
+        "Uso corsie: ogni categoria di veicoli sta sulle corsie disegnate sopra il suo simbolo.",
+        "Triangolo giallo con il semaforo: più avanti un semaforo di cantiere regola il passaggio a turno."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "strada-e-carreggiata",
+  "checkedAt": "2026-12-18T19:04:10.211Z",
+  "blocksHash": "8327e0bf1cccd6cd6af73382db021b61cc0d9a714cdbc133d1d0198bfbe6ec1a",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 51,
+    "total": 51,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 18,
+    "total": 18,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-2",
+        "ref": "art. 2 c. 1",
+        "quote": "l'area ad uso pubblico destinata alla circolazione dei pedoni, dei veicoli e degli animali",
+        "textHash": "af7a909191c0cb6e2b8a87517e064fbeb326d6383e34a6e116298f49fe73f88c",
+        "found": true,
+        "claim": "sc-strada"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 7",
+        "quote": "CARREGGIATA: parte della strada destinata allo scorrimento dei veicoli; essa è composta da una o più corsie di marcia ed, in genere, è pavimentata e delimitata da strisce di margine.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "sc-carreggiata"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 12",
+        "quote": "CORSIA: parte longitudinale della strada di larghezza idonea a permettere il transito di una sola fila di veicoli.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "sc-corsia"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 3",
+        "quote": "ATTRAVERSAMENTO PEDONALE: parte della carreggiata, opportunamente segnalata ed organizzata, sulla quale i pedoni in transito dall'uno all'altro lato della strada godono della precedenza rispetto ai veicoli.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "sc-attraversamento"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 4",
+        "quote": "BANCHINA: parte della strada compresa tra il margine della carreggiata ed il più vicino tra i seguenti elementi longitudinali: marciapiede, spartitraffico, arginello, ciglio interno della cunetta, ciglio superiore della scarpata nei rilevati.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "sc-banchina"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 33",
+        "quote": "MARCIAPIEDE: parte della strada, esterna alla carreggiata, rialzata o altrimenti delimitata e protetta, destinata ai pedoni.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "sc-marciapiede"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 39",
+        "quote": "PISTA CICLABILE: parte longitudinale della strada, opportunamente delimitata, riservata alla circolazione dei velocipedi.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "sc-pista-ciclabile"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 15",
+        "quote": "CORSIA DI EMERGENZA: corsia, adiacente alla carreggiata, destinata alle soste di emergenza, al transito dei veicoli di soccorso",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "sc-emergenza"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 38",
+        "quote": "PIAZZOLA DI SOSTA: parte della strada, di lunghezza limitata, adiacente esternamente alla banchina, destinata alla sosta dei veicoli.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "sc-piazzola"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-143",
+        "ref": "art. 143 c. 1",
+        "quote": "I veicoli devono circolare sulla parte destra della carreggiata e in prossimità del margine destro della medesima, anche quando la strada è libera.",
+        "textHash": "d94d150fec19b71fb03e5f3edac5035eda2bc8bae521df13b9bebaeca77f0dfb",
+        "found": true,
+        "claim": "sc-destra"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-143",
+        "ref": "art. 143 c. 4",
+        "quote": "quando è divisa in tre carreggiate sep- arate, si deve percorrere quella di destra o quella centrale, salvo diversa segnalazione.",
+        "textHash": "d94d150fec19b71fb03e5f3edac5035eda2bc8bae521df13b9bebaeca77f0dfb",
+        "found": true,
+        "claim": "sc-tre-carreggiate"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-143",
+        "ref": "art. 143 c. 5",
+        "quote": "Salvo diversa segnalazione, quando una carreggiata è a due o più corsie per senso di marcia, si deve percorrere la corsia più libera a destra; la corsia o le corsie di sinistra sono riservate al sorpasso.",
+        "textHash": "d94d150fec19b71fb03e5f3edac5035eda2bc8bae521df13b9bebaeca77f0dfb",
+        "found": true,
+        "claim": "sc-corsia-destra"
+      },
+      {
+        "index": 1012,
+        "source": "cds-art-144",
+        "ref": "art. 144 c. 1",
+        "quote": "La circolazione per file parallele è ammessa nelle carreggiate ad almeno due corsie per ogni senso di marcia, quando la densità del traffico è tale che i veicoli occupano tutta la parte della carreggiata riservata al loro senso di marcia … ovvero in tutti i casi in cui gli agenti del traffico la autorizzano.",
+        "textHash": "7f1a52353ee2ba133af3f8be79eb0f083fed42b39448163d1fa7c014cc2caaf9",
+        "found": true,
+        "claim": "sc-file-parallele"
+      },
+      {
+        "index": 1013,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 3",
+        "quote": "deve portarsi sulla sinistra dello stesso … Se la carreggiata o semicarreggiata sono suddivise in più corsie, il sorpasso deve essere effettuato sulla corsia immediatamente alla sinistra del veicolo che si intende superare.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "sc-sorpasso-sinistra"
+      },
+      {
+        "index": 1014,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 2 lett. c",
+        "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: … che nessun conducente che segue sulla stessa carreggiata o semicarreggiata, ovvero sulla corsia immediatamente alla propria sinistra, qualora la carreggiata o semicarreggiata siano suddivise in corsie, abbia iniziato il sorpasso",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "sc-chi-segue"
+      },
+      {
+        "index": 1015,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 10",
+        "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "sc-curve"
+      },
+      {
+        "index": 1016,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 8",
+        "quote": "Le strisce longitudinali continue non devono essere oltrepassate",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "sc-strisce-continue"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.3",
+        "quote": "caratteristiche dei diversi tipi di strada e relative norme di comportamento",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 17,
+    "total": 17,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 3023 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 20899,
+    "outputTokens": 5194,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1744
+  }
+}

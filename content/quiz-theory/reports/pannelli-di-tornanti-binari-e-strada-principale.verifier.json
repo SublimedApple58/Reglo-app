@@ -1,0 +1,232 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:40:50.961Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 23440,
+    "outputTokens": 3655,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1548
+  },
+  "answers": [
+    {
+      "id": 94798,
+      "answer": "V",
+      "evidence": "Le due locomotive sotto ALTRI PERICOLI vogliono dire che la strada attraversa binari di manovra o di raccordo"
+    },
+    {
+      "id": 94799,
+      "answer": "V",
+      "evidence": "Le due locomotive sotto ALTRI PERICOLI vogliono dire che la strada attraversa binari di manovra o di raccordo"
+    },
+    {
+      "id": 94800,
+      "answer": "V",
+      "evidence": "binari di manovra o di raccordo, per esempio vicino a uno scalo merci o a una zona industriale"
+    },
+    {
+      "id": 94801,
+      "answer": "V",
+      "evidence": "Diminuisci la velocità e guarda bene prima di passare."
+    },
+    {
+      "id": 94802,
+      "answer": "V",
+      "evidence": "Segnale: Altri pericoli con pannello attraversamento di binari (due locomotive). | Le due locomotive sotto ALTRI PERICOLI"
+    },
+    {
+      "id": 94803,
+      "answer": "F",
+      "evidence": "non indica piste di modellismo"
+    },
+    {
+      "id": 94804,
+      "answer": "F",
+      "evidence": "Non parla di tram"
+    },
+    {
+      "id": 94805,
+      "answer": "F",
+      "evidence": "non è rivolto ai macchinisti dei treni"
+    },
+    {
+      "id": 94806,
+      "answer": "F",
+      "evidence": "Non è un passaggio a livello con due binari"
+    },
+    {
+      "id": 94905,
+      "answer": "V",
+      "evidence": "annuncia una o più curve strette e particolarmente pericolose"
+    },
+    {
+      "id": 94906,
+      "answer": "V",
+      "evidence": "annuncia una o più curve strette e particolarmente pericolose"
+    },
+    {
+      "id": 94907,
+      "answer": "V",
+      "evidence": "annuncia una o più curve strette e particolarmente pericolose"
+    },
+    {
+      "id": 94908,
+      "answer": "V",
+      "evidence": "annuncia una o più curve strette e particolarmente pericolose"
+    },
+    {
+      "id": 94910,
+      "answer": "V",
+      "evidence": "dicendo che più avanti ci sono tornanti"
+    },
+    {
+      "id": 94912,
+      "answer": "F",
+      "evidence": "Il numero dice quanti tornanti ci sono. Non sono corsie"
+    },
+    {
+      "id": 94913,
+      "answer": "F",
+      "evidence": "non sono veicoli che possono stare in curva insieme"
+    },
+    {
+      "id": 94914,
+      "answer": "F",
+      "evidence": "non sono chilometri né svincoli"
+    },
+    {
+      "id": 94915,
+      "answer": "F",
+      "evidence": "non sono chilometri né svincoli"
+    },
+    {
+      "id": 94916,
+      "answer": "F",
+      "evidence": "non c'entrano camion che escono da una discarica"
+    },
+    {
+      "id": 94925,
+      "answer": "V",
+      "evidence": "Li trovi sotto i segnali di precedenza: dare precedenza, fermarsi e dare precedenza, diritto di precedenza"
+    },
+    {
+      "id": 94926,
+      "answer": "V",
+      "evidence": "La striscia larga è la strada principale, quella che ha la precedenza; le strisce sottili sono le strade secondarie."
+    },
+    {
+      "id": 94927,
+      "answer": "V",
+      "evidence": "La striscia più larga mostra l'andamento della strada che ha la precedenza"
+    },
+    {
+      "id": 94928,
+      "answer": "V",
+      "evidence": "diritto di precedenza, intersezione con diritto di precedenza"
+    },
+    {
+      "id": 94929,
+      "answer": "F",
+      "evidence": "è la strada principale che gira all'incrocio: non è una curva pericolosa"
+    },
+    {
+      "id": 94930,
+      "answer": "F",
+      "evidence": "Non parlano di sosta, strade senza uscita, sottopassaggi o strade interrotte."
+    },
+    {
+      "id": 94931,
+      "answer": "F",
+      "evidence": "Non li trovi in autostrada, dove non ci sono incroci."
+    },
+    {
+      "id": 94932,
+      "answer": "F",
+      "evidence": "Non parlano di sosta, strade senza uscita, sottopassaggi o strade interrotte."
+    },
+    {
+      "id": 94933,
+      "answer": "F",
+      "evidence": "Non parlano di sosta, strade senza uscita, sottopassaggi o strade interrotte."
+    },
+    {
+      "id": 94934,
+      "answer": "F",
+      "evidence": "Non parlano di sosta, strade senza uscita, sottopassaggi o strade interrotte."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2011,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

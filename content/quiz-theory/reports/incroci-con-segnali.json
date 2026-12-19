@@ -1,75 +1,112 @@
 {
-  "gate": "gate-v1",
+  "gate": "gate-v2",
+  "topicSlug": "incroci-con-segnali",
+  "checkedAt": "2026-12-18T17:19:32.944Z",
+  "blocksHash": "bc2c352af2a04cd08c44b5a93fc9ffd9d13dd48a9438a928214b8a16a8d94696",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
-  "quotes": {
-    "found": 5,
-    "items": [
-      {
-        "ref": "CdS art. 145 c. 4",
-        "found": true,
-        "index": 2,
-        "quote": "I conducenti devono dare la precedenza agli altri veicoli nelle intersezioni nelle quali sia così stabilito dall'autorità competente ai sensi dell'art. 37 e la prescrizione sia resa nota con apposito segnale.",
-        "source": "cds-art-145",
-        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32"
-      },
-      {
-        "ref": "Reg. art. 106 c. 1",
-        "found": true,
-        "index": 3,
-        "quote": "Il segnale DARE PRECEDENZA (fig. II.36) deve essere usato sul ramo della intersezione che non gode del diritto di precedenza, per indicare ai conducenti l'obbligo di dare la precedenza ai veicoli che circolano nei due sensi sulla strada sulla quale essi stanno per immettersi o che vanno ad attraversare.",
-        "source": "reg-art-106",
-        "textHash": "c6eb3dd61ebf779909fc2a9334b79b57e502ed70cff8c19849de9db666699d4a"
-      },
-      {
-        "ref": "Reg. art. 107 c. 1",
-        "found": true,
-        "index": 5,
-        "quote": "Il segnale FERMARSI E DARE PRECEDENZA (fig. II.37) deve essere installato nelle intersezioni o nei luoghi che non godono del diritto di precedenza, per indicare ai conducenti l'obbligo di fermarsi, in corrispondenza dell'apposita striscia di arresto, e di dare la precedenza prima di inoltrarsi nell'area dell'intersezione o di immettersi nel flusso della circolazione.",
-        "source": "reg-art-107",
-        "textHash": "c07eb704a46b66a6e0540e4a3fcceca6fa6cbcdafb146abc09e2b31898e30021"
-      },
-      {
-        "ref": "CdS art. 145 c. 2",
-        "found": true,
-        "index": 6,
-        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
-        "source": "cds-art-145",
-        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32"
-      },
-      {
-        "ref": "CdS art. 145 c. 3",
-        "found": true,
-        "index": 8,
-        "quote": "Negli attraversamenti di linee ferroviarie e tramviarie i conducenti hanno l'obbligo di dare la precedenza ai veicoli circolanti su rotaie, salvo diversa segnalazione.",
-        "source": "cds-art-145",
-        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32"
-      }
-    ],
-    "total": 5
-  },
-  "support": {
-    "ok": 5,
-    "total": 5,
-    "notSupported": []
-  },
-  "failures": [],
-  "checkedAt": "2026-12-17T00:03:07.394Z",
   "questions": {
-    "ok": 58,
-    "total": 58,
+    "ok": 57,
+    "total": 57,
+    "threshold": 0.9,
     "misses": []
   },
-  "structure": [],
-  "topicSlug": "incroci-con-segnali",
-  "blocksHash": "035974936477b16115661075cb2a3ef57098479d0053d05ae864724cf0451401",
-  "verifiedBy": "openai:gpt-5.5-2026-04-23/verifier-v3",
-  "hintOverlap": {
-    "examples": [],
-    "sharedEightWordSequences": 0
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 4",
+        "quote": "I conducenti devono dare la precedenza agli altri veicoli nelle intersezioni nelle quali sia così stabilito dall'autorità competente ai sensi dell'art. 37 e la prescrizione sia resa nota con apposito segnale.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "is-segnale"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-106",
+        "ref": "art. 106 c. 1",
+        "quote": "Il segnale DARE PRECEDENZA (fig. II.36) deve essere usato sul ramo della intersezione che non gode del diritto di precedenza, per indicare ai conducenti l'obbligo di dare la precedenza ai veicoli che circolano nei due sensi sulla strada sulla quale essi stanno per immettersi o che vanno ad attraversare.",
+        "textHash": "c6eb3dd61ebf779909fc2a9334b79b57e502ed70cff8c19849de9db666699d4a",
+        "found": true,
+        "claim": "is-dare-precedenza"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-106",
+        "ref": "art. 106 c. 4",
+        "quote": "Il segnale deve essere integrato, laddove la pavimentazione stradale lo consenta, con la segnaletica orizzontale prevista nell'articolo 144",
+        "textHash": "c6eb3dd61ebf779909fc2a9334b79b57e502ed70cff8c19849de9db666699d4a",
+        "found": true,
+        "claim": "is-segnaletica-terra"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-107",
+        "ref": "art. 107 c. 1",
+        "quote": "Il segnale FERMARSI E DARE PRECEDENZA (fig. II.37) deve essere installato nelle intersezioni o nei luoghi che non godono del diritto di precedenza, per indicare ai conducenti l'obbligo di fermarsi, in corrispondenza dell'apposita striscia di arresto, e di dare la precedenza prima di inoltrarsi nell'area dell'intersezione",
+        "textHash": "c07eb704a46b66a6e0540e4a3fcceca6fa6cbcdafb146abc09e2b31898e30021",
+        "found": true,
+        "claim": "is-stop"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 2",
+        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "is-destra"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 3",
+        "quote": "Negli attraversamenti di linee ferroviarie e tramviarie i conducenti hanno l'obbligo di dare la precedenza ai veicoli circolanti su rotaie, salvo diversa segnalazione.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "is-rotaie"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. b",
+        "quote": "I conducenti devono, altresì: … per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "is-svolta-sinistra"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
   },
+  "support": {
+    "ok": 9,
+    "total": 9,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
   "verifierUsage": {
-    "calls": 6,
-    "inputTokens": 12694,
-    "outputTokens": 3610
+    "calls": 3,
+    "inputTokens": 24634,
+    "outputTokens": 4403,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1772
   }
 }

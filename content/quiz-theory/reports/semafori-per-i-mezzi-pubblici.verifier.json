@@ -1,0 +1,137 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:42:40.739Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 14728,
+    "outputTokens": 1761,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0787
+  },
+  "answers": [
+    {
+      "id": 93701,
+      "answer": "V",
+      "evidence": "puoi vedere accesa la barra orizzontale oppure quella verticale"
+    },
+    {
+      "id": 93702,
+      "answer": "V",
+      "evidence": "puoi vedere accesa la barra orizzontale oppure quella verticale"
+    },
+    {
+      "id": 93703,
+      "answer": "V",
+      "evidence": "Segnale: Semaforo per i mezzi pubblici (barra orizzontale in alto, triangolo giallo al centro, barra verticale in basso). Vale solo per i veicoli di trasporto pubblico: barra orizzontale = arresto, triangolo giallo = preavviso di arresto, barra verticale = via libera dritto."
+    },
+    {
+      "id": 93704,
+      "answer": "F",
+      "evidence": "e non regola i pedoni"
+    },
+    {
+      "id": 93705,
+      "answer": "F",
+      "evidence": "non annuncia lavori, scambi dei binari, passaggi a livello, stazioni o imbarchi dei traghetti"
+    },
+    {
+      "id": 93706,
+      "answer": "F",
+      "evidence": "non annuncia lavori, scambi dei binari, passaggi a livello"
+    },
+    {
+      "id": 93707,
+      "answer": "F",
+      "evidence": "Non vale per le moto, le auto private o i veicoli militari"
+    },
+    {
+      "id": 93708,
+      "answer": "F",
+      "evidence": "Non vale per le moto, le auto private o i veicoli militari"
+    },
+    {
+      "id": 93771,
+      "answer": "V",
+      "evidence": "cioè dei veicoli di linea che trasportano persone: autobus, filobus e tram"
+    },
+    {
+      "id": 93772,
+      "answer": "V",
+      "evidence": "In alto c'è la barra bianca orizzontale: è il rosso, il mezzo pubblico si ferma"
+    },
+    {
+      "id": 93773,
+      "answer": "V",
+      "evidence": "In basso la barra bianca verticale: è il verde, il mezzo prosegue dritto"
+    },
+    {
+      "id": 93774,
+      "answer": "F",
+      "evidence": "Non vale solo per i tram su rotaie, ma per tutti i mezzi di linea"
+    },
+    {
+      "id": 93775,
+      "answer": "F",
+      "evidence": "e non regola i pedoni"
+    },
+    {
+      "id": 93776,
+      "answer": "F",
+      "evidence": "non annuncia lavori, scambi dei binari, passaggi a livello"
+    },
+    {
+      "id": 93777,
+      "answer": "F",
+      "evidence": "stazioni o imbarchi dei traghetti"
+    },
+    {
+      "id": 93778,
+      "answer": "F",
+      "evidence": "Non segnala lavori, binari, stazioni o traghetti"
+    },
+    {
+      "id": 93779,
+      "answer": "F",
+      "evidence": "Neanche il triangolo giallo parla di lavori: dice solo che sta per arrivare l'arresto"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

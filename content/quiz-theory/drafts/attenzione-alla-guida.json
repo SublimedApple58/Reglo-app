@@ -1,0 +1,194 @@
+{
+  "topicSlug": "attenzione-alla-guida",
+  "chapterNumber": 23,
+  "title": "Attenzione alla guida",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 140, 141, 143, 145, 148, 173 e 186 (snapshot Normattiva); D.Lgs. 59/2011 all. II punti 2.1.2, 7.1.2, 9.3.3 e parte II; domande ministeriali del codice 23015 per attenzione, sensi, emozioni e distrazioni, che le fonti non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.2",
+      "quote": "importanza di un atteggiamento vigile e di un corretto comportamento nei confronti degli altri utenti della strada"
+    },
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.2",
+      "quote": "osservazione, valutazione e decisione, in particolare tempi di reazione, nonché cambiamenti nel comportamento al volante indotti da alcool, droghe, medicinali, stati d'animo e affaticamento"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "at-fattori",
+      "text": "Chi guida un veicolo a motore deve in ogni momento possedere i comportamenti che gli permettono di tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), restando nel pieno possesso delle facoltà necessarie per la sicurezza della guida.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II parte II",
+      "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze, capacità e comportamenti … in modo da poter: … tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), rimanendo così nel pieno possesso di tutte le facoltà necessarie per garantire la sicurezza della guida"
+    },
+    {
+      "id": "at-controllo",
+      "text": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in sicurezza, specialmente l'arresto tempestivo entro i limiti del suo campo di visibilità e davanti a qualsiasi ostacolo prevedibile.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
+    },
+    {
+      "id": "at-osservazione",
+      "text": "Nella prova pratica l'esaminatore valuta anche l'osservazione del candidato: osservazione a 360 gradi, corretto impiego degli specchietti, visuale a lunga e media distanza e a distanza ravvicinata.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 9.3.3",
+      "quote": "L'esaminatore valuta inoltre le capacità del candidato in merito agli aspetti seguenti: … osservazione: osservazione a 360 gradi; corretto impiego degli specchietti; visuale a lunga e media distanza, nonché a distanza ravvicinata"
+    },
+    {
+      "id": "at-telefono",
+      "text": "Durante la marcia è vietato al conducente usare apparecchi radiotelefonici, smartphone, computer portatili, tablet e dispositivi analoghi che comportino, anche solo per poco, l'allontanamento delle mani dal volante, oppure usare cuffie sonore; fanno eccezione i conducenti dei veicoli delle forze armate, di polizia e dei Corpi indicati dalla legge.",
+      "source": "cds-art-173",
+      "ref": "art. 173 c. 2",
+      "quote": "È vietato al conducente di far uso durante la marcia di apparecchi radiotelefonici, smartphone, computer portatili, notebook, tablet e dispositivi analoghi che comportino anche solo temporaneamente l'allontanamento delle mani dal volante ovvero di usare cuffie sonore, fatta eccezione per i conducenti dei veicoli delle forze armate e dei Corpi di cui all'articolo 138, comma 11, e di polizia."
+    },
+    {
+      "id": "at-viva-voce",
+      "text": "È consentito l'uso di apparecchi a viva voce o con auricolare che non richiedono l'uso delle mani, purché il conducente abbia adeguate capacità uditive a entrambe le orecchie.",
+      "source": "cds-art-173",
+      "ref": "art. 173 c. 2",
+      "quote": "È consentito l'uso di apparecchi a viva voce o dotati di auricolare purché il conducente abbia adeguate capacità uditive ad entrambe le orecchie che non richiedono per il loro funzionamento l'uso delle mani."
+    },
+    {
+      "id": "at-ebbrezza",
+      "text": "È vietato guidare in stato di ebbrezza in conseguenza dell'uso di bevande alcoliche.",
+      "source": "cds-art-186",
+      "ref": "art. 186 c. 1",
+      "quote": "È vietato guidare in stato di ebbrezza in conseguenza dell'uso di bevande alcoliche."
+    },
+    {
+      "id": "at-incrocio-prudenza",
+      "text": "Avvicinandosi a un'intersezione, i conducenti devono usare la massima prudenza per evitare incidenti.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 1",
+      "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
+    },
+    {
+      "id": "at-incrocio-velocita",
+      "text": "Il conducente deve regolare la velocità, in particolare, in prossimità delle intersezioni.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "In particolare, il conducente deve regolare la velocità … in prossimità delle intersezioni"
+    },
+    {
+      "id": "at-specchietti",
+      "text": "Per dimostrare di sapersi preparare a una guida sicura, il candidato effettua anche la regolazione degli specchietti retrovisori, delle cinture di sicurezza e dell'eventuale poggiatesta.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 7.1.2",
+      "quote": "I candidati devono dimostrare di essere in grado di prepararsi ad una guida sicura, effettuando le operazioni seguenti: … regolazione degli specchietti retrovisori, delle cinture di sicurezza e dell'eventuale poggiatesta"
+    },
+    {
+      "id": "at-principio",
+      "text": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione e in modo che sia in ogni caso salvaguardata la sicurezza stradale.",
+      "source": "cds-art-140",
+      "ref": "art. 140 c. 1",
+      "quote": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione ed in modo che sia in ogni caso salvaguardata la sicurezza stradale."
+    },
+    {
+      "id": "at-destra",
+      "text": "I veicoli devono circolare sulla parte destra della carreggiata e vicino al margine destro, anche quando la strada è libera.",
+      "source": "cds-art-143",
+      "ref": "art. 143 c. 1",
+      "quote": "I veicoli devono circolare sulla parte destra della carreggiata e in prossimità del margine destro della medesima, anche quando la strada è libera."
+    },
+    {
+      "id": "at-sorpasso",
+      "text": "È vietato il sorpasso in prossimità o in corrispondenza di curve o dossi e in ogni altro caso di scarsa visibilità; in questi casi è consentito solo se la strada è a due carreggiate separate, o a senso unico, o con almeno due corsie nello stesso senso di marcia, e c'è l'apposita segnaletica orizzontale.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 10",
+      "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Guidare vuol dire guardare, capire e decidere, senza pause. La distrazione è una delle cause principali degli incidenti, anche gravi. Staccare gli occhi dalla strada è pericoloso anche per un attimo, anche quando ti sembra che non ci sia pericolo."
+    },
+    {
+      "type": "text",
+      "text": "Devi tenere conto di tutto ciò che cambia il tuo modo di guidare, come alcol, stanchezza o disturbi della vista, e conservare il controllo del veicolo, pronto a fermarti in tempo davanti a un ostacolo prevedibile."
+    },
+    {
+      "type": "heading",
+      "text": "L'attenzione ha un limite"
+    },
+    {
+      "type": "text",
+      "text": "L'attenzione non è infinita. I sensi non colgono tutti gli stimoli intorno a te né stimoli di qualsiasi intensità: un suono debole o un dettaglio piccolo ti sfuggono. Anche l'udito conta: un clacson o una sirena ti avvisano prima degli occhi."
+    },
+    {
+      "type": "text",
+      "text": "Guarda lontano, a media distanza e vicino, non solo i pochi metri davanti al cofano: chi hai davanti, chi sta ai bordi della strada, e gli specchietti, anche quello di destra. All'esame pratico si valuta proprio l'osservazione a 360 gradi."
+    },
+    {
+      "type": "text",
+      "text": "Valuta cosa fanno gli altri: se qualcuno non rispetta le regole, è un motivo in più per tenerne conto. Pioggia, nebbia, buio e traffico cambiano quando ti accorgi di un pericolo e come reagisci. L'attenzione si allena, serve sempre, non solo nel sorpasso, e cala con la stanchezza."
+    },
+    {
+      "type": "heading",
+      "text": "Cosa ti distrae"
+    },
+    {
+      "type": "text",
+      "text": "Durante la marcia è vietato usare telefono, smartphone, tablet e apparecchi simili che ti fanno togliere le mani dal volante, anche solo per un momento, e usare le cuffie. Niente numeri da comporre o messaggi, nemmeno se ti sembra che non ci sia pericolo o se sei fermo all'incrocio ad aspettare che passino gli altri."
+    },
+    {
+      "type": "text",
+      "text": "Viva voce e auricolare sono consentiti, se non richiedono le mani e se senti bene da tutte e due le orecchie, ma la telefonata ti porta via comunque attenzione."
+    },
+    {
+      "type": "text",
+      "text": "Il navigatore impostalo prima di partire e non restare concentrato sulle sue indicazioni. Sintonizzare l'autoradio a mano distrae, anche se sei abituato. Musica molto alta, discussioni accese e passeggeri che fanno chiasso abbassano la concentrazione. Se ti chiedono di andare più forte, non li assecondi."
+    },
+    {
+      "type": "heading",
+      "text": "Emozioni e alcol"
+    },
+    {
+      "type": "text",
+      "text": "Le emozioni cambiano la tua attenzione. L'ansia riduce la capacità di accorgerti dei pericoli; lo stress nel traffico intenso non ti tiene vigile, ti fa sbagliare. Sottovalutare i pericoli per stare tranquillo non serve: riconoscili e valutali con calma."
+    },
+    {
+      "type": "text",
+      "text": "Non sempre sai valutare bene quanto sei capace, e a volte ti metti in situazioni più rischiose di quelle che sai gestire: non sopravvalutarti."
+    },
+    {
+      "type": "text",
+      "text": "L'alcol non migliora l'attenzione: né un liquore forte dopo dieci minuti, né 0,5 grammi per litro nel sangue ti fanno concentrare meglio. Anche un'ebbrezza lieve toglie sicurezza, e guidare in stato di ebbrezza è vietato."
+    },
+    {
+      "type": "heading",
+      "text": "Incroci, specchi e regole"
+    },
+    {
+      "type": "text",
+      "text": "All'incrocio usa la massima prudenza, resta concentrato e regola la velocità: arrivare più veloce non ti fa passare per primo. Se non sei certo di attraversarlo in sicurezza, ti fermi e aspetti che passino tutti i veicoli con cui potresti scontrarti."
+    },
+    {
+      "type": "text",
+      "text": "Sedile e specchietti si regolano prima di partire, da fermi. Gli specchietti, compreso quello di destra, servono a tutti, non solo agli esperti."
+    },
+    {
+      "type": "text",
+      "text": "Le norme servono alla sicurezza di tutti: ognuno deve comportarsi in modo da non essere pericolo o intralcio. Valgono con il traffico intenso e con quello scorrevole, in auto come in bici, qualunque sia la multa. Tieni la destra anche a strada libera, e dove il sorpasso è vietato resti dietro, anche dopo dieci minuti di coda."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Occhi via dalla strada anche per un attimo: è pericoloso, anche se non vedi pericoli.",
+        "Il viva voce è consentito ma distrae; il navigatore si imposta da fermi.",
+        "I sensi non colgono tutto, e ansia, stress, stanchezza e alcol riducono l'attenzione.",
+        "All'incrocio, se non sei certo di passare in sicurezza, ti fermi e aspetti."
+      ]
+    }
+  ]
+}

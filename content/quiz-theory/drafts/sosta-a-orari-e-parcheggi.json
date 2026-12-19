@@ -1,0 +1,185 @@
+{
+  "topicSlug": "sosta-a-orari-e-parcheggi",
+  "chapterNumber": 3,
+  "title": "Sosta a orari e parcheggi",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "D.P.R. 495/1992 artt. 83, 120; CdS artt. 39, 157 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 03039, 03040, 03042, 03043, 03044 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "so-parcheggio",
+      "text": "Il segnale Parcheggio indica un'area organizzata o attrezzata per sostare.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. c",
+      "quote": "il segnale PARCHEGGIO (fig. II.76). Può essere usato per indicare un'area organizzata od attrezzata per sostare per un tempo indeterminato, salvo diversa indicazione."
+    },
+    {
+      "id": "so-preavviso",
+      "text": "Il segnale Preavviso di parcheggio indica la direzione da seguire verso il parcheggio più vicino.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. d",
+      "quote": "il segnale PREAVVISO DI PARCHEGGIO (fig. II.77). Indica la direzione da seguire verso il più vicino parcheggio."
+    },
+    {
+      "id": "so-distanza",
+      "text": "Il preavviso di parcheggio può avere un pannello integrativo che ne indica la distanza.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 4",
+      "quote": "I segnali di PARCHEGGIO e PREAVVISO DI PARCHEGGIO possono essere corredati di pannello integrativo modello II.1 o modello II.4/a per indicare rispettivamente distanza e categoria di veicoli"
+    },
+    {
+      "id": "so-prescrizione",
+      "text": "I segnali di prescrizione rendono noti obblighi, divieti e limitazioni; tra loro ci sono i segnali di divieto.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1",
+      "quote": "segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi … b) segnali di divieto"
+    },
+    {
+      "id": "so-invalidi",
+      "text": "Le eccezioni permanenti al divieto di sosta, esclusivamente per i veicoli degli invalidi e per le ambulanze, si indicano con il segnale composito Sosta consentita a particolare categoria.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 2",
+      "quote": "Eccezioni permanenti al divieto di sosta - esclusivamente per i veicoli degli invalidi e per le ambulanze - sono indicate con il segnale composito di SOSTA CONSENTITA A PARTICOLARE CATEGORIA"
+    },
+    {
+      "id": "so-deroga",
+      "text": "Il segnale Parcheggio in formato ridotto, insieme al divieto di sosta, indica una deroga al divieto per singole categorie che hanno diritto a sostare.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 4",
+      "quote": "Il segnale PARCHEGGIO in formato ridotto può essere usato in combinazione con segnali di DIVIETO DI SOSTA e DIVIETO DI FERMATA per indicare deroghe ai divieti per quelle particolari, singole categorie"
+    },
+    {
+      "id": "so-composito",
+      "text": "Un cartello composito può indicare regolamentazioni flessibili utili nei centri abitati.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 4",
+      "quote": "un esempio di cartello composito per indicare varie regolamentazioni flessibili utili nei centri abitati o nelle località turistiche"
+    },
+    {
+      "id": "so-orari",
+      "text": "Il divieto di sosta può avere pannelli che limitano il divieto indicando i giorni o le ore in cui vale.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. a",
+      "quote": "Il segnale può essere corredato da pannelli integrativi sui quali cifre, o brevi iscrizioni, possono limitare la portata del divieto indicando, secondo i casi: … i giorni della settimana o del mese o le ore della giornata durante i quali vige il divieto"
+    },
+    {
+      "id": "so-urbane",
+      "text": "Lungo le strade urbane, senza iscrizioni integrative, il divieto di sosta vale dalle 8 alle 20.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. a",
+      "quote": "Lungo le strade urbane, in assenza di iscrizioni integrative, indica che il divieto di sosta vige dalle ore 8 alle ore 20."
+    },
+    {
+      "id": "so-pulizia",
+      "text": "Il divieto di sosta può avere il pannello con i giorni e le ore in cui vale per permettere la pulizia della strada con macchine operatrici, anche in un segnale unico integrato.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. a",
+      "quote": "Il segnale può essere corredato da pannelli integrativi … i periodi relativi a giorni e ad ore in cui vige il divieto per consentire le operazioni di pulizia della sede stradale mediante macchine operatrici o con altri mezzi (pannello integrativo modello II.6/q2 o, in versione integrata, modello II.8/a)"
+    },
+    {
+      "id": "so-fermata",
+      "text": "La fermata è la temporanea sospensione della marcia, anche dove la sosta non è ammessa, per far salire o scendere persone o per altre esigenze di brevissima durata.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. b",
+      "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata"
+    },
+    {
+      "id": "so-rimozione",
+      "text": "Per segnalare la rimozione coatta del veicolo nel tratto si usa il pannello integrativo Zona rimozione.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 2",
+      "quote": "Per segnalare all'utenza la rimozione coatta del mezzo nel tratto segnalato perché costituisce intralcio o pericolo per la circolazione, si impiega il pannello integrativo modello II.6/m ZONA RIMOZIONE"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Non tutti i cartelli della sosta dicono soltanto «no». Alcuni ti portano al parcheggio, altri riservano un posto a chi ne ha bisogno, altri ancora dividono la giornata in ore in cui puoi sostare e ore in cui non puoi. Il quadrato blu con la P è il parcheggio: un'area attrezzata per sostare."
+    },
+    {
+      "type": "heading",
+      "text": "Verso il parcheggio"
+    },
+    {
+      "type": "text",
+      "text": "Il cartello blu con la P e una freccia è il preavviso di parcheggio: ti indica la direzione da seguire per arrivare al parcheggio più vicino. Il pannello sotto, con «300 m», dice quanto manca. Non annuncia un pronto soccorso, non vieta niente e non ti dice che il parcheggio è riservato."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/089.gif",
+      "name": "Preavviso di parcheggio a 300 m",
+      "explanation": "Indica la direzione da seguire per il parcheggio; il pannello sotto dice quanto è lontano."
+    },
+    {
+      "type": "heading",
+      "text": "Il posto per invalidi"
+    },
+    {
+      "type": "text",
+      "text": "Il cartello con il divieto di sosta, la P piccola e la carrozzina è un segnale di prescrizione. È un'eccezione al divieto di sosta: lì possono sostare solo i veicoli al servizio delle persone invalide, con il loro contrassegno. Tutti gli altri no: né moto, né ciclomotori, né scuolabus, e un tagliando del parchimetro non basta."
+    },
+    {
+      "type": "text",
+      "text": "Riguarda la sosta, non il passaggio: non è una corsia riservata e non chiude la strada a nessuno."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/091.gif",
+      "name": "Sosta consentita a particolare categoria (invalidi)",
+      "explanation": "Eccezione al divieto di sosta: qui possono sostare solo i veicoli al servizio delle persone invalide."
+    },
+    {
+      "type": "heading",
+      "text": "La sosta a orari"
+    },
+    {
+      "type": "text",
+      "text": "Questo cartello composito divide la giornata. Accanto al divieto leggi le fasce in cui non puoi sostare: 7-9 e 17-20. Accanto alla P quelle in cui puoi: 9-17 e 20-7, cioè tutta la notte. Gli orari scritti prendono il posto del solito 8-20 di città."
+    },
+    {
+      "type": "text",
+      "text": "Anche nelle ore di divieto puoi fermarti. Il veicolo in sosta viene rimosso solo dove c'è il pannello Zona rimozione, che qui non c'è. E disco orario e parchimetro non c'entrano."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/092.gif",
+      "name": "Sosta vietata 7-9 e 17-20, consentita 9-17 e 20-7",
+      "explanation": "Divide la giornata in fasce orarie: in alcune la sosta è vietata, nelle altre è consentita."
+    },
+    {
+      "type": "heading",
+      "text": "Pulizia della strada"
+    },
+    {
+      "type": "text",
+      "text": "Il cartello con il divieto di sosta, i giorni, le ore e una spazzatrice disegnata è il divieto di sosta temporaneo per la pulizia meccanica della strada. Nei giorni e nelle ore scritti, qui dal lunedì al venerdì dalle 21 alle 4, non puoi sostare, così la macchina pulisce. Il divieto è per chi sosta, non per la spazzatrice: niente spazzaneve né depositi."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/148.gif",
+      "name": "Divieto di sosta temporaneo per pulizia della strada",
+      "explanation": "Nei giorni e nelle ore scritti non puoi sostare: in quel tratto passano le macchine per la pulizia della strada."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Il preavviso di parcheggio indica la direzione del parcheggio più vicino; il pannello sotto dice quanto manca.",
+        "Il posto con la carrozzina è solo per i veicoli al servizio delle persone invalide.",
+        "Nella sosta a orari valgono le ore scritte, non l'8-20: vietata 7-9 e 17-20, consentita 9-17 e 20-7.",
+        "Con la spazzatrice disegnata il divieto è per tutti i veicoli in sosta, non per i mezzi di pulizia."
+      ]
+    }
+  ]
+}

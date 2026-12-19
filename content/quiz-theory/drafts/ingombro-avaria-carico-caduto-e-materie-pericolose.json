@@ -1,0 +1,126 @@
+{
+  "topicSlug": "ingombro-avaria-carico-caduto-e-materie-pericolose",
+  "chapterNumber": 17,
+  "title": "Avaria, carico caduto e materie sparse sulla strada",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 153, 161, 162; Regolamento art. 358 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 17001, 17002, 17003, 17004, e per ciò che la norma salvata non dice (segnali manuali, sabbia e segatura, triangolo in mezzo alla carreggiata); figure 698 (spia delle quattro frecce) e 039 (altri pericoli) di altri argomenti. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "regole generali di comportamento in caso di incidente (collocazione dei segnali di pericolo e segnalazione dell'incidente)"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ia-quattro-frecce",
+      "text": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo nei casi di ingombro della carreggiata.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 7 lett. a",
+      "quote": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo: a) nei casi di ingombro della carreggiata"
+    },
+    {
+      "id": "ia-libera-transito",
+      "text": "Se la carreggiata è ingombra per avaria del veicolo, caduta del carico o qualsiasi altra causa, il conducente deve rendere libero sollecitamente, per quanto possibile, il transito: rimuove l'ingombro e spinge il veicolo fuori della carreggiata o, se non è possibile, lo colloca sul margine destro, parallelo all'asse della carreggiata.",
+      "source": "cds-art-161",
+      "ref": "art. 161 c. 1",
+      "quote": "Nel caso di ingombro della carreggiata per avaria del veicolo, per caduta del carico o per qualsiasi altra causa, il conducente, al fine di evitare ogni pericolo per il traffico sopraggiungente, deve sollecitamente rendere libero per quanto possibile il transito provvedendo a rimuovere l'ingombro e a spingere il veicolo fuori della carreggiata o, se ciò non è possibile, a collocarlo sul margine destro della carreggiata e parallelamente all'asse di essa."
+    },
+    {
+      "id": "ia-materie",
+      "text": "Chi non ha potuto evitare la caduta o lo spargimento di materie viscide, infiammabili o comunque pericolose deve adottare immediatamente le cautele necessarie per rendere sicura la circolazione e libero il transito.",
+      "source": "cds-art-161",
+      "ref": "art. 161 c. 2",
+      "quote": "Chiunque non abbia potuto evitare la caduta o lo spargimento di materie viscide, infiammabili o comunque atte a creare pericolo o intralcio alla circolazione deve provvedere immediatamente ad adottare le cautele necessarie per rendere sicura la circolazione e libero il transito."
+    },
+    {
+      "id": "ia-segnala-avvisa",
+      "text": "In questi casi bisogna segnalare il pericolo o l'intralcio con il segnale di cui all'art. 162 o, in mancanza, con altri mezzi idonei, e anche informare l'ente proprietario della strada o un organo di polizia.",
+      "source": "cds-art-161",
+      "ref": "art. 161 c. 3",
+      "quote": "Nei casi previsti dal presente articolo, l'utente deve provvedere a segnalare il pericolo o l'intralcio agli utenti mediante il segnale di cui all'art. 162 o in mancanza con altri mezzi idonei, nonché informare l'ente proprietario della strada od un organo di polizia."
+    },
+    {
+      "id": "ia-presegnalare",
+      "text": "Fuori dei centri abitati i veicoli fermi sulla carreggiata, quando non si vedono a sufficiente distanza da chi arriva da dietro (anche di giorno), devono essere presegnalati con il segnale mobile di pericolo, che è di forma triangolare.",
+      "source": "cds-art-162",
+      "ref": "art. 162 c. 1-2",
+      "quote": "fuori dei centri abitati i veicoli … che per qualsiasi motivo siano fermi sulla carreggiata … anche di giorno, quando non possono essere scorti a sufficiente distanza da coloro che sopraggiungono da tergo, devono essere presegnalati con il segnale mobile di pericolo … Il segnale mobile di pericolo è di forma triangolare"
+    },
+    {
+      "id": "ia-altri-pericoli",
+      "text": "Il segnale mobile di pericolo, che fa parte dell'equipaggiamento dei veicoli, riproduce in dimensioni ridotte a due terzi il segnale Altri pericoli.",
+      "source": "reg-art-358",
+      "ref": "art. 358 c. 1",
+      "quote": "Il segnale mobile di pericolo indicato nell'articolo 162, comma 2, del codice , che fa parte dell'equipaggiamento dei veicoli, ai sensi dell'articolo 72, comma 2, del codice, riproduce, con dimensioni ridotte a due terzi, il tipo piccolo del segnale ALTRI PERICOLI"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Se l'auto si guasta o ti cade il carico, la strada resta ingombra e chi arriva dietro rischia di finirti addosso. La prima cosa è accendere le quattro frecce. Poi liberi il passaggio, segnali l'ostacolo con il triangolo e avvisi chi deve intervenire."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/698.gif",
+      "name": "Spia delle quattro frecce (segnalazione luminosa di pericolo)",
+      "explanation": "È la segnalazione luminosa di pericolo: va azionata, tra l'altro, quando ingombri la carreggiata."
+    },
+    {
+      "type": "heading",
+      "text": "Libera la strada"
+    },
+    {
+      "type": "text",
+      "text": "Il tuo compito è rendere libero il transito il prima possibile, per quanto puoi. Se l'auto è in avaria la spingi fuori dalla carreggiata; se non ci riesci la metti sul margine destro, parallela alla strada. Se è caduto il carico, o c'è un altro ingombro, lo togli se possibile."
+    },
+    {
+      "type": "text",
+      "text": "Vale anche quando il traffico è scarso. Non resti a bordo ad aspettare i soccorsi e non lasci le cose come sono «per ricostruire l'accaduto»: un ostacolo fermo in mezzo alla strada è un pericolo per chi arriva."
+    },
+    {
+      "type": "heading",
+      "text": "Segnala e avvisa"
+    },
+    {
+      "type": "text",
+      "text": "Poi segnali il pericolo con il segnale mobile di pericolo, il triangolo che hai in auto; se non ce l'hai, con altri mezzi adatti. Su una strada extraurbana lo metti dietro il veicolo fermo o il carico caduto. Lo STOP non c'entra: si usa il triangolo."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/039.gif",
+      "name": "Altri pericoli (triangolo con il punto esclamativo)",
+      "explanation": "Il triangolo mobile che tieni in auto riproduce questo segnale, in dimensioni ridotte a due terzi."
+    },
+    {
+      "type": "text",
+      "text": "Inoltre avvisi l'ente proprietario della strada o la polizia. Le due cose vanno insieme: segnalare la zona non ti esenta dall'avvisare, e avvisare non ti esenta dal segnalare. Vale anche quando l'auto o il carico non si possono spostare."
+    },
+    {
+      "type": "heading",
+      "text": "Materie sparse sulla strada"
+    },
+    {
+      "type": "text",
+      "text": "Se cadono o si spargono materie viscide, infiammabili o pericolose, come olio o gasolio, devi subito rendere sicura la strada. Le togli oppure, se possibile, ci spargi sopra sabbia, terra, segatura o altro materiale che ridia aderenza alle ruote."
+    },
+    {
+      "type": "text",
+      "text": "Il triangolo lo metti dove serve, anche in mezzo alla carreggiata. Dalla parte dove non c'è il triangolo fermi i veicoli con segnali fatti a mano. Suonare il clacson non basta: il triangolo va messo comunque."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Prima liberi la strada: auto fuori dalla carreggiata o sul margine destro, carico tolto se possibile. Anche con poco traffico.",
+        "Triangolo dietro l'ostacolo e avviso all'ente della strada o alla polizia: servono tutti e due.",
+        "Materie sparse: toglile o coprile con sabbia, terra o segatura; segnali a mano dal lato dove non c'è il triangolo."
+      ]
+    }
+  ]
+}

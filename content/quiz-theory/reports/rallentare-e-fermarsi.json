@@ -1,34 +1,64 @@
 {
-  "gate": "gate-v1",
+  "gate": "gate-v2",
   "topicSlug": "rallentare-e-fermarsi",
-  "checkedAt": "2026-12-17T01:02:53.426Z",
-  "blocksHash": "4dba7be52b83b2d6c1dfef2443777e4e0a9d3f30f62260f00a6e601d518b4cbf",
+  "checkedAt": "2026-12-18T17:10:42.783Z",
+  "blocksHash": "08837515ef9514efd2d51978bfbf22a339fba5d38d248dbde1aab83d4905de06",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
     "ok": 30,
     "total": 30,
+    "threshold": 0.9,
     "misses": []
   },
   "quotes": {
-    "found": 4,
-    "total": 4,
+    "found": 7,
+    "total": 7,
     "items": [
       {
-        "index": 2,
+        "index": 1000,
         "source": "cds-art-141",
         "ref": "art. 141 c. 4",
         "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi quando riesce malagevole l'incrocio con altri veicoli, in prossimità degli attraversamenti pedonali e, in ogni caso, quando i pedoni che si trovino sul percorso tardino a scansarsi o diano segni di incertezza e quando, al suo avvicinarsi, gli animali che si trovino sulla strada diano segni di spavento.",
         "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
-        "found": true
+        "found": true,
+        "claim": "rf-fermarsi"
       },
       {
-        "index": 6,
+        "index": 1001,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 3",
+        "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni … nei casi di insufficiente visibilità per condizioni atmosferiche o per altre cause",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "rf-visibilita"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-145",
+        "ref": "art. 145 cc. 1 e 2",
+        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti. … Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "rf-precedenza"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 2",
+        "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile.",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "rf-controllo"
+      },
+      {
+        "index": 1004,
         "source": "cds-art-141",
         "ref": "art. 141 c. 6",
         "quote": "Il conducente non deve circolare a velocità talmente ridotta da costituire intralcio o pericolo per il normale flusso della circolazione.",
         "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
-        "found": true
+        "found": true,
+        "claim": "rf-intralcio"
       },
       {
         "index": null,
@@ -49,11 +79,12 @@
     ]
   },
   "support": {
-    "ok": 2,
-    "total": 2,
+    "ok": 5,
+    "total": 5,
     "notSupported": []
   },
   "structure": [],
+  "warnings": [],
   "hintOverlap": {
     "sharedEightWordSequences": 0,
     "examples": []
@@ -61,11 +92,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 8190,
-    "outputTokens": 1786,
+    "inputTokens": 9174,
+    "outputTokens": 2045,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.0748
+    "listCostUsd": 0.0832
   }
 }

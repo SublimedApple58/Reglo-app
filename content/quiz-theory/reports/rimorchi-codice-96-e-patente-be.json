@@ -1,0 +1,112 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "rimorchi-codice-96-e-patente-be",
+  "checkedAt": "2026-12-18T22:30:08.883Z",
+  "blocksHash": "53037b71662cd46b5a624a2666b2c067c1baa67df33995f784a0bffeac9917ec",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 19,
+    "total": 19,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. f n. 1",
+        "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … f) B: … 1) autoveicoli la cui massa massima autorizzata non supera 3500 kg e progettati e costruiti per il trasporto di non più di otto persone oltre al conducente; ai veicoli di questa categoria può essere agganciato un rimorchio avente una massa massima autorizzata non superiore a 750 kg.",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "rb-b-leggero"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. f n. 1",
+        "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … f) B: … Agli autoveicoli di questa categoria può essere agganciato un rimorchio la cui massa massima autorizzata superi 750 kg, purché la massa massima autorizzata di tale combinazione non superi 4250 kg. Qualora tale combinazione superi 3500 kg, è richiesto il superamento di una prova di capacità e comportamento su veicolo specifico. In caso di esito positivo, è rilasciata una patente di guida che, con un apposito codice europeo, indica che il titolare può condurre tali complessi di veicoli;",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "rb-codice"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. g",
+        "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … g) BE: complessi di veicoli composti di una motrice della categoria B e di un rimorchio o semirimorchio: questi ultimi devono avere massa massima autorizzata non superiore a 3500 kg;",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "rb-be"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-115",
+        "ref": "art. 115 c. 1 lett. c n. 3",
+        "quote": "chi guida veicoli o conduce animali deve essere idoneo per requisiti fisici e psichici e aver compiuto: … c) anni diciotto per guidare: … 3) veicoli cui abilita la patente di guida delle categorie B e BE;",
+        "textHash": "459259ec991d72129ff8f925746670b849827eced541bdebea78dcaad0be5c3e",
+        "found": true,
+        "claim": "rb-eta"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. i n. 2",
+        "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … i) C1E: … 2) complessi di veicoli composti di una motrice rientrante nella categoria B e di un rimorchio o di un semirimorchio la cui massa autorizzata è superiore a 3500 kg, sempre che la massa autorizzata del complesso non superi 12000 kg.",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "rb-c1e"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. n",
+        "quote": "n) D1: autoveicoli progettati e costruiti per il trasporto di non più di 16 persone, oltre al conducente, e aventi una lunghezza massima di 8 metri",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "rb-d1"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. c",
+        "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … c) A2: motocicli di potenza non superiore a 35 kW con un rapporto potenza/peso non superiore a 0,2 kW/kg",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "rb-a2"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 7,
+    "total": 7,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 10256,
+    "outputTokens": 2647,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0996
+  }
+}

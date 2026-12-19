@@ -1,0 +1,94 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "semafori-di-onda-verde",
+  "checkedAt": "2026-12-18T21:44:05.488Z",
+  "blocksHash": "6ab4ef87467fc21d8f275c03a075d520720b24f57db7183cc5c25ae509dfe1ff",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 15,
+    "total": 15,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 6,
+    "total": 6,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-166",
+        "ref": "art. 166 c. 1",
+        "quote": "Le lanterne semaforiche speciali (fig. II.461) sono: … lanterna semaforica di \"onda verde\".",
+        "textHash": "59660e0c598e924c3439fb482c32bec3b5260738ae9bec0997e8a1e2594ccb70",
+        "found": true,
+        "claim": "sov-speciale"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-166",
+        "ref": "art. 166 c. 4",
+        "quote": "Le lanterne di cui al comma 1, lettera c), sono a una o più luci circolari, riportanti con numeri bianchi su fondo nero le indicazioni relative alla velocità, espressa in km/h, di coordinazione degli impianti semaforici di un itinerario.",
+        "textHash": "59660e0c598e924c3439fb482c32bec3b5260738ae9bec0997e8a1e2594ccb70",
+        "found": true,
+        "claim": "sov-numeri"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-166",
+        "ref": "art. 166 c. 5",
+        "quote": "Le lanterne di cui al comma 1, lettera c), possono essere adottate sugli itinerari comprendenti più intersezioni semaforizzate e coordinate tra loro e vanno installate sui rami di uscita dalle intersezioni.",
+        "textHash": "59660e0c598e924c3439fb482c32bec3b5260738ae9bec0997e8a1e2594ccb70",
+        "found": true,
+        "claim": "sov-dove"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-166",
+        "ref": "art. 166 c. 6",
+        "quote": "Le indicazioni fornite dalle luci di cui al comma 1, lettera c), consigliano ai conducenti dei veicoli, in uscita dal ramo dell'intersezione su cui è posta la lanterna, la velocità da mantenere nel rispetto di tutte le altre norme di comportamento, allo scopo di poter trovare la via libera alla successiva intersezione semaforizzata.",
+        "textHash": "59660e0c598e924c3439fb482c32bec3b5260738ae9bec0997e8a1e2594ccb70",
+        "found": true,
+        "claim": "sov-consiglio"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-2",
+        "ref": "art. 2 c. 3",
+        "quote": "A - AUTOSTRADA: strada extraurbana o urbana a carreggiate indipendenti o separate da spartitraffico invalicabile, … priva di intersezioni a raso e di accessi privati",
+        "textHash": "af7a909191c0cb6e2b8a87517e064fbeb326d6383e34a6e116298f49fe73f88c",
+        "found": true,
+        "claim": "sov-autostrada"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 6,
+    "total": 6,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 13424,
+    "outputTokens": 1488,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0679
+  }
+}

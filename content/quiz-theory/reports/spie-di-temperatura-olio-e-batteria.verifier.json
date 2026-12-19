@@ -1,0 +1,172 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:45:32.516Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 16282,
+    "outputTokens": 2279,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0971
+  },
+  "answers": [
+    {
+      "id": 96947,
+      "answer": "V",
+      "evidence": "Il termometro immerso nelle onde è la spia rossa della temperatura del liquido di raffreddamento"
+    },
+    {
+      "id": 96948,
+      "answer": "V",
+      "evidence": "il motore si sta scaldando troppo"
+    },
+    {
+      "id": 96949,
+      "answer": "V",
+      "evidence": "Segnale: Spia di temperatura eccessiva del liquido di raffreddamento. Ti avvisa che la temperatura del liquido di raffreddamento è troppo alta."
+    },
+    {
+      "id": 96950,
+      "answer": "V",
+      "evidence": "Accesa, ti dice che il liquido ha superato i limiti fissati dal costruttore"
+    },
+    {
+      "id": 96951,
+      "answer": "V",
+      "evidence": "Fa parte dell'indicatore di quella temperatura"
+    },
+    {
+      "id": 96952,
+      "answer": "F",
+      "evidence": "E non indica il tappo del liquido lavavetri."
+    },
+    {
+      "id": 96953,
+      "answer": "F",
+      "evidence": "Misura la temperatura, non il livello del liquido nel radiatore."
+    },
+    {
+      "id": 96954,
+      "answer": "F",
+      "evidence": "Non parla dell'olio, né del motore né del cambio."
+    },
+    {
+      "id": 96955,
+      "answer": "F",
+      "evidence": "Non parla dell'olio, né del motore né del cambio."
+    },
+    {
+      "id": 96956,
+      "answer": "F",
+      "evidence": "Non parla dell'olio, né del motore né del cambio."
+    },
+    {
+      "id": 96957,
+      "answer": "V",
+      "evidence": "l'alternatore, cioè il generatore di corrente, non sta ricaricando la batteria come dovrebbe"
+    },
+    {
+      "id": 96958,
+      "answer": "V",
+      "evidence": "non sta ricaricando la batteria come dovrebbe"
+    },
+    {
+      "id": 96959,
+      "answer": "V",
+      "evidence": "Batteria con + e −: l'alternatore non ricarica."
+    },
+    {
+      "id": 96960,
+      "answer": "V",
+      "evidence": "Grazie a lei capisci se la ricarica funziona."
+    },
+    {
+      "id": 96961,
+      "answer": "F",
+      "evidence": "Non vuol dire che la batteria è scarica del tutto o sovraccarica."
+    },
+    {
+      "id": 96962,
+      "answer": "F",
+      "evidence": "Non ti chiede di cambiarla subito né di invertire i cavi"
+    },
+    {
+      "id": 96963,
+      "answer": "F",
+      "evidence": "Non ti chiede di cambiarla subito né di invertire i cavi"
+    },
+    {
+      "id": 96964,
+      "answer": "F",
+      "evidence": "Non vuol dire che la batteria è scarica del tutto o sovraccarica."
+    },
+    {
+      "id": 96965,
+      "answer": "V",
+      "evidence": "L'oliatore con la goccia sta sul dispositivo che indica la pressione dell'olio che lubrifica il motore."
+    },
+    {
+      "id": 96966,
+      "answer": "V",
+      "evidence": "La spia è rossa, non gialla."
+    },
+    {
+      "id": 96967,
+      "answer": "V",
+      "evidence": "Spenta in marcia, la pressione è regolare."
+    },
+    {
+      "id": 96968,
+      "answer": "V",
+      "evidence": "Accesa in marcia, la pressione è troppo bassa"
+    },
+    {
+      "id": 96969,
+      "answer": "V",
+      "evidence": "spegni subito il motore, o rischi danni gravi"
+    },
+    {
+      "id": 96970,
+      "answer": "F",
+      "evidence": "La spia è rossa, non gialla."
+    },
+    {
+      "id": 96971,
+      "answer": "F",
+      "evidence": "Non parla di olio troppo freddo"
+    },
+    {
+      "id": 96972,
+      "answer": "F",
+      "evidence": "di motore che consuma troppo olio o dell'olio del cambio"
+    },
+    {
+      "id": 96973,
+      "answer": "F",
+      "evidence": "di motore che consuma troppo olio o dell'olio del cambio"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2011,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

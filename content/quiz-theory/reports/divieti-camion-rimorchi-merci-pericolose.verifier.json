@@ -1,0 +1,432 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:14:06.972Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 39179,
+    "outputTokens": 6905,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2869
+  },
+  "answers": [
+    {
+      "id": 92444,
+      "answer": "V",
+      "evidence": "Segnale: Transito vietato ai veicoli che trasportano merci pericolose"
+    },
+    {
+      "id": 92401,
+      "answer": "V",
+      "evidence": "Vieta il passaggio ai veicoli non adibiti al trasporto di persone con massa a pieno carico, da carta di circolazione, oltre 3,5 t."
+    },
+    {
+      "id": 92402,
+      "answer": "V",
+      "evidence": "autobus e autocaravan passano, anche se pesano più del numero sul segnale"
+    },
+    {
+      "id": 92403,
+      "answer": "V",
+      "evidence": "autobus e autocaravan passano, anche se pesano più del numero sul segnale"
+    },
+    {
+      "id": 92404,
+      "answer": "V",
+      "evidence": "o c'è un pannello sotto, vale quel valore"
+    },
+    {
+      "id": 92405,
+      "answer": "F",
+      "evidence": "un autocarro da 3 tonnellate passa, furgone o cassone aperto"
+    },
+    {
+      "id": 92406,
+      "answer": "F",
+      "evidence": "Conta il numero, non la carrozzeria: un autocarro da 3 tonnellate passa, furgone o cassone aperto"
+    },
+    {
+      "id": 92407,
+      "answer": "F",
+      "evidence": "Conta il numero, non la carrozzeria | uno più pesante, o un autotreno, no"
+    },
+    {
+      "id": 92408,
+      "answer": "F",
+      "evidence": "Chi trasporta persone non è toccato"
+    },
+    {
+      "id": 92409,
+      "answer": "F",
+      "evidence": "uno più pesante, o un autotreno, no"
+    },
+    {
+      "id": 92410,
+      "answer": "V",
+      "evidence": "autobus e autocaravan passano, anche se pesano più del numero sul segnale"
+    },
+    {
+      "id": 92411,
+      "answer": "V",
+      "evidence": "autobus e autocaravan passano, anche se pesano più del numero sul segnale"
+    },
+    {
+      "id": 92412,
+      "answer": "V",
+      "evidence": "qui non passano i veicoli non adibiti al trasporto di persone oltre 6,5 t a pieno carico"
+    },
+    {
+      "id": 92413,
+      "answer": "V",
+      "evidence": "passa chi arriva a 6,5 tonnellate"
+    },
+    {
+      "id": 92414,
+      "answer": "V",
+      "evidence": "conta la massa a pieno carico sulla carta di circolazione"
+    },
+    {
+      "id": 92415,
+      "answer": "F",
+      "evidence": "non un autocarro da 7,5 né un veicolo per uso speciale più pesante"
+    },
+    {
+      "id": 92416,
+      "answer": "F",
+      "evidence": "Chi trasporta persone non è toccato"
+    },
+    {
+      "id": 92417,
+      "answer": "F",
+      "evidence": "non un autocarro da 7,5 né un veicolo per uso speciale più pesante"
+    },
+    {
+      "id": 92418,
+      "answer": "F",
+      "evidence": "Non annuncia una pesa pubblica."
+    },
+    {
+      "id": 92419,
+      "answer": "F",
+      "evidence": "autobus e autocaravan passano, anche se pesano più del numero sul segnale"
+    },
+    {
+      "id": 92420,
+      "answer": "V",
+      "evidence": "Un pannello sotto può lasciar passare i rimorchi fino a una certa massa."
+    },
+    {
+      "id": 92421,
+      "answer": "V",
+      "evidence": "Non passa nessun veicolo a motore che tira un rimorchio: l'autotreno"
+    },
+    {
+      "id": 92422,
+      "answer": "V",
+      "evidence": "Passa il carrello appendice"
+    },
+    {
+      "id": 92423,
+      "answer": "V",
+      "evidence": "Vieta il passaggio a tutti i veicoli a motore che trainano un rimorchio"
+    },
+    {
+      "id": 92424,
+      "answer": "V",
+      "evidence": "Passa l'autosnodato"
+    },
+    {
+      "id": 92425,
+      "answer": "F",
+      "evidence": "ma anche l'auto con il caravan o con il rimorchio per la barca"
+    },
+    {
+      "id": 92426,
+      "answer": "F",
+      "evidence": "non solo a quelli per le merci"
+    },
+    {
+      "id": 92427,
+      "answer": "F",
+      "evidence": "Il segnale non parla di camion che rallentano né di distanze tra autotreni."
+    },
+    {
+      "id": 92428,
+      "answer": "F",
+      "evidence": "Il segnale non parla di camion che rallentano né di distanze tra autotreni."
+    },
+    {
+      "id": 92429,
+      "answer": "F",
+      "evidence": "ma anche l'auto con il caravan o con il rimorchio per la barca"
+    },
+    {
+      "id": 92445,
+      "answer": "V",
+      "evidence": "Il retro arancione vieta le merci pericolose, come un'autocisterna di benzina"
+    },
+    {
+      "id": 92446,
+      "answer": "F",
+      "evidence": "carni, merci deperibili, frigoriferi o telonati non c'entrano"
+    },
+    {
+      "id": 92447,
+      "answer": "F",
+      "evidence": "Neppure l'auto a GPL o a metano: il carburante nel serbatoio non è merce trasportata."
+    },
+    {
+      "id": 92448,
+      "answer": "F",
+      "evidence": "carni, merci deperibili, frigoriferi o telonati non c'entrano"
+    },
+    {
+      "id": 92449,
+      "answer": "F",
+      "evidence": "carni, merci deperibili, frigoriferi o telonati non c'entrano"
+    },
+    {
+      "id": 92450,
+      "answer": "F",
+      "evidence": "carni, merci deperibili, frigoriferi o telonati non c'entrano"
+    },
+    {
+      "id": 92451,
+      "answer": "V",
+      "evidence": "Vieta il passaggio ai veicoli che trasportano esplosivi oppure prodotti facilmente infiammabili."
+    },
+    {
+      "id": 92452,
+      "answer": "V",
+      "evidence": "conta il carico, non il carburante nel serbatoio"
+    },
+    {
+      "id": 92453,
+      "answer": "V",
+      "evidence": "Neppure l'auto a GPL o a metano: il carburante nel serbatoio non è merce trasportata. | conta il carico, non il carburante nel serbatoio"
+    },
+    {
+      "id": 92454,
+      "answer": "V",
+      "evidence": "Vieta il passaggio ai veicoli che trasportano esplosivi oppure prodotti facilmente infiammabili."
+    },
+    {
+      "id": 92455,
+      "answer": "F",
+      "evidence": "quei carichi non entrano, neppure trainati, quindi lì non possono nemmeno sorpassare"
+    },
+    {
+      "id": 92456,
+      "answer": "F",
+      "evidence": "Non è un invito alla prudenza"
+    },
+    {
+      "id": 92457,
+      "answer": "F",
+      "evidence": "non basta che il carico non esploda"
+    },
+    {
+      "id": 92458,
+      "answer": "F",
+      "evidence": "quei carichi non entrano, neppure trainati"
+    },
+    {
+      "id": 92459,
+      "answer": "V",
+      "evidence": "Vieta il passaggio ai veicoli che trasportano prodotti che possono contaminare l'acqua."
+    },
+    {
+      "id": 92460,
+      "answer": "V",
+      "evidence": "Passano cisterne d'acqua, innaffiatrici stradali, cisterne vuote e prodotti innocui per l'acqua."
+    },
+    {
+      "id": 92461,
+      "answer": "V",
+      "evidence": "Passano cisterne d'acqua, innaffiatrici stradali"
+    },
+    {
+      "id": 92462,
+      "answer": "V",
+      "evidence": "Passano cisterne d'acqua, innaffiatrici stradali"
+    },
+    {
+      "id": 92463,
+      "answer": "F",
+      "evidence": "vieta i prodotti che possono inquinare l'acqua, anche su un rimorchio"
+    },
+    {
+      "id": 92464,
+      "answer": "F",
+      "evidence": "Non annuncia allagamenti né acqua sulla strada, non vieta la sosta."
+    },
+    {
+      "id": 92465,
+      "answer": "F",
+      "evidence": "Non annuncia allagamenti né acqua sulla strada, non vieta la sosta."
+    },
+    {
+      "id": 92466,
+      "answer": "F",
+      "evidence": "Non annuncia allagamenti né acqua sulla strada, non vieta la sosta."
+    },
+    {
+      "id": 92467,
+      "answer": "F",
+      "evidence": "Passano cisterne d'acqua, innaffiatrici stradali, cisterne vuote"
+    },
+    {
+      "id": 92696,
+      "answer": "V",
+      "evidence": "Segnale: Divieto di transito con pannello: autotreni e autoarticolati"
+    },
+    {
+      "id": 92697,
+      "answer": "V",
+      "evidence": "Il divieto di transito vale solo per le categorie disegnate nel pannello"
+    },
+    {
+      "id": 92698,
+      "answer": "V",
+      "evidence": "Il divieto di transito vale solo per le categorie disegnate nel pannello"
+    },
+    {
+      "id": 92699,
+      "answer": "V",
+      "evidence": "Il divieto di transito vale solo per le categorie disegnate nel pannello"
+    },
+    {
+      "id": 92700,
+      "answer": "V",
+      "evidence": "vale solo per quelli | Gli altri passano."
+    },
+    {
+      "id": 92701,
+      "answer": "F",
+      "evidence": "Non è un divieto di sosta, un parcheggio, un itinerario obbligatorio o una strada riservata."
+    },
+    {
+      "id": 92702,
+      "answer": "F",
+      "evidence": "Non è un divieto di sosta, un parcheggio, un itinerario obbligatorio o una strada riservata."
+    },
+    {
+      "id": 92703,
+      "answer": "F",
+      "evidence": "vale solo per quelli | Gli altri passano."
+    },
+    {
+      "id": 92704,
+      "answer": "F",
+      "evidence": "Non è un divieto di sosta, un parcheggio, un itinerario obbligatorio o una strada riservata."
+    },
+    {
+      "id": 92705,
+      "answer": "F",
+      "evidence": "Non è un divieto di sosta, un parcheggio, un itinerario obbligatorio o una strada riservata."
+    },
+    {
+      "id": 92706,
+      "answer": "F",
+      "evidence": "Non è un divieto di sosta, un parcheggio, un itinerario obbligatorio o una strada riservata."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2014,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2019,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

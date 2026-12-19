@@ -1,0 +1,347 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:46:28.947Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 13299,
+    "outputTokens": 4550,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1561
+  },
+  "answers": [
+    {
+      "id": 127142,
+      "answer": "V",
+      "evidence": "La distrazione è una delle cause principali degli incidenti, anche gravi."
+    },
+    {
+      "id": 127143,
+      "answer": "V",
+      "evidence": "All'incrocio usa la massima prudenza, resta concentrato e regola la velocità"
+    },
+    {
+      "id": 127144,
+      "answer": "V",
+      "evidence": "Staccare gli occhi dalla strada è pericoloso anche per un attimo"
+    },
+    {
+      "id": 127145,
+      "answer": "V",
+      "evidence": "Valuta cosa fanno gli altri"
+    },
+    {
+      "id": 127146,
+      "answer": "V",
+      "evidence": "Pioggia, nebbia, buio e traffico cambiano quando ti accorgi di un pericolo e come reagisci"
+    },
+    {
+      "id": 127147,
+      "answer": "V",
+      "evidence": "L'ansia riduce la capacità di accorgerti dei pericoli"
+    },
+    {
+      "id": 127148,
+      "answer": "V",
+      "evidence": "Non sempre sai valutare bene quanto sei capace"
+    },
+    {
+      "id": 127149,
+      "answer": "V",
+      "evidence": "Musica molto alta, discussioni accese e passeggeri che fanno chiasso abbassano la concentrazione"
+    },
+    {
+      "id": 127150,
+      "answer": "V",
+      "evidence": "Musica molto alta, discussioni accese e passeggeri che fanno chiasso abbassano la concentrazione"
+    },
+    {
+      "id": 127151,
+      "answer": "V",
+      "evidence": "Se non sei certo di attraversarlo in sicurezza, ti fermi e aspetti che passino tutti i veicoli con cui potresti scontrarti"
+    },
+    {
+      "id": 127152,
+      "answer": "V",
+      "evidence": "passeggeri che fanno chiasso abbassano la concentrazione"
+    },
+    {
+      "id": 127153,
+      "answer": "V",
+      "evidence": "chi hai davanti, chi sta ai bordi della strada"
+    },
+    {
+      "id": 127154,
+      "answer": "V",
+      "evidence": "non restare concentrato sulle sue indicazioni"
+    },
+    {
+      "id": 127155,
+      "answer": "V",
+      "evidence": "non sopravvalutarti"
+    },
+    {
+      "id": 127156,
+      "answer": "V",
+      "evidence": "Le norme servono alla sicurezza di tutti"
+    },
+    {
+      "id": 127157,
+      "answer": "V",
+      "evidence": "in auto come in bici, qualunque sia la multa"
+    },
+    {
+      "id": 127158,
+      "answer": "V",
+      "evidence": "ognuno deve comportarsi in modo da non essere pericolo o intralcio"
+    },
+    {
+      "id": 127159,
+      "answer": "V",
+      "evidence": "Durante la marcia è vietato usare telefono | la telefonata ti porta via comunque attenzione"
+    },
+    {
+      "id": 127160,
+      "answer": "V",
+      "evidence": "Viva voce e auricolare sono consentiti | ma la telefonata ti porta via comunque attenzione"
+    },
+    {
+      "id": 127161,
+      "answer": "V",
+      "evidence": "La distrazione è una delle cause principali degli incidenti"
+    },
+    {
+      "id": 127162,
+      "answer": "V",
+      "evidence": "cala con la stanchezza"
+    },
+    {
+      "id": 127163,
+      "answer": "V",
+      "evidence": "Il navigatore impostalo prima di partire"
+    },
+    {
+      "id": 127164,
+      "answer": "V",
+      "evidence": "L'attenzione si allena"
+    },
+    {
+      "id": 127165,
+      "answer": "V",
+      "evidence": "I sensi non colgono tutti gli stimoli intorno a te"
+    },
+    {
+      "id": 127166,
+      "answer": "V",
+      "evidence": "Le emozioni cambiano la tua attenzione"
+    },
+    {
+      "id": 127167,
+      "answer": "V",
+      "evidence": "a volte ti metti in situazioni più rischiose di quelle che sai gestire"
+    },
+    {
+      "id": 127168,
+      "answer": "F",
+      "evidence": "Staccare gli occhi dalla strada è pericoloso anche per un attimo, anche quando ti sembra che non ci sia pericolo"
+    },
+    {
+      "id": 127169,
+      "answer": "F",
+      "evidence": "Niente numeri da comporre o messaggi, nemmeno se ti sembra che non ci sia pericolo o se sei fermo all'incrocio ad aspettare che passino gli altri"
+    },
+    {
+      "id": 127170,
+      "answer": "F",
+      "evidence": "arrivare più veloce non ti fa passare per primo"
+    },
+    {
+      "id": 127171,
+      "answer": "F",
+      "evidence": "Niente numeri da comporre o messaggi, nemmeno se ti sembra che non ci sia pericolo"
+    },
+    {
+      "id": 127172,
+      "answer": "F",
+      "evidence": "Valuta cosa fanno gli altri"
+    },
+    {
+      "id": 127173,
+      "answer": "F",
+      "evidence": "se qualcuno non rispetta le regole, è un motivo in più per tenerne conto"
+    },
+    {
+      "id": 127174,
+      "answer": "F",
+      "evidence": "Pioggia, nebbia, buio e traffico cambiano quando ti accorgi di un pericolo e come reagisci"
+    },
+    {
+      "id": 127175,
+      "answer": "F",
+      "evidence": "Sottovalutare i pericoli per stare tranquillo non serve"
+    },
+    {
+      "id": 127176,
+      "answer": "F",
+      "evidence": "Se ti chiedono di andare più forte, non li assecondi."
+    },
+    {
+      "id": 127177,
+      "answer": "F",
+      "evidence": "Guarda lontano, a media distanza e vicino, non solo i pochi metri davanti al cofano"
+    },
+    {
+      "id": 127178,
+      "answer": "F",
+      "evidence": "Il navigatore impostalo prima di partire"
+    },
+    {
+      "id": 127179,
+      "answer": "F",
+      "evidence": "Gli specchietti, compreso quello di destra, servono a tutti, non solo agli esperti."
+    },
+    {
+      "id": 127180,
+      "answer": "F",
+      "evidence": "Sedile e specchietti si regolano prima di partire, da fermi."
+    },
+    {
+      "id": 127181,
+      "answer": "F",
+      "evidence": "qualunque sia la multa"
+    },
+    {
+      "id": 127182,
+      "answer": "F",
+      "evidence": "Le norme servono alla sicurezza di tutti"
+    },
+    {
+      "id": 127183,
+      "answer": "F",
+      "evidence": "Valgono con il traffico intenso e con quello scorrevole"
+    },
+    {
+      "id": 127184,
+      "answer": "F",
+      "evidence": "dove il sorpasso è vietato resti dietro, anche dopo dieci minuti di coda"
+    },
+    {
+      "id": 127185,
+      "answer": "F",
+      "evidence": "Tieni la destra anche a strada libera"
+    },
+    {
+      "id": 127186,
+      "answer": "F",
+      "evidence": "serve sempre, non solo nel sorpasso"
+    },
+    {
+      "id": 127187,
+      "answer": "F",
+      "evidence": "né un liquore forte dopo dieci minuti"
+    },
+    {
+      "id": 127188,
+      "answer": "F",
+      "evidence": "Sintonizzare l'autoradio a mano distrae, anche se sei abituato."
+    },
+    {
+      "id": 127189,
+      "answer": "F",
+      "evidence": "Anche un'ebbrezza lieve toglie sicurezza"
+    },
+    {
+      "id": 127190,
+      "answer": "F",
+      "evidence": "L'attenzione non è infinita."
+    },
+    {
+      "id": 127191,
+      "answer": "F",
+      "evidence": "né 0,5 grammi per litro nel sangue ti fanno concentrare meglio"
+    },
+    {
+      "id": 127192,
+      "answer": "F",
+      "evidence": "I sensi non colgono tutti gli stimoli intorno a te"
+    },
+    {
+      "id": 127193,
+      "answer": "F",
+      "evidence": "né stimoli di qualsiasi intensità"
+    },
+    {
+      "id": 127194,
+      "answer": "F",
+      "evidence": "lo stress nel traffico intenso non ti tiene vigile, ti fa sbagliare"
+    },
+    {
+      "id": 127195,
+      "answer": "F",
+      "evidence": "Anche l'udito conta"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

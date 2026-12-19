@@ -1,0 +1,397 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T20:27:35.305Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 22514,
+    "outputTokens": 5367,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1845
+  },
+  "answers": [
+    {
+      "id": 92707,
+      "answer": "V",
+      "evidence": "al prossimo incrocio dovrai svoltare a sinistra; niente diritto e niente destra"
+    },
+    {
+      "id": 92708,
+      "answer": "V",
+      "evidence": "al prossimo incrocio dovrai svoltare a sinistra; niente diritto e niente destra"
+    },
+    {
+      "id": 92709,
+      "answer": "V",
+      "evidence": "Sta prima di un incrocio e ti annuncia"
+    },
+    {
+      "id": 92710,
+      "answer": "V",
+      "evidence": "Lo segue il segnale di direzione obbligatoria a sinistra"
+    },
+    {
+      "id": 92711,
+      "answer": "V",
+      "evidence": "È un segnale di obbligo, quindi di prescrizione"
+    },
+    {
+      "id": 92712,
+      "answer": "V",
+      "evidence": "È un segnale di obbligo, quindi di prescrizione"
+    },
+    {
+      "id": 92713,
+      "answer": "F",
+      "evidence": "Non annuncia un senso unico, una curva"
+    },
+    {
+      "id": 92714,
+      "answer": "F",
+      "evidence": "non è un segnale di indicazione"
+    },
+    {
+      "id": 92715,
+      "answer": "F",
+      "evidence": "non riguarda gli ostacoli da aggirare"
+    },
+    {
+      "id": 92716,
+      "answer": "F",
+      "evidence": "Non annuncia un senso unico, una curva, una confluenza, una salita o discesa"
+    },
+    {
+      "id": 92717,
+      "answer": "F",
+      "evidence": "Non ti fa cambiare corsia"
+    },
+    {
+      "id": 92718,
+      "answer": "F",
+      "evidence": "Non annuncia un senso unico, una curva"
+    },
+    {
+      "id": 92789,
+      "answer": "V",
+      "evidence": "Segnale: Preavviso di direzione obbligatoria a destra (freccia curva verso destra). Annuncia, prima del punto in cui inizia l'obbligo, che l'unica direzione consentita sarà la destra."
+    },
+    {
+      "id": 92790,
+      "answer": "V",
+      "evidence": "non potrai andare diritto né girare a sinistra"
+    },
+    {
+      "id": 92791,
+      "answer": "V",
+      "evidence": "al prossimo incrocio dovrai svoltare a destra"
+    },
+    {
+      "id": 92792,
+      "answer": "V",
+      "evidence": "non potrai andare diritto né girare a sinistra"
+    },
+    {
+      "id": 92793,
+      "answer": "V",
+      "evidence": "non potrai andare diritto né girare a sinistra"
+    },
+    {
+      "id": 92794,
+      "answer": "V",
+      "evidence": "È un segnale di obbligo, quindi di prescrizione"
+    },
+    {
+      "id": 92795,
+      "answer": "V",
+      "evidence": "Preannuncia l'unica direzione consentita"
+    },
+    {
+      "id": 92796,
+      "answer": "V",
+      "evidence": "È un segnale di obbligo, quindi di prescrizione"
+    },
+    {
+      "id": 92797,
+      "answer": "V",
+      "evidence": "Sotto il preavviso può esserci un pannello con la distanza dal punto in cui l'obbligo comincia"
+    },
+    {
+      "id": 92798,
+      "answer": "F",
+      "evidence": "al prossimo incrocio dovrai svoltare a destra"
+    },
+    {
+      "id": 92799,
+      "answer": "F",
+      "evidence": "non potrai andare diritto né girare a sinistra"
+    },
+    {
+      "id": 92800,
+      "answer": "F",
+      "evidence": "non riguarda gli ostacoli da aggirare"
+    },
+    {
+      "id": 92801,
+      "answer": "F",
+      "evidence": "Non annuncia un senso unico, una curva"
+    },
+    {
+      "id": 92802,
+      "answer": "F",
+      "evidence": "Non annuncia un senso unico, una curva, una confluenza"
+    },
+    {
+      "id": 92803,
+      "answer": "F",
+      "evidence": "Non ti fa cambiare corsia"
+    },
+    {
+      "id": 92804,
+      "answer": "F",
+      "evidence": "Non è un divieto"
+    },
+    {
+      "id": 92805,
+      "answer": "F",
+      "evidence": "non è un segnale di indicazione"
+    },
+    {
+      "id": 92806,
+      "answer": "F",
+      "evidence": "non avvisa di un pericolo"
+    },
+    {
+      "id": 92807,
+      "answer": "F",
+      "evidence": "né corsie di accelerazione o di decelerazione"
+    },
+    {
+      "id": 92808,
+      "answer": "V",
+      "evidence": "giri all'incrocio, dove di solito trovi il segnale di direzione obbligatoria a destra"
+    },
+    {
+      "id": 92809,
+      "answer": "V",
+      "evidence": "non potrai andare diritto né girare a sinistra"
+    },
+    {
+      "id": 92810,
+      "answer": "V",
+      "evidence": "non potrai andare diritto né girare a sinistra"
+    },
+    {
+      "id": 92811,
+      "answer": "V",
+      "evidence": "Sta prima di un incrocio e ti annuncia"
+    },
+    {
+      "id": 92812,
+      "answer": "V",
+      "evidence": "È un segnale di obbligo, quindi di prescrizione"
+    },
+    {
+      "id": 92813,
+      "answer": "F",
+      "evidence": "Non annuncia un senso unico"
+    },
+    {
+      "id": 92814,
+      "answer": "F",
+      "evidence": "Non devi svoltare subito: giri all'incrocio"
+    },
+    {
+      "id": 92815,
+      "answer": "F",
+      "evidence": "al prossimo incrocio dovrai svoltare a destra"
+    },
+    {
+      "id": 92816,
+      "answer": "F",
+      "evidence": "non riguarda gli ostacoli da aggirare"
+    },
+    {
+      "id": 92817,
+      "answer": "F",
+      "evidence": "Segnale: Preavviso di direzione obbligatoria a destra (freccia curva verso destra). Annuncia, prima del punto in cui inizia l'obbligo, che l'unica direzione consentita sarà la destra."
+    },
+    {
+      "id": 92818,
+      "answer": "V",
+      "evidence": "Segnale: Preavviso di direzione obbligatoria a sinistra (freccia curva verso sinistra). Annuncia, prima del punto in cui inizia l'obbligo, che l'unica direzione consentita sarà la sinistra."
+    },
+    {
+      "id": 92819,
+      "answer": "V",
+      "evidence": "al prossimo incrocio dovrai svoltare a sinistra; niente diritto e niente destra"
+    },
+    {
+      "id": 92820,
+      "answer": "V",
+      "evidence": "al prossimo incrocio dovrai svoltare a sinistra"
+    },
+    {
+      "id": 92821,
+      "answer": "V",
+      "evidence": "al prossimo incrocio dovrai svoltare a sinistra"
+    },
+    {
+      "id": 92822,
+      "answer": "V",
+      "evidence": "Segnale: Preavviso di direzione obbligatoria a sinistra (freccia curva verso sinistra). Annuncia, prima del punto in cui inizia l'obbligo, che l'unica direzione consentita sarà la sinistra."
+    },
+    {
+      "id": 92823,
+      "answer": "V",
+      "evidence": "Preannuncia l'unica direzione consentita"
+    },
+    {
+      "id": 92824,
+      "answer": "V",
+      "evidence": "Anche qui il pannello può dirti a che distanza comincia l'obbligo"
+    },
+    {
+      "id": 92825,
+      "answer": "F",
+      "evidence": "al prossimo incrocio dovrai svoltare a sinistra"
+    },
+    {
+      "id": 92826,
+      "answer": "F",
+      "evidence": "niente diritto e niente destra"
+    },
+    {
+      "id": 92827,
+      "answer": "F",
+      "evidence": "niente diritto e niente destra"
+    },
+    {
+      "id": 92828,
+      "answer": "F",
+      "evidence": "Non annuncia un senso unico"
+    },
+    {
+      "id": 92829,
+      "answer": "F",
+      "evidence": "Non è un divieto"
+    },
+    {
+      "id": 92830,
+      "answer": "F",
+      "evidence": "né corsie di accelerazione o di decelerazione"
+    },
+    {
+      "id": 92831,
+      "answer": "F",
+      "evidence": "Non ti consiglia una strada: te la impone"
+    },
+    {
+      "id": 93128,
+      "answer": "V",
+      "evidence": "Segnale: Preavviso di direzione obbligatoria a destra per gli autocarri di massa superiore a 3,5 t (autocarro nel pannello). Annuncia, prima del punto in cui inizia l'obbligo, che per gli autocarri oltre 3,5 t l'unica direzione consentita sarà la destra."
+    },
+    {
+      "id": 93129,
+      "answer": "V",
+      "evidence": "Loro all'incrocio devono svoltare a destra, nella direzione della freccia: non vanno diritto e non girano a sinistra"
+    },
+    {
+      "id": 93130,
+      "answer": "V",
+      "evidence": "l'obbligo vale solo per i veicoli disegnati"
+    },
+    {
+      "id": 93131,
+      "answer": "V",
+      "evidence": "non vanno diritto e non girano a sinistra"
+    },
+    {
+      "id": 93132,
+      "answer": "V",
+      "evidence": "l'obbligo vale solo per i veicoli disegnati"
+    },
+    {
+      "id": 93133,
+      "answer": "V",
+      "evidence": "devono svoltare a destra, nella direzione della freccia"
+    },
+    {
+      "id": 93134,
+      "answer": "F",
+      "evidence": "Non è un consiglio, un parcheggio o un rifornimento per camion"
+    },
+    {
+      "id": 93135,
+      "answer": "F",
+      "evidence": "Non è un consiglio, un parcheggio o un rifornimento per camion"
+    },
+    {
+      "id": 93136,
+      "answer": "F",
+      "evidence": "Loro all'incrocio devono svoltare a destra"
+    },
+    {
+      "id": 93137,
+      "answer": "F",
+      "evidence": "Non è un consiglio, un parcheggio o un rifornimento per camion"
+    },
+    {
+      "id": 93138,
+      "answer": "F",
+      "evidence": "Loro all'incrocio devono svoltare a destra, nella direzione della freccia"
+    },
+    {
+      "id": 93139,
+      "answer": "F",
+      "evidence": "Non annuncia un senso unico, una curva"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

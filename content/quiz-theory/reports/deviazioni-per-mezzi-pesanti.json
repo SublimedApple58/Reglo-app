@@ -1,0 +1,112 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "deviazioni-per-mezzi-pesanti",
+  "checkedAt": "2026-12-18T22:29:43.763Z",
+  "blocksHash": "ba7e122df25139c7e766f9be87b30f2d9c136b30d36cccd0a127637499755411",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 20,
+    "total": 20,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-30",
+        "ref": "art. 30 c. 2",
+        "quote": "I segnali di pericolo o di indicazione da utilizzare per il segnalamento temporaneo hanno colore di fondo giallo.",
+        "textHash": "b9cbb7585e4e8ab96068acb91ccb6efefb6d74d656f301e46249ace1f6c8f661",
+        "found": true,
+        "claim": "dv-giallo"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-43",
+        "ref": "art. 43 c. 1",
+        "quote": "Si ha una deviazione di itinerario quando tutto il traffico o parte di esso viene trasferito su una sede diversa (itinerario deviato) dall'itinerario normale. Le deviazioni possono essere obbligatorie (deviazione vera e propria) oppure facoltative (itinerario raccomandato).",
+        "textHash": "e85373ae0be375c412f75bd16909ab53124e1f5f34123f562b9324e6ba9cfde3",
+        "found": true,
+        "claim": "dv-cosa"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-43",
+        "ref": "art. 43 c. 2",
+        "quote": "PREAVVISO DI DEVIAZIONE (fig. II.405) da porre a 100 m sulla viabilità ordinaria … SEGNALI DI DIREZIONE da porre in corrispondenza delle intersezioni",
+        "textHash": "e85373ae0be375c412f75bd16909ab53124e1f5f34123f562b9324e6ba9cfde3",
+        "found": true,
+        "claim": "dv-preavviso"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-43",
+        "ref": "art. 43 c. 2 lett. c",
+        "quote": "in caso di limitazioni di sagoma o di massa sull'itinerario normale, devono essere installati, alla intersezione che precede il cantiere, PREAVVISI DI DEVIAZIONE sui quali sono inseriti i simboli relativi alle limitazioni, per segnalare l'itinerario deviato",
+        "textHash": "e85373ae0be375c412f75bd16909ab53124e1f5f34123f562b9324e6ba9cfde3",
+        "found": true,
+        "claim": "dv-limitazioni"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-43",
+        "ref": "art. 43 c. 2 lett. d",
+        "quote": "una deviazione obbligatoria solo per una o più particolari categorie di veicoli deve essere segnalata col segnale di DIREZIONE OBBLIGATORIA",
+        "textHash": "e85373ae0be375c412f75bd16909ab53124e1f5f34123f562b9324e6ba9cfde3",
+        "found": true,
+        "claim": "dv-obbligatoria"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-43",
+        "ref": "art. 43 c. 2 lett. e",
+        "quote": "una deviazione facoltativa solo per una o più particolari categorie di veicoli deve essere segnalata col segnale di DIREZIONE CONSIGLIATA",
+        "textHash": "e85373ae0be375c412f75bd16909ab53124e1f5f34123f562b9324e6ba9cfde3",
+        "found": true,
+        "claim": "dv-consigliata"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-118",
+        "ref": "art. 118 c. 1 lett. d e c. 3",
+        "quote": "il segnale TRANSITO VIETATO AI VEICOLI AVENTI UNA MASSA SUPERIORE A . TONNELLATE (fig. II.68) … I valori numerici inseriti nei segnali, di cui al comma 1, sono riferiti alle effettive dimensioni e alla massa del veicolo al momento del transito dello stesso.",
+        "textHash": "405a737954692ea7fb16719ca3af9edc6b3e387c32a39255c208349e2b67d7d4",
+        "found": true,
+        "claim": "dv-massa"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 9,
+    "total": 9,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 17197,
+    "outputTokens": 2672,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.108
+  }
+}

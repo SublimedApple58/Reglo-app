@@ -1,0 +1,94 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "rifiuti-e-strada-pulita",
+  "checkedAt": "2026-12-19T01:01:11.767Z",
+  "blocksHash": "116c408244122ffac4a56f0b2725aacbf8add0584cf5ae9e5b551eb4922c240d",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 16,
+    "total": 16,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 6,
+    "total": 6,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-15",
+        "ref": "art. 15 c. 1 lett. a",
+        "quote": "Su tutte le strade e loro pertinenze è vietato: a) danneggiare in qualsiasi modo le opere, le piantagioni e gli impianti che ad esse appartengono",
+        "textHash": "fd73f1806079766ae9490b860637b7cface39d17228ffacd8ed7076bde00a390",
+        "found": true,
+        "claim": "rsp-danneggiare"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-15",
+        "ref": "art. 15 c. 1 lett. f-bis",
+        "quote": "Su tutte le strade e loro pertinenze è vietato: … f-bis) fuori dai casi di cui agli articoli 255, 255-bis e 256 del decreto legislativo 3 aprile 2006, n. 152, depositare o gettare rifiuti non pericolosi di cui agli articoli 232-bis e 232-ter del decreto legislativo 3 aprile 2006, n. 152, dai veicoli in sosta o in movimento",
+        "textHash": "fd73f1806079766ae9490b860637b7cface39d17228ffacd8ed7076bde00a390",
+        "found": true,
+        "claim": "rsp-rifiuti"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-15",
+        "ref": "art. 15 c. 1 lett. g",
+        "quote": "Su tutte le strade e loro pertinenze è vietato: … g) apportare o spargere fango o detriti anche a mezzo delle ruote dei veicoli provenienti da accessi e diramazioni",
+        "textHash": "fd73f1806079766ae9490b860637b7cface39d17228ffacd8ed7076bde00a390",
+        "found": true,
+        "claim": "rsp-fango"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-15",
+        "ref": "art. 15 c. 1 lett. i",
+        "quote": "Su tutte le strade e loro pertinenze è vietato: … i) gettare dai veicoli in movimento qualsiasi cosa.",
+        "textHash": "fd73f1806079766ae9490b860637b7cface39d17228ffacd8ed7076bde00a390",
+        "found": true,
+        "claim": "rsp-gettare"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-185",
+        "ref": "art. 185 c. 4-5",
+        "quote": "È vietato lo scarico dei residui organici e delle acque chiare e luride su strade ed aree pubbliche al di fuori di appositi impianti di smaltimento igienico-sanitario. … Il divieto di cui al comma 4 è esteso anche agli altri autoveicoli dotati di appositi impianti interni di raccolta.",
+        "textHash": "8ab500ee21a2c45f279bc8ee65dd6a023784479a33141a83e25f639bfac881a3",
+        "found": true,
+        "claim": "rsp-caravan"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.9",
+        "quote": "regole di utilizzo dei veicoli legate all'ambiente (corretto impiego dei dispositivi di segnalazione acustica, consumo ridotto di carburante, limitazione delle emissioni inquinanti, ecc.)",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 5,
+    "total": 5,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 8164,
+    "outputTokens": 2569,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0863
+  }
+}

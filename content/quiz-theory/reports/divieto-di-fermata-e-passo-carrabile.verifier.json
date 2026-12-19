@@ -1,0 +1,232 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:12:56.538Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 20859,
+    "outputTokens": 3492,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1402
+  },
+  "answers": [
+    {
+      "id": 92613,
+      "answer": "V",
+      "evidence": "Fermarti vuol dire sospendere la marcia per poco | Con questo segnale non puoi farlo"
+    },
+    {
+      "id": 92614,
+      "answer": "V",
+      "evidence": "vieta qualsiasi arresto volontario del veicolo | Vale per tutti i veicoli, anche taxi e autobus"
+    },
+    {
+      "id": 92615,
+      "answer": "V",
+      "evidence": "Senza pannelli vale sempre: 24 ore su 24"
+    },
+    {
+      "id": 92616,
+      "answer": "F",
+      "evidence": "Qui non puoi né sostare né fermarti"
+    },
+    {
+      "id": 92617,
+      "answer": "F",
+      "evidence": "Senza pannelli vale sempre: 24 ore su 24, di giorno e di notte, in città e fuori"
+    },
+    {
+      "id": 92618,
+      "answer": "F",
+      "evidence": "né sosta né fermata, nemmeno per far salire o scendere qualcuno"
+    },
+    {
+      "id": 92619,
+      "answer": "F",
+      "evidence": "Con questo segnale non puoi farlo, neanche se non intralci nessuno"
+    },
+    {
+      "id": 92620,
+      "answer": "V",
+      "evidence": "Qui non puoi né sostare né fermarti | 24 ore su 24, di giorno e di notte, in città e fuori"
+    },
+    {
+      "id": 92621,
+      "answer": "V",
+      "evidence": "Vale per tutti i veicoli, anche taxi e autobus"
+    },
+    {
+      "id": 92622,
+      "answer": "V",
+      "evidence": "Senza pannelli vale sempre: 24 ore su 24"
+    },
+    {
+      "id": 92623,
+      "answer": "V",
+      "evidence": "vieta qualsiasi arresto volontario del veicolo"
+    },
+    {
+      "id": 92625,
+      "answer": "V",
+      "evidence": "il divieto di fermata e di sosta valeva nel tratto prima del segnale e lì finisce"
+    },
+    {
+      "id": 92626,
+      "answer": "V",
+      "evidence": "è il pannello di fine: il divieto di fermata e di sosta valeva nel tratto prima del segnale e lì finisce"
+    },
+    {
+      "id": 92627,
+      "answer": "F",
+      "evidence": "Qui non puoi né sostare né fermarti"
+    },
+    {
+      "id": 92628,
+      "answer": "F",
+      "evidence": "Vale per tutti i veicoli, anche taxi e autobus"
+    },
+    {
+      "id": 92629,
+      "answer": "F",
+      "evidence": "Vale per tutti i veicoli, anche taxi e autobus"
+    },
+    {
+      "id": 92630,
+      "answer": "F",
+      "evidence": "Il segnale senza pannelli, invece, non annuncia niente: il divieto comincia proprio lì"
+    },
+    {
+      "id": 92631,
+      "answer": "F",
+      "evidence": "di giorno e di notte, in città e fuori, feriali e festivi"
+    },
+    {
+      "id": 92632,
+      "answer": "F",
+      "evidence": "né sosta né fermata, nemmeno per far salire o scendere qualcuno"
+    },
+    {
+      "id": 92633,
+      "answer": "F",
+      "evidence": "Il segnale senza pannelli, invece, non annuncia niente: il divieto comincia proprio lì"
+    },
+    {
+      "id": 92656,
+      "answer": "V",
+      "evidence": "Lì non puoi sostare, a nessuna ora"
+    },
+    {
+      "id": 92657,
+      "answer": "V",
+      "evidence": "Indica l'accesso dei veicoli alle proprietà laterali"
+    },
+    {
+      "id": 92658,
+      "answer": "V",
+      "evidence": "indica lo sbocco di un passo carrabile"
+    },
+    {
+      "id": 92659,
+      "answer": "V",
+      "evidence": "Puoi solo fermarti un attimo, se non intralci"
+    },
+    {
+      "id": 92660,
+      "answer": "V",
+      "evidence": "Per valere il cartello deve riportare in alto l'ente che ha dato l'autorizzazione e in basso il numero e l'anno"
+    },
+    {
+      "id": 92661,
+      "answer": "F",
+      "evidence": "il divieto vale sempre, giorno e notte, in città come fuori"
+    },
+    {
+      "id": 92662,
+      "answer": "F",
+      "evidence": "il divieto vale sempre, giorno e notte"
+    },
+    {
+      "id": 92663,
+      "answer": "F",
+      "evidence": "il divieto vale sempre, giorno e notte"
+    },
+    {
+      "id": 92664,
+      "answer": "F",
+      "evidence": "Nessuno fa eccezione, neanche un'ambulanza fuori servizio"
+    },
+    {
+      "id": 92665,
+      "answer": "F",
+      "evidence": "Nessuno fa eccezione, neanche un'ambulanza fuori servizio"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2012,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

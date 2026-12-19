@@ -1,0 +1,934 @@
+{
+  "chapterNumber": 1,
+  "title": "Definizioni stradali e di traffico",
+  "generatedBy": "pipeline:claude-opus-5-5/aula-v1",
+  "slides": [
+    {
+      "id": "copertina",
+      "kind": "cover",
+      "title": "Definizioni stradali",
+      "text": "Le parole con cui la legge descrive la strada e chi la usa.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/562.gif",
+          "name": "Tre carreggiate"
+        },
+        {
+          "r2Key": "quiz/images/008.gif",
+          "name": "Passaggio a livello"
+        },
+        {
+          "r2Key": "quiz/images/302.gif",
+          "name": "Carico sporgente"
+        }
+      ]
+    },
+    {
+      "id": "le-parti-della-strada",
+      "kind": "concept",
+      "title": "Le parti della strada",
+      "text": "La carreggiata è per i veicoli; ogni corsia porta una sola fila. Ai lati la banchina, in mezzo lo spartitraffico.",
+      "scene": "scena:01-parti",
+      "codes": [
+        "01012",
+        "01015",
+        "01016",
+        "01019"
+      ],
+      "claims": [
+        "sc-carreggiata",
+        "sc-corsia",
+        "sc-banchina",
+        "sip-spartitraffico"
+      ]
+    },
+    {
+      "id": "carreggiate-e-corsie",
+      "kind": "family",
+      "title": "Carreggiate e corsie",
+      "points": [
+        "Tieni la destra, anche a strada libera",
+        "Corsie di sinistra: per il sorpasso",
+        "Tre carreggiate: destra o centrale"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/550.gif",
+          "name": "Due corsie per senso"
+        },
+        {
+          "r2Key": "quiz/images/552.gif",
+          "name": "Tre corsie per senso"
+        },
+        {
+          "r2Key": "quiz/images/562.gif",
+          "name": "Tre carreggiate"
+        }
+      ],
+      "codes": [
+        "01001",
+        "01002",
+        "01003",
+        "01012",
+        "01014",
+        "01015"
+      ],
+      "claims": [
+        "sc-destra",
+        "sc-corsia-destra",
+        "sc-tre-carreggiate",
+        "sc-carreggiata"
+      ]
+    },
+    {
+      "id": "marciapiede-e-banchina",
+      "kind": "family",
+      "title": "Marciapiede e banchina",
+      "points": [
+        "Banchina: fuori dalla carreggiata",
+        "Marciapiede: riservato ai pedoni",
+        "Sopra non sosti, salvo segnali"
+      ],
+      "codes": [
+        "01019",
+        "01020"
+      ],
+      "claims": [
+        "cb-banchina",
+        "cb-marciapiede",
+        "cb-sosta-banchina",
+        "cb-sosta-marciapiede"
+      ]
+    },
+    {
+      "id": "entrare-e-uscire",
+      "kind": "family",
+      "title": "Entrare e uscire",
+      "text": "Entri dalla corsia di accelerazione e dai precedenza a chi è in marcia. Esci prendendo la decelerazione dal suo inizio.",
+      "scene": "scena:01-corsie",
+      "codes": [
+        "01016",
+        "01017",
+        "01018"
+      ],
+      "claims": [
+        "cb-accelerazione",
+        "cb-entrare",
+        "cb-decelerazione",
+        "cb-uscire"
+      ]
+    },
+    {
+      "id": "autostrade-ed-extraurbane",
+      "kind": "family",
+      "title": "Autostrade ed extraurbane principali",
+      "points": [
+        "Carreggiate separate, niente incroci a raso",
+        "Autostrada 130 km/h, extraurbana 110",
+        "Niente bici, ciclomotori, macchine agricole"
+      ],
+      "codes": [
+        "01005",
+        "01013"
+      ],
+      "claims": [
+        "ae-autostrada",
+        "ae-extraurbana",
+        "ae-limiti",
+        "ae-vietati"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/194.gif",
+          "name": "Extraurbana principale"
+        },
+        {
+          "r2Key": "quiz/images/197.gif",
+          "name": "Limiti 130 e 110"
+        }
+      ]
+    },
+    {
+      "id": "incroci-e-passaggi-a-livello",
+      "kind": "family",
+      "title": "Incroci e passaggi a livello",
+      "points": [
+        "A raso: strade allo stesso livello",
+        "Sfalsati: rampe, sovrappassi, sottopassi",
+        "Passaggio a livello: strada e ferrovia"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/008.gif",
+          "name": "Passaggio a livello con barriere"
+        },
+        {
+          "r2Key": "quiz/images/010.gif",
+          "name": "Croce di Sant'Andrea"
+        }
+      ],
+      "codes": [
+        "01007",
+        "01008",
+        "01010"
+      ],
+      "claims": [
+        "ipl-raso",
+        "ipl-sfalsati",
+        "ipl-pl-def",
+        "ipl-segnale-barriere",
+        "ipl-croce"
+      ]
+    },
+    {
+      "id": "strisce-isole-e-passi-carrabili",
+      "kind": "family",
+      "title": "Strisce, isole e passi carrabili",
+      "text": "Strisce: precedenza ai pedoni. Isola di traffico: non ci passi. Salvagente: riparo per i pedoni. Passo carrabile: non sosti.",
+      "codes": [
+        "01004",
+        "01006",
+        "01021",
+        "01022"
+      ],
+      "claims": [
+        "sip-attr-def",
+        "sip-attr-precedenza",
+        "sip-isola-def",
+        "sip-salvagente",
+        "sip-passo-sosta"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/517.gif",
+          "name": "Strisce pedonali"
+        },
+        {
+          "r2Key": "quiz/images/595.gif",
+          "name": "Isola di traffico"
+        },
+        {
+          "r2Key": "quiz/images/090.gif",
+          "name": "Passo carrabile"
+        }
+      ]
+    },
+    {
+      "id": "centro-abitato-ztl-aree-pedonali",
+      "kind": "family",
+      "title": "Centro abitato, ZTL, aree pedonali",
+      "points": [
+        "Centro abitato: almeno 25 edifici",
+        "ZTL: limiti per orari o veicoli",
+        "Area pedonale: entrano emergenze e bici"
+      ],
+      "codes": [
+        "01009",
+        "01011",
+        "01036"
+      ],
+      "claims": [
+        "cz-centro",
+        "cz-ztl",
+        "cz-area-pedonale"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/207.gif",
+          "name": "Inizio centro abitato"
+        },
+        {
+          "r2Key": "quiz/images/187.gif",
+          "name": "Inizio ZTL"
+        }
+      ]
+    },
+    {
+      "id": "ciclomotori-e-moto",
+      "kind": "family",
+      "title": "Ciclomotori e moto",
+      "points": [
+        "Ciclomotore: fino a 50 cm³ e 45 km/h",
+        "Oltre un limite: è un motoveicolo",
+        "Motociclo: due ruote, massimo due persone"
+      ],
+      "codes": [
+        "01023",
+        "01030"
+      ],
+      "claims": [
+        "cm-ciclomotore",
+        "cm-oltre-limite",
+        "cm-motociclo"
+      ]
+    },
+    {
+      "id": "tricicli-e-quadricicli",
+      "kind": "family",
+      "title": "Tricicli e quadricicli",
+      "points": [
+        "Tre ruote simmetriche: oltre 50 cc o 45 km/h",
+        "Quadriciclo leggero: fino a 350 kg, 45 km/h",
+        "Leggero: patente AM; gli altri B1"
+      ],
+      "codes": [
+        "01024",
+        "01025"
+      ],
+      "claims": [
+        "cm-triciclo",
+        "cm-quad-leggero",
+        "cm-patente-am",
+        "cm-patente-b1"
+      ]
+    },
+    {
+      "id": "autoveicoli-e-macchine-agricole",
+      "kind": "family",
+      "title": "Autoveicoli e macchine agricole",
+      "points": [
+        "Autoveicolo: almeno quattro ruote",
+        "Autovettura: fino a nove posti",
+        "Macchine agricole: 40 km/h su gomme"
+      ],
+      "codes": [
+        "01026",
+        "01031",
+        "01032"
+      ],
+      "claims": [
+        "av-autoveicoli",
+        "av-autovettura",
+        "av-agricole",
+        "av-velocita"
+      ]
+    },
+    {
+      "id": "rimorchi-caravan-e-camper",
+      "kind": "family",
+      "title": "Rimorchi, caravan e camper",
+      "points": [
+        "Rimorchio: fatto per essere trainato",
+        "Caravan: rimorchio, alloggio solo da fermo",
+        "Camper: autoveicolo con carrozzeria speciale"
+      ],
+      "codes": [
+        "01027",
+        "01028",
+        "01033"
+      ],
+      "claims": [
+        "rc-rimorchi",
+        "rc-caravan",
+        "rc-camper"
+      ]
+    },
+    {
+      "id": "i-pannelli-dietro-i-veicoli",
+      "kind": "family",
+      "title": "I pannelli sui veicoli",
+      "text": "Trasporto cose oltre 3,5 t: strisce retroriflettenti dietro e sui fianchi. Merci pericolose e carico sporgente: il loro pannello.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/304.gif",
+          "name": "Autocarro oltre 3,5 t"
+        },
+        {
+          "r2Key": "quiz/images/305.gif",
+          "name": "Rimorchio oltre 3,5 t"
+        },
+        {
+          "r2Key": "quiz/images/303.gif",
+          "name": "Merci pericolose"
+        },
+        {
+          "r2Key": "quiz/images/302.gif",
+          "name": "Carico sporgente"
+        }
+      ],
+      "codes": [
+        "01029",
+        "01051",
+        "01052",
+        "01053",
+        "01056",
+        "17035"
+      ],
+      "claims": [
+        "rc-strisce",
+        "rc-merci-pericolose",
+        "rc-sporgente"
+      ]
+    },
+    {
+      "id": "come-guidi",
+      "kind": "family",
+      "title": "Come guidi",
+      "points": [
+        "Mai pericolo né intralcio agli altri",
+        "Incrocio: entri solo se puoi liberarlo",
+        "In fila: distanza di sicurezza"
+      ],
+      "codes": [
+        "01034",
+        "01035",
+        "01040",
+        "01041"
+      ],
+      "claims": [
+        "cc-principio",
+        "cc-incrocio-libero",
+        "cc-distanza"
+      ]
+    },
+    {
+      "id": "segnali-rifiuti-e-gare",
+      "kind": "family",
+      "title": "Segnali, rifiuti e gare",
+      "points": [
+        "Segnali: non si spostano né si imbrattano",
+        "Dal veicolo non si getta niente",
+        "Gare di velocità: vietate"
+      ],
+      "codes": [
+        "01037",
+        "01038",
+        "01039",
+        "01057"
+      ],
+      "claims": [
+        "cc-segnaletica",
+        "cc-gettare",
+        "cc-gare"
+      ]
+    },
+    {
+      "id": "pedoni-fragili",
+      "kind": "family",
+      "title": "Pedoni fragili",
+      "points": [
+        "Anziani e bambini: prevedi i loro errori",
+        "Non vedenti e invalidi: se attraversano, ti fermi",
+        "Scivoli per invalidi: niente sosta"
+      ],
+      "codes": [
+        "01042",
+        "01043",
+        "01044",
+        "01050"
+      ],
+      "claims": [
+        "pf-principio",
+        "pf-anziani",
+        "pf-invalidi",
+        "pf-scivoli"
+      ]
+    },
+    {
+      "id": "bambini-e-fermate",
+      "kind": "family",
+      "title": "Bambini e fermate",
+      "points": [
+        "Pedone incerto: rallenta, se serve fermati",
+        "Vicino alle scuole regola la velocità",
+        "Bici: 1,5 m di lato, dove si può"
+      ],
+      "codes": [
+        "01045",
+        "01046",
+        "01047",
+        "01048",
+        "01049"
+      ],
+      "claims": [
+        "ba-incertezza",
+        "ba-scuole",
+        "ba-bambini",
+        "ba-bici",
+        "ba-taxi"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/025.gif",
+          "name": "Bambini"
+        },
+        {
+          "r2Key": "quiz/images/272.gif",
+          "name": "Sosta dei taxi"
+        }
+      ]
+    },
+    {
+      "id": "le-3-cose-da-ricordare",
+      "kind": "recap",
+      "title": "Le 3 cose da ricordare",
+      "points": [
+        "Corsia: una sola fila di veicoli",
+        "Tieni la destra: anche a strada libera",
+        "Corsie laterali: acceleri per entrare, rallenti per uscire"
+      ],
+      "claims": [
+        "sc-carreggiata",
+        "sc-corsia",
+        "sc-destra",
+        "cb-accelerazione",
+        "cb-decelerazione"
+      ]
+    },
+    {
+      "id": "quiz-in-classe",
+      "kind": "quiz",
+      "title": "Quiz in classe"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sc-carreggiata",
+      "text": "La carreggiata è la parte della strada destinata allo scorrimento dei veicoli; è composta da una o più corsie di marcia e in genere è pavimentata e delimitata da strisce di margine.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 7",
+      "quote": "CARREGGIATA: parte della strada destinata allo scorrimento dei veicoli; essa è composta da una o più corsie di marcia ed, in genere, è pavimentata e delimitata da strisce di margine."
+    },
+    {
+      "id": "sc-corsia",
+      "text": "La corsia è una parte longitudinale della strada larga quanto basta per il transito di una sola fila di veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 12",
+      "quote": "CORSIA: parte longitudinale della strada di larghezza idonea a permettere il transito di una sola fila di veicoli."
+    },
+    {
+      "id": "sc-banchina",
+      "text": "La banchina è la parte della strada compresa tra il margine della carreggiata e il più vicino tra marciapiede, spartitraffico, arginello, cunetta o scarpata.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 4",
+      "quote": "BANCHINA: parte della strada compresa tra il margine della carreggiata ed il più vicino tra i seguenti elementi longitudinali: marciapiede, spartitraffico, arginello, ciglio interno della cunetta, ciglio superiore della scarpata nei rilevati."
+    },
+    {
+      "id": "sip-spartitraffico",
+      "text": "Lo spartitraffico è la parte della strada non carrabile che separa le correnti di veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 49",
+      "quote": "SPARTITRAFFICO: parte longitudinale non carrabile della strada destinata alla separazione di correnti veicolari."
+    },
+    {
+      "id": "sc-destra",
+      "text": "I veicoli devono circolare sulla parte destra della carreggiata, vicino al margine destro, anche quando la strada è libera.",
+      "source": "cds-art-143",
+      "ref": "art. 143 c. 1",
+      "quote": "I veicoli devono circolare sulla parte destra della carreggiata e in prossimità del margine destro della medesima, anche quando la strada è libera."
+    },
+    {
+      "id": "sc-corsia-destra",
+      "text": "Salvo diversa segnalazione, quando la carreggiata ha due o più corsie per senso di marcia si percorre la corsia più libera a destra; la corsia o le corsie di sinistra sono riservate al sorpasso.",
+      "source": "cds-art-143",
+      "ref": "art. 143 c. 5",
+      "quote": "Salvo diversa segnalazione, quando una carreggiata è a due o più corsie per senso di marcia, si deve percorrere la corsia più libera a destra; la corsia o le corsie di sinistra sono riservate al sorpasso."
+    },
+    {
+      "id": "sc-tre-carreggiate",
+      "text": "Quando la strada è divisa in tre carreggiate separate si deve percorrere quella di destra o quella centrale, salvo diversa segnalazione.",
+      "source": "cds-art-143",
+      "ref": "art. 143 c. 4",
+      "quote": "quando è divisa in tre carreggiate sep- arate, si deve percorrere quella di destra o quella centrale, salvo diversa segnalazione."
+    },
+    {
+      "id": "cb-banchina",
+      "text": "La banchina è la parte della strada compresa tra il margine della carreggiata e il più vicino tra marciapiede, spartitraffico, arginello, cunetta o scarpata.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 4",
+      "quote": "BANCHINA: parte della strada compresa tra il margine della carreggiata ed il più vicino tra i seguenti elementi longitudinali: marciapiede, spartitraffico, arginello, ciglio interno della cunetta, ciglio superiore della scarpata nei rilevati."
+    },
+    {
+      "id": "cb-marciapiede",
+      "text": "Il marciapiede è la parte della strada esterna alla carreggiata, rialzata o altrimenti delimitata e protetta, destinata ai pedoni.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 33",
+      "quote": "MARCIAPIEDE: parte della strada, esterna alla carreggiata, rialzata o altrimenti delimitata e protetta, destinata ai pedoni."
+    },
+    {
+      "id": "cb-sosta-banchina",
+      "text": "La sosta è vietata sulle banchine, salvo diversa segnalazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. f",
+      "quote": "La sosta di un veicolo è inoltre vietata: … sulle banchine, salvo diversa segnalazione"
+    },
+    {
+      "id": "cb-sosta-marciapiede",
+      "text": "La fermata e la sosta sono vietate sui marciapiedi, salvo diversa segnalazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. h",
+      "quote": "La fermata e la sosta sono vietate: … sui marciapiedi, salvo diversa segnalazione"
+    },
+    {
+      "id": "cb-accelerazione",
+      "text": "La corsia di accelerazione è una corsia specializzata per consentire e agevolare l'ingresso dei veicoli sulla carreggiata.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 13",
+      "quote": "CORSIA DI ACCELERAZIONE: corsia specializzata per consentire ed agevolare l'ingresso ai veicoli sulla carreggiata."
+    },
+    {
+      "id": "cb-entrare",
+      "text": "C'è l'obbligo di usare la corsia di accelerazione per immettersi sulla corsia di marcia e di dare la precedenza ai veicoli che circolano su quest'ultima.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 2 lett. a",
+      "quote": "È fatto obbligo: … di impegnare la corsia di accelerazione per immettersi sulla corsia di marcia, nonché di dare la precedenza ai veicoli in circolazione su quest'ultima corsia"
+    },
+    {
+      "id": "cb-decelerazione",
+      "text": "La corsia di decelerazione è una corsia specializzata per consentire l'uscita dei veicoli da una carreggiata senza rallentare chi non esce.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 14",
+      "quote": "CORSIA DI DECELERAZIONE: corsia specializzata per consentire l'uscita dei veicoli da una carreggiata in modo da non provocare rallentamenti ai veicoli non interessati a tale manovra."
+    },
+    {
+      "id": "cb-uscire",
+      "text": "Per uscire dalla carreggiata c'è l'obbligo di portarsi per tempo nella corsia di destra ed entrare nella corsia di decelerazione fin dal suo inizio.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 2 lett. b",
+      "quote": "di impegnare tempestivamente, per uscire dalla carreggiata, la corsia di destra, immettendosi quindi nell'apposita corsia di decelerazione sin dal suo inizio"
+    },
+    {
+      "id": "ae-autostrada",
+      "text": "L'autostrada è a carreggiate indipendenti o separate da spartitraffico invalicabile, ciascuna con almeno due corsie di marcia, senza incroci a raso né accessi privati, recintata, riservata a talune categorie di veicoli a motore e indicata da segnali di inizio e fine.",
+      "source": "cds-art-2",
+      "ref": "art. 2 c. 3 lett. A",
+      "quote": "AUTOSTRADA: strada extraurbana o urbana a carreggiate indipendenti o separate da spartitraffico invalicabile, ciascuna con almeno due corsie di marcia … priva di intersezioni a raso e di accessi privati, dotata di recinzione … riservata alla circolazione di talune categorie di veicoli a motore e contraddistinta da appositi segnali di inizio e fine"
+    },
+    {
+      "id": "ae-extraurbana",
+      "text": "La strada extraurbana principale è a carreggiate indipendenti o separate da spartitraffico invalicabile, ciascuna con almeno due corsie di marcia e banchina pavimentata a destra, senza incroci a raso, indicata da segnali di inizio e fine e riservata a talune categorie di veicoli a motore.",
+      "source": "cds-art-2",
+      "ref": "art. 2 c. 3 lett. B",
+      "quote": "STRADA EXTRAURBANA PRINCIPALE: strada a carreggiate indipendenti o separate da spartitraffico invalicabile, ciascuna con almeno due corsie di marcia e banchina pavimentata a destra, priva di intersezioni a raso, con accessi alle proprietà laterali coordinati, contraddistinta dagli appositi segnali di inizio e fine, riservata alla circolazione di talune categorie di veicoli a motore"
+    },
+    {
+      "id": "ae-limiti",
+      "text": "La velocità massima è di 130 km/h sulle autostrade e di 110 km/h sulle strade extraurbane principali.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali"
+    },
+    {
+      "id": "ae-vietati",
+      "text": "Sulle autostrade e sulle strade extraurbane principali è vietata la circolazione di biciclette, ciclomotori, motocicli con motore termico sotto i 150 cm³, macchine agricole e macchine operatrici.",
+      "source": "cds-art-175",
+      "ref": "art. 175 c. 1 e 2 lett. a, d",
+      "quote": "si applicano ai veicoli ammessi a circolare sulle autostrade, sulle strade extraurbane principali … È vietata la circolazione dei seguenti veicoli sulle autostrade e sulle strade di cui al comma 1: … velocipedi, ciclomotori, motocicli di cilindrata inferiore a 150 centimetri cubici se a motore termico … macchine agricole e macchine operatrici"
+    },
+    {
+      "id": "ipl-raso",
+      "text": "L'intersezione a raso (o a livello) è un'area comune a più strade, organizzata per smistare le correnti di traffico dall'una all'altra.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 26",
+      "quote": "INTERSEZIONE A RASO (o A LIVELLO): area comune a più strade, organizzata in modo da consentire lo smistamento delle correnti di traffico dall'una all'altra di esse."
+    },
+    {
+      "id": "ipl-sfalsati",
+      "text": "L'intersezione a livelli sfalsati è un insieme di sovrappassi, sottopassi e rampe che smista i veicoli fra strade poste a livelli diversi.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 25",
+      "quote": "INTERSEZIONE A LIVELLI SFALSATI: insieme di infrastrutture (sovrappassi; sottopassi e rampe) che consente lo smistamento delle correnti veicolari fra rami di strade poste a diversi livelli."
+    },
+    {
+      "id": "ipl-pl-def",
+      "text": "Il passaggio a livello è un'intersezione a raso, attrezzata e segnalata per la sicurezza, tra una o più strade e una linea ferroviaria o tranviaria in sede propria.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 35",
+      "quote": "PASSAGGIO A LIVELLO: intersezione a raso, opportunamente attrezzata e segnalata ai fini della sicurezza, tra una o più strade ed una linea ferroviaria o tramviaria in sede propria."
+    },
+    {
+      "id": "ipl-segnale-barriere",
+      "text": "Il segnale «Passaggio a livello con barriere» presegnala ogni attraversamento ferroviario con barriere o semibarriere.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 1",
+      "quote": "Il segnale di PASSAGGIO A LIVELLO CON BARRIERE (fig. II.8) deve essere usato per presegnalare ogni attraversamento ferroviario munito di barriere o semibarriere."
+    },
+    {
+      "id": "ipl-croce",
+      "text": "Vicino a un attraversamento ferroviario senza barriere c'è la croce di Sant'Andrea, che indica l'obbligo di fermarsi alla striscia di arresto.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 2",
+      "quote": "deve essere usato per presegnalare ogni attraversamento ferroviario privo di barriere. Nelle immediate vicinanze dell'attraversamento deve essere apposto il segnale CROCE DI S. ANDREA (fig. II.10/a) che indica l'obbligo di fermarsi in corrispondenza dell'apposita striscia di arresto."
+    },
+    {
+      "id": "sip-attr-def",
+      "text": "L'attraversamento pedonale è una parte della carreggiata, segnalata e organizzata, dove i pedoni che passano da un lato all'altro della strada hanno la precedenza sui veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 3",
+      "quote": "ATTRAVERSAMENTO PEDONALE: parte della carreggiata, opportunamente segnalata ed organizzata, sulla quale i pedoni in transito dall'uno all'altro lato della strada godono della precedenza rispetto ai veicoli."
+    },
+    {
+      "id": "sip-attr-precedenza",
+      "text": "Agli attraversamenti pedonali i conducenti devono dare la precedenza ai pedoni che stanno per attraversare o hanno iniziato l'attraversamento.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 11",
+      "quote": "In corrispondenza degli attraversamenti pedonali i conducenti dei veicoli devono dare la precedenza ai pedoni che si accingono ad attraversare la strada o che hanno iniziato l'attraversamento"
+    },
+    {
+      "id": "sip-isola-def",
+      "text": "L'isola di canalizzazione (o di traffico) è una parte della strada delimitata e non transitabile, che serve a incanalare le correnti di traffico.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 27-28",
+      "quote": "ISOLA DI CANALIZZAZIONE: parte della strada, opportunamente delimitata e non transitabile, destinata a incanalare le correnti di traffico. … ISOLA DI TRAFFICO: cfr. ISOLA DI CANALIZZAZIONE."
+    },
+    {
+      "id": "sip-salvagente",
+      "text": "Il salvagente è una parte della strada, rialzata o delimitata e protetta, per il riparo e la sosta dei pedoni agli attraversamenti pedonali o alle fermate dei trasporti collettivi.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 45",
+      "quote": "SALVAGENTE: parte della strada, rialzata o opportunamente delimitata e protetta, destinata al riparo ed alla sosta dei pedoni, in corrispondenza di attraversamenti pedonali o di fermate dei trasporti collettivi."
+    },
+    {
+      "id": "sip-passo-sosta",
+      "text": "La sosta è vietata allo sbocco dei passi carrabili.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. a",
+      "quote": "La sosta di un veicolo è inoltre vietata: … allo sbocco dei passi carrabili"
+    },
+    {
+      "id": "cz-centro",
+      "text": "Il centro abitato è un insieme di edifici, delimitato lungo le vie di accesso dai segnali di inizio e fine, formato da non meno di venticinque fabbricati.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 8",
+      "quote": "CENTRO ABITATO: insieme di edifici, delimitato lungo le vie di accesso dagli appositi segnali di inizio e fine. … costituito da non meno di venticinque fabbricati"
+    },
+    {
+      "id": "cz-ztl",
+      "text": "La zona a traffico limitato è un'area in cui l'accesso e la circolazione dei veicoli sono limitati a ore prestabilite o a particolari categorie di utenti e di veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 54",
+      "quote": "ZONA A TRAFFICO LIMITATO: area in cui l'accesso e la circolazione veicolare sono limitati ad ore prestabilite o a particolari categorie di utenti e di veicoli."
+    },
+    {
+      "id": "cz-area-pedonale",
+      "text": "L'area pedonale è vietata alla circolazione dei veicoli, tranne quelli in servizio di emergenza, le biciclette e i veicoli al servizio di persone con capacità motorie limitate, con eventuali deroghe per veicoli a emissioni zero assimilabili alle biciclette per ingombro e velocità.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 2",
+      "quote": "Area pedonale: zona interdetta alla circolazione dei veicoli, salvo quelli in servizio di emergenza, i velocipedi e i veicoli al servizio di persone con limitate o impedite capacità motorie, nonché eventuali deroghe per i veicoli ad emissioni zero aventi ingombro e velocità tali da poter essere assimilati ai velocipedi."
+    },
+    {
+      "id": "cm-ciclomotore",
+      "text": "I ciclomotori sono veicoli a motore a due o tre ruote, con motore fino a 50 cm³ se termico o fino a 4.000 watt se elettrico, capaci di andare su strada orizzontale fino a 45 km/h.",
+      "source": "cds-art-52",
+      "ref": "art. 52 c. 1",
+      "quote": "I ciclomotori sono veicoli a motore a due o tre ruote aventi le seguenti caratteristiche: … motore di cilindrata non superiore a 50 cm, se termico , o avente potenza non superiore a 4.000 watt, se ad alimentazione elettrica; … capacità di sviluppare su strada orizzontale una velocità fino a 45 Km/h"
+    },
+    {
+      "id": "cm-oltre-limite",
+      "text": "Se superano il limite di una delle caratteristiche del ciclomotore, questi veicoli sono considerati motoveicoli.",
+      "source": "cds-art-52",
+      "ref": "art. 52 c. 4",
+      "quote": "Detti veicoli, qualora superino il limite stabilito per una delle caratteristiche indicate nei commi 1 e 2, sono considerati motoveicoli."
+    },
+    {
+      "id": "cm-motociclo",
+      "text": "I motoveicoli sono veicoli a motore a due, tre o quattro ruote; tra questi i motocicli sono veicoli a due ruote per il trasporto di non più di due persone, compreso il conducente.",
+      "source": "cds-art-53",
+      "ref": "art. 53 c. 1 lett. a",
+      "quote": "I motoveicoli sono veicoli a motore, a due, tre o quattro ruote, e si distinguono in: … motocicli: veicoli a due ruote destinati al trasporto di persone, in numero non superiore a due compreso il conducente"
+    },
+    {
+      "id": "cm-triciclo",
+      "text": "La categoria L5e comprende veicoli a tre ruote simmetriche con motore termico oltre 50 cc o velocità massima di costruzione oltre 45 km/h.",
+      "source": "cds-art-47",
+      "ref": "art. 47 c. 2 lett. a",
+      "quote": "categoria L5e: veicoli a tre ruote simmetriche rispetto all'asse longitudinale mediano, la cilindrata del cui motore (se si tratta di motore termico) supera i 50 cc o la cui velocità massima di costruzione (qualunque sia il sistema di propulsione) supera i 45 km/h"
+    },
+    {
+      "id": "cm-quad-leggero",
+      "text": "I quadricicli leggeri hanno massa a vuoto fino a 350 kg, velocità massima per costruzione fino a 45 km/h e motore ad accensione comandata fino a 50 cm³, e seguono le prescrizioni tecniche dei ciclomotori a tre ruote.",
+      "source": "cds-art-47",
+      "ref": "art. 47 c. 2 lett. a",
+      "quote": "categoria L6e: quadricicli leggeri, la cui massa a vuoto è inferiore o pari a 350 kg … la cui velocità massima per costruzione è inferiore o uguale a 45 km/h e la cui cilindrata del motore è inferiore o pari a 50 cm … per i motori ad accensione comandata … Tali veicoli sono conformi alle prescrizioni tecniche applicabili ai ciclomotori a tre ruote della categoria L2e"
+    },
+    {
+      "id": "cm-patente-am",
+      "text": "La patente AM abilita alla guida dei ciclomotori a due e tre ruote e dei quadricicli leggeri.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. a",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … a) AM: … ciclomotori a due ruote (categoria L1e) … veicoli a tre ruote (categoria L2e) … quadricicli leggeri la cui massa a vuoto è inferiore o pari a 350 kg (categoria L6e)"
+    },
+    {
+      "id": "cm-patente-b1",
+      "text": "La patente B1 abilita alla guida dei quadricicli diversi da quelli leggeri.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. e",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … quadricicli leggeri la cui massa a vuoto è inferiore o pari a 350 kg (categoria L6e) … B1: quadricicli diversi da quelli di cui alla lettera a), numero 3)"
+    },
+    {
+      "id": "av-autoveicoli",
+      "text": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1",
+      "quote": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli, e si distinguono in:"
+    },
+    {
+      "id": "av-autovettura",
+      "text": "Le autovetture sono autoveicoli per il trasporto di persone con al massimo nove posti, compreso quello del conducente.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1 lett. a",
+      "quote": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli, e si distinguono in: … autovetture: veicoli destinati al trasporto di persone, aventi al massimo nove posti, compreso quello del conducente"
+    },
+    {
+      "id": "av-agricole",
+      "text": "Le macchine agricole sono a ruote o a cingoli e possono circolare su strada per il proprio trasferimento e per il trasporto di prodotti per conto delle aziende agricole e forestali.",
+      "source": "cds-art-57",
+      "ref": "art. 57 c. 1",
+      "quote": "Le macchine agricole sono macchine a ruote o a cingoli destinate a essere impiegate nelle attività … possono, in quanto veicoli, circolare su strada: … per il proprio trasferimento; … per il trasporto, per conto delle aziende agricole e forestali, di prodotti"
+    },
+    {
+      "id": "av-velocita",
+      "text": "Macchine agricole e macchine operatrici non possono superare i 40 km/h su pneumatici e i 15 km/h negli altri casi.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 3 lett. c",
+      "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate: … macchine agricole e macchine operatrici: 40 km/h se montati su pneumatici o su altri sistemi equipollenti; 15 km/h in tutti gli altri casi"
+    },
+    {
+      "id": "rc-rimorchi",
+      "text": "I rimorchi sono veicoli destinati a essere trainati dagli autoveicoli; gli autosnodati ne sono esclusi.",
+      "source": "cds-art-56",
+      "ref": "art. 56 c. 1",
+      "quote": "I rimorchi sono veicoli destinati ad … essere trainati dagli autoveicoli … con esclusione degli autosnodati"
+    },
+    {
+      "id": "rc-caravan",
+      "text": "Tra i rimorchi ci sono i caravan, con speciale carrozzeria e attrezzati per l'alloggio esclusivamente a veicolo fermo, e, come categoria diversa, i rimorchi per attrezzature turistiche e sportive.",
+      "source": "cds-art-56",
+      "ref": "art. 56 c. 2 lett. e-f",
+      "quote": "I rimorchi si distinguono in: … caravan: rimorchi ad un asse o a due assi posti a distanza non superiore ad un metro, aventi speciale carrozzeria ed attrezzati per essere adibiti ad alloggio esclusivamente a veicolo fermo; … rimorchi per trasporto di attrezzature turistiche e sportive"
+    },
+    {
+      "id": "rc-camper",
+      "text": "Le autocaravan sono autoveicoli con speciale carrozzeria.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1 lett. m",
+      "quote": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli, e si distinguono in: … autocaravan: veicoli aventi una speciale carrozzeria"
+    },
+    {
+      "id": "rc-strisce",
+      "text": "Autoveicoli, rimorchi e semirimorchi per trasporto di cose oltre 3,5 t devono avere strisce retroriflettenti posteriori e laterali.",
+      "source": "cds-art-72",
+      "ref": "art. 72 c. 2-bis",
+      "quote": "Durante la circolazione, gli autoveicoli, i rimorchi ed i semirimorchi adibiti al trasporto di cose … con massa complessiva a pieno carico superiore a 3,5 t., devono altresì essere equipaggiati con strisce posteriori e laterali retroriflettenti."
+    },
+    {
+      "id": "rc-merci-pericolose",
+      "text": "Sui veicoli che trasportano merci pericolose sono prescritti pannelli di segnalazione: chi non li ha o non li sistema correttamente è sanzionato.",
+      "source": "cds-art-168",
+      "ref": "art. 168 c. 9",
+      "quote": "Chiunque viola le prescrizioni fissate dal comma 2 … alla presenza o alla corretta sistemazione dei pannelli di segnalazione e alle etichette di pericolo collocate sui veicoli, sulle cisterne, sui contenitori e sui colli che contengono merci pericolose … è soggetto alla sanzione amministrativa"
+    },
+    {
+      "id": "rc-sporgente",
+      "text": "La sporgenza longitudinale del carico va segnalata con uno o due pannelli quadrangolari retroriflettenti posti alle estremità della sporgenza.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 6",
+      "quote": "In ogni caso la sporgenza longitudinale deve essere segnalata mediante uno o due speciali pannelli quadrangolari, rivestiti di materiale retroriflettente, posti alle estremità della sporgenza"
+    },
+    {
+      "id": "cc-principio",
+      "text": "Gli utenti della strada devono comportarsi in modo da non essere un pericolo o un intralcio per la circolazione e da salvaguardare la sicurezza stradale.",
+      "source": "cds-art-140",
+      "ref": "art. 140 c. 1",
+      "quote": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione ed in modo che sia in ogni caso salvaguardata la sicurezza stradale."
+    },
+    {
+      "id": "cc-incrocio-libero",
+      "text": "È vietato entrare in un incrocio o in un attraversamento di linee tramviarie se non si può proseguire e liberare in breve tempo l'area, per lasciar passare i veicoli che arrivano da altre direzioni.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 7",
+      "quote": "È vietato impegnare una intersezione o un attraversamento di linee … tramviarie quando il conducente non ha la possibilità di proseguire e sgombrare in breve tempo l'area di manovra in modo da consentire il transito dei veicoli provenienti da altre direzioni."
+    },
+    {
+      "id": "cc-distanza",
+      "text": "Durante la marcia si deve tenere dal veicolo che precede una distanza di sicurezza che garantisca di fermarsi in tempo ed eviti collisioni.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    },
+    {
+      "id": "cc-segnaletica",
+      "text": "Su tutte le strade è vietato danneggiare, spostare, rimuovere o imbrattare la segnaletica stradale.",
+      "source": "cds-art-15",
+      "ref": "art. 15 c. 1 lett. b",
+      "quote": "Su tutte le strade e loro pertinenze è vietato: … danneggiare, spostare, rimuovere o imbrattare la segnaletica stradale"
+    },
+    {
+      "id": "cc-gettare",
+      "text": "Su tutte le strade è vietato gettare qualsiasi cosa dai veicoli in movimento.",
+      "source": "cds-art-15",
+      "ref": "art. 15 c. 1 lett. i",
+      "quote": "Su tutte le strade e loro pertinenze è vietato: … gettare dai veicoli in movimento qualsiasi cosa."
+    },
+    {
+      "id": "cc-gare",
+      "text": "Il conducente non deve gareggiare in velocità.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 5",
+      "quote": "Il conducente non deve gareggiare in velocità."
+    },
+    {
+      "id": "pf-principio",
+      "text": "Gli utenti della strada devono comportarsi in modo da non essere un pericolo o un intralcio per la circolazione e da salvaguardare la sicurezza stradale.",
+      "source": "cds-art-140",
+      "ref": "art. 140 c. 1",
+      "quote": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione ed in modo che sia in ogni caso salvaguardata la sicurezza stradale."
+    },
+    {
+      "id": "pf-anziani",
+      "text": "I conducenti devono prevenire le situazioni di pericolo che possono nascere da comportamenti scorretti o maldestri di bambini o anziani, quando è ragionevole prevederli.",
+      "source": "cds-art-191",
+      "ref": "art. 191 c. 3",
+      "quote": "I conducenti devono fermarsi quando … e devono comunque prevenire situazioni di pericolo che possano derivare da comportamenti scorretti o maldestri di bambini o di anziani, quando sia ragionevole prevederli in relazione alla situazione di fatto."
+    },
+    {
+      "id": "pf-invalidi",
+      "text": "I conducenti devono fermarsi quando una persona invalida con ridotte capacità motorie o su carrozzella, con il bastone bianco, accompagnata da un cane guida, o sordocieca con il bastone bianco-rosso, attraversa la carreggiata o sta per attraversarla.",
+      "source": "cds-art-191",
+      "ref": "art. 191 c. 3",
+      "quote": "I conducenti devono fermarsi quando una persona invalida con ridotte capacità motorie o su carrozzella, o munita di bastone bianco, o accompagnata da cane guida, o munita di bastone bianco-rosso in caso di persona sordo-cieca, o comunque altrimenti riconoscibile, attraversa la carreggiata o si accinge ad attraversarla"
+    },
+    {
+      "id": "pf-scivoli",
+      "text": "La sosta è vietata in corrispondenza degli scivoli o dei raccordi tra marciapiedi e carreggiata usati dai veicoli per persone invalide.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. g",
+      "quote": "La sosta di un veicolo è inoltre vietata: … negli spazi riservati alla fermata o alla sosta dei veicoli per persone invalide di cui all'art. 188 e in corrispondenza degli scivoli o dei raccordi tra i marciapiedi, rampe o corridoi di transito e la carreggiata utilizzati dagli stessi veicoli"
+    },
+    {
+      "id": "ba-incertezza",
+      "text": "Il conducente deve ridurre la velocità e, se occorre, fermarsi vicino agli attraversamenti pedonali e quando i pedoni sul suo percorso tardano a scansarsi o danno segni di incertezza.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 4",
+      "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi quando riesce malagevole l'incrocio con altri veicoli, in prossimità degli attraversamenti pedonali e, in ogni caso, quando i pedoni che si trovino sul percorso tardino a scansarsi o diano segni di incertezza"
+    },
+    {
+      "id": "ba-scuole",
+      "text": "Il conducente deve regolare la velocità vicino alle scuole o ad altri luoghi frequentati da bambini indicati dagli appositi segnali.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "In particolare, il conducente deve regolare la velocità … in prossimità delle intersezioni e delle scuole o di altri luoghi frequentati da fanciulli indicati dagli appositi segnali"
+    },
+    {
+      "id": "ba-bambini",
+      "text": "I conducenti devono prevenire le situazioni di pericolo che possono nascere da comportamenti scorretti o maldestri di bambini o anziani, quando è ragionevole prevederli.",
+      "source": "cds-art-191",
+      "ref": "art. 191 c. 3",
+      "quote": "I conducenti devono fermarsi quando … e devono comunque prevenire situazioni di pericolo che possano derivare da comportamenti scorretti o maldestri di bambini o di anziani, quando sia ragionevole prevederli in relazione alla situazione di fatto."
+    },
+    {
+      "id": "ba-bici",
+      "text": "I veicoli a motore devono sorpassare le biciclette con un adeguato distanziamento laterale, per la loro ridotta stabilità, mantenendo dove la strada lo consente almeno 1,5 metri.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 9-bis",
+      "quote": "Il sorpasso dei velocipedi da parte dei veicoli a motore deve essere effettuato con adeguato distanziamento laterale in funzione della velocità rispettiva e dell'ingombro del veicolo a motore, per tener conto della ridotta stabilità dei velocipedi, mantenendo, ove le condizioni della strada lo consentano, la distanza di sicurezza di almeno 1,5 metri."
+    },
+    {
+      "id": "ba-taxi",
+      "text": "La sosta è vietata negli spazi riservati allo stazionamento dei veicoli in servizio di piazza.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. d",
+      "quote": "La sosta di un veicolo è inoltre vietata: … negli spazi riservati allo stazionamento dei veicoli in servizio di piazza"
+    }
+  ]
+}

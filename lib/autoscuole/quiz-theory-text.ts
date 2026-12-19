@@ -185,7 +185,20 @@ export function normalizeForQuote(s: string): string {
 
 /** La citazione compare letteralmente (a meno di spazi, accenti e apostrofi) nello snapshot? */
 export function quoteFoundIn(quote: string, snapshot: string): boolean {
-  const q = normalizeForQuote(quote).replace(/^[\s.,;:…"]+|[\s.,;:…"]+$/g, '');
-  if (q.length < 12) return false;
-  return normalizeForQuote(snapshot).includes(q);
+  // Piano 008: una citazione può avere più pezzi separati da « … » o «[…]»
+  // (es. il soggetto e, più avanti, il verbo che regge la regola). Ogni pezzo
+  // deve comparire, nell'ordine, e il primo essere lungo almeno 12 caratteri.
+  const text = normalizeForQuote(snapshot);
+  const pieces = quote
+    .split(/\s*\[…\]\s*|\s+(?:…|\.\.\.)\s+/)
+    .map((p) => normalizeForQuote(p).replace(/^[\s.,;:…"]+|[\s.,;:…"]+$/g, ''))
+    .filter(Boolean);
+  if (!pieces.length || pieces[0].length < 12 || pieces.some((p) => p.length < 4)) return false;
+  let from = 0;
+  for (const p of pieces) {
+    const at = text.indexOf(p, from);
+    if (at < 0) return false;
+    from = at + p.length;
+  }
+  return true;
 }

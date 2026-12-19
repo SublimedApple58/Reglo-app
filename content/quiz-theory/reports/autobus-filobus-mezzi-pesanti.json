@@ -1,59 +1,96 @@
 {
-  "gate": "gate-v1",
+  "gate": "gate-v2",
+  "topicSlug": "autobus-filobus-mezzi-pesanti",
+  "checkedAt": "2026-12-18T17:20:40.483Z",
+  "blocksHash": "f021324960e50af075740ae0e126adcd6a51e6784a65975d990ad6d47787589a",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
-  "quotes": {
-    "found": 3,
-    "items": [
-      {
-        "ref": "CdS art. 145 c. 2",
-        "found": true,
-        "index": 2,
-        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
-        "source": "cds-art-145",
-        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32"
-      },
-      {
-        "ref": "CdS art. 145 c. 3",
-        "found": true,
-        "index": 4,
-        "quote": "Negli attraversamenti di linee ferroviarie e tramviarie i conducenti hanno l'obbligo di dare la precedenza ai veicoli circolanti su rotaie, salvo diversa segnalazione.",
-        "source": "cds-art-145",
-        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32"
-      },
-      {
-        "ref": "CdS art. 154 c. 3 lett. a",
-        "found": true,
-        "index": 6,
-        "quote": "per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata",
-        "source": "cds-art-154",
-        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e"
-      }
-    ],
-    "total": 3
-  },
-  "support": {
-    "ok": 3,
-    "total": 3,
-    "notSupported": []
-  },
-  "failures": [],
-  "checkedAt": "2026-12-17T00:05:20.246Z",
   "questions": {
     "ok": 56,
     "total": 56,
+    "threshold": 0.9,
     "misses": []
   },
-  "structure": [],
-  "topicSlug": "autobus-filobus-mezzi-pesanti",
-  "blocksHash": "017a5ed18ffb7e89365ac53c922517ac4a54982a6fa33c8963882ccf189a1af6",
-  "verifiedBy": "openai:gpt-5.5-2026-04-23/verifier-v3",
-  "hintOverlap": {
-    "examples": [],
-    "sharedEightWordSequences": 0
+  "quotes": {
+    "found": 6,
+    "total": 6,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 2",
+        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "ab-destra"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 3",
+        "quote": "Negli attraversamenti di linee ferroviarie e tramviarie i conducenti hanno l'obbligo di dare la precedenza ai veicoli circolanti su rotaie, salvo diversa segnalazione.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "ab-rotaie"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 1",
+        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "ab-prudenza"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. a",
+        "quote": "I conducenti devono, altresì: … per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "ab-svolta-destra"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. b",
+        "quote": "I conducenti devono, altresì: … per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "ab-svolta-sinistra"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
   },
+  "support": {
+    "ok": 5,
+    "total": 5,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2529 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
   "verifierUsage": {
-    "calls": 6,
-    "inputTokens": 12583,
-    "outputTokens": 3368
+    "calls": 3,
+    "inputTokens": 20538,
+    "outputTokens": 3511,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1418
   }
 }

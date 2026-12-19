@@ -1,0 +1,148 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "incroci-con-strade-secondarie",
+  "checkedAt": "2026-12-18T21:00:39.506Z",
+  "blocksHash": "9687736f7090915adc54ebe1255926382645e5aca04afc564f7d5501c8e8894e",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 39,
+    "total": 39,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 12,
+    "total": 12,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-112",
+        "ref": "art. 112 c. 1",
+        "quote": "Il segnale INTERSEZIONE CON DIRITTO DI PRECEDENZA (fig. II.43/a) deve essere usato sulle strade extraurbane e, ove ritenuto necessario, su quelle urbane, per presegnalare una intersezione con strade subordinate.",
+        "textHash": "7f4d9cedf92a8145a69197ca0752f65c9130d01e37f64b5e69186442a2f6f129",
+        "found": true,
+        "claim": "iss-presegnala"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-105",
+        "ref": "art. 105 c. 1 classe II",
+        "quote": "II) quelli che indicano agli utenti che, nelle intersezioni e confluenze di traiettorie, i conducenti che provengono da altre strade o in senso opposto hanno l'obbligo di dare la precedenza e che comprendono i segnali di: g) intersezione con diritto di precedenza (art. 112)",
+        "textHash": "bfdf2768d14c9943ec4715dcb88084a14e159cae95c720ecd6b42fb66bb55799",
+        "found": true,
+        "claim": "iss-classe"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-112",
+        "ref": "art. 112 c. 3",
+        "quote": "Sulle strade subordinate devono essere installati i segnali che indicano l'obbligo di dare la precedenza … o di fermarsi e dare la precedenza.",
+        "textHash": "7f4d9cedf92a8145a69197ca0752f65c9130d01e37f64b5e69186442a2f6f129",
+        "found": true,
+        "claim": "iss-subordinate"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-112",
+        "ref": "art. 112 c. 2",
+        "quote": "Il segnale prevede due varianti qualora la strada subordinata si immetta solo da destra (fig. II.43/b) o da sinistra (fig. II.43/c) denominata INTERSEZIONE A",
+        "textHash": "7f4d9cedf92a8145a69197ca0752f65c9130d01e37f64b5e69186442a2f6f129",
+        "found": true,
+        "claim": "iss-a-t"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-112",
+        "ref": "art. 112 c. 2",
+        "quote": "ed altre due varianti denominate CONFLUENZA, qualora la strada subordinata si immetta con corsia di accelerazione da destra (fig. II.43/d) o da sinistra (fig. II.43/e).",
+        "textHash": "7f4d9cedf92a8145a69197ca0752f65c9130d01e37f64b5e69186442a2f6f129",
+        "found": true,
+        "claim": "iss-confluenza"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-105",
+        "ref": "art. 105 c. 4",
+        "quote": "g) intersezione con diritto di precedenza (art. 112), … I segnali di precedenza di cui al comma 1, classe I, lettera d), e classe II, lettera g), devono essere installati con il rispetto delle distanze di cui all'articolo 81, comma 7",
+        "textHash": "bfdf2768d14c9943ec4715dcb88084a14e159cae95c720ecd6b42fb66bb55799",
+        "found": true,
+        "claim": "iss-distanza"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-81",
+        "ref": "art. 81 c. 7",
+        "quote": "7. I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato.",
+        "textHash": "db692a7d04481b704738c5d5aa1c07dc8e960c0ffa12edbb38a8988bed2e96aa",
+        "found": true,
+        "claim": "iss-150"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-81",
+        "ref": "art. 81 c. 9",
+        "quote": "I segnali DARE PRECEDENZA (art.106) e FERMARSI E DARE PRECEDENZA (art. 107) devono essere posti in prossimità del limite della carreggiata della strada che gode del diritto di precedenza e comunque a distanza non superiore a 25 m da esso fuori dai centri abitati",
+        "textHash": "db692a7d04481b704738c5d5aa1c07dc8e960c0ffa12edbb38a8988bed2e96aa",
+        "found": true,
+        "claim": "iss-25"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-2",
+        "ref": "art. 2 c. 3 lett. A",
+        "quote": "A - AUTOSTRADA: strada extraurbana o urbana a carreggiate indipendenti … priva di intersezioni a raso",
+        "textHash": "af7a909191c0cb6e2b8a87517e064fbeb326d6383e34a6e116298f49fe73f88c",
+        "found": true,
+        "claim": "iss-autostrada"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 1",
+        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "iss-prudenza"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-43",
+        "ref": "art. 43 c. 2",
+        "quote": "Le prescrizioni date mediante segnalazioni eseguite dagli agenti annullano ogni altra prescrizione data a mezzo della segnaletica stradale",
+        "textHash": "92924c2690198800fb3cfe3838325551daed98f868c3f6a8eaf9f8e8e69152af",
+        "found": true,
+        "claim": "iss-agente"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 14,
+    "total": 14,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 22860,
+    "outputTokens": 4523,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1689
+  }
+}

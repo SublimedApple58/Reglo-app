@@ -1,0 +1,94 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "catene-o-pneumatici-invernali",
+  "checkedAt": "2026-12-18T20:22:02.792Z",
+  "blocksHash": "60ac052d88c030afbb14390b274af9e4b366edc02b892172b9ea0747df2d8a94",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 10,
+    "total": 10,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 6,
+    "total": 6,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 8",
+        "quote": "Il segnale CATENE PER NEVE OBBLIGATORIE (fig. II.87) deve essere usato per indicare l'obbligo di circolare, a partire dal punto di impianto del segnale, con catene da neve o con pneumatici invernali.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "cat-obbligo"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-6",
+        "ref": "art. 6 c. 4 lett. e",
+        "quote": "L'ente proprietario della strada può, con l'ordinanza di cui all'art. 5, comma 3: … e) prescrivere che i veicoli siano muniti ovvero abbiano a bordo mezzi antisdrucciolevoli o pneumatici invernali idonei alla marcia su neve o su ghiaccio;",
+        "textHash": "31e3d980ce4bbbe897ad72b19e849c5cd75bfc2c5d21170a9cfdc00fc021e1f0",
+        "found": true,
+        "claim": "cat-neve"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-192",
+        "ref": "art. 192 c. 3",
+        "quote": "ordinare ai conducenti dei veicoli sprovvisti di mezzi antisdrucciolevoli, quando questi siano prescritti, di fermarsi o di proseguire la marcia con l'osservanza di specifiche cautele.",
+        "textHash": "2553bb5ea2d61a1b66bafd095177c3e49ae6498f54203eed58fb05347e23cadd",
+        "found": true,
+        "claim": "cat-polizia"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 1 lett. f",
+        "quote": "I segnali di obbligo generico sono: … f) CATENE PER NEVE OBBLIGATORIE;",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "cat-generico"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-121",
+        "ref": "art. 121 c. 1-2",
+        "quote": "I segnali di obbligo sono di forma circolare … Quelli generici hanno fondo blu e simbolo bianco",
+        "textHash": "7a9fc44d76e5059992d435971ac5c83a94ebb97738d5803c8f6f276da6806c4f",
+        "found": true,
+        "claim": "cat-forma"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 6,
+    "total": 6,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 12912,
+    "outputTokens": 1239,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0608
+  }
+}

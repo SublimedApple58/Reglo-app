@@ -1,0 +1,158 @@
+{
+  "topicSlug": "precedenza-nel-senso-unico-alternato",
+  "chapterNumber": 5,
+  "title": "Precedenza nel senso unico alternato",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 105, 110, 114; CdS artt. 39, 41, 43, 140 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 05019, 05020 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "psa-diritto",
+      "text": "Il segnale diritto di precedenza nei sensi unici alternati si usa vicino alle strettoie a senso unico alternato per indicare che si ha la precedenza di passaggio rispetto ai veicoli che arrivano in senso opposto.",
+      "source": "reg-art-114",
+      "ref": "art. 114 c. 1",
+      "quote": "Il segnale DIRITTO DI PRECEDENZA NEI SENSI UNICI ALTERNATI (fig. … deve essere usato in prossimità delle strettoie nelle quali è istituito il senso unico alternato ai sensi dell'articolo 110 per indicare all'utente che ha precedenza di passaggio rispetto ai veicoli provenienti nel senso opposto di marcia"
+    },
+    {
+      "id": "psa-classe",
+      "text": "Il diritto di precedenza nei sensi unici alternati è tra i segnali che indicano che i conducenti che arrivano in senso opposto hanno l'obbligo di dare la precedenza.",
+      "source": "reg-art-105",
+      "ref": "art. 105 c. 1",
+      "quote": "II) quelli che indicano agli utenti che, nelle intersezioni e confluenze di traiettorie, i conducenti che provengono da altre strade o in senso opposto hanno l'obbligo di dare la precedenza e che comprendono i segnali di: … i) diritto di precedenza nei sensi unici alternati (art. 114)"
+    },
+    {
+      "id": "psa-strettoia",
+      "text": "Il senso unico alternato si stabilisce nelle strettoie, permanenti o temporanee, quando le dimensioni delle corsie e dei veicoli lo rendono necessario.",
+      "source": "reg-art-110",
+      "ref": "art. 110 c. 1",
+      "quote": "strettoie permanenti o temporanee nelle quali, per le limitate dimensioni delle corsie e tenuto conto dell'andamento planimetrico della strada, nonché del tipo e delle dimensioni dei veicoli ai quali è consentito il transito, si renda necessario stabilire il senso unico di marcia alternato"
+    },
+    {
+      "id": "psa-dare-opposto",
+      "text": "Il segnale dare precedenza nei sensi unici alternati prescrive di dare la precedenza al traffico che arriva in senso inverso.",
+      "source": "reg-art-110",
+      "ref": "art. 110 c. 1",
+      "quote": "Il segnale DARE PRECEDENZA NEI SENSI UNICI ALTERNATI (fig. … Il segnale prescrive all'utente di dare la precedenza alla corrente di traffico proveniente in senso inverso"
+    },
+    {
+      "id": "psa-prescrizione",
+      "text": "I segnali di precedenza fanno parte dei segnali di prescrizione, accanto a quelli di divieto.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. B",
+      "quote": "B) segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: a) segnali di precedenza; b) segnali di divieto"
+    },
+    {
+      "id": "psa-sicurezza",
+      "text": "Chi usa la strada deve comportarsi in modo da non costituire pericolo per la circolazione e da salvaguardare in ogni caso la sicurezza stradale.",
+      "source": "cds-art-140",
+      "ref": "art. 140 c. 1",
+      "quote": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione ed in modo che sia in ogni caso salvaguardata la sicurezza stradale"
+    },
+    {
+      "id": "psa-semaforo",
+      "text": "Nelle strettoie a senso unico alternato con imbocchi non visibili l'uno dall'altro o distanti più di 50 m si mette un semaforo; in certi casi al posto del semaforo può esserci personale che regola il passaggio a mano.",
+      "source": "reg-art-110",
+      "ref": "art. 110 c. 3",
+      "quote": "Nelle strettoie con il senso unico alternato ed i cui imbocchi non sono visibili uno dall'altro o che distino più di 50 m, si deve porre in opera un impianto semaforico funzionante per l'intera giornata. … in luogo del semaforo può essere disposto un servizio di segnalamento manuale"
+    },
+    {
+      "id": "psa-luci",
+      "text": "Nel semaforo la luce rossa significa arresto e la luce verde via libera.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 2",
+      "quote": "rosso, con significato di arresto; … verde, con significato di via libera"
+    },
+    {
+      "id": "psa-giallo-lamp",
+      "text": "Con la luce gialla lampeggiante si può procedere a moderata velocità e con particolare prudenza, rispettando le norme di precedenza.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 17",
+      "quote": "In presenza di una luce gialla lampeggiante, di cui al comma 1, lettera i), i veicoli possono procedere purché a moderata velocità e con particolare prudenza, rispettando le norme di precedenza"
+    },
+    {
+      "id": "psa-spento",
+      "text": "Se il semaforo è spento, il conducente deve procedere a minima velocità e con particolare prudenza.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 18",
+      "quote": "Qualora per avaria o per altre cause una lanterna semaforica veicolare di qualsiasi tipo sia spenta o presenti indicazioni anomale, il conducente ha l'obbligo di procedere a minima velocità e di usare particolare prudenza"
+    },
+    {
+      "id": "psa-agente",
+      "text": "Le segnalazioni degli agenti del traffico vanno rispettate subito e annullano ogni altra prescrizione della segnaletica stradale.",
+      "source": "cds-art-43",
+      "ref": "art. 43 c. 1-2",
+      "quote": "Gli utenti della strada sono tenuti ad ottemperare senza indugio alle segnalazioni degli agenti preposti alla regolazione del traffico … Le prescrizioni date mediante segnalazioni eseguite dagli agenti annullano ogni altra prescrizione data a mezzo della segnaletica stradale"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Davanti a te c'è una strettoia dove passa una sola fila di veicoli: si va a turno, un senso alla volta. Il quadrato blu con la freccia bianca in su ti dice che il turno è tuo: hai la precedenza su chi arriva di fronte, dal senso opposto."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/053.gif",
+      "name": "Diritto di precedenza nei sensi unici alternati (quadrato blu, freccia bianca in su e freccia rossa in giù)",
+      "explanation": "Lo trovi vicino a una strettoia a senso unico alternato: hai la precedenza sui veicoli che arrivano in senso opposto."
+    },
+    {
+      "type": "heading",
+      "text": "Passa, ma con cautela"
+    },
+    {
+      "type": "text",
+      "text": "Avere la precedenza non vuol dire buttarti dentro. Prima di entrare guarda l'altro imbocco e accertati che chi viene di fronte si sia fermato e ti stia dando la precedenza. Solo allora percorri la strettoia, sempre con cautela: chi arriva dall'altra parte potrebbe non aver visto il suo segnale."
+    },
+    {
+      "type": "text",
+      "text": "La strada non è a senso unico e il segnale non segna l'inizio del doppio senso: è a doppio senso, e solo nella strettoia si passa a turno. Non ha niente a che fare con divieti di svolta o di inversione di marcia: è un segnale di precedenza."
+    },
+    {
+      "type": "heading",
+      "text": "Il segnale dall'altra parte"
+    },
+    {
+      "type": "text",
+      "text": "Chi arriva di fronte vede il cerchio rosso con le due frecce: deve dare la precedenza a te. Se hai davanti quel cerchio rosso, invece, sei tu che la dai."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/045.gif",
+      "name": "Dare precedenza nei sensi unici alternati (cerchio rosso, freccia rossa in su e freccia nera in giù)",
+      "explanation": "Prescrive a chi lo vede di dare la precedenza ai veicoli che arrivano in senso inverso nella strettoia a senso unico alternato."
+    },
+    {
+      "type": "heading",
+      "text": "Con semaforo o agente"
+    },
+    {
+      "type": "text",
+      "text": "Se la strettoia è lunga o l'altro imbocco non si vede, c'è un semaforo o personale che regola i turni. Quando il semaforo funziona comanda lui: col verde passi e hai la precedenza, col rosso ti fermi anche se hai il quadrato blu. Se è spento o col giallo lampeggiante torna a valere il segnale: la precedenza è tua, ma passa piano e con prudenza."
+    },
+    {
+      "type": "text",
+      "text": "Sopra tutto c'è l'agente del traffico: se col rosso ti fa passare, passi; se col verde o col semaforo spento ti ferma, ti fermi e lasci passare gli altri."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Quadrato blu con freccia bianca in su: nella strettoia la precedenza è tua.",
+        "Prima di entrare accertati che chi viene di fronte ti dia la precedenza, e passa con cautela.",
+        "Rosso: ti fermi. Verde, spento o giallo lampeggiante: la precedenza è tua.",
+        "L'agente vince su semaforo e segnale."
+      ]
+    }
+  ]
+}

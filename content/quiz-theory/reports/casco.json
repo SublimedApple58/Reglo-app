@@ -1,0 +1,122 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "casco",
+  "checkedAt": "2026-12-18T22:02:51.237Z",
+  "blocksHash": "a5e79895b0a2b7c7d8926c83ae34aa064e189b05d7b50f006c856942562f0c5a",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 40,
+    "total": 40,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 9,
+    "total": 9,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-171",
+        "ref": "art. 171 c. 1",
+        "quote": "Durante la marcia, ai conducenti e agli eventuali passeggeri di ciclomotori e motoveicoli è fatto obbligo di indossare e di tenere regolarmente allacciato un casco protettivo conforme ai tipi omologati",
+        "textHash": "6f7ff8a488f478a8bf889174e32846fffae42523eca1247edbc51b895ca1eb61",
+        "found": true,
+        "claim": "ca-obbligo"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-171",
+        "ref": "art. 171 c. 1-bis lett. a",
+        "quote": "Sono esenti dall'obbligo di cui al comma 1 i conducenti e i passeggeri: a) di ciclomotori e motoveicoli a tre o a quattro ruote dotati di carrozzeria chiusa",
+        "textHash": "6f7ff8a488f478a8bf889174e32846fffae42523eca1247edbc51b895ca1eb61",
+        "found": true,
+        "claim": "ca-carrozzeria"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-171",
+        "ref": "art. 171 c. 1-bis lett. b",
+        "quote": "Sono esenti dall'obbligo di cui al comma 1 i conducenti e i passeggeri: … di ciclomotori e motocicli a due o a tre ruote dotati di cellula di sicurezza a prova di crash, nonché di sistemi di ritenuta",
+        "textHash": "6f7ff8a488f478a8bf889174e32846fffae42523eca1247edbc51b895ca1eb61",
+        "found": true,
+        "claim": "ca-cellula"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-53",
+        "ref": "art. 53 c. 1 lett. h",
+        "quote": "I motoveicoli sono veicoli a motore, a due, tre o quattro ruote, e si distinguono in: … quadricicli a motore: veicoli a quattro ruote",
+        "textHash": "bb99138e0dc20eba3dd01c6fd1d866471aa33bd4fa9c0f03929af3d2a9fb0ef0",
+        "found": true,
+        "claim": "ca-quad"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-171",
+        "ref": "art. 171 c. 1-2",
+        "quote": "è fatto obbligo di indossare e di tenere regolarmente allacciato un casco protettivo … Chiunque viola le presenti norme è soggetto alla sanzione amministrativa del pagamento di una somma",
+        "textHash": "6f7ff8a488f478a8bf889174e32846fffae42523eca1247edbc51b895ca1eb61",
+        "found": true,
+        "claim": "ca-sanzione"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-171",
+        "ref": "art. 171 c. 3",
+        "quote": "Alla sanzione pecuniaria amministrativa prevista dal comma 2 consegue il fermo amministrativo del veicolo per sessanta giorni",
+        "textHash": "6f7ff8a488f478a8bf889174e32846fffae42523eca1247edbc51b895ca1eb61",
+        "found": true,
+        "claim": "ca-fermo"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-171",
+        "ref": "art. 171 c. 4",
+        "quote": "Chiunque importa o produce per la commercializzazione sul territorio nazionale e chi commercializza caschi protettivi per motocicli, motocarrozzette o ciclomotori di tipo non omologato e soggetto alla sanzione amministrativa",
+        "textHash": "6f7ff8a488f478a8bf889174e32846fffae42523eca1247edbc51b895ca1eb61",
+        "found": true,
+        "claim": "ca-non-omologati"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 3.1.1",
+        "quote": "impiego del casco e di ulteriore abbigliamento protettivo di altro tipo, ove prescritto",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 6.1.1",
+        "quote": "indossare correttamente il casco ed ulteriore abbigliamento protettivo di altro tipo, ove prescritto",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 7,
+    "total": 7,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2749 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 9499,
+    "outputTokens": 3324,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0874
+  }
+}

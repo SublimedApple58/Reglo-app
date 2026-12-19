@@ -1,0 +1,161 @@
+{
+  "topicSlug": "ingombro-triangolo-e-giubbotto-retroriflettente",
+  "chapterNumber": 17,
+  "title": "Triangolo di pericolo e giubbotto retroriflettente",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 72, 153, 161, 162; Regolamento artt. 357 e 358 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 17005, 17006, 17007, 17031, e per ciò che la norma salvata non dice (colore e numero dei giubbotti); figure 039 (altri pericoli) e 698 (spia delle quattro frecce) di altri argomenti. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "regole generali di comportamento in caso di incidente (collocazione dei segnali di pericolo e segnalazione dell'incidente)"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "tg-forma",
+      "text": "Il segnale mobile di pericolo è di forma triangolare, rivestito di materiale retroriflettente e munito di un sostegno che lo tiene appoggiato sulla strada in posizione pressoché verticale, perché sia visibile.",
+      "source": "cds-art-162",
+      "ref": "art. 162 c. 2",
+      "quote": "Il segnale mobile di pericolo è di forma triangolare, rivestito di materiale retroriflettente e munito di un apposito sostegno che ne consenta l'appoggio sul piano stradale in posizione pressoché verticale in modo da garantirne la visibilità."
+    },
+    {
+      "id": "tg-equipaggiamento",
+      "text": "Gli autoveicoli devono essere equipaggiati con il segnale mobile di pericolo.",
+      "source": "cds-art-72",
+      "ref": "art. 72 c. 2 lett. b",
+      "quote": "Gli autoveicoli devono altresì essere equipaggiati con: … b) segnale mobile di pericolo di cui all'art. 162"
+    },
+    {
+      "id": "tg-altri-pericoli",
+      "text": "Il segnale mobile di pericolo riproduce in dimensioni ridotte a due terzi il segnale Altri pericoli.",
+      "source": "reg-art-358",
+      "ref": "art. 358 c. 1",
+      "quote": "Il segnale mobile di pericolo indicato nell'articolo 162, comma 2, del codice , che fa parte dell'equipaggiamento dei veicoli, ai sensi dell'articolo 72, comma 2, del codice, riproduce, con dimensioni ridotte a due terzi, il tipo piccolo del segnale ALTRI PERICOLI"
+    },
+    {
+      "id": "tg-quando",
+      "text": "Fuori dei centri abitati i veicoli fermi sulla carreggiata, esclusi velocipedi, ciclomotori a due ruote e motocicli, vanno presegnalati con il segnale mobile di pericolo di notte, se mancano o non funzionano le luci posteriori di posizione o di emergenza, e anche di giorno se chi arriva da dietro non li vede a sufficiente distanza.",
+      "source": "cds-art-162",
+      "ref": "art. 162 c. 1",
+      "quote": "fuori dei centri abitati i veicoli, esclusi i velocipedi, i ciclomotori a due ruote e i motocicli, che per qualsiasi motivo siano fermi sulla carreggiata, di notte quando manchino o sianoinefficienti le luci posteriori di posizione o di emergenza e, in ogni caso, anche di giorno, quando non possono essere scorti a sufficiente distanza da coloro che sopraggiungono da tergo, devono essere presegnalati con il segnale mobile di pericolo"
+    },
+    {
+      "id": "tg-carico",
+      "text": "Anche l'ingombro della carreggiata per caduta del carico va segnalato agli utenti con il segnale di cui all'art. 162 o, in mancanza, con altri mezzi idonei.",
+      "source": "cds-art-161",
+      "ref": "art. 161 c. 1 e 3",
+      "quote": "Nel caso di ingombro della carreggiata per avaria del veicolo, per caduta del carico … l'utente deve provvedere a segnalare il pericolo o l'intralcio agli utenti mediante il segnale di cui all'art. 162 o in mancanza con altri mezzi idonei"
+    },
+    {
+      "id": "tg-cento-metri",
+      "text": "I veicoli indicati dall'art. 162 c. 1 fermi su una carreggiata fuori dei centri abitati, e ogni carico caduto su di essa, vanno presegnalati di giorno quando non sono nettamente visibili a 100 m da chi arriva da dietro.",
+      "source": "reg-art-357",
+      "ref": "art. 357 c. 1 lett. a",
+      "quote": "Tutti i veicoli indicati dall'articolo 162, comma 1, del codice, fermi su una carreggiata fuori dei centri abitati, ed ogni carico accidentalmente caduto su di essa, devono essere presegnalati … di giorno, quando il veicolo od il carico non siano nettamente visibili a una distanza di 100 m da parte del conducente di un veicolo sopraggiungente da tergo"
+    },
+    {
+      "id": "tg-distanza",
+      "text": "Il segnale va posto sulla strada dietro al veicolo o all'ostacolo, ad almeno 50 m, in modo che sia pienamente visibile da 100 m da chi sopraggiunge. Se a meno di 50 m c'è un incrocio, va messo nella posizione più adatta per essere visto.",
+      "source": "reg-art-357",
+      "ref": "art. 357 c. 2",
+      "quote": "l'utente deve porre il segnale sulla pavimentazione stradale, dietro al veicolo od all'ostacolo da presegnalare, ad una distanza longitudinale di almeno 50 m, tale che in ogni circostanza, esso possa essere pienamente visibile, ad una distanza di 100 m, dai conducenti dei veicoli sopraggiungenti. Nel caso di intersezione a distanza inferiore ai 50 m, il segnale va collocato nella posizione più idonea per essere avvistato."
+    },
+    {
+      "id": "tg-corsia",
+      "text": "Il segnale va sulla corsia occupata dal veicolo fermo o dall'ostacolo, ad almeno 1 m dal bordo esterno della carreggiata, con la superficie rifrangente rivolta verso chi arriva.",
+      "source": "reg-art-357",
+      "ref": "art. 357 c. 3",
+      "quote": "Il segnale deve essere situato sulla corsia occupata dal veicolo fermo o dall'ostacolo ad una distanza non inferiore ad 1 m dal bordo esterno della carreggiata con la superficie rifrangente rivolta verso i veicoli che sopraggiungono."
+    },
+    {
+      "id": "tg-quattro-frecce",
+      "text": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo durante il tempo necessario a collocare e riprendere il segnale mobile di pericolo.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 7 lett. b",
+      "quote": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo: … b) durante il tempo necessario a collocare e riprendere il segnale mobile di pericolo"
+    },
+    {
+      "id": "tg-giubbotto",
+      "text": "In questi casi il conducente non può scendere dal veicolo e circolare sulla strada senza aver indossato il giubbotto o le bretelle retroriflettenti ad alta visibilità, anche se il veicolo si trova sulla corsia di emergenza o in una piazzola di sosta.",
+      "source": "cds-art-162",
+      "ref": "art. 162 c. 4-ter",
+      "quote": "nei casi indicati al comma 1 è fatto divieto al conducente di scendere dal veicolo e circolare sulla strada senza avere indossato giubbotto o bretelle retroriflettenti ad alta visibilità. Tale obbligo sussiste anche se il veicolo si trova sulle corsie di emergenza o sulle piazzole di sosta."
+    },
+    {
+      "id": "tg-visibile",
+      "text": "Mentre si presegnala con il segnale mobile di pericolo si usano dispositivi retroriflettenti di protezione individuale per rendere visibile chi opera; le loro caratteristiche e le modalità di approvazione sono stabilite per decreto.",
+      "source": "cds-art-162",
+      "ref": "art. 162 c. 4-bis",
+      "quote": "durante le operazioni di presegnalazione con il segnale mobile di pericolo devono essere utilizzati dispositivi retroriflettenti di protezione individuale per rendere visibile il soggetto che opera. Con decreto del Ministero delle infrastrutture e dei trasporti sono stabilite le caratteristiche tecniche e le modalità di approvazione di tali dispositivi."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il triangolo, cioè il segnale mobile di pericolo, avvisa chi arriva da dietro che più avanti c'è un veicolo fermo o un carico caduto. Ogni auto deve averlo a bordo. È rivestito di materiale retroriflettente e ha un sostegno che lo tiene quasi verticale sulla strada, così si vede bene."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/039.gif",
+      "name": "Altri pericoli (triangolo con il punto esclamativo)",
+      "explanation": "Il triangolo mobile che tieni in auto riproduce questo segnale, in dimensioni ridotte a due terzi."
+    },
+    {
+      "type": "heading",
+      "text": "Quando lo metti"
+    },
+    {
+      "type": "text",
+      "text": "Fuori dai centri abitati il veicolo fermo sulla carreggiata va presegnalato di notte, se le luci posteriori di posizione o di emergenza mancano o non funzionano. Anche di giorno, se chi arriva da dietro non lo vede nettamente a 100 metri. Lo stesso vale per un carico caduto. È un obbligo, non una scelta."
+    },
+    {
+      "type": "text",
+      "text": "Nei centri abitati quest'obbligo non c'è. E non riguarda biciclette, ciclomotori a due ruote e moto, né di notte né di giorno."
+    },
+    {
+      "type": "heading",
+      "text": "Dove lo metti"
+    },
+    {
+      "type": "text",
+      "text": "Lo metti dietro il veicolo o il carico, non sopra: ad almeno 50 metri, e in modo che chi arriva lo veda bene da 100 metri. Se a meno di 50 metri c'è un incrocio, lo metti nel punto in cui si vede meglio."
+    },
+    {
+      "type": "text",
+      "text": "Va sulla corsia occupata dal veicolo fermo o dal carico, non su quella accanto, e lo tieni lontano dal bordo esterno della carreggiata non meno di 1 metro (il bordo esterno, non la striscia che separa i sensi di marcia), con la parte che riflette rivolta verso chi arriva. Mentre lo porti e lo riprendi tieni accese le quattro frecce."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/698.gif",
+      "name": "Spia delle quattro frecce (segnalazione luminosa di pericolo)",
+      "explanation": "È la segnalazione luminosa di pericolo: va azionata anche per il tempo in cui collochi e riprendi il triangolo."
+    },
+    {
+      "type": "heading",
+      "text": "Il giubbotto"
+    },
+    {
+      "type": "text",
+      "text": "Quando scendi per mettere il triangolo devi indossare il giubbotto o le bretelle retroriflettenti ad alta visibilità, di tipo approvato. Non è facoltativo, e vale anche se l'auto è sulla corsia di emergenza o in una piazzola di sosta. Giubbotto e bretelle valgono uguale, ovunque."
+    },
+    {
+      "type": "text",
+      "text": "Serve a una cosa sola: farti vedere mentre sei a piedi sulla strada. Non sostituisce il triangolo, non protegge da fuoco, calore o sostanze chimiche, non serve a chiedere aiuto e non è solo per la ruota forata. Non deve essere per forza giallo, e non ne serve uno per ogni posto dell'auto."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Triangolo obbligatorio fuori dai centri abitati: di notte senza luci posteriori, di giorno se non ti vedono a 100 metri. Non per bici, ciclomotori a due ruote e moto.",
+        "Dietro il veicolo, ad almeno 50 metri, visibile da 100; sulla corsia occupata, a non meno di 1 metro dal bordo esterno.",
+        "Giubbotto o bretelle ogni volta che scendi a metterlo, anche in corsia di emergenza o in piazzola."
+      ]
+    }
+  ]
+}

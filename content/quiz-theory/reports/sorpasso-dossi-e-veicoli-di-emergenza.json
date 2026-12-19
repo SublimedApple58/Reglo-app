@@ -1,0 +1,130 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "sorpasso-dossi-e-veicoli-di-emergenza",
+  "checkedAt": "2026-12-18T23:31:45.207Z",
+  "blocksHash": "7db8aa95cb9bf3d8414924748123de07c91da159c2632dc4bb785b1b77034800",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 13,
+    "total": 13,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 10,
+    "total": 10,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-85",
+        "ref": "art. 85 c. 2",
+        "quote": "Il segnale DOSSO (fig. II.2) deve essere usato per presegnalare una anomalia altimetrica convessa della strada che limita la visibilità.",
+        "textHash": "4eb995f8f977b31dd5a1961e9b4790d0ea274ef28308f092a80e6c8630c4f48d",
+        "found": true,
+        "claim": "sde-dosso-segnale"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 10",
+        "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "sde-dosso-divieto"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 1",
+        "quote": "Il sorpasso è la manovra mediante la quale un veicolo supera un altro veicolo un animale o un pedone in movimento o fermi sulla corsia o sulla parte della carreggiata destinata normalmente alla circolazione.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "sde-definizione"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 11",
+        "quote": "È vietato il sorpasso di un veicolo che ne stia sorpassando un altro",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "sde-scia"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 8",
+        "quote": "Il sorpasso dei tram, qualora gli stessi non circolino in sede stradale riservata, deve effettuarsi a destra quando la larghezza della carreggiata a destra del binario lo consenta",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "sde-tram"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 8",
+        "quote": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione.",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "sde-strisce"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-139",
+        "ref": "art. 139 c. 5",
+        "quote": "Nel caso di due strisce affiancate, di cui una continua ed una discontinua, la striscia continua non impedisce al conducente, che ha effettuato un sorpasso consentito, di riprendere la sua posizione normale",
+        "textHash": "641e33d97bb3a371696778b301bdbcf72bbdc2e1954628efa05c0b7f3a7029ed",
+        "found": true,
+        "claim": "sde-affiancate"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-177",
+        "ref": "art. 177 c. 1 e 3",
+        "quote": "adibiti a servizi di polizia o antincendio … a quelli delle autoambulanze … Chiunque si trovi sulla strada percorsa dai veicoli di cui al comma 1, o sulle strade adiacenti in prossimità degli sbocchi sulla prima, appena udito il segnale acustico supplemetare di allarme, ha l'obbligo di lasciare libero il passo e, se necessario, di fermarsi.",
+        "textHash": "a14d0d2f919a31eacaf55793b063fe3d0234bc16dc070394710a3b87f3185999",
+        "found": true,
+        "claim": "sde-passo"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-177",
+        "ref": "art. 177 c. 3",
+        "quote": "È vietato seguire da presso tali veicoli avvantaggiandosi nella progressione di marcia.",
+        "textHash": "a14d0d2f919a31eacaf55793b063fe3d0234bc16dc070394710a3b87f3185999",
+        "found": true,
+        "claim": "sde-accodarsi"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 10,
+    "total": 10,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 15930,
+    "outputTokens": 2536,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1
+  }
+}

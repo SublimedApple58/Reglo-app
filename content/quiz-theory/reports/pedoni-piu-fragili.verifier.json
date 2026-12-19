@@ -1,0 +1,282 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:56:47.660Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 19314,
+    "outputTokens": 3415,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1306
+  },
+  "answers": [
+    {
+      "id": 91426,
+      "answer": "V",
+      "evidence": "persone con disabilità o che si muovono a fatica"
+    },
+    {
+      "id": 91427,
+      "answer": "V",
+      "evidence": "anziani, bambini che attraversano"
+    },
+    {
+      "id": 91428,
+      "answer": "V",
+      "evidence": "anziani, bambini che attraversano"
+    },
+    {
+      "id": 91429,
+      "answer": "V",
+      "evidence": "Più prudenza anche con chi guida in modo incerto"
+    },
+    {
+      "id": 91430,
+      "answer": "V",
+      "evidence": "chi guida un veicolo adattato per persone con disabilità"
+    },
+    {
+      "id": 91431,
+      "answer": "V",
+      "evidence": "persone con disabilità o che si muovono a fatica | chi va in bicicletta"
+    },
+    {
+      "id": 91432,
+      "answer": "F",
+      "evidence": "Non c'entrano invece i tassisti, chi guida un'auto elettrica o chi ha preso la patente all'estero"
+    },
+    {
+      "id": 91433,
+      "answer": "F",
+      "evidence": "Non c'entrano invece i tassisti, chi guida un'auto elettrica"
+    },
+    {
+      "id": 91434,
+      "answer": "F",
+      "evidence": "Non c'entrano invece i tassisti"
+    },
+    {
+      "id": 91436,
+      "answer": "F",
+      "evidence": "Bastone bianco o bianco-rosso: ti fermi e dai la precedenza"
+    },
+    {
+      "id": 91437,
+      "answer": "V",
+      "evidence": "non fare attenzione a te"
+    },
+    {
+      "id": 91438,
+      "answer": "V",
+      "evidence": "fermarsi di colpo in mezzo alla strada"
+    },
+    {
+      "id": 91439,
+      "answer": "V",
+      "evidence": "Può non guardare né a destra né a sinistra"
+    },
+    {
+      "id": 91440,
+      "answer": "V",
+      "evidence": "reagisce più lentamente al pericolo"
+    },
+    {
+      "id": 91441,
+      "answer": "V",
+      "evidence": "non avvicinarti troppo: potrebbe sentirsi minacciata e fare un movimento pericoloso"
+    },
+    {
+      "id": 91442,
+      "answer": "V",
+      "evidence": "spesso vede e sente meno bene"
+    },
+    {
+      "id": 91443,
+      "answer": "V",
+      "evidence": "può valutare male la velocità delle auto"
+    },
+    {
+      "id": 91444,
+      "answer": "F",
+      "evidence": "Non contare su riflessi rapidi, su un passo svelto o sull'esperienza"
+    },
+    {
+      "id": 91445,
+      "answer": "F",
+      "evidence": "Non contare su riflessi rapidi, su un passo svelto o sull'esperienza"
+    },
+    {
+      "id": 91446,
+      "answer": "F",
+      "evidence": "Non contare su riflessi rapidi, su un passo svelto o sull'esperienza"
+    },
+    {
+      "id": 91447,
+      "answer": "F",
+      "evidence": "Niente lampeggi né clacson per farla sbrigare"
+    },
+    {
+      "id": 91448,
+      "answer": "F",
+      "evidence": "Che attraversi da destra o da sinistra non cambia niente: la lasci passare"
+    },
+    {
+      "id": 91449,
+      "answer": "V",
+      "evidence": "Quando una di queste persone attraversa o sta per attraversare, ti fermi e le dai la precedenza: anche fuori dalle strisce"
+    },
+    {
+      "id": 91450,
+      "answer": "V",
+      "evidence": "Il tuo compito è facilitarle l'attraversamento"
+    },
+    {
+      "id": 91451,
+      "answer": "V",
+      "evidence": "anche se non ha il cane guida"
+    },
+    {
+      "id": 91452,
+      "answer": "V",
+      "evidence": "il bastone bianco-rosso chi è sordo e cieco | ti fermi e le dai la precedenza: anche fuori dalle strisce"
+    },
+    {
+      "id": 91453,
+      "answer": "V",
+      "evidence": "Bastone bianco o bianco-rosso: ti fermi e dai la precedenza, anche fuori dalle strisce"
+    },
+    {
+      "id": 91454,
+      "answer": "V",
+      "evidence": "Rallenta con dolcezza, senza frenate brusche che la spaventano"
+    },
+    {
+      "id": 91455,
+      "answer": "F",
+      "evidence": "non accelerare per passare prima"
+    },
+    {
+      "id": 91456,
+      "answer": "F",
+      "evidence": "ti fermi e le dai la precedenza: anche fuori dalle strisce"
+    },
+    {
+      "id": 91457,
+      "answer": "F",
+      "evidence": "anche fuori dalle strisce, a qualunque distanza siano"
+    },
+    {
+      "id": 91458,
+      "answer": "F",
+      "evidence": "Bastone bianco o bianco-rosso: ti fermi e dai la precedenza"
+    },
+    {
+      "id": 91459,
+      "answer": "F",
+      "evidence": "può camminare piano e con incertezza"
+    },
+    {
+      "id": 91460,
+      "answer": "F",
+      "evidence": "Non suonare, non accelerare per passare prima e non metterle fretta"
+    },
+    {
+      "id": 91513,
+      "answer": "V",
+      "evidence": "Lasciali attraversare senza fretta"
+    },
+    {
+      "id": 91514,
+      "answer": "V",
+      "evidence": "Anziani, bambini, persone con disabilità, donne incinte e carrozzine: più prudenza"
+    },
+    {
+      "id": 91515,
+      "answer": "V",
+      "evidence": "Anziani, bambini, persone con disabilità, donne incinte e carrozzine: più prudenza"
+    },
+    {
+      "id": 91516,
+      "answer": "V",
+      "evidence": "Quando parcheggi non coprire gli scivoli del marciapiede: servono alla carrozzella di chi ha una disabilità e anche alle carrozzine"
+    },
+    {
+      "id": 91517,
+      "answer": "V",
+      "evidence": "non avvicinarti troppo per non spaventarli"
+    },
+    {
+      "id": 91518,
+      "answer": "F",
+      "evidence": "Una donna incinta o chi spinge una carrozzina cammina più piano, non più in fretta"
+    },
+    {
+      "id": 91519,
+      "answer": "F",
+      "evidence": "Una donna incinta o chi spinge una carrozzina cammina più piano, non più in fretta"
+    },
+    {
+      "id": 91520,
+      "answer": "F",
+      "evidence": "Gli scivoli del marciapiede non si coprono mai, a nessuna ora"
+    },
+    {
+      "id": 91521,
+      "answer": "F",
+      "evidence": "da qualunque lato arrivino"
+    },
+    {
+      "id": 91522,
+      "answer": "F",
+      "evidence": "da qualunque lato arrivino"
+    },
+    {
+      "id": 91523,
+      "answer": "F",
+      "evidence": "non sostare sul marciapiede se non è permesso da un segnale: toglieresti lo spazio a chi cammina"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

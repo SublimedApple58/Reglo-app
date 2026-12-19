@@ -1,0 +1,447 @@
+{
+  "gate": "aula-gate-v1",
+  "chapterNumber": 7,
+  "checkedAt": "2026-12-19T00:23:05.380Z",
+  "contentHash": "8f588659ab609d1d34d7aa96c1a99603679123cdaf9d817617ce4880adcbc1ac",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "slides": 17,
+  "quotes": {
+    "found": 52,
+    "total": 52,
+    "items": [
+      {
+        "claim": "sv-colori",
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 2",
+        "quote": "Le luci delle lanterne semaforiche veicolari normali sono di forma circolare e di colore: - rosso, con significato di arresto; - giallo, con significato di preavviso di arresto; - verde, con significato di via libera.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true
+      },
+      {
+        "claim": "sv-verticale",
+        "source": "reg-art-159",
+        "ref": "art. 159 c. 1",
+        "quote": "Le lanterne semaforiche veicolari normali sono a tre luci colorate di forma circolare, disposte verticalmente nel seguente modo: luce rossa in alto, luce gialla al centro e luce verde in basso",
+        "textHash": "43c74c8c3dc925276e8f32ce13b24c0ae77812b6e36b860398f71effc46b6992",
+        "found": true
+      },
+      {
+        "claim": "sv-sequenza",
+        "source": "reg-art-159",
+        "ref": "art. 159 c. 3",
+        "quote": "La sequenza di accensione delle luci è la seguente: a) luce verde, b) luce gialla, c) luce rossa.",
+        "textHash": "43c74c8c3dc925276e8f32ce13b24c0ae77812b6e36b860398f71effc46b6992",
+        "found": true
+      },
+      {
+        "claim": "sv-rosso",
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 11",
+        "quote": "Durante il periodo di accensione della luce rossa, i veicoli non devono superare la striscia di arresto; in mancanza di tale striscia i veicoli non devono impegnare l'area di intersezione, né l'attraversamento pedonale, né oltrepassare il segnale",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true
+      },
+      {
+        "claim": "sv-striscia",
+        "source": "reg-art-144",
+        "ref": "art. 144 c. 1",
+        "quote": "Le strisce trasversali, o linee di arresto, sono continue o dis- continue e di colore bianco; quelle continue hanno larghezza minima di 50 cm e vanno usate in corrispondenza delle intersezioni semaforizzate",
+        "textHash": "0ce1bd9dd9caf7466babcbb1780e8ea66b701012182632577738f913ab4fde89",
+        "found": true
+      },
+      {
+        "claim": "sv-verde-direzioni",
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 9",
+        "quote": "Durante il periodo di accensione della luce verde, i veicoli possono procedere verso tutte le direzioni consentite dalla segnaletica verticale ed orizzontale",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true
+      },
+      {
+        "claim": "sv-sanzione",
+        "source": "cds-art-146",
+        "ref": "art. 146 c. 3",
+        "quote": "Il conducente del veicolo che prosegue la marcia, nonostante che le segnalazioni del semaforo o dell'agente del traffico vietino la marcia stessa, è soggetto alla sanzione amministrativa del pagamento di una somma da € 167 a € 665.",
+        "textHash": "dde43ab54f807db720049bb354d82db7c745d4eac9f817c65b1c3326a61301a7",
+        "found": true
+      },
+      {
+        "claim": "sv-verde-sgombero",
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 9",
+        "quote": "in ogni caso i veicoli non possono impegnare l'area di intersezione se i conducenti non hanno la certezza di poterla sgombrare prima dell'accensione della luce rossa",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true
+      },
+      {
+        "claim": "sv-verde-precedenze",
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 9",
+        "quote": "i conducenti devono dare sempre la precedenza ai pedoni ed ai ciclisti ai quali sia data contemporaneamente via libera; i conducenti in svolta devono, altresì, dare la precedenza ai veicoli provenienti da destra ed ai veicoli della corrente di traffico nella quale vanno ad immettersi.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true
+      },
+      {
+        "claim": "lg-giallo",
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 10",
+        "quote": "Durante il periodo di accensione della luce gialla, i veicoli non possono oltrepassare gli stessi punti stabiliti per l'arresto, di cui al comma 11, a meno che vi si trovino così prossimi, al momento dell'accensione della luce gialla, che non possano più arrestarsi in condizioni di sufficiente sicurezza; in tal caso essi devono sgombrare sollecitamente l'area di intersezione con opportuna prudenza.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true
+      },
+      {
+        "claim": "lg-spegnimento",
+        "source": "reg-art-169",
+        "ref": "art. 169 c. 3",
+        "quote": "Durante i periodi di spegnimento, diurni o notturni, l'impianto semaforico deve essere posto a luci gialle lampeggianti.",
+        "textHash": "9eab389bab54fd6e26cdd1e14b48e5e9501a98370ba0096ca2ceeb4e2a314ca3",
+        "found": true
+      },
+      {
+        "claim": "lg-guasto-auto",
+        "source": "reg-art-169",
+        "ref": "art. 169 c. 4",
+        "quote": "in caso di blocco o di guasti, rendano automatico il passaggio dell'impianto a luci gialle lampeggianti.",
+        "textHash": "9eab389bab54fd6e26cdd1e14b48e5e9501a98370ba0096ca2ceeb4e2a314ca3",
+        "found": true
+      },
+      {
+        "claim": "lg-lampeggiante",
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 17",
+        "quote": "In presenza di una luce gialla lampeggiante, di cui al comma 1, lettera i), i veicoli possono procedere purché a moderata velocità e con particolare prudenza, rispettando le norme di precedenza.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true
+      },
+      {
+        "claim": "lg-spento",
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 18",
+        "quote": "Qualora per avaria o per altre cause una lanterna semaforica veicolare di qualsiasi tipo sia spenta o presenti indicazioni anomale, il conducente ha l'obbligo di procedere a minima velocità e di usare particolare prudenza anche in relazione alla possibilità che verso altre direzioni siano accese luci che consentono il passaggio.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true
+      },
+      {
+        "claim": "lgl-tipi",
+        "source": "reg-art-165",
+        "ref": "art. 165 c. 1",
+        "quote": "Le lanterne semaforiche gialle lampeggianti (fig. II.460) sono di tre tipi: a) una o due luci circolari lampeggianti; b) una luce circolare lampeggiante con il simbolo di un pedone giallo su fondo nero, in atteggiamento di movimento; c) una luce circolare lampeggiante con il simbolo di una bicicletta gialla su fondo nero.",
+        "textHash": "97ee488101af4a24e5c02a941212683b31666b344c24913144f7351176ed0a28",
+        "found": true
+      },
+      {
+        "claim": "lgl-circolare",
+        "source": "reg-art-165",
+        "ref": "art. 165 c. 2",
+        "quote": "Le luci di cui al comma 1, lettera a), possono essere installate sulle intersezioni o in corrispondenza di punti pericolosi in cui si vuole richiamare l'attenzione dei conducenti invitandoli ad assumere una velocità moderata e ad usare particolare prudenza",
+        "textHash": "97ee488101af4a24e5c02a941212683b31666b344c24913144f7351176ed0a28",
+        "found": true
+      },
+      {
+        "claim": "lgl-pedone-bici-dove",
+        "source": "reg-art-165",
+        "ref": "art. 165 c. 3",
+        "quote": "Le luci di cui al comma 1, lettere b) e c), possono essere adottate sugli impianti semaforici, nei casi in cui si può ammettere il conflitto tra veicoli che effettuano una manovra di svolta a destra ed i pedoni o i ciclisti che transitano sugli attraversamenti antistanti la corsia da cui ha inizio la manovra di svolta a destra dei veicoli.",
+        "textHash": "97ee488101af4a24e5c02a941212683b31666b344c24913144f7351176ed0a28",
+        "found": true
+      },
+      {
+        "claim": "lgl-pedone-bici-precedenza",
+        "source": "reg-art-165",
+        "ref": "art. 165 c. 4",
+        "quote": "Durante il periodo di accensione delle luci gialle di cui al comma 1, lettere b) e c), i veicoli in manovra di svolta su intersezione semaforizzata possono procedere dando la precedenza ai pedoni o ai velocipedi che percorrono l'attraversamento antistante la corsia da cui ha inizio la manovra di svolta.",
+        "textHash": "97ee488101af4a24e5c02a941212683b31666b344c24913144f7351176ed0a28",
+        "found": true
+      },
+      {
+        "claim": "sc-frecce",
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 3",
+        "quote": "Le luci delle lanterne semaforiche di corsia sono a forma di freccia colorata su fondo nero; i colori sono rosso, giallo e verde; il significato è identico a quello delle luci di cui al comma 2, ma limitatamente ai veicoli che devono proseguire nella direzione indicata dalla freccia.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true
+      },
+      {
+        "claim": "sc-regole",
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 12",
+        "quote": "Le luci delle lanterne semaforiche veicolari di corsia o quelle per i veicoli di trasporto pubblico hanno lo stesso significato delle corrispondenti luci delle lanterne semaforiche normali, ma limitatamente ai soli veicoli che devono proseguire nella direzione indicata dalle frecce o dalle barre; di conseguenza, i conducenti di detti veicoli devono attenersi alle stesse disposizioni di cui ai commi 9, 10 e 11.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true
+      },
+      {
+        "claim": "sc-specializzate",
+        "source": "reg-art-160",
+        "ref": "art. 160 c. 3",
+        "quote": "Le lanterne semaforiche veicolari di corsia possono essere usate solo in presenza, sulla carreggiata stradale, di corsie specializzate per le manovre relative alle direzioni indicate dalle frecce",
+        "textHash": "d42d973dcbf22f5df9347938380dbee9d56908bc94dd80129327e0cf1c8c41e1",
+        "found": true
+      },
+      {
+        "claim": "rev-luci",
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 7",
+        "quote": "Le luci delle lanterne semaforiche per corsie reversibili sono rossa a forma di X, con significato di divieto di percorrere la corsia o di impegnare il varco sottostante la luce, e verde a forma di freccia, con significato di consenso a percorrere la corsia o ad impegnare il varco sottostante la luce.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true
+      },
+      {
+        "claim": "rev-gialla",
+        "source": "reg-art-164",
+        "ref": "art. 164 c. 2",
+        "quote": "Nel caso di carreggiate suddivise in tre o più corsie, di cui quelle centrali reversibili, le due luci di cui al comma 1 devono essere integrate da una luce a forma di freccia gialla, su fondo nero, lampeggiante, inclinata verso il basso a destra o sinistra; questa freccia ha lo scopo di indicare al conducente l'obbligo di abbandonare la corsia in cui si trova spostandosi verso la direzione indicata dalla freccia gialla lampeggiante",
+        "textHash": "ceee176658aff6448b86d67105a9336cccae9ae18f86869c8f36ce6f48c0aee4",
+        "found": true
+      },
+      {
+        "claim": "rev-non-fermarsi",
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 16",
+        "quote": "È vietato ai veicoli di arrestarsi comunque dinnanzi alle luci delle lanterne semaforiche per corsie reversibili anche quando venga data l'indicazione della X rossa.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true
+      },
+      {
+        "claim": "spb-rosso",
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 5",
+        "quote": "Le luci delle lanterne semaforiche pedonali sono a forma di pedone colorato su fondo nero. I colori sono: … rosso, con significato di arresto e non consente ai pedoni di effettuare l'attraversamento, né di impegnare la carreggiata",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true
+      },
+      {
+        "claim": "spb-giallo",
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 5",
+        "quote": "Le luci delle lanterne semaforiche pedonali sono a forma di pedone colorato su fondo nero. I colori sono: … giallo, con significato di sgombero dell'attraversamento pedonale e consente ai pedoni che si trovano all'interno dello attraversamento di sgombrarlo il più rapidamente possibile e vieta a quelli che si trovano sul marciapiede di impegnare la carreggiata",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true
+      },
+      {
+        "claim": "spb-verde",
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 5",
+        "quote": "Le luci delle lanterne semaforiche pedonali sono a forma di pedone colorato su fondo nero. I colori sono: … verde, con significato di via libera e consente ai pedoni l'attraversamento della carreggiata nella sola direzione consentita dalla luce verde",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true
+      },
+      {
+        "claim": "spb-bici-significato",
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 2, 6",
+        "quote": "Le luci delle lanterne semaforiche veicolari normali sono di forma circolare e di colore: … rosso, con significato di arresto; … giallo, con significato di preavviso di arresto; … verde, con significato di via libera. … Le luci delle lanterne semaforiche per velocipedi sono a forma di bicicletta colorata su fondo nero; i colori sono rosso, giallo e verde; il significato è identico a quello delle luci di cui al comma 2, ma limitatamente ai velocipedi provenienti da una pista ciclabile.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true
+      },
+      {
+        "claim": "spb-senza-bici",
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 15",
+        "quote": "In assenza di lanterne semaforiche per i velocipedi, i ciclisti sulle intersezioni semaforizzate devono assumere il comportamento dei pedoni.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true
+      },
+      {
+        "claim": "smp-solo",
+        "source": "reg-art-161",
+        "ref": "art. 161 c. 1",
+        "quote": "Le lanterne semaforiche per i veicoli di trasporto pubblico (figg. II.452 e II.453) sono destinate esclusivamente a tale tipo di veicoli",
+        "textHash": "ad291510b055ed9b154235c649e342947fcc1113f91a9e5d6031bfb68c640339",
+        "found": true
+      },
+      {
+        "claim": "smp-simboli",
+        "source": "reg-art-161",
+        "ref": "art. 161 c. 1",
+        "quote": "possono essere a tre o più luci con i seguenti simboli: … barra bianca orizzontale su fondo nero; … triangolo giallo, con la punta rivolta verso l'alto, su fondo nero; … barra bianca verticale su fondo nero; … barra bianca inclinata a destra su fondo nero; … barra bianca inclinata a sinistra su fondo nero.",
+        "textHash": "ad291510b055ed9b154235c649e342947fcc1113f91a9e5d6031bfb68c640339",
+        "found": true
+      },
+      {
+        "claim": "smp-significato",
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 4",
+        "quote": "Le luci delle lanterne semaforiche per i veicoli di trasporto pubblico sono a forma di barra bianca su fondo nero, orizzontale con significato di arresto, verticale o inclinata a destra o sinistra con significato di via libera, rispettivamente diritto, a destra o sinistra, e di un triangolo giallo su fondo nero, con significato di preavviso di arresto.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true
+      },
+      {
+        "claim": "sov-numeri",
+        "source": "reg-art-166",
+        "ref": "art. 166 c. 4",
+        "quote": "Le lanterne di cui al comma 1, lettera c), sono a una o più luci circolari, riportanti con numeri bianchi su fondo nero le indicazioni relative alla velocità, espressa in km/h, di coordinazione degli impianti semaforici di un itinerario.",
+        "textHash": "59660e0c598e924c3439fb482c32bec3b5260738ae9bec0997e8a1e2594ccb70",
+        "found": true
+      },
+      {
+        "claim": "sov-consiglio",
+        "source": "reg-art-166",
+        "ref": "art. 166 c. 6",
+        "quote": "Le indicazioni fornite dalle luci di cui al comma 1, lettera c), consigliano ai conducenti dei veicoli, in uscita dal ramo dell'intersezione su cui è posta la lanterna, la velocità da mantenere nel rispetto di tutte le altre norme di comportamento, allo scopo di poter trovare la via libera alla successiva intersezione semaforizzata.",
+        "textHash": "59660e0c598e924c3439fb482c32bec3b5260738ae9bec0997e8a1e2594ccb70",
+        "found": true
+      },
+      {
+        "claim": "lr-speciali",
+        "source": "reg-art-166",
+        "ref": "art. 166 c. 1",
+        "quote": "Le lanterne semaforiche speciali (fig. II.461) sono: a) una luce rossa circolare lampeggiante; b) due luci rosse circolari, disposte orizzontalmente o verticalmente, lampeggianti alternativamente;",
+        "textHash": "59660e0c598e924c3439fb482c32bec3b5260738ae9bec0997e8a1e2594ccb70",
+        "found": true
+      },
+      {
+        "claim": "lr-dove",
+        "source": "reg-art-166",
+        "ref": "art. 166 c. 2",
+        "quote": "Le lanterne di cui al comma 1, lettere a) e b), sono usate esclusivamente nei seguenti casi: ai passaggi a livello ..., agli accessi dei ponti mobili o dei pontili di imbarco delle navi traghetto e sulle strade su cui sia necessario arrestare il traffico all'avvicinarsi di velivoli in fase di atterraggio o di decollo.",
+        "textHash": "59660e0c598e924c3439fb482c32bec3b5260738ae9bec0997e8a1e2594ccb70",
+        "found": true
+      },
+      {
+        "claim": "lr-striscia",
+        "source": "reg-art-166",
+        "ref": "art. 166 c. 3",
+        "quote": "Durante il periodo di accensione delle luci rosse di cui al comma 1, lettere a) e b), i veicoli non devono superare la striscia di arresto … all'atto dello spegnimento delle luci, i veicoli possono procedere nella loro marcia.",
+        "textHash": "59660e0c598e924c3439fb482c32bec3b5260738ae9bec0997e8a1e2594ccb70",
+        "found": true
+      },
+      {
+        "claim": "lr-semibarriere",
+        "source": "cds-art-44",
+        "ref": "art. 44 c. 2",
+        "quote": "In corrispondenza dei passaggi a livello con semibarriere deve essere collocato, sulla destra della strada, a cura e spese dell'esercente la ferrovia, un dispositivo luminoso a due luci rosse lampeggianti alternativamente che entra in funzione per avvertire in tempo utile della chiusura delle semibarriere, integrato da un dispositivo di segnalazione acustica.",
+        "textHash": "8cf96b97da12a89cde497863193706361a46697c32f50223e206f937ee7d0d46",
+        "found": true
+      },
+      {
+        "claim": "lr-luce-fissa",
+        "source": "reg-art-166",
+        "ref": "art. 166 c. 2",
+        "quote": "La lanterna di cui al comma 1, lettera a), con luce rossa fissa è usata nei passaggi a livello con barriere.",
+        "textHash": "59660e0c598e924c3439fb482c32bec3b5260738ae9bec0997e8a1e2594ccb70",
+        "found": true
+      },
+      {
+        "claim": "lr-non-impegnare",
+        "source": "cds-art-147",
+        "ref": "art. 147 c. 3",
+        "quote": "Gli utenti della strada non devono impegnare o attraversare un passaggio a livello protetto con barriere o semibarriere quando: a) le barriere o le semibarriere siano chiuse o in movimento di chiusura; b) le barriere o le semibarriere siano in movimento di apertura; c) siano in funzione i dispositivi di segnalazione luminosa o acustica previsti dall'articolo 44;",
+        "textHash": "d689f8404f56d0dcdeea8cf24af9028f6aaeafa79d52daacf35e6b5608de8604",
+        "found": true
+      },
+      {
+        "claim": "lr-fermarsi-senza-barriere",
+        "source": "cds-art-147",
+        "ref": "art. 147 c. 2-bis",
+        "quote": "Nel caso di passaggi a livello senza barriere o semibarriere dotati dei dispositivi di segnalazione luminosa o acustica previsti dall'articolo 44, gli utenti della strada devono fermarsi prima della linea di arresto continua qualora tali dispositivi siano in funzione",
+        "textHash": "d689f8404f56d0dcdeea8cf24af9028f6aaeafa79d52daacf35e6b5608de8604",
+        "found": true
+      },
+      {
+        "claim": "vg-ubbidire",
+        "source": "cds-art-43",
+        "ref": "art. 43 c. 1",
+        "quote": "Gli utenti della strada sono tenuti ad ottemperare senza indugio alle segnalazioni degli agenti preposti alla regolazione del traffico.",
+        "textHash": "92924c2690198800fb3cfe3838325551daed98f868c3f6a8eaf9f8e8e69152af",
+        "found": true
+      },
+      {
+        "claim": "vg-prevale",
+        "source": "cds-art-43",
+        "ref": "art. 43 c. 2",
+        "quote": "Le prescrizioni date mediante segnalazioni eseguite dagli agenti annullano ogni altra prescrizione data a mezzo della segnaletica stradale ovvero delle norme di circolazione.",
+        "textHash": "92924c2690198800fb3cfe3838325551daed98f868c3f6a8eaf9f8e8e69152af",
+        "found": true
+      },
+      {
+        "claim": "vg-braccia-tese",
+        "source": "cds-art-43",
+        "ref": "art. 43 c. 3 lett. b",
+        "quote": "braccia o braccio tesi orizzontalmente significano: \"arresto\" per tutti gli utenti, qualunque sia il loro senso di marcia, provenienti da direzioni intersecanti quella indicata dal braccio o dalle braccia e per contro \"via libera\" per coloro che percorrono la direzione indicata dal braccio o dalle braccia.",
+        "textHash": "92924c2690198800fb3cfe3838325551daed98f868c3f6a8eaf9f8e8e69152af",
+        "found": true
+      },
+      {
+        "claim": "vg-braccio-alzato",
+        "source": "cds-art-43",
+        "ref": "art. 43 c. 3 lett. a",
+        "quote": "braccio alzato verticalmente significa: \"attenzione, arresto\" per tutti gli utenti, ad eccezione dei conducenti che non siano più in grado di fermarsi in sufficienti condizioni di sicurezza; se il segnale è fatto in una intersezione, esso non impone l'arresto ai conducenti che abbiano già impegnato l'intersezione stessa;",
+        "textHash": "92924c2690198800fb3cfe3838325551daed98f868c3f6a8eaf9f8e8e69152af",
+        "found": true
+      },
+      {
+        "claim": "vg-angolo-retto",
+        "source": "reg-art-181",
+        "ref": "art. 181 c. 1",
+        "quote": "per consentire il deflusso delle correnti veicolari di svolta a sinistra, fermando le correnti veicolari dirette provenienti in senso contrario, gli agenti preposti alla regolazione del traffico devono effettuare il segnale manuale con le braccia distese orizzontalmente e perpendicolarmente tra loro, dirette rispettivamente verso la direzione di provenienza e di destinazione della o delle correnti di svolta.",
+        "textHash": "9d3861776ee860f462d5be85d0030c49acac18cad144725d903cd0c5ba471faf",
+        "found": true
+      },
+      {
+        "claim": "fd-fischio-lungo",
+        "source": "reg-art-182",
+        "ref": "art. 182 c. 1",
+        "quote": "Quando sia necessario arrestare tutta la circolazione per consentire il passaggio di veicoli adibiti a servizi di polizia o antincendio e delle autoambulanze, nell'espletamento di servizi urgenti di istituto, l'agente preposto alla regolazione del traffico deve fare uso di un fischietto emettendo un suono prolungato.",
+        "textHash": "dff70feb092b083516c7b991598abf9ab02af23827bddc704f77cea80f014fd0",
+        "found": true
+      },
+      {
+        "claim": "fd-fermarsi",
+        "source": "reg-art-182",
+        "ref": "art. 182 c. 1",
+        "quote": "A questo segnale i veicoli ed i pedoni in procinto di impegnare una intersezione devono immediatamente fermarsi fino al successivo segnale di via libera, dato con due suoni brevi di fischietto. Quelli che si trovano entro l'area di intersezione devono affrettarsi a sgomberarla.",
+        "textHash": "dff70feb092b083516c7b991598abf9ab02af23827bddc704f77cea80f014fd0",
+        "found": true
+      },
+      {
+        "claim": "fd-alt",
+        "source": "reg-art-182",
+        "ref": "art. 182 c. 2",
+        "quote": "Un suono prolungato di fischietto, in altre circostanze, può essere utilizzato per intimare l'alt al trasgressore di norme della circolazione.",
+        "textHash": "dff70feb092b083516c7b991598abf9ab02af23827bddc704f77cea80f014fd0",
+        "found": true
+      },
+      {
+        "claim": "fd-uniforme",
+        "source": "cds-art-192",
+        "ref": "art. 192 c. 1",
+        "quote": "Coloro che circolano sulle strade sono tenuti a fermarsi all'invito dei funzionari, ufficiali ed agenti ai quali spetta l'espletamento dei servizi di polizia stradale, quando siano in uniforme o muniti dell'apposito segnale distintivo.",
+        "textHash": "2553bb5ea2d61a1b66bafd095177c3e49ae6498f54203eed58fb05347e23cadd",
+        "found": true
+      },
+      {
+        "claim": "fd-esibire",
+        "source": "cds-art-192",
+        "ref": "art. 192 c. 2",
+        "quote": "I conducenti dei veicoli sono tenuti ad esibire, a richiesta dei funzionari, ufficiali e agenti indicati nel comma 1, il documento di circolazione e la patente di guida, se prescritti, e ogni altro documento che, ai sensi delle norme in materia di circolazione stradale, devono avere con sé.",
+        "textHash": "2553bb5ea2d61a1b66bafd095177c3e49ae6498f54203eed58fb05347e23cadd",
+        "found": true
+      },
+      {
+        "claim": "fd-documenti",
+        "source": "cds-art-180",
+        "ref": "art. 180 c. 1",
+        "quote": "Per poter circolare con veicoli a motore il conducente deve avere con sé i seguenti documenti: a) la carta di circolazione … b) la patente di guida valida per la corrispondente categoria del veicolo … d) il certificato di assicurazione obbligatoria.",
+        "textHash": "341a89c354cbbe109f8953e5f6dc0a9f8d180fad068b0c6f9d396ef8b44925e3",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 67,
+    "total": 67,
+    "notSupported": []
+  },
+  "warnings": [],
+  "failures": [],
+  "verifierUsage": {
+    "calls": 2,
+    "inputTokens": 46494,
+    "outputTokens": 6207,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.3109
+  }
+}

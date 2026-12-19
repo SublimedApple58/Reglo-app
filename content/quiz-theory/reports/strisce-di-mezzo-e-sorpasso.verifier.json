@@ -1,0 +1,212 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:27:36.845Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 17844,
+    "outputTokens": 2880,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1156
+  },
+  "answers": [
+    {
+      "id": 93393,
+      "answer": "V",
+      "evidence": "la tratteggiata si può superare, la continua no"
+    },
+    {
+      "id": 93394,
+      "answer": "V",
+      "evidence": "la tratteggiata si può superare, la continua no"
+    },
+    {
+      "id": 93395,
+      "answer": "V",
+      "evidence": "puoi sorpassare restando nella tua corsia senza toccarla, se niente altro lo vieta"
+    },
+    {
+      "id": 93396,
+      "answer": "F",
+      "evidence": "In ogni caso non ci viaggi sopra a cavallo"
+    },
+    {
+      "id": 93397,
+      "answer": "F",
+      "evidence": "La striscia di mezzo è bianca, mai azzurra"
+    },
+    {
+      "id": 93398,
+      "answer": "F",
+      "evidence": "I chiodi sulla strada valgono come striscia continua, non come tratteggiata."
+    },
+    {
+      "id": 93399,
+      "answer": "F",
+      "evidence": "Non vieta il sorpasso in ogni caso"
+    },
+    {
+      "id": 93528,
+      "answer": "V",
+      "evidence": "Qui puoi sorpassare superando la striscia anche in curva o vicino a un dosso"
+    },
+    {
+      "id": 93529,
+      "answer": "V",
+      "evidence": "Qui puoi sorpassare superando la striscia anche in curva o vicino a un dosso"
+    },
+    {
+      "id": 93530,
+      "answer": "V",
+      "evidence": "la stessa striscia divide due corsie che vanno nello stesso verso"
+    },
+    {
+      "id": 93531,
+      "answer": "V",
+      "evidence": "Di norma stai a destra: la corsia di sinistra serve per sorpassare."
+    },
+    {
+      "id": 93532,
+      "answer": "V",
+      "evidence": "anche in curva o vicino a un dosso, perché nessuno ti viene incontro"
+    },
+    {
+      "id": 93533,
+      "answer": "F",
+      "evidence": "non vuol dire che puoi sempre viaggiare per file parallele"
+    },
+    {
+      "id": 93534,
+      "answer": "F",
+      "evidence": "Non puoi fare inversione, finiresti contromano"
+    },
+    {
+      "id": 93535,
+      "answer": "F",
+      "evidence": "In ogni caso non ci viaggi sopra a cavallo"
+    },
+    {
+      "id": 93536,
+      "answer": "F",
+      "evidence": "Per svoltare a sinistra ti porti a sinistra, non resti a destra."
+    },
+    {
+      "id": 93556,
+      "answer": "V",
+      "evidence": "Per sorpassare puoi superarla, ma solo se vedi bene e la strada è libera"
+    },
+    {
+      "id": 93557,
+      "answer": "V",
+      "evidence": "In ogni caso non ci viaggi sopra a cavallo"
+    },
+    {
+      "id": 93558,
+      "answer": "V",
+      "evidence": "Per svoltare a sinistra ti sposti verso il centro della carreggiata."
+    },
+    {
+      "id": 93559,
+      "answer": "F",
+      "evidence": "ma solo se vedi bene e la strada è libera per tutto il sorpasso"
+    },
+    {
+      "id": 93560,
+      "answer": "F",
+      "evidence": "In curva non sorpassi, né in città né fuori."
+    },
+    {
+      "id": 93561,
+      "answer": "F",
+      "evidence": "Se fai inversione, occupi per forza l'altra corsia."
+    },
+    {
+      "id": 93562,
+      "answer": "F",
+      "evidence": "non è un posto per la sosta d'emergenza"
+    },
+    {
+      "id": 93563,
+      "answer": "V",
+      "evidence": "Può essere tratteggiata, continua o doppia continua."
+    },
+    {
+      "id": 93564,
+      "answer": "V",
+      "evidence": "Per sorpassare puoi superarla, ma solo se vedi bene"
+    },
+    {
+      "id": 93565,
+      "answer": "V",
+      "evidence": "Immagine: Doppia striscia continua di mezzo: due linee piene affiancate al centro della carreggiata. | Può essere tratteggiata, continua o doppia continua."
+    },
+    {
+      "id": 93566,
+      "answer": "V",
+      "evidence": "Continua o doppia continua: no, ma puoi sorpassare senza toccarla."
+    },
+    {
+      "id": 93567,
+      "answer": "V",
+      "evidence": "La continua, singola o doppia, divide i sensi di marcia"
+    },
+    {
+      "id": 93568,
+      "answer": "F",
+      "evidence": "non si supera, nemmeno con le sole ruote di sinistra"
+    },
+    {
+      "id": 93569,
+      "answer": "F",
+      "evidence": "Una carreggiata con la striscia in mezzo resta una sola carreggiata, divisa in corsie."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

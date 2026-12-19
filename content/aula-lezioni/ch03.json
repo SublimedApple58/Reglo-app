@@ -1,0 +1,882 @@
+{
+  "chapterNumber": 3,
+  "title": "Segnali di divieto",
+  "generatedBy": "pipeline:claude-opus-5-5/aula-v1",
+  "slides": [
+    {
+      "id": "copertina",
+      "kind": "cover",
+      "title": "Segnali di divieto",
+      "text": "Ti dicono cosa non puoi fare. Guarda il disegno: dice chi e che cosa.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/054.gif",
+          "name": "Divieto di transito"
+        },
+        {
+          "r2Key": "quiz/images/056.gif",
+          "name": "Divieto di sorpasso"
+        },
+        {
+          "r2Key": "quiz/images/058.gif",
+          "name": "Limite di velocità"
+        },
+        {
+          "r2Key": "quiz/images/084.gif",
+          "name": "Divieto di sosta"
+        }
+      ]
+    },
+    {
+      "id": "come-li-riconosci",
+      "kind": "concept",
+      "title": "Come li riconosci",
+      "points": [
+        "Divieto: una regola da rispettare",
+        "Per tutti: transito e senso vietato",
+        "Per categorie: solo alcuni veicoli"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/054.gif",
+          "name": "Divieto di transito"
+        },
+        {
+          "r2Key": "quiz/images/055.gif",
+          "name": "Senso vietato"
+        },
+        {
+          "r2Key": "quiz/images/063.gif",
+          "name": "Vietato alle bici"
+        },
+        {
+          "r2Key": "quiz/images/068.gif",
+          "name": "Vietato oltre 3,5 t"
+        }
+      ],
+      "claims": [
+        "dt-prescrizione",
+        "dt-tutti-veicoli",
+        "dp-categorie"
+      ]
+    },
+    {
+      "id": "dove-valgono",
+      "kind": "concept",
+      "title": "Dove valgono",
+      "points": [
+        "Inizio: dove parte il divieto, o lì vicino",
+        "Lato: a destra della strada",
+        "Incroci: va ripetuto dopo ognuno"
+      ],
+      "scene": "scena:03-validita",
+      "claims": [
+        "vdc-dove-inizia",
+        "ds-destra",
+        "ds-ripetuti"
+      ]
+    },
+    {
+      "id": "transito-e-senso-vietato",
+      "kind": "family",
+      "title": "Transito e senso vietato",
+      "points": [
+        "Valgono per tutti i veicoli",
+        "Anche la bici è un veicolo",
+        "Un pannello può limitarli a certi periodi"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/054.gif",
+          "name": "Divieto di transito"
+        },
+        {
+          "r2Key": "quiz/images/055.gif",
+          "name": "Senso vietato"
+        }
+      ],
+      "codes": [
+        "03001",
+        "03002"
+      ],
+      "claims": [
+        "dt-tutti-veicoli",
+        "dt-veicoli",
+        "dt-velocipedi",
+        "dt-pannello-tempo"
+      ],
+      "scene": "scena:03-senso-vietato"
+    },
+    {
+      "id": "divieto-di-sorpasso",
+      "kind": "family",
+      "title": "Divieto di sorpasso",
+      "points": [
+        "Divieto: non sorpassi i veicoli a motore",
+        "Eccetto: ciclomotori e motocicli",
+        "Oltre 3,5 t: tranne i mezzi per persone"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/056.gif",
+          "name": "Divieto di sorpasso"
+        },
+        {
+          "r2Key": "quiz/images/060.gif",
+          "name": "Sorpasso, oltre 3,5 t"
+        }
+      ],
+      "codes": [
+        "03003",
+        "03004",
+        "03005",
+        "03010"
+      ],
+      "claims": [
+        "sp-divieto",
+        "sp-pesanti"
+      ],
+      "scene": "scena:03-divieto-sorpasso"
+    },
+    {
+      "id": "velocita-distanza-clacson",
+      "kind": "family",
+      "title": "Velocità, distanza e clacson",
+      "points": [
+        "Limite: la velocità massima in km/h",
+        "Distanza: non sotto i metri indicati",
+        "Clacson: vietato, salvo pericolo immediato"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/058.gif",
+          "name": "Limite di velocità"
+        },
+        {
+          "r2Key": "quiz/images/057.gif",
+          "name": "Distanza minima"
+        },
+        {
+          "r2Key": "quiz/images/059.gif",
+          "name": "Divieto di clacson"
+        }
+      ],
+      "codes": [
+        "03006",
+        "03007",
+        "03008",
+        "03009"
+      ],
+      "claims": [
+        "vdc-limite",
+        "vdc-distanza",
+        "vdc-clacson"
+      ]
+    },
+    {
+      "id": "pedoni-bici-moto-carri",
+      "kind": "family",
+      "title": "Pedoni, bici, moto e carri",
+      "text": "Transito vietato ai pedoni, alle biciclette, ai motocicli, ai veicoli a trazione animale o a braccia.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/062.gif",
+          "name": "Vietato ai pedoni"
+        },
+        {
+          "r2Key": "quiz/images/063.gif",
+          "name": "Vietato alle bici"
+        },
+        {
+          "r2Key": "quiz/images/064.gif",
+          "name": "Vietato ai motocicli"
+        },
+        {
+          "r2Key": "quiz/images/061.gif",
+          "name": "Trazione animale"
+        }
+      ],
+      "codes": [
+        "03011",
+        "03012",
+        "03013",
+        "03014",
+        "03015"
+      ],
+      "claims": [
+        "dp-pedoni",
+        "dp-bici",
+        "dp-moto",
+        "dp-animale",
+        "dp-braccia"
+      ]
+    },
+    {
+      "id": "auto-autobus-macchine-agricole",
+      "kind": "family",
+      "title": "Auto, autobus, macchine agricole",
+      "points": [
+        "Autoveicoli: anche 3 ruote e quadricicli",
+        "Autobus: più di nove posti",
+        "Macchine agricole: anche le trattrici"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/066.gif",
+          "name": "Vietato ad autoveicoli"
+        },
+        {
+          "r2Key": "quiz/images/067.gif",
+          "name": "Vietato agli autobus"
+        },
+        {
+          "r2Key": "quiz/images/071.gif",
+          "name": "Vietato macchine agric."
+        }
+      ],
+      "codes": [
+        "03016",
+        "03017",
+        "03021"
+      ],
+      "claims": [
+        "da-autoveicoli",
+        "da-autobus",
+        "da-autobus-def",
+        "da-agricole",
+        "da-agricole-def"
+      ]
+    },
+    {
+      "id": "camion-rimorchi-merci",
+      "kind": "family",
+      "title": "Camion, rimorchi, merci pericolose",
+      "points": [
+        "Massa: oltre 3,5 t, o il valore scritto",
+        "Rimorchio: vietato a chi lo traina",
+        "Merci: pericolose, esplosive, che contaminano l'acqua"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/068.gif",
+          "name": "Vietato oltre 3,5 t"
+        },
+        {
+          "r2Key": "quiz/images/070.gif",
+          "name": "Vietato con rimorchio"
+        },
+        {
+          "r2Key": "quiz/images/072.gif",
+          "name": "Merci pericolose"
+        },
+        {
+          "r2Key": "quiz/images/074.gif",
+          "name": "Rischio per l'acqua"
+        }
+      ],
+      "codes": [
+        "03018",
+        "03019",
+        "03020",
+        "03045",
+        "01051",
+        "03022",
+        "03023",
+        "03024"
+      ],
+      "claims": [
+        "cr-35t",
+        "cr-35t-valore",
+        "cr-rimorchio",
+        "cr-merci-pericolose",
+        "cr-esplosivi-acqua"
+      ]
+    },
+    {
+      "id": "dimensioni-e-massa",
+      "kind": "family",
+      "title": "Limiti di dimensioni e massa",
+      "text": "Vietato se superi il numero scritto: larghezza, altezza, lunghezza, massa, massa per asse. Conta il veicolo mentre passa.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/075.gif",
+          "name": "Larghezza 2,30 m"
+        },
+        {
+          "r2Key": "quiz/images/076.gif",
+          "name": "Altezza 3,50 m"
+        },
+        {
+          "r2Key": "quiz/images/077.gif",
+          "name": "Lunghezza 10 m"
+        },
+        {
+          "r2Key": "quiz/images/078.gif",
+          "name": "Massa 7 t"
+        }
+      ],
+      "codes": [
+        "03025",
+        "03026",
+        "03027",
+        "03028",
+        "03029"
+      ],
+      "claims": [
+        "dm-larghezza",
+        "dm-altezza",
+        "dm-lunghezza",
+        "dm-massa",
+        "dm-asse",
+        "dm-effettive"
+      ]
+    },
+    {
+      "id": "fine-del-divieto",
+      "kind": "family",
+      "title": "Fine del divieto",
+      "points": [
+        "Barra nera obliqua: il divieto finisce",
+        "Via libera: finiscono le prescrizioni",
+        "Fine limite: tornano i limiti generali"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/080.gif",
+          "name": "Via libera"
+        },
+        {
+          "r2Key": "quiz/images/081.gif",
+          "name": "Fine limite velocità"
+        },
+        {
+          "r2Key": "quiz/images/082.gif",
+          "name": "Fine divieto sorpasso"
+        },
+        {
+          "r2Key": "quiz/images/083.gif",
+          "name": "Fine sorpasso 3,5 t"
+        }
+      ],
+      "codes": [
+        "03030",
+        "03031",
+        "03032",
+        "03033"
+      ],
+      "claims": [
+        "fd-famiglia",
+        "fd-colori",
+        "fd-via-libera",
+        "fd-fine-velocita"
+      ],
+      "scene": "scena:03-fine-limite"
+    },
+    {
+      "id": "divieto-di-sosta",
+      "kind": "family",
+      "title": "Divieto di sosta",
+      "text": "Senza pannelli: strade urbane dalle 8 alle 20, extraurbane giorno e notte. I pannelli possono indicare giorni, ore, eccezioni.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/084.gif",
+          "name": "Divieto di sosta"
+        },
+        {
+          "r2Key": "quiz/images/947.gif",
+          "name": "Giorni lavorativi 8-20"
+        },
+        {
+          "r2Key": "quiz/images/948.gif",
+          "name": "Eccetto autobus"
+        },
+        {
+          "r2Key": "quiz/images/950.gif",
+          "name": "Zona rimozione"
+        }
+      ],
+      "codes": [
+        "03034",
+        "03035",
+        "03036"
+      ],
+      "claims": [
+        "ds-urbane",
+        "ds-extra",
+        "ds-pannelli",
+        "ds-rimozione"
+      ]
+    },
+    {
+      "id": "sosta-a-orari-e-parcheggi",
+      "kind": "family",
+      "title": "Sosta a orari e parcheggi",
+      "points": [
+        "Orari: il pannello dice quando vale",
+        "Invalidi: eccezione al divieto di sosta",
+        "Preavviso: la direzione del parcheggio"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/092.gif",
+          "name": "Sosta a orari"
+        },
+        {
+          "r2Key": "quiz/images/148.gif",
+          "name": "Pulizia della strada"
+        },
+        {
+          "r2Key": "quiz/images/091.gif",
+          "name": "Sosta invalidi"
+        },
+        {
+          "r2Key": "quiz/images/089.gif",
+          "name": "Parcheggio a 300 m"
+        }
+      ],
+      "codes": [
+        "03039",
+        "03040",
+        "03042",
+        "03043",
+        "03044"
+      ],
+      "claims": [
+        "so-orari",
+        "so-pulizia",
+        "so-invalidi",
+        "so-preavviso",
+        "so-distanza"
+      ]
+    },
+    {
+      "id": "fermata-e-passo-carrabile",
+      "kind": "family",
+      "title": "Fermata e passo carrabile",
+      "points": [
+        "Divieto di fermata: neanche un attimo",
+        "Passo carrabile: sosta vietata in permanenza",
+        "Senza ente e numero: non vale"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/085.gif",
+          "name": "Divieto di fermata"
+        },
+        {
+          "r2Key": "quiz/images/955.gif",
+          "name": "Fine divieto fermata"
+        },
+        {
+          "r2Key": "quiz/images/090.gif",
+          "name": "Passo carrabile"
+        }
+      ],
+      "codes": [
+        "03037",
+        "03038",
+        "03041"
+      ],
+      "claims": [
+        "df-segnale",
+        "df-fine",
+        "df-passo",
+        "df-ente"
+      ]
+    },
+    {
+      "id": "le-3-cose-da-ricordare",
+      "kind": "recap",
+      "title": "Le 3 cose da ricordare",
+      "points": [
+        "Divieto: una regola, non un avviso",
+        "Dopo ogni incrocio va ripetuto",
+        "Barra nera obliqua: divieto finito"
+      ],
+      "claims": [
+        "dt-prescrizione",
+        "dt-pericolo",
+        "ds-ripetuti",
+        "fd-colori"
+      ]
+    },
+    {
+      "id": "quiz-in-classe",
+      "kind": "quiz",
+      "title": "Quiz in classe"
+    }
+  ],
+  "claims": [
+    {
+      "id": "dt-prescrizione",
+      "text": "I segnali di divieto sono segnali di prescrizione: rendono noti obblighi, divieti e limitazioni a cui gli utenti della strada devono uniformarsi.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. B",
+      "quote": "B) segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: … b) segnali di divieto;"
+    },
+    {
+      "id": "dt-tutti-veicoli",
+      "text": "Il divieto di transito e il senso vietato sono segnali di divieto relativi alla circolazione di tutti i veicoli.",
+      "source": "reg-art-116",
+      "ref": "art. 116 c. 1 lett. a, b",
+      "quote": "I segnali di divieto relativi alla circolazione di tutti i veicoli sono: … a) il segnale DIVIETO DI TRANSITO (fig. II.46); … b) il segnale SENSO VIETATO (fig. II.47);"
+    },
+    {
+      "id": "dp-categorie",
+      "text": "Ci sono segnali di divieto alla circolazione relativi a particolari categorie di veicoli.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1",
+      "quote": "I segnali di divieto alla circolazione relativi a particolari categorie di veicoli sono:"
+    },
+    {
+      "id": "vdc-dove-inizia",
+      "text": "I segnali di prescrizione si installano dove inizia la prescrizione o il più vicino possibile a quel punto.",
+      "source": "reg-art-81",
+      "ref": "art. 81 c. 8",
+      "quote": "I segnali di prescrizione devono essere installati in corrispondenza o il più vicino possibile al punto in cui inizia la prescrizione."
+    },
+    {
+      "id": "ds-destra",
+      "text": "I segnali di prescrizione devono essere posti sul lato destro della strada.",
+      "source": "reg-art-104",
+      "ref": "art. 104 c. 3",
+      "quote": "I segnali di prescrizione devono essere posti sul lato destro della strada."
+    },
+    {
+      "id": "ds-ripetuti",
+      "text": "Lungo il tratto interessato i segnali di divieto devono essere ripetuti dopo ogni intersezione.",
+      "source": "reg-art-104",
+      "ref": "art. 104 c. 2",
+      "quote": "Lungo il tratto stradale interessato da una prescrizione i segnali di divieto e di obbligo, nonché quelli di diritto di precedenza, devono essere ripetuti dopo ogni intersezione."
+    },
+    {
+      "id": "dt-veicoli",
+      "text": "Sono veicoli anche i veicoli a braccia, quelli a trazione animale, i velocipedi e i ciclomotori, oltre a motoveicoli e autoveicoli.",
+      "source": "cds-art-47",
+      "ref": "art. 47 c. 1",
+      "quote": "I veicoli si classificano, ai fini del presente codice, come segue: … a) veicoli a braccia; … b) veicoli a trazione animale; … c) velocipedi; … e) ciclomotori; … f) motoveicoli; … g) autoveicoli;"
+    },
+    {
+      "id": "dt-velocipedi",
+      "text": "I velocipedi sono veicoli con due o più ruote a propulsione esclusivamente muscolare, per mezzo di pedali.",
+      "source": "cds-art-50",
+      "ref": "art. 50 c. 1",
+      "quote": "I velocipedi sono i veicoli con due ruote o più ruote funzionanti a propulsione esclusivamente muscolare, per mezzo di pedali"
+    },
+    {
+      "id": "dt-pannello-tempo",
+      "text": "I segnali possono avere un pannello integrativo che ne limita l'efficacia a determinati periodi di tempo.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 1 lett. c",
+      "quote": "I segnali possono essere muniti di pannelli integrativi nei seguenti casi: … c) per limitare l'efficacia dei segnali a talune categorie di utenti o per determinati periodi di tempo."
+    },
+    {
+      "id": "sp-divieto",
+      "text": "Il segnale di divieto di sorpasso indica il divieto di sorpassare i veicoli a motore, eccetto i ciclomotori e i motocicli, anche se la manovra può compiersi entro la semicarreggiata, con o senza la striscia continua.",
+      "source": "reg-art-116",
+      "ref": "art. 116 c. 1 lett. c",
+      "quote": "il segnale DIVIETO DI SORPASSO (fig. II.48), che indica il divieto di sorpassare i veicoli a motore eccetto i ciclomotori e i motocicli anche se la manovra può compiersi entro la semicarreggiata con o senza la striscia continua"
+    },
+    {
+      "id": "sp-pesanti",
+      "text": "Il segnale di divieto di sorpasso per i veicoli di massa a pieno carico superiore a 3,5 t vieta di sorpassare veicoli a motore ai veicoli con massa a pieno carico, indicata sulla carta di circolazione, superiore a 3,5 t e non adibiti al trasporto di persone.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. a",
+      "quote": "il segnale DIVIETO DI SORPASSO PER I VEICOLI DI MASSA A PIENO CARICO SUPERIORE A 3,5 t (fig. II.52). Indica il divieto di sorpassare veicoli a motore per i veicoli di massa a pieno carico superiore a 3,5 t, indicata sulla carta di circolazione e non adibiti a trasporto di persone."
+    },
+    {
+      "id": "vdc-limite",
+      "text": "Il segnale limite massimo di velocità indica la velocità massima, in chilometri orari, alla quale i veicoli possono procedere sul tratto di strada interessato dal segnale.",
+      "source": "reg-art-116",
+      "ref": "art. 116 c. 1 lett. e",
+      "quote": "il segnale LIMITE MASSIMO DI VELOCITÀ (fig. II.50), che indica la velocità massima in chilometri orari alla quale i veicoli possono procedere sul tratto di strada interessato dal segnale"
+    },
+    {
+      "id": "vdc-distanza",
+      "text": "Il segnale distanziamento minimo obbligatorio vieta di seguire il veicolo che precede a una distanza inferiore a quella indicata in metri sul segnale.",
+      "source": "reg-art-116",
+      "ref": "art. 116 c. 1 lett. d",
+      "quote": "il segnale DISTANZIAMENTO MINIMO OBBLIGATORIO (fig. II.49), che indica il divieto di seguire il veicolo che precede ad una distanza inferiore a quella indicata in metri sul segnale"
+    },
+    {
+      "id": "vdc-clacson",
+      "text": "Il segnale divieto di segnalazioni acustiche indica che è proibito usare gli avvisatori acustici, salvo in caso di pericolo immediato.",
+      "source": "reg-art-116",
+      "ref": "art. 116 c. 1 lett. f",
+      "quote": "il segnale DIVIETO DI SEGNALAZIONI ACUSTICHE (fig. II.51), che indica che è proibito, salvo in caso di pericolo immediato, l'uso di avvisatori acustici."
+    },
+    {
+      "id": "dp-pedoni",
+      "text": "Esiste il segnale transito vietato ai pedoni.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. c",
+      "quote": "c) il segnale TRANSITO VIETATO AI PEDONI (fig. II.54);"
+    },
+    {
+      "id": "dp-bici",
+      "text": "Il segnale transito vietato alle biciclette indica il divieto di transito per i velocipedi.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. d",
+      "quote": "d) il segnale TRANSITO VIETATO ALLE BICICLETTE (fig. II.55) . … Indica il divieto di transito per i velocipedi;"
+    },
+    {
+      "id": "dp-moto",
+      "text": "Esiste il segnale transito vietato ai motocicli.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. e",
+      "quote": "e) il segnale TRANSITO VIETATO AI MOTOCICLI (figura II.56);"
+    },
+    {
+      "id": "dp-animale",
+      "text": "Esiste il segnale transito vietato ai veicoli a trazione animale.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. b",
+      "quote": "b) il segnale TRANSITO VIETATO AI VEICOLI A TRAZIONE ANIMALE (fig. II.53);"
+    },
+    {
+      "id": "dp-braccia",
+      "text": "Esiste il segnale transito vietato ai veicoli a braccia.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. f",
+      "quote": "f) il segnale TRANSITO VIETATO AI VEICOLI A BRACCIA (fig. II.57);"
+    },
+    {
+      "id": "da-autoveicoli",
+      "text": "Il segnale «Transito vietato a tutti gli autoveicoli» vieta il transito a tutti gli autoveicoli, compresi i motoveicoli a 3 ruote e i quadricicli a motore.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. g",
+      "quote": "il segnale TRANSITO VIETATO A TUTTI GLI AUTOVEICOLI … compresi i motoveicoli a 3 ruote e i quadricicli a motore"
+    },
+    {
+      "id": "da-autobus",
+      "text": "Esiste il segnale «Transito vietato agli autobus».",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. h",
+      "quote": "il segnale TRANSITO VIETATO AGLI AUTOBUS"
+    },
+    {
+      "id": "da-autobus-def",
+      "text": "Gli autobus sono veicoli destinati al trasporto di persone con più di nove posti, compreso quello del conducente.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1 lett. b",
+      "quote": "autobus: veicoli destinati al trasporto di persone equipaggiati con più di nove posti compreso quello del conducente"
+    },
+    {
+      "id": "da-agricole",
+      "text": "Esiste il segnale «Transito vietato alle macchine agricole».",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. m",
+      "quote": "il segnale TRANSITO VIETATO ALLE MACCHINE AGRICOLE"
+    },
+    {
+      "id": "da-agricole-def",
+      "text": "Le macchine agricole sono macchine a ruote o a cingoli per le attività agricole; tra quelle semoventi ci sono le trattrici agricole.",
+      "source": "cds-art-57",
+      "ref": "art. 57 c. 1 e 2",
+      "quote": "Le macchine agricole sono macchine a ruote o a cingoli destinate a essere impiegate nelle attività … le macchine agricole si distinguono in: … SEMOVENTI: … trattrici agricole"
+    },
+    {
+      "id": "cr-35t",
+      "text": "Il segnale «Transito vietato ai veicoli di massa a pieno carico superiore a 3,5 t» vieta il transito ai veicoli con massa a pieno carico, indicata dalla carta di circolazione, superiore a 3,5 t, non adibiti al trasporto di persone.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. i",
+      "quote": "il segnale TRANSITO VIETATO AI VEICOLI DI MASSA A PIENO CARICO SUPERIORE A 3,5 t indicata dalla carta di circolazione (fig. II.60/a) non adibiti al trasporto di persone"
+    },
+    {
+      "id": "cr-35t-valore",
+      "text": "Con un'iscrizione in bianco dentro il simbolo del veicolo, oppure con un pannello integrativo, si può prescrivere un valore diverso della massa consentita al transito.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. i",
+      "quote": "mediante un'iscrizione in bianco dentro la sagoma del simbolo del veicolo (fig. II.60/bz), ovvero con pannello integrativo, si può prescrivere un diverso valore della suddetta massa consentita al transito"
+    },
+    {
+      "id": "cr-rimorchio",
+      "text": "Il segnale «Transito vietato a tutti i veicoli a motore trainanti un rimorchio» vieta il transito ai veicoli a motore che trainano un rimorchio; un pannello integrativo può indicare deroghe per i rimorchi che non superano una certa massa.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. l",
+      "quote": "il segnale TRANSITO VIETATO A TUTTI I VEICOLI A MOTORE TRAINANTI UN RIMORCHIO (fig. II.61). Eventuali deroghe per rimorchi che non superano una determinata massa possono essere indicate con pannello integrativo"
+    },
+    {
+      "id": "cr-merci-pericolose",
+      "text": "Esiste il segnale «Transito vietato ai veicoli che trasportano merci pericolose».",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. n",
+      "quote": "il segnale TRANSITO VIETATO AI VEICOLI CHE TRASPORTANO MERCI PERICOLOSE"
+    },
+    {
+      "id": "cr-esplosivi-acqua",
+      "text": "Esistono il segnale «Transito vietato ai veicoli che trasportano esplosivi o prodotti facilmente infiammabili» e il segnale «Transito vietato ai veicoli che trasportano prodotti suscettibili di contaminare l'acqua».",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. o",
+      "quote": "il segnale TRANSITO VIETATO AI VEICOLI CHE TRASPORTANO ESPLOSIVI O PRODOTTI FACILMENTE INFIAMMABILI (fig. II.64/a) e TRANSITO VIETATO AI VEICOLI CHE TRASPORTANO PRODOTTI SUSCETTIBILI DI CONTAMINARE L'ACQUA"
+    },
+    {
+      "id": "dm-larghezza",
+      "text": "Il segnale «Transito vietato ai veicoli aventi larghezza superiore a …» vieta il transito ai veicoli più larghi della misura indicata.",
+      "source": "reg-art-118",
+      "ref": "art. 118 c. 1 lett. a",
+      "quote": "il segnale TRANSITO VIETATO AI VEICOLI AVENTI LARGHEZZA SUPERIORE A"
+    },
+    {
+      "id": "dm-altezza",
+      "text": "Il segnale «Transito vietato ai veicoli aventi altezza complessiva superiore a …» vieta il transito ai veicoli con altezza complessiva superiore alla misura indicata.",
+      "source": "reg-art-118",
+      "ref": "art. 118 c. 1 lett. b",
+      "quote": "il segnale TRANSITO VIETATO AI VEICOLI AVENTI ALTEZZA COMPLESSIVA SUPERIORE A"
+    },
+    {
+      "id": "dm-lunghezza",
+      "text": "Il segnale «Transito vietato ai veicoli, o a complessi di veicoli, aventi lunghezza superiore a …» vieta il transito ai veicoli e ai complessi di veicoli più lunghi della misura indicata.",
+      "source": "reg-art-118",
+      "ref": "art. 118 c. 1 lett. c",
+      "quote": "il segnale TRANSITO VIETATO AI VEICOLI, O A COMPLESSI DI VEICOLI, AVENTI LUNGHEZZA SUPERIORE A"
+    },
+    {
+      "id": "dm-massa",
+      "text": "Il segnale «Transito vietato ai veicoli aventi una massa superiore a …» vieta il transito ai veicoli di massa superiore al valore indicato; può essere integrato con un pannello che indica il numero massimo di veicoli ammessi a transitare contemporaneamente.",
+      "source": "reg-art-118",
+      "ref": "art. 118 c. 1 lett. d",
+      "quote": "il segnale TRANSITO VIETATO AI VEICOLI AVENTI UNA MASSA SUPERIORE A … Il segnale può essere integrato con pannello modello II.6 indicante il numero massimo dei veicoli ammessi a transitare contemporaneamente"
+    },
+    {
+      "id": "dm-asse",
+      "text": "Il segnale «Transito vietato ai veicoli aventi massa per asse superiore a …» si mette solo se la massa consentita sull'asse più caricato è inferiore.",
+      "source": "reg-art-118",
+      "ref": "art. 118 c. 1 lett. e",
+      "quote": "il segnale TRANSITO VIETATO AI VEICOLI AVENTI MASSA PER ASSE SUPERIORE A … deve essere posto solo se la massa consentita sull'asse più caricato è inferiore"
+    },
+    {
+      "id": "dm-effettive",
+      "text": "I numeri scritti in questi segnali si riferiscono alle dimensioni e alla massa effettive del veicolo nel momento in cui transita.",
+      "source": "reg-art-118",
+      "ref": "art. 118 c. 3",
+      "quote": "I valori numerici inseriti nei segnali, di cui al comma 1, sono riferiti alle effettive dimensioni e alla massa del veicolo al momento del transito dello stesso."
+    },
+    {
+      "id": "fd-famiglia",
+      "text": "Via libera, fine limitazione di velocità, fine divieto di sorpasso e fine divieto di sorpasso per i veicoli oltre 3,5 t sono i segnali che indicano la fine di un divieto.",
+      "source": "reg-art-119",
+      "ref": "art. 119 c. 1",
+      "quote": "I segnali che indicano la fine di un divieto sono: a) il segnale VIA LIBERA … b) il segnale FINE LIMITAZIONE DI VELOCITÀ … c) il segnale FINE DIVIETO DI SORPASSO … d) il segnale FINE DIVIETO DI SORPASSO PER I VEICOLI DI MASSA A PIENO CARICO SUPERIORE A 3,5 t"
+    },
+    {
+      "id": "fd-colori",
+      "text": "I segnali di fine divieto sono a fondo bianco, con simboli in grigio scuro e una barra obliqua nera.",
+      "source": "reg-art-119",
+      "ref": "art. 119 c. 2",
+      "quote": "I segnali sono a fondo bianco con simboli in grigio scuro e barra obliqua nera."
+    },
+    {
+      "id": "fd-via-libera",
+      "text": "Il segnale «Via libera» indica il punto in cui le prescrizioni indicate prima smettono di valere.",
+      "source": "reg-art-119",
+      "ref": "art. 119 c. 1 lett. a",
+      "quote": "il segnale VIA LIBERA (fig. II.70). Indica il punto ove le prescrizioni precedentemente indicate cessano di essere valide"
+    },
+    {
+      "id": "fd-fine-velocita",
+      "text": "Il segnale «Fine limitazione di velocità» si usa per ripristinare i limiti generali di velocità di quel tipo di strada.",
+      "source": "reg-art-119",
+      "ref": "art. 119 c. 1 lett. b",
+      "quote": "il segnale FINE LIMITAZIONE DI VELOCITÀ (fig. II.71). Deve essere usato ogniqualvolta si vogliano ripristinare i limiti generalizzati di velocità vigenti per quel tipo di strada"
+    },
+    {
+      "id": "ds-urbane",
+      "text": "Lungo le strade urbane, senza iscrizioni integrative, il divieto di sosta vale dalle 8 alle 20.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. a",
+      "quote": "Lungo le strade urbane, in assenza di iscrizioni integrative, indica che il divieto di sosta vige dalle ore 8 alle ore 20."
+    },
+    {
+      "id": "ds-extra",
+      "text": "Lungo le strade extraurbane, senza iscrizioni integrative, il divieto di sosta è permanente e vale anche di notte.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. a",
+      "quote": "Lungo le strade extraurbane, in assenza di iscrizioni integrative, indica che il divieto di sosta è permanente, ed ha valore anche nelle ore notturne."
+    },
+    {
+      "id": "ds-pannelli",
+      "text": "Il segnale può avere pannelli integrativi che limitano il divieto indicando i giorni o le ore in cui vale, o le eccezioni per alcune categorie di utenti.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. a",
+      "quote": "Il segnale può essere corredato da pannelli integrativi sui quali cifre, o brevi iscrizioni, possono limitare la portata del divieto indicando, secondo i casi: … i giorni della settimana o del mese o le ore della giornata durante i quali vige il divieto … le eccezioni per talune categorie di utenti"
+    },
+    {
+      "id": "ds-rimozione",
+      "text": "Per segnalare la rimozione coatta del veicolo nel tratto si usa il pannello integrativo Zona rimozione.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 2",
+      "quote": "Per segnalare all'utenza la rimozione coatta del mezzo nel tratto segnalato perché costituisce intralcio o pericolo per la circolazione, si impiega il pannello integrativo modello II.6/m ZONA RIMOZIONE"
+    },
+    {
+      "id": "so-orari",
+      "text": "Il divieto di sosta può avere pannelli che limitano il divieto indicando i giorni o le ore in cui vale.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. a",
+      "quote": "Il segnale può essere corredato da pannelli integrativi sui quali cifre, o brevi iscrizioni, possono limitare la portata del divieto indicando, secondo i casi: … i giorni della settimana o del mese o le ore della giornata durante i quali vige il divieto"
+    },
+    {
+      "id": "so-pulizia",
+      "text": "Il divieto di sosta può avere il pannello con i giorni e le ore in cui vale per permettere la pulizia della strada con macchine operatrici, anche in un segnale unico integrato.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. a",
+      "quote": "Il segnale può essere corredato da pannelli integrativi … i periodi relativi a giorni e ad ore in cui vige il divieto per consentire le operazioni di pulizia della sede stradale mediante macchine operatrici o con altri mezzi (pannello integrativo modello II.6/q2 o, in versione integrata, modello II.8/a)"
+    },
+    {
+      "id": "so-invalidi",
+      "text": "Le eccezioni permanenti al divieto di sosta, esclusivamente per i veicoli degli invalidi e per le ambulanze, si indicano con il segnale composito Sosta consentita a particolare categoria.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 2",
+      "quote": "Eccezioni permanenti al divieto di sosta - esclusivamente per i veicoli degli invalidi e per le ambulanze - sono indicate con il segnale composito di SOSTA CONSENTITA A PARTICOLARE CATEGORIA"
+    },
+    {
+      "id": "so-preavviso",
+      "text": "Il segnale Preavviso di parcheggio indica la direzione da seguire verso il parcheggio più vicino.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. d",
+      "quote": "il segnale PREAVVISO DI PARCHEGGIO (fig. II.77). Indica la direzione da seguire verso il più vicino parcheggio."
+    },
+    {
+      "id": "so-distanza",
+      "text": "Il preavviso di parcheggio può avere un pannello integrativo che ne indica la distanza.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 4",
+      "quote": "I segnali di PARCHEGGIO e PREAVVISO DI PARCHEGGIO possono essere corredati di pannello integrativo modello II.1 o modello II.4/a per indicare rispettivamente distanza e categoria di veicoli"
+    },
+    {
+      "id": "df-segnale",
+      "text": "Il segnale Divieto di fermata indica i luoghi dove, senza iscrizioni integrative, sono vietate in permanenza la sosta e la fermata e qualsiasi momentaneo arresto volontario del veicolo.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. b",
+      "quote": "il segnale DIVIETO DI FERMATA (fig. II.75). Deve essere usato per indicare i luoghi dove in assenza di iscrizioni integrative sono vietate in permanenza la sosta e la fermata e, comunque, qualsiasi momentaneo arresto volontario del veicolo."
+    },
+    {
+      "id": "df-fine",
+      "text": "La fine di una prescrizione si indica con lo stesso segnale munito del pannello di fine.",
+      "source": "reg-art-104",
+      "ref": "art. 104 c. 5",
+      "quote": "il termine di una prescrizione va indicato con lo stesso segnale, munito di pannello integrativo modello II.5/a3 o II.5/b3"
+    },
+    {
+      "id": "df-passo",
+      "text": "Il segnale Passo carrabile indica la zona per l'accesso dei veicoli alle proprietà laterali, dove vige in permanenza il divieto di sosta.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. e",
+      "quote": "il segnale PASSO CARRABILE (fig. II.78). Indica la zona per l'accesso dei veicoli alle proprietà laterali, in corrispondenza della quale vige … in permanenza, il divieto di sosta"
+    },
+    {
+      "id": "df-ente",
+      "text": "Sul segnale Passo carrabile devono esserci in alto l'ente che rilascia l'autorizzazione e in basso il numero e l'anno del rilascio; se mancano, il divieto non ha effetto.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. e",
+      "quote": "Sulla parte alta del segnale deve essere indicato l'ente proprietario della strada che rilascia l'autorizzazione, in basso deve essere indicato il numero e l'anno del rilascio. La mancata indicazione dell'ente e degli estremi dell'autorizzazione comporta l'inefficacia del divieto."
+    },
+    {
+      "id": "dt-pericolo",
+      "text": "I segnali di pericolo sono un'altra categoria: preavvisano l'esistenza di pericoli e ne indicano la natura.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. A",
+      "quote": "A) segnali di pericolo: preavvisano l'esistenza di pericoli, ne indicano la natura"
+    }
+  ]
+}

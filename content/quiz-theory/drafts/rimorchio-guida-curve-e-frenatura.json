@@ -1,0 +1,155 @@
+{
+  "topicSlug": "rimorchio-guida-curve-e-frenatura",
+  "chapterNumber": 17,
+  "title": "Guidare con il rimorchio: curve, frenata e carico",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 56, 72, 100, 164 (snapshot Normattiva); Regolamento artt. 89, 101, 117; D.Lgs. 59/2011 all. II punto 2.1.4; domande ministeriali dei codici 17033, 17037, 17039 per ciò che le norme salvate non dicono (freno a inerzia, assicurazione del rimorchio, curve, discese, vento, consumi); figure 070 (transito vietato ai veicoli che trainano un rimorchio), 017 (discesa pericolosa) e 037 (forte vento laterale) di altri argomenti, perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.4",
+      "quote": "rischi legati alla manovra e alla guida di diversi tipi di veicolo e relativo campo visivo del conducente"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "rg-divieto",
+      "text": "Il segnale «Transito vietato a tutti i veicoli a motore trainanti un rimorchio» vieta il transito ai veicoli a motore che trainano un rimorchio; un pannello integrativo può indicare deroghe per i rimorchi che non superano una certa massa.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. l",
+      "quote": "il segnale TRANSITO VIETATO A TUTTI I VEICOLI A MOTORE TRAINANTI UN RIMORCHIO (fig. II.61). Eventuali deroghe per rimorchi che non superano una determinata massa possono essere indicate con pannello integrativo"
+    },
+    {
+      "id": "rg-rimorchio",
+      "text": "I rimorchi sono veicoli destinati a essere trainati dagli autoveicoli.",
+      "source": "cds-art-56",
+      "ref": "art. 56 c. 1",
+      "quote": "I rimorchi sono veicoli destinati ad … essere trainati dagli autoveicoli"
+    },
+    {
+      "id": "rg-targa",
+      "text": "I rimorchi devono avere una targa posteriore con i dati di immatricolazione.",
+      "source": "cds-art-100",
+      "ref": "art. 100 c. 3",
+      "quote": "I rimorchi devono essere muniti di una targa posteriore contenente i dati di immatricolazione."
+    },
+    {
+      "id": "rg-luci",
+      "text": "I rimorchi devono avere dispositivi di segnalazione visiva e di illuminazione; i veicoli atti al traino e i rimorchi devono avere idonei dispositivi di agganciamento.",
+      "source": "cds-art-72",
+      "ref": "art. 72 c. 1 e 5",
+      "quote": "a) dispositivi di segnalazione visiva e di illuminazione; … I rimorchi devono essere equipaggiati con i dispositivi indicati al comma 1, lettere a) ed e). I veicoli di cui al comma 1 riconosciuti atti al traino di rimorchi ed i rimorchi devono altresì essere equipaggiati con idonei dispositivi di agganciamento."
+    },
+    {
+      "id": "rg-omologati",
+      "text": "I dispositivi di equipaggiamento dei veicoli, compresi quelli di agganciamento, sono soggetti a omologazione.",
+      "source": "cds-art-72",
+      "ref": "art. 72 c. 5 e 8",
+      "quote": "devono altresì essere equipaggiati con idonei dispositivi di agganciamento. … I dispositivi di cui ai commi precedenti sono soggetti ad omologazione"
+    },
+    {
+      "id": "rg-carico",
+      "text": "Il carico va sistemato in modo da evitarne la caduta o la dispersione e da non compromettere la stabilità del veicolo.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 1",
+      "quote": "Il carico dei veicoli deve essere sistemato in modo da evitare la caduta o la dispersione dello stesso; da non diminuire la visibilità al conducente né impedirgli la libertà dei movimenti nella guida; da non compromettere la stabilità del veicolo"
+    },
+    {
+      "id": "rg-discesa",
+      "text": "Il segnale Discesa pericolosa presegnala un tratto di strada in discesa con una pendenza tale da costituire pericolo.",
+      "source": "reg-art-89",
+      "ref": "art. 89 c. 1",
+      "quote": "Il segnale di DISCESA PERICOLOSA (fig. II.15) o di SALITA RIPIDA (fig. II.16) deve essere utilizzato per presegnalare un tratto di strada con andamento rispettivamente discendente o ascendente secondo il senso di marcia, con pendenza tale da costituire pericolo"
+    },
+    {
+      "id": "rg-vento",
+      "text": "Il segnale Forte vento laterale presegnala un tratto dove possono esserci forti raffiche di vento laterale, come viadotti esposti o uscite da gallerie.",
+      "source": "reg-art-101",
+      "ref": "art. 101 c. 1",
+      "quote": "Il segnale FORTE VENTO LATERALE (fig. II.33) deve essere usato per presegnalare un tratto di strada dove possono verificarsi forti raffiche di vento laterale, come viadotti esposti, uscite da gallerie"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Con un rimorchio dietro guidi un veicolo più lungo, più pesante e meno agile. Accelera meno, frena in più spazio, consuma di più anche a velocità moderata e in salita scalda di più il motore. Prima di partire regola gli specchi e controlla di vedere bene dietro."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/070.gif",
+      "name": "Transito vietato a tutti i veicoli a motore trainanti un rimorchio",
+      "explanation": "Vieta il passaggio ai veicoli a motore che trainano un rimorchio; un pannello integrativo può fare eccezione per i rimorchi fino a una certa massa."
+    },
+    {
+      "type": "heading",
+      "text": "Prima di partire"
+    },
+    {
+      "type": "text",
+      "text": "Il rimorchio ha la sua targa e le sue luci: collega sempre l'impianto elettrico, anche con un rimorchio leggero, e controlla che luci e frecce funzionino. Il gancio deve essere omologato, qualunque sia la massa del rimorchio, e va lubrificato periodicamente."
+    },
+    {
+      "type": "text",
+      "text": "Metti gli oggetti pesanti vicino all'asse del rimorchio e fissa il carico bene, così non si sposta: non concentrarlo sul gancio. Controlla che il peso sul gancio non abbassi il retro dell'auto e non alzi i fari. In marcia il ruotino di manovra resta alzato."
+    },
+    {
+      "type": "text",
+      "text": "Anche staccato dall'auto il rimorchio deve essere assicurato, pure da fermo. Puoi agganciarlo anche a un'auto con ABS o con i sensori di parcheggio."
+    },
+    {
+      "type": "heading",
+      "text": "Curve e manovre"
+    },
+    {
+      "type": "text",
+      "text": "In curva il rimorchio stringe: fa una traiettoria più interna dell'auto, anche piano, e la fascia che occupi è più larga. Svoltando a destra attento a non salire sul marciapiede e a non investire i pedoni con la ruota posteriore destra. Prima di manovrare guarda che intorno non ci siano persone o cose."
+    },
+    {
+      "type": "text",
+      "text": "Un liquido che si muove nel serbatoio di un rimorchio, in curva, in frenata e in accelerazione, è la prima causa di instabilità del complesso."
+    },
+    {
+      "type": "heading",
+      "text": "Frenata, discese e vento"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/017.gif",
+      "name": "Discesa pericolosa",
+      "explanation": "Ti avvisa che più avanti la strada scende con una pendenza pericolosa."
+    },
+    {
+      "type": "text",
+      "text": "Il rimorchio dell'auto di solito ha il freno a inerzia: frena dopo l'auto, non insieme, quando si avvicina e la spinge. Nelle forti discese tieni conto di questa spinta. Se resta fermo a lungo, la ruggine può rendere i freni meno efficaci."
+    },
+    {
+      "type": "text",
+      "text": "In frenata il carico tende ad andare avanti, in accelerazione indietro. Se il rimorchio si sgancia, un dispositivo aziona da solo il suo freno di stazionamento. In sosta tira il freno a mano del rimorchio e, in pendenza, metti i cunei sotto le ruote."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/037.gif",
+      "name": "Forte vento laterale",
+      "explanation": "Ti avvisa di un tratto dove possono esserci forti raffiche di vento di lato, per esempio su un viadotto esposto o all'uscita da una galleria."
+    },
+    {
+      "type": "text",
+      "text": "Il vento di lato spinge di più un rimorchio leggero e può ribaltarlo."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Freno a inerzia: il rimorchio frena dopo l'auto, quando la spinge.",
+        "In curva il rimorchio stringe e occupi più spazio.",
+        "Pesi vicino all'asse, non sul gancio; impianto elettrico sempre collegato.",
+        "Più spazio di frenata, meno ripresa, più consumi."
+      ]
+    }
+  ]
+}

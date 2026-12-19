@@ -1,0 +1,292 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:18:18.781Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 25279,
+    "outputTokens": 3679,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1248
+  },
+  "answers": [
+    {
+      "id": 96749,
+      "answer": "V",
+      "evidence": "tieni gli oggetti pesanti in basso"
+    },
+    {
+      "id": 96750,
+      "answer": "V",
+      "evidence": "dividi il carico tra destra e sinistra"
+    },
+    {
+      "id": 96751,
+      "answer": "F",
+      "evidence": "Il caravan è un rimorchio attrezzato per alloggiarci solo a veicolo fermo"
+    },
+    {
+      "id": 96752,
+      "answer": "F",
+      "evidence": "in viaggio dentro non sta nessuno, cinture o no"
+    },
+    {
+      "id": 96763,
+      "answer": "V",
+      "evidence": "In città non lasci in sosta il rimorchio staccato, salvo segnali diversi"
+    },
+    {
+      "id": 96765,
+      "answer": "V",
+      "evidence": "gli specchietti esterni sporgono al massimo 20 cm oltre il veicolo più largo"
+    },
+    {
+      "id": 96766,
+      "answer": "V",
+      "evidence": "Il rapporto di traino non supera 1 con rimorchio frenato fino a 3,5 t"
+    },
+    {
+      "id": 96767,
+      "answer": "V",
+      "evidence": "0,5 con rimorchio senza freni"
+    },
+    {
+      "id": 96768,
+      "answer": "V",
+      "evidence": "Se non trai, la parte che sporge va sfilata, smontata o ripiegata"
+    },
+    {
+      "id": 96769,
+      "answer": "V",
+      "evidence": "porta barche o alianti per il tempo libero, non merce da vendere"
+    },
+    {
+      "id": 96770,
+      "answer": "V",
+      "evidence": "Se il complesso supera 3,5 t a pieno carico, per chi guida il tasso alcolemico deve essere zero"
+    },
+    {
+      "id": 96771,
+      "answer": "V",
+      "evidence": "se il complesso è lungo più di 7 m usi solo le due corsie più a destra"
+    },
+    {
+      "id": 96773,
+      "answer": "F",
+      "evidence": "Anche il rimorchio leggero va immatricolato"
+    },
+    {
+      "id": 96774,
+      "answer": "F",
+      "evidence": "Non è parte integrante dell'auto"
+    },
+    {
+      "id": 96775,
+      "answer": "F",
+      "evidence": "fino a 2,55 m, anche più dell'auto"
+    },
+    {
+      "id": 96776,
+      "answer": "F",
+      "evidence": "puoi agganciarlo a un'altra auto, se la sua carta di circolazione lo consente"
+    },
+    {
+      "id": 96777,
+      "answer": "F",
+      "evidence": "lo specchietto destro serve sempre, anche con caravan e carrelli per attrezzature"
+    },
+    {
+      "id": 96778,
+      "answer": "F",
+      "evidence": "gli specchietti esterni sporgono al massimo 20 cm oltre il veicolo più largo"
+    },
+    {
+      "id": 96779,
+      "answer": "F",
+      "evidence": "di lato non va oltre 30 cm dalle luci di posizione"
+    },
+    {
+      "id": 96780,
+      "answer": "F",
+      "evidence": "Con la BE e poi la C non guidi la CE, che è una categoria a parte"
+    },
+    {
+      "id": 96782,
+      "answer": "F",
+      "evidence": "trainando animali vivi non tieni accese le quattro frecce"
+    },
+    {
+      "id": 96783,
+      "answer": "F",
+      "evidence": "la targa dell'auto resta sull'auto"
+    },
+    {
+      "id": 96784,
+      "answer": "F",
+      "evidence": "Se nella carta di circolazione manca la massa rimorchiabile, non puoi trainare rimorchi di qualsiasi massa"
+    },
+    {
+      "id": 96786,
+      "answer": "F",
+      "evidence": "Il carico non sporge davanti"
+    },
+    {
+      "id": 96787,
+      "answer": "F",
+      "evidence": "Anche sul rimorchio leggero il carico che sporge dietro si segnala con questo pannello"
+    },
+    {
+      "id": 96788,
+      "answer": "F",
+      "evidence": "Il van per cavalli può circolare in autostrada"
+    },
+    {
+      "id": 96801,
+      "answer": "V",
+      "evidence": "Tienilo pulito e lubrificato"
+    },
+    {
+      "id": 96802,
+      "answer": "V",
+      "evidence": "senza giochi, deformazioni o crepe"
+    },
+    {
+      "id": 96803,
+      "answer": "V",
+      "evidence": "libero di oscillare in verticale sui dislivelli"
+    },
+    {
+      "id": 96804,
+      "answer": "V",
+      "evidence": "Il carico verticale sul gancio non supera il limite del costruttore"
+    },
+    {
+      "id": 96805,
+      "answer": "V",
+      "evidence": "scritto sulla targhetta del gancio"
+    },
+    {
+      "id": 96806,
+      "answer": "F",
+      "evidence": "Tienilo pulito e lubrificato"
+    },
+    {
+      "id": 96807,
+      "answer": "F",
+      "evidence": "Il gancio è omologato anche per i rimorchi leggeri"
+    },
+    {
+      "id": 96808,
+      "answer": "F",
+      "evidence": "Collega sempre l'impianto elettrico, anche con un rimorchio leggero"
+    },
+    {
+      "id": 96810,
+      "answer": "F",
+      "evidence": "non concentrare il peso sul gancio"
+    },
+    {
+      "id": 96811,
+      "answer": "V",
+      "evidence": "Fissalo bene, perché non si sposti, non cada e non strisci"
+    },
+    {
+      "id": 96812,
+      "answer": "V",
+      "evidence": "se non puoi, gonfia di più le gomme e girale ogni tanto"
+    },
+    {
+      "id": 96813,
+      "answer": "V",
+      "evidence": "sollevalo con sostegni sotto il telaio"
+    },
+    {
+      "id": 96814,
+      "answer": "F",
+      "evidence": "Le gomme dell'auto e del rimorchio possono avere pressioni diverse"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

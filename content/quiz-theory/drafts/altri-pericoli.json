@@ -2,8 +2,8 @@
   "topicSlug": "altri-pericoli",
   "chapterNumber": 2,
   "title": "Aerei, vento, incendio e altri pericoli",
-  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
-  "inputs": "Regolamento artt. 84, 100, 101, 102, 103 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; le domande ministeriali dei codici 02047, 02048, 02049, 02050 e 02052 per la condotta di guida e i pannelli. Nessuna spiegazione di terzi.",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 84, 100, 101, 102, 103 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 02047, 02048, 02049, 02050, 02052; figure del banco 036-039, 920-923. Nessuna spiegazione di terzi.",
   "basis": "law",
   "programRefs": [
     {
@@ -17,45 +17,76 @@
       "quote": "fattori di rischio legati alle diverse condizioni della strada"
     }
   ],
-  "blocks": [
+  "format": "studio-v2",
+  "claims": [
     {
-      "type": "rule",
-      "text": "Sono tutti segnali di pericolo: triangolo equilatero con un vertice verso l'alto.",
-      "source": {
-        "source": "reg-art-84",
-        "ref": "Reg. art. 84 c. 1",
-        "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto."
-      }
+      "id": "ap-triangolo",
+      "text": "I segnali di pericolo sono triangoli equilateri con un vertice verso l'alto.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 1",
+      "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto."
     },
     {
+      "id": "ap-aeromobili",
+      "text": "Il segnale aeromobili annuncia, sulle strade vicine ad aeroporti e piste, possibili rumori forti e improvvisi o abbagliamenti dovuti ad aerei a bassa quota.",
+      "source": "reg-art-100",
+      "ref": "art. 100 c. 1",
+      "quote": "Il segnale AEROMOBILI (fig. II.32) deve essere usato per presegnalare la possibilità di improvvisi e forti rumori od abbagliamenti, su strade in prossimità di aerodromi od aviosuperfici, dovuti ad aeromobili a bassa quota."
+    },
+    {
+      "id": "ap-vento",
+      "text": "Il segnale forte vento laterale annuncia un tratto con possibili forti raffiche di vento di lato, per esempio su viadotti esposti, all'uscita dalle gallerie o alla fine dei tratti in trincea.",
+      "source": "reg-art-101",
+      "ref": "art. 101 c. 1",
+      "quote": "Il segnale FORTE VENTO LATERALE (fig. II.33) deve essere usato per presegnalare un tratto di strada dove possono verificarsi forti raffiche di vento laterale, come viadotti esposti, uscite da gallerie, fine di tratti in trincea o analoghe situazioni."
+    },
+    {
+      "id": "ap-incendio",
+      "text": "Il segnale pericolo di incendio richiama l'attenzione sul rischio che prendano fuoco i boschi attraversati dalla strada o accanto a essa, o sulla vicinanza di luoghi ad alto rischio di incendio.",
+      "source": "reg-art-102",
+      "ref": "art. 102 c. 1",
+      "quote": "Il segnale PERICOLO DI INCENDIO (fig. II.34) deve essere impiegato per richiamare l'attenzione degli utenti della strada sul pericolo di infiammabilità delle zone boschive attraversate o contigue alla strada, ovvero in vicinanza di luoghi ad alto rischio di incendio."
+    },
+    {
+      "id": "ap-incendio-estesa",
+      "text": "Il segnale pericolo di incendio ha un pannello che indica l'estesa della zona a rischio.",
+      "source": "reg-art-102",
+      "ref": "art. 102 c. 2",
+      "quote": "Il segnale deve essere corredato da pannello integrativo modello II.2 con l'indicazione della estesa della zona a rischio."
+    },
+    {
+      "id": "ap-altri",
+      "text": "Il segnale altri pericoli annuncia un pericolo diverso da quelli che hanno un segnale proprio.",
+      "source": "reg-art-103",
+      "ref": "art. 103 c. 1",
+      "quote": "Il segnale ALTRI PERICOLI (fig. II.35) deve essere usato per presegnalare un pericolo diverso da quelli previsti dagli articoli precedenti."
+    },
+    {
+      "id": "ap-altri-pannello",
+      "text": "Il segnale altri pericoli va con un pannello integrativo; in emergenza, in attesa del segnale specifico o del pannello, si può usare per un po' senza pannello.",
+      "source": "reg-art-103",
+      "ref": "art. 103 c. 2",
+      "quote": "Il segnale deve essere sempre corredato da pannello integrativo modello II.6. In situazioni di emergenza ed in attesa del segnale specifico o del pannello integrativo può essere utilizzato temporaneamente senza pannello."
+    }
+  ],
+  "blocks": [
+    {
       "type": "text",
-      "text": "Avvisano di un pericolo: non vietano il transito a nessuno e non indicano direzioni o corsie."
+      "text": "Quattro segnali di pericolo: aerei bassi, raffiche di vento, boschi che possono bruciare e un pericolo spiegato dal pannello sotto. Ti chiedono prudenza, ma non vietano il passaggio a nessuno e non ti mandano in una direzione."
     },
     {
       "type": "heading",
-      "text": "Aeromobili"
+      "text": "Aerei a bassa quota"
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/036.gif",
-      "name": "Aeromobili"
-    },
-    {
-      "type": "rule",
-      "text": "Il segnale Aeromobili presegnala la possibilità di rumori forti e improvvisi o di abbagliamenti, dovuti ad aerei a bassa quota, su strade vicine ad aerodromi o aviosuperfici.",
-      "source": {
-        "source": "reg-art-100",
-        "ref": "Reg. art. 100 c. 1",
-        "quote": "Il segnale AEROMOBILI (fig. II.32) deve essere usato per presegnalare la possibilità di improvvisi e forti rumori od abbagliamenti, su strade in prossimità di aerodromi od aviosuperfici, dovuti ad aeromobili a bassa quota."
-      }
+      "name": "Aeromobili",
+      "explanation": "Vicino ad aeroporti e piste ti avvisa che gli aerei a bassa quota possono fare rumori forti e improvvisi o abbagliarti."
     },
     {
       "type": "text",
-      "text": "Lo trovi vicino agli aeroporti e alle piste dove gli aerei atterrano e decollano, cioè dove gli aerei possono volare bassi sopra la strada. Il rumore improvviso o il riflesso possono sorprenderti: resta concentrato sulla guida."
-    },
-    {
-      "type": "quizTrap",
-      "text": "Il segnale Aeromobili non indica una località di volo a vela, una zona per i veicoli dell'aeronautica militare, un bivio o una corsia per entrare in aeroporto, e non vieta l'accesso agli aeroporti."
+      "text": "Lo trovi vicino ad aeroporti e piste, dove gli aerei passano bassi sulla strada: un rombo improvviso o un riflesso che abbaglia possono sorprenderti, resta concentrato. Non annuncia volo a vela, zone dell'aeronautica militare o la strada per l'aeroporto, e non ti vieta di entrarci."
     },
     {
       "type": "heading",
@@ -64,41 +95,16 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/037.gif",
-      "name": "Forte vento laterale"
-    },
-    {
-      "type": "rule",
-      "text": "Il segnale Forte vento laterale presegnala un tratto dove possono esserci forti raffiche di vento di lato, come viadotti esposti, uscite da gallerie, fine di tratti in trincea o situazioni simili.",
-      "source": {
-        "source": "reg-art-101",
-        "ref": "Reg. art. 101 c. 1",
-        "quote": "Il segnale FORTE VENTO LATERALE (fig. II.33) deve essere usato per presegnalare un tratto di strada dove possono verificarsi forti raffiche di vento laterale, come viadotti esposti, uscite da gallerie, fine di tratti in trincea o analoghe situazioni."
-      }
+      "name": "Forte vento laterale",
+      "explanation": "Ti avvisa di un tratto con possibili forti raffiche di vento di lato, per esempio su un viadotto esposto o all'uscita da una galleria."
     },
     {
       "type": "text",
-      "text": "Le raffiche arrivano all'improvviso, per esempio appena esci da una galleria. La manica a vento disegnata è solo il simbolo: non dice da quale direzione soffia il vento."
+      "text": "Possono arrivare raffiche forti e improvvise di lato: su un viadotto esposto, all'uscita da una galleria, alla fine di un tratto in trincea. La manica a vento è solo un simbolo: non dice da dove soffia."
     },
     {
       "type": "text",
-      "text": "Il vento spinge sul fianco del veicolo: più è grande la superficie laterale, più il pericolo cresce. Rischiano di più i veicoli telonati o furgonati, chi traina un rimorchio o un caravan e i veicoli a due ruote."
-    },
-    {
-      "type": "bullets",
-      "items": [
-        "Procedi con prudenza e tieni il volante saldo, con una presa più sicura.",
-        "Con un veicolo telonato rallenta e, se serve, fermati.",
-        "Aspettati che anche i veicoli che arrivano dal senso opposto sbandino.",
-        "Se sorpassi, non ridurre la distanza laterale dal veicolo che superi: una raffica può spostarlo verso di te."
-      ]
-    },
-    {
-      "type": "quizTrap",
-      "text": "Un rimorchio non dà più tenuta di strada col vento, e nemmeno essere scarichi o leggeri. I carichi voluminosi sul tetto non riducono il pericolo, lo aumentano. Il pericolo è all'uscita dalle gallerie, non all'entrata."
-    },
-    {
-      "type": "quizTrap",
-      "text": "Questo segnale non riguarda aerei, aeroporti o campi d'aviazione, parchi giochi, capannoni industriali, l'ingresso in galleria o il ghiaccio sulla strada."
+      "text": "Il vento spinge sul fianco: più è grande, peggio è. Rischiano di più i veicoli telonati o furgonati, rimorchi, caravan, moto e bici; un carico sul tetto peggiora, essere scarichi non aiuta. Tieni il volante saldo e rallenta, con un telonato anche fermati. Chi arriva di fronte può sbandare, e se sorpassi lascia più spazio di lato."
     },
     {
       "type": "heading",
@@ -107,88 +113,62 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/038.gif",
-      "name": "Pericolo di incendio"
-    },
-    {
-      "type": "rule",
-      "text": "Il segnale Pericolo di incendio richiama l'attenzione sul pericolo che bruci la zona boschiva attraversata o vicina alla strada, oppure vicino a luoghi ad alto rischio di incendio.",
-      "source": {
-        "source": "reg-art-102",
-        "ref": "Reg. art. 102 c. 1",
-        "quote": "Il segnale PERICOLO DI INCENDIO (fig. II.34) deve essere impiegato per richiamare l'attenzione degli utenti della strada sul pericolo di infiammabilità delle zone boschive attraversate o contigue alla strada, ovvero in vicinanza di luoghi ad alto rischio di incendio."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Il segnale è accompagnato dal pannello integrativo che indica l'estesa, cioè la lunghezza della zona a rischio.",
-      "source": {
-        "source": "reg-art-102",
-        "ref": "Reg. art. 102 c. 2",
-        "quote": "Il segnale deve essere corredato da pannello integrativo modello II.2 con l'indicazione della estesa della zona a rischio."
-      }
+      "name": "Pericolo di incendio",
+      "explanation": "Ti avvisa che i boschi attraversati dalla strada, o accanto a essa, rischiano di prendere fuoco. Un pannello indica quanto è estesa la zona a rischio."
     },
     {
       "type": "text",
-      "text": "In pratica stai entrando in una zona, anche ai lati della strada, che prende fuoco facilmente, per esempio un bosco. Basta una sigaretta accesa gettata dal finestrino, tua o di un passeggero, per far partire un incendio: è vietato."
+      "text": "Stai entrando in una zona che prende fuoco facilmente, come un bosco lungo la strada o ai suoi lati. Il pannello sotto ti dice quanto è lungo il tratto a rischio. Una sigaretta accesa buttata dal finestrino, tua o di un passeggero, basta a far partire un incendio."
     },
     {
-      "type": "quizTrap",
-      "text": "Incendio, non esplosioni: niente cave di pietra né zone a rischio di esplosione. Non vieta il transito ai veicoli con esplosivi, liquidi o prodotti infiammabili, e non riguarda il vento laterale."
+      "type": "text",
+      "text": "Parla di fuoco, non di esplosioni o cave di pietra. E non è un divieto di transito per chi porta merci esplosive o infiammabili."
     },
     {
       "type": "heading",
-      "text": "Altri pericoli"
+      "text": "Il punto esclamativo"
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/039.gif",
-      "name": "Altri pericoli"
-    },
-    {
-      "type": "rule",
-      "text": "Il segnale Altri pericoli presegnala un pericolo diverso da quelli che hanno un segnale specifico.",
-      "source": {
-        "source": "reg-art-103",
-        "ref": "Reg. art. 103 c. 1",
-        "quote": "Il segnale ALTRI PERICOLI (fig. II.35) deve essere usato per presegnalare un pericolo diverso da quelli previsti dagli articoli precedenti."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Va sempre con un pannello integrativo; in emergenza, in attesa del segnale specifico o del pannello, si può usare per un periodo senza pannello.",
-      "source": {
-        "source": "reg-art-103",
-        "ref": "Reg. art. 103 c. 2",
-        "quote": "Il segnale deve essere sempre corredato da pannello integrativo modello II.6. In situazioni di emergenza ed in attesa del segnale specifico o del pannello integrativo può essere utilizzato temporaneamente senza pannello."
-      }
+      "name": "Altri pericoli",
+      "explanation": "Ti avvisa di un pericolo diverso da quelli che hanno un segnale proprio. Va con un pannello integrativo."
     },
     {
       "type": "text",
-      "text": "Il punto esclamativo dice: c'è un pericolo vicino, usa prudenza. Da solo, senza pannello, indica un pericolo generico in caso di emergenza. Il pannello sotto dice di che pericolo si tratta."
+      "text": "Il punto esclamativo dice: qui vicino c'è un pericolo che non ha un segnale suo, usa prudenza. Sotto c'è un pannello che spiega cos'è. Da solo, senza pannello, indica un pericolo generico in emergenza, in attesa del segnale giusto."
     },
     {
       "type": "image",
       "r2Key": "quiz/images/923.gif",
-      "caption": "Altri pericoli (A) con il pannello blu con i fiocchi di neve (B): possibile formazione di ghiaccio"
+      "caption": "Con il pannello dei fiocchi di neve: può formarsi ghiaccio"
     },
     {
       "type": "image",
       "r2Key": "quiz/images/921.gif",
-      "caption": "Altri pericoli (A) con il pannello fiocco di neve e mezzo con la lama (B): possibili sgombraneve al lavoro sulla strada"
+      "caption": "Con il pannello del mezzo con la lama: sgombraneve al lavoro"
     },
     {
       "type": "image",
       "r2Key": "quiz/images/920.gif",
-      "caption": "Altri pericoli (A) con il pannello con le locomotive (B): binari di manovra degli stabilimenti industriali, non un passaggio a livello senza barriere"
+      "caption": "Con il pannello delle locomotive: binari di manovra di una fabbrica, non un passaggio a livello"
     },
     {
       "type": "image",
       "r2Key": "quiz/images/922.gif",
-      "caption": "Altri pericoli (A) con il pannello del mezzo cingolato con la pala (B): non indica veicoli militari in manovra"
+      "caption": "Con il pannello del mezzo cingolato con la pala: non sono veicoli militari"
     },
     {
-      "type": "quizTrap",
-      "text": "Il punto esclamativo non indica una strada in cattivo stato o con pavimentazione irregolare, una salita ripida, né l'obbligo di proseguire diritto: per quei casi esistono segnali specifici."
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Vento laterale: il pericolo è all'uscita dalla galleria, non all'entrata.",
+        "Più il fianco è grande, più il vento spinge: rimorchi, caravan e carichi sul tetto non aiutano, e nel sorpasso serve più spazio di lato.",
+        "Il punto esclamativo non indica una strada rovinata né una salita: per quelle ci sono i segnali propri."
+      ]
     }
   ]
 }

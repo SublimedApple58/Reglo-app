@@ -1,0 +1,207 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:25:55.492Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 16810,
+    "outputTokens": 2741,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1077
+  },
+  "answers": [
+    {
+      "id": 93383,
+      "answer": "V",
+      "evidence": "La tratteggiata si può superare, se rispetti tutte le altre regole."
+    },
+    {
+      "id": 93384,
+      "answer": "V",
+      "evidence": "La striscia bianca tratteggiata al centro divide la carreggiata in due corsie."
+    },
+    {
+      "id": 93385,
+      "answer": "V",
+      "evidence": "Sulla strada a doppio senso con una corsia per parte separa chi va da chi viene"
+    },
+    {
+      "id": 93386,
+      "answer": "V",
+      "evidence": "puoi occupare per un momento l'altra corsia per sorpassare"
+    },
+    {
+      "id": 93387,
+      "answer": "V",
+      "evidence": "sulla strada a doppio senso, fare inversione quando è sicuro"
+    },
+    {
+      "id": 93388,
+      "answer": "V",
+      "evidence": "puoi occupare per un momento l'altra corsia per sorpassare, svoltare a sinistra"
+    },
+    {
+      "id": 93389,
+      "answer": "F",
+      "evidence": "Non ci viaggi sopra a cavallo: la attraversi solo per cambiare corsia."
+    },
+    {
+      "id": 93390,
+      "answer": "F",
+      "evidence": "E non è la striscia di una pista ciclabile: quella è separata con due linee continue, una bianca e una gialla."
+    },
+    {
+      "id": 93391,
+      "answer": "F",
+      "evidence": "Prima di incroci, curve, dossi e passaggi a livello la linea di mezzo diventa continua."
+    },
+    {
+      "id": 93392,
+      "answer": "F",
+      "evidence": "I chiodi o gli inserti sulla strada valgono come una striscia continua, non come la tratteggiata."
+    },
+    {
+      "id": 93445,
+      "answer": "V",
+      "evidence": "La trovi dove la tua visuale è tornata buona: subito dopo una curva"
+    },
+    {
+      "id": 93446,
+      "answer": "V",
+      "evidence": "Se dalla tua parte è tratteggiata, puoi sorpassare superando tutte e due le linee"
+    },
+    {
+      "id": 93447,
+      "answer": "V",
+      "evidence": "sulla discesa di un dosso, dopo un passaggio a livello."
+    },
+    {
+      "id": 93448,
+      "answer": "V",
+      "evidence": "La trovi dove la tua visuale è tornata buona: subito dopo una curva, sulla discesa di un dosso"
+    },
+    {
+      "id": 93449,
+      "answer": "F",
+      "evidence": "chi viene di fronte, che ha la continua, no."
+    },
+    {
+      "id": 93450,
+      "answer": "F",
+      "evidence": "E sta sulle strade a doppio senso, non a senso unico."
+    },
+    {
+      "id": 93451,
+      "answer": "F",
+      "evidence": "Non la trovi prima di una curva, sulla salita di un dosso o subito prima di un incrocio"
+    },
+    {
+      "id": 93452,
+      "answer": "F",
+      "evidence": "Non la trovi prima di una curva, sulla salita di un dosso o subito prima di un incrocio"
+    },
+    {
+      "id": 93453,
+      "answer": "F",
+      "evidence": "Non la trovi prima di una curva, sulla salita di un dosso o subito prima di un incrocio"
+    },
+    {
+      "id": 93579,
+      "answer": "V",
+      "evidence": "sulla strada a senso unico separa due corsie che vanno nello stesso verso"
+    },
+    {
+      "id": 93580,
+      "answer": "V",
+      "evidence": "Sulla strada a senso unico divide le corsie, ma non ti permette l'inversione."
+    },
+    {
+      "id": 93581,
+      "answer": "F",
+      "evidence": "Sulla strada a senso unico invece non fai inversione: finiresti contromano"
+    },
+    {
+      "id": 93582,
+      "answer": "F",
+      "evidence": "È sempre una sola carreggiata, non due."
+    },
+    {
+      "id": 93583,
+      "answer": "F",
+      "evidence": "Sulla strada a doppio senso con una corsia per parte separa chi va da chi viene"
+    },
+    {
+      "id": 93584,
+      "answer": "F",
+      "evidence": "Prima di incroci, curve, dossi e passaggi a livello la linea di mezzo diventa continua. | sulla strada a senso unico separa due corsie che vanno nello stesso verso"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

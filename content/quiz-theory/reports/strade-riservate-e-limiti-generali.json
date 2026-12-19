@@ -1,0 +1,112 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "strade-riservate-e-limiti-generali",
+  "checkedAt": "2026-12-18T22:13:14.389Z",
+  "blocksHash": "89f4c29b242ed3451f45c02024c45ff9b444402a06a84779dc0adcba379f11b6",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 31,
+    "total": 31,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 21-23",
+        "quote": "Il segnale AUTOSTRADA (fig. II.345) indica l'inizio di un'autostrada … Il segnale FINE AUTOSTRADA (fig. II.346) è identico al segnale AUTOSTRADA, ma con una barra diagonale rossa. … I segnali INIZIO STRADA EXTRAURBANA PRINCIPALE e FINE STRADA EXTRAURBANA PRINCIPALE sono uguali a quelli di cui ai commi 21 e 22 ma con colore di fondo blu",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "sr-inizio-fine"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-2",
+        "ref": "art. 2 c. 3 lett. B",
+        "quote": "B - STRADA EXTRAURBANA PRINCIPALE: strada a carreggiate indipendenti o separate da spartitraffico invalicabile, ciascuna con almeno due corsie di marcia e banchina pavimentata a destra, priva di intersezioni a raso, con accessi alle proprietà laterali coordinati, contraddistinta dagli appositi segnali di inizio e fine, riservata alla circolazione di talune categorie di veicoli a motore",
+        "textHash": "af7a909191c0cb6e2b8a87517e064fbeb326d6383e34a6e116298f49fe73f88c",
+        "found": true,
+        "claim": "sr-extraurbana-principale"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-175",
+        "ref": "art. 175 c. 1-2",
+        "quote": "si applicano ai veicoli ammessi a circolare sulle autostrade, sulle strade extraurbane principali … È vietata la circolazione dei seguenti veicoli sulle autostrade e sulle strade di cui al comma 1: … a) velocipedi, ciclomotori",
+        "textHash": "66660e07b820cffe62be27431e3f2249b39e484e9df6bb722c9fc11fc1e88472",
+        "found": true,
+        "claim": "sr-vietati"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 9",
+        "quote": "Il segnale STRADA RISERVATA AI VEICOLI A MOTORE (fig. II.314) indica l'inizio di una strada, diversa dall'autostrada, riservata alla circolazione dei veicoli a motore. Il segnale deve essere posto a tutti gli ingressi di tale strada e sostituisce i segnali di divieto riferiti ai veicoli senza motore. È da utilizzare sulle strade nelle quali si devono osservare le stesse norme che regolano la circolazione sulle autostrade.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "sr-veicoli-motore"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 9",
+        "quote": "Ad ogni uscita deve essere installato il segnale FINE STRADA RISERVATA AI VEICOLI A MOTORE (fig. II.315).",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "sr-veicoli-motore-fine"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 27",
+        "quote": "Il segnale LIMITI DI VELOCITÀ GENERALI (fig. II.352) deve essere usato particolarmente in prossimità delle frontiere nazionali per indicare i limiti di velocità generali in vigore in Italia. … Il segnale indica i limiti di velocità generali in vigore nel seguente ordine dall'alto verso il basso: … a) nel primo riquadro il limite massimo di velocità nei centri abitati; … b) nel secondo, il limite massimo di velocità fuori dei centri abitati; … c) nel terzo, il limite massimo di velocità sulle strade extraurbane principali; … d) nel quarto, il limite massimo di velocità sulle autostrade.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "sr-limiti-generali"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 1",
+        "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali, i 90 km/h per le strade extraurbane secondarie e per le strade extraurbane locali, ed i 50 km/h per le strade nei centri abitati",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true,
+        "claim": "sr-142"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 10,
+    "total": 10,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 22225,
+    "outputTokens": 3123,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1054
+  }
+}

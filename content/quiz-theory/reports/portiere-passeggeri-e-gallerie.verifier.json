@@ -1,0 +1,92 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:07:08.073Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 14545,
+    "outputTokens": 1310,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0689
+  },
+  "answers": [
+    {
+      "id": 97453,
+      "answer": "V",
+      "evidence": "poi scende dal lato del marciapiede o, se non c'è, dal lato lontano dal traffico"
+    },
+    {
+      "id": 97454,
+      "answer": "V",
+      "evidence": "Nessuno apre una portiera, scende o la lascia aperta senza essersi assicurato che non crei pericolo o intralcio a chi passa"
+    },
+    {
+      "id": 97455,
+      "answer": "V",
+      "evidence": "Il passeggero aspetta che l'auto sia del tutto ferma"
+    },
+    {
+      "id": 97456,
+      "answer": "V",
+      "evidence": "Un bambino sale e scende con un adulto che lo controlla."
+    },
+    {
+      "id": 97457,
+      "answer": "F",
+      "evidence": "Nessuna portiera è senza rischi, nemmeno quella di destra"
+    },
+    {
+      "id": 97466,
+      "answer": "V",
+      "evidence": "lascia più spazio del solito da chi ti precede: in caso d'incendio le fiamme passano meno in fretta da un veicolo all'altro"
+    },
+    {
+      "id": 97467,
+      "answer": "V",
+      "evidence": "lascia il veicolo e allontanati in fretta a piedi, seguendo i cartelli che portano alle vie di fuga o ai luoghi sicuri protetti da porte tagliafuoco"
+    },
+    {
+      "id": 97468,
+      "answer": "V",
+      "evidence": "ti danno istruzioni a voce, segui quelle | ti evitano di andare dalla parte sbagliata"
+    },
+    {
+      "id": 97472,
+      "answer": "F",
+      "evidence": "Gli ordini a voce di vigili del fuoco e personale vengono prima dei cartelli."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

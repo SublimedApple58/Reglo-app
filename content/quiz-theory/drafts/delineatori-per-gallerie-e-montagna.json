@@ -1,0 +1,135 @@
+{
+  "topicSlug": "delineatori-per-gallerie-e-montagna",
+  "chapterNumber": 9,
+  "title": "Delineatori per gallerie e strade di montagna",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 172, 174; CdS art. 42 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 09013, 09014 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "dgm-complementari",
+      "text": "I delineatori speciali sono segnali complementari.",
+      "source": "reg-art-172",
+      "ref": "art. 172 c. 2",
+      "quote": "I segnali complementari si suddividono in: … delineatori speciali"
+    },
+    {
+      "id": "dgm-tracciato",
+      "text": "I segnali complementari servono a evidenziare il tracciato della strada.",
+      "source": "cds-art-42",
+      "ref": "art. 42 c. 1",
+      "quote": "I segnali complementari sono destinati ad evidenziare o rendere noto: … il tracciato stradale"
+    },
+    {
+      "id": "dgm-tipi",
+      "text": "Tra i delineatori speciali ci sono i delineatori per galleria e quelli per strade di montagna.",
+      "source": "reg-art-174",
+      "ref": "art. 174 c. 1",
+      "quote": "I delineatori speciali sottoindicati sono utilizzati come dispositivi permanenti nei casi previsti dal presente articolo: … delineatori per galleria; … delineatori per strade di montagna"
+    },
+    {
+      "id": "dgm-galleria-dove",
+      "text": "I delineatori per gallerie sono obbligatori nelle gallerie non illuminate e in quelle non rettilinee.",
+      "source": "reg-art-174",
+      "ref": "art. 174 c. 3 lett. a",
+      "quote": "Delineatori per gallerie (fig. II.464). … Sono obbligatori nelle gallerie non illuminate ed in quelle non rettilinee"
+    },
+    {
+      "id": "dgm-galleria-giallo",
+      "text": "I delineatori per gallerie sono pannelli rifrangenti, gialli nelle gallerie a senso unico.",
+      "source": "reg-art-174",
+      "ref": "art. 174 c. 3 lett. a",
+      "quote": "Delineatori per gallerie (fig. II.464). … Sono costituiti da pannelli rifrangenti di dimensioni di 20 cm di base per 80 cm di altezza, di colore giallo in gallerie a senso unico."
+    },
+    {
+      "id": "dgm-galleria-doppio",
+      "text": "Nelle gallerie a doppio senso i pannelli sono a doppia faccia, rossa a destra e bianca a sinistra.",
+      "source": "reg-art-174",
+      "ref": "art. 174 c. 3 lett. a",
+      "quote": "Se la galleria è a doppio senso di marcia, i pannelli devono essere a doppia faccia , rossa in destra e bianca in sinistra."
+    },
+    {
+      "id": "dgm-galleria-barriere",
+      "text": "Dove ci sono barriere di sicurezza, i pannelli non devono sporgere verso la carreggiata oltre le barriere.",
+      "source": "reg-art-174",
+      "ref": "art. 174 c. 3 lett. a",
+      "quote": "in presenza di barriere di sicurezza non devono sporgere verso la carreggiata rispetto alle barriere stesse"
+    },
+    {
+      "id": "dgm-montagna-dove",
+      "text": "I delineatori per strade di montagna si usano nelle strade soggette ad alto innevamento, messi in modo che il tracciato si riconosca anche con molta neve.",
+      "source": "reg-art-174",
+      "ref": "art. 174 c. 3 lett. b",
+      "quote": "Delineatori per strade di montagna (fig. II.465). Devono essere usati nelle strade soggette ad alto innevamento, la loro ubicazione deve essere scelta in modo che, anche in presenza di forte innevamento, sia individuabile il tracciato stradale."
+    },
+    {
+      "id": "dgm-montagna-aspetto",
+      "text": "Il delineatore per strade di montagna è alto abbastanza da non essere coperto dalla neve e ha fasce alternate gialle e nere; almeno una fascia alta è gialla rifrangente.",
+      "source": "reg-art-174",
+      "ref": "art. 174 c. 3 lett. b",
+      "quote": "Il delineatore, la cui altezza deve essere scelta in modo che non venga coperto dal massimo manto nevoso prevedibile, deve presentare fasce alternate, di altezza ciascuna di 50 cm, di colore giallo e nero. … Almeno una delle fasce alte deve essere realizzata con pellicola rifrangente di colore giallo."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "In galleria e in montagna il bordo della strada si perde facilmente: nel buio o sotto la neve. Per questo ci sono due delineatori speciali, segnali complementari che ti mostrano dove corre la strada. Li trovi ai lati della carreggiata, mai in mezzo."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/291.gif",
+      "name": "Delineatore per galleria a senso unico (pannello giallo rifrangente)",
+      "explanation": "Ti fa vedere il tracciato della strada in una galleria a senso unico, anche quando la galleria non è illuminata."
+    },
+    {
+      "type": "heading",
+      "text": "In galleria"
+    },
+    {
+      "type": "text",
+      "text": "È un pannello alto e stretto fissato alla parete. Sono obbligatori nelle gallerie non illuminate e in quelle con curve. Se il pannello è giallo, la galleria è a senso unico. Se la galleria è a doppio senso, i pannelli sono rossi a destra e bianchi a sinistra."
+    },
+    {
+      "type": "text",
+      "text": "Non ha luce propria: è rifrangente e brilla quando lo illuminano i tuoi fari. Non segnala un incrocio, una strada chiusa o un ostacolo, non divide le corsie e non è il pannello che annuncia un passaggio a livello."
+    },
+    {
+      "type": "heading",
+      "text": "In montagna"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/292.gif",
+      "name": "Delineatore per strade di montagna (palo a fasce gialle e nere alternate)",
+      "explanation": "Lo trovi sulle strade soggette ad alto innevamento: la neve non lo copre e ti fa riconoscere il tracciato della strada."
+    },
+    {
+      "type": "text",
+      "text": "È un palo alto a fasce gialle e nere. Lo trovi ai lati della carreggiata sulle strade di montagna dove nevica molto: è così alto che la neve non lo copre, e ti fa vedere dove finisce la strada anche quando tutto è bianco."
+    },
+    {
+      "type": "text",
+      "text": "Serve per la neve, non a sostituire il guardrail. Non è un divieto di sosta, non segna una fermata dell'autobus o delle strisce pedonali e non serve per legarci la bici."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Pannello giallo in galleria = galleria a senso unico.",
+        "Palo a fasce gialle e nere = strada di montagna con molta neve.",
+        "Stanno ai lati della carreggiata, non al centro, e non hanno luce propria."
+      ]
+    }
+  ]
+}

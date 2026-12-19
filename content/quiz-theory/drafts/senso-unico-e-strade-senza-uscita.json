@@ -1,0 +1,145 @@
+{
+  "topicSlug": "senso-unico-e-strade-senza-uscita",
+  "chapterNumber": 8,
+  "title": "Senso unico e strade senza uscita",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento art. 135; CdS art. 39 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 08007, 08008, 08040, 08041 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sss-indicazione",
+      "text": "I segnali di indicazione danno agli utenti della strada informazioni necessarie o utili per la guida.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. C",
+      "quote": "C) segnali di indicazione: hanno la funzione di fornire agli utenti della strada informazioni necessarie o utili per la guida"
+    },
+    {
+      "id": "sss-frontale",
+      "text": "Il segnale senso unico frontale indica che la strada è a senso unico e che quindi i conducenti possono usarne l'intera larghezza.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 25",
+      "quote": "Il segnale SENSO UNICO FRONTALE (fig. II.349) … Il segnale indica che la strada è a senso unico e che quindi i conducenti possono utilizzarne l'intera larghezza."
+    },
+    {
+      "id": "sss-frontale-dove",
+      "text": "Il senso unico frontale si installa a destra e a sinistra, all'inizio del senso unico.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 25",
+      "quote": "Il segnale SENSO UNICO FRONTALE (fig. II.349) … Viene installato a destra e a sinistra, all'inizio del senso unico, con eventuali ripetizioni a sinistra."
+    },
+    {
+      "id": "sss-parallelo",
+      "text": "Il segnale senso unico parallelo si usa agli incroci per indicare che sulla strada che incroci la circolazione è a senso unico, e in quale senso.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 24",
+      "quote": "Il segnale SENSO UNICO PARALLELO (fig. II.348) deve essere usato nelle intersezioni per indicare che sulla strada intersecata la circolazione è regolata a senso unico, precisandone nel contempo il senso."
+    },
+    {
+      "id": "sss-senso-vietato",
+      "text": "I segnali di senso unico si installano dopo aver messo il segnale di senso vietato dal lato da cui non si può entrare.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 25",
+      "quote": "I segnali SENSO UNICO PARALLELO e SENSO UNICO FRONTALE devono essere installati dopo aver posto in opera il segnale di SENSO VIETATO dal lato interdetto all'entrata."
+    },
+    {
+      "id": "sss-senza-uscita",
+      "text": "Il segnale strada senza uscita, posto all'inizio di una strada, indica che quella strada è senza uscita per i veicoli.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 7",
+      "quote": "Il segnale STRADA SENZA USCITA (fig. II.309), posto all'inizio di una strada, indica che la stessa è senza uscita per i veicoli."
+    },
+    {
+      "id": "sss-preavviso",
+      "text": "Per segnalare l'incrocio con una strada senza uscita si usa il segnale preavviso di strada senza uscita, che disegna lo schema dei luoghi.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 7",
+      "quote": "Per segnalare l'intersezione di una strada con un'altra senza uscita si usa il segnale PREAVVISO DI STRADA SENZA USCITA (fig. II.310 e II.311). Le diverse figure rappresentano lo schema grafico più significativo della configurazione dei luoghi."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Una freccia bianca su fondo blu, quadrata o rettangolare, ti dice che la strada è a senso unico: tutti vanno nel verso della freccia e nessuno ti viene incontro. Questi cartelli, come quelli delle strade senza uscita, sono segnali di indicazione: ti informano, non ti obbligano a una direzione."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/153.gif",
+      "name": "Senso unico frontale (quadrato blu, freccia bianca verso l'alto)",
+      "explanation": "Da qui la strada è a senso unico: chi guida può usarne tutta la larghezza."
+    },
+    {
+      "type": "heading",
+      "text": "Il senso unico frontale"
+    },
+    {
+      "type": "text",
+      "text": "Il quadrato con la freccia in su lo trovi all'inizio della strada a senso unico, a destra e a sinistra. Ti dice che stai entrando in un senso unico e che puoi usare tutta la larghezza della carreggiata. Non è l'obbligo di andare diritto (quello è un cerchio blu), non vieta le svolte e non ti chiede di stare su una sola corsia o di viaggiare in file parallele."
+    },
+    {
+      "type": "text",
+      "text": "Nel senso unico non fai inversione di marcia: tornando indietro ti troveresti contro chi arriva. Non indica nemmeno un restringimento della strada."
+    },
+    {
+      "type": "heading",
+      "text": "Il senso unico parallelo"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/152.gif",
+      "name": "Senso unico parallelo (rettangoli blu: A freccia a sinistra, B freccia a destra)",
+      "explanation": "Sta all'incrocio e dice che la strada che incroci è a senso unico, e in quale senso."
+    },
+    {
+      "type": "text",
+      "text": "Il rettangolo lungo sta all'incrocio, sull'angolo della via a senso unico, spesso accanto al suo nome: quindi la strada su cui è posto è a senso unico, nel verso della freccia. Con la freccia a sinistra (A), se svolti a sinistra entri in un senso unico e non incontri nessuno contromano; lì non fai inversione."
+    },
+    {
+      "type": "text",
+      "text": "Non ti obbliga a svoltare e non ti vieta di andare diritto. Non parla di sorpasso a destra, di file parallele, di sosta o di parcheggi."
+    },
+    {
+      "type": "heading",
+      "text": "Strada senza uscita"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/224.gif",
+      "name": "Strada senza uscita (quadrato blu, T bianca con la barra rossa in alto)",
+      "explanation": "All'inizio di una strada: avvisa che quella strada è senza uscita per i veicoli."
+    },
+    {
+      "type": "text",
+      "text": "La T con la barra rossa sta all'inizio di una strada chiusa in fondo per i veicoli, moto comprese. I pedoni invece possono andare avanti. Non vieta la sosta né l'inversione di marcia, non annuncia un incrocio a T, lavori o una tabaccheria: ti avvisa solo che da lì non esci."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/225.gif",
+      "name": "Preavviso di strada senza uscita a destra (strada bianca diritta, ramo a destra con barra rossa)",
+      "explanation": "Avvisa che all'incrocio la strada di destra è senza uscita per i veicoli; il disegno mostra com'è fatto l'incrocio."
+    },
+    {
+      "type": "text",
+      "text": "Il preavviso disegna l'incrocio che arriva: qui il ramo di destra finisce con la barra rossa, quindi è senza uscita per i veicoli, moto comprese. Puoi andare diritto e puoi anche svoltare a destra: il segnale non lo vieta. Non indica una piazzola o un parcheggio."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Freccia bianca su fondo blu quadrato o rettangolare = senso unico, non obbligo di direzione.",
+        "Nel senso unico puoi usare tutta la larghezza, ma non fai inversione.",
+        "Barra rossa = la strada è chiusa per i veicoli, non per i pedoni; il segnale non vieta niente."
+      ]
+    }
+  ]
+}

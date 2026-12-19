@@ -1,0 +1,157 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T20:20:33.461Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 15506,
+    "outputTokens": 1972,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0724
+  },
+  "answers": [
+    {
+      "id": 92948,
+      "answer": "V",
+      "evidence": "presegnala un incrocio, o una piazza, dove la circolazione è regolata a rotatoria"
+    },
+    {
+      "id": 92949,
+      "answer": "V",
+      "evidence": "giri attorno al centro nel verso delle frecce: è un obbligo, non un consiglio"
+    },
+    {
+      "id": 92950,
+      "answer": "V",
+      "evidence": "proprio prima di sboccare nella piazza o nell'incrocio a rotatoria"
+    },
+    {
+      "id": 92951,
+      "answer": "V",
+      "evidence": "È un segnale di obbligo, quindi di prescrizione: né divieto né indicazione."
+    },
+    {
+      "id": 92952,
+      "answer": "F",
+      "evidence": "Non è quindi un segnale di divieto né un segnale di indicazione."
+    },
+    {
+      "id": 92953,
+      "answer": "F",
+      "evidence": "Non ti obbliga a svoltare a sinistra, non è un passaggio obbligatorio a sinistra"
+    },
+    {
+      "id": 92954,
+      "answer": "F",
+      "evidence": "Non sta sulla colonnina luminosa o sull'aiuola al centro"
+    },
+    {
+      "id": 92955,
+      "answer": "F",
+      "evidence": "Non ha bisogno di altri segnali accanto, come il passaggio obbligatorio a sinistra: le sue frecce bastano."
+    },
+    {
+      "id": 92956,
+      "answer": "F",
+      "evidence": "Non è quindi un segnale di divieto né un segnale di indicazione."
+    },
+    {
+      "id": 92957,
+      "answer": "V",
+      "evidence": "proprio prima di sboccare nella piazza o nell'incrocio a rotatoria"
+    },
+    {
+      "id": 92958,
+      "answer": "V",
+      "evidence": "presegnala un incrocio, o una piazza, dove la circolazione è regolata a rotatoria"
+    },
+    {
+      "id": 92959,
+      "answer": "V",
+      "evidence": "È un segnale di obbligo: rotondo, fondo blu, simbolo bianco."
+    },
+    {
+      "id": 92960,
+      "answer": "V",
+      "evidence": "Ti obbliga a circolare nel verso delle frecce."
+    },
+    {
+      "id": 92961,
+      "answer": "V",
+      "evidence": "Fuori città, sulle strade extraurbane, arriva sempre dopo un altro segnale: il triangolo con le frecce nere in cerchio | Il segnale di rotatoria, cerchio blu (A), e il triangolo di circolazione rotatoria (B), che lo annuncia prima"
+    },
+    {
+      "id": 92962,
+      "answer": "F",
+      "evidence": "Vale per tutti: auto, camion, moto, ciclomotori, biciclette. Non riguarda solo le autovetture."
+    },
+    {
+      "id": 92963,
+      "answer": "F",
+      "evidence": "Non sta sulla colonnina luminosa o sull'aiuola al centro, intorno a cui giri."
+    },
+    {
+      "id": 92964,
+      "answer": "F",
+      "evidence": "non annuncia una strada senza uscita"
+    },
+    {
+      "id": 92965,
+      "answer": "F",
+      "evidence": "non ti chiede di tornare indietro"
+    },
+    {
+      "id": 92966,
+      "answer": "F",
+      "evidence": "vale per tutti i veicoli, ciclomotori compresi"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

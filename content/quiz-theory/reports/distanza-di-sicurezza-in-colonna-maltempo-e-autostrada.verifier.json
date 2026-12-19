@@ -1,0 +1,147 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:58:48.008Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 14029,
+    "outputTokens": 1797,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0775
+  },
+  "answers": [
+    {
+      "id": 95239,
+      "answer": "V",
+      "evidence": "Dipende anche dall'aderenza dei pneumatici."
+    },
+    {
+      "id": 95240,
+      "answer": "V",
+      "evidence": "Dipende dallo spazio che percorri nel tempo di reazione"
+    },
+    {
+      "id": 95241,
+      "answer": "F",
+      "evidence": "Ma non c'è un valore fisso come 100 metri"
+    },
+    {
+      "id": 95242,
+      "answer": "F",
+      "evidence": "Ma non c'è un valore fisso come 100 metri"
+    },
+    {
+      "id": 95243,
+      "answer": "F",
+      "evidence": "Non dipende invece dall'alimentazione del motore | o dal freno a mano, cioè il freno di stazionamento"
+    },
+    {
+      "id": 95244,
+      "answer": "F",
+      "evidence": "La corsia di emergenza non è una corsia per viaggiare: la usi solo per fermarti o ripartire."
+    },
+    {
+      "id": 95245,
+      "answer": "F",
+      "evidence": "Non c'è nemmeno una formula come «spazio di frenatura più 20 metri»."
+    },
+    {
+      "id": 95318,
+      "answer": "V",
+      "evidence": "Non dipende invece dall'alimentazione del motore (benzina, gasolio o GPL)"
+    },
+    {
+      "id": 95319,
+      "answer": "V",
+      "evidence": "dalla tua salute, dall'attenzione e dalla concentrazione mentre guidi"
+    },
+    {
+      "id": 95320,
+      "answer": "V",
+      "evidence": "dalla tua salute, dall'attenzione e dalla concentrazione mentre guidi"
+    },
+    {
+      "id": 95321,
+      "answer": "V",
+      "evidence": "Quando viaggi in colonna conviene aumentare la distanza."
+    },
+    {
+      "id": 95322,
+      "answer": "F",
+      "evidence": "dalla potenza di chi ti precede"
+    },
+    {
+      "id": 95323,
+      "answer": "F",
+      "evidence": "o dal freno a mano, cioè il freno di stazionamento"
+    },
+    {
+      "id": 95324,
+      "answer": "F",
+      "evidence": "dai veicoli che ti seguono"
+    },
+    {
+      "id": 95325,
+      "answer": "F",
+      "evidence": "La distanza di sicurezza la devono tenere tutti i veicoli, non una sola categoria come i quadricicli."
+    },
+    {
+      "id": 95331,
+      "answer": "V",
+      "evidence": "Se il veicolo davanti porta un carico sporgente o poco stabile, aumenta la distanza"
+    },
+    {
+      "id": 95332,
+      "answer": "F",
+      "evidence": "Ma non c'è un valore fisso come 100 metri"
+    },
+    {
+      "id": 95333,
+      "answer": "F",
+      "evidence": "In autostrada e in galleria la distanza non si accorcia"
+    },
+    {
+      "id": 95334,
+      "answer": "F",
+      "evidence": "anche lì chi ti precede può frenare all'improvviso"
+    },
+    {
+      "id": 95335,
+      "answer": "F",
+      "evidence": "Se davanti c'è un autocarro non stargli più vicino: non vedi la strada davanti a lui."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

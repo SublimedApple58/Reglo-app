@@ -1,0 +1,82 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:16:27.626Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 7301,
+    "outputTokens": 887,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0472
+  },
+  "answers": [
+    {
+      "id": 97501,
+      "answer": "V",
+      "evidence": "raggiungi la prima piazzola di sosta e riposa"
+    },
+    {
+      "id": 97502,
+      "answer": "F",
+      "evidence": "Non avvicinarti al veicolo che ti precede per farti guidare dalle sue luci"
+    },
+    {
+      "id": 97634,
+      "answer": "V",
+      "evidence": "la patente lo riporta, per esteso oppure con il codice armonizzato 01. Da quel momento li porti ogni volta che guidi"
+    },
+    {
+      "id": 97635,
+      "answer": "V",
+      "evidence": "Codice 01 sulla patente: occhiali o lenti ogni volta che guidi"
+    },
+    {
+      "id": 97636,
+      "answer": "V",
+      "evidence": "la patente lo riporta, per esteso oppure con il codice armonizzato 01"
+    },
+    {
+      "id": 97637,
+      "answer": "V",
+      "evidence": "la patente lo riporta, per esteso oppure con il codice armonizzato 01. Da quel momento li porti ogni volta che guidi"
+    },
+    {
+      "id": 97638,
+      "answer": "F",
+      "evidence": "Non dipende da quante diottrie hai"
+    },
+    {
+      "id": 97639,
+      "answer": "F",
+      "evidence": "con il codice 01 li usi di giorno e di notte"
+    },
+    {
+      "id": 97640,
+      "answer": "F",
+      "evidence": "non solo di notte, con poca visibilità o in autostrada"
+    },
+    {
+      "id": 97641,
+      "answer": "F",
+      "evidence": "in città come in autostrada"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

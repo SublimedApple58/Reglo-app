@@ -1,0 +1,79 @@
+{
+  "topicSlug": "fratture-torace-e-ustioni",
+  "chapterNumber": 22,
+  "title": "Fratture, torace e ustioni",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 189 c. 1 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 22015, 22016, 22017 per la condotta di primo soccorso, che le norme salvate non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "regole generali di comportamento in caso di incidente (collocazione dei segnali di pericolo e segnalazione dell'incidente) ed eventuali misure di assistenza agli infortunati"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ft-fermarsi",
+      "text": "L'utente della strada, in caso di incidente comunque ricollegabile al suo comportamento, ha l'obbligo di fermarsi e di prestare l'assistenza occorrente a chi abbia subito danno alla persona.",
+      "source": "cds-art-189",
+      "ref": "art. 189 c. 1",
+      "quote": "L'utente della strada, in caso di incidente comunque ricollegabile al suo comportamento, ha l'obbligo di fermarsi e di prestare l'assistenza occorrente a coloro che, eventualmente, abbiano subito danno alla persona."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Un colpo al torace, un osso rotto e una bruciatura chiedono gesti diversi, mentre aspetti i soccorsi: ecco quali."
+    },
+    {
+      "type": "heading",
+      "text": "Un colpo al torace"
+    },
+    {
+      "type": "text",
+      "text": "Se il ferito è cosciente ma ha preso un colpo alla gabbia toracica, aiutalo a respirare mettendolo semiseduto. Non disteso con le gambe sollevate, che è la posizione per lo shock, e nemmeno in piedi. Non chiedergli di fare respiri profondi."
+    },
+    {
+      "type": "text",
+      "text": "Se sul torace c'è una ferita visibile e profonda, premi subito sopra con un panno pulito. Poi resta con lui fino all'arrivo del soccorso medico."
+    },
+    {
+      "type": "heading",
+      "text": "Un braccio o una gamba rotti"
+    },
+    {
+      "type": "text",
+      "text": "L'arto fratturato non si muove: lo blocchi così com'è, senza altre manovre. Non far camminare il ferito e non chiedergli di muovere l'arto per capire che lesione è. Se l'osso esce dalla pelle, non provare a rimetterlo dentro."
+    },
+    {
+      "type": "text",
+      "text": "Copri le ferite con materiale pulito e, se serve, fai subito dopo quello che si fa contro lo shock: disteso e coperto. Niente superalcolici."
+    },
+    {
+      "type": "heading",
+      "text": "Le ustioni"
+    },
+    {
+      "type": "text",
+      "text": "Se ci sono ancora fiamme, spegnile subito soffocandole, per esempio con una coperta: non aspettare che si spengano da sole. Per calmare il dolore usa acqua fredda, se puoi."
+    },
+    {
+      "type": "text",
+      "text": "Non togliere i vestiti rimasti attaccati alla pelle bruciata e non disinfettare con l'alcol. Copri le ustioni, anche quelle sul busto, con materiale pulito, meglio se sterile."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Trauma al torace: semiseduto per respirare meglio, non disteso con le gambe in alto e non in piedi.",
+        "Frattura: blocchi l'arto e non lo muovi; l'osso che esce non si rimette a posto.",
+        "Ustioni: fiamme soffocate con una coperta, acqua fredda, vestiti attaccati lasciati dove sono, niente alcol."
+      ]
+    }
+  ]
+}

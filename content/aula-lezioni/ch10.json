@@ -1,0 +1,769 @@
+{
+  "chapterNumber": 10,
+  "title": "Pannelli integrativi dei segnali",
+  "generatedBy": "pipeline:claude-opus-5-5/aula-v1",
+  "slides": [
+    {
+      "id": "copertina",
+      "kind": "cover",
+      "title": "Pannelli integrativi dei segnali",
+      "text": "Il rettangolo sotto il segnale: dice dove, quando e per chi vale, o che cosa significa.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/121.gif",
+          "name": "Distanza"
+        },
+        {
+          "r2Key": "quiz/images/123.gif",
+          "name": "Orari"
+        },
+        {
+          "r2Key": "quiz/images/126.gif",
+          "name": "Autoarticolati"
+        },
+        {
+          "r2Key": "quiz/images/132.gif",
+          "name": "Incidente"
+        }
+      ]
+    },
+    {
+      "id": "come-li-riconosci",
+      "kind": "concept",
+      "title": "Come li riconosci",
+      "points": [
+        "Forma: rettangolo, con simboli o brevi scritte",
+        "Spazio: dove vale il segnale",
+        "Tempo e categorie: quando e per chi vale"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/121.gif",
+          "name": "Distanza"
+        },
+        {
+          "r2Key": "quiz/images/123.gif",
+          "name": "Orari"
+        },
+        {
+          "r2Key": "quiz/images/126.gif",
+          "name": "Autoarticolati"
+        }
+      ],
+      "claims": [
+        "pde-forma",
+        "pde-scopo",
+        "pgo-periodi",
+        "pce-scopo"
+      ]
+    },
+    {
+      "id": "la-distanza",
+      "kind": "family",
+      "title": "Quanto manca: la distanza",
+      "points": [
+        "Distanza: dal segnale al punto indicato",
+        "Pericolo: segnale di norma 150 m prima",
+        "Se non si può: la distanza effettiva"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/121.gif",
+          "name": "Pannelli di distanza"
+        }
+      ],
+      "codes": [
+        "10001"
+      ],
+      "claims": [
+        "pde-distanza",
+        "pde-pericolo-150-norma",
+        "pde-pericolo-150"
+      ],
+      "scene": "scena:02-dove"
+    },
+    {
+      "id": "l-estesa",
+      "kind": "family",
+      "title": "Quanto dura: l'estesa",
+      "points": [
+        "Estesa: lunghezza del tratto, m o km",
+        "Pericolo: quanto è lungo il tratto",
+        "Prescrizione: il tratto in cui si applica"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/122.gif",
+          "name": "Pannelli di estesa"
+        },
+        {
+          "r2Key": "quiz/images/907.gif",
+          "name": "Curve in successione"
+        },
+        {
+          "r2Key": "quiz/images/901.gif",
+          "name": "Strada deformata"
+        }
+      ],
+      "codes": [
+        "10002"
+      ],
+      "claims": [
+        "pde-estesa",
+        "pde-estesa-pericolo"
+      ]
+    },
+    {
+      "id": "la-corsia",
+      "kind": "family",
+      "title": "Il segnale di corsia",
+      "points": [
+        "Freccia verso il basso: «segnale di corsia»",
+        "Segnale: si riferisce a una sola corsia",
+        "Posizione: sopra l'asse di quella corsia"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/142.gif",
+          "name": "Pannello di corsia"
+        }
+      ],
+      "codes": [
+        "10021"
+      ],
+      "claims": [
+        "pde-corsia",
+        "pde-corsia-simbolo"
+      ]
+    },
+    {
+      "id": "giorni-e-orari",
+      "kind": "family",
+      "title": "Giorni e orari",
+      "points": [
+        "Tempo di validità: giorni e ore",
+        "Sosta vietata: nei giorni o nelle ore indicati",
+        "«0-24»: sosta vietata tutta la giornata"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/943.gif",
+          "name": "Sosta 7,30-19,00"
+        },
+        {
+          "r2Key": "quiz/images/123.gif",
+          "name": "Orari 0-24, 7,30-19"
+        },
+        {
+          "r2Key": "quiz/images/124.gif",
+          "name": "Festivi 8-20"
+        },
+        {
+          "r2Key": "quiz/images/125.gif",
+          "name": "Lavorativi 8-20"
+        }
+      ],
+      "codes": [
+        "10003",
+        "10004",
+        "10005"
+      ],
+      "claims": [
+        "pgo-tempo-validita",
+        "pgo-sosta-pannello",
+        "pgo-iscrizioni"
+      ]
+    },
+    {
+      "id": "veicoli-ed-eccezioni",
+      "kind": "family",
+      "title": "Veicoli ammessi ed eccezioni",
+      "points": [
+        "Simbolo: prescrizione limitata a quei veicoli",
+        "«Eccetto» e simbolo: deroga per quei veicoli",
+        "Simboli: neri su fondo bianco"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/126.gif",
+          "name": "Autoarticolati"
+        },
+        {
+          "r2Key": "quiz/images/941.gif",
+          "name": "Sosta, autoarticolati"
+        },
+        {
+          "r2Key": "quiz/images/967.gif",
+          "name": "Eccetto autobus"
+        }
+      ],
+      "codes": [
+        "10006",
+        "10025"
+      ],
+      "claims": [
+        "pce-prescrizione",
+        "pce-limitata",
+        "pce-eccetto"
+      ]
+    },
+    {
+      "id": "inizio-continuazione-fine",
+      "kind": "family",
+      "title": "Inizio, continuazione e fine",
+      "points": [
+        "Inizio: quando serve evidenziarlo",
+        "Continuazione: segnale ripetuto, anche in formato ridotto",
+        "Fine: stesso segnale col pannello, salvo segnale di fine"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/128.gif",
+          "name": "Inizio"
+        },
+        {
+          "r2Key": "quiz/images/129.gif",
+          "name": "Continuazione"
+        },
+        {
+          "r2Key": "quiz/images/130.gif",
+          "name": "Fine"
+        }
+      ],
+      "scene": "scena:10-inizio-fine",
+      "codes": [
+        "10007",
+        "10008",
+        "10009"
+      ],
+      "claims": [
+        "pif-modello",
+        "pif-inizio",
+        "pif-ripetuti",
+        "pif-fine-prescrizione",
+        "pif-sosta"
+      ]
+    },
+    {
+      "id": "il-pannello-che-spiega",
+      "kind": "concept",
+      "title": "Il pannello che spiega",
+      "points": [
+        "Altri pericoli: deve avere il pannello",
+        "Simbolo o scritta breve: spiega il segnale",
+        "Segnale specifico: se esiste, niente Altri pericoli"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/919.gif",
+          "name": "Altri pericoli, binari"
+        },
+        {
+          "r2Key": "quiz/images/133.gif",
+          "name": "Binari"
+        },
+        {
+          "r2Key": "quiz/images/136.gif",
+          "name": "Coda"
+        }
+      ],
+      "claims": [
+        "ptor-altri-pericoli",
+        "ptor-ii6",
+        "ptor-specifico"
+      ]
+    },
+    {
+      "id": "pioggia-ghiaccio-allagamento",
+      "kind": "family",
+      "title": "Pioggia, ghiaccio e allagamento",
+      "points": [
+        "Nuvola con gocce: sdrucciolevole per pioggia",
+        "Cristalli di ghiaccio: sdrucciolevole per ghiaccio",
+        "Onde azzurre: zona soggetta ad allagamento"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/139.gif",
+          "name": "Pioggia"
+        },
+        {
+          "r2Key": "quiz/images/916.gif",
+          "name": "Ghiaccio"
+        },
+        {
+          "r2Key": "quiz/images/904.gif",
+          "name": "Cunetta, allagamento"
+        }
+      ],
+      "codes": [
+        "10014",
+        "10017",
+        "10018"
+      ],
+      "claims": [
+        "ppg-pioggia",
+        "ppg-ghiaccio",
+        "ppg-onde",
+        "ppg-condizioni"
+      ]
+    },
+    {
+      "id": "lavori-e-sgombraneve",
+      "kind": "family",
+      "title": "Lavori, sgombraneve e strisce",
+      "points": [
+        "Pala meccanica: mezzi di lavoro in azione",
+        "Lama e cristallo: sgombraneve in azione",
+        "Pennello e striscia: segni orizzontali in rifacimento"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/137.gif",
+          "name": "Mezzi di lavoro"
+        },
+        {
+          "r2Key": "quiz/images/134.gif",
+          "name": "Sgombraneve"
+        },
+        {
+          "r2Key": "quiz/images/131.gif",
+          "name": "Segni da rifare"
+        }
+      ],
+      "codes": [
+        "10010",
+        "10013",
+        "10016"
+      ],
+      "claims": [
+        "plav-mezzi",
+        "plav-sgombraneve",
+        "plav-segni"
+      ]
+    },
+    {
+      "id": "coda-incidente-autocarri",
+      "kind": "family",
+      "title": "Coda, incidente, autocarri",
+      "points": [
+        "Due file di auto: coda",
+        "Auto in collisione: incidente",
+        "Autocarro e auto: autocarri in rallentamento"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/136.gif",
+          "name": "Coda"
+        },
+        {
+          "r2Key": "quiz/images/132.gif",
+          "name": "Incidente"
+        },
+        {
+          "r2Key": "quiz/images/140.gif",
+          "name": "Autocarri lenti"
+        },
+        {
+          "r2Key": "quiz/images/968.gif",
+          "name": "Salita, autocarri"
+        }
+      ],
+      "codes": [
+        "10015",
+        "10011",
+        "10019"
+      ],
+      "claims": [
+        "pinc-coda",
+        "pinc-incidente",
+        "pinc-autocarri"
+      ]
+    },
+    {
+      "id": "tornanti-binari-principale",
+      "kind": "family",
+      "title": "Tornanti, binari, strada principale",
+      "points": [
+        "Tornanti: con il segnale di doppia curva",
+        "Locomotive: attraversamento di binari",
+        "Striscia larga: andamento della strada con precedenza"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/143.gif",
+          "name": "Tornanti"
+        },
+        {
+          "r2Key": "quiz/images/919.gif",
+          "name": "Altri pericoli, binari"
+        },
+        {
+          "r2Key": "quiz/images/146.gif",
+          "name": "Strada principale"
+        }
+      ],
+      "codes": [
+        "10022",
+        "10012",
+        "10024"
+      ],
+      "claims": [
+        "ptor-tornanti-curva",
+        "ptor-binari",
+        "ptor-ii7"
+      ]
+    },
+    {
+      "id": "rimozione-e-pulizia",
+      "kind": "family",
+      "title": "Rimozione e pulizia strada",
+      "points": [
+        "Gru e auto: zona rimozione coatta",
+        "Zona rimozione: stessi orari del divieto",
+        "Pulizia strada: divieto in giorni e ore indicati"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/942.gif",
+          "name": "Sosta, zona rimozione"
+        },
+        {
+          "r2Key": "quiz/images/141.gif",
+          "name": "Zona rimozione"
+        },
+        {
+          "r2Key": "quiz/images/145.gif",
+          "name": "Pulizia strada"
+        }
+      ],
+      "codes": [
+        "10020",
+        "10023"
+      ],
+      "claims": [
+        "prim-simbolo",
+        "prim-zona",
+        "prim-pulizia-simbolo",
+        "prim-pulizia-orari"
+      ]
+    },
+    {
+      "id": "le-3-cose-da-ricordare",
+      "kind": "recap",
+      "title": "Le 3 cose da ricordare",
+      "points": [
+        "Distanza: dal segnale al punto indicato",
+        "Estesa: la lunghezza del tratto",
+        "«Eccetto» e simbolo: deroga per quei veicoli"
+      ],
+      "claims": [
+        "pde-distanza",
+        "pde-estesa",
+        "pce-eccetto",
+        "pce-prescrizione"
+      ]
+    },
+    {
+      "id": "quiz-in-classe",
+      "kind": "quiz",
+      "title": "Quiz in classe"
+    }
+  ],
+  "claims": [
+    {
+      "id": "pde-forma",
+      "text": "I pannelli integrativi sono rettangolari e contengono simboli o scritte brevi che spiegano.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 2",
+      "quote": "I pannelli integrativi sono di forma rettangolare e devono contenere simboli od iscrizioni esplicative sintetiche e concise."
+    },
+    {
+      "id": "pde-scopo",
+      "text": "I segnali possono avere pannelli integrativi per definire la validità del segnale nello spazio o per precisarne il significato.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 1",
+      "quote": "I segnali possono essere muniti di pannelli integrativi nei seguenti casi: a) per definire la validità nello spazio del segnale; b) per precisare il significato del segnale;"
+    },
+    {
+      "id": "pgo-periodi",
+      "text": "I segnali possono avere pannelli integrativi per limitarne l'efficacia a determinati periodi di tempo.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 1 lett. c",
+      "quote": "I segnali possono essere muniti di pannelli integrativi nei seguenti casi: … c) per limitare l'efficacia dei segnali a talune categorie di utenti o per determinati periodi di tempo."
+    },
+    {
+      "id": "pce-scopo",
+      "text": "I segnali possono essere muniti di pannelli integrativi per limitarne l'efficacia a talune categorie di utenti.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 1 lett. c",
+      "quote": "I segnali possono essere muniti di pannelli integrativi nei seguenti casi: … c) per limitare l'efficacia dei segnali a talune categorie di utenti"
+    },
+    {
+      "id": "pde-distanza",
+      "text": "Il pannello di distanza (modello II.1) indica, in chilometri o in metri, la distanza tra il segnale e l'inizio del punto pericoloso, del punto da cui si applica la prescrizione o del punto oggetto dell'indicazione.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 4",
+      "quote": "Il modello II.1 indica la DISTANZA, espressa in chilometri o in metri arrotondati ai 10 m per eccesso, tra il segnale e l'inizio del punto pericoloso, del punto dal quale si applica la prescrizione o del punto oggetto dell'indicazione"
+    },
+    {
+      "id": "pde-pericolo-150-norma",
+      "text": "I segnali di pericolo si installano, di norma, a 150 m dal punto in cui inizia il pericolo.",
+      "source": "reg-art-81",
+      "ref": "art. 81 c. 7",
+      "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato."
+    },
+    {
+      "id": "pde-pericolo-150",
+      "text": "Se non si può rispettare la distanza di posizionamento dei segnali di pericolo, il segnale va integrato con il pannello di distanza (modello II.1) che indica la distanza effettiva dal pericolo.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 3",
+      "quote": "Nei casi in cui non sia possibile rispettare la distanza di posizionamento stabilita dall'articolo 81, comma 7, il segnale deve essere integrato con il pannello modello II.1 indicante la effettiva distanza dal pericolo"
+    },
+    {
+      "id": "pde-estesa",
+      "text": "Il pannello di estesa (modello II.2) indica la lunghezza, in chilometri o in metri, del tratto di strada pericoloso o del tratto in cui si applica la prescrizione.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 5",
+      "quote": "Il modello II.2 indica l'ESTESA, cioè la lunghezza, espressa in chilometri o in metri, arrotondata ai 10 m per eccesso, del tratto stradale pericoloso o nel quale si applica la prescrizione"
+    },
+    {
+      "id": "pde-estesa-pericolo",
+      "text": "Se un segnale di pericolo indica un pericolo che dura per un tratto di lunghezza definita, come una serie di curve pericolose o una carreggiata dissestata, la lunghezza va indicata con il pannello di estesa.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 5",
+      "quote": "Se il segnale è utilizzato per indicare un pericolo esteso su un tratto di strada di lunghezza definita (es.: serie di curve pericolose, carreggiata dissestata, lavori sulla strada, ecc.) quest'ultima deve essere indicata con pannello integrativo ESTESA (modello II.2)."
+    },
+    {
+      "id": "pde-corsia",
+      "text": "Un segnale sopra la carreggiata che si riferisce a una sola corsia sta sopra l'asse di quella corsia, con sotto il pannello con la freccia rivolta verso il basso.",
+      "source": "reg-art-81",
+      "ref": "art. 81 c. 6",
+      "quote": "se invece si riferisce ad una sola corsia, deve essere ubicato in corrispondenza dell'asse di quest'ultima ed integrato da una freccia sottostante con la punta diretta verso il basso (pannello integrativo modello II. 6/n"
+    },
+    {
+      "id": "pde-corsia-simbolo",
+      "text": "La freccia verticale del pannello modello II.6/n significa «segnale di corsia».",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Freccia verticale Segnale di corsia modello II.6/n"
+    },
+    {
+      "id": "pgo-tempo-validita",
+      "text": "Il pannello del tempo di validità (modello II.3) indica con cifre o simboli il giorno, l'ora o i minuti durante i quali vale la prescrizione o il pericolo.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 6",
+      "quote": "Il modello II.3 indica il TEMPO DI VALIDITÀ, cioè il giorno, l'ora o i minuti primi, mediante cifre o simboli, durante il quale vige la prescrizione o il pericolo"
+    },
+    {
+      "id": "pgo-sosta-pannello",
+      "text": "Il divieto di sosta può avere pannelli integrativi che ne limitano la portata indicando i giorni o le ore in cui vale il divieto.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. a",
+      "quote": "Il segnale può essere corredato da pannelli integrativi sui quali cifre, o brevi iscrizioni, possono limitare la portata del divieto indicando, secondo i casi: 1) i giorni della settimana o del mese o le ore della giornata durante i quali vige il divieto"
+    },
+    {
+      "id": "pgo-iscrizioni",
+      "text": "Sul pannello dei divieti di sosta e di fermata le scritte sono del tipo «7.30 - 19.00»; per un divieto di sosta valido tutta la giornata si scrive «0 - 24».",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 2",
+      "quote": "Le iscrizioni poste sul pannello integrativo dei divieti di sosta e di fermata devono essere concise e del tipo \"7.30 - 19.00\". Nel caso di divieto di sosta valido per un'intera giornata deve essere apposta l'indicazione \"0 - 24\"."
+    },
+    {
+      "id": "pce-prescrizione",
+      "text": "Se una prescrizione è limitata a una o più categorie di veicoli si usa il pannello II.4/a; per concedere una deroga si usa il pannello II.4/b, con il simbolo preceduto da «eccetto».",
+      "source": "reg-art-104",
+      "ref": "art. 104 c. 6",
+      "quote": "Qualora la prescrizione sia limitata contemporaneamente ad una o più categorie di veicoli, i relativi simboli sono inseriti in un pannello integrativo modello II.4/a. Se si intende concedere la deroga ad una o più categorie di veicoli si usa il pannello integrativo modello II.4/b col simbolo preceduto dalla parola eccetto."
+    },
+    {
+      "id": "pce-limitata",
+      "text": "Quando la prescrizione è limitata a una o più categorie, nel pannello ci sono i loro simboli neri su fondo bianco.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 7",
+      "quote": "Quando la prescrizione è limitata ad una o più categorie i relativi simboli sono inseriti in nero su fondo bianco (modello II.4/a)."
+    },
+    {
+      "id": "pce-eccetto",
+      "text": "Quando si vuole concedere la deroga a una o più categorie, i loro simboli neri su fondo bianco sono preceduti dalla parola «eccetto».",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 7",
+      "quote": "Quando invece si intende concedere la deroga ad una o più categorie, i relativi simboli neri su fondo bianco sono preceduti dalla parola eccetto (modello II.4/b)."
+    },
+    {
+      "id": "pif-modello",
+      "text": "Il pannello modello II.5 indica l'inizio, la continuazione o la fine di una prescrizione, di un pericolo o di un'indicazione.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 8",
+      "quote": "Il modello II.5 indica: l'INIZIO, la CONTINUAZIONE, la FINE di una prescrizione, di un pericolo o di una indicazione"
+    },
+    {
+      "id": "pif-inizio",
+      "text": "Il pannello di inizio si usa quando è opportuno evidenziare il punto d'inizio, perché di solito il concetto di inizio è già implicito nel segnale.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 8",
+      "quote": "L'uso del pannello INIZIO deve essere limitato ai casi in cui sia opportuno evidenziare la circostanza, essendo generalmente implicito in ciascun segnale il concetto di inizio"
+    },
+    {
+      "id": "pif-ripetuti",
+      "text": "I segnali di prescrizione possono essere ripetuti in formato ridotto con il pannello di continuazione (modelli II.5/a2, II.5/b2).",
+      "source": "reg-art-104",
+      "ref": "art. 104 c. 4",
+      "quote": "I segnali di prescrizione … possono essere ripetuti anche in formato ridotto muniti di un pannello integrativo modello II.5/a2, II.5/b2."
+    },
+    {
+      "id": "pif-fine-prescrizione",
+      "text": "Salvo i casi in cui esiste uno specifico segnale di fine, il termine di una prescrizione si indica con lo stesso segnale munito del pannello di fine (modelli II.5/a3, II.5/b3).",
+      "source": "reg-art-104",
+      "ref": "art. 104 c. 5",
+      "quote": "Salvo i casi previsti dal presente regolamento, nei quali esista uno specifico segnale di FINE, il termine di una prescrizione va indicato con lo stesso segnale, munito di pannello integrativo modello II.5/a3 o II.5/b3"
+    },
+    {
+      "id": "pif-sosta",
+      "text": "Per indicare l'inizio, la ripetizione e la fine dei divieti di sosta e di fermata si usano i pannelli modello II.5.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 2",
+      "quote": "Le iscrizioni poste sul pannello integrativo dei divieti di sosta e di fermata … Per indicarne l'inizio, la ripetizione e la fine, si adottano pannelli integrativi modello II.5."
+    },
+    {
+      "id": "ptor-altri-pericoli",
+      "text": "Il segnale ALTRI PERICOLI presegnala un pericolo diverso da quelli dei segnali specifici e deve essere corredato da un pannello integrativo modello II.6.",
+      "source": "reg-art-103",
+      "ref": "art. 103 c. 1-2",
+      "quote": "Il segnale ALTRI PERICOLI (fig. II.35) deve essere usato per presegnalare un pericolo diverso da quelli previsti dagli articoli precedenti. 2. Il segnale deve essere sempre corredato da pannello integrativo modello II.6."
+    },
+    {
+      "id": "ptor-ii6",
+      "text": "Il pannello integrativo modello II.6 spiega, con un simbolo o una breve scritta, il significato del segnale principale.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 9",
+      "quote": "Il modello II.6 indica, mediante simboli o concisa iscrizione, la spiegazione del significato del segnale principale"
+    },
+    {
+      "id": "ptor-specifico",
+      "text": "È vietato usare ALTRI PERICOLI con un pannello modello II.6 quando per lo stesso pericolo esiste un segnale specifico.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 12",
+      "quote": "È, altresì, vietato utilizzare il segnale di pericolo generico (ALTRI PERICOLI, fig. II.35) con pannello modello II.6 quando uno specifico segnale per indicare lo stesso pericolo è stabilito dalle presenti norme."
+    },
+    {
+      "id": "ppg-pioggia",
+      "text": "Nel pannello modello II.6/i la nuvola con le gocce significa strada sdrucciolevole per pioggia.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Nuvola con gocce Strada sdrucciolevole … per pioggia modello II.6/i"
+    },
+    {
+      "id": "ppg-ghiaccio",
+      "text": "Nel pannello modello II.6/h i cristalli di ghiaccio significano strada sdrucciolevole per ghiaccio.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Cristalli di ghiaccio Strada sdrucciolevole … per ghiaccio modello II.6/h"
+    },
+    {
+      "id": "ppg-onde",
+      "text": "Nel pannello modello II.6/e le onde azzurre significano zona soggetta ad allagamento.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Onde azzurre Zona soggetta ad allagamento modello II.6/e"
+    },
+    {
+      "id": "ppg-condizioni",
+      "text": "Le condizioni particolari, soprattutto pioggia e gelo, si indicano con i pannelli integrativi: per pioggia e gelo i pannelli II.6/h e II.6/i.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 2",
+      "quote": "Le particolari condizioni, consistenti prevalentemente in pioggia, gelo o altre cause localizzate, devono essere indicate mediante i pannelli integrativi modello II.6 unitamente a quelli integrativi modello II.2 e modello II.5. Per pioggia e gelo si devono utilizzare i pannelli II.6/h e II.6/i"
+    },
+    {
+      "id": "plav-mezzi",
+      "text": "Il pannello con la pala meccanica significa mezzi di lavoro in azione.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Pala meccanica Mezzi di lavoro in azione in modello II.6/g"
+    },
+    {
+      "id": "plav-sgombraneve",
+      "text": "Il pannello con lama sgombraneve e cristallo di ghiaccio significa sgombraneve in azione.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Lama sgombraneve e gristallo di ghiacchio Sgombraneve in azione modello II.6/d"
+    },
+    {
+      "id": "plav-segni",
+      "text": "Il pannello con pennello e striscia significa segni orizzontali in corso di rifacimento.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Pennello e striscia Segni orizzontali in corso di rifacimento modello II.6/a"
+    },
+    {
+      "id": "pinc-coda",
+      "text": "Il pannello con due file di auto significa coda.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Due file di auto Coda modello II.6/f"
+    },
+    {
+      "id": "pinc-incidente",
+      "text": "Il pannello con le auto in collisione significa incidente.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Auto in collisione Incidente modello II.6/b"
+    },
+    {
+      "id": "pinc-autocarri",
+      "text": "Il pannello con un autocarro e un'auto significa autocarri in rallentamento.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Autocarro e auto Autocarri in rallentamento modello II.6/l"
+    },
+    {
+      "id": "ptor-tornanti-curva",
+      "text": "Una serie di tornanti si presegnala con il segnale di curva pericolosa a doppia curva, la prima a destra o a sinistra secondo la prima curva, con il pannello integrativo dei tornanti.",
+      "source": "reg-art-86",
+      "ref": "art. 86 c. 1, 3",
+      "quote": "Per presegnalare una curva pericolosa … deve essere usato uno dei seguenti segnali: … DOPPIA CURVA, LA PRIMA A DESTRA (fig. II.6); … DOPPIA CURVA, LA PRIMA A SINISTRA (fig. II.7). … Per segnalare una serie di tornanti in successione si deve impiegare il segnale c) o d) a seconda dell'andamento della prima curva, aggiungendo il pannello integrativo modello II.6/p1."
+    },
+    {
+      "id": "ptor-binari",
+      "text": "Il pannello con le locomotive significa attraversamento di binari.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Locomotive Attraversamento di binari modello II.6/c"
+    },
+    {
+      "id": "ptor-ii7",
+      "text": "Il pannello modello II.7 indica, con una striscia più larga rispetto a quelle più strette che confluiscono, l'andamento della strada che ha la precedenza; il simbolo è nero su fondo bianco.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 11",
+      "quote": "Il modello II.7 indica, mediante una striscia più larga rispetto a quelle confluenti più strette, l'andamento della strada che gode della precedenza rispetto alle altre. Il simbolo è di colore nero su fondo bianco."
+    },
+    {
+      "id": "prim-simbolo",
+      "text": "Il pannello con la gru e l'auto significa zona rimozione coatta.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Gru e auto Zona rimozione coatta modello II.6/m"
+    },
+    {
+      "id": "prim-zona",
+      "text": "Per avvisare che nel tratto segnalato il veicolo viene rimosso perché è d'intralcio o di pericolo alla circolazione si usa il pannello ZONA RIMOZIONE, con la stessa validità oraria del divieto di sosta.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 2",
+      "quote": "Per segnalare all'utenza la rimozione coatta del mezzo nel tratto segnalato perché costituisce intralcio o pericolo per la circolazione, si impiega il pannello integrativo modello II.6/m ZONA RIMOZIONE con la stessa validità oraria del segnale di divieto."
+    },
+    {
+      "id": "prim-pulizia-simbolo",
+      "text": "Il pannello con la macchina operatrice del servizio di nettezza urbana significa pulizia strada.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 10",
+      "quote": "Macchina operatrice del servizio N.U. Pulizia strada modelli II.6/q1, II.6/q2"
+    },
+    {
+      "id": "prim-pulizia-orari",
+      "text": "Il divieto di sosta può avere un pannello che ne limita la portata ai giorni e alle ore in cui vige il divieto per la pulizia della strada con macchine operatrici o altri mezzi.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. a",
+      "quote": "Il segnale può essere corredato da pannelli integrativi sui quali cifre, o brevi iscrizioni, possono limitare la portata del divieto indicando, secondo i casi: … i periodi relativi a giorni e ad ore in cui vige il divieto per consentire le operazioni di pulizia della sede stradale mediante macchine operatrici o con altri mezzi (pannello integrativo modello II.6/q2"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "circolazione-svolte-a-destra-e-a-sinistra",
+  "checkedAt": "2026-12-18T23:14:25.291Z",
+  "blocksHash": "92cf78f262ba776e20a40a9ac254670e645c58505b78bc2cd53a82f1912cf985",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 40,
+    "total": 40,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 13,
+    "total": 13,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 1",
+        "quote": "per voltare a destra o a sinistra … assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada, tenendo conto della posizione, distanza, direzione di essi; b) segnalare con sufficiente anticipo la loro intenzione.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "sv-assicurarsi"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 2",
+        "quote": "Le segnalazioni delle manovre devono essere effettuate servendosi degli appositi indicatori luminosi di direzione. Tali segnalazioni devono continuare per tutta la durata della manovra e devono cessare allorché essa è stata completata.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "sv-freccia"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 1",
+        "quote": "I conducenti che intendono eseguire una manovra per immettersi nel flusso della circolazione, per cambiare direzione o corsia, per invertire il senso di marcia … segnalare con sufficiente anticipo la loro intenzione.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "sv-inversione"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. a",
+        "quote": "I conducenti devono, altresì: … per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "sv-destra"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. b",
+        "quote": "per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata e, qualora si tratti di intersezione, eseguire la svolta in prossimità del centro della intersezione e a sinistra di questo, salvo diversa segnalazione, ovvero quando si trovino su una carreggiata a senso unico di circolazione, tenersi il più possibile sul margine sinistro della carreggiata.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "sv-sinistra"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. b",
+        "quote": "In entrambi i casi i conducenti non devono imboccare l'altra strada contromano e devono usare la massima prudenza",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "sv-contromano"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 5",
+        "quote": "Nell'esecuzione delle manovre i conducenti non devono eseguire brusche frenate o rallentare improvvisamente.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "sv-brusche"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 6",
+        "quote": "Il segnale di ROTATORIA (fig. II.84) deve essere usato per indicare ai conducenti l'obbligo di circolare secondo il verso indicato dalle frecce.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "sv-rotatoria"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 2",
+        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "sv-precedenza-destra"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 9",
+        "quote": "Durante il periodo di accensione della luce verde … i conducenti devono dare sempre la precedenza ai pedoni ed ai ciclisti ai quali sia data contemporaneamente via libera; i conducenti in svolta devono, altresì, dare la precedenza ai veicoli provenienti da destra ed ai veicoli della corrente di traffico nella quale vanno ad immettersi.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "sv-verde-pedoni"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 8",
+        "quote": "Le strisce longitudinali continue non devono essere oltrepassate",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "sv-strisce"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 12",
+        "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle intersezioni. Esso è, però, consentito",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "sv-sorpasso-incrocio"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "le norme che regolano la circolazione stradale",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 12,
+    "total": 12,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 20358,
+    "outputTokens": 3712,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1433
+  }
+}

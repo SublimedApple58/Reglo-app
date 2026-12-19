@@ -1,0 +1,156 @@
+{
+  "topicSlug": "fine-del-divieto",
+  "chapterNumber": 3,
+  "title": "Fine del divieto",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 83, 119 (snapshot Normattiva); CdS artt. 40, 148 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 03030, 03031, 03032, 03033 con le figure 080-083. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "fd-famiglia",
+      "text": "Via libera, fine limitazione di velocità, fine divieto di sorpasso e fine divieto di sorpasso per i veicoli oltre 3,5 t sono i segnali che indicano la fine di un divieto.",
+      "source": "reg-art-119",
+      "ref": "art. 119 c. 1",
+      "quote": "I segnali che indicano la fine di un divieto sono: a) il segnale VIA LIBERA … b) il segnale FINE LIMITAZIONE DI VELOCITÀ … c) il segnale FINE DIVIETO DI SORPASSO … d) il segnale FINE DIVIETO DI SORPASSO PER I VEICOLI DI MASSA A PIENO CARICO SUPERIORE A 3,5 t"
+    },
+    {
+      "id": "fd-colori",
+      "text": "I segnali di fine divieto sono a fondo bianco, con simboli in grigio scuro e una barra obliqua nera.",
+      "source": "reg-art-119",
+      "ref": "art. 119 c. 2",
+      "quote": "I segnali sono a fondo bianco con simboli in grigio scuro e barra obliqua nera."
+    },
+    {
+      "id": "fd-via-libera",
+      "text": "Il segnale «Via libera» indica il punto in cui le prescrizioni indicate prima smettono di valere.",
+      "source": "reg-art-119",
+      "ref": "art. 119 c. 1 lett. a",
+      "quote": "il segnale VIA LIBERA (fig. II.70). Indica il punto ove le prescrizioni precedentemente indicate cessano di essere valide"
+    },
+    {
+      "id": "fd-fine-velocita",
+      "text": "Il segnale «Fine limitazione di velocità» si usa per ripristinare i limiti generali di velocità di quel tipo di strada.",
+      "source": "reg-art-119",
+      "ref": "art. 119 c. 1 lett. b",
+      "quote": "il segnale FINE LIMITAZIONE DI VELOCITÀ (fig. II.71). Deve essere usato ogniqualvolta si vogliano ripristinare i limiti generalizzati di velocità vigenti per quel tipo di strada"
+    },
+    {
+      "id": "fd-fine-sorpasso",
+      "text": "Il segnale «Fine divieto di sorpasso» indica la fine del divieto di sorpasso per tutti i veicoli.",
+      "source": "reg-art-119",
+      "ref": "art. 119 c. 1 lett. c",
+      "quote": "il segnale FINE DIVIETO DI SORPASSO (fig. II.72). Indica la fine del divieto di sorpasso per tutti i veicoli."
+    },
+    {
+      "id": "fd-fine-sorpasso-35",
+      "text": "Il segnale «Fine divieto di sorpasso per i veicoli di massa a pieno carico superiore a 3,5 t» riguarda i veicoli con massa a pieno carico, da carta di circolazione, superiore a 3,5 t, non adibiti al trasporto di persone.",
+      "source": "reg-art-119",
+      "ref": "art. 119 c. 1 lett. d",
+      "quote": "il segnale FINE DIVIETO DI SORPASSO PER I VEICOLI DI MASSA A PIENO CARICO SUPERIORE A 3,5 t (fig. II.73) indicata dalla carta di circolazione non adibiti al trasporto di persone"
+    },
+    {
+      "id": "fd-continua",
+      "text": "Le strisce longitudinali continue non devono essere oltrepassate.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "Le strisce longitudinali continue non devono essere oltrepassate"
+    },
+    {
+      "id": "fd-sinistra",
+      "text": "Chi sorpassa un veicolo che lo precede sulla stessa corsia deve portarsi sulla sua sinistra.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 3",
+      "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso"
+    },
+    {
+      "id": "fd-pannello-tempo",
+      "text": "Un pannello integrativo può indicare il tempo di validità di una prescrizione: il giorno, l'ora o i minuti.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 6",
+      "quote": "Il modello II.3 indica il TEMPO DI VALIDITÀ, cioè il giorno, l'ora o i minuti primi, mediante cifre o simboli, durante il quale vige la prescrizione"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Un divieto non dura all'infinito: finisce dove trovi il suo segnale di fine. Li riconosci subito: cerchio bianco senza bordo rosso, simbolo in grigio e una barra nera obliqua che lo cancella. Sono segnali di fine prescrizione, cioè di fine divieto: non avvisano di un pericolo e non danno indicazioni."
+    },
+    {
+      "type": "text",
+      "text": "Valgono in città e fuori, a ogni ora del giorno e della notte."
+    },
+    {
+      "type": "heading",
+      "text": "Via libera"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/080.gif",
+      "name": "Via libera",
+      "explanation": "Indica il punto da cui le prescrizioni segnalate prima, come i divieti, smettono di valere."
+    },
+    {
+      "type": "text",
+      "text": "Solo la barra, nessun simbolo: da qui finiscono tutti i divieti e le prescrizioni segnalati prima, per tutti i veicoli, non solo per quelli in servizio pubblico. Non è la fine di un cantiere, di un pericolo o del centro abitato: quelli hanno i loro segnali."
+    },
+    {
+      "type": "heading",
+      "text": "Fine del limite di velocità"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/081.gif",
+      "name": "Fine limitazione di velocità",
+      "explanation": "Indica che il limite massimo scritto è finito: tornano i limiti generali di velocità di quel tipo di strada."
+    },
+    {
+      "type": "text",
+      "text": "Il 50 barrato chiude il limite massimo di 50 km/h. Da qui tornano i limiti generali di quella strada: puoi andare oltre i 50, restando nel limite della strada, e puoi anche andare più piano. Non è un nuovo limite, né un limite minimo, né una velocità consigliata. Non parla di distanze di sicurezza o di corsie."
+    },
+    {
+      "type": "heading",
+      "text": "Fine del divieto di sorpasso"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/082.gif",
+      "name": "Fine divieto di sorpasso",
+      "explanation": "Indica che finisce il divieto di sorpasso per tutti i veicoli."
+    },
+    {
+      "type": "text",
+      "text": "Le due auto barrate chiudono il divieto di sorpasso per tutti i veicoli, non solo per le auto. Il sorpasso torna possibile con le regole di sempre: la striscia continua non si oltrepassa. Non riguarda velocità, distanza, sosta, transito o marcia per file parallele."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/083.gif",
+      "name": "Fine divieto di sorpasso per i veicoli di massa a pieno carico superiore a 3,5 t",
+      "explanation": "Indica che i veicoli non adibiti al trasporto di persone, oltre 3,5 t a pieno carico, possono di nuovo sorpassare."
+    },
+    {
+      "type": "text",
+      "text": "Camion e auto barrati chiudono il divieto per i veicoli merci oltre 3,5 tonnellate: da qui un autocarro da 7 tonnellate o un autotreno da 44 può sorpassare un'auto o un autobus. Gli autobus non c'entrano: portano persone, quel divieto non li riguardava. Non vieta il transito a nessuno, e le auto continuano a sorpassare a sinistra."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Barra nera obliqua su fondo bianco = fine di un divieto, non di un pericolo.",
+        "Via libera, senza simbolo, chiude tutti i divieti segnalati prima.",
+        "Dopo il 50 barrato tornano i limiti della strada: non è un nuovo limite.",
+        "Finito il divieto di sorpasso, la striscia continua resta da rispettare."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "divieto-di-sosta",
+  "checkedAt": "2026-12-18T19:15:42.698Z",
+  "blocksHash": "4d710cb359999b6aaf3c7915dca0c2ef27d0d22987bf6f38d67853a3cee31297",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 39,
+    "total": 40,
+    "threshold": 0.9,
+    "misses": [
+      {
+        "id": 92572,
+        "code": "03034",
+        "expected": "V",
+        "got": "?",
+        "evidence": "La lezione cita solo il pannello di inizio (freccia in su) e la fine (freccia in giù); non parla di pannelli di proseguimento",
+        "reason": "la lezione non basta"
+      }
+    ]
+  },
+  "quotes": {
+    "found": 19,
+    "total": 19,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-39",
+        "ref": "art. 39 c. 1",
+        "quote": "segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi … b) segnali di divieto",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140",
+        "found": true,
+        "claim": "ds-prescrizione"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. a",
+        "quote": "il segnale DIVIETO DI SOSTA (fig. II.74). Deve essere usato per indicare i luoghi dove è stato disposto il divieto di sosta dei veicoli, ad eccezione dei luoghi ove per regola generale vige il divieto.",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "ds-luoghi"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. a",
+        "quote": "Lungo le strade urbane, in assenza di iscrizioni integrative, indica che il divieto di sosta vige dalle ore 8 alle ore 20.",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "ds-urbane"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. a",
+        "quote": "Lungo le strade extraurbane, in assenza di iscrizioni integrative, indica che il divieto di sosta è permanente, ed ha valore anche nelle ore notturne.",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "ds-extra"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. a",
+        "quote": "Il segnale può essere corredato da pannelli integrativi sui quali cifre, o brevi iscrizioni, possono limitare la portata del divieto indicando, secondo i casi: … i giorni della settimana o del mese o le ore della giornata durante i quali vige il divieto … le eccezioni per talune categorie di utenti",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "ds-pannelli"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 6",
+        "quote": "Il modello II.3 indica il TEMPO DI VALIDITÀ, cioè il giorno, l'ora o i minuti primi, mediante cifre o simboli, durante il quale vige la prescrizione",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "ds-tempo"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 2",
+        "quote": "Nel caso di divieto di sosta valido per un'intera giornata deve essere apposta l'indicazione … 0 - 24",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "ds-0-24"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 2",
+        "quote": "Per indicarne l'inizio, la ripetizione e la fine, si adottano pannelli integrativi modello II.5.",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "ds-inizio-fine"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 8",
+        "quote": "essendo generalmente implicito in ciascun segnale il concetto di inizio",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "ds-inizio-implicito"
+      },
+      {
+        "index": 1009,
+        "source": "reg-art-104",
+        "ref": "art. 104 c. 5",
+        "quote": "il termine di una prescrizione va indicato con lo stesso segnale, munito di pannello integrativo modello II.5/a3 o II.5/b3",
+        "textHash": "d8a34f475e770ca0af81236d5524ae996f82adec027d603c2471c0f099d39bda",
+        "found": true,
+        "claim": "ds-fine"
+      },
+      {
+        "index": 1010,
+        "source": "reg-art-104",
+        "ref": "art. 104 c. 2",
+        "quote": "Lungo il tratto stradale interessato da una prescrizione i segnali di divieto e di obbligo, nonché quelli di diritto di precedenza, devono essere ripetuti dopo ogni intersezione.",
+        "textHash": "d8a34f475e770ca0af81236d5524ae996f82adec027d603c2471c0f099d39bda",
+        "found": true,
+        "claim": "ds-ripetuti"
+      },
+      {
+        "index": 1011,
+        "source": "reg-art-104",
+        "ref": "art. 104 c. 3",
+        "quote": "I segnali di prescrizione devono essere posti sul lato destro della strada.",
+        "textHash": "d8a34f475e770ca0af81236d5524ae996f82adec027d603c2471c0f099d39bda",
+        "found": true,
+        "claim": "ds-destra"
+      },
+      {
+        "index": 1012,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 4",
+        "quote": "Nelle strade urbane a senso unico di marcia la sosta è consentita anche lungo il margine sinistro della carreggiata",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "ds-sinistra"
+      },
+      {
+        "index": 1013,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. b",
+        "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "ds-fermata"
+      },
+      {
+        "index": 1014,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. b",
+        "quote": "Durante la fermata, che non deve comunque arrecare intralcio alla circolazione, il conducente deve essere presente e pronto a riprendere la marcia",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "ds-fermata-presente"
+      },
+      {
+        "index": 1015,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. c",
+        "quote": "per sosta si intende la sospensione della marcia del veicolo protratta nel tempo, con possibilità di allontanamento da parte del conducente",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "ds-sosta"
+      },
+      {
+        "index": 1016,
+        "source": "reg-art-104",
+        "ref": "art. 104 c. 6",
+        "quote": "Se si intende concedere la deroga ad una o più categorie di veicoli si usa il pannello integrativo modello II.4/b col simbolo preceduto dalla parola eccetto.",
+        "textHash": "d8a34f475e770ca0af81236d5524ae996f82adec027d603c2471c0f099d39bda",
+        "found": true,
+        "claim": "ds-eccetto"
+      },
+      {
+        "index": 1017,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 2",
+        "quote": "Per segnalare all'utenza la rimozione coatta del mezzo nel tratto segnalato perché costituisce intralcio o pericolo per la circolazione, si impiega il pannello integrativo modello II.6/m ZONA RIMOZIONE",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "ds-rimozione"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 24,
+    "total": 24,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2676 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 33184,
+    "outputTokens": 6107,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2455
+  }
+}

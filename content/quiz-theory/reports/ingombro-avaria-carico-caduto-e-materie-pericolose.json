@@ -1,0 +1,103 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "ingombro-avaria-carico-caduto-e-materie-pericolose",
+  "checkedAt": "2026-12-19T00:06:44.498Z",
+  "blocksHash": "a8b7ddb6311110eb93225e5902bfa124c10f0744c25cdc4d1b387c2e293c8f8b",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 19,
+    "total": 19,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 7,
+    "total": 7,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 7 lett. a",
+        "quote": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo: a) nei casi di ingombro della carreggiata",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "ia-quattro-frecce"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-161",
+        "ref": "art. 161 c. 1",
+        "quote": "Nel caso di ingombro della carreggiata per avaria del veicolo, per caduta del carico o per qualsiasi altra causa, il conducente, al fine di evitare ogni pericolo per il traffico sopraggiungente, deve sollecitamente rendere libero per quanto possibile il transito provvedendo a rimuovere l'ingombro e a spingere il veicolo fuori della carreggiata o, se ciò non è possibile, a collocarlo sul margine destro della carreggiata e parallelamente all'asse di essa.",
+        "textHash": "ac35b6624839a6d07130f3d486409f12b23d4409fcf5c434a04be6298b23d891",
+        "found": true,
+        "claim": "ia-libera-transito"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-161",
+        "ref": "art. 161 c. 2",
+        "quote": "Chiunque non abbia potuto evitare la caduta o lo spargimento di materie viscide, infiammabili o comunque atte a creare pericolo o intralcio alla circolazione deve provvedere immediatamente ad adottare le cautele necessarie per rendere sicura la circolazione e libero il transito.",
+        "textHash": "ac35b6624839a6d07130f3d486409f12b23d4409fcf5c434a04be6298b23d891",
+        "found": true,
+        "claim": "ia-materie"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-161",
+        "ref": "art. 161 c. 3",
+        "quote": "Nei casi previsti dal presente articolo, l'utente deve provvedere a segnalare il pericolo o l'intralcio agli utenti mediante il segnale di cui all'art. 162 o in mancanza con altri mezzi idonei, nonché informare l'ente proprietario della strada od un organo di polizia.",
+        "textHash": "ac35b6624839a6d07130f3d486409f12b23d4409fcf5c434a04be6298b23d891",
+        "found": true,
+        "claim": "ia-segnala-avvisa"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-162",
+        "ref": "art. 162 c. 1-2",
+        "quote": "fuori dei centri abitati i veicoli … che per qualsiasi motivo siano fermi sulla carreggiata … anche di giorno, quando non possono essere scorti a sufficiente distanza da coloro che sopraggiungono da tergo, devono essere presegnalati con il segnale mobile di pericolo … Il segnale mobile di pericolo è di forma triangolare",
+        "textHash": "d03cf1f60930c3accaf0287989d6aeb74861e24ceb837089c97aff54ae9866c4",
+        "found": true,
+        "claim": "ia-presegnalare"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-358",
+        "ref": "art. 358 c. 1",
+        "quote": "Il segnale mobile di pericolo indicato nell'articolo 162, comma 2, del codice , che fa parte dell'equipaggiamento dei veicoli, ai sensi dell'articolo 72, comma 2, del codice, riproduce, con dimensioni ridotte a due terzi, il tipo piccolo del segnale ALTRI PERICOLI",
+        "textHash": "008c3f453f762d164651fe2b212135e771ad406534ac40033a92f321646553e0",
+        "found": true,
+        "claim": "ia-altri-pericoli"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "regole generali di comportamento in caso di incidente (collocazione dei segnali di pericolo e segnalazione dell'incidente)",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 8,
+    "total": 8,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 19127,
+    "outputTokens": 3305,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1285
+  }
+}

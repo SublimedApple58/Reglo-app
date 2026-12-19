@@ -1,0 +1,180 @@
+{
+  "topicSlug": "divieti-pedoni-bici-moto-carri",
+  "chapterNumber": 3,
+  "title": "Divieti per pedoni, bici, moto e carri",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 83, 117; CdS artt. 47, 50, 52, 53 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 03011–03015 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "dp-categorie",
+      "text": "Ci sono segnali di divieto alla circolazione relativi a particolari categorie di veicoli.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1",
+      "quote": "I segnali di divieto alla circolazione relativi a particolari categorie di veicoli sono:"
+    },
+    {
+      "id": "dp-animale",
+      "text": "Esiste il segnale transito vietato ai veicoli a trazione animale.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. b",
+      "quote": "b) il segnale TRANSITO VIETATO AI VEICOLI A TRAZIONE ANIMALE (fig. II.53);"
+    },
+    {
+      "id": "dp-pedoni",
+      "text": "Esiste il segnale transito vietato ai pedoni.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. c",
+      "quote": "c) il segnale TRANSITO VIETATO AI PEDONI (fig. II.54);"
+    },
+    {
+      "id": "dp-bici",
+      "text": "Il segnale transito vietato alle biciclette indica il divieto di transito per i velocipedi.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. d",
+      "quote": "d) il segnale TRANSITO VIETATO ALLE BICICLETTE (fig. II.55) . … Indica il divieto di transito per i velocipedi;"
+    },
+    {
+      "id": "dp-moto",
+      "text": "Esiste il segnale transito vietato ai motocicli.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. e",
+      "quote": "e) il segnale TRANSITO VIETATO AI MOTOCICLI (figura II.56);"
+    },
+    {
+      "id": "dp-braccia",
+      "text": "Esiste il segnale transito vietato ai veicoli a braccia.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. f",
+      "quote": "f) il segnale TRANSITO VIETATO AI VEICOLI A BRACCIA (fig. II.57);"
+    },
+    {
+      "id": "dp-classi",
+      "text": "I veicoli a braccia, quelli a trazione animale, i velocipedi, i ciclomotori, i motoveicoli e gli autoveicoli sono categorie diverse di veicoli.",
+      "source": "cds-art-47",
+      "ref": "art. 47 c. 1",
+      "quote": "I veicoli si classificano, ai fini del presente codice, come segue: … a) veicoli a braccia; … b) veicoli a trazione animale; … c) velocipedi; … e) ciclomotori; … f) motoveicoli; … g) autoveicoli;"
+    },
+    {
+      "id": "dp-velocipedi",
+      "text": "I velocipedi sono veicoli a due o più ruote a propulsione esclusivamente muscolare, per mezzo di pedali.",
+      "source": "cds-art-50",
+      "ref": "art. 50 c. 1",
+      "quote": "I velocipedi sono i veicoli con due ruote o più ruote funzionanti a propulsione esclusivamente muscolare, per mezzo di pedali"
+    },
+    {
+      "id": "dp-ciclomotori",
+      "text": "I ciclomotori sono veicoli a motore a due o tre ruote capaci di andare fino a 45 km/h.",
+      "source": "cds-art-52",
+      "ref": "art. 52 c. 1",
+      "quote": "I ciclomotori sono veicoli a motore a due o tre ruote aventi le seguenti caratteristiche: … b) capacità di sviluppare su strada orizzontale una velocità fino a 45 Km/h;"
+    },
+    {
+      "id": "dp-motocicli",
+      "text": "Tra i motoveicoli, i motocicli sono veicoli a due ruote per il trasporto di persone, mentre i quadricicli a motore sono veicoli a quattro ruote.",
+      "source": "cds-art-53",
+      "ref": "art. 53 c. 1 lett. a, h",
+      "quote": "I motoveicoli sono veicoli a motore, a due, tre o quattro ruote, e si distinguono in: … a) motocicli: veicoli a due ruote destinati al trasporto di persone … h) quadricicli a motore: veicoli a quattro ruote"
+    },
+    {
+      "id": "dp-pannello-tempo",
+      "text": "Un pannello integrativo può limitare l'efficacia di un segnale a determinati periodi di tempo.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 1 lett. c",
+      "quote": "I segnali possono essere muniti di pannelli integrativi nei seguenti casi: … c) per limitare l'efficacia dei segnali a talune categorie di utenti o per determinati periodi di tempo."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Questi cerchi con il bordo rosso vietano il passaggio a una sola categoria: quella disegnata dentro. Tutti gli altri passano. Sono divieti, non pericoli, e se sotto non c'è un pannello con gli orari valgono a ogni ora, di giorno e di notte."
+    },
+    {
+      "type": "text",
+      "text": "Per leggerli devi sapere chi è chi. Bicicletta, tandem e quadriciclo a pedali sono velocipedi: vanno con la forza delle gambe. Il ciclomotore ha il motore e arriva a 45 km/h; il motociclo è la moto a due ruote. Tricicli e quadricicli a motore non sono motocicli."
+    },
+    {
+      "type": "heading",
+      "text": "Carri e carretti"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/061.gif",
+      "name": "Transito vietato ai veicoli a trazione animale",
+      "explanation": "Vieta il passaggio ai veicoli a trazione animale, cioè ai veicoli tirati da un animale."
+    },
+    {
+      "type": "text",
+      "text": "Il carro con il cavallo vieta i veicoli tirati da animali: carrozze e carri con cavalli o asini, qualunque ruota abbiano. Non vieta i carretti a mano né tutti i veicoli senza motore, e non riserva la strada ai carri agricoli. Auto e moto passano."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/065.gif",
+      "name": "Transito vietato ai veicoli a braccia",
+      "explanation": "Vieta il passaggio ai veicoli a braccia."
+    },
+    {
+      "type": "text",
+      "text": "L'uomo che spinge il carretto vieta i veicoli a braccia, i carretti a mano. Non c'entra con il mercato o con i venditori ambulanti. Passano bici, ciclomotori, carri a cavalli e auto con il carrello-appendice. Una moto spinta a mano resta una moto: questo segnale non la riguarda."
+    },
+    {
+      "type": "heading",
+      "text": "Pedoni"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/062.gif",
+      "name": "Transito vietato ai pedoni",
+      "explanation": "Vieta di passare a piedi su quella strada."
+    },
+    {
+      "type": "text",
+      "text": "Il pedone nel cerchio vieta di passare a piedi. I veicoli passano tutti: auto, moto, ciclomotori, quadricicli, biciclette. Non indica un percorso pedonale né un parco giochi, e non manda i pedoni sul lato sinistro."
+    },
+    {
+      "type": "heading",
+      "text": "Bici e moto"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/063.gif",
+      "name": "Transito vietato alle biciclette",
+      "explanation": "Vieta il passaggio ai velocipedi, cioè ai veicoli a due o più ruote che vanno a pedali, come la bicicletta."
+    },
+    {
+      "type": "text",
+      "text": "La bicicletta vieta tutti i velocipedi: anche tandem e quadricicli a pedali, anche di notte. Passano pedoni, ciclomotori, moto e quadricicli a motore. Non indica una corsia per bici e ciclomotori né un parcheggio per biciclette."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/064.gif",
+      "name": "Transito vietato ai motocicli",
+      "explanation": "Vieta il passaggio ai motocicli, cioè ai motoveicoli a due ruote per il trasporto di persone."
+    },
+    {
+      "type": "text",
+      "text": "La moto vieta i motocicli di qualsiasi cilindrata, anche con la cellula di sicurezza. Non vieta tutte le due ruote: bici e ciclomotori passano, e così tricicli, quadricicli a motore e auto. Non obbliga i motociclisti a usare una pista riservata."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Ogni segnale vieta solo ciò che è disegnato: tutti gli altri passano.",
+        "Bicicletta: vietati tutti i velocipedi, tandem compresi. Ciclomotori e moto passano.",
+        "Moto: vietati i motocicli di ogni cilindrata. Ciclomotori, bici, tricicli e quadricicli passano.",
+        "Carretto a mano e carro col cavallo sono due divieti diversi: uno non vale per l'altro."
+      ]
+    }
+  ]
+}

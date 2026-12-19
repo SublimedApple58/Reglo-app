@@ -1,0 +1,287 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:29:43.535Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 25866,
+    "outputTokens": 4977,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1483
+  },
+  "answers": [
+    {
+      "id": 94500,
+      "answer": "V",
+      "evidence": "Ti avvisa che sei vicino a una curva stretta, il tornante"
+    },
+    {
+      "id": 94501,
+      "answer": "V",
+      "evidence": "Ti avvisa che sei vicino a una curva stretta, il tornante, e ti dice il suo numero nella serie"
+    },
+    {
+      "id": 94502,
+      "answer": "V",
+      "evidence": "Segnale: Pannello «1° tornante». Indica il tornante con il suo numero nella serie: qui sei al primo."
+    },
+    {
+      "id": 94503,
+      "answer": "V",
+      "evidence": "ti dice il suo numero nella serie"
+    },
+    {
+      "id": 94504,
+      "answer": "F",
+      "evidence": "non annuncia una rotatoria"
+    },
+    {
+      "id": 94505,
+      "answer": "F",
+      "evidence": "Non è una distanza in chilometri"
+    },
+    {
+      "id": 94506,
+      "answer": "F",
+      "evidence": "Non è una distanza in chilometri"
+    },
+    {
+      "id": 94507,
+      "answer": "F",
+      "evidence": "non conta incroci o cavalcavia"
+    },
+    {
+      "id": 94508,
+      "answer": "F",
+      "evidence": "Non è una distanza in chilometri"
+    },
+    {
+      "id": 94509,
+      "answer": "F",
+      "evidence": "non conta incroci o cavalcavia"
+    },
+    {
+      "id": 94634,
+      "answer": "V",
+      "evidence": "obbligatorio nelle curve molto strette che tolgono visibilità"
+    },
+    {
+      "id": 94635,
+      "answer": "V",
+      "evidence": "Prima della curva trovi il segnale di pericolo curva a destra o curva a sinistra | se puntano a sinistra la curva è a sinistra"
+    },
+    {
+      "id": 94636,
+      "answer": "V",
+      "evidence": "Lo stesso disegno in bianco e rosso invece è provvisorio: segna una curva provvisoria"
+    },
+    {
+      "id": 94637,
+      "answer": "V",
+      "evidence": "Segnala il percorso di una curva stretta permanente"
+    },
+    {
+      "id": 94638,
+      "answer": "V",
+      "evidence": "ti invita a percorrerla con attenzione"
+    },
+    {
+      "id": 94639,
+      "answer": "F",
+      "evidence": "Non segnala un cantiere, saliscendi, ostacoli o un passaggio a livello"
+    },
+    {
+      "id": 94640,
+      "answer": "F",
+      "evidence": "Non segnala un cantiere, saliscendi, ostacoli o un passaggio a livello"
+    },
+    {
+      "id": 94641,
+      "answer": "F",
+      "evidence": "Non segnala un cantiere, saliscendi, ostacoli o un passaggio a livello"
+    },
+    {
+      "id": 94642,
+      "answer": "F",
+      "evidence": "se puntano a sinistra la curva è a sinistra"
+    },
+    {
+      "id": 94643,
+      "answer": "F",
+      "evidence": "Non segnala un cantiere, saliscendi, ostacoli o un passaggio a livello"
+    },
+    {
+      "id": 94644,
+      "answer": "F",
+      "evidence": "su tutte le strade extraurbane e non solo sulle principali"
+    },
+    {
+      "id": 94645,
+      "answer": "V",
+      "evidence": "devi svoltare a destra o a sinistra, dove puntano le frecce"
+    },
+    {
+      "id": 94646,
+      "answer": "V",
+      "evidence": "devi svoltare a destra o a sinistra, dove puntano le frecce"
+    },
+    {
+      "id": 94647,
+      "answer": "V",
+      "evidence": "Segnale: Delineatore per incrocio a T (punte di freccia bianche su nero verso destra e verso sinistra)."
+    },
+    {
+      "id": 94648,
+      "answer": "V",
+      "evidence": "Non puoi andare dritto"
+    },
+    {
+      "id": 94649,
+      "answer": "F",
+      "evidence": "Non indica un passaggio a livello, un ponte mobile, lavori, una galleria, una curva o più corsie"
+    },
+    {
+      "id": 94650,
+      "answer": "F",
+      "evidence": "Non indica un passaggio a livello, un ponte mobile, lavori"
+    },
+    {
+      "id": 94651,
+      "answer": "F",
+      "evidence": "Non indica un passaggio a livello, un ponte mobile, lavori"
+    },
+    {
+      "id": 94652,
+      "answer": "F",
+      "evidence": "una galleria, una curva o più corsie"
+    },
+    {
+      "id": 94653,
+      "answer": "F",
+      "evidence": "una galleria, una curva o più corsie"
+    },
+    {
+      "id": 94654,
+      "answer": "F",
+      "evidence": "una galleria, una curva o più corsie"
+    },
+    {
+      "id": 94655,
+      "answer": "V",
+      "evidence": "Ne trovi molti in fila sul lato esterno della curva"
+    },
+    {
+      "id": 94656,
+      "answer": "V",
+      "evidence": "Sono delineatori speciali, segnali complementari"
+    },
+    {
+      "id": 94658,
+      "answer": "V",
+      "evidence": "Segnale: Delineatore modulare di curva (quadrato, punta di freccia bianca su nero verso destra). | se puntano a destra è a destra"
+    },
+    {
+      "id": 94659,
+      "answer": "F",
+      "evidence": "se puntano a destra è a destra"
+    },
+    {
+      "id": 94660,
+      "answer": "F",
+      "evidence": "Sta sulla curva, non 150 metri prima"
+    },
+    {
+      "id": 94661,
+      "answer": "F",
+      "evidence": "non c'entra con gallerie o passaggi a livello"
+    },
+    {
+      "id": 94662,
+      "answer": "F",
+      "evidence": "non c'entra con gallerie o passaggi a livello"
+    },
+    {
+      "id": 94663,
+      "answer": "F",
+      "evidence": "anche in autostrada e sulle strade a doppio senso"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2012,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

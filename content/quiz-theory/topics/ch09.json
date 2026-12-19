@@ -1,0 +1,134 @@
+{
+  "chapterNumber": 9,
+  "intro": {
+    "slug": "segnali-complementari",
+    "title": "Segnali complementari",
+    "sources": [
+      "cds-art-42",
+      "reg-art-172",
+      "cds-art-21",
+      "reg-art-30"
+    ]
+  },
+  "topics": [
+    {
+      "slug": "delineatori-normali-di-margine",
+      "title": "Delineatori di margine",
+      "codes": [
+        "09011",
+        "09012"
+      ],
+      "sources": [
+        "reg-art-173",
+        "reg-art-172",
+        "cds-art-42"
+      ]
+    },
+    {
+      "slug": "delineatori-per-gallerie-e-montagna",
+      "title": "Delineatori per gallerie e strade di montagna",
+      "codes": [
+        "09013",
+        "09014"
+      ],
+      "sources": [
+        "reg-art-174",
+        "reg-art-172",
+        "cds-art-42"
+      ]
+    },
+    {
+      "slug": "curve-strette-tornanti-e-incroci-a-t",
+      "title": "Curve strette, tornanti e incroci a T",
+      "codes": [
+        "09001",
+        "09015",
+        "09016",
+        "09017"
+      ],
+      "sources": [
+        "reg-art-174",
+        "reg-art-86",
+        "reg-art-83",
+        "reg-art-33",
+        "cds-art-42",
+        "reg-art-172"
+      ]
+    },
+    {
+      "slug": "coni-e-delineatori-di-ostacolo",
+      "title": "Ostacoli, isole di traffico e coni",
+      "codes": [
+        "09019",
+        "09005"
+      ],
+      "sources": [
+        "reg-art-175",
+        "reg-art-177",
+        "reg-art-170",
+        "reg-art-34",
+        "reg-art-36",
+        "cds-art-42"
+      ]
+    },
+    {
+      "slug": "lavori-e-barriere-di-cantiere",
+      "title": "Segnale Lavori e barriere di cantiere",
+      "codes": [
+        "09003",
+        "09004"
+      ],
+      "sources": [
+        "reg-art-31",
+        "reg-art-32",
+        "reg-art-36",
+        "reg-art-30",
+        "cds-art-21"
+      ]
+    },
+    {
+      "slug": "veicoli-operativi-e-cantieri-mobili",
+      "title": "Veicoli operativi e cantieri mobili",
+      "codes": [
+        "09006",
+        "09007"
+      ],
+      "sources": [
+        "reg-art-38",
+        "reg-art-39",
+        "reg-art-43",
+        "reg-art-36",
+        "reg-art-30"
+      ]
+    },
+    {
+      "slug": "corsie-chiuse-uso-corsie-e-semaforo",
+      "title": "Corsie chiuse, uso delle corsie e semaforo di cantiere",
+      "codes": [
+        "09009",
+        "09010",
+        "09018"
+      ],
+      "sources": [
+        "reg-art-43",
+        "reg-art-42",
+        "reg-art-31",
+        "reg-art-30"
+      ]
+    },
+    {
+      "slug": "deviazioni-per-mezzi-pesanti",
+      "title": "Deviazioni per i mezzi pesanti",
+      "codes": [
+        "09002",
+        "09008"
+      ],
+      "sources": [
+        "reg-art-43",
+        "reg-art-31",
+        "reg-art-30",
+        "reg-art-118"
+      ]
+    }
+  ]
+}

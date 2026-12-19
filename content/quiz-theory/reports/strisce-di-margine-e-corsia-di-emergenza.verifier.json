@@ -1,0 +1,177 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:29:04.927Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 18702,
+    "outputTokens": 2804,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.12
+  },
+  "answers": [
+    {
+      "id": 93607,
+      "answer": "V",
+      "evidence": "Striscia bianca laterale tratteggiata che separa la carreggiata da uno slargo a lato della strada: una piazzola di sosta."
+    },
+    {
+      "id": 93608,
+      "answer": "V",
+      "evidence": "Striscia bianca laterale tratteggiata davanti a un accesso laterale stretto: un passo carrabile, non una pista ciclabile."
+    },
+    {
+      "id": 93609,
+      "answer": "V",
+      "evidence": "Incrocio con linee bianche tratteggiate che attraversano l'area dell'incrocio: strisce di guida."
+    },
+    {
+      "id": 93610,
+      "answer": "V",
+      "evidence": "Linea tratteggiata tra la carreggiata e la corsia che arriva da una rampa: corsia di accelerazione, non piazzola."
+    },
+    {
+      "id": 93611,
+      "answer": "V",
+      "evidence": "Strada principale che curva, con frecce dei due sensi: la linea tratteggiata sul bordo segna dove si innesta la strada secondaria."
+    },
+    {
+      "id": 93612,
+      "answer": "F",
+      "evidence": "La piazzola serve per sostare: la linea tratteggiata non vieta la sosta e non vale solo per le emergenze."
+    },
+    {
+      "id": 93613,
+      "answer": "F",
+      "evidence": "la linea tratteggiata non vieta la sosta"
+    },
+    {
+      "id": 93614,
+      "answer": "F",
+      "evidence": "Se sono continue, accanto c'è una corsia di emergenza o una banchina | In autostrada la corsia di emergenza sta a destra, dietro una linea continua."
+    },
+    {
+      "id": 93615,
+      "answer": "F",
+      "evidence": "Margine continuo: accanto c'è una corsia di emergenza o una banchina. Margine tratteggiato: piazzola, passo carrabile, corsia di accelerazione o strada secondaria."
+    },
+    {
+      "id": 93616,
+      "answer": "F",
+      "evidence": "Ti mostrano la traiettoria giusta, non vietano di svoltare."
+    },
+    {
+      "id": 93617,
+      "answer": "F",
+      "evidence": "Striscia bianca laterale tratteggiata davanti a un accesso laterale stretto: un passo carrabile, non una pista ciclabile."
+    },
+    {
+      "id": 93618,
+      "answer": "F",
+      "evidence": "Linea tratteggiata tra la carreggiata e la corsia che arriva da una rampa: corsia di accelerazione, non piazzola."
+    },
+    {
+      "id": 93629,
+      "answer": "V",
+      "evidence": "Serve per fermarti per un guasto o un malore | la sosta deve durare il tempo necessario e mai più di tre ore"
+    },
+    {
+      "id": 93630,
+      "answer": "V",
+      "evidence": "Non ci viaggi, non ci sorpassi, non serve per svoltare o rallentare."
+    },
+    {
+      "id": 93632,
+      "answer": "F",
+      "evidence": "Non è un parcheggio: la sosta deve durare il tempo necessario"
+    },
+    {
+      "id": 93633,
+      "answer": "F",
+      "evidence": "Con il traffico intenso non diventa libera: solo in un ingorgo la puoi percorrere per uscire"
+    },
+    {
+      "id": 93634,
+      "answer": "F",
+      "evidence": "non serve per svoltare o rallentare"
+    },
+    {
+      "id": 93635,
+      "answer": "F",
+      "evidence": "non serve per svoltare o rallentare"
+    },
+    {
+      "id": 93636,
+      "answer": "F",
+      "evidence": "Il divieto vale per tutti, anche per le moto."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

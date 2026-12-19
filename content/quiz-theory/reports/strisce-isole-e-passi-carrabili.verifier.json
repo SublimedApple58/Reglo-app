@@ -1,0 +1,332 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:55:18.786Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 20173,
+    "outputTokens": 4563,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1588
+  },
+  "answers": [
+    {
+      "id": 91015,
+      "answer": "V",
+      "evidence": "L'attraversamento pedonale lo riconosci dalle strisce bianche parallele"
+    },
+    {
+      "id": 91016,
+      "answer": "V",
+      "evidence": "non ti ci puoi fermare né sostare, nemmeno per un attimo"
+    },
+    {
+      "id": 91017,
+      "answer": "V",
+      "evidence": "Lì il pedone ha la precedenza: se sta attraversando o sta per farlo, rallenti e ti fermi"
+    },
+    {
+      "id": 91018,
+      "answer": "V",
+      "evidence": "Sta sulla carreggiata | Serve ai pedoni per passare da un lato all'altro"
+    },
+    {
+      "id": 91019,
+      "answer": "V",
+      "evidence": "non ti ci puoi fermare né sostare, nemmeno per un attimo"
+    },
+    {
+      "id": 91020,
+      "answer": "F",
+      "evidence": "non è fuori dalla strada e non è separato da una striscia gialla"
+    },
+    {
+      "id": 91021,
+      "answer": "F",
+      "evidence": "Tu ci passi sopra con l'auto"
+    },
+    {
+      "id": 91022,
+      "answer": "F",
+      "evidence": "Le strisce pedonali fanno parte della carreggiata"
+    },
+    {
+      "id": 91023,
+      "answer": "F",
+      "evidence": "Sta sulla carreggiata, cioè nella parte dove passano i veicoli"
+    },
+    {
+      "id": 91024,
+      "answer": "F",
+      "evidence": "non ti ci puoi fermare né sostare, nemmeno per un attimo"
+    },
+    {
+      "id": 91041,
+      "answer": "V",
+      "evidence": "serve a incanalare i veicoli verso le diverse direzioni"
+    },
+    {
+      "id": 91042,
+      "answer": "V",
+      "evidence": "disegnata a terra con zebrature bianche chiuse da strisce bianche continue"
+    },
+    {
+      "id": 91043,
+      "answer": "V",
+      "evidence": "Può essere a raso, disegnata a terra con zebrature bianche chiuse da strisce bianche continue, oppure rialzata"
+    },
+    {
+      "id": 91044,
+      "answer": "V",
+      "evidence": "disegnata a terra con zebrature bianche | allora la precedono zebrature bianche"
+    },
+    {
+      "id": 91045,
+      "answer": "V",
+      "evidence": "Sopra non ci va nessun veicolo: né auto, né moto"
+    },
+    {
+      "id": 91046,
+      "answer": "V",
+      "evidence": "Può essere a raso, disegnata a terra con zebrature bianche"
+    },
+    {
+      "id": 91047,
+      "answer": "V",
+      "evidence": "oppure rialzata, e allora la precedono zebrature bianche"
+    },
+    {
+      "id": 91048,
+      "answer": "V",
+      "evidence": "un pezzo di strada delimitato su cui non si transita"
+    },
+    {
+      "id": 91049,
+      "answer": "F",
+      "evidence": "non serve per invertire la marcia né per separare carreggiata e banchina"
+    },
+    {
+      "id": 91050,
+      "answer": "F",
+      "evidence": "Non è per i pedoni"
+    },
+    {
+      "id": 91051,
+      "answer": "F",
+      "evidence": "Quindi lì non ti fermi e non parcheggi"
+    },
+    {
+      "id": 91052,
+      "answer": "F",
+      "evidence": "né ciclomotori, né taxi o autobus"
+    },
+    {
+      "id": 91053,
+      "answer": "F",
+      "evidence": "non c'entra con il centro città"
+    },
+    {
+      "id": 91054,
+      "answer": "F",
+      "evidence": "non c'entra con il centro città"
+    },
+    {
+      "id": 91055,
+      "answer": "F",
+      "evidence": "non serve per invertire la marcia"
+    },
+    {
+      "id": 91056,
+      "answer": "F",
+      "evidence": "L'isola di traffico è un pezzo di strada delimitato"
+    },
+    {
+      "id": 91057,
+      "answer": "F",
+      "evidence": "Quindi lì non ti fermi e non parcheggi"
+    },
+    {
+      "id": 91058,
+      "answer": "F",
+      "evidence": "Non è per i pedoni | aspettano tram, filobus e autobus, così salgono e scendono al sicuro"
+    },
+    {
+      "id": 91059,
+      "answer": "F",
+      "evidence": "Quindi lì non ti fermi e non parcheggi"
+    },
+    {
+      "id": 91060,
+      "answer": "F",
+      "evidence": "Sull'isola di traffico non passa nessun veicolo: non è un'area pedonale né un parcheggio"
+    },
+    {
+      "id": 91061,
+      "answer": "F",
+      "evidence": "né moto, né ciclomotori"
+    },
+    {
+      "id": 91200,
+      "answer": "V",
+      "evidence": "un'isola rialzata o protetta dove si riparano a metà dell'attraversamento"
+    },
+    {
+      "id": 91201,
+      "answer": "V",
+      "evidence": "aspettano tram, filobus e autobus, così salgono e scendono al sicuro"
+    },
+    {
+      "id": 91202,
+      "answer": "V",
+      "evidence": "Spesso lo segnalano colonnine con una luce gialla fissa"
+    },
+    {
+      "id": 91203,
+      "answer": "F",
+      "evidence": "Non divide i sensi di marcia e non incanala i veicoli"
+    },
+    {
+      "id": 91204,
+      "answer": "F",
+      "evidence": "Non divide i sensi di marcia e non incanala i veicoli"
+    },
+    {
+      "id": 91205,
+      "answer": "F",
+      "evidence": "Il salvagente invece è per i pedoni: un'isola rialzata o protetta"
+    },
+    {
+      "id": 91206,
+      "answer": "F",
+      "evidence": "Il salvagente invece è per i pedoni: un'isola rialzata o protetta"
+    },
+    {
+      "id": 91207,
+      "answer": "V",
+      "evidence": "È l'ingresso a un'area accanto alla strada dove i veicoli possono stare, come un garage o un cortile"
+    },
+    {
+      "id": 91209,
+      "answer": "V",
+      "evidence": "in alto c'è l'ente che ha dato l'autorizzazione, in basso numero e anno"
+    },
+    {
+      "id": 91210,
+      "answer": "V",
+      "evidence": "È l'ingresso a un'area accanto alla strada dove i veicoli possono stare"
+    },
+    {
+      "id": 91211,
+      "answer": "V",
+      "evidence": "Davanti al passo carrabile la fermata è consentita, la sosta no"
+    },
+    {
+      "id": 91212,
+      "answer": "F",
+      "evidence": "È l'ingresso a un'area accanto alla strada dove i veicoli possono stare, come un garage o un cortile"
+    },
+    {
+      "id": 91213,
+      "answer": "F",
+      "evidence": "È l'ingresso a un'area accanto alla strada dove i veicoli possono stare, come un garage o un cortile"
+    },
+    {
+      "id": 91214,
+      "answer": "F",
+      "evidence": "È l'ingresso a un'area accanto alla strada dove i veicoli possono stare, come un garage o un cortile"
+    },
+    {
+      "id": 91215,
+      "answer": "F",
+      "evidence": "È l'ingresso a un'area accanto alla strada dove i veicoli possono stare, come un garage o un cortile"
+    },
+    {
+      "id": 91216,
+      "answer": "F",
+      "evidence": "È l'ingresso a un'area accanto alla strada dove i veicoli possono stare, come un garage o un cortile"
+    },
+    {
+      "id": 91217,
+      "answer": "F",
+      "evidence": "Davanti al passo carrabile la fermata è consentita, la sosta no"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2013,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "scritte-e-simboli-sulla-strada",
+  "checkedAt": "2026-12-18T21:26:04.919Z",
+  "blocksHash": "5b00b2100307a99ed0ef7b761238579b6680f707827fa295b3761fdf11ff8a13",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 21,
+    "total": 21,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 11,
+    "total": 11,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-148",
+        "ref": "art. 148 c. 1",
+        "quote": "Iscrizioni e simboli possono essere tracciati sulla pavimentazione esclusivamente allo scopo di guidare o regolare il traffico.",
+        "textHash": "f67c827c258495eae6029727a607608a6679108a4bd49885b199fbc461525d45",
+        "found": true,
+        "claim": "ss-scopo"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-148",
+        "ref": "art. 148 c. 2",
+        "quote": "Le iscrizioni devono riferirsi esclusivamente a nomi di località e di strade, o a parole facilmente comprensibili anche all'utenza straniera.",
+        "textHash": "f67c827c258495eae6029727a607608a6679108a4bd49885b199fbc461525d45",
+        "found": true,
+        "claim": "ss-parole"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-148",
+        "ref": "art. 148 c. 4",
+        "quote": "Le iscrizioni devono essere di colore bianco, eccettuate le parole BUS, TRAM e TAXI, che devono essere di colore giallo.",
+        "textHash": "f67c827c258495eae6029727a607608a6679108a4bd49885b199fbc461525d45",
+        "found": true,
+        "claim": "ss-colori"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-148",
+        "ref": "art. 148 c. 8",
+        "quote": "In presenza del segnale verticale FERMARSI E DARE PRECEDENZA, la linea di arresto deve essere integrata con l'iscrizione STOP sulla pavimentazione",
+        "textHash": "f67c827c258495eae6029727a607608a6679108a4bd49885b199fbc461525d45",
+        "found": true,
+        "claim": "ss-stop"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-148",
+        "ref": "art. 148 c. 9",
+        "quote": "In presenza del segnale verticale DARE PRECEDENZA, la linea di arresto può essere integrata con il simbolo del triangolo, tracciato sulla pavimentazione",
+        "textHash": "f67c827c258495eae6029727a607608a6679108a4bd49885b199fbc461525d45",
+        "found": true,
+        "claim": "ss-triangolo"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-148",
+        "ref": "art. 148 c. 10",
+        "quote": "In prossimità dei passaggi ferroviari a livello deve essere tracciata, ad integrazione dei segnali verticali, su ciascuna corsia in approccio al passaggio una CROCE DI SANT'ANDREA integrata dalle lettere PL; il colore di tali segnali è bianco",
+        "textHash": "f67c827c258495eae6029727a607608a6679108a4bd49885b199fbc461525d45",
+        "found": true,
+        "claim": "ss-pl"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-155",
+        "ref": "art. 155 c. 1",
+        "quote": "Nessun altro segno non rimovibile è consentito sulle carreggiate stradali, soggette a pubblico transito all'infuori di quelli previsti dalle presenti norme, escludendosi anche indicazioni connesse con gare su strada o competizioni sportive.",
+        "textHash": "5588acb47bf30c4730dd25a03b0d99cd093c601a10aef4130fcf6f29f3b70d9d",
+        "found": true,
+        "claim": "ss-vietati"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-179",
+        "ref": "art. 179 c. 1 e 2",
+        "quote": "si possono adottare sistemi di rallentamento della velocità costituiti da bande trasversali ad effetto ottico … I sistemi di rallentamento ad effetto ottico sono realizzati mediante applicazione in serie di almeno 4 strisce bianche rifrangenti con larghezza crescente nel senso di marcia e distanziamento decrescente.",
+        "textHash": "94bd0671021d5e5880e712d7bf9cecdc296654aafdf0e147e6ab830900208900",
+        "found": true,
+        "claim": "ss-ottico"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 8",
+        "quote": "Le strisce longitudinali continue non devono essere oltrepassate",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "ss-continua"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-147",
+        "ref": "art. 147 c. 1",
+        "quote": "Gli utenti della strada, approssimandosi ad un passaggio a livello, devono usare la massima prudenza al fine di evitare incidenti",
+        "textHash": "d689f8404f56d0dcdeea8cf24af9028f6aaeafa79d52daacf35e6b5608de8604",
+        "found": true,
+        "claim": "ss-prudenza-pl"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 10,
+    "total": 10,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 15814,
+    "outputTokens": 1930,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0874
+  }
+}

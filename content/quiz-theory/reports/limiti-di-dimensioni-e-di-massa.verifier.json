@@ -1,0 +1,357 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:54:48.826Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 27193,
+    "outputTokens": 6036,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2187
+  },
+  "answers": [
+    {
+      "id": 92468,
+      "answer": "V",
+      "evidence": "Valgono per tutti i veicoli che superano quel numero, con o senza motore"
+    },
+    {
+      "id": 92469,
+      "answer": "V",
+      "evidence": "dove la strada ha un limite: un ponte, un sottopasso, una strettoia"
+    },
+    {
+      "id": 92470,
+      "answer": "V",
+      "evidence": "Li trovi in città e fuori"
+    },
+    {
+      "id": 92471,
+      "answer": "V",
+      "evidence": "Le punte ai lati del 2,30 dicono larghezza: non passa nessun veicolo più largo di 2,30 metri"
+    },
+    {
+      "id": 92472,
+      "answer": "V",
+      "evidence": "Un autotreno largo proprio 2,30 passa."
+    },
+    {
+      "id": 92473,
+      "answer": "V",
+      "evidence": "non passa nessun veicolo più largo di 2,30 metri"
+    },
+    {
+      "id": 92474,
+      "answer": "F",
+      "evidence": "e non è una distanza tra veicoli"
+    },
+    {
+      "id": 92475,
+      "answer": "F",
+      "evidence": "non passa nessun veicolo più largo di 2,30 metri, motrice o rimorchio, autobus o carro trainato da animali"
+    },
+    {
+      "id": 92476,
+      "answer": "F",
+      "evidence": "non passa nessun veicolo più largo di 2,30 metri, motrice o rimorchio, autobus o carro trainato da animali"
+    },
+    {
+      "id": 92477,
+      "answer": "F",
+      "evidence": "Il numero è la misura del veicolo, non della strada o della strettoia"
+    },
+    {
+      "id": 92478,
+      "answer": "F",
+      "evidence": "non passa nessun veicolo più largo di 2,30 metri, motrice o rimorchio"
+    },
+    {
+      "id": 92479,
+      "answer": "F",
+      "evidence": "Il numero è la misura del veicolo, non della strada o della strettoia"
+    },
+    {
+      "id": 92480,
+      "answer": "V",
+      "evidence": "si misura da terra, carico compreso, non dal piano del cassone"
+    },
+    {
+      "id": 92481,
+      "answer": "V",
+      "evidence": "Vieta il passaggio ai veicoli con altezza complessiva superiore alla misura scritta: qui 3,50 metri. | si misura da terra, carico compreso"
+    },
+    {
+      "id": 92482,
+      "answer": "V",
+      "evidence": "ti dice quanto può essere alto il tuo veicolo"
+    },
+    {
+      "id": 92483,
+      "answer": "V",
+      "evidence": "Una macchina agricola alta 3,50 passa."
+    },
+    {
+      "id": 92484,
+      "answer": "V",
+      "evidence": "Li trovi in città e fuori"
+    },
+    {
+      "id": 92485,
+      "answer": "V",
+      "evidence": "Lo trovi spesso prima di un ponte o di un sottopasso."
+    },
+    {
+      "id": 92486,
+      "answer": "F",
+      "evidence": "Le punte sopra e sotto il 3,50 dicono altezza"
+    },
+    {
+      "id": 92487,
+      "answer": "F",
+      "evidence": "Non ti dice quanto è alto il passaggio"
+    },
+    {
+      "id": 92488,
+      "answer": "F",
+      "evidence": "Valgono a ogni ora, di giorno e di notte: solo un pannello sotto può limitarli a certi orari."
+    },
+    {
+      "id": 92489,
+      "answer": "F",
+      "evidence": "si misura da terra, carico compreso, non dal piano del cassone"
+    },
+    {
+      "id": 92490,
+      "answer": "F",
+      "evidence": "Il numero è la misura o il peso massimo del veicolo che passa: non della strada, non una distanza."
+    },
+    {
+      "id": 92491,
+      "answer": "V",
+      "evidence": "Il camion con le frecce e «10 m» dice lunghezza, per veicoli singoli e complessi."
+    },
+    {
+      "id": 92492,
+      "answer": "V",
+      "evidence": "Un autotreno di 10 metri passa."
+    },
+    {
+      "id": 92493,
+      "answer": "V",
+      "evidence": "Vieta il passaggio ai veicoli o complessi di veicoli più lunghi della misura scritta"
+    },
+    {
+      "id": 92494,
+      "answer": "V",
+      "evidence": "neppure un autobus o un autosnodato più lungo"
+    },
+    {
+      "id": 92495,
+      "answer": "V",
+      "evidence": "Valgono a ogni ora, di giorno e di notte"
+    },
+    {
+      "id": 92496,
+      "answer": "V",
+      "evidence": "dice lunghezza, per veicoli singoli e complessi"
+    },
+    {
+      "id": 92497,
+      "answer": "F",
+      "evidence": "neppure un autobus o un autosnodato più lungo"
+    },
+    {
+      "id": 92498,
+      "answer": "F",
+      "evidence": "Non parla di distanze tra veicoli, di sorpassi o di parcheggi."
+    },
+    {
+      "id": 92499,
+      "answer": "F",
+      "evidence": "Non parla di distanze tra veicoli, di sorpassi o di parcheggi."
+    },
+    {
+      "id": 92500,
+      "answer": "F",
+      "evidence": "Non parla di distanze tra veicoli, di sorpassi o di parcheggi."
+    },
+    {
+      "id": 92501,
+      "answer": "F",
+      "evidence": "Un'auto con il caravan lunga in tutto più di 10 metri non passa"
+    },
+    {
+      "id": 92502,
+      "answer": "F",
+      "evidence": "neppure un autobus o un autosnodato più lungo"
+    },
+    {
+      "id": 92503,
+      "answer": "F",
+      "evidence": "Non parla di distanze tra veicoli, di sorpassi o di parcheggi."
+    },
+    {
+      "id": 92504,
+      "answer": "V",
+      "evidence": "hanno una massa effettiva superiore alle tonnellate scritte: qui 7"
+    },
+    {
+      "id": 92505,
+      "answer": "V",
+      "evidence": "Un pannello sotto può dire quanti veicoli possono passare insieme, per esempio su un ponte."
+    },
+    {
+      "id": 92506,
+      "answer": "V",
+      "evidence": "Un autocarro che da vuoto pesa già più di 7 tonnellate non passa"
+    },
+    {
+      "id": 92507,
+      "answer": "V",
+      "evidence": "una macchina agricola che a pieno carico arriva a 7 tonnellate passa"
+    },
+    {
+      "id": 92508,
+      "answer": "V",
+      "evidence": "per esempio su un ponte"
+    },
+    {
+      "id": 92509,
+      "answer": "F",
+      "evidence": "Il 7 con la «t» vieta i veicoli che in quel momento pesano più di 7 tonnellate"
+    },
+    {
+      "id": 92510,
+      "answer": "F",
+      "evidence": "Valgono a ogni ora, di giorno e di notte: solo un pannello sotto può limitarli a certi orari."
+    },
+    {
+      "id": 92511,
+      "answer": "F",
+      "evidence": "vieta i veicoli che in quel momento pesano più di 7 tonnellate: non solo camion, anche autobus"
+    },
+    {
+      "id": 92512,
+      "answer": "F",
+      "evidence": "non solo camion, anche autobus"
+    },
+    {
+      "id": 92513,
+      "answer": "F",
+      "evidence": "Il 7 con la «t» vieta i veicoli che in quel momento pesano più di 7 tonnellate"
+    },
+    {
+      "id": 92514,
+      "answer": "V",
+      "evidence": "hanno sull'asse più caricato una massa superiore alle tonnellate scritte: qui 2,5"
+    },
+    {
+      "id": 92515,
+      "answer": "V",
+      "evidence": "Con 2,5 t passa un autocarro che ha 2,5 tonnellate per asse, anche se in tutto pesa di più."
+    },
+    {
+      "id": 92516,
+      "answer": "V",
+      "evidence": "Transito vietato ai veicoli aventi massa per asse superiore a 2,5 t"
+    },
+    {
+      "id": 92517,
+      "answer": "V",
+      "evidence": "conta solo quanto pesa il veicolo sull'asse più caricato, mentre passa"
+    },
+    {
+      "id": 92518,
+      "answer": "V",
+      "evidence": "Anche questo lo trovi spesso prima di un ponte."
+    },
+    {
+      "id": 92519,
+      "answer": "F",
+      "evidence": "Non c'entrano le ruote gemellate né il passo d'uomo."
+    },
+    {
+      "id": 92520,
+      "answer": "F",
+      "evidence": "passa un autocarro che ha 2,5 tonnellate per asse, anche se in tutto pesa di più"
+    },
+    {
+      "id": 92521,
+      "answer": "F",
+      "evidence": "Non c'entrano le ruote gemellate né il passo d'uomo."
+    },
+    {
+      "id": 92522,
+      "answer": "F",
+      "evidence": "Valgono a ogni ora, di giorno e di notte: solo un pannello sotto può limitarli a certi orari."
+    },
+    {
+      "id": 92523,
+      "answer": "F",
+      "evidence": "passa un autocarro che ha 2,5 tonnellate per asse, anche se in tutto pesa di più"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2012,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

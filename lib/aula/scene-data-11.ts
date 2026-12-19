@@ -12,8 +12,8 @@ import type { SceneSpec } from "@/lib/aula/scenes";
  */
 
 /** Strada urbana: carreggiata tra x = 380 e x = 620, noi sulla corsia di destra (x = 560). */
-const US = "M560 860 L560 -140";
-const FOLLOWER = "M560 1000 L560 -140";
+const US = "M560 820 L560 -140";
+const FOLLOWER = "M560 940 L560 -140";
 /** Rallentano insieme e si fermano prima del punto dove rotola il pallone (y = 330). */
 const SLOW_STOP = 340;
 
@@ -28,16 +28,17 @@ export const SCENES_11: SceneSpec[] = [
       { id: "N", color: "black", tag: null, path: US },
       { id: "F", color: "red", tag: null, path: FOLLOWER },
       { id: "B", color: "yellow", kind: "ball", tag: null, path: "M300 330 L1060 330" },
-      { id: "P", color: "blue", kind: "person", tag: null, path: "M-80 300 L1080 300" },
+      { id: "P", color: "green", kind: "person", tag: null, path: "M-80 300 L1080 300" },
     ],
     steps: [
-      { car: "B", text: "Un pallone rotola sulla carreggiata: pensa che dietro può arrivare di corsa un bambino." },
+      // Il pallone si ferma in mezzo alla carreggiata, il bambino lo raggiunge: restano in vista.
+      { car: "B", stopAt: 170, text: "Un pallone rotola sulla carreggiata: pensa che dietro può arrivare di corsa un bambino." },
       {
         car: ["N", "F"],
-        stopAt: SLOW_STOP,
+        stopAt: { N: SLOW_STOP, F: SLOW_STOP - 30 },
         text: "Diminuisci subito la velocità, in modo progressivo: una frenata di colpo fa rischiare il tamponamento da chi ti segue.",
       },
-      { car: "P", text: "Arriva di corsa il bambino: avendo rallentato subito, puoi fermarti." },
+      { car: "P", stopAt: 480, text: "Arriva di corsa il bambino: avendo rallentato subito, puoi fermarti." },
     ],
   },
   {
@@ -48,7 +49,7 @@ export const SCENES_11: SceneSpec[] = [
     board: { kind: "junction", arms: [{ at: 0 }, { at: 90 }, { at: 180 }, { at: 270 }] },
     cars: [
       { id: "N", color: "black", tag: null, from: 270, to: 90 },
-      { id: "B", color: "blue", from: 180, to: 0 },
+      { id: "B", color: "white", from: 180, to: 0 },
     ],
     steps: [
       {

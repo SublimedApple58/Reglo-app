@@ -1,0 +1,207 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:11:29.053Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 22408,
+    "outputTokens": 4046,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1592
+  },
+  "answers": [
+    {
+      "id": 96620,
+      "answer": "V",
+      "evidence": "Il pannello arancione con i numeri sta sui veicoli che trasportano merci pericolose"
+    },
+    {
+      "id": 96610,
+      "answer": "F",
+      "evidence": "I pannelli gialli con il rosso stanno fissi sul retro dei mezzi pesanti, non a terra sulla carreggiata, e non segnalano carichi sporgenti"
+    },
+    {
+      "id": 96617,
+      "answer": "F",
+      "evidence": "Giallo e rosso: mezzi pesanti, non carichi sporgenti."
+    },
+    {
+      "id": 96621,
+      "answer": "V",
+      "evidence": "Pannello giallo a strisce rosse oblique: fa riconoscere da dietro gli autocarri oltre 3,5 t."
+    },
+    {
+      "id": 96624,
+      "answer": "F",
+      "evidence": "stanno fissi sul retro dei mezzi pesanti, non a terra sulla carreggiata"
+    },
+    {
+      "id": 96618,
+      "answer": "F",
+      "evidence": "Il pannello con la freccia blu al centro è dei mezzi che lavorano sulla strada: non segnala un carico che sporge."
+    },
+    {
+      "id": 96619,
+      "answer": "F",
+      "evidence": "I pannelli gialli con il rosso stanno fissi sul retro dei mezzi pesanti, non a terra sulla carreggiata, e non segnalano carichi sporgenti"
+    },
+    {
+      "id": 96622,
+      "answer": "V",
+      "evidence": "Pannello giallo bordato di rosso: sta sul retro del rimorchio o semirimorchio di autotreni e autoarticolati."
+    },
+    {
+      "id": 96623,
+      "answer": "F",
+      "evidence": "sta sui veicoli che trasportano merci pericolose: non c'entra con il carico che sporge"
+    },
+    {
+      "id": 96625,
+      "answer": "F",
+      "evidence": "quello bordato di rosso sta dietro il rimorchio di autotreni e autoarticolati, non sugli autobus"
+    },
+    {
+      "id": 96613,
+      "answer": "V",
+      "evidence": "Il pannello serve in ogni caso, anche se il carico sporge di poco | Se il carico sporge dietro per tutta la larghezza del veicolo, i pannelli sono due"
+    },
+    {
+      "id": 96614,
+      "answer": "V",
+      "evidence": "Il pannello serve in ogni caso, anche se il carico sporge di poco"
+    },
+    {
+      "id": 96615,
+      "answer": "V",
+      "evidence": "Dietro può sporgere solo se è fatto di cose indivisibili | Segnala che il carico sporge dal veicolo"
+    },
+    {
+      "id": 96616,
+      "answer": "V",
+      "evidence": "Se il carico sporge dietro per tutta la larghezza del veicolo, i pannelli sono due, uno per ogni estremo"
+    },
+    {
+      "id": 96735,
+      "answer": "V",
+      "evidence": "Va all'estremità del carico, dritto verso chi segue"
+    },
+    {
+      "id": 96736,
+      "answer": "V",
+      "evidence": "Segnala che il carico sporge dal veicolo"
+    },
+    {
+      "id": 96737,
+      "answer": "V",
+      "evidence": "è retroriflettente e si vede di giorno e di notte"
+    },
+    {
+      "id": 96738,
+      "answer": "V",
+      "evidence": "Il pannello serve in ogni caso, anche se il carico sporge di poco"
+    },
+    {
+      "id": 96739,
+      "answer": "V",
+      "evidence": "Lo stesso pannello può stare anche sul veicolo guasto trainato, se le sue luci di emergenza non funzionano"
+    },
+    {
+      "id": 96740,
+      "answer": "V",
+      "evidence": "Va all'estremità del carico, dritto verso chi segue"
+    },
+    {
+      "id": 96741,
+      "answer": "V",
+      "evidence": "chiede a chi sta dietro di guidare con prudenza"
+    },
+    {
+      "id": 96742,
+      "answer": "F",
+      "evidence": "i 3/10 sono il limite, non la soglia da cui scatta il pannello"
+    },
+    {
+      "id": 96743,
+      "answer": "F",
+      "evidence": "Segnala la sporgenza in lunghezza, non quella di lato"
+    },
+    {
+      "id": 96744,
+      "answer": "F",
+      "evidence": "Segnala che il carico sporge dal veicolo | su qualsiasi veicolo, non solo sugli autocarri"
+    },
+    {
+      "id": 96745,
+      "answer": "F",
+      "evidence": "Segnala che il carico sporge dal veicolo | su qualsiasi veicolo, non solo sugli autocarri"
+    },
+    {
+      "id": 96746,
+      "answer": "F",
+      "evidence": "Non c'è una misura minima"
+    },
+    {
+      "id": 96747,
+      "answer": "F",
+      "evidence": "Segnala che il carico sporge dal veicolo | su qualsiasi veicolo, non solo sugli autocarri"
+    },
+    {
+      "id": 96748,
+      "answer": "F",
+      "evidence": "una bandiera rossa non lo sostituisce"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2012,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

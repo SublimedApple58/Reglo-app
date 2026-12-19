@@ -1,0 +1,102 @@
+{
+  "topicSlug": "guidare-inquinando-meno",
+  "chapterNumber": 24,
+  "title": "Guidare inquinando meno",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 79 e 80 (snapshot Normattiva); D.Lgs. 59/2011 all. II punti 2.1.9 e 9.3.2; domande ministeriali dei codici 24006, 24009, 24010 e 24011 per i consigli di guida e di manutenzione, che le fonti non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.9",
+      "quote": "regole di utilizzo dei veicoli legate all'ambiente (corretto impiego dei dispositivi di segnalazione acustica, consumo ridotto di carburante, limitazione delle emissioni inquinanti, ecc.)"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "gim-efficienza",
+      "text": "Durante la circolazione i veicoli a motore e i loro rimorchi devono essere tenuti in condizioni di massima efficienza, tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti previsti.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 1",
+      "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti di cui al comma 2."
+    },
+    {
+      "id": "gim-esame",
+      "text": "All'esame pratico per la categoria B (e per altre categorie) l'esaminatore valuta anche la guida attenta ai consumi e all'ambiente, controllando il numero di giri, il cambio delle marce, le frenate e le accelerazioni.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 9.3.2",
+      "quote": "L'esaminatore valuta inoltre le capacità del candidato in merito agli aspetti seguenti: … Guida attenta ai consumi ed all'ambiente, controllando opportunamente il numero di giri, il cambio delle marce, le frenate e le accelerazioni (solo per le categorie B, BE, C, CE, C1, C1E, D, DE, D1, D1E)"
+    },
+    {
+      "id": "gim-revisione",
+      "text": "La revisione dei veicoli a motore e dei loro rimorchi serve ad accertare che ci siano le condizioni di sicurezza e di silenziosità e che i veicoli non producano emanazioni inquinanti superiori ai limiti prescritti.",
+      "source": "cds-art-80",
+      "ref": "art. 80 c. 1",
+      "quote": "la revisione generale o parziale delle categorie di veicoli a motore e dei loro rimorchi, al fine di accertare che sussistano in essi le condizioni di sicurezza per la circolazione e di silenziosità e che i veicoli stessi non producano emanazioni inquinanti superiori ai limiti prescritti"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Quanto inquini dipende da come guidi e da come tieni il veicolo, che in circolazione deve essere in piena efficienza, anche per contenere rumore e inquinamento entro i limiti. All'esame di guida si valuta anche come usi giri del motore, marce, frenate e accelerazioni."
+    },
+    {
+      "type": "heading",
+      "text": "Come guidi"
+    },
+    {
+      "type": "text",
+      "text": "Parti senza accelerare di colpo e guida in modo regolare, senza accelerare e frenare di continuo. Non portare il motore al massimo dei giri e non tenere inserita a lungo una marcia bassa quando non serve: girare con le marce basse non riduce l'inquinamento."
+    },
+    {
+      "type": "text",
+      "text": "Quando cambi marcia non premere a fondo l'acceleratore e non dare un colpo di gas prima di abbassare la frizione. Accelerare con la frizione premuta o con il cambio in folle non riduce l'inquinamento."
+    },
+    {
+      "type": "text",
+      "text": "A motore freddo non premere più volte l'acceleratore, né a fondo per scaldarlo in fretta, e non accelerare da fermo per tenerlo caldo. Con la marmitta catalitica, subito dopo l'accensione, a motore ancora freddo, l'inquinamento non è minore."
+    },
+    {
+      "type": "text",
+      "text": "Se resti fermo a lungo, spegni il motore. Il climatizzatore accendilo il meno possibile, solo quando serve davvero: risparmi carburante e inquini meno."
+    },
+    {
+      "type": "heading",
+      "text": "Come tieni il veicolo"
+    },
+    {
+      "type": "text",
+      "text": "Fai sostituire periodicamente il filtro dell'aria. Nei motori a scoppio sostituisci la marmitta catalitica quando è deteriorata o esausta; nei diesel fai controllare periodicamente l'alimentazione, cioè pompa di iniezione e iniettori. Se dallo scarico esce fumo troppo scuro, fai controllare il motore."
+    },
+    {
+      "type": "text",
+      "text": "Non riducono l'inquinamento dell'aria: abbassare la pressione delle gomme, controllare spesso frizione, differenziale e ammortizzatori, cambiare il filtro antipolline o il filtro dell'olio a ogni cambio di stagione."
+    },
+    {
+      "type": "text",
+      "text": "La revisione controlla anche che il veicolo non produca emissioni inquinanti oltre i limiti. Se guidi un veicolo che emette troppi gas di scarico inquinanti puoi essere punito con una sanzione amministrativa e il ritiro della carta di circolazione."
+    },
+    {
+      "type": "heading",
+      "text": "Peso e scelte"
+    },
+    {
+      "type": "text",
+      "text": "Alleggerire il veicolo riduce l'inquinamento: togli il peso che non serve. Sistemare i bagagli sul tetto non lo riduce. Inquini meno anche scegliendo veicoli elettrici, a metano o a GPL, ed evitando di usare il veicolo per i tragitti brevi."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Partenze dolci e guida regolare: niente gas in folle o con la frizione premuta.",
+        "A motore freddo non pompare l'acceleratore: con la marmitta catalitica, a freddo, l'inquinamento non è minore.",
+        "Filtro dell'aria, marmitta catalitica e iniezione del diesel contano; gomme sgonfie e filtro antipolline no.",
+        "Fermo a lungo? Spegni il motore."
+      ]
+    }
+  ]
+}

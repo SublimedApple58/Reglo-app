@@ -5,9 +5,8 @@ import { useRouter } from "next/navigation";
 import { Sheet, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
 import type { LivePresentation } from "@/lib/aula/live-presentation";
-import { SlideView } from "./SlideView";
+import { SlideView, slideSteps } from "./SlideView";
 import { QuizSheet } from "./QuizSheet";
-import { sceneFor } from "@/lib/aula/scenes";
 import { saveResume } from "@/lib/aula/resume";
 import a from "./aula.module.css";
 
@@ -41,11 +40,14 @@ export function AulaPresent({
   /** Slide che sta uscendo in dissolvenza (come nel deck). */
   const [out, setOut] = useState<number | null>(null);
   /** Passi fatti nell'animazione della slide corrente. */
-  const [step, setStep] = useState(() => Math.min(initialStep, (() => { const sl = pres.slides[Math.min(Math.max(initialSlide, 0), pres.slides.length - 1)]; return sl?.kind === "scene" ? (sceneFor(sl.r2Key)?.steps.length ?? 0) : 0; })()));
+  const [step, setStep] = useState(() =>
+    Math.min(initialStep, slideSteps(pres.slides[Math.min(Math.max(initialSlide, 0), pres.slides.length - 1)])),
+  );
   const outTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [revealed, setRevealed] = useState<Set<number>>(() => new Set());
   const [awake, setAwake] = useState(true);
   const [index, setIndex] = useState(false);
+  const [sourcesOpen, setSourcesOpen] = useState(false);
   const [quizFor, setQuizFor] = useState<{ topicTitle: string | null; topicSlug: string | null } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -59,10 +61,7 @@ export function AulaPresent({
     wake();
   }, [wake]);
 
-  const stepsHere = (n: number) => {
-    const sl = pres.slides[n];
-    return sl?.kind === "scene" ? (sceneFor(sl.r2Key)?.steps.length ?? 0) : 0;
-  };
+  const stepsHere = (n: number) => slideSteps(pres.slides[n]);
   const jump = useCallback(
     (n: number) => {
       const to = Math.min(total - 1, Math.max(0, n));
@@ -91,7 +90,7 @@ export function AulaPresent({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (index || quizFor) return;
+      if (index || quizFor || sourcesOpen) return;
       if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) {
         e.preventDefault();
         go(1);
@@ -102,7 +101,7 @@ export function AulaPresent({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go, exit, index, quizFor]);
+  }, [go, exit, index, quizFor, sourcesOpen]);
 
   // «Riprendi»: a ogni cambio di slide la posizione resta su questo PC.
   useEffect(() => {
@@ -114,11 +113,13 @@ export function AulaPresent({
       title: (tema ? pres.sections.find((x) => x.slug === tema)?.title : null) ?? pres.chapterTitle,
       slide: i + 1,
       total,
+      format: pres.format,
     });
   }, [i, total, tema, pres, remember]);
 
   const section = [...pres.sections].reverse().find((x) => i >= x.start) ?? null;
   const slide = pres.slides[i];
+  const slideSources = slide?.kind === "lesson" ? slide.sources : [];
 
   return (
     <div className={s.root}>
@@ -144,6 +145,7 @@ export function AulaPresent({
             onNext={() => go(1)}
             sceneStep={step}
             onReplay={() => setStep(0)}
+            topic={section?.title ?? null}
           />
         </div>
 
@@ -164,6 +166,11 @@ export function AulaPresent({
             </button>
           </div>
           <div className={a.ctlRight}>
+            {slideSources.length ? (
+              <button type="button" className={cx(a.ctlPill, s.fade)} onClick={() => setSourcesOpen(true)}>
+                Fonti
+              </button>
+            ) : null}
             {pres.sections.length > 1 ? (
               <button type="button" className={a.ctlPill} onClick={() => setIndex(true)}>
                 Temi
@@ -211,6 +218,26 @@ export function AulaPresent({
             );
           })}
         </div>
+      </Sheet>
+
+      <Sheet open={sourcesOpen} onClose={() => setSourcesOpen(false)} label="Fonti della slide">
+        <h2 className={s.title}>Fonti della slide</h2>
+        <p className={s.callout} style={{ marginTop: 8 }}>
+          Quello che dice la slide viene da qui, parola per parola.
+        </p>
+        <div style={{ marginTop: 28 }}>
+          {slideSources.map((x, n) => (
+            <div key={n} className={a.srcRow}>
+              <div className={a.srcTitle}>{x.title}</div>
+              <p className={a.srcQuote}>
+                <b>{x.ref}</b> · «{x.quote}»
+              </p>
+            </div>
+          ))}
+        </div>
+        <p className={s.meta} style={{ marginTop: 28 }}>
+          Testo non ufficiale, fonte Normattiva.
+        </p>
       </Sheet>
 
       <QuizSheet

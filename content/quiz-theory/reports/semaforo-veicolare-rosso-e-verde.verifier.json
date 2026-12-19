@@ -1,0 +1,252 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:41:30.311Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 20608,
+    "outputTokens": 3355,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1347
+  },
+  "answers": [
+    {
+      "id": 93644,
+      "answer": "V",
+      "evidence": "Rosso vuol dire fermo."
+    },
+    {
+      "id": 93645,
+      "answer": "V",
+      "evidence": "rossa in alto, gialla al centro, verde in basso. Se è messo in orizzontale, la rossa è a sinistra e la verde a destra"
+    },
+    {
+      "id": 93646,
+      "answer": "V",
+      "evidence": "La luce rossa può essere più grande delle altre"
+    },
+    {
+      "id": 93647,
+      "answer": "V",
+      "evidence": "Ti arresti prima della linea bianca continua dipinta per terra"
+    },
+    {
+      "id": 93648,
+      "answer": "V",
+      "evidence": "Ti arresti prima della linea bianca continua dipinta per terra"
+    },
+    {
+      "id": 93649,
+      "answer": "F",
+      "evidence": "nemmeno per svoltare a destra piano piano"
+    },
+    {
+      "id": 93650,
+      "answer": "F",
+      "evidence": "nemmeno quando agli altri si accende il giallo"
+    },
+    {
+      "id": 93651,
+      "answer": "F",
+      "evidence": "Con il rosso non passi mai, nemmeno se l'incrocio è vuoto"
+    },
+    {
+      "id": 93652,
+      "answer": "F",
+      "evidence": "Con il rosso non passi mai, nemmeno se l'incrocio è vuoto"
+    },
+    {
+      "id": 93653,
+      "answer": "F",
+      "evidence": "E non devi affrettarti: aspetti fermo il verde."
+    },
+    {
+      "id": 93654,
+      "answer": "V",
+      "evidence": "Se svolti a sinistra, lasci passare chi arriva di fronte, che ha il verde come te"
+    },
+    {
+      "id": 93655,
+      "answer": "V",
+      "evidence": "puoi andare diritto, a destra o a sinistra, dove i segnali lo permettono"
+    },
+    {
+      "id": 93656,
+      "answer": "V",
+      "evidence": "puoi andare diritto, a destra o a sinistra, dove i segnali lo permettono"
+    },
+    {
+      "id": 93657,
+      "answer": "V",
+      "evidence": "Entri nell'incrocio solo se sei sicuro di uscirne prima del rosso."
+    },
+    {
+      "id": 93658,
+      "answer": "V",
+      "evidence": "Passi comunque con prudenza."
+    },
+    {
+      "id": 93659,
+      "answer": "V",
+      "evidence": "guarda il semaforo e preparati a fermarti se scatta il giallo prima che tu sia entrato"
+    },
+    {
+      "id": 93660,
+      "answer": "F",
+      "evidence": "Se il verde è acceso da tanto, non accelerare per prenderlo: guarda il semaforo"
+    },
+    {
+      "id": 93661,
+      "answer": "F",
+      "evidence": "non devi aspettare il giallo"
+    },
+    {
+      "id": 93662,
+      "answer": "F",
+      "evidence": "Se svolti a sinistra, lasci passare chi arriva di fronte"
+    },
+    {
+      "id": 93663,
+      "answer": "F",
+      "evidence": "non servono le corsie per svoltare"
+    },
+    {
+      "id": 93664,
+      "answer": "F",
+      "evidence": "Non sei obbligato ad andare diritto"
+    },
+    {
+      "id": 93748,
+      "answer": "V",
+      "evidence": "Segnale: Semaforo veicolare normale (tre luci rotonde: rossa in alto, gialla al centro, verde in basso). Regola a turno il passaggio dei veicoli, di norma a un incrocio: rosso arresto, giallo preavviso di arresto, verde via libera."
+    },
+    {
+      "id": 93749,
+      "answer": "V",
+      "evidence": "Lo trovi di norma agli incroci"
+    },
+    {
+      "id": 93750,
+      "answer": "V",
+      "evidence": "Lo trovi di norma agli incroci, dove decide a turno chi passa"
+    },
+    {
+      "id": 93751,
+      "answer": "V",
+      "evidence": "se sei già nell'incrocio, lo liberi"
+    },
+    {
+      "id": 93752,
+      "answer": "F",
+      "evidence": "auto, moto, autobus di linea e anche biciclette"
+    },
+    {
+      "id": 93753,
+      "answer": "F",
+      "evidence": "anche biciclette, che sono veicoli"
+    },
+    {
+      "id": 93754,
+      "answer": "F",
+      "evidence": "né quello di tutti i caselli autostradali"
+    },
+    {
+      "id": 93755,
+      "answer": "F",
+      "evidence": "Non è il semaforo dei passaggi a livello"
+    },
+    {
+      "id": 93756,
+      "answer": "F",
+      "evidence": "Il giallo lampeggiante non ti ferma: passi piano"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1014,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1015,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

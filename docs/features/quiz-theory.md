@@ -114,6 +114,14 @@ Media pesata:
 - «Ripassa il tema»: `answer` e il risultato (`wrongAnswers[].theoryTopic`, `topic`) portano il tema della domanda, se l'autoscuola lo vede.
 - Piano e modello dati: `plans/quiz/004-teoria-lezioni.md`. Doc completa in fase 12.
 
+**Fonti di un tema** (`collectSourceIds` e `collectQuotes` in `lib/autoscuole/quiz-theory-resolve.ts`): si leggono le fonti dei blocchi `rule`, le figure dei `sign` e `sourceRefs` della versione base (programma d'esame e, dal piano 008, le affermazioni `claims` con kind `claim`). Dal piano 008 (fase 3) anche la **copia di un'autoscuola** legge i `sourceRefs` della versione base da cui è partita (`baseVersion`): prima mostrava solo le fonti dei suoi `rule`. La risposta del tema porta `quotes` (citazioni di regole e affermazioni, mai il programma) per il foglio «Fonti della lezione».
+
+**Gate v2 e lezione di studio «a passi» (piano 008, `plans/quiz/008-aula-lezioni-in-aula.md`)**: `lib/autoscuole/quiz-theory-gate.ts` passa al 90% delle domande del tema (il resto lo copre il quiz del tema e finisce nel rapporto). Le bozze `format: "studio-v2"` sono discorsive: testo d'apertura, sezioni con titolo, ultima sezione «Ricorda» con 2–4 punti, niente `rule`/`quizTrap`; le fonti stanno in `claims` (affermazione + citazione letterale), controllate come le `rule` e salvate in `sourceRefs`. Materiale per scrivere un tema: `scripts/quiz-theory/pack.ts`. Ogni blocco `sign` ha una `explanation` (una frase, si legge nel foglio che si apre toccando il segnale; obbligatoria in studio-v2): il verificatore la legge come parte della lezione e la giudica contro il nome del segnale e le `claims` del tema (`signSupportItems`). Non conta nella lunghezza della pagina. La sala quiz la mostra nel foglio del segnale (fase 3); l'app non ha ancora le lezioni (piano mobile a parte).
+
+**Lezione a passi in sala quiz (piano 008, fase 3)**: `TopicView` in `components/sala-quiz/Theory.tsx`. Un passo per titolo (`splitSteps`; quello che precede il primo titolo è «Introduzione»), indice a sinistra, le sezioni scorrono di lato con scroll-snap nativo, piede con «Indietro»/«Avanti» e una riga che segue lo scorrimento. Ultimo passo: «Ricorda» in un riquadro, riga «Fonti» (apre `SourcesSheet`), «Tema successivo», «Fai il quiz del tema». Segnali toccabili (`SignSheet`, nome e `explanation`). I temi si prefetchano al passaggio del mouse sulla card (cache di 2 minuti, poi si richiedono comunque all'apertura per i progressi): niente scheletro. La pagina del tema in Aula resta com'era (`LessonBody plain`).
+
+**Pubblicare su staging e prod** (`scripts/quiz-theory/publish-from-files.ts`): prende bozza e rapporto dal repo, pubblica solo se il rapporto gate-v2 è passato ed è della stessa bozza (`blocksHash`), ogni `claim` è nel rapporto e ogni fonte ha lo stesso `textHash` nel DB di arrivo; altrimenti non scrive niente. Idempotente (salta i temi già uguali), backup JSON in `~/Developer/reglo/.claude-backups/` prima di scrivere. Senza `--apply` è una prova a secco: `DOTENV_CONFIG_PATH=.env.staging npx tsx scripts/quiz-theory/publish-from-files.ts --chapters 2,11,14 [--apply]`. La lezione in aula (solo slide) è un contenuto a parte: vedi [reglo-aula.md](reglo-aula.md) e `lib/aula/lesson-content.ts`.
+
 ## Images
 
 413 GIF ministeriali su Cloudflare R2 con key `quiz/images/{NNN}.gif`. URL pubblica via `R2_PUBLIC_BASE_URL`.
@@ -137,3 +145,12 @@ Il titolare (solo `OWNER`/titolare-istruttore) riscrive i temi con le parole del
 | `lib/autoscuole/quiz-theory-edit.ts` | Regole pure: testi vuoti tolti al salvataggio; immagini, fonti e domande solo fra quelle dell'originale (niente inventate). |
 
 Si possono riscrivere testi, titoli, regole (la fonte resta), tranelli, elenchi (max 5 voci), nomi dei segnali e didascalie; togliere blocchi; aggiungere paragrafi. Non si aggiungono immagini, fonti o domande. Limiti di lunghezza imposti già nei campi.
+
+## Miniature dei temi: mai vuote (19/12/2026)
+
+Regola di Tiziano: nessuna miniatura grigia vuota, in nessun argomento. La miniatura di un tema (sala quiz e lista temi di Aula) è, in ordine:
+1. la prima figura del banco nel contenuto del tema (`coverUrl`, `topicCovers` in `lib/autoscuole/quiz-theory-service.ts`; spie colorate via `lessonFigureUrl`);
+2. altrimenti una scena di Aula disegnata ferma (`coverScene`, `lib/aula/topic-covers.ts`): la scena scelta a mano per lo slug in `CHOSEN`, oppure quella della prima slide della lezione in aula che copre i codici del tema. Il componente è `SceneStill` (`components/aula-v2/Scene.tsx`, `SceneView` con `still`): niente etichette, niente pannello, passo `coverStep` (di base l'ultimo, il penultimo se ci sono veicoli), inquadratura `coverView` della scena se c'è.
+3. I temi senza figura e senza scena hanno una scena disegnata apposta, con `coverOnly: true` (`lib/aula/scene-data-covers.ts`: tachimetro e cartelli dei limiti dell'argomento 11, il casco).
+
+Il test `tests/unit/aula/topic-covers.test.ts` scorre tutti i temi con una lezione di studio e fallisce se uno resta senza figura né scena: un argomento nuovo senza figure deve aggiungere la sua scena (o la scelta in `CHOSEN`).

@@ -1,0 +1,417 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T20:19:55.506Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 21139,
+    "outputTokens": 4509,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1616
+  },
+  "answers": [
+    {
+      "id": 92719,
+      "answer": "V",
+      "evidence": "Segnale: Direzione obbligatoria diritto (freccia in su). Ti indica l'unica direzione consentita: qui puoi solo andare diritto, né a destra né a sinistra."
+    },
+    {
+      "id": 92720,
+      "answer": "V",
+      "evidence": "qui puoi solo andare diritto, né a destra né a sinistra"
+    },
+    {
+      "id": 92721,
+      "answer": "V",
+      "evidence": "Se lo vedi prima di un incrocio, l'obbligo vale lì, a quell'incrocio. | Freccia in su: vai diritto."
+    },
+    {
+      "id": 92722,
+      "answer": "V",
+      "evidence": "All'incrocio non svolti né a destra né a sinistra."
+    },
+    {
+      "id": 92723,
+      "answer": "V",
+      "evidence": "La freccia mostra l'unica direzione consentita"
+    },
+    {
+      "id": 92724,
+      "answer": "V",
+      "evidence": "È un segnale di obbligo, quindi di prescrizione"
+    },
+    {
+      "id": 92725,
+      "answer": "V",
+      "evidence": "Segnale: Direzione obbligatoria diritto (freccia in su)."
+    },
+    {
+      "id": 92726,
+      "answer": "V",
+      "evidence": "È un segnale di obbligo, quindi di prescrizione"
+    },
+    {
+      "id": 92727,
+      "answer": "V",
+      "evidence": "All'incrocio non svolti né a destra né a sinistra."
+    },
+    {
+      "id": 92728,
+      "answer": "F",
+      "evidence": "All'incrocio non svolti né a destra né a sinistra."
+    },
+    {
+      "id": 92729,
+      "answer": "F",
+      "evidence": "con la freccia in su non svolti"
+    },
+    {
+      "id": 92730,
+      "answer": "F",
+      "evidence": "Non annuncia un senso unico, né il suo inizio"
+    },
+    {
+      "id": 92731,
+      "answer": "F",
+      "evidence": "né la fine di un doppio senso"
+    },
+    {
+      "id": 92732,
+      "answer": "F",
+      "evidence": "Non ti mette in fila unica"
+    },
+    {
+      "id": 92733,
+      "answer": "F",
+      "evidence": "non è un segnale di indicazione"
+    },
+    {
+      "id": 92734,
+      "answer": "F",
+      "evidence": "non è un consiglio, non è un divieto"
+    },
+    {
+      "id": 92735,
+      "answer": "F",
+      "evidence": "non indica una corsia"
+    },
+    {
+      "id": 92736,
+      "answer": "F",
+      "evidence": "non è un consiglio, non è un divieto"
+    },
+    {
+      "id": 92737,
+      "answer": "F",
+      "evidence": "Freccia in su: vai diritto. All'incrocio non svolti né a destra né a sinistra."
+    },
+    {
+      "id": 92738,
+      "answer": "F",
+      "evidence": "dalla strada in cui entri possono arrivare veicoli di fronte"
+    },
+    {
+      "id": 92739,
+      "answer": "F",
+      "evidence": "Non annuncia un senso unico"
+    },
+    {
+      "id": 92740,
+      "answer": "V",
+      "evidence": "Freccia a sinistra: puoi soltanto svoltare a sinistra."
+    },
+    {
+      "id": 92741,
+      "answer": "V",
+      "evidence": "Non vai diritto e non giri a destra."
+    },
+    {
+      "id": 92742,
+      "answer": "V",
+      "evidence": "Se lo vedi prima di un incrocio, l'obbligo vale lì, a quell'incrocio. | Freccia a sinistra: puoi soltanto svoltare a sinistra."
+    },
+    {
+      "id": 92743,
+      "answer": "V",
+      "evidence": "con quella a sinistra non vai diritto né a destra"
+    },
+    {
+      "id": 92744,
+      "answer": "V",
+      "evidence": "La freccia mostra l'unica direzione consentita"
+    },
+    {
+      "id": 92745,
+      "answer": "V",
+      "evidence": "È un segnale di obbligo, quindi di prescrizione"
+    },
+    {
+      "id": 92746,
+      "answer": "V",
+      "evidence": "Segnale: Direzione obbligatoria a sinistra (freccia orizzontale verso sinistra)."
+    },
+    {
+      "id": 92747,
+      "answer": "V",
+      "evidence": "È un segnale di obbligo, quindi di prescrizione"
+    },
+    {
+      "id": 92748,
+      "answer": "F",
+      "evidence": "Non vai diritto e non giri a destra."
+    },
+    {
+      "id": 92749,
+      "answer": "F",
+      "evidence": "Non vai diritto e non giri a destra."
+    },
+    {
+      "id": 92750,
+      "answer": "F",
+      "evidence": "Non annuncia un senso unico, né il suo inizio"
+    },
+    {
+      "id": 92751,
+      "answer": "F",
+      "evidence": "né la fine di un doppio senso"
+    },
+    {
+      "id": 92752,
+      "answer": "F",
+      "evidence": "per passare a destra o a sinistra di un ostacolo c'è il passaggio obbligatorio, con la freccia obliqua che punta in basso"
+    },
+    {
+      "id": 92753,
+      "answer": "F",
+      "evidence": "non è un segnale di indicazione"
+    },
+    {
+      "id": 92754,
+      "answer": "F",
+      "evidence": "Non ti vieta la sinistra, anzi te la impone."
+    },
+    {
+      "id": 92755,
+      "answer": "F",
+      "evidence": "Non annuncia un senso unico"
+    },
+    {
+      "id": 92756,
+      "answer": "F",
+      "evidence": "Non annuncia un senso unico"
+    },
+    {
+      "id": 92757,
+      "answer": "V",
+      "evidence": "Freccia a sinistra: puoi soltanto svoltare a sinistra."
+    },
+    {
+      "id": 92758,
+      "answer": "V",
+      "evidence": "Non vai diritto e non giri a destra."
+    },
+    {
+      "id": 92759,
+      "answer": "F",
+      "evidence": "Non ti vieta la sinistra, anzi te la impone."
+    },
+    {
+      "id": 92760,
+      "answer": "F",
+      "evidence": "non indica una corsia, un parcheggio, un posto dove fermarti"
+    },
+    {
+      "id": 92761,
+      "answer": "F",
+      "evidence": "Non vai diritto e non giri a destra."
+    },
+    {
+      "id": 92762,
+      "answer": "F",
+      "evidence": "Freccia orizzontale = svolta all'incrocio; freccia obliqua in basso = passa accanto a un ostacolo."
+    },
+    {
+      "id": 92763,
+      "answer": "F",
+      "evidence": "un posto dove fermarti, una curva o un pericolo"
+    },
+    {
+      "id": 92764,
+      "answer": "V",
+      "evidence": "Freccia a destra: puoi soltanto svoltare a destra."
+    },
+    {
+      "id": 92765,
+      "answer": "V",
+      "evidence": "Non vai diritto e non giri a sinistra."
+    },
+    {
+      "id": 92766,
+      "answer": "V",
+      "evidence": "Freccia a destra: puoi soltanto svoltare a destra."
+    },
+    {
+      "id": 92767,
+      "answer": "V",
+      "evidence": "Se lo vedi prima di un incrocio, l'obbligo vale lì, a quell'incrocio. | Non vai diritto e non giri a sinistra."
+    },
+    {
+      "id": 92768,
+      "answer": "V",
+      "evidence": "È un segnale di obbligo, quindi di prescrizione"
+    },
+    {
+      "id": 92769,
+      "answer": "V",
+      "evidence": "È un segnale di obbligo, quindi di prescrizione"
+    },
+    {
+      "id": 92770,
+      "answer": "V",
+      "evidence": "Segnale: Direzione obbligatoria a destra (freccia orizzontale verso destra)."
+    },
+    {
+      "id": 92771,
+      "answer": "V",
+      "evidence": "La freccia mostra l'unica direzione consentita"
+    },
+    {
+      "id": 92772,
+      "answer": "F",
+      "evidence": "una curva o un pericolo"
+    },
+    {
+      "id": 92773,
+      "answer": "F",
+      "evidence": "Non vai diritto e non giri a sinistra."
+    },
+    {
+      "id": 92774,
+      "answer": "F",
+      "evidence": "Non annuncia un senso unico, né il suo inizio"
+    },
+    {
+      "id": 92775,
+      "answer": "F",
+      "evidence": "né la fine di un doppio senso"
+    },
+    {
+      "id": 92776,
+      "answer": "F",
+      "evidence": "non è un segnale di indicazione"
+    },
+    {
+      "id": 92777,
+      "answer": "F",
+      "evidence": "non è un consiglio, non è un divieto"
+    },
+    {
+      "id": 92778,
+      "answer": "F",
+      "evidence": "Non annuncia un senso unico"
+    },
+    {
+      "id": 92779,
+      "answer": "F",
+      "evidence": "Non annuncia un senso unico"
+    },
+    {
+      "id": 92780,
+      "answer": "V",
+      "evidence": "Segnale: Direzione obbligatoria a destra (freccia orizzontale verso destra)."
+    },
+    {
+      "id": 92781,
+      "answer": "V",
+      "evidence": "Freccia a destra: puoi soltanto svoltare a destra."
+    },
+    {
+      "id": 92782,
+      "answer": "V",
+      "evidence": "Non vai diritto e non giri a sinistra."
+    },
+    {
+      "id": 92783,
+      "answer": "V",
+      "evidence": "Freccia a destra: puoi soltanto svoltare a destra."
+    },
+    {
+      "id": 92784,
+      "answer": "F",
+      "evidence": "Freccia a destra: puoi soltanto svoltare a destra. | non è un divieto"
+    },
+    {
+      "id": 92785,
+      "answer": "F",
+      "evidence": "non indica una corsia, un parcheggio"
+    },
+    {
+      "id": 92786,
+      "answer": "F",
+      "evidence": "Non vai diritto e non giri a sinistra."
+    },
+    {
+      "id": 92787,
+      "answer": "F",
+      "evidence": "Freccia orizzontale = svolta all'incrocio; freccia obliqua in basso = passa accanto a un ostacolo."
+    },
+    {
+      "id": 92788,
+      "answer": "F",
+      "evidence": "una curva o un pericolo"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

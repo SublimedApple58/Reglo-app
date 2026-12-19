@@ -1,0 +1,195 @@
+{
+  "topicSlug": "semaforo-veicolare-rosso-e-verde",
+  "chapterNumber": 7,
+  "title": "Semaforo veicolare: rosso e verde",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 144, 158, 159, 167, 169; CdS artt. 41, 47, 146 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 07012, 07001, 07002 con la loro figura. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sv-funzione",
+      "text": "Le lanterne semaforiche servono a regolare, nel tempo, l'avanzamento delle correnti di traffico in un incrocio o in un tronco di strada.",
+      "source": "reg-art-158",
+      "ref": "art. 158 c. 1",
+      "quote": "Le lanterne semaforiche, escluse le lanterne semaforiche gialle lampeggianti, servono per regolare, nel tempo, l'avanzamento delle correnti di traffico in una intersezione o in un tronco stradale."
+    },
+    {
+      "id": "sv-colori",
+      "text": "Nel semaforo veicolare normale le luci sono circolari: il rosso significa arresto, il giallo preavviso di arresto, il verde via libera.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 2",
+      "quote": "Le luci delle lanterne semaforiche veicolari normali sono di forma circolare e di colore: - rosso, con significato di arresto; - giallo, con significato di preavviso di arresto; - verde, con significato di via libera."
+    },
+    {
+      "id": "sv-verticale",
+      "text": "Nel semaforo veicolare normale le tre luci sono in verticale: rossa in alto, gialla al centro, verde in basso.",
+      "source": "reg-art-159",
+      "ref": "art. 159 c. 1",
+      "quote": "Le lanterne semaforiche veicolari normali sono a tre luci colorate di forma circolare, disposte verticalmente nel seguente modo: luce rossa in alto, luce gialla al centro e luce verde in basso"
+    },
+    {
+      "id": "sv-orizzontale",
+      "text": "Quando le luci sono disposte in orizzontale, la rossa è a sinistra, la gialla al centro e la verde a destra.",
+      "source": "reg-art-159",
+      "ref": "art. 159 c. 2",
+      "quote": "la disposizione delle luci può essere orizzontale con luce rossa a sinistra, luce gialla al centro e luce verde a destra"
+    },
+    {
+      "id": "sv-sequenza",
+      "text": "Le luci si accendono in quest'ordine: verde, gialla, rossa.",
+      "source": "reg-art-159",
+      "ref": "art. 159 c. 3",
+      "quote": "La sequenza di accensione delle luci è la seguente: a) luce verde, b) luce gialla, c) luce rossa."
+    },
+    {
+      "id": "sv-rossa-grande",
+      "text": "Le luci hanno normalmente 200 mm di diametro, ma si possono usare luci da 300 mm anche solo per la luce rossa.",
+      "source": "reg-art-167",
+      "ref": "art. 167 c. 1",
+      "quote": "Le dimensioni delle luci sono normalmente di 200 mm di diametro; può essere altresì consentito l'uso di luci di diametro da 300 mm, anche limitatamente alla sola luce rossa."
+    },
+    {
+      "id": "sv-rosso",
+      "text": "Con la luce rossa i veicoli non devono superare la striscia di arresto; se la striscia manca, non devono entrare nell'incrocio né nell'attraversamento pedonale, né oltrepassare il semaforo.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 11",
+      "quote": "Durante il periodo di accensione della luce rossa, i veicoli non devono superare la striscia di arresto; in mancanza di tale striscia i veicoli non devono impegnare l'area di intersezione, né l'attraversamento pedonale, né oltrepassare il segnale"
+    },
+    {
+      "id": "sv-striscia",
+      "text": "La linea di arresto continua, bianca, si usa agli incroci con semaforo.",
+      "source": "reg-art-144",
+      "ref": "art. 144 c. 1",
+      "quote": "Le strisce trasversali, o linee di arresto, sono continue o dis- continue e di colore bianco; quelle continue hanno larghezza minima di 50 cm e vanno usate in corrispondenza delle intersezioni semaforizzate"
+    },
+    {
+      "id": "sv-verde-direzioni",
+      "text": "Con la luce verde i veicoli possono andare in tutte le direzioni consentite dalla segnaletica verticale e orizzontale.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 9",
+      "quote": "Durante il periodo di accensione della luce verde, i veicoli possono procedere verso tutte le direzioni consentite dalla segnaletica verticale ed orizzontale"
+    },
+    {
+      "id": "sv-verde-sgombero",
+      "text": "Anche con il verde non si entra nell'incrocio se non si ha la certezza di poterlo liberare prima che si accenda il rosso.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 9",
+      "quote": "in ogni caso i veicoli non possono impegnare l'area di intersezione se i conducenti non hanno la certezza di poterla sgombrare prima dell'accensione della luce rossa"
+    },
+    {
+      "id": "sv-verde-precedenze",
+      "text": "Con il verde si dà la precedenza ai pedoni e ai ciclisti che hanno via libera nello stesso momento; chi svolta dà la precedenza anche ai veicoli da destra e a quelli della corrente in cui si immette.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 9",
+      "quote": "i conducenti devono dare sempre la precedenza ai pedoni ed ai ciclisti ai quali sia data contemporaneamente via libera; i conducenti in svolta devono, altresì, dare la precedenza ai veicoli provenienti da destra ed ai veicoli della corrente di traffico nella quale vanno ad immettersi."
+    },
+    {
+      "id": "sv-giallo",
+      "text": "Con la luce gialla non si superano i punti di arresto, a meno di esserci così vicini da non potersi più fermare in sufficiente sicurezza; in quel caso si libera l'incrocio sollecitamente e con prudenza.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 10",
+      "quote": "Durante il periodo di accensione della luce gialla, i veicoli non possono oltrepassare gli stessi punti stabiliti per l'arresto, di cui al comma 11, a meno che vi si trovino così prossimi, al momento dell'accensione della luce gialla, che non possano più arrestarsi in condizioni di sufficiente sicurezza; in tal caso essi devono sgombrare sollecitamente l'area di intersezione con opportuna prudenza."
+    },
+    {
+      "id": "sv-giallo-lamp",
+      "text": "Nei periodi di spegnimento, di giorno o di notte, l'impianto semaforico va messo a luci gialle lampeggianti.",
+      "source": "reg-art-169",
+      "ref": "art. 169 c. 3",
+      "quote": "Durante i periodi di spegnimento, diurni o notturni, l'impianto semaforico deve essere posto a luci gialle lampeggianti."
+    },
+    {
+      "id": "sv-giallo-lamp-procedi",
+      "text": "Con la luce gialla lampeggiante i veicoli possono procedere a velocità moderata e con particolare prudenza, rispettando le norme di precedenza.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 17",
+      "quote": "In presenza di una luce gialla lampeggiante, di cui al comma 1, lettera i), i veicoli possono procedere purché a moderata velocità e con particolare prudenza, rispettando le norme di precedenza."
+    },
+    {
+      "id": "sv-biciclette",
+      "text": "Le biciclette (velocipedi) sono veicoli.",
+      "source": "cds-art-47",
+      "ref": "art. 47 c. 1",
+      "quote": "I veicoli si classificano, ai fini del presente codice, come segue: … c) velocipedi"
+    },
+    {
+      "id": "sv-sanzione",
+      "text": "Chi prosegue la marcia quando il semaforo la vieta è punito con una sanzione da 167 a 665 euro.",
+      "source": "cds-art-146",
+      "ref": "art. 146 c. 3",
+      "quote": "Il conducente del veicolo che prosegue la marcia, nonostante che le segnalazioni del semaforo o dell'agente del traffico vietino la marcia stessa, è soggetto alla sanzione amministrativa del pagamento di una somma da € 167 a € 665."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il semaforo per i veicoli ha tre luci rotonde: rossa in alto, gialla al centro, verde in basso. Se è messo in orizzontale, la rossa è a sinistra e la verde a destra. La luce rossa può essere più grande delle altre, così la vedi meglio."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/154.gif",
+      "name": "Semaforo veicolare normale (tre luci rotonde: rossa in alto, gialla al centro, verde in basso)",
+      "explanation": "Regola a turno il passaggio dei veicoli, di norma a un incrocio: rosso arresto, giallo preavviso di arresto, verde via libera."
+    },
+    {
+      "type": "text",
+      "text": "Lo trovi di norma agli incroci, dove decide a turno chi passa. Non è il semaforo dei passaggi a livello né quello di tutti i caselli autostradali. Vale per tutti i veicoli che lo hanno davanti: auto, moto, autobus di linea e anche biciclette, che sono veicoli."
+    },
+    {
+      "type": "heading",
+      "text": "Con il rosso"
+    },
+    {
+      "type": "text",
+      "text": "Rosso vuol dire fermo. Ti arresti prima della linea bianca continua dipinta per terra; se la linea non c'è, non entri nell'incrocio, non occupi le strisce pedonali e non superi il semaforo."
+    },
+    {
+      "type": "text",
+      "text": "Con il rosso non passi mai, nemmeno se l'incrocio è vuoto, nemmeno per svoltare a destra piano piano, nemmeno quando agli altri si accende il giallo. E non devi affrettarti: aspetti fermo il verde. Chi passa col rosso prende una multa salata."
+    },
+    {
+      "type": "heading",
+      "text": "Con il verde"
+    },
+    {
+      "type": "text",
+      "text": "Verde vuol dire via libera: puoi andare diritto, a destra o a sinistra, dove i segnali lo permettono. Non sei obbligato ad andare diritto e non servono le corsie per svoltare. Passi comunque con prudenza."
+    },
+    {
+      "type": "text",
+      "text": "Il verde non ti dà la precedenza su tutti. Lasci passare i pedoni e i ciclisti che hanno il verde insieme a te. Se svolti a sinistra, lasci passare chi arriva di fronte, che ha il verde come te; non devi aspettare il giallo."
+    },
+    {
+      "type": "text",
+      "text": "Entri nell'incrocio solo se sei sicuro di uscirne prima del rosso. Se il verde è acceso da tanto, non accelerare per prenderlo: guarda il semaforo e preparati a fermarti se scatta il giallo prima che tu sia entrato."
+    },
+    {
+      "type": "heading",
+      "text": "Giallo e lampeggiante"
+    },
+    {
+      "type": "text",
+      "text": "Dopo il verde viene il giallo, poi il rosso. Col giallo fisso ti fermi, a meno che tu sia già così vicino da non poterti fermare in sicurezza; se sei già nell'incrocio, lo liberi. Il giallo lampeggiante non ti ferma: passi piano, con prudenza, rispettando le precedenze."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Rosso: fermo prima della linea, anche con l'incrocio libero e anche per svoltare a destra.",
+        "Verde: tutte le direzioni permesse, ma solo se liberi l'incrocio prima del rosso.",
+        "Svoltando a sinistra col verde dai la precedenza a chi viene di fronte.",
+        "Vale anche per autobus di linea e biciclette."
+      ]
+    }
+  ]
+}

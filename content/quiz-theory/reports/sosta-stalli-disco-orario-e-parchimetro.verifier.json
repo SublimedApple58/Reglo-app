@@ -1,0 +1,152 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:50:55.337Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 20331,
+    "outputTokens": 3144,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1311
+  },
+  "answers": [
+    {
+      "id": 96288,
+      "answer": "V",
+      "evidence": "ed esporre il tagliando ben visibile"
+    },
+    {
+      "id": 96289,
+      "answer": "V",
+      "evidence": "esponi in modo ben visibile l'ora in cui sei arrivato"
+    },
+    {
+      "id": 96290,
+      "answer": "V",
+      "evidence": "Non serve se fai solo una fermata, cioè ti fermi per far salire o scendere un passeggero"
+    },
+    {
+      "id": 96291,
+      "answer": "V",
+      "evidence": "I veicoli al servizio delle persone invalide autorizzate, nei parcheggi a tempo, non devono rispettare il limite di tempo."
+    },
+    {
+      "id": 96292,
+      "answer": "F",
+      "evidence": "Non l'ora in cui te ne andrai"
+    },
+    {
+      "id": 96293,
+      "answer": "F",
+      "evidence": "Spostare la lancetta più avanti senza muovere l'auto non vale"
+    },
+    {
+      "id": 96294,
+      "answer": "F",
+      "evidence": "devi metterlo in funzione anche per una sosta breve"
+    },
+    {
+      "id": 96295,
+      "answer": "F",
+      "evidence": "indica anche i minuti, non solo l'ora"
+    },
+    {
+      "id": 96393,
+      "answer": "V",
+      "evidence": "deve restare spazio per far passare almeno una fila di veicoli, e comunque almeno tre metri"
+    },
+    {
+      "id": 96394,
+      "answer": "V",
+      "evidence": "deve restare spazio per far passare almeno una fila di veicoli, e comunque almeno tre metri"
+    },
+    {
+      "id": 96395,
+      "answer": "V",
+      "evidence": "la metti come dice la segnaletica, dentro gli stalli disegnati a terra"
+    },
+    {
+      "id": 96396,
+      "answer": "V",
+      "evidence": "ci entri con tutto il veicolo, senza invadere quelli accanto, anche se resti pochissimo"
+    },
+    {
+      "id": 96397,
+      "answer": "F",
+      "evidence": "puoi sostare anche lungo il margine sinistro, ma non sempre"
+    },
+    {
+      "id": 96399,
+      "answer": "F",
+      "evidence": "ci entri con tutto il veicolo, senza invadere quelli accanto, anche se resti pochissimo"
+    },
+    {
+      "id": 96400,
+      "answer": "F",
+      "evidence": "devi metterlo in funzione anche per una sosta breve"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2011,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

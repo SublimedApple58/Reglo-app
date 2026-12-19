@@ -1,0 +1,148 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "rimorchi-caravan-e-pannelli",
+  "checkedAt": "2026-12-18T19:14:46.723Z",
+  "blocksHash": "6ee14849eee1ffc69c520b19b0e12de9f137960562b7f2a1b5675a26e490ce0c",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 29,
+    "total": 29,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 12,
+    "total": 12,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-56",
+        "ref": "art. 56 c. 1",
+        "quote": "I rimorchi sono veicoli destinati ad … essere trainati dagli autoveicoli … con esclusione degli autosnodati",
+        "textHash": "658d839ee291393a0b5512914a0f44b73ab93abe2bd373fb099f922a5e12234d",
+        "found": true,
+        "claim": "rc-rimorchi"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-54",
+        "ref": "art. 54 c. 1 lett. l",
+        "quote": "autosnodati: autobus composti da due tronconi rigidi collegati tra loro da una sezione snodata",
+        "textHash": "14ae81a02603755cc6f8891459fa9566eacaf8b6d3f7a3aa80524711b1fe350e",
+        "found": true,
+        "claim": "rc-autosnodato"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-54",
+        "ref": "art. 54 c. 1 lett. m",
+        "quote": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli, e si distinguono in: … autocaravan: veicoli aventi una speciale carrozzeria",
+        "textHash": "14ae81a02603755cc6f8891459fa9566eacaf8b6d3f7a3aa80524711b1fe350e",
+        "found": true,
+        "claim": "rc-camper"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-56",
+        "ref": "art. 56 c. 2 lett. e-f",
+        "quote": "I rimorchi si distinguono in: … caravan: rimorchi ad un asse o a due assi posti a distanza non superiore ad un metro, aventi speciale carrozzeria ed attrezzati per essere adibiti ad alloggio esclusivamente a veicolo fermo; … rimorchi per trasporto di attrezzature turistiche e sportive",
+        "textHash": "658d839ee291393a0b5512914a0f44b73ab93abe2bd373fb099f922a5e12234d",
+        "found": true,
+        "claim": "rc-caravan"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-56",
+        "ref": "art. 56 c. 3",
+        "quote": "I semirimorchi sono veicoli costruiti in modo tale che una parte di essi si sovrapponga all'unità motrice e che una parte notevole della sua massa o del suo carico sia sopportata da detta motrice.",
+        "textHash": "658d839ee291393a0b5512914a0f44b73ab93abe2bd373fb099f922a5e12234d",
+        "found": true,
+        "claim": "rc-semirimorchio"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-47",
+        "ref": "art. 47 c. 2 lett. d",
+        "quote": "categoria O 1 : rimorchi con massa massima non superiore a 0,75t",
+        "textHash": "58f6fe7fc1e4e4c588db109452f95975ca479c9b49a77bf4fc185e01ea498ff5",
+        "found": true,
+        "claim": "rc-o1"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-72",
+        "ref": "art. 72 c. 1 e 5",
+        "quote": "I ciclomotori, i motoveicoli e gli autoveicoli devono essere equipaggiati con: … a) dispositivi di segnalazione visiva e di illuminazione; … b) dispositivi silenziatori e di scarico se hanno il motore termico; … e) pneumatici o sistemi equivalenti. … I rimorchi devono essere equipaggiati con i dispositivi indicati al comma 1, lettere a) ed e).",
+        "textHash": "28c40f2fb6bd209792b205597ec77a9b8a5cd66a9da869475142e4132ee003eb",
+        "found": true,
+        "claim": "rc-dispositivi"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 3-4",
+        "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate: … a) ciclomotori: 45 km/h; … b) autoveicoli o motoveicoli utilizzati per il trasporto delle merci pericolose rientranti nella classe 1 … f) autobus e filobus di massa complessiva a pieno carico superiore a 8 t … Nella parte posteriore dei veicoli di cui al comma 3, ad eccezione di quelli di cui alle lettere a) e b), devono essere indicate le velocità massime consentite.",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true,
+        "claim": "rc-velocita-dietro"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-72",
+        "ref": "art. 72 c. 2-bis",
+        "quote": "Durante la circolazione, gli autoveicoli, i rimorchi ed i semirimorchi adibiti al trasporto di cose … con massa complessiva a pieno carico superiore a 3,5 t., devono altresì essere equipaggiati con strisce posteriori e laterali retroriflettenti.",
+        "textHash": "28c40f2fb6bd209792b205597ec77a9b8a5cd66a9da869475142e4132ee003eb",
+        "found": true,
+        "claim": "rc-strisce"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-168",
+        "ref": "art. 168 c. 9",
+        "quote": "Chiunque viola le prescrizioni fissate dal comma 2 … alla presenza o alla corretta sistemazione dei pannelli di segnalazione e alle etichette di pericolo collocate sui veicoli, sulle cisterne, sui contenitori e sui colli che contengono merci pericolose … è soggetto alla sanzione amministrativa",
+        "textHash": "9e9646c2383297879c08b002a721424bbef72c5a7e17f40ca004eeb1a40b4464",
+        "found": true,
+        "claim": "rc-merci-pericolose"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 6",
+        "quote": "In ogni caso la sporgenza longitudinale deve essere segnalata mediante uno o due speciali pannelli quadrangolari, rivestiti di materiale retroriflettente, posti alle estremità della sporgenza",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true,
+        "claim": "rc-sporgente"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "fattori di sicurezza legati al veicolo, al carico e alle persone trasportate",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 15,
+    "total": 15,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 24853,
+    "outputTokens": 4581,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1792
+  }
+}

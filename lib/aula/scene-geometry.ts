@@ -237,13 +237,53 @@ export function armFrame(arms: Arm[], i: number, min = 0) {
   return { u, side: rightOf(hIn), core: armCore(arms, i, min), half: armHalf(a), median: a.median ? MEDIAN : 0 };
 }
 
+/**
+ * Segnali «Dare precedenza» accanto ai bracci con `give`: dove stanno e come
+ * sono girati. Il triangolo rovesciato ha la punta verso chi arriva (fuori
+ * dall'incrocio), come nelle figure del ministero (piano 009, fase 3).
+ */
+export function giveSigns(arms: Arm[], min = 0): Array<{ i: number; pt: Pt; deg: number }> {
+  return arms.flatMap((arm, i) => {
+    if (!arm.give) return [];
+    const f = armFrame(arms, i, min);
+    const r = f.core + 10 + 54;
+    const s = f.half + 36;
+    const pt = { x: C.x + f.u.x * r + f.side.x * s, y: C.y + f.u.y * r + f.side.y * s };
+    // La punta del disegno (asse +y) va lungo il braccio, verso l'esterno.
+    const deg = (Math.atan2(f.u.y, f.u.x) * 180) / Math.PI - 90;
+    return [{ i, pt, deg }];
+  });
+}
+
 export type FigureSpot = "tl" | "tr" | "bl" | "br" | "t" | "b" | "l" | "r";
+
+/** Il riquadro della figura nel quadro 1000×1000 (30% del lato, a 3,5% dal bordo). */
+const SPOT_BOX: Record<FigureSpot, [number, number, number, number]> = {
+  tl: [35, 35, 335, 335],
+  tr: [665, 35, 965, 335],
+  bl: [35, 665, 335, 965],
+  br: [665, 665, 965, 965],
+  t: [350, 35, 650, 335],
+  b: [350, 665, 650, 965],
+  l: [35, 350, 335, 650],
+  r: [665, 350, 965, 650],
+};
+/** Il riquadro della figura coprirebbe uno di questi punti (con un margine)? */
+const covers = (spot: FigureSpot, pts: Pt[], m = 34) => {
+  const [x0, y0, x1, y1] = SPOT_BOX[spot];
+  return pts.some((p) => p.x > x0 - m && p.x < x1 + m && p.y > y0 - m && p.y < y1 + m);
+};
 
 /**
  * Dove mettere la figura del quiz: l'angolo del quadro più lontano dai bracci;
  * se tutti gli angoli sono occupati da una strada, il centro di un lato.
  */
-export function emptyCorner(arms: Arm[]): FigureSpot {
+export function emptyCorner(arms: Arm[], avoid: Pt[] = []): FigureSpot {
+  const free = emptyCornerAmong(arms, avoid);
+  return free ?? emptyCornerAmong(arms, []) ?? "br";
+}
+/** Come `emptyCorner`, scartando i posti dove la figura coprirebbe un punto da lasciare in vista (i segnali). */
+function emptyCornerAmong(arms: Arm[], avoid: Pt[]): FigureSpot | null {
   const gapAt = (at: number) => Math.min(...arms.map((a) => Math.min(norm(a.at - at), norm(at - a.at))));
   const corners: Array<[FigureSpot, number]> = [
     ["br", 315],
@@ -251,17 +291,22 @@ export function emptyCorner(arms: Arm[]): FigureSpot {
     ["tl", 135],
     ["bl", 225],
   ];
-  let best = corners[0];
-  for (const k of corners) if (gapAt(k[1]) > gapAt(best[1]) + 0.5) best = k;
-  if (gapAt(best[1]) >= 40) return best[0];
-  const sides: Array<[FigureSpot, number]> = [
-    ["b", 270],
-    ["r", 0],
-    ["t", 90],
-    ["l", 180],
-  ];
-  let side = sides[0];
-  for (const k of sides) if (gapAt(k[1]) > gapAt(side[1]) + 0.5) side = k;
+  const okCorners = corners.filter((k) => !covers(k[0], avoid));
+  let best = okCorners[0] ?? null;
+  for (const k of okCorners) if (gapAt(k[1]) > gapAt(best![1]) + 0.5) best = k;
+  if (best && gapAt(best[1]) >= 40) return best[0];
+  const sides: Array<[FigureSpot, number]> = (
+    [
+      ["b", 270],
+      ["r", 0],
+      ["t", 90],
+      ["l", 180],
+    ] as Array<[FigureSpot, number]>
+  ).filter((k) => !covers(k[0], avoid));
+  let side = sides[0] ?? null;
+  for (const k of sides) if (gapAt(k[1]) > gapAt(side![1]) + 0.5) side = k;
+  if (!best) return side ? side[0] : null;
+  if (!side) return best[0];
   return gapAt(side[1]) > gapAt(best[1]) ? side[0] : best[0];
 }
 

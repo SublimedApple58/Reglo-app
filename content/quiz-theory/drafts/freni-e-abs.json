@@ -1,0 +1,101 @@
+{
+  "topicSlug": "freni-e-abs",
+  "chapterNumber": 25,
+  "title": "Freni e ABS",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 79 e 141 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.7; domande ministeriali dei codici 25010, 25015 e 25020 per il funzionamento di ABS, servofreno, freno motore e freno di stazionamento, che le fonti non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.7",
+      "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni, pneumatici"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "fa-efficienza",
+      "text": "I veicoli a motore e i loro rimorchi, durante la circolazione, devono essere tenuti in condizioni di massima efficienza, tale da garantire la sicurezza.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 1",
+      "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza"
+    },
+    {
+      "id": "fa-frenatura",
+      "text": "Il regolamento stabilisce le prescrizioni tecniche a cui devono corrispondere i veicoli, in particolare per la frenatura.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 2",
+      "quote": "Nel regolamento sono stabilite le prescrizioni tecniche relative alle caratteristiche funzionali ed a quelle dei dispositivi di equipaggiamento cui devono corrispondere i veicoli, particolarmente per quanto riguarda i pneumatici e i sistemi equivalenti, la frenatura"
+    },
+    {
+      "id": "fa-arresto",
+      "text": "Il conducente deve conservare il controllo del proprio veicolo ed essere in grado di compiere le manovre necessarie in sicurezza, specialmente l'arresto tempestivo entro i limiti del suo campo di visibilità e davanti a qualsiasi ostacolo prevedibile.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
+    },
+    {
+      "id": "fa-discese",
+      "text": "Il conducente deve regolare la velocità nelle forti discese.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "In particolare, il conducente deve regolare la velocità … nelle forti discese"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il veicolo va tenuto in massima efficienza, tale da garantire la sicurezza, e la frenatura ha le sue regole tecniche. Tu devi restare sempre padrone del veicolo e riuscire a fermarti in tempo entro il tratto che vedi e davanti a ogni ostacolo prevedibile."
+    },
+    {
+      "type": "text",
+      "text": "Quando freni, l'energia del veicolo in movimento si trasforma in calore grazie all'attrito. Le parti dell'impianto più sollecitate dalle alte temperature sono le guarnizioni di attrito."
+    },
+    {
+      "type": "heading",
+      "text": "L'ABS"
+    },
+    {
+      "type": "text",
+      "text": "L'ABS impedisce alle ruote di bloccarsi in frenata, e così rende la frenata più sicura. Ti permette di usare la massima forza aderente e di correggere la traiettoria anche in una frenata di emergenza."
+    },
+    {
+      "type": "text",
+      "text": "Agisce su tutte le ruote, motrici comprese, intervenendo di volta in volta su quelle che stanno per bloccarsi. Funziona anche con le gomme usurate e con l'asfalto bagnato. Quando entra in azione in una frenata di emergenza, continua a premere con forza il pedale, senza allentare la pressione. Non inserire la retromarcia."
+    },
+    {
+      "type": "heading",
+      "text": "Servofreno e liquido"
+    },
+    {
+      "type": "text",
+      "text": "I freni dei veicoli leggeri hanno spesso il servofreno. Quello a depressione non funziona a motore spento, nemmeno con la chiave inserita nel quadro. Il livello del liquido idraulico dei freni va controllato periodicamente. Dopo aver lavato il veicolo è bene fare una prova di frenata."
+    },
+    {
+      "type": "heading",
+      "text": "Discese e freno a mano"
+    },
+    {
+      "type": "text",
+      "text": "Nelle forti discese regola la velocità. Usare i freni a lungo e di continuo li surriscalda e ne diminuisce l'efficienza: nelle discese lunghe e ripide inserisci una marcia bassa, per non surriscaldarli, e non scendere in folle. Il motore frena di più con la prima marcia."
+    },
+    {
+      "type": "text",
+      "text": "Il freno di stazionamento serve a tenere bloccato il veicolo in sosta, anche sulle strade in pendenza. In marcia non si usa per la frenatura di servizio, cioè per rallentare o fermarti, neanche sulle strade a forte pendenza: in marcia si usa solo nelle situazioni di emergenza. Non tutti i veicoli hanno il freno di stazionamento a comando manuale."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "L'ABS evita il bloccaggio delle ruote: quando entra in azione continua a premere con forza il pedale.",
+        "Servofreno a depressione: a motore spento non funziona.",
+        "Nelle discese lunghe e ripide marcia bassa, non la folle; il freno di stazionamento non è per frenare in marcia.",
+        "Il liquido dei freni si controlla periodicamente."
+      ]
+    }
+  ]
+}

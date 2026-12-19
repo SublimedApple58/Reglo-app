@@ -1,0 +1,143 @@
+{
+  "topicSlug": "lanterne-gialle-lampeggianti",
+  "chapterNumber": 7,
+  "title": "Lanterne gialle lampeggianti",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 165, 166, 169; CdS art. 41 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 07005, 07017 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "lgl-tipi",
+      "text": "Le lanterne gialle lampeggianti sono di tre tipi: una o due luci circolari; una luce circolare con un pedone giallo su fondo nero; una luce circolare con una bicicletta gialla su fondo nero.",
+      "source": "reg-art-165",
+      "ref": "art. 165 c. 1",
+      "quote": "Le lanterne semaforiche gialle lampeggianti (fig. II.460) sono di tre tipi: a) una o due luci circolari lampeggianti; b) una luce circolare lampeggiante con il simbolo di un pedone giallo su fondo nero, in atteggiamento di movimento; c) una luce circolare lampeggiante con il simbolo di una bicicletta gialla su fondo nero."
+    },
+    {
+      "id": "lgl-circolare",
+      "text": "Le luci gialle circolari lampeggianti si mettono agli incroci o nei punti pericolosi, per richiamare l'attenzione dei conducenti e invitarli a una velocità moderata e a una particolare prudenza.",
+      "source": "reg-art-165",
+      "ref": "art. 165 c. 2",
+      "quote": "Le luci di cui al comma 1, lettera a), possono essere installate sulle intersezioni o in corrispondenza di punti pericolosi in cui si vuole richiamare l'attenzione dei conducenti invitandoli ad assumere una velocità moderata e ad usare particolare prudenza"
+    },
+    {
+      "id": "lgl-procedi",
+      "text": "Con la luce gialla lampeggiante i veicoli possono procedere a velocità moderata e con particolare prudenza, rispettando le norme di precedenza.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 17",
+      "quote": "In presenza di una luce gialla lampeggiante, di cui al comma 1, lettera i), i veicoli possono procedere purché a moderata velocità e con particolare prudenza, rispettando le norme di precedenza."
+    },
+    {
+      "id": "lgl-spegnimento",
+      "text": "Quando il semaforo viene spento, di giorno o di notte, va messo a luci gialle lampeggianti.",
+      "source": "reg-art-169",
+      "ref": "art. 169 c. 3",
+      "quote": "Durante i periodi di spegnimento, diurni o notturni, l'impianto semaforico deve essere posto a luci gialle lampeggianti."
+    },
+    {
+      "id": "lgl-contrasto",
+      "text": "L'impianto semaforico deve avere dispositivi che non permettono di accendere insieme segnali in contrasto tra loro.",
+      "source": "reg-art-169",
+      "ref": "art. 169 c. 4",
+      "quote": "L'impianto semaforico deve essere dotato di dispositivi che non consentano la contemporaneità di segnali in contrasto fra loro"
+    },
+    {
+      "id": "lgl-pedone-bici-dove",
+      "text": "Le luci gialle lampeggianti con il pedone o con la bicicletta si mettono sui semafori, dove i veicoli che svoltano a destra possono incrociare pedoni o ciclisti sugli attraversamenti davanti alla corsia da cui parte la svolta.",
+      "source": "reg-art-165",
+      "ref": "art. 165 c. 3",
+      "quote": "Le luci di cui al comma 1, lettere b) e c), possono essere adottate sugli impianti semaforici, nei casi in cui si può ammettere il conflitto tra veicoli che effettuano una manovra di svolta a destra ed i pedoni o i ciclisti che transitano sugli attraversamenti antistanti la corsia da cui ha inizio la manovra di svolta a destra dei veicoli."
+    },
+    {
+      "id": "lgl-pedone-bici-precedenza",
+      "text": "Quando sono accese le luci gialle con il pedone o con la bicicletta, i veicoli che svoltano all'incrocio con semaforo possono procedere dando la precedenza ai pedoni o alle biciclette sull'attraversamento davanti alla corsia da cui parte la svolta.",
+      "source": "reg-art-165",
+      "ref": "art. 165 c. 4",
+      "quote": "Durante il periodo di accensione delle luci gialle di cui al comma 1, lettere b) e c), i veicoli in manovra di svolta su intersezione semaforizzata possono procedere dando la precedenza ai pedoni o ai velocipedi che percorrono l'attraversamento antistante la corsia da cui ha inizio la manovra di svolta."
+    },
+    {
+      "id": "lgl-rosse-ponti",
+      "text": "Agli accessi dei ponti mobili e dei pontili d'imbarco dei traghetti si usano luci rosse lampeggianti.",
+      "source": "reg-art-166",
+      "ref": "art. 166 c. 1-2",
+      "quote": "a) una luce rossa circolare lampeggiante; b) due luci rosse circolari, disposte orizzontalmente o verticalmente, lampeggianti alternativamente; … Le lanterne di cui al comma 1, lettere a) e b), sono usate esclusivamente nei seguenti casi: ai passaggi a livello ..., agli accessi dei ponti mobili o dei pontili di imbarco delle navi traghetto"
+    },
+    {
+      "id": "lgl-bus",
+      "text": "Il semaforo per i mezzi pubblici ha luci a forma di barra bianca e di triangolo giallo su fondo nero.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 4",
+      "quote": "Le luci delle lanterne semaforiche per i veicoli di trasporto pubblico sono a forma di barra bianca su fondo nero, orizzontale con significato di arresto, verticale o inclinata a destra o sinistra con significato di via libera, rispettivamente diritto, a destra o sinistra, e di un triangolo giallo su fondo nero"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "La lanterna gialla lampeggiante non ti ferma: ti dice di stare attento. Ne esistono tre tipi: un disco giallo pieno (tipo A), un pedone giallo su fondo nero (tipo B) e una bicicletta gialla su fondo nero (tipo C)."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/160.gif",
+      "name": "Lanterne gialle lampeggianti: A disco giallo pieno, B pedone giallo su fondo nero, C bicicletta gialla su fondo nero",
+      "explanation": "Luci gialle che lampeggiano: A richiama l'attenzione su un incrocio o un punto pericoloso; B e C stanno sul semaforo e ricordano i pedoni o i ciclisti quando svolti."
+    },
+    {
+      "type": "heading",
+      "text": "Il disco giallo"
+    },
+    {
+      "type": "text",
+      "text": "Il disco giallo che lampeggia (tipo A) sta agli incroci o nei punti pericolosi. È un avviso di pericolo generico: rallenta, procedi con particolare prudenza e rispetta le normali precedenze. Non è il semaforo degli autobus di linea, che ha barre bianche su fondo nero."
+    },
+    {
+      "type": "text",
+      "text": "Non lo trovi prima di un ponte mobile o dell'imbarco di un traghetto: lì il traffico va fermato e si usano luci rosse lampeggianti."
+    },
+    {
+      "type": "heading",
+      "text": "Sul semaforo"
+    },
+    {
+      "type": "text",
+      "text": "Anche il semaforo normale può lampeggiare giallo: succede quando viene spento, di notte o di giorno, e le altre luci sono spente. Il giallo lampeggiante non si accende insieme al rosso e non ti obbliga a fermarti prima dell'incrocio: passi piano e con prudenza."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/154.gif",
+      "name": "Semaforo veicolare normale (rosso in alto, giallo al centro, verde in basso)",
+      "explanation": "Quando l'impianto viene spento resta acceso solo il giallo, che lampeggia: si passa a velocità moderata e con particolare prudenza."
+    },
+    {
+      "type": "heading",
+      "text": "Pedone e bicicletta"
+    },
+    {
+      "type": "text",
+      "text": "Il pedone giallo (tipo B) e la bicicletta gialla (tipo C) stanno accanto al semaforo per i veicoli. Mentre svolti a destra col verde, attraversi le strisce dove possono passare pedoni o ciclisti: col pedone giallo dai la precedenza ai pedoni, con la bicicletta gialla alle biciclette."
+    },
+    {
+      "type": "text",
+      "text": "Non indicano un viale pedonale né una corsia riservata alle due ruote o ai ciclomotori: ti ricordano solo chi può attraversare mentre svolti."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Giallo lampeggiante: rallenti e passi con prudenza, non sei obbligato a fermarti.",
+        "Disco giallo pieno = pericolo generico; ponti mobili e traghetti hanno luci rosse.",
+        "Pedone o bicicletta gialli accanto al semaforo: svoltando a destra dai la precedenza a pedoni o ciclisti."
+      ]
+    }
+  ]
+}

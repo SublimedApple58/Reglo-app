@@ -2,8 +2,8 @@
   "topicSlug": "neopatentati",
   "chapterNumber": 11,
   "title": "Neopatentati, consumi e curve",
-  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
-  "inputs": "CdS art. 117 (snapshot Normattiva); D.Lgs. 59/2011 all. II punti 2.1.3 e 2.1.9; le domande ministeriali del codice 11005 per consumi e curve (condotta senza norma). Nessuna spiegazione di terzi.",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 117 cc. 2 e 4, art. 142 c. 1, art. 141 c. 3 (snapshot Normattiva); D.Lgs. 59/2011 all. II punti 2.1.3 e 2.1.9; domande ministeriali del codice 11005 per consumi e curve (condotta senza norma). Nessuna spiegazione di terzi.",
   "basis": "law",
   "programRefs": [
     {
@@ -17,54 +17,85 @@
       "quote": "tenuta di strada in diverse condizioni sia atmosferiche sia della strada"
     }
   ],
-  "blocks": [
+  "format": "studio-v2",
+  "claims": [
     {
-      "type": "heading",
-      "text": "Nei primi tre anni di patente"
+      "id": "np-tre-anni",
+      "text": "Per i primi tre anni dalla patente di categoria A2, A, B1 e B non si possono superare 100 km/h in autostrada e 90 km/h sulle extraurbane principali.",
+      "source": "cds-art-117",
+      "ref": "art. 117 c. 2",
+      "quote": "Per i primi tre anni dal conseguimento della patente di categoria A2, A, B1 e B non è consentito il superamento della velocità di 100 km/h per le autostrade e di 90 km/h per le strade extraurbane principali."
     },
     {
-      "type": "rule",
-      "text": "Per i primi tre anni dalla patente di categoria A2, A, B1 e B non si possono superare 100 km/h in autostrada e 90 km/h sulle strade extraurbane principali.",
-      "source": {
-        "source": "cds-art-117",
-        "ref": "CdS art. 117 c. 2",
-        "quote": "Per i primi tre anni dal conseguimento della patente di categoria A2, A, B1 e B non è consentito il superamento della velocità di 100 km/h per le autostrade e di 90 km/h per le strade extraurbane principali."
-      }
+      "id": "np-dall-esame",
+      "text": "Le limitazioni alla velocità sono automatiche e decorrono dal superamento dell'esame.",
+      "source": "cds-art-117",
+      "ref": "art. 117 c. 4",
+      "quote": "Le limitazioni alla guida e alla velocità sono automatiche e decorrono dalla data di superamento dell'esame"
+    },
+    {
+      "id": "np-limiti-generali",
+      "text": "Il limite generale è 130 km/h in autostrada e 110 km/h sulle extraurbane principali.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali"
+    },
+    {
+      "id": "np-curve",
+      "text": "Il conducente deve regolare la velocità nelle curve.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "In particolare, il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Appena preso la patente hai ancora poca esperienza: per questo nei primi anni hai limiti più bassi. E ci sono due cose che la velocità cambia sempre, per tutti: quanto consumi e quanto l'auto tiene la strada in curva."
+    },
+    {
+      "type": "heading",
+      "text": "Nei primi tre anni"
     },
     {
       "type": "text",
-      "text": "Per tutti gli altri il limite è 130 in autostrada e 110 sulle extraurbane principali: il neopatentato ha 30 km/h in meno in autostrada e 20 in meno sulla extraurbana principale."
+      "text": "Con la patente A2, A, B1 o B, per i primi tre anni non superi 100 km/h in autostrada e 90 km/h sulle extraurbane principali. Il limite parte da solo, dal giorno in cui passi l'esame."
     },
     {
-      "type": "quizTrap",
-      "text": "Con la patente da meno di 3 anni il limite in autostrada è 100, non 110. Sulle extraurbane principali è 90, non 110."
+      "type": "text",
+      "text": "Per gli altri i limiti sono 130 in autostrada e 110 sulle principali: tu hai 30 km/h in meno in autostrada e 20 in meno sulle principali. Sulle altre strade i limiti sono uguali per tutti."
     },
     {
       "type": "heading",
       "text": "Velocità e consumi"
     },
     {
-      "type": "bullets",
-      "items": [
-        "Andare ad alta velocità fa consumare più carburante e inquina di più l'ambiente.",
-        "Anche le brusche variazioni di velocità (accelerare forte e poi frenare) fanno aumentare i consumi.",
-        "Una guida regolare, senza strappi, consuma meno."
-      ]
+      "type": "text",
+      "text": "Più vai forte, più carburante bruci e più inquini. Anche le brusche variazioni di velocità, cioè accelerare forte e poi frenare, fanno salire i consumi. Guida fluida: tieni un'andatura regolare e anticipa le frenate."
     },
     {
       "type": "heading",
-      "text": "Velocità in curva"
+      "text": "In curva"
+    },
+    {
+      "type": "text",
+      "text": "Regola la velocità prima di entrare in curva. La velocità decide quanto l'auto tiene la strada: se entri troppo forte la macchina tende ad andare dritta, slitta e può perfino ribaltarsi."
+    },
+    {
+      "type": "text",
+      "text": "Percorri la curva con la marcia innestata e il piede lontano dalla frizione: con la frizione premuta il motore non tiene più l'auto e la controlli peggio."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
     },
     {
       "type": "bullets",
       "items": [
-        "La velocità in curva incide sulla tenuta di strada: più vai forte, meno il veicolo resta aderente alla strada.",
-        "Se in curva la velocità è eccessiva, il veicolo può anche ribaltarsi."
+        "Neopatentato: 100 km/h in autostrada e 90 sulle extraurbane principali, non 110.",
+        "Alta velocità e strappi di acceleratore aumentano consumi e inquinamento.",
+        "In curva niente frizione premuta: l'eccesso di velocità può far ribaltare il veicolo."
       ]
-    },
-    {
-      "type": "quizTrap",
-      "text": "Le curve non si percorrono con il pedale della frizione abbassato: l'affermazione è falsa."
     }
   ]
 }

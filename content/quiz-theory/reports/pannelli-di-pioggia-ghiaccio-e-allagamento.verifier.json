@@ -1,0 +1,237 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:44:19.147Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 20798,
+    "outputTokens": 3772,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1471
+  },
+  "answers": [
+    {
+      "id": 94819,
+      "answer": "V",
+      "evidence": "con la pioggia forte, o una forte mareggiata vicino al mare, l'acqua può coprire la carreggiata"
+    },
+    {
+      "id": 94820,
+      "answer": "V",
+      "evidence": "Il pannello dice che sei in un tratto che può allagarsi"
+    },
+    {
+      "id": 94821,
+      "answer": "V",
+      "evidence": "Segnale: Cunetta con pannello delle onde azzurre (zona soggetta ad allagamento)"
+    },
+    {
+      "id": 94822,
+      "answer": "V",
+      "evidence": "con la pioggia forte, o una forte mareggiata vicino al mare, l'acqua può coprire la carreggiata"
+    },
+    {
+      "id": 94823,
+      "answer": "F",
+      "evidence": "Non indicano piscine, piste da sci, autolavaggi o stazioni meteo"
+    },
+    {
+      "id": 94824,
+      "answer": "F",
+      "evidence": "Non indica neve, nebbia, banchine cedevoli o dossi"
+    },
+    {
+      "id": 94825,
+      "answer": "F",
+      "evidence": "Non indica neve, nebbia, banchine cedevoli o dossi"
+    },
+    {
+      "id": 94826,
+      "answer": "F",
+      "evidence": "non vieta il transito a chi trasporta prodotti inquinanti"
+    },
+    {
+      "id": 94827,
+      "answer": "F",
+      "evidence": "Non indica neve, nebbia, banchine cedevoli o dossi"
+    },
+    {
+      "id": 94828,
+      "answer": "F",
+      "evidence": "Non indica neve, nebbia, banchine cedevoli o dossi"
+    },
+    {
+      "id": 94851,
+      "answer": "V",
+      "evidence": "Presegnala un tratto di carreggiata che può essere più sdrucciolevole del normale a causa del ghiaccio"
+    },
+    {
+      "id": 94852,
+      "answer": "V",
+      "evidence": "I cristalli bianchi su fondo blu indicano strada sdrucciolevole per ghiaccio"
+    },
+    {
+      "id": 94853,
+      "answer": "V",
+      "evidence": "Con il freddo, o quando c'è neve, in quel tratto può formarsi il ghiaccio"
+    },
+    {
+      "id": 94854,
+      "answer": "V",
+      "evidence": "Con il freddo, o quando c'è neve, in quel tratto può formarsi il ghiaccio"
+    },
+    {
+      "id": 94855,
+      "answer": "V",
+      "evidence": "può formarsi il ghiaccio: guida con particolare prudenza"
+    },
+    {
+      "id": 94856,
+      "answer": "V",
+      "evidence": "Segnale: Strada sdrucciolevole con pannello per ghiaccio (cristalli bianchi su fondo blu) | Con il freddo, o quando c'è neve, in quel tratto può formarsi il ghiaccio"
+    },
+    {
+      "id": 94857,
+      "answer": "F",
+      "evidence": "non porta a impianti di risalita, piste da sci o alle Alpi"
+    },
+    {
+      "id": 94858,
+      "answer": "F",
+      "evidence": "non porta a impianti di risalita, piste da sci o alle Alpi"
+    },
+    {
+      "id": 94859,
+      "answer": "F",
+      "evidence": "non porta a impianti di risalita, piste da sci o alle Alpi"
+    },
+    {
+      "id": 94860,
+      "answer": "F",
+      "evidence": "non parla di luci o abbaglianti"
+    },
+    {
+      "id": 94861,
+      "answer": "F",
+      "evidence": "non parla di luci o abbaglianti"
+    },
+    {
+      "id": 94862,
+      "answer": "F",
+      "evidence": "Non è una zona dove nevica spesso"
+    },
+    {
+      "id": 94863,
+      "answer": "V",
+      "evidence": "Indica un tratto di strada che con la pioggia può diventare sdrucciolevole"
+    },
+    {
+      "id": 94864,
+      "answer": "V",
+      "evidence": "Quando piove rallenta e aumenta la distanza da chi ti precede"
+    },
+    {
+      "id": 94865,
+      "answer": "V",
+      "evidence": "Indica un tratto di strada che con la pioggia può diventare sdrucciolevole"
+    },
+    {
+      "id": 94866,
+      "answer": "V",
+      "evidence": "quando piove diventa sdrucciolevole, più del normale: può esserci anche fango"
+    },
+    {
+      "id": 94867,
+      "answer": "V",
+      "evidence": "Nuvola con gocce = sdrucciolevole per pioggia"
+    },
+    {
+      "id": 94868,
+      "answer": "V",
+      "evidence": "Quando piove rallenta e aumenta la distanza da chi ti precede"
+    },
+    {
+      "id": 94869,
+      "answer": "F",
+      "evidence": "Non indicano piscine, piste da sci, autolavaggi o stazioni meteo"
+    },
+    {
+      "id": 94870,
+      "answer": "F",
+      "evidence": "Non indicano piscine, piste da sci, autolavaggi o stazioni meteo"
+    },
+    {
+      "id": 94871,
+      "answer": "F",
+      "evidence": "non parla di polvere, pietre o carichi persi dai camion"
+    },
+    {
+      "id": 94872,
+      "answer": "F",
+      "evidence": "non parla di polvere, pietre o carichi persi dai camion"
+    },
+    {
+      "id": 94873,
+      "answer": "F",
+      "evidence": "Non è una zona dove piove spesso"
+    },
+    {
+      "id": 94874,
+      "answer": "F",
+      "evidence": "non parla di polvere, pietre o carichi persi dai camion"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

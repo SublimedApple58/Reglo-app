@@ -1,0 +1,139 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "pannelli-di-tornanti-binari-e-strada-principale",
+  "checkedAt": "2026-12-18T22:40:50.964Z",
+  "blocksHash": "81a9e42462c3bd50292b20eb48c69e421efb4916c5ce13adcedd3865a78cf626",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 29,
+    "total": 29,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 11,
+    "total": 11,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-103",
+        "ref": "art. 103 c. 1-2",
+        "quote": "Il segnale ALTRI PERICOLI (fig. II.35) deve essere usato per presegnalare un pericolo diverso da quelli previsti dagli articoli precedenti. 2. Il segnale deve essere sempre corredato da pannello integrativo modello II.6.",
+        "textHash": "e67834e113c0a0bf3aea997c8fcd5ffb2080f2cc8fc133fe9054608e9cc2ab80",
+        "found": true,
+        "claim": "ptor-altri-pericoli"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 9",
+        "quote": "Il modello II.6 indica, mediante simboli o concisa iscrizione, la spiegazione del significato del segnale principale",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "ptor-ii6"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 10",
+        "quote": "Locomotive Attraversamento di binari modello II.6/c",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "ptor-binari"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 12",
+        "quote": "È, altresì, vietato utilizzare il segnale di pericolo generico (ALTRI PERICOLI, fig. II.35) con pannello modello II.6 quando uno specifico segnale per indicare lo stesso pericolo è stabilito dalle presenti norme.",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "ptor-specifico"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 10",
+        "quote": "Esempi con iscrizione Tornanti modelli II.6/p1, II.6/p2",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "ptor-tornanti-pannello"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-86",
+        "ref": "art. 86 c. 1, 3",
+        "quote": "Per presegnalare una curva pericolosa … deve essere usato uno dei seguenti segnali: … DOPPIA CURVA, LA PRIMA A DESTRA (fig. II.6); … DOPPIA CURVA, LA PRIMA A SINISTRA (fig. II.7). … Per segnalare una serie di tornanti in successione si deve impiegare il segnale c) o d) a seconda dell'andamento della prima curva, aggiungendo il pannello integrativo modello II.6/p1.",
+        "textHash": "6bae61ec9128cc9337989cff256d38a302525aef4a7abfcbab296623bc1bcabe",
+        "found": true,
+        "claim": "ptor-tornanti-curva"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-86",
+        "ref": "art. 86 c. 3",
+        "quote": "Ciascun tornante può essere indicato con un numero su apposito pannello",
+        "textHash": "6bae61ec9128cc9337989cff256d38a302525aef4a7abfcbab296623bc1bcabe",
+        "found": true,
+        "claim": "ptor-tornante-numero"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 11",
+        "quote": "Il modello II.7 indica, mediante una striscia più larga rispetto a quelle confluenti più strette, l'andamento della strada che gode della precedenza rispetto alle altre. Il simbolo è di colore nero su fondo bianco.",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "ptor-ii7"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-105",
+        "ref": "art. 105 c. 1, 3",
+        "quote": "dare precedenza (art. 106), … fermarsi e dare precedenza (art. 107), … intersezione con diritto di precedenza (art. 112), … diritto di precedenza (art. 113), … I segnali di precedenza indicati nel comma 1, classe I, lettere a), b), c) e classe II, lettere g) ed h) possono essere corredati da pannello integrativo modello II.7.",
+        "textHash": "bfdf2768d14c9943ec4715dcb88084a14e159cae95c720ecd6b42fb66bb55799",
+        "found": true,
+        "claim": "ptor-ii7-segnali"
+      },
+      {
+        "index": 1009,
+        "source": "reg-art-112",
+        "ref": "art. 112 c. 1",
+        "quote": "Il segnale INTERSEZIONE CON DIRITTO DI PRECEDENZA (fig. II.43/a) deve essere usato sulle strade extraurbane e, ove ritenuto necessario, su quelle urbane, per presegnalare una intersezione con strade subordinate.",
+        "textHash": "7f4d9cedf92a8145a69197ca0752f65c9130d01e37f64b5e69186442a2f6f129",
+        "found": true,
+        "claim": "ptor-intersezione"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 14,
+    "total": 14,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 23440,
+    "outputTokens": 3655,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1548
+  }
+}

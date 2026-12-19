@@ -3,6 +3,7 @@
  * cita, quali domande sono «del tema».
  */
 import {
+  collectQuotes,
   collectSourceIds,
   countTopicQuestions,
   argumentKey,
@@ -88,6 +89,39 @@ describe("resolveTopicContent", () => {
   it("niente base e niente copia: il tema non si vede", () => {
     expect(resolveTopicContent(null, null)).toBeNull();
     expect(resolveTopicContent({ ...published, blocks: [] }, null)).toBeNull();
+  });
+});
+
+describe("fonti delle copie e citazioni (piano 008)", () => {
+  const claimRefs = [
+    { sourceId: S1, ref: "art. 84 c. 1", quote: "Triangolo equilatero", kind: "claim" },
+    { sourceId: S3, ref: "programma", quote: "Punto del programma", kind: "program" },
+  ];
+
+  it("la copia dell'autoscuola legge le fonti della versione base da cui è partita", () => {
+    const r = resolveTopicContent(published, {
+      blocks: copyBlocks,
+      baseVersionId: "v1",
+      updatedAt: new Date(),
+      baseVersion: { sourceRefs: claimRefs },
+    })!;
+    expect(r.variant).toBe("company");
+    expect(r.sourceIds).toEqual([S1, S3]);
+    expect(r.quotes).toEqual([{ sourceId: S1, ref: "art. 84 c. 1", quote: "Triangolo equilatero" }]);
+  });
+
+  it("citazioni: regole e claims, mai il programma, niente doppioni", () => {
+    const q = collectQuotes(baseBlocks as never, [
+      ...claimRefs,
+      { sourceId: S1, ref: "art. 1", quote: "Regola", kind: "rule" },
+      null,
+      { sourceId: S2 },
+    ]);
+    expect(q).toEqual([
+      { sourceId: S1, ref: "art. 1", quote: "Regola" },
+      { sourceId: S1, ref: "art. 1 c. 2", quote: "Altra" },
+      { sourceId: S1, ref: "art. 84 c. 1", quote: "Triangolo equilatero" },
+    ]);
   });
 });
 

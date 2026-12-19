@@ -1,0 +1,134 @@
+{
+  "topicSlug": "neve-e-ghiaccio",
+  "chapterNumber": 21,
+  "title": "Neve e ghiaccio",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 6, 141, 149 (snapshot Normattiva); Regolamento artt. 93, 122 per i segnali Strada sdrucciolevole con il pannello del ghiaccio e Catene per neve obbligatorie; D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 21004, 21005, 21009 per la guida su neve e ghiaccio e per l'infossamento, che le norme non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "principi fondamentali relativi all'osservanza della distanza di sicurezza fra i veicoli, allo spazio di frenata e alla tenuta di strada in diverse condizioni sia atmosferiche sia della strada"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ng-catene-segnale",
+      "text": "Il segnale Catene per neve obbligatorie indica l'obbligo di circolare, dal punto in cui è installato, con catene da neve o con pneumatici invernali.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 8",
+      "quote": "Il segnale CATENE PER NEVE OBBLIGATORIE (fig. II.87) deve essere usato per indicare l'obbligo di circolare, a partire dal punto di impianto del segnale, con catene da neve o con pneumatici invernali."
+    },
+    {
+      "id": "ng-ordinanza",
+      "text": "L'ente proprietario della strada può, con ordinanza, prescrivere che i veicoli siano muniti o abbiano a bordo mezzi antisdrucciolevoli o pneumatici invernali adatti alla marcia su neve o su ghiaccio.",
+      "source": "cds-art-6",
+      "ref": "art. 6 c. 4 lett. e",
+      "quote": "L'ente proprietario della strada può, con l'ordinanza di cui all'art. 5, comma 3: … e) prescrivere che i veicoli siano muniti ovvero abbiano a bordo mezzi antisdrucciolevoli o pneumatici invernali idonei alla marcia su neve o su ghiaccio;"
+    },
+    {
+      "id": "ng-velocita",
+      "text": "Il conducente deve regolare la velocità tenendo conto, fra l'altro, delle condizioni della strada e di ogni altra circostanza, in modo da evitare ogni pericolo per la sicurezza delle persone e delle cose.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose"
+    },
+    {
+      "id": "ng-distanza",
+      "text": "Durante la marcia si deve tenere dal veicolo che precede una distanza di sicurezza che garantisca in ogni caso l'arresto tempestivo ed eviti collisioni.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    },
+    {
+      "id": "ng-spazzaneve",
+      "text": "Quando sono in azione macchine sgombraneve o spargitrici, i veicoli devono procedere con la massima cautela e la distanza di sicurezza da queste macchine non deve essere inferiore a 20 metri.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 3",
+      "quote": "Quando siano in azione macchine sgombraneve o spargitrici, i veicoli devono procedere con la massima cautela. La distanza di sicurezza rispetto a tali macchine non deve essere comunque inferiore a 20 m."
+    },
+    {
+      "id": "ng-sdrucciolevole",
+      "text": "Il segnale Strada sdrucciolevole presegnala un tratto di carreggiata che in particolari condizioni può essere più scivoloso del normale.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 1",
+      "quote": "Il segnale STRADA SDRUCCIOLEVOLE (fig. II.22) deve essere usato per presegnalare un tratto della carreggiata che in particolari condizioni può presentare una superficie sdrucciolevole in misura superiore al normale."
+    },
+    {
+      "id": "ng-pannello",
+      "text": "Le particolari condizioni, soprattutto pioggia o gelo, si indicano con i pannelli integrativi; per la pioggia e per il gelo ci sono pannelli appositi.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 2",
+      "quote": "Le particolari condizioni, consistenti prevalentemente in pioggia, gelo o altre cause localizzate, devono essere indicate mediante i pannelli integrativi modello II.6 unitamente a quelli integrativi modello II.2 e modello II.5. Per pioggia e gelo si devono utilizzare i pannelli II.6/h e II.6/i"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Neve e ghiaccio tolgono aderenza alle ruote: l'auto frena peggio, sterza peggio e parte slittando. Il ghiaccio è il fondo più scivoloso di tutti, ancora peggio della neve. Su tutti e due vai piano e tieni una distanza di sicurezza molto più lunga del solito."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/107.gif",
+      "name": "Catene per neve obbligatorie (gomma con le catene su fondo blu)",
+      "explanation": "Da questo punto in poi devi circolare con le catene da neve o con pneumatici invernali."
+    },
+    {
+      "type": "heading",
+      "text": "Sulla neve"
+    },
+    {
+      "type": "text",
+      "text": "Sulla neve servono le gomme invernali, montate su tutte e quattro le ruote, oppure le catene sulle ruote motrici, quelle che spingono l'auto. Dove un segnale o un'ordinanza le chiede, devi averle."
+    },
+    {
+      "type": "text",
+      "text": "Ogni gesto va fatto con dolcezza: niente accelerate brusche, nemmeno alla partenza, niente sterzate improvvise e niente frenate energiche. Se l'auto sbanda non frenare a fondo: le ruote si bloccherebbero e scivoleresti ancora di più."
+    },
+    {
+      "type": "text",
+      "text": "Dietro a uno spazzaneve o a un mezzo che sparge sale procedi con la massima cautela e a non meno di 20 metri."
+    },
+    {
+      "type": "heading",
+      "text": "Sul ghiaccio"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/917.gif",
+      "name": "Strada sdrucciolevole con pannello: probabile ghiaccio",
+      "explanation": "Ti avvisa che questo tratto, con il gelo, può essere più scivoloso del normale."
+    },
+    {
+      "type": "text",
+      "text": "Velocità moderata, distanza lunga, nessuna accelerata brusca. Fai più attenzione nelle zone in ombra, dove il ghiaccio resta più a lungo. In discesa usa le marce basse, mai il folle: in folle perdi il freno motore. Se l'auto ha la doppia trazione, inseriscila."
+    },
+    {
+      "type": "text",
+      "text": "Quando incroci un altro veicolo allarga la distanza dalla sua traiettoria, senza frenare forte. Ma non stringerti contro il guardrail. E le catene sul ghiaccio vanno bene: gomme chiodate solo davanti non sono la soluzione."
+    },
+    {
+      "type": "heading",
+      "text": "Se resti bloccato"
+    },
+    {
+      "type": "text",
+      "text": "Se la ruota gira a vuoto nella neve o nella sabbia, metti sotto la ruota che slitta qualcosa che faccia presa: pezzi di legno, i tappetini dell'auto. Se in prima slitta, prova a partire con una marcia più alta, la seconda: la ruota spinge con meno forza e fa più presa."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Sul ghiaccio l'aderenza è ancora più bassa che sulla neve.",
+        "Su neve e ghiaccio niente frenate energiche, accelerate o sterzate brusche, e mai il folle.",
+        "Gomme invernali su tutte le ruote, oppure catene sulle ruote motrici.",
+        "Bloccato nella neve: qualcosa sotto la ruota e una marcia più alta."
+      ]
+    }
+  ]
+}

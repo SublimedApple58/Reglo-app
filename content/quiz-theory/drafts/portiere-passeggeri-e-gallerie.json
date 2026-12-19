@@ -1,0 +1,110 @@
+{
+  "topicSlug": "portiere-passeggeri-e-gallerie",
+  "chapterNumber": 21,
+  "title": "Portiere, passeggeri e gallerie",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 157 (fermata, posizione del veicolo, apertura delle porte); Reg. art. 135 c. 10 (segnale Galleria); D.Lgs. 59/2011 all. II punto 2.1.6; domande ministeriali dei codici 21008, 21011 per la condotta con passeggeri e bambini e in galleria in caso di coda o incendio, che non ha norma salvata. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.6",
+      "quote": "precauzioni da adottare nello scendere dal veicolo"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ppg-fermata",
+      "text": "La fermata è la temporanea sospensione della marcia, anche dove la sosta non è ammessa, per far salire o scendere le persone o per altre esigenze di brevissima durata; non deve intralciare la circolazione e il conducente deve essere presente e pronto a ripartire.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. b",
+      "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata. Durante la fermata, che non deve comunque arrecare intralcio alla circolazione, il conducente deve essere presente e pronto a riprendere la marcia"
+    },
+    {
+      "id": "ppg-margine",
+      "text": "Salvo diversa segnalazione o il caso delle strade urbane a senso unico, in fermata o in sosta il veicolo va messo il più vicino possibile al margine destro della carreggiata, parallelo ad esso e nel senso di marcia.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 2 e 4",
+      "quote": "Salvo diversa segnalazione, ovvero nel caso previsto dal comma 4, in caso di fermata o di sosta il veicolo deve essere collocato il più vicino possibile al margine destro della carreggiata, parallelamente ad esso e secondo il senso di marcia. … 4. Nelle strade urbane a senso unico di marcia la sosta è consentita anche lungo il margine sinistro della carreggiata"
+    },
+    {
+      "id": "ppg-porte",
+      "text": "È vietato a chiunque aprire le porte di un veicolo, scendere o lasciare le porte aperte senza essersi assicurato che ciò non costituisca pericolo o intralcio per gli altri utenti della strada.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 7",
+      "quote": "È fatto divieto a chiunque di aprire le porte di un veicolo, di discendere dallo stesso, nonché di lasciare aperte le porte, senza essersi assicurato che ciò non costituisca pericolo o intralcio per gli altri utenti della strada."
+    },
+    {
+      "id": "ppg-galleria",
+      "text": "Il segnale Galleria indica l'inizio di una galleria ed è installato prima dell'imbocco.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 10",
+      "quote": "Il segnale GALLERIA (fig. II.316) indica l'inizio di una galleria naturale o artificiale; … Il segnale è installato prima dell'imbocco della galleria."
+    },
+    {
+      "id": "ppg-galleria-norme",
+      "text": "Il segnale Galleria ricorda le regole da osservare in galleria: accendere gli anabbaglianti, non fermarsi e non sostare, non fare inversioni di marcia, spegnere il motore se ci si ferma per il traffico.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 10",
+      "quote": "Il segnale ricorda le norme di comportamento da osservare nelle gallerie, e cioè: a) accendere le luci anabbaglianti; b) divieto di fermata e di sosta; c) divieto di compiere inversioni di marcia; d) spegnere il motore in caso di arresto per motivi di traffico."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Una portiera aperta senza guardare può colpire una bici o una moto che passa. E in una galleria lunga, una coda o un incendio chiedono di sapere già cosa fare. Questo tema mette insieme i due momenti in cui si scende dall'auto."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/230.gif",
+      "name": "Galleria (fondo verde, imbocco nero di una galleria con la strada che entra)",
+      "explanation": "Sta prima dell'imbocco: inizia una galleria. Ricorda anabbaglianti accesi, niente fermata, sosta o inversione, motore spento se ti fermi per il traffico."
+    },
+    {
+      "type": "heading",
+      "text": "Prima di aprire la portiera"
+    },
+    {
+      "type": "text",
+      "text": "Fermarti un attimo per far salire o scendere qualcuno è una fermata: puoi farla anche dove la sosta non è ammessa, ma senza intralciare il traffico, e tu resti al volante pronto a ripartire. Di regola ti accosti il più possibile al margine destro, parallelo al bordo."
+    },
+    {
+      "type": "text",
+      "text": "Nessuno apre una portiera, scende o la lascia aperta senza essersi assicurato che non crei pericolo o intralcio a chi passa. Vale per tutte le portiere, anche quella di destra: dal lato del marciapiede possono arrivare biciclette, moto e pedoni."
+    },
+    {
+      "type": "text",
+      "text": "Il passeggero aspetta che l'auto sia del tutto ferma, poi scende dal lato del marciapiede o, se non c'è, dal lato lontano dal traffico. Un bambino sale e scende con un adulto che lo controlla."
+    },
+    {
+      "type": "heading",
+      "text": "Coda e incendio in galleria"
+    },
+    {
+      "type": "text",
+      "text": "In un tunnel lungo, se si forma una fila di veicoli, lascia più spazio del solito da chi ti precede: in caso d'incendio le fiamme passano meno in fretta da un veicolo all'altro."
+    },
+    {
+      "type": "text",
+      "text": "Se scoppia un incendio, lascia il veicolo e allontanati in fretta a piedi, seguendo i cartelli che portano alle vie di fuga o ai luoghi sicuri protetti da porte tagliafuoco."
+    },
+    {
+      "type": "text",
+      "text": "Se il personale della galleria o i vigili del fuoco ti danno istruzioni a voce, segui quelle, anche quando non coincidono con i cartelli: sanno dov'è il fuoco e ti evitano di andare dalla parte sbagliata."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Nessuna portiera è senza rischi, nemmeno quella di destra: prima di aprire guarda chi arriva.",
+        "Si scende a veicolo fermo, meglio dal lato del marciapiede; i bambini con un adulto.",
+        "Incendio in galleria: lascia il veicolo e vai verso le vie di fuga.",
+        "Gli ordini a voce di vigili del fuoco e personale vengono prima dei cartelli."
+      ]
+    }
+  ]
+}

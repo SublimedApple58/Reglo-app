@@ -1,0 +1,87 @@
+{
+  "topicSlug": "ruota-di-scorta-e-incendio",
+  "chapterNumber": 25,
+  "title": "Ruota di scorta e incendio",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 79 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5 e parte II; domande ministeriali dei codici 25014 e 25016 per il cambio della ruota, il ruotino e il principio d'incendio, che le fonti non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "fattori di sicurezza legati al veicolo, al carico e alle persone trasportate"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "rs-guasti",
+      "text": "Chi guida un veicolo a motore deve saper individuare i principali guasti tecnici del proprio veicolo, in particolare quelli che potrebbero avere ripercussioni sulla sicurezza, e porvi adeguato rimedio.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II parte II",
+      "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze … individuare i principali guasti tecnici nel proprio veicolo, in particolare quelli che potrebbero avere ripercussioni sulla sicurezza, e porvi adeguato rimedio"
+    },
+    {
+      "id": "rs-efficienza",
+      "text": "Durante la circolazione i veicoli a motore e i loro rimorchi devono essere tenuti in condizioni di massima efficienza, tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti previsti.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 1",
+      "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti di cui al comma 2."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il veicolo va tenuto in massima efficienza per la sicurezza, e chi guida deve saper riconoscere i principali guasti, soprattutto quelli che toccano la sicurezza, e porvi rimedio. Una gomma forata e un principio d'incendio sono due casi da saper affrontare."
+    },
+    {
+      "type": "heading",
+      "text": "Prima di cambiare la ruota"
+    },
+    {
+      "type": "text",
+      "text": "Conviene fermare il veicolo su un terreno orizzontale e stabile. Tira il freno di stazionamento e inserisci la prima o la retromarcia. Fai scendere tutti i passeggeri e falli sistemare fuori dalla carreggiata, per sicurezza."
+    },
+    {
+      "type": "heading",
+      "text": "Cric e bulloni"
+    },
+    {
+      "type": "text",
+      "text": "Prima di sollevare il veicolo allenta leggermente i bulloni, senza toglierli. Il cric non va messo in un punto qualsiasi del longherone, né il più lontano possibile dalla ruota da cambiare. Mentre il veicolo è sul cric non metterti sotto."
+    },
+    {
+      "type": "text",
+      "text": "Montata la ruota di scorta, stringi leggermente i bulloni con il veicolo ancora sollevato e completa il bloccaggio solo dopo averlo abbassato."
+    },
+    {
+      "type": "text",
+      "text": "Il ruotino, la ruota di scorta più piccola, non ti permette di arrivare a 120 km/h. Con il ruotino montato puoi trasportare passeggeri."
+    },
+    {
+      "type": "heading",
+      "text": "Se c'è rischio d'incendio"
+    },
+    {
+      "type": "text",
+      "text": "Dopo un incidente, se c'è il rischio che il veicolo prenda fuoco, conviene spegnere il quadro girando la chiave di accensione. Se c'è un principio d'incendio e non hai l'estintore, puoi gettare sabbia o terra alla base delle fiamme o usare una coperta bagnata per spegnerle."
+    },
+    {
+      "type": "text",
+      "text": "Non occorre svuotare subito il serbatoio del carburante, e su un veicolo a GPL non occorre smontare subito il serbatoio. L'interruttore inerziale blocca l'afflusso di carburante al motore: averlo non rende maggiore il rischio d'incendio dopo un incidente."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "I bulloni si allentano prima di sollevare e si bloccano del tutto dopo aver abbassato il veicolo.",
+        "Sotto un veicolo sul cric non ci si mette.",
+        "Ruotino: niente 120 km/h, ma i passeggeri puoi portarli.",
+        "Principio d'incendio senza estintore: sabbia, terra o coperta bagnata; il serbatoio non si svuota né si smonta."
+      ]
+    }
+  ]
+}

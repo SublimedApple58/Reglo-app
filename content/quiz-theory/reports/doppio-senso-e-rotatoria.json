@@ -1,67 +1,85 @@
 {
-  "gate": "gate-v1",
+  "gate": "gate-v2",
+  "topicSlug": "doppio-senso-e-rotatoria",
+  "checkedAt": "2026-12-18T17:26:47.049Z",
+  "blocksHash": "cbf8044f427dbf990488214bd6a22d73aab15643a90150b3fabba3b26535c2bd",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
-  "quotes": {
-    "found": 4,
-    "items": [
-      {
-        "ref": "CdS art. 39 c. 1 lett. A",
-        "found": true,
-        "index": 1,
-        "quote": "segnali di pericolo: preavvisano l'esistenza di pericoli, ne indicano la natura e impongono ai conducenti di tenere un comportamento prudente",
-        "source": "cds-art-39",
-        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140"
-      },
-      {
-        "ref": "Reg. art. 96 c. 1",
-        "found": true,
-        "index": 4,
-        "quote": "Il segnale DOPPIO SENSO DI CIRCOLAZIONE (fig. II.26) deve essere usato per presegnalare un tratto di strada dove la circolazione si svolge nei due sensi sulla stessa carreggiata, quando nel tratto di strada precedente la circolazione è regolata a senso unico.",
-        "source": "reg-art-96",
-        "textHash": "68b4537ab32e386b605fec7d9e00a45fe2ad9fa8e9376740041419da90e3ed93"
-      },
-      {
-        "ref": "Reg. art. 96 c. 6",
-        "found": true,
-        "index": 10,
-        "quote": "Il segnale CIRCOLAZIONE ROTATORIA (fig. II.27) deve essere installato sulle strade extraurbane per presegnalare una intersezione tra due o più strade regolamentate con circolazione rotatoria. Nei centri abitati può essere usato solo quando le condizioni del traffico ne consigliano l'impiego per motivi di sicurezza.",
-        "source": "reg-art-96",
-        "textHash": "68b4537ab32e386b605fec7d9e00a45fe2ad9fa8e9376740041419da90e3ed93"
-      },
-      {
-        "ref": "all. II punto 2.1.1",
-        "found": true,
-        "index": null,
-        "quote": "in particolare: segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
-        "source": "dlgs-59-2011-all-2",
-        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910"
-      }
-    ],
-    "total": 4
-  },
-  "support": {
-    "ok": 3,
-    "total": 3,
-    "notSupported": []
-  },
-  "failures": [],
-  "checkedAt": "2026-12-17T00:04:52.264Z",
   "questions": {
     "ok": 20,
     "total": 20,
+    "threshold": 0.9,
     "misses": []
   },
-  "structure": [],
-  "topicSlug": "doppio-senso-e-rotatoria",
-  "blocksHash": "da636eecfb1dce8762f3ce7b7869254c99109d07a84fb31a737795631cc1e379",
-  "verifiedBy": "openai:gpt-5.5-2026-04-23/verifier-v3",
-  "hintOverlap": {
-    "examples": [],
-    "sharedEightWordSequences": 0
+  "quotes": {
+    "found": 5,
+    "total": 5,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-39",
+        "ref": "art. 39 c. 1 lett. A",
+        "quote": "segnali di pericolo: preavvisano l'esistenza di pericoli, ne indicano la natura e impongono ai conducenti di tenere un comportamento prudente",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140",
+        "found": true,
+        "claim": "dsr-pericolo"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-96",
+        "ref": "art. 96 c. 1",
+        "quote": "Il segnale DOPPIO SENSO DI CIRCOLAZIONE (fig. II.26) deve essere usato per presegnalare un tratto di strada dove la circolazione si svolge nei due sensi sulla stessa carreggiata, quando nel tratto di strada precedente la circolazione è regolata a senso unico.",
+        "textHash": "68b4537ab32e386b605fec7d9e00a45fe2ad9fa8e9376740041419da90e3ed93",
+        "found": true,
+        "claim": "dsr-doppio-senso"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-31",
+        "ref": "art. 31 c. 4",
+        "quote": "Se ne ricorrono i motivi e le condizioni, devono essere utilizzati anche i seguenti segnali … condizioni locali del cantiere stradale … altri segnali di pericolo ritenuti necessari sempre con colore di fondo giallo",
+        "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560",
+        "found": true,
+        "claim": "dsr-fondo-giallo"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-96",
+        "ref": "art. 96 c. 6",
+        "quote": "Il segnale CIRCOLAZIONE ROTATORIA (fig. II.27) deve essere installato sulle strade extraurbane per presegnalare una intersezione tra due o più strade regolamentate con circolazione rotatoria. Nei centri abitati può essere usato solo quando le condizioni del traffico ne consigliano l'impiego per motivi di sicurezza.",
+        "textHash": "68b4537ab32e386b605fec7d9e00a45fe2ad9fa8e9376740041419da90e3ed93",
+        "found": true,
+        "claim": "dsr-rotatoria"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "in particolare: segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
   },
+  "support": {
+    "ok": 6,
+    "total": 6,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
   "verifierUsage": {
-    "calls": 4,
-    "inputTokens": 4225,
-    "outputTokens": 1322
+    "calls": 3,
+    "inputTokens": 15257,
+    "outputTokens": 1975,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.086
   }
 }

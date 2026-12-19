@@ -1,0 +1,237 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:10:10.955Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 22075,
+    "outputTokens": 3978,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1598
+  },
+  "answers": [
+    {
+      "id": 95463,
+      "answer": "V",
+      "evidence": "Carreggiata a doppio senso con tre corsie A, B, C: la corsia centrale B serve solo per il sorpasso. | la usi solo per sorpassare, mai per la marcia normale"
+    },
+    {
+      "id": 95464,
+      "answer": "V",
+      "evidence": "Carreggiata a doppio senso con due corsie, una per senso: stai nella corsia di destra, quella di sinistra solo per sorpassare."
+    },
+    {
+      "id": 95465,
+      "answer": "V",
+      "evidence": "la sosta è ammessa solo nelle aree apposite, salvo emergenze"
+    },
+    {
+      "id": 95466,
+      "answer": "F",
+      "evidence": "sorpassi sulle sue corsie di sinistra, non sull'altra carreggiata"
+    },
+    {
+      "id": 95467,
+      "answer": "F",
+      "evidence": "Qui non si marcia per file parallele."
+    },
+    {
+      "id": 95468,
+      "answer": "F",
+      "evidence": "Se le carreggiate sono quattro, quelle centrali non sono riservate al sorpasso."
+    },
+    {
+      "id": 95486,
+      "answer": "V",
+      "evidence": "circoli sulla parte destra della carreggiata, vicino al margine destro"
+    },
+    {
+      "id": 95487,
+      "answer": "V",
+      "evidence": "Strada a due carreggiate separate da uno spartitraffico, ognuna con corsie A e B: percorri quella alla tua destra."
+    },
+    {
+      "id": 95488,
+      "answer": "V",
+      "evidence": "Con tre carreggiate usi quella di destra o la centrale."
+    },
+    {
+      "id": 95489,
+      "answer": "V",
+      "evidence": "Carreggiata a doppio senso con due corsie, una per senso: stai nella corsia di destra, quella di sinistra solo per sorpassare."
+    },
+    {
+      "id": 95490,
+      "answer": "V",
+      "evidence": "Con due o più corsie per senso di marcia percorri la corsia più libera a destra"
+    },
+    {
+      "id": 95491,
+      "answer": "V",
+      "evidence": "vicino a incroci con semaforo o agenti"
+    },
+    {
+      "id": 95492,
+      "answer": "F",
+      "evidence": "la usi solo per sorpassare, mai per la marcia normale"
+    },
+    {
+      "id": 95493,
+      "answer": "F",
+      "evidence": "Anche qui niente file parallele."
+    },
+    {
+      "id": 95494,
+      "answer": "F",
+      "evidence": "Per svoltare a sinistra ti avvicini al centro della carreggiata, non al margine destro."
+    },
+    {
+      "id": 95495,
+      "answer": "F",
+      "evidence": "anche quando la strada è libera. Non stai al centro."
+    },
+    {
+      "id": 95496,
+      "answer": "F",
+      "evidence": "Qui non si marcia per file parallele."
+    },
+    {
+      "id": 95497,
+      "answer": "F",
+      "evidence": "Corsie riservate ai bus, piste ciclabili e corsie di emergenza non sono per te, neanche col traffico intenso o in moto."
+    },
+    {
+      "id": 95499,
+      "answer": "V",
+      "evidence": "chi conduce animali o veicoli senza motore li tiene il più vicino possibile al margine destro"
+    },
+    {
+      "id": 95500,
+      "answer": "V",
+      "evidence": "Quando incroci un veicolo, o sali su un dosso o percorri una curva, ti sposti il più possibile verso il margine destro."
+    },
+    {
+      "id": 95501,
+      "answer": "V",
+      "evidence": "Carreggiata a doppio senso con due corsie, una per senso: stai nella corsia di destra, quella di sinistra solo per sorpassare."
+    },
+    {
+      "id": 95502,
+      "answer": "V",
+      "evidence": "Dosso su strada a doppio senso con due corsie: nel tratto in salita ti tieni il più possibile vicino al margine destro."
+    },
+    {
+      "id": 95503,
+      "answer": "F",
+      "evidence": "Su un senso unico, in curva a sinistra, non ti stringi al margine sinistro."
+    },
+    {
+      "id": 95504,
+      "answer": "F",
+      "evidence": "Su queste strade, sui dossi, non devi stringerti a sinistra."
+    },
+    {
+      "id": 95506,
+      "answer": "F",
+      "evidence": "Per svoltare a sinistra ti avvicini al centro della carreggiata, non al margine destro."
+    },
+    {
+      "id": 95507,
+      "answer": "F",
+      "evidence": "La regola vale per tutti i veicoli, filobus compresi"
+    },
+    {
+      "id": 95508,
+      "answer": "F",
+      "evidence": "I ciclomotori restano comunque a destra, anche col traffico intenso."
+    },
+    {
+      "id": 95509,
+      "answer": "F",
+      "evidence": "I ciclomotori restano comunque a destra, anche col traffico intenso."
+    },
+    {
+      "id": 95510,
+      "answer": "F",
+      "evidence": "Corsie riservate ai bus, piste ciclabili e corsie di emergenza non sono per te, neanche col traffico intenso o in moto."
+    },
+    {
+      "id": 95511,
+      "answer": "F",
+      "evidence": "Corsie riservate ai bus, piste ciclabili e corsie di emergenza non sono per te, neanche col traffico intenso o in moto."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

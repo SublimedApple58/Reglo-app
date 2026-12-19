@@ -1,0 +1,392 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:20:40.843Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 25444,
+    "outputTokens": 5327,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1973
+  },
+  "answers": [
+    {
+      "id": 92318,
+      "answer": "V",
+      "evidence": "Segnale: Transito vietato ai veicoli a trazione animale"
+    },
+    {
+      "id": 92319,
+      "answer": "V",
+      "evidence": "carrozze e carri con cavalli o asini, qualunque ruota abbiano"
+    },
+    {
+      "id": 92320,
+      "answer": "V",
+      "evidence": "carrozze e carri con cavalli o asini, qualunque ruota abbiano"
+    },
+    {
+      "id": 92321,
+      "answer": "V",
+      "evidence": "carrozze e carri con cavalli o asini, qualunque ruota abbiano"
+    },
+    {
+      "id": 92322,
+      "answer": "V",
+      "evidence": "Auto e moto passano."
+    },
+    {
+      "id": 92323,
+      "answer": "V",
+      "evidence": "Auto e moto passano."
+    },
+    {
+      "id": 92324,
+      "answer": "F",
+      "evidence": "Auto e moto passano."
+    },
+    {
+      "id": 92325,
+      "answer": "F",
+      "evidence": "se sotto non c'è un pannello con gli orari valgono a ogni ora, di giorno e di notte"
+    },
+    {
+      "id": 92326,
+      "answer": "F",
+      "evidence": "carrozze e carri con cavalli o asini, qualunque ruota abbiano"
+    },
+    {
+      "id": 92327,
+      "answer": "F",
+      "evidence": "non riserva la strada ai carri agricoli"
+    },
+    {
+      "id": 92328,
+      "answer": "F",
+      "evidence": "Non vieta i carretti a mano né tutti i veicoli senza motore"
+    },
+    {
+      "id": 92329,
+      "answer": "F",
+      "evidence": "Non vieta i carretti a mano né tutti i veicoli senza motore"
+    },
+    {
+      "id": 92330,
+      "answer": "V",
+      "evidence": "Segnale: Transito vietato ai pedoni"
+    },
+    {
+      "id": 92331,
+      "answer": "V",
+      "evidence": "I veicoli passano tutti: auto, moto, ciclomotori, quadricicli, biciclette"
+    },
+    {
+      "id": 92332,
+      "answer": "V",
+      "evidence": "I veicoli passano tutti: auto, moto, ciclomotori, quadricicli, biciclette"
+    },
+    {
+      "id": 92333,
+      "answer": "V",
+      "evidence": "I veicoli passano tutti: auto, moto, ciclomotori, quadricicli, biciclette"
+    },
+    {
+      "id": 92334,
+      "answer": "V",
+      "evidence": "I veicoli passano tutti: auto, moto, ciclomotori, quadricicli, biciclette"
+    },
+    {
+      "id": 92335,
+      "answer": "F",
+      "evidence": "I veicoli passano tutti: auto, moto, ciclomotori, quadricicli, biciclette"
+    },
+    {
+      "id": 92336,
+      "answer": "F",
+      "evidence": "se sotto non c'è un pannello con gli orari valgono a ogni ora, di giorno e di notte"
+    },
+    {
+      "id": 92337,
+      "answer": "F",
+      "evidence": "Non indica un percorso pedonale né un parco giochi"
+    },
+    {
+      "id": 92338,
+      "answer": "F",
+      "evidence": "non manda i pedoni sul lato sinistro"
+    },
+    {
+      "id": 92339,
+      "answer": "F",
+      "evidence": "Non indica un percorso pedonale né un parco giochi"
+    },
+    {
+      "id": 92340,
+      "answer": "V",
+      "evidence": "Segnale: Transito vietato alle biciclette"
+    },
+    {
+      "id": 92341,
+      "answer": "V",
+      "evidence": "Sono divieti, non pericoli"
+    },
+    {
+      "id": 92342,
+      "answer": "V",
+      "evidence": "Passano pedoni, ciclomotori, moto e quadricicli a motore"
+    },
+    {
+      "id": 92343,
+      "answer": "V",
+      "evidence": "Passano pedoni, ciclomotori, moto e quadricicli a motore"
+    },
+    {
+      "id": 92344,
+      "answer": "V",
+      "evidence": "Passano pedoni, ciclomotori, moto e quadricicli a motore"
+    },
+    {
+      "id": 92345,
+      "answer": "V",
+      "evidence": "La bicicletta vieta tutti i velocipedi: anche tandem e quadricicli a pedali, anche di notte"
+    },
+    {
+      "id": 92346,
+      "answer": "V",
+      "evidence": "La bicicletta vieta tutti i velocipedi: anche tandem e quadricicli a pedali, anche di notte"
+    },
+    {
+      "id": 92347,
+      "answer": "F",
+      "evidence": "se sotto non c'è un pannello con gli orari valgono a ogni ora, di giorno e di notte"
+    },
+    {
+      "id": 92348,
+      "answer": "F",
+      "evidence": "anche tandem e quadricicli a pedali, anche di notte"
+    },
+    {
+      "id": 92349,
+      "answer": "F",
+      "evidence": "Passano pedoni, ciclomotori, moto e quadricicli a motore"
+    },
+    {
+      "id": 92350,
+      "answer": "F",
+      "evidence": "Passano pedoni, ciclomotori, moto e quadricicli a motore"
+    },
+    {
+      "id": 92351,
+      "answer": "F",
+      "evidence": "Non indica una corsia per bici e ciclomotori né un parcheggio per biciclette"
+    },
+    {
+      "id": 92352,
+      "answer": "F",
+      "evidence": "Non indica una corsia per bici e ciclomotori né un parcheggio per biciclette"
+    },
+    {
+      "id": 92353,
+      "answer": "V",
+      "evidence": "Segnale: Transito vietato ai motocicli"
+    },
+    {
+      "id": 92354,
+      "answer": "V",
+      "evidence": "bici e ciclomotori passano, e così tricicli, quadricicli a motore e auto"
+    },
+    {
+      "id": 92355,
+      "answer": "V",
+      "evidence": "bici e ciclomotori passano, e così tricicli, quadricicli a motore e auto"
+    },
+    {
+      "id": 92356,
+      "answer": "V",
+      "evidence": "bici e ciclomotori passano, e così tricicli, quadricicli a motore e auto"
+    },
+    {
+      "id": 92357,
+      "answer": "V",
+      "evidence": "La moto vieta i motocicli di qualsiasi cilindrata"
+    },
+    {
+      "id": 92358,
+      "answer": "F",
+      "evidence": "Segnale: Transito vietato ai motocicli"
+    },
+    {
+      "id": 92359,
+      "answer": "F",
+      "evidence": "Non vieta tutte le due ruote: bici e ciclomotori passano"
+    },
+    {
+      "id": 92360,
+      "answer": "F",
+      "evidence": "La moto vieta i motocicli di qualsiasi cilindrata"
+    },
+    {
+      "id": 92361,
+      "answer": "F",
+      "evidence": "anche con la cellula di sicurezza"
+    },
+    {
+      "id": 92362,
+      "answer": "F",
+      "evidence": "Non vieta tutte le due ruote: bici e ciclomotori passano"
+    },
+    {
+      "id": 92363,
+      "answer": "F",
+      "evidence": "bici e ciclomotori passano, e così tricicli, quadricicli a motore e auto"
+    },
+    {
+      "id": 92364,
+      "answer": "F",
+      "evidence": "Sono divieti, non pericoli"
+    },
+    {
+      "id": 92365,
+      "answer": "F",
+      "evidence": "Non obbliga i motociclisti a usare una pista riservata"
+    },
+    {
+      "id": 92366,
+      "answer": "V",
+      "evidence": "Segnale: Transito vietato ai veicoli a braccia"
+    },
+    {
+      "id": 92367,
+      "answer": "V",
+      "evidence": "Passano bici, ciclomotori, carri a cavalli e auto con il carrello-appendice"
+    },
+    {
+      "id": 92368,
+      "answer": "V",
+      "evidence": "Passano bici, ciclomotori, carri a cavalli e auto con il carrello-appendice"
+    },
+    {
+      "id": 92369,
+      "answer": "V",
+      "evidence": "Passano bici, ciclomotori, carri a cavalli e auto con il carrello-appendice"
+    },
+    {
+      "id": 92370,
+      "answer": "V",
+      "evidence": "L'uomo che spinge il carretto vieta i veicoli a braccia, i carretti a mano"
+    },
+    {
+      "id": 92371,
+      "answer": "F",
+      "evidence": "Non c'entra con il mercato o con i venditori ambulanti"
+    },
+    {
+      "id": 92372,
+      "answer": "F",
+      "evidence": "Non c'entra con il mercato o con i venditori ambulanti"
+    },
+    {
+      "id": 92373,
+      "answer": "F",
+      "evidence": "Sono divieti, non pericoli"
+    },
+    {
+      "id": 92374,
+      "answer": "F",
+      "evidence": "Non c'entra con il mercato o con i venditori ambulanti"
+    },
+    {
+      "id": 92375,
+      "answer": "F",
+      "evidence": "Passano bici, ciclomotori, carri a cavalli e auto con il carrello-appendice"
+    },
+    {
+      "id": 92376,
+      "answer": "F",
+      "evidence": "Una moto spinta a mano resta una moto: questo segnale non la riguarda"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2013,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,777 @@
+{
+  "chapterNumber": 4,
+  "title": "Segnali di obbligo",
+  "generatedBy": "pipeline:claude-opus-5-5/aula-v1",
+  "slides": [
+    {
+      "id": "copertina",
+      "kind": "cover",
+      "title": "Segnali di obbligo",
+      "text": "Ti dicono cosa devi fare: dove andare, da che parte passare, quando fermarti.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/093.gif",
+          "name": "Solo diritto"
+        },
+        {
+          "r2Key": "quiz/images/104.gif",
+          "name": "Rotatoria"
+        },
+        {
+          "r2Key": "quiz/images/110.gif",
+          "name": "Pista ciclabile"
+        },
+        {
+          "r2Key": "quiz/images/119.gif",
+          "name": "Alt polizia"
+        }
+      ]
+    },
+    {
+      "id": "come-li-riconosci",
+      "kind": "concept",
+      "title": "Come li riconosci",
+      "points": [
+        "Forma: rotonda, ti impone cosa fare",
+        "Generici: fondo blu, simbolo bianco",
+        "Specifici: fondo bianco, bordo rosso"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/093.gif",
+          "name": "Solo diritto"
+        },
+        {
+          "r2Key": "quiz/images/104.gif",
+          "name": "Rotatoria"
+        },
+        {
+          "r2Key": "quiz/images/105.gif",
+          "name": "Minimo 30 km/h"
+        },
+        {
+          "r2Key": "quiz/images/118.gif",
+          "name": "Alt dogana"
+        }
+      ],
+      "claims": [
+        "do-obbligo-forma",
+        "do-obbligo-blu",
+        "alt-forma",
+        "alt-specifici"
+      ]
+    },
+    {
+      "id": "direzione-obbligatoria",
+      "kind": "family",
+      "title": "Direzione obbligatoria",
+      "points": [
+        "Ti indica l'unica direzione consentita",
+        "Dove: di norma, dove inizia l'obbligo",
+        "Ostacolo da aggirare: è un altro segnale"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/093.gif",
+          "name": "Solo diritto"
+        },
+        {
+          "r2Key": "quiz/images/094.gif",
+          "name": "Solo a sinistra"
+        },
+        {
+          "r2Key": "quiz/images/095.gif",
+          "name": "Solo a destra"
+        }
+      ],
+      "codes": [
+        "04002",
+        "04003",
+        "04004",
+        "04005",
+        "04006"
+      ],
+      "claims": [
+        "do-generico",
+        "do-unica",
+        "do-dove",
+        "do-ostacolo"
+      ],
+      "scene": "scena:04-direzione"
+    },
+    {
+      "id": "preavviso-di-direzione",
+      "kind": "family",
+      "title": "Preavviso di direzione obbligatoria",
+      "points": [
+        "Dove: di norma prima dell'obbligo",
+        "Pannello: la distanza dall'obbligo",
+        "Pannello: può limitarlo ad alcune categorie"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/096.gif",
+          "name": "Preavviso a destra"
+        },
+        {
+          "r2Key": "quiz/images/097.gif",
+          "name": "Preavviso a sinistra"
+        },
+        {
+          "r2Key": "quiz/images/150.gif",
+          "name": "Autocarri oltre 3,5 t"
+        }
+      ],
+      "codes": [
+        "04001",
+        "04007",
+        "04008",
+        "04009",
+        "04040"
+      ],
+      "claims": [
+        "pdo-unica",
+        "pdo-prima",
+        "pdo-distanza",
+        "pdo-categorie"
+      ]
+    },
+    {
+      "id": "direzioni-consentite",
+      "kind": "family",
+      "title": "Direzioni consentite",
+      "points": [
+        "Ti indica le uniche direzioni consentite",
+        "Dove: di norma prima dell'obbligo",
+        "Cantieri: si usano anche prima dei lavori"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/098.gif",
+          "name": "Destra o sinistra"
+        },
+        {
+          "r2Key": "quiz/images/099.gif",
+          "name": "Diritto o destra"
+        },
+        {
+          "r2Key": "quiz/images/100.gif",
+          "name": "Diritto o sinistra"
+        }
+      ],
+      "codes": [
+        "04010",
+        "04011",
+        "04012",
+        "04013",
+        "04014",
+        "04015"
+      ],
+      "claims": [
+        "dc-generico",
+        "dc-uniche",
+        "dc-cantieri"
+      ]
+    },
+    {
+      "id": "passaggio-obbligatorio",
+      "kind": "family",
+      "title": "Passaggio obbligatorio",
+      "points": [
+        "Obbligatorio: passi a destra o a sinistra",
+        "Dove: sulla testata dell'isola o sull'ostacolo",
+        "Consentiti: passi da ambedue i lati"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/101.gif",
+          "name": "Passa a sinistra"
+        },
+        {
+          "r2Key": "quiz/images/102.gif",
+          "name": "Passa a destra"
+        },
+        {
+          "r2Key": "quiz/images/103.gif",
+          "name": "Passaggi consentiti"
+        }
+      ],
+      "scene": "scena:04-passaggio",
+      "codes": [
+        "04016",
+        "04017",
+        "04018",
+        "04019",
+        "04020"
+      ],
+      "claims": [
+        "po-generico",
+        "po-obbligo",
+        "po-posizione",
+        "po-consentiti",
+        "po-isola"
+      ]
+    },
+    {
+      "id": "rotatoria",
+      "kind": "family",
+      "title": "Rotatoria",
+      "points": [
+        "Frecce: giri nel verso indicato",
+        "Dove: sulla soglia della rotatoria",
+        "Extraurbane: prima c'è il preavviso"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/104.gif",
+          "name": "Rotatoria"
+        }
+      ],
+      "scene": "quiz/images/104.gif",
+      "codes": [
+        "04021",
+        "04022"
+      ],
+      "claims": [
+        "rot-generico",
+        "rot-obbligo",
+        "rot-soglia",
+        "rot-preavviso"
+      ]
+    },
+    {
+      "id": "velocita-minima",
+      "kind": "family",
+      "title": "Limite minimo di velocità",
+      "points": [
+        "Numero: la velocità minima da tenere",
+        "Non la raggiungi? Non entri su quella strada",
+        "Fascia rossa: fine dell'obbligo"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/105.gif",
+          "name": "Minimo 30 km/h"
+        },
+        {
+          "r2Key": "quiz/images/106.gif",
+          "name": "Fine minimo 30 km/h"
+        }
+      ],
+      "codes": [
+        "04023",
+        "04024",
+        "04025"
+      ],
+      "claims": [
+        "lm-generico",
+        "lm-obbligo",
+        "lm-lenti",
+        "lm-fine"
+      ]
+    },
+    {
+      "id": "catene-per-neve",
+      "kind": "family",
+      "title": "Catene per neve",
+      "text": "Da qui in poi circoli con le catene da neve o con pneumatici invernali.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/107.gif",
+          "name": "Catene obbligatorie"
+        }
+      ],
+      "codes": [
+        "04026"
+      ],
+      "claims": [
+        "cat-generico",
+        "cat-obbligo"
+      ]
+    },
+    {
+      "id": "pedoni-e-bici",
+      "kind": "family",
+      "title": "Percorso pedonale e pista ciclabile",
+      "points": [
+        "Riservati: vietati alle altre categorie",
+        "Pista ciclabile: ripetuto dopo gli incroci",
+        "Fascia rossa: fine dell'obbligo"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/108.gif",
+          "name": "Percorso pedonale"
+        },
+        {
+          "r2Key": "quiz/images/109.gif",
+          "name": "Fine percorso pedonale"
+        },
+        {
+          "r2Key": "quiz/images/110.gif",
+          "name": "Pista ciclabile"
+        },
+        {
+          "r2Key": "quiz/images/111.gif",
+          "name": "Fine pista ciclabile"
+        }
+      ],
+      "codes": [
+        "04027",
+        "04028",
+        "04029",
+        "04030"
+      ],
+      "claims": [
+        "pp-categoria",
+        "pp-riservata",
+        "pp-ciclabile",
+        "pp-fine"
+      ]
+    },
+    {
+      "id": "pedoni-e-bici-insieme",
+      "kind": "family",
+      "title": "Pedoni e bici insieme",
+      "points": [
+        "Riservati: a pedoni e bici",
+        "Dove: all'inizio del percorso",
+        "Fascia rossa: fine dell'obbligo"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/112.gif",
+          "name": "Bici e marciapiede"
+        },
+        {
+          "r2Key": "quiz/images/113.gif",
+          "name": "Pedoni e bici"
+        },
+        {
+          "r2Key": "quiz/images/114.gif",
+          "name": "Fine bici e marciapiede"
+        },
+        {
+          "r2Key": "quiz/images/115.gif",
+          "name": "Fine pedoni e bici"
+        }
+      ],
+      "codes": [
+        "04031",
+        "04032",
+        "04033",
+        "04034"
+      ],
+      "claims": [
+        "pc-segnali",
+        "pc-riservata",
+        "pc-fine",
+        "pc-velocipedi"
+      ]
+    },
+    {
+      "id": "animali-da-sella-e-da-soma",
+      "kind": "family",
+      "title": "Animali da sella e da soma",
+      "points": [
+        "Riservato: quadrupedi da sella o da soma",
+        "Dove: all'inizio della pista",
+        "Fascia rossa: fine dell'obbligo"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/116.gif",
+          "name": "Sella e soma"
+        },
+        {
+          "r2Key": "quiz/images/117.gif",
+          "name": "Fine sella e soma"
+        }
+      ],
+      "codes": [
+        "04035",
+        "04036"
+      ],
+      "claims": [
+        "as-obbligo",
+        "as-riservata",
+        "as-inizio",
+        "as-fine"
+      ]
+    },
+    {
+      "id": "alt-dogana-polizia-stazione",
+      "kind": "family",
+      "title": "Alt: dogana, polizia, stazione",
+      "points": [
+        "Dogana: devi fermarti al varco",
+        "Polizia: devi fermarti al posto di blocco",
+        "Stazione: devi fermarti per il pedaggio"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/118.gif",
+          "name": "Alt dogana"
+        },
+        {
+          "r2Key": "quiz/images/119.gif",
+          "name": "Alt polizia"
+        },
+        {
+          "r2Key": "quiz/images/120.gif",
+          "name": "Alt stazione"
+        }
+      ],
+      "codes": [
+        "04037",
+        "04038",
+        "04039"
+      ],
+      "claims": [
+        "alt-specifici",
+        "alt-dogana",
+        "alt-polizia",
+        "alt-stazione"
+      ]
+    },
+    {
+      "id": "le-3-cose-da-ricordare",
+      "kind": "recap",
+      "title": "Le 3 cose da ricordare",
+      "points": [
+        "Rotondo e blu: un obbligo da rispettare",
+        "Direzione obbligatoria: l'unica consentita",
+        "Fascia rossa: il limite minimo finisce"
+      ],
+      "claims": [
+        "do-obbligo-forma",
+        "do-obbligo-blu",
+        "do-unica",
+        "lm-fine",
+        "pp-fine"
+      ]
+    },
+    {
+      "id": "quiz-in-classe",
+      "kind": "quiz",
+      "title": "Quiz in classe"
+    }
+  ],
+  "claims": [
+    {
+      "id": "do-obbligo-forma",
+      "text": "I segnali di obbligo sono rotondi e impongono agli utenti uno specifico comportamento.",
+      "source": "reg-art-121",
+      "ref": "art. 121 c. 1",
+      "quote": "I segnali di obbligo sono di forma circolare ed impongono agli utenti uno specifico comportamento"
+    },
+    {
+      "id": "do-obbligo-blu",
+      "text": "I segnali di obbligo generico hanno fondo blu e simbolo bianco.",
+      "source": "reg-art-121",
+      "ref": "art. 121 c. 2",
+      "quote": "I segnali di obbligo si dividono in generici o specifici. Quelli generici hanno fondo blu e simbolo bianco"
+    },
+    {
+      "id": "alt-forma",
+      "text": "I segnali di obbligo sono rotondi; quelli specifici hanno fondo bianco, bordo rosso e simbolo nero.",
+      "source": "reg-art-121",
+      "ref": "art. 121 c. 1-2",
+      "quote": "I segnali di obbligo sono di forma circolare … quelli specifici hanno fondo bianco, bordo rosso e simbolo nero."
+    },
+    {
+      "id": "alt-specifici",
+      "text": "Alt - dogana, alt - polizia e alt - stazione sono i segnali di obbligo specifico.",
+      "source": "reg-art-123",
+      "ref": "art. 123 c. 1",
+      "quote": "I segnali di obbligo specifico sono: a) ALT - DOGANA b) ALT - POLIZIA c) ALT - STAZIONE."
+    },
+    {
+      "id": "do-generico",
+      "text": "La direzione obbligatoria è un segnale di obbligo generico.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 1 lett. a",
+      "quote": "I segnali di obbligo generico sono: a) DIREZIONE OBBLIGATORIA"
+    },
+    {
+      "id": "do-unica",
+      "text": "I segnali di direzione obbligatoria indicano al conducente l'unica direzione consentita.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 2",
+      "quote": "I segnali di DIREZIONE OBBLIGATORIA (figg. II.80/a, II.80/b, II.80/c, II.80/d e II.80/e) devono essere usati per indicare al conducente l'unica direzione consentita."
+    },
+    {
+      "id": "do-dove",
+      "text": "I segnali di direzione obbligatoria delle figure II.80/a, II.80/b e II.80/c si installano di norma nel punto in cui inizia l'obbligo dell'unica direzione.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 2",
+      "quote": "II.80/a, II.80/b e II.80/c sono installati di norma nel punto in cui ha inizio l'obbligo dell'unica direzione"
+    },
+    {
+      "id": "do-ostacolo",
+      "text": "Per l'obbligo di passare a sinistra o a destra di un ostacolo si usano invece i segnali di passaggio obbligatorio.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 4",
+      "quote": "I segnali di PASSAGGIO OBBLIGATORIO (figg. II.82/a, II.82/b) e di PASSAGGI CONSENTITI (fig. II.83) devono essere usati per indicare al conducente: i primi due l'obbligo di passaggio rispettivamente a sinistra o a destra di un ostacolo"
+    },
+    {
+      "id": "pdo-unica",
+      "text": "I segnali di direzione obbligatoria, comprese le figure II.80/d e II.80/e, indicano al conducente l'unica direzione consentita.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 2",
+      "quote": "I segnali di DIREZIONE OBBLIGATORIA (figg. II.80/a, II.80/b, II.80/c, II.80/d e II.80/e) devono essere usati per indicare al conducente l'unica direzione consentita."
+    },
+    {
+      "id": "pdo-prima",
+      "text": "I segnali delle figure II.80/a, II.80/b e II.80/c si installano di norma nel punto in cui inizia l'obbligo dell'unica direzione; quelli delle figure II.80/d e II.80/e di norma prima di quel punto, e possono avere un pannello modello II.1.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 2",
+      "quote": "II.80/a, II.80/b e II.80/c sono installati di norma nel punto in cui ha inizio l'obbligo dell'unica direzione … II.80/d e II.80/e sono installati di norma prima del punto in cui ha inizio l'obbligo dell'unica direzione, e possono essere integrati con pannelli modello II.1."
+    },
+    {
+      "id": "pdo-distanza",
+      "text": "Il pannello modello II.1 indica la distanza tra il segnale e il punto dal quale si applica la prescrizione.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 4",
+      "quote": "Il modello II.1 indica la DISTANZA … tra il segnale e l'inizio del punto pericoloso, del punto dal quale si applica la prescrizione"
+    },
+    {
+      "id": "pdo-categorie",
+      "text": "Un pannello integrativo può limitare l'efficacia di un segnale a talune categorie di utenti.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 1 lett. c",
+      "quote": "I segnali possono essere muniti di pannelli integrativi nei seguenti casi: … c) per limitare l'efficacia dei segnali a talune categorie di utenti"
+    },
+    {
+      "id": "dc-generico",
+      "text": "Le direzioni consentite sono un segnale di obbligo generico.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 1 lett. b",
+      "quote": "I segnali di obbligo generico sono: … b) DIREZIONI CONSENTITE"
+    },
+    {
+      "id": "dc-uniche",
+      "text": "I segnali di direzioni consentite indicano al conducente le uniche direzioni consentite e si installano di norma prima del punto in cui inizia l'obbligo.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 3",
+      "quote": "I segnali di DIREZIONI CONSENTITE (figg. II.81/a, II.81/b e II.81/c) devono essere usati per indicare al conducente le uniche direzioni consentite e sono installati di norma prima del punto in cui ha inizio l'obbligo."
+    },
+    {
+      "id": "dc-cantieri",
+      "text": "Nel tratto di strada che precede un cantiere si usano, dove previsti, anche i segnali di direzioni consentite.",
+      "source": "reg-art-31",
+      "ref": "art. 31 cc. 1, 3 lett. b",
+      "quote": "Gli accorgimenti necessari alla sicurezza e alla fluidità della circolazione nel tratto di strada che precede un cantiere … devono essere utilizzati, ove previsti, i seguenti segnali: … b) segnali di obbligo: … 3) direzioni consentite (figg. II.81/a, II.81/b, II.81/c)"
+    },
+    {
+      "id": "po-generico",
+      "text": "Passaggio obbligatorio e passaggi consentiti sono segnali di obbligo generico.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 1 lett. c",
+      "quote": "I segnali di obbligo generico sono: … c) PASSAGGIO OBBLIGATORIO O PASSAGGI CONSENTITI"
+    },
+    {
+      "id": "po-obbligo",
+      "text": "I segnali di passaggio obbligatorio indicano al conducente l'obbligo di passare a sinistra o a destra di un ostacolo, di un ingombro, di un salvagente, della testata di un'isola di traffico o di uno spartitraffico, oppure segnalano deviazioni per lavori stradali o altre cause.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 4",
+      "quote": "I segnali di PASSAGGIO OBBLIGATORIO (figg. II.82/a, II.82/b) e di PASSAGGI CONSENTITI (fig. II.83) devono essere usati per indicare al conducente: i primi due l'obbligo di passaggio rispettivamente a sinistra o a destra di un ostacolo, di un ingombro, di un salvagente, di una testata di isola di traffico o di uno spartitraffico posti sulla strada, ovvero per segnalare deviazioni in occasione di lavori stradali o per altre cause"
+    },
+    {
+      "id": "po-posizione",
+      "text": "Questi segnali si mettono sulla testata dell'isola di traffico, dello spartitraffico o del salvagente, oppure sull'ostacolo o sull'ingombro.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 5",
+      "quote": "I segnali di cui al comma 4 devono essere posti sulla testata dell'isola di traffico, dello spartitraffico, del salvagente, ovvero posizionati sull'ostacolo o sull'ingombro"
+    },
+    {
+      "id": "po-consentiti",
+      "text": "Il segnale di passaggi consentiti permette il passaggio da ambedue i lati dell'ostacolo.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 4",
+      "quote": "PASSAGGI CONSENTITI (fig. II.83) … il terzo consente il passaggio da ambedue i lati dell'ostacolo."
+    },
+    {
+      "id": "po-isola",
+      "text": "L'isola di traffico, o isola di canalizzazione, è una parte della strada delimitata e non transitabile che incanala le correnti di traffico.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 nn. 27-28",
+      "quote": "ISOLA DI CANALIZZAZIONE: parte della strada, opportunamente delimitata e non transitabile, destinata a incanalare le correnti di traffico. 28) ISOLA DI TRAFFICO: cfr. ISOLA DI CANALIZZAZIONE."
+    },
+    {
+      "id": "rot-generico",
+      "text": "La rotatoria è uno dei segnali di obbligo generico.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 1 lett. d",
+      "quote": "I segnali di obbligo generico sono: … d) ROTATORIA;"
+    },
+    {
+      "id": "rot-obbligo",
+      "text": "Il segnale di rotatoria indica ai conducenti l'obbligo di circolare secondo il verso indicato dalle frecce.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 6",
+      "quote": "Il segnale di ROTATORIA (fig. II.84) deve essere usato per indicare ai conducenti l'obbligo di circolare secondo il verso indicato dalle frecce."
+    },
+    {
+      "id": "rot-soglia",
+      "text": "Il segnale di rotatoria va collocato sulla soglia dell'area dove si svolge la circolazione rotatoria.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 6",
+      "quote": "Il segnale di ROTATORIA (fig. II.84) deve essere usato … Deve essere collocato sulla soglia dell'area ove si svolge la circolazione rotatoria."
+    },
+    {
+      "id": "rot-preavviso",
+      "text": "Sulle strade extraurbane il segnale di rotatoria è sempre preceduto dal segnale di preavviso di circolazione rotatoria.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 6",
+      "quote": "Il segnale di ROTATORIA (fig. II.84) deve essere usato … Sulle strade extraurbane è sempre preceduto dal segnale di PREAVVISO DI CIRCOLAZIONE ROTATORIA (fig. II.27)."
+    },
+    {
+      "id": "lm-generico",
+      "text": "Il limite minimo di velocità è uno dei segnali di obbligo generico.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 1 lett. e",
+      "quote": "I segnali di obbligo generico sono: … e) LIMITE MINIMO DI VELOCITÀ;"
+    },
+    {
+      "id": "lm-obbligo",
+      "text": "Il segnale limite minimo di velocità indica che i veicoli sulla strada, o sulle corsie soggette al segnale, devono osservare il limite minimo indicato.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 7",
+      "quote": "Il segnale LIMITE MINIMO DI VELOCITÀ (fig. II.85) deve essere usato per indicare che i veicoli circolanti sulla strada, o su una o più corsie di essa soggette al segnale, sono tenuti ad osservare il limite minimo indicato."
+    },
+    {
+      "id": "lm-lenti",
+      "text": "Con il segnale limite minimo di velocità, i veicoli che non possono raggiungere la velocità minima indicata non devono impegnare la strada o la parte soggetta al segnale.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 7",
+      "quote": "Il segnale LIMITE MINIMO DI VELOCITÀ (fig. II.85) deve essere usato … I veicoli non suscettibili di sviluppare la velocità minima indicata non devono impegnare la strada o la parte di essa soggetta a detto segnale."
+    },
+    {
+      "id": "lm-fine",
+      "text": "La fine dell'obbligo del limite minimo di velocità si indica con un segnale uguale barrato obliquamente da una fascia rossa.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 7",
+      "quote": "Il segnale LIMITE MINIMO DI VELOCITÀ (fig. II.85) deve essere usato … La fine dell'obbligo deve essere indicata con analogo segnale barrato obliquamente da una fascia rossa (fig. II.86)."
+    },
+    {
+      "id": "cat-generico",
+      "text": "Il segnale catene per neve obbligatorie è uno dei segnali di obbligo generico.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 1 lett. f",
+      "quote": "I segnali di obbligo generico sono: … f) CATENE PER NEVE OBBLIGATORIE;"
+    },
+    {
+      "id": "cat-obbligo",
+      "text": "Il segnale catene per neve obbligatorie indica l'obbligo di circolare, dal punto in cui è installato, con catene da neve o con pneumatici invernali.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 8",
+      "quote": "Il segnale CATENE PER NEVE OBBLIGATORIE (fig. II.87) deve essere usato per indicare l'obbligo di circolare, a partire dal punto di impianto del segnale, con catene da neve o con pneumatici invernali."
+    },
+    {
+      "id": "pp-categoria",
+      "text": "I segnali di circolazione riservata a determinate categorie di utenti sono segnali di obbligo generico; tra questi ci sono il percorso pedonale e la pista ciclabile.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 1 lett. g, c. 9 lett. a e b",
+      "quote": "I segnali di obbligo generico sono: … CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI. … Tali segnali sono: … il segnale PERCORSO PEDONALE (fig. II.88) … il segnale PISTA CICLABILE (fig. II.90)"
+    },
+    {
+      "id": "pp-riservata",
+      "text": "Questi segnali indicano che la strada o parte di essa è riservata alla sola categoria di utenti prevista, mentre è vietata alle altre.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 9",
+      "quote": "I segnali di CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI il cui simbolo è in essi contenuto indicano che la strada o parte di essa è riservata alla sola categoria di utenti prevista mentre è vietata alle altre"
+    },
+    {
+      "id": "pp-ciclabile",
+      "text": "Il segnale pista ciclabile si mette all'inizio di una pista, di una corsia o di un itinerario riservato alla circolazione dei velocipedi, e va ripetuto dopo ogni interruzione o dopo le intersezioni.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 9 lett. b",
+      "quote": "il segnale PISTA CICLABILE (fig. II.90) che deve essere posto all'inizio di una pista, di una corsia o di un itinerario riservato alla circolazione dei velocipedi. Deve essere ripetuto dopo ogni interruzione o dopo le intersezioni"
+    },
+    {
+      "id": "pp-fine",
+      "text": "La fine dell'obbligo di questi segnali si indica con lo stesso segnale barrato obliquamente da una fascia rossa.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 10",
+      "quote": "La fine dell'obbligo dei segnali di cui al comma 9 deve essere indicata con analogo segnale barrato obliquamente da una fascia rossa"
+    },
+    {
+      "id": "pc-segnali",
+      "text": "Pista ciclabile contigua al marciapiede e percorso pedonale e ciclabile sono segnali di circolazione riservata, che si mettono all'inizio di un percorso riservato ai pedoni e alla circolazione dei velocipedi.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 9 lett. c",
+      "quote": "Tali segnali sono: … il segnale PISTA CICLABILE CONTIGUA AL MARCIAPIEDE (fig. II.92/a) e PERCORSO PEDONALE E CICLABILE (fig. II.92/b) che deve essere posto all'inizio di un percorso riservato ai pedoni e alla circolazione dei velocipedi"
+    },
+    {
+      "id": "pc-riservata",
+      "text": "I segnali di circolazione riservata indicano che la strada o parte di essa è riservata alla sola categoria di utenti prevista, mentre è vietata alle altre.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 9",
+      "quote": "I segnali di CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI il cui simbolo è in essi contenuto indicano che la strada o parte di essa è riservata alla sola categoria di utenti prevista mentre è vietata alle altre"
+    },
+    {
+      "id": "pc-fine",
+      "text": "La fine dell'obbligo di questi segnali si indica con lo stesso segnale barrato obliquamente da una fascia rossa.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 10",
+      "quote": "La fine dell'obbligo dei segnali di cui al comma 9 deve essere indicata con analogo segnale barrato obliquamente da una fascia rossa"
+    },
+    {
+      "id": "pc-velocipedi",
+      "text": "I velocipedi sono i veicoli con due o più ruote a propulsione esclusivamente muscolare, per mezzo di pedali.",
+      "source": "cds-art-50",
+      "ref": "art. 50 c. 1",
+      "quote": "I velocipedi sono i veicoli con due ruote o più ruote funzionanti a propulsione esclusivamente muscolare, per mezzo di pedali"
+    },
+    {
+      "id": "as-obbligo",
+      "text": "Il segnale percorso riservato ai quadrupedi da soma o da sella è un segnale di obbligo generico di circolazione riservata.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 1 lett. g, c. 9 lett. d",
+      "quote": "I segnali di obbligo generico sono: … CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI. … Tali segnali sono: … il segnale PERCORSO RISERVATO AI QUADRUPEDI DA SOMA O DA SELLA (fig. II.94)"
+    },
+    {
+      "id": "as-riservata",
+      "text": "Questi segnali indicano che la strada o parte di essa è riservata alla sola categoria di utenti prevista, mentre è vietata alle altre.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 9",
+      "quote": "I segnali di CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI il cui simbolo è in essi contenuto indicano che la strada o parte di essa è riservata alla sola categoria di utenti prevista mentre è vietata alle altre"
+    },
+    {
+      "id": "as-inizio",
+      "text": "Il segnale percorso riservato ai quadrupedi da soma o da sella si mette all'inizio di una pista o di un passaggio particolare.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 9 lett. d",
+      "quote": "il segnale PERCORSO RISERVATO AI QUADRUPEDI DA SOMA O DA SELLA (fig. II.94) che deve essere posto all'inizio di una pista o di un passaggio particolare"
+    },
+    {
+      "id": "as-fine",
+      "text": "La fine dell'obbligo di questi segnali si indica con lo stesso segnale barrato obliquamente da una fascia rossa.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 10",
+      "quote": "La fine dell'obbligo dei segnali di cui al comma 9 deve essere indicata con analogo segnale barrato obliquamente da una fascia rossa"
+    },
+    {
+      "id": "alt-dogana",
+      "text": "Il segnale alt - dogana segnala un varco doganale al quale è obbligatorio fermarsi.",
+      "source": "reg-art-123",
+      "ref": "art. 123 c. 2",
+      "quote": "Il segnale ALT - DOGANA (fig. II.96) deve essere posto per segnalare un varco doganale al quale è obbligatorio fermarsi."
+    },
+    {
+      "id": "alt-polizia",
+      "text": "Il segnale alt - polizia segnala un posto di blocco stradale istituito da organi di polizia al quale è obbligatorio fermarsi.",
+      "source": "reg-art-123",
+      "ref": "art. 123 c. 3",
+      "quote": "Il segnale ALT - POLIZIA (fig. II.98) deve essere posto per segnalare un posto di blocco stradale istituito da organi di polizia al quale è obbligatorio fermarsi."
+    },
+    {
+      "id": "alt-stazione",
+      "text": "Il segnale alt - stazione si mette sulle autostrade e agli accessi controllati per segnalare una stazione dove è obbligatorio fermarsi per pagare il pedaggio.",
+      "source": "reg-art-123",
+      "ref": "art. 123 c. 4",
+      "quote": "Il segnale ALT - STAZIONE (fig. II.99) deve essere posto sulle autostrade e in corrispondenza degli accessi controllati per segnalare una stazione dove è obbligatorio fermarsi per le operazioni di pedaggio."
+    }
+  ]
+}

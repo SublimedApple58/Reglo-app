@@ -1,0 +1,132 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "uso-e-variazione-delle-corsie",
+  "checkedAt": "2026-12-18T22:08:28.269Z",
+  "blocksHash": "684ed33bdeb3829ee425519242ca54a8589998eb3c82a71883bd94b6f6ba24e5",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 46,
+    "total": 46,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 10,
+    "total": 10,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 19",
+        "quote": "Il segnale USO CORSIE (figg. da II.337 a II.340) indica le modalità per l'utilizzo delle singole corsie costituenti la carreggiata ovvero disponibili nel senso di marcia.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "cor-uso"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 20",
+        "quote": "Il segnale VARIAZIONE CORSIE DISPONIBILI deve essere usato per segnalare una variazione del numero delle corsie disponibili nel senso di marcia in riduzione (figg. II.341 e II.343) ed in aumento (figg. II.342 e II.344).",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "cor-variazione"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 1 e 20",
+        "quote": "pannello integrativo modello II.1, indicante la distanza in metri tra il segnale e il luogo indicato. … Il segnale VARIAZIONE CORSIE DISPONIBILI deve essere usato per segnalare una variazione del numero delle corsie disponibili nel senso di marcia … Il segnale di preavviso, costituito da analogo segnale completo di pannello modello II.1",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "cor-pannello"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-78",
+        "ref": "art. 78 c. 2",
+        "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo, fatte salve le eccezioni espressamente previste: … a) verde: per le autostrade o per avviare ad esse; … b) blu: per le strade extraurbane o per avviare ad esse; … c) bianco: per le strade urbane",
+        "textHash": "ec5790b0f15f4b81577ebfabc23a10644b65d49c84c63f79ecbc58fe955d8212",
+        "found": true,
+        "claim": "cor-colori"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-117",
+        "ref": "art. 117 c. 1 lett. i",
+        "quote": "il segnale TRANSITO VIETATO AI VEICOLI DI MASSA A PIENO CARICO SUPERIORE A 3,5 t indicata dalla carta di circolazione (fig. II.60/a) non adibiti al trasporto di persone",
+        "textHash": "a56748f0b3cc7e3e49b606fd31ee0c766d7f2ad964bd93db71547e0656079bff",
+        "found": true,
+        "claim": "cor-35t"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 7",
+        "quote": "Il segnale LIMITE MINIMO DI VELOCITÀ (fig. II.85) deve essere usato per indicare che i veicoli circolanti sulla strada, o su una o più corsie di essa soggette al segnale, sono tenuti ad osservare il limite minimo indicato. I veicoli non suscettibili di sviluppare la velocità minima indicata non devono impegnare la strada o la parte di essa soggetta a detto segnale.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "cor-minima"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 1",
+        "quote": "la velocità massima non può superare i 130 km/h per le autostrade",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true,
+        "claim": "cor-130"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-7",
+        "ref": "art. 7 c. 1 lett. i",
+        "quote": "Nei centri abitati i comuni possono, con ordinanza del sindaco: … i) riservare strade o singole corsie alla circolazione dei veicoli adibiti a servizi pubblici di trasporto",
+        "textHash": "a21b5cdfcb89602f36f32f88b536f1a398ca341b20a53d1667f4f6b7ed49cc73",
+        "found": true,
+        "claim": "cor-bus"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-140",
+        "ref": "art. 140 c. 6",
+        "quote": "Le corsie riservate, qualora non protette da elementi in elevazione sulla pavimentazione, sono separate dalle altre corsie di marcia mediante due strisce continue affiancate, una bianca di 12 cm di larghezza ed una gialla di 30 cm, distanziate tra loro di 12 cm; la striscia gialla deve essere posta sul lato della corsia riservata",
+        "textHash": "21d8d4b4da51b3b4aa19786c7fae6fbbef6987d3ffecc5d15f25b4e95626f06a",
+        "found": true,
+        "claim": "cor-gialla"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 14,
+    "total": 14,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2720 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 26760,
+    "outputTokens": 4464,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1854
+  }
+}

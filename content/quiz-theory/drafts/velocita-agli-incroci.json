@@ -2,8 +2,8 @@
   "topicSlug": "velocita-agli-incroci",
   "chapterNumber": 11,
   "title": "Avere la precedenza non vuol dire correre",
-  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
-  "inputs": "CdS artt. 141 e 145 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; le domande ministeriali del codice 11016 per la responsabilità in caso di incidente e i limiti in Europa (senza norma salvata). Nessuna spiegazione di terzi.",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 141, 142 e 145 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali del codice 11016 per la responsabilità in caso di incidente e i limiti in Europa (senza norma salvata). Nessuna spiegazione di terzi.",
   "basis": "law",
   "programRefs": [
     {
@@ -12,52 +12,81 @@
       "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
     }
   ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "vi-prudenza",
+      "text": "Avvicinandosi a un incrocio i conducenti devono usare la massima prudenza per evitare incidenti.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 1",
+      "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
+    },
+    {
+      "id": "vi-regolare",
+      "text": "Il conducente deve regolare la velocità vicino agli incroci.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "In particolare, il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni"
+    },
+    {
+      "id": "vi-precedenza",
+      "text": "Quando due veicoli stanno per impegnare un incrocio si deve dare la precedenza a chi viene da destra, salvo diversa segnalazione.",
+      "source": "cds-art-145",
+      "ref": "art. 145 c. 2",
+      "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione."
+    },
+    {
+      "id": "vi-limiti-italia",
+      "text": "In Italia la velocità massima non può superare 130 km/h in autostrada, 110 km/h sulle extraurbane principali e 90 km/h sulle extraurbane secondarie.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali, i 90 km/h per le strade extraurbane secondarie"
+    }
+  ],
   "blocks": [
     {
       "type": "text",
-      "text": "Avere la precedenza a un incrocio non ti autorizza ad attraversarlo veloce. Anche chi ha la precedenza deve rallentare e fare attenzione."
-    },
-    {
-      "type": "rule",
-      "text": "Avvicinandosi a un'intersezione, i conducenti devono usare la massima prudenza per evitare incidenti.",
-      "source": {
-        "source": "cds-art-145",
-        "ref": "CdS art. 145 c. 1",
-        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Il conducente deve regolare la velocità in prossimità delle intersezioni.",
-      "source": {
-        "source": "cds-art-141",
-        "ref": "CdS art. 141 c. 3",
-        "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni"
-      }
+      "text": "Avere la precedenza a un incrocio vuol dire che gli altri devono lasciarti passare. Non vuol dire che puoi attraversarlo veloce. Quando ti avvicini a un incrocio devi usare la massima prudenza e regolare la velocità, chiunque abbia la precedenza."
     },
     {
       "type": "text",
-      "text": "Quindi anche con il diritto di precedenza hai l'obbligo di moderare la velocità quando attraversi un incrocio."
+      "text": "Quindi anche con il diritto di precedenza hai l'obbligo di moderare la velocità. Pensa a chi esce da una strada laterale senza vederti, o a chi sbaglia la precedenza: se vai piano hai il tempo di frenare."
+    },
+    {
+      "type": "text",
+      "text": "Un esempio: sei sulla strada principale e a destra c'è un incrocio con lo stop. Un'auto si affaccia e non si ferma del tutto. Se arrivi piano la vedi in tempo e ti fermi; se arrivi forte, la precedenza scritta sul cartello non ti evita l'urto."
     },
     {
       "type": "heading",
-      "text": "Se succede un incidente"
+      "text": "Se c'è un incidente"
     },
     {
       "type": "text",
-      "text": "Se attraversi un incrocio ad alta velocità, anche avendo la precedenza, e c'è un incidente, non si può escludere un concorso di colpa: la responsabilità può essere anche tua."
+      "text": "Se attraversi un incrocio ad alta velocità e c'è un incidente, avere la precedenza non ti mette al riparo: non si può escludere un concorso di colpa, cioè una parte della responsabilità può essere tua."
     },
     {
-      "type": "quizTrap",
-      "text": "Falso che chi ha la precedenza e passa forte sia del tutto privo di responsabilità. Falso che la colpa sia solo di chi arrivava dalla strada senza precedenza, o di chi è entrato per primo nell'incrocio."
+      "type": "text",
+      "text": "Non è vero che la colpa è tutta di chi arrivava dalla strada senza precedenza, e nemmeno che conta chi è entrato per primo nell'incrocio: si guarda come ha guidato ciascuno."
     },
     {
       "type": "heading",
-      "text": "In Europa"
+      "text": "Guidare in Europa"
     },
     {
       "type": "text",
-      "text": "I limiti massimi di velocità su autostrade e strade extraurbane non sono uguali in tutti gli Stati d'Europa: quando guidi all'estero, informati sui limiti del Paese."
+      "text": "I limiti di velocità su autostrade e strade extraurbane non sono uguali in tutti gli Stati d'Europa. Quelli italiani, 130, 110 e 90, valgono in Italia: prima di guidare all'estero informati sui limiti del Paese."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Anche con la precedenza, all'incrocio rallenti.",
+        "Se passi forte e c'è un incidente, puoi avere anche tu una parte di colpa.",
+        "In Europa ogni Stato ha i suoi limiti: non sono gli stessi ovunque."
+      ]
     }
   ]
 }

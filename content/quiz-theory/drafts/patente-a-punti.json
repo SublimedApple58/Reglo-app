@@ -1,0 +1,145 @@
+{
+  "topicSlug": "patente-a-punti",
+  "chapterNumber": 20,
+  "title": "La patente a punti",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 126-bis (snapshot Normattiva, senza la tabella dei punteggi); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 20016, 20017 per le singole infrazioni che tolgono punti e per il doppio dei punti nei primi tre anni della patente B, che lo snapshot non contiene. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "pp-venti",
+      "text": "Al rilascio della patente viene attribuito un punteggio di venti punti.",
+      "source": "cds-art-126-bis",
+      "ref": "art. 126-bis c. 1",
+      "quote": "All'atto del rilascio della patente viene attribuito un punteggio di venti punti."
+    },
+    {
+      "id": "pp-decurtazioni",
+      "text": "Il punteggio subisce decurtazioni, nella misura indicata nella tabella allegata, per la violazione di una delle norme per le quali è prevista la sospensione della patente oppure di una delle norme di comportamento indicate nella tabella.",
+      "source": "cds-art-126-bis",
+      "ref": "art. 126-bis c. 1",
+      "quote": "Tale punteggio, annotato nell'anagrafe nazionale degli abilitati alla guida di cui agli articoli 225 e 226, subisce decurtazioni, nella misura indicata nella tabella allegata, a seguito della comunicazione all'anagrafe di cui sopra della violazione di una delle norme per le quali è prevista la sanzione amministrativa accessoria della sospensione della patente ovvero di una tra le norme di comportamento di cui al titolo V, indicate nella tabella medesima."
+    },
+    {
+      "id": "pp-quindici",
+      "text": "Se si accertano contemporaneamente più violazioni che tolgono punti, si possono togliere al massimo quindici punti; questo limite non vale nei casi in cui è prevista la sospensione o la revoca della patente.",
+      "source": "cds-art-126-bis",
+      "ref": "art. 126-bis c. 1-bis",
+      "quote": "Qualora vengano accertate contemporaneamente più violazioni delle norme di cui al comma 1 possono essere decurtati un massimo di quindici punti. Le disposizioni del presente comma non si applicano nei casi in cui è prevista la sospensione o la revoca della patente."
+    },
+    {
+      "id": "pp-corsi",
+      "text": "Salvo i casi del comma 5 e purché il punteggio non sia esaurito, la frequenza ai corsi di aggiornamento organizzati dalle autoscuole o da soggetti autorizzati consente di riacquistare sei punti; i punti si riacquistano all'esito di una prova d'esame.",
+      "source": "cds-art-126-bis",
+      "ref": "art. 126-bis c. 4",
+      "quote": "Fatti salvi i casi previsti dal comma 5 e purché il punteggio non sia esaurito, la frequenza ai corsi di aggiornamento, organizzati dalle autoscuole ovvero da soggetti pubblici o privati a ciò autorizzati dal Dipartimento per i trasporti terrestri, consente di riacquistare sei punti. … La riacquisizione di punti avviene all'esito di una prova di esame."
+    },
+    {
+      "id": "pp-corsi-pro",
+      "text": "Per chi ha il certificato di abilitazione professionale insieme alla patente B, C, C+E, D o D+E, specifici corsi di aggiornamento consentono di recuperare 9 punti.",
+      "source": "cds-art-126-bis",
+      "ref": "art. 126-bis c. 4",
+      "quote": "Per i titolari di certificato di abilitazione professionale e unitamente di patente B, C, C+E, D, D+E, la frequenza di specifici corsi di aggiornamento consente di recuperare 9 punti."
+    },
+    {
+      "id": "pp-due-anni",
+      "text": "Salvo la perdita totale del punteggio, due anni senza violazioni di norme di comportamento che tolgono punti riportano al punteggio iniziale completo, entro il limite di venti punti.",
+      "source": "cds-art-126-bis",
+      "ref": "art. 126-bis c. 5",
+      "quote": "Salvo il caso di perdita totale del punteggio di cui al comma 6, la mancanza, per il periodo di due anni, di violazioni di una norma di comportamento da cui derivi la decurtazione del punteggio, determina l'attribuzione del completo punteggio iniziale, entro il limite dei venti punti."
+    },
+    {
+      "id": "pp-bonus",
+      "text": "Chi ha almeno venti punti, dopo due anni senza violazioni di norme di comportamento che tolgono punti, riceve un credito di due punti, fino a un massimo di dieci punti.",
+      "source": "cds-art-126-bis",
+      "ref": "art. 126-bis c. 5",
+      "quote": "Per i titolari di patente con almeno venti punti, la mancanza, per il periodo di due anni, della violazione di una norma di comportamento da cui derivi la decurtazione del punteggio, determina l'attribuzione di un credito di due punti, fino a un massimo di dieci punti."
+    },
+    {
+      "id": "pp-zero",
+      "text": "Alla perdita totale del punteggio il titolare deve sottoporsi all'esame di idoneità tecnica, e viene disposta la revisione della patente.",
+      "source": "cds-art-126-bis",
+      "ref": "art. 126-bis c. 6",
+      "quote": "Alla perdita totale del punteggio, il titolare della patente deve sottoporsi all'esame di idoneità tecnica di cui all'articolo 128. … dispone la revisione della patente di guida."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Quando prendi la patente ricevi 20 punti. Non sono un premio: sono un saldo che scende quando commetti certe infrazioni e che puoi far risalire guidando bene."
+    },
+    {
+      "type": "heading",
+      "text": "Quando li perdi"
+    },
+    {
+      "type": "text",
+      "text": "Non ogni infrazione toglie punti, e nemmeno solo quelle che portano alla sospensione. Li perdi per le violazioni che prevedono la sospensione e per le norme di comportamento elencate in una tabella apposita, che dice quanti punti vale ciascuna."
+    },
+    {
+      "type": "text",
+      "text": "Tolgono punti, per esempio: andare più di 10 km/h oltre il limite di velocità, alcuni errori nel sorpasso, usare il telefono senza auricolare o viva voce, non portare il casco o tenerlo slacciato, non rispettare la distanza di sicurezza se ne nasce un incidente."
+    },
+    {
+      "type": "text",
+      "text": "Ancora: non accendere le luci quando servono o usarle male, viaggiare in sovraccarico o con più persone del consentito, guidare senza le lenti prescritte, circolare sulla corsia di emergenza in autostrada quando non è permesso."
+    },
+    {
+      "type": "text",
+      "text": "Non tolgono punti, invece: lasciare l'auto davanti a un passo carrabile, lasciare a casa i documenti del veicolo, cioè carta di circolazione e certificato di proprietà, guidare un'auto di un altro proprietario, gareggiare su una pista privata."
+    },
+    {
+      "type": "text",
+      "text": "E non tolgono punti le cose che non sono infrazioni: andare in autostrada con la patente B presa da meno di sei mesi, guidare con la patente C un'auto con otto posti, circolare in un giorno festivo con un autocarro carico sotto le 3,5 tonnellate."
+    },
+    {
+      "type": "heading",
+      "text": "Quanti ne perdi"
+    },
+    {
+      "type": "text",
+      "text": "Se ti contestano insieme più violazioni, puoi perdere al massimo 15 punti. Questo tetto però salta se tra quelle violazioni c'è un caso di sospensione o di revoca."
+    },
+    {
+      "type": "text",
+      "text": "Se hai la patente B da meno di tre anni, le infrazioni ti costano il doppio dei punti, non il triplo. Conta da quanto tempo hai la patente, non la potenza del mezzo: una moto o un'auto potente non raddoppiano i punti."
+    },
+    {
+      "type": "heading",
+      "text": "Come li recuperi"
+    },
+    {
+      "type": "text",
+      "text": "Se non hai esaurito i punti, puoi fare un corso di aggiornamento in autoscuola: superata la prova d'esame finale, recuperi 6 punti. I 9 punti spettano solo con i corsi per chi ha anche il certificato di abilitazione professionale."
+    },
+    {
+      "type": "text",
+      "text": "Se per due anni non commetti violazioni che tolgono punti e ne hai meno di 20, torni a 20, non di più. Se ne hai già 20, ogni due anni senza violazioni ricevi 2 punti in più, fino a un bonus di 10."
+    },
+    {
+      "type": "text",
+      "text": "Se arrivi a zero punti, devi rifare l'esame: la patente va in revisione."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Si parte da 20 punti, non da 30.",
+        "Più violazioni insieme: al massimo 15 punti, tranne se c'è sospensione o revoca.",
+        "Due anni puliti riportano a 20, non a 30; il corso dà 6 punti.",
+        "Patente B da meno di tre anni: punti doppi, non tripli."
+      ]
+    }
+  ]
+}

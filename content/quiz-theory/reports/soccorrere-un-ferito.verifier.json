@@ -1,0 +1,132 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:15:21.230Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 6794,
+    "outputTokens": 1365,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0648
+  },
+  "answers": [
+    {
+      "id": 97528,
+      "answer": "V",
+      "evidence": "Soccorrere un ferito non è solo un dovere morale: la legge te lo chiede."
+    },
+    {
+      "id": 97529,
+      "answer": "V",
+      "evidence": "aiutarlo subito può salvargli la vita"
+    },
+    {
+      "id": 97530,
+      "answer": "V",
+      "evidence": "aiutarlo subito può salvargli la vita ed evitare che si faccia ancora più male"
+    },
+    {
+      "id": 97531,
+      "answer": "F",
+      "evidence": "Soccorrere un ferito non è solo un dovere morale: la legge te lo chiede."
+    },
+    {
+      "id": 97532,
+      "answer": "F",
+      "evidence": "e non solo quando l'incidente ti sembra grave"
+    },
+    {
+      "id": 97533,
+      "answer": "F",
+      "evidence": "Non sono una scusa nemmeno il traffico che rallenta"
+    },
+    {
+      "id": 97534,
+      "answer": "F",
+      "evidence": "Non tocca soltanto a medici e infermieri"
+    },
+    {
+      "id": 97535,
+      "answer": "F",
+      "evidence": "Non sono una scusa nemmeno il traffico che rallenta o la paura per te: prima metti in sicurezza te stesso e la scena, poi aiuti."
+    },
+    {
+      "id": 97536,
+      "answer": "V",
+      "evidence": "Il primo soccorso serve a tenere in vita il ferito con interventi semplici e immediati"
+    },
+    {
+      "id": 97537,
+      "answer": "V",
+      "evidence": "ad assisterlo come meglio puoi finché arriva il soccorso medico"
+    },
+    {
+      "id": 97538,
+      "answer": "V",
+      "evidence": "Evita che il ferito subisca altri danni o gesti sbagliati."
+    },
+    {
+      "id": 97539,
+      "answer": "V",
+      "evidence": "Evita che il ferito subisca altri danni o gesti sbagliati."
+    },
+    {
+      "id": 97540,
+      "answer": "F",
+      "evidence": "Non serve a sapere come è successo l'incidente"
+    },
+    {
+      "id": 97541,
+      "answer": "F",
+      "evidence": "Non lo sposti per forza: lo allontani solo se dove si trova corre un pericolo."
+    },
+    {
+      "id": 97542,
+      "answer": "F",
+      "evidence": "Non devi aspettare la polizia per toccarlo e aiutarlo"
+    },
+    {
+      "id": 97609,
+      "answer": "V",
+      "evidence": "Per prima cosa guarda bene la situazione: auto che arrivano, fumo, benzina a terra. Proteggi i feriti da questi pericoli"
+    },
+    {
+      "id": 97610,
+      "answer": "V",
+      "evidence": "Aiuti secondo quello che sai e puoi fare, senza decisioni da medico: niente farmaci."
+    },
+    {
+      "id": 97611,
+      "answer": "V",
+      "evidence": "Aiuti secondo quello che sai e puoi fare"
+    },
+    {
+      "id": 97612,
+      "answer": "F",
+      "evidence": "Andartene subito dal posto è proprio quello che non devi fare."
+    },
+    {
+      "id": 97613,
+      "answer": "F",
+      "evidence": "non resti fermo ad aspettare i soccorsi senza fare niente"
+    },
+    {
+      "id": 97614,
+      "answer": "F",
+      "evidence": "Non serve a sapere come è successo l'incidente, né a chiedergli nome e cognome."
+    },
+    {
+      "id": 97615,
+      "answer": "F",
+      "evidence": "senza decisioni da medico: niente farmaci"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

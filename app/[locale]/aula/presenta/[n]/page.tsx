@@ -12,12 +12,15 @@ export default async function Page({
   searchParams,
 }: {
   params: Promise<{ locale: string; n: string }>;
-  searchParams: Promise<{ tema?: string; slide?: string; passo?: string }>;
+  searchParams: Promise<{ tema?: string; slide?: string; passo?: string; versione?: string }>;
 }) {
   const [{ locale, n }, sp] = await Promise.all([params, searchParams]);
   const res = await pageContext(locale);
   if ("closed" in res) return <AulaClosed message={res.closed} />;
-  const pres = await livePresentation(res.ctx.companyId, Number(n), sp.tema ?? null).catch(() => null);
+  // `?versione=testo`: la presentazione di prima, generata dal testo di studio (piano 008, per tornare indietro).
+  const pres = await livePresentation(res.ctx.companyId, Number(n), sp.tema ?? null, {
+    format: sp.versione === "testo" ? "testo" : undefined,
+  }).catch(() => null);
   if (!pres) notFound();
   const base = `/${locale}/aula/argomenti/${n}`;
   return (

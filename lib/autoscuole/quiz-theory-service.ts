@@ -3,6 +3,8 @@ import "server-only";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/db/prisma";
 import { getSignedAssetUrl } from "@/lib/storage/r2";
+import { lessonFigureUrl } from "@/lib/aula/lesson-figures";
+import { distinctTopicCovers, topicCoverScene } from "@/lib/aula/topic-covers";
 import type { TheoryBlock } from "@/lib/autoscuole/quiz-theory-blocks";
 import {
   argumentKey,
@@ -47,12 +49,13 @@ const TOPIC_LIST_SELECT = (companyId: string) =>
   }) satisfies Prisma.QuizTheoryTopicSelect;
 
 /** Prima immagine (segnale o figura) del contenuto che l'autoscuola vede: la miniatura del tema. */
-async function topicCovers(companyId: string, topicIds: string[]) {
-  if (topicIds.length === 0) return new Map<string, string | null>();
+async function topicCovers(companyId: string, chapterNumber: number, topics: { id: string; slug: string }[]) {
+  if (topics.length === 0) return new Map<string, string | null>();
   const rows = await prisma.quizTheoryTopic.findMany({
-    where: { id: { in: topicIds } },
+    where: { id: { in: topics.map((t) => t.id) } },
     select: {
       id: true,
+      slug: true,
       publishedVersion: { select: { id: true, blocks: true, sourceRefs: true, publishedAt: true } },
       companyCopies: {
         where: { companyId },
@@ -60,12 +63,19 @@ async function topicCovers(companyId: string, topicIds: string[]) {
       },
     },
   });
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  // Le figure di ogni tema, nell'ordine dei temi: la miniatura è la prima non già usata (piano 009).
+  const figures = topics.map((t) => {
+    const r = byId.get(t.id);
+    const resolved = r ? resolveTopicContent(r.publishedVersion, r.companyCopies[0] ?? null) : null;
+    const keys = (resolved?.blocks ?? []).flatMap((b) => (b.type === "sign" || b.type === "image") && b.r2Key ? [b.r2Key] : []);
+    return { id: t.id, slug: t.slug, figures: [...new Set(keys)] };
+  });
+  const chosen = distinctTopicCovers(figures, (slug) => topicCoverScene(chapterNumber, slug));
   const entries = await Promise.all(
-    rows.map(async (r) => {
-      const resolved = resolveTopicContent(r.publishedVersion, r.companyCopies[0] ?? null);
-      const first = resolved?.blocks.find((b) => b.type === "sign" || b.type === "image");
-      const key = first && (first.type === "sign" || first.type === "image") ? first.r2Key : null;
-      return [r.id, key ? await getSignedAssetUrl(key) : null] as const;
+    figures.map(async (t) => {
+      const key = chosen.get(t.id) ?? null;
+      return [t.id, key ? await lessonFigureUrl(key) : null] as const;
     }),
   );
   return new Map(entries);
@@ -193,7 +203,8 @@ export async function theoryChapter(actor: QuizActor, chapterNumber: number) {
   const list = topics.filter((t) => t.kind === "TOPIC");
   const covers = await topicCovers(
     actor.companyId,
-    list.map((t) => t.id),
+    chapterNumber,
+    list.map((t) => ({ id: t.id, slug: t.slug })),
   );
 
   return {
@@ -208,6 +219,8 @@ export async function theoryChapter(actor: QuizActor, chapterNumber: number) {
       customized: t.companyCopies.length > 0,
       progress: topicProgress(t.arguments, progress),
       coverUrl: covers.get(t.id) ?? null,
+      // Senza figura: il fotogramma di una scena di Aula (mai miniature vuote).
+      coverScene: covers.get(t.id) ? null : topicCoverScene(chapterNumber, t.slug),
     })),
   };
 }
@@ -243,7 +256,7 @@ async function renderTopic(actor: QuizActor, topicId: string) {
       },
       companyCopies: {
         where: { companyId: actor.companyId },
-        select: { blocks: true, baseVersionId: true, updatedAt: true },
+        select: { blocks: true, baseVersionId: true, updatedAt: true, baseVersion: { select: { sourceRefs: true } } },
       },
     },
   });
@@ -272,7 +285,7 @@ async function renderTopic(actor: QuizActor, topicId: string) {
   const blocks: TheoryBlockView[] = await Promise.all(
     resolved.blocks.map(async (b): Promise<TheoryBlockView> => {
       if (b.type === "image" || b.type === "sign") {
-        return { ...b, imageUrl: await getSignedAssetUrl(b.r2Key) };
+        return { ...b, imageUrl: await lessonFigureUrl(b.r2Key) };
       }
       if (b.type === "quizRef") {
         const q = questionById.get(b.questionId);
@@ -301,6 +314,8 @@ async function renderTopic(actor: QuizActor, topicId: string) {
     baseChanged: resolved.baseChanged,
     updatedAt: resolved.updatedAt?.toISOString() ?? null,
     blocks,
+    /** Citazioni per le «Fonti» (regole e affermazioni `claims`), solo di fonti esistenti. */
+    quotes: resolved.quotes.filter((q) => sourceById.has(q.sourceId)),
     sources: resolved.sourceIds.flatMap((id) => {
       const s = sourceById.get(id);
       return s
@@ -436,7 +451,7 @@ const RESOLVE_SELECT = (companyId: string) =>
     publishedVersion: { select: { id: true, blocks: true, sourceRefs: true, publishedAt: true } },
     companyCopies: {
       where: { companyId },
-      select: { blocks: true, baseVersionId: true, updatedAt: true },
+      select: { blocks: true, baseVersionId: true, updatedAt: true, baseVersion: { select: { sourceRefs: true } } },
     },
   }) satisfies Prisma.QuizTheoryTopicSelect;
 

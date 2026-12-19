@@ -1,256 +1,275 @@
 {
-  "model": "openai:gpt-5.5-2026-04-23/verifier-v3",
-  "checkedAt": "2026-12-17T00:04:24.296Z",
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T17:23:23.286Z",
   "usage": {
-    "calls": 5,
-    "inputTokens": 7737,
-    "outputTokens": 3479
+    "calls": 3,
+    "inputTokens": 20136,
+    "outputTokens": 3798,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1433
   },
   "answers": [
     {
       "id": 91970,
       "answer": "V",
-      "evidence": "Il segnale bambini presegnala luoghi frequentati da fanciulli, come scuole, giardini pubblici, campi di gioco e altri posti che li attirano."
+      "evidence": "Lo trovi vicino a posti frequentati da bambini: una scuola, un giardino pubblico, un campo da gioco."
     },
     {
       "id": 91971,
       "answer": "V",
-      "evidence": "Il segnale bambini presegnala luoghi frequentati da fanciulli, come scuole, giardini pubblici, campi di gioco e altri posti che li attirano."
+      "evidence": "Lo trovi vicino a posti frequentati da bambini: una scuola, un giardino pubblico, un campo da gioco."
     },
     {
       "id": 91972,
       "answer": "V",
-      "evidence": "Il segnale bambini presegnala luoghi frequentati da fanciulli, come scuole, giardini pubblici, campi di gioco e altri posti che li attirano."
+      "evidence": "Ti avvisa che più avanti ci sono luoghi frequentati da bambini"
     },
     {
       "id": 91973,
       "answer": "V",
-      "evidence": "Sono segnali di pericolo: triangolo con il vertice in alto e bordo rosso."
+      "evidence": "Questi segnali di pericolo ti dicono che più avanti può succedere"
     },
     {
       "id": 91974,
       "answer": "V",
-      "evidence": "Il segnale bambini presegnala luoghi frequentati da fanciulli, come scuole, giardini pubblici, campi di gioco e altri posti che li attirano."
+      "evidence": "Lo trovi vicino a posti frequentati da bambini: una scuola, un giardino pubblico, un campo da gioco."
     },
     {
       "id": 91975,
       "answer": "V",
-      "evidence": "Circola a velocità moderata e presta particolare attenzione: ci possono essere bambini."
+      "evidence": "lì regola la velocità | Rallenta e guarda bene"
     },
     {
       "id": 91976,
       "answer": "V",
-      "evidence": "I bambini si muovono in modo imprevedibile e possono fare cose imprudenti, come correre in strada."
+      "evidence": "possono scattare in strada senza guardare"
     },
     {
       "id": 91977,
       "answer": "F",
-      "evidence": "Il segnale bambini avvisa e basta: non vieta il transito ai veicoli a motore né ai bambini non accompagnati, nemmeno all'uscita da scuola, e non mette un limite di 30 km/h."
+      "evidence": "Non vietano niente a nessuno: niente divieti di transito"
     },
     {
       "id": 91978,
       "answer": "F",
-      "evidence": "Non indica un attraversamento pedonale, un percorso pedonale, la fine di un viale per bambini o la fermata dello scuolabus, e non si mette dietro lo scuolabus."
+      "evidence": "Non annuncia strisce pedonali, un percorso pedonale, un viale per bambini o la fermata dello scuolabus"
     },
     {
       "id": 91979,
       "answer": "F",
-      "evidence": "Non indica un attraversamento pedonale, un percorso pedonale, la fine di un viale per bambini o la fermata dello scuolabus, e non si mette dietro lo scuolabus."
+      "evidence": "Non annuncia strisce pedonali, un percorso pedonale, un viale per bambini o la fermata dello scuolabus"
     },
     {
       "id": 91980,
       "answer": "F",
-      "evidence": "Non indica un attraversamento pedonale, un percorso pedonale, la fine di un viale per bambini o la fermata dello scuolabus, e non si mette dietro lo scuolabus."
+      "evidence": "Non annuncia strisce pedonali, un percorso pedonale, un viale per bambini"
     },
     {
       "id": 91981,
       "answer": "F",
-      "evidence": "Il segnale bambini avvisa e basta: non vieta il transito ai veicoli a motore né ai bambini non accompagnati, nemmeno all'uscita da scuola, e non mette un limite di 30 km/h."
+      "evidence": "Il segnale non vieta di passare all'uscita da scuola"
     },
     {
       "id": 91982,
       "answer": "F",
-      "evidence": "Non indica un attraversamento pedonale, un percorso pedonale, la fine di un viale per bambini o la fermata dello scuolabus, e non si mette dietro lo scuolabus."
+      "evidence": "Non annuncia strisce pedonali, un percorso pedonale, un viale per bambini o la fermata dello scuolabus"
     },
     {
       "id": 91983,
       "answer": "F",
-      "evidence": "Non indica un attraversamento pedonale, un percorso pedonale, la fine di un viale per bambini o la fermata dello scuolabus, e non si mette dietro lo scuolabus."
+      "evidence": "e non sta sul retro dello scuolabus"
     },
     {
       "id": 91984,
       "answer": "V",
-      "evidence": "Circola a velocità moderata e presta particolare attenzione: ci possono essere bambini."
+      "evidence": "Rallenta e guarda bene, anche i bambini sul marciapiede"
     },
     {
       "id": 91985,
       "answer": "V",
-      "evidence": "Circola a velocità moderata e presta particolare attenzione: ci possono essere bambini. | Guarda anche i bambini sui marciapiedi, non solo quelli sulla carreggiata."
+      "evidence": "Rallenta e guarda bene, anche i bambini sul marciapiede"
     },
     {
       "id": 91986,
       "answer": "V",
-      "evidence": "I bambini si muovono in modo imprevedibile e possono fare cose imprudenti, come correre in strada."
+      "evidence": "possono scattare in strada senza guardare"
     },
     {
       "id": 91987,
       "answer": "V",
-      "evidence": "Se un veicolo si è fermato per far attraversare dei bambini, non sorpassarlo."
+      "evidence": "Se un'auto si ferma per far attraversare dei bambini, non sorpassarla."
     },
     {
       "id": 91988,
       "answer": "F",
-      "evidence": "Guarda anche i bambini sui marciapiedi, non solo quelli sulla carreggiata."
+      "evidence": "Guarda anche i bambini sul marciapiede, non solo quelli in strada."
     },
     {
       "id": 91989,
       "answer": "F",
-      "evidence": "non vieta il transito ai veicoli a motore né ai bambini non accompagnati, nemmeno all'uscita da scuola"
+      "evidence": "Il segnale non vieta di passare all'uscita da scuola"
     },
     {
       "id": 91990,
       "answer": "F",
-      "evidence": "non mette un limite di 30 km/h"
+      "evidence": "non fissa i 30 km/h: la velocità giusta la scegli tu"
     },
     {
       "id": 91991,
       "answer": "V",
-      "evidence": "Segnale: Animali domestici vaganti (la mucca) | presegnalano che ci si avvicina a un tratto di strada dove è probabile che gli animali attraversino"
+      "evidence": "Ti avvisa di un tratto dove è probabile che animali domestici attraversino."
     },
     {
       "id": 91992,
       "answer": "V",
-      "evidence": "Il conducente deve ridurre la velocità e, occorrendo, anche fermarsi quando gli animali sulla strada, al suo avvicinarsi, danno segni di spavento."
+      "evidence": "Se si spaventano al tuo arrivo, riduci la velocità e, se serve, fermati."
     },
     {
       "id": 91993,
       "answer": "V",
-      "evidence": "rallenta, e se serve fermati, anche quando gli animali non si spostano o attraversano di colpo."
+      "evidence": "Se un animale si spaventa, non si sposta o attraversa all'improvviso, fermati se serve."
     },
     {
       "id": 91994,
       "answer": "V",
-      "evidence": "Con la mucca: sulla carreggiata possono esserci animali domestici liberi, che vagano o attraversano."
+      "evidence": "La mucca: animali domestici liberi che possono vagare o attraversare."
     },
     {
       "id": 91995,
       "answer": "V",
-      "evidence": "Con la mucca: sulla carreggiata possono esserci animali domestici liberi, che vagano o attraversano."
+      "evidence": "Ti avvisa di un tratto dove è probabile che animali domestici attraversino."
     },
     {
       "id": 91996,
       "answer": "F",
-      "evidence": "Non è obbligatorio suonare il clacson ripetutamente per allontanare gli animali"
+      "evidence": "Niente colpi di clacson ripetuti e niente marcia in mezzo alla strada."
     },
     {
       "id": 91997,
       "answer": "F",
-      "evidence": "I segnali non indicano zone di pascolo con divieto di transito"
+      "evidence": "Non annuncia carri trainati da animali, un'area riservata agli animali, un pascolo"
     },
     {
       "id": 91998,
       "answer": "F",
-      "evidence": "I segnali non indicano zone di pascolo con divieto di transito, strade o aree riservate agli animali"
+      "evidence": "Non annuncia carri trainati da animali, un'area riservata agli animali"
     },
     {
       "id": 91999,
       "answer": "F",
-      "evidence": "I segnali non indicano zone di pascolo con divieto di transito, strade o aree riservate agli animali, veicoli a trazione animale"
+      "evidence": "Non annuncia carri trainati da animali"
     },
     {
       "id": 92000,
       "answer": "F",
-      "evidence": "I segnali non indicano zone di pascolo con divieto di transito, strade o aree riservate agli animali, veicoli a trazione animale, fattorie, zoo safari o l'ingresso di un parco nazionale"
+      "evidence": "un pascolo, una fattoria, uno zoo safari o un parco"
     },
     {
       "id": 92001,
       "answer": "V",
-      "evidence": "Con il cervo che salta: animali selvatici che possono attraversare la strada all'improvviso."
+      "evidence": "Ti avvisa di un tratto dove è probabile che animali selvatici attraversino."
     },
     {
       "id": 92002,
       "answer": "V",
-      "evidence": "Il conducente deve ridurre la velocità e, occorrendo, anche fermarsi quando gli animali sulla strada, al suo avvicinarsi, danno segni di spavento."
+      "evidence": "Se si spaventano al tuo arrivo, riduci la velocità e, se serve, fermati."
     },
     {
       "id": 92003,
       "answer": "V",
-      "evidence": "Vale per tutti e due i segnali: rallenta, e se serve fermati, anche quando gli animali non si spostano o attraversano di colpo."
+      "evidence": "Se un animale si spaventa, non si sposta o attraversa all'improvviso, fermati se serve."
     },
     {
       "id": 92004,
       "answer": "V",
-      "evidence": "Questi segnali avvisano che sulla strada possono comparire all'improvviso bambini o animali. | Segnale: Animali selvatici vaganti (il cervo)"
+      "evidence": "animali selvatici che possono sbucare di colpo sulla carreggiata"
     },
     {
       "id": 92005,
       "answer": "V",
-      "evidence": "Con il cervo che salta: animali selvatici che possono attraversare la strada all'improvviso."
+      "evidence": "animali selvatici che possono sbucare di colpo sulla carreggiata"
     },
     {
       "id": 92006,
       "answer": "V",
-      "evidence": "Con il cervo che salta: animali selvatici che possono attraversare la strada all'improvviso. Rallenta per non urtarli."
+      "evidence": "Rallenta per non urtarli."
     },
     {
       "id": 92007,
       "answer": "F",
-      "evidence": "Non è obbligatorio suonare il clacson ripetutamente per allontanare gli animali"
+      "evidence": "Niente colpi di clacson ripetuti"
     },
     {
       "id": 92008,
       "answer": "F",
-      "evidence": "I segnali non indicano zone di pascolo con divieto di transito, strade o aree riservate agli animali"
+      "evidence": "Non annuncia carri trainati da animali, un'area riservata agli animali"
     },
     {
       "id": 92009,
       "answer": "F",
-      "evidence": "non bisogna marciare al centro della strada"
+      "evidence": "niente marcia in mezzo alla strada"
     },
     {
       "id": 92010,
       "answer": "F",
-      "evidence": "non sono riservati ai veicoli a quattro ruote motrici"
+      "evidence": "Non vietano niente a nessuno: niente divieti di transito"
     },
     {
       "id": 92011,
       "answer": "F",
-      "evidence": "I segnali non indicano zone di pascolo con divieto di transito, strade o aree riservate agli animali, veicoli a trazione animale, fattorie, zoo safari o l'ingresso di un parco nazionale"
+      "evidence": "una fattoria, uno zoo safari o un parco"
     },
     {
       "id": 92012,
       "answer": "F",
-      "evidence": "I segnali non indicano zone di pascolo con divieto di transito, strade o aree riservate agli animali, veicoli a trazione animale, fattorie, zoo safari o l'ingresso di un parco nazionale"
+      "evidence": "una fattoria, uno zoo safari o un parco"
     }
   ],
   "support": [
     {
-      "index": 1,
+      "index": 1000,
       "supported": true,
       "note": ""
     },
     {
-      "index": 4,
+      "index": 1001,
       "supported": true,
       "note": ""
     },
     {
-      "index": 5,
+      "index": 1002,
       "supported": true,
       "note": ""
     },
     {
-      "index": 7,
+      "index": 1003,
       "supported": true,
       "note": ""
     },
     {
-      "index": 10,
+      "index": 1004,
       "supported": true,
       "note": ""
     },
     {
-      "index": 15,
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
       "supported": true,
       "note": ""
     }

@@ -761,7 +761,8 @@
   display: grid;
   place-items: center;
 }
-.slideImg img {
+.slideImg img,
+.slideImg svg.qfig {
   max-width: 78%;
   max-height: 78%;
   object-fit: contain;
@@ -3360,4 +3361,1036 @@
 .rvAns[data-right] {
   background: var(--lime-soft);
   color: var(--lime-ink);
+}
+
+/* ── Lezione in aula (piano 008, fase 4): 1:1 con le anteprime approvate ──── */
+.endBtns {
+  display: flex;
+  gap: 1.4cqw;
+  margin-top: 6cqh;
+}
+.endBtn {
+  transition:
+    transform 160ms var(--ease),
+    background-color 200ms var(--ease);
+}
+.endBtn:active {
+  transform: scale(0.97);
+}
+.lessonCover {
+  justify-content: center;
+}
+.lessonCover h1 {
+  font-size: 6cqw;
+}
+.lessonCover .slideText {
+  font-size: 2.8cqw;
+  color: var(--ink2);
+}
+.lessonPoints li {
+  font-size: 2.6cqw;
+  line-height: 1.3;
+}
+.lessonImgs .slideImg figcaption {
+  line-height: 1.3;
+  min-height: 2.6em;
+}
+/* Slide di solo testo (nota di Tiziano 19/12): mai un paragrafo in alto e il
+   resto vuoto. Senza figura il blocco va al centro, testo più grande; con una
+   scena del tema il fotogramma fermo sta accanto al testo. */
+.lessonSolo {
+  justify-content: center;
+  padding-bottom: 12cqh;
+}
+.lessonSolo h1 {
+  font-size: 5.2cqw;
+}
+.lessonSolo .slideTexts {
+  margin-top: 4.5cqh;
+  max-width: 70cqw;
+}
+.lessonSolo .slideText {
+  font-size: 3.1cqw;
+  line-height: 1.32;
+}
+.lessonSide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42cqw;
+  align-items: center;
+  column-gap: 5cqw;
+}
+.lessonSideText h1:only-child {
+  font-size: 5.2cqw;
+}
+.lessonSideText .slideTexts {
+  margin-top: 4cqh;
+  max-width: none;
+}
+.lessonSideText .slideText {
+  font-size: 2.7cqw;
+  line-height: 1.34;
+}
+.lessonSideArt {
+  aspect-ratio: 1;
+  width: 100%;
+  max-height: 78cqh;
+  justify-self: end;
+  border-radius: 1.6cqw;
+  overflow: hidden;
+  background: #f7f7f7;
+}
+
+/* Con la scena: la slide sfuma e la scena entra al suo posto. */
+.lessonAway {
+  /* l'animazione d'entrata coprirebbe la transizione: qui si spegne */
+  animation: none;
+  opacity: 0;
+  transform: scale(0.985);
+  transition:
+    opacity 260ms var(--ease),
+    transform 260ms var(--ease);
+  pointer-events: none;
+}
+.lessonScene {
+  animation: slideIn 300ms var(--ease) both;
+}
+/* Fonti della slide (foglio dai comandi): la frase della legge. */
+.srcRow + .srcRow {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.srcTitle {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+}
+.srcQuote {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink2);
+}
+.srcQuote b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ── Scene della strada con i segnali (piano 008, fase 4) ───────────────── */
+.sceneEdgeThin {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 5;
+}
+.sceneRough {
+  fill: #d9d6d1;
+}
+.scenePothole {
+  fill: #c4c0b9;
+}
+.sceneBump {
+  fill: #d6d3ce;
+}
+.sceneBumpLine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6;
+  stroke-dasharray: 18 14;
+}
+.sceneSignPole {
+  fill: none;
+  stroke: #9a9a9a;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.sceneSignTri {
+  fill: #fff;
+  stroke: #d8382b;
+  stroke-width: 11;
+  stroke-linejoin: round;
+}
+.sceneSignInk {
+  fill: #222;
+}
+.sceneSignArm {
+  fill: #fff;
+  stroke: #d8382b;
+  stroke-width: 5;
+}
+.sceneSignPanel {
+  fill: #fff;
+  stroke: #cfcfcf;
+  stroke-width: 2;
+}
+.sceneSignRedFill {
+  fill: #d8382b;
+}
+.sceneSignText {
+  font-size: 24px;
+  font-weight: 600;
+  fill: #222;
+}
+/* Le misure entrano al loro passo: dissolvenza e piccolo assestamento. */
+.sceneMeasure {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition:
+    opacity 420ms var(--ease),
+    transform 420ms var(--ease);
+}
+.sceneMeasureOn {
+  opacity: 1;
+  transform: none;
+}
+.sceneMeasureLine {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.sceneMeasurePill {
+  fill: var(--ink);
+}
+.sceneMeasureText {
+  font-size: 30px;
+  font-weight: 600;
+  fill: #fff;
+}
+
+/* ── Pianta della strada (piano 008, fase 5) ─────────────────────────────── */
+.scenePlanVerge {
+  fill: #e3e0da;
+}
+.scenePlanLine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6;
+}
+.scenePlanZebra {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 70;
+  stroke-dasharray: 16 16;
+}
+/* La zona del passo: lime pieno (colore brand) finché è protagonista, poi solo il bordo. Mai blu, mai a contatto col nero. */
+.scenePlanZone {
+  fill: var(--lime);
+  fill-opacity: 0;
+  stroke: var(--lime-ink);
+  stroke-opacity: 0;
+  stroke-width: 5;
+  transition:
+    fill-opacity 450ms var(--ease),
+    stroke-opacity 450ms var(--ease);
+}
+.scenePlanZoneOn {
+  stroke-opacity: 0.4;
+}
+.scenePlanZoneNow {
+  fill-opacity: 0.92;
+  stroke-opacity: 0.75;
+}
+.scenePlanLabel {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  translate: 0 8px;
+  transition:
+    opacity 420ms var(--ease),
+    translate 420ms var(--ease);
+}
+.scenePlanLabelOn {
+  opacity: 1;
+  translate: 0 0;
+}
+.scenePlanPill {
+  fill: #fff;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.18));
+  transition: fill 450ms var(--ease);
+}
+.scenePlanText {
+  font-size: 26px;
+  font-weight: 600;
+  fill: var(--ink);
+  transition: fill 450ms var(--ease);
+}
+.scenePlanLabelNow .scenePlanPill {
+  fill: var(--lime);
+}
+.scenePlanLabelNow .scenePlanText {
+  fill: var(--lime-ink);
+}
+
+/* ── Schede dei punti senza figure (piano 008, fase 5) ───────────────────── */
+/* Schede compatte: alte quanto il contenuto (niente metà vuota), centrate nello spazio sotto il titolo. */
+.lessonCards {
+  flex: none;
+  min-height: 0;
+  margin: auto 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  align-items: stretch;
+  gap: 2cqw;
+}
+.lessonCard {
+  background: #f7f7f7;
+  border-radius: 2cqw;
+  padding: 2.8cqw 2.8cqw 3.2cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 3cqh;
+  min-height: 0;
+}
+.lessonCardN {
+  font-size: 1.5cqw;
+  font-weight: 600;
+  color: var(--ink2);
+}
+.lessonCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2cqh;
+}
+.lessonCardBody strong {
+  font-size: 3.4cqw;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.lessonCardBody span {
+  font-size: 2.3cqw;
+  line-height: 1.3;
+  color: var(--ink2);
+}
+.lessonCardBody .lessonCardSolo {
+  font-size: 2.8cqw;
+  line-height: 1.22;
+}
+
+/* Segnale sulla pianta: compare al suo passo. */
+.scenePlanSign {
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity 300ms var(--ease),
+    transform 300ms var(--ease);
+}
+.scenePlanSignOn {
+  opacity: 1;
+  transform: none;
+}
+
+/* Segnali rotondi di divieto disegnati nella scena (figura ministeriale). */
+.sceneSignRing {
+  fill: #fff;
+  stroke: #d8382b;
+  stroke-width: 10;
+}
+.sceneSignWhite {
+  fill: #fff;
+}
+.sceneSignBlue {
+  fill: #1f3fbf;
+}
+
+/* ── Fari e frecce delle scene (piano 008, argomento 18) ─────────────────── */
+/* Luce calda che sfuma: vicino al veicolo piena, in fondo trasparente. Mai blu, mai lime. */
+.sceneBeamNear {
+  stop-color: #ffd24a;
+  stop-opacity: 0.85;
+}
+.sceneBeamFar {
+  stop-color: #ffe08a;
+  stop-opacity: 0;
+}
+.sceneBeam {
+  opacity: 0;
+  transition:
+    transform 700ms var(--ease),
+    opacity 450ms var(--ease);
+}
+.sceneBeamOn {
+  opacity: 1;
+}
+.sceneBlinkDot {
+  fill: #f59e0b;
+  stroke: #fff;
+  stroke-width: 3;
+}
+.sceneBlinkGlow {
+  fill: #f59e0b;
+  opacity: 0.28;
+}
+/* Lampeggio: acceso e spento a scatti, come le frecce vere (circa 1,5 al secondo). */
+.sceneBlink {
+  animation: sceneBlink 680ms steps(1, end) infinite;
+}
+@keyframes sceneBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ── Auto vista da dietro (argomento 18) ─────────────────────────────────── */
+.rearTyre {
+  fill: #3a3a3a;
+}
+.rearGlass {
+  fill: #c9ced4;
+}
+.rearLine {
+  fill: #b9b9b9;
+}
+.rearOff {
+  fill: #b8645c;
+}
+.rearRed {
+  fill: #e5372a;
+}
+.rearGlow {
+  fill: #ff4a3a;
+  filter: blur(14px);
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: 1.5;
+}
+.rearLamp {
+  opacity: 0;
+  transition: opacity 600ms var(--ease);
+}
+.rearLampOn {
+  opacity: 1;
+}
+.rearWash {
+  opacity: 0;
+  transition: opacity 700ms var(--ease);
+}
+.rearWashOn {
+  opacity: 0.9;
+}
+.rearPlate {
+  fill: #e6e6e6;
+  stroke: #9a9a9a;
+  stroke-width: 2;
+}
+.rearPlateLight {
+  fill: #fff7d6;
+  opacity: 0.85;
+}
+.rearPlateText {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  fill: var(--ink);
+}
+
+/* ── Posto in auto e motociclista (argomento 19) ─────────────────────────── */
+.seatPillar {
+  fill: none;
+  stroke: #c4c4c4;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.seatDash {
+  fill: #d4d4d4;
+}
+.seatShell {
+  fill: #ffffff;
+  stroke: #b9b9b9;
+  stroke-width: 3;
+}
+.seatHeadrest {
+  transition: translate 700ms var(--ease);
+}
+.seatHeadrestOn {
+  stroke: var(--ink);
+}
+.seatBody {
+  fill: #cfc9c3;
+}
+.seatLimb {
+  fill: none;
+  stroke: #cfc9c3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.seatColumn {
+  fill: none;
+  stroke: #9a9a9a;
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+.seatWheel {
+  fill: none;
+  stroke: #4a4a4a;
+  stroke-width: 16;
+}
+.seatChild {
+  fill: #ffffff;
+  stroke: #9a9a9a;
+  stroke-width: 4;
+}
+.seatBelt {
+  fill: none;
+  stroke: #3a3a3a;
+  stroke-width: 16;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 900ms var(--ease);
+}
+.seatBeltOn {
+  stroke-dashoffset: 0;
+}
+.seatAirbag {
+  opacity: 0;
+  scale: 0.2;
+  transform-box: fill-box;
+  transform-origin: 80% 60%;
+  transition:
+    opacity 260ms var(--ease),
+    scale 420ms var(--ease);
+}
+.seatAirbagOn {
+  opacity: 1;
+  scale: 1;
+}
+.seatAirbagFill {
+  fill: #f7f7f7;
+  stroke: #b9b9b9;
+  stroke-width: 4;
+}
+.seatAirbagRisk {
+  fill: rgba(229, 55, 42, 0.1);
+  stroke: #e5372a;
+  stroke-width: 5;
+  stroke-dasharray: 16 12;
+}
+.seatOffPill {
+  fill: #ffffff;
+  stroke: #9a9a9a;
+  stroke-width: 3;
+}
+.seatOffText {
+  font-size: 22px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+.riderGear {
+  opacity: 0;
+  translate: 0 -14px;
+  transition:
+    opacity 500ms var(--ease),
+    translate 600ms var(--ease);
+}
+.docItem {
+  opacity: 0.22;
+  transition: opacity 500ms var(--ease);
+}
+.docItemOn {
+  opacity: 1;
+}
+.riderGearOn {
+  opacity: 1;
+  translate: 0 0;
+}
+.riderJacket {
+  fill: #57534e;
+}
+.riderJacketArm {
+  fill: none;
+  stroke: #57534e;
+  stroke-width: 58;
+  stroke-linecap: round;
+}
+.riderPad {
+  fill: #78716c;
+  stroke: #a8a29e;
+  stroke-width: 3;
+}
+.riderSeam {
+  fill: none;
+  stroke: #a8a29e;
+  stroke-width: 4;
+}
+.riderDark {
+  fill: #3f3a36;
+}
+.riderHelmet {
+  fill: #ffffff;
+  stroke: #4a4a4a;
+  stroke-width: 6;
+}
+.riderVisor {
+  fill: #3a3a3a;
+}
+
+/* ── Scena ferma come miniatura di un tema ───────────────────────────────── */
+.sceneStill {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sceneStill .sceneBoard {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+}
+.sceneStill .scenePlanLabel,
+.sceneStill .sceneTrack {
+  display: none;
+}
+.sceneStill .sceneCarIn {
+  animation: none;
+}
+
+/* ── Cartelli dei limiti e tachimetro (argomento 11) ─────────────────────── */
+.limitDisc {
+  fill: #ffffff;
+  stroke: #cfcfcf;
+  stroke-width: 3;
+}
+.limitRing {
+  fill: none;
+  stroke: #d8382b;
+}
+.limitText {
+  font-weight: 700;
+  fill: #222222;
+  letter-spacing: -2px;
+}
+.dialFace {
+  fill: #ffffff;
+  stroke: #d6d6d6;
+  stroke-width: 6;
+}
+.dialTick {
+  stroke: #5a5a5a;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.dialNum {
+  font-size: 34px;
+  font-weight: 600;
+  fill: #5a5a5a;
+}
+.dialNeedle {
+  transition: transform 900ms var(--ease);
+}
+.dialNeedleLine {
+  stroke: #d8382b;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+.dialHub {
+  fill: #222222;
+}
+
+/* ── Patente e documenti (argomento 20) ──────────────────────────────────── */
+.licCard {
+  fill: #f6dde6;
+  stroke: #dcb3c3;
+  stroke-width: 4;
+}
+.licTitle {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  fill: #8a5468;
+}
+.licPhoto {
+  fill: #ebc7d4;
+}
+.licFace {
+  fill: #c99aab;
+}
+.licLine {
+  fill: #e5bccb;
+}
+.licCat {
+  fill: #fbeef3;
+  stroke: #e2c0cd;
+  stroke-width: 3;
+  transition: fill 500ms var(--ease), stroke 500ms var(--ease);
+}
+.licCatOn {
+  fill: #222222;
+  stroke: #222222;
+}
+.licCatText {
+  font-size: 30px;
+  font-weight: 700;
+  fill: #b9899a;
+  transition: fill 500ms var(--ease);
+}
+.licCatTextOn {
+  fill: #ffffff;
+}
+.licBadge {
+  fill: #ffffff;
+  stroke: #222222;
+  stroke-width: 6;
+}
+.licBadgeNum {
+  font-size: 96px;
+  font-weight: 700;
+  fill: #222222;
+  letter-spacing: -3px;
+}
+.licBadgeSub {
+  font-size: 34px;
+  font-weight: 600;
+  fill: #5a5a5a;
+}
+.licCalTop {
+  fill: #d8382b;
+}
+.licVan {
+  fill: #ffffff;
+  stroke: #4a4a4a;
+  stroke-width: 6;
+}
+.licWheel {
+  fill: #3a3a3a;
+}
+.licHitch {
+  stroke: #4a4a4a;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.licStamp {
+  opacity: 0;
+  scale: 1.25;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 260ms var(--ease),
+    scale 380ms var(--ease);
+}
+.licStampOn {
+  opacity: 1;
+  scale: 1;
+}
+.licStampBox {
+  fill: rgba(255, 255, 255, 0.86);
+  stroke: #d8382b;
+  stroke-width: 10;
+}
+.licStampText {
+  font-size: 70px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  fill: #d8382b;
+}
+.docPaper {
+  fill: #ffffff;
+  stroke: #cfcfcf;
+  stroke-width: 4;
+}
+.docInk {
+  fill: #5a5a5a;
+}
+.docLine {
+  fill: #e3e3e3;
+}
+.docPlate {
+  font-size: 66px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  fill: #222222;
+}
+
+/* Argomento 21: il tempo sulla pianta. Strati sempre montati, in dissolvenza. */
+.weather {
+  opacity: 0;
+  transition: opacity 700ms var(--ease);
+}
+.weatherOn {
+  opacity: 1;
+}
+.rainWash {
+  fill: #1f2933;
+  opacity: 0.06;
+}
+.rainDrop {
+  stroke: #8a95a0;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.rainFall {
+  animation: rainFall 900ms linear infinite;
+}
+@keyframes rainFall {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-8px, 1000px);
+  }
+}
+.fogNear {
+  stop-color: #fff;
+  stop-opacity: 0.05;
+}
+.fogMid {
+  stop-color: #fff;
+  stop-opacity: 0.72;
+}
+.fogFar {
+  stop-color: #fff;
+  stop-opacity: 0.96;
+}
+.snowCover {
+  fill: #fff;
+  opacity: 0.32;
+}
+.snowFlake {
+  fill: #fff;
+  stroke: #d6d6d6;
+  stroke-width: 1.5;
+}
+.snowFall {
+  animation: snowFall 6s linear infinite;
+}
+@keyframes snowFall {
+  from {
+    transform: translate(0, -40px);
+  }
+  to {
+    transform: translate(20px, 40px);
+  }
+}
+.scenePuddle {
+  fill: #9aa3ab;
+  opacity: 0.55;
+}
+.sceneIce {
+  fill: #f4f6f7;
+  stroke: #b9c0c6;
+  stroke-width: 3;
+}
+.sceneTriangle {
+  fill: #d8382b;
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.sceneTriangleIn {
+  fill: #fff;
+}
+.sceneTriangleFoot {
+  stroke: #484848;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+/* Argomento 22: il ferito disteso. Busto e gambe ruotano senza scatti. */
+.patientPart {
+  transition: transform 900ms var(--ease);
+}
+.patientProp {
+  fill: #e4e0dc;
+  stroke: #c4beb8;
+  stroke-width: 3;
+}
+.patientBlanket {
+  fill: #8a8580;
+  opacity: 0.92;
+}
+.patientWound {
+  fill: #d8382b;
+}
+.patientGauze {
+  fill: #fff;
+  stroke: #d6d6d6;
+  stroke-width: 3;
+}
+.patientHand {
+  fill: #c9b8a6;
+  stroke: #8a7a6a;
+  stroke-width: 3;
+}
+.patientFinger {
+  fill: none;
+  stroke: #8a7a6a;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.patientBreath {
+  animation: patientBreath 2.6s var(--ease) infinite;
+}
+@keyframes patientBreath {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  45% {
+    transform: scaleY(1.09);
+  }
+}
+
+/* Fumo dallo scarico (argomento 24): sbuffi che si allargano e svaniscono. */
+.smoke {
+  opacity: 0;
+  transition: opacity 500ms var(--ease);
+}
+.smokeOn {
+  opacity: 1;
+}
+.smokePuff {
+  fill: #bdbdbd;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: smokeDrift 1.65s linear infinite;
+  transition: fill 500ms var(--ease);
+}
+.smokeDark .smokePuff {
+  fill: #3a3a3a;
+}
+@keyframes smokeDrift {
+  0% {
+    transform: translateY(0) scale(0.45);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(95px) scale(2.3);
+    opacity: 0;
+  }
+}
+
+/* Sospensione vista di lato (argomento 25): la carrozzeria e la molla si muovono insieme. */
+.suspTyre {
+  fill: #3a3a3a;
+}
+.suspHub {
+  fill: #cfcfcf;
+}
+.suspCoil {
+  fill: none;
+  stroke: #8a8a8a;
+  stroke-width: 9;
+  stroke-linejoin: round;
+}
+.suspDamper {
+  fill: #6a6a6a;
+  transition: fill 500ms var(--ease);
+}
+.suspDamperWorn {
+  fill: #d8382b;
+}
+.suspCheck {
+  fill: none;
+  stroke: var(--lime-ink);
+  stroke-width: 6;
+}
+.suspBody,
+.suspSpring {
+  transform-box: view-box;
+}
+.suspBody.suspGood {
+  animation: suspBodyGood 1100ms var(--ease) 300ms both;
+}
+.suspSpring.suspGood {
+  animation: suspSpringGood 1100ms var(--ease) 300ms both;
+}
+.suspBody.suspWorn {
+  animation: suspBodyWorn 2600ms linear 300ms both;
+}
+.suspSpring.suspWorn {
+  animation: suspSpringWorn 2600ms linear 300ms both;
+}
+@keyframes suspBodyGood {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(-40px); }
+  70% { transform: translateY(6px); }
+  100% { transform: translateY(0); }
+}
+@keyframes suspSpringGood {
+  0% { transform: scaleY(1); }
+  35% { transform: scaleY(1.235); }
+  70% { transform: scaleY(0.965); }
+  100% { transform: scaleY(1); }
+}
+@keyframes suspBodyWorn {
+  0% { transform: translateY(0); }
+  12% { transform: translateY(-60px); }
+  27% { transform: translateY(40px); }
+  42% { transform: translateY(-35px); }
+  57% { transform: translateY(25px); }
+  72% { transform: translateY(-15px); }
+  86% { transform: translateY(8px); }
+  100% { transform: translateY(0); }
+}
+@keyframes suspSpringWorn {
+  0% { transform: scaleY(1); }
+  12% { transform: scaleY(1.353); }
+  27% { transform: scaleY(0.765); }
+  42% { transform: scaleY(1.206); }
+  57% { transform: scaleY(0.853); }
+  72% { transform: scaleY(1.088); }
+  86% { transform: scaleY(0.953); }
+  100% { transform: scaleY(1); }
+}
+
+
+/* Figura del ministero inquadrata sul disegno (piano 009): l'SVG non ha una
+   misura sua, sta fisso dentro la casella e non ne decide l'altezza. */
+.slideImg > div {
+  position: relative;
+}
+.slideImg svg.qfig {
+  position: absolute;
+  inset: 11%;
+  width: 78%;
+  height: 78%;
+}
+svg.sceneFigure {
+  padding: 1.2%;
+  box-sizing: border-box;
+}
+/* Segnale col pannello o figura A/B (piano 009): la casella cresce più delle
+   altre e la figura la riempie, così pannelli e scritte si leggono. */
+.slideImgWide {
+  flex-grow: 1.7;
+  max-width: 48cqw;
+}
+.slideImgWide svg.qfig {
+  inset: 5%;
+  width: 90%;
+  height: 90%;
+}
+/* Accanto alle caselle larghe, quelle normali non si stringono fino a mandare a capo la didascalia. */
+.slideImg:not(.slideImgWide) {
+  min-width: min(16cqw, 100%);
+}
+/* Rotatoria (piano 009): la corona arriva fino agli angoli, la figura si stringe
+   per non coprirla (il disegno è già ritagliato e resta leggibile). */
+.sceneFigure.sceneFigCompact {
+  width: 26%;
+  height: 26%;
+}
+.sceneFigBR.sceneFigCompact {
+  right: 2.5%;
+  bottom: 2.5%;
+}
+/* La portiera che si apre (piano 009). */
+.sceneDoor {
+  transform-origin: 0 0;
+  transition: transform 500ms var(--ease);
+}
+/* Chi soccorre (piano 009): stesso stile del ferito, un tono più scuro per distinguerlo. */
+.rescuerLimb {
+  fill: none;
+  stroke: #8f877f;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rescuerHead {
+  fill: #8f877f;
 }

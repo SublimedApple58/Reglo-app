@@ -1,0 +1,569 @@
+{
+  "chapterNumber": 20,
+  "title": "Patenti di guida, punti e documenti",
+  "generatedBy": "pipeline:claude-opus-5-5/aula-v1",
+  "slides": [
+    {
+      "id": "copertina",
+      "kind": "cover",
+      "title": "Patenti di guida, punti e documenti",
+      "text": "Quale patente per quale veicolo, i punti e i documenti da avere con sé."
+    },
+    {
+      "id": "documenti",
+      "kind": "concept",
+      "title": "I documenti da avere con te",
+      "points": [
+        "Carta di circolazione",
+        "Patente valida per la categoria",
+        "Certificato di assicurazione"
+      ],
+      "scene": "scena:20-documenti",
+      "codes": [
+        "20001"
+      ],
+      "claims": [
+        "dt-a-bordo"
+      ]
+    },
+    {
+      "id": "targhe",
+      "kind": "family",
+      "title": "Le targhe",
+      "points": [
+        "Auto: davanti e dietro",
+        "Moto e rimorchi: la targa dietro",
+        "Niente sigle che creano equivoco"
+      ],
+      "codes": [
+        "20002"
+      ],
+      "claims": [
+        "dt-targhe",
+        "dt-equivoco"
+      ]
+    },
+    {
+      "id": "esercitazioni",
+      "kind": "family",
+      "title": "Esercitazioni e triangolo",
+      "points": [
+        "Contrassegno «P»: per esercitazioni ed esami",
+        "Autoscuola: la scritta «scuola guida»",
+        "Triangolo: il segnale mobile di pericolo a bordo"
+      ],
+      "codes": [
+        "20003"
+      ],
+      "claims": [
+        "dt-p",
+        "dt-triangolo",
+        "dt-triangolare"
+      ]
+    },
+    {
+      "id": "am-e-a1",
+      "kind": "family",
+      "title": "AM e A1",
+      "points": [
+        "AM: ciclomotori e quadricicli leggeri",
+        "AM da 14 anni, A1 da 16",
+        "A1: moto fino a 125 cm³ e 11 kW"
+      ],
+      "scene": "scena:20-patente-am-a1",
+      "codes": [
+        "20004",
+        "20005"
+      ],
+      "claims": [
+        "a-am",
+        "am-14",
+        "am-a1-16",
+        "a1-moto"
+      ]
+    },
+    {
+      "id": "a2-e-a",
+      "kind": "family",
+      "title": "A2 e A",
+      "points": [
+        "A2: moto fino a 35 kW, da 18 anni",
+        "A: da 24 anni",
+        "Da 20 anni, con la A2 da almeno due"
+      ],
+      "scene": "scena:20-patente-a2-a",
+      "codes": [
+        "20006",
+        "20007"
+      ],
+      "claims": [
+        "a2-moto",
+        "a2-18",
+        "a-24",
+        "a-20"
+      ]
+    },
+    {
+      "id": "b1-e-b",
+      "kind": "family",
+      "title": "B1 e B",
+      "points": [
+        "B1: quadricicli non leggeri, da 16 anni",
+        "B: fino a 3.500 kg, da 18 anni",
+        "Al massimo otto posti oltre il conducente"
+      ],
+      "scene": "scena:20-patente-b",
+      "codes": [
+        "20008",
+        "20009"
+      ],
+      "claims": [
+        "pb-b1-veicoli",
+        "pb-eta-b1",
+        "pb-eta-b",
+        "pb-b-veicoli"
+      ]
+    },
+    {
+      "id": "rimorchi",
+      "kind": "family",
+      "title": "Il rimorchio",
+      "points": [
+        "Oltre 750 kg: insieme fino a 4.250 kg",
+        "Oltre 3.500 kg: prova e codice europeo",
+        "BE: rimorchio fino a 3.500 kg"
+      ],
+      "scene": "scena:20-patente-be",
+      "codes": [
+        "20010",
+        "20011"
+      ],
+      "claims": [
+        "rb-codice",
+        "rb-be"
+      ]
+    },
+    {
+      "id": "ritiro",
+      "kind": "family",
+      "title": "Il ritiro della patente",
+      "points": [
+        "Violazioni che portano alla sospensione",
+        "Reati con sospensione o revoca",
+        "Patente scaduta"
+      ],
+      "scene": "scena:20-ritiro",
+      "codes": [
+        "20012"
+      ],
+      "claims": [
+        "rr-ritiro-sospensione",
+        "rr-ritiro-reato",
+        "rr-scaduta"
+      ]
+    },
+    {
+      "id": "revisione",
+      "kind": "family",
+      "title": "La revisione",
+      "points": [
+        "Zero punti: esame di idoneità tecnica",
+        "Incidente con feriti gravi e sospensione",
+        "Non più idoneo: revoca"
+      ],
+      "codes": [
+        "20013"
+      ],
+      "claims": [
+        "rr-revisione-punti",
+        "rr-revisione-incidente",
+        "rr-revoca"
+      ]
+    },
+    {
+      "id": "sospensione",
+      "kind": "family",
+      "title": "La sospensione",
+      "points": [
+        "Oltre 40 km/h sopra il limite",
+        "Alcol da 0,5 a 1,5 g/l",
+        "Non ti fermi dopo un incidente con feriti"
+      ],
+      "scene": "scena:20-sospensione",
+      "codes": [
+        "20014"
+      ],
+      "claims": [
+        "sr-velocita",
+        "sr-ebbrezza",
+        "sr-soccorso"
+      ]
+    },
+    {
+      "id": "revoca",
+      "kind": "family",
+      "title": "La revoca",
+      "points": [
+        "Requisiti fisici persi per sempre",
+        "Guidi durante la sospensione",
+        "Contromano sulle strade dell'art. 175"
+      ],
+      "codes": [
+        "20015"
+      ],
+      "claims": [
+        "sr-revoca-casi",
+        "sr-guida-sospesa",
+        "sr-contromano"
+      ]
+    },
+    {
+      "id": "punti",
+      "kind": "concept",
+      "title": "La patente a punti",
+      "points": [
+        "Si parte da 20 punti",
+        "Zero punti: revisione",
+        "Corsi di aggiornamento: 6 punti"
+      ],
+      "scene": "scena:20-punti",
+      "codes": [
+        "20016",
+        "20017"
+      ],
+      "claims": [
+        "pp-venti",
+        "pp-zero",
+        "pp-corsi"
+      ]
+    },
+    {
+      "id": "senza-violazioni",
+      "kind": "family",
+      "title": "Due anni senza violazioni",
+      "text": "Torni ai punti iniziali. Se hai almeno 20 punti, ne guadagni 2, fino a 10 in più.",
+      "aside": "scena:20-punti-slide",
+      "codes": [
+        "20016"
+      ],
+      "claims": [
+        "pp-due-anni",
+        "pp-bonus"
+      ]
+    },
+    {
+      "id": "validita",
+      "kind": "family",
+      "title": "Quanto vale la patente",
+      "points": [
+        "Dieci anni",
+        "Cinque oltre i 50, tre oltre i 70",
+        "Dagli 80 anni, ogni due anni"
+      ],
+      "scene": "scena:20-scadenza",
+      "codes": [
+        "20018"
+      ],
+      "claims": [
+        "vr-durata",
+        "vr-ottanta"
+      ]
+    },
+    {
+      "id": "le-3-cose-da-ricordare",
+      "kind": "recap",
+      "title": "Le 3 cose da ricordare",
+      "points": [
+        "B: fino a 3.500 kg, da 18 anni",
+        "Si parte da 20 punti",
+        "La patente vale dieci anni"
+      ],
+      "claims": [
+        "pb-b-veicoli",
+        "pb-eta-b",
+        "pp-venti",
+        "vr-durata"
+      ]
+    },
+    {
+      "id": "quiz-in-classe",
+      "kind": "quiz",
+      "title": "Quiz in classe"
+    }
+  ],
+  "claims": [
+    {
+      "id": "dt-a-bordo",
+      "text": "Per circolare con un veicolo a motore il conducente deve avere con sé la carta di circolazione, la patente valida per la categoria del veicolo e il certificato di assicurazione obbligatoria.",
+      "source": "cds-art-180",
+      "ref": "art. 180 c. 1",
+      "quote": "Per poter circolare con veicoli a motore il conducente deve avere con sé i seguenti documenti: a) la carta di circolazione … b) la patente di guida valida per la corrispondente categoria del veicolo … d) il certificato di assicurazione obbligatoria."
+    },
+    {
+      "id": "dt-targhe",
+      "text": "Gli autoveicoli hanno una targa davanti e una dietro, i motoveicoli e i rimorchi una targa dietro, con i dati di immatricolazione.",
+      "source": "cds-art-100",
+      "ref": "art. 100 cc. 1-3",
+      "quote": "Gli autoveicoli devono essere muniti, anteriormente e posteriormente, di una targa contenente i dati di immatricolazione. 2. I motoveicoli devono essere muniti posteriormente di una targa contenente i dati di immatricolazione. 3. I rimorchi devono essere muniti di una targa posteriore contenente i dati di immatricolazione."
+    },
+    {
+      "id": "dt-equivoco",
+      "text": "Su autoveicoli, motoveicoli e rimorchi è vietato mettere iscrizioni, distintivi o sigle che possano creare equivoco nell'identificazione del veicolo.",
+      "source": "cds-art-100",
+      "ref": "art. 100 c. 10",
+      "quote": "Sugli autoveicoli, motoveicoli e rimorchi è vietato apporre iscrizioni, distintivi o sigle che possano creare equivoco nella identificazione del veicolo."
+    },
+    {
+      "id": "dt-p",
+      "text": "Gli autoveicoli per le esercitazioni e gli esami di guida portano contrassegni con la lettera «P»; sui veicoli delle autoscuole c'è al suo posto la scritta «scuola guida».",
+      "source": "cds-art-122",
+      "ref": "art. 122 c. 4",
+      "quote": "Gli autoveicoli per le esercitazioni e gli esami di guida devono essere muniti di appositi contrassegni recanti la lettera alfabetica \"P\". Tale contrassegno è sostituito per i veicoli delle autoscuole con la scritta \"scuola guida\"."
+    },
+    {
+      "id": "dt-triangolo",
+      "text": "Gli autoveicoli devono essere equipaggiati con il segnale mobile di pericolo.",
+      "source": "cds-art-72",
+      "ref": "art. 72 c. 2 lett. b",
+      "quote": "Gli autoveicoli devono altresì essere equipaggiati con: … segnale mobile di pericolo di cui all'art. 162"
+    },
+    {
+      "id": "dt-triangolare",
+      "text": "Il segnale mobile di pericolo ha forma triangolare.",
+      "source": "cds-art-162",
+      "ref": "art. 162 c. 2",
+      "quote": "Il segnale mobile di pericolo è di forma triangolare"
+    },
+    {
+      "id": "a-am",
+      "text": "La patente AM abilita ai ciclomotori a due e a tre ruote e ai quadricicli leggeri.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. a",
+      "quote": "a) AM: 1) ciclomotori a due ruote … veicoli a tre ruote … quadricicli leggeri"
+    },
+    {
+      "id": "am-14",
+      "text": "Chi è idoneo per requisiti fisici e psichici e ha compiuto 14 anni può guidare, sul territorio nazionale, i veicoli della patente AM, purché non trasporti altre persone oltre al conducente.",
+      "source": "cds-art-115",
+      "ref": "art. 115 c. 1 lett. a n. 2",
+      "quote": "chi guida veicoli o conduce animali deve essere idoneo per requisiti fisici e psichici e aver compiuto: a) anni quattordici per guidare: … sul territorio nazionale, veicoli cui abilita la patente di guida della categoria AM, purché non trasportino altre persone oltre al conducente"
+    },
+    {
+      "id": "am-a1-16",
+      "text": "Bisogna aver compiuto 16 anni per guidare i veicoli cui abilitano le patenti AM e A1.",
+      "source": "cds-art-115",
+      "ref": "art. 115 c. 1 lett. b",
+      "quote": "b) anni sedici per guidare: 1) veicoli cui abilita la patente di guida della categoria AM; 2) veicoli cui abilita la patente di guida della categoria A1"
+    },
+    {
+      "id": "a1-moto",
+      "text": "La patente A1 abilita ai motocicli di cilindrata massima 125 cm³, potenza massima 11 kW e rapporto potenza/peso non superiore a 0,1 kW/kg.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. b n. 1",
+      "quote": "b) A1: 1) motocicli di cilindrata massima di 125 cm&sup3;, di potenza massima di 11 kW e con un rapporto potenza/peso non superiore a 0,1 kW/kg"
+    },
+    {
+      "id": "a2-moto",
+      "text": "La patente A2 abilita ai motocicli di potenza non superiore a 35 kW, con rapporto potenza/peso non superiore a 0,2 kW/kg, non derivati da una versione che sviluppa oltre il doppio della potenza massima.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. c",
+      "quote": "c) A2: motocicli di potenza non superiore a 35 kW con un rapporto potenza/peso non superiore a 0,2 kW/kg e che non siano derivati da una versione che sviluppa oltre il doppio della potenza massima"
+    },
+    {
+      "id": "a2-18",
+      "text": "Bisogna aver compiuto 18 anni per guidare i veicoli cui abilita la patente A2.",
+      "source": "cds-art-115",
+      "ref": "art. 115 c. 1 lett. c n. 2",
+      "quote": "c) anni diciotto per guidare: … veicoli cui abilita la patente di guida della categoria A2"
+    },
+    {
+      "id": "a-24",
+      "text": "Bisogna aver compiuto 24 anni per guidare i veicoli cui abilita la patente A.",
+      "source": "cds-art-115",
+      "ref": "art. 115 c. 1 lett. f n. 1",
+      "quote": "f) anni ventiquattro per guidare: 1) veicoli cui abilita la patente di guida della categoria A"
+    },
+    {
+      "id": "a-20",
+      "text": "A 20 anni si possono guidare i veicoli della patente A a condizione di essere titolari della patente A2 da almeno due anni.",
+      "source": "cds-art-115",
+      "ref": "art. 115 c. 1 lett. d",
+      "quote": "d) anni venti per guidare: 1) veicoli cui abilita la patente di guida della categoria A, a condizione che il conducente sia titolare della patente di guida della categoria A2 da almeno due anni"
+    },
+    {
+      "id": "pb-b1-veicoli",
+      "text": "La patente B1 abilita alla guida dei quadricicli diversi dai quadricicli leggeri, con massa a vuoto fino a 400 kg (550 kg per quelli destinati al trasporto di merci), esclusa la massa delle batterie per i veicoli elettrici, e potenza massima netta del motore fino a 15 kW.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. a n. 3 e lett. e",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … 3) quadricicli leggeri la cui massa a vuoto è inferiore o pari a 350 kg (categoria L6e) … e) B1: quadricicli diversi da quelli di cui alla lettera a), numero 3), la cui massa a vuoto è inferiore o pari a 400 kg (categoria L7e) (550 kg per i veicoli destinati al trasporto di merci), esclusa la massa delle batterie per i veicoli elettrici, e la cui potenza massima netta del motore è inferiore o uguale a 15 kW."
+    },
+    {
+      "id": "pb-eta-b1",
+      "text": "Per guidare i veicoli cui abilita la patente B1 bisogna aver compiuto sedici anni.",
+      "source": "cds-art-115",
+      "ref": "art. 115 c. 1 lett. b n. 3",
+      "quote": "chi guida veicoli o conduce animali deve essere idoneo per requisiti fisici e psichici e aver compiuto: … b) anni sedici per guidare: … 3) veicoli cui abilita la patente di guida della categoria B1;"
+    },
+    {
+      "id": "pb-eta-b",
+      "text": "Per guidare i veicoli cui abilita la patente B bisogna aver compiuto diciotto anni.",
+      "source": "cds-art-115",
+      "ref": "art. 115 c. 1 lett. c n. 3",
+      "quote": "chi guida veicoli o conduce animali deve essere idoneo per requisiti fisici e psichici e aver compiuto: … c) anni diciotto per guidare: … 3) veicoli cui abilita la patente di guida delle categorie B e BE;"
+    },
+    {
+      "id": "pb-b-veicoli",
+      "text": "La patente B abilita alla guida degli autoveicoli con massa massima autorizzata fino a 3.500 kg, progettati e costruiti per trasportare non più di otto persone oltre al conducente; a questi veicoli si può agganciare un rimorchio con massa massima autorizzata fino a 750 kg.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. f n. 1",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … f) B: … 1) autoveicoli la cui massa massima autorizzata non supera 3500 kg e progettati e costruiti per il trasporto di non più di otto persone oltre al conducente; ai veicoli di questa categoria può essere agganciato un rimorchio avente una massa massima autorizzata non superiore a 750 kg."
+    },
+    {
+      "id": "rb-codice",
+      "text": "Alla B si può agganciare un rimorchio oltre 750 kg, purché la combinazione non superi 4.250 kg; oltre 3.500 kg serve una prova su veicolo specifico, e la patente riporta un apposito codice europeo.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. f n. 1",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … f) B: … Agli autoveicoli di questa categoria può essere agganciato un rimorchio la cui massa massima autorizzata superi 750 kg, purché la massa massima autorizzata di tale combinazione non superi 4250 kg. Qualora tale combinazione superi 3500 kg, è richiesto il superamento di una prova di capacità e comportamento su veicolo specifico. In caso di esito positivo, è rilasciata una patente di guida che, con un apposito codice europeo, indica che il titolare può condurre tali complessi di veicoli;"
+    },
+    {
+      "id": "rb-be",
+      "text": "La patente BE abilita alla guida dei complessi composti da una motrice della categoria B e da un rimorchio o semirimorchio con massa massima autorizzata non superiore a 3.500 kg.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. g",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … g) BE: complessi di veicoli composti di una motrice della categoria B e di un rimorchio o semirimorchio: questi ultimi devono avere massa massima autorizzata non superiore a 3500 kg;"
+    },
+    {
+      "id": "rr-ritiro-sospensione",
+      "text": "Quando il codice prevede la sanzione accessoria della sospensione della patente per un periodo determinato, la patente è ritirata dall'agente od organo di polizia che accerta la violazione.",
+      "source": "cds-art-218",
+      "ref": "art. 218 c. 1",
+      "quote": "Nell'ipotesi in cui il presente codice prevede la sanzione amministrativa accessoria della sospensione della patente di guida per un periodo determinato, la patente è ritirata dall'agente od organo di polizia che accerta la violazione"
+    },
+    {
+      "id": "rr-ritiro-reato",
+      "text": "Nelle ipotesi di reato per cui è prevista la sospensione o la revoca della patente, l'agente o l'organo accertatore ritira immediatamente la patente.",
+      "source": "cds-art-223",
+      "ref": "art. 223 c. 1",
+      "quote": "Nelle ipotesi di reato per le quali è prevista la sanzione amministrativa accessoria della sospensione o della revoca della patente di guida, l'agente o l'organo accertatore della violazione ritira immediatamente la patente"
+    },
+    {
+      "id": "rr-scaduta",
+      "text": "Chi guida con la patente scaduta di validità è soggetto a una sanzione amministrativa, a cui consegue la sanzione accessoria del ritiro della patente.",
+      "source": "cds-art-126",
+      "ref": "art. 126 c. 11",
+      "quote": "Chiunque guida con patente o con altra abilitazione professionale di cui all'articolo 116, commi 8, 10, 11 e 12, scaduti di validità è soggetto alla sanzione amministrativa … amministrativa accessoria del ritiro della patente"
+    },
+    {
+      "id": "rr-revisione-punti",
+      "text": "Alla perdita totale dei punti il titolare deve sottoporsi all'esame di idoneità tecnica; lo stesso vale per chi, dopo la notifica di una prima violazione con perdita di almeno cinque punti, commette altre due violazioni non contestuali entro dodici mesi dalla prima, ciascuna con decurtazione di almeno cinque punti. In questi casi l'ufficio competente dispone la revisione della patente.",
+      "source": "cds-art-126-bis",
+      "ref": "art. 126-bis c. 6",
+      "quote": "Alla perdita totale del punteggio, il titolare della patente deve sottoporsi all'esame di idoneità tecnica di cui all'articolo 128. Al medesimo esame deve sottoporsi il titolare della patente che, dopo la notifica della prima violazione che comporti una perdita di almeno cinque punti, commetta altre due violazioni non contestuali, nell'arco di dodici mesi dalla data della prima violazione, che comportino ciascuna la decurtazione di almeno cinque punti. Nelle ipotesi di cui ai periodi precedenti, l'ufficio del Dipartimento per i trasporti terrestri competente per territorio, su comunicazione dell'anagrafe nazionale degli abilitati alla guida, dispone la revisione della patente di guida."
+    },
+    {
+      "id": "rr-revisione-incidente",
+      "text": "La revisione della patente è sempre disposta quando il conducente è stato coinvolto in un incidente che ha determinato lesioni gravi alle persone e gli è stata contestata una violazione da cui consegue la sospensione della patente.",
+      "source": "cds-art-128",
+      "ref": "art. 128 c. 1-ter",
+      "quote": "È sempre disposta la revisione della patente di guida di cui al comma 1 quando il conducente sia stato coinvolto in un incidente stradale se ha determinato lesioni gravi alle persone e a suo carico sia stata contestata la violazione di una delle disposizioni del presente codice da cui consegue l'applicazione della sanzione amministrativa accessoria della sospensione della patente di guida."
+    },
+    {
+      "id": "rr-revoca",
+      "text": "La patente è revocata quando il titolare non ha più, con carattere permanente, i requisiti fisici e psichici prescritti, e quando, sottoposto a revisione, risulta non più idoneo.",
+      "source": "cds-art-130",
+      "ref": "art. 130 c. 1 lett. a-b",
+      "quote": "La patente di guida è revocata dai competenti uffici competenti del Dipartimento per i trasporti terrestri: … a) quando il titolare non sia in possesso, con carattere permanente, dei requisiti fisici e psichici prescritti; … b) quando il titolare, sottoposto alla revisione ai sensi dell'art. 128, risulti non più idoneo;"
+    },
+    {
+      "id": "sr-velocita",
+      "text": "Chi supera di oltre 40 km/h, ma di non oltre 60 km/h, i limiti massimi di velocità subisce la sospensione della patente da uno a tre mesi; chi li supera di oltre 60 km/h, da sei a dodici mesi.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 9 e 9-bis",
+      "quote": "Chiunque supera di oltre 40 km/h ma di non oltre 60 km/h i limiti massimi di velocità è soggetto alla sanzione amministrativa … consegue la sanzione amministrativa accessoria della sospensione della patente di guida da uno a tre mesi … Chiunque supera di oltre 60 km/h i limiti massimi di velocità è soggetto alla sanzione amministrativa … amministrativa accessoria della sospensione della patente di guida da sei a dodici mesi"
+    },
+    {
+      "id": "sr-ebbrezza",
+      "text": "Chi guida in stato di ebbrezza è punito: con un tasso alcolemico oltre 0,5 e fino a 0,8 g/l segue la sospensione della patente da tre a sei mesi, oltre 0,8 e fino a 1,5 g/l da sei mesi a un anno.",
+      "source": "cds-art-186",
+      "ref": "art. 186 c. 2 lett. a e b",
+      "quote": "Chiunque guida in stato di ebbrezza è punito … ad un tasso alcolemico superiore a 0,5 e non superiore a 0,8 grammi per litro (g/l). All'accertamento della violazione consegue la sanzione amministrativa accessoria della sospensione della patente di guida da tre a sei mesi … qualora sia stato accertato un valore corrispondente ad un tasso alcolemico superiore a 0,8 e non superiore a 1,5 grammi per litro (g/l). All'accertamento del reato consegue in ogni caso la sanzione amministrativa accessoria della sospensione della patente di guida da sei mesi ad un anno"
+    },
+    {
+      "id": "sr-soccorso",
+      "text": "In un incidente comunque ricollegabile al suo comportamento, chi non si ferma quando ci sono danni alle persone subisce la sospensione della patente da uno a tre anni; chi non presta l'assistenza occorrente ai feriti, da un anno e sei mesi a cinque anni.",
+      "source": "cds-art-189",
+      "ref": "art. 189 c. 1, 6 e 7",
+      "quote": "L'utente della strada, in caso di incidente comunque ricollegabile al suo comportamento, ha l'obbligo di fermarsi e di prestare l'assistenza occorrente a coloro che, eventualmente, abbiano subito danno alla persona. … in caso di incidente con danno alle persone, non ottempera all'obbligo di fermarsi, e` punito con la reclusione da sei mesi a tre anni. Si applica la sanzione amministrativa accessoria della sospensione della patente di guida da uno a tre anni … non ottempera all'obbligo di prestare l'assistenza occorrente alle persone ferite, e` punito con la reclusione da un anno a tre anni. Si applica la sanzione amministrativa accessoria della sospensione della patente di guida per un periodo non inferiore ad un anno e sei mesi e non superiore a cinque anni"
+    },
+    {
+      "id": "sr-revoca-casi",
+      "text": "La patente è revocata quando il titolare non ha, con carattere permanente, i requisiti fisici e psichici prescritti; quando, sottoposto a revisione, risulta non più idoneo; quando ha ottenuto la sostituzione della patente con un'altra rilasciata da uno Stato estero.",
+      "source": "cds-art-130",
+      "ref": "art. 130 c. 1",
+      "quote": "La patente di guida è revocata dai competenti uffici competenti del Dipartimento per i trasporti terrestri: … a) quando il titolare non sia in possesso, con carattere permanente, dei requisiti fisici e psichici prescritti; … b) quando il titolare, sottoposto alla revisione ai sensi dell'art. 128, risulti non più idoneo; … c) quando il titolare abbia ottenuto la sostituzione della propria patente con altra rilasciata da uno Stato estero."
+    },
+    {
+      "id": "sr-guida-sospesa",
+      "text": "Chi circola abusivamente durante il periodo di sospensione della patente subisce, tra le sanzioni accessorie, la revoca della patente.",
+      "source": "cds-art-218",
+      "ref": "art. 218 c. 6",
+      "quote": "Chiunque, durante il periodo di sospensione della validità della patente, circola abusivamente … Si applicano le sanzioni accessorie della revoca"
+    },
+    {
+      "id": "sr-contromano",
+      "text": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade dell'art. 175 c. 1 è vietato invertire il senso di marcia e percorrere la carreggiata nel senso opposto a quello consentito; a questa violazione segue la revoca della patente.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 1 lett. a, c. 19 e 22",
+      "quote": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade di cui all'art. 175, comma 1, è vietato: … a) invertire il senso di marcia e attraversare lo spartitraffico, anche all'altezza dei varchi, nonché percorrere la carreggiata o parte di essa nel senso di marcia opposto a quello consentito; … 19. Chiunque viola le disposizioni del comma 1, lettera a), quando il fatto sia commesso sulle carreggiate, sulle rampe o sugli svincoli, è punito … 22. Alle violazioni di cui al comma 19 consegue la sanzione accessoria della revoca della patente di guida"
+    },
+    {
+      "id": "pp-venti",
+      "text": "Al rilascio della patente viene attribuito un punteggio di venti punti.",
+      "source": "cds-art-126-bis",
+      "ref": "art. 126-bis c. 1",
+      "quote": "All'atto del rilascio della patente viene attribuito un punteggio di venti punti."
+    },
+    {
+      "id": "pp-zero",
+      "text": "Alla perdita totale del punteggio il titolare deve sottoporsi all'esame di idoneità tecnica, e viene disposta la revisione della patente.",
+      "source": "cds-art-126-bis",
+      "ref": "art. 126-bis c. 6",
+      "quote": "Alla perdita totale del punteggio, il titolare della patente deve sottoporsi all'esame di idoneità tecnica di cui all'articolo 128. … dispone la revisione della patente di guida."
+    },
+    {
+      "id": "pp-corsi",
+      "text": "Salvo i casi del comma 5 e purché il punteggio non sia esaurito, la frequenza ai corsi di aggiornamento organizzati dalle autoscuole o da soggetti autorizzati consente di riacquistare sei punti; i punti si riacquistano all'esito di una prova d'esame.",
+      "source": "cds-art-126-bis",
+      "ref": "art. 126-bis c. 4",
+      "quote": "Fatti salvi i casi previsti dal comma 5 e purché il punteggio non sia esaurito, la frequenza ai corsi di aggiornamento, organizzati dalle autoscuole ovvero da soggetti pubblici o privati a ciò autorizzati dal Dipartimento per i trasporti terrestri, consente di riacquistare sei punti. … La riacquisizione di punti avviene all'esito di una prova di esame."
+    },
+    {
+      "id": "pp-due-anni",
+      "text": "Salvo la perdita totale del punteggio, due anni senza violazioni di norme di comportamento che tolgono punti riportano al punteggio iniziale completo, entro il limite di venti punti.",
+      "source": "cds-art-126-bis",
+      "ref": "art. 126-bis c. 5",
+      "quote": "Salvo il caso di perdita totale del punteggio di cui al comma 6, la mancanza, per il periodo di due anni, di violazioni di una norma di comportamento da cui derivi la decurtazione del punteggio, determina l'attribuzione del completo punteggio iniziale, entro il limite dei venti punti."
+    },
+    {
+      "id": "pp-bonus",
+      "text": "Chi ha almeno venti punti, dopo due anni senza violazioni di norme di comportamento che tolgono punti, riceve un credito di due punti, fino a un massimo di dieci punti.",
+      "source": "cds-art-126-bis",
+      "ref": "art. 126-bis c. 5",
+      "quote": "Per i titolari di patente con almeno venti punti, la mancanza, per il periodo di due anni, della violazione di una norma di comportamento da cui derivi la decurtazione del punteggio, determina l'attribuzione di un credito di due punti, fino a un massimo di dieci punti."
+    },
+    {
+      "id": "vr-durata",
+      "text": "Le patenti AM, A1, A2, A, B1, B e BE valgono dieci anni; se rilasciate o confermate a chi ha superato i cinquant'anni valgono cinque anni, e a chi ha superato i settant'anni tre anni.",
+      "source": "cds-art-126",
+      "ref": "art. 126 c. 2",
+      "quote": "Le patenti di guida delle categorie AM, A1, A2, A, B1, B e BE sono valide per dieci anni; qualora siano rilasciate o confermate a chi ha superato il cinquantesimo anno di età sono valide per cinque anni ed a chi ha superato il settantesimo anno di età sono valide per tre anni."
+    },
+    {
+      "id": "vr-ottanta",
+      "text": "Al compimento degli ottant'anni, i titolari di queste patenti rinnovano la validità ogni due anni.",
+      "source": "cds-art-126",
+      "ref": "art. 126 c. 6",
+      "quote": "I titolari delle patenti di guida di cui ai commi 2, 3, 4 e 5, al compimento dell'ottantesimo anno di età, rinnovano la validità della patente posseduta ogni due anni."
+    }
+  ]
+}

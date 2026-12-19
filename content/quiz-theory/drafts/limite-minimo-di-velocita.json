@@ -1,0 +1,119 @@
+{
+  "topicSlug": "limite-minimo-di-velocita",
+  "chapterNumber": 4,
+  "title": "Limite minimo di velocità",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 121, 122; CdS art. 142 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 04023, 04024, 04025 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "lm-obbligo",
+      "text": "Il segnale limite minimo di velocità indica che i veicoli sulla strada, o sulle corsie soggette al segnale, devono osservare il limite minimo indicato.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 7",
+      "quote": "Il segnale LIMITE MINIMO DI VELOCITÀ (fig. II.85) deve essere usato per indicare che i veicoli circolanti sulla strada, o su una o più corsie di essa soggette al segnale, sono tenuti ad osservare il limite minimo indicato."
+    },
+    {
+      "id": "lm-lenti",
+      "text": "Con il segnale limite minimo di velocità, i veicoli che non possono raggiungere la velocità minima indicata non devono impegnare la strada o la parte soggetta al segnale.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 7",
+      "quote": "Il segnale LIMITE MINIMO DI VELOCITÀ (fig. II.85) deve essere usato … I veicoli non suscettibili di sviluppare la velocità minima indicata non devono impegnare la strada o la parte di essa soggetta a detto segnale."
+    },
+    {
+      "id": "lm-fine",
+      "text": "La fine dell'obbligo del limite minimo di velocità si indica con un segnale uguale barrato obliquamente da una fascia rossa.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 7",
+      "quote": "Il segnale LIMITE MINIMO DI VELOCITÀ (fig. II.85) deve essere usato … La fine dell'obbligo deve essere indicata con analogo segnale barrato obliquamente da una fascia rossa (fig. II.86)."
+    },
+    {
+      "id": "lm-entro-massimi",
+      "text": "I limiti minimi di velocità sono fissati dagli enti proprietari della strada entro i limiti massimi.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 2",
+      "quote": "Entro i limiti massimi suddetti, gli enti proprietari della strada possono fissare, provvedendo anche alla relativa segnalazione, limiti di velocità minimi"
+    },
+    {
+      "id": "lm-generico",
+      "text": "Il limite minimo di velocità è uno dei segnali di obbligo generico.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 1 lett. e",
+      "quote": "I segnali di obbligo generico sono: … e) LIMITE MINIMO DI VELOCITÀ;"
+    },
+    {
+      "id": "lm-forma",
+      "text": "I segnali di obbligo sono rotondi; quelli generici hanno fondo blu e simbolo bianco.",
+      "source": "reg-art-121",
+      "ref": "art. 121 c. 1-2",
+      "quote": "I segnali di obbligo sono di forma circolare … Quelli generici hanno fondo blu e simbolo bianco"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Di solito un numero su un cartello è la velocità da non superare. Qui no: il numero bianco su fondo blu è la velocità minima. Sotto quel numero non puoi andare, sopra sì."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/105.gif",
+      "name": "Limite minimo di velocità (30 bianco su fondo blu)",
+      "explanation": "Ti obbliga a tenere almeno la velocità indicata: sotto non puoi circolare. Chi non riesce a raggiungerla non entra su quella strada."
+    },
+    {
+      "type": "heading",
+      "text": "Almeno 30"
+    },
+    {
+      "type": "text",
+      "text": "Con il 30 blu devi andare ad almeno 30 km/h. A 30 o a 40 km/h sei in regola; a 20 o a 25 km/h no. Non ti chiede una velocità costante di 30: puoi andare più forte."
+    },
+    {
+      "type": "text",
+      "text": "Più forte, però, non vuol dire senza limiti. Il minimo si fissa dentro i limiti massimi: sopra i 30 resti entro il limite massimo di quella strada. Il segnale non dice niente sulla velocità massima, non è una velocità consigliata e non c'entra con la distanza dal veicolo davanti o con il peso del veicolo."
+    },
+    {
+      "type": "text",
+      "text": "I veicoli che non riescono ad arrivare a quella velocità non possono entrare sulla strada, o sulla corsia, dove vale il segnale: per loro è come un divieto di transito."
+    },
+    {
+      "type": "text",
+      "text": "È un segnale di obbligo, rotondo con fondo blu e simbolo bianco: non è un segnale di indicazione."
+    },
+    {
+      "type": "heading",
+      "text": "Quando finisce"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/106.gif",
+      "name": "Fine del limite minimo di velocità (30 bianco su fondo blu, barrato da una fascia rossa)",
+      "explanation": "Ti dice che finisce l'obbligo di tenere almeno la velocità indicata."
+    },
+    {
+      "type": "text",
+      "text": "Lo stesso cerchio blu con il 30, attraversato da una fascia rossa, chiude l'obbligo. Da lì non devi più tenere almeno 30 km/h: puoi andare più piano o più forte, sempre entro il limite massimo di quella strada. Non vieta di andare a 30 e non riguarda pesi, lunghezze o distanze."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Il numero su fondo blu è un minimo: a 40 va bene, a 20 o 25 no.",
+        "Sopra il minimo vale il limite massimo della strada.",
+        "Chi non riesce a tenere quella velocità non entra su quella strada.",
+        "La fascia rossa sul cerchio blu segna la fine del minimo."
+      ]
+    }
+  ]
+}

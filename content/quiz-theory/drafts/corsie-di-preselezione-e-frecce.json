@@ -1,0 +1,142 @@
+{
+  "topicSlug": "corsie-di-preselezione-e-frecce",
+  "chapterNumber": 6,
+  "title": "Corsie di preselezione e frecce",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 140, 147, 148; CdS artt. 40, 154 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 06005, 06013, 06014, 06015 con le loro figure, per la lettura delle corsie. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "cp-frecce-bianche",
+      "text": "Sulle strade con abbastanza corsie per la preselezione vicino a un incrocio, le corsie riservate a determinate manovre sono contrassegnate con frecce direzionali di colore bianco.",
+      "source": "reg-art-147",
+      "ref": "art. 147 c. 1",
+      "quote": "Sulle strade aventi un numero sufficiente di corsie per consentire la preselezione e l'attestamento dei veicoli in prossimità di una intersezione, le corsie da riservare a determinate manovre, devono essere contrassegnate a mezzo di frecce direzionali di colore bianco."
+    },
+    {
+      "id": "cp-tipi",
+      "text": "Ci sono frecce singole, come la freccia a destra per la svolta a destra, e frecce a destra o a sinistra abbinate alla freccia diritta, per le corsie da cui si svolta oppure si attraversa diritto l'incrocio.",
+      "source": "reg-art-147",
+      "ref": "art. 147 c. 2",
+      "quote": "freccia destra per le corsie specializzate per la svolta a destra … freccia a destra abbinata a freccia diritta per le corsie specializzate per la svolta a destra e l'attraversamento diretto dell'intersezione; e) freccia a sinistra abbinata a freccia diritta per le corsie specializzate per la svolta a sinistra e l'attraversamento diretto dell'intersezione"
+    },
+    {
+      "id": "cp-consentite",
+      "text": "Le frecce direzionali possono segnalare le direzioni consentite o quelle vietate.",
+      "source": "reg-art-147",
+      "ref": "art. 147 c. 4",
+      "quote": "Le frecce direzionali possono essere tracciate anche per segnalare le direzioni consentite o quelle vietate"
+    },
+    {
+      "id": "cp-continue-prima-arresto",
+      "text": "Vicino agli incroci, nel tratto subito prima della striscia di arresto, le strisce che separano le corsie devono essere continue per almeno 30 metri.",
+      "source": "reg-art-140",
+      "ref": "art. 140 c. 4",
+      "quote": "Nelle zone di attestamento, in prossimità delle intersezioni, le strisce di separazione delle corsie di marcia devono essere con- tinue, nel tratto immediatamente precedente la striscia di arresto, per una lunghezza minima di 30 m."
+    },
+    {
+      "id": "cp-oltrepassare",
+      "text": "Le strisce longitudinali continue non si oltrepassano; quelle discontinue sì, rispettando le altre norme di circolazione.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione."
+    },
+    {
+      "id": "cp-cambio-corsia",
+      "text": "Chi cambia corsia deve assicurarsi di non creare pericolo o intralcio agli altri e segnalare con sufficiente anticipo la sua intenzione.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 1",
+      "quote": "I conducenti che intendono eseguire una manovra per immettersi nel flusso della circolazione, per cambiare direzione o corsia … assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada … segnalare con sufficiente anticipo la loro intenzione"
+    },
+    {
+      "id": "cp-scritte",
+      "text": "Sulla pavimentazione si possono tracciare iscrizioni e simboli per guidare o regolare il traffico; le iscrizioni riguardano nomi di località e di strade o parole facili da capire.",
+      "source": "reg-art-148",
+      "ref": "art. 148 c. 1, 2",
+      "quote": "Iscrizioni e simboli possono essere tracciati sulla pavimentazione esclusivamente allo scopo di guidare o regolare il traffico … Le iscrizioni devono riferirsi esclusivamente a nomi di località e di strade, o a parole facilmente comprensibili anche all'utenza straniera"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Prima di un incrocio grande la strada si allarga in più corsie, una per ogni manovra. Dentro ogni corsia trovi frecce bianche dipinte sull'asfalto: ti dicono dove puoi andare partendo da lì. A sinistra, diritto, a destra, oppure due direzioni insieme, come diritto e destra."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/547.gif",
+      "caption": "Tre corsie prima di un incrocio a T, con frecce bianche dentro le corsie: a sinistra, diritto e diritto-destra combinata."
+    },
+    {
+      "type": "text",
+      "text": "Le frecce sono bianche, non gialle, azzurre o blu. Indicano solo le direzioni consentite, non una corsia di emergenza né una per veicoli lenti. Accanto possono esserci scritte sull'asfalto con il nome della località che raggiungi da quella corsia."
+    },
+    {
+      "type": "heading",
+      "text": "Tratteggio o linea continua"
+    },
+    {
+      "type": "text",
+      "text": "Finché le strisce tra le corsie sono tratteggiate puoi ancora cambiare corsia: metti la freccia, guarda gli specchi e spostati senza disturbare nessuno. Qui la freccia sull'asfalto ti prepara, ma non ti obbliga ancora."
+    },
+    {
+      "type": "text",
+      "text": "Vicino all'incrocio, prima della linea di arresto, le strisce diventano continue. Da lì non le superi più: resti nella tua corsia e vai nella direzione indicata dalla sua freccia."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/574.gif",
+      "caption": "Tre corsie prima di un incrocio, auto blu a sinistra; strisce tratteggiate, poi continue. Sinistra: diritto o sinistra. Mezzo: solo diritto. Destra: diritto o destra."
+    },
+    {
+      "type": "text",
+      "text": "Qui tutte e tre le corsie ti fanno andare diritto. L'auto blu può svoltare a sinistra restando nella sua corsia; la corsia di destra non è riservata ai veicoli lenti, serve a chi va diritto o a destra."
+    },
+    {
+      "type": "heading",
+      "text": "Leggere le frecce"
+    },
+    {
+      "type": "text",
+      "text": "Freccia doppia: hai due scelte. Freccia singola: ne hai una sola. Per sapere se da una corsia vai diritto cerca la freccia in su: se manca, da lì non prosegui diritto. Le corsie vanno tutte nel tuo stesso senso di marcia."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/564.gif",
+      "caption": "Corsie A, B, C prima di un incrocio. A: freccia a sinistra. B: frecce a sinistra e a destra. C: freccia a destra. Nessuna freccia diritta.",
+      "text": "Freccia doppia: hai due scelte. Freccia singola: una sola. Se nella corsia manca la freccia in su, da lì non vai diritto. Le corsie vanno tutte nel tuo stesso senso di marcia."
+    },
+    {
+      "type": "text",
+      "text": "Qui nessuno va diritto: da A giri solo a sinistra, da B giri a sinistra o a destra, da C solo a destra."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/565.gif",
+      "caption": "Corsie A, B, C prima di un incrocio. A: solo sinistra. B: diritto e sinistra. C: diritto e destra."
+    },
+    {
+      "type": "text",
+      "text": "Qui a sinistra giri da A e da B; diritto vai da B e da C; a destra giri solo da C, che però ti lascia anche andare diritto."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Le frecce bianche nella corsia indicano le direzioni consentite da quella corsia.",
+        "Striscia tratteggiata: puoi ancora cambiare corsia. Striscia continua: resti dove sei e segui la freccia.",
+        "Freccia doppia = due direzioni; freccia singola = solo quella. Senza freccia in su non vai diritto."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "pannelli-di-pioggia-ghiaccio-e-allagamento",
+  "checkedAt": "2026-12-18T22:44:19.148Z",
+  "blocksHash": "ae68dced7605c8a140864660f6869dddda02b235d7f681724cf29237dc62c9f8",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 34,
+    "total": 34,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 9",
+        "quote": "Il modello II.6 indica, mediante simboli o concisa iscrizione, la spiegazione del significato del segnale principale, ovvero aggiunge una indicazione o esplicitazione al fine di ampliare o specificare utilmente il significato del segnale stesso",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "ppg-modello"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 10",
+        "quote": "Onde azzurre Zona soggetta ad allagamento modello II.6/e",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "ppg-onde"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 10",
+        "quote": "Cristalli di ghiaccio Strada sdrucciolevole … per ghiaccio modello II.6/h",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "ppg-ghiaccio"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 10",
+        "quote": "Nuvola con gocce Strada sdrucciolevole … per pioggia modello II.6/i",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "ppg-pioggia"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-93",
+        "ref": "art. 93 c. 1",
+        "quote": "Il segnale STRADA SDRUCCIOLEVOLE (fig. II.22) deve essere usato per presegnalare un tratto della carreggiata che in particolari condizioni può presentare una superficie sdrucciolevole in misura superiore al normale.",
+        "textHash": "bd1024b3633580d65a575702a2b16db0eed2d366313fa982bbed64882937ff1d",
+        "found": true,
+        "claim": "ppg-sdrucciolevole"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-93",
+        "ref": "art. 93 c. 2",
+        "quote": "Le particolari condizioni, consistenti prevalentemente in pioggia, gelo o altre cause localizzate, devono essere indicate mediante i pannelli integrativi modello II.6 unitamente a quelli integrativi modello II.2 e modello II.5. Per pioggia e gelo si devono utilizzare i pannelli II.6/h e II.6/i",
+        "textHash": "bd1024b3633580d65a575702a2b16db0eed2d366313fa982bbed64882937ff1d",
+        "found": true,
+        "claim": "ppg-condizioni"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 1",
+        "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "ppg-velocita"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 10,
+    "total": 10,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 20798,
+    "outputTokens": 3772,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1471
+  }
+}

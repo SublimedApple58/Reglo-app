@@ -1,0 +1,197 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T20:55:55.305Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 18921,
+    "outputTokens": 3040,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1224
+  },
+  "answers": [
+    {
+      "id": 93339,
+      "answer": "V",
+      "evidence": "Segnale: Diritto di precedenza (rombo giallo-arancio con bordo bianco) | All'inizio di una strada che ha la precedenza"
+    },
+    {
+      "id": 93340,
+      "answer": "V",
+      "evidence": "urbana o extraurbana, statale o no"
+    },
+    {
+      "id": 93341,
+      "answer": "V",
+      "evidence": "lasci libero il passo anche se la precedenza è tua"
+    },
+    {
+      "id": 93342,
+      "answer": "V",
+      "evidence": "È un segnale di precedenza, quindi un segnale di prescrizione"
+    },
+    {
+      "id": 93343,
+      "answer": "V",
+      "evidence": "controlla che gli altri ti lascino davvero passare"
+    },
+    {
+      "id": 93344,
+      "answer": "V",
+      "evidence": "È un segnale di precedenza, quindi un segnale di prescrizione"
+    },
+    {
+      "id": 93345,
+      "answer": "F",
+      "evidence": "Non ti obbliga a fermarti"
+    },
+    {
+      "id": 93346,
+      "answer": "F",
+      "evidence": "non annuncia un cantiere, una corsia degli autobus o un attraversamento pedonale"
+    },
+    {
+      "id": 93347,
+      "answer": "F",
+      "evidence": "non è riservato alle sole statali né alle sole strade extraurbane trafficate"
+    },
+    {
+      "id": 93348,
+      "answer": "F",
+      "evidence": "la tua strada ha la precedenza su chi arriva da destra e da sinistra, non solo da destra"
+    },
+    {
+      "id": 93349,
+      "answer": "F",
+      "evidence": "non annuncia un cantiere, una corsia degli autobus o un attraversamento pedonale"
+    },
+    {
+      "id": 93350,
+      "answer": "F",
+      "evidence": "non annuncia un cantiere, una corsia degli autobus o un attraversamento pedonale"
+    },
+    {
+      "id": 93351,
+      "answer": "V",
+      "evidence": "All'inizio di una strada che ha la precedenza, urbana o extraurbana"
+    },
+    {
+      "id": 93352,
+      "answer": "V",
+      "evidence": "Lungo la strada può essere ripetuto in formato piccolo, prima e dopo ogni incrocio"
+    },
+    {
+      "id": 93353,
+      "answer": "V",
+      "evidence": "Segnale: Diritto di precedenza in formato piccolo (A) con pannello dell'andamento della strada principale (B)"
+    },
+    {
+      "id": 93354,
+      "answer": "V",
+      "evidence": "Chi arriva dalle strade che incrociano la tua trova Dare precedenza o Stop"
+    },
+    {
+      "id": 93355,
+      "answer": "V",
+      "evidence": "usa la massima prudenza, modera la velocità"
+    },
+    {
+      "id": 93356,
+      "answer": "F",
+      "evidence": "All'inizio di una strada che ha la precedenza"
+    },
+    {
+      "id": 93357,
+      "answer": "F",
+      "evidence": "In autostrada non lo trovi, perché lì non ci sono incroci a raso"
+    },
+    {
+      "id": 93358,
+      "answer": "F",
+      "evidence": "non è riservato alle sole statali"
+    },
+    {
+      "id": 93359,
+      "answer": "F",
+      "evidence": "Avere la precedenza però non vuol dire passare senza guardare"
+    },
+    {
+      "id": 93360,
+      "answer": "F",
+      "evidence": "La precedenza dura finché non trovi lo stesso rombo barrato di nero, che segna la fine del diritto di precedenza"
+    },
+    {
+      "id": 93361,
+      "answer": "F",
+      "evidence": "Sta all'inizio della strada con precedenza; la fine ha lo stesso rombo barrato"
+    },
+    {
+      "id": 93362,
+      "answer": "F",
+      "evidence": "Non finisce da sola all'uscita dal paese"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

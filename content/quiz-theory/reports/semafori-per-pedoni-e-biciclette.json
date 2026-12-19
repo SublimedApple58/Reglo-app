@@ -1,0 +1,148 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "semafori-per-pedoni-e-biciclette",
+  "checkedAt": "2026-12-18T21:41:17.022Z",
+  "blocksHash": "1093f55aa3e66e877ab7ee370a0cf9b5e20616ecd6529490d54d937dcc85b2be",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 30,
+    "total": 30,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 12,
+    "total": 12,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-162",
+        "ref": "art. 162 c. 1",
+        "quote": "Le lanterne semaforiche pedonali sono destinate esclusivamente alla regolazione degli attraversamenti pedonali semaforizzati; esse sono a tre luci con i seguenti simboli: … pedone rosso su fondo circolare nero … pedone giallo su fondo circolare nero … pedone verde su fondo circolare nero",
+        "textHash": "5455c6b51c7f6df1b17352b0b22d6b9b33f421a3ebbcbdee9a32551f52e651b2",
+        "found": true,
+        "claim": "spb-pedonale-solo"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-162",
+        "ref": "art. 162 c. 2",
+        "quote": "La disposizione delle luci è verticale: pedone rosso in alto, pedone giallo al centro e pedone verde in basso",
+        "textHash": "5455c6b51c7f6df1b17352b0b22d6b9b33f421a3ebbcbdee9a32551f52e651b2",
+        "found": true,
+        "claim": "spb-pedonale-ordine"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 5",
+        "quote": "Le luci delle lanterne semaforiche pedonali sono a forma di pedone colorato su fondo nero. I colori sono: … rosso, con significato di arresto e non consente ai pedoni di effettuare l'attraversamento, né di impegnare la carreggiata",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "spb-rosso"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 5",
+        "quote": "Le luci delle lanterne semaforiche pedonali sono a forma di pedone colorato su fondo nero. I colori sono: … giallo, con significato di sgombero dell'attraversamento pedonale e consente ai pedoni che si trovano all'interno dello attraversamento di sgombrarlo il più rapidamente possibile e vieta a quelli che si trovano sul marciapiede di impegnare la carreggiata",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "spb-giallo"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 5",
+        "quote": "Le luci delle lanterne semaforiche pedonali sono a forma di pedone colorato su fondo nero. I colori sono: … verde, con significato di via libera e consente ai pedoni l'attraversamento della carreggiata nella sola direzione consentita dalla luce verde",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "spb-verde"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 9",
+        "quote": "Durante il periodo di accensione della luce verde, i veicoli possono procedere verso tutte le direzioni consentite dalla segnaletica verticale ed orizzontale; … i conducenti devono dare sempre la precedenza ai pedoni ed ai ciclisti ai quali sia data contemporaneamente via libera",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "spb-precedenza"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-163",
+        "ref": "art. 163 c. 1",
+        "quote": "Le lanterne semaforiche per velocipedi sono destinate esclusivamente alla regolazione degli attraversamenti ciclabili semaforizzati; esse sono a tre luci con i seguenti simboli: … bicicletta rossa su fondo circolare nero; … bicicletta gialla su fondo circolare nero; … bicicletta verde su fondo circolare nero.",
+        "textHash": "9f7148699914123a69db44132ad47a247ebec94c1c10d0b927207d104af3e413",
+        "found": true,
+        "claim": "spb-bici-solo"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-163",
+        "ref": "art. 163 c. 4",
+        "quote": "Le lanterne semaforiche per velocipedi vanno usate solo in corrispondenza di piste ciclabili; in assenza di tali piste vanno adottate le normali lanterne pedonali in quanto i conducenti dei velocipedi devono seguire un comportamento identico a quello dei pedoni.",
+        "textHash": "9f7148699914123a69db44132ad47a247ebec94c1c10d0b927207d104af3e413",
+        "found": true,
+        "claim": "spb-bici-pista"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 2, 6",
+        "quote": "Le luci delle lanterne semaforiche veicolari normali sono di forma circolare e di colore: … rosso, con significato di arresto; … giallo, con significato di preavviso di arresto; … verde, con significato di via libera. … Le luci delle lanterne semaforiche per velocipedi sono a forma di bicicletta colorata su fondo nero; i colori sono rosso, giallo e verde; il significato è identico a quello delle luci di cui al comma 2, ma limitatamente ai velocipedi provenienti da una pista ciclabile.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "spb-bici-significato"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 10, 14",
+        "quote": "Durante il periodo di accensione della luce gialla, i veicoli non possono oltrepassare gli stessi punti stabiliti per l'arresto, di cui al comma 11, a meno che vi si trovino così prossimi, al momento dell'accensione della luce gialla, che non possano più arrestarsi in condizioni di sufficiente sicurezza; in tal caso essi devono sgombrare sollecitamente l'area di intersezione con opportuna prudenza. … Durante il periodo di accensione delle luci verde, giallo o rossa a forma di bicicletta, i ciclisti devono tenere lo stesso comportamento dei veicoli nel caso di lanterne semaforiche veicolari normali",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "spb-bici-giallo"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 15",
+        "quote": "In assenza di lanterne semaforiche per i velocipedi, i ciclisti sulle intersezioni semaforizzate devono assumere il comportamento dei pedoni.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "spb-senza-bici"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 13,
+    "total": 13,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 21756,
+    "outputTokens": 3855,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1503
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "fermate-bus-stalli-e-rallentatori",
+  "checkedAt": "2026-12-18T21:27:21.857Z",
+  "blocksHash": "6121dd98dbb04b5ca133fd193447ff1fac455098cc9e883d7291e7162472b4d6",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 22,
+    "total": 22,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 15,
+    "total": 15,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-151",
+        "ref": "art. 151 c. 1",
+        "quote": "Le strisce di delimitazione della fermata dei veicoli in servizio di trasporto pubblico collettivo di linea sono costituite da una striscia longitudinale gialla discontinua, posta ad una distanza minima di 2,70 m dal marciapiede o dalla striscia di margine continua, e da due strisce trasversali gialle continue",
+        "textHash": "02c2f0d8d7c7504603bb5bfd868f72a1abacd5d0d904c4d955d203dc2253a3ec",
+        "found": true,
+        "claim": "fb-strisce"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-151",
+        "ref": "art. 151 c. 2",
+        "quote": "La zona di fermata è suddivisa in tre parti: la prima e l'ultima di lunghezza pari a 12 m, necessarie per l'effettuazione delle manovre di accostamento al marciapiede e di reinserimento nel flusso di traffico da parte del veicolo",
+        "textHash": "02c2f0d8d7c7504603bb5bfd868f72a1abacd5d0d904c4d955d203dc2253a3ec",
+        "found": true,
+        "claim": "fb-tre-parti"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-151",
+        "ref": "art. 151 c. 3",
+        "quote": "La prima e l'ultima parte possono essere evidenziate mediante tracciamento di una striscia gialla a zig zag",
+        "textHash": "02c2f0d8d7c7504603bb5bfd868f72a1abacd5d0d904c4d955d203dc2253a3ec",
+        "found": true,
+        "claim": "fb-zigzag"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-151",
+        "ref": "art. 151 c. 4",
+        "quote": "Sulla pavimentazione all'interno della zona di fermata deve essere apposta l'iscrizione BUS.",
+        "textHash": "02c2f0d8d7c7504603bb5bfd868f72a1abacd5d0d904c4d955d203dc2253a3ec",
+        "found": true,
+        "claim": "fb-bus"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-151",
+        "ref": "art. 151 c. 5",
+        "quote": "Nelle zone di fermata è vietata la sosta dei veicoli.",
+        "textHash": "02c2f0d8d7c7504603bb5bfd868f72a1abacd5d0d904c4d955d203dc2253a3ec",
+        "found": true,
+        "claim": "fb-no-sosta"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 2 lett. d",
+        "quote": "La sosta di un veicolo è inoltre vietata: … negli spazi riservati allo stazionamento e alla fermata degli autobus, dei filobus e dei veicoli circolanti su rotaia",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "fb-filobus"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. b",
+        "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata. Durante la fermata, che non deve comunque arrecare intralcio alla circolazione, il conducente deve essere presente e pronto a riprendere la marcia",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "fb-fermata-def"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 8",
+        "quote": "le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "fb-discontinua"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-148",
+        "ref": "art. 148 c. 4",
+        "quote": "Le iscrizioni devono essere di colore bianco, eccettuate le parole BUS, TRAM e TAXI, che devono essere di colore giallo.",
+        "textHash": "f67c827c258495eae6029727a607608a6679108a4bd49885b199fbc461525d45",
+        "found": true,
+        "claim": "fb-gialla-scritte"
+      },
+      {
+        "index": 1009,
+        "source": "reg-art-149",
+        "ref": "art. 149 c. 3",
+        "quote": "I colori delle strisce di delimitazione degli stalli di sosta sono: a) bianco per gli stalli di sosta non a pagamento; b) azzurro per gli stalli di sosta a pagamento; c) giallo per gli stalli di sosta riservati.",
+        "textHash": "f0a1ddea351b8d16c559bf0a6dfc2df7a1b6e0cdf323dfbac1c70670a651bced",
+        "found": true,
+        "claim": "fb-stalli-colori"
+      },
+      {
+        "index": 1010,
+        "source": "reg-art-149",
+        "ref": "art. 149 c. 5",
+        "quote": "Gli stalli di sosta riservati alle persone invalide devono essere delimitati da strisce gialle e contrassegnati sulla pavimentazione dall'apposito simbolo; devono, inoltre, essere affiancati da uno spazio libero necessario per consentire l'apertura dello sportello del veicolo nonché la manovra di entrata e di uscita dal veicolo",
+        "textHash": "f0a1ddea351b8d16c559bf0a6dfc2df7a1b6e0cdf323dfbac1c70670a651bced",
+        "found": true,
+        "claim": "fb-invalidi"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 2 lett. g",
+        "quote": "La sosta di un veicolo è inoltre vietata: … negli spazi riservati alla fermata o alla sosta dei veicoli per persone invalide",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "fb-invalidi-scivoli"
+      },
+      {
+        "index": 1012,
+        "source": "reg-art-179",
+        "ref": "art. 179 c. 4",
+        "quote": "Sulle strade dove vige un limite di velocità inferiore o uguale ai 50 km/h si possono adottare dossi artificiali evidenziati mediante zebrature gialle e nere parallele alla direzione di marcia",
+        "textHash": "94bd0671021d5e5880e712d7bf9cecdc296654aafdf0e147e6ab830900208900",
+        "found": true,
+        "claim": "fb-dossi"
+      },
+      {
+        "index": 1013,
+        "source": "cds-art-42",
+        "ref": "art. 42 c. 2",
+        "quote": "Sono altresì segnali complementari i dispositivi e gli interventi sull'infrastruttura stradale che comunque contengono un elemento di segnalamento, destinati a impedire la sosta, a moderare il traffico o a rallentare la velocità dei veicoli",
+        "textHash": "1883b56ebc9443c221591196d72561bf1681dd7c84523466412c84b67025e1b4",
+        "found": true,
+        "claim": "fb-rallentare"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 14,
+    "total": 14,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 18310,
+    "outputTokens": 2691,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1145
+  }
+}

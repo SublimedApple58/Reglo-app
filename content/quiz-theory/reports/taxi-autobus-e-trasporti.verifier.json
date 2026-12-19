@@ -1,0 +1,277 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:11:03.638Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 25370,
+    "outputTokens": 4244,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1392
+  },
+  "answers": [
+    {
+      "id": 93987,
+      "answer": "V",
+      "evidence": "indica il posteggio dei taxi in servizio: un'area di sosta riservata a loro"
+    },
+    {
+      "id": 93988,
+      "answer": "V",
+      "evidence": "indica il posteggio dei taxi in servizio: un'area di sosta riservata a loro"
+    },
+    {
+      "id": 93989,
+      "answer": "V",
+      "evidence": "Taxi = posteggio riservato con strisce gialle"
+    },
+    {
+      "id": 93990,
+      "answer": "V",
+      "evidence": "segnata a terra con strisce gialle e la parola TAXI"
+    },
+    {
+      "id": 93991,
+      "answer": "F",
+      "evidence": "non vieta niente ai taxi"
+    },
+    {
+      "id": 93992,
+      "answer": "F",
+      "evidence": "non vieta niente ai taxi"
+    },
+    {
+      "id": 93993,
+      "answer": "F",
+      "evidence": "Non serve a chiamare un taxi"
+    },
+    {
+      "id": 93994,
+      "answer": "F",
+      "evidence": "non è una radio o un garage"
+    },
+    {
+      "id": 93995,
+      "answer": "F",
+      "evidence": "È un normale cartello, senza luce propria."
+    },
+    {
+      "id": 93996,
+      "answer": "F",
+      "evidence": "non è una radio o un garage"
+    },
+    {
+      "id": 94264,
+      "answer": "V",
+      "evidence": "Sul bordo del marciapiede indica la fermata dello scuolabus"
+    },
+    {
+      "id": 94265,
+      "answer": "V",
+      "evidence": "attaccato fuori da un autobus dice che porta bambini a scuola"
+    },
+    {
+      "id": 94266,
+      "answer": "V",
+      "evidence": "Sul bordo del marciapiede indica la fermata dello scuolabus"
+    },
+    {
+      "id": 94267,
+      "answer": "V",
+      "evidence": "In entrambi i casi rallenta: un bambino appena sceso può attraversare all'improvviso"
+    },
+    {
+      "id": 94268,
+      "answer": "V",
+      "evidence": "In entrambi i casi rallenta: un bambino appena sceso può attraversare all'improvviso"
+    },
+    {
+      "id": 94269,
+      "answer": "F",
+      "evidence": "Non vieta il passaggio a nessuno e non indica giardini"
+    },
+    {
+      "id": 94270,
+      "answer": "F",
+      "evidence": "Non vieta il passaggio a nessuno e non indica giardini"
+    },
+    {
+      "id": 94434,
+      "answer": "V",
+      "evidence": "indica la fermata degli autobus di linea extraurbani"
+    },
+    {
+      "id": 94435,
+      "answer": "V",
+      "evidence": "Sotto possono esserci linee, destinazioni e orari"
+    },
+    {
+      "id": 94436,
+      "answer": "V",
+      "evidence": "lì aspetti l'autobus"
+    },
+    {
+      "id": 94437,
+      "answer": "F",
+      "evidence": "e non vieta il transito"
+    },
+    {
+      "id": 94438,
+      "answer": "F",
+      "evidence": "Non è una corsia o una strada per autobus"
+    },
+    {
+      "id": 94439,
+      "answer": "F",
+      "evidence": "né un'area di sosta per bus e filobus"
+    },
+    {
+      "id": 94440,
+      "answer": "F",
+      "evidence": "Non è una corsia o una strada per autobus"
+    },
+    {
+      "id": 94441,
+      "answer": "V",
+      "evidence": "Indica un parcheggio vicino a una fermata"
+    },
+    {
+      "id": 94442,
+      "answer": "V",
+      "evidence": "lasci l'auto e prendi l'autobus, che ferma lì vicino"
+    },
+    {
+      "id": 94443,
+      "answer": "V",
+      "evidence": "lasci l'auto e prendi l'autobus delle linee indicate in basso a destra"
+    },
+    {
+      "id": 94444,
+      "answer": "V",
+      "evidence": "I numeri 8 e 45 sono le linee che passano"
+    },
+    {
+      "id": 94445,
+      "answer": "V",
+      "evidence": "La P con l'autobus è un parcheggio di scambio: lasci l'auto e prendi l'autobus"
+    },
+    {
+      "id": 94446,
+      "answer": "F",
+      "evidence": "non dicono quanti autobus possono parcheggiare | Indica un parcheggio vicino a una fermata: lasci l'auto e prendi l'autobus"
+    },
+    {
+      "id": 94447,
+      "answer": "F",
+      "evidence": "La crocetta nera accanto alla P vuol dire «più», parcheggio più autobus: non è un pronto soccorso"
+    },
+    {
+      "id": 94448,
+      "answer": "F",
+      "evidence": "non dicono quanti autobus possono parcheggiare"
+    },
+    {
+      "id": 94449,
+      "answer": "F",
+      "evidence": "Non sono orari né minuti di attesa"
+    },
+    {
+      "id": 94450,
+      "answer": "F",
+      "evidence": "Non sono orari né minuti di attesa"
+    },
+    {
+      "id": 94451,
+      "answer": "V",
+      "evidence": "Vicino a una stazione ferroviaria ti porta al servizio che trasporta in treno l'auto del viaggiatore"
+    },
+    {
+      "id": 94452,
+      "answer": "V",
+      "evidence": "L'auto sul vagone la trovi vicino a una grande stazione"
+    },
+    {
+      "id": 94453,
+      "answer": "V",
+      "evidence": "ti porta all'ingresso dove si caricano le auto sul treno"
+    },
+    {
+      "id": 94454,
+      "answer": "F",
+      "evidence": "Non indica hotel, camper o antifurti"
+    },
+    {
+      "id": 94455,
+      "answer": "F",
+      "evidence": "Tu non resti in macchina durante il viaggio"
+    },
+    {
+      "id": 94456,
+      "answer": "F",
+      "evidence": "Non indica hotel, camper o antifurti"
+    },
+    {
+      "id": 94457,
+      "answer": "F",
+      "evidence": "Non indica hotel, camper o antifurti"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2011,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

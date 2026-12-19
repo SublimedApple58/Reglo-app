@@ -1,0 +1,195 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "circolazione-precedenza-stop-e-rotatorie",
+  "checkedAt": "2026-12-18T23:09:43.152Z",
+  "blocksHash": "bd2bc3533bef42dff3de0f71c8e2ffe0ed5ae4fc12f6e13b082c8820253beac1",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 32,
+    "total": 32,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 17,
+    "total": 17,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 2",
+        "quote": "Quando due veicoli stanno per impegnare una intersezione, ovvero laddove le loro traiettorie stiano comunque per intersecarsi, si ha l'obbligo di dare la precedenza a chi proviene da destra, salvo diversa segnalazione.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "ps-destra"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 1",
+        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "ps-prudenza"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 3",
+        "quote": "Negli attraversamenti di linee ferroviarie e tramviarie i conducenti hanno l'obbligo di dare la precedenza ai veicoli circolanti su rotaie, salvo diversa segnalazione.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "ps-rotaie"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 4",
+        "quote": "I conducenti devono dare la precedenza agli altri veicoli nelle intersezioni nelle quali sia così stabilito dall'autorità competente ai sensi dell'art. 37 e la prescrizione sia resa nota con apposito segnale.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "ps-segnale"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 6",
+        "quote": "Negli sbocchi su strada da luoghi non soggetti a pubblico passaggio i conducenti hanno l'obbligo di arrestarsi e dare la precedenza a chi circola sulla strada.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "ps-sbocchi"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 3 lett. c",
+        "quote": "I conducenti devono, altresì: … c) nelle manovre di retromarcia e di immissione nel flusso della circolazione, dare la precedenza ai veicoli in marcia normale.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "ps-retro-immissione"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 1 lett. a",
+        "quote": "I conducenti che intendono eseguire una manovra … per invertire il senso di marcia … devono: … a) assicurarsi di poter effettuare la manovra senza creare pericolo o intralcio agli altri utenti della strada",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "ps-inversione"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-107",
+        "ref": "art. 107 c. 1",
+        "quote": "Il segnale FERMARSI E DARE PRECEDENZA (fig. II.37) deve essere installato nelle intersezioni o nei luoghi che non godono del diritto di precedenza, per indicare ai conducenti l'obbligo di fermarsi, in corrispondenza dell'apposita striscia di arresto, e di dare la precedenza prima di inoltrarsi nell'area dell'intersezione o di immettersi nel flusso della circolazione.",
+        "textHash": "c07eb704a46b66a6e0540e4a3fcceca6fa6cbcdafb146abc09e2b31898e30021",
+        "found": true,
+        "claim": "ps-stop"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-106",
+        "ref": "art. 106 c. 1",
+        "quote": "Il segnale DARE PRECEDENZA (fig. II.36) deve essere usato sul ramo della intersezione che non gode del diritto di precedenza, per indicare ai conducenti l'obbligo di dare la precedenza ai veicoli che circolano nei due sensi sulla strada sulla quale essi stanno per immettersi o che vanno ad attraversare.",
+        "textHash": "c6eb3dd61ebf779909fc2a9334b79b57e502ed70cff8c19849de9db666699d4a",
+        "found": true,
+        "claim": "ps-dare"
+      },
+      {
+        "index": 1009,
+        "source": "reg-art-144",
+        "ref": "art. 144 c. 4",
+        "quote": "La linea di arresto, in presenza del segnale DARE PRECEDENZA, è costituita da una serie di triangoli bianchi tracciati con la punta rivolta verso il conducente obbligato a dare la precedenza",
+        "textHash": "0ce1bd9dd9caf7466babcbb1780e8ea66b701012182632577738f913ab4fde89",
+        "found": true,
+        "claim": "ps-triangoli"
+      },
+      {
+        "index": 1010,
+        "source": "reg-art-144",
+        "ref": "art. 144 c. 5",
+        "quote": "Sulle intersezioni regolate mediante segnali semaforici, la linea di arresto deve essere tracciata prima dell'attraversamento pedonale ad una distanza di 1 m dal limite di questo",
+        "textHash": "0ce1bd9dd9caf7466babcbb1780e8ea66b701012182632577738f913ab4fde89",
+        "found": true,
+        "claim": "ps-linea-pedoni"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 17",
+        "quote": "In presenza di una luce gialla lampeggiante, di cui al comma 1, lettera i), i veicoli possono procedere purché a moderata velocità e con particolare prudenza, rispettando le norme di precedenza.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "ps-giallo"
+      },
+      {
+        "index": 1012,
+        "source": "reg-art-109",
+        "ref": "art. 109 c. 1",
+        "quote": "Il segnale INTERSEZIONE CON PRECEDENZA A DESTRA (fig. II.40) deve essere installato sulle strade extraurbane per presegnalare una intersezione tra due o più strade per le quali vige la regola generale della precedenza a destra.",
+        "textHash": "114e07982af428dbac0fc09167b59953d575d999e541fe5d4736b2813b8f30ab",
+        "found": true,
+        "claim": "ps-precedenza-destra-segnale"
+      },
+      {
+        "index": 1013,
+        "source": "reg-art-112",
+        "ref": "art. 112 c. 1 e 3",
+        "quote": "Il segnale INTERSEZIONE CON DIRITTO DI PRECEDENZA (fig. II.43/a) deve essere usato sulle strade extraurbane e, ove ritenuto necessario, su quelle urbane, per presegnalare una intersezione con strade subordinate. … Sulle strade subordinate devono essere installati i segnali che indicano l'obbligo di dare la precedenza … o di fermarsi e dare la precedenza.",
+        "textHash": "7f4d9cedf92a8145a69197ca0752f65c9130d01e37f64b5e69186442a2f6f129",
+        "found": true,
+        "claim": "ps-diritto-segnale"
+      },
+      {
+        "index": 1014,
+        "source": "reg-art-105",
+        "ref": "art. 105 c. 1",
+        "quote": "quelli che indicano agli utenti che, nelle intersezioni e confluenze di traiettorie, i conducenti che provengono da altre strade o in senso opposto hanno l'obbligo di dare la precedenza e che comprendono i segnali di: … g) intersezione con diritto di precedenza (art. 112)",
+        "textHash": "bfdf2768d14c9943ec4715dcb88084a14e159cae95c720ecd6b42fb66bb55799",
+        "found": true,
+        "claim": "ps-diritto-classe"
+      },
+      {
+        "index": 1015,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 6",
+        "quote": "Il segnale di ROTATORIA (fig. II.84) deve essere usato per indicare ai conducenti l'obbligo di circolare secondo il verso indicato dalle frecce.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "ps-rotatoria"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 20,
+    "total": 20,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2528 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 29617,
+    "outputTokens": 3811,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1833
+  }
+}

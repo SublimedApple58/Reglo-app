@@ -1,0 +1,247 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:41:57.518Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 29856,
+    "outputTokens": 5820,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.236
+  },
+  "answers": [
+    {
+      "id": 94700,
+      "answer": "V",
+      "evidence": "La sosta è vietata dalle 7,30 alle 19,00"
+    },
+    {
+      "id": 94701,
+      "answer": "V",
+      "evidence": "Divieto di transito con «7,30-19,00»: dalle 7,30 alle 19 non si passa"
+    },
+    {
+      "id": 94702,
+      "answer": "V",
+      "evidence": "transito vietato ai pedoni o ai motocicli con «7,30-19,00» vuol dire che in quelle ore pedoni o moto non passano"
+    },
+    {
+      "id": 94703,
+      "answer": "V",
+      "evidence": "Se il pannello porta solo le ore, il segnale vale tutti i giorni in quella fascia"
+    },
+    {
+      "id": 94704,
+      "answer": "F",
+      "evidence": "Sotto un divieto l'orario non diventa un permesso"
+    },
+    {
+      "id": 94705,
+      "answer": "F",
+      "evidence": "in quelle ore il clacson non si usa, salvo pericolo immediato"
+    },
+    {
+      "id": 94706,
+      "answer": "F",
+      "evidence": "non è l'orario di apertura di chiese, cimiteri, musei, officine o di una zona a traffico limitato"
+    },
+    {
+      "id": 94707,
+      "answer": "F",
+      "evidence": "Non sono ore di fari spenti né di targhe alterne"
+    },
+    {
+      "id": 94708,
+      "answer": "F",
+      "evidence": "Non sono ore di fari spenti né di targhe alterne"
+    },
+    {
+      "id": 94709,
+      "answer": "V",
+      "evidence": "La croce indica i giorni festivi: il segnale vale solo nei festivi, nella fascia scritta"
+    },
+    {
+      "id": 94710,
+      "answer": "V",
+      "evidence": "La croce indica i giorni festivi: il segnale vale solo nei festivi, nella fascia scritta"
+    },
+    {
+      "id": 94711,
+      "answer": "V",
+      "evidence": "Percorso pedonale con la croce e «8-20»: nei festivi, in quelle ore, la strada è riservata ai soli pedoni"
+    },
+    {
+      "id": 94712,
+      "answer": "V",
+      "evidence": "Divieto di sosta o di transito con la croce e «8-20»: vale nei festivi dalle 8 alle 20"
+    },
+    {
+      "id": 94713,
+      "answer": "V",
+      "evidence": "con la pista ciclabile ai soli ciclisti"
+    },
+    {
+      "id": 94714,
+      "answer": "V",
+      "evidence": "Divieto di sosta o di transito con la croce e «8-20»: vale nei festivi dalle 8 alle 20"
+    },
+    {
+      "id": 94715,
+      "answer": "F",
+      "evidence": "non è l'orario di apertura di chiese, cimiteri, musei, officine"
+    },
+    {
+      "id": 94716,
+      "answer": "F",
+      "evidence": "non è l'orario di apertura di chiese, cimiteri, musei, officine"
+    },
+    {
+      "id": 94717,
+      "answer": "F",
+      "evidence": "Riguarda solo il segnale a cui è attaccato | La croce indica i giorni festivi"
+    },
+    {
+      "id": 94718,
+      "answer": "F",
+      "evidence": "Il parcheggio con la croce vale nei festivi, non tutti i giorni"
+    },
+    {
+      "id": 94719,
+      "answer": "F",
+      "evidence": "La croce indica i giorni festivi"
+    },
+    {
+      "id": 94720,
+      "answer": "F",
+      "evidence": "Sotto un divieto l'orario dice quando è vietato, non quando è permesso"
+    },
+    {
+      "id": 94721,
+      "answer": "V",
+      "evidence": "I due martelli incrociati indicano i giorni lavorativi: il segnale vale solo nei lavorativi, in quella fascia"
+    },
+    {
+      "id": 94722,
+      "answer": "V",
+      "evidence": "Con i martelli vale nei lavorativi"
+    },
+    {
+      "id": 94723,
+      "answer": "V",
+      "evidence": "Limita la validità del segnale sotto cui è posto ai giorni e alla fascia oraria indicati sul pannello"
+    },
+    {
+      "id": 94724,
+      "answer": "V",
+      "evidence": "Divieto di sosta o di transito con la croce e «8-20»: vale nei festivi dalle 8 alle 20. Con i martelli vale nei lavorativi"
+    },
+    {
+      "id": 94725,
+      "answer": "V",
+      "evidence": "Vale anche sotto i segnali blu | il segnale vale solo nei lavorativi, in quella fascia"
+    },
+    {
+      "id": 94726,
+      "answer": "V",
+      "evidence": "Il camion nel cerchio rosso con i martelli vieta il transito agli autocarri oltre 3,5 t nei lavorativi, in quella fascia"
+    },
+    {
+      "id": 94727,
+      "answer": "F",
+      "evidence": "il segnale vale solo nei lavorativi, in quella fascia, non tutti i giorni e non nei festivi"
+    },
+    {
+      "id": 94728,
+      "answer": "F",
+      "evidence": "non è l'orario di apertura di chiese, cimiteri, musei, officine"
+    },
+    {
+      "id": 94729,
+      "answer": "F",
+      "evidence": "non è l'orario di apertura di chiese, cimiteri, musei, officine"
+    },
+    {
+      "id": 94730,
+      "answer": "F",
+      "evidence": "con i martelli vale nei lavorativi ed è per tutti, non per il soccorso stradale"
+    },
+    {
+      "id": 94731,
+      "answer": "F",
+      "evidence": "non tutti i giorni e non nei festivi"
+    },
+    {
+      "id": 94732,
+      "answer": "F",
+      "evidence": "con i martelli vale nei lavorativi ed è per tutti"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

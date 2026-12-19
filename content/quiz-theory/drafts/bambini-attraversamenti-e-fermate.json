@@ -1,0 +1,169 @@
+{
+  "topicSlug": "bambini-attraversamenti-e-fermate",
+  "chapterNumber": 1,
+  "title": "Bambini, attraversamenti e fermate",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 41, 141, 148, 158, 191 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.4; domande ministeriali dei codici 01045–01049 per la condotta senza norma. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.4",
+      "quote": "categorie di utenti particolarmente esposte quali bambini, pedoni, ciclisti e persone con mobilità ridotta"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ba-strisce",
+      "text": "Dove il traffico non è regolato da agenti o semafori, i conducenti devono dare la precedenza, rallentando gradualmente e fermandosi, ai pedoni che passano sugli attraversamenti pedonali o sono lì vicino.",
+      "source": "cds-art-191",
+      "ref": "art. 191 c. 1",
+      "quote": "Quando il traffico non è regolato da agenti o da semafori, i conducenti devono dare la precedenza, rallentando gradualmente e fermandosi, ai pedoni che transitano sugli attraversamenti pedonali o si trovano nelle loro immediate prossimità."
+    },
+    {
+      "id": "ba-incertezza",
+      "text": "Il conducente deve ridurre la velocità e, se occorre, fermarsi vicino agli attraversamenti pedonali e quando i pedoni sul suo percorso tardano a scansarsi o danno segni di incertezza.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 4",
+      "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi quando riesce malagevole l'incrocio con altri veicoli, in prossimità degli attraversamenti pedonali e, in ogni caso, quando i pedoni che si trovino sul percorso tardino a scansarsi o diano segni di incertezza"
+    },
+    {
+      "id": "ba-bambini",
+      "text": "I conducenti devono prevenire le situazioni di pericolo che possono nascere da comportamenti scorretti o maldestri di bambini o anziani, quando è ragionevole prevederli.",
+      "source": "cds-art-191",
+      "ref": "art. 191 c. 3",
+      "quote": "I conducenti devono fermarsi quando … e devono comunque prevenire situazioni di pericolo che possano derivare da comportamenti scorretti o maldestri di bambini o di anziani, quando sia ragionevole prevederli in relazione alla situazione di fatto."
+    },
+    {
+      "id": "ba-bastone",
+      "text": "I conducenti devono fermarsi quando una persona con il bastone bianco, o sordocieca con il bastone bianco-rosso, attraversa la carreggiata o sta per attraversarla.",
+      "source": "cds-art-191",
+      "ref": "art. 191 c. 3",
+      "quote": "I conducenti devono fermarsi quando una persona invalida con ridotte capacità motorie o su carrozzella, o munita di bastone bianco, o accompagnata da cane guida, o munita di bastone bianco-rosso in caso di persona sordo-cieca, o comunque altrimenti riconoscibile, attraversa la carreggiata o si accinge ad attraversarla"
+    },
+    {
+      "id": "ba-verde",
+      "text": "Con la luce verde i conducenti devono dare la precedenza ai pedoni e ai ciclisti che hanno via libera nello stesso momento.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 9",
+      "quote": "Durante il periodo di accensione della luce verde … i conducenti devono dare sempre la precedenza ai pedoni ed ai ciclisti ai quali sia data contemporaneamente via libera"
+    },
+    {
+      "id": "ba-scuole",
+      "text": "Il conducente deve regolare la velocità vicino alle scuole o ad altri luoghi frequentati da bambini indicati dagli appositi segnali.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "In particolare, il conducente deve regolare la velocità … in prossimità delle intersezioni e delle scuole o di altri luoghi frequentati da fanciulli indicati dagli appositi segnali"
+    },
+    {
+      "id": "ba-taxi",
+      "text": "La sosta è vietata negli spazi riservati allo stazionamento dei veicoli in servizio di piazza.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. d",
+      "quote": "La sosta di un veicolo è inoltre vietata: … negli spazi riservati allo stazionamento dei veicoli in servizio di piazza"
+    },
+    {
+      "id": "ba-sorpasso-distanza",
+      "text": "Chi sorpassa un veicolo o un altro utente della strada deve superarlo tenendosi a un'adeguata distanza laterale, senza creare pericolo o intralcio.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 3",
+      "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia … tenendosi da questo ad una adeguata distanza laterale e riportarsi a destra appena possibile, senza creare pericolo o intralcio."
+    },
+    {
+      "id": "ba-bici",
+      "text": "I veicoli a motore devono sorpassare le biciclette con un adeguato distanziamento laterale, per la loro ridotta stabilità, mantenendo dove la strada lo consente almeno 1,5 metri.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 9-bis",
+      "quote": "Il sorpasso dei velocipedi da parte dei veicoli a motore deve essere effettuato con adeguato distanziamento laterale in funzione della velocità rispettiva e dell'ingombro del veicolo a motore, per tener conto della ridotta stabilità dei velocipedi, mantenendo, ove le condizioni della strada lo consentano, la distanza di sicurezza di almeno 1,5 metri."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Vicino a strisce, semafori e fermate i pedoni sono tanti e non sempre prevedibili. Un pedone può diventare insicuro, fermarsi di colpo sulle strisce o tornare indietro. Gli anziani attraversano piano e con fatica. I bambini reagiscono in modo imprevedibile: avanzano sulle strisce e poi tornano indietro senza motivo."
+    },
+    {
+      "type": "text",
+      "text": "Le auto parcheggiate vicino alle strisce ti nascondono chi sta per attraversare, e i bambini possono sbucare all'improvviso proprio da lì. Rallenta e preparati a fermarti."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/025.gif",
+      "name": "Bambini",
+      "explanation": "Avverte di un luogo frequentato da bambini, come una scuola: regola la velocità."
+    },
+    {
+      "type": "heading",
+      "text": "Sulle strisce"
+    },
+    {
+      "type": "text",
+      "text": "Se non ci sono semaforo o vigile, dai la precedenza ai pedoni che attraversano sulle strisce o stanno per farlo: rallenti piano e ti fermi. Vale di giorno e di notte. Il pedone non deve farti cenni con la mano, e se si ferma in mezzo alle strisce non ha rinunciato a passare: aspetti."
+    },
+    {
+      "type": "text",
+      "text": "Non accelerare per passargli davanti e non pretendere che attraversi in fretta o affiancato ad altri. Davanti a un bastone bianco o bianco-rosso ti fermi in tutti e due i casi: chi lo usa non ha più esperienza degli altri nell'attraversare, ha bisogno di più tempo."
+    },
+    {
+      "type": "heading",
+      "text": "Al semaforo"
+    },
+    {
+      "type": "text",
+      "text": "I bambini fermi al semaforo possono scattare appena il tuo semaforo passa dal verde al giallo, attraversare col rosso perché l'attesa sembra lunga, scendere dal marciapiede troppo presto o spingersi tra loro fino in strada. Non dare per scontato che aspettino il verde, né che restino fermi col giallo lampeggiante."
+    },
+    {
+      "type": "text",
+      "text": "Per attraversare non hanno bisogno di un adulto né di un tuo gesto. Quando scatta il tuo verde, prima di entrare nell'incrocio aspetta che i pedoni abbiano finito di attraversare."
+    },
+    {
+      "type": "heading",
+      "text": "Scuolabus e taxi"
+    },
+    {
+      "type": "text",
+      "text": "Vicino alla fermata dello scuolabus rallenta, e molto se lo scuolabus c'è, anche fermo e anche se non vedi bambini in strada. Possono scendere senza guardare, correre per prenderlo o attraversare nascosti dal pulmino. Tieniti pronto a frenare, non suonare e non pretendere di passare per primo."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/219.gif",
+      "caption": "Il pannello con i bambini, alla fermata o sullo scuolabus: possono scendere e attraversare all'improvviso."
+    },
+    {
+      "type": "text",
+      "text": "Ti è chiesta prudenza, non una regola fissa: niente obbligo di aspettare che si chiudano le porte, e lo scuolabus non farà per forza retromarcia."
+    },
+    {
+      "type": "text",
+      "text": "Vicino a un posteggio dei taxi guarda chi sale, chi scende e chi attraversa senza guardare: rallenta e, se serve, fermati. Il taxi che riparte non ha la precedenza su di te, da nessun lato. Lì sostano solo i taxi (i veicoli «in servizio di piazza»), a qualsiasi ora."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/272.gif",
+      "name": "Area di sosta dei taxi (veicoli in servizio di piazza)",
+      "explanation": "Negli spazi riservati allo stazionamento dei veicoli in servizio di piazza la sosta è vietata."
+    },
+    {
+      "type": "heading",
+      "text": "Sorpassare bici e pedoni"
+    },
+    {
+      "type": "text",
+      "text": "Ciclisti e pedoni in carreggiata li puoi sorpassare, ma con molta prudenza e a un'adeguata distanza laterale. Il ciclista a volte sbanda un po': tienine conto. Con le bici, dove la strada lo consente, stai ad almeno un metro e mezzo. Se non riesci a stare abbastanza largo, non sorpassare. Non c'è un limite fisso come i 30 km/h."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Sulle strisce senza semaforo dai la precedenza, di giorno e di notte, anche se il pedone si ferma o torna indietro.",
+        "Bambini al semaforo o alla fermata dello scuolabus: aspettati che attraversino senza guardare.",
+        "Ai taxi che ripartono non devi la precedenza, e nei loro posteggi non puoi sostare.",
+        "Bici: distanza laterale adeguata, almeno 1,5 m dove si può."
+      ]
+    }
+  ]
+}

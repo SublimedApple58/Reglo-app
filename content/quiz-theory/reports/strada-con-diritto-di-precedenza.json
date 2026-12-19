@@ -1,0 +1,139 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "strada-con-diritto-di-precedenza",
+  "checkedAt": "2026-12-18T20:55:55.308Z",
+  "blocksHash": "2538b49e6d7fcbe6eda9be5ca40656781d48ce2c90e5561ffb6a4582d889ea80",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 24,
+    "total": 24,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 11,
+    "total": 11,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-113",
+        "ref": "art. 113 c. 1",
+        "quote": "Il segnale DIRITTO DI PRECEDENZA (fig. II.44) deve essere usato per indicare che un tratto di strada gode del diritto di precedenza.",
+        "textHash": "3ecdb88234607eca7895c6f052430a279a71faee55792d132adfd66082503924",
+        "found": true,
+        "claim": "sdp-significato"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-105",
+        "ref": "art. 105 c. 1 classe II",
+        "quote": "II) quelli che indicano agli utenti che, nelle intersezioni e confluenze di traiettorie, i conducenti che provengono da altre strade o in senso opposto hanno l'obbligo di dare la precedenza e che comprendono i segnali di: … h) diritto di precedenza (art. 113)",
+        "textHash": "bfdf2768d14c9943ec4715dcb88084a14e159cae95c720ecd6b42fb66bb55799",
+        "found": true,
+        "claim": "sdp-altri-danno"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-39",
+        "ref": "art. 39 c. 1 lett. B",
+        "quote": "B) segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: a) segnali di precedenza",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140",
+        "found": true,
+        "claim": "sdp-prescrizione"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-113",
+        "ref": "art. 113 c. 2",
+        "quote": "Il segnale può essere ripetuto in formato piccolo prima e dopo ogni intersezione o, eventualmente, su isole spartitraffico nelle intersezioni canalizzate, corredato di pannello integrativo modello II.7.",
+        "textHash": "3ecdb88234607eca7895c6f052430a279a71faee55792d132adfd66082503924",
+        "found": true,
+        "claim": "sdp-ripetuto"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 11",
+        "quote": "Il modello II.7 indica, mediante una striscia più larga rispetto a quelle confluenti più strette, l'andamento della strada che gode della precedenza rispetto alle altre.",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "sdp-pannello"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-111",
+        "ref": "art. 111 c. 1",
+        "quote": "Il segnale FINE DEL DIRITTO DI PRECEDENZA (fig. II.42) deve essere usato per indicare agli utenti della strada con priorità che la strada non gode più del diritto di precedenza.",
+        "textHash": "b6723662c830a907063cd5984ca8f3ffbcde23393a31a998f47c6ce9ef2909f1",
+        "found": true,
+        "claim": "sdp-fine"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-2",
+        "ref": "art. 2 c. 3 lett. A",
+        "quote": "A - AUTOSTRADA: strada extraurbana o urbana a carreggiate indipendenti … priva di intersezioni a raso",
+        "textHash": "af7a909191c0cb6e2b8a87517e064fbeb326d6383e34a6e116298f49fe73f88c",
+        "found": true,
+        "claim": "sdp-autostrada"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 4, 5",
+        "quote": "I conducenti devono dare la precedenza agli altri veicoli nelle intersezioni nelle quali sia così stabilito dall'autorità competente ai sensi dell'art. 37 e la prescrizione sia resa nota con apposito segnale. … I conducenti sono tenuti a fermarsi in corrispondenza della striscia di arresto, prima di immettersi nella intersezione, quando sia così stabilito dall'autorità competente ai sensi dell'art. 37 e la prescrizione sia resa nota con apposito segnale.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "sdp-segnale-altri"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 1",
+        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "sdp-prudenza"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-177",
+        "ref": "art. 177 c. 1, 3",
+        "quote": "dispositivo supplementare di segnalazione visiva a luce lampeggiante blu è consentito ai conducenti degli autoveicoli e motoveicoli adibiti a servizi di polizia o antincendio … a quelli delle autoambulanze … Chiunque si trovi sulla strada percorsa dai veicoli di cui al comma 1, o sulle strade adiacenti in prossimità degli sbocchi sulla prima, appena udito il segnale acustico supplemetare di allarme, ha l'obbligo di lasciare libero il passo",
+        "textHash": "a14d0d2f919a31eacaf55793b063fe3d0234bc16dc070394710a3b87f3185999",
+        "found": true,
+        "claim": "sdp-emergenza"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 12,
+    "total": 12,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 18921,
+    "outputTokens": 3040,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1224
+  }
+}

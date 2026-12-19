@@ -1,0 +1,153 @@
+{
+  "topicSlug": "semafori-per-pedoni-e-biciclette",
+  "chapterNumber": 7,
+  "title": "Semafori per pedoni e biciclette",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 162, 163; CdS art. 41 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 07011, 07015, 07016 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "spb-pedonale-solo",
+      "text": "Il semaforo pedonale serve solo a regolare gli attraversamenti pedonali con semaforo e ha tre luci: pedone rosso, pedone giallo e pedone verde.",
+      "source": "reg-art-162",
+      "ref": "art. 162 c. 1",
+      "quote": "Le lanterne semaforiche pedonali sono destinate esclusivamente alla regolazione degli attraversamenti pedonali semaforizzati; esse sono a tre luci con i seguenti simboli: … pedone rosso su fondo circolare nero … pedone giallo su fondo circolare nero … pedone verde su fondo circolare nero"
+    },
+    {
+      "id": "spb-pedonale-ordine",
+      "text": "Nel semaforo pedonale le luci sono una sopra l'altra: pedone rosso in alto, giallo al centro, verde in basso.",
+      "source": "reg-art-162",
+      "ref": "art. 162 c. 2",
+      "quote": "La disposizione delle luci è verticale: pedone rosso in alto, pedone giallo al centro e pedone verde in basso"
+    },
+    {
+      "id": "spb-rosso",
+      "text": "Nel semaforo pedonale il pedone rosso significa arresto: i pedoni non possono attraversare né scendere sulla carreggiata.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 5",
+      "quote": "Le luci delle lanterne semaforiche pedonali sono a forma di pedone colorato su fondo nero. I colori sono: … rosso, con significato di arresto e non consente ai pedoni di effettuare l'attraversamento, né di impegnare la carreggiata"
+    },
+    {
+      "id": "spb-giallo",
+      "text": "Nel semaforo pedonale il pedone giallo significa sgombero: chi è già sulle strisce le libera il più in fretta possibile, chi è sul marciapiede non scende sulla carreggiata.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 5",
+      "quote": "Le luci delle lanterne semaforiche pedonali sono a forma di pedone colorato su fondo nero. I colori sono: … giallo, con significato di sgombero dell'attraversamento pedonale e consente ai pedoni che si trovano all'interno dello attraversamento di sgombrarlo il più rapidamente possibile e vieta a quelli che si trovano sul marciapiede di impegnare la carreggiata"
+    },
+    {
+      "id": "spb-verde",
+      "text": "Nel semaforo pedonale il pedone verde significa via libera: i pedoni possono attraversare la carreggiata.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 5",
+      "quote": "Le luci delle lanterne semaforiche pedonali sono a forma di pedone colorato su fondo nero. I colori sono: … verde, con significato di via libera e consente ai pedoni l'attraversamento della carreggiata nella sola direzione consentita dalla luce verde"
+    },
+    {
+      "id": "spb-precedenza",
+      "text": "Con il verde, i conducenti devono dare la precedenza ai pedoni e ai ciclisti che hanno via libera nello stesso momento.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 9",
+      "quote": "Durante il periodo di accensione della luce verde, i veicoli possono procedere verso tutte le direzioni consentite dalla segnaletica verticale ed orizzontale; … i conducenti devono dare sempre la precedenza ai pedoni ed ai ciclisti ai quali sia data contemporaneamente via libera"
+    },
+    {
+      "id": "spb-bici-solo",
+      "text": "Il semaforo per biciclette serve solo a regolare gli attraversamenti ciclabili con semaforo e ha tre luci: bicicletta rossa, gialla e verde.",
+      "source": "reg-art-163",
+      "ref": "art. 163 c. 1",
+      "quote": "Le lanterne semaforiche per velocipedi sono destinate esclusivamente alla regolazione degli attraversamenti ciclabili semaforizzati; esse sono a tre luci con i seguenti simboli: … bicicletta rossa su fondo circolare nero; … bicicletta gialla su fondo circolare nero; … bicicletta verde su fondo circolare nero."
+    },
+    {
+      "id": "spb-bici-pista",
+      "text": "Il semaforo per biciclette si usa solo dove c'è una pista ciclabile; senza pista si usa il normale semaforo pedonale, perché i ciclisti devono comportarsi come i pedoni.",
+      "source": "reg-art-163",
+      "ref": "art. 163 c. 4",
+      "quote": "Le lanterne semaforiche per velocipedi vanno usate solo in corrispondenza di piste ciclabili; in assenza di tali piste vanno adottate le normali lanterne pedonali in quanto i conducenti dei velocipedi devono seguire un comportamento identico a quello dei pedoni."
+    },
+    {
+      "id": "spb-bici-significato",
+      "text": "Le luci a forma di bicicletta hanno lo stesso significato del semaforo normale (rosso arresto, giallo preavviso di arresto, verde via libera), ma valgono solo per le biciclette che arrivano da una pista ciclabile.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 2, 6",
+      "quote": "Le luci delle lanterne semaforiche veicolari normali sono di forma circolare e di colore: … rosso, con significato di arresto; … giallo, con significato di preavviso di arresto; … verde, con significato di via libera. … Le luci delle lanterne semaforiche per velocipedi sono a forma di bicicletta colorata su fondo nero; i colori sono rosso, giallo e verde; il significato è identico a quello delle luci di cui al comma 2, ma limitatamente ai velocipedi provenienti da una pista ciclabile."
+    },
+    {
+      "id": "spb-bici-giallo",
+      "text": "Con le luci a forma di bicicletta i ciclisti si comportano come i veicoli al semaforo normale: con il giallo non superano il punto di arresto, a meno che siano così vicini da non potersi fermare in sicurezza; in quel caso liberano in fretta l'incrocio.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 10, 14",
+      "quote": "Durante il periodo di accensione della luce gialla, i veicoli non possono oltrepassare gli stessi punti stabiliti per l'arresto, di cui al comma 11, a meno che vi si trovino così prossimi, al momento dell'accensione della luce gialla, che non possano più arrestarsi in condizioni di sufficiente sicurezza; in tal caso essi devono sgombrare sollecitamente l'area di intersezione con opportuna prudenza. … Durante il periodo di accensione delle luci verde, giallo o rossa a forma di bicicletta, i ciclisti devono tenere lo stesso comportamento dei veicoli nel caso di lanterne semaforiche veicolari normali"
+    },
+    {
+      "id": "spb-senza-bici",
+      "text": "Dove non c'è il semaforo per biciclette, agli incroci con semaforo i ciclisti si comportano come i pedoni.",
+      "source": "cds-art-41",
+      "ref": "art. 41 c. 15",
+      "quote": "In assenza di lanterne semaforiche per i velocipedi, i ciclisti sulle intersezioni semaforizzate devono assumere il comportamento dei pedoni."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Accanto al semaforo per le auto ne trovi due più piccoli, con un disegno dentro le luci. Quello con l'omino è il semaforo per i pedoni, quello con la bicicletta è per i ciclisti. Valgono solo per loro: tu, alla guida, li riconosci per capire chi sta per attraversare davanti a te."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/157.gif",
+      "name": "Semaforo pedonale (pedone rosso in alto, giallo al centro, verde in basso)",
+      "explanation": "Regola l'attraversamento pedonale con semaforo: con il pedone verde si attraversa, con il giallo si liberano le strisce, con il rosso non si scende dal marciapiede."
+    },
+    {
+      "type": "heading",
+      "text": "Il semaforo pedonale"
+    },
+    {
+      "type": "text",
+      "text": "Lo trovi sulle strisce pedonali regolate dal semaforo, anche agli incroci. Serve solo a far attraversare i pedoni: non segnala una scuola, una metropolitana, un ascensore, uno stadio o una gara di corsa. Il pedone rosso e quello giallo sono fermi, il pedone verde cammina."
+    },
+    {
+      "type": "text",
+      "text": "Con il verde il pedone può attraversare la carreggiata. Con il giallo chi è già sulle strisce le libera il più in fretta possibile, mentre chi è sul marciapiede non scende. Con il rosso il pedone non attraversa e non mette piede sulla carreggiata. Le luci si accendono a turno: verde, giallo, rosso."
+    },
+    {
+      "type": "text",
+      "text": "Il verde dei pedoni non vale per i veicoli. Se svolti e quei pedoni hanno il verde nello stesso momento, sei tu che dai la precedenza a loro, non il contrario."
+    },
+    {
+      "type": "heading",
+      "text": "Il semaforo per biciclette"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/158.gif",
+      "name": "Semaforo per biciclette (bicicletta rossa in alto, gialla al centro, verde in basso)",
+      "explanation": "Vale solo per le biciclette che escono da una pista ciclabile: rosso arresto, giallo preavviso di arresto, verde via libera per attraversare."
+    },
+    {
+      "type": "text",
+      "text": "Lo trovi solo dove finisce una pista ciclabile, per regolare l'attraversamento della strada. Vale soltanto per le biciclette che arrivano dalla pista: non per i ciclomotori né per le moto, quindi non per tutti i veicoli a due ruote. Non indica una corsia riservata, un divieto per le bici, una gara o dei lavori."
+    },
+    {
+      "type": "text",
+      "text": "Le luci hanno lo stesso senso del semaforo normale. Con la bici rossa il ciclista si ferma. Con la gialla non passa, ma se è già sull'incrocio o troppo vicino per fermarsi bene lo libera in fretta. Con la verde i ciclisti della pista attraversano. Dove questo semaforo non c'è, il ciclista fa come i pedoni."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Omino = pedoni, bicicletta = solo bici della pista ciclabile. Non indicano luoghi come scuole o stazioni.",
+        "Giallo per pedoni e bici: chi è già sull'attraversamento lo libera in fretta, chi non è partito aspetta.",
+        "Quando svolti, i pedoni e i ciclisti che hanno il verde passano prima di te."
+      ]
+    }
+  ]
+}

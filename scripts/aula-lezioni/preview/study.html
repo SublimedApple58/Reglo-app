@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../common.css">
+<style>
+html,body{height:100%;overflow:hidden}
+.app{height:100%;display:flex;flex-direction:column}
+.top{flex:none;display:flex;align-items:center;gap:16px;padding:12px 24px}
+.top .ttl{flex:1;min-width:0;text-align:center;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{flex:none;display:flex;gap:4px;padding:0 24px 4px}
+.seg{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.seg i{display:block;height:100%;width:100%;background:#222;transform-origin:0 0;transform:scaleX(0);transition:transform .25s var(--ease)}
+.body{flex:1;min-height:0;display:flex}
+/* le parti scorrono di lato: scroll-snap nativo, il dito trascina e il contenuto segue */
+.pager{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.pager::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;padding:24px 24px 32px}
+.page .n{font-size:14px;color:var(--ink2);margin:0 0 6px}
+.page h2{font-weight:600;font-size:26px;line-height:30px;letter-spacing:-.4px;margin:0 0 16px}
+.page h1{font-weight:600;font-size:30px;line-height:34px;letter-spacing:-.5px;margin:0 0 16px}
+.page .signRow{flex-wrap:wrap;overflow:visible;margin:24px 0 0;padding:0}
+.page .sign{flex:0 0 calc(50% - 6px)}
+.page .sources{margin-top:24px}
+.foot{flex:none;display:flex;align-items:center;justify-content:space-between;padding:12px 24px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.back{height:48px;padding:0 8px;margin-left:-8px;border:0;background:none;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;transition:opacity .2s var(--ease)}
+.back[disabled]{opacity:0;pointer-events:none}
+.foot .cta{min-width:120px}
+/* indice: foglio dal basso */
+.idxRoot{position:fixed;inset:0;z-index:40;pointer-events:none}
+.idxRoot .scrim{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;transition:opacity .2s var(--ease)}
+.idxSheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:20px 12px 32px;transform:translateY(100%);transition:transform .28s var(--sheet)}
+.idxRoot.open{pointer-events:auto}.idxRoot.open .scrim{opacity:1}.idxRoot.open .idxSheet{transform:none}
+.idxHead{display:flex;align-items:center;justify-content:space-between;padding:0 12px 12px}
+.idxHead h3{margin:0;font-size:18px;font-weight:600}
+.idx{list-style:none;margin:0;padding:0}
+.idx button{width:100%;display:flex;align-items:center;gap:14px;min-height:52px;padding:0 12px;border:0;border-radius:8px;background:none;text-align:left;font-size:16px;cursor:pointer;transition:background .15s var(--ease)}
+.idx button:hover,.idx button.on{background:var(--tile)}
+.idx button.on{font-weight:600}
+.idx i{font-style:normal;flex:0 0 24px;height:24px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:12px;font-weight:600;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
+.idx .done i,.idx .on i{background:#222;border-color:#222;color:#fff}
+.rail{display:none}
+@media (min-width:1024px){
+  .top{padding:20px 40px}
+  .top .ttl{text-align:left;font-size:16px}
+  .idxBtn{display:none}
+  .prog{display:none}
+  .rail{display:block;flex:0 0 320px;padding:8px 24px 24px 28px;border-right:1px solid var(--line);overflow-y:auto}
+  .rail .kicker{padding:0 12px}
+  .rail h3{margin:0 0 20px;padding:0 12px;font-size:22px;line-height:26px;font-weight:600}
+  .page{padding:40px max(40px,calc((100% - 640px)/2))}
+  .page .signRow{display:flex;gap:16px}
+  .page .sign{flex:0 0 calc(25% - 12px)}
+  .page h2{font-size:30px;line-height:36px}
+  .page h1{font-size:32px;line-height:38px}
+  .foot{padding:16px 40px;position:relative}
+  .foot::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:#222;transform-origin:0 0;transform:scaleX(var(--p,0));transition:transform .25s var(--ease)}
+  .idxRoot{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <button class="iconBtn" aria-label="Chiudi"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="#222" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="ttl">{{TITLE}}</div>
+    <button class="iconBtn idxBtn" aria-label="Indice" id="idxOpen"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12" stroke="#222" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="prog" id="prog"></div>
+  <div class="body">
+    <nav class="rail">
+      <p class="kicker">{{KICKER}}</p>
+      <h3>{{TITLE}}</h3>
+      <ol class="idx" id="railIdx"></ol>
+    </nav>
+    <div class="pager" id="pager">
+{{PAGES}}
+    </div>
+  </div>
+  <div class="foot" id="foot">
+    <button class="back" id="back" disabled>Indietro</button>
+    <button class="cta" id="next">Avanti</button>
+  </div>
+</div>
+<div class="idxRoot" id="idxRoot"><div class="scrim"></div><div class="idxSheet">
+  <div class="idxHead"><h3>In questa lezione</h3><button class="iconBtn" style="box-shadow:none;background:var(--tile)" aria-label="Chiudi" id="idxClose"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="#222" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <ol class="idx" id="sheetIdx"></ol>
+</div></div>
+<script src="../sheet.js"></script>
+<script>
+const NAMES={{NAMES}};
+const pager=document.getElementById('pager'),pages=[...pager.children],N=pages.length;
+const prog=document.getElementById('prog'),foot=document.getElementById('foot');
+prog.innerHTML=NAMES.map(()=>'<div class="seg"><i></i></div>').join('');
+const segs=[...prog.querySelectorAll('i')];
+const mk=el=>{el.innerHTML=NAMES.map((n,k)=>`<li><button data-k="${k}"><i>${k+1}</i>${n}</button></li>`).join('');return [...el.querySelectorAll('button')];};
+const rowsA=mk(document.getElementById('railIdx')),rowsB=mk(document.getElementById('sheetIdx'));
+const back=document.getElementById('back'),next=document.getElementById('next');
+const idxRoot=document.getElementById('idxRoot');
+let cur=-1,seen=0;
+function go(k){pager.scrollTo({left:k*pager.clientWidth,behavior:'smooth'});}
+function paint(){
+  // la barra segue il dito in tempo reale, non solo a fine scorrimento
+  const f=pager.scrollLeft/pager.clientWidth;
+  segs.forEach((s,k)=>s.style.transform=`scaleX(${Math.max(0,Math.min(1,f-k+1))})`);
+  foot.style.setProperty('--p',(f+1)/N);
+  const k=Math.round(f);
+  if(k===cur)return;cur=k;seen=Math.max(seen,k);
+  [rowsA,rowsB].forEach(rs=>rs.forEach((r,j)=>{r.classList.toggle('on',j===k);r.classList.toggle('done',j<=seen&&j!==k);}));
+  back.disabled=k===0;
+  next.textContent=k===N-1?'Fai i quiz':'Avanti';
+}
+let raf=0;pager.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint();});},{passive:true});
+next.onclick=()=>{if(cur<N-1)go(cur+1);};
+back.onclick=()=>{if(cur>0)go(cur-1);};
+[...rowsA,...rowsB].forEach(b=>b.addEventListener('click',()=>{idxRoot.classList.remove('open');go(+b.dataset.k);}));
+document.getElementById('idxOpen').onclick=()=>idxRoot.classList.add('open');
+document.getElementById('idxClose').onclick=()=>idxRoot.classList.remove('open');
+idxRoot.querySelector('.scrim').onclick=()=>idxRoot.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')back.click();});
+addEventListener('resize',()=>{pager.scrollLeft=cur*pager.clientWidth;});
+paint();
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+{
+  "topicSlug": "bambini-in-auto",
+  "chapterNumber": 19,
+  "title": "Bambini in auto",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 172 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.8; domande ministeriali dei codici 19002, 19007; figura 707 (spia della cintura) da una domanda dell'argomento 18. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.8",
+      "quote": "sistemi di sicurezza dei veicoli, in particolare: impiego delle cinture di sicurezza, poggiatesta e dotazioni per la sicurezza dei bambini"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "bb-ritenuta",
+      "text": "I bambini di statura inferiore a 1,50 m devono essere assicurati al sedile con un sistema di ritenuta per bambini, adeguato al loro peso, di tipo omologato.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 1",
+      "quote": "I bambini di statura inferiore a 1,50 m devono essere assicurati al sedile con un sistema di ritenuta per bambini, adeguato al loro peso, di tipo omologato"
+    },
+    {
+      "id": "bb-cinture",
+      "text": "Il conducente e i passeggeri dei veicoli delle categorie M1, N1, N2 e N3 muniti di cintura di sicurezza hanno l'obbligo di usarle in qualsiasi situazione di marcia.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 1",
+      "quote": "Il conducente e i passeggeri dei veicoli … e dei veicoli delle categorie M1, N1, N2 e N3, di cui all'articolo 47, comma 2, del presente codice, muniti di cintura di sicurezza, hanno l'obbligo di utilizzarle in qualsiasi situazione di marcia."
+    },
+    {
+      "id": "bb-efficienza",
+      "text": "Il conducente è tenuto ad assicurarsi che i dispositivi del comma 1, tra cui i sistemi di ritenuta per bambini, restino efficienti.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 1-2",
+      "quote": "devono essere assicurati al sedile con un sistema di ritenuta per bambini … Il conducente del veicolo è tenuto ad assicurarsi della persistente efficienza dei dispositivi di cui al comma 1."
+    },
+    {
+      "id": "bb-senza-ritenuta",
+      "text": "Sui veicoli delle categorie M1, N1, N2 ed N3 sprovvisti di sistemi di ritenuta i bambini fino a tre anni non possono viaggiare.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 3 lett. a",
+      "quote": "Sui veicoli delle categorie M1, N1, N2 ed N3 sprovvisti di sistemi di ritenuta: a) i bambini di età fino a tre anni non possono viaggiare;"
+    },
+    {
+      "id": "bb-airbag",
+      "text": "I bambini non possono essere trasportati con un seggiolino rivolto all'indietro su un sedile passeggeri protetto da airbag frontale, a meno che l'airbag sia stato disattivato, anche in maniera automatica adeguata.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 5",
+      "quote": "I bambini non possono essere trasportati utilizzando un seggiolino di sicurezza rivolto all'indietro su un sedile passeggeri protetto da airbag frontale, a meno che l'airbag medesimo non sia stato disattivato anche in maniera automatica adeguata."
+    },
+    {
+      "id": "bb-responsabile",
+      "text": "Quando il mancato uso dei dispositivi di ritenuta riguarda il minore, della violazione risponde il conducente o, se presente sul veicolo, chi è tenuto alla sua sorveglianza.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 10",
+      "quote": "Chiunque non fa uso dei dispositivi di ritenuta, cioè delle cinture di sicurezza e dei sistemi di ritenuta per bambini … Quando il mancato uso riguarda il minore, della violazione risponde il conducente ovvero, se presente sul veicolo al momento del fatto, chi è tenuto alla sorveglianza del minore stesso."
+    },
+    {
+      "id": "bb-omologati",
+      "text": "Chi importa, produce o commercializza dispositivi di ritenuta di tipo non omologato è sanzionato, e questi dispositivi, anche se installati sui veicoli, sono soggetti a sequestro e confisca.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 12-13",
+      "quote": "Chiunque importa o produce per la commercializzazione sul territorio nazionale e chi commercializza dispositivi di ritenuta di tipo non omologato è soggetto alla sanzione amministrativa … I dispositivi di ritenuta di cui al comma 12, ancorché installati sui veicoli, sono soggetti al sequestro ed alla relativa confisca"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Un bambino è troppo piccolo per la cintura dei grandi: in un urto gli scivola sul collo o sulla pancia invece di trattenerlo. Per questo i bambini sotto 1,50 m viaggiano assicurati al sedile con un sistema di ritenuta per bambini, cioè seggiolino o rialzo, adatto al loro peso e di tipo omologato."
+    },
+    {
+      "type": "text",
+      "text": "Non c'è un tipo unico che vada bene per tutti: cresce il bambino, cambia il seggiolino. E tu, come conducente, ti assicuri che resti efficiente. Seggiolini fatti in casa no: i dispositivi non omologati sono vietati in commercio e, anche se montati sull'auto, vengono sequestrati."
+    },
+    {
+      "type": "heading",
+      "text": "Mai senza seggiolino"
+    },
+    {
+      "type": "text",
+      "text": "La regola vale in qualsiasi viaggio: in città o fuori, piano o veloce, davanti o dietro. Un bambino in braccio a un adulto, anche maggiorenne, o seduto davanti a portata di mano non è protetto: in una frenata nessuno riesce a tenerlo. Sotto 1,50 m la sola cintura non basta, anche se è alto 1,30 o 1,40."
+    },
+    {
+      "type": "text",
+      "text": "Se l'auto non ha sistemi di ritenuta, un bambino fino a tre anni non può viaggiarci. Se il bambino non è assicurato come si deve ne risponde chi guida, o l'adulto a bordo che deve badare a lui."
+    },
+    {
+      "type": "heading",
+      "text": "Seggiolino e airbag"
+    },
+    {
+      "type": "text",
+      "text": "Il seggiolino rivolto all'indietro, con lo schienale verso il parabrezza, non va su un sedile protetto dall'airbag frontale, a meno che l'airbag sia disattivato. Se si gonfiasse colpirebbe lo schienale del seggiolino, a pochi centimetri dalla testa del bambino."
+    },
+    {
+      "type": "text",
+      "text": "Quindi: se l'auto ha il comando per disattivare l'airbag del passeggero, prima di sistemare il seggiolino davanti lo spegni. Se non ce l'ha, il seggiolino va sul sedile posteriore."
+    },
+    {
+      "type": "text",
+      "text": "E gli adulti allacciano la cintura, davanti e dietro: l'airbag non la sostituisce. Se qualcuno non l'ha allacciata te lo ricorda la spia."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Sotto 1,50 m serve il sistema di ritenuta, adatto al peso e omologato: non basta la cintura.",
+        "Niente bambini in braccio o liberi sul sedile, nemmeno in città o piano.",
+        "Seggiolino rivolto all'indietro davanti solo con l'airbag disattivato; senza comando per disattivarlo, va dietro.",
+        "Con l'airbag le cinture si allacciano lo stesso."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "topicSlug": "fermate-bus-stalli-e-rallentatori",
+  "chapterNumber": 6,
+  "title": "Fermate bus, stalli e rallentatori",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 148, 149, 151, 179; CdS artt. 40, 42, 157, 158 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 06010, 06026 con le loro figure, per la velocità consigliata dipinta. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "fb-strisce",
+      "text": "La fermata dei mezzi pubblici di linea è delimitata da una striscia longitudinale gialla discontinua e da due strisce trasversali gialle continue.",
+      "source": "reg-art-151",
+      "ref": "art. 151 c. 1",
+      "quote": "Le strisce di delimitazione della fermata dei veicoli in servizio di trasporto pubblico collettivo di linea sono costituite da una striscia longitudinale gialla discontinua, posta ad una distanza minima di 2,70 m dal marciapiede o dalla striscia di margine continua, e da due strisce trasversali gialle continue"
+    },
+    {
+      "id": "fb-tre-parti",
+      "text": "La zona di fermata ha tre parti: la prima e l'ultima servono al mezzo per accostarsi al marciapiede e per rientrare nel traffico.",
+      "source": "reg-art-151",
+      "ref": "art. 151 c. 2",
+      "quote": "La zona di fermata è suddivisa in tre parti: la prima e l'ultima di lunghezza pari a 12 m, necessarie per l'effettuazione delle manovre di accostamento al marciapiede e di reinserimento nel flusso di traffico da parte del veicolo"
+    },
+    {
+      "id": "fb-zigzag",
+      "text": "La prima e l'ultima parte della fermata possono essere segnate con una striscia gialla a zig zag.",
+      "source": "reg-art-151",
+      "ref": "art. 151 c. 3",
+      "quote": "La prima e l'ultima parte possono essere evidenziate mediante tracciamento di una striscia gialla a zig zag"
+    },
+    {
+      "id": "fb-bus",
+      "text": "Dentro la zona di fermata c'è la scritta BUS sulla pavimentazione.",
+      "source": "reg-art-151",
+      "ref": "art. 151 c. 4",
+      "quote": "Sulla pavimentazione all'interno della zona di fermata deve essere apposta l'iscrizione BUS."
+    },
+    {
+      "id": "fb-no-sosta",
+      "text": "Nelle zone di fermata è vietata la sosta dei veicoli.",
+      "source": "reg-art-151",
+      "ref": "art. 151 c. 5",
+      "quote": "Nelle zone di fermata è vietata la sosta dei veicoli."
+    },
+    {
+      "id": "fb-filobus",
+      "text": "La sosta è vietata negli spazi riservati alla fermata degli autobus, dei filobus e dei veicoli su rotaia.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. d",
+      "quote": "La sosta di un veicolo è inoltre vietata: … negli spazi riservati allo stazionamento e alla fermata degli autobus, dei filobus e dei veicoli circolanti su rotaia"
+    },
+    {
+      "id": "fb-fermata-def",
+      "text": "La fermata è una breve sospensione della marcia, anche dove la sosta non è ammessa, per far salire o scendere persone; durante la fermata il conducente resta presente e pronto a ripartire.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. b",
+      "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata. Durante la fermata, che non deve comunque arrecare intralcio alla circolazione, il conducente deve essere presente e pronto a riprendere la marcia"
+    },
+    {
+      "id": "fb-discontinua",
+      "text": "Le strisce discontinue si possono oltrepassare, rispettando le altre norme di circolazione.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione"
+    },
+    {
+      "id": "fb-gialla-scritte",
+      "text": "Le scritte sulla strada sono bianche, tranne BUS, TRAM e TAXI, che sono gialle.",
+      "source": "reg-art-148",
+      "ref": "art. 148 c. 4",
+      "quote": "Le iscrizioni devono essere di colore bianco, eccettuate le parole BUS, TRAM e TAXI, che devono essere di colore giallo."
+    },
+    {
+      "id": "fb-stalli-colori",
+      "text": "Le strisce degli stalli di sosta sono bianche per la sosta gratuita, azzurre per quella a pagamento e gialle per la sosta riservata.",
+      "source": "reg-art-149",
+      "ref": "art. 149 c. 3",
+      "quote": "I colori delle strisce di delimitazione degli stalli di sosta sono: a) bianco per gli stalli di sosta non a pagamento; b) azzurro per gli stalli di sosta a pagamento; c) giallo per gli stalli di sosta riservati."
+    },
+    {
+      "id": "fb-invalidi",
+      "text": "Gli stalli per le persone invalide sono delimitati da strisce gialle, hanno il loro simbolo e sono affiancati da uno spazio libero per aprire lo sportello e per entrare e uscire dal veicolo.",
+      "source": "reg-art-149",
+      "ref": "art. 149 c. 5",
+      "quote": "Gli stalli di sosta riservati alle persone invalide devono essere delimitati da strisce gialle e contrassegnati sulla pavimentazione dall'apposito simbolo; devono, inoltre, essere affiancati da uno spazio libero necessario per consentire l'apertura dello sportello del veicolo nonché la manovra di entrata e di uscita dal veicolo"
+    },
+    {
+      "id": "fb-invalidi-scivoli",
+      "text": "La sosta è vietata negli spazi riservati alla fermata o alla sosta dei veicoli per persone invalide.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. g",
+      "quote": "La sosta di un veicolo è inoltre vietata: … negli spazi riservati alla fermata o alla sosta dei veicoli per persone invalide"
+    },
+    {
+      "id": "fb-dossi",
+      "text": "Sulle strade con limite di velocità fino a 50 km/h si possono mettere dossi artificiali segnati da zebrature gialle e nere parallele alla direzione di marcia.",
+      "source": "reg-art-179",
+      "ref": "art. 179 c. 4",
+      "quote": "Sulle strade dove vige un limite di velocità inferiore o uguale ai 50 km/h si possono adottare dossi artificiali evidenziati mediante zebrature gialle e nere parallele alla direzione di marcia"
+    },
+    {
+      "id": "fb-rallentare",
+      "text": "Tra i segnali complementari ci sono i dispositivi sulla strada fatti per moderare il traffico o rallentare la velocità dei veicoli.",
+      "source": "cds-art-42",
+      "ref": "art. 42 c. 2",
+      "quote": "Sono altresì segnali complementari i dispositivi e gli interventi sull'infrastruttura stradale che comunque contengono un elemento di segnalamento, destinati a impedire la sosta, a moderare il traffico o a rallentare la velocità dei veicoli"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "In città trovi per terra disegni gialli che non sono strisce di corsia: la fermata dell'autobus, i posti per le persone invalide, i dossi. Ognuno ti dice dove puoi fermarti, dove no e quando rallentare."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/546.gif",
+      "caption": "Fermata del bus: zig zag gialli alle estremità, linea gialla tratteggiata, scritta BUS"
+    },
+    {
+      "type": "heading",
+      "text": "La fermata del bus"
+    },
+    {
+      "type": "text",
+      "text": "È lo spazio dove si fermano i mezzi pubblici di linea: autobus, filobus, anche quelli lunghi snodati. È tutta gialla, mai bianca: una linea tratteggiata verso la carreggiata, due strisce di traverso alle estremità e la scritta BUS nel mezzo."
+    },
+    {
+      "type": "text",
+      "text": "Il zig zag all'inizio e alla fine serve al bus per accostarsi al marciapiede e poi rientrare nel traffico. Non è uno spazio per i taxi e non vale solo in certi orari."
+    },
+    {
+      "type": "text",
+      "text": "In tutta la zona, zig zag compreso, la sosta è vietata a qualsiasi ora. La fermata breve invece è consentita: fai salire o scendere qualcuno e riparti, restando al volante. La linea è tratteggiata, quindi auto e camion possono anche passarci sopra. Il divieto di sosta non comincia 20 metri prima."
+    },
+    {
+      "type": "heading",
+      "text": "Posti per invalidi"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/445.gif",
+      "caption": "Stallo per persone invalide: strisce gialle, simbolo e, a fianco, una zona a strisce gialle diagonali"
+    },
+    {
+      "type": "text",
+      "text": "Le strisce degli stalli cambiano colore: bianche per la sosta gratuita, azzurre per quella a pagamento, gialle per la sosta riservata. Lo stallo giallo con il simbolo è riservato ai veicoli delle persone invalide, non ai taxi né al carico e scarico merci."
+    },
+    {
+      "type": "text",
+      "text": "Accanto c'è una zona con strisce gialle diagonali: va lasciata libera, perché serve ad aprire lo sportello e a entrare e uscire dal veicolo. Lì non si sosta."
+    },
+    {
+      "type": "heading",
+      "text": "Dossi e velocità"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/535.gif",
+      "caption": "Rilievo sulla carreggiata con zebrature gialle e nere: dosso artificiale"
+    },
+    {
+      "type": "text",
+      "text": "Un rilievo con zebrature gialle e nere nel senso di marcia è un dosso artificiale, cioè un rallentatore di velocità. Lo trovi su strade con limite fino a 50 km/h. Non segna un attraversamento pedonale né ciclabile."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/528.gif",
+      "caption": "Numero 50 dipinto in bianco sulla pavimentazione"
+    },
+    {
+      "type": "text",
+      "text": "Un numero dipinto in bianco sulla corsia, come 50, indica la velocità consigliata in quel tratto. Non parla di peso: non vieta il passaggio ai veicoli oltre 50 quintali."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Fermata del bus: tutta gialla, sosta vietata anche sul zig zag, fermata breve consentita.",
+        "Strisce degli stalli: bianche gratuite, azzurre a pagamento, gialle riservate.",
+        "Le strisce gialle diagonali accanto al posto invalidi si lasciano libere.",
+        "Zebre gialle e nere in rilievo: dosso; numero dipinto: velocità consigliata."
+      ]
+    }
+  ]
+}

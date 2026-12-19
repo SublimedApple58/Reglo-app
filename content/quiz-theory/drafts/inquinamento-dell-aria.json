@@ -1,0 +1,102 @@
+{
+  "topicSlug": "inquinamento-dell-aria",
+  "chapterNumber": 24,
+  "title": "Inquinamento dell'aria",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 78 e 79 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.9; domande ministeriali dei codici 24007, 24008 e 24013 per cause ed effetti dell'inquinamento (gas di scarico, iniettori, filtro dell'aria, fumo), che le fonti non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.9",
+      "quote": "regole di utilizzo dei veicoli legate all'ambiente (corretto impiego dei dispositivi di segnalazione acustica, consumo ridotto di carburante, limitazione delle emissioni inquinanti, ecc.)"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "in-efficienza",
+      "text": "I veicoli a motore e i loro rimorchi in circolazione devono essere tenuti in condizioni di massima efficienza, tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti stabiliti.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 1",
+      "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti di cui al comma 2."
+    },
+    {
+      "id": "in-alterazioni",
+      "text": "Chi circola con un veicolo che presenta alterazioni nelle caratteristiche costruttive e funzionali prescritte è soggetto a una sanzione amministrativa pecuniaria.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 4",
+      "quote": "Chiunque circola con un veicolo che presenti alterazioni nelle caratteristiche costruttive e funzionali prescritte … è soggetto alla sanzione amministrativa del pagamento di una somma"
+    },
+    {
+      "id": "in-visita-prova",
+      "text": "Chi circola con un veicolo a cui sono state apportate modifiche alle caratteristiche indicate nel certificato di omologazione o di approvazione e nella carta di circolazione, senza che risulti superata la visita e prova prescritta, paga da 430 a 1.731 euro, e gli viene ritirata la carta di circolazione.",
+      "source": "cds-art-78",
+      "ref": "art. 78 cc. 3-4",
+      "quote": "Chiunque circola con un veicolo al quale siano state apportate modifiche alle caratteristiche indicate nel certificato di omologazione o di approvazione e nella carta di circolazione … e che non risulti abbia sostenuto, con esito favorevole, le prescritte visita e prova … è soggetto alla sanzione amministrativa del pagamento di una somma da € 430 a € 1.731. … Le violazioni suddette importano la sanzione amministrativa accessoria del ritiro della carta di circolazione"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "L'inquinamento dell'aria prodotto dai veicoli è dovuto per la maggior parte ai gas di scarico, che nascono dalla combustione dentro il motore. Non dipende principalmente dall'umidità dell'aria."
+    },
+    {
+      "type": "text",
+      "text": "Fa aumentare lo smog, le piogge acide e l'effetto serra, e può causare danni alle vie respiratorie e irritazione agli occhi."
+    },
+    {
+      "type": "heading",
+      "text": "Un motore che inquina"
+    },
+    {
+      "type": "text",
+      "text": "L'inquinamento può dipendere da un funzionamento irregolare del motore, e aumenta se gli iniettori sono difettosi. Controlla anche che il filtro dell'aria non sia sporco o intasato: così l'inquinamento può ridursi."
+    },
+    {
+      "type": "text",
+      "text": "Guarda lo scarico: più fumo esce, più il motore inquina, e se il fumo è scuro l'inquinamento è maggiore."
+    },
+    {
+      "type": "text",
+      "text": "Il veicolo va tenuto in massima efficienza, anche per contenere l'inquinamento. Controlla che sia nelle condizioni migliori di consumo e di rendimento: aiuta a ridurre l'inquinamento."
+    },
+    {
+      "type": "heading",
+      "text": "Come guidi"
+    },
+    {
+      "type": "text",
+      "text": "Se guidi in modo da consumare meno carburante, riduci anche l'inquinamento. Accelerare a fondo non lo fa scomparire, e tenere acceso il climatizzatore non lo diminuisce."
+    },
+    {
+      "type": "text",
+      "text": "Un veicolo Euro 0 non ha inquinamento nullo."
+    },
+    {
+      "type": "heading",
+      "text": "Motore e marmitta modificati"
+    },
+    {
+      "type": "text",
+      "text": "Non puoi modificare liberamente motore e marmitta, nemmeno con l'idea di inquinare meno. Guidando un veicolo con motore e marmitta modificati puoi incorrere in pesanti sanzioni amministrative."
+    },
+    {
+      "type": "text",
+      "text": "Chi circola con un veicolo modificato nelle caratteristiche scritte sulla carta di circolazione e sul certificato di omologazione o di approvazione, senza aver superato la visita e prova, paga da 430 a 1.731 euro e gli viene ritirata la carta di circolazione."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "L'inquinamento viene soprattutto dai gas di scarico, non dall'umidità dell'aria.",
+        "Iniettori difettosi, filtro dell'aria intasato e fumo scuro vogliono dire più inquinamento.",
+        "Accelerare a fondo o tenere acceso il climatizzatore non riduce l'inquinamento; gli Euro 0 inquinano.",
+        "Motore e marmitta non si modificano liberamente: rischi pesanti sanzioni."
+      ]
+    }
+  ]
+}

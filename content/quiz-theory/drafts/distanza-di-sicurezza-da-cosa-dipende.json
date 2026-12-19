@@ -1,0 +1,134 @@
+{
+  "topicSlug": "distanza-di-sicurezza-da-cosa-dipende",
+  "chapterNumber": 12,
+  "title": "Da cosa dipende e quanto vale",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 79, 141, 149, 164 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 12001, 12012 per i fattori che la norma non elenca; figure 134 (pannello sgombraneve, argomento 10) e 060 (divieto di sorpasso per i veicoli oltre 3,5 t, argomento 4), perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "principi fondamentali relativi all'osservanza della distanza di sicurezza fra i veicoli, allo spazio di frenata e alla tenuta di strada in diverse condizioni sia atmosferiche sia della strada"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ddc-arresto",
+      "text": "Durante la marcia devi tenere dal veicolo che ti precede una distanza di sicurezza tale da garantire l'arresto tempestivo ed evitare collisioni con i veicoli che precedono.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    },
+    {
+      "id": "ddc-velocita",
+      "text": "Il conducente deve regolare la velocità tenendo conto delle caratteristiche, dello stato e del carico del veicolo, delle condizioni della strada e del traffico e di ogni altra circostanza.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo"
+    },
+    {
+      "id": "ddc-meteo",
+      "text": "Il conducente deve regolare la velocità nelle curve, nelle forti discese e quando la visibilità è insufficiente per le condizioni atmosferiche.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni … nelle forti discese … nei casi di insufficiente visibilità per condizioni atmosferiche"
+    },
+    {
+      "id": "ddc-efficienza",
+      "text": "I veicoli a motore in circolazione devono essere tenuti in condizioni di massima efficienza, tale da garantire la sicurezza; le prescrizioni tecniche riguardano in particolare pneumatici e frenatura.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 1-2",
+      "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza … particolarmente per quanto riguarda i pneumatici e i sistemi equivalenti, la frenatura"
+    },
+    {
+      "id": "ddc-sgombraneve",
+      "text": "Quando sono in azione macchine sgombraneve o spargitrici si procede con la massima cautela e da queste macchine si tiene una distanza di sicurezza di almeno 20 m.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 3",
+      "quote": "Quando siano in azione macchine sgombraneve o spargitrici, i veicoli devono procedere con la massima cautela. La distanza di sicurezza rispetto a tali macchine non deve essere comunque inferiore a 20 m."
+    },
+    {
+      "id": "ddc-opposto",
+      "text": "Chi arriva dal senso opposto, se necessario, si ferma per non intralciare il lavoro delle macchine sgombraneve o spargitrici.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 3",
+      "quote": "I veicoli che procedono in senso opposto sono tenuti, se necessario, ad arrestarsi al fine di non intralciarne il lavoro."
+    },
+    {
+      "id": "ddc-100m",
+      "text": "Fuori dei centri abitati, quando c'è un divieto di sorpasso solo per alcune categorie di veicoli, tra quei veicoli si mantiene una distanza di almeno 100 m; non vale dove ci sono due o più corsie per senso di marcia.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 2",
+      "quote": "Fuori dei centri abitati, quando sia stabilito un divieto di sorpasso solo per alcune categorie di veicoli, tra tali veicoli deve essere mantenuta una distanza non inferiore a 100 m. Questa disposizione non si osserva nei tratti di strada con due o più corsie per senso di marcia."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Quanto spazio lasciare davanti a te non lo decide un numero scritto: la legge chiede che basti a fermarti in tempo senza urtare il veicolo che ti precede. La distanza la calcoli tu, ogni volta, guardando tre cose: te, il tuo veicolo e la strada. Rispettarla ti evita la collisione con chi ti precede."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/134.gif",
+      "name": "Pannello integrativo: sgombraneve in azione (fiocco di neve e mezzo con la lama)",
+      "explanation": "Avvisa che sulla strada lavorano macchine sgombraneve: procedi con la massima cautela e resta ad almeno 20 m da loro."
+    },
+    {
+      "type": "heading",
+      "text": "Tu e il tuo veicolo"
+    },
+    {
+      "type": "text",
+      "text": "Conta la velocità a cui vai e anche quella di chi ti precede. Conta quanto sei pronto: prontezza di riflessi, concentrazione, stanchezza. Poi il veicolo: che tipo di veicolo guidi, quanto carico porta, se è in piena efficienza, a partire da freni e pneumatici."
+    },
+    {
+      "type": "text",
+      "text": "Non contano il motore e la meccanica: alimentazione, cilindrata, potenza, marcia innestata, numero di marce o di ruote, servosterzo. Non contano nemmeno la larghezza del tuo veicolo o le dimensioni di quello davanti."
+    },
+    {
+      "type": "heading",
+      "text": "La strada e il traffico"
+    },
+    {
+      "type": "text",
+      "text": "Conta il traffico, il tempo che fa (pioggia, neve, nebbia) e l'andamento planoaltimetrico della strada, cioè salite, discese e curve; conta l'aderenza tra pneumatici e asfalto. Non contano l'ampiezza della carreggiata né il numero di corsie."
+    },
+    {
+      "type": "text",
+      "text": "Tieni la distanza a ogni velocità, anche sotto i 50 km/h. Non c'è un valore fisso, come 70 metri fuori città, e non deve essere per forza pari alla distanza di frenatura o a quella fin dove vedi. La distanza di chi ti segue è affar suo: non devi controllarla tu."
+    },
+    {
+      "type": "heading",
+      "text": "Due numeri da sapere"
+    },
+    {
+      "type": "text",
+      "text": "Con sgombraneve o spargisale al lavoro vai con la massima cautela e resti ad almeno 20 metri da loro: non 10, non 15. Se arrivi dal senso opposto, ti fermi se serve per non intralciarli."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/060.gif",
+      "name": "Divieto di sorpasso per i veicoli di massa a pieno carico superiore a 3,5 t",
+      "explanation": "Vieta il sorpasso ai veicoli oltre 3,5 t a pieno carico; fuori dai centri abitati, su strade a una corsia per senso, tra loro restano almeno 100 m."
+    },
+    {
+      "type": "text",
+      "text": "Fuori dai centri abitati, dove il divieto di sorpasso vale solo per alcune categorie, come i mezzi pesanti oltre 3,5 t, tra quei veicoli restano almeno 100 metri, non 10. Su una strada con due o più corsie per senso di marcia questa regola non si applica."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Contano te (velocità, riflessi, concentrazione), il veicolo (tipo, carico, freni, pneumatici) e la strada (traffico, meteo, salite e discese).",
+        "Non contano motore, marce, ruote, servosterzo, larghezze e numero di corsie.",
+        "Da sgombraneve e spargisale in azione: almeno 20 m.",
+        "Tra mezzi pesanti con divieto di sorpasso, fuori città su una corsia per senso: almeno 100 m."
+      ]
+    }
+  ]
+}

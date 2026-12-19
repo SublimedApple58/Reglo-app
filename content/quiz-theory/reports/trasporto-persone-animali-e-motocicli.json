@@ -1,0 +1,139 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "trasporto-persone-animali-e-motocicli",
+  "checkedAt": "2026-12-19T00:15:59.911Z",
+  "blocksHash": "e93218bf82be4fb8f12315685403d08d62c052d62c98d307beb9d3cb38ff04dc",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 21,
+    "total": 21,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 11,
+    "total": 11,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-169",
+        "ref": "art. 169 c. 1",
+        "quote": "In tutti i veicoli il conducente deve avere la più ampia libertà di movimento per effettuare le manovre necessarie per la guida.",
+        "textHash": "957ebe85255950af20fc1b0245db385527cb32276e78baefdbea6aa3920aa9d2",
+        "found": true,
+        "claim": "tp-liberta"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-169",
+        "ref": "art. 169 c. 4",
+        "quote": "Tutti i passeggeri dei veicoli a motore devono prendere posto in modo da non limitare la libertà di movimento del conducente e da non impedirgli la visibilità.",
+        "textHash": "957ebe85255950af20fc1b0245db385527cb32276e78baefdbea6aa3920aa9d2",
+        "found": true,
+        "claim": "tp-passeggeri"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-169",
+        "ref": "art. 169 c. 2",
+        "quote": "Il numero delle persone che possono prendere posto sui veicoli, esclusi quelli di cui al comma 5, anche in relazione all'ubicazione dei sedili, non può superare quello indicato nella carta di circolazione.",
+        "textHash": "957ebe85255950af20fc1b0245db385527cb32276e78baefdbea6aa3920aa9d2",
+        "found": true,
+        "claim": "tp-carta"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-54",
+        "ref": "art. 54 c. 1 lett. a",
+        "quote": "a) autovetture: veicoli destinati al trasporto di persone, aventi al massimo nove posti, compreso quello del conducente;",
+        "textHash": "14ae81a02603755cc6f8891459fa9566eacaf8b6d3f7a3aa80524711b1fe350e",
+        "found": true,
+        "claim": "tp-nove-posti"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 1",
+        "quote": "Il conducente e i passeggeri dei veicoli … e dei veicoli delle categorie M1, N1, N2 e N3, di cui all'articolo 47, comma 2, del presente codice, muniti di cintura di sicurezza, hanno l'obbligo di utilizzarle in qualsiasi situazione di marcia.",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true,
+        "claim": "tp-cintura"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-169",
+        "ref": "art. 169 c. 6",
+        "quote": "è vietato il trasporto di animali domestici in numero superiore a uno e comunque in condizioni da costituire impedimento o pericolo per la guida. È consentito il trasporto di soli animali domestici, anche in numero superiore, purché custoditi in apposita gabbia o contenitore o nel vano posteriore al posto di guida appositamente diviso da rete od altro analogo mezzo idoneo",
+        "textHash": "957ebe85255950af20fc1b0245db385527cb32276e78baefdbea6aa3920aa9d2",
+        "found": true,
+        "claim": "tp-animali"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-170",
+        "ref": "art. 170 c. 1 e 1-bis",
+        "quote": "Sui motocicli e sui ciclomotori a due ruote … Sui veicoli di cui al comma 1 è vietato il trasporto di minori di anni cinque.",
+        "textHash": "fb16fcb3a4b77faffbc6349d09fdcf31239a6670a061bf3e7e3d45994740a27f",
+        "found": true,
+        "claim": "tp-moto-minori"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-170",
+        "ref": "art. 170 c. 1 e 3",
+        "quote": "Sui motocicli e sui ciclomotori a due ruote … Sui veicoli di cui al comma 1 l'eventuale passeggero deve essere seduto in modo stabile ed equilibrato, nella posizione determinata dalle apposite attrezzature del veicolo.",
+        "textHash": "fb16fcb3a4b77faffbc6349d09fdcf31239a6670a061bf3e7e3d45994740a27f",
+        "found": true,
+        "claim": "tp-moto-passeggero"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-170",
+        "ref": "art. 170 c. 1 e 4",
+        "quote": "Sui motocicli e sui ciclomotori a due ruote … È vietato ai conducenti dei veicoli di cui al comma 1 di trainare o farsi trainare da altri veicoli.",
+        "textHash": "fb16fcb3a4b77faffbc6349d09fdcf31239a6670a061bf3e7e3d45994740a27f",
+        "found": true,
+        "claim": "tp-moto-traino"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-170",
+        "ref": "art. 170 c. 1 e 5",
+        "quote": "Sui motocicli e sui ciclomotori a due ruote … Sui veicoli di cui al comma 1 è vietato trasportare oggetti che non siano solidamente assicurati, che sporgano lateralmente rispetto all'asse del veicolo o longitudinalmente rispetto alla sagoma di esso oltre i cinquanta centimetri, ovvero impediscano o limitino la visibilità al conducente. Entro i predetti limiti, è consentito il trasporto di animali purché custoditi in apposita gabbia o contenitore.",
+        "textHash": "fb16fcb3a4b77faffbc6349d09fdcf31239a6670a061bf3e7e3d45994740a27f",
+        "found": true,
+        "claim": "tp-moto-oggetti"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "fattori di sicurezza legati al veicolo, al carico e alle persone trasportate",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 11,
+    "total": 11,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 17053,
+    "outputTokens": 3072,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1145
+  }
+}

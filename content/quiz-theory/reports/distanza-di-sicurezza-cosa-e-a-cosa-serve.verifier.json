@@ -1,0 +1,137 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:57:40.365Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 13176,
+    "outputTokens": 1478,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0666
+  },
+  "answers": [
+    {
+      "id": 95230,
+      "answer": "V",
+      "evidence": "con condizioni psicofisiche peggiori, ti serve più spazio"
+    },
+    {
+      "id": 95231,
+      "answer": "V",
+      "evidence": "Serve quindi a non tamponarlo"
+    },
+    {
+      "id": 95232,
+      "answer": "F",
+      "evidence": "la larghezza del veicolo davanti"
+    },
+    {
+      "id": 95233,
+      "answer": "F",
+      "evidence": "il numero di corsie"
+    },
+    {
+      "id": 95234,
+      "answer": "F",
+      "evidence": "il servosterzo"
+    },
+    {
+      "id": 95235,
+      "answer": "F",
+      "evidence": "il tipo di veicolo che ti segue"
+    },
+    {
+      "id": 95236,
+      "answer": "F",
+      "evidence": "il limite di velocità scritto sul retro di chi ti precede"
+    },
+    {
+      "id": 95237,
+      "answer": "F",
+      "evidence": "Non è una distanza fissa"
+    },
+    {
+      "id": 95238,
+      "answer": "F",
+      "evidence": "non c'è una velocità sotto la quale puoi dimenticarla"
+    },
+    {
+      "id": 95246,
+      "answer": "V",
+      "evidence": "va dal momento in cui ti accorgi del pericolo a quello in cui inizi a frenare"
+    },
+    {
+      "id": 95247,
+      "answer": "V",
+      "evidence": "Serve a non tamponare chi ti precede"
+    },
+    {
+      "id": 95248,
+      "answer": "V",
+      "evidence": "mai più corta, e può essere più lunga"
+    },
+    {
+      "id": 95249,
+      "answer": "F",
+      "evidence": "non riguarda gli scontri frontali con chi arriva di fronte"
+    },
+    {
+      "id": 95250,
+      "answer": "F",
+      "evidence": "né quelli laterali, che si evitano in altri modi"
+    },
+    {
+      "id": 95251,
+      "answer": "F",
+      "evidence": "almeno uguale a questo spazio, mai più corta"
+    },
+    {
+      "id": 95326,
+      "answer": "V",
+      "evidence": "vale a qualsiasi velocità, anche prima di iniziare un sorpasso"
+    },
+    {
+      "id": 95327,
+      "answer": "V",
+      "evidence": "Se non riesci a capire cosa farà il conducente davanti, perché sbanda, rallenta senza motivo o esita, aumenta la distanza"
+    },
+    {
+      "id": 95328,
+      "answer": "V",
+      "evidence": "Deve bastare a fermarti in tempo se frena"
+    },
+    {
+      "id": 95329,
+      "answer": "V",
+      "evidence": "La distanza di sicurezza deve essere almeno uguale a questo spazio"
+    },
+    {
+      "id": 95330,
+      "answer": "F",
+      "evidence": "Non deve invece essere sempre uguale al tuo spazio di frenatura"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

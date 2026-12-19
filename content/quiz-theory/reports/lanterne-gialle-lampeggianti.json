@@ -1,0 +1,130 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "lanterne-gialle-lampeggianti",
+  "checkedAt": "2026-12-18T21:43:59.200Z",
+  "blocksHash": "d654afc3774c2efff6ed053dfec0b419e970606baadfccbc09c7a3467b2e08b1",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 15,
+    "total": 15,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 10,
+    "total": 10,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-165",
+        "ref": "art. 165 c. 1",
+        "quote": "Le lanterne semaforiche gialle lampeggianti (fig. II.460) sono di tre tipi: a) una o due luci circolari lampeggianti; b) una luce circolare lampeggiante con il simbolo di un pedone giallo su fondo nero, in atteggiamento di movimento; c) una luce circolare lampeggiante con il simbolo di una bicicletta gialla su fondo nero.",
+        "textHash": "97ee488101af4a24e5c02a941212683b31666b344c24913144f7351176ed0a28",
+        "found": true,
+        "claim": "lgl-tipi"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-165",
+        "ref": "art. 165 c. 2",
+        "quote": "Le luci di cui al comma 1, lettera a), possono essere installate sulle intersezioni o in corrispondenza di punti pericolosi in cui si vuole richiamare l'attenzione dei conducenti invitandoli ad assumere una velocità moderata e ad usare particolare prudenza",
+        "textHash": "97ee488101af4a24e5c02a941212683b31666b344c24913144f7351176ed0a28",
+        "found": true,
+        "claim": "lgl-circolare"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 17",
+        "quote": "In presenza di una luce gialla lampeggiante, di cui al comma 1, lettera i), i veicoli possono procedere purché a moderata velocità e con particolare prudenza, rispettando le norme di precedenza.",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "lgl-procedi"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-169",
+        "ref": "art. 169 c. 3",
+        "quote": "Durante i periodi di spegnimento, diurni o notturni, l'impianto semaforico deve essere posto a luci gialle lampeggianti.",
+        "textHash": "9eab389bab54fd6e26cdd1e14b48e5e9501a98370ba0096ca2ceeb4e2a314ca3",
+        "found": true,
+        "claim": "lgl-spegnimento"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-169",
+        "ref": "art. 169 c. 4",
+        "quote": "L'impianto semaforico deve essere dotato di dispositivi che non consentano la contemporaneità di segnali in contrasto fra loro",
+        "textHash": "9eab389bab54fd6e26cdd1e14b48e5e9501a98370ba0096ca2ceeb4e2a314ca3",
+        "found": true,
+        "claim": "lgl-contrasto"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-165",
+        "ref": "art. 165 c. 3",
+        "quote": "Le luci di cui al comma 1, lettere b) e c), possono essere adottate sugli impianti semaforici, nei casi in cui si può ammettere il conflitto tra veicoli che effettuano una manovra di svolta a destra ed i pedoni o i ciclisti che transitano sugli attraversamenti antistanti la corsia da cui ha inizio la manovra di svolta a destra dei veicoli.",
+        "textHash": "97ee488101af4a24e5c02a941212683b31666b344c24913144f7351176ed0a28",
+        "found": true,
+        "claim": "lgl-pedone-bici-dove"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-165",
+        "ref": "art. 165 c. 4",
+        "quote": "Durante il periodo di accensione delle luci gialle di cui al comma 1, lettere b) e c), i veicoli in manovra di svolta su intersezione semaforizzata possono procedere dando la precedenza ai pedoni o ai velocipedi che percorrono l'attraversamento antistante la corsia da cui ha inizio la manovra di svolta.",
+        "textHash": "97ee488101af4a24e5c02a941212683b31666b344c24913144f7351176ed0a28",
+        "found": true,
+        "claim": "lgl-pedone-bici-precedenza"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-166",
+        "ref": "art. 166 c. 1-2",
+        "quote": "a) una luce rossa circolare lampeggiante; b) due luci rosse circolari, disposte orizzontalmente o verticalmente, lampeggianti alternativamente; … Le lanterne di cui al comma 1, lettere a) e b), sono usate esclusivamente nei seguenti casi: ai passaggi a livello ..., agli accessi dei ponti mobili o dei pontili di imbarco delle navi traghetto",
+        "textHash": "59660e0c598e924c3439fb482c32bec3b5260738ae9bec0997e8a1e2594ccb70",
+        "found": true,
+        "claim": "lgl-rosse-ponti"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-41",
+        "ref": "art. 41 c. 4",
+        "quote": "Le luci delle lanterne semaforiche per i veicoli di trasporto pubblico sono a forma di barra bianca su fondo nero, orizzontale con significato di arresto, verticale o inclinata a destra o sinistra con significato di via libera, rispettivamente diritto, a destra o sinistra, e di un triangolo giallo su fondo nero",
+        "textHash": "eb3d471a40b7e60eda284af162290704b72ecbc59ec2e586499bb0abf44bbd67",
+        "found": true,
+        "claim": "lgl-bus"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 11,
+    "total": 11,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 19121,
+    "outputTokens": 2727,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1169
+  }
+}

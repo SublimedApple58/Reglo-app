@@ -1,0 +1,162 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:29:43.761Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 17197,
+    "outputTokens": 2672,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.108
+  },
+  "answers": [
+    {
+      "id": 94510,
+      "answer": "V",
+      "evidence": "Direzione consigliata per autocarri oltre 3,5 t a pieno carico (freccia a destra), fondo giallo."
+    },
+    {
+      "id": 94511,
+      "answer": "V",
+      "evidence": "indica la direzione consigliata solo alla categoria di veicoli disegnata"
+    },
+    {
+      "id": 94512,
+      "answer": "V",
+      "evidence": "Lo trovi nel punto della deviazione, all'incrocio prima del cantiere"
+    },
+    {
+      "id": 94513,
+      "answer": "V",
+      "evidence": "può essere preceduto da un preavviso"
+    },
+    {
+      "id": 94514,
+      "answer": "V",
+      "evidence": "Lo trovi nel punto della deviazione, all'incrocio prima del cantiere"
+    },
+    {
+      "id": 94515,
+      "answer": "F",
+      "evidence": "Non vieta di girare a sinistra"
+    },
+    {
+      "id": 94516,
+      "answer": "F",
+      "evidence": "non indica un'area di sosta, una discarica o un senso unico riservato ai camion"
+    },
+    {
+      "id": 94517,
+      "answer": "F",
+      "evidence": "non indica un'area di sosta, una discarica o un senso unico riservato ai camion"
+    },
+    {
+      "id": 94518,
+      "answer": "F",
+      "evidence": "non indica un'area di sosta, una discarica o un senso unico riservato ai camion"
+    },
+    {
+      "id": 94519,
+      "answer": "F",
+      "evidence": "non obbliga gli autocarri a svoltare"
+    },
+    {
+      "id": 94565,
+      "answer": "V",
+      "evidence": "oltre 7 t (massa effettiva) si gira a destra e si aggira il tratto"
+    },
+    {
+      "id": 94566,
+      "answer": "V",
+      "evidence": "Chi pesa meno, auto e camion leggeri compresi, va diritto."
+    },
+    {
+      "id": 94567,
+      "answer": "V",
+      "evidence": "se il tuo veicolo pesa davvero più di 7 t mentre passi, non puoi proseguire diritto e devi seguire il giro a destra"
+    },
+    {
+      "id": 94568,
+      "answer": "V",
+      "evidence": "Sulla strada diritta c'è il limite di 7 tonnellate"
+    },
+    {
+      "id": 94569,
+      "answer": "V",
+      "evidence": "Il cartello per Lucca lo trovi all'incrocio che precede il cantiere."
+    },
+    {
+      "id": 94570,
+      "answer": "V",
+      "evidence": "Questi cartelli hanno il fondo giallo perché sono temporanei, legati ai lavori."
+    },
+    {
+      "id": 94571,
+      "answer": "F",
+      "evidence": "Il cartello non vale per tutti i veicoli"
+    },
+    {
+      "id": 94572,
+      "answer": "F",
+      "evidence": "non obbliga tutti a girare a destra"
+    },
+    {
+      "id": 94573,
+      "answer": "F",
+      "evidence": "non parla di sorpasso"
+    },
+    {
+      "id": 94574,
+      "answer": "F",
+      "evidence": "Il «7 t» è una massa, non una lunghezza in metri."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

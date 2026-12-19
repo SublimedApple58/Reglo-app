@@ -1,0 +1,399 @@
+{
+  "gate": "aula-gate-v1",
+  "chapterNumber": 16,
+  "checkedAt": "2026-12-19T00:00:17.513Z",
+  "contentHash": "2d527bff455c2eed057ace29ab49b1158cfb6f9053156ca1b9ffd449b5f1a184",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "slides": 16,
+  "quotes": {
+    "found": 46,
+    "total": 46,
+    "items": [
+      {
+        "claim": "afs-arresto",
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. a",
+        "quote": "per arresto si intende l'interruzione della marcia del veicolo dovuta ad esigenze della circolazione",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true
+      },
+      {
+        "claim": "afs-fermata",
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. b",
+        "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true
+      },
+      {
+        "claim": "afs-fermata-presente",
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. b",
+        "quote": "Durante la fermata, che non deve comunque arrecare intralcio alla circolazione, il conducente deve essere presente e pronto a riprendere la marcia",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true
+      },
+      {
+        "claim": "afs-sosta",
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. c",
+        "quote": "per sosta si intende la sospensione della marcia del veicolo protratta nel tempo, con possibilità di allontanamento da parte del conducente",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true
+      },
+      {
+        "claim": "dmv-margine",
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 2",
+        "quote": "Salvo diversa segnalazione, ovvero nel caso previsto dal comma 4, in caso di fermata o di sosta il veicolo deve essere collocato il più vicino possibile al margine destro della carreggiata, parallelamente ad esso e secondo il senso di marcia. Qualora non esista marciapiede rialzato, deve essere lasciato uno spazio sufficiente per il transito dei pedoni, comunque non inferiore ad un metro.",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true
+      },
+      {
+        "claim": "sc-incroci",
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 1 lett. e, f",
+        "quote": "La fermata e la sosta sono vietate: … e) fuori dei centri abitati, sulla corrispondenza e in prossimità delle aree di intersezione; f) nei centri abitati, sulla corrispondenza delle aree di intersezione e in prossimità delle stesse a meno di 5 metri dal prolungamento del bordo più vicino della carreggiata trasversale, salvo diversa segnalazione",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true
+      },
+      {
+        "claim": "dmv-fuori",
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 3",
+        "quote": "Fuori dei centri abitati, i veicoli in sosta o in fermata devono essere collocati fuori della carreggiata, ma non sulle piste per velocipedi né, salvo che sia appositamente segnalato, sulle banchine. In caso di impossibilità, la fermata e la sosta devono essere effettuate il più vicino possibile al margine destro della carreggiata, parallelamente ad esso e secondo il senso di marcia.",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true
+      },
+      {
+        "claim": "sdp-senso-unico",
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 4",
+        "quote": "Nelle strade urbane a senso unico di marcia la sosta è consentita anche lungo il margine sinistro della carreggiata, purché rimanga spazio sufficiente al transito almeno di una fila di veicoli e comunque non inferiore a tre metri di larghezza.",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true
+      },
+      {
+        "claim": "dmv-piazzola-segnale",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 17",
+        "quote": "Il segnale PIAZZOLA (figg. II.328 e II.329) indica l'esistenza di una piazzola a lato della carreggiata per effettuare una fermata.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "afs-emergenza",
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. d",
+        "quote": "per sosta di emergenza si intende l'interruzione della marcia nel caso in cui il veicolo è inutilizzabile per avaria ovvero deve arrestarsi per malessere fisico del conducente o di un passeggero.",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true
+      },
+      {
+        "claim": "afs-autostrada",
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 5",
+        "quote": "Sulle carreggiate, sulle rampe e sugli svincoli è vietato sostare o solo fermarsi, fuorché in situazioni d'emergenza dovute a malessere degli occupanti del veicolo o ad inefficienza del veicolo medesimo; in tali casi, il veicolo deve essere portato nel più breve tempo possibile sulla corsia per la sosta di emergenza o, mancando questa, sulla prima piazzola nel senso di marcia",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true
+      },
+      {
+        "claim": "afs-tre-ore",
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 6",
+        "quote": "La sosta d'emergenza non deve eccedere il tempo strettamente necessario per superare l'emergenza stessa e non deve, comunque, protrarsi oltre le tre ore.",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true
+      },
+      {
+        "claim": "afs-corsia-emergenza",
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 15",
+        "quote": "CORSIA DI EMERGENZA: corsia, adiacente alla carreggiata, destinata alle soste di emergenza, al transito dei veicoli di soccorso",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true
+      },
+      {
+        "claim": "dmv-piazzola-def",
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 38",
+        "quote": "PIAZZOLA DI SOSTA: parte della strada, di lunghezza limitata, adiacente esternamente alla banchina, destinata alla sosta dei veicoli.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true
+      },
+      {
+        "claim": "sdp-stalli",
+        "source": "reg-art-149",
+        "ref": "art. 149 c. 1",
+        "quote": "La delimitazione degli stalli di sosta è effettuata mediante il tracciamento sulla pavimentazione di strisce … indicanti l'inizio, la fine o la suddivisione degli stalli entro i quali dovrà essere parcheggiato il veicolo.",
+        "textHash": "f0a1ddea351b8d16c559bf0a6dfc2df7a1b6e0cdf323dfbac1c70670a651bced",
+        "found": true
+      },
+      {
+        "claim": "sdp-colori",
+        "source": "reg-art-149",
+        "ref": "art. 149 c. 3",
+        "quote": "I colori delle strisce di delimitazione degli stalli di sosta sono: a) bianco per gli stalli di sosta non a pagamento; b) azzurro per gli stalli di sosta a pagamento; c) giallo per gli stalli di sosta riservati.",
+        "textHash": "f0a1ddea351b8d16c559bf0a6dfc2df7a1b6e0cdf323dfbac1c70670a651bced",
+        "found": true
+      },
+      {
+        "claim": "sdp-orario",
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 6",
+        "quote": "Nei luoghi ove la sosta è permessa per un tempo limitato è fatto obbligo ai conducenti di segnalare, in modo chiaramente visibile, l'orario in cui la sosta ha avuto inizio. Ove esiste il dispositivo di controllo della durata della sosta è fatto obbligo di porlo in funzione.",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true
+      },
+      {
+        "claim": "sdp-parcheggio",
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. c",
+        "quote": "il segnale PARCHEGGIO (fig. II.76). Può essere usato per indicare un'area organizzata od attrezzata per sostare per un tempo indeterminato, salvo diversa indicazione. Il segnale può essere corredato da pannelli integrativi per indicare con valore prescrittivo: limitazioni di tempo, tariffe per i parcheggi a pagamento, lo schema di disposizione dei veicoli",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true
+      },
+      {
+        "claim": "sr-stallo-invalidi",
+        "source": "reg-art-149",
+        "ref": "art. 149 c. 5",
+        "quote": "Gli stalli di sosta riservati alle persone invalide devono essere delimitati da strisce gialle e contrassegnati sulla pavimentazione dall'apposito simbolo; devono, inoltre, essere affiancati da uno spazio libero necessario per consentire l'apertura dello sportello del veicolo nonché la manovra di entrata e di uscita dal veicolo",
+        "textHash": "f0a1ddea351b8d16c559bf0a6dfc2df7a1b6e0cdf323dfbac1c70670a651bced",
+        "found": true
+      },
+      {
+        "claim": "sr-invalidi",
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 2 lett. g",
+        "quote": "La sosta di un veicolo è inoltre vietata: … g) negli spazi riservati alla fermata o alla sosta dei veicoli per persone invalide di cui all'art. 188 e in corrispondenza degli scivoli o dei raccordi tra i marciapiedi, rampe o corridoi di transito e la carreggiata utilizzati dagli stessi veicoli",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true
+      },
+      {
+        "claim": "sr-segnale-invalidi",
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 2",
+        "quote": "Eccezioni permanenti al divieto di sosta - esclusivamente per i veicoli degli invalidi e per le ambulanze - sono indicate con il segnale composito di SOSTA CONSENTITA A PARTICOLARE CATEGORIA",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true
+      },
+      {
+        "claim": "fv-divieto-sosta",
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. a",
+        "quote": "il segnale DIVIETO DI SOSTA (fig. II.74). Deve essere usato per indicare i luoghi dove è stato disposto il divieto di sosta dei veicoli",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true
+      },
+      {
+        "claim": "fv-fermata-def",
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. b",
+        "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata. Durante la fermata, che non deve comunque arrecare intralcio alla circolazione",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true
+      },
+      {
+        "claim": "fv-divieto-fermata",
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. b",
+        "quote": "il segnale DIVIETO DI FERMATA (fig. II.75). Deve essere usato per indicare i luoghi dove in assenza di iscrizioni integrative sono vietate in permanenza la sosta e la fermata e, comunque, qualsiasi momentaneo arresto volontario del veicolo.",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true
+      },
+      {
+        "claim": "fv-passo-carrabile",
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. e",
+        "quote": "il segnale PASSO CARRABILE (fig. II.78). Indica la zona per l'accesso dei veicoli alle proprietà laterali, in corrispondenza della quale vige , in permanenza, il divieto di sosta",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true
+      },
+      {
+        "claim": "sc-dossi-curve",
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 1 lett. c",
+        "quote": "La fermata e la sosta sono vietate: … c) sui dossi e nelle curve e, fuori dei centri abitati e sulle strade urbane di scorrimento, anche in loro prossimità",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true
+      },
+      {
+        "claim": "sc-pl",
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 1 lett. a",
+        "quote": "La fermata e la sosta sono vietate: a) in corrispondenza o in prossimità dei passaggi a livello e sui binari di linee ferroviarie o tramviarie o così vicino ad essi da intralciarne la marcia",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true
+      },
+      {
+        "claim": "sc-gallerie",
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 1 lett. b",
+        "quote": "La fermata e la sosta sono vietate: … b) nelle gallerie, nei sottovia, sotto i sovrapassaggi, sotto i fornici e i portici, salvo diversa segnalazione",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true
+      },
+      {
+        "claim": "sc-segnale-dosso",
+        "source": "reg-art-85",
+        "ref": "art. 85 c. 2",
+        "quote": "Il segnale DOSSO (fig. II.2) deve essere usato per presegnalare una anomalia altimetrica convessa della strada che limita la visibilità.",
+        "textHash": "4eb995f8f977b31dd5a1961e9b4790d0ea274ef28308f092a80e6c8630c4f48d",
+        "found": true
+      },
+      {
+        "claim": "sc-segnale-curva",
+        "source": "reg-art-86",
+        "ref": "art. 86 c. 1 lett. a",
+        "quote": "Per presegnalare una curva pericolosa, per caratteristiche planimetriche o per insufficiente visibilità, deve essere usato uno dei seguenti segnali: a) CURVA A DESTRA (fig. II.4)",
+        "textHash": "6bae61ec9128cc9337989cff256d38a302525aef4a7abfcbab296623bc1bcabe",
+        "found": true
+      },
+      {
+        "claim": "sc-segnale-pl",
+        "source": "reg-art-87",
+        "ref": "art. 87 c. 1",
+        "quote": "Il segnale di PASSAGGIO A LIVELLO CON BARRIERE (fig. II.8) deve essere usato per presegnalare ogni attraversamento ferroviario munito di barriere o semibarriere.",
+        "textHash": "f24962ef798f8ff569028ea2fb216ac090eb8b414872d83e68935eb2633ae0bd",
+        "found": true
+      },
+      {
+        "claim": "sc-segnale-galleria",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 10",
+        "quote": "Il segnale GALLERIA (fig. II.316) indica l'inizio di una galleria naturale o artificiale … Il segnale ricorda le norme di comportamento da osservare nelle gallerie, e cioè: … b) divieto di fermata e di sosta",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "sc-pedoni",
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 1 lett. g, h",
+        "quote": "La fermata e la sosta sono vietate: … g) sui passaggi e attraversamenti pedonali e sui passaggi per ciclisti, nonché sulle piste ciclabili e agli sbocchi delle medesime; h) sui marciapiedi, salvo diversa segnalazione",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true
+      },
+      {
+        "claim": "sc-segnali",
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 1 lett. d",
+        "quote": "La fermata e la sosta sono vietate: … d) in prossimità e in corrispondenza di segnali stradali verticali e semaforici in modo da occultarne la vista, nonché in corrispondenza dei segnali orizzontali di preselezione e lungo le corsie di canalizzazione",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true
+      },
+      {
+        "claim": "sr-bus",
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 2 lett. d",
+        "quote": "La sosta di un veicolo è inoltre vietata: … d) negli spazi riservati allo stazionamento e alla fermata degli autobus, dei filobus e dei veicoli circolanti su rotaia e, ove questi non siano delimitati, a una distanza dal segnale di fermata inferiore a 15 m, nonché negli spazi riservati allo stazionamento dei veicoli in servizio di piazza",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true
+      },
+      {
+        "claim": "sr-fermata-bus",
+        "source": "reg-art-151",
+        "ref": "art. 151 c. 1, 3, 4, 5",
+        "quote": "Le strisce di delimitazione della fermata dei veicoli in servizio di trasporto pubblico collettivo di linea sono costituite da una striscia longitudinale gialla discontinua … e da due strisce trasversali gialle continue … La prima e l'ultima parte possono essere evidenziate mediante tracciamento di una striscia gialla a zig zag … Sulla pavimentazione all'interno della zona di fermata deve essere apposta l'iscrizione BUS. … Nelle zone di fermata è vietata la sosta dei veicoli.",
+        "textHash": "02c2f0d8d7c7504603bb5bfd868f72a1abacd5d0d904c4d955d203dc2253a3ec",
+        "found": true
+      },
+      {
+        "claim": "sr-taxi",
+        "source": "reg-art-136",
+        "ref": "art. 136 c. 18",
+        "quote": "Il segnale TAXI (fig. II.375) indica l'ubicazione di un'area di sosta riservata alle autovetture in servizio pubblico. L'area è delimitata da strisce gialle, integrata da iscrizioni orizzontali \"TAXI\".",
+        "textHash": "485e62c476c04dfa01a41a402264731d11f7506211ce4067fe165eed75948612",
+        "found": true
+      },
+      {
+        "claim": "sr-altri-veicoli",
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 2 lett. b, c",
+        "quote": "La sosta di un veicolo è inoltre vietata: … b) dovunque venga impedito di accedere ad un altro veicolo regolarmente in sosta, oppure lo spostamento di veicoli in sosta; c) in seconda fila, salvo che si tratti di veicoli a due ruote",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true
+      },
+      {
+        "claim": "sr-mercato",
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 2 lett. e, f",
+        "quote": "La sosta di un veicolo è inoltre vietata: … e) sulle aree destinate al mercato e ai veicoli per il carico e lo scarico di cose, nelle ore stabilite; f) sulle banchine, salvo diversa segnalazione",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true
+      },
+      {
+        "claim": "fs-motore",
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 2",
+        "quote": "Durante la sosta, il veicolo deve avere il motore spento.",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true
+      },
+      {
+        "claim": "fs-clima",
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 7-bis",
+        "quote": "È fatto divieto di tenere il motore acceso, durante la sosta del veicolo, allo scopo di mantenere in funzione l'impianto di condizionamento d'aria nel veicolo stesso",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true
+      },
+      {
+        "claim": "fs-cautele",
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 4",
+        "quote": "Durante la sosta e la fermata il conducente deve adottare le opportune cautele atte a evitare incidenti ed impedire l'uso del veicolo senza il suo consenso.",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true
+      },
+      {
+        "claim": "fs-porte",
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 7",
+        "quote": "È fatto divieto a chiunque di aprire le porte di un veicolo, di discendere dallo stesso, nonché di lasciare aperte le porte, senza essersi assicurato che ciò non costituisca pericolo o intralcio per gli altri utenti della strada.",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true
+      },
+      {
+        "claim": "pg-regolazioni",
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punti 7.1.1-7.1.2",
+        "quote": "I candidati devono dimostrare di essere in grado di prepararsi ad una guida sicura, effettuando le operazioni seguenti: … regolazione del sedile nella corretta posizione di guida; … regolazione degli specchietti retrovisori, delle cinture di sicurezza e dell'eventuale poggiatesta",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "claim": "pg-documenti",
+        "source": "cds-art-180",
+        "ref": "art. 180 c. 1",
+        "quote": "Per poter circolare con veicoli a motore il conducente deve avere con sé i seguenti documenti: a) la carta di circolazione … b) la patente di guida valida per la corrispondente categoria del veicolo … d) il certificato di assicurazione obbligatoria.",
+        "textHash": "341a89c354cbbe109f8953e5f6dc0a9f8d180fad068b0c6f9d396ef8b44925e3",
+        "found": true
+      },
+      {
+        "claim": "pg-cinture",
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 1",
+        "quote": "Il conducente e i passeggeri dei veicoli … e dei veicoli delle categorie M1, N1, N2 e N3, di cui all'articolo 47, comma 2, del presente codice, muniti di cintura di sicurezza, hanno l'obbligo di utilizzarle in qualsiasi situazione di marcia.",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 60,
+    "total": 60,
+    "notSupported": []
+  },
+  "warnings": [],
+  "failures": [],
+  "verifierUsage": {
+    "calls": 2,
+    "inputTokens": 41891,
+    "outputTokens": 4758,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2631
+  }
+}

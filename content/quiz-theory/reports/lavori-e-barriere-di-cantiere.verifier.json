@@ -1,0 +1,167 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:25:32.237Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 16551,
+    "outputTokens": 2603,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1039
+  },
+  "answers": [
+    {
+      "id": 94520,
+      "answer": "V",
+      "evidence": "ti preavvisa lavori in corso e un cantiere"
+    },
+    {
+      "id": 94521,
+      "answer": "V",
+      "evidence": "ti preavvisa lavori in corso e un cantiere"
+    },
+    {
+      "id": 94522,
+      "answer": "V",
+      "evidence": "una zona dove sono depositati materiali o macchinari"
+    },
+    {
+      "id": 94523,
+      "answer": "V",
+      "evidence": "dove ci sono persone che lavorano vicino o sopra la carreggiata"
+    },
+    {
+      "id": 94524,
+      "answer": "V",
+      "evidence": "sotto trovi un pannello con la sua lunghezza"
+    },
+    {
+      "id": 94525,
+      "answer": "F",
+      "evidence": "non ti chiede di dare precedenza agli operai o ai mezzi che escono dal cantiere"
+    },
+    {
+      "id": 94526,
+      "answer": "F",
+      "evidence": "non annuncia un senso unico alternato"
+    },
+    {
+      "id": 94527,
+      "answer": "F",
+      "evidence": "non ti obbliga a tornare indietro"
+    },
+    {
+      "id": 94528,
+      "answer": "F",
+      "evidence": "non ti chiede di dare precedenza agli operai"
+    },
+    {
+      "id": 94529,
+      "answer": "F",
+      "evidence": "non annuncia un senso unico alternato"
+    },
+    {
+      "id": 94530,
+      "answer": "V",
+      "evidence": "Segna i limiti del cantiere stradale, cioè dell'area dove si stanno facendo i lavori."
+    },
+    {
+      "id": 94531,
+      "answer": "V",
+      "evidence": "Segna i limiti del cantiere stradale, cioè dell'area dove si stanno facendo i lavori."
+    },
+    {
+      "id": 94532,
+      "answer": "V",
+      "evidence": "la trovi ai bordi e davanti all'area dei lavori"
+    },
+    {
+      "id": 94533,
+      "answer": "V",
+      "evidence": "anche a un passaggio a livello con le sbarre guaste"
+    },
+    {
+      "id": 94534,
+      "answer": "V",
+      "evidence": "Di notte o con scarsa visibilità quella di testata ha una luce rossa fissa."
+    },
+    {
+      "id": 94535,
+      "answer": "F",
+      "evidence": "Non indica un parcheggio per i mezzi dei lavori, l'ingresso di un'autorimessa"
+    },
+    {
+      "id": 94536,
+      "answer": "F",
+      "evidence": "Non indica un parcheggio per i mezzi dei lavori"
+    },
+    {
+      "id": 94537,
+      "answer": "F",
+      "evidence": "le corsie di un casello"
+    },
+    {
+      "id": 94538,
+      "answer": "F",
+      "evidence": "una curva pericolosa o un percorso per le bici"
+    },
+    {
+      "id": 94539,
+      "answer": "F",
+      "evidence": "una curva pericolosa o un percorso per le bici"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

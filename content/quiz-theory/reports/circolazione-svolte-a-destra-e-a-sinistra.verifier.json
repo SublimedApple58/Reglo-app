@@ -1,0 +1,277 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:14:25.288Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 20358,
+    "outputTokens": 3712,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1433
+  },
+  "answers": [
+    {
+      "id": 95453,
+      "answer": "V",
+      "evidence": "Ti tieni il più vicino possibile al margine destro"
+    },
+    {
+      "id": 95454,
+      "answer": "V",
+      "evidence": "accendi la freccia con anticipo"
+    },
+    {
+      "id": 95455,
+      "answer": "V",
+      "evidence": "nella corsia che porta dove vuoi andare"
+    },
+    {
+      "id": 95456,
+      "answer": "V",
+      "evidence": "rallenti man mano che ti avvicini"
+    },
+    {
+      "id": 95457,
+      "answer": "V",
+      "evidence": "giri senza creare pericolo o intralcio"
+    },
+    {
+      "id": 95458,
+      "answer": "F",
+      "evidence": "Ti tieni il più vicino possibile al margine destro, nella corsia per la destra: non a sinistra"
+    },
+    {
+      "id": 95459,
+      "answer": "F",
+      "evidence": "nella corsia per la destra: non a sinistra"
+    },
+    {
+      "id": 95460,
+      "answer": "F",
+      "evidence": "Anche col verde dai la precedenza ai pedoni e ai ciclisti"
+    },
+    {
+      "id": 95461,
+      "answer": "F",
+      "evidence": "non attorno alla colonnina luminosa in mezzo"
+    },
+    {
+      "id": 95462,
+      "answer": "F",
+      "evidence": "non verso il centro dell'incrocio"
+    },
+    {
+      "id": 95477,
+      "answer": "V",
+      "evidence": "Su una strada a doppio senso ti avvicini al centro della carreggiata"
+    },
+    {
+      "id": 95478,
+      "answer": "V",
+      "evidence": "Svolta a sinistra corretta: i veicoli N e A occupano l'area sinistra dell'incrocio e lasciano il centro alla loro destra."
+    },
+    {
+      "id": 95479,
+      "answer": "V",
+      "evidence": "Si gira attorno al centro solo se c'è il segnale di rotatoria, come il veicolo H. | Incrocio con il segnale di rotatoria: il veicolo H, per svoltare a sinistra, gira intorno al centro dell'incrocio."
+    },
+    {
+      "id": 95480,
+      "answer": "V",
+      "evidence": "dai precedenza a chi viene da destra, non da sinistra, salvo segnali diversi"
+    },
+    {
+      "id": 95481,
+      "answer": "F",
+      "evidence": "ti avvicini al centro della carreggiata, non al margine sinistro"
+    },
+    {
+      "id": 95482,
+      "answer": "F",
+      "evidence": "Non fai la svolta di corsa"
+    },
+    {
+      "id": 95483,
+      "answer": "F",
+      "evidence": "Svolta a sinistra sbagliata: i veicoli A e G girano attorno al centro dell'incrocio, sul lato destro."
+    },
+    {
+      "id": 95484,
+      "answer": "F",
+      "evidence": "dai precedenza a chi viene da destra, non da sinistra, salvo segnali diversi"
+    },
+    {
+      "id": 95485,
+      "answer": "F",
+      "evidence": "Il clacson non serve."
+    },
+    {
+      "id": 95523,
+      "answer": "V",
+      "evidence": "Ogni svolta comincia allo stesso modo: accendi la freccia con anticipo"
+    },
+    {
+      "id": 95524,
+      "answer": "V",
+      "evidence": "Svolta a sinistra corretta: i veicoli N e A occupano l'area sinistra dell'incrocio e lasciano il centro alla loro destra."
+    },
+    {
+      "id": 95525,
+      "answer": "V",
+      "evidence": "Sulla strada a senso unico, invece, per svoltare a sinistra ti tieni sul margine sinistro."
+    },
+    {
+      "id": 95526,
+      "answer": "V",
+      "evidence": "La freccia resta accesa per tutta la manovra, anche nell'inversione di marcia."
+    },
+    {
+      "id": 95527,
+      "answer": "F",
+      "evidence": "Semicarreggiata a tre corsie: il veicolo è nella corsia centrale, chiusa da strisce continue; da lì non svolta né a destra né a sinistra."
+    },
+    {
+      "id": 95528,
+      "answer": "F",
+      "evidence": "Svolta a sinistra sbagliata: i veicoli A e G girano attorno al centro dell'incrocio, sul lato destro."
+    },
+    {
+      "id": 95529,
+      "answer": "F",
+      "evidence": "Il clacson non serve."
+    },
+    {
+      "id": 95530,
+      "answer": "F",
+      "evidence": "Semicarreggiata a tre corsie: il veicolo è nella corsia centrale, chiusa da strisce continue; da lì non svolta né a destra né a sinistra."
+    },
+    {
+      "id": 95531,
+      "answer": "V",
+      "evidence": "Non imbocchi contromano la strada in cui entri."
+    },
+    {
+      "id": 95532,
+      "answer": "V",
+      "evidence": "Svolta a sinistra corretta: i veicoli N e A occupano l'area sinistra dell'incrocio e lasciano il centro alla loro destra."
+    },
+    {
+      "id": 95533,
+      "answer": "V",
+      "evidence": "nella corsia che porta dove vuoi andare"
+    },
+    {
+      "id": 95534,
+      "answer": "F",
+      "evidence": "senza passare oltre la striscia continua di mezzeria"
+    },
+    {
+      "id": 95535,
+      "answer": "F",
+      "evidence": "Sinistra: verso il centro della carreggiata"
+    },
+    {
+      "id": 95536,
+      "answer": "F",
+      "evidence": "non ti fermi a metà se non arriva nessuno"
+    },
+    {
+      "id": 95594,
+      "answer": "V",
+      "evidence": "può rallentare molto e allargarsi a sinistra"
+    },
+    {
+      "id": 95595,
+      "answer": "V",
+      "evidence": "può rallentare molto e allargarsi a sinistra"
+    },
+    {
+      "id": 95596,
+      "answer": "V",
+      "evidence": "o dover fare retromarcia: non stargli troppo vicino"
+    },
+    {
+      "id": 95597,
+      "answer": "V",
+      "evidence": "vicino all'incrocio ti coprirebbe segnali e veicoli che arrivano di lato"
+    },
+    {
+      "id": 95598,
+      "answer": "F",
+      "evidence": "Non lo sorpassi, né subito né appena mette la freccia"
+    },
+    {
+      "id": 95599,
+      "answer": "F",
+      "evidence": "Non lo sorpassi, né subito né appena mette la freccia"
+    },
+    {
+      "id": 95600,
+      "answer": "F",
+      "evidence": "Le quattro frecce non servono."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

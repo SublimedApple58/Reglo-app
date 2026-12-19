@@ -1,0 +1,112 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "cinture-di-sicurezza",
+  "checkedAt": "2026-12-18T22:03:21.412Z",
+  "blocksHash": "7cfb5824aeff90a41c06e2b7ae7e65de421619fcd564e6446788741f0f92566f",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 30,
+    "total": 30,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 1",
+        "quote": "Il conducente e i passeggeri dei veicoli … e dei veicoli delle categorie M1, N1, N2 e N3, di cui all'articolo 47, comma 2, del presente codice, muniti di cintura di sicurezza, hanno l'obbligo di utilizzarle in qualsiasi situazione di marcia.",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true,
+        "claim": "cs-obbligo"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 1",
+        "quote": "I bambini di statura inferiore a 1,50 m devono essere assicurati al sedile con un sistema di ritenuta per bambini",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true,
+        "claim": "cs-bambini"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 1-2",
+        "quote": "muniti di cintura di sicurezza … Il conducente del veicolo è tenuto ad assicurarsi della persistente efficienza dei dispositivi di cui al comma 1.",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true,
+        "claim": "cs-efficienza"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 8 lett. a, b, d",
+        "quote": "Sono esentati dall'obbligo di uso delle cinture di sicurezza e dei sistemi di ritenuta per bambini: … a) gli appartenenti alle forze di polizia e ai corpi di polizia municipale e provinciale nell'espletamento di un servizio di emergenza; … b) i conducenti e gli addetti dei veicoli del servizio antincendio e sanitario in caso di intervento di emergenza; … d) gli istruttori di guida quando esplicano le funzioni previste dall'articolo 122, comma 2;",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true,
+        "claim": "cs-esenti-servizio"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 8 lett. e, f",
+        "quote": "Sono esentati dall'obbligo di uso delle cinture di sicurezza e dei sistemi di ritenuta per bambini: … e) le persone che risultino, sulla base di certificazione rilasciata dalla unità sanitaria locale o dalle competenti autorità di altro Stato membro delle Comunità europee, affette da patologie particolari o che presentino condizioni fisiche che costituiscono controindicazione specifica all'uso dei dispositivi di ritenuta. … f) le donne in stato di gravidanza sulla base della certificazione rilasciata dal ginecologo curante che comprovi condizioni di rischio particolari conseguenti all'uso delle cinture di sicurezza;",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true,
+        "claim": "cs-esenti-salute"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 11",
+        "quote": "Chiunque, pur facendo uso dei dispositivi di ritenuta, ne altera od ostacola il normale funzionamento degli stessi è soggetto alla sanzione amministrativa",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true,
+        "claim": "cs-alterare"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 12-13",
+        "quote": "Chiunque importa o produce per la commercializzazione sul territorio nazionale e chi commercializza dispositivi di ritenuta di tipo non omologato è soggetto alla sanzione amministrativa … I dispositivi di ritenuta di cui al comma 12, ancorché installati sui veicoli, sono soggetti al sequestro ed alla relativa confisca",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true,
+        "claim": "cs-omologati"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.8",
+        "quote": "sistemi di sicurezza dei veicoli, in particolare: impiego delle cinture di sicurezza, poggiatesta e dotazioni per la sicurezza dei bambini",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 7,
+    "total": 7,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 16275,
+    "outputTokens": 2730,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0901
+  }
+}

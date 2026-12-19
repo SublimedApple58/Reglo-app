@@ -1,0 +1,149 @@
+{
+  "topicSlug": "gallerie-ponti-e-velocita-consigliata",
+  "chapterNumber": 8,
+  "title": "Gallerie, ponti e velocità consigliata",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 101, 135; CdS artt. 142, 158 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 08044, 08045, 08042 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "gpv-galleria",
+      "text": "Il segnale galleria indica l'inizio di una galleria, è installato prima dell'imbocco e può avere i pannelli con il nome e la lunghezza.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 10",
+      "quote": "Il segnale GALLERIA (fig. II.316) indica l'inizio di una galleria naturale o artificiale; l'eventuale denominazione e la lunghezza possono essere indicati mediante pannelli integrativi rispettivamente modello II.6 e modello II.2. … Il segnale è installato prima dell'imbocco della galleria."
+    },
+    {
+      "id": "gpv-galleria-norme",
+      "text": "Il segnale galleria ricorda le regole da seguire in galleria: accendere gli anabbaglianti, non fermarsi e non sostare, non fare inversione di marcia, spegnere il motore se ti fermi per il traffico.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 10",
+      "quote": "Il segnale ricorda le norme di comportamento da osservare nelle gallerie, e cioè: … a) accendere le luci anabbaglianti; … b) divieto di fermata e di sosta; … c) divieto di compiere inversioni di marcia; … d) spegnere il motore in caso di arresto per motivi di traffico."
+    },
+    {
+      "id": "gpv-galleria-sosta",
+      "text": "Nelle gallerie la fermata e la sosta sono vietate, salvo diversa segnalazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. b",
+      "quote": "La fermata e la sosta sono vietate: … b) nelle gallerie, nei sottovia, sotto i sovrapassaggi, sotto i fornici e i portici, salvo diversa segnalazione"
+    },
+    {
+      "id": "gpv-ponte",
+      "text": "Il segnale ponte indica l'inizio di un ponte, viadotto o cavalcavia, è installato all'inizio del ponte e può avere i pannelli con il nome e la lunghezza in metri.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 11",
+      "quote": "Il segnale PONTE (fig. II.317) indica l'inizio di un ponte, viadotto, cavalcavia, sovrappasso e similari; può essere integrato da pannelli modello II.6 e modello II.2 indicanti il nome del ponte o del corso d'acqua attraversato, e la lunghezza dell'opera d'arte espressa in metri. È installato all'inizio del ponte."
+    },
+    {
+      "id": "gpv-vento",
+      "text": "Forti raffiche di vento laterale possono esserci sui viadotti esposti e all'uscita dalle gallerie.",
+      "source": "reg-art-101",
+      "ref": "art. 101 c. 1",
+      "quote": "Il segnale FORTE VENTO LATERALE (fig. II.33) deve essere usato per presegnalare un tratto di strada dove possono verificarsi forti raffiche di vento laterale, come viadotti esposti, uscite da gallerie"
+    },
+    {
+      "id": "gpv-verde",
+      "text": "Per le autostrade i segnali utili per la guida hanno il fondo verde, salvo le eccezioni previste.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 1",
+      "quote": "I segnali utili per la guida … Per le autostrade devono essere adottate dimensioni di 120 x 120 cm per il tipo quadrato, con proporzionale aumento delle altre grandezze, e colore di fondo verde, salvo le specifiche eccezioni."
+    },
+    {
+      "id": "gpv-consigliata",
+      "text": "Il segnale velocità consigliata indica la velocità che si consiglia di non superare quando traffico e tempo sono buoni; si mette su strade extraurbane e autostrade, per esempio su curve pericolose o tratti con vento forte, e alla fine del tratto c'è il segnale di fine velocità consigliata.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 8",
+      "quote": "Il segnale VELOCITÀ CONSIGLIATA (fig. II.312) indica la velocità che si consiglia di non superare in condizioni ottimali di traffico e di tempo meteorologico. Può essere installato su strade extraurbane ed autostrade, in corrispondenza, ad esempio di curve pericolose o di tratti soggetti a forti venti, con eventuale pannello integrativo modello II.2. Al termine del tratto segnalato deve essere installato il segnale di FINE VELOCITÀ CONSIGLIATA (figura II.313)."
+    },
+    {
+      "id": "gpv-pannello-lunghezza",
+      "text": "Il pannello integrativo modello II.2 indica una lunghezza: per la galleria ne indica la lunghezza, e lo stesso pannello può accompagnare la velocità consigliata.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 8 e 10",
+      "quote": "Il segnale VELOCITÀ CONSIGLIATA (fig. II.312) … con eventuale pannello integrativo modello II.2. … Il segnale GALLERIA (fig. II.316) indica l'inizio di una galleria naturale o artificiale; l'eventuale denominazione e la lunghezza possono essere indicati mediante pannelli integrativi rispettivamente modello II.6 e modello II.2."
+    },
+    {
+      "id": "gpv-limite-90",
+      "text": "Sulle strade extraurbane secondarie la velocità massima è di 90 km/h.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 1",
+      "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali, i 90 km/h per le strade extraurbane secondarie"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Gallerie e ponti hanno un loro cartello quadrato con il disegno dell'opera: ti avvisa che stai per entrarci. In autostrada il fondo è verde. Insieme trovi il quadrato blu con un numero: la velocità consigliata."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/230.gif",
+      "name": "Galleria (fondo verde, imbocco nero di una galleria con la strada che entra)",
+      "explanation": "Avvisa che inizia una galleria e ricorda le sue regole: anabbaglianti accesi, niente fermata, sosta o inversione, motore spento se ti fermi in coda."
+    },
+    {
+      "type": "heading",
+      "text": "In galleria"
+    },
+    {
+      "type": "text",
+      "text": "Il cartello sta prima dell'imbocco e annuncia l'inizio della galleria; con il fondo verde sei in autostrada. Può avere sotto il nome e la lunghezza. Ti ricorda cosa fare: accendi gli anabbaglianti, non ti fermi e non sosti salvo diversa segnalazione, non fai inversione, e se resti fermo in coda spegni il motore."
+    },
+    {
+      "type": "text",
+      "text": "All'uscita il vento laterale può colpirti forte: tieni ben saldo il volante. Il cartello non indica una strada chiusa, lavori, una galleria al buio, un limite di altezza come 3,5 metri, un divieto di sorpasso o un ponte."
+    },
+    {
+      "type": "heading",
+      "text": "Sul ponte"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/231.gif",
+      "name": "Ponte (fondo verde, arcata bianca di un ponte vista di lato)",
+      "explanation": "Avvisa che inizia un ponte, un viadotto o un cavalcavia; può avere sotto il nome e la lunghezza in metri."
+    },
+    {
+      "type": "text",
+      "text": "Lo trovi all'inizio di un ponte, di un viadotto o di un cavalcavia, anche con un pannello con il nome e la lunghezza in metri. Sui viadotti esposti il vento laterale può essere forte: fai attenzione e tieni saldo lo sterzo. Non vuol dire che passi sotto un ponte, non è una galleria e non vieta il sorpasso."
+    },
+    {
+      "type": "heading",
+      "text": "Velocità consigliata"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/226.gif",
+      "name": "Velocità consigliata (quadrato blu con il numero bianco «60»)",
+      "explanation": "Indica la velocità che si consiglia di non superare quando traffico e tempo sono buoni: è un consiglio, non un limite."
+    },
+    {
+      "type": "text",
+      "text": "Il quadrato blu con il numero bianco è un consiglio: con traffico e tempo buoni è meglio non superare quella velocità, per esempio prima di una curva pericolosa o in un tratto con vento forte. Non è un limite massimo (quello è il cerchio rosso) né minimo (cerchio blu). Con 60 puoi andare a 50, e su una strada extraurbana, dove il limite è più alto, anche a 70."
+    },
+    {
+      "type": "text",
+      "text": "Può avere sotto un pannello con la lunghezza del tratto. Alla fine trovi lo stesso segnale barrato di rosso: fine della velocità consigliata. Non riguarda pesi in tonnellate, distanze di sicurezza o chilometri percorsi."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Galleria: anabbaglianti, niente fermata, sosta o inversione; all'uscita attento al vento.",
+        "Ponte: cartello all'inizio del ponte o viadotto, non sotto un ponte.",
+        "Numero bianco su quadrato blu = velocità consigliata, non obbligatoria né minima."
+      ]
+    }
+  ]
+}

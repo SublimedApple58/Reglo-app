@@ -1,0 +1,232 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T20:21:14.738Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 17096,
+    "outputTokens": 2602,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1061
+  },
+  "answers": [
+    {
+      "id": 92967,
+      "answer": "V",
+      "evidence": "A 30 o a 40 km/h sei in regola"
+    },
+    {
+      "id": 92968,
+      "answer": "V",
+      "evidence": "è la velocità minima. Sotto quel numero non puoi andare"
+    },
+    {
+      "id": 92969,
+      "answer": "V",
+      "evidence": "È un segnale di obbligo, rotondo con fondo blu e simbolo bianco"
+    },
+    {
+      "id": 92970,
+      "answer": "V",
+      "evidence": "Con il 30 blu devi andare ad almeno 30 km/h"
+    },
+    {
+      "id": 92971,
+      "answer": "V",
+      "evidence": "Ti obbliga a tenere almeno la velocità indicata"
+    },
+    {
+      "id": 92972,
+      "answer": "V",
+      "evidence": "Chi non riesce a raggiungerla non entra su quella strada"
+    },
+    {
+      "id": 92973,
+      "answer": "F",
+      "evidence": "a 20 o a 25 km/h no"
+    },
+    {
+      "id": 92974,
+      "answer": "F",
+      "evidence": "Il segnale non dice niente sulla velocità massima"
+    },
+    {
+      "id": 92975,
+      "answer": "F",
+      "evidence": "sotto quel numero non puoi andare, sopra sì"
+    },
+    {
+      "id": 92976,
+      "answer": "F",
+      "evidence": "Più forte, però, non vuol dire senza limiti"
+    },
+    {
+      "id": 92977,
+      "answer": "F",
+      "evidence": "Non ti chiede una velocità costante di 30: puoi andare più forte"
+    },
+    {
+      "id": 92978,
+      "answer": "F",
+      "evidence": "non è un segnale di indicazione"
+    },
+    {
+      "id": 92979,
+      "answer": "V",
+      "evidence": "I veicoli che non riescono ad arrivare a quella velocità non possono entrare sulla strada"
+    },
+    {
+      "id": 92980,
+      "answer": "V",
+      "evidence": "Segnale: Limite minimo di velocità (30 bianco su fondo blu)"
+    },
+    {
+      "id": 92981,
+      "answer": "V",
+      "evidence": "Con il 30 blu devi andare ad almeno 30 km/h"
+    },
+    {
+      "id": 92982,
+      "answer": "V",
+      "evidence": "sopra i 30 resti entro il limite massimo di quella strada"
+    },
+    {
+      "id": 92983,
+      "answer": "V",
+      "evidence": "Sotto quel numero non puoi andare, sopra sì"
+    },
+    {
+      "id": 92984,
+      "answer": "F",
+      "evidence": "Il segnale non dice niente sulla velocità massima"
+    },
+    {
+      "id": 92985,
+      "answer": "F",
+      "evidence": "Chi non riesce a raggiungerla non entra su quella strada"
+    },
+    {
+      "id": 92986,
+      "answer": "F",
+      "evidence": "Sotto quel numero non puoi andare, sopra sì"
+    },
+    {
+      "id": 92987,
+      "answer": "F",
+      "evidence": "a 20 o a 25 km/h no"
+    },
+    {
+      "id": 92988,
+      "answer": "F",
+      "evidence": "non c'entra con la distanza dal veicolo davanti"
+    },
+    {
+      "id": 92989,
+      "answer": "F",
+      "evidence": "non c'entra con la distanza dal veicolo davanti o con il peso del veicolo"
+    },
+    {
+      "id": 92990,
+      "answer": "F",
+      "evidence": "Sotto quel numero non puoi andare"
+    },
+    {
+      "id": 92991,
+      "answer": "F",
+      "evidence": "non è una velocità consigliata"
+    },
+    {
+      "id": 92992,
+      "answer": "V",
+      "evidence": "attraversato da una fascia rossa, chiude l'obbligo"
+    },
+    {
+      "id": 92993,
+      "answer": "V",
+      "evidence": "Segnale: Fine del limite minimo di velocità (30 bianco su fondo blu, barrato da una fascia rossa)"
+    },
+    {
+      "id": 92994,
+      "answer": "V",
+      "evidence": "Ti dice che finisce l'obbligo di tenere almeno la velocità indicata"
+    },
+    {
+      "id": 92995,
+      "answer": "V",
+      "evidence": "sempre entro il limite massimo di quella strada"
+    },
+    {
+      "id": 92996,
+      "answer": "V",
+      "evidence": "puoi andare più piano o più forte"
+    },
+    {
+      "id": 92998,
+      "answer": "F",
+      "evidence": "non riguarda pesi, lunghezze o distanze"
+    },
+    {
+      "id": 92999,
+      "answer": "F",
+      "evidence": "non riguarda pesi, lunghezze o distanze"
+    },
+    {
+      "id": 93000,
+      "answer": "F",
+      "evidence": "non riguarda pesi, lunghezze o distanze"
+    },
+    {
+      "id": 93001,
+      "answer": "F",
+      "evidence": "non riguarda pesi, lunghezze o distanze"
+    },
+    {
+      "id": 93002,
+      "answer": "F",
+      "evidence": "Non vieta di andare a 30"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

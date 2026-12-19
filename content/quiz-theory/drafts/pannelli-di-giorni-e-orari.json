@@ -1,0 +1,151 @@
+{
+  "topicSlug": "pannelli-di-giorni-e-orari",
+  "chapterNumber": 10,
+  "title": "Giorni e orari di validità",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 83, 116, 117, 120, 122 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 10003, 10004, 10005 con le loro figure, per i simboli della croce e dei martelli che la norma non descrive. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "pgo-periodi",
+      "text": "I segnali possono avere pannelli integrativi per limitarne l'efficacia a determinati periodi di tempo.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 1 lett. c",
+      "quote": "I segnali possono essere muniti di pannelli integrativi nei seguenti casi: … c) per limitare l'efficacia dei segnali a talune categorie di utenti o per determinati periodi di tempo."
+    },
+    {
+      "id": "pgo-tempo-validita",
+      "text": "Il pannello del tempo di validità (modello II.3) indica con cifre o simboli il giorno, l'ora o i minuti durante i quali vale la prescrizione o il pericolo.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 6",
+      "quote": "Il modello II.3 indica il TEMPO DI VALIDITÀ, cioè il giorno, l'ora o i minuti primi, mediante cifre o simboli, durante il quale vige la prescrizione o il pericolo"
+    },
+    {
+      "id": "pgo-sosta-pannello",
+      "text": "Il divieto di sosta può avere pannelli integrativi che ne limitano la portata indicando i giorni o le ore in cui vale il divieto.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. a",
+      "quote": "Il segnale può essere corredato da pannelli integrativi sui quali cifre, o brevi iscrizioni, possono limitare la portata del divieto indicando, secondo i casi: 1) i giorni della settimana o del mese o le ore della giornata durante i quali vige il divieto"
+    },
+    {
+      "id": "pgo-iscrizioni",
+      "text": "Sul pannello dei divieti di sosta e di fermata le scritte sono del tipo «7.30 - 19.00»; per un divieto di sosta valido tutta la giornata si scrive «0 - 24».",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 2",
+      "quote": "Le iscrizioni poste sul pannello integrativo dei divieti di sosta e di fermata devono essere concise e del tipo \"7.30 - 19.00\". Nel caso di divieto di sosta valido per un'intera giornata deve essere apposta l'indicazione \"0 - 24\"."
+    },
+    {
+      "id": "pgo-transito",
+      "text": "Il divieto di transito è un segnale di divieto che riguarda la circolazione di tutti i veicoli.",
+      "source": "reg-art-116",
+      "ref": "art. 116 c. 1 lett. a",
+      "quote": "I segnali di divieto relativi alla circolazione di tutti i veicoli sono: a) il segnale DIVIETO DI TRANSITO (fig. II.46)"
+    },
+    {
+      "id": "pgo-acustiche",
+      "text": "Il divieto di segnalazioni acustiche proibisce di usare il clacson (avvisatore acustico), salvo pericolo immediato.",
+      "source": "reg-art-116",
+      "ref": "art. 116 c. 1 lett. f",
+      "quote": "il segnale DIVIETO DI SEGNALAZIONI ACUSTICHE (fig. II.51), che indica che è proibito, salvo in caso di pericolo immediato, l'uso di avvisatori acustici."
+    },
+    {
+      "id": "pgo-categorie",
+      "text": "Tra i divieti per particolari categorie di veicoli ci sono il transito vietato ai pedoni, ai motocicli e ai veicoli di massa a pieno carico superiore a 3,5 t non adibiti al trasporto di persone.",
+      "source": "reg-art-117",
+      "ref": "art. 117 c. 1 lett. c, e, i",
+      "quote": "I segnali di divieto alla circolazione relativi a particolari categorie di veicoli sono: … c) il segnale TRANSITO VIETATO AI PEDONI (fig. II.54); … e) il segnale TRANSITO VIETATO AI MOTOCICLI (figura II.56); … il segnale TRANSITO VIETATO AI VEICOLI DI MASSA A PIENO CARICO SUPERIORE A 3,5 t indicata dalla carta di circolazione (fig. II.60/a) non adibiti al trasporto di persone"
+    },
+    {
+      "id": "pgo-riservata",
+      "text": "Il percorso pedonale e la pista ciclabile indicano che la strada o una sua parte è riservata solo a quella categoria di utenti ed è vietata alle altre.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 9",
+      "quote": "I segnali di CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI il cui simbolo è in essi contenuto indicano che la strada o parte di essa è riservata alla sola categoria di utenti prevista mentre è vietata alle altre. Tali segnali sono: a) il segnale PERCORSO PEDONALE (fig. II.88) … b) il segnale PISTA CICLABILE (fig. II.90)"
+    },
+    {
+      "id": "pgo-parcheggio",
+      "text": "Il segnale di parcheggio può avere pannelli integrativi che indicano, con valore di prescrizione, limitazioni di tempo e categorie ammesse o escluse.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. c",
+      "quote": "Il segnale può essere corredato da pannelli integrativi per indicare con valore prescrittivo: limitazioni di tempo, tariffe per i parcheggi a pagamento, lo schema di disposizione dei veicoli (sosta parallela, obliqua, ortogonale), nonché categorie ammesse o escluse."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Un segnale può valere solo in certi momenti. Lo dice il pannello con l'orario: il segnale sopra vale in quei giorni e in quelle ore, fuori da lì no. Riguarda solo il segnale a cui è attaccato: non è l'orario di apertura di chiese, cimiteri, musei, officine o di una zona a traffico limitato."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/943.gif",
+      "name": "Divieto di sosta con pannello «7,30-19,00» (solo le ore, nessun simbolo)",
+      "explanation": "La sosta è vietata dalle 7,30 alle 19,00: il pannello limita il divieto a quella fascia oraria."
+    },
+    {
+      "type": "heading",
+      "text": "Solo le ore"
+    },
+    {
+      "type": "text",
+      "text": "Se il pannello porta solo le ore, il segnale vale tutti i giorni in quella fascia. Divieto di transito con «7,30-19,00»: dalle 7,30 alle 19 non si passa. Con il divieto di segnalazioni acustiche, in quelle ore il clacson non si usa, salvo pericolo immediato."
+    },
+    {
+      "type": "text",
+      "text": "Sotto un divieto l'orario non diventa un permesso: transito vietato ai pedoni o ai motocicli con «7,30-19,00» vuol dire che in quelle ore pedoni o moto non passano. «0-24» vuol dire tutta la giornata. Non sono ore di fari spenti né di targhe alterne."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/123.gif",
+      "name": "Pannelli di orario: «0-24» (A) e «7,30-19,00» (B), senza simboli",
+      "explanation": "Indicano le ore in cui vale il segnale a cui sono abbinati: «0-24» è l'intera giornata."
+    },
+    {
+      "type": "heading",
+      "text": "Croce o martelli"
+    },
+    {
+      "type": "text",
+      "text": "Davanti alle ore può esserci un simbolo. La croce indica i giorni festivi: il segnale vale solo nei festivi, nella fascia scritta. I due martelli incrociati indicano i giorni lavorativi: il segnale vale solo nei lavorativi, in quella fascia, non tutti i giorni e non nei festivi."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/124.gif",
+      "name": "Pannello dei giorni festivi (croce) «8,00-20,00»",
+      "explanation": "Limita la validità del segnale sotto cui è posto ai giorni e alla fascia oraria indicati sul pannello."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/125.gif",
+      "name": "Pannello dei giorni lavorativi (martelli incrociati) «8,00-20,00»",
+      "explanation": "Limita la validità del segnale sotto cui è posto ai giorni e alla fascia oraria indicati sul pannello."
+    },
+    {
+      "type": "text",
+      "text": "Divieto di sosta o di transito con la croce e «8-20»: vale nei festivi dalle 8 alle 20. Con i martelli vale nei lavorativi. Il camion nel cerchio rosso con i martelli vieta il transito agli autocarri oltre 3,5 t nei lavorativi, in quella fascia."
+    },
+    {
+      "type": "text",
+      "text": "Vale anche sotto i segnali blu. Percorso pedonale con la croce e «8-20»: nei festivi, in quelle ore, la strada è riservata ai soli pedoni; con la pista ciclabile ai soli ciclisti. Il parcheggio con la croce vale nei festivi, non tutti i giorni; con i martelli vale nei lavorativi ed è per tutti, non per il soccorso stradale."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Solo le ore: il segnale vale tutti i giorni in quella fascia.",
+        "Croce = festivi; martelli = lavorativi. Fuori da quei giorni e ore il segnale non vale.",
+        "Sotto un divieto l'orario dice quando è vietato, non quando è permesso."
+      ]
+    }
+  ]
+}

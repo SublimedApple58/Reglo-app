@@ -1,0 +1,407 @@
+{
+  "gate": "aula-gate-v1",
+  "chapterNumber": 6,
+  "checkedAt": "2026-12-18T21:35:48.331Z",
+  "contentHash": "4204dd83013be7930f5a6e6ca8df1f84e6fba8038cbb93447ae581f5115e0fc1",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "slides": 17,
+  "quotes": {
+    "found": 47,
+    "total": 47,
+    "items": [
+      {
+        "claim": "sc-servono",
+        "source": "reg-art-138",
+        "ref": "art. 138 c. 1",
+        "quote": "Le strisce longitudinali servono per separare i sensi di marcia o le corsie di marcia",
+        "textHash": "b4512b76b80d45f0b97450a6fc53b6502dec067f158349a4c1ef3cd0c7d7f7b4",
+        "found": true
+      },
+      {
+        "claim": "sm-continue-discontinue",
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 8",
+        "quote": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione.",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true
+      },
+      {
+        "claim": "sc-invalicabile",
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 3",
+        "quote": "Le continue, ad eccezione di quelle che delimitano le corsie di emergenza, indicano il limite invalicabile di una corsia di marcia o della carreggiata",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true
+      },
+      {
+        "claim": "sc-non-oltrepassare",
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 8",
+        "quote": "Le strisce longitudinali continue non devono essere oltrepassate",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true
+      },
+      {
+        "claim": "sc-dove",
+        "source": "reg-art-139",
+        "ref": "art. 139 c. 2",
+        "quote": "La striscia di separazione dei sensi di marcia deve essere continua … in prossimità delle intersezioni a raso … in prossimità degli attraversamenti pedonali e di quelli ciclabili … in prossimità di tratti stradali in cui la visibilità è ridotta, come nelle curve e sui dossi … in prossimità dei passaggi ferroviari a livello … in prossimità delle strettoie",
+        "textHash": "641e33d97bb3a371696778b301bdbcf72bbdc2e1954628efa05c0b7f3a7029ed",
+        "found": true
+      },
+      {
+        "claim": "sd-sorpasso",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 3",
+        "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso, superarlo rapidamente tenendosi da questo ad una adeguata distanza laterale e riportarsi a destra appena possibile",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "sc-doppia",
+        "source": "reg-art-139",
+        "ref": "art. 139 c. 6 lett. a",
+        "quote": "Due strisce affiancate continue devono essere tracciate per separare i sensi di marcia nei seguenti casi: a) nelle strade a carreggiata unica a due o più corsie per senso di marcia",
+        "textHash": "641e33d97bb3a371696778b301bdbcf72bbdc2e1954628efa05c0b7f3a7029ed",
+        "found": true
+      },
+      {
+        "claim": "sc-affiancata",
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 4",
+        "quote": "Una striscia longitudinale continua può affiancarne un'altra discontinua; in tal caso esse indicano ai conducenti, marcianti alla destra di quella discontinua, la possibilità di oltrepassarle.",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true
+      },
+      {
+        "claim": "sc-valicare",
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 8",
+        "quote": "È vietato valicare le strisce longitudinali continue, tranne che dalla parte dove è eventualmente affiancata una discontinua.",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true
+      },
+      {
+        "claim": "sd-delimitano",
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 3",
+        "quote": "le discontinue delimitano le corsie di marcia o la carreggiata",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true
+      },
+      {
+        "claim": "sd-oltrepassare",
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 8",
+        "quote": "le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true
+      },
+      {
+        "claim": "sd-cavallo",
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 10 lett. b",
+        "quote": "È vietata: a) la sosta sulle carreggiate … b) la circolazione sopra le strisce longitudinali, salvo che per il cambio di corsia",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true
+      },
+      {
+        "claim": "sm-prima-di-sorpassare",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 2",
+        "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: a) che la visibilità sia tale da consentire la manovra e che la stessa possa compiersi senza costituire pericolo o intralcio … d) che la strada sia libera per uno spazio tale da consentire la completa esecuzione del sorpasso, tenuto anche conto della differenza tra la propria velocità e quella dell'utente da sorpassare, nonché della presenza di utenti che sopraggiungono dalla direzione contraria",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "sm-curve",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 10",
+        "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "sm-corsia-sinistra",
+        "source": "cds-art-143",
+        "ref": "art. 143 c. 5",
+        "quote": "Salvo diversa segnalazione, quando una carreggiata è a due o più corsie per senso di marcia, si deve percorrere la corsia più libera a destra; la corsia o le corsie di sinistra sono riservate al sorpasso.",
+        "textHash": "d94d150fec19b71fb03e5f3edac5035eda2bc8bae521df13b9bebaeca77f0dfb",
+        "found": true
+      },
+      {
+        "claim": "mg-continue",
+        "source": "reg-art-141",
+        "ref": "art. 141 c. 2",
+        "quote": "Le strisce di margine sono continue in corrispondenza delle corsie di emergenza e delle banchine",
+        "textHash": "5fe079c5f2a6bc9f09343127bff1601dcb7e96fe7084cbc10b54e8ff7c1323f5",
+        "found": true
+      },
+      {
+        "claim": "mg-discontinue",
+        "source": "reg-art-141",
+        "ref": "art. 141 c. 3",
+        "quote": "Le strisce di margine sono discontinue in corrispondenza di una strada con obbligo di dare precedenza, di diramazioni, di corsie di accelerazione e decelerazione, di piazzole o zone di sosta e di passi carrabili",
+        "textHash": "5fe079c5f2a6bc9f09343127bff1601dcb7e96fe7084cbc10b54e8ff7c1323f5",
+        "found": true
+      },
+      {
+        "claim": "mg-margine-continua",
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 9",
+        "quote": "Le strisce di margine continue possono essere oltrepassate solo dai veicoli in attività di servizio di pubblico interesse e dai veicoli che debbono effettuare una sosta di emergenza.",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true
+      },
+      {
+        "claim": "mg-emergenza",
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 15",
+        "quote": "CORSIA DI EMERGENZA: corsia, adiacente alla carreggiata, destinata alle soste di emergenza, al transito dei veicoli di soccorso ed, eccezionalmente, al movimento dei pedoni",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true
+      },
+      {
+        "claim": "mg-guasto",
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 5",
+        "quote": "fuorché in situazioni d'emergenza dovute a malessere degli occupanti del veicolo o ad inefficienza del veicolo medesimo; in tali casi, il veicolo deve essere portato nel più breve tempo possibile sulla corsia per la sosta di emergenza",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true
+      },
+      {
+        "claim": "mg-ingorgo",
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 4",
+        "quote": "In caso di ingorgo è consentito transitare sulla corsia per la sosta di emergenza al solo fine di uscire dall'autostrada a partire dal cartello di preavviso di uscita posto a cinquecento metri dallo svincolo.",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true
+      },
+      {
+        "claim": "cp-frecce-bianche",
+        "source": "reg-art-147",
+        "ref": "art. 147 c. 1",
+        "quote": "Sulle strade aventi un numero sufficiente di corsie per consentire la preselezione e l'attestamento dei veicoli in prossimità di una intersezione, le corsie da riservare a determinate manovre, devono essere contrassegnate a mezzo di frecce direzionali di colore bianco.",
+        "textHash": "d2267dad3df820a903c76b41366a5066307f725389a635bc2966d4cc98b0e43e",
+        "found": true
+      },
+      {
+        "claim": "cp-tipi",
+        "source": "reg-art-147",
+        "ref": "art. 147 c. 2",
+        "quote": "freccia destra per le corsie specializzate per la svolta a destra … freccia a destra abbinata a freccia diritta per le corsie specializzate per la svolta a destra e l'attraversamento diretto dell'intersezione; e) freccia a sinistra abbinata a freccia diritta per le corsie specializzate per la svolta a sinistra e l'attraversamento diretto dell'intersezione",
+        "textHash": "d2267dad3df820a903c76b41366a5066307f725389a635bc2966d4cc98b0e43e",
+        "found": true
+      },
+      {
+        "claim": "cp-continue-prima-arresto",
+        "source": "reg-art-140",
+        "ref": "art. 140 c. 4",
+        "quote": "Nelle zone di attestamento, in prossimità delle intersezioni, le strisce di separazione delle corsie di marcia devono essere con- tinue, nel tratto immediatamente precedente la striscia di arresto, per una lunghezza minima di 30 m.",
+        "textHash": "21d8d4b4da51b3b4aa19786c7fae6fbbef6987d3ffecc5d15f25b4e95626f06a",
+        "found": true
+      },
+      {
+        "claim": "cp-oltrepassare",
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 8",
+        "quote": "Le strisce longitudinali continue non devono essere oltrepassate; le discontinue possono essere oltrepassate sempre che siano rispettate tutte le altre norme di circolazione.",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true
+      },
+      {
+        "claim": "sg-strisce-guida",
+        "source": "reg-art-143",
+        "ref": "art. 143 c. 1",
+        "quote": "Le strisce di guida sulle intersezioni sono del tipo \"g\", di cui alla tabella dell'articolo 138, comma 3, sono curve, discontinue, di colore bianco e possono essere tracciate nelle aree di intersezione per guidare i veicoli in manovra secondo una corretta traiettoria",
+        "textHash": "afc4177e36809b646fb31c4aafdf82eb25c5b9ad41a5617820b9b8b49484fd93",
+        "found": true
+      },
+      {
+        "claim": "sg-isole-segnale",
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 1, 2",
+        "quote": "I segnali orizzontali, tracciati sulla strada … I segnali orizzontali si dividono in: … isole di traffico o di presegnalamento di ostacoli entro la carreggiata",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true
+      },
+      {
+        "claim": "sg-zebrature",
+        "source": "reg-art-150",
+        "ref": "art. 150 c. 1, 2",
+        "quote": "Le isole di traffico a raso sulla pavimentazione ed i triangoli di presegnalamento delle isole di traffico in rilievo devono essere evidenziati mediante zebrature … Le strisce delle zebrature devono essere di colore bianco, inclinate di almeno 45 rispetto alla corsia di marcia",
+        "textHash": "0ef22423f99f8242c95585614e8f752ab31002ce1c34087c0d1a4445b11ef073",
+        "found": true
+      },
+      {
+        "claim": "la-continua-dove",
+        "source": "reg-art-144",
+        "ref": "art. 144 c. 1",
+        "quote": "Le strisce trasversali, o linee di arresto, sono continue o dis- continue e di colore bianco; quelle continue hanno larghezza minima di 50 cm e vanno usate in corrispondenza delle intersezioni semaforizzate, degli attraversamenti pedonali semaforizzati ed in presenza del segnale FERMARSI E DARE PRECEDENZA",
+        "textHash": "0ce1bd9dd9caf7466babcbb1780e8ea66b701012182632577738f913ab4fde89",
+        "found": true
+      },
+      {
+        "claim": "la-obbligo",
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 5",
+        "quote": "Una striscia trasversale continua indica il limite prima del quale il conducente ha l'obbligo di arrestare il veicolo per rispettare le prescrizioni semaforiche o il segnale di \"fermarsi e dare precedenza\"",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true
+      },
+      {
+        "claim": "la-stop",
+        "source": "reg-art-148",
+        "ref": "art. 148 c. 8",
+        "quote": "In presenza del segnale verticale FERMARSI E DARE PRECEDENZA, la linea di arresto deve essere integrata con l'iscrizione STOP sulla pavimentazione",
+        "textHash": "f67c827c258495eae6029727a607608a6679108a4bd49885b199fbc461525d45",
+        "found": true
+      },
+      {
+        "claim": "la-dare-precedenza",
+        "source": "reg-art-144",
+        "ref": "art. 144 c. 1, 4",
+        "quote": "quelle discontinue vanno usate in presenza del segnale DARE PRECEDENZA … La linea di arresto, in presenza del segnale DARE PRECEDENZA, è costituita da una serie di triangoli bianchi",
+        "textHash": "0ce1bd9dd9caf7466babcbb1780e8ea66b701012182632577738f913ab4fde89",
+        "found": true
+      },
+      {
+        "claim": "sp-zebrature",
+        "source": "reg-art-145",
+        "ref": "art. 145 c. 1",
+        "quote": "Gli attraversamenti pedonali sono evidenziati sulla carreggiata mediante zebrature con strisce bianche parallele alla direzione di marcia dei veicoli",
+        "textHash": "2163e1f4a924ab273c12373c0ee0da62b4517b771ee73d43bb6f8b097bbbd5d5",
+        "found": true
+      },
+      {
+        "claim": "sp-precedenza",
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 11",
+        "quote": "In corrispondenza degli attraversamenti pedonali i conducenti dei veicoli devono dare la precedenza ai pedoni che si accingono ad attraversare la strada o che hanno iniziato l'attraversamento",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true
+      },
+      {
+        "claim": "sp-zigzag",
+        "source": "reg-art-145",
+        "ref": "art. 145 c. 4",
+        "quote": "Sulle strade ove è consentita la sosta, per migliorare la visibilità, da parte dei conducenti, nei confronti dei pedoni che si accingono ad impegnare la carreggiata, gli attraversamenti pedonali possono essere preceduti, nel verso di marcia dei veicoli, da una striscia gialla a zig zag … Su tale striscia è vietata la sosta",
+        "textHash": "2163e1f4a924ab273c12373c0ee0da62b4517b771ee73d43bb6f8b097bbbd5d5",
+        "found": true
+      },
+      {
+        "claim": "ss-colori",
+        "source": "reg-art-148",
+        "ref": "art. 148 c. 4",
+        "quote": "Le iscrizioni devono essere di colore bianco, eccettuate le parole BUS, TRAM e TAXI, che devono essere di colore giallo.",
+        "textHash": "f67c827c258495eae6029727a607608a6679108a4bd49885b199fbc461525d45",
+        "found": true
+      },
+      {
+        "claim": "ss-pl",
+        "source": "reg-art-148",
+        "ref": "art. 148 c. 10",
+        "quote": "In prossimità dei passaggi ferroviari a livello deve essere tracciata, ad integrazione dei segnali verticali, su ciascuna corsia in approccio al passaggio una CROCE DI SANT'ANDREA integrata dalle lettere PL; il colore di tali segnali è bianco",
+        "textHash": "f67c827c258495eae6029727a607608a6679108a4bd49885b199fbc461525d45",
+        "found": true
+      },
+      {
+        "claim": "ss-ottico",
+        "source": "reg-art-179",
+        "ref": "art. 179 c. 1 e 2",
+        "quote": "si possono adottare sistemi di rallentamento della velocità costituiti da bande trasversali ad effetto ottico … I sistemi di rallentamento ad effetto ottico sono realizzati mediante applicazione in serie di almeno 4 strisce bianche rifrangenti con larghezza crescente nel senso di marcia e distanziamento decrescente.",
+        "textHash": "94bd0671021d5e5880e712d7bf9cecdc296654aafdf0e147e6ab830900208900",
+        "found": true
+      },
+      {
+        "claim": "fb-dossi",
+        "source": "reg-art-179",
+        "ref": "art. 179 c. 4",
+        "quote": "Sulle strade dove vige un limite di velocità inferiore o uguale ai 50 km/h si possono adottare dossi artificiali evidenziati mediante zebrature gialle e nere parallele alla direzione di marcia",
+        "textHash": "94bd0671021d5e5880e712d7bf9cecdc296654aafdf0e147e6ab830900208900",
+        "found": true
+      },
+      {
+        "claim": "fb-strisce",
+        "source": "reg-art-151",
+        "ref": "art. 151 c. 1",
+        "quote": "Le strisce di delimitazione della fermata dei veicoli in servizio di trasporto pubblico collettivo di linea sono costituite da una striscia longitudinale gialla discontinua, posta ad una distanza minima di 2,70 m dal marciapiede o dalla striscia di margine continua, e da due strisce trasversali gialle continue",
+        "textHash": "02c2f0d8d7c7504603bb5bfd868f72a1abacd5d0d904c4d955d203dc2253a3ec",
+        "found": true
+      },
+      {
+        "claim": "fb-bus",
+        "source": "reg-art-151",
+        "ref": "art. 151 c. 4",
+        "quote": "Sulla pavimentazione all'interno della zona di fermata deve essere apposta l'iscrizione BUS.",
+        "textHash": "02c2f0d8d7c7504603bb5bfd868f72a1abacd5d0d904c4d955d203dc2253a3ec",
+        "found": true
+      },
+      {
+        "claim": "fb-tre-parti",
+        "source": "reg-art-151",
+        "ref": "art. 151 c. 2",
+        "quote": "La zona di fermata è suddivisa in tre parti: la prima e l'ultima di lunghezza pari a 12 m, necessarie per l'effettuazione delle manovre di accostamento al marciapiede e di reinserimento nel flusso di traffico da parte del veicolo",
+        "textHash": "02c2f0d8d7c7504603bb5bfd868f72a1abacd5d0d904c4d955d203dc2253a3ec",
+        "found": true
+      },
+      {
+        "claim": "fb-zigzag",
+        "source": "reg-art-151",
+        "ref": "art. 151 c. 3",
+        "quote": "La prima e l'ultima parte possono essere evidenziate mediante tracciamento di una striscia gialla a zig zag",
+        "textHash": "02c2f0d8d7c7504603bb5bfd868f72a1abacd5d0d904c4d955d203dc2253a3ec",
+        "found": true
+      },
+      {
+        "claim": "fb-no-sosta",
+        "source": "reg-art-151",
+        "ref": "art. 151 c. 5",
+        "quote": "Nelle zone di fermata è vietata la sosta dei veicoli.",
+        "textHash": "02c2f0d8d7c7504603bb5bfd868f72a1abacd5d0d904c4d955d203dc2253a3ec",
+        "found": true
+      },
+      {
+        "claim": "fb-stalli-colori",
+        "source": "reg-art-149",
+        "ref": "art. 149 c. 3",
+        "quote": "I colori delle strisce di delimitazione degli stalli di sosta sono: a) bianco per gli stalli di sosta non a pagamento; b) azzurro per gli stalli di sosta a pagamento; c) giallo per gli stalli di sosta riservati.",
+        "textHash": "f0a1ddea351b8d16c559bf0a6dfc2df7a1b6e0cdf323dfbac1c70670a651bced",
+        "found": true
+      },
+      {
+        "claim": "fb-invalidi",
+        "source": "reg-art-149",
+        "ref": "art. 149 c. 5",
+        "quote": "Gli stalli di sosta riservati alle persone invalide devono essere delimitati da strisce gialle e contrassegnati sulla pavimentazione dall'apposito simbolo; devono, inoltre, essere affiancati da uno spazio libero necessario per consentire l'apertura dello sportello del veicolo nonché la manovra di entrata e di uscita dal veicolo",
+        "textHash": "f0a1ddea351b8d16c559bf0a6dfc2df7a1b6e0cdf323dfbac1c70670a651bced",
+        "found": true
+      },
+      {
+        "claim": "bg-divieto-sosta",
+        "source": "reg-art-152",
+        "ref": "art. 152 c. 3",
+        "quote": "Tratti di strada lungo i quali la sosta è vietata possono essere indicati con segni orizzontali consistenti in segmenti alternati di colore giallo e nero tracciati sulla faccia verticale del ciglio del marciapiede o della parete che delimita la strada",
+        "textHash": "8cd44498d592187edd8cdeeefaac8497f4d0d4bc5b10d0be13089eb140497fd4",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 62,
+    "total": 62,
+    "notSupported": []
+  },
+  "warnings": [],
+  "failures": [],
+  "verifierUsage": {
+    "calls": 2,
+    "inputTokens": 36682,
+    "outputTokens": 4732,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2412
+  }
+}

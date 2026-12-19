@@ -1,0 +1,177 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "sosta-dove-e-vietata-anche-la-fermata",
+  "checkedAt": "2026-12-18T23:53:38.099Z",
+  "blocksHash": "9a6261364f1869d656e2afbaf4e6e45b0ae88a41c72414869e918918d2078273",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 33,
+    "total": 33,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 15,
+    "total": 15,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. b",
+        "quote": "il segnale DIVIETO DI FERMATA (fig. II.75). Deve essere usato per indicare i luoghi dove in assenza di iscrizioni integrative sono vietate in permanenza la sosta e la fermata e, comunque, qualsiasi momentaneo arresto volontario del veicolo.",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "fv-divieto-fermata"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. a",
+        "quote": "il segnale DIVIETO DI SOSTA (fig. II.74). Deve essere usato per indicare i luoghi dove è stato disposto il divieto di sosta dei veicoli",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "fv-divieto-sosta"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. b",
+        "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata. Durante la fermata, che non deve comunque arrecare intralcio alla circolazione",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "fv-fermata-def"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. e",
+        "quote": "il segnale PASSO CARRABILE (fig. II.78). Indica la zona per l'accesso dei veicoli alle proprietà laterali, in corrispondenza della quale vige , in permanenza, il divieto di sosta",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "fv-passo-carrabile"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 1 lett. a-b",
+        "quote": "La fermata e la sosta sono vietate: a) in corrispondenza o in prossimità dei passaggi a livello e sui binari di linee ferroviarie o tramviarie o così vicino ad essi da intralciarne la marcia; b) nelle gallerie, nei sottovia, sotto i sovrapassaggi, sotto i fornici e i portici, salvo diversa segnalazione",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "fv-binari-gallerie"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 1 lett. c",
+        "quote": "La fermata e la sosta sono vietate: … c) sui dossi e nelle curve e, fuori dei centri abitati e sulle strade urbane di scorrimento, anche in loro prossimità",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "fv-dossi-curve"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 1 lett. d",
+        "quote": "La fermata e la sosta sono vietate: … d) in prossimità e in corrispondenza di segnali stradali verticali e semaforici in modo da occultarne la vista, nonché in corrispondenza dei segnali orizzontali di preselezione e lungo le corsie di canalizzazione",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "fv-segnali"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 1 lett. e-f",
+        "quote": "La fermata e la sosta sono vietate: … e) fuori dei centri abitati, sulla corrispondenza e in prossimità delle aree di intersezione; f) nei centri abitati, sulla corrispondenza delle aree di intersezione e in prossimità delle stesse a meno di 5 metri dal prolungamento del bordo più vicino della carreggiata trasversale, salvo diversa segnalazione",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "fv-incroci"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 1 lett. g-h",
+        "quote": "La fermata e la sosta sono vietate: … g) sui passaggi e attraversamenti pedonali e sui passaggi per ciclisti, nonché sulle piste ciclabili e agli sbocchi delle medesime; h) sui marciapiedi, salvo diversa segnalazione",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "fv-pedoni-bici"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 2 lett. a, c, e, n, o",
+        "quote": "La sosta di un veicolo è inoltre vietata: a) allo sbocco dei passi carrabili; … c) in seconda fila, salvo che si tratti di veicoli a due ruote; … e) sulle aree destinate al mercato e ai veicoli per il carico e lo scarico di cose, nelle ore stabilite; … n) davanti ai cassonetti dei rifiuti urbani o contenitori analoghi; o) limitatamente alle ore di esercizio, in corrispondenza dei distributori di carburante ubicati sulla sede stradale",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "fv-solo-sosta"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 2",
+        "quote": "Salvo diversa segnalazione, ovvero nel caso previsto dal comma 4, in caso di fermata o di sosta il veicolo deve essere collocato il più vicino possibile al margine destro della carreggiata",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "fv-margine"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 4",
+        "quote": "Nelle strade urbane a senso unico di marcia la sosta è consentita anche lungo il margine sinistro della carreggiata, purché rimanga spazio sufficiente al transito almeno di una fila di veicoli",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "fv-senso-unico"
+      },
+      {
+        "index": 1012,
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 5",
+        "quote": "Sulle carreggiate, sulle rampe e sugli svincoli è vietato sostare o solo fermarsi, fuorché in situazioni d'emergenza dovute a malessere degli occupanti del veicolo o ad inefficienza del veicolo medesimo",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true,
+        "claim": "fv-autostrada"
+      },
+      {
+        "index": 1013,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 13",
+        "quote": "CORSIA DI ACCELERAZIONE: corsia specializzata per consentire ed agevolare l'ingresso ai veicoli sulla carreggiata.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "fv-accelerazione"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "le norme che regolano la circolazione stradale",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 17,
+    "total": 17,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2577 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 27114,
+    "outputTokens": 5295,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2019
+  }
+}

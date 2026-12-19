@@ -1,0 +1,184 @@
+{
+  "topicSlug": "attraversamenti-aree-pedonali-e-ztl",
+  "chapterNumber": 8,
+  "title": "Attraversamenti, aree pedonali e zone a traffico limitato",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 88, 135, 146; CdS artt. 3, 40, 148, 191 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 08037, 08046, 08026, 08027 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "aaz-pedonale",
+      "text": "Il segnale attraversamento pedonale indica un attraversamento pedonale non regolato da semaforo e non posto a un incrocio.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 3",
+      "quote": "Il segnale ATTRAVERSAMENTO PEDONALE (fig. II.303) localizza un attraversamento pedonale non regolato da impianto semaforico e non in corrispondenza di intersezioni."
+    },
+    {
+      "id": "aaz-pedonale-dove",
+      "text": "Il segnale attraversamento pedonale va posto ai due lati della carreggiata, in corrispondenza dell'attraversamento.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 3",
+      "quote": "Il segnale ATTRAVERSAMENTO PEDONALE (fig. II.303) … va posto ai due lati della carreggiata, in corrispondenza dell'attraversamento"
+    },
+    {
+      "id": "aaz-pedonale-preavviso",
+      "text": "Sulle strade extraurbane e su quelle urbane di scorrimento il segnale attraversamento pedonale è preceduto dal segnale di pericolo che fa da preavviso.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 3",
+      "quote": "Il segnale ATTRAVERSAMENTO PEDONALE (fig. II.303) … Sulle strade extraurbane e su quelle urbane di scorrimento deve essere preceduto dal segnale di pericolo di cui alla figura II.13 con funzione di preavviso."
+    },
+    {
+      "id": "aaz-pericolo-pedoni",
+      "text": "Il segnale di pericolo attraversamento pedonale presegnala un passaggio di pedoni.",
+      "source": "reg-art-88",
+      "ref": "art. 88 c. 2",
+      "quote": "Il segnale ATTRAVERSAMENTO PEDONALE (fig. II.13) deve essere usato per presegnalare un passaggio di pedoni"
+    },
+    {
+      "id": "aaz-dare-pedoni",
+      "text": "Dove il traffico non è regolato da agenti o semafori, i conducenti devono dare la precedenza, rallentando e fermandosi, ai pedoni che transitano sugli attraversamenti pedonali.",
+      "source": "cds-art-191",
+      "ref": "art. 191 c. 1",
+      "quote": "Quando il traffico non è regolato da agenti o da semafori, i conducenti devono dare la precedenza, rallentando gradualmente e fermandosi, ai pedoni che transitano sugli attraversamenti pedonali o si trovano nelle loro immediate prossimità."
+    },
+    {
+      "id": "aaz-sorpasso",
+      "text": "È vietato sorpassare un veicolo che si è fermato o ha rallentato a un attraversamento pedonale per far attraversare i pedoni.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 13",
+      "quote": "È vietato il sorpasso … di un veicolo che si sia arrestato o abbia rallentato in corrispondenza di un attraversamento pedonale per consentire ai pedoni di attraversare la carreggiata."
+    },
+    {
+      "id": "aaz-ciclabile",
+      "text": "Il segnale attraversamento ciclabile indica il punto in cui una pista ciclabile attraversa la carreggiata, segnato da strisce sulla strada, ed è sempre posto in corrispondenza dell'attraversamento.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 15",
+      "quote": "Il segnale ATTRAVERSAMENTO CICLABILE (fig. II.324) localizza un attraversamento della carreggiata da parte di una pista ciclabile, contraddistinta da apposita segnaletica orizzontale. … È sempre disposto in corrispondenza dell'attraversamento."
+    },
+    {
+      "id": "aaz-ciclabile-strisce",
+      "text": "Gli attraversamenti ciclabili sono segnati sulla carreggiata da due strisce bianche discontinue.",
+      "source": "reg-art-146",
+      "ref": "art. 146 c. 2",
+      "quote": "Gli attraversamenti ciclabili sono evidenziati sulla carreggiata mediante due strisce bianche discontinue"
+    },
+    {
+      "id": "aaz-dare-ciclisti",
+      "text": "Agli attraversamenti ciclabili i conducenti devono dare la precedenza ai ciclisti, come fanno con i pedoni sulle strisce pedonali.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 11",
+      "quote": "In corrispondenza degli attraversamenti pedonali i conducenti dei veicoli devono dare la precedenza ai pedoni che si accingono ad attraversare la strada o che hanno iniziato l'attraversamento; analogo comportamento devono tenere i conducenti dei veicoli nei confronti dei ciclisti in corrispondenza degli attraversamenti ciclabili."
+    },
+    {
+      "id": "aaz-area-pedonale",
+      "text": "Il segnale area pedonale indica l'inizio della zona vietata alla circolazione dei veicoli; può contenere deroghe per le biciclette, per i veicoli al servizio di persone invalide o altre deroghe scritte nel pannello integrativo.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 13",
+      "quote": "Il segnale AREA PEDONALE (fig. II.320) indica l'inizio della zona interdetta alla circolazione dei veicoli; può contenere deroghe per i velocipedi, per i veicoli al servizio di persone invalide con limitate capacità motorie od altre deroghe, limitazioni od eccezioni riportate su pannello integrativo."
+    },
+    {
+      "id": "aaz-area-emergenza",
+      "text": "Nell'area pedonale possono circolare i veicoli in servizio di emergenza, le biciclette e i veicoli al servizio di persone con limitate o impedite capacità motorie.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 2",
+      "quote": "Area pedonale: zona interdetta alla circolazione dei veicoli, salvo quelli in servizio di emergenza, i velocipedi e i veicoli al servizio di persone con limitate o impedite capacità motorie"
+    },
+    {
+      "id": "aaz-ztl",
+      "text": "Il segnale zona a traffico limitato indica l'inizio dell'area in cui l'accesso e la circolazione sono limitati nel tempo o a particolari categorie di veicoli; all'uscita c'è il segnale di fine.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 14",
+      "quote": "Il segnale ZONA A TRAFFICO LIMITATO (fig. II.322/a) indica l'inizio dell'area in cui l'accesso e la circolazione sono limitati nel tempo o a particolari categorie di veicoli. All'uscita viene posto il segnale FINE ZONA A TRAFFICO LIMITATO (fig. II.322/b)."
+    },
+    {
+      "id": "aaz-ztl-def",
+      "text": "Nella zona a traffico limitato l'accesso e la circolazione dei veicoli sono limitati a ore prestabilite o a particolari categorie di utenti e di veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 54",
+      "quote": "ZONA A TRAFFICO LIMITATO: area in cui l'accesso e la circolazione veicolare sono limitati ad ore prestabilite o a particolari categorie di utenti e di veicoli."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il quadrato blu con il pedone che cammina sulle strisce non è un pericolo da lontano: ti dice che le strisce sono proprio lì, nel punto in cui si trova il cartello. È un attraversamento pedonale senza semaforo e fuori dagli incroci."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/218.gif",
+      "name": "Attraversamento pedonale (quadrato blu, pedone sulle strisce)",
+      "explanation": "Le strisce pedonali sono qui: è un attraversamento senza semaforo e non a un incrocio, e chi guida dà la precedenza ai pedoni che attraversano."
+    },
+    {
+      "type": "heading",
+      "text": "Le strisce pedonali"
+    },
+    {
+      "type": "text",
+      "text": "Il cartello sta ai due lati della strada, all'altezza delle strisce, non 150 metri prima. Fuori città e sulle strade urbane di scorrimento lo annuncia prima il triangolo di pericolo con il pedone: il quadrato blu viene dopo. Non indica un sottopassaggio né una scuola, e non lo trovi verde in autostrada, dove non ci sono pedoni."
+    },
+    {
+      "type": "text",
+      "text": "Se un pedone sta attraversando o è lì vicino, rallenti e ti fermi per farlo passare. Se l'auto davanti o di fianco a te si è fermata o ha rallentato per i pedoni, non la sorpassi: dietro di lei può sbucare qualcuno."
+    },
+    {
+      "type": "heading",
+      "text": "L'attraversamento ciclabile"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/236.gif",
+      "name": "Attraversamento ciclabile (quadrato blu, ciclista in bicicletta)",
+      "explanation": "Qui una pista ciclabile attraversa la carreggiata: chi guida dà la precedenza ai ciclisti che passano sulle strisce dell'attraversamento."
+    },
+    {
+      "type": "text",
+      "text": "È il punto in cui una pista ciclabile taglia la strada. Il cartello sta proprio lì, insieme alle strisce bianche tratteggiate per terra. Vai piano e dai la precedenza ai ciclisti che attraversano. Non è il segnale di una pista ciclabile, non vieta niente ai ciclisti né agli altri veicoli e non obbliga i ciclisti a fermarsi per te."
+    },
+    {
+      "type": "heading",
+      "text": "Area pedonale e ZTL"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/186.gif",
+      "name": "Area pedonale (pedone su cerchio blu; pannello «eccetto»: invalidi, emergenza, merci autorizzate a orari)",
+      "explanation": "Da qui inizia la zona vietata ai veicoli; il pannello dice quali veicoli possono entrare lo stesso, come quelli per persone invalide o di emergenza."
+    },
+    {
+      "type": "text",
+      "text": "L'area pedonale è vietata ai veicoli. Il pannello sotto elenca chi può entrare lo stesso: i veicoli per persone invalide, i mezzi di emergenza, i furgoni per il carico e scarico merci in certi orari. Non è un'area riservata solo agli invalidi, né un posto di polizia o un mercato."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/187.gif",
+      "name": "Zona a traffico limitato (cerchio rosso; pannello: veicoli vietati, eccetto invalidi, emergenza, merci a orari)",
+      "explanation": "Da qui inizia la zona in cui l'accesso e la circolazione sono limitati in certi orari o a certe categorie di veicoli, elencate nel pannello."
+    },
+    {
+      "type": "text",
+      "text": "Nella ZTL entrano solo alcune categorie di veicoli, o solo in certe ore: il pannello dice quali. Non è vietata a tutti, non è riservata ai soli residenti e non è un'area pedonale né un senso unico. All'uscita trovi il segnale di fine."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Il quadrato blu con il pedone sta sulle strisce; il triangolo di pericolo lo annuncia prima.",
+        "Non sorpassare chi si è fermato per far passare i pedoni.",
+        "Sull'attraversamento ciclabile sei tu a dare la precedenza ai ciclisti.",
+        "Area pedonale e ZTL: chi può entrare lo leggi nel pannello sotto."
+      ]
+    }
+  ]
+}

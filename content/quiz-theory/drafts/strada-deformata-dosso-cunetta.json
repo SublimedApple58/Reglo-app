@@ -2,8 +2,8 @@
   "topicSlug": "strada-deformata-dosso-cunetta",
   "chapterNumber": 2,
   "title": "Strada deformata, dosso e cunetta",
-  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
-  "inputs": "Regolamento artt. 31, 81, 84, 85, 179; CdS artt. 141, 148, 154, 158 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; le domande ministeriali dei codici 02001–02006 per la condotta di guida senza norma. Nessuna spiegazione di terzi.",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 31, 81, 84, 85, 179; CdS artt. 141, 148, 154, 158 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 02001–02006 per la condotta senza norma. Nessuna spiegazione di terzi.",
   "basis": "law",
   "programRefs": [
     {
@@ -17,32 +17,136 @@
       "quote": "tenuta di strada in diverse condizioni sia atmosferiche sia della strada"
     }
   ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sd-triangolo",
+      "text": "I segnali di pericolo sono un triangolo equilatero con un vertice verso l'alto.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 1",
+      "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto."
+    },
+    {
+      "id": "sd-150-metri",
+      "text": "I segnali di pericolo si installano, di norma, a 150 metri dal punto in cui inizia il pericolo.",
+      "source": "reg-art-81",
+      "ref": "art. 81 c. 7",
+      "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato."
+    },
+    {
+      "id": "sd-deformata",
+      "text": "Il segnale strada deformata presegnala un tratto di strada in cattivo stato o con pavimentazione irregolare.",
+      "source": "reg-art-85",
+      "ref": "art. 85 c. 1",
+      "quote": "Il segnale STRADA DEFORMATA (fig. II.1) deve essere usato per presegnalare un tratto di strada in cattivo stato o con pavimentazione irregolare."
+    },
+    {
+      "id": "sd-abbinamento",
+      "text": "Se un segnale di pericolo sta sullo stesso sostegno di un segnale di prescrizione, il segnale di pericolo va sopra.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 7",
+      "quote": "In caso di abbinamento di un segnale di pericolo con un segnale di prescrizione sullo stesso sostegno, il primo deve essere sempre al di sopra del secondo."
+    },
+    {
+      "id": "sd-cantiere",
+      "text": "Nel segnalamento dei cantieri, se ne ricorrono i motivi, si devono usare anche il segnale strada deformata e gli altri segnali di pericolo necessari, sempre con fondo giallo.",
+      "source": "reg-art-31",
+      "ref": "art. 31 c. 1 e 4",
+      "quote": "nel tratto di strada che precede un cantiere o una zona di lavoro … Se ne ricorrono i motivi e le condizioni, devono essere utilizzati anche i seguenti segnali: … c) strada deformata (fig. II.389) … f) altri segnali di pericolo ritenuti necessari sempre con colore di fondo giallo"
+    },
+    {
+      "id": "sd-estesa",
+      "text": "Se il pericolo riguarda un tratto di lunghezza definita, come una carreggiata dissestata, la lunghezza si indica con il pannello ESTESA.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 5",
+      "quote": "Se il segnale è utilizzato per indicare un pericolo esteso su un tratto di strada di lunghezza definita (es.: serie di curve pericolose, carreggiata dissestata, lavori sulla strada, ecc.) quest'ultima deve essere indicata con pannello integrativo ESTESA (modello II.2)."
+    },
+    {
+      "id": "sd-distanza",
+      "text": "Se il segnale non può stare alla distanza stabilita, un pannello indica la distanza effettiva dal pericolo.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 3",
+      "quote": "Nei casi in cui non sia possibile rispettare la distanza di posizionamento stabilita dall'articolo 81, comma 7, il segnale deve essere integrato con il pannello modello II.1 indicante la effettiva distanza dal pericolo"
+    },
+    {
+      "id": "sd-velocita-strada",
+      "text": "Il conducente regola la velocità tenendo conto delle condizioni della strada.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico"
+    },
+    {
+      "id": "sd-dosso",
+      "text": "Il segnale dosso presegnala un'anomalia altimetrica convessa della strada che limita la visibilità.",
+      "source": "reg-art-85",
+      "ref": "art. 85 c. 2",
+      "quote": "Il segnale DOSSO (fig. II.2) deve essere usato per presegnalare una anomalia altimetrica convessa della strada che limita la visibilità."
+    },
+    {
+      "id": "sd-dossi-artificiali",
+      "text": "I dossi artificiali devono essere presegnalati.",
+      "source": "reg-art-179",
+      "ref": "art. 179 c. 5",
+      "quote": "I dossi artificiali possono essere posti in opera solo su strade residenziali … devono essere presegnalati"
+    },
+    {
+      "id": "sd-visibilita",
+      "text": "Nei tratti a visibilità limitata il conducente deve regolare la velocità.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata"
+    },
+    {
+      "id": "sd-fermata",
+      "text": "Fermata e sosta sono vietate sui dossi.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. c",
+      "quote": "La fermata e la sosta sono vietate: … c) sui dossi e nelle curve"
+    },
+    {
+      "id": "sd-inversione",
+      "text": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza dei dossi.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 6",
+      "quote": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle intersezioni, delle curve e dei dossi."
+    },
+    {
+      "id": "sd-sorpasso",
+      "text": "Il sorpasso è vietato in prossimità o in corrispondenza dei dossi, dove la visibilità è scarsa, salvo su strade a carreggiate separate, a senso unico o con almeno due corsie per senso segnate.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 10",
+      "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale."
+    },
+    {
+      "id": "sd-cunetta",
+      "text": "Il segnale cunetta presegnala un'anomalia altimetrica concava della strada.",
+      "source": "reg-art-85",
+      "ref": "art. 85 c. 3",
+      "quote": "Il segnale CUNETTA (fig.II.3) deve essere usato per presegnalare una anomalia altimetrica concava della strada."
+    }
+  ],
   "blocks": [
     {
       "type": "text",
-      "text": "Tre segnali avvisano che il piano della strada cambia: strada deformata, dosso e cunetta. Si somigliano, ma ognuno indica una cosa diversa e non si scambiano tra loro."
+      "text": "Strada deformata, dosso e cunetta ti avvisano che il piano della strada cambia. Sono segnali di pericolo: triangolo con la punta in alto, di norma 150 metri prima del punto. Non sono di prescrizione, di obbligo o di precedenza e da soli non vietano niente: ti dicono cosa trovi, tu rallenti."
     },
     {
-      "type": "rule",
-      "text": "Sono segnali di pericolo: hanno la forma di un triangolo equilatero con un vertice verso l'alto.",
-      "source": {
-        "source": "reg-art-84",
-        "ref": "Reg. art. 84 c. 1",
-        "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto."
-      }
+      "type": "sign",
+      "r2Key": "quiz/images/001.gif",
+      "name": "Strada deformata",
+      "explanation": "Ti avvisa di un tratto di strada in cattivo stato o con la pavimentazione irregolare: regola la velocità sulle condizioni della strada."
     },
     {
-      "type": "text",
-      "text": "Avvisano di un pericolo e basta: non sono segnali di prescrizione, di obbligo o di precedenza, e da soli non vietano niente (né il transito di alcun veicolo, né il sorpasso). I divieti vengono dalle regole del Codice, spiegate sotto per il dosso."
+      "type": "sign",
+      "r2Key": "quiz/images/002.gif",
+      "name": "Dosso",
+      "explanation": "Ti avvisa che la strada si alza a gobba e ti limita la visibilità: regola la velocità. Sul dosso non puoi fermarti né sostare."
     },
     {
-      "type": "rule",
-      "text": "Di norma i segnali di pericolo si mettono 150 metri prima del punto in cui inizia il pericolo.",
-      "source": {
-        "source": "reg-art-81",
-        "ref": "Reg. art. 81 c. 7",
-        "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato."
-      }
+      "type": "sign",
+      "r2Key": "quiz/images/003.gif",
+      "name": "Cunetta",
+      "explanation": "Ti avvisa che la strada si abbassa a conca: il contrario del dosso, che si alza a gobba."
     },
     {
       "type": "heading",
@@ -51,88 +155,26 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/001.gif",
-      "name": "Strada deformata"
-    },
-    {
-      "type": "rule",
-      "text": "Il segnale strada deformata presegnala un tratto di strada in cattivo stato o con pavimentazione irregolare.",
-      "source": {
-        "source": "reg-art-85",
-        "ref": "Reg. art. 85 c. 1",
-        "quote": "Il segnale STRADA DEFORMATA (fig. II.1) deve essere usato per presegnalare un tratto di strada in cattivo stato o con pavimentazione irregolare."
-      }
+      "name": "Strada deformata",
+      "explanation": "Ti avvisa di un tratto di strada in cattivo stato o con la pavimentazione irregolare: regola la velocità sulle condizioni della strada."
     },
     {
       "type": "text",
-      "text": "In pratica: strada dissestata, con il fondo irregolare. Non riguarda la pendenza: non indica salite, discese, dossi, cunette, curve o tratti a visibilità limitata."
+      "text": "Il fondo è rovinato: buche, pavimentazione irregolare, strada dissestata. Adegua la velocità al fondo, così non danneggi le sospensioni, tieni saldo il volante e prevedi che anche chi arriva di fronte possa sbandare. Con un rimorchio vai piano. La strada non è più stretta: resti nella tua corsia."
     },
     {
-      "type": "rule",
-      "text": "Se il pericolo si estende per un tratto di lunghezza definita, la lunghezza si indica con il pannello integrativo ESTESA.",
-      "source": {
-        "source": "reg-art-84",
-        "ref": "Reg. art. 84 c. 5",
-        "quote": "Se il segnale è utilizzato per indicare un pericolo esteso su un tratto di strada di lunghezza definita (es.: serie di curve pericolose, carreggiata dissestata, lavori sulla strada, ecc.) quest'ultima deve essere indicata con pannello integrativo ESTESA (modello II.2)."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Se il segnale non può essere messo alla distanza di posizionamento stabilita, un pannello integrativo indica la distanza effettiva dal pericolo.",
-      "source": {
-        "source": "reg-art-84",
-        "ref": "Reg. art. 84 c. 3",
-        "quote": "Nei casi in cui non sia possibile rispettare la distanza di posizionamento stabilita dall'articolo 81, comma 7, il segnale deve essere integrato con il pannello modello II.1 indicante la effettiva distanza dal pericolo"
-      }
+      "type": "text",
+      "text": "Spesso sotto c'è un limite di velocità. A fondo giallo segnala un cantiere. Un pannello con le frecce ai lati dei metri (estesa) dice quanto è lungo il tratto rovinato; i soli metri, senza frecce, dicono fra quanto comincia."
     },
     {
       "type": "image",
       "r2Key": "quiz/images/901.gif",
-      "caption": "Pannello ESTESA, con le frecce verso l'alto ai lati dei metri: il tratto deformato è lungo 380 m"
+      "caption": "Con le frecce: il tratto deformato è lungo 380 m"
     },
     {
       "type": "image",
       "r2Key": "quiz/images/902.gif",
-      "caption": "Pannello di distanza, solo i metri senza frecce: il pericolo inizia tra 320 m (non dice quanto è lungo)"
-    },
-    {
-      "type": "rule",
-      "text": "Un segnale di pericolo può stare sullo stesso sostegno di un segnale di prescrizione: il segnale di pericolo va sopra.",
-      "source": {
-        "source": "reg-art-84",
-        "ref": "Reg. art. 84 c. 7",
-        "quote": "In caso di abbinamento di un segnale di pericolo con un segnale di prescrizione sullo stesso sostegno, il primo deve essere sempre al di sopra del secondo."
-      }
-    },
-    {
-      "type": "text",
-      "text": "Il limite massimo di velocità è un segnale di prescrizione: per questo la strada deformata si trova spesso abbinata a un limite di velocità."
-    },
-    {
-      "type": "rule",
-      "text": "Nei cantieri stradali, se ne ricorrono i motivi e le condizioni, si usa anche il segnale strada deformata.",
-      "source": {
-        "source": "reg-art-31",
-        "ref": "Reg. art. 31 c. 4 lett. c",
-        "quote": "Se ne ricorrono i motivi e le condizioni, devono essere utilizzati anche i seguenti segnali: a) altri segnali di divieto ritenuti necessari e relativi segnali di fine divieto in funzione delle necessità derivanti dalle condizioni locali del cantiere stradale; b) mezzi di lavoro in azione (fig. II.388); c) strada deformata (fig. II.389);"
-      }
-    },
-    {
-      "type": "text",
-      "text": "Quando è a fondo giallo, la strada deformata è quella dei cantieri stradali (i segnali dei lavori hanno il fondo giallo)."
-    },
-    {
-      "type": "bullets",
-      "items": [
-        "Adegua la velocità alle condizioni del fondo stradale: moderala anche per evitare sollecitazioni e danni alle sospensioni.",
-        "Tieni saldamente il volante, per controllare possibili sbandamenti.",
-        "Prevedi che anche i veicoli che arrivano dal senso opposto possano sbandare.",
-        "Se trai un rimorchio, circola a velocità moderata.",
-        "Rallenta comunque, non solo se arrivano veicoli dal senso opposto; con scarsa visibilità rallenta ancora."
-      ]
-    },
-    {
-      "type": "quizTrap",
-      "text": "Strada deformata non significa carreggiata più stretta e non obbliga a circolare al centro della carreggiata: si resta al proprio posto, più piano e con il volante saldo. Non vieta il sorpasso."
+      "caption": "Senza frecce: il pericolo comincia fra 320 m"
     },
     {
       "type": "heading",
@@ -141,77 +183,16 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/002.gif",
-      "name": "Dosso"
-    },
-    {
-      "type": "rule",
-      "text": "Il segnale Dosso (fig. II.2) presegnala una anomalia altimetrica convessa della strada che limita la visibilità.",
-      "source": {
-        "source": "reg-art-85",
-        "ref": "Reg. art. 85 c. 2",
-        "quote": "Il segnale DOSSO (fig. II.2) deve essere usato per presegnalare una anomalia altimetrica convessa della strada che limita la visibilità."
-      }
+      "name": "Dosso",
+      "explanation": "Ti avvisa che la strada si alza a gobba e ti limita la visibilità: regola la velocità. Sul dosso non puoi fermarti né sostare."
     },
     {
       "type": "text",
-      "text": "Convessa vuol dire che la strada sale e poi scende: è una variazione di pendenza, una salita seguita da una discesa, e dalla salita non si vede cosa c'è oltre la cima. Il pericolo è la visibilità limitata. Non indica un ponte, una galleria, lavori in corso o una strada in cattivo stato."
-    },
-    {
-      "type": "rule",
-      "text": "I dossi artificiali devono essere presegnalati.",
-      "source": {
-        "source": "reg-art-179",
-        "ref": "Reg. art. 179 c. 5",
-        "quote": "I dossi artificiali possono essere posti in opera solo su strade residenziali, nei parchi pubblici e privati, nei residences, ecc.; possono essere installati in serie e devono essere presegnalati."
-      }
+      "text": "La strada sale e poi scende. Mentre sali non vedi cosa c'è oltre la cima: il pericolo è la visibilità limitata. Lo stesso segnale annuncia anche i dossi artificiali, quelli messi per far rallentare."
     },
     {
       "type": "text",
-      "text": "Per presegnalare i dossi artificiali si usa il segnale Dosso."
-    },
-    {
-      "type": "rule",
-      "text": "Il conducente deve regolare la velocità nei tratti di strada a visibilità limitata.",
-      "source": {
-        "source": "cds-art-141",
-        "ref": "CdS art. 141 c. 3",
-        "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata"
-      }
-    },
-    {
-      "type": "rule",
-      "text": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza dei dossi.",
-      "source": {
-        "source": "cds-art-154",
-        "ref": "CdS art. 154 c. 6",
-        "quote": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle intersezioni, delle curve e dei dossi."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Fermata e sosta sono vietate sui dossi (fuori dei centri abitati e sulle strade urbane di scorrimento anche in loro prossimità).",
-      "source": {
-        "source": "cds-art-158",
-        "ref": "CdS art. 158 c. 1 lett. c",
-        "quote": "La fermata e la sosta sono vietate: a) in corrispondenza o in prossimità dei passaggi a livello e sui binari di linee ferroviarie o tramviarie o così vicino ad essi da intralciarne la marcia; b) nelle gallerie, nei sottovia, sotto i sovrapassaggi, sotto i fornici e i portici, salvo diversa segnalazione; c) sui dossi e nelle curve e, fuori dei centri abitati e sulle strade urbane di scorrimento, anche in loro prossimità;"
-      }
-    },
-    {
-      "type": "text",
-      "text": "Il dosso è tutto il tratto, salita e discesa: inversione di marcia, fermata e sosta sono vietate sia sul tratto in salita sia sul tratto in discesa del dosso."
-    },
-    {
-      "type": "rule",
-      "text": "È vietato il sorpasso in prossimità o in corrispondenza dei dossi; è consentito solo se la strada è a due carreggiate separate, a senso unico, o con almeno due corsie per lo stesso senso di marcia e apposita segnaletica orizzontale.",
-      "source": {
-        "source": "cds-art-148",
-        "ref": "CdS art. 148 c. 10",
-        "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale."
-      }
-    },
-    {
-      "type": "text",
-      "text": "Il divieto di sorpasso nasce dalla scarsa visibilità: riguarda la salita, prima della cima, per esempio su una strada a doppio senso con due sole corsie. Nel tratto in discesa la visibilità è tornata e il sorpasso non è vietato per il dosso."
+      "text": "Modera la velocità. Su tutto il dosso, in salita e in discesa, non puoi fermarti, sostare né invertire la marcia. Il sorpasso è vietato in salita, dove non vedi, per esempio su una strada a doppio senso con due sole corsie. In discesa la vista torna."
     },
     {
       "type": "heading",
@@ -220,33 +201,24 @@
     {
       "type": "sign",
       "r2Key": "quiz/images/003.gif",
-      "name": "Cunetta"
-    },
-    {
-      "type": "rule",
-      "text": "Il segnale Cunetta presegnala una anomalia altimetrica concava della strada.",
-      "source": {
-        "source": "reg-art-85",
-        "ref": "Reg. art. 85 c. 3",
-        "quote": "Il segnale CUNETTA (fig.II.3) deve essere usato per presegnalare una anomalia altimetrica concava della strada."
-      }
+      "name": "Cunetta",
+      "explanation": "Ti avvisa che la strada si abbassa a conca: il contrario del dosso, che si alza a gobba."
     },
     {
       "type": "text",
-      "text": "Concava è il contrario del dosso: la strada scende e poi risale, un tratto in discesa seguito da uno in salita. Non indica un dosso, una banchina cedevole, un restringimento della carreggiata o una strada in cattivo stato."
+      "text": "È il contrario del dosso: la strada scende e poi risale. In fondo si raccolgono acqua, fango e detriti, e con forti piogge può allagarsi. Rallenta anche se la vedi bene, per tenere il controllo e non rovinare le sospensioni, e stringi il volante."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
     },
     {
       "type": "bullets",
       "items": [
-        "Sul fondo della cunetta possono accumularsi acqua, fango e detriti: con forti piogge il tratto può allagarsi.",
-        "Modera la velocità: così mantieni il controllo del veicolo e non danneggi le sospensioni.",
-        "Tieni il volante con una presa più sicura.",
-        "Rallenta anche se la cunetta si vede bene, non solo se arrivano veicoli dal senso opposto."
+        "Deformata = fondo rovinato; dosso = sale e scende; cunetta = scende e risale. Nessuno dei tre annuncia curve, strettoie, ponti, gallerie o banchine cedevoli.",
+        "Sul dosso il sorpasso è vietato in salita, non in discesa. Strada deformata e cunetta non vietano il sorpasso.",
+        "Rallenta sempre, non solo quando arriva qualcuno di fronte."
       ]
-    },
-    {
-      "type": "quizTrap",
-      "text": "La cunetta non vieta il sorpasso, tanto meno su una strada a senso unico."
     }
   ]
 }

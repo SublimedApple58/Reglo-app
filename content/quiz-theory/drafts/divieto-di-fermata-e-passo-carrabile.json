@@ -1,0 +1,161 @@
+{
+  "topicSlug": "divieto-di-fermata-e-passo-carrabile",
+  "chapterNumber": 3,
+  "title": "Divieto di fermata e passo carrabile",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "D.P.R. 495/1992 artt. 83, 104, 120; CdS artt. 157, 158 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 03037, 03038, 03041 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "df-segnale",
+      "text": "Il segnale Divieto di fermata indica i luoghi dove, senza iscrizioni integrative, sono vietate in permanenza la sosta e la fermata e qualsiasi momentaneo arresto volontario del veicolo.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. b",
+      "quote": "il segnale DIVIETO DI FERMATA (fig. II.75). Deve essere usato per indicare i luoghi dove in assenza di iscrizioni integrative sono vietate in permanenza la sosta e la fermata e, comunque, qualsiasi momentaneo arresto volontario del veicolo."
+    },
+    {
+      "id": "df-fermata",
+      "text": "La fermata è la temporanea sospensione della marcia, anche dove la sosta non è ammessa, per far salire o scendere persone o per altre esigenze di brevissima durata.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. b",
+      "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata"
+    },
+    {
+      "id": "df-fermata-intralcio",
+      "text": "Durante la fermata, che non deve intralciare la circolazione, il conducente deve essere presente e pronto a ripartire.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. b",
+      "quote": "Durante la fermata, che non deve comunque arrecare intralcio alla circolazione, il conducente deve essere presente e pronto a riprendere la marcia"
+    },
+    {
+      "id": "df-arresto",
+      "text": "L'arresto è l'interruzione della marcia dovuta alle esigenze della circolazione.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. a",
+      "quote": "per arresto si intende l'interruzione della marcia del veicolo dovuta ad esigenze della circolazione"
+    },
+    {
+      "id": "df-urbane",
+      "text": "Lungo le strade urbane, senza iscrizioni integrative, il divieto di sosta vale dalle 8 alle 20.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. a",
+      "quote": "Lungo le strade urbane, in assenza di iscrizioni integrative, indica che il divieto di sosta vige dalle ore 8 alle ore 20."
+    },
+    {
+      "id": "df-fine",
+      "text": "La fine di una prescrizione si indica con lo stesso segnale munito del pannello di fine.",
+      "source": "reg-art-104",
+      "ref": "art. 104 c. 5",
+      "quote": "il termine di una prescrizione va indicato con lo stesso segnale, munito di pannello integrativo modello II.5/a3 o II.5/b3"
+    },
+    {
+      "id": "df-pannello-fine",
+      "text": "Il pannello integrativo modello II.5 indica l'inizio, la continuazione o la fine di una prescrizione.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 8",
+      "quote": "Il modello II.5 indica: l'INIZIO, la CONTINUAZIONE, la FINE di una prescrizione"
+    },
+    {
+      "id": "df-passo",
+      "text": "Il segnale Passo carrabile indica la zona per l'accesso dei veicoli alle proprietà laterali, dove vige in permanenza il divieto di sosta.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. e",
+      "quote": "il segnale PASSO CARRABILE (fig. II.78). Indica la zona per l'accesso dei veicoli alle proprietà laterali, in corrispondenza della quale vige … in permanenza, il divieto di sosta"
+    },
+    {
+      "id": "df-sbocco",
+      "text": "La sosta è vietata allo sbocco dei passi carrabili.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. a",
+      "quote": "La sosta di un veicolo è inoltre vietata: … allo sbocco dei passi carrabili"
+    },
+    {
+      "id": "df-ente",
+      "text": "Sul segnale Passo carrabile devono esserci in alto l'ente che rilascia l'autorizzazione e in basso il numero e l'anno del rilascio; se mancano, il divieto non ha effetto.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. e",
+      "quote": "Sulla parte alta del segnale deve essere indicato l'ente proprietario della strada che rilascia l'autorizzazione, in basso deve essere indicato il numero e l'anno del rilascio. La mancata indicazione dell'ente e degli estremi dell'autorizzazione comporta l'inefficacia del divieto."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il divieto di fermata è il cerchio blu con il bordo rosso e due barre rosse incrociate a X. È più severo del divieto di sosta: qui non puoi né sostare né fermarti. Nessun arresto per scelta tua, nemmeno per pochi secondi."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/085.gif",
+      "name": "Divieto di fermata",
+      "explanation": "Qui non puoi né sostare né fermarti: senza pannelli vale sempre e vieta qualsiasi arresto volontario del veicolo."
+    },
+    {
+      "type": "text",
+      "text": "Per distinguerli guarda le barre. Una barra sola, divieto di sosta: fermarti puoi. Due barre a X, divieto di fermata: non puoi neanche fermarti."
+    },
+    {
+      "type": "heading",
+      "text": "Niente fermata"
+    },
+    {
+      "type": "text",
+      "text": "Fermarti vuol dire sospendere la marcia per poco: far salire o scendere qualcuno, o un'esigenza brevissima, restando al volante. Con questo segnale non puoi farlo, neanche se non intralci nessuno. Ti fermi solo se te lo impone il traffico, per esempio in coda: quello è un arresto, non una fermata."
+    },
+    {
+      "type": "text",
+      "text": "Vale per tutti i veicoli, anche taxi e autobus. Senza pannelli vale sempre: 24 ore su 24, di giorno e di notte, in città e fuori, feriali e festivi. Non confonderlo con il divieto di sosta, che in città vale dalle 8 alle 20."
+    },
+    {
+      "type": "heading",
+      "text": "Dove finisce"
+    },
+    {
+      "type": "text",
+      "text": "Se sotto il divieto di fermata c'è un pannello con la freccia verso il basso, è il pannello di fine: il divieto di fermata e di sosta valeva nel tratto prima del segnale e lì finisce. Il segnale senza pannelli, invece, non annuncia niente: il divieto comincia proprio lì."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/955.gif",
+      "name": "Divieto di fermata con pannello di fine",
+      "explanation": "Il pannello di fine dice che il divieto di fermata finisce qui: valeva nel tratto prima del segnale."
+    },
+    {
+      "type": "heading",
+      "text": "Il passo carrabile"
+    },
+    {
+      "type": "text",
+      "text": "Il cartello bianco con il divieto di sosta e la scritta «passo carrabile» indica lo sbocco di un passo carrabile: la zona da cui i veicoli entrano ed escono dalle proprietà laterali, come cancelli e garage. Lì non puoi sostare, a nessuna ora: il divieto vale sempre, giorno e notte, in città come fuori."
+    },
+    {
+      "type": "text",
+      "text": "Nessuno fa eccezione, neanche un'ambulanza fuori servizio. Puoi solo fermarti un attimo, se non intralci. Per valere il cartello deve riportare in alto l'ente che ha dato l'autorizzazione e in basso il numero e l'anno: senza questi dati il divieto non ha effetto."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/090.gif",
+      "name": "Passo carrabile",
+      "explanation": "Indica l'accesso dei veicoli alle proprietà laterali: lì la sosta è vietata sempre. Deve riportare l'ente, il numero e l'anno dell'autorizzazione."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Divieto di fermata (la X): né sosta né fermata, nemmeno per far salire o scendere qualcuno.",
+        "Senza pannelli il divieto di fermata vale 24 ore su 24, anche in città, e per tutti, taxi e autobus compresi.",
+        "Davanti al passo carrabile puoi fermarti senza intralciare, ma non sostare, a nessuna ora.",
+        "Un passo carrabile senza ente, numero e anno dell'autorizzazione non vale."
+      ]
+    }
+  ]
+}

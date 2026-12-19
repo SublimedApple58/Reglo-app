@@ -2,8 +2,8 @@
   "topicSlug": "bambini-e-animali",
   "chapterNumber": 2,
   "title": "Bambini e animali",
-  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
-  "inputs": "Regolamento artt. 94, 95; CdS artt. 39, 141, 148 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.4; le domande ministeriali dei codici 02037–02040 per la condotta di guida senza norma. Figure del banco 025, 026, 027. Nessuna spiegazione di terzi.",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 84, 94, 95; CdS artt. 39, 141, 148 (snapshot Normattiva); domande ministeriali dei codici 02037–02040 per la condotta senza norma; figure del banco 025, 026, 027. Nessuna spiegazione di terzi.",
   "basis": "law",
   "programRefs": [
     {
@@ -12,116 +12,113 @@
       "quote": "categorie di utenti particolarmente esposte quali bambini, pedoni, ciclisti e persone con mobilità ridotta"
     }
   ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ba-pericolo",
+      "text": "I segnali di pericolo avvisano che c'è un pericolo, dicono di che tipo è e chiedono di comportarsi con prudenza.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. A",
+      "quote": "segnali di pericolo: preavvisano l'esistenza di pericoli, ne indicano la natura e impongono ai conducenti di tenere un comportamento prudente"
+    },
+    {
+      "id": "ba-bambini-luoghi",
+      "text": "Il segnale Bambini annuncia luoghi frequentati da bambini, come scuole, giardini pubblici e campi di gioco.",
+      "source": "reg-art-94",
+      "ref": "art. 94 c. 1",
+      "quote": "Il segnale BAMBINI (fig. II.23) deve essere usato per presegnalare luoghi frequentati da fanciulli quali le scuole, i giardini pubblici, i campi di gioco ed altri ambienti di richiamo per costoro."
+    },
+    {
+      "id": "ba-velocita-scuole",
+      "text": "Vicino alle scuole e agli altri luoghi frequentati da bambini indicati dai segnali bisogna regolare la velocità.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni e delle scuole o di altri luoghi frequentati da fanciulli indicati dagli appositi segnali"
+    },
+    {
+      "id": "ba-no-sorpasso",
+      "text": "È vietato sorpassare un veicolo che si è fermato o ha rallentato a un attraversamento pedonale per far attraversare i pedoni.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 13",
+      "quote": "È vietato il sorpasso … nonché il sorpasso di un veicolo che si sia arrestato o abbia rallentato in corrispondenza di un attraversamento pedonale per consentire ai pedoni di attraversare la carreggiata"
+    },
+    {
+      "id": "ba-animali-due",
+      "text": "I segnali di animali vaganti sono due, animali domestici e animali selvatici, e annunciano un tratto di strada dove è probabile che gli animali attraversino.",
+      "source": "reg-art-95",
+      "ref": "art. 95 c. 1",
+      "quote": "I segnali ANIMALI VAGANTI sono di due tipi: ANIMALI DOMESTICI (fig. II.24) e ANIMALI SELVATICI (fig. II.25); essi devono essere usati per presegnalare la vicinanza di un tratto di strada con probabile attraversamento di animali."
+    },
+    {
+      "id": "ba-spavento",
+      "text": "Il conducente deve ridurre la velocità e, se occorre, fermarsi quando gli animali sulla strada, al suo avvicinarsi, danno segni di spavento.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 4",
+      "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi … quando, al suo avvicinarsi, gli animali che si trovino sulla strada diano segni di spavento."
+    }
+  ],
   "blocks": [
     {
       "type": "text",
-      "text": "Questi segnali avvisano che sulla strada possono comparire all'improvviso bambini o animali. Sono segnali di pericolo: triangolo con il vertice in alto e bordo rosso."
+      "text": "Bambini e animali hanno una cosa in comune: non sai mai cosa faranno. Un pallone che rotola, un cervo che salta fuori dal bosco. Questi segnali di pericolo ti dicono che più avanti può succedere, e ti chiedono di guidare con prudenza."
     },
     {
-      "type": "rule",
-      "text": "I segnali di pericolo avvisano che c'è un pericolo, dicono di che tipo è e impongono ai conducenti un comportamento prudente.",
-      "source": {
-        "source": "cds-art-39",
-        "ref": "CdS art. 39 c. 1 lett. A",
-        "quote": "segnali di pericolo: preavvisano l'esistenza di pericoli, ne indicano la natura e impongono ai conducenti di tenere un comportamento prudente"
-      }
+      "type": "text",
+      "text": "Non vietano niente a nessuno: niente divieti di transito, niente limiti di velocità scritti. Sta a te andare piano e tenere gli occhi aperti."
     },
     {
       "type": "heading",
-      "text": "Bambini"
+      "text": "Vicino ai bambini"
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/025.gif",
-      "name": "Bambini"
+      "name": "Bambini",
+      "explanation": "Ti avvisa che più avanti ci sono luoghi frequentati da bambini, come scuole, giardini pubblici o campi di gioco: lì regola la velocità."
     },
     {
-      "type": "rule",
-      "text": "Il segnale bambini presegnala luoghi frequentati da fanciulli, come scuole, giardini pubblici, campi di gioco e altri posti che li attirano.",
-      "source": {
-        "source": "reg-art-94",
-        "ref": "Reg. art. 94 c. 1",
-        "quote": "Il segnale BAMBINI (fig. II.23) deve essere usato per presegnalare luoghi frequentati da fanciulli quali le scuole, i giardini pubblici, i campi di gioco ed altri ambienti di richiamo per costoro."
-      }
+      "type": "text",
+      "text": "Lo trovi vicino a posti frequentati da bambini: una scuola, un giardino pubblico, un campo da gioco. Non annuncia strisce pedonali, un percorso pedonale, un viale per bambini o la fermata dello scuolabus, e non sta sul retro dello scuolabus."
     },
     {
-      "type": "rule",
-      "text": "Il conducente deve regolare la velocità in prossimità delle scuole o di altri luoghi frequentati da fanciulli indicati dagli appositi segnali.",
-      "source": {
-        "source": "cds-art-141",
-        "ref": "CdS art. 141 c. 3",
-        "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni e delle scuole o di altri luoghi frequentati da fanciulli indicati dagli appositi segnali"
-      }
-    },
-    {
-      "type": "bullets",
-      "items": [
-        "Circola a velocità moderata e presta particolare attenzione: ci possono essere bambini.",
-        "I bambini si muovono in modo imprevedibile e possono fare cose imprudenti, come correre in strada.",
-        "Guarda anche i bambini sui marciapiedi, non solo quelli sulla carreggiata.",
-        "Se un veicolo si è fermato per far attraversare dei bambini, non sorpassarlo."
-      ]
-    },
-    {
-      "type": "rule",
-      "text": "È vietato sorpassare un veicolo che si è fermato o ha rallentato a un attraversamento pedonale per far attraversare i pedoni.",
-      "source": {
-        "source": "cds-art-148",
-        "ref": "CdS art. 148 c. 13",
-        "quote": "È vietato il sorpasso in prossimità o in corrispondenza dei passaggi a livello senza barriere, salvo che la circolazione stradale sia regolata da semafori, nonché il sorpasso di un veicolo che si sia arrestato o abbia rallentato in corrispondenza di un attraversamento pedonale per consentire ai pedoni di attraversare la carreggiata"
-      }
-    },
-    {
-      "type": "quizTrap",
-      "text": "Il segnale bambini avvisa e basta: non vieta il transito ai veicoli a motore né ai bambini non accompagnati, nemmeno all'uscita da scuola, e non mette un limite di 30 km/h. Non indica un attraversamento pedonale, un percorso pedonale, la fine di un viale per bambini o la fermata dello scuolabus, e non si mette dietro lo scuolabus."
+      "type": "text",
+      "text": "Rallenta e guarda bene, anche i bambini sul marciapiede: possono scattare in strada senza guardare. Se un'auto si ferma per far attraversare dei bambini, non sorpassarla. Il segnale non vieta di passare all'uscita da scuola e non fissa i 30 km/h: la velocità giusta la scegli tu."
     },
     {
       "type": "heading",
-      "text": "Animali domestici e animali selvatici"
-    },
-    {
-      "type": "rule",
-      "text": "I segnali animali vaganti sono due, animali domestici e animali selvatici, e presegnalano che ci si avvicina a un tratto di strada dove è probabile che gli animali attraversino.",
-      "source": {
-        "source": "reg-art-95",
-        "ref": "Reg. art. 95 c. 1",
-        "quote": "I segnali ANIMALI VAGANTI sono di due tipi: ANIMALI DOMESTICI (fig. II.24) e ANIMALI SELVATICI (fig. II.25); essi devono essere usati per presegnalare la vicinanza di un tratto di strada con probabile attraversamento di animali."
-      }
+      "text": "Animali sulla strada"
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/026.gif",
-      "name": "Animali domestici vaganti (la mucca)"
-    },
-    {
-      "type": "text",
-      "text": "Con la mucca: sulla carreggiata possono esserci animali domestici liberi, che vagano o attraversano."
+      "name": "Animali domestici vaganti (la mucca)",
+      "explanation": "Ti avvisa di un tratto dove è probabile che animali domestici attraversino. Se si spaventano al tuo arrivo, riduci la velocità e, se serve, fermati."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/027.gif",
-      "name": "Animali selvatici vaganti (il cervo)"
+      "name": "Animali selvatici vaganti (il cervo)",
+      "explanation": "Ti avvisa di un tratto dove è probabile che animali selvatici attraversino. Se si spaventano al tuo arrivo, riduci la velocità e, se serve, fermati."
     },
     {
       "type": "text",
-      "text": "Con il cervo che salta: animali selvatici che possono attraversare la strada all'improvviso. Rallenta per non urtarli."
-    },
-    {
-      "type": "rule",
-      "text": "Il conducente deve ridurre la velocità e, occorrendo, anche fermarsi quando gli animali sulla strada, al suo avvicinarsi, danno segni di spavento.",
-      "source": {
-        "source": "cds-art-141",
-        "ref": "CdS art. 141 c. 4",
-        "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi quando riesce malagevole l'incrocio con altri veicoli, in prossimità degli attraversamenti pedonali e, in ogni caso, quando i pedoni che si trovino sul percorso tardino a scansarsi o diano segni di incertezza e quando, al suo avvicinarsi, gli animali che si trovino sulla strada diano segni di spavento."
-      }
+      "text": "Sono due segnali. La mucca: animali domestici liberi che possono vagare o attraversare. Il cervo che salta: animali selvatici che possono sbucare di colpo sulla carreggiata. In tutti e due i casi è un tratto dove gli animali probabilmente attraversano."
     },
     {
       "type": "text",
-      "text": "Vale per tutti e due i segnali: rallenta, e se serve fermati, anche quando gli animali non si spostano o attraversano di colpo."
+      "text": "Rallenta per non urtarli. Se un animale si spaventa, non si sposta o attraversa all'improvviso, fermati se serve. Niente colpi di clacson ripetuti e niente marcia in mezzo alla strada. Non annuncia carri trainati da animali, un'area riservata agli animali, un pascolo, una fattoria, uno zoo safari o un parco."
     },
     {
-      "type": "quizTrap",
-      "text": "Non è obbligatorio suonare il clacson ripetutamente per allontanare gli animali, e non bisogna marciare al centro della strada. I segnali non indicano zone di pascolo con divieto di transito, strade o aree riservate agli animali, veicoli a trazione animale, fattorie, zoo safari o l'ingresso di un parco nazionale, e non sono riservati ai veicoli a quattro ruote motrici."
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Il segnale Bambini avvisa e basta: non vieta il transito e non mette un limite di 30 km/h.",
+        "Guarda anche i bambini sul marciapiede, non solo quelli in strada.",
+        "Con gli animali spaventati o fermi rallenta e, se serve, fermati: il clacson non è la soluzione."
+      ]
     }
   ]
 }

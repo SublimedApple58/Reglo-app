@@ -1,0 +1,130 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "attenzione-alle-due-ruote",
+  "checkedAt": "2026-12-18T23:24:29.688Z",
+  "blocksHash": "abc44c4ce6c4cdfe690c420c9dc0e3c97d39deaeb9c954e87f2af2944ef6f2f3",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 27,
+    "total": 27,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 10,
+    "total": 10,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-152",
+        "ref": "art. 152 c. 1",
+        "quote": "ed i ciclomotori, motocicli, tricicli e quadricicli … anche durante la marcia nei centri abitati, hanno l'obbligo di usare le luci di posizione, i proiettori anabbaglianti e, se prescritte, le luci della targa e le luci d'ingombro.",
+        "textHash": "d912c4bdaa8bf6f432c0bd51b3cfa97467d00f316950511e48670ab6e7f455a8",
+        "found": true,
+        "claim": "dr-luci"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 3",
+        "quote": "I conducenti devono spegnere i proiettori di profondità passando a quelli anabbaglianti nei seguenti casi: a) quando stanno per incrociare altri veicoli, … b) quando seguono altro veicolo a breve distanza, salvo che l'uso dei proiettori di profondità avvenga brevemente in modo intermittente per segnalare al veicolo che precede l'intenzione di sorpassare; c) in qualsiasi altra circostanza se vi sia pericolo di abbagliare gli altri utenti della strada",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "dr-abbaglianti"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-156",
+        "ref": "art. 156 c. 3",
+        "quote": "Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo.",
+        "textHash": "dec4eb76c63dcd3e45b2e140b66e77ceed3e08afd56370af69e6e08e2c768626",
+        "found": true,
+        "claim": "dr-clacson"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 7",
+        "quote": "È fatto divieto a chiunque di aprire le porte di un veicolo, di discendere dallo stesso, nonché di lasciare aperte le porte, senza essersi assicurato che ciò non costituisca pericolo o intralcio per gli altri utenti della strada.",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "dr-portiere"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 3",
+        "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso, superarlo rapidamente tenendosi da questo ad una adeguata distanza laterale e riportarsi a destra appena possibile, senza creare pericolo o intralcio.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "dr-sorpasso"
+      },
+      {
+        "index": 1005,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 3.1.3",
+        "quote": "Disposizioni specifiche per le categorie A1, A2 e A … fattori di rischio legati ai vari tipi di strada precedentemente indicati, con particolare attenzione agli elementi potenzialmente scivolosi quali tombini, segnaletica orizzontale (ad esempio strisce e frecce) e binari",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true,
+        "claim": "dr-scivolosi"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-88",
+        "ref": "art. 88 c. 1",
+        "quote": "Il segnale ATTRAVERSAMENTO TRANVIARIO (fig. II.12) deve essere usato per presegnalare, fuori e dentro i centri abitati, una linea tranviaria, non regolata da semaforo, intersecante, interferente o riducente la parte di carreggiata destinata ai veicoli.",
+        "textHash": "127bf5766a3ad17dfac95a7a9d44d12d7c4d867db7a82edbc6d7bf040476fddc",
+        "found": true,
+        "claim": "dr-tram"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-93",
+        "ref": "art. 93 c. 1",
+        "quote": "Il segnale STRADA SDRUCCIOLEVOLE (fig. II.22) deve essere usato per presegnalare un tratto della carreggiata che in particolari condizioni può presentare una superficie sdrucciolevole in misura superiore al normale.",
+        "textHash": "bd1024b3633580d65a575702a2b16db0eed2d366313fa982bbed64882937ff1d",
+        "found": true,
+        "claim": "dr-sdrucciolevole"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-93",
+        "ref": "art. 93 c. 2",
+        "quote": "Le particolari condizioni, consistenti prevalentemente in pioggia, gelo o altre cause localizzate, devono essere indicate mediante i pannelli integrativi modello II.6 … Per pioggia e gelo si devono utilizzare i pannelli II.6/h e II.6/i",
+        "textHash": "bd1024b3633580d65a575702a2b16db0eed2d366313fa982bbed64882937ff1d",
+        "found": true,
+        "claim": "dr-pannello-pioggia"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 3.1.2",
+        "quote": "percezione del motociclista da parte degli altri utenti della strada",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 11,
+    "total": 11,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 22108,
+    "outputTokens": 3387,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1423
+  }
+}

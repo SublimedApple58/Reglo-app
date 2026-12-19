@@ -1,0 +1,282 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:00:39.501Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 22860,
+    "outputTokens": 4523,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1689
+  },
+  "answers": [
+    {
+      "id": 93276,
+      "answer": "V",
+      "evidence": "Il segnale ti annuncia un incrocio con strade di minore importanza"
+    },
+    {
+      "id": 93277,
+      "answer": "V",
+      "evidence": "Chi arriva dalla strada secondaria, sia da destra sia da sinistra, deve darti la precedenza"
+    },
+    {
+      "id": 93278,
+      "answer": "V",
+      "evidence": "Presegnala un incrocio con strade subordinate: chi arriva da quelle strade, a destra e a sinistra, deve darti la precedenza."
+    },
+    {
+      "id": 93279,
+      "answer": "V",
+      "evidence": "Chi arriva dalla strada secondaria, sia da destra sia da sinistra, deve darti la precedenza"
+    },
+    {
+      "id": 93280,
+      "answer": "V",
+      "evidence": "Se un agente regola il traffico, valgono i suoi ordini e non il segnale."
+    },
+    {
+      "id": 93281,
+      "answer": "V",
+      "evidence": "prima trovi il rombo, poi, prima degli incroci, questo triangolo"
+    },
+    {
+      "id": 93282,
+      "answer": "V",
+      "evidence": "rallenta e controlla che chi arriva dalla strada secondaria ti lasci davvero passare"
+    },
+    {
+      "id": 93283,
+      "answer": "V",
+      "evidence": "dove la precedenza ce l'hai tu"
+    },
+    {
+      "id": 93284,
+      "answer": "F",
+      "evidence": "Non è nemmeno una confluenza: quella ha un segnale diverso"
+    },
+    {
+      "id": 93285,
+      "answer": "F",
+      "evidence": "e non vieta di svoltare"
+    },
+    {
+      "id": 93286,
+      "answer": "F",
+      "evidence": "Chi arriva dalla strada secondaria, sia da destra sia da sinistra, deve darti la precedenza"
+    },
+    {
+      "id": 93287,
+      "answer": "F",
+      "evidence": "In autostrada non c'è, perché lì non esistono incroci a raso."
+    },
+    {
+      "id": 93288,
+      "answer": "F",
+      "evidence": "di norma 150 metri prima dell'incrocio | I 25 metri valgono invece per Dare precedenza e Stop"
+    },
+    {
+      "id": 93289,
+      "answer": "F",
+      "evidence": "dove la precedenza ce l'hai tu"
+    },
+    {
+      "id": 93290,
+      "answer": "F",
+      "evidence": "Non è nemmeno una confluenza: quella ha un segnale diverso, per la strada che entra con una corsia di accelerazione."
+    },
+    {
+      "id": 93291,
+      "answer": "V",
+      "evidence": "Segnale: Intersezione a T con diritto di precedenza, strada secondaria da destra."
+    },
+    {
+      "id": 93292,
+      "answer": "V",
+      "evidence": "Tratto a destra: la strada minore si immette da destra"
+    },
+    {
+      "id": 93293,
+      "answer": "V",
+      "evidence": "Avvicinandoti all'incrocio usa la massima prudenza"
+    },
+    {
+      "id": 93294,
+      "answer": "V",
+      "evidence": "Anche se ha la forma a triangolo, è un segnale di precedenza."
+    },
+    {
+      "id": 93295,
+      "answer": "V",
+      "evidence": "Presegnala un incrocio con una strada subordinata che si immette solo da destra: chi arriva da lì deve darti la precedenza."
+    },
+    {
+      "id": 93296,
+      "answer": "V",
+      "evidence": "hai la precedenza su chi arriva da lì"
+    },
+    {
+      "id": 93297,
+      "answer": "F",
+      "evidence": "Non è una strada senza uscita, una piazzola o un binario morto"
+    },
+    {
+      "id": 93298,
+      "answer": "F",
+      "evidence": "e non vieta di svoltare"
+    },
+    {
+      "id": 93299,
+      "answer": "F",
+      "evidence": "In autostrada non c'è, perché lì non esistono incroci a raso."
+    },
+    {
+      "id": 93300,
+      "answer": "F",
+      "evidence": "Non è nemmeno una confluenza: quella ha un segnale diverso, per la strada che entra con una corsia di accelerazione."
+    },
+    {
+      "id": 93301,
+      "answer": "F",
+      "evidence": "Tu non devi fermarti. | hai la precedenza su chi arriva da lì"
+    },
+    {
+      "id": 93302,
+      "answer": "F",
+      "evidence": "Non è una strada senza uscita, una piazzola o un binario morto"
+    },
+    {
+      "id": 93303,
+      "answer": "V",
+      "evidence": "Segnale: Intersezione a T con diritto di precedenza, strada secondaria da sinistra."
+    },
+    {
+      "id": 93304,
+      "answer": "V",
+      "evidence": "Presegnala un incrocio con una strada subordinata che si immette solo da sinistra: chi arriva da lì deve darti la precedenza."
+    },
+    {
+      "id": 93305,
+      "answer": "V",
+      "evidence": "Avvicinandoti all'incrocio usa la massima prudenza"
+    },
+    {
+      "id": 93306,
+      "answer": "V",
+      "evidence": "Anche se ha la forma a triangolo, è un segnale di precedenza."
+    },
+    {
+      "id": 93307,
+      "answer": "V",
+      "evidence": "Presegnala un incrocio con una strada subordinata che si immette solo da sinistra: chi arriva da lì deve darti la precedenza."
+    },
+    {
+      "id": 93308,
+      "answer": "V",
+      "evidence": "Tratto a sinistra: la stessa cosa, sul lato sinistro."
+    },
+    {
+      "id": 93309,
+      "answer": "F",
+      "evidence": "Non è una strada senza uscita, una piazzola o un binario morto"
+    },
+    {
+      "id": 93310,
+      "answer": "F",
+      "evidence": "e non vieta di svoltare"
+    },
+    {
+      "id": 93311,
+      "answer": "F",
+      "evidence": "Non è nemmeno una confluenza | In autostrada non c'è"
+    },
+    {
+      "id": 93312,
+      "answer": "F",
+      "evidence": "Non è nemmeno una confluenza: quella ha un segnale diverso"
+    },
+    {
+      "id": 93313,
+      "answer": "F",
+      "evidence": "In autostrada non c'è, perché lì non esistono incroci a raso."
+    },
+    {
+      "id": 93314,
+      "answer": "F",
+      "evidence": "Non è una strada senza uscita, una piazzola o un binario morto"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

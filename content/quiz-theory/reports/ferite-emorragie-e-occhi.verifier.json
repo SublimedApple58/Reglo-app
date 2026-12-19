@@ -1,0 +1,132 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:15:43.814Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 7031,
+    "outputTokens": 1447,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0571
+  },
+  "answers": [
+    {
+      "id": 97543,
+      "answer": "V",
+      "evidence": "Coprila e tamponala con garze sterili o, se non le hai, con un panno il più pulito possibile: così il sangue si ferma."
+    },
+    {
+      "id": 97544,
+      "answer": "V",
+      "evidence": "Se è sporca di terra, lavala presto con acqua pulita"
+    },
+    {
+      "id": 97545,
+      "answer": "V",
+      "evidence": "Se nella ferita c'è qualcosa conficcato, come una scheggia, non toglierlo"
+    },
+    {
+      "id": 97546,
+      "answer": "V",
+      "evidence": "Coprila e tamponala con garze sterili o, se non le hai, con un panno il più pulito possibile"
+    },
+    {
+      "id": 97547,
+      "answer": "F",
+      "evidence": "Se nella ferita c'è qualcosa conficcato, come una scheggia, non toglierlo: lo lasci dov'è e copri intorno."
+    },
+    {
+      "id": 97548,
+      "answer": "F",
+      "evidence": "a chi è incosciente invece non dai niente da bere, né acqua né tè."
+    },
+    {
+      "id": 97549,
+      "answer": "F",
+      "evidence": "Lasciarla scoperta non aiuta."
+    },
+    {
+      "id": 97550,
+      "answer": "F",
+      "evidence": "l'acqua calda non ferma il sangue."
+    },
+    {
+      "id": 97551,
+      "answer": "V",
+      "evidence": "premi sulla ferita con materiale pulito, meglio se sterile | Intanto chiama i soccorsi"
+    },
+    {
+      "id": 97552,
+      "answer": "V",
+      "evidence": "Se il sangue esce in abbondanza, agisci subito: premi sulla ferita con materiale pulito, meglio se sterile"
+    },
+    {
+      "id": 97553,
+      "answer": "V",
+      "evidence": "Se il sangue esce in abbondanza, agisci subito: premi sulla ferita con materiale pulito"
+    },
+    {
+      "id": 97554,
+      "answer": "V",
+      "evidence": "Fai sedere o sdraiare il ferito mentre aspetti, e non farlo camminare."
+    },
+    {
+      "id": 97555,
+      "answer": "F",
+      "evidence": "Intanto chiama i soccorsi: medicare e basta non è sufficiente."
+    },
+    {
+      "id": 97556,
+      "answer": "F",
+      "evidence": "Fai sedere o sdraiare il ferito mentre aspetti, e non farlo camminare."
+    },
+    {
+      "id": 97557,
+      "answer": "F",
+      "evidence": "Un po' d'acqua a chi è cosciente non è vietata in assoluto"
+    },
+    {
+      "id": 97558,
+      "answer": "V",
+      "evidence": "Benda l'occhio senza fare altre manovre"
+    },
+    {
+      "id": 97559,
+      "answer": "V",
+      "evidence": "Benda l'occhio senza fare altre manovre e digli di non toccarlo"
+    },
+    {
+      "id": 97560,
+      "answer": "V",
+      "evidence": "Benda l'occhio senza fare altre manovre e digli di non toccarlo, fino all'intervento dello specialista."
+    },
+    {
+      "id": 97561,
+      "answer": "F",
+      "evidence": "non provare a toglierla e non massaggiare la palpebra"
+    },
+    {
+      "id": 97562,
+      "answer": "F",
+      "evidence": "Non costringerlo a tenere gli occhi aperti."
+    },
+    {
+      "id": 97563,
+      "answer": "F",
+      "evidence": "non provare a toglierla e non massaggiare la palpebra"
+    },
+    {
+      "id": 97564,
+      "answer": "F",
+      "evidence": "Corpo estraneo nell'occhio: bendi senza toccare né togliere niente."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

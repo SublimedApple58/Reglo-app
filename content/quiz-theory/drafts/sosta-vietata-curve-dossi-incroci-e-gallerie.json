@@ -1,0 +1,212 @@
+{
+  "topicSlug": "sosta-vietata-curve-dossi-incroci-e-gallerie",
+  "chapterNumber": 16,
+  "title": "Sosta vietata: curve, dossi, incroci e gallerie",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 157, 158 (snapshot Normattiva); Regolamento artt. 85, 86, 87, 120, 135; D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 16014, 16015, 16016, 16020; figure 084 (divieto di sosta, argomento 3), 002 (dosso), 004 (curva a destra), 008 (passaggio a livello con barriere, argomento 2) e 230 (galleria, argomento 9), perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sc-fermata",
+      "text": "La fermata è la temporanea sospensione della marcia per far salire o scendere persone o per altre esigenze di brevissima durata; la sosta è la sospensione della marcia protratta nel tempo, con possibilità per il conducente di allontanarsi.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. b, c",
+      "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata … per sosta si intende la sospensione della marcia del veicolo protratta nel tempo, con possibilità di allontanamento da parte del conducente"
+    },
+    {
+      "id": "sc-cartello",
+      "text": "Il segnale Divieto di sosta indica i luoghi dove è stato disposto il divieto di sosta, ma non si usa dove il divieto vige per regola generale.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. a",
+      "quote": "il segnale DIVIETO DI SOSTA (fig. II.74). Deve essere usato per indicare i luoghi dove è stato disposto il divieto di sosta dei veicoli, ad eccezione dei luoghi ove per regola generale vige il divieto"
+    },
+    {
+      "id": "sc-dossi-curve",
+      "text": "La fermata e la sosta sono vietate sui dossi e nelle curve e, fuori dei centri abitati e sulle strade urbane di scorrimento, anche in loro prossimità.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. c",
+      "quote": "La fermata e la sosta sono vietate: … c) sui dossi e nelle curve e, fuori dei centri abitati e sulle strade urbane di scorrimento, anche in loro prossimità"
+    },
+    {
+      "id": "sc-pl",
+      "text": "La fermata e la sosta sono vietate in corrispondenza o in prossimità dei passaggi a livello e sui binari di linee ferroviarie o tranviarie, o così vicino ai binari da intralciarne la marcia.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. a",
+      "quote": "La fermata e la sosta sono vietate: a) in corrispondenza o in prossimità dei passaggi a livello e sui binari di linee ferroviarie o tramviarie o così vicino ad essi da intralciarne la marcia"
+    },
+    {
+      "id": "sc-gallerie",
+      "text": "La fermata e la sosta sono vietate nelle gallerie, nei sottovia, sotto i sovrapassaggi, sotto i fornici e i portici, salvo diversa segnalazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. b",
+      "quote": "La fermata e la sosta sono vietate: … b) nelle gallerie, nei sottovia, sotto i sovrapassaggi, sotto i fornici e i portici, salvo diversa segnalazione"
+    },
+    {
+      "id": "sc-segnali",
+      "text": "La fermata e la sosta sono vietate vicino e in corrispondenza di segnali verticali e semaforici in modo da nasconderli, in corrispondenza dei segnali orizzontali di preselezione e lungo le corsie di canalizzazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. d",
+      "quote": "La fermata e la sosta sono vietate: … d) in prossimità e in corrispondenza di segnali stradali verticali e semaforici in modo da occultarne la vista, nonché in corrispondenza dei segnali orizzontali di preselezione e lungo le corsie di canalizzazione"
+    },
+    {
+      "id": "sc-incroci",
+      "text": "Fuori dei centri abitati la fermata e la sosta sono vietate in corrispondenza e in prossimità delle aree di intersezione; nei centri abitati sono vietate sull'area di intersezione e a meno di 5 metri dal prolungamento del bordo più vicino della carreggiata trasversale, salvo diversa segnalazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. e, f",
+      "quote": "La fermata e la sosta sono vietate: … e) fuori dei centri abitati, sulla corrispondenza e in prossimità delle aree di intersezione; f) nei centri abitati, sulla corrispondenza delle aree di intersezione e in prossimità delle stesse a meno di 5 metri dal prolungamento del bordo più vicino della carreggiata trasversale, salvo diversa segnalazione"
+    },
+    {
+      "id": "sc-pedoni",
+      "text": "La fermata e la sosta sono vietate sui passaggi e attraversamenti pedonali, sui passaggi per ciclisti, sulle piste ciclabili e ai loro sbocchi, e sui marciapiedi salvo diversa segnalazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. g, h",
+      "quote": "La fermata e la sosta sono vietate: … g) sui passaggi e attraversamenti pedonali e sui passaggi per ciclisti, nonché sulle piste ciclabili e agli sbocchi delle medesime; h) sui marciapiedi, salvo diversa segnalazione"
+    },
+    {
+      "id": "sc-passi",
+      "text": "La sosta è vietata allo sbocco dei passi carrabili.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. a",
+      "quote": "La sosta di un veicolo è inoltre vietata: a) allo sbocco dei passi carrabili"
+    },
+    {
+      "id": "sc-distributori",
+      "text": "La sosta è vietata, solo nelle ore di esercizio, in corrispondenza dei distributori di carburante sulla sede stradale e fino a 5 metri prima e dopo le installazioni per l'erogazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. o",
+      "quote": "La sosta di un veicolo è inoltre vietata: … o) limitatamente alle ore di esercizio, in corrispondenza dei distributori di carburante ubicati sulla sede stradale ed in loro prossimità sino a 5 m prima e dopo le installazioni destinate all'erogazione"
+    },
+    {
+      "id": "sc-rimorchi",
+      "text": "Nei centri abitati è vietata la sosta dei rimorchi staccati dal veicolo che li traina, salvo diversa segnalazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 3",
+      "quote": "Nei centri abitati è vietata la sosta dei rimorchi quando siano staccati dal veicolo trainante, salvo diversa segnalazione."
+    },
+    {
+      "id": "sc-segnale-dosso",
+      "text": "Il segnale Dosso presegnala un tratto della strada a gobba che limita la visibilità.",
+      "source": "reg-art-85",
+      "ref": "art. 85 c. 2",
+      "quote": "Il segnale DOSSO (fig. II.2) deve essere usato per presegnalare una anomalia altimetrica convessa della strada che limita la visibilità."
+    },
+    {
+      "id": "sc-segnale-curva",
+      "text": "Il segnale Curva a destra presegnala una curva pericolosa per com'è fatta la strada o per insufficiente visibilità.",
+      "source": "reg-art-86",
+      "ref": "art. 86 c. 1 lett. a",
+      "quote": "Per presegnalare una curva pericolosa, per caratteristiche planimetriche o per insufficiente visibilità, deve essere usato uno dei seguenti segnali: a) CURVA A DESTRA (fig. II.4)"
+    },
+    {
+      "id": "sc-segnale-pl",
+      "text": "Il segnale Passaggio a livello con barriere presegnala un attraversamento ferroviario con barriere o semibarriere.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 1",
+      "quote": "Il segnale di PASSAGGIO A LIVELLO CON BARRIERE (fig. II.8) deve essere usato per presegnalare ogni attraversamento ferroviario munito di barriere o semibarriere."
+    },
+    {
+      "id": "sc-segnale-galleria",
+      "text": "Il segnale Galleria indica l'inizio di una galleria e ricorda le sue regole, tra cui il divieto di fermata e di sosta.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 10",
+      "quote": "Il segnale GALLERIA (fig. II.316) indica l'inizio di una galleria naturale o artificiale … Il segnale ricorda le norme di comportamento da osservare nelle gallerie, e cioè: … b) divieto di fermata e di sosta"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Ci sono punti in cui un'auto ferma è un pericolo: chi arriva non la vede in tempo, oppure lei nasconde ciò che gli altri devono vedere. Lì il codice vieta la sosta e, quasi sempre, anche la fermata: la pausa brevissima per far salire o scendere qualcuno."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/084.gif",
+      "name": "Divieto di sosta",
+      "explanation": "Indica un luogo dove è stato disposto il divieto di sosta. Non serve dove il divieto vale già per regola generale."
+    },
+    {
+      "type": "text",
+      "text": "Questi divieti valgono anche se non c'è nessun cartello: il segnale di divieto di sosta si mette per i divieti in più, non dove la regola c'è già."
+    },
+    {
+      "type": "heading",
+      "text": "Curve, dossi, binari"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/002.gif",
+      "name": "Dosso",
+      "explanation": "Ti avvisa che più avanti la strada si alza a gobba e ti limita la visibilità. Sul dosso non puoi fermarti né sostare."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/004.gif",
+      "name": "Curva a destra",
+      "explanation": "Ti avvisa di una curva pericolosa verso destra. In curva non puoi fermarti né sostare."
+    },
+    {
+      "type": "text",
+      "text": "Sui dossi e nelle curve non ti fermi e non sosti. Fuori dai centri abitati e sulle strade urbane di scorrimento il divieto vale anche vicino al dosso e alla curva, non solo sopra."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/008.gif",
+      "name": "Passaggio a livello con barriere",
+      "explanation": "Annuncia un attraversamento ferroviario con barriere o semibarriere: lì e vicino non puoi fermarti né sostare."
+    },
+    {
+      "type": "text",
+      "text": "Al passaggio a livello non ti fermi né sopra né vicino. Lo stesso sui binari, del treno e del tram, e così vicino a loro da intralciarne il passaggio."
+    },
+    {
+      "type": "heading",
+      "text": "Gallerie e sottopassi"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/230.gif",
+      "name": "Galleria (fondo verde, imbocco nero di una galleria con la strada che entra)",
+      "explanation": "Indica che inizia una galleria e ti ricorda le sue regole, tra cui il divieto di fermata e di sosta."
+    },
+    {
+      "type": "text",
+      "text": "In galleria, anche se è ben illuminata, non ti fermi e non sosti. Vale lo stesso nei sottovia, sotto i cavalcavia, sotto gli archi (i fornici) e sotto i portici. Puoi farlo solo dove un segnale lo permette."
+    },
+    {
+      "type": "heading",
+      "text": "Incroci, segnali, pedoni"
+    },
+    {
+      "type": "text",
+      "text": "Fuori dai centri abitati non ti fermi né sosti sull'incrocio e nemmeno vicino. In città il divieto vale sull'incrocio e a meno di 5 metri dal bordo della strada che incroci. Non ti fermi davanti a un cartello o a un semaforo coprendolo, né sulle frecce di preselezione o lungo le corsie di canalizzazione."
+    },
+    {
+      "type": "text",
+      "text": "Strisce pedonali, passaggi per ciclisti, piste ciclabili e i loro sbocchi: niente fermata e niente sosta, neppure per poco. Sul marciapiede non sosti, anche per poco, salvo un segnale che lo permetta. Davanti al passo carrabile non sosti."
+    },
+    {
+      "type": "text",
+      "text": "Al distributore di carburante sulla strada la sosta è vietata fino a 5 metri prima e dopo le pompe, ma solo nelle ore in cui è aperto. In città non lasci in sosta un rimorchio staccato dall'auto, salvo un segnale che lo permetta."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Curve, dossi, passaggi a livello, gallerie, sottovia, portici, strisce pedonali e piste ciclabili: vietate sia la sosta sia la fermata.",
+        "Fuori città e sulle strade urbane di scorrimento il divieto vale anche vicino a curve, dossi e incroci.",
+        "La galleria illuminata non cambia niente; il distributore chiuso sì, lì la sosta torna possibile.",
+        "Il divieto del codice vale anche senza cartello."
+      ]
+    }
+  ]
+}

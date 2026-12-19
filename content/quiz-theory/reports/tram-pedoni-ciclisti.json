@@ -1,122 +1,163 @@
 {
-  "gate": "gate-v1",
+  "gate": "gate-v2",
   "topicSlug": "tram-pedoni-ciclisti",
-  "checkedAt": "2026-12-17T00:59:54.835Z",
-  "blocksHash": "327782da3bb1ed4b27ea23930aa60a9b5842ed38cdd7de3c4a20305bea9e06fd",
+  "checkedAt": "2026-12-18T17:33:30.272Z",
+  "blocksHash": "cc89b5ffa288e356c39f4238828de5c68b7be0836037fb8ff08ea10f0cbe01d0",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
-    "ok": 69,
+    "ok": 68,
     "total": 69,
-    "misses": []
+    "threshold": 0.9,
+    "misses": [
+      {
+        "id": 91834,
+        "code": "02025",
+        "expected": "V",
+        "got": "?",
+        "evidence": "La lezione non parla di sottrazione di punti della patente.",
+        "reason": "la lezione non basta"
+      }
+    ]
   },
   "quotes": {
-    "found": 15,
-    "total": 15,
+    "found": 17,
+    "total": 17,
     "items": [
       {
-        "index": 0,
+        "index": 1000,
         "source": "reg-art-84",
-        "ref": "Reg. art. 84 c. 1",
+        "ref": "art. 84 c. 1",
         "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto.",
         "textHash": "040248d011f5971f19a9d1d7f1d408e713c4de579104f80dc3d0517644c2b7c0",
-        "found": true
+        "found": true,
+        "claim": "tpc-triangolo"
       },
       {
-        "index": 2,
+        "index": 1001,
         "source": "reg-art-81",
-        "ref": "Reg. art. 81 c. 7",
+        "ref": "art. 81 c. 7",
         "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato.",
         "textHash": "db692a7d04481b704738c5d5aa1c07dc8e960c0ffa12edbb38a8988bed2e96aa",
-        "found": true
+        "found": true,
+        "claim": "tpc-150m"
       },
       {
-        "index": 6,
+        "index": 1002,
         "source": "reg-art-88",
-        "ref": "Reg. art. 88 c. 1",
-        "quote": "Il segnale ATTRAVERSAMENTO TRANVIARIO (fig. II.12) deve essere usato per presegnalare, fuori e dentro i centri abitati, una linea tranviaria, non regolata da semaforo, intersecante, interferente o riducente la parte di carreggiata destinata ai veicoli.",
+        "ref": "art. 88 c. 1",
+        "quote": "deve essere usato per presegnalare, fuori e dentro i centri abitati, una linea tranviaria, non regolata da semaforo, intersecante, interferente o riducente la parte di carreggiata destinata ai veicoli.",
         "textHash": "127bf5766a3ad17dfac95a7a9d44d12d7c4d867db7a82edbc6d7bf040476fddc",
-        "found": true
+        "found": true,
+        "claim": "tpc-tram-linea"
       },
       {
-        "index": 8,
+        "index": 1003,
         "source": "cds-art-145",
-        "ref": "CdS art. 145 c. 3",
+        "ref": "art. 145 c. 3",
         "quote": "Negli attraversamenti di linee ferroviarie e tramviarie i conducenti hanno l'obbligo di dare la precedenza ai veicoli circolanti su rotaie, salvo diversa segnalazione.",
         "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
-        "found": true
+        "found": true,
+        "claim": "tpc-tram-precedenza"
       },
       {
-        "index": 9,
+        "index": 1004,
         "source": "cds-art-148",
-        "ref": "CdS art. 148 c. 8",
+        "ref": "art. 148 c. 8",
         "quote": "Il sorpasso dei tram, qualora gli stessi non circolino in sede stradale riservata, deve effettuarsi a destra quando la larghezza della carreggiata a destra del binario lo consenta; se si tratta di carreggiata a senso unico di circolazione il sorpasso si può effettuare su ambo i lati.",
         "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
-        "found": true
+        "found": true,
+        "claim": "tpc-tram-sorpasso"
       },
       {
-        "index": 10,
+        "index": 1005,
         "source": "cds-art-148",
-        "ref": "CdS art. 148 c. 9",
+        "ref": "art. 148 c. 9",
         "quote": "Qualora il tram o il filobus siano fermi in mezzo alla carreggiata per la salita e la discesa dei viaggiatori e non esista un salvagente, il sorpasso a destra è vietato.",
         "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
-        "found": true
+        "found": true,
+        "claim": "tpc-tram-salvagente"
       },
       {
-        "index": 16,
+        "index": 1006,
+        "source": "cds-art-44",
+        "ref": "art. 44 c. 2",
+        "quote": "In corrispondenza dei passaggi a livello con semibarriere deve essere collocato, sulla destra della strada, a cura e spese dell'esercente la ferrovia, un dispositivo luminoso a due luci rosse lampeggianti alternativamente",
+        "textHash": "8cf96b97da12a89cde497863193706361a46697c32f50223e206f937ee7d0d46",
+        "found": true,
+        "claim": "tpc-luci-pl"
+      },
+      {
+        "index": 1007,
         "source": "reg-art-88",
-        "ref": "Reg. art. 88 c. 2",
-        "quote": "Il segnale ATTRAVERSAMENTO PEDONALE (fig. II.13) deve essere usato per presegnalare un passaggio di pedoni, contraddistinto dagli appositi segni sulla carreggiata, nelle strade extraurbane ed in quelle urbane con limite di velocità superiore a quello stabilito dall'articolo 142, comma 1, del codice.",
+        "ref": "art. 88 c. 2",
+        "quote": "deve essere usato per presegnalare un passaggio di pedoni, contraddistinto dagli appositi segni sulla carreggiata, nelle strade extraurbane ed in quelle urbane con limite di velocità superiore",
         "textHash": "127bf5766a3ad17dfac95a7a9d44d12d7c4d867db7a82edbc6d7bf040476fddc",
-        "found": true
+        "found": true,
+        "claim": "tpc-pedonale"
       },
       {
-        "index": 17,
+        "index": 1008,
         "source": "reg-art-88",
-        "ref": "Reg. art. 88 c. 2-4",
-        "quote": "Il segnale ATTRAVERSAMENTO PEDONALE (fig. II.13) deve essere usato per presegnalare un passaggio di pedoni, contraddistinto dagli appositi segni sulla carreggiata, nelle strade extraurbane ed in quelle urbane con limite di velocità superiore a quello stabilito dall'articolo 142, comma 1, del codice. 3. Il segnale ATTRAVERSAMENTO CICLABILE (fig. II.14) deve essere usato per presegnalare un passaggio di velocipedi, contraddistinto dagli appositi segni sulla carreggiata, nelle strade extraurbane ed in quelle urbane con limite di velocità superiore a quello stabilito dall'articolo 142, comma 1, del codice. 4. Il segnale di cui ai commi 2 e 3 può essere usato nelle altre strade dei centri abitati solo quando le condizioni del traffico ne consigliano l'impiego per motivi di sicurezza.",
+        "ref": "art. 88 c. 2-4",
+        "quote": "Il segnale ATTRAVERSAMENTO PEDONALE (fig. II.13) … Il segnale ATTRAVERSAMENTO CICLABILE (fig. II.14) … Il segnale di cui ai commi 2 e 3 può essere usato nelle altre strade dei centri abitati solo quando le condizioni del traffico ne consigliano l'impiego per motivi di sicurezza.",
         "textHash": "127bf5766a3ad17dfac95a7a9d44d12d7c4d867db7a82edbc6d7bf040476fddc",
-        "found": true
+        "found": true,
+        "claim": "tpc-centri-abitati"
       },
       {
-        "index": 19,
+        "index": 1009,
         "source": "cds-art-191",
-        "ref": "CdS art. 191 c. 1",
+        "ref": "art. 191 c. 1",
         "quote": "Quando il traffico non è regolato da agenti o da semafori, i conducenti devono dare la precedenza, rallentando gradualmente e fermandosi, ai pedoni che transitano sugli attraversamenti pedonali o si trovano nelle loro immediate prossimità.",
         "textHash": "83dfeee8112d7d3f3727e436c12316a1a02b9428a50540f5ce8712e7fcd889df",
-        "found": true
+        "found": true,
+        "claim": "tpc-pedoni-precedenza"
       },
       {
-        "index": 20,
+        "index": 1010,
         "source": "cds-art-141",
-        "ref": "CdS art. 141 c. 4",
+        "ref": "art. 141 c. 4",
         "quote": "Il conducente deve, altresì, ridurre la velocità e, occorrendo, anche fermarsi quando riesce malagevole l'incrocio con altri veicoli, in prossimità degli attraversamenti pedonali",
         "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
-        "found": true
+        "found": true,
+        "claim": "tpc-rallenta"
       },
       {
-        "index": 21,
+        "index": 1011,
         "source": "cds-art-148",
-        "ref": "CdS art. 148 c. 13",
-        "quote": "È vietato il sorpasso in prossimità o in corrispondenza dei passaggi a livello senza barriere, salvo che la circolazione stradale sia regolata da semafori, nonché il sorpasso di un veicolo che si sia arrestato o abbia rallentato in corrispondenza di un attraversamento pedonale per consentire ai pedoni di attraversare la carreggiata.",
+        "ref": "art. 148 c. 13",
+        "quote": "È vietato il sorpasso … nonché il sorpasso di un veicolo che si sia arrestato o abbia rallentato in corrispondenza di un attraversamento pedonale per consentire ai pedoni di attraversare la carreggiata",
         "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
-        "found": true
+        "found": true,
+        "claim": "tpc-no-sorpasso"
       },
       {
-        "index": 27,
+        "index": 1012,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 1 lett. g",
+        "quote": "La fermata e la sosta sono vietate: … sui passaggi e attraversamenti pedonali e sui passaggi per ciclisti",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "tpc-no-fermata"
+      },
+      {
+        "index": 1013,
         "source": "reg-art-88",
-        "ref": "Reg. art. 88 c. 3",
-        "quote": "Il segnale ATTRAVERSAMENTO CICLABILE (fig. II.14) deve essere usato per presegnalare un passaggio di velocipedi, contraddistinto dagli appositi segni sulla carreggiata, nelle strade extraurbane ed in quelle urbane con limite di velocità superiore a quello stabilito dall'articolo 142, comma 1, del codice.",
+        "ref": "art. 88 c. 3",
+        "quote": "Il segnale ATTRAVERSAMENTO CICLABILE (fig. II.14) deve essere usato per presegnalare un passaggio di velocipedi, contraddistinto dagli appositi segni sulla carreggiata",
         "textHash": "127bf5766a3ad17dfac95a7a9d44d12d7c4d867db7a82edbc6d7bf040476fddc",
-        "found": true
+        "found": true,
+        "claim": "tpc-ciclabile"
       },
       {
-        "index": 29,
+        "index": 1014,
         "source": "cds-art-40",
-        "ref": "CdS art. 40 c. 11",
-        "quote": "In corrispondenza degli attraversamenti pedonali i conducenti dei veicoli devono dare la precedenza ai pedoni che si accingono ad attraversare la strada o che hanno iniziato l'attraversamento; analogo comportamento devono tenere i conducenti dei veicoli nei confronti dei ciclisti in corrispondenza degli attraversamenti ciclabili.",
+        "ref": "art. 40 c. 11",
+        "quote": "In corrispondenza degli attraversamenti pedonali i conducenti dei veicoli devono dare la precedenza ai pedoni che si accingono ad attraversare la strada o che hanno iniziato l'attraversamento; analogo comportamento devono tenere i conducenti dei veicoli nei confronti dei ciclisti in corrispondenza degli attraversamenti ciclabili",
         "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
-        "found": true
+        "found": true,
+        "claim": "tpc-ciclisti-precedenza"
       },
       {
         "index": null,
@@ -137,11 +178,12 @@
     ]
   },
   "support": {
-    "ok": 13,
-    "total": 13,
+    "ok": 18,
+    "total": 18,
     "notSupported": []
   },
   "structure": [],
+  "warnings": [],
   "hintOverlap": {
     "sharedEightWordSequences": 0,
     "examples": []
@@ -149,11 +191,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 26281,
-    "outputTokens": 5434,
+    "inputTokens": 29839,
+    "outputTokens": 6417,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.2013
+    "listCostUsd": 0.2355
   }
 }

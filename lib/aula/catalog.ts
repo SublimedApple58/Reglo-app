@@ -72,6 +72,7 @@ export async function aulaChapter(ctx: AulaContext, chapterNumber: number) {
       slug: t.slug,
       title: t.title,
       coverUrl: t.coverUrl,
+      coverScene: t.coverScene,
       questionCount: t.questionCount,
       customized: t.customized,
       baseChanged: changed.has(t.id),

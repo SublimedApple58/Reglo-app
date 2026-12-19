@@ -1,0 +1,154 @@
+{
+  "chapterNumber": 20,
+  "intro": {
+    "slug": "patenti-punti-documenti",
+    "title": "Patenti di guida, punti e documenti",
+    "sources": [
+      "cds-art-116",
+      "cds-art-126-bis",
+      "dlgs-59-2011-all-2"
+    ]
+  },
+  "topics": [
+    {
+      "slug": "documenti-e-targhe-del-veicolo",
+      "title": "Documenti e targhe del veicolo",
+      "codes": [
+        "20001",
+        "20002",
+        "20003"
+      ],
+      "sources": [
+        "cds-art-93",
+        "cds-art-100",
+        "cds-art-180",
+        "cds-art-162",
+        "cds-art-72",
+        "cds-art-116",
+        "cds-art-122",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "patenti-am-e-a1",
+      "title": "Patenti AM e A1",
+      "codes": [
+        "20004",
+        "20005"
+      ],
+      "sources": [
+        "cds-art-116",
+        "cds-art-115",
+        "cds-art-124",
+        "cds-art-53",
+        "cds-art-170",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "patenti-a2-e-a",
+      "title": "Patenti A2 e A",
+      "codes": [
+        "20006",
+        "20007"
+      ],
+      "sources": [
+        "cds-art-116",
+        "cds-art-115",
+        "cds-art-124",
+        "cds-art-53",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "patenti-b1-e-b",
+      "title": "Patenti B1 e B",
+      "codes": [
+        "20008",
+        "20009"
+      ],
+      "sources": [
+        "cds-art-116",
+        "cds-art-115",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "rimorchi-codice-96-e-patente-be",
+      "title": "Rimorchi: codice 96 e patente BE",
+      "codes": [
+        "20010",
+        "20011"
+      ],
+      "sources": [
+        "cds-art-116",
+        "cds-art-115",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "ritiro-e-revisione-della-patente",
+      "title": "Ritiro e revisione della patente",
+      "codes": [
+        "20012",
+        "20013"
+      ],
+      "sources": [
+        "cds-art-216",
+        "cds-art-223",
+        "cds-art-128",
+        "cds-art-126",
+        "cds-art-186",
+        "cds-art-126-bis",
+        "cds-art-218",
+        "cds-art-164",
+        "cds-art-180",
+        "cds-art-130",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "sospensione-e-revoca-della-patente",
+      "title": "Sospensione e revoca della patente",
+      "codes": [
+        "20014",
+        "20015"
+      ],
+      "sources": [
+        "cds-art-218",
+        "cds-art-219",
+        "cds-art-130",
+        "cds-art-142",
+        "cds-art-186",
+        "cds-art-189",
+        "cds-art-176",
+        "cds-art-117",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "patente-a-punti",
+      "title": "La patente a punti",
+      "codes": [
+        "20016",
+        "20017"
+      ],
+      "sources": [
+        "cds-art-126-bis",
+        "dlgs-59-2011-all-2"
+      ]
+    },
+    {
+      "slug": "validita-e-rinnovo-della-patente",
+      "title": "Validità e rinnovo della patente",
+      "codes": [
+        "20018"
+      ],
+      "sources": [
+        "cds-art-126",
+        "cds-art-119",
+        "dlgs-59-2011-all-2"
+      ]
+    }
+  ]
+}

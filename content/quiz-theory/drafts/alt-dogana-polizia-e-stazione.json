@@ -1,0 +1,132 @@
+{
+  "topicSlug": "alt-dogana-polizia-e-stazione",
+  "chapterNumber": 4,
+  "title": "Alt: dogana, polizia e casello",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 121, 123 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 04037, 04038, 04039 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "alt-specifici",
+      "text": "Alt - dogana, alt - polizia e alt - stazione sono i segnali di obbligo specifico.",
+      "source": "reg-art-123",
+      "ref": "art. 123 c. 1",
+      "quote": "I segnali di obbligo specifico sono: a) ALT - DOGANA b) ALT - POLIZIA c) ALT - STAZIONE."
+    },
+    {
+      "id": "alt-forma",
+      "text": "I segnali di obbligo sono rotondi; quelli specifici hanno fondo bianco, bordo rosso e simbolo nero.",
+      "source": "reg-art-121",
+      "ref": "art. 121 c. 1-2",
+      "quote": "I segnali di obbligo sono di forma circolare … quelli specifici hanno fondo bianco, bordo rosso e simbolo nero."
+    },
+    {
+      "id": "alt-dogana",
+      "text": "Il segnale alt - dogana segnala un varco doganale al quale è obbligatorio fermarsi.",
+      "source": "reg-art-123",
+      "ref": "art. 123 c. 2",
+      "quote": "Il segnale ALT - DOGANA (fig. II.96) deve essere posto per segnalare un varco doganale al quale è obbligatorio fermarsi."
+    },
+    {
+      "id": "alt-dogana-ue",
+      "text": "Alle frontiere con i paesi aderenti alla Comunità Economica Europea il segnale alt - dogana va sostituito con un altro segnale.",
+      "source": "reg-art-123",
+      "ref": "art. 123 c. 2",
+      "quote": "Il segnale ALT - DOGANA (fig. II.96) deve essere posto … Alle frontiere con i paesi aderenti alla Comunità Economica Europea il segnale va sostituito con quello riportato nelle figg. II.97/a e II.97/b."
+    },
+    {
+      "id": "alt-polizia",
+      "text": "Il segnale alt - polizia segnala un posto di blocco stradale istituito da organi di polizia al quale è obbligatorio fermarsi.",
+      "source": "reg-art-123",
+      "ref": "art. 123 c. 3",
+      "quote": "Il segnale ALT - POLIZIA (fig. II.98) deve essere posto per segnalare un posto di blocco stradale istituito da organi di polizia al quale è obbligatorio fermarsi."
+    },
+    {
+      "id": "alt-polizia-posa",
+      "text": "Il segnale alt - polizia è mobile, si mette a distanza opportuna dal posto di blocco e si ripete all'altezza del punto di arresto.",
+      "source": "reg-art-123",
+      "ref": "art. 123 c. 3",
+      "quote": "Il segnale ALT - POLIZIA (fig. II.98) deve essere posto … Il segnale è di impiego mobile, deve essere posto a distanza opportuna dal posto di blocco … Il segnale deve essere ripetuto all'altezza del punto di arresto."
+    },
+    {
+      "id": "alt-stazione",
+      "text": "Il segnale alt - stazione si mette sulle autostrade e agli accessi controllati per segnalare una stazione dove è obbligatorio fermarsi per pagare il pedaggio.",
+      "source": "reg-art-123",
+      "ref": "art. 123 c. 4",
+      "quote": "Il segnale ALT - STAZIONE (fig. II.99) deve essere posto sulle autostrade e in corrispondenza degli accessi controllati per segnalare una stazione dove è obbligatorio fermarsi per le operazioni di pedaggio."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Tre segnali rotondi, bianchi con il bordo rosso, hanno una barra nera orizzontale e una scritta. Dicono tutti la stessa cosa: più avanti c'è un punto dove ti devi fermare. Rallenta e arresta il veicolo. Cambia solo il motivo: la dogana, la polizia o il casello."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/119.gif",
+      "name": "Alt - polizia (ALT sopra la barra, POLIZIA sotto)",
+      "explanation": "Segnala un posto di blocco stradale della polizia al quale è obbligatorio fermarsi."
+    },
+    {
+      "type": "text",
+      "text": "Sono segnali di obbligo specifico. Non preannunciano un commissariato o una caserma dei carabinieri, una stazione ferroviaria o un imbarco: ti chiedono di fermarti."
+    },
+    {
+      "type": "heading",
+      "text": "Posto di blocco"
+    },
+    {
+      "type": "text",
+      "text": "Alt - polizia preannuncia un posto di blocco istituito dalla polizia: lì ti fermi. È un segnale mobile: lo mettono a una distanza giusta prima del blocco e lo ripetono proprio dove ti devi fermare. Non ti chiede di dare la precedenza ai mezzi della polizia e non riguarda confini o dogane."
+    },
+    {
+      "type": "heading",
+      "text": "Dogana"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/118.gif",
+      "name": "Alt - dogana (DOGANA sopra la barra, DOUANE sotto)",
+      "explanation": "Segnala un varco doganale al quale è obbligatorio fermarsi."
+    },
+    {
+      "type": "text",
+      "text": "Al confine, al varco della dogana, rallenti e ti fermi per il controllo, anche se non hai niente da dichiarare. Sotto la barra può esserci la parola dogana nella lingua del paese vicino. Ai confini con i paesi dell'Unione europea questo segnale viene sostituito da un altro."
+    },
+    {
+      "type": "heading",
+      "text": "Casello"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/120.gif",
+      "name": "Alt - stazione (ALT sopra la barra, STAZIONE sotto)",
+      "explanation": "Segnala una stazione autostradale, o un accesso controllato, dove è obbligatorio fermarsi per il pedaggio."
+    },
+    {
+      "type": "text",
+      "text": "Qui stazione vuol dire casello autostradale. Lo trovi sulle autostrade e agli accessi controllati: ti fermi per pagare il pedaggio. Non c'entrano treni, traghetti o aree riservate alla società dell'autostrada."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Tutti e tre obbligano a fermarsi: dogana, posto di blocco, casello.",
+        "Alla dogana ti fermi anche senza merci da dichiarare.",
+        "Alt - polizia sta prima del blocco ed è ripetuto dove ti fermi.",
+        "Alt - stazione è il casello autostradale, non la stazione dei treni."
+      ]
+    }
+  ]
+}

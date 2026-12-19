@@ -1,166 +1,170 @@
 {
-  "model": "openai:gpt-5.5-2026-04-23/verifier-v3",
-  "checkedAt": "2026-12-17T00:05:10.309Z",
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T17:17:05.363Z",
   "usage": {
-    "calls": 9,
-    "inputTokens": 24874,
-    "outputTokens": 6460
+    "calls": 3,
+    "inputTokens": 26494,
+    "outputTokens": 5723,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2113
   },
   "answers": [
     {
       "id": 95749,
       "answer": "V",
-      "evidence": "L ha la destra libera: attraversa per primo."
+      "evidence": "Ordine: L, C, H."
     },
     {
       "id": 95750,
       "answer": "V",
-      "evidence": "H ha C alla sua destra: attraversa per ultimo."
+      "evidence": "Ordine: L, C, H."
     },
     {
       "id": 95751,
       "answer": "V",
-      "evidence": "L'ordine consentito è solo L, C, H; L e C non passano insieme."
+      "evidence": "Ordine: L, C, H."
     },
     {
       "id": 95752,
       "answer": "V",
-      "evidence": "C ha L alla sua destra: passa dopo L e prima di H."
+      "evidence": "Ordine: L, C, H."
     },
     {
       "id": 95753,
       "answer": "F",
-      "evidence": "L'ordine consentito è solo L, C, H; L e C non passano insieme."
+      "evidence": "Ordine: L, C, H. | Affiancati che non si tagliano la strada passano insieme; gli altri uno alla volta."
     },
     {
       "id": 95754,
       "answer": "F",
-      "evidence": "L'ordine consentito è solo L, C, H; L e C non passano insieme."
+      "evidence": "Ordine: L, C, H."
     },
     {
       "id": 95755,
       "answer": "F",
-      "evidence": "L'ordine consentito è solo L, C, H; L e C non passano insieme."
+      "evidence": "Ordine: L, C, H."
     },
     {
       "id": 95756,
       "answer": "F",
-      "evidence": "L'ordine consentito è solo L, C, H; L e C non passano insieme."
+      "evidence": "Ordine: L, C, H."
     },
     {
       "id": 95757,
       "answer": "F",
-      "evidence": "L'ordine consentito è solo L, C, H; L e C non passano insieme."
+      "evidence": "Ordine: L, C, H."
     },
     {
       "id": 95776,
       "answer": "V",
-      "evidence": "D ha R alla sua destra: passa dopo R, non per primo."
+      "evidence": "Ordine: R, D, B; R non dà la precedenza a nessuno."
     },
     {
       "id": 95777,
       "answer": "V",
-      "evidence": "B ha D alla sua destra: passa dopo tutti gli altri, cioè dopo R e D; non passa insieme a R."
+      "evidence": "L ha già passato l'incrocio. Ordine: R, D, B"
     },
     {
       "id": 95778,
       "answer": "V",
-      "evidence": "R ha la destra libera: impegna l'incrocio senza dare la precedenza a nessuno."
+      "evidence": "R non dà la precedenza a nessuno."
     },
     {
       "id": 95779,
       "answer": "V",
-      "evidence": "B ha D alla sua destra: passa dopo tutti gli altri, cioè dopo R e D; non passa insieme a R."
+      "evidence": "Ordine: R, D, B"
     },
     {
       "id": 95780,
       "answer": "F",
-      "evidence": "B ha D alla sua destra: passa dopo tutti gli altri, cioè dopo R e D; non passa insieme a R."
+      "evidence": "Ordine: R, D, B"
     },
     {
       "id": 95781,
       "answer": "F",
-      "evidence": "D ha R alla sua destra: passa dopo R, non per primo."
+      "evidence": "Ordine: R, D, B"
     },
     {
       "id": 95782,
       "answer": "F",
-      "evidence": "R ha la destra libera: impegna l'incrocio senza dare la precedenza a nessuno. | D ha R alla sua destra: passa dopo R, non per primo. | B ha D alla sua destra: passa dopo tutti gli altri, cioè dopo R e D"
+      "evidence": "Ordine: R, D, B; R non dà la precedenza a nessuno."
     },
     {
       "id": 95783,
       "answer": "F",
-      "evidence": "B ha D alla sua destra: passa dopo tutti gli altri, cioè dopo R e D"
+      "evidence": "Ordine: R, D, B"
     },
     {
       "id": 95808,
       "answer": "V",
-      "evidence": "L ha la destra libera: passa per primo."
+      "evidence": "Ordine: L, poi A e C insieme, poi D."
     },
     {
       "id": 95809,
       "answer": "V",
-      "evidence": "D ha A e C alla sua destra: è l'ultimo a passare."
+      "evidence": "Ordine: L, poi A e C insieme, poi D."
     },
     {
       "id": 95810,
       "answer": "V",
-      "evidence": "A e C hanno L alla loro destra: passano dopo L, insieme, perché sono affiancati e non si tagliano la strada."
+      "evidence": "Ordine: L, poi A e C insieme, poi D."
     },
     {
       "id": 95811,
       "answer": "V",
-      "evidence": "Quindi A deve dare la precedenza a L ma ha la precedenza su D."
+      "evidence": "Ordine: L, poi A e C insieme, poi D."
     },
     {
       "id": 95812,
       "answer": "F",
-      "evidence": "Non passa per primo il veicolo più veloce."
+      "evidence": "non passa prima il più veloce: conta chi hai alla tua destra"
     },
     {
       "id": 95813,
       "answer": "F",
-      "evidence": "D ha A e C alla sua destra: è l'ultimo a passare."
+      "evidence": "Ordine: L, poi A e C insieme, poi D."
     },
     {
       "id": 95814,
       "answer": "F",
-      "evidence": "L ha la destra libera: passa per primo. A e C hanno L alla loro destra: passano dopo L, insieme, perché sono affiancati e non si tagliano la strada. D ha A e C alla sua destra: è l'ultimo a passare."
+      "evidence": "Ordine: L, poi A e C insieme, poi D."
     },
     {
       "id": 95815,
       "answer": "F",
-      "evidence": "L ha la destra libera: passa per primo. A e C hanno L alla loro destra: passano dopo L, insieme, perché sono affiancati e non si tagliano la strada. D ha A e C alla sua destra: è l'ultimo a passare."
+      "evidence": "Ordine: L, poi A e C insieme, poi D."
     },
     {
       "id": 95816,
       "answer": "F",
-      "evidence": "L ha la destra libera: passa per primo. A e C hanno L alla loro destra: passano dopo L, insieme, perché sono affiancati e non si tagliano la strada. D ha A e C alla sua destra: è l'ultimo a passare."
+      "evidence": "Ordine: L, poi A e C insieme, poi D."
     },
     {
       "id": 96008,
       "answer": "V",
-      "evidence": "Quindi A deve dare la precedenza a L ma ha la precedenza su D."
+      "evidence": "Ordine: L, poi A e C insieme, poi D."
     },
     {
       "id": 96009,
       "answer": "V",
-      "evidence": "A e C hanno L alla loro destra: passano dopo L, insieme, perché sono affiancati e non si tagliano la strada."
+      "evidence": "Ordine: L, poi A e C insieme, poi D."
     },
     {
       "id": 96010,
       "answer": "V",
-      "evidence": "Quindi A deve dare la precedenza a L ma ha la precedenza su D."
+      "evidence": "Ordine: L, poi A e C insieme, poi D."
     },
     {
       "id": 96011,
       "answer": "F",
-      "evidence": "Quindi A deve dare la precedenza a L ma ha la precedenza su D."
+      "evidence": "Ordine: L, poi A e C insieme, poi D."
     },
     {
       "id": 96012,
       "answer": "F",
-      "evidence": "A e C hanno L alla loro destra: passano dopo L, insieme, perché sono affiancati e non si tagliano la strada. D ha A e C alla sua destra: è l'ultimo a passare."
+      "evidence": "Ordine: L, poi A e C insieme, poi D."
     },
     {
       "id": 95817,
@@ -170,47 +174,47 @@
     {
       "id": 95818,
       "answer": "V",
-      "evidence": "H svolta a destra: passa per primo, senza aspettare D e B."
+      "evidence": "Ordine: H, D, B, L."
     },
     {
       "id": 95819,
       "answer": "V",
-      "evidence": "B ha D alla sua destra: passa dopo D e prima di L, senza aspettare tutti gli altri tre."
+      "evidence": "Ordine: H, D, B, L. | è L che dà la precedenza a B"
     },
     {
       "id": 95820,
       "answer": "V",
-      "evidence": "D ha H alla sua destra: passa dopo H e prima di B."
+      "evidence": "Ordine: H, D, B, L. | Nelle ultime due chi svolta a destra passa per primo."
     },
     {
       "id": 95821,
       "answer": "V",
-      "evidence": "L ha B alla sua destra: deve dare la precedenza a B e passa per ultimo."
+      "evidence": "è L che dà la precedenza a B"
     },
     {
       "id": 95822,
       "answer": "V",
-      "evidence": "L ha B alla sua destra: deve dare la precedenza a B e passa per ultimo."
+      "evidence": "Ordine: H, D, B, L."
     },
     {
       "id": 95823,
       "answer": "V",
-      "evidence": "D ha H alla sua destra: passa dopo H e prima di B."
+      "evidence": "Ordine: H, D, B, L."
     },
     {
       "id": 95824,
       "answer": "F",
-      "evidence": "B ha D alla sua destra: passa dopo D e prima di L, senza aspettare tutti gli altri tre."
+      "evidence": "Ordine: H, D, B, L."
     },
     {
       "id": 95825,
       "answer": "F",
-      "evidence": "H svolta a destra: passa per primo, senza aspettare D e B."
+      "evidence": "Ordine: H, D, B, L."
     },
     {
       "id": 95826,
       "answer": "F",
-      "evidence": "L e D non passano insieme."
+      "evidence": "Ordine: H, D, B, L."
     },
     {
       "id": 95827,
@@ -220,272 +224,272 @@
     {
       "id": 95828,
       "answer": "F",
-      "evidence": "B svolta a sinistra ma ha la precedenza su L, che gli arriva da sinistra."
+      "evidence": "Svoltare a sinistra però non gli toglie la precedenza su chi arriva dalla sua sinistra."
     },
     {
       "id": 95829,
       "answer": "F",
-      "evidence": "L e D non hanno la precedenza solo perché vanno diritto."
+      "evidence": "Andare diritto non dà la precedenza"
     },
     {
       "id": 95830,
       "answer": "V",
-      "evidence": "Poi D e N, che hanno R alla loro destra, passano insieme dopo R."
+      "evidence": "B entra al centro; poi R; poi D e N insieme; B per ultimo."
     },
     {
       "id": 95831,
       "answer": "V",
-      "evidence": "B completa la svolta a sinistra dopo il transito di N."
+      "evidence": "B entra al centro; poi R; poi D e N insieme; B per ultimo."
     },
     {
       "id": 95832,
       "answer": "V",
-      "evidence": "Poi D e N, che hanno R alla loro destra, passano insieme dopo R."
+      "evidence": "B entra al centro; poi R; poi D e N insieme; B per ultimo."
     },
     {
       "id": 95833,
       "answer": "V",
-      "evidence": "R aveva B alla sua destra: passa dopo che B si è spostato al centro."
+      "evidence": "B entra al centro; poi R"
     },
     {
       "id": 95834,
       "answer": "V",
-      "evidence": "Poi D e N, che hanno R alla loro destra, passano insieme dopo R."
+      "evidence": "poi R; poi D e N insieme"
     },
     {
       "id": 95835,
       "answer": "V",
-      "evidence": "B impegna l'incrocio e si ferma al centro"
+      "evidence": "B entra al centro"
     },
     {
       "id": 95836,
       "answer": "F",
-      "evidence": "R non si ferma al centro e non passa per ultimo"
+      "evidence": "R non si ferma al centro. | B entra al centro; poi R"
     },
     {
       "id": 95837,
       "answer": "F",
-      "evidence": "N e D non passano per primi."
+      "evidence": "B entra al centro; poi R; poi D e N insieme"
     },
     {
       "id": 95838,
       "answer": "F",
-      "evidence": "N e D non passano per primi."
+      "evidence": "B entra al centro; poi R; poi D e N insieme"
     },
     {
       "id": 95839,
       "answer": "F",
-      "evidence": "Né B né D devono dare la precedenza l'uno all'altro: svoltano entrambi a sinistra."
+      "evidence": "B e D non se la danno tra loro."
     },
     {
       "id": 95840,
       "answer": "F",
-      "evidence": "Né B né D devono dare la precedenza l'uno all'altro: svoltano entrambi a sinistra."
+      "evidence": "B e D non se la danno tra loro."
     },
     {
       "id": 95841,
       "answer": "F",
-      "evidence": "R non si ferma al centro e non passa per ultimo"
+      "evidence": "B entra al centro; poi R; poi D e N insieme; B per ultimo."
     },
     {
       "id": 96013,
       "answer": "V",
-      "evidence": "deve dare la precedenza a N, che gli viene di fronte e va diritto."
+      "evidence": "Dal centro B non ha la destra libera: aspetta N"
     },
     {
       "id": 96014,
       "answer": "V",
-      "evidence": "B impegna l'incrocio prima di R ma conclude dopo"
+      "evidence": "B entra al centro; poi R"
     },
     {
       "id": 96015,
       "answer": "V",
-      "evidence": "B completa la svolta a sinistra dopo il transito di N."
+      "evidence": "poi D e N insieme; B per ultimo."
     },
     {
       "id": 96016,
       "answer": "V",
-      "evidence": "B impegna l'incrocio e si ferma al centro: deve dare la precedenza a N"
+      "evidence": "Dal centro B non ha la destra libera: aspetta N"
     },
     {
       "id": 96017,
       "answer": "F",
-      "evidence": "Al centro dell'incrocio B ha D e N alla sua destra: non ha la destra libera per tutta la svolta."
+      "evidence": "Dal centro B non ha la destra libera"
     },
     {
       "id": 96018,
       "answer": "F",
-      "evidence": "B impegna l'incrocio prima di R ma conclude dopo; non entra per ultimo e non deve dare la precedenza a R."
+      "evidence": "B entra al centro; poi R"
     },
     {
       "id": 96019,
       "answer": "F",
-      "evidence": "B impegna l'incrocio prima di R ma conclude dopo; non entra per ultimo e non deve dare la precedenza a R."
+      "evidence": "B non dà la precedenza a R"
     },
     {
       "id": 95957,
       "answer": "V",
-      "evidence": "N completa la svolta a sinistra per ultimo, dopo R e A."
+      "evidence": "N entra e si ferma al centro; R conclude per primo, poi A; N per ultimo."
     },
     {
       "id": 95958,
       "answer": "V",
-      "evidence": "N deve dare la precedenza ad A."
+      "evidence": "N ha la precedenza su R ma la dà ad A."
     },
     {
       "id": 95959,
       "answer": "V",
-      "evidence": "N ha la precedenza su R (R deve darla a N)"
+      "evidence": "N ha la precedenza su R ma la dà ad A."
     },
     {
       "id": 95960,
       "answer": "V",
-      "evidence": "N completa la svolta a sinistra per ultimo, dopo R e A."
+      "evidence": "R conclude per primo, poi A; N per ultimo."
     },
     {
       "id": 95961,
       "answer": "V",
-      "evidence": "N entra per primo e si ferma al centro dell'incrocio. Allora R attraversa e conclude per primo; poi passa A; N completa la svolta a sinistra per ultimo, dopo R e A."
+      "evidence": "N entra e si ferma al centro; R conclude per primo, poi A; N per ultimo."
     },
     {
       "id": 95962,
       "answer": "F",
-      "evidence": "N non attraversa per primo, non impegna l'incrocio per ultimo e non passa tra R e A."
+      "evidence": "R conclude per primo, poi A; N per ultimo."
     },
     {
       "id": 95963,
       "answer": "F",
-      "evidence": "N ha la precedenza su R (R deve darla a N)"
+      "evidence": "N ha la precedenza su R ma la dà ad A."
     },
     {
       "id": 95964,
       "answer": "F",
-      "evidence": "N deve dare la precedenza ad A."
+      "evidence": "N ha la precedenza su R ma la dà ad A."
     },
     {
       "id": 95965,
       "answer": "F",
-      "evidence": "N non attraversa per primo, non impegna l'incrocio per ultimo e non passa tra R e A."
+      "evidence": "R conclude per primo, poi A; N per ultimo."
     },
     {
       "id": 95966,
       "answer": "F",
-      "evidence": "N non attraversa per primo, non impegna l'incrocio per ultimo e non passa tra R e A."
+      "evidence": "N entra e si ferma al centro; R conclude per primo"
     },
     {
       "id": 95983,
       "answer": "V",
-      "evidence": "N ha la precedenza su R (R deve darla a N)"
+      "evidence": "R dà la precedenza a N ma ha la precedenza su A."
     },
     {
       "id": 95984,
       "answer": "V",
-      "evidence": "R ha la precedenza su A e passa prima di A."
+      "evidence": "R dà la precedenza a N ma ha la precedenza su A."
     },
     {
       "id": 95985,
       "answer": "V",
-      "evidence": "N entra per primo e si ferma al centro dell'incrocio. Allora R attraversa e conclude per primo"
+      "evidence": "N entra e si ferma al centro; R conclude per primo"
     },
     {
       "id": 95986,
       "answer": "V",
-      "evidence": "R ha la precedenza su A e passa prima di A."
+      "evidence": "R conclude per primo, poi A"
     },
     {
       "id": 95987,
       "answer": "V",
-      "evidence": "Allora R attraversa e conclude per primo"
+      "evidence": "R conclude per primo"
     },
     {
       "id": 95988,
       "answer": "F",
-      "evidence": "R ha la precedenza su A e passa prima di A."
+      "evidence": "R dà la precedenza a N ma ha la precedenza su A."
     },
     {
       "id": 95989,
       "answer": "F",
-      "evidence": "R non si ferma al centro e non passa per ultimo."
+      "evidence": "R conclude per primo, poi A; N per ultimo."
     },
     {
       "id": 95990,
       "answer": "F",
-      "evidence": "R ha la precedenza su A e passa prima di A."
+      "evidence": "R conclude per primo, poi A"
     },
     {
       "id": 95991,
       "answer": "F",
-      "evidence": "R non si ferma al centro e non passa per ultimo."
+      "evidence": "R non si ferma al centro."
     },
     {
       "id": 96100,
       "answer": "V",
-      "evidence": "P svolta a destra: può passare per primo, senza aspettare gli altri."
+      "evidence": "Ordine: P, D, B, L."
     },
     {
       "id": 96101,
       "answer": "V",
-      "evidence": "D ha P alla sua destra: passa dopo P."
+      "evidence": "Ordine: P, D, B, L. | Nelle ultime due chi svolta a destra passa per primo."
     },
     {
       "id": 96102,
       "answer": "V",
-      "evidence": "B ha D alla sua destra: aspetta che passino P e D."
+      "evidence": "Ordine: P, D, B, L."
     },
     {
       "id": 96103,
       "answer": "V",
-      "evidence": "L ha B alla sua destra: deve dare la precedenza a B e passa per ultimo"
+      "evidence": "è L che dà la precedenza a B"
     },
     {
       "id": 96104,
       "answer": "V",
-      "evidence": "P svolta a destra: può passare per primo, senza aspettare gli altri. D ha P alla sua destra: passa dopo P. B ha D alla sua destra: aspetta che passino P e D. L ha B alla sua destra: deve dare la precedenza a B e passa per ultimo"
+      "evidence": "Ordine: P, D, B, L."
     },
     {
       "id": 96105,
       "answer": "F",
-      "evidence": "L ha B alla sua destra: deve dare la precedenza a B e passa per ultimo; B non deve darla a L."
+      "evidence": "è L che dà la precedenza a B"
     },
     {
       "id": 96106,
       "answer": "F",
-      "evidence": "P svolta a destra: può passare per primo, senza aspettare gli altri."
+      "evidence": "Ordine: P, D, B, L."
     },
     {
       "id": 96107,
       "answer": "F",
-      "evidence": "Ordine: P, D, B, L. | L ha B alla sua destra: deve dare la precedenza a B e passa per ultimo"
+      "evidence": "Ordine: P, D, B, L."
     },
     {
       "id": 96108,
       "answer": "F",
-      "evidence": "P svolta a destra: può passare per primo, senza aspettare gli altri. D ha P alla sua destra: passa dopo P. B ha D alla sua destra: aspetta che passino P e D. L ha B alla sua destra: deve dare la precedenza a B e passa per ultimo; B non deve darla a L. D e L non passano insieme."
+      "evidence": "Ordine: P, D, B, L."
     }
   ],
   "support": [
     {
-      "index": 1,
+      "index": 1000,
       "supported": true,
       "note": ""
     },
     {
-      "index": 2,
+      "index": 1001,
       "supported": true,
       "note": ""
     },
     {
-      "index": 4,
+      "index": 1002,
       "supported": true,
       "note": ""
     },
     {
-      "index": 5,
+      "index": 1003,
       "supported": true,
       "note": ""
     },
     {
-      "index": 7,
+      "index": 1004,
       "supported": true,
       "note": ""
     }

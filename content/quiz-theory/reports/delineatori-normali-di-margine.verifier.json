@@ -1,0 +1,167 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:25:08.513Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 16680,
+    "outputTokens": 2463,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1016
+  },
+  "answers": [
+    {
+      "id": 94595,
+      "answer": "V",
+      "evidence": "Tutto giallo, con due elementi uno sopra l'altro a sinistra e uno solo a destra: sei su una strada o una carreggiata a senso unico. | Segnale: Delineatori di margine per strada a senso unico (gialli: due elementi a sinistra, uno a destra)"
+    },
+    {
+      "id": 94596,
+      "answer": "V",
+      "evidence": "Sono i delineatori di margine, segnali complementari"
+    },
+    {
+      "id": 94597,
+      "answer": "V",
+      "evidence": "Segnano i due bordi di una strada o carreggiata a senso unico"
+    },
+    {
+      "id": 94598,
+      "answer": "V",
+      "evidence": "ti fanno vedere da lontano dove va la strada"
+    },
+    {
+      "id": 94599,
+      "answer": "F",
+      "evidence": "Giallo = senso unico; rosso e bianco = doppio senso. Non confonderli."
+    },
+    {
+      "id": 94600,
+      "answer": "F",
+      "evidence": "Non annunciano strisce pedonali, aree di sosta o altro: disegnano solo il bordo."
+    },
+    {
+      "id": 94601,
+      "answer": "F",
+      "evidence": "Non sono mai in mezzo alla strada"
+    },
+    {
+      "id": 94602,
+      "answer": "F",
+      "evidence": "non dividono la carreggiata in corsie: per quello ci sono le strisce"
+    },
+    {
+      "id": 94603,
+      "answer": "F",
+      "evidence": "Non annunciano strisce pedonali, aree di sosta o altro: disegnano solo il bordo."
+    },
+    {
+      "id": 94604,
+      "answer": "F",
+      "evidence": "Di giorno vedi i paletti bianchi, di notte il catarifrangente brilla con i tuoi fari"
+    },
+    {
+      "id": 94605,
+      "answer": "V",
+      "evidence": "servono sempre, ma più di tutto quando si vede poco"
+    },
+    {
+      "id": 94606,
+      "answer": "V",
+      "evidence": "Sono i delineatori di margine, segnali complementari"
+    },
+    {
+      "id": 94607,
+      "answer": "V",
+      "evidence": "Segnano i due bordi di una strada a doppio senso"
+    },
+    {
+      "id": 94608,
+      "answer": "V",
+      "evidence": "ti fanno vedere da lontano l'andamento della strada"
+    },
+    {
+      "id": 94609,
+      "answer": "F",
+      "evidence": "Sono utili soprattutto quando si vede poco, ma non servono solo di notte."
+    },
+    {
+      "id": 94610,
+      "answer": "F",
+      "evidence": "In rettilineo al massimo 50 metri l'uno dall'altro, non almeno 100."
+    },
+    {
+      "id": 94611,
+      "answer": "F",
+      "evidence": "Stanno ai lati della strada, mai al centro"
+    },
+    {
+      "id": 94612,
+      "answer": "F",
+      "evidence": "e non dividono le corsie"
+    },
+    {
+      "id": 94613,
+      "answer": "F",
+      "evidence": "Bianco a sinistra e rosso a destra: sei su una strada a doppio senso."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

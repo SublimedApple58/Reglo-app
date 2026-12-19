@@ -1,0 +1,146 @@
+{
+  "topicSlug": "passaggio-obbligatorio-e-passaggi-consentiti",
+  "chapterNumber": 4,
+  "title": "Passaggio obbligatorio e passaggi consentiti",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 31, 121, 122; CdS art. 3 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 04016, 04017, 04018, 04019, 04020 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "po-obbligo-forma",
+      "text": "I segnali di obbligo sono rotondi e impongono agli utenti uno specifico comportamento; quelli generici hanno fondo blu e simbolo bianco.",
+      "source": "reg-art-121",
+      "ref": "art. 121 cc. 1-2",
+      "quote": "I segnali di obbligo sono di forma circolare ed impongono agli utenti uno specifico comportamento … Quelli generici hanno fondo blu e simbolo bianco"
+    },
+    {
+      "id": "po-generico",
+      "text": "Passaggio obbligatorio e passaggi consentiti sono segnali di obbligo generico.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 1 lett. c",
+      "quote": "I segnali di obbligo generico sono: … c) PASSAGGIO OBBLIGATORIO O PASSAGGI CONSENTITI"
+    },
+    {
+      "id": "po-obbligo",
+      "text": "I segnali di passaggio obbligatorio indicano al conducente l'obbligo di passare a sinistra o a destra di un ostacolo, di un ingombro, di un salvagente, della testata di un'isola di traffico o di uno spartitraffico, oppure segnalano deviazioni per lavori stradali o altre cause.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 4",
+      "quote": "I segnali di PASSAGGIO OBBLIGATORIO (figg. II.82/a, II.82/b) e di PASSAGGI CONSENTITI (fig. II.83) devono essere usati per indicare al conducente: i primi due l'obbligo di passaggio rispettivamente a sinistra o a destra di un ostacolo, di un ingombro, di un salvagente, di una testata di isola di traffico o di uno spartitraffico posti sulla strada, ovvero per segnalare deviazioni in occasione di lavori stradali o per altre cause"
+    },
+    {
+      "id": "po-consentiti",
+      "text": "Il segnale di passaggi consentiti permette il passaggio da ambedue i lati dell'ostacolo.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 4",
+      "quote": "PASSAGGI CONSENTITI (fig. II.83) … il terzo consente il passaggio da ambedue i lati dell'ostacolo."
+    },
+    {
+      "id": "po-posizione",
+      "text": "Questi segnali si mettono sulla testata dell'isola di traffico, dello spartitraffico o del salvagente, oppure sull'ostacolo o sull'ingombro.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 5",
+      "quote": "I segnali di cui al comma 4 devono essere posti sulla testata dell'isola di traffico, dello spartitraffico, del salvagente, ovvero posizionati sull'ostacolo o sull'ingombro"
+    },
+    {
+      "id": "po-cantieri",
+      "text": "Nel tratto di strada che precede un cantiere si usano, dove previsti, anche i segnali di passaggio obbligatorio e di passaggi consentiti.",
+      "source": "reg-art-31",
+      "ref": "art. 31 cc. 1, 3 lett. b",
+      "quote": "Gli accorgimenti necessari alla sicurezza e alla fluidità della circolazione nel tratto di strada che precede un cantiere … devono essere utilizzati, ove previsti, i seguenti segnali: … b) segnali di obbligo: … 4) passaggio obbligatorio (figg. II.82/a, II.82/b); 5) passaggi consentiti (fig. II.83)"
+    },
+    {
+      "id": "po-salvagente",
+      "text": "Il salvagente è una parte della strada rialzata o delimitata e protetta, destinata al riparo e alla sosta dei pedoni presso attraversamenti pedonali o fermate dei mezzi pubblici.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 45",
+      "quote": "SALVAGENTE: parte della strada, rialzata o opportunamente delimitata e protetta, destinata al riparo ed alla sosta dei pedoni, in corrispondenza di attraversamenti pedonali o di fermate dei trasporti collettivi."
+    },
+    {
+      "id": "po-spartitraffico",
+      "text": "Lo spartitraffico è una parte longitudinale non carrabile della strada che separa correnti di veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 49",
+      "quote": "SPARTITRAFFICO: parte longitudinale non carrabile della strada destinata alla separazione di correnti veicolari."
+    },
+    {
+      "id": "po-isola",
+      "text": "L'isola di traffico, o isola di canalizzazione, è una parte della strada delimitata e non transitabile che incanala le correnti di traffico.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 nn. 27-28",
+      "quote": "ISOLA DI CANALIZZAZIONE: parte della strada, opportunamente delimitata e non transitabile, destinata a incanalare le correnti di traffico. 28) ISOLA DI TRAFFICO: cfr. ISOLA DI CANALIZZAZIONE."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Sulla strada c'è qualcosa da aggirare: un'isola di traffico, uno spartitraffico, un salvagente, un cantiere o un altro ostacolo. Questi cerchi blu, con la freccia bianca obliqua che punta in basso, ti dicono da che parte passare. Sono segnali di obbligo, quindi prescrizioni: non sono indicazioni né divieti."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/101.gif",
+      "name": "Passaggio obbligatorio a sinistra (freccia obliqua verso il basso a sinistra)",
+      "explanation": "Ti obbliga a passare a sinistra dell'ostacolo, dell'isola di traffico, del salvagente o dello spartitraffico su cui è posto."
+    },
+    {
+      "type": "text",
+      "text": "Il segnale sta proprio sull'ostacolo o sulla testata dell'isola, dello spartitraffico o del salvagente. Il salvagente è il rialzo dove i pedoni aspettano, alle strisce o alla fermata del bus; lo spartitraffico è la fascia che separa i due flussi di veicoli."
+    },
+    {
+      "type": "heading",
+      "text": "A sinistra o a destra"
+    },
+    {
+      "type": "text",
+      "text": "Freccia in basso a sinistra: passi a sinistra dell'ostacolo, cioè lo lasci alla tua destra. Non puoi superarlo dalla parte destra."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/102.gif",
+      "name": "Passaggio obbligatorio a destra (freccia obliqua verso il basso a destra)",
+      "explanation": "Ti obbliga a passare a destra dell'ostacolo, dell'isola di traffico, del salvagente o dello spartitraffico su cui è posto."
+    },
+    {
+      "type": "text",
+      "text": "Freccia in basso a destra: passi a destra dell'ostacolo, cioè lo lasci alla tua sinistra. Non puoi superarlo dalla parte sinistra."
+    },
+    {
+      "type": "text",
+      "text": "Non sono svolte: non ti fanno girare a un incrocio e non ti annunciano un incrocio, una curva, una discesa o una strada deformata. La strada continua: solo, passi da un lato. Per le svolte ci sono le frecce che puntano in alto."
+    },
+    {
+      "type": "heading",
+      "text": "Da tutti e due i lati"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/103.gif",
+      "name": "Passaggi consentiti (due frecce oblique verso il basso, a destra e a sinistra)",
+      "explanation": "Ti permette di passare da ambedue i lati dell'ostacolo."
+    },
+    {
+      "type": "text",
+      "text": "Due frecce che scendono ai lati: puoi passare a destra o a sinistra dell'ostacolo, sono gli unici passaggi consentiti. Non ti obbliga a svoltare, non vieta di proseguire e non ha bisogno di un segnale di rotatoria prima: nessuno di questi segnali lo ha."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Freccia in basso a sinistra: passi a sinistra e l'ostacolo resta alla tua destra. Freccia in basso a destra: il contrario.",
+        "Non sono svolte e non annunciano incroci: la strada prosegue.",
+        "Valgono per ostacoli, cantieri, isole di traffico, salvagenti e spartitraffico.",
+        "Sono obblighi: né indicazioni né divieti."
+      ]
+    }
+  ]
+}

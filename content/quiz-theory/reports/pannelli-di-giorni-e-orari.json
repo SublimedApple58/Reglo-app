@@ -1,0 +1,130 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "pannelli-di-giorni-e-orari",
+  "checkedAt": "2026-12-18T22:41:57.519Z",
+  "blocksHash": "0ee96e7fe7e7f07a2b2b902ecefa9ffd69af73aca05850af349ff98332299dcd",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 33,
+    "total": 33,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 10,
+    "total": 10,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 1 lett. c",
+        "quote": "I segnali possono essere muniti di pannelli integrativi nei seguenti casi: … c) per limitare l'efficacia dei segnali a talune categorie di utenti o per determinati periodi di tempo.",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "pgo-periodi"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 6",
+        "quote": "Il modello II.3 indica il TEMPO DI VALIDITÀ, cioè il giorno, l'ora o i minuti primi, mediante cifre o simboli, durante il quale vige la prescrizione o il pericolo",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "pgo-tempo-validita"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. a",
+        "quote": "Il segnale può essere corredato da pannelli integrativi sui quali cifre, o brevi iscrizioni, possono limitare la portata del divieto indicando, secondo i casi: 1) i giorni della settimana o del mese o le ore della giornata durante i quali vige il divieto",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "pgo-sosta-pannello"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 2",
+        "quote": "Le iscrizioni poste sul pannello integrativo dei divieti di sosta e di fermata devono essere concise e del tipo \"7.30 - 19.00\". Nel caso di divieto di sosta valido per un'intera giornata deve essere apposta l'indicazione \"0 - 24\".",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "pgo-iscrizioni"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-116",
+        "ref": "art. 116 c. 1 lett. a",
+        "quote": "I segnali di divieto relativi alla circolazione di tutti i veicoli sono: a) il segnale DIVIETO DI TRANSITO (fig. II.46)",
+        "textHash": "95d135aee18cc1f6857f93ab7b8706fbecf2c88c7f75b95d1f2e118383c8d14c",
+        "found": true,
+        "claim": "pgo-transito"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-116",
+        "ref": "art. 116 c. 1 lett. f",
+        "quote": "il segnale DIVIETO DI SEGNALAZIONI ACUSTICHE (fig. II.51), che indica che è proibito, salvo in caso di pericolo immediato, l'uso di avvisatori acustici.",
+        "textHash": "95d135aee18cc1f6857f93ab7b8706fbecf2c88c7f75b95d1f2e118383c8d14c",
+        "found": true,
+        "claim": "pgo-acustiche"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-117",
+        "ref": "art. 117 c. 1 lett. c, e, i",
+        "quote": "I segnali di divieto alla circolazione relativi a particolari categorie di veicoli sono: … c) il segnale TRANSITO VIETATO AI PEDONI (fig. II.54); … e) il segnale TRANSITO VIETATO AI MOTOCICLI (figura II.56); … il segnale TRANSITO VIETATO AI VEICOLI DI MASSA A PIENO CARICO SUPERIORE A 3,5 t indicata dalla carta di circolazione (fig. II.60/a) non adibiti al trasporto di persone",
+        "textHash": "a56748f0b3cc7e3e49b606fd31ee0c766d7f2ad964bd93db71547e0656079bff",
+        "found": true,
+        "claim": "pgo-categorie"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 9",
+        "quote": "I segnali di CIRCOLAZIONE RISERVATA A DETERMINATE CATEGORIE DI UTENTI il cui simbolo è in essi contenuto indicano che la strada o parte di essa è riservata alla sola categoria di utenti prevista mentre è vietata alle altre. Tali segnali sono: a) il segnale PERCORSO PEDONALE (fig. II.88) … b) il segnale PISTA CICLABILE (fig. II.90)",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "pgo-riservata"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. c",
+        "quote": "Il segnale può essere corredato da pannelli integrativi per indicare con valore prescrittivo: limitazioni di tempo, tariffe per i parcheggi a pagamento, lo schema di disposizione dei veicoli (sosta parallela, obliqua, ortogonale), nonché categorie ammesse o escluse.",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "pgo-parcheggio"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 13,
+    "total": 13,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 29856,
+    "outputTokens": 5820,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.236
+  }
+}

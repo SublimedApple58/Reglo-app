@@ -1,0 +1,162 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:52:37.231Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 15802,
+    "outputTokens": 2698,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1027
+  },
+  "answers": [
+    {
+      "id": 96296,
+      "answer": "V",
+      "evidence": "Dal lato verso il centro della strada guarda nello specchietto e voltati: non devono arrivare veicoli."
+    },
+    {
+      "id": 96297,
+      "answer": "V",
+      "evidence": "Su una strada stretta controlla sia chi arriva da dietro sia chi arriva di fronte."
+    },
+    {
+      "id": 96298,
+      "answer": "V",
+      "evidence": "se sosti a sinistra su un senso unico, chi scende a sinistra apre verso il traffico"
+    },
+    {
+      "id": 96299,
+      "answer": "V",
+      "evidence": "Avvisa anche i passeggeri: a destra in città badino ai pedoni"
+    },
+    {
+      "id": 96300,
+      "answer": "F",
+      "evidence": "In sosta spegni sempre il motore, anche se ti fermi poco"
+    },
+    {
+      "id": 96301,
+      "answer": "F",
+      "evidence": "Su una strada stretta controlla sia chi arriva da dietro sia chi arriva di fronte."
+    },
+    {
+      "id": 96378,
+      "answer": "V",
+      "evidence": "tira il freno di stazionamento (il freno a mano) e inserisci la marcia più bassa"
+    },
+    {
+      "id": 96379,
+      "answer": "V",
+      "evidence": "Poi fai in modo che l'auto non si muova, in piano come in pendenza"
+    },
+    {
+      "id": 96380,
+      "answer": "V",
+      "evidence": "Freno a mano e marcia più bassa su ogni strada; sulle forti pendenze ruote verso il marciapiede."
+    },
+    {
+      "id": 96381,
+      "answer": "V",
+      "evidence": "In sosta motore spento, anche per poco e anche con il climatizzatore."
+    },
+    {
+      "id": 96382,
+      "answer": "F",
+      "evidence": "inserisci la marcia più bassa. Non la quarta e non la folle."
+    },
+    {
+      "id": 96383,
+      "answer": "F",
+      "evidence": "inserisci la marcia più bassa. Non la quarta e non la folle."
+    },
+    {
+      "id": 96469,
+      "answer": "V",
+      "evidence": "Prima di aprire una porta, di scendere o di lasciarla aperta, controlla che non sia un pericolo o un intralcio per nessuno."
+    },
+    {
+      "id": 96470,
+      "answer": "V",
+      "evidence": "Dal lato verso il centro della strada guarda nello specchietto e voltati: non devono arrivare veicoli."
+    },
+    {
+      "id": 96471,
+      "answer": "V",
+      "evidence": "Dal lato del marciapiede guarda i pedoni che passano."
+    },
+    {
+      "id": 96472,
+      "answer": "V",
+      "evidence": "Prima di aprire una porta, di scendere o di lasciarla aperta, controlla che non sia un pericolo o un intralcio per nessuno."
+    },
+    {
+      "id": 96473,
+      "answer": "V",
+      "evidence": "guarda nello specchietto e voltati: non devono arrivare veicoli"
+    },
+    {
+      "id": 96474,
+      "answer": "V",
+      "evidence": "In sosta spegni sempre il motore"
+    },
+    {
+      "id": 96475,
+      "answer": "F",
+      "evidence": "Aprire da quel lato non è vietato, e non serve mettere la freccia."
+    },
+    {
+      "id": 96476,
+      "answer": "F",
+      "evidence": "Aprire da quel lato non è vietato"
+    },
+    {
+      "id": 96477,
+      "answer": "F",
+      "evidence": "In sosta spegni sempre il motore, anche se ti fermi poco e anche per tenere acceso il climatizzatore."
+    },
+    {
+      "id": 96478,
+      "answer": "F",
+      "evidence": "Il freno a mano lo tiri in salita e in discesa."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

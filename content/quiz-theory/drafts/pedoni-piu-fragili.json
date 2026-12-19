@@ -1,0 +1,131 @@
+{
+  "topicSlug": "pedoni-piu-fragili",
+  "chapterNumber": 1,
+  "title": "Anziani, non vedenti e pedoni fragili",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 140, 158, 191 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.4; domande ministeriali dei codici 01042, 01043, 01044, 01050 per la condotta senza norma. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.4",
+      "quote": "categorie di utenti particolarmente esposte quali bambini, pedoni, ciclisti e persone con mobilità ridotta"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "pf-principio",
+      "text": "Gli utenti della strada devono comportarsi in modo da non essere un pericolo o un intralcio per la circolazione e da salvaguardare la sicurezza stradale.",
+      "source": "cds-art-140",
+      "ref": "art. 140 c. 1",
+      "quote": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione ed in modo che sia in ogni caso salvaguardata la sicurezza stradale."
+    },
+    {
+      "id": "pf-invalidi",
+      "text": "I conducenti devono fermarsi quando una persona invalida con ridotte capacità motorie o su carrozzella, con il bastone bianco, accompagnata da un cane guida, o sordocieca con il bastone bianco-rosso, attraversa la carreggiata o sta per attraversarla.",
+      "source": "cds-art-191",
+      "ref": "art. 191 c. 3",
+      "quote": "I conducenti devono fermarsi quando una persona invalida con ridotte capacità motorie o su carrozzella, o munita di bastone bianco, o accompagnata da cane guida, o munita di bastone bianco-rosso in caso di persona sordo-cieca, o comunque altrimenti riconoscibile, attraversa la carreggiata o si accinge ad attraversarla"
+    },
+    {
+      "id": "pf-anziani",
+      "text": "I conducenti devono prevenire le situazioni di pericolo che possono nascere da comportamenti scorretti o maldestri di bambini o anziani, quando è ragionevole prevederli.",
+      "source": "cds-art-191",
+      "ref": "art. 191 c. 3",
+      "quote": "I conducenti devono fermarsi quando … e devono comunque prevenire situazioni di pericolo che possano derivare da comportamenti scorretti o maldestri di bambini o di anziani, quando sia ragionevole prevederli in relazione alla situazione di fatto."
+    },
+    {
+      "id": "pf-strisce",
+      "text": "Dove il traffico non è regolato da agenti o semafori, i conducenti devono dare la precedenza, rallentando gradualmente e fermandosi, ai pedoni che passano sugli attraversamenti pedonali o sono lì vicino.",
+      "source": "cds-art-191",
+      "ref": "art. 191 c. 1",
+      "quote": "Quando il traffico non è regolato da agenti o da semafori, i conducenti devono dare la precedenza, rallentando gradualmente e fermandosi, ai pedoni che transitano sugli attraversamenti pedonali o si trovano nelle loro immediate prossimità."
+    },
+    {
+      "id": "pf-gia-iniziato",
+      "text": "Sulle strade senza attraversamenti pedonali i conducenti devono permettere al pedone che ha già iniziato ad attraversare di raggiungere il lato opposto in sicurezza.",
+      "source": "cds-art-191",
+      "ref": "art. 191 c. 2",
+      "quote": "Sulle strade sprovviste di attraversamenti pedonali i conducenti devono consentire al pedone, che abbia già iniziato l'attraversamento impegnando la carreggiata, di raggiungere il lato opposto in condizioni di sicurezza."
+    },
+    {
+      "id": "pf-scivoli",
+      "text": "La sosta è vietata in corrispondenza degli scivoli o dei raccordi tra marciapiedi e carreggiata usati dai veicoli per persone invalide.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. g",
+      "quote": "La sosta di un veicolo è inoltre vietata: … negli spazi riservati alla fermata o alla sosta dei veicoli per persone invalide di cui all'art. 188 e in corrispondenza degli scivoli o dei raccordi tra i marciapiedi, rampe o corridoi di transito e la carreggiata utilizzati dagli stessi veicoli"
+    },
+    {
+      "id": "pf-marciapiede",
+      "text": "Fermata e sosta sono vietate sui marciapiedi, salvo diversa segnalazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. h",
+      "quote": "La fermata e la sosta sono vietate: … sui marciapiedi, salvo diversa segnalazione"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Alcune persone in strada hanno bisogno di più tempo e di più attenzione: persone con disabilità o che si muovono a fatica, anziani, bambini che attraversano, donne incinte, chi spinge una carrozzina, chi va in bicicletta. Con loro usa più prudenza."
+    },
+    {
+      "type": "text",
+      "text": "Più prudenza anche con chi guida in modo incerto e con chi guida un veicolo adattato per persone con disabilità. Non c'entrano invece i tassisti, chi guida un'auto elettrica o chi ha preso la patente all'estero: con loro valgono le regole di sempre."
+    },
+    {
+      "type": "heading",
+      "text": "Gli anziani"
+    },
+    {
+      "type": "text",
+      "text": "Una persona anziana spesso vede e sente meno bene, può valutare male la velocità delle auto e reagisce più lentamente al pericolo. Può non guardare né a destra né a sinistra, non fare attenzione a te o fermarsi di colpo in mezzo alla strada."
+    },
+    {
+      "type": "text",
+      "text": "Non contare su riflessi rapidi, su un passo svelto o sull'esperienza. Rallenta, lasciale tutto il tempo e non avvicinarti troppo: potrebbe sentirsi minacciata e fare un movimento pericoloso. Niente lampeggi né clacson per farla sbrigare. Che attraversi da destra o da sinistra non cambia niente: la lasci passare."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/218.gif",
+      "name": "Attraversamento pedonale",
+      "explanation": "Segnala le strisce pedonali: se non ci sono semaforo o vigile, rallenti e ti fermi per i pedoni che attraversano."
+    },
+    {
+      "type": "heading",
+      "text": "Bastone bianco o bianco-rosso"
+    },
+    {
+      "type": "text",
+      "text": "Il bastone bianco lo usa chi non vede; il bastone bianco-rosso chi è sordo e cieco. Quando una di queste persone attraversa o sta per attraversare, ti fermi e le dai la precedenza: anche fuori dalle strisce, a qualunque distanza siano, e anche se non ha il cane guida. Lo stesso per chi è in carrozzella o ha un cane guida."
+    },
+    {
+      "type": "text",
+      "text": "Rallenta con dolcezza, senza frenate brusche che la spaventano. Non suonare, non accelerare per passare prima e non metterle fretta: può camminare piano e con incertezza. Il tuo compito è facilitarle l'attraversamento."
+    },
+    {
+      "type": "heading",
+      "text": "Incinte e carrozzine"
+    },
+    {
+      "type": "text",
+      "text": "Una donna incinta o chi spinge una carrozzina cammina più piano, non più in fretta. Lasciali attraversare senza fretta, da qualunque lato arrivino, e non avvicinarti troppo per non spaventarli."
+    },
+    {
+      "type": "text",
+      "text": "Quando parcheggi non coprire gli scivoli del marciapiede: servono alla carrozzella di chi ha una disabilità e anche alle carrozzine, a qualsiasi ora. E non sostare sul marciapiede se non è permesso da un segnale: toglieresti lo spazio a chi cammina."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Anziani, bambini, persone con disabilità, donne incinte e carrozzine: più prudenza, più tempo, niente clacson.",
+        "Bastone bianco o bianco-rosso: ti fermi e dai la precedenza, anche fuori dalle strisce e senza cane guida.",
+        "Gli scivoli del marciapiede non si coprono mai, a nessuna ora."
+      ]
+    }
+  ]
+}

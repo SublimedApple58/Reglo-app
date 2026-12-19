@@ -1,0 +1,222 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "autoveicoli-e-macchine-agricole",
+  "checkedAt": "2026-12-18T19:59:41.567Z",
+  "blocksHash": "5ce8c7f7e5efbb65ffae7f572ce233af828eafb2aa5e842f370a099c543793b2",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 49,
+    "total": 49,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 20,
+    "total": 20,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-54",
+        "ref": "art. 54 c. 1",
+        "quote": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli, e si distinguono in:",
+        "textHash": "14ae81a02603755cc6f8891459fa9566eacaf8b6d3f7a3aa80524711b1fe350e",
+        "found": true,
+        "claim": "av-autoveicoli"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-53",
+        "ref": "art. 53 c. 1 lett. h",
+        "quote": "I motoveicoli sono veicoli a motore, a due, tre o quattro ruote, e si distinguono in: … quadricicli a motore: veicoli a quattro ruote",
+        "textHash": "bb99138e0dc20eba3dd01c6fd1d866471aa33bd4fa9c0f03929af3d2a9fb0ef0",
+        "found": true,
+        "claim": "av-quad-moto"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-54",
+        "ref": "art. 54 c. 1 lett. a",
+        "quote": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli, e si distinguono in: … autovetture: veicoli destinati al trasporto di persone, aventi al massimo nove posti, compreso quello del conducente",
+        "textHash": "14ae81a02603755cc6f8891459fa9566eacaf8b6d3f7a3aa80524711b1fe350e",
+        "found": true,
+        "claim": "av-autovettura"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-54",
+        "ref": "art. 54 c. 1 lett. b",
+        "quote": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli, e si distinguono in: … autobus: veicoli destinati al trasporto di persone equipaggiati con più di nove posti compreso quello del conducente",
+        "textHash": "14ae81a02603755cc6f8891459fa9566eacaf8b6d3f7a3aa80524711b1fe350e",
+        "found": true,
+        "claim": "av-autobus"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-54",
+        "ref": "art. 54 c. 1 lett. d",
+        "quote": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli, e si distinguono in: … autocarri: veicoli destinati al trasporto di cose e delle persone addette all'uso o al trasporto delle cose stesse",
+        "textHash": "14ae81a02603755cc6f8891459fa9566eacaf8b6d3f7a3aa80524711b1fe350e",
+        "found": true,
+        "claim": "av-autocarro"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-54",
+        "ref": "art. 54 c. 1 lett. f",
+        "quote": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli, e si distinguono in: … autoveicoli per trasporti specifici: veicoli destinati al trasporto di determinate cose o di persone in particolari condizioni, caratterizzati dall'essere muniti permanentemente di speciali attrezzature relative a tale scopo",
+        "textHash": "14ae81a02603755cc6f8891459fa9566eacaf8b6d3f7a3aa80524711b1fe350e",
+        "found": true,
+        "claim": "av-specifici"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-54",
+        "ref": "art. 54 c. 1 lett. m",
+        "quote": "Gli autoveicoli sono veicoli a motore con almeno quattro ruote, esclusi i motoveicoli, e si distinguono in: … autocaravan: veicoli aventi una speciale carrozzeria ed attrezzati permanentemente per essere adibiti al trasporto e all'alloggio di sette persone al massimo, compreso il conducente",
+        "textHash": "14ae81a02603755cc6f8891459fa9566eacaf8b6d3f7a3aa80524711b1fe350e",
+        "found": true,
+        "claim": "av-camper"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-116",
+        "ref": "art. 116 c. 3 lett. f",
+        "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati: … f) B: … autoveicoli la cui massa massima autorizzata non supera 3500 kg … ai veicoli di questa categoria può essere agganciato un rimorchio avente una massa massima autorizzata non superiore a 750 kg",
+        "textHash": "095dcbfda7afd5c8890a766aeae020a661affa7eb6146ef27beb9246114539c2",
+        "found": true,
+        "claim": "av-rimorchio"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-56",
+        "ref": "art. 56 c. 4",
+        "quote": "I carrelli appendice a non più di due ruote destinati al trasporto di bagagli, attrezzi e simili, e trainabili da motoveicoli di cui all'articolo 53 e da autoveicoli",
+        "textHash": "658d839ee291393a0b5512914a0f44b73ab93abe2bd373fb099f922a5e12234d",
+        "found": true,
+        "claim": "av-carrello"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-80",
+        "ref": "art. 80 c. 3",
+        "quote": "Per le autovetture … la revisione deve essere disposta entro quattro anni dalla data di prima immatricolazione e successivamente ogni due anni",
+        "textHash": "74a71a68246e3c6d50df942bac2235aa8da1136203d4e3637bd17aca3d7e7e83",
+        "found": true,
+        "claim": "av-revisione-auto"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-80",
+        "ref": "art. 80 c. 1",
+        "quote": "Il Ministro dei trasporti stabilisce, con propri decreti, i criteri, i tempi e le modalità per l'effettuazione della revisione generale o parziale delle categorie di veicoli a motore",
+        "textHash": "74a71a68246e3c6d50df942bac2235aa8da1136203d4e3637bd17aca3d7e7e83",
+        "found": true,
+        "claim": "av-revisione"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-57",
+        "ref": "art. 57 c. 1",
+        "quote": "Le macchine agricole sono macchine a ruote o a cingoli destinate a essere impiegate nelle attività … possono, in quanto veicoli, circolare su strada: … per il proprio trasferimento; … per il trasporto, per conto delle aziende agricole e forestali, di prodotti",
+        "textHash": "b385013e2bddfa125395f0090c1f510aad34edaf401fb65eea272d73c36009ee",
+        "found": true,
+        "claim": "av-agricole"
+      },
+      {
+        "index": 1012,
+        "source": "cds-art-57",
+        "ref": "art. 57 c. 2",
+        "quote": "Ai fini della circolazione su strada le macchine agricole si distinguono in: … SEMOVENTI: … macchine agricole operatrici a due o più assi: macchine munite o predisposte per l'applicazione di speciali apparecchiature per l'esecuzione di operazioni agricole … TRAINATE:",
+        "textHash": "b385013e2bddfa125395f0090c1f510aad34edaf401fb65eea272d73c36009ee",
+        "found": true,
+        "claim": "av-agricole-tipi"
+      },
+      {
+        "index": 1013,
+        "source": "cds-art-57",
+        "ref": "art. 57 c. 4",
+        "quote": "Le macchine agricole di cui alla lettera a), numeri 1 e 2, e di cui alla lettera b), numero 1, possono essere attrezzate con un numero di posti per gli addetti non superiore a tre, compreso quello del conducente",
+        "textHash": "b385013e2bddfa125395f0090c1f510aad34edaf401fb65eea272d73c36009ee",
+        "found": true,
+        "claim": "av-agricole-posti"
+      },
+      {
+        "index": 1014,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 3 lett. c",
+        "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate: … macchine agricole e macchine operatrici: 40 km/h se montati su pneumatici o su altri sistemi equipollenti; 15 km/h in tutti gli altri casi",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true,
+        "claim": "av-velocita"
+      },
+      {
+        "index": 1015,
+        "source": "cds-art-58",
+        "ref": "art. 58 c. 1",
+        "quote": "Le macchine operatrici sono macchine semoventi o trainate, a ruote o a cingoli, destinate ad operare su strada o nei cantieri, equipaggiate, eventualmente, con speciali attrezzature.",
+        "textHash": "f9f238b6579227b8e90f0c6aaaed0c41ac4a868060a80824cc2fd6810a61fa31",
+        "found": true,
+        "claim": "av-operatrici"
+      },
+      {
+        "index": 1016,
+        "source": "cds-art-58",
+        "ref": "art. 58 c. 2",
+        "quote": "Ai fini della circolazione su strada le macchine operatrici si distinguono in: … macchine impiegate per la costruzione e la manutenzione di opere civili o delle infrastrutture stradali … macchine sgombraneve",
+        "textHash": "f9f238b6579227b8e90f0c6aaaed0c41ac4a868060a80824cc2fd6810a61fa31",
+        "found": true,
+        "claim": "av-operatrici-tipi"
+      },
+      {
+        "index": 1017,
+        "source": "cds-art-58",
+        "ref": "art. 58 c. 3",
+        "quote": "Le macchine operatrici semoventi, in relazione alle loro caratteristiche, possono essere attrezzate con un numero di posti, per gli addetti, non superiore a tre, compreso quello del conducente.",
+        "textHash": "f9f238b6579227b8e90f0c6aaaed0c41ac4a868060a80824cc2fd6810a61fa31",
+        "found": true,
+        "claim": "av-operatrici-posti"
+      },
+      {
+        "index": 1018,
+        "source": "cds-art-124",
+        "ref": "art. 124 c. 1",
+        "quote": "occorre avere ottenuto una delle patenti di cui all'articolo 116, comma 3, e precisamente: … della categoria A1, per la guida delle macchine agricole o dei loro complessi che non superino i limiti di sagoma e di peso stabiliti dall'articolo 53, comma 4, e che non superino la velocità di 40 km/h; … della categoria B, per la guida delle macchine agricole, diverse da quelle di cui alla lettera a), nonché delle macchine operatrici; … della categoria C1, per le macchine operatrici eccezionali",
+        "textHash": "fe6a1318f21286256c04bbf00dc88778461ff7b692d147cd4b1e51f27235913a",
+        "found": true,
+        "claim": "av-patenti"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 21,
+    "total": 21,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2889 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 25583,
+    "outputTokens": 4610,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1811
+  }
+}

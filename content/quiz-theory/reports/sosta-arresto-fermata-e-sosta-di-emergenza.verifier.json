@@ -1,0 +1,177 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:47:02.923Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 17831,
+    "outputTokens": 2808,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1133
+  },
+  "answers": [
+    {
+      "id": 96316,
+      "answer": "V",
+      "evidence": "L'arresto è l'interruzione della marcia che ti impone la circolazione: il semaforo rosso"
+    },
+    {
+      "id": 96317,
+      "answer": "V",
+      "evidence": "sospendi la marcia per poco, per far salire o scendere persone"
+    },
+    {
+      "id": 96318,
+      "answer": "V",
+      "evidence": "per un'esigenza di brevissima durata, come chiedere un'informazione a un agente del traffico"
+    },
+    {
+      "id": 96319,
+      "answer": "V",
+      "evidence": "per un'esigenza di brevissima durata"
+    },
+    {
+      "id": 96320,
+      "answer": "F",
+      "evidence": "Non nasce da esigenze tue o dei passeggeri."
+    },
+    {
+      "id": 96321,
+      "answer": "F",
+      "evidence": "Arresto: lo impone il traffico. Fermata: la decidi tu"
+    },
+    {
+      "id": 96322,
+      "answer": "F",
+      "evidence": "Non c'è una durata massima in minuti"
+    },
+    {
+      "id": 96323,
+      "answer": "F",
+      "evidence": "La fermata non ha un limite di minuti né di passeggeri che scendono."
+    },
+    {
+      "id": 96372,
+      "answer": "V",
+      "evidence": "La sosta è la sospensione della marcia che dura nel tempo: puoi scendere e allontanarti dal veicolo"
+    },
+    {
+      "id": 96373,
+      "answer": "V",
+      "evidence": "In sosta puoi allontanarti"
+    },
+    {
+      "id": 96374,
+      "answer": "V",
+      "evidence": "prendi le cautele per evitare incidenti"
+    },
+    {
+      "id": 96375,
+      "answer": "V",
+      "evidence": "fai in modo che nessuno possa usare il veicolo senza il tuo consenso"
+    },
+    {
+      "id": 96376,
+      "answer": "F",
+      "evidence": "Di notte non devi lasciare accese le luci di posizione in ogni caso"
+    },
+    {
+      "id": 96377,
+      "answer": "F",
+      "evidence": "il limite delle tre ore vale per la sosta di emergenza, non per la sosta normale"
+    },
+    {
+      "id": 96464,
+      "answer": "V",
+      "evidence": "perché il veicolo è inutilizzabile per un guasto"
+    },
+    {
+      "id": 96465,
+      "answer": "V",
+      "evidence": "o perché tu o un passeggero state male"
+    },
+    {
+      "id": 96466,
+      "answer": "F",
+      "evidence": "Non c'entrano il traffico né la salita o la discesa di una persona invalida"
+    },
+    {
+      "id": 96467,
+      "answer": "F",
+      "evidence": "Non c'entrano il traffico né la salita o la discesa di una persona invalida"
+    },
+    {
+      "id": 96468,
+      "answer": "F",
+      "evidence": "Non c'entrano il traffico né la salita o la discesa di una persona invalida"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

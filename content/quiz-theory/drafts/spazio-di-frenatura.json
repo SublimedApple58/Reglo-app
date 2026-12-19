@@ -1,0 +1,117 @@
+{
+  "topicSlug": "spazio-di-frenatura",
+  "chapterNumber": 12,
+  "title": "Spazio di frenatura",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 79, 141; Regolamento artt. 89, 93 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 12008, 12009, per come lo spazio di frenatura cambia con velocità, aderenza e pendenza, che la norma non dice; figure 017, 018, 024 dai temi dei segnali di pericolo. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "principi fondamentali relativi all'osservanza della distanza di sicurezza fra i veicoli, allo spazio di frenata e alla tenuta di strada in diverse condizioni sia atmosferiche sia della strada"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sf-velocita",
+      "text": "Il conducente deve regolare la velocità tenendo conto delle caratteristiche e delle condizioni della strada, in modo da evitare ogni pericolo per la sicurezza delle persone e delle cose.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose"
+    },
+    {
+      "id": "sf-discese",
+      "text": "Il conducente deve regolare la velocità nelle forti discese.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità … nelle forti discese"
+    },
+    {
+      "id": "sf-efficienza",
+      "text": "I veicoli a motore in circolazione devono essere tenuti in condizioni di massima efficienza, tale da garantire la sicurezza; le prescrizioni tecniche riguardano in particolare i pneumatici e la frenatura.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 1-2",
+      "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza … particolarmente per quanto riguarda i pneumatici e i sistemi equivalenti, la frenatura"
+    },
+    {
+      "id": "sf-pendenza",
+      "text": "I segnali discesa pericolosa e salita ripida presegnalano un tratto che, nel senso di marcia, scende o sale con una pendenza tale da costituire pericolo; la pendenza è espressa in percentuale.",
+      "source": "reg-art-89",
+      "ref": "art. 89 c. 1-2",
+      "quote": "Il segnale di DISCESA PERICOLOSA (fig. II.15) o di SALITA RIPIDA (fig. II.16) deve essere utilizzato per presegnalare un tratto di strada con andamento rispettivamente discendente o ascendente secondo il senso di marcia, con pendenza tale da costituire pericolo … La pendenza, in ambedue i casi, deve essere espressa in percentuale."
+    },
+    {
+      "id": "sf-sdrucciolevole",
+      "text": "Il segnale strada sdrucciolevole presegnala un tratto di carreggiata che in particolari condizioni può essere più scivoloso del normale.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 1",
+      "quote": "Il segnale STRADA SDRUCCIOLEVOLE (fig. II.22) deve essere usato per presegnalare un tratto della carreggiata che in particolari condizioni può presentare una superficie sdrucciolevole in misura superiore al normale."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Lo spazio di frenatura è la strada che l'auto percorre da quando inizi a frenare a quando si ferma. Non comprende il tempo di reazione, che viene prima, mentre il piede va sul pedale: per questo i riflessi pronti non accorciano lo spazio di frenatura."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/017.gif",
+      "name": "Discesa pericolosa (10%)",
+      "explanation": "Ti avvisa che più avanti la strada scende con una pendenza pericolosa, scritta in percentuale."
+    },
+    {
+      "type": "heading",
+      "text": "Conta la velocità"
+    },
+    {
+      "type": "text",
+      "text": "Lo spazio di frenatura dipende dalla velocità, e cresce più in fretta di lei. Se raddoppi la velocità diventa 4 volte più lungo, non il doppio. Se la triplichi diventa 9 volte più lungo; se la quadruplichi, 16 volte. Il numero si moltiplica per sé stesso: 2 × 2 = 4, 3 × 3 = 9, 4 × 4 = 16."
+    },
+    {
+      "type": "heading",
+      "text": "Asfalto e gomme"
+    },
+    {
+      "type": "text",
+      "text": "Per frenare le gomme devono far presa sull'asfalto: è l'aderenza. Se l'aderenza tra pneumatico e asfalto è bassa, lo spazio di frenatura aumenta. Succede con la strada bagnata, innevata o ghiacciata."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/024.gif",
+      "name": "Strada sdrucciolevole",
+      "explanation": "Ti avvisa di un tratto di carreggiata che in certe condizioni può essere più scivoloso del normale."
+    },
+    {
+      "type": "text",
+      "text": "Non bloccare le ruote: una ruota bloccata striscia sull'asfalto e non sterza, e lo spazio di frenatura non diminuisce. Freni e pneumatici vanno tenuti efficienti, e con la strada bagnata regoli la velocità."
+    },
+    {
+      "type": "heading",
+      "text": "Discesa e salita"
+    },
+    {
+      "type": "text",
+      "text": "In discesa il peso dell'auto la spinge in avanti e lo spazio di frenatura aumenta. In salita la pendenza ti aiuta a fermarti e lo spazio diminuisce. Vale anche sul dosso: nel tratto in discesa lo spazio aumenta, non diminuisce. Nelle forti discese regola la velocità."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/018.gif",
+      "name": "Salita ripida (10%)",
+      "explanation": "Ti avvisa che più avanti la strada sale con una pendenza pericolosa, scritta in percentuale."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Velocità doppia, frenata 4 volte più lunga; tripla, 9 volte; quadrupla, 16 volte.",
+        "Aumenta con poca aderenza, strada bagnata o innevata, e in discesa; diminuisce in salita.",
+        "Riflessi pronti e ruote bloccate non accorciano lo spazio di frenatura."
+      ]
+    }
+  ]
+}

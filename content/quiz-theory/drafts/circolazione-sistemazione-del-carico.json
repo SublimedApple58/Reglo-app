@@ -1,0 +1,116 @@
+{
+  "topicSlug": "circolazione-sistemazione-del-carico",
+  "chapterNumber": 13,
+  "title": "Sistemazione del carico",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 164, 170; Regolamento art. 361 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali del codice 13004, per la portata che la norma salvata non dice; figura 302 (pannello per carico sporgente, da un altro argomento), perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "fattori di sicurezza legati al veicolo, al carico e alle persone trasportate"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "car-come",
+      "text": "Il carico deve essere sistemato in modo da evitarne la caduta o la dispersione, da non diminuire la visibilità al conducente né impedirgli la libertà dei movimenti nella guida, da non compromettere la stabilità del veicolo e da non coprire luci, targhe e segnali fatti col braccio.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 1",
+      "quote": "Il carico dei veicoli deve essere sistemato in modo da evitare la caduta o la dispersione dello stesso; da non diminuire la visibilità al conducente né impedirgli la libertà dei movimenti nella guida; da non compromettere la stabilità del veicolo; da non mascherare dispositivi di illuminazione e di segnalazione visiva né le targhe di riconoscimento e i segnali fatti col braccio."
+    },
+    {
+      "id": "car-sagoma",
+      "text": "Il carico non deve superare i limiti di sagoma e non può sporgere dalla parte anteriore del veicolo; dalla parte posteriore può sporgere, se fatto di cose indivisibili, fino ai 3/10 della lunghezza del veicolo.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 2",
+      "quote": "Il carico non deve superare i limiti di sagoma stabiliti dall'art. 61 e non può sporgere longitudinalmente dalla parte anteriore del veicolo; può sporgere longitudinalmente dalla parte posteriore, se costituito da cose indivisibili, fino ai 3/10 della lunghezza del veicolo stesso"
+    },
+    {
+      "id": "car-pannello",
+      "text": "La sporgenza longitudinale del carico deve essere segnalata con uno o due pannelli quadrangolari rivestiti di materiale retroriflettente, posti alle estremità della sporgenza.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 6",
+      "quote": "In ogni caso la sporgenza longitudinale deve essere segnalata mediante uno o due speciali pannelli quadrangolari, rivestiti di materiale retroriflettente, posti alle estremità della sporgenza"
+    },
+    {
+      "id": "car-strisce",
+      "text": "Il pannello per segnalare la sporgenza del carico è rivestito di materiale retroriflettente a strisce alternate bianche e rosse disposte a 45°.",
+      "source": "reg-art-361",
+      "ref": "art. 361 c. 1",
+      "quote": "I pannelli quadrangolari per segnalare sporgenze longitudinali del carico … Detta superficie deve essere rivestita con materiale retroriflettente a strisce alternate bianche e rosse disposte a 45°."
+    },
+    {
+      "id": "car-giorno-notte",
+      "text": "Il pannello per la sporgenza del carico deve essere visibile sia di giorno sia di notte.",
+      "source": "reg-art-361",
+      "ref": "art. 361 c. 2",
+      "quote": "Il pannello di cui al comma 1 deve essere visibile sia di giorno che di notte."
+    },
+    {
+      "id": "car-moto-oggetti",
+      "text": "Su motocicli e ciclomotori a due ruote è vietato trasportare oggetti non solidamente assicurati, che sporgono lateralmente o in lunghezza oltre cinquanta centimetri o che limitano la visibilità al conducente.",
+      "source": "cds-art-170",
+      "ref": "art. 170 c. 1 e 5",
+      "quote": "Sui motocicli e sui ciclomotori a due ruote … Sui veicoli di cui al comma 1 è vietato trasportare oggetti che non siano solidamente assicurati, che sporgano lateralmente rispetto all'asse del veicolo o longitudinalmente rispetto alla sagoma di esso oltre i cinquanta centimetri, ovvero impediscano o limitino la visibilità al conducente."
+    },
+    {
+      "id": "car-moto-animali",
+      "text": "Su motocicli e ciclomotori a due ruote, entro quei limiti, si possono trasportare animali custoditi in un'apposita gabbia o contenitore.",
+      "source": "cds-art-170",
+      "ref": "art. 170 c. 1 e 5",
+      "quote": "Sui motocicli e sui ciclomotori a due ruote … Entro i predetti limiti, è consentito il trasporto di animali purché custoditi in apposita gabbia o contenitore."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Quello che carichi deve viaggiare con te senza diventare un pericolo. Il carico va sistemato in modo che non cada e non si disperda, che non ti tolga visibilità né libertà di movimento nella guida, che non renda instabile il veicolo e che non copra luci, targa e segnali fatti col braccio."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/302.gif",
+      "name": "Pannello per carico sporgente (quadrato a strisce bianche e rosse oblique)",
+      "explanation": "Segnala che il carico sporge oltre il veicolo: si mette all'estremità della sporgenza, si vede di giorno e di notte."
+    },
+    {
+      "type": "heading",
+      "text": "Quanto può sporgere"
+    },
+    {
+      "type": "text",
+      "text": "Davanti il carico non può sporgere, nemmeno di poco. Dietro può sporgere fino a 3/10 della lunghezza del veicolo, se sono cose che non si possono dividere. In altezza e in larghezza resta nei limiti di sagoma: non ci sono tolleranze del 10%."
+    },
+    {
+      "type": "text",
+      "text": "Il peso non deve superare la portata scritta sulla carta di circolazione: anche qui nessun margine in più."
+    },
+    {
+      "type": "text",
+      "text": "Quando il carico sporge, alla fine della sporgenza metti il pannello quadrato a strisce bianche e rosse, retroriflettente, che si vede di giorno e di notte. Non basta un panno rosso, e le strisce non sono gialle e rosse."
+    },
+    {
+      "type": "heading",
+      "text": "Sulla moto"
+    },
+    {
+      "type": "text",
+      "text": "Anche in moto puoi portare un carico, ma deve essere fissato bene: i sacchetti della spesa appesi e liberi non vanno. Non deve sporgere di lato o in lunghezza più di 50 centimetri e non deve toglierti visibilità. Un animale lo porti solo dentro una gabbia o un contenitore apposito."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Davanti niente sporgenze; dietro al massimo 3/10 della lunghezza.",
+        "Pannello a strisce bianche e rosse, non gialle e non un panno rosso.",
+        "Portata della carta di circolazione e limiti di sagoma: nessun 10% in più.",
+        "In moto: carico ben fissato, entro 50 cm, animali in gabbia."
+      ]
+    }
+  ]
+}

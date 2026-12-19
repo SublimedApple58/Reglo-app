@@ -1,0 +1,167 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "attenzione-alla-guida",
+  "checkedAt": "2026-12-19T00:46:28.972Z",
+  "blocksHash": "17e2ef7b077fbaa110982ce3f607d38dd33c4932c56b5a63fd6a4cd4454e3fbc",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 54,
+    "total": 54,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 14,
+    "total": 14,
+    "items": [
+      {
+        "index": 1000,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II parte II",
+        "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze, capacità e comportamenti … in modo da poter: … tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), rimanendo così nel pieno possesso di tutte le facoltà necessarie per garantire la sicurezza della guida",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true,
+        "claim": "at-fattori"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 2",
+        "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile.",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "at-controllo"
+      },
+      {
+        "index": 1002,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 9.3.3",
+        "quote": "L'esaminatore valuta inoltre le capacità del candidato in merito agli aspetti seguenti: … osservazione: osservazione a 360 gradi; corretto impiego degli specchietti; visuale a lunga e media distanza, nonché a distanza ravvicinata",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true,
+        "claim": "at-osservazione"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-173",
+        "ref": "art. 173 c. 2",
+        "quote": "È vietato al conducente di far uso durante la marcia di apparecchi radiotelefonici, smartphone, computer portatili, notebook, tablet e dispositivi analoghi che comportino anche solo temporaneamente l'allontanamento delle mani dal volante ovvero di usare cuffie sonore, fatta eccezione per i conducenti dei veicoli delle forze armate e dei Corpi di cui all'articolo 138, comma 11, e di polizia.",
+        "textHash": "7a03cda770c88a6030bb531903feeef388411927a5260a57fc9c0d128d6252a5",
+        "found": true,
+        "claim": "at-telefono"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-173",
+        "ref": "art. 173 c. 2",
+        "quote": "È consentito l'uso di apparecchi a viva voce o dotati di auricolare purché il conducente abbia adeguate capacità uditive ad entrambe le orecchie che non richiedono per il loro funzionamento l'uso delle mani.",
+        "textHash": "7a03cda770c88a6030bb531903feeef388411927a5260a57fc9c0d128d6252a5",
+        "found": true,
+        "claim": "at-viva-voce"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-186",
+        "ref": "art. 186 c. 1",
+        "quote": "È vietato guidare in stato di ebbrezza in conseguenza dell'uso di bevande alcoliche.",
+        "textHash": "096c9fb81ecc5ff5a13ad4e8132e5965a01eb188822ff874a1e60534a060ec68",
+        "found": true,
+        "claim": "at-ebbrezza"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 1",
+        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "at-incrocio-prudenza"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 3",
+        "quote": "In particolare, il conducente deve regolare la velocità … in prossimità delle intersezioni",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "at-incrocio-velocita"
+      },
+      {
+        "index": 1008,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 7.1.2",
+        "quote": "I candidati devono dimostrare di essere in grado di prepararsi ad una guida sicura, effettuando le operazioni seguenti: … regolazione degli specchietti retrovisori, delle cinture di sicurezza e dell'eventuale poggiatesta",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true,
+        "claim": "at-specchietti"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-140",
+        "ref": "art. 140 c. 1",
+        "quote": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione ed in modo che sia in ogni caso salvaguardata la sicurezza stradale.",
+        "textHash": "f1f40a0375e207eceda098d07af1b819eb8e1d9209d91eff82a256f67683de9b",
+        "found": true,
+        "claim": "at-principio"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-143",
+        "ref": "art. 143 c. 1",
+        "quote": "I veicoli devono circolare sulla parte destra della carreggiata e in prossimità del margine destro della medesima, anche quando la strada è libera.",
+        "textHash": "d94d150fec19b71fb03e5f3edac5035eda2bc8bae521df13b9bebaeca77f0dfb",
+        "found": true,
+        "claim": "at-destra"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 10",
+        "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "at-sorpasso"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.2",
+        "quote": "importanza di un atteggiamento vigile e di un corretto comportamento nei confronti degli altri utenti della strada",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.2",
+        "quote": "osservazione, valutazione e decisione, in particolare tempi di reazione, nonché cambiamenti nel comportamento al volante indotti da alcool, droghe, medicinali, stati d'animo e affaticamento",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 12,
+    "total": 12,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 3796 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 13299,
+    "outputTokens": 4550,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1561
+  }
+}

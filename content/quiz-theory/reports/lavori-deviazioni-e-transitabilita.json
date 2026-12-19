@@ -1,0 +1,150 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "lavori-deviazioni-e-transitabilita",
+  "checkedAt": "2026-12-18T22:05:21.413Z",
+  "blocksHash": "e4d18b909892790b3d4a9f43323c6bd2bb6f90360ea987f2e8813d16e0bf52e5",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 35,
+    "total": 35,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 12,
+    "total": 12,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-30",
+        "ref": "art. 30 c. 2",
+        "quote": "I segnali di pericolo o di indicazione da utilizzare per il segnalamento temporaneo hanno colore di fondo giallo.",
+        "textHash": "b9cbb7585e4e8ab96068acb91ccb6efefb6d74d656f301e46249ace1f6c8f661",
+        "found": true,
+        "claim": "lav-giallo-temporanei"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-78",
+        "ref": "art. 78 c. 2",
+        "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo … giallo: per segnali temporanei di pericolo, di preavviso e di direzione relativi a deviazioni, itinerari alternativi e variazioni di percorso dovuti alla presenza di cantieri stradali o, comunque, di lavori sulla strada",
+        "textHash": "ec5790b0f15f4b81577ebfabc23a10644b65d49c84c63f79ecbc58fe955d8212",
+        "found": true,
+        "claim": "lav-giallo-deviazioni"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-30",
+        "ref": "art. 30 c. 5",
+        "quote": "Ultimati i lavori i segnali temporanei, sia verticali che orizzontali, devono essere immediatamente rimossi",
+        "textHash": "b9cbb7585e4e8ab96068acb91ccb6efefb6d74d656f301e46249ace1f6c8f661",
+        "found": true,
+        "claim": "lav-rimossi"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-31",
+        "ref": "art. 31 c. 3",
+        "quote": "devono essere utilizzati, ove previsti, i seguenti segnali: … segnali di obbligo: … preavviso di direzione obbligatoria (figure II.80/d, II.80/e)",
+        "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560",
+        "found": true,
+        "claim": "lav-cantiere-obbligo"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 2",
+        "quote": "devono essere usati per indicare al conducente l'unica direzione consentita … quelli di cui alle fig- ure II.80/d e II.80/e sono installati di norma prima del punto in cui ha inizio l'obbligo dell'unica direzione",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "lav-direzione-obbligatoria"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 18",
+        "quote": "Il segnale TRANSITABILITÀ (fig. II.330) presegnala lo stato temporaneo della transitabilità su strade di montagna, gli eventuali limiti di percorribilità, raccomanda pneumatici invernali o catene da neve, o impone queste ultime.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "lav-transitabilita"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 18",
+        "quote": "Il cartello va posto all'inizio e lungo gli itinerari in salita, in corrispondenza delle intersezioni stradali nonché all'uscita di eventuali abitati intermedi.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "lav-transitabilita-dove"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 18",
+        "quote": "Se il passo o il tratto terminale della strada è chiuso, il pannello \"a\" mostra il rosso e reca l'iscrizione \"chiuso\" ripetuto nelle lingue indicate in figura. Se il passo è aperto, il pannello \"a\" mostra il verde e reca l'iscrizione \"aperto\"",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "lav-aperto-chiuso"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 18",
+        "quote": "Se il passo è aperto, il pannello bianco \"c\" non porta alcuna iscrizione ed il pannello bianco \"b\", secondo lo stato della percorribilità, non reca alcuna iscrizione oppure mostra il segnale della figura II.87 con altezza di 30 cm: CATENE DA NEVE OBBLIGATORIE, ovvero i simboli II.181 e II.182: PNEUMATICI INVERNALI O CATENE RACCOMANDATI",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "lav-passo-aperto-catene"
+      },
+      {
+        "index": 1009,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 18",
+        "quote": "Se il passo è chiuso, il pannello bianco \"c\" può recare il nome della località e della progressiva chilometrica sino alla quale la strada è aperta ed il pannello \"b\", secondo lo stato di percorribilità fino alla località suddetta, mostra il segnale della figura II.87: … CATENE DA NEVE OBBLIGATORIE ovvero i simboli II.181 e II.182: PNEUMATICI INVERNALI O CATENE RACCOMANDATI",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "lav-passo-chiuso-fino"
+      },
+      {
+        "index": 1010,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 8",
+        "quote": "Il segnale CATENE PER NEVE OBBLIGATORIE (fig. II.87) deve essere usato per indicare l'obbligo di circolare, a partire dal punto di impianto del segnale, con catene da neve o con pneumatici invernali. Il segnale può essere inserito in alternativa entro quello di TRANSITABILITÀ mantenendo il proprio valore prescrittivo.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "lav-catene-obbligatorie"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 15,
+    "total": 15,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2586 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 27515,
+    "outputTokens": 4355,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1855
+  }
+}

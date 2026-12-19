@@ -1,0 +1,168 @@
+{
+  "topicSlug": "striscia-continua-e-doppia-continua",
+  "chapterNumber": 6,
+  "title": "Striscia continua e doppia continua",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 40, 148, 154; Regolamento artt. 138, 139 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 06025, 06003, 06007 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sc-bianche",
+      "text": "I sensi di marcia si separano con una o due strisce longitudinali affiancate di colore bianco.",
+      "source": "reg-art-139",
+      "ref": "art. 139 c. 1",
+      "quote": "La separazione dei sensi di marcia si realizza mediante una o due strisce longitudinali affiancate di colore bianco e di uguale larghezza"
+    },
+    {
+      "id": "sc-servono",
+      "text": "Le strisce longitudinali servono a separare i sensi di marcia o le corsie di marcia.",
+      "source": "reg-art-138",
+      "ref": "art. 138 c. 1",
+      "quote": "Le strisce longitudinali servono per separare i sensi di marcia o le corsie di marcia"
+    },
+    {
+      "id": "sc-invalicabile",
+      "text": "Le strisce longitudinali continue, tranne quelle delle corsie di emergenza, indicano il limite invalicabile di una corsia di marcia o della carreggiata.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 3",
+      "quote": "Le continue, ad eccezione di quelle che delimitano le corsie di emergenza, indicano il limite invalicabile di una corsia di marcia o della carreggiata"
+    },
+    {
+      "id": "sc-non-oltrepassare",
+      "text": "Le strisce longitudinali continue non devono essere oltrepassate.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "Le strisce longitudinali continue non devono essere oltrepassate"
+    },
+    {
+      "id": "sc-dove",
+      "text": "La striscia di separazione dei sensi di marcia deve essere continua in prossimità delle intersezioni a raso, degli attraversamenti pedonali e ciclabili, dei tratti a visibilità ridotta come curve e dossi, dei passaggi a livello e delle strettoie.",
+      "source": "reg-art-139",
+      "ref": "art. 139 c. 2",
+      "quote": "La striscia di separazione dei sensi di marcia deve essere continua … in prossimità delle intersezioni a raso … in prossimità degli attraversamenti pedonali e di quelli ciclabili … in prossimità di tratti stradali in cui la visibilità è ridotta, come nelle curve e sui dossi … in prossimità dei passaggi ferroviari a livello … in prossimità delle strettoie"
+    },
+    {
+      "id": "sc-doppia",
+      "text": "Due strisce continue affiancate separano i sensi di marcia nelle strade a carreggiata unica con due o più corsie per senso di marcia.",
+      "source": "reg-art-139",
+      "ref": "art. 139 c. 6 lett. a",
+      "quote": "Due strisce affiancate continue devono essere tracciate per separare i sensi di marcia nei seguenti casi: a) nelle strade a carreggiata unica a due o più corsie per senso di marcia"
+    },
+    {
+      "id": "sc-affiancata",
+      "text": "Quando una striscia continua è affiancata a una discontinua, possono oltrepassarle i conducenti che marciano alla destra di quella discontinua.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 4",
+      "quote": "Una striscia longitudinale continua può affiancarne un'altra discontinua; in tal caso esse indicano ai conducenti, marcianti alla destra di quella discontinua, la possibilità di oltrepassarle."
+    },
+    {
+      "id": "sc-valicare",
+      "text": "È vietato valicare le strisce longitudinali continue, tranne che dalla parte dove è affiancata una discontinua.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 8",
+      "quote": "È vietato valicare le strisce longitudinali continue, tranne che dalla parte dove è eventualmente affiancata una discontinua."
+    },
+    {
+      "id": "sc-visibilita",
+      "text": "Una striscia continua e una discontinua affiancate si usano quando uno dei due sensi di marcia ha una visibilità ridotta.",
+      "source": "reg-art-139",
+      "ref": "art. 139 c. 4",
+      "quote": "Due strisce affiancate, di cui una continua ed una discontinua, devono essere impiegate allorché uno dei due sensi di marcia dispone di una distanza di visibilità ridotta"
+    },
+    {
+      "id": "sc-cavallo",
+      "text": "È vietato circolare sopra le strisce longitudinali, salvo che per il cambio di corsia.",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 10 lett. b",
+      "quote": "È vietata: a) la sosta sulle carreggiate … b) la circolazione sopra le strisce longitudinali, salvo che per il cambio di corsia"
+    },
+    {
+      "id": "sc-inversione",
+      "text": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle intersezioni, delle curve e dei dossi.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 6",
+      "quote": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle intersezioni, delle curve e dei dossi."
+    },
+    {
+      "id": "sc-arresto",
+      "text": "La striscia trasversale continua indica il limite prima del quale il conducente deve arrestarsi, per esempio con il segnale «fermarsi e dare precedenza».",
+      "source": "cds-art-40",
+      "ref": "art. 40 c. 5",
+      "quote": "Una striscia trasversale continua indica il limite prima del quale il conducente ha l'obbligo di arrestare il veicolo per rispettare le prescrizioni semaforiche o il segnale di \"fermarsi e dare precedenza\""
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "La striscia bianca continua al centro della strada è un muro dipinto: non la tocchi e non la scavalchi. Su una strada a doppio senso separa chi va da chi viene e divide l'unica carreggiata in due corsie, una per senso. Non la spezza in due carreggiate."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/501.gif",
+      "caption": "Striscia bianca continua di mezzo: una sola linea piena al centro della carreggiata, tra le due strisce di margine."
+    },
+    {
+      "type": "text",
+      "text": "Proprio perché non la puoi superare, con la continua non fai inversione, non svolti a sinistra e non ci viaggi sopra a cavallo, neanche con le sole ruote di sinistra. Puoi sorpassare solo se ci stai tutto nella tua corsia senza toccarla, per esempio una bicicletta, e se niente altro lo vieta."
+    },
+    {
+      "type": "heading",
+      "text": "Dove la trovi"
+    },
+    {
+      "type": "text",
+      "text": "La striscia di mezzo diventa continua dove vedere chi arriva è difficile o pericoloso: prima di una curva, sulla salita di un dosso, vicino agli incroci, alle strisce pedonali, ai passaggi a livello e alle strettoie. Lì non devi nemmeno per un attimo finire nella corsia di chi viene di fronte."
+    },
+    {
+      "type": "heading",
+      "text": "La doppia continua"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/509.gif",
+      "caption": "Doppia striscia continua: due linee piene affiancate al centro della carreggiata."
+    },
+    {
+      "type": "text",
+      "text": "Due linee piene affiancate al centro valgono come la continua, ma più forte: separano i sensi di marcia sulle strade a doppio senso, di solito quando ogni senso ha due o più corsie. Non si superano, quindi niente inversione e niente svolta a sinistra; il sorpasso è possibile solo restando nella tua metà."
+    },
+    {
+      "type": "text",
+      "text": "Sta in mezzo alla strada, non ai bordi, ed è bianca, non azzurra. Non è la linea dove fermarti allo STOP (quella è trasversale, di traverso alla strada) e non vuol dire che puoi viaggiare per file parallele."
+    },
+    {
+      "type": "heading",
+      "text": "Continua accanto a tratteggiata"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/567.gif",
+      "caption": "Auto che va verso destra: al centro, dalla parte dell'auto la linea è continua, dall'altra è tratteggiata."
+    },
+    {
+      "type": "text",
+      "text": "A volte la linea di mezzo è doppia: una continua e una tratteggiata. Conta quella dalla tua parte. Se vicino a te c'è la continua, non la superi: hai davanti una curva, la salita di un dosso o un incrocio, e chi viene di fronte invece vede bene. Una volta superato il pericolo, la tua parte torna tratteggiata."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Continua o doppia continua: non la superi, non ci viaggi a cavallo, niente inversione né svolta a sinistra.",
+        "Il sorpasso si può fare solo restando nella tua corsia, senza toccare la striscia.",
+        "Continua più tratteggiata: comanda la linea vicina a te.",
+        "È bianca, sta al centro, divide i sensi di marcia: non è la linea di arresto né una striscia di margine."
+      ]
+    }
+  ]
+}

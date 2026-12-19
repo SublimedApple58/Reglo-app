@@ -1,0 +1,242 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T20:20:21.397Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 22394,
+    "outputTokens": 3412,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1457
+  },
+  "answers": [
+    {
+      "id": 93014,
+      "answer": "V",
+      "evidence": "Messo all'inizio di un viale o di un percorso riservato ai soli pedoni"
+    },
+    {
+      "id": 93015,
+      "answer": "V",
+      "evidence": "Un cerchio blu con un simbolo bianco è un segnale di obbligo"
+    },
+    {
+      "id": 93016,
+      "answer": "V",
+      "evidence": "Vale a qualsiasi ora, di giorno come di notte."
+    },
+    {
+      "id": 93017,
+      "answer": "V",
+      "evidence": "Segnale: Percorso pedonale"
+    },
+    {
+      "id": 93018,
+      "answer": "F",
+      "evidence": "nemmeno auto e moto, neanche andando piano e con prudenza"
+    },
+    {
+      "id": 93019,
+      "answer": "F",
+      "evidence": "Non vieta niente ai pedoni: è casa loro."
+    },
+    {
+      "id": 93020,
+      "answer": "F",
+      "evidence": "Non confonderlo con l'attraversamento pedonale"
+    },
+    {
+      "id": 93021,
+      "answer": "F",
+      "evidence": "qui non attraversi niente, perché i veicoli nel percorso non ci sono proprio"
+    },
+    {
+      "id": 93022,
+      "answer": "F",
+      "evidence": "Le biciclette non ci entrano"
+    },
+    {
+      "id": 93023,
+      "answer": "V",
+      "evidence": "Segnale: Fine del percorso pedonale"
+    },
+    {
+      "id": 93024,
+      "answer": "V",
+      "evidence": "è finito il viale o il percorso riservato ai pedoni"
+    },
+    {
+      "id": 93025,
+      "answer": "V",
+      "evidence": "Da lì in poi i pedoni non camminano più su un percorso riservato a loro."
+    },
+    {
+      "id": 93026,
+      "answer": "F",
+      "evidence": "Non annuncia strisce, non vieta di attraversare"
+    },
+    {
+      "id": 93027,
+      "answer": "F",
+      "evidence": "non chiude la strada ai pedoni"
+    },
+    {
+      "id": 93028,
+      "answer": "F",
+      "evidence": "non vieta di attraversare"
+    },
+    {
+      "id": 93029,
+      "answer": "F",
+      "evidence": "La fascia rossa vuol dire «fine», non «vietato». | è finito il viale o il percorso riservato ai pedoni"
+    },
+    {
+      "id": 93030,
+      "answer": "V",
+      "evidence": "auto, moto e anche ciclomotori no, perché non sono biciclette"
+    },
+    {
+      "id": 93032,
+      "answer": "V",
+      "evidence": "apre una pista riservata alle biciclette"
+    },
+    {
+      "id": 93034,
+      "answer": "F",
+      "evidence": "Non c'entrano semafori né attraversamenti ciclabili."
+    },
+    {
+      "id": 93035,
+      "answer": "F",
+      "evidence": "Le bici ci passano"
+    },
+    {
+      "id": 93036,
+      "answer": "F",
+      "evidence": "Neppure i pedoni: per pedoni e bici insieme c'è un altro segnale."
+    },
+    {
+      "id": 93037,
+      "answer": "F",
+      "evidence": "auto, moto e anche ciclomotori no, perché non sono biciclette"
+    },
+    {
+      "id": 93038,
+      "answer": "F",
+      "evidence": "Neppure i pedoni: per pedoni e bici insieme c'è un altro segnale."
+    },
+    {
+      "id": 93039,
+      "answer": "F",
+      "evidence": "Le bici ci passano"
+    },
+    {
+      "id": 93040,
+      "answer": "V",
+      "evidence": "Segnale: Fine della pista ciclabile"
+    },
+    {
+      "id": 93041,
+      "answer": "V",
+      "evidence": "Qui finisce il tratto percorribile solo in bicicletta."
+    },
+    {
+      "id": 93043,
+      "answer": "V",
+      "evidence": "finisce la pista riservata alle biciclette"
+    },
+    {
+      "id": 93044,
+      "answer": "F",
+      "evidence": "Non è un divieto di sosta e non riguarda i pedoni."
+    },
+    {
+      "id": 93045,
+      "answer": "F",
+      "evidence": "Le bici non sono vietate: è finito solo il tratto riservato a loro."
+    },
+    {
+      "id": 93046,
+      "answer": "F",
+      "evidence": "Non è un divieto di sosta e non riguarda i pedoni."
+    },
+    {
+      "id": 93047,
+      "answer": "F",
+      "evidence": "Le bici non sono vietate | non riguarda i pedoni"
+    },
+    {
+      "id": 93048,
+      "answer": "F",
+      "evidence": "Le bici non sono vietate: è finito solo il tratto riservato a loro."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

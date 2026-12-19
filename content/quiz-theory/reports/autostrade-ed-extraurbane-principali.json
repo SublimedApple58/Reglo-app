@@ -1,0 +1,175 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "autostrade-ed-extraurbane-principali",
+  "checkedAt": "2026-12-18T19:54:41.138Z",
+  "blocksHash": "41b32f0961cba72086d77ff0a2f403f14024013ee1de30f55675f1166a789287",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 28,
+    "total": 28,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 15,
+    "total": 15,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-2",
+        "ref": "art. 2 c. 3 lett. A",
+        "quote": "AUTOSTRADA: strada extraurbana o urbana a carreggiate indipendenti o separate da spartitraffico invalicabile, ciascuna con almeno due corsie di marcia … priva di intersezioni a raso e di accessi privati, dotata di recinzione … riservata alla circolazione di talune categorie di veicoli a motore e contraddistinta da appositi segnali di inizio e fine",
+        "textHash": "af7a909191c0cb6e2b8a87517e064fbeb326d6383e34a6e116298f49fe73f88c",
+        "found": true,
+        "claim": "ae-autostrada"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-2",
+        "ref": "art. 2 c. 3 lett. A",
+        "quote": "AUTOSTRADA: strada extraurbana o urbana … corsia di emergenza o banchina pavimentata a destra",
+        "textHash": "af7a909191c0cb6e2b8a87517e064fbeb326d6383e34a6e116298f49fe73f88c",
+        "found": true,
+        "claim": "ae-autostrada-destra"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-2",
+        "ref": "art. 2 c. 3 lett. A",
+        "quote": "deve essere attrezzata con apposite aree di servizio ed aree di parcheggio entrambe con accessi dotati di corsie di decelerazione e di accelerazione",
+        "textHash": "af7a909191c0cb6e2b8a87517e064fbeb326d6383e34a6e116298f49fe73f88c",
+        "found": true,
+        "claim": "ae-autostrada-servizi"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-2",
+        "ref": "art. 2 c. 3 lett. B",
+        "quote": "STRADA EXTRAURBANA PRINCIPALE: strada a carreggiate indipendenti o separate da spartitraffico invalicabile, ciascuna con almeno due corsie di marcia e banchina pavimentata a destra, priva di intersezioni a raso, con accessi alle proprietà laterali coordinati, contraddistinta dagli appositi segnali di inizio e fine, riservata alla circolazione di talune categorie di veicoli a motore",
+        "textHash": "af7a909191c0cb6e2b8a87517e064fbeb326d6383e34a6e116298f49fe73f88c",
+        "found": true,
+        "claim": "ae-extraurbana"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-2",
+        "ref": "art. 2 c. 3 lett. B",
+        "quote": "STRADA EXTRAURBANA PRINCIPALE: strada a carreggiate indipendenti … Deve essere attrezzata con apposite aree di servizio, che comprendano spazi per la sosta, con accessi dotati di corsie di decelerazione e di accelerazione.",
+        "textHash": "af7a909191c0cb6e2b8a87517e064fbeb326d6383e34a6e116298f49fe73f88c",
+        "found": true,
+        "claim": "ae-extraurbana-servizi"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 25",
+        "quote": "INTERSEZIONE A LIVELLI SFALSATI: insieme di infrastrutture (sovrappassi; sottopassi e rampe) che consente lo smistamento delle correnti veicolari fra rami di strade poste a diversi livelli.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "ae-livelli-sfalsati"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 1",
+        "quote": "la velocità massima non può superare i 130 km/h per le autostrade, i 110 km/h per le strade extraurbane principali",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true,
+        "claim": "ae-limiti"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 2 lett. a",
+        "quote": "È fatto obbligo: … di impegnare la corsia di accelerazione per immettersi sulla corsia di marcia",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true,
+        "claim": "ae-entrare"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 2 lett. b",
+        "quote": "di impegnare tempestivamente, per uscire dalla carreggiata, la corsia di destra, immettendosi quindi nell'apposita corsia di decelerazione sin dal suo inizio",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true,
+        "claim": "ae-uscire"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-175",
+        "ref": "art. 175 c. 1 e 2 lett. a, d",
+        "quote": "si applicano ai veicoli ammessi a circolare sulle autostrade, sulle strade extraurbane principali … È vietata la circolazione dei seguenti veicoli sulle autostrade e sulle strade di cui al comma 1: … velocipedi, ciclomotori, motocicli di cilindrata inferiore a 150 centimetri cubici se a motore termico … macchine agricole e macchine operatrici",
+        "textHash": "66660e07b820cffe62be27431e3f2249b39e484e9df6bb722c9fc11fc1e88472",
+        "found": true,
+        "claim": "ae-vietati"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-175",
+        "ref": "art. 175 c. 2-bis",
+        "quote": "è consentita la circolazione dei motocicli di cilindrata non inferiore a 120 centimetri cubici se a motore termico ovvero di potenza non inferiore a 6 kW se a motore elettrico solo se condotti da un soggetto maggiorenne",
+        "textHash": "66660e07b820cffe62be27431e3f2249b39e484e9df6bb722c9fc11fc1e88472",
+        "found": true,
+        "claim": "ae-moto-120"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-175",
+        "ref": "art. 175 c. 1 e 2 lett. b",
+        "quote": "si applicano ai veicoli ammessi a circolare sulle autostrade, sulle strade extraurbane principali … È vietata la circolazione dei seguenti veicoli sulle autostrade e sulle strade di cui al comma 1: … altri motoveicoli di massa a vuoto fino a 400 kg o di massa complessiva fino a 1300 kg , ad eccezione dei tricicli",
+        "textHash": "66660e07b820cffe62be27431e3f2249b39e484e9df6bb722c9fc11fc1e88472",
+        "found": true,
+        "claim": "ae-motoveicoli-leggeri"
+      },
+      {
+        "index": 1012,
+        "source": "cds-art-47",
+        "ref": "art. 47 c. 2",
+        "quote": "quadricicli leggeri, la cui massa a vuoto è inferiore o pari a 350 kg, esclusa la massa delle batterie per i veicoli elettrici, la cui velocità massima per costruzione è inferiore o uguale a 45 km/h",
+        "textHash": "58f6fe7fc1e4e4c588db109452f95975ca479c9b49a77bf4fc185e01ea498ff5",
+        "found": true,
+        "claim": "ae-quadricicli-leggeri"
+      },
+      {
+        "index": 1013,
+        "source": "cds-art-175",
+        "ref": "art. 175 c. 1 e 6",
+        "quote": "si applicano ai veicoli ammessi a circolare sulle autostrade, sulle strade extraurbane principali … È vietata la circolazione di pedoni e animali, eccezion fatta per le aree di servizio e le aree di sosta.",
+        "textHash": "66660e07b820cffe62be27431e3f2249b39e484e9df6bb722c9fc11fc1e88472",
+        "found": true,
+        "claim": "ae-pedoni"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.3",
+        "quote": "caratteristiche dei diversi tipi di strada e relative norme di comportamento",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 15,
+    "total": 15,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 19245,
+    "outputTokens": 4160,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1461
+  }
+}

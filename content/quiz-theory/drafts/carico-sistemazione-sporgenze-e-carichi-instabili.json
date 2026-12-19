@@ -1,0 +1,134 @@
+{
+  "topicSlug": "carico-sistemazione-sporgenze-e-carichi-instabili",
+  "chapterNumber": 17,
+  "title": "Sistemare il carico: sagoma, sporgenze e carichi instabili",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 61, 148, 149, 164 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 17018, 17019, 17032, e per ciò che la norma salvata non dice (condotta dietro un carico instabile); figura 302 (pannello per carico sporgente) di un altro argomento. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "fattori di sicurezza legati al veicolo, al carico e alle persone trasportate"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "cs-sistemazione",
+      "text": "Il carico dei veicoli va sistemato in modo da evitarne la caduta o la dispersione, da non diminuire la visibilità al conducente né impedirgli la libertà dei movimenti, da non compromettere la stabilità del veicolo e da non mascherare dispositivi di illuminazione e segnalazione visiva, targhe e segnali fatti col braccio.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 1",
+      "quote": "Il carico dei veicoli deve essere sistemato in modo da evitare la caduta o la dispersione dello stesso; da non diminuire la visibilità al conducente né impedirgli la libertà dei movimenti nella guida; da non compromettere la stabilità del veicolo; da non mascherare dispositivi di illuminazione e di segnalazione visiva né le targhe di riconoscimento e i segnali fatti col braccio."
+    },
+    {
+      "id": "cs-sagoma-limite",
+      "text": "Fatto salvo quanto previsto dall'art. 10 e dai commi successivi dell'articolo, ogni veicolo compreso il suo carico deve avere larghezza massima non oltre 2,55 m e altezza massima non oltre 4 m.",
+      "source": "cds-art-61",
+      "ref": "art. 61 c. 1 lett. a-b",
+      "quote": "Fatto salvo quanto disposto nell'art. 10 e nei commi successivi del presente articolo, ogni veicolo compreso il suo carico deve avere: a) larghezza massima non eccedente 2,55 m … b) altezza massima non eccedente 4 m"
+    },
+    {
+      "id": "cs-sporgenza-longitudinale",
+      "text": "Il carico non deve superare i limiti di sagoma e non può sporgere longitudinalmente dalla parte anteriore del veicolo; può sporgere dalla parte posteriore, se è fatto di cose indivisibili, fino ai 3/10 della lunghezza del veicolo, sempre nei limiti di sagoma.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 2",
+      "quote": "Il carico non deve superare i limiti di sagoma stabiliti dall'art. 61 e non può sporgere longitudinalmente dalla parte anteriore del veicolo; può sporgere longitudinalmente dalla parte posteriore, se costituito da cose indivisibili, fino ai 3/10 della lunghezza del veicolo stesso, purché nei limiti stabiliti dall'art."
+    },
+    {
+      "id": "cs-sporgenza-laterale",
+      "text": "Entro i limiti massimi di sagoma, si possono trasportare cose che sporgono lateralmente dalla sagoma del veicolo se la sporgenza, da ciascuna parte, non supera 30 cm dalle luci di posizione anteriori e posteriori; pali, sbarre, lastre e carichi simili collocati orizzontalmente non possono sporgere lateralmente.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 3",
+      "quote": "Fermi restando i limiti massimi di sagoma di cui all'art. 61, comma 1, possono essere trasportate cose che sporgono lateralmente fuori della sagoma del veicolo, purché la sporgenza da ciascuna parte non superi centimetri 30 di distanza dalle luci di posizione anteriori e posteriori. Pali, sbarre, lastre o carichi simili difficilmente percepibili, collocati orizzontalmente, non possono comunque sporgere lateralmente oltre la sagoma propria del veicolo."
+    },
+    {
+      "id": "cs-strisciare",
+      "text": "È vietato trasportare o trainare cose che strisciano sul terreno, anche se in parte sostenute da ruote.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 5",
+      "quote": "È vietato trasportare o trainare cose che striscino sul terreno, anche se in parte sostenute da ruote."
+    },
+    {
+      "id": "cs-cautele-pannello",
+      "text": "Se il carico sporge oltre la sagoma del veicolo vanno adottate tutte le cautele idonee a evitare pericolo agli altri utenti; la sporgenza longitudinale si segnala con uno o due pannelli quadrangolari retroriflettenti, posti alle estremità della sporgenza.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 6",
+      "quote": "Se il carico sporge oltre la sagoma propria del veicolo, devono essere adottate tutte le cautele idonee ad evitare pericolo agli altri utenti della strada. In ogni caso la sporgenza longitudinale deve essere segnalata mediante uno o due speciali pannelli quadrangolari, rivestiti di materiale retroriflettente, posti alle estremità della sporgenza"
+    },
+    {
+      "id": "cs-distanza",
+      "text": "Durante la marcia si tiene dal veicolo che precede una distanza di sicurezza tale da garantire in ogni caso l'arresto tempestivo ed evitare collisioni.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    },
+    {
+      "id": "cs-sorpasso-curve",
+      "text": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 10",
+      "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Un carico messo male può cadere in strada, sbilanciare il veicolo o coprire luci e targa. Prima di partire lo sistemi e lo fissi; in strada, dietro un carico che balla, ti tieni a distanza."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/302.gif",
+      "name": "Pannello per carico sporgente (quadrato a strisce bianche e rosse oblique)",
+      "explanation": "Segnala che il carico sporge oltre il veicolo: si mette all'estremità della sporgenza ed è rivestito di materiale retroriflettente."
+    },
+    {
+      "type": "heading",
+      "text": "Come sistemi il carico"
+    },
+    {
+      "type": "text",
+      "text": "Il carico va sistemato in modo che non cada e non si disperda, su qualsiasi strada, non solo fuori città. Non deve toglierti visibilità né libertà di movimento, non deve rendere instabile il veicolo e non deve coprire luci, frecce, targhe e i segnali che fai con il braccio, di giorno come di notte."
+    },
+    {
+      "type": "heading",
+      "text": "Sagoma e sporgenze"
+    },
+    {
+      "type": "text",
+      "text": "Il veicolo con il suo carico non deve superare la sagoma limite, cioè le misure massime fissate per legge. Davanti il carico non può sporgere. Dietro può sporgere solo se è fatto di cose indivisibili, fino a 3/10 della lunghezza del veicolo."
+    },
+    {
+      "type": "text",
+      "text": "Di lato il carico può uscire dalla sagoma del veicolo al massimo 30 centimetri dalle luci di posizione, davanti e dietro, sempre entro le misure massime: i 3/10 valgono solo per la sporgenza posteriore. Pali, sbarre o lastre messi in orizzontale non possono sporgere di lato."
+    },
+    {
+      "type": "text",
+      "text": "Se il carico sporge, prendi tutte le cautele per non mettere in pericolo gli altri, e la sporgenza dietro la segnali con il pannello a strisce. Non puoi trasportare o trainare cose che strisciano sul terreno, nemmeno se in parte stanno su ruote."
+    },
+    {
+      "type": "heading",
+      "text": "Dietro un carico instabile"
+    },
+    {
+      "type": "text",
+      "text": "Se il veicolo davanti ha un carico che sembra cadere, stai più lontano del solito, soprattutto in salita: se la merce cade devi riuscire a fermarti in tempo. Fai attenzione quando frena o svolta, perché è lì che il carico si sposta. Se puoi, avvisa il conducente del pericolo."
+    },
+    {
+      "type": "text",
+      "text": "Lo sorpassi appena puoi farlo in sicurezza, mai in curva. Non ti stringi verso sinistra, non freni di colpo e non ti accodi stretto per impedire il sorpasso agli altri. Se il carico penzola può nascondere le sue frecce: aspettati una svolta anche senza segnale."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Il carico non cade, non copre luci e targhe, non toglie visibilità e non sbilancia il veicolo: vale su ogni strada, di giorno e di notte.",
+        "Davanti niente sporgenze; dietro fino a 3/10 della lunghezza se indivisibile; di lato al massimo 30 cm dalle luci di posizione.",
+        "Dietro un carico instabile: più distanza, sorpasso appena è sicuro, mai in curva."
+      ]
+    }
+  ]
+}

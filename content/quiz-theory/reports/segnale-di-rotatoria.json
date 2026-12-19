@@ -1,0 +1,121 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "segnale-di-rotatoria",
+  "checkedAt": "2026-12-18T20:20:33.462Z",
+  "blocksHash": "20ffc912ac05ed26dc7516593448c741d05ab44ee4ea09c9168075d8b9626f49",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 19,
+    "total": 19,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 9,
+    "total": 9,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 6",
+        "quote": "Il segnale di ROTATORIA (fig. II.84) deve essere usato per indicare ai conducenti l'obbligo di circolare secondo il verso indicato dalle frecce.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "rot-obbligo"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 6",
+        "quote": "Il segnale di ROTATORIA (fig. II.84) deve essere usato … Deve essere collocato sulla soglia dell'area ove si svolge la circolazione rotatoria.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "rot-soglia"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 6",
+        "quote": "Il segnale di ROTATORIA (fig. II.84) deve essere usato … Sulle strade extraurbane è sempre preceduto dal segnale di PREAVVISO DI CIRCOLAZIONE ROTATORIA (fig. II.27).",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "rot-preavviso"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-96",
+        "ref": "art. 96 c. 6",
+        "quote": "Il segnale CIRCOLAZIONE ROTATORIA (fig. II.27) deve essere installato sulle strade extraurbane per presegnalare una intersezione tra due o più strade regolamentate con circolazione rotatoria.",
+        "textHash": "68b4537ab32e386b605fec7d9e00a45fe2ad9fa8e9376740041419da90e3ed93",
+        "found": true,
+        "claim": "rot-triangolo"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 1 lett. d",
+        "quote": "I segnali di obbligo generico sono: … d) ROTATORIA;",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "rot-generico"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-39",
+        "ref": "art. 39 c. 1 lett. B",
+        "quote": "B) segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: a) segnali di precedenza; b) segnali di divieto; c) segnali di obbligo;",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140",
+        "found": true,
+        "claim": "rot-prescrizione"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-121",
+        "ref": "art. 121 c. 1-2",
+        "quote": "I segnali di obbligo sono di forma circolare … Quelli generici hanno fondo blu e simbolo bianco",
+        "textHash": "7a9fc44d76e5059992d435971ac5c83a94ebb97738d5803c8f6f276da6806c4f",
+        "found": true,
+        "claim": "rot-forma"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-121",
+        "ref": "art. 121 c. 3",
+        "quote": "I segnali di obbligo sono diretti a tutti gli utenti, salvo deroghe indicate mediante pannello integrativo modello II.4.",
+        "textHash": "7a9fc44d76e5059992d435971ac5c83a94ebb97738d5803c8f6f276da6806c4f",
+        "found": true,
+        "claim": "rot-tutti"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 9,
+    "total": 9,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 15506,
+    "outputTokens": 1972,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0724
+  }
+}

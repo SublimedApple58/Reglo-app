@@ -1,0 +1,207 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:24:29.687Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 22108,
+    "outputTokens": 3387,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1423
+  },
+  "answers": [
+    {
+      "id": 97473,
+      "answer": "V",
+      "evidence": "visti di fronte e da lontano si notano poco, molto meno di un'auto"
+    },
+    {
+      "id": 97474,
+      "answer": "V",
+      "evidence": "Quando guidi l'auto, devi aspettarteli anche dove non li vedi."
+    },
+    {
+      "id": 97475,
+      "answer": "V",
+      "evidence": "Prima di aprire la portiera assicurati di non creare pericolo"
+    },
+    {
+      "id": 97476,
+      "answer": "V",
+      "evidence": "Lo stesso agli incroci: dietro la fila ferma può sbucare una moto che da lontano non vedevi."
+    },
+    {
+      "id": 97477,
+      "answer": "V",
+      "evidence": "nel traffico in coda una moto può superare a destra le auto ferme e arrivare proprio lì"
+    },
+    {
+      "id": 97478,
+      "answer": "V",
+      "evidence": "Quando sorpassi una moto, soprattutto se andate veloci, supera rapidamente e tieniti a una buona distanza laterale."
+    },
+    {
+      "id": 97479,
+      "answer": "V",
+      "evidence": "devono tenere accese le luci di posizione e gli anabbaglianti anche in città: quindi anche di giorno"
+    },
+    {
+      "id": 97480,
+      "answer": "F",
+      "evidence": "Arrivare a un incrocio non basta a giustificarlo."
+    },
+    {
+      "id": 97482,
+      "answer": "F",
+      "evidence": "moto e motorini non hanno nessun permesso speciale per circolare"
+    },
+    {
+      "id": 97483,
+      "answer": "F",
+      "evidence": "E non conta che facciano rumore: non per questo li percepisci prima."
+    },
+    {
+      "id": 97484,
+      "answer": "F",
+      "evidence": "Sagoma stretta vuol dire meno visibili da lontano, non di più."
+    },
+    {
+      "id": 97485,
+      "answer": "F",
+      "evidence": "Di notte, però, la moto non tiene gli abbaglianti accesi a ogni costo"
+    },
+    {
+      "id": 97486,
+      "answer": "F",
+      "evidence": "Conta pure come si veste chi guida: colori chiari e inserti rifrangenti lo fanno vedere meglio."
+    },
+    {
+      "id": 97487,
+      "answer": "V",
+      "evidence": "Rotaie del tram, strisce pedonali e frecce dipinte, tombini: per chi va su due ruote sono punti scivolosi"
+    },
+    {
+      "id": 97488,
+      "answer": "V",
+      "evidence": "Rotaie del tram, strisce pedonali e frecce dipinte, tombini: per chi va su due ruote sono punti scivolosi"
+    },
+    {
+      "id": 97489,
+      "answer": "V",
+      "evidence": "Rotaie del tram, strisce pedonali e frecce dipinte, tombini: per chi va su due ruote sono punti scivolosi"
+    },
+    {
+      "id": 97490,
+      "answer": "V",
+      "evidence": "Con l'asfalto bagnato lo diventano ancora di più."
+    },
+    {
+      "id": 97491,
+      "answer": "V",
+      "evidence": "Con l'asfalto bagnato lo diventano ancora di più."
+    },
+    {
+      "id": 97492,
+      "answer": "V",
+      "evidence": "Con l'asfalto bagnato lo diventano ancora di più."
+    },
+    {
+      "id": 97493,
+      "answer": "V",
+      "evidence": "Lì sopra frenare è pericoloso | Con l'asfalto bagnato lo diventano ancora di più."
+    },
+    {
+      "id": 97494,
+      "answer": "V",
+      "evidence": "passarci veloce può far perdere aderenza e controllo della direzione, fino a sbandare o cadere"
+    },
+    {
+      "id": 97495,
+      "answer": "F",
+      "evidence": "per chi va su due ruote sono punti scivolosi"
+    },
+    {
+      "id": 97496,
+      "answer": "F",
+      "evidence": "Niente trucchi come accelerare di colpo"
+    },
+    {
+      "id": 97497,
+      "answer": "F",
+      "evidence": "Niente trucchi come accelerare di colpo, alzarti in piedi o sollevare la ruota davanti."
+    },
+    {
+      "id": 97498,
+      "answer": "F",
+      "evidence": "Niente trucchi come accelerare di colpo, alzarti in piedi o sollevare la ruota davanti."
+    },
+    {
+      "id": 97499,
+      "answer": "F",
+      "evidence": "sono punti scivolosi, qualunque cambio abbia il mezzo"
+    },
+    {
+      "id": 97500,
+      "answer": "F",
+      "evidence": "non viaggiare con le ruote nel solco del binario: la ruota ci resta dentro"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2011,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

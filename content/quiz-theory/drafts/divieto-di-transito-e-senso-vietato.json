@@ -1,0 +1,126 @@
+{
+  "topicSlug": "divieto-di-transito-e-senso-vietato",
+  "chapterNumber": 3,
+  "title": "Divieto di transito e senso vietato",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 83, 104, 116; CdS artt. 39, 47, 50 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 03001 e 03002 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "dt-tutti-veicoli",
+      "text": "Il divieto di transito e il senso vietato sono segnali di divieto relativi alla circolazione di tutti i veicoli.",
+      "source": "reg-art-116",
+      "ref": "art. 116 c. 1 lett. a, b",
+      "quote": "I segnali di divieto relativi alla circolazione di tutti i veicoli sono: … a) il segnale DIVIETO DI TRANSITO (fig. II.46); … b) il segnale SENSO VIETATO (fig. II.47);"
+    },
+    {
+      "id": "dt-prescrizione",
+      "text": "I segnali di divieto sono segnali di prescrizione: rendono noti obblighi, divieti e limitazioni a cui gli utenti della strada devono uniformarsi.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. B",
+      "quote": "B) segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: … b) segnali di divieto;"
+    },
+    {
+      "id": "dt-pericolo",
+      "text": "I segnali di pericolo sono un'altra categoria: preavvisano l'esistenza di pericoli e ne indicano la natura.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. A",
+      "quote": "A) segnali di pericolo: preavvisano l'esistenza di pericoli, ne indicano la natura"
+    },
+    {
+      "id": "dt-veicoli",
+      "text": "Sono veicoli anche i veicoli a braccia, quelli a trazione animale, i velocipedi e i ciclomotori, oltre a motoveicoli e autoveicoli.",
+      "source": "cds-art-47",
+      "ref": "art. 47 c. 1",
+      "quote": "I veicoli si classificano, ai fini del presente codice, come segue: … a) veicoli a braccia; … b) veicoli a trazione animale; … c) velocipedi; … e) ciclomotori; … f) motoveicoli; … g) autoveicoli;"
+    },
+    {
+      "id": "dt-velocipedi",
+      "text": "I velocipedi sono veicoli con due o più ruote a propulsione esclusivamente muscolare, per mezzo di pedali.",
+      "source": "cds-art-50",
+      "ref": "art. 50 c. 1",
+      "quote": "I velocipedi sono i veicoli con due ruote o più ruote funzionanti a propulsione esclusivamente muscolare, per mezzo di pedali"
+    },
+    {
+      "id": "dt-pannello-tempo",
+      "text": "I segnali possono avere un pannello integrativo che ne limita l'efficacia a determinati periodi di tempo.",
+      "source": "reg-art-83",
+      "ref": "art. 83 c. 1 lett. c",
+      "quote": "I segnali possono essere muniti di pannelli integrativi nei seguenti casi: … c) per limitare l'efficacia dei segnali a talune categorie di utenti o per determinati periodi di tempo."
+    },
+    {
+      "id": "dt-fine",
+      "text": "Dove non esiste uno specifico segnale di fine, la fine di una prescrizione si indica con lo stesso segnale munito di pannello integrativo.",
+      "source": "reg-art-104",
+      "ref": "art. 104 c. 5",
+      "quote": "Salvo i casi previsti dal presente regolamento, nei quali esista uno specifico segnale di FINE, il termine di una prescrizione va indicato con lo stesso segnale, munito di pannello integrativo modello II.5/a3 o II.5/b3"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "I segnali di divieto sono cerchi con il bordo rosso e ti dicono cosa non puoi fare. Non avvisano di un pericolo, come i triangoli: sono segnali di prescrizione, cioè regole da rispettare. I due di questo tema valgono per tutti i veicoli."
+    },
+    {
+      "type": "heading",
+      "text": "Divieto di transito"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/054.gif",
+      "name": "Divieto di transito",
+      "explanation": "Segnale di divieto che vale per tutti i veicoli."
+    },
+    {
+      "type": "text",
+      "text": "Il cerchio è bianco e vuoto: nessun veicolo può circolare su quella strada, in nessuno dei due sensi. Vale per auto, camion, moto, ciclomotori, quadricicli, auto elettriche e anche per le biciclette, perché anche la bicicletta è un veicolo. Il pedone non è un veicolo: a piedi puoi passare."
+    },
+    {
+      "type": "text",
+      "text": "Lo trovi a tutte e due le entrate della strada. Non entri nemmeno per parcheggiare o per scaricare la merce. Non è un senso unico: la strada è chiusa ai veicoli da entrambi i lati, sia per entrare sia per uscire."
+    },
+    {
+      "type": "text",
+      "text": "Sotto può esserci un pannello con gli orari: allora il divieto vale solo in quelle ore. Dove il divieto finisce trovi lo stesso segnale con un pannello che dice «fine», non il cerchio barrato di rosso."
+    },
+    {
+      "type": "heading",
+      "text": "Senso vietato"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/055.gif",
+      "name": "Senso vietato",
+      "explanation": "Segnale di divieto che vale per tutti i veicoli."
+    },
+    {
+      "type": "text",
+      "text": "Il cerchio rosso con la barra bianca lo trovi all'uscita di una strada a senso unico. Da questa parte non entri; dall'altra parte, nel senso giusto, la strada si percorre normalmente. Quindi non chiude la strada: ti vieta solo di entrarci contromano."
+    },
+    {
+      "type": "text",
+      "text": "Vale per tutti i veicoli: auto, taxi, moto, ciclomotori, quadricicli e anche biciclette e veicoli senza motore. Vale di giorno e di notte, in città e fuori, non solo in certe ore. Non riguarda la sosta né il sorpasso."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Divieto di transito, cerchio bianco: strada chiusa a tutti i veicoli nei due sensi, bici comprese. I pedoni passano.",
+        "Senso vietato, cerchio rosso con barra bianca: sta all'uscita di un senso unico. Da lì non entri, dall'altra parte sì.",
+        "Sono segnali di divieto, cioè di prescrizione, non di pericolo.",
+        "La fine del divieto si indica con lo stesso segnale e un pannello «fine», non con il segnale barrato."
+      ]
+    }
+  ]
+}

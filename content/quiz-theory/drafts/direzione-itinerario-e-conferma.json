@@ -1,0 +1,170 @@
+{
+  "topicSlug": "direzione-itinerario-e-conferma",
+  "chapterNumber": 8,
+  "title": "Direzione, itinerario e conferma",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 78, 126, 127, 128, 130, 132; CdS art. 39 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 08001, 08022, 08023, 08024 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "di-indicazione",
+      "text": "Preavviso, direzione, conferma e itinerario sono segnali di indicazione: danno informazioni utili per la guida e per trovare località e itinerari.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. C",
+      "quote": "C) segnali di indicazione: hanno la funzione di fornire agli utenti della strada informazioni necessarie o utili per la guida e per la individuazione di località, itinerari, servizi ed impianti; si suddividono in: … a) segnali di preavviso; … b) segnali di direzione; … c) segnali di conferma; … e) segnali di itinerario"
+    },
+    {
+      "id": "di-colori",
+      "text": "Nei segnali di indicazione il fondo è verde per le autostrade o per avviare ad esse, blu per le strade extraurbane o per avviare ad esse, bianco per le strade urbane o per destinazioni urbane, marrone per località o punti di interesse turistico, salvo eccezioni previste.",
+      "source": "reg-art-78",
+      "ref": "art. 78 c. 2",
+      "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo, fatte salve le eccezioni espressamente previste: … a) verde: per le autostrade o per avviare ad esse; … b) blu: per le strade extraurbane o per avviare ad esse; … c) bianco: per le strade urbane o per avviare a destinazioni ur- bane … e) marrone: per indicazioni di località o punti di interesse storico, artistico, culturale e turistico"
+    },
+    {
+      "id": "di-preavviso",
+      "text": "Il preavviso di intersezione è rettangolare e contiene lo schema dell'incrocio fatto di frecce, con i nomi delle località che si raggiungono dai vari rami.",
+      "source": "reg-art-127",
+      "ref": "art. 127 c. 2",
+      "quote": "I segnali di preavviso di intersezione hanno forma rettangolare e contengono lo schema dell'intersezione, realizzato mediante frecce che possono avere spessore differente secondo la geometria e l'importanza delle strade, con i nomi delle località raggiungibili attraverso i vari rami dell'intersezione"
+    },
+    {
+      "id": "di-km",
+      "text": "Nel segnale di direzione, dopo il nome della località, c'è la distanza in chilometri scritta in cifre senza il simbolo km.",
+      "source": "reg-art-128",
+      "ref": "art. 128 c. 5",
+      "quote": "Nel segnale, oltre al nome delle località, deve essere indicata di seguito la distanza in chilometri espressa in cifre senza il simbolo km"
+    },
+    {
+      "id": "di-itinerario",
+      "text": "Sulle autostrade e sulle strade extraurbane principali si può usare il segnale di itinerario: sta prima di ogni uscita e indica le località, anche secondarie o lontane, e i punti di interesse pubblico, turistico o geografico raggiungibili da quell'uscita attraverso la viabilità ordinaria.",
+      "source": "reg-art-130",
+      "ref": "art. 130 c. 1-2",
+      "quote": "Sulle autostrade e sulle strade extraurbane principali si può fare uso del SEGNALE DI ITINERARIO (fig. II.272). … Esso va posto prima di ogni uscita per segnalare le località secondarie o lontane e i punti di interesse pubblico, turistico o geografico raggiungibili attraverso la viabilità ordinaria dall'uscita stessa."
+    },
+    {
+      "id": "di-itinerario-inserti",
+      "text": "Nel segnale di itinerario le località urbane, turistiche o geografiche stanno in riquadri del colore previsto per esse.",
+      "source": "reg-art-130",
+      "ref": "art. 130 c. 3",
+      "quote": "Le iscrizioni relative a località urbane, turistiche o geografiche devono essere inserite all'interno di inserti aventi il colore specifico a norma dell'articolo 78."
+    },
+    {
+      "id": "di-500",
+      "text": "Sulle autostrade e sulle altre strade con corsia di emergenza, il segnale dell'art. 130, o uno dei segnali del comma 2, va messo a 500 m dal punto in cui inizia la manovra di svolta, con la distanza su pannello integrativo.",
+      "source": "reg-art-126",
+      "ref": "art. 126 c. 4",
+      "quote": "Sulle autostrade e sulle altre strade dotate di corsia di emergenza, il segnale di cui all'articolo 130, o uno dei segnali di cui al comma 2, deve essere posizionato a 500 m dal punto in cui inizia la manovra di svolta con l'indicazione della distanza su pannello integrativo modello II.1."
+    },
+    {
+      "id": "di-conferma-dove",
+      "text": "I segnali di conferma si possono mettere sulle strade di uscita dalle principali località o dopo incroci complessi, per evitare errori di percorso.",
+      "source": "reg-art-132",
+      "ref": "art. 132 c. 1-2",
+      "quote": "I segnali di conferma possono essere posti sulle strade di uscita dalle principali località o dopo attraversamenti di intersezioni complesse. … Questi segnali sono posti lungo l'itinerario nelle posizioni più idonee ad evitare errori di percorso"
+    },
+    {
+      "id": "di-conferma-500",
+      "text": "Sulle autostrade e sulle strade extraurbane principali il segnale di conferma sta a circa 500 m dopo la fine delle corsie di accelerazione.",
+      "source": "reg-art-132",
+      "ref": "art. 132 c. 3",
+      "quote": "Sulle autostrade e sulle strade extraurbane principali, il segnale di conferma è posto a circa 500 m dopo la fine delle corsie di accelerazione."
+    },
+    {
+      "id": "di-conferma-nomi",
+      "text": "Sul segnale di conferma ci possono essere più località, ognuna con la sua distanza in chilometri, nell'ordine in cui si raggiungono lungo l'itinerario.",
+      "source": "reg-art-132",
+      "ref": "art. 132 c. 4",
+      "quote": "Sul segnale di conferma (fig. II.285) possono iscriversi più nomi di località, seguiti dalle rispettive distanze chilometriche, nell'ordine con il quale esse vengono raggiunte lungo l'itinerario"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "In viaggio i cartelli ti accompagnano a tappe: prima dell'incrocio o dell'uscita il preavviso annuncia le direzioni, dove giri il segnale di direzione ti indica la strada, dopo il segnale di conferma ti dice che sei sulla strada giusta e quanto manca. Sono segnali di indicazione."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/184.gif",
+      "name": "Segnale di conferma autostradale (fondo verde): FIRENZE 180, BOLOGNA 285, MILANO 472",
+      "explanation": "Ti conferma la strada che stai facendo: per ogni località, i chilometri che mancano, nell'ordine in cui le incontri."
+    },
+    {
+      "type": "text",
+      "text": "Il fondo ti dice su che strada sei o verso quale vai: verde autostrada, blu strada extraurbana, bianco città. Il marrone segna le località turistiche."
+    },
+    {
+      "type": "heading",
+      "text": "Preavvisi di svincolo e di incrocio"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/173.gif",
+      "name": "Preavviso di svincolo autostradale (fondo verde): diritto A1 BOLOGNA, a sinistra Linate (aeroporto)",
+      "explanation": "Annuncia lo svincolo che arriva in autostrada: per ogni ramo, le mete che raggiungi."
+    },
+    {
+      "type": "text",
+      "text": "Il verde dice autostrada: è uno svincolo autostradale, non un incrocio su strada extraurbana. Per Bologna prosegui diritto sulla A1 (numero dell'autostrada, non una distanza); per l'aeroporto di Linate esci a sinistra. Non vieta svolte, non obbliga a cambiare corsia, non sta all'ingresso dell'aeroporto."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/174.gif",
+      "name": "Preavviso di incrocio urbano (fondo bianco): diritto MILANO, a destra centro",
+      "explanation": "Annuncia l'incrocio che arriva in città: per ogni ramo, la meta che raggiungi."
+    },
+    {
+      "type": "text",
+      "text": "Fondo bianco: sei in città. Diritto vai a Milano, a destra al centro: il simbolo a cerchi è il centro città, non un poligono di tiro o un centro commerciale. Non sta solo su strade a senso unico e non annuncia strade secondarie o la fine del doppio senso."
+    },
+    {
+      "type": "heading",
+      "text": "Il segnale di itinerario"
+    },
+    {
+      "type": "text",
+      "text": "Sulle autostrade e sulle strade extraurbane principali, prima di un'uscita, trovi il segnale di itinerario: elenca le località, anche lontane, e i luoghi turistici che raggiungi uscendo lì e continuando sulla strada normale. Le mete turistiche stanno nei riquadri marroni."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/182.gif",
+      "name": "Segnale di itinerario (fondo blu): uscita FROSINONE a 500 m, località raggiungibili, Circeo e Campocatino in marrone",
+      "explanation": "Prima di un'uscita elenca le località e i luoghi turistici che raggiungi uscendo lì."
+    },
+    {
+      "type": "text",
+      "text": "Il pannello «500 m» è la distanza dal cartello all'uscita per Frosinone, non da Frosinone o dalle altre località. Il cartello non sta all'uscita dal comune, non segna un centro abitato e non dice che la strada finisce lì."
+    },
+    {
+      "type": "heading",
+      "text": "Il segnale di conferma"
+    },
+    {
+      "type": "text",
+      "text": "Dopo un'entrata o un incrocio complesso, il segnale di conferma ti rassicura sulla strada che fai. In autostrada e sulle extraurbane principali sta circa 500 metri dopo la fine della corsia di accelerazione. Elenca le località nell'ordine in cui le incontri, con i chilometri che mancano."
+    },
+    {
+      "type": "text",
+      "text": "Nel cartello verde, in autostrada, mancano 180 km a Firenze, 285 a Bologna, 472 a Milano: non numeri di strade, non chilometri già fatti, non aree di servizio, e non tutte si raggiungono dal primo casello. Lo stesso cartello a fondo blu sta sulle strade extraurbane."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Verde = autostrada, blu = extraurbana, bianco = città, marrone = località turistica.",
+        "Nella conferma il numero dopo il nome sono i chilometri che mancano; A1, SS 4 sono numeri di strade.",
+        "Il «500 m» del segnale di itinerario è la distanza dall'uscita, non dalle località."
+      ]
+    }
+  ]
+}

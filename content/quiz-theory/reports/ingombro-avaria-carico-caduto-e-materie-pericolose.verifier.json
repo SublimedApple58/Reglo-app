@@ -1,0 +1,152 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:06:44.496Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 19127,
+    "outputTokens": 3305,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1285
+  },
+  "answers": [
+    {
+      "id": 96479,
+      "answer": "V",
+      "evidence": "Se è caduto il carico, o c'è un altro ingombro, lo togli se possibile."
+    },
+    {
+      "id": 96480,
+      "answer": "V",
+      "evidence": "Su una strada extraurbana lo metti dietro il veicolo fermo o il carico caduto."
+    },
+    {
+      "id": 96481,
+      "answer": "V",
+      "evidence": "Il tuo compito è rendere libero il transito il prima possibile, per quanto puoi."
+    },
+    {
+      "id": 96482,
+      "answer": "F",
+      "evidence": "Lo STOP non c'entra: si usa il triangolo."
+    },
+    {
+      "id": 96483,
+      "answer": "F",
+      "evidence": "Non resti a bordo ad aspettare i soccorsi"
+    },
+    {
+      "id": 96484,
+      "answer": "V",
+      "evidence": "Il tuo compito è rendere libero il transito il prima possibile, per quanto puoi."
+    },
+    {
+      "id": 96485,
+      "answer": "V",
+      "evidence": "Se l'auto è in avaria la spingi fuori dalla carreggiata; se non ci riesci la metti sul margine destro, parallela alla strada."
+    },
+    {
+      "id": 96486,
+      "answer": "V",
+      "evidence": "Se è caduto il carico, o c'è un altro ingombro, lo togli se possibile."
+    },
+    {
+      "id": 96487,
+      "answer": "F",
+      "evidence": "Vale anche quando il traffico è scarso."
+    },
+    {
+      "id": 96488,
+      "answer": "F",
+      "evidence": "non lasci le cose come sono «per ricostruire l'accaduto»"
+    },
+    {
+      "id": 96490,
+      "answer": "V",
+      "evidence": "Poi segnali il pericolo con il segnale mobile di pericolo, il triangolo che hai in auto | Vale anche quando l'auto o il carico non si possono spostare."
+    },
+    {
+      "id": 96491,
+      "answer": "F",
+      "evidence": "avvisare non ti esenta dal segnalare. Vale anche quando l'auto o il carico non si possono spostare."
+    },
+    {
+      "id": 96492,
+      "answer": "F",
+      "evidence": "segnalare la zona non ti esenta dall'avvisare"
+    },
+    {
+      "id": 96493,
+      "answer": "V",
+      "evidence": "Il triangolo lo metti dove serve, anche in mezzo alla carreggiata."
+    },
+    {
+      "id": 96494,
+      "answer": "V",
+      "evidence": "Il triangolo lo metti dove serve, anche in mezzo alla carreggiata."
+    },
+    {
+      "id": 96495,
+      "answer": "V",
+      "evidence": "Dalla parte dove non c'è il triangolo fermi i veicoli con segnali fatti a mano."
+    },
+    {
+      "id": 96496,
+      "answer": "V",
+      "evidence": "Le togli oppure, se possibile, ci spargi sopra sabbia, terra, segatura o altro materiale che ridia aderenza alle ruote."
+    },
+    {
+      "id": 96497,
+      "answer": "F",
+      "evidence": "Dalla parte dove non c'è il triangolo fermi i veicoli con segnali fatti a mano."
+    },
+    {
+      "id": 96498,
+      "answer": "F",
+      "evidence": "Suonare il clacson non basta: il triangolo va messo comunque."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

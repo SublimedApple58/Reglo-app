@@ -1,0 +1,129 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "abbaglianti",
+  "checkedAt": "2026-12-18T21:42:55.429Z",
+  "blocksHash": "680a8d5c2d555cfaafd7f910ada37ace1edf048bd9f35ed7b254139a72360493",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 23,
+    "total": 23,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 10,
+    "total": 10,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-151",
+        "ref": "art. 151 c. 1 lett. a",
+        "quote": "proiettore di profondità: il dispositivo che serve ad illuminare in profondità la strada antistante il veicolo",
+        "textHash": "d3738f87a93c1b2ff80533f96d709870a0bafe5a705c0fa23f9a1bc004d4bbce",
+        "found": true,
+        "claim": "ab-profondita"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-151",
+        "ref": "art. 151 c. 1 lett. b",
+        "quote": "proiettore anabbagliante: il dispositivo che serve ad illuminare la strada antistante il veicolo senza abbagliare",
+        "textHash": "d3738f87a93c1b2ff80533f96d709870a0bafe5a705c0fa23f9a1bc004d4bbce",
+        "found": true,
+        "claim": "ab-anabbagliante"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 1 e c. 2",
+        "quote": "i proiettori di profondità possono essere utilizzati fuori dei centri abitati quando l'illuminazione esterna manchi o sia insufficiente … I proiettori di profondita ' non devono essere usati fuori dei casi rispettivamente previsti nel comma 1.",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "ab-quando"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 3 lett. a",
+        "quote": "I conducenti devono spegnere i proiettori di profondità passando a quelli anabbaglianti nei seguenti casi: a) quando stanno per incrociare altri veicoli, effettuando la commutazione delle luci alla distanza necessaria affinchè i conducenti dei veicoli incrociati possano continuare la loro marcia agevolmente e senza pericolo",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "ab-incrocio"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 3 lett. b",
+        "quote": "I conducenti devono spegnere i proiettori di profondità passando a quelli anabbaglianti nei seguenti casi: … b) quando seguono altro veicolo a breve distanza",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "ab-seguire"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 3 lett. c",
+        "quote": "I conducenti devono spegnere i proiettori di profondità passando a quelli anabbaglianti nei seguenti casi: … c) in qualsiasi altra circostanza se vi sia pericolo di abbagliare gli altri utenti della strada ovvero i conducenti dei veicoli circolanti su binari, su corsi d'acqua o su altre strade contigue.",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "ab-abbagliare"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 4",
+        "quote": "È consentito l'uso intermittente dei proiettori di profondità per dare avvertimenti utili al fine di evitare incidenti e per segnalare al veicolo che precede l'intenzione di sorpassare. Tale uso è consentito durante la circolazione notturna e diurna e, in deroga al comma 1, anche all'interno dei centri abitati.",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "ab-lampeggio"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 2",
+        "quote": "Inoltre sui veicoli che trasportano feriti o ammalati gravi si devono tenere accesi i proiettori anabbaglianti di giorno in ogni caso",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "ab-feriti"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.3",
+        "quote": "fattori di rischio legati alle diverse condizioni della strada; in particolare il loro cambiamento in base alle condizioni atmosferiche e al passaggio dal giorno alla notte",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 10,
+    "total": 10,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 18979,
+    "outputTokens": 2439,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1106
+  }
+}

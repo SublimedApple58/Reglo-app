@@ -2,8 +2,8 @@
   "topicSlug": "passaggi-a-livello",
   "chapterNumber": 2,
   "title": "Passaggi a livello con e senza barriere",
-  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
-  "inputs": "Regolamento artt. 81, 84, 87; CdS artt. 44, 147, 148, 158 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; le domande ministeriali dei codici 02015–02018 per la condotta di guida senza norma. Nessuna spiegazione di terzi.",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 44, 147, 148, 158; Regolamento artt. 81, 84, 87 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 02015–02018 per la condotta senza norma. Nessuna spiegazione di terzi.",
   "basis": "law",
   "programRefs": [
     {
@@ -12,219 +12,197 @@
       "quote": "fattori di rischio legati alle diverse condizioni della strada"
     }
   ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "pl-pericolo",
+      "text": "I segnali di pericolo sono triangoli equilateri con un vertice verso l'alto.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 1",
+      "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto."
+    },
+    {
+      "id": "pl-150",
+      "text": "Di norma i segnali di pericolo si mettono a 150 metri dal punto in cui inizia il pericolo.",
+      "source": "reg-art-81",
+      "ref": "art. 81 c. 7",
+      "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato."
+    },
+    {
+      "id": "pl-con-barriere",
+      "text": "Il segnale Passaggio a livello con barriere annuncia ogni attraversamento ferroviario con barriere o semibarriere.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 1",
+      "quote": "Il segnale di PASSAGGIO A LIVELLO CON BARRIERE (fig. II.8) deve essere usato per presegnalare ogni attraversamento ferroviario munito di barriere o semibarriere."
+    },
+    {
+      "id": "pl-senza-barriere",
+      "text": "Il segnale Passaggio a livello senza barriere annuncia ogni attraversamento ferroviario senza barriere.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 2",
+      "quote": "Il segnale di PASSAGGIO A LIVELLO SENZA BARRIERE (fig. II.9) deve essere usato per presegnalare ogni attraversamento ferroviario privo di barriere."
+    },
+    {
+      "id": "pl-pannello",
+      "text": "Sotto i segnali di passaggio a livello con barriere (fig. II.8) e senza barriere (fig. II.9) va il pannello distanziometrico II.11/a; i pannelli II.11/a, II.11/b e II.11/c portano rispettivamente 3, 2 e 1 barre rosse su fondo bianco.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 1, 2, 4, 5",
+      "quote": "Il segnale di PASSAGGIO A LIVELLO CON BARRIERE (fig. II.8) … Il segnale di PASSAGGIO A LIVELLO SENZA BARRIERE (fig. II.9) … Il pannello distanziometrico di cui alla figura II.11/a deve essere posto sotto i segnali delle figura II.8 e II.9; quelli di cui alle figure II.11/b e II.11/c … I pannelli distanziometrici devono portare rispettivamente 3, 2 e 1 barre rosse su fondo bianco"
+    },
+    {
+      "id": "pl-prudenza",
+      "text": "Avvicinandosi a un passaggio a livello si deve usare la massima prudenza per evitare incidenti.",
+      "source": "cds-art-147",
+      "ref": "art. 147 c. 1",
+      "quote": "Gli utenti della strada, approssimandosi ad un passaggio a livello, devono usare la massima prudenza al fine di evitare incidenti"
+    },
+    {
+      "id": "pl-luce-fissa",
+      "text": "Al passaggio a livello con barriere può esserci, a destra, una luce rossa fissa che avverte della chiusura, con un dispositivo acustico.",
+      "source": "cds-art-44",
+      "ref": "art. 44 c. 1",
+      "quote": "In corrispondenza dei passaggi a livello con barriere può essere collocato, a destra della strada, un dispositivo ad una luce rossa fissa, posto a cura e spese dell'esercente la ferrovia, il quale avverta in tempo utile della chiusura delle barriere, integrato da altro dispositivo di segnalazione acustica."
+    },
+    {
+      "id": "pl-luci-lampeggianti",
+      "text": "Al passaggio a livello con semibarriere, sulla destra, deve esserci un dispositivo a due luci rosse lampeggianti alternativamente che avverte della chiusura, integrato da un dispositivo di segnalazione acustica.",
+      "source": "cds-art-44",
+      "ref": "art. 44 c. 2",
+      "quote": "In corrispondenza dei passaggi a livello con semibarriere deve essere collocato, sulla destra della strada, a cura e spese dell'esercente la ferrovia, un dispositivo luminoso a due luci rosse lampeggianti alternativamente che entra in funzione per avvertire in tempo utile della chiusura delle semibarriere, integrato da un dispositivo di segnalazione acustica."
+    },
+    {
+      "id": "pl-non-entrare",
+      "text": "Non si impegna il passaggio a livello con barriere o semibarriere se sono chiuse, si stanno chiudendo o aprendo, o se sono in funzione le luci, il dispositivo acustico o i mezzi che sostituiscono le barriere.",
+      "source": "cds-art-147",
+      "ref": "art. 147 c. 3",
+      "quote": "Gli utenti della strada non devono impegnare o attraversare un passaggio a livello protetto con barriere o semibarriere quando: a) le barriere o le semibarriere siano chiuse o in movimento di chiusura; b) le barriere o le semibarriere siano in movimento di apertura; c) siano in funzione i dispositivi di segnalazione luminosa o acustica previsti dall'articolo 44; d) siano in funzione i mezzi sostitutivi delle barriere o semibarriere previsti dal medesimo articolo"
+    },
+    {
+      "id": "pl-cavalletti",
+      "text": "Il regolamento stabilisce la superficie minima rifrangente delle barriere, delle semibarriere e dei cavalletti da collocare in caso di avaria.",
+      "source": "cds-art-44",
+      "ref": "art. 44 c. 3",
+      "quote": "Nel regolamento sono stabiliti … la superficie minima rifrangente delle barriere, delle semibarriere e dei cavalletti da collocare in caso di avaria."
+    },
+    {
+      "id": "pl-croce",
+      "text": "Vicino all'attraversamento ferroviario senza barriere si mette la croce di S. Andrea; la doppia croce indica una ferrovia a due o più binari.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 2",
+      "quote": "Il segnale di PASSAGGIO A LIVELLO SENZA BARRIERE (fig. II.9) deve essere usato per presegnalare ogni attraversamento ferroviario privo di barriere. Nelle immediate vicinanze dell'attraversamento deve essere apposto il segnale CROCE DI S. ANDREA (fig. II.10/a) che indica l'obbligo di fermarsi in corrispondenza dell'apposita striscia di arresto. Il segnale DOPPIA CROCE DI S. ANDREA (fig. II.10/b) indica che la ferrovia è a due o più binari."
+    },
+    {
+      "id": "pl-treno-in-vista",
+      "text": "Prima di impegnare un passaggio a livello senza barriere e senza luci o suono, dove la segnaletica indica solo di dare la precedenza, ci si deve assicurare che nessun treno sia in vista; altrimenti ci si ferma prima della linea di arresto discontinua e si riparte dopo il passaggio del treno.",
+      "source": "cds-art-147",
+      "ref": "art. 147 c. 2 lett. a",
+      "quote": "Prima di impegnare un passaggio a livello senza barriere o semibarriere e senza i dispositivi di segnalazione luminosa o acustica previsti dall'articolo 44, gli utenti della strada: … nei casi in cui la segnaletica indichi il solo obbligo di dare la precedenza, devono assicurarsi che nessun treno sia in vista e, in caso affermativo, attraversare rapidamente il passaggio a livello; in caso contrario devono fermarsi, prima della linea di arresto discontinua, senza impegnare il passaggio a livello e riprendere la marcia dopo il passaggio del treno"
+    },
+    {
+      "id": "pl-luci-senza-barriere",
+      "text": "Al passaggio senza barriere con luci o suono, quando sono in funzione ci si ferma prima della linea di arresto continua.",
+      "source": "cds-art-147",
+      "ref": "art. 147 c. 2-bis",
+      "quote": "Nel caso di passaggi a livello senza barriere o semibarriere dotati dei dispositivi di segnalazione luminosa o acustica previsti dall'articolo 44, gli utenti della strada devono fermarsi prima della linea di arresto continua qualora tali dispositivi siano in funzione"
+    },
+    {
+      "id": "pl-sgombrare",
+      "text": "Non si impegna il passaggio a livello se non si può proseguire e liberarlo in breve tempo.",
+      "source": "cds-art-147",
+      "ref": "art. 147 c. 4",
+      "quote": "Gli utenti della strada non devono impegnare un passaggio a livello quando non hanno la possibilità di proseguire e sgombrare in breve tempo l'attraversamento"
+    },
+    {
+      "id": "pl-avaria",
+      "text": "Se il veicolo si blocca sui binari, il conducente deve cercare di portarlo fuori, anche abbattendo le barriere; se non può, deve fare il possibile per evitare pericoli alle persone e far avvisare in tempo il treno.",
+      "source": "cds-art-147",
+      "ref": "art. 147 c. 4",
+      "quote": "In caso di arresto forzato del veicolo o di intrappolamento tra le barriere, il conducente deve cercare di portarlo fuori dei binari , eventualmente anche abbattendo le barriere, o, in caso di materiale impossibilità, deve fare tutto quanto gli è possibile per evitare ogni pericolo per le persone, nonché fare in modo che i conducenti dei veicoli su rotaia siano avvisati in tempo utile dell'esistenza del pericolo."
+    },
+    {
+      "id": "pl-sorpasso",
+      "text": "È vietato sorpassare vicino ai passaggi a livello senza barriere, salvo che ci siano semafori.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 13",
+      "quote": "È vietato il sorpasso in prossimità o in corrispondenza dei passaggi a livello senza barriere, salvo che la circolazione stradale sia regolata da semafori"
+    },
+    {
+      "id": "pl-sosta",
+      "text": "Fermata e sosta sono vietate in corrispondenza o vicino ai passaggi a livello e sui binari.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. a",
+      "quote": "La fermata e la sosta sono vietate: a) in corrispondenza o in prossimità dei passaggi a livello e sui binari di linee ferroviarie o tramviarie"
+    }
+  ],
   "blocks": [
     {
       "type": "text",
-      "text": "Il passaggio a livello è il punto in cui la strada attraversa la ferrovia allo stesso livello. Due segnali lo preannunciano: uno se ci sono barriere o semibarriere, l'altro se non ci sono. Non riguardano le linee tranviarie."
-    },
-    {
-      "type": "rule",
-      "text": "Sono segnali di pericolo: triangolo equilatero con un vertice verso l'alto.",
-      "source": {
-        "source": "reg-art-84",
-        "ref": "Reg. art. 84 c. 1",
-        "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Di norma i segnali di pericolo si mettono a 150 metri dal punto in cui inizia il pericolo segnalato.",
-      "source": {
-        "source": "reg-art-81",
-        "ref": "Reg. art. 81 c. 7",
-        "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato."
-      }
-    },
-    {
-      "type": "text",
-      "text": "Per questi due segnali vuol dire, di norma, 150 metri prima del passaggio a livello, cioè dei binari."
-    },
-    {
-      "type": "rule",
-      "text": "Avvicinandosi a un passaggio a livello bisogna usare la massima prudenza per evitare incidenti.",
-      "source": {
-        "source": "cds-art-147",
-        "ref": "CdS art. 147 c. 1",
-        "quote": "Gli utenti della strada, approssimandosi ad un passaggio a livello, devono usare la massima prudenza al fine di evitare incidenti"
-      }
-    },
-    {
-      "type": "heading",
-      "text": "Passaggio a livello con barriere"
+      "text": "Il passaggio a livello è il punto in cui la strada attraversa la ferrovia. Ci sono due segnali che lo annunciano, di norma 150 metri prima: uno quando ci sono le barriere o le semibarriere, l'altro, con il treno a vapore, quando non ci sono."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/008.gif",
-      "name": "Passaggio a livello con barriere"
-    },
-    {
-      "type": "rule",
-      "text": "Il segnale Passaggio a livello con barriere presegnala ogni attraversamento ferroviario munito di barriere o semibarriere.",
-      "source": {
-        "source": "reg-art-87",
-        "ref": "Reg. art. 87 c. 1",
-        "quote": "Il segnale di PASSAGGIO A LIVELLO CON BARRIERE (fig. II.8) deve essere usato per presegnalare ogni attraversamento ferroviario munito di barriere o semibarriere."
-      }
-    },
-    {
-      "type": "text",
-      "text": "Vale qualunque sia il numero dei binari. Non indica una strada senza uscita, una deviazione, un'area di sosta, le recinzioni di un cantiere o veicoli della polizia penitenziaria. Con le barriere non si mette la croce di S. Andrea (né semplice né doppia): quella è solo per i passaggi senza barriere."
-    },
-    {
-      "type": "rule",
-      "text": "Al passaggio a livello con barriere, a destra della strada, può esserci un dispositivo a una luce rossa fissa che avverte della chiusura delle barriere, con un dispositivo acustico.",
-      "source": {
-        "source": "cds-art-44",
-        "ref": "CdS art. 44 c. 1",
-        "quote": "In corrispondenza dei passaggi a livello con barriere può essere collocato, a destra della strada, un dispositivo ad una luce rossa fissa, posto a cura e spese dell'esercente la ferrovia, il quale avverta in tempo utile della chiusura delle barriere, integrato da altro dispositivo di segnalazione acustica."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Al passaggio a livello con semibarriere, sulla destra della strada, deve esserci un dispositivo a due luci rosse lampeggianti alternativamente che avverte della chiusura, con un dispositivo acustico.",
-      "source": {
-        "source": "cds-art-44",
-        "ref": "CdS art. 44 c. 2",
-        "quote": "In corrispondenza dei passaggi a livello con semibarriere deve essere collocato, sulla destra della strada, a cura e spese dell'esercente la ferrovia, un dispositivo luminoso a due luci rosse lampeggianti alternativamente che entra in funzione per avvertire in tempo utile della chiusura delle semibarriere, integrato da un dispositivo di segnalazione acustica."
-      }
-    },
-    {
-      "type": "text",
-      "text": "Quindi dopo il segnale trovi: con le barriere, la luce rossa fissa; con le semibarriere, le due luci rosse lampeggianti. In entrambi i casi può suonare un dispositivo acustico che avverte della chiusura."
-    },
-    {
-      "type": "rule",
-      "text": "Non si impegna né si attraversa il passaggio a livello con barriere o semibarriere quando sono chiuse, si stanno chiudendo o aprendo, quando sono in funzione le luci o l'avvisatore acustico, o i mezzi che sostituiscono le barriere.",
-      "source": {
-        "source": "cds-art-147",
-        "ref": "CdS art. 147 c. 3",
-        "quote": "Gli utenti della strada non devono impegnare o attraversare un passaggio a livello protetto con barriere o semibarriere quando: a) le barriere o le semibarriere siano chiuse o in movimento di chiusura; b) le barriere o le semibarriere siano in movimento di apertura; c) siano in funzione i dispositivi di segnalazione luminosa o acustica previsti dall'articolo 44; d) siano in funzione i mezzi sostitutivi delle barriere o semibarriere previsti dal medesimo articolo"
-      }
-    },
-    {
-      "type": "bullets",
-      "items": [
-        "Modera la velocità per essere pronto a fermarti se le barriere sono chiuse: rallenta sempre, non solo con scarsa visibilità.",
-        "Ti fermi se le due luci rosse lampeggiano o se suona l'avvisatore acustico della chiusura.",
-        "Se le luci rosse sono spente il segnale non ti obbliga a fermarti.",
-        "Con le semibarriere chiuse non si passa tra una barra e l'altra, nemmeno se non vedi treni.",
-        "I cavalletti a strisce bianche e rosse sui binari sostituiscono le barriere guaste: non si attraversa."
-      ]
-    },
-    {
-      "type": "heading",
-      "text": "Passaggio a livello senza barriere"
+      "name": "Passaggio a livello con barriere",
+      "explanation": "Annuncia, di norma 150 metri prima, un passaggio a livello con barriere o semibarriere. Sotto c'è il pannello con tre barre rosse."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/009.gif",
-      "name": "Passaggio a livello senza barriere"
-    },
-    {
-      "type": "rule",
-      "text": "Il segnale Passaggio a livello senza barriere presegnala ogni attraversamento ferroviario privo di barriere; vicino all'attraversamento si mette la croce di S. Andrea, o la doppia croce se i binari sono due o più.",
-      "source": {
-        "source": "reg-art-87",
-        "ref": "Reg. art. 87 c. 2",
-        "quote": "Il segnale di PASSAGGIO A LIVELLO SENZA BARRIERE (fig. II.9) deve essere usato per presegnalare ogni attraversamento ferroviario privo di barriere. Nelle immediate vicinanze dell'attraversamento deve essere apposto il segnale CROCE DI S. ANDREA (fig. II.10/a) che indica l'obbligo di fermarsi in corrispondenza dell'apposita striscia di arresto. Il segnale DOPPIA CROCE DI S. ANDREA (fig. II.10/b) indica che la ferrovia è a due o più binari."
-      }
+      "name": "Passaggio a livello senza barriere",
+      "explanation": "Annuncia, di norma 150 metri prima, un passaggio a livello senza barriere. Sotto c'è il pannello con tre barre rosse."
     },
     {
       "type": "text",
-      "text": "Il treno a vapore indica un passaggio senza barriere né semibarriere: non una stazione ferroviaria, non una linea tranviaria, non un segnale di precedenza. Non ha mai il pannello TRAM. Dopo questo segnale, prima dei binari, trovi la croce di S. Andrea (doppia se la linea ha più di un binario)."
+      "text": "Sono segnali di pericolo, triangoli con la punta in alto, e annunciano un attraversamento della ferrovia, qualunque sia il numero dei binari. Sotto ciascuno c'è un pannello con tre barre rosse. Appena li vedi usa la massima prudenza e rallenta, così puoi fermarti prima dei binari se serve."
     },
     {
-      "type": "rule",
-      "text": "Sotto i segnali di passaggio a livello con e senza barriere si mette il primo pannello distanziometrico; gli altri due a 2/3 e a 1/3 della distanza tra il segnale e i binari.",
-      "source": {
-        "source": "reg-art-87",
-        "ref": "Reg. art. 87 c. 4",
-        "quote": "Il pannello distanziometrico di cui alla figura II.11/a deve essere posto sotto i segnali delle figura II.8 e II.9; quelli di cui alle figure II.11/b e II.11/c devono essere collocati rispettivamente a 2/3 e a 1/3 della distanza tra il segnale e l'attraversamento ferroviario."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "I pannelli distanziometrici portano rispettivamente 3, 2 e 1 barre rosse oblique su fondo bianco.",
-      "source": {
-        "source": "reg-art-87",
-        "ref": "Reg. art. 87 c. 5",
-        "quote": "I pannelli distanziometrici devono portare rispettivamente 3, 2 e 1 barre rosse su fondo bianco oblique"
-      }
+      "type": "heading",
+      "text": "Con le barriere"
     },
     {
       "type": "text",
-      "text": "Quindi il segnale sta sopra il primo pannello, quello a tre barre rosse, di norma a 150 metri dai binari: non sta sul secondo pannello."
+      "text": "Qui la chiusura la vedi arrivare. Con le barriere può esserci una luce rossa fissa; con le semibarriere ci sono sempre due luci rosse che lampeggiano, una dopo l'altra. In tutti e due i casi le luci hanno accanto un avvisatore acustico che avverte della chiusura."
     },
     {
-      "type": "rule",
-      "text": "Al passaggio a livello senza barriere né semibarriere, se ha i dispositivi di segnalazione luminosa o acustica, ci si ferma prima della linea di arresto continua quando questi dispositivi sono in funzione.",
-      "source": {
-        "source": "cds-art-147",
-        "ref": "CdS art. 147 c. 2-bis",
-        "quote": "Nel caso di passaggi a livello senza barriere o semibarriere dotati dei dispositivi di segnalazione luminosa o acustica previsti dall'articolo 44, gli utenti della strada devono fermarsi prima della linea di arresto continua qualora tali dispositivi siano in funzione"
-      }
+      "type": "text",
+      "text": "La regola è semplice: se le barriere sono chiuse, si stanno chiudendo o si stanno riaprendo, o se le luci o il suono sono in funzione, non entri sui binari. Ti fermi e aspetti. Con le semibarriere abbassate non passi nemmeno tra una sbarra e l'altra."
     },
     {
-      "type": "rule",
-      "text": "Dove la segnaletica indica solo di dare la precedenza, prima di impegnare il passaggio senza barriere bisogna assicurarsi che nessun treno sia in vista; se ne arriva uno ci si ferma prima della linea di arresto discontinua.",
-      "source": {
-        "source": "cds-art-147",
-        "ref": "CdS art. 147 c. 2 lett. a",
-        "quote": "nei casi in cui la segnaletica indichi il solo obbligo di dare la precedenza, devono assicurarsi che nessun treno sia in vista e, in caso affermativo, attraversare rapidamente il passaggio a livello; in caso contrario devono fermarsi, prima della linea di arresto discontinua, senza impegnare il passaggio a livello e riprendere la marcia dopo il passaggio del treno;"
-      }
+      "type": "text",
+      "text": "Se le barriere sono guaste, al loro posto trovi dei cavalletti a strisce bianche e rosse. Fanno le veci delle barriere: non attraversi."
+    },
+    {
+      "type": "heading",
+      "text": "Senza barriere"
+    },
+    {
+      "type": "text",
+      "text": "Qui nessuno chiude la strada per te: tocca a te guardare. Vicino ai binari trovi la croce di Sant'Andrea, doppia se i binari sono due o più."
+    },
+    {
+      "type": "text",
+      "text": "Rallenta in base a quanto vedi della ferrovia e, prima di attraversare, assicurati che non arrivi un treno, né da destra né da sinistra. Se arriva, ti fermi prima dei binari e riparti quando è passato. Se ci sono luci o un suono in funzione, ti fermi prima della striscia d'arresto."
+    },
+    {
+      "type": "heading",
+      "text": "Se resti sui binari"
+    },
+    {
+      "type": "text",
+      "text": "Se l'auto si blocca sui binari, cerca di portarla fuori, anche abbattendo le barriere. Se proprio non ci riesci, fai tutto il possibile per evitare pericoli alle persone e perché chi guida il treno sia avvisato in tempo."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
     },
     {
       "type": "bullets",
       "items": [
-        "Usa la massima prudenza e rallenta in relazione alla visibilità della linea ferroviaria: rallenta sempre, non solo con la nebbia.",
-        "Rallenta per poterti fermare, se serve, prima dell'attraversamento.",
-        "Prima di attraversare assicurati che non arrivino treni né da destra né da sinistra.",
-        "Non serve suonare il clacson prima di attraversare i binari.",
-        "Se i binari sono sbarrati da cavalletti a strisce bianche e rosse non si attraversa."
+        "Vicino al passaggio a livello rallenta sempre, non solo con la nebbia.",
+        "Sui binari e vicino ai binari non puoi né fermarti né sostare.",
+        "Vicino a un passaggio senza barriere non si sorpassa, salvo che ci sia un semaforo.",
+        "Entra solo se puoi uscire in breve tempo dall'altra parte: se il traffico è fermo, aspetti prima dei binari."
       ]
-    },
-    {
-      "type": "quizTrap",
-      "text": "Se le luci rosse o l'avvisatore acustico NON sono in funzione, non c'è l'obbligo di fermarsi prima dei binari: ci si ferma quando sono in funzione (o quando arriva un treno)."
-    },
-    {
-      "type": "rule",
-      "text": "È vietato il sorpasso in prossimità o in corrispondenza dei passaggi a livello senza barriere, salvo che la circolazione sia regolata da semafori.",
-      "source": {
-        "source": "cds-art-148",
-        "ref": "CdS art. 148 c. 13",
-        "quote": "È vietato il sorpasso in prossimità o in corrispondenza dei passaggi a livello senza barriere, salvo che la circolazione stradale sia regolata da semafori"
-      }
-    },
-    {
-      "type": "heading",
-      "text": "Per tutti i passaggi a livello"
-    },
-    {
-      "type": "rule",
-      "text": "Fermata e sosta sono vietate in corrispondenza o in prossimità dei passaggi a livello e sui binari.",
-      "source": {
-        "source": "cds-art-158",
-        "ref": "CdS art. 158 c. 1 lett. a",
-        "quote": "La fermata e la sosta sono vietate: a) in corrispondenza o in prossimità dei passaggi a livello e sui binari di linee ferroviarie o tramviarie o così vicino ad essi da intralciarne la marcia;"
-      }
-    },
-    {
-      "type": "quizTrap",
-      "text": "Vicino ai binari non è consentita né la sosta né la fermata: non è vero che si può fermarsi ma non sostare."
-    },
-    {
-      "type": "rule",
-      "text": "Non si impegna un passaggio a livello se non si può proseguire e sgombrarlo in breve tempo; se il veicolo si blocca, il conducente deve cercare di portarlo fuori dei binari o fare tutto il possibile per evitare pericoli e far avvisare il treno.",
-      "source": {
-        "source": "cds-art-147",
-        "ref": "CdS art. 147 c. 4",
-        "quote": "Gli utenti della strada non devono impegnare un passaggio a livello quando non hanno la possibilità di proseguire e sgombrare in breve tempo l'attraversamento e, in ogni caso, devono sollecitamente sgombrare il passaggio a livello. In caso di arresto forzato del veicolo o di intrappolamento tra le barriere, il conducente deve cercare di portarlo fuori dei binari , eventualmente anche abbattendo le barriere, o, in caso di materiale impossibilità, deve fare tutto quanto gli è possibile per evitare ogni pericolo per le persone, nonché fare in modo che i conducenti dei veicoli su rotaia siano avvisati in tempo utile dell'esistenza del pericolo."
-      }
-    },
-    {
-      "type": "text",
-      "text": "Per esempio: con traffico intenso che impedisce di sgomberare, non entri sui binari. Con un'avaria sui binari, il conducente deve adottare ogni iniziativa utile per evitare incidenti."
     }
   ]
 }

@@ -1,0 +1,143 @@
+{
+  "topicSlug": "rischi-ciclisti-ciclomotori-e-veicoli-lenti",
+  "chapterNumber": 17,
+  "title": "Ciclisti, ciclomotori e veicoli lenti",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 140, 141, 142, 148, 191; Regolamento artt. 38, 88 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.4; domande ministeriali dei codici 17023, 17024, 17025 per i rischi che la norma non descrive (equilibrio, zig-zag, valutazione della velocità); figure 016 (attraversamento ciclabile) e 279 (pannello dei veicoli lenti) di altri argomenti, perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.4",
+      "quote": "fattori di rischio specificamente legati all'inesperienza degli altri utenti della strada e categorie di utenti particolarmente esposte quali bambini, pedoni, ciclisti e persone con mobilità ridotta"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "cl-ciclabile",
+      "text": "Il segnale Attraversamento ciclabile presegnala un passaggio di biciclette contraddistinto dagli appositi segni sulla carreggiata.",
+      "source": "reg-art-88",
+      "ref": "art. 88 c. 3",
+      "quote": "Il segnale ATTRAVERSAMENTO CICLABILE (fig. II.14) deve essere usato per presegnalare un passaggio di velocipedi, contraddistinto dagli appositi segni sulla carreggiata"
+    },
+    {
+      "id": "cl-principio",
+      "text": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione e da salvaguardare in ogni caso la sicurezza stradale.",
+      "source": "cds-art-140",
+      "ref": "art. 140 c. 1",
+      "quote": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione ed in modo che sia in ogni caso salvaguardata la sicurezza stradale."
+    },
+    {
+      "id": "cl-velocita",
+      "text": "Il conducente deve regolare la velocità tenendo conto anche delle condizioni della strada e del traffico, in modo da evitare ogni pericolo per la sicurezza delle persone e delle cose.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo … alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose"
+    },
+    {
+      "id": "cl-bambini-anziani",
+      "text": "I conducenti devono prevenire le situazioni di pericolo che possono derivare da comportamenti scorretti o maldestri di bambini o di anziani, quando è ragionevole prevederli.",
+      "source": "cds-art-191",
+      "ref": "art. 191 c. 3",
+      "quote": "devono comunque prevenire situazioni di pericolo che possano derivare da comportamenti scorretti o maldestri di bambini o di anziani, quando sia ragionevole prevederli in relazione alla situazione di fatto"
+    },
+    {
+      "id": "cl-sorpasso-bici",
+      "text": "I veicoli a motore sorpassano le biciclette con un adeguato distanziamento laterale, in funzione della velocità e del proprio ingombro, per la ridotta stabilità delle biciclette, mantenendo dove la strada lo consente almeno 1,5 metri.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 9-bis",
+      "quote": "Il sorpasso dei velocipedi da parte dei veicoli a motore deve essere effettuato con adeguato distanziamento laterale in funzione della velocità rispettiva e dell'ingombro del veicolo a motore, per tener conto della ridotta stabilità dei velocipedi, mantenendo, ove le condizioni della strada lo consentano, la distanza di sicurezza di almeno 1,5 metri."
+    },
+    {
+      "id": "cl-sorpasso",
+      "text": "Chi sorpassa si porta a sinistra di chi lo precede, lo supera rapidamente tenendosi a un'adeguata distanza laterale e torna a destra appena possibile, senza creare pericolo o intralcio.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 3",
+      "quote": "deve portarsi sulla sinistra dello stesso, superarlo rapidamente tenendosi da questo ad una adeguata distanza laterale e riportarsi a destra appena possibile, senza creare pericolo o intralcio"
+    },
+    {
+      "id": "cl-limiti",
+      "text": "I ciclomotori non possono superare i 45 km/h; le macchine agricole i 40 km/h se su pneumatici o sistemi equipollenti.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 3 lett. a, c",
+      "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate … ciclomotori: 45 km/h … macchine agricole e macchine operatrici: 40 km/h se montati su pneumatici o su altri sistemi equipollenti"
+    },
+    {
+      "id": "cl-lenti",
+      "text": "Quando la strada non consente di sorpassare facilmente e senza pericolo un veicolo lento o ingombrante, il suo conducente deve rallentare e, se necessario, mettersi da parte appena possibile per lasciar passare chi segue.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 5",
+      "quote": "Quando la larghezza, il profilo o lo stato della carreggiata, tenuto anche conto della densità della circolazione in senso contrario, non consentono di sorpassare facilmente e senza pericolo un veicolo lento, ingombrante o obbligato a rispettare un limite di velocità, il conducente di quest'ultimo veicolo deve rallentare e, se necessario, mettersi da parte appena possibile, per lasciar passare i veicoli che seguono."
+    },
+    {
+      "id": "cl-pannello-lenti",
+      "text": "Il pannello a strisce bianche e rosse con il segnale di passaggio obbligatorio, la cui freccia indica il lato da cui il veicolo può essere superato, lo usano anche i veicoli che per il carico, la massa o l'ingombro devono andare a velocità particolarmente ridotta, con una o più luci gialle lampeggianti.",
+      "source": "reg-art-38",
+      "ref": "art. 38 c. 1",
+      "quote": "un pannello a strisce bianche e rosse, integrato da un segnale di PASSAGGIO OBBLIGATORIO con freccia orientata verso il lato dove il veicolo può essere superato … Questo tipo di segnalazione deve essere usato anche dai veicoli che per la natura del carico o la massa o l'ingombro devono procedere a velocità particolarmente ridotta. In questi casi, detti veicoli devono essere equipaggiati con una o più luci gialle lampeggianti."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Biciclette, ciclomotori e mezzi lenti sono leggeri o piano, e tu arrivi molto più veloce. Proprio queste differenze sono il rischio: chi va piano fatica a capire quanto in fretta ti avvicini, e tu fatichi a capire quanto in fretta lo raggiungi."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/016.gif",
+      "name": "Attraversamento ciclabile",
+      "explanation": "Ti avvisa che più avanti c'è un passaggio per le biciclette segnato sulla carreggiata."
+    },
+    {
+      "type": "heading",
+      "text": "Biciclette"
+    },
+    {
+      "type": "text",
+      "text": "La bici pesa poco, va piano e oscilla di lato: basta una buca o un tuo spostamento brusco per farla sbandare o cadere, e tu non puoi sempre prevederlo. Quando la sorpassi, tieni almeno 1,5 metri di lato dove la strada lo consente, e non sterzare verso di lei, nemmeno di poco."
+    },
+    {
+      "type": "text",
+      "text": "Il ciclista che vuole svoltare a sinistra fatica a valutare a che velocità arrivi, soprattutto fuori città. Fai più attenzione con bambini e ragazzi inesperti, e con gli anziani, che girano il busto a fatica per guardare indietro. Bambini in bici fuori città, anche se vanno piano, sono un rischio, non una garanzia."
+    },
+    {
+      "type": "heading",
+      "text": "Ciclomotori"
+    },
+    {
+      "type": "text",
+      "text": "Chi guida il ciclomotore è spesso giovane e ha poca esperienza. Svoltare a sinistra tagliando le file di veicoli più veloci è per lui molto pericoloso, e può rallentare di colpo per girare in una stradina poco segnalata."
+    },
+    {
+      "type": "text",
+      "text": "Prevedi anche le sue imprudenze, come il procedere a zig-zag: rispettare le regole non basta. Valuta con calma quanta strada ti separa da lui, e non superarlo veloce e vicino, anche se sei nei limiti: lo spostamento d'aria gli fa perdere l'equilibrio."
+    },
+    {
+      "type": "heading",
+      "text": "Veicoli lenti"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/279.gif",
+      "name": "Pannello dei veicoli lenti: strisce bianche e rosse con passaggio obbligatorio",
+      "explanation": "Lo porta un veicolo che deve andare molto piano per carico, massa o ingombro: la freccia indica il lato da cui puoi superarlo."
+    },
+    {
+      "type": "text",
+      "text": "Su strada extraurbana a due corsie incontri ciclomotori a tre ruote e macchine agricole, che vanno al massimo a 45 e a 40 km/h. Se arrivi veloce, anche nei limiti, è difficile capire quanto presto li raggiungi, e possono fare manovre improvvise. Velocità molto diverse tra i veicoli sono un pericolo, non un fattore di sicurezza."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Chi va piano non valuta bene la tua velocità, e tu non valuti bene la sua.",
+        "Sorpassando bici e ciclomotori: ampia distanza di lato (con la bici almeno 1,5 m), niente spostamenti bruschi.",
+        "Prevedi le imprudenze di giovani, inesperti e anziani: rispettare le regole non basta."
+      ]
+    }
+  ]
+}

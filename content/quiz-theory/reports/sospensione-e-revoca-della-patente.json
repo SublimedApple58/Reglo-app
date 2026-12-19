@@ -1,0 +1,157 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "sospensione-e-revoca-della-patente",
+  "checkedAt": "2026-12-18T22:33:54.746Z",
+  "blocksHash": "0675e816dd2d72594e3dc6daf1cabbbe2ddbf320b8b9473a878e7f258bef97fd",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 27,
+    "total": 27,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 13,
+    "total": 13,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-218",
+        "ref": "art. 218 c. 1",
+        "quote": "Nell'ipotesi in cui il presente codice prevede la sanzione amministrativa accessoria della sospensione della patente di guida per un periodo determinato, la patente è ritirata dall'agente od organo di polizia che accerta la violazione",
+        "textHash": "ecf249c2b86b3252880021e138f0a12e91cdb60e9390557171f1b008421adffb",
+        "found": true,
+        "claim": "sr-ritiro"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-218",
+        "ref": "art. 218 c. 2 e 4",
+        "quote": "Il prefetto, nei quindici giorni successivi, emana l'ordinanza di sospensione, indicando il periodo al quale si estende la sospensione stessa … Al termine del periodo di sospensione fissato, la patente viene restituita dal prefetto",
+        "textHash": "ecf249c2b86b3252880021e138f0a12e91cdb60e9390557171f1b008421adffb",
+        "found": true,
+        "claim": "sr-prefetto"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 9 e 9-bis",
+        "quote": "Chiunque supera di oltre 40 km/h ma di non oltre 60 km/h i limiti massimi di velocità è soggetto alla sanzione amministrativa … consegue la sanzione amministrativa accessoria della sospensione della patente di guida da uno a tre mesi … Chiunque supera di oltre 60 km/h i limiti massimi di velocità è soggetto alla sanzione amministrativa … amministrativa accessoria della sospensione della patente di guida da sei a dodici mesi",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true,
+        "claim": "sr-velocita"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-186",
+        "ref": "art. 186 c. 2 lett. a e b",
+        "quote": "Chiunque guida in stato di ebbrezza è punito … ad un tasso alcolemico superiore a 0,5 e non superiore a 0,8 grammi per litro (g/l). All'accertamento della violazione consegue la sanzione amministrativa accessoria della sospensione della patente di guida da tre a sei mesi … qualora sia stato accertato un valore corrispondente ad un tasso alcolemico superiore a 0,8 e non superiore a 1,5 grammi per litro (g/l). All'accertamento del reato consegue in ogni caso la sanzione amministrativa accessoria della sospensione della patente di guida da sei mesi ad un anno",
+        "textHash": "096c9fb81ecc5ff5a13ad4e8132e5965a01eb188822ff874a1e60534a060ec68",
+        "found": true,
+        "claim": "sr-ebbrezza"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-186",
+        "ref": "art. 186 c. 1 e 7",
+        "quote": "È vietato guidare in stato di ebbrezza in conseguenza dell'uso di bevande alcoliche. … in caso di rifiuto dell'accertamento di cui ai commi 3, 4 o 5, il conducente è punito con le pene di cui al comma 2, lettera c). La condanna per il reato di cui al periodo che precede comporta la sanzione amministrativa accessoria della sospensione della patente di guida per un periodo da sei mesi a due anni",
+        "textHash": "096c9fb81ecc5ff5a13ad4e8132e5965a01eb188822ff874a1e60534a060ec68",
+        "found": true,
+        "claim": "sr-rifiuto"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-189",
+        "ref": "art. 189 c. 1, 6 e 7",
+        "quote": "L'utente della strada, in caso di incidente comunque ricollegabile al suo comportamento, ha l'obbligo di fermarsi e di prestare l'assistenza occorrente a coloro che, eventualmente, abbiano subito danno alla persona. … in caso di incidente con danno alle persone, non ottempera all'obbligo di fermarsi, e` punito con la reclusione da sei mesi a tre anni. Si applica la sanzione amministrativa accessoria della sospensione della patente di guida da uno a tre anni … non ottempera all'obbligo di prestare l'assistenza occorrente alle persone ferite, e` punito con la reclusione da un anno a tre anni. Si applica la sanzione amministrativa accessoria della sospensione della patente di guida per un periodo non inferiore ad un anno e sei mesi e non superiore a cinque anni",
+        "textHash": "8fa22b31565b0aff0134e73ba6b191d0e4e55ff5212390c414e3a355ec94c3c6",
+        "found": true,
+        "claim": "sr-soccorso"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 1 lett. c e c. 22",
+        "quote": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade di cui all'art. 175, comma 1, è vietato: … c) circolare sulle corsie per la sosta di emergenza se non per arrestarsi o riprendere la marcia; … Quando si tratti di violazione delle disposizioni del comma 1, lettere c) e d), alla sanzione amministrativa pecuniaria consegue la sanzione amministrativa accessoria della sospensione della patente di guida per un periodo da due a sei mesi",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true,
+        "claim": "sr-emergenza"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-117",
+        "ref": "art. 117 c. 2, 2-bis e 5",
+        "quote": "Per i primi tre anni dal conseguimento della patente di categoria A2, A, B1 e B non è consentito il superamento della velocità di 100 km/h per le autostrade e di 90 km/h per le strade extraurbane principali. … Ai titolari di patente di guida di categoria B, per i primi tre anni dal rilascio, non è consentita la guida di autoveicoli aventi una potenza specifica, riferita alla tara, superiore a 75 kW/t. … viola le disposizioni di cui ai commi 2 e 2-bis è soggetto alla sanzione amministrativa … violazione importa la sanzione amministrativa accessoria della sospensione della validità della patente da due ad otto mesi",
+        "textHash": "78a6127b9c747e6661dc0579a0422146a91940ee42ea4f7ea05ba359422ca5e2",
+        "found": true,
+        "claim": "sr-neopatentati"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-130",
+        "ref": "art. 130 c. 1",
+        "quote": "La patente di guida è revocata dai competenti uffici competenti del Dipartimento per i trasporti terrestri: … a) quando il titolare non sia in possesso, con carattere permanente, dei requisiti fisici e psichici prescritti; … b) quando il titolare, sottoposto alla revisione ai sensi dell'art. 128, risulti non più idoneo; … c) quando il titolare abbia ottenuto la sostituzione della propria patente con altra rilasciata da uno Stato estero.",
+        "textHash": "d4f1d9fcf10c55bddc52c4515ff27ac4bcfc66bdb223297980ec7008410753af",
+        "found": true,
+        "claim": "sr-revoca-casi"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-130",
+        "ref": "art. 130 c. 2",
+        "quote": "Allorchè siano cessati i motivi che hanno determinato il provvedimento di revoca della patente di guida, l'interessato può direttamente conseguire, per esame e con i requisiti psichici e fisici previsti per la conferma di validità, una patente di guida di categoria non superiore a quella della patente revocata",
+        "textHash": "d4f1d9fcf10c55bddc52c4515ff27ac4bcfc66bdb223297980ec7008410753af",
+        "found": true,
+        "claim": "sr-nuova-patente"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-218",
+        "ref": "art. 218 c. 6",
+        "quote": "Chiunque, durante il periodo di sospensione della validità della patente, circola abusivamente … Si applicano le sanzioni accessorie della revoca",
+        "textHash": "ecf249c2b86b3252880021e138f0a12e91cdb60e9390557171f1b008421adffb",
+        "found": true,
+        "claim": "sr-guida-sospesa"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 1 lett. a, c. 19 e 22",
+        "quote": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade di cui all'art. 175, comma 1, è vietato: … a) invertire il senso di marcia e attraversare lo spartitraffico, anche all'altezza dei varchi, nonché percorrere la carreggiata o parte di essa nel senso di marcia opposto a quello consentito; … 19. Chiunque viola le disposizioni del comma 1, lettera a), quando il fatto sia commesso sulle carreggiate, sulle rampe o sugli svincoli, è punito … 22. Alle violazioni di cui al comma 19 consegue la sanzione accessoria della revoca della patente di guida",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true,
+        "claim": "sr-contromano"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 12,
+    "total": 12,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 13462,
+    "outputTokens": 2755,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0945
+  }
+}

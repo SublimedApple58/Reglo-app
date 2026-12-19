@@ -1,0 +1,102 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T01:21:06.864Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 7619,
+    "outputTokens": 1073,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0534
+  },
+  "answers": [
+    {
+      "id": 98078,
+      "answer": "V",
+      "evidence": "Una marmitta deteriorata aumenta il rumore del veicolo"
+    },
+    {
+      "id": 98079,
+      "answer": "V",
+      "evidence": "va sostituita con un'altra di tipo approvato per quel veicolo"
+    },
+    {
+      "id": 98080,
+      "answer": "V",
+      "evidence": "L'impianto di scarico manda fuori dal veicolo i gas di scarico, ma prima ne riduce temperatura, pressione e tossicità"
+    },
+    {
+      "id": 98081,
+      "answer": "V",
+      "evidence": "L'impianto di scarico manda fuori dal veicolo i gas di scarico, ma prima ne riduce temperatura, pressione e tossicità"
+    },
+    {
+      "id": 98082,
+      "answer": "V",
+      "evidence": "L'impianto di scarico manda fuori dal veicolo i gas di scarico, ma prima ne riduce temperatura, pressione e tossicità"
+    },
+    {
+      "id": 98083,
+      "answer": "V",
+      "evidence": "Serve anche a ridurre la rumorosità del veicolo"
+    },
+    {
+      "id": 98084,
+      "answer": "V",
+      "evidence": "ridurre la rumorosità del veicolo e l'inquinamento dell'aria causato dai gas di scarico"
+    },
+    {
+      "id": 98085,
+      "answer": "F",
+      "evidence": "L'impianto di scarico non va sostituito tutto a ogni cambio del lubrificante"
+    },
+    {
+      "id": 98086,
+      "answer": "F",
+      "evidence": "quello dei veicoli elettrici non ha bisogno di una manutenzione più frequente di quello dei veicoli con motore a scoppio"
+    },
+    {
+      "id": 98087,
+      "answer": "F",
+      "evidence": "Nemmeno fuori dai centri abitati si circola senza silenziatore"
+    },
+    {
+      "id": 98088,
+      "answer": "F",
+      "evidence": "non ripararlo avvolgendolo con lana di vetro e nastro isolante, anche se non pensi di sostituirlo a breve"
+    },
+    {
+      "id": 98089,
+      "answer": "F",
+      "evidence": "La sostituzione del tubo di scarico non si fa da soli: ci si rivolge a un'officina autorizzata"
+    },
+    {
+      "id": 98090,
+      "answer": "F",
+      "evidence": "Non puoi modificare l'impianto di scarico autocertificando che i consumi non aumentano"
+    },
+    {
+      "id": 98091,
+      "answer": "F",
+      "evidence": "Manomettere l'impianto di scarico comporta sanzioni anche se circoli solo nei centri urbani"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

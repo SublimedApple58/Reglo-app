@@ -1,0 +1,128 @@
+{
+  "topicSlug": "svolta-a-sinistra-inversione-e-autocarri",
+  "chapterNumber": 8,
+  "title": "Svolta a sinistra, inversione di marcia e deviazione autocarri",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento art. 135; CdS artt. 2, 39 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 08047, 08048, 08055 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sia-indicazione",
+      "text": "I segnali di indicazione danno agli utenti della strada informazioni necessarie o utili per la guida e per trovare località e itinerari.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. C",
+      "quote": "C) segnali di indicazione: hanno la funzione di fornire agli utenti della strada informazioni necessarie o utili per la guida e per la individuazione di località, itinerari"
+    },
+    {
+      "id": "sia-svolta",
+      "text": "Il segnale svolta a sinistra preavvisa che, siccome all'incrocio successivo è vietato svoltare a sinistra, per andare a sinistra bisogna fare una manovra alternativa, di tipo semidiretto o indiretto.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 16",
+      "quote": "Il segnale SVOLTA A SINISTRA preavvisa la obbligatorietà di manovre alternative per svoltare a sinistra quando, alla intersezione successiva, vige il divieto di svolta a sinistra, predisponendo il conducente ad eseguire una svolta di tipo semidiretto (fig. II.325) o una svolta di tipo indiretto (fig. II.326)."
+    },
+    {
+      "id": "sia-inversione",
+      "text": "Il segnale inversione di marcia indica, su una strada a carreggiate separate, un'opera che passa sotto o sopra la strada e permette di tornare nella direzione da cui si arriva.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 16",
+      "quote": "Il segnale INVERSIONE DI MARCIA (fig. II.327) è da considerare variante di uso specifico del segnale di svolta a sinistra di tipo semidiretto ed è impiegato per indicare la presenza di un manufatto sotto o sovrappassante una strada a carreggiate separate per consentire il ritorno nella direzione di provenienza."
+    },
+    {
+      "id": "sia-verde",
+      "text": "Per le autostrade i segnali utili per la guida hanno il fondo verde, salvo le eccezioni previste.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 1",
+      "quote": "I segnali utili per la guida … Per le autostrade devono essere adottate dimensioni di 120 x 120 cm per il tipo quadrato, con proporzionale aumento delle altre grandezze, e colore di fondo verde, salvo le specifiche eccezioni."
+    },
+    {
+      "id": "sia-a-raso",
+      "text": "L'autostrada e la strada extraurbana principale hanno carreggiate indipendenti o separate da spartitraffico invalicabile e non hanno incroci a raso.",
+      "source": "cds-art-2",
+      "ref": "art. 2 c. 3",
+      "quote": "A - AUTOSTRADA: strada extraurbana o urbana a carreggiate indipendenti o separate da spartitraffico invalicabile, ciascuna con almeno due corsie di marcia, eventuale banchina pavimentata a sinistra e corsia di emergenza o banchina pavimentata a destra, priva di intersezioni a raso … B - STRADA EXTRAURBANA PRINCIPALE: strada a carreggiate indipendenti o separate da spartitraffico invalicabile, ciascuna con almeno due corsie di marcia e banchina pavimentata a destra, priva di intersezioni a raso"
+    },
+    {
+      "id": "sia-autocarri",
+      "text": "Il preavviso di deviazione consigliata autocarri in transito presegnala l'itinerario consigliato ai veicoli di massa superiore a 3,5 t, perché non attraversino il centro abitato; nel punto della deviazione c'è il segnale direzione autocarri consigliata.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 26",
+      "quote": "Il segnale PREAVVISO DI DEVIAZIONE CONSIGLIATA AUTOCARRI IN TRANSITO (fig. II.350) deve essere usato per presegnalare l'itinerario consigliato ai veicoli di massa superiore a 3.5 t per evitare che attraversino un centro abitato o parte di esso. Nel punto della deviazione deve essere usato il segnale DIREZIONE AUTOCARRI CONSIGLIATA (fig. II.351)."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Sono cartelli che ti mostrano una strada da fare: come girare a sinistra quando all'incrocio non si può, dove tornare indietro su una strada a carreggiate separate, quale giro conviene ai camion. Sono segnali di indicazione: informano e consigliano, non obbligano."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/238.gif",
+      "name": "Svolta a sinistra indiretta (isolati grigi; freccia: diritto, giro a destra intorno all'isolato, poi a sinistra)",
+      "explanation": "All'incrocio dopo non si può girare a sinistra: il disegno ti mostra il giro da fare per prendere la strada di sinistra."
+    },
+    {
+      "type": "heading",
+      "text": "Svoltare a sinistra"
+    },
+    {
+      "type": "text",
+      "text": "All'incrocio che arriva la svolta a sinistra diretta è vietata. Il cartello mostra il percorso alternativo: vai diritto, giri a destra intorno all'isolato e torni ad attraversare l'incrocio verso sinistra. Riguarda chi vuole andare a sinistra, bici e ciclomotori compresi."
+    },
+    {
+      "type": "text",
+      "text": "Chi va diritto o a destra prosegue normalmente: il cartello non vieta la destra e non ti obbliga a svoltare a sinistra. Non indica un parcheggio né il percorso degli autobus."
+    },
+    {
+      "type": "heading",
+      "text": "Inversione di marcia"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/239.gif",
+      "name": "Inversione di marcia (quadrato blu, strada a due carreggiate e freccia che passa sopra e torna indietro)",
+      "explanation": "Su una strada a carreggiate separate indica il cavalcavia o il sottopassaggio che permette di tornare nella direzione da cui arrivi."
+    },
+    {
+      "type": "text",
+      "text": "Lo trovi sulle strade a carreggiate separate, dove in mezzo c'è lo spartitraffico e non puoi girarti. Ti dice che più avanti c'è un cavalcavia o un sottopassaggio per tornare indietro. Sulle strade extraurbane è blu; in autostrada lo stesso segnale ha il fondo verde."
+    },
+    {
+      "type": "text",
+      "text": "Non ti obbliga a tornare indietro. Non indica lavori, un lungo rettilineo, l'inizio di una strada extraurbana principale o un incrocio a raso: su queste strade gli incroci allo stesso livello non ci sono."
+    },
+    {
+      "type": "heading",
+      "text": "Deviazione per i camion"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/250.gif",
+      "name": "Deviazione consigliata autocarri in transito (fondo bianco, freccia curva a destra, autotreno e autoarticolato)",
+      "explanation": "Consiglia ai veicoli disegnati, mezzi pesanti oltre 3,5 t, la strada da prendere per non attraversare il centro abitato."
+    },
+    {
+      "type": "text",
+      "text": "Il cartello consiglia ad autotreni e autoarticolati in transito di girare a destra, per non passare dentro il centro abitato. È un consiglio, non un obbligo: non impone di svoltare subito e non vieta niente. Non indica la direzione del centro, né di sorpassare a destra o di cambiare corsia per un ostacolo."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Svolta a sinistra: la sinistra diretta è vietata, il disegno ti mostra il giro; diritto e destra restano liberi.",
+        "Inversione di marcia: cavalcavia o sottopassaggio su strada a carreggiate separate, verde in autostrada.",
+        "Camion con la freccia: deviazione consigliata per evitare il centro abitato, non obbligo."
+      ]
+    }
+  ]
+}

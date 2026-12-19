@@ -1,0 +1,149 @@
+{
+  "topicSlug": "direzioni-consentite",
+  "chapterNumber": 4,
+  "title": "Direzioni consentite",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 31, 121, 122; CdS artt. 39, 154 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 04010, 04011, 04012, 04013, 04014, 04015 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "dc-obbligo-forma",
+      "text": "I segnali di obbligo sono rotondi e impongono agli utenti uno specifico comportamento; quelli generici hanno fondo blu e simbolo bianco.",
+      "source": "reg-art-121",
+      "ref": "art. 121 cc. 1-2",
+      "quote": "I segnali di obbligo sono di forma circolare ed impongono agli utenti uno specifico comportamento … Quelli generici hanno fondo blu e simbolo bianco"
+    },
+    {
+      "id": "dc-prescrizione",
+      "text": "I segnali di prescrizione rendono noti obblighi, divieti e limitazioni e si dividono in segnali di precedenza, di divieto e di obbligo; i segnali di pericolo e quelli di indicazione sono altre categorie.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1",
+      "quote": "A) segnali di pericolo … B) segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: a) segnali di precedenza; b) segnali di divieto; c) segnali di obbligo; C) segnali di indicazione"
+    },
+    {
+      "id": "dc-generico",
+      "text": "Le direzioni consentite sono un segnale di obbligo generico.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 1 lett. b",
+      "quote": "I segnali di obbligo generico sono: … b) DIREZIONI CONSENTITE"
+    },
+    {
+      "id": "dc-uniche",
+      "text": "I segnali di direzioni consentite indicano al conducente le uniche direzioni consentite e si installano di norma prima del punto in cui inizia l'obbligo.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 3",
+      "quote": "I segnali di DIREZIONI CONSENTITE (figg. II.81/a, II.81/b e II.81/c) devono essere usati per indicare al conducente le uniche direzioni consentite e sono installati di norma prima del punto in cui ha inizio l'obbligo."
+    },
+    {
+      "id": "dc-cantieri",
+      "text": "Nel tratto di strada che precede un cantiere si usano, dove previsti, anche i segnali di direzioni consentite.",
+      "source": "reg-art-31",
+      "ref": "art. 31 cc. 1, 3 lett. b",
+      "quote": "Gli accorgimenti necessari alla sicurezza e alla fluidità della circolazione nel tratto di strada che precede un cantiere … devono essere utilizzati, ove previsti, i seguenti segnali: … b) segnali di obbligo: … 3) direzioni consentite (figg. II.81/a, II.81/b, II.81/c)"
+    },
+    {
+      "id": "dc-passaggi",
+      "text": "Il segnale di passaggi consentiti permette il passaggio da ambedue i lati di un ostacolo.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 4",
+      "quote": "I segnali di PASSAGGIO OBBLIGATORIO (figg. II.82/a, II.82/b) e di PASSAGGI CONSENTITI (fig. II.83) devono essere usati per indicare al conducente: … il terzo consente il passaggio da ambedue i lati dell'ostacolo."
+    },
+    {
+      "id": "dc-destra",
+      "text": "Per voltare a destra il conducente deve tenersi il più vicino possibile al margine destro della carreggiata.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. a",
+      "quote": "a) per voltare a destra, tenersi il più vicino possibile sul margine destro della carreggiata"
+    },
+    {
+      "id": "dc-sinistra",
+      "text": "Per voltare a sinistra il conducente deve accostarsi il più possibile all'asse della carreggiata.",
+      "source": "cds-art-154",
+      "ref": "art. 154 c. 3 lett. b",
+      "quote": "b) per voltare a sinistra, anche per immettersi in luogo non soggetto a pubblico passaggio, accostarsi il più possibile all'asse della carreggiata"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Qui le frecce sono due: all'incrocio puoi scegliere fra due direzioni, e solo fra quelle. La terza è esclusa. È un cerchio blu con le frecce bianche, cioè un segnale di obbligo e di prescrizione: non è un divieto, non è un'indicazione e non avvisa di un pericolo."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/098.gif",
+      "name": "Direzioni consentite destra e sinistra (freccia che si divide a destra e a sinistra)",
+      "explanation": "Indica le uniche direzioni consentite: destra o sinistra. Diritto non puoi andare."
+    },
+    {
+      "type": "text",
+      "text": "Lo trovi prima dell'incrocio, in città e fuori, anche nei cantieri. Scegli tu quale delle due direzioni prendere."
+    },
+    {
+      "type": "heading",
+      "text": "Le tre coppie"
+    },
+    {
+      "type": "text",
+      "text": "Destra e sinistra: al prossimo incrocio svolti da una delle due parti, ma non prosegui diritto."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/099.gif",
+      "name": "Direzioni consentite diritto e destra (freccia in su con ramo a destra)",
+      "explanation": "Indica le uniche direzioni consentite: diritto o destra. A sinistra non puoi svoltare."
+    },
+    {
+      "type": "text",
+      "text": "Diritto e destra: puoi proseguire o svoltare a destra, non svoltare a sinistra. Non sei obbligato ad andare solo diritto né solo a destra."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/100.gif",
+      "name": "Direzioni consentite diritto e sinistra (freccia in su con ramo a sinistra)",
+      "explanation": "Indica le uniche direzioni consentite: diritto o sinistra. A destra non puoi svoltare."
+    },
+    {
+      "type": "text",
+      "text": "Diritto e sinistra: puoi proseguire o svoltare a sinistra, non svoltare a destra."
+    },
+    {
+      "type": "heading",
+      "text": "Cosa non ti dice"
+    },
+    {
+      "type": "text",
+      "text": "Non ti dice dove metterti: per girare a destra ti tieni vicino al margine destro, per girare a sinistra ti avvicini al centro della strada, e se vai diritto resti nella tua corsia. Non parla di precedenza, di sorpasso, di file, di corsie in più, di doppio senso o di sensi unici, né di biforcazioni pericolose."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/103.gif",
+      "name": "Passaggi consentiti (due frecce oblique verso il basso, a destra e a sinistra)",
+      "explanation": "Ti permette di passare da ambedue i lati di un ostacolo."
+    },
+    {
+      "type": "text",
+      "text": "Non confonderlo con i passaggi consentiti, dove le frecce puntano in basso: quello riguarda un'isola di traffico, uno spartitraffico o un ostacolo che puoi superare da entrambi i lati. Le direzioni consentite riguardano invece le svolte."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Due frecce = due sole direzioni possibili, e scegli tu: la terza è vietata.",
+        "Destra e sinistra: niente diritto. Diritto e destra: niente sinistra. Diritto e sinistra: niente destra.",
+        "Frecce verso l'alto = incrocio; frecce oblique verso il basso = ostacolo da superare.",
+        "Non dice come posizionarti: dipende da dove giri."
+      ]
+    }
+  ]
+}

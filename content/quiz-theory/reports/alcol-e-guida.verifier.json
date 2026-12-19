@@ -1,0 +1,152 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:15:44.490Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 10062,
+    "outputTokens": 1740,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0778
+  },
+  "answers": [
+    {
+      "id": 97503,
+      "answer": "V",
+      "evidence": "Se hai bevuto troppo servono alcune ore perché l'alcol venga smaltito"
+    },
+    {
+      "id": 97504,
+      "answer": "V",
+      "evidence": "Se hai preso anche dei farmaci il recupero è ancora più lento"
+    },
+    {
+      "id": 97505,
+      "answer": "F",
+      "evidence": "Il caffè amaro o i cibi salati non accelerano niente"
+    },
+    {
+      "id": 97506,
+      "answer": "F",
+      "evidence": "Il caffè amaro o i cibi salati non accelerano niente"
+    },
+    {
+      "id": 97523,
+      "answer": "V",
+      "evidence": "è l'euforia, e porta con sé eccitazione e imprudenza. Sottovaluti il pericolo e osi di più"
+    },
+    {
+      "id": 97524,
+      "answer": "V",
+      "evidence": "Sopra 0,8 si rischia l'arresto"
+    },
+    {
+      "id": 97525,
+      "answer": "V",
+      "evidence": "se sei arrabbiato o sconvolto, meglio non guidare"
+    },
+    {
+      "id": 97526,
+      "answer": "F",
+      "evidence": "La legge punisce «chiunque guida» in stato di ebbrezza, non solo chi guida l'auto | non pensare che in bicicletta, dopo aver bevuto troppo, nessuno possa sanzionarti"
+    },
+    {
+      "id": 97527,
+      "answer": "F",
+      "evidence": "quando serve frenare reagisci più tardi, non più in fretta"
+    },
+    {
+      "id": 97624,
+      "answer": "V",
+      "evidence": "porta con sé eccitazione e imprudenza"
+    },
+    {
+      "id": 97625,
+      "answer": "V",
+      "evidence": "Intanto i riflessi rallentano"
+    },
+    {
+      "id": 97626,
+      "answer": "V",
+      "evidence": "può arrivare la sonnolenza"
+    },
+    {
+      "id": 97627,
+      "answer": "V",
+      "evidence": "Poi l'attenzione cala, fai fatica a concentrarti"
+    },
+    {
+      "id": 97628,
+      "answer": "V",
+      "evidence": "Poi l'attenzione cala"
+    },
+    {
+      "id": 97629,
+      "answer": "F",
+      "evidence": "L'alcol non cancella la stanchezza"
+    },
+    {
+      "id": 97630,
+      "answer": "F",
+      "evidence": "fai fatica a concentrarti"
+    },
+    {
+      "id": 97631,
+      "answer": "F",
+      "evidence": "non ti rende più vigile"
+    },
+    {
+      "id": 97632,
+      "answer": "F",
+      "evidence": "non rende la guida più sicura o meno noiosa"
+    },
+    {
+      "id": 97633,
+      "answer": "F",
+      "evidence": "non migliora la vista"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

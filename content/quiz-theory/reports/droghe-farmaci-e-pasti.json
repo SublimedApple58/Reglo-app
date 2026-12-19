@@ -1,0 +1,84 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "droghe-farmaci-e-pasti",
+  "checkedAt": "2026-12-19T00:16:05.862Z",
+  "blocksHash": "fb7444196b0ca7109efbc2e4ecb769ef6cc69e6d6eab5cb28527bea5e4f06fe9",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 16,
+    "total": 16,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 5,
+    "total": 5,
+    "items": [
+      {
+        "index": 1000,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II parte II",
+        "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze, capacità e comportamenti … in modo da poter: … tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), rimanendo così nel pieno possesso di tutte le facoltà necessarie per garantire la sicurezza della guida",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true,
+        "claim": "df-fattori"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-187",
+        "ref": "art. 187 c. 1",
+        "quote": "Chiunque guida … dopo aver assunto sostanze stupefacenti o psicotrope è punito con l'ammenda da euro 1.500 a euro 6.000 e l'arresto da sei mesi ad un anno. All'accertamento del reato consegue in ogni caso la sanzione amministrativa accessoria della sospensione della patente di guida da uno a due anni.",
+        "textHash": "4a3578e5ba4380a5ffbb2a049905eb81a501072f2e2d0a8af22e639d43e64b5f",
+        "found": true,
+        "claim": "df-stupefacenti"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-186",
+        "ref": "art. 186 c. 1",
+        "quote": "È vietato guidare in stato di ebbrezza in conseguenza dell'uso di bevande alcoliche.",
+        "textHash": "096c9fb81ecc5ff5a13ad4e8132e5965a01eb188822ff874a1e60534a060ec68",
+        "found": true,
+        "claim": "df-alcol"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.2",
+        "quote": "cambiamenti nel comportamento al volante indotti da alcool, droghe, medicinali, stati d'animo e affaticamento",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II parte II",
+        "quote": "tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), rimanendo così nel pieno possesso di tutte le facoltà necessarie per garantire la sicurezza della guida",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 3,
+    "total": 3,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 7272,
+    "outputTokens": 1613,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0622
+  }
+}

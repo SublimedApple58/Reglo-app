@@ -2,8 +2,8 @@
   "topicSlug": "banchina-portuale-e-caduta-massi",
   "chapterNumber": 2,
   "title": "Banchina portuale e caduta massi",
-  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
-  "inputs": "Regolamento artt. 97, 98; CdS art. 39 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; le domande ministeriali dei codici 02042, 02044, 02045 per la condotta di guida senza norma. Figure del banco 030, 032, 033. Nessuna spiegazione di terzi.",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 39; Regolamento artt. 97, 98 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 02042, 02044, 02045; figure del banco 030, 032, 033. Nessuna spiegazione di terzi.",
   "basis": "law",
   "programRefs": [
     {
@@ -12,105 +12,104 @@
       "quote": "fattori di rischio legati alle diverse condizioni della strada; in particolare il loro cambiamento in base alle condizioni atmosferiche e al passaggio dal giorno alla notte"
     }
   ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "bcm-pericolo",
+      "text": "I segnali di pericolo avvisano che c'è un pericolo, dicono di che tipo è e chiedono a chi guida un comportamento prudente.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. A",
+      "quote": "segnali di pericolo: preavvisano l'esistenza di pericoli, ne indicano la natura e impongono ai conducenti di tenere un comportamento prudente"
+    },
+    {
+      "id": "bcm-molo",
+      "text": "Il segnale sbocco su molo o su argine annuncia che la strada sbocca su un molo o sull'argine di un fiume o di un canale, con pericolo di cadere in acqua.",
+      "source": "reg-art-97",
+      "ref": "art. 97 c. 1",
+      "quote": "Il segnale SBOCCO SU MOLO O SU ARGINE (fig. II.28) deve essere usato per presegnalare che la strada sbocca su un molo o su un argine di fiume o di canale, con pericolo di caduta in acqua."
+    },
+    {
+      "id": "bcm-massi",
+      "text": "Il segnale caduta massi annuncia un tratto in cui possono cadere pietre e massi, o in cui possono esserci sulla carreggiata.",
+      "source": "reg-art-98",
+      "ref": "art. 98 c. 2",
+      "quote": "Il segnale CADUTA MASSI deve essere usato per presegnalare un tratto di strada ove esiste pericolo per la caduta di pietre e di massi o l'eventuale presenza dei medesimi sulla carreggiata."
+    },
+    {
+      "id": "bcm-lato",
+      "text": "Nel disegno la parete sta a sinistra o a destra, dalla parte in cui si trova davvero.",
+      "source": "reg-art-98",
+      "ref": "art. 98 c. 2",
+      "quote": "Il simbolo ha la scarpata o pendice a sinistra o a destra a seconda che le stesse siano rispettivamente a sinistra (fig. II.30/a) o a destra (fig. II.30/b)."
+    }
+  ],
   "blocks": [
     {
       "type": "text",
-      "text": "Due pericoli che vengono dall'ambiente intorno alla strada: l'acqua alla fine della strada (molo o argine) e le pietre che cadono da una parete. Sono segnali di pericolo: triangolo con il vertice in alto e bordo rosso."
-    },
-    {
-      "type": "rule",
-      "text": "I segnali di pericolo avvisano che c'è un pericolo, dicono di che tipo è e impongono ai conducenti un comportamento prudente.",
-      "source": {
-        "source": "cds-art-39",
-        "ref": "CdS art. 39 c. 1 lett. A",
-        "quote": "segnali di pericolo: preavvisano l'esistenza di pericoli, ne indicano la natura e impongono ai conducenti di tenere un comportamento prudente"
-      }
+      "text": "Qui il pericolo non è la strada, ma quello che c'è intorno: l'acqua dove la strada finisce e le pietre che possono scendere da una parete di roccia. Sono segnali di pericolo: ti dicono cosa trovi più avanti e ti chiedono prudenza."
     },
     {
       "type": "heading",
-      "text": "Sbocco su molo o su argine"
+      "text": "Strada che finisce sull'acqua"
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/030.gif",
-      "name": "Sbocco su molo o su argine"
-    },
-    {
-      "type": "rule",
-      "text": "Il segnale sbocco su molo o su argine presegnala che la strada sbocca su un molo o su un argine di fiume o di canale, con pericolo di caduta in acqua.",
-      "source": {
-        "source": "reg-art-97",
-        "ref": "Reg. art. 97 c. 1",
-        "quote": "Il segnale SBOCCO SU MOLO O SU ARGINE (fig. II.28) deve essere usato per presegnalare che la strada sbocca su un molo o su un argine di fiume o di canale, con pericolo di caduta in acqua."
-      }
+      "name": "Sbocco su molo o su argine",
+      "explanation": "Ti avvisa che più avanti la strada sbocca su un molo o sull'argine di un fiume o di un canale: c'è il pericolo di cadere in acqua."
     },
     {
       "type": "text",
-      "text": "Il molo è la banchina del porto: il segnale si trova anche dove la strada finisce su una banchina portuale. Nel disegno l'auto esce dal bordo e sotto c'è l'acqua."
+      "text": "Nel disegno l'auto esce dal bordo e sotto c'è l'acqua. Il segnale ti dice che la strada sbocca su un molo, cioè una banchina del porto, oppure sull'argine di un fiume o di un canale. Il rischio è uno solo: cadere in acqua."
     },
     {
-      "type": "bullets",
-      "items": [
-        "Usa particolare prudenza, soprattutto di notte, quando il bordo si vede meno: il rischio è finire in acqua.",
-        "Attenzione anche se più avanti devi fare manovre in retromarcia.",
-        "Vale per tutti i veicoli e in ogni stagione."
-      ]
+      "type": "text",
+      "text": "Rallenta e guarda dove finisce l'asfalto. Di notte il bordo si vede poco, quindi serve ancora più attenzione, e lo stesso se più avanti devi fare manovra in retromarcia. Vale per tutti i veicoli e tutto l'anno."
     },
     {
-      "type": "quizTrap",
-      "text": "Non indica un ponte mobile (e non obbliga a fermarsi davanti a un ponte in manovra), un viadotto in costruzione, una strada interrotta per alluvione, una discesa ripida, il pericolo di mareggiate o un'area di lavaggio dei veicoli."
+      "type": "text",
+      "text": "Non confonderlo con il ponte mobile, che ha il suo segnale: qui non c'è nessun ponte che si alza, né un viadotto, una discesa, una strada allagata, una mareggiata o un'area di lavaggio."
     },
     {
       "type": "heading",
       "text": "Caduta massi"
     },
     {
-      "type": "rule",
-      "text": "Il segnale caduta massi presegnala un tratto di strada dove c'è pericolo che cadano pietre e massi, o che ce ne siano sulla carreggiata.",
-      "source": {
-        "source": "reg-art-98",
-        "ref": "Reg. art. 98 c. 2",
-        "quote": "Il segnale CADUTA MASSI deve essere usato per presegnalare un tratto di strada ove esiste pericolo per la caduta di pietre e di massi o l'eventuale presenza dei medesimi sulla carreggiata."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Nel simbolo la scarpata o pendice sta a sinistra o a destra, a seconda che si trovi davvero a sinistra o a destra.",
-      "source": {
-        "source": "reg-art-98",
-        "ref": "Reg. art. 98 c. 2",
-        "quote": "Il simbolo ha la scarpata o pendice a sinistra o a destra a seconda che le stesse siano rispettivamente a sinistra (fig. II.30/a) o a destra (fig. II.30/b)."
-      }
-    },
-    {
       "type": "sign",
       "r2Key": "quiz/images/032.gif",
-      "name": "Caduta massi da sinistra (parete rocciosa nera sul lato sinistro del triangolo)"
-    },
-    {
-      "type": "text",
-      "text": "Qui la parete rocciosa è a sinistra: le pietre possono cadere da sinistra e finire sulla carreggiata."
+      "name": "Caduta massi da sinistra (parete rocciosa a sinistra)",
+      "explanation": "Ti avvisa di un tratto dove possono cadere pietre e massi, o dove puoi trovarli sulla carreggiata. La parete è a sinistra, come quella vera."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/033.gif",
-      "name": "Caduta massi da destra (parete rocciosa nera sul lato destro del triangolo)"
+      "name": "Caduta massi da destra (parete rocciosa a destra)",
+      "explanation": "Ti avvisa di un tratto dove possono cadere pietre e massi, o dove puoi trovarli sulla carreggiata. La parete è a destra, come quella vera."
     },
     {
       "type": "text",
-      "text": "Qui la parete rocciosa è a destra: le pietre possono cadere da destra. In tutti e due i casi le pietre vengono dalla parete rocciosa e possono restare sulla carreggiata."
+      "text": "Lo trovi in montagna o lungo le pareti di roccia: le pietre possono cadere dalla parete e restare sulla carreggiata. Guarda il disegno: la parete sta dalla parte da cui arrivano i sassi. Parete a sinistra, pietre da sinistra; parete a destra, pietre da destra."
+    },
+    {
+      "type": "text",
+      "text": "Modera la velocità, così riesci a evitare un masso già caduto. Non fermarti a lungo in quel tratto. Tieni la distanza da chi ti precede: può frenare di colpo per un sasso."
+    },
+    {
+      "type": "text",
+      "text": "Il segnale parla solo di pietre che cadono: non di fondo rovinato, scivoloso o sterrato, non di strettoie o cantieri. Non vieta il sorpasso, non fissa un limite e non chiede di suonare il clacson: la velocità giusta la scegli tu."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
     },
     {
       "type": "bullets",
       "items": [
-        "Modera la velocità, per non urtare i massi già caduti sulla carreggiata.",
-        "Evita le soste lunghe nel tratto in pericolo.",
-        "Fai attenzione: i veicoli davanti possono frenare di colpo per un sasso."
+        "Molo o argine: il pericolo è cadere in acqua, non è un ponte mobile.",
+        "Di notte e in retromarcia, vicino al molo, ancora più prudenza.",
+        "Caduta massi: la parete nel disegno indica da che lato arrivano le pietre.",
+        "Rallenta, niente soste lunghe e occhio alle frenate di chi ti sta davanti."
       ]
-    },
-    {
-      "type": "quizTrap",
-      "text": "Caduta massi non è strada deformata o in cattivo stato, strada sdrucciolevole, banchina cedevole, strettoia, strada non asfaltata, cantiere o grandine. Non vieta il sorpasso, non fissa un limite di 30 km/h e non chiede di suonare il clacson con insistenza."
     }
   ]
 }

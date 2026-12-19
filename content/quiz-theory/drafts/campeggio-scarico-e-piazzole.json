@@ -1,0 +1,134 @@
+{
+  "topicSlug": "campeggio-scarico-e-piazzole",
+  "chapterNumber": 8,
+  "title": "Campeggio, impianti di scarico e piazzole",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 78, 135, 136; CdS art. 157 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 08005, 08059, 08049 con le loro figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "csp-campeggio",
+      "text": "Il segnale campeggio indica la vicinanza di una struttura attrezzata e autorizzata per piantare le tende e per la sosta di caravan e autocaravan.",
+      "source": "reg-art-136",
+      "ref": "art. 136 c. 11",
+      "quote": "Il segnale CAMPEGGIO (fig. II.363) indica la vicinanza di una struttura ricettiva attrezzata ed autorizzata per l'attendamento di campeggiatori e la sosta di caravan e auto-caravan."
+    },
+    {
+      "id": "csp-marrone",
+      "text": "Nei segnali di indicazione il fondo marrone si usa, tra l'altro, per le indicazioni turistiche, di ricreazione e per i camping.",
+      "source": "reg-art-78",
+      "ref": "art. 78 c. 2",
+      "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo … marrone: per indicazioni di località o punti di interesse storico, artistico, culturale e turistico; per denominazioni geografiche, ecologiche, di ricreazione e per i camping"
+    },
+    {
+      "id": "csp-scarico",
+      "text": "Il segnale area attrezzata con impianti di scarico indica un'area riservata alla sosta delle autocaravan, con impianti igienico-sanitari che accolgono i residui organici e le acque chiare e sporche raccolti negli impianti interni delle autocaravan e degli altri autoveicoli che hanno impianti simili.",
+      "source": "reg-art-136",
+      "ref": "art. 136 c. 20",
+      "quote": "Il segnale AREA ATTREZZATA CON IMPIANTI DI SCARICO (fig. II.377) indica un'area attrezzata riservata alla sosta e al parcheggio delle auto-caravan dotata di impianti igienico-sanitari, atti ad accogliere i residui organici e le acque chiare e luride, raccolti negli appositi impianti interni delle auto-caravan e degli altri autoveicoli circolanti su strada dotati di analoghi impianti."
+    },
+    {
+      "id": "csp-piazzola",
+      "text": "Il segnale piazzola indica che a lato della carreggiata c'è una piazzola per fare una fermata; si mette circa 10 metri prima dell'inizio della piazzola.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 17",
+      "quote": "Il segnale PIAZZOLA (figg. II.328 e II.329) indica l'esistenza di una piazzola a lato della carreggiata per effettuare una fermata. … È installato a circa 10 metri prima dell'inizio della piazzola."
+    },
+    {
+      "id": "csp-pannello-distanza",
+      "text": "I segnali utili per la guida possono essere abbinati a un pannello che indica la distanza in metri tra il segnale e il luogo indicato.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 1",
+      "quote": "I segnali utili per la guida devono essere collocati in prossimità del luogo indicato … eventualmente possono essere abbinati ad un pannello integrativo modello II.1, indicante la distanza in metri tra il segnale e il luogo indicato."
+    },
+    {
+      "id": "csp-blu-extraurbane",
+      "text": "Nei segnali di indicazione il fondo blu si usa per le strade extraurbane.",
+      "source": "reg-art-78",
+      "ref": "art. 78 c. 2",
+      "quote": "Nei segnali di indicazione devono essere impiegati i seguenti colori di fondo … blu: per le strade extraurbane o per avviare ad esse"
+    },
+    {
+      "id": "csp-autostrade-verde",
+      "text": "Sulle autostrade i segnali utili per la guida hanno il fondo verde, salvo eccezioni specifiche.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 1",
+      "quote": "I segnali utili per la guida … Per le autostrade devono essere adottate dimensioni di 120 x 120 cm per il tipo quadrato, con proporzionale aumento delle altre grandezze, e colore di fondo verde, salvo le specifiche eccezioni."
+    },
+    {
+      "id": "csp-fermata",
+      "text": "La fermata è una sospensione temporanea della marcia per far salire o scendere persone o per altre esigenze di brevissima durata; durante la fermata il conducente deve essere presente e pronto a ripartire.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1",
+      "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata. Durante la fermata, che non deve comunque arrecare intralcio alla circolazione, il conducente deve essere presente e pronto a riprendere la marcia"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "In viaggio con la tenda o con il camper ti servono tre cartelli: quello che ti porta al campeggio, quello che indica dove svuotare i serbatoi del camper e quello che ti mostra una piazzola per fermarti un attimo. Sono segnali di indicazione: ti informano, non vietano."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/260.gif",
+      "name": "Campeggio (tenda e caravan su fondo marrone)",
+      "explanation": "Fondo marrone: ti dice che vicino c'è un campeggio attrezzato, dove si piantano le tende e sostano caravan e autocaravan."
+    },
+    {
+      "type": "heading",
+      "text": "Campeggio e camper"
+    },
+    {
+      "type": "text",
+      "text": "La tenda sopra la caravan, su fondo marrone, indica un campeggio vicino: un posto autorizzato dove puoi piantare la tenda e sostare con caravan e autocaravan. Il marrone è il colore del turismo e dello svago. Non vieta la sosta ai camper, non è una zona panoramica, un'officina, la polizia o un pronto soccorso."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/273.gif",
+      "name": "Area attrezzata con impianti di scarico (autocaravan e freccia verso lo scarico)",
+      "explanation": "Indica un'area per le autocaravan con impianti dove scaricare i residui organici e le acque raccolte nei serbatoi di bordo."
+    },
+    {
+      "type": "text",
+      "text": "Il camper con la freccia che scende indica un'area attrezzata dove le autocaravan, e gli altri veicoli con bagno a bordo, svuotano i serbatoi: residui organici, acque chiare e acque sporche. Non sono bagni per i viaggiatori, non è una strada riservata ai camper né una pesa. Non avvisa di buche o cunette."
+    },
+    {
+      "type": "heading",
+      "text": "La piazzola"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/240.gif",
+      "name": "Piazzola a lato della carreggiata (fondo blu)",
+      "explanation": "Ti dice che a lato della carreggiata c'è una piazzola dove fare una fermata; il fondo blu è delle strade extraurbane."
+    },
+    {
+      "type": "text",
+      "text": "La strada che si allarga di lato disegna una piazzola: uno spazio fuori dalla carreggiata dove puoi fermarti un momento, per esempio per far scendere qualcuno o guardare la cartina. Il cartello sta circa 10 metri prima della piazzola e può avere sotto un pannello con la distanza in metri."
+    },
+    {
+      "type": "text",
+      "text": "È blu, quindi lo trovi sulle strade extraurbane: in autostrada questi cartelli sono verdi. Non preavvisa un allargamento della strada, non è un campeggio, un parcheggio per caravan o una fermata dell'autobus, e non dà ore di sosta: serve per una fermata breve."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Marrone con tenda e caravan = campeggio: la sosta di caravan e autocaravan è prevista.",
+        "Camper con freccia in giù = scarico dei serbatoi dei veicoli con servizi igienici, non bagni pubblici.",
+        "Piazzola blu = fermata breve su strada extraurbana, non un parcheggio."
+      ]
+    }
+  ]
+}

@@ -2,8 +2,8 @@
   "topicSlug": "croce-di-sant-andrea",
   "chapterNumber": 2,
   "title": "Croce di Sant'Andrea e pannelli distanziometrici",
-  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
-  "inputs": "Regolamento artt. 81, 87; CdS art. 147 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; le domande ministeriali dei codici 02019–02021 per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 81, 87; CdS art. 147 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 02019–02021 per ciò che la norma non dice. Nessuna spiegazione di terzi.",
   "basis": "law",
   "programRefs": [
     {
@@ -12,125 +12,164 @@
       "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
     }
   ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "cs-croce",
+      "text": "Nelle immediate vicinanze dell'attraversamento ferroviario senza barriere si mette la croce di S. Andrea, che indica l'obbligo di fermarsi alla striscia di arresto.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 2",
+      "quote": "Il segnale di PASSAGGIO A LIVELLO SENZA BARRIERE (fig. II.9) deve essere usato per presegnalare ogni attraversamento ferroviario privo di barriere. Nelle immediate vicinanze dell'attraversamento deve essere apposto il segnale CROCE DI S. ANDREA (fig. II.10/a) che indica l'obbligo di fermarsi in corrispondenza dell'apposita striscia di arresto."
+    },
+    {
+      "id": "cs-con-barriere",
+      "text": "Il segnale Passaggio a livello con barriere annuncia ogni attraversamento ferroviario con barriere o semibarriere.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 1",
+      "quote": "Il segnale di PASSAGGIO A LIVELLO CON BARRIERE (fig. II.8) deve essere usato per presegnalare ogni attraversamento ferroviario munito di barriere o semibarriere."
+    },
+    {
+      "id": "cs-senza-barriere",
+      "text": "Il segnale Passaggio a livello senza barriere annuncia ogni attraversamento ferroviario senza barriere.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 2",
+      "quote": "Il segnale di PASSAGGIO A LIVELLO SENZA BARRIERE (fig. II.9) deve essere usato per presegnalare ogni attraversamento ferroviario privo di barriere."
+    },
+    {
+      "id": "cs-doppia",
+      "text": "La doppia croce di S. Andrea indica che la ferrovia ha due o più binari.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 2",
+      "quote": "Il segnale DOPPIA CROCE DI S. ANDREA (fig. II.10/b) indica che la ferrovia è a due o più binari."
+    },
+    {
+      "id": "cs-asse",
+      "text": "Croce e doppia croce si installano con l'asse maggiore orizzontale; in mancanza di spazio possono essere installate con l'asse maggiore verticale.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 3",
+      "quote": "I segnali CROCE DI S. ANDREA e DOPPIA CROCE DI S. ANDREA devono essere installati con l'asse maggiore orizzontale; in mancanza di spazio possono essere installati con l'asse maggiore verticale"
+    },
+    {
+      "id": "cs-stop",
+      "text": "Prima di impegnare un passaggio a livello senza barriere e senza luci o suono, dove la segnaletica indica di fermarsi e dare la precedenza, ci si deve fermare in ogni caso prima della linea di arresto continua e attraversare solo se non c'è alcun treno in vista.",
+      "source": "cds-art-147",
+      "ref": "art. 147 c. 2 lett. b",
+      "quote": "Prima di impegnare un passaggio a livello senza barriere o semibarriere e senza i dispositivi di segnalazione luminosa o acustica previsti dall'articolo 44, gli utenti della strada: … nei casi in cui la segnaletica indichi l'obbligo di fermarsi e dare la precedenza, devono fermarsi, in ogni caso, prima della linea di arresto continua e attraversare rapidamente il passaggio a livello solo nel caso in cui non vi sia alcun treno in vista"
+    },
+    {
+      "id": "cs-pannelli-posto",
+      "text": "Il pannello distanziometrico II.11/a va sotto i segnali di passaggio a livello con barriere (fig. II.8) e senza barriere (fig. II.9); i pannelli II.11/b e II.11/c vanno a 2/3 e a 1/3 della distanza tra il segnale e l'attraversamento ferroviario.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 1, 2, 4",
+      "quote": "Il segnale di PASSAGGIO A LIVELLO CON BARRIERE (fig. II.8) … Il segnale di PASSAGGIO A LIVELLO SENZA BARRIERE (fig. II.9) … Il pannello distanziometrico di cui alla figura II.11/a deve essere posto sotto i segnali delle figura II.8 e II.9; quelli di cui alle figure II.11/b e II.11/c devono essere collocati rispettivamente a 2/3 e a 1/3 della distanza tra il segnale e l'attraversamento ferroviario."
+    },
+    {
+      "id": "cs-barre",
+      "text": "I pannelli distanziometrici devono avere rispettivamente 3, 2 e 1 barre rosse oblique su fondo bianco.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 5",
+      "quote": "I pannelli distanziometrici devono portare rispettivamente 3, 2 e 1 barre rosse su fondo bianco oblique"
+    },
+    {
+      "id": "cs-150",
+      "text": "Di norma i segnali di pericolo si mettono a 150 metri dal punto in cui inizia il pericolo.",
+      "source": "reg-art-81",
+      "ref": "art. 81 c. 7",
+      "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato."
+    },
+    {
+      "id": "cs-luci",
+      "text": "Ai passaggi a livello senza barriere o semibarriere può esserci, sulla destra, un dispositivo a due luci rosse lampeggianti alternativamente, con un dispositivo acustico, che avverte del passaggio del treno.",
+      "source": "cds-art-44",
+      "ref": "art. 44 c. 2-bis",
+      "quote": "In corrispondenza dei passaggi a livello sprovvisti di barriere o semibarriere può essere collocato, sulla destra della strada, a cura e spese del gestore della ferrovia, un dispositivo luminoso a due luci rosse lampeggianti alternativamente, che entra in funzione, integrato da un dispositivo di segnalazione acustica, per avvertire in tempo utile del passaggio del treno."
+    }
+  ],
   "blocks": [
     {
       "type": "text",
-      "text": "Al passaggio a livello senza barriere i segnali si incontrano in quest'ordine: segnale Passaggio a livello senza barriere sopra il pannello a tre barre rosse, poi il pannello a due barre, poi quello a una barra, e infine, vicino ai binari, la croce di S. Andrea."
+      "text": "Al passaggio a livello senza barriere i segnali arrivano in fila. Prima il triangolo con il treno a vapore, con sotto un pannello a tre barre rosse. Poi trovi un pannello con due barre e uno con una. Infine, vicino ai binari, la croce di Sant'Andrea."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/911.gif",
+      "caption": "I pannelli a barre rosse (A) vengono prima della croce di Sant'Andrea (B)"
     },
     {
       "type": "heading",
-      "text": "Croce di S. Andrea e doppia croce"
+      "text": "Croce semplice o doppia"
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/010.gif",
-      "name": "Croce di S. Andrea"
+      "name": "Croce di Sant'Andrea",
+      "explanation": "Sta vicino ai binari, dove il passaggio a livello non ha barriere, e indica che devi fermarti alla striscia di arresto."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/011.gif",
-      "name": "Doppia croce di S. Andrea"
-    },
-    {
-      "type": "rule",
-      "text": "Nelle immediate vicinanze di un attraversamento ferroviario senza barriere si mette la croce di S. Andrea, che indica l'obbligo di fermarsi alla striscia di arresto; la doppia croce indica che la ferrovia ha due o più binari.",
-      "source": {
-        "source": "reg-art-87",
-        "ref": "Reg. art. 87 c. 2",
-        "quote": "Il segnale di PASSAGGIO A LIVELLO SENZA BARRIERE (fig. II.9) deve essere usato per presegnalare ogni attraversamento ferroviario privo di barriere. Nelle immediate vicinanze dell'attraversamento deve essere apposto il segnale CROCE DI S. ANDREA (fig. II.10/a) che indica l'obbligo di fermarsi in corrispondenza dell'apposita striscia di arresto. Il segnale DOPPIA CROCE DI S. ANDREA (fig. II.10/b) indica che la ferrovia è a due o più binari."
-      }
+      "name": "Doppia croce di Sant'Andrea",
+      "explanation": "Indica che la ferrovia che stai per attraversare ha due o più binari."
     },
     {
       "type": "text",
-      "text": "Quindi la croce semplice indica una ferrovia con un solo binario; la doppia croce una linea con più di un binario: attenzione, prima di attraversare, perché può passare più di un treno. Sono segnali di pericolo, anche se non hanno la forma di triangolo."
+      "text": "La croce la trovi dove non ci sono barriere, nelle immediate vicinanze dei binari della ferrovia, non del tram. I passaggi con barriere o semibarriere hanno un altro segnale, il triangolo con il cancello. Anche se non è un triangolo, la croce è un segnale di pericolo: ti dice di fermarti alla striscia di arresto se sta arrivando il treno."
     },
     {
       "type": "text",
-      "text": "La croce sta vicino ai binari: la incontri dopo il triangolo del passaggio senza barriere e dopo i pannelli a barre rosse, non prima. Non si trova di norma a 150 metri dai binari: a 150 metri c'è il segnale triangolare."
+      "text": "Se accanto ci sono delle luci, sono due luci rosse che lampeggiano una dopo l'altra, con un suono che avverte del treno."
     },
     {
-      "type": "rule",
-      "text": "Croce e doppia croce si installano con l'asse maggiore orizzontale; se manca lo spazio, anche con l'asse maggiore verticale.",
-      "source": {
-        "source": "reg-art-87",
-        "ref": "Reg. art. 87 c. 3",
-        "quote": "I segnali CROCE DI S. ANDREA e DOPPIA CROCE DI S. ANDREA devono essere installati con l'asse maggiore orizzontale; in mancanza di spazio possono essere installati con l'asse maggiore verticale"
-      }
-    },
-    {
-      "type": "rule",
-      "text": "Al passaggio a livello, dove la segnaletica indica di fermarsi e dare la precedenza, ci si ferma in ogni caso prima della linea di arresto continua e si attraversa rapidamente solo se non c'è alcun treno in vista.",
-      "source": {
-        "source": "cds-art-147",
-        "ref": "CdS art. 147 c. 2 lett. b",
-        "quote": "nei casi in cui la segnaletica indichi l'obbligo di fermarsi e dare la precedenza, devono fermarsi, in ogni caso, prima della linea di arresto continua e attraversare rapidamente il passaggio a livello solo nel caso in cui non vi sia alcun treno in vista"
-      }
+      "type": "text",
+      "text": "La croce semplice vuol dire un solo binario. La doppia vuol dire due o più binari: può passare più di un treno, anche uno dietro l'altro, quindi guarda bene prima di attraversare. Di solito è messa in orizzontale; se manca spazio, anche in verticale."
     },
     {
       "type": "image",
       "r2Key": "quiz/images/908.gif",
-      "caption": "La doppia croce di S. Andrea (A) può essere abbinata al segnale STOP (B)"
+      "caption": "La doppia croce (A) con il segnale STOP (B)"
     },
     {
       "type": "text",
-      "text": "In ogni caso la croce impone di arrestarsi entro la striscia di arresto se è in arrivo il treno."
-    },
-    {
-      "type": "quizTrap",
-      "text": "La croce di S. Andrea è solo per i passaggi a livello senza barriere: non si trova prima di un passaggio con barriere o semibarriere. Non indica incroci stradali (né di quattro strade, né doppi), linee tranviarie o due passaggi a livello di seguito. Non ha luci verdi o rosse fisse e non ha mai il fondo giallo per lavori ai binari."
+      "text": "A volte con la croce c'è anche lo STOP: allora ti fermi sempre prima della linea continua e passi solo se non vedi nessun treno."
     },
     {
       "type": "heading",
-      "text": "Pannelli distanziometrici"
+      "text": "Quanto manca ai binari"
     },
     {
       "type": "image",
       "r2Key": "quiz/images/013.gif",
-      "caption": "I tre pannelli distanziometrici: tre, due e una barra rossa obliqua su fondo bianco"
-    },
-    {
-      "type": "rule",
-      "text": "Il pannello distanziometrico della figura II.11/a va sotto i segnali delle figure II.8 e II.9; quelli delle figure II.11/b e II.11/c vanno a 2/3 e a 1/3 della distanza tra il segnale e l'attraversamento ferroviario.",
-      "source": {
-        "source": "reg-art-87",
-        "ref": "Reg. art. 87 c. 4",
-        "quote": "Il pannello distanziometrico di cui alla figura II.11/a deve essere posto sotto i segnali delle figura II.8 e II.9; quelli di cui alle figure II.11/b e II.11/c devono essere collocati rispettivamente a 2/3 e a 1/3 della distanza tra il segnale e l'attraversamento ferroviario."
-      }
+      "caption": "I tre pannelli: tre, due e una barra rossa su fondo bianco"
     },
     {
       "type": "text",
-      "text": "Nel Regolamento la figura II.8 è il segnale Passaggio a livello con barriere e la II.9 quello senza barriere. Il pannello II.11/a è il primo dei tre, quello a tre barre: quindi sta sotto il segnale, e poi vengono quello a due barre e quello a una."
+      "text": "Sotto il primo segnale c'è un pannello con tre barre rosse. Avvicinandoti ne trovi uno con due barre e poi uno con una: contano lo spazio che resta fino ai binari. Ci sono prima di ogni passaggio a livello, con o senza barriere."
     },
     {
-      "type": "rule",
-      "text": "I pannelli distanziometrici portano rispettivamente 3, 2 e 1 barre rosse oblique su fondo bianco.",
-      "source": {
-        "source": "reg-art-87",
-        "ref": "Reg. art. 87 c. 5",
-        "quote": "I pannelli distanziometrici devono portare rispettivamente 3, 2 e 1 barre rosse su fondo bianco oblique"
-      }
+      "type": "text",
+      "text": "Sono pannelli che accompagnano i segnali di pericolo del passaggio a livello, non segnali di prescrizione. Non c'entrano con i lavori e non sono i cavalletti che chiudono i binari quando le barriere sono guaste."
     },
     {
-      "type": "rule",
-      "text": "Di norma i segnali di pericolo si mettono a 150 metri dal punto in cui inizia il pericolo segnalato.",
-      "source": {
-        "source": "reg-art-81",
-        "ref": "Reg. art. 81 c. 7",
-        "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato."
-      }
+      "type": "image",
+      "r2Key": "quiz/images/910.gif",
+      "caption": "Il pannello a tre barre (A) sta sotto il segnale (B)"
+    },
+    {
+      "type": "text",
+      "text": "Il segnale con il primo pannello sta di norma a 150 metri dai binari; gli altri due a due terzi e a un terzo di quella strada, quindi a circa 100 e 50 metri. Le barre contano la distanza, non i binari."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
     },
     {
       "type": "bullets",
       "items": [
-        "I pannelli si trovano prima di qualsiasi passaggio a livello, con o senza barriere: dicono che ci si sta avvicinando.",
-        "Il primo che si incontra è quello a tre barre, sotto il segnale triangolare; di norma i tre pannelli sono a circa 150, 100 e 50 metri dai binari.",
-        "Al passaggio senza barriere i pannelli vengono prima della croce di S. Andrea.",
-        "Le barre contano la distanza, non i binari: due barre non vogliono dire due binari."
+        "Senza barriere l'ordine è: triangolo con tre barre, poi due barre, poi una, poi la croce vicino ai binari.",
+        "A 150 metri c'è il triangolo con le tre barre, non la croce.",
+        "Croce semplice: un binario. Doppia croce: due o più binari.",
+        "Due barre non vogliono dire due binari: le barre dicono quanto manca."
       ]
-    },
-    {
-      "type": "quizTrap",
-      "text": "I pannelli distanziometrici non sono segnali di prescrizione, non indicano lavori in corso e non sono cavalletti che vietano di attraversare i binari."
     }
   ]
 }

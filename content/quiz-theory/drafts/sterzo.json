@@ -1,0 +1,80 @@
+{
+  "topicSlug": "sterzo",
+  "chapterNumber": 25,
+  "title": "Sterzo",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 79 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.7; domande ministeriali del codice 25026 per servosterzo, giochi, convergenza, bilanciatura, foratura e volante, che le fonti non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.7",
+      "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni, pneumatici"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "st-efficienza",
+      "text": "I veicoli a motore e i loro rimorchi in circolazione devono essere tenuti in condizioni di massima efficienza, tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti stabiliti.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 1",
+      "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti di cui al comma 2."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il veicolo va tenuto in condizioni di massima efficienza, anche per garantire la sicurezza. Per lo sterzo vuol dire verificare periodicamente che non abbia giochi anomali: se i giochi sono eccessivi, la traiettoria del veicolo diventa imprecisa."
+    },
+    {
+      "type": "heading",
+      "text": "Il servosterzo"
+    },
+    {
+      "type": "text",
+      "text": "Se il servosterzo funziona male, lo sterzo diventa pesante. La sua rottura non si manifesta con uno sterzo troppo facile da manovrare. Il servosterzo idraulico non funziona a motore spento."
+    },
+    {
+      "type": "text",
+      "text": "Il servosterzo ti aiuta a controllare la traiettoria quando fori un pneumatico, ma non migliora l'azione frenante del veicolo."
+    },
+    {
+      "type": "heading",
+      "text": "Segnali da non ignorare"
+    },
+    {
+      "type": "text",
+      "text": "Se fori un pneumatico, lo sterzo tira dalla parte della ruota forata, non dalla parte opposta. Uno sterzo duro può voler dire che i pneumatici hanno una pressione insufficiente."
+    },
+    {
+      "type": "text",
+      "text": "Se lo sterzo vibra, fai controllare la bilanciatura delle ruote anteriori, non di quelle posteriori."
+    },
+    {
+      "type": "text",
+      "text": "Sulla precisione della sterzata influiscono la convergenza delle ruote e le condizioni di sospensioni e ammortizzatori. Non dipende invece dalla pressione dell'olio di lubrificazione né dalla temperatura del liquido di raffreddamento."
+    },
+    {
+      "type": "heading",
+      "text": "Il volante"
+    },
+    {
+      "type": "text",
+      "text": "Il volante si può regolare in altezza. Non impugnarlo nella parte bassa con entrambe le mani sotto le razze."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Con una foratura lo sterzo tira verso la ruota forata.",
+        "Servosterzo guasto: sterzo pesante. Quello idraulico a motore spento non funziona, e non aiuta a frenare.",
+        "Sterzo che vibra: bilanciatura delle ruote anteriori.",
+        "Precisione della sterzata: contano giochi, convergenza, sospensioni e ammortizzatori; olio e liquido di raffreddamento no."
+      ]
+    }
+  ]
+}

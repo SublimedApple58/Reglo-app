@@ -1,0 +1,153 @@
+{
+  "topicSlug": "velocita-distanza-e-clacson",
+  "chapterNumber": 3,
+  "title": "Velocità, distanza e clacson",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 81, 116; CdS artt. 39, 142, 156 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 03006, 03007, 03008, 03009 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "vdc-tutti-veicoli",
+      "text": "Distanziamento minimo obbligatorio, limite massimo di velocità e divieto di segnalazioni acustiche sono segnali di divieto relativi alla circolazione di tutti i veicoli.",
+      "source": "reg-art-116",
+      "ref": "art. 116 c. 1 lett. d, e, f",
+      "quote": "I segnali di divieto relativi alla circolazione di tutti i veicoli sono: … d) il segnale DISTANZIAMENTO MINIMO OBBLIGATORIO (fig. II.49) … e) il segnale LIMITE MASSIMO DI VELOCITÀ (fig. II.50) … f) il segnale DIVIETO DI SEGNALAZIONI ACUSTICHE (fig. II.51)"
+    },
+    {
+      "id": "vdc-prescrizione",
+      "text": "I segnali di divieto sono segnali di prescrizione: rendono noti obblighi, divieti e limitazioni a cui gli utenti della strada devono uniformarsi.",
+      "source": "cds-art-39",
+      "ref": "art. 39 c. 1 lett. B",
+      "quote": "B) segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: … b) segnali di divieto;"
+    },
+    {
+      "id": "vdc-distanza",
+      "text": "Il segnale distanziamento minimo obbligatorio vieta di seguire il veicolo che precede a una distanza inferiore a quella indicata in metri sul segnale.",
+      "source": "reg-art-116",
+      "ref": "art. 116 c. 1 lett. d",
+      "quote": "il segnale DISTANZIAMENTO MINIMO OBBLIGATORIO (fig. II.49), che indica il divieto di seguire il veicolo che precede ad una distanza inferiore a quella indicata in metri sul segnale"
+    },
+    {
+      "id": "vdc-limite",
+      "text": "Il segnale limite massimo di velocità indica la velocità massima, in chilometri orari, alla quale i veicoli possono procedere sul tratto di strada interessato dal segnale.",
+      "source": "reg-art-116",
+      "ref": "art. 116 c. 1 lett. e",
+      "quote": "il segnale LIMITE MASSIMO DI VELOCITÀ (fig. II.50), che indica la velocità massima in chilometri orari alla quale i veicoli possono procedere sul tratto di strada interessato dal segnale"
+    },
+    {
+      "id": "vdc-dove-inizia",
+      "text": "I segnali di prescrizione si installano dove inizia la prescrizione o il più vicino possibile a quel punto.",
+      "source": "reg-art-81",
+      "ref": "art. 81 c. 8",
+      "quote": "I segnali di prescrizione devono essere installati in corrispondenza o il più vicino possibile al punto in cui inizia la prescrizione."
+    },
+    {
+      "id": "vdc-limiti-diversi",
+      "text": "Entro i limiti massimi generali, gli enti proprietari possono fissare e segnalare, su determinate strade e tratti di strada, limiti di velocità diversi.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 2",
+      "quote": "Entro i limiti massimi suddetti, gli enti proprietari della strada possono fissare, provvedendo anche alla relativa segnalazione, limiti di velocità minimi e limiti di velocità massimi, diversi da quelli fissati al comma 1, in determinate strade e tratti di strada"
+    },
+    {
+      "id": "vdc-clacson",
+      "text": "Il segnale divieto di segnalazioni acustiche indica che è proibito usare gli avvisatori acustici, salvo in caso di pericolo immediato.",
+      "source": "reg-art-116",
+      "ref": "art. 116 c. 1 lett. f",
+      "quote": "il segnale DIVIETO DI SEGNALAZIONI ACUSTICHE (fig. II.51), che indica che è proibito, salvo in caso di pericolo immediato, l'uso di avvisatori acustici."
+    },
+    {
+      "id": "vdc-moderazione",
+      "text": "Il clacson va usato con la massima moderazione e solo ai fini della sicurezza stradale.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 1",
+      "quote": "Il dispositivo di segnalazione acustica deve essere usato con la massima moderazione e solamente ai fini della sicurezza stradale."
+    },
+    {
+      "id": "vdc-feriti",
+      "text": "In caso di necessità, chi trasporta feriti o ammalati gravi è esentato dai divieti e dalle limitazioni sull'uso del clacson.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 4",
+      "quote": "In caso di necessità, i conducenti dei veicoli che trasportano feriti o ammalati gravi sono esentati dall'obbligo di osservare divieti e limitazioni sull'uso dei dispositivi di segnalazione acustica."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Tre cerchi bianchi con il bordo rosso: dentro c'è una distanza, una velocità o una tromba. Sono segnali di divieto, quindi di prescrizione: non danno consigli, ti dicono cosa non puoi fare. Valgono per tutti i veicoli, moto comprese."
+    },
+    {
+      "type": "heading",
+      "text": "Distanza minima"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/057.gif",
+      "name": "Distanziamento minimo obbligatorio",
+      "explanation": "Vieta di seguire il veicolo che hai davanti a una distanza inferiore a quella scritta in metri sul segnale."
+    },
+    {
+      "type": "text",
+      "text": "Il numero sono metri. Con 70 resti ad almeno 70 metri dal veicolo che ti precede: a 80 va bene, a 50 no. La distanza la tiene chi segue, non chi sta davanti. Vale per tutti, moto comprese, e anche quando vai piano."
+    },
+    {
+      "type": "text",
+      "text": "Non è un limite di velocità, non annuncia un divieto più avanti e non c'entra con il cavo di traino. Non vale solo dove è vietato sorpassare: vale dove c'è il segnale."
+    },
+    {
+      "type": "heading",
+      "text": "Velocità massima"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/058.gif",
+      "name": "Limite massimo di velocità",
+      "explanation": "Indica la velocità massima, in chilometri orari, a cui i veicoli possono andare sul tratto di strada del segnale."
+    },
+    {
+      "type": "text",
+      "text": "Con 80 non superi gli 80 km/h: puoi andare a 80 o più piano. È un massimo, non una velocità consigliata né un minimo. Vale per tutti i veicoli, moto comprese, non solo per le auto. Neanche per sorpassare puoi andare più forte."
+    },
+    {
+      "type": "text",
+      "text": "Vale subito, da dove c'è il segnale, non 150 metri dopo, e a ogni ora del giorno. Lo trovi su qualsiasi strada, anche in autostrada. Il numero non è un peso: non vieta il passaggio ai camion né ai veicoli lenti e non manda nessuno nella corsia di destra."
+    },
+    {
+      "type": "heading",
+      "text": "Niente clacson"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/059.gif",
+      "name": "Divieto di segnalazioni acustiche",
+      "explanation": "Da qui è proibito usare il clacson, salvo in caso di pericolo immediato."
+    },
+    {
+      "type": "text",
+      "text": "Il segnale indica l'inizio della zona in cui non si suona. Il clacson lo usi solo se c'è un pericolo immediato: non per un ingorgo né per farti notare. Chi trasporta feriti o malati gravi, se serve, può suonare lo stesso."
+    },
+    {
+      "type": "text",
+      "text": "Vale a tutte le ore, non solo di notte. Non annuncia caserme dei vigili del fuoco né strettoie, e non indica la fine di un divieto."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "70 metri è la distanza minima da chi ti precede: più lontano sì, più vicino no.",
+        "80 è la velocità massima, valida subito dal segnale e per tutti: più piano puoi andare.",
+        "Clacson vietato salvo pericolo immediato; chi porta feriti o malati gravi può usarlo."
+      ]
+    }
+  ]
+}

@@ -303,7 +303,7 @@ export const SCENES_14: SceneSpec[] = [
   {
     id: "642",
     question: Q,
-    setup: "Il tram e la moto M vanno da destra a sinistra, A arriva da sinistra e svolta a sinistra, O scende dall'alto e va diritto.",
+    setup: "Da destra il tram e la moto M, da sinistra A che svolta a sinistra, dall'alto O che va diritto.",
     board: { kind: "junction", arms: cross({ 0: WIDE, 180: WIDE }) },
     cars: [
       { id: "T", color: "green", kind: "tram", from: 0, to: 180, lane: 32 },
@@ -312,10 +312,10 @@ export const SCENES_14: SceneSpec[] = [
       { id: "O", color: "black", from: 90, to: 270 },
     ],
     steps: [
-      { car: "T", text: "Il tram ha la precedenza sugli altri e passa per primo." },
-      { car: "A", stopAt: "center", text: "A svolta a sinistra e si porta al centro: il tram e M, che arrivano di fronte, gli stanno a destra." },
-      { car: "O", text: "O aveva A alla sua destra: aspetta il tram e che A si porti al centro, poi passa. Non dà la precedenza a M." },
-      { car: "M", text: "M ha O alla sua destra: aspetta il transito di O." },
+      { car: "T", text: "Il tram passa per primo." },
+      { car: "A", stopAt: "center", text: "A si porta al centro: il tram e M, di fronte, gli stanno a destra." },
+      { car: "O", text: "O aspetta il tram e A al centro, poi passa: non dà la precedenza a M." },
+      { car: "M", text: "M ha O a destra: passa dopo di lui." },
       { car: "A", text: "Infine A completa la svolta." },
     ],
   },
@@ -495,7 +495,7 @@ export const SCENES_14: SceneSpec[] = [
   {
     id: "651",
     question: Q,
-    setup: "Dall'alto, nella metà di sinistra: E va diritto, S svolta a sinistra. D arriva da sinistra e A da destra: svoltano entrambi a sinistra.",
+    setup: "Dall'alto, nella metà di sinistra: E va diritto, S svolta a sinistra. D da sinistra e A da destra svoltano a sinistra.",
     board: { kind: "junction", arms: cross({ 90: MEDIAN, 270: MEDIAN }) },
     cars: [
       { id: "E", color: "green", from: 90, to: 270, lane: 112 },
@@ -504,10 +504,10 @@ export const SCENES_14: SceneSpec[] = [
       { id: "A", color: "blue", from: 0, to: 270 },
     ],
     steps: [
-      { car: "D", text: "D ha la destra libera: non deve dare la precedenza a nessuno e passa per primo." },
-      { car: "E", text: "E trova D alla sua destra e lo aspetta: passa dopo D." },
+      { car: "D", text: "D ha la destra libera: passa per primo." },
+      { car: "E", text: "E ha D alla sua destra: passa dopo D." },
       { car: "S", text: "Poi passa S." },
-      { car: "A", text: "A ha la destra occupata da E e S, che scendono nella metà di sinistra: aspetta D, E e S e passa per ultimo." },
+      { car: "A", text: "A ha a destra E e S, che scendono nella metà di sinistra: passa per ultimo." },
     ],
   },
   {

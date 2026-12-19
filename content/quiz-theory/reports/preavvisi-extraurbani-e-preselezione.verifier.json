@@ -1,0 +1,247 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:04:19.037Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 23235,
+    "outputTokens": 4422,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1685
+  },
+  "answers": [
+    {
+      "id": 94074,
+      "answer": "V",
+      "evidence": "Segnale: Preavviso extraurbano: diritto PORTO TORRES, a destra S. GIOVANNI con passaggio a livello, a sinistra nuraghe (marrone). Ti disegna l'incrocio che arriva su una strada extraurbana: il segnale di pericolo sulla freccia vale per quel ramo."
+    },
+    {
+      "id": 94075,
+      "answer": "V",
+      "evidence": "Sulla freccia di destra c'è, in piccolo, il segnale del passaggio a livello"
+    },
+    {
+      "id": 94076,
+      "answer": "V",
+      "evidence": "Diritto vai a Porto Torres"
+    },
+    {
+      "id": 94077,
+      "answer": "V",
+      "evidence": "A sinistra il riquadro marrone indica una località turistica, qui un nuraghe"
+    },
+    {
+      "id": 94078,
+      "answer": "V",
+      "evidence": "a destra a S. Giovanni"
+    },
+    {
+      "id": 94079,
+      "answer": "V",
+      "evidence": "su quel ramo puoi incontrare il treno"
+    },
+    {
+      "id": 94080,
+      "answer": "F",
+      "evidence": "Lo trovi prima dell'incrocio, a una certa distanza dal punto in cui inizia la svolta, non dopo"
+    },
+    {
+      "id": 94081,
+      "answer": "F",
+      "evidence": "non una stazione balneare né una zona residenziale"
+    },
+    {
+      "id": 94082,
+      "answer": "F",
+      "evidence": "È un segnale di indicazione: ti informa, non ti obbliga."
+    },
+    {
+      "id": 94083,
+      "answer": "F",
+      "evidence": "Diritto vai a Porto Torres, a destra a S. Giovanni."
+    },
+    {
+      "id": 94084,
+      "answer": "F",
+      "evidence": "Fuori città il preavviso di incrocio ha il fondo blu | non una stazione balneare né una zona residenziale"
+    },
+    {
+      "id": 94085,
+      "answer": "V",
+      "evidence": "Segnale: Preselezione extraurbana a due corsie: a sinistra BARI (svolta a sinistra), a destra PESCARA (diritto). Ti dice in quale corsia metterti prima dell'incrocio: ogni corsia ha la sua freccia e le sue mete."
+    },
+    {
+      "id": 94086,
+      "answer": "V",
+      "evidence": "Segnale: Preselezione extraurbana a due corsie: a sinistra BARI (svolta a sinistra), a destra PESCARA (diritto). Ti dice in quale corsia metterti prima dell'incrocio: ogni corsia ha la sua freccia e le sue mete."
+    },
+    {
+      "id": 94087,
+      "answer": "V",
+      "evidence": "Vai a Bari? Ti sposti nella corsia di sinistra."
+    },
+    {
+      "id": 94088,
+      "answer": "V",
+      "evidence": "Vai a Pescara? Stai a destra e prosegui diritto."
+    },
+    {
+      "id": 94089,
+      "answer": "V",
+      "evidence": "La preselezione sta all'inizio della zona di preselezione: lì le strisce sono tratteggiate e puoi ancora spostarti nella corsia giusta"
+    },
+    {
+      "id": 94090,
+      "answer": "F",
+      "evidence": "Il segnale non ti obbliga a sorpassare"
+    },
+    {
+      "id": 94091,
+      "answer": "F",
+      "evidence": "non dice che una strada è interrotta"
+    },
+    {
+      "id": 94092,
+      "answer": "F",
+      "evidence": "non annuncia curve, rettilinei, cavalcavia o inversioni di marcia"
+    },
+    {
+      "id": 94093,
+      "answer": "F",
+      "evidence": "non annuncia curve, rettilinei, cavalcavia o inversioni di marcia"
+    },
+    {
+      "id": 94094,
+      "answer": "F",
+      "evidence": "non annuncia curve, rettilinei, cavalcavia o inversioni di marcia"
+    },
+    {
+      "id": 94095,
+      "answer": "F",
+      "evidence": "non annuncia curve, rettilinei, cavalcavia o inversioni di marcia"
+    },
+    {
+      "id": 94096,
+      "answer": "V",
+      "evidence": "In città la preselezione ha il fondo bianco."
+    },
+    {
+      "id": 94097,
+      "answer": "V",
+      "evidence": "Su una strada urbana a più corsie ti indica, prima dell'incrocio, la corsia da prendere per ogni meta. | La preselezione sta dove puoi ancora cambiare corsia"
+    },
+    {
+      "id": 94098,
+      "answer": "V",
+      "evidence": "per la località turistica del Terminillo nella corsia di mezzo"
+    },
+    {
+      "id": 94099,
+      "answer": "V",
+      "evidence": "Per Terni ti metti a sinistra"
+    },
+    {
+      "id": 94100,
+      "answer": "V",
+      "evidence": "per il centro a destra"
+    },
+    {
+      "id": 94101,
+      "answer": "F",
+      "evidence": "non annuncia un incrocio autostradale né un parcheggio"
+    },
+    {
+      "id": 94102,
+      "answer": "F",
+      "evidence": "non annuncia un incrocio autostradale né un parcheggio"
+    },
+    {
+      "id": 94103,
+      "answer": "F",
+      "evidence": "Non dà distanze"
+    },
+    {
+      "id": 94104,
+      "answer": "F",
+      "evidence": "non ti fa invertire la marcia"
+    },
+    {
+      "id": 94105,
+      "answer": "F",
+      "evidence": "Per Terni ti metti a sinistra"
+    },
+    {
+      "id": 94106,
+      "answer": "F",
+      "evidence": "La preselezione sta dove puoi ancora cambiare corsia"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

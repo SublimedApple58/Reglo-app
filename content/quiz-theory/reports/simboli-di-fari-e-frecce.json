@@ -1,0 +1,94 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "simboli-di-fari-e-frecce",
+  "checkedAt": "2026-12-18T21:42:42.321Z",
+  "blocksHash": "0515278702e2bd44fa2e01b1cf0b2e235f3837f0a5ae71222a2fdb9501feab26",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 26,
+    "total": 26,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 6,
+    "total": 6,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-151",
+        "ref": "art. 151 c. 1 lett. a",
+        "quote": "proiettore di profondità: il dispositivo che serve ad illuminare in profondità la strada antistante il veicolo",
+        "textHash": "d3738f87a93c1b2ff80533f96d709870a0bafe5a705c0fa23f9a1bc004d4bbce",
+        "found": true,
+        "claim": "fa-profondita"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-151",
+        "ref": "art. 151 c. 1 lett. b",
+        "quote": "proiettore anabbagliante: il dispositivo che serve ad illuminare la strada antistante il veicolo senza abbagliare",
+        "textHash": "d3738f87a93c1b2ff80533f96d709870a0bafe5a705c0fa23f9a1bc004d4bbce",
+        "found": true,
+        "claim": "fa-anabbagliante"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-151",
+        "ref": "art. 151 c. 1 lett. e",
+        "quote": "indicatore luminoso di direzione a luci intermittenti: il dispositivo che serve a segnalare agli altri utenti della strada che il conducente intende cambiare direzione verso destra o verso sinistra",
+        "textHash": "d3738f87a93c1b2ff80533f96d709870a0bafe5a705c0fa23f9a1bc004d4bbce",
+        "found": true,
+        "claim": "fa-frecce"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-151",
+        "ref": "art. 151 c. 1 lett. f",
+        "quote": "segnalazione luminosa di pericolo: il funzionamento simultaneo di tutti gli indicatori luminosi di direzione",
+        "textHash": "d3738f87a93c1b2ff80533f96d709870a0bafe5a705c0fa23f9a1bc004d4bbce",
+        "found": true,
+        "claim": "fa-quattro-frecce"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 7",
+        "quote": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo: … nei casi di ingombro della carreggiata; … durante il tempo necessario a collocare e riprendere il segnale mobile di pericolo ove questo sia necessario; … quando per avaria il veicolo è costretto a procedere a velocità particolarmente ridotta; … quando si verifichino improvvisi rallentamenti o incolonnamenti; … in tutti i casi in cui la fermata di emergenza costituisce pericolo anche momentaneo per gli altri utenti della strada",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "fa-quando"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.7",
+        "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni, pneumatici, luci e indicatori di direzione",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 9,
+    "total": 9,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 19786,
+    "outputTokens": 3074,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1283
+  }
+}

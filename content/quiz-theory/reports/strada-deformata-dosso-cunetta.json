@@ -1,163 +1,192 @@
 {
-  "gate": "gate-v1",
+  "gate": "gate-v2",
+  "topicSlug": "strada-deformata-dosso-cunetta",
+  "checkedAt": "2026-12-18T17:31:29.266Z",
+  "blocksHash": "4fc8c585e6ecd50901f86b4b1c4c0ec9f6a487c02a767867c140e063012611b5",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
-  "quotes": {
-    "found": 16,
-    "items": [
-      {
-        "ref": "Reg. art. 84 c. 1",
-        "found": true,
-        "index": 1,
-        "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto.",
-        "source": "reg-art-84",
-        "textHash": "040248d011f5971f19a9d1d7f1d408e713c4de579104f80dc3d0517644c2b7c0"
-      },
-      {
-        "ref": "Reg. art. 81 c. 7",
-        "found": true,
-        "index": 3,
-        "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato.",
-        "source": "reg-art-81",
-        "textHash": "1852d5c7c950d71287138c670c7e93fbba83a35779bafed01a446e1d3e70b0dc"
-      },
-      {
-        "ref": "Reg. art. 85 c. 1",
-        "found": true,
-        "index": 6,
-        "quote": "Il segnale STRADA DEFORMATA (fig. II.1) deve essere usato per presegnalare un tratto di strada in cattivo stato o con pavimentazione irregolare.",
-        "source": "reg-art-85",
-        "textHash": "4eb995f8f977b31dd5a1961e9b4790d0ea274ef28308f092a80e6c8630c4f48d"
-      },
-      {
-        "ref": "Reg. art. 84 c. 5",
-        "found": true,
-        "index": 8,
-        "quote": "Se il segnale è utilizzato per indicare un pericolo esteso su un tratto di strada di lunghezza definita (es.: serie di curve pericolose, carreggiata dissestata, lavori sulla strada, ecc.) quest'ultima deve essere indicata con pannello integrativo ESTESA (modello II.2).",
-        "source": "reg-art-84",
-        "textHash": "040248d011f5971f19a9d1d7f1d408e713c4de579104f80dc3d0517644c2b7c0"
-      },
-      {
-        "ref": "Reg. art. 84 c. 3",
-        "found": true,
-        "index": 9,
-        "quote": "Nei casi in cui non sia possibile rispettare la distanza di posizionamento stabilita dall'articolo 81, comma 7, il segnale deve essere integrato con il pannello modello II.1 indicante la effettiva distanza dal pericolo",
-        "source": "reg-art-84",
-        "textHash": "040248d011f5971f19a9d1d7f1d408e713c4de579104f80dc3d0517644c2b7c0"
-      },
-      {
-        "ref": "Reg. art. 84 c. 7",
-        "found": true,
-        "index": 12,
-        "quote": "In caso di abbinamento di un segnale di pericolo con un segnale di prescrizione sullo stesso sostegno, il primo deve essere sempre al di sopra del secondo.",
-        "source": "reg-art-84",
-        "textHash": "040248d011f5971f19a9d1d7f1d408e713c4de579104f80dc3d0517644c2b7c0"
-      },
-      {
-        "ref": "Reg. art. 31 c. 4 lett. c",
-        "found": true,
-        "index": 14,
-        "quote": "Se ne ricorrono i motivi e le condizioni, devono essere utilizzati anche i seguenti segnali: a) altri segnali di divieto ritenuti necessari e relativi segnali di fine divieto in funzione delle necessità derivanti dalle condizioni locali del cantiere stradale; b) mezzi di lavoro in azione (fig. II.388); c) strada deformata (fig. II.389);",
-        "source": "reg-art-31",
-        "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560"
-      },
-      {
-        "ref": "Reg. art. 85 c. 2",
-        "found": true,
-        "index": 20,
-        "quote": "Il segnale DOSSO (fig. II.2) deve essere usato per presegnalare una anomalia altimetrica convessa della strada che limita la visibilità.",
-        "source": "reg-art-85",
-        "textHash": "4eb995f8f977b31dd5a1961e9b4790d0ea274ef28308f092a80e6c8630c4f48d"
-      },
-      {
-        "ref": "Reg. art. 179 c. 5",
-        "found": true,
-        "index": 22,
-        "quote": "I dossi artificiali possono essere posti in opera solo su strade residenziali, nei parchi pubblici e privati, nei residences, ecc.; possono essere installati in serie e devono essere presegnalati.",
-        "source": "reg-art-179",
-        "textHash": "94bd0671021d5e5880e712d7bf9cecdc296654aafdf0e147e6ab830900208900"
-      },
-      {
-        "ref": "CdS art. 141 c. 3",
-        "found": true,
-        "index": 24,
-        "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata",
-        "source": "cds-art-141",
-        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0"
-      },
-      {
-        "ref": "CdS art. 154 c. 6",
-        "found": true,
-        "index": 25,
-        "quote": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle intersezioni, delle curve e dei dossi.",
-        "source": "cds-art-154",
-        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e"
-      },
-      {
-        "ref": "CdS art. 158 c. 1 lett. c",
-        "found": true,
-        "index": 26,
-        "quote": "La fermata e la sosta sono vietate: a) in corrispondenza o in prossimità dei passaggi a livello e sui binari di linee ferroviarie o tramviarie o così vicino ad essi da intralciarne la marcia; b) nelle gallerie, nei sottovia, sotto i sovrapassaggi, sotto i fornici e i portici, salvo diversa segnalazione; c) sui dossi e nelle curve e, fuori dei centri abitati e sulle strade urbane di scorrimento, anche in loro prossimità;",
-        "source": "cds-art-158",
-        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5"
-      },
-      {
-        "ref": "CdS art. 148 c. 10",
-        "found": true,
-        "index": 28,
-        "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale.",
-        "source": "cds-art-148",
-        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156"
-      },
-      {
-        "ref": "Reg. art. 85 c. 3",
-        "found": true,
-        "index": 32,
-        "quote": "Il segnale CUNETTA (fig.II.3) deve essere usato per presegnalare una anomalia altimetrica concava della strada.",
-        "source": "reg-art-85",
-        "textHash": "4eb995f8f977b31dd5a1961e9b4790d0ea274ef28308f092a80e6c8630c4f48d"
-      },
-      {
-        "ref": "all. II punto 2.1.3",
-        "found": true,
-        "index": null,
-        "quote": "fattori di rischio legati alle diverse condizioni della strada",
-        "source": "dlgs-59-2011-all-2",
-        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910"
-      },
-      {
-        "ref": "all. II punto 2.1.3",
-        "found": true,
-        "index": null,
-        "quote": "tenuta di strada in diverse condizioni sia atmosferiche sia della strada",
-        "source": "dlgs-59-2011-all-2",
-        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910"
-      }
-    ],
-    "total": 16
-  },
-  "support": {
-    "ok": 14,
-    "total": 14,
-    "notSupported": []
-  },
-  "failures": [],
-  "checkedAt": "2026-12-16T23:53:39.004Z",
   "questions": {
     "ok": 74,
     "total": 74,
+    "threshold": 0.9,
     "misses": []
   },
-  "structure": [],
-  "topicSlug": "strada-deformata-dosso-cunetta",
-  "blocksHash": "b23ea0e2de80d66eac47c0719825ae74c7a3760a8e089ff50682a6a344d7de8e",
-  "verifiedBy": "openai:gpt-5.5-2026-04-23/verifier-v3",
-  "hintOverlap": {
-    "examples": [],
-    "sharedEightWordSequences": 0
+  "quotes": {
+    "found": 17,
+    "total": 17,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-84",
+        "ref": "art. 84 c. 1",
+        "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto.",
+        "textHash": "040248d011f5971f19a9d1d7f1d408e713c4de579104f80dc3d0517644c2b7c0",
+        "found": true,
+        "claim": "sd-triangolo"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-81",
+        "ref": "art. 81 c. 7",
+        "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato.",
+        "textHash": "db692a7d04481b704738c5d5aa1c07dc8e960c0ffa12edbb38a8988bed2e96aa",
+        "found": true,
+        "claim": "sd-150-metri"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-85",
+        "ref": "art. 85 c. 1",
+        "quote": "Il segnale STRADA DEFORMATA (fig. II.1) deve essere usato per presegnalare un tratto di strada in cattivo stato o con pavimentazione irregolare.",
+        "textHash": "4eb995f8f977b31dd5a1961e9b4790d0ea274ef28308f092a80e6c8630c4f48d",
+        "found": true,
+        "claim": "sd-deformata"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-84",
+        "ref": "art. 84 c. 7",
+        "quote": "In caso di abbinamento di un segnale di pericolo con un segnale di prescrizione sullo stesso sostegno, il primo deve essere sempre al di sopra del secondo.",
+        "textHash": "040248d011f5971f19a9d1d7f1d408e713c4de579104f80dc3d0517644c2b7c0",
+        "found": true,
+        "claim": "sd-abbinamento"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-31",
+        "ref": "art. 31 c. 1 e 4",
+        "quote": "nel tratto di strada che precede un cantiere o una zona di lavoro … Se ne ricorrono i motivi e le condizioni, devono essere utilizzati anche i seguenti segnali: … c) strada deformata (fig. II.389) … f) altri segnali di pericolo ritenuti necessari sempre con colore di fondo giallo",
+        "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560",
+        "found": true,
+        "claim": "sd-cantiere"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-84",
+        "ref": "art. 84 c. 5",
+        "quote": "Se il segnale è utilizzato per indicare un pericolo esteso su un tratto di strada di lunghezza definita (es.: serie di curve pericolose, carreggiata dissestata, lavori sulla strada, ecc.) quest'ultima deve essere indicata con pannello integrativo ESTESA (modello II.2).",
+        "textHash": "040248d011f5971f19a9d1d7f1d408e713c4de579104f80dc3d0517644c2b7c0",
+        "found": true,
+        "claim": "sd-estesa"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-84",
+        "ref": "art. 84 c. 3",
+        "quote": "Nei casi in cui non sia possibile rispettare la distanza di posizionamento stabilita dall'articolo 81, comma 7, il segnale deve essere integrato con il pannello modello II.1 indicante la effettiva distanza dal pericolo",
+        "textHash": "040248d011f5971f19a9d1d7f1d408e713c4de579104f80dc3d0517644c2b7c0",
+        "found": true,
+        "claim": "sd-distanza"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 1",
+        "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "sd-velocita-strada"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-85",
+        "ref": "art. 85 c. 2",
+        "quote": "Il segnale DOSSO (fig. II.2) deve essere usato per presegnalare una anomalia altimetrica convessa della strada che limita la visibilità.",
+        "textHash": "4eb995f8f977b31dd5a1961e9b4790d0ea274ef28308f092a80e6c8630c4f48d",
+        "found": true,
+        "claim": "sd-dosso"
+      },
+      {
+        "index": 1009,
+        "source": "reg-art-179",
+        "ref": "art. 179 c. 5",
+        "quote": "I dossi artificiali possono essere posti in opera solo su strade residenziali … devono essere presegnalati",
+        "textHash": "94bd0671021d5e5880e712d7bf9cecdc296654aafdf0e147e6ab830900208900",
+        "found": true,
+        "claim": "sd-dossi-artificiali"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 3",
+        "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "sd-visibilita"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 1 lett. c",
+        "quote": "La fermata e la sosta sono vietate: … c) sui dossi e nelle curve",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "sd-fermata"
+      },
+      {
+        "index": 1012,
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 6",
+        "quote": "L'inversione del senso di marcia è vietata in prossimità o in corrispondenza delle intersezioni, delle curve e dei dossi.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true,
+        "claim": "sd-inversione"
+      },
+      {
+        "index": 1013,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 10",
+        "quote": "È vietato il sorpasso in prossimità o in corrispondenza delle curve o dei dossi e in ogni altro caso di scarsa visibilità; in tali casi il sorpasso è consentito solo quando la strada è a due carreggiate separate o a carreggiata a senso unico o con almeno due corsie con lo stesso senso di marcia e vi sia tracciata apposita segnaletica orizzontale.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "sd-sorpasso"
+      },
+      {
+        "index": 1014,
+        "source": "reg-art-85",
+        "ref": "art. 85 c. 3",
+        "quote": "Il segnale CUNETTA (fig.II.3) deve essere usato per presegnalare una anomalia altimetrica concava della strada.",
+        "textHash": "4eb995f8f977b31dd5a1961e9b4790d0ea274ef28308f092a80e6c8630c4f48d",
+        "found": true,
+        "claim": "sd-cunetta"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.3",
+        "quote": "fattori di rischio legati alle diverse condizioni della strada",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.3",
+        "quote": "tenuta di strada in diverse condizioni sia atmosferiche sia della strada",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
   },
+  "support": {
+    "ok": 21,
+    "total": 21,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
   "verifierUsage": {
-    "calls": 7,
-    "inputTokens": 16408,
-    "outputTokens": 7100
+    "calls": 3,
+    "inputTokens": 32403,
+    "outputTokens": 6505,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2494
   }
 }

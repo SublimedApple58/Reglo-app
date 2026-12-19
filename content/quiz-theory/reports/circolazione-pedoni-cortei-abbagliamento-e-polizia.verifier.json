@@ -1,0 +1,242 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:15:28.899Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 20234,
+    "outputTokens": 3194,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1308
+  },
+  "answers": [
+    {
+      "id": 95403,
+      "answer": "V",
+      "evidence": "rallenti e, se serve, ti fermi in tempo per non investirlo"
+    },
+    {
+      "id": 95404,
+      "answer": "V",
+      "evidence": "un breve colpo di clacson solo se il pericolo è immediato"
+    },
+    {
+      "id": 95405,
+      "answer": "V",
+      "evidence": "rallenti e, se serve, ti fermi in tempo per non investirlo"
+    },
+    {
+      "id": 95406,
+      "answer": "F",
+      "evidence": "non accendi gli abbaglianti per farti vedere"
+    },
+    {
+      "id": 95407,
+      "answer": "F",
+      "evidence": "Non cerchi di richiamare il pedone con qualsiasi mezzo"
+    },
+    {
+      "id": 95408,
+      "answer": "F",
+      "evidence": "non tiri dritto pensando di avere la precedenza"
+    },
+    {
+      "id": 95409,
+      "answer": "V",
+      "evidence": "ti fermi sulla destra e aspetti che la strada si liberi"
+    },
+    {
+      "id": 95410,
+      "answer": "V",
+      "evidence": "Non suoni, nemmeno piano"
+    },
+    {
+      "id": 95411,
+      "answer": "V",
+      "evidence": "Se puoi farlo in modo corretto, prendi una strada laterale"
+    },
+    {
+      "id": 95412,
+      "answer": "V",
+      "evidence": "Prima di ripartire controlli che sia passato tutto"
+    },
+    {
+      "id": 95413,
+      "answer": "V",
+      "evidence": "Non torni indietro in retromarcia fino all'incrocio e non fai inversione se così intralci il traffico"
+    },
+    {
+      "id": 95414,
+      "answer": "V",
+      "evidence": "non fai inversione se così intralci il traffico"
+    },
+    {
+      "id": 95415,
+      "answer": "F",
+      "evidence": "Non suoni, nemmeno piano"
+    },
+    {
+      "id": 95416,
+      "answer": "F",
+      "evidence": "non lo attraversi per farti strada, neanche se è poco fitto o se hai fretta"
+    },
+    {
+      "id": 95417,
+      "answer": "F",
+      "evidence": "non accendi gli abbaglianti e non lo attraversi"
+    },
+    {
+      "id": 95418,
+      "answer": "F",
+      "evidence": "Non suoni, nemmeno piano, non accendi gli abbaglianti e non lo attraversi per farti strada, neanche se è poco fitto o se hai fretta"
+    },
+    {
+      "id": 95419,
+      "answer": "F",
+      "evidence": "non lo attraversi per farti strada, neanche se è poco fitto"
+    },
+    {
+      "id": 95420,
+      "answer": "F",
+      "evidence": "Non torni indietro in retromarcia fino all'incrocio"
+    },
+    {
+      "id": 95430,
+      "answer": "V",
+      "evidence": "Tu tieni gli anabbaglianti"
+    },
+    {
+      "id": 95431,
+      "answer": "V",
+      "evidence": "Sposti lo sguardo dal fascio di luce"
+    },
+    {
+      "id": 95432,
+      "answer": "V",
+      "evidence": "Rallenti quanto serve e, se occorre, ti fermi"
+    },
+    {
+      "id": 95433,
+      "answer": "V",
+      "evidence": "Vedi meno, e guidi di conseguenza"
+    },
+    {
+      "id": 95434,
+      "answer": "V",
+      "evidence": "niente frenate, manovre o cambi di corsia improvvisi"
+    },
+    {
+      "id": 95435,
+      "answer": "F",
+      "evidence": "serve contro i fari di chi ti segue, non di chi arriva di fronte"
+    },
+    {
+      "id": 95436,
+      "answer": "F",
+      "evidence": "non rispondi con gli abbaglianti"
+    },
+    {
+      "id": 95437,
+      "answer": "F",
+      "evidence": "se occorre, ti fermi, ma non di colpo"
+    },
+    {
+      "id": 95438,
+      "answer": "F",
+      "evidence": "non suoni le trombe"
+    },
+    {
+      "id": 95439,
+      "answer": "F",
+      "evidence": "senza coprirti gli occhi con le mani"
+    },
+    {
+      "id": 95637,
+      "answer": "V",
+      "evidence": "display con scritte luminose: devi seguire quello che indicano"
+    },
+    {
+      "id": 95638,
+      "answer": "V",
+      "evidence": "con «ACCOSTARE» o «ALT POLIZIA», devi fermarti tu"
+    },
+    {
+      "id": 95639,
+      "answer": "V",
+      "evidence": "devi fermarti tu: l'ordine è per te"
+    },
+    {
+      "id": 95640,
+      "answer": "V",
+      "evidence": "«INCIDENTE» ti avvisa che più avanti c'è un incidente: rallenti"
+    },
+    {
+      "id": 95641,
+      "answer": "F",
+      "evidence": "Non vuol dire che la zona è pericolosa in generale"
+    },
+    {
+      "id": 95642,
+      "answer": "F",
+      "evidence": "«ACCOSTARE» vuol dire fermarsi a lato, non svoltare"
+    },
+    {
+      "id": 95643,
+      "answer": "F",
+      "evidence": "«RALLENTARE» vale per tutti, non solo per i mezzi pesanti"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

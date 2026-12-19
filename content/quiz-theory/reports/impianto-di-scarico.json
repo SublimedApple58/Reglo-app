@@ -1,0 +1,76 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "impianto-di-scarico",
+  "checkedAt": "2026-12-19T01:21:06.868Z",
+  "blocksHash": "7cd59bd5796ac1b1f45250c36e8e9f77c98fd8a4dffe219b21b6aac0fa5c6a66",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 14,
+    "total": 14,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 4,
+    "total": 4,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-79",
+        "ref": "art. 79 c. 1",
+        "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti di cui al comma 2.",
+        "textHash": "da961455372507ee652b99daac2ca670b8704e15afbd35fa03b205ff4043001b",
+        "found": true,
+        "claim": "sc-efficienza"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-155",
+        "ref": "art. 155 cc. 2 e 5",
+        "quote": "Il dispositivo silenziatore, qualora prescritto, deve essere tenuto in buone condizioni di efficienza e non deve essere alterato. … Chiunque viola le disposizioni del presente articolo è soggetto alla sanzione amministrativa del pagamento di una somma",
+        "textHash": "af47c2147c272c8a18a68910ac762de8c1bbc4a33b2d81adde7ac97d1ad032ed",
+        "found": true,
+        "claim": "sc-silenziatore"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-78",
+        "ref": "art. 78 cc. 3-4",
+        "quote": "Chiunque circola con un veicolo al quale siano state apportate modifiche alle caratteristiche indicate nel certificato di omologazione o di approvazione e nella carta di circolazione … e che non risulti abbia sostenuto, con esito favorevole, le prescritte visita e prova … è soggetto alla sanzione amministrativa del pagamento di una somma da € 430 a € 1.731. … Le violazioni suddette importano la sanzione amministrativa accessoria del ritiro della carta di circolazione",
+        "textHash": "477c62c57a38790e6bfa63bc231b7f3fe56c31ccdba3288bad33f0fe5340fc00",
+        "found": true,
+        "claim": "sc-visita-prova"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.7",
+        "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni, pneumatici, luci e indicatori di direzione, catadiottri, specchietti retrovisori, parabrezza e tergicristalli, sistema di scarico",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 3,
+    "total": 3,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 7619,
+    "outputTokens": 1073,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0534
+  }
+}

@@ -2,8 +2,9 @@
   "topicSlug": "discese-e-passaggi-a-livello",
   "chapterNumber": 11,
   "title": "Discese in folle e passaggi a livello",
-  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
-  "inputs": "CdS art. 147 cc. 1 e 4 (snapshot Normattiva), D.Lgs. 59/2011 all. II punti 2.1.7 e 2.1.9, domande ministeriali dei codici 11017 e 11018. Nessuna spiegazione di terzi.",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 147 cc. 1, 3 e 4, art. 141 c. 3 (snapshot Normattiva); D.Lgs. 59/2011 all. II punti 2.1.7 e 2.1.9; domande ministeriali dei codici 11017 e 11018 per la condotta senza norma. Nessuna spiegazione di terzi.",
+  "basis": "law",
   "programRefs": [
     {
       "source": "dlgs-59-2011-all-2",
@@ -16,82 +17,108 @@
       "quote": "consumo ridotto di carburante"
     }
   ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "dp-discese",
+      "text": "Il conducente deve regolare la velocità nelle forti discese.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "In particolare, il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni e delle scuole o di altri luoghi frequentati da fanciulli indicati dagli appositi segnali, nelle forti discese"
+    },
+    {
+      "id": "dp-prudenza",
+      "text": "Avvicinandosi a un passaggio a livello si deve usare la massima prudenza per evitare incidenti e osservare le segnalazioni.",
+      "source": "cds-art-147",
+      "ref": "art. 147 c. 1",
+      "quote": "Gli utenti della strada, approssimandosi ad un passaggio a livello, devono usare la massima prudenza al fine di evitare incidenti e devono osservare le segnalazioni indicate nell'art. 44."
+    },
+    {
+      "id": "dp-barriere",
+      "text": "Non si impegna il passaggio a livello con barriere o semibarriere chiuse o in movimento di chiusura.",
+      "source": "cds-art-147",
+      "ref": "art. 147 c. 3 lett. a",
+      "quote": "Gli utenti della strada non devono impegnare o attraversare un passaggio a livello protetto con barriere o semibarriere quando: a) le barriere o le semibarriere siano chiuse o in movimento di chiusura"
+    },
+    {
+      "id": "dp-sgombrare",
+      "text": "Non si impegna un passaggio a livello se non si può proseguire e liberarlo in breve tempo, e in ogni caso lo si deve liberare sollecitamente.",
+      "source": "cds-art-147",
+      "ref": "art. 147 c. 4",
+      "quote": "Gli utenti della strada non devono impegnare un passaggio a livello quando non hanno la possibilità di proseguire e sgombrare in breve tempo l'attraversamento e, in ogni caso, devono sollecitamente sgombrare il passaggio a livello."
+    },
+    {
+      "id": "dp-fuori-dai-binari",
+      "text": "Se il veicolo si ferma per forza sui binari o resta chiuso tra le barriere, il conducente deve cercare di portarlo fuori dai binari, anche abbattendo le barriere.",
+      "source": "cds-art-147",
+      "ref": "art. 147 c. 4",
+      "quote": "In caso di arresto forzato del veicolo o di intrappolamento tra le barriere, il conducente deve cercare di portarlo fuori dei binari , eventualmente anche abbattendo le barriere"
+    },
+    {
+      "id": "dp-avvisare",
+      "text": "Se è materialmente impossibile portarlo fuori, il conducente deve fare tutto il possibile per evitare pericoli alle persone e far avvisare in tempo i conducenti dei veicoli su rotaia.",
+      "source": "cds-art-147",
+      "ref": "art. 147 c. 4",
+      "quote": "in caso di materiale impossibilità, deve fare tutto quanto gli è possibile per evitare ogni pericolo per le persone, nonché fare in modo che i conducenti dei veicoli su rotaia siano avvisati in tempo utile dell'esistenza del pericolo."
+    }
+  ],
   "blocks": [
     {
+      "type": "text",
+      "text": "Due situazioni in cui la fretta o il risparmio fanno danni: la lunga discesa fatta in folle a motore spento e il passaggio a livello preso alla leggera. In tutte e due vince chi va piano e tiene il controllo."
+    },
+    {
       "type": "heading",
-      "text": "Mai in discesa in folle a motore spento"
+      "text": "Discesa in folle"
     },
     {
       "type": "text",
-      "text": "Servofreno e servosterzo funzionano grazie al motore acceso. Se fai una lunga discesa col cambio in folle e il motore spento, quell'aiuto sparisce."
+      "text": "Servofreno e servosterzo ti aiutano solo se il motore è acceso. In una lunga discesa col cambio in folle e il motore spento quell'aiuto sparisce, proprio quando ti servirebbe di più. Nelle forti discese regola la velocità con la marcia innestata e il motore acceso."
+    },
+    {
+      "type": "text",
+      "text": "Col servofreno il pedale diventa duro: la forza frenante non è più quella di prima, lo spazio di frenata si allunga molto e fermarti è sempre più difficile. Col servosterzo il volante pesa e girarlo in fretta per schivare un ostacolo è difficile. Il rischio di incidente sale."
+    },
+    {
+      "type": "text",
+      "text": "Il poco carburante risparmiato non vale il pericolo. Non c'entrano sovraccarichi elettrici e la chiave non va tolta: lo sterzo si bloccherebbe."
+    },
+    {
+      "type": "heading",
+      "text": "Al passaggio a livello"
+    },
+    {
+      "type": "text",
+      "text": "Avvicinandoti usa la massima prudenza, modera la velocità e rispetta i segnali. Così eviti di urtare le barriere o rovinare gli impianti. Se le barriere sono chiuse o si stanno chiudendo, non entri."
+    },
+    {
+      "type": "text",
+      "text": "Una manovra azzardata per guadagnare tempo mette in pericolo te e le tante persone sul treno, di giorno come di notte. Non è una cosa da poco. Entra solo se puoi uscire subito dall'altra parte, e non correre: la velocità alta non ti salva."
+    },
+    {
+      "type": "heading",
+      "text": "Se resti sui binari"
+    },
+    {
+      "type": "text",
+      "text": "Se le barriere si chiudono mentre sei sui binari, resta calmo e libera la ferrovia in qualunque modo, anche sfondando le barriere. Se l'auto si guasta, portala fuori al più presto: spingila, anche con l'aiuto di altri, o fatti trainare."
+    },
+    {
+      "type": "text",
+      "text": "Se proprio non riesci a spostarla, fai scendere subito tutti e fai di tutto perché il treno sia avvisato in tempo: avvisa la stazione ferroviaria e segnala il pericolo ai treni in arrivo. Anche dopo un tamponamento con feriti, libera i binari: il treno in arrivo è il pericolo più grande."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
     },
     {
       "type": "bullets",
       "items": [
-        "Col servofreno: frenare diventa sempre più faticoso, lo spazio di frenata cresce molto e fermare l'auto è sempre più difficile.",
-        "Col servosterzo: il volante diventa duro, e girarlo in fretta per evitare un ostacolo è difficile.",
-        "In tutti e due i casi aumenta il rischio di incidente."
+        "Discesa in folle a motore spento: freni e sterzo duri, frenata più lunga, nessun vantaggio di sicurezza.",
+        "Bloccato sui binari: non abbandoni l'auto né il rimorchio, la porti fuori.",
+        "Non perdi tempo a scaricare la merce, svuotare il serbatoio o allontanarti di cento metri.",
+        "Al passaggio a livello si va piano, mai forte per non restare bloccati."
       ]
-    },
-    {
-      "type": "quizTrap",
-      "text": "Andare in folle a motore spento non è più sicuro, anche se fa risparmiare un po' di carburante. Col servofreno a depressione la forza frenante non resta uguale a quella a motore acceso. Non c'entrano sovraccarichi elettrici o guasti al differenziale, e la chiave non va tolta."
-    },
-    {
-      "type": "heading",
-      "text": "Passaggi a livello: massima prudenza"
-    },
-    {
-      "type": "rule",
-      "text": "Avvicinandosi a un passaggio a livello bisogna usare la massima prudenza per evitare incidenti e rispettare le segnalazioni.",
-      "source": {
-        "source": "cds-art-147",
-        "ref": "art. 147 c. 1",
-        "quote": "Gli utenti della strada, approssimandosi ad un passaggio a livello, devono usare la massima prudenza al fine di evitare incidenti e devono osservare le segnalazioni indicate nell'art. 44."
-      }
-    },
-    {
-      "type": "text",
-      "text": "Al passaggio a livello si modera la velocità: così eviti di urtare le barriere o di danneggiare gli impianti. Una manovra azzardata per guadagnare tempo mette in pericolo te e le tante persone che viaggiano sul treno, di giorno come di notte."
-    },
-    {
-      "type": "rule",
-      "text": "Non si impegna un passaggio a livello se non si può proseguire e liberarlo in breve tempo, e in ogni caso lo si deve liberare in fretta.",
-      "source": {
-        "source": "cds-art-147",
-        "ref": "art. 147 c. 4",
-        "quote": "Gli utenti della strada non devono impegnare un passaggio a livello quando non hanno la possibilità di proseguire e sgombrare in breve tempo l'attraversamento e, in ogni caso, devono sollecitamente sgombrare il passaggio a livello."
-      }
-    },
-    {
-      "type": "heading",
-      "text": "Se resti fermo sui binari"
-    },
-    {
-      "type": "rule",
-      "text": "Se il veicolo si ferma per forza sui binari o resta chiuso tra le barriere, il conducente deve cercare di portarlo fuori dai binari, anche abbattendo le barriere. Se proprio non ci riesce, deve fare tutto il possibile per evitare pericoli alle persone e far avvisare in tempo i conducenti dei treni.",
-      "source": {
-        "source": "cds-art-147",
-        "ref": "art. 147 c. 4",
-        "quote": "In caso di arresto forzato del veicolo o di intrappolamento tra le barriere, il conducente deve cercare di portarlo fuori dei binari , eventualmente anche abbattendo le barriere, o, in caso di materiale impossibilità, deve fare tutto quanto gli è possibile per evitare ogni pericolo per le persone, nonché fare in modo che i conducenti dei veicoli su rotaia siano avvisati in tempo utile dell'esistenza del pericolo."
-      }
-    },
-    {
-      "type": "bullets",
-      "items": [
-        "Barriere che si chiudono mentre sei sui binari: resta calmo e libera la sede ferroviaria in qualunque modo, anche sfondando le barriere.",
-        "Guasto: sposta il veicolo al più presto, spingendolo, anche con l'aiuto di altri, o facendoti trainare.",
-        "Non riesci a spostarlo: fai scendere subito tutti e avvisa la stazione ferroviaria.",
-        "Fai di tutto per segnalare il pericolo in anticipo ai treni in arrivo."
-      ]
-    },
-    {
-      "type": "quizTrap",
-      "text": "Non si abbandona il veicolo sui binari per mettersi in salvo, né si sgancia il rimorchio lasciandolo lì. Non si perde tempo a scaricare la merce o a svuotare il serbatoio. Spegnere il motore e far scendere i passeggeri non basta, e allontanarsi di 100 m non è la regola."
-    },
-    {
-      "type": "quizTrap",
-      "text": "I passaggi a livello non vanno presi a velocità elevata, né per non restare bloccati né per sfondare le barriere. Passare senza rispettare le regole non è una cosa da poco: mette in pericolo molte persone. Anche dopo un tamponamento con feriti, i veicoli vanno tolti dai binari."
     }
   ]
 }

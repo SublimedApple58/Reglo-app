@@ -1,0 +1,112 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "divieto-di-transito-e-senso-vietato",
+  "checkedAt": "2026-12-18T19:23:28.145Z",
+  "blocksHash": "5c5a8257bd6321fcd3689c999ca629c02c02bebb456d7c3d9277ec0d68004796",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 33,
+    "total": 33,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-116",
+        "ref": "art. 116 c. 1 lett. a, b",
+        "quote": "I segnali di divieto relativi alla circolazione di tutti i veicoli sono: … a) il segnale DIVIETO DI TRANSITO (fig. II.46); … b) il segnale SENSO VIETATO (fig. II.47);",
+        "textHash": "95d135aee18cc1f6857f93ab7b8706fbecf2c88c7f75b95d1f2e118383c8d14c",
+        "found": true,
+        "claim": "dt-tutti-veicoli"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-39",
+        "ref": "art. 39 c. 1 lett. B",
+        "quote": "B) segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: … b) segnali di divieto;",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140",
+        "found": true,
+        "claim": "dt-prescrizione"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-39",
+        "ref": "art. 39 c. 1 lett. A",
+        "quote": "A) segnali di pericolo: preavvisano l'esistenza di pericoli, ne indicano la natura",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140",
+        "found": true,
+        "claim": "dt-pericolo"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-47",
+        "ref": "art. 47 c. 1",
+        "quote": "I veicoli si classificano, ai fini del presente codice, come segue: … a) veicoli a braccia; … b) veicoli a trazione animale; … c) velocipedi; … e) ciclomotori; … f) motoveicoli; … g) autoveicoli;",
+        "textHash": "58f6fe7fc1e4e4c588db109452f95975ca479c9b49a77bf4fc185e01ea498ff5",
+        "found": true,
+        "claim": "dt-veicoli"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-50",
+        "ref": "art. 50 c. 1",
+        "quote": "I velocipedi sono i veicoli con due ruote o più ruote funzionanti a propulsione esclusivamente muscolare, per mezzo di pedali",
+        "textHash": "c422f460ca6edbddfd1041691f7715ca6cb24cb03d7f9ff4906bb69ede1d62b9",
+        "found": true,
+        "claim": "dt-velocipedi"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 1 lett. c",
+        "quote": "I segnali possono essere muniti di pannelli integrativi nei seguenti casi: … c) per limitare l'efficacia dei segnali a talune categorie di utenti o per determinati periodi di tempo.",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "dt-pannello-tempo"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-104",
+        "ref": "art. 104 c. 5",
+        "quote": "Salvo i casi previsti dal presente regolamento, nei quali esista uno specifico segnale di FINE, il termine di una prescrizione va indicato con lo stesso segnale, munito di pannello integrativo modello II.5/a3 o II.5/b3",
+        "textHash": "d8a34f475e770ca0af81236d5524ae996f82adec027d603c2471c0f099d39bda",
+        "found": true,
+        "claim": "dt-fine"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 9,
+    "total": 9,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 17123,
+    "outputTokens": 2837,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.111
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T20:55:28.984Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 17931,
+    "outputTokens": 3077,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1191
+  },
+  "answers": [
+    {
+      "id": 93315,
+      "answer": "V",
+      "evidence": "Segnale: Confluenza da destra (ramo sottile che entra da destra). Annuncia che più avanti una strada subordinata si immette da destra con corsia di accelerazione: chi entra deve darti la precedenza."
+    },
+    {
+      "id": 93316,
+      "answer": "V",
+      "evidence": "Segnale: Confluenza da destra (ramo sottile che entra da destra). Annuncia che più avanti una strada subordinata si immette da destra con corsia di accelerazione: chi entra deve darti la precedenza."
+    },
+    {
+      "id": 93317,
+      "answer": "V",
+      "evidence": "Da destra è il caso più comune, per esempio l'ingresso in autostrada o su una superstrada."
+    },
+    {
+      "id": 93318,
+      "answer": "V",
+      "evidence": "vicino a una confluenza serve la massima prudenza"
+    },
+    {
+      "id": 93319,
+      "answer": "V",
+      "evidence": "Il messaggio è che la precedenza ce l'hai tu."
+    },
+    {
+      "id": 93320,
+      "answer": "V",
+      "evidence": "Il dare precedenza sta sulla rampa di chi entra, non sulla tua strada."
+    },
+    {
+      "id": 93321,
+      "answer": "F",
+      "evidence": "di norma lo vedi circa 150 metri prima della confluenza, non a pochi metri dal punto in cui le strade si uniscono"
+    },
+    {
+      "id": 93322,
+      "answer": "F",
+      "evidence": "non ti chiede di dare la precedenza a nessuno"
+    },
+    {
+      "id": 93323,
+      "answer": "F",
+      "evidence": "Questo segnale sta quindi sulla strada principale, non su quella secondaria"
+    },
+    {
+      "id": 93324,
+      "answer": "F",
+      "evidence": "i due segnali sono su strade diverse, e la confluenza non viene prima di un dare precedenza"
+    },
+    {
+      "id": 93325,
+      "answer": "F",
+      "evidence": "anche in autostrada modera la velocità"
+    },
+    {
+      "id": 93326,
+      "answer": "F",
+      "evidence": "Il segnale non parla di svolte: non ti permette né ti impone di girare al prossimo incrocio."
+    },
+    {
+      "id": 93327,
+      "answer": "V",
+      "evidence": "Segnale: Confluenza da sinistra (ramo sottile che entra da sinistra). Annuncia che più avanti una strada subordinata si immette da sinistra con corsia di accelerazione: chi entra deve darti la precedenza."
+    },
+    {
+      "id": 93328,
+      "answer": "V",
+      "evidence": "Segnale: Confluenza da sinistra (ramo sottile che entra da sinistra). Annuncia che più avanti una strada subordinata si immette da sinistra con corsia di accelerazione: chi entra deve darti la precedenza."
+    },
+    {
+      "id": 93329,
+      "answer": "V",
+      "evidence": "Da sinistra lo trovi su carreggiate a senso unico"
+    },
+    {
+      "id": 93330,
+      "answer": "V",
+      "evidence": "vicino a una confluenza serve la massima prudenza | Ti dice solo che qualcuno entra nella tua strada, e da quale parte."
+    },
+    {
+      "id": 93331,
+      "answer": "V",
+      "evidence": "È una variante del segnale di intersezione con diritto di precedenza."
+    },
+    {
+      "id": 93332,
+      "answer": "V",
+      "evidence": "Il dare precedenza sta sulla rampa di chi entra, non sulla tua strada."
+    },
+    {
+      "id": 93333,
+      "answer": "F",
+      "evidence": "di norma lo vedi circa 150 metri prima della confluenza, non a pochi metri dal punto in cui le strade si uniscono"
+    },
+    {
+      "id": 93334,
+      "answer": "F",
+      "evidence": "non ti chiede di dare la precedenza a nessuno"
+    },
+    {
+      "id": 93335,
+      "answer": "F",
+      "evidence": "Il messaggio è che la precedenza ce l'hai tu."
+    },
+    {
+      "id": 93336,
+      "answer": "F",
+      "evidence": "i due segnali sono su strade diverse, e la confluenza non viene prima di un dare precedenza"
+    },
+    {
+      "id": 93337,
+      "answer": "F",
+      "evidence": "Il segnale non parla di svolte: non ti permette né ti impone di girare al prossimo incrocio."
+    },
+    {
+      "id": 93338,
+      "answer": "F",
+      "evidence": "Il segnale non parla di svolte: non ti permette né ti impone di girare al prossimo incrocio."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

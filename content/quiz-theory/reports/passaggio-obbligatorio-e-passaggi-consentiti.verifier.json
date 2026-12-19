@@ -1,0 +1,327 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T20:26:43.384Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 22832,
+    "outputTokens": 5047,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1794
+  },
+  "answers": [
+    {
+      "id": 92898,
+      "answer": "V",
+      "evidence": "Segnale: Passaggio obbligatorio a sinistra (freccia obliqua verso il basso a sinistra). Ti obbliga a passare a sinistra dell'ostacolo, dell'isola di traffico, del salvagente o dello spartitraffico su cui è posto."
+    },
+    {
+      "id": 92899,
+      "answer": "V",
+      "evidence": "Ti obbliga a passare a sinistra dell'ostacolo, dell'isola di traffico"
+    },
+    {
+      "id": 92900,
+      "answer": "V",
+      "evidence": "Ti obbliga a passare a sinistra dell'ostacolo, dell'isola di traffico, del salvagente"
+    },
+    {
+      "id": 92901,
+      "answer": "V",
+      "evidence": "Valgono per ostacoli, cantieri, isole di traffico, salvagenti e spartitraffico. | Freccia in basso a sinistra: passi a sinistra dell'ostacolo"
+    },
+    {
+      "id": 92902,
+      "answer": "V",
+      "evidence": "del salvagente o dello spartitraffico su cui è posto"
+    },
+    {
+      "id": 92903,
+      "answer": "F",
+      "evidence": "non ha bisogno di un segnale di rotatoria prima: nessuno di questi segnali lo ha"
+    },
+    {
+      "id": 92904,
+      "answer": "F",
+      "evidence": "non ti annunciano un incrocio, una curva, una discesa o una strada deformata"
+    },
+    {
+      "id": 92905,
+      "answer": "F",
+      "evidence": "Non sono svolte: non ti fanno girare a un incrocio"
+    },
+    {
+      "id": 92906,
+      "answer": "F",
+      "evidence": "Non sono svolte: non ti fanno girare a un incrocio"
+    },
+    {
+      "id": 92907,
+      "answer": "F",
+      "evidence": "Non sono svolte: non ti fanno girare a un incrocio"
+    },
+    {
+      "id": 92908,
+      "answer": "F",
+      "evidence": "Sono segnali di obbligo, quindi prescrizioni: non sono indicazioni né divieti."
+    },
+    {
+      "id": 92909,
+      "answer": "V",
+      "evidence": "Segnale: Passaggio obbligatorio a sinistra (freccia obliqua verso il basso a sinistra)."
+    },
+    {
+      "id": 92910,
+      "answer": "V",
+      "evidence": "Non puoi superarlo dalla parte destra."
+    },
+    {
+      "id": 92911,
+      "answer": "V",
+      "evidence": "Valgono per ostacoli, cantieri, isole di traffico, salvagenti e spartitraffico. | Freccia in basso a sinistra: passi a sinistra dell'ostacolo"
+    },
+    {
+      "id": 92912,
+      "answer": "V",
+      "evidence": "passi a sinistra dell'ostacolo, cioè lo lasci alla tua destra"
+    },
+    {
+      "id": 92913,
+      "answer": "F",
+      "evidence": "Non sono svolte: non ti fanno girare a un incrocio"
+    },
+    {
+      "id": 92914,
+      "answer": "F",
+      "evidence": "passi a sinistra dell'ostacolo, cioè lo lasci alla tua destra"
+    },
+    {
+      "id": 92915,
+      "answer": "F",
+      "evidence": "Non sono svolte: non ti fanno girare a un incrocio | Per le svolte ci sono le frecce che puntano in alto."
+    },
+    {
+      "id": 92916,
+      "answer": "F",
+      "evidence": "Non sono svolte e non annunciano incroci: la strada prosegue."
+    },
+    {
+      "id": 92917,
+      "answer": "F",
+      "evidence": "La strada continua: solo, passi da un lato."
+    },
+    {
+      "id": 92918,
+      "answer": "V",
+      "evidence": "Segnale: Passaggio obbligatorio a destra (freccia obliqua verso il basso a destra). Ti obbliga a passare a destra dell'ostacolo, dell'isola di traffico, del salvagente o dello spartitraffico su cui è posto."
+    },
+    {
+      "id": 92919,
+      "answer": "V",
+      "evidence": "Ti obbliga a passare a destra dell'ostacolo, dell'isola di traffico"
+    },
+    {
+      "id": 92920,
+      "answer": "V",
+      "evidence": "Ti obbliga a passare a destra dell'ostacolo, dell'isola di traffico, del salvagente"
+    },
+    {
+      "id": 92921,
+      "answer": "V",
+      "evidence": "Valgono per ostacoli, cantieri, isole di traffico, salvagenti e spartitraffico. | Freccia in basso a destra: passi a destra dell'ostacolo"
+    },
+    {
+      "id": 92922,
+      "answer": "V",
+      "evidence": "del salvagente o dello spartitraffico su cui è posto"
+    },
+    {
+      "id": 92923,
+      "answer": "F",
+      "evidence": "non ti annunciano un incrocio, una curva, una discesa o una strada deformata"
+    },
+    {
+      "id": 92924,
+      "answer": "F",
+      "evidence": "non ti annunciano un incrocio, una curva, una discesa o una strada deformata"
+    },
+    {
+      "id": 92925,
+      "answer": "F",
+      "evidence": "Non sono svolte: non ti fanno girare a un incrocio"
+    },
+    {
+      "id": 92926,
+      "answer": "F",
+      "evidence": "Non sono svolte: non ti fanno girare a un incrocio"
+    },
+    {
+      "id": 92927,
+      "answer": "V",
+      "evidence": "Segnale: Passaggio obbligatorio a destra (freccia obliqua verso il basso a destra)."
+    },
+    {
+      "id": 92928,
+      "answer": "V",
+      "evidence": "Non puoi superarlo dalla parte sinistra."
+    },
+    {
+      "id": 92929,
+      "answer": "V",
+      "evidence": "Ti obbliga a passare a destra dell'ostacolo, dell'isola di traffico, del salvagente o dello spartitraffico su cui è posto."
+    },
+    {
+      "id": 92930,
+      "answer": "V",
+      "evidence": "passi a destra dell'ostacolo, cioè lo lasci alla tua sinistra"
+    },
+    {
+      "id": 92931,
+      "answer": "V",
+      "evidence": "Valgono per ostacoli, cantieri, isole di traffico, salvagenti e spartitraffico. | Freccia in basso a destra: passi a destra dell'ostacolo"
+    },
+    {
+      "id": 92932,
+      "answer": "F",
+      "evidence": "Non sono svolte: non ti fanno girare a un incrocio"
+    },
+    {
+      "id": 92933,
+      "answer": "F",
+      "evidence": "passi a destra dell'ostacolo, cioè lo lasci alla tua sinistra"
+    },
+    {
+      "id": 92934,
+      "answer": "F",
+      "evidence": "Non sono svolte: non ti fanno girare a un incrocio | Per le svolte ci sono le frecce che puntano in alto."
+    },
+    {
+      "id": 92935,
+      "answer": "F",
+      "evidence": "Non sono svolte e non annunciano incroci: la strada prosegue."
+    },
+    {
+      "id": 92936,
+      "answer": "F",
+      "evidence": "La strada continua: solo, passi da un lato."
+    },
+    {
+      "id": 92937,
+      "answer": "V",
+      "evidence": "puoi passare a destra o a sinistra dell'ostacolo, sono gli unici passaggi consentiti"
+    },
+    {
+      "id": 92938,
+      "answer": "V",
+      "evidence": "Valgono per ostacoli, cantieri, isole di traffico, salvagenti e spartitraffico. | Ti permette di passare da ambedue i lati dell'ostacolo."
+    },
+    {
+      "id": 92939,
+      "answer": "V",
+      "evidence": "Valgono per ostacoli, cantieri, isole di traffico, salvagenti e spartitraffico. | Ti permette di passare da ambedue i lati dell'ostacolo."
+    },
+    {
+      "id": 92940,
+      "answer": "V",
+      "evidence": "Valgono per ostacoli, cantieri, isole di traffico, salvagenti e spartitraffico. | Ti permette di passare da ambedue i lati dell'ostacolo."
+    },
+    {
+      "id": 92941,
+      "answer": "V",
+      "evidence": "Valgono per ostacoli, cantieri, isole di traffico, salvagenti e spartitraffico. | Ti permette di passare da ambedue i lati dell'ostacolo."
+    },
+    {
+      "id": 92942,
+      "answer": "V",
+      "evidence": "Segnale: Passaggi consentiti (due frecce oblique verso il basso, a destra e a sinistra). Ti permette di passare da ambedue i lati dell'ostacolo."
+    },
+    {
+      "id": 92943,
+      "answer": "F",
+      "evidence": "Non ti obbliga a svoltare, non vieta di proseguire"
+    },
+    {
+      "id": 92944,
+      "answer": "F",
+      "evidence": "Non ti obbliga a svoltare, non vieta di proseguire"
+    },
+    {
+      "id": 92945,
+      "answer": "F",
+      "evidence": "non ha bisogno di un segnale di rotatoria prima: nessuno di questi segnali lo ha"
+    },
+    {
+      "id": 92946,
+      "answer": "F",
+      "evidence": "Sono obblighi: né indicazioni né divieti."
+    },
+    {
+      "id": 92947,
+      "answer": "F",
+      "evidence": "Sono obblighi: né indicazioni né divieti."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

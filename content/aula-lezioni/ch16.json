@@ -1,0 +1,730 @@
+{
+  "chapterNumber": 16,
+  "title": "Fermata, sosta, arresto e partenza",
+  "generatedBy": "pipeline:claude-opus-5-5/aula-v1",
+  "slides": [
+    {
+      "id": "copertina",
+      "kind": "cover",
+      "title": "Fermata, sosta, arresto e partenza",
+      "text": "Come ti fermi, dove lasci il veicolo, dove è vietato, come scendi e riparti.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/085.gif",
+          "name": "Divieto di fermata"
+        },
+        {
+          "r2Key": "quiz/images/084.gif",
+          "name": "Divieto di sosta"
+        },
+        {
+          "r2Key": "quiz/images/086.gif",
+          "name": "Parcheggio"
+        }
+      ]
+    },
+    {
+      "id": "arresto-fermata-sosta",
+      "kind": "concept",
+      "title": "Arresto, fermata, sosta",
+      "points": [
+        "Arresto: lo impone la circolazione",
+        "Fermata: brevissima, resti presente e pronto",
+        "Sosta: prolungata, puoi allontanarti"
+      ],
+      "codes": [
+        "16004",
+        "16022",
+        "16010"
+      ],
+      "claims": [
+        "afs-arresto",
+        "afs-fermata",
+        "afs-fermata-presente",
+        "afs-sosta"
+      ]
+    },
+    {
+      "id": "dove-metti-il-veicolo",
+      "kind": "family",
+      "title": "Dove metti il veicolo",
+      "points": [
+        "Margine destro: vicino, parallelo, nel senso di marcia",
+        "Incrocio in città: niente sosta entro 5 m",
+        "Segnaletica diversa: vale quella"
+      ],
+      "scene": "scena:16-dove-sostare",
+      "codes": [
+        "16005",
+        "16006",
+        "16012"
+      ],
+      "claims": [
+        "dmv-margine",
+        "sc-incroci"
+      ]
+    },
+    {
+      "id": "fuori-citta-pedoni",
+      "kind": "family",
+      "title": "Fuori città, pedoni, senso unico",
+      "points": [
+        "Fuori città: fuori carreggiata, se possibile",
+        "Pedoni senza marciapiede: almeno un metro",
+        "Senso unico urbano: anche a sinistra, con spazio"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/240.gif",
+          "name": "Piazzola"
+        }
+      ],
+      "codes": [
+        "16005",
+        "16006",
+        "16012"
+      ],
+      "claims": [
+        "dmv-fuori",
+        "dmv-margine",
+        "sdp-senso-unico",
+        "dmv-piazzola-segnale"
+      ]
+    },
+    {
+      "id": "sosta-di-emergenza",
+      "kind": "family",
+      "title": "Sosta di emergenza",
+      "points": [
+        "Quando: avaria o malessere a bordo",
+        "Carreggiata: corsia di emergenza o prima piazzola",
+        "Durata: lo stretto necessario, massimo tre ore"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/553.gif",
+          "name": "Corsia di emergenza"
+        }
+      ],
+      "scene": "scena:16-piazzola",
+      "codes": [
+        "16004",
+        "16022",
+        "16010"
+      ],
+      "claims": [
+        "afs-emergenza",
+        "afs-autostrada",
+        "afs-tre-ore",
+        "afs-corsia-emergenza",
+        "dmv-piazzola-def",
+        "dmv-fuori"
+      ]
+    },
+    {
+      "id": "stalli-e-parcheggi",
+      "kind": "family",
+      "title": "Stalli e parcheggi",
+      "points": [
+        "Stalli: parcheggi dentro le strisce",
+        "Colori: bianco gratis, azzurro a pagamento, giallo riservato",
+        "Sosta a tempo: ora di inizio visibile"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/086.gif",
+          "name": "Parcheggio"
+        }
+      ],
+      "codes": [
+        "16001",
+        "16013"
+      ],
+      "claims": [
+        "sdp-stalli",
+        "sdp-colori",
+        "sdp-orario",
+        "sdp-parcheggio"
+      ]
+    },
+    {
+      "id": "spazi-invalidi",
+      "kind": "family",
+      "title": "Spazi per le persone invalide",
+      "points": [
+        "Stallo invalidi: strisce gialle, simbolo a terra",
+        "Accanto: spazio per aprire lo sportello",
+        "Spazi e scivoli per invalidi: sosta vietata"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/445.gif",
+          "name": "Stallo invalidi"
+        },
+        {
+          "r2Key": "quiz/images/091.gif",
+          "name": "Sosta per invalidi"
+        }
+      ],
+      "codes": [
+        "16017",
+        "16018",
+        "16019",
+        "16021",
+        "16001",
+        "16013"
+      ],
+      "claims": [
+        "sr-stallo-invalidi",
+        "sr-invalidi",
+        "sr-segnale-invalidi"
+      ]
+    },
+    {
+      "id": "divieto-sosta-fermata",
+      "kind": "family",
+      "title": "Divieto di sosta o di fermata",
+      "points": [
+        "Divieto di sosta: fermata consentita",
+        "Divieto di fermata, senza pannelli: né sosta né fermata",
+        "Passo carrabile: sosta vietata in permanenza"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/084.gif",
+          "name": "Divieto di sosta"
+        },
+        {
+          "r2Key": "quiz/images/085.gif",
+          "name": "Divieto di fermata"
+        },
+        {
+          "r2Key": "quiz/images/090.gif",
+          "name": "Passo carrabile"
+        }
+      ],
+      "codes": [
+        "16007",
+        "16008",
+        "16009"
+      ],
+      "claims": [
+        "fv-divieto-sosta",
+        "fv-fermata-def",
+        "fv-divieto-fermata",
+        "fv-passo-carrabile"
+      ]
+    },
+    {
+      "id": "curve-dossi-binari-gallerie",
+      "kind": "family",
+      "title": "Curve, dossi, binari, gallerie",
+      "points": [
+        "Dossi e curve: vietate fermata e sosta",
+        "Passaggi a livello e binari: vietate",
+        "Gallerie e sottovia: vietate, salvo segnali"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/002.gif",
+          "name": "Dosso"
+        },
+        {
+          "r2Key": "quiz/images/004.gif",
+          "name": "Curva a destra"
+        },
+        {
+          "r2Key": "quiz/images/008.gif",
+          "name": "Passaggio a livello"
+        },
+        {
+          "r2Key": "quiz/images/230.gif",
+          "name": "Galleria"
+        }
+      ],
+      "codes": [
+        "16014",
+        "16015",
+        "16016",
+        "16020",
+        "16007",
+        "16008",
+        "16009"
+      ],
+      "claims": [
+        "sc-dossi-curve",
+        "sc-pl",
+        "sc-gallerie",
+        "sc-segnale-dosso",
+        "sc-segnale-curva",
+        "sc-segnale-pl",
+        "sc-segnale-galleria"
+      ]
+    },
+    {
+      "id": "pedoni-ciclisti-segnali",
+      "kind": "family",
+      "title": "Fermata e sosta vietate",
+      "points": [
+        "Passaggi pedonali e piste ciclabili: no",
+        "Marciapiedi: no, salvo segnali",
+        "Vicino ai segnali: no, se li nascondi"
+      ],
+      "codes": [
+        "16014",
+        "16015",
+        "16016",
+        "16020",
+        "16007",
+        "16008",
+        "16009"
+      ],
+      "claims": [
+        "sc-pedoni",
+        "sc-segnali"
+      ]
+    },
+    {
+      "id": "sosta-vietata",
+      "kind": "family",
+      "title": "Qui è vietata la sosta",
+      "points": [
+        "Fermata bus non delimitata: entro 15 m",
+        "Seconda fila: vietata, salvo due ruote",
+        "Mercato, carico e scarico: nelle ore stabilite"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/546.gif",
+          "name": "Fermata del bus"
+        },
+        {
+          "r2Key": "quiz/images/272.gif",
+          "name": "Taxi"
+        }
+      ],
+      "codes": [
+        "16017",
+        "16018",
+        "16019",
+        "16021"
+      ],
+      "claims": [
+        "sr-bus",
+        "sr-fermata-bus",
+        "sr-taxi",
+        "sr-altri-veicoli",
+        "sr-mercato"
+      ]
+    },
+    {
+      "id": "veicolo-fermo",
+      "kind": "family",
+      "title": "Veicolo fermo in sicurezza",
+      "points": [
+        "Motore: spento durante la sosta",
+        "Condizionatore: non giustifica il motore acceso",
+        "Cautele: niente incidenti, niente uso senza consenso"
+      ],
+      "codes": [
+        "16002",
+        "16011",
+        "16023"
+      ],
+      "claims": [
+        "fs-motore",
+        "fs-clima",
+        "fs-cautele"
+      ]
+    },
+    {
+      "id": "aprire-la-portiera",
+      "kind": "family",
+      "title": "Aprire la portiera",
+      "points": [
+        "Prima di aprire: assicurati che non sia pericoloso",
+        "Scendere: senza intralcio per chi arriva",
+        "Portiere aperte: non lasciarle se intralciano"
+      ],
+      "scene": "scena:16-portiera",
+      "codes": [
+        "16002",
+        "16011",
+        "16023"
+      ],
+      "claims": [
+        "fs-porte"
+      ]
+    },
+    {
+      "id": "prima-di-partire",
+      "kind": "family",
+      "title": "Prima di partire",
+      "points": [
+        "Regolazioni: sedile, specchietti, cinture, poggiatesta",
+        "Documenti: carta di circolazione, patente, assicurazione",
+        "Cinture: in qualsiasi situazione di marcia"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/707.gif",
+          "name": "Spia cintura"
+        }
+      ],
+      "codes": [
+        "16003"
+      ],
+      "claims": [
+        "pg-regolazioni",
+        "pg-documenti",
+        "pg-cinture"
+      ]
+    },
+    {
+      "id": "le-3-cose-da-ricordare",
+      "kind": "recap",
+      "title": "Le 3 cose da ricordare",
+      "points": [
+        "Fermata: brevissima, resti presente e pronto",
+        "Sosta: margine destro salvo segnali, motore spento",
+        "Portiera: prima assicurati che non sia pericoloso"
+      ],
+      "claims": [
+        "afs-fermata",
+        "afs-fermata-presente",
+        "dmv-margine",
+        "fs-motore",
+        "fs-porte"
+      ]
+    },
+    {
+      "id": "quiz-in-classe",
+      "kind": "quiz",
+      "title": "Quiz in classe"
+    }
+  ],
+  "claims": [
+    {
+      "id": "afs-arresto",
+      "text": "L'arresto è l'interruzione della marcia del veicolo dovuta a esigenze della circolazione.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. a",
+      "quote": "per arresto si intende l'interruzione della marcia del veicolo dovuta ad esigenze della circolazione"
+    },
+    {
+      "id": "afs-fermata",
+      "text": "La fermata è la temporanea sospensione della marcia, anche dove la sosta non è ammessa, per far salire o scendere persone o per altre esigenze di brevissima durata.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. b",
+      "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata"
+    },
+    {
+      "id": "afs-fermata-presente",
+      "text": "La fermata non deve intralciare la circolazione e durante la fermata il conducente deve essere presente e pronto a ripartire.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. b",
+      "quote": "Durante la fermata, che non deve comunque arrecare intralcio alla circolazione, il conducente deve essere presente e pronto a riprendere la marcia"
+    },
+    {
+      "id": "afs-sosta",
+      "text": "La sosta è la sospensione della marcia protratta nel tempo, con la possibilità per il conducente di allontanarsi.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. c",
+      "quote": "per sosta si intende la sospensione della marcia del veicolo protratta nel tempo, con possibilità di allontanamento da parte del conducente"
+    },
+    {
+      "id": "dmv-margine",
+      "text": "Salvo diversa segnalazione, in fermata o in sosta il veicolo va messo il più vicino possibile al margine destro della carreggiata, parallelo a esso e nel senso di marcia; se non c'è il marciapiede rialzato si lascia ai pedoni uno spazio di almeno un metro.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 2",
+      "quote": "Salvo diversa segnalazione, ovvero nel caso previsto dal comma 4, in caso di fermata o di sosta il veicolo deve essere collocato il più vicino possibile al margine destro della carreggiata, parallelamente ad esso e secondo il senso di marcia. Qualora non esista marciapiede rialzato, deve essere lasciato uno spazio sufficiente per il transito dei pedoni, comunque non inferiore ad un metro."
+    },
+    {
+      "id": "sc-incroci",
+      "text": "Fuori dei centri abitati la fermata e la sosta sono vietate in corrispondenza e in prossimità delle aree di intersezione; nei centri abitati sono vietate sull'area di intersezione e a meno di 5 metri dal prolungamento del bordo più vicino della carreggiata trasversale, salvo diversa segnalazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. e, f",
+      "quote": "La fermata e la sosta sono vietate: … e) fuori dei centri abitati, sulla corrispondenza e in prossimità delle aree di intersezione; f) nei centri abitati, sulla corrispondenza delle aree di intersezione e in prossimità delle stesse a meno di 5 metri dal prolungamento del bordo più vicino della carreggiata trasversale, salvo diversa segnalazione"
+    },
+    {
+      "id": "dmv-fuori",
+      "text": "Fuori dei centri abitati i veicoli in sosta o in fermata vanno messi fuori della carreggiata, ma non sulle piste ciclabili né, salvo apposita segnalazione, sulle banchine; se è impossibile, si fermano o sostano il più vicino possibile al margine destro della carreggiata, parallelamente e nel senso di marcia.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 3",
+      "quote": "Fuori dei centri abitati, i veicoli in sosta o in fermata devono essere collocati fuori della carreggiata, ma non sulle piste per velocipedi né, salvo che sia appositamente segnalato, sulle banchine. In caso di impossibilità, la fermata e la sosta devono essere effettuate il più vicino possibile al margine destro della carreggiata, parallelamente ad esso e secondo il senso di marcia."
+    },
+    {
+      "id": "sdp-senso-unico",
+      "text": "Nelle strade urbane a senso unico la sosta è consentita anche lungo il margine sinistro, purché resti spazio per il transito di almeno una fila di veicoli e comunque non meno di tre metri di larghezza.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 4",
+      "quote": "Nelle strade urbane a senso unico di marcia la sosta è consentita anche lungo il margine sinistro della carreggiata, purché rimanga spazio sufficiente al transito almeno di una fila di veicoli e comunque non inferiore a tre metri di larghezza."
+    },
+    {
+      "id": "dmv-piazzola-segnale",
+      "text": "Il segnale piazzola indica che a lato della carreggiata c'è una piazzola per effettuare una fermata.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 17",
+      "quote": "Il segnale PIAZZOLA (figg. II.328 e II.329) indica l'esistenza di una piazzola a lato della carreggiata per effettuare una fermata."
+    },
+    {
+      "id": "afs-emergenza",
+      "text": "La sosta di emergenza è l'interruzione della marcia quando il veicolo è inutilizzabile per avaria o deve fermarsi per malessere fisico del conducente o di un passeggero.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. d",
+      "quote": "per sosta di emergenza si intende l'interruzione della marcia nel caso in cui il veicolo è inutilizzabile per avaria ovvero deve arrestarsi per malessere fisico del conducente o di un passeggero."
+    },
+    {
+      "id": "afs-autostrada",
+      "text": "Sulle carreggiate, sulle rampe e sugli svincoli è vietato sostare o fermarsi, salvo emergenze per malessere degli occupanti o inefficienza del veicolo; allora il veicolo va portato al più presto sulla corsia per la sosta di emergenza o, se manca, sulla prima piazzola.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 5",
+      "quote": "Sulle carreggiate, sulle rampe e sugli svincoli è vietato sostare o solo fermarsi, fuorché in situazioni d'emergenza dovute a malessere degli occupanti del veicolo o ad inefficienza del veicolo medesimo; in tali casi, il veicolo deve essere portato nel più breve tempo possibile sulla corsia per la sosta di emergenza o, mancando questa, sulla prima piazzola nel senso di marcia"
+    },
+    {
+      "id": "afs-tre-ore",
+      "text": "La sosta d'emergenza non deve superare il tempo strettamente necessario per superare l'emergenza e comunque non oltre tre ore.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 6",
+      "quote": "La sosta d'emergenza non deve eccedere il tempo strettamente necessario per superare l'emergenza stessa e non deve, comunque, protrarsi oltre le tre ore."
+    },
+    {
+      "id": "afs-corsia-emergenza",
+      "text": "La corsia di emergenza è la corsia accanto alla carreggiata destinata alle soste di emergenza e al transito dei veicoli di soccorso.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 15",
+      "quote": "CORSIA DI EMERGENZA: corsia, adiacente alla carreggiata, destinata alle soste di emergenza, al transito dei veicoli di soccorso"
+    },
+    {
+      "id": "dmv-piazzola-def",
+      "text": "La piazzola di sosta è una parte della strada, di lunghezza limitata, esterna alla banchina, destinata alla sosta dei veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 38",
+      "quote": "PIAZZOLA DI SOSTA: parte della strada, di lunghezza limitata, adiacente esternamente alla banchina, destinata alla sosta dei veicoli."
+    },
+    {
+      "id": "sdp-stalli",
+      "text": "Gli stalli di sosta sono delimitati da strisce sulla pavimentazione, e il veicolo va parcheggiato entro gli stalli.",
+      "source": "reg-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "La delimitazione degli stalli di sosta è effettuata mediante il tracciamento sulla pavimentazione di strisce … indicanti l'inizio, la fine o la suddivisione degli stalli entro i quali dovrà essere parcheggiato il veicolo."
+    },
+    {
+      "id": "sdp-colori",
+      "text": "Le strisce degli stalli sono bianche per la sosta non a pagamento, azzurre per la sosta a pagamento e gialle per la sosta riservata.",
+      "source": "reg-art-149",
+      "ref": "art. 149 c. 3",
+      "quote": "I colori delle strisce di delimitazione degli stalli di sosta sono: a) bianco per gli stalli di sosta non a pagamento; b) azzurro per gli stalli di sosta a pagamento; c) giallo per gli stalli di sosta riservati."
+    },
+    {
+      "id": "sdp-orario",
+      "text": "Dove la sosta è permessa per un tempo limitato, il conducente deve indicare in modo chiaramente visibile l'orario in cui la sosta è iniziata; dove c'è il dispositivo di controllo della durata della sosta, deve metterlo in funzione.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 6",
+      "quote": "Nei luoghi ove la sosta è permessa per un tempo limitato è fatto obbligo ai conducenti di segnalare, in modo chiaramente visibile, l'orario in cui la sosta ha avuto inizio. Ove esiste il dispositivo di controllo della durata della sosta è fatto obbligo di porlo in funzione."
+    },
+    {
+      "id": "sdp-parcheggio",
+      "text": "Il segnale parcheggio indica un'area organizzata o attrezzata per sostare per un tempo indeterminato, salvo diversa indicazione; i pannelli integrativi possono indicare limitazioni di tempo, tariffe dei parcheggi a pagamento e lo schema di disposizione dei veicoli.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. c",
+      "quote": "il segnale PARCHEGGIO (fig. II.76). Può essere usato per indicare un'area organizzata od attrezzata per sostare per un tempo indeterminato, salvo diversa indicazione. Il segnale può essere corredato da pannelli integrativi per indicare con valore prescrittivo: limitazioni di tempo, tariffe per i parcheggi a pagamento, lo schema di disposizione dei veicoli"
+    },
+    {
+      "id": "sr-stallo-invalidi",
+      "text": "Gli stalli di sosta riservati alle persone invalide sono delimitati da strisce gialle, hanno il loro simbolo sulla pavimentazione e accanto uno spazio libero per aprire lo sportello e salire e scendere dal veicolo.",
+      "source": "reg-art-149",
+      "ref": "art. 149 c. 5",
+      "quote": "Gli stalli di sosta riservati alle persone invalide devono essere delimitati da strisce gialle e contrassegnati sulla pavimentazione dall'apposito simbolo; devono, inoltre, essere affiancati da uno spazio libero necessario per consentire l'apertura dello sportello del veicolo nonché la manovra di entrata e di uscita dal veicolo"
+    },
+    {
+      "id": "sr-invalidi",
+      "text": "La sosta è vietata negli spazi riservati alla fermata o alla sosta dei veicoli per persone invalide e in corrispondenza degli scivoli o dei raccordi tra marciapiedi e carreggiata usati da quei veicoli.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. g",
+      "quote": "La sosta di un veicolo è inoltre vietata: … g) negli spazi riservati alla fermata o alla sosta dei veicoli per persone invalide di cui all'art. 188 e in corrispondenza degli scivoli o dei raccordi tra i marciapiedi, rampe o corridoi di transito e la carreggiata utilizzati dagli stessi veicoli"
+    },
+    {
+      "id": "sr-segnale-invalidi",
+      "text": "Le eccezioni permanenti al divieto di sosta, solo per i veicoli degli invalidi e per le ambulanze, si indicano con il segnale composito Sosta consentita a particolare categoria.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 2",
+      "quote": "Eccezioni permanenti al divieto di sosta - esclusivamente per i veicoli degli invalidi e per le ambulanze - sono indicate con il segnale composito di SOSTA CONSENTITA A PARTICOLARE CATEGORIA"
+    },
+    {
+      "id": "fv-divieto-sosta",
+      "text": "Il segnale divieto di sosta indica i luoghi dove è stato disposto il divieto di sosta dei veicoli.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. a",
+      "quote": "il segnale DIVIETO DI SOSTA (fig. II.74). Deve essere usato per indicare i luoghi dove è stato disposto il divieto di sosta dei veicoli"
+    },
+    {
+      "id": "fv-fermata-def",
+      "text": "La fermata è la temporanea sospensione della marcia, anche dove la sosta non è ammessa, per far salire o scendere persone o per altre esigenze di brevissima durata; non deve intralciare la circolazione.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. b",
+      "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata. Durante la fermata, che non deve comunque arrecare intralcio alla circolazione"
+    },
+    {
+      "id": "fv-divieto-fermata",
+      "text": "Il segnale divieto di fermata indica i luoghi dove, senza iscrizioni integrative, sono vietate in permanenza la sosta e la fermata e qualsiasi momentaneo arresto volontario del veicolo.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. b",
+      "quote": "il segnale DIVIETO DI FERMATA (fig. II.75). Deve essere usato per indicare i luoghi dove in assenza di iscrizioni integrative sono vietate in permanenza la sosta e la fermata e, comunque, qualsiasi momentaneo arresto volontario del veicolo."
+    },
+    {
+      "id": "fv-passo-carrabile",
+      "text": "Il segnale passo carrabile indica la zona di accesso dei veicoli alle proprietà laterali, dove vige in permanenza il divieto di sosta.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. e",
+      "quote": "il segnale PASSO CARRABILE (fig. II.78). Indica la zona per l'accesso dei veicoli alle proprietà laterali, in corrispondenza della quale vige , in permanenza, il divieto di sosta"
+    },
+    {
+      "id": "sc-dossi-curve",
+      "text": "La fermata e la sosta sono vietate sui dossi e nelle curve e, fuori dei centri abitati e sulle strade urbane di scorrimento, anche in loro prossimità.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. c",
+      "quote": "La fermata e la sosta sono vietate: … c) sui dossi e nelle curve e, fuori dei centri abitati e sulle strade urbane di scorrimento, anche in loro prossimità"
+    },
+    {
+      "id": "sc-pl",
+      "text": "La fermata e la sosta sono vietate in corrispondenza o in prossimità dei passaggi a livello e sui binari di linee ferroviarie o tranviarie, o così vicino ai binari da intralciarne la marcia.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. a",
+      "quote": "La fermata e la sosta sono vietate: a) in corrispondenza o in prossimità dei passaggi a livello e sui binari di linee ferroviarie o tramviarie o così vicino ad essi da intralciarne la marcia"
+    },
+    {
+      "id": "sc-gallerie",
+      "text": "La fermata e la sosta sono vietate nelle gallerie, nei sottovia, sotto i sovrapassaggi, sotto i fornici e i portici, salvo diversa segnalazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. b",
+      "quote": "La fermata e la sosta sono vietate: … b) nelle gallerie, nei sottovia, sotto i sovrapassaggi, sotto i fornici e i portici, salvo diversa segnalazione"
+    },
+    {
+      "id": "sc-segnale-dosso",
+      "text": "Il segnale Dosso presegnala un tratto della strada a gobba che limita la visibilità.",
+      "source": "reg-art-85",
+      "ref": "art. 85 c. 2",
+      "quote": "Il segnale DOSSO (fig. II.2) deve essere usato per presegnalare una anomalia altimetrica convessa della strada che limita la visibilità."
+    },
+    {
+      "id": "sc-segnale-curva",
+      "text": "Il segnale Curva a destra presegnala una curva pericolosa per com'è fatta la strada o per insufficiente visibilità.",
+      "source": "reg-art-86",
+      "ref": "art. 86 c. 1 lett. a",
+      "quote": "Per presegnalare una curva pericolosa, per caratteristiche planimetriche o per insufficiente visibilità, deve essere usato uno dei seguenti segnali: a) CURVA A DESTRA (fig. II.4)"
+    },
+    {
+      "id": "sc-segnale-pl",
+      "text": "Il segnale Passaggio a livello con barriere presegnala un attraversamento ferroviario con barriere o semibarriere.",
+      "source": "reg-art-87",
+      "ref": "art. 87 c. 1",
+      "quote": "Il segnale di PASSAGGIO A LIVELLO CON BARRIERE (fig. II.8) deve essere usato per presegnalare ogni attraversamento ferroviario munito di barriere o semibarriere."
+    },
+    {
+      "id": "sc-segnale-galleria",
+      "text": "Il segnale Galleria indica l'inizio di una galleria e ricorda le sue regole, tra cui il divieto di fermata e di sosta.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 10",
+      "quote": "Il segnale GALLERIA (fig. II.316) indica l'inizio di una galleria naturale o artificiale … Il segnale ricorda le norme di comportamento da osservare nelle gallerie, e cioè: … b) divieto di fermata e di sosta"
+    },
+    {
+      "id": "sc-pedoni",
+      "text": "La fermata e la sosta sono vietate sui passaggi e attraversamenti pedonali, sui passaggi per ciclisti, sulle piste ciclabili e ai loro sbocchi, e sui marciapiedi salvo diversa segnalazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. g, h",
+      "quote": "La fermata e la sosta sono vietate: … g) sui passaggi e attraversamenti pedonali e sui passaggi per ciclisti, nonché sulle piste ciclabili e agli sbocchi delle medesime; h) sui marciapiedi, salvo diversa segnalazione"
+    },
+    {
+      "id": "sc-segnali",
+      "text": "La fermata e la sosta sono vietate vicino e in corrispondenza di segnali verticali e semaforici in modo da nasconderli, in corrispondenza dei segnali orizzontali di preselezione e lungo le corsie di canalizzazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. d",
+      "quote": "La fermata e la sosta sono vietate: … d) in prossimità e in corrispondenza di segnali stradali verticali e semaforici in modo da occultarne la vista, nonché in corrispondenza dei segnali orizzontali di preselezione e lungo le corsie di canalizzazione"
+    },
+    {
+      "id": "sr-bus",
+      "text": "La sosta è vietata negli spazi riservati allo stazionamento e alla fermata di autobus, filobus e veicoli su rotaia e, se questi spazi non sono delimitati, a meno di 15 metri dal segnale di fermata; è vietata anche negli spazi riservati ai veicoli in servizio di piazza.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. d",
+      "quote": "La sosta di un veicolo è inoltre vietata: … d) negli spazi riservati allo stazionamento e alla fermata degli autobus, dei filobus e dei veicoli circolanti su rotaia e, ove questi non siano delimitati, a una distanza dal segnale di fermata inferiore a 15 m, nonché negli spazi riservati allo stazionamento dei veicoli in servizio di piazza"
+    },
+    {
+      "id": "sr-fermata-bus",
+      "text": "La fermata dei mezzi pubblici di linea è delimitata da una striscia gialla discontinua e da due strisce trasversali gialle continue; la prima e l'ultima parte possono avere una striscia gialla a zig zag; dentro c'è la scritta BUS, e nella zona di fermata la sosta è vietata.",
+      "source": "reg-art-151",
+      "ref": "art. 151 c. 1, 3, 4, 5",
+      "quote": "Le strisce di delimitazione della fermata dei veicoli in servizio di trasporto pubblico collettivo di linea sono costituite da una striscia longitudinale gialla discontinua … e da due strisce trasversali gialle continue … La prima e l'ultima parte possono essere evidenziate mediante tracciamento di una striscia gialla a zig zag … Sulla pavimentazione all'interno della zona di fermata deve essere apposta l'iscrizione BUS. … Nelle zone di fermata è vietata la sosta dei veicoli."
+    },
+    {
+      "id": "sr-taxi",
+      "text": "Il segnale Taxi indica un'area di sosta riservata alle autovetture in servizio pubblico, delimitata da strisce gialle con la scritta TAXI.",
+      "source": "reg-art-136",
+      "ref": "art. 136 c. 18",
+      "quote": "Il segnale TAXI (fig. II.375) indica l'ubicazione di un'area di sosta riservata alle autovetture in servizio pubblico. L'area è delimitata da strisce gialle, integrata da iscrizioni orizzontali \"TAXI\"."
+    },
+    {
+      "id": "sr-altri-veicoli",
+      "text": "La sosta è vietata dove impedisce di accedere a un altro veicolo regolarmente in sosta o di spostare veicoli in sosta, e in seconda fila, salvo che si tratti di veicoli a due ruote.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. b, c",
+      "quote": "La sosta di un veicolo è inoltre vietata: … b) dovunque venga impedito di accedere ad un altro veicolo regolarmente in sosta, oppure lo spostamento di veicoli in sosta; c) in seconda fila, salvo che si tratti di veicoli a due ruote"
+    },
+    {
+      "id": "sr-mercato",
+      "text": "La sosta è vietata sulle aree destinate al mercato e ai veicoli per il carico e lo scarico di cose, nelle ore stabilite, e sulle banchine, salvo diversa segnalazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. e, f",
+      "quote": "La sosta di un veicolo è inoltre vietata: … e) sulle aree destinate al mercato e ai veicoli per il carico e lo scarico di cose, nelle ore stabilite; f) sulle banchine, salvo diversa segnalazione"
+    },
+    {
+      "id": "fs-motore",
+      "text": "Durante la sosta il veicolo deve avere il motore spento.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 2",
+      "quote": "Durante la sosta, il veicolo deve avere il motore spento."
+    },
+    {
+      "id": "fs-clima",
+      "text": "È vietato tenere il motore acceso durante la sosta per far funzionare il condizionatore.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 7-bis",
+      "quote": "È fatto divieto di tenere il motore acceso, durante la sosta del veicolo, allo scopo di mantenere in funzione l'impianto di condizionamento d'aria nel veicolo stesso"
+    },
+    {
+      "id": "fs-cautele",
+      "text": "Durante la sosta e la fermata il conducente deve prendere le cautele opportune per evitare incidenti e impedire che altri usino il veicolo senza il suo consenso.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 4",
+      "quote": "Durante la sosta e la fermata il conducente deve adottare le opportune cautele atte a evitare incidenti ed impedire l'uso del veicolo senza il suo consenso."
+    },
+    {
+      "id": "fs-porte",
+      "text": "È vietato aprire le porte di un veicolo, scendere o lasciarle aperte senza essersi assicurati che ciò non costituisca pericolo o intralcio per gli altri utenti della strada.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 7",
+      "quote": "È fatto divieto a chiunque di aprire le porte di un veicolo, di discendere dallo stesso, nonché di lasciare aperte le porte, senza essersi assicurato che ciò non costituisca pericolo o intralcio per gli altri utenti della strada."
+    },
+    {
+      "id": "pg-regolazioni",
+      "text": "Per prepararsi a una guida sicura si regolano il sedile nella corretta posizione di guida, gli specchietti retrovisori, le cinture di sicurezza e l'eventuale poggiatesta.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punti 7.1.1-7.1.2",
+      "quote": "I candidati devono dimostrare di essere in grado di prepararsi ad una guida sicura, effettuando le operazioni seguenti: … regolazione del sedile nella corretta posizione di guida; … regolazione degli specchietti retrovisori, delle cinture di sicurezza e dell'eventuale poggiatesta"
+    },
+    {
+      "id": "pg-documenti",
+      "text": "Per circolare con un veicolo a motore il conducente deve avere con sé la carta di circolazione, la patente valida per la categoria del veicolo e il certificato di assicurazione obbligatoria.",
+      "source": "cds-art-180",
+      "ref": "art. 180 c. 1",
+      "quote": "Per poter circolare con veicoli a motore il conducente deve avere con sé i seguenti documenti: a) la carta di circolazione … b) la patente di guida valida per la corrispondente categoria del veicolo … d) il certificato di assicurazione obbligatoria."
+    },
+    {
+      "id": "pg-cinture",
+      "text": "Il conducente e i passeggeri dei veicoli delle categorie M1, N1, N2 e N3 muniti di cintura di sicurezza hanno l'obbligo di usarle in qualsiasi situazione di marcia.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 1",
+      "quote": "Il conducente e i passeggeri dei veicoli … e dei veicoli delle categorie M1, N1, N2 e N3, di cui all'articolo 47, comma 2, del presente codice, muniti di cintura di sicurezza, hanno l'obbligo di utilizzarle in qualsiasi situazione di marcia."
+    }
+  ]
+}

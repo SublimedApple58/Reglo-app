@@ -2,8 +2,8 @@
   "topicSlug": "discesa-e-salita",
   "chapterNumber": 2,
   "title": "Discesa pericolosa e salita ripida",
-  "generatedBy": "pipeline:claude-opus-5-5/bozza-v1",
-  "inputs": "Regolamento artt. 81, 84, 89; CdS art. 141 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; le domande ministeriali dei codici 02028–02030 per la condotta di guida senza norma. Nessuna spiegazione di terzi.",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 81, 84, 89; CdS art. 141 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 02028–02030 per la condotta di guida senza norma. Nessuna spiegazione di terzi.",
   "basis": "law",
   "programRefs": [
     {
@@ -17,106 +17,97 @@
       "quote": "fattori di rischio legati alle diverse condizioni della strada"
     }
   ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ds-pericolo",
+      "text": "I segnali di pericolo sono triangoli equilateri con un vertice verso l'alto.",
+      "source": "reg-art-84",
+      "ref": "art. 84 c. 1",
+      "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto."
+    },
+    {
+      "id": "ds-cosa",
+      "text": "I segnali discesa pericolosa e salita ripida annunciano un tratto che, nel senso di marcia, scende o sale con una pendenza pericolosa per fattori locali particolarmente sfavorevoli.",
+      "source": "reg-art-89",
+      "ref": "art. 89 c. 1",
+      "quote": "Il segnale di DISCESA PERICOLOSA (fig. II.15) o di SALITA RIPIDA (fig. II.16) deve essere utilizzato per presegnalare un tratto di strada con andamento rispettivamente discendente o ascendente secondo il senso di marcia, con pendenza tale da costituire pericolo in conseguenza di fattori locali particolarmente sfavorevoli."
+    },
+    {
+      "id": "ds-percento",
+      "text": "In tutti e due i segnali la pendenza è scritta in percentuale.",
+      "source": "reg-art-89",
+      "ref": "art. 89 c. 2",
+      "quote": "La pendenza, in ambedue i casi, deve essere espressa in percentuale."
+    },
+    {
+      "id": "ds-150",
+      "text": "Di norma i segnali di pericolo si mettono a 150 metri dal punto in cui inizia il pericolo.",
+      "source": "reg-art-81",
+      "ref": "art. 81 c. 7",
+      "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato."
+    },
+    {
+      "id": "ds-velocita",
+      "text": "Nelle forti discese il conducente deve regolare la velocità.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni e delle scuole o di altri luoghi frequentati da fanciulli indicati dagli appositi segnali, nelle forti discese"
+    }
+  ],
   "blocks": [
     {
       "type": "text",
-      "text": "Due segnali quasi uguali avvisano che la strada ha una pendenza forte: uno per la discesa, uno per la salita. Il numero con il simbolo % è la pendenza, non un limite di velocità."
-    },
-    {
-      "type": "rule",
-      "text": "Sono segnali di pericolo: hanno la forma di un triangolo equilatero con un vertice verso l'alto.",
-      "source": {
-        "source": "reg-art-84",
-        "ref": "Reg. art. 84 c. 1",
-        "quote": "I segnali di pericolo hanno forma di triangolo equilatero con un vertice diretto verso l'alto."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "I segnali discesa pericolosa e salita ripida presegnalano un tratto di strada che, nel senso di marcia, scende o sale con una pendenza tale da costituire pericolo per fattori locali particolarmente sfavorevoli.",
-      "source": {
-        "source": "reg-art-89",
-        "ref": "Reg. art. 89 c. 1",
-        "quote": "Il segnale di DISCESA PERICOLOSA (fig. II.15) o di SALITA RIPIDA (fig. II.16) deve essere utilizzato per presegnalare un tratto di strada con andamento rispettivamente discendente o ascendente secondo il senso di marcia, con pendenza tale da costituire pericolo in conseguenza di fattori locali particolarmente sfavorevoli."
-      }
-    },
-    {
-      "type": "rule",
-      "text": "In tutti e due i segnali la pendenza è scritta in percentuale.",
-      "source": {
-        "source": "reg-art-89",
-        "ref": "Reg. art. 89 c. 2",
-        "quote": "La pendenza, in ambedue i casi, deve essere espressa in percentuale."
-      }
-    },
-    {
-      "type": "text",
-      "text": "Quindi ognuno dei due segnali specifica la pendenza: quello di discesa specifica la pendenza della discesa, quello di salita la pendenza della salita. «10 %» non vuol dire che non si possono superare i 10 km/h."
-    },
-    {
-      "type": "rule",
-      "text": "Di norma i segnali di pericolo si mettono 150 metri prima del punto in cui inizia il pericolo.",
-      "source": {
-        "source": "reg-art-81",
-        "ref": "Reg. art. 81 c. 7",
-        "quote": "I segnali di pericolo devono essere installati, di norma, ad una distanza di 150 m dal punto di inizio del pericolo segnalato."
-      }
-    },
-    {
-      "type": "heading",
-      "text": "Discesa pericolosa"
+      "text": "Questi due triangoli ti avvisano che la strada scende o sale così tanto da essere pericolosa. Li trovi di norma 150 metri prima. Il numero con il % è la pendenza: 10% vuol dire circa 10 metri di dislivello ogni 100 metri di strada. Non è un limite di velocità."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/017.gif",
-      "name": "Discesa pericolosa"
-    },
-    {
-      "type": "text",
-      "text": "Come si riconosce: il triangolo nero scende da sinistra verso destra, nella direzione in cui leggi. Il segnale è messo prima di una discesa particolarmente pericolosa e ne indica la pendenza. Non parla di fondo dissestato, di curve o di salite."
-    },
-    {
-      "type": "rule",
-      "text": "Il conducente deve regolare la velocità nelle forti discese.",
-      "source": {
-        "source": "cds-art-141",
-        "ref": "CdS art. 141 c. 3",
-        "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni e delle scuole o di altri luoghi frequentati da fanciulli indicati dagli appositi segnali, nelle forti discese"
-      }
-    },
-    {
-      "type": "text",
-      "text": "In discesa il peso spinge il veicolo in avanti: per fermarsi serve più strada, cioè lo spazio di frenatura aumenta. Per questo il segnale chiede di moderare la velocità e di tenere una distanza di sicurezza maggiore, mai minore, per non tamponare chi va più piano davanti."
-    },
-    {
-      "type": "bullets",
-      "items": [
-        "Inserisci una marcia adeguatamente bassa: così il freno motore aiuta a frenare.",
-        "Non usare i freni in modo continuo o eccessivo: si surriscaldano e frenano meno. Regola la velocità con la marcia bassa.",
-        "Non scendere con la frizione abbassata (in folle): perdi il freno motore.",
-        "Con la strada bagnata il pericolo aumenta, non diminuisce: serve molta prudenza."
-      ]
-    },
-    {
-      "type": "quizTrap",
-      "text": "In discesa non si mette la marcia più alta per poi frenare con i freni, e non si frena di continuo «per salvare il cambio»: è il contrario, marcia bassa e freni usati poco."
-    },
-    {
-      "type": "heading",
-      "text": "Salita ripida"
+      "name": "Discesa pericolosa",
+      "explanation": "Ti avvisa che più avanti la strada scende con una pendenza pericolosa. Il numero con il % è la pendenza. Nelle forti discese regola la velocità."
     },
     {
       "type": "sign",
       "r2Key": "quiz/images/018.gif",
-      "name": "Salita ripida"
+      "name": "Salita ripida",
+      "explanation": "Ti avvisa che più avanti la strada sale con una pendenza pericolosa. Il numero con il % è la pendenza."
     },
     {
       "type": "text",
-      "text": "Come si riconosce: il triangolo nero sale da sinistra verso destra. Il segnale è messo prima di una salita ripida e ne specifica la pendenza. Va percorsa con prudenza e con una marcia adeguatamente bassa, mai con il pedale della frizione abbassato."
+      "text": "Per distinguerli leggi il disegno da sinistra a destra, come una riga di testo: nella discesa il nero scende, nella salita sale. Tutti e due ti dicono la pendenza del loro tratto. Non parlano di curve né di fondo dissestato."
     },
     {
-      "type": "quizTrap",
-      "text": "La salita ripida non indica una discesa, non annuncia curve strette e non è il tratto in cui aumenta lo spazio di frenatura: quello è la discesa pericolosa."
+      "type": "heading",
+      "text": "In discesa"
+    },
+    {
+      "type": "text",
+      "text": "In discesa il peso spinge l'auto in avanti e per fermarti ti serve più strada. Per questo rallenti e tieni più distanza da chi ti precede, mai meno: se va più piano di te, non lo tamponi. Con la strada bagnata serve ancora più prudenza."
+    },
+    {
+      "type": "text",
+      "text": "Prima di scendere metti una marcia bassa: il freno motore fa gran parte del lavoro. Usa i freni poco e non di continuo, perché si scaldano e frenano meno. Non scendere mai con la frizione premuta o in folle: perdi il freno motore."
+    },
+    {
+      "type": "heading",
+      "text": "In salita"
+    },
+    {
+      "type": "text",
+      "text": "La salita ripida la affronti con prudenza e con una marcia adeguatamente bassa, mai con la frizione premuta. Qui lo spazio per fermarti non si allunga: quello succede in discesa."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Il numero con il % è la pendenza, non la velocità massima.",
+        "In discesa: marcia bassa, freni usati poco, mai frizione premuta né folle.",
+        "In discesa tieni più distanza, non meno: lo spazio di frenata aumenta.",
+        "La pioggia rende la discesa più pericolosa, non meno."
+      ]
     }
   ]
 }

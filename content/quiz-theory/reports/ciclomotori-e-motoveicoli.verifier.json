@@ -1,0 +1,317 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:57:39.142Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 22426,
+    "outputTokens": 5195,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1789
+  },
+  "answers": [
+    {
+      "id": 91218,
+      "answer": "V",
+      "evidence": "Il ciclomotore ha due o tre ruote, un motore termico fino a 50 cm³ (o elettrico fino a 4 kW) e per costruzione arriva al massimo a 45 km/h"
+    },
+    {
+      "id": 91219,
+      "answer": "V",
+      "evidence": "Il ciclomotore ha due o tre ruote"
+    },
+    {
+      "id": 91220,
+      "answer": "V",
+      "evidence": "non tutti i veicoli a motore a due ruote sono ciclomotori"
+    },
+    {
+      "id": 91221,
+      "answer": "V",
+      "evidence": "un motore termico fino a 50 cm³ | Se supera anche uno solo di questi limiti non è più un ciclomotore ma un motoveicolo"
+    },
+    {
+      "id": 91222,
+      "answer": "V",
+      "evidence": "Tutti vanno a revisione periodica, ciclomotori compresi: la prima dopo quattro anni dall'immatricolazione, poi ogni due anni."
+    },
+    {
+      "id": 91223,
+      "answer": "F",
+      "evidence": "Il ciclomotore ha due o tre ruote"
+    },
+    {
+      "id": 91224,
+      "answer": "F",
+      "evidence": "La bici a pedalata assistita da 0,25 kW non è un ciclomotore."
+    },
+    {
+      "id": 91225,
+      "answer": "F",
+      "evidence": "Se supera anche uno solo di questi limiti non è più un ciclomotore ma un motoveicolo"
+    },
+    {
+      "id": 91226,
+      "answer": "F",
+      "evidence": "Il cambio non c'entra: può essere manuale o automatico."
+    },
+    {
+      "id": 91227,
+      "answer": "F",
+      "evidence": "45 km/h resta il suo limite su ogni strada, anche fuori dai centri abitati"
+    },
+    {
+      "id": 91228,
+      "answer": "F",
+      "evidence": "Revisione per tutti, ciclomotori compresi: dopo quattro anni, poi ogni due."
+    },
+    {
+      "id": 91229,
+      "answer": "V",
+      "evidence": "Il triciclo a motore ha tre ruote messe in modo simmetrico"
+    },
+    {
+      "id": 91230,
+      "answer": "V",
+      "evidence": "come la moto, supera i 50 cm³ o i 45 km/h"
+    },
+    {
+      "id": 91232,
+      "answer": "V",
+      "evidence": "Tutti vanno a revisione periodica, ciclomotori compresi: la prima dopo quattro anni dall'immatricolazione, poi ogni due anni."
+    },
+    {
+      "id": 91233,
+      "answer": "F",
+      "evidence": "Nessuno si guida senza patente."
+    },
+    {
+      "id": 91234,
+      "answer": "F",
+      "evidence": "La moto con il sidecar ha tre ruote ma asimmetriche: non è un triciclo."
+    },
+    {
+      "id": 91236,
+      "answer": "F",
+      "evidence": "Tutti vanno a revisione periodica, ciclomotori compresi"
+    },
+    {
+      "id": 91237,
+      "answer": "V",
+      "evidence": "se a benzina, hanno un motore fino a 50 cm³"
+    },
+    {
+      "id": 91240,
+      "answer": "V",
+      "evidence": "I quadricicli hanno quattro ruote ma non sono automobili."
+    },
+    {
+      "id": 91241,
+      "answer": "V",
+      "evidence": "Per la strada valgono come ciclomotori e si guidano con la patente AM."
+    },
+    {
+      "id": 91243,
+      "answer": "V",
+      "evidence": "Tutti vanno a revisione periodica, ciclomotori compresi"
+    },
+    {
+      "id": 91244,
+      "answer": "F",
+      "evidence": "per guidarli serve la patente B1 | Nessuno si guida senza patente."
+    },
+    {
+      "id": 91245,
+      "answer": "F",
+      "evidence": "non valgono come ciclomotori ma come tricicli"
+    },
+    {
+      "id": 91247,
+      "answer": "F",
+      "evidence": "Cambiare motore o scarico, o aumentare la cilindrata, per andare più forte non è consentito."
+    },
+    {
+      "id": 91248,
+      "answer": "F",
+      "evidence": "per guidarli serve la patente B1. Non basta la AM che si prende a 14 anni."
+    },
+    {
+      "id": 91249,
+      "answer": "F",
+      "evidence": "su un quadriciclo a manubrio con carrozzeria aperta il casco ci vuole"
+    },
+    {
+      "id": 91250,
+      "answer": "F",
+      "evidence": "Cambiare motore o scarico, o aumentare la cilindrata, per andare più forte non è consentito."
+    },
+    {
+      "id": 91251,
+      "answer": "F",
+      "evidence": "Cambiare motore o scarico, o aumentare la cilindrata, per andare più forte non è consentito."
+    },
+    {
+      "id": 91252,
+      "answer": "F",
+      "evidence": "Tutti vanno a revisione periodica, ciclomotori compresi"
+    },
+    {
+      "id": 91300,
+      "answer": "V",
+      "evidence": "Il motociclo è la moto: due ruote"
+    },
+    {
+      "id": 91301,
+      "answer": "V",
+      "evidence": "motore oltre i 50 cm³ o velocità oltre i 45 km/h"
+    },
+    {
+      "id": 91302,
+      "answer": "V",
+      "evidence": "Il ciclomotore non è un motociclo"
+    },
+    {
+      "id": 91303,
+      "answer": "V",
+      "evidence": "Può avere anche il cambio automatico."
+    },
+    {
+      "id": 91304,
+      "answer": "V",
+      "evidence": "Tutti vanno a revisione periodica, ciclomotori compresi: la prima dopo quattro anni dall'immatricolazione, poi ogni due anni."
+    },
+    {
+      "id": 91305,
+      "answer": "F",
+      "evidence": "non ogni veicolo a tre ruote è una moto: esistono anche i ciclomotori a tre ruote"
+    },
+    {
+      "id": 91306,
+      "answer": "F",
+      "evidence": "Il motociclo è la moto: due ruote"
+    },
+    {
+      "id": 91307,
+      "answer": "F",
+      "evidence": "Il ciclomotore non è un motociclo, e non lo è nemmeno la bicicletta."
+    },
+    {
+      "id": 91308,
+      "answer": "F",
+      "evidence": "Non c'è un tetto di 125 cm³"
+    },
+    {
+      "id": 91309,
+      "answer": "F",
+      "evidence": "motore oltre i 50 cm³ o velocità oltre i 45 km/h"
+    },
+    {
+      "id": 91310,
+      "answer": "F",
+      "evidence": "Per la strada valgono come ciclomotori e si guidano con la patente AM."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1014,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1015,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1016,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1017,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1018,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2006,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

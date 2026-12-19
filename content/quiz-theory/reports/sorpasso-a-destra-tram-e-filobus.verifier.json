@@ -1,0 +1,137 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:34:27.622Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 17274,
+    "outputTokens": 2634,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1076
+  },
+  "answers": [
+    {
+      "id": 96157,
+      "answer": "V",
+      "evidence": "dopo un sorpasso non sei obbligato a rientrare a destra se devi subito superare un altro veicolo: resti nella corsia di sinistra, purché non intralci chi arriva più veloce da dietro"
+    },
+    {
+      "id": 96158,
+      "answer": "V",
+      "evidence": "Sorpassi a destra quando chi ti precede ha messo la freccia per svoltare a sinistra e ha già cominciato la svolta"
+    },
+    {
+      "id": 96159,
+      "answer": "V",
+      "evidence": "Su una strada a senso unico sorpassi a destra anche chi ha segnalato che si ferma a sinistra e ha iniziato a farlo"
+    },
+    {
+      "id": 96160,
+      "answer": "V",
+      "evidence": "Su una strada a senso unico puoi passargli da entrambi i lati"
+    },
+    {
+      "id": 96161,
+      "answer": "V",
+      "evidence": "Con il salvagente puoi passare a destra"
+    },
+    {
+      "id": 96162,
+      "answer": "V",
+      "evidence": "senza salvagente a destra non passi"
+    },
+    {
+      "id": 96163,
+      "answer": "F",
+      "evidence": "Tram o filobus fermi per i passeggeri: a destra solo se c'è il salvagente"
+    },
+    {
+      "id": 96165,
+      "answer": "F",
+      "evidence": "In autostrada non si sorpassa a destra come regola"
+    },
+    {
+      "id": 96166,
+      "answer": "F",
+      "evidence": "E puoi sorpassare a sinistra chiunque, non solo chi svolta a destra"
+    },
+    {
+      "id": 96167,
+      "answer": "F",
+      "evidence": "Due o più corsie per senso: dopo un sorpasso puoi farne un altro senza rientrare, se non intralci"
+    },
+    {
+      "id": 96164,
+      "answer": "F",
+      "evidence": "Il sorpasso a destra non è sempre vietato"
+    },
+    {
+      "id": 96179,
+      "answer": "V",
+      "evidence": "Vale anche a un incrocio con il semaforo"
+    },
+    {
+      "id": 96216,
+      "answer": "F",
+      "evidence": "Una moto davanti non cambia niente: anche se a destra c'è spazio, la superi a sinistra"
+    },
+    {
+      "id": 96259,
+      "answer": "F",
+      "evidence": "senza salvagente a destra non passi"
+    },
+    {
+      "id": 96260,
+      "answer": "F",
+      "evidence": "e nemmeno solo perché la strada extraurbana è a senso unico"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

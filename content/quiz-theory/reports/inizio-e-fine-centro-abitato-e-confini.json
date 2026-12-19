@@ -1,0 +1,148 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "inizio-e-fine-centro-abitato-e-confini",
+  "checkedAt": "2026-12-18T22:10:10.257Z",
+  "blocksHash": "1e1be204597ba936b8a5e9c8a30d73c5df7869a40da604a9e00789cf7902c4db",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 37,
+    "total": 37,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 12,
+    "total": 12,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 8",
+        "quote": "CENTRO ABITATO: insieme di edifici, delimitato lungo le vie di accesso dagli appositi segnali di inizio e fine.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "ca-definizione"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-131",
+        "ref": "art. 131 c. 2 lett. a",
+        "quote": "I segnali di località si suddividono in: … a) obbligatori, che sono disposti all'inizio del centro abitato e devono essere a fondo bianco con cornice e lettere nere",
+        "textHash": "33ff2c55fd706a87bce8b7381ebcb5a51c84106708f1946ffa05f16f8b33f6fa",
+        "found": true,
+        "claim": "ca-inizio"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-131",
+        "ref": "art. 131 c. 5",
+        "quote": "Questi segnali devono essere posti all'inizio dell'abitato lungo tutte le strade dirette alla località segnalata.",
+        "textHash": "33ff2c55fd706a87bce8b7381ebcb5a51c84106708f1946ffa05f16f8b33f6fa",
+        "found": true,
+        "claim": "ca-tutte-strade"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-131",
+        "ref": "art. 131 c. 4",
+        "quote": "Il segnale di INIZIO CENTRO ABITATO (fig. II.273) ha valore anche per segnalare per i centri abitati il limite di velocità e il divieto dei segnali acustici, di cui rispettivamente agli articoli 142, comma 1, e 156, comma 3, del codice. Pertanto non è necessario aggiungere i due segnali di prescrizione di LIMITE DI VELOCITÀ e di DIVIETO DI SEGNALAZIONI ACUSTICHE.",
+        "textHash": "33ff2c55fd706a87bce8b7381ebcb5a51c84106708f1946ffa05f16f8b33f6fa",
+        "found": true,
+        "claim": "ca-limiti"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-142",
+        "ref": "art. 142 c. 1",
+        "quote": "ed i 50 km/h per le strade nei centri abitati, con la possibilità di elevare tale limite fino ad un massimo di 70 km/h per le strade urbane le cui caratteristiche costruttive e funzionali lo consentano, previa installazione degli appositi segnali",
+        "textHash": "6d0ab221540bc08911dd0abc19b709305168f8c33d3a0a7fe28ecda97580e6d5",
+        "found": true,
+        "claim": "ca-50"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-156",
+        "ref": "art. 156 c. 3",
+        "quote": "Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo.",
+        "textHash": "dec4eb76c63dcd3e45b2e140b66e77ceed3e08afd56370af69e6e08e2c768626",
+        "found": true,
+        "claim": "ca-clacson"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-131",
+        "ref": "art. 131 c. 6",
+        "quote": "Il segnale FINE CENTRO ABITATO (fig. II.274) è costituito dalla combinazione di un segnale di località sbarrato obliquamente in rosso e da un segnale di conferma recante i nomi di due o tre località successive, integrati dalle rispettive distanze in chilometri.",
+        "textHash": "33ff2c55fd706a87bce8b7381ebcb5a51c84106708f1946ffa05f16f8b33f6fa",
+        "found": true,
+        "claim": "ca-fine"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-131",
+        "ref": "art. 131 c. 6 lett. b-c",
+        "quote": "nella parte inferiore, con fondo blu e iscrizioni in bianco, le distanze espresse in chilometri delle località seguenti; … c) prima riga in alto il prossimo centro abitato",
+        "textHash": "33ff2c55fd706a87bce8b7381ebcb5a51c84106708f1946ffa05f16f8b33f6fa",
+        "found": true,
+        "claim": "ca-fine-righe"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-131",
+        "ref": "art. 131 c. 7",
+        "quote": "I segnali INIZIO E FINE REGIONE (fig. II.275) e INIZIO E FINE PROVINCIA (fig.II.276) sono a fondo verde o blu",
+        "textHash": "33ff2c55fd706a87bce8b7381ebcb5a51c84106708f1946ffa05f16f8b33f6fa",
+        "found": true,
+        "claim": "ca-provincia"
+      },
+      {
+        "index": 1009,
+        "source": "reg-art-123",
+        "ref": "art. 123 c. 2",
+        "quote": "Il segnale ALT - DOGANA (fig. II.96) deve essere posto per segnalare un varco doganale al quale è obbligatorio fermarsi. … Alle frontiere con i paesi aderenti alla Comunità Economica Europea il segnale va sostituito con quello riportato nelle figg. II.97/a e II.97/b.",
+        "textHash": "df0c561029266622c754b622f74692bd194174b7c28d563affa9aca519d4ee99",
+        "found": true,
+        "claim": "ca-dogana"
+      },
+      {
+        "index": 1010,
+        "source": "reg-art-123",
+        "ref": "art. 123 c. 3",
+        "quote": "Il segnale ALT - POLIZIA (fig. II.98) deve essere posto per segnalare un posto di blocco stradale istituito da organi di polizia al quale è obbligatorio fermarsi.",
+        "textHash": "df0c561029266622c754b622f74692bd194174b7c28d563affa9aca519d4ee99",
+        "found": true,
+        "claim": "ca-polizia"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 15,
+    "total": 15,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 25365,
+    "outputTokens": 4428,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1783
+  }
+}

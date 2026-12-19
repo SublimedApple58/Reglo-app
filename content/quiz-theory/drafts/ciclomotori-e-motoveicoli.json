@@ -1,0 +1,224 @@
+{
+  "topicSlug": "ciclomotori-e-motoveicoli",
+  "chapterNumber": 1,
+  "title": "Ciclomotori, motocicli, tricicli e quadricicli",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 47, 50, 52, 53, 80, 97, 116, 142, 171 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 01023, 01024, 01025, 01030. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "cm-ciclomotore",
+      "text": "I ciclomotori sono veicoli a motore a due o tre ruote, con motore fino a 50 cm³ se termico o fino a 4.000 watt se elettrico, capaci di andare su strada orizzontale fino a 45 km/h.",
+      "source": "cds-art-52",
+      "ref": "art. 52 c. 1",
+      "quote": "I ciclomotori sono veicoli a motore a due o tre ruote aventi le seguenti caratteristiche: … motore di cilindrata non superiore a 50 cm, se termico , o avente potenza non superiore a 4.000 watt, se ad alimentazione elettrica; … capacità di sviluppare su strada orizzontale una velocità fino a 45 Km/h"
+    },
+    {
+      "id": "cm-oltre-limite",
+      "text": "Se superano il limite di una delle caratteristiche del ciclomotore, questi veicoli sono considerati motoveicoli.",
+      "source": "cds-art-52",
+      "ref": "art. 52 c. 4",
+      "quote": "Detti veicoli, qualora superino il limite stabilito per una delle caratteristiche indicate nei commi 1 e 2, sono considerati motoveicoli."
+    },
+    {
+      "id": "cm-pedalata",
+      "text": "Sono considerate velocipedi le biciclette a pedalata assistita con motore ausiliario elettrico di potenza nominale continua massima di 0,25 kW, la cui alimentazione si riduce e si interrompe quando il veicolo raggiunge i 25 km/h.",
+      "source": "cds-art-50",
+      "ref": "art. 50 c. 1",
+      "quote": "sono altresì considerati velocipedi le biciclette a pedalata assistita, dotate di un motore ausiliario elettrico avente potenza nominale continua massima di 0,25 KW … la cui alimentazione è progressivamente ridotta ed infine interrotta quando il veicolo raggiunge i 25 km/h"
+    },
+    {
+      "id": "cm-45",
+      "text": "I ciclomotori non possono superare i 45 km/h.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 3 lett. a",
+      "quote": "Le seguenti categorie di veicoli non possono superare le velocità sottoindicate: … ciclomotori: 45 km/h"
+    },
+    {
+      "id": "cm-truccare",
+      "text": "Chi modifica un ciclomotore per aumentarne la velocità oltre i limiti è soggetto a sanzione.",
+      "source": "cds-art-97",
+      "ref": "art. 97 c. 5",
+      "quote": "Alla sanzione da € 845 a € 3.382 … soggetto chi effettua sui ciclomotori modifiche idonee ad aumentarne la velocità oltre i limiti previsti dall'articolo 52."
+    },
+    {
+      "id": "cm-motociclo",
+      "text": "I motoveicoli sono veicoli a motore a due, tre o quattro ruote; tra questi i motocicli sono veicoli a due ruote per il trasporto di non più di due persone, compreso il conducente.",
+      "source": "cds-art-53",
+      "ref": "art. 53 c. 1 lett. a",
+      "quote": "I motoveicoli sono veicoli a motore, a due, tre o quattro ruote, e si distinguono in: … motocicli: veicoli a due ruote destinati al trasporto di persone, in numero non superiore a due compreso il conducente"
+    },
+    {
+      "id": "cm-quad-moto",
+      "text": "Anche i quadricicli a motore, veicoli a quattro ruote, sono motoveicoli.",
+      "source": "cds-art-53",
+      "ref": "art. 53 c. 1 lett. h",
+      "quote": "I motoveicoli sono veicoli a motore, a due, tre o quattro ruote, e si distinguono in: … quadricicli a motore: veicoli a quattro ruote"
+    },
+    {
+      "id": "cm-patente-a",
+      "text": "La patente A abilita alla guida dei motocicli, veicoli a due ruote con motore oltre 50 cm³ se a combustione interna e/o velocità massima per costruzione oltre 45 km/h.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. d",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … d) A: 1) motocicli, ossia veicoli a due ruote, senza carrozzetta (categoria L3e) o con carrozzetta (categoria L4e), muniti di un motore con cilindrata superiore a 50 cm … se a combustione interna e/o aventi una velocità massima per costruzione superiore a 45 km/h"
+    },
+    {
+      "id": "cm-patente-a1",
+      "text": "La patente A1 abilita alla guida dei motocicli fino a 125 cm³ e dei tricicli fino a 15 kW.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. b",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … b) A1: … motocicli di cilindrata massima di 125 cm … tricicli di potenza non superiore a 15 kW"
+    },
+    {
+      "id": "cm-triciclo",
+      "text": "La categoria L5e comprende veicoli a tre ruote simmetriche con motore termico oltre 50 cc o velocità massima di costruzione oltre 45 km/h.",
+      "source": "cds-art-47",
+      "ref": "art. 47 c. 2 lett. a",
+      "quote": "categoria L5e: veicoli a tre ruote simmetriche rispetto all'asse longitudinale mediano, la cilindrata del cui motore (se si tratta di motore termico) supera i 50 cc o la cui velocità massima di costruzione (qualunque sia il sistema di propulsione) supera i 45 km/h"
+    },
+    {
+      "id": "cm-sidecar",
+      "text": "La categoria L4e comprende veicoli a tre ruote asimmetriche, costituiti da veicoli della categoria L3e dotati di sidecar.",
+      "source": "cds-art-47",
+      "ref": "art. 47 c. 2 lett. a",
+      "quote": "categoria L4e: veicoli a tre ruote asimmetriche rispetto all'asse longitudinale mediano, costituiti da veicoli di categoria L3e dotati di sidecar"
+    },
+    {
+      "id": "cm-patente",
+      "text": "Ciclomotori, motocicli, tricicli, quadricicli e autoveicoli non si possono guidare senza patente.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 1",
+      "quote": "Non si possono guidare ciclomotori, motocicli, tricicli, quadricicli e autoveicoli senza aver conseguito la patente di guida"
+    },
+    {
+      "id": "cm-quad-leggero",
+      "text": "I quadricicli leggeri hanno massa a vuoto fino a 350 kg, velocità massima per costruzione fino a 45 km/h e motore ad accensione comandata fino a 50 cm³, e seguono le prescrizioni tecniche dei ciclomotori a tre ruote.",
+      "source": "cds-art-47",
+      "ref": "art. 47 c. 2 lett. a",
+      "quote": "categoria L6e: quadricicli leggeri, la cui massa a vuoto è inferiore o pari a 350 kg … la cui velocità massima per costruzione è inferiore o uguale a 45 km/h e la cui cilindrata del motore è inferiore o pari a 50 cm … per i motori ad accensione comandata … Tali veicoli sono conformi alle prescrizioni tecniche applicabili ai ciclomotori a tre ruote della categoria L2e"
+    },
+    {
+      "id": "cm-quad-pesante",
+      "text": "I quadricicli diversi da quelli leggeri sono considerati come tricicli.",
+      "source": "cds-art-47",
+      "ref": "art. 47 c. 2 lett. a",
+      "quote": "categoria L7e: i quadricicli, diversi da quelli di cui alla categoria L6e … Tali veicoli sono considerati come tricicli"
+    },
+    {
+      "id": "cm-patente-am",
+      "text": "La patente AM abilita alla guida dei ciclomotori a due e tre ruote e dei quadricicli leggeri.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. a",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … a) AM: … ciclomotori a due ruote (categoria L1e) … veicoli a tre ruote (categoria L2e) … quadricicli leggeri la cui massa a vuoto è inferiore o pari a 350 kg (categoria L6e)"
+    },
+    {
+      "id": "cm-patente-b1",
+      "text": "La patente B1 abilita alla guida dei quadricicli diversi da quelli leggeri.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 3 lett. e",
+      "quote": "abilita alla guida dei veicoli per ciascuna di esse indicati … quadricicli leggeri la cui massa a vuoto è inferiore o pari a 350 kg (categoria L6e) … B1: quadricicli diversi da quelli di cui alla lettera a), numero 3)"
+    },
+    {
+      "id": "cm-casco",
+      "text": "Durante la marcia conducenti e passeggeri di ciclomotori e motoveicoli devono indossare e tenere allacciato un casco omologato.",
+      "source": "cds-art-171",
+      "ref": "art. 171 c. 1",
+      "quote": "Durante la marcia, ai conducenti e agli eventuali passeggeri di ciclomotori e motoveicoli è fatto obbligo di indossare e di tenere regolarmente allacciato un casco protettivo conforme ai tipi omologati"
+    },
+    {
+      "id": "cm-casco-esenti",
+      "text": "Sono esenti dal casco conducenti e passeggeri di ciclomotori e motoveicoli a tre o quattro ruote con carrozzeria chiusa.",
+      "source": "cds-art-171",
+      "ref": "art. 171 c. 1-bis",
+      "quote": "Sono esenti dall'obbligo di cui al comma 1 i conducenti e i passeggeri: … di ciclomotori e motoveicoli a tre o a quattro ruote dotati di carrozzeria chiusa"
+    },
+    {
+      "id": "cm-revisione",
+      "text": "Il Ministro stabilisce criteri, tempi e modalità della revisione delle categorie di veicoli a motore.",
+      "source": "cds-art-80",
+      "ref": "art. 80 c. 1",
+      "quote": "Il Ministro dei trasporti stabilisce, con propri decreti, i criteri, i tempi e le modalità per l'effettuazione della revisione generale o parziale delle categorie di veicoli a motore"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "I veicoli a motore più piccoli non si chiamano tutti allo stesso modo: conta quante ruote hanno, quanto è grande il motore e quanto vanno veloci. E il nome decide che patente ti serve e quanto puoi correre."
+    },
+    {
+      "type": "heading",
+      "text": "Il ciclomotore"
+    },
+    {
+      "type": "text",
+      "text": "Il ciclomotore ha due o tre ruote, un motore termico fino a 50 cm³ (o elettrico fino a 4 kW) e per costruzione arriva al massimo a 45 km/h. Il cambio non c'entra: può essere manuale o automatico. E 45 km/h resta il suo limite su ogni strada, anche fuori dai centri abitati."
+    },
+    {
+      "type": "text",
+      "text": "Se supera anche uno solo di questi limiti non è più un ciclomotore ma un motoveicolo: per questo non tutti i veicoli a motore a due ruote sono ciclomotori. La bici a pedalata assistita, con un motorino da 0,25 kW che smette di aiutarti a 25 km/h, resta una bicicletta. E truccarlo per andare più forte costa una multa salata."
+    },
+    {
+      "type": "heading",
+      "text": "Moto e tricicli"
+    },
+    {
+      "type": "text",
+      "text": "Il motociclo è la moto: due ruote, al massimo due persone compreso chi guida, motore oltre i 50 cm³ o velocità oltre i 45 km/h. Non c'è un tetto di 125 cm³: fino a 125 basta la patente A1, oltre servono la A2 o la A. Può avere anche il cambio automatico. Il ciclomotore non è un motociclo, e non lo è nemmeno la bicicletta."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/064.gif",
+      "name": "Transito vietato ai motocicli",
+      "explanation": "Vieta il transito ai motocicli, i motoveicoli a due ruote per non più di due persone, conducente compreso."
+    },
+    {
+      "type": "text",
+      "text": "Il triciclo a motore ha tre ruote messe in modo simmetrico e, come la moto, supera i 50 cm³ o i 45 km/h. La moto con il sidecar ha tre ruote ma asimmetriche: non è un triciclo. E non ogni veicolo a tre ruote è una moto: esistono anche i ciclomotori a tre ruote."
+    },
+    {
+      "type": "heading",
+      "text": "I quadricicli"
+    },
+    {
+      "type": "text",
+      "text": "I quadricicli hanno quattro ruote ma non sono automobili. Quelli leggeri pesano a vuoto fino a 350 kg, vanno al massimo a 45 km/h e, se a benzina, hanno un motore fino a 50 cm³. Per la strada valgono come ciclomotori e si guidano con la patente AM. Cambiare motore o scarico, o aumentare la cilindrata, per andare più forte non è consentito."
+    },
+    {
+      "type": "text",
+      "text": "I quadricicli non leggeri sono più pesanti e potenti: non valgono come ciclomotori ma come tricicli, e per guidarli serve la patente B1. Non basta la AM che si prende a 14 anni."
+    },
+    {
+      "type": "heading",
+      "text": "Patente, casco, revisione"
+    },
+    {
+      "type": "text",
+      "text": "Su ciclomotori e motoveicoli il casco omologato e allacciato lo mettono sia chi guida sia chi è trasportato. Non serve sui veicoli a tre o quattro ruote con carrozzeria chiusa: su un quadriciclo a manubrio con carrozzeria aperta il casco ci vuole."
+    },
+    {
+      "type": "text",
+      "text": "Tutti vanno a revisione periodica, ciclomotori compresi: la prima dopo quattro anni dall'immatricolazione, poi ogni due anni."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Ciclomotore: due o tre ruote, fino a 50 cm³ e 45 km/h su qualsiasi strada. Se supera un limite è un motoveicolo.",
+        "La bici a pedalata assistita da 0,25 kW non è un ciclomotore.",
+        "Quadriciclo leggero = come un ciclomotore, patente AM. Quadriciclo non leggero = come un triciclo, patente B1.",
+        "Nessuno si guida senza patente. Revisione per tutti, ciclomotori compresi: dopo quattro anni, poi ogni due."
+      ]
+    }
+  ]
+}

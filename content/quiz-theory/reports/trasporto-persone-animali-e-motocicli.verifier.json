@@ -1,0 +1,177 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:15:59.909Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 17053,
+    "outputTokens": 3072,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1145
+  },
+  "answers": [
+    {
+      "id": 96583,
+      "answer": "V",
+      "evidence": "I passeggeri si siedono in modo da non limitare i tuoi movimenti e da non toglierti la visibilità"
+    },
+    {
+      "id": 96584,
+      "answer": "V",
+      "evidence": "Il numero di posti del veicolo, cioè delle persone che puoi portare, è scritto sulla carta di circolazione"
+    },
+    {
+      "id": 96585,
+      "answer": "V",
+      "evidence": "Puoi portare un solo animale domestico libero nell'abitacolo, e solo se non ti ostacola e non rende pericolosa la guida"
+    },
+    {
+      "id": 96586,
+      "answer": "V",
+      "evidence": "Più animali li porti solo chiusi in una gabbia o in un contenitore, o nel vano dietro i sedili diviso da una rete o simili"
+    },
+    {
+      "id": 96587,
+      "answer": "F",
+      "evidence": "è scritto sulla carta di circolazione e comprende il conducente"
+    },
+    {
+      "id": 96588,
+      "answer": "F",
+      "evidence": "Un'autovettura ha al massimo nove posti, conducente compreso: non dieci"
+    },
+    {
+      "id": 96589,
+      "answer": "F",
+      "evidence": "Due cani tenuti al guinzaglio non bastano"
+    },
+    {
+      "id": 96591,
+      "answer": "V",
+      "evidence": "Sulla moto non porti bambini sotto i cinque anni"
+    },
+    {
+      "id": 96592,
+      "answer": "V",
+      "evidence": "La moto non traina altri veicoli e non si fa trainare, nemmeno da un'auto"
+    },
+    {
+      "id": 96593,
+      "answer": "V",
+      "evidence": "Gli oggetti vanno fissati bene"
+    },
+    {
+      "id": 96594,
+      "answer": "V",
+      "evidence": "non devono toglierti visibilità"
+    },
+    {
+      "id": 96595,
+      "answer": "F",
+      "evidence": "Il passeggero non deve per forza essere maggiorenne"
+    },
+    {
+      "id": 96596,
+      "answer": "F",
+      "evidence": "non si fa trainare, nemmeno da un'auto"
+    },
+    {
+      "id": 96726,
+      "answer": "V",
+      "evidence": "Il numero di posti del veicolo, cioè delle persone che puoi portare, è scritto sulla carta di circolazione"
+    },
+    {
+      "id": 96727,
+      "answer": "V",
+      "evidence": "Il numero di posti del veicolo, cioè delle persone che puoi portare, è scritto sulla carta di circolazione"
+    },
+    {
+      "id": 96729,
+      "answer": "V",
+      "evidence": "Un'autovettura ha al massimo nove posti, conducente compreso"
+    },
+    {
+      "id": 96730,
+      "answer": "V",
+      "evidence": "Un'autovettura ha al massimo nove posti, conducente compreso"
+    },
+    {
+      "id": 96731,
+      "answer": "F",
+      "evidence": "Per moto e autocarri non c'è un numero uguale per tutti: lo dice la carta di circolazione"
+    },
+    {
+      "id": 96732,
+      "answer": "F",
+      "evidence": "non dieci, e non un massimo di quattro"
+    },
+    {
+      "id": 96733,
+      "answer": "F",
+      "evidence": "Per moto e autocarri non c'è un numero uguale per tutti: lo dice la carta di circolazione"
+    },
+    {
+      "id": 96734,
+      "answer": "F",
+      "evidence": "è scritto sulla carta di circolazione e comprende il conducente"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

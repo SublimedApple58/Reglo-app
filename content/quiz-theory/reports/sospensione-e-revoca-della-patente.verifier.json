@@ -1,0 +1,212 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:33:54.744Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 13462,
+    "outputTokens": 2755,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0945
+  },
+  "answers": [
+    {
+      "id": 97279,
+      "answer": "V",
+      "evidence": "guidare mentre la patente è sospesa"
+    },
+    {
+      "id": 97280,
+      "answer": "V",
+      "evidence": "in autostrada fare inversione a U o percorrere la carreggiata contromano"
+    },
+    {
+      "id": 97281,
+      "answer": "V",
+      "evidence": "se perdi per sempre i requisiti fisici o psichici per guidare"
+    },
+    {
+      "id": 97282,
+      "answer": "V",
+      "evidence": "se perdi per sempre i requisiti fisici o psichici per guidare"
+    },
+    {
+      "id": 97283,
+      "answer": "V",
+      "evidence": "se sostituisci la tua patente con una rilasciata da uno Stato estero"
+    },
+    {
+      "id": 97284,
+      "answer": "V",
+      "evidence": "se alla revisione risulti non più idoneo"
+    },
+    {
+      "id": 97286,
+      "answer": "F",
+      "evidence": "niente sospensione e niente revoca. Per esempio dimenticare la patente a casa"
+    },
+    {
+      "id": 97287,
+      "answer": "F",
+      "evidence": "Se perdi i requisiti fisici solo per un periodo, non c'è revoca."
+    },
+    {
+      "id": 97288,
+      "answer": "F",
+      "evidence": "Anche guidare senza le lenti che ti sono prescritte"
+    },
+    {
+      "id": 97290,
+      "answer": "F",
+      "evidence": "guidare l'auto intestata a un'altra persona senza una sua dichiarazione scritta, non porta alla revoca"
+    },
+    {
+      "id": 97291,
+      "answer": "V",
+      "evidence": "è una sanzione accessoria, che si aggiunge alla multa per la violazione di alcune norme del codice"
+    },
+    {
+      "id": 97292,
+      "answer": "V",
+      "evidence": "se da neopatentato non rispetti i limiti di velocità e di potenza dei primi tre anni"
+    },
+    {
+      "id": 97294,
+      "answer": "V",
+      "evidence": "se superi i limiti di velocità di oltre 40 km/h"
+    },
+    {
+      "id": 97295,
+      "answer": "V",
+      "evidence": "in autostrada viaggi sulla corsia di emergenza quando non ti serve per fermarti o ripartire"
+    },
+    {
+      "id": 97297,
+      "answer": "V",
+      "evidence": "se guidi in stato di ebbrezza"
+    },
+    {
+      "id": 97298,
+      "answer": "V",
+      "evidence": "se rifiuti il controllo dell'alcol"
+    },
+    {
+      "id": 97299,
+      "answer": "V",
+      "evidence": "scappi senza soccorrere chi hai investito"
+    },
+    {
+      "id": 97300,
+      "answer": "V",
+      "evidence": "se circoli con un veicolo sotto sequestro"
+    },
+    {
+      "id": 97301,
+      "answer": "V",
+      "evidence": "se falsifichi i documenti dell'assicurazione"
+    },
+    {
+      "id": 97302,
+      "answer": "F",
+      "evidence": "Chi guida con la patente sospesa non riceve un'altra sospensione: va incontro alla revoca."
+    },
+    {
+      "id": 97303,
+      "answer": "F",
+      "evidence": "Requisiti persi per sempre, fisici o psichici: revoca."
+    },
+    {
+      "id": 97307,
+      "answer": "F",
+      "evidence": "niente sospensione e niente revoca. Per esempio dimenticare la patente a casa"
+    },
+    {
+      "id": 97308,
+      "answer": "F",
+      "evidence": "averla rovinata o illeggibile"
+    },
+    {
+      "id": 97309,
+      "answer": "F",
+      "evidence": "non avere con te il triangolo quando un agente lo chiede"
+    },
+    {
+      "id": 97310,
+      "answer": "F",
+      "evidence": "Se mancano per sempre, anche quelli morali, non si parla di sospensione."
+    },
+    {
+      "id": 97311,
+      "answer": "F",
+      "evidence": "lasciare l'auto nel posto riservato ai disabili"
+    },
+    {
+      "id": 97312,
+      "answer": "F",
+      "evidence": "non pagare il bollo"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

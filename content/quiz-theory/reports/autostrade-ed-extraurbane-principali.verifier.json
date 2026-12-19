@@ -1,0 +1,232 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T19:54:41.136Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 19245,
+    "outputTokens": 4160,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1461
+  },
+  "answers": [
+    {
+      "id": 91025,
+      "answer": "V",
+      "evidence": "carreggiate separate da uno spartitraffico che non si attraversa"
+    },
+    {
+      "id": 91026,
+      "answer": "V",
+      "evidence": "Lungo la strada trovi aree di servizio e di sosta."
+    },
+    {
+      "id": 91027,
+      "answer": "V",
+      "evidence": "Su nessuna delle due ci sono incroci a raso"
+    },
+    {
+      "id": 91028,
+      "answer": "V",
+      "evidence": "un cartello di inizio e uno di fine"
+    },
+    {
+      "id": 91029,
+      "answer": "V",
+      "evidence": "Sono strade riservate ad alcuni veicoli a motore"
+    },
+    {
+      "id": 91030,
+      "answer": "V",
+      "evidence": "con incroci a livelli sfalsati fatti di cavalcavia, sottopassi e rampe"
+    },
+    {
+      "id": 91031,
+      "answer": "V",
+      "evidence": "Entri con la corsia di accelerazione"
+    },
+    {
+      "id": 91032,
+      "answer": "F",
+      "evidence": "Sulla extraurbana principale quindi non vai a 130."
+    },
+    {
+      "id": 91033,
+      "answer": "F",
+      "evidence": "quelli delle extraurbane principali blu"
+    },
+    {
+      "id": 91035,
+      "answer": "F",
+      "evidence": "130 km/h in autostrada, 110 km/h sulla extraurbana principale"
+    },
+    {
+      "id": 91036,
+      "answer": "F",
+      "evidence": "Ciclomotori, quadricicli leggeri e macchine agricole non entrano"
+    },
+    {
+      "id": 91037,
+      "answer": "F",
+      "evidence": "almeno due corsie per ogni senso"
+    },
+    {
+      "id": 91038,
+      "answer": "F",
+      "evidence": "Ciclomotori, quadricicli leggeri e macchine agricole non entrano"
+    },
+    {
+      "id": 91039,
+      "answer": "F",
+      "evidence": "Curve, salite e dossi ci sono, come su ogni strada."
+    },
+    {
+      "id": 91120,
+      "answer": "V",
+      "evidence": "Su nessuna delle due ci sono incroci a raso"
+    },
+    {
+      "id": 91121,
+      "answer": "V",
+      "evidence": "Entri con la corsia di accelerazione ed esci con quella di decelerazione."
+    },
+    {
+      "id": 91122,
+      "answer": "V",
+      "evidence": "carreggiate separate da uno spartitraffico che non si attraversa"
+    },
+    {
+      "id": 91123,
+      "answer": "V",
+      "evidence": "le moto da 150 cc in su sì"
+    },
+    {
+      "id": 91124,
+      "answer": "V",
+      "evidence": "Ciclomotori, quadricicli leggeri e macchine agricole non entrano"
+    },
+    {
+      "id": 91125,
+      "answer": "V",
+      "evidence": "Sono strade riservate ad alcuni veicoli a motore"
+    },
+    {
+      "id": 91126,
+      "answer": "V",
+      "evidence": "ed esci con quella di decelerazione"
+    },
+    {
+      "id": 91127,
+      "answer": "V",
+      "evidence": "L'autostrada è recintata lungo tutto il percorso"
+    },
+    {
+      "id": 91128,
+      "answer": "F",
+      "evidence": "ma non solo alle auto: entrano anche autobus, camion e le moto da 150 cc in su"
+    },
+    {
+      "id": 91129,
+      "answer": "F",
+      "evidence": "Non entrano bici, ciclomotori, moto più piccole"
+    },
+    {
+      "id": 91130,
+      "answer": "F",
+      "evidence": "Piste ciclabili, ovviamente, non ce ne sono."
+    },
+    {
+      "id": 91131,
+      "answer": "F",
+      "evidence": "Non entrano bici, ciclomotori, moto più piccole"
+    },
+    {
+      "id": 91132,
+      "answer": "F",
+      "evidence": "entrano anche autobus, camion e le moto da 150 cc in su"
+    },
+    {
+      "id": 91133,
+      "answer": "F",
+      "evidence": "Non entrano bici, ciclomotori, moto più piccole"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

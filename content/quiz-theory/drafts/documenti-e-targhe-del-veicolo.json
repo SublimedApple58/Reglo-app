@@ -1,0 +1,164 @@
+{
+  "topicSlug": "documenti-e-targhe-del-veicolo",
+  "chapterNumber": 20,
+  "title": "Documenti e targhe del veicolo",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 93, 100, 116, 122, 72, 162 e 180 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 20001, 20002 e 20003 per i documenti che non servono e la cura delle targhe (condotta senza norma). Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "dt-patente",
+      "text": "Non si possono guidare ciclomotori, motocicli, tricicli, quadricicli e autoveicoli senza aver conseguito la patente di guida.",
+      "source": "cds-art-116",
+      "ref": "art. 116 c. 1",
+      "quote": "Non si possono guidare ciclomotori, motocicli, tricicli, quadricicli e autoveicoli senza aver conseguito la patente di guida"
+    },
+    {
+      "id": "dt-immatricolati",
+      "text": "Autoveicoli, motoveicoli e rimorchi, per circolare, devono avere la carta di circolazione ed essere immatricolati.",
+      "source": "cds-art-93",
+      "ref": "art. 93 c. 1",
+      "quote": "Gli autoveicoli, i motoveicoli e i rimorchi per circolare devono essere muniti di una carta di circolazione e immatricolati presso il Dipartimento per i trasporti terrestri."
+    },
+    {
+      "id": "dt-intestata",
+      "text": "La carta di circolazione viene intestata a chi si dichiara proprietario del veicolo.",
+      "source": "cds-art-93",
+      "ref": "art. 93 c. 2",
+      "quote": "rilascia la carta di circolazione intestandola a chi si dichiara proprietario del veicolo"
+    },
+    {
+      "id": "dt-a-bordo",
+      "text": "Per circolare con un veicolo a motore il conducente deve avere con sé la carta di circolazione, la patente valida per la categoria del veicolo e il certificato di assicurazione obbligatoria.",
+      "source": "cds-art-180",
+      "ref": "art. 180 c. 1",
+      "quote": "Per poter circolare con veicoli a motore il conducente deve avere con sé i seguenti documenti: a) la carta di circolazione … b) la patente di guida valida per la corrispondente categoria del veicolo … d) il certificato di assicurazione obbligatoria."
+    },
+    {
+      "id": "dt-prova",
+      "text": "Quando il veicolo è in circolazione di prova, il conducente deve avere con sé la relativa autorizzazione.",
+      "source": "cds-art-180",
+      "ref": "art. 180 c. 4",
+      "quote": "quando il veicolo sia in circolazione di prova, il conducente deve avere con sé la relativa autorizzazione"
+    },
+    {
+      "id": "dt-triangolo",
+      "text": "Gli autoveicoli devono essere equipaggiati con il segnale mobile di pericolo.",
+      "source": "cds-art-72",
+      "ref": "art. 72 c. 2 lett. b",
+      "quote": "Gli autoveicoli devono altresì essere equipaggiati con: … segnale mobile di pericolo di cui all'art. 162"
+    },
+    {
+      "id": "dt-triangolare",
+      "text": "Il segnale mobile di pericolo ha forma triangolare.",
+      "source": "cds-art-162",
+      "ref": "art. 162 c. 2",
+      "quote": "Il segnale mobile di pericolo è di forma triangolare"
+    },
+    {
+      "id": "dt-targhe",
+      "text": "Gli autoveicoli hanno una targa davanti e una dietro, i motoveicoli e i rimorchi una targa dietro, con i dati di immatricolazione.",
+      "source": "cds-art-100",
+      "ref": "art. 100 cc. 1-3",
+      "quote": "Gli autoveicoli devono essere muniti, anteriormente e posteriormente, di una targa contenente i dati di immatricolazione. 2. I motoveicoli devono essere muniti posteriormente di una targa contenente i dati di immatricolazione. 3. I rimorchi devono essere muniti di una targa posteriore contenente i dati di immatricolazione."
+    },
+    {
+      "id": "dt-leggibilita",
+      "text": "Il regolamento stabilisce per le targhe la collocazione, le modalità di installazione e le caratteristiche di leggibilità.",
+      "source": "cds-art-100",
+      "ref": "art. 100 c. 9",
+      "quote": "Il regolamento stabilisce per le targhe di cui al presente articolo: … la collocazione e le modalità di installazione; … di leggibilità"
+    },
+    {
+      "id": "dt-equivoco",
+      "text": "Su autoveicoli, motoveicoli e rimorchi è vietato mettere iscrizioni, distintivi o sigle che possano creare equivoco nell'identificazione del veicolo.",
+      "source": "cds-art-100",
+      "ref": "art. 100 c. 10",
+      "quote": "Sugli autoveicoli, motoveicoli e rimorchi è vietato apporre iscrizioni, distintivi o sigle che possano creare equivoco nella identificazione del veicolo."
+    },
+    {
+      "id": "dt-contraffatta",
+      "text": "Chi circola con una targa non propria o contraffatta paga una sanzione amministrativa.",
+      "source": "cds-art-100",
+      "ref": "art. 100 c. 12",
+      "quote": "Chiunque circola con un veicolo munito di targa non propria o contraffatta è punito con la sanzione amministrativa"
+    },
+    {
+      "id": "dt-manomesse",
+      "text": "Chi falsifica, manomette o altera le targhe, o usa targhe manomesse, falsificate o alterate, è punito secondo il codice penale.",
+      "source": "cds-art-100",
+      "ref": "art. 100 c. 14",
+      "quote": "Chiunque falsifica, manomette o altera targhe automobilistiche ovvero usa targhe manomesse, falsificate o alterate è punito ai sensi del codice penale."
+    },
+    {
+      "id": "dt-p",
+      "text": "Gli autoveicoli per le esercitazioni e gli esami di guida portano contrassegni con la lettera «P»; sui veicoli delle autoscuole c'è al suo posto la scritta «scuola guida».",
+      "source": "cds-art-122",
+      "ref": "art. 122 c. 4",
+      "quote": "Gli autoveicoli per le esercitazioni e gli esami di guida devono essere muniti di appositi contrassegni recanti la lettera alfabetica \"P\". Tale contrassegno è sostituito per i veicoli delle autoscuole con la scritta \"scuola guida\"."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Prima di mettere in moto, controlla due cose: tu e l'auto. Tu devi avere la patente per quel tipo di veicolo, altrimenti non guidi. L'auto deve essere immatricolata, avere la carta di circolazione e le targhe. Tra le dotazioni c'è anche il triangolo, il segnale mobile di pericolo."
+    },
+    {
+      "type": "heading",
+      "text": "I documenti a bordo"
+    },
+    {
+      "type": "text",
+      "text": "Quando guidi porti con te tre documenti: la carta di circolazione, la patente valida per la categoria del veicolo e il certificato dell'assicurazione obbligatoria. Basta quella: la polizza kasko è una scelta in più, non serve per circolare."
+    },
+    {
+      "type": "text",
+      "text": "Non ti servono la ricevuta del bollo né il certificato di proprietà. Anche se la garanzia del costruttore è scaduta, l'auto circola. La carta di circolazione è intestata al proprietario, ma puoi guidare un'auto non tua, per esempio quella dei tuoi genitori."
+    },
+    {
+      "type": "text",
+      "text": "Con la targa prova si circola: in quel caso porti con te anche la sua autorizzazione."
+    },
+    {
+      "type": "heading",
+      "text": "Le targhe"
+    },
+    {
+      "type": "text",
+      "text": "L'auto ha due targhe, una davanti e una dietro; la moto e il rimorchio ne hanno una, dietro. Sulla targa ci sono i dati di immatricolazione: è da lì che si risale al veicolo e, attraverso la carta di circolazione, a chi ne è intestatario."
+    },
+    {
+      "type": "text",
+      "text": "La targa va fissata bene, al suo posto, e deve restare leggibile: tienila pulita e non piegarla per farla stare meglio sul supporto. Sull'auto niente scritte o sigle che confondano chi deve riconoscerla. Chi circola con una targa non sua o contraffatta prende una multa salata; manometterla o falsificarla è un reato."
+    },
+    {
+      "type": "heading",
+      "text": "L'auto di chi impara"
+    },
+    {
+      "type": "text",
+      "text": "L'auto con cui ti eserciti o fai l'esame di guida porta i contrassegni con la lettera P, di principiante, ben visibili davanti e dietro. Sulle auto dell'autoscuola al posto della P c'è la scritta «scuola guida»."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "A bordo: patente giusta, carta di circolazione, assicurazione obbligatoria. Bollo, certificato di proprietà, garanzia e kasko non servono per circolare.",
+        "Senza immatricolazione l'auto non circola; con la targa prova sì, con la sua autorizzazione.",
+        "Targhe ben fissate, pulite e leggibili: mai piegate né manomesse.",
+        "Il triangolo fa parte della dotazione obbligatoria dell'auto."
+      ]
+    }
+  ]
+}

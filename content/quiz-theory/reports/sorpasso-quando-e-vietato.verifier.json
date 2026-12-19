@@ -1,0 +1,297 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:36:46.319Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 29742,
+    "outputTokens": 4111,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1897
+  },
+  "answers": [
+    {
+      "id": 96168,
+      "answer": "V",
+      "evidence": "Su una strada a doppio senso con una corsia per senso non sorpassi vicino o dentro una curva o un dosso"
+    },
+    {
+      "id": 96169,
+      "answer": "V",
+      "evidence": "Su una strada a doppio senso con una corsia per senso non sorpassi vicino o dentro una curva o un dosso"
+    },
+    {
+      "id": 96170,
+      "answer": "V",
+      "evidence": "né quando la visibilità è scarsa"
+    },
+    {
+      "id": 96171,
+      "answer": "V",
+      "evidence": "strada a due carreggiate separate, a senso unico, o con almeno due corsie nello stesso senso | Lì sorpassi anche in curva e sul dosso."
+    },
+    {
+      "id": 96172,
+      "answer": "V",
+      "evidence": "strada a due carreggiate separate, a senso unico, o con almeno due corsie nello stesso senso | Lì sorpassi anche in curva e sul dosso."
+    },
+    {
+      "id": 96173,
+      "answer": "V",
+      "evidence": "se per farlo invadi la metà di strada dell'altro senso. Lo stesso vale per chi sta già sorpassando."
+    },
+    {
+      "id": 96174,
+      "answer": "V",
+      "evidence": "In coda a un passaggio a livello, a un semaforo o nel traffico, non superi chi è fermo o va piano, se per farlo invadi la metà di strada dell'altro senso."
+    },
+    {
+      "id": 96175,
+      "answer": "V",
+      "evidence": "In coda a un passaggio a livello, a un semaforo o nel traffico, non superi chi è fermo o va piano, se per farlo invadi la metà di strada dell'altro senso."
+    },
+    {
+      "id": 96176,
+      "answer": "V",
+      "evidence": "In coda a un passaggio a livello, a un semaforo o nel traffico, non superi chi è fermo o va piano, se per farlo invadi la metà di strada dell'altro senso."
+    },
+    {
+      "id": 96177,
+      "answer": "V",
+      "evidence": "In coda a un passaggio a livello, a un semaforo o nel traffico, non superi chi è fermo o va piano, se per farlo invadi la metà di strada dell'altro senso."
+    },
+    {
+      "id": 96178,
+      "answer": "V",
+      "evidence": "Puoi farlo se l'incrocio è regolato da semaforo o da un agente"
+    },
+    {
+      "id": 96180,
+      "answer": "V",
+      "evidence": "Puoi farlo anche sulla strada con precedenza a due carreggiate separate, a senso unico o con almeno due corsie per senso delimitate dalle strisce"
+    },
+    {
+      "id": 96181,
+      "answer": "V",
+      "evidence": "e se superi una bicicletta restando nella tua metà di strada"
+    },
+    {
+      "id": 96182,
+      "answer": "V",
+      "evidence": "Puoi farlo se l'incrocio è regolato da semaforo o da un agente"
+    },
+    {
+      "id": 96184,
+      "answer": "V",
+      "evidence": "Se il veicolo davanti si è fermato o ha rallentato alle strisce per far attraversare i pedoni, non lo superi."
+    },
+    {
+      "id": 96185,
+      "answer": "V",
+      "evidence": "Se il veicolo davanti si è fermato o ha rallentato alle strisce per far attraversare i pedoni, non lo superi."
+    },
+    {
+      "id": 96186,
+      "answer": "V",
+      "evidence": "Non sorpassi sulle corsie di accelerazione e di decelerazione"
+    },
+    {
+      "id": 96187,
+      "answer": "V",
+      "evidence": "Se per sorpassare devi superare la striscia continua, singola o doppia, non sorpassi"
+    },
+    {
+      "id": 96193,
+      "answer": "V",
+      "evidence": "Passata la cima, sul tratto in discesa del dosso, torni a vedere e puoi sorpassare."
+    },
+    {
+      "id": 96194,
+      "answer": "V",
+      "evidence": "Controlla anche che nessun segnale lo vieti."
+    },
+    {
+      "id": 96196,
+      "answer": "V",
+      "evidence": "Fai lo stesso se si ferma per i pedoni dove le strisce non ci sono."
+    },
+    {
+      "id": 96199,
+      "answer": "F",
+      "evidence": "né quando la visibilità è scarsa: lampeggiare con i fari non ti autorizza"
+    },
+    {
+      "id": 96200,
+      "answer": "F",
+      "evidence": "strada a due carreggiate separate, a senso unico, o con almeno due corsie nello stesso senso | Lì sorpassi anche in curva e sul dosso."
+    },
+    {
+      "id": 96201,
+      "answer": "F",
+      "evidence": "o con almeno due corsie nello stesso senso, con la segnaletica orizzontale. Lì sorpassi anche in curva e sul dosso."
+    },
+    {
+      "id": 96202,
+      "answer": "F",
+      "evidence": "Vicino al passaggio a livello senza barriere non sorpassi, anche se il treno è lontano"
+    },
+    {
+      "id": 96203,
+      "answer": "F",
+      "evidence": "Vicino al passaggio a livello senza barriere non sorpassi, anche se il treno è lontano"
+    },
+    {
+      "id": 96204,
+      "answer": "F",
+      "evidence": "Vicino agli incroci non sorpassi, e non basta che da destra non arrivi nessuno."
+    },
+    {
+      "id": 96205,
+      "answer": "F",
+      "evidence": "Non sorpassi sulle corsie di accelerazione e di decelerazione"
+    },
+    {
+      "id": 96206,
+      "answer": "F",
+      "evidence": "e se superi una bicicletta restando nella tua metà di strada"
+    },
+    {
+      "id": 96207,
+      "answer": "F",
+      "evidence": "Il divieto cade se nessuno può venirti incontro: strada a due carreggiate separate, a senso unico"
+    },
+    {
+      "id": 96208,
+      "answer": "F",
+      "evidence": "Non è vietato superare l'autobus fermo alla fermata o i veicoli della polizia."
+    },
+    {
+      "id": 96209,
+      "answer": "F",
+      "evidence": "Si sorpassa a sinistra, anche in autostrada e tra moto."
+    },
+    {
+      "id": 96210,
+      "answer": "F",
+      "evidence": "Si sorpassa a sinistra, anche in autostrada e tra moto."
+    },
+    {
+      "id": 96211,
+      "answer": "F",
+      "evidence": "Lo spazio serve di più con veicoli lunghi, di meno se chi superi rallenta."
+    },
+    {
+      "id": 96212,
+      "answer": "F",
+      "evidence": "Lo spazio serve di più con veicoli lunghi"
+    },
+    {
+      "id": 96213,
+      "answer": "F",
+      "evidence": "Non è vietato superare l'autobus fermo alla fermata"
+    },
+    {
+      "id": 96214,
+      "answer": "F",
+      "evidence": "strada a due carreggiate separate, a senso unico | Lì sorpassi anche in curva e sul dosso."
+    },
+    {
+      "id": 96215,
+      "answer": "F",
+      "evidence": "la tratteggiata invece la puoi superare"
+    },
+    {
+      "id": 96217,
+      "answer": "F",
+      "evidence": "né sulle corsie riservate, nemmeno in moto con tanto traffico"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2012,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

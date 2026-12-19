@@ -1,0 +1,359 @@
+{
+  "chapterNumber": 12,
+  "title": "Distanza di sicurezza",
+  "generatedBy": "pipeline:claude-opus-5-5/aula-v1",
+  "slides": [
+    {
+      "id": "copertina",
+      "kind": "cover",
+      "title": "Distanza di sicurezza",
+      "text": "Lo spazio davanti a te serve a fermarti in tempo.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/057.gif",
+          "name": "Distanziamento minimo"
+        },
+        {
+          "r2Key": "quiz/images/136.gif",
+          "name": "Coda"
+        },
+        {
+          "r2Key": "quiz/images/132.gif",
+          "name": "Incidente"
+        }
+      ]
+    },
+    {
+      "id": "cos-e",
+      "kind": "concept",
+      "title": "Cos'è la distanza di sicurezza",
+      "text": "Tieni dal veicolo davanti una distanza che ti permetta di fermarti in tempo, senza urtarlo.",
+      "scene": "scena:12-distanza",
+      "codes": [
+        "12002",
+        "12004"
+      ],
+      "claims": [
+        "dsc-arresto"
+      ]
+    },
+    {
+      "id": "fermarti-in-tempo",
+      "kind": "concept",
+      "title": "Fermarti in tempo",
+      "text": "Conserva il controllo. Devi poterti fermare in tempo, entro il campo di visibilità, davanti a ogni ostacolo prevedibile.",
+      "aside": "scena:12-distanza",
+      "asideStep": 1,
+      "codes": [
+        "12010",
+        "12011"
+      ],
+      "claims": [
+        "sta-controllo"
+      ]
+    },
+    {
+      "id": "distanziamento-minimo",
+      "kind": "family",
+      "title": "Distanziamento minimo obbligatorio",
+      "text": "Il cartello vieta di seguire il veicolo davanti a una distanza minore dei metri indicati.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/057.gif",
+          "name": "Distanziamento minimo"
+        }
+      ],
+      "codes": [
+        "12005"
+      ],
+      "claims": [
+        "drm-segnale"
+      ]
+    },
+    {
+      "id": "il-telefono",
+      "kind": "family",
+      "title": "Il telefono alla guida",
+      "points": [
+        "Smartphone, tablet: vietati, se lasci il volante",
+        "Viva voce, auricolare: consentiti, senza mani",
+        "Udito: adeguato a entrambe le orecchie"
+      ],
+      "codes": [
+        "12006",
+        "12007"
+      ],
+      "claims": [
+        "drm-telefono",
+        "drm-viva-voce"
+      ]
+    },
+    {
+      "id": "velocita-strada-veicolo",
+      "kind": "concept",
+      "title": "Velocità, strada e veicolo",
+      "points": [
+        "Velocità: regolala su veicolo, carico, strada, traffico",
+        "Curve e forti discese: regola la velocità",
+        "Freni e pneumatici: in massima efficienza"
+      ],
+      "codes": [
+        "12001",
+        "12012"
+      ],
+      "claims": [
+        "ddc-velocita",
+        "ddc-meteo",
+        "ddc-efficienza"
+      ]
+    },
+    {
+      "id": "pendenze-e-strada-scivolosa",
+      "kind": "family",
+      "title": "Pendenze e strada scivolosa",
+      "points": [
+        "Discesa pericolosa, salita ripida: pendenza in %",
+        "Sdrucciolevole: in certe condizioni, più scivolosa",
+        "Meteo, poca visibilità: regola la velocità"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/017.gif",
+          "name": "Discesa pericolosa"
+        },
+        {
+          "r2Key": "quiz/images/018.gif",
+          "name": "Salita ripida"
+        },
+        {
+          "r2Key": "quiz/images/024.gif",
+          "name": "Strada sdrucciolevole"
+        }
+      ],
+      "codes": [
+        "12008",
+        "12009",
+        "12013"
+      ],
+      "claims": [
+        "sf-pendenza",
+        "sf-sdrucciolevole",
+        "ddc-meteo"
+      ]
+    },
+    {
+      "id": "sgombraneve",
+      "kind": "family",
+      "title": "Sgombraneve in azione",
+      "points": [
+        "Cautela: la massima, mentre lavorano",
+        "Distanza dalle macchine: almeno 20 m",
+        "Senso opposto: se serve, ti fermi"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/134.gif",
+          "name": "Sgombraneve"
+        }
+      ],
+      "codes": [
+        "12013"
+      ],
+      "claims": [
+        "ddc-sgombraneve",
+        "ddc-opposto"
+      ],
+      "scene": "scena:12-sgombraneve"
+    },
+    {
+      "id": "sorpasso-e-100-metri",
+      "kind": "family",
+      "title": "Sorpasso e 100 metri",
+      "points": [
+        "Sorpasso: prima verifica la sicurezza",
+        "Divieto per alcuni: tra loro almeno 100 m",
+        "Dove: fuori città, una corsia per senso"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/060.gif",
+          "name": "Divieto sorpasso 3,5 t"
+        }
+      ],
+      "codes": [
+        "12003",
+        "12014"
+      ],
+      "claims": [
+        "dsc-sorpasso",
+        "dcm-100m"
+      ],
+      "scene": "scena:15-sorpasso"
+    },
+    {
+      "id": "emergenza-e-carico",
+      "kind": "family",
+      "title": "Corsia di emergenza e carico",
+      "points": [
+        "Corsia di emergenza: vietata, salvo per fermarti o ripartire",
+        "Carico: non deve cadere né sbilanciare",
+        "Sporgenza: pannelli retroriflettenti alle estremità"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/302.gif",
+          "name": "Carico sporgente"
+        }
+      ],
+      "codes": [
+        "12015"
+      ],
+      "claims": [
+        "dcm-emergenza",
+        "dcm-carico",
+        "dcm-sporgente"
+      ]
+    },
+    {
+      "id": "le-3-cose-da-ricordare",
+      "kind": "recap",
+      "title": "Le 3 cose da ricordare",
+      "points": [
+        "Distanza: ti permette di fermarti in tempo",
+        "Velocità: regolala su veicolo, strada e traffico",
+        "Sgombraneve in azione: almeno 20 m"
+      ],
+      "claims": [
+        "dsc-arresto",
+        "ddc-velocita",
+        "ddc-sgombraneve"
+      ]
+    },
+    {
+      "id": "quiz-in-classe",
+      "kind": "quiz",
+      "title": "Quiz in classe"
+    }
+  ],
+  "claims": [
+    {
+      "id": "dsc-arresto",
+      "text": "Durante la marcia devi tenere dal veicolo che ti precede una distanza di sicurezza tale da garantire l'arresto tempestivo ed evitare collisioni con i veicoli che precedono.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    },
+    {
+      "id": "sta-controllo",
+      "text": "Il conducente deve conservare il controllo del veicolo ed essere in grado di fermarlo in tempo entro il suo campo di visibilità e davanti a qualsiasi ostacolo prevedibile.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
+    },
+    {
+      "id": "drm-segnale",
+      "text": "Il segnale distanziamento minimo obbligatorio indica il divieto di seguire il veicolo che precede a una distanza inferiore a quella indicata in metri sul segnale.",
+      "source": "reg-art-116",
+      "ref": "art. 116 c. 1 lett. d",
+      "quote": "il segnale DISTANZIAMENTO MINIMO OBBLIGATORIO (fig. II.49), che indica il divieto di seguire il veicolo che precede ad una distanza inferiore a quella indicata in metri sul segnale"
+    },
+    {
+      "id": "drm-telefono",
+      "text": "Durante la marcia è vietato al conducente usare smartphone, tablet e dispositivi analoghi che comportino, anche solo per poco, l'allontanamento delle mani dal volante.",
+      "source": "cds-art-173",
+      "ref": "art. 173 c. 2",
+      "quote": "È vietato al conducente di far uso durante la marcia di apparecchi radiotelefonici, smartphone, computer portatili, notebook, tablet e dispositivi analoghi che comportino anche solo temporaneamente l'allontanamento delle mani dal volante"
+    },
+    {
+      "id": "drm-viva-voce",
+      "text": "È consentito l'uso di apparecchi a viva voce o con auricolare che non richiedono l'uso delle mani, purché il conducente abbia adeguate capacità uditive a entrambe le orecchie.",
+      "source": "cds-art-173",
+      "ref": "art. 173 c. 2",
+      "quote": "È consentito l'uso di apparecchi a viva voce o dotati di auricolare purché il conducente abbia adeguate capacità uditive ad entrambe le orecchie che non richiedono per il loro funzionamento l'uso delle mani."
+    },
+    {
+      "id": "ddc-velocita",
+      "text": "Il conducente deve regolare la velocità tenendo conto delle caratteristiche, dello stato e del carico del veicolo, delle condizioni della strada e del traffico e di ogni altra circostanza.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo"
+    },
+    {
+      "id": "ddc-meteo",
+      "text": "Il conducente deve regolare la velocità nelle curve, nelle forti discese e quando la visibilità è insufficiente per le condizioni atmosferiche.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve, in prossimità delle intersezioni … nelle forti discese … nei casi di insufficiente visibilità per condizioni atmosferiche"
+    },
+    {
+      "id": "ddc-efficienza",
+      "text": "I veicoli a motore in circolazione devono essere tenuti in condizioni di massima efficienza, tale da garantire la sicurezza; le prescrizioni tecniche riguardano in particolare pneumatici e frenatura.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 1-2",
+      "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza … particolarmente per quanto riguarda i pneumatici e i sistemi equivalenti, la frenatura"
+    },
+    {
+      "id": "sf-pendenza",
+      "text": "I segnali discesa pericolosa e salita ripida presegnalano un tratto che, nel senso di marcia, scende o sale con una pendenza tale da costituire pericolo; la pendenza è espressa in percentuale.",
+      "source": "reg-art-89",
+      "ref": "art. 89 c. 1-2",
+      "quote": "Il segnale di DISCESA PERICOLOSA (fig. II.15) o di SALITA RIPIDA (fig. II.16) deve essere utilizzato per presegnalare un tratto di strada con andamento rispettivamente discendente o ascendente secondo il senso di marcia, con pendenza tale da costituire pericolo … La pendenza, in ambedue i casi, deve essere espressa in percentuale."
+    },
+    {
+      "id": "sf-sdrucciolevole",
+      "text": "Il segnale strada sdrucciolevole presegnala un tratto di carreggiata che in particolari condizioni può essere più scivoloso del normale.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 1",
+      "quote": "Il segnale STRADA SDRUCCIOLEVOLE (fig. II.22) deve essere usato per presegnalare un tratto della carreggiata che in particolari condizioni può presentare una superficie sdrucciolevole in misura superiore al normale."
+    },
+    {
+      "id": "ddc-sgombraneve",
+      "text": "Quando sono in azione macchine sgombraneve o spargitrici si procede con la massima cautela e da queste macchine si tiene una distanza di sicurezza di almeno 20 m.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 3",
+      "quote": "Quando siano in azione macchine sgombraneve o spargitrici, i veicoli devono procedere con la massima cautela. La distanza di sicurezza rispetto a tali macchine non deve essere comunque inferiore a 20 m."
+    },
+    {
+      "id": "ddc-opposto",
+      "text": "Chi arriva dal senso opposto, se necessario, si ferma per non intralciare il lavoro delle macchine sgombraneve o spargitrici.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 3",
+      "quote": "I veicoli che procedono in senso opposto sono tenuti, se necessario, ad arrestarsi al fine di non intralciarne il lavoro."
+    },
+    {
+      "id": "dsc-sorpasso",
+      "text": "Chi vuole sorpassare deve prima accertarsi che la manovra si possa compiere senza pericolo o intralcio.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 2 lett. a",
+      "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: a) che la visibilità sia tale da consentire la manovra e che la stessa possa compiersi senza costituire pericolo o intralcio"
+    },
+    {
+      "id": "dcm-100m",
+      "text": "La distanza minima di 100 m vale fuori dei centri abitati tra i veicoli per i quali c'è un divieto di sorpasso solo per alcune categorie, e non nei tratti con due o più corsie per senso di marcia.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 2",
+      "quote": "Fuori dei centri abitati, quando sia stabilito un divieto di sorpasso solo per alcune categorie di veicoli, tra tali veicoli deve essere mantenuta una distanza non inferiore a 100 m. Questa disposizione non si osserva nei tratti di strada con due o più corsie per senso di marcia."
+    },
+    {
+      "id": "dcm-emergenza",
+      "text": "Sulle carreggiate delle strade indicate dalla norma è vietato circolare sulle corsie per la sosta di emergenza se non per arrestarsi o riprendere la marcia.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 1 lett. c",
+      "quote": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade di cui all'art. 175, comma 1, è vietato: … c) circolare sulle corsie per la sosta di emergenza se non per arrestarsi o riprendere la marcia"
+    },
+    {
+      "id": "dcm-carico",
+      "text": "Il carico deve essere sistemato in modo da evitarne la caduta e da non compromettere la stabilità del veicolo.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 1",
+      "quote": "Il carico dei veicoli deve essere sistemato in modo da evitare la caduta o la dispersione dello stesso; da non diminuire la visibilità al conducente né impedirgli la libertà dei movimenti nella guida; da non compromettere la stabilità del veicolo"
+    },
+    {
+      "id": "dcm-sporgente",
+      "text": "La sporgenza longitudinale del carico va segnalata con uno o due pannelli quadrangolari retroriflettenti posti alle estremità della sporgenza.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 6",
+      "quote": "In ogni caso la sporgenza longitudinale deve essere segnalata mediante uno o due speciali pannelli quadrangolari, rivestiti di materiale retroriflettente, posti alle estremità della sporgenza"
+    }
+  ]
+}

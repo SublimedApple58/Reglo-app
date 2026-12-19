@@ -1,0 +1,112 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "veicoli-operativi-e-cantieri-mobili",
+  "checkedAt": "2026-12-18T22:26:14.054Z",
+  "blocksHash": "e1c402b52c091e10d5a686df857fc8427732233abfd8575701a110fda6b29a2a",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 16,
+    "total": 16,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 8,
+    "total": 8,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-38",
+        "ref": "art. 38 c. 1",
+        "quote": "I veicoli operativi, i macchinari e i mezzi d'opera impiegati per i lavori o per la manutenzione stradale, fermi od in movimento se esposti al traffico,, devono portare posteriormente un pannello a strisce bianche e rosse, integrato da un segnale di PASSAGGIO OBBLIGATORIO con freccia orientata verso il lato dove il veicolo può essere superato",
+        "textHash": "2f1a09fece442dfb54ce66a85dc8fd2be28783a55705f9e338c7e26b4b26dae3",
+        "found": true,
+        "claim": "vo-pannello"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-38",
+        "ref": "art. 38 c. 1",
+        "quote": "Questo tipo di segnalazione deve essere usato anche dai veicoli che per la natura del carico o la massa o l'ingombro devono procedere a velocità particolarmente ridotta. In questi casi, detti veicoli devono essere equipaggiati con una o più luci gialle lampeggianti.",
+        "textHash": "2f1a09fece442dfb54ce66a85dc8fd2be28783a55705f9e338c7e26b4b26dae3",
+        "found": true,
+        "claim": "vo-lenti"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-38",
+        "ref": "art. 38 c. 2",
+        "quote": "I veicoli operativi, anche se sono fermi per compiere lavori di manutenzione di brevissima durata quali la sostituzione di lampadine della pubblica illuminazione o rappezzi al manto stradale, devono essere presegnalati con opportuno anticipo",
+        "textHash": "2f1a09fece442dfb54ce66a85dc8fd2be28783a55705f9e338c7e26b4b26dae3",
+        "found": true,
+        "claim": "vo-fermi"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-39",
+        "ref": "art. 39 c. 1",
+        "quote": "Un cantiere stradale si definisce \"mobile\" se è caratterizzato da una velocità media di avanzamento dei lavori, che può variare da poche centinaia di m/giorno a qualche km/h.",
+        "textHash": "e3be783b97dae0c69d3514fec8a5b5891478be06664c823d27d4e6515a0ae165",
+        "found": true,
+        "claim": "cm-definizione"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-39",
+        "ref": "art. 39 c. 2",
+        "quote": "Il segnalamento di un cantiere mobile su strade con almeno due corsie per senso di marcia consiste in un: … PRESEGNALAMENTO disposto sulla banchina e spostato in avanti in maniera coordinata all'avanzamento dei lavori, ovvero anche su un primo veicolo a copertura e protezione anticipata … è costituita generalmente di un cartello composito contenente il segnale LAVORI, il segnale CORSIE DISPONIBILI, il pannello integrativo indicante la distanza del cantiere (figg. II.399/a e II.399/b), ed eventuali luci gialle lampeggianti",
+        "textHash": "e3be783b97dae0c69d3514fec8a5b5891478be06664c823d27d4e6515a0ae165",
+        "found": true,
+        "claim": "cm-preavviso"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-39",
+        "ref": "art. 39 c. 2",
+        "quote": "SEGNALE MOBILE DI PROTEZIONE (fig. II.401), costituito da un pannello a strisce bianche e rosse contenente un segnale di passaggio obbligatorio con freccia orientata verso il lato dove può essere superata la zona del cantiere ed integrato da luci gialle lampeggianti",
+        "textHash": "e3be783b97dae0c69d3514fec8a5b5891478be06664c823d27d4e6515a0ae165",
+        "found": true,
+        "claim": "cm-protezione"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-30",
+        "ref": "art. 30 c. 2",
+        "quote": "I segnali di pericolo o di indicazione da utilizzare per il segnalamento temporaneo hanno colore di fondo giallo.",
+        "textHash": "b9cbb7585e4e8ab96068acb91ccb6efefb6d74d656f301e46249ace1f6c8f661",
+        "found": true,
+        "claim": "cm-giallo"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 9,
+    "total": 9,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 18042,
+    "outputTokens": 2499,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.108
+  }
+}

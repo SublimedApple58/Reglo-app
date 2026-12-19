@@ -1,0 +1,132 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "divieto-di-sorpasso",
+  "checkedAt": "2026-12-18T19:19:48.966Z",
+  "blocksHash": "4465209d21c2502314cceb736f570db51d6e4322db2e1cf242bed3fc3df40286",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 49,
+    "total": 49,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 10,
+    "total": 10,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 1",
+        "quote": "Il sorpasso è la manovra mediante la quale un veicolo supera un altro veicolo un animale o un pedone",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "ds-definizione"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-116",
+        "ref": "art. 116 c. 1 lett. c",
+        "quote": "il segnale DIVIETO DI SORPASSO (fig. II.48), che indica il divieto di sorpassare i veicoli a motore eccetto i ciclomotori e i motocicli anche se la manovra può compiersi entro la semicarreggiata con o senza la striscia continua",
+        "textHash": "95d135aee18cc1f6857f93ab7b8706fbecf2c88c7f75b95d1f2e118383c8d14c",
+        "found": true,
+        "claim": "ds-divieto"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-116",
+        "ref": "art. 116 c. 1",
+        "quote": "I segnali di divieto relativi alla circolazione di tutti i veicoli sono: … il segnale DIVIETO DI SORPASSO (fig. II.48)",
+        "textHash": "95d135aee18cc1f6857f93ab7b8706fbecf2c88c7f75b95d1f2e118383c8d14c",
+        "found": true,
+        "claim": "ds-tutti-veicoli"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-104",
+        "ref": "art. 104 c. 2",
+        "quote": "Lungo il tratto stradale interessato da una prescrizione i segnali di divieto e di obbligo, nonché quelli di diritto di precedenza, devono essere ripetuti dopo ogni intersezione.",
+        "textHash": "d8a34f475e770ca0af81236d5524ae996f82adec027d603c2471c0f099d39bda",
+        "found": true,
+        "claim": "ds-ripetuto"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-104",
+        "ref": "art. 104 c. 4",
+        "quote": "I segnali di prescrizione … possono essere ripetuti anche in formato ridotto muniti di un pannello integrativo modello II.5/a2",
+        "textHash": "d8a34f475e770ca0af81236d5524ae996f82adec027d603c2471c0f099d39bda",
+        "found": true,
+        "claim": "ds-ridotto"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 8",
+        "quote": "Il modello II.5 indica: l'INIZIO, la CONTINUAZIONE, la FINE di una prescrizione",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "ds-pannello-continuazione"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-117",
+        "ref": "art. 117 c. 1 lett. a",
+        "quote": "il segnale DIVIETO DI SORPASSO PER I VEICOLI DI MASSA A PIENO CARICO SUPERIORE A 3,5 t (fig. II.52). Indica il divieto di sorpassare veicoli a motore per i veicoli di massa a pieno carico superiore a 3,5 t, indicata sulla carta di circolazione e non adibiti a trasporto di persone.",
+        "textHash": "a56748f0b3cc7e3e49b606fd31ee0c766d7f2ad964bd93db71547e0656079bff",
+        "found": true,
+        "claim": "ds-pesanti"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-54",
+        "ref": "art. 54 c. 1 lett. b, l, m",
+        "quote": "b) autobus: veicoli destinati al trasporto di persone … l) autosnodati: autobus composti da due tronconi rigidi … m) autocaravan: veicoli aventi una speciale carrozzeria ed attrezzati permanentemente per essere adibiti al trasporto e all'alloggio di sette persone al massimo",
+        "textHash": "14ae81a02603755cc6f8891459fa9566eacaf8b6d3f7a3aa80524711b1fe350e",
+        "found": true,
+        "claim": "ds-persone"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 3",
+        "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "ds-sinistra"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 11,
+    "total": 11,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 2524 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 22349,
+    "outputTokens": 4467,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1658
+  }
+}

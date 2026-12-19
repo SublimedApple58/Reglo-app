@@ -1,0 +1,222 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "comportamento-del-conducente",
+  "checkedAt": "2026-12-18T19:58:29.003Z",
+  "blocksHash": "645e42cc8bc44973e97069b7b7796080428f2e4b6692a46f4858c5f6066b365f",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 72,
+    "total": 72,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 20,
+    "total": 20,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-140",
+        "ref": "art. 140 c. 1",
+        "quote": "Gli utenti della strada devono comportarsi in modo da non costituire pericolo o intralcio per la circolazione ed in modo che sia in ogni caso salvaguardata la sicurezza stradale.",
+        "textHash": "f1f40a0375e207eceda098d07af1b819eb8e1d9209d91eff82a256f67683de9b",
+        "found": true,
+        "claim": "cc-principio"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 1",
+        "quote": "I conducenti, approssimandosi ad una intersezione, devono usare la massima prudenza al fine di evitare incidenti.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "cc-incrocio-prudenza"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 7",
+        "quote": "È vietato impegnare una intersezione o un attraversamento di linee … tramviarie quando il conducente non ha la possibilità di proseguire e sgombrare in breve tempo l'area di manovra in modo da consentire il transito dei veicoli provenienti da altre direzioni.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "cc-incrocio-libero"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 1 lett. a",
+        "quote": "La fermata e la sosta sono vietate: … in corrispondenza o in prossimità dei passaggi a livello e sui binari di linee ferroviarie o tramviarie",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "cc-binari"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-149",
+        "ref": "art. 149 c. 1",
+        "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono.",
+        "textHash": "047aec1b3c32ab889f40d66c90ec530606b0e5cc113c4bb0c4d2d0e1fb9dea9f",
+        "found": true,
+        "claim": "cc-distanza"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 2 lett. a",
+        "quote": "Il conducente che intende sorpassare deve preventivamente accertarsi: a) che la visibilità sia tale da consentire la manovra e che la stessa possa compiersi senza costituire pericolo o intralcio",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "cc-sorpasso-visibilita"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 1",
+        "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che … alle caratteristiche e alle condizioni della strada e del traffico … sia evitato ogni pericolo per la sicurezza delle persone e delle cose",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "cc-velocita"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-15",
+        "ref": "art. 15 c. 1 lett. b",
+        "quote": "Su tutte le strade e loro pertinenze è vietato: … danneggiare, spostare, rimuovere o imbrattare la segnaletica stradale",
+        "textHash": "fd73f1806079766ae9490b860637b7cface39d17228ffacd8ed7076bde00a390",
+        "found": true,
+        "claim": "cc-segnaletica"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-15",
+        "ref": "art. 15 c. 1 lett. i",
+        "quote": "Su tutte le strade e loro pertinenze è vietato: … gettare dai veicoli in movimento qualsiasi cosa.",
+        "textHash": "fd73f1806079766ae9490b860637b7cface39d17228ffacd8ed7076bde00a390",
+        "found": true,
+        "claim": "cc-gettare"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-15",
+        "ref": "art. 15 c. 1 lett. g, c. 2",
+        "quote": "Su tutte le strade e loro pertinenze è vietato: … g) apportare o spargere fango o detriti anche a mezzo delle ruote dei veicoli provenienti da accessi e diramazioni … Chiunque viola uno dei divieti di cui al comma 1, lettere a), b) e g), è soggetto alla sanzione amministrativa",
+        "textHash": "fd73f1806079766ae9490b860637b7cface39d17228ffacd8ed7076bde00a390",
+        "found": true,
+        "claim": "cc-fango"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-161",
+        "ref": "art. 161 c. 2",
+        "quote": "Chiunque non abbia potuto evitare la caduta o lo spargimento di materie viscide, infiammabili o comunque atte a creare pericolo o intralcio alla circolazione deve provvedere immediatamente ad adottare le cautele necessarie per rendere sicura la circolazione e libero il transito.",
+        "textHash": "ac35b6624839a6d07130f3d486409f12b23d4409fcf5c434a04be6298b23d891",
+        "found": true,
+        "claim": "cc-perdite"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-161",
+        "ref": "art. 161 c. 3",
+        "quote": "Nei casi previsti dal presente articolo, l'utente deve provvedere a segnalare il pericolo o l'intralcio agli utenti mediante il segnale di cui all'art. 162 o in mancanza con altri mezzi idonei, nonché informare l'ente proprietario della strada od un organo di polizia.",
+        "textHash": "ac35b6624839a6d07130f3d486409f12b23d4409fcf5c434a04be6298b23d891",
+        "found": true,
+        "claim": "cc-perdite-avviso"
+      },
+      {
+        "index": 1012,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 5",
+        "quote": "Il conducente non deve gareggiare in velocità.",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "cc-gare"
+      },
+      {
+        "index": 1013,
+        "source": "cds-art-9-ter",
+        "ref": "art. 9-ter c. 1",
+        "quote": "chiunque gareggia in velocità con veicoli a motore è punito con la reclusione",
+        "textHash": "c55e74617b064d3350178d39b6253d93c85dc81d93b413dd177776163c439ea2",
+        "found": true,
+        "claim": "cc-gare-reclusione"
+      },
+      {
+        "index": 1014,
+        "source": "cds-art-9-bis",
+        "ref": "art. 9-bis c. 1",
+        "quote": "chiunque organizza, promuove, dirige o comunque agevola una competizione sportiva in velocità con veicoli a motore senza esserne autorizzato ai sensi dell'articolo 9 è punito con la reclusione … La stessa pena si applica a chiunque prende parte alla competizione non autorizzata.",
+        "textHash": "7d24dbf7f5e2af214f4be525327ff372ad0e27c5d5f87572f07bfccba1c1ab80",
+        "found": true,
+        "claim": "cc-gare-non-autorizzate"
+      },
+      {
+        "index": 1015,
+        "source": "cds-art-9-bis",
+        "ref": "art. 9-bis c. 1, c. 4",
+        "quote": "una competizione sportiva in velocità con veicoli a motore senza esserne autorizzato … Chiunque effettua scommesse sulle gare di cui al comma 1 è punito con la reclusione",
+        "textHash": "7d24dbf7f5e2af214f4be525327ff372ad0e27c5d5f87572f07bfccba1c1ab80",
+        "found": true,
+        "claim": "cc-gare-scommesse"
+      },
+      {
+        "index": 1016,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 7",
+        "quote": "È fatto divieto a chiunque di aprire le porte di un veicolo, di discendere dallo stesso, nonché di lasciare aperte le porte, senza essersi assicurato che ciò non costituisca pericolo o intralcio per gli altri utenti della strada.",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "cc-portiera"
+      },
+      {
+        "index": 1017,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 1 lett. h",
+        "quote": "La fermata e la sosta sono vietate: … sui marciapiedi, salvo diversa segnalazione",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "cc-marciapiede"
+      },
+      {
+        "index": 1018,
+        "source": "cds-art-170",
+        "ref": "art. 170 c. 1, c. 5",
+        "quote": "Sui motocicli e sui ciclomotori a due ruote … che sporgano lateralmente rispetto all'asse del veicolo o longitudinalmente rispetto alla sagoma di esso oltre i cinquanta centimetri … Entro i predetti limiti, è consentito il trasporto di animali purché custoditi in apposita gabbia o contenitore.",
+        "textHash": "fb16fcb3a4b77faffbc6349d09fdcf31239a6670a061bf3e7e3d45994740a27f",
+        "found": true,
+        "claim": "cc-moto-animali"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.2",
+        "quote": "importanza di un atteggiamento vigile e di un corretto comportamento nei confronti degli altri utenti della strada",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 19,
+    "total": 19,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [
+    "lezione lunga 3916 caratteri (riferimento 2500)"
+  ],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 24285,
+    "outputTokens": 5403,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1671
+  }
+}

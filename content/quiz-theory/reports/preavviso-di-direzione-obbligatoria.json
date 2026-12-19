@@ -1,0 +1,103 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "preavviso-di-direzione-obbligatoria",
+  "checkedAt": "2026-12-18T20:27:35.316Z",
+  "blocksHash": "89fe9fe488d88bbe7718704b67bfa8cc71afa98538a28fd258e8dee8f1cec28d",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 67,
+    "total": 67,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 7,
+    "total": 7,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-121",
+        "ref": "art. 121 cc. 1-2",
+        "quote": "I segnali di obbligo sono di forma circolare ed impongono agli utenti uno specifico comportamento … Quelli generici hanno fondo blu e simbolo bianco",
+        "textHash": "7a9fc44d76e5059992d435971ac5c83a94ebb97738d5803c8f6f276da6806c4f",
+        "found": true,
+        "claim": "pdo-obbligo-forma"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-39",
+        "ref": "art. 39 c. 1",
+        "quote": "A) segnali di pericolo … B) segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: a) segnali di precedenza; b) segnali di divieto; c) segnali di obbligo; C) segnali di indicazione",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140",
+        "found": true,
+        "claim": "pdo-prescrizione"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 2",
+        "quote": "I segnali di DIREZIONE OBBLIGATORIA (figg. II.80/a, II.80/b, II.80/c, II.80/d e II.80/e) devono essere usati per indicare al conducente l'unica direzione consentita.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "pdo-unica"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 2",
+        "quote": "II.80/a, II.80/b e II.80/c sono installati di norma nel punto in cui ha inizio l'obbligo dell'unica direzione … II.80/d e II.80/e sono installati di norma prima del punto in cui ha inizio l'obbligo dell'unica direzione, e possono essere integrati con pannelli modello II.1.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "pdo-prima"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 4",
+        "quote": "Il modello II.1 indica la DISTANZA … tra il segnale e l'inizio del punto pericoloso, del punto dal quale si applica la prescrizione",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "pdo-distanza"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 1 lett. c",
+        "quote": "I segnali possono essere muniti di pannelli integrativi nei seguenti casi: … c) per limitare l'efficacia dei segnali a talune categorie di utenti",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "pdo-categorie"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 9,
+    "total": 9,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 22514,
+    "outputTokens": 5367,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1845
+  }
+}

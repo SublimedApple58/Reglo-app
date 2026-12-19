@@ -1,0 +1,259 @@
+{
+  "chapterNumber": 1,
+  "intro": {
+    "slug": "definizioni-stradali",
+    "title": "Definizioni stradali e di traffico",
+    "sources": [
+      "cds-art-2",
+      "cds-art-3",
+      "cds-art-47",
+      "cds-art-140"
+    ]
+  },
+  "topics": [
+    {
+      "slug": "strada-e-carreggiata",
+      "title": "La strada e la carreggiata",
+      "codes": [
+        "01001",
+        "01002",
+        "01003",
+        "01012",
+        "01014",
+        "01015"
+      ],
+      "sources": [
+        "cds-art-2",
+        "cds-art-3",
+        "cds-art-143",
+        "cds-art-144",
+        "cds-art-148",
+        "cds-art-154",
+        "cds-art-40"
+      ]
+    },
+    {
+      "slug": "corsie-banchina-e-marciapiede",
+      "title": "Corsie, banchina e marciapiede",
+      "codes": [
+        "01016",
+        "01017",
+        "01018",
+        "01019",
+        "01020"
+      ],
+      "sources": [
+        "cds-art-3",
+        "cds-art-7",
+        "cds-art-143",
+        "cds-art-142",
+        "cds-art-144",
+        "cds-art-158",
+        "cds-art-176",
+        "cds-art-2"
+      ]
+    },
+    {
+      "slug": "autostrade-ed-extraurbane-principali",
+      "title": "Autostrade ed extraurbane principali",
+      "codes": [
+        "01005",
+        "01013"
+      ],
+      "sources": [
+        "cds-art-2",
+        "cds-art-3",
+        "cds-art-142",
+        "cds-art-175",
+        "cds-art-176",
+        "cds-art-47"
+      ]
+    },
+    {
+      "slug": "incroci-e-passaggi-a-livello",
+      "title": "Incroci e passaggi a livello",
+      "codes": [
+        "01007",
+        "01008",
+        "01010"
+      ],
+      "sources": [
+        "cds-art-3",
+        "cds-art-44",
+        "cds-art-145",
+        "cds-art-147",
+        "reg-art-87",
+        "cds-art-142"
+      ]
+    },
+    {
+      "slug": "strisce-isole-e-passi-carrabili",
+      "title": "Strisce, isole e passi carrabili",
+      "codes": [
+        "01004",
+        "01006",
+        "01021",
+        "01022"
+      ],
+      "sources": [
+        "cds-art-3",
+        "cds-art-22",
+        "cds-art-40",
+        "cds-art-158",
+        "cds-art-191",
+        "reg-art-46",
+        "reg-art-150",
+        "reg-art-120"
+      ]
+    },
+    {
+      "slug": "centro-abitato-ztl-e-aree-pedonali",
+      "title": "Centro abitato, ZTL e aree pedonali",
+      "codes": [
+        "01009",
+        "01011",
+        "01036"
+      ],
+      "sources": [
+        "cds-art-3",
+        "cds-art-7",
+        "cds-art-140",
+        "cds-art-144",
+        "cds-art-177",
+        "cds-art-145",
+        "cds-art-158",
+        "cds-art-191"
+      ]
+    },
+    {
+      "slug": "ciclomotori-e-motoveicoli",
+      "title": "Ciclomotori, motocicli, tricicli e quadricicli",
+      "codes": [
+        "01023",
+        "01024",
+        "01025",
+        "01030"
+      ],
+      "sources": [
+        "cds-art-47",
+        "cds-art-50",
+        "cds-art-52",
+        "cds-art-53",
+        "cds-art-80",
+        "cds-art-97",
+        "cds-art-116",
+        "cds-art-171",
+        "cds-art-142"
+      ]
+    },
+    {
+      "slug": "autoveicoli-e-macchine-agricole",
+      "title": "Autoveicoli, camper e macchine agricole",
+      "codes": [
+        "01026",
+        "01028",
+        "01031",
+        "01032"
+      ],
+      "sources": [
+        "cds-art-47",
+        "cds-art-54",
+        "cds-art-57",
+        "cds-art-58",
+        "cds-art-80",
+        "cds-art-114",
+        "cds-art-124",
+        "cds-art-142",
+        "cds-art-53",
+        "cds-art-56",
+        "cds-art-116"
+      ]
+    },
+    {
+      "slug": "rimorchi-caravan-e-pannelli",
+      "title": "Rimorchi, caravan e pannelli",
+      "codes": [
+        "01027",
+        "01029",
+        "01033",
+        "01051",
+        "01052",
+        "01053",
+        "01056",
+        "17035"
+      ],
+      "sources": [
+        "cds-art-54",
+        "cds-art-56",
+        "cds-art-72",
+        "cds-art-142",
+        "cds-art-164",
+        "cds-art-168",
+        "cds-art-47"
+      ]
+    },
+    {
+      "slug": "comportamento-del-conducente",
+      "title": "Il comportamento del conducente",
+      "codes": [
+        "01034",
+        "01035",
+        "01037",
+        "01038",
+        "01039",
+        "01040",
+        "01041",
+        "01057"
+      ],
+      "sources": [
+        "cds-art-140",
+        "cds-art-141",
+        "cds-art-145",
+        "cds-art-148",
+        "cds-art-149",
+        "cds-art-157",
+        "cds-art-158",
+        "cds-art-15",
+        "cds-art-9-bis",
+        "cds-art-9-ter",
+        "cds-art-161",
+        "cds-art-170"
+      ]
+    },
+    {
+      "slug": "pedoni-piu-fragili",
+      "title": "Anziani, non vedenti e pedoni fragili",
+      "codes": [
+        "01042",
+        "01043",
+        "01044",
+        "01050"
+      ],
+      "sources": [
+        "cds-art-140",
+        "cds-art-158",
+        "cds-art-190",
+        "cds-art-191"
+      ]
+    },
+    {
+      "slug": "bambini-attraversamenti-e-fermate",
+      "title": "Bambini, attraversamenti e fermate",
+      "codes": [
+        "01045",
+        "01046",
+        "01047",
+        "01048",
+        "01049"
+      ],
+      "sources": [
+        "cds-art-41",
+        "cds-art-140",
+        "cds-art-141",
+        "cds-art-148",
+        "cds-art-158",
+        "cds-art-191"
+      ]
+    }
+  ]
+}

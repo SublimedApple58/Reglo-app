@@ -1,0 +1,89 @@
+{
+  "topicSlug": "manutenzione-dei-freni",
+  "chapterNumber": 25,
+  "title": "Manutenzione dei freni",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 79 e 80 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.7; domande ministeriali del codice 25021 per le cause e gli effetti di una frenatura poco efficiente o squilibrata, che le fonti non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.7",
+      "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni, pneumatici"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "mf-difetti",
+      "text": "Chi fa l'esame deve essere in grado di riconoscere i difetti più ricorrenti degli elementi di meccanica legati alla sicurezza stradale, in particolare dei freni.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.7",
+      "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni"
+    },
+    {
+      "id": "mf-efficienza",
+      "text": "I veicoli a motore e i loro rimorchi, durante la circolazione, devono essere tenuti in condizioni di massima efficienza, tale da garantire la sicurezza.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 1",
+      "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza"
+    },
+    {
+      "id": "mf-revisione",
+      "text": "La revisione dei veicoli a motore e dei loro rimorchi serve ad accertare che ci siano in essi le condizioni di sicurezza per la circolazione.",
+      "source": "cds-art-80",
+      "ref": "art. 80 c. 1",
+      "quote": "la revisione generale o parziale delle categorie di veicoli a motore e dei loro rimorchi, al fine di accertare che sussistano in essi le condizioni di sicurezza per la circolazione"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il veicolo va tenuto in massima efficienza, tale da garantire la sicurezza, e la revisione serve proprio ad accertare che sia sicuro per circolare. Dei freni devi saper riconoscere i difetti più frequenti: la frenatura poco efficiente e quella squilibrata."
+    },
+    {
+      "type": "heading",
+      "text": "Da cosa dipende"
+    },
+    {
+      "type": "text",
+      "text": "La frenatura può diventare poco efficiente o squilibrata per aria o vapore nel circuito frenante idraulico, per le guarnizioni frenanti troppo consumate, per tamburi o dischi consumati in modo irregolare, per gomme dello stesso asse gonfiate a pressioni diverse, per un carico eccessivo o mal ripartito."
+    },
+    {
+      "type": "text",
+      "text": "Perde efficienza anche con le guarnizioni frenanti troppo riscaldate e con frenate eccessive e ripetute."
+    },
+    {
+      "type": "heading",
+      "text": "Cosa non c'entra"
+    },
+    {
+      "type": "text",
+      "text": "Non causano una frenatura poco efficiente o squilibrata: i meccanismi del freno di stazionamento consumati, il gioco del pedale della frizione, il servosterzo su un veicolo di piccola cilindrata, i freni a disco sull'asse posteriore, le gomme invernali su tutte e quattro le ruote o su strade senza neve, l'alimentazione a metano in montagna."
+    },
+    {
+      "type": "heading",
+      "text": "Freni squilibrati"
+    },
+    {
+      "type": "text",
+      "text": "Con i freni squilibrati, in frenata, può succedere che si blocchino solo le ruote di un lato e che il veicolo sbandi verso il lato della ruota che si blocca per prima. In genere il battistrada delle gomme si consuma in modo irregolare. Il surriscaldamento del liquido refrigerante del motore invece non è un loro effetto."
+    },
+    {
+      "type": "text",
+      "text": "Sulle discese molto ripide non viaggiare con il freno a mano tirato, neanche in parte. Cambiare le pastiglie dei freni non è un lavoro di manutenzione ordinaria che può fare qualunque conducente."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Aria nel circuito, guarnizioni consumate o surriscaldate, dischi e tamburi consumati male, gomme dello stesso asse a pressioni diverse, carico sbagliato: la frenata ne risente.",
+        "Gioco della frizione, servosterzo, freni a disco dietro, gomme invernali e metano non rendono la frenata poco efficiente o squilibrata.",
+        "Freni squilibrati: il veicolo sbanda verso la ruota che si blocca per prima e il battistrada si consuma male."
+      ]
+    }
+  ]
+}

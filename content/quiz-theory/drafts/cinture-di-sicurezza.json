@@ -1,0 +1,127 @@
+{
+  "topicSlug": "cinture-di-sicurezza",
+  "chapterNumber": 19,
+  "title": "Cinture di sicurezza",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 172 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.8; domande ministeriali dei codici 19001, 19004, 19006; figura 707 (spia della cintura) da una domanda dell'argomento 18. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.8",
+      "quote": "sistemi di sicurezza dei veicoli, in particolare: impiego delle cinture di sicurezza, poggiatesta e dotazioni per la sicurezza dei bambini"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "cs-obbligo",
+      "text": "Il conducente e i passeggeri dei veicoli delle categorie M1, N1, N2 e N3 muniti di cintura di sicurezza hanno l'obbligo di usarle in qualsiasi situazione di marcia.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 1",
+      "quote": "Il conducente e i passeggeri dei veicoli … e dei veicoli delle categorie M1, N1, N2 e N3, di cui all'articolo 47, comma 2, del presente codice, muniti di cintura di sicurezza, hanno l'obbligo di utilizzarle in qualsiasi situazione di marcia."
+    },
+    {
+      "id": "cs-bambini",
+      "text": "I bambini di statura inferiore a 1,50 m devono essere assicurati al sedile con un sistema di ritenuta per bambini.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 1",
+      "quote": "I bambini di statura inferiore a 1,50 m devono essere assicurati al sedile con un sistema di ritenuta per bambini"
+    },
+    {
+      "id": "cs-efficienza",
+      "text": "Il conducente è tenuto ad assicurarsi che i dispositivi del comma 1, tra cui le cinture di sicurezza, restino efficienti.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 1-2",
+      "quote": "muniti di cintura di sicurezza … Il conducente del veicolo è tenuto ad assicurarsi della persistente efficienza dei dispositivi di cui al comma 1."
+    },
+    {
+      "id": "cs-esenti-servizio",
+      "text": "Sono esentati dall'obbligo delle cinture le forze di polizia e la polizia municipale e provinciale in servizio di emergenza, i conducenti e gli addetti dei veicoli antincendio e sanitari durante un intervento di emergenza, e gli istruttori di guida quando svolgono le funzioni previste dall'art. 122 c. 2.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 8 lett. a, b, d",
+      "quote": "Sono esentati dall'obbligo di uso delle cinture di sicurezza e dei sistemi di ritenuta per bambini: … a) gli appartenenti alle forze di polizia e ai corpi di polizia municipale e provinciale nell'espletamento di un servizio di emergenza; … b) i conducenti e gli addetti dei veicoli del servizio antincendio e sanitario in caso di intervento di emergenza; … d) gli istruttori di guida quando esplicano le funzioni previste dall'articolo 122, comma 2;"
+    },
+    {
+      "id": "cs-esenti-salute",
+      "text": "Sono esentate dall'obbligo delle cinture le persone che, sulla base di certificazione sanitaria, sono affette da patologie particolari che controindicano l'uso dei dispositivi di ritenuta, e le donne in gravidanza con una certificazione del ginecologo curante che comprovi condizioni di rischio particolari dovute all'uso delle cinture.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 8 lett. e, f",
+      "quote": "Sono esentati dall'obbligo di uso delle cinture di sicurezza e dei sistemi di ritenuta per bambini: … e) le persone che risultino, sulla base di certificazione rilasciata dalla unità sanitaria locale o dalle competenti autorità di altro Stato membro delle Comunità europee, affette da patologie particolari o che presentino condizioni fisiche che costituiscono controindicazione specifica all'uso dei dispositivi di ritenuta. … f) le donne in stato di gravidanza sulla base della certificazione rilasciata dal ginecologo curante che comprovi condizioni di rischio particolari conseguenti all'uso delle cinture di sicurezza;"
+    },
+    {
+      "id": "cs-alterare",
+      "text": "Chi, pur facendo uso dei dispositivi di ritenuta, ne altera od ostacola il normale funzionamento è soggetto a una sanzione amministrativa.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 11",
+      "quote": "Chiunque, pur facendo uso dei dispositivi di ritenuta, ne altera od ostacola il normale funzionamento degli stessi è soggetto alla sanzione amministrativa"
+    },
+    {
+      "id": "cs-omologati",
+      "text": "Chi importa o produce per venderli in Italia, o vende, dispositivi di ritenuta di tipo non omologato è sanzionato, e questi dispositivi, anche se installati sui veicoli, sono soggetti a sequestro e confisca.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 12-13",
+      "quote": "Chiunque importa o produce per la commercializzazione sul territorio nazionale e chi commercializza dispositivi di ritenuta di tipo non omologato è soggetto alla sanzione amministrativa … I dispositivi di ritenuta di cui al comma 12, ancorché installati sui veicoli, sono soggetti al sequestro ed alla relativa confisca"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "La cintura di sicurezza ti tiene attaccato al sedile. In un urto o in una frenata improvvisa il corpo continua ad andare avanti: senza cintura sbatti contro il volante, il parabrezza o altre parti dell'abitacolo, o vieni sbalzato fuori dall'auto. Con la cintura i danni per te e per chi viaggia con te sono molto minori."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/707.gif",
+      "caption": "Spia di cintura di sicurezza non allacciata"
+    },
+    {
+      "type": "heading",
+      "text": "Sempre allacciata"
+    },
+    {
+      "type": "text",
+      "text": "In auto la cintura la usano tutti, conducente e passeggeri, davanti e dietro, in qualsiasi situazione di marcia. Non conta la velocità e non conta il tragitto: anche a 20 km/h, anche per poche centinaia di metri in città, la allacci. Gli incidenti succedono anche lì."
+    },
+    {
+      "type": "text",
+      "text": "L'airbag non la sostituisce: lavora insieme alla cintura. Se non la allacci si accende la spia: non c'è un comando sul cruscotto per spegnerla, si spegne quando la cintura è allacciata."
+    },
+    {
+      "type": "heading",
+      "text": "Chi può non metterla"
+    },
+    {
+      "type": "text",
+      "text": "Pochi casi, legati al lavoro o alla salute. La polizia in servizio di emergenza; ambulanze e vigili del fuoco durante un intervento di emergenza; l'istruttore di guida mentre fa lezione. Poi chi ha un certificato per particolari malattie e la donna incinta con un certificato del ginecologo che attesta un rischio dovuto alla cintura."
+    },
+    {
+      "type": "text",
+      "text": "Tutti gli altri la allacciano: chi ha più di 65 o di 70 anni, il postino durante il giro, e anche tu quando guidi con il foglio rosa."
+    },
+    {
+      "type": "heading",
+      "text": "Cintura in ordine"
+    },
+    {
+      "type": "text",
+      "text": "Le cinture devono essere omologate: chi vende dispositivi non omologati è sanzionato e, anche se montati sull'auto, vengono sequestrati. Chi guida deve assicurarsi che restino efficienti: ogni tanto controlla che il nastro non sia consumato e che la cintura si blocchi e si riavvolga bene."
+    },
+    {
+      "type": "text",
+      "text": "Non alterarla: niente mollette o attrezzi per non farla aderire al corpo, niente modifiche all'arrotolatore perché dà fastidio. Chi ne altera od ostacola il funzionamento è sanzionato, anche se la indossa."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Cintura per tutti, davanti e dietro, a qualsiasi velocità e su qualsiasi tragitto, anche in città.",
+        "Airbag o no, la cintura si allaccia.",
+        "Non sei esentato per età, per un lavoro come il postino o perché hai il foglio rosa.",
+        "Un bambino in braccio non lo protegge la tua cintura: sotto 1,50 m deve stare nel suo sistema di ritenuta."
+      ]
+    }
+  ]
+}

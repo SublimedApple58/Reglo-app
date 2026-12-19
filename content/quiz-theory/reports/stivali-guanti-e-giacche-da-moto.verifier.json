@@ -1,0 +1,187 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:58:32.645Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 7775,
+    "outputTokens": 1825,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0725
+  },
+  "answers": [
+    {
+      "id": 97098,
+      "answer": "V",
+      "evidence": "Proteggono piedi e caviglie dalle abrasioni se cadi"
+    },
+    {
+      "id": 97099,
+      "answer": "V",
+      "evidence": "riducono le distorsioni quando appoggi male il piede a terra e tengono al caldo le caviglie"
+    },
+    {
+      "id": 97100,
+      "answer": "V",
+      "evidence": "Non hanno stringhe né nastri liberi, che potrebbero impigliarsi nelle pedivelle della moto"
+    },
+    {
+      "id": 97101,
+      "answer": "V",
+      "evidence": "Proteggono piedi e caviglie dalle abrasioni se cadi"
+    },
+    {
+      "id": 97102,
+      "answer": "V",
+      "evidence": "Gli stivali da moto esistono e sono omologati secondo norme internazionali"
+    },
+    {
+      "id": 97103,
+      "answer": "V",
+      "evidence": "Sono fatti per non sfilarsi in una caduta"
+    },
+    {
+      "id": 97104,
+      "answer": "F",
+      "evidence": "Scarponi da trekking, da caccia, da pesca o da montagna non li sostituiscono: sono fatti per altro"
+    },
+    {
+      "id": 97105,
+      "answer": "F",
+      "evidence": "Non hanno stringhe né nastri liberi"
+    },
+    {
+      "id": 97106,
+      "answer": "F",
+      "evidence": "Non hanno la suola d'acciaio"
+    },
+    {
+      "id": 97107,
+      "answer": "F",
+      "evidence": "non salgono sopra il ginocchio"
+    },
+    {
+      "id": 97108,
+      "answer": "F",
+      "evidence": "non sono tutti di gomma ignifuga"
+    },
+    {
+      "id": 97109,
+      "answer": "F",
+      "evidence": "Gli stivali da moto esistono e sono omologati secondo norme internazionali | Scarponi da trekking, da caccia, da pesca o da montagna non li sostituiscono"
+    },
+    {
+      "id": 97110,
+      "answer": "V",
+      "evidence": "Su ciclomotore e moto conviene portare i guanti protettivi"
+    },
+    {
+      "id": 97111,
+      "answer": "V",
+      "evidence": "Quelli omologati proteggono il dorso della mano se colpisci qualcosa di duro"
+    },
+    {
+      "id": 97112,
+      "answer": "V",
+      "evidence": "il palmo se strisci sull'asfalto"
+    },
+    {
+      "id": 97113,
+      "answer": "V",
+      "evidence": "Ti danno la giusta sensibilità e una presa più sicura su leve e manopole"
+    },
+    {
+      "id": 97114,
+      "answer": "V",
+      "evidence": "imbottiture diverse per estate e inverno"
+    },
+    {
+      "id": 97115,
+      "answer": "V",
+      "evidence": "conviene portare i guanti protettivi, anche d'estate"
+    },
+    {
+      "id": 97116,
+      "answer": "V",
+      "evidence": "Hanno sistemi di chiusura che li tengono sulla mano in una caduta"
+    },
+    {
+      "id": 97117,
+      "answer": "F",
+      "evidence": "Quelli omologati proteggono il dorso della mano"
+    },
+    {
+      "id": 97118,
+      "answer": "F",
+      "evidence": "non si sostituiscono con quelli da sci"
+    },
+    {
+      "id": 97119,
+      "answer": "F",
+      "evidence": "Senza guanti non sei più rapido sui comandi: hai solo le mani scoperte"
+    },
+    {
+      "id": 97120,
+      "answer": "F",
+      "evidence": "non si riconoscono da colore o disegni"
+    },
+    {
+      "id": 97121,
+      "answer": "F",
+      "evidence": "Non arrivano al gomito"
+    },
+    {
+      "id": 97122,
+      "answer": "F",
+      "evidence": "anche d'estate e anche sul ciclomotore"
+    },
+    {
+      "id": 97123,
+      "answer": "F",
+      "evidence": "anche d'estate: non servono soprattutto contro il freddo"
+    },
+    {
+      "id": 97124,
+      "answer": "V",
+      "evidence": "La giacca da moto resiste all'abrasione se scivoli sull'asfalto"
+    },
+    {
+      "id": 97125,
+      "answer": "V",
+      "evidence": "ha protezioni rigide su spalle e gomiti, nei punti delle articolazioni"
+    },
+    {
+      "id": 97126,
+      "answer": "V",
+      "evidence": "Gli indumenti omologati sono provati per resistere al taglio e all'abrasione nell'urto"
+    },
+    {
+      "id": 97127,
+      "answer": "F",
+      "evidence": "provati per resistere al taglio e all'abrasione nell'urto, non al lavaggio"
+    },
+    {
+      "id": 97128,
+      "answer": "F",
+      "evidence": "Ci sono giacche anche estive"
+    },
+    {
+      "id": 97129,
+      "answer": "F",
+      "evidence": "e di qualunque colore, non solo nere"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

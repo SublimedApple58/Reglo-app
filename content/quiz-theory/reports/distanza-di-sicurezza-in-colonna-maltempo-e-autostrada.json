@@ -1,0 +1,103 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "distanza-di-sicurezza-in-colonna-maltempo-e-autostrada",
+  "checkedAt": "2026-12-18T22:58:48.011Z",
+  "blocksHash": "f7ddf2b80ba777b18613089cfc0dceeefaf5cdfaa59c993c52e5935886b9f553",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 20,
+    "total": 20,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 7,
+    "total": 7,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-149",
+        "ref": "art. 149 c. 1",
+        "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono.",
+        "textHash": "047aec1b3c32ab889f40d66c90ec530606b0e5cc113c4bb0c4d2d0e1fb9dea9f",
+        "found": true,
+        "claim": "dcm-tutti"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-149",
+        "ref": "art. 149 c. 2",
+        "quote": "Fuori dei centri abitati, quando sia stabilito un divieto di sorpasso solo per alcune categorie di veicoli, tra tali veicoli deve essere mantenuta una distanza non inferiore a 100 m. Questa disposizione non si osserva nei tratti di strada con due o più corsie per senso di marcia.",
+        "textHash": "047aec1b3c32ab889f40d66c90ec530606b0e5cc113c4bb0c4d2d0e1fb9dea9f",
+        "found": true,
+        "claim": "dcm-100m"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 3",
+        "quote": "il conducente deve regolare la velocità … nelle forti discese … nei casi di insufficiente visibilità per condizioni atmosferiche",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "dcm-meteo"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 1 lett. c",
+        "quote": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade di cui all'art. 175, comma 1, è vietato: … c) circolare sulle corsie per la sosta di emergenza se non per arrestarsi o riprendere la marcia",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true,
+        "claim": "dcm-emergenza"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 1",
+        "quote": "Il carico dei veicoli deve essere sistemato in modo da evitare la caduta o la dispersione dello stesso; da non diminuire la visibilità al conducente né impedirgli la libertà dei movimenti nella guida; da non compromettere la stabilità del veicolo",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true,
+        "claim": "dcm-carico"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 6",
+        "quote": "In ogni caso la sporgenza longitudinale deve essere segnalata mediante uno o due speciali pannelli quadrangolari, rivestiti di materiale retroriflettente, posti alle estremità della sporgenza",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true,
+        "claim": "dcm-sporgente"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.3",
+        "quote": "principi fondamentali relativi all'osservanza della distanza di sicurezza fra i veicoli, allo spazio di frenata e alla tenuta di strada in diverse condizioni sia atmosferiche sia della strada",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 6,
+    "total": 6,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 14029,
+    "outputTokens": 1797,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0775
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "topicSlug": "veicoli-operativi-e-cantieri-mobili",
+  "chapterNumber": 9,
+  "title": "Veicoli operativi e cantieri mobili",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "Regolamento artt. 30, 38, 39 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 09006, 09007 con le loro figure, per ciò che la norma non dice. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "vo-pannello",
+      "text": "I veicoli operativi e i mezzi usati per i lavori o la manutenzione stradale, fermi o in movimento se esposti al traffico, portano dietro un pannello a strisce bianche e rosse con un segnale di passaggio obbligatorio la cui freccia indica il lato da cui il veicolo può essere superato.",
+      "source": "reg-art-38",
+      "ref": "art. 38 c. 1",
+      "quote": "I veicoli operativi, i macchinari e i mezzi d'opera impiegati per i lavori o per la manutenzione stradale, fermi od in movimento se esposti al traffico,, devono portare posteriormente un pannello a strisce bianche e rosse, integrato da un segnale di PASSAGGIO OBBLIGATORIO con freccia orientata verso il lato dove il veicolo può essere superato"
+    },
+    {
+      "id": "vo-lenti",
+      "text": "Lo stesso pannello lo usano anche i veicoli che, per il carico, la massa o l'ingombro, devono andare a velocità particolarmente ridotta; questi hanno anche una o più luci gialle lampeggianti.",
+      "source": "reg-art-38",
+      "ref": "art. 38 c. 1",
+      "quote": "Questo tipo di segnalazione deve essere usato anche dai veicoli che per la natura del carico o la massa o l'ingombro devono procedere a velocità particolarmente ridotta. In questi casi, detti veicoli devono essere equipaggiati con una o più luci gialle lampeggianti."
+    },
+    {
+      "id": "vo-fermi",
+      "text": "I veicoli operativi fermi anche per lavori brevissimi, come cambiare una lampadina dell'illuminazione pubblica, devono essere presegnalati con anticipo.",
+      "source": "reg-art-38",
+      "ref": "art. 38 c. 2",
+      "quote": "I veicoli operativi, anche se sono fermi per compiere lavori di manutenzione di brevissima durata quali la sostituzione di lampadine della pubblica illuminazione o rappezzi al manto stradale, devono essere presegnalati con opportuno anticipo"
+    },
+    {
+      "id": "cm-definizione",
+      "text": "Un cantiere è mobile quando i lavori avanzano a una velocità media che va da poche centinaia di metri al giorno a qualche km/h.",
+      "source": "reg-art-39",
+      "ref": "art. 39 c. 1",
+      "quote": "Un cantiere stradale si definisce \"mobile\" se è caratterizzato da una velocità media di avanzamento dei lavori, che può variare da poche centinaia di m/giorno a qualche km/h."
+    },
+    {
+      "id": "cm-preavviso",
+      "text": "Sulle strade con almeno due corsie per senso di marcia il cantiere mobile si presegnala con un cartello che contiene il segnale Lavori, il segnale corsie disponibili, il pannello con la distanza del cantiere ed eventuali luci gialle lampeggianti; il preavviso può stare anche su un veicolo.",
+      "source": "reg-art-39",
+      "ref": "art. 39 c. 2",
+      "quote": "Il segnalamento di un cantiere mobile su strade con almeno due corsie per senso di marcia consiste in un: … PRESEGNALAMENTO disposto sulla banchina e spostato in avanti in maniera coordinata all'avanzamento dei lavori, ovvero anche su un primo veicolo a copertura e protezione anticipata … è costituita generalmente di un cartello composito contenente il segnale LAVORI, il segnale CORSIE DISPONIBILI, il pannello integrativo indicante la distanza del cantiere (figg. II.399/a e II.399/b), ed eventuali luci gialle lampeggianti"
+    },
+    {
+      "id": "cm-protezione",
+      "text": "Sul posto il cantiere mobile ha un pannello a strisce bianche e rosse con passaggio obbligatorio, la cui freccia indica il lato da cui si supera la zona del cantiere, con luci gialle lampeggianti.",
+      "source": "reg-art-39",
+      "ref": "art. 39 c. 2",
+      "quote": "SEGNALE MOBILE DI PROTEZIONE (fig. II.401), costituito da un pannello a strisce bianche e rosse contenente un segnale di passaggio obbligatorio con freccia orientata verso il lato dove può essere superata la zona del cantiere ed integrato da luci gialle lampeggianti"
+    },
+    {
+      "id": "cm-giallo",
+      "text": "I segnali di pericolo o di indicazione temporanei hanno il fondo giallo.",
+      "source": "reg-art-30",
+      "ref": "art. 30 c. 2",
+      "quote": "I segnali di pericolo o di indicazione da utilizzare per il segnalamento temporaneo hanno colore di fondo giallo."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Non tutti i lavori stanno fermi. A volte il cantiere è un mezzo che lavora sulla strada e si sposta piano: ripara l'asfalto, pulisce, cambia le lampadine dei lampioni. Lo riconosci dal pannello a strisce bianche e rosse che porta dietro."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/279.gif",
+      "name": "Pannello dei veicoli operativi: strisce bianche e rosse con passaggio obbligatorio, freccia in basso a destra",
+      "explanation": "Sta dietro ai mezzi dei lavori, fermi o in movimento: la freccia indica il lato da cui puoi superare il veicolo."
+    },
+    {
+      "type": "heading",
+      "text": "Il veicolo dei lavori"
+    },
+    {
+      "type": "text",
+      "text": "Questo pannello lo trovi sui mezzi per i lavori o la manutenzione stradale, fermi sulla carreggiata o in lento movimento, e anche sui veicoli che devono andare molto piano per il carico o l'ingombro. La freccia ti dice da che parte superarlo: qui verso destra, quindi lo passi a destra, non a sinistra."
+    },
+    {
+      "type": "text",
+      "text": "Quando lo vedi, rallenta: davanti a te c'è un veicolo fermo o che va adagio. Il pannello non ti dice di svoltare subito, non ti obbliga a fermarti o a sostare a destra e non annuncia una corsia chiusa."
+    },
+    {
+      "type": "heading",
+      "text": "Il cantiere mobile"
+    },
+    {
+      "type": "text",
+      "text": "Un cantiere è mobile quando i lavori avanzano piano lungo la strada. Sulle strade con almeno due corsie per senso di marcia te lo annuncia un cartello giallo, a terra o montato su un veicolo, spesso con luci gialle lampeggianti."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/280.gif",
+      "name": "Preavviso di cantiere mobile: corsie disponibili (da tre a due, chiusa la sinistra), Lavori a 500 m, luci gialle",
+      "explanation": "Annuncia un cantiere mobile più avanti: ti mostra quali corsie restano disponibili e a che distanza è il cantiere."
+    },
+    {
+      "type": "text",
+      "text": "Il cartello unisce il segnale Lavori, la distanza del cantiere e le corsie disponibili. Qui le corsie passano da tre a due: quella di sinistra, in rosso, è chiusa, quindi la strettoia è a sinistra e ti sposti verso destra. Non dice quanti veicoli possono passare insieme e non indica una piazzola."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Strisce bianche e rosse con freccia: supera il mezzo dal lato della freccia.",
+        "Le frecce nere sono le corsie aperte; quella rossa è la corsia chiusa.",
+        "Vicino a un veicolo dei lavori rallenta: è fermo o va molto piano."
+      ]
+    }
+  ]
+}

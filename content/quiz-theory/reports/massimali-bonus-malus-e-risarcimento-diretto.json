@@ -1,0 +1,58 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "massimali-bonus-malus-e-risarcimento-diretto",
+  "checkedAt": "2026-12-19T00:43:14.904Z",
+  "blocksHash": "667603bbd72cc85fe194c4e24e89537c926451b8ae22e00c37994eeb4bdda3fe",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 16,
+    "total": 16,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 2,
+    "total": 2,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-193",
+        "ref": "art. 193 c. 1",
+        "quote": "I veicoli di cui all'articolo 1, comma 1, lettera rrr), del decreto legislativo 7 settembre 2005, n. 209, non possono essere posti in circolazione sulla strada senza la copertura assicurativa a norma delle vigenti disposizioni di legge sulla responsabilità civile verso terzi.",
+        "textHash": "e62afeb6fac013f7134f91ad2c4c74d0571a959bbbba9c208ca6d10afd2f8cf1",
+        "found": true,
+        "claim": "mb-obbligo-rca"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.5",
+        "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 1,
+    "total": 1,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 6932,
+    "outputTokens": 939,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0492
+  }
+}

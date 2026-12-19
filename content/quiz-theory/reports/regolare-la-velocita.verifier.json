@@ -1,391 +1,400 @@
 {
-  "model": "openai:gpt-5.5-2026-04-23/verifier-v3",
-  "checkedAt": "2026-12-17T00:05:36.811Z",
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T17:09:35.078Z",
   "usage": {
-    "calls": 7,
-    "inputTokens": 10540,
-    "outputTokens": 5491
+    "calls": 3,
+    "inputTokens": 12069,
+    "outputTokens": 4619,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1502
   },
   "answers": [
     {
       "id": 94944,
       "answer": "V",
-      "evidence": "tenendo conto delle caratteristiche, dello stato e del carico del veicolo"
+      "evidence": "Per sceglierla guardi il veicolo (com'è fatto, in che stato è, quanto è carico)"
     },
     {
       "id": 94945,
       "answer": "V",
-      "evidence": "tenendo conto delle caratteristiche, dello stato e del carico del veicolo"
+      "evidence": "guardi il veicolo (com'è fatto, in che stato è, quanto è carico)"
     },
     {
       "id": 94946,
       "answer": "V",
-      "evidence": "tenendo conto delle caratteristiche, dello stato e del carico del veicolo"
+      "evidence": "guardi il veicolo (com'è fatto, in che stato è, quanto è carico)"
     },
     {
       "id": 94947,
       "answer": "V",
-      "evidence": "delle caratteristiche e delle condizioni della strada e del traffico"
+      "evidence": "la strada (com'è fatta, se è bagnata, sporca o tenuta male)"
     },
     {
       "id": 94948,
       "answer": "V",
-      "evidence": "delle caratteristiche e delle condizioni della strada e del traffico"
+      "evidence": "la strada (com'è fatta, se è bagnata, sporca o tenuta male)"
     },
     {
       "id": 94949,
       "answer": "V",
-      "evidence": "delle caratteristiche e delle condizioni della strada e del traffico"
+      "evidence": "la strada (com'è fatta, se è bagnata, sporca o tenuta male) e il traffico"
     },
     {
       "id": 94950,
       "answer": "V",
-      "evidence": "così da evitare pericoli per persone e cose"
+      "evidence": "così da non creare pericolo per le persone e per le cose né disordine nel traffico"
     },
     {
       "id": 94951,
       "answer": "V",
-      "evidence": "così da evitare pericoli per persone e cose"
+      "evidence": "così da non creare pericolo per le persone e per le cose né disordine nel traffico"
     },
     {
       "id": 94952,
       "answer": "V",
-      "evidence": "e disordine per la circolazione"
+      "evidence": "così da non creare pericolo per le persone e per le cose né disordine nel traffico"
     },
     {
       "id": 94953,
       "answer": "V",
-      "evidence": "Il limite del cartello è il massimo, non la velocità giusta."
+      "evidence": "E resti sempre dentro i limiti, anche quelli fissati da un cartello."
     },
     {
       "id": 94954,
       "answer": "V",
-      "evidence": "Il limite del cartello è il massimo, non la velocità giusta. | devono imporre, con nebbia e visibilità sotto i 100 m, limiti massimi temporanei di velocità"
+      "evidence": "E resti sempre dentro i limiti, anche quelli fissati da un cartello."
     },
     {
       "id": 94955,
       "answer": "V",
-      "evidence": "«Ogni altra circostanza» comprende il tempo atmosferico"
+      "evidence": "Poi tutto il resto: il tempo, il vento forte di lato"
     },
     {
       "id": 94956,
       "answer": "F",
-      "evidence": "non si guarda solo il limite massimo"
-    },
-    {
-      "id": 94957,
-      "answer": "F",
-      "evidence": "Non dipende dalla tua bravura al volante"
+      "evidence": "Non guardi solo il limite né solo la tua salute: conta tutto"
     },
     {
       "id": 94958,
       "answer": "F",
-      "evidence": "né dalla marca delle gomme"
+      "evidence": "e nemmeno la marca delle gomme"
     },
     {
       "id": 94959,
       "answer": "F",
-      "evidence": "La velocità non si sceglie in base alla fretta, al tempo che hai o a quanto è lontana la meta."
+      "evidence": "La velocità non la decidono la fretta, il tempo che hai o quanto è lontana la meta"
     },
     {
       "id": 94960,
       "answer": "V",
-      "evidence": "Il conducente deve sempre conservare il controllo del veicolo"
+      "evidence": "Devi tenere sempre il controllo del veicolo"
     },
     {
       "id": 94961,
       "answer": "V",
-      "evidence": "essere in grado di fare in sicurezza tutte le manovre, soprattutto fermarsi in tempo"
+      "evidence": "essere in grado di fermarti in sicurezza nello spazio che vedi libero davanti a te"
     },
     {
       "id": 94962,
       "answer": "V",
-      "evidence": "soprattutto fermarsi in tempo entro il suo campo di visibilità e davanti a qualsiasi ostacolo prevedibile"
+      "evidence": "essere in grado di fermarti in sicurezza nello spazio che vedi libero davanti a te"
     },
     {
       "id": 94963,
       "answer": "V",
-      "evidence": "In particolare la velocità va regolata: nei tratti a visibilità limitata, nelle curve"
+      "evidence": "Rallenta dove vedi poco: curve, dossi, tratti a visuale non libera"
     },
     {
       "id": 94964,
       "answer": "V",
-      "evidence": "In particolare la velocità va regolata: nei tratti a visibilità limitata"
+      "evidence": "Rallenta dove vedi poco: curve, dossi, tratti a visuale non libera"
     },
     {
       "id": 94965,
       "answer": "V",
-      "evidence": "In particolare la velocità va regolata: nei tratti a visibilità limitata, nelle curve, vicino a incroci"
+      "evidence": "Rallenta anche dove ci sono persone: prima di un incrocio"
     },
     {
       "id": 94966,
       "answer": "V",
-      "evidence": "vicino a incroci e scuole o ad altri luoghi frequentati da bambini"
+      "evidence": "vicino a scuole e luoghi con bambini"
     },
     {
       "id": 94967,
       "answer": "V",
-      "evidence": "scuole o ad altri luoghi frequentati da bambini indicati dagli appositi segnali"
+      "evidence": "vicino a scuole e luoghi con bambini"
     },
     {
       "id": 94968,
       "answer": "V",
-      "evidence": "nelle forti discese, nei passaggi stretti o ingombrati"
+      "evidence": "E dove la strada tiene poco: forti discese"
     },
     {
       "id": 94969,
       "answer": "V",
-      "evidence": "nelle forti discese, nei passaggi stretti o ingombrati"
+      "evidence": "Dove lo spazio è poco: strettoie, passaggi ingombrati"
     },
     {
       "id": 94970,
       "answer": "V",
-      "evidence": "nelle forti discese, nei passaggi stretti o ingombrati"
+      "evidence": "Dove lo spazio è poco: strettoie, passaggi ingombrati"
     },
     {
       "id": 94971,
       "answer": "V",
-      "evidence": "nei passaggi stretti o ingombrati, di notte"
+      "evidence": "tratti a visuale non libera, di notte, con nebbia o foschia"
     },
     {
       "id": 94972,
       "answer": "V",
-      "evidence": "attraversando i centri abitati e nei tratti con edifici ai lati"
+      "evidence": "attraversando i paesi e lungo le strade con case ai lati"
     },
     {
       "id": 94973,
       "answer": "V",
-      "evidence": "attraversando i centri abitati e nei tratti con edifici ai lati"
+      "evidence": "attraversando i paesi e lungo le strade con case ai lati"
     },
     {
       "id": 94974,
       "answer": "V",
-      "evidence": "In particolare la velocità va regolata: nei tratti a visibilità limitata, nelle curve, vicino a incroci e scuole | Spazi stretti: strettoie, passaggi ingombrati, incrocio difficile con un altro veicolo."
+      "evidence": "quando è difficile incrociare un altro veicolo"
     },
     {
       "id": 94975,
       "answer": "V",
-      "evidence": "Visibilità ridotta: curve, dossi, tratti a visuale non libera, nebbia o foschia, notte."
+      "evidence": "di notte, con nebbia o foschia"
     },
     {
       "id": 94976,
       "answer": "V",
-      "evidence": "Strada che tiene poco: bagnata, viscida per neve, ghiaccio, foglie o fango."
+      "evidence": "fondo viscido per acqua, neve, ghiaccio, foglie o fango"
     },
     {
       "id": 94977,
       "answer": "V",
-      "evidence": "Strada che tiene poco: bagnata, viscida per neve, ghiaccio, foglie o fango."
+      "evidence": "fondo viscido per acqua, neve, ghiaccio, foglie o fango"
     },
     {
       "id": 94978,
       "answer": "F",
-      "evidence": "Non è obbligatorio rallentare solo perché la strada è a senso unico"
+      "evidence": "Non devi rallentare solo perché la strada è a senso unico, provinciale o in salita"
     },
     {
       "id": 94979,
       "answer": "F",
-      "evidence": "Non è obbligatorio rallentare solo perché la strada è a senso unico, è provinciale, è in salita, sei fuori città"
+      "evidence": "perché sei fuori città"
     },
     {
       "id": 94980,
       "answer": "F",
-      "evidence": "Non è obbligatorio rallentare solo perché la strada è a senso unico, è provinciale, è in salita"
+      "evidence": "Non devi rallentare solo perché la strada è a senso unico, provinciale o in salita"
     },
     {
       "id": 94981,
       "answer": "F",
-      "evidence": "la regola vale di giorno e di notte"
+      "evidence": "La velocità la regoli sempre: di giorno e di notte"
     },
     {
       "id": 94982,
       "answer": "F",
-      "evidence": "la regola vale di giorno e di notte, in curva e in rettilineo"
+      "evidence": "La velocità la regoli sempre: di giorno e di notte, in curva e in rettilineo"
     },
     {
       "id": 94983,
       "answer": "F",
-      "evidence": "Non è obbligatorio rallentare solo perché la strada è a senso unico, è provinciale, è in salita"
+      "evidence": "Non devi rallentare solo perché la strada è a senso unico, provinciale o in salita"
     },
     {
       "id": 94984,
       "answer": "F",
-      "evidence": "Non serve rallentare davanti a qualunque cartello, né a ogni segnale di indicazione."
+      "evidence": "c'è un autovelox, un cartello qualsiasi o un autobus che ti segue"
     },
     {
       "id": 94985,
       "answer": "F",
-      "evidence": "non si rallenta solo davanti ai vigili"
+      "evidence": "carico o scarico, con o senza vigili"
     },
     {
       "id": 94987,
       "answer": "F",
-      "evidence": "la regola vale di giorno e di notte, in curva e in rettilineo, su ogni tipo di strada."
+      "evidence": "su ogni tipo di strada"
     },
     {
       "id": 94988,
       "answer": "F",
-      "evidence": "non si rallenta solo davanti ai vigili o solo ad auto scarica"
+      "evidence": "carico o scarico, con o senza vigili"
     },
     {
       "id": 94989,
       "answer": "F",
-      "evidence": "Non è obbligatorio rallentare solo perché la strada è a senso unico, è provinciale, è in salita, sei fuori città, c'è un autovelox"
+      "evidence": "c'è un autovelox, un cartello qualsiasi o un autobus che ti segue"
     },
     {
       "id": 95064,
       "answer": "V",
-      "evidence": "Visibilità ridotta: curve, dossi, tratti a visuale non libera, nebbia o foschia, notte."
+      "evidence": "Rallenta dove vedi poco: curve, dossi, tratti a visuale non libera"
     },
     {
       "id": 95065,
       "answer": "V",
-      "evidence": "così da evitare pericoli per persone e cose e disordine per la circolazione"
+      "evidence": "così da non creare pericolo per le persone e per le cose né disordine nel traffico"
     },
     {
       "id": 95066,
       "answer": "V",
-      "evidence": "Una velocità adeguata ti permette di reagire con sicurezza a un imprevisto."
+      "evidence": "Vai a una velocità che ti lasci il margine per reagire a un imprevisto."
     },
     {
       "id": 95067,
       "answer": "V",
-      "evidence": "Conta anche come stai tu: se sei stanco o non stai bene vai più piano."
+      "evidence": "e come stai tu, stanco o riposato"
     },
     {
       "id": 95068,
       "answer": "V",
-      "evidence": "tenendo conto delle caratteristiche, dello stato e del carico del veicolo"
+      "evidence": "guardi il veicolo (com'è fatto, in che stato è, quanto è carico)"
     },
     {
       "id": 95069,
       "answer": "F",
-      "evidence": "La velocità non si sceglie in base alla fretta, al tempo che hai"
-    },
-    {
-      "id": 95070,
-      "answer": "F",
-      "evidence": "Non è obbligatorio rallentare solo perché la strada è a senso unico, è provinciale, è in salita, sei fuori città"
+      "evidence": "La velocità non la decidono la fretta, il tempo che hai"
     },
     {
       "id": 95113,
       "answer": "V",
-      "evidence": "In particolare la velocità va regolata: nei tratti a visibilità limitata, nelle curve, vicino a incroci e scuole"
+      "evidence": "Rallenta anche dove ci sono persone: prima di un incrocio"
     },
     {
       "id": 95114,
       "answer": "V",
-      "evidence": "Spazi stretti: strettoie, passaggi ingombrati, incrocio difficile con un altro veicolo."
+      "evidence": "Dove lo spazio è poco: strettoie, passaggi ingombrati"
     },
     {
       "id": 95115,
       "answer": "V",
-      "evidence": "Spazi stretti: strettoie, passaggi ingombrati, incrocio difficile con un altro veicolo."
+      "evidence": "quando è difficile incrociare un altro veicolo"
     },
     {
       "id": 95116,
       "answer": "V",
-      "evidence": "Visibilità ridotta: curve, dossi, tratti a visuale non libera, nebbia o foschia, notte."
+      "evidence": "Rallenta dove vedi poco: curve, dossi, tratti a visuale non libera"
     },
     {
       "id": 95117,
       "answer": "V",
-      "evidence": "pedoni che camminano sulla carreggiata perché manca il marciapiede."
+      "evidence": "quando i pedoni camminano sulla carreggiata perché manca il marciapiede"
     },
     {
       "id": 95118,
       "answer": "V",
-      "evidence": "Strada che tiene poco: bagnata, viscida per neve, ghiaccio, foglie o fango."
+      "evidence": "fondo viscido per acqua, neve, ghiaccio, foglie o fango"
     },
     {
       "id": 95119,
       "answer": "F",
-      "evidence": "il tramonto da solo non è un motivo."
+      "evidence": "Conta la notte, non il momento del tramonto."
     },
     {
       "id": 95120,
       "answer": "F",
-      "evidence": "Si modera la velocità prima di un incrocio, non subito dopo"
+      "evidence": "Rallenti prima dell'incrocio, non subito dopo."
     },
     {
       "id": 95121,
       "answer": "F",
-      "evidence": "La velocità non si sceglie in base alla fretta, al tempo che hai o a quanto è lontana la meta."
+      "evidence": "La velocità non la decidono la fretta"
     },
     {
       "id": 95122,
       "answer": "F",
-      "evidence": "Il conducente deve regolare la velocità tenendo conto delle caratteristiche, dello stato e del carico del veicolo, delle caratteristiche e delle condizioni della strada e del traffico e di ogni altra circostanza"
+      "evidence": "Non guardi solo il limite né solo la tua salute: conta tutto"
     },
     {
       "id": 95123,
       "answer": "F",
-      "evidence": "Non c'è nessuna velocità minima di 30 km/h."
+      "evidence": "Non c'è una velocità minima di 30 km/h."
     },
     {
       "id": 95124,
       "answer": "F",
-      "evidence": "Non è obbligatorio rallentare solo perché la strada è a senso unico, è provinciale, è in salita, sei fuori città, c'è un autovelox o un autobus ti segue."
+      "evidence": "c'è un autovelox, un cartello qualsiasi o un autobus che ti segue"
     },
     {
       "id": 95125,
       "answer": "V",
-      "evidence": "«Ogni altra circostanza» comprende il tempo atmosferico, il vento laterale forte, il sole basso che abbaglia, una strada sporca o tenuta male."
+      "evidence": "la strada (com'è fatta, se è bagnata, sporca o tenuta male)"
     },
     {
       "id": 95126,
       "answer": "V",
-      "evidence": "«Ogni altra circostanza» comprende il tempo atmosferico, il vento laterale forte, il sole basso che abbaglia, una strada sporca o tenuta male."
+      "evidence": "il vento forte di lato"
     },
     {
       "id": 95127,
       "answer": "V",
-      "evidence": "«Ogni altra circostanza» comprende il tempo atmosferico, il vento laterale forte, il sole basso che abbaglia, una strada sporca o tenuta male."
+      "evidence": "il sole basso che ti abbaglia"
     },
     {
       "id": 95128,
       "answer": "V",
-      "evidence": "Quindi anche su autostrade e strade extraurbane principali, con nebbia fitta e visibilità sotto i 100 m, si può trovare un limite temporaneo di 50 km/h."
+      "evidence": "Con nebbia fitta e visibilità sotto i 100 metri, anche in autostrada e sulle extraurbane principali, puoi trovare un limite temporaneo di 50 km/h"
     },
     {
       "id": 95129,
       "answer": "F",
-      "evidence": "In città il limite è 50 km/h, non 60; sulle extraurbane principali è 110, non 100."
+      "evidence": "Salvo cartelli diversi: 130 in autostrada, 110 sulle extraurbane principali"
     },
     {
       "id": 95130,
       "answer": "F",
-      "evidence": "In città il limite è 50 km/h, non 60; sulle extraurbane principali è 110, non 100."
+      "evidence": "90 sulle secondarie, 50 in città"
     },
     {
       "id": 95131,
       "answer": "F",
-      "evidence": "Non serve rallentare davanti a qualunque cartello, né a ogni segnale di indicazione."
+      "evidence": "c'è un autovelox, un cartello qualsiasi o un autobus che ti segue"
     }
   ],
   "support": [
     {
-      "index": 2,
+      "index": 1000,
       "supported": true,
       "note": ""
     },
     {
-      "index": 4,
+      "index": 1001,
       "supported": true,
       "note": ""
     },
     {
-      "index": 6,
+      "index": 1002,
       "supported": true,
       "note": ""
     },
     {
-      "index": 9,
+      "index": 1003,
       "supported": true,
       "note": ""
     },
     {
-      "index": 11,
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
       "supported": true,
       "note": ""
     }

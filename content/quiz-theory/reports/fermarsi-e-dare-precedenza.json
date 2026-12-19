@@ -1,0 +1,175 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "fermarsi-e-dare-precedenza",
+  "checkedAt": "2026-12-18T20:59:02.862Z",
+  "blocksHash": "955377a2f00cb4c46c83fb7b784e9005d8daf012100be0e96cd5e25e1a0060d2",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 32,
+    "total": 32,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 15,
+    "total": 15,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-39",
+        "ref": "art. 39 c. 1 lett. B",
+        "quote": "B) segnali di prescrizione: rendono noti obblighi, divieti e limitazioni cui gli utenti della strada devono uniformarsi; si suddividono in: … a) segnali di precedenza",
+        "textHash": "e20d2a8bc6965f40edf73a17a595a6ca36066e0714d1bd762205a770b4ada140",
+        "found": true,
+        "claim": "st-prescrizione"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-105",
+        "ref": "art. 105 c. 1",
+        "quote": "quelli che impongono ai conducenti l'obbligo di dare la precedenza, che comprendono i segnali di: … b) fermarsi e dare precedenza (art. 107), … c) preavviso di dare precedenza (art. 108)",
+        "textHash": "bfdf2768d14c9943ec4715dcb88084a14e159cae95c720ecd6b42fb66bb55799",
+        "found": true,
+        "claim": "st-classe"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-105",
+        "ref": "art. 105 c. 1",
+        "quote": "e) dare precedenza nei sensi unici alternati (art. 110)",
+        "textHash": "bfdf2768d14c9943ec4715dcb88084a14e159cae95c720ecd6b42fb66bb55799",
+        "found": true,
+        "claim": "st-sensi-alternati"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-107",
+        "ref": "art. 107 c. 1",
+        "quote": "Il segnale FERMARSI E DARE PRECEDENZA (fig. II.37) deve essere installato nelle intersezioni o nei luoghi che non godono del diritto di precedenza, per indicare ai conducenti l'obbligo di fermarsi, in corrispondenza dell'apposita striscia di arresto, e di dare la precedenza prima di inoltrarsi nell'area dell'intersezione o di immettersi nel flusso della circolazione.",
+        "textHash": "c07eb704a46b66a6e0540e4a3fcceca6fa6cbcdafb146abc09e2b31898e30021",
+        "found": true,
+        "claim": "st-obbligo"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-145",
+        "ref": "art. 145 c. 5",
+        "quote": "I conducenti sono tenuti a fermarsi in corrispondenza della striscia di arresto, prima di immettersi nella intersezione, quando sia così stabilito dall'autorità competente ai sensi dell'art. 37 e la prescrizione sia resa nota con apposito segnale.",
+        "textHash": "67cbfdaa48970dda17466e31c229b5663e2184287353025793fd00c8ef41da32",
+        "found": true,
+        "claim": "st-fermarsi"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-107",
+        "ref": "art. 107 c. 2",
+        "quote": "Il segnale deve essere utilizzato nelle intersezioni ove non sia stato possibile garantire le condizioni di sufficiente visibilità di cui all'articolo 106, comma 3, o comunque in situazioni di particolare pericolosità.",
+        "textHash": "c07eb704a46b66a6e0540e4a3fcceca6fa6cbcdafb146abc09e2b31898e30021",
+        "found": true,
+        "claim": "st-dove-usato"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-107",
+        "ref": "art. 107 c. 4",
+        "quote": "Il segnale deve essere installato in corrispondenza della soglia della intersezione o quanto più possibile vicino ad essa.",
+        "textHash": "c07eb704a46b66a6e0540e4a3fcceca6fa6cbcdafb146abc09e2b31898e30021",
+        "found": true,
+        "claim": "st-soglia"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-81",
+        "ref": "art. 81 c. 9",
+        "quote": "I segnali DARE PRECEDENZA (art.106) e FERMARSI E DARE PRECEDENZA (art. 107) devono essere posti in prossimità del limite della carreggiata della strada che gode del diritto di precedenza e comunque a distanza non superiore a 25 m da esso fuori dai centri abitati e 10 m nei centri abitati; detti segnali devono essere preceduti dal relativo preavviso (art. 108)",
+        "textHash": "db692a7d04481b704738c5d5aa1c07dc8e960c0ffa12edbb38a8988bed2e96aa",
+        "found": true,
+        "claim": "st-distanza"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-107",
+        "ref": "art. 107 c. 1 e 3",
+        "quote": "Il segnale FERMARSI E DARE PRECEDENZA (fig. II.37) deve essere installato … Il segnale deve essere corredato dalla segnaletica orizzontale prevista nell'articolo 144, nonché della iscrizione orizzontale STOP",
+        "textHash": "c07eb704a46b66a6e0540e4a3fcceca6fa6cbcdafb146abc09e2b31898e30021",
+        "found": true,
+        "claim": "st-segnaletica-terra"
+      },
+      {
+        "index": 1009,
+        "source": "reg-art-144",
+        "ref": "art. 144 c. 1",
+        "quote": "quelle continue hanno larghezza minima di 50 cm e vanno usate in corrispondenza delle intersezioni semaforizzate, degli attraversamenti pedonali semaforizzati ed in presenza del segnale FERMARSI E DARE PRECEDENZA",
+        "textHash": "0ce1bd9dd9caf7466babcbb1780e8ea66b701012182632577738f913ab4fde89",
+        "found": true,
+        "claim": "st-linea-continua"
+      },
+      {
+        "index": 1010,
+        "source": "reg-art-105",
+        "ref": "art. 105 c. 1 e 6",
+        "quote": "b) fermarsi e dare precedenza (art. 107), … I segnali di precedenza di cui al comma 1, classe I, lettere a) e b), posti in corrispondenza delle intersezioni regolate da semaforo si intendono validi solo quando il semaforo è spento o a luce gialla lampeggiante.",
+        "textHash": "bfdf2768d14c9943ec4715dcb88084a14e159cae95c720ecd6b42fb66bb55799",
+        "found": true,
+        "claim": "st-semaforo"
+      },
+      {
+        "index": 1011,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 5",
+        "quote": "Una striscia trasversale continua indica il limite prima del quale il conducente ha l'obbligo di arrestare il veicolo … nonché in corrispondenza dei passaggi a livello dotati di dispositivi luminosi o del segnale \"fermarsi e dare precedenza\".",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "st-passaggio-livello"
+      },
+      {
+        "index": 1012,
+        "source": "reg-art-108",
+        "ref": "art. 108 c. 1",
+        "quote": "I segnali di PREAVVISO DI DARE PRECEDENZA (fig. II.38) e di PREAVVISO DI FERMARSI E DARE PRECEDENZA (fig. II.39) devono essere installati nel tratto prossimo all'immissione sulla strada con precedenza fuori dei centri abitati",
+        "textHash": "856a9bccf0f797fe38c9f8f3970117bd5906fc7019b411a559aeb032143c61ac",
+        "found": true,
+        "claim": "st-preavviso-dove"
+      },
+      {
+        "index": 1013,
+        "source": "reg-art-108",
+        "ref": "art. 108 c. 3",
+        "quote": "La distanza tra il segnale di preavviso e la striscia di arresto è inserita nel pannello integrativo modello II.1 posto sopra il segnale stesso.",
+        "textHash": "856a9bccf0f797fe38c9f8f3970117bd5906fc7019b411a559aeb032143c61ac",
+        "found": true,
+        "claim": "st-preavviso-pannello"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 16,
+    "total": 16,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 22883,
+    "outputTokens": 3540,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1486
+  }
+}

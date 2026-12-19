@@ -1,0 +1,130 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "fine-del-divieto",
+  "checkedAt": "2026-12-18T19:20:48.297Z",
+  "blocksHash": "0021a50e5817197b27dd4c633b0e8844cfcf467fbf1b19da71e0044de3f6bb64",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 46,
+    "total": 46,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 10,
+    "total": 10,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-119",
+        "ref": "art. 119 c. 1",
+        "quote": "I segnali che indicano la fine di un divieto sono: a) il segnale VIA LIBERA … b) il segnale FINE LIMITAZIONE DI VELOCITÀ … c) il segnale FINE DIVIETO DI SORPASSO … d) il segnale FINE DIVIETO DI SORPASSO PER I VEICOLI DI MASSA A PIENO CARICO SUPERIORE A 3,5 t",
+        "textHash": "c872b65e8b0f76378039ec8ca4ebc6c43069f50a8bc92bbc4c993f30e589ed85",
+        "found": true,
+        "claim": "fd-famiglia"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-119",
+        "ref": "art. 119 c. 2",
+        "quote": "I segnali sono a fondo bianco con simboli in grigio scuro e barra obliqua nera.",
+        "textHash": "c872b65e8b0f76378039ec8ca4ebc6c43069f50a8bc92bbc4c993f30e589ed85",
+        "found": true,
+        "claim": "fd-colori"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-119",
+        "ref": "art. 119 c. 1 lett. a",
+        "quote": "il segnale VIA LIBERA (fig. II.70). Indica il punto ove le prescrizioni precedentemente indicate cessano di essere valide",
+        "textHash": "c872b65e8b0f76378039ec8ca4ebc6c43069f50a8bc92bbc4c993f30e589ed85",
+        "found": true,
+        "claim": "fd-via-libera"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-119",
+        "ref": "art. 119 c. 1 lett. b",
+        "quote": "il segnale FINE LIMITAZIONE DI VELOCITÀ (fig. II.71). Deve essere usato ogniqualvolta si vogliano ripristinare i limiti generalizzati di velocità vigenti per quel tipo di strada",
+        "textHash": "c872b65e8b0f76378039ec8ca4ebc6c43069f50a8bc92bbc4c993f30e589ed85",
+        "found": true,
+        "claim": "fd-fine-velocita"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-119",
+        "ref": "art. 119 c. 1 lett. c",
+        "quote": "il segnale FINE DIVIETO DI SORPASSO (fig. II.72). Indica la fine del divieto di sorpasso per tutti i veicoli.",
+        "textHash": "c872b65e8b0f76378039ec8ca4ebc6c43069f50a8bc92bbc4c993f30e589ed85",
+        "found": true,
+        "claim": "fd-fine-sorpasso"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-119",
+        "ref": "art. 119 c. 1 lett. d",
+        "quote": "il segnale FINE DIVIETO DI SORPASSO PER I VEICOLI DI MASSA A PIENO CARICO SUPERIORE A 3,5 t (fig. II.73) indicata dalla carta di circolazione non adibiti al trasporto di persone",
+        "textHash": "c872b65e8b0f76378039ec8ca4ebc6c43069f50a8bc92bbc4c993f30e589ed85",
+        "found": true,
+        "claim": "fd-fine-sorpasso-35"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-40",
+        "ref": "art. 40 c. 8",
+        "quote": "Le strisce longitudinali continue non devono essere oltrepassate",
+        "textHash": "b504f07967b2be03d2cb66c63a103014cf19acdd1ced10ab3261d769b0fab762",
+        "found": true,
+        "claim": "fd-continua"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 3",
+        "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true,
+        "claim": "fd-sinistra"
+      },
+      {
+        "index": 1008,
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 6",
+        "quote": "Il modello II.3 indica il TEMPO DI VALIDITÀ, cioè il giorno, l'ora o i minuti primi, mediante cifre o simboli, durante il quale vige la prescrizione",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true,
+        "claim": "fd-pannello-tempo"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 13,
+    "total": 13,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 23319,
+    "outputTokens": 4898,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1792
+  }
+}

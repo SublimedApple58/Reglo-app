@@ -1,0 +1,76 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "airbag-e-poggiatesta",
+  "checkedAt": "2026-12-18T22:04:15.917Z",
+  "blocksHash": "35f5c0de33ed09c5041d3b0e79fb9490b5f46578778f6737d058449b29e0293e",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 18,
+    "total": 18,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 4,
+    "total": 4,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 1",
+        "quote": "Il conducente e i passeggeri dei veicoli … e dei veicoli delle categorie M1, N1, N2 e N3, di cui all'articolo 47, comma 2, del presente codice, muniti di cintura di sicurezza, hanno l'obbligo di utilizzarle in qualsiasi situazione di marcia.",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true,
+        "claim": "ap-cinture"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-172",
+        "ref": "art. 172 c. 5",
+        "quote": "I bambini non possono essere trasportati utilizzando un seggiolino di sicurezza rivolto all'indietro su un sedile passeggeri protetto da airbag frontale, a meno che l'airbag medesimo non sia stato disattivato anche in maniera automatica adeguata.",
+        "textHash": "b52b7daf0169cefd9696bcb47c7ebe9083798d1c03e5914b0e4c5532c7156999",
+        "found": true,
+        "claim": "ap-seggiolino"
+      },
+      {
+        "index": 1002,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 7.1.2",
+        "quote": "Capacità e comportamenti oggetto di prova per le categorie B, B1, BE … I candidati devono dimostrare di essere in grado di prepararsi ad una guida sicura, effettuando le operazioni seguenti: … regolazione degli specchietti retrovisori, delle cinture di sicurezza e dell'eventuale poggiatesta",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true,
+        "claim": "ap-regolazione"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.8",
+        "quote": "sistemi di sicurezza dei veicoli, in particolare: impiego delle cinture di sicurezza, poggiatesta e dotazioni per la sicurezza dei bambini",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 3,
+    "total": 3,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 7356,
+    "outputTokens": 1126,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0326
+  }
+}

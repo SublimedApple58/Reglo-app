@@ -1,0 +1,183 @@
+{
+  "topicSlug": "ritiro-e-revisione-della-patente",
+  "chapterNumber": 20,
+  "title": "Ritiro e revisione della patente",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 126 c. 11, 126-bis cc. 1 e 6, 128, 130 c. 1, 164 c. 9, 180 cc. 1 e 7, 186 c. 2, 216, 218 c. 1, 223 c. 1 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 20012 e 20013 per i casi che la norma salvata non dice (pneumatici, patente estera, casi estranei alla revisione). Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "formalità amministrative e documenti necessari per la circolazione dei veicoli"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "rr-ritiro-sospensione",
+      "text": "Quando il codice prevede la sanzione accessoria della sospensione della patente per un periodo determinato, la patente è ritirata dall'agente od organo di polizia che accerta la violazione.",
+      "source": "cds-art-218",
+      "ref": "art. 218 c. 1",
+      "quote": "Nell'ipotesi in cui il presente codice prevede la sanzione amministrativa accessoria della sospensione della patente di guida per un periodo determinato, la patente è ritirata dall'agente od organo di polizia che accerta la violazione"
+    },
+    {
+      "id": "rr-ritiro-reato",
+      "text": "Nelle ipotesi di reato per cui è prevista la sospensione o la revoca della patente, l'agente o l'organo accertatore ritira immediatamente la patente.",
+      "source": "cds-art-223",
+      "ref": "art. 223 c. 1",
+      "quote": "Nelle ipotesi di reato per le quali è prevista la sanzione amministrativa accessoria della sospensione o della revoca della patente di guida, l'agente o l'organo accertatore della violazione ritira immediatamente la patente"
+    },
+    {
+      "id": "rr-ebbrezza",
+      "text": "È vietato guidare in stato di ebbrezza; con un tasso alcolemico oltre 0,5 e fino a 0,8 g/l consegue la sospensione della patente da tre a sei mesi, oltre 0,8 e fino a 1,5 g/l la sospensione da sei mesi a un anno, oltre 1,5 g/l la sospensione da uno a due anni.",
+      "source": "cds-art-186",
+      "ref": "art. 186 cc. 1-2",
+      "quote": "È vietato guidare in stato di ebbrezza in conseguenza dell'uso di bevande alcoliche. … un tasso alcolemico superiore a 0,5 e non superiore a 0,8 grammi per litro (g/l). All'accertamento della violazione consegue la sanzione amministrativa accessoria della sospensione della patente di guida da tre a sei mesi; … qualora sia stato accertato un valore corrispondente ad un tasso alcolemico superiore a 0,8 e non superiore a 1,5 grammi per litro (g/l). All'accertamento del reato consegue in ogni caso la sanzione amministrativa accessoria della sospensione della patente di guida da sei mesi ad un anno; … qualora sia stato accertato un valore corrispondente ad un tasso alcolemico superiore a 1,5 grammi per litro (g/l). … All'accertamento del reato consegue in ogni caso la sanzione amministrativa accessoria della sospensione della patente di guida da uno a due anni."
+    },
+    {
+      "id": "rr-scaduta",
+      "text": "Chi guida con la patente scaduta di validità è soggetto a una sanzione amministrativa, a cui consegue la sanzione accessoria del ritiro della patente.",
+      "source": "cds-art-126",
+      "ref": "art. 126 c. 11",
+      "quote": "Chiunque guida con patente o con altra abilitazione professionale di cui all'articolo 116, commi 8, 10, 11 e 12, scaduti di validità è soggetto alla sanzione amministrativa … amministrativa accessoria del ritiro della patente"
+    },
+    {
+      "id": "rr-ritiro-sul-posto",
+      "text": "Quando è prevista la sanzione accessoria del ritiro della patente, il documento è ritirato dall'organo accertatore contestualmente all'accertamento della violazione; la restituzione si può chiedere soltanto dopo aver adempiuto alla prescrizione omessa.",
+      "source": "cds-art-216",
+      "ref": "art. 216 cc. 1-2",
+      "quote": "ovvero della patente di guida o della carta di qualificazione del conducente, il documento è ritirato, contestualmente all'accertamento della violazione, dall'organo accertatore … La restituzione del documento può essere chiesta dall'interessato soltanto quando ha adempiuto alla prescrizione omessa."
+    },
+    {
+      "id": "rr-carico",
+      "text": "Il veicolo non può proseguire il viaggio se il conducente non ha sistemato il carico come prescritto; per i veicoli a motore l'organo accertatore, oltre alla sanzione, ritira immediatamente carta di circolazione e patente, che sono restituite quando il carico è sistemato.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 9",
+      "quote": "Il veicolo non può proseguire il viaggio se il conducente non abbia provveduto a sistemare il carico secondo le modalità stabilite dal presente articolo. Perciò l'organo accertatore, nel caso che trattasi di veicolo a motore, oltre all'applicazione della sanzione di cui al comma 8, procede al ritiro immediato della carta di circolazione e della patente di guida … I documenti sono restituiti all'avente diritto allorché il carico sia stato sistemato in conformità delle presenti norme."
+    },
+    {
+      "id": "rr-documenti",
+      "text": "Per circolare con veicoli a motore il conducente deve avere con sé la carta di circolazione (o il certificato previsto per quel veicolo), la patente valida per la categoria e il certificato di assicurazione obbligatoria; chi viola queste disposizioni è soggetto al pagamento di una somma.",
+      "source": "cds-art-180",
+      "ref": "art. 180 cc. 1 e 7",
+      "quote": "Per poter circolare con veicoli a motore il conducente deve avere con sé i seguenti documenti: … a) la carta di circolazione, il certificato di idoneità tecnica alla circolazione o il certificato di circolazione, a seconda del tipo di veicolo condotto; … b) la patente di guida valida per la corrispondente categoria del veicolo … d) il certificato di assicurazione obbligatoria. … Chiunque viola le disposizioni del presente articolo è soggetto alla sanzione amministrativa del pagamento di una somma"
+    },
+    {
+      "id": "rr-punti",
+      "text": "Il punteggio della patente subisce decurtazioni per la violazione di norme per cui è prevista la sospensione della patente oppure di norme di comportamento indicate nella tabella allegata.",
+      "source": "cds-art-126-bis",
+      "ref": "art. 126-bis c. 1",
+      "quote": "subisce decurtazioni, nella misura indicata nella tabella allegata, a seguito della comunicazione all'anagrafe di cui sopra della violazione di una delle norme per le quali è prevista la sanzione amministrativa accessoria della sospensione della patente ovvero di una tra le norme di comportamento di cui al titolo V, indicate nella tabella medesima."
+    },
+    {
+      "id": "rr-revisione-chi",
+      "text": "Gli uffici del Dipartimento per i trasporti terrestri, e il prefetto nei casi degli articoli 186 e 187, possono sottoporre il titolare a visita medica presso la commissione medica locale o a esame di idoneità quando sorgono dubbi sulla persistenza dei requisiti fisici e psichici o dell'idoneità tecnica.",
+      "source": "cds-art-128",
+      "ref": "art. 128 c. 1",
+      "quote": "Gli uffici competenti del Dipartimento per i trasporti terrestri, nonché il prefetto nei casi previsti dagli articoli 186 e 187, possono disporre che siano sottoposti a visita medica presso la commissione medica locale di cui all'art. 119, comma 4, o ad esame di idoneità i titolari di patente di guida qualora sorgano dubbi sulla persistenza nei medesimi dei requisiti fisici e psichici prescritti o dell'idoneità tecnica."
+    },
+    {
+      "id": "rr-revisione-incidente",
+      "text": "La revisione della patente è sempre disposta quando il conducente è stato coinvolto in un incidente che ha determinato lesioni gravi alle persone e gli è stata contestata una violazione da cui consegue la sospensione della patente.",
+      "source": "cds-art-128",
+      "ref": "art. 128 c. 1-ter",
+      "quote": "È sempre disposta la revisione della patente di guida di cui al comma 1 quando il conducente sia stato coinvolto in un incidente stradale se ha determinato lesioni gravi alle persone e a suo carico sia stata contestata la violazione di una delle disposizioni del presente codice da cui consegue l'applicazione della sanzione amministrativa accessoria della sospensione della patente di guida."
+    },
+    {
+      "id": "rr-revisione-punti",
+      "text": "Alla perdita totale dei punti il titolare deve sottoporsi all'esame di idoneità tecnica; lo stesso vale per chi, dopo la notifica di una prima violazione con perdita di almeno cinque punti, commette altre due violazioni non contestuali entro dodici mesi dalla prima, ciascuna con decurtazione di almeno cinque punti. In questi casi l'ufficio competente dispone la revisione della patente.",
+      "source": "cds-art-126-bis",
+      "ref": "art. 126-bis c. 6",
+      "quote": "Alla perdita totale del punteggio, il titolare della patente deve sottoporsi all'esame di idoneità tecnica di cui all'articolo 128. Al medesimo esame deve sottoporsi il titolare della patente che, dopo la notifica della prima violazione che comporti una perdita di almeno cinque punti, commetta altre due violazioni non contestuali, nell'arco di dodici mesi dalla data della prima violazione, che comportino ciascuna la decurtazione di almeno cinque punti. Nelle ipotesi di cui ai periodi precedenti, l'ufficio del Dipartimento per i trasporti terrestri competente per territorio, su comunicazione dell'anagrafe nazionale degli abilitati alla guida, dispone la revisione della patente di guida."
+    },
+    {
+      "id": "rr-revisione-mancata",
+      "text": "A chi non si sottopone agli accertamenti della revisione nei termini prescritti è sempre disposta la sospensione della patente fino al superamento degli accertamenti con esito favorevole.",
+      "source": "cds-art-128",
+      "ref": "art. 128 c. 2",
+      "quote": "Nei confronti del titolare di patente di guida che non si sottoponga, nei termini prescritti, agli accertamenti di cui ai commi da 1 a 1-quater è sempre disposta la sospensione della patente di guida fino al superamento degli accertamenti stessi con esito favorevole."
+    },
+    {
+      "id": "rr-revisione-punti-ritiro",
+      "text": "Se, nel caso dei punti, il titolare non si sottopone agli accertamenti entro trenta giorni dalla notifica del provvedimento di revisione, la patente è sospesa a tempo indeterminato e gli organi di polizia stradale che notificano la sospensione ritirano e conservano il documento.",
+      "source": "cds-art-126-bis",
+      "ref": "art. 126-bis c. 6",
+      "quote": "Qualora il titolare della patente non si sottoponga ai predetti accertamenti entro trenta giorni dalla notifica del provvedimento di revisione, la patente di guida è sospesa a tempo indeterminato, con atto definitivo, dal competente ufficio del Dipartimento per i trasporti terrestri. Il provvedimento di sospensione è notificato al titolare della patente a cura degli organi di polizia stradale di cui all'articolo 12, che provvedono al ritiro ed alla conservazione del documento."
+    },
+    {
+      "id": "rr-revoca",
+      "text": "La patente è revocata quando il titolare non ha più, con carattere permanente, i requisiti fisici e psichici prescritti, e quando, sottoposto a revisione, risulta non più idoneo.",
+      "source": "cds-art-130",
+      "ref": "art. 130 c. 1 lett. a-b",
+      "quote": "La patente di guida è revocata dai competenti uffici competenti del Dipartimento per i trasporti terrestri: … a) quando il titolare non sia in possesso, con carattere permanente, dei requisiti fisici e psichici prescritti; … b) quando il titolare, sottoposto alla revisione ai sensi dell'art. 128, risulti non più idoneo;"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Quattro parole da non confondere. Ritiro: l'agente ti toglie la patente sul posto. Sospensione: per un periodo non guidi. Revisione: dimostri di nuovo di essere idoneo, con visita medica o esame. Revoca: la patente la perdi."
+    },
+    {
+      "type": "heading",
+      "text": "Quando te la ritirano"
+    },
+    {
+      "type": "text",
+      "text": "Il ritiro sul posto scatta quando la violazione comporta la sospensione della patente, come la guida in stato di ebbrezza (tasso alcolemico oltre 0,5 g/l). Conta il tuo stato, non quello del passeggero."
+    },
+    {
+      "type": "text",
+      "text": "Te la ritirano anche se guidi con la patente scaduta (la riavrai dopo il rinnovo) e se, invitato dalla polizia, non sistemi un carico messo male: il viaggio non prosegue finché il carico non è a posto."
+    },
+    {
+      "type": "text",
+      "text": "Se dovevi fare la revisione e non ti sei presentato nei termini, la patente è sospesa finché non superi gli accertamenti; quando la revisione è per i punti, è la polizia a ritirarla e a tenerla."
+    },
+    {
+      "type": "heading",
+      "text": "Quando non te la ritirano"
+    },
+    {
+      "type": "text",
+      "text": "Perdere punti non basta: molte violazioni tolgono punti senza sospensione. Niente ritiro anche se dimentichi la carta di circolazione (paghi una multa), se monti pneumatici di misura diversa da quella della carta o se guidi in Italia con la patente dello Stato estero dove vivi."
+    },
+    {
+      "type": "text",
+      "text": "Il certificato di proprietà non è tra i documenti da avere con te; carta di circolazione, patente e assicurazione sì."
+    },
+    {
+      "type": "heading",
+      "text": "La revisione"
+    },
+    {
+      "type": "text",
+      "text": "La dispone la Motorizzazione, o il prefetto in casi come l'ebbrezza, quando ci sono dubbi che tu abbia ancora i requisiti fisici e psichici o l'idoneità tecnica alla guida: visita medica, esame di idoneità o entrambi."
+    },
+    {
+      "type": "text",
+      "text": "È sempre disposta dopo un incidente con lesioni gravi alle persone, se ti è stata contestata una violazione che porta alla sospensione. E quando i punti arrivano a zero, o se dopo una prima violazione da almeno 5 punti ne commetti altre due da almeno 5 punti entro 12 mesi dalla prima: tre in tutto, non due."
+    },
+    {
+      "type": "text",
+      "text": "La revisione riguarda te, non il veicolo né i suoi documenti: revisione dell'auto scaduta, carte di un'auto storica, auto di un altro o patente lasciata a casa non c'entrano."
+    },
+    {
+      "type": "text",
+      "text": "Se alla revisione risulti non idoneo, la patente è revocata: niente altri tentativi con un permesso speciale. Se i requisiti fisici mancano per sempre non c'è revisione: c'è la revoca."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Ritiro sul posto: violazioni con sospensione, ebbrezza, patente scaduta, carico non sistemato, revisione non fatta.",
+        "Punti tolti, documenti dimenticati, pneumatici diversi: la patente non la ritirano.",
+        "Revisione: dubbi su requisiti o idoneità, incidente con lesioni gravi, punti a zero, tre violazioni da 5 punti in 12 mesi.",
+        "Revisione non superata o requisiti persi per sempre: revoca."
+      ]
+    }
+  ]
+}

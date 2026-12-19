@@ -1,0 +1,229 @@
+{
+  "topicSlug": "corsie-banchina-e-marciapiede",
+  "chapterNumber": 1,
+  "title": "Corsie, banchina e marciapiede",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 2, 3, 142, 143, 158, 176 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 01016, 01017, 01018, 01019, 01020. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "caratteristiche dei diversi tipi di strada e relative norme di comportamento"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "cb-corsia",
+      "text": "La corsia è una parte longitudinale della strada larga quanto basta per il transito di una sola fila di veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 12",
+      "quote": "CORSIA: parte longitudinale della strada di larghezza idonea a permettere il transito di una sola fila di veicoli."
+    },
+    {
+      "id": "cb-corsia-marcia",
+      "text": "La corsia di marcia fa parte della carreggiata ed è normalmente delimitata da segnaletica orizzontale.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 16",
+      "quote": "CORSIA DI MARCIA: corsia facente parte della carreggiata, normalmente delimitata da segnaletica orizzontale."
+    },
+    {
+      "id": "cb-sorpasso",
+      "text": "Salvo diversa segnalazione, con due o più corsie per senso di marcia si percorre la corsia più libera a destra; la corsia o le corsie di sinistra sono riservate al sorpasso.",
+      "source": "cds-art-143",
+      "ref": "art. 143 c. 5",
+      "quote": "Salvo diversa segnalazione, quando una carreggiata è a due o più corsie per senso di marcia, si deve percorrere la corsia più libera a destra; la corsia o le corsie di sinistra sono riservate al sorpasso."
+    },
+    {
+      "id": "cb-riservata",
+      "text": "La corsia riservata è una corsia di marcia destinata alla circolazione esclusiva di una o solo di alcune categorie di veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 17",
+      "quote": "CORSIA RISERVATA: corsia di marcia destinata alla circolazione esclusiva di una o solo di alcune categorie di veicoli."
+    },
+    {
+      "id": "cb-specializzata",
+      "text": "La corsia specializzata è destinata ai veicoli che si preparano a fare determinate manovre, come la svolta, la decelerazione o l'accelerazione.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 18",
+      "quote": "CORSIA SPECIALIZZATA: corsia destinata ai veicoli che si accingono ad effettuare determinate manovre, quali svolta, attraversamento, sorpasso, decelerazione, accelerazione"
+    },
+    {
+      "id": "cb-camion",
+      "text": "Nelle autostrade con carreggiate a tre o più corsie, salvo diversa segnalazione, i veicoli per il trasporto merci oltre 5 t e i veicoli lunghi più di 7 m non possono usare corsie diverse dalle due più vicine al bordo destro.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 9",
+      "quote": "Nelle autostrade con carreggiate a tre o più corsie, salvo diversa segnalazione, è vietato ai conducenti di veicoli adibiti al trasporto merci, la cui massa a pieno carico supera le 5 t, ed ai conducenti di veicoli o complessi veicolari di lunghezza totale superiore ai 7 m di impegnare altre corsie all'infuori delle due più vicine al bordo destro della carreggiata."
+    },
+    {
+      "id": "cb-velocita-minima",
+      "text": "Gli enti proprietari della strada possono fissare, segnalandoli, limiti di velocità minimi su determinate strade e tratti di strada.",
+      "source": "cds-art-142",
+      "ref": "art. 142 c. 2",
+      "quote": "gli enti proprietari della strada possono fissare, provvedendo anche alla relativa segnalazione, limiti di velocità minimi e limiti di velocità massimi, diversi da quelli fissati al comma 1, in determinate strade e tratti di strada"
+    },
+    {
+      "id": "cb-attraversamento",
+      "text": "L'attraversamento pedonale è una parte della carreggiata dove i pedoni che passano da un lato all'altro della strada hanno la precedenza sui veicoli.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 3",
+      "quote": "ATTRAVERSAMENTO PEDONALE: parte della carreggiata, opportunamente segnalata ed organizzata, sulla quale i pedoni in transito dall'uno all'altro lato della strada godono della precedenza rispetto ai veicoli."
+    },
+    {
+      "id": "cb-emergenza",
+      "text": "La corsia di emergenza è adiacente alla carreggiata ed è destinata alle soste di emergenza e al transito dei veicoli di soccorso.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 15",
+      "quote": "CORSIA DI EMERGENZA: corsia, adiacente alla carreggiata, destinata alle soste di emergenza, al transito dei veicoli di soccorso"
+    },
+    {
+      "id": "cb-malessere-guasto",
+      "text": "Sulle carreggiate, sulle rampe e sugli svincoli è vietato sostare o anche solo fermarsi, tranne nelle emergenze dovute a malessere degli occupanti o a guasto del veicolo; in quei casi il veicolo va portato al più presto sulla corsia per la sosta di emergenza.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 5",
+      "quote": "Sulle carreggiate, sulle rampe e sugli svincoli è vietato sostare o solo fermarsi, fuorché in situazioni d'emergenza dovute a malessere degli occupanti del veicolo o ad inefficienza del veicolo medesimo; in tali casi, il veicolo deve essere portato nel più breve tempo possibile sulla corsia per la sosta di emergenza"
+    },
+    {
+      "id": "cb-accelerazione",
+      "text": "La corsia di accelerazione è una corsia specializzata per consentire e agevolare l'ingresso dei veicoli sulla carreggiata.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 13",
+      "quote": "CORSIA DI ACCELERAZIONE: corsia specializzata per consentire ed agevolare l'ingresso ai veicoli sulla carreggiata."
+    },
+    {
+      "id": "cb-entrare",
+      "text": "C'è l'obbligo di usare la corsia di accelerazione per immettersi sulla corsia di marcia e di dare la precedenza ai veicoli che circolano su quest'ultima.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 2 lett. a",
+      "quote": "È fatto obbligo: … di impegnare la corsia di accelerazione per immettersi sulla corsia di marcia, nonché di dare la precedenza ai veicoli in circolazione su quest'ultima corsia"
+    },
+    {
+      "id": "cb-decelerazione",
+      "text": "La corsia di decelerazione è una corsia specializzata per consentire l'uscita dei veicoli da una carreggiata senza rallentare chi non esce.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 14",
+      "quote": "CORSIA DI DECELERAZIONE: corsia specializzata per consentire l'uscita dei veicoli da una carreggiata in modo da non provocare rallentamenti ai veicoli non interessati a tale manovra."
+    },
+    {
+      "id": "cb-uscire",
+      "text": "Per uscire dalla carreggiata c'è l'obbligo di portarsi per tempo nella corsia di destra ed entrare nella corsia di decelerazione fin dal suo inizio.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 2 lett. b",
+      "quote": "di impegnare tempestivamente, per uscire dalla carreggiata, la corsia di destra, immettendosi quindi nell'apposita corsia di decelerazione sin dal suo inizio"
+    },
+    {
+      "id": "cb-aree-servizio",
+      "text": "L'autostrada e la strada extraurbana principale hanno aree di servizio con accessi dotati di corsie di decelerazione e di accelerazione.",
+      "source": "cds-art-2",
+      "ref": "art. 2 c. 3 lett. A e B",
+      "quote": "AUTOSTRADA: strada extraurbana o urbana … deve essere attrezzata con apposite aree di servizio ed aree di parcheggio entrambe con accessi dotati di corsie di decelerazione e di accelerazione. … STRADA EXTRAURBANA PRINCIPALE: … Deve essere attrezzata con apposite aree di servizio, che comprendano spazi per la sosta, con accessi dotati di corsie di decelerazione e di accelerazione."
+    },
+    {
+      "id": "cb-variazione",
+      "text": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade indicate dall'art. 175 comma 1 è vietato circolare sulle corsie di variazione di velocità se non per entrare o uscire dalla carreggiata.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 1 lett. d",
+      "quote": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade di cui all'art. 175, comma 1, è vietato: … circolare sulle corsie di variazione di velocità se non per entrare o uscire dalla carreggiata."
+    },
+    {
+      "id": "cb-carreggiata",
+      "text": "La carreggiata è la parte della strada destinata allo scorrimento dei veicoli ed è in genere delimitata da strisce di margine.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 7",
+      "quote": "CARREGGIATA: parte della strada destinata allo scorrimento dei veicoli; essa è composta da una o più corsie di marcia ed, in genere, è pavimentata e delimitata da strisce di margine."
+    },
+    {
+      "id": "cb-banchina",
+      "text": "La banchina è la parte della strada compresa tra il margine della carreggiata e il più vicino tra marciapiede, spartitraffico, arginello, cunetta o scarpata.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 4",
+      "quote": "BANCHINA: parte della strada compresa tra il margine della carreggiata ed il più vicino tra i seguenti elementi longitudinali: marciapiede, spartitraffico, arginello, ciglio interno della cunetta, ciglio superiore della scarpata nei rilevati."
+    },
+    {
+      "id": "cb-sosta-banchina",
+      "text": "La sosta è vietata sulle banchine, salvo diversa segnalazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. f",
+      "quote": "La sosta di un veicolo è inoltre vietata: … sulle banchine, salvo diversa segnalazione"
+    },
+    {
+      "id": "cb-marciapiede",
+      "text": "Il marciapiede è la parte della strada esterna alla carreggiata, rialzata o altrimenti delimitata e protetta, destinata ai pedoni.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 33",
+      "quote": "MARCIAPIEDE: parte della strada, esterna alla carreggiata, rialzata o altrimenti delimitata e protetta, destinata ai pedoni."
+    },
+    {
+      "id": "cb-sosta-marciapiede",
+      "text": "La fermata e la sosta sono vietate sui marciapiedi, salvo diversa segnalazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. h",
+      "quote": "La fermata e la sosta sono vietate: … sui marciapiedi, salvo diversa segnalazione"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "La corsia è una striscia della carreggiata larga quanto basta per una sola fila di veicoli. Di solito la delimitano strisce dipinte, continue o tratteggiate. Una fila sola vuol dire anche un senso solo: due sensi in una corsia non ci stanno, e neppure due moto o due ciclomotori affiancati, in città come fuori."
+    },
+    {
+      "type": "text",
+      "text": "Ogni corsia ha il suo compito. Ci sono le corsie di marcia, quelle a sinistra per il sorpasso, quelle riservate a taxi e autobus e quelle specializzate per chi deve svoltare. Alcune sono vietate a certi veicoli: in autostrada, con tre o più corsie, i camion pesanti restano nelle due di destra. L'ente proprietario può anche imporre una velocità minima."
+    },
+    {
+      "type": "text",
+      "text": "La corsia non è una strada a sé e non contiene carreggiate: è un pezzo della carreggiata. I pedoni la attraversano sulle strisce pedonali, che sono disegnate proprio sulla carreggiata."
+    },
+    {
+      "type": "heading",
+      "text": "Entrare e uscire"
+    },
+    {
+      "type": "text",
+      "text": "La corsia di accelerazione ti porta dentro: la percorri prendendo velocità per entrare in autostrada o su una extraurbana principale, anche quando riparti da un'area di servizio. In fondo dai la precedenza a chi è già sulla corsia di marcia."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/537.gif",
+      "caption": "La striscia bianca tratteggiata divide la carreggiata dalla corsia di accelerazione, da cui entrano i veicoli."
+    },
+    {
+      "type": "text",
+      "text": "La corsia di decelerazione ti porta fuori: ti sposti per tempo a destra, la imbocchi dal suo inizio e lì rallenti, per uscire dalla strada o entrare in un'area di servizio. Queste due corsie servono solo a entrare in carreggiata o uscirne: non per sorpassare, non per sostare, non per le piazzole di sosta."
+    },
+    {
+      "type": "text",
+      "text": "La corsia di emergenza, a destra, è per chi deve fermarsi per un guasto o un malessere e per il passaggio dei soccorsi."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/553.gif",
+      "caption": "La corsia A, separata dalla striscia bianca continua, è la corsia di emergenza."
+    },
+    {
+      "type": "heading",
+      "text": "Banchina e marciapiede"
+    },
+    {
+      "type": "text",
+      "text": "La banchina è la striscia di strada fuori dalla carreggiata, oltre la linea bianca continua di margine, fino al marciapiede, al fosso o alla scarpata. Non è fatta per circolare, non è per i veicoli lenti e non separa le corsie. Sostarci è vietato, salvo che un segnale lo permetta: non esiste un tempo concesso."
+    },
+    {
+      "type": "text",
+      "text": "Il marciapiede è la parte della strada fuori dalla carreggiata, rialzata o comunque delimitata e protetta, destinata ai pedoni, non alle bici. Fermarsi e sostare sul marciapiede è vietato, ciclomotori compresi, anche se non è rialzato: ci parcheggi solo dove le strisce di parcheggio lo segnalano."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Corsia = una sola fila di veicoli, in un solo senso.",
+        "Accelerazione per entrare, decelerazione per uscire: mai per sorpassare o sostare.",
+        "Banchina e marciapiede stanno fuori dalla carreggiata, e sopra non si sosta se un segnale non lo permette."
+      ]
+    }
+  ]
+}

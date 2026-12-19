@@ -1,0 +1,46 @@
+{
+  "chapterNumber": 23,
+  "intro": {
+    "slug": "responsabilita-e-assicurazione",
+    "title": "Responsabilità e assicurazione",
+    "sources": ["cds-art-193", "cds-art-222", "dlgs-59-2011-all-2"]
+  },
+  "topics": [
+    {
+      "slug": "responsabilita-civile",
+      "title": "Responsabilità civile",
+      "codes": ["23001", "23005", "23007"],
+      "sources": ["cds-art-193", "cds-art-189", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "responsabilita-penale-e-sanzioni",
+      "title": "Responsabilità penale e sanzioni",
+      "codes": ["23002", "23003", "23004"],
+      "sources": ["cds-art-222", "cds-art-189", "cds-art-128", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "assicurazione-rca-obbligatoria",
+      "title": "L'assicurazione R.C.A. obbligatoria",
+      "codes": ["23014", "23008", "23013"],
+      "sources": ["cds-art-193", "cds-art-180", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "massimali-bonus-malus-e-risarcimento-diretto",
+      "title": "Massimali, bonus malus e risarcimento diretto",
+      "codes": ["23006", "23011", "23012"],
+      "sources": ["cds-art-193", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "fondo-di-garanzia-furto-e-incendio",
+      "title": "Fondo di garanzia, furto e incendio",
+      "codes": ["23009", "23010"],
+      "sources": ["cds-art-193", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "attenzione-alla-guida",
+      "title": "Attenzione alla guida",
+      "codes": ["23015"],
+      "sources": ["cds-art-141", "cds-art-173", "cds-art-145", "cds-art-140", "cds-art-143", "cds-art-148", "cds-art-186", "dlgs-59-2011-all-2"]
+    }
+  ]
+}

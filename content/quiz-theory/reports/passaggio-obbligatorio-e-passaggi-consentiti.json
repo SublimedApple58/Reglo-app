@@ -1,0 +1,130 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "passaggio-obbligatorio-e-passaggi-consentiti",
+  "checkedAt": "2026-12-18T20:26:43.386Z",
+  "blocksHash": "79911c841b1b9d42bab83aec9d5e61ef6b9553bb957fb62476ba8d14bc30d9f4",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 50,
+    "total": 50,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 10,
+    "total": 10,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-121",
+        "ref": "art. 121 cc. 1-2",
+        "quote": "I segnali di obbligo sono di forma circolare ed impongono agli utenti uno specifico comportamento … Quelli generici hanno fondo blu e simbolo bianco",
+        "textHash": "7a9fc44d76e5059992d435971ac5c83a94ebb97738d5803c8f6f276da6806c4f",
+        "found": true,
+        "claim": "po-obbligo-forma"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 1 lett. c",
+        "quote": "I segnali di obbligo generico sono: … c) PASSAGGIO OBBLIGATORIO O PASSAGGI CONSENTITI",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "po-generico"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 4",
+        "quote": "I segnali di PASSAGGIO OBBLIGATORIO (figg. II.82/a, II.82/b) e di PASSAGGI CONSENTITI (fig. II.83) devono essere usati per indicare al conducente: i primi due l'obbligo di passaggio rispettivamente a sinistra o a destra di un ostacolo, di un ingombro, di un salvagente, di una testata di isola di traffico o di uno spartitraffico posti sulla strada, ovvero per segnalare deviazioni in occasione di lavori stradali o per altre cause",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "po-obbligo"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 4",
+        "quote": "PASSAGGI CONSENTITI (fig. II.83) … il terzo consente il passaggio da ambedue i lati dell'ostacolo.",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "po-consentiti"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-122",
+        "ref": "art. 122 c. 5",
+        "quote": "I segnali di cui al comma 4 devono essere posti sulla testata dell'isola di traffico, dello spartitraffico, del salvagente, ovvero posizionati sull'ostacolo o sull'ingombro",
+        "textHash": "db290c9072d25e720d43a317dbb7bdf0ea7f76cd9ff6f9b3bd361b3bdc3fad7e",
+        "found": true,
+        "claim": "po-posizione"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-31",
+        "ref": "art. 31 cc. 1, 3 lett. b",
+        "quote": "Gli accorgimenti necessari alla sicurezza e alla fluidità della circolazione nel tratto di strada che precede un cantiere … devono essere utilizzati, ove previsti, i seguenti segnali: … b) segnali di obbligo: … 4) passaggio obbligatorio (figg. II.82/a, II.82/b); 5) passaggi consentiti (fig. II.83)",
+        "textHash": "51f3a8c33f1859cb6c5d8f7fdfd43fcf6f4574e2c0916a5f2636dcc3d2529560",
+        "found": true,
+        "claim": "po-cantieri"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 45",
+        "quote": "SALVAGENTE: parte della strada, rialzata o opportunamente delimitata e protetta, destinata al riparo ed alla sosta dei pedoni, in corrispondenza di attraversamenti pedonali o di fermate dei trasporti collettivi.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "po-salvagente"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 49",
+        "quote": "SPARTITRAFFICO: parte longitudinale non carrabile della strada destinata alla separazione di correnti veicolari.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "po-spartitraffico"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 nn. 27-28",
+        "quote": "ISOLA DI CANALIZZAZIONE: parte della strada, opportunamente delimitata e non transitabile, destinata a incanalare le correnti di traffico. 28) ISOLA DI TRAFFICO: cfr. ISOLA DI CANALIZZAZIONE.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "po-isola"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "segnaletica stradale verticale ed orizzontale, segnalazioni, precedenze e limiti di velocità",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 12,
+    "total": 12,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 22832,
+    "outputTokens": 5047,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1794
+  }
+}

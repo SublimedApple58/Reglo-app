@@ -1,0 +1,108 @@
+{
+  "topicSlug": "pneumatici",
+  "chapterNumber": 25,
+  "title": "Pneumatici",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 6 e 79 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.7; domande ministeriali dei codici 25011, 25012, 25013 e 25019 per pressione, battistrada, tubeless, gomme invernali, chiodate e catene, che le fonti non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.7",
+      "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni, pneumatici"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "pn-efficienza",
+      "text": "Durante la circolazione i veicoli a motore e i loro rimorchi devono essere tenuti in condizioni di massima efficienza, tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti previsti.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 1",
+      "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti di cui al comma 2."
+    },
+    {
+      "id": "pn-regolamento",
+      "text": "Le prescrizioni tecniche a cui devono corrispondere i veicoli, in particolare per i pneumatici, sono stabilite nel regolamento.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 2",
+      "quote": "Nel regolamento sono stabilite le prescrizioni tecniche relative alle caratteristiche funzionali ed a quelle dei dispositivi di equipaggiamento cui devono corrispondere i veicoli, particolarmente per quanto riguarda i pneumatici"
+    },
+    {
+      "id": "pn-ordinanza",
+      "text": "L'ente proprietario della strada, con ordinanza, può prescrivere che i veicoli siano muniti o abbiano a bordo mezzi antisdrucciolevoli o pneumatici invernali idonei alla marcia su neve o su ghiaccio.",
+      "source": "cds-art-6",
+      "ref": "art. 6 c. 4 lett. e",
+      "quote": "L'ente proprietario della strada può, con l'ordinanza di cui all'art. 5, comma 3: … prescrivere che i veicoli siano muniti ovvero abbiano a bordo mezzi antisdrucciolevoli o pneumatici invernali idonei alla marcia su neve o su ghiaccio"
+    },
+    {
+      "id": "pn-solo-invernali",
+      "text": "Fuori dai centri abitati, in previsione di nevicate di rilevante intensità, l'ente proprietario della strada può prescrivere con ordinanza l'uso esclusivo di pneumatici invernali, se non è possibile garantire condizioni di sicurezza adeguate con soluzioni alternative.",
+      "source": "cds-art-6",
+      "ref": "art. 6 c. 4 lett. f-bis",
+      "quote": "L'ente proprietario della strada può, con l'ordinanza di cui all'art. 5, comma 3: … prescrivere al di fuori dei centri abitati, in previsione di manifestazioni atmosferiche nevose di rilevante intensità, l'utilizzo esclusivo di pneumatici invernali, qualora non sia possibile garantire adeguate condizioni di sicurezza per la circolazione stradale e per l'incolumità delle persone mediante il ricorso a soluzioni alternative."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Il veicolo va tenuto in massima efficienza per la sicurezza, gomme comprese. Usa solo pneumatici delle dimensioni previste dall'omologazione del veicolo e, sulle ruote dello stesso asse, pneumatici uguali. Controllane le condizioni anche sui fianchi, per prevenire scoppi o sgonfiamenti improvvisi."
+    },
+    {
+      "type": "heading",
+      "text": "La pressione"
+    },
+    {
+      "type": "text",
+      "text": "Controlla periodicamente la pressione di tutte le gomme, non solo delle ruote motrici, compresa la ruota di scorta. Deve essere quella consigliata dalla casa costruttrice, per l'aderenza e la stabilità. Misurala a gomma fredda: a gomma calda, per esempio dopo alcuni chilometri, la lettura non è corretta."
+    },
+    {
+      "type": "text",
+      "text": "Va adeguata al peso: dipende dal carico e dal numero di passeggeri. Non dipende dal materiale dei cerchioni. Prima di un lungo viaggio non è opportuno aumentarla. Con il rimorchio, la pressione delle gomme del veicolo che traina non deve per forza essere uguale a quella del rimorchio."
+    },
+    {
+      "type": "text",
+      "text": "Una pressione troppo bassa aumenta l'attrito e i consumi di carburante e consuma la gomma in modo anomalo ai bordi. Abbassare la pressione non serve a raffreddare le gomme. Le gomme gonfiate con l'azoto non vanno tenute a pressione più bassa. Il sistema automatico che rileva la pressione aumenta la sicurezza."
+    },
+    {
+      "type": "heading",
+      "text": "Usura e forature"
+    },
+    {
+      "type": "text",
+      "text": "Il battistrada deve avere uno spessore di almeno 1,6 millimetri sugli autoveicoli e di almeno 1,0 millimetri sui motocicli. Conviene cambiare le gomme dopo alcuni anni anche se non sono consumate. Non è vero che la posizione delle gomme non si deve mai invertire."
+    },
+    {
+      "type": "text",
+      "text": "Le gomme tubeless, se si forano, si sgonfiano lentamente; quelle con camera d'aria no. Se in una tubeless si pianta un chiodo non estrarlo subito: puoi continuare con cautela e fermarti appena puoi per riparare. Le tubeless non si riparano solo con le bombolette di mastice."
+    },
+    {
+      "type": "heading",
+      "text": "Neve e ghiaccio"
+    },
+    {
+      "type": "text",
+      "text": "Le gomme invernali conviene montarle su tutte le ruote, e chi le monta non ha limiti di velocità più bassi di quelli ordinari. Le chiodate si possono usare solo in un periodo stabilito dell'anno e non vanno montate solo su due ruote dello stesso asse."
+    },
+    {
+      "type": "text",
+      "text": "Chi usa catene da neve non omologate può essere sanzionato come se non le avesse. Sui 4x4 non è vero che le catene vanno montate sulle ruote posteriori. Usare le catene nei tratti senza neve può danneggiare le sospensioni."
+    },
+    {
+      "type": "text",
+      "text": "Con un'ordinanza l'ente proprietario della strada può chiederti di avere montati o a bordo mezzi antisdrucciolevoli o gomme invernali; fuori dai centri abitati, con forti nevicate previste e senza alternative sicure, può imporre solo gomme invernali."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Pressione a gomma fredda, su tutte le ruote e sulla scorta, adeguata al carico.",
+        "Battistrada minimo: 1,6 mm per le auto, 1,0 mm per le moto.",
+        "Catene non omologate: è come non averle."
+      ]
+    }
+  ]
+}

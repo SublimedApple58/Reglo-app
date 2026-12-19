@@ -1,0 +1,142 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T21:29:04.542Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 14353,
+    "outputTokens": 1769,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0782
+  },
+  "answers": [
+    {
+      "id": 93537,
+      "answer": "V",
+      "evidence": "Le trovi in città e fuori, anche nei paesi piccoli."
+    },
+    {
+      "id": 93538,
+      "answer": "V",
+      "evidence": "Le trovi in città e fuori, anche nei paesi piccoli."
+    },
+    {
+      "id": 93539,
+      "answer": "V",
+      "evidence": "Strisce pedonali: larghe strisce bianche parallele dipinte sulla carreggiata (attraversamento pedonale)."
+    },
+    {
+      "id": 93540,
+      "answer": "V",
+      "evidence": "è l'attraversamento pedonale, il posto dove i pedoni attraversano"
+    },
+    {
+      "id": 93541,
+      "answer": "V",
+      "evidence": "Qui i pedoni hanno la precedenza."
+    },
+    {
+      "id": 93542,
+      "answer": "F",
+      "evidence": "né con l'isola di traffico, fatta di strisce oblique"
+    },
+    {
+      "id": 93543,
+      "answer": "F",
+      "evidence": "Non confonderle con l'attraversamento ciclabile, segnato da due strisce bianche tratteggiate"
+    },
+    {
+      "id": 93544,
+      "answer": "F",
+      "evidence": "Non confonderle con l'attraversamento ciclabile, segnato da due strisce bianche tratteggiate"
+    },
+    {
+      "id": 93545,
+      "answer": "F",
+      "evidence": "Non sono un passo carrabile e non sono un'isola di rifugio."
+    },
+    {
+      "id": 93570,
+      "answer": "V",
+      "evidence": "Anche altrove possono essere accompagnate da un segnale verticale."
+    },
+    {
+      "id": 93571,
+      "answer": "V",
+      "evidence": "Se uno sta per attraversare o ha già cominciato, rallenti piano e ti fermi prima delle strisce."
+    },
+    {
+      "id": 93572,
+      "answer": "V",
+      "evidence": "Strisce pedonali precedute sulla destra, nel senso di marcia, da una striscia gialla a zig zag lungo il bordo della carreggiata."
+    },
+    {
+      "id": 93573,
+      "answer": "V",
+      "evidence": "Sulle strade extraurbane, come le extraurbane secondarie, e in città dove si va più veloce, le strisce sono annunciate prima dal segnale di pericolo ATTRAVERSAMENTO PEDONALE."
+    },
+    {
+      "id": 93574,
+      "answer": "V",
+      "evidence": "Se uno sta per attraversare o ha già cominciato, rallenti piano e ti fermi prima delle strisce."
+    },
+    {
+      "id": 93575,
+      "answer": "F",
+      "evidence": "Non sono un passo carrabile e non sono un'isola di rifugio."
+    },
+    {
+      "id": 93576,
+      "answer": "F",
+      "evidence": "le strisce non sono vietate ai veicoli"
+    },
+    {
+      "id": 93577,
+      "answer": "F",
+      "evidence": "Sono per tutti i pedoni, non solo per chi ha una disabilità"
+    },
+    {
+      "id": 93578,
+      "answer": "F",
+      "evidence": "il posto dove i pedoni attraversano"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

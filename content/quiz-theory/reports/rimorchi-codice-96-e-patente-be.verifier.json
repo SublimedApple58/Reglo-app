@@ -1,0 +1,147 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T22:30:08.881Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 10256,
+    "outputTokens": 2647,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0996
+  },
+  "answers": [
+    {
+      "id": 97231,
+      "answer": "V",
+      "evidence": "Se il rimorchio supera 750 kg e il complesso sta oltre 3.500 ma entro 4.250 kg, alla B si aggiunge il codice europeo 96"
+    },
+    {
+      "id": 97232,
+      "answer": "V",
+      "evidence": "Lo ottieni superando una prova di guida su un veicolo specifico: puoi farla insieme all'esame della B o anche dopo, quando la B ce l'hai già"
+    },
+    {
+      "id": 97233,
+      "answer": "V",
+      "evidence": "Lo ottieni superando una prova di guida su un veicolo specifico: puoi farla insieme all'esame della B"
+    },
+    {
+      "id": 97234,
+      "answer": "V",
+      "evidence": "riguarda solo l'autoveicolo della B che traina un rimorchio, con il complesso fino a 4.250 kg"
+    },
+    {
+      "id": 97235,
+      "answer": "V",
+      "evidence": "Se il rimorchio supera 750 kg e il complesso sta oltre 3.500 ma entro 4.250 kg, alla B si aggiunge il codice europeo 96"
+    },
+    {
+      "id": 97236,
+      "answer": "F",
+      "evidence": "Non riguarda gli autosnodati né le moto"
+    },
+    {
+      "id": 97237,
+      "answer": "F",
+      "evidence": "Non riguarda gli autosnodati né le moto (quelle fino a 35 kW sono della A2)"
+    },
+    {
+      "id": 97238,
+      "answer": "F",
+      "evidence": "Non serve avere la patente A."
+    },
+    {
+      "id": 97239,
+      "answer": "F",
+      "evidence": "Già con un complesso da 4.500 o da 6.000 kg il codice 96 non basta."
+    },
+    {
+      "id": 97240,
+      "answer": "F",
+      "evidence": "Il codice 96 vale anche fuori dall'Italia"
+    },
+    {
+      "id": 97241,
+      "answer": "V",
+      "evidence": "Vale per il complesso fatto da una motrice della B e da un rimorchio o semirimorchio fino a 3.500 kg. Qui conta il rimorchio: il complesso può anche superare 4.250 kg."
+    },
+    {
+      "id": 97242,
+      "answer": "V",
+      "evidence": "Così un'auto che traina un rimorchio da 2.000 kg con un complesso da 4.500 kg."
+    },
+    {
+      "id": 97243,
+      "answer": "V",
+      "evidence": "Vale per il complesso fatto da una motrice della B e da un rimorchio o semirimorchio fino a 3.500 kg"
+    },
+    {
+      "id": 97244,
+      "answer": "V",
+      "evidence": "La BE comprende anche AM, B1, B e B con codice 96"
+    },
+    {
+      "id": 97245,
+      "answer": "V",
+      "evidence": "un autoveicolo da 3.500 kg con un rimorchio da 1.000 kg, 4.500 kg in tutto, vuole la BE"
+    },
+    {
+      "id": 97247,
+      "answer": "F",
+      "evidence": "un minibus che porta più di 8 persone oltre all'autista è della D1, e la BE non basta"
+    },
+    {
+      "id": 97248,
+      "answer": "F",
+      "evidence": "ma non la A né la C1"
+    },
+    {
+      "id": 97249,
+      "answer": "F",
+      "evidence": "Se il rimorchio supera 3.500 kg serve la C1E."
+    },
+    {
+      "id": 97250,
+      "answer": "F",
+      "evidence": "La BE si prende a 18 anni, anche insieme alla B."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}
