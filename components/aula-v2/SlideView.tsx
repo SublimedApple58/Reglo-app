@@ -358,7 +358,7 @@ function LessonSlide({
           <div className={a.lessonSideText}>{head}</div>
           <div className={cx(a.lessonSideArt, a.inPop)} style={k(2)}>
             {/* Con la sua scena: il quadro da cui parte l'animazione dopo «Avanti». */}
-            <SceneStill sceneKey={asideKey} step={slide.scene ? 0 : slide.asideStep} />
+            <SceneStill sceneKey={asideKey} step={slide.scene ? 0 : slide.asideStep} fullView />
           </div>
         </>
       ) : (
