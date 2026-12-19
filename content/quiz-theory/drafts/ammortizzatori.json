@@ -1,0 +1,71 @@
+{
+  "topicSlug": "ammortizzatori",
+  "chapterNumber": 25,
+  "title": "Ammortizzatori",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 79 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.7; domande ministeriali dei codici 25024 e 25025 per la funzione degli ammortizzatori e gli effetti di quelli scarichi, che le fonti non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.7",
+      "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni, pneumatici"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "am-efficienza",
+      "text": "I veicoli a motore e i loro rimorchi, durante la circolazione, devono essere tenuti in condizioni di massima efficienza, tale da garantire la sicurezza.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 1",
+      "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Gli ammortizzatori riducono le oscillazioni delle sospensioni. Contribuiscono anche a tenere il veicolo in strada: tra le altre cose, servono a garantirne la tenuta. Di norma un veicolo a motore ha sia le sospensioni sia gli ammortizzatori, e gli ammortizzatori non si possono sostituire con una sospensione rinforzata."
+    },
+    {
+      "type": "text",
+      "text": "Il veicolo va tenuto in massima efficienza, tale da garantire la sicurezza. Gli ammortizzatori hanno bisogno di verifiche e manutenzione anche durante la garanzia del veicolo, e anche quando sono del tipo a circuito sigillato."
+    },
+    {
+      "type": "heading",
+      "text": "Rigidità e carico"
+    },
+    {
+      "type": "text",
+      "text": "Il conducente non può regolare in ogni caso la rigidità degli ammortizzatori, e il proprietario non la può controllare da solo, senza un'officina specializzata."
+    },
+    {
+      "type": "text",
+      "text": "Il sovraccarico crea problemi agli ammortizzatori anche se guidi con prudenza: può renderli inefficienti e consumarli prima del tempo. Gonfiare le gomme di mezzo bar in più non basta a evitarlo."
+    },
+    {
+      "type": "heading",
+      "text": "Ammortizzatori scarichi"
+    },
+    {
+      "type": "text",
+      "text": "Con gli ammortizzatori scarichi il veicolo si comporta in modo anomalo in frenata e soprattutto in curva, e la tenuta di strada peggiora. Il battistrada delle gomme si consuma in modo non uniforme, aumenta il rischio che si rompano le molle delle sospensioni e i passeggeri viaggiano meno comodi."
+    },
+    {
+      "type": "text",
+      "text": "Gli ammortizzatori scarichi non fanno funzionare male il motore e non fanno consumare più lubrificante. Non migliorano la tenuta di strada, nemmeno in curva."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Gli ammortizzatori riducono le oscillazioni delle sospensioni: di norma il veicolo ha gli uni e le altre.",
+        "Scarichi: comportamento anomalo in frenata e in curva, tenuta di strada peggiore, battistrada consumato male, più rischio di rottura delle molle.",
+        "Il sovraccarico crea problemi anche se guidi con prudenza; più pressione nelle gomme non basta a evitarli."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "chapterNumber": 25,
+  "intro": {
+    "slug": "elementi-del-veicolo-per-la-sicurezza",
+    "title": "Il veicolo e la sicurezza",
+    "sources": ["cds-art-79", "cds-art-141", "dlgs-59-2011-all-2"]
+  },
+  "topics": [
+    {
+      "slug": "aderenza",
+      "title": "Aderenza",
+      "codes": ["25001", "25002", "25003", "25004", "25005", "25006"],
+      "sources": ["cds-art-141", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "curve-e-ribaltamento",
+      "title": "Curve e ribaltamento",
+      "codes": ["25007", "25008", "17033"],
+      "sources": ["cds-art-141", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "pneumatici",
+      "title": "Pneumatici",
+      "codes": ["25011", "25012", "25013", "25019"],
+      "sources": ["cds-art-79", "cds-art-6", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "ruota-di-scorta-e-incendio",
+      "title": "Ruota di scorta e incendio",
+      "codes": ["25014", "25016"],
+      "sources": ["cds-art-79", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "freni-e-abs",
+      "title": "Freni e ABS",
+      "codes": ["25010", "25015", "25020"],
+      "sources": ["cds-art-79", "cds-art-141", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "manutenzione-dei-freni",
+      "title": "Manutenzione dei freni",
+      "codes": ["25021"],
+      "sources": ["cds-art-79", "cds-art-80", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "sospensioni",
+      "title": "Sospensioni",
+      "codes": ["25022", "25023"],
+      "sources": ["cds-art-79", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "ammortizzatori",
+      "title": "Ammortizzatori",
+      "codes": ["25024", "25025"],
+      "sources": ["cds-art-79", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "sterzo",
+      "title": "Sterzo",
+      "codes": ["25026"],
+      "sources": ["cds-art-79", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "oggetti-a-bordo-e-vetri",
+      "title": "Oggetti a bordo e vetri",
+      "codes": ["25017", "25018"],
+      "sources": ["cds-art-79", "cds-art-141", "cds-art-173", "reg-art-170", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "impianto-di-scarico",
+      "title": "Impianto di scarico",
+      "codes": ["25027"],
+      "sources": ["cds-art-79", "cds-art-155", "cds-art-78", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "moto-e-ciclomotori",
+      "title": "Moto e ciclomotori",
+      "codes": ["25028", "25029", "25030"],
+      "sources": ["cds-art-79", "dlgs-59-2011-all-2"]
+    }
+  ]
+}

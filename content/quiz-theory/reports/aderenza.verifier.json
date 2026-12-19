@@ -1,0 +1,202 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T01:19:43.165Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 8018,
+    "outputTokens": 1937,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0738
+  },
+  "answers": [
+    {
+      "id": 97842,
+      "answer": "V",
+      "evidence": "È lei che permette al veicolo di muoversi"
+    },
+    {
+      "id": 97843,
+      "answer": "V",
+      "evidence": "allo slittamento verso l'esterno della curva"
+    },
+    {
+      "id": 97844,
+      "answer": "V",
+      "evidence": "seguire la traiettoria che vuoi"
+    },
+    {
+      "id": 97845,
+      "answer": "V",
+      "evidence": "Si oppone allo slittamento della gomma sull'asfalto"
+    },
+    {
+      "id": 97846,
+      "answer": "F",
+      "evidence": "anche a quello causato dal vento laterale"
+    },
+    {
+      "id": 97847,
+      "answer": "F",
+      "evidence": "Una forza aderente elevata non fa surriscaldare i freni."
+    },
+    {
+      "id": 97848,
+      "answer": "V",
+      "evidence": "aumenta se è rugoso"
+    },
+    {
+      "id": 97849,
+      "answer": "V",
+      "evidence": "Diminuisce se l'asfalto è bagnato"
+    },
+    {
+      "id": 97850,
+      "answer": "F",
+      "evidence": "Diminuisce se l'asfalto è bagnato"
+    },
+    {
+      "id": 97851,
+      "answer": "F",
+      "evidence": "Foglie, ghiaccio e fango sull'asfalto non la fanno aumentare."
+    },
+    {
+      "id": 97852,
+      "answer": "F",
+      "evidence": "Foglie, ghiaccio e fango sull'asfalto non la fanno aumentare."
+    },
+    {
+      "id": 97853,
+      "answer": "F",
+      "evidence": "Foglie, ghiaccio e fango sull'asfalto non la fanno aumentare."
+    },
+    {
+      "id": 97854,
+      "answer": "V",
+      "evidence": "Con un coefficiente di aderenza basso le ruote motrici possono pattinare"
+    },
+    {
+      "id": 97855,
+      "answer": "V",
+      "evidence": "lo spazio di frenatura aumenta"
+    },
+    {
+      "id": 97856,
+      "answer": "V",
+      "evidence": "Con l'aderenza bassa riduci la velocità, non solo in curva."
+    },
+    {
+      "id": 97857,
+      "answer": "F",
+      "evidence": "lo spazio di frenatura aumenta"
+    },
+    {
+      "id": 97858,
+      "answer": "F",
+      "evidence": "Con l'aderenza bassa riduci la velocità, non solo in curva."
+    },
+    {
+      "id": 97859,
+      "answer": "V",
+      "evidence": "la velocità a cui puoi farla in sicurezza è più bassa"
+    },
+    {
+      "id": 97860,
+      "answer": "V",
+      "evidence": "In curva lo slittamento è più facile"
+    },
+    {
+      "id": 97861,
+      "answer": "V",
+      "evidence": "lo spazio di frenatura aumenta"
+    },
+    {
+      "id": 97862,
+      "answer": "V",
+      "evidence": "le frenate brusche diventano pericolose"
+    },
+    {
+      "id": 97863,
+      "answer": "F",
+      "evidence": "Con l'aderenza bassa riduci la velocità, non solo in curva."
+    },
+    {
+      "id": 97864,
+      "answer": "F",
+      "evidence": "lo spazio di frenatura aumenta"
+    },
+    {
+      "id": 97865,
+      "answer": "F",
+      "evidence": "Un'aderenza bassa non fa diminuire i consumi di carburante."
+    },
+    {
+      "id": 97866,
+      "answer": "F",
+      "evidence": "In curva lo slittamento è più facile"
+    },
+    {
+      "id": 97867,
+      "answer": "V",
+      "evidence": "Diminuisce sulle rotaie, specialmente con la pioggia"
+    },
+    {
+      "id": 97868,
+      "answer": "V",
+      "evidence": "sulle strisce della segnaletica orizzontale quando piove"
+    },
+    {
+      "id": 97869,
+      "answer": "F",
+      "evidence": "l'aderenza dipende dal tipo di pavimentazione"
+    },
+    {
+      "id": 97870,
+      "answer": "F",
+      "evidence": "Portare un passeggero non fa diminuire l'aderenza."
+    },
+    {
+      "id": 97871,
+      "answer": "V",
+      "evidence": "Diminuisce se l'asfalto è bagnato o sporco di olio."
+    },
+    {
+      "id": 97872,
+      "answer": "V",
+      "evidence": "è maggiore se l'asfalto è asciutto e pulito"
+    },
+    {
+      "id": 97873,
+      "answer": "F",
+      "evidence": "Foglie, ghiaccio e fango sull'asfalto non la fanno aumentare."
+    },
+    {
+      "id": 97874,
+      "answer": "F",
+      "evidence": "Foglie, ghiaccio e fango sull'asfalto non la fanno aumentare."
+    },
+    {
+      "id": 97875,
+      "answer": "F",
+      "evidence": "Dipende anche dalla pressione dei pneumatici."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

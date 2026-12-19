@@ -1,0 +1,98 @@
+{
+  "topicSlug": "oggetti-a-bordo-e-vetri",
+  "chapterNumber": 25,
+  "title": "Oggetti a bordo e vetri",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 79 e 173, Regolamento art. 170 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.7; domande ministeriali dei codici 25017 e 25018 per oggetti a bordo, sicura per bambini, climatizzatore, navigatore, vetri, tergicristallo e lavacristallo, che le fonti non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.7",
+      "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni, pneumatici, luci e indicatori di direzione, catadiottri, specchietti retrovisori, parabrezza e tergicristalli"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "ob-telefono",
+      "text": "Durante la marcia è vietato al conducente usare apparecchi radiotelefonici, smartphone, computer portatili, tablet e dispositivi analoghi che comportino anche solo temporaneamente l'allontanamento delle mani dal volante, salvo i conducenti dei veicoli delle forze armate, di polizia e dei Corpi indicati dalla legge; è consentito usare apparecchi a viva voce o con auricolare, che non richiedono l'uso delle mani, purché il conducente abbia adeguate capacità uditive a entrambe le orecchie.",
+      "source": "cds-art-173",
+      "ref": "art. 173 c. 2",
+      "quote": "È vietato al conducente di far uso durante la marcia di apparecchi radiotelefonici, smartphone, computer portatili, notebook, tablet e dispositivi analoghi che comportino anche solo temporaneamente l'allontanamento delle mani dal volante … fatta eccezione per i conducenti dei veicoli delle forze armate e dei Corpi di cui all'articolo 138, comma 11, e di polizia. È consentito l'uso di apparecchi a viva voce o dotati di auricolare purché il conducente abbia adeguate capacità uditive ad entrambe le orecchie che non richiedono per il loro funzionamento l'uso delle mani."
+    },
+    {
+      "id": "ob-messaggio-variabile",
+      "text": "L'uso dei segnali a messaggio variabile è consentito solo per dare all'utente indicazioni utili per la guida o indicazioni di pericolo o di prescrizione, nei luoghi dove tali indicazioni possono variare nel tempo.",
+      "source": "reg-art-170",
+      "ref": "Reg. art. 170 c. 2",
+      "quote": "L'uso dei segnali a messaggio variabile è consentito solo per fornire all'utente indicazioni utili per la guida dei veicoli o indicazioni di pericolo o di prescrizione, in corrispondenza di luoghi ove tali indicazioni possono variare nel tempo."
+    },
+    {
+      "id": "ob-efficienza",
+      "text": "I veicoli a motore e i loro rimorchi in circolazione devono essere tenuti in condizioni di massima efficienza, tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti stabiliti.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 1",
+      "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti di cui al comma 2."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Quello che porti in abitacolo e lo stato dei vetri contano per la sicurezza. Meglio non sistemare oggetti sotto il sedile del conducente: durante la marcia possono scivolare e intralciare i movimenti di chi guida."
+    },
+    {
+      "type": "text",
+      "text": "Se trasporti bambini, conviene inserire la sicura che impedisce di aprire le portiere dall'interno."
+    },
+    {
+      "type": "heading",
+      "text": "Telefono e navigatore"
+    },
+    {
+      "type": "text",
+      "text": "Durante la marcia non puoi usare smartphone, tablet e apparecchi simili che ti fanno staccare le mani dal volante, anche solo per un momento. Comporre un sms mentre guidi non è consentito. Puoi telefonare con il viva voce o con l'auricolare, che non richiedono le mani, se senti bene da entrambe le orecchie."
+    },
+    {
+      "type": "text",
+      "text": "Il navigatore satellitare montato sul veicolo non va programmato mentre il veicolo è in movimento."
+    },
+    {
+      "type": "text",
+      "text": "I pannelli a messaggio variabile possono darti indicazioni utili per la guida, di pericolo, ma anche di prescrizione, cioè obblighi e divieti."
+    },
+    {
+      "type": "heading",
+      "text": "Vetri puliti"
+    },
+    {
+      "type": "text",
+      "text": "Il veicolo va tenuto in massima efficienza, anche per la sicurezza. Vetri trasparenti e puliti ti danno una visibilità esterna migliore, mentre adesivi, ciondoli e altri oggetti attaccati ai vetri possono ridurla."
+    },
+    {
+      "type": "text",
+      "text": "Controlla le spazzole del tergicristallo e sostituiscile se sono consumate. Verifica che nel serbatoio del lavacristallo ci sia sempre il liquido per pulire i vetri."
+    },
+    {
+      "type": "text",
+      "text": "Se il parabrezza è lesionato o rotto, non si ripara con il nastro adesivo trasparente. Se è coperto di polvere, il dispositivo di disappannamento non è quello da usare. D'inverno il climatizzatore può servire a sbrinare in fretta il parabrezza."
+    },
+    {
+      "type": "text",
+      "text": "Su strada bagnata, se il veicolo davanti solleva acqua che ti sporca il parabrezza, non devi sorpassarlo subito."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Niente oggetti sotto il sedile di chi guida; con i bambini, sicura delle portiere inserita.",
+        "Al volante niente sms: solo viva voce o auricolare. Il navigatore non si programma in movimento.",
+        "I pannelli a messaggio variabile possono anche obbligare o vietare.",
+        "Parabrezza rotto: niente nastro adesivo. Polvere: non serve il disappannamento. Controlla spazzole e liquido del lavacristallo."
+      ]
+    }
+  ]
+}

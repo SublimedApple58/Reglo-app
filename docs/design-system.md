@@ -547,12 +547,13 @@ Sono COPIE: cambiando un file da una parte va ricopiato dall'altra nello stesso 
 
 | Cosa | Mobile (origine) | Web (copia) |
 |---|---|---|
-| Auto di 3/4, 10 tinte | `assets/road/cars/auto-34-<tinta>@3x.png` | `public/images/road/cars/auto-34-<tinta>.png` |
+| Auto di 3/4, 10 tinte (la Fiat 500, dal 19/12/2026) | `assets/icons3d-ai/auto-<tinta>@3x.png` (rossa = `auto@3x.png`) | `public/images/road/cars/auto-34-<tinta>.png` |
 | Auto dall'alto, 10 tinte | `assets/road/cars/auto-su-<tinta>@3x.png` | `public/images/road/cars/auto-su-<tinta>.png` |
 | Esercizi del piazzale (REG-801) | `assets/road/yard/yard-<nome>@3x.png` | `public/images/road/yard-<nome>.png` |
+| Segnalazioni Road, 12 (dal 19/12/2026, piano 021 fase 8 della mobile) | `assets/road/{s,f}-<nome>@3x.png` | `public/images/road/{s,f}-<nome>.png` (144 px) |
 | Stella, razzo | vedi §0.9 della mobile | `public/images/menu/feedback-mid.png`, `dai-un-boost.png` |
 
-Le chiavi delle tinte (`lib/autoscuole/road/car-colors.ts` ↔ `src/road/markerArt.ts`) sono contratto: un veicolo senza colore è bianco da entrambe le parti. Controllo rapido: `md5` del file web = `md5` del `@3x` mobile (verificato il 30/11/2026 per auto ed esercizi). Le icone delle segnalazioni (`f-*`, `s-*`) hanno invece file diversi sulle due piattaforme: non sono in questa tabella.
+Le chiavi delle tinte (`lib/autoscuole/road/car-colors.ts` ↔ `src/road/markerArt.ts`) sono contratto: un veicolo senza colore è bianco da entrambe le parti. Controllo rapido: `md5` del file web = `md5` del `@3x` mobile (verificato il 19/12/2026 per auto, esercizi e segnalazioni). Restano solo web la puntina `f-cus` (voci personalizzate) e `sede.png`.
 
 ## 10. Mapping Mobile ↔ Web
 

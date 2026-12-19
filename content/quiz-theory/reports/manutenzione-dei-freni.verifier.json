@@ -1,0 +1,132 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T01:20:25.930Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 7348,
+    "outputTokens": 1581,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0636
+  },
+  "answers": [
+    {
+      "id": 97992,
+      "answer": "V",
+      "evidence": "per aria o vapore nel circuito frenante idraulico"
+    },
+    {
+      "id": 97993,
+      "answer": "V",
+      "evidence": "per le guarnizioni frenanti troppo consumate"
+    },
+    {
+      "id": 97994,
+      "answer": "V",
+      "evidence": "per tamburi o dischi consumati in modo irregolare"
+    },
+    {
+      "id": 97995,
+      "answer": "V",
+      "evidence": "per gomme dello stesso asse gonfiate a pressioni diverse"
+    },
+    {
+      "id": 97996,
+      "answer": "V",
+      "evidence": "Perde efficienza anche con le guarnizioni frenanti troppo riscaldate"
+    },
+    {
+      "id": 97997,
+      "answer": "V",
+      "evidence": "per un carico eccessivo o mal ripartito"
+    },
+    {
+      "id": 97998,
+      "answer": "V",
+      "evidence": "con frenate eccessive e ripetute"
+    },
+    {
+      "id": 97999,
+      "answer": "V",
+      "evidence": "può succedere che si blocchino solo le ruote di un lato"
+    },
+    {
+      "id": 98000,
+      "answer": "V",
+      "evidence": "il veicolo sbandi verso il lato della ruota che si blocca per prima"
+    },
+    {
+      "id": 98001,
+      "answer": "V",
+      "evidence": "In genere il battistrada delle gomme si consuma in modo irregolare"
+    },
+    {
+      "id": 98002,
+      "answer": "F",
+      "evidence": "i meccanismi del freno di stazionamento consumati"
+    },
+    {
+      "id": 98004,
+      "answer": "F",
+      "evidence": "il gioco del pedale della frizione"
+    },
+    {
+      "id": 98005,
+      "answer": "F",
+      "evidence": "il servosterzo su un veicolo di piccola cilindrata"
+    },
+    {
+      "id": 98006,
+      "answer": "F",
+      "evidence": "i freni a disco sull'asse posteriore"
+    },
+    {
+      "id": 98007,
+      "answer": "F",
+      "evidence": "le gomme invernali su tutte e quattro le ruote o su strade senza neve"
+    },
+    {
+      "id": 98008,
+      "answer": "F",
+      "evidence": "le gomme invernali su tutte e quattro le ruote o su strade senza neve"
+    },
+    {
+      "id": 98009,
+      "answer": "F",
+      "evidence": "l'alimentazione a metano in montagna"
+    },
+    {
+      "id": 98010,
+      "answer": "F",
+      "evidence": "Il surriscaldamento del liquido refrigerante del motore invece non è un loro effetto"
+    },
+    {
+      "id": 98011,
+      "answer": "F",
+      "evidence": "Sulle discese molto ripide non viaggiare con il freno a mano tirato, neanche in parte"
+    },
+    {
+      "id": 98012,
+      "answer": "F",
+      "evidence": "Cambiare le pastiglie dei freni non è un lavoro di manutenzione ordinaria che può fare qualunque conducente"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

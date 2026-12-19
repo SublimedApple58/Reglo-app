@@ -1,0 +1,76 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "oggetti-a-bordo-e-vetri",
+  "checkedAt": "2026-12-19T01:20:43.972Z",
+  "blocksHash": "3ecdef9abe2f4965bbcbf5430728ba43f776516ef8544885d8d082b6fdde943b",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 14,
+    "total": 14,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 4,
+    "total": 4,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-173",
+        "ref": "art. 173 c. 2",
+        "quote": "È vietato al conducente di far uso durante la marcia di apparecchi radiotelefonici, smartphone, computer portatili, notebook, tablet e dispositivi analoghi che comportino anche solo temporaneamente l'allontanamento delle mani dal volante … fatta eccezione per i conducenti dei veicoli delle forze armate e dei Corpi di cui all'articolo 138, comma 11, e di polizia. È consentito l'uso di apparecchi a viva voce o dotati di auricolare purché il conducente abbia adeguate capacità uditive ad entrambe le orecchie che non richiedono per il loro funzionamento l'uso delle mani.",
+        "textHash": "7a03cda770c88a6030bb531903feeef388411927a5260a57fc9c0d128d6252a5",
+        "found": true,
+        "claim": "ob-telefono"
+      },
+      {
+        "index": 1001,
+        "source": "reg-art-170",
+        "ref": "Reg. art. 170 c. 2",
+        "quote": "L'uso dei segnali a messaggio variabile è consentito solo per fornire all'utente indicazioni utili per la guida dei veicoli o indicazioni di pericolo o di prescrizione, in corrispondenza di luoghi ove tali indicazioni possono variare nel tempo.",
+        "textHash": "ffdba598e58a42a373fc16d1a06107b52b77987f9fb227b25f70497ad30a061a",
+        "found": true,
+        "claim": "ob-messaggio-variabile"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-79",
+        "ref": "art. 79 c. 1",
+        "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti di cui al comma 2.",
+        "textHash": "da961455372507ee652b99daac2ca670b8704e15afbd35fa03b205ff4043001b",
+        "found": true,
+        "claim": "ob-efficienza"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.7",
+        "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni, pneumatici, luci e indicatori di direzione, catadiottri, specchietti retrovisori, parabrezza e tergicristalli",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 3,
+    "total": 3,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 7926,
+    "outputTokens": 1267,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0589
+  }
+}

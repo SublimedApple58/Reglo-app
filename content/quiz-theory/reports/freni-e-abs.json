@@ -1,0 +1,85 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "freni-e-abs",
+  "checkedAt": "2026-12-19T01:30:52.513Z",
+  "blocksHash": "1c78d95a67d21b4307cb03e19532634739e81cd4a7bb37cb8c7dbcc8465de300",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 32,
+    "total": 32,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 5,
+    "total": 5,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-79",
+        "ref": "art. 79 c. 1",
+        "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza",
+        "textHash": "da961455372507ee652b99daac2ca670b8704e15afbd35fa03b205ff4043001b",
+        "found": true,
+        "claim": "fa-efficienza"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-79",
+        "ref": "art. 79 c. 2",
+        "quote": "Nel regolamento sono stabilite le prescrizioni tecniche relative alle caratteristiche funzionali ed a quelle dei dispositivi di equipaggiamento cui devono corrispondere i veicoli, particolarmente per quanto riguarda i pneumatici e i sistemi equivalenti, la frenatura",
+        "textHash": "da961455372507ee652b99daac2ca670b8704e15afbd35fa03b205ff4043001b",
+        "found": true,
+        "claim": "fa-frenatura"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 2",
+        "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile.",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "fa-arresto"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 3",
+        "quote": "In particolare, il conducente deve regolare la velocità … nelle forti discese",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true,
+        "claim": "fa-discese"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.7",
+        "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni, pneumatici",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 4,
+    "total": 4,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 8230,
+    "outputTokens": 2106,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0726
+  }
+}

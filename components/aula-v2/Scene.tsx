@@ -749,6 +749,47 @@ function Rider({ board, shown, state }: { board: Extract<Board, { kind: "rider" 
  * zaino (trauma al torace). Sopra, a seconda dello stato: coperta, ferita
  * col tampone e la mano che preme, la mano sul petto che sente il respiro.
  */
+/**
+ * Ruota e sospensione viste di lato (argomento 25). La molla si allunga e si
+ * accorcia insieme alla carrozzeria, con la stessa curva di tempo: assestamento
+ * breve con ammortizzatori efficienti, oscillazioni lunghe con quelli scarichi.
+ */
+function Suspension({ board, shown, state }: { board: Extract<Board, { kind: "suspension" }>; shown: number; state: SceneState }) {
+  const on = state.on ?? {};
+  const bounce = on.worn ? a.suspWorn : on.good ? a.suspGood : undefined;
+  const WHEELS = [290, 710];
+  const spring = (x: number) =>
+    `M${x} 690 ` + Array.from({ length: 7 }, (_, i) => `L${x + (i % 2 ? -26 : 26)} ${690 - (i + 1) * 22}`).join(" ") + ` L${x} 520`;
+  return (
+    <>
+      <rect x={0} y={760} width={1000} height={240} className={a.sceneRoad} />
+      {/* Molle e ammortizzatori tra i mozzi e la carrozzeria: si allungano e si accorciano con lei. */}
+      {WHEELS.map((x) => (
+        <g key={x} className={cx(a.suspSpring, bounce)} style={{ transformOrigin: `${x}px 690px` }}>
+          <path d={spring(x)} className={a.suspCoil} />
+          <rect x={x + 40} y={540} width={24} height={140} rx={8} className={cx(a.suspDamper, on.worn && a.suspDamperWorn)} />
+        </g>
+      ))}
+      <g className={cx(a.suspBody, bounce)}>
+        <path d="M120 520 Q120 450 190 440 L310 430 L400 340 Q420 320 460 320 L640 320 Q680 320 710 350 L800 430 Q880 440 880 520 Z" className={a.seatBody} />
+        <path d="M425 352 L460 340 L545 340 L545 420 L385 420 Z M575 340 L650 340 Q672 340 688 358 L745 420 L575 420 Z" className={a.sceneGlass} />
+      </g>
+      {WHEELS.map((x) => (
+        <g key={x}>
+          <circle cx={x} cy={690} r={70} className={a.suspTyre} />
+          <circle cx={x} cy={690} r={28} className={a.suspHub} />
+        </g>
+      ))}
+      <g className={cx(a.riderGear, on.check && a.riderGearOn)}>
+        {WHEELS.map((x) => (
+          <circle key={x} cx={x + 52} cy={610} r={46} className={a.suspCheck} />
+        ))}
+      </g>
+      <Labels labels={board.labels} shown={shown} />
+    </>
+  );
+}
+
 function Patient({ board, shown, state }: { board: Extract<Board, { kind: "patient" }>; shown: number; state: SceneState }) {
   const on = state.on ?? {};
   const fade = (k: string) => cx(a.riderGear, on[k] && a.riderGearOn);
@@ -1347,6 +1388,7 @@ export function SceneView({
           {board.kind === "seat" ? <Seat board={board} shown={shown} state={state} /> : null}
           {board.kind === "rider" ? <Rider board={board} shown={shown} state={state} /> : null}
           {board.kind === "patient" ? <Patient board={board} shown={shown} state={state} /> : null}
+          {board.kind === "suspension" ? <Suspension board={board} shown={shown} state={state} /> : null}
           {board.kind === "licence" ? <Licence board={board} shown={shown} state={state} /> : null}
           {board.kind === "speedo" ? <Speedo board={board} shown={shown} state={state} /> : null}
 

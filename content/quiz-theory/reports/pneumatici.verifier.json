@@ -1,0 +1,212 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T01:20:30.164Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 9409,
+    "outputTokens": 2115,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0874
+  },
+  "answers": [
+    {
+      "id": 97903,
+      "answer": "V",
+      "evidence": "Controlla periodicamente la pressione di tutte le gomme, non solo delle ruote motrici, compresa la ruota di scorta"
+    },
+    {
+      "id": 97904,
+      "answer": "V",
+      "evidence": "Va adeguata al peso"
+    },
+    {
+      "id": 97905,
+      "answer": "V",
+      "evidence": "dipende dal carico e dal numero di passeggeri"
+    },
+    {
+      "id": 97906,
+      "answer": "V",
+      "evidence": "Una pressione troppo bassa aumenta l'attrito e i consumi di carburante"
+    },
+    {
+      "id": 97907,
+      "answer": "V",
+      "evidence": "Misurala a gomma fredda"
+    },
+    {
+      "id": 97908,
+      "answer": "V",
+      "evidence": "Il sistema automatico che rileva la pressione aumenta la sicurezza"
+    },
+    {
+      "id": 97909,
+      "answer": "F",
+      "evidence": "a gomma calda, per esempio dopo alcuni chilometri, la lettura non è corretta"
+    },
+    {
+      "id": 97910,
+      "answer": "F",
+      "evidence": "Misurala a gomma fredda: a gomma calda, per esempio dopo alcuni chilometri, la lettura non è corretta"
+    },
+    {
+      "id": 97911,
+      "answer": "F",
+      "evidence": "Non dipende dal materiale dei cerchioni"
+    },
+    {
+      "id": 97912,
+      "answer": "F",
+      "evidence": "Prima di un lungo viaggio non è opportuno aumentarla"
+    },
+    {
+      "id": 97913,
+      "answer": "F",
+      "evidence": "la pressione delle gomme del veicolo che traina non deve per forza essere uguale a quella del rimorchio"
+    },
+    {
+      "id": 97914,
+      "answer": "V",
+      "evidence": "almeno 1,6 millimetri sugli autoveicoli"
+    },
+    {
+      "id": 97915,
+      "answer": "V",
+      "evidence": "Conviene cambiare le gomme dopo alcuni anni anche se non sono consumate"
+    },
+    {
+      "id": 97916,
+      "answer": "V",
+      "evidence": "almeno 1,0 millimetri sui motocicli"
+    },
+    {
+      "id": 97917,
+      "answer": "V",
+      "evidence": "puoi continuare con cautela e fermarti appena puoi per riparare"
+    },
+    {
+      "id": 97918,
+      "answer": "F",
+      "evidence": "Le tubeless non si riparano solo con le bombolette di mastice"
+    },
+    {
+      "id": 97919,
+      "answer": "V",
+      "evidence": "Le gomme tubeless, se si forano, si sgonfiano lentamente"
+    },
+    {
+      "id": 97920,
+      "answer": "F",
+      "evidence": "si sgonfiano lentamente; quelle con camera d'aria no"
+    },
+    {
+      "id": 97921,
+      "answer": "F",
+      "evidence": "Se in una tubeless si pianta un chiodo non estrarlo subito"
+    },
+    {
+      "id": 97922,
+      "answer": "F",
+      "evidence": "Le gomme gonfiate con l'azoto non vanno tenute a pressione più bassa"
+    },
+    {
+      "id": 97923,
+      "answer": "V",
+      "evidence": "Le chiodate si possono usare solo in un periodo stabilito dell'anno"
+    },
+    {
+      "id": 97924,
+      "answer": "V",
+      "evidence": "Le gomme invernali conviene montarle su tutte le ruote"
+    },
+    {
+      "id": 97925,
+      "answer": "V",
+      "evidence": "Chi usa catene da neve non omologate può essere sanzionato come se non le avesse"
+    },
+    {
+      "id": 97926,
+      "answer": "F",
+      "evidence": "non vanno montate solo su due ruote dello stesso asse"
+    },
+    {
+      "id": 97927,
+      "answer": "F",
+      "evidence": "Sui 4x4 non è vero che le catene vanno montate sulle ruote posteriori"
+    },
+    {
+      "id": 97928,
+      "answer": "F",
+      "evidence": "Usare le catene nei tratti senza neve può danneggiare le sospensioni"
+    },
+    {
+      "id": 97929,
+      "answer": "F",
+      "evidence": "chi le monta non ha limiti di velocità più bassi di quelli ordinari"
+    },
+    {
+      "id": 97970,
+      "answer": "V",
+      "evidence": "Usa solo pneumatici delle dimensioni previste dall'omologazione del veicolo"
+    },
+    {
+      "id": 97971,
+      "answer": "V",
+      "evidence": "sulle ruote dello stesso asse, pneumatici uguali"
+    },
+    {
+      "id": 97972,
+      "answer": "V",
+      "evidence": "Controllane le condizioni anche sui fianchi, per prevenire scoppi o sgonfiamenti improvvisi"
+    },
+    {
+      "id": 97973,
+      "answer": "V",
+      "evidence": "Deve essere quella consigliata dalla casa costruttrice, per l'aderenza e la stabilità"
+    },
+    {
+      "id": 97974,
+      "answer": "V",
+      "evidence": "consuma la gomma in modo anomalo ai bordi"
+    },
+    {
+      "id": 97975,
+      "answer": "F",
+      "evidence": "Non è vero che la posizione delle gomme non si deve mai invertire"
+    },
+    {
+      "id": 97976,
+      "answer": "F",
+      "evidence": "Controlla periodicamente la pressione di tutte le gomme, non solo delle ruote motrici"
+    },
+    {
+      "id": 97977,
+      "answer": "F",
+      "evidence": "Abbassare la pressione non serve a raffreddare le gomme"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

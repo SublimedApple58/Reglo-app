@@ -52,6 +52,8 @@ export const SCENES_21: SceneSpec[] = [
   },
   {
     id: "21-pioggia",
+    coverView: "400 150 400 400",
+    cover: 3,
     anchor: { chapter: 21, text: "pioggia" },
     question: "Sotto la pioggia come guidi?",
     setup: "Strada a doppio senso: davanti a noi un'auto rossa.",
@@ -78,6 +80,8 @@ export const SCENES_21: SceneSpec[] = [
   },
   {
     id: "21-neve",
+    coverView: "330 190 420 420",
+    cover: 3,
     anchor: { chapter: 21, text: "neve" },
     question: "Neve e ghiaccio: come guidi?",
     setup: "Strada di montagna: noi saliamo a destra.",
@@ -131,6 +135,8 @@ export const SCENES_21: SceneSpec[] = [
   },
   {
     id: "21-incidente",
+    coverView: "420 200 360 360",
+    cover: 1,
     anchor: { chapter: 21, text: "incidente" },
     question: "Dopo un incidente: cosa fai?",
     setup: "Fuori città, appena dopo una curva: abbiamo tamponato l'auto rossa. Chi arriva non ci vede da lontano.",
@@ -195,5 +201,27 @@ export const SCENES_21: SceneSpec[] = [
       { car: "M", stopAt: 440, text: "Arrivi piano e diritto, senza frenare sopra." },
       { car: "M", text: "Le passi ad angolo retto, senza piegare la moto." },
     ],
+  },
+  {
+    // Solo miniatura (moto e ciclomotori, argomento 25): la moto arriva sulle rotaie bagnate.
+    id: "21-moto-rotaie",
+    coverOnly: true,
+    coverView: "420 350 260 260",
+    endStopped: true,
+    question: "Rotaie e tombini bagnati",
+    setup: "In moto, in città, sotto la pioggia: più avanti le rotaie del tram.",
+    board: {
+      kind: "plan",
+      corner: "tl",
+      shapes: [
+        ...street,
+        { d: "M300 380 H700 M300 420 H700", tone: "rails" },
+        { d: "M300 500 H700 M300 540 H700", tone: "rails" },
+      ],
+      zones: [],
+    },
+    cars: [{ id: "M", color: "black", kind: "moto", tag: null, path: "M560 1060 L560 -140" }],
+    initial: { weather: "rain" },
+    steps: [{ car: "M", stopAt: 500, text: "Arrivi piano e diritto, senza frenare sopra." }],
   },
 ];

@@ -1,0 +1,175 @@
+{
+  "gate": "aula-gate-v1",
+  "chapterNumber": 25,
+  "checkedAt": "2026-12-19T01:28:26.539Z",
+  "contentHash": "9658d6973e7d79971ed2315162115917e2dee087c30005154121c1b128e5323a",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "slides": 15,
+  "quotes": {
+    "found": 18,
+    "total": 18,
+    "items": [
+      {
+        "claim": "fa-efficienza",
+        "source": "cds-art-79",
+        "ref": "art. 79 c. 1",
+        "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza",
+        "textHash": "da961455372507ee652b99daac2ca670b8704e15afbd35fa03b205ff4043001b",
+        "found": true
+      },
+      {
+        "claim": "ad-velocita",
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 1",
+        "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true
+      },
+      {
+        "claim": "ad-moto",
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 3.1.3",
+        "quote": "Disposizioni specifiche per le categorie A1, A2 e A … fattori di rischio legati ai vari tipi di strada precedentemente indicati, con particolare attenzione agli elementi potenzialmente scivolosi quali tombini, segnaletica orizzontale (ad esempio strisce e frecce) e binari",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "claim": "cr-curve",
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 3",
+        "quote": "In particolare, il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true
+      },
+      {
+        "claim": "cr-carico",
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 1",
+        "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true
+      },
+      {
+        "claim": "cr-controllo",
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 2",
+        "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true
+      },
+      {
+        "claim": "pn-efficienza",
+        "source": "cds-art-79",
+        "ref": "art. 79 c. 1",
+        "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti di cui al comma 2.",
+        "textHash": "da961455372507ee652b99daac2ca670b8704e15afbd35fa03b205ff4043001b",
+        "found": true
+      },
+      {
+        "claim": "pn-regolamento",
+        "source": "cds-art-79",
+        "ref": "art. 79 c. 2",
+        "quote": "Nel regolamento sono stabilite le prescrizioni tecniche relative alle caratteristiche funzionali ed a quelle dei dispositivi di equipaggiamento cui devono corrispondere i veicoli, particolarmente per quanto riguarda i pneumatici",
+        "textHash": "da961455372507ee652b99daac2ca670b8704e15afbd35fa03b205ff4043001b",
+        "found": true
+      },
+      {
+        "claim": "pn-ordinanza",
+        "source": "cds-art-6",
+        "ref": "art. 6 c. 4 lett. e",
+        "quote": "L'ente proprietario della strada può, con l'ordinanza di cui all'art. 5, comma 3: … prescrivere che i veicoli siano muniti ovvero abbiano a bordo mezzi antisdrucciolevoli o pneumatici invernali idonei alla marcia su neve o su ghiaccio",
+        "textHash": "31e3d980ce4bbbe897ad72b19e849c5cd75bfc2c5d21170a9cfdc00fc021e1f0",
+        "found": true
+      },
+      {
+        "claim": "fa-arresto",
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 2",
+        "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile.",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true
+      },
+      {
+        "claim": "fa-discese",
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 3",
+        "quote": "In particolare, il conducente deve regolare la velocità … nelle forti discese",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true
+      },
+      {
+        "claim": "mf-difetti",
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.7",
+        "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "claim": "mf-revisione",
+        "source": "cds-art-80",
+        "ref": "art. 80 c. 1",
+        "quote": "la revisione generale o parziale delle categorie di veicoli a motore e dei loro rimorchi, al fine di accertare che sussistano in essi le condizioni di sicurezza per la circolazione",
+        "textHash": "74a71a68246e3c6d50df942bac2235aa8da1136203d4e3637bd17aca3d7e7e83",
+        "found": true
+      },
+      {
+        "claim": "so-difetti",
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.7",
+        "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "claim": "rs-guasti",
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II parte II",
+        "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze … individuare i principali guasti tecnici nel proprio veicolo, in particolare quelli che potrebbero avere ripercussioni sulla sicurezza, e porvi adeguato rimedio",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "claim": "ob-telefono",
+        "source": "cds-art-173",
+        "ref": "art. 173 c. 2",
+        "quote": "È vietato al conducente di far uso durante la marcia di apparecchi radiotelefonici, smartphone, computer portatili, notebook, tablet e dispositivi analoghi che comportino anche solo temporaneamente l'allontanamento delle mani dal volante … fatta eccezione per i conducenti dei veicoli delle forze armate e dei Corpi di cui all'articolo 138, comma 11, e di polizia. È consentito l'uso di apparecchi a viva voce o dotati di auricolare purché il conducente abbia adeguate capacità uditive ad entrambe le orecchie che non richiedono per il loro funzionamento l'uso delle mani.",
+        "textHash": "7a03cda770c88a6030bb531903feeef388411927a5260a57fc9c0d128d6252a5",
+        "found": true
+      },
+      {
+        "claim": "sc-silenziatore",
+        "source": "cds-art-155",
+        "ref": "art. 155 cc. 2 e 5",
+        "quote": "Il dispositivo silenziatore, qualora prescritto, deve essere tenuto in buone condizioni di efficienza e non deve essere alterato. … Chiunque viola le disposizioni del presente articolo è soggetto alla sanzione amministrativa del pagamento di una somma",
+        "textHash": "af47c2147c272c8a18a68910ac762de8c1bbc4a33b2d81adde7ac97d1ad032ed",
+        "found": true
+      },
+      {
+        "claim": "sc-visita-prova",
+        "source": "cds-art-78",
+        "ref": "art. 78 cc. 3-4",
+        "quote": "Chiunque circola con un veicolo al quale siano state apportate modifiche alle caratteristiche indicate nel certificato di omologazione o di approvazione e nella carta di circolazione … e che non risulti abbia sostenuto, con esito favorevole, le prescritte visita e prova … è soggetto alla sanzione amministrativa del pagamento di una somma da € 430 a € 1.731. … Le violazioni suddette importano la sanzione amministrativa accessoria del ritiro della carta di circolazione",
+        "textHash": "477c62c57a38790e6bfa63bc231b7f3fe56c31ccdba3288bad33f0fe5340fc00",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 31,
+    "total": 31,
+    "notSupported": []
+  },
+  "warnings": [],
+  "failures": [],
+  "verifierUsage": {
+    "calls": 2,
+    "inputTokens": 20115,
+    "outputTokens": 3401,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1467
+  }
+}

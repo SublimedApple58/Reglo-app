@@ -1,0 +1,112 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T01:20:25.233Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 6395,
+    "outputTokens": 1040,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0471
+  },
+  "answers": [
+    {
+      "id": 98060,
+      "answer": "V",
+      "evidence": "Se il servosterzo funziona male, lo sterzo diventa pesante."
+    },
+    {
+      "id": 98061,
+      "answer": "V",
+      "evidence": "lo sterzo tira dalla parte della ruota forata"
+    },
+    {
+      "id": 98062,
+      "answer": "V",
+      "evidence": "verificare periodicamente che non abbia giochi anomali"
+    },
+    {
+      "id": 98063,
+      "answer": "V",
+      "evidence": "Uno sterzo duro può voler dire che i pneumatici hanno una pressione insufficiente."
+    },
+    {
+      "id": 98064,
+      "answer": "V",
+      "evidence": "Il servosterzo idraulico non funziona a motore spento."
+    },
+    {
+      "id": 98065,
+      "answer": "V",
+      "evidence": "se i giochi sono eccessivi, la traiettoria del veicolo diventa imprecisa"
+    },
+    {
+      "id": 98066,
+      "answer": "V",
+      "evidence": "Sulla precisione della sterzata influiscono la convergenza delle ruote"
+    },
+    {
+      "id": 98067,
+      "answer": "V",
+      "evidence": "fai controllare la bilanciatura delle ruote anteriori, non di quelle posteriori"
+    },
+    {
+      "id": 98068,
+      "answer": "V",
+      "evidence": "Il servosterzo ti aiuta a controllare la traiettoria quando fori un pneumatico"
+    },
+    {
+      "id": 98069,
+      "answer": "F",
+      "evidence": "ma non migliora l'azione frenante del veicolo"
+    },
+    {
+      "id": 98070,
+      "answer": "F",
+      "evidence": "lo sterzo tira dalla parte della ruota forata, non dalla parte opposta"
+    },
+    {
+      "id": 98071,
+      "answer": "F",
+      "evidence": "fai controllare la bilanciatura delle ruote anteriori, non di quelle posteriori"
+    },
+    {
+      "id": 98072,
+      "answer": "F",
+      "evidence": "La sua rottura non si manifesta con uno sterzo troppo facile da manovrare."
+    },
+    {
+      "id": 98073,
+      "answer": "F",
+      "evidence": "Non impugnarlo nella parte bassa con entrambe le mani sotto le razze."
+    },
+    {
+      "id": 98074,
+      "answer": "F",
+      "evidence": "Il volante si può regolare in altezza."
+    },
+    {
+      "id": 98075,
+      "answer": "F",
+      "evidence": "influiscono la convergenza delle ruote e le condizioni di sospensioni e ammortizzatori"
+    },
+    {
+      "id": 98076,
+      "answer": "F",
+      "evidence": "Non dipende invece dalla pressione dell'olio di lubrificazione"
+    },
+    {
+      "id": 98077,
+      "answer": "F",
+      "evidence": "né dalla temperatura del liquido di raffreddamento"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

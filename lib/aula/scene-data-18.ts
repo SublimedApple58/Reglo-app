@@ -23,6 +23,8 @@ const twoWay: PlanShape[] = [
 export const SCENES_18: SceneSpec[] = [
   {
     id: "18-incrocio",
+    coverView: "380 380 440 440",
+    cover: 1,
     anchor: { chapter: 18, text: "quando incroci un altro veicolo" },
     question: "Abbaglianti o anabbaglianti?",
     setup: "Di notte, fuori città, su una strada senza lampioni. Noi saliamo a destra.",
@@ -63,6 +65,8 @@ export const SCENES_18: SceneSpec[] = [
   },
   {
     id: "18-quattro-frecce",
+    coverView: "590 330 290 290",
+    cover: 1,
     anchor: { chapter: 18, text: "fermata di emergenza" },
     question: "A cosa servono le quattro frecce?",
     setup: "Un'auto è ferma sulla banchina per un guasto.",
@@ -106,5 +110,16 @@ export const SCENES_18_REAR: SceneSpec[] = [
       { state: { reflect: true }, text: "Catadiottri: non si accendono, rimandano la luce di chi ti segue." },
       { state: { plate: true }, text: "Luce della targa: la illumina, accesa insieme alle luci di posizione." },
     ],
+  },
+  {
+    // Solo miniatura (simboli di fari e frecce): l'auto ferma con le quattro frecce accese.
+    id: "18-quattro-frecce-accese",
+    coverOnly: true,
+    coverView: "600 340 270 270",
+    question: "A cosa servono le quattro frecce?",
+    setup: "Un'auto è ferma sulla banchina per un guasto.",
+    board: { kind: "plan", corner: "tl", shapes: twoWay, zones: [] },
+    cars: [{ id: "F", color: "red", tag: null, path: "M735 470 L735 469" }],
+    steps: [{ state: { blink: { F: "hazard" } }, text: "Fermata di emergenza che è un pericolo: quattro frecce accese." }],
   },
 ];

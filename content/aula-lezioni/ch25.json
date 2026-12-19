@@ -1,0 +1,349 @@
+{
+  "chapterNumber": 25,
+  "title": "Il veicolo e la sicurezza",
+  "generatedBy": "pipeline:claude-opus-5-5/aula-v1",
+  "slides": [
+    {
+      "id": "copertina",
+      "kind": "cover",
+      "title": "Il veicolo e la sicurezza",
+      "text": "Aderenza, curve, pneumatici, freni, sospensioni: come guidare e cosa tenere in efficienza."
+    },
+    {
+      "id": "veicolo-efficiente",
+      "kind": "concept",
+      "title": "Un veicolo efficiente",
+      "text": "Il veicolo resta in condizioni di massima efficienza, tale da garantire la sicurezza.",
+      "codes": [
+        "25026",
+        "25028",
+        "25029",
+        "25030"
+      ],
+      "claims": [
+        "fa-efficienza"
+      ]
+    },
+    {
+      "id": "aderenza",
+      "kind": "family",
+      "title": "Aderenza e velocità",
+      "text": "Regoli la velocità secondo lo stato del veicolo e le condizioni della strada.",
+      "scene": "scena:21-pioggia",
+      "codes": [
+        "25001",
+        "25002",
+        "25003",
+        "25004",
+        "25006"
+      ],
+      "claims": [
+        "ad-velocita"
+      ]
+    },
+    {
+      "id": "in-moto",
+      "kind": "family",
+      "title": "In moto",
+      "text": "Per A1, A2 e A: attenzione a tombini, segnaletica orizzontale e binari scivolosi.",
+      "scene": "scena:21-rotaie",
+      "codes": [
+        "25005"
+      ],
+      "claims": [
+        "ad-moto"
+      ]
+    },
+    {
+      "id": "curve",
+      "kind": "family",
+      "title": "In curva",
+      "points": [
+        "Regoli la velocità nelle curve",
+        "Tieni conto anche del carico",
+        "Conservi il controllo del veicolo"
+      ],
+      "scene": "scena:25-curva",
+      "codes": [
+        "25007",
+        "25008",
+        "17033"
+      ],
+      "claims": [
+        "cr-curve",
+        "cr-carico",
+        "cr-controllo"
+      ]
+    },
+    {
+      "id": "pneumatici",
+      "kind": "family",
+      "title": "Pneumatici",
+      "text": "Gomme e veicolo in massima efficienza: le prescrizioni tecniche le fissa il regolamento.",
+      "codes": [
+        "25011",
+        "25012",
+        "25019"
+      ],
+      "claims": [
+        "pn-efficienza",
+        "pn-regolamento"
+      ]
+    },
+    {
+      "id": "neve",
+      "kind": "family",
+      "title": "Neve e ghiaccio",
+      "text": "Con un'ordinanza l'ente proprietario della strada può prescrivere mezzi antisdrucciolevoli o pneumatici invernali.",
+      "scene": "scena:21-neve",
+      "codes": [
+        "25013"
+      ],
+      "claims": [
+        "pn-ordinanza"
+      ]
+    },
+    {
+      "id": "freni",
+      "kind": "family",
+      "title": "Freni e ABS",
+      "points": [
+        "Ti fermi davanti agli ostacoli prevedibili",
+        "Nelle forti discese regoli la velocità"
+      ],
+      "scene": "scena:25-abs",
+      "codes": [
+        "25010",
+        "25015",
+        "25020"
+      ],
+      "claims": [
+        "fa-arresto",
+        "fa-discese"
+      ]
+    },
+    {
+      "id": "freni-controllo",
+      "kind": "family",
+      "title": "Freni da controllare",
+      "text": "Sai riconoscere i difetti dei freni; la revisione accerta le condizioni di sicurezza.",
+      "codes": [
+        "25021"
+      ],
+      "claims": [
+        "mf-difetti",
+        "mf-revisione"
+      ]
+    },
+    {
+      "id": "sospensioni",
+      "kind": "family",
+      "title": "Sospensioni e ammortizzatori",
+      "text": "Sai riconoscere i difetti più ricorrenti delle sospensioni.",
+      "scene": "scena:25-ammortizzatori",
+      "codes": [
+        "25022",
+        "25023",
+        "25024",
+        "25025"
+      ],
+      "claims": [
+        "so-difetti"
+      ]
+    },
+    {
+      "id": "guasti",
+      "kind": "family",
+      "title": "Guasti e incendio",
+      "text": "Sai individuare i principali guasti del veicolo e porvi adeguato rimedio.",
+      "scene": "scena:21-incidente",
+      "codes": [
+        "25014",
+        "25016"
+      ],
+      "claims": [
+        "rs-guasti"
+      ]
+    },
+    {
+      "id": "a-bordo",
+      "kind": "family",
+      "title": "Oggetti a bordo",
+      "text": "In marcia niente telefono o tablet che ti allontanino le mani dal volante.",
+      "scene": "scena:19-posto-di-guida",
+      "codes": [
+        "25017",
+        "25018"
+      ],
+      "claims": [
+        "ob-telefono"
+      ]
+    },
+    {
+      "id": "scarico",
+      "kind": "family",
+      "title": "Lo scarico",
+      "points": [
+        "Silenziatore efficiente e non alterato",
+        "Modifiche senza visita e prova: sanzione"
+      ],
+      "scene": "scena:24-rumore",
+      "codes": [
+        "25027"
+      ],
+      "claims": [
+        "sc-silenziatore",
+        "sc-visita-prova"
+      ]
+    },
+    {
+      "id": "le-3-cose-da-ricordare",
+      "kind": "recap",
+      "title": "Le 3 cose da ricordare",
+      "points": [
+        "Velocità secondo strada e veicolo",
+        "Veicolo in massima efficienza",
+        "In curva e in discesa: velocità regolata"
+      ],
+      "claims": [
+        "ad-velocita",
+        "fa-efficienza",
+        "cr-curve",
+        "fa-discese"
+      ]
+    },
+    {
+      "id": "quiz-in-classe",
+      "kind": "quiz",
+      "title": "Quiz in classe"
+    }
+  ],
+  "claims": [
+    {
+      "id": "fa-efficienza",
+      "text": "I veicoli a motore e i loro rimorchi, durante la circolazione, devono essere tenuti in condizioni di massima efficienza, tale da garantire la sicurezza.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 1",
+      "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza"
+    },
+    {
+      "id": "ad-velocita",
+      "text": "Il conducente deve regolare la velocità tenendo conto delle caratteristiche, dello stato e del carico del veicolo, delle caratteristiche e delle condizioni della strada e del traffico e di ogni altra circostanza, in modo da evitare ogni pericolo per la sicurezza delle persone e delle cose.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose"
+    },
+    {
+      "id": "ad-moto",
+      "text": "Per le patenti A1, A2 e A il programma d'esame chiede di conoscere i fattori di rischio legati ai tipi di strada, con particolare attenzione agli elementi potenzialmente scivolosi come tombini, segnaletica orizzontale (strisce e frecce) e binari.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 3.1.3",
+      "quote": "Disposizioni specifiche per le categorie A1, A2 e A … fattori di rischio legati ai vari tipi di strada precedentemente indicati, con particolare attenzione agli elementi potenzialmente scivolosi quali tombini, segnaletica orizzontale (ad esempio strisce e frecce) e binari"
+    },
+    {
+      "id": "cr-curve",
+      "text": "Il conducente deve regolare la velocità nelle curve.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "In particolare, il conducente deve regolare la velocità nei tratti di strada a visibilità limitata, nelle curve"
+    },
+    {
+      "id": "cr-carico",
+      "text": "Il conducente deve regolare la velocità tenendo conto delle caratteristiche, dello stato e del carico del veicolo, delle caratteristiche e delle condizioni della strada e del traffico e di ogni altra circostanza, in modo da evitare ogni pericolo per la sicurezza delle persone e delle cose.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose"
+    },
+    {
+      "id": "cr-controllo",
+      "text": "Il conducente deve conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza"
+    },
+    {
+      "id": "pn-efficienza",
+      "text": "Durante la circolazione i veicoli a motore e i loro rimorchi devono essere tenuti in condizioni di massima efficienza, tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti previsti.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 1",
+      "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza e da contenere il rumore e l'inquinamento entro i limiti di cui al comma 2."
+    },
+    {
+      "id": "pn-regolamento",
+      "text": "Le prescrizioni tecniche a cui devono corrispondere i veicoli, in particolare per i pneumatici, sono stabilite nel regolamento.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 2",
+      "quote": "Nel regolamento sono stabilite le prescrizioni tecniche relative alle caratteristiche funzionali ed a quelle dei dispositivi di equipaggiamento cui devono corrispondere i veicoli, particolarmente per quanto riguarda i pneumatici"
+    },
+    {
+      "id": "pn-ordinanza",
+      "text": "L'ente proprietario della strada, con ordinanza, può prescrivere che i veicoli siano muniti o abbiano a bordo mezzi antisdrucciolevoli o pneumatici invernali idonei alla marcia su neve o su ghiaccio.",
+      "source": "cds-art-6",
+      "ref": "art. 6 c. 4 lett. e",
+      "quote": "L'ente proprietario della strada può, con l'ordinanza di cui all'art. 5, comma 3: … prescrivere che i veicoli siano muniti ovvero abbiano a bordo mezzi antisdrucciolevoli o pneumatici invernali idonei alla marcia su neve o su ghiaccio"
+    },
+    {
+      "id": "fa-arresto",
+      "text": "Il conducente deve conservare il controllo del proprio veicolo ed essere in grado di compiere le manovre necessarie in sicurezza, specialmente l'arresto tempestivo entro i limiti del suo campo di visibilità e davanti a qualsiasi ostacolo prevedibile.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
+    },
+    {
+      "id": "fa-discese",
+      "text": "Il conducente deve regolare la velocità nelle forti discese.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "In particolare, il conducente deve regolare la velocità … nelle forti discese"
+    },
+    {
+      "id": "mf-difetti",
+      "text": "Chi fa l'esame deve essere in grado di riconoscere i difetti più ricorrenti degli elementi di meccanica legati alla sicurezza stradale, in particolare dei freni.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.7",
+      "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni"
+    },
+    {
+      "id": "mf-revisione",
+      "text": "La revisione dei veicoli a motore e dei loro rimorchi serve ad accertare che ci siano in essi le condizioni di sicurezza per la circolazione.",
+      "source": "cds-art-80",
+      "ref": "art. 80 c. 1",
+      "quote": "la revisione generale o parziale delle categorie di veicoli a motore e dei loro rimorchi, al fine di accertare che sussistano in essi le condizioni di sicurezza per la circolazione"
+    },
+    {
+      "id": "so-difetti",
+      "text": "Chi fa l'esame deve essere in grado di riconoscere i difetti più ricorrenti degli elementi di meccanica legati alla sicurezza stradale, in particolare delle sospensioni.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.7",
+      "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni"
+    },
+    {
+      "id": "rs-guasti",
+      "text": "Chi guida un veicolo a motore deve saper individuare i principali guasti tecnici del proprio veicolo, in particolare quelli che potrebbero avere ripercussioni sulla sicurezza, e porvi adeguato rimedio.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II parte II",
+      "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze … individuare i principali guasti tecnici nel proprio veicolo, in particolare quelli che potrebbero avere ripercussioni sulla sicurezza, e porvi adeguato rimedio"
+    },
+    {
+      "id": "ob-telefono",
+      "text": "Durante la marcia è vietato al conducente usare apparecchi radiotelefonici, smartphone, computer portatili, tablet e dispositivi analoghi che comportino anche solo temporaneamente l'allontanamento delle mani dal volante, salvo i conducenti dei veicoli delle forze armate, di polizia e dei Corpi indicati dalla legge.",
+      "source": "cds-art-173",
+      "ref": "art. 173 c. 2",
+      "quote": "È vietato al conducente di far uso durante la marcia di apparecchi radiotelefonici, smartphone, computer portatili, notebook, tablet e dispositivi analoghi che comportino anche solo temporaneamente l'allontanamento delle mani dal volante … fatta eccezione per i conducenti dei veicoli delle forze armate e dei Corpi di cui all'articolo 138, comma 11, e di polizia. È consentito l'uso di apparecchi a viva voce o dotati di auricolare purché il conducente abbia adeguate capacità uditive ad entrambe le orecchie che non richiedono per il loro funzionamento l'uso delle mani."
+    },
+    {
+      "id": "sc-silenziatore",
+      "text": "Il dispositivo silenziatore, quando è prescritto, deve essere tenuto in buone condizioni di efficienza e non deve essere alterato; chi viola questa disposizione è soggetto a una sanzione amministrativa pecuniaria.",
+      "source": "cds-art-155",
+      "ref": "art. 155 cc. 2 e 5",
+      "quote": "Il dispositivo silenziatore, qualora prescritto, deve essere tenuto in buone condizioni di efficienza e non deve essere alterato. … Chiunque viola le disposizioni del presente articolo è soggetto alla sanzione amministrativa del pagamento di una somma"
+    },
+    {
+      "id": "sc-visita-prova",
+      "text": "Chi circola con un veicolo a cui sono state apportate modifiche alle caratteristiche indicate nel certificato di omologazione o di approvazione e nella carta di circolazione, senza aver superato con esito favorevole la visita e prova prescritta, paga da 430 a 1.731 euro, e gli viene ritirata la carta di circolazione.",
+      "source": "cds-art-78",
+      "ref": "art. 78 cc. 3-4",
+      "quote": "Chiunque circola con un veicolo al quale siano state apportate modifiche alle caratteristiche indicate nel certificato di omologazione o di approvazione e nella carta di circolazione … e che non risulti abbia sostenuto, con esito favorevole, le prescritte visita e prova … è soggetto alla sanzione amministrativa del pagamento di una somma da € 430 a € 1.731. … Le violazioni suddette importano la sanzione amministrativa accessoria del ritiro della carta di circolazione"
+    }
+  ]
+}

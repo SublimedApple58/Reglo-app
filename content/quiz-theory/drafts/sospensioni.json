@@ -1,0 +1,74 @@
+{
+  "topicSlug": "sospensioni",
+  "chapterNumber": 25,
+  "title": "Sospensioni",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 79 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.7; domande ministeriali dei codici 25022 e 25023 per la funzione delle sospensioni e i loro difetti, che le fonti non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.7",
+      "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni, freni, pneumatici"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "so-difetti",
+      "text": "Chi fa l'esame deve essere in grado di riconoscere i difetti più ricorrenti degli elementi di meccanica legati alla sicurezza stradale, in particolare delle sospensioni.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.7",
+      "quote": "elementi di meccanica legati alla sicurezza stradale; i candidati devono essere in grado di riconoscere i difetti più ricorrenti, con particolare riguardo a sterzo, sospensioni"
+    },
+    {
+      "id": "so-efficienza",
+      "text": "I veicoli a motore e i loro rimorchi, durante la circolazione, devono essere tenuti in condizioni di massima efficienza, tale da garantire la sicurezza.",
+      "source": "cds-art-79",
+      "ref": "art. 79 c. 1",
+      "quote": "I veicoli a motore ed i loro rimorchi durante la circolazione devono essere tenuti in condizioni di massima efficienza, comunque tale da garantire la sicurezza"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Le sospensioni stanno tra il telaio e le ruote, e non solo su quelle anteriori. Smorzano gli urti che arrivano dalle asperità del terreno, tengono le ruote aderenti al fondo stradale e rendono la guida più confortevole e sicura."
+    },
+    {
+      "type": "text",
+      "text": "Lavorano anche in rettilineo e collaborano alla dirigibilità del veicolo, che non dipende solo dagli organi di direzione. Non servono a irrigidire il veicolo per farti sentire tutti i saltellamenti della strada. Il veicolo va tenuto in massima efficienza, e delle sospensioni devi saper riconoscere i difetti."
+    },
+    {
+      "type": "heading",
+      "text": "Quando si rovinano"
+    },
+    {
+      "type": "text",
+      "text": "Le sospensioni possono diventare inefficienti perché sono usurate o perché hanno preso urti troppo forti: anche se sono elastiche, gli urti le possono danneggiare. Hanno bisogno di verifiche e manutenzione anche durante la garanzia del veicolo, e non vanno sostituite all'incirca ogni trentamila chilometri."
+    },
+    {
+      "type": "text",
+      "text": "Con le sospensioni inefficienti il veicolo ha problemi di tenuta di strada, il confort di marcia cala e chi guida si stanca di più. Può succedere anche che i proiettori anabbaglianti risultino orientati in modo anomalo. Anche se se ne rompe una sola delle quattro, la guida ne risente."
+    },
+    {
+      "type": "heading",
+      "text": "Il sovraccarico"
+    },
+    {
+      "type": "text",
+      "text": "Caricare troppo il veicolo crea problemi alle sospensioni: può renderle inefficienti per un po' o romperle, e se lo fai spesso le consuma in fretta. Gonfiare le gomme di un bar in più non basta a evitarlo."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Le sospensioni tengono le ruote aderenti alla strada e lavorano anche in rettilineo.",
+        "Usura, urti forti e sovraccarico le rovinano; gonfiare di più le gomme non basta a proteggerle.",
+        "Sospensioni inefficienti: meno tenuta di strada, meno confort, più fatica, anabbaglianti orientati male."
+      ]
+    }
+  ]
+}

@@ -4256,3 +4256,78 @@
     opacity: 0;
   }
 }
+
+/* Sospensione vista di lato (argomento 25): la carrozzeria e la molla si muovono insieme. */
+.suspTyre {
+  fill: #3a3a3a;
+}
+.suspHub {
+  fill: #cfcfcf;
+}
+.suspCoil {
+  fill: none;
+  stroke: #8a8a8a;
+  stroke-width: 9;
+  stroke-linejoin: round;
+}
+.suspDamper {
+  fill: #6a6a6a;
+  transition: fill 500ms var(--ease);
+}
+.suspDamperWorn {
+  fill: #d8382b;
+}
+.suspCheck {
+  fill: none;
+  stroke: var(--lime-ink);
+  stroke-width: 6;
+}
+.suspBody,
+.suspSpring {
+  transform-box: view-box;
+}
+.suspBody.suspGood {
+  animation: suspBodyGood 1100ms var(--ease) 300ms both;
+}
+.suspSpring.suspGood {
+  animation: suspSpringGood 1100ms var(--ease) 300ms both;
+}
+.suspBody.suspWorn {
+  animation: suspBodyWorn 2600ms linear 300ms both;
+}
+.suspSpring.suspWorn {
+  animation: suspSpringWorn 2600ms linear 300ms both;
+}
+@keyframes suspBodyGood {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(-40px); }
+  70% { transform: translateY(6px); }
+  100% { transform: translateY(0); }
+}
+@keyframes suspSpringGood {
+  0% { transform: scaleY(1); }
+  35% { transform: scaleY(1.235); }
+  70% { transform: scaleY(0.965); }
+  100% { transform: scaleY(1); }
+}
+@keyframes suspBodyWorn {
+  0% { transform: translateY(0); }
+  12% { transform: translateY(-60px); }
+  27% { transform: translateY(40px); }
+  42% { transform: translateY(-35px); }
+  57% { transform: translateY(25px); }
+  72% { transform: translateY(-15px); }
+  86% { transform: translateY(8px); }
+  100% { transform: translateY(0); }
+}
+@keyframes suspSpringWorn {
+  0% { transform: scaleY(1); }
+  12% { transform: scaleY(1.353); }
+  27% { transform: scaleY(0.765); }
+  42% { transform: scaleY(1.206); }
+  57% { transform: scaleY(0.853); }
+  72% { transform: scaleY(1.088); }
+  86% { transform: scaleY(0.953); }
+  100% { transform: scaleY(1); }
+}
+
