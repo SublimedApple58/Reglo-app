@@ -44,8 +44,11 @@ Un solo ship alla fine, dopo il via di Hiro. Catture prima|dopo a scena ferma, a
 - Fatto, fase 4:
   - Catture prima|dopo in `/tmp/hiro-anteprime/aula-lezioni/qa-fix/` (40 file), ricontrollate a occhio.
   - Typecheck e lint puliti. Test unit: 2574 su 2575; fallisce solo portal-variant, che rilanciato da solo passa 7/7.
-- In corso: niente, aspetto il via di Hiro.
-- Prossimo passo: col via, merge di origin/staging (unione nei conflitti), test, `pnpm ship:staging`, verifica del deploy e controllo a 1440 su staging.
+- Fatto, ship su staging (19/12):
+  - f6609dd3 pushato su staging (fast-forward: `ship:staging` si ferma perché staging è aperto in un altro worktree).
+  - Deploy Vercel riuscito; ch10 e ch14 controllati a 1440 su staging.
+- In corso: niente.
+- Prossimo passo: produzione solo al via di Hiro; i punti per «Reglo full stack» sono qui sopra.
 - Da girare a «Reglo full stack», perché stanno nel motore o nei componenti:
   - ch14 8/12: il riquadro della figura copre il triangolo di P (l'angolo lo sceglie `emptyCorner`). Il triangolo a lato è disegnato con la punta verso l'incrocio, mentre nella figura 648 punta verso chi arriva.
   - ch14 7/12: la moto M sparisce sotto il cerchio della lettera.
