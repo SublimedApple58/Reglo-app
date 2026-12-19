@@ -109,7 +109,8 @@
       "claims": [
         "sv-verde-sgombero",
         "sv-verde-precedenze"
-      ]
+      ],
+      "scene": "scena:07-svolta-pedoni"
     },
     {
       "id": "luce-gialla",
@@ -134,7 +135,8 @@
         "sv-colori",
         "sv-sequenza",
         "lg-giallo"
-      ]
+      ],
+      "scene": "scena:07-giallo"
     },
     {
       "id": "lampeggiante-o-spento",

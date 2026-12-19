@@ -1,8 +1,8 @@
 {
   "gate": "aula-gate-v1",
   "chapterNumber": 12,
-  "checkedAt": "2026-12-18T23:03:33.776Z",
-  "contentHash": "72bf88fbedf7eeea7c372e2f1e4e3e2133a61f68b50658cb4860da4a11ff3a22",
+  "checkedAt": "2026-12-19T00:25:48.414Z",
+  "contentHash": "5f757053e7b9d077058d51907354eaf71381e088852c7b7bd31ac153a04125f1",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "slides": 12,
@@ -157,11 +157,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 2,
-    "inputTokens": 18097,
-    "outputTokens": 3032,
+    "inputTokens": 18100,
+    "outputTokens": 2828,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.131
+    "listCostUsd": 0.1269
   }
 }

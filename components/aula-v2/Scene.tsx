@@ -238,6 +238,44 @@ function SignGlyph({ icon }: { icon: RoadSign["icon"] }) {
       </g>
     );
   }
+  if (icon === "senso-vietato") {
+    // Senso vietato (fig. II.47): disco rosso, barra bianca orizzontale.
+    return (
+      <g>
+        <circle r={46} className={a.sceneSignRedFill} />
+        <rect x={-32} y={-9} width={64} height={18} className={a.sceneSignWhite} />
+      </g>
+    );
+  }
+  if (icon === "limite-50" || icon === "fine-limite-50") {
+    // Limite massimo di velocità 50 (fig. II.50): corona rossa, cifre nere. Fine limite (fig. II.71): cifre grigie e fasce nere oblique.
+    const fine = icon === "fine-limite-50";
+    return (
+      <g>
+        <circle r={44} className={fine ? a.sceneSignWhite : a.sceneSignRing} stroke={fine ? "#222" : undefined} strokeWidth={fine ? 2 : undefined} />
+        <text y={13} textAnchor="middle" fontSize={38} fontWeight={700} fill={fine ? "#9a9a9a" : "#222"}>50</text>
+        {fine ? [-12, -4, 4, 12].map((o) => <path key={o} d={`M${-30 + o} ${30 + o} L${30 + o} ${-30 + o}`} stroke="#222" strokeWidth={2.5} />) : null}
+      </g>
+    );
+  }
+  if (icon === "direzione-destra") {
+    // Direzione obbligatoria a destra (fig. II.80/a): disco blu, freccia bianca orizzontale verso destra.
+    return (
+      <g>
+        <circle r={46} className={a.sceneSignBlue} />
+        <path d="M-30 -7 H8 V-20 L30 0 L8 20 V7 H-30 Z" className={a.sceneSignWhite} />
+      </g>
+    );
+  }
+  if (icon === "triangolo") {
+    // Segnale mobile di pericolo (triangolo) visto in pianta, appoggiato a terra: bordo rosso, interno bianco.
+    return (
+      <g>
+        <path d="M0 -26 L24 16 H-24 Z" fill="#d8382b" stroke="#d8382b" strokeWidth={3} strokeLinejoin="round" />
+        <path d="M0 -12 L12 9 H-12 Z" fill="#fff" />
+      </g>
+    );
+  }
   if (icon === "sosta-inizio" || icon === "sosta-fine") {
     // Divieto di sosta (fondo blu, bordo e barra rossi) con il pannello integrativo
     // modello II.5 (quiz 129/130): inizio = frecce su e giù, fine = sola freccia in giù.

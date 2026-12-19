@@ -160,7 +160,8 @@
       "claims": [
         "ddc-sgombraneve",
         "ddc-opposto"
-      ]
+      ],
+      "scene": "scena:12-sgombraneve"
     },
     {
       "id": "sorpasso-e-100-metri",
@@ -184,7 +185,8 @@
       "claims": [
         "dsc-sorpasso",
         "dcm-100m"
-      ]
+      ],
+      "scene": "scena:15-sorpasso"
     },
     {
       "id": "emergenza-e-carico",
