@@ -4,6 +4,10 @@
  * Una chiave base (`ROAD_BASE_MARKERS` in `catalog.ts`) → un'immagine in
  * `public/images/road/`. Le voci personalizzate (`custom:<id>`) usano tutte la
  * puntina `f-cus`. Stesse immagini e stessa mappa della mobile.
+ *
+ * Dal 19/12/2026 i PNG sono le copie dei `@3x` dell'app (piano 021 fase 8 della mobile, 144 px):
+ * precedenza, distanza, velocità, semaforo, parcheggio, svolta, slalom e frenata sono i capitoli
+ * di Teoria (`public/images/3d/chapters/`), le altre generate in stile Airbnb.
  */
 import { CUSTOM_KIND_PREFIX, ROAD_BASE_MARKERS, YARD_KIND_PREFIX, type RoadBaseMarkerKey } from "@/lib/autoscuole/road/catalog";
 import { DEFAULT_CAR_COLOR, isCarColorKey } from "@/lib/autoscuole/road/car-colors";
@@ -38,8 +42,7 @@ export const CUSTOM_MARKER_SYMBOL = `${ROAD_IMG}/f-cus.png`;
 /** Percorso pubblico del simbolo di una segnalazione (`kind` base o `custom:<id>`). */
 export function roadMarkerSymbol(kind: string): string {
   if (kind.startsWith(CUSTOM_KIND_PREFIX)) return CUSTOM_MARKER_SYMBOL;
-  // REG-801: esercizi del piazzale (`yard:<chiave>`). Equilibrio e partenza sono
-  // provvisorie (stessi file dell'app: `assets/road/yard/`), da sostituire insieme.
+  // REG-801: esercizi del piazzale (`yard:<chiave>`), stessi file dell'app (`assets/road/yard/`).
   if (kind.startsWith(YARD_KIND_PREFIX)) {
     const key = kind.slice(YARD_KIND_PREFIX.length);
     return YARD_SYMBOL_KEYS.includes(key) ? `${ROAD_IMG}/yard-${key}.png` : `${ROAD_IMG}/f-alt.png`;
