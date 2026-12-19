@@ -44,6 +44,13 @@ export const aulaSlideSchema = z
     figures: z.array(aulaFigureSchema).max(4).optional(),
     /** Scena animata di `lib/aula/scenes.ts` (chiave `scena:<id>` o `quiz/images/NNN.gif`). */
     scene: z.string().min(1).optional(),
+    /**
+     * Slide solo testo senza scena: fotogramma fermo di una scena del tema
+     * accanto al testo (niente mezza slide vuota, nota di Tiziano 19/12).
+     */
+    aside: z.string().regex(/^scena:/).optional(),
+    /** Passo della scena accanto da mostrare (assente: quello della miniatura). */
+    asideStep: z.number().int().min(0).optional(),
     /** Codici ministeriali (argomenti del listato) spiegati da questa slide. */
     codes: z.array(z.string().regex(/^\d{5}$/)).optional(),
     /** Affermazioni (id in `claims`) che sostengono ciò che la slide dice. */
@@ -112,6 +119,8 @@ export function checkAulaLesson(
       errors.push(`slide ${s.id}: nessuna affermazione con fonte (claims)`);
     }
     if (s.scene && ctx.sceneExists && !ctx.sceneExists(s.scene)) errors.push(`slide ${s.id}: scena ${s.scene} inesistente`);
+    if (s.aside && ctx.sceneExists && !ctx.sceneExists(s.aside)) errors.push(`slide ${s.id}: scena accanto ${s.aside} inesistente`);
+    if (s.aside && (s.scene || s.points || s.figures?.length)) errors.push(`slide ${s.id}: la scena accanto va solo sulle slide di solo testo`);
     if (s.kind === "family" && !s.codes?.length) errors.push(`slide ${s.id}: famiglia senza codici del listato`);
     if (screenWords(s) > AULA_LIMITS.screenWords) warnings.push(`slide ${s.id}: ${screenWords(s)} parole a schermo (riferimento ${AULA_LIMITS.screenWords})`);
     if (words(s.title) > AULA_LIMITS.titleWords) warnings.push(`slide ${s.id}: titolo di ${words(s.title)} parole (riferimento 2–${AULA_LIMITS.titleWords})`);

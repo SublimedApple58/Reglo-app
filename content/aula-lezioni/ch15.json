@@ -28,6 +28,8 @@
       "kind": "concept",
       "title": "Cos'è il sorpasso",
       "text": "Superi un veicolo, un animale o un pedone, in movimento o fermi dove si circola.",
+      "aside": "scena:15-sorpasso",
+      "asideStep": 2,
       "codes": [
         "15006"
       ],

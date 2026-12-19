@@ -1229,6 +1229,7 @@ export function SceneView({
   figureUrl,
   onReplay,
   still = false,
+  fullView = false,
 }: {
   scene: Scene;
   /** Passi già fatti (0 = tutti fermi). */
@@ -1237,6 +1238,8 @@ export function SceneView({
   onReplay: () => void;
   /** Solo il disegno, fermo, senza etichette né pannello: la miniatura di un tema. */
   still?: boolean;
+  /** Fermo ma con l'inquadratura intera della scena (accanto al testo di una slide), non quella stretta della miniatura. */
+  fullView?: boolean;
 }) {
   const step = Math.min(Math.max(0, rawStep), scene.steps.length);
   const paths = useRef<Record<string, SVGPathElement | null>>({});
@@ -1357,7 +1360,7 @@ export function SceneView({
   return (
     <div className={cx(a.sceneSlide, still && a.sceneStill)} aria-hidden={still || undefined}>
       <div className={cx(a.sceneBoard, !still && a.in)} style={{ ["--k" as string]: 0 }} data-scene={scene.id}>
-        <svg viewBox={still && scene.coverView ? scene.coverView : "0 0 1000 1000"} className={a.sceneSvg} aria-label={still ? undefined : scene.setup}>
+        <svg viewBox={still && !fullView && scene.coverView ? scene.coverView : "0 0 1000 1000"} className={a.sceneSvg} aria-label={still ? undefined : scene.setup}>
           <defs>
             <linearGradient id="sceneBeamFill" x1="0" y1="1" x2="0" y2="0">
               <stop offset="0" className={a.sceneBeamNear} />
@@ -1508,9 +1511,11 @@ export function SceneView({
  * La miniatura di un tema fatta con una scena di Aula: il disegno fermo al
  * passo `coverStep`, senza etichette, sul fondo grigio tenue della scena.
  */
-export function SceneStill({ sceneKey }: { sceneKey: string }) {
+export function SceneStill({ sceneKey, step, fullView = false }: { sceneKey: string; step?: number; fullView?: boolean }) {
   const scene = sceneFor(sceneKey);
   if (!scene) return null;
-  return <SceneView scene={scene} step={coverStep(scene)} figureUrl={null} onReplay={noop} still />;
+  const at = step === undefined ? coverStep(scene) : Math.min(Math.max(0, step), scene.steps.length);
+  // Le scene fatte solo per le miniature esistono solo nella loro inquadratura stretta.
+  return <SceneView scene={scene} step={at} figureUrl={null} onReplay={noop} still fullView={fullView && !scene.coverOnly} />;
 }
 const noop = () => {};

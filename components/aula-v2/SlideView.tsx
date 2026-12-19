@@ -5,7 +5,7 @@ import type { SlideBlock } from "@/lib/aula/slides";
 import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
 import { cx } from "@/components/sala-quiz/ui";
 import { sceneFor } from "@/lib/aula/scenes";
-import { SceneView } from "./Scene";
+import { SceneStill, SceneView } from "./Scene";
 import a from "./aula.module.css";
 
 /** I numeri con l'unità (50 km/h, 100 metri) contano fino al loro valore, come nel deck. */
@@ -69,6 +69,10 @@ export type LiveSlide =
       points?: string[];
       figures: Array<{ r2Key: string; name: string }>;
       scene?: string;
+      /** Fotogramma fermo di una scena accanto a una slide di solo testo. */
+      aside?: string;
+      /** Passo della scena accanto (assente: il fotogramma della miniatura). */
+      asideStep?: number;
       sources: LessonSource[];
     }
   | { kind: "cover"; chapterNumber: number; title: string; sub: string }
@@ -330,7 +334,38 @@ function LessonSlide({
     );
   }
   const cover = slide.role === "cover";
-  const body = (
+  // Solo testo: mai un paragrafo in alto e il resto vuoto. Con una scena (la sua
+  // o una del tema) il fotogramma fermo sta accanto; senza, testo grande al centro.
+  const solo = !cover && !slide.points && !slide.figures.length;
+  const asideKey = solo ? (slide.scene ?? slide.aside ?? null) : null;
+  const head = (
+    <>
+      <h1 className={a.in} style={k(0)}>{slide.title}</h1>
+      {slide.text ? (
+        <div className={a.slideTexts}>
+          <p className={cx(a.slideText, a.in)} style={k(1)}>{slide.text}</p>
+        </div>
+      ) : null}
+    </>
+  );
+  const body = solo ? (
+    <div
+      className={cx(a.slide, asideKey ? a.lessonSide : a.lessonSolo, still && a.still, showScene && a.lessonAway)}
+      aria-hidden={showScene || undefined}
+    >
+      {asideKey ? (
+        <>
+          <div className={a.lessonSideText}>{head}</div>
+          <div className={cx(a.lessonSideArt, a.inPop)} style={k(2)}>
+            {/* Con la sua scena: il quadro da cui parte l'animazione dopo «Avanti». */}
+            <SceneStill sceneKey={asideKey} step={slide.scene ? 0 : slide.asideStep} fullView />
+          </div>
+        </>
+      ) : (
+        head
+      )}
+    </div>
+  ) : (
     <div className={cx(a.slide, cover && a.lessonCover, still && a.still, showScene && a.lessonAway)} aria-hidden={showScene || undefined}>
       <h1 className={a.in} style={k(0)}>{slide.title}</h1>
       {slide.text ? (
