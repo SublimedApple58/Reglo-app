@@ -1851,6 +1851,10 @@
   .conBar > button {
     flex: 1;
   }
+  /* Fine di «tutte insieme»: due bottoni, uno sopra l'altro a tutta larghezza (il primario sotto). */
+  .conBarTwo > button {
+    flex-basis: 100%;
+  }
   .conTitle {
     font-size: 34px !important;
     line-height: 40px !important;

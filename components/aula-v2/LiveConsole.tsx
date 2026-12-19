@@ -308,7 +308,7 @@ export function AulaLiveRoom({ code }: { code: string }) {
                 </p>
               )}
             </main>
-            <div className={a.conBar}>
+            <div className={cx(a.conBar, canDeepen && a.conBarTwo)}>
               <div className={a.conBarText}>{errorLine}</div>
               {canDeepen ? (
                 <Button variant="secondary" onClick={() => setDeep(true)} testId="end-deepen">
