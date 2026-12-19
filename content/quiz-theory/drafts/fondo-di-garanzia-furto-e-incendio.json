@@ -37,7 +37,7 @@
     },
     {
       "type": "text",
-      "text": "Non è una polizza che scegli di fare: esiste per tutti, non è facoltativo. Non è un premio per chi non fa incidenti, non dà un vitalizio al conducente ferito e non serve a pagare i danni dei guidatori minorenni: se il veicolo è assicurato e si sa qual è, paga la sua assicurazione."
+      "text": "Copre solo questi due casi: non è un premio per chi non fa incidenti e non dà un vitalizio al conducente ferito."
     },
     {
       "type": "heading",
@@ -62,7 +62,7 @@
     {
       "type": "bullets",
       "items": [
-        "Fondo di garanzia: danni alle persone da veicoli non assicurati o non identificati. Non è facoltativo, non è un premio né un vitalizio.",
+        "Fondo di garanzia: danni alle persone da veicoli non assicurati o non identificati. Non è un premio né un vitalizio.",
         "Furto, incendio e kasko non sono obbligatorie e non richiedono antifurto o staccabatteria.",
         "Rimborso al massimo pari al valore del veicolo al momento del furto o dell'incendio, anche per incendi casuali.",
         "Furto all'estero: ripeti la denuncia in Italia."

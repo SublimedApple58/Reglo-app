@@ -1,15 +1,24 @@
 {
   "gate": "gate-v2",
   "topicSlug": "fondo-di-garanzia-furto-e-incendio",
-  "checkedAt": "2026-12-19T00:43:31.790Z",
-  "blocksHash": "094ff9de7a1a8c472d33acf800fb3592981651b925485d321421aeb26405ac25",
+  "checkedAt": "2026-12-19T00:55:04.971Z",
+  "blocksHash": "d2e00f7423f58933e355250ee169915191a0be5fafb950cdd86db70e3406b093",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
-    "ok": 13,
+    "ok": 12,
     "total": 13,
     "threshold": 0.9,
-    "misses": []
+    "misses": [
+      {
+        "id": 97705,
+        "code": "23009",
+        "expected": "F",
+        "got": "?",
+        "evidence": "La lezione non dice se il fondo di garanzia sia una convenzione facoltativa o no; parla di facoltatività solo per furto, incendio e kasko",
+        "reason": "la lezione non basta"
+      }
+    ]
   },
   "quotes": {
     "found": 2,
@@ -48,11 +57,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 6645,
-    "outputTokens": 770,
+    "inputTokens": 6565,
+    "outputTokens": 898,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.0397
+    "listCostUsd": 0.0416
   }
 }

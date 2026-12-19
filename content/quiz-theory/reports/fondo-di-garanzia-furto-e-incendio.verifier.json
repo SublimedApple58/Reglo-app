@@ -1,14 +1,14 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-19T00:43:30.893Z",
+  "checkedAt": "2026-12-19T00:55:04.969Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 6645,
-    "outputTokens": 770,
+    "inputTokens": 6565,
+    "outputTokens": 898,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.0397
+    "listCostUsd": 0.0416
   },
   "answers": [
     {
@@ -29,17 +29,17 @@
     {
       "id": 97704,
       "answer": "F",
-      "evidence": "Non è un premio per chi non fa incidenti"
+      "evidence": "non è un premio per chi non fa incidenti"
     },
     {
       "id": 97705,
-      "answer": "F",
-      "evidence": "esiste per tutti, non è facoltativo"
+      "answer": "?",
+      "evidence": "La lezione non dice se il fondo di garanzia sia una convenzione facoltativa o no; parla di facoltatività solo per furto, incendio e kasko"
     },
     {
       "id": 97706,
       "answer": "F",
-      "evidence": "non serve a pagare i danni dei guidatori minorenni"
+      "evidence": "Copre solo questi due casi"
     },
     {
       "id": 97707,
@@ -49,7 +49,7 @@
     {
       "id": 97708,
       "answer": "V",
-      "evidence": "ti rimborsano al massimo quanto valeva in quel momento, non quanto l'hai pagata"
+      "evidence": "ti rimborsano al massimo quanto valeva in quel momento"
     },
     {
       "id": 97709,
@@ -64,12 +64,12 @@
     {
       "id": 97711,
       "answer": "F",
-      "evidence": "non serve per forza un antifurto o uno staccabatteria automatico"
+      "evidence": "Per farla non serve per forza un antifurto o uno staccabatteria automatico"
     },
     {
       "id": 97712,
       "answer": "F",
-      "evidence": "non serve per forza un antifurto o uno staccabatteria automatico"
+      "evidence": "Per farla non serve per forza un antifurto o uno staccabatteria automatico"
     },
     {
       "id": 97713,
