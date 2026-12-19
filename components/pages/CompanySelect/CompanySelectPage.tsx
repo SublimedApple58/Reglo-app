@@ -5,13 +5,7 @@ import { useRouter } from "next/navigation";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { LoadingDots } from "@/components/ui/loading-dots";
 import { Label } from "@/components/ui/label";
 import {
   Dialog,
@@ -22,7 +16,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { createCompanyForUser, setActiveCompany } from "@/lib/actions/company.actions";
-import { GraduationCap, Plus } from "lucide-react";
+import { ChevronRight, Plus } from "lucide-react";
 
 type CompanyOption = {
   id: string;
@@ -38,6 +32,13 @@ type CompanySelectPageProps = {
   locale: string;
 };
 
+function initialsOf(name: string) {
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return "R";
+  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  return (words[0][0] + words[words.length - 1][0]).toUpperCase();
+}
+
 export function CompanySelectPage({
   companies,
   activeCompanyId,
@@ -48,14 +49,17 @@ export function CompanySelectPage({
   const [creating, setCreating] = React.useState(false);
   const [createOpen, setCreateOpen] = React.useState(false);
   const [companyName, setCompanyName] = React.useState("");
+  const [pending, setPending] = React.useState<string | null>(null);
 
   const handleSelect = async (companyId: string) => {
     if (companyId === activeCompanyId) {
       router.push(`/${locale}/user/autoscuole`);
       return;
     }
+    setPending(companyId);
     const res = await setActiveCompany({ companyId });
     if (!res.success) {
+      setPending(null);
       toast.error({ description: res.message ?? "Impossibile selezionare l'autoscuola." });
       return;
     }
@@ -83,65 +87,66 @@ export function CompanySelectPage({
   };
 
   return (
-    <div className="mx-auto flex min-h-[70vh] w-full max-w-4xl flex-col gap-6 px-6 py-10">
-      <div className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
-          Autoscuola
-        </p>
-        <h1 className="text-3xl font-semibold text-foreground">
-          Scegli l&apos;autoscuola da aprire
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          Puoi cambiare autoscuola in qualsiasi momento dal menu in alto.
-        </p>
-      </div>
+    <div className="mx-auto flex min-h-[70vh] w-full max-w-[560px] flex-col px-4 py-10 md:py-16">
+      <h1 className="text-[26px] font-semibold leading-tight text-[#222222] md:text-[32px]">
+        Scegli l&apos;autoscuola
+      </h1>
+      <p className="mt-2 text-[16px] text-[#6a6a6a]">
+        Puoi cambiarla quando vuoi dal menu in alto.
+      </p>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="mt-8 flex flex-col">
         {companies.map((company) => (
-          <Card key={company.id} className="glass-panel glass-strong">
-            <CardHeader className="space-y-1">
-              <CardTitle className="text-lg">{company.name}</CardTitle>
-              <CardDescription className="text-xs">
-                {company.plan} · {company.role === "admin" ? "Admin" : "Member"}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button
-                className="w-full"
-                onClick={() => handleSelect(company.id)}
-              >
-                Entra nell&apos;autoscuola
-              </Button>
-            </CardContent>
-          </Card>
+          <button
+            key={company.id}
+            type="button"
+            disabled={pending !== null}
+            onClick={() => handleSelect(company.id)}
+            className="-mx-3 flex min-h-[72px] items-center gap-4 rounded-xl px-3 text-left transition-colors duration-200 hover:bg-[#F7F7F7] disabled:cursor-default"
+          >
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#222222]">
+              {company.logoUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={company.logoUrl} alt="" className="h-full w-full object-cover" />
+              ) : (
+                <span className="text-[15px] font-semibold text-white">{initialsOf(company.name)}</span>
+              )}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[16px] text-[#222222]">{company.name}</span>
+              <span className="block text-[14px] text-[#6a6a6a]">
+                {company.id === activeCompanyId ? "Aperta ora" : company.role === "admin" ? "Titolare" : "Membro"}
+              </span>
+            </span>
+            {pending === company.id ? (
+              <LoadingDots className="text-[#222222]" />
+            ) : (
+              <ChevronRight className="h-5 w-5 shrink-0 text-[#222222]" strokeWidth={1.5} />
+            )}
+          </button>
         ))}
-      </div>
 
-      <Card className="glass-panel glass-strong border-dashed border-primary/25">
-        <CardContent className="flex flex-col items-start gap-3 p-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-3">
-            <div className="flex size-10 items-center justify-center rounded-xl bg-white shadow-sm">
-              <GraduationCap className="h-5 w-5 text-muted-foreground" />
-            </div>
-            <div>
-              <p className="text-sm font-medium">Aggiungi una nuova autoscuola</p>
-              <p className="text-xs text-muted-foreground">
-                Crea un&apos;autoscuola separata con la propria gestione.
-              </p>
-            </div>
-          </div>
-          <Button variant="outline" onClick={() => setCreateOpen(true)}>
-            <Plus className="h-4 w-4" /> Nuova autoscuola
-          </Button>
-        </CardContent>
-      </Card>
+        <div className="my-2 h-px bg-[#EBEBEB]" />
+
+        <button
+          type="button"
+          onClick={() => setCreateOpen(true)}
+          className="-mx-3 flex min-h-[72px] items-center gap-4 rounded-xl px-3 text-left transition-colors duration-200 hover:bg-[#F7F7F7]"
+        >
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#DDDDDD] bg-white">
+            <Plus className="h-5 w-5 text-[#222222]" strokeWidth={1.5} />
+          </span>
+          <span className="flex-1 text-[16px] text-[#222222]">Nuova autoscuola</span>
+          <ChevronRight className="h-5 w-5 shrink-0 text-[#222222]" strokeWidth={1.5} />
+        </button>
+      </div>
 
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Nuova autoscuola</DialogTitle>
-            <DialogDescription>
-              Dai un nome alla nuova autoscuola per iniziare.
+            <DialogDescription className="sr-only">
+              Dai un nome alla nuova autoscuola.
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleCreate} className="space-y-4">
@@ -155,8 +160,8 @@ export function CompanySelectPage({
               />
             </div>
             <DialogFooter>
-              <Button type="submit" disabled={creating}>
-                {creating ? "Creazione..." : "Crea autoscuola"}
+              <Button type="submit" loading={creating}>
+                Crea autoscuola
               </Button>
             </DialogFooter>
           </form>
