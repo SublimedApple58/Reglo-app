@@ -1,14 +1,14 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-19T01:19:55.173Z",
+  "checkedAt": "2026-12-19T01:30:52.505Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 8219,
-    "outputTokens": 2001,
+    "inputTokens": 8230,
+    "outputTokens": 2106,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.0774
+    "listCostUsd": 0.0726
   },
   "answers": [
     {
@@ -104,7 +104,7 @@
     {
       "id": 97948,
       "answer": "F",
-      "evidence": "Non serve per rallentare o fermarti durante la marcia"
+      "evidence": "In marcia non si usa per la frenatura di servizio, cioè per rallentare o fermarti"
     },
     {
       "id": 97949,
@@ -129,7 +129,7 @@
     {
       "id": 97982,
       "answer": "V",
-      "evidence": "Il freno di stazionamento tiene fermo il veicolo in sosta, anche in pendenza, e si usa nelle situazioni di emergenza"
+      "evidence": "Il freno di stazionamento serve a tenere bloccato il veicolo in sosta | in marcia si usa solo nelle situazioni di emergenza"
     },
     {
       "id": 97983,
@@ -139,7 +139,7 @@
     {
       "id": 97984,
       "answer": "V",
-      "evidence": "Il freno di stazionamento tiene fermo il veicolo in sosta, anche in pendenza"
+      "evidence": "serve a tenere bloccato il veicolo in sosta, anche sulle strade in pendenza"
     },
     {
       "id": 97985,
@@ -149,7 +149,7 @@
     {
       "id": 97986,
       "answer": "V",
-      "evidence": "Non serve per rallentare o fermarti durante la marcia, cioè per la frenatura di servizio"
+      "evidence": "In marcia non si usa per la frenatura di servizio"
     },
     {
       "id": 97987,
@@ -159,7 +159,7 @@
     {
       "id": 97988,
       "answer": "F",
-      "evidence": "cioè per la frenatura di servizio, neanche sulle strade a forte pendenza"
+      "evidence": "non si usa per la frenatura di servizio, cioè per rallentare o fermarti, neanche sulle strade a forte pendenza"
     },
     {
       "id": 97989,

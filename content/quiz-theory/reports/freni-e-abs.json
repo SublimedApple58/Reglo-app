@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "freni-e-abs",
-  "checkedAt": "2026-12-19T01:19:55.181Z",
-  "blocksHash": "b94119b204c68f9e25232461df93809ef9c8caddb708d97418f62d5ed0eefd10",
+  "checkedAt": "2026-12-19T01:30:52.513Z",
+  "blocksHash": "1c78d95a67d21b4307cb03e19532634739e81cd4a7bb37cb8c7dbcc8465de300",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -75,11 +75,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 8219,
-    "outputTokens": 2001,
+    "inputTokens": 8230,
+    "outputTokens": 2106,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.0774
+    "listCostUsd": 0.0726
   }
 }
