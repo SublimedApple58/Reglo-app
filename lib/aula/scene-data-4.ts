@@ -31,7 +31,7 @@ export const SCENES_4: SceneSpec[] = [
         { d: "M500 0 V340 M500 700 V1000", tone: "dash" },
       ],
       zones: [
-        { d: "M435 380 H565 V610 Q565 665 500 665 Q435 665 435 610 Z", label: "Isola di traffico", at: [230, 500], step: 1 },
+        { d: "M435 380 H565 V610 Q565 665 500 665 Q435 665 435 610 Z", label: "Isola di traffico", at: [262, 500], step: 1 },
         { d: rect(565, 380, 700, 665), label: "Passi a destra", at: [830, 500], step: 2 },
       ],
       signs: [{ at: [500, 720], icon: "obbligo-destra" }],

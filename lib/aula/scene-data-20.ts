@@ -27,6 +27,8 @@ export const SCENES_20: SceneSpec[] = [
       ],
     },
     cars: [],
+    // Il quadro fermo mostra i documenti accesi (QA 19/12): i passi aggiungono i nomi uno alla volta.
+    initial: { on: { registration: true, insurance: true, licence: true, plate: true } },
     steps: [
       { state: { on: { registration: true } }, text: "La carta di circolazione del veicolo." },
       { state: { on: { insurance: true } }, text: "Il certificato di assicurazione obbligatoria." },

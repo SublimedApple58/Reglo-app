@@ -52,9 +52,9 @@
       "kind": "family",
       "title": "I limiti per strada",
       "points": [
-        "Autostrada 130, extraurbana principale 110",
-        "Extraurbana secondaria 90, centro abitato 50",
-        "Pioggia o neve: 110 e 90"
+        "Autostrada: 130 km/h, 110 con pioggia o neve",
+        "Extraurbana principale: 110 km/h, 90 con pioggia o neve",
+        "Extraurbana secondaria: 90 km/h; centro abitato 50"
       ],
       "codes": [
         "11004",

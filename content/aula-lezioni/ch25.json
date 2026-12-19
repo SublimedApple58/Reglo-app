@@ -22,7 +22,8 @@
       ],
       "claims": [
         "fa-efficienza"
-      ]
+      ],
+      "aside": "scena:25-efficiente-slide"
     },
     {
       "id": "aderenza",
@@ -59,9 +60,9 @@
       "kind": "family",
       "title": "In curva",
       "points": [
-        "Regoli la velocità nelle curve",
-        "Tieni conto anche del carico",
-        "Conservi il controllo del veicolo"
+        "Curve: regoli la velocità",
+        "Carico: ne tieni conto",
+        "Controllo: lo conservi sempre"
       ],
       "scene": "scena:25-curva",
       "codes": [
@@ -79,7 +80,6 @@
       "id": "pneumatici",
       "kind": "family",
       "title": "Pneumatici",
-      "text": "Gomme e veicolo in massima efficienza: le prescrizioni tecniche le fissa il regolamento.",
       "codes": [
         "25011",
         "25012",
@@ -88,6 +88,11 @@
       "claims": [
         "pn-efficienza",
         "pn-regolamento"
+      ],
+      "points": [
+        "Massima efficienza: anche le gomme, per la sicurezza",
+        "Regolamento: fissa le regole per i pneumatici",
+        "Rumore e inquinamento: entro i limiti"
       ]
     },
     {
@@ -108,8 +113,8 @@
       "kind": "family",
       "title": "Freni e ABS",
       "points": [
-        "Ti fermi davanti agli ostacoli prevedibili",
-        "Nelle forti discese regoli la velocità"
+        "Ostacoli prevedibili: ti fermi in tempo",
+        "Forti discese: regoli la velocità"
       ],
       "scene": "scena:25-abs",
       "codes": [
@@ -126,13 +131,16 @@
       "id": "freni-controllo",
       "kind": "family",
       "title": "Freni da controllare",
-      "text": "Sai riconoscere i difetti dei freni; la revisione accerta le condizioni di sicurezza.",
       "codes": [
         "25021"
       ],
       "claims": [
         "mf-difetti",
         "mf-revisione"
+      ],
+      "points": [
+        "Difetti dei freni: li sai riconoscere",
+        "Revisione: accerta le condizioni di sicurezza"
       ]
     },
     {
@@ -156,7 +164,7 @@
       "kind": "family",
       "title": "Guasti e incendio",
       "text": "Sai individuare i principali guasti del veicolo e porvi adeguato rimedio.",
-      "scene": "scena:21-incidente",
+      "scene": "scena:18-quattro-frecce",
       "codes": [
         "25014",
         "25016"
@@ -170,7 +178,7 @@
       "kind": "family",
       "title": "Oggetti a bordo",
       "text": "In marcia niente telefono o tablet che ti allontanino le mani dal volante.",
-      "scene": "scena:19-posto-di-guida",
+      "scene": "scena:23-sguardo",
       "codes": [
         "25017",
         "25018"
@@ -184,8 +192,8 @@
       "kind": "family",
       "title": "Lo scarico",
       "points": [
-        "Silenziatore efficiente e non alterato",
-        "Modifiche senza visita e prova: sanzione"
+        "Silenziatore: efficiente e non alterato",
+        "Modifiche: senza visita e prova, sanzione"
       ],
       "scene": "scena:24-rumore",
       "codes": [
@@ -201,9 +209,9 @@
       "kind": "recap",
       "title": "Le 3 cose da ricordare",
       "points": [
-        "Velocità secondo strada e veicolo",
-        "Veicolo in massima efficienza",
-        "In curva e in discesa: velocità regolata"
+        "Velocità: secondo strada, veicolo e carico",
+        "Efficienza: veicolo sempre al massimo",
+        "Curve e discese: velocità regolata"
       ],
       "claims": [
         "ad-velocita",

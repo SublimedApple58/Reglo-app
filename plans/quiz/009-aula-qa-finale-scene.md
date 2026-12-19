@@ -12,6 +12,9 @@ Un solo ship alla fine, dopo il via di Hiro. Catture prima|dopo a scena ferma, a
 2. Per argomento, ch01-ch13.
 3. Per argomento, ch14-ch24.
 4. Catture prima|dopo, test, HIRO_PRONTO_SHIP; ship al via.
+5. QA dell'argomento 25 a 1440, a scena ferma: Aula (ogni slide e ogni passo) e sala quiz (12 temi, ogni passo); correzione di ciò che sta nei file delle scene e dei testi.
+6. Minori dell'elenco del QA che stanno nei file delle scene e dei testi: schede su 3-4 righe, slide di solo testo senza figura, pillole fuori posto, fotogrammi sbiaditi, testi della sala quiz. Criterio: presentazioni di livello altissimo.
+7. Catture prima|dopo, commit locale, HIRO_PRONTO_SHIP.
 
 ## Stato
 - Fatto (fasi 1-3, nei dati e nei testi):
@@ -47,14 +50,30 @@ Un solo ship alla fine, dopo il via di Hiro. Catture prima|dopo a scena ferma, a
 - Fatto, ship su staging (19/12):
   - f6609dd3 pushato su staging (fast-forward: `ship:staging` si ferma perché staging è aperto in un altro worktree).
   - Deploy Vercel riuscito; ch10 e ch14 controllati a 1440 su staging.
-- In corso: niente.
-- Prossimo passo: produzione solo al via di Hiro; i punti per «Reglo full stack» sono qui sopra.
+- Fatto, fase 6 (nei file, da catturare):
+  - Schede «termine: spiegazione» con termine breve: ch01 17 e 19, ch05 14, ch06 16, ch11 4, ch15 12, ch17 6, ch19 3 e 9, ch20 4, ch23 13, ch24 7 e 10; ch16 «5 m» con spazio unificatore.
+  - Slide di solo testo con una figura accanto: ch23 2 (certificato acceso), 8 (patente «REVISIONE», scena nuova), 9 (scena nuova, ognuno nella sua corsia). ch22 «Disturbi della vista» e ch24 «Scarichi su strada» diventano schede.
+  - ch04 6: pillola «Isola di traffico» più vicina. ch11 3: le auto partono dentro la tavola. ch19 11: pillole vicine al motociclista. ch20 2: documenti accesi nel quadro fermo.
+- Fatto, fase 5 (QA del 25 su staging, 1440, scena ferma):
+  - Aula: 51 stati catturati, nessun errore in console. Corretti nei file:
+    - «Un veicolo efficiente»: scena nuova accanto al testo.
+    - «Pneumatici» e «Freni da controllare»: diventano schede.
+    - «In curva», «Freni e ABS», «Lo scarico», recap: schede «termine: spiegazione».
+    - «Guasti e incendio» mostrava il tamponamento (21-incidente): ora l'auto in panne con le quattro frecce (18-quattro-frecce).
+    - «Oggetti a bordo» (telefono) mostrava cintura e airbag: ora lo sguardo sul telefono (23-sguardo).
+  - Sala quiz: 12 temi, ogni passo e ogni «Ricorda», nessun errore. Nessuna figura nei temi del 25: stanno nel database, fuori dai miei file. Postazione temporanea creata e revocata.
+- Fatto, fase 7: 35 confronti in `/tmp/hiro-anteprime/aula-lezioni/qa-fix/minori/`. Typecheck e lint puliti, test unit 2578/2578.
+- In corso: niente, aspetto il via di Hiro per lo ship.
+- Prossimo passo: col via, fetch e merge di origin/staging, test, push su staging, verifica del deploy e controllo a 1440.
 - Da girare a «Reglo full stack», perché stanno nel motore o nei componenti:
   - ch14 8/12: il riquadro della figura copre il triangolo di P (l'angolo lo sceglie `emptyCorner`). Il triangolo a lato è disegnato con la punta verso l'incrocio, mentre nella figura 648 punta verso chi arriva.
   - ch14 7/12: la moto M sparisce sotto il cerchio della lettera.
   - ch18 10/17: i pallini delle frecce sono piccoli.
   - ch21 11/16: la portiera non ha un disegno che si apre.
   - ch22 12-13/15: la mano e il semiseduto del disegno `patient`.
+  - ch02 14/17: sulla tavola `round` il riquadro della figura copre l'angolo della rotatoria (angolo scelto dal motore).
+  - ch19 11/13: le gambe del motociclista restano grigie (disegno `rider`).
+  - Sala quiz: i testi stanno nel database (bozze in `content/quiz-theory/drafts`, pubblicate col gate), non nei file delle scene: didascalie spezzate in ch03, «BUS» in ch16 t06, figure piccole e di misure diverse, la frase ripetuta nelle introduzioni di ch22.
 - Decisioni:
   - Il taglio di «Riguarda» si risolve nei testi, non con lo scorrimento automatico del componente.
   - Il 154 resta: è la figura che il ministero usa per le domande sul giallo lampeggiante. Cambia solo la didascalia.

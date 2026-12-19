@@ -20,7 +20,9 @@
       ],
       "claims": [
         "rca-obbligo"
-      ]
+      ],
+      "aside": "scena:23-certificato",
+      "asideStep": 1
     },
     {
       "id": "certificato",
@@ -115,7 +117,8 @@
       ],
       "claims": [
         "rp-revisione"
-      ]
+      ],
+      "aside": "scena:23-revisione-slide"
     },
     {
       "id": "attenzione",
@@ -127,7 +130,8 @@
       ],
       "claims": [
         "at-principio"
-      ]
+      ],
+      "aside": "scena:23-attenzione-slide"
     },
     {
       "id": "telefono",
@@ -182,9 +186,9 @@
       "kind": "recap",
       "title": "Le 3 cose da ricordare",
       "points": [
-        "Assicurazione obbligatoria, certificato a bordo",
+        "Assicurazione: obbligatoria, certificato a bordo",
         "Incidente: dai i tuoi dati ai danneggiati",
-        "In marcia, niente telefono in mano"
+        "In marcia: niente telefono in mano"
       ],
       "claims": [
         "rca-obbligo",

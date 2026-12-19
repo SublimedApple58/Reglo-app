@@ -44,9 +44,9 @@
       "kind": "family",
       "title": "Chi è esentato",
       "points": [
-        "Polizia e soccorso in emergenza",
-        "Istruttori di guida, nelle loro funzioni",
-        "Patologie o gravidanza certificate"
+        "Emergenza: polizia e soccorso in servizio urgente",
+        "Istruttori: durante le esercitazioni di guida",
+        "Salute: patologie o gravidanza certificate"
       ],
       "codes": [
         "19004"
@@ -134,9 +134,9 @@
       "kind": "family",
       "title": "Quando non serve",
       "points": [
-        "Tre o quattro ruote, carrozzeria chiusa",
-        "Cellula di sicurezza e sistemi di ritenuta",
-        "Il quad è un motoveicolo"
+        "Carrozzeria chiusa: tre o quattro ruote",
+        "Cellula di sicurezza: con i sistemi di ritenuta",
+        "Il quad: è un motoveicolo a quattro ruote"
       ],
       "codes": [
         "19005"

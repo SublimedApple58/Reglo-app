@@ -12,8 +12,8 @@ import type { SceneSpec } from "@/lib/aula/scenes";
  */
 
 /** Strada urbana: carreggiata tra x = 380 e x = 620, noi sulla corsia di destra (x = 560). */
-const US = "M560 860 L560 -140";
-const FOLLOWER = "M560 960 L560 -140";
+const US = "M560 820 L560 -140";
+const FOLLOWER = "M560 940 L560 -140";
 /** Rallentano insieme e si fermano prima del punto dove rotola il pallone (y = 330). */
 const SLOW_STOP = 340;
 

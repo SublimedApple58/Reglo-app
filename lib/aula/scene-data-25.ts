@@ -96,6 +96,17 @@ export const SCENES_25: SceneSpec[] = [
       { state: { on: { check: true } }, text: "Li fai controllare e, se serve, sostituire." },
     ],
   },
+  {
+    // Solo figura della slide «Un veicolo efficiente» (QA 19/12: slide di solo testo).
+    id: "25-efficiente-slide",
+    coverOnly: true,
+    coverView: "100 200 800 600",
+    question: "Il veicolo è efficiente?",
+    setup: "Un'auto vista di lato, in ordine.",
+    board: { kind: "suspension", labels: [] },
+    cars: [],
+    steps: [{ state: { on: { good: true } }, text: "Veicolo in massima efficienza." }],
+  },
   // Solo miniature: un passo diverso delle scene qui sopra, così ogni tema ha la sua.
   {
     id: "25-frenata",

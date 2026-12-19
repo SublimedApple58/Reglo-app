@@ -156,4 +156,30 @@ export const SCENES_23: SceneSpec[] = [
       { state: { on: { insurance: true } }, text: "Lo tieni a bordo, con gli altri documenti del veicolo." },
     ],
   },
+  {
+    // Solo figura della slide «Dopo le lesioni gravi» (QA 19/12: slide di solo testo).
+    id: "23-revisione-slide",
+    coverOnly: true,
+    coverView: "110 125 780 780",
+    question: "Quando si rivede la patente?",
+    setup: "La patente da rivedere.",
+    board: { kind: "licence", stamp: "REVISIONE", labels: [] },
+    cars: [],
+    steps: [{ state: { on: { stamp: true } }, text: "È sempre disposta la revisione della patente." }],
+  },
+  {
+    // Solo figura della slide «Attenzione alla guida»: ognuno nella sua corsia, nessuno intralcia.
+    id: "23-attenzione-slide",
+    coverOnly: true,
+    endStopped: true,
+    coverView: "150 0 700 1000",
+    question: "Come guidi?",
+    setup: "Strada a doppio senso: tu sali, un'auto scende.",
+    board: { kind: "plan", corner: "tl", shapes: twoWay, zones: [] },
+    cars: [
+      { id: "N", color: "white", tag: null, path: "M600 1060 L600 -140" },
+      { id: "R", color: "red", tag: null, path: "M400 -140 L400 1060" },
+    ],
+    steps: [{ car: ["N", "R"], stopAt: { N: 420, R: 380 }, text: "Ognuno nella sua corsia, senza pericolo né intralcio." }],
+  },
 ];
