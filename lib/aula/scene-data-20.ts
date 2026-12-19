@@ -110,7 +110,7 @@ export const SCENES_20: SceneSpec[] = [
   {
     id: "20-ritiro",
     coverOnly: true,
-    coverView: "290 210 540 540",
+    coverView: "110 125 780 780",
     question: "Quando la patente viene ritirata?",
     setup: "La patente ritirata sul posto.",
     board: { kind: "licence", stamp: "RITIRATA", labels: [] },
@@ -120,7 +120,7 @@ export const SCENES_20: SceneSpec[] = [
   {
     id: "20-sospensione",
     coverOnly: true,
-    coverView: "290 210 540 540",
+    coverView: "110 125 780 780",
     question: "Sospesa o revocata?",
     setup: "La patente sospesa.",
     board: { kind: "licence", stamp: "SOSPESA", labels: [] },

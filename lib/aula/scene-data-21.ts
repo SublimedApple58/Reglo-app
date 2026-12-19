@@ -202,4 +202,26 @@ export const SCENES_21: SceneSpec[] = [
       { car: "M", text: "Le passi ad angolo retto, senza piegare la moto." },
     ],
   },
+  {
+    // Solo miniatura (moto e ciclomotori, argomento 25): la moto arriva sulle rotaie bagnate.
+    id: "21-moto-rotaie",
+    coverOnly: true,
+    coverView: "420 350 260 260",
+    endStopped: true,
+    question: "Rotaie e tombini bagnati",
+    setup: "In moto, in città, sotto la pioggia: più avanti le rotaie del tram.",
+    board: {
+      kind: "plan",
+      corner: "tl",
+      shapes: [
+        ...street,
+        { d: "M300 380 H700 M300 420 H700", tone: "rails" },
+        { d: "M300 500 H700 M300 540 H700", tone: "rails" },
+      ],
+      zones: [],
+    },
+    cars: [{ id: "M", color: "black", kind: "moto", tag: null, path: "M560 1060 L560 -140" }],
+    initial: { weather: "rain" },
+    steps: [{ car: "M", stopAt: 500, text: "Arrivi piano e diritto, senza frenare sopra." }],
+  },
 ];

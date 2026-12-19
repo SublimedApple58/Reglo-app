@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, existsSync } from "fs";
 import { join } from "path";
-import { chosenTopicCovers, topicCoverScene } from "@/lib/aula/topic-covers";
+import { chosenTopicCovers, topicCoverOverride, topicCoverScene } from "@/lib/aula/topic-covers";
 import { coverStep, sceneFor } from "@/lib/aula/scenes";
 
 /**
@@ -38,4 +38,33 @@ describe("miniature dei temi", () => {
       expect(coverStep(scene!)).toBeGreaterThan(0);
     }
   });
+});
+
+/**
+ * Nota di Hiro (19/12/2026): negli argomenti 18–25 ogni tema ha una miniatura
+ * sua, mai la stessa di un altro tema dello stesso argomento.
+ */
+describe("miniature diverse nello stesso argomento (18–25)", () => {
+  const firstFigure = (o: unknown): string | null => {
+    if (!o || typeof o !== "object") return null;
+    const b = o as { type?: string; r2Key?: string };
+    if ((b.type === "sign" || b.type === "image") && b.r2Key) return b.r2Key;
+    for (const v of Array.isArray(o) ? o : Object.values(o)) {
+      const k = firstFigure(v);
+      if (k) return k;
+    }
+    return null;
+  };
+  for (let ch = 18; ch <= 25; ch++) {
+    it(`argomento ${ch}`, () => {
+      const topics = JSON.parse(readFileSync(join(ROOT, `topics/ch${ch}.json`), "utf8")).topics as Array<{ slug: string }>;
+      const covers = topics.map((t) => {
+        const draft = JSON.parse(readFileSync(join(ROOT, `drafts/${t.slug}.json`), "utf8"));
+        const fig = topicCoverOverride(t.slug) ? null : firstFigure(draft.blocks ?? draft);
+        return fig ?? topicCoverScene(ch, t.slug);
+      });
+      expect(covers.every(Boolean)).toBe(true);
+      expect(new Set(covers).size).toBe(covers.length);
+    });
+  }
 });

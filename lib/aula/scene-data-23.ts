@@ -22,7 +22,7 @@ const twoWay: PlanShape[] = [
 export const SCENES_23: SceneSpec[] = [
   {
     id: "23-sguardo",
-    coverView: "380 200 440 440",
+    coverView: "440 220 320 320",
     anchor: { chapter: 23, text: "distogliere lo sguardo" },
     question: "Solo un'occhiata al telefono?",
     setup: "Segui un'auto rossa sulla tua corsia.",
@@ -92,7 +92,22 @@ export const SCENES_23: SceneSpec[] = [
       { state: { on: { damage: true } }, text: "Chi causa il danno lo risarcisce: alle cose e alle persone." },
       { state: { on: { insurance: true } }, text: "Ne rispondono conducente e proprietario; paga l'assicurazione, fino al massimale." },
     ],
+  },  {
+    // Solo miniatura (massimali e risarcimento): il momento del tamponamento.
+    id: "23-tamponamento",
+    coverOnly: true,
+    coverView: "460 300 280 280",
+    endStopped: true,
+    question: "Il tamponamento",
+    setup: "In coda: tamponi l'auto ferma davanti.",
+    board: { kind: "plan", corner: "tl", shapes: twoWay, zones: [] },
+    cars: [
+      { id: "L", color: "red", tag: null, path: "M600 400 L600 399" },
+      { id: "N", color: "white", tag: null, path: "M600 1060 L600 300" },
+    ],
+    steps: [{ car: "N", stopAt: 568, state: { blink: { L: "hazard", N: "hazard" } }, text: "Un attimo di distrazione e la tamponi." }],
   },
+
   {
     id: "23-pirata",
     coverView: "340 330 400 400",
