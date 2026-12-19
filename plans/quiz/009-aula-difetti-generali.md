@@ -27,8 +27,28 @@ I casi che richiedono di cambiare i dati di una scena si elencano per l'altro te
     - Figure composte (disegno sotto il 60% del GIF, 101 su 353): casella larga due colonne 5:3 in sala quiz e più larga in Aula.
     - Il foglio del segnale toccato passa da 220 a 340 px.
     - Miniature: `distinctTopicCovers` dà a ogni tema la prima figura non ancora usata nell'argomento, altrimenti la sua scena. Le miniature-scena senza `coverView` si stringono sul soggetto del passo (`autoCoverView` in `Scene.tsx`).
-- **In corso**: fase 2, controllo delle figure di Aula con le catture locali, poi commit.
-- **Prossimo passo**: fase 3 (5 difetti del motore segnalati da fase 7).
+- **Fatto, fase 3** (catture in `/tmp/hiro-anteprime/aula-lezioni/qa-generali/f3/` e `sala3/`):
+  - ch14 8: i triangoli puntano verso chi arriva e la figura evita i segnali (`giveSigns` in `scene-geometry`).
+  - ch14 7: la lettera dei veicoli piccoli sta di lato (`tagOffset`).
+  - ch18 10: frecce più grandi, con alone.
+  - ch21 11: portiera che si apre (`doorOf`: una persona che parte da dentro un'auto).
+  - ch22: mano di chi soccorre e zaino allineato al busto.
+  - ch02: figura più stretta sulla rotatoria (`sceneFigCompact`).
+  - ch19: pantaloni protettivi insieme alla giacca.
+  - ch22 13: collo, la testa resta attaccata al busto sollevato.
+  - Sala quiz ch03: gli intervalli («8-20») non vanno più a capo sul trattino (`keepRanges` in `Theory.tsx`, nel componente, niente DB).
+  - Sala quiz ch16 t06 «BUS»: lo risolve la figura inquadrata della fase 2, da verificare nella cattura.
+  - Sala quiz ch22: «Se l'incidente è legato a come guidavi…» resta solo in «Ferite, emorragie e occhi»; riscritte le aperture di `shock-e-incoscienza` e `fratture-torace-e-ustioni` (bozze). Gate su dev in corso, poi `publish-from-files.ts --topic` su staging; prod solo al via.
+- **Fase 3, altro**: pillole mai sovrapposte (`lib/aula/scene-pills.ts`, si sposta solo 22-incosciente); braccio di chi soccorre col gomito; figure della sala quiz a tutta colonna (max 560×440). Gate dei due temi del ch22 passato su dev (31/31 e 21/21, `claude -p` in abbonamento) e pubblicato su staging (backup in `.claude-backups/piano008-publish-…T0449` e `…T0450`).
+- **Prossimo passo**: fase 4. Merge di origin/staging (tenere entrambe le parti, `Scene.tsx` del fase 7), test, catture delle 50 scene a 1440 e della sala quiz, prima|dopo, HIRO_PRONTO_SHIP. In prod, al via: `publish-from-files.ts --topic shock-e-incoscienza` e `fratture-torace-e-ustioni` con `.env.prod`.
+- **Fase 3, aggiunte di Hiro (19/12)**:
+  - ch02 14/17: il riquadro della figura copre la rotatoria.
+  - ch19: le gambe del motociclista restano grigie.
+  - Testi della sala quiz nel database:
+    - didascalie spezzate nel ch03;
+    - «BUS» illeggibile nel ch16;
+    - la stessa frase che apre tre introduzioni nel ch22.
+  - I testi si correggono su staging con lo stesso script e flusso della pubblicazione; in prod solo al via per la produzione.
 - **Da passare a fase 7 (servono dati)**: ch17 «Traino di un veicolo in avaria» (figura 302 come «Sistemare il carico») e «Rimorchio: regole…» (070 come «Guidare con il rimorchio»). Hanno una sola figura e nessuna scena: serve una scena o una figura in più.
 - **Da verificare alla fase 4**: la correzione della coda (ch15 12) con una nuova build; «Riguarda» sotto il bordo dopo lo scorrimento dei passi di fase 7.
 - **Decisioni**:

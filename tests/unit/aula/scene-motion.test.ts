@@ -113,3 +113,29 @@ describe("veicoli sempre dentro la tavola", () => {
     expect(moversAt(goals, 2).sort()).toEqual(["A", "B"]);
   });
 });
+
+describe("pillole delle tavole disegnate (piano 009)", () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { spreadPills } = require("@/lib/aula/scene-pills") as typeof import("@/lib/aula/scene-pills");
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { allSceneSpecs } = require("@/lib/aula/scenes") as typeof import("@/lib/aula/scenes");
+  it("nessuna pillola tocca un'altra e tutte restano nel quadro", () => {
+    for (const s of allSceneSpecs()) {
+      const b = s.board as { labels?: Array<{ text: string; at: [number, number] }> };
+      if (!b.labels?.length) continue;
+      const out = spreadPills(b.labels);
+      const w = (t: string) => Math.max(120, t.length * 12.5 + 44);
+      out.forEach(([x, y], i) => {
+        expect(y).toBeGreaterThanOrEqual(38);
+        expect(y).toBeLessThanOrEqual(962);
+        for (let k = 0; k < i; k++) {
+          const near = Math.abs(out[k][0] - x) < (w(b.labels![k].text) + w(b.labels![i].text)) / 2 && Math.abs(out[k][1] - y) < 52;
+          expect({ scene: s.id, pill: b.labels![i].text, near }).toEqual({ scene: s.id, pill: b.labels![i].text, near: false });
+        }
+      });
+    }
+  });
+  it("due pillole sullo stesso punto: la seconda scende di una riga", () => {
+    expect(spreadPills([{ text: "Respira", at: [380, 520] }, { text: "Naso e bocca liberi", at: [236, 520] }])[1][1]).toBe(584);
+  });
+});

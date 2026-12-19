@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   coverStep,
   sceneFor,
@@ -21,7 +21,8 @@ import {
   type SceneSmoke,
   type SceneWeather,
 } from "@/lib/aula/scenes";
-import { armFrame, armRect, corePolygon, polyD, C, FAR, type Arm } from "@/lib/aula/scene-geometry";
+import { spreadPills } from "@/lib/aula/scene-pills";
+import { armFrame, armRect, corePolygon, giveSigns, polyD, C, FAR, type Arm } from "@/lib/aula/scene-geometry";
 import { sceneGoals, moversAt } from "@/lib/aula/scene-motion";
 import { QuizFigure } from "@/components/sala-quiz/QuizFigure";
 import { cx } from "@/components/sala-quiz/ui";
@@ -119,9 +120,8 @@ function Junction({ arms, min }: { arms: Arm[]; min?: number }) {
         teeth.push(`M${p.x.toFixed(1)} ${p.y.toFixed(1)} L${q.x.toFixed(1)} ${q.y.toFixed(1)} L${tip.x.toFixed(1)} ${tip.y.toFixed(1)} Z`);
       }
       marks.push(<path key={`g${i}`} d={teeth.join(" ")} className={a.sceneTeeth} />);
-      const sign = at(r0 + 54, f.half + 36);
-      // Il triangolo rovesciato, con la punta verso chi arriva.
-      const deg = (Math.atan2(-f.u.y, -f.u.x) * 180) / Math.PI - 90;
+      // Il triangolo rovesciato, con la punta verso chi arriva (piano 009: prima puntava verso l'incrocio).
+      const { pt: sign, deg } = giveSigns(arms, min).find((g) => g.i === i)!;
       marks.push(
         <g key={`s${i}`} transform={`translate(${sign.x.toFixed(1)} ${sign.y.toFixed(1)}) rotate(${deg.toFixed(1)})`}>
           <path d="M-22 -14 L22 -14 L0 24 Z" className={a.sceneGive} />
@@ -654,14 +654,16 @@ function Pill({ text, at, on, now }: { text: string; at: [number, number]; on: b
 
 /** Etichette a pillola delle tavole disegnate (`rear`, `seat`, `rider`). */
 function Labels({ labels, shown }: { labels: SceneLabel[]; shown: number }) {
+  const spots = useMemo(() => spreadPills(labels), [labels]);
   return (
     <>
       {labels.map((l, i) => (
-        <Pill key={i} text={l.text} at={l.at} on={shown >= l.step} now={l.step === shown} />
+        <Pill key={i} text={l.text} at={spots[i]} on={shown >= l.step} now={l.step === shown} />
       ))}
     </>
   );
 }
+
 
 /**
  * Il posto in auto visto di fianco (argomento 19), muso a destra. Senza
@@ -747,6 +749,8 @@ function Rider({ board, shown, state }: { board: Extract<Board, { kind: "rider" 
       {/* Giacca con le protezioni su spalle e gomiti */}
       <g className={gear("jacket")}>
         <path d="M412 330 L350 600 M588 330 L650 600" className={a.riderJacketArm} />
+        {/* Pantaloni protettivi: con la giacca le gambe non restano grigie (piano 009). */}
+        <path d="M440 590 L420 800 M560 590 L580 800" className={a.riderJacketArm} style={{ strokeWidth: 66 }} />
         <rect x={398} y={280} width={204} height={330} rx={50} className={a.riderJacket} />
         <circle cx={410} cy={318} r={26} className={a.riderPad} />
         <circle cx={590} cy={318} r={26} className={a.riderPad} />
@@ -834,7 +838,8 @@ function Patient({ board, shown, state }: { board: Extract<Board, { kind: "patie
         <rect x={790} y={600} width={120} height={100} rx={18} className={a.patientProp} />
       </g>
       <g className={fade("seated")}>
-        <path d="M300 700 L540 700 L540 690 Q420 520 330 540 Z" className={a.patientProp} />
+        {/* Lo zaino sotto la schiena: il lato alto segue il busto sollevato di 34° (piano 009). */}
+        <path d="M296 700 L552 700 L538 690 L316 540 Q296 532 292 556 Z" className={a.patientProp} />
       </g>
       {/* Gambe: ruotano attorno all'anca. */}
       <g className={a.patientPart} style={{ transform: `rotate(${on.legsUp ? -14 : 0}deg)`, transformOrigin: "560px 650px" }}>
@@ -856,22 +861,36 @@ function Patient({ board, shown, state }: { board: Extract<Board, { kind: "patie
           <rect x={290} y={606} width={290} height={88} rx={42} className={a.seatBody} />
         </g>
         <path d="M330 640 L520 676" className={a.seatLimb} style={{ strokeWidth: 38 }} />
+        {/* Il collo: la testa resta attaccata al busto anche sollevato (piano 009). */}
+        <path d="M262 640 L318 646" className={a.seatLimb} style={{ strokeWidth: 44 }} />
         <circle cx={236} cy={636} r={54} className={a.seatBody} />
         <g className={fade("blanket")}>
           <path d="M300 606 H570 V694 H300 Q284 650 300 606 Z" className={a.patientBlanket} />
         </g>
       </g>
       {/* La mano di chi soccorre: preme sul tampone, o sente il respiro sul petto. */}
+      {/* Il braccio arriva di lato, piegato al gomito, e la mano si appoggia piatta (piano 009). */}
       <g className={fade("press")}>
-        <path d="M720 260 L702 590" className={a.patientHelper} />
-        <rect x={668} y={570} width={70} height={46} rx={20} className={a.patientHand} />
+        <HelperHand x={702} y={600} />
       </g>
       <g className={fade("check")}>
-        <path d="M520 250 L506 578" className={a.patientHelper} />
-        <rect x={472} y={560} width={70} height={44} rx={20} className={a.patientHand} />
+        <HelperHand x={500} y={590} />
       </g>
       <Labels labels={board.labels} shown={shown} />
     </>
+  );
+}
+
+/** Braccio e mano di chi soccorre: avambraccio dall'alto a destra, mano aperta appoggiata col palmo, pollice verso chi guarda. */
+function HelperHand({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      {/* Braccio dritto fino al gomito, avambraccio dritto fino alla mano: niente curve morbide che sembrano un tubo. */}
+      <path d="M300 -360 L190 -170 L30 -20" className={a.patientHelper} />
+      <path d="M-44 -6 Q-46 -30 -20 -34 L40 -34 Q60 -32 60 -12 L58 4 Q56 14 44 14 L-34 14 Q-46 12 -44 -6 Z" className={a.patientHand} />
+      <path d="M-38 -26 Q-58 -40 -66 -26 Q-68 -16 -44 -8" className={a.patientHand} />
+      <path d="M-22 -12 H34 M-20 2 H36" className={a.patientFinger} />
+    </g>
   );
 }
 
@@ -1153,13 +1172,39 @@ function Blinkers({ car, blink }: { car: SceneCar; blink: SceneBlink }) {
   return (
     <g className={a.sceneBlink}>
       {sides.flatMap((sx) =>
-        [-1, 1].map((sy) => <circle key={`${sx}${sy}`} cx={(sx * W) / 2} cy={(sy * (L - 14)) / 2} r={9} className={a.sceneBlinkDot} />),
+        // Pallino grande con l'alone ambra: la freccia accesa si vede anche da lontano (piano 009).
+        [-1, 1].map((sy) => (
+          <g key={`${sx}${sy}`} transform={`translate(${(sx * W) / 2} ${(sy * (L - 14)) / 2})`}>
+            <circle r={24} className={a.sceneBlinkGlow} />
+            <circle r={14} className={a.sceneBlinkDot} />
+          </g>
+        )),
       )}
     </g>
   );
 }
 
-function Vehicle({ car, on, blink = "off" }: { car: SceneCar; on: boolean; blink?: SceneBlink }) {
+/** Dove sta la lettera: al centro del veicolo, o di lato se il veicolo è più piccolo del cerchio. */
+function tagOffset(car: SceneCar, deg: number): string | undefined {
+  const { len, wid } = VEHICLE[car.kind];
+  if (len >= 60 && wid >= 30) return undefined;
+  // `deg` gira il disegno (muso verso -y): il lato sinistro di chi guida è -x nel disegno.
+  const r = ((deg - 180) * Math.PI) / 180;
+  const d = wid / 2 + 26;
+  return `translate(${(Math.cos(r) * d).toFixed(1)} ${(Math.sin(r) * d).toFixed(1)})`;
+}
+
+function Vehicle({
+  car,
+  on,
+  blink = "off",
+  door,
+}: {
+  car: SceneCar;
+  on: boolean;
+  blink?: SceneBlink;
+  door?: { side: 1 | -1; open: boolean };
+}) {
   const { len: L, wid: W } = VEHICLE[car.kind];
   const body = (() => {
     switch (car.kind) {
@@ -1239,7 +1284,17 @@ function Vehicle({ car, on, blink = "off" }: { car: SceneCar; on: boolean; blink
         rx={Math.min(30, W)}
         className={cx(a.sceneHalo, on && a.sceneHaloOn)}
       />
-      <g className={cx(car.color === "white" && a.sceneCarWhite)}>{body}</g>
+      <g className={cx(car.color === "white" && a.sceneCarWhite)}>
+        {body}
+        {door ? (
+          // Portiera anteriore incernierata davanti: si apre verso fuori, di 60°, con una rotazione morbida.
+          <g transform={`translate(${(door.side * W) / 2} ${-L / 2 + 24})`}>
+            <g className={a.sceneDoor} style={{ transform: `rotate(${door.open ? -60 * door.side : 0}deg)` }}>
+              <rect x={door.side > 0 ? -3 : -5} y={0} width={8} height={30} rx={3} className={a.sceneCar} />
+            </g>
+          </g>
+        ) : null}
+      </g>
       <Blinkers car={car} blink={blink} />
     </>
   );
@@ -1384,6 +1439,33 @@ export function SceneView({
   const usesWeather = !!scene.initial?.weather || scene.steps.some((s) => s.state?.weather);
   const usesSmoke = !!scene.initial?.smoke || scene.steps.some((s) => s.state?.smoke);
 
+  /**
+   * La portiera (piano 009): una persona che parte da dentro un'auto ne scende.
+   * L'auto ha la portiera dal lato in cui la persona esce, e si apre quando
+   * la persona si muove.
+   */
+  const doorOf = (car: SceneCar, at: { x: number; y: number; deg: number }): { side: 1 | -1; open: boolean } | undefined => {
+    if (car.kind !== undefined && car.kind !== "car") return undefined;
+    const { len: L, wid: W } = VEHICLE[car.kind ?? "car"];
+    const r = (at.deg * Math.PI) / 180;
+    const local = (p: { x: number; y: number }) => {
+      const dx = p.x - at.x;
+      const dy = p.y - at.y;
+      return { x: dx * Math.cos(r) + dy * Math.sin(r), y: -dx * Math.sin(r) + dy * Math.cos(r) };
+    };
+    for (const p of scene.cars) {
+      if (p.kind !== "person") continue;
+      const el = paths.current[p.id];
+      const len = lengths?.[p.id] ?? 0;
+      if (!el || !len) continue;
+      const s = local(el.getPointAtLength(0));
+      if (Math.abs(s.x) > W / 2 + 6 || Math.abs(s.y) > L / 2) continue;
+      const e = local(el.getPointAtLength(Math.min(len, 80)));
+      return { side: e.x >= s.x ? 1 : -1, open: (pos[p.id] ?? 0) > 1 || moving.includes(p.id) };
+    }
+    return undefined;
+  };
+
   const place = (id: string) => {
     const el = paths.current[id];
     const L = lengths?.[id] ?? 0;
@@ -1485,21 +1567,23 @@ export function SceneView({
             const at = place(c.id);
             if (!at || at.gone) return null;
             const on = moving.includes(c.id);
+            const door = doorOf(c, at);
             const tag = c.tag === undefined ? c.id : c.tag;
             return (
               <g key={c.id} transform={`translate(${at.x} ${at.y})`} style={{ ["--car" as string]: CAR_COLOR[c.color] }}>
                 <g className={a.sceneCarIn} style={{ ["--k" as string]: n + 1 }}>
                   <g transform={`rotate(${at.deg})`}>
                     {usesSmoke ? <Exhaust car={c} smoke={state.smoke?.[c.id] ?? "off"} /> : null}
-                    <Vehicle car={c} on={on} blink={state.blink?.[c.id]} />
+                    <Vehicle car={c} on={on} blink={state.blink?.[c.id]} door={door} />
                   </g>
                   {tag ? (
-                    <>
+                    // Sui veicoli piccoli (moto, persona) la lettera sta accanto, non sopra: il cerchio li coprirebbe (piano 009).
+                    <g transform={tagOffset(c, at.deg)}>
                       <circle r={20} className={a.sceneTag} />
                       <text className={a.sceneLetter} textAnchor="middle" dominantBaseline="central">
                         {tag}
                       </text>
-                    </>
+                    </g>
                   ) : null}
                 </g>
               </g>
@@ -1509,7 +1593,11 @@ export function SceneView({
         </svg>
         {figureUrl && !still ? (
           // La figura del quiz, nell'angolo vuoto del disegno, inquadrata sul disegno (piano 009).
-          <QuizFigure src={figureUrl} alt="La figura del quiz" className={cx(a.sceneFigure, CORNER[scene.corner])} />
+          <QuizFigure
+            src={figureUrl}
+            alt="La figura del quiz"
+            className={cx(a.sceneFigure, CORNER[scene.corner], board.kind === "round" && a.sceneFigCompact)}
+          />
         ) : null}
       </div>
 

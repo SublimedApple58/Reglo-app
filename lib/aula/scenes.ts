@@ -12,7 +12,7 @@
  * livello, strettoia, rotatoria) hanno tracciati scritti a mano.
  */
 
-import { route, rails, emptyCorner, type Arm, type FigureSpot } from "@/lib/aula/scene-geometry";
+import { route, rails, emptyCorner, giveSigns, type Arm, type FigureSpot } from "@/lib/aula/scene-geometry";
 import { SCENES_14 } from "@/lib/aula/scene-data-14";
 import { SCENES_2 } from "@/lib/aula/scene-data-2";
 import { SCENES_11 } from "@/lib/aula/scene-data-11";
@@ -316,7 +316,8 @@ export function buildScene(spec: SceneSpec): Scene {
     cars,
     corner:
       board.kind === "junction"
-        ? emptyCorner(board.arms)
+        ? // La figura non copre i segnali «Dare precedenza» (piano 009, fase 3).
+          emptyCorner(board.arms, giveSigns(board.arms, board.min).map((g) => g.pt))
         : board.kind === "round"
           ? "br"
           : board.kind === "road" || board.kind === "rear" || board.kind === "seat" || board.kind === "rider" || board.kind === "patient" || board.kind === "suspension" || board.kind === "licence" || board.kind === "speedo"

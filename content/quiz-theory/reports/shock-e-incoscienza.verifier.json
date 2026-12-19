@@ -1,14 +1,14 @@
 {
   "model": "claude-code:claude-opus-5-5/verifier-v3",
-  "checkedAt": "2026-12-19T00:16:04.025Z",
+  "checkedAt": "2026-12-19T04:49:24.590Z",
   "usage": {
     "calls": 3,
-    "inputTokens": 6973,
-    "outputTokens": 1558,
+    "inputTokens": 6946,
+    "outputTokens": 1508,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.0589
+    "listCostUsd": 0.0756
   },
   "answers": [
     {
@@ -79,12 +79,12 @@
     {
       "id": 97578,
       "answer": "F",
-      "evidence": "Niente schiaffetti su guance e gambe e niente alcolici"
+      "evidence": "Niente schiaffetti su guance e gambe"
     },
     {
       "id": 97579,
       "answer": "F",
-      "evidence": "Niente schiaffetti su guance e gambe e niente alcolici"
+      "evidence": "niente alcolici: non riattivano niente"
     },
     {
       "id": 97580,
@@ -139,7 +139,7 @@
     {
       "id": 97618,
       "answer": "V",
-      "evidence": "Può arrivare dopo un forte trauma, una grande perdita di sangue"
+      "evidence": "una grande perdita di sangue"
     },
     {
       "id": 97619,
@@ -159,7 +159,7 @@
     {
       "id": 97622,
       "answer": "F",
-      "evidence": "Può arrivare dopo un forte trauma, una grande perdita di sangue"
+      "evidence": "una grande perdita di sangue"
     },
     {
       "id": 97623,

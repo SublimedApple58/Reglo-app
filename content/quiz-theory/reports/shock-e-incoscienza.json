@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "shock-e-incoscienza",
-  "checkedAt": "2026-12-19T00:16:04.027Z",
-  "blocksHash": "2a2a283b28aebb70c79b1685a66dd7e80970b082c85e013a1cc43a4968a59802",
+  "checkedAt": "2026-12-19T04:49:24.591Z",
+  "blocksHash": "bab1b1781eb7ee0015ef8a7bbd99f9c7051f17b4cde29e8b153228b41ca7b273",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -48,11 +48,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 6973,
-    "outputTokens": 1558,
+    "inputTokens": 6946,
+    "outputTokens": 1508,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.0589
+    "listCostUsd": 0.0756
   }
 }

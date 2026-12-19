@@ -1,8 +1,8 @@
 {
   "gate": "gate-v2",
   "topicSlug": "fratture-torace-e-ustioni",
-  "checkedAt": "2026-12-19T00:16:26.790Z",
-  "blocksHash": "72d41d29dc029f5d26c6e5e00edeb729f62acb1a8b7b3a4d1e53556b60af131e",
+  "checkedAt": "2026-12-19T04:49:41.710Z",
+  "blocksHash": "b1a7bcdf8c09d90a89d987701151ecd31d6269ea74fe2f9e1c66b001c5890e2b",
   "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
   "passed": true,
   "questions": {
@@ -48,11 +48,11 @@
   "failures": [],
   "verifierUsage": {
     "calls": 3,
-    "inputTokens": 6884,
-    "outputTokens": 1160,
+    "inputTokens": 6858,
+    "outputTokens": 1200,
     "models": [
       "claude-opus-5-5"
     ],
-    "listCostUsd": 0.0501
+    "listCostUsd": 0.0508
   }
 }

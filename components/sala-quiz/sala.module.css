@@ -2133,9 +2133,18 @@
 
 /* Figura del ministero inquadrata sul disegno (piano 009): SVG col riquadro
    utile come viewBox. Nelle figure del testo l'altezza segue le proporzioni. */
-.figure svg.qfig {
-  width: min(100%, 420px);
+/* Figura inquadrata sul disegno (piano 009): tutta la colonna, così scritte
+   piccole come «BUS» sulla fermata si leggono; le figure alte restano entro 440 px. */
+/* Le figure senza ritaglio (già piene) crescono come le altre, non restano a 250 px. */
+.figure img {
+  width: min(100%, 360px);
   height: auto;
+}
+.figure svg.qfig {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  max-height: 440px;
   background: #fff;
 }
 /* Segnale col pannello o figura A/B (piano 009): casella larga due colonne,

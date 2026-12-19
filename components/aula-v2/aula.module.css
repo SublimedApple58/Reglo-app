@@ -3721,6 +3721,10 @@
   stroke: #fff;
   stroke-width: 3;
 }
+.sceneBlinkGlow {
+  fill: #f59e0b;
+  opacity: 0.28;
+}
 /* Lampeggio: acceso e spento a scatti, come le frecce vere (circa 1,5 al secondo). */
 .sceneBlink {
   animation: sceneBlink 680ms steps(1, end) infinite;
@@ -4210,11 +4214,20 @@
 .patientHelper {
   fill: none;
   stroke: #57534e;
-  stroke-width: 44;
+  stroke-width: 40;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .patientHand {
-  fill: #a8a29e;
+  fill: #c9b8a6;
+  stroke: #8a7a6a;
+  stroke-width: 3;
+}
+.patientFinger {
+  fill: none;
+  stroke: #8a7a6a;
+  stroke-width: 3;
+  stroke-linecap: round;
 }
 .patientBreath {
   animation: patientBreath 2.6s var(--ease) infinite;
@@ -4362,4 +4375,19 @@ svg.sceneFigure {
 /* Accanto alle caselle larghe, quelle normali non si stringono fino a mandare a capo la didascalia. */
 .slideImg:not(.slideImgWide) {
   min-width: min(16cqw, 100%);
+}
+/* Rotatoria (piano 009): la corona arriva fino agli angoli, la figura si stringe
+   per non coprirla (il disegno è già ritagliato e resta leggibile). */
+.sceneFigure.sceneFigCompact {
+  width: 26%;
+  height: 26%;
+}
+.sceneFigBR.sceneFigCompact {
+  right: 2.5%;
+  bottom: 2.5%;
+}
+/* La portiera che si apre (piano 009). */
+.sceneDoor {
+  transform-origin: 0 0;
+  transition: transform 500ms var(--ease);
 }

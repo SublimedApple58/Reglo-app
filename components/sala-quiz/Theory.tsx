@@ -28,6 +28,9 @@ import s from "./sala.module.css";
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
+/** Orari e intervalli («8-20», «7,00-9,00») mai spezzati a capo sul trattino (piano 009). */
+const keepRanges = (t: string) => t.replace(/(\d)\s*-\s*(\d)/g, "$1\u2011$2");
+
 function progressLine(t: { questionCount: number; progress: TheoryTopicSummary["progress"] }) {
   if (!t.progress || t.progress.attemptedCount === 0) return plural(t.questionCount, "domanda", "domande");
   return `${t.progress.attemptedCount} di ${t.questionCount} domande fatte`;
@@ -185,7 +188,7 @@ function SignTile({ sign, onOpen }: { sign: SignBlock; onOpen?: (v: SignView) =>
       <span className={s.signImg}>
         {sign.imageUrl ? <QuizFigure src={sign.imageUrl} className={s.qfig} /> : null}
       </span>
-      <span className={s.signName}>{sign.name}</span>
+      <span className={s.signName}>{keepRanges(sign.name)}</span>
     </>
   );
   if (!onOpen) {
@@ -302,7 +305,7 @@ function FigureBlock({ b }: { b: ImageBlock & { imageUrl: string | null } }) {
   return (
     <figure className={s.figure}>
       {b.imageUrl ? <QuizFigure src={b.imageUrl} alt={b.caption ?? ""} className={s.qfig} /> : null}
-      {b.caption ? <figcaption>{b.caption}</figcaption> : null}
+      {b.caption ? <figcaption>{keepRanges(b.caption)}</figcaption> : null}
     </figure>
   );
 }
