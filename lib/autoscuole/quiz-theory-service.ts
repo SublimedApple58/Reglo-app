@@ -4,7 +4,7 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "@/db/prisma";
 import { getSignedAssetUrl } from "@/lib/storage/r2";
 import { lessonFigureUrl } from "@/lib/aula/lesson-figures";
-import { topicCoverOverride, topicCoverScene } from "@/lib/aula/topic-covers";
+import { distinctTopicCovers, topicCoverScene } from "@/lib/aula/topic-covers";
 import type { TheoryBlock } from "@/lib/autoscuole/quiz-theory-blocks";
 import {
   argumentKey,
@@ -49,10 +49,10 @@ const TOPIC_LIST_SELECT = (companyId: string) =>
   }) satisfies Prisma.QuizTheoryTopicSelect;
 
 /** Prima immagine (segnale o figura) del contenuto che l'autoscuola vede: la miniatura del tema. */
-async function topicCovers(companyId: string, topicIds: string[]) {
-  if (topicIds.length === 0) return new Map<string, string | null>();
+async function topicCovers(companyId: string, chapterNumber: number, topics: { id: string; slug: string }[]) {
+  if (topics.length === 0) return new Map<string, string | null>();
   const rows = await prisma.quizTheoryTopic.findMany({
-    where: { id: { in: topicIds } },
+    where: { id: { in: topics.map((t) => t.id) } },
     select: {
       id: true,
       slug: true,
@@ -63,14 +63,19 @@ async function topicCovers(companyId: string, topicIds: string[]) {
       },
     },
   });
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  // Le figure di ogni tema, nell'ordine dei temi: la miniatura è la prima non già usata (piano 009).
+  const figures = topics.map((t) => {
+    const r = byId.get(t.id);
+    const resolved = r ? resolveTopicContent(r.publishedVersion, r.companyCopies[0] ?? null) : null;
+    const keys = (resolved?.blocks ?? []).flatMap((b) => (b.type === "sign" || b.type === "image") && b.r2Key ? [b.r2Key] : []);
+    return { id: t.id, slug: t.slug, figures: [...new Set(keys)] };
+  });
+  const chosen = distinctTopicCovers(figures, (slug) => topicCoverScene(chapterNumber, slug));
   const entries = await Promise.all(
-    rows.map(async (r) => {
-      // Miniatura scelta a mano al posto della prima figura: la mostra `topicCoverScene`.
-      if (topicCoverOverride(r.slug)) return [r.id, null] as const;
-      const resolved = resolveTopicContent(r.publishedVersion, r.companyCopies[0] ?? null);
-      const first = resolved?.blocks.find((b) => b.type === "sign" || b.type === "image");
-      const key = first && (first.type === "sign" || first.type === "image") ? first.r2Key : null;
-      return [r.id, key ? await lessonFigureUrl(key) : null] as const;
+    figures.map(async (t) => {
+      const key = chosen.get(t.id) ?? null;
+      return [t.id, key ? await lessonFigureUrl(key) : null] as const;
     }),
   );
   return new Map(entries);
@@ -198,7 +203,8 @@ export async function theoryChapter(actor: QuizActor, chapterNumber: number) {
   const list = topics.filter((t) => t.kind === "TOPIC");
   const covers = await topicCovers(
     actor.companyId,
-    list.map((t) => t.id),
+    chapterNumber,
+    list.map((t) => ({ id: t.id, slug: t.slug })),
   );
 
   return {

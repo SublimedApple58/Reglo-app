@@ -23,6 +23,7 @@ import {
 } from "@/lib/aula/scenes";
 import { armFrame, armRect, corePolygon, polyD, C, FAR, type Arm } from "@/lib/aula/scene-geometry";
 import { sceneGoals, moversAt } from "@/lib/aula/scene-motion";
+import { QuizFigure } from "@/components/sala-quiz/QuizFigure";
 import { cx } from "@/components/sala-quiz/ui";
 import a from "./aula.module.css";
 
@@ -53,6 +54,41 @@ const CAR_COLOR: Record<SceneColor, string> = {
 };
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+/**
+ * Inquadratura della miniatura quando la scena non ne sceglie una (piano 009):
+ * un quadrato attorno al soggetto (chi si muove nel passo della miniatura,
+ * altrimenti tutti i veicoli fermi), con aria intorno, mai più piccolo di 300
+ * su 1000 e sempre dentro il quadro. Senza veicoli: la tavola intera.
+ */
+const AUTO_PAD = 100;
+const AUTO_MIN = 300;
+function autoCoverView(scene: Scene, step: number, at: Record<string, number>, els: Record<string, SVGPathElement | null>): string | null {
+  // Il soggetto è chi si muove nel passo della miniatura; se è uscito o non c'è, tutti i veicoli in vista.
+  const subject = step > 0 ? stepCars(scene.steps[step - 1]) : [];
+  return framing(scene.cars.filter((c) => subject.includes(c.id)), at, els) ?? framing(scene.cars, at, els);
+}
+function framing(cars: SceneCar[], at: Record<string, number>, els: Record<string, SVGPathElement | null>): string | null {
+  const pts: { x: number; y: number }[] = [];
+  for (const c of cars) {
+    const el = els[c.id];
+    if (!el || c.kind === "train") continue;
+    const L = el.getTotalLength();
+    const l = Math.min(L, Math.max(0, at[c.id] ?? 0));
+    const p = el.getPointAtLength(l);
+    if (p.x < 0 || p.x > 1000 || p.y < 0 || p.y > 1000) continue;
+    pts.push({ x: p.x, y: p.y });
+  }
+  if (!pts.length) return null;
+  const x0 = Math.min(...pts.map((p) => p.x)) - AUTO_PAD;
+  const x1 = Math.max(...pts.map((p) => p.x)) + AUTO_PAD;
+  const y0 = Math.min(...pts.map((p) => p.y)) - AUTO_PAD;
+  const y1 = Math.max(...pts.map((p) => p.y)) + AUTO_PAD;
+  const side = Math.min(1000, Math.max(AUTO_MIN, x1 - x0, y1 - y0));
+  const cx0 = Math.min(1000 - side, Math.max(0, (x0 + x1) / 2 - side / 2));
+  const cy0 = Math.min(1000 - side, Math.max(0, (y0 + y1) / 2 - side / 2));
+  return `${Math.round(cx0)} ${Math.round(cy0)} ${Math.round(side)} ${Math.round(side)}`;
+}
 
 // ── Il fondo ─────────────────────────────────────────────────────────────────
 
@@ -1243,6 +1279,8 @@ export function SceneView({
   const [lengths, setLengths] = useState<Record<string, number> | null>(null);
   /** Posizioni a scena ferma dopo ogni passo, veicoli sempre dentro la tavola (piano 009). */
   const goalsRef = useRef<Record<string, number>[]>([]);
+  /** Miniatura senza inquadratura scelta: stretta attorno ai veicoli fermi (piano 009). */
+  const [autoView, setAutoView] = useState<string | null>(null);
   const [pos, setPos] = useState<Record<string, number>>({});
   const posRef = useRef<Record<string, number>>({});
   const raf = useRef(0);
@@ -1258,6 +1296,7 @@ export function SceneView({
     });
     setLengths(l);
     const t = goalsRef.current[step] ?? {};
+    if (still && !fullView && !scene.coverView) setAutoView(autoCoverView(scene, step, t, paths.current));
     posRef.current = t;
     setPos(t);
     // Solo al montaggio: i passi successivi animano.
@@ -1364,7 +1403,7 @@ export function SceneView({
   return (
     <div className={cx(a.sceneSlide, still && a.sceneStill)} aria-hidden={still || undefined}>
       <div className={cx(a.sceneBoard, !still && a.in)} style={{ ["--k" as string]: 0 }} data-scene={scene.id}>
-        <svg viewBox={still && !fullView && scene.coverView ? scene.coverView : "0 0 1000 1000"} className={a.sceneSvg} aria-label={still ? undefined : scene.setup}>
+        <svg viewBox={still && !fullView ? (scene.coverView ?? autoView ?? "0 0 1000 1000") : "0 0 1000 1000"} className={a.sceneSvg} aria-label={still ? undefined : scene.setup}>
           <defs>
             <linearGradient id="sceneBeamFill" x1="0" y1="1" x2="0" y2="0">
               <stop offset="0" className={a.sceneBeamNear} />
@@ -1469,9 +1508,8 @@ export function SceneView({
           {usesWeather ? <Weather weather={state.weather ?? "clear"} layer="over" /> : null}
         </svg>
         {figureUrl && !still ? (
-          // La figura del quiz, nell'angolo vuoto del disegno.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={figureUrl} alt="La figura del quiz" className={cx(a.sceneFigure, CORNER[scene.corner])} />
+          // La figura del quiz, nell'angolo vuoto del disegno, inquadrata sul disegno (piano 009).
+          <QuizFigure src={figureUrl} alt="La figura del quiz" className={cx(a.sceneFigure, CORNER[scene.corner])} />
         ) : null}
       </div>
 

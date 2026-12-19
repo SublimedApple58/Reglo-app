@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { SceneStill } from "@/components/aula-v2/Scene";
+import { QuizFigure, isCompositeFigure } from "./QuizFigure";
 import {
   salaApi,
   type TheoryBlock,
@@ -128,8 +129,7 @@ export function TopicGrid({
         >
           <span className={s.topicThumb}>
             {t.coverUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={t.coverUrl} alt="" />
+              <QuizFigure src={t.coverUrl} className={s.qfig} />
             ) : t.coverScene ? (
               <SceneStill sceneKey={t.coverScene} />
             ) : null}
@@ -183,17 +183,14 @@ function SignTile({ sign, onOpen }: { sign: SignBlock; onOpen?: (v: SignView) =>
   const body = (
     <>
       <span className={s.signImg}>
-        {sign.imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={sign.imageUrl} alt="" />
-        ) : null}
+        {sign.imageUrl ? <QuizFigure src={sign.imageUrl} className={s.qfig} /> : null}
       </span>
       <span className={s.signName}>{sign.name}</span>
     </>
   );
   if (!onOpen) {
     return (
-      <span className={s.sign} role="img" aria-label={sign.name}>
+      <span className={cx(s.sign, isCompositeFigure(sign.imageUrl) && s.signWide)} role="img" aria-label={sign.name}>
         {body}
       </span>
     );
@@ -201,7 +198,7 @@ function SignTile({ sign, onOpen }: { sign: SignBlock; onOpen?: (v: SignView) =>
   return (
     <button
       type="button"
-      className={cx(s.sign, s.signBtn)}
+      className={cx(s.sign, s.signBtn, isCompositeFigure(sign.imageUrl) && s.signWide)}
       onClick={() => onOpen({ name: sign.name, imageUrl: sign.imageUrl, explanation: sign.explanation })}
       data-testid="sala-sign"
     >
@@ -304,10 +301,7 @@ export function LessonBody({
 function FigureBlock({ b }: { b: ImageBlock & { imageUrl: string | null } }) {
   return (
     <figure className={s.figure}>
-      {b.imageUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={b.imageUrl} alt={b.caption ?? ""} />
-      ) : null}
+      {b.imageUrl ? <QuizFigure src={b.imageUrl} alt={b.caption ?? ""} className={s.qfig} /> : null}
       {b.caption ? <figcaption>{b.caption}</figcaption> : null}
     </figure>
   );
@@ -324,10 +318,7 @@ export function SignSheet({ sign, onClose }: { sign: SignView | null; onClose: (
       {v ? (
         <div className={s.signSheet}>
           <div className={s.signSheetTile}>
-            {v.imageUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={v.imageUrl} alt="" />
-            ) : null}
+            {v.imageUrl ? <QuizFigure src={v.imageUrl} className={s.qfig} /> : null}
           </div>
           <h2 className={s.section}>{v.name}</h2>
           {v.explanation ? <p className={s.signSheetText}>{v.explanation}</p> : null}

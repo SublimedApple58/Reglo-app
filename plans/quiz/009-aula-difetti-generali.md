@@ -21,11 +21,18 @@ I casi che richiedono di cambiare i dati di una scena si elencano per l'altro te
   - Nuovo componente `Pill`: la larghezza viene dal testo misurato e la pillola resta sempre dentro il quadro. Anche i pannelli dei segnali a bordo strada non escono più dal quadro.
   - Test `tests/unit/aula/scene-motion.test.ts`, su tutte le scene.
   - Catture con la build di produzione locale (`next start` :3637 con .env.staging e AUTH_TRUST_HOST): tavole vuote a fine scena da 50/77 a 0, etichette tagliate da 61 a 0, 0 errori in console. Fogli in `/tmp/hiro-anteprime/aula-lezioni/qa-generali/prima-dopo-NN.png`.
-- **In corso**: fase 2, già preparato e non committato: `lib/quiz/figure-trim.json`, `scripts/quiz/figure-trim.py`, `components/sala-quiz/QuizFigure.tsx`.
-- **Prossimo passo**: usare `QuizFigure` nelle caselle dei segnali e nelle figure della sala quiz (`Theory.tsx`) e di Aula (`SlideView.tsx` figure e schede, riquadro `sceneFigure` di `Scene.tsx`), aggiornare i selettori CSS `img` → `img, svg`; poi le miniature doppie e grigie.
+  - **Fase 1**: ricontrollato ch03 3 e ch21 14 (un passo in meno nelle catture «dopo»): erano artefatti di cattura. In entrambe le scene un passo cambia solo lo stato e dura 2,6 s, e lo script ripremeva «Avanti» troppo presto. Il motore non toglie il movimento a nessun passo, verificato su tutte le scene. Lo script ora aspetta 4,5 s prima di ripremere.
+  - **Fase 2** (figure e miniature):
+    - `QuizFigure` inquadra le GIF del ministero sul disegno, in sala quiz (caselle dei segnali, figure, foglio del segnale, miniature) e in Aula (figure delle slide, riquadro della figura nella scena).
+    - Figure composte (disegno sotto il 60% del GIF, 101 su 353): casella larga due colonne 5:3 in sala quiz e più larga in Aula.
+    - Il foglio del segnale toccato passa da 220 a 340 px.
+    - Miniature: `distinctTopicCovers` dà a ogni tema la prima figura non ancora usata nell'argomento, altrimenti la sua scena. Le miniature-scena senza `coverView` si stringono sul soggetto del passo (`autoCoverView` in `Scene.tsx`).
+- **In corso**: fase 2, controllo delle figure di Aula con le catture locali, poi commit.
+- **Prossimo passo**: fase 3 (5 difetti del motore segnalati da fase 7).
+- **Da passare a fase 7 (servono dati)**: ch17 «Traino di un veicolo in avaria» (figura 302 come «Sistemare il carico») e «Rimorchio: regole…» (070 come «Guidare con il rimorchio»). Hanno una sola figura e nessuna scena: serve una scena o una figura in più.
 - **Da verificare alla fase 4**: la correzione della coda (ch15 12) con una nuova build; «Riguarda» sotto il bordo dopo lo scorrimento dei passi di fase 7.
 - **Decisioni**:
   - la correzione sta nel motore (`SceneView` + `scene-motion.ts`), non nei dati;
   - le catture «prima» sono quelle del QA finale (`qa-finale/aula2`, staging);
   - il ritaglio del bianco delle GIF del ministero (tutte 250×250) si calcola una volta in `lib/quiz/figure-trim.json` da `scripts/quiz/figure-trim.py`, che legge solo le immagini di data/quiz-raw; la figura si inquadra con un SVG `viewBox`.
-- **File toccati**: `components/aula-v2/Scene.tsx`, `lib/aula/scene-motion.ts`, `tests/unit/aula/scene-motion.test.ts`.
+- **File toccati**: `components/aula-v2/Scene.tsx`, `lib/aula/scene-motion.ts`, `tests/unit/aula/scene-motion.test.ts`; fase 2: `components/sala-quiz/QuizFigure.tsx`, `components/sala-quiz/Theory.tsx`, `components/sala-quiz/sala.module.css`, `components/aula-v2/SlideView.tsx`, `components/aula-v2/aula.module.css`, `lib/quiz/figure-trim.json`, `scripts/quiz/figure-trim.py`, `lib/aula/topic-covers.ts`, `lib/autoscuole/quiz-theory-service.ts`, `tests/unit/aula/topic-covers.test.ts`.

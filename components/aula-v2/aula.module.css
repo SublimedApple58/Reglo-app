@@ -761,7 +761,8 @@
   display: grid;
   place-items: center;
 }
-.slideImg img {
+.slideImg img,
+.slideImg svg.qfig {
   max-width: 78%;
   max-height: 78%;
   object-fit: contain;
@@ -4331,3 +4332,34 @@
   100% { transform: scaleY(1); }
 }
 
+
+/* Figura del ministero inquadrata sul disegno (piano 009): l'SVG non ha una
+   misura sua, sta fisso dentro la casella e non ne decide l'altezza. */
+.slideImg > div {
+  position: relative;
+}
+.slideImg svg.qfig {
+  position: absolute;
+  inset: 11%;
+  width: 78%;
+  height: 78%;
+}
+svg.sceneFigure {
+  padding: 1.2%;
+  box-sizing: border-box;
+}
+/* Segnale col pannello o figura A/B (piano 009): la casella cresce più delle
+   altre e la figura la riempie, così pannelli e scritte si leggono. */
+.slideImgWide {
+  flex-grow: 1.7;
+  max-width: 48cqw;
+}
+.slideImgWide svg.qfig {
+  inset: 5%;
+  width: 90%;
+  height: 90%;
+}
+/* Accanto alle caselle larghe, quelle normali non si stringono fino a mandare a capo la didascalia. */
+.slideImg:not(.slideImgWide) {
+  min-width: min(16cqw, 100%);
+}

@@ -98,3 +98,29 @@ export function topicCoverScene(chapterNumber: number, slug: string): string | n
 
 /** Per i test: le scelte fatte a mano. */
 export const chosenTopicCovers = () => CHOSEN;
+
+/**
+ * Piano 009, fase 2 — miniature mai doppie nello stesso argomento. I temi, in
+ * ordine, prendono come miniatura la prima figura del loro contenuto che
+ * nessun tema precedente usa già; se tutte le loro figure sono già usate, la
+ * loro scena (`scene(slug)`), e solo se manca anche quella la prima figura.
+ * Restituisce la figura scelta per tema (null = si usa la scena).
+ */
+export function distinctTopicCovers(
+  topics: { id: string; slug: string; figures: string[] }[],
+  scene: (slug: string) => string | null,
+): Map<string, string | null> {
+  const used = new Set<string>();
+  const out = new Map<string, string | null>();
+  for (const t of topics) {
+    if (topicCoverOverride(t.slug) || !t.figures.length) {
+      out.set(t.id, null);
+      continue;
+    }
+    const free = t.figures.find((f) => !used.has(f));
+    const pick = free ?? (scene(t.slug) ? null : t.figures[0]);
+    if (pick) used.add(pick);
+    out.set(t.id, pick);
+  }
+  return out;
+}

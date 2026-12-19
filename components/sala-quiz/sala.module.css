@@ -1440,7 +1440,8 @@
   place-items: center;
   overflow: hidden;
 }
-.topicThumb img {
+.topicThumb img,
+.topicThumb .qfig {
   width: 72px;
   height: 72px;
   object-fit: contain;
@@ -1589,7 +1590,8 @@
   display: grid;
   place-items: center;
 }
-.signImg img {
+.signImg img,
+.signImg .qfig {
   width: 70%;
   height: 70%;
   object-fit: contain;
@@ -1602,7 +1604,8 @@
   font-weight: 500;
   color: var(--ink);
 }
-.figure img {
+.figure img,
+.figure .qfig {
   display: block;
   max-width: min(100%, 420px);
   max-height: 320px;
@@ -1943,15 +1946,17 @@
   text-align: left;
 }
 .signSheetTile {
-  width: 220px;
-  height: 220px;
+  /* Il segnale toccato è l'ingrandimento: abbastanza grande da leggere pannelli e scritte (piano 009). */
+  width: min(340px, 100%);
+  aspect-ratio: 1;
   margin: 0 auto 28px;
   border-radius: 18px;
   background: #f7f7f7;
   display: grid;
   place-items: center;
 }
-.signSheetTile img {
+.signSheetTile img,
+.signSheetTile .qfig {
   width: 72%;
   height: 72%;
   object-fit: contain;
@@ -2124,4 +2129,28 @@
     white-space: nowrap;
     font-size: 16px;
   }
+}
+
+/* Figura del ministero inquadrata sul disegno (piano 009): SVG col riquadro
+   utile come viewBox. Nelle figure del testo l'altezza segue le proporzioni. */
+.figure svg.qfig {
+  width: min(100%, 420px);
+  height: auto;
+  background: #fff;
+}
+/* Segnale col pannello o figura A/B (piano 009): casella larga due colonne,
+   più bassa che larga, così pannelli e scritte si leggono. */
+.signWide {
+  grid-column: span 2;
+}
+.signWide .signImg {
+  aspect-ratio: 5 / 3;
+  position: relative;
+}
+/* La figura sta dentro la casella, non ne decide l'altezza. */
+.signWide .signImg .qfig {
+  position: absolute;
+  inset: 7%;
+  width: 86%;
+  height: 86%;
 }

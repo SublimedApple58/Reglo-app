@@ -1,5 +1,6 @@
 "use client";
 
+import { QuizFigure, isCompositeFigure } from "@/components/sala-quiz/QuizFigure";
 import { useEffect, useState, type ReactNode } from "react";
 import type { SlideBlock } from "@/lib/aula/slides";
 import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
@@ -275,12 +276,9 @@ export function SlideView({
       {images.length ? (
         <div className={a.slideImgs}>
           {images.map((im, i) => (
-            <figure key={i} className={cx(a.slideImg, a.inPop)} style={k(1 + texts.length + i)}>
+            <figure key={i} className={cx(a.slideImg, a.inPop, isCompositeFigure(assets.images[im.r2Key]) && a.slideImgWide)} style={k(1 + texts.length + i)}>
               <div>
-                {assets.images[im.r2Key] ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={assets.images[im.r2Key]!} alt={im.caption ?? ""} />
-                ) : null}
+                {assets.images[im.r2Key] ? <QuizFigure src={assets.images[im.r2Key]!} alt={im.caption ?? ""} className={a.qfig} /> : null}
               </div>
               {im.caption ? <figcaption>{im.caption}</figcaption> : null}
             </figure>
@@ -407,12 +405,9 @@ function LessonSlide({
       {slide.figures.length ? (
         <div className={cx(a.slideImgs, a.lessonImgs)}>
           {slide.figures.map((f, i) => (
-            <figure key={f.r2Key} className={cx(a.slideImg, a.inPop)} style={k(2 + i)}>
+            <figure key={f.r2Key} className={cx(a.slideImg, a.inPop, isCompositeFigure(assets.images[f.r2Key]) && a.slideImgWide)} style={k(2 + i)}>
               <div>
-                {assets.images[f.r2Key] ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={assets.images[f.r2Key]!} alt="" />
-                ) : null}
+                {assets.images[f.r2Key] ? <QuizFigure src={assets.images[f.r2Key]!} className={a.qfig} /> : null}
               </div>
               <figcaption>{f.name}</figcaption>
             </figure>

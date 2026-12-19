@@ -68,3 +68,34 @@ describe("miniature diverse nello stesso argomento (18–25)", () => {
     });
   }
 });
+
+/** Piano 009, fase 2: nello stesso argomento due temi non hanno mai la stessa miniatura. */
+describe("miniature mai doppie (regola generale)", () => {
+  // Importata qui per non toccare gli import in cima al file.
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { distinctTopicCovers } = require("@/lib/aula/topic-covers") as typeof import("@/lib/aula/topic-covers");
+  it("il secondo tema con la stessa prima figura prende la sua figura successiva", () => {
+    const out = distinctTopicCovers(
+      [
+        { id: "a", slug: "a", figures: ["quiz/images/1.gif", "quiz/images/2.gif"] },
+        { id: "b", slug: "b", figures: ["quiz/images/1.gif", "quiz/images/3.gif"] },
+      ],
+      () => null,
+    );
+    expect(out.get("a")).toBe("quiz/images/1.gif");
+    expect(out.get("b")).toBe("quiz/images/3.gif");
+  });
+  it("se tutte le sue figure sono già usate passa alla sua scena, altrimenti tiene la prima", () => {
+    const topics = [
+      { id: "a", slug: "a", figures: ["quiz/images/1.gif"] },
+      { id: "b", slug: "b", figures: ["quiz/images/1.gif"] },
+      { id: "c", slug: "c", figures: ["quiz/images/1.gif"] },
+    ];
+    const out = distinctTopicCovers(topics, (slug) => (slug === "b" ? "scena:x" : null));
+    expect(out.get("b")).toBeNull();
+    expect(out.get("c")).toBe("quiz/images/1.gif");
+  });
+  it("i temi senza figure usano la scena", () => {
+    expect(distinctTopicCovers([{ id: "a", slug: "a", figures: [] }], () => "scena:x").get("a")).toBeNull();
+  });
+});
