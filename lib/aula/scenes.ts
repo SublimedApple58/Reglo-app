@@ -29,6 +29,7 @@ import { SCENES_18, SCENES_18_REAR } from "@/lib/aula/scene-data-18";
 import { SCENES_19 } from "@/lib/aula/scene-data-19";
 import { SCENES_20 } from "@/lib/aula/scene-data-20";
 import { SCENES_21 } from "@/lib/aula/scene-data-21";
+import { SCENES_22 } from "@/lib/aula/scene-data-22";
 import { SCENES_COVERS } from "@/lib/aula/scene-data-covers";
 
 export type SceneColor = "red" | "blue" | "yellow" | "green" | "black" | "white";
@@ -168,6 +169,8 @@ export type Board =
   | { kind: "seat"; child?: boolean; labels: SceneLabel[] }
   /** Il motociclista visto di fronte (argomento 19): `on.helmet`, `on.jacket`, `on.gloves`, `on.boots`. */
   | { kind: "rider"; labels: SceneLabel[] }
+  /** Il ferito disteso visto di lato (argomento 22, primo soccorso): `on` = legsUp, blanket, seated, wound, gauze, press, check, breath. */
+  | { kind: "patient"; labels: SceneLabel[] }
   /**
    * La patente vista di fronte (argomento 20), oppure i documenti del veicolo
    * (`view: "documents"`). Stato `on`: `cat:<categoria>` evidenzia la
@@ -234,6 +237,8 @@ export type SceneSpec = {
   cover?: number;
   /** Inquadratura della miniatura (viewBox SVG «x y w h»), per stringere sul dettaglio che conta. */
   coverView?: string;
+  /** La scena finisce con i veicoli fermi (es. l'auto che si ferma nella piazzola): l'ultimo movimento può avere `stopAt`. */
+  endStopped?: boolean;
 };
 
 /** Veicolo pronto da disegnare: tracciato e punti notevoli calcolati. */
@@ -291,7 +296,7 @@ export function buildScene(spec: SceneSpec): Scene {
         ? emptyCorner(board.arms)
         : board.kind === "round"
           ? "br"
-          : board.kind === "road" || board.kind === "rear" || board.kind === "seat" || board.kind === "rider" || board.kind === "licence" || board.kind === "speedo"
+          : board.kind === "road" || board.kind === "rear" || board.kind === "seat" || board.kind === "rider" || board.kind === "patient" || board.kind === "licence" || board.kind === "speedo"
             ? "tl"
             : board.kind === "plan"
               ? (board.corner ?? "tl")
@@ -299,7 +304,7 @@ export function buildScene(spec: SceneSpec): Scene {
   };
 }
 
-const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5, ...SCENES_6, ...SCENES_7, ...SCENES_8, ...SCENES_9, ...SCENES_18, ...SCENES_18_REAR, ...SCENES_19, ...SCENES_20, ...SCENES_21, ...SCENES_COVERS];
+const ALL: SceneSpec[] = [...SCENES_14, ...SCENES_2, ...SCENES_11, ...SCENES_2_NEW, ...SCENES_1, ...SCENES_3, ...SCENES_4, ...SCENES_5, ...SCENES_6, ...SCENES_7, ...SCENES_8, ...SCENES_9, ...SCENES_18, ...SCENES_18_REAR, ...SCENES_19, ...SCENES_20, ...SCENES_21, ...SCENES_22, ...SCENES_COVERS];
 /** Chiave della scena: la figura del quiz, o `scena:<id>` per quelle legate a un paragrafo. */
 export const sceneKey = (s: SceneSpec) => (s.anchor || s.coverOnly ? `scena:${s.id}` : `quiz/images/${s.id}.gif`);
 const BY_KEY: Record<string, SceneSpec> = Object.fromEntries(ALL.map((s) => [sceneKey(s), s]));

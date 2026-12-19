@@ -1,0 +1,142 @@
+{
+  "topicSlug": "alcol-e-guida",
+  "chapterNumber": 22,
+  "title": "Alcol e guida",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 186 e 186-bis (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.2 e parte II; domande ministeriali dei codici 22002, 22006, 22020 per gli effetti dell'alcol e i tempi di smaltimento, che le fonti non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II parte II",
+      "quote": "tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), rimanendo così nel pieno possesso di tutte le facoltà necessarie per garantire la sicurezza della guida"
+    },
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.2",
+      "quote": "cambiamenti nel comportamento al volante indotti da alcool, droghe, medicinali, stati d'animo e affaticamento"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "al-fattori",
+      "text": "Chi guida un veicolo a motore deve in ogni momento possedere i comportamenti che gli permettono di tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), restando nel pieno possesso delle facoltà necessarie per la sicurezza della guida.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II parte II",
+      "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze, capacità e comportamenti … in modo da poter: … tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), rimanendo così nel pieno possesso di tutte le facoltà necessarie per garantire la sicurezza della guida"
+    },
+    {
+      "id": "al-divieto",
+      "text": "È vietato guidare in stato di ebbrezza in conseguenza dell'uso di bevande alcoliche.",
+      "source": "cds-art-186",
+      "ref": "art. 186 c. 1",
+      "quote": "È vietato guidare in stato di ebbrezza in conseguenza dell'uso di bevande alcoliche."
+    },
+    {
+      "id": "al-chiunque",
+      "text": "Chiunque guida in stato di ebbrezza è punito, se il fatto non costituisce un reato più grave.",
+      "source": "cds-art-186",
+      "ref": "art. 186 c. 2",
+      "quote": "Chiunque guida in stato di ebbrezza è punito, ove il fatto non costituisca più grave reato"
+    },
+    {
+      "id": "al-soglia",
+      "text": "Se dall'accertamento risulta un tasso alcolemico superiore a 0,5 grammi per litro, l'interessato è considerato in stato di ebbrezza ai fini delle sanzioni.",
+      "source": "cds-art-186",
+      "ref": "art. 186 c. 6",
+      "quote": "Qualora dall'accertamento di cui ai commi 4 o 5 risulti un valore corrispondente ad un tasso alcoolemico superiore a 0,5 grammi per litro (g/l), l'interessato è considerato in stato di ebbrezza ai fini dell'applicazione delle sanzioni di cui al comma 2."
+    },
+    {
+      "id": "al-fascia-bassa",
+      "text": "Chi guida in stato di ebbrezza con un tasso alcolemico superiore a 0,5 e non superiore a 0,8 g/l, se il fatto non costituisce un reato più grave, è punito con una sanzione amministrativa pecuniaria e con la sospensione della patente da tre a sei mesi.",
+      "source": "cds-art-186",
+      "ref": "art. 186 c. 2 lett. a",
+      "quote": "Chiunque guida in stato di ebbrezza è punito, ove il fatto non costituisca più grave reato: … con la sanzione amministrativa del pagamento di una somma … tasso alcolemico superiore a 0,5 e non superiore a 0,8 grammi per litro (g/l). All'accertamento della violazione consegue la sanzione amministrativa accessoria della sospensione della patente di guida da tre a sei mesi"
+    },
+    {
+      "id": "al-arresto",
+      "text": "Chi guida in stato di ebbrezza con un tasso alcolemico superiore a 0,8 e non superiore a 1,5 g/l, se il fatto non costituisce un reato più grave, è punito con l'ammenda e l'arresto fino a sei mesi, e la patente è sospesa da sei mesi a un anno.",
+      "source": "cds-art-186",
+      "ref": "art. 186 c. 2 lett. b",
+      "quote": "Chiunque guida in stato di ebbrezza è punito, ove il fatto non costituisca più grave reato: … b) con l'ammenda da euro 800 a euro 3.200 e l'arresto fino a sei mesi, qualora sia stato accertato un valore corrispondente ad un tasso alcolemico superiore a 0,8 e non superiore a 1,5 grammi per litro (g/l). All'accertamento del reato consegue in ogni caso la sanzione amministrativa accessoria della sospensione della patente di guida da sei mesi ad un anno"
+    },
+    {
+      "id": "al-arresto-alto",
+      "text": "Chi guida in stato di ebbrezza con un tasso alcolemico superiore a 1,5 g/l, se il fatto non costituisce un reato più grave, è punito con l'ammenda e l'arresto da sei mesi a un anno, e la patente è sospesa da uno a due anni.",
+      "source": "cds-art-186",
+      "ref": "art. 186 c. 2 lett. c",
+      "quote": "Chiunque guida in stato di ebbrezza è punito, ove il fatto non costituisca più grave reato: … c) con l'ammenda da euro 1.500 a euro 6.000, l'arresto da sei mesi ad un anno, qualora sia stato accertato un valore corrispondente ad un tasso alcolemico superiore a 1,5 grammi per litro (g/l). … All'accertamento del reato consegue in ogni caso la sanzione amministrativa accessoria della sospensione della patente di guida da uno a due anni."
+    },
+    {
+      "id": "al-neopatentati",
+      "text": "È vietato guidare dopo aver assunto bevande alcoliche e sotto l'influenza di queste per i conducenti con meno di ventuno anni e per quelli nei primi tre anni dal conseguimento della patente B.",
+      "source": "cds-art-186-bis",
+      "ref": "art. 186-bis c. 1 lett. a",
+      "quote": "È vietato guidare dopo aver assunto bevande alcoliche e sotto l'influenza di queste per: a) i conducenti di età inferiore a ventuno anni e i conducenti nei primi tre anni dal conseguimento della patente di guida di categoria B"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "L'alcol cambia il modo in cui guidi molto prima che tu te ne accorga. Per questo devi sempre tenere conto di quanto hai bevuto prima di metterti al volante, come della stanchezza o di un problema alla vista."
+    },
+    {
+      "type": "heading",
+      "text": "Cosa ti fa l'alcol"
+    },
+    {
+      "type": "text",
+      "text": "All'inizio ti mette allegria: è l'euforia, e porta con sé eccitazione e imprudenza. Sottovaluti il pericolo e osi di più. Intanto i riflessi rallentano: quando serve frenare reagisci più tardi, non più in fretta."
+    },
+    {
+      "type": "text",
+      "text": "Poi l'attenzione cala, fai fatica a concentrarti e può arrivare la sonnolenza. L'alcol non cancella la stanchezza, non ti rende più vigile, non migliora la vista e non rende la guida più sicura o meno noiosa: ti fa solo sentire più bravo di quanto sei."
+    },
+    {
+      "type": "text",
+      "text": "Lo stesso vale per un forte stato d'animo: se sei arrabbiato o sconvolto, meglio non guidare."
+    },
+    {
+      "type": "heading",
+      "text": "Quanto ci mette a passare"
+    },
+    {
+      "type": "text",
+      "text": "Se hai bevuto troppo servono alcune ore perché l'alcol venga smaltito. Il caffè amaro o i cibi salati non accelerano niente. Se hai preso anche dei farmaci il recupero è ancora più lento. L'unica cosa che funziona è aspettare, oppure farti accompagnare da chi non ha bevuto."
+    },
+    {
+      "type": "heading",
+      "text": "Limiti e sanzioni"
+    },
+    {
+      "type": "text",
+      "text": "È vietato guidare in stato di ebbrezza, e per la legge lo sei quando il tasso alcolemico supera 0,5 grammi per litro. Tra 0,5 e 0,8 paghi una multa e la patente è sospesa da tre a sei mesi."
+    },
+    {
+      "type": "text",
+      "text": "Sopra 0,8 si rischia l'arresto: fino a sei mesi tra 0,8 e 1,5, da sei mesi a un anno sopra 1,5, oltre all'ammenda e a una sospensione della patente più lunga."
+    },
+    {
+      "type": "text",
+      "text": "Se hai meno di 21 anni o hai la patente B da meno di tre anni il limite è zero: dopo aver bevuto, e finché ne senti l'effetto, non guidi."
+    },
+    {
+      "type": "text",
+      "text": "La legge punisce «chiunque guida» in stato di ebbrezza, non solo chi guida l'auto: non pensare che in bicicletta, dopo aver bevuto troppo, nessuno possa sanzionarti."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "L'alcol rallenta i riflessi, abbassa l'attenzione e fa sottovalutare il pericolo: non ti rende più vigile né più sicuro.",
+        "Per smaltirlo servono ore: caffè amaro e cibi salati non aiutano.",
+        "Sopra 0,8 g/l si rischia l'arresto.",
+        "Meno di 21 anni o patente B da meno di tre anni: zero alcol."
+      ]
+    }
+  ]
+}

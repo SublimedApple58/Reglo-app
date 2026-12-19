@@ -1,0 +1,129 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "alcol-e-guida",
+  "checkedAt": "2026-12-19T00:15:44.491Z",
+  "blocksHash": "0f620da3188c33a957bb3385e5c838eb7f5f549daddf8d5f35747982ff9c0142",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 19,
+    "total": 19,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 10,
+    "total": 10,
+    "items": [
+      {
+        "index": 1000,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II parte II",
+        "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze, capacità e comportamenti … in modo da poter: … tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), rimanendo così nel pieno possesso di tutte le facoltà necessarie per garantire la sicurezza della guida",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true,
+        "claim": "al-fattori"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-186",
+        "ref": "art. 186 c. 1",
+        "quote": "È vietato guidare in stato di ebbrezza in conseguenza dell'uso di bevande alcoliche.",
+        "textHash": "096c9fb81ecc5ff5a13ad4e8132e5965a01eb188822ff874a1e60534a060ec68",
+        "found": true,
+        "claim": "al-divieto"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-186",
+        "ref": "art. 186 c. 2",
+        "quote": "Chiunque guida in stato di ebbrezza è punito, ove il fatto non costituisca più grave reato",
+        "textHash": "096c9fb81ecc5ff5a13ad4e8132e5965a01eb188822ff874a1e60534a060ec68",
+        "found": true,
+        "claim": "al-chiunque"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-186",
+        "ref": "art. 186 c. 6",
+        "quote": "Qualora dall'accertamento di cui ai commi 4 o 5 risulti un valore corrispondente ad un tasso alcoolemico superiore a 0,5 grammi per litro (g/l), l'interessato è considerato in stato di ebbrezza ai fini dell'applicazione delle sanzioni di cui al comma 2.",
+        "textHash": "096c9fb81ecc5ff5a13ad4e8132e5965a01eb188822ff874a1e60534a060ec68",
+        "found": true,
+        "claim": "al-soglia"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-186",
+        "ref": "art. 186 c. 2 lett. a",
+        "quote": "Chiunque guida in stato di ebbrezza è punito, ove il fatto non costituisca più grave reato: … con la sanzione amministrativa del pagamento di una somma … tasso alcolemico superiore a 0,5 e non superiore a 0,8 grammi per litro (g/l). All'accertamento della violazione consegue la sanzione amministrativa accessoria della sospensione della patente di guida da tre a sei mesi",
+        "textHash": "096c9fb81ecc5ff5a13ad4e8132e5965a01eb188822ff874a1e60534a060ec68",
+        "found": true,
+        "claim": "al-fascia-bassa"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-186",
+        "ref": "art. 186 c. 2 lett. b",
+        "quote": "Chiunque guida in stato di ebbrezza è punito, ove il fatto non costituisca più grave reato: … b) con l'ammenda da euro 800 a euro 3.200 e l'arresto fino a sei mesi, qualora sia stato accertato un valore corrispondente ad un tasso alcolemico superiore a 0,8 e non superiore a 1,5 grammi per litro (g/l). All'accertamento del reato consegue in ogni caso la sanzione amministrativa accessoria della sospensione della patente di guida da sei mesi ad un anno",
+        "textHash": "096c9fb81ecc5ff5a13ad4e8132e5965a01eb188822ff874a1e60534a060ec68",
+        "found": true,
+        "claim": "al-arresto"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-186",
+        "ref": "art. 186 c. 2 lett. c",
+        "quote": "Chiunque guida in stato di ebbrezza è punito, ove il fatto non costituisca più grave reato: … c) con l'ammenda da euro 1.500 a euro 6.000, l'arresto da sei mesi ad un anno, qualora sia stato accertato un valore corrispondente ad un tasso alcolemico superiore a 1,5 grammi per litro (g/l). … All'accertamento del reato consegue in ogni caso la sanzione amministrativa accessoria della sospensione della patente di guida da uno a due anni.",
+        "textHash": "096c9fb81ecc5ff5a13ad4e8132e5965a01eb188822ff874a1e60534a060ec68",
+        "found": true,
+        "claim": "al-arresto-alto"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-186-bis",
+        "ref": "art. 186-bis c. 1 lett. a",
+        "quote": "È vietato guidare dopo aver assunto bevande alcoliche e sotto l'influenza di queste per: a) i conducenti di età inferiore a ventuno anni e i conducenti nei primi tre anni dal conseguimento della patente di guida di categoria B",
+        "textHash": "d02b953400a3018d2d9da973d5d0837fee4d27110e12ead7bf3d423aab64e7cf",
+        "found": true,
+        "claim": "al-neopatentati"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II parte II",
+        "quote": "tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), rimanendo così nel pieno possesso di tutte le facoltà necessarie per garantire la sicurezza della guida",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.2",
+        "quote": "cambiamenti nel comportamento al volante indotti da alcool, droghe, medicinali, stati d'animo e affaticamento",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 8,
+    "total": 8,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 10062,
+    "outputTokens": 1740,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0778
+  }
+}

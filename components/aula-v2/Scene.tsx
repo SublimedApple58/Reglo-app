@@ -697,6 +697,65 @@ function Rider({ board, shown, state }: { board: Extract<Board, { kind: "rider" 
 }
 
 /** Cartello del limite di velocità: disco bianco, corona rossa, numero nero. */
+/**
+ * Il ferito disteso a terra, visto di lato, testa a sinistra (argomento 22).
+ * Le posizioni cambiano ruotando busto e gambe attorno all'anca, senza
+ * scatti: gambe sollevate su un appoggio (shock), busto sollevato contro uno
+ * zaino (trauma al torace). Sopra, a seconda dello stato: coperta, ferita
+ * col tampone e la mano che preme, la mano sul petto che sente il respiro.
+ */
+function Patient({ board, shown, state }: { board: Extract<Board, { kind: "patient" }>; shown: number; state: SceneState }) {
+  const on = state.on ?? {};
+  const fade = (k: string) => cx(a.riderGear, on[k] && a.riderGearOn);
+  return (
+    <>
+      <rect x={0} y={700} width={1000} height={300} className={a.sceneRoad} />
+      {/* Appoggi: sotto i piedi (gambe sollevate) e dietro la schiena (semiseduto). */}
+      <g className={fade("legsUp")}>
+        <rect x={790} y={600} width={120} height={100} rx={18} className={a.patientProp} />
+      </g>
+      <g className={fade("seated")}>
+        <path d="M300 700 L540 700 L540 690 Q420 520 330 540 Z" className={a.patientProp} />
+      </g>
+      {/* Gambe: ruotano attorno all'anca. */}
+      <g className={a.patientPart} style={{ transform: `rotate(${on.legsUp ? -14 : 0}deg)`, transformOrigin: "560px 650px" }}>
+        <path d="M560 650 L870 662" className={a.seatLimb} style={{ strokeWidth: 58 }} />
+        <rect x={858} y={612} width={34} height={70} rx={14} className={a.seatBody} />
+        <g className={fade("wound")}>
+          <ellipse cx={700} cy={640} rx={30} ry={14} className={a.patientWound} />
+        </g>
+        <g className={fade("gauze")}>
+          <rect x={662} y={620} width={78} height={34} rx={8} className={a.patientGauze} />
+        </g>
+        <g className={fade("blanket")}>
+          <path d="M560 612 H880 Q900 640 880 694 H560 Z" className={a.patientBlanket} />
+        </g>
+      </g>
+      {/* Busto, braccio e testa: si sollevano attorno all'anca. */}
+      <g className={a.patientPart} style={{ transform: `rotate(${on.seated ? 34 : 0}deg)`, transformOrigin: "560px 650px" }}>
+        <g className={cx(on.breath && a.patientBreath)} style={{ transformOrigin: "430px 694px" }}>
+          <rect x={290} y={606} width={290} height={88} rx={42} className={a.seatBody} />
+        </g>
+        <path d="M330 640 L520 676" className={a.seatLimb} style={{ strokeWidth: 38 }} />
+        <circle cx={236} cy={636} r={54} className={a.seatBody} />
+        <g className={fade("blanket")}>
+          <path d="M300 606 H570 V694 H300 Q284 650 300 606 Z" className={a.patientBlanket} />
+        </g>
+      </g>
+      {/* La mano di chi soccorre: preme sul tampone, o sente il respiro sul petto. */}
+      <g className={fade("press")}>
+        <path d="M720 260 L702 590" className={a.patientHelper} />
+        <rect x={668} y={570} width={70} height={46} rx={20} className={a.patientHand} />
+      </g>
+      <g className={fade("check")}>
+        <path d="M520 250 L506 578" className={a.patientHelper} />
+        <rect x={472} y={560} width={70} height={44} rx={20} className={a.patientHand} />
+      </g>
+      <Labels labels={board.labels} shown={shown} />
+    </>
+  );
+}
+
 function LimitSign({ x, y, r, n }: { x: number; y: number; r: number; n: number }) {
   return (
     <g transform={`translate(${x} ${y})`}>
@@ -1218,6 +1277,7 @@ export function SceneView({
           {board.kind === "rear" ? <Rear board={board} shown={shown} state={state} /> : null}
           {board.kind === "seat" ? <Seat board={board} shown={shown} state={state} /> : null}
           {board.kind === "rider" ? <Rider board={board} shown={shown} state={state} /> : null}
+          {board.kind === "patient" ? <Patient board={board} shown={shown} state={state} /> : null}
           {board.kind === "licence" ? <Licence board={board} shown={shown} state={state} /> : null}
           {board.kind === "speedo" ? <Speedo board={board} shown={shown} state={state} /> : null}
 

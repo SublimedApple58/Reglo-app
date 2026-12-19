@@ -4137,3 +4137,46 @@
   stroke-width: 4;
   stroke-linecap: round;
 }
+
+/* Argomento 22: il ferito disteso. Busto e gambe ruotano senza scatti. */
+.patientPart {
+  transition: transform 900ms var(--ease);
+}
+.patientProp {
+  fill: #e4e0dc;
+  stroke: #c4beb8;
+  stroke-width: 3;
+}
+.patientBlanket {
+  fill: #8a8580;
+  opacity: 0.92;
+}
+.patientWound {
+  fill: #d8382b;
+}
+.patientGauze {
+  fill: #fff;
+  stroke: #d6d6d6;
+  stroke-width: 3;
+}
+.patientHelper {
+  fill: none;
+  stroke: #57534e;
+  stroke-width: 44;
+  stroke-linecap: round;
+}
+.patientHand {
+  fill: #a8a29e;
+}
+.patientBreath {
+  animation: patientBreath 2.6s var(--ease) infinite;
+}
+@keyframes patientBreath {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  45% {
+    transform: scaleY(1.09);
+  }
+}

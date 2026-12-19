@@ -68,7 +68,7 @@ describe("scene delle figure", () => {
     const last = new Map<string, boolean>();
     for (const step of scene.steps) for (const id of stepCars(step)) last.set(id, step.stopAt !== undefined);
     // Il pallone (argomento 11) finisce con le auto ferme: la lezione si chiude lì («puoi fermarti»).
-    if (spec.board.kind !== "street") for (const [, stopped] of last) expect(stopped).toBe(false);
+    if (spec.board.kind !== "street" && !spec.endStopped) for (const [, stopped] of last) expect(stopped).toBe(false);
   });
 
   it("sceneFor cerca per chiave della figura", () => {

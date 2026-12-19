@@ -1,0 +1,90 @@
+{
+  "topicSlug": "stanchezza-e-lenti",
+  "chapterNumber": 22,
+  "title": "Stanchezza, occhiali e lenti",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 141 e 149 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.2 e parte II; domande ministeriali dei codici 22001, 22021 per la sosta in caso di stanchezza e per l'obbligo di lenti indicato sulla patente (codice 01), che le fonti salvate non contengono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II parte II",
+      "quote": "tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), rimanendo così nel pieno possesso di tutte le facoltà necessarie per garantire la sicurezza della guida"
+    },
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.2",
+      "quote": "cambiamenti nel comportamento al volante indotti da alcool, droghe, medicinali, stati d'animo e affaticamento"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sl-fattori",
+      "text": "Chi guida un veicolo a motore deve in ogni momento possedere i comportamenti che gli permettono di tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), restando nel pieno possesso delle facoltà necessarie per la sicurezza della guida.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II parte II",
+      "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze, capacità e comportamenti … in modo da poter: … tenere conto di tutti i fattori che possono influenzare il comportamento al volante (alcool, stanchezza, disturbi della vista, ecc.), rimanendo così nel pieno possesso di tutte le facoltà necessarie per garantire la sicurezza della guida"
+    },
+    {
+      "id": "sl-controllo",
+      "text": "Il conducente deve conservare il controllo del proprio veicolo ed essere in grado di compiere le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo entro i limiti del suo campo di visibilità e davanti a qualsiasi ostacolo prevedibile.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
+    },
+    {
+      "id": "sl-distanza",
+      "text": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale da garantire in ogni caso l'arresto tempestivo e da evitare collisioni.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Per guidare bene devi essere nel pieno delle tue forze e tenere conto di tutto ciò che può cambiare il tuo modo di guidare. Due cose contano più di quanto pensi: la stanchezza e la vista."
+    },
+    {
+      "type": "heading",
+      "text": "Se sei stanco"
+    },
+    {
+      "type": "text",
+      "text": "La stanchezza arriva piano: sbadigli, palpebre pesanti, fai fatica a restare nella corsia e reagisci più tardi. Ma devi restare in grado di controllare l'auto e di fermarti in tempo davanti a un ostacolo."
+    },
+    {
+      "type": "text",
+      "text": "Quando senti questi segni, raggiungi la prima piazzola di sosta e riposa. Abbassare il finestrino o alzare la musica non basta: serve una pausa vera."
+    },
+    {
+      "type": "text",
+      "text": "Non avvicinarti al veicolo che ti precede per farti guidare dalle sue luci: è proprio il contrario di quello che serve. Devi tenere una distanza di sicurezza che ti permetta di fermarti in tempo senza tamponarlo, e da stanco ti serve più spazio, non meno."
+    },
+    {
+      "type": "heading",
+      "text": "Occhiali e lenti"
+    },
+    {
+      "type": "text",
+      "text": "Se alla visita medica risulta che ti servono gli occhiali o le lenti a contatto, la patente lo riporta, per esteso oppure con il codice armonizzato 01. Da quel momento li porti ogni volta che guidi."
+    },
+    {
+      "type": "text",
+      "text": "Non dipende da quante diottrie hai, né dall'ora, né dal tempo, né dalla strada: con il codice 01 li usi di giorno e di notte, con il sole e con la nebbia, in città come in autostrada."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Segni di stanchezza: fermati nella prima piazzola di sosta e riposa.",
+        "Da stanco non stare attaccato a chi ti precede: tieni la distanza di sicurezza.",
+        "Codice 01 sulla patente: occhiali o lenti ogni volta che guidi, non solo di notte, con poca visibilità o in autostrada."
+      ]
+    }
+  ]
+}
