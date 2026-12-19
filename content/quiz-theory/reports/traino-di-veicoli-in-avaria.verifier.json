@@ -1,0 +1,112 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:12:56.535Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 14243,
+    "outputTokens": 1755,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0766
+  },
+  "answers": [
+    {
+      "id": 96626,
+      "answer": "V",
+      "evidence": "Un veicolo traina un solo veicolo, e ne viene trainato da uno solo, salvo i trasporti eccezionali."
+    },
+    {
+      "id": 96627,
+      "answer": "V",
+      "evidence": "perché è in avaria o le manca un organo essenziale, un altro autoveicolo la può trainare fino a un posto sicuro"
+    },
+    {
+      "id": 96628,
+      "answer": "V",
+      "evidence": "Il collegamento deve essere solido: fune, catena, cavo o barra rigida. E deve essere segnalato"
+    },
+    {
+      "id": 96629,
+      "answer": "V",
+      "evidence": "E deve essere segnalato, così gli altri lo vedono bene"
+    },
+    {
+      "id": 96630,
+      "answer": "V",
+      "evidence": "Chi traina senza un collegamento solido perde 2 punti dalla patente."
+    },
+    {
+      "id": 96631,
+      "answer": "F",
+      "evidence": "In autostrada, anche sulle rampe e nelle aree di servizio, è vietato trainare veicoli che non siano rimorchi, qualunque sia il motivo del guasto."
+    },
+    {
+      "id": 96632,
+      "answer": "F",
+      "evidence": "se non puoi segnalarlo, non trainare"
+    },
+    {
+      "id": 96634,
+      "answer": "F",
+      "evidence": "Chi traina senza un collegamento solido perde 2 punti dalla patente."
+    },
+    {
+      "id": 96708,
+      "answer": "V",
+      "evidence": "lo sterzo non si blocca, ma è più duro e girarlo costa fatica"
+    },
+    {
+      "id": 96716,
+      "answer": "F",
+      "evidence": "Per l'auto che traina non serve la patente E: non è un rimorchio."
+    },
+    {
+      "id": 96717,
+      "answer": "F",
+      "evidence": "Sul veicolo trainato serve un conducente con la patente, perché deve sterzare e frenare."
+    },
+    {
+      "id": 96718,
+      "answer": "F",
+      "evidence": "Sul veicolo guasto il cambio resta in folle, non in marcia."
+    },
+    {
+      "id": 96721,
+      "answer": "F",
+      "evidence": "lo sterzo non si blocca, ma è più duro e girarlo costa fatica"
+    },
+    {
+      "id": 96724,
+      "answer": "F",
+      "evidence": "Non c'è una distanza minima fissa tra i due veicoli"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

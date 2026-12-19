@@ -1,0 +1,182 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:15:05.003Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 16711,
+    "outputTokens": 2646,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1045
+  },
+  "answers": [
+    {
+      "id": 96658,
+      "answer": "V",
+      "evidence": "Più è grande la differenza, più è grave l'urto per chi è più leggero"
+    },
+    {
+      "id": 96659,
+      "answer": "V",
+      "evidence": "Con un'auto piccola, un tamponamento o uno scontro con un veicolo più pesante ti costa di più: tienilo presente"
+    },
+    {
+      "id": 96660,
+      "answer": "F",
+      "evidence": "Un'auto pesante non protegge chi le sta intorno"
+    },
+    {
+      "id": 96661,
+      "answer": "F",
+      "evidence": "Masse molto diverse: urti più gravi, non più sicurezza"
+    },
+    {
+      "id": 96662,
+      "answer": "F",
+      "evidence": "Le differenze di massa e di prestazioni non rendono la strada più sicura: la rendono più pericolosa"
+    },
+    {
+      "id": 96663,
+      "answer": "V",
+      "evidence": "Altezza e massa del Suv sono un pericolo per pedoni, ciclisti e auto piccole"
+    },
+    {
+      "id": 96664,
+      "answer": "V",
+      "evidence": "I paraurti sporgenti e rinforzati (bull bar) fanno più danni, non meno, a chi viene colpito"
+    },
+    {
+      "id": 96665,
+      "answer": "V",
+      "evidence": "lì guidarlo è impegnativo, soprattutto nelle manovre di emergenza"
+    },
+    {
+      "id": 96666,
+      "answer": "F",
+      "evidence": "Il Suv non garantisce la massima sicurezza né a te né agli altri"
+    },
+    {
+      "id": 96667,
+      "answer": "F",
+      "evidence": "I paraurti sporgenti e rinforzati (bull bar) fanno più danni, non meno, a chi viene colpito"
+    },
+    {
+      "id": 96668,
+      "answer": "F",
+      "evidence": "Non è il veicolo più adatto alla città"
+    },
+    {
+      "id": 96669,
+      "answer": "V",
+      "evidence": "Autocarri, autotreni, autoarticolati e autobus sono un rischio maggiore per auto e moto, proprio per la loro massa | Valuta sempre dove sono e cosa stanno per fare"
+    },
+    {
+      "id": 96670,
+      "answer": "V",
+      "evidence": "e ancora di più se superano i limiti di velocità"
+    },
+    {
+      "id": 96671,
+      "answer": "F",
+      "evidence": "Autocarri, autotreni, autoarticolati e autobus sono un rischio maggiore per auto e moto, proprio per la loro massa"
+    },
+    {
+      "id": 96672,
+      "answer": "V",
+      "evidence": "Anche se l'auto ha una buona visibilità, guarda con attenzione davanti e ai lati prima di muoverti"
+    },
+    {
+      "id": 96673,
+      "answer": "V",
+      "evidence": "Un poggiatesta o un montante della carrozzeria può coprirti un altro utente"
+    },
+    {
+      "id": 96674,
+      "answer": "V",
+      "evidence": "Sul parabrezza e sui vetri laterali anteriori niente pellicole adesive, nemmeno rimovibili"
+    },
+    {
+      "id": 96675,
+      "answer": "V",
+      "evidence": "pedoni e soprattutto bambini possono restare fuori dalla tua vista, davanti e in basso"
+    },
+    {
+      "id": 96676,
+      "answer": "F",
+      "evidence": "guarda con attenzione davanti e ai lati prima di muoverti, non di sfuggita"
+    },
+    {
+      "id": 96677,
+      "answer": "F",
+      "evidence": "niente pellicole adesive, nemmeno rimovibili"
+    },
+    {
+      "id": 96678,
+      "answer": "F",
+      "evidence": "Ed essendo alto, pedoni e soprattutto bambini possono restare fuori dalla tua vista, davanti e in basso"
+    },
+    {
+      "id": 96679,
+      "answer": "V",
+      "evidence": "prima di ripartire il camionista deve pensare a pedoni e ciclisti nascosti dalla sagoma"
+    },
+    {
+      "id": 96680,
+      "answer": "V",
+      "evidence": "Fermo al semaforo o in coda, prima di ripartire il camionista deve pensare a pedoni e ciclisti nascosti dalla sagoma"
+    },
+    {
+      "id": 96681,
+      "answer": "V",
+      "evidence": "Dal parabrezza dell'autocarro la zona subito davanti e ai lati non si vede bene | Fermo al semaforo o in coda, prima di ripartire il camionista deve pensare a pedoni e ciclisti nascosti dalla sagoma"
+    },
+    {
+      "id": 96682,
+      "answer": "F",
+      "evidence": "Dal parabrezza dell'autocarro la zona subito davanti e ai lati non si vede bene"
+    },
+    {
+      "id": 96683,
+      "answer": "F",
+      "evidence": "non passare rasente al muso di un camion che sta per partire: non è detto che ti veda"
+    },
+    {
+      "id": 96684,
+      "answer": "F",
+      "evidence": "Davanti e di lato all'autocarro c'è una zona che il conducente non vede"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

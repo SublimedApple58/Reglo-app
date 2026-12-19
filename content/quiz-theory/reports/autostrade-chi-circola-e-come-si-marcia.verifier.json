@@ -1,0 +1,252 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:11:42.485Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 22328,
+    "outputTokens": 3841,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1523
+  },
+  "answers": [
+    {
+      "id": 96527,
+      "answer": "V",
+      "evidence": "Restano fuori anche le auto che per costruzione non arrivano in piano a 80 km/h."
+    },
+    {
+      "id": 96528,
+      "answer": "V",
+      "evidence": "macchine agricole e operatrici, anche senza rimorchio"
+    },
+    {
+      "id": 96529,
+      "answer": "V",
+      "evidence": "Fuori anche i veicoli con il carico disordinato, non fissato bene o sporgente oltre i limiti"
+    },
+    {
+      "id": 96530,
+      "answer": "V",
+      "evidence": "quelli non stagni con il carico scoperto che può disperdersi"
+    },
+    {
+      "id": 96531,
+      "answer": "V",
+      "evidence": "quelli che per uso, equipaggiamento o gomme sono un pericolo"
+    },
+    {
+      "id": 96532,
+      "answer": "F",
+      "evidence": "Gli autobus, anche quelli per studenti, e i veicoli che trasportano animali vivi invece possono circolare."
+    },
+    {
+      "id": 96534,
+      "answer": "F",
+      "evidence": "Gli autobus, anche quelli per studenti, e i veicoli che trasportano animali vivi invece possono circolare."
+    },
+    {
+      "id": 96535,
+      "answer": "F",
+      "evidence": "Non entrano biciclette, ciclomotori (qualunque velocità facciano)"
+    },
+    {
+      "id": 96536,
+      "answer": "F",
+      "evidence": "macchine agricole e operatrici, anche senza rimorchio"
+    },
+    {
+      "id": 96537,
+      "answer": "F",
+      "evidence": "Non entrano biciclette, ciclomotori (qualunque velocità facciano), moto di piccola cilindrata, veicoli senza pneumatici"
+    },
+    {
+      "id": 96538,
+      "answer": "V",
+      "evidence": "Pedoni e animali non circolano, tranne nelle aree di servizio e di sosta"
+    },
+    {
+      "id": 96539,
+      "answer": "V",
+      "evidence": "tranne nelle aree di servizio e di sosta, dove gli animali vanno custoditi"
+    },
+    {
+      "id": 96540,
+      "answer": "V",
+      "evidence": "Sulla corsia di emergenza si cammina solo per raggiungere il punto da cui chiedere soccorso."
+    },
+    {
+      "id": 96541,
+      "answer": "V",
+      "evidence": "Un'auto in avaria la trainano solo i soccorsi autorizzati."
+    },
+    {
+      "id": 96542,
+      "answer": "F",
+      "evidence": "Pedoni e animali non circolano, tranne nelle aree di servizio e di sosta"
+    },
+    {
+      "id": 96543,
+      "answer": "F",
+      "evidence": "tranne nelle aree di servizio e di sosta, dove gli animali vanno custoditi"
+    },
+    {
+      "id": 96552,
+      "answer": "V",
+      "evidence": "Tieni accesi gli anabbaglianti anche di giorno, con qualsiasi visibilità"
+    },
+    {
+      "id": 96553,
+      "answer": "F",
+      "evidence": "Tieni accesi gli anabbaglianti anche di giorno, con qualsiasi visibilità"
+    },
+    {
+      "id": 96554,
+      "answer": "V",
+      "evidence": "Non inverti il senso di marcia, neppure in emergenza; non attraversi lo spartitraffico, nemmeno ai varchi"
+    },
+    {
+      "id": 96555,
+      "answer": "V",
+      "evidence": "non vai contromano, neanche per poco"
+    },
+    {
+      "id": 96556,
+      "answer": "V",
+      "evidence": "Niente retromarcia, nemmeno sulla corsia di emergenza."
+    },
+    {
+      "id": 96558,
+      "answer": "V",
+      "evidence": "Niente retromarcia, nemmeno sulla corsia di emergenza."
+    },
+    {
+      "id": 96559,
+      "answer": "F",
+      "evidence": "Non inverti il senso di marcia, neppure in emergenza"
+    },
+    {
+      "id": 96560,
+      "answer": "F",
+      "evidence": "Non inverti il senso di marcia, neppure in emergenza"
+    },
+    {
+      "id": 96561,
+      "answer": "F",
+      "evidence": "non vai contromano, neanche per poco"
+    },
+    {
+      "id": 96562,
+      "answer": "F",
+      "evidence": "La corsia di emergenza non serve a scavalcare il traffico. Con l'ingorgo la percorri solo per uscire"
+    },
+    {
+      "id": 96563,
+      "answer": "V",
+      "evidence": "Entri dalla corsia di accelerazione e dai la precedenza a chi è già sulla corsia di marcia."
+    },
+    {
+      "id": 96564,
+      "answer": "V",
+      "evidence": "Per uscire ti sposti per tempo nella corsia di destra ed entri nella corsia di decelerazione dal suo inizio, non più avanti."
+    },
+    {
+      "id": 96565,
+      "answer": "V",
+      "evidence": "Ogni cambio di corsia lo segnali per tempo con le frecce, anche con poco traffico."
+    },
+    {
+      "id": 96566,
+      "answer": "V",
+      "evidence": "Se manca, è occupata o non basta, chi è nella prima corsia di destra si stringe verso la striscia di sinistra per far passare polizia e soccorsi."
+    },
+    {
+      "id": 96567,
+      "answer": "V",
+      "evidence": "Con l'ingorgo la percorri solo per uscire, dal cartello di preavviso a 500 metri dallo svincolo."
+    },
+    {
+      "id": 96568,
+      "answer": "F",
+      "evidence": "entri nella corsia di decelerazione dal suo inizio, non più avanti"
+    },
+    {
+      "id": 96569,
+      "answer": "F",
+      "evidence": "Ogni cambio di corsia lo segnali per tempo con le frecce, anche con poco traffico."
+    },
+    {
+      "id": 96570,
+      "answer": "F",
+      "evidence": "Le file parallele sono ammesse solo con traffico intenso, quando tutte le corsie sono occupate"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

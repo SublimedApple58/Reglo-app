@@ -1,0 +1,167 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:13:16.947Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 19926,
+    "outputTokens": 3445,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1346
+  },
+  "answers": [
+    {
+      "id": 96544,
+      "answer": "V",
+      "evidence": "In autostrada e in tutte le sue pertinenze, aree di servizio comprese, è vietato chiedere o dare passaggi a chiunque"
+    },
+    {
+      "id": 96545,
+      "answer": "V",
+      "evidence": "Vendere o fare pubblicità si può solo nelle aree di servizio o di parcheggio, con l'autorizzazione dell'ente proprietario"
+    },
+    {
+      "id": 96546,
+      "answer": "V",
+      "evidence": "Si campeggia solo nelle aree destinate e per il periodo stabilito dall'ente proprietario"
+    },
+    {
+      "id": 96547,
+      "answer": "V",
+      "evidence": "Nelle aree di servizio e di parcheggio puoi lasciare l'auto in sosta al massimo 24 ore"
+    },
+    {
+      "id": 96548,
+      "answer": "F",
+      "evidence": "vietato chiedere o dare passaggi a chiunque: anche a una persona invalida"
+    },
+    {
+      "id": 96549,
+      "answer": "F",
+      "evidence": "In autostrada e in tutte le sue pertinenze, aree di servizio comprese, è vietato chiedere o dare passaggi a chiunque"
+    },
+    {
+      "id": 96550,
+      "answer": "F",
+      "evidence": "Si campeggia solo nelle aree destinate e per il periodo stabilito dall'ente proprietario, non in qualsiasi area di servizio"
+    },
+    {
+      "id": 96551,
+      "answer": "F",
+      "evidence": "puoi lasciare l'auto in sosta al massimo 24 ore, non tre"
+    },
+    {
+      "id": 96571,
+      "answer": "V",
+      "evidence": "non puoi sostare e nemmeno fermarti, salvo un'emergenza: un malessere tuo o di un passeggero, o un guasto dell'auto"
+    },
+    {
+      "id": 96572,
+      "answer": "V",
+      "evidence": "salvo un'emergenza: un malessere tuo o di un passeggero | porti l'auto il prima possibile sulla corsia di emergenza"
+    },
+    {
+      "id": 96573,
+      "answer": "V",
+      "evidence": "salvo un'emergenza: un malessere tuo o di un passeggero | porti l'auto il prima possibile sulla corsia di emergenza"
+    },
+    {
+      "id": 96574,
+      "answer": "V",
+      "evidence": "La sosta di emergenza dura il tempo strettamente necessario e mai più di tre ore"
+    },
+    {
+      "id": 96575,
+      "answer": "F",
+      "evidence": "salvo un'emergenza: un malessere tuo o di un passeggero"
+    },
+    {
+      "id": 96577,
+      "answer": "F",
+      "evidence": "La sosta di emergenza dura il tempo strettamente necessario e mai più di tre ore"
+    },
+    {
+      "id": 96578,
+      "answer": "V",
+      "evidence": "anche a una persona invalida o a chi è fermo con l'auto in avaria"
+    },
+    {
+      "id": 96579,
+      "answer": "F",
+      "evidence": "né ad accompagnare il conducente al distributore"
+    },
+    {
+      "id": 96580,
+      "answer": "F",
+      "evidence": "Se vedi un'auto in panne non sei obbligato a fermarti"
+    },
+    {
+      "id": 96581,
+      "answer": "F",
+      "evidence": "Non torni indietro in retromarcia per aiutarlo"
+    },
+    {
+      "id": 96582,
+      "answer": "F",
+      "evidence": "non lo trascini fino al casello: soccorso e traino spettano solo ai mezzi autorizzati"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

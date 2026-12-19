@@ -1,0 +1,139 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "autostrade-sosta-passaggi-e-soccorso",
+  "checkedAt": "2026-12-19T00:13:16.947Z",
+  "blocksHash": "ed4c11ad17499e725c162ca1310b7ac20ae1a8ebe0f5da0bd2db26bdbfaee6fa",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 19,
+    "total": 19,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 11,
+    "total": 11,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-175",
+        "ref": "art. 175 c. 1",
+        "quote": "Le norme del presente articolo e dell'art. 176 si applicano ai veicoli ammessi a circolare sulle autostrade, sulle strade extraurbane principali e su altre strade , individuate con decreto del Ministro delle infrastrutture e dei trasporti, su proposta dell'ente proprietario, e da indicare con apposita segnaletica d'inizio e fine.",
+        "textHash": "66660e07b820cffe62be27431e3f2249b39e484e9df6bb722c9fc11fc1e88472",
+        "found": true,
+        "claim": "as-ambito"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 15",
+        "quote": "CORSIA DI EMERGENZA: corsia, adiacente alla carreggiata, destinata alle soste di emergenza, al transito dei veicoli di soccorso ed, eccezionalmente, al movimento dei pedoni, nei casi in cui sia ammessa la circolazione degli stessi.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "as-corsia-emergenza"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 5",
+        "quote": "Sulle carreggiate, sulle rampe e sugli svincoli è vietato sostare o solo fermarsi, fuorché in situazioni d'emergenza dovute a malessere degli occupanti del veicolo o ad inefficienza del veicolo medesimo; in tali casi, il veicolo deve essere portato nel più breve tempo possibile sulla corsia per la sosta di emergenza o, mancando questa, sulla prima piazzola nel senso di marcia, evitando comunque qualsiasi ingombro delle corsie di scorrimento.",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true,
+        "claim": "as-sosta-emergenza"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 17",
+        "quote": "Il segnale PIAZZOLA (figg. II.328 e II.329) indica l'esistenza di una piazzola a lato della carreggiata per effettuare una fermata.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "as-piazzola"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 6",
+        "quote": "La sosta d'emergenza non deve eccedere il tempo strettamente necessario per superare l'emergenza stessa e non deve, comunque, protrarsi oltre le tre ore.",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true,
+        "claim": "as-tre-ore"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 8",
+        "quote": "Qualora la natura del guasto renda impossibile spostare il veicolo sulla corsia per la sosta di emergenza o sulla piazzola d'emergenza, oppure allorché il veicolo sia costretto a fermarsi su tratti privi di tali appositi spazi, deve essere collocato, posteriormente al veicolo e alla distanza di almeno 100 m dallo stesso, l'apposito segnale mobile.",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true,
+        "claim": "as-triangolo"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-175",
+        "ref": "art. 175 c. 7",
+        "quote": "Sulle carreggiate, sulle rampe, sugli svincoli, sulle aree di servizio o di parcheggio e in ogni altra pertinenza autostradale è vietato: a) trainare veicoli che non siano rimorchi; b) richiedere o concedere passaggi; c) svolgere attività commerciali o di propaganda sotto qualsiasi forma; esse sono consentite nelle aree di servizio o di parcheggio se autorizzate dall'ente proprietario; d) campeggiare, salvo che nelle aree all'uopo destinate e per il periodo stabilito dall'ente proprietario o concessionario.",
+        "textHash": "66660e07b820cffe62be27431e3f2249b39e484e9df6bb722c9fc11fc1e88472",
+        "found": true,
+        "claim": "as-pertinenze"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-175",
+        "ref": "art. 175 c. 9",
+        "quote": "Nelle aree di servizio e di parcheggio, nonché in ogni altra pertinenza autostradale è vietato lasciare in sosta il veicolo per un tempo superiore alle ventiquattro ore, ad eccezione che nei parcheggi riservati agli alberghi esistenti nell'ambito autostradale o in altre aree analogamente attrezzate.",
+        "textHash": "66660e07b820cffe62be27431e3f2249b39e484e9df6bb722c9fc11fc1e88472",
+        "found": true,
+        "claim": "as-24-ore"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-175",
+        "ref": "art. 175 c. 12",
+        "quote": "Il soccorso stradale e la rimozione dei veicoli sono consentiti solo agli enti e alle imprese autorizzati, anche preventivamente, dall'ente proprietario. Sono esentati dall'autorizzazione le Forze armate e di polizia.",
+        "textHash": "66660e07b820cffe62be27431e3f2249b39e484e9df6bb722c9fc11fc1e88472",
+        "found": true,
+        "claim": "as-soccorso"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 1 lett. b",
+        "quote": "Sulle carreggiate, sulle rampe e sugli svincoli delle strade di cui all'art. 175, comma 1, è vietato: … b) effettuare la retromarcia, anche sulle corsie per la sosta di emergenza, fatta eccezione per le manovre necessarie nelle aree di servizio o di parcheggio;",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true,
+        "claim": "as-retromarcia"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.3",
+        "quote": "caratteristiche dei diversi tipi di strada e relative norme di comportamento",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 11,
+    "total": 11,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 19926,
+    "outputTokens": 3445,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1346
+  }
+}

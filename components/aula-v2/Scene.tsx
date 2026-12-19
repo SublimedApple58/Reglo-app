@@ -1185,7 +1185,9 @@ export function SceneView({
     const back = l >= L - 0.5 ? el.getPointAtLength(l - 1) : null;
     const dx = back ? p.x - back.x : q.x - p.x;
     const dy = back ? p.y - back.y : q.y - p.y;
-    return { x: p.x, y: p.y, deg: (Math.atan2(dy, dx) * 180) / Math.PI + 90, gone: l >= L - 0.5 };
+    // A fine percorso il veicolo sparisce solo se il percorso lo porta fuori dal quadro; se finisce dentro (parcheggiato, fermo nella piazzola) resta lì.
+    const outside = p.x < 0 || p.x > 1000 || p.y < 0 || p.y > 1000;
+    return { x: p.x, y: p.y, deg: (Math.atan2(dy, dx) * 180) / Math.PI + 90, gone: l >= L - 0.5 && outside };
   };
 
   const board = scene.board;

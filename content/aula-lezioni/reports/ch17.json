@@ -1,0 +1,507 @@
+{
+  "gate": "aula-gate-v1",
+  "chapterNumber": 17,
+  "checkedAt": "2026-12-19T00:30:21.511Z",
+  "contentHash": "c2708282c19542754df750f872dad256b478926f3121ab6fd62d97b7ba2c6fb4",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "slides": 18,
+  "quotes": {
+    "found": 59,
+    "total": 59,
+    "items": [
+      {
+        "claim": "ia-libera-transito",
+        "source": "cds-art-161",
+        "ref": "art. 161 c. 1",
+        "quote": "Nel caso di ingombro della carreggiata per avaria del veicolo, per caduta del carico o per qualsiasi altra causa, il conducente, al fine di evitare ogni pericolo per il traffico sopraggiungente, deve sollecitamente rendere libero per quanto possibile il transito provvedendo a rimuovere l'ingombro e a spingere il veicolo fuori della carreggiata o, se ciò non è possibile, a collocarlo sul margine destro della carreggiata e parallelamente all'asse di essa.",
+        "textHash": "ac35b6624839a6d07130f3d486409f12b23d4409fcf5c434a04be6298b23d891",
+        "found": true
+      },
+      {
+        "claim": "ia-segnala-avvisa",
+        "source": "cds-art-161",
+        "ref": "art. 161 c. 3",
+        "quote": "Nei casi previsti dal presente articolo, l'utente deve provvedere a segnalare il pericolo o l'intralcio agli utenti mediante il segnale di cui all'art. 162 o in mancanza con altri mezzi idonei, nonché informare l'ente proprietario della strada od un organo di polizia.",
+        "textHash": "ac35b6624839a6d07130f3d486409f12b23d4409fcf5c434a04be6298b23d891",
+        "found": true
+      },
+      {
+        "claim": "tg-carico",
+        "source": "cds-art-161",
+        "ref": "art. 161 c. 1 e 3",
+        "quote": "Nel caso di ingombro della carreggiata per avaria del veicolo, per caduta del carico … l'utente deve provvedere a segnalare il pericolo o l'intralcio agli utenti mediante il segnale di cui all'art. 162 o in mancanza con altri mezzi idonei",
+        "textHash": "ac35b6624839a6d07130f3d486409f12b23d4409fcf5c434a04be6298b23d891",
+        "found": true
+      },
+      {
+        "claim": "tg-quando",
+        "source": "cds-art-162",
+        "ref": "art. 162 c. 1",
+        "quote": "fuori dei centri abitati i veicoli, esclusi i velocipedi, i ciclomotori a due ruote e i motocicli, che per qualsiasi motivo siano fermi sulla carreggiata, di notte quando manchino o sianoinefficienti le luci posteriori di posizione o di emergenza e, in ogni caso, anche di giorno, quando non possono essere scorti a sufficiente distanza da coloro che sopraggiungono da tergo, devono essere presegnalati con il segnale mobile di pericolo",
+        "textHash": "d03cf1f60930c3accaf0287989d6aeb74861e24ceb837089c97aff54ae9866c4",
+        "found": true
+      },
+      {
+        "claim": "tg-cento-metri",
+        "source": "reg-art-357",
+        "ref": "art. 357 c. 1 lett. a",
+        "quote": "Tutti i veicoli indicati dall'articolo 162, comma 1, del codice, fermi su una carreggiata fuori dei centri abitati, ed ogni carico accidentalmente caduto su di essa, devono essere presegnalati … di giorno, quando il veicolo od il carico non siano nettamente visibili a una distanza di 100 m da parte del conducente di un veicolo sopraggiungente da tergo",
+        "textHash": "d4b44c9fb88f771c38e8622f24b77c15cd8b0852baff606072a7431d1b0596bd",
+        "found": true
+      },
+      {
+        "claim": "tg-altri-pericoli",
+        "source": "reg-art-358",
+        "ref": "art. 358 c. 1",
+        "quote": "Il segnale mobile di pericolo indicato nell'articolo 162, comma 2, del codice , che fa parte dell'equipaggiamento dei veicoli, ai sensi dell'articolo 72, comma 2, del codice, riproduce, con dimensioni ridotte a due terzi, il tipo piccolo del segnale ALTRI PERICOLI",
+        "textHash": "008c3f453f762d164651fe2b212135e771ad406534ac40033a92f321646553e0",
+        "found": true
+      },
+      {
+        "claim": "tg-equipaggiamento",
+        "source": "cds-art-72",
+        "ref": "art. 72 c. 2 lett. b",
+        "quote": "Gli autoveicoli devono altresì essere equipaggiati con: … b) segnale mobile di pericolo di cui all'art. 162",
+        "textHash": "28c40f2fb6bd209792b205597ec77a9b8a5cd66a9da869475142e4132ee003eb",
+        "found": true
+      },
+      {
+        "claim": "tg-distanza",
+        "source": "reg-art-357",
+        "ref": "art. 357 c. 2",
+        "quote": "l'utente deve porre il segnale sulla pavimentazione stradale, dietro al veicolo od all'ostacolo da presegnalare, ad una distanza longitudinale di almeno 50 m, tale che in ogni circostanza, esso possa essere pienamente visibile, ad una distanza di 100 m, dai conducenti dei veicoli sopraggiungenti. Nel caso di intersezione a distanza inferiore ai 50 m, il segnale va collocato nella posizione più idonea per essere avvistato.",
+        "textHash": "d4b44c9fb88f771c38e8622f24b77c15cd8b0852baff606072a7431d1b0596bd",
+        "found": true
+      },
+      {
+        "claim": "tg-corsia",
+        "source": "reg-art-357",
+        "ref": "art. 357 c. 3",
+        "quote": "Il segnale deve essere situato sulla corsia occupata dal veicolo fermo o dall'ostacolo ad una distanza non inferiore ad 1 m dal bordo esterno della carreggiata con la superficie rifrangente rivolta verso i veicoli che sopraggiungono.",
+        "textHash": "d4b44c9fb88f771c38e8622f24b77c15cd8b0852baff606072a7431d1b0596bd",
+        "found": true
+      },
+      {
+        "claim": "tg-giubbotto",
+        "source": "cds-art-162",
+        "ref": "art. 162 c. 4-ter",
+        "quote": "nei casi indicati al comma 1 è fatto divieto al conducente di scendere dal veicolo e circolare sulla strada senza avere indossato giubbotto o bretelle retroriflettenti ad alta visibilità. Tale obbligo sussiste anche se il veicolo si trova sulle corsie di emergenza o sulle piazzole di sosta.",
+        "textHash": "d03cf1f60930c3accaf0287989d6aeb74861e24ceb837089c97aff54ae9866c4",
+        "found": true
+      },
+      {
+        "claim": "ia-quattro-frecce",
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 7 lett. a",
+        "quote": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo: a) nei casi di ingombro della carreggiata",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true
+      },
+      {
+        "claim": "tg-visibile",
+        "source": "cds-art-162",
+        "ref": "art. 162 c. 4-bis",
+        "quote": "durante le operazioni di presegnalazione con il segnale mobile di pericolo devono essere utilizzati dispositivi retroriflettenti di protezione individuale per rendere visibile il soggetto che opera. Con decreto del Ministero delle infrastrutture e dei trasporti sono stabilite le caratteristiche tecniche e le modalità di approvazione di tali dispositivi.",
+        "textHash": "d03cf1f60930c3accaf0287989d6aeb74861e24ceb837089c97aff54ae9866c4",
+        "found": true
+      },
+      {
+        "claim": "tg-quattro-frecce",
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 7 lett. b",
+        "quote": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo: … b) durante il tempo necessario a collocare e riprendere il segnale mobile di pericolo",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true
+      },
+      {
+        "claim": "am-ambito",
+        "source": "cds-art-175",
+        "ref": "art. 175 c. 1",
+        "quote": "Le norme del presente articolo e dell'art. 176 si applicano ai veicoli ammessi a circolare sulle autostrade, sulle strade extraurbane principali e su altre strade , individuate con decreto del Ministro delle infrastrutture e dei trasporti, su proposta dell'ente proprietario, e da indicare con apposita segnaletica d'inizio e fine.",
+        "textHash": "66660e07b820cffe62be27431e3f2249b39e484e9df6bb722c9fc11fc1e88472",
+        "found": true
+      },
+      {
+        "claim": "am-veicoli-esclusi",
+        "source": "cds-art-175",
+        "ref": "art. 175 c. 1-2 lett. a, c, d",
+        "quote": "sulle autostrade, sulle strade extraurbane principali … È vietata la circolazione dei seguenti veicoli sulle autostrade e sulle strade di cui al comma 1: a) velocipedi, ciclomotori, motocicli di cilindrata inferiore a 150 centimetri cubici se a motore termico … c) veicoli non muniti di pneumatici; d) macchine agricole e macchine operatrici;",
+        "textHash": "66660e07b820cffe62be27431e3f2249b39e484e9df6bb722c9fc11fc1e88472",
+        "found": true
+      },
+      {
+        "claim": "am-pedoni-animali",
+        "source": "cds-art-175",
+        "ref": "art. 175 c. 6",
+        "quote": "È vietata la circolazione di pedoni e animali, eccezion fatta per le aree di servizio e le aree di sosta. In tali aree gli animali possono circolare solo se debitamente custoditi. Lungo le corsie di emergenza è consentito il transito dei pedoni solo per raggiungere i punti per le richieste di soccorso.",
+        "textHash": "66660e07b820cffe62be27431e3f2249b39e484e9df6bb722c9fc11fc1e88472",
+        "found": true
+      },
+      {
+        "claim": "am-carichi-esclusi",
+        "source": "cds-art-175",
+        "ref": "art. 175 c. 2 lett. e, f, h",
+        "quote": "È vietata la circolazione dei seguenti veicoli sulle autostrade e sulle strade di cui al comma 1: … e) veicoli con carico disordinato e non solidamente assicurato o sporgente oltre i limiti consentiti; f) veicoli a tenuta non stagna e con carico scoperto, se trasportano materie suscettibili di dispersione; … h) veicoli le cui condizioni di uso, equipaggiamento e gommatura possono costituire pericolo per la circolazione;",
+        "textHash": "66660e07b820cffe62be27431e3f2249b39e484e9df6bb722c9fc11fc1e88472",
+        "found": true
+      },
+      {
+        "claim": "am-entrare-uscire",
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 2",
+        "quote": "È fatto obbligo: a) di impegnare la corsia di accelerazione per immettersi sulla corsia di marcia, nonché di dare la precedenza ai veicoli in circolazione su quest'ultima corsia; b) di impegnare tempestivamente, per uscire dalla carreggiata, la corsia di destra, immettendosi quindi nell'apposita corsia di decelerazione sin dal suo inizio; c) di segnalare tempestivamente nei modi indicati nell'art. 154 il cambiamento di corsia.",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true
+      },
+      {
+        "claim": "am-frecce",
+        "source": "cds-art-154",
+        "ref": "art. 154 c. 1-2",
+        "quote": "per cambiare direzione o corsia … Le segnalazioni delle manovre devono essere effettuate servendosi degli appositi indicatori luminosi di direzione.",
+        "textHash": "567e92a33ded7a3ec27968246a3621776ef6a90d235149b1013f22372865c44e",
+        "found": true
+      },
+      {
+        "claim": "as-sosta-emergenza",
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 5",
+        "quote": "Sulle carreggiate, sulle rampe e sugli svincoli è vietato sostare o solo fermarsi, fuorché in situazioni d'emergenza dovute a malessere degli occupanti del veicolo o ad inefficienza del veicolo medesimo; in tali casi, il veicolo deve essere portato nel più breve tempo possibile sulla corsia per la sosta di emergenza o, mancando questa, sulla prima piazzola nel senso di marcia, evitando comunque qualsiasi ingombro delle corsie di scorrimento.",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true
+      },
+      {
+        "claim": "as-corsia-emergenza",
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 15",
+        "quote": "CORSIA DI EMERGENZA: corsia, adiacente alla carreggiata, destinata alle soste di emergenza, al transito dei veicoli di soccorso ed, eccezionalmente, al movimento dei pedoni, nei casi in cui sia ammessa la circolazione degli stessi.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true
+      },
+      {
+        "claim": "as-piazzola",
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 17",
+        "quote": "Il segnale PIAZZOLA (figg. II.328 e II.329) indica l'esistenza di una piazzola a lato della carreggiata per effettuare una fermata.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true
+      },
+      {
+        "claim": "as-tre-ore",
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 6",
+        "quote": "La sosta d'emergenza non deve eccedere il tempo strettamente necessario per superare l'emergenza stessa e non deve, comunque, protrarsi oltre le tre ore.",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true
+      },
+      {
+        "claim": "as-triangolo",
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 8",
+        "quote": "Qualora la natura del guasto renda impossibile spostare il veicolo sulla corsia per la sosta di emergenza o sulla piazzola d'emergenza, oppure allorché il veicolo sia costretto a fermarsi su tratti privi di tali appositi spazi, deve essere collocato, posteriormente al veicolo e alla distanza di almeno 100 m dallo stesso, l'apposito segnale mobile.",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true
+      },
+      {
+        "claim": "as-pertinenze",
+        "source": "cds-art-175",
+        "ref": "art. 175 c. 7",
+        "quote": "Sulle carreggiate, sulle rampe, sugli svincoli, sulle aree di servizio o di parcheggio e in ogni altra pertinenza autostradale è vietato: a) trainare veicoli che non siano rimorchi; b) richiedere o concedere passaggi; c) svolgere attività commerciali o di propaganda sotto qualsiasi forma; esse sono consentite nelle aree di servizio o di parcheggio se autorizzate dall'ente proprietario; d) campeggiare, salvo che nelle aree all'uopo destinate e per il periodo stabilito dall'ente proprietario o concessionario.",
+        "textHash": "66660e07b820cffe62be27431e3f2249b39e484e9df6bb722c9fc11fc1e88472",
+        "found": true
+      },
+      {
+        "claim": "as-soccorso",
+        "source": "cds-art-175",
+        "ref": "art. 175 c. 12",
+        "quote": "Il soccorso stradale e la rimozione dei veicoli sono consentiti solo agli enti e alle imprese autorizzati, anche preventivamente, dall'ente proprietario. Sono esentati dall'autorizzazione le Forze armate e di polizia.",
+        "textHash": "66660e07b820cffe62be27431e3f2249b39e484e9df6bb722c9fc11fc1e88472",
+        "found": true
+      },
+      {
+        "claim": "tp-carta",
+        "source": "cds-art-169",
+        "ref": "art. 169 c. 2",
+        "quote": "Il numero delle persone che possono prendere posto sui veicoli, esclusi quelli di cui al comma 5, anche in relazione all'ubicazione dei sedili, non può superare quello indicato nella carta di circolazione.",
+        "textHash": "957ebe85255950af20fc1b0245db385527cb32276e78baefdbea6aa3920aa9d2",
+        "found": true
+      },
+      {
+        "claim": "tp-animali",
+        "source": "cds-art-169",
+        "ref": "art. 169 c. 6",
+        "quote": "è vietato il trasporto di animali domestici in numero superiore a uno e comunque in condizioni da costituire impedimento o pericolo per la guida. È consentito il trasporto di soli animali domestici, anche in numero superiore, purché custoditi in apposita gabbia o contenitore o nel vano posteriore al posto di guida appositamente diviso da rete od altro analogo mezzo idoneo",
+        "textHash": "957ebe85255950af20fc1b0245db385527cb32276e78baefdbea6aa3920aa9d2",
+        "found": true
+      },
+      {
+        "claim": "tp-moto-minori",
+        "source": "cds-art-170",
+        "ref": "art. 170 c. 1 e 1-bis",
+        "quote": "Sui motocicli e sui ciclomotori a due ruote … Sui veicoli di cui al comma 1 è vietato il trasporto di minori di anni cinque.",
+        "textHash": "fb16fcb3a4b77faffbc6349d09fdcf31239a6670a061bf3e7e3d45994740a27f",
+        "found": true
+      },
+      {
+        "claim": "cs-sistemazione",
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 1",
+        "quote": "Il carico dei veicoli deve essere sistemato in modo da evitare la caduta o la dispersione dello stesso; da non diminuire la visibilità al conducente né impedirgli la libertà dei movimenti nella guida; da non compromettere la stabilità del veicolo; da non mascherare dispositivi di illuminazione e di segnalazione visiva né le targhe di riconoscimento e i segnali fatti col braccio.",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true
+      },
+      {
+        "claim": "cs-sporgenza-longitudinale",
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 2",
+        "quote": "Il carico non deve superare i limiti di sagoma stabiliti dall'art. 61 e non può sporgere longitudinalmente dalla parte anteriore del veicolo; può sporgere longitudinalmente dalla parte posteriore, se costituito da cose indivisibili, fino ai 3/10 della lunghezza del veicolo stesso, purché nei limiti stabiliti dall'art.",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true
+      },
+      {
+        "claim": "pr-sporgenza",
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 6",
+        "quote": "Se il carico sporge oltre la sagoma propria del veicolo, devono essere adottate tutte le cautele idonee ad evitare pericolo agli altri utenti della strada. In ogni caso la sporgenza longitudinale deve essere segnalata mediante uno o due speciali pannelli quadrangolari, rivestiti di materiale retroriflettente, posti alle estremità della sporgenza",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true
+      },
+      {
+        "claim": "pr-strisce",
+        "source": "reg-art-361",
+        "ref": "art. 361 c. 1",
+        "quote": "I pannelli quadrangolari per segnalare sporgenze longitudinali del carico … Detta superficie deve essere rivestita con materiale retroriflettente a strisce alternate bianche e rosse disposte a 45°.",
+        "textHash": "1634ab42deaa65e173fcf499c5870231991eeff926a0659ce3996556665c6d60",
+        "found": true
+      },
+      {
+        "claim": "pr-giorno-notte",
+        "source": "reg-art-361",
+        "ref": "art. 361 c. 2",
+        "quote": "Il pannello di cui al comma 1 deve essere visibile sia di giorno che di notte.",
+        "textHash": "1634ab42deaa65e173fcf499c5870231991eeff926a0659ce3996556665c6d60",
+        "found": true
+      },
+      {
+        "claim": "pr-merci",
+        "source": "cds-art-168",
+        "ref": "art. 168 c. 9",
+        "quote": "Chiunque viola le prescrizioni fissate dal comma 2 … alla presenza o alla corretta sistemazione dei pannelli di segnalazione e alle etichette di pericolo collocate sui veicoli, sulle cisterne, sui contenitori e sui colli che contengono merci pericolose … è soggetto alla sanzione amministrativa",
+        "textHash": "9e9646c2383297879c08b002a721424bbef72c5a7e17f40ca004eeb1a40b4464",
+        "found": true
+      },
+      {
+        "claim": "pr-operativi",
+        "source": "reg-art-38",
+        "ref": "art. 38 c. 1",
+        "quote": "I veicoli operativi, i macchinari e i mezzi d'opera impiegati per i lavori o per la manutenzione stradale, fermi od in movimento se esposti al traffico,, devono portare posteriormente un pannello a strisce bianche e rosse, integrato da un segnale di PASSAGGIO OBBLIGATORIO con freccia orientata verso il lato dove il veicolo può essere superato",
+        "textHash": "2f1a09fece442dfb54ce66a85dc8fd2be28783a55705f9e338c7e26b4b26dae3",
+        "found": true
+      },
+      {
+        "claim": "tr-collegamento",
+        "source": "cds-art-165",
+        "ref": "art. 165 c. 1",
+        "quote": "il traino, per incombente situazione di emergenza, di un veicolo da parte di un altro deve avvenire attraverso un solido collegamento tra i veicoli stessi, da effettuarsi mediante aggancio con fune, catena, cavo, barra rigida od altro analogo attrezzo, purché idoneamente segnalati in modo tale da essere avvistati e risultare chiaramente percepibili da parte degli altri utenti della strada.",
+        "textHash": "a195c7c4b6add9630d84aa61549afd30ebeb2180656ff4ca56f6d01dbc9c666c",
+        "found": true
+      },
+      {
+        "claim": "tr-luci",
+        "source": "cds-art-165",
+        "ref": "art. 165 c. 2",
+        "quote": "Durante le operazioni di traino il veicolo trainato deve mantenere attivato il dispositivo luminoso a luce intermittente di cui all'art. 151, lettera f), oppure, in mancanza di tale segnalazione, mantenere esposto sul lato rivolto alla circolazione il pannello di cui all'art. 164, comma 6, ovvero il segnale mobile di cui all'art. 162.",
+        "textHash": "a195c7c4b6add9630d84aa61549afd30ebeb2180656ff4ca56f6d01dbc9c666c",
+        "found": true
+      },
+      {
+        "claim": "tr-autostrada",
+        "source": "cds-art-175",
+        "ref": "art. 175 c. 7 lett. a",
+        "quote": "Sulle carreggiate, sulle rampe, sugli svincoli, sulle aree di servizio o di parcheggio e in ogni altra pertinenza autostradale è vietato: a) trainare veicoli che non siano rimorchi;",
+        "textHash": "66660e07b820cffe62be27431e3f2249b39e484e9df6bb722c9fc11fc1e88472",
+        "found": true
+      },
+      {
+        "claim": "cl-sorpasso",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 3",
+        "quote": "deve portarsi sulla sinistra dello stesso, superarlo rapidamente tenendosi da questo ad una adeguata distanza laterale e riportarsi a destra appena possibile, senza creare pericolo o intralcio",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "cl-sorpasso-bici",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 9-bis",
+        "quote": "Il sorpasso dei velocipedi da parte dei veicoli a motore deve essere effettuato con adeguato distanziamento laterale in funzione della velocità rispettiva e dell'ingombro del veicolo a motore, per tener conto della ridotta stabilità dei velocipedi, mantenendo, ove le condizioni della strada lo consentano, la distanza di sicurezza di almeno 1,5 metri.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "cl-lenti",
+        "source": "cds-art-148",
+        "ref": "art. 148 c. 5",
+        "quote": "Quando la larghezza, il profilo o lo stato della carreggiata, tenuto anche conto della densità della circolazione in senso contrario, non consentono di sorpassare facilmente e senza pericolo un veicolo lento, ingombrante o obbligato a rispettare un limite di velocità, il conducente di quest'ultimo veicolo deve rallentare e, se necessario, mettersi da parte appena possibile, per lasciar passare i veicoli che seguono.",
+        "textHash": "132b5307aee58bb8d6828ff5cb351328c72e15cfd5a0d2d24cb14c0de122e156",
+        "found": true
+      },
+      {
+        "claim": "cl-ciclabile",
+        "source": "reg-art-88",
+        "ref": "art. 88 c. 3",
+        "quote": "Il segnale ATTRAVERSAMENTO CICLABILE (fig. II.14) deve essere usato per presegnalare un passaggio di velocipedi, contraddistinto dagli appositi segni sulla carreggiata",
+        "textHash": "127bf5766a3ad17dfac95a7a9d44d12d7c4d867db7a82edbc6d7bf040476fddc",
+        "found": true
+      },
+      {
+        "claim": "cl-pannello-lenti",
+        "source": "reg-art-38",
+        "ref": "art. 38 c. 1",
+        "quote": "un pannello a strisce bianche e rosse, integrato da un segnale di PASSAGGIO OBBLIGATORIO con freccia orientata verso il lato dove il veicolo può essere superato … Questo tipo di segnalazione deve essere usato anche dai veicoli che per la natura del carico o la massa o l'ingombro devono procedere a velocità particolarmente ridotta. In questi casi, detti veicoli devono essere equipaggiati con una o più luci gialle lampeggianti.",
+        "textHash": "2f1a09fece442dfb54ce66a85dc8fd2be28783a55705f9e338c7e26b4b26dae3",
+        "found": true
+      },
+      {
+        "claim": "md-velocita",
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 1",
+        "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true
+      },
+      {
+        "claim": "md-controllo",
+        "source": "cds-art-141",
+        "ref": "art. 141 c. 2",
+        "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile.",
+        "textHash": "424409c953d5df579d2ea2e43ba34855c110369713b831a89b7fb22d8a5043d0",
+        "found": true
+      },
+      {
+        "claim": "md-bambini",
+        "source": "cds-art-191",
+        "ref": "art. 191 c. 3",
+        "quote": "devono comunque prevenire situazioni di pericolo che possano derivare da comportamenti scorretti o maldestri di bambini o di anziani, quando sia ragionevole prevederli in relazione alla situazione di fatto",
+        "textHash": "83dfeee8112d7d3f3727e436c12316a1a02b9428a50540f5ce8712e7fcd889df",
+        "found": true
+      },
+      {
+        "claim": "md-autocarri",
+        "source": "reg-art-83",
+        "ref": "art. 83 c. 10",
+        "quote": "Autocarro e auto Autocarri in rallentamento modello II.6/l",
+        "textHash": "618419b1df416544910477f97ea37186c57fa140519235b10846e2be4da5ce03",
+        "found": true
+      },
+      {
+        "claim": "rg-carico",
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 1",
+        "quote": "Il carico dei veicoli deve essere sistemato in modo da evitare la caduta o la dispersione dello stesso; da non diminuire la visibilità al conducente né impedirgli la libertà dei movimenti nella guida; da non compromettere la stabilità del veicolo",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true
+      },
+      {
+        "claim": "rg-luci",
+        "source": "cds-art-72",
+        "ref": "art. 72 c. 1 e 5",
+        "quote": "a) dispositivi di segnalazione visiva e di illuminazione; … I rimorchi devono essere equipaggiati con i dispositivi indicati al comma 1, lettere a) ed e). I veicoli di cui al comma 1 riconosciuti atti al traino di rimorchi ed i rimorchi devono altresì essere equipaggiati con idonei dispositivi di agganciamento.",
+        "textHash": "28c40f2fb6bd209792b205597ec77a9b8a5cd66a9da869475142e4132ee003eb",
+        "found": true
+      },
+      {
+        "claim": "rg-targa",
+        "source": "cds-art-100",
+        "ref": "art. 100 c. 3",
+        "quote": "I rimorchi devono essere muniti di una targa posteriore contenente i dati di immatricolazione.",
+        "textHash": "b0ffbcf7dec9e68ea517d1e261f0d04968d1b5ed92a406b94e0f8778992bfa1e",
+        "found": true
+      },
+      {
+        "claim": "rg-omologati",
+        "source": "cds-art-72",
+        "ref": "art. 72 c. 5 e 8",
+        "quote": "devono altresì essere equipaggiati con idonei dispositivi di agganciamento. … I dispositivi di cui ai commi precedenti sono soggetti ad omologazione",
+        "textHash": "28c40f2fb6bd209792b205597ec77a9b8a5cd66a9da869475142e4132ee003eb",
+        "found": true
+      },
+      {
+        "claim": "rg-divieto",
+        "source": "reg-art-117",
+        "ref": "art. 117 c. 1 lett. l",
+        "quote": "il segnale TRANSITO VIETATO A TUTTI I VEICOLI A MOTORE TRAINANTI UN RIMORCHIO (fig. II.61). Eventuali deroghe per rimorchi che non superano una determinata massa possono essere indicate con pannello integrativo",
+        "textHash": "a56748f0b3cc7e3e49b606fd31ee0c766d7f2ad964bd93db71547e0656079bff",
+        "found": true
+      },
+      {
+        "claim": "rg-discesa",
+        "source": "reg-art-89",
+        "ref": "art. 89 c. 1",
+        "quote": "Il segnale di DISCESA PERICOLOSA (fig. II.15) o di SALITA RIPIDA (fig. II.16) deve essere utilizzato per presegnalare un tratto di strada con andamento rispettivamente discendente o ascendente secondo il senso di marcia, con pendenza tale da costituire pericolo",
+        "textHash": "3ec1d51937f1a6bc125e85413e08c34cf3894156266dbd8e6cca9a0307480afa",
+        "found": true
+      },
+      {
+        "claim": "rg-vento",
+        "source": "reg-art-101",
+        "ref": "art. 101 c. 1",
+        "quote": "Il segnale FORTE VENTO LATERALE (fig. II.33) deve essere usato per presegnalare un tratto di strada dove possono verificarsi forti raffiche di vento laterale, come viadotti esposti, uscite da gallerie",
+        "textHash": "aea63a616dbfde1fef8cc57678af8268ac5d0ca0ef631f092fb8e326223543fb",
+        "found": true
+      },
+      {
+        "claim": "rn-immatricolazione",
+        "source": "cds-art-93",
+        "ref": "art. 93 c. 1",
+        "quote": "Gli autoveicoli, i motoveicoli e i rimorchi per circolare devono essere muniti di una carta di circolazione e immatricolati",
+        "textHash": "73c325e3232979a937ed114f7e69b87fded5fd033734ed993771a9ff21636c17",
+        "found": true
+      },
+      {
+        "claim": "rn-sosta",
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 3",
+        "quote": "Nei centri abitati è vietata la sosta dei rimorchi quando siano staccati dal veicolo trainante, salvo diversa segnalazione.",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true
+      },
+      {
+        "claim": "rn-autostrada",
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 9",
+        "quote": "Nelle autostrade con carreggiate a tre o più corsie, salvo diversa segnalazione, è vietato … ai conducenti di veicoli o complessi veicolari di lunghezza totale superiore ai 7 m di impegnare altre corsie all'infuori delle due più vicine al bordo destro della carreggiata.",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true
+      },
+      {
+        "claim": "rn-divieto",
+        "source": "reg-art-117",
+        "ref": "art. 117 c. 1 lett. l",
+        "quote": "il segnale TRANSITO VIETATO A TUTTI I VEICOLI A MOTORE TRAINANTI UN RIMORCHIO (fig. II.61). Eventuali deroghe per rimorchi che non superano una determinata massa possono essere indicate con pannello integrativo",
+        "textHash": "a56748f0b3cc7e3e49b606fd31ee0c766d7f2ad964bd93db71547e0656079bff",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 75,
+    "total": 75,
+    "notSupported": []
+  },
+  "warnings": [
+    "slide autostrada-chi-entra: 23 parole a schermo (riferimento 20)",
+    "slide persone-e-animali: 21 parole a schermo (riferimento 20)",
+    "slide rimorchio-regole: 22 parole a schermo (riferimento 20)"
+  ],
+  "failures": [],
+  "verifierUsage": {
+    "calls": 2,
+    "inputTokens": 59823,
+    "outputTokens": 6874,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.3789
+  }
+}

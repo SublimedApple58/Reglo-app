@@ -1,0 +1,151 @@
+{
+  "topicSlug": "carico-pannelli-retroriflettenti",
+  "chapterNumber": 17,
+  "title": "Pannelli per carichi sporgenti, merci pericolose e mezzi pesanti",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 164, 165, 168 (snapshot Normattiva); Regolamento artt. 38, 361; D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 01051, 01052, 17020, 17021, 17035 con le figure 279, 302, 303, 304 e 305, e per ciò che le norme salvate non dicono (pannelli gialli dei mezzi pesanti, bandiera rossa, misure minime). Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "fattori di sicurezza legati al veicolo, al carico e alle persone trasportate"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "pr-sporgenza",
+      "text": "Se il carico sporge oltre la sagoma propria del veicolo, si devono adottare tutte le cautele per evitare pericolo agli altri utenti; in ogni caso la sporgenza longitudinale va segnalata con uno o due pannelli quadrangolari retroriflettenti, posti alle estremità della sporgenza.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 6",
+      "quote": "Se il carico sporge oltre la sagoma propria del veicolo, devono essere adottate tutte le cautele idonee ad evitare pericolo agli altri utenti della strada. In ogni caso la sporgenza longitudinale deve essere segnalata mediante uno o due speciali pannelli quadrangolari, rivestiti di materiale retroriflettente, posti alle estremità della sporgenza"
+    },
+    {
+      "id": "pr-3-10",
+      "text": "Il carico non può sporgere longitudinalmente dalla parte anteriore del veicolo; dalla parte posteriore può sporgere, se fatto di cose indivisibili, fino ai 3/10 della lunghezza del veicolo.",
+      "source": "cds-art-164",
+      "ref": "art. 164 c. 2",
+      "quote": "non può sporgere longitudinalmente dalla parte anteriore del veicolo; può sporgere longitudinalmente dalla parte posteriore, se costituito da cose indivisibili, fino ai 3/10 della lunghezza del veicolo stesso"
+    },
+    {
+      "id": "pr-strisce",
+      "text": "Il pannello quadrangolare per la sporgenza longitudinale del carico è rivestito di materiale retroriflettente a strisce alternate bianche e rosse disposte a 45°.",
+      "source": "reg-art-361",
+      "ref": "art. 361 c. 1",
+      "quote": "I pannelli quadrangolari per segnalare sporgenze longitudinali del carico … Detta superficie deve essere rivestita con materiale retroriflettente a strisce alternate bianche e rosse disposte a 45°."
+    },
+    {
+      "id": "pr-giorno-notte",
+      "text": "Il pannello per la sporgenza del carico deve essere visibile sia di giorno sia di notte.",
+      "source": "reg-art-361",
+      "ref": "art. 361 c. 2",
+      "quote": "Il pannello di cui al comma 1 deve essere visibile sia di giorno che di notte."
+    },
+    {
+      "id": "pr-due",
+      "text": "Quando il carico sporge per l'intera larghezza della parte posteriore del veicolo, i pannelli devono essere due, posti trasversalmente, uno per ciascun estremo del carico.",
+      "source": "reg-art-361",
+      "ref": "art. 361 c. 3",
+      "quote": "Quando il carico sporge longitudinalmente per l'intera larghezza della parte posteriore del veicolo, i pannelli di segnalazione devono essere due, posti trasversalmente, ciascuno da un estremo del carico, o della sagoma sporgente."
+    },
+    {
+      "id": "pr-traino",
+      "text": "Durante il traino il veicolo trainato tiene attivato il dispositivo luminoso a luce intermittente dell'art. 151 lett. f oppure, se manca, espone sul lato rivolto alla circolazione il pannello dell'art. 164 comma 6 o il segnale mobile dell'art. 162.",
+      "source": "cds-art-165",
+      "ref": "art. 165 c. 2",
+      "quote": "Durante le operazioni di traino il veicolo trainato deve mantenere attivato il dispositivo luminoso a luce intermittente di cui all'art. 151, lettera f), oppure, in mancanza di tale segnalazione, mantenere esposto sul lato rivolto alla circolazione il pannello di cui all'art. 164, comma 6, ovvero il segnale mobile di cui all'art. 162."
+    },
+    {
+      "id": "pr-merci",
+      "text": "Sui veicoli che trasportano merci pericolose sono prescritti pannelli di segnalazione: chi non li ha o non li sistema correttamente è sanzionato.",
+      "source": "cds-art-168",
+      "ref": "art. 168 c. 9",
+      "quote": "Chiunque viola le prescrizioni fissate dal comma 2 … alla presenza o alla corretta sistemazione dei pannelli di segnalazione e alle etichette di pericolo collocate sui veicoli, sulle cisterne, sui contenitori e sui colli che contengono merci pericolose … è soggetto alla sanzione amministrativa"
+    },
+    {
+      "id": "pr-operativi",
+      "text": "I veicoli e i mezzi usati per i lavori o la manutenzione stradale, esposti al traffico, portano dietro un pannello a strisce bianche e rosse con un segnale di passaggio obbligatorio la cui freccia indica il lato da cui il veicolo può essere superato.",
+      "source": "reg-art-38",
+      "ref": "art. 38 c. 1",
+      "quote": "I veicoli operativi, i macchinari e i mezzi d'opera impiegati per i lavori o per la manutenzione stradale, fermi od in movimento se esposti al traffico,, devono portare posteriormente un pannello a strisce bianche e rosse, integrato da un segnale di PASSAGGIO OBBLIGATORIO con freccia orientata verso il lato dove il veicolo può essere superato"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Dietro un veicolo puoi trovare pannelli diversi, e ognuno ti dice una cosa precisa: che il carico sporge, che il mezzo porta merci pericolose o che è un mezzo pesante. Impara a distinguerli dal colore e dal disegno."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/302.gif",
+      "name": "Pannello per carico sporgente (quadrato a strisce bianche e rosse oblique)",
+      "explanation": "Segnala che il carico sporge dal veicolo: si mette all'estremità della sporgenza, è retroriflettente e si vede di giorno e di notte."
+    },
+    {
+      "type": "heading",
+      "text": "Il carico che sporge"
+    },
+    {
+      "type": "text",
+      "text": "Il carico non può sporgere davanti. Dietro può sporgere solo se è fatto di cose indivisibili, al massimo fino ai 3/10 della lunghezza del veicolo: i 3/10 sono il limite, non la soglia da cui scatta il pannello."
+    },
+    {
+      "type": "text",
+      "text": "Il pannello serve in ogni caso, anche se il carico sporge di poco, e su qualsiasi veicolo, non solo sugli autocarri. Va all'estremità del carico, dritto verso chi segue, e chiede a chi sta dietro di guidare con prudenza. Non c'è una misura minima, e una bandiera rossa non lo sostituisce."
+    },
+    {
+      "type": "text",
+      "text": "Se il carico sporge dietro per tutta la larghezza del veicolo, i pannelli sono due, uno per ogni estremo. Segnala la sporgenza in lunghezza, non quella di lato. Lo stesso pannello può stare anche sul veicolo guasto trainato, se le sue luci di emergenza non funzionano."
+    },
+    {
+      "type": "heading",
+      "text": "Merci pericolose e mezzi pesanti"
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/303.gif",
+      "caption": "Pannello arancione con due numeri: sta sui veicoli che trasportano merci pericolose."
+    },
+    {
+      "type": "text",
+      "text": "Il pannello arancione con i numeri sta sui veicoli che trasportano merci pericolose: non c'entra con il carico che sporge."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/304.gif",
+      "caption": "Pannello giallo a strisce rosse oblique: fa riconoscere da dietro gli autocarri oltre 3,5 t."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/305.gif",
+      "caption": "Pannello giallo bordato di rosso: sta sul retro del rimorchio o semirimorchio di autotreni e autoarticolati."
+    },
+    {
+      "type": "text",
+      "text": "I pannelli gialli con il rosso stanno fissi sul retro dei mezzi pesanti, non a terra sulla carreggiata, e non segnalano carichi sporgenti. Quello a strisce oblique è degli autocarri oltre 3,5 t; quello bordato di rosso sta dietro il rimorchio di autotreni e autoarticolati, non sugli autobus."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/279.gif",
+      "name": "Pannello dei veicoli per i lavori stradali: strisce bianche e rosse con passaggio obbligatorio",
+      "explanation": "Sta dietro ai mezzi che lavorano sulla strada: la freccia indica il lato da cui puoi superare il veicolo."
+    },
+    {
+      "type": "text",
+      "text": "Il pannello con la freccia blu al centro è dei mezzi che lavorano sulla strada: non segnala un carico che sporge."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Carico sporgente: pannello quadrato a strisce bianche e rosse, sempre, anche per pochi centimetri.",
+        "Carico che sporge per tutta la larghezza: due pannelli, uno per estremo.",
+        "Arancione con i numeri: merci pericolose. Giallo e rosso: mezzi pesanti, non carichi sporgenti."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:16:34.475Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 21489,
+    "outputTokens": 3291,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1388
+  },
+  "answers": [
+    {
+      "id": 96703,
+      "answer": "V",
+      "evidence": "in salita scalda di più il motore"
+    },
+    {
+      "id": 96704,
+      "answer": "V",
+      "evidence": "frena in più spazio"
+    },
+    {
+      "id": 96705,
+      "answer": "V",
+      "evidence": "Il vento di lato spinge di più un rimorchio leggero e può ribaltarlo."
+    },
+    {
+      "id": 96706,
+      "answer": "V",
+      "evidence": "Metti gli oggetti pesanti vicino all'asse del rimorchio"
+    },
+    {
+      "id": 96707,
+      "answer": "V",
+      "evidence": "Svoltando a destra attento a non salire sul marciapiede"
+    },
+    {
+      "id": 96709,
+      "answer": "V",
+      "evidence": "controlla che luci e frecce funzionino"
+    },
+    {
+      "id": 96710,
+      "answer": "V",
+      "evidence": "Prima di partire regola gli specchi e controlla di vedere bene dietro."
+    },
+    {
+      "id": 96711,
+      "answer": "V",
+      "evidence": "Anche staccato dall'auto il rimorchio deve essere assicurato, pure da fermo."
+    },
+    {
+      "id": 96712,
+      "answer": "V",
+      "evidence": "Il rimorchio dell'auto di solito ha il freno a inerzia"
+    },
+    {
+      "id": 96713,
+      "answer": "V",
+      "evidence": "Il rimorchio ha la sua targa e le sue luci"
+    },
+    {
+      "id": 96714,
+      "answer": "F",
+      "evidence": "non concentrarlo sul gancio"
+    },
+    {
+      "id": 96715,
+      "answer": "F",
+      "evidence": "collega sempre l'impianto elettrico, anche con un rimorchio leggero"
+    },
+    {
+      "id": 96719,
+      "answer": "F",
+      "evidence": "va lubrificato periodicamente"
+    },
+    {
+      "id": 96720,
+      "answer": "F",
+      "evidence": "Il gancio deve essere omologato, qualunque sia la massa del rimorchio"
+    },
+    {
+      "id": 96722,
+      "answer": "F",
+      "evidence": "Nelle forti discese tieni conto di questa spinta."
+    },
+    {
+      "id": 96723,
+      "answer": "F",
+      "evidence": "collega sempre l'impianto elettrico, anche con un rimorchio leggero"
+    },
+    {
+      "id": 96725,
+      "answer": "F",
+      "evidence": "la fascia che occupi è più larga"
+    },
+    {
+      "id": 96753,
+      "answer": "V",
+      "evidence": "Se il rimorchio si sgancia, un dispositivo aziona da solo il suo freno di stazionamento."
+    },
+    {
+      "id": 96754,
+      "answer": "V",
+      "evidence": "Se resta fermo a lungo, la ruggine può rendere i freni meno efficaci."
+    },
+    {
+      "id": 96755,
+      "answer": "V",
+      "evidence": "In sosta tira il freno a mano del rimorchio e, in pendenza, metti i cunei sotto le ruote."
+    },
+    {
+      "id": 96756,
+      "answer": "V",
+      "evidence": "frena dopo l'auto, non insieme, quando si avvicina e la spinge"
+    },
+    {
+      "id": 96757,
+      "answer": "V",
+      "evidence": "frena dopo l'auto, non insieme, quando si avvicina e la spinge"
+    },
+    {
+      "id": 96758,
+      "answer": "F",
+      "evidence": "In frenata il carico tende ad andare avanti, in accelerazione indietro."
+    },
+    {
+      "id": 96759,
+      "answer": "F",
+      "evidence": "In frenata il carico tende ad andare avanti, in accelerazione indietro."
+    },
+    {
+      "id": 96760,
+      "answer": "F",
+      "evidence": "Puoi agganciarlo anche a un'auto con ABS o con i sensori di parcheggio."
+    },
+    {
+      "id": 96761,
+      "answer": "F",
+      "evidence": "frena dopo l'auto, non insieme"
+    },
+    {
+      "id": 96762,
+      "answer": "F",
+      "evidence": "frena dopo l'auto, non insieme"
+    },
+    {
+      "id": 96789,
+      "answer": "V",
+      "evidence": "a non investire i pedoni con la ruota posteriore destra"
+    },
+    {
+      "id": 96790,
+      "answer": "V",
+      "evidence": "la fascia che occupi è più larga"
+    },
+    {
+      "id": 96791,
+      "answer": "V",
+      "evidence": "Nelle forti discese tieni conto di questa spinta."
+    },
+    {
+      "id": 96792,
+      "answer": "V",
+      "evidence": "Accelera meno, frena in più spazio"
+    },
+    {
+      "id": 96793,
+      "answer": "V",
+      "evidence": "Prima di manovrare guarda che intorno non ci siano persone o cose."
+    },
+    {
+      "id": 96794,
+      "answer": "V",
+      "evidence": "In curva il rimorchio stringe: fa una traiettoria più interna dell'auto"
+    },
+    {
+      "id": 96795,
+      "answer": "V",
+      "evidence": "è la prima causa di instabilità del complesso"
+    },
+    {
+      "id": 96796,
+      "answer": "V",
+      "evidence": "Controlla che il peso sul gancio non abbassi il retro dell'auto e non alzi i fari."
+    },
+    {
+      "id": 96797,
+      "answer": "F",
+      "evidence": "fa una traiettoria più interna dell'auto, anche piano"
+    },
+    {
+      "id": 96798,
+      "answer": "F",
+      "evidence": "In marcia il ruotino di manovra resta alzato."
+    },
+    {
+      "id": 96799,
+      "answer": "F",
+      "evidence": "Puoi agganciarlo anche a un'auto con ABS o con i sensori di parcheggio."
+    },
+    {
+      "id": 96800,
+      "answer": "F",
+      "evidence": "consuma di più anche a velocità moderata"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2013,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

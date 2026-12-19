@@ -1,0 +1,121 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "rimorchio-guida-curve-e-frenatura",
+  "checkedAt": "2026-12-19T00:16:34.478Z",
+  "blocksHash": "654397750478f89191ebb5cafe1d666a32c53ed86a0d3048d4870a6733cda37a",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 39,
+    "total": 39,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 9,
+    "total": 9,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-117",
+        "ref": "art. 117 c. 1 lett. l",
+        "quote": "il segnale TRANSITO VIETATO A TUTTI I VEICOLI A MOTORE TRAINANTI UN RIMORCHIO (fig. II.61). Eventuali deroghe per rimorchi che non superano una determinata massa possono essere indicate con pannello integrativo",
+        "textHash": "a56748f0b3cc7e3e49b606fd31ee0c766d7f2ad964bd93db71547e0656079bff",
+        "found": true,
+        "claim": "rg-divieto"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-56",
+        "ref": "art. 56 c. 1",
+        "quote": "I rimorchi sono veicoli destinati ad … essere trainati dagli autoveicoli",
+        "textHash": "658d839ee291393a0b5512914a0f44b73ab93abe2bd373fb099f922a5e12234d",
+        "found": true,
+        "claim": "rg-rimorchio"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-100",
+        "ref": "art. 100 c. 3",
+        "quote": "I rimorchi devono essere muniti di una targa posteriore contenente i dati di immatricolazione.",
+        "textHash": "b0ffbcf7dec9e68ea517d1e261f0d04968d1b5ed92a406b94e0f8778992bfa1e",
+        "found": true,
+        "claim": "rg-targa"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-72",
+        "ref": "art. 72 c. 1 e 5",
+        "quote": "a) dispositivi di segnalazione visiva e di illuminazione; … I rimorchi devono essere equipaggiati con i dispositivi indicati al comma 1, lettere a) ed e). I veicoli di cui al comma 1 riconosciuti atti al traino di rimorchi ed i rimorchi devono altresì essere equipaggiati con idonei dispositivi di agganciamento.",
+        "textHash": "28c40f2fb6bd209792b205597ec77a9b8a5cd66a9da869475142e4132ee003eb",
+        "found": true,
+        "claim": "rg-luci"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-72",
+        "ref": "art. 72 c. 5 e 8",
+        "quote": "devono altresì essere equipaggiati con idonei dispositivi di agganciamento. … I dispositivi di cui ai commi precedenti sono soggetti ad omologazione",
+        "textHash": "28c40f2fb6bd209792b205597ec77a9b8a5cd66a9da869475142e4132ee003eb",
+        "found": true,
+        "claim": "rg-omologati"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 1",
+        "quote": "Il carico dei veicoli deve essere sistemato in modo da evitare la caduta o la dispersione dello stesso; da non diminuire la visibilità al conducente né impedirgli la libertà dei movimenti nella guida; da non compromettere la stabilità del veicolo",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true,
+        "claim": "rg-carico"
+      },
+      {
+        "index": 1006,
+        "source": "reg-art-89",
+        "ref": "art. 89 c. 1",
+        "quote": "Il segnale di DISCESA PERICOLOSA (fig. II.15) o di SALITA RIPIDA (fig. II.16) deve essere utilizzato per presegnalare un tratto di strada con andamento rispettivamente discendente o ascendente secondo il senso di marcia, con pendenza tale da costituire pericolo",
+        "textHash": "3ec1d51937f1a6bc125e85413e08c34cf3894156266dbd8e6cca9a0307480afa",
+        "found": true,
+        "claim": "rg-discesa"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-101",
+        "ref": "art. 101 c. 1",
+        "quote": "Il segnale FORTE VENTO LATERALE (fig. II.33) deve essere usato per presegnalare un tratto di strada dove possono verificarsi forti raffiche di vento laterale, come viadotti esposti, uscite da gallerie",
+        "textHash": "aea63a616dbfde1fef8cc57678af8268ac5d0ca0ef631f092fb8e326223543fb",
+        "found": true,
+        "claim": "rg-vento"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.4",
+        "quote": "rischi legati alla manovra e alla guida di diversi tipi di veicolo e relativo campo visivo del conducente",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 11,
+    "total": 11,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 21489,
+    "outputTokens": 3291,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1388
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "topicSlug": "trasporto-persone-animali-e-motocicli",
+  "chapterNumber": 17,
+  "title": "Trasporto di persone e animali",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 54, 169, 170, 172 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.5; domande ministeriali dei codici 17016, 17017, 17034; figura 707 (spia della cintura di sicurezza) di un altro argomento. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.5",
+      "quote": "fattori di sicurezza legati al veicolo, al carico e alle persone trasportate"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "tp-liberta",
+      "text": "In tutti i veicoli il conducente deve avere la più ampia libertà di movimento per le manovre di guida.",
+      "source": "cds-art-169",
+      "ref": "art. 169 c. 1",
+      "quote": "In tutti i veicoli il conducente deve avere la più ampia libertà di movimento per effettuare le manovre necessarie per la guida."
+    },
+    {
+      "id": "tp-passeggeri",
+      "text": "Tutti i passeggeri dei veicoli a motore devono prendere posto in modo da non limitare la libertà di movimento del conducente e da non impedirgli la visibilità.",
+      "source": "cds-art-169",
+      "ref": "art. 169 c. 4",
+      "quote": "Tutti i passeggeri dei veicoli a motore devono prendere posto in modo da non limitare la libertà di movimento del conducente e da non impedirgli la visibilità."
+    },
+    {
+      "id": "tp-carta",
+      "text": "Il numero delle persone che possono prendere posto sui veicoli, esclusi quelli di cui al comma 5, anche in relazione alla posizione dei sedili, non può superare quello indicato nella carta di circolazione.",
+      "source": "cds-art-169",
+      "ref": "art. 169 c. 2",
+      "quote": "Il numero delle persone che possono prendere posto sui veicoli, esclusi quelli di cui al comma 5, anche in relazione all'ubicazione dei sedili, non può superare quello indicato nella carta di circolazione."
+    },
+    {
+      "id": "tp-nove-posti",
+      "text": "Le autovetture sono veicoli destinati al trasporto di persone con al massimo nove posti, compreso quello del conducente.",
+      "source": "cds-art-54",
+      "ref": "art. 54 c. 1 lett. a",
+      "quote": "a) autovetture: veicoli destinati al trasporto di persone, aventi al massimo nove posti, compreso quello del conducente;"
+    },
+    {
+      "id": "tp-cintura",
+      "text": "Il conducente e i passeggeri dei veicoli delle categorie M1, N1, N2 e N3 (oltre ad altri indicati) muniti di cintura di sicurezza hanno l'obbligo di utilizzarla in qualsiasi situazione di marcia.",
+      "source": "cds-art-172",
+      "ref": "art. 172 c. 1",
+      "quote": "Il conducente e i passeggeri dei veicoli … e dei veicoli delle categorie M1, N1, N2 e N3, di cui all'articolo 47, comma 2, del presente codice, muniti di cintura di sicurezza, hanno l'obbligo di utilizzarle in qualsiasi situazione di marcia."
+    },
+    {
+      "id": "tp-animali",
+      "text": "È vietato il trasporto di animali domestici in numero superiore a uno, e comunque in condizioni che ostacolino o rendano pericolosa la guida; più animali domestici si possono trasportare solo se custoditi in una gabbia o contenitore o nel vano dietro il posto di guida diviso da una rete o mezzo analogo.",
+      "source": "cds-art-169",
+      "ref": "art. 169 c. 6",
+      "quote": "è vietato il trasporto di animali domestici in numero superiore a uno e comunque in condizioni da costituire impedimento o pericolo per la guida. È consentito il trasporto di soli animali domestici, anche in numero superiore, purché custoditi in apposita gabbia o contenitore o nel vano posteriore al posto di guida appositamente diviso da rete od altro analogo mezzo idoneo"
+    },
+    {
+      "id": "tp-moto-minori",
+      "text": "Sui motocicli e sui ciclomotori a due ruote è vietato il trasporto di minori di cinque anni.",
+      "source": "cds-art-170",
+      "ref": "art. 170 c. 1 e 1-bis",
+      "quote": "Sui motocicli e sui ciclomotori a due ruote … Sui veicoli di cui al comma 1 è vietato il trasporto di minori di anni cinque."
+    },
+    {
+      "id": "tp-moto-passeggero",
+      "text": "Sui motocicli e sui ciclomotori a due ruote l'eventuale passeggero deve stare seduto in modo stabile ed equilibrato, nella posizione prevista dalle attrezzature del veicolo.",
+      "source": "cds-art-170",
+      "ref": "art. 170 c. 1 e 3",
+      "quote": "Sui motocicli e sui ciclomotori a due ruote … Sui veicoli di cui al comma 1 l'eventuale passeggero deve essere seduto in modo stabile ed equilibrato, nella posizione determinata dalle apposite attrezzature del veicolo."
+    },
+    {
+      "id": "tp-moto-traino",
+      "text": "Ai conducenti di motocicli e ciclomotori a due ruote è vietato trainare o farsi trainare da altri veicoli.",
+      "source": "cds-art-170",
+      "ref": "art. 170 c. 1 e 4",
+      "quote": "Sui motocicli e sui ciclomotori a due ruote … È vietato ai conducenti dei veicoli di cui al comma 1 di trainare o farsi trainare da altri veicoli."
+    },
+    {
+      "id": "tp-moto-oggetti",
+      "text": "Su motocicli e ciclomotori a due ruote è vietato trasportare oggetti non solidamente assicurati, che sporgono oltre cinquanta centimetri o che impediscono o limitano la visibilità al conducente; entro questi limiti si possono trasportare animali custoditi in gabbia o contenitore.",
+      "source": "cds-art-170",
+      "ref": "art. 170 c. 1 e 5",
+      "quote": "Sui motocicli e sui ciclomotori a due ruote … Sui veicoli di cui al comma 1 è vietato trasportare oggetti che non siano solidamente assicurati, che sporgano lateralmente rispetto all'asse del veicolo o longitudinalmente rispetto alla sagoma di esso oltre i cinquanta centimetri, ovvero impediscano o limitino la visibilità al conducente. Entro i predetti limiti, è consentito il trasporto di animali purché custoditi in apposita gabbia o contenitore."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Chi viaggia con te, in auto o in moto, non deve mai ostacolarti: devi poterti muovere liberamente e vedere bene. Per questo ci sono regole su quante persone porti, su come porti gli animali e su cosa carichi su una moto."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/707.gif",
+      "name": "Spia della cintura di sicurezza (persona seduta con la cintura)",
+      "explanation": "Riguarda la cintura: sui veicoli delle categorie M1, N1, N2 e N3 che ne sono muniti, conducente e passeggeri devono usarla in qualsiasi situazione di marcia."
+    },
+    {
+      "type": "heading",
+      "text": "Quante persone"
+    },
+    {
+      "type": "text",
+      "text": "Il numero di posti del veicolo, cioè delle persone che puoi portare, è scritto sulla carta di circolazione e comprende il conducente. Un'autovettura ha al massimo nove posti, conducente compreso: non dieci, e non un massimo di quattro. Per moto e autocarri non c'è un numero uguale per tutti: lo dice la carta di circolazione."
+    },
+    {
+      "type": "text",
+      "text": "I passeggeri si siedono in modo da non limitare i tuoi movimenti e da non toglierti la visibilità. In auto, conducente e passeggeri allacciano la cintura."
+    },
+    {
+      "type": "heading",
+      "text": "Gli animali"
+    },
+    {
+      "type": "text",
+      "text": "Puoi portare un solo animale domestico libero nell'abitacolo, e solo se non ti ostacola e non rende pericolosa la guida. Più animali li porti solo chiusi in una gabbia o in un contenitore, o nel vano dietro i sedili diviso da una rete o simili. Due cani tenuti al guinzaglio non bastano."
+    },
+    {
+      "type": "heading",
+      "text": "In moto"
+    },
+    {
+      "type": "text",
+      "text": "Sulla moto non porti bambini sotto i cinque anni. Il passeggero non deve per forza essere maggiorenne: deve stare seduto in modo stabile, nel posto previsto. La moto non traina altri veicoli e non si fa trainare, nemmeno da un'auto."
+    },
+    {
+      "type": "text",
+      "text": "Gli oggetti vanno fissati bene, non devono toglierti visibilità e non devono sporgere oltre cinquanta centimetri. Un animale in moto lo porti solo in una gabbia o in un contenitore."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Il numero di posti è sulla carta di circolazione e comprende il conducente; in auto al massimo nove.",
+        "Un animale libero solo se non disturba la guida; più animali solo in gabbia o dietro una rete.",
+        "In moto: niente bambini sotto i cinque anni, niente traino, oggetti ben fissati che non coprono la vista."
+      ]
+    }
+  ]
+}

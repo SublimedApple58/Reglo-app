@@ -1,0 +1,85 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "traino-di-veicoli-in-avaria",
+  "checkedAt": "2026-12-19T00:12:56.538Z",
+  "blocksHash": "f4067b9c9749f25af6191fa5ac3e3271ddb3460fb87cd93072ee24e44a6a6ad4",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 14,
+    "total": 14,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 5,
+    "total": 5,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-165",
+        "ref": "art. 165 c. 1",
+        "quote": "il traino, per incombente situazione di emergenza, di un veicolo da parte di un altro deve avvenire attraverso un solido collegamento tra i veicoli stessi, da effettuarsi mediante aggancio con fune, catena, cavo, barra rigida od altro analogo attrezzo, purché idoneamente segnalati in modo tale da essere avvistati e risultare chiaramente percepibili da parte degli altri utenti della strada.",
+        "textHash": "a195c7c4b6add9630d84aa61549afd30ebeb2180656ff4ca56f6d01dbc9c666c",
+        "found": true,
+        "claim": "tr-collegamento"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-165",
+        "ref": "art. 165 c. 2",
+        "quote": "Durante le operazioni di traino il veicolo trainato deve mantenere attivato il dispositivo luminoso a luce intermittente di cui all'art. 151, lettera f), oppure, in mancanza di tale segnalazione, mantenere esposto sul lato rivolto alla circolazione il pannello di cui all'art. 164, comma 6, ovvero il segnale mobile di cui all'art. 162.",
+        "textHash": "a195c7c4b6add9630d84aa61549afd30ebeb2180656ff4ca56f6d01dbc9c666c",
+        "found": true,
+        "claim": "tr-luci"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-164",
+        "ref": "art. 164 c. 6",
+        "quote": "la sporgenza longitudinale deve essere segnalata mediante uno o due speciali pannelli quadrangolari, rivestiti di materiale retroriflettente, posti alle estremità della sporgenza",
+        "textHash": "9470fc857ad1e5092ce29bda04142fc172508b81dd09f093304da9f34f53715c",
+        "found": true,
+        "claim": "tr-pannello"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-175",
+        "ref": "art. 175 c. 7 lett. a",
+        "quote": "Sulle carreggiate, sulle rampe, sugli svincoli, sulle aree di servizio o di parcheggio e in ogni altra pertinenza autostradale è vietato: a) trainare veicoli che non siano rimorchi;",
+        "textHash": "66660e07b820cffe62be27431e3f2249b39e484e9df6bb722c9fc11fc1e88472",
+        "found": true,
+        "claim": "tr-autostrada"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "le norme che regolano la circolazione stradale",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 5,
+    "total": 5,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 14243,
+    "outputTokens": 1755,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0766
+  }
+}

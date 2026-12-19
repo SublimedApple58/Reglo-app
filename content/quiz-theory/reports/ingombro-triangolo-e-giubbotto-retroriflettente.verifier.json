@@ -1,0 +1,232 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-19T00:24:47.450Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 24321,
+    "outputTokens": 3839,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1604
+  },
+  "answers": [
+    {
+      "id": 96500,
+      "answer": "V",
+      "evidence": "Fuori dai centri abitati il veicolo fermo sulla carreggiata va presegnalato di notte, se le luci posteriori di posizione o di emergenza mancano o non funzionano"
+    },
+    {
+      "id": 96501,
+      "answer": "V",
+      "evidence": "Lo stesso vale per un carico caduto. È un obbligo, non una scelta."
+    },
+    {
+      "id": 96502,
+      "answer": "V",
+      "evidence": "Anche di giorno, se chi arriva da dietro non lo vede nettamente a 100 metri."
+    },
+    {
+      "id": 96503,
+      "answer": "V",
+      "evidence": "Anche di giorno, se chi arriva da dietro non lo vede nettamente a 100 metri. | Lo stesso vale per un carico caduto."
+    },
+    {
+      "id": 96504,
+      "answer": "V",
+      "evidence": "Ogni auto deve averlo a bordo."
+    },
+    {
+      "id": 96505,
+      "answer": "V",
+      "evidence": "Lo metti dietro il veicolo o il carico, non sopra: ad almeno 50 metri"
+    },
+    {
+      "id": 96506,
+      "answer": "V",
+      "evidence": "Se a meno di 50 metri c'è un incrocio, lo metti nel punto in cui si vede meglio."
+    },
+    {
+      "id": 96507,
+      "answer": "V",
+      "evidence": "in modo che chi arriva lo veda bene da 100 metri"
+    },
+    {
+      "id": 96510,
+      "answer": "F",
+      "evidence": "Lo stesso vale per un carico caduto. È un obbligo, non una scelta."
+    },
+    {
+      "id": 96511,
+      "answer": "F",
+      "evidence": "Nei centri abitati quest'obbligo non c'è."
+    },
+    {
+      "id": 96512,
+      "answer": "F",
+      "evidence": "E non riguarda biciclette, ciclomotori a due ruote e moto, né di notte né di giorno."
+    },
+    {
+      "id": 96513,
+      "answer": "F",
+      "evidence": "Lo metti dietro il veicolo o il carico, non sopra"
+    },
+    {
+      "id": 96514,
+      "answer": "F",
+      "evidence": "in modo che chi arriva lo veda bene da 100 metri"
+    },
+    {
+      "id": 96515,
+      "answer": "V",
+      "evidence": "Va sulla corsia occupata dal veicolo fermo o dal carico, non su quella accanto"
+    },
+    {
+      "id": 96516,
+      "answer": "V",
+      "evidence": "lo tieni lontano dal bordo esterno della carreggiata non meno di 1 metro"
+    },
+    {
+      "id": 96517,
+      "answer": "F",
+      "evidence": "Va sulla corsia occupata dal veicolo fermo o dal carico, non su quella accanto"
+    },
+    {
+      "id": 96518,
+      "answer": "F",
+      "evidence": "(il bordo esterno, non la striscia che separa i sensi di marcia)"
+    },
+    {
+      "id": 96519,
+      "answer": "V",
+      "evidence": "Quando scendi per mettere il triangolo devi indossare il giubbotto o le bretelle retroriflettenti ad alta visibilità"
+    },
+    {
+      "id": 96520,
+      "answer": "V",
+      "evidence": "retroriflettenti ad alta visibilità, di tipo approvato"
+    },
+    {
+      "id": 96521,
+      "answer": "V",
+      "evidence": "vale anche se l'auto è sulla corsia di emergenza o in una piazzola di sosta"
+    },
+    {
+      "id": 96522,
+      "answer": "V",
+      "evidence": "Quando scendi per mettere il triangolo devi indossare il giubbotto | Non è facoltativo"
+    },
+    {
+      "id": 96523,
+      "answer": "F",
+      "evidence": "Non è facoltativo, e vale anche se l'auto è sulla corsia di emergenza"
+    },
+    {
+      "id": 96524,
+      "answer": "F",
+      "evidence": "vale anche se l'auto è sulla corsia di emergenza o in una piazzola di sosta"
+    },
+    {
+      "id": 96685,
+      "answer": "F",
+      "evidence": "Non sostituisce il triangolo"
+    },
+    {
+      "id": 96686,
+      "answer": "F",
+      "evidence": "Non deve essere per forza giallo"
+    },
+    {
+      "id": 96687,
+      "answer": "F",
+      "evidence": "non protegge da fuoco, calore o sostanze chimiche"
+    },
+    {
+      "id": 96688,
+      "answer": "F",
+      "evidence": "non ne serve uno per ogni posto dell'auto"
+    },
+    {
+      "id": 96689,
+      "answer": "F",
+      "evidence": "Giubbotto e bretelle valgono uguale, ovunque."
+    },
+    {
+      "id": 96690,
+      "answer": "F",
+      "evidence": "non serve a chiedere aiuto"
+    },
+    {
+      "id": 96691,
+      "answer": "F",
+      "evidence": "non è solo per la ruota forata"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

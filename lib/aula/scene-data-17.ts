@@ -39,7 +39,7 @@ export const SCENES_17: SceneSpec[] = [
     steps: [
       { car: "N", state: { blink: { N: "hazard" } }, text: "L'auto si ferma: accendi le quattro frecce." },
       { car: "P", text: "Col giubbotto addosso metti il triangolo dietro all'auto, ad almeno 50 m." },
-      { car: "O", text: "Chi arriva vede il triangolo, rallenta e ti supera." },
+      { car: "O", text: "Chi arriva da dietro vede il triangolo da lontano." },
     ],
   },
   {
@@ -69,8 +69,8 @@ export const SCENES_17: SceneSpec[] = [
       { id: "O", color: "red", tag: null, path: "M580 1160 L580 -140" },
     ],
     steps: [
-      { car: "N", stopAt: 330, state: { blink: { N: "left" } }, text: "Sulla corsia di accelerazione prendi velocità e segnali a sinistra." },
-      { car: "O", text: "Dai la precedenza a chi è già in autostrada." },
+      { car: "N", stopAt: 330, state: { blink: { N: "left" } }, text: "Entri dalla corsia di accelerazione e segnali per tempo." },
+      { car: "O", text: "Dai la precedenza a chi circola sulla corsia di marcia." },
       { car: "N", state: { blink: { N: "off" } }, text: "Corsia libera: ti immetti." },
     ],
   },
@@ -78,24 +78,22 @@ export const SCENES_17: SceneSpec[] = [
     id: "17-ciclomotore",
     anchor: { chapter: 17, text: "ciclomotor" },
     question: "Come superi un ciclomotore lento?",
-    setup: "Strada a doppio senso. Davanti a noi, vicino al margine, un ciclomotore lento.",
+    setup: "Strada a doppio senso, l'altra corsia è libera. Davanti a noi, vicino al margine, un ciclomotore lento.",
     board: {
       kind: "plan",
       corner: "tl",
       shapes: TWO_WAY,
-      zones: [{ d: rect(348, 0, 497, 640), label: "Chi arriva di fronte", at: [160, 320], step: 1, until: 3 }, { d: rect(503, 260, 600, 560), label: "Spazio di lato", at: [850, 410], step: 3 }],
+      zones: [{ d: rect(503, 300, 600, 600), label: "Distanza laterale", at: [850, 450], step: 2 }],
       signs: [],
     },
     cars: [
       { id: "M", color: "black", kind: "moto", tag: null, path: "M625 520 L625 -140" },
       { id: "N", color: "white", tag: null, path: "M580 1060 L580 760 C580 690 430 690 430 620 L430 330 C430 260 580 260 580 190 L580 -140" },
-      { id: "O", color: "red", tag: null, path: "M420 -140 L420 1140" },
     ],
     steps: [
-      { car: "N", stopAt: 280, text: "Resti dietro: dall'altra parte arriva qualcuno." },
-      { car: "O", text: "Lasci passare l'auto che arriva di fronte." },
-      { car: "N", stopAt: 900, state: { blink: { N: "left" } }, text: "Segnali e superi lasciando spazio di lato al ciclomotore." },
-      { car: ["N", "M"], state: { blink: { N: "off" } }, text: "Rientri a destra senza stringerlo." },
+      { car: "N", stopAt: 280, text: "Davanti a te un ciclomotore lento, vicino al margine destro." },
+      { car: "N", stopAt: 900, text: "Lo superi rapidamente, a distanza laterale adeguata." },
+      { car: ["N", "M"], text: "Rientri a destra senza creare pericolo." },
     ],
   },
 ];
