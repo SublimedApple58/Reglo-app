@@ -242,7 +242,7 @@
       "kind": "family",
       "title": "Due anni senza violazioni",
       "text": "Torni ai punti iniziali. Se hai almeno 20 punti, ne guadagni 2, fino a 10 in più.",
-      "aside": "scena:20-punti",
+      "aside": "scena:20-punti-slide",
       "codes": [
         "20016"
       ],

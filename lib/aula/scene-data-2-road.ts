@@ -76,8 +76,9 @@ export const SCENES_2_NEW: SceneSpec[] = [
         stopAt: noseAt(308),
         text: "Senza barriere: i pannelli con 3, 2 e 1 barra dicono quanto manca ai binari.",
       },
-      { car: "T", text: "Croce di Sant'Andrea: arriva un treno, ti fermi alla striscia." },
-      { car: "N", text: "Riparti dopo il passaggio del treno." },
+      // Il treno resta in vista appena oltre la strada (muso a x ≈ 0, coda a x ≈ 410).
+      { car: "T", stopAt: 1280, text: "Croce di Sant'Andrea: arriva un treno, ti fermi alla striscia." },
+      { car: ["T", "N"], text: "Riparti dopo il passaggio del treno." },
     ],
   },
 ];

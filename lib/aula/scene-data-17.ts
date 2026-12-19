@@ -59,7 +59,7 @@ export const SCENES_17: SceneSpec[] = [
         { d: "M500 0 V1000 M660 560 V1000", tone: "dash" },
       ],
       zones: [
-        { d: "M662 1000 V575 L736 600 V1000 Z", label: "Corsia di accelerazione", at: [880, 800], step: 1, until: 3 },
+        { d: "M662 1000 V575 L736 600 V1000 Z", label: "Accelerazione", at: [862, 800], step: 1, until: 3 },
         { d: rect(503, 160, 655, 470), label: "Corsia libera", at: [860, 300], step: 3 },
       ],
       signs: [],

@@ -23,23 +23,25 @@ export const SCENES_1: SceneSpec[] = [
     board: {
       kind: "plan",
       corner: "tl",
+      // La nostra carreggiata è larga (due corsie da 250) perché i nomi stiano
+      // dentro la parte che indicano, non a cavallo delle strisce.
       shapes: [
-        { d: full(70, 130), tone: "verge" },
-        { d: full(870, 930), tone: "verge" },
-        { d: full(130, 430), tone: "road" },
-        { d: full(570, 870), tone: "road" },
-        { d: full(430, 570), tone: "island" },
-        { d: "M136 0 V1000 M424 0 V1000 M576 0 V1000 M864 0 V1000", tone: "line", w: 5 },
-        { d: "M280 0 V1000 M720 0 V1000", tone: "dash" },
+        { d: full(0, 290), tone: "road" },
+        { d: full(360, 860), tone: "road" },
+        { d: full(290, 360), tone: "island" },
+        { d: full(860, 920), tone: "verge" },
+        { d: "M284 0 V1000 M366 0 V1000 M854 0 V1000", tone: "line", w: 5 },
+        { d: "M145 0 V1000 M610 0 V1000", tone: "dash" },
       ],
       zones: [
-        { d: full(570, 870), label: "Carreggiata", at: [795, 140], step: 1 },
-        { d: full(720, 870), label: "Corsia", at: [795, 330], step: 2 },
-        { d: full(870, 930), label: "Banchina", at: [870, 520], step: 3 },
-        { d: full(430, 570), label: "Spartitraffico", at: [500, 840], step: 4 },
+        { d: full(360, 860), label: "Carreggiata", at: [485, 140], step: 1 },
+        { d: full(610, 860), label: "Corsia", at: [735, 330], step: 2 },
+        { d: full(860, 920), label: "Banchina", at: [850, 520], step: 3 },
+        { d: full(290, 360), label: "Spartitraffico", at: [325, 840], step: 4 },
       ],
     },
-    cars: [{ id: "N", color: "white", tag: null, path: "M645 1060 L645 -140" }],
+    // Noi teniamo la destra: corsia di destra a strada libera.
+    cars: [{ id: "N", color: "white", tag: null, path: "M735 1060 L735 -140" }],
     steps: [
       { text: "Carreggiata: la parte della strada dove passano i veicoli." },
       { car: "N", stopAt: 420, text: "Corsia: larga quanto basta per una sola fila di veicoli." },
@@ -49,23 +51,27 @@ export const SCENES_1: SceneSpec[] = [
   },
   {
     id: "01-corsie",
+    // Finisce coi veicoli fermi in vista: la conclusione si vede (QA 19/12).
+    endStopped: true,
     anchor: { chapter: 1, text: "corsia specializzata per consentire ed agevolare l'ingresso" },
     question: "A cosa servono le corsie laterali?",
     setup: "Carreggiata a due corsie: in basso un'entrata, in alto un'uscita.",
     board: {
       kind: "plan",
       corner: "tl",
+      // Corsie laterali parallele alla carreggiata, col raccordo a punta e la
+      // striscia di margine continua: si leggono come corsie, non come tacche.
       shapes: [
         { d: full(250, 550), tone: "road" },
-        { d: "M550 1000 L700 1000 L700 600 L550 460 Z", tone: "road" },
-        { d: "M550 400 L700 260 L700 0 L550 0 Z", tone: "road" },
-        { d: "M256 0 V1000 M700 1000 V600 M700 260 V0 M550 460 V400", tone: "line", w: 5 },
+        { d: "M550 1000 H700 V560 L550 400 Z", tone: "road" },
+        { d: "M550 360 L700 200 V0 H550 Z", tone: "road" },
+        { d: "M256 0 V1000 M700 1000 V560 L550 400 V360 L700 200 V0", tone: "line", w: 5 },
         { d: "M400 0 V1000", tone: "dash" },
-        { d: "M550 1000 V610 M550 250 V0", tone: "dash" },
+        { d: "M550 1000 V560 M550 200 V0", tone: "dash" },
       ],
       zones: [
-        { d: "M550 1000 L700 1000 L700 600 L550 460 Z", label: "Accelerazione", at: [850, 800], step: 1 },
-        { d: "M550 400 L700 260 L700 0 L550 0 Z", label: "Decelerazione", at: [850, 130], step: 3 },
+        { d: "M550 1000 H700 V560 L550 400 Z", label: "Accelerazione", at: [850, 820], step: 1 },
+        { d: "M550 360 L700 200 V0 H550 Z", label: "Decelerazione", at: [850, 110], step: 3 },
       ],
     },
     cars: [
@@ -74,7 +80,7 @@ export const SCENES_1: SceneSpec[] = [
     ],
     steps: [
       { car: "A", stopAt: 380, text: "Accelerazione: qui prendi velocità prima di entrare." },
-      { car: "A", text: "Poi entri nella carreggiata, quando la corsia è libera." },
+      { car: "A", stopAt: 1000, text: "Poi entri nella carreggiata, quando la corsia è libera." },
       { car: "B", text: "Decelerazione: rallenti lì, senza frenare chi prosegue." },
     ],
   },

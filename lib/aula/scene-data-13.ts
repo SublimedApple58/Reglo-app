@@ -43,6 +43,8 @@ export const SCENES_13: SceneSpec[] = [
   },
   {
     id: "13-cambio-corsia",
+    // Finisce coi veicoli fermi in vista: la conclusione si vede (QA 19/12).
+    endStopped: true,
     anchor: { chapter: 13, text: "cambio di corsia" },
     question: "Quando cambi corsia?",
     setup: "Carreggiata con due corsie nel nostro senso. Vogliamo passare nella corsia di sinistra.",
@@ -68,12 +70,15 @@ export const SCENES_13: SceneSpec[] = [
     ],
     steps: [
       { car: "N", stopAt: 400, text: "Prima di spostarti guardi negli specchi e segnali con la freccia." },
-      { car: "O", text: "Da dietro arriva un'auto: la lasci passare." },
-      { car: "N", text: "Ora la corsia è libera: ti sposti a sinistra." },
+      // L'auto che passa si ferma in vista più avanti; noi entriamo nella corsia dietro di lei.
+      { car: "O", stopAt: 960, text: "Da dietro arriva un'auto: la lasci passare." },
+      { car: "N", stopAt: 740, text: "Ora la corsia è libera: ti sposti a sinistra." },
     ],
   },
   {
     id: "13-immissione",
+    // Finisce coi veicoli fermi in vista: la conclusione si vede (QA 19/12).
+    endStopped: true,
     anchor: { chapter: 13, text: "immettersi" },
     question: "Come riparti dal margine?",
     setup: "Sei fermo sul margine destro di una strada a doppio senso.",
@@ -99,12 +104,14 @@ export const SCENES_13: SceneSpec[] = [
     ],
     steps: [
       { car: "N", stopAt: 8, text: "Segnali con la freccia e guardi negli specchi." },
-      { car: "O", text: "Arriva un'auto: le dai la precedenza." },
-      { car: "N", text: "Con la strada libera ti immetti nel traffico." },
+      { car: "O", stopAt: 1010, text: "Arriva un'auto: le dai la precedenza." },
+      { car: "N", stopAt: 220, text: "Con la strada libera ti immetti nel traffico." },
     ],
   },
   {
     id: "13-inversione",
+    // Finisce coi veicoli fermi in vista: la conclusione si vede (QA 19/12).
+    endStopped: true,
     anchor: { chapter: 13, text: "inversione di marcia" },
     question: "Quando puoi invertire la marcia?",
     setup: "Strada a doppio senso, rettilinea e con buona visibilità. Vuoi tornare indietro.",
@@ -129,8 +136,8 @@ export const SCENES_13: SceneSpec[] = [
     ],
     steps: [
       { car: "N", stopAt: 440, text: "Accosti a destra, segnali a sinistra e guardi nei due sensi." },
-      { car: "O", text: "Arriva un'auto di fronte: aspetti che passi." },
-      { car: "N", text: "Con la strada libera nei due sensi inverti la marcia." },
+      { car: "O", stopAt: 990, text: "Arriva un'auto di fronte: aspetti che passi." },
+      { car: "N", stopAt: 810, text: "Con la strada libera nei due sensi inverti la marcia." },
     ],
   },
 ];

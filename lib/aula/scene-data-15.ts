@@ -47,13 +47,16 @@ export const SCENES_15: SceneSpec[] = [
   },
   {
     id: "15-dosso",
+    // Finisce coi veicoli fermi in vista: la conclusione si vede (QA 19/12).
+    endStopped: true,
     anchor: { chapter: 15, text: "dosso" },
     question: "Sorpassi prima del dosso?",
     setup: "Strada a doppio senso. Davanti a noi un veicolo lento, più avanti un dosso.",
     board: {
       kind: "plan",
       corner: "tl",
-      shapes: [...ROAD, { d: "M500 0 V1000", tone: "dash" }],
+      // Il dosso disegnato sulla strada: la fascia in rilievo dove la strada scollina.
+      shapes: [...ROAD, { d: rect(346, 235, 654, 285), tone: "verge" }, { d: "M500 0 V1000", tone: "dash" }],
       zones: [{ d: rect(348, 120, 652, 400), label: "Dosso: oltre non vedi", at: [160, 260], step: 1, until: 4 }],
       signs: [{ at: [800, 640], icon: "dosso" }],
     },
@@ -64,9 +67,9 @@ export const SCENES_15: SceneSpec[] = [
     ],
     steps: [
       { car: "N", stopAt: 480, text: "Davanti c'è un dosso: chi arriva di fronte non si vede." },
-      { car: "O", text: "Infatti da oltre il dosso arriva un'auto." },
+      { car: "O", stopAt: 940, text: "Infatti da oltre il dosso arriva un'auto." },
       { car: "T", text: "Il veicolo lento supera il dosso." },
-      { car: "N", text: "Tu resti dietro: il sorpasso lo fai dove vedi la strada libera." },
+      { car: "N", stopAt: 560, text: "Tu resti dietro: il sorpasso lo fai dove vedi la strada libera." },
     ],
   },
   {

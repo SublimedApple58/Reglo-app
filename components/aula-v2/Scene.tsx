@@ -281,7 +281,8 @@ function SignGlyph({ icon }: { icon: RoadSign["icon"] }) {
   }
   if (icon === "sosta-inizio" || icon === "sosta-fine") {
     // Divieto di sosta (fondo blu, bordo e barra rossi) con il pannello integrativo
-    // modello II.5 (quiz 129/130): inizio = frecce su e giù, fine = sola freccia in giù.
+    // modello II.5 come nelle figure del ministero (quiz 128 e 130): inizio = una
+    // freccia in su per tutto il pannello, fine = freccia in giù in basso.
     const start = icon === "sosta-inizio";
     return (
       <g transform="scale(1.35)">
@@ -289,8 +290,11 @@ function SignGlyph({ icon }: { icon: RoadSign["icon"] }) {
         <circle cy={-34} r={19} fill="#1f5aa6" />
         <path d="M-13 -47 L13 -21" stroke="#d8382b" strokeWidth={6} />
         <rect x={-13} y={-4} width={26} height={52} rx={4} fill="#fff" stroke="#2b2b2b" strokeWidth={2} />
-        {start ? <path d="M0 20 V1 M-6 8 L0 0 L6 8" fill="none" stroke="#111" strokeWidth={3} /> : null}
-        <path d="M0 25 V44 M-6 37 L0 45 L6 37" fill="none" stroke="#111" strokeWidth={3} />
+        {start ? (
+          <path d="M0 42 V3 M-7 11 L0 2 L7 11" fill="none" stroke="#111" strokeWidth={3} />
+        ) : (
+          <path d="M0 25 V44 M-6 37 L0 45 L6 37" fill="none" stroke="#111" strokeWidth={3} />
+        )}
       </g>
     );
   }

@@ -37,7 +37,7 @@ export const SCENES_10: SceneSpec[] = [
     },
     cars: [{ id: "N", color: "white", tag: null, path: "M580 1060 L580 -140" }],
     steps: [
-      { car: "N", stopAt: 260, text: "Pannello con le frecce su e giù: da qui comincia il divieto." },
+      { car: "N", stopAt: 260, text: "Pannello con la freccia in su: da qui comincia il divieto." },
       { car: "N", stopAt: 560, text: "Lungo tutto il tratto non puoi sostare." },
       { car: "N", stopAt: 790, text: "Pannello con la sola freccia in giù: qui il divieto finisce." },
       { car: "N", text: "Oltre il segnale di fine, il divieto non vale più." },

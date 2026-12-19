@@ -153,7 +153,7 @@ export const SCENES_22: SceneSpec[] = [
       kind: "patient",
       labels: [
         { text: "Ferita", at: [700, 520], step: 1 },
-        { text: "Garza pulita", at: [860, 560], step: 2 },
+        { text: "Garza pulita", at: [700, 790], step: 2 },
         { text: "Pressione", at: [860, 340], step: 3 },
       ],
     },

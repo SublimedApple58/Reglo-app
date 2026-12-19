@@ -28,12 +28,13 @@ export const SCENES_16: SceneSpec[] = [
         { d: "M500 0 V170 M500 300 V1000", tone: "dash" },
       ],
       zones: [
-        { d: rect(598, 300, 656, 430), label: "Vicino all'incrocio: no", at: [850, 365], step: 1 },
+        // Il divieto non si accende in lime (il lime è «qui puoi»): solo il nome, accanto al tratto vietato.
+        { d: "M627 365 Z", label: "Vicino all'incrocio: no", at: [830, 365], step: 1 },
         { d: rect(598, 560, 656, 760), label: "Qui puoi sostare", at: [850, 660], step: 2 },
       ],
       signs: [],
     },
-    cars: [{ id: "N", color: "white", tag: null, path: "M570 1060 L570 830 C570 770 627 770 627 710 L627 650" }],
+    cars: [{ id: "N", color: "white", tag: null, path: "M570 1060 L570 830 C570 770 636 770 636 710 L636 650" }],
     steps: [
       { car: "N", stopAt: 200, text: "Vicino all'incrocio non puoi fermarti né sostare." },
       { text: "Prima dell'incrocio, a distanza, c'è posto." },

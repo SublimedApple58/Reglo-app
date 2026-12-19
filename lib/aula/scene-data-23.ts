@@ -149,9 +149,11 @@ export const SCENES_23: SceneSpec[] = [
       ],
     },
     cars: [],
+    // Il quadro di partenza non è sbiadito: gli altri documenti ci sono già, manca il certificato.
+    initial: { on: { registration: true, licence: true, plate: true } },
     steps: [
       { state: { on: { insurance: true } }, text: "L'impresa ti rilascia il certificato di assicurazione." },
-      { state: { on: { registration: true } }, text: "Lo tieni a bordo, con gli altri documenti del veicolo." },
+      { state: { on: { insurance: true } }, text: "Lo tieni a bordo, con gli altri documenti del veicolo." },
     ],
   },
 ];
