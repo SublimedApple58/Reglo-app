@@ -1,0 +1,94 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "portiere-passeggeri-e-gallerie",
+  "checkedAt": "2026-12-19T00:07:08.074Z",
+  "blocksHash": "e0012d0f243a021b01e2b35e882f6cebda62d27adbf5efba510d3ac1bd710987",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 9,
+    "total": 9,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 6,
+    "total": 6,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. b",
+        "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata. Durante la fermata, che non deve comunque arrecare intralcio alla circolazione, il conducente deve essere presente e pronto a riprendere la marcia",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "ppg-fermata"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 2 e 4",
+        "quote": "Salvo diversa segnalazione, ovvero nel caso previsto dal comma 4, in caso di fermata o di sosta il veicolo deve essere collocato il più vicino possibile al margine destro della carreggiata, parallelamente ad esso e secondo il senso di marcia. … 4. Nelle strade urbane a senso unico di marcia la sosta è consentita anche lungo il margine sinistro della carreggiata",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "ppg-margine"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 7",
+        "quote": "È fatto divieto a chiunque di aprire le porte di un veicolo, di discendere dallo stesso, nonché di lasciare aperte le porte, senza essersi assicurato che ciò non costituisca pericolo o intralcio per gli altri utenti della strada.",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "ppg-porte"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 10",
+        "quote": "Il segnale GALLERIA (fig. II.316) indica l'inizio di una galleria naturale o artificiale; … Il segnale è installato prima dell'imbocco della galleria.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "ppg-galleria"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 10",
+        "quote": "Il segnale ricorda le norme di comportamento da osservare nelle gallerie, e cioè: a) accendere le luci anabbaglianti; b) divieto di fermata e di sosta; c) divieto di compiere inversioni di marcia; d) spegnere il motore in caso di arresto per motivi di traffico.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "ppg-galleria-norme"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.6",
+        "quote": "precauzioni da adottare nello scendere dal veicolo",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 6,
+    "total": 6,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 14545,
+    "outputTokens": 1310,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0689
+  }
+}

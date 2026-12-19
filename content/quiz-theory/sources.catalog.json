@@ -1768,5 +1768,23 @@
     "chapters": [
       20
     ]
+  },
+  {
+    "slug": "cds-art-186-bis",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 186-bis",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art186bis",
+    "chapters": [
+      22
+    ]
+  },
+  {
+    "slug": "cds-art-187",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 187",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art187",
+    "chapters": [
+      22
+    ]
   }
 ]

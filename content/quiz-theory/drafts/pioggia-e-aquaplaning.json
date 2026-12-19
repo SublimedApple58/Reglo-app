@@ -1,0 +1,116 @@
+{
+  "topicSlug": "pioggia-e-aquaplaning",
+  "chapterNumber": 21,
+  "title": "Pioggia e aquaplaning",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 141, 149 (snapshot Normattiva); Regolamento art. 93 per il segnale Strada sdrucciolevole con il pannello della pioggia; D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 21002, 21003 per la guida sotto la pioggia e l'aquaplaning, che le norme non descrivono. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "principi fondamentali relativi all'osservanza della distanza di sicurezza fra i veicoli, allo spazio di frenata e alla tenuta di strada in diverse condizioni sia atmosferiche sia della strada"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "pa-velocita",
+      "text": "Il conducente deve regolare la velocità tenendo conto, fra l'altro, delle condizioni della strada e di ogni altra circostanza, in modo da evitare ogni pericolo per la sicurezza delle persone e delle cose.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose"
+    },
+    {
+      "id": "pa-visibilita",
+      "text": "Il conducente deve regolare la velocità quando la visibilità è insufficiente per le condizioni atmosferiche.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "In particolare, il conducente deve regolare la velocità … nei casi di insufficiente visibilità per condizioni atmosferiche"
+    },
+    {
+      "id": "pa-controllo",
+      "text": "Il conducente deve sempre conservare il controllo del veicolo ed essere in grado di compiere in sicurezza tutte le manovre necessarie, specialmente fermarsi in tempo.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo"
+    },
+    {
+      "id": "pa-distanza",
+      "text": "Durante la marcia si deve tenere dal veicolo che precede una distanza di sicurezza che garantisca in ogni caso l'arresto tempestivo ed eviti collisioni.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    },
+    {
+      "id": "pa-sdrucciolevole",
+      "text": "Il segnale Strada sdrucciolevole presegnala un tratto di carreggiata che in particolari condizioni può essere più scivoloso del normale.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 1",
+      "quote": "Il segnale STRADA SDRUCCIOLEVOLE (fig. II.22) deve essere usato per presegnalare un tratto della carreggiata che in particolari condizioni può presentare una superficie sdrucciolevole in misura superiore al normale."
+    },
+    {
+      "id": "pa-pannello",
+      "text": "Le particolari condizioni, soprattutto pioggia o gelo, si indicano con i pannelli integrativi; per la pioggia e per il gelo ci sono pannelli appositi.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 2",
+      "quote": "Le particolari condizioni, consistenti prevalentemente in pioggia, gelo o altre cause localizzate, devono essere indicate mediante i pannelli integrativi modello II.6 unitamente a quelli integrativi modello II.2 e modello II.5. Per pioggia e gelo si devono utilizzare i pannelli II.6/h e II.6/i"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Con la pioggia l'asfalto diventa scivoloso, vedi peggio e ti servono più metri per fermarti. Quindi rallenti e allunghi la distanza da chi ti sta davanti: devi poterti fermare in tempo senza urtarlo."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/918.gif",
+      "name": "Strada sdrucciolevole con pannello: in caso di pioggia",
+      "explanation": "Ti avvisa che questo tratto, in caso di pioggia, può essere più scivoloso del normale."
+    },
+    {
+      "type": "heading",
+      "text": "Guidare sotto la pioggia"
+    },
+    {
+      "type": "text",
+      "text": "Tieni accesi i tergicristalli e i vetri liberi dall'appannamento, con l'aria diretta sul parabrezza. Più vedi, prima reagisci."
+    },
+    {
+      "type": "text",
+      "text": "Sterzo e freni li usi con dolcezza. Sul bagnato una frenata energica o una sterzata brusca possono bloccare le ruote e farti sbandare: frena prima e con calma."
+    },
+    {
+      "type": "text",
+      "text": "Le pozzanghere le passi piano, mai di corsa. In marcia tieni il piede lontano dalla frizione: la premi solo per cambiare marcia o per fermarti. Non servono la mascherina sul radiatore, che è roba da freddo, né le quattro frecce accese mentre viaggi."
+    },
+    {
+      "type": "heading",
+      "text": "L'aquaplaning"
+    },
+    {
+      "type": "text",
+      "text": "Se sull'asfalto c'è un velo d'acqua, il pneumatico può non riuscire a smaltirla: ci sale sopra e le ruote scivolano sull'acqua. Il contatto con l'asfalto si perde, l'aderenza crolla, sterzo e freni rispondono poco e il rischio di sbandare cresce."
+    },
+    {
+      "type": "text",
+      "text": "Succede più facilmente se vai forte e con i veicoli più leggeri. Conta molto il battistrada: lo spessore e il disegno sono i canali da cui l'acqua esce, e con gomme consumate l'aquaplaning comincia a velocità più bassa."
+    },
+    {
+      "type": "text",
+      "text": "Una carreggiata con forte pendenza laterale fa scolare l'acqua: non aumenta l'aquaplaning. Se lo senti arrivare, togli piano il piede dall'acceleratore, tieni il volante diritto e non inchiodare."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Con la pioggia: meno velocità, più distanza, tergicristalli accesi, vetri senza appannamento.",
+        "Niente frenate energiche né sterzate brusche; le pozzanghere si passano piano.",
+        "L'aquaplaning toglie aderenza e fa sbandare; è più facile ad alta velocità, con gomme consumate e veicoli leggeri."
+      ]
+    }
+  ]
+}

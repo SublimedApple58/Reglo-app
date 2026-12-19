@@ -1,0 +1,145 @@
+{
+  "topicSlug": "guidare-nella-nebbia",
+  "chapterNumber": 21,
+  "title": "Guidare nella nebbia",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 141, 149, 153 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali del codice 21006; figure 696 e 698 (dai codici del capitolo 18). Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "fattori di rischio legati alle diverse condizioni della strada; in particolare il loro cambiamento in base alle condizioni atmosferiche e al passaggio dal giorno alla notte"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "nb-velocita",
+      "text": "Il conducente deve regolare la velocità nei casi di insufficiente visibilità per condizioni atmosferiche o per altre cause.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "In particolare, il conducente deve regolare la velocità … nei casi di insufficiente visibilità per condizioni atmosferiche o per altre cause"
+    },
+    {
+      "id": "nb-arresto",
+      "text": "Il conducente deve conservare il controllo del veicolo ed essere in grado di compiere le manovre necessarie in sicurezza, specialmente l'arresto tempestivo entro i limiti del suo campo di visibilità e davanti a qualsiasi ostacolo prevedibile.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
+    },
+    {
+      "id": "nb-distanza",
+      "text": "Durante la marcia si deve tenere dal veicolo che precede una distanza di sicurezza tale da garantire l'arresto tempestivo ed evitare collisioni.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    },
+    {
+      "id": "nb-anabbaglianti",
+      "text": "Anche di giorno, in caso di nebbia, durante la marcia si devono tenere accese le luci di posizione e della targa e, sui veicoli a motore, in aggiunta anche i proiettori anabbaglianti.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 1",
+      "quote": "ed anche di giorno nelle gallerie, in caso di nebbia, … durante la marcia dei veicoli … si devono tenere accese le luci di posizione, le luci della targa … In aggiunta a tali luci, sui veicoli a motore, si devono tenere accesi anche i proiettori anabbaglianti."
+    },
+    {
+      "id": "nb-fendinebbia",
+      "text": "Di giorno, in caso di nebbia, i proiettori anabbaglianti e quelli di profondità possono essere sostituiti dai proiettori fendinebbia anteriori.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 2",
+      "quote": "Di giorno, in caso di nebbia, fumo, foschia, nevicata in atto, pioggia intensa, i proiettori anabbaglianti e quelli di profondità possono essere sostituiti da proiettori fendinebbia anteriori."
+    },
+    {
+      "id": "nb-retronebbia",
+      "text": "In caso di nebbia con visibilità inferiore a 50 metri deve essere usata la luce posteriore per nebbia, se il veicolo ne è dotato.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 8",
+      "quote": "In caso di nebbia con visibilità inferiore a 50 metri, di pioggia intensa o di fitta nevicata in atto deve essere usata la luce posteriore per nebbia, qualora il veicolo ne sia dotato."
+    },
+    {
+      "id": "nb-sosta-luci",
+      "text": "In caso di nebbia, salvo velocipedi, ciclomotori a due ruote e motocicli, le luci vanno usate anche durante la fermata o la sosta, a meno che il veicolo sia reso pienamente visibile dall'illuminazione pubblica o sia collocato fuori dalla carreggiata.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 1 e c. 5",
+      "quote": "ed anche di giorno nelle gallerie, in caso di nebbia … Nei casi indicati dal comma 1, ad eccezione dei velocipedi e dei ciclomotori a due ruote e dei motocicli, l'uso dei dispositivi di segnalazione visiva è obbligatorio anche durante la fermata o la sosta, a meno che il veicolo sia reso pienamente visibile dall'illuminazione pubblica o venga collocato fuori dalla carreggiata."
+    },
+    {
+      "id": "nb-quattro-frecce",
+      "text": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo quando si verificano improvvisi rallentamenti o incolonnamenti e in tutti i casi in cui la fermata di emergenza è un pericolo, anche momentaneo, per gli altri utenti della strada.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 7 lett. d, e",
+      "quote": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo: … d) quando si verifichino improvvisi rallentamenti o incolonnamenti; e) in tutti i casi in cui la fermata di emergenza costituisce pericolo anche momentaneo per gli altri utenti della strada."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Nella nebbia fitta tu vedi poco e gli altri vedono poco te. Le regole sono due: vai a una velocità adatta a quello che vedi, e fatti vedere con le luci giuste. Guida con la massima prudenza e concentrazione."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/696.gif",
+      "name": "Spia degli anabbaglianti accesi",
+      "explanation": "Ti dice che gli anabbaglianti sono accesi: con la nebbia vanno tenuti accesi anche di giorno."
+    },
+    {
+      "type": "heading",
+      "text": "Velocità e distanza"
+    },
+    {
+      "type": "text",
+      "text": "Regola la velocità sulla visibilità: devi riuscire a fermarti entro lo spazio che vedi, anche davanti a un ostacolo che compare dal grigio. Per orientarti lasciati guidare dalla segnaletica orizzontale, le strisce sull'asfalto, e resta dritto nella tua corsia."
+    },
+    {
+      "type": "text",
+      "text": "Tieni una distanza che ti permetta di fermarti in tempo se chi ti precede frena. Non accodarti attaccato alle sue luci posteriori: se frena all'improvviso, lo tamponi."
+    },
+    {
+      "type": "text",
+      "text": "Per farti notare non servono trucchi: il clacson suonato di continuo, la freccia sinistra sempre accesa o la guida a zig zag confondono e mettono in pericolo chi ti sta intorno. La cintura resta allacciata: in un urto ti protegge, sganciata no."
+    },
+    {
+      "type": "heading",
+      "text": "Le luci"
+    },
+    {
+      "type": "text",
+      "text": "Con la nebbia accendi gli anabbaglianti anche di giorno, oltre alle luci di posizione. Le sole luci di posizione non bastano: non illuminano la strada. Di giorno, al posto degli anabbaglianti, puoi accendere i fendinebbia anteriori, se l'auto li ha."
+    },
+    {
+      "type": "text",
+      "text": "Se vedi a meno di 50 metri accendi anche la luce posteriore per nebbia, se l'auto ce l'ha: chi arriva da dietro ti vede prima."
+    },
+    {
+      "type": "heading",
+      "text": "Se devi fermarti"
+    },
+    {
+      "type": "text",
+      "text": "Nella nebbia evita di fermarti sulla carreggiata, salvo cause di forza maggiore: se ti serve una sosta, cerca un posto fuori, come una piazzola o un'area di servizio."
+    },
+    {
+      "type": "text",
+      "text": "Se sei costretto a fermarti sulla carreggiata, accendi le quattro frecce: vanno azionate quando la fermata di emergenza è un pericolo per gli altri, e anche quando il traffico rallenta all'improvviso o si forma una coda. Tieni accese anche le luci, a meno che un lampione non ti renda pienamente visibile."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/698.gif",
+      "name": "Spia delle quattro frecce accese (segnalazione luminosa di pericolo)",
+      "explanation": "Ti dice che le quattro frecce sono accese: vanno azionate, per esempio, quando la fermata di emergenza è un pericolo per gli altri."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Velocità adatta a quello che vedi: devi poterti fermare nello spazio libero che hai davanti.",
+        "Nebbia: anabbaglianti accesi anche di giorno (o fendinebbia anteriori); le sole luci di posizione non bastano. Sotto i 50 metri anche la luce posteriore per nebbia.",
+        "Distanza lunga da chi ti precede; niente clacson continuo, freccia accesa o zig zag, e cintura allacciata.",
+        "Fermati fuori dalla carreggiata; se sei costretto a fermarti sulla carreggiata, quattro frecce."
+      ]
+    }
+  ]
+}

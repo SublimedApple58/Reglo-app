@@ -1,0 +1,177 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:23:25.359Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 17755,
+    "outputTokens": 2598,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1087
+  },
+  "answers": [
+    {
+      "id": 97403,
+      "answer": "V",
+      "evidence": "Sulla neve servono le gomme invernali, montate su tutte e quattro le ruote, oppure le catene sulle ruote motrici"
+    },
+    {
+      "id": 97404,
+      "answer": "V",
+      "evidence": "Su tutti e due vai piano"
+    },
+    {
+      "id": 97405,
+      "answer": "V",
+      "evidence": "tieni una distanza di sicurezza molto più lunga del solito"
+    },
+    {
+      "id": 97406,
+      "answer": "V",
+      "evidence": "Ogni gesto va fatto con dolcezza: niente accelerate brusche, nemmeno alla partenza, niente sterzate improvvise e niente frenate energiche"
+    },
+    {
+      "id": 97407,
+      "answer": "V",
+      "evidence": "niente accelerate brusche, nemmeno alla partenza"
+    },
+    {
+      "id": 97408,
+      "answer": "F",
+      "evidence": "niente frenate energiche"
+    },
+    {
+      "id": 97409,
+      "answer": "F",
+      "evidence": "niente accelerate brusche, nemmeno alla partenza"
+    },
+    {
+      "id": 97410,
+      "answer": "F",
+      "evidence": "niente sterzate improvvise"
+    },
+    {
+      "id": 97411,
+      "answer": "F",
+      "evidence": "Se l'auto sbanda non frenare a fondo"
+    },
+    {
+      "id": 97412,
+      "answer": "V",
+      "evidence": "Velocità moderata, distanza lunga, nessuna accelerata brusca"
+    },
+    {
+      "id": 97413,
+      "answer": "V",
+      "evidence": "Velocità moderata, distanza lunga, nessuna accelerata brusca"
+    },
+    {
+      "id": 97414,
+      "answer": "V",
+      "evidence": "Quando incroci un altro veicolo allarga la distanza dalla sua traiettoria"
+    },
+    {
+      "id": 97415,
+      "answer": "V",
+      "evidence": "In discesa usa le marce basse, mai il folle"
+    },
+    {
+      "id": 97416,
+      "answer": "V",
+      "evidence": "Velocità moderata, distanza lunga, nessuna accelerata brusca"
+    },
+    {
+      "id": 97417,
+      "answer": "V",
+      "evidence": "Fai più attenzione nelle zone in ombra"
+    },
+    {
+      "id": 97418,
+      "answer": "V",
+      "evidence": "Se l'auto ha la doppia trazione, inseriscila"
+    },
+    {
+      "id": 97419,
+      "answer": "F",
+      "evidence": "Ma non stringerti contro il guardrail"
+    },
+    {
+      "id": 97420,
+      "answer": "F",
+      "evidence": "E le catene sul ghiaccio vanno bene: gomme chiodate solo davanti non sono la soluzione"
+    },
+    {
+      "id": 97421,
+      "answer": "F",
+      "evidence": "allarga la distanza dalla sua traiettoria, senza frenare forte"
+    },
+    {
+      "id": 97422,
+      "answer": "F",
+      "evidence": "In discesa usa le marce basse, mai il folle"
+    },
+    {
+      "id": 97458,
+      "answer": "V",
+      "evidence": "metti sotto la ruota che slitta qualcosa che faccia presa: pezzi di legno, i tappetini dell'auto"
+    },
+    {
+      "id": 97459,
+      "answer": "V",
+      "evidence": "Se in prima slitta, prova a partire con una marcia più alta, la seconda"
+    },
+    {
+      "id": 97460,
+      "answer": "F",
+      "evidence": "Sul ghiaccio l'aderenza è ancora più bassa che sulla neve"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

@@ -18,6 +18,7 @@ import {
   type SceneColor,
   type SceneLabel,
   type SceneState,
+  type SceneWeather,
 } from "@/lib/aula/scenes";
 import { armFrame, armRect, corePolygon, polyD, C, FAR, type Arm } from "@/lib/aula/scene-geometry";
 import { cx } from "@/components/sala-quiz/ui";
@@ -215,6 +216,16 @@ function SignCar({ cx, cls }: { cx: number; cls: string }) {
 
 /** Il segnale a bordo strada, disegnato come nella figura (larghezza ~96). */
 function SignGlyph({ icon }: { icon: RoadSign["icon"] }) {
+  if (icon === "triangolo") {
+    // Segnale mobile di pericolo: triangolo rosso col bordo, vuoto dentro, sul suo piedino.
+    return (
+      <g>
+        <path d="M0 -40 L38 26 L-38 26 Z" className={a.sceneTriangle} />
+        <path d="M0 -18 L18 14 L-18 14 Z" className={a.sceneTriangleIn} />
+        <path d="M-14 26 L-22 40 M14 26 L22 40" className={a.sceneTriangleFoot} />
+      </g>
+    );
+  }
   if (icon === "croce") {
     // Croce di Sant'Andrea: due bracci bianchi bordati di rosso.
     return (
@@ -451,6 +462,8 @@ const PLAN_TONE: Record<PlanShape["tone"], string> = {
   zebra: a.scenePlanZebra,
   rails: a.sceneRail,
   stop: a.sceneStop,
+  puddle: a.scenePuddle,
+  ice: a.sceneIce,
 };
 const MARKING = new Set<PlanShape["tone"]>(["line", "dash", "zebra", "stop"]);
 function Plan({ board, shown }: { board: Extract<Board, { kind: "plan" }>; shown: number }) {
@@ -881,6 +894,44 @@ const BEAM_SCALE: Record<SceneBeam, number> = { off: 0, low: 0.36, high: 1 };
  * disegnato sotto tutti i veicoli. Passare da corto a lungo è una scala sul
  * compositore (niente ridisegno del tracciato), morbida come le zone delle piante.
  */
+const RAIN = Array.from({ length: 70 }, (_, i) => ({ x: (i * 137) % 1040 - 20, y: (i * 251) % 1000, l: 26 + ((i * 7) % 18) }));
+const FLAKES = Array.from({ length: 80 }, (_, i) => ({ x: (i * 173) % 1000, y: (i * 389) % 1000, r: 3 + ((i * 5) % 4) }));
+
+/**
+ * Il tempo sulla pianta (argomento 21). Gli strati sono sempre montati e si
+ * accendono in dissolvenza: pioggia a righe che scendono, nebbia che copre il
+ * lontano (in alto) e lascia vedere il vicino, neve sulla strada con i fiocchi.
+ */
+function Weather({ weather, layer }: { weather: SceneWeather; layer: "under" | "over" }) {
+  // La nebbia copre anche i veicoli (il lontano non si vede); pioggia e neve stanno sotto.
+  if (layer === "over")
+    return (
+      <g pointerEvents="none" className={cx(a.weather, weather === "fog" && a.weatherOn)}>
+        <rect width="1000" height="1000" fill="url(#sceneFog)" />
+      </g>
+    );
+  return (
+    <g pointerEvents="none">
+      <g className={cx(a.weather, weather === "snow" && a.weatherOn)}>
+        <rect width="1000" height="1000" className={a.snowCover} />
+        <g className={a.snowFall}>
+          {FLAKES.map((f, i) => (
+            <circle key={i} cx={f.x} cy={f.y} r={f.r} className={a.snowFlake} />
+          ))}
+        </g>
+      </g>
+      <g className={cx(a.weather, weather === "rain" && a.weatherOn)}>
+        <rect width="1000" height="1000" className={a.rainWash} />
+        <g className={a.rainFall}>
+          {[0, 1000].map((dy) =>
+            RAIN.map((r, i) => <path key={`${dy}-${i}`} d={`M${r.x} ${r.y - dy} l-8 ${r.l}`} className={a.rainDrop} />),
+          )}
+        </g>
+      </g>
+    </g>
+  );
+}
+
 function Beam({ car, beam }: { car: SceneCar; beam: SceneBeam }) {
   const { len: L, wid: W } = VEHICLE[car.kind];
   const front = -L / 2 + 4;
@@ -1121,6 +1172,7 @@ export function SceneView({
   const active = shown > 0 ? stepCars(scene.steps[shown - 1]) : [];
   const done = shown >= scene.steps.length && moving.length === 0 && !busy.current;
   const state = stateAt(scene, shown);
+  const usesWeather = !!scene.initial?.weather || scene.steps.some((s) => s.state?.weather);
 
   const place = (id: string) => {
     const el = paths.current[id];
@@ -1145,6 +1197,11 @@ export function SceneView({
               <stop offset="0" className={a.sceneBeamNear} />
               <stop offset="1" className={a.sceneBeamFar} />
             </linearGradient>
+            <linearGradient id="sceneFog" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" className={a.fogNear} />
+              <stop offset="0.45" className={a.fogMid} />
+              <stop offset="1" className={a.fogFar} />
+            </linearGradient>
             <linearGradient id="sceneRearWash" x1="0" y1="1" x2="0" y2="0">
               <stop offset="0" className={a.sceneBeamFar} />
               <stop offset="1" className={a.sceneBeamNear} />
@@ -1163,6 +1220,8 @@ export function SceneView({
           {board.kind === "rider" ? <Rider board={board} shown={shown} state={state} /> : null}
           {board.kind === "licence" ? <Licence board={board} shown={shown} state={state} /> : null}
           {board.kind === "speedo" ? <Speedo board={board} shown={shown} state={state} /> : null}
+
+          {usesWeather ? <Weather weather={state.weather ?? "clear"} layer="under" /> : null}
 
           {scene.cars.map((c) =>
             c.rails ? (
@@ -1231,6 +1290,7 @@ export function SceneView({
               </g>
             );
           })}
+          {usesWeather ? <Weather weather={state.weather ?? "clear"} layer="over" /> : null}
         </svg>
         {figureUrl && !still ? (
           // La figura del quiz, nell'angolo vuoto del disegno.

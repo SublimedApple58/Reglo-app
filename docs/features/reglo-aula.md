@@ -356,3 +356,8 @@ Regola di Tiziano: nessuna miniatura grigia vuota, in nessun argomento. La minia
 3. I temi senza figura e senza scena hanno una scena disegnata apposta, con `coverOnly: true` (`lib/aula/scene-data-covers.ts`: tachimetro e cartelli dei limiti dell'argomento 11, il casco).
 
 Il test `tests/unit/aula/topic-covers.test.ts` scorre tutti i temi con una lezione di studio e fallisce se uno resta senza figura né scena: un argomento nuovo senza figure deve aggiungere la sua scena (o la scelta in `CHOSEN`).
+
+## Scene dell'argomento 21: il tempo sulla pianta (19/12/2026)
+
+`SceneState.weather` (`"clear" | "rain" | "fog" | "snow"`) accende il tempo sulle tavole: pioggia a righe che scendono e neve con i fiocchi stanno sotto i veicoli, la nebbia sopra (copre il lontano in alto, lascia vedere il vicino dove siamo noi). Gli strati restano montati e passano in dissolvenza (`Weather` in `components/aula-v2/Scene.tsx`). Nuovi toni di pianta `puddle` (pozzanghera) e `ice` (ghiaccio) e il segnale `triangolo` (segnale mobile di pericolo, `PlanSign`). Scene in `lib/aula/scene-data-21.ts`: distanza, pioggia, neve, nebbia, incidente col triangolo, portiera, rotaie del tram.
+

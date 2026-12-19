@@ -1,0 +1,607 @@
+{
+  "chapterNumber": 21,
+  "title": "Prevenire gli incidenti e cosa fare dopo",
+  "generatedBy": "pipeline:claude-opus-5-5/aula-v1",
+  "slides": [
+    {
+      "id": "copertina",
+      "kind": "cover",
+      "title": "Prevenire gli incidenti",
+      "text": "Strada, pioggia, neve e nebbia, e cosa fai se l'incidente succede.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/024.gif",
+          "name": "Strada sdrucciolevole"
+        },
+        {
+          "r2Key": "quiz/images/107.gif",
+          "name": "Catene per neve obbligatorie"
+        }
+      ]
+    },
+    {
+      "id": "strada-pericolosa",
+      "kind": "family",
+      "title": "Quando la strada è un pericolo",
+      "points": [
+        "Velocità secondo strada e traffico",
+        "Attenzione a incroci e passaggi stretti",
+        "Fermarti davanti agli ostacoli prevedibili"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/001.gif",
+          "name": "Strada deformata"
+        },
+        {
+          "r2Key": "quiz/images/024.gif",
+          "name": "Strada sdrucciolevole"
+        }
+      ],
+      "codes": [
+        "21001"
+      ],
+      "claims": [
+        "sp-velocita",
+        "sp-passaggi-stretti",
+        "sp-arresto",
+        "sp-deformata",
+        "sp-sdrucciolevole"
+      ]
+    },
+    {
+      "id": "tamponamenti",
+      "kind": "concept",
+      "title": "La distanza di sicurezza",
+      "points": [
+        "Ti fa fermare in tempo",
+        "Evita le collisioni"
+      ],
+      "scene": "scena:21-distanza",
+      "codes": [
+        "21010"
+      ],
+      "claims": [
+        "sp-distanza"
+      ]
+    },
+    {
+      "id": "pioggia",
+      "kind": "concept",
+      "title": "Sotto la pioggia",
+      "points": [
+        "Velocità secondo la strada bagnata",
+        "Distanza per fermarti in tempo",
+        "Strada sdrucciolevole: il pannello della pioggia"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/918.gif",
+          "name": "Strada sdrucciolevole in caso di pioggia"
+        }
+      ],
+      "scene": "scena:21-pioggia",
+      "codes": [
+        "21002",
+        "21003"
+      ],
+      "claims": [
+        "pa-velocita",
+        "pa-distanza",
+        "pa-sdrucciolevole",
+        "pa-pannello"
+      ]
+    },
+    {
+      "id": "neve",
+      "kind": "concept",
+      "title": "Neve e ghiaccio",
+      "points": [
+        "Catene o gomme invernali, dove il segnale le impone",
+        "Velocità secondo la strada",
+        "Spazzaneve: almeno 20 metri"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/107.gif",
+          "name": "Catene per neve obbligatorie"
+        },
+        {
+          "r2Key": "quiz/images/917.gif",
+          "name": "Strada sdrucciolevole per ghiaccio"
+        }
+      ],
+      "scene": "scena:21-neve",
+      "codes": [
+        "21004",
+        "21005",
+        "21009"
+      ],
+      "claims": [
+        "ng-catene-segnale",
+        "ng-velocita",
+        "ng-spazzaneve",
+        "ng-sdrucciolevole",
+        "ng-pannello"
+      ]
+    },
+    {
+      "id": "nebbia",
+      "kind": "concept",
+      "title": "Nella nebbia",
+      "points": [
+        "Anabbaglianti accesi, anche di giorno",
+        "Sotto i 50 metri, anche il retronebbia",
+        "Velocità secondo la visibilità"
+      ],
+      "scene": "scena:21-nebbia",
+      "codes": [
+        "21006"
+      ],
+      "claims": [
+        "nb-anabbaglianti",
+        "nb-retronebbia",
+        "nb-velocita"
+      ]
+    },
+    {
+      "id": "nebbia-fermi",
+      "kind": "family",
+      "title": "Fermi nella nebbia",
+      "points": [
+        "Luci accese anche in sosta",
+        "Quattro frecce se la fermata è un pericolo"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/698.gif",
+          "name": "Quattro frecce"
+        }
+      ],
+      "codes": [
+        "21006"
+      ],
+      "claims": [
+        "nb-sosta-luci",
+        "nb-quattro-frecce"
+      ]
+    },
+    {
+      "id": "incidente",
+      "kind": "concept",
+      "title": "Dopo un incidente",
+      "points": [
+        "Fermati e presta assistenza",
+        "Triangolo, se da dietro non ti vedono",
+        "Per metterlo, il giubbotto"
+      ],
+      "scene": "scena:21-incidente",
+      "codes": [
+        "21007"
+      ],
+      "claims": [
+        "inc-fermarsi",
+        "inc-triangolo-quando",
+        "inc-giubbotto",
+        "inc-quattro-frecce"
+      ]
+    },
+    {
+      "id": "dati-e-tracce",
+      "kind": "family",
+      "title": "Dati e tracce",
+      "points": [
+        "Dai le tue generalità",
+        "Non modificare le tracce",
+        "Carreggiata ingombra: sposta il veicolo"
+      ],
+      "codes": [
+        "21007"
+      ],
+      "claims": [
+        "inc-generalita",
+        "inc-tracce",
+        "inc-ingombro"
+      ]
+    },
+    {
+      "id": "veicolo-in-ordine",
+      "kind": "family",
+      "title": "Un veicolo in ordine",
+      "text": "Impara a riconoscere i guasti del veicolo, soprattutto quelli che toccano la sicurezza, e a porvi rimedio.",
+      "figures": [
+        {
+          "r2Key": "quiz/images/706.gif",
+          "name": "Pressione dell'olio motore"
+        }
+      ],
+      "codes": [
+        "21007"
+      ],
+      "claims": [
+        "inc-guasti"
+      ]
+    },
+    {
+      "id": "portiere",
+      "kind": "concept",
+      "title": "Prima di aprire la portiera",
+      "points": [
+        "Apri solo senza pericolo né intralcio",
+        "In fermata, vicino al margine destro"
+      ],
+      "scene": "scena:21-portiera",
+      "codes": [
+        "21008"
+      ],
+      "claims": [
+        "ppg-porte",
+        "ppg-margine"
+      ]
+    },
+    {
+      "id": "galleria",
+      "kind": "family",
+      "title": "In galleria",
+      "points": [
+        "Anabbaglianti accesi",
+        "Niente fermate, soste né inversioni"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/230.gif",
+          "name": "Galleria"
+        }
+      ],
+      "codes": [
+        "21011"
+      ],
+      "claims": [
+        "ppg-galleria",
+        "ppg-galleria-norme"
+      ]
+    },
+    {
+      "id": "due-ruote",
+      "kind": "family",
+      "title": "Attenzione alle due ruote",
+      "points": [
+        "Moto: anabbaglianti anche in città",
+        "Sorpasso con distanza laterale",
+        "In città il clacson solo per pericolo"
+      ],
+      "codes": [
+        "21012"
+      ],
+      "claims": [
+        "dr-luci",
+        "dr-sorpasso",
+        "dr-clacson"
+      ]
+    },
+    {
+      "id": "rotaie",
+      "kind": "concept",
+      "title": "Rotaie, tombini e strisce",
+      "points": [
+        "Per la moto sono scivolosi",
+        "Il tram che incrocia: c'è il segnale"
+      ],
+      "figures": [
+        {
+          "r2Key": "quiz/images/014.gif",
+          "name": "Attraversamento tranviario"
+        },
+        {
+          "r2Key": "quiz/images/918.gif",
+          "name": "Strada sdrucciolevole in caso di pioggia"
+        }
+      ],
+      "scene": "scena:21-rotaie",
+      "codes": [
+        "21013"
+      ],
+      "claims": [
+        "dr-scivolosi",
+        "dr-tram",
+        "dr-sdrucciolevole",
+        "dr-pannello-pioggia"
+      ]
+    },
+    {
+      "id": "le-3-cose-da-ricordare",
+      "kind": "recap",
+      "title": "Le 3 cose da ricordare",
+      "points": [
+        "Distanza per fermarti in tempo",
+        "Nebbia: anabbaglianti accesi",
+        "Prima di aprire, guarda"
+      ],
+      "claims": [
+        "sp-distanza",
+        "nb-anabbaglianti",
+        "ppg-porte"
+      ]
+    },
+    {
+      "id": "quiz-in-classe",
+      "kind": "quiz",
+      "title": "Quiz in classe"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sp-velocita",
+      "text": "Il conducente deve regolare la velocità tenendo conto, fra l'altro, delle caratteristiche e delle condizioni della strada e del traffico, in modo da evitare ogni pericolo per la sicurezza delle persone e delle cose.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose"
+    },
+    {
+      "id": "sp-passaggi-stretti",
+      "text": "In particolare il conducente deve regolare la velocità vicino agli incroci e nei passaggi stretti o ingombrati.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "In particolare, il conducente deve regolare la velocità … in prossimità delle intersezioni … nei passaggi stretti o ingombrati"
+    },
+    {
+      "id": "sp-arresto",
+      "text": "Il conducente deve sempre conservare il controllo del veicolo ed essere in grado di fermarsi in tempo entro il suo campo di visibilità e davanti a qualsiasi ostacolo prevedibile.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
+    },
+    {
+      "id": "sp-deformata",
+      "text": "Il segnale Strada deformata presegnala un tratto di strada in cattivo stato o con pavimentazione irregolare.",
+      "source": "reg-art-85",
+      "ref": "art. 85 c. 1",
+      "quote": "Il segnale STRADA DEFORMATA (fig. II.1) deve essere usato per presegnalare un tratto di strada in cattivo stato o con pavimentazione irregolare."
+    },
+    {
+      "id": "sp-sdrucciolevole",
+      "text": "Il segnale Strada sdrucciolevole presegnala un tratto di carreggiata che in particolari condizioni può essere più scivoloso del normale.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 1",
+      "quote": "Il segnale STRADA SDRUCCIOLEVOLE (fig. II.22) deve essere usato per presegnalare un tratto della carreggiata che in particolari condizioni può presentare una superficie sdrucciolevole in misura superiore al normale."
+    },
+    {
+      "id": "sp-distanza",
+      "text": "Durante la marcia si deve tenere dal veicolo che precede una distanza di sicurezza che garantisca in ogni caso l'arresto tempestivo ed eviti collisioni.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    },
+    {
+      "id": "pa-velocita",
+      "text": "Il conducente deve regolare la velocità tenendo conto, fra l'altro, delle condizioni della strada e di ogni altra circostanza, in modo da evitare ogni pericolo per la sicurezza delle persone e delle cose.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose"
+    },
+    {
+      "id": "pa-distanza",
+      "text": "Durante la marcia si deve tenere dal veicolo che precede una distanza di sicurezza che garantisca in ogni caso l'arresto tempestivo ed eviti collisioni.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    },
+    {
+      "id": "pa-sdrucciolevole",
+      "text": "Il segnale Strada sdrucciolevole presegnala un tratto di carreggiata che in particolari condizioni può essere più scivoloso del normale.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 1",
+      "quote": "Il segnale STRADA SDRUCCIOLEVOLE (fig. II.22) deve essere usato per presegnalare un tratto della carreggiata che in particolari condizioni può presentare una superficie sdrucciolevole in misura superiore al normale."
+    },
+    {
+      "id": "pa-pannello",
+      "text": "Le particolari condizioni, soprattutto pioggia o gelo, si indicano con i pannelli integrativi; per la pioggia e per il gelo ci sono pannelli appositi.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 2",
+      "quote": "Le particolari condizioni, consistenti prevalentemente in pioggia, gelo o altre cause localizzate, devono essere indicate mediante i pannelli integrativi modello II.6 unitamente a quelli integrativi modello II.2 e modello II.5. Per pioggia e gelo si devono utilizzare i pannelli II.6/h e II.6/i"
+    },
+    {
+      "id": "ng-catene-segnale",
+      "text": "Il segnale Catene per neve obbligatorie indica l'obbligo di circolare, dal punto in cui è installato, con catene da neve o con pneumatici invernali.",
+      "source": "reg-art-122",
+      "ref": "art. 122 c. 8",
+      "quote": "Il segnale CATENE PER NEVE OBBLIGATORIE (fig. II.87) deve essere usato per indicare l'obbligo di circolare, a partire dal punto di impianto del segnale, con catene da neve o con pneumatici invernali."
+    },
+    {
+      "id": "ng-velocita",
+      "text": "Il conducente deve regolare la velocità tenendo conto, fra l'altro, delle condizioni della strada e di ogni altra circostanza, in modo da evitare ogni pericolo per la sicurezza delle persone e delle cose.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose"
+    },
+    {
+      "id": "ng-spazzaneve",
+      "text": "Quando sono in azione macchine sgombraneve o spargitrici, i veicoli devono procedere con la massima cautela e la distanza di sicurezza da queste macchine non deve essere inferiore a 20 metri.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 3",
+      "quote": "Quando siano in azione macchine sgombraneve o spargitrici, i veicoli devono procedere con la massima cautela. La distanza di sicurezza rispetto a tali macchine non deve essere comunque inferiore a 20 m."
+    },
+    {
+      "id": "ng-sdrucciolevole",
+      "text": "Il segnale Strada sdrucciolevole presegnala un tratto di carreggiata che in particolari condizioni può essere più scivoloso del normale.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 1",
+      "quote": "Il segnale STRADA SDRUCCIOLEVOLE (fig. II.22) deve essere usato per presegnalare un tratto della carreggiata che in particolari condizioni può presentare una superficie sdrucciolevole in misura superiore al normale."
+    },
+    {
+      "id": "ng-pannello",
+      "text": "Le particolari condizioni, soprattutto pioggia o gelo, si indicano con i pannelli integrativi; per la pioggia e per il gelo ci sono pannelli appositi.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 2",
+      "quote": "Le particolari condizioni, consistenti prevalentemente in pioggia, gelo o altre cause localizzate, devono essere indicate mediante i pannelli integrativi modello II.6 unitamente a quelli integrativi modello II.2 e modello II.5. Per pioggia e gelo si devono utilizzare i pannelli II.6/h e II.6/i"
+    },
+    {
+      "id": "nb-anabbaglianti",
+      "text": "Anche di giorno, in caso di nebbia, durante la marcia si devono tenere accese le luci di posizione e della targa e, sui veicoli a motore, in aggiunta anche i proiettori anabbaglianti.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 1",
+      "quote": "ed anche di giorno nelle gallerie, in caso di nebbia, … durante la marcia dei veicoli … si devono tenere accese le luci di posizione, le luci della targa … In aggiunta a tali luci, sui veicoli a motore, si devono tenere accesi anche i proiettori anabbaglianti."
+    },
+    {
+      "id": "nb-retronebbia",
+      "text": "In caso di nebbia con visibilità inferiore a 50 metri deve essere usata la luce posteriore per nebbia, se il veicolo ne è dotato.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 8",
+      "quote": "In caso di nebbia con visibilità inferiore a 50 metri, di pioggia intensa o di fitta nevicata in atto deve essere usata la luce posteriore per nebbia, qualora il veicolo ne sia dotato."
+    },
+    {
+      "id": "nb-velocita",
+      "text": "Il conducente deve regolare la velocità nei casi di insufficiente visibilità per condizioni atmosferiche o per altre cause.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "In particolare, il conducente deve regolare la velocità … nei casi di insufficiente visibilità per condizioni atmosferiche o per altre cause"
+    },
+    {
+      "id": "nb-sosta-luci",
+      "text": "In caso di nebbia, salvo velocipedi, ciclomotori a due ruote e motocicli, le luci vanno usate anche durante la fermata o la sosta, a meno che il veicolo sia reso pienamente visibile dall'illuminazione pubblica o sia collocato fuori dalla carreggiata.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 1 e c. 5",
+      "quote": "ed anche di giorno nelle gallerie, in caso di nebbia … Nei casi indicati dal comma 1, ad eccezione dei velocipedi e dei ciclomotori a due ruote e dei motocicli, l'uso dei dispositivi di segnalazione visiva è obbligatorio anche durante la fermata o la sosta, a meno che il veicolo sia reso pienamente visibile dall'illuminazione pubblica o venga collocato fuori dalla carreggiata."
+    },
+    {
+      "id": "nb-quattro-frecce",
+      "text": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo quando si verificano improvvisi rallentamenti o incolonnamenti e in tutti i casi in cui la fermata di emergenza è un pericolo, anche momentaneo, per gli altri utenti della strada.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 7 lett. d, e",
+      "quote": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo: … d) quando si verifichino improvvisi rallentamenti o incolonnamenti; e) in tutti i casi in cui la fermata di emergenza costituisce pericolo anche momentaneo per gli altri utenti della strada."
+    },
+    {
+      "id": "inc-fermarsi",
+      "text": "L'utente della strada, in caso di incidente comunque ricollegabile al suo comportamento, ha l'obbligo di fermarsi e di prestare l'assistenza occorrente a chi abbia subito danno alla persona.",
+      "source": "cds-art-189",
+      "ref": "art. 189 c. 1",
+      "quote": "L'utente della strada, in caso di incidente comunque ricollegabile al suo comportamento, ha l'obbligo di fermarsi e di prestare l'assistenza occorrente a coloro che, eventualmente, abbiano subito danno alla persona."
+    },
+    {
+      "id": "inc-triangolo-quando",
+      "text": "Fuori dei centri abitati i veicoli, esclusi velocipedi, ciclomotori a due ruote e motocicli, fermi sulla carreggiata per qualsiasi motivo devono essere presegnalati con il segnale mobile di pericolo di notte, quando mancano o non funzionano le luci posteriori di posizione o di emergenza, e anche di giorno quando non possono essere visti a sufficiente distanza da chi arriva da dietro.",
+      "source": "cds-art-162",
+      "ref": "art. 162 c. 1",
+      "quote": "fuori dei centri abitati i veicoli, esclusi i velocipedi, i ciclomotori a due ruote e i motocicli, che per qualsiasi motivo siano fermi sulla carreggiata, di notte quando manchino o sianoinefficienti le luci posteriori di posizione o di emergenza e, in ogni caso, anche di giorno, quando non possono essere scorti a sufficiente distanza da coloro che sopraggiungono da tergo, devono essere presegnalati con il segnale mobile di pericolo, di cui i veicoli devono essere dotati."
+    },
+    {
+      "id": "inc-giubbotto",
+      "text": "Nei casi del comma 1 il conducente non può scendere dal veicolo e circolare sulla strada senza aver indossato giubbotto o bretelle retroriflettenti ad alta visibilità.",
+      "source": "cds-art-162",
+      "ref": "art. 162 c. 4-ter",
+      "quote": "nei casi indicati al comma 1 è fatto divieto al conducente di scendere dal veicolo e circolare sulla strada senza avere indossato giubbotto o bretelle retroriflettenti ad alta visibilità"
+    },
+    {
+      "id": "inc-quattro-frecce",
+      "text": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo durante il tempo necessario a collocare e riprendere il segnale mobile di pericolo, dove questo serve.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 7 lett. b",
+      "quote": "I conducenti dei veicoli a motore devono azionare la segnalazione luminosa di pericolo: … b) durante il tempo necessario a collocare e riprendere il segnale mobile di pericolo ove questo sia necessario;"
+    },
+    {
+      "id": "inc-generalita",
+      "text": "In ogni caso i conducenti devono fornire le proprie generalità e le altre informazioni utili, anche ai fini del risarcimento, alle persone danneggiate o, se queste non sono presenti, comunicarle loro nei modi possibili.",
+      "source": "cds-art-189",
+      "ref": "art. 189 c. 4",
+      "quote": "In ogni caso i conducenti devono, altresì, fornire le proprie generalità, nonché le altre informazioni utili, anche ai fini risarcitori, alle persone danneggiate o, se queste non sono presenti, comunicare loro nei modi possibili gli elementi sopraindicati."
+    },
+    {
+      "id": "inc-tracce",
+      "text": "Le persone coinvolte in un incidente devono prendere ogni misura idonea a salvaguardare la sicurezza della circolazione e, compatibilmente con questa esigenza, adoperarsi perché non venga modificato lo stato dei luoghi e non vadano disperse le tracce utili ad accertare le responsabilità.",
+      "source": "cds-art-189",
+      "ref": "art. 189 c. 2",
+      "quote": "Le persone coinvolte in un incidente devono porre in atto ogni misura idonea a salvaguardare la sicurezza della circolazione e, compatibilmente con tale esigenza, adoperarsi affinchè non venga modificato lo stato dei luoghi e disperse le tracce utili per l'accertamento delle responsabilità."
+    },
+    {
+      "id": "inc-ingombro",
+      "text": "Se la carreggiata è ingombra, il conducente deve liberare il transito per quanto possibile, spingendo il veicolo fuori della carreggiata o, se non è possibile, collocandolo sul margine destro e parallelo all'asse della carreggiata.",
+      "source": "cds-art-161",
+      "ref": "art. 161 c. 1",
+      "quote": "Nel caso di ingombro della carreggiata per avaria del veicolo, per caduta del carico o per qualsiasi altra causa, il conducente, al fine di evitare ogni pericolo per il traffico sopraggiungente, deve sollecitamente rendere libero per quanto possibile il transito provvedendo a rimuovere l'ingombro e a spingere il veicolo fuori della carreggiata o, se ciò non è possibile, a collocarlo sul margine destro della carreggiata e parallelamente all'asse di essa."
+    },
+    {
+      "id": "inc-guasti",
+      "text": "Chi guida un veicolo a motore deve saper individuare i principali guasti tecnici del proprio veicolo, in particolare quelli che possono avere ripercussioni sulla sicurezza, e porvi adeguato rimedio.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II parte II",
+      "quote": "Chiunque si trovi alla guida di un veicolo a motore deve in ogni momento possedere conoscenze, capacità e comportamenti … individuare i principali guasti tecnici nel proprio veicolo, in particolare quelli che potrebbero avere ripercussioni sulla sicurezza, e porvi adeguato rimedio"
+    },
+    {
+      "id": "ppg-porte",
+      "text": "È vietato a chiunque aprire le porte di un veicolo, scendere o lasciare le porte aperte senza essersi assicurato che ciò non costituisca pericolo o intralcio per gli altri utenti della strada.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 7",
+      "quote": "È fatto divieto a chiunque di aprire le porte di un veicolo, di discendere dallo stesso, nonché di lasciare aperte le porte, senza essersi assicurato che ciò non costituisca pericolo o intralcio per gli altri utenti della strada."
+    },
+    {
+      "id": "ppg-margine",
+      "text": "Salvo diversa segnalazione o il caso delle strade urbane a senso unico, in fermata o in sosta il veicolo va messo il più vicino possibile al margine destro della carreggiata, parallelo ad esso e nel senso di marcia.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 2 e 4",
+      "quote": "Salvo diversa segnalazione, ovvero nel caso previsto dal comma 4, in caso di fermata o di sosta il veicolo deve essere collocato il più vicino possibile al margine destro della carreggiata, parallelamente ad esso e secondo il senso di marcia. … 4. Nelle strade urbane a senso unico di marcia la sosta è consentita anche lungo il margine sinistro della carreggiata"
+    },
+    {
+      "id": "ppg-galleria",
+      "text": "Il segnale Galleria indica l'inizio di una galleria ed è installato prima dell'imbocco.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 10",
+      "quote": "Il segnale GALLERIA (fig. II.316) indica l'inizio di una galleria naturale o artificiale; … Il segnale è installato prima dell'imbocco della galleria."
+    },
+    {
+      "id": "ppg-galleria-norme",
+      "text": "Il segnale Galleria ricorda le regole da osservare in galleria: accendere gli anabbaglianti, non fermarsi e non sostare, non fare inversioni di marcia, spegnere il motore se ci si ferma per il traffico.",
+      "source": "reg-art-135",
+      "ref": "art. 135 c. 10",
+      "quote": "Il segnale ricorda le norme di comportamento da osservare nelle gallerie, e cioè: a) accendere le luci anabbaglianti; b) divieto di fermata e di sosta; c) divieto di compiere inversioni di marcia; d) spegnere il motore in caso di arresto per motivi di traffico."
+    },
+    {
+      "id": "dr-luci",
+      "text": "Ciclomotori, motocicli, tricicli e quadricicli, anche durante la marcia nei centri abitati, hanno l'obbligo di usare le luci di posizione, i proiettori anabbaglianti e, se prescritte, le luci della targa e le luci d'ingombro.",
+      "source": "cds-art-152",
+      "ref": "art. 152 c. 1",
+      "quote": "ed i ciclomotori, motocicli, tricicli e quadricicli … anche durante la marcia nei centri abitati, hanno l'obbligo di usare le luci di posizione, i proiettori anabbaglianti e, se prescritte, le luci della targa e le luci d'ingombro."
+    },
+    {
+      "id": "dr-sorpasso",
+      "text": "Chi sorpassa un veicolo che lo precede sulla stessa corsia, dopo averlo segnalato, deve portarsi alla sua sinistra, superarlo rapidamente tenendosi a un'adeguata distanza laterale e riportarsi a destra appena possibile, senza creare pericolo o intralcio.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 3",
+      "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso, superarlo rapidamente tenendosi da questo ad una adeguata distanza laterale e riportarsi a destra appena possibile, senza creare pericolo o intralcio."
+    },
+    {
+      "id": "dr-clacson",
+      "text": "Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 3",
+      "quote": "Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo."
+    },
+    {
+      "id": "dr-scivolosi",
+      "text": "Per chi guida la moto, tra i fattori di rischio della strada vanno considerati con particolare attenzione gli elementi potenzialmente scivolosi come tombini, segnaletica orizzontale (strisce e frecce) e binari.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 3.1.3",
+      "quote": "Disposizioni specifiche per le categorie A1, A2 e A … fattori di rischio legati ai vari tipi di strada precedentemente indicati, con particolare attenzione agli elementi potenzialmente scivolosi quali tombini, segnaletica orizzontale (ad esempio strisce e frecce) e binari"
+    },
+    {
+      "id": "dr-tram",
+      "text": "Il segnale Attraversamento tranviario annuncia, fuori e dentro i centri abitati, una linea tranviaria non regolata da semaforo che incrocia la carreggiata, interferisce con essa o ne riduce la parte destinata ai veicoli.",
+      "source": "reg-art-88",
+      "ref": "art. 88 c. 1",
+      "quote": "Il segnale ATTRAVERSAMENTO TRANVIARIO (fig. II.12) deve essere usato per presegnalare, fuori e dentro i centri abitati, una linea tranviaria, non regolata da semaforo, intersecante, interferente o riducente la parte di carreggiata destinata ai veicoli."
+    },
+    {
+      "id": "dr-sdrucciolevole",
+      "text": "Il segnale Strada sdrucciolevole annuncia un tratto di carreggiata che in particolari condizioni può essere più scivoloso del normale.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 1",
+      "quote": "Il segnale STRADA SDRUCCIOLEVOLE (fig. II.22) deve essere usato per presegnalare un tratto della carreggiata che in particolari condizioni può presentare una superficie sdrucciolevole in misura superiore al normale."
+    },
+    {
+      "id": "dr-pannello-pioggia",
+      "text": "Le particolari condizioni, soprattutto pioggia, gelo o altre cause localizzate, si indicano con i pannelli integrativi; per pioggia e gelo ci sono pannelli appositi.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 2",
+      "quote": "Le particolari condizioni, consistenti prevalentemente in pioggia, gelo o altre cause localizzate, devono essere indicate mediante i pannelli integrativi modello II.6 … Per pioggia e gelo si devono utilizzare i pannelli II.6/h e II.6/i"
+    }
+  ]
+}

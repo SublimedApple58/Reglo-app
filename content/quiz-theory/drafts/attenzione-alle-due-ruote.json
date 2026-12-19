@@ -1,0 +1,160 @@
+{
+  "topicSlug": "attenzione-alle-due-ruote",
+  "chapterNumber": 21,
+  "title": "Attenzione alle due ruote",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS art. 152 (luci di moto e ciclomotori), 153 c. 3 (passaggio agli anabbaglianti), 156 c. 3 (clacson nei centri abitati), 157 c. 7 (apertura delle porte), 148 c. 3 (distanza laterale nel sorpasso); Reg. art. 88 c. 1 e 93 (segnali Attraversamento tranviario e Strada sdrucciolevole); D.Lgs. 59/2011 all. II punti 3.1.2 e 3.1.3; domande ministeriali dei codici 21012, 21013 per la condotta su rotaie, strisce e tombini e con la neve, che non ha norma salvata. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 3.1.2",
+      "quote": "percezione del motociclista da parte degli altri utenti della strada"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "dr-luci",
+      "text": "Ciclomotori, motocicli, tricicli e quadricicli, anche durante la marcia nei centri abitati, hanno l'obbligo di usare le luci di posizione, i proiettori anabbaglianti e, se prescritte, le luci della targa e le luci d'ingombro.",
+      "source": "cds-art-152",
+      "ref": "art. 152 c. 1",
+      "quote": "ed i ciclomotori, motocicli, tricicli e quadricicli … anche durante la marcia nei centri abitati, hanno l'obbligo di usare le luci di posizione, i proiettori anabbaglianti e, se prescritte, le luci della targa e le luci d'ingombro."
+    },
+    {
+      "id": "dr-abbaglianti",
+      "text": "I conducenti devono spegnere i proiettori di profondità (abbaglianti) e passare agli anabbaglianti quando stanno per incrociare altri veicoli, quando seguono un altro veicolo a breve distanza (salvo il breve lampeggio per segnalare il sorpasso) e in ogni altra circostanza in cui c'è pericolo di abbagliare gli altri.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 3",
+      "quote": "I conducenti devono spegnere i proiettori di profondità passando a quelli anabbaglianti nei seguenti casi: a) quando stanno per incrociare altri veicoli, … b) quando seguono altro veicolo a breve distanza, salvo che l'uso dei proiettori di profondità avvenga brevemente in modo intermittente per segnalare al veicolo che precede l'intenzione di sorpassare; c) in qualsiasi altra circostanza se vi sia pericolo di abbagliare gli altri utenti della strada"
+    },
+    {
+      "id": "dr-clacson",
+      "text": "Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo.",
+      "source": "cds-art-156",
+      "ref": "art. 156 c. 3",
+      "quote": "Nei centri abitati le segnalazioni acustiche sono vietate, salvo i casi di effettivo e immediato pericolo."
+    },
+    {
+      "id": "dr-portiere",
+      "text": "È vietato a chiunque aprire le porte di un veicolo, scendere o lasciare le porte aperte senza essersi assicurato che ciò non costituisca pericolo o intralcio per gli altri utenti della strada.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 7",
+      "quote": "È fatto divieto a chiunque di aprire le porte di un veicolo, di discendere dallo stesso, nonché di lasciare aperte le porte, senza essersi assicurato che ciò non costituisca pericolo o intralcio per gli altri utenti della strada."
+    },
+    {
+      "id": "dr-sorpasso",
+      "text": "Chi sorpassa un veicolo che lo precede sulla stessa corsia, dopo averlo segnalato, deve portarsi alla sua sinistra, superarlo rapidamente tenendosi a un'adeguata distanza laterale e riportarsi a destra appena possibile, senza creare pericolo o intralcio.",
+      "source": "cds-art-148",
+      "ref": "art. 148 c. 3",
+      "quote": "Il conducente che sorpassa un veicolo o altro utente della strada che lo precede sulla stessa corsia, dopo aver fatto l'apposita segnalazione, deve portarsi sulla sinistra dello stesso, superarlo rapidamente tenendosi da questo ad una adeguata distanza laterale e riportarsi a destra appena possibile, senza creare pericolo o intralcio."
+    },
+    {
+      "id": "dr-scivolosi",
+      "text": "Per chi guida la moto, tra i fattori di rischio della strada vanno considerati con particolare attenzione gli elementi potenzialmente scivolosi come tombini, segnaletica orizzontale (strisce e frecce) e binari.",
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 3.1.3",
+      "quote": "Disposizioni specifiche per le categorie A1, A2 e A … fattori di rischio legati ai vari tipi di strada precedentemente indicati, con particolare attenzione agli elementi potenzialmente scivolosi quali tombini, segnaletica orizzontale (ad esempio strisce e frecce) e binari"
+    },
+    {
+      "id": "dr-tram",
+      "text": "Il segnale Attraversamento tranviario annuncia, fuori e dentro i centri abitati, una linea tranviaria non regolata da semaforo che incrocia la carreggiata, interferisce con essa o ne riduce la parte destinata ai veicoli.",
+      "source": "reg-art-88",
+      "ref": "art. 88 c. 1",
+      "quote": "Il segnale ATTRAVERSAMENTO TRANVIARIO (fig. II.12) deve essere usato per presegnalare, fuori e dentro i centri abitati, una linea tranviaria, non regolata da semaforo, intersecante, interferente o riducente la parte di carreggiata destinata ai veicoli."
+    },
+    {
+      "id": "dr-sdrucciolevole",
+      "text": "Il segnale Strada sdrucciolevole annuncia un tratto di carreggiata che in particolari condizioni può essere più scivoloso del normale.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 1",
+      "quote": "Il segnale STRADA SDRUCCIOLEVOLE (fig. II.22) deve essere usato per presegnalare un tratto della carreggiata che in particolari condizioni può presentare una superficie sdrucciolevole in misura superiore al normale."
+    },
+    {
+      "id": "dr-pannello-pioggia",
+      "text": "Le particolari condizioni, soprattutto pioggia, gelo o altre cause localizzate, si indicano con i pannelli integrativi; per pioggia e gelo ci sono pannelli appositi.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 2",
+      "quote": "Le particolari condizioni, consistenti prevalentemente in pioggia, gelo o altre cause localizzate, devono essere indicate mediante i pannelli integrativi modello II.6 … Per pioggia e gelo si devono utilizzare i pannelli II.6/h e II.6/i"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Moto, scooter e motorini hanno una sagoma stretta: visti di fronte e da lontano si notano poco, molto meno di un'auto. E non conta che facciano rumore: non per questo li percepisci prima. Quando guidi l'auto, devi aspettarteli anche dove non li vedi."
+    },
+    {
+      "type": "heading",
+      "text": "Farsi vedere"
+    },
+    {
+      "type": "text",
+      "text": "Per questo motorini e moto, durante la marcia, devono tenere accese le luci di posizione e gli anabbaglianti anche in città: quindi anche di giorno. Conta pure come si veste chi guida: colori chiari e inserti rifrangenti lo fanno vedere meglio."
+    },
+    {
+      "type": "text",
+      "text": "Di notte, però, la moto non tiene gli abbaglianti accesi a ogni costo: come tutti, passa agli anabbaglianti quando incrocia altri veicoli, quando segue qualcuno da vicino e quando potrebbe abbagliare."
+    },
+    {
+      "type": "text",
+      "text": "Neanche il clacson si usa a piacere: in città è vietato, salvo un pericolo effettivo e immediato. Arrivare a un incrocio non basta a giustificarlo."
+    },
+    {
+      "type": "heading",
+      "text": "Quando guidi l'auto"
+    },
+    {
+      "type": "text",
+      "text": "Prima di aprire la portiera assicurati di non creare pericolo: nel traffico in coda una moto può superare a destra le auto ferme e arrivare proprio lì. Lo stesso agli incroci: dietro la fila ferma può sbucare una moto che da lontano non vedevi."
+    },
+    {
+      "type": "text",
+      "text": "Quando sorpassi una moto, soprattutto se andate veloci, supera rapidamente e tieniti a una buona distanza laterale."
+    },
+    {
+      "type": "text",
+      "text": "Con la neve, sulle strade dove c'è l'obbligo di catene, moto e motorini non hanno nessun permesso speciale per circolare: l'obbligo non fa eccezioni per le due ruote."
+    },
+    {
+      "type": "heading",
+      "text": "Rotaie, strisce e tombini"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/014.gif",
+      "name": "Attraversamento tranviario",
+      "explanation": "Ti avvisa che più avanti una linea del tram senza semaforo incrocia la carreggiata o riduce lo spazio per i veicoli."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/918.gif",
+      "name": "Strada sdrucciolevole con pannello: in caso di pioggia",
+      "explanation": "Ti avvisa di un tratto che può essere più scivoloso del normale; il pannello dice in quale caso: con la pioggia."
+    },
+    {
+      "type": "text",
+      "text": "Rotaie del tram, strisce pedonali e frecce dipinte, tombini: per chi va su due ruote sono punti scivolosi, qualunque cambio abbia il mezzo. Con l'asfalto bagnato lo diventano ancora di più."
+    },
+    {
+      "type": "text",
+      "text": "Lì sopra frenare è pericoloso, e passarci veloce può far perdere aderenza e controllo della direzione, fino a sbandare o cadere. Quindi rallenta prima, poi passaci sopra piano, senza frenare e senza piegare la moto."
+    },
+    {
+      "type": "text",
+      "text": "Le rotaie attraversale il più possibile ad angolo retto e non viaggiare con le ruote nel solco del binario: la ruota ci resta dentro. Niente trucchi come accelerare di colpo, alzarti in piedi o sollevare la ruota davanti."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Sagoma stretta vuol dire meno visibili da lontano, non di più.",
+        "Moto e motorini: luci di posizione e anabbaglianti accesi in marcia, anche di giorno.",
+        "Prima di aprire la portiera, guarda se arriva una moto da dietro.",
+        "Su rotaie, strisce e tombini bagnati: piano, dritto, senza frenare né accelerare."
+      ]
+    }
+  ]
+}

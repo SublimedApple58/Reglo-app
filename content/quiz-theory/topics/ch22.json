@@ -1,0 +1,52 @@
+{
+  "chapterNumber": 22,
+  "intro": {
+    "slug": "idoneita-alla-guida-e-primo-soccorso",
+    "title": "Idoneità alla guida e primo soccorso",
+    "sources": ["cds-art-186", "cds-art-187", "cds-art-189", "dlgs-59-2011-all-2"]
+  },
+  "topics": [
+    {
+      "slug": "alcol-e-guida",
+      "title": "Alcol e guida",
+      "codes": ["22002", "22006", "22020"],
+      "sources": ["cds-art-186", "cds-art-186-bis", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "droghe-farmaci-e-pasti",
+      "title": "Droghe, farmaci e pasti pesanti",
+      "codes": ["22003", "22004", "22005"],
+      "sources": ["cds-art-187", "cds-art-186", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "stanchezza-e-lenti",
+      "title": "Stanchezza, occhiali e lenti",
+      "codes": ["22001", "22021"],
+      "sources": ["cds-art-119", "cds-art-141", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "soccorrere-un-ferito",
+      "title": "Soccorrere un ferito",
+      "codes": ["22007", "22008", "22018"],
+      "sources": ["cds-art-189", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "ferite-emorragie-e-occhi",
+      "title": "Ferite, emorragie e occhi",
+      "codes": ["22009", "22010", "22011"],
+      "sources": ["cds-art-189", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "shock-e-incoscienza",
+      "title": "Shock e incoscienza",
+      "codes": ["22012", "22013", "22019", "22014"],
+      "sources": ["cds-art-189", "dlgs-59-2011-all-2"]
+    },
+    {
+      "slug": "fratture-torace-e-ustioni",
+      "title": "Fratture, torace e ustioni",
+      "codes": ["22015", "22016", "22017"],
+      "sources": ["cds-art-189", "dlgs-59-2011-all-2"]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "topicSlug": "strada-pericolosa-e-tamponamenti",
+  "chapterNumber": 21,
+  "title": "Strada pericolosa e tamponamenti",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 141, 149 (snapshot Normattiva); Regolamento artt. 85, 93 per i segnali Strada deformata e Strada sdrucciolevole; D.Lgs. 59/2011 all. II punto 2.1.3; domande ministeriali dei codici 21001, 21010 per le cause di incidenti e di tamponamenti, che le norme non elencano. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "fattori di rischio legati alle diverse condizioni della strada"
+    },
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.3",
+      "quote": "principi fondamentali relativi all'osservanza della distanza di sicurezza fra i veicoli"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "sp-velocita",
+      "text": "Il conducente deve regolare la velocità tenendo conto, fra l'altro, delle caratteristiche e delle condizioni della strada e del traffico, in modo da evitare ogni pericolo per la sicurezza delle persone e delle cose.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 1",
+      "quote": "È obbligo del conducente regolare la velocità del veicolo in modo che, avuto riguardo alle caratteristiche, allo stato ed al carico del veicolo stesso, alle caratteristiche e alle condizioni della strada e del traffico e ad ogni altra circostanza di qualsiasi natura, sia evitato ogni pericolo per la sicurezza delle persone e delle cose"
+    },
+    {
+      "id": "sp-passaggi-stretti",
+      "text": "In particolare il conducente deve regolare la velocità vicino agli incroci e nei passaggi stretti o ingombrati.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 3",
+      "quote": "In particolare, il conducente deve regolare la velocità … in prossimità delle intersezioni … nei passaggi stretti o ingombrati"
+    },
+    {
+      "id": "sp-arresto",
+      "text": "Il conducente deve sempre conservare il controllo del veicolo ed essere in grado di fermarsi in tempo entro il suo campo di visibilità e davanti a qualsiasi ostacolo prevedibile.",
+      "source": "cds-art-141",
+      "ref": "art. 141 c. 2",
+      "quote": "Il conducente deve sempre conservare il controllo del proprio veicolo ed essere in grado di compiere tutte le manovre necessarie in condizione di sicurezza, specialmente l'arresto tempestivo del veicolo entro i limiti del suo campo di visibilità e dinanzi a qualsiasi ostacolo prevedibile."
+    },
+    {
+      "id": "sp-distanza",
+      "text": "Durante la marcia si deve tenere dal veicolo che precede una distanza di sicurezza che garantisca in ogni caso l'arresto tempestivo ed eviti collisioni.",
+      "source": "cds-art-149",
+      "ref": "art. 149 c. 1",
+      "quote": "Durante la marcia i veicoli devono tenere, rispetto al veicolo che precede, una distanza di sicurezza tale che sia garantito in ogni caso l'arresto tempestivo e siano evitate collisioni con i veicoli che precedono."
+    },
+    {
+      "id": "sp-deformata",
+      "text": "Il segnale Strada deformata presegnala un tratto di strada in cattivo stato o con pavimentazione irregolare.",
+      "source": "reg-art-85",
+      "ref": "art. 85 c. 1",
+      "quote": "Il segnale STRADA DEFORMATA (fig. II.1) deve essere usato per presegnalare un tratto di strada in cattivo stato o con pavimentazione irregolare."
+    },
+    {
+      "id": "sp-sdrucciolevole",
+      "text": "Il segnale Strada sdrucciolevole presegnala un tratto di carreggiata che in particolari condizioni può essere più scivoloso del normale.",
+      "source": "reg-art-93",
+      "ref": "art. 93 c. 1",
+      "quote": "Il segnale STRADA SDRUCCIOLEVOLE (fig. II.22) deve essere usato per presegnalare un tratto della carreggiata che in particolari condizioni può presentare una superficie sdrucciolevole in misura superiore al normale."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Un incidente può nascere dalla strada stessa: è stretta, è rovinata o non ti avvisa di cosa c'è più avanti. Altri, come i tamponamenti, nascono da come guidi. In tutti e due i casi la velocità la scegli tu, guardando la strada e il traffico, così da non mettere in pericolo nessuno."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/001.gif",
+      "name": "Strada deformata",
+      "explanation": "Ti avvisa di un tratto di strada in cattivo stato o con la pavimentazione irregolare."
+    },
+    {
+      "type": "heading",
+      "text": "Quando è la strada"
+    },
+    {
+      "type": "text",
+      "text": "La strada può causare incidenti quando è stretta, quando ci sono strettoie che nessun segnale annuncia, quando gli incroci non sono segnalati o mancano le strisce per terra. Conta anche il fondo: deformato, con buche e avvallamenti, oppure scivoloso."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/024.gif",
+      "name": "Strada sdrucciolevole",
+      "explanation": "Ti avvisa di un tratto di carreggiata che in particolari condizioni può essere più scivoloso del normale."
+    },
+    {
+      "type": "text",
+      "text": "Nei passaggi stretti o ingombri e vicino agli incroci regoli la velocità. E devi sempre poterti fermare in tempo entro lo spazio che vedi, davanti a ogni ostacolo che si può prevedere."
+    },
+    {
+      "type": "text",
+      "text": "Non sono cause di incidenti, invece, le cose che rendono la strada più ordinata e sicura: carreggiate separate, corsie, senso unico, semafori, guardrail che assorbono l'urto, un percorso in pianura e senza curve pericolose."
+    },
+    {
+      "type": "heading",
+      "text": "I tamponamenti"
+    },
+    {
+      "type": "text",
+      "text": "Il tamponamento è l'urto contro il veicolo che ti sta davanti. Succede soprattutto per tre motivi: vai troppo forte, gli stai troppo vicino o ti distrai. Se chi ti precede frena all'improvviso, non hai né il tempo né lo spazio per fermarti."
+    },
+    {
+      "type": "text",
+      "text": "Per questo, in marcia, tieni dal veicolo davanti una distanza di sicurezza che ti permetta di fermarti in tempo senza urtarlo."
+    },
+    {
+      "type": "text",
+      "text": "Non c'entrano il freno di stazionamento, cioè il freno a mano che usi da fermo, né il servosterzo, che serve solo a girare il volante con meno fatica."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Strada stretta, fondo deformato o scivoloso, strettoie e incroci non segnalati, strisce mancanti: sono cause di incidenti.",
+        "Carreggiate separate, corsie, senso unico, semafori, guardrail e strade in pianura non causano incidenti.",
+        "I tamponamenti nascono da velocità, distanza troppo corta e distrazione, non dal freno a mano né dal servosterzo."
+      ]
+    }
+  ]
+}
