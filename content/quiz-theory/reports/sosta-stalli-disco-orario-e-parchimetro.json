@@ -1,0 +1,139 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "sosta-stalli-disco-orario-e-parchimetro",
+  "checkedAt": "2026-12-18T23:50:55.339Z",
+  "blocksHash": "81eeabb8a68803730a69476691d5a6208f87d7c597811a4c893205cbaba19276",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 15,
+    "total": 15,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 11,
+    "total": 11,
+    "items": [
+      {
+        "index": 1000,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. c",
+        "quote": "il segnale PARCHEGGIO (fig. II.76). Può essere usato per indicare un'area organizzata od attrezzata per sostare per un tempo indeterminato, salvo diversa indicazione. Il segnale può essere corredato da pannelli integrativi per indicare con valore prescrittivo: limitazioni di tempo, tariffe per i parcheggi a pagamento, lo schema di disposizione dei veicoli",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "sdp-parcheggio"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 5",
+        "quote": "Nelle zone di sosta all'uopo predisposte i veicoli devono essere collocati nel modo prescritto dalla segnaletica.",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "sdp-segnaletica"
+      },
+      {
+        "index": 1002,
+        "source": "reg-art-149",
+        "ref": "art. 149 c. 1",
+        "quote": "La delimitazione degli stalli di sosta è effettuata mediante il tracciamento sulla pavimentazione di strisce … indicanti l'inizio, la fine o la suddivisione degli stalli entro i quali dovrà essere parcheggiato il veicolo.",
+        "textHash": "f0a1ddea351b8d16c559bf0a6dfc2df7a1b6e0cdf323dfbac1c70670a651bced",
+        "found": true,
+        "claim": "sdp-stalli"
+      },
+      {
+        "index": 1003,
+        "source": "reg-art-149",
+        "ref": "art. 149 c. 3",
+        "quote": "I colori delle strisce di delimitazione degli stalli di sosta sono: a) bianco per gli stalli di sosta non a pagamento; b) azzurro per gli stalli di sosta a pagamento; c) giallo per gli stalli di sosta riservati.",
+        "textHash": "f0a1ddea351b8d16c559bf0a6dfc2df7a1b6e0cdf323dfbac1c70670a651bced",
+        "found": true,
+        "claim": "sdp-colori"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-149",
+        "ref": "art. 149 c. 5",
+        "quote": "Gli stalli di sosta riservati alle persone invalide devono essere delimitati da strisce gialle e contrassegnati sulla pavimentazione dall'apposito simbolo; devono, inoltre, essere affiancati da uno spazio libero necessario per consentire l'apertura dello sportello del veicolo nonché la manovra di entrata e di uscita dal veicolo",
+        "textHash": "f0a1ddea351b8d16c559bf0a6dfc2df7a1b6e0cdf323dfbac1c70670a651bced",
+        "found": true,
+        "claim": "sdp-invalidi-stallo"
+      },
+      {
+        "index": 1005,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 2",
+        "quote": "Eccezioni permanenti al divieto di sosta - esclusivamente per i veicoli degli invalidi e per le ambulanze - sono indicate con il segnale composito di SOSTA CONSENTITA A PARTICOLARE CATEGORIA",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "sdp-invalidi-segnale"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-188",
+        "ref": "art. 188 c. 3",
+        "quote": "I veicoli al servizio di persone invalide autorizzate a norma del comma 2 non sono tenuti all'obbligo del rispetto dei limiti di tempo se lasciati in sosta nelle aree di parcheggio a tempo determinato.",
+        "textHash": "d8db012bf5e1a522eeac2d390bdb70c8e0c7b0904a8847e67aa5707cb8ec58ee",
+        "found": true,
+        "claim": "sdp-invalidi-tempo"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 6",
+        "quote": "Nei luoghi ove la sosta è permessa per un tempo limitato è fatto obbligo ai conducenti di segnalare, in modo chiaramente visibile, l'orario in cui la sosta ha avuto inizio. Ove esiste il dispositivo di controllo della durata della sosta è fatto obbligo di porlo in funzione.",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "sdp-orario"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. b-c",
+        "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata … per sosta si intende la sospensione della marcia del veicolo protratta nel tempo",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "sdp-fermata"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 4",
+        "quote": "Nelle strade urbane a senso unico di marcia la sosta è consentita anche lungo il margine sinistro della carreggiata, purché rimanga spazio sufficiente al transito almeno di una fila di veicoli e comunque non inferiore a tre metri di larghezza.",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "sdp-senso-unico"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "le norme che regolano la circolazione stradale",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 12,
+    "total": 12,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 20331,
+    "outputTokens": 3144,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1311
+  }
+}

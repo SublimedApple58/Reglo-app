@@ -1,0 +1,121 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "sosta-dove-mettere-il-veicolo",
+  "checkedAt": "2026-12-18T23:48:51.149Z",
+  "blocksHash": "9119df7c35a376edbf6bb24527123ff9158369437efeffea2a4d5367bfca012c",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 22,
+    "total": 22,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 9,
+    "total": 9,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. b",
+        "quote": "Durante la fermata, che non deve comunque arrecare intralcio alla circolazione, il conducente deve essere presente e pronto a riprendere la marcia",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "dmv-fermata"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 4",
+        "quote": "Durante la sosta e la fermata il conducente deve adottare le opportune cautele atte a evitare incidenti ed impedire l'uso del veicolo senza il suo consenso.",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "dmv-cautele"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. c",
+        "quote": "per sosta si intende la sospensione della marcia del veicolo protratta nel tempo, con possibilità di allontanamento da parte del conducente",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "dmv-sosta"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 2",
+        "quote": "Salvo diversa segnalazione, ovvero nel caso previsto dal comma 4, in caso di fermata o di sosta il veicolo deve essere collocato il più vicino possibile al margine destro della carreggiata, parallelamente ad esso e secondo il senso di marcia. Qualora non esista marciapiede rialzato, deve essere lasciato uno spazio sufficiente per il transito dei pedoni, comunque non inferiore ad un metro.",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "dmv-margine"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 2",
+        "quote": "Durante la sosta, il veicolo deve avere il motore spento.",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "dmv-motore"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 3",
+        "quote": "Fuori dei centri abitati, i veicoli in sosta o in fermata devono essere collocati fuori della carreggiata, ma non sulle piste per velocipedi né, salvo che sia appositamente segnalato, sulle banchine. In caso di impossibilità, la fermata e la sosta devono essere effettuate il più vicino possibile al margine destro della carreggiata, parallelamente ad esso e secondo il senso di marcia.",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "dmv-fuori"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 38",
+        "quote": "PIAZZOLA DI SOSTA: parte della strada, di lunghezza limitata, adiacente esternamente alla banchina, destinata alla sosta dei veicoli.",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "dmv-piazzola-def"
+      },
+      {
+        "index": 1007,
+        "source": "reg-art-135",
+        "ref": "art. 135 c. 17",
+        "quote": "Il segnale PIAZZOLA (figg. II.328 e II.329) indica l'esistenza di una piazzola a lato della carreggiata per effettuare una fermata.",
+        "textHash": "f0428b55b5ad0fbfe12b0788dce25a066aba47bbdf37ea0f9b9a9ebc5c799d91",
+        "found": true,
+        "claim": "dmv-piazzola-segnale"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "le norme che regolano la circolazione stradale",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 9,
+    "total": 9,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 16213,
+    "outputTokens": 2374,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0971
+  }
+}

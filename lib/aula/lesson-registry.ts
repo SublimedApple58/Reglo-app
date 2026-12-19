@@ -15,6 +15,7 @@ import ch12 from "@/content/aula-lezioni/ch12.json";
 import ch13 from "@/content/aula-lezioni/ch13.json";
 import ch14 from "@/content/aula-lezioni/ch14.json";
 import ch15 from "@/content/aula-lezioni/ch15.json";
+import ch16 from "@/content/aula-lezioni/ch16.json";
 import ch18 from "@/content/aula-lezioni/ch18.json";
 import ch19 from "@/content/aula-lezioni/ch19.json";
 import ch20 from "@/content/aula-lezioni/ch20.json";
@@ -34,6 +35,7 @@ import topics12 from "@/content/quiz-theory/topics/ch12.json";
 import topics13 from "@/content/quiz-theory/topics/ch13.json";
 import topics14 from "@/content/quiz-theory/topics/ch14.json";
 import topics15 from "@/content/quiz-theory/topics/ch15.json";
+import topics16 from "@/content/quiz-theory/topics/ch16.json";
 import topics18 from "@/content/quiz-theory/topics/ch18.json";
 import topics19 from "@/content/quiz-theory/topics/ch19.json";
 import topics20 from "@/content/quiz-theory/topics/ch20.json";
@@ -62,6 +64,7 @@ const FILES: Record<number, { lesson: unknown; topics: { topics: Array<{ slug: s
   13: { lesson: ch13, topics: topics13 },
   14: { lesson: ch14, topics: topics14 },
   15: { lesson: ch15, topics: topics15 },
+  16: { lesson: ch16, topics: topics16 },
   18: { lesson: ch18, topics: topics18 },
   19: { lesson: ch19, topics: topics19 },
   20: { lesson: ch20, topics: topics20 },

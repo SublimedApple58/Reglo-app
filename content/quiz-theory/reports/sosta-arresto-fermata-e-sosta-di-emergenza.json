@@ -1,0 +1,157 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "sosta-arresto-fermata-e-sosta-di-emergenza",
+  "checkedAt": "2026-12-18T23:47:02.928Z",
+  "blocksHash": "2373d83e90ced0e0f9907f2f30575dc3fbef9ae4687fe1efc3da1a72926f9565",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 19,
+    "total": 19,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 13,
+    "total": 13,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. a",
+        "quote": "per arresto si intende l'interruzione della marcia del veicolo dovuta ad esigenze della circolazione",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "afs-arresto"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. b",
+        "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "afs-fermata"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. b",
+        "quote": "Durante la fermata, che non deve comunque arrecare intralcio alla circolazione, il conducente deve essere presente e pronto a riprendere la marcia",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "afs-fermata-presente"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. c",
+        "quote": "per sosta si intende la sospensione della marcia del veicolo protratta nel tempo, con possibilità di allontanamento da parte del conducente",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "afs-sosta"
+      },
+      {
+        "index": 1004,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 2",
+        "quote": "Durante la sosta, il veicolo deve avere il motore spento.",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "afs-motore"
+      },
+      {
+        "index": 1005,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 4",
+        "quote": "Durante la sosta e la fermata il conducente deve adottare le opportune cautele atte a evitare incidenti ed impedire l'uso del veicolo senza il suo consenso.",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "afs-cautele"
+      },
+      {
+        "index": 1006,
+        "source": "cds-art-153",
+        "ref": "art. 153 c. 1 e 5",
+        "quote": "Da mezz'ora dopo il tramonto del sole a mezz'ora prima del suo sorgere … Nei casi indicati dal comma 1, ad eccezione dei velocipedi e dei ciclomotori a due ruote e dei motocicli, l'uso dei dispositivi di segnalazione visiva è obbligatorio anche durante la fermata o la sosta, a meno che il veicolo sia reso pienamente visibile dall'illuminazione pubblica o venga collocato fuori dalla carreggiata.",
+        "textHash": "031a74a160e9bcf367c0c7449cbbc9d2cdc3f7896b5d91b381389f3949a8a927",
+        "found": true,
+        "claim": "afs-luci"
+      },
+      {
+        "index": 1007,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 1 lett. d",
+        "quote": "per sosta di emergenza si intende l'interruzione della marcia nel caso in cui il veicolo è inutilizzabile per avaria ovvero deve arrestarsi per malessere fisico del conducente o di un passeggero.",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "afs-emergenza"
+      },
+      {
+        "index": 1008,
+        "source": "cds-art-3",
+        "ref": "art. 3 c. 1 n. 15",
+        "quote": "CORSIA DI EMERGENZA: corsia, adiacente alla carreggiata, destinata alle soste di emergenza, al transito dei veicoli di soccorso",
+        "textHash": "e1f46f10e408ca5df7dc13a4171932e1f2d852990acbda1667f68a90abde124a",
+        "found": true,
+        "claim": "afs-corsia-emergenza"
+      },
+      {
+        "index": 1009,
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 5",
+        "quote": "Sulle carreggiate, sulle rampe e sugli svincoli è vietato sostare o solo fermarsi, fuorché in situazioni d'emergenza dovute a malessere degli occupanti del veicolo o ad inefficienza del veicolo medesimo; in tali casi, il veicolo deve essere portato nel più breve tempo possibile sulla corsia per la sosta di emergenza o, mancando questa, sulla prima piazzola nel senso di marcia",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true,
+        "claim": "afs-autostrada"
+      },
+      {
+        "index": 1010,
+        "source": "cds-art-176",
+        "ref": "art. 176 c. 6",
+        "quote": "La sosta d'emergenza non deve eccedere il tempo strettamente necessario per superare l'emergenza stessa e non deve, comunque, protrarsi oltre le tre ore.",
+        "textHash": "0b3b1ec72b0b3a66bcc1fd4800055dbad6ae33a0f9c1dc35ecb9142e4b18118b",
+        "found": true,
+        "claim": "afs-tre-ore"
+      },
+      {
+        "index": 1011,
+        "source": "reg-art-120",
+        "ref": "art. 120 c. 1 lett. a",
+        "quote": "il segnale DIVIETO DI SOSTA (fig. II.74). Deve essere usato per indicare i luoghi dove è stato disposto il divieto di sosta dei veicoli",
+        "textHash": "3afbb26172595a39c1d31d05de2fa4980cb186b154ee58ef809b9ab58b0f6e08",
+        "found": true,
+        "claim": "afs-divieto-sosta"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.1",
+        "quote": "le norme che regolano la circolazione stradale",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 13,
+    "total": 13,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 17831,
+    "outputTokens": 2808,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1133
+  }
+}

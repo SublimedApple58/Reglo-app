@@ -1,0 +1,122 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:52:04.883Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 14580,
+    "outputTokens": 1925,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.0813
+  },
+  "answers": [
+    {
+      "id": 96302,
+      "answer": "V",
+      "evidence": "Regola il sedile e il poggiatesta sulla tua statura"
+    },
+    {
+      "id": 96303,
+      "answer": "V",
+      "evidence": "poi gli specchietti, interno ed esterni"
+    },
+    {
+      "id": 96304,
+      "answer": "V",
+      "evidence": "In moto regoli gli specchi allo stesso modo | Sedile, poggiatesta e specchi si regolano sulla tua statura, prima di partire."
+    },
+    {
+      "id": 96305,
+      "answer": "V",
+      "evidence": "Con un veicolo a motore porti con te carta di circolazione, certificato di assicurazione e patente, tutti validi."
+    },
+    {
+      "id": 96306,
+      "answer": "V",
+      "evidence": "Controlla che la categoria della tua patente ti permetta di guidare quel veicolo."
+    },
+    {
+      "id": 96307,
+      "answer": "V",
+      "evidence": "Il veicolo deve essere sempre in piena efficienza: freni, luci, gomme."
+    },
+    {
+      "id": 96308,
+      "answer": "V",
+      "evidence": "Sistema i bagagli perché non cadano e non si spargano"
+    },
+    {
+      "id": 96309,
+      "answer": "V",
+      "evidence": "controlla che passeggeri o carico non ti coprano la vista dietro e di lato"
+    },
+    {
+      "id": 96310,
+      "answer": "V",
+      "evidence": "trova prima i comandi che ti servono, leve e pulsanti, e capisci come funzionano"
+    },
+    {
+      "id": 96311,
+      "answer": "V",
+      "evidence": "Prima di partire tutti allacciano la cintura, tu e i passeggeri: controlla che l'abbiano fatto."
+    },
+    {
+      "id": 96312,
+      "answer": "F",
+      "evidence": "Non serve azzerare il contachilometri parziale"
+    },
+    {
+      "id": 96313,
+      "answer": "F",
+      "evidence": "l'airbag del conducente non si spegne: ti protegge"
+    },
+    {
+      "id": 96315,
+      "answer": "F",
+      "evidence": "li fai a ogni partenza, non solo prima di un lungo viaggio"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

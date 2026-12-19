@@ -1796,5 +1796,50 @@
     "chapters": [
       13
     ]
+  },
+  {
+    "slug": "cds-art-169",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 169",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art169",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "slug": "reg-art-381",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 381",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art381",
+    "chapters": [
+      16
+    ]
+  },
+  {
+    "slug": "cds-art-165",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 165",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art165",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "slug": "cds-art-61",
+    "kind": "CDS",
+    "ref": "D.Lgs. 285/1992 art. 61",
+    "urn": "urn:nir:stato:decreto.legislativo:1992-04-30;285~art61",
+    "chapters": [
+      17
+    ]
+  },
+  {
+    "slug": "reg-art-358",
+    "kind": "REGOLAMENTO",
+    "ref": "D.P.R. 495/1992 art. 358",
+    "urn": "urn:nir:presidente.repubblica:decreto:1992-12-16;495~art358",
+    "chapters": [
+      17
+    ]
   }
 ]

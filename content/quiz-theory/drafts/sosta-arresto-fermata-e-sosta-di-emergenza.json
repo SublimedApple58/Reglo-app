@@ -1,0 +1,168 @@
+{
+  "topicSlug": "sosta-arresto-fermata-e-sosta-di-emergenza",
+  "chapterNumber": 16,
+  "title": "Arresto, fermata, sosta e sosta di emergenza",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 3, 153, 157, 158, 176; Regolamento art. 120 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 16004, 16010, 16022; figure 084 (divieto di sosta) e 553 (corsia di emergenza) di altri argomenti, perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "le norme che regolano la circolazione stradale"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "afs-arresto",
+      "text": "L'arresto è l'interruzione della marcia del veicolo dovuta a esigenze della circolazione.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. a",
+      "quote": "per arresto si intende l'interruzione della marcia del veicolo dovuta ad esigenze della circolazione"
+    },
+    {
+      "id": "afs-fermata",
+      "text": "La fermata è la temporanea sospensione della marcia, anche dove la sosta non è ammessa, per far salire o scendere persone o per altre esigenze di brevissima durata.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. b",
+      "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata"
+    },
+    {
+      "id": "afs-fermata-presente",
+      "text": "La fermata non deve intralciare la circolazione e durante la fermata il conducente deve essere presente e pronto a ripartire.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. b",
+      "quote": "Durante la fermata, che non deve comunque arrecare intralcio alla circolazione, il conducente deve essere presente e pronto a riprendere la marcia"
+    },
+    {
+      "id": "afs-sosta",
+      "text": "La sosta è la sospensione della marcia protratta nel tempo, con la possibilità per il conducente di allontanarsi.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. c",
+      "quote": "per sosta si intende la sospensione della marcia del veicolo protratta nel tempo, con possibilità di allontanamento da parte del conducente"
+    },
+    {
+      "id": "afs-motore",
+      "text": "Durante la sosta il veicolo deve avere il motore spento.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 2",
+      "quote": "Durante la sosta, il veicolo deve avere il motore spento."
+    },
+    {
+      "id": "afs-cautele",
+      "text": "Durante la sosta e la fermata il conducente deve prendere le opportune cautele per evitare incidenti e impedire l'uso del veicolo senza il suo consenso.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 4",
+      "quote": "Durante la sosta e la fermata il conducente deve adottare le opportune cautele atte a evitare incidenti ed impedire l'uso del veicolo senza il suo consenso."
+    },
+    {
+      "id": "afs-luci",
+      "text": "Da mezz'ora dopo il tramonto a mezz'ora prima dell'alba (e negli altri casi dello stesso comma), le luci di segnalazione sono obbligatorie anche in fermata o in sosta, salvo per velocipedi, ciclomotori a due ruote e motocicli, a meno che il veicolo sia reso pienamente visibile dall'illuminazione pubblica o sia fuori dalla carreggiata.",
+      "source": "cds-art-153",
+      "ref": "art. 153 c. 1 e 5",
+      "quote": "Da mezz'ora dopo il tramonto del sole a mezz'ora prima del suo sorgere … Nei casi indicati dal comma 1, ad eccezione dei velocipedi e dei ciclomotori a due ruote e dei motocicli, l'uso dei dispositivi di segnalazione visiva è obbligatorio anche durante la fermata o la sosta, a meno che il veicolo sia reso pienamente visibile dall'illuminazione pubblica o venga collocato fuori dalla carreggiata."
+    },
+    {
+      "id": "afs-emergenza",
+      "text": "La sosta di emergenza è l'interruzione della marcia quando il veicolo è inutilizzabile per avaria o deve fermarsi per malessere fisico del conducente o di un passeggero.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. d",
+      "quote": "per sosta di emergenza si intende l'interruzione della marcia nel caso in cui il veicolo è inutilizzabile per avaria ovvero deve arrestarsi per malessere fisico del conducente o di un passeggero."
+    },
+    {
+      "id": "afs-corsia-emergenza",
+      "text": "La corsia di emergenza è la corsia accanto alla carreggiata destinata alle soste di emergenza e al transito dei veicoli di soccorso.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 15",
+      "quote": "CORSIA DI EMERGENZA: corsia, adiacente alla carreggiata, destinata alle soste di emergenza, al transito dei veicoli di soccorso"
+    },
+    {
+      "id": "afs-autostrada",
+      "text": "Sulle carreggiate, sulle rampe e sugli svincoli è vietato sostare o fermarsi, salvo emergenze per malessere degli occupanti o inefficienza del veicolo; allora il veicolo va portato al più presto sulla corsia per la sosta di emergenza o, se manca, sulla prima piazzola.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 5",
+      "quote": "Sulle carreggiate, sulle rampe e sugli svincoli è vietato sostare o solo fermarsi, fuorché in situazioni d'emergenza dovute a malessere degli occupanti del veicolo o ad inefficienza del veicolo medesimo; in tali casi, il veicolo deve essere portato nel più breve tempo possibile sulla corsia per la sosta di emergenza o, mancando questa, sulla prima piazzola nel senso di marcia"
+    },
+    {
+      "id": "afs-tre-ore",
+      "text": "La sosta d'emergenza non deve superare il tempo strettamente necessario per superare l'emergenza e comunque non oltre tre ore.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 6",
+      "quote": "La sosta d'emergenza non deve eccedere il tempo strettamente necessario per superare l'emergenza stessa e non deve, comunque, protrarsi oltre le tre ore."
+    },
+    {
+      "id": "afs-divieto-sosta",
+      "text": "Il segnale divieto di sosta indica i luoghi dove è stato disposto il divieto di sosta dei veicoli.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. a",
+      "quote": "il segnale DIVIETO DI SOSTA (fig. II.74). Deve essere usato per indicare i luoghi dove è stato disposto il divieto di sosta dei veicoli"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Quando il veicolo smette di muoversi, la legge distingue quattro casi: arresto, fermata, sosta e sosta di emergenza. Cambiano il motivo per cui ti fermi e quanto resti, e da questo dipende cosa puoi fare."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/084.gif",
+      "name": "Divieto di sosta",
+      "explanation": "Qui la sosta è vietata. La fermata, che si può fare anche dove la sosta non è ammessa, resta possibile."
+    },
+    {
+      "type": "heading",
+      "text": "Arresto e fermata"
+    },
+    {
+      "type": "text",
+      "text": "L'arresto è l'interruzione della marcia che ti impone la circolazione: il semaforo rosso, una coda, un pedone che attraversa. Non nasce da esigenze tue o dei passeggeri."
+    },
+    {
+      "type": "text",
+      "text": "La fermata invece la decidi tu: sospendi la marcia per poco, per far salire o scendere persone, una o più, o per un'esigenza di brevissima durata, come chiedere un'informazione a un agente del traffico. Non c'è una durata massima in minuti: resti al posto di guida, pronto a ripartire, e non intralci il traffico."
+    },
+    {
+      "type": "heading",
+      "text": "La sosta"
+    },
+    {
+      "type": "text",
+      "text": "La sosta è la sospensione della marcia che dura nel tempo: puoi scendere e allontanarti dal veicolo, e la legge non fissa un numero di ore. Spegni il motore. Prima di andartene prendi le cautele per evitare incidenti e fai in modo che nessuno possa usare il veicolo senza il tuo consenso."
+    },
+    {
+      "type": "text",
+      "text": "Di notte non devi lasciare accese le luci di posizione in ogni caso: non servono se il veicolo è ben visibile grazie all'illuminazione pubblica o se lo lasci fuori dalla carreggiata."
+    },
+    {
+      "type": "heading",
+      "text": "Sosta di emergenza"
+    },
+    {
+      "type": "text",
+      "text": "La sosta di emergenza è l'interruzione della marcia perché il veicolo è inutilizzabile per un guasto, o perché tu o un passeggero state male. Non c'entrano il traffico né la salita o la discesa di una persona invalida: quelli sono arresto e fermata."
+    },
+    {
+      "type": "image",
+      "r2Key": "quiz/images/553.gif",
+      "caption": "Tre corsie: C e B divise da una linea tratteggiata; A, oltre la striscia continua, è la corsia di emergenza."
+    },
+    {
+      "type": "text",
+      "text": "In autostrada porti il veicolo al più presto sulla corsia di emergenza o, se manca, sulla prima piazzola. Ci resti il tempo strettamente necessario, e comunque non oltre tre ore: il limite delle tre ore vale per la sosta di emergenza, non per la sosta normale."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Arresto: lo impone il traffico. Fermata: la decidi tu, breve, restando al volante.",
+        "La fermata non ha un limite di minuti né di passeggeri che scendono.",
+        "In sosta puoi allontanarti: motore spento, cautele contro gli incidenti e veicolo che altri non possono usare.",
+        "Sosta di emergenza: solo per guasto del veicolo o malessere di chi è a bordo."
+      ]
+    }
+  ]
+}

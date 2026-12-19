@@ -36,7 +36,7 @@ export const SCENES_16: SceneSpec[] = [
     cars: [{ id: "N", color: "white", tag: null, path: "M570 1060 L570 830 C570 770 627 770 627 710 L627 650" }],
     steps: [
       { car: "N", stopAt: 200, text: "Vicino all'incrocio non puoi fermarti né sostare." },
-      { text: "Più indietro, lontano dall'incrocio, c'è posto." },
+      { text: "Prima dell'incrocio, a distanza, c'è posto." },
       { car: "N", text: "Sosti vicino al margine destro, parallelo e nel senso di marcia." },
     ],
   },

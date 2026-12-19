@@ -1,0 +1,242 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:51:36.911Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 24407,
+    "outputTokens": 3854,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1628
+  },
+  "answers": [
+    {
+      "id": 96425,
+      "answer": "V",
+      "evidence": "Non sosti dove chiudi un'auto parcheggiata e le impedisci di uscire o di salirci"
+    },
+    {
+      "id": 96426,
+      "answer": "V",
+      "evidence": "Non sosti dove chiudi un'auto parcheggiata e le impedisci di uscire o di salirci"
+    },
+    {
+      "id": 96428,
+      "answer": "V",
+      "evidence": "Non sosti alla fermata di autobus, filobus e tram"
+    },
+    {
+      "id": 96429,
+      "answer": "V",
+      "evidence": "Se la fermata non è disegnata a terra, stai ad almeno 15 metri dal palo della fermata"
+    },
+    {
+      "id": 96430,
+      "answer": "F",
+      "evidence": "La doppia fila è vietata alle auto: non basta accendere le quattro frecce"
+    },
+    {
+      "id": 96431,
+      "answer": "F",
+      "evidence": "né lasciare spazio a due file di veicoli"
+    },
+    {
+      "id": 96432,
+      "answer": "F",
+      "evidence": "Lì la sosta è vietata a tutti gli altri, anche breve | Non sosti alla fermata di autobus, filobus e tram"
+    },
+    {
+      "id": 96433,
+      "answer": "V",
+      "evidence": "Lo spazio dei taxi (veicoli in servizio di piazza) è vietato agli altri, anche per poco"
+    },
+    {
+      "id": 96434,
+      "answer": "V",
+      "evidence": "Lo stesso per l'area del mercato e per quella del carico e scarico delle merci, nelle ore indicate"
+    },
+    {
+      "id": 96435,
+      "answer": "V",
+      "evidence": "Non sosti sulle banchine, salvo un segnale che lo permetta"
+    },
+    {
+      "id": 96436,
+      "answer": "V",
+      "evidence": "Non sosti nello stallo, neanche per poco"
+    },
+    {
+      "id": 96437,
+      "answer": "V",
+      "evidence": "né davanti agli scivoli che collegano marciapiede e strada"
+    },
+    {
+      "id": 96438,
+      "answer": "F",
+      "evidence": "Lo spazio dei taxi (veicoli in servizio di piazza) è vietato agli altri, anche per poco"
+    },
+    {
+      "id": 96439,
+      "answer": "F",
+      "evidence": "Lo stesso per l'area del mercato e per quella del carico e scarico delle merci, nelle ore indicate | vietato agli altri, anche per poco"
+    },
+    {
+      "id": 96440,
+      "answer": "F",
+      "evidence": "Non sosti nello stallo, neanche per poco"
+    },
+    {
+      "id": 96441,
+      "answer": "V",
+      "evidence": "Non sosti nemmeno nelle corsie o carreggiate riservate ai mezzi pubblici, a nessuna ora"
+    },
+    {
+      "id": 96442,
+      "answer": "V",
+      "evidence": "Nelle aree pedonali non sosti, neanche per poco"
+    },
+    {
+      "id": 96443,
+      "answer": "V",
+      "evidence": "Nelle zone a traffico limitato sosti solo se sei autorizzato"
+    },
+    {
+      "id": 96444,
+      "answer": "V",
+      "evidence": "Niente sosta negli spazi segnalati per i servizi di emergenza o di igiene"
+    },
+    {
+      "id": 96445,
+      "answer": "V",
+      "evidence": "né davanti ai cassonetti"
+    },
+    {
+      "id": 96446,
+      "answer": "F",
+      "evidence": "Nelle aree pedonali non sosti, neanche per poco"
+    },
+    {
+      "id": 96448,
+      "answer": "F",
+      "evidence": "Cassonetti: vietata la sosta, non la fermata"
+    },
+    {
+      "id": 96454,
+      "answer": "V",
+      "evidence": "negli spazi per bus, filobus e tram o a meno di 15 metri dalla fermata"
+    },
+    {
+      "id": 96455,
+      "answer": "V",
+      "evidence": "negli spazi per bus, filobus e tram o a meno di 15 metri dalla fermata"
+    },
+    {
+      "id": 96456,
+      "answer": "V",
+      "evidence": "negli stalli e davanti agli scivoli per le persone invalide"
+    },
+    {
+      "id": 96457,
+      "answer": "V",
+      "evidence": "negli stalli e davanti agli scivoli per le persone invalide"
+    },
+    {
+      "id": 96458,
+      "answer": "V",
+      "evidence": "nelle corsie dei mezzi pubblici"
+    },
+    {
+      "id": 96459,
+      "answer": "F",
+      "evidence": "non ti salvano le quattro frecce, il disco orario o l'ora notturna"
+    },
+    {
+      "id": 96460,
+      "answer": "F",
+      "evidence": "non ti salvano le quattro frecce, il disco orario o l'ora notturna"
+    },
+    {
+      "id": 96461,
+      "answer": "F",
+      "evidence": "Bus, persone invalide e corsie dei mezzi pubblici: multa e punti tolti"
+    },
+    {
+      "id": 96462,
+      "answer": "F",
+      "evidence": "La patente non viene sospesa"
+    },
+    {
+      "id": 96463,
+      "answer": "F",
+      "evidence": "corsie o carreggiate riservate ai mezzi pubblici, a nessuna ora"
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2008,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

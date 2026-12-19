@@ -223,7 +223,7 @@ Tolto il vecchio, che le fasi 3–5 avevano sostituito:
 
 ## Aula v2 — Lezione in aula (piano quiz/008, fase 4)
 
-Per gli argomenti in `AULA_LESSON_CHAPTERS` (`lib/aula/lesson-chapters.ts`, oggi 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 18, 19; fase 5 del piano 008 aggiunge gli argomenti uno alla volta) «Presenta» proietta la **lezione in aula** versionata nel repo (`content/aula-lezioni/chNN.json`, validata da `lib/aula/lesson-content.ts` e dal gate `scripts/aula-lezioni/gate.ts`) invece della presentazione generata dal testo di studio. Uguale per tutte le autoscuole (anche quelle con temi personalizzati: la loro copia resta nella pagina del tema e in sala quiz). Niente DB.
+Per gli argomenti in `AULA_LESSON_CHAPTERS` (`lib/aula/lesson-chapters.ts`, oggi 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19; fase 5 del piano 008 aggiunge gli argomenti uno alla volta) «Presenta» proietta la **lezione in aula** versionata nel repo (`content/aula-lezioni/chNN.json`, validata da `lib/aula/lesson-content.ts` e dal gate `scripts/aula-lezioni/gate.ts`) invece della presentazione generata dal testo di studio. Uguale per tutte le autoscuole (anche quelle con temi personalizzati: la loro copia resta nella pagina del tema e in sala quiz). Niente DB.
 
 - `lib/aula/lesson-registry.ts` (server): importa i file, li valida (un file non valido = si torna al builder di prima), codici dei temi, riferimenti delle fonti.
 - `lib/aula/live-presentation.ts`: `livePresentation(..., { format })` → `lessonPresentation` (slide `kind: "lesson"`) o `textPresentation` (il builder di prima). `LivePresentation.format` = `"lezione" | "testo"`.

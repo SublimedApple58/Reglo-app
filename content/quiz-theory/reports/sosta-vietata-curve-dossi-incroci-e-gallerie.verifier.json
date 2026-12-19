@@ -1,0 +1,252 @@
+{
+  "model": "claude-code:claude-opus-5-5/verifier-v3",
+  "checkedAt": "2026-12-18T23:48:43.977Z",
+  "usage": {
+    "calls": 3,
+    "inputTokens": 30956,
+    "outputTokens": 4617,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.2057
+  },
+  "answers": [
+    {
+      "id": 96401,
+      "answer": "V",
+      "evidence": "Al passaggio a livello non ti fermi né sopra né vicino."
+    },
+    {
+      "id": 96402,
+      "answer": "V",
+      "evidence": "Lo stesso sui binari, del treno e del tram, e così vicino a loro da intralciarne il passaggio."
+    },
+    {
+      "id": 96403,
+      "answer": "V",
+      "evidence": "In galleria, anche se è ben illuminata, non ti fermi e non sosti. | Puoi farlo solo dove un segnale lo permette."
+    },
+    {
+      "id": 96404,
+      "answer": "V",
+      "evidence": "Vale lo stesso nei sottovia, sotto i cavalcavia, sotto gli archi (i fornici) e sotto i portici. Puoi farlo solo dove un segnale lo permette."
+    },
+    {
+      "id": 96405,
+      "answer": "V",
+      "evidence": "Sui dossi e nelle curve non ti fermi e non sosti."
+    },
+    {
+      "id": 96406,
+      "answer": "V",
+      "evidence": "Fuori dai centri abitati e sulle strade urbane di scorrimento il divieto vale anche vicino al dosso e alla curva, non solo sopra."
+    },
+    {
+      "id": 96407,
+      "answer": "F",
+      "evidence": "Al passaggio a livello non ti fermi né sopra né vicino."
+    },
+    {
+      "id": 96408,
+      "answer": "F",
+      "evidence": "Lo stesso sui binari, del treno e del tram"
+    },
+    {
+      "id": 96409,
+      "answer": "F",
+      "evidence": "In galleria, anche se è ben illuminata, non ti fermi e non sosti."
+    },
+    {
+      "id": 96410,
+      "answer": "F",
+      "evidence": "Curve, dossi, passaggi a livello, gallerie, sottovia, portici, strisce pedonali e piste ciclabili: vietate sia la sosta sia la fermata."
+    },
+    {
+      "id": 96411,
+      "answer": "F",
+      "evidence": "Fuori dai centri abitati e sulle strade urbane di scorrimento il divieto vale anche vicino al dosso e alla curva, non solo sopra."
+    },
+    {
+      "id": 96412,
+      "answer": "V",
+      "evidence": "Sui dossi e nelle curve non ti fermi e non sosti. | il divieto vale anche vicino al dosso e alla curva, non solo sopra."
+    },
+    {
+      "id": 96413,
+      "answer": "V",
+      "evidence": "Non ti fermi davanti a un cartello o a un semaforo coprendolo"
+    },
+    {
+      "id": 96414,
+      "answer": "V",
+      "evidence": "Non ti fermi davanti a un cartello o a un semaforo coprendolo"
+    },
+    {
+      "id": 96415,
+      "answer": "V",
+      "evidence": "né sulle frecce di preselezione o lungo le corsie di canalizzazione"
+    },
+    {
+      "id": 96416,
+      "answer": "V",
+      "evidence": "Fuori dai centri abitati non ti fermi né sosti sull'incrocio e nemmeno vicino."
+    },
+    {
+      "id": 96417,
+      "answer": "F",
+      "evidence": "Fuori dai centri abitati e sulle strade urbane di scorrimento il divieto vale anche vicino al dosso e alla curva, non solo sopra."
+    },
+    {
+      "id": 96418,
+      "answer": "F",
+      "evidence": "Non ti fermi davanti a un cartello o a un semaforo coprendolo"
+    },
+    {
+      "id": 96419,
+      "answer": "F",
+      "evidence": "né sulle frecce di preselezione o lungo le corsie di canalizzazione"
+    },
+    {
+      "id": 96420,
+      "answer": "F",
+      "evidence": "Fuori dai centri abitati non ti fermi né sosti sull'incrocio e nemmeno vicino."
+    },
+    {
+      "id": 96421,
+      "answer": "V",
+      "evidence": "Davanti al passo carrabile non sosti."
+    },
+    {
+      "id": 96422,
+      "answer": "F",
+      "evidence": "Strisce pedonali, passaggi per ciclisti, piste ciclabili e i loro sbocchi: niente fermata e niente sosta, neppure per poco."
+    },
+    {
+      "id": 96423,
+      "answer": "F",
+      "evidence": "piste ciclabili e i loro sbocchi: niente fermata e niente sosta, neppure per poco."
+    },
+    {
+      "id": 96424,
+      "answer": "F",
+      "evidence": "Sul marciapiede non sosti, anche per poco, salvo un segnale che lo permetta."
+    },
+    {
+      "id": 96450,
+      "answer": "V",
+      "evidence": "In città non lasci in sosta un rimorchio staccato dall'auto, salvo un segnale che lo permetta."
+    },
+    {
+      "id": 96451,
+      "answer": "V",
+      "evidence": "Il divieto del codice vale anche senza cartello."
+    },
+    {
+      "id": 96452,
+      "answer": "F",
+      "evidence": "ma solo nelle ore in cui è aperto | il distributore chiuso sì, lì la sosta torna possibile."
+    }
+  ],
+  "support": [
+    {
+      "index": 1000,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1002,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1003,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1006,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1008,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1009,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1010,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1011,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1012,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1013,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 1014,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2001,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2004,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2005,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2007,
+      "supported": true,
+      "note": ""
+    },
+    {
+      "index": 2010,
+      "supported": true,
+      "note": ""
+    }
+  ]
+}

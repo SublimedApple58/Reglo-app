@@ -1,0 +1,94 @@
+{
+  "gate": "gate-v2",
+  "topicSlug": "sosta-veicolo-fermo-in-sicurezza-e-discesa",
+  "checkedAt": "2026-12-18T23:52:37.233Z",
+  "blocksHash": "9d0bab958bcbe7f79084569b508ac0851782d0800fd9638e775be8ac5b4122c3",
+  "verifiedBy": "claude-code:claude-opus-5-5/verifier-v3",
+  "passed": true,
+  "questions": {
+    "ok": 22,
+    "total": 22,
+    "threshold": 0.9,
+    "misses": []
+  },
+  "quotes": {
+    "found": 6,
+    "total": 6,
+    "items": [
+      {
+        "index": 1000,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 2",
+        "quote": "Durante la sosta, il veicolo deve avere il motore spento.",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "fs-motore"
+      },
+      {
+        "index": 1001,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 7-bis",
+        "quote": "È fatto divieto di tenere il motore acceso, durante la sosta del veicolo, allo scopo di mantenere in funzione l'impianto di condizionamento d'aria nel veicolo stesso",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "fs-clima"
+      },
+      {
+        "index": 1002,
+        "source": "cds-art-158",
+        "ref": "art. 158 c. 4",
+        "quote": "Durante la sosta e la fermata il conducente deve adottare le opportune cautele atte a evitare incidenti ed impedire l'uso del veicolo senza il suo consenso.",
+        "textHash": "64b1a7be45fa2ebdb3aa4f3a5a45355fb857de0d97dcc66c89a1b15c68a429b5",
+        "found": true,
+        "claim": "fs-cautele"
+      },
+      {
+        "index": 1003,
+        "source": "cds-art-157",
+        "ref": "art. 157 c. 7",
+        "quote": "È fatto divieto a chiunque di aprire le porte di un veicolo, di discendere dallo stesso, nonché di lasciare aperte le porte, senza essersi assicurato che ciò non costituisca pericolo o intralcio per gli altri utenti della strada.",
+        "textHash": "5360f37f0d115472de8b3120199974330e4fd2d30b4e1a433fcfa5a3e53cd5e3",
+        "found": true,
+        "claim": "fs-porte"
+      },
+      {
+        "index": 1004,
+        "source": "reg-art-89",
+        "ref": "art. 89 c. 1-2",
+        "quote": "Il segnale di DISCESA PERICOLOSA (fig. II.15) o di SALITA RIPIDA (fig. II.16) deve essere utilizzato per presegnalare un tratto di strada con andamento rispettivamente discendente o ascendente secondo il senso di marcia, con pendenza tale da costituire pericolo … La pendenza, in ambedue i casi, deve essere espressa in percentuale.",
+        "textHash": "3ec1d51937f1a6bc125e85413e08c34cf3894156266dbd8e6cca9a0307480afa",
+        "found": true,
+        "claim": "fs-pendenza"
+      },
+      {
+        "index": null,
+        "source": "dlgs-59-2011-all-2",
+        "ref": "all. II punto 2.1.6",
+        "quote": "precauzioni da adottare nello scendere dal veicolo",
+        "textHash": "e09d1607f10a9ae681c7e92901025330d5700610b2868417f7ecb3dcf37b4910",
+        "found": true
+      }
+    ]
+  },
+  "support": {
+    "ok": 7,
+    "total": 7,
+    "notSupported": []
+  },
+  "structure": [],
+  "warnings": [],
+  "hintOverlap": {
+    "sharedEightWordSequences": 0,
+    "examples": []
+  },
+  "failures": [],
+  "verifierUsage": {
+    "calls": 3,
+    "inputTokens": 15802,
+    "outputTokens": 2698,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "listCostUsd": 0.1027
+  }
+}

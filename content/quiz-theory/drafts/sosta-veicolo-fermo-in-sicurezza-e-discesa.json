@@ -1,0 +1,107 @@
+{
+  "topicSlug": "sosta-veicolo-fermo-in-sicurezza-e-discesa",
+  "chapterNumber": 16,
+  "title": "Lasciare il veicolo fermo e scendere in sicurezza",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 157, 158 (snapshot Normattiva); Regolamento art. 89; D.Lgs. 59/2011 all. II punto 2.1.6; domande ministeriali dei codici 16002, 16011, 16023 per la condotta che la norma salvata non dice (freno di stazionamento, marcia bassa, ruote sterzate, specchietto, passeggeri); figure 018 (salita ripida) e 017 (discesa pericolosa) dell'argomento 2, perché le domande del tema non hanno figure. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.6",
+      "quote": "precauzioni da adottare nello scendere dal veicolo"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "fs-motore",
+      "text": "Durante la sosta il veicolo deve avere il motore spento.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 2",
+      "quote": "Durante la sosta, il veicolo deve avere il motore spento."
+    },
+    {
+      "id": "fs-clima",
+      "text": "È vietato tenere il motore acceso durante la sosta per far funzionare il condizionatore.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 7-bis",
+      "quote": "È fatto divieto di tenere il motore acceso, durante la sosta del veicolo, allo scopo di mantenere in funzione l'impianto di condizionamento d'aria nel veicolo stesso"
+    },
+    {
+      "id": "fs-cautele",
+      "text": "Durante la sosta e la fermata il conducente deve prendere le cautele opportune per evitare incidenti e impedire che altri usino il veicolo senza il suo consenso.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 4",
+      "quote": "Durante la sosta e la fermata il conducente deve adottare le opportune cautele atte a evitare incidenti ed impedire l'uso del veicolo senza il suo consenso."
+    },
+    {
+      "id": "fs-porte",
+      "text": "È vietato aprire le porte di un veicolo, scendere o lasciarle aperte senza essersi assicurati che ciò non costituisca pericolo o intralcio per gli altri utenti della strada.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 7",
+      "quote": "È fatto divieto a chiunque di aprire le porte di un veicolo, di discendere dallo stesso, nonché di lasciare aperte le porte, senza essersi assicurato che ciò non costituisca pericolo o intralcio per gli altri utenti della strada."
+    },
+    {
+      "id": "fs-pendenza",
+      "text": "I segnali Discesa pericolosa e Salita ripida presegnalano un tratto che scende o sale con una pendenza pericolosa; la pendenza è scritta in percentuale.",
+      "source": "reg-art-89",
+      "ref": "art. 89 c. 1-2",
+      "quote": "Il segnale di DISCESA PERICOLOSA (fig. II.15) o di SALITA RIPIDA (fig. II.16) deve essere utilizzato per presegnalare un tratto di strada con andamento rispettivamente discendente o ascendente secondo il senso di marcia, con pendenza tale da costituire pericolo … La pendenza, in ambedue i casi, deve essere espressa in percentuale."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Quando lasci l'auto in sosta deve restare ferma da sola, con il motore spento. E il momento in cui apri la portiera e scendi è uno dei più rischiosi: chi arriva non se lo aspetta."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/018.gif",
+      "name": "Salita ripida (10%)",
+      "explanation": "Ti avvisa che più avanti la strada sale con una pendenza pericolosa; il numero con il % è la pendenza."
+    },
+    {
+      "type": "heading",
+      "text": "Veicolo fermo e sicuro"
+    },
+    {
+      "type": "text",
+      "text": "In sosta spegni sempre il motore, anche se ti fermi poco e anche per tenere acceso il climatizzatore. Poi fai in modo che l'auto non si muova, in piano come in pendenza: tira il freno di stazionamento (il freno a mano) e inserisci la marcia più bassa. Non la quarta e non la folle."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/017.gif",
+      "name": "Discesa pericolosa (10%)",
+      "explanation": "Ti avvisa che più avanti la strada scende con una pendenza pericolosa; il numero con il % è la pendenza."
+    },
+    {
+      "type": "text",
+      "text": "Il freno a mano lo tiri in salita e in discesa. Sulle strade molto ripide aggiungi una cautela: lascia le ruote sterzate verso il marciapiede, così se l'auto si muove si ferma contro il bordo."
+    },
+    {
+      "type": "heading",
+      "text": "Aprire la portiera"
+    },
+    {
+      "type": "text",
+      "text": "Prima di aprire una porta, di scendere o di lasciarla aperta, controlla che non sia un pericolo o un intralcio per nessuno. Dal lato verso il centro della strada guarda nello specchietto e voltati: non devono arrivare veicoli. Aprire da quel lato non è vietato, e non serve mettere la freccia."
+    },
+    {
+      "type": "text",
+      "text": "Su una strada stretta controlla sia chi arriva da dietro sia chi arriva di fronte. Dal lato del marciapiede guarda i pedoni che passano. Avvisa anche i passeggeri: a destra in città badino ai pedoni; se sosti a sinistra su un senso unico, chi scende a sinistra apre verso il traffico."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "In sosta motore spento, anche per poco e anche con il climatizzatore.",
+        "Freno a mano e marcia più bassa su ogni strada; sulle forti pendenze ruote verso il marciapiede.",
+        "Prima di aprire guarda chi arriva: veicoli dal lato strada, pedoni dal lato marciapiede, da dietro e di fronte sulle strade strette."
+      ]
+    }
+  ]
+}

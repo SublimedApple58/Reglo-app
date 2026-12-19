@@ -1,0 +1,197 @@
+{
+  "topicSlug": "sosta-dove-e-vietata-anche-la-fermata",
+  "chapterNumber": 16,
+  "title": "Dove è vietata anche la fermata",
+  "generatedBy": "pipeline:claude-opus-5-5/studio-v2",
+  "inputs": "CdS artt. 3, 157, 158, 176; Regolamento art. 120 (snapshot Normattiva); D.Lgs. 59/2011 all. II punto 2.1.1; domande ministeriali dei codici 16007, 16008, 16009 con la figura 084, e per ciò che la norma non dice (fermata di notte); figure 085 (divieto di fermata) e 090 (passo carrabile) di altri argomenti. Nessuna spiegazione di terzi.",
+  "basis": "law",
+  "programRefs": [
+    {
+      "source": "dlgs-59-2011-all-2",
+      "ref": "all. II punto 2.1.1",
+      "quote": "le norme che regolano la circolazione stradale"
+    }
+  ],
+  "format": "studio-v2",
+  "claims": [
+    {
+      "id": "fv-divieto-fermata",
+      "text": "Il segnale divieto di fermata indica i luoghi dove, senza iscrizioni integrative, sono vietate in permanenza la sosta e la fermata e qualsiasi momentaneo arresto volontario del veicolo.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. b",
+      "quote": "il segnale DIVIETO DI FERMATA (fig. II.75). Deve essere usato per indicare i luoghi dove in assenza di iscrizioni integrative sono vietate in permanenza la sosta e la fermata e, comunque, qualsiasi momentaneo arresto volontario del veicolo."
+    },
+    {
+      "id": "fv-divieto-sosta",
+      "text": "Il segnale divieto di sosta indica i luoghi dove è stato disposto il divieto di sosta dei veicoli.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. a",
+      "quote": "il segnale DIVIETO DI SOSTA (fig. II.74). Deve essere usato per indicare i luoghi dove è stato disposto il divieto di sosta dei veicoli"
+    },
+    {
+      "id": "fv-fermata-def",
+      "text": "La fermata è la temporanea sospensione della marcia, anche dove la sosta non è ammessa, per far salire o scendere persone o per altre esigenze di brevissima durata; non deve intralciare la circolazione.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 1 lett. b",
+      "quote": "per fermata si intende la temporanea sospensione della marcia anche se in area ove non sia ammessa la sosta, per consentire la salita o la discesa delle persone, ovvero per altre esigenze di brevissima durata. Durante la fermata, che non deve comunque arrecare intralcio alla circolazione"
+    },
+    {
+      "id": "fv-passo-carrabile",
+      "text": "Il segnale passo carrabile indica la zona di accesso dei veicoli alle proprietà laterali, dove vige in permanenza il divieto di sosta.",
+      "source": "reg-art-120",
+      "ref": "art. 120 c. 1 lett. e",
+      "quote": "il segnale PASSO CARRABILE (fig. II.78). Indica la zona per l'accesso dei veicoli alle proprietà laterali, in corrispondenza della quale vige , in permanenza, il divieto di sosta"
+    },
+    {
+      "id": "fv-binari-gallerie",
+      "text": "La fermata e la sosta sono vietate in corrispondenza o vicino ai passaggi a livello, sui binari o così vicino da intralciare la marcia dei veicoli su rotaia, e, salvo diversa segnalazione, nelle gallerie, nei sottovia, sotto i sovrapassaggi, i fornici e i portici.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. a-b",
+      "quote": "La fermata e la sosta sono vietate: a) in corrispondenza o in prossimità dei passaggi a livello e sui binari di linee ferroviarie o tramviarie o così vicino ad essi da intralciarne la marcia; b) nelle gallerie, nei sottovia, sotto i sovrapassaggi, sotto i fornici e i portici, salvo diversa segnalazione"
+    },
+    {
+      "id": "fv-dossi-curve",
+      "text": "La fermata e la sosta sono vietate sui dossi e nelle curve e, fuori dei centri abitati e sulle strade urbane di scorrimento, anche vicino a essi.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. c",
+      "quote": "La fermata e la sosta sono vietate: … c) sui dossi e nelle curve e, fuori dei centri abitati e sulle strade urbane di scorrimento, anche in loro prossimità"
+    },
+    {
+      "id": "fv-segnali",
+      "text": "La fermata e la sosta sono vietate vicino e in corrispondenza dei segnali verticali e semaforici in modo da nasconderli alla vista, e in corrispondenza dei segnali orizzontali di preselezione e lungo le corsie di canalizzazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. d",
+      "quote": "La fermata e la sosta sono vietate: … d) in prossimità e in corrispondenza di segnali stradali verticali e semaforici in modo da occultarne la vista, nonché in corrispondenza dei segnali orizzontali di preselezione e lungo le corsie di canalizzazione"
+    },
+    {
+      "id": "fv-incroci",
+      "text": "La fermata e la sosta sono vietate fuori dei centri abitati sulle aree di intersezione e vicino a esse; nei centri abitati, salvo diversa segnalazione, sulle aree di intersezione e a meno di 5 metri dal prolungamento del bordo più vicino della carreggiata trasversale.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. e-f",
+      "quote": "La fermata e la sosta sono vietate: … e) fuori dei centri abitati, sulla corrispondenza e in prossimità delle aree di intersezione; f) nei centri abitati, sulla corrispondenza delle aree di intersezione e in prossimità delle stesse a meno di 5 metri dal prolungamento del bordo più vicino della carreggiata trasversale, salvo diversa segnalazione"
+    },
+    {
+      "id": "fv-pedoni-bici",
+      "text": "La fermata e la sosta sono vietate sui passaggi e attraversamenti pedonali, sui passaggi per ciclisti, sulle piste ciclabili e ai loro sbocchi, e sui marciapiedi salvo diversa segnalazione.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 1 lett. g-h",
+      "quote": "La fermata e la sosta sono vietate: … g) sui passaggi e attraversamenti pedonali e sui passaggi per ciclisti, nonché sulle piste ciclabili e agli sbocchi delle medesime; h) sui marciapiedi, salvo diversa segnalazione"
+    },
+    {
+      "id": "fv-solo-sosta",
+      "text": "È vietata la sosta, oltre che nei casi precedenti, allo sbocco dei passi carrabili, in seconda fila salvo i veicoli a due ruote, sulle aree del mercato e del carico e scarico nelle ore stabilite, davanti ai cassonetti dei rifiuti e, nelle ore di esercizio, ai distributori di carburante sulla sede stradale.",
+      "source": "cds-art-158",
+      "ref": "art. 158 c. 2 lett. a, c, e, n, o",
+      "quote": "La sosta di un veicolo è inoltre vietata: a) allo sbocco dei passi carrabili; … c) in seconda fila, salvo che si tratti di veicoli a due ruote; … e) sulle aree destinate al mercato e ai veicoli per il carico e lo scarico di cose, nelle ore stabilite; … n) davanti ai cassonetti dei rifiuti urbani o contenitori analoghi; o) limitatamente alle ore di esercizio, in corrispondenza dei distributori di carburante ubicati sulla sede stradale"
+    },
+    {
+      "id": "fv-margine",
+      "text": "Salvo diversa segnalazione, in fermata o in sosta il veicolo va messo il più vicino possibile al margine destro della carreggiata.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 2",
+      "quote": "Salvo diversa segnalazione, ovvero nel caso previsto dal comma 4, in caso di fermata o di sosta il veicolo deve essere collocato il più vicino possibile al margine destro della carreggiata"
+    },
+    {
+      "id": "fv-senso-unico",
+      "text": "Nelle strade urbane a senso unico la sosta è consentita anche lungo il margine sinistro della carreggiata, purché resti spazio per almeno una fila di veicoli.",
+      "source": "cds-art-157",
+      "ref": "art. 157 c. 4",
+      "quote": "Nelle strade urbane a senso unico di marcia la sosta è consentita anche lungo il margine sinistro della carreggiata, purché rimanga spazio sufficiente al transito almeno di una fila di veicoli"
+    },
+    {
+      "id": "fv-autostrada",
+      "text": "Sulle carreggiate, sulle rampe e sugli svincoli è vietato sostare o fermarsi, salvo emergenze per malessere degli occupanti o inefficienza del veicolo.",
+      "source": "cds-art-176",
+      "ref": "art. 176 c. 5",
+      "quote": "Sulle carreggiate, sulle rampe e sugli svincoli è vietato sostare o solo fermarsi, fuorché in situazioni d'emergenza dovute a malessere degli occupanti del veicolo o ad inefficienza del veicolo medesimo"
+    },
+    {
+      "id": "fv-accelerazione",
+      "text": "La corsia di accelerazione serve a consentire e agevolare l'ingresso dei veicoli sulla carreggiata.",
+      "source": "cds-art-3",
+      "ref": "art. 3 c. 1 n. 13",
+      "quote": "CORSIA DI ACCELERAZIONE: corsia specializzata per consentire ed agevolare l'ingresso ai veicoli sulla carreggiata."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Ci sono posti dove un veicolo fermo, anche per pochi secondi, nasconde qualcosa o blocca qualcuno: lì è vietata anche la fermata, oltre alla sosta. In altri posti è vietata solo la sosta, e una fermata breve che non intralcia resta permessa."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/085.gif",
+      "name": "Divieto di fermata",
+      "explanation": "Senza pannelli vieta sempre la sosta e la fermata, e qualsiasi momentaneo arresto volontario del veicolo."
+    },
+    {
+      "type": "heading",
+      "text": "Dove non vedi o blocchi"
+    },
+    {
+      "type": "text",
+      "text": "Non ti fermi vicino o sopra i passaggi a livello, sui binari del treno o del tram, né così vicino da ostacolarli. Niente fermata in galleria, nei sottovia, sotto i sovrapassaggi, i fornici e i portici, salvo che un segnale la permetta."
+    },
+    {
+      "type": "text",
+      "text": "Sui dossi e nelle curve la fermata è vietata, anche se breve. Fuori dai centri abitati e sulle strade urbane di scorrimento è vietata anche vicino a dossi e curve."
+    },
+    {
+      "type": "text",
+      "text": "Non ti fermi davanti a un cartello o a un semaforo in modo da nasconderlo: se non lo copri, il solo fatto di essere vicino non è vietato. Niente fermata sulle frecce di preselezione e lungo le corsie di canalizzazione."
+    },
+    {
+      "type": "heading",
+      "text": "Incroci, strisce e piste"
+    },
+    {
+      "type": "text",
+      "text": "Fuori dai centri abitati non ti fermi sull'incrocio né vicino. In città non ti fermi sull'incrocio né a meno di 5 metri dal bordo della strada che lo attraversa, salvo segnali diversi; oltre i 5 metri puoi."
+    },
+    {
+      "type": "text",
+      "text": "Sugli attraversamenti pedonali e sui passaggi per ciclisti non ti fermi, nemmeno per far scendere un passeggero. Lo stesso vale sulle piste ciclabili e ai loro sbocchi, e sui marciapiedi, a meno che un segnale lo consenta."
+    },
+    {
+      "type": "text",
+      "text": "In autostrada non ti fermi sulle carreggiate, sulle rampe e sugli svincoli, salvo un'emergenza: un guasto o un malessere. La corsia di accelerazione serve solo a entrare in carreggiata: lì non ti fermi, neanche per poco."
+    },
+    {
+      "type": "heading",
+      "text": "Vietata solo la sosta"
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/084.gif",
+      "name": "Divieto di sosta",
+      "explanation": "Vieta la sosta, non la fermata: fermarti per brevissimo tempo, per esempio per far scendere qualcuno, resta permesso."
+    },
+    {
+      "type": "sign",
+      "r2Key": "quiz/images/090.gif",
+      "name": "Passo carrabile",
+      "explanation": "Indica l'accesso dei veicoli a una proprietà a lato della strada: lì la sosta è vietata sempre, la fermata no."
+    },
+    {
+      "type": "text",
+      "text": "Allo sbocco dei passi carrabili, davanti ai cassonetti dei rifiuti, sulle aree del mercato e di carico e scarico merci e ai distributori di carburante è vietata la sosta: una fermata breve si può fare. Anche in seconda fila è vietata la sosta, non sempre la fermata, purché non intralci."
+    },
+    {
+      "type": "text",
+      "text": "Fermarti sul margine destro è la regola, e nelle strade urbane a senso unico puoi farlo anche sul margine sinistro. Non esiste un divieto di fermata valido in ogni caso di notte."
+    },
+    {
+      "type": "heading",
+      "text": "Ricorda"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Fermata vietata: passaggi a livello, binari, gallerie, dossi, curve, incroci, strisce pedonali, piste ciclabili e marciapiedi.",
+        "Segnali: vietato fermarsi solo se li nascondi. In città l'incrocio vale fino a 5 metri.",
+        "Passo carrabile, cassonetti, mercato, distributori, seconda fila e divieto di sosta: vietata la sosta, non la fermata.",
+        "In autostrada ti fermi solo per emergenza, mai sulla corsia di accelerazione."
+      ]
+    }
+  ]
+}
