@@ -35,6 +35,8 @@ import {
 import { useAgendaWeek } from "./use-agenda-data";
 import { Grid, type BlockHit, type Draft, type GridView, type Slot } from "./Grid";
 import { AgendaPanel, type PanelState } from "./DetailPanel";
+import { requestSlot } from "./RequestPanel";
+import { getConsorzioGuideRequest } from "@/lib/actions/consorzio.actions";
 import { NEW_TITLE } from "./NewPanel";
 import { loadExtras } from "./detail-data";
 import {
@@ -141,15 +143,36 @@ export function AgendaV3Page() {
   );
   const onDraftChange = React.useCallback(
     (slot: Slot) =>
-      setPanel((p) => (p?.mode === "move" ? { ...p, to: slot } : p?.mode === "new" ? { ...p, seed: { ...p.seed, slot } } : p)),
+      setPanel((p) => (p?.mode === "move" ? { ...p, to: slot } : p?.mode === "new" ? { ...p, seed: { ...p.seed, slot } } : p?.mode === "request" ? { ...p, slot } : p)),
     [],
   );
+  // richiesta guida del consorzio (`?guideRequestId=` dalla campanella): una volta sola,
+  // appena ci sono gli istruttori; il parametro esce subito dall'indirizzo
+  const reqDone = React.useRef(false);
+  const firstInstructor = data?.instructors[0]?.id ?? null;
+  React.useEffect(() => {
+    if (reqDone.current || !firstInstructor) return;
+    const id = new URLSearchParams(window.location.search).get("guideRequestId");
+    if (!id) return;
+    reqDone.current = true;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("guideRequestId");
+    window.history.replaceState(null, "", url.toString());
+    void getConsorzioGuideRequest(id).then((r) => {
+      if (!r.success || r.data.status !== "pending") return;
+      const slot = requestSlot(r.data, oneId ?? firstInstructor);
+      const [y, m, d] = slot.day.split("-").map(Number);
+      setAnchor(new Date(y, m - 1, d));
+      setPanel({ mode: "request", req: r.data, slot });
+    });
+  }, [firstInstructor, oneId]);
   const draft = React.useMemo<Draft | null>(() => {
     if (panel?.mode === "move") {
       const k = panel.hit.kind;
       return { ...panel.to, title: panel.hit.title, lock: k === "esame" || k === "blocco" || k === "teoria" ? panel.hit.instructorId : null };
     }
     if (panel?.mode === "new") return { ...panel.seed.slot, title: NEW_TITLE[panel.seed.type] };
+    if (panel?.mode === "request") return { ...panel.slot, title: panel.req.studentName };
     return null;
   }, [panel]);
   const instructorName = React.useCallback(

@@ -19,7 +19,9 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import type { AgendaBootstrapPayload } from "@/components/pages/Autoscuole/AutoscuoleAgendaPage";
-import { GroupLessonManageDialog } from "@/components/pages/Autoscuole/dialogs/GroupLessonManageDialog";
+import { useGroup } from "./GroupPanel";
+import { useRequest } from "./RequestPanel";
+import type { ConsorzioGuideRequestDetail } from "@/lib/actions/consorzio.actions";
 import {
   addExamStudent,
   annulAutoscuolaAppointment,
@@ -1017,202 +1019,6 @@ function useExam(ctx: Ctx | null): PanelContent | null {
   };
 }
 
-/* ══ Guida di gruppo ══════════════════════════════════════════════════ */
-
-type GroupData = {
-  id: string;
-  startsAt: string;
-  endsAt: string | null;
-  capacity: number;
-  kind: string;
-  instructorName: string | null;
-  vehicleName: string | null;
-  followVehicleName: string | null;
-  notes: string | null;
-  participants: Array<{ appointmentId: string; studentName: string | null; attendance: string; vehicleName: string | null; outcomeBy: { name: string | null } | null; outcomeAt: string | null }>;
-};
-const groupCache = new Map<string, GroupData>();
-
-function useGroup(ctx: Ctx | null): PanelContent | null {
-  const rep = ctx ? ctx.boot.appointments.find((x) => ctx.hit.ids.includes(x.id)) ?? null : null;
-  const glId = rep?.groupLessonId ?? null;
-  const [data, setData] = React.useState<GroupData | null>(null);
-  const [busy, setBusy] = React.useState<string | null>(null);
-  const [err, setErr] = React.useState<string | null>(null);
-  const [menu, setMenu] = React.useState(false);
-  const [manage, setManage] = React.useState(false);
-  const [cancelOpen, setCancelOpen] = React.useState(false);
-  const moreRef = React.useRef<HTMLButtonElement>(null);
-  const load = React.useCallback(async (id: string) => {
-    const r = await getGroupLesson(id);
-    if (r.success && r.data) {
-      const d = r.data as unknown as GroupData;
-      groupCache.set(id, d);
-      return d;
-    }
-    return null;
-  }, []);
-  React.useEffect(() => {
-    setErr(null);
-    if (!glId) return setData(null);
-    setData(groupCache.get(glId) ?? null);
-    let live = true;
-    void load(glId).then((d) => live && d && setData(d));
-    return () => {
-      live = false;
-    };
-  }, [glId, load]);
-
-  if (!ctx || !rep || !glId) return null;
-  const { onChanged } = ctx;
-  const moto = rep.groupLessonKind === "moto";
-  const start = toDate(rep.startsAt);
-  const end = endOf(rep);
-  const started = start.getTime() - 10 * 60_000 <= Date.now();
-  const seats = data?.participants.filter((p) => p.appointmentId) ?? [];
-  const refresh = async () => {
-    const d = await load(glId);
-    if (d) setData(d);
-    await onChanged();
-  };
-  const run = async (tag: string, fn: () => Promise<{ success: boolean; message?: string }>) => {
-    setBusy(tag);
-    setErr(null);
-    const e = fail(await fn());
-    if (!e) await refresh();
-    setBusy(null);
-    if (e) setErr(e);
-  };
-
-  const body = (
-    <>
-      <h2 className={s.ptitle}>{moto ? "Guida di gruppo moto" : "Guida di gruppo"}</h2>
-      <p className={cn(s.psub, s.num)}>{whenLabel(start, end)}</p>
-      <div className={s.acts}>
-        <Btn variant="secondary" onClick={ctx.onMove}>
-          Sposta
-        </Btn>
-        <Btn variant="secondary" onClick={() => setCancelOpen(true)}>
-          Annulla gruppo
-        </Btn>
-      </div>
-      <div className={cn(s.sec, data && s.fadeIn)} style={data ? undefined : { opacity: 0 }}>
-        <p className={s.lbl}>
-          Partecipanti <span className={s.num} style={{ color: "var(--ink2)", fontWeight: 500 }}>{seats.length}/{data?.capacity ?? rep.groupLessonCapacity ?? 3}</span>
-        </p>
-        <div className={s.list}>
-          {seats.map((p) => {
-            const name = p.studentName ?? "Allievo";
-            const v: Presence | null = p.attendance === "present" ? "present" : p.attendance === "absent" ? "absent" : null;
-            const sub = [p.vehicleName, v && p.outcomeBy?.name && p.outcomeAt ? `${p.outcomeBy.name} · ${stamp(p.outcomeAt)}` : null].filter(Boolean).join(" · ");
-            return (
-              <div key={p.appointmentId} className={s.seat}>
-                <div className={s.seatHead}>
-                  <Face name={name} />
-                  <span className={s.grow}>
-                    <span className={s.seatName}>{name}</span>
-                    {sub && <small>{sub}</small>}
-                  </span>
-                </div>
-                {started && (
-                  <SegmentedControl
-                    fluid
-                    className={cn(s.segOut, s.segFull, v === "present" && s.outYes, v === "absent" && s.outNo)}
-                    value={v}
-                    onChange={(x) => void run(p.appointmentId, () => setGroupLessonSeatOutcome({ appointmentId: p.appointmentId, outcome: x }))}
-                    options={[
-                      { value: "present", label: "Presente" },
-                      { value: "absent", label: "Assente" },
-                    ]}
-                  />
-                )}
-              </div>
-            );
-          })}
-        </div>
-        {started && seats.some((p) => p.attendance !== "present") && (
-          <Btn variant="secondary" style={{ marginTop: 16 }} loading={busy === "all"} onClick={() => void run("all", () => markGroupLessonAllPresent({ groupLessonId: glId }))}>
-            Segna tutti presenti
-          </Btn>
-        )}
-      </div>
-      <Rows>
-        <Row k="Istruttore" face={rep.instructor ? { name: rep.instructor.name } : undefined}>
-          {rep.instructor?.name ?? "Da scegliere"}
-        </Row>
-        {data?.vehicleName && <Row k="Veicolo">{data.vehicleName}</Row>}
-        {data?.followVehicleName && <Row k="Auto al seguito">{data.followVehicleName}</Row>}
-      </Rows>
-      {data?.notes && (
-        <div className={s.sec}>
-          <p className={s.lbl}>Nota</p>
-          <p className={s.psub}>{data.notes}</p>
-        </div>
-      )}
-      {err && <p className={s.err}>{err}</p>}
-    </>
-  );
-
-  return {
-    key: `gl:${glId}`,
-    body,
-    right: (
-      <IconBtn label="Altro" ref={moreRef} onClick={() => setMenu((o) => !o)}>
-        <IcoDots />
-      </IconBtn>
-    ),
-    sheet: (
-      <>
-        <Menu open={menu} onClose={() => setMenu(false)} anchor={moreRef}>
-          <MenuItem
-            sub="Partecipanti, moto, capienza, inviti"
-            onClick={() => {
-              setMenu(false);
-              setManage(true);
-            }}
-          >
-            Gestisci il gruppo
-          </MenuItem>
-        </Menu>
-        {/* la gestione completa resta quella di oggi finché non si rifà (fase 6) */}
-        <GroupLessonManageDialog
-          open={manage}
-          onOpenChange={setManage}
-          groupLessonId={glId}
-          instructors={ctx.boot.instructors}
-          vehicles={ctx.boot.vehicles}
-          vehiclesEnabled={ctx.vehiclesEnabled}
-          onChanged={() => void refresh()}
-        />
-        <Sheet open={cancelOpen} onClose={() => busy !== "cancel" && setCancelOpen(false)}>
-          <h2 className={s.stitle}>Annullare la guida di gruppo?</h2>
-          <p className={s.scall}>
-            {whenLabel(start, end)}. {seats.length ? `${seats.length === 1 ? "L'allievo viene avvisato" : `I ${seats.length} allievi vengono avvisati`}.` : ""}
-          </p>
-          {err && <p className={s.err}>{err}</p>}
-          <Btn
-            variant="primary"
-            size="lg"
-            block
-            style={{ marginTop: 24 }}
-            loading={busy === "cancel"}
-            onClick={async () => {
-              setBusy("cancel");
-              const e = fail(await cancelGroupLesson(glId));
-              setBusy(null);
-              if (e) return setErr(e);
-              setCancelOpen(false);
-              await onChanged();
-              ctx.onClose();
-            }}
-          >
-            Annulla il gruppo
-          </Btn>
-        </Sheet>
-      </>
-    ),
-  };
-}
 
 /* ══ Guida annullata che resta in agenda (REG-623) ════════════════════ */
 
@@ -1249,7 +1055,13 @@ function useCancelled(ctx: Ctx | null): PanelContent | null {
       <p className={cn(s.psub, s.num)}>{whenLabel(start, end)}</p>
       <p className={s.psub}>Guida annullata</p>
       <div className={s.acts}>
-        <Btn variant="secondary" disabled title="Arriva con la creazione (fase 6)">
+        <Btn
+          variant="secondary"
+          onClick={() =>
+            // lo stesso posto, un altro allievo: «Nuova guida» già sullo slot liberato
+            ctx.onNew({ slot: { instructorId: ctx.hit.instructorId, day: ctx.hit.day, startMin: ctx.hit.startMin, endMin: ctx.hit.endMin }, type: "guida" })
+          }
+        >
           Assegna sostituto
         </Btn>
         <Btn
@@ -1472,7 +1284,8 @@ function useBlock(ctx: Ctx | null): PanelContent | null {
 export type PanelState =
   | { mode: "detail"; hit: BlockHit }
   | { mode: "move"; hit: BlockHit; to: Slot; via: MoveVia }
-  | { mode: "new"; seed: NewSeed };
+  | { mode: "new"; seed: NewSeed }
+  | { mode: "request"; req: ConsorzioGuideRequestDetail; slot: Slot };
 
 const GUIDE_KINDS = new Set<BlockKind>(["guida", "proposta", "assente", "attesa", "rifiutata", "occupato"]);
 
@@ -1550,7 +1363,12 @@ export function AgendaPanel({
         }
       : null,
   );
-  const content = guide ?? exam ?? group ?? cancelled ?? block ?? move ?? create;
+  const request = useRequest(
+    state?.mode === "request"
+      ? { req: state.req, slot: state.slot, instructorName, isOutside, onChanged, onDone: onClose }
+      : null,
+  );
+  const content = guide ?? exam ?? group ?? cancelled ?? block ?? move ?? create ?? request;
 
   // il blocco può sparire (annullato, eliminato, settimana cambiata): il pannello si chiude
   const open = Boolean(state && content);
