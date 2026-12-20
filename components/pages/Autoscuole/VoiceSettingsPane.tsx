@@ -90,7 +90,7 @@ const normalizeDays = (days: number[]) =>
 const fieldLabelClass = "mb-2 text-xs font-semibold text-[#555555]";
 
 const textareaClass =
-  "w-full resize-y rounded-[10px] border-[1.5px] border-[#dddddd] bg-white px-3.5 py-3 text-sm font-medium leading-[1.6] text-foreground outline-none transition focus:border-navy-900";
+  "w-full resize-y rounded-[var(--radius)] border-[1.5px] border-[#dddddd] bg-white px-3.5 py-3 text-sm font-medium leading-[1.6] text-foreground outline-none transition focus:border-navy-900";
 
 /** Riga impostazione con toggle a destra (hairline sotto, stile proto config). */
 function ToggleRow({
@@ -470,7 +470,7 @@ export function VoiceSettingsPane() {
               Attiva linea
             </Button>
           ) : (
-            <div className="mt-6 rounded-[10px] border border-[#f0e060] bg-[#fffce0] px-4 py-3">
+            <div className="mt-6 rounded-[var(--radius)] border border-[#f0e060] bg-[#fffce0] px-4 py-3">
               <p className="text-xs font-medium text-[#7a6a00]">
                 Il tuo numero è in configurazione: appena pronto potrai attivare la linea. Per
                 qualsiasi dubbio contatta il team Reglo.
@@ -526,7 +526,7 @@ export function VoiceSettingsPane() {
                   onChange={(e) => setHandoffDraft(e.target.value)}
                   placeholder="+39..."
                   autoFocus
-                  className="mt-3 w-full max-w-[420px] rounded-[14px] border-0 bg-white px-3.5 py-3 text-[15px] font-medium text-foreground shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
+                  className="mt-3 w-full max-w-[420px] rounded-[var(--radius)] border-0 bg-white px-3.5 py-3 text-[15px] font-medium text-foreground shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
                 />
                 <div className="mt-3.5 flex items-center gap-2.5">
                   <Button
@@ -597,7 +597,7 @@ export function VoiceSettingsPane() {
                   <div className="mb-0.5 text-[13px] font-semibold text-foreground">
                     {option.label}
                   </div>
-                  <div className="text-[11px] font-medium text-[#929292]">{option.description}</div>
+                  <div className="text-[13px] font-normal text-[#6a6a6a]">{option.description}</div>
                 </button>
               );
             })}
@@ -645,7 +645,7 @@ export function VoiceSettingsPane() {
                     placeholder="Scrivi qui il messaggio che la segretaria dirà all'inizio della chiamata…"
                   />
                   <div className="mt-1.5 flex items-start justify-between gap-2">
-                    <div className="shrink-0 text-xs font-medium text-[#929292]">
+                    <div className="shrink-0 text-[13px] font-normal text-[#6a6a6a]">
                       {voiceCustomGreeting.length}/500 caratteri
                     </div>
                     <div className="text-right text-[11px] font-medium leading-normal text-[#b2b2b2]">
@@ -782,7 +782,7 @@ export function VoiceSettingsPane() {
             placeholder="Scrivi qui policy, tono comunicativo e regole operative che la segretaria deve seguire…"
           />
           <div className="mt-1.5 flex items-start justify-between gap-2">
-            <div className="shrink-0 text-xs font-medium text-[#929292]">
+            <div className="shrink-0 text-[13px] font-normal text-[#6a6a6a]">
               {voiceInstructions.length}/1500 caratteri
             </div>
             <div className="text-right text-[11px] font-medium leading-normal text-[#b2b2b2]">
@@ -819,7 +819,7 @@ export function VoiceSettingsPane() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.98, y: 4 }}
               transition={{ duration: 0.16, ease: "easeOut" }}
-              className="relative w-[420px] max-w-[92vw] rounded-[20px] bg-white px-8 pb-7 pt-9 text-center shadow-[0_16px_56px_rgba(0,0,0,0.28)]"
+              className="relative w-[420px] max-w-[92vw] rounded-[var(--radius)] bg-white px-8 pb-7 pt-9 text-center shadow-[0_16px_56px_rgba(0,0,0,0.28)]"
               onClick={(e) => e.stopPropagation()}
             >
               <button

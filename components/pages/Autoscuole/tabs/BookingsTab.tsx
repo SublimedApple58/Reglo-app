@@ -193,7 +193,7 @@ const INSTRUCTOR_BOOKING_MODE_OPTIONS = [
 function FieldBlock({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="mt-5">
-      <div className="mb-2 text-xs font-semibold text-[#555555]">{label}</div>
+      <div className="mb-2 text-[14px] font-normal text-[#222222]">{label}</div>
       {children}
     </div>
   );
@@ -237,7 +237,7 @@ function NumberField({
       onKeyDown={(e) => {
         if (e.key === "Enter") (e.target as HTMLInputElement).blur();
       }}
-      className="w-[120px] rounded-[14px] border-0 bg-white px-3.5 py-[11px] text-sm font-medium text-foreground shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
+      className="h-12 w-[120px] rounded-[var(--radius)] border-0 bg-white px-4 text-[16px] font-normal text-foreground shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
     />
   );
 }
@@ -275,7 +275,7 @@ function HoursField({
         if (e.key === "Enter") (e.target as HTMLInputElement).blur();
       }}
       data-testid={testId}
-      className="w-[120px] rounded-[14px] border-0 bg-white px-3.5 py-[11px] text-sm font-medium text-foreground shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
+      className="h-12 w-[120px] rounded-[var(--radius)] border-0 bg-white px-4 text-[16px] font-normal text-foreground shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
     />
   );
 }
@@ -300,7 +300,7 @@ function UnitSwap({ unit, children }: { unit: WeeklyLimitUnit; children: React.R
 /** REG-840: sotto il campo, in grigio, da dove viene l'unità (e le ore a parole). */
 function UnitHint({ unit, minutes }: { unit: WeeklyLimitUnit; minutes: number }) {
   return (
-    <div className="mt-2 text-xs font-medium text-[#929292]">
+    <div className="mt-2 text-[13px] font-normal text-[#6a6a6a]">
       {unit === "minutes"
         ? `${formatDrivingMinutes(minutes)}. Conta la durata di ogni guida, come scelto in Generali.`
         : "Ogni guida conta una, come scelto in Generali."}
@@ -378,22 +378,22 @@ function NationalHolidaysCard({
   const year = new Date().getFullYear();
   const activeCount = NATIONAL_HOLIDAYS.length - disabledIds.length;
   return (
-    <div className="mt-4 overflow-hidden rounded-[10px] border border-[#efefef]">
+    <div className="mt-4 overflow-hidden rounded-[var(--radius)] border border-[#ebebeb]">
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="flex w-full cursor-pointer select-none items-center justify-between bg-white px-3.5 py-3 transition-colors hover:bg-[#fafafa]"
+        className="flex w-full cursor-pointer select-none items-center justify-between bg-white px-4 py-3.5 transition-colors hover:bg-[#f7f7f7]"
       >
-        <span className="text-[13px] font-semibold text-[#555555]">
+        <span className="text-[15px] font-normal text-[#222222]">
           Mostra festività ({activeCount})
         </span>
         <ChevronDown
-          className={cn("size-4 text-[#929292] transition-transform", open && "rotate-180")}
+          className={cn("size-4 text-[#222222] transition-transform duration-200", open && "rotate-180")}
           strokeWidth={2}
         />
       </button>
       {open && (
-        <div className="flex flex-col gap-px border-t border-[#efefef] p-1.5">
+        <div className="flex flex-col gap-px border-t border-[#ebebeb] p-1.5">
           {NATIONAL_HOLIDAYS.map((holiday) => {
             const active = !disabledIds.includes(holiday.id);
             return (
@@ -405,10 +405,10 @@ function NationalHolidaysCard({
                 <div className={cn("flex items-center gap-3", active ? "text-[#6a6a6a]" : "text-[#c0c0c0]")}>
                   <HolidayIcon id={holiday.id} />
                   <div className="flex flex-col gap-px">
-                    <span className={cn("text-[15px] font-semibold", active ? "text-[#222222]" : "text-[#a0a0a0]")}>
+                    <span className={cn("text-[15px] font-normal", active ? "text-[#222222]" : "text-[#a0a0a0]")}>
                       {holiday.label}
                     </span>
-                    <span className={cn("text-[13px] font-medium", active ? "text-[#929292]" : "text-[#c0c0c0]")}>
+                    <span className={cn("text-[13px] font-normal", active ? "text-[#6a6a6a]" : "text-[#c0c0c0]")}>
                       {nationalHolidayDateLabel(holiday, year)}
                     </span>
                   </div>
@@ -500,9 +500,9 @@ function LastMinuteHoursInput({ value, onCommit }: { value: number; onCommit: (v
           if (e.key === "Enter") (e.target as HTMLInputElement).blur();
         }}
         aria-label="Ore dell'ultimo minuto"
-        className="h-11 w-[96px] rounded-[14px] border-0 bg-white px-3.5 text-[15px] font-medium text-foreground shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
+        className="h-12 w-[96px] rounded-[var(--radius)] border-0 bg-white px-4 text-[16px] font-normal text-foreground shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
       />
-      <span className="text-[14px] font-medium text-[#6a6a6a]">ore prima della guida</span>
+      <span className="text-[14px] font-normal text-[#6a6a6a]">ore prima della guida</span>
     </div>
   );
 }
@@ -519,7 +519,7 @@ export function ExceptionsList({
   compact?: boolean;
 }) {
   return (
-    <div className={cn(!compact && "mt-4 rounded-[14px] border border-[#dddddd] bg-white")}>
+    <div className={cn(!compact && "mt-4 rounded-[var(--radius)] border border-[#ebebeb] bg-white")}>
       {EXCEPTION_ROWS.map((row, i) => {
         const checked = value[row.key];
         const toggle = () => {
@@ -533,16 +533,16 @@ export function ExceptionsList({
             key={row.key}
             className={cn(
               compact ? "py-3 pl-10 pr-5" : "px-5 py-4",
-              i > 0 && !compact && "border-t border-[#f0f0f0]",
+              i > 0 && !compact && "border-t border-[#ebebeb]",
             )}
           >
             <div className="flex items-center justify-between gap-6">
               <div className="min-w-0">
-                <div className={cn("font-semibold text-foreground", compact ? "text-sm" : "text-[15px]")}>
+                <div className={cn("font-normal text-[#222222]", compact ? "text-[15px]" : "text-base")}>
                   {row.title}
                 </div>
                 {!compact ? (
-                  <div className="mt-0.5 max-w-[620px] text-[13.5px] font-medium leading-relaxed text-[#6a6a6a]">
+                  <div className="mt-0.5 max-w-[620px] text-[14px] font-normal leading-[1.45] text-[#6a6a6a]">
                     {row.description}
                   </div>
                 ) : null}
@@ -685,16 +685,16 @@ function StudentBookingField({
             exit={{ height: 0, opacity: 0, overflow: "hidden" }}
             transition={{ duration: 0.24, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            <div className="mt-4 rounded-[14px] border border-[#dddddd] bg-white">
+            <div className="mt-4 rounded-[var(--radius)] border border-[#ebebeb] bg-white">
               {LICENSE_PATH_BUCKETS.map((bucket, i) => {
                 const mode = bucketMode(bucket.key);
                 const ex = bucketExceptions(bucket.key);
                 return (
-                  <div key={bucket.key} className={cn(i > 0 && "border-t border-[#f0f0f0]")}>
+                  <div key={bucket.key} className={cn(i > 0 && "border-t border-[#ebebeb]")}>
                     <div className="flex items-center justify-between gap-4 px-5 py-3.5">
                       <div className="min-w-0">
-                        <div className="text-sm font-semibold text-foreground">{bucket.label}</div>
-                        <div className="mt-0.5 text-[12px] font-medium text-[#a0a0a0]">{bucket.cats}</div>
+                        <div className="text-[15px] font-normal text-[#222222]">{bucket.label}</div>
+                        <div className="mt-0.5 text-[13px] font-normal text-[#6a6a6a]">{bucket.cats}</div>
                       </div>
                       <Select
                         value={mode}
@@ -723,7 +723,7 @@ function StudentBookingField({
                           animate={{ height: "auto", opacity: 1, transitionEnd: { overflow: "visible" } }}
                           exit={{ height: 0, opacity: 0, overflow: "hidden" }}
                           transition={{ duration: 0.22, ease: [0.25, 0.1, 0.25, 1] }}
-                          className="border-t border-[#f0f0f0] pb-2"
+                          className="border-t border-[#ebebeb] pb-2"
                         >
                           <ExceptionsList
                             compact
@@ -761,7 +761,7 @@ function StudentBookingField({
             exit={{ height: 0, opacity: 0, overflow: "hidden" }}
             transition={{ duration: 0.24, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            <div className="mt-4 rounded-[14px] border border-[#dddddd] bg-white px-5 py-4 text-[13.5px] font-medium leading-relaxed text-[#6a6a6a]">
+            <div className="mt-4 rounded-[var(--radius)] border border-[#ebebeb] bg-white px-5 py-4 text-[14px] font-normal leading-[1.45] text-[#6a6a6a]">
               Gli allievi non possono prenotare in nessun caso e non ricevono notifiche di posti liberi. Le guide le
               fissano istruttori e segreteria.
             </div>
@@ -785,7 +785,7 @@ function StudentBookingField({
       ) : null}
 
       {perPath || defaultMode === "exceptions" ? (
-        <p className="mt-5 text-[13.5px] font-medium text-[#6a6a6a]">
+        <p className="mt-5 text-[14px] font-normal text-[#6a6a6a]">
           Gli scambi tra allievi non dipendono da qui: si attivano in{" "}
           <button
             type="button"
@@ -995,10 +995,10 @@ export default function BookingsTab({
         </div>
 
         <div className="py-6">
-          <div className="text-[15px] font-semibold text-foreground">
+          <div className="text-base font-normal text-[#222222]">
             Durata prenotazione allievo
           </div>
-          <div className="mt-0.5 max-w-[680px] text-[13.5px] font-medium leading-relaxed text-[#6a6a6a]">
+          <div className="mt-0.5 max-w-[680px] text-[14px] font-normal leading-[1.45] text-[#6a6a6a]">
             Le durate tra cui un allievo può scegliere quando prenota una guida.
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -1161,10 +1161,10 @@ export default function BookingsTab({
                             }
                           }}
                           className={cn(
-                            "shrink-0 cursor-pointer select-none whitespace-nowrap rounded-full px-[18px] py-2.5 text-[13px] font-semibold transition-colors",
+                            "h-10 shrink-0 cursor-pointer select-none whitespace-nowrap rounded-[var(--radius)] px-4 text-[14px] font-medium transition-colors",
                             isPaused
-                              ? "border-[1.5px] border-[#222222] bg-[#222222] text-white hover:border-black hover:bg-black"
-                              : "border-[1.5px] border-[#dddddd] bg-white text-foreground hover:border-[#929292] hover:bg-[#f5f5f5]",
+                              ? "bg-[#222222] text-white hover:bg-black"
+                              : "bg-[#f2f2f2] text-[#222222] hover:bg-[#ebebeb]",
                           )}
                         >
                           {isPaused ? "Riattiva ora" : "Pausa fino a stasera"}

@@ -254,8 +254,8 @@ export function CreditUnitSwitchDialog({
         {!preview ? (
           <div className="space-y-2.5 pt-6" aria-hidden>
             <Skeleton className="h-4 w-56 rounded-[6px]" />
-            <Skeleton className="h-12 w-full rounded-[10px]" />
-            <Skeleton className="h-12 w-full rounded-[10px]" />
+            <Skeleton className="h-12 w-full rounded-[var(--radius)]" />
+            <Skeleton className="h-12 w-full rounded-[var(--radius)]" />
           </div>
         ) : null}
 
@@ -290,7 +290,7 @@ export function CreditUnitSwitchDialog({
                     {custom ? (
                       <motion.div key="custom" {...REVEAL} className="overflow-hidden">
                         <div className="pb-3.5">
-                          <label className="flex h-12 w-[200px] items-center rounded-[14px] bg-white px-[18px] shadow-clay-sink transition-shadow duration-200 focus-within:shadow-clay-focus">
+                          <label className="flex h-12 w-[200px] items-center rounded-[var(--radius)] bg-white px-[18px] shadow-clay-sink transition-shadow duration-200 focus-within:shadow-clay-focus">
                             <input
                               ref={customInputRef}
                               type="text"
@@ -335,7 +335,7 @@ export function CreditUnitSwitchDialog({
                 </Question>
               ) : null}
 
-              <div className="mt-6 rounded-[18px] bg-[#f7f7f7] px-5 py-4" data-testid="credit-unit-rows">
+              <div className="mt-6 rounded-[var(--radius)] bg-[#f7f7f7] px-5 py-4" data-testid="credit-unit-rows">
                 <div className="text-[13px] font-semibold text-[#5f5f5f]">Così cambiano i saldi</div>
                 <div className={cn("mt-1.5 transition-opacity duration-200", stale && "opacity-50")}>
                   {examples.map((row) => (

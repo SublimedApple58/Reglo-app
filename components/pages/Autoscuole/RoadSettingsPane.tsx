@@ -161,7 +161,7 @@ export function RoadSettingsPane() {
       </p>
 
       <div className="mt-[30px] text-base font-semibold text-[#222222]">Il giro</div>
-      <div className="mt-3.5 rounded-[18px] border border-[#ebebeb]" data-testid="road-plan-settings">
+      <div className="mt-3.5 rounded-[var(--radius)] border border-[#ebebeb]" data-testid="road-plan-settings">
         {!plan ? (
           <div className="space-y-3 p-[18px]">
             <Skeleton className="h-10 w-full" />
@@ -193,7 +193,7 @@ export function RoadSettingsPane() {
 
       {/* Ricca 07/11: guida partita prima dell'orario prenotato. */}
       <div className="mt-[30px] text-base font-semibold text-[#222222]">Guide avviate in anticipo</div>
-      <div className="mt-3.5 rounded-[18px] border border-[#ebebeb]" data-testid="road-early-settings">
+      <div className="mt-3.5 rounded-[var(--radius)] border border-[#ebebeb]" data-testid="road-early-settings">
         {keepDuration === null ? (
           <div className="space-y-3 p-[18px]">
             <Skeleton className="h-10 w-full" />
@@ -247,7 +247,7 @@ export function RoadSettingsPane() {
         </span>
       </div>
 
-      <div className="mt-3.5 rounded-[18px] border border-[#ebebeb]">
+      <div className="mt-3.5 rounded-[var(--radius)] border border-[#ebebeb]">
         {!items ? (
           <div className="space-y-3 p-[18px]">
             <Skeleton className="h-10 w-full" />
@@ -278,7 +278,7 @@ export function RoadSettingsPane() {
                     if (e.key === "Escape") setEditing(null);
                   }}
                   onBlur={() => void rename()}
-                  className="h-10 min-w-0 flex-1 rounded-[14px] border-0 bg-white px-3 text-[15px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
+                  className="h-10 min-w-0 flex-1 rounded-[var(--radius)] border-0 bg-white px-3 text-[15px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
                 />
               ) : (
                 <b className="min-w-0 flex-1 truncate text-[15px] font-medium text-[#222222]">{item.label}</b>
@@ -326,7 +326,7 @@ export function RoadSettingsPane() {
               disabled={full}
               placeholder={full ? `Hai già ${ROAD_CUSTOM_MARKERS_MAX} segnalazioni` : "Es. Uso del freno a mano"}
               aria-label="Nuova segnalazione"
-              className="h-11 min-w-0 flex-1 rounded-[14px] border-0 bg-white px-3.5 text-[14.5px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#9a9a9a] focus:shadow-clay-focus disabled:bg-[#f7f7f7]"
+              className="h-11 min-w-0 flex-1 rounded-[var(--radius)] border-0 bg-white px-3.5 text-[14.5px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#9a9a9a] focus:shadow-clay-focus disabled:bg-[#f7f7f7]"
             />
             <Button
               type="submit"
@@ -445,7 +445,7 @@ function RoadExamRoutesLink() {
     <Link
       href={`/${locale}/user/autoscuole/road?view=routes`}
       data-testid="road-settings-exam-routes-link"
-      className="mt-[30px] flex items-center justify-between gap-4 rounded-[18px] border border-[#ebebeb] px-[18px] py-4 transition-colors duration-200 hover:bg-[#fafafa]"
+      className="mt-[30px] flex items-center justify-between gap-4 rounded-[var(--radius)] border border-[#ebebeb] px-[18px] py-4 transition-colors duration-200 hover:bg-[#fafafa]"
     >
       <span className="min-w-0">
         <b className="block text-[15px] font-medium text-[#222222]">Percorsi d&apos;esame</b>

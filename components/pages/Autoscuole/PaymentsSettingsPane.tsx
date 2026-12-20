@@ -108,8 +108,8 @@ function PaymentsSettingsPane({
   if (!loaded) {
     return (
       <div className="space-y-4 pt-6">
-        <Skeleton className="h-[60px] w-full rounded-[10px]" />
-        <Skeleton className="h-[60px] w-full rounded-[10px]" />
+        <Skeleton className="h-[60px] w-full rounded-[var(--radius)]" />
+        <Skeleton className="h-[60px] w-full rounded-[var(--radius)]" />
       </div>
     );
   }

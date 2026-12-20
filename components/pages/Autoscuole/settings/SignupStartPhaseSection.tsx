@@ -66,13 +66,13 @@ export function SignupStartPhaseChoice({
 }) {
   const title = "Chi si registra dall'app parte da";
   return (
-    <div className="max-w-[680px]">
-      <div className="text-[15px] font-semibold text-foreground">{title}</div>
-      <p className="mt-0.5 text-[13.5px] font-medium leading-relaxed text-[#6a6a6a]">
+    <div>
+      <div className="text-base font-normal text-[#222222]">{title}</div>
+      <p className="mt-1 text-[14px] font-normal leading-[1.45] text-[#6a6a6a]">
         Vale per i nuovi allievi che si iscrivono con un codice dell&apos;autoscuola. Chi è già iscritto
         non cambia.
       </p>
-      <div role="radiogroup" aria-label={title} className="mt-2 divide-y divide-[#efefef]">
+      <div role="radiogroup" aria-label={title} className="mt-2 divide-y divide-[#ebebeb]">
         {options(value ?? "AWAITING", seats).map((option) => {
           const selected = value === option.value;
           const saving = pending === option.value;
@@ -93,13 +93,12 @@ export function SignupStartPhaseChoice({
               <span className="min-w-0 flex-1">
                 <span
                   className={cn(
-                    "block text-[15px] transition-colors duration-200 ease-out",
-                    selected ? "font-semibold text-foreground" : "font-medium text-[#3a3a3a]",
+                    "block text-[15px] font-normal text-[#222222] transition-colors duration-200 ease-out",
                   )}
                 >
                   {option.label}
                 </span>
-                <span className="mt-0.5 block text-[13px] font-medium leading-relaxed text-[#8a8a8a]">
+                <span className="mt-0.5 block text-[14px] font-normal leading-[1.45] text-[#6a6a6a]">
                   {option.hint}
                 </span>
               </span>
@@ -113,7 +112,7 @@ export function SignupStartPhaseChoice({
                       "size-[22px] rounded-full transition-[box-shadow,transform] duration-200 ease-out",
                       selected
                         ? "shadow-[inset_0_0_0_7px_#222222]"
-                        : "shadow-[inset_0_0_0_1.5px_#c4c4c4] group-hover:shadow-[inset_0_0_0_1.5px_#8a8a8a] group-active:scale-90",
+                        : "shadow-[inset_0_0_0_1px_#b0b0b0] group-hover:shadow-[inset_0_0_0_1px_#222222] group-active:scale-90",
                     )}
                   />
                 )}

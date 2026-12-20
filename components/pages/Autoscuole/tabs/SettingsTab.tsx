@@ -308,7 +308,7 @@ function PolicySwitch({
   description?: string;
 }) {
   return (
-    <div className="flex w-full items-center justify-between gap-4 rounded-[10px] bg-[#f8f8f8] p-4 text-left">
+    <div className="flex w-full items-center justify-between gap-4 rounded-[var(--radius)] bg-[#f8f8f8] p-4 text-left">
       <div>
         <div className="text-sm font-semibold text-foreground">{label}</div>
         {description && (
@@ -556,7 +556,7 @@ function SettingsTab({
               )}
             >
               <div className="max-w-[620px]">
-                <p className="text-[13.5px] font-medium leading-relaxed text-[#6a6a6a]">
+                <p className="text-[14px] font-normal leading-[1.45] text-[#6a6a6a]">
                   Per ogni messaggio scegli i canali: arriva su{" "}
                   <span className="font-semibold text-[#222222]">tutti quelli accesi</span>. Tutti
                   spenti, il messaggio non parte.
@@ -794,7 +794,7 @@ function SettingsTab({
 
             {/* ══ MANUALE ══ (REG-771 bis: era «A mano») */}
             <div className={cn("pt-5", reminderTab !== "mano" && "hidden")}>
-              <p className="max-w-[560px] text-[14px] font-medium leading-relaxed text-[#6a6a6a]">
+              <p className="max-w-[560px] text-[14px] font-normal leading-[1.45] text-[#6a6a6a]">
                 Non partono da soli e non passano dai canali: li mandi tu, quando serve.
               </p>
               {/* REG-767: «Messaggio di benvenuto» (scheda allievo e conferma di creazione). */}
@@ -872,7 +872,7 @@ function SettingsTab({
                     <div
                       key={option.value}
                       className={cn(
-                        "rounded-[12px] border-[1.5px] p-[13px] transition-colors",
+                        "rounded-[var(--radius)] border-[1.5px] p-[13px] transition-colors",
                         isRequired ? "border-[#b0b0b0] bg-[#f0f0f0]" : "border-[#e8e8e8] bg-white",
                       )}
                     >

@@ -146,7 +146,7 @@ export function SalaQuizSettingsPane() {
       </p>
 
       <div className="mt-[30px] text-base font-semibold text-[#222222]">Indirizzo</div>
-      <div className="mt-3.5 rounded-[18px] border border-[#ebebeb]" data-testid="sala-quiz-address">
+      <div className="mt-3.5 rounded-[var(--radius)] border border-[#ebebeb]" data-testid="sala-quiz-address">
         <div className="flex flex-col gap-4 p-[18px] sm:flex-row sm:items-center">
           <div className="min-w-0 flex-1">
             <div className="text-[13px] text-[#6a6a6a]">Apri questo indirizzo sul PC</div>
@@ -201,7 +201,7 @@ export function SalaQuizSettingsPane() {
         </span>
       </div>
 
-      <div className="mt-3.5 rounded-[18px] border border-[#ebebeb]">
+      <div className="mt-3.5 rounded-[var(--radius)] border border-[#ebebeb]">
         {!stations && !error ? (
           <div className="space-y-3 p-[18px]">
             <Skeleton className="h-10 w-full" />
@@ -321,7 +321,7 @@ export function SalaQuizSettingsPane() {
         <>
           <div className="mt-[30px] text-base font-semibold text-[#222222]">Schede</div>
           <div
-            className="mt-3.5 flex flex-wrap items-center gap-x-3.5 gap-y-3 rounded-[18px] border border-[#ebebeb] p-[18px]"
+            className="mt-3.5 flex flex-wrap items-center gap-x-3.5 gap-y-3 rounded-[var(--radius)] border border-[#ebebeb] p-[18px]"
             data-testid="sala-quiz-schede"
           >
             <div className="min-w-0 flex-1">

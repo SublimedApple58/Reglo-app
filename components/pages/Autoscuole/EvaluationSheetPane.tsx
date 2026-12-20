@@ -99,7 +99,7 @@ function ItemRow({
       className="list-none"
       whileDrag={{ scale: 1.01, boxShadow: "0 10px 24px rgba(0,0,0,0.10)" }}
     >
-      <div className="grid grid-cols-[26px_minmax(0,1fr)_auto_140px_34px] items-center gap-3 rounded-[12px] border-[1.5px] border-[#e4e4e4] bg-white px-3 py-2">
+      <div className="grid grid-cols-[26px_minmax(0,1fr)_auto_140px_34px] items-center gap-3 rounded-[var(--radius)] border-[1.5px] border-[#e4e4e4] bg-white px-3 py-2">
         <button
           type="button"
           onPointerDown={(e) => !disabled && controls.start(e)}
@@ -128,7 +128,7 @@ function ItemRow({
           disabled={disabled}
           onValueChange={(v) => onChange({ ...item, scaleMax: Number(v) as EvaluationScale })}
         >
-          <SelectTrigger className="h-[34px] rounded-[14px] border-0 bg-white text-[12.5px] font-semibold text-[#6a6a6a] shadow-clay-sink focus-visible:shadow-clay-focus data-[state=open]:shadow-clay-focus">
+          <SelectTrigger className="h-[34px] rounded-[var(--radius)] border-0 bg-white text-[12.5px] font-semibold text-[#6a6a6a] shadow-clay-sink focus-visible:shadow-clay-focus data-[state=open]:shadow-clay-focus">
             <SelectValue />
           </SelectTrigger>
           {/* L'overlay Impostazioni è sopra la pagina: il dropdown deve stargli sopra. */}
@@ -243,10 +243,10 @@ export function EvaluationSheetPane() {
   if (loading) {
     return (
       <div className="space-y-3">
-        <Skeleton className="h-[86px] w-full rounded-[16px]" />
-        <Skeleton className="h-[52px] w-full rounded-[12px]" />
-        <Skeleton className="h-[52px] w-full rounded-[12px]" />
-        <Skeleton className="h-[52px] w-full rounded-[12px]" />
+        <Skeleton className="h-[86px] w-full rounded-[var(--radius)]" />
+        <Skeleton className="h-[52px] w-full rounded-[var(--radius)]" />
+        <Skeleton className="h-[52px] w-full rounded-[var(--radius)]" />
+        <Skeleton className="h-[52px] w-full rounded-[var(--radius)]" />
       </div>
     );
   }
@@ -254,15 +254,15 @@ export function EvaluationSheetPane() {
   // Prima apertura: modello base pronto da adottare.
   if (pristine && !items.length) {
     return (
-      <div className="rounded-[14px] border-[1.5px] border-dashed border-[#e0e0e0] px-6 py-7 text-center">
+      <div className="rounded-[var(--radius)] border-[1.5px] border-dashed border-[#e0e0e0] px-6 py-7 text-center">
         <div className="text-sm font-semibold text-foreground">
           Modello base, 5 voci a 5 stelline
         </div>
-        <div className="mx-auto mt-1.5 max-w-[420px] text-[12.5px] font-medium leading-[1.55] text-[#929292]">
+        <div className="mx-auto mt-1.5 max-w-[420px] text-[13px] font-normal text-[#6a6a6a]">
           Sono le voci più usate dalle autoscuole. Puoi rinominarle, cambiarne la scala o
           toglierle in qualsiasi momento.
         </div>
-        <div className="mx-auto mt-4 max-w-[430px] rounded-[14px] border-[1.5px] border-[#e4e4e4] bg-white px-4 text-left">
+        <div className="mx-auto mt-4 max-w-[430px] rounded-[var(--radius)] border-[1.5px] border-[#e4e4e4] bg-white px-4 text-left">
           {BASE_EVALUATION_TEMPLATE.map((t, i) => (
             <div
               key={t.label}
@@ -303,14 +303,14 @@ export function EvaluationSheetPane() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-[16px] border border-[#ededed] p-[22px]">
+      <div className="rounded-[var(--radius)] border border-[#ededed] p-[22px]">
         <div className="flex items-start justify-between gap-6">
           <div>
             <div className="text-[11.5px] font-semibold text-[#929292]">Valutazione guida</div>
             <div className="mt-0.5 text-[15px] font-semibold text-foreground">
               Pagellino attivo
             </div>
-            <div className="mt-1 max-w-[540px] text-[12.5px] font-medium leading-[1.5] text-[#929292]">
+            <div className="mt-1 max-w-[540px] text-[13px] font-normal text-[#6a6a6a]">
               Quando è spento gli istruttori non valutano più le guide: la sezione sparisce
               dal foglio &quot;Dettagli guida&quot;. Le valutazioni già salvate restano leggibili.
             </div>
@@ -347,7 +347,7 @@ export function EvaluationSheetPane() {
             type="button"
             onClick={addItem}
             disabled={saving}
-            className="mt-2.5 flex w-full cursor-pointer items-center gap-2 rounded-[12px] border-[1.5px] border-dashed border-[#dcdcdc] px-3 py-2.5 text-[13.5px] font-semibold text-[#6a6a6a] transition-colors hover:border-[#c9c9c9] hover:text-foreground"
+            className="mt-2.5 flex w-full cursor-pointer items-center gap-2 rounded-[var(--radius)] border-[1.5px] border-dashed border-[#dcdcdc] px-3 py-2.5 text-[13.5px] font-semibold text-[#6a6a6a] transition-colors hover:border-[#c9c9c9] hover:text-foreground"
           >
             <span className="flex size-5 items-center justify-center rounded-[6px] bg-[#f0f0f2] text-[13px] text-[#444]">
               <Plus className="size-3.5" strokeWidth={2.4} />
@@ -366,7 +366,7 @@ export function EvaluationSheetPane() {
           >
             Salva pagellino
           </Button>
-          <span className="text-[12.5px] font-medium text-[#b0b0b0]">
+          <span className="text-[13px] font-normal text-[#b0b0b0]">
             {items.length === 0
               ? "Nessuna voce: gli istruttori vedranno solo le stelle complessive"
               : `${items.length} ${items.length === 1 ? "voce" : "voci"}${
@@ -379,12 +379,12 @@ export function EvaluationSheetPane() {
       </div>
 
       {previewItems.length > 0 && (
-        <div className="rounded-[16px] border border-[#ededed] bg-[#fbfbfc] px-[22px] py-5">
+        <div className="rounded-[var(--radius)] border border-[#ededed] bg-[#fbfbfc] px-[22px] py-5">
           <div className="text-[11.5px] font-semibold text-[#929292]">Anteprima</div>
           <div className="mt-0.5 text-[15px] font-semibold text-foreground">
             Come la vede l&apos;istruttore
           </div>
-          <div className="mt-3.5 w-[320px] max-w-full rounded-[16px] border border-[#ececec] bg-white px-3.5">
+          <div className="mt-3.5 w-[320px] max-w-full rounded-[var(--radius)] border border-[#ececec] bg-white px-3.5">
             {previewItems.map((item, i) => (
               <div
                 key={item.key}

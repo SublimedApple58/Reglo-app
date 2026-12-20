@@ -77,7 +77,7 @@ export function RecentDeliveries() {
           ))}
         </div>
       ) : items.length === 0 ? (
-        <div className="py-4 text-[13.5px] font-medium text-[#929292]">
+        <div className="py-4 text-[14px] font-normal text-[#929292]">
           Ancora nessun invio.
         </div>
       ) : (
@@ -95,7 +95,7 @@ export function RecentDeliveries() {
                 <span className="font-medium text-[#929292]">· {item.label}</span>
               </div>
               {item.reason ? (
-                <div className="mt-px text-[12.5px] font-medium text-[#929292]">
+                <div className="mt-px text-[13px] font-normal text-[#6a6a6a]">
                   {item.reason.charAt(0).toUpperCase() + item.reason.slice(1)}
                 </div>
               ) : null}

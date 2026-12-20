@@ -124,7 +124,7 @@ function InstructorOrderRow<T extends AspettoInstructor>({
       className="list-none"
       whileDrag={{ scale: 1.01, boxShadow: "0 10px 24px rgba(0,0,0,0.10)" }}
     >
-      <div className="flex items-center gap-3 rounded-[12px] border-[1.5px] border-[#ededed] bg-white px-3 py-2.5">
+      <div className="flex items-center gap-3 rounded-[var(--radius)] border-[1.5px] border-[#ededed] bg-white px-3 py-2.5">
         {/* Maniglia: trascinabile col mouse, ↑/↓ da tastiera (la lista è corta,
             un drag&drop puro sarebbe inaccessibile). */}
         <button
@@ -526,7 +526,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
                     {active && <span className="size-2.5 rounded-full bg-[#222222]" />}
                   </span>
                 </div>
-                <div className="mt-1 text-[12.5px] font-medium leading-snug text-[#929292]">
+                <div className="mt-1 text-[13px] font-normal leading-snug text-[#929292]">
                   {option.description}
                 </div>
                 {/* Anteprima chip (coi colori personalizzati, se presenti) */}
@@ -587,7 +587,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
       </div>
       {openPanel === "colors" && (
         <div className="mt-3 rounded-2xl bg-[#fafafa] p-4">
-          <p className="text-[12.5px] font-medium leading-normal text-[#929292]">
+          <p className="text-[13px] font-normal leading-normal text-[#929292]">
             Tocca una voce per cambiarne il colore. &laquo;Colore standard&raquo; ripristina la
             palette Reglo.
           </p>
@@ -624,7 +624,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
 
       {openPanel === "exceptions" && (
         <div className="mt-3 rounded-2xl bg-[#fafafa] p-4">
-          <p className="text-[12.5px] font-medium leading-normal text-[#929292]">
+          <p className="text-[13px] font-normal leading-normal text-[#929292]">
             Regole pronte all&apos;uso che vincono sul criterio scelto: le guide che
             corrispondono prendono il colore dell&apos;eccezione. Tocca il colore per
             personalizzarlo.
@@ -705,7 +705,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
                   data-testid="automatic-marker-color"
                   disabled={!markerEnabled}
                   className={cn(
-                    "agenda-card flex h-12 w-[68px] shrink-0 cursor-pointer flex-col justify-center rounded-[10px] px-2 text-left transition disabled:cursor-default",
+                    "agenda-card flex h-12 w-[68px] shrink-0 cursor-pointer flex-col justify-center rounded-[var(--radius)] px-2 text-left transition disabled:cursor-default",
                     saving && "animate-pulse opacity-60",
                     !markerEnabled && "opacity-45",
                   )}
@@ -759,7 +759,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
             <div
               aria-hidden
               className={cn(
-                "flex h-12 w-[84px] shrink-0 flex-col justify-center overflow-hidden rounded-[10px] border-[1.5px] border-dashed border-[#c4c4c4] px-2 transition-opacity",
+                "flex h-12 w-[84px] shrink-0 flex-col justify-center overflow-hidden rounded-[var(--radius)] border-[1.5px] border-dashed border-[#c4c4c4] px-2 transition-opacity",
                 !cancelledBlocks && "opacity-45",
               )}
               style={{
@@ -808,7 +808,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
               {/* Anteprima: un blocco guida con la riga del veicolo. */}
               <div
                 aria-hidden
-                className="agenda-card flex h-12 w-[84px] shrink-0 flex-col justify-center overflow-hidden rounded-[10px] px-2"
+                className="agenda-card flex h-12 w-[84px] shrink-0 flex-col justify-center overflow-hidden rounded-[var(--radius)] px-2"
                 style={agendaBlockStyle(
                   DURATION_COLOR_ENTRIES[2],
                   overrides.durata?.[DURATION_COLOR_ENTRIES[2].key],
@@ -891,7 +891,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
                     {active && <span className="size-2.5 rounded-full bg-[#222222]" />}
                   </span>
                 </div>
-                <div className="mt-1 text-[12.5px] font-medium leading-snug text-[#929292]">
+                <div className="mt-1 text-[13px] font-normal leading-snug text-[#929292]">
                   {option.description}
                 </div>
               </button>
