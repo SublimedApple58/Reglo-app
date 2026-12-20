@@ -52,6 +52,8 @@ test("sala quiz: collegamento, quiz in anonimo, profilo, uscita", async ({ page,
 
   // la postazione compare nelle impostazioni (aggiornamento automatico)
   await expect(page.getByTestId("sala-quiz-station-row")).toHaveCount(before + 1, { timeout: 30_000 });
+  // il pannello laterale del codice si chiude con «Fatto»
+  await page.getByTestId("sala-quiz-pairing-done").click();
 
   // 3a. esercitazione: correzione dopo la risposta, si esce col foglio
   await pc.getByTestId("sala-start-practice").first().click();
@@ -155,6 +157,6 @@ test("sala quiz: collegamento, quiz in anonimo, profilo, uscita", async ({ page,
   // 5. scollega la postazione appena creata (l'ultima della lista)
   const rows = page.getByTestId("sala-quiz-station-row");
   await rows.last().getByRole("button", { name: "Scollega" }).click();
-  await rows.last().getByRole("button", { name: "Scollega" }).click();
+  await page.getByTestId("sala-quiz-revoke-confirm").click();
   await expect(rows).toHaveCount(before, { timeout: 30_000 });
 });

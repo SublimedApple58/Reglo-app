@@ -88,9 +88,9 @@ test.describe("Impostazioni: salvataggio automatico", () => {
     await expect(page.getByText("Posti liberi per domani").first()).toBeVisible({
       timeout: 30000,
     });
-    // flip → auto-save senza errori → restore. Dal REG-767 l'interruttore è il
-    // pulsante dell'app («App: acceso/spento»), non più uno switch.
-    const slotToggle = page.getByTestId("empty-slot-row").getByRole("button", { name: /^App:/ });
+    // flip → auto-save senza errori → restore. Impostazioni v2 (piano 004 fase 9):
+    // la riga torna ad avere un interruttore vero, che salva subito.
+    const slotToggle = page.getByTestId("empty-slot-row").getByRole("switch").first();
     await slotToggle.click();
     await page.waitForTimeout(3000);
     await expectNoSaveError();

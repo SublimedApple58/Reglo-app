@@ -2,13 +2,11 @@
 
 import * as React from "react";
 
-import { History, Mail, XCircle } from "lucide-react";
-
 import { getRecentDeliveriesAction } from "@/lib/actions/autoscuole-settings.actions";
 import type { RecentDelivery } from "@/lib/autoscuole/recent-deliveries";
-import { cn } from "@/lib/utils";
-import { SettingsSection } from "@/components/pages/Autoscuole/settings/settings-rows";
-import { AppChannelIcon, WhatsAppChannelIcon } from "@/components/pages/Autoscuole/settings/ChannelToggles";
+import { OutlineButton } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { FADE } from "@/components/pages/Autoscuole/settings-v2/atoms";
+import { SkBar } from "@/components/ui/skeleton-v2";
 
 /**
  * «Ultimi invii» (REG-500): cosa è partito davvero, e su quale canale.
@@ -17,16 +15,14 @@ import { AppChannelIcon, WhatsAppChannelIcon } from "@/components/pages/Autoscuo
  * nessuno lo sapeva. Qui l'autoscuola vede l'esito di ogni messaggio — e, se
  * non è arrivato, il perché detto in parole sue.
  *
- * REG-767: lista nativa del pane (niente riquadro), canale con il suo glifo.
+ * v2 (piano 004 fase 9, tavola 13): data, nome con il tipo sotto, canale a
+ * destra; «Non arrivato» in nero col motivo sotto. «Vedi tutti» è un bottone
+ * secondario sotto la lista.
  */
 
 const COLLAPSED = 5;
-
-const CHANNEL = {
-  push: { icon: AppChannelIcon, label: "App" },
-  whatsapp: { icon: WhatsAppChannelIcon, label: "WhatsApp" },
-  email: { icon: Mail, label: "Email" },
-} as const;
+const CHANNEL_LABEL = { push: "App", whatsapp: "WhatsApp", email: "Email" } as const;
+const ROW = "grid grid-cols-[56px_minmax(0,1fr)_auto] items-start gap-4 border-b border-[#ebebeb] py-4 sm:grid-cols-[72px_minmax(0,1fr)_auto]";
 
 const timeLabel = (iso: string) => {
   const date = new Date(iso);
@@ -36,6 +32,12 @@ const timeLabel = (iso: string) => {
     ? date.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" })
     : date.toLocaleDateString("it-IT", { day: "numeric", month: "short", timeZone: "Europe/Rome" });
 };
+
+/** «Email», «App · email», «App · WhatsApp · email». */
+const channelsLabel = (channels: RecentDelivery["channels"]) =>
+  channels
+    .map((key, i) => (i === 0 || key === "whatsapp" ? CHANNEL_LABEL[key] : CHANNEL_LABEL[key].toLowerCase()))
+    .join(" · ");
 
 export function RecentDeliveries() {
   const [items, setItems] = React.useState<RecentDelivery[] | null>(null);
@@ -51,74 +53,64 @@ export function RecentDeliveries() {
     };
   }, []);
 
-  const visible = items ? (expanded ? items : items.slice(0, COLLAPSED)) : [];
+  if (items === null) {
+    return (
+      <div data-testid="recent-deliveries" aria-busy>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <div key={i} className={ROW}>
+            <SkBar w={40} h={12} className="mt-1" />
+            <div>
+              <SkBar w="40%" h={14} className="mt-0.5" />
+              <SkBar w="28%" h={12} className="mt-2" />
+            </div>
+            <SkBar w={48} h={12} className="mt-1" />
+          </div>
+        ))}
+      </div>
+    );
+  }
 
+  if (items.length === 0) {
+    return (
+      <div data-testid="recent-deliveries" className={FADE}>
+        <p className="py-6 text-[16px] text-[#6a6a6a]">Ancora nessun invio.</p>
+      </div>
+    );
+  }
+
+  const visible = expanded ? items : items.slice(0, COLLAPSED);
   return (
-    <SettingsSection
-      title="Ultimi invii"
-      icon={History}
-      testId="recent-deliveries"
-      action={
-        items && items.length > COLLAPSED ? (
-          <button
-            type="button"
-            onClick={() => setExpanded((prev) => !prev)}
-            className="cursor-pointer text-base font-semibold text-[#222222] underline underline-offset-[3px] transition-colors duration-200 hover:text-[#555555]"
-          >
-            {expanded ? "Mostra meno" : "Vedi tutti"}
-          </button>
-        ) : null
-      }
-    >
-      {items === null ? (
-        <div className="space-y-3 py-4" aria-busy>
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="h-4 animate-pulse rounded bg-[#f3f3f3]" />
-          ))}
-        </div>
-      ) : items.length === 0 ? (
-        <div className="py-4 text-[14px] font-normal text-[#929292]">
-          Ancora nessun invio.
-        </div>
-      ) : (
-        visible.map((item, index) => {
-          const delivered = item.channels.map((key) => CHANNEL[key]);
-          return (
-          <div
-            key={`${item.at}-${index}`}
-            className="grid grid-cols-[52px_1fr_auto] items-baseline gap-3 py-3 text-[13.5px]"
-          >
-            <div className="font-medium tabular-nums text-[#929292]">{timeLabel(item.at)}</div>
-            <div className="min-w-0">
-              <div className="truncate font-normal text-[#222222]">
-                {item.studentName ?? "Allievo"}{" "}
-                <span className="font-medium text-[#929292]">· {item.label}</span>
-              </div>
+    <div data-testid="recent-deliveries" className={FADE}>
+      {visible.map((item, index) => (
+        <div key={`${item.at}-${index}`} className={ROW}>
+          <span className="text-[14px] leading-5 tabular-nums text-[#6a6a6a]">{timeLabel(item.at)}</span>
+          <div className="min-w-0 text-[16px] leading-5 text-[#222222]">
+            <span className="block truncate">{item.studentName ?? "Allievo"}</span>
+            <span className="mt-0.5 block truncate text-[14px] leading-[18px] text-[#6a6a6a]">{item.label}</span>
+          </div>
+          {item.channels.length ? (
+            <span className="whitespace-nowrap text-right text-[14px] leading-5 text-[#6a6a6a]">
+              {channelsLabel(item.channels)}
+            </span>
+          ) : (
+            <div className="text-right text-[14px] leading-5">
+              <span className="block whitespace-nowrap font-semibold text-[#222222]">Non arrivato</span>
               {item.reason ? (
-                <div className="mt-px text-[13px] font-normal text-[#6a6a6a]">
+                <span className="mt-0.5 block text-[#6a6a6a]">
                   {item.reason.charAt(0).toUpperCase() + item.reason.slice(1)}
-                </div>
+                </span>
               ) : null}
             </div>
-            {delivered.length ? (
-              <div className="inline-flex items-center gap-3 whitespace-nowrap text-[13px] font-medium text-[#6a6a6a]">
-                {delivered.map(({ icon: Icon, label }) => (
-                  <span key={label} className="inline-flex items-center gap-1.5">
-                    <Icon className="size-3.5 self-center" strokeWidth={2} />
-                    {label}
-                  </span>
-                ))}
-              </div>
-            ) : (
-              <div className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] font-medium text-[#222222]">
-                <XCircle className="size-3.5 self-center" strokeWidth={2} />
-                Non arrivato
-              </div>
-            )}
-          </div>
-          );
-        })
-      )}
-    </SettingsSection>
+          )}
+        </div>
+      ))}
+      {items.length > COLLAPSED ? (
+        <div className="mt-6">
+          <OutlineButton onClick={() => setExpanded((prev) => !prev)}>
+            {expanded ? "Mostra meno" : "Vedi tutti"}
+          </OutlineButton>
+        </div>
+      ) : null}
+    </div>
   );
 }

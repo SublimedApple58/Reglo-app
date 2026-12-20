@@ -250,19 +250,26 @@ export function Check({
   onChange,
   children,
   face,
+  leading = false,
 }: {
   checked: boolean;
   onChange: (v: boolean) => void;
   children: React.ReactNode;
   face?: { name: string; src?: string | null };
+  /** Casella a sinistra del testo (Impostazioni › canali dei promemoria). */
+  leading?: boolean;
 }) {
+  const box = (
+    <span className={s.box}>
+      <IcoCheck />
+    </span>
+  );
   return (
     <button type="button" role="checkbox" aria-checked={checked} className={cn(s.ck, checked && s.on)} onClick={() => onChange(!checked)}>
       {face && <Face name={face.name} src={face.src} />}
+      {leading && box}
       <span className={s.grow}>{children}</span>
-      <span className={s.box}>
-        <IcoCheck />
-      </span>
+      {!leading && box}
     </button>
   );
 }

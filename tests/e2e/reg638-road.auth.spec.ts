@@ -83,17 +83,21 @@ test("Impostazioni › Reglo Road: aggiunge e toglie una segnalazione", async ({
   await page.goto("/it/user/autoscuole?tab=settings&pane=road");
   const pane = page.getByTestId("road-settings-pane").first();
   await expect(pane).toBeVisible({ timeout: 60_000 });
-  await expect(pane).toContainText("Segnalazioni di base");
+  await expect(pane).toContainText("Le tue segnalazioni");
   await expect(page.getByTestId("road-custom-row").first()).toBeVisible({ timeout: 30_000 });
 
-  await page.getByLabel("Nuova segnalazione").fill(label);
-  await page.getByRole("button", { name: "Aggiungi" }).click();
+  // «Aggiungi» apre il pannello laterale: campo «Nome» e «Aggiungi» nel footer.
+  await page.getByTestId("road-custom-add").click();
+  await page.getByTestId("road-custom-name").fill(label);
+  await page.getByTestId("road-panel-save").click();
   await expect(page.getByTestId("road-custom-row").filter({ hasText: label })).toBeVisible({ timeout: 30_000 });
 
   // salvata davvero: dopo un reload c'è ancora
   await page.reload();
   const saved = page.getByTestId("road-custom-row").filter({ hasText: label });
   await expect(saved).toBeVisible({ timeout: 60_000 });
-  await saved.getByRole("button", { name: `Togli ${label}` }).click();
+  // «Togli» sta nel menu dei tre puntini della riga.
+  await saved.getByRole("button", { name: `Altre azioni per ${label}` }).click();
+  await page.getByRole("menuitem", { name: "Togli segnalazione" }).click();
   await expect(page.getByTestId("road-custom-row").filter({ hasText: label })).toHaveCount(0, { timeout: 30_000 });
 });

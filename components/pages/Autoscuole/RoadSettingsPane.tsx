@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import { useLocale } from "next-intl";
-import { Check, ChevronRight, Pencil, X } from "lucide-react";
 
 import {
   getAutoscuolaSettings,
@@ -18,10 +17,12 @@ import { CUSTOM_MARKER_SYMBOL, ROAD_BASE_SYMBOLS } from "@/lib/autoscuole/road/s
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { InlineToggle } from "@/components/ui/inline-toggle";
 import { LoadingDots } from "@/components/ui/loading-dots";
-import { Skeleton } from "@/components/ui/skeleton";
+import { SkBar, SkBlock } from "@/components/ui/skeleton-v2";
+import { Btn, IcoDots, IcoPlus, Menu, MenuItem } from "@/components/agenda-v3/kit";
+import { RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { FADE, PanelTitle, SettingRow, SettingsSidePanel } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { cn } from "@/lib/utils";
 import { RoadHeadquartersGate } from "./road/RoadHeadquartersGate";
-import { Button } from "@/components/ui/button";
 
 const newId = () =>
   (typeof crypto !== "undefined" && "randomUUID" in crypto
@@ -29,30 +30,52 @@ const newId = () =>
     : Math.random().toString(36).slice(2)
   ).slice(0, 8);
 
+type PlanKey = "roadPlanEnabled" | "roadPlanAlertsEnabled";
+type Plan = Record<PlanKey, boolean>;
+/** Contenuto del pannello laterale: scelta di fine guida, nuova segnalazione o rinomina. */
+type PanelView = { kind: "early" } | { kind: "add" } | { kind: "rename"; id: string };
+
+const EARLY_SUMMARY = {
+  real: "Orari reali: partita alle 8:45 e terminata alle 9:50, in agenda 8:45–9:50",
+  keep: "Alla durata prenotata: partita alle 8:45, una guida da 60 minuti finisce alle 9:45",
+};
+
 /**
- * Impostazioni › Reglo Road (REG-638): la lista base delle segnalazioni (sola
- * lettura) e quelle personalizzate dell'autoscuola, che compaiono agli
- * istruttori nella sezione «Della tua autoscuola». Ogni modifica si salva
- * subito (`updateAutoscuolaSettings({ roadCustomMarkers })`). Sotto, i percorsi
- * d'esame: dal REG-716 un link alla tab di Road.
+ * Impostazioni › Reglo Road v2 (piano 004 fase 9, tavole 03–05).
  *
- * In cima (REG-651) i due interruttori del giro, accesi di default e salvati
- * al tocco: «Proponi il giro» (`roadPlanEnabled`) e «Avvisi delle tappe»
- * (`roadPlanAlertsEnabled`, conta solo col giro acceso). Sotto (Ricca 07/11)
- * «Guide avviate in anticipo»: orari reali (default) o durata prenotata
- * (`roadEarlyKeepDuration`).
+ * - «Il giro» (REG-651): «Proponi il giro» (`roadPlanEnabled`) e «Avvisi delle
+ *   tappe» (`roadPlanAlertsEnabled`, spento se il giro è spento), al tocco.
+ * - «Guide partite in anticipo» (Ricca 07/11): una riga col riassunto della
+ *   scelta; «Modifica» apre il pannello con le due scelte e un solo «Salva»
+ *   (`roadEarlyKeepDuration`).
+ * - «Segnalazioni»: le 12 di base, sola lettura.
+ * - «Le tue segnalazioni» (REG-638): fino a 12 personalizzate; «Aggiungi» e
+ *   «Rinomina» aprono il pannello, «Togli» sta nel menu dei tre puntini.
+ *   Salvate con `updateAutoscuolaSettings({ roadCustomMarkers })`.
+ * - «Percorsi d'esame» (REG-716): solo la strada verso la tab di Road.
  */
 export function RoadSettingsPane() {
   const toast = useFeedbackToast();
+  const locale = useLocale();
   const [items, setItems] = React.useState<RoadCustomMarker[] | null>(null);
-  const [draft, setDraft] = React.useState("");
-  const [saving, setSaving] = React.useState<"add" | string | null>(null);
-  const [editing, setEditing] = React.useState<{ id: string; label: string } | null>(null);
-  const [plan, setPlan] = React.useState<{ roadPlanEnabled: boolean; roadPlanAlertsEnabled: boolean } | null>(null);
+  const [plan, setPlan] = React.useState<Plan | null>(null);
   const [planSaving, setPlanSaving] = React.useState<PlanKey | null>(null);
-  // Ricca 07/11: guide avviate in anticipo (false = orari reali, default).
+  // false = orari reali (default), true = durata prenotata.
   const [keepDuration, setKeepDuration] = React.useState<boolean | null>(null);
-  const [keepSaving, setKeepSaving] = React.useState<boolean | null>(null);
+
+  // Pannello laterale: sempre montato, `view` resta l'ultimo contenuto anche in chiusura.
+  const [panelOpen, setPanelOpen] = React.useState(false);
+  const [view, setView] = React.useState<PanelView>({ kind: "early" });
+  const [draftKeep, setDraftKeep] = React.useState(false);
+  const [draftName, setDraftName] = React.useState("");
+  const [panelSaving, setPanelSaving] = React.useState(false);
+  const nameRef = React.useRef<HTMLInputElement>(null);
+
+  // Menu dei tre puntini: uno solo, ancorato al bottone della riga toccata.
+  const menuAnchor = React.useRef<HTMLElement | null>(null);
+  const [menuFor, setMenuFor] = React.useState<RoadCustomMarker | null>(null);
+  const [menuOpen, setMenuOpen] = React.useState(false);
+  const [removing, setRemoving] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     let alive = true;
@@ -76,19 +99,6 @@ export function RoadSettingsPane() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const save = async (next: RoadCustomMarker[], busy: "add" | string, done: string) => {
-    setSaving(busy);
-    const res = await updateAutoscuolaSettings({ roadCustomMarkers: next });
-    setSaving(null);
-    if (!res.success) {
-      toast.error({ description: res.message ?? "Impossibile salvare le segnalazioni." });
-      return false;
-    }
-    setItems(next);
-    toast.success({ description: done });
-    return true;
-  };
-
   const togglePlan = async (key: PlanKey) => {
     if (!plan || planSaving) return;
     const value = !plan[key];
@@ -102,305 +112,346 @@ export function RoadSettingsPane() {
     setPlan({ ...plan, [key]: value });
   };
 
-  const chooseEarly = async (value: boolean) => {
-    if (keepDuration === null || keepSaving !== null || value === keepDuration) return;
-    setKeepSaving(value);
-    const res = await updateAutoscuolaSettings({ roadEarlyKeepDuration: value });
-    setKeepSaving(null);
+  const saveMarkers = async (next: RoadCustomMarker[], done: string) => {
+    const res = await updateAutoscuolaSettings({ roadCustomMarkers: next });
     if (!res.success) {
-      toast.error({ description: res.message ?? "Impossibile salvare l'impostazione." });
-      return;
+      toast.error({ description: res.message ?? "Impossibile salvare le segnalazioni." });
+      return false;
     }
-    setKeepDuration(value);
+    setItems(next);
+    toast.success({ description: done });
+    return true;
   };
 
-  const add = async () => {
-    const label = draft.trim();
-    if (!label || !items || saving) return;
-    if (items.some((i) => i.label.toLowerCase() === label.toLowerCase())) {
-      toast.error({ description: "Questa segnalazione c'è già." });
-      return;
-    }
-    if (await save([...items, { id: newId(), label }], "add", "Segnalazione aggiunta.")) setDraft("");
+  const openPanel = (next: PanelView) => {
+    if (next.kind === "early") setDraftKeep(keepDuration === true);
+    if (next.kind === "add") setDraftName("");
+    if (next.kind === "rename") setDraftName(items?.find((i) => i.id === next.id)?.label ?? "");
+    setView(next);
+    setPanelOpen(true);
+    if (next.kind !== "early") window.setTimeout(() => nameRef.current?.focus({ preventScroll: true }), 220);
   };
 
-  const rename = async () => {
-    if (!editing || !items) return;
-    const label = editing.label.trim();
-    const current = items.find((i) => i.id === editing.id);
-    if (!label || !current || label === current.label) {
-      setEditing(null);
-      return;
+  const count = items?.length ?? 0;
+  const full = count >= ROAD_CUSTOM_MARKERS_MAX;
+  const renaming = view.kind === "rename" ? items?.find((i) => i.id === view.id) ?? null : null;
+  const name = draftName.trim();
+  const duplicate =
+    view.kind !== "early" &&
+    !!name &&
+    !!items?.some((i) => i.id !== renaming?.id && i.label.toLowerCase() === name.toLowerCase());
+
+  const panelDirty =
+    view.kind === "early"
+      ? keepDuration !== null && draftKeep !== keepDuration
+      : view.kind === "add"
+        ? !!name && !duplicate && !full
+        : !!name && !duplicate && !!renaming && name !== renaming.label;
+
+  const savePanel = async () => {
+    if (!panelDirty || panelSaving || !items) return;
+    setPanelSaving(true);
+    let ok = false;
+    if (view.kind === "early") {
+      const res = await updateAutoscuolaSettings({ roadEarlyKeepDuration: draftKeep });
+      if (res.success) {
+        setKeepDuration(draftKeep);
+        ok = true;
+      } else {
+        toast.error({ description: res.message ?? "Impossibile salvare l'impostazione." });
+      }
+    } else if (view.kind === "add") {
+      ok = await saveMarkers([...items, { id: newId(), label: name }], "Segnalazione aggiunta.");
+    } else {
+      ok = await saveMarkers(
+        items.map((i) => (i.id === view.id ? { ...i, label: name } : i)),
+        "Segnalazione rinominata.",
+      );
     }
-    const ok = await save(
-      items.map((i) => (i.id === editing.id ? { ...i, label } : i)),
-      editing.id,
-      "Segnalazione rinominata.",
-    );
-    if (ok) setEditing(null);
+    setPanelSaving(false);
+    if (ok) setPanelOpen(false);
   };
 
-  const remove = (id: string) => {
-    if (!items || saving) return;
-    void save(
-      items.filter((i) => i.id !== id),
-      id,
+  const remove = async (marker: RoadCustomMarker) => {
+    setMenuOpen(false);
+    if (!items || removing) return;
+    setRemoving(marker.id);
+    await saveMarkers(
+      items.filter((i) => i.id !== marker.id),
       "Segnalazione tolta.",
     );
+    setRemoving(null);
   };
 
-  const full = (items?.length ?? 0) >= ROAD_CUSTOM_MARKERS_MAX;
+  const panelTitle =
+    view.kind === "early"
+      ? { title: "Guide partite in anticipo", sub: "Quando finisce una guida partita prima dell'orario." }
+      : {
+          title: view.kind === "add" ? "Aggiungi segnalazione" : "Rinomina segnalazione",
+          sub: "Compare tra le segnalazioni dell'istruttore in guida.",
+        };
+  const left = ROAD_CUSTOM_MARKERS_MAX - count;
 
   return (
-    <div className="-mt-7" data-testid="road-settings-pane">
+    <div data-testid="road-settings-pane">
       {/* REG-656: senza l'indirizzo della sede il titolare viene fermato qui come nelle pagine Road. */}
       <RoadHeadquartersGate />
-      <p className="max-w-[560px] text-sm leading-[1.45] text-[#6a6a6a]">
-        In guida l&apos;istruttore segna gli errori sul punto esatto del percorso.
-      </p>
 
-      <div className="mt-10 text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">Il giro</div>
-      <div className="mt-1" data-testid="road-plan-settings">
-        {!plan ? (
-          <div className="space-y-3 py-5">
-            <Skeleton className="h-10 w-full" />
-            <Skeleton className="h-10 w-2/3" />
-          </div>
-        ) : (
-          <>
-            <PlanToggleRow
-              title="Proponi il giro della prossima guida"
-              description="Prima di partire l'istruttore vede le tappe consigliate: gli errori ripetuti dell'allievo, i punti critici della zona e i percorsi d'esame. In guida, una linea suggerita le collega e torna in sede."
-              checked={plan.roadPlanEnabled}
+      {/* ── Il giro ── */}
+      <section data-testid="road-plan-settings">
+        <SectionHead title="Il giro" />
+        <SettingRow
+          title="Proponi il giro della prossima guida"
+          sub="Prima di partire l'istruttore vede le tappe consigliate; in guida una linea le collega e torna in sede."
+          right={
+            <PlanToggle
+              plan={plan}
+              k="roadPlanEnabled"
               saving={planSaving === "roadPlanEnabled"}
               onToggle={() => void togglePlan("roadPlanEnabled")}
               testId="road-plan-toggle"
             />
-            <PlanToggleRow
-              title="Avvisi delle tappe durante la guida"
-              description="Poco prima di ogni tappa compare un avviso sullo schermo dell'istruttore, senza voce."
-              checked={plan.roadPlanAlertsEnabled}
-              disabled={!plan.roadPlanEnabled}
+          }
+        />
+        <SettingRow
+          title={<span className={cn("transition-opacity duration-200", plan && !plan.roadPlanEnabled && "opacity-50")}>Avvisi delle tappe</span>}
+          sub={<span className={cn("transition-opacity duration-200", plan && !plan.roadPlanEnabled && "opacity-50")}>Poco prima di ogni tappa un avviso sullo schermo, senza voce.</span>}
+          right={
+            <PlanToggle
+              plan={plan}
+              k="roadPlanAlertsEnabled"
+              disabled={!plan?.roadPlanEnabled}
               saving={planSaving === "roadPlanAlertsEnabled"}
               onToggle={() => void togglePlan("roadPlanAlertsEnabled")}
               testId="road-plan-alerts-toggle"
-              divided
             />
-          </>
-        )}
-      </div>
+          }
+        />
+      </section>
 
-      {/* Ricca 07/11: guida partita prima dell'orario prenotato. */}
-      <div className="mt-10 text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">Guide avviate in anticipo</div>
-      <div className="mt-1" data-testid="road-early-settings">
-        {keepDuration === null ? (
-          <div className="space-y-3 py-5">
-            <Skeleton className="h-10 w-full" />
-            <Skeleton className="h-10 w-2/3" />
-          </div>
-        ) : (
-          <div role="radiogroup" aria-label="Guide avviate in anticipo">
-            <ChoiceRow
-              title="Orari reali"
-              description="La guida inizia quando l'istruttore parte in Road e finisce quando la termina. Partita alle 8:45 e terminata alle 9:50: in agenda 8:45–9:50."
-              selected={!keepDuration}
-              saving={keepSaving === false}
-              onSelect={() => void chooseEarly(false)}
-              testId="road-early-real"
-            />
-            <ChoiceRow
-              title="Mantieni la durata prenotata"
-              description="La guida dura quanto prenotato da quando parte. Una guida da 60 minuti partita alle 8:45 finisce alle 9:45: in app minuti rimasti e avvisi di fine contano da lì."
-              selected={keepDuration}
-              saving={keepSaving === true}
-              onSelect={() => void chooseEarly(true)}
-              testId="road-early-keep"
-              divided
-            />
-          </div>
-        )}
-      </div>
+      {/* ── Guide partite in anticipo ── */}
+      <section className="mt-12" data-testid="road-early-settings">
+        <SectionHead title="Guide partite in anticipo" />
+        <SettingRow
+          title="Quando finiscono"
+          sub={
+            keepDuration === null ? (
+              <SkBar text={EARLY_SUMMARY.real} h={14} className="align-middle" />
+            ) : (
+              <span key={String(keepDuration)} className={FADE} data-testid="road-early-summary">
+                {keepDuration ? EARLY_SUMMARY.keep : EARLY_SUMMARY.real}
+              </span>
+            )
+          }
+          right={
+            <RowLink onClick={() => openPanel({ kind: "early" })} disabled={keepDuration === null}>
+              Modifica
+            </RowLink>
+          }
+        />
+      </section>
 
-      <div className="mt-10 flex items-baseline justify-between text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">
-        Segnalazioni di base
-        <span className="text-sm font-normal text-[#6a6a6a]">uguali per tutte le autoscuole</span>
-      </div>
-      <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
-        {ROAD_BASE_SYMBOLS.map((m) => (
+      {/* ── Segnalazioni di base ── */}
+      <section className="mt-12">
+        <SectionHead
+          title="Segnalazioni"
+          sub={`In guida l'istruttore le segna sul punto esatto del percorso. Queste ${ROAD_BASE_SYMBOLS.length} sono uguali per tutti.`}
+        />
+        <div className="mt-5 grid grid-cols-3 gap-x-3 gap-y-2 sm:grid-cols-6">
+          {ROAD_BASE_SYMBOLS.map((m) => (
+            <div key={m.key} title={m.label} className="flex flex-col items-center gap-2 py-2 text-[14px] text-[#222222]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={m.src} alt="" className="size-11 object-contain" draggable={false} />
+              {m.shortLabel}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Le tue segnalazioni ── */}
+      <section className="mt-12" data-testid="road-custom-settings">
+        <SectionHead
+          title="Le tue segnalazioni"
+          sub={`Fino a ${ROAD_CUSTOM_MARKERS_MAX}, oltre a quelle di base. Rinominarle o toglierle non cambia le guide già fatte.`}
+          action={
+            <button
+              type="button"
+              disabled={!items || full}
+              onClick={() => openPanel({ kind: "add" })}
+              data-testid="road-custom-add"
+              className="inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius)] border border-[#222222] bg-white px-5 text-[16px] font-semibold text-[#222222] transition-[background-color,transform,opacity] duration-150 hover:bg-[#f7f7f7] active:scale-[0.98] disabled:cursor-default disabled:border-[#dddddd] disabled:text-[#b0b0b0] disabled:hover:bg-white disabled:active:scale-100"
+            >
+              <IcoPlus size={16} />
+              Aggiungi
+            </button>
+          }
+        />
+        {items?.map((item) => (
           <div
-            key={m.key}
-            title={m.label}
-            className="flex h-[84px] flex-col items-center justify-center gap-1.5 text-[14px] text-[#222222]"
+            key={item.id}
+            data-testid="road-custom-row"
+            className={cn("flex items-center gap-4 border-b border-[#ebebeb] py-4", FADE)}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={m.src} alt="" className="size-9 object-contain" draggable={false} />
-            {m.shortLabel}
+            <img src={CUSTOM_MARKER_SYMBOL} alt="" className="size-10 shrink-0 object-contain" draggable={false} />
+            <span className="min-w-0 flex-1 truncate text-[16px] leading-5 text-[#222222]">{item.label}</span>
+            <RowLink onClick={() => openPanel({ kind: "rename", id: item.id })} disabled={removing === item.id}>
+              Rinomina
+            </RowLink>
+            <button
+              type="button"
+              aria-label={`Altre azioni per ${item.label}`}
+              aria-haspopup="menu"
+              disabled={removing === item.id}
+              onClick={(e) => {
+                const same = menuOpen && menuFor?.id === item.id;
+                menuAnchor.current = e.currentTarget;
+                setMenuFor(item);
+                setMenuOpen(!same);
+              }}
+              className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-[#222222] transition-colors hover:bg-[#f7f7f7] disabled:cursor-default"
+            >
+              {removing === item.id ? <LoadingDots className="scale-[0.6]" /> : <IcoDots />}
+            </button>
           </div>
         ))}
-      </div>
+      </section>
 
-      <div className="mt-10 flex items-baseline justify-between text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">
-        Le tue segnalazioni
-        <span className="text-sm font-normal text-[#6a6a6a]">
-          {items ? `${items.length} di ${ROAD_CUSTOM_MARKERS_MAX}` : ""}
-        </span>
-      </div>
-
-      <div className="mt-1">
-        {!items ? (
-          <div className="space-y-3 py-5">
-            <Skeleton className="h-10 w-full" />
-            <Skeleton className="h-10 w-2/3" />
-          </div>
-        ) : null}
-        {items?.map((item, index) => {
-          const isEditing = editing?.id === item.id;
-          return (
-            <div
-              key={item.id}
-              data-testid="road-custom-row"
-              className={cn("flex h-16 items-center gap-3.5", index > 0 && "border-t border-[#ebebeb]")}
+      {/* ── Percorsi d'esame (REG-716): contenuti di Road, qui solo la strada ── */}
+      <section className="mt-6 border-t border-[#ebebeb]">
+        <SettingRow
+          title="Percorsi d'esame"
+          sub="Si disegnano e si modificano in Road."
+          right={
+            <Link
+              href={`/${locale}/user/autoscuole/road?view=routes`}
+              data-testid="road-settings-exam-routes-link"
+              className="shrink-0 whitespace-nowrap text-[16px] font-semibold text-[#222222] underline decoration-1 underline-offset-2 transition-[text-decoration-thickness] hover:decoration-2"
             >
-              <div className="grid size-10 shrink-0 place-items-center rounded-[8px] bg-[#f7f7f7]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={CUSTOM_MARKER_SYMBOL} alt="" className="w-[26px]" draggable={false} />
-              </div>
-              {isEditing ? (
-                <input
-                  autoFocus
-                  value={editing.label}
-                  maxLength={ROAD_CUSTOM_MARKER_LABEL_MAX}
-                  aria-label="Nome della segnalazione"
-                  onChange={(e) => setEditing({ id: item.id, label: e.target.value })}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") void rename();
-                    if (e.key === "Escape") setEditing(null);
-                  }}
-                  onBlur={() => void rename()}
-                  className="h-10 min-w-0 flex-1 rounded-[var(--radius)] border-0 bg-white px-3 text-[16px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
-                />
-              ) : (
-                <span className="min-w-0 flex-1 truncate text-base font-normal text-[#222222]">{item.label}</span>
-              )}
-              {saving === item.id ? <LoadingDots className="mr-2" /> : null}
-              <div className="flex gap-1.5">
-                <button
-                  type="button"
-                  aria-label={`Rinomina ${item.label}`}
-                  disabled={Boolean(saving)}
-                  onMouseDown={(e) => isEditing && e.preventDefault()}
-                  onClick={() => (isEditing ? void rename() : setEditing({ id: item.id, label: item.label }))}
-                  className="grid size-[34px] cursor-pointer place-items-center rounded-full text-[#6a6a6a] transition-colors hover:bg-[#f2f2f2] hover:text-[#222222] disabled:cursor-default"
-                >
-                  <Pencil className="size-4" strokeWidth={1.8} />
-                </button>
-                <button
-                  type="button"
-                  aria-label={`Togli ${item.label}`}
-                  disabled={Boolean(saving)}
-                  onClick={() => remove(item.id)}
-                  className="grid size-[34px] cursor-pointer place-items-center rounded-full text-[#6a6a6a] transition-colors hover:bg-[#f2f2f2] hover:text-[#222222] disabled:cursor-default"
-                >
-                  <X className="size-[18px]" strokeWidth={1.8} />
-                </button>
-              </div>
-            </div>
-          );
-        })}
-        {items ? (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              void add();
-            }}
-            className={cn(
-              "flex gap-2.5 py-4",
-              items.length > 0 && "border-t border-[#ebebeb]",
-            )}
+              Apri in Road
+            </Link>
+          }
+        />
+      </section>
+
+      <Menu open={menuOpen} onClose={() => setMenuOpen(false)} anchor={menuAnchor}>
+        <MenuItem onClick={() => menuFor && void remove(menuFor)}>Togli segnalazione</MenuItem>
+      </Menu>
+
+      <SettingsSidePanel
+        open={panelOpen}
+        onClose={() => setPanelOpen(false)}
+        contentKey={view.kind === "rename" ? `rename-${view.id}` : view.kind}
+        footer={
+          <Btn
+            variant="primary"
+            size="lg"
+            block
+            loading={panelSaving}
+            disabled={!panelDirty}
+            onClick={() => void savePanel()}
+            data-testid="road-panel-save"
           >
-            <input
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              maxLength={ROAD_CUSTOM_MARKER_LABEL_MAX}
-              disabled={full}
-              placeholder={full ? `Hai già ${ROAD_CUSTOM_MARKERS_MAX} segnalazioni` : "Es. Uso del freno a mano"}
-              aria-label="Nuova segnalazione"
-              className="h-12 min-w-0 flex-1 rounded-[var(--radius)] border-0 bg-white px-4 text-[16px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#929292] focus:shadow-clay-focus disabled:bg-[#f7f7f7]"
-            />
-            <Button
-              type="submit"
-              size="bare"
-              disabled={(full || !draft.trim() || Boolean(saving)) && saving !== "add"}
-              loading={saving === "add"}
-              className="h-12 min-w-[110px] px-6 text-base"
+            {view.kind === "add" ? "Aggiungi" : "Salva"}
+          </Btn>
+        }
+      >
+        <div>
+          <PanelTitle title={panelTitle.title} sub={panelTitle.sub} />
+          {view.kind === "early" ? (
+            <div role="radiogroup" aria-label="Guide partite in anticipo" className="mt-4">
+              <RadioRow
+                title="Orari reali"
+                sub="Inizia quando l'istruttore parte e finisce quando la termina. Partita alle 8:45 e terminata alle 9:50: in agenda 8:45–9:50."
+                selected={!draftKeep}
+                onSelect={() => setDraftKeep(false)}
+                testId="road-early-real"
+              />
+              <RadioRow
+                title="Alla durata prenotata"
+                sub="Dura quanto prenotato da quando parte. Una guida da 60 minuti partita alle 8:45 finisce alle 9:45."
+                selected={draftKeep}
+                onSelect={() => setDraftKeep(true)}
+                testId="road-early-keep"
+              />
+            </div>
+          ) : (
+            <form
+              className="mt-6"
+              onSubmit={(e) => {
+                e.preventDefault();
+                void savePanel();
+              }}
             >
-              Aggiungi
-            </Button>
-          </form>
-        ) : null}
-      </div>
-
-      <p className="mt-1 max-w-[560px] text-sm leading-[1.45] text-[#6a6a6a]">
-        Rinominarle o toglierle non cambia le guide già fatte.
-      </p>
-
-      <RoadExamRoutesLink />
+              <label className="flex min-h-[56px] cursor-text flex-col justify-center rounded-[var(--radius)] border border-[#b0b0b0] bg-white px-3.5 py-2 focus-within:border-[#222222] focus-within:shadow-[inset_0_0_0_1px_#222222]">
+                <span className="text-[12px] leading-4 text-[#6a6a6a]">Nome</span>
+                <input
+                  ref={nameRef}
+                  value={draftName}
+                  onChange={(e) => setDraftName(e.target.value)}
+                  placeholder="Es. Precedenza ai ciclisti"
+                  maxLength={ROAD_CUSTOM_MARKER_LABEL_MAX}
+                  autoComplete="off"
+                  data-testid="road-custom-name"
+                  className="w-full border-0 bg-transparent p-0 text-[16px] leading-6 text-[#222222] outline-none placeholder:text-[#b0b0b0]"
+                />
+              </label>
+              {duplicate || view.kind === "add" ? (
+                <p className="mt-2 text-[14px] leading-5 text-[#6a6a6a]">
+                  {duplicate ? "Questa segnalazione c'è già." : `Ne puoi aggiungere ancora ${left}.`}
+                </p>
+              ) : null}
+            </form>
+          )}
+        </div>
+      </SettingsSidePanel>
     </div>
   );
 }
 
-type PlanKey = "roadPlanEnabled" | "roadPlanAlertsEnabled";
-
-function PlanToggleRow({
-  title,
-  description,
-  checked,
+/** Interruttore del giro; finché le impostazioni non arrivano, la sua sagoma. */
+function PlanToggle({
+  plan,
+  k,
   disabled,
   saving,
   onToggle,
   testId,
-  divided,
 }: {
-  title: string;
-  description: string;
-  checked: boolean;
+  plan: Plan | null;
+  k: PlanKey;
   disabled?: boolean;
   saving: boolean;
   onToggle: () => void;
   testId: string;
-  divided?: boolean;
 }) {
   return (
-    <div className={cn("flex items-center gap-6 py-5", divided && "border-t border-[#ebebeb]")}>
-      <div className={cn("min-w-0 flex-1", disabled && "opacity-50")}>
-        <span className="block text-base font-normal text-[#222222]">{title}</span>
-        <span className="mt-1 block text-sm leading-[1.45] text-[#6a6a6a]">{description}</span>
-      </div>
-      {saving ? <LoadingDots className="mr-1" /> : null}
+    <div className="flex items-center gap-3">
+      {saving ? <LoadingDots /> : null}
       <div data-testid={testId}>
-        <InlineToggle checked={checked} onChange={onToggle} disabled={disabled || saving} size="lg" />
+        {plan ? (
+          <InlineToggle checked={plan[k]} onChange={onToggle} disabled={disabled || saving} size="lg" />
+        ) : (
+          <SkBlock className="h-[26px] w-11 !rounded-full" />
+        )}
       </div>
     </div>
   );
 }
 
-/** Una scelta fra due (Ricca 07/11): riga intera cliccabile, spunta a destra. */
-function ChoiceRow({
+/** Scelta del pannello (tavola 05): titolo, testo e tondo a destra, riga intera toccabile. */
+function RadioRow({
   title,
-  description,
+  sub,
   selected,
-  saving,
   onSelect,
   testId,
-  divided,
 }: {
   title: string;
-  description: string;
+  sub: string;
   selected: boolean;
-  saving: boolean;
   onSelect: () => void;
   testId: string;
-  divided?: boolean;
 }) {
   return (
     <button
@@ -409,47 +460,19 @@ function ChoiceRow({
       aria-checked={selected}
       onClick={onSelect}
       data-testid={testId}
-      className={cn(
-        "flex w-full cursor-pointer items-center gap-6 py-5 text-left",
-        divided && "border-t border-[#ebebeb]",
-      )}
+      className="flex w-full cursor-pointer items-center gap-4 border-b border-[#ebebeb] py-[18px] text-left"
     >
       <span className="min-w-0 flex-1">
-        <span className="block text-base font-normal text-[#222222]">{title}</span>
-        <span className="mt-1 block text-sm leading-[1.45] text-[#6a6a6a]">{description}</span>
+        <span className="block text-[16px] leading-5 text-[#222222]">{title}</span>
+        <span className="mt-0.5 block text-[14px] leading-5 text-[#6a6a6a]">{sub}</span>
       </span>
-      <span className="grid w-6 shrink-0 place-items-center">
-        {saving ? (
-          <LoadingDots />
-        ) : (
-          <Check
-            className={cn("size-5 text-[#222222] transition-opacity duration-200", selected ? "opacity-100" : "opacity-0")}
-            strokeWidth={2.2}
-            aria-hidden
-          />
+      <span
+        aria-hidden
+        className={cn(
+          "size-6 shrink-0 rounded-full transition-shadow duration-200",
+          selected ? "shadow-[inset_0_0_0_7px_#222222]" : "shadow-[inset_0_0_0_1.5px_#b0b0b0]",
         )}
-      </span>
+      />
     </button>
-  );
-}
-
-/**
- * REG-716: i percorsi d'esame sono contenuti, non impostazioni: stanno nella
- * tab «Percorsi d'esame» di Road. Qui resta solo la strada per arrivarci.
- */
-function RoadExamRoutesLink() {
-  const locale = useLocale();
-  return (
-    <Link
-      href={`/${locale}/user/autoscuole/road?view=routes`}
-      data-testid="road-settings-exam-routes-link"
-      className="mt-10 flex items-center justify-between gap-6 border-y border-[#ebebeb] py-5"
-    >
-      <span className="min-w-0">
-        <span className="block text-base font-normal text-[#222222]">Percorsi d&apos;esame</span>
-        <span className="text-sm text-[#6a6a6a]">Si disegnano e si modificano in Road › Percorsi d&apos;esame.</span>
-      </span>
-      <ChevronRight className="size-4 shrink-0 text-[#222222]" strokeWidth={1.8} />
-    </Link>
   );
 }

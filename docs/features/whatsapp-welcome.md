@@ -25,5 +25,5 @@ Sotto il tasto, link grigio «Modifica messaggio» → `?tab=settings&pane=remin
 - `lib/autoscuole/whatsapp-welcome.ts` — default, segnaposto, ancora, `renderWelcomeMessage`, `licenseCategoryWithArticle`, `buildWhatsAppLink` (puro; `tests/unit/autoscuole/whatsapp-welcome.test.ts`)
 - `lib/actions/autoscuole-settings.actions.ts` — `getWhatsAppWelcomeContext()` + campo in schema/`AutoscuolaSettingsData`
 - `components/pages/Autoscuole/StudentWhatsAppButton.tsx` — `StudentWhatsAppButton` (header/primary), `StudentAddedWelcomeStep`, cache del contesto (`invalidateWhatsAppWelcomeContext()` dopo il salvataggio)
-- `components/pages/Autoscuole/settings/WhatsAppWelcomeSection.tsx` — il blocco nelle impostazioni
+- `components/pages/Autoscuole/settings-v2/RemindersPane.tsx (pannello «Messaggio di benvenuto»)` — il blocco nelle impostazioni
 - `NeverAccessedNudge.tsx` esporta `WhatsAppGlyph`
