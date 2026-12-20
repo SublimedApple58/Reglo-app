@@ -68,7 +68,7 @@ function StarRow({
           width={size}
           height={size}
           strokeWidth={0}
-          className={i < on ? "fill-[#facc15]" : "fill-[#e7e7ec]"}
+          className={i < on ? "fill-[#222222]" : "fill-[#dddddd]"}
         />
       ))}
     </span>
@@ -96,15 +96,15 @@ function ItemRow({
       value={item}
       dragListener={false}
       dragControls={controls}
-      className="list-none"
-      whileDrag={{ scale: 1.01, boxShadow: "0 10px 24px rgba(0,0,0,0.10)" }}
+      className="list-none border-b border-[#ebebeb] bg-white"
+      whileDrag={{ scale: 1.01, boxShadow: "0 6px 20px rgba(0,0,0,0.12)" }}
     >
-      <div className="grid grid-cols-[26px_minmax(0,1fr)_auto_140px_34px] items-center gap-3 rounded-[var(--radius)] border-[1.5px] border-[#e4e4e4] bg-white px-3 py-2">
+      <div className="grid grid-cols-[26px_minmax(0,1fr)_auto_140px_44px] items-center gap-3 py-2 pl-3 pr-1">
         <button
           type="button"
           onPointerDown={(e) => !disabled && controls.start(e)}
           className={cn(
-            "flex h-7 w-6 cursor-grab items-center justify-center text-[#c2c2c2] active:cursor-grabbing",
+            "flex h-10 w-6 cursor-grab items-center justify-center text-[#b0b0b0] hover:text-[#222222] active:cursor-grabbing",
             disabled && "cursor-default opacity-50",
           )}
           aria-label={`Sposta ${item.label || "voce"}`}
@@ -118,7 +118,7 @@ function ItemRow({
           disabled={disabled}
           onChange={(e) => onChange({ ...item, label: e.target.value })}
           placeholder="Nome della voce"
-          className="w-full bg-transparent text-sm font-medium text-foreground outline-none placeholder:text-[#c2c2c2]"
+          className="h-10 w-full bg-transparent text-base font-normal text-[#222222] outline-none placeholder:text-[#929292]"
         />
 
         <StarRow total={item.scaleMax} />
@@ -128,7 +128,7 @@ function ItemRow({
           disabled={disabled}
           onValueChange={(v) => onChange({ ...item, scaleMax: Number(v) as EvaluationScale })}
         >
-          <SelectTrigger className="h-[34px] rounded-[var(--radius)] border-0 bg-white text-[12.5px] font-semibold text-[#6a6a6a] shadow-clay-sink focus-visible:shadow-clay-focus data-[state=open]:shadow-clay-focus">
+          <SelectTrigger className="h-10 rounded-[var(--radius)] border-0 bg-white px-3 text-[14px] font-normal text-[#222222] shadow-clay-sink focus-visible:shadow-clay-focus data-[state=open]:shadow-clay-focus">
             <SelectValue />
           </SelectTrigger>
           {/* L'overlay Impostazioni è sopra la pagina: il dropdown deve stargli sopra. */}
@@ -146,7 +146,7 @@ function ItemRow({
           onClick={onRemove}
           disabled={disabled}
           aria-label={`Togli ${item.label || "voce"}`}
-          className="flex size-7 cursor-pointer items-center justify-center rounded-full text-[#b0b0b0] transition-colors hover:bg-[#f7f7f7] hover:text-[#6a6a6a] disabled:opacity-50"
+          className="flex size-11 cursor-pointer items-center justify-center rounded-full text-[#6a6a6a] transition-colors hover:bg-[#f7f7f7] hover:text-[#222222] disabled:opacity-50"
         >
           <X className="size-4" strokeWidth={2} />
         </button>
@@ -254,43 +254,43 @@ export function EvaluationSheetPane() {
   // Prima apertura: modello base pronto da adottare.
   if (pristine && !items.length) {
     return (
-      <div className="rounded-[var(--radius)] border-[1.5px] border-dashed border-[#e0e0e0] px-6 py-7 text-center">
-        <div className="text-sm font-semibold text-foreground">
+      <div className="py-10 text-center">
+        <div className="text-[18px] font-semibold text-[#222222]">
           Modello base, 5 voci a 5 stelline
         </div>
-        <div className="mx-auto mt-1.5 max-w-[420px] text-[13px] font-normal text-[#6a6a6a]">
+        <div className="mx-auto mt-2 max-w-[440px] text-[15px] font-normal leading-[1.45] text-[#6a6a6a]">
           Sono le voci più usate dalle autoscuole. Puoi rinominarle, cambiarne la scala o
           toglierle in qualsiasi momento.
         </div>
-        <div className="mx-auto mt-4 max-w-[430px] rounded-[var(--radius)] border-[1.5px] border-[#e4e4e4] bg-white px-4 text-left">
+        <div className="mx-auto mt-6 max-w-[440px] rounded-[var(--radius)] border border-[#ebebeb] bg-white px-4 text-left">
           {BASE_EVALUATION_TEMPLATE.map((t, i) => (
             <div
               key={t.label}
               className={cn(
-                "flex items-center justify-between py-2.5",
-                i > 0 && "border-t border-[#f4f4f6]",
+                "flex items-center justify-between py-3",
+                i > 0 && "border-t border-[#ebebeb]",
               )}
             >
-              <span className="text-[12.5px] font-semibold text-foreground">{t.label}</span>
+              <span className="text-[15px] font-normal text-[#222222]">{t.label}</span>
               <StarRow total={t.scaleMax} size={16} />
             </div>
           ))}
         </div>
-        <div className="mt-4 flex items-center justify-center gap-2">
+        <div className="mt-6 flex items-center justify-center gap-3">
           <Button
             type="button"
             size="bare"
             onClick={useTemplate}
-            className="px-4 py-2.5 text-[13px]"
+            className="h-12 px-6 text-base"
           >
             Usa il modello base
           </Button>
           <Button
             type="button"
-            variant="outline"
+            variant="secondary"
             size="bare"
             onClick={addItem}
-            className="px-4 py-2.5 text-[13px]"
+            className="h-12 px-6 text-base"
           >
             Parti da zero
           </Button>
@@ -302,32 +302,29 @@ export function EvaluationSheetPane() {
   const previewItems = items.filter((i) => i.label.trim()).slice(0, 3);
 
   return (
-    <div className="space-y-6">
-      <div className="rounded-[var(--radius)] border border-[#ededed] p-[22px]">
-        <div className="flex items-start justify-between gap-6">
-          <div>
-            <div className="text-[11.5px] font-semibold text-[#929292]">Valutazione guida</div>
-            <div className="mt-0.5 text-[15px] font-semibold text-foreground">
-              Pagellino attivo
-            </div>
-            <div className="mt-1 max-w-[540px] text-[13px] font-normal text-[#6a6a6a]">
-              Quando è spento gli istruttori non valutano più le guide: la sezione sparisce
-              dal foglio &quot;Dettagli guida&quot;. Le valutazioni già salvate restano leggibili.
-            </div>
+    <div>
+      <div className="flex items-center justify-between gap-6 border-b border-[#ebebeb] pb-6">
+        <div>
+          <div className="text-base font-normal text-[#222222]">Pagellino attivo</div>
+          <div className="mt-1 max-w-[560px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
+            Spento, gli istruttori non valutano più le guide. Le valutazioni già salvate restano leggibili.
           </div>
-          <InlineToggle
-            checked={enabled}
-            size="lg"
-            disabled={saving}
-            onChange={() => setEnabled((v) => !v)}
-          />
         </div>
+        <InlineToggle
+          checked={enabled}
+          size="lg"
+          disabled={saving}
+          onChange={() => setEnabled((v) => !v)}
+        />
+      </div>
 
+      <h3 className="mt-10 text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">Voci</h3>
+      <div className="mt-3 overflow-hidden rounded-[var(--radius)] border border-[#ebebeb]">
         <Reorder.Group
           axis="y"
           values={items}
           onReorder={setItems}
-          className="mt-5 flex list-none flex-col gap-2.5"
+          className="flex list-none flex-col"
         >
           {items.map((item) => (
             <ItemRow
@@ -347,62 +344,54 @@ export function EvaluationSheetPane() {
             type="button"
             onClick={addItem}
             disabled={saving}
-            className="mt-2.5 flex w-full cursor-pointer items-center gap-2 rounded-[var(--radius)] border-[1.5px] border-dashed border-[#dcdcdc] px-3 py-2.5 text-[13.5px] font-semibold text-[#6a6a6a] transition-colors hover:border-[#c9c9c9] hover:text-foreground"
+            className="flex w-full cursor-pointer items-center gap-2 bg-white px-4 py-3.5 text-left text-[15px] font-normal text-[#222222] transition-colors duration-200 hover:bg-[#f7f7f7]"
           >
-            <span className="flex size-5 items-center justify-center rounded-[6px] bg-[#f0f0f2] text-[13px] text-[#444]">
-              <Plus className="size-3.5" strokeWidth={2.4} />
-            </span>
+            <Plus className="size-3.5" strokeWidth={2} />
             Aggiungi voce
           </button>
         )}
+      </div>
 
-        <div className="mt-[22px] flex items-center gap-3.5">
-          <Button
-            type="button"
-            size="bare"
-            onClick={handleSave}
-            loading={saving}
-            className="min-w-[150px] px-[22px] py-[11px] text-[13.5px]"
-          >
-            Salva pagellino
-          </Button>
-          <span className="text-[13px] font-normal text-[#b0b0b0]">
-            {items.length === 0
-              ? "Nessuna voce: gli istruttori vedranno solo le stelle complessive"
-              : `${items.length} ${items.length === 1 ? "voce" : "voci"}${
-                  // Oltre una decina la promessa "in pochi secondi" non regge più:
-                  // il pagellino resta valido, ma non vendiamolo per quello che non è.
-                  items.length <= 12 ? " · l'istruttore le compila in pochi secondi" : ""
-                }`}
-          </span>
-        </div>
+      <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <Button
+          type="button"
+          size="bare"
+          onClick={handleSave}
+          loading={saving}
+          className="h-12 min-w-[160px] px-6 text-base"
+        >
+          Salva pagellino
+        </Button>
+        <span className="text-sm font-normal text-[#6a6a6a]">
+          {items.length === 0
+            ? "Nessuna voce: gli istruttori vedranno solo le stelle complessive"
+            : `${items.length} ${items.length === 1 ? "voce" : "voci"}`}
+        </span>
       </div>
 
       {previewItems.length > 0 && (
-        <div className="rounded-[var(--radius)] border border-[#ededed] bg-[#fbfbfc] px-[22px] py-5">
-          <div className="text-[11.5px] font-semibold text-[#929292]">Anteprima</div>
-          <div className="mt-0.5 text-[15px] font-semibold text-foreground">
+        <div className="mt-10 border-t border-[#ebebeb] pt-10">
+          <h3 className="text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">
             Come la vede l&apos;istruttore
-          </div>
-          <div className="mt-3.5 w-[320px] max-w-full rounded-[var(--radius)] border border-[#ececec] bg-white px-3.5">
+          </h3>
+          <div className="mt-4 w-[360px] max-w-full rounded-[var(--radius)] border border-[#ebebeb] bg-white px-4">
             {previewItems.map((item, i) => (
               <div
                 key={item.key}
                 className={cn(
                   "flex items-center justify-between py-3",
-                  i > 0 && "border-t border-[#f4f4f6]",
+                  i > 0 && "border-t border-[#ebebeb]",
                 )}
               >
-                <span className="text-[12.5px] font-semibold text-foreground">{item.label}</span>
+                <span className="text-[15px] font-normal text-[#222222]">{item.label}</span>
                 {/* Stelline VUOTE: l'istruttore parte da zero e tocca solo ciò
                     che vuole davvero valutare (niente più precompilazione). */}
                 <StarRow total={item.scaleMax} filled={0} size={18} />
               </div>
             ))}
           </div>
-          <div className="mt-2.5 text-[12px] font-medium text-[#b0b0b0]">
-            L&apos;istruttore aggiunge le voci che quella guida ha toccato: le altre non
-            finiscono nel pagellino.
+          <div className="mt-3 text-sm font-normal text-[#6a6a6a]">
+            L&apos;istruttore valuta solo le voci che quella guida ha toccato.
           </div>
         </div>
       )}
