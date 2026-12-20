@@ -138,8 +138,17 @@ Branch e worktree: `feat/web-ui-v2` (`reglo-worktrees/web-v2`). Il modulo nuovo 
   - fogli: `s-patente`, `s-fase`, `s-percorso`, `s-crediti`, `s-blocco`, `s-istruttore` (vista a parte coi suggeriti), `s-luoghi`, `s-telefono`, `s-whatsapp`, `s-prenota` (Nuova guida v3 con l'allievo scelto);
   - telefono: `m-lista`, `m-scheda`, `m-guida`, `m-crediti`.
 - **Decisione di Tiziano (20/12, dopo la fase 2)**: Panoramica = **A3 tessere, piatte** come la pagina Account di Airbnb: niente ombra, bordo 1 px `#DDDDDD`, raggio `--radius`, icona a linea in alto, titolo e una riga sotto, hover appena accennato (sfondo `#F7F7F7`). Anche la card in evidenza («2 guide da pagare») è piatta, con lo stesso bordo. Ogni tessera apre il suo foglio. Resto del ramo approvato. Anteprime: niente note di debug, barra in alto col solo simbolo. Cattura: `allievi/fase2/a3-piatta.png` (prima: `a3-prima.png`).
-- **In corso**: Fase 3.
-- **Prossimo passo**: Fase 3 (modulo `components/students-v2/`, lista dietro `?v2=1`).
-- **In coda (richiesti da Hiro il 20/12)**: skeleton dell'Agenda v3 da guardare su staging; «2 Issues» in console di Allievi.
-- **Da verificare in Fase 3**: in dev la pagina Allievi di oggi mostra «2 Issues» (errori in console), da capire.
-- **File toccati**: questo piano.
+- **Fase 3 fatta (20/12)**, lista dietro `?tab=students&v2=1`. Com'è fatta:
+  - dati: una GET `/api/autoscuole/students/bootstrap` (allievi, ex allievi, cancellazioni tardive, licenze quiz, istruttori, luoghi in parallelo sul server) e `students-cache.ts` (cache per autoscuola, prefetch dal guscio delle schede); «Da fare oggi» resta sulla GET `fascicolo-todo`;
+  - ricerca nel browser sulla lista intera (subito, senza giro al server), filtri e ordine salvati come oggi (`student-filters.ts`);
+  - viste: fasi, «Da fare oggi», «Cancellazioni tardive», «Ex allievi»; selezione e blocco di massa;
+  - fino alle fasi 4 e 6 restano i pezzi di oggi: la riga apre la scheda di oggi (`?student=`), «Nuovo allievo» apre il modulo di oggi, «Chiave di accesso» usa `InviteCodeDialog` e il pannello dell'ex allievo usa `FormerStudentPanel`;
+  - «Esporta in Excel» dell'anteprima non esiste oggi: non lo aggiungo senza un ok, perché è una funzione nuova.
+  - file: `components/students-v2/` (`StudentsV2Page.tsx`, `model.ts`, `views.tsx`, `panels.tsx`, `students-cache.ts`, `students.module.css`), `app/api/autoscuole/students/bootstrap/route.ts`; ponti in `AutoscuoleTabsPage.tsx` (interruttore, prefetch, skeleton) e in `AutoscuoleStudentsPage.tsx` (`?new=1` apre «Nuovo allievo»);
+  - bottoni, pannello laterale e menu dal kit dell'Agenda v3; skeleton con le fasi dell'ultima visita (niente salti);
+  - a 390 px: riga con nome e «Da fare» (anteprima m-lista), niente «···» (come l'anteprima: Seleziona e Chiave di accesso stanno solo da computer);
+  - catture in `/tmp/hiro-anteprime/web-v2/allievi/fase3/` (dati del DB di dev: lì non ci sono Gestionale, patentati né ex allievi, quindi «Da fare oggi», Patentati ed Ex allievi non hanno cattura);
+  - provati: riga → scheda di oggi e ritorno alla lista nuova, «Nuovo allievo» → modulo di oggi e ritorno, cache al ritorno (dati subito), console pulita.
+- **Fix fuori fase (20/12)**: i «2 Issues» in console di Allievi erano `latitude`/`longitude` Decimal di Prisma passati al client da `getAutoscuolaLocations` (commit 95874258). Skeleton dell'Agenda guardato su staging (`/tmp/hiro-anteprime/web-v2/skeleton/stg-*-griglia.png`): funziona.
+- **Prossimo passo**: Fase 4, scheda allievo prima parte (pagina intera, Panoramica a tessere piatte A3: testata, percorso, prenotazioni, crediti, contatti, luoghi, documenti, percorsi chiusi), al posto della scheda di oggi per `?v2=1&student=`.
+- **File toccati**: questo piano; fase 3 come sopra; `lib/actions/autoscuola-locations.actions.ts` (fix Decimal).

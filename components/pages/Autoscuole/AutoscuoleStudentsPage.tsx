@@ -2526,6 +2526,34 @@ export function AutoscuoleStudentsPage({
     setCreateOpen(true);
   }, [emptyCreateForm, licenseDefaults, quizCtx, theoryPhaseEnabled]);
 
+  // Allievi v2, fase 3 (piano 003): «Nuovo allievo» della lista nuova apre questo
+  // modulo con `?new=1` finché il suo foglio non arriva (fase 6). Si apre quando
+  // le licenze quiz sono lette (decidono la fase di partenza); chiudendo si torna
+  // alla lista nuova.
+  const urlNew = roadSearchParams.get("new") === "1";
+  const newOpenedRef = React.useRef(false);
+  React.useEffect(() => {
+    if (!urlNew || newOpenedRef.current || (theoryPhaseEnabled && !quizCtx)) return;
+    newOpenedRef.current = true;
+    openCreateDialog();
+  }, [urlNew, quizCtx, theoryPhaseEnabled, openCreateDialog]);
+  const leaveNewParam = React.useCallback(() => {
+    if (!newOpenedRef.current) return;
+    newOpenedRef.current = false;
+    const q = new URLSearchParams(window.location.search);
+    if (!q.has("new")) return;
+    q.delete("new");
+    roadRouter.replace(`${roadPathname}?${q.toString()}`, { scroll: false });
+  }, [roadRouter, roadPathname]);
+  const createWasOpen = React.useRef(false);
+  React.useEffect(() => {
+    if (createOpen) createWasOpen.current = true;
+    else if (createWasOpen.current) {
+      createWasOpen.current = false;
+      leaveNewParam();
+    }
+  }, [createOpen, leaveNewParam]);
+
   const handleCreateStudent = React.useCallback(
     async (event: React.FormEvent<HTMLFormElement>) => {
       event.preventDefault();

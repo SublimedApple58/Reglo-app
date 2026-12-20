@@ -1,0 +1,618 @@
+/*
+ * Allievi v2 (piano plans/ui/003-allievi-v2.md) — la lista. Fonte di verità:
+ * le anteprime approvate /tmp/hiro-anteprime/web-v2/allievi/fase2/l-*.png
+ * (sorgente allievi/src/allievi2.html). Stessi token dell'Agenda v3: bottoni,
+ * pannelli e menu vengono dal suo kit (components/agenda-v3/kit.tsx).
+ * Lime = var(--brand), raggio = var(--radius); «Riduci movimento» non spegne niente.
+ */
+
+.root {
+  --ink: #222222;
+  --ink2: #6a6a6a;
+  --ink3: #929292;
+  --fill: #f2f2f2;
+  --fill-pressed: #e8e8e8;
+  --hover: #f7f7f7;
+  --line: #ebebeb;
+  --line-strong: #dddddd;
+  --field: #b0b0b0;
+  --bg: #ffffff;
+  --r: var(--radius);
+  --danger: #c13515;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), "Figtree", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.2px;
+  line-height: normal;
+  padding-bottom: 96px;
+}
+.root * {
+  box-sizing: border-box;
+}
+@media (min-width: 1024px) {
+  /* il main della shell ha 40 px per lato: la lista ne vuole 80 */
+  .root {
+    padding: 4px 40px 96px;
+  }
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── testata ─────────────────────────────────────────────────────────────── */
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+}
+.title {
+  margin: 0 auto 0 0;
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+  white-space: nowrap;
+}
+.headBtn {
+  height: 48px;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 0 22px;
+}
+.headIcon {
+  width: 48px;
+  height: 48px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.link {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fcount {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-grid;
+  place-items: center;
+}
+
+/* ── fasi ────────────────────────────────────────────────────────────────── */
+
+.phases {
+  display: flex;
+  gap: 32px;
+  margin-top: 24px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.phases::-webkit-scrollbar {
+  display: none;
+}
+.phx {
+  flex: none;
+  padding: 0 0 14px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink2);
+  position: relative;
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 150ms var(--ease);
+}
+.phx:hover {
+  color: var(--ink);
+}
+.phx .num {
+  color: var(--ink3);
+}
+.phx.on {
+  color: var(--ink);
+  font-weight: 500;
+}
+.phx.on .num {
+  color: var(--ink2);
+}
+.phx::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transition: transform 220ms var(--ease);
+}
+.phx.on::after {
+  transform: scaleX(1);
+}
+.phRight {
+  margin-left: auto;
+}
+
+/* ── righe della lista ───────────────────────────────────────────────────── */
+
+.lrow {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1.4fr) minmax(0, 1fr) 150px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 16px;
+  height: 76px;
+  border-bottom: 1px solid var(--line);
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+}
+.lrow::before {
+  /* hover appena accennato, oltre i bordi della riga come Airbnb */
+  content: "";
+  position: absolute;
+  inset: 0 -16px;
+  border-radius: var(--r);
+  background: var(--hover);
+  opacity: 0;
+  transition: opacity 150ms var(--ease);
+  z-index: -1;
+}
+.lrow:hover::before {
+  opacity: 1;
+}
+.list {
+  position: relative;
+  isolation: isolate;
+}
+.sel .lrow {
+  grid-template-columns: 24px 40px minmax(0, 1.4fr) minmax(0, 1fr) 150px minmax(0, 1fr) 16px;
+}
+.lrowHead {
+  height: 52px;
+  font-size: 14px;
+  color: var(--ink2);
+  cursor: default;
+}
+.lrowHead::before {
+  display: none;
+}
+.nm {
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sub {
+  font-size: 14px;
+  color: var(--ink2);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.contact {
+  font-size: 14px;
+  color: var(--ink2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hrs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15px;
+}
+.bar {
+  width: 120px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  border-radius: 3px;
+}
+.state {
+  font-size: 15px;
+  color: var(--ink2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.chev {
+  color: var(--ink3);
+}
+.cb {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1.5px var(--field);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: background-color 120ms var(--ease), box-shadow 120ms var(--ease);
+}
+.cbOn {
+  background: var(--ink);
+  box-shadow: none;
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0 0;
+}
+
+/* ── righe a gruppi (Da fare oggi, tardive, ex allievi, in attesa) ────────── */
+
+.grp {
+  font-size: 14px;
+  color: var(--ink2);
+  margin: 32px 0 4px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.grp b {
+  font-size: 18px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.trow {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  min-height: 76px;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  position: relative;
+}
+button.trow,
+.trowClick {
+  cursor: pointer;
+}
+button.trow::before,
+.trowClick::before {
+  content: "";
+  position: absolute;
+  inset: 0 -16px;
+  border-radius: var(--r);
+  background: var(--hover);
+  opacity: 0;
+  transition: opacity 150ms var(--ease);
+  z-index: -1;
+}
+button.trow:hover::before,
+.trowClick:hover::before,
+.trowOn::before {
+  opacity: 1;
+}
+.trowActs {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.smBtn {
+  height: 40px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* card in evidenza, piatta come le tessere (Tiziano, 20/12) */
+.hero {
+  border-radius: var(--r);
+  border: 1px solid var(--line-strong);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 28px 0 8px;
+}
+.hero h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+.heroTx {
+  flex: 1;
+  min-width: 0;
+}
+.heroSub {
+  font-size: 15px;
+  color: var(--ink2);
+  margin-top: 2px;
+}
+
+/* licenze quiz (In attesa, Teoria) */
+.seats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0 8px;
+  font-size: 15px;
+}
+.seats b {
+  font-weight: 600;
+}
+.seats .bar {
+  width: 160px;
+}
+
+/* ── vuoti ───────────────────────────────────────────────────────────────── */
+
+.empty {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+}
+.empty b {
+  font-size: 18px;
+  font-weight: 600;
+}
+.empty span {
+  font-size: 15px;
+  color: var(--ink2);
+}
+
+/* il contenuto di una vista entra in dissolvenza (solo lui, mai la pagina) */
+.fadeIn {
+  animation: fadeIn 180ms var(--ease) both;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── barra delle azioni di massa ─────────────────────────────────────────── */
+
+.bulk {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  z-index: 30;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 16px;
+  padding: 10px 10px 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  font-size: 16px;
+  white-space: nowrap;
+  transform: translate(-50%, calc(100% + 48px));
+  visibility: hidden;
+  transition:
+    transform 260ms var(--ease),
+    visibility 0s linear 260ms;
+}
+.bulkOpen {
+  transform: translate(-50%, 0);
+  visibility: visible;
+  transition:
+    transform 260ms var(--ease),
+    visibility 0s;
+}
+.bulkBtn {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: var(--r);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  border: 0;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  transition: background-color 150ms var(--ease);
+}
+.bulkBtn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+.bulkPrimary {
+  background: #fff;
+  color: var(--ink);
+}
+.bulkPrimary:hover {
+  background: #f2f2f2;
+}
+.bulkBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ── pannello: titolo e etichette (Filtri, Blocca) ───────────────────────── */
+
+.ptitle {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  margin: 4px 0 8px;
+}
+.plead {
+  font-size: 15px;
+  color: var(--ink2);
+  margin: 0 0 20px;
+}
+.lbl {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 28px 0 12px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  display: inline-flex;
+  align-items: center;
+  font: inherit;
+  font-size: 14px;
+  background: #fff;
+  border: 0;
+  color: var(--ink);
+  cursor: pointer;
+  transition: box-shadow 120ms var(--ease);
+}
+.chip:hover {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.chipOn,
+.chipOn:hover {
+  box-shadow: inset 0 0 0 2px var(--ink);
+  font-weight: 500;
+}
+.pfRow {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+.pfRow > :last-child {
+  flex: 1;
+}
+
+/* ── telefono (390) ──────────────────────────────────────────────────────── */
+
+@media (max-width: 760px) {
+  .title {
+    font-size: 26px;
+    line-height: 32px;
+  }
+  .headBtn .label {
+    display: none;
+  }
+  .headBtn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  .headIcon {
+    display: none;
+  }
+  .head {
+    gap: 8px;
+  }
+  .phases {
+    gap: 24px;
+    margin: 20px -16px 0;
+    padding: 0 16px;
+  }
+  .phRight {
+    margin-left: 0;
+  }
+  .lrow,
+  .sel .lrow {
+    grid-template-columns: 40px minmax(0, 1fr) 16px;
+    height: 69px;
+    gap: 12px;
+  }
+  .sel .lrow {
+    grid-template-columns: 24px 40px minmax(0, 1fr) 16px;
+  }
+  .lrow .contact,
+  .lrow .hrs,
+  .lrow .state,
+  .lrowHead {
+    display: none;
+  }
+  .desktopSub {
+    display: none;
+  }
+  .mobileTodo {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 20px;
+  }
+  .trow {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .trowActs {
+    grid-column: 2;
+  }
+  .bulk {
+    left: 16px;
+    right: 16px;
+    bottom: calc(96px + env(safe-area-inset-bottom));
+    transform: translateY(calc(100% + 160px));
+    padding: 10px 10px 10px 18px;
+    gap: 8px;
+  }
+  .bulkOpen {
+    transform: none;
+  }
+  .bulk > span {
+    margin-right: auto;
+  }
+}
+@media (min-width: 761px) {
+  .mobileOnly {
+    display: none;
+  }
+}

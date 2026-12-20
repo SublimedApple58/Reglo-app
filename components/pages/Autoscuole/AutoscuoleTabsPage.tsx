@@ -11,6 +11,7 @@ import {
   isAffiliateWithoutReglo,
   isConsortium,
   isConsorzioAffiliate,
+  isGestionaleEnabled,
   isSecretaryOnly,
 } from "@/lib/services";
 import { LockedSection, LOCKED_SECTIONS } from "./locked/LockedSection";
@@ -18,6 +19,8 @@ import { AffiliateAgendaPage } from "./locked/AffiliateAgendaPage";
 import { AllieviLockedCard } from "./locked/SectionLockedCards";
 import { AgendaSkeleton } from "@/components/agenda-v3/AgendaSkeleton";
 import { prefetchAgenda } from "@/components/agenda-v3/agenda-cache";
+import { prefetchStudents } from "@/components/students-v2/students-cache";
+import { StudentsPageSkeleton } from "@/components/students-v2/views";
 
 const AutoscuoleStudentsPage = dynamic(
   () =>
@@ -40,6 +43,13 @@ const AgendaV3Page = dynamic(
   () => import("@/components/agenda-v3/AgendaV3Page").then((module) => ({ default: module.AgendaV3Page })),
   // lo skeleton compare subito, con la stessa impalcatura della griglia
   { ssr: false, loading: () => <AgendaSkeleton /> },
+);
+// Allievi v2 (piano plans/ui/003-allievi-v2.md): dietro `?v2=1` finché non è
+// completa. Con `?student=` o `?new=1` si apre ancora la pagina di oggi (scheda e
+// «Nuovo allievo» arrivano nelle fasi 4-6).
+const StudentsV2Page = dynamic(
+  () => import("@/components/students-v2/StudentsV2Page").then((module) => ({ default: module.StudentsV2Page })),
+  { ssr: false, loading: () => <StudentsPageSkeleton /> },
 );
 const AutoscuoleResourcesPage = dynamic(
   () =>
@@ -137,6 +147,15 @@ export function AutoscuoleTabsPage() {
   const agendaV3 =
     !consortium && !affiliateWithReglo && !affiliateReduced && searchParams.get("v3") !== "0";
   if (agendaV3 && activeTab === "agenda") prefetchAgenda();
+  const studentsV2 =
+    !consortium &&
+    !affiliateReduced &&
+    searchParams.get("v2") === "1" &&
+    !searchParams.get("student") &&
+    searchParams.get("new") !== "1";
+  if (studentsV2 && activeTab === "students") {
+    prefetchStudents(company?.id, isGestionaleEnabled(company?.services ?? null));
+  }
 
   React.useEffect(() => {
     const tab = normalizeTab(searchParams.get("tab"));
@@ -245,6 +264,8 @@ export function AutoscuoleTabsPage() {
               </div>
             )}
           </div>
+        ) : studentsV2 ? (
+          <StudentsV2Page />
         ) : (
           <AutoscuoleStudentsPage tabs={null} />
         )
