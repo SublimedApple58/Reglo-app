@@ -5,12 +5,12 @@ import * as React from "react";
 import { InlineToggle } from "@/components/ui/inline-toggle";
 import { cn } from "@/lib/utils";
 
-/** Select delle righe impostazione: stessa metrica dei campi incavati (h-11, 14px). */
+/** Select delle righe impostazione: stessa metrica di `Input` (48, testo 16, raggio unico). */
 export const SETTING_SELECT_TRIGGER_CLASS =
-  "h-11 max-w-full rounded-[14px] border-0 bg-white px-3.5 text-sm font-medium text-foreground shadow-clay-sink focus:ring-0 focus-visible:shadow-clay-focus data-[state=open]:shadow-clay-focus";
+  "h-12 max-w-full rounded-[var(--radius)] border-0 bg-white px-4 text-[16px] font-normal text-[#222222] shadow-clay-sink focus:ring-0 focus-visible:shadow-clay-focus data-[state=open]:shadow-clay-focus";
 
 /**
- * Riga setting flat (stile lista Airbnb): titolo 600 + descrizione grigia,
+ * Riga setting flat (stile lista Airbnb): titolo 16 regolare + descrizione grigia 14,
  * toggle grande a destra. Solo il toggle è cliccabile.
  *
  * `stack` (REG-780): sotto i 640px il controllo va a tutta riga sotto il
@@ -48,11 +48,11 @@ export function SettingRow({
       )}
     >
       <div className="min-w-0">
-        <div className="flex items-center gap-1.5 text-[15px] font-semibold text-foreground">
+        <div className="flex items-center gap-1.5 text-[16px] font-normal text-[#222222]">
           {title}
           {titleExtra}
         </div>
-        <div className="mt-0.5 max-w-[680px] text-[13.5px] font-medium leading-relaxed text-[#6a6a6a]">
+        <div className="mt-1 max-w-[560px] text-[14px] font-normal leading-[1.45] text-[#6a6a6a]">
           {description}
         </div>
       </div>

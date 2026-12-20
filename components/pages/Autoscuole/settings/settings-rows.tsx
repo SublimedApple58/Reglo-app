@@ -69,17 +69,17 @@ export function SettingsSection({
               "flex items-center gap-2.5 font-semibold text-[#222222]",
               size === "large"
                 ? "text-[22px] leading-[1.2] tracking-[-0.4px]"
-                : "text-[17px] tracking-[-0.1px]",
+                : "text-[18px] tracking-[-0.2px]",
             )}
           >
-            {Icon ? <Icon className="size-[19px] shrink-0" strokeWidth={1.9} /> : null}
+            {Icon ? <Icon className="size-[19px] shrink-0" strokeWidth={1.6} /> : null}
             {title}
           </h3>
           {action}
         </div>
       ) : null}
       {description ? (
-        <p className="mt-1 max-w-[620px] text-[13.5px] font-medium leading-relaxed text-[#6a6a6a]">
+        <p className="mt-1 max-w-[560px] text-[14px] font-normal leading-[1.45] text-[#6a6a6a]">
           {description}
         </p>
       ) : null}
@@ -129,20 +129,20 @@ export function SettingsRow({
         <div className="min-w-0">
           <div
             className={cn(
-              "flex items-center gap-2 text-[15px] font-semibold",
+              "flex items-center gap-2.5 text-[16px] font-normal",
               dim ? "text-[#929292]" : "text-[#222222]",
             )}
           >
             {Icon ? (
               <Icon
-                className={cn("size-[17px] shrink-0", dim && "text-[#b4b4b4]")}
-                strokeWidth={2}
+                className={cn("size-[18px] shrink-0", dim && "text-[#b4b4b4]")}
+                strokeWidth={1.6}
               />
             ) : null}
             {title}
           </div>
           {description ? (
-            <div className="mt-0.5 max-w-[560px] text-[13.5px] font-medium leading-relaxed text-[#6a6a6a]">
+            <div className="mt-1 max-w-[560px] text-[14px] font-normal leading-[1.45] text-[#6a6a6a]">
               {description}
             </div>
           ) : null}
@@ -174,9 +174,9 @@ export function SettingsGroupLabel({
         compact ? "pb-0.5 pt-[18px] first:pt-1.5" : "pb-1 pt-6 first:pt-3",
       )}
     >
-      <div className="text-[13px] font-semibold text-[#929292]">{children}</div>
+      <div className="text-[14px] font-semibold text-[#222222]">{children}</div>
       {note ? (
-        <p className="mt-1 max-w-[560px] text-[13px] font-medium leading-relaxed text-[#6a6a6a]">{note}</p>
+        <p className="mt-1 max-w-[560px] text-[14px] font-normal leading-[1.45] text-[#6a6a6a]">{note}</p>
       ) : null}
     </div>
   );
@@ -217,7 +217,7 @@ export function SettingsSubRow({
 }) {
   return (
     <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-      <span className="text-[13.5px] font-medium text-[#6a6a6a]">{label}</span>
+      <span className="text-[14px] font-normal text-[#6a6a6a]">{label}</span>
       <div className="min-w-0">{children}</div>
     </div>
   );
@@ -249,7 +249,7 @@ export function SettingsDetailRow({
       )}
     >
       {label ? (
-        <span className="shrink-0 pt-3 text-sm font-medium text-[#6a6a6a] sm:pt-0">{label}</span>
+        <span className="shrink-0 pt-3 text-[14px] font-normal text-[#6a6a6a] sm:pt-0">{label}</span>
       ) : null}
       {children}
     </div>
@@ -258,4 +258,4 @@ export function SettingsDetailRow({
 
 /** Select della stessa misura di «Prenotazioni e allievi». */
 export const SETTINGS_SELECT_TRIGGER =
-  "h-11 w-full rounded-[14px] px-3.5 text-sm font-medium text-[#222222] focus:ring-0 sm:w-[200px]";
+  "h-12 w-full rounded-[var(--radius)] px-4 text-[16px] font-normal text-[#222222] focus:ring-0 sm:w-[220px]";

@@ -233,13 +233,13 @@ export function BusinessInfoPane() {
           )}
           {/* Pill dal proto (photoBtnStyle): niente bordo, all'hover si aggiunge
               un ring 1px #d9d9d9 dentro la box-shadow */}
-          <span className="absolute -bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-[7px] whitespace-nowrap rounded-full bg-white px-[15px] py-2 shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-shadow duration-150 hover:shadow-[0_3px_10px_rgba(0,0,0,0.14),0_0_0_1px_#d9d9d9]">
+          <span className="absolute -bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-[7px] whitespace-nowrap rounded-[var(--radius)] bg-white px-[15px] py-2 shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-shadow duration-150 hover:shadow-[0_3px_10px_rgba(0,0,0,0.14),0_0_0_1px_#d9d9d9]">
             {uploading ? (
               <LoadingDots className="min-h-5 text-foreground" />
             ) : (
               <>
                 <Camera className="size-4 text-foreground" strokeWidth={1.7} />
-                <span className="text-sm font-semibold text-foreground">Modifica</span>
+                <span className="text-sm font-medium text-foreground">Modifica</span>
               </>
             )}
           </span>
@@ -254,11 +254,11 @@ export function BusinessInfoPane() {
           return (
             <div
               key={field.id}
-              className={cn("py-5", index < fields.length && "border-b border-[#ebebeb]")}
+              className={cn("py-6", index < fields.length && "border-b border-[#ebebeb]")}
             >
               {isEditing ? (
                 <div className="w-full">
-                  <p className="mb-2.5 text-base font-semibold text-foreground">{field.label}</p>
+                  <p className="mb-2.5 text-base font-normal text-[#222222]">{field.label}</p>
                   <input
                     autoFocus
                     value={draft}
@@ -267,7 +267,7 @@ export function BusinessInfoPane() {
                       if (event.key === "Enter") void handleSave(field);
                       if (event.key === "Escape") setEditing(null);
                     }}
-                    className="w-full max-w-[420px] rounded-[14px] border-0 bg-white px-3.5 py-3 text-[15px] font-medium text-foreground shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
+                    className="h-12 w-full max-w-[420px] rounded-[var(--radius)] border-0 bg-white px-4 text-[16px] font-normal text-foreground shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
                   />
                   <div className="mt-3.5 flex items-center gap-2.5">
                     <Button
@@ -293,12 +293,12 @@ export function BusinessInfoPane() {
               ) : (
                 <div className="flex w-full items-start justify-between">
                   <div>
-                    <p className="text-base font-semibold text-foreground">{field.label}</p>
-                    <p className="mt-1 text-sm font-medium text-[#6a6a6a]">
+                    <p className="text-base font-normal text-[#222222]">{field.label}</p>
+                    <p className="mt-1 text-sm font-normal text-[#6a6a6a]">
                       {hasValue ? field.value : "Non fornito"}
                     </p>
                     {field.sub && (
-                      <p className="mt-1.5 max-w-[520px] text-[13px] font-medium leading-relaxed text-[#929292]">
+                      <p className="mt-1 max-w-[520px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
                         {field.sub}
                       </p>
                     )}
@@ -317,14 +317,14 @@ export function BusinessInfoPane() {
         })}
 
         {/* Email — sola lettura (il cambio email passa dall'assistenza) */}
-        <div className="py-5">
+        <div className="border-b border-[#ebebeb] py-6">
           <div className="flex w-full items-start justify-between">
             <div>
-              <p className="text-base font-semibold text-foreground">Indirizzo email</p>
-              <p className="mt-1 text-sm font-medium text-[#6a6a6a]">
+              <p className="text-base font-normal text-[#222222]">Indirizzo email</p>
+              <p className="mt-1 text-sm font-normal text-[#6a6a6a]">
                 {profile?.email ? maskEmail(profile.email) : "Non fornito"}
               </p>
-              <p className="mt-1.5 max-w-[520px] text-[13px] font-medium leading-relaxed text-[#929292]">
+              <p className="mt-1 max-w-[520px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
                 L&apos;email è il tuo identificativo di accesso: per modificarla contatta l&apos;assistenza Reglo.
               </p>
             </div>
