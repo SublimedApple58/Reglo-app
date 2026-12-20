@@ -329,6 +329,12 @@ const rescheduleAppointmentSchema = z.object({
   endsAt: z.string().optional().nullable(),
   /** Agenda v3, «Avvisa … con una notifica»: false = l'allievo non riceve niente (l'istruttore sì, come oggi). */
   notifyStudent: z.boolean().optional(),
+  /**
+   * Agenda v3: la guida trascinata nella colonna di un altro istruttore cambia
+   * orario E istruttore in un colpo solo. I controlli (sovrapposizioni, blocchi,
+   * slot) si fanno sul nuovo istruttore. Assente = resta quello di prima.
+   */
+  instructorId: z.string().uuid().optional(),
 });
 
 const RESCHEDULE_ALLOWED_STATUSES = new Set([
@@ -5747,6 +5753,7 @@ export async function rescheduleAutoscuolaAppointment(
         type: true,
         types: true,
         slotId: true,
+        groupLessonId: true,
       },
     });
     if (!appointment) {
@@ -5794,6 +5801,27 @@ export async function rescheduleAutoscuolaAppointment(
       }
     }
 
+    // Agenda v3: cambio di istruttore insieme all'orario (stesse regole di
+    // updateAutoscuolaAppointmentDetails: gruppi ed esami si cambiano dal loro foglio).
+    const instructorChange =
+      payload.instructorId !== undefined && payload.instructorId !== appointment.instructorId;
+    if (instructorChange) {
+      if (appointment.groupLessonId || normalizeLessonType(appointment.type) === "esame") {
+        return {
+          success: false,
+          message: "L'istruttore di gruppi ed esami si cambia dal loro pannello.",
+        };
+      }
+      const target = await prisma.autoscuolaInstructor.findFirst({
+        where: { id: payload.instructorId, companyId, status: { not: "inactive" } },
+        select: { id: true },
+      });
+      if (!target) {
+        return { success: false, message: "Istruttore non valido per questa autoscuola." };
+      }
+    }
+    const targetInstructorId = instructorChange ? payload.instructorId! : appointment.instructorId;
+
     const oldStartsAt = appointment.startsAt;
     /**
      * REG-604: `oldEndsAt` qui sotto è **defaultato** a mezz'ora per calcolare
@@ -5832,6 +5860,7 @@ export async function rescheduleAutoscuolaAppointment(
 
     // No-op: same start/end as before.
     if (
+      !instructorChange &&
       newStart.getTime() === oldStartsAt.getTime() &&
       newEnd.getTime() === oldEndsAt.getTime()
     ) {
@@ -6022,12 +6051,12 @@ export async function rescheduleAutoscuolaAppointment(
     scanEnd.setDate(scanEnd.getDate() + 1);
 
     const overlapOr: Array<Record<string, unknown>> = [];
-    if (appointment.instructorId) {
-      overlapOr.push({ instructorId: appointment.instructorId });
+    if (targetInstructorId) {
+      overlapOr.push({ instructorId: targetInstructorId });
       // REG-591: e' occupato anche dove ACCOMPAGNA (guida di gruppo o esame a
       // due), non solo dove e' il principale.
       overlapOr.push({
-        coInstructors: { some: { instructorId: appointment.instructorId } },
+        coInstructors: { some: { instructorId: targetInstructorId } },
       });
     }
     if (appointment.vehicleId) overlapOr.push({ vehicleId: appointment.vehicleId });
@@ -6061,10 +6090,10 @@ export async function rescheduleAutoscuolaAppointment(
       if (conflict) {
         const byStudent = conflict.studentId === appointment.studentId;
         const byInstructor =
-          !!appointment.instructorId &&
-          (conflict.instructorId === appointment.instructorId ||
+          !!targetInstructorId &&
+          (conflict.instructorId === targetInstructorId ||
             (conflict.coInstructors ?? []).some(
-              (c) => c.instructorId === appointment.instructorId,
+              (c) => c.instructorId === targetInstructorId,
             ));
         return {
           success: false,
@@ -6078,11 +6107,11 @@ export async function rescheduleAutoscuolaAppointment(
       }
     }
 
-    if (appointment.instructorId) {
+    if (targetInstructorId) {
       const blocks = await prisma.autoscuolaInstructorBlock.findMany({
         where: {
           companyId,
-          instructorId: appointment.instructorId,
+          instructorId: targetInstructorId,
           startsAt: { lt: newEnd },
           endsAt: { gt: newStart },
         },
@@ -6111,12 +6140,12 @@ export async function rescheduleAutoscuolaAppointment(
 
       // Try to link to an existing open slot at the new position (best-effort).
       let newSlotId: string | null = null;
-      if (appointment.instructorId) {
+      if (targetInstructorId) {
         const freshSlot = await tx.autoscuolaAvailabilitySlot.findFirst({
           where: {
             companyId,
             ownerType: "instructor",
-            ownerId: appointment.instructorId,
+            ownerId: targetInstructorId,
             startsAt: newStart,
             status: { in: ["open", "booked"] },
           },
@@ -6133,6 +6162,7 @@ export async function rescheduleAutoscuolaAppointment(
           slotId: newSlotId,
           rescheduledAt: new Date(),
           rescheduledFromStartsAt: oldStartsAt,
+          ...(instructorChange ? { instructorId: targetInstructorId } : {}),
         },
       });
       // REG-783: se cambia la durata di una guida pagata a minuti.
